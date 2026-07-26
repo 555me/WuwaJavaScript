@@ -35,7 +35,7 @@ class LevelFlowWaitSkillEnd extends LevelFlowActionBase_1.LevelFlowActionBase
     }
     LogExecuteInfo()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 58, "执行行为", ["ActionId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 59, "执行行为", ["ActionId";
 this.ActionId], ["ActionName";
 this.constructor.name], ["EntityId";
 this.E0], ["SkillId";

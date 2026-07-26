@@ -18,9 +18,9 @@ class KscActionEntityAdd extends KscActionBase_1.KscActionBase
     {
         super(t.CreatureId);
         this.Params = void 0;
-        this.jh0 = void 0;
+        this.zh0 = void 0;
         this.BXu = void 0;
-        this.$h0 = 0;
+        this.Jh0 = 0;
         this.ajd = t =>
         {
             this.KscCtrl.WorldInit ? t?.IsValid() ? this.IsCancel ? (this.Warn("Load", "战斗实体加载完成任务被取消", ["Id";
@@ -47,8 +47,8 @@ this.Params.AssetPath]); this.SetResult()) : (this.Warn("Load", "战斗实体加
     CancelContent()
     {
         this.BXu && (TimerSystem_1.TimerSystem.Remove(this.BXu); this.BXu = void 0);
-        this.Wh0();
-        this.jh0?.SetResult()
+        this.Zh0();
+        this.zh0?.SetResult()
     }
     async RunContent()
     {
@@ -68,7 +68,7 @@ this.Params.AssetPath]); this.SetResult()) : (this.Warn("Load", "战斗实体加
         try
         {
             var s = this.KscCtrl.CurSubModel?.KscPlayerEntity;
-            if (i.WaitToBegin && !s && await i.WaitToBegin, await this.Kh0(t, i); this.IsCancel || !this.KscCtrl.WorldInit) throw new Error(`战斗实体${t.GetName()}预警阶段后已取消或世界已清理`);
+            if (i.WaitToBegin && !s && await i.WaitToBegin, await this.el0(t, i); this.IsCancel || !this.KscCtrl.WorldInit) throw new Error(`战斗实体${t.GetName()}预警阶段后已取消或世界已清理`);
             if (!i.Buffs || 0 === i.Buffs.length)
             {
                 var e = this.KscCtrl.AddEntityImpl(t, i);
@@ -97,17 +97,17 @@ this.Params.AssetPath]); this.SetResult()) : (this.Warn("Load", "战斗实体加
             throw this.Warn("Load", "战斗实体安全加入异常" + t), t
         }
     }
-    async Kh0(t, i)
+    async el0(t, i)
     {
         var s = t.AppearDelay;
         if (s && !(s <= 0))
         {
             var e = t.AppearWarningFX?.ToAssetPathName();
-            if (e && 0 < e.length && i.Transform && (t = UE.KismetMathLibrary.D_ComposeTransforms(t.AppearWarningFX_Offset, i.Transform); this.$h0 = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, t, e, "KSC_AppearWarning")); this.IsCancel) this.Wh0();
+            if (e && 0 < e.length && i.Transform && (t = UE.KismetMathLibrary.D_ComposeTransforms(t.AppearWarningFX_Offset, i.Transform); this.Jh0 = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, t, e, "KSC_AppearWarning")); this.IsCancel) this.Zh0();
             else
             {
                 const r = new CustomPromise_1.CustomPromise;
-                if (this.jh0 = r; this.BXu = TimerSystem_1.TimerSystem.Delay(() =>
+                if (this.zh0 = r; this.BXu = TimerSystem_1.TimerSystem.Delay(() =>
                     {
                         this.BXu = void 0;
                         r.SetResult()
@@ -121,18 +121,18 @@ this.Params.AssetPath]); this.SetResult()) : (this.Warn("Load", "战斗实体加
                     finally
                     {
                         this.KscCtrl.UnregisterPendingAdd(this.EntityId, this);
-                        this.jh0 = void 0;
-                        this.Wh0()
+                        this.zh0 = void 0;
+                        this.Zh0()
                     }
                 }
-                else this.jh0 = void 0;
-                this.Wh0()
+                else this.zh0 = void 0;
+                this.Zh0()
             }
         }
     }
-    Wh0()
+    Zh0()
     {
-        this.$h0 && (EffectSystem_1.EffectSystem.StopEffectById(this.$h0, "KSC_AppearWarning_Stop", !0, !0); this.$h0 = 0)
+        this.Jh0 && (EffectSystem_1.EffectSystem.StopEffectById(this.Jh0, "KSC_AppearWarning_Stop", !0, !0); this.Jh0 = 0)
     }
 }
 exports.KscActionEntityAdd = KscActionEntityAdd;

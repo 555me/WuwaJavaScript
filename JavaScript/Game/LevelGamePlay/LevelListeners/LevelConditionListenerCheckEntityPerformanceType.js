@@ -17,7 +17,7 @@ class LevelConditionListenerCheckEntityPerformanceType extends LevelListenerBase
         super(...arguments);
         this.E0 = void 0;
         this.kHa = void 0;
-        this.oyv = (...e) =>
+        this.Dbv = (...e) =>
         {
             this.Callback?.(LevelGeneralContextDefine_1.ClientEventContext.Create(EventDefine_1.EEventName.OnEntityPerformanceStateChanged, ...e))
         }
@@ -28,13 +28,13 @@ class LevelConditionListenerCheckEntityPerformanceType extends LevelListenerBase
         {
             this.kHa = void 0;
             var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.E0);
-            e && e.Entity && (EventSystem_1.EventSystem.HasWithTarget(e.Entity, EventDefine_1.EEventName.OnEntityPerformanceStateChanged; this.oyv) || EventSystem_1.EventSystem.AddWithTarget(e.Entity, EventDefine_1.EEventName.OnEntityPerformanceStateChanged; this.oyv))
+            e && e.Entity && (EventSystem_1.EventSystem.HasWithTarget(e.Entity, EventDefine_1.EEventName.OnEntityPerformanceStateChanged; this.Dbv) || EventSystem_1.EventSystem.AddWithTarget(e.Entity, EventDefine_1.EEventName.OnEntityPerformanceStateChanged; this.Dbv))
         }, void 0, !1, !0))
     }
     OnUnListen()
     {
         var e;
-        this.E0 && (this.kHa && this.kHa.Cancel(); this.kHa = void 0; e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.E0)) && e.Entity && this.oyv && EventSystem_1.EventSystem.HasWithTarget(e.Entity, EventDefine_1.EEventName.OnEntityPerformanceStateChanged; this.oyv) && EventSystem_1.EventSystem.RemoveWithTarget(e.Entity, EventDefine_1.EEventName.OnEntityPerformanceStateChanged; this.oyv)
+        this.E0 && (this.kHa && this.kHa.Cancel(); this.kHa = void 0; e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.E0)) && e.Entity && this.Dbv && EventSystem_1.EventSystem.HasWithTarget(e.Entity, EventDefine_1.EEventName.OnEntityPerformanceStateChanged; this.Dbv) && EventSystem_1.EventSystem.RemoveWithTarget(e.Entity, EventDefine_1.EEventName.OnEntityPerformanceStateChanged; this.Dbv)
     }
 }
 exports.LevelConditionListenerCheckEntityPerformanceType = LevelConditionListenerCheckEntityPerformanceType;

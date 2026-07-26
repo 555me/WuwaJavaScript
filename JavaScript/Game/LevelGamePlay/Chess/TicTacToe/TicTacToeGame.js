@@ -48,7 +48,7 @@ class TicTacToeGame
     }
     StartRound()
     {
-        this.CurrentCamp === this.PlayerCamp ? this.Controller.OnStartRound() : this.CurrentCamp === this.AiCamp ? this.L5a && this.AiController.OnStartRound() : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 36, "[TicTacToe]当前回合阵营错误")
+        this.CurrentCamp === this.PlayerCamp ? this.Controller.OnStartRound() : this.CurrentCamp === this.AiCamp ? this.L5a && this.AiController.OnStartRound() : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 37, "[TicTacToe]当前回合阵营错误")
     }
     OnIndexSelect(t)
     {

@@ -21,9 +21,9 @@ class BattleQuickHackView extends QuickHackViewBase_1.QuickHackViewBase
     constructor()
     {
         super(...arguments);
-        this.Nl0 = void 0;
-        this.kM0 = !1;
-        this.qM0 = void 0;
+        this.Ql0 = void 0;
+        this.HM0 = !1;
+        this.jM0 = void 0;
         this.tSp = 0;
         this.iSp = 0;
         this.cci = (e, i) =>
@@ -32,13 +32,13 @@ class BattleQuickHackView extends QuickHackViewBase_1.QuickHackViewBase
         };
         this.Trp = () =>
         {
-            QuickHackController_1.QuickHackController.CheckRamEnoughUseAnySkill() ? (this.UseCurrentSkill() && QuickHackController_1.QuickHackController.SelectNextSkill(!0, !0); this.GM0()) : QuickHackController_1.QuickHackController.InteractFinish()
+            QuickHackController_1.QuickHackController.CheckRamEnoughUseAnySkill() ? (this.UseCurrentSkill() && QuickHackController_1.QuickHackController.SelectNextSkill(!0, !0); this.$M0()) : QuickHackController_1.QuickHackController.InteractFinish()
         };
         this.Rrp = () =>
         {
-            this.Nl0?.StopLongPress();
-            this.qM0?.Remove();
-            this.qM0 = void 0
+            this.Ql0?.StopLongPress();
+            this.jM0?.Remove();
+            this.jM0 = void 0
         }
     }
     OnRegisterComponent()
@@ -100,7 +100,7 @@ class BattleQuickHackView extends QuickHackViewBase_1.QuickHackViewBase
     async OnBeforeStartAsync()
     {
         await super.OnBeforeStartAsync();
-        this.Nl0 = new BattleQuickHackLongPressItem_1.BattleQuickHackLongPressItem, await this.Nl0.CreateThenShowByActorAsync(this.GetItem(26).GetOwner())
+        this.Ql0 = new BattleQuickHackLongPressItem_1.BattleQuickHackLongPressItem, await this.Ql0.CreateThenShowByActorAsync(this.GetItem(26).GetOwner())
     }
     OnStart()
     {
@@ -112,16 +112,16 @@ class BattleQuickHackView extends QuickHackViewBase_1.QuickHackViewBase
     {
         super.OnBeforeShow();
         var e = ModelManager_1.ModelManager.QuickHackModel.TargetSelector?.GetLockTargetInfo();
-        this.kM0 = void 0 !== e && void 0 !== e.HackType;
-        this.OM0(this.kM0)
+        this.HM0 = void 0 !== e && void 0 !== e.HackType;
+        this.WM0(this.HM0)
     }
     OnTick(e)
     {
         super.OnTick(e);
-        this.Nl0?.Update(e);
+        this.Ql0?.Update(e);
         e = ModelManager_1.ModelManager.QuickHackModel.TargetSelector?.GetLockTargetInfo();
         e = void 0 !== e && void 0 !== e.HackType;
-        this.kM0 !== e && (this.kM0 = e; this.OM0(e))
+        this.HM0 !== e && (this.HM0 = e; this.WM0(e))
     }
     GetSelectSkillAudioPath()
     {
@@ -141,21 +141,21 @@ class BattleQuickHackView extends QuickHackViewBase_1.QuickHackViewBase
     {
         return [InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.ActionInputTag, InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.AxisInput.CameraInput.CameraRotationTag, InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.MouseInputTag, InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.NavigationTag]
     }
-    OM0(e)
+    WM0(e)
     {
-        this.Nl0?.SetActive(!e);
+        this.Ql0?.SetActive(!e);
         this.GetItem(28).SetUIActive(e);
-        this.qM0 && this.GM0()
+        this.jM0 && this.$M0()
     }
-    GM0()
+    $M0()
     {
-        if (this.Nl0?.StopLongPress(); this.qM0?.Remove(); this.qM0 = void 0; this.kM0) return this.tSp <= 0 ? void 0 : void(this.qM0 = TimerSystem_1.GameplayTimerSystem.Forever(() =>
+        if (this.Ql0?.StopLongPress(); this.jM0?.Remove(); this.jM0 = void 0; this.HM0) return this.tSp <= 0 ? void 0 : void(this.jM0 = TimerSystem_1.GameplayTimerSystem.Forever(() =>
         {
-            QuickHackController_1.QuickHackController.CheckAnySkillCanUse() ? (this.UseCurrentSkill(), QuickHackController_1.QuickHackController.SelectNextSkill(!0, !0)) : (this.qM0?.Remove(); this.qM0 = void 0, QuickHackController_1.QuickHackController.InteractFinish())
+            QuickHackController_1.QuickHackController.CheckAnySkillCanUse() ? (this.UseCurrentSkill(), QuickHackController_1.QuickHackController.SelectNextSkill(!0, !0)) : (this.jM0?.Remove(); this.jM0 = void 0, QuickHackController_1.QuickHackController.InteractFinish())
         }; this.tSp));
-        this.iSp <= 0 || (this.Nl0?.StartLongPress(this.iSp); this.qM0 = TimerSystem_1.GameplayTimerSystem.Delay(() =>
+        this.iSp <= 0 || (this.Ql0?.StartLongPress(this.iSp); this.jM0 = TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
-            this.qM0 = void 0, QuickHackController_1.QuickHackController.CheckAnySkillCanUse() || QuickHackController_1.QuickHackController.InteractFinish()
+            this.jM0 = void 0, QuickHackController_1.QuickHackController.CheckAnySkillCanUse() || QuickHackController_1.QuickHackController.InteractFinish()
         }; this.iSp))
     }
 }

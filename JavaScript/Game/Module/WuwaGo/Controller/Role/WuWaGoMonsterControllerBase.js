@@ -17,103 +17,103 @@ class WuWaGoMonsterControllerBase extends WuWaGoRoleController_1.WuWaGoRoleContr
     constructor()
     {
         super(...arguments);
-        this.iw0 = 0;
-        this.rw0 = 0;
-        this.ow0 = Rotator_1.Rotator.Create();
-        this.Dx0 = !1
+        this.xw0 = 0;
+        this.Bw0 = 0;
+        this.kw0 = Rotator_1.Rotator.Create();
+        this.mB0 = !1
     }
     OnCreate()
     {
-        return !!super.OnCreate() && (this.xx0("WuWaGo.AttackRange.Intro"); this.nw0(), !0)
+        return !!super.OnCreate() && (this.gB0("WuWaGo.AttackRange.Intro"); this.qw0(), !0)
     }
     OnEnterRunning()
     {
-        this.Bx0("WuWaGo.AttackRange.Running")
+        this.fB0("WuWaGo.AttackRange.Running")
     }
     OnDestroy()
     {
         super.OnDestroy();
-        this.rw0++, EffectSystem_1.EffectSystem.IsValid(this.iw0) && EffectSystem_1.EffectSystem.StopEffectById(this.iw0, "WuWaGo.AttackRange.Clear", !0);
-        this.iw0 = 0
+        this.Bw0++, EffectSystem_1.EffectSystem.IsValid(this.xw0) && EffectSystem_1.EffectSystem.StopEffectById(this.xw0, "WuWaGo.AttackRange.Clear", !0);
+        this.xw0 = 0
     }
     OnBeforeExecuteAction()
     {
-        this.xx0("WuWaGo.AttackRange.Acting")
+        this.gB0("WuWaGo.AttackRange.Acting")
     }
     OnAfterExecuteAction()
     {
-        this.Bx0("WuWaGo.AttackRange.Idle")
+        this.fB0("WuWaGo.AttackRange.Idle")
     }
     OnRollbackRestore()
     {
         super.OnRollbackRestore();
-        this.sw0();
-        this.Role.IsDead ? this.xx0("WuWaGo.AttackRange.RollbackRestoreDead") : this.Bx0("WuWaGo.AttackRange.RollbackRestore")
+        this.Gw0();
+        this.Role.IsDead ? this.gB0("WuWaGo.AttackRange.RollbackRestoreDead") : this.fB0("WuWaGo.AttackRange.RollbackRestore")
     }
     SyncRuntimePresentationAfterCoordinateChanged()
     {
-        EffectSystem_1.EffectSystem.IsValid(this.iw0) && this.sw0()
+        EffectSystem_1.EffectSystem.IsValid(this.xw0) && this.Gw0()
     }
     HideAttackRangeEffect(t)
     {
-        this.xx0(t)
+        this.gB0(t)
     }
     ShowAttackRangeEffect(t)
     {
-        this.Bx0(t)
+        this.fB0(t)
     }
     async TakeAttack(t, e)
     {
-        this.xx0("WuWaGo.AttackRange.Hurt");
+        this.gB0("WuWaGo.AttackRange.Hurt");
         try
         {
             await super.TakeAttack(t, e)
         }
         finally
         {
-            this.Bx0("WuWaGo.AttackRange.Idle")
+            this.fB0("WuWaGo.AttackRange.Idle")
         }
     }
     async ExecutePostMovableFloorAttackJudgement()
     {
         if (!this.Role.IsDead)
         {
-            this.xx0("WuWaGo.AttackRange.PostMovableFloorAttack");
+            this.gB0("WuWaGo.AttackRange.PostMovableFloorAttack");
             try
             {
                 await this.TryAttackForward()
             }
             finally
             {
-                this.Bx0("WuWaGo.AttackRange.Idle")
+                this.fB0("WuWaGo.AttackRange.Idle")
             }
         }
     }
-    xx0(t)
+    gB0(t)
     {
-        this.Dx0 || (this.Dx0 = !0, EffectSystem_1.EffectSystem.IsValid(this.iw0) && EffectSystem_1.EffectSystem.SetEffectHidden(this.iw0, !0, t))
+        this.mB0 || (this.mB0 = !0, EffectSystem_1.EffectSystem.IsValid(this.xw0) && EffectSystem_1.EffectSystem.SetEffectHidden(this.xw0, !0, t))
     }
-    Bx0(t)
+    fB0(t)
     {
-        !this.Dx0 || this.Role.IsDead || (this.Dx0 = !1, EffectSystem_1.EffectSystem.IsValid(this.iw0) && (this.sw0(), EffectSystem_1.EffectSystem.SetEffectHidden(this.iw0, !1, t)))
+        !this.mB0 || this.Role.IsDead || (this.mB0 = !1, EffectSystem_1.EffectSystem.IsValid(this.xw0) && (this.Gw0(), EffectSystem_1.EffectSystem.SetEffectHidden(this.xw0, !1, t)))
     }
-    aw0()
+    Ow0()
     {
         var t = this.Role.Rotator;
-        return this.ow0.Set(t.Pitch, t.Yaw + 180, t.Roll);
-        this.ow0
+        return this.kw0.Set(t.Pitch, t.Yaw + 180, t.Roll);
+        this.kw0
     }
-    async nw0()
+    async qw0()
     {
         var t, e, a;
         s = WuWaGoGlobal_1.WuWaGoGlobal.GetMonsterAttackRangeEffect(this.Role.Type);
-        s && !StringUtils_1.StringUtils.IsBlank(s) && (t = (ModelManager_1.ModelManager.WuWaGoModel?.GameData)?.OriginTransform; e = this.Role.GetActorAsObject(), t) && this.Role.IsActorValid() && e && (a = ++this.rw0; s = await WuWaGoUtil_1.WuWaGoUtil.PlayEffectAtCoordinate(s, t; this.Role.Coordinate; this.aw0(), e), a !== this.rw0 ? EffectSystem_1.EffectSystem.StopEffectById(s, "WuWaGo.AttackRange.Outdated", !0) : (this.iw0 = s, EffectSystem_1.EffectSystem.SetEffectHidden(s; this.Dx0; this.Dx0 ? "WuWaGo.AttackRange.SpawnHide" : "WuWaGo.AttackRange.SpawnShow")))
+        s && !StringUtils_1.StringUtils.IsBlank(s) && (t = (ModelManager_1.ModelManager.WuWaGoModel?.GameData)?.OriginTransform; e = this.Role.GetActorAsObject(), t) && this.Role.IsActorValid() && e && (a = ++this.Bw0; s = await WuWaGoUtil_1.WuWaGoUtil.PlayEffectAtCoordinate(s, t; this.Role.Coordinate; this.Ow0(), e), a !== this.Bw0 ? EffectSystem_1.EffectSystem.StopEffectById(s, "WuWaGo.AttackRange.Outdated", !0) : (this.xw0 = s, EffectSystem_1.EffectSystem.SetEffectHidden(s; this.mB0; this.mB0 ? "WuWaGo.AttackRange.SpawnHide" : "WuWaGo.AttackRange.SpawnShow")))
     }
-    sw0()
+    Gw0()
     {
         var t, e, a;
-        s = EffectSystem_1.EffectSystem.GetSureEffectActor(this.iw0);
-        s?.IsValid() && (t = ModelManager_1.ModelManager.WuWaGoModel?.GameData.OriginTransform) && (e = WuWaGoUtil_1.WuWaGoUtil.GetWorldPositionByCoordinate(t; this.Role.Coordinate); a = Quat_1.Quat.Create(); t.GetRotation().Multiply(this.aw0().Quaternion(), a), s.D_K2_SetActorLocationAndRotation(e.ToUeVector(), a.Rotator().ToUeRotator(), !1, void 0, !1))
+        s = EffectSystem_1.EffectSystem.GetSureEffectActor(this.xw0);
+        s?.IsValid() && (t = ModelManager_1.ModelManager.WuWaGoModel?.GameData.OriginTransform) && (e = WuWaGoUtil_1.WuWaGoUtil.GetWorldPositionByCoordinate(t; this.Role.Coordinate); a = Quat_1.Quat.Create(); t.GetRotation().Multiply(this.Ow0().Quaternion(), a), s.D_K2_SetActorLocationAndRotation(e.ToUeVector(), a.Rotator().ToUeRotator(), !1, void 0, !1))
     }
 }
 exports.WuWaGoMonsterControllerBase = WuWaGoMonsterControllerBase;

@@ -68,8 +68,8 @@ class MapConfig extends ConfigBase_1.ConfigBase
             this.Qy1 = new Map;
             this.o41 = new Map;
             this.n41 = [];
-            this.RAv = new Map;
-            this.LAv = new Map;
+            this.Tjv = new Map;
+            this.Rjv = new Map;
             this.fIC = new Set
         }
         OnInit()
@@ -129,8 +129,8 @@ class MapConfig extends ConfigBase_1.ConfigBase
             this.Qy1.clear();
             this.o41.clear();
             this.n41.length = 0;
-            this.RAv.clear();
-            this.LAv.clear();
+            this.Tjv.clear();
+            this.Rjv.clear();
             this.fIC.clear(), !0
         }
         SYa()
@@ -169,8 +169,8 @@ class MapConfig extends ConfigBase_1.ConfigBase
                     this.o41.set(i.Id, i);
                     this.n41.push(i);
                     var r = new Set;
-                    for (const t of i.Area) this.RAv.has(t) || this.RAv.set(t, i.Id), r.add(t);
-                    this.LAv.set(i.Id, r)
+                    for (const t of i.Area) this.Tjv.has(t) || this.Tjv.set(t, i.Id), r.add(t);
+                    this.Rjv.set(i.Id, r)
                 }
         }
         CIC()
@@ -250,7 +250,7 @@ class MapConfig extends ConfigBase_1.ConfigBase
         GetConfigMarks(e)
         {
             var r = MapMarkByMapId_1.configMapMarkByMapId.GetConfigList(e);
-            return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63, "找不到MapMark表", ["mapId", e]), r
+            return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 64, "找不到MapMark表", ["mapId", e]), r
         }
         GetConfigMark(e)
         {
@@ -263,7 +263,7 @@ class MapConfig extends ConfigBase_1.ConfigBase
         GetDynamicConfigMark(e)
         {
             var r = DynamicMapMarkByMarkId_1.configDynamicMapMarkByMarkId.GetConfig(e);
-            return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63, "找不到DynamicMapMark表", ["markId", e]), r
+            return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 64, "找不到DynamicMapMark表", ["markId", e]), r
         }
         SearchMarkConfig(e)
         {
@@ -281,13 +281,13 @@ class MapConfig extends ConfigBase_1.ConfigBase
         GetTeleportConfigById(e)
             {
                 var r = TeleporterById_1.configTeleporterById.GetConfig(e);
-                return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 18, "找不到Teleporter表的配置;
+                return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 19, "找不到Teleporter表的配置;
                         Id = ",["
                         teleportId ",e]),r}GetInstEntityTeleportConfigById(e){var r=InstEntityTeleporterById_1.configInstEntityTeleporterById.GetConfig(e);
-                        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 86, "找不到InstEntityTeleporter表的配置;
+                        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 87, "找不到InstEntityTeleporter表的配置;
                             EntityId = ",["
                             InstEntityTeleportId ",e]),r}GetIsInstanceTeleporterExist(e){return this.fIC.has(e)}GetTemporaryTeleportMarkConfigById(e){var r=TemporaryTeleportMarkByMarkId_1.configTemporaryTeleportMarkByMarkId.GetConfig(e);
-                            return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 49, "找不到TemporaryTeleportMark表的配置;
+                            return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 50, "找不到TemporaryTeleportMark表的配置;
                                 Id = ",["
                                 markId ",e]),r}Jt1(e,r,i){return e+`_${r}_`+i}GetTileConfig(e,r,i){e=this.Jt1(e,r,i);
                                 return this.Yt1.get(e)
@@ -320,17 +320,17 @@ class MapConfig extends ConfigBase_1.ConfigBase
                             }
                             GetSubMapConfigByAreaId(e)
                             {
-                                e = this.RAv.get(e);
+                                e = this.Tjv.get(e);
                                 if (void 0 !== e) return this.o41.get(e)
                             }
                             IsAreaInSubMap(e, r)
                             {
-                                return this.LAv.get(e)?.has(r) ?? !1
+                                return this.Rjv.get(e)?.has(r) ?? !1
                             }
                             GetCustomMarkConfig(e)
                             {
                                 var r = CustomMarkByMarkId_1.configCustomMarkByMarkId.GetConfig(e);
-                                return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 18, "找不到CustomMark表的配置", ["MarkId", e]), r
+                                return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 19, "找不到CustomMark表的配置", ["MarkId", e]), r
                             }
                             GetFogBlockConfig(e, r)
                             {
@@ -365,17 +365,17 @@ class MapConfig extends ConfigBase_1.ConfigBase
                             GetSoundBoxMarkConfig(e)
                             {
                                 var r = SoundBoxMarkByMarkId_1.configSoundBoxMarkByMarkId.GetConfig(e);
-                                return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 49, "找不到SoundBoxMark表的配置", ["MarkId", e]), r
+                                return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 50, "找不到SoundBoxMark表的配置", ["MarkId", e]), r
                             }
                             GetTreasureBoxMarkConfig(e)
                             {
                                 var r = TreasureBoxMarkByMarkId_1.configTreasureBoxMarkByMarkId.GetConfig(e);
-                                return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 49, "找不到TreasureBoxMark表的配置", ["MarkId", e]), r
+                                return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 50, "找不到TreasureBoxMark表的配置", ["MarkId", e]), r
                             }
                             GetTreasureBoxDetectorMarkConfig(e)
                             {
                                 var r = TreasureBoxDetectorMarkByMarkId_1.configTreasureBoxDetectorMarkByMarkId.GetConfig(e);
-                                return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 49, "找不到TreasureBoxDetectorMark表的配置", ["MarkId", e]), r
+                                return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 50, "找不到TreasureBoxDetectorMark表的配置", ["MarkId", e]), r
                             }
                             GetMapMarkFuncTypeConfigByFuncId(e)
                             {
@@ -388,7 +388,7 @@ class MapConfig extends ConfigBase_1.ConfigBase
                             GetUiResourcePathById(e)
                             {
                                 var r;
-                                return StringUtils_1.StringUtils.IsEmpty(e) ? "" : (r = UiResourceById_1.configUiResourceById.GetConfig(e)) ? r.Path : (Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63, "找不到UiResource表的配置", ["key", e]), "")
+                                return StringUtils_1.StringUtils.IsEmpty(e) ? "" : (r = UiResourceById_1.configUiResourceById.GetConfig(e)) ? r.Path : (Log_1.Log.CheckError() && Log_1.Log.Error("Map", 64, "找不到UiResource表的配置", ["key", e]), "")
                             }
                             GetMultiMapAreaConfigList()
                             {

@@ -25,7 +25,7 @@ class TsAnimNotifyAddHookBuff extends TsAnimNotifyBase_1.default
             if (!t.HasBuffAuthority() && !ControllerHolder_1.ControllerHolder.SkillMessageController.CloseMonsterServerLogic) return !0;
             if (o.IsRole() && !t.HasBuffAuthority()) return !0;
             o = r.GetComponent(61);
-            if (!o?.Valid) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[TsAnimNotifyAddHookBuff] 角色获取定点钩锁BuffId失败", ["CharacterEntityId", r], ["ExploreComponent", o?.Valid]), !0;
+            if (!o?.Valid) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80, "[TsAnimNotifyAddHookBuff] 角色获取定点钩锁BuffId失败", ["CharacterEntityId", r], ["ExploreComponent", o?.Valid]), !0;
             r = o.GetFixHookBuffIdByTarget();
             t.AddBuff(Number(r),
             {

@@ -219,7 +219,7 @@ class BattlePassModel extends ModelBase_1.ModelBase
     {
         var r = this.GetRewardData(e);
         let i = void 0;
-        (i = t === Protocol_1.Aki.Protocol.ANs.Proto_Free ? r.GetFreeRewardItem(a) : r.GetPayRewardItem(a)) ? i.ItemType = 2: Log_1.Log.CheckError() && Log_1.Log.Error("Temp", 64, "【TakeReward】战令奖励数据 没有这个奖励的配置", ["battlePassType", t], ["level", e], ["itemId from server", a])
+        (i = t === Protocol_1.Aki.Protocol.ANs.Proto_Free ? r.GetFreeRewardItem(a) : r.GetPayRewardItem(a)) ? i.ItemType = 2: Log_1.Log.CheckError() && Log_1.Log.Error("Temp", 65, "【TakeReward】战令奖励数据 没有这个奖励的配置", ["battlePassType", t], ["level", e], ["itemId from server", a])
     }
     OnResponseTakeReward(t, e, a, r)
     {

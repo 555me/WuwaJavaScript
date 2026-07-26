@@ -151,8 +151,7 @@ class InstanceDungeonInfoItem extends UiPanelBase_1.UiPanelBase
         !e && this.eD_ ? this.eD_.SetUIActive(!1) : this.eD_ ? this.eD_.SetUIActive(!0) : this.ct_.push(async () =>
         {
             var t = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_InstanceDungeon_Rline"; this.GetItem(1));
-            this.eD_ = t.GetComponentByClass(ue_1.UIItem.StaticClass());
-            this.eD_.SetUIActive(e)
+            t && (this.eD_ = t.GetComponentByClass(ue_1.UIItem.StaticClass()); this.eD_.SetUIActive(e))
         })
     }
     iih(e)

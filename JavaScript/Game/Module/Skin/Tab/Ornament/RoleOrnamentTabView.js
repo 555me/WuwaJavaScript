@@ -35,7 +35,7 @@ class RoleOrnamentTabView extends UiTabViewBase_1.UiTabViewBase
         this.LFC = void 0;
         this.bFC = void 0;
         this.ZAt = void 0;
-        this.hFp = !1;
+        this.iFp = !1;
         this.wFC = () =>
         {
             var e = new RoleSkinOrnamentItem_1.RoleSkinOrnamentItem;
@@ -126,8 +126,8 @@ this.jIl]]
     OnBeforeShow()
     {
         var e = this.L9m.GetModelState();
-        e = (2 !== e && 3 !== e || (this.hFp = !0); this.L9m.ViewData);
-        e.SkipOrnamentCameraBlend && (this.hFp = !0; e.SkipOrnamentCameraBlend = !1);
+        e = (2 !== e && 3 !== e || (this.iFp = !0); this.L9m.ViewData);
+        e.SkipOrnamentCameraBlend && (this.iFp = !0; e.SkipOrnamentCameraBlend = !1);
         this.L9m.SetModelState(0), RoleController_1.RoleController.PlayRoleMontage(3, !1);
         this.FFC();
         this.NFC();
@@ -264,8 +264,8 @@ this.jIl]]
         var i = this.yil.GetSelectedOrnamentId();
         s = this.yil.GetSelectedSkinId();
         n = this.eep();
-        r = this.hFp;
-        e = (this.hFp && (this.hFp = !1), n ? "1001" : this.$FC(i, e));
+        r = this.iFp;
+        e = (this.iFp && (this.iFp = !1), n ? "1001" : this.$FC(i, e));
         i = this.WFC(i, s, n);
         s = UiCameraHandleData_1.UiCameraHandleData.NewByHandleName(i);
         s.ViewName = i;

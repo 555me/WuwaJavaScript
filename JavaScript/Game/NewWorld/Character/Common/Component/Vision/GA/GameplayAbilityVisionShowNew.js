@@ -62,13 +62,13 @@ class GameplayAbilityVisionShowNew extends GameplayAbilityVisionBase_1.GameplayA
         this.MAr = void 0;
         this.bEf = i =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 31, "[GameplayAbilityVisionShowNew.OnWaitVisionSummon] ", ["result", i]), GameplayAbilityVisionShowNew.EEf && (GameplayAbilityVisionShowNew.EEf = void 0), void 0 !== this.OUf && (EffectSystem_1.EffectSystem.StopEffectById(this.OUf, "VisionEffectCreated", !0); this.OUf = void 0), i && this.IEf ? (GameplayAbilityVisionShowNew.MZo = ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.IEf), GameplayAbilityVisionShowNew.MZo && GameplayAbilityVisionShowNew.MZo.Valid && (this.TEf = GameplayAbilityVisionShowNew.MZo.Entity.GetComponent(3); this.TEf) && this.TEf.Valid && (this.fAr = GameplayAbilityVisionShowNew.MZo.Entity.GetComponent(23); this.fAr) && this.fAr.Valid && (i = GameplayAbilityVisionShowNew.MZo.Entity.GetComponent(227)) && i.Valid && (i.AddBuff(CharacterBuffIds_1.gameplayAbilityVisionBuffId.VisionSummonBuffId,
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 32, "[GameplayAbilityVisionShowNew.OnWaitVisionSummon] ", ["result", i]), GameplayAbilityVisionShowNew.EEf && (GameplayAbilityVisionShowNew.EEf = void 0), void 0 !== this.OUf && (EffectSystem_1.EffectSystem.StopEffectById(this.OUf, "VisionEffectCreated", !0); this.OUf = void 0), i && this.IEf ? (GameplayAbilityVisionShowNew.MZo = ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.IEf), GameplayAbilityVisionShowNew.MZo && GameplayAbilityVisionShowNew.MZo.Valid && (this.TEf = GameplayAbilityVisionShowNew.MZo.Entity.GetComponent(3); this.TEf) && this.TEf.Valid && (this.fAr = GameplayAbilityVisionShowNew.MZo.Entity.GetComponent(23); this.fAr) && this.fAr.Valid && (i = GameplayAbilityVisionShowNew.MZo.Entity.GetComponent(227)) && i.Valid && (i.AddBuff(CharacterBuffIds_1.gameplayAbilityVisionBuffId.VisionSummonBuffId,
             {
                 InstigatorId: i.CreatureDataId,
                 Reason: "GameplayAbilityVisionShow.Summon"
             }), ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(GameplayAbilityVisionShowNew.MZo.Entity, !0, "GameplayAbilityVisionSummon.SetVisionEnable", !0); this.aZo(!1); this.PlayerTagComp?.AddTag(GameplayAbilityVisionMisc_1.newShowVisionTag); this.MAr || (this.MAr = this.PlayerTagComp?.ListenForTagAddOrRemove(GameplayAbilityVisionMisc_1.newShowVisionTag, (i, t) =>
             {
-                t || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 28, "召唤幻象正常结束"); this.SAr())
+                t || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 29, "召唤幻象正常结束"); this.SAr())
             })); this.kZo = GameplayAbilityVisionShowNew.MZo.Entity.GetComponent(45); this.kZo) && this.kZo.Valid && (!this.HasNoNewTag && this.mJf || this.kZo.BeginSkillAsync(GameplayAbilityVisionMisc_1.EXPLORE_SKILL_ID,
             {
                 Reason: "GameplayAbilityVisionShow.PostSummon"
@@ -78,7 +78,7 @@ class GameplayAbilityVisionShowNew extends GameplayAbilityVisionBase_1.GameplayA
         this.TQ_ = void 0;
         this.zpe = (i, t) =>
         {
-            t.CreatureDataId === this.IEf && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity; this.zpe), Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 31, "[GameplayAbilityVisionShowNew.OnRemoveEntity] Vision被移除", ["removeType", i]); this.eer(); this.PlayerTagComp?.RemoveTag(GameplayAbilityVisionMisc_1.newShowVisionTag); this.IEf = void 0; GameplayAbilityVisionShowNew.MZo = void 0; this.TEf = void 0; this.kZo = void 0; this.PlayerBuffComp?.RemoveBuff(CANNOT_SHOW_VISION_BUFF_ID, 1, "GameplayAbilityVisionShowNew"); this.dSe(); this.flp())
+            t.CreatureDataId === this.IEf && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity; this.zpe), Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 32, "[GameplayAbilityVisionShowNew.OnRemoveEntity] Vision被移除", ["removeType", i]); this.eer(); this.PlayerTagComp?.RemoveTag(GameplayAbilityVisionMisc_1.newShowVisionTag); this.IEf = void 0; GameplayAbilityVisionShowNew.MZo = void 0; this.TEf = void 0; this.kZo = void 0; this.PlayerBuffComp?.RemoveBuff(CANNOT_SHOW_VISION_BUFF_ID, 1, "GameplayAbilityVisionShowNew"); this.dSe(); this.flp())
         };
         this.M6l = () =>
         {
@@ -94,7 +94,7 @@ class GameplayAbilityVisionShowNew extends GameplayAbilityVisionBase_1.GameplayA
         };
         this.ayg = (i, t) =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 31, "[GameplayAbilityVisionShowNew.OnVisionTagChange] ", ["tagId", i], ["tagExist", t]), -1281364710 === i && (this.xXf || this.MCg) && (t ? (this.xXf?.AddTag(-1281364710); this.MCg = this.xXf) : (this.xXf?.RemoveTag(-1281364710); this.MCg = void 0));
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 32, "[GameplayAbilityVisionShowNew.OnVisionTagChange] ", ["tagId", i], ["tagExist", t]), -1281364710 === i && (this.xXf || this.MCg) && (t ? (this.xXf?.AddTag(-1281364710); this.MCg = this.xXf) : (this.xXf?.RemoveTag(-1281364710); this.MCg = void 0));
             508505238 === i && (this.xXf || this.MCg) && (t ? (this.xXf?.AddTag(508505238); this.MCg = this.xXf) : (this.xXf?.RemoveTag(508505238); this.MCg = void 0))
         }
     }
@@ -141,8 +141,8 @@ class GameplayAbilityVisionShowNew extends GameplayAbilityVisionBase_1.GameplayA
     }
     async wEf(i, t)
     {
-        i = await Net_1.Net.CallAsync(17712, i);
-        return i.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.CreatureController.RemoveEntity(t, "GameplayAbilityVisionShowNew"), GameplayAbilityVisionShowNew.EEf && GameplayAbilityVisionShowNew.EEf.Cancel(), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(i.Q4n, 21698); this.PlayerBuffComp?.RemoveBuff(CANNOT_SHOW_VISION_BUFF_ID, 1, "GameplayAbilityVisionShowNew"); this.dSe()), !0
+        i = await Net_1.Net.CallAsync(26738, i);
+        return i.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.CreatureController.RemoveEntity(t, "GameplayAbilityVisionShowNew"), GameplayAbilityVisionShowNew.EEf && GameplayAbilityVisionShowNew.EEf.Cancel(), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(i.Q4n, 28474); this.PlayerBuffComp?.RemoveBuff(CANNOT_SHOW_VISION_BUFF_ID, 1, "GameplayAbilityVisionShowNew"); this.dSe()), !0
     }
     aZo(i)
     {
@@ -177,7 +177,7 @@ class GameplayAbilityVisionShowNew extends GameplayAbilityVisionBase_1.GameplayA
         });
         i = TimerSystem_1.TimerSystem.Delay(() =>
         {
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 28, "幻象消失材质没有正常结束，被保底");
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 29, "幻象消失材质没有正常结束，被保底");
             i = void 0;
             this.iba()
         }, GameplayAbilityVisionMisc_1.VISION_HIDDEN_DELAY)
@@ -195,7 +195,7 @@ class GameplayAbilityVisionShowNew extends GameplayAbilityVisionBase_1.GameplayA
     {
         var i, t;
         return TimerSystem_1.TimerSystem.Has(this.vDr) && (TimerSystem_1.TimerSystem.Remove(this.vDr); this.vDr = void 0);
-        this.IEf && GameplayAbilityVisionShowNew.MZo && GameplayAbilityVisionShowNew.MZo.Valid ? (t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(); t = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)?.GetComponent(0)?.GetCreatureDataId(), (i = Protocol_1.Aki.Protocol.scs.create()).xKn = [GameplayAbilityVisionShowNew.MZo.CreatureDataId]; i.PKn = Protocol_1.Aki.Protocol.Fks.Proto_RemoveTypeForce; i.r5n = InputDefine_1.SKILL_ID_SHOW_VISION; i.YWn = t, (t = await Net_1.Net.CallAsync(27142, i)).G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 19429), !1) : (this.IEf = void 0; GameplayAbilityVisionShowNew.MZo = void 0; this.TEf = void 0; this.kZo = void 0; this.PlayerBuffComp?.RemoveBuff(CANNOT_SHOW_VISION_BUFF_ID, 1, "GameplayAbilityVisionShowNew"); this.dSe(); this.flp(), !0)) : (this.flp(), !1)
+        this.IEf && GameplayAbilityVisionShowNew.MZo && GameplayAbilityVisionShowNew.MZo.Valid ? (t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(); t = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(t)?.GetComponent(0)?.GetCreatureDataId(), (i = Protocol_1.Aki.Protocol.scs.create()).xKn = [GameplayAbilityVisionShowNew.MZo.CreatureDataId]; i.PKn = Protocol_1.Aki.Protocol.Fks.Proto_RemoveTypeForce; i.r5n = InputDefine_1.SKILL_ID_SHOW_VISION; i.YWn = t, (t = await Net_1.Net.CallAsync(23132, i)).G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 21424), !1) : (this.IEf = void 0; GameplayAbilityVisionShowNew.MZo = void 0; this.TEf = void 0; this.kZo = void 0; this.PlayerBuffComp?.RemoveBuff(CANNOT_SHOW_VISION_BUFF_ID, 1, "GameplayAbilityVisionShowNew"); this.dSe(); this.flp(), !0)) : (this.flp(), !1)
     }
     SetVisionEnable(i)
     {

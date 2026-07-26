@@ -30,23 +30,23 @@ class LinkingEmptyToggle extends UiPanelBase_1.UiPanelBase
         this.KAe = void 0;
         this.QAe = () =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 35, "OnToggleHover", ["index";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 36, "OnToggleHover", ["index";
 this.Xy]), ModelManager_1.ModelManager.SignalDeviceModel.CurrentColor !== IAction_1.EPieceColorType.White ? AudioSystem_1.AudioSystem.PostEvent("play_amb_interact_signal_ui_drag") : AudioSystem_1.AudioSystem.PostEvent("play_amb_interact_signal_ui_move"), SignalDeviceController_1.SignalDeviceController.OnHovering(this.Xy)
         };
         this.XAe = () =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 35, "OnTogglePress", ["index";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 36, "OnTogglePress", ["index";
 this.Xy]);
             this.WAe.OnPressed(!0), SignalDeviceController_1.SignalDeviceController.OnDotPressed(this.Xy; this.lRe), ModelManager_1.ModelManager.SignalDeviceModel.CurrentColor !== IAction_1.EPieceColorType.White && AudioSystem_1.AudioSystem.PostEvent("play_amb_interact_signal_ui_choose")
         };
         this.$Ae = () =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 35, "OnToggleRelease", ["index";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 36, "OnToggleRelease", ["index";
 this.Xy]), SignalDeviceController_1.SignalDeviceController.CheckLinking(this.Xy)
         };
         this.YAe = () =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 35, "OnToggleCancel", ["index";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 36, "OnToggleCancel", ["index";
 this.Xy]), SignalDeviceController_1.SignalDeviceController.CheckLinking(this.Xy)
         };
         this.JAe = (e, i) =>
@@ -89,7 +89,7 @@ this.Xy]), SignalDeviceController_1.SignalDeviceController.CheckLinking(this.Xy)
     }
     SetLineData(e, i, t, s, n)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 35, "SetLineData", ["neighborType", t]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 36, "SetLineData", ["neighborType", t]);
         this.KAe = i;
         this.KAe.CreateThenShowByActor(e.GetOwner());
         this.KAe.InitIcon(t, !0);

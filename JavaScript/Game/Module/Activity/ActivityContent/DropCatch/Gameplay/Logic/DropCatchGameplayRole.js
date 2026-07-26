@@ -70,7 +70,7 @@ class DropCatchGameplayRole
     {
         this.Context = t.Context;
         var i = this.Context.GetProxy().GetGameplayConfig();
-        i ? (this.MoveDirection = 0; this.FacingDirection = 1; this.SkillStartTime = 0; this.SkillState = "Disable"; this.ShieldTime = 0; this.AnimState = "idle_bowl_L"; this.RoleId = t.RoleId, (t = ConfigManager_1.ConfigManager.DropCatchConfig?.GetDropCatchRoleById(this.RoleId)) ? (this.Speed = new DropCatchGameplayAttribute_1.DropCatchGameplayAttribute("RoleSpeed", t.MoveSpeed); this.Energy = 0; this.MaxEnergy = t.MaxEnergy; this.EnergyGetRate = t.EnergyGetRate; this.EnergySelfRecover = t.EnergySelfRecover; this.SkillReduceEnergy = t.SkillReduceEnergy; this.SkillReduceEnergyRateInterval = t.SkillReduceEnergyRateInterval * TimeUtil_1.TimeUtil.InverseMillisecond; this.SkillReduceEnergyRate = t.SkillReduceEnergyRate; this.RolePos.Set(i.RoleBornPos[0], i.RoleBornPos[1]); this.RoleSize.Set(t.RoleSize[0], t.RoleSize[1]); this.BowlSize.Set(t.BowlSize[0], t.BowlSize[1]); this.RoleBoundsOffset.Set(t.RoleSizeBiasNew[0], t.RoleSizeBiasNew[1]); this.BowlBoundsOffset.Set(t.BowlSizeBiasNew[0], t.BowlSizeBiasNew[1]); this.MaxOffsetX = Math.max(this.BowlSize.X; this.RoleSize.X) / 2; this.UpdatePosition(0); this.UpdateBounds()) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "DropCatchRoleById is null, RoleId: " + this.RoleId)) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "GetGameplayConfig is null")
+        i ? (this.MoveDirection = 0; this.FacingDirection = 1; this.SkillStartTime = 0; this.SkillState = "Disable"; this.ShieldTime = 0; this.AnimState = "idle_bowl_L"; this.RoleId = t.RoleId, (t = ConfigManager_1.ConfigManager.DropCatchConfig?.GetDropCatchRoleById(this.RoleId)) ? (this.Speed = new DropCatchGameplayAttribute_1.DropCatchGameplayAttribute("RoleSpeed", t.MoveSpeed); this.Energy = 0; this.MaxEnergy = t.MaxEnergy; this.EnergyGetRate = t.EnergyGetRate; this.EnergySelfRecover = t.EnergySelfRecover; this.SkillReduceEnergy = t.SkillReduceEnergy; this.SkillReduceEnergyRateInterval = t.SkillReduceEnergyRateInterval * TimeUtil_1.TimeUtil.InverseMillisecond; this.SkillReduceEnergyRate = t.SkillReduceEnergyRate; this.RolePos.Set(i.RoleBornPos[0], i.RoleBornPos[1]); this.RoleSize.Set(t.RoleSize[0], t.RoleSize[1]); this.BowlSize.Set(t.BowlSize[0], t.BowlSize[1]); this.RoleBoundsOffset.Set(t.RoleSizeBiasNew[0], t.RoleSizeBiasNew[1]); this.BowlBoundsOffset.Set(t.BowlSizeBiasNew[0], t.BowlSizeBiasNew[1]); this.MaxOffsetX = Math.max(this.BowlSize.X; this.RoleSize.X) / 2; this.UpdatePosition(0); this.UpdateBounds()) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 88, "DropCatchRoleById is null, RoleId: " + this.RoleId)) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 88, "GetGameplayConfig is null")
     }
     OnReadyTick(t)
     {
@@ -152,12 +152,12 @@ class DropCatchGameplayRole
     AddShield(t)
     {
         this.ShieldTime = t * TimeUtil_1.TimeUtil.InverseMillisecond;
-        this.Context.GetProxy().GetGameplayView()?.GetRoleView()?.GetFxView()?.PlayShield(), Log_1.Log.CheckInfo() && Log_1.Log.Info("DropCatch", 87, "添加护盾", ["time", t])
+        this.Context.GetProxy().GetGameplayView()?.GetRoleView()?.GetFxView()?.PlayShield(), Log_1.Log.CheckInfo() && Log_1.Log.Info("DropCatch", 88, "添加护盾", ["time", t])
     }
     RemoveShield()
     {
         this.ShieldTime = 0;
-        this.Context.GetProxy().GetGameplayView()?.GetRoleView()?.GetFxView()?.PlayShieldEnd(), Log_1.Log.CheckInfo() && Log_1.Log.Info("DropCatch", 87, "移除护盾")
+        this.Context.GetProxy().GetGameplayView()?.GetRoleView()?.GetFxView()?.PlayShieldEnd(), Log_1.Log.CheckInfo() && Log_1.Log.Info("DropCatch", 88, "移除护盾")
     }
     UpdateShieldTime(t)
     {

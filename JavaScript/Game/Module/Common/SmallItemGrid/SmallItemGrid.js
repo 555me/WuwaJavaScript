@@ -29,6 +29,7 @@ SmallItemGridLockAndDeprecateComponent_1 = require("./SmallItemGridComponent/Sma
 SmallItemGridLockBlackBigComponent_1 = require("./SmallItemGridComponent/SmallItemGridLockBlackBigComponent");
 SmallItemGridLockBlackComponent_1 = require("./SmallItemGridComponent/SmallItemGridLockBlackComponent");
 SmallItemGridLockComponent_1 = require("./SmallItemGridComponent/SmallItemGridLockComponent");
+SmallItemGridMultiPlayerComponent_1 = require("./SmallItemGridComponent/SmallItemGridMultiPlayerComponent");
 SmallItemGridNewFlagComponent_1 = require("./SmallItemGridComponent/SmallItemGridNewFlagComponent");
 SmallItemGridNotFoundComponent_1 = require("./SmallItemGridComponent/SmallItemGridNotFoundComponent");
 SmallItemGridOrnamentConflictComponent_1 = require("./SmallItemGridComponent/SmallItemGridOrnamentConflictComponent");
@@ -44,6 +45,7 @@ SmallItemGridSelectComponent_1 = require("./SmallItemGridComponent/SmallItemGrid
 SmallItemGridSelectedFlagComponent_1 = require("./SmallItemGridComponent/SmallItemGridSelectedFlagComponent");
 SmallItemGridSkinComponent_1 = require("./SmallItemGridComponent/SmallItemGridSkinComponent");
 SmallItemGridStarReceivableComponent_1 = require("./SmallItemGridComponent/SmallItemGridStarReceivableComponent");
+SmallItemGridTimeFlagComponent_1 = require("./SmallItemGridComponent/SmallItemGridTimeFlagComponent");
 SmallItemGridVisionFetterComponent_1 = require("./SmallItemGridComponent/SmallItemGridVisionFetterComponent");
 SmallItemGridVisionRoleHeadComponent_1 = require("./SmallItemGridComponent/SmallItemGridVisionRoleHeadComponent");
 SmallItemTopRightTagComponent_1 = require("./SmallItemGridComponent/SmallItemTopRightTagComponent");
@@ -69,7 +71,7 @@ class SmallItemGrid extends ItemGridBase_1.ItemGridBase
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UITexture], [2, UE.UIItem], [3, UE.UIText], [4, UE.UISprite], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIExtendToggle], [8, UE.UISprite], [9, UE.UIItem]]
+        this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UITexture], [2, UE.UIItem], [3, UE.UIText], [4, UE.UISprite], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIExtendToggle], [8, UE.UISprite], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UISprite]]
     }
     OnStart()
     {
@@ -152,6 +154,7 @@ class SmallItemGrid extends ItemGridBase_1.ItemGridBase
         this.SetReceivableVisible(i);
         this.SetReceivedVisible(l);
         this.SetNewFlagVisible(n);
+        this.SetTimeFlagVisible(t.IsTimeFlagVisible);
         this.SetNotFoundVisible(r);
         this.SetCoolDown(a);
         this.SetRedDotVisible(t.IsRedDotVisible);
@@ -185,7 +188,8 @@ class SmallItemGrid extends ItemGridBase_1.ItemGridBase
         this.SetVisionFetterGroup(s);
         this.SetRedDotVisible(t.IsRedDotVisible);
         this.Mbt(t);
-        this.SetDoubleRewardVisible(t.IsDoubleRewardVisible ?? !1)
+        this.SetDoubleRewardVisible(t.IsDoubleRewardVisible ?? !1);
+        this.SetMultiPlayerVisible(t.MultiPlayer)
     }
     ApplyCharacterSmallItemGrid(t)
     {
@@ -249,6 +253,7 @@ class SmallItemGrid extends ItemGridBase_1.ItemGridBase
         i = (this.Data = t.Data; this.GetTexture(1));
         o = ConfigManager_1.ConfigManager.InventoryConfig?.GetItemDataTypeByConfigId(t.ItemConfigId);
         t.IsIconHide ? i?.SetUIActive(!1) : t.IconPath ? this.SetTextureByPath(t.IconPath, i) : 13 === o ? this.eV1(e) : 17 === o ? this.Ehm(e) : 21 === o ? this.aCg(e) : this.UTt(e);
+        this.SetIconSprite(t.SpriteIconPath);
         this.SetItemQuality(t);
         this.dal(t);
         this.RefreshTopRightText(t);
@@ -437,10 +442,15 @@ class SmallItemGrid extends ItemGridBase_1.ItemGridBase
     {
         this.RefreshComponent(SmallItemGridRoleHeadComponent_1.SmallItemGridRoleHeadComponent, void 0 !== t, t)
     }
+    SetIconSprite(t)
+    {
+        var e = this.GetSprite(11);
+        void 0 === t || "" === t ? e?.SetUIActive(!1) : (this.SetSpriteByPath(t, e, !1), e?.SetUIActive(!0))
+    }
     SetItemQuality(t)
     {
         var e = ConfigManager_1.ConfigManager.InventoryConfig?.GetItemDataTypeByConfigId(t.ItemConfigId);
-        10 === e || 11 === e || 14 === e || 18 === e ? this.SetSkinQualityByParameters(t) : 13 === e ? this.JO1(t) : 17 === e ? this.ccm(t) : 29 === e || 30 === e ? this.t$p(t) : (this.SetSkinQuality(void 0); this.jpl(t))
+        10 === e || 11 === e || 14 === e || 18 === e ? this.SetSkinQualityByParameters(t) : 13 === e ? this.JO1(t) : 17 === e ? this.ccm(t) : 29 === e || 30 === e ? this.s$p(t) : (this.SetSkinQuality(void 0); this.jpl(t))
     }
     SetSkinQualityByParameters(t)
     {
@@ -484,7 +494,7 @@ class SmallItemGrid extends ItemGridBase_1.ItemGridBase
         i = this.GetSprite(0);
         !t || !t.ItemConfigId || t.IsQualityHidden ? i.SetUIActive(!1) : (this.nwt !== t.ItemConfigId && (this.nwt = t.ItemConfigId; e = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryItem(t.ItemConfigId); e = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryQuality(e.QualityId)[t.QualityType ?? "BackgroundSprite"] ?? ModelManager_1.ModelManager.SmallItemGridModel.DefaultQualitySpritePath; this.SetSpriteByPath(e, i, !1)); i.SetUIActive(!0))
     }
-    t$p(t)
+    s$p(t)
     {
         var e;
         t && t.ItemConfigId && (e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t.ItemConfigId)) ? this.Wtd(t.IsQualityHidden, t.QualityId ?? e.QualityId, t.ItemConfigId, t.QualityIcon, t.QualityType ?? "TypeAGridQualitySpritePath") : this.GetSprite(0).SetUIActive(!1)
@@ -531,6 +541,10 @@ class SmallItemGrid extends ItemGridBase_1.ItemGridBase
     SetNewFlagVisible(t)
     {
         this.RefreshComponent(SmallItemGridNewFlagComponent_1.SmallItemGridNewFlagComponent, t, t)
+    }
+    SetTimeFlagVisible(t)
+    {
+        this.RefreshComponent(SmallItemGridTimeFlagComponent_1.SmallItemGridTimeFlagComponent, t, t)
     }
     SetRedDotVisible(t)
     {
@@ -636,6 +650,10 @@ class SmallItemGrid extends ItemGridBase_1.ItemGridBase
     SetLeftTopIconVisible(t)
     {
         this.RefreshComponent(SmallItemGridLeftTopIconComponent_1.SmallItemGridLeftTopIconComponent, void 0 !== t, t)
+    }
+    SetMultiPlayerVisible(t)
+    {
+        this.RefreshComponent(SmallItemGridMultiPlayerComponent_1.SmallItemGridMultiPlayerComponent, void 0 !== t && 0 < t.Players.length, t)
     }
     SetItemQualityByPath(t)
     {

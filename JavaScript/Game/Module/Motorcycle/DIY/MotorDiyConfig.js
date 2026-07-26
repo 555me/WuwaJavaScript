@@ -14,6 +14,8 @@ MotorGeneralPreviewById_1 = require("../../../../Core/Define/ConfigQuery/MotorGe
 MotorLoadProjectAll_1 = require("../../../../Core/Define/ConfigQuery/MotorLoadProjectAll");
 MotorLoadProjectById_1 = require("../../../../Core/Define/ConfigQuery/MotorLoadProjectById");
 MotorQualityByQualityId_1 = require("../../../../Core/Define/ConfigQuery/MotorQualityByQualityId");
+MotorSceneAll_1 = require("../../../../Core/Define/ConfigQuery/MotorSceneAll");
+MotorSceneById_1 = require("../../../../Core/Define/ConfigQuery/MotorSceneById");
 MotorSkinAll_1 = require("../../../../Core/Define/ConfigQuery/MotorSkinAll");
 MotorSkinById_1 = require("../../../../Core/Define/ConfigQuery/MotorSkinById");
 MotorStickerById_1 = require("../../../../Core/Define/ConfigQuery/MotorStickerById");
@@ -24,11 +26,20 @@ class MotorDiyConfig extends ConfigBase_1.ConfigBase
     GetAllMotorSkinList()
     {
         var o = MotorSkinAll_1.configMotorSkinAll.GetConfigList();
-        return void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 43, "MotorSkin表无效All"), []) : o
+        return void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 44, "MotorSkin表无效All"), []) : o
     }
     GetMotorSkinConfig(o)
     {
         return MotorSkinById_1.configMotorSkinById.GetConfig(o)
+    }
+    GetAllMotorSceneList()
+    {
+        var o = MotorSceneAll_1.configMotorSceneAll.GetConfigList();
+        return void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 44, "MotorScene表无效All"), []) : o
+    }
+    GetMotorSceneConfig(o)
+    {
+        return MotorSceneById_1.configMotorSceneById.GetConfig(o)
     }
     GetMotorStickerPartConfig(o)
     {
@@ -65,7 +76,7 @@ class MotorDiyConfig extends ConfigBase_1.ConfigBase
     GetAllMotorPresetList()
     {
         var o = MotorLoadProjectAll_1.configMotorLoadProjectAll.GetConfigList();
-        return void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 43, "MotorLoadProject表无效All"), []) : o
+        return void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 44, "MotorLoadProject表无效All"), []) : o
     }
     GetMotorPresetConfig(o)
     {

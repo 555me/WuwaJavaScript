@@ -160,11 +160,11 @@ class MovingShotManager
         {
             case IAction_1.EShowTalkCameraMotionType.Preset:
                 var i = t;
-                StringUtils_1.StringUtils.IsEmpty(i.Sequence) || this.$pt.Play(i.Sequence, !0), i.CamShake && this.MYi.Play(i.CamShake), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "剧情预设运镜开始", ["path", i.Sequence], ["shake", i.CamShake?.CameraShakeBp]);
+                StringUtils_1.StringUtils.IsEmpty(i.Sequence) || this.$pt.Play(i.Sequence, !0), i.CamShake && this.MYi.Play(i.CamShake), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "剧情预设运镜开始", ["path", i.Sequence], ["shake", i.CamShake?.CameraShakeBp]);
                 break;
             case IAction_1.EShowTalkCameraMotionType.Tween:
                 i = t;
-                this.vYi.Play(i), i.CamShake && this.MYi.Play(i.CamShake), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "剧情插值运镜开始", ["shake", i.CamShake?.CameraShakeBp])
+                this.vYi.Play(i), i.CamShake && this.MYi.Play(i.CamShake), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "剧情插值运镜开始", ["shake", i.CamShake?.CameraShakeBp])
         }
     }
     Stop()

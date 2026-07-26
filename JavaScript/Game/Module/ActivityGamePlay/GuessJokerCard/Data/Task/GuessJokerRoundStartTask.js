@@ -25,7 +25,7 @@ class GuessJokerRoundStartTask extends GuessJokerTaskBase_1.GuessJokerTaskBase
         const s = ModelManager_1.ModelManager.GuessJokerGamePlayModel?.GetGamePlayView();
         if (s)
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, `回合开始：${this.hLf} 白板变化：` + this.lLf);
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 79, `回合开始：${this.hLf} 白板变化：` + this.lLf);
             const o = void 0 !== ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetBlankCardData();
             ModelManager_1.ModelManager.GuessJokerGamePlayModel.NextRound(), 0 < this.lLf && o && (e = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetBlankCardData()) && e.ChangeBlankValue(this.lLf);
             var e = [];

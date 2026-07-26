@@ -14,12 +14,12 @@ class ViewModelBase
     }
     SetData(e, t, a)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomArena", 75, `SetData ${e}, ` + t);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomArena", 76, `SetData ${e}, ` + t);
         this.DataMap.set(e, t), a || this.Notify(e)
     }
     GetData(e)
     {
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomArena", 75, `GetData ${e}, ` + this.DataMap.get(e));
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomArena", 76, `GetData ${e}, ` + this.DataMap.get(e));
         this.DataMap.get(e)
     }
     Bind(e)

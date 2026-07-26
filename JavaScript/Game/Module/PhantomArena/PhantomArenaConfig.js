@@ -201,13 +201,13 @@ class PhantomArenaConfig extends ConfigBase_1.ConfigBase
     GetPhantomBattleMasterLevelConfigById(t)
     {
         var e = PhantomBattleMasterLevelById_1.configPhantomBattleMasterLevelById.GetConfig(t);
-        return e || Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 75, "获取召唤师等级配置失败", ["ConfigId", t]), e
+        return e || Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 76, "获取召唤师等级配置失败", ["ConfigId", t]), e
     }
     GetPhantomBattleMasterLevelByLevelAndActivityId(t, e)
     {
         for (const a of PhantomBattleMasterLevelAll_1.configPhantomBattleMasterLevelAll.GetConfigList())
             if (a.Level === t && a.ActivityId === e) return a;
-        Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 71, "获取召唤师等级配置失败", ["level", t], ["activityId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 72, "获取召唤师等级配置失败", ["level", t], ["activityId", e])
     }
     GetPhantomBattleMasterLevelConfigByActivityId(t)
     {
@@ -219,12 +219,12 @@ class PhantomArenaConfig extends ConfigBase_1.ConfigBase
     {
         for (const a of PhantomBattleMasterLevelAll_1.configPhantomBattleMasterLevelAll.GetConfigList())
             if (a.ActivityId === t && a.Level === e) return a;
-        Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 75, "获取召唤师等级配置失败", ["ActivityId", t], ["Level", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 76, "获取召唤师等级配置失败", ["ActivityId", t], ["Level", e])
     }
     GetPhantomBattleChallengeIdListByGymId(t, e)
     {
         var a = PhantomBattleChallengeByActivityGymId_1.configPhantomBattleChallengeByActivityGymId.GetConfigList(t, e);
-        if (!a || a.length <= 0) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhantomArena", 75, "获取道馆的挑战列表失败，请检查PhantomBattleChallenge表", ["ActivityId", t], ["GymId", e]), [];
+        if (!a || a.length <= 0) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhantomArena", 76, "获取道馆的挑战列表失败，请检查PhantomBattleChallenge表", ["ActivityId", t], ["GymId", e]), [];
         var r = [];
         for (const n of a) r.push(n.Id);
         return r
@@ -232,17 +232,17 @@ class PhantomArenaConfig extends ConfigBase_1.ConfigBase
     GetPhantomBattleCardRewardById(t)
     {
         t = PhantomBattleCardRewardById_1.configPhantomBattleCardRewardById.GetConfig(t);
-        return t || Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 75, "获取卡牌奖励列表失败，请检查PhantomBattleCardReward表", ["ConfigId", t]), t
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 76, "获取卡牌奖励列表失败，请检查PhantomBattleCardReward表", ["ConfigId", t]), t
     }
     GetPhantomBattleBadgeRewardById(t)
     {
         t = PhantomBattleBadgeRewardById_1.configPhantomBattleBadgeRewardById.GetConfig(t);
-        return t || Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 75, "获取卡牌奖励列表失败，请检查PhantomBattleBadgeReward表", ["ConfigId", t]), t
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 76, "获取卡牌奖励列表失败，请检查PhantomBattleBadgeReward表", ["ConfigId", t]), t
     }
     GetPhantomBattleCardRewardIdList(t)
     {
         var e = PhantomBattleCardRewardByActivityId_1.configPhantomBattleCardRewardByActivityId.GetConfigList(t);
-        if (!e || e.length <= 0) return Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 75, "获取卡牌奖励列表失败，请检查PhantomBattleCardReward表", ["ActivityId", t]), [];
+        if (!e || e.length <= 0) return Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 76, "获取卡牌奖励列表失败，请检查PhantomBattleCardReward表", ["ActivityId", t]), [];
         var a = [];
         for (const r of e.slice().sort(this.ttu)) a.push(r.Id);
         return a
@@ -250,7 +250,7 @@ class PhantomArenaConfig extends ConfigBase_1.ConfigBase
     GetPhantomBattleBadgeRewardIdList(t)
     {
         var e = PhantomBattleBadgeRewardByActivityId_1.configPhantomBattleBadgeRewardByActivityId.GetConfigList(t);
-        if (!e || e.length <= 0) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhantomArena", 75, "获取卡牌奖励列表失败，请检查PhantomBattleBadgeReward表", ["ActivityId", t]), [];
+        if (!e || e.length <= 0) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhantomArena", 76, "获取卡牌奖励列表失败，请检查PhantomBattleBadgeReward表", ["ActivityId", t]), [];
         var a = [];
         for (const r of e.slice().sort(this.ttu)) a.push(r.Id);
         return a

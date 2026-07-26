@@ -62,7 +62,7 @@ class FriendItem extends GridProxyAbstract_1.GridProxyAbstract
         this.I8t = () =>
         {
             var e;
-            ModelManager_1.ModelManager.FriendModel.GetSelectedPlayerOrItemInstance(this.FriendInstanceId)?.Debug || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Friend", 27, "点击拒绝添加好友"), (e = this.f8t()) ? (this.C8t = []; this.C8t.push(e.PlayerId), FriendController_1.FriendController.RequestFriendApplyHandle(this.C8t, Protocol_1.Aki.Protocol.A6s.Proto_Reject)) : (FriendController_1.FriendController.LocalRemoveApplicationFriend(this.FriendInstanceId), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("FriendRequestOutOfDate")))
+            ModelManager_1.ModelManager.FriendModel.GetSelectedPlayerOrItemInstance(this.FriendInstanceId)?.Debug || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Friend", 28, "点击拒绝添加好友"), (e = this.f8t()) ? (this.C8t = []; this.C8t.push(e.PlayerId), FriendController_1.FriendController.RequestFriendApplyHandle(this.C8t, Protocol_1.Aki.Protocol.A6s.Proto_Reject)) : (FriendController_1.FriendController.LocalRemoveApplicationFriend(this.FriendInstanceId), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("FriendRequestOutOfDate")))
         };
         this.T8t = () =>
         {
@@ -155,7 +155,7 @@ this.R8t]]
         this.G8t();
         this.N8t();
         this.O8t();
-        this.wA0();
+        this.sU0();
         this.sPa()
     }
     N8t()
@@ -239,7 +239,7 @@ this.R8t]]
     {
         !ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() || "" !== this.f8t()?.GetSdkUserId() ? this.GetItem(19)?.SetUIActive(!1) : this.GetItem(19)?.SetUIActive(!0)
     }
-    wA0()
+    sU0()
     {
         var e;
         ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() ? (e = "" !== this.f8t()?.GetSdkUserId(); this.GetTexture(17)?.SetUIActive(e); this.GetText(18)?.SetUIActive(e), e && (e = this.f8t()?.GetSdkOnlineId() ?? ""; this.GetText(18)?.SetText(e)); e = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyLogoTexturePath("40"); this.SetTextureByPath(e; this.GetTexture(17)); e = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyTextColor(1); this.GetText(18)?.SetColor(UE.Color.FromHex(e))) : (this.GetTexture(17)?.SetUIActive(!1); this.GetText(18)?.SetUIActive(!1))

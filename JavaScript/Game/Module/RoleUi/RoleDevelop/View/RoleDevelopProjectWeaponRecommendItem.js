@@ -23,26 +23,26 @@ class RoleDevelopProjectWeaponRecommendItem extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.Pe = void 0;
-        this.GVp = void 0;
+        this.HVp = void 0;
         this.A1d = void 0;
         this.D1d = void 0;
         this.s4e = void 0;
-        this.qVp = void 0;
+        this.VVp = void 0;
         this.oad = () =>
         {
-            this.qVp?.()
+            this.VVp?.()
         };
         this.y8i = () =>
         {
             var e;
             this.Pe && ModelManager_1.ModelManager.RoleModel.IsRoleOwned(this.Pe.GetId()) && 0 < (e = RoleDevelopUtil_1.RoleDevelopUtil.GetHotWeaponGachaIds(this.Pe.GetId(), !0)).length && UiManager_1.UiManager.OpenView("GachaMainView", e[0])
         };
-        this.OVp = () =>
+        this.jVp = () =>
         {
             var e, t;
             this.Pe && (t = this.Pe.GetDevelopRoleData().GetWeaponInstance()) && (e = t.GetIncId() ?? 0; t = t.GetItemId(), 0 < e ? ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemUid(e, t) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(t))
         };
-        this.FVp = () =>
+        this.$Vp = () =>
         {
             var e;
             this.Pe && (e = this.Pe.GetDevelopRoleData().GetWeaponInstance()) && (e = e.GetIncId(), RoleDevelopUtil_1.RoleDevelopUtil.OpenWeaponReplaceView(this.Pe.GetId(), e), ControllerHolder_1.ControllerHolder.RoleController.LogRoleDevelopClick(this.Pe.GetId(), 2, 6))
@@ -61,14 +61,14 @@ this.y8i]]
     }
     async OnBeforeStartAsync()
     {
-        this.NVp();
+        this.WVp();
         this.dAn(), await this.Oa1()
     }
-    NVp()
+    WVp()
     {
-        this.GVp = new SmallItemGrid_1.SmallItemGrid;
-        this.GVp.Initialize(this.GetItem(3).GetOwner());
-        this.GVp.BindOnExtendToggleClicked(this.OVp)
+        this.HVp = new SmallItemGrid_1.SmallItemGrid;
+        this.HVp.Initialize(this.GetItem(3).GetOwner());
+        this.HVp.BindOnExtendToggleClicked(this.jVp)
     }
     dAn()
     {
@@ -78,16 +78,16 @@ this.y8i]]
     {
         this.A1d = new ButtonItem_1.ButtonItem, await this.A1d.CreateThenShowByActorAsync(this.GetItem(7).GetOwner());
         this.A1d.SetLocalTextNew("RoleProject_Button04");
-        this.A1d.SetFunction(this.FVp);
+        this.A1d.SetFunction(this.$Vp);
         this.D1d = new ButtonItem_1.ButtonItem, await this.D1d.CreateThenShowByActorAsync(this.GetItem(8).GetOwner());
         this.D1d.SetLocalTextNew("RoleProject_Button04");
-        this.D1d.SetFunction(this.FVp)
+        this.D1d.SetFunction(this.$Vp)
     }
     RefreshByData(e)
     {
         this.Pe = e;
         this.qfo();
-        this.jVp();
+        this.XVp();
         this.v4e()
     }
     qfo()
@@ -101,7 +101,7 @@ this.y8i]]
             this.GetItem(11).SetUIActive(e)
         }
     }
-    jVp()
+    XVp()
     {
         var e, t;
         this.Pe && (t = this.Pe.GetDevelopRoleData(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4); t.GetWeaponName()), ModelManager_1.ModelManager.RoleModel.IsRoleOwned(this.Pe.GetId()) ? (e = (t = t.GetWeaponInstance()).GetItemId(), ModelManager_1.ModelManager.WeaponModel.IsWeaponHighQuality(t) ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "RoleProject_Tips01") : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "RoleProject_Tips08"); t = {
@@ -110,7 +110,7 @@ this.y8i]]
             BottomTextId: "Text_LevelShow_Text",
             BottomTextParameter: [t.GetLevel()],
             Data: this.Pe
-        }; this.GVp.Apply(t); this.GetItem(6).SetUIActive(!0); t = RoleDevelopUtil_1.RoleDevelopUtil.GetHotWeaponGachaIds(e, !0); this.GetButton(12).RootUIComp.SetUIActive(0 < t.length)) : (e = this.Pe.GetProjectData().GetWeaponType(); t = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevWeaponItemConfig(e); this.GVp.SetIconByPath(t.WeaponTypeIcon); this.GVp.SetBottomTextVisible(!1); this.GVp.SetQuality(); this.GetText(5).SetUIActive(!1); this.GetItem(6).SetUIActive(!1); this.GetButton(12).RootUIComp.SetUIActive(!1)); this.A1d.SetUiActive(!0); this.D1d.SetUiActive(!1))
+        }; this.HVp.Apply(t); this.GetItem(6).SetUIActive(!0); t = RoleDevelopUtil_1.RoleDevelopUtil.GetHotWeaponGachaIds(e, !0); this.GetButton(12).RootUIComp.SetUIActive(0 < t.length)) : (e = this.Pe.GetProjectData().GetWeaponType(); t = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevWeaponItemConfig(e); this.HVp.SetIconByPath(t.WeaponTypeIcon); this.HVp.SetBottomTextVisible(!1); this.HVp.SetQuality(); this.GetText(5).SetUIActive(!1); this.GetItem(6).SetUIActive(!1); this.GetButton(12).RootUIComp.SetUIActive(!1)); this.A1d.SetUiActive(!0); this.D1d.SetUiActive(!1))
     }
     v4e()
     {
@@ -139,7 +139,7 @@ this.y8i]]
     }
     SetClickSwitchCallback(e)
     {
-        this.qVp = e
+        this.VVp = e
     }
 }
 exports.RoleDevelopProjectWeaponRecommendItem = RoleDevelopProjectWeaponRecommendItem;

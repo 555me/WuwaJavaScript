@@ -21,8 +21,8 @@ class WheelTowerMedalDetailView extends UiViewBase_1.UiViewBase
     {
         super(...arguments);
         this.lqe = void 0;
-        this.Qyv = void 0;
-        this.Xyv = void 0;
+        this.VPv = void 0;
+        this.HPv = void 0;
         this.AMo = () =>
         {
             this.CloseMe()
@@ -38,7 +38,7 @@ class WheelTowerMedalDetailView extends UiViewBase_1.UiViewBase
         {
             var e = this.OpenParam;
             e = ModelManager_1.ModelManager.WheelTowerModel?.GetMedalGroupData(e.GroupId);
-            e && (0 === e.CycleId ? UiManager_1.UiManager.OpenView("WheelTowerSeasonRewardView") : UiManager_1.UiManager.OpenView("WheelTowerPrepareView"); this.Yyv(e); this.CloseMe())
+            e && (0 === e.CycleId ? UiManager_1.UiManager.OpenView("WheelTowerSeasonRewardView") : UiManager_1.UiManager.OpenView("WheelTowerPrepareView"); this.jPv(e); this.CloseMe())
         }
     }
     OnRegisterComponent()
@@ -56,7 +56,7 @@ this.Mxl]]
         var e;
         i = this.OpenParam;
         t = ModelManager_1.ModelManager.WheelTowerModel?.GetMedalGroupData(i.GroupId);
-        t && (this.mGe(t); this.Wjt(t); this.cGu(t), await this.Esv(t); e = t.CycleId; this.Qyv?.SetUiActive(0 === e); this.Xyv?.SetUiActive(0 !== e); 0 === e ? this.Qyv?.Refresh(t, i.Index) : this.Xyv?.Refresh(t); this.zyv(t))
+        t && (this.mGe(t); this.Wjt(t); this.cGu(t), await this.$av(t); e = t.CycleId; this.VPv?.SetUiActive(0 === e); this.HPv?.SetUiActive(0 !== e); 0 === e ? this.VPv?.Refresh(t, i.Index) : this.HPv?.Refresh(t); this.$Pv(t))
     }
     mGe(e)
     {
@@ -68,7 +68,7 @@ this.Mxl]]
     Wjt(i)
     {
         var e = 0 === i.CycleId;
-        t = this.Isv(i);
+        t = this.Wav(i);
         r = i.CompleteTime;
         r = (r && this.GetText(8)?.SetText(TimeUtil_1.TimeUtil.DateFormat4String(r)); this.GetItem(7)?.SetUIActive(0 !== r), e);
         e = !e;
@@ -90,28 +90,28 @@ this.Mxl]]
     }
     cGu(e)
     {
-        var i = this.Isv(e);
+        var i = this.Wav(e);
         this.GetButton(13)?.RootUIComp.SetUIActive(i);
         this.GetButton(14)?.RootUIComp.SetUIActive(i && !e.IsMaxLevel)
     }
-    async Esv(e)
+    async $av(e)
     {
-        this.Qyv = new WheelTowerMedalDetailItem_1.WheelTowerSeasonMedalDetailItem, await this.Qyv.CreateByActorAsync(this.GetItem(2).GetOwner());
-        this.Xyv = new WheelTowerMedalDetailItem_1.WheelTowerStageMedalDetailItem, await this.Xyv.CreateByActorAsync(this.GetItem(1).GetOwner())
+        this.VPv = new WheelTowerMedalDetailItem_1.WheelTowerSeasonMedalDetailItem, await this.VPv.CreateByActorAsync(this.GetItem(2).GetOwner());
+        this.HPv = new WheelTowerMedalDetailItem_1.WheelTowerStageMedalDetailItem, await this.HPv.CreateByActorAsync(this.GetItem(1).GetOwner())
     }
-    Isv(e)
+    Wav(e)
     {
         var i = ModelManager_1.ModelManager.WheelTowerModel.ActivityData.GetCurrentSeasonId();
         return e.SeasonId === i
     }
-    zyv(e)
+    $Pv(e)
     {
         var i = new LogReportDefine_1.NewTowerClickMedalEvent;
         i.i_activity_id = ModelManager_1.ModelManager.WheelTowerModel.ActivityData.Id;
         i.i_season_id = e.SeasonId;
         i.i_item_id = 0 !== e.CurrentMedalId ? e.CurrentMedalId : e.NextMedalId, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(i)
     }
-    Yyv(e)
+    jPv(e)
     {
         var i = new LogReportDefine_1.NewTowerClickMedalSkipEvent;
         i.i_activity_id = ModelManager_1.ModelManager.WheelTowerModel.ActivityData.Id;

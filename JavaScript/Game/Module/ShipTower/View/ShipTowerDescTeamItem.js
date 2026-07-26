@@ -88,7 +88,7 @@ this.IA_]]
         t = ModelManager_1.ModelManager.ShipTowerModel.GetStageDataById(i);
         this.GetItem(17).SetUIActive(t.IsQuickPass);
         this.UpdateRoleList();
-        this.UpdateBuff(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69; this.constructor.name, ["Refresh";
+        this.UpdateBuff(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 70; this.constructor.name, ["Refresh";
 this.fGt])
     }
     SetTeamToggleIsSelect(e)

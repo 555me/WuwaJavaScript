@@ -62,7 +62,7 @@ e.GetPbDataId()]), !1)
     }
     OnActivate()
     {
-        return EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.m1n) ? Log_1.Log.CheckError() && Log_1.Log.Error("Temp", 31, "SceneItemTreasureBoxComponent.OnActivate: 重复添加事件", ["PbDataId";
+        return EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.m1n) ? Log_1.Log.CheckError() && Log_1.Log.Error("Temp", 32, "SceneItemTreasureBoxComponent.OnActivate: 重复添加事件", ["PbDataId";
 this.Entity.GetComponent(0)?.GetPbDataId()]) : EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.m1n);
         2 === this._cn && (EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemLockPropChange; this.Ccn), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStatePreChange; this.dcn));
         this.ucn = void 0;

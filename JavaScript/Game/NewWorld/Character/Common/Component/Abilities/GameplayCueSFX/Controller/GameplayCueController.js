@@ -15,7 +15,7 @@ class GameplayCueController
     {
         var t = GameplayCueById_1.configGameplayCueById.GetConfig(e);
         if (t) return t;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 28, "无法找到Cue配置！", ["cueId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 29, "无法找到Cue配置！", ["cueId", e])
     }
     static GenerateHandle()
     {

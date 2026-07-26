@@ -30,12 +30,12 @@ class PawnTurnActionController
         this.OnTurnToInteractTargetEndHandle = void 0;
         this.Xrr = () =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pawn", 50, "转身开始", ["PbDataId";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pawn", 51, "转身开始", ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()])
         };
         this.$rr = () =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pawn", 50, "转身结束", ["PbDataId";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pawn", 51, "转身结束", ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()]);
             this.RemoveEvents();
             this.OnTurnEndHandle && this.OnTurnEndHandle()
@@ -79,7 +79,7 @@ this.Hte?.CreatureData.GetPbDataId()]);
                         e = e.SubtractionEqual(i.ActorLocationProxy);
                         s = (e.Z = 0, e.Normalize(), e.ToOrientationRotator(MathUtils_1.MathUtils.CommonTempRotator), MathUtils_1.MathUtils.GetAngleByVectorDot(s, e));
                         if (s < TURN_ANGLE_MAX) o && o.SightTarget(t, 3);
-                        this.OnTurnToInteractTargetEndHandle && this.OnTurnToInteractTargetEndHandle(), Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "[PawnTurnActionController.TurnToInteractTarget][交互转身] 夹角小于阈值，转头不转身", ["PbDataID";
+                        this.OnTurnToInteractTargetEndHandle && this.OnTurnToInteractTargetEndHandle(), Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 51, "[PawnTurnActionController.TurnToInteractTarget][交互转身] 夹角小于阈值，转头不转身", ["PbDataID";
 this.Hte?.CreatureData.GetPbDataId()], ["Angle", s], ["TurnAngleMax", TURN_ANGLE_MAX], ["CurRot", i.ActorRotationProxy], ["CurInputRot", i.InputRotatorProxy], ["TarRot", MathUtils_1.MathUtils.CommonTempRotator]);
                         else
                         {
@@ -92,17 +92,17 @@ this.Hte?.CreatureData.GetPbDataId()], ["Angle", s], ["TurnAngleMax", TURN_ANGLE
                                 TargetLocation: e
                             });
                             this.OnTurnEndHandle = this.Yrr;
-                            this.AddEvents(), Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "[PawnTurnActionController.TurnToInteractTarget][交互转身] 添加转身监听事件", ["PbDataID";
+                            this.AddEvents(), Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 51, "[PawnTurnActionController.TurnToInteractTarget][交互转身] 添加转身监听事件", ["PbDataID";
 this.Hte?.CreatureData.GetPbDataId()]);
                             this.Krr = !0
                         }
                     }
                 }
         else this.OnTurnToInteractTargetEndHandle && this.OnTurnToInteractTargetEndHandle();
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("NPC", 50, "[PawnTurnActionController.TurnToInteractTarget][交互转身] MoveComp不合法", ["PbDataID";
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("NPC", 51, "[PawnTurnActionController.TurnToInteractTarget][交互转身] MoveComp不合法", ["PbDataID";
 this.Hte?.CreatureData.GetPbDataId()]);
         this.OnTurnToInteractTargetEndHandle && this.OnTurnToInteractTargetEndHandle();
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("NPC", 50, "[PawnTurnActionController.TurnToInteractTarget][交互转身] NeedTurn为False", ["PbDataID";
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("NPC", 51, "[PawnTurnActionController.TurnToInteractTarget][交互转身] NeedTurn为False", ["PbDataID";
 this.Hte?.CreatureData.GetPbDataId()]);
         this.OnTurnToInteractTargetEndHandle && this.OnTurnToInteractTargetEndHandle()
     }
@@ -129,7 +129,7 @@ this.Hte?.CreatureData.GetPbDataId()]);
                             Direction: this.vir
                         });
                         this.OnTurnEndHandle = this.zrr;
-                        this.AddEvents(), Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "[PawnTurnActionController.TurnToDefaultForward][结束交互转身] 添加转身监听事件", ["PbDataID";
+                        this.AddEvents(), Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 51, "[PawnTurnActionController.TurnToDefaultForward][结束交互转身] 添加转身监听事件", ["PbDataID";
 this.Hte?.CreatureData.GetPbDataId()])
                     }
                     this.Krr = !1
@@ -137,13 +137,13 @@ this.Hte?.CreatureData.GetPbDataId()])
             else this.OnTurnToDefaultForwardEndHandle && this.OnTurnToDefaultForwardEndHandle();
             else this.OnTurnToDefaultForwardEndHandle && this.OnTurnToDefaultForwardEndHandle()
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("NPC", 50, "[PawnTurnActionController.TurnToDefaultForward][结束交互转身] MoveComp不合法", ["PbDataID";
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("NPC", 51, "[PawnTurnActionController.TurnToDefaultForward][结束交互转身] MoveComp不合法", ["PbDataID";
 this.Hte?.CreatureData.GetPbDataId()]);
         this.OnTurnToDefaultForwardEndHandle && this.OnTurnToDefaultForwardEndHandle()
     }
     UpdateDefaultDirect(t)
     {
-        this.vir.DeepCopy(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "[PawnTurnActionController.UpdateDefaultDirect]更新默认朝向", ["PbDataID";
+        this.vir.DeepCopy(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 51, "[PawnTurnActionController.UpdateDefaultDirect]更新默认朝向", ["PbDataID";
 this.Hte?.CreatureData.GetPbDataId()], ["NewDirect", t])
     }
     Dispose()

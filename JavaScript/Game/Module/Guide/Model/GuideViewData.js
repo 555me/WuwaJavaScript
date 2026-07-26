@@ -60,11 +60,11 @@ this.OQt.Id]);
     }
     SetAttachedUiItem(t)
     {
-        4 !== this.OQt.Config.ContentType ? Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, `引导步骤 ${this.OQt.Id} 的界面类型不是聚焦引导, 无法添加依附的Ui节点`) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "聚焦引导找到AttachedUiItem", ["Name", t?.GetDisplayName()]); this.mzt = t)
+        4 !== this.OQt.Config.ContentType ? Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, `引导步骤 ${this.OQt.Id} 的界面类型不是聚焦引导, 无法添加依附的Ui节点`) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "聚焦引导找到AttachedUiItem", ["Name", t?.GetDisplayName()]); this.mzt = t)
     }
     SetAttachedUiItemForShow(t)
     {
-        4 !== this.OQt.Config.ContentType ? Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, `引导步骤 ${this.OQt.Id} 的界面类型不是聚焦引导, 无法添加依附的Ui节点(显示用)`) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "聚焦引导找到AttachedUiItemForShow", ["Name", t?.GetDisplayName()]); this.dzt = t)
+        4 !== this.OQt.Config.ContentType ? Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, `引导步骤 ${this.OQt.Id} 的界面类型不是聚焦引导, 无法添加依附的Ui节点(显示用)`) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "聚焦引导找到AttachedUiItemForShow", ["Name", t?.GetDisplayName()]); this.dzt = t)
     }
     SetMultiAttachItems(t)
     {

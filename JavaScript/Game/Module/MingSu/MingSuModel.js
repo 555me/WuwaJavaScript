@@ -49,9 +49,9 @@ class MingSuModel extends ModelBase_1.ModelBase
     }
     InitData()
     {
-        this.cD0();
-        this.dD0();
-        this.mD0()
+        this.WD0();
+        this.KD0();
+        this.QD0()
     }
     IsIdInDragonPoolCompositeRewardIdSet(e)
     {
@@ -113,30 +113,30 @@ class MingSuModel extends ModelBase_1.ModelBase
         this.RefreshDragonPoolLevel(e.k7n, e.F6n);
         this.RefreshDragonPoolHadCoreCount(e.k7n, e.KSs)
     }
-    cD0()
+    WD0()
     {
         var e = DragonPoolAll_1.configDragonPoolAll.GetConfigList();
         if (e)
             for (const r of e)
             {
-                var t = this.gD0(r.Id);
+                var t = this.XD0(r.Id);
                 this.wbi.set(r.Id, t)
             }
-        else Log_1.Log.CheckDebug() && Log_1.Log.Debug("MingSuTi", 58, "龙池配置读取失败", ["dragonPoolConfigList", e])
+        else Log_1.Log.CheckDebug() && Log_1.Log.Debug("MingSuTi", 59, "龙池配置读取失败", ["dragonPoolConfigList", e])
     }
-    dD0()
+    KD0()
     {
         var e = ConfigManager_1.ConfigManager.CollectItemConfig.GetIsDragonPoolCompositeRewardIdList();
         if (void 0 !== e)
             for (const t of e) this.U$C.add(t)
     }
-    mD0()
+    QD0()
     {
         var e = ConfigManager_1.ConfigManager.CollectItemConfig.GetAllDragonPoolConfigList();
         if (void 0 !== e)
             for (const t of e) this.nHf.add(t.CoreId)
     }
-    gD0(e)
+    XD0(e)
     {
         return new(e === MingSuDefine_1.DARK_COAST_POOL_CONFIG_ID ? DarkCoastDeliveryData_1.DarkCoastDeliveryData : MingSuInstance_1.MingSuInstance)(e)
     }

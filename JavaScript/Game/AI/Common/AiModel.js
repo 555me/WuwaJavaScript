@@ -31,7 +31,7 @@ class AiModel extends ModelBase_1.ModelBase
         this.ZHu = new Map;
         this.OnCharHoldingHandsChanged = (e, t, i, o) =>
         {
-            0 < this.ZHu.size && this.CheckAiRemoveCondition(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[AiBehaviorTree] 牵手状态变更，检查移除条件", ["entityId", e], ["isEnter", t], ["state", i], ["handType", o])
+            0 < this.ZHu.size && this.CheckAiRemoveCondition(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[AiBehaviorTree] 牵手状态变更，检查移除条件", ["entityId", e], ["isEnter", t], ["state", i], ["handType", o])
         };
         this.e$u = new Map;
         this.WZc = new Map;
@@ -87,42 +87,42 @@ class AiModel extends ModelBase_1.ModelBase
             var t = i[1].RemoveCondition;
             t && LevelGeneralController_1.LevelGeneralController.CheckConditionNew(t, void 0) && e.push(i[0])
         }
-        for (const o of e) Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[AiBehaviorTree] 覆盖AI行为树满足移除条件", ["Key", o]);
+        for (const o of e) Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[AiBehaviorTree] 覆盖AI行为树满足移除条件", ["Key", o]);
         this.ResetAiBehaviorTree(o)
     }
     SetAiBehaviorTree(e)
     {
-        this.ZHu.has(e.Key) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[AiBehaviorTree] 覆盖AI行为树标识被覆盖", ["Key", e.Key], ["CurEntityIds";
+        this.ZHu.has(e.Key) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[AiBehaviorTree] 覆盖AI行为树标识被覆盖", ["Key", e.Key], ["CurEntityIds";
 this.ZHu.get(e.Key)?.EntityIds], ["CurBehaviorTree";
 this.ZHu.get(e.Key)?.BehaviorTree], ["NewEntityIds", e?.EntityIds], ["NewBehaviorTree", e?.BehaviorTree]);
         var t = AiBehaviorTreeById_1.configAiBehaviorTreeById.GetConfig(e.BehaviorTree);
         if (t)
         {
             if (e.RemoveCondition)
-                if (LevelGeneralController_1.LevelGeneralController.CheckConditionNew(e.RemoveCondition, void 0)) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 42, "[AiBehaviorTree] 触发覆盖AI行为树时，满足移除条件，不处理", ["Entities", e.EntityIds], ["Id", e.BehaviorTree]));
+                if (LevelGeneralController_1.LevelGeneralController.CheckConditionNew(e.RemoveCondition, void 0)) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "[AiBehaviorTree] 触发覆盖AI行为树时，满足移除条件，不处理", ["Entities", e.EntityIds], ["Id", e.BehaviorTree]));
             this.ZHu.set(e.Key, e);
             for (const o of e.EntityIds)
             {
                 var i = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(o)?.Entity;
-                i?.Valid ? i.GetComponent(53)?.ChangeAiBehaviorTree(t.BtPath) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 42, "[AiBehaviorTree] 触发覆盖AI行为树时，没找到实体", ["Key", e.Key], ["PbDataId", o])
+                i?.Valid ? i.GetComponent(53)?.ChangeAiBehaviorTree(t.BtPath) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "[AiBehaviorTree] 触发覆盖AI行为树时，没找到实体", ["Key", e.Key], ["PbDataId", o])
             }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("AI", 42, "[AiBehaviorTree] a.AI行为树查询失败", ["Entities", e.EntityIds], ["Id", e.BehaviorTree])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("AI", 43, "[AiBehaviorTree] a.AI行为树查询失败", ["Entities", e.EntityIds], ["Id", e.BehaviorTree])
     }
     ResetAiBehaviorTree(e)
     {
         if (this.ZHu.has(e))
         {
             var t = this.ZHu.get(e);
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[AiBehaviorTree] 重置AI行为树", ["Key", e], ["EntityIds", t.EntityIds], ["BehaviorTree", t.BehaviorTree]);
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[AiBehaviorTree] 重置AI行为树", ["Key", e], ["EntityIds", t.EntityIds], ["BehaviorTree", t.BehaviorTree]);
             for (const o of t.EntityIds)
             {
                 var i = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(o)?.Entity;
-                i?.Valid ? i.GetComponent(53)?.ResetAiBehaviorTree() : Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 42, "[AiBehaviorTree] 触发重置AI行为树时，没找到实体", ["Key", t.Key], ["PbDataId", o])
+                i?.Valid ? i.GetComponent(53)?.ResetAiBehaviorTree() : Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "[AiBehaviorTree] 触发重置AI行为树时，没找到实体", ["Key", t.Key], ["PbDataId", o])
             }
             this.ZHu.delete(e)
         }
-        else Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[AiBehaviorTree] 重置AI行为树，没有指定标识", ["Key", e])
+        else Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[AiBehaviorTree] 重置AI行为树，没有指定标识", ["Key", e])
     }
     UpdateEntityLookAt()
     {
@@ -190,7 +190,7 @@ this.ZHu.get(e.Key)?.BehaviorTree], ["NewEntityIds", e?.EntityIds], ["NewBehavio
     JZc(e, t, i, o)
     {
         var r, a;
-        e.Entity?.Valid && (r = e.Entity.GetComponent(192); a = e.Entity.GetComponent(204), i && t?.Entity && r ? (o && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[AiEntityLookAt] 设置实体看向", ["Key", e?.Id], ["Target", t?.Id]); r.SetBlendSpaceLookAt(!0); r.SetSightLimit([-40, 40], [-18, 31])); i = t.Entity.GetComponent(1), a ? a.SightTarget(i, 2) : r.SetSightTargetItem(i)) : (o && (r?.ResetSightLimit(), r?.SetBlendSpaceLookAt(!1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("AI", 42, "[AiEntityLookAt] 清空实体看向", ["Key", e?.Id]), a ? a.SightTarget(void 0, 2) : r?.SetSightTargetItem(void 0)))
+        e.Entity?.Valid && (r = e.Entity.GetComponent(192); a = e.Entity.GetComponent(204), i && t?.Entity && r ? (o && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[AiEntityLookAt] 设置实体看向", ["Key", e?.Id], ["Target", t?.Id]); r.SetBlendSpaceLookAt(!0); r.SetSightLimit([-40, 40], [-18, 31])); i = t.Entity.GetComponent(1), a ? a.SightTarget(i, 2) : r.SetSightTargetItem(i)) : (o && (r?.ResetSightLimit(), r?.SetBlendSpaceLookAt(!1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("AI", 43, "[AiEntityLookAt] 清空实体看向", ["Key", e?.Id]), a ? a.SightTarget(void 0, 2) : r?.SetSightTargetItem(void 0)))
     }
     ZZc(e, t, i)
     {
@@ -224,12 +224,12 @@ this.ZHu.get(e.Key)?.BehaviorTree], ["NewEntityIds", e?.EntityIds], ["NewBehavio
     }
     EnableEntityLookAt(e)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[AiEntityLookAt] EnableEntityLookAt", ["Key", e.Key]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[AiEntityLookAt] EnableEntityLookAt", ["Key", e.Key]);
         this.e$u.set(e.Key, []);
         for (const o of e.EntityIds)
         {
             var t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(o);
-            t?.Valid ? (this.e$u.get(e.Key).push(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[AiEntityLookAt] AddEntity", ["PbDataId", o])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 42, "[AiEntityLookAt] InvalidEntity", ["PbDataId", o])
+            t?.Valid ? (this.e$u.get(e.Key).push(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[AiEntityLookAt] AddEntity", ["PbDataId", o])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "[AiEntityLookAt] InvalidEntity", ["PbDataId", o])
         }
         if (0 === e.OverrideLookAtType?.Type)
         {
@@ -253,7 +253,7 @@ this.ZHu.get(e.Key)?.BehaviorTree], ["NewEntityIds", e?.EntityIds], ["NewBehavio
                     RangeCheck: i,
                     Perform: a.EntityLookAtPerform
                 });
-                for (const s of a.RangeEntities) i.MakeRange(s) || Log_1.Log.CheckError() && Log_1.Log.Error("AI", 42, "[AiEntityLookAt] 区域检测MakeRange失败", ["Key", e.Key], ["RangeId", s])
+                for (const s of a.RangeEntities) i.MakeRange(s) || Log_1.Log.CheckError() && Log_1.Log.Error("AI", 43, "[AiEntityLookAt] 区域检测MakeRange失败", ["Key", e.Key], ["RangeId", s])
             }
         }
     }
@@ -265,7 +265,7 @@ this.ZHu.get(e.Key)?.BehaviorTree], ["NewEntityIds", e?.EntityIds], ["NewBehavio
             for (const i of t) this.WZc.delete(i.Id);
             this.e$u.delete(e);
             this.KZc.delete(e);
-            this.XZc.delete(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[AiEntityLookAt] DisableEntityLookAt", ["Key", e])
+            this.XZc.delete(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[AiEntityLookAt] DisableEntityLookAt", ["Key", e])
         }
     }
 }

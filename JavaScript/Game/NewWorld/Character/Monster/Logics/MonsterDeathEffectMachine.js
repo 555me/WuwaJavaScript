@@ -35,11 +35,11 @@ class MonsterDeathEffectMachine
         this.z4l = void 0;
         this.Wql = (t, e) =>
         {
-            t === this.Nql && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[MonsterDeathComponent]怪物特殊死亡特效播放结束, 继续执行死亡流程", ["handleId", t]), e && EffectSystem_1.EffectSystem.RemoveFinishCallback(t; this.Wql); this.Mim?.(); this.Qql(); this.Nql = 0)
+            t === this.Nql && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[MonsterDeathComponent]怪物特殊死亡特效播放结束, 继续执行死亡流程", ["handleId", t]), e && EffectSystem_1.EffectSystem.RemoveFinishCallback(t; this.Wql); this.Mim?.(); this.Qql(); this.Nql = 0)
         };
         this.Kql = (t, e) =>
         {
-            t === this.Fql && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[MonsterDeathComponent]怪物特殊死亡材质播放结束, 继续执行死亡流程", ["materialId", t]); this.Mim?.(); this.$ql(); this.Qql(); this.Fql = -1; this.Hql = void 0)
+            t === this.Fql && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[MonsterDeathComponent]怪物特殊死亡材质播放结束, 继续执行死亡流程", ["materialId", t]); this.Mim?.(); this.$ql(); this.Qql(); this.Fql = -1; this.Hql = void 0)
         }
     }
     Init(t, e, i)
@@ -66,7 +66,7 @@ class MonsterDeathEffectMachine
         {
             Path: t.MaterialEffect,
             EndRule: t.EndRule ?? 0
-        }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[MonsterDeathComponent]怪物特殊死亡特效流程开始"); this.J4l(e)) : this.Mim?.()
+        }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[MonsterDeathComponent]怪物特殊死亡特效流程开始"); this.J4l(e)) : this.Mim?.()
     }
     async J4l(t)
     {
@@ -78,7 +78,7 @@ class MonsterDeathEffectMachine
         if (this.z4l)
         {
             this.z4l.sort((t, e) => e.CallbackPriority - t.CallbackPriority);
-            for (const h of this.z4l) h.DataAsset instanceof UE.EffectModelGroup_C ? i = this.Jql(h.Path, h.DataAsset, h.NeedCallback && !s) || i : h.DataAsset instanceof UE.PD_CharacterControllerData_C || h.DataAsset instanceof UE.PD_CharacterControllerDataGroup_C ? i = this.Zql(h.Path, h.DataAsset, h.NeedCallback && !s) || i : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[MonsterDeathComponent]怪物特殊死亡特效播放失败, 请检查资源类型", ["path", h.Path], ["type", typeof h.DataAsset]), i && h.NeedCallback && (s = !0)
+            for (const h of this.z4l) h.DataAsset instanceof UE.EffectModelGroup_C ? i = this.Jql(h.Path, h.DataAsset, h.NeedCallback && !s) || i : h.DataAsset instanceof UE.PD_CharacterControllerData_C || h.DataAsset instanceof UE.PD_CharacterControllerDataGroup_C ? i = this.Zql(h.Path, h.DataAsset, h.NeedCallback && !s) || i : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[MonsterDeathComponent]怪物特殊死亡特效播放失败, 请检查资源类型", ["path", h.Path], ["type", typeof h.DataAsset]), i && h.NeedCallback && (s = !0)
         }
         i ? (this.eGl(); this.tGl()) : this.Mim?.()
     }
@@ -87,7 +87,7 @@ class MonsterDeathEffectMachine
         const i = new CustomPromise_1.CustomPromise;
         return ResourceSystem_1.ResourceSystem.LoadAsync(e.Path, UE.Object; t =>
         {
-            t ? (this.PSd(e, t); this.z4l || (this.z4l = []); this.z4l.push(e)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[MonsterDeathComponent]怪物特殊死亡特效加载失败, 请检查资源路径", ["path", e.Path]);
+            t ? (this.PSd(e, t); this.z4l || (this.z4l = []); this.z4l.push(e)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[MonsterDeathComponent]怪物特殊死亡特效加载失败, 请检查资源路径", ["path", e.Path]);
             i.SetResult()
         }), i.Promise
     }
@@ -104,7 +104,7 @@ class MonsterDeathEffectMachine
         o = s?.Owner;
         h = new EffectContext_1.EffectContext;
         o = (h.SourceObject = o; h.EntityId = this.Jh?.Id, EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, o?.D_GetTransform(), t, "[MonsterDeathComponent.PlayDeathEffect]", h, 0));
-        return 0 !== o ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[MonsterDeathComponent]怪物特殊死亡特效开始播放", ["handleId", o]), EffectSystem_1.EffectSystem.GetEffectActor(o).K2_AttachToComponent(s?.SkeletalMesh, RenderConfig_1.RenderConfig.RootName, 2, 1, 1, !1); this.Nql = o, i && EffectSystem_1.EffectSystem.AddFinishCallback(o; this.Wql), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[MonsterDeathComponent]怪物特殊死亡特效播放失败, 请检查特效参数", ["path", t]), !1)
+        return 0 !== o ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[MonsterDeathComponent]怪物特殊死亡特效开始播放", ["handleId", o]), EffectSystem_1.EffectSystem.GetEffectActor(o).K2_AttachToComponent(s?.SkeletalMesh, RenderConfig_1.RenderConfig.RootName, 2, 1, 1, !1); this.Nql = o, i && EffectSystem_1.EffectSystem.AddFinishCallback(o; this.Wql), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[MonsterDeathComponent]怪物特殊死亡特效播放失败, 请检查特效参数", ["path", t]), !1)
     }
     Zql(i, s, o)
     {
@@ -114,9 +114,9 @@ class MonsterDeathEffectMachine
             this.Hql = h;
             let t = -1;
             e = (s instanceof UE.PD_CharacterControllerData_C ? t = h.AddMaterialControllerData(s) : s instanceof UE.PD_CharacterControllerDataGroup_C && (t = h.AddMaterialControllerDataGroup(s)), !1);
-            if (o && -1 !== t && (e = this.iGl(s, t)), o && !e && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[MonsterDeathComponent]怪物特殊死亡材质设置回调失败", ["path", i]), -1 !== t) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[MonsterDeathComponent]怪物特殊死亡材质开始播放", ["materialId", t]);
+            if (o && -1 !== t && (e = this.iGl(s, t)), o && !e && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[MonsterDeathComponent]怪物特殊死亡材质设置回调失败", ["path", i]), -1 !== t) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[MonsterDeathComponent]怪物特殊死亡材质开始播放", ["materialId", t]);
             this.Fql = t, !0;
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[MonsterDeathComponent]怪物特殊死亡材质播放失败, 请检查资源类型", ["path", i], ["type", typeof s])
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[MonsterDeathComponent]怪物特殊死亡材质播放失败, 请检查资源类型", ["path", i], ["type", typeof s])
         }
         else this.Mim?.();
         return !1
@@ -174,7 +174,7 @@ class MonsterDeathEffectMachine
         this.Qql();
         this.jql = TimerSystem_1.TimerSystem.Delay(() =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[MonsterDeathComponent]怪物特殊死亡特效播放超时, 执行保底逻辑, 请检查特效参数", ["handleId";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[MonsterDeathComponent]怪物特殊死亡特效播放超时, 执行保底逻辑, 请检查特效参数", ["handleId";
 this.Nql], ["materialId";
 this.Fql]);
             this.jql = void 0, 0 !== this.Nql ? this.Wql(this.Nql, !0) : -1 !== this.Fql ? this.Kql(this.Fql, !0) : this.Mim?.()

@@ -57,7 +57,7 @@ class FaceExpressionConfig extends ConfigBase_1.ConfigBase
                 i = (UE.KuroStaticLibrary.LoadFileToString(i, e); i = (0, puerts_1.$unref)(i), JSON.parse(i));
                 for (const r of i) r && !this.fer.has(r.Id) && this.fer.set(r.Id, r)
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 50, "[FaceExpressionConfig] 不存在FaceExpressionConfig.json文件。", ["Path", e])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 51, "[FaceExpressionConfig] 不存在FaceExpressionConfig.json文件。", ["Path", e])
         }
     }
 }

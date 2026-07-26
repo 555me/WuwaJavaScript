@@ -7,6 +7,7 @@ const UE = require("ue");
 Info_1 = require("../../../../Core/Common/Info");
 Log_1 = require("../../../../Core/Common/Log");
 ResourceSystem_1 = require("../../../../Core/Resource/ResourceSystem");
+TsAnimNotifyStateBase_1 = require("../../../AnimNotifyState/TsAnimNotifyStateBase");
 TsBaseCharacter_1 = require("../../../Character/TsBaseCharacter");
 TsUiSceneRoleActor_1 = require("../../../Module/UiComponent/TsUiSceneRoleActor");
 UiModelUtil_1 = require("../../../Module/UiModel/UiModelUtil");
@@ -21,7 +22,7 @@ class MaterialControllerData
     }
 }
 const materialControllerStateHandleMap = new Map;
-class AnimNotifyStateAddMaterialControllerData extends UE.KuroAnimNotifyState
+class AnimNotifyStateAddMaterialControllerData extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -34,7 +35,9 @@ class AnimNotifyStateAddMaterialControllerData extends UE.KuroAnimNotifyState
         this.OnlyAddOnUiActor = !1
     }
     Constructor()
-    {}
+    {
+        super.Constructor()
+    }
     K2_NotifyBegin(r, e, t)
     {
         let i = -1;
@@ -75,7 +78,7 @@ class AnimNotifyStateAddMaterialControllerData extends UE.KuroAnimNotifyState
         }
         catch
         {
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderCharacter", 25, "AnimNotifyStateAddMaterialControllerData移除材质控制器特效失败", ["Actor", e?.GetOwner()?.GetName()], ["动画", t?.GetName()], ["handleId", i.HandleId])
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderCharacter", 26, "AnimNotifyStateAddMaterialControllerData移除材质控制器特效失败", ["Actor", e?.GetOwner()?.GetName()], ["动画", t?.GetName()], ["handleId", i.HandleId])
         }
         return !1
     }

@@ -55,7 +55,7 @@ let SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent_
     {
         this.EIe = this.Entity.GetComponent(0);
         e = e.GetParam(SceneItemProceduralMaterialComponent_1)[0];
-        return e ? (this.Lo = e, !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 93, "[ProceduralMaterialComp] 组件配置缺失", ["PbDataId";
+        return e ? (this.Lo = e, !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 94, "[ProceduralMaterialComp] 组件配置缺失", ["PbDataId";
 this.EIe?.GetPbDataId()]), !1)
     }
     OnStart()
@@ -79,7 +79,7 @@ this.EIe?.GetPbDataId()]), !1)
                     i.startsWith(r.KeyPrefix) && (i = t.Get(i)) && !o.ReferenceActors.includes(i) && o.ReferenceActors.push(i)
                 }
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 93, "[ProceduralMaterialComp] 不存在的交互物类型，请检查配置", ["PbDataId";
+            else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 94, "[ProceduralMaterialComp] 不存在的交互物类型，请检查配置", ["PbDataId";
 this.EIe?.GetPbDataId()], ["KeyPrefix", r.KeyPrefix])
         }
     }
@@ -101,7 +101,7 @@ this.EIe?.GetPbDataId()], ["KeyPrefix", r.KeyPrefix])
                         }
                 }
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 93, "[ProceduralMaterialComp] 没有记录该类型交互物的数据，请检查配置", ["type", e])
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 94, "[ProceduralMaterialComp] 没有记录该类型交互物的数据，请检查配置", ["type", e])
     }
 };
 SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(365)], SceneItemProceduralMaterialComponent);

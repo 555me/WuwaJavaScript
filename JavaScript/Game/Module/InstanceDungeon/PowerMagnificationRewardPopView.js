@@ -67,7 +67,7 @@ this.pal.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())]); e = this.Pe.S
             {
                 this.val(2)
             }
-        }); this.Pe.Tip ? (this.GetItem(5).SetUIActive(!0); this.GetText(6).SetText(this.Pe.Tip)) : this.GetItem(5).SetUIActive(!1)) : Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 43, "PowerMagnificationRewardPopView传入参数为空")
+        }); this.Pe.Tip ? (this.GetItem(5).SetUIActive(!0); this.GetText(6).SetText(this.Pe.Tip)) : this.GetItem(5).SetUIActive(!1)) : Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 44, "PowerMagnificationRewardPopView传入参数为空")
     }
     OnAddEventListener()
     {

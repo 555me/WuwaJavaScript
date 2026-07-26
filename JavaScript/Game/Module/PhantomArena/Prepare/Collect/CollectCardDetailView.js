@@ -97,7 +97,7 @@ this.lqe.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())]), ModelManager_
     }
     OnStart()
     {
-        this.ypt.length <= 0 && Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 75, "获取卡牌图鉴数据错误"), (this.nY1 < 0 || this.ctu < 0) && (this.ctu = 0; this.nY1 = this.ypt[0].CardId);
+        this.ypt.length <= 0 && Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 76, "获取卡牌图鉴数据错误"), (this.nY1 < 0 || this.ctu < 0) && (this.ctu = 0; this.nY1 = this.ypt[0].CardId);
         this.mtu();
         this.vua = 0;
         this.B7t.SelectGridProxyByKey(this.vua, !0)

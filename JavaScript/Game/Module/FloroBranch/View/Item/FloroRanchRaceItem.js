@@ -14,12 +14,12 @@ class FloroRanchRaceItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         super(...arguments);
         this.HAu = void 0;
-        this.hDp = 0;
+        this.nDp = 0;
         this.kqe = () =>
         {
             var e = {
                 SubDungeonData: this.HAu,
-                ActivityDataType: this.hDp
+                ActivityDataType: this.nDp
             };
             UiManager_1.UiManager.OpenView("FloroRanchRaceSelectView", e)
         }
@@ -33,7 +33,7 @@ this.kqe]]
     Refresh(e, t, i)
     {
         this.HAu = e.SubDungeonData;
-        this.hDp = e.ActivityDataType;
+        this.nDp = e.ActivityDataType;
         var r = this.HAu.RaceList;
         s = e.RaceId;
         if (this.GetSprite(1)?.SetUIActive(0 === s); 0 === s)

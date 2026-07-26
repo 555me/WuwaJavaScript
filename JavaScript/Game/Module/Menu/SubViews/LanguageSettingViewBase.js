@@ -54,7 +54,7 @@ class LanguageSettingViewBase extends UiViewBase_1.UiViewBase
             s = LanguageUpdateManager_1.LanguageUpdateManager.GetUpdater(i);
             n = (s?.CalculateDownloadStatus("LanguageSettingViewBase DoRefreshScrollView"), MenuController_1.MenuController.GetTargetConfig(GameSettingsDefine_1.EFunction.VOICELANGUAGE));
             h = e === n && 2 === s?.Status;
-            n = (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "[语音下载] DoRefreshScrollView", ["index", e], ["targetIndex", n], ["languageCode", i], ["updaterStatus", s?.Status], ["isToggled", h]); this.CreateToggle(t, e, h));
+            n = (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 96, "[语音下载] DoRefreshScrollView", ["index", e], ["targetIndex", n], ["languageCode", i], ["updaterStatus", s?.Status], ["isToggled", h]); this.CreateToggle(t, e, h));
             n && (h ? this.SelectedToggle = n : n.UnSelect(); n.SetSelectedCallBack(this.DoSelected); this.OnRefreshView(n))
         }
     }
@@ -102,7 +102,7 @@ class LanguageSettingViewBase extends UiViewBase_1.UiViewBase
     }
     CreateToggle(e, t, i)
     {
-        Log_1.Log.CheckError() && Log_1.Log.Error("Menu", 64, "必须重写CreateToggle")
+        Log_1.Log.CheckError() && Log_1.Log.Error("Menu", 65, "必须重写CreateToggle")
     }
     OnRefreshView(e)
     {

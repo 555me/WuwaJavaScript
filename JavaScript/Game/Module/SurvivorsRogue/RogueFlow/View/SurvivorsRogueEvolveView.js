@@ -61,7 +61,7 @@ this.xli]]
     {
         var i;
         this.CommandIncId = this.OpenParam.CommandIncId;
-        this.CommandIncId ? !(i = ModelManager_1.ModelManager.SurvivorsRogueModel.CommandQueue.GetCommandByIncId(this.CommandIncId)) || (this.Command = i; this.nZd(); i = []; this.eVi = new SurvivorsRogueCardBase_1.SurvivorsRogueCardBase, i.push(this.eVi.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())); this.eZd = new SurvivorsRogueRoleStatePanel_1.SurvivorsRogueRoleStatePanel(!0, !1), i.push(this.eZd.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())), await Promise.all(i), await this.Z$1(); this.sZd(); this.Owd(!1, !1); this.Command.AfterDelete) ? this.CloseMe() : (this.RootActor.OnSequencePlayEvent.Bind(this.Wpu); this.Command.BindView(this)) : Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 37, "[SurvivorsRogue] 界面打开时缺少CommandIncId")
+        this.CommandIncId ? !(i = ModelManager_1.ModelManager.SurvivorsRogueModel.CommandQueue.GetCommandByIncId(this.CommandIncId)) || (this.Command = i; this.nZd(); i = []; this.eVi = new SurvivorsRogueCardBase_1.SurvivorsRogueCardBase, i.push(this.eVi.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())); this.eZd = new SurvivorsRogueRoleStatePanel_1.SurvivorsRogueRoleStatePanel(!0, !1), i.push(this.eZd.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())), await Promise.all(i), await this.Z$1(); this.sZd(); this.Owd(!1, !1); this.Command.AfterDelete) ? this.CloseMe() : (this.RootActor.OnSequencePlayEvent.Bind(this.Wpu); this.Command.BindView(this)) : Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 38, "[SurvivorsRogue] 界面打开时缺少CommandIncId")
     }
     nZd()
     {

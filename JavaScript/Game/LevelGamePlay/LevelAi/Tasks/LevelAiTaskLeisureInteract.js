@@ -39,7 +39,7 @@ class LevelAiTaskLeisureInteract extends LevelAiTask_1.LevelAiTask
                         (e = new LevelAiTaskSitDown_1.LevelAiTaskSitDown).Serialize(this.CharacterPlanComponent; this.CreatureDataComponent; this.Description + " SitDownTask", i);
                         break;
                     default:
-                        Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelAi", 50, "[LevelAiTaskLeisureInteract] 未配置正确的行为类型", ["PbDataId";
+                        Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelAi", 51, "[LevelAiTaskLeisureInteract] 未配置正确的行为类型", ["PbDataId";
 this.CreatureDataComponent.GetPbDataId()])
                 }
                 if (e)

@@ -56,7 +56,7 @@ class PlotTipsViewBase extends UiPanelBase_1.UiPanelBase
         this.Mto = e =>
         {
             var t, i;
-            this.ybn ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotTips] 语音完成或没有语音，恢复提交字幕定时"); this.ybn.Resume()) : (this.Ebn !== e && (this.Ebn = e; this.MZi(); t = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(this.Ebn.TidTalk); t = ModelManager_1.ModelManager.PlotModel.PlotTextReplacer.Replace(t, !0) ?? ""; this.SubtitleItem?.SetText(t), (i = this.Lbn.get(this.Ebn.WhoId)) ? this.IconItem?.SetTexture(i) : ControllerHolder_1.ControllerHolder.FlowController.LogError("[PlotTips] 没有头像"); i = PublicUtil_1.PublicUtil.GetConfigTextByTable(0, e.WhoId ?? ""), StringUtils_1.StringUtils.IsEmpty(i) ? ControllerHolder_1.ControllerHolder.FlowController.LogError("[PlotTips] 没有对话人") : this.NameItem?.SetText(i), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Plot", 26, "[PlotTips] 字幕:", ["Text", t]); this.$bn !== LanguageSystem_1.LanguageSystem.PackageAudio && (this.lZi !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (this.Ybn++, AudioSystem_1.AudioSystem.ExecuteAction(this.lZi, 0,
+            this.ybn ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[PlotTips] 语音完成或没有语音，恢复提交字幕定时"); this.ybn.Resume()) : (this.Ebn !== e && (this.Ebn = e; this.MZi(); t = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(this.Ebn.TidTalk); t = ModelManager_1.ModelManager.PlotModel.PlotTextReplacer.Replace(t, !0) ?? ""; this.SubtitleItem?.SetText(t), (i = this.Lbn.get(this.Ebn.WhoId)) ? this.IconItem?.SetTexture(i) : ControllerHolder_1.ControllerHolder.FlowController.LogError("[PlotTips] 没有头像"); i = PublicUtil_1.PublicUtil.GetConfigTextByTable(0, e.WhoId ?? ""), StringUtils_1.StringUtils.IsEmpty(i) ? ControllerHolder_1.ControllerHolder.FlowController.LogError("[PlotTips] 没有对话人") : this.NameItem?.SetText(i), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Plot", 27, "[PlotTips] 字幕:", ["Text", t]); this.$bn !== LanguageSystem_1.LanguageSystem.PackageAudio && (this.lZi !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (this.Ybn++, AudioSystem_1.AudioSystem.ExecuteAction(this.lZi, 0,
             {
                 TransitionDuration: 0
             }); this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE); this.$bn = LanguageSystem_1.LanguageSystem.PackageAudio); this.EZi() || this.pZi() || this.Rbn(this.Ebn.CaptionParams?.TotalTime || ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.DefaultDurationPrompt))
@@ -85,9 +85,9 @@ class PlotTipsViewBase extends UiPanelBase_1.UiPanelBase
         if (this.FirstShow = !0, await this.CreateThenShowByResourceIdAsync(this.ResourceId; this.GetParentItem(), !0); this.m3d?.ViewName)
         {
             var t = UiManager_1.UiManager.GetViewByName(e.ViewName);
-            if (!t) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "[PlotViewHud] 父界面已经不在，子界面直接关闭", ["parent", e.ViewName]);
+            if (!t) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "[PlotViewHud] 父界面已经不在，子界面直接关闭", ["parent", e.ViewName]);
             this.CloseAsync(), !1;
-            t.AddChild(this), t.IsHideOrHiding && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotViewHud] 父界面已经隐藏，attach时子界面主动隐藏"); this.Hide())
+            t.AddChild(this), t.IsHideOrHiding && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[PlotViewHud] 父界面已经隐藏，attach时子界面主动隐藏"); this.Hide())
         }
         return !0
     }
@@ -167,7 +167,7 @@ class PlotTipsViewBase extends UiPanelBase_1.UiPanelBase
     }
     Rbn(e; t = !1)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotTips] 开始延迟完成字幕", ["delay", e], ["isPause", t]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[PlotTips] 开始延迟完成字幕", ["delay", e], ["isPause", t]);
         this.ybn = TimerSystem_1.TimerSystem.Delay(() =>
         {
             var e = this.Ebn;
@@ -176,9 +176,9 @@ class PlotTipsViewBase extends UiPanelBase_1.UiPanelBase
     }
     Abn()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotTips] 暂停字幕");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[PlotTips] 暂停字幕");
         this.ybn?.Pause();
-        this.lZi !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotTips] 暂停音频播放"), AudioSystem_1.AudioSystem.ExecuteAction(this.lZi, 1,
+        this.lZi !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[PlotTips] 暂停音频播放"), AudioSystem_1.AudioSystem.ExecuteAction(this.lZi, 1,
         {
             TransitionDuration: BREAK_TIME
         }))
@@ -192,7 +192,7 @@ class PlotTipsViewBase extends UiPanelBase_1.UiPanelBase
         e = (0, AudioSystem_1.parseAudioEventPath)(t.SubtitleEvent);
         if (this.lZi === AudioSystem_1.INVALID_AUDIO_EVENT_VALUE)
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotTips] 语音播放", ["mediaName", i]);
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[PlotTips] 语音播放", ["mediaName", i]);
             this.Ybn++;
             const s = this.Ybn;
             this.lZi = AudioSystem_1.AudioSystem.PostEvent(this.OverrideAudioEventName ?? e; this.m3d?.AudioAttachActor,
@@ -202,15 +202,15 @@ class PlotTipsViewBase extends UiPanelBase_1.UiPanelBase
                 CallbackMask: 1,
                 CallbackHandler: (e, t) =>
                 {
-                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotTips] 语音播放完成回调", ["mediaName", i], ["callbackType", e]);
+                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[PlotTips] 语音播放完成回调", ["mediaName", i], ["callbackType", e]);
                     0 === e && s === this.Ybn && (this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE; this.Rbn(this.Ebn.CaptionParams?.IntervalTime || ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.AudioEndWaitTimePrompt; this.Izm))
                 }
             })
         }
-        else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotTips] 恢复语音播放", ["mediaName", i]), AudioSystem_1.AudioSystem.ExecuteAction(this.lZi, 2,
+        else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[PlotTips] 恢复语音播放", ["mediaName", i]), AudioSystem_1.AudioSystem.ExecuteAction(this.lZi, 2,
         {
             TransitionDuration: BREAK_TIME
-        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotTips] 恢复音频播放", ["mediaName", i]);
+        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[PlotTips] 恢复音频播放", ["mediaName", i]);
         return !0
     }
     pZi()
@@ -224,7 +224,7 @@ class PlotTipsViewBase extends UiPanelBase_1.UiPanelBase
         const s = (0, AudioSystem_1.parseAudioEventPath)(i.AkEvent);
         if (this.lZi === AudioSystem_1.INVALID_AUDIO_EVENT_VALUE)
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotTips] 语气播放", ["event", s]);
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[PlotTips] 语气播放", ["event", s]);
             this.Ybn++;
             const o = this.Ybn;
             this.lZi = AudioSystem_1.AudioSystem.PostEvent(s, void 0,
@@ -232,7 +232,7 @@ class PlotTipsViewBase extends UiPanelBase_1.UiPanelBase
                 CallbackMask: 1,
                 CallbackHandler: (e, t) =>
                 {
-                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[PlotTips] 语气播放完成回调", ["event", s]);
+                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[PlotTips] 语气播放完成回调", ["event", s]);
                     0 === e && o === this.Ybn && (this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE; this.Rbn(this.Ebn.CaptionParams?.IntervalTime || ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.AudioEndWaitTimePrompt; this.Izm))
                 }
             })
@@ -247,7 +247,7 @@ class PlotTipsViewBase extends UiPanelBase_1.UiPanelBase
     {
         var e, t;
         i = this.Ebn.TalkAkEvent;
-        i && (e = (0, AudioSystem_1.parseAudioEventPath)(i.AkEvent)) && (i.Type === IAction_1.EPostAkEvent.Global ? AudioSystem_1.AudioSystem.PostEvent(e) : i.Type === IAction_1.EPostAkEvent.Target && (i = i.EntityId, (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i)) ? (t = t.Entity.GetComponent(1)?.Owner)?.IsValid() ? AudioSystem_1.AudioSystem.PostEvent(e, t) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 26, "未能获取到该实体对应的有效Actor", ["entityId", i]) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 26, "实体不存在", ["entityId", i])))
+        i && (e = (0, AudioSystem_1.parseAudioEventPath)(i.AkEvent)) && (i.Type === IAction_1.EPostAkEvent.Global ? AudioSystem_1.AudioSystem.PostEvent(e) : i.Type === IAction_1.EPostAkEvent.Target && (i = i.EntityId, (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i)) ? (t = t.Entity.GetComponent(1)?.Owner)?.IsValid() ? AudioSystem_1.AudioSystem.PostEvent(e, t) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 27, "未能获取到该实体对应的有效Actor", ["entityId", i]) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 27, "实体不存在", ["entityId", i])))
     }
     get IsHang()
     {

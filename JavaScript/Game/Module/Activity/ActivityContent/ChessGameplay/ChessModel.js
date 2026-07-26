@@ -74,12 +74,12 @@ class ChessModel extends ModelBase_1.ModelBase
     AddChessboardPoint(s, e, t, o, r)
     {
         var i;
-        this.ldc ? ((i = this.ldc.CreateChessboardPoint()).Init(s, e, t, o, r); this.vcc.set(s, i)) : Log_1.Log.CheckError() && Log_1.Log.Error("Chess", 48, "请先设置正确的棋局模式")
+        this.ldc ? ((i = this.ldc.CreateChessboardPoint()).Init(s, e, t, o, r); this.vcc.set(s, i)) : Log_1.Log.CheckError() && Log_1.Log.Error("Chess", 49, "请先设置正确的棋局模式")
     }
     AddChessItem(s, e, t)
     {
         var o;
-        this.ldc ? (e = this.ldc.GetChessAgent(this.pcc, e)) ? ((o = this.ldc.CreateChessItem()).Init(s, e, t); this.ycc.set(s, o)) : Log_1.Log.CheckError() && Log_1.Log.Error("Chess", 48, "创建棋子代理失败") : Log_1.Log.CheckError() && Log_1.Log.Error("Chess", 48, "请设置正确的棋局模式")
+        this.ldc ? (e = this.ldc.GetChessAgent(this.pcc, e)) ? ((o = this.ldc.CreateChessItem()).Init(s, e, t); this.ycc.set(s, o)) : Log_1.Log.CheckError() && Log_1.Log.Error("Chess", 49, "创建棋子代理失败") : Log_1.Log.CheckError() && Log_1.Log.Error("Chess", 49, "请设置正确的棋局模式")
     }
     UpdateTerminalPoint(s)
     {

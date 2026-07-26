@@ -83,7 +83,7 @@ class WorldMapMoveComponent extends MapComponent_1.MapComponent
     {
         var t = this.Parent;
         if (void 0 !== t) return t;
-        this.LogError(63, "[地图系统]->二级界面组件没有附加到容器下！")
+        this.LogError(64, "[地图系统]->二级界面组件没有附加到容器下！")
     }
     get BFo()
     {
@@ -193,12 +193,12 @@ class WorldMapMoveComponent extends MapComponent_1.MapComponent
     }
     PushMap(t; e = !0; i = 2)
     {
-        this.BFo ? this.PushMapByUiPosition(t.UiPosition, e, i) : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 18, "请于根节点挂KuroWorldMapUIParams组件")
+        this.BFo ? this.PushMapByUiPosition(t.UiPosition, e, i) : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 19, "请于根节点挂KuroWorldMapUIParams组件")
     }
     PushMapByUiPosition(t; e = !0; i = 2)
     {
         var s, h, r, n, a;
-        this.BFo ? (s = t.X; t = t.Y; h = this.NYa.Map.GetRootItem().GetAnchorOffset(); a = s * this.MapScale + h.X; h = t * this.MapScale + h.Y; r = this.BFo.FocusMark_AnchoredPosition.X; n = this.BFo.FocusMark_AnchoredPosition.Y; a === r && h === n ? (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapPositionChanged), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapUpdateMultiMap)) : (a = Vector2D_1.Vector2D.Create(-s * this.MapScale + r, -t * this.MapScale + n); this.SetMapPosition(a, e, i; this.BFo.TweenTypeEase; this.BFo.TweenTime, !0, !0))) : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 18, "请于根节点挂KuroWorldMapUIParams组件")
+        this.BFo ? (s = t.X; t = t.Y; h = this.NYa.Map.GetRootItem().GetAnchorOffset(); a = s * this.MapScale + h.X; h = t * this.MapScale + h.Y; r = this.BFo.FocusMark_AnchoredPosition.X; n = this.BFo.FocusMark_AnchoredPosition.Y; a === r && h === n ? (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapPositionChanged), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapUpdateMultiMap)) : (a = Vector2D_1.Vector2D.Create(-s * this.MapScale + r, -t * this.MapScale + n); this.SetMapPosition(a, e, i; this.BFo.TweenTypeEase; this.BFo.TweenTime, !0, !0))) : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 19, "请于根节点挂KuroWorldMapUIParams组件")
     }
     SetMapPosition(e, i; s = 0, h, r; n = !0; a = !1)
     {
@@ -221,7 +221,7 @@ class WorldMapMoveComponent extends MapComponent_1.MapComponent
                     this.hfu = !1, o()
                 }))) : (this.l8l(t), n && o())
             }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63, "请于根节点挂KuroWorldMapUIParams组件")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Map", 64, "请于根节点挂KuroWorldMapUIParams组件")
     }
     SetMapPositionCauseByScaling(t, e; i = 0)
     {

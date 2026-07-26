@@ -27,7 +27,7 @@ this.Is_]]
     Refresh(t)
     {
         this.fGt = t;
-        this.GetText(1).SetText(this.fGt.Text), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 69; this.constructor.name, ["Refresh";
+        this.GetText(1).SetText(this.fGt.Text), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70; this.constructor.name, ["Refresh";
 this.fGt])
     }
 }

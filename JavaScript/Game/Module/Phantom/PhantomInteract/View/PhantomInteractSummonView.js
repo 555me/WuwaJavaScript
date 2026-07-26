@@ -74,7 +74,7 @@ this.hWf]]
     }
     async OnBeforeStartAsync()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 95, "PhantomVisionEditView OnBeforeStartAsync");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 96, "PhantomVisionEditView OnBeforeStartAsync");
         var e = [];
         t = (this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(1)); this.lqe.SetCloseCallBack(this.Vgt); this.mMf = new PhantomInteractListPanel_1.PhantomInteractListPanel(Info_1.Info.IsInTouch()); this.GetItem(0));
         t = (t && (t = this.mMf.CreateByActorAsync(t.GetOwner()), e.push(t)); this.uQf = new PhantomInteractDetailPanel_1.PhantomInteractDetailPanelGroup; this.uQf.CreateWithParent(this.GetItem(5)));
@@ -90,7 +90,7 @@ this.hWf]]
         n && t.SetLocation(n.GetComponent(1).ActorLocation);
         this.EGf = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, t, e, "PhantomInteractSummonView_PreloadSceneEffect", void 0, 3, void 0, (e, t) =>
         {
-            5 === e ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 95, "特效加载成功", ["result", e], ["handle", t]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhantomInteraction", 95, "[PhantomInteractSummonView.PreloadSceneEffect] 特效预加载失败", ["result", e], ["handle", t]);
+            5 === e ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 96, "特效加载成功", ["result", e], ["handle", t]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhantomInteraction", 96, "[PhantomInteractSummonView.PreloadSceneEffect] 特效预加载失败", ["result", e], ["handle", t]);
             i.SetResult()
         }, void 0, !1);
         0 === this.EGf && i.SetResult(), await i.Promise

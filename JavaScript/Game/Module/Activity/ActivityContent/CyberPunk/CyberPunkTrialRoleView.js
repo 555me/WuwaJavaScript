@@ -29,14 +29,14 @@ class CyberPunkTrialRolePanel extends UiPanelBase_1.UiPanelBase
         super(...arguments);
         this.bOe = void 0;
         this.PWt = 0;
-        this.wa0 = 0;
-        this.ba0 = 0;
+        this.Ba0 = 0;
+        this.ka0 = 0;
         this.rOe = () =>
         {
             var e = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
             return e.ShowReceivedCallBack = () =>
             {
-                var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.wa0);
+                var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.Ba0);
                 return !!e && 2 === e.GetRewardStateByRoleId(this.PWt)
             }, e
         };
@@ -49,9 +49,9 @@ class CyberPunkTrialRolePanel extends UiPanelBase_1.UiPanelBase
             var e = RoleTrialInfoById_1.configRoleTrialInfoById.GetConfig(this.PWt);
             if (e)
             {
-                var t = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.wa0);
+                var t = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.Ba0);
                 i = (t && t.SetRoleTrialState(2), new Set);
-                t = ConfigManager_1.ConfigManager.CyberPunkConfig?.GetTrialRoleListByCyberPunkActivityId(this.ba0);
+                t = ConfigManager_1.ConfigManager.CyberPunkConfig?.GetTrialRoleListByCyberPunkActivityId(this.ka0);
                 if (t)
                     for (const o of t)
                     {
@@ -61,28 +61,28 @@ class CyberPunkTrialRolePanel extends UiPanelBase_1.UiPanelBase
                 i.size <= 0 && i.add(e.TrialRoleId), RoleController_1.RoleController.OpenRoleMainView(1, e.TrialRoleId, [...i])
             }
         };
-        this.PHp = () =>
+        this.BHp = () =>
         {
             var e = RoleTrialInfoById_1.configRoleTrialInfoById.GetConfig(this.PWt);
             !e || e.GachaId <= 0 || (ModelManager_1.ModelManager.GachaModel.CheckGachaValidByGachaId(e.GachaId) ? ControllerHolder_1.ControllerHolder.GachaController.CloseAndOpenGachaView("CyberPunkTrialRoleView", e.GachaId) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("ErrorCode_1400017_Text"))
         };
-        this.UHp = () =>
+        this.kHp = () =>
         {
             var e;
-            RoleTrialInfoById_1.configRoleTrialInfoById.GetConfig(this.PWt) && ((e = new Protocol_1.Aki.Protocol.xus).Q6n = this.PWt, Net_1.Net.Call(19752, e; e =>
+            RoleTrialInfoById_1.configRoleTrialInfoById.GetConfig(this.PWt) && ((e = new Protocol_1.Aki.Protocol.xus).Q6n = this.PWt, Net_1.Net.Call(18216, e; e =>
             {
-                e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24138) : (e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.wa0)) && (e.SetRewardStateByRoleId(this.PWt, 2); this._Oe(); this.KGt(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTrialRoleDataChanged; this.PWt), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ba0)))
+                e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20930) : (e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.Ba0)) && (e.SetRewardStateByRoleId(this.PWt, 2); this._Oe(); this.KGt(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTrialRoleDataChanged; this.PWt), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ka0)))
             }))
         };
-        this.AHp = () =>
+        this.qHp = () =>
         {
             var e = RoleTrialInfoById_1.configRoleTrialInfoById.GetConfig(this.PWt);
             if (e && e.InstanceId)
                 if (RoleController_1.RoleController.IsInRoleTrial()) ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleDungeonsLimit");
                 else
                 {
-                    const t = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.wa0);
-                    t && t.SetRoleTrialState(3), ActivityRoleTrialController_1.ActivityRoleTrialController.EnterRoleTrialDungeonDirectly(e.InstanceId; this.wa0; this.PWt).then(e =>
+                    const t = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.Ba0);
+                    t && t.SetRoleTrialState(3), ActivityRoleTrialController_1.ActivityRoleTrialController.EnterRoleTrialDungeonDirectly(e.InstanceId; this.Ba0; this.PWt).then(e =>
                     {
                         !e && t && t.SetRoleTrialState(1)
                     })
@@ -94,9 +94,9 @@ class CyberPunkTrialRolePanel extends UiPanelBase_1.UiPanelBase
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIButtonComponent], [2, UE.UIButtonComponent], [3, UE.UIScrollViewWithScrollbarComponent], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIButtonComponent], [7, UE.UIItem], [8, UE.UIButtonComponent]];
         this.BtnBindInfo = [[1;
 this.B5e], [2;
-this.PHp], [6;
-this.UHp], [8;
-this.AHp]]
+this.BHp], [6;
+this.kHp], [8;
+this.qHp]]
     }
     OnStart()
     {
@@ -105,8 +105,8 @@ this.AHp]]
     SetData(e, t, i)
     {
         this.PWt = e;
-        this.wa0 = t;
-        this.ba0 = i
+        this.Ba0 = t;
+        this.ka0 = i
     }
     RefreshPanel()
     {
@@ -141,7 +141,7 @@ this.AHp]]
     _Oe()
     {
         var e;
-        t = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.wa0);
+        t = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.Ba0);
         t && (e = 2 === (t = t.GetRewardStateByRoleId(this.PWt)); t = 1 === t; this.GetItem(7)?.SetUIActive(e); this.GetItem(5)?.SetUIActive(!e && !t); this.GetButton(6)?.RootUIComp.SetUIActive(t))
     }
 }
@@ -152,8 +152,8 @@ class CyberPunkTrialRoleView extends UiViewBase_1.UiViewBase
     {
         super(...arguments);
         this.lqe = void 0;
-        this.DHp = void 0;
-        this.xHp = void 0;
+        this.GHp = void 0;
+        this.OHp = void 0;
         this.CNe = void 0;
         this.LOe = 0;
         this.I5t = () =>
@@ -168,9 +168,9 @@ class CyberPunkTrialRoleView extends UiViewBase_1.UiViewBase
         {
             CyberPunkController_1.CyberPunkController.CurrentActivityId === this.LOe && this.CloseMe()
         };
-        this.BHp = e =>
+        this.FHp = e =>
         {
-            e === this.LOe && (this.DHp?.RefreshPanel(); this.xHp?.RefreshPanel())
+            e === this.LOe && (this.GHp?.RefreshPanel(); this.OHp?.RefreshPanel())
         }
     }
     OnRegisterComponent()
@@ -180,10 +180,10 @@ class CyberPunkTrialRoleView extends UiViewBase_1.UiViewBase
     async OnBeforeStartAsync()
     {
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem;
-        this.DHp = new CyberPunkTrialRolePanel;
-        this.xHp = new CyberPunkTrialRolePanel, await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
-this.DHp.CreateThenShowByActorAsync(this.GetItem(1).GetOwner());
-this.xHp.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())])
+        this.GHp = new CyberPunkTrialRolePanel;
+        this.OHp = new CyberPunkTrialRolePanel, await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
+this.GHp.CreateThenShowByActorAsync(this.GetItem(1).GetOwner());
+this.OHp.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())])
     }
     OnStart()
     {
@@ -192,21 +192,21 @@ this.xHp.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())])
         this.lqe.SetHomeBtnShowState(!0);
         this.Fq();
         this.Og();
-        this.mF0()
+        this.gO0()
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityClose; this.g3e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.BHp)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityClose; this.g3e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.FHp)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityClose; this.g3e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.BHp)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityClose; this.g3e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.FHp)
     }
     OnBeforeDestroy()
     {
-        this.Wt0(0)
+        this.Yt0(0)
     }
-    Wt0(e)
+    Yt0(e)
     {
         var t = ConfigManager_1.ConfigManager.CyberPunkConfig?.GetTrialRoleListByCyberPunkActivityId(this.LOe);
         if (t)
@@ -220,21 +220,21 @@ this.xHp.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())])
     {
         var e = ModelManager_1.ModelManager.ActivityModel.GetCurrentActivitiesByType(Protocol_1.Aki.Protocol.uks.Proto_EdgeRunnerActivity);
         e && 0 < e.length && (this.CNe = e[0]; this.LOe = this.CNe.Id);
-        this.CNe && (e = ConfigManager_1.ConfigManager.CyberPunkConfig.GetTrialRoleListByCyberPunkActivityId(this.LOe)) && 0 !== e.length && (0 < e.length && this.DHp?.SetData(e[0].Id, e[0].ActivityId; this.LOe), 1 < e.length) && this.xHp?.SetData(e[1].Id, e[1].ActivityId; this.LOe)
+        this.CNe && (e = ConfigManager_1.ConfigManager.CyberPunkConfig.GetTrialRoleListByCyberPunkActivityId(this.LOe)) && 0 !== e.length && (0 < e.length && this.GHp?.SetData(e[0].Id, e[0].ActivityId; this.LOe), 1 < e.length) && this.OHp?.SetData(e[1].Id, e[1].ActivityId; this.LOe)
     }
     Og()
     {
-        this.Wt0(1);
+        this.Yt0(1);
         this.tEC();
-        this.DHp?.RefreshPanel();
-        this.xHp?.RefreshPanel()
+        this.GHp?.RefreshPanel();
+        this.OHp?.RefreshPanel()
     }
     tEC()
     {
         var e, t, i;
         this.CNe && ([e, t] = ModelManager_1.ModelManager.ActivityModel.GetTimeVisibleAndRemainTime(this.CNe); i = this.GetText(3)) && (i.SetUIActive(e), e) && i.SetText(t)
     }
-    mF0()
+    gO0()
     {
         var e = this.GetSpine(4);
         e = (e?.IsValid() && e.SetAnimation(0, "idle", !0); this.GetSpine(5));

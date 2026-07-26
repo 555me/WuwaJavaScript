@@ -1,0 +1,200 @@
+"use strict";
+Object.defineProperty(exports, "__esModule",
+{
+    value: !0
+});
+exports.SpecialEnergyBarJingRan = void 0;
+const UE = require("ue");
+TimeUtil_1 = require("../../../../../Common/TimeUtil");
+ModelManager_1 = require("../../../../../Manager/ModelManager");
+CharacterAttributeTypes_1 = require("../../../../../NewWorld/Character/Common/Component/Abilities/CharacterAttributeTypes");
+UiPanelBase_1 = require("../../../../../Ui/Base/UiPanelBase");
+SpecialEnergyBarBase_1 = require("../SpecialEnergyBarBase");
+SpecialEnergyBarJingRanSlot_1 = require("./SpecialEnergyBarJingRanSlot");
+StateYinTagId = 1663071424;
+StateYangTagId = -1276431219;
+FISH_ENERGY_ATTR_ID = CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy1;
+FISH_ENERGY_MAX_ATTR_ID = CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy1Max;
+YANG_CONFIG_ID = 121201;
+YIN_CONFIG_ID = 121202;
+MAX_FISH_NUM = 3;
+FISH_ROT_SPEED = 360;
+class SpecialEnergyBarJingRanFishPanel extends UiPanelBase_1.UiPanelBase
+{
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem]]
+    }
+    SetFishState(t, i)
+    {
+        this.GetItem(0)?.SetUIActive(1 === t);
+        this.GetItem(1)?.SetUIActive(0 === t);
+        this.GetItem(2)?.SetUIActive(0 !== i && 0 === t);
+        this.GetItem(5)?.SetUIActive(0 !== i && 1 === t);
+        this.GetItem(3)?.SetUIActive(2 === i && 0 === t);
+        this.GetItem(4)?.SetUIActive(2 === i && 1 === t)
+    }
+}
+class SpecialEnergyBarJingRan extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.uJv = void 0;
+        this.cJv = void 0;
+        this._ii = 2;
+        this.dJv = void 0;
+        this.mJv = void 0;
+        this.gJv = [];
+        this.ufC = new UE.Rotator(0, 0, 0);
+        this.fJv = 0;
+        this.CJv = 0;
+        this.eoy = !1;
+        this.toy = !1;
+        this.pJv = (t, i) =>
+        {
+            this.Owt(i ? 0 : 1)
+        };
+        this.vJv = (t, i) =>
+        {
+            this.Owt(i ? 1 : 0)
+        };
+        this.yJv = (t, i, s) =>
+        {
+            this.SJv()
+        }
+    }
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UINiagara], [8, UE.UINiagara], [9, UE.UINiagara], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UINiagara], [14, UE.UINiagara], [15, UE.UINiagara], [16, UE.UIItem], [17, UE.UIItem], [18, UE.UIItem], [19, UE.UIItem], [20, UE.UIItem], [21, UE.UIItem]]
+    }
+    OnInitData()
+    {
+        this.uJv = ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(YANG_CONFIG_ID);
+        this.cJv = ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(YIN_CONFIG_ID)
+    }
+    AddEvents()
+    {
+        super.AddEvents();
+        this.ListenForTagAddOrRemoveChanged(StateYinTagId; this.pJv);
+        this.ListenForTagAddOrRemoveChanged(StateYangTagId; this.vJv);
+        this.ListenForAttributeChanged(FISH_ENERGY_ATTR_ID; this.yJv);
+        this.ListenForAttributeChanged(FISH_ENERGY_MAX_ATTR_ID; this.yJv)
+    }
+    async OnBeforeStartAsync()
+    {
+        var t = [];
+        t.push(this.InitBarItem()), t.push(this.InitFishItem(0; this.GetItem(4))), t.push(this.InitFishItem(1; this.GetItem(6))), t.push(this.InitFishItem(2; this.GetItem(5))), await Promise.all(t)
+    }
+    async InitBarItem()
+    {
+        this.dJv = new SpecialEnergyBarJingRanSlot_1.SpecialEnergyBarJingRanSlot;
+        this.dJv.InitData(this.RoleData; this.uJv);
+        this.dJv.ForceHideBottomLine = !0, await this.dJv.InitByActorAsync(this.GetItem(1).GetOwner());
+        this.mJv = new SpecialEnergyBarJingRanSlot_1.SpecialEnergyBarJingRanSlot;
+        this.mJv.InitData(this.RoleData; this.cJv);
+        this.mJv.ForceHideBottomLine = !0, await this.mJv.InitByActorAsync(this.GetItem(3).GetOwner())
+    }
+    async InitFishItem(t, i)
+    {
+        var s = new SpecialEnergyBarJingRanFishPanel;
+        await s.CreateThenShowByActorAsync(i.GetOwner());
+        this.gJv[t] = s
+    }
+    OnStart()
+    {
+        this._Oe();
+        this.OnBarPercentChanged();
+        this.GetItem(16)?.SetUIActive(!0);
+        this.GetItem(18)?.SetUIActive(!0);
+        this.ioy();
+        this.roy(!0)
+    }
+    Tick(t)
+    {
+        super.Tick(t);
+        this.dJv?.Tick(t);
+        this.mJv?.Tick(t);
+        this.MJv(t)
+    }
+    OnAttributeChanged()
+    {
+        this.ioy()
+    }
+    OnMaxAttributeChanged()
+    {
+        this.ioy()
+    }
+    ioy()
+    {
+        var t = 0 < this.AttributeComponent.GetCurrentValue(this.AttributeId);
+        t !== this.eoy && (this.eoy = t; this.GetItem(19)?.SetUIActive(t); this.GetItem(17)?.SetUIActive(t); this.roy())
+    }
+    _Oe()
+    {
+        this.TagComponent?.HasTag(StateYangTagId) ? this.Owt(1) : this.Owt(0)
+    }
+    Owt(t)
+    {
+        t !== this._ii && (this._ii = t; this.GetItem(0)?.SetUIActive(1 === t); this.GetItem(2)?.SetUIActive(0 === t); this.GetItem(12)?.SetUIActive(1 === t); this.GetItem(11)?.SetUIActive(0 === t); this.GetUiNiagara(13)?.SetUIActive(1 === t); this.GetUiNiagara(7)?.SetUIActive(0 === t); this.SJv())
+    }
+    SJv()
+    {
+        var s = this.AttributeComponent?.GetCurrentValue(FISH_ENERGY_ATTR_ID) ?? 0;
+        e = this.AttributeComponent?.GetCurrentValue(FISH_ENERGY_MAX_ATTR_ID) ?? 0;
+        if (0 !== e)
+        {
+            var h = e / MAX_FISH_NUM / 2;
+            t = s / (e / MAX_FISH_NUM);
+            i = this.fJv;
+            a = (this.fJv = t; 0 === s || 0 === e);
+            r = 0 < e && e === s;
+            _ = Math.floor(t) > Math.floor(i);
+            this.ooy(_, a, r);
+            for (let i = 0; i < MAX_FISH_NUM;
+                ++i)
+            {
+                let t = 0;
+                0 === e ? t = 0 : s === (2 * i + 1) * h ? t = 1 : s >= 2 * (i + 1) * h && (t = 2);
+                this.EJv(i, t)
+            }
+            this.noy(t, i);
+            this.dJv?.SetKeyEnable(r);
+            this.mJv?.SetKeyEnable(r);
+            this.roy()
+        }
+    }
+    roy(t = !1)
+    {
+        var i = this.AttributeComponent?.GetCurrentValue(FISH_ENERGY_ATTR_ID) ?? 0;
+        s = this.AttributeComponent?.GetCurrentValue(FISH_ENERGY_MAX_ATTR_ID) ?? 0;
+        s = 0 < s && s <= i;
+        i = s && this.eoy;
+        i === this.toy && !t || (this.GetItem(21)?.SetUIActive(s && this.eoy); this.GetItem(20)?.SetUIActive(s && this.eoy); this.toy = i)
+    }
+    ooy(t, i, s)
+    {
+        (0 === this._ii ? (this.GetUiNiagara(8)?.SetUIActive(t); this.GetUiNiagara(9)) : (this.GetUiNiagara(15)?.SetUIActive(t); this.GetUiNiagara(14)))?.SetUIActive(!i && s)
+    }
+    noy(t, i)
+    {
+        i < t ? this.CJv = this.CJv + 360 * (Math.floor(t) - Math.floor(i)) / MAX_FISH_NUM : 0 === t && (this.CJv = 0; this.ufC.Yaw = 0; this.GetItem(10).SetUIRelativeRotation(this.ufC))
+    }
+    EJv(t, i)
+    {
+        t < 0 || t >= MAX_FISH_NUM || (t = this.gJv[t]) && t.SetFishState(this._ii, i)
+    }
+    MJv(i)
+    {
+        if (!(this.CJv <= 0))
+        {
+            let t = i / TimeUtil_1.TimeUtil.InverseMillisecond * FISH_ROT_SPEED;
+            t > this.CJv && (t = this.CJv);
+            this.ufC.Yaw = (this.ufC.Yaw - t) % 360;
+            this.CJv = this.CJv - t;
+            this.GetItem(10).SetUIRelativeRotation(this.ufC)
+        }
+    }
+}
+exports.SpecialEnergyBarJingRan = SpecialEnergyBarJingRan;
+//# sourceMappingURL=SpecialEnergyBarJingRan.js.map

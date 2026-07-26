@@ -69,14 +69,17 @@ class RoguelikeSkillNode extends UiPanelBase_1.UiPanelBase
             t = this.GetOutPosItem(U);
             if (void 0 === this.LineComponentList[h]) LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_RoguelikeSkillLine", t).then(e =>
             {
-                const i = new RoguelikeSkillLine;
-                var t = e.GetComponentByClass(UE.UIItem.StaticClass());
-                const s = ModelManager_1.ModelManager.RoguelikeModel.RoguelikeSkillDataMap.get(this.Data.Id);
-                0 == U ? t.SetWidth(r) : t.SetWidth(Math.sqrt(n * n + o * o) - 2 * a), i.CreateThenShowByActorAsync(e).then(() =>
+                if (e)
                 {
-                    i.Refresh(0 < s && 0 < l, U; this.Data.Row)
-                });
-                this.LineComponentList[h] = i
+                    const t = new RoguelikeSkillLine;
+                    var i = e.GetComponentByClass(UE.UIItem.StaticClass());
+                    const s = ModelManager_1.ModelManager.RoguelikeModel.RoguelikeSkillDataMap.get(this.Data.Id);
+                    0 == U ? i.SetWidth(r) : i.SetWidth(Math.sqrt(n * n + o * o) - 2 * a), t.CreateThenShowByActorAsync(e).then(() =>
+                    {
+                        t.Refresh(0 < s && 0 < l, U; this.Data.Row)
+                    });
+                    this.LineComponentList[h] = t
+                }
             });
             else
             {

@@ -59,7 +59,7 @@ class PanoramicModel extends ModelBase_1.ModelBase
     AddPoint(t, i)
     {
         this.Z6m || (this.Z6m = new Map);
-        this.Z6m?.has(t) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 45, "[环视] AddPoint but already have", ["Id", t]);
+        this.Z6m?.has(t) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 46, "[环视] AddPoint but already have", ["Id", t]);
         this.Z6m?.set(t, i)
     }
     RemovePoint(t)
@@ -69,14 +69,14 @@ class PanoramicModel extends ModelBase_1.ModelBase
     }
     ClearPoint()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 45, "[环视] ClearPoint");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 46, "[环视] ClearPoint");
         this.Z6m?.clear();
         this.Z6m = void 0
     }
     FindPoint(t)
     {
         if (this.Z6m?.has(t)) return this.Z6m?.get(t);
-        Log_1.Log.CheckWarn() && Log_1.Log.Warn("Panoramic", 45, "[环视] FindPoint not find")
+        Log_1.Log.CheckWarn() && Log_1.Log.Warn("Panoramic", 46, "[环视] FindPoint not find")
     }
     GetPoint()
     {

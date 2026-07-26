@@ -40,7 +40,7 @@ class TsDecoratorBlackboardDistanceCompare extends UE.BTDecorator_BlueprintBase
     }
     PerformConditionCheckAI(r, t)
     {
-        if (!(r instanceof TsAiController_1.default)) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "错误的Controller类型", ["Type";
+        if (!(r instanceof TsAiController_1.default)) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 30, "错误的Controller类型", ["Type";
 r.GetClass().GetName()]), !1;
         var e = r.GetEntity();
         if (!e) return !1;
@@ -49,7 +49,7 @@ r.GetClass().GetName()]), !1;
         if (this.LocationCache.DeepCopy(s.ActorLocationProxy); this.TsOtherLocationKey)
         {
             e = ControllerHolder_1.ControllerHolder.BlackboardController.GetVectorValueByEntity(e.Id; this.TsOtherLocationKey);
-            if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "不存在BlackboardKey", ["Key";
+            if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 30, "不存在BlackboardKey", ["Key";
 this.TsOtherLocationKey], ["Tree";
 this.TreeAsset?.GetName()]), !1;
             this.OtherLocationCache.DeepCopy(e)
@@ -78,7 +78,7 @@ this.TreeAsset?.GetName()]), !1;
             case 5:
                 return o <= i;
             default:
-                return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "不支持的比较类型", ["Type";
+                return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 30, "不支持的比较类型", ["Type";
 r.GetClass().GetName()]), !1
         }
     }

@@ -22,7 +22,7 @@ class BindGroupEntityWhiteFilter extends EntityToLoadFilter_1.EntityToLoadFilter
             var t = ControllerHolder_1.ControllerHolder.CreatureGroupController.GetBindGroup(e.CreatureDataId);
             if (!t) return !1;
             for (const r of t) this.v2_.add(r);
-            return ModelManager_1.ModelManager.CreatureModel.EnableEntityLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 60, "预加载实体:加入实体组白名单", ["creatureDataId", e.CreatureDataId], ["group", t.join(",")], ["whiteList";
+            return ModelManager_1.ModelManager.CreatureModel.EnableEntityLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 61, "预加载实体:加入实体组白名单", ["creatureDataId", e.CreatureDataId], ["group", t.join(",")], ["whiteList";
 this.v2_]);
             this.v2_.has(e.CreatureDataId)
         };
@@ -47,7 +47,7 @@ this.v2_]);
     }
     S2_(e)
     {
-        this.v2_.delete(e) && (ModelManager_1.ModelManager.CreatureModel.EnableEntityLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 60, "预加载实体:清除实体组白名单", ["creatureDataId", e], ["whiteList";
+        this.v2_.delete(e) && (ModelManager_1.ModelManager.CreatureModel.EnableEntityLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 61, "预加载实体:清除实体组白名单", ["creatureDataId", e], ["whiteList";
 this.v2_]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FilterCriteriaChanged, this))
     }
 }

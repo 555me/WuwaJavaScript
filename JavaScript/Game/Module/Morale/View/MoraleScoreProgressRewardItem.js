@@ -35,7 +35,7 @@ class MoraleScoreProgressRewardItem extends GridProxyAbstract_1.GridProxyAbstrac
     }
     Refresh(t)
     {
-        this.ItemData = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69; this.constructor.name, ["";
+        this.ItemData = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70; this.constructor.name, ["";
 this.ItemData]);
         t = {
             Data: this.ItemData,

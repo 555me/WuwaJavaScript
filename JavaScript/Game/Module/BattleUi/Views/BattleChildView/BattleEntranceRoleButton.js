@@ -17,9 +17,9 @@ class BattleEntranceRoleButton extends BattleEntranceButton_1.BattleEntranceButt
     Initialize(e)
     {
         super.Initialize(e);
-        this.sNp()
+        this._Np()
     }
-    sNp()
+    _Np()
     {
         var e;
         10001 === this.FunctionType && (e = ConfigManager_1.ConfigManager.FunctionConfig.GetFightIconResonancePath(); this.SetSpriteByPath(e; this.GetSprite(2), !0))

@@ -24,7 +24,7 @@ class BulletDataExecution
         this.dv1 = void 0;
         this.mv1 = !1;
         this.z6o = void 0;
-        this.p8p = void 0;
+        this.E8p = void 0;
         this.Z6o = void 0;
         this.e8o = void 0;
         this.t8o = void 0;
@@ -104,8 +104,8 @@ class BulletDataExecution
     }
     get WaitEnterGeReply()
     {
-        return void 0 === this.p8p && (this.p8p = this.Pe.等待回包过程中不重复触发进入GE);
-        this.p8p
+        return void 0 === this.E8p && (this.E8p = this.Pe.等待回包过程中不重复触发进入GE);
+        this.E8p
     }
     get SendGameplayEventTagToVictim()
     {

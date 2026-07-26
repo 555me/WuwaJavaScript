@@ -10,14 +10,14 @@ class RoguelikeAchieveDefine
 {
     static get RoguelikeAchieveSavedStateIconPath()
     {
-        return void 0 === RoguelikeAchieveDefine._g0 && (RoguelikeAchieveDefine._g0 = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_RoguelikeSavedFileRecordIcon")), RoguelikeAchieveDefine._g0
+        return void 0 === RoguelikeAchieveDefine.Cg0 && (RoguelikeAchieveDefine.Cg0 = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_RoguelikeSavedFileRecordIcon")), RoguelikeAchieveDefine.Cg0
     }
     static get RoguelikeAchieveUnSavedStateIconPath()
     {
-        return void 0 === RoguelikeAchieveDefine.ug0 && (RoguelikeAchieveDefine.ug0 = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_RoguelikeUnSavedFileRecordIcon")), RoguelikeAchieveDefine.ug0
+        return void 0 === RoguelikeAchieveDefine.pg0 && (RoguelikeAchieveDefine.pg0 = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_RoguelikeUnSavedFileRecordIcon")), RoguelikeAchieveDefine.pg0
     }
-}(exports.RoguelikeAchieveDefine = RoguelikeAchieveDefine)._g0 = void 0;
-RoguelikeAchieveDefine.ug0 = void 0;
+}(exports.RoguelikeAchieveDefine = RoguelikeAchieveDefine).Cg0 = void 0;
+RoguelikeAchieveDefine.pg0 = void 0;
 class RoguelikeAchieveSlotData
 {
     constructor(e, i)

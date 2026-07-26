@@ -58,9 +58,9 @@ class MonsterDetectView extends UiTabViewBase_1.UiTabViewBase
         this.xnl = 0;
         this.dqe = void 0;
         this.kDu = void 0;
-        this.QE0 = void 0;
-        this.XE0 = void 0;
-        this.YE0 = void 0;
+        this.tI0 = void 0;
+        this.iI0 = void 0;
+        this.rI0 = void 0;
         this.YVe = () =>
         {
             return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
@@ -95,8 +95,8 @@ class MonsterDetectView extends UiTabViewBase_1.UiTabViewBase
             };
             t = (this.$6e?.Apply(t); this.$6e?.SetToggleInteractive(!1), MultiTextLang_1.configMultiTextLang.GetLocalTextNew(TextById_1.configTextById.GetConfig(AdventureGuideController_1.DETECT).TextContent));
             t = (this.j6e.SetText(t), i.IsLock ? (LguiUtil_1.LguiUtil.SetLocalText(this.GetText(4), AdventureGuideController_1.UNKNOWNTEXT), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), i.Conf.AttributesDescriptionLock)) : (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), i.Conf.AttributesDescriptionUnlock); this.J6e()), ConfigManager_1.ConfigManager.AdventureModuleConfig.GetSecondaryGuideDataConf(i.Conf.DangerType));
-            e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), ConfigManager_1.ConfigManager.AdventureModuleConfig.GetSecondaryGuideDataTextById(i.Conf.DangerType)); this.SetSpriteByPath(t.Icon; this.GetSprite(6), !1), i.Conf.ShowReward ? (this.GetItem(9).SetUIActive(!0); this.z6e(i.Conf.ShowReward, !1)) : this.GetItem(9).SetUIActive(!1); this.QE0?.includes(i.Conf.DangerType) && this.XE0?.includes(i.Conf.TypeDescription2));
-            t = this.YE0?.includes(i.Conf.DangerType) && this.XE0?.includes(i.Conf.TypeDescription2);
+            e = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), ConfigManager_1.ConfigManager.AdventureModuleConfig.GetSecondaryGuideDataTextById(i.Conf.DangerType)); this.SetSpriteByPath(t.Icon; this.GetSprite(6), !1), i.Conf.ShowReward ? (this.GetItem(9).SetUIActive(!0); this.z6e(i.Conf.ShowReward, !1)) : this.GetItem(9).SetUIActive(!1); this.tI0?.includes(i.Conf.DangerType) && this.iI0?.includes(i.Conf.TypeDescription2));
+            t = this.rI0?.includes(i.Conf.DangerType) && this.iI0?.includes(i.Conf.TypeDescription2);
             i = this.GetText(15);
             r = (e ? (r = ModelManager_1.ModelManager.CalabashModel.GetLeftIntensifyCaptureGuarantee(), LguiUtil_1.LguiUtil.SetLocalTextNew(i, "UpAbsorptionTimeWithTagText", r), i?.SetUIActive(!0)) : t ? (r = ModelManager_1.ModelManager.CalabashModel.GetLeftLowCostIntensifyCaptureGuarantee(), LguiUtil_1.LguiUtil.SetLocalTextNew(i, "UpAbsorptionTimeWithTagText", r), i?.SetUIActive(!0)) : i?.SetUIActive(!1), e || (t ?? !1));
             this.GetButton(16)?.RootUIComp.SetUIActive(r)
@@ -182,9 +182,9 @@ this.i8e]]
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         var e = ModelManager_1.ModelManager.CalabashModel.GetLeftIntensifyCaptureGuarantee();
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(15), "UpAbsorptionTimeWithTagText", e);
-        this.QE0 = CommonParamById_1.configCommonParamById.GetIntArrayConfig("CanUpAbsorbDangerTypeList") ?? [];
-        this.XE0 = CommonParamById_1.configCommonParamById.GetIntArrayConfig("CanUpAbsorbTypeDescription2List") ?? [];
-        this.YE0 = CommonParamById_1.configCommonParamById.GetIntArrayConfig("CanUpAbsorbLowDangerTypeList") ?? [];
+        this.tI0 = CommonParamById_1.configCommonParamById.GetIntArrayConfig("CanUpAbsorbDangerTypeList") ?? [];
+        this.iI0 = CommonParamById_1.configCommonParamById.GetIntArrayConfig("CanUpAbsorbTypeDescription2List") ?? [];
+        this.rI0 = CommonParamById_1.configCommonParamById.GetIntArrayConfig("CanUpAbsorbLowDangerTypeList") ?? [];
         this.Bnl();
         this.dqe = new CommonSearchComponent_1.CommonSearchComponent(this.GetItem(17); this.Mbe; this.Tqe)
     }
@@ -206,7 +206,7 @@ this.i8e]]
         let i = void 0;
         void 0 !== e && (0 < e ? i = Number(e) : this.K6e = -Number(e));
         this.W6e = i;
-        ModelManager_1.ModelManager.AdventureGuideModel.CurrentMonsterId = i, Log_1.Log.CheckDebug() && Log_1.Log.Debug("AdventureGuide", 27, "当前拾音辑录默认选择怪物", ["id", i]);
+        ModelManager_1.ModelManager.AdventureGuideModel.CurrentMonsterId = i, Log_1.Log.CheckDebug() && Log_1.Log.Debug("AdventureGuide", 28, "当前拾音辑录默认选择怪物", ["id", i]);
         this.V6e.UpdateData(16, Array.from(ModelManager_1.ModelManager.AdventureGuideModel.GetAllDetectMonsters().values()));
         this.SPe?.StopCurrentSequence();
         this.SPe?.PlayLevelSequenceByName("Start"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AdventureHelpBtn, MONSTER_HELP)
@@ -279,7 +279,7 @@ this.i8e]]
             }
             i++
         }
-        this.xnl = i, t || Log_1.Log.CheckDebug() && Log_1.Log.Debug("AdventureGuide", 27, "找不到拾音辑录跳转Target", ["target", e])
+        this.xnl = i, t || Log_1.Log.CheckDebug() && Log_1.Log.Debug("AdventureGuide", 28, "找不到拾音辑录跳转Target", ["target", e])
     }
 }
 exports.MonsterDetectView = MonsterDetectView;

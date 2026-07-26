@@ -24,21 +24,21 @@ class RoleLangCustomLangFilter extends UiPanelBase_1.UiPanelBase
         this.Bqe = () =>
         {
             var t = new RoleLangCustomFilterTabItem;
-            return t.OnClickedCallback = this.El0;
-            t.CheckIsSelected = this.l70, t
+            return t.OnClickedCallback = this.Pl0;
+            t.CheckIsSelected = this.z70, t
         };
         this.sui = t =>
         {
             this.ScrollView.SetActive(1 === t);
             1 === t ? this.MLt() : this.TLt()
         };
-        this.El0 = t =>
+        this.Pl0 = t =>
         {
             this.Refresh(t);
             this.GetExtendToggle(0).SetToggleState(0, !0);
             this.OnToggleChange?.(t)
         };
-        this.l70 = t => t === this.CurrentSelectedId;
+        this.z70 = t => t === this.CurrentSelectedId;
         this.sO1 = () =>
         {
             this.GetExtendToggle(0).SetToggleState(0, !0)

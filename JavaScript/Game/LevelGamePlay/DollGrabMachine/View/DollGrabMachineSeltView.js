@@ -20,19 +20,19 @@ class DollGrabMachineSeltView extends UiViewBase_1.UiViewBase
     {
         super(...arguments);
         this.Sui = void 0;
-        this.OU0 = void 0;
-        this.FU0 = void 0;
-        this.NU0 = void 0;
-        this.VU0 = void 0;
-        this.Pdv = void 0;
-        this.ij0 = void 0;
-        this.Adv = void 0;
-        this.Udv = void 0;
-        this.Ddv = void 0;
-        this.xdv = void 0;
-        this.kMv = void 0;
-        this.YN0 = void 0;
-        this.HU0 = () =>
+        this.CD0 = void 0;
+        this.pD0 = void 0;
+        this.vD0 = void 0;
+        this.yD0 = void 0;
+        this._0v = void 0;
+        this.jj0 = void 0;
+        this.u0v = void 0;
+        this.c0v = void 0;
+        this.d0v = void 0;
+        this.m0v = void 0;
+        this.sxv = void 0;
+        this.b30 = void 0;
+        this.SD0 = () =>
         {
             var e = new DollGrabSmallItemGrid_1.DollGrabSmallItemGrid;
             return e.BindOnExtendToggleRelease(this.Qbi), e.BindOnCanExecuteChange(() => !1), e
@@ -63,20 +63,20 @@ this.qW1]]
     }
     async OnBeforeStartAsync()
     {
-        this.VU0 = new DollGrabMachineEndSuccessfulItem, await this.VU0.CreateThenShowByResourceIdAsync("UiItem_ComSuccessful"; this.GetItem(2), !0);
-        this.Sui = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(12); this.HU0);
-        this.FU0 = this.GetItem(6);
-        this.OU0 = this.GetItem(3);
-        this.NU0 = this.GetItem(5);
-        this.ij0 = this.GetButton(1)?.GetOwner()?.GetComponentByClass(UE.UIItem.StaticClass());
-        this.ij0?.SetUIActive(!0);
-        this.Adv = this.GetText(7);
-        this.Udv = this.GetText(8);
-        this.Ddv = this.GetSprite(9);
-        this.xdv = this.GetText(10);
-        this.Pdv = this.GetItem(11);
-        this.kMv = this.GetText(14);
-        this.YN0 = this.GetItem(4)
+        this.yD0 = new DollGrabMachineEndSuccessfulItem, await this.yD0.CreateThenShowByResourceIdAsync("UiItem_ComSuccessful"; this.GetItem(2), !0);
+        this.Sui = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(12); this.SD0);
+        this.pD0 = this.GetItem(6);
+        this.CD0 = this.GetItem(3);
+        this.vD0 = this.GetItem(5);
+        this.jj0 = this.GetButton(1)?.GetOwner()?.GetComponentByClass(UE.UIItem.StaticClass());
+        this.jj0?.SetUIActive(!0);
+        this.u0v = this.GetText(7);
+        this.c0v = this.GetText(8);
+        this.d0v = this.GetSprite(9);
+        this.m0v = this.GetText(10);
+        this._0v = this.GetItem(11);
+        this.sxv = this.GetText(14);
+        this.b30 = this.GetItem(4)
     }
     OnBeforeShow()
     {
@@ -84,33 +84,54 @@ this.qW1]]
     }
     LGd()
     {
-        this.FU0?.SetUIActive(!1);
-        var e = ControllerHolder_1.ControllerHolder.DollGrabMachineController.CurrentDropItemList;
-        e = (e && 0 !== e.length ? (this.OU0?.SetUIActive(!1); this.NU0?.SetUIActive(!0); this.YN0?.SetUIActive(!0); this.Sui?.RefreshByData(e)) : (this.OU0?.SetUIActive(!0); this.NU0?.SetUIActive(!1); this.YN0?.SetUIActive(!1)), ControllerHolder_1.ControllerHolder.DollGrabMachineController.LeaveDollCount);
-        0 === e ? this.ij0?.SetUIActive(!1) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.kMv, "PrefabTextItem_3391462024_Text", e)
+        this.pD0?.SetUIActive(!1);
+        var e = [];
+        i = ControllerHolder_1.ControllerHolder.DollGrabMachineController.CurrentDropItemList;
+        if (i && 0 !== i.length)
+        {
+            this.CD0?.SetUIActive(!1);
+            this.vD0?.SetUIActive(!0);
+            this.b30?.SetUIActive(!0);
+            for (const o of i)
+            {
+                var t = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreview(o);
+                if (t && 0 < t.size)
+                    for (var [r, s] of t) e.push(
+                    {
+                        ItemId: r,
+                        Count: s
+                    })
+            }
+            this.Sui?.RefreshByData(e)
+        }
+        else this.CD0?.SetUIActive(!0);
+        this.vD0?.SetUIActive(!1);
+        this.b30?.SetUIActive(!1);
+        i = ControllerHolder_1.ControllerHolder.DollGrabMachineController.LeaveDollCount;
+        0 === i ? this.jj0?.SetUIActive(!1) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.sxv, "PrefabTextItem_3391462024_Text", i)
     }
     RGd()
     {
-        this.FU0?.SetUIActive(!0);
-        this.OU0?.SetUIActive(!1);
-        this.NU0?.SetUIActive(!1);
-        this.kMv?.SetUIActive(!1);
+        this.pD0?.SetUIActive(!0);
+        this.CD0?.SetUIActive(!1);
+        this.vD0?.SetUIActive(!1);
+        this.sxv?.SetUIActive(!1);
         var e = ControllerHolder_1.ControllerHolder.DollGrabMachineController.EndlessRewardData;
         if (e)
-            if (this.Adv?.SetText("" + e.CurrentScore); this.Udv?.SetText("" + e.CurrentAccumulatedScore); this.Ddv?.SetUIActive(e.IsFinalReward); this.xdv?.SetText("" + e.TargetAccumulatedScore), LguiUtil_1.LguiUtil.SetLocalTextNew(this.xdv, "KClaw_Infinite_Requirement", e?.TargetAccumulatedScore ?? "0"), e.IsFirstGetReward)
+            if (this.u0v?.SetText("" + e.CurrentScore); this.c0v?.SetText("" + e.CurrentAccumulatedScore); this.d0v?.SetUIActive(e.IsFinalReward); this.m0v?.SetText("" + e.TargetAccumulatedScore), LguiUtil_1.LguiUtil.SetLocalTextNew(this.m0v, "KClaw_Infinite_Requirement", e?.TargetAccumulatedScore ?? "0"), e.IsFirstGetReward)
             {
-                this.Pdv?.SetUIActive(!0);
+                this._0v?.SetUIActive(!0);
                 var i = [];
                 e = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreview(e.DropId);
                 if (e && 0 < e.size)
-                    for (var [t, s] of e) i.push(
+                    for (var [t, r] of e) i.push(
                     {
                         ItemId: t,
-                        Count: s
+                        Count: r
                     });
                 this.Sui?.RefreshByData(i)
             }
-        else this.Pdv?.SetUIActive(!1)
+        else this._0v?.SetUIActive(!1)
     }
 }
 exports.DollGrabMachineSeltView = DollGrabMachineSeltView;

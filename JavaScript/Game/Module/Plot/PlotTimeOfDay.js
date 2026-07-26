@@ -47,11 +47,11 @@ class PlotTimeOfDay
     }
     PauseTime()
     {
-        this._zi || (ModelManager_1.ModelManager.TimeOfDayModel.SetTimeRunLockStateClient(!0); this._zi = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("TimeOfDay", 26, "[TimeRunLockState] 剧情行为锁定时间"))
+        this._zi || (ModelManager_1.ModelManager.TimeOfDayModel.SetTimeRunLockStateClient(!0); this._zi = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("TimeOfDay", 27, "[TimeRunLockState] 剧情行为锁定时间"))
     }
     ResumeTime()
     {
-        this._zi && (ModelManager_1.ModelManager.TimeOfDayModel.SetTimeRunLockStateClient(!1), Log_1.Log.CheckInfo() && Log_1.Log.Info("TimeOfDay", 26, "[TimeRunLockState] 剧情行为解锁时间"); this._zi = !1)
+        this._zi && (ModelManager_1.ModelManager.TimeOfDayModel.SetTimeRunLockStateClient(!1), Log_1.Log.CheckInfo() && Log_1.Log.Info("TimeOfDay", 27, "[TimeRunLockState] 剧情行为解锁时间"); this._zi = !1)
     }
     SetTime(e)
     {
@@ -69,11 +69,11 @@ class PlotTimeOfDay
             (e = e > TimeOfDayDefine_1.TOD_SECOND_PER_DAY ? 0 : e) < a && (e += TimeOfDayDefine_1.TOD_SECOND_PER_DAY);
             o = TimeOfDayModel_1.TodDayTime.ConvertFromRealTimeSecond(r);
             let i = 1;
-            0 < o && (i = (e - a) / o), ModelManager_1.ModelManager.TimeOfDayModel.SetTimeRunLockStateClient(!1), Log_1.Log.CheckInfo() && Log_1.Log.Info("TimeOfDay", 26, "[TimeRunLockState] Seq解锁时间"), TimeOfDayController_1.TimeOfDayController.AdjustTime(a, Protocol_1.Aki.Protocol.C4s.Proto_LevelPlayAuto), TimeOfDayController_1.TimeOfDayController.ChangeTimeScale(i);
+            0 < o && (i = (e - a) / o), ModelManager_1.ModelManager.TimeOfDayModel.SetTimeRunLockStateClient(!1), Log_1.Log.CheckInfo() && Log_1.Log.Info("TimeOfDay", 27, "[TimeRunLockState] Seq解锁时间"), TimeOfDayController_1.TimeOfDayController.AdjustTime(a, Protocol_1.Aki.Protocol.C4s.Proto_LevelPlayAuto), TimeOfDayController_1.TimeOfDayController.ChangeTimeScale(i);
             this.IRe = TimerSystem_1.TimerSystem.Delay(() =>
             {
                 TimeOfDayController_1.TimeOfDayController.AdjustTime(t, Protocol_1.Aki.Protocol.C4s.Proto_LevelPlayAuto);
-                this.IRe = void 0, TimeOfDayController_1.TimeOfDayController.ResumeTimeScale(), ModelManager_1.ModelManager.TimeOfDayModel.SetTimeRunLockStateClient(this._zi), Log_1.Log.CheckInfo() && Log_1.Log.Info("TimeOfDay", 26, "[TimeRunLockState] Seq恢复时间锁定", ["IsPauseInPlot";
+                this.IRe = void 0, TimeOfDayController_1.TimeOfDayController.ResumeTimeScale(), ModelManager_1.ModelManager.TimeOfDayModel.SetTimeRunLockStateClient(this._zi), Log_1.Log.CheckInfo() && Log_1.Log.Info("TimeOfDay", 27, "[TimeRunLockState] Seq恢复时间锁定", ["IsPauseInPlot";
 this._zi])
             }, r * TimeUtil_1.TimeUtil.InverseMillisecond)
         }

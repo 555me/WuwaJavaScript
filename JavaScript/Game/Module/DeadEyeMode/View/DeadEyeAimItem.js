@@ -20,7 +20,7 @@ class DeadEyeAimItem extends UiPanelBase_1.UiPanelBase
         this.$pt = void 0;
         this.yct = e =>
         {
-            "Start" === e && (ModelManager_1.ModelManager.DeadEyeModeModel.ViewStartSequenceFinish = !0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("DeadEye", 18, "死眼玩法：播放AimItem动画完成")
+            "Start" === e && (ModelManager_1.ModelManager.DeadEyeModeModel.ViewStartSequenceFinish = !0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("DeadEye", 19, "死眼玩法：播放AimItem动画完成")
         }
     }
     OnRegisterComponent()

@@ -17,29 +17,29 @@ ThinkDataLaunchReporter_1 = require("../Launcher/ThinkDataReport/ThinkDataLaunch
 GlobalData_1 = require("./GlobalData");
 class GameProcedure
 {
-    static Dz0(e, r)
+    static SJ0(e, r)
     {
-        Info_1.Info.IsPlayInEditor && (r = r ?? UE.KuroStaticLibrary.GetPlatformTimeInSeconds(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Game", 109, "[LoadPhase] " + e, ["time", r])
+        Info_1.Info.IsPlayInEditor && (r = r ?? UE.KuroStaticLibrary.GetPlatformTimeInSeconds(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Game", 110, "[LoadPhase] " + e, ["time", r])
     }
     static Start(e)
     {
         Info_1.Info.Initialize(e);
         var r = BaseConfigController_1.BaseConfigController.GetPackageConfigOrDefault("JSDebugId");
         r = (Log_1.Log.SetJsDebugId(r), LogAnalyzer_1.LogAnalyzer.Initialize(ThinkDataLaunchReporter_1.ENABLE_THINKING_ANALYTICS, BaseConfigController_1.BaseConfigController.GetPackageConfigOrDefault("Stream")), UE.KuroStaticLibrary.GetPIEStartTimeInSeconds());
-        this.Dz0("EngineInit Start", r);
-        this.Dz0("EngineInit End"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 1, "GameProcedure：启动游戏初始化"), GameProcedure.Mve(e)
+        this.SJ0("EngineInit Start", r);
+        this.SJ0("EngineInit End"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 1, "GameProcedure：启动游戏初始化"), GameProcedure.Mve(e)
     }
     static async Mve(e)
     {
         Stats_1.Stat.CreateInstantStat("GameProcedure_OnStart:Start");
-        this.Dz0("GameProcedure: Start"), LoadModeManager_1.LoadModeManager.SetLoadModeByReason("Loading", "GameProcedureOnStart"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "kuro.MaxTimeForFinishDestroy 7257600"), Info_1.Info.IsPlayInEditor && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "s.KuroSkipMissingPackageEnabled 0");
-        this.Dz0("GameProcedure:InitTickSystem: Start");
+        this.SJ0("GameProcedure: Start"), LoadModeManager_1.LoadModeManager.SetLoadModeByReason("Loading", "GameProcedureOnStart"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "kuro.MaxTimeForFinishDestroy 7257600"), Info_1.Info.IsPlayInEditor && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "s.KuroSkipMissingPackageEnabled 0");
+        this.SJ0("GameProcedure:InitTickSystem: Start");
         var r = (await this.m2a(Promise.resolve().then(() => require("../Core/Tick/TickSystem")), "TickSystem")).TickSystem;
         a = (r.Initialize(e), TickProcessSystem_1.TickProcessSystem.Initialize(), r.Add(this.r6.bind(this), "GameProcedure", 0).Id);
-        if (this.Dz0("GameProcedure:InitTickSystem: End"), !Info_1.Info.IsPlayInEditor)
+        if (this.SJ0("GameProcedure:InitTickSystem: End"), !Info_1.Info.IsPlayInEditor)
         {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 1, "GameProcedure：预加载js");
-            this.Dz0("GameProcedure:PreloadJS: Start"), Stats_1.Stat.CreateInstantStat("GameProcedure.PreloadJS:Start");
+            this.SJ0("GameProcedure:PreloadJS: Start"), Stats_1.Stat.CreateInstantStat("GameProcedure.PreloadJS:Start");
             const o = new UE.KuroPreloadJSCallback;
             await new Promise(e =>
             {
@@ -48,25 +48,25 @@ class GameProcedure
                     e()
                 }), UE.PuertsBlueprintLibrary.PreloadJS(o)
             }), Stats_1.Stat.CreateInstantStat("GameProcedure.PreloadJS:End");
-            this.Dz0("GameProcedure:PreloadJS: End");
-            this.Dz0("GameProcedure:PreAndStepImport: Start"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 62, "GameProcedure：分帧import js"), Stats_1.Stat.CreateInstantStat("GameProcedure.PreAndStepImport:Start"), await this.C2a(), Stats_1.Stat.CreateInstantStat("GameProcedure.PreAndStepImport:End");
-            this.Dz0("GameProcedure:PreAndStepImport: End")
+            this.SJ0("GameProcedure:PreloadJS: End");
+            this.SJ0("GameProcedure:PreAndStepImport: Start"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 63, "GameProcedure：分帧import js"), Stats_1.Stat.CreateInstantStat("GameProcedure.PreAndStepImport:Start"), await this.C2a(), Stats_1.Stat.CreateInstantStat("GameProcedure.PreAndStepImport:End");
+            this.SJ0("GameProcedure:PreAndStepImport: End")
         }
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 1, "GameProcedure：预加载 UE BP 类型"), Stats_1.Stat.CreateInstantStat("GameProcedure_PreloadBPTypes:Start");
-        this.Dz0("GameProcedure:PreloadBPTypes: Start"), ResourceSystem_1.ResourceSystem.PreloadSimpleTypes(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 1, "GameProcedure：预加载 TS BP 类型"), BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTipWithSkip() || await new Promise(e =>
+        this.SJ0("GameProcedure:PreloadBPTypes: Start"), ResourceSystem_1.ResourceSystem.PreloadSimpleTypes(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 1, "GameProcedure：预加载 TS BP 类型"), BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTipWithSkip() || await new Promise(e =>
         {
             ResourceSystem_1.ResourceSystem.PreloadOtherTypes(() =>
             {
                 Log_1.Log.CheckWarn() && Log_1.Log.Warn("Game", 1, "GameProcedure：预加载 TS BP 类型 完毕"), e()
             })
         }), Stats_1.Stat.CreateInstantStat("GameProcedure_PreloadBPTypes:End");
-        this.Dz0("GameProcedure:PreloadBPTypes: End"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 1, "GameProcedure：初始化 Core");
+        this.SJ0("GameProcedure:PreloadBPTypes: End"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 1, "GameProcedure：初始化 Core");
         var t = (await this.b8a(Promise.resolve().then(() => require("../Core/Core")), "Core")).Core;
-        t = (this.Dz0("GameProcedure:CoreInitialize Start"), await this.d2a("Core.Initialize", !1, t.Initialize.bind(t), e); this.Dz0("GameProcedure:CoreInitialize End"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 1, "GameProcedure：初始化 Game"); this.Dz0("GameProcedure:GameFrameImport Start"), (await this.b8a(Promise.resolve().then(() => require("./Game")), "Game")).Game);
-        e = (this.Dz0("GameProcedure:GameFrameImport End"); this.Dz0("GameProcedure:GameStart Start"), await this.d2a("Game.Start", !0, t.Start.bind(t), e); this.Dz0("GameProcedure:GameStart End"); this.Dz0("GameProcedure:ModuleStart Start"), await this.d2a("Game.ModuleStart", !0, t.ModuleStart.bind(t)); this.Dz0("GameProcedure:ModuleStart End"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 1, "GameProcedure：初始化 UI"), (await Promise.resolve().then(() => require("./Ui/UiManager"))).UiManager);
-        e = (this.Dz0("GameProcedure:UiManagerInit Start"), await e.Initialize(); this.Dz0("GameProcedure:UiManagerInit End"); this.Inited = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 1, "GameProcedure：初始化完成"), t.TickerStart(), UE.PuertsBlueprintLibrary.ClearJSCache(), (await Promise.resolve().then(() => require("./Module/Login/LoginController"))).LoginController);
+        t = (this.SJ0("GameProcedure:CoreInitialize Start"), await this.d2a("Core.Initialize", !1, t.Initialize.bind(t), e); this.SJ0("GameProcedure:CoreInitialize End"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 1, "GameProcedure：初始化 Game"); this.SJ0("GameProcedure:GameFrameImport Start"), (await this.b8a(Promise.resolve().then(() => require("./Game")), "Game")).Game);
+        e = (this.SJ0("GameProcedure:GameFrameImport End"); this.SJ0("GameProcedure:GameStart Start"), await this.d2a("Game.Start", !0, t.Start.bind(t), e); this.SJ0("GameProcedure:GameStart End"); this.SJ0("GameProcedure:ModuleStart Start"), await this.d2a("Game.ModuleStart", !0, t.ModuleStart.bind(t)); this.SJ0("GameProcedure:ModuleStart End"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 1, "GameProcedure：初始化 UI"), (await Promise.resolve().then(() => require("./Ui/UiManager"))).UiManager);
+        e = (this.SJ0("GameProcedure:UiManagerInit Start"), await e.Initialize(); this.SJ0("GameProcedure:UiManagerInit End"); this.Inited = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 1, "GameProcedure：初始化完成"), t.TickerStart(), UE.PuertsBlueprintLibrary.ClearJSCache(), (await Promise.resolve().then(() => require("./Module/Login/LoginController"))).LoginController);
         Stats_1.Stat.CreateInstantStat("GameProcedure_Login:Start");
-        this.Dz0("GameProcedure:Login Start"), e.DoPreLogin(), GlobalData_1.GlobalData.IsRunWithEditorStartConfig() ? e.DevLoginWithEditorConfig() : (await Promise.resolve().then(() => require("./Common/PublicUtil"))).PublicUtil.GetIsSilentLogin() || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 1, "GameProcedure：开始登录"), e.OpenLoginView()), LoadModeManager_1.LoadModeManager.ResetLoadModeByReason("GameProcedureOnStart"), r.Remove(a), Stats_1.Stat.CreateInstantStat("GameProcedure_OnStart:End")
+        this.SJ0("GameProcedure:Login Start"), e.DoPreLogin(), GlobalData_1.GlobalData.IsRunWithEditorStartConfig() ? e.DevLoginWithEditorConfig() : (await Promise.resolve().then(() => require("./Common/PublicUtil"))).PublicUtil.GetIsSilentLogin() || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 1, "GameProcedure：开始登录"), e.OpenLoginView()), LoadModeManager_1.LoadModeManager.ResetLoadModeByReason("GameProcedureOnStart"), r.Remove(a), Stats_1.Stat.CreateInstantStat("GameProcedure_OnStart:End")
     }
     static async C2a()
     {
@@ -83,7 +83,7 @@ class GameProcedure
         t = Date.now();
         e = (a.Start(), await e);
         a = (a.Stop(), Date.now());
-        return a - t > this.g2a && Log_1.Log.CheckError() && Log_1.Log.Error("Game", 62, "GameProcedure：Import 耗时过长", ["模块名", r], ["耗时(单位ms)", a - t]), e
+        return a - t > this.g2a && Log_1.Log.CheckError() && Log_1.Log.Error("Game", 63, "GameProcedure：Import 耗时过长", ["模块名", r], ["耗时(单位ms)", a - t]), e
     }
     static async d2a(e, r, a, ...t)
     {
@@ -93,7 +93,7 @@ class GameProcedure
         for await (const n of a(...t))
         {
             var s;
-            r && ((s = Date.now()) - o > this.g2a && Log_1.Log.CheckError() && Log_1.Log.Error("Game", 62, `GameProcedure：异步函数调用${e}的第${i}步耗时过长`, ["耗时(单位ms)", s - o]); o = s, i++)
+            r && ((s = Date.now()) - o > this.g2a && Log_1.Log.CheckError() && Log_1.Log.Error("Game", 63, `GameProcedure：异步函数调用${e}的第${i}步耗时过长`, ["耗时(单位ms)", s - o]); o = s, i++)
         }
         Stats_1.Stat.CreateInstantStat(`GameProcedure.FrameCallAsyncGenerator_${e}:End`), await this.c2a()
     }

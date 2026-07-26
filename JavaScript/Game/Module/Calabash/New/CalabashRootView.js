@@ -209,7 +209,7 @@ this.elC]]
         const t = Number(e[0]);
         var i = this.Ivt.GetTabItemByIndex(this.yvt.findIndex(e => e.Id === t))?.GetRootItem();
         if (i) return [i, i];
-        Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 53, "聚焦引导extraParam项配置有误", ["configParams", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 54, "聚焦引导extraParam项配置有误", ["configParams", e])
     }
     g1c()
     {

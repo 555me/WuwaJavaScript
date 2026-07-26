@@ -65,7 +65,7 @@ class ShipTowerTeamRecommendItem extends GridProxyAbstract_1.GridProxyAbstract
             SkillBranchId: 0
         }];
         r = (this.PD_?.RefreshByData(r); this.xD_?.RefreshByData(s); this.GetText(0)?.SetText(e.Name); this.GetText(1)?.SetText(e.UseRate + "%"), !!this.fGt.StageData?.IsCanApplyTeamRecommend(this.fGt));
-        this.i7_.SetEnableClick(r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "ShipTowerTeamRecommendItem", ["Refresh";
+        this.i7_.SetEnableClick(r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 70, "ShipTowerTeamRecommendItem", ["Refresh";
 this.fGt.Name])
     }
 }

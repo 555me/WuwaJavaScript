@@ -101,7 +101,7 @@ class ItemInspectViewBase extends UiTickViewBase_1.UiTickViewBase
     }
     sQc(t)
     {
-        t ? this.iQc || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 48, "ItemInspect 绑定手柄输入"), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiLookUp; this.q8i), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiTurn; this.G8i); this.iQc = !0) : this.iQc && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 48, "ItemInspect 解绑手柄输入"), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiLookUp; this.q8i), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiTurn; this.G8i); this.iQc = !1)
+        t ? this.iQc || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 49, "ItemInspect 绑定手柄输入"), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiLookUp; this.q8i), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiTurn; this.G8i); this.iQc = !0) : this.iQc && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 49, "ItemInspect 解绑手柄输入"), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiLookUp; this.q8i), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiTurn; this.G8i); this.iQc = !1)
     }
     aQc()
     {

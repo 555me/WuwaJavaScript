@@ -64,7 +64,7 @@ class NewFlagModel extends ModelBase_1.ModelBase
     SaveNewFlagConfig(e)
     {
         var o = this.DGi.get(e);
-        if (!o) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("NewFlag", 37, "该系统当前没有需要保存的New标签", ["System", e]), !1;
+        if (!o) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("NewFlag", 38, "该系统当前没有需要保存的New标签", ["System", e]), !1;
         if (localToServerStorageKey[e]) return !0;
         if (!this.xta.get(e)) return !1;
         this.RGi.length = o.size;
@@ -76,13 +76,13 @@ class NewFlagModel extends ModelBase_1.ModelBase
     {
         var t;
         r = this.DGi.get(e);
-        return r ? ((t = localToServerStorageKey[e]) ? ModelManager_1.ModelManager.ServerStorageModel.Get(t).Add(o) : (r.add(o); this.xta.set(e, !0)), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NewFlag", 37, "该系统当前没有Set缓存,无法添加, 请检查是否初始化", ["System", e]), !1)
+        return r ? ((t = localToServerStorageKey[e]) ? ModelManager_1.ModelManager.ServerStorageModel.Get(t).Add(o) : (r.add(o); this.xta.set(e, !0)), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NewFlag", 38, "该系统当前没有Set缓存,无法添加, 请检查是否初始化", ["System", e]), !1)
     }
     RemoveNewFlag(e, o)
     {
         var t;
         r = this.DGi.get(e);
-        return r ? (t = localToServerStorageKey[e]) ? (ModelManager_1.ModelManager.ServerStorageModel.Get(t).Remove(o), !0) : (t = r.delete(o); r = this.xta.get(e); this.xta.set(e, t || r), t) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NewFlag", 37, "该系统当前没有Set缓存,无法删除, 请检查是否初始化", ["System", e]), !1)
+        return r ? (t = localToServerStorageKey[e]) ? (ModelManager_1.ModelManager.ServerStorageModel.Get(t).Remove(o), !0) : (t = r.delete(o); r = this.xta.get(e); this.xta.set(e, t || r), t) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NewFlag", 38, "该系统当前没有Set缓存,无法删除, 请检查是否初始化", ["System", e]), !1)
     }
     HasNewFlag(e, o)
     {

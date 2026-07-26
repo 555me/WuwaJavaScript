@@ -19,11 +19,11 @@ class ComponentForceTickController extends ControllerBase_1.ControllerBase
     }
     static RegisterPreMoveTick(o, r)
     {
-        this.T0r(o) ? this.Eq_.has(o) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("TickController", 35, "[ComponentForceTickController.RegisterPreMoveTick] 当前Comp已经注册过ForceTick", ["Comp", o.toString()]) : this.Eq_.set(o, r) : Log_1.Log.CheckError() && Log_1.Log.Error("TickController", 35, "[ComponentForceTickController.RegisterPreMoveTick] 当前Comp不允许注册到ForceTickController", ["Comp", o.toString()])
+        this.T0r(o) ? this.Eq_.has(o) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("TickController", 36, "[ComponentForceTickController.RegisterPreMoveTick] 当前Comp已经注册过ForceTick", ["Comp", o.toString()]) : this.Eq_.set(o, r) : Log_1.Log.CheckError() && Log_1.Log.Error("TickController", 36, "[ComponentForceTickController.RegisterPreMoveTick] 当前Comp不允许注册到ForceTickController", ["Comp", o.toString()])
     }
     static RegisterPreTick(o, r)
     {
-        this.T0r(o) ? Core_1.Core.RegisterPreTick(r) : Log_1.Log.CheckError() && Log_1.Log.Error("TickController", 31, "[ComponentForceTickController.RegisterTick] 当前Comp不允许注册到ForceTickController", ["Comp", o.toString()])
+        this.T0r(o) ? Core_1.Core.RegisterPreTick(r) : Log_1.Log.CheckError() && Log_1.Log.Error("TickController", 32, "[ComponentForceTickController.RegisterTick] 当前Comp不允许注册到ForceTickController", ["Comp", o.toString()])
     }
     static UnregisterPreTick(o)
     {
@@ -31,23 +31,23 @@ class ComponentForceTickController extends ControllerBase_1.ControllerBase
     }
     static RegisterTick(o, r)
     {
-        this.L0r(o) ? this.D0r.has(o) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("TickController", 31, "[ComponentForceTickController.RegisterTick] 当前Comp已经注册过ForceTick", ["Comp", o.toString()]) : this.D0r.set(o, r) : Log_1.Log.CheckError() && Log_1.Log.Error("TickController", 31, "[ComponentForceTickController.RegisterTick] 当前Comp不允许注册到ForceTickController", ["Comp", o.toString()])
+        this.L0r(o) ? this.D0r.has(o) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("TickController", 32, "[ComponentForceTickController.RegisterTick] 当前Comp已经注册过ForceTick", ["Comp", o.toString()]) : this.D0r.set(o, r) : Log_1.Log.CheckError() && Log_1.Log.Error("TickController", 32, "[ComponentForceTickController.RegisterTick] 当前Comp不允许注册到ForceTickController", ["Comp", o.toString()])
     }
     static RegisterAfterTick(o, r)
     {
-        this.R0r(o) ? this._It.has(o) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("TickController", 31, "[ComponentForceTickController.RegisterAfterTick] 当前Comp已经注册过ForceAfterTick", ["Comp", o.toString()]) : this._It.set(o, r) : Log_1.Log.CheckError() && Log_1.Log.Error("TickController", 31, "[ComponentForceTickController.RegisterAfterTick] 当前Comp不允许注册到ForceTickController", ["Comp", o.toString()])
+        this.R0r(o) ? this._It.has(o) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("TickController", 32, "[ComponentForceTickController.RegisterAfterTick] 当前Comp已经注册过ForceAfterTick", ["Comp", o.toString()]) : this._It.set(o, r) : Log_1.Log.CheckError() && Log_1.Log.Error("TickController", 32, "[ComponentForceTickController.RegisterAfterTick] 当前Comp不允许注册到ForceTickController", ["Comp", o.toString()])
     }
     static UnregisterPreMoveTick(o)
     {
-        this.Eq_.has(o) ? this.Eq_.delete(o) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("TickController", 35, "[ComponentForceTickController.UnregisterPreTick] 当前Comp未注册过", ["Comp", o.toString()])
+        this.Eq_.has(o) ? this.Eq_.delete(o) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("TickController", 36, "[ComponentForceTickController.UnregisterPreTick] 当前Comp未注册过", ["Comp", o.toString()])
     }
     static UnregisterTick(o)
     {
-        this.D0r.has(o) ? this.D0r.delete(o) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("TickController", 31, "[ComponentForceTickController.UnregisterTick] 当前Comp未注册过ForceTick", ["Comp", o.toString()])
+        this.D0r.has(o) ? this.D0r.delete(o) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("TickController", 32, "[ComponentForceTickController.UnregisterTick] 当前Comp未注册过ForceTick", ["Comp", o.toString()])
     }
     static UnregisterAfterTick(o)
     {
-        this._It.has(o) ? this._It.delete(o) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("TickController", 31, "[ComponentForceTickController.UnregisterAfterTick] 当前Comp未注册过ForceAfterTick", ["Comp", o.toString()])
+        this._It.has(o) ? this._It.delete(o) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("TickController", 32, "[ComponentForceTickController.UnregisterAfterTick] 当前Comp未注册过ForceAfterTick", ["Comp", o.toString()])
     }
     static MoveTickPriority1(o)
     {
@@ -59,7 +59,7 @@ class ComponentForceTickController extends ControllerBase_1.ControllerBase
             }
         catch (o)
         {
-            o instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("TickController", 35, "处理方法执行异常", o, ["comp", r.toString()], ["error", o.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("TickController", 35, "处理方法执行异常", ["comp", r.toString()], ["error", o])
+            o instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("TickController", 36, "处理方法执行异常", o, ["comp", r.toString()], ["error", o.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("TickController", 36, "处理方法执行异常", ["comp", r.toString()], ["error", o])
         }
     }
     static OnTick(o)
@@ -72,7 +72,7 @@ class ComponentForceTickController extends ControllerBase_1.ControllerBase
             }
         catch (o)
         {
-            o instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("TickController", 31, "处理方法执行异常", o, ["comp", r.toString()], ["error", o.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("TickController", 31, "处理方法执行异常", ["comp", r.toString()], ["error", o])
+            o instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("TickController", 32, "处理方法执行异常", o, ["comp", r.toString()], ["error", o.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("TickController", 32, "处理方法执行异常", ["comp", r.toString()], ["error", o])
         }
     }
     static OnAfterTick(o)
@@ -84,7 +84,7 @@ class ComponentForceTickController extends ControllerBase_1.ControllerBase
         }
         catch (o)
         {
-            o instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("TickController", 31, "处理方法执行异常", o, ["comp", r.toString()], ["error", o.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("TickController", 31, "处理方法执行异常", ["comp", r.toString()], ["error", o])
+            o instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("TickController", 32, "处理方法执行异常", o, ["comp", r.toString()], ["error", o.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("TickController", 32, "处理方法执行异常", ["comp", r.toString()], ["error", o])
         }
     }
     static T0r(r)

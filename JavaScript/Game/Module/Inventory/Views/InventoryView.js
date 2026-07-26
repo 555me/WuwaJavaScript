@@ -152,7 +152,7 @@ class InventoryView extends UiViewBase_1.UiViewBase
         {
             this.Bdi()
         };
-        this.gQp = () =>
+        this.IQp = () =>
         {
             this.Bdi()
         };
@@ -214,7 +214,7 @@ class InventoryView extends UiViewBase_1.UiViewBase
         {
             this.fdi = !0;
             let s = t;
-            if (0 === this.gdi && (s = this.fQp(s)); 1 === this.gdi && (s.sort(this.SortViewDataSelectOn); this.SetDestroyAllSelectedState(void 0, !1)); this.cdi = s; this.jNt(s); this.pdi) this.Eud(s);
+            if (0 === this.gdi && (s = this.TQp(s)); 1 === this.gdi && (s.sort(this.SortViewDataSelectOn); this.SetDestroyAllSelectedState(void 0, !1)); this.cdi = s; this.jNt(s); this.pdi) this.Eud(s);
             this.Xpt(this.Hdi());
             else if (1 === i) this.Xpt(s[0]);
             else
@@ -411,13 +411,18 @@ this.omC]]
         var t = this.GetItem(9);
         e = this.GetItem(10);
         i = (this._di = new CommonCurrencyItem_1.CommonCurrencyItem; this.udi = new CommonCurrencyItem_1.CommonCurrencyItem; this.GetItem(11));
-        t = (this.vxt = new ItemTipsWithButton_1.ItemTipsWithButtonComponent, await this._di.CreateThenShowByActorAsync(t.GetOwner()), await this.udi.CreateThenShowByActorAsync(e.GetOwner()), await this.vxt.CreateByActorAsync(i.GetOwner()); this.Iud(); this.Tud(), ModelManager_1.ModelManager.InventoryModel);
+        t = (this.vxt = new ItemTipsWithButton_1.ItemTipsWithButtonComponent, await this._di.CreateByActorAsync(t.GetOwner()), await this.udi.CreateByActorAsync(e.GetOwner()), await this.vxt.CreateByActorAsync(i.GetOwner()); this.Iud(); this.Tud(), ModelManager_1.ModelManager.InventoryModel);
         e = t.GetSelectedTypeIndex();
         i = (this.Kci = t.GetSelectedItemData(); this.sdi = 0; this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem); this.GetItem(19));
         t = (this.WGe = new NumberSelectComponent_1.NumberSelectComponent(i); this.WGe.SetMinValue(1); this.WGe.SetUiActive(!1); this.GetExtendToggle(18)?.RootUIComp.SetUIActive(!1); this.iCi(), await this.oCi(e); this.rCi(); this.nCi(); this.sCi(); this.Fdi(); this.Cdi = new Array(this.ddi.length).fill(0); this.GetItem(8));
         i = t.GetWidth();
         e = t.GetHeight();
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Inventory", 37, "背包物品滚动框ViewPort尺寸：", ["宽度", i], ["高度", e])
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Inventory", 38, "背包物品滚动框ViewPort尺寸：", ["宽度", i], ["高度", e]);
+        this.PEv()
+    }
+    PEv()
+    {
+        this._di && this.udi && ModelManager_1.ModelManager.InventoryModel.SupportInventoryViewShowCurrency() && (this._di.ShowAsync(); this.udi.ShowAsync())
     }
     OnStart()
     {
@@ -462,11 +467,11 @@ this.omC]]
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddWeaponItemList; this.wdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddPhantomItemList; this.bdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange; this.qdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRemoveWeaponItem; this.Gdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRemovePhantomItem; this.Ndi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemFuncValueChange; this.I3a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemFuncValueBatchChange; this.GGu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUseBuffItem; this.Uft), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEquipBuffItemUpdate; this.X4l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemUse; this.e9e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TriggerUiTimeDilation; this.zze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSpecialItemUpdate; this.$di), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NotifyInvalidItem; this.ydi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NotifyExpireConvertItem; this.Xqp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleDevTargetRoleIdChange; this.gQp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleDevelopNeedItemsChanged; this.gQp)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddWeaponItemList; this.wdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddPhantomItemList; this.bdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange; this.qdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRemoveWeaponItem; this.Gdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRemovePhantomItem; this.Ndi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemFuncValueChange; this.I3a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemFuncValueBatchChange; this.GGu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUseBuffItem; this.Uft), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEquipBuffItemUpdate; this.X4l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemUse; this.e9e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TriggerUiTimeDilation; this.zze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSpecialItemUpdate; this.$di), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NotifyInvalidItem; this.ydi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NotifyExpireConvertItem; this.Xqp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleDevTargetRoleIdChange; this.IQp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleDevelopNeedItemsChanged; this.IQp)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddWeaponItemList; this.wdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddPhantomItemList; this.bdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange; this.qdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemoveWeaponItem; this.Gdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemovePhantomItem; this.Ndi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemFuncValueChange; this.I3a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemFuncValueBatchChange; this.GGu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUseBuffItem; this.Uft), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEquipBuffItemUpdate; this.X4l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemUse; this.e9e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.$Ge), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TriggerUiTimeDilation; this.zze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSpecialItemUpdate; this.$di), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NotifyInvalidItem; this.ydi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NotifyExpireConvertItem; this.Xqp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleDevTargetRoleIdChange; this.gQp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleDevelopNeedItemsChanged; this.gQp)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddWeaponItemList; this.wdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddPhantomItemList; this.bdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange; this.qdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemoveWeaponItem; this.Gdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRemovePhantomItem; this.Ndi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemFuncValueChange; this.I3a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemFuncValueBatchChange; this.GGu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUseBuffItem; this.Uft), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEquipBuffItemUpdate; this.X4l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemUse; this.e9e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.$Ge), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TriggerUiTimeDilation; this.zze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSpecialItemUpdate; this.$di), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NotifyInvalidItem; this.ydi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NotifyExpireConvertItem; this.Xqp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleDevTargetRoleIdChange; this.IQp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleDevelopNeedItemsChanged; this.IQp)
     }
     Odi()
     {
@@ -626,14 +631,14 @@ this.omC]]
         var i = 0 === this.gdi ? 1 : 2;
         this.adi.UpdateDataWithConfig(t, i, e)
     }
-    CQp()
+    RQp()
     {
         var t = ModelManager_1.ModelManager.RoleDevelopModel;
         return !(!t || 0 === t.DevTargetRoleId) && ModelManager_1.ModelManager.InventoryModel.IsResourceOrMaterialTab()
     }
-    fQp(t)
+    TQp(t)
     {
-        if (!this.CQp()) return t;
+        if (!this.RQp()) return t;
         var e = ModelManager_1.ModelManager.RoleDevelopModel;
         i = [];
         s = [];
@@ -984,7 +989,7 @@ this.omC]]
         for (const r of t)
         {
             var s = this.TipsButtonRelationMap.get(r);
-            if (!s) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 37, "背包Tips按钮功能设置错误"));
+            if (!s) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 38, "背包Tips按钮功能设置错误"));
             s.Index = e;
             this.TipsButtonIndexMap.set(r, e), i.push(s), e++
         }
@@ -1056,7 +1061,7 @@ this.omC]]
                 this.adi.SetUiActive(!1);
                 this.SetDestroyAllSelectedState(!1)
         }
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Inventory", 37, "切换摧毁模式表现", ["Mode";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Inventory", 38, "切换摧毁模式表现", ["Mode";
 this.zdi.toString()])
     }
     xCi(t, e)
@@ -1122,7 +1127,7 @@ this.zdi.toString()])
         var t = this.GetButton(13);
         e = 1 === this.gdi;
         i = 0 <= this.JPt.NCi;
-        t.RootUIComp.SetUIActive(!e && i)
+        t.RootUIComp.SetUIActive(!e && i && !ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance())
     }
     qCi(t)
     {
@@ -1135,7 +1140,7 @@ this.zdi.toString()])
     Tud()
     {
         if (this.OpenParam)
-            if ("number" != typeof this.OpenParam) Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 87, "跳转参数类型错误");
+            if ("number" != typeof this.OpenParam) Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 88, "跳转参数类型错误");
             else
             {
                 var t = this.OpenParam;
@@ -1144,20 +1149,20 @@ this.zdi.toString()])
                 {
                     const i = e.GetMainType();
                     e = this.ddi.findIndex(t => t.Id === i); -
-                    1 !== e ? ModelManager_1.ModelManager.InventoryModel.SetSelectedTypeIndex(e) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Inventory", 87, "要定位的物品找不到对应页签", ["uniqueId", t], ["mainType", i])
+                    1 !== e ? ModelManager_1.ModelManager.InventoryModel.SetSelectedTypeIndex(e) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Inventory", 88, "要定位的物品找不到对应页签", ["uniqueId", t], ["mainType", i])
                 }
-                else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Inventory", 87, "要定位的背包物品不存在", ["uniqueId", t])
+                else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Inventory", 88, "要定位的背包物品不存在", ["uniqueId", t])
             }
     }
     Eud(t)
     {
         if (this.OpenParam)
-            if ("number" != typeof this.OpenParam) Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 87, "跳转参数类型错误");
+            if ("number" != typeof this.OpenParam) Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 88, "跳转参数类型错误");
             else
             {
                 const e = this.OpenParam;
                 t = t.findIndex(t => t.GetUniqueId() === e); -
-                1 !== t ? this.bud(t) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Inventory", 87, "要定位的物品找不到对应格子", ["uniqueId", e]);
+                1 !== t ? this.bud(t) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Inventory", 88, "要定位的物品找不到对应格子", ["uniqueId", e]);
                 this.OpenParam = void 0
             }
     }

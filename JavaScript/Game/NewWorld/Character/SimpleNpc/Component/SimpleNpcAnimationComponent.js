@@ -49,7 +49,7 @@ let SimpleNpcAnimationComponent = class SimpleNpcAnimationComponent extends Base
     }
     x3r()
     {
-        0 < this.p3r ? this.p3r-- : 0 === this.p3r && (this.ActorComp.EnableActor(this.g3r), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 57, "人物上场隐藏一帧 【隐藏结束】", ["Entity:";
+        0 < this.p3r ? this.p3r-- : 0 === this.p3r && (this.ActorComp.EnableActor(this.g3r), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 58, "人物上场隐藏一帧 【隐藏结束】", ["Entity:";
 this.Entity.Id]); this.g3r = void 0; this.ActorComp.Actor.Mesh.VisibilityBasedAnimTickOption = this.DefaultVisibilityBasedAnimTickOption; this.p3r = -1)
     }
     OnInit()
@@ -85,7 +85,7 @@ this.Entity.Id]), !1)
     }
     OnDisable()
     {
-        0 <= this.p3r && (this.ActorComp.EnableActor(this.g3r), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 57, "人物上场隐藏一帧 【组件Disable 隐藏结束】", ["Entity:";
+        0 <= this.p3r && (this.ActorComp.EnableActor(this.g3r), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 58, "人物上场隐藏一帧 【组件Disable 隐藏结束】", ["Entity:";
 this.Entity.Id]);
         this.p3r = -1;
         this.Entity.GetComponent(204)?.AnyIdleLoopMontagePlaying || this.MainAnimInstanceInternal?.IsValid() && (this.MontageManager.StopMontage(

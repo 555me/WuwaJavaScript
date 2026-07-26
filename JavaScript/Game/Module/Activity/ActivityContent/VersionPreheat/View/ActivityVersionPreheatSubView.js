@@ -68,7 +68,7 @@ class ActivityVersionPreheatSubView extends ActivitySubViewBase_1.ActivitySubVie
         var e = ModelManager_1.ModelManager.VersionPreheatModel.BuildQuestDataList();
         if (this.wno.length !== e.length)
         {
-            Log_1.Log.CheckError() && Log_1.Log.Error("VersionPreheat", 64, "任务数据个数与任务ui个数不匹配，隐藏全部任务面板", ["item count";
+            Log_1.Log.CheckError() && Log_1.Log.Error("VersionPreheat", 65, "任务数据个数与任务ui个数不匹配，隐藏全部任务面板", ["item count";
 this.wno.length], ["data count", e.length]);
             for (const s of this.wno) s.SetUiActive(!1)
         }

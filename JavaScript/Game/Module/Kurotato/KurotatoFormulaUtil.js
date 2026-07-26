@@ -24,31 +24,31 @@ class KurotatoFormulaUtil
         switch (e.Type)
         {
             case 1:
-                i = this.zJp(e, r, a);
+                i = this.tZp(e, r, a);
                 break;
             case 2:
-                i = this.en0(e, r);
+                i = this.mn0(e, r);
                 break;
             case 3:
-                i = this.tn0(e, r, a);
+                i = this.gn0(e, r, a);
                 break;
             case 4:
-                i = this.in0(e, r, a);
+                i = this.fn0(e, r, a);
                 break;
             case 5:
-                i = this.QU0(e, r, a);
+                i = this.RD0(e, r, a);
                 break;
             case 6:
-                i = this.V30(e, r, a);
+                i = this.S40(e, r, a);
                 break;
             default:
                 return 0
         }
-        var t = this.rn0(i, e);
+        var t = this.Cn0(i, e);
         R = 10 ** e.Precision;
         return Math.ceil(t * R) / R
     }
-    static rn0(t, r)
+    static Cn0(t, r)
     {
         var a = r.LimitType;
         let e = t;
@@ -59,17 +59,17 @@ class KurotatoFormulaUtil
     {
         return ModelManager_1.ModelManager.KurotatoModel.BattleData.GetPlayerPropertyValue(t)
     }
-    static XU0(t, r)
+    static LD0(t, r)
     {
-        r = this.ln0(r);
+        r = this.En0(r);
         return r ? r.GetSkillComp()?.AttrSet_?.Attrs_?.Get(t) ?? 0 : 0
     }
-    static zJp(t, r, a)
+    static tZp(t, r, a)
     {
-        r = this.on0(t.Prop1, r, a) + this.on0(t.Prop2, r, a) + this.on0(t.Prop3, r, a);
+        r = this.pn0(t.Prop1, r, a) + this.pn0(t.Prop2, r, a) + this.pn0(t.Prop3, r, a);
         return 0 === t.ParamInt1 ? r : r / t.ParamInt1
     }
-    static on0(t, r, a)
+    static pn0(t, r, a)
     {
         if (!t) return 0;
         var e = t.indexOf(":");
@@ -84,24 +84,24 @@ class KurotatoFormulaUtil
             case "R":
                 return this.GetAttr(R);
             case "W":
-                return this.XU0(R, a);
+                return this.LD0(R, a);
             case "WB":
-                return this.an0(R, r);
+                return this.Sn0(R, r);
             default:
                 return 0
         }
     }
-    static an0(t, r)
+    static Sn0(t, r)
     {
         var a = ConfigManager_1.ConfigManager.KurotatoConfig.GetPropertyById(t)?.KSCBasePropertyVarName;
         return a && (r = ConfigManager_1.ConfigManager.KurotatoConfig.GetWeaponConfigByWeaponId(r)) ? (t = weaponBasicPropertyMap.get(t)) ? t(r) : (t = ConfigManager_1.ConfigManager.KurotatoConfig.GetBaseProperty(r.BasicProperty)) ? t[a] ?? 0 : 0 : 0
     }
-    static ln0(t)
+    static En0(t)
     {
         var r = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel;
         if (r?.WeaponKscEntityMap) return r.WeaponKscEntityMap.get(t)
     }
-    static en0(t, r)
+    static mn0(t, r)
     {
         var a = t.ParamInt1 / PERMYRIAD_RATIO;
         e = t.ParamInt2 / PERMYRIAD_RATIO;
@@ -112,7 +112,7 @@ class KurotatoFormulaUtil
         n = t.ParamInt7 / PERMYRIAD_RATIO;
         o = t.ParamInt8;
         t = t.ParamInt9;
-        u = t => this.GetAttr(t) + this.an0(t, r);
+        u = t => this.GetAttr(t) + this.Sn0(t, r);
         M = u(7);
         A = u(2);
         l = u(21);
@@ -132,24 +132,24 @@ class KurotatoFormulaUtil
         l = 1 + l / PERMYRIAD_RATIO;
         return (M * l * a + A * l * e + I * (l + v / PERMYRIAD_RATIO) * i + c * (l + P / PERMYRIAD_RATIO) * R + p * (l + E / PERMYRIAD_RATIO) * s + h * (l + O / PERMYRIAD_RATIO) * _ + T * l * n) * (1 + ((1 + D / PERMYRIAD_RATIO) * (1 + u / PERMYRIAD_RATIO) - 1) * o) * (1 + ((1 + g / PERMYRIAD_RATIO) * (1 + Y / PERMYRIAD_RATIO) - 1) * t)
     }
-    static tn0(t, r, a)
+    static gn0(t, r, a)
     {
-        var e = this.on0(t.Prop1, r, a);
-        t = this.on0(t.Prop2, r, a);
-        return e / Math.max(1 + t / PERMYRIAD_RATIO; this._n0)
+        var e = this.pn0(t.Prop1, r, a);
+        t = this.pn0(t.Prop2, r, a);
+        return e / Math.max(1 + t / PERMYRIAD_RATIO; this.In0)
     }
-    static in0(t, r, a)
+    static fn0(t, r, a)
     {
-        return this.on0(t.Prop1, r, a) * (1 + this.on0(t.Prop2, r, a) / PERMYRIAD_RATIO)
+        return this.pn0(t.Prop1, r, a) * (1 + this.pn0(t.Prop2, r, a) / PERMYRIAD_RATIO)
     }
-    static QU0(t, r, a)
+    static RD0(t, r, a)
     {
-        return this.on0(t.Prop1, r, a) * t.ParamInt1 / PERMYRIAD_RATIO
+        return this.pn0(t.Prop1, r, a) * t.ParamInt1 / PERMYRIAD_RATIO
     }
-    static V30(t, r, a)
+    static S40(t, r, a)
     {
-        var e = this.on0(t.Prop1, r, a);
-        return 0 === t.ParamInt1 ? e : e * (1 + this.on0(t.Prop2, r, a) / t.ParamInt1)
+        var e = this.pn0(t.Prop1, r, a);
+        return 0 === t.ParamInt1 ? e : e * (1 + this.pn0(t.Prop2, r, a) / t.ParamInt1)
     }
-}(exports.KurotatoFormulaUtil = KurotatoFormulaUtil)._n0 = .1;
+}(exports.KurotatoFormulaUtil = KurotatoFormulaUtil).In0 = .1;
 //# sourceMappingURL=KurotatoFormulaUtil.js.map

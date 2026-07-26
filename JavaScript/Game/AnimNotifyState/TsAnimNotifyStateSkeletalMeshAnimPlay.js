@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 const UE = require("ue");
-class TsAnimNotifyStateSkeletalMeshAnimPlay extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateSkeletalMeshAnimPlay extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -13,7 +14,9 @@ class TsAnimNotifyStateSkeletalMeshAnimPlay extends UE.KuroAnimNotifyState
         this.动画资产 = void 0
     }
     Constructor()
-    {}
+    {
+        super.Constructor()
+    }
     K2_NotifyBegin(t, e, s)
     {
         var t = t.GetOwner().GetComponentsByTag(UE.SkeletalMeshComponent.StaticClass(); this.Tag);

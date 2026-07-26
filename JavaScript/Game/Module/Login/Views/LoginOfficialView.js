@@ -46,11 +46,11 @@ class LoginOfficialView extends UiTickViewBase_1.UiTickViewBase
         this.VEi = !1;
         this.Ws1 = void 0;
         this.jeu = !1;
-        this.Snv = !1;
-        this.Mnv = !1;
-        this.Inv = !1;
-        this.Tnv = !1;
-        this.Rnv = !1;
+        this.fsv = !1;
+        this.psv = !1;
+        this.vsv = !1;
+        this.ysv = !1;
+        this.Ssv = !1;
         this.CNm = () =>
         {
             this.RefreshDownLoadState()
@@ -62,17 +62,17 @@ class LoginOfficialView extends UiTickViewBase_1.UiTickViewBase
         };
         this.s0p = () =>
         {
-            this.Lnv() && (this.Rnv = !0, UiManager_1.UiManager.OpenView("MenuViewPopView",
+            this.Msv() && (this.Ssv = !0, UiManager_1.UiManager.OpenView("MenuViewPopView",
             {
                 OpenScene: 1
             }, () =>
             {
-                this.Rnv = !1
+                this.Ssv = !1
             }))
         };
         this.HEi = () =>
         {
-            this.Rnv || UiManager_1.UiManager.IsViewShow("MenuViewPopView") || this.qMi(!0)
+            this.Ssv || UiManager_1.UiManager.IsViewShow("MenuViewPopView") || this.qMi(!0)
         };
         this.jEi = () =>
         {
@@ -156,17 +156,17 @@ class LoginOfficialView extends UiTickViewBase_1.UiTickViewBase
         this.Ckt = e =>
         {
             var o;
-            this.Tnv = !1, e ? (this.CloseMe(), void 0 === (e = ModelManager_1.ModelManager.LoginModel.GetPlayerSex()) ? Log_1.Log.CheckError() && Log_1.Log.Error("Login", 10, "性别获取为空,账号走的直接登录,性别设置异常") : (Stats_1.Stat.CreateInstantStat("LoginProcedure.LoginPromise:Start"), ModelManager_1.ModelManager.LoginModel.CreateLoginPromise(); o = ConfigManager_1.ConfigManager.CreateCharacterConfig.GetInitialRoles(), UiLoginSceneManager_1.UiLoginSceneManager.PlayRoleMontage(o[e], 18), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 10, "登录请求成功"), UiLoginSceneManager_1.UiLoginSceneManager.LoadSequenceAsync(this.GetLoginSequenceName(e), () =>
+            this.ysv = !1, e ? (this.CloseMe(), void 0 === (e = ModelManager_1.ModelManager.LoginModel.GetPlayerSex()) ? Log_1.Log.CheckError() && Log_1.Log.Error("Login", 10, "性别获取为空,账号走的直接登录,性别设置异常") : (Stats_1.Stat.CreateInstantStat("LoginProcedure.LoginPromise:Start"), ModelManager_1.ModelManager.LoginModel.CreateLoginPromise(); o = ConfigManager_1.ConfigManager.CreateCharacterConfig.GetInitialRoles(), UiLoginSceneManager_1.UiLoginSceneManager.PlayRoleMontage(o[e], 18), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 10, "登录请求成功"), UiLoginSceneManager_1.UiLoginSceneManager.LoadSequenceAsync(this.GetLoginSequenceName(e), () =>
             {
                 Stats_1.Stat.CreateInstantStat("LoginProcedure.LoginPromise:End"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 10, "登录请求成功,进入游戏"), ModelManager_1.ModelManager.LoginModel.FinishLoginPromise(), ControllerHolder_1.ControllerHolder.BlackScreenController.AddBlackScreen("None", "LoginFinish")
-            }))) : this.wnv()
+            }))) : this.Esv()
         };
         this.tSi = () =>
         {
-            ControllerHolder_1.ControllerHolder.KuroSdkController.CheckIfSingleServerAfterSelect() && !ModelManager_1.ModelManager.LoginServerModel.GetIfSetOnlyRegion() || (this.Snv = !1, ModelManager_1.ModelManager.LoginModel.IsSdkLoggedIn() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-SdkLogin-登录成功"), Stats_1.Stat.CreateInstantStat("LoginProcedure.SdkLogin:End"); this.iSi(!0), Platform_1.Platform.IsWindowsPlatform() || UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DepthOfFieldQuality 1"); this.Krc(), ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && !this.fSi() ? this.XOf().then(() =>
+            ControllerHolder_1.ControllerHolder.KuroSdkController.CheckIfSingleServerAfterSelect() && !ModelManager_1.ModelManager.LoginServerModel.GetIfSetOnlyRegion() || (this.fsv = !1, ModelManager_1.ModelManager.LoginModel.IsSdkLoggedIn() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-SdkLogin-登录成功"), Stats_1.Stat.CreateInstantStat("LoginProcedure.SdkLogin:End"); this.iSi(!0), Platform_1.Platform.IsWindowsPlatform() || UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DepthOfFieldQuality 1"); this.Krc(), ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && !this.fSi() ? this.XOf().then(() =>
             {
                 ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() && !ModelManager_1.ModelManager.SubPackageDownLoadModel.IsKeyPackageDownLoadingFinish() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "SdkLogin登录成功-需要下载核心包，自动开始下载"), ControllerHolder_1.ControllerHolder.SubPackageController.AutoDownLoadKeySubPackage(); this.RefreshDownLoadState()) : this.YOf()
-            }) : this.YOf()) : (this.iSi(!1), Info_1.Info.IsPs5Platform() && (ModelManager_1.ModelManager.LoginModel.ThirdGameAutoLoginId = "-1"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-SdkLogin-登录失败, 重新打开SDK登录界面")); this.wnv())
+            }) : this.YOf()) : (this.iSi(!1), Info_1.Info.IsPs5Platform() && (ModelManager_1.ModelManager.LoginModel.ThirdGameAutoLoginId = "-1"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-SdkLogin-登录失败, 重新打开SDK登录界面")); this.Esv())
         };
         this.nSi = () =>
         {
@@ -174,7 +174,7 @@ class LoginOfficialView extends UiTickViewBase_1.UiTickViewBase
         };
         this.$Oe = e =>
         {
-            "MenuViewPopView" === e ? this.Rnv = !1 : "LoginServerView" === e && (ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() ? (this.gDg(); this.XOf().then(() =>
+            "MenuViewPopView" === e ? this.Ssv = !1 : "LoginServerView" === e && (ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() ? (this.gDg(); this.XOf().then(() =>
             {
                 ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() && !ModelManager_1.ModelManager.SubPackageDownLoadModel.IsKeyPackageDownLoadingFinish() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "SdkLogin-选服后 -需要下载核心包，自动开始下载"), ControllerHolder_1.ControllerHolder.SubPackageController.AutoDownLoadKeySubPackage(); this.RefreshDownLoadState()) : this.YOf()
             })) : this.YOf())
@@ -250,7 +250,7 @@ this.s0p]]
         this.RefreshQRCodeLoginBtn();
         this.RefreshDownLoadState();
         this.Ws1?.Refresh(), UiManager_1.UiManager.IsViewShow("LoginOfficialStatusView") || UiManager_1.UiManager.OpenView("LoginOfficialStatusView");
-        this.wnv()
+        this.Esv()
     }
     OnBeforeDestroy()
     {
@@ -275,25 +275,25 @@ this.s0p]]
     {
         var e;
         ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() && (e = !ModelManager_1.ModelManager.SubPackageDownLoadModel.IsKeyPackageDownLoadingFinish(); this.OTf = e && this.jeu; this.GetItem(22).SetUIActive(this.OTf); this.GetItem(18).SetUIActive(!this.OTf); this.GetButton(0).RootUIComp.SetUIActive(!this.OTf); this.GetButton(4).RootUIComp.SetUIActive(!ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode() && !this.OTf); this.GetButton(2).SetSelfInteractive(!this.OTf); this.GetButton(1).SetSelfInteractive(!this.OTf); this.OTf && (this.GetButton(2).RootUIComp.SetAlpha(.5); this.GetButton(1).RootUIComp.SetAlpha(.5)); this.GetButton(14).RootUIComp.SetUIActive(ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode() && !this.OTf), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "SdkLogin-刷新下载状态", ["this.NeedTickDownLoad";
-this.OTf]); this.OTf || this.YOf(); this.wnv())
+this.OTf]); this.OTf || this.YOf(); this.Esv())
     }
     OnTick(e)
     {
         var o, i;
         this.OTf && (i = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageCurrentHaveDownLoadSpace(SubPackageDefine_1.KEY_SUBPACKAGE_ID); o = ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageCurrentTotalSpace(SubPackageDefine_1.KEY_SUBPACKAGE_ID); i = Number(i) / Number(o); this.GetSprite(23).SetFillAmount(i); this.GetText(25).SetText(ModelManager_1.ModelManager.SubPackageDownLoadModel.ByteConverter(ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageDownLoadSpeed()) + "/s"); this.GetText(26).SetText(ModelManager_1.ModelManager.SubPackageDownLoadModel.GetKeyPackageDownLoadingFileName()); this.GetText(24).SetText(Math.floor(100 * i) + "%"))
     }
-    Lnv()
+    Msv()
     {
         var e = ModelManager_1.ModelManager.LoginModel;
-        o = this.Snv || this.Mnv || this.Inv || this.Tnv || this.OTf;
+        o = this.fsv || this.psv || this.vsv || this.ysv || this.OTf;
         e = !e || !e.IsLoginStatus(LoginDefine_1.ELoginStatus.Init) || e.IsSdkLoggingIn();
         return !o && !e
     }
-    wnv()
+    Esv()
     {
         var e;
         o = this.GetButton(27);
-        o && (e = this.Lnv(); o.SetSelfInteractive(e), o.RootUIComp.SetAlpha(e ? 1 : .5))
+        o && (e = this.Msv(); o.SetSelfInteractive(e), o.RootUIComp.SetAlpha(e ? 1 : .5))
     }
     _Si()
     {
@@ -318,10 +318,10 @@ this.OTf]); this.OTf || this.YOf(); this.wnv())
     }
     OnAfterShow()
     {
-        PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn && (this.Snv = !0);
-        this.wml(), CloudGameManager_1.CloudGameManager.IsCloudGame && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-SdkLoginNew-云游戏登录"), CloudGameManagerLauncher_1.CloudGameManagerLauncher.IsPreLaunch) && (this.Snv = !0, ControllerHolder_1.ControllerHolder.LoginController.OnSdkLogin(CloudGameManager_1.CloudGameManager.GetCloudGameLoginInfo()); this.qMi(!1));
+        PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn && (this.fsv = !0);
+        this.wml(), CloudGameManager_1.CloudGameManager.IsCloudGame && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-SdkLoginNew-云游戏登录"), CloudGameManagerLauncher_1.CloudGameManagerLauncher.IsPreLaunch) && (this.fsv = !0, ControllerHolder_1.ControllerHolder.LoginController.OnSdkLogin(CloudGameManager_1.CloudGameManager.GetCloudGameLoginInfo()); this.qMi(!1));
         this.Ws1?.RefreshDot();
-        this.wnv()
+        this.Esv()
     }
     async wml()
     {
@@ -334,11 +334,11 @@ this.OTf]); this.OTf || this.YOf(); this.wnv())
             }
             finally
             {
-                this.Snv && (this.Snv = !1; this.wnv())
+                this.fsv && (this.fsv = !1; this.Esv())
             }
         }
     }
-    async DA0()
+    async uU0()
     {
         return !ControllerHolder_1.ControllerHolder.KuroSdkController.CheckIfSingleServerAfterSelect() || "" !== ModelManager_1.ModelManager.LoginServerModel.OnlyRegion || new Promise(o =>
         {
@@ -364,35 +364,35 @@ this.OTf]); this.OTf || this.YOf(); this.wnv())
                 if (ModelManager_1.ModelManager.LoginModel.IsSdkLogout())
                 {
                     if (ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk()) return ControllerHolder_1.ControllerHolder.LoginController.LogLoginProcessLink(LoginDefine_1.ELoginStatus.SDKLoginBefore);
-                    this.Snv = !0;
-                    this.wnv(), void ControllerHolder_1.ControllerHolder.LoginController.OpenSdkLoginView();
+                    this.fsv = !0;
+                    this.Esv(), void ControllerHolder_1.ControllerHolder.LoginController.OpenSdkLoginView();
                     if (PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn) return ControllerHolder_1.ControllerHolder.LoginController.LogLoginProcessLink(LoginDefine_1.ELoginStatus.SDKLoginBefore);
-                    this.Snv = !0;
-                    this.wnv(), void ControllerHolder_1.ControllerHolder.LoginController.SdkLoginNew()
+                    this.fsv = !0;
+                    this.Esv(), void ControllerHolder_1.ControllerHolder.LoginController.SdkLoginNew()
                 }
                 if (ModelManager_1.ModelManager.LoginModel.IsLoginStatus(LoginDefine_1.ELoginStatus.Init))
                 {
-                    this.Mnv = !0;
-                    this.wnv();
+                    this.psv = !0;
+                    this.Esv();
                     let e = !1;
                     try
                     {
-                        e = await this.DA0()
+                        e = await this.uU0()
                     }
                     finally
                     {
-                        this.Mnv = !1;
-                        this.wnv()
+                        this.psv = !1;
+                        this.Esv()
                     }
-                    e ? (Stats_1.Stat.CreateInstantStat("LoginProcedure.ClickLoginButton"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-点击登录按钮"), o && UiInteractLogReport_1.UiInteractLogReport.ReportSpaceKeyInteract(1); this.Tnv = !0; this.wnv(), PakKeyUpdate_1.PakKeyUpdate.CheckPakKey(() =>
+                    e ? (Stats_1.Stat.CreateInstantStat("LoginProcedure.ClickLoginButton"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-点击登录按钮"), o && UiInteractLogReport_1.UiInteractLogReport.ReportSpaceKeyInteract(1); this.ysv = !0; this.Esv(), PakKeyUpdate_1.PakKeyUpdate.CheckPakKey(() =>
                     {
                         VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo() ? PakKeyUpdate_1.PakKeyUpdate.CheckVideoPakKey(() =>
                         {
                             KuroSdkReport_1.KuroSdkReport.Report(new KuroSdkReport_1.SdkReportClickEnterGame(void 0)), HotPatchLogReport_1.HotPatchLogReport.ReportLogin(HotPatchLogReport_1.LoginLogEventDefine.EnterGame, "enter_game_start"), ControllerHolder_1.ControllerHolder.LoginController.GetHttp(!1, !1), HotPatchLogReport_1.HotPatchLoginReport.Report(HotPatchLogReport_1.HotPatchLoginReport.CreateHotPatchLog("character_login", "success", "character_login", ModelManager_1.ModelManager.LoginModel.GetSdkLoginConfig()?.Uid, ModelManager_1.ModelManager.PlayerInfoModel.GetId()?.toString()))
                         }, () =>
                         {
-                            this.Tnv = !1;
-                            this.wnv();
+                            this.ysv = !1;
+                            this.Esv();
                             var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(33);
                             o = ConfigManager_1.ConfigManager.TextConfig.GetTextById("NoNetwork");
                             e.SetTextArgs(o), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
@@ -400,8 +400,8 @@ this.OTf]); this.OTf || this.YOf(); this.wnv())
                         {}) : (KuroSdkReport_1.KuroSdkReport.Report(new KuroSdkReport_1.SdkReportClickEnterGame(void 0)), HotPatchLogReport_1.HotPatchLogReport.ReportLogin(HotPatchLogReport_1.LoginLogEventDefine.EnterGame, "enter_game_start"), ControllerHolder_1.ControllerHolder.LoginController.GetHttp(!1, !1), HotPatchLogReport_1.HotPatchLoginReport.Report(HotPatchLogReport_1.HotPatchLoginReport.CreateHotPatchLog("character_login", "success", "character_login", ModelManager_1.ModelManager.LoginModel.GetSdkLoginConfig()?.Uid, ModelManager_1.ModelManager.PlayerInfoModel.GetId()?.toString())))
                     }, () =>
                     {
-                        this.Tnv = !1;
-                        this.wnv();
+                        this.ysv = !1;
+                        this.Esv();
                         var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(33);
                         o = ConfigManager_1.ConfigManager.TextConfig.GetTextById("NoNetwork");
                         e.SetTextArgs(o), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
@@ -416,8 +416,8 @@ this.OTf]); this.OTf || this.YOf(); this.wnv())
     {
         if (ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit())
         {
-            this.Inv = !0;
-            this.wnv();
+            this.vsv = !0;
+            this.Esv();
             try
             {
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "SdkLogin登录成功-获取HTTP"), await ControllerHolder_1.ControllerHolder.LoginController.GetSubPackageHttp();
@@ -425,8 +425,8 @@ this.OTf]); this.OTf || this.YOf(); this.wnv())
             }
             finally
             {
-                this.Inv = !1;
-                this.wnv()
+                this.vsv = !1;
+                this.Esv()
             }
         }
         else Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 5, "SdkLogin登录成功-分包灰度未命中")
@@ -450,7 +450,7 @@ this.OTf]); this.OTf || this.YOf(); this.wnv())
         this.GetButton(2).RootUIComp.SetAlpha(1);
         this.GetButton(1).RootUIComp.SetAlpha(1);
         this.GetButton(14).RootUIComp.SetUIActive(ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode());
-        this.wnv()
+        this.Esv()
     }
     gDg()
     {
@@ -460,7 +460,7 @@ this.OTf]); this.OTf || this.YOf(); this.wnv())
         this.GetButton(2).SetSelfInteractive(!1);
         this.GetButton(1).SetSelfInteractive(!1);
         this.GetButton(14).RootUIComp.SetUIActive(!1);
-        this.wnv()
+        this.Esv()
     }
     fSi()
     {
@@ -515,7 +515,7 @@ this.OTf]); this.OTf || this.YOf(); this.wnv())
         this.pSi();
         this.Ws1?.Refresh(e);
         this.jeu = e;
-        this.wnv()
+        this.Esv()
     }
 }
 exports.LoginOfficialView = LoginOfficialView;

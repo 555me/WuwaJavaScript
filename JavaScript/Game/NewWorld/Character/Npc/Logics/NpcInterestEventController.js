@@ -189,14 +189,14 @@ class InterestEvent
     }
     TryEnterRange()
     {
-        this.IsEntered || (this.IsEntered = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "[InterestEvent] 触发兴趣事件", ["EntityId";
+        this.IsEntered || (this.IsEntered = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "[InterestEvent] 触发兴趣事件", ["EntityId";
 this.OwnerEntity?.Id], ["Target";
 this.Target?.GetDebugInfo()], ["Action";
 this.Action?.Type]); this.OwnerController.RegisterActiveEvent(this); this.Action?.OnEnter(this.OwnerEntity; this.Target))
     }
     TryLeaveRange()
     {
-        this.IsEntered && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "[InterestEvent] 结束兴趣事件", ["EntityId";
+        this.IsEntered && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "[InterestEvent] 结束兴趣事件", ["EntityId";
 this.OwnerEntity?.Id], ["Target";
 this.Target?.GetDebugInfo()], ["Action";
 this.Action?.Type]); this.Action?.OnLeave(this.OwnerEntity; this.Target); this.OwnerController.UnRegisterActiveEvent(this); this.IsEntered = !1)
@@ -286,23 +286,23 @@ class NpcInterestEventController
     }
     RegisterActiveEvent(t)
     {
-        this.CurActiveEvents.has(t.Id) ? Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 50, "[NpcInterestEventController] 重复注册活跃事件", ["PbDataId";
+        this.CurActiveEvents.has(t.Id) ? Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 51, "[NpcInterestEventController] 重复注册活跃事件", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["EventId", t.Id], ["Target", t.Target?.GetDebugInfo()], ["ActionType", t.Action?.Type]) : (t.Action.IsExclusive && this.RegisterActiveExclusiveEvent(t); this.CurActiveEvents.add(t.Id))
     }
     RegisterActiveExclusiveEvent(t)
     {
-        this.CurActiveExclusiveEvents.get(t.Action.Type) === t.Id ? Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 50, "[NpcInterestEventController] 重复注册独占事件", ["PbDataId";
+        this.CurActiveExclusiveEvents.get(t.Action.Type) === t.Id ? Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 51, "[NpcInterestEventController] 重复注册独占事件", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["EventId", t.Id], ["Target", t.Target?.GetDebugInfo()], ["ActionType", t.Action?.Type]) : this.CurActiveExclusiveEvents.set(t.Action.Type, t.Id)
     }
     UnRegisterActiveEvent(t)
     {
-        this.CurActiveEvents.has(t.Id) ? (t.Action.IsExclusive && this.UnRegisterActiveExclusiveEvent(t); this.CurActiveEvents.delete(t.Id)) : Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 50, "[NpcInterestEventController] 尝试注销活跃事件失败", ["PbDataId";
+        this.CurActiveEvents.has(t.Id) ? (t.Action.IsExclusive && this.UnRegisterActiveExclusiveEvent(t); this.CurActiveEvents.delete(t.Id)) : Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 51, "[NpcInterestEventController] 尝试注销活跃事件失败", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["EventId", t.Id], ["Target", t.Target?.GetDebugInfo()], ["ActionType", t.Action?.Type])
     }
     UnRegisterActiveExclusiveEvent(t)
     {
         var e = this.CurActiveExclusiveEvents.get(t.Action.Type);
-        e !== t.Id ? (e = this.InterestEventMap.get(e ?? 0), Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 50, "[NpcInterestEventController] 尝试注销其他独占事件", ["PbDataId";
+        e !== t.Id ? (e = this.InterestEventMap.get(e ?? 0), Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 51, "[NpcInterestEventController] 尝试注销其他独占事件", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["Target", t.Target?.GetDebugInfo()], ["ActionType", t.Action?.Type], ["OtherTarget", e?.Target?.GetDebugInfo()], ["OtherActionType", e?.Action?.Type])) : this.CurActiveExclusiveEvents.delete(t.Action.Type)
     }
     AddExternalInterestEvent(t, e)

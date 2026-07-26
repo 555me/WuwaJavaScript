@@ -10,12 +10,12 @@ class SlidingBlocksJoystick extends Joystick_1.Joystick
 {
     SetVisible(e, i)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 18, "Override SetVisible");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 19, "Override SetVisible");
         this.JoystickVisible = i
     }
     UpdateJoystickVisible()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 18, "Override UpdateJoystickVisible")
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 19, "Override UpdateJoystickVisible")
     }
 }
 exports.SlidingBlocksJoystick = SlidingBlocksJoystick;

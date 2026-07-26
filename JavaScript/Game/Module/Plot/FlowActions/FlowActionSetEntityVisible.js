@@ -52,7 +52,7 @@ class FlowActionSetEntityVisible extends FlowActionServerAction_1.FlowActionServ
             if (t.EntityIds?.length)
             {
                 let e = !1;
-                for (const o of t.EntityIds) FlowActionUtils_1.FlowActionUtils.CheckEntityInAoi(o) || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "剧情中显隐实体过远，请检查配置", ["pbDataId", o], ["flow";
+                for (const o of t.EntityIds) FlowActionUtils_1.FlowActionUtils.CheckEntityInAoi(o) || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "剧情中显隐实体过远，请检查配置", ["pbDataId", o], ["flow";
 this.Context.FormatId], ["id";
 this.ActionInfo.ActionId]); e = !0);
                 if (e) this.RequestServerAction(!1);

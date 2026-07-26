@@ -31,7 +31,7 @@ class LanguageLogic extends DropDownLogicBase_1.DropDownLogicBase
         {
             var a = t.LanguageType;
             o = ConfigManager_1.ConfigManager.LanguageConfig.GetLanguageDefineById(a);
-            o ? a !== e && !o.IsShow || (r.push(t), n.set(a, o.SortId)) : Log_1.Log.CheckError() && Log_1.Log.Error("TextLanguageSearch", 37, "设置系统语言定义不存在,请检查s.设置系统 LanguageDefine", ["语言类型Id", a])
+            o ? a !== e && !o.IsShow || (r.push(t), n.set(a, o.SortId)) : Log_1.Log.CheckError() && Log_1.Log.Error("TextLanguageSearch", 38, "设置系统语言定义不存在,请检查s.设置系统 LanguageDefine", ["语言类型Id", a])
         }
         r.sort((e, r) =>
         {

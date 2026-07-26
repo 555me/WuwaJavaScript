@@ -35,16 +35,16 @@ class GameplayCueSkillTargetBeam extends GameplayCueBase_1.GameplayCueBase
         {
             Target: a,
             TargetSocket: r
-        } = this.yXp();
+        } = this.TXp();
         a && (r ? (r = (e = a.Entity.GetComponent(3)).Actor.Mesh.D_GetSocketLocation(FNameUtil_1.FNameUtil.GetDynamicFName(r)); i = e.ActorQuat; e = e.ActorScale; this.ZQl ? (this.ZQl.SetLocation(r); this.ZQl.SetRotation(i); this.ZQl.SetScale3D(e)) : this.ZQl = new UE.TransformDouble(i, r, e); this.ITl = this.ZQl.TransformPositionNoScale(this.xzi)) : (i = a.Entity.GetComponent(1); this.ITl = i.ActorTransform.TransformPositionNoScale(this.xzi)));
         this.v$o.Tick([s;
 this.ITl], t)
     }
-    yXp()
+    TXp()
     {
-        return 1 === GameplayCueController_1.GameplayCueController.GetTargetSourceType(this.CueConfig.Parameters) ? this.SXp() : this.MXp()
+        return 1 === GameplayCueController_1.GameplayCueController.GetTargetSourceType(this.CueConfig.Parameters) ? this.RXp() : this.LXp()
     }
-    MXp()
+    LXp()
     {
         let t = void 0;
         e = "";
@@ -56,7 +56,7 @@ this.ITl], t)
             TargetSocket: e
         }
     }
-    SXp()
+    RXp()
     {
         var t = this.EntityHandle.Entity.GetComponent(45);
         return {

@@ -17,27 +17,27 @@ class GearTrapRollbackCapture extends WuWaGoGameplayEntityBase_1.GameplayEntityR
         super(t);
         this.xsr = void 0;
         this.cC = void 0;
-        this.Z$0 = void 0;
+        this.NW0 = void 0;
         this.hwe = void 0;
-        this.VB0 = void 0;
+        this.Ek0 = void 0;
         this.xsr = Vector_1.Vector.Create();
         this.xsr.DeepCopy(t.MoveDirection);
         this.cC = Vector_1.Vector.Create();
         this.cC.DeepCopy(t.Position);
-        this.Z$0 = Vector_1.Vector.Create();
-        this.Z$0.DeepCopy(t.Coordinate);
+        this.NW0 = Vector_1.Vector.Create();
+        this.NW0.DeepCopy(t.Coordinate);
         this.hwe = Rotator_1.Rotator.Create();
         this.hwe.DeepCopy(t.Rotator);
-        this.VB0 = t.PeekPendingAttackTargetUnitId()
+        this.Ek0 = t.PeekPendingAttackTargetUnitId()
     }
     Restore()
     {
         super.Restore();
         this.Entity.UpdatePosition(this.cC);
-        this.Entity.SetCoordinate(this.Z$0);
+        this.Entity.SetCoordinate(this.NW0);
         this.Entity.SetRotator(this.hwe);
         this.Entity.SetMoveDirection(this.xsr);
-        this.Entity.SetPendingAttackTargetUnitIdForRollback(this.VB0)
+        this.Entity.SetPendingAttackTargetUnitIdForRollback(this.Ek0)
     }
 }
 class WuWaGoGearTrapEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEntityBase
@@ -45,28 +45,28 @@ class WuWaGoGearTrapEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEnti
     constructor(t, i, e, s)
     {
         super(IComponent_1.EWuWaGoEntityType.Gear, t, i, e);
-        this.rv0 = [];
-        this.ov0 = Vector_1.Vector.Create();
-        this.vN0 = Rotator_1.Rotator.Create();
-        this.nv0 = Vector_1.Vector.Create();
+        this._v0 = [];
+        this.uv0 = Vector_1.Vector.Create();
+        this.jN0 = Rotator_1.Rotator.Create();
+        this.cv0 = Vector_1.Vector.Create();
         this.n5t = Vector_1.Vector.Create();
-        this.VB0 = void 0;
-        this.Hp0 = (t, i, e) =>
+        this.Ek0 = void 0;
+        this.Yp0 = (t, i, e) =>
         {
-            this.QB0(e)
+            this.bk0(e)
         };
-        this.rv0 = [...s.GridEntityIds];
-        this.ov0.DeepCopy(i);
-        this.vN0.DeepCopy(e);
+        this._v0 = [...s.GridEntityIds];
+        this.uv0.DeepCopy(i);
+        this.jN0.DeepCopy(e);
         this.n5t.DeepCopy(i)
     }
     get TrackEntityIds()
     {
-        return this.rv0
+        return this._v0
     }
     get MoveDirection()
     {
-        return this.nv0
+        return this.cv0
     }
     get Position()
     {
@@ -74,11 +74,11 @@ class WuWaGoGearTrapEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEnti
     }
     get InitialCoordinate()
     {
-        return this.ov0
+        return this.uv0
     }
     Destroy()
     {
-        this.VB0 = void 0;
+        this.Ek0 = void 0;
         this.ResetToInitialPosition(), super.Destroy()
     }
     CaptureRollback()
@@ -88,7 +88,7 @@ class WuWaGoGearTrapEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEnti
     SetMoveDirection(t)
     {
         this.MarkRollbackDirty();
-        this.nv0.DeepCopy(t)
+        this.cv0.DeepCopy(t)
     }
     UpdateRotator(t)
     {
@@ -97,23 +97,23 @@ class WuWaGoGearTrapEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEnti
     ReverseMoveDirection()
     {
         this.MarkRollbackDirty();
-        this.nv0.Set(-this.nv0.X, -this.nv0.Y, -this.nv0.Z)
+        this.cv0.Set(-this.cv0.X, -this.cv0.Y, -this.cv0.Z)
     }
     HasMoveDirection()
     {
-        return !this.nv0.IsNearlyZero()
+        return !this.cv0.IsNearlyZero()
     }
     LogStay()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 18, "齿轮轨道中断，保持原地", ["coordinate";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 19, "齿轮轨道中断，保持原地", ["coordinate";
 this.n5t], ["direction";
-this.nv0])
+this.cv0])
     }
     LogMove()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 18, "齿轮移动", ["coordinate";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 19, "齿轮移动", ["coordinate";
 this.n5t], ["direction";
-this.nv0])
+this.cv0])
     }
     UpdatePosition(t)
     {
@@ -123,23 +123,23 @@ this.nv0])
     }
     ConsumePendingAttackTargetUnitId()
     {
-        var t = this.VB0;
+        var t = this.Ek0;
         return this.MarkRollbackDirty();
-        this.VB0 = void 0, t
+        this.Ek0 = void 0, t
     }
     PeekPendingAttackTargetUnitId()
     {
-        return this.VB0
+        return this.Ek0
     }
     SetPendingAttackTargetUnitIdForRollback(t)
     {
-        this.VB0 = t
+        this.Ek0 = t
     }
     ResetToInitialPosition()
     {
-        this.UpdatePosition(this.ov0);
-        this.SetRotator(this.vN0);
-        this.nv0.Set(0, 0, 0)
+        this.UpdatePosition(this.uv0);
+        this.SetRotator(this.jN0);
+        this.cv0.Set(0, 0, 0)
     }
     RestoreInitialStateForGameOver()
     {
@@ -147,20 +147,20 @@ this.nv0])
     }
     OnBeforeStandGridChanged(t, i)
     {
-        t?.RemoveOccupiedUnitChangedListener(this.Hp0)
+        t?.RemoveOccupiedUnitChangedListener(this.Yp0)
     }
     OnAfterStandGridChanged(t, i)
     {
-        i && (i.AddOccupiedUnitChangedListener(this.Hp0); this.QB0(i.OccupiedUnitId))
+        i && (i.AddOccupiedUnitChangedListener(this.Yp0); this.bk0(i.OccupiedUnitId))
     }
     OnStateChanged(t)
     {
         this.SwitchSceneItemStateByGameplayEntityState(t)
     }
-    QB0(t)
+    bk0(t)
     {
         t = t === WuWaGoDefine_1.INVALID_UNIT_ID ? void 0 : t;
-        this.VB0 !== t && (this.MarkRollbackDirty(); this.VB0 = t)
+        this.Ek0 !== t && (this.MarkRollbackDirty(); this.Ek0 = t)
     }
 }
 exports.WuWaGoGearTrapEntity = WuWaGoGearTrapEntity;

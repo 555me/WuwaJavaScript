@@ -11,7 +11,7 @@ class LevelEventSetInteractionLockState extends LevelGeneralBase_1.LevelEventBas
 {
     ExecuteNew(e, o)
     {
-        e ? (e = e) ? (o = o) ? ModelManager_1.ModelManager.InteractionModel.InteractingEntity !== o.EntityId ? Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 36, "当前申请交互锁定的实体与记录的正在交互的实体不一致，可能是因为服务器重发，交互锁定行为不响应服务器重发") : (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 36, "设置交互锁定状态", ["IsLock", e.IsLock]), e.IsLock ? ModelManager_1.ModelManager.InteractionModel.LockInteract(o.EntityId) : ModelManager_1.ModelManager.InteractionModel.RecoverInteractFromLock()) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 36, "此LevelEvent只能接受以EntityContext为上下文") : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 36, "参数类型错误") : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 36, "参数为空")
+        e ? (e = e) ? (o = o) ? ModelManager_1.ModelManager.InteractionModel.InteractingEntity !== o.EntityId ? Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 37, "当前申请交互锁定的实体与记录的正在交互的实体不一致，可能是因为服务器重发，交互锁定行为不响应服务器重发") : (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 37, "设置交互锁定状态", ["IsLock", e.IsLock]), e.IsLock ? ModelManager_1.ModelManager.InteractionModel.LockInteract(o.EntityId) : ModelManager_1.ModelManager.InteractionModel.RecoverInteractFromLock()) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 37, "此LevelEvent只能接受以EntityContext为上下文") : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 37, "参数类型错误") : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 37, "参数为空")
     }
 }
 exports.LevelEventSetInteractionLockState = LevelEventSetInteractionLockState;

@@ -39,17 +39,17 @@ class MingSuView extends CollectItemViewBase_1.CollectItemViewBase
         this.zbi = () =>
         {
             --this.CurrentShowLevel;
-            this.pO(), Log_1.Log.CheckInfo() && Log_1.Log.Info("MingSuTi", 58, "当前等级: " + this.CurrentShowLevel.toString() + " left " + ModelManager_1.ModelManager.MingSuModel.GetTargetDragonPoolMaxLevelById(this.PoolConfigId).toString())
+            this.pO(), Log_1.Log.CheckInfo() && Log_1.Log.Info("MingSuTi", 59, "当前等级: " + this.CurrentShowLevel.toString() + " left " + ModelManager_1.ModelManager.MingSuModel.GetTargetDragonPoolMaxLevelById(this.PoolConfigId).toString())
         };
         this.Zbi = () =>
         {
             this.CurrentShowLevel += 1;
-            this.pO(), Log_1.Log.CheckInfo() && Log_1.Log.Info("MingSuTi", 58, "当前等级: " + this.CurrentShowLevel.toString() + " right " + ModelManager_1.ModelManager.MingSuModel.GetTargetDragonPoolMaxLevelById(this.PoolConfigId).toString())
+            this.pO(), Log_1.Log.CheckInfo() && Log_1.Log.Info("MingSuTi", 59, "当前等级: " + this.CurrentShowLevel.toString() + " right " + ModelManager_1.ModelManager.MingSuModel.GetTargetDragonPoolMaxLevelById(this.PoolConfigId).toString())
         };
         this.eqi = () =>
         {
             var e, t;
-            this.Kbi || (t = (e = ModelManager_1.ModelManager.MingSuModel).GetTargetDragonPoolLevelById(this.PoolConfigId); this.CurrentShowLevel === t + 1 ? e.CheckUp(this.PoolConfigId) ? (e.MingSuLastLevel = e.GetTargetDragonPoolLevelById(this.PoolConfigId), e.CanLevelUp(this.PoolConfigId) && (this.Kbi = !0), MingSuController_1.MingSuController.SendHandInMingSuRequest(this.PoolConfigId), Log_1.Log.CheckInfo() && Log_1.Log.Info("MingSuTi", 58, "可以升级")) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSubmitItemFail), Log_1.Log.CheckInfo() && Log_1.Log.Info("MingSuTi", 58, "不可升级!!!!")) : this.$bi())
+            this.Kbi || (t = (e = ModelManager_1.ModelManager.MingSuModel).GetTargetDragonPoolLevelById(this.PoolConfigId); this.CurrentShowLevel === t + 1 ? e.CheckUp(this.PoolConfigId) ? (e.MingSuLastLevel = e.GetTargetDragonPoolLevelById(this.PoolConfigId), e.CanLevelUp(this.PoolConfigId) && (this.Kbi = !0), MingSuController_1.MingSuController.SendHandInMingSuRequest(this.PoolConfigId), Log_1.Log.CheckInfo() && Log_1.Log.Info("MingSuTi", 59, "可以升级")) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSubmitItemFail), Log_1.Log.CheckInfo() && Log_1.Log.Info("MingSuTi", 59, "不可升级!!!!")) : this.$bi())
         };
         this.tqi = () =>
         {
@@ -62,7 +62,7 @@ class MingSuView extends CollectItemViewBase_1.CollectItemViewBase
     }
     OnRegisterComponent()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("MingSuTi", 58, "创建鸣素体界面!!!!");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("MingSuTi", 59, "创建鸣素体界面!!!!");
         this.iqi()
     }
     OnBegined()

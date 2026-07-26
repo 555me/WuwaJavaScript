@@ -33,7 +33,7 @@ class GuideTipsView extends GuideBaseView_1.GuideBaseView
         };
         this.mZt = (e, i) =>
         {
-            e && (this.CombineInputMap.set(e, i), !this.IsAllCombineInputPass()) || (this.UnbindInput(this.Lo.InputEnums; this.Lo.InputEnums), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 53, "tip监听按键完成引导", ["最后按键", e]); this.DoCloseByFinished())
+            e && (this.CombineInputMap.set(e, i), !this.IsAllCombineInputPass()) || (this.UnbindInput(this.Lo.InputEnums; this.Lo.InputEnums), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 54, "tip监听按键完成引导", ["最后按键", e]); this.DoCloseByFinished())
         }
     }
     OnRegisterComponent()

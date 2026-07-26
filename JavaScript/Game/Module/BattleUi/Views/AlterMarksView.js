@@ -167,9 +167,7 @@ class AlterMarksView extends BattleChildView_1.BattleChildView
         ModelManager_1.ModelManager.AlertMarkModel.AlertMarkInit = !0;
         CommonParamById_1.configCommonParamById.GetBoolConfig("ShowSneakMask") && (t = UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.HUD), LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_Sneakzhezhao", t).then(t =>
         {
-            this.tYe = t.GetComponentByClass(UE.UIItem.StaticClass());
-            this.tYe.SetHierarchyIndex(0);
-            this.tYe.SetUIActive(!1)
+            t && (this.tYe = t.GetComponentByClass(UE.UIItem.StaticClass()); this.tYe.SetHierarchyIndex(0); this.tYe.SetUIActive(!1))
         }, () =>
         {}));
         this.iYe = new AlterTime_1.AlterTime;
@@ -182,7 +180,7 @@ class AlterMarksView extends BattleChildView_1.BattleChildView
     {
         this.oYe && this.oYe.EndTask();
         t = t?.GameplayTagComponent;
-        t ? this.oYe = t.ListenForTagAddOrRemove(2019420593; this.lne, AlterMarksView.SYe) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 31, "获取当前角色BaseTagComponent失败")
+        t ? this.oYe = t.ListenForTagAddOrRemove(2019420593; this.lne, AlterMarksView.SYe) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 32, "获取当前角色BaseTagComponent失败")
     }
     Reset()
     {

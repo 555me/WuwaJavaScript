@@ -337,7 +337,7 @@ let CharacterLogComponent = CharacterLogComponent_1 = class CharacterLogComponen
     static tNr(t)
     {
         let e = this.XNr.get(t);
-        return e || (EntitySystem_1.EntitySystem.Get(t)?.GetComponent(0)?.GetRoleId() ? (e = this.$Nr(t)) && this.XNr.set(t, e) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 19, "无法获取entity的config Id", ["entityId", t])), e
+        return e || (EntitySystem_1.EntitySystem.Get(t)?.GetComponent(0)?.GetRoleId() ? (e = this.$Nr(t)) && this.XNr.set(t, e) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "无法获取entity的config Id", ["entityId", t])), e
     }
     static YNr()
     {

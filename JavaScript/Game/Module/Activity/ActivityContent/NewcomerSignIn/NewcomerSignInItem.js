@@ -18,7 +18,7 @@ class NewcomerSignInItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         super(...arguments);
         this._Ne = void 0;
-        this.ZZ0 = void 0;
+        this.Vev = void 0;
         this.CNe = void 0;
         this.CanGetReward = !1;
         this.ETt = 0;
@@ -29,7 +29,7 @@ class NewcomerSignInItem extends GridProxyAbstract_1.GridProxyAbstract
         this.ssp = () =>
         {
             var t;
-            this.CNe && (this.CNe.GetRewardStateByDay(this.GridIndex) === Protocol_1.Aki.Protocol.zps.CMs ? ActivitySevenDaySignController_1.ActivitySevenDaySignController.GetRewardByDay(this.CNe.Id; this.GridIndex) : (t = this.ZZ0 ? this.ZZ0.get(this.GridIndex + 1) : void 0) && 1 === t.PreviewType ? RoleController_1.RoleController.OpenRoleMainView(1, 0, t.PreviewList) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.ETt))
+            this.CNe && (this.CNe.GetRewardStateByDay(this.GridIndex) === Protocol_1.Aki.Protocol.zps.CMs ? ActivitySevenDaySignController_1.ActivitySevenDaySignController.GetRewardByDay(this.CNe.Id; this.GridIndex) : (t = this.Vev ? this.Vev.get(this.GridIndex + 1) : void 0) && 1 === t.PreviewType ? RoleController_1.RoleController.OpenRoleMainView(1, 0, t.PreviewList) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.ETt))
         }
     }
     OnRegisterComponent()
@@ -45,7 +45,7 @@ this.kqe]]
         this._Ne.BindOnExtendToggleClicked(this.ssp);
         this._Ne.SetAllowClickBack(!1)
     }
-    nq0(t)
+    Fq0(t)
     {
         switch (t)
         {
@@ -70,7 +70,7 @@ this.kqe]]
     Refresh(t, i, e)
     {
         var r, o;
-        this.CNe && (this.GridIndex = e; o = this.CNe.GetRewardStateByDay(e) ?? Protocol_1.Aki.Protocol.zps.Z6n; this.ETt = t.ItemId; this.SetDayText(e + 1); e = o === Protocol_1.Aki.Protocol.zps.ovs; r = o === Protocol_1.Aki.Protocol.zps.CMs; this.CanGetReward = r; this.SetStateText(this.nq0(o)); this.GetItem(1).SetUIActive(!r); this.GetItem(4).SetUIActive(r); this.GetItem(8).SetUIActive(e); this.GetItem(9).SetUIActive(r); o = [
+        this.CNe && (this.GridIndex = e; o = this.CNe.GetRewardStateByDay(e) ?? Protocol_1.Aki.Protocol.zps.Z6n; this.ETt = t.ItemId; this.SetDayText(e + 1); e = o === Protocol_1.Aki.Protocol.zps.ovs; r = o === Protocol_1.Aki.Protocol.zps.CMs; this.CanGetReward = r; this.SetStateText(this.Fq0(o)); this.GetItem(1).SetUIActive(!r); this.GetItem(4).SetUIActive(r); this.GetItem(8).SetUIActive(e); this.GetItem(9).SetUIActive(r); o = [
         {
             ItemId: t.ItemId,
             IncId: 0
@@ -82,7 +82,7 @@ this.kqe]]
     }
     SetGrandRewardConfigMap(t)
     {
-        this.ZZ0 = t
+        this.Vev = t
     }
 }
 exports.NewcomerSignInItem = NewcomerSignInItem;

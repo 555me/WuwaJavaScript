@@ -24,6 +24,14 @@ class RenderModuleController extends ControllerBase_1.ControllerBase
     {
         return this.UiSceneOffsetTransform
     }
+    static SetKuroUiSceneLoadOffset(e)
+    {
+        this.KuroUiSceneLoadOffset = e
+    }
+    static ResetKuroUiSceneLoadOffset()
+    {
+        this.KuroUiSceneLoadOffset = new UE.VectorDouble(15e4, 15e4, 15e4)
+    }
     static GetKuroUiSceneLoadOffset()
     {
         if (this.IsDynamicOffset)
@@ -31,33 +39,33 @@ class RenderModuleController extends ControllerBase_1.ControllerBase
             var e = RoleTriggerController_1.RoleTriggerController.GetMyRoleTrigger();
             if (e?.IsValid()) return (e = e.D_K2_GetActorLocation()).Z += 5e4, e
         }
-        return new UE.VectorDouble(15e4, 15e4, 15e4)
+        return this.KuroUiSceneLoadOffset
     }
     static Ufg(e)
     {
         e = hardCodeDataLayerDependencies.get(e);
-        let a = !0;
+        let t = !0;
         if (e?.size)
-            for (const t of e)
-                if (!(a &&= UE.KuroRenderingRuntimeBPPluginBPLibrary.IsWorldPartitionDataLayerEnable(GlobalData_1.GlobalData.World, FNameUtil_1.FNameUtil.GetDynamicFName(t)))) break;
-        return a
+            for (const a of e)
+                if (!(t &&= UE.KuroRenderingRuntimeBPPluginBPLibrary.IsWorldPartitionDataLayerEnable(GlobalData_1.GlobalData.World, FNameUtil_1.FNameUtil.GetDynamicFName(a)))) break;
+        return t
     }
-    static SetWorldPartitionDataLayerState(e, a; t = !1)
+    static SetWorldPartitionDataLayerState(e, t; a = !1)
     {
         var r;
-        a && !this.Ufg(e) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 39, "[SetWorldPartitionDataLayerState]激活DataLayer前，发现依赖不满足，停止激活DataLayer，并加进DependenciesNotMatchDataLayerSet中", ["dataLayerName", e]), ModelManager_1.ModelManager.RenderModuleModel.AddDependenciesNotMatchDataLayer(e)) : (ModelManager_1.ModelManager.RenderModuleModel?.IsDependenciesNotMatchDataLayer(e) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 39, "[SetWorldPartitionDataLayerState]激活/停用DataLayer时，发现其在DependenciesNotMatchDataLayerSet中，移除", ["dataLayerName", e], ["isEnable", a]), ModelManager_1.ModelManager.RenderModuleModel.RemoveDependenciesNotMatchDataLayer(e)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 39, "[SetWorldPartitionDataLayerState]正式执行激活/停用DataLayer", ["dataLayerName", e], ["isEnable", a]); r = a ? 2 : t ? 1 : 0, UE.KuroRenderingRuntimeBPPluginBPLibrary.SetWorldPartitionDataLayerState2(GlobalData_1.GlobalData.World, FNameUtil_1.FNameUtil.GetDynamicFName(e), r); this.xfg(e, a, t))
+        t && !this.Ufg(e) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 40, "[SetWorldPartitionDataLayerState]激活DataLayer前，发现依赖不满足，停止激活DataLayer，并加进DependenciesNotMatchDataLayerSet中", ["dataLayerName", e]), ModelManager_1.ModelManager.RenderModuleModel.AddDependenciesNotMatchDataLayer(e)) : (ModelManager_1.ModelManager.RenderModuleModel?.IsDependenciesNotMatchDataLayer(e) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 40, "[SetWorldPartitionDataLayerState]激活/停用DataLayer时，发现其在DependenciesNotMatchDataLayerSet中，移除", ["dataLayerName", e], ["isEnable", t]), ModelManager_1.ModelManager.RenderModuleModel.RemoveDependenciesNotMatchDataLayer(e)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 40, "[SetWorldPartitionDataLayerState]正式执行激活/停用DataLayer", ["dataLayerName", e], ["isEnable", t]); r = t ? 2 : a ? 1 : 0, UE.KuroRenderingRuntimeBPPluginBPLibrary.SetWorldPartitionDataLayerState2(GlobalData_1.GlobalData.World, FNameUtil_1.FNameUtil.GetDynamicFName(e), r); this.xfg(e, t, a))
     }
-    static xfg(e, a, t)
+    static xfg(e, t, a)
     {
-        var r = a ? 2 : t ? 1 : 0;
-        t = hardCodeReversedDataLayerDependencies.get(e);
-        if (a)
+        var r = t ? 2 : a ? 1 : 0;
+        a = hardCodeReversedDataLayerDependencies.get(e);
+        if (t)
         {
-            if (t?.size)
-                for (const o of t) ModelManager_1.ModelManager.RenderModuleModel?.IsDependenciesNotMatchDataLayer(o) && this.Ufg(o) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 39, "[SetWorldPartitionDataLayerState]激活DataLayer后，发现有本该激活的RelatedDataLayer依赖都已满足，激活relatedDataLayer", ["dataLayerName", e], ["relatedDataLayer", o]), ModelManager_1.ModelManager.RenderModuleModel.RemoveDependenciesNotMatchDataLayer(o), UE.KuroRenderingRuntimeBPPluginBPLibrary.SetWorldPartitionDataLayerState2(GlobalData_1.GlobalData.World, FNameUtil_1.FNameUtil.GetDynamicFName(o), r))
+            if (a?.size)
+                for (const o of a) ModelManager_1.ModelManager.RenderModuleModel?.IsDependenciesNotMatchDataLayer(o) && this.Ufg(o) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 40, "[SetWorldPartitionDataLayerState]激活DataLayer后，发现有本该激活的RelatedDataLayer依赖都已满足，激活relatedDataLayer", ["dataLayerName", e], ["relatedDataLayer", o]), ModelManager_1.ModelManager.RenderModuleModel.RemoveDependenciesNotMatchDataLayer(o), UE.KuroRenderingRuntimeBPPluginBPLibrary.SetWorldPartitionDataLayerState2(GlobalData_1.GlobalData.World, FNameUtil_1.FNameUtil.GetDynamicFName(o), r))
         }
-        else if (t?.size)
-            for (const n of t) UE.KuroRenderingRuntimeBPPluginBPLibrary.IsWorldPartitionDataLayerEnable(GlobalData_1.GlobalData.World, FNameUtil_1.FNameUtil.GetDynamicFName(n)) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 39, "[SetWorldPartitionDataLayerState]停用DataLayer后，发现有已激活的RelatedDataLayer依赖当前DataLayer，停用RelatedDataLayer", ["dataLayerName", e], ["relatedDataLayer", n]), ModelManager_1.ModelManager.RenderModuleModel?.AddDependenciesNotMatchDataLayer(n), UE.KuroRenderingRuntimeBPPluginBPLibrary.SetWorldPartitionDataLayerState2(GlobalData_1.GlobalData.World, FNameUtil_1.FNameUtil.GetDynamicFName(n), r))
+        else if (a?.size)
+            for (const n of a) UE.KuroRenderingRuntimeBPPluginBPLibrary.IsWorldPartitionDataLayerEnable(GlobalData_1.GlobalData.World, FNameUtil_1.FNameUtil.GetDynamicFName(n)) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 40, "[SetWorldPartitionDataLayerState]停用DataLayer后，发现有已激活的RelatedDataLayer依赖当前DataLayer，停用RelatedDataLayer", ["dataLayerName", e], ["relatedDataLayer", n]), ModelManager_1.ModelManager.RenderModuleModel?.AddDependenciesNotMatchDataLayer(n), UE.KuroRenderingRuntimeBPPluginBPLibrary.SetWorldPartitionDataLayerState2(GlobalData_1.GlobalData.World, FNameUtil_1.FNameUtil.GetDynamicFName(n), r))
     }
     static IsWorldPartitionDataLayerEnable(e)
     {
@@ -79,9 +87,9 @@ class RenderModuleController extends ControllerBase_1.ControllerBase
     {
         return ModelManager_1.ModelManager.RenderModuleModel.GetIdleClearAtmosphere(e)
     }
-    static SetBattleState(e, a; t = !1)
+    static SetBattleState(e, t; a = !1)
     {
-        ModelManager_1.ModelManager.RenderModuleModel && ModelManager_1.ModelManager.RenderModuleModel.SetBattleState(e, a, t)
+        ModelManager_1.ModelManager.RenderModuleModel && ModelManager_1.ModelManager.RenderModuleModel.SetBattleState(e, t, a)
     }
     static GetWuYinQuBattleDebugInfo()
     {
@@ -171,6 +179,7 @@ RenderModuleController.UiSceneOffsetTransform = void 0;
 RenderModuleController.DebugStartShowingUiSceneRendering = !1;
 RenderModuleController.DebugInUiSceneRendering = !1;
 RenderModuleController.IsDynamicOffset = !1;
+RenderModuleController.KuroUiSceneLoadOffset = new UE.VectorDouble(15e4, 15e4, 15e4);
 RenderModuleController.N1r = e =>
 {
     UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.GlobalGIRenderQuality 1")

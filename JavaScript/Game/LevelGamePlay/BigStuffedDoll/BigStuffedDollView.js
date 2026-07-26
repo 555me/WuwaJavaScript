@@ -138,9 +138,9 @@ class BigStuffedDollView extends UiTickViewBase_1.UiTickViewBase
                             this.Dfl()
                     }
                 }
-                else Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 18, "[BigStuffedDoll]RingItemAreaClick:找不到当前的RingConfig", ["ringId", e])
+                else Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 19, "[BigStuffedDoll]RingItemAreaClick:找不到当前的RingConfig", ["ringId", e])
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 18, "[BigStuffedDoll]RingItemAreaClick:找不到当前的RingItem", ["ringId", e])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 19, "[BigStuffedDoll]RingItemAreaClick:找不到当前的RingItem", ["ringId", e])
         };
         this._5e = () =>
         {
@@ -159,12 +159,12 @@ class BigStuffedDollView extends UiTickViewBase_1.UiTickViewBase
         };
         this.fDl = () =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 18, "[BigStuffedDoll]QteButton Click");
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 19, "[BigStuffedDoll]QteButton Click");
             var e, t;
             i = ModelManager_1.ModelManager.BigStuffedDollModel.GameInfo;
             s = i.CurrentArrowStayRingId;
             s = i.GetRingInfo(s);
-            s ? (e = i.CurrentArrowStayCellIndex, (t = this.lTl(s.GetBonusAreas(), e)) ? this.Ufl(3, t) : (t = this.lTl(s.GetPerfectAreas(), e)) ? this.Ufl(2, t) : (t = this.lTl(s.GetGoodAreas(), e)) ? this.Ufl(1, t) : this.Ufl(0, void 0)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 18, "[BigStuffedDoll]QteButtonClick:找不到当前所在的圆环", ["ringId", i.CurrentArrowStayRingId])
+            s ? (e = i.CurrentArrowStayCellIndex, (t = this.lTl(s.GetBonusAreas(), e)) ? this.Ufl(3, t) : (t = this.lTl(s.GetPerfectAreas(), e)) ? this.Ufl(2, t) : (t = this.lTl(s.GetGoodAreas(), e)) ? this.Ufl(1, t) : this.Ufl(0, void 0)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 19, "[BigStuffedDoll]QteButtonClick:找不到当前所在的圆环", ["ringId", i.CurrentArrowStayRingId])
         };
         this.vDl = () =>
         {
@@ -205,7 +205,7 @@ this.fDl]]
     async OnBeforeStartAsync()
     {
         var e = ModelManager_1.ModelManager.BigStuffedDollModel.Config;
-        e ? (this.GetButton(8)?.RootUIComp.SetUIActive(!0); this._Dl = this.GetButton(3); this.cDl = new LevelSequencePlayer_1.LevelSequencePlayer(this._Dl.RootUIComp); this.cDl.BindSequenceCloseEvent(this.yDl); this._Dl.RootUIComp.SetUIActive(!1); this.uDl = this.GetButton(4); this.mDl = new LevelSequencePlayer_1.LevelSequencePlayer(this.uDl.RootUIComp); this.mDl.BindSequenceCloseEvent(this.EDl); this.uDl.RootUIComp.SetUIActive(!1), await this.Sfl(e), await this.yfl(e), await this.Efl(), await this.Ifl(), await this.Tfl(), await this.Lfl(), await this.Rfl()) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 18, "[BigStuffedDoll]找不到玩法配置")
+        e ? (this.GetButton(8)?.RootUIComp.SetUIActive(!0); this._Dl = this.GetButton(3); this.cDl = new LevelSequencePlayer_1.LevelSequencePlayer(this._Dl.RootUIComp); this.cDl.BindSequenceCloseEvent(this.yDl); this._Dl.RootUIComp.SetUIActive(!1); this.uDl = this.GetButton(4); this.mDl = new LevelSequencePlayer_1.LevelSequencePlayer(this.uDl.RootUIComp); this.mDl.BindSequenceCloseEvent(this.EDl); this.uDl.RootUIComp.SetUIActive(!1), await this.Sfl(e), await this.yfl(e), await this.Efl(), await this.Ifl(), await this.Tfl(), await this.Lfl(), await this.Rfl()) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 19, "[BigStuffedDoll]找不到玩法配置")
     }
     OnStart()
     {
@@ -249,7 +249,7 @@ this.fDl]]
     }
     async Sfl(i)
     {
-        if (this.lfl.clear(); 0 === i.Rings.length) Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 18, "[BigStuffedDoll]玩法配置的环数量为0");
+        if (this.lfl.clear(); 0 === i.Rings.length) Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 19, "[BigStuffedDoll]玩法配置的环数量为0");
         else
         {
             var s = this.GetItem(6);
@@ -376,9 +376,9 @@ this.fDl]]
                     }, r.ColdTime), s.OnAreaClick(e, t)
                 }
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 18, "[BigStuffedDoll]OnAreaClick:找不到当前的RingConfig", ["ringId", i.CurrentArrowStayRingId])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 19, "[BigStuffedDoll]OnAreaClick:找不到当前的RingConfig", ["ringId", i.CurrentArrowStayRingId])
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 18, "[BigStuffedDoll]OnAreaClick:找不到当前的RingItem", ["ringId", i.CurrentArrowStayRingId])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 19, "[BigStuffedDoll]OnAreaClick:找不到当前的RingItem", ["ringId", i.CurrentArrowStayRingId])
     }
 }
 exports.BigStuffedDollView = BigStuffedDollView;

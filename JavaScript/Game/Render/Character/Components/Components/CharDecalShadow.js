@@ -79,14 +79,14 @@ class CharDecalShadow extends CharRenderBase_1.CharRenderBase
     }
     UpdateDecalShadow(e)
     {
-        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 25, "CharDecalShadow UpdateDecalShadow", ["visible", e], ["name";
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 26, "CharDecalShadow UpdateDecalShadow", ["visible", e], ["name";
 this.GetRenderingComponent()?.GetCachedOwnerName()]), e)
         {
             e = this.Lo;
             if (!e) return;
             var t = this.thr;
             i = t.GetComponentByClass(UE.CapsuleComponent.StaticClass());
-            if (!i) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Render", 25, "Decal Shadow找不到胶囊体", ["Actor: ";
+            if (!i) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Render", 26, "Decal Shadow找不到胶囊体", ["Actor: ";
 t.GetName()]));
             this.ohr ? (this.rhr.SetVisibility(!0), Info_1.Info.IsGameRunning() || this.uhr(e, i.CapsuleRadius, i.CapsuleHalfHeight)) : (this.ohr = ActorSystem_1.ActorSystem.Spawn(UE.Actor.StaticClass(), void 0; this.thr); this.rhr = this.ohr.AddComponentByClass(UE.DecalComponent.StaticClass(), !1, void 0, !1), ControllerHolder_1.ControllerHolder.AttachToActorController.AttachToActor(this.ohr; this.thr, 2, "CharDecalShadow.EnableDecalShadow", void 0, 0, 0, 0, !1); this.ohr.K2_SetActorRotation(UE.Rotator.MakeFromEuler(new UE.Vector(0, -90, 0)), !0); this.ohr.D_K2_SetActorRelativeLocation(new UE.VectorDouble(0, 0, -i.CapsuleHalfHeight), !1, void 0, !0); this.uhr(e, i.CapsuleRadius, i.CapsuleHalfHeight))
         }
@@ -103,7 +103,7 @@ t.GetName()]));
     }
     UpdateRealTimeShadow(e)
     {
-        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 25, "CharDecalShadow UpdateRealTimeShadow", ["visible", e], ["name";
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 26, "CharDecalShadow UpdateRealTimeShadow", ["visible", e], ["name";
 this.GetRenderingComponent()?.GetCachedOwnerName()]), e)
         {
             for (const t of this.ihr.values()) t.SetCastShadow(!0);
@@ -127,7 +127,7 @@ this.GetRenderingComponent()?.GetCachedOwnerName()]), e)
     }
     SetShouldCastShadow(e)
     {
-        e !== this.Grm && (Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderCharacter", 25, "CharDecalShadow SetShouldCastShadow", ["castShadow", e], ["name";
+        e !== this.Grm && (Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderCharacter", 26, "CharDecalShadow SetShouldCastShadow", ["castShadow", e], ["name";
 this.GetRenderingComponent()?.GetCachedOwnerName()]), (this.Grm = e) ? (this.UpdateDecalShadow(this.Frm); this.UpdateRealTimeShadow(this.Nrm)) : (this.UpdateDecalShadow(!1); this.UpdateRealTimeShadow(!1)))
     }
     SetDecalShadowOpacity(e)

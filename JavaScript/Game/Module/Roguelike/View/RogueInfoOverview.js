@@ -50,7 +50,7 @@ this.Rho]]
     {
         this.PhantomItem?.SetToggleRaycastTarget(!1);
         this.Uho();
-        this.sf0()
+        this.df0()
     }
     Uho()
     {
@@ -102,14 +102,14 @@ this.Rho]]
     SetViewModel(e)
     {
         this.HLn = e;
-        this.sf0();
+        this.df0();
         this.UpdateAttribute()
     }
     RefreshPanel()
     {
-        this.sf0()
+        this.df0()
     }
-    sf0()
+    df0()
     {
         var e, t;
         this.HLn && (void 0 !== (e = this.HLn.PhantomEntry) ? (t = {

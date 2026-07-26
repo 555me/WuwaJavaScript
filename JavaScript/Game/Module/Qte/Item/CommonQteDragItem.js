@@ -125,7 +125,7 @@ class CommonQteDragItem extends CommonQteItemBase_1.CommonQteItemBase
     OnPlayQteStart()
     {
         this.SetUiActive(!0);
-        this.SPe?.PlayLevelSequenceByName("Start")
+        this.SPe?.PlayLevelSequenceByName("Start"), !this.IsMobile && this.IsQteInteractive && this.Qtt?.Show()
     }
     RefreshUiOffset()
     {

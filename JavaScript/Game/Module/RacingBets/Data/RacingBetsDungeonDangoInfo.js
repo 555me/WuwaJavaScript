@@ -31,7 +31,7 @@ class RacingBetsDungeonDangoInfo
     RealPoint()
     {
         var e = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData()?.Id;
-        return e ? (e = ConfigManager_1.ConfigManager.RacingBetsConfig?.GetPointTotal(e), ((this.CurPoint - 1) % e + e) % e + 1) : (Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "无法获取当前赛季ID"), 0)
+        return e ? (e = ConfigManager_1.ConfigManager.RacingBetsConfig?.GetPointTotal(e), ((this.CurPoint - 1) % e + e) % e + 1) : (Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 79, "无法获取当前赛季ID"), 0)
     }
     GetDiceConfig()
     {
@@ -62,7 +62,7 @@ class RacingBetsDungeonDangoInfo
     IsHalfPass()
     {
         var e = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData()?.Id;
-        return e ? (e = ConfigManager_1.ConfigManager.RacingBetsConfig?.GetPointTotal(e); this.CurPoint >= e / 2) : (Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "无法获取当前赛季ID"), !1)
+        return e ? (e = ConfigManager_1.ConfigManager.RacingBetsConfig?.GetPointTotal(e); this.CurPoint >= e / 2) : (Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 79, "无法获取当前赛季ID"), !1)
     }
     IsAbuDango()
     {

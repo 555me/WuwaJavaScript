@@ -14,74 +14,74 @@ class NewbieMainData extends ActivityData_1.ActivityBaseData
     constructor()
     {
         super(...arguments);
-        this.p30 = new Map;
-        this.v30 = new Set;
-        this.y30 = 0
+        this.z30 = new Map;
+        this.J30 = new Set;
+        this.Z30 = 0
     }
     get ProgressScore()
     {
-        return this.y30
+        return this.Z30
     }
     PhraseEx(e)
     {
-        e = e.MP0;
-        e && (this.S30(e.PP0); this.M30(e.AP0); this.y30 = e.UP0)
+        e = e.eA0;
+        e && (this.e40(e.hA0); this.t40(e.lA0); this.Z30 = e._A0)
     }
-    S30(e)
+    e40(e)
     {
-        if (this.p30.clear(), e)
+        if (this.z30.clear(), e)
             for (const a of e)
             {
                 var t = new NewbieMainTabData_1.NewbieMainTabData(a.mBs);
-                t.SetCompletedTaskIds(a.DP0 ?? []);
-                this.p30.set(a.mBs, t)
+                t.SetCompletedTaskIds(a.uA0 ?? []);
+                this.z30.set(a.mBs, t)
             }
     }
-    M30(e)
+    t40(e)
     {
-        this.v30 = new Set(e ?? [])
+        this.J30 = new Set(e ?? [])
     }
     UpdateTabs(e)
     {
         if (e)
             for (const t of e)
             {
-                let e = this.p30.get(t.mBs);
-                e || (e = new NewbieMainTabData_1.NewbieMainTabData(t.mBs); this.p30.set(t.mBs, e));
-                e.SetCompletedTaskIds(t.DP0 ?? [])
+                let e = this.z30.get(t.mBs);
+                e || (e = new NewbieMainTabData_1.NewbieMainTabData(t.mBs); this.z30.set(t.mBs, e));
+                e.SetCompletedTaskIds(t.uA0 ?? [])
             }
     }
     UpdateProgressScore(e)
     {
-        this.y30 = e
+        this.Z30 = e
     }
     AddTakenScoreRewardIds(e)
     {
-        for (const t of e) this.v30.add(t);
+        for (const t of e) this.J30.add(t);
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id)
     }
     IsScoreRewardTaken(e)
     {
-        return this.v30.has(e)
+        return this.J30.has(e)
     }
     GetTakenScoreRewardIds()
     {
-        return this.v30
+        return this.J30
     }
     GetTabData(e)
     {
-        return this.p30.get(e)
+        return this.z30.get(e)
     }
     GetAllTabData()
     {
-        return this.p30
+        return this.z30
     }
     GetExDataRedPointShowState()
     {
         var e = ConfigManager_1.ConfigManager.NewbieMainConfig.GetRewardListByActivityId(this.Id);
         if (e)
             for (const t of e)
-                if (!this.v30.has(t.Id) && this.y30 >= t.Score) return !0;
+                if (!this.J30.has(t.Id) && this.Z30 >= t.Score) return !0;
         return !1
     }
     GetExDataFinishShowState()
@@ -89,7 +89,7 @@ class NewbieMainData extends ActivityData_1.ActivityBaseData
         var e = ConfigManager_1.ConfigManager.NewbieMainConfig.GetRewardListByActivityId(this.Id);
         if (!e || 0 === e.length) return !1;
         for (const t of e)
-            if (!this.v30.has(t.Id)) return !1;
+            if (!this.J30.has(t.Id)) return !1;
         return !0
     }
 }

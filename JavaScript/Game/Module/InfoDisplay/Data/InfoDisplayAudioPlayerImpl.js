@@ -27,7 +27,7 @@ class InfoDisplayAudioPlayerImpl
         this.OnPause = void 0;
         this.zsi = (i, t) =>
         {
-            0 === i && this.Td && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("InfoDisplay", 27, "End"), AudioController_1.AudioController.StopAudio(this.Lrc); this.OverrideEndCallBack ? this.OverrideEndCallBack() : (i = this.Qsi, AudioController_1.AudioController.GetAudioEvent(i, !1) && this.XZi(i)); this.Uqe = 0)
+            0 === i && this.Td && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("InfoDisplay", 28, "End"), AudioController_1.AudioController.StopAudio(this.Lrc); this.OverrideEndCallBack ? this.OverrideEndCallBack() : (i = this.Qsi, AudioController_1.AudioController.GetAudioEvent(i, !1) && this.XZi(i)); this.Uqe = 0)
         };
         this.Lrc = i;
         this.brc = t
@@ -77,7 +77,7 @@ class InfoDisplayAudioPlayerImpl
         {
             AudioController_1.AudioController.LoadAndAddCallback(this.Qsi, () =>
             {
-                void 0 === AudioController_1.AudioController.GetAudioEvent(this.Qsi) ? (Log_1.Log.CheckError() && Log_1.Log.Error("InfoDisplay", 74, "音频加载失败，请检查配置", ["audioPath:";
+                void 0 === AudioController_1.AudioController.GetAudioEvent(this.Qsi) ? (Log_1.Log.CheckError() && Log_1.Log.Error("InfoDisplay", 75, "音频加载失败，请检查配置", ["audioPath:";
 this.Qsi]); this.wrc = !1, i(!1)) : (this.Wsi = AudioController_1.AudioController.GetAudioEvent(this.Qsi).MaximumDuration; this.wrc = !0, i(!0))
             })
         })

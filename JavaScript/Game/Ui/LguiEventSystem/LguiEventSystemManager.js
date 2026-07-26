@@ -18,8 +18,14 @@ class LguiEventSystemManager
     }
     static async Initialize()
     {
-        var e;
-        LguiEventSystemManager.ZCe || (LguiEventSystemManager.ZCe = !0; e = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_LGUIEventSystem_Actor", void 0, GlobalData_1.GlobalData.World, 100, "Ui"); LguiEventSystemManager.Odr = e, LguiUtil_1.LguiUtil.SetActorIsPermanent(LguiEventSystemManager.Odr, !0, !0)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LoadLguiEventSystemActor), LguiEventSystemManager.Odr.InitializeLguiEventSystemActor(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InitializeLguiEventSystemActor);
+        if (!LguiEventSystemManager.ZCe)
+        {
+            LguiEventSystemManager.ZCe = !0;
+            var e = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_LGUIEventSystem_Actor", void 0, GlobalData_1.GlobalData.World, 100, "Ui");
+            if (!e) return;
+            LguiEventSystemManager.Odr = e, LguiUtil_1.LguiUtil.SetActorIsPermanent(LguiEventSystemManager.Odr, !0, !0)
+        }
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LoadLguiEventSystemActor), LguiEventSystemManager.Odr.InitializeLguiEventSystemActor(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InitializeLguiEventSystemActor);
         this.Eym()
     }
     static Eym()
@@ -35,14 +41,14 @@ class LguiEventSystemManager
         var n = LguiEventSystemManager.Odr;
         if (n?.IsValid())
         {
-            var a = 0 === t;
+            var i = 0 === t;
             switch (e)
             {
                 case InputMappingsDefine_1.actionMappings.Ui左键点击:
-                    n.InputTrigger(a, 0);
+                    n.InputTrigger(i, 0);
                     break;
                 case InputMappingsDefine_1.actionMappings.Ui右键点击:
-                    n.InputTrigger(a, 2)
+                    n.InputTrigger(i, 2)
             }
         }
     }
@@ -51,20 +57,20 @@ class LguiEventSystemManager
         var n = LguiEventSystemManager.Odr;
         if (n?.IsValid())
         {
-            var a = 0 === t;
+            var i = 0 === t;
             switch (e)
             {
                 case InputMappingsDefine_1.actionMappings.Ui方向上:
-                    n.InputNavigation(3, a);
+                    n.InputNavigation(3, i);
                     break;
                 case InputMappingsDefine_1.actionMappings.Ui方向下:
-                    n.InputNavigation(4, a);
+                    n.InputNavigation(4, i);
                     break;
                 case InputMappingsDefine_1.actionMappings.Ui方向左:
-                    n.InputNavigation(1, a);
+                    n.InputNavigation(1, i);
                     break;
                 case InputMappingsDefine_1.actionMappings.Ui方向右:
-                    n.InputNavigation(2, a)
+                    n.InputNavigation(2, i)
             }
         }
     }

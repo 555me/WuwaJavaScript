@@ -163,7 +163,7 @@ let SceneBulletComponent = SceneBulletComponent_1 = class SceneBulletComponent e
             Size: this.$cn
         });
         var n = BulletController_1.BulletController.GetSceneBulletOwner();
-        return n?.IsInit ? (((n = BulletController_1.BulletController.CreateBulletCustomTarget(n.Entity, e.BulletId.toString(), i.ToUeTransform(), s; this.JUn))?.GetComponent(184)?.Owner)?.IsValid() && ((i = BulletController_1.BulletController.GetActionCenter().CreateBulletActionInfo(14)).IsParentActor = !0; i.Actor = this.Hte.Owner; i.LocationRule = 1; i.RotationRule = 1; i.ScaleRule = 1; i.WeldSimulatedBodies = !1, BulletController_1.BulletController.GetActionRunner().AddAction(n.GetBulletInfo(), i)); t.BulletEntityId = n?.Id, n || Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 42, "Bullet生成错误", ["BulletID", e.BulletId], ["当前Bullet的EntityState", e.EntityState], ["EntityID";
+        return n?.IsInit ? (((n = BulletController_1.BulletController.CreateBulletCustomTarget(n.Entity, e.BulletId.toString(), i.ToUeTransform(), s; this.JUn))?.GetComponent(184)?.Owner)?.IsValid() && ((i = BulletController_1.BulletController.GetActionCenter().CreateBulletActionInfo(14)).IsParentActor = !0; i.Actor = this.Hte.Owner; i.LocationRule = 1; i.RotationRule = 1; i.ScaleRule = 1; i.WeldSimulatedBodies = !1, BulletController_1.BulletController.GetActionRunner().AddAction(n.GetBulletInfo(), i)); t.BulletEntityId = n?.Id, n || Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 43, "Bullet生成错误", ["BulletID", e.BulletId], ["当前Bullet的EntityState", e.EntityState], ["EntityID";
 this.Entity.Id]), n?.Valid) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 17, "Bullet生成错误, 找不到场景子弹owner", ["EntityID";
 this.Entity.Id]), !1)
     }

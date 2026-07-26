@@ -20,11 +20,11 @@ class PhantomInteractController extends UiControllerBase_1.UiControllerBase
 {
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(22103, PhantomInteractController.oMf), Net_1.Net.Register(20034, PhantomInteractController.nMf)
+        Net_1.Net.Register(17651, PhantomInteractController.oMf), Net_1.Net.Register(26989, PhantomInteractController.nMf)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(22103), Net_1.Net.UnRegister(20034)
+        Net_1.Net.UnRegister(17651), Net_1.Net.UnRegister(26989)
     }
     static OpenPhantomVisionSummonView(e, t)
     {
@@ -55,7 +55,7 @@ class PhantomInteractController extends UiControllerBase_1.UiControllerBase
             var o = t.InteractInfoData.EquippedVisionData[e];
             n.hvf[e] = o.MonsterId
         }
-        Net_1.Net.CallAsync(16869, n)
+        Net_1.Net.CallAsync(26392, n)
     }
     static UpdateEquippedPhantomSkin(e, t)
     {
@@ -64,11 +64,11 @@ class PhantomInteractController extends UiControllerBase_1.UiControllerBase
         {
             TIs: e,
             Z7n: t
-        }], Net_1.Net.CallAsync(29162, n)
+        }], Net_1.Net.CallAsync(15087, n)
     }
 }(exports.PhantomInteractController = PhantomInteractController).oMf = e =>
 {
-    Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 95, "收到声骸互动全量信息"), ModelManager_1.ModelManager.PhantomInteractModel.InteractInfoData.LoadFromProto(e)
+    Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 96, "收到声骸互动全量信息"), ModelManager_1.ModelManager.PhantomInteractModel.InteractInfoData.LoadFromProto(e)
 };
 PhantomInteractController.nMf = e =>
 {

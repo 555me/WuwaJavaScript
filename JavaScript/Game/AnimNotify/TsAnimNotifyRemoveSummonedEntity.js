@@ -41,7 +41,7 @@ class TsAnimNotifyRemoveSummonedEntity extends TsAnimNotifyBase_1.default
     }
     LogInternal(e)
     {
-        Log_1.Log.CheckWarn() && Log_1.Log.Warn("Entity", 72, "[TsAnimNotifyRemoveSummonEntity]" + e, ["this.技能ID";
+        Log_1.Log.CheckWarn() && Log_1.Log.Warn("Entity", 73, "[TsAnimNotifyRemoveSummonEntity]" + e, ["this.技能ID";
 this.技能ID], ["this.召唤者实体ID";
 this.召唤者实体ID], ["this.要删除的实体ID";
 this.要删除的实体ID])

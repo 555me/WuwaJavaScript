@@ -137,7 +137,7 @@ class ViewHotKeyHandle
             if (!this.sUl()) return !1;
             this.YHt()
         }
-        else Log_1.Log.CheckInfo() && Log_1.Log.Info("InputManager", 27, "特殊情况，不处理分发，在别的模块处理");
+        else Log_1.Log.CheckInfo() && Log_1.Log.Info("InputManager", 28, "特殊情况，不处理分发，在别的模块处理");
         return !0
     }
     wmr()

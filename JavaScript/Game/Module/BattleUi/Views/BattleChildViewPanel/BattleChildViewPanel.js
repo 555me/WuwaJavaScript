@@ -189,7 +189,7 @@ class BattleChildViewPanel extends UiPanelBase_1.UiPanelBase
     }
     GetGuideUiItemAndUiItemForShowEx(i)
     {
-        Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 74, "主界面子面板聚焦引导获取方法未实现")
+        Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 75, "主界面子面板聚焦引导获取方法未实现")
     }
 }
 exports.BattleChildViewPanel = BattleChildViewPanel;

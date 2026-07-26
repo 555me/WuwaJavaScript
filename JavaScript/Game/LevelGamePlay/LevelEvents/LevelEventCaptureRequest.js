@@ -50,7 +50,7 @@ class LevelEventCaptureRequest extends LevelGeneralBase_1.LevelEventBase
                     i = (l.Z -= o.ScaledHalfHeight; e =>
                     {
                         var t = EntitySystem_1.EntitySystem.Get(e);
-                        u.includes(e) || (t?.Valid ? (t = t.GetComponent(1).ActorLocationProxy, C.push(t), u.push(e), Vector_1.Vector.Distance(t, v) <= p && c.push(t)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "无效的幻象", ["entityId", e]))
+                        u.includes(e) || (t?.Valid ? (t = t.GetComponent(1).ActorLocationProxy, C.push(t), u.push(e), Vector_1.Vector.Distance(t, v) <= p && c.push(t)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "无效的幻象", ["entityId", e]))
                     });
                     o = (i(this.E0), ModelManager_1.ModelManager.VisionCaptureModel?.AllVisionEntityIds);
                     if (o)
@@ -68,7 +68,7 @@ class LevelEventCaptureRequest extends LevelGeneralBase_1.LevelEventBase
                         var m = u[e];
                         Vector_1.Vector.Distance(C[e], n) <= r && _.push(m)
                     }
-                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "掉落的幻象数量", ["all", u.length], ["inRange", _.length], ["point", n]), BattleNetController_1.BattleNetController.RequestBatchCaptureEntity(_).then(t =>
+                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "掉落的幻象数量", ["all", u.length], ["inRange", _.length], ["point", n]), BattleNetController_1.BattleNetController.RequestBatchCaptureEntity(_).then(t =>
                     {
                         if (0 < t.length)
                         {
@@ -120,15 +120,15 @@ class LevelEventCaptureRequest extends LevelGeneralBase_1.LevelEventBase
                 a = (0, puerts_1.$ref)(new UE.Vector2D(0, 0));
                 for (const l of r.keys()) t.includes(l) || (o = EntitySystem_1.EntitySystem.Get(l))?.Valid && (n = o.GetComponent(1).ActorLocation, UE.GameplayStatics.D_ProjectWorldToScreen(e, n, a, !1)) && t.push(o.Id)
             }
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "批量收集视口内的所有声骸 数量", ["", t.length]);
-            this.IYp(t)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "批量收集视口内的所有声骸 数量", ["", t.length]);
+            this.wYp(t)
         }
     }
-    static IYp(e)
+    static wYp(e)
     {
         0 !== e.length && BattleNetController_1.BattleNetController.RequestBatchCaptureEntity(e).then(e =>
         {
-            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "批量收集掉落的幻象 成功", ["", e.length]), 0 < e.length)
+            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "批量收集掉落的幻象 成功", ["", e.length]), 0 < e.length)
                 for (const r of e)
                 {
                     var t = EntitySystem_1.EntitySystem.Get(r);

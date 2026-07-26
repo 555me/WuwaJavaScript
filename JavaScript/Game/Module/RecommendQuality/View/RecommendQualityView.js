@@ -21,7 +21,7 @@ class RecommendQualityView extends UiViewBase_1.UiViewBase
         this.hml = () =>
         {
             var e, i;
-            this.HDo && (e = this.HDo.GetSelectedGridIndex(); i = this.HDo.GetDatas()[e], Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 69, "BtnSureClick", ["index", e], ["quality", i.Quality], ["isRecommend", i.IsRecommend]); this.jio?.SaveApply(i.Quality); this.CloseMe())
+            this.HDo && (e = this.HDo.GetSelectedGridIndex(); i = this.HDo.GetDatas()[e], Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 70, "BtnSureClick", ["index", e], ["quality", i.Quality], ["isRecommend", i.IsRecommend]); this.jio?.SaveApply(i.Quality); this.CloseMe())
         };
         this.sGe = () => new RecommendQualityItem_1.RecommendQualityItem
     }

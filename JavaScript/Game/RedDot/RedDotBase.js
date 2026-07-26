@@ -279,16 +279,16 @@ this.Name], ["uId", t])
     }
     PrintStateDebugString()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("RedDot", 69, "=======子红点状态打印开始=======：", ["Name";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("RedDot", 70, "=======子红点状态打印开始=======：", ["Name";
 this.Name]);
         for (var [t, e] of this.NQ)
         {
             var i = e.GetUiItemSet();
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("RedDot", 69, "红点状态数据：", ["Uid", t], ["State", e.State], ["StateCount", e.StateCount], ["UiItemSize", i.size]);
-            for (const s of i) Log_1.Log.CheckInfo() && Log_1.Log.Info("RedDot", 69, "受控制的UI对象", ["UiItem";
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("RedDot", 70, "红点状态数据：", ["Uid", t], ["State", e.State], ["StateCount", e.StateCount], ["UiItemSize", i.size]);
+            for (const s of i) Log_1.Log.CheckInfo() && Log_1.Log.Info("RedDot", 70, "受控制的UI对象", ["UiItem";
 s.GetDisplayName()])
         }
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("RedDot", 69, "=======子红点状态打印结束=======：", ["Name";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("RedDot", 70, "=======子红点状态打印结束=======：", ["Name";
 this.Name])
     }
     UpdateAllRedDotData()

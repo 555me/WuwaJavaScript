@@ -38,7 +38,7 @@ class DropCatchGameplayCollisionMgr extends DropCatchGameplayBaseMgr_1.DropCatch
             }
             for (const r of this.VWg) this.Context.GetGameplayDropItemMgr().GetDropItem(r)?.OnCollision(s)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "Role is null")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 88, "Role is null")
     }
     uye(s, t)
     {

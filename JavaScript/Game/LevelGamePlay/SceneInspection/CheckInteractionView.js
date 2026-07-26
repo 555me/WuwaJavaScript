@@ -37,12 +37,12 @@ class CheckInteractionButtonPanel extends UiPanelBase_1.UiPanelBase
     }
     OnStart()
     {
-        this.D20()?.OnClickCallBack.Bind(this.nqe);
+        this.mq0()?.OnClickCallBack.Bind(this.nqe);
         this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.GetRootItem())
     }
     OnBeforeDestroy()
     {
-        this.D20()?.OnClickCallBack.Unbind();
+        this.mq0()?.OnClickCallBack.Unbind();
         this.$pt?.Clear();
         this.$pt = void 0
     }
@@ -56,7 +56,7 @@ class CheckInteractionButtonPanel extends UiPanelBase_1.UiPanelBase
     {
         this.$pt?.PlayOrReplaySequenceByName("Start")
     }
-    D20()
+    mq0()
     {
         return this.GetRootActor()?.GetComponentByClass(UE.UIButtonComponent.StaticClass())
     }
@@ -70,7 +70,7 @@ class CheckInteractionView extends UiViewBase_1.UiViewBase
         this.Lo = void 0;
         this.nx = void 0;
         this.G2e = 0;
-        this.x20 = [];
+        this.gq0 = [];
         this.S$e = (0, puerts_1.$ref)(void 0);
         this.AYe = Vector2D_1.Vector2D.Create()
     }
@@ -80,18 +80,18 @@ class CheckInteractionView extends UiViewBase_1.UiViewBase
     }
     OnStart()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[CheckInteractionView] OnStart");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[CheckInteractionView] OnStart");
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.lqe.SetCloseCallBack(() =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[CheckInteractionView] 点击关闭按钮");
-            var e = Protocol_1.Aki.Protocol.TN0.create();
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[CheckInteractionView] 点击关闭按钮");
+            var e = Protocol_1.Aki.Protocol.o30.create();
             e.jEs = this.Lo.SaveVarName;
             e.ONs = Protocol_1.Aki.Protocol.ONs.create();
             e.ONs.iTs = 1;
-            e.ONs.oTs = this.G2e, Net_1.Net.Call(24264, e; e =>
+            e.ONs.oTs = this.G2e, Net_1.Net.Call(26669, e; e =>
             {
-                e?.BEs === Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[CheckInteractionView] 上报变量成功")
+                e?.BEs === Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[CheckInteractionView] 上报变量成功")
             });
             this.CloseMe()
         });
@@ -99,30 +99,30 @@ class CheckInteractionView extends UiViewBase_1.UiViewBase
     }
     async OnBeforeStartAsync()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[CheckInteractionView] OnBeforeStartAsync 开始"), await this.B20(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[CheckInteractionView] OnBeforeStartAsync 完成", ["ButtonCount";
-this.x20.length])
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[CheckInteractionView] OnBeforeStartAsync 开始"), await this.fq0(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[CheckInteractionView] OnBeforeStartAsync 完成", ["ButtonCount";
+this.gq0.length])
     }
     OnBeforeDestroy()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[CheckInteractionView] OnBeforeDestroy", ["ButtonCount";
-this.x20.length]);
-        this.k20();
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[CheckInteractionView] OnBeforeDestroy", ["ButtonCount";
+this.gq0.length]);
+        this.Cq0();
         this.lqe?.Destroy();
         this.lqe = void 0;
         this.nx?.Release();
         this.nx = void 0
     }
-    async B20()
+    async fq0()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[CheckInteractionView] RebuildButtonsAsync 开始");
-        this.k20();
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[CheckInteractionView] RebuildButtonsAsync 开始");
+        this.Cq0();
         var e = this.OpenParam;
         t = (this.Lo = e?.Config; this.nx !== e?.Context && (this.nx?.Release(); this.nx = e?.Context); this.Lo);
         i = this.GetItem(2);
         o = this.GetItem(1);
         if (t && i && o)
         {
-            this.G2e = this.q20(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[CheckInteractionView] 读取初始状态", ["SaveVarName", t.SaveVarName], ["CurrentState";
+            this.G2e = this.pq0(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[CheckInteractionView] 读取初始状态", ["SaveVarName", t.SaveVarName], ["CurrentState";
 this.G2e], ["InteractPointCount", t.InteractPoints.length]);
             var r = [];
             for (let e = 0; e < t.InteractPoints.length; e++)
@@ -133,72 +133,72 @@ this.G2e], ["InteractPointCount", t.InteractPoints.length]);
                 const a = e;
                 h = new CheckInteractionButtonPanel(() =>
                 {
-                    this.G20(a)
+                    this.vq0(a)
                 });
                 r.push(h.CreateThenShowByActorAsync(s.GetOwner()).then(() =>
                 {
-                    h.SetChecked(this.O20(a)), h.PlayStartSequence(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[CheckInteractionView] 按钮创建完成", ["Index", a], ["Checked";
-this.O20(a)])
+                    h.SetChecked(this.yq0(a)), h.PlayStartSequence(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[CheckInteractionView] 按钮创建完成", ["Index", a], ["Checked";
+this.yq0(a)])
                 }));
-                this.x20.push(
+                this.gq0.push(
                 {
                     Panel: h,
                     Point: n,
-                    WorldPosition: this.F20(n)
+                    WorldPosition: this.Sq0(n)
                 })
             }
             await Promise.all(r);
-            this.N20(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[CheckInteractionView] RebuildButtonsAsync 完成", ["ButtonCount";
-this.x20.length])
+            this.Mq0(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[CheckInteractionView] RebuildButtonsAsync 完成", ["ButtonCount";
+this.gq0.length])
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 26, "[CheckInteractionView] 重建按钮失败：参数不完整", ["HasConfig", !!t])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 27, "[CheckInteractionView] 重建按钮失败：参数不完整", ["HasConfig", !!t])
     }
-    k20()
+    Cq0()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[CheckInteractionView] ClearButtons", ["Count";
-this.x20.length]);
-        for (const e of this.x20) e.Panel.Destroy();
-        this.x20.length = 0
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[CheckInteractionView] ClearButtons", ["Count";
+this.gq0.length]);
+        for (const e of this.gq0) e.Panel.Destroy();
+        this.gq0.length = 0
     }
-    q20(e)
+    pq0(e)
     {
         e = ModelManager_1.ModelManager.WorldModel?.GetWorldState(e.SaveVarName);
         return "number" != typeof e ? 0 : e
     }
-    O20(e)
+    yq0(e)
     {
         return 0 != (this.G2e & 1 << e)
     }
-    F20(e)
+    Sq0(e)
     {
         e = e.InteractPointPos;
         return new UE.VectorDouble(e.X ?? 0, e.Y ?? 0, e.Z ?? 0)
     }
-    G20(e)
+    vq0(e)
     {
         var t;
-        i = this.x20[e];
-        i ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[CheckInteractionView] 点击交互点", ["Index", e], ["ActionCount", i.Point.ActionList.length], ["BeforeState";
-this.G2e]), 0 < i.Point.ActionList.length && this.nx && (t = LevelGeneralContextDefine_1.GeneralContext.Copy(this.nx)) && (ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(i.Point.ActionList, t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("LevelPlay", 26, "[CheckInteractionView] 已执行交互点行为", ["Index", e]); this.G2e |= 1 << e, i.Panel.SetChecked(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[CheckInteractionView] 更新交互点状态", ["Index", e], ["AfterState";
-this.G2e])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[CheckInteractionView] 点击交互点失败：索引不存在", ["Index", e])
+        i = this.gq0[e];
+        i ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[CheckInteractionView] 点击交互点", ["Index", e], ["ActionCount", i.Point.ActionList.length], ["BeforeState";
+this.G2e]), 0 < i.Point.ActionList.length && this.nx && (t = LevelGeneralContextDefine_1.GeneralContext.Copy(this.nx)) && (ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(i.Point.ActionList, t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("LevelPlay", 27, "[CheckInteractionView] 已执行交互点行为", ["Index", e]); this.G2e |= 1 << e, i.Panel.SetChecked(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[CheckInteractionView] 更新交互点状态", ["Index", e], ["AfterState";
+this.G2e])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[CheckInteractionView] 点击交互点失败：索引不存在", ["Index", e])
     }
-    N20()
+    Mq0()
     {
         var e = Global_1.Global.CharacterController;
         t = ModelManager_1.ModelManager.BattleUiModel;
         if (e && t)
-            for (const r of this.x20)
+            for (const r of this.gq0)
             {
                 var i = UE.GameplayStatics.D_ProjectWorldToScreen(e, r.WorldPosition; this.S$e);
                 o = r.Panel.GetActive();
-                r.Panel.SetUiActive(i), i ? (o || r.Panel.PlayStartSequence(); this.AYe.FromUeVector2D((0, puerts_1.$unref)(this.S$e)); this.AYe.MultiplyEqual(t.ScreenPositionScale).AdditionEqual(t.ScreenPositionOffset); this.AYe.Y *= -1, r.Panel.GetRootItem().SetAnchorOffset(this.AYe.ToUeVector2D())) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[CheckInteractionView] 交互点不在屏幕前方，隐藏按钮")
+                r.Panel.SetUiActive(i), i ? (o || r.Panel.PlayStartSequence(); this.AYe.FromUeVector2D((0, puerts_1.$unref)(this.S$e)); this.AYe.MultiplyEqual(t.ScreenPositionScale).AdditionEqual(t.ScreenPositionOffset); this.AYe.Y *= -1, r.Panel.GetRootItem().SetAnchorOffset(this.AYe.ToUeVector2D())) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[CheckInteractionView] 交互点不在屏幕前方，隐藏按钮")
             }
-        else Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[CheckInteractionView] 刷新按钮位置失败：缺少控制器或战斗UI模型");
-        this.V20(!1)
+        else Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[CheckInteractionView] 刷新按钮位置失败：缺少控制器或战斗UI模型");
+        this.Eq0(!1)
     }
-    V20(e)
+    Eq0(e)
     {
-        for (const t of this.x20) t.Panel.SetUiActive(e)
+        for (const t of this.gq0) t.Panel.SetUiActive(e)
     }
 }
 exports.CheckInteractionView = CheckInteractionView;

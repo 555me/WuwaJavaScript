@@ -373,7 +373,7 @@ let SceneItemOutletComponent = SceneItemOutletComponent_1 = class SceneItemOutle
     ChangeSilentTag()
     {
         var t = this.Entity.GetComponent(213);
-        t.HasTag(-1381638598) && (t.RemoveTag(-1381638598), t.AddTag(-1603486396)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 31, "[底座] ChangeSilentTag", ["State";
+        t.HasTag(-1381638598) && (t.RemoveTag(-1381638598), t.AddTag(-1603486396)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 32, "[底座] ChangeSilentTag", ["State";
 t.GetTagNames()])
     }
     GetOutletMatchType()
@@ -466,9 +466,9 @@ t.GetTagNames()])
         i.Roll = n.Roll;
         i.Yaw = n.Yaw;
         t.l8n = e;
-        t._8n = i, Net_1.Net.Call(16965, t; t =>
+        t._8n = i, Net_1.Net.Call(23823, t; t =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 31, "[Manipulate] Match outlet net response!", ["active", t.uKn]), t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 21037) : r.AfterRequestMatch(1 === t.uKn; this.Entity)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 32, "[Manipulate] Match outlet net response!", ["active", t.uKn]), t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 25977) : r.AfterRequestMatch(1 === t.uKn; this.Entity)
         })
     }
     fza(t)
@@ -497,9 +497,9 @@ t.GetTagNames()])
         e.O5n = MathUtils_1.MathUtils.NumberToLong(t.GetComponent(0).GetCreatureDataId());
         e.H5n = 1;
         e.k5n = i;
-        e.sKn = n, Net_1.Net.Call(15835, e; t =>
+        e.sKn = n, Net_1.Net.Call(25172, e; t =>
         {
-            t.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 21037)
+            t.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 25977)
         })
     }
     GetType()

@@ -3,17 +3,19 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
+const TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
 QUIT_BLEND_TIME = .1;
-class TsAnimNotifyStateStopMontage extends UE.KuroAnimNotifyState
+class TsAnimNotifyStateStopMontage extends TsAnimNotifyStateBase_1.default
 {
     Constructor()
-    {}
-    K2_NotifyTick(e, t, r)
     {
-        var e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && !!(e = e.CharacterActorComponent?.Entity) && (e.GetComponent(193)?.HasMoveInput && (e = e.GetComponent(192)) && e.MainAnimInstance.Montage_Stop(QUIT_BLEND_TIME), !0)
+        super.Constructor()
+    }
+    K2_NotifyTick(t, e, s)
+    {
+        var t = t.GetOwner();
+        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent?.Entity) && (t.GetComponent(193)?.HasMoveInput && (t = t.GetComponent(192)) && t.MainAnimInstance.Montage_Stop(QUIT_BLEND_TIME), !0)
     }
 }
 exports.default = TsAnimNotifyStateStopMontage;

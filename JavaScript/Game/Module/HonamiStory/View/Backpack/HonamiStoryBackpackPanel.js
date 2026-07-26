@@ -279,7 +279,7 @@ this.Xfd()]);
         for (const e of t.GetGridFillPositionList())
         {
             var s = this.Nfd.get(e);
-            s && (s.GetData() ? Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 58, "BackpackItemMap 已存在该位置", ["position", e]) : await this.Jfd(e));
+            s && (s.GetData() ? Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 59, "BackpackItemMap 已存在该位置", ["position", e]) : await this.Jfd(e));
             this.Nfd.set(e, i)
         }
     }
@@ -318,7 +318,7 @@ this.Xfd()]);
     async agd(t)
     {
         var i = this.Nfd.get(t);
-        i && (i.GetData() ? Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 58, "BackpackItemMap 回收空格子失败", ["position", t]) : (this.Vfd.add(i); this.Nfd.delete(t), await i.HideAsync()))
+        i && (i.GetData() ? Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 59, "BackpackItemMap 回收空格子失败", ["position", t]) : (this.Vfd.add(i); this.Nfd.delete(t), await i.HideAsync()))
     }
     async zfd(t)
     {
@@ -333,7 +333,7 @@ this.Xfd()]);
                     var r = this.RXl.GetItemDataByInstanceId(a.Xmd);
                     if (r)
                         for (const o of r.GetGridFillPositionList()) e.push(this.hgd(o));
-                    else Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 58, "BackpackData 不存在该实例", ["instanceId", a.Xmd])
+                    else Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 59, "BackpackData 不存在该实例", ["instanceId", a.Xmd])
                 } await Promise.all(e);
             e.length = 0;
             for (const n of t.G$d) 2 !== n.h5n && (s = n.B$d.l9_; this.RXl.GetItemDataByPosition(s)) && e.push(this.bQd(s));
@@ -453,7 +453,7 @@ this.Xfd()]);
                         if (f >= this.RXl.GetCapacity()) return void ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("HonamiStory_NoSpaceForQuickAll");
                         if (h.includes(f))
                         {
-                            Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 77, "SwapInfo Error");
+                            Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "SwapInfo Error");
                             t = !1;
                             break
                         }
@@ -661,7 +661,7 @@ this.Xfd()]);
     {
         var i = t.GetPosition();
         s = this.Nfd.get(i);
-        s && (s.GetData() !== t ? Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 77, "Get Error Grid With Data", ["pos", i]) : s.Refresh(t; t.GetPosition()))
+        s && (s.GetData() !== t ? Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "Get Error Grid With Data", ["pos", i]) : s.Refresh(t; t.GetPosition()))
     }
     RefreshBottomButton(t)
     {
@@ -758,7 +758,7 @@ this.Xfd()]);
                     for (const f of a.GetGridFillPositionByPosition(o; a.GetIsDragCross()))
                         if (h.includes(f))
                         {
-                            Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 77, "SwapInfo Error");
+                            Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "SwapInfo Error");
                             t = !1;
                             break
                         } if (!t) return;
@@ -830,7 +830,7 @@ this.Xfd()]);
             if ("BtnSell" === h) return (i = this.GetGuideUiItem("0")) ? [i, i] : void 0;
             if ("ToggleSelect" === h) return (i = this.GetGuideUiItem("1")) ? [i, i] : void 0;
             if ("BtnReset" === h) return (i = this.GetGuideUiItem("2")) ? [i, i] : void 0;
-            if ("Item" === h) return i = Number(t[1]), (s = this.RXl.GetItemDataList()[i]) ? (e = s.GetPosition(); r = this.Nfd.get(e)?.GetItemGridItem()?.GetRootItem(), s ? r ? [r, r] : void 0 : void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 95, "引导获取背包物品GridItem失败", ["position", e]))) : void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 95, "引导获取背包物品失败", ["index", i]));
+            if ("Item" === h) return i = Number(t[1]), (s = this.RXl.GetItemDataList()[i]) ? (e = s.GetPosition(); r = this.Nfd.get(e)?.GetItemGridItem()?.GetRootItem(), s ? r ? [r, r] : void 0 : void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 96, "引导获取背包物品GridItem失败", ["position", e]))) : void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 96, "引导获取背包物品失败", ["index", i]));
             if ("Plugin" === h)
             {
                 var a;

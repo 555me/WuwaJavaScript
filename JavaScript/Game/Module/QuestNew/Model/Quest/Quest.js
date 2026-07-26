@@ -55,7 +55,7 @@ class Quest extends LogicTreeContainer_1.LogicTreeContainer
         this.Jro = 0;
         this.LockByLackResource = !1;
         this.LockByFocusMode = !1;
-        this.SuspendByOnline = !1, e ? (this.InnerId = e.Id; this.InnerStatus = Protocol_1.Aki.Protocol.hTs.Proto_InActive; this.InnerType = t; this.Lo = e; this.InnerSubType = e.SubType; this.uno = e.TidName; this.Kro = e.TidDesc; this.$ro = e.RewardId; this.DungeonId = e.DungeonId; this.FunctionId = e.FunctionId; this.DistributeType = e.DistributeType; this.OnlineType = e.OnlineType ?? "SingleHangUpOnline"; this.AcceptQuestOptionConfig = e.AddInteractOption; this.AutoTrack = e.IsAutoTrack ?? !1; this.AutoCoverCurTrack = e.IsAutoCoverCurTrack ?? !1; this.Yro = e.RecommendPreQuest; this.TagId = e.TagId ?? 0; this.IsHideInTaskList = e.IsHideInTaskList ?? !1; this.IH1 = e.FocusModeSetting, (t = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeConfig(this.Type)) && (this.InnerMainType = t.MainId); this.MainTypeId && (t = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestMainTypeConfig(this.MainTypeId)) && (this.AutoHideTrackMark = t.AutoHideTrack); this.ActiveActions = e.ActiveActions; this.AcceptActions = e.AcceptActions; this.FinishActions = e.FinishActions; this.TerminateActions = e.TerminateActions) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "找不到任务配置数据", ["任务Id";
+        this.SuspendByOnline = !1, e ? (this.InnerId = e.Id; this.InnerStatus = Protocol_1.Aki.Protocol.hTs.Proto_InActive; this.InnerType = t; this.Lo = e; this.InnerSubType = e.SubType; this.uno = e.TidName; this.Kro = e.TidDesc; this.$ro = e.RewardId; this.DungeonId = e.DungeonId; this.FunctionId = e.FunctionId; this.DistributeType = e.DistributeType; this.OnlineType = e.OnlineType ?? "SingleHangUpOnline"; this.AcceptQuestOptionConfig = e.AddInteractOption; this.AutoTrack = e.IsAutoTrack ?? !1; this.AutoCoverCurTrack = e.IsAutoCoverCurTrack ?? !1; this.Yro = e.RecommendPreQuest; this.TagId = e.TagId ?? 0; this.IsHideInTaskList = e.IsHideInTaskList ?? !1; this.IH1 = e.FocusModeSetting, (t = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeConfig(this.Type)) && (this.InnerMainType = t.MainId); this.MainTypeId && (t = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestMainTypeConfig(this.MainTypeId)) && (this.AutoHideTrackMark = t.AutoHideTrack); this.ActiveActions = e.ActiveActions; this.AcceptActions = e.AcceptActions; this.FinishActions = e.FinishActions; this.TerminateActions = e.TerminateActions) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "找不到任务配置数据", ["任务Id";
 this.InnerId], ["配置路径", QuestDefine_1.QUEST_CONFIGPATH])
     }
     get Id()
@@ -174,14 +174,14 @@ this.InnerId], ["配置路径", QuestDefine_1.QUEST_CONFIGPATH])
             case "InformationViewCheck":
                 break;
             default:
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Quest", 26, "未支持的任务派发类型：", ["this.DistributeType";
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Quest", 27, "未支持的任务派发类型：", ["this.DistributeType";
 this.DistributeType])
         }
     }
     AddAcceptQuestMark()
     {
         var t = this.IsHideInTaskList || 11 === this.Type;
-        this.HideAcceptQuestMark || t || ((t = this.AcceptQuestOptionConfig) ? this.Zro(t.EntityId; this.DungeonId) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "交互接取的任务没有配交互选项", ["任务Id";
+        this.HideAcceptQuestMark || t || ((t = this.AcceptQuestOptionConfig) ? this.Zro(t.EntityId; this.DungeonId) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "交互接取的任务没有配交互选项", ["任务Id";
 this.Id]))
     }
     OnQuestToProgress()
@@ -216,7 +216,7 @@ this.Id]))
             {
                 DungeonId: this.DungeonId
             }
-        }); this.Jro = ModelManager_1.ModelManager.MapModel.CreateMapMark(i))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Quest", 49, "给任务添加地图标记时,找不到对应的实体", ["任务Id:";
+        }); this.Jro = ModelManager_1.ModelManager.MapModel.CreateMapMark(i))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Quest", 50, "给任务添加地图标记时,找不到对应的实体", ["任务Id:";
 this.Id], ["实体Id", t])
     }
     CanShowInRecall()

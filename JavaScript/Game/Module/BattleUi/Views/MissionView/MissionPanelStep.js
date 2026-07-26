@@ -66,13 +66,13 @@ class MissionPanelStep extends StepBaseItem_1.StepBaseItem
     {
         this.TitleSequencePlayer.ResumeSequence();
         for (const t of this.Qct) t.Show();
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionPanelStepShow")
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 19, "MissionPanel:MissionPanelStepShow")
     }
     OnAfterHide()
     {
         this.TitleSequencePlayer.PauseSequence();
         for (const t of this.Qct) t.Hide();
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionPanelStepHide")
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 19, "MissionPanel:MissionPanelStepHide")
     }
     OnTick(t)
     {
@@ -89,7 +89,7 @@ class MissionPanelStep extends StepBaseItem_1.StepBaseItem
     }
     async StartShow(t, i)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionPanelStep.StartShow 更新自父步骤数据"), await this.ZOn(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionPanelStep.StartShow 隐藏子步骤"), await this.Fj_(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionPanelStep.StartShow 显示父步骤"), await this.ShowAsync(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionPanelStep.StartShow 播放父步骤Start动画"), await this.bco(i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionPanelStep.StartShow 播放子步骤Start动画"), await this.Xct(), await this.Mxn(i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionPanelStep.StartShow 子步骤Start动画结束")
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 19, "MissionPanel:MissionPanelStep.StartShow 更新自父步骤数据"), await this.ZOn(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 19, "MissionPanel:MissionPanelStep.StartShow 隐藏子步骤"), await this.Fj_(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 19, "MissionPanel:MissionPanelStep.StartShow 显示父步骤"), await this.ShowAsync(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 19, "MissionPanel:MissionPanelStep.StartShow 播放父步骤Start动画"), await this.bco(i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 19, "MissionPanel:MissionPanelStep.StartShow 播放子步骤Start动画"), await this.Xct(), await this.Mxn(i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 19, "MissionPanel:MissionPanelStep.StartShow 子步骤Start动画结束")
     }
     async OnReset()
     {

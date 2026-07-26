@@ -93,7 +93,7 @@ class FishingQteView extends UiTickViewBase_1.UiTickViewBase
         this.xt_ = () =>
         {
             var i, e, t;
-            this.GameInfo.IsGamePause() && !this.GameInfo.IsGameEnd() ? this.v7_() : (e = (i = this.GameInfo.GetRingInfo()).CurrentArrowStayCellIndex, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneGameplay", 37, "[FishingQte] QteButton OnClick", ["CellIndex", e]), (t = i.CheckInArea(i.GetPerfectAreas(), e)) ? this.Ufl(2, t) : (t = i.CheckInArea(i.GetQteAreas(), e)) ? this.Ufl(1, t) : this.Ufl(0, void 0))
+            this.GameInfo.IsGamePause() && !this.GameInfo.IsGameEnd() ? this.v7_() : (e = (i = this.GameInfo.GetRingInfo()).CurrentArrowStayCellIndex, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneGameplay", 38, "[FishingQte] QteButton OnClick", ["CellIndex", e]), (t = i.CheckInArea(i.GetPerfectAreas(), e)) ? this.Ufl(2, t) : (t = i.CheckInArea(i.GetQteAreas(), e)) ? this.Ufl(1, t) : this.Ufl(0, void 0))
         }
     }
     OnRegisterComponent()
@@ -105,7 +105,7 @@ class FishingQteView extends UiTickViewBase_1.UiTickViewBase
         var i, e;
         this.GameConfig = ModelManager_1.ModelManager.FishingQteModel.GameConfig;
         this.GameInfo = ModelManager_1.ModelManager.FishingQteModel.GameInfo;
-        this.GameConfig && this.GameInfo ? (i = []; e = this.GetItem(0); this.lqe = new PopupCaptionItem_1.PopupCaptionItem, i.push(this.lqe.CreateThenShowByActorAsync(e.GetOwner())); this.lqe.SetCloseCallBack(this._5e); e = this.GetItem(7); this.It_ = new FishingTagItem_1.FishingTagItem, i.push(this.It_.CreateByActorAsync(e.GetOwner())); e = this.GetItem(6); this.Tt_ = new FishingCabinItem_1.FishingCabinItem, i.push(this.Tt_.CreateThenShowByActorAsync(e.GetOwner())); this.Tt_.SetFunction(this.Rt_); e = this.GetItem(5); this.p4e = new FishingButtonItem_1.FishingButtonItem, i.push(this.p4e.CreateThenShowByActorAsync(e.GetOwner())); this.p4e.SetFunction(this.xt_); this.uO_ = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1); this.dO_), i.push(this.Pt_()), i.push(this.wt_()), i.push(this.Ut_()), i.push(this.yfl()), i.push(this.AP_()); this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), await Promise.all(i)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 37, "[FishingQte] 缺少玩法配置")
+        this.GameConfig && this.GameInfo ? (i = []; e = this.GetItem(0); this.lqe = new PopupCaptionItem_1.PopupCaptionItem, i.push(this.lqe.CreateThenShowByActorAsync(e.GetOwner())); this.lqe.SetCloseCallBack(this._5e); e = this.GetItem(7); this.It_ = new FishingTagItem_1.FishingTagItem, i.push(this.It_.CreateByActorAsync(e.GetOwner())); e = this.GetItem(6); this.Tt_ = new FishingCabinItem_1.FishingCabinItem, i.push(this.Tt_.CreateThenShowByActorAsync(e.GetOwner())); this.Tt_.SetFunction(this.Rt_); e = this.GetItem(5); this.p4e = new FishingButtonItem_1.FishingButtonItem, i.push(this.p4e.CreateThenShowByActorAsync(e.GetOwner())); this.p4e.SetFunction(this.xt_); this.uO_ = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1); this.dO_), i.push(this.Pt_()), i.push(this.wt_()), i.push(this.Ut_()), i.push(this.yfl()), i.push(this.AP_()); this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), await Promise.all(i)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 38, "[FishingQte] 缺少玩法配置")
     }
     OnStart()
     {
@@ -221,7 +221,7 @@ class FishingQteView extends UiTickViewBase_1.UiTickViewBase
     }
     Ufl(i, e)
     {
-        switch (this.p4e.SetForbiddenStart(this.GameConfig.HitColdTime); this.aHl.OnAreaClick(i, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneGameplay", 37, "[FishingQte] OnAreaClick", ["Type", i], ["Index", e?.ContinuousIndex ?? -1]), i)
+        switch (this.p4e.SetForbiddenStart(this.GameConfig.HitColdTime); this.aHl.OnAreaClick(i, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneGameplay", 38, "[FishingQte] OnAreaClick", ["Type", i], ["Index", e?.ContinuousIndex ?? -1]), i)
         {
             case 2:
                 this.hfl.StartAnimProgress();

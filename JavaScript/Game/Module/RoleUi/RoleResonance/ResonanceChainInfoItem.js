@@ -75,7 +75,7 @@ this.xpt]]
     {
         var t;
         i = ConfigManager_1.ConfigManager.RoleResonanceConfig.GetRoleResonanceById(this.Aco);
-        i && (t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(this.dFe); t = ModelManager_1.ModelManager.RoleModel.GetRoleResonanceState(t, i.GroupIndex); this.cYp(i.GroupIndex); this.GetItem(5).SetUIActive(1 === t && !e); this.GetItem(6).SetUIActive(2 === t && !e); this.GetItem(7).SetUIActive(0 === t && !e); this.Pco.GetRootItem().SetUIActive(2 !== t && !e); this.GetItem(10).SetUIActive(2 !== t && !e); this.GetText(0).ShowTextNew(i.NodeName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.AttributesDescription, ...i.AttributesDescriptionParams); this.GetText(8).ShowTextNew(i.BgDescription); t = ModelManager_1.ModelManager.RoleModel.RedDotResonanceTabHoleCondition(this.dFe, i.GroupIndex); this.p9t.SetRedDotVisible(t), e || i.ActivateConsume.forEach((e, t) =>
+        i && (t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(this.dFe); t = ModelManager_1.ModelManager.RoleModel.GetRoleResonanceState(t, i.GroupIndex); this.fYp(i.GroupIndex); this.GetItem(5).SetUIActive(1 === t && !e); this.GetItem(6).SetUIActive(2 === t && !e); this.GetItem(7).SetUIActive(0 === t && !e); this.Pco.GetRootItem().SetUIActive(2 !== t && !e); this.GetItem(10).SetUIActive(2 !== t && !e); this.GetText(0).ShowTextNew(i.NodeName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.AttributesDescription, ...i.AttributesDescriptionParams); this.GetText(8).ShowTextNew(i.BgDescription); t = ModelManager_1.ModelManager.RoleModel.RedDotResonanceTabHoleCondition(this.dFe, i.GroupIndex); this.p9t.SetRedDotVisible(t), e || i.ActivateConsume.forEach((e, t) =>
         {
             var i = {
                 Type: 4,
@@ -98,7 +98,7 @@ this.xpt]]
         this.Aco = t;
         this.Refresh(i)
     }
-    cYp(e)
+    fYp(e)
     {
         e = "SP_DeviceNum" + e;
         e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e);

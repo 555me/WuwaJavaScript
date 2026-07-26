@@ -148,7 +148,7 @@ class MapExploreToolModel extends ModelBase_1.ModelBase
     }
     SetCharExploreSkillBusy(e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 39, "[MapExploreTool] 设置CharExploreSkillBusy", ["OldVal";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 40, "[MapExploreTool] 设置CharExploreSkillBusy", ["OldVal";
 this.NAi], ["NewVal", e]);
         this.NAi = e
     }
@@ -183,7 +183,7 @@ this.NAi], ["NewVal", e]);
     }
     SetToolPlaceNum(e, o, t)
     {
-        o !== this.OAi.get(e) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 39, "[MapExploreTool] 设置ToolPlaceNum", ["PhantomSkillId", e], ["PlaceNum", o]); this.OAi.set(e, o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMapExploreToolPlaceNumUpdated, e, o))
+        o !== this.OAi.get(e) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 40, "[MapExploreTool] 设置ToolPlaceNum", ["PhantomSkillId", e], ["PlaceNum", o]); this.OAi.set(e, o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMapExploreToolPlaceNumUpdated, e, o))
     }
 }
 exports.MapExploreToolModel = MapExploreToolModel;

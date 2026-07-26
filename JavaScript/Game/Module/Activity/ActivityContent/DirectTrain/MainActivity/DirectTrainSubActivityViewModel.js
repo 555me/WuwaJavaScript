@@ -32,7 +32,6 @@ class DirectTrainSubActivityViewModel
         this.ConditionGroupId = 0;
         this.HelpId = 0;
         this.ButtonText = "";
-        this.OpenQuestViewOnConfirm = !1;
         this.HighlightList = []
     }
     LoadConfig(e)
@@ -49,7 +48,6 @@ class DirectTrainSubActivityViewModel
             this.ShowRecommend = e.ShowRecommend;
             this.SubTitle = e.SubTitle ?? "";
             this.ButtonText = e.ButtonText ?? "";
-            this.OpenQuestViewOnConfirm = e.OpenQuestViewOnConfirm;
             var r = 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
             this.EntryPicPath = r ? e.EntryPicMale ?? "" : e.EntryPicFemale ?? "";
             this.BgPrefabResourceId = r ? e.BgPicMale ?? "" : e.BgPicFemale ?? "";
@@ -66,7 +64,7 @@ class DirectTrainSubActivityViewModel
             }
         }
         r = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(this.SubActivityId) ?? ModelManager_1.ModelManager.ActivityDirectTrainModel?.GetActivityById(this.SubActivityId);
-        r && (this.Name = r.GetTitle(); this.ConditionGroupId = r.ConditionGroupId; this.HelpId = r.GetHelpId()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[DirectTrainMain] SubActivityVM LoadConfig", ["subActivityId";
+        r && (this.Name = r.GetTitle(); this.ConditionGroupId = r.ConditionGroupId; this.HelpId = r.GetHelpId()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[DirectTrainMain] SubActivityVM LoadConfig", ["subActivityId";
 this.SubActivityId], ["解锁";
 this.IsUnLock], ["完成";
 this.IsFinish], ["展示中";

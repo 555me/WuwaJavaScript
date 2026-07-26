@@ -9,7 +9,8 @@ ResourceSystem_1 = require("../../Core/Resource/ResourceSystem");
 FNameUtil_1 = require("../../Core/Utils/FNameUtil");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 BulletUtil_1 = require("../NewWorld/Bullet/BulletUtil");
-class TsAnimNotifyStateCounterAttack extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateCounterAttack extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -23,13 +24,14 @@ class TsAnimNotifyStateCounterAttack extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
+        super.Constructor();
         this.AnMessageId = void 0;
         this.SkillId = 0
     }
     K2_NotifyBegin(t, i, e)
     {
         t = t.GetOwner();
-        if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 20, "CounterAttack Begin", ["Owner", t?.GetName()]), t instanceof TsBaseCharacter_1.default)
+        if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 21, "CounterAttack Begin", ["Owner", t?.GetName()]), t instanceof TsBaseCharacter_1.default)
         {
             t = t.CharacterActorComponent?.Entity;
             if (!t?.Valid) return !1;
@@ -52,13 +54,13 @@ class TsAnimNotifyStateCounterAttack extends UE.KuroAnimNotifyState
     K2_NotifyEnd(i, t)
     {
         const e = i.GetOwner();
-        if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 20, "CounterAttack End", ["Owner", e?.GetName()]), e instanceof TsBaseCharacter_1.default)
+        if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 21, "CounterAttack End", ["Owner", e?.GetName()]), e instanceof TsBaseCharacter_1.default)
         {
             var s = e.CharacterActorComponent?.Entity;
-            if (!s?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "CounterAttack End entity not valid", ["Owner", e?.GetName()]), !1;
+            if (!s?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 21, "CounterAttack End entity not valid", ["Owner", e?.GetName()]), !1;
             var r = s.GetComponent(45);
             s = s.GetComponent(69);
-            if (!r?.Valid || !s?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "CounterAttack End skillComp or hitComp not valid", ["Owner", e?.GetName()], ["SkillComp", r?.Valid], ["HitComp", s?.Valid]), !1;
+            if (!r?.Valid || !s?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 21, "CounterAttack End skillComp or hitComp not valid", ["Owner", e?.GetName()], ["SkillComp", r?.Valid], ["HitComp", s?.Valid]), !1;
             r = s.HadTriggerCounterAttack;
             if (s.CounterAttackEnd(), !r)
             {

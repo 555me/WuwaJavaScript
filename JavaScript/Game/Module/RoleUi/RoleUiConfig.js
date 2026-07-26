@@ -320,7 +320,7 @@ class RoleConfig extends ConfigBase_1.ConfigBase
     GetOrnamentConfig(e)
     {
         var r = OrnamentById_1.configOrnamentById.GetConfig(e);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("RoleOrnament", 97, "饰品配置为空", ["Id", e]), r
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("RoleOrnament", 98, "饰品配置为空", ["Id", e]), r
     }
     GetAllOrnamentConfig()
     {

@@ -21,7 +21,7 @@ class CapabilityController extends ControllerBase_1.ControllerBase
     }
     static OnClear()
     {
-        this.uj0();
+        this.Zj0();
         var t = ModelManager_1.ModelManager.CapabilityModel;
         return t?.GroupScheduleCache.clear(), t?.BumpScheduleGeneration(), !0
     }
@@ -36,7 +36,7 @@ class CapabilityController extends ControllerBase_1.ControllerBase
     static OnCapabilityAdded(t)
     {
         this.GetDebugger().LogEvent(Time_1.Time.NowSeconds, t, "Setup");
-        this.cj0(t), ModelManager_1.ModelManager.CapabilityModel.BumpScheduleGeneration()
+        this.e$0(t), ModelManager_1.ModelManager.CapabilityModel.BumpScheduleGeneration()
     }
     static OnCapabilityRemoved(t)
     {
@@ -58,16 +58,16 @@ class CapabilityController extends ControllerBase_1.ControllerBase
     }
     static TickHostDefaultGroup(t, i)
     {
-        t.IsValid() && (this.gyv.Start(), 0 !== (t = this.fyv(t)).length && this.mj0(t, i); this.gyv.Stop())
+        t.IsValid() && (this.hPv.Start(), 0 !== (t = this.lPv(t)).length && this.i$0(t, i); this.hPv.Stop())
     }
     static TickGroup(t, i)
     {
-        this.Cyv.Start();
-        t = this.pyv(t);
-        0 !== t.length && this.mj0(t, i);
-        this.Cyv.Stop()
+        this._Pv.Start();
+        t = this.uPv(t);
+        0 !== t.length && this.i$0(t, i);
+        this._Pv.Stop()
     }
-    static pyv(t)
+    static uPv(t)
     {
         var i = ModelManager_1.ModelManager.CapabilityModel;
         if (i.GroupScheduleCacheGeneration === i.ScheduleGeneration)
@@ -77,28 +77,28 @@ class CapabilityController extends ControllerBase_1.ControllerBase
         }
         else i.GroupScheduleCache.clear();
         i.GroupScheduleCacheGeneration = i.ScheduleGeneration;
-        this.vyv.Start();
+        this.cPv.Start();
         var a = [];
         for (const o of i.GameObjects)
             if (o.IsValid())
                 for (const s of o.GetCapabilities().values())
                 {
-                    var r = this.dj0(s);
+                    var r = this.t$0(s);
                     r.EffectiveGroup === t && a.push(r)
                 }
         return a.sort((t, i) => t.EffectiveOrder - i.EffectiveOrder), i.GroupScheduleCache.set(t, a);
-        this.vyv.Stop(), a
+        this.cPv.Stop(), a
     }
-    static fyv(t)
+    static lPv(t)
     {
         var i = ModelManager_1.ModelManager.CapabilityModel;
         e = i.HostDefaultScheduleCache.get(t);
         if (void 0 !== e && e.Generation === i.ScheduleGeneration) return e.Schedule;
-        this.vyv.Start();
+        this.cPv.Start();
         var a = [];
         for (const o of t.GetCapabilities().values())
         {
-            var r = this.dj0(o);
+            var r = this.t$0(o);
             void 0 === r.EffectiveGroup && a.push(r)
         }
         return a.sort((t, i) => t.EffectiveOrder - i.EffectiveOrder), i.HostDefaultScheduleCache.set(t,
@@ -106,12 +106,12 @@ class CapabilityController extends ControllerBase_1.ControllerBase
             Generation: i.ScheduleGeneration,
             Schedule: a
         });
-        this.vyv.Stop(), a
+        this.cPv.Stop(), a
     }
-    static mj0(t, i)
+    static i$0(t, i)
     {
-        this.yyv.Start();
-        this.Syv.Start();
+        this.dPv.Start();
+        this.mPv.Start();
         for (const r of t)
         {
             var e = Time_1.Time.Now;
@@ -125,20 +125,20 @@ class CapabilityController extends ControllerBase_1.ControllerBase
             }
             this.GetDebugger().LogEvent(Time_1.Time.NowSeconds, r.Cap, "PreTick", void 0, Time_1.Time.Now - e)
         }
-        this.Syv.Stop();
+        this.mPv.Stop();
         for (const o of t)
         {
             var a = o.Cap;
-            a.IsActive() ? this.gj0(a, i) : this.fj0(a, i)
+            a.IsActive() ? this.r$0(a, i) : this.o$0(a, i)
         }
-        this.yyv.Stop()
+        this.dPv.Stop()
     }
-    static cj0(t)
+    static e$0(t)
     {
         t = t.GetConfig();
-        void 0 !== t.TickGroup && this.Cj0(t.TickGroup), void 0 !== t.InactiveTickGroup && this.Cj0(t.InactiveTickGroup)
+        void 0 !== t.TickGroup && this.n$0(t.TickGroup), void 0 !== t.InactiveTickGroup && this.n$0(t.InactiveTickGroup)
     }
-    static Cj0(i)
+    static n$0(i)
     {
         var t;
         e = ModelManager_1.ModelManager.CapabilityModel;
@@ -147,13 +147,13 @@ class CapabilityController extends ControllerBase_1.ControllerBase
             this.TickGroup(i, t)
         }, "Capability_" + t, i, !1)) && e.RegisteredTickGroups.set(i, t.Id))
     }
-    static uj0()
+    static Zj0()
     {
         var t = ModelManager_1.ModelManager.CapabilityModel;
         for (const i of t.RegisteredTickGroups.values()) TickSystem_1.TickSystem.Remove(i);
         t.RegisteredTickGroups.clear()
     }
-    static dj0(t)
+    static t$0(t)
     {
         var i = t.GetConfig();
         e = !t.IsActive() && void 0 !== i.InactiveTickGroup && void 0 !== i.InactiveTickGroupOrder;
@@ -163,11 +163,11 @@ class CapabilityController extends ControllerBase_1.ControllerBase
             EffectiveOrder: e ? i.InactiveTickGroupOrder : i.TickGroupOrder
         }
     }
-    static fj0(i, e)
+    static o$0(i, e)
     {
         if (!i.IsBlocked())
         {
-            this.Myv.Start();
+            this.gPv.Start();
             var a = this.GetDebugger();
             let t = !1;
             try
@@ -181,7 +181,7 @@ class CapabilityController extends ControllerBase_1.ControllerBase
             if (a.LogEvent(Time_1.Time.NowSeconds, i, "ShouldActivate", t ? "true" : "false"), t)
             {
                 var r = i.GetConfig().InterruptsTags;
-                0 < r.length && this.pj0(i, r);
+                0 < r.length && this.s$0(i, r);
                 try
                 {
                     i.OnActivated()
@@ -191,14 +191,14 @@ class CapabilityController extends ControllerBase_1.ControllerBase
                     this.ZYa("OnActivated", i, t)
                 }
                 i.InternalSetActive(), ModelManager_1.ModelManager.CapabilityModel.BumpScheduleGeneration(), a.LogEvent(Time_1.Time.NowSeconds, i, "OnActivated"), a.BeginActiveSpan(Time_1.Time.NowSeconds, i);
-                this.gj0(i, e)
+                this.r$0(i, e)
             }
-            this.Myv.Stop()
+            this.gPv.Stop()
         }
     }
-    static pj0(i, e)
+    static s$0(i, e)
     {
-        this.Eyv.Start();
+        this.fPv.Start();
         var a = this.GetDebugger();
         for (const o of i.OwnerGameObject?.GetCapabilities().values() ?? [])
             if (o !== i && o.IsActive())
@@ -223,9 +223,9 @@ class CapabilityController extends ControllerBase_1.ControllerBase
                     }
                     o.InternalSetDeactivated(), ModelManager_1.ModelManager.CapabilityModel.BumpScheduleGeneration(), a.EndActiveSpan(Time_1.Time.NowSeconds, o)
                 }
-            } this.Eyv.Stop()
+            } this.fPv.Stop()
     }
-    static gj0(i, t)
+    static r$0(i, t)
     {
         var e = this.GetDebugger();
         let a = !1;
@@ -251,7 +251,7 @@ class CapabilityController extends ControllerBase_1.ControllerBase
         }
         else
         {
-            this.Iyv.Start();
+            this.CPv.Start();
             var r = Time_1.Time.Now;
             try
             {
@@ -262,21 +262,21 @@ class CapabilityController extends ControllerBase_1.ControllerBase
                 this.ZYa("TickActive", i, t)
             }
             e.LogEvent(Time_1.Time.NowSeconds, i, "TickActive", void 0, Time_1.Time.Now - r);
-            this.Iyv.Stop()
+            this.CPv.Stop()
         }
     }
     static ZYa(t, i, e)
     {
-        e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Capability", 72, "Capability 生命周期回调异常", e, ["stage", t], ["capability";
-i.GetCapabilityId()], ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Capability", 72, "Capability 生命周期回调异常", ["stage", t], ["capability";
+        e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Capability", 73, "Capability 生命周期回调异常", e, ["stage", t], ["capability";
+i.GetCapabilityId()], ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Capability", 73, "Capability 生命周期回调异常", ["stage", t], ["capability";
 i.GetCapabilityId()], ["error", String(e)])
     }
-}(exports.CapabilityController = CapabilityController).Cyv = Stats_1.Stat.Create("Capability.TickGroup");
-CapabilityController.gyv = Stats_1.Stat.Create("Capability.TickHostDefaultGroup");
-CapabilityController.vyv = Stats_1.Stat.Create("Capability.CollectSchedule");
-CapabilityController.yyv = Stats_1.Stat.Create("Capability.RunSchedule");
-CapabilityController.Syv = Stats_1.Stat.Create("Capability.PreTick");
-CapabilityController.Iyv = Stats_1.Stat.Create("Capability.TickActive");
-CapabilityController.Myv = Stats_1.Stat.Create("Capability.TryActivate");
-CapabilityController.Eyv = Stats_1.Stat.Create("Capability.InterruptByTags");
+}(exports.CapabilityController = CapabilityController)._Pv = Stats_1.Stat.Create("Capability.TickGroup");
+CapabilityController.hPv = Stats_1.Stat.Create("Capability.TickHostDefaultGroup");
+CapabilityController.cPv = Stats_1.Stat.Create("Capability.CollectSchedule");
+CapabilityController.dPv = Stats_1.Stat.Create("Capability.RunSchedule");
+CapabilityController.mPv = Stats_1.Stat.Create("Capability.PreTick");
+CapabilityController.CPv = Stats_1.Stat.Create("Capability.TickActive");
+CapabilityController.gPv = Stats_1.Stat.Create("Capability.TryActivate");
+CapabilityController.fPv = Stats_1.Stat.Create("Capability.InterruptByTags");
 //# sourceMappingURL=CapabilityController.js.map

@@ -28,7 +28,7 @@ class KurotatoItemInfoTipPanel extends UiPanelBase_1.UiPanelBase
         super(...arguments);
         this.pdC = new PopupCaptionToggleItem_1.PopupCaptionToggleItem;
         this.BZa = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock;
-        this.mw0 = new KurotatoWeaponTagItem_1.KurotatoWeaponTagItem;
+        this.Ww0 = new KurotatoWeaponTagItem_1.KurotatoWeaponTagItem;
         this.Ihm = void 0;
         this.XcC = void 0;
         this.YcC = void 0;
@@ -36,10 +36,10 @@ class KurotatoItemInfoTipPanel extends UiPanelBase_1.UiPanelBase
         this.f6m = 0;
         this.KO1 = 0;
         this.I_p = !0;
-        this.E10 = void 0;
+        this.P10 = void 0;
         this.IsOutside = !1;
         this.IsInHandBook = !1;
-        this.PM0 = (t, i) =>
+        this.qM0 = (t, i) =>
         {
             this.RefreshBuildInfoByCheckedTags()
         }
@@ -54,7 +54,7 @@ class KurotatoItemInfoTipPanel extends UiPanelBase_1.UiPanelBase
         this.idC();
         this.SdC(), await Promise.all([this.vdC();
 this.UVm();
-this.fw0()])
+this.Qw0()])
     }
     WcC()
     {
@@ -73,10 +73,10 @@ this.fw0()])
         this.XcC = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(11), () => new KurotatoPopupWeaponBuildItem_1.KurotatoPopupWeaponBuildItem);
         this.YcC = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(12), () => new KurotatoPopupWeaponBuildItem_1.KurotatoPopupWeaponBuildItem)
     }
-    async fw0()
+    async Qw0()
     {
-        this.mw0.IsOutside = this.IsOutside, await this.mw0.CreateThenShowByActorAsync(this.GetItem(6).GetOwner());
-        this.mw0.SetClickCb(this.PM0)
+        this.Ww0.IsOutside = this.IsOutside, await this.Ww0.CreateThenShowByActorAsync(this.GetItem(6).GetOwner());
+        this.Ww0.SetClickCb(this.qM0)
     }
     SdC()
     {
@@ -89,7 +89,7 @@ this.fw0()])
     RefreshBuildInfoByCheckedTags()
     {
         var t;
-        this.mw0.IsChecked() && (t = this.mw0.GetDataList()) && 0 !== t.length ? (t = t.map(t => (
+        this.Ww0.IsChecked() && (t = this.Ww0.GetDataList()) && 0 !== t.length ? (t = t.map(t => (
         {
             BuildId: t.BuildId,
             BuildLevel: ModelManager_1.ModelManager.KurotatoModel.GetWeaponBuildLevelByBuildId(t.BuildId)
@@ -117,13 +117,13 @@ this.fw0()])
         this.f6m = t;
         this.KO1 = i;
         this.I_p = e;
-        this.E10 = r;
+        this.P10 = r;
         this.nOe(s)
     }
     nOe(t = !0)
     {
         this.CloseBuildInfo();
-        this.mw0.SetChecked(!1);
+        this.Ww0.SetChecked(!1);
         this.KO1 <= 0 || (0 === this.f6m ? this.ydC(t) : this.odC())
     }
     odC()
@@ -131,7 +131,7 @@ this.fw0()])
         var t = ConfigManager_1.ConfigManager.KurotatoConfig;
         i = t.GetItemConfigByItemId(this.KO1);
         t = t.GetQualityByQuality(i.Quality);
-        t = (this.mw0.SetUiActive(!1); this.GetItem(9).SetUIActive(!StringUtils_1.StringUtils.IsEmpty(i.Tag)); this.GetText(0).ShowTextNew(i.Name); this.GetText(1).ShowTextNew(t.QualityName); this.GetText(1).SetColor(UE.Color.FromHex(t.QualityColor)); this.SetTextureByPath(t.InfoQualityTexture; this.GetTexture(17)); this.SetTextureByPath(i.Icon; this.GetTexture(2)), KurotatoUtil_1.KurotatoUtil.GetItemAttrDisplayList(i.Effect, !1, !1, !0));
+        t = (this.Ww0.SetUiActive(!1); this.GetItem(9).SetUIActive(!StringUtils_1.StringUtils.IsEmpty(i.Tag)); this.GetText(0).ShowTextNew(i.Name); this.GetText(1).ShowTextNew(t.QualityName); this.GetText(1).SetColor(UE.Color.FromHex(t.QualityColor)); this.SetTextureByPath(t.InfoQualityTexture; this.GetTexture(17)); this.SetTextureByPath(i.Icon; this.GetTexture(2)), KurotatoUtil_1.KurotatoUtil.GetItemAttrDisplayList(i.Effect, !1, !1, !0));
         e = (this.Ihm.RefreshByData(t), KurotatoUtil_1.KurotatoUtil.GetCardDesc(i.Desc, i.DescParams));
         s = "" !== e;
         this.jlo.RefreshByData(s ? [e] : []);
@@ -151,7 +151,7 @@ this.fw0()])
         a = i.GetWeaponGroupConfigByWeaponId(o);
         n = i.GetQualityByQuality(h.Quality);
         l = 0 < a.WeaponBuildIds.length;
-        n = (this.mw0.SetUiActive(l); this.GetItem(9).SetUIActive(!1); this.GetText(0).ShowTextNew(h.Name); this.GetText(1).ShowTextNew(n.QualityName); this.GetText(1).SetColor(UE.Color.FromHex(n.QualityColor)); this.SetTextureByPath(n.InfoQualityTexture; this.GetTexture(17)); this.SetTextureByPath(a.Icon; this.GetTexture(2)), r ? this.KO1 : 0);
+        n = (this.Ww0.SetUiActive(l); this.GetItem(9).SetUIActive(!1); this.GetText(0).ShowTextNew(h.Name); this.GetText(1).ShowTextNew(n.QualityName); this.GetText(1).SetColor(UE.Color.FromHex(n.QualityColor)); this.SetTextureByPath(n.InfoQualityTexture; this.GetTexture(17)); this.SetTextureByPath(a.Icon; this.GetTexture(2)), r ? this.KO1 : 0);
         r = KurotatoUtil_1.KurotatoUtil.GetWeaponPropertyDisplayList(h.ShowProperty, o, n);
         u = (h.AttackDes && (u = KurotatoUtil_1.KurotatoUtil.GetCardDesc(h.AttackDes, h.AttackDesParam, o, n, !0); i = i.GetPropertyById(7), r.unshift(
         {
@@ -164,11 +164,11 @@ this.fw0()])
         {
             BuildId: t,
             BuildLevel: e.GetWeaponBuildLevelByBuildId(t)
-        }))), l && this.mw0.Refresh(a.WeaponBuildIds.map(t => (
+        }))), l && this.Ww0.Refresh(a.WeaponBuildIds.map(t => (
         {
             BuildId: t,
             WeaponId: o
-        }))); this.GetItem(18).SetUIActive(!this.IsOutside || void 0 !== this.E10); this.E10 ?? s?.PreWaveDealtDamage ?? 0);
+        }))); this.GetItem(18).SetUIActive(!this.IsOutside || void 0 !== this.P10); this.P10 ?? s?.PreWaveDealtDamage ?? 0);
         if (this.GetText(19).SetText(n.toString()); this.kra(h.BgDesc); this.IsInHandBook)
         {
             const s = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData().GetKurotatoWeaponData(this.KO1);

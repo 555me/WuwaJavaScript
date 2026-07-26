@@ -18,11 +18,11 @@ class MoraleBattleController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return Net_1.Net.Register(24723; this.pL1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCloseLoadingView; this.jJa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMoraleIndomitableLevelChanged; this.Myu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnBuffAddShowMoraleBuffTips; this.i2u), !0
+        return Net_1.Net.Register(26282; this.pL1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCloseLoadingView; this.jJa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMoraleIndomitableLevelChanged; this.Myu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnBuffAddShowMoraleBuffTips; this.i2u), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(24723), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCloseLoadingView; this.jJa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMoraleIndomitableLevelChanged; this.Myu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnBuffAddShowMoraleBuffTips; this.i2u), !0
+        return Net_1.Net.UnRegister(26282), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCloseLoadingView; this.jJa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMoraleIndomitableLevelChanged; this.Myu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnBuffAddShowMoraleBuffTips; this.i2u), !0
     }
     static OnLeaveLevel()
     {
@@ -36,7 +36,7 @@ class MoraleBattleController extends ControllerBase_1.ControllerBase
 exports.MoraleBattleController = MoraleBattleController, (_a = MoraleBattleController).Eyu = !1;
 MoraleBattleController.pL1 = e =>
 {
-    ModelManager_1.ModelManager.CreatureModel?.GetPlayerId() !== e.W5n ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[MoraleBattle]收到了不属于玩家的士气信息", ["MyPlayerId", ModelManager_1.ModelManager.CreatureModel.GetPlayerId()], ["NotifyPlayerId", e.W5n], ["IsStart", e.g9n], ["MoraleId", e.RR1], ["MoraleLevel", e.wR1], ["MoraleExp", e.AR1], ["TempLevel", e.PR1], ["TempExp", e.xR1], ["IndomitableLevel", e.LR1], ["ExpRatio", e.o_u]) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[MoraleBattle]士气信息改变", ["PlayerId", e.W5n], ["IsStart", e.g9n], ["MoraleId", e.RR1], ["MoraleLevel", e.wR1], ["MoraleExp", e.AR1], ["TempLevel", e.PR1], ["TempExp", e.xR1], ["IndomitableLevel", e.LR1], ["ExpRatio", e.o_u], ["Reason", e.x9n]), ModelManager_1.ModelManager.MoraleBattleModel?.HandleMoraleInfoNotify(e))
+    ModelManager_1.ModelManager.CreatureModel?.GetPlayerId() !== e.W5n ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[MoraleBattle]收到了不属于玩家的士气信息", ["MyPlayerId", ModelManager_1.ModelManager.CreatureModel.GetPlayerId()], ["NotifyPlayerId", e.W5n], ["IsStart", e.g9n], ["MoraleId", e.RR1], ["MoraleLevel", e.wR1], ["MoraleExp", e.AR1], ["TempLevel", e.PR1], ["TempExp", e.xR1], ["IndomitableLevel", e.LR1], ["ExpRatio", e.o_u]) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[MoraleBattle]士气信息改变", ["PlayerId", e.W5n], ["IsStart", e.g9n], ["MoraleId", e.RR1], ["MoraleLevel", e.wR1], ["MoraleExp", e.AR1], ["TempLevel", e.PR1], ["TempExp", e.xR1], ["IndomitableLevel", e.LR1], ["ExpRatio", e.o_u], ["Reason", e.x9n]), ModelManager_1.ModelManager.MoraleBattleModel?.HandleMoraleInfoNotify(e))
 };
 MoraleBattleController.jJa = () =>
 {

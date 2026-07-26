@@ -238,7 +238,7 @@ class ExploreAreaItemData
     }
     TrackPoint()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 87, `Track ExploreType: ${this.ExploreType}, AreaId: ` + this.AreaId), 0 < this.PlayIdMap.size ? this.TrackPlayPoint() : this.gZu()
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 88, `Track ExploreType: ${this.ExploreType}, AreaId: ` + this.AreaId), 0 < this.PlayIdMap.size ? this.TrackPlayPoint() : this.gZu()
     }
     gZu()
     {
@@ -249,13 +249,13 @@ class ExploreAreaItemData
     {
         if (!this.MOl())
         {
-            if (this.IsFinishedPlayPoint) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 69, "探索项已完成，不追踪"), !1;
+            if (this.IsFinishedPlayPoint) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 70, "探索项已完成，不追踪"), !1;
             var e = this.yOl();
             t = this.EOl(e);
             if (0 === t.length) return !1;
             t = this.GetMarkByPointState(e, t);
             if (!t) return !1;
-            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 69, "导航去附近标记", ["MarkId", t.MarkId], ["MarkType", t.ObjectType], ["MarkName", ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(t.MarkTitle)], ["FindState", e]); 1 === e)
+            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 70, "导航去附近标记", ["MarkId", t.MarkId], ["MarkType", t.ObjectType], ["MarkName", ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(t.MarkTitle)], ["FindState", e]); 1 === e)
             {
                 if (!ModelManager_1.ModelManager.MapModel.IsMarkFogUnlock(t.MarkId)) return ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("MapAreaIsLock"), !1;
                 ModelManager_1.ModelManager.MapModel.IsConfigMarkIdUnlock(t.MarkId) || ModelManager_1.ModelManager.MapModel.CreateTempMapMark(t.MarkId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapNavigate,
@@ -308,7 +308,7 @@ class ExploreAreaItemData
         var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(255);
         e.FunctionMap.set(2, () =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 69, "", ["FindPlayIdInfo";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 70, "", ["FindPlayIdInfo";
 this.e6_]);
             var e;
             t = this.e6_?.ClearInfo;
@@ -321,7 +321,7 @@ this.e6_]);
         t = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e);
         i = t?.GetCurrentActiveChildQuestNode()?.NodeId ?? 0;
         r = t?.GetDefaultMark(i) ?? 0;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 69, "清场-找到任务标记", ["QuestId", e], ["QuestInfo", t], ["NodeId", i], ["QuestMarkId", r], ["IsSuspend", t?.IsSuspend()]), r && !t?.IsSuspend() && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapNavigate,
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 70, "清场-找到任务标记", ["QuestId", e], ["QuestInfo", t], ["NodeId", i], ["QuestMarkId", r], ["IsSuspend", t?.IsSuspend()]), r && !t?.IsSuspend() && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapNavigate,
         {
             MarkId: r,
             MarkType: 12,
@@ -333,7 +333,7 @@ this.e6_]);
     {
         var e = Number(e);
         t = this.GetMapMarkByPlayId(e);
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 69, "清场-找到玩法点标记", ["PlayId", e], ["MapMark-Id", t?.MarkId], ["MapMark-Type", t?.ObjectType]), t && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapNavigate,
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 70, "清场-找到玩法点标记", ["PlayId", e], ["MapMark-Id", t?.MarkId], ["MapMark-Type", t?.ObjectType]), t && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapNavigate,
         {
             MarkId: t.MarkId,
             MarkType: t.ObjectType,
@@ -362,16 +362,16 @@ this.e6_]);
         {
             e.PlayState === t && i.push(e)
         });
-        0 === i.length && Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 69, "没有找到玩法状态对应的玩法点列表", ["FindState", t], ["PlayIdMap";
+        0 === i.length && Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 70, "没有找到玩法状态对应的玩法点列表", ["FindState", t], ["PlayIdMap";
 this.PlayIdMap]), i
     }
     IOl(e)
     {
-        if (0 === e.length) Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 69, "没有找到附近的标记", ["InfoList", e]);
+        if (0 === e.length) Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 70, "没有找到附近的标记", ["InfoList", e]);
         else
         {
             const i = ModelManager_1.ModelManager.WorldMapModel.GetPlayerPosition();
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 69, "玩家位置(未缩小)", ["MyPos", i]), i.DivisionEqual(1e3), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 69, "玩家位置(已缩小)", ["MyPos", i], ["Scale", 1e3]);
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 70, "玩家位置(未缩小)", ["MyPos", i]), i.DivisionEqual(1e3), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 70, "玩家位置(已缩小)", ["MyPos", i], ["Scale", 1e3]);
             var t = e.map(e => (
             {
                 Info: e,
@@ -380,14 +380,14 @@ this.PlayIdMap]), i
             if (0 !== t.length) return t = t.sort((e, t) =>
             {
                 return e.Info.IsUnlock !== t.Info.IsUnlock ? e.Info.IsUnlock ? -1 : 1 : (e = ModelManager_1.ModelManager.WorldMapModel.GetEntityPosition(e.Mark.EntityConfigId, e.Mark.MapId); t = ModelManager_1.ModelManager.WorldMapModel.GetEntityPosition(t.Mark.EntityConfigId, t.Mark.MapId), e.DivisionEqual(1e3 * MapDefine_1.UNIT), t.DivisionEqual(1e3 * MapDefine_1.UNIT), Vector_1.Vector.DistSquared(i, e) - Vector_1.Vector.DistSquared(i, t))
-            })[0], Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 69, "找到附近的标记", ["MarkId", t.Mark.MarkId], ["NearInfo", t.Info]);
+            })[0], Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 70, "找到附近的标记", ["MarkId", t.Mark.MarkId], ["NearInfo", t.Info]);
             this.e6_ = t.Info, t.Mark;
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 69, "没有找到有效的标记", ["InfoList", e])
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 70, "没有找到有效的标记", ["InfoList", e])
         }
     }
     eKl(e)
     {
-        if (0 === e.length) Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 69, "没有找到标记id最小的玩法点", ["InfoList", e]);
+        if (0 === e.length) Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 70, "没有找到标记id最小的玩法点", ["InfoList", e]);
         else
         {
             var t = e.map(e => (
@@ -395,9 +395,9 @@ this.PlayIdMap]), i
                 Info: e,
                 Mark: this.Czl(e)
             })).filter(e => void 0 !== e.Mark);
-            if (0 !== t.length) return t = t.sort((e, t) => e.Info.IsUnlock !== t.Info.IsUnlock ? e.Info.IsUnlock ? -1 : 1 : e.Mark.MarkId - t.Mark.MarkId)[0], Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 69, "找到标记id最小的玩法点", ["MarkId", t.Mark.MarkId], ["Info", t.Info]);
+            if (0 !== t.length) return t = t.sort((e, t) => e.Info.IsUnlock !== t.Info.IsUnlock ? e.Info.IsUnlock ? -1 : 1 : e.Mark.MarkId - t.Mark.MarkId)[0], Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 70, "找到标记id最小的玩法点", ["MarkId", t.Mark.MarkId], ["Info", t.Info]);
             this.e6_ = t.Info, t.Mark;
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 69, "没有找到有效的标记", ["InfoList", e])
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 70, "没有找到有效的标记", ["InfoList", e])
         }
     }
     Czl(e)
@@ -415,7 +415,7 @@ this.PlayIdMap]), i
     }
     LogInfo()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 69, "ExploreAreaItemData", ["ExploreType";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70, "ExploreAreaItemData", ["ExploreType";
 this.ExploreType], ["ExploreItemName", ConfigManager_1.ConfigManager.TextConfig?.GetMultiTextByKey(this.GetNameId())], ["ConfigId";
 this.ConfigId], ["ExploreProgressId";
 this.ExploreProgressId])
@@ -470,7 +470,7 @@ this.ExploreProgressId])
                     e < i && (i = e; r = t)
                 }), 0 < r && (e = this.yJe[r]; this.yJe.splice(r, 1); this.yJe.unshift(e))
             }
-            else Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 87, "找不到区域配置信息", ["AreaId";
+            else Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 88, "找不到区域配置信息", ["AreaId";
 this.AreaId])
         }
     }
@@ -482,10 +482,10 @@ this.AreaId])
             MarkId: r,
             MarkType: e,
             Focal: !0
-        })) : Log_1.Log.CheckError() && Log_1.Log.Error("ExploreProgress", 87, "找不到探索项对应的区域id配置", ["ExploreType";
-this.ExploreType]) : Log_1.Log.CheckError() && Log_1.Log.Error("ExploreProgress", 87, "找不到探索项对应的标记id配置", ["ExploreType";
-this.ExploreType]) : Log_1.Log.CheckError() && Log_1.Log.Error("ExploreProgress", 87, "找不到探索项对应的标记类型", ["ExploreType";
-this.ExploreType]) : Log_1.Log.CheckError() && Log_1.Log.Error("ExploreProgress", 87, "实体Id列表为空")
+        })) : Log_1.Log.CheckError() && Log_1.Log.Error("ExploreProgress", 88, "找不到探索项对应的区域id配置", ["ExploreType";
+this.ExploreType]) : Log_1.Log.CheckError() && Log_1.Log.Error("ExploreProgress", 88, "找不到探索项对应的标记id配置", ["ExploreType";
+this.ExploreType]) : Log_1.Log.CheckError() && Log_1.Log.Error("ExploreProgress", 88, "找不到探索项对应的标记类型", ["ExploreType";
+this.ExploreType]) : Log_1.Log.CheckError() && Log_1.Log.Error("ExploreProgress", 88, "实体Id列表为空")
     }
 }
 exports.ExploreAreaItemData = ExploreAreaItemData;

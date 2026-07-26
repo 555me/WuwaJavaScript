@@ -118,7 +118,7 @@ class TermExplanationController extends ControllerBase_1.ControllerBase
     }
     static RegisterTextHyperlink(t, e, i; r = 0, n, o, a; s = 0; h = 0; _ = 1)
     {
-        if (this.kr1(t)) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("TermExplanation", 74, "术语解释文本控件注册失败: 控件重复注册"), 0;
+        if (this.kr1(t)) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("TermExplanation", 75, "术语解释文本控件注册失败: 控件重复注册"), 0;
         this.lW1(s);
         this.cj1 !== s && this._W1(s);
         const l = this.Ur1.Get() ?? this.Ur1.Create();
@@ -140,7 +140,7 @@ class TermExplanationController extends ControllerBase_1.ControllerBase
         t.bFilterHyperLinks = !1;
         t.GetOwner().OnPreDestroyed.Add(() =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("TermExplanation", 74, "存在文本控件销毁前未解注册!");
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("TermExplanation", 75, "存在文本控件销毁前未解注册!");
             this.UnRegisterTextHyperlink(t)
         }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTermExplanationRegisteredTextContentChange, [l.Id]);
         this.Br1
@@ -148,28 +148,28 @@ class TermExplanationController extends ControllerBase_1.ControllerBase
     static UnRegisterTextHyperlink(t)
     {
         t = this.kr1(t);
-        t ? this.UnRegisterTextHyperlinkById(t) : Log_1.Log.CheckInfo() && Log_1.Log.Info("TermExplanation", 74, "解注册失败: 未注册的text控件")
+        t ? this.UnRegisterTextHyperlinkById(t) : Log_1.Log.CheckInfo() && Log_1.Log.Info("TermExplanation", 75, "解注册失败: 未注册的text控件")
     }
     static UnRegisterTextHyperlinkById(t)
     {
         var e = this.Dr1.get(t);
-        e ? (this.uW1(e.Group), e.Clear(); this.Dr1.delete(t); this.Ur1.Put(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("TermExplanation", 74, "解注册失败: 不存在此id", ["id", t])
+        e ? (this.uW1(e.Group), e.Clear(); this.Dr1.delete(t); this.Ur1.Put(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("TermExplanation", 75, "解注册失败: 不存在此id", ["id", t])
     }
     static SetEnableHyperLink(t, e)
     {
         t = this.kr1(t);
-        t ? this.SetEnableHyperLinkById(t, e) : Log_1.Log.CheckError() && Log_1.Log.Error("TermExplanation", 74, "设置启禁用失败: 未注册的text控件")
+        t ? this.SetEnableHyperLinkById(t, e) : Log_1.Log.CheckError() && Log_1.Log.Error("TermExplanation", 75, "设置启禁用失败: 未注册的text控件")
     }
     static SetEnableHyperLinkById(t, e)
     {
         var i = this.Dr1.get(t);
-        i ? i.Enable !== e && i.SetEnable(e) : Log_1.Log.CheckError() && Log_1.Log.Error("TermExplanation", 74, "设置启禁用失败: 不存在此id", ["id", t])
+        i ? i.Enable !== e && i.SetEnable(e) : Log_1.Log.CheckError() && Log_1.Log.Error("TermExplanation", 75, "设置启禁用失败: 不存在此id", ["id", t])
     }
     static OpenTermExplanationView(t)
     {
         var e;
         i = this.kr1(t);
-        return i ? (e = this.Dr1.get(i)) ? 0 === (t = this.qr1(t.text)).length ? (Log_1.Log.CheckError() && Log_1.Log.Error("TermExplanation", 74, "术语解释打开失败: 文本中无超链接", ["id", i]), !1) : this.Or1(e, t[0]) : (Log_1.Log.CheckError() && Log_1.Log.Error("TermExplanation", 74, "术语解释打开失败: 不存在此id", ["id", i]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("TermExplanation", 74, "术语解释打开失败: 未注册的text控件"), !1)
+        return i ? (e = this.Dr1.get(i)) ? 0 === (t = this.qr1(t.text)).length ? (Log_1.Log.CheckError() && Log_1.Log.Error("TermExplanation", 75, "术语解释打开失败: 文本中无超链接", ["id", i]), !1) : this.Or1(e, t[0]) : (Log_1.Log.CheckError() && Log_1.Log.Error("TermExplanation", 75, "术语解释打开失败: 不存在此id", ["id", i]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("TermExplanation", 75, "术语解释打开失败: 未注册的text控件"), !1)
     }
     static OpenTermExplanationViewDirectly()
     {
@@ -184,7 +184,7 @@ class TermExplanationController extends ControllerBase_1.ControllerBase
         }
         0 !== i.length && r ? r.Enable ? (r.NeedHighlight = !1, r.ReportType && this.FVu(r.ReportType); this.mM1 = r; t = {
             HyperLinkList: Array.from(new Set(i))
-        }; e = this.xbu(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTermExplanationViewOpening, r.Type), UiManager_1.UiManager.OpenView(e, t)) : Log_1.Log.CheckError() && Log_1.Log.Error("TermExplanation", 74, "术语解释打开失败: 当前文本术语功能已被手动设为失效") : Log_1.Log.CheckError() && Log_1.Log.Error("TermExplanation", 74, "术语解释打开失败: 当前文本中无超链接")
+        }; e = this.xbu(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTermExplanationViewOpening, r.Type), UiManager_1.UiManager.OpenView(e, t)) : Log_1.Log.CheckError() && Log_1.Log.Error("TermExplanation", 75, "术语解释打开失败: 当前文本术语功能已被手动设为失效") : Log_1.Log.CheckError() && Log_1.Log.Error("TermExplanation", 75, "术语解释打开失败: 当前文本中无超链接")
     }
     static HasAnyTermInCurrentTexts()
     {
@@ -231,7 +231,7 @@ class TermExplanationController extends ControllerBase_1.ControllerBase
                 i = t;
                 break
             } var t; -
-        1 === i ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("TermExplanation", 74, "术语解释组不存在: ", ["Group", e]) : (this.cj1 = e; t = this.hW1[i]; this.hW1.splice(i, 1); this.hW1.push(t))
+        1 === i ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("TermExplanation", 75, "术语解释组不存在: ", ["Group", e]) : (this.cj1 = e; t = this.hW1[i]; this.hW1.splice(i, 1); this.hW1.push(t))
     }
     static dj1(t; e = !0)
     {
@@ -282,19 +282,19 @@ class TermExplanationController extends ControllerBase_1.ControllerBase
     static FWu(t)
     {
         var e = Number(t);
-        return isNaN(e) ? (Log_1.Log.CheckError() && Log_1.Log.Error("TermExplanation", 74, "超链接id无法转换为数字id", ["Id", t]), !1) : !!TermConfigById_1.configTermConfigById.GetConfig(e) || (Log_1.Log.CheckError() && Log_1.Log.Error("TermExplanation", 74, "词条未在表s.术语中注册", ["词条", t]), !1)
+        return isNaN(e) ? (Log_1.Log.CheckError() && Log_1.Log.Error("TermExplanation", 75, "超链接id无法转换为数字id", ["Id", t]), !1) : !!TermConfigById_1.configTermConfigById.GetConfig(e) || (Log_1.Log.CheckError() && Log_1.Log.Error("TermExplanation", 75, "词条未在表s.术语中注册", ["词条", t]), !1)
     }
     static Nr1(t)
     {
-        var e, i, r, n, o;
-        a = UiManager_1.UiManager.GetView(t.ViewId);
-        a && (1 !== t.AttachDir && 2 !== t.AttachDir ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("TermExplanation", 74, "界面吸附失败: 吸附方向与界面类型不匹配") : (e = 1 === t.AttachDir ? -1 : 1; i = (a = a.GetTipItem()).GetLGUISpaceAbsolutePosition(); r = (t = t.AttachItem).GetLGUISpaceAbsolutePosition().X; n = t.K2_GetComponentScale().X; o = a.K2_GetComponentScale().X, r += (.5 - t.GetPivot().X) * t.Width * n; a.SetLGUISpaceAbsolutePosition(new UE.Vector(r + e * (t.Width * n + a.Width * o) / 2, i.Y, i.Z))))
+        var e, i, r;
+        n = UiManager_1.UiManager.GetView(t.ViewId);
+        n && (1 !== t.AttachDir && 2 !== t.AttachDir ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("TermExplanation", 75, "界面吸附失败: 吸附方向与界面类型不匹配") : (e = 1 === t.AttachDir ? -1 : 1; i = (n = n.GetTipItem()).GetLGUISpaceAbsolutePosition(); r = (t = t.AttachItem).GetLGUISpaceAbsolutePosition().X, r += (.5 - t.GetPivot().X) * t.Width; n.SetLGUISpaceAbsolutePosition(new UE.Vector(r + e * ((t.Width + n.Width) / 2), i.Y, i.Z))))
     }
     static Vr1(t)
     {
-        var e, i, r, n, o, a;
-        s = UiManager_1.UiManager.GetView(t.ViewId);
-        s && (3 !== t.AttachDir && 4 !== t.AttachDir ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("TermExplanation", 74, "界面吸附失败: 吸附方向与界面类型不匹配") : (e = 3 === t.AttachDir ? 1 : -1; r = (i = (s = s.GetTipItem()).GetParentAsUIItem()).GetLGUISpaceAbsolutePosition(); n = (t = t.AttachItem).GetLGUISpaceAbsolutePosition().Y; o = t.K2_GetComponentScale().Y; a = s.K2_GetComponentScale().Y, n += (.5 - t.GetPivot().Y) * t.Height * o; i.SetLGUISpaceAbsolutePosition(new UE.Vector(r.X, n + e * (t.Height * o + s.Height * a) / 2, r.Z))))
+        var e, i, r, n;
+        o = UiManager_1.UiManager.GetView(t.ViewId);
+        o && (3 !== t.AttachDir && 4 !== t.AttachDir ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("TermExplanation", 75, "界面吸附失败: 吸附方向与界面类型不匹配") : (e = 3 === t.AttachDir ? 1 : -1; r = (i = (o = o.GetTipItem()).GetParentAsUIItem()).GetLGUISpaceAbsolutePosition(); n = (t = t.AttachItem).GetLGUISpaceAbsolutePosition().Y, n += (.5 - t.GetPivot().Y) * t.Height; i.SetLGUISpaceAbsolutePosition(new UE.Vector(r.X, n + e * ((t.Height + o.Height) / 2), r.Z))))
     }
     static Xd1(t)
     {
@@ -307,17 +307,17 @@ class TermExplanationController extends ControllerBase_1.ControllerBase
         var e = t.Type;
         t = t.Style;
         i = TermExplanationViewStyleById_1.configTermExplanationViewStyleById.GetConfig(t);
-        return i ? 0 === e ? i.CenterView : i.SideView : (Log_1.Log.CheckError() && Log_1.Log.Error("TermExplanation", 74, "术语解释风格化配置不存在: ", ["id", t]); this.Gr1[e])
+        return i ? 0 === e ? i.CenterView : i.SideView : (Log_1.Log.CheckError() && Log_1.Log.Error("TermExplanation", 75, "术语解释风格化配置不存在: ", ["id", t]); this.Gr1[e])
     }
     static NVu(t)
     {
         var e = new LogReportDefine_1.EnterViewWithTermsEvent;
-        e.i_scene = t, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("TermExplanation", 74, "术语解释埋点: 进入带有术语的界面", ["场景类型", t])
+        e.i_scene = t, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("TermExplanation", 75, "术语解释埋点: 进入带有术语的界面", ["场景类型", t])
     }
     static FVu(t)
     {
         var e = new LogReportDefine_1.ClickTermExplanationEvent;
-        e.i_scene = t, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("TermExplanation", 74, "术语解释埋点: 点击超链接", ["场景类型", t])
+        e.i_scene = t, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("TermExplanation", 75, "术语解释埋点: 点击超链接", ["场景类型", t])
     }
 }
 exports.TermExplanationController = TermExplanationController, (_a = TermExplanationController).IsTickEvenPausedInternal = !0;

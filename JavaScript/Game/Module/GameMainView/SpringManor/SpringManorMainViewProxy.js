@@ -17,6 +17,8 @@ class SpringManorMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy
         this.MobileSkillPanel = void 0;
         this.DesktopSkillPanel = void 0
     }
+    get BattleUiCommonChildVisibleReason()
+    {}
     async OnBeforeStartAsync()
     {
         await Promise.all([this.Apg();

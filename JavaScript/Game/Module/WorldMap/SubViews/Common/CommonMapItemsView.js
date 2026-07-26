@@ -18,8 +18,8 @@ class CommonMapItemsView extends UiPanelBase_1.UiPanelBase
         super(...arguments);
         this.b3o = void 0;
         this.q3o = void 0;
-        this.NI0 = void 0;
-        this.VI0 = void 0;
+        this.QI0 = void 0;
+        this.XI0 = void 0;
         this.P4o = () =>
         {
             AudioSystem_1.AudioSystem.PostEvent("play_ui_com_slider_tick"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapZoomBtnInput, -WorldMapDefine_1.SCALE_STEP, 1)
@@ -28,21 +28,21 @@ class CommonMapItemsView extends UiPanelBase_1.UiPanelBase
         {
             AudioSystem_1.AudioSystem.PostEvent("play_ui_com_slider_tick"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapZoomBtnInput, WorldMapDefine_1.SCALE_STEP, 1)
         };
-        this.HI0 = () =>
+        this.YI0 = () =>
         {
-            this.NI0?.()
+            this.QI0?.()
         };
-        this.jI0 = () =>
+        this.zI0 = () =>
         {
-            this.VI0?.()
+            this.XI0?.()
         }
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIButtonComponent], [2, UE.UISliderComponent], [3, UE.UIButtonComponent], [4, UE.UIButtonComponent]];
         this.BtnBindInfo = [[3;
-this.HI0], [4;
-this.jI0]]
+this.YI0], [4;
+this.zI0]]
     }
     OnStart()
     {
@@ -77,11 +77,11 @@ this.jI0]]
     }
     SetBtnMapChangeFunction(t)
     {
-        this.NI0 = t
+        this.QI0 = t
     }
     SetBtnSwitchFunction(t)
     {
-        this.VI0 = t
+        this.XI0 = t
     }
     async CreateThenShow(t)
     {

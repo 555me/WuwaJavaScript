@@ -12,15 +12,15 @@ class PressureTriggerRollbackCapture extends WuWaGoGameplayEntityBase_1.Gameplay
     constructor(t)
     {
         super(t);
-        this.dv0 = 0;
+        this.yv0 = 0;
         this.wf = !1;
-        this.dv0 = t.CurrentOccupantId;
+        this.yv0 = t.CurrentOccupantId;
         this.wf = t.Dirty
     }
     Restore()
     {
         super.Restore();
-        this.Entity.RestoreOccupantStateForRollback(this.dv0; this.wf);
+        this.Entity.RestoreOccupantStateForRollback(this.yv0; this.wf);
         this.Entity.SyncPresentationForRollback()
     }
 }
@@ -31,18 +31,18 @@ class WuWaGoPressureTriggerEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGamep
         super(IComponent_1.EWuWaGoEntityType.PressureTrigger, t, e, s);
         this.EnterActionList = [];
         this.ExitActionList = [];
-        this.dv0 = WuWaGoDefine_1.INVALID_UNIT_ID;
+        this.yv0 = WuWaGoDefine_1.INVALID_UNIT_ID;
         this.wf = !1;
-        this.Hp0 = (t, e, s) =>
+        this.Yp0 = (t, e, s) =>
         {
-            this.VN0(s)
+            this.u30(s)
         };
         this.EnterActionList = i.EnterActionList ?? [];
         this.ExitActionList = i.ExitActionList ?? []
     }
     get CurrentOccupantId()
     {
-        return this.dv0
+        return this.yv0
     }
     get Dirty()
     {
@@ -50,11 +50,11 @@ class WuWaGoPressureTriggerEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGamep
     }
     get IsOccupied()
     {
-        return this.dv0 !== WuWaGoDefine_1.INVALID_UNIT_ID
+        return this.yv0 !== WuWaGoDefine_1.INVALID_UNIT_ID
     }
     Destroy()
     {
-        this.dv0 = WuWaGoDefine_1.INVALID_UNIT_ID;
+        this.yv0 = WuWaGoDefine_1.INVALID_UNIT_ID;
         this.wf = !1, super.Destroy()
     }
     CaptureRollback()
@@ -63,7 +63,7 @@ class WuWaGoPressureTriggerEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGamep
     }
     RestoreOccupantStateForRollback(t, e)
     {
-        this.dv0 = t;
+        this.yv0 = t;
         this.wf = e
     }
     SyncPresentationForRollback()
@@ -72,15 +72,15 @@ class WuWaGoPressureTriggerEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGamep
     }
     OnBeforeStandGridChanged(t, e)
     {
-        t?.RemoveOccupiedUnitChangedListener(this.Hp0)
+        t?.RemoveOccupiedUnitChangedListener(this.Yp0)
     }
     OnAfterStandGridChanged(t, e)
     {
-        e && (e.AddOccupiedUnitChangedListener(this.Hp0); this.VN0(e.OccupiedUnitId))
+        e && (e.AddOccupiedUnitChangedListener(this.Yp0); this.u30(e.OccupiedUnitId))
     }
-    VN0(t)
+    u30(t)
     {
-        this.dv0 !== t && (this.MarkRollbackDirty(); this.dv0 = t; this.wf = !0)
+        this.yv0 !== t && (this.MarkRollbackDirty(); this.yv0 = t; this.wf = !0)
     }
     ConsumeDirtyFlag()
     {

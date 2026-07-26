@@ -4,11 +4,9 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.FightPhotographView = void 0;
-const UE = require("ue");
-AudioSystem_1 = require("../../../../Core/Audio/AudioSystem");
+const AudioSystem_1 = require("../../../../Core/Audio/AudioSystem");
 EventDefine_1 = require("../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../Common/Event/EventSystem");
-GlobalData_1 = require("../../../GlobalData");
 ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../Manager/ModelManager");
 UiManager_1 = require("../../../Ui/UiManager");
@@ -21,7 +19,7 @@ class FightPhotographView extends PhotographView_1.PhotographView
         super(...arguments);
         this.mzd = !1;
         this.fzd = !1;
-        this.jIv = 0;
+        this.Zkv = 0;
         this.PPd = () =>
         {
             this.mzd = !0
@@ -33,7 +31,7 @@ class FightPhotographView extends PhotographView_1.PhotographView
     }
     async OnBeforeStartAsync()
     {
-        UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.DLSS.EnableFixDof 1"), ModelManager_1.ModelManager.FightPhotoModel.RefreshTabList(), await super.OnBeforeStartAsync()
+        ModelManager_1.ModelManager.FightPhotoModel.RefreshTabList(), await super.OnBeforeStartAsync()
     }
     OnBeforeShow()
     {
@@ -43,17 +41,17 @@ class FightPhotographView extends PhotographView_1.PhotographView
     OnAfterShow()
     {
         super.OnAfterShow();
-        this.jIv = Date.now(), ModelManager_1.ModelManager.RenderModuleModel?.EnableForceTickCharRenderShell("FightPhotographView OnAfterShow"), AudioSystem_1.AudioSystem.SetState("game_sys_fightphoto", "pause");
+        this.Zkv = Date.now(), ModelManager_1.ModelManager.RenderModuleModel?.EnableForceTickCharRenderShell("FightPhotographView OnAfterShow"), AudioSystem_1.AudioSystem.SetState("game_sys_fightphoto", "pause");
         this.NDc()
     }
     OnAfterHide()
     {
         super.OnAfterHide();
-        this.$Iv()
+        this.e2v()
     }
-    $Iv()
+    e2v()
     {
-        0 < this.jIv && (ActivityControllerHolder_1.ActivityControllerHolder.FightPhotoController?.AddColorAdjustDuration(Date.now() - this.jIv); this.jIv = 0)
+        0 < this.Zkv && (ActivityControllerHolder_1.ActivityControllerHolder.FightPhotoController?.AddColorAdjustDuration(Date.now() - this.Zkv); this.Zkv = 0)
     }
     OnAddEventListener()
     {
@@ -70,8 +68,8 @@ class FightPhotographView extends PhotographView_1.PhotographView
     }
     OnBeforeDestroy()
     {
-        this.$Iv(), ModelManager_1.ModelManager.RenderModuleModel?.DisableForceTickCharRenderShell("FightPhotographView OnBeforeDestroy"), AudioSystem_1.AudioSystem.SetState("game_sys_fightphoto", "none");
-        this.VDc(), ControllerHolder_1.ControllerHolder.PhotographController.SetFightPhotographSetupOption(3, 0, !0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.DLSS.EnableFixDof 0"), super.OnBeforeDestroy()
+        this.e2v(), ModelManager_1.ModelManager.RenderModuleModel?.DisableForceTickCharRenderShell("FightPhotographView OnBeforeDestroy"), AudioSystem_1.AudioSystem.SetState("game_sys_fightphoto", "none");
+        this.VDc(), ControllerHolder_1.ControllerHolder.PhotographController.SetFightPhotographSetupOption(3, 0, !0), super.OnBeforeDestroy()
     }
     NDc()
     {

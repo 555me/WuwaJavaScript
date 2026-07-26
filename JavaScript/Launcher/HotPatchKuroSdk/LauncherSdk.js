@@ -32,7 +32,7 @@ class LauncherSdk
 {
     static Get()
     {
-        return LauncherSdk.Sff || ((0, exports.canUseSdk)() ? Platform_1.Platform.IsAndroidPlatform() ? LauncherSdk.Sff = new LauncherSdkAndroid : Platform_1.Platform.IsOpenHarmonyPlatform() ? LauncherSdk.Sff = new LauncherSdkOpenHarmony : Platform_1.Platform.IsIOSPlatform() ? LauncherSdk.Sff = new LauncherSdkIosGlobal : Platform_1.Platform.IsWindowsOnlyPlatform() ? "Android" === Platform_1.Platform.CloudGamePlatform || "IOS" === Platform_1.Platform.CloudGamePlatform || "Mac" === Platform_1.Platform.CloudGamePlatform || "Windows" === Platform_1.Platform.CloudGamePlatform ? LauncherSdk.Sff = new LauncherSdkCloud : LauncherSdk.Sff = new(this.IsGlobalSdk() ? LauncherSdkWindowsGlobal : LauncherSdkWindows) : Platform_1.Platform.IsMacPlatform() ? LauncherSdk.Sff = new LauncherSdkMacGlobal : Platform_1.Platform.IsXboxPlatform() && (LauncherSdk.Sff = new LauncherSdkXboxGlobal) : LauncherSdk.Sff = new LauncherSdkBase, LauncherSdk.Sff) || (LauncherLog_1.LauncherLog.Error("LauncherSdkInstance is undefined"); LauncherSdk.Sff = new LauncherSdkBase), LauncherSdk.Sff
+        return LauncherSdk.Sff || ((0, exports.canUseSdk)() ? Platform_1.Platform.IsAndroidPlatform() ? LauncherSdk.Sff = new LauncherSdkAndroid : Platform_1.Platform.IsOpenHarmonyPlatform() ? LauncherSdk.Sff = new LauncherSdkOpenHarmony : Platform_1.Platform.IsIOSPlatform() ? LauncherSdk.Sff = new LauncherSdkIosGlobal : Platform_1.Platform.IsWindowsOnlyPlatform() ? "Android" === Platform_1.Platform.CloudGamePlatform || "IOS" === Platform_1.Platform.CloudGamePlatform || "Mac" === Platform_1.Platform.CloudGamePlatform || "Windows" === Platform_1.Platform.CloudGamePlatform ? LauncherSdk.Sff = new LauncherSdkCloud : LauncherSdk.Sff = new(this.IsGlobalSdk() ? LauncherSdkWindowsGlobal : LauncherSdkWindows) : Platform_1.Platform.IsMacPlatform() && (LauncherSdk.Sff = new LauncherSdkMacGlobal) : LauncherSdk.Sff = new LauncherSdkBase, LauncherSdk.Sff) || (LauncherLog_1.LauncherLog.Error("LauncherSdkInstance is undefined"); LauncherSdk.Sff = new LauncherSdkBase), LauncherSdk.Sff
     }
     static Init()
     {
@@ -71,11 +71,11 @@ class LauncherSdkBase
     {
         ue_1.KuroSDKManager.Get().GameStateChangeCallBack.Clear(), ue_1.KuroSDKManager.Get().GameStateChangeCallBack.Add(e =>
         {
-            let r = "0" === this.CDv(e) ? !0 : !1;
+            let r = "0" === this.pWv(e) ? !0 : !1;
             this.eAf = r, LauncherLog_1.LauncherLog.Info("LauncherSdkBase BindSdkFocusCallback", ["sdkGetFocus", r])
         })
     }
-    CDv(e)
+    pWv(e)
     {
         if (e)
         {
@@ -429,24 +429,6 @@ class LauncherSdkWindowsGlobal extends LauncherSdkBase
     {
         var e = ue_1.KuroSDKManager.GetSdkParams("");
         return this.IsValidJsonStr(e) ? JSON.parse(e)?.channelId ?? "" : ""
-    }
-}
-class LauncherSdkXboxGlobal extends LauncherSdkBase
-{
-    OpenUrl(e, r, t, a, n; o = "Default")
-    {
-        let s = !1;
-        var u = {
-            title: e,
-            url: r,
-            transparent: a,
-            titleBar: s = a ? !0 : s,
-            webAccelerated: n,
-            identifier: o,
-            innerbrowser: !0
-        };
-        u = JSON.stringify(u);
-        ue_1.KuroSDKManager.OpenWebView(r, e, t, a, n, o, u)
     }
 }
 //# sourceMappingURL=LauncherSdk.js.map

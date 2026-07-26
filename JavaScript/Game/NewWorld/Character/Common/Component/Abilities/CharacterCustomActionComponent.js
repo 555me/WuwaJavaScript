@@ -89,9 +89,12 @@ class CustomSetCollision extends CustomActionBase
     }
     OnRunAction()
     {
-        this.FPo && this.Hte ? (this.FTe ? (this.Hte.Actor.CapsuleComponent.IgnoreActorWhenMoving(this.FPo.Owner, !0); this.Hte.Actor.CapsuleComponent.SetCollisionResponseToChannel(2, 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][SetCollision] 忽略碰撞", ["EntityId";
-this.Hte.Entity.Id])) : (this.Hte.Actor.CapsuleComponent.SetCollisionResponseToChannel(2, 2); this.Hte.Actor.CapsuleComponent.IgnoreActorWhenMoving(this.FPo.Owner, !1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][SetCollision] 恢复碰撞", ["EntityId";
-this.Hte.Entity.Id])); this.Finish(!0)) : this.Finish(!1)
+        var t, i, s;
+        this.FPo && this.Hte ? (t = this.Hte.Actor?.CapsuleComponent; s = (i = this.FPo.Owner)?.CapsuleComponent, t?.IsValid() && i?.IsValid() && s?.IsValid() ? (t.IgnoreActorWhenMoving(i; this.FTe), s.IgnoreActorWhenMoving(this.Hte.Actor; this.FTe), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43; this.FTe ? "[CustomAction][SetCollision] 双向忽略碰撞" : "[CustomAction][SetCollision] 双向恢复碰撞", ["EntityId";
+this.Hte.Entity.Id], ["TargetEntityId";
+this.FPo.Entity.Id]); this.Finish(!0)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 43, "[CustomAction][SetCollision] Capsule 无效，跳过", ["EntityId";
+this.Hte.Entity.Id], ["Ignore";
+this.FTe]); this.Finish(!1))) : this.Finish(!1)
     }
 }
 exports.CustomSetCollision = CustomSetCollision;
@@ -126,14 +129,14 @@ class CustomMoveToLocation extends CustomActionBase
                 var i = this.oRe?.GetMeshTransform?.();
                 i && (this.Gce.ActorComp?.SetActorLocation(this.Due.ToUeVector(), "[CharacterCustomActionComponent]", !1); this.oRe?.SetModelBuffer?.(i; this.aHg));
                 this.Gce.Entity.GetComponent(190)?.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Stand);
-                this.Finish(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][MoveToLocation] 向目标点移动完成", ["EntityId";
+                this.Finish(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[CustomAction][MoveToLocation] 向目标点移动完成", ["EntityId";
 this.Gce.Entity.Id], ["point";
 this.Due])
             },
             ReturnTimeoutFailed: 2,
             ReturnFalseWhenNavigationFailed: !1,
             Distance: 10
-        }, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][MoveToLocation] 开始向目标点移动", ["EntityId";
+        }, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[CustomAction][MoveToLocation] 开始向目标点移动", ["EntityId";
 this.Gce.Entity.Id]); this.Gce.MoveAlongPath(t, "CustomMoveToLocation.OnStart")) : this.Finish(!1)
     }
     OnAbort()
@@ -165,7 +168,7 @@ class CustomSetActorRotation extends CustomActionBase
     }
     OnCheckFinish(t)
     {
-        this.IsFinish || (this.mie += t; t = GravityUtils_1.GravityUtils.GetAngleOffsetInGravityForActor(this.Hte; this.Hte.ActorForwardProxy; this.jye); this.mie > MAX_ROTATION_TIME || this.jye.IsNearlyZero() || Math.abs(t) < ROTATION_ANGLE_TOLERANCE ? (this.jye.IsNearlyZero() ? this.Gco.DeepCopy(this.Hte.ActorRotationProxy) : MathUtils_1.MathUtils.LookRotationUpFirst(this.jye; this.RTe; this.Gco), (t = this.oRe?.GetMeshTransform?.()) && (this.Hte.SetActorRotation(this.Gco.ToUeRotator(), "[CharacterCustomActionComponent]", !1); this.Hte.ClearInput(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][CustomTurnToTarget]", ["EntityId";
+        this.IsFinish || (this.mie += t; t = GravityUtils_1.GravityUtils.GetAngleOffsetInGravityForActor(this.Hte; this.Hte.ActorForwardProxy; this.jye); this.mie > MAX_ROTATION_TIME || this.jye.IsNearlyZero() || Math.abs(t) < ROTATION_ANGLE_TOLERANCE ? (this.jye.IsNearlyZero() ? this.Gco.DeepCopy(this.Hte.ActorRotationProxy) : MathUtils_1.MathUtils.LookRotationUpFirst(this.jye; this.RTe; this.Gco), (t = this.oRe?.GetMeshTransform?.()) && (this.Hte.SetActorRotation(this.Gco.ToUeRotator(), "[CharacterCustomActionComponent]", !1); this.Hte.ClearInput(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[CustomAction][CustomTurnToTarget]", ["EntityId";
 this.Hte.Entity.Id], ["currentLoc";
 this.Hte.ActorLocationProxy], ["targetLoc";
 this.Gsn.ActorLocationProxy], ["currentRot";
@@ -194,7 +197,7 @@ class CustomPlayMontage extends CustomActionBase
         {
             var t = () =>
             {
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][CustomPlayMontage] 开始播放Montage", ["EntityId";
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[CustomAction][CustomPlayMontage] 开始播放Montage", ["EntityId";
 this.oRe.Entity.Id], ["path";
 this.n8]);
                 this.LYo?.()
@@ -202,17 +205,17 @@ this.n8]);
             const s = this.ph_?.CurAnimState;
             var i = () =>
             {
-                this.CheckFinish(0) || (this.DYo?.(); this.Finish(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][CustomPlayMontage] Montage播放结束", ["EntityId";
+                this.CheckFinish(0) || (this.DYo?.(); this.Finish(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[CustomAction][CustomPlayMontage] Montage播放结束", ["EntityId";
 this.oRe.Entity.Id]); this.ph_ && this.ph_?.SwitchAnimState(
                 {
                     TargetStateName: this.ph_.GetAnimStateName(s),
                     Context: "[CustomAction][CustomPlayMontage]切回之前的状态"
                 }))
             };
-            this.ph_ ? (this.hHg = this.ph_.VolatileMontagePlayByLoad(2; this.n8; this.ac, t, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][CustomPlayMontage] VolatileMontagePlayByLoad", ["EntityId";
-this.oRe.Entity.Id])) : (this.hHg = PlayMontageUtils_1.PlayMontageUtils.LoadAndPlayMontage(this.oRe; this.n8, new PlayMontageUtils_1.PlayMontageConfig, t, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][CustomPlayMontage] LoadAndPlayMontage", ["EntityId";
+            this.ph_ ? (this.hHg = this.ph_.VolatileMontagePlayByLoad(2; this.n8; this.ac, t, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[CustomAction][CustomPlayMontage] VolatileMontagePlayByLoad", ["EntityId";
+this.oRe.Entity.Id])) : (this.hHg = PlayMontageUtils_1.PlayMontageUtils.LoadAndPlayMontage(this.oRe; this.n8, new PlayMontageUtils_1.PlayMontageConfig, t, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[CustomAction][CustomPlayMontage] LoadAndPlayMontage", ["EntityId";
 this.oRe.Entity.Id]));
-            this.hHg < 0 && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][CustomPlayMontage] LoadAndPlayMontage失败", ["EntityId";
+            this.hHg < 0 && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[CustomAction][CustomPlayMontage] LoadAndPlayMontage失败", ["EntityId";
 this.oRe.Entity.Id], ["path";
 this.n8]); this.Finish(!1))
         }
@@ -271,11 +274,11 @@ class CustomWaitMontageEnd extends CustomActionBase
     }
     vdp()
     {
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][WaitMontageEnd] 等待播完当次循环后执行行为", ["EntityId";
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[CustomAction][WaitMontageEnd] 等待播完当次循环后执行行为", ["EntityId";
 this.oRe.Entity.Id]);
         this.oRe?.MainAnimInstance?.OnMontageEnded.Add(() =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][WaitMontageEnd] WaitNextEndSection播完，Finish", ["EntityId";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[CustomAction][WaitMontageEnd] WaitNextEndSection播完，Finish", ["EntityId";
 this.oRe.Entity.Id]);
             this.Finish(!0)
         }), 0 < (this.ph_?.StopPerformMontage(2,
@@ -285,11 +288,11 @@ this.oRe.Entity.Id]);
     }
     Cdp()
     {
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][WaitMontageEnd] 等待播完当前End片段后执行行为", ["EntityId";
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[CustomAction][WaitMontageEnd] 等待播完当前End片段后执行行为", ["EntityId";
 this.oRe.Entity.Id]);
         this.oRe?.MainAnimInstance?.OnMontageEnded.Add(() =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][WaitMontageEnd] WaitLoopToEnd播完End，Finish", ["EntityId";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[CustomAction][WaitMontageEnd] WaitLoopToEnd播完End，Finish", ["EntityId";
 this.oRe.Entity.Id]);
             this.Finish(!0)
         }), 0 < (this.ph_?.StopPerformMontage(2,
@@ -299,7 +302,7 @@ this.oRe.Entity.Id]);
     }
     pdp()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][WaitMontageEnd] 等待播完当前Loop片段后执行行为", ["EntityId";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[CustomAction][WaitMontageEnd] 等待播完当前Loop片段后执行行为", ["EntityId";
 this.oRe.Entity.Id]);
         var t = this.ph_?.StopPerformMontage(2,
         {
@@ -310,7 +313,7 @@ this.oRe.Entity.Id]);
     CrC()
     {
         var t, i;
-        this._rC && ((t = this.oRe?.MainAnimInstance) && (i = t.GetCurrentActiveMontage()) && t.Montage_IsPlaying(i) ? t.Montage_GetCurrentSection(i).op_Equality(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][WaitMontageEnd] Loop播完了已进入End，Finish", ["EntityId";
+        this._rC && ((t = this.oRe?.MainAnimInstance) && (i = t.GetCurrentActiveMontage()) && t.Montage_IsPlaying(i) ? t.Montage_GetCurrentSection(i).op_Equality(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[CustomAction][WaitMontageEnd] Loop播完了已进入End，Finish", ["EntityId";
 this.oRe.Entity.Id]); this.Finish(!0)) : this.Finish(!0))
     }
     grC(t)
@@ -344,12 +347,12 @@ class CustomSetPlayerControl extends CustomActionBase
     {
         return this.Nce?.ClearMoveVectorCache();
         this.Nce?.SetActive(!0);
-        this.gBe(!1), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][SetPlayerControl] RegainActivity", ["EntityId";
+        this.gBe(!1), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[CustomAction][SetPlayerControl] RegainActivity", ["EntityId";
 this.Hte?.Entity.Id]), !0
     }
     IBe()
     {
-        return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput; this.pLe), !(!this.mBe || !this.Hte || (this.mBe.DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection ? this.mBe.ExitAimStatus() : this.mBe.SetDirectionState(this.mBe.DirectionState); this.cBe && this.cBe.CurrentSkill && this.cBe.EndOwnerAndFollowSkills(); this.Hte.ClearInput(); this.Nce?.ClearMoveVectorCache(); this.Nce?.SetActive(!1); this.gBe(!0), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[CustomAction][SetPlayerControl] StopActivity", ["EntityId";
+        return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput; this.pLe), !(!this.mBe || !this.Hte || (this.mBe.DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection ? this.mBe.ExitAimStatus() : this.mBe.SetDirectionState(this.mBe.DirectionState); this.cBe && this.cBe.CurrentSkill && this.cBe.EndOwnerAndFollowSkills(); this.Hte.ClearInput(); this.Nce?.ClearMoveVectorCache(); this.Nce?.SetActive(!1); this.gBe(!0), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[CustomAction][SetPlayerControl] StopActivity", ["EntityId";
 this.Hte?.Entity.Id]), 0))
     }
     gBe(t)

@@ -35,11 +35,11 @@ class ManipulateInputLayer extends InputLayer_1.InputLayer
     }
     GetLayerType()
     {
-        return 6
+        return 7
     }
     HandlePress(t, e)
     {
-        var n = this.Ps0();
+        var n = this.qs0();
         switch (t)
         {
             case InputEnums_1.EInputAction.攻击:
@@ -73,7 +73,7 @@ class ManipulateInputLayer extends InputLayer_1.InputLayer
     }
     HandleRelease(t, e)
     {
-        if (t === InputEnums_1.EInputAction.幻象1 && Info_1.Info.IsInTouch()) return (t = this.Ps0().CancelSkillId) && !this.Lie.HasTag(1278503102) && this.cBe.BeginSkillAsync(t,
+        if (t === InputEnums_1.EInputAction.幻象1 && Info_1.Info.IsInTouch()) return (t = this.qs0().CancelSkillId) && !this.Lie.HasTag(1278503102) && this.cBe.BeginSkillAsync(t,
         {
             Reason: "Manipulate InputLayer, Item Release"
         });
@@ -84,7 +84,7 @@ class ManipulateInputLayer extends InputLayer_1.InputLayer
     {
         if (this.Q0l()) return ManipulateInputLayer.GetSwallowCommand()
     }
-    Ps0()
+    qs0()
     {
         var t = this.EIe?.GetRoleId() ?? 0;
         return ManipulateSkillConfig_1.ManipulateSkillConfig.GetSkillConfig(t)

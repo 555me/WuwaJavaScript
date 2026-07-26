@@ -101,22 +101,22 @@ class SkinController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(26355; e =>
+        Net_1.Net.Register(25673; e =>
         {
             ModelManager_1.ModelManager.RoleSkinModel.UpdateUnlockRoleSkin(e.bBs), ModelManager_1.ModelManager.RoleSkinModel.UpdateWeaponSkinFirstWearRecord(e.bBs), ModelManager_1.ModelManager.RoleSkinModel.AddRoleSkinNewFlag(e.bBs)
-        }), Net_1.Net.Register(20950; e =>
+        }), Net_1.Net.Register(15752; e =>
         {
             ModelManager_1.ModelManager.RoleSkinModel.UpdateUnlockRoleSkinDataFull(e.bBs), ModelManager_1.ModelManager.RoleSkinModel.UpdateWeaponSkinFirstWearRecord(e.bBs)
         })
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(26355), Net_1.Net.UnRegister(20950)
+        Net_1.Net.UnRegister(25673), Net_1.Net.UnRegister(15752)
     }
     static nTl()
     {
         var e = new Protocol_1.Aki.Protocol.ep_;
-        Net_1.Net.Call(17439, Protocol_1.Aki.Protocol.ep_.create(e); e =>
+        Net_1.Net.Call(20733, Protocol_1.Aki.Protocol.ep_.create(e); e =>
         {
             e && ModelManager_1.ModelManager.RoleSkinModel.UpdateUnlockRoleSkin(e.bBs)
         })

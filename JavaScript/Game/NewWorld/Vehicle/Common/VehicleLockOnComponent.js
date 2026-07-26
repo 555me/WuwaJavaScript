@@ -93,7 +93,7 @@ let VehicleLockOnComponent = class VehicleLockOnComponent extends BaseLockOnComp
     }
     SetAndShowTarget(t, e)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "VehicleLockOnComp SetAndShowTarget", ["id", t?.EntityHandle?.Id]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "VehicleLockOnComp SetAndShowTarget", ["id", t?.EntityHandle?.Id]);
         this.SetCurrentInfo(t), t?.EntityHandle?.Valid && LockOnDebug_1.LockOnDebug.SetDebugArrow(t, 1), e && this.c$r(this.GetCurrentTarget(); this.GetCurrentTargetSocketName())
     }
     c$r(t; e = "")

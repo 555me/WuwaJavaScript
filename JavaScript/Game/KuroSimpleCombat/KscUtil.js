@@ -59,7 +59,7 @@ class KscUtil
                 if (s.KscWorldHandle !== this.ujd)
                 {
                     var t = `[加载Ksc资产] 场景不一致, ${s.Path}, LoadHandle: ${s.KscWorldHandle}, CurHandle: ` + this.ujd;
-                    KscLog_1.KscLog.Info("Load", 69, s.Context, t);
+                    KscLog_1.KscLog.Info("Load", 70, s.Context, t);
                     const o = e;
                     s.NativeContainer?.Add(o, s.Id), void s.FailCallback?.(t)
                 }
@@ -69,7 +69,7 @@ class KscUtil
                 const o = e;
                 s.NativeContainer?.Add(o, s.Id), s.Callback?.(o)
             }
-            else t = "[加载Ksc资产] 失败 " + s.Path, KscLog_1.KscLog.Error("Load", 84, s.Context, t), s.FailCallback?.(t)
+            else t = "[加载Ksc资产] 失败 " + s.Path, KscLog_1.KscLog.Error("Load", 85, s.Context, t), s.FailCallback?.(t)
         })
     }
     static AsyncLoadKscAssetDt(i, e, a, r, l)
@@ -91,7 +91,7 @@ class KscUtil
                         KscWorldHandle: this.ujd
                     })
                 }
-            else KscLog_1.KscLog.Error("Load", 84, i, "[DT加载] 失败", ["Path", r])
+            else KscLog_1.KscLog.Error("Load", 85, i, "[DT加载] 失败", ["Path", r])
         }, 100)
     }
     static GetFollowerSkillIdsByProxies(e)
@@ -132,7 +132,7 @@ class KscUtil
     {
         var r = new Map;
         t = this.GetFollowerPropertyIdByProxy(e);
-        return void 0 === t ? (KscLog_1.KscLog.Warn("Attr", 84, GlobalData_1.GlobalData.GameInstance, "塔防获取辅助机属性配置异常", ["辅助机proxy id", e]), r) : (e = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubController) ? e.GetAttrsDefault(t) : (r = KSCBasePropertyById_1.configKSCBasePropertyById.GetConfig(t)) ? this.GetAttrsDataByPropertyConfig(r) : void KscLog_1.KscLog.Error("Attr", 17, GlobalData_1.GlobalData.GameInstance, "KSC获取属性配置异常", ["propertyId", t])
+        return void 0 === t ? (KscLog_1.KscLog.Warn("Attr", 85, GlobalData_1.GlobalData.GameInstance, "塔防获取辅助机属性配置异常", ["辅助机proxy id", e]), r) : (e = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubController) ? e.GetAttrsDefault(t) : (r = KSCBasePropertyById_1.configKSCBasePropertyById.GetConfig(t)) ? this.GetAttrsDataByPropertyConfig(r) : void KscLog_1.KscLog.Error("Attr", 17, GlobalData_1.GlobalData.GameInstance, "KSC获取属性配置异常", ["propertyId", t])
     }
     static GetAttrsDataByPropertyConfig(e)
     {

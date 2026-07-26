@@ -77,9 +77,9 @@ class QuestResourceModel extends ModelBase_1.ModelBase
     {
         if (VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo())
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("QuestResource", 38, "任务资源初始化");
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("QuestResource", 39, "任务资源初始化");
             var e = QuestRefVideoConfigAll_1.configQuestRefVideoConfigAll.GetConfigList();
-            if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 38, "找不到任务视频对照配置"), !1;
+            if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 39, "找不到任务视频对照配置"), !1;
             var o = new Set;
             t = new Set;
             for (const a of e)
@@ -90,7 +90,7 @@ class QuestResourceModel extends ModelBase_1.ModelBase
                 isNaN(i) || (this.Zqm.has(a.QuestId) ? this.Zqm.get(a.QuestId).add(i) : ((r = new Set).add(i); this.Zqm.set(a.QuestId, r)))
             }
             VideoResUpdate_1.VideoResUpdate.SetAllSpecialVideoResPak(3, [...t]), VideoResUpdate_1.VideoResUpdate.SetAllSpecialVideoResPak(4, [...o]), VideoResUpdate_1.VideoResUpdate.CheckVideoManifestsData();
-            this.f1u = LauncherStorageLib_1.LauncherStorageLib.GetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.UserFirstSelectedVideoUpdate, 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "用户最初选择任务资源状态", ["state";
+            this.f1u = LauncherStorageLib_1.LauncherStorageLib.GetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.UserFirstSelectedVideoUpdate, 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "用户最初选择任务资源状态", ["state";
 this.f1u])
         }
         return !0
@@ -113,7 +113,7 @@ this.f1u])
     }
     ClearCheckQuests()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("QuestResource", 38, "清理检查数据");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("QuestResource", 39, "清理检查数据");
         this.LoginQuests.clear()
     }
     FillCheckQuests(e)
@@ -121,7 +121,7 @@ this.f1u])
         this.LoginQuests.clear(), e.forEach(e =>
         {
             this.LoginQuests.add(e)
-        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "收到登录任务通知，填充任务视频检查数据", ["questIds";
+        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "收到登录任务通知，填充任务视频检查数据", ["questIds";
 this.LoginQuests]);
         this.Lkp = !0
     }
@@ -130,7 +130,7 @@ this.LoginQuests]);
         this.LoginFinishedQuests.clear(), e.forEach(e =>
         {
             this.LoginFinishedQuests.add(e)
-        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, "收到登录任务通知，填充已完成任务视频检查数据", ["questIds";
+        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 71, "收到登录任务通知，填充已完成任务视频检查数据", ["questIds";
 this.LoginFinishedQuests]);
         this.bkp = !0
     }
@@ -180,19 +180,19 @@ this.LoginFinishedQuests]);
     }
     UserClicked()
     {
-        this.UserClickPromise ? this.UserClickPromise.SetResult() : Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 38, "检查任务数据点击回调错误")
+        this.UserClickPromise ? this.UserClickPromise.SetResult() : Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 39, "检查任务数据点击回调错误")
     }
     UserDownloadSuc()
     {
-        this.UserDownloadSucPromise ? this.UserDownloadSucPromise.SetResult() : Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 38, "检查任务下载回调错误")
+        this.UserDownloadSucPromise ? this.UserDownloadSucPromise.SetResult() : Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 39, "检查任务下载回调错误")
     }
     UserClickOutOfMemoryView(e)
     {
-        this.UserClickOutOfMemoryViewPromise ? this.UserClickOutOfMemoryViewPromise.SetResult(e) : Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 38, "检查任务硬盘不足回调错误")
+        this.UserClickOutOfMemoryViewPromise ? this.UserClickOutOfMemoryViewPromise.SetResult(e) : Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 39, "检查任务硬盘不足回调错误")
     }
     UserClickNetWorkError(e)
     {
-        this.UserClickNetWorkErrorPromise ? this.UserClickNetWorkErrorPromise.SetResult(e) : Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 38, "检查任务网络异常回调错误")
+        this.UserClickNetWorkErrorPromise ? this.UserClickNetWorkErrorPromise.SetResult(e) : Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 39, "检查任务网络异常回调错误")
     }
     SetIsDownloadNotEnoughSpaceError(e)
     {
@@ -204,7 +204,7 @@ this.LoginFinishedQuests]);
     }
     async CheckQuestResource()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "登录后，尝试检查任务数据"), ControllerHolder_1.ControllerHolder.ResourceManagerController.ChangeHttpTickFrequency();
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "登录后，尝试检查任务数据"), ControllerHolder_1.ControllerHolder.ResourceManagerController.ChangeHttpTickFrequency();
         var e = [];
         this.UserClickPromise = new CustomPromise_1.CustomPromise;
         this.UserDownloadSucPromise = new CustomPromise_1.CustomPromise, e.push(this.UserDownloadSucPromise.Promise), e.push(this.UserClickPromise.Promise);
@@ -214,7 +214,7 @@ this.LoginFinishedQuests]);
     }
     LIm()
     {
-        if (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "检查网络: 打开蜂窝网络下载同意弹窗"); this.wIm?.IsPending()) Log_1.Log.CheckWarn() && Log_1.Log.Warn("QuestResource", 39, "检查网络: 已存在蜂窝网络下载同意弹窗的Promise, 不重复打开");
+        if (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 40, "检查网络: 打开蜂窝网络下载同意弹窗"); this.wIm?.IsPending()) Log_1.Log.CheckWarn() && Log_1.Log.Warn("QuestResource", 40, "检查网络: 已存在蜂窝网络下载同意弹窗的Promise, 不重复打开");
         else
         {
             this.wIm = new CustomPromise_1.CustomPromise;
@@ -232,13 +232,13 @@ this.LoginFinishedQuests]);
                 this.wIm?.IsPending() && (VideoResUpdate_1.VideoResUpdate.SetIsAllowCellDownload(!0); e = this.wIm; this.wIm = void 0; e.SetResult(!0))
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowNetWorkConfirmBoxView(e, (e, o) =>
             {
-                e ? this.wIm?.IsPending() ? this.RIm = o : ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseNetWorkConfirmBoxView(o) : (Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 39, "检查网络: 蜂窝网络下载同意弹窗打开失败"), t())
+                e ? this.wIm?.IsPending() ? this.RIm = o : ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseNetWorkConfirmBoxView(o) : (Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 40, "检查网络: 蜂窝网络下载同意弹窗打开失败"), t())
             })
         }
     }
     PIm(e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "检查网络: 程序主动关闭蜂窝网络下载同意弹窗", ["bConfirm", e]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 40, "检查网络: 程序主动关闭蜂窝网络下载同意弹窗", ["bConfirm", e]);
         var o = this.wIm;
         this.wIm = void 0, ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseNetWorkConfirmBoxView(this.RIm), o?.SetResult(e)
     }
@@ -246,16 +246,16 @@ this.LoginFinishedQuests]);
     {
         if (this.wIm)
         {
-            if (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "检查网络：等待用户确认蜂窝网络下载"), !await this.wIm.Promise) return Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "检查网络：用户拒绝蜂窝网络下载"), !1;
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "检查网络：用户同意蜂窝网络下载")
+            if (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 40, "检查网络：等待用户确认蜂窝网络下载"), !await this.wIm.Promise) return Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 40, "检查网络：用户拒绝蜂窝网络下载"), !1;
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 40, "检查网络：用户同意蜂窝网络下载")
         }
         return !0
     }
     async TryCheckQuestResource()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("QuestResource", 38, "尝试检查任务数据，开始检查");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("QuestResource", 39, "尝试检查任务数据，开始检查");
         const a = this.GetLoginNeedDownloadPakNames();
-        if (0 === a.length) Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "没有任务需要检查");
+        if (0 === a.length) Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "没有任务需要检查");
         this.UserDownloadSuc();
         else
         {
@@ -264,9 +264,9 @@ this.LoginFinishedQuests]);
             n = VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(5);
             d = () =>
             {
-                this.wIm?.IsPending() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "检查网络：已有开启中的蜂窝网络下载同意弹窗，再次检测"), VideoResUpdate_1.VideoResUpdate.GetIsCellNetworkType() && !VideoResUpdate_1.VideoResUpdate.GetIsAllowCellDownload() || (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "检查网络：再次检测后可以继续下载，关闭蜂窝网络下载同意弹窗"); this.PIm(!0))) : VideoResUpdate_1.VideoResUpdate.GetIsCellNetworkType() && !VideoResUpdate_1.VideoResUpdate.GetIsAllowCellDownload() && (this.LIm(), n?.Pause())
+                this.wIm?.IsPending() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 40, "检查网络：已有开启中的蜂窝网络下载同意弹窗，再次检测"), VideoResUpdate_1.VideoResUpdate.GetIsCellNetworkType() && !VideoResUpdate_1.VideoResUpdate.GetIsAllowCellDownload() || (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 40, "检查网络：再次检测后可以继续下载，关闭蜂窝网络下载同意弹窗"); this.PIm(!0))) : VideoResUpdate_1.VideoResUpdate.GetIsCellNetworkType() && !VideoResUpdate_1.VideoResUpdate.GetIsAllowCellDownload() && (this.LIm(), n?.Pause())
             };
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "开始 下载缺失视频"), void 0 === this.Qeu && (this.Qeu = new QuestResourceUpdateProxy);
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "开始 下载缺失视频"), void 0 === this.Qeu && (this.Qeu = new QuestResourceUpdateProxy);
             this.SetIsDownloadNotEnoughSpaceError(!1), await (0, ProcedureUtil_1.whetherRepeatDoOnFailedAsync)(async () =>
             {
                 var [, e, o] = VideoResUpdate_1.VideoResUpdate.AnalyzeRequireFilesByNames([...a]);
@@ -308,20 +308,20 @@ this.LoginFinishedQuests]);
                     Success: !0
                 })
             });
-            this.Qeu = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "结束 下载缺失视频")
+            this.Qeu = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "结束 下载缺失视频")
         }
     }
     async CheckQuestData()
     {
         var e;
-        return this.Lkp && this.bkp ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, "检查任务数据，登录任务数据已经准备好"), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("QuestResource", 70, "检查任务数据，登录任务数据还没有准备好"); e = Protocol_1.Aki.Protocol.HUp.create(
+        return this.Lkp && this.bkp ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 71, "检查任务数据，登录任务数据已经准备好"), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("QuestResource", 71, "检查任务数据，登录任务数据还没有准备好"); e = Protocol_1.Aki.Protocol.hDp.create(
         {
-            $Up: !0
-        }); e = await Net_1.Net.CallAsync(29519, e); this.wkp(e))
+            _Dp: !0
+        }); e = await Net_1.Net.CallAsync(29373, e); this.wkp(e))
     }
     wkp(e)
     {
-        return e ? e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs ? (Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 70, "检查任务数据，拉取登录任务数据失败", ["errCode", e.BEs]), !1) : (this.FillCheckQuests(e.KUp); this.FillFinishedQuests(e.WUp), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 70, "检查任务数据，拉取登录任务数据失败，response为空"), !1)
+        return e ? e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs ? (Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 71, "检查任务数据，拉取登录任务数据失败", ["errCode", e.BEs]), !1) : (this.FillCheckQuests(e.cDp); this.FillFinishedQuests(e.uDp), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 71, "检查任务数据，拉取登录任务数据失败，response为空"), !1)
     }
     CalcPrepareResource()
     {
@@ -335,21 +335,21 @@ this.LoginFinishedQuests]);
                 {
                     var t = ModelManager_1.ModelManager.QuestNewModel.CheckQuestFinished(d[0]);
                     s = 0 === e && this.LoginQuests.has(d[0]);
-                    if (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, "CalcPrepareResource Female", ["questId", d[0]], ["isQuestFinished", t], ["isLoginFinished", s]), !t && !s)
+                    if (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 71, "CalcPrepareResource Female", ["questId", d[0]], ["isQuestFinished", t], ["isLoginFinished", s]), !t && !s)
                         for (const _ of d[1]) o.add(_)
                 }
                 var [, r, i] = VideoResUpdate_1.VideoResUpdate.AnalyzeRequireFilesByNames([...o]);
-                a = (VideoResUpdate_1.VideoResUpdate.SetVideoResSize(3, r), VideoResUpdate_1.VideoResUpdate.SetVideoResSavedSize(3, i), VideoResUpdate_1.VideoResUpdate.SetVideoResPak(3, [...o]); 0 === VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(3).GetDownLoadState() && VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(3).SetDownLoadProgress(i, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "VideoDown CalcPrepareRes Female", ["needSize", r], ["savedSize", i]), new Set);
+                a = (VideoResUpdate_1.VideoResUpdate.SetVideoResSize(3, r), VideoResUpdate_1.VideoResUpdate.SetVideoResSavedSize(3, i), VideoResUpdate_1.VideoResUpdate.SetVideoResPak(3, [...o]); 0 === VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(3).GetDownLoadState() && VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(3).SetDownLoadProgress(i, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "VideoDown CalcPrepareRes Female", ["needSize", r], ["savedSize", i]), new Set);
                 for (const h of this.GF1)
                 {
                     var u = ModelManager_1.ModelManager.QuestNewModel.CheckQuestFinished(h[0]);
                     n = 1 === e && this.LoginQuests.has(h[0]);
-                    if (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, "CalcPrepareResource Male", ["questId", h[0]], ["isQuestFinished", u], ["isLoginFinished", n]), !u && !n)
+                    if (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 71, "CalcPrepareResource Male", ["questId", h[0]], ["isQuestFinished", u], ["isLoginFinished", n]), !u && !n)
                         for (const c of h[1]) a.add(c)
                 }
                 var [, r, i] = VideoResUpdate_1.VideoResUpdate.AnalyzeRequireFilesByNames([...a]);
                 VideoResUpdate_1.VideoResUpdate.SetVideoResSize(4, r), VideoResUpdate_1.VideoResUpdate.SetVideoResSavedSize(4, i), VideoResUpdate_1.VideoResUpdate.SetVideoResPak(4, [...a]);
-                0 === VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(4).GetDownLoadState() && VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(4).SetDownLoadProgress(i, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "VideoDown CalcPrepareRes Male", ["needSize", r], ["savedSize", i]);
+                0 === VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(4).GetDownLoadState() && VideoUpdateManager_1.VideoUpdateManager.GetVideoUpdater(4).SetDownLoadProgress(i, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "VideoDown CalcPrepareRes Male", ["needSize", r], ["savedSize", i]);
                 this.KQ1 = !0
             }
         }
@@ -380,7 +380,7 @@ this.LoginFinishedQuests]);
             if (ModelManager_1.ModelManager.QuestNewModel.CheckQuestFinished(o))
                 for (const i of t) r.add(i);
         for (const a of e) r.has(a) || s.push(a);
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, "过滤已完成任务视频", ["inputVideos", e], ["outputVideos", s]), s
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 71, "过滤已完成任务视频", ["inputVideos", e], ["outputVideos", s]), s
     }
 }
 exports.QuestResourceModel = QuestResourceModel;

@@ -4,10 +4,13 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 const UE = require("ue");
-class TsAnimNotifyStateStopRotateBoneToLocation extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateStopRotateBoneToLocation extends TsAnimNotifyStateBase_1.default
 {
     Constructor()
-    {}
+    {
+        super.Constructor()
+    }
     K2_NotifyBegin(t, e, o)
     {
         t = t.GetAnimInstance();

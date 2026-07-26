@@ -162,7 +162,7 @@ class HonamiStoryBackpackLogicController
     }
     async DoTipsWithPluginsInstead(i, o)
     {
-        if (!this.d_m) return Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 77, "Enter TipsWithPlugins Error"), !1;
+        if (!this.d_m) return Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "Enter TipsWithPlugins Error"), !1;
         let e = !1;
         if (4 !== this.m_m)
         {

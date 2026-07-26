@@ -45,7 +45,7 @@ let LevelTagComponent = class LevelTagComponent extends BaseTagComponent_1.BaseT
         {
             var t = this.u1t.GetPbDataId();
             e = this.u1t.GetCreatureDataId();
-            for (const a of this.u1t.GetEntityCommonTags()) this.Zrn(a), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 19, "初始添加标签:", ["pbDataId", t], ["creatureDataId", e], ["tagId", a], ["tagName", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(a)])
+            for (const a of this.u1t.GetEntityCommonTags()) this.Zrn(a), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 20, "初始添加标签:", ["pbDataId", t], ["creatureDataId", e], ["tagId", a], ["tagName", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(a)])
         }
         return !0
     }
@@ -55,7 +55,7 @@ let LevelTagComponent = class LevelTagComponent extends BaseTagComponent_1.BaseT
         var t = this.Entity.GetComponent(0);
         t = (t?.IsConcealed && this.AddTag(1227933697), t?.GetModelComponent()?.PerformanceTags);
         if (t)
-            for (const e of t) GameplayTagUtils_1.GameplayTagUtils.IsChildTag(e, 991613615) ? this.AddTag(e) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Entity", 39, "实体配置了非【关卡.Common.表现】子Tag的客户端模型表现Tag，请检查配置", ["pbDataId";
+            for (const e of t) GameplayTagUtils_1.GameplayTagUtils.IsChildTag(e, 991613615) ? this.AddTag(e) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Entity", 40, "实体配置了非【关卡.Common.表现】子Tag的客户端模型表现Tag，请检查配置", ["pbDataId";
 this.u1t?.GetPbDataId()], ["creatureDataId";
 this.u1t?.GetCreatureDataId()], ["tagId", e], ["tagName", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e)]);
         return !0
@@ -130,11 +130,11 @@ this.u1t.GetCreatureDataId()], ["tagId", t], ["tagName", GameplayTagUtils_1.Game
     }
     AddServerTagByIdLocal(t, e)
     {
-        this.Zrn(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 36, "通过客户端添加服务器下发的Tag", ["原因", e])
+        this.Zrn(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 37, "通过客户端添加服务器下发的Tag", ["原因", e])
     }
     RemoveServerTagByIdLocal(t, e)
     {
-        this.enn(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 36, "通过客户端移除服务器下发的Tag", ["原因", e])
+        this.enn(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 37, "通过客户端移除服务器下发的Tag", ["原因", e])
     }
     NotifyTagChanged()
     {

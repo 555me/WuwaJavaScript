@@ -85,7 +85,7 @@ this.Yai]]
             s = ModelManager_1.ModelManager.PhantomInteractModel.EditViewModel.GridViewModelMap.get(e.MonsterId);
             let t = 0;
             s && s.IsSpecial && (t = s.IsInArea ? 1 : 2);
-            this.JDf?.Refresh(t), (0 === e.MonsterId ? (this.GetTexture(1).SetUIActive(!1); this.GetItem(4)) : (this.GetItem(4).SetUIActive(!1); h = this.GetTexture(1), s && void 0 !== s.IconPath || Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 95, "声骸列表刷新找不到图标数据", ["MonsterId", e.MonsterId]), await this.SetTextureAsync(s.IconPath, h); this.GetTexture(1))).SetUIActive(!0);
+            this.JDf?.Refresh(t), (0 === e.MonsterId ? (this.GetTexture(1).SetUIActive(!1); this.GetItem(4)) : (this.GetItem(4).SetUIActive(!1); h = this.GetTexture(1), s && void 0 !== s.IconPath || Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 96, "声骸列表刷新找不到图标数据", ["MonsterId", e.MonsterId]), await this.SetTextureAsync(s.IconPath, h); this.GetTexture(1))).SetUIActive(!0);
             this.MMf?.SetUiActive(i), i && this.MMf?.SetIndex(e.ItemIndex + 1)
         }
     }

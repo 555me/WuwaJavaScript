@@ -34,7 +34,7 @@ class HonamiStoryShopScrollItem extends UiPanelBase_1.UiPanelBase
             e.FunctionMap.set(1, () =>
             {
                 UiManager_1.UiManager.CloseViewById(this.r6c)
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 27, "PayShop:DockyardBuyTabView 商品VersionCode不同步,打开弹窗")
+            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 28, "PayShop:DockyardBuyTabView 商品VersionCode不同步,打开弹窗")
         };
         this.sGe = () =>
         {

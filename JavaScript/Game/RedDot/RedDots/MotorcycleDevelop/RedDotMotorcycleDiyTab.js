@@ -15,11 +15,11 @@ class RedDotMotorcycleDiyTab extends RedDotBase_1.RedDotBase
     }
     OnGetEvents()
     {
-        return [EventDefine_1.EEventName.MotorDiyInfoUpdate, EventDefine_1.EEventName.MotorDiyInfoRedDotUpdate]
+        return [EventDefine_1.EEventName.MotorDiyInfoUpdate, EventDefine_1.EEventName.MotorDiyInfoRedDotUpdate, EventDefine_1.EEventName.MotorDiySceneItemUpdate]
     }
     OnCheck()
     {
-        return ModelManager_1.ModelManager.MotorcycleDiyModel.RedDotHasAnyNewItemForDiyTab()
+        return ModelManager_1.ModelManager.MotorcycleDiyModel.RedDotHasAnyNewItem()
     }
 }
 exports.RedDotMotorcycleDiyTab = RedDotMotorcycleDiyTab;

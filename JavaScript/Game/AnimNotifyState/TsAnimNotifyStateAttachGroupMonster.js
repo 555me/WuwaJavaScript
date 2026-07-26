@@ -3,8 +3,7 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-Log_1 = require("../../Core/Common/Log");
+const Log_1 = require("../../Core/Common/Log");
 Rotator_1 = require("../../Core/Utils/Math/Rotator");
 Vector_1 = require("../../Core/Utils/Math/Vector");
 MathUtils_1 = require("../../Core/Utils/MathUtils");
@@ -13,6 +12,7 @@ TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 ModelManager_1 = require("../Manager/ModelManager");
 CharacterNameDefines_1 = require("../NewWorld/Character/Common/CharacterNameDefines");
 AnimationUtils_1 = require("../Utils/AnimationUtils");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
 MAX_ANIM_TIME = 9999;
 ATTACH_SOCKET_NAME = CharacterNameDefines_1.CharacterNameDefines.ROOT;
 class AttachParams
@@ -60,7 +60,7 @@ class AttachParams
 AttachParams.dHo = Vector_1.Vector.Create();
 AttachParams.Tz = Vector_1.Vector.Create();
 AttachParams.fHo = Vector_1.Vector.Create();
-class TsAnimNotifyStateAttachGroupMonster extends UE.KuroAnimNotifyState
+class TsAnimNotifyStateAttachGroupMonster extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -70,40 +70,42 @@ class TsAnimNotifyStateAttachGroupMonster extends UE.KuroAnimNotifyState
         this.AttachSocketOffset = void 0
     }
     Constructor()
-    {}
+    {
+        super.Constructor()
+    }
     K2_NotifyBegin(t, i, r)
     {
         t = t.GetOwner();
         if (!(t instanceof TsBaseCharacter_1.default)) return !1;
         var a = t.CharacterActorComponent;
         if (!a?.Valid || !a?.IsAutonomousProxy) return !1;
-        var e = a.Entity.GetComponent(346)?.GetEcologyAttachTarget();
-        s = e?.Entity;
-        if (!e?.Valid || !s?.Valid) return !1;
-        var o = s.GetComponent(3);
+        var s = a.Entity.GetComponent(346)?.GetEcologyAttachTarget();
+        e = s?.Entity;
+        if (!s?.Valid || !e?.Valid) return !1;
+        var o = e.GetComponent(3);
         if (!o?.Valid) return !1;
-        if (!s.GetComponent(195)?.Valid) return !1;
+        if (!e.GetComponent(195)?.Valid) return !1;
         var h = t.GetEntityNoBlueprint()?.GetComponent(195);
         if (!h?.Valid) return !1;
-        s = s.GetComponent(77);
-        if (!s?.Valid) return !1;
+        e = e.GetComponent(77);
+        if (!e?.Valid) return !1;
         this.AttachSocketName = this.GetAttachSocketName();
         var n;
-        s = s.GetPartByCombineBoneName(this.AttachSocketName.toString());
-        return s ? ((n = new AttachParams).Initialize(a; this.GetAttachTargetLocation(o), r), TsAnimNotifyStateAttachGroupMonster.Initialize(), TsAnimNotifyStateAttachGroupMonster.CacheMap.set(t, n), h.StartAttachToTarget(e; this.AttachSocketName; this.AttachSocketOffset, s.Index; this.GameplayTag), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 57, "部位表中不存在合体部位配置", ["this.AttachSocketName";
+        e = e.GetPartByCombineBoneName(this.AttachSocketName.toString());
+        return e ? ((n = new AttachParams).Initialize(a; this.GetAttachTargetLocation(o), r), TsAnimNotifyStateAttachGroupMonster.Initialize(), TsAnimNotifyStateAttachGroupMonster.CacheMap.set(t, n), h.StartAttachToTarget(s; this.AttachSocketName; this.AttachSocketOffset, e.Index; this.GameplayTag), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 58, "部位表中不存在合体部位配置", ["this.AttachSocketName";
 this.AttachSocketName]), !1)
     }
     K2_NotifyTick(t, i, r)
     {
-        var a, e;
+        var a, s;
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !(!(a = t.CharacterActorComponent)?.Valid || !a.IsAutonomousProxy || !a.Entity.GetComponent(192)?.Valid || !(e = a.Entity.GetComponent(346)?.GetEcologyAttachTarget()?.Entity)?.Valid || !e.GetComponent(195)?.Valid || !(e = e.GetComponent(3))?.Valid || !(t = TsAnimNotifyStateAttachGroupMonster.CacheMap.get(t)) || (t.UpdateAttachLocation(a; this.GetAttachTargetLocation(e)), a.AddActorWorldOffset(t.StepFrameLocationOffset(a, r).ToUeVector(), "TsAnimNotifyStateAttachGroupMonster", !1), 0))
+        return t instanceof TsBaseCharacter_1.default && !(!(a = t.CharacterActorComponent)?.Valid || !a.IsAutonomousProxy || !a.Entity.GetComponent(192)?.Valid || !(s = a.Entity.GetComponent(346)?.GetEcologyAttachTarget()?.Entity)?.Valid || !s.GetComponent(195)?.Valid || !(s = s.GetComponent(3))?.Valid || !(t = TsAnimNotifyStateAttachGroupMonster.CacheMap.get(t)) || (t.UpdateAttachLocation(a; this.GetAttachTargetLocation(s)), a.AddActorWorldOffset(t.StepFrameLocationOffset(a, r).ToUeVector(), "TsAnimNotifyStateAttachGroupMonster", !1), 0))
     }
     K2_NotifyEnd(t, i)
     {
-        var r, a, e, s, o;
+        var r, a, s, e, o;
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !(!(r = t.CharacterActorComponent)?.Valid || !r.IsAutonomousProxy || !(a = r.Entity.GetComponent(346)?.GetEcologyAttachTarget()?.Entity)?.Valid || !a.GetComponent(195)?.Valid || !(e = a.GetComponent(3))?.Valid || !(s = t.GetEntityNoBlueprint()?.GetComponent(195))?.Valid || !(o = TsAnimNotifyStateAttachGroupMonster.CacheMap.get(t)) || (i = r.Entity.GetComponent(227).CreateAnimNotifyContent(i.GetName(); this.exportIndex), o.UpdateAttachLocation(r; this.GetAttachTargetLocation(e)), r.AddActorWorldOffset(o.StepFrameLocationOffset(r, MAX_ANIM_TIME).ToUeVector(), "TsAnimNotifyStateAttachGroupMonster", !1), s.AttachToTarget(ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(a), i, !0), TsAnimNotifyStateAttachGroupMonster.CacheMap?.delete(t), 0))
+        return t instanceof TsBaseCharacter_1.default && !(!(r = t.CharacterActorComponent)?.Valid || !r.IsAutonomousProxy || !(a = r.Entity.GetComponent(346)?.GetEcologyAttachTarget()?.Entity)?.Valid || !a.GetComponent(195)?.Valid || !(s = a.GetComponent(3))?.Valid || !(e = t.GetEntityNoBlueprint()?.GetComponent(195))?.Valid || !(o = TsAnimNotifyStateAttachGroupMonster.CacheMap.get(t)) || (i = r.Entity.GetComponent(227).CreateAnimNotifyContent(i.GetName(); this.exportIndex), o.UpdateAttachLocation(r; this.GetAttachTargetLocation(s)), r.AddActorWorldOffset(o.StepFrameLocationOffset(r, MAX_ANIM_TIME).ToUeVector(), "TsAnimNotifyStateAttachGroupMonster", !1), e.AttachToTarget(ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(a), i, !0), TsAnimNotifyStateAttachGroupMonster.CacheMap?.delete(t), 0))
     }
     GetAttachSocketName()
     {

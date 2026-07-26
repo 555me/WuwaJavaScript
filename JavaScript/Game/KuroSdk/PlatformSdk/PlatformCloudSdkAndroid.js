@@ -24,7 +24,7 @@ class PlatformCloudSdkAndroid extends PlatformCloudSdkBase_1.PlatformCloudSdkBas
         this.AnnounceRedPointCallBack = e =>
         {
             e = Json_1.Json.Parse(e);
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 58, "公告红点", ["data", e]), ControllerHolder_1.ControllerHolder.KuroSdkController.SetPostWebViewRedPointState(e.showRed), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkPostWebViewRedPointRefresh)
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 59, "公告红点", ["data", e]), ControllerHolder_1.ControllerHolder.KuroSdkController.SetPostWebViewRedPointState(e.showRed), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkPostWebViewRedPointRefresh)
         }
     }
     BindSpecialEvent()
@@ -36,13 +36,13 @@ class PlatformCloudSdkAndroid extends PlatformCloudSdkBase_1.PlatformCloudSdkBas
         var o = ModelManager_1.ModelManager.LoginModel;
         r = new KuroSdkData_1.OpenCustomerServiceParamAndroid;
         e = (r.IsLogin = o.IsSdkLoggedIn() ? "1" : "0"; r.FromLogin = e.toString(); r.RoleId = this.GetCustomServerRoleId(); r.ServerId = o.GetServerId() ?? ""; r.IsLandscape = "0"; r.ExtendsInfo = this.GetCustomServerExtendsInfo(), Json_1.Json.Stringify(r));
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 58, "AndroidCustomerService", ["json", e]), CloudGameManager_1.CloudGameManager.SendDataByKey("OpenCustomerService", e ?? "")
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 59, "AndroidCustomerService", ["json", e]), CloudGameManager_1.CloudGameManager.SendDataByKey("OpenCustomerService", e ?? "")
     }
     SdkPay(e)
     {
         var o = this.bSe();
         o = this.qu_(e, o);
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 58, "AndroidPayment", ["json", o], ["paymentInfo", e]), CloudGameManager_1.CloudGameManager.SendDataByKey("SDKPay", o)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 59, "AndroidPayment", ["json", o], ["paymentInfo", e]), CloudGameManager_1.CloudGameManager.SendDataByKey("SDKPay", o)
     }
     bSe()
     {
@@ -73,14 +73,14 @@ class PlatformCloudSdkAndroid extends PlatformCloudSdkBase_1.PlatformCloudSdkBas
         a = (a = a.replace("}", ",")) + StringUtils_1.StringUtils.Format('"price":{0}', e.price.toString()) + "}";
         r = Json_1.Json.Stringify(o);
         e = StringUtils_1.StringUtils.Format('{"RoleInfo":{0},"OrderInfo":{1}}', r, a);
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 58, "SdkJson", ["sdkJson", e]), e ?? ""
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 59, "SdkJson", ["sdkJson", e]), e ?? ""
     }
     InitializePostWebView()
     {
         var e = this.GetCurrentSelectServerId();
         o = new KuroSdkData_1.InitializePostWebViewParam;
         e = (o.language = LanguageSystem_1.LanguageSystem.PackageLanguage; o.serverId = e; o.cdn = [PublicUtil_1.PublicUtil.GetNoticeBaseUrl() + "/gamenotice/" + PublicUtil_1.PublicUtil.GetGameId()], Json_1.Json.Stringify(o));
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 58, "初始化公告", ["json", e]), CloudGameManager_1.CloudGameManager.SendDataByKey("InitPostWebView", e)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 59, "初始化公告", ["json", e]), CloudGameManager_1.CloudGameManager.SendDataByKey("InitPostWebView", e)
     }
 }
 exports.PlatformCloudSdkAndroid = PlatformCloudSdkAndroid;

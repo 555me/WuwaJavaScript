@@ -41,6 +41,7 @@ class RequirementPayload
         this.DamageSubTypes = [];
         this.SmashType = -1;
         this.BulletId = void 0;
+        this.DamageId = void 0;
         this.BuffId = void 0;
         this.IsCritical = !1;
         this.IsImmune = !1;
@@ -73,6 +74,7 @@ class ExtraEffectParameters
         this.ExtraEffectParameters = void 0;
         this.ExtraEffectGrowParameters1 = void 0;
         this.ExtraEffectGrowParameters2 = void 0;
+        this.ExtraEffectGrowParameters3 = void 0;
         this.ExtraEffectRequirement = void 0;
         this.ExtraEffectRequirementPara = void 0;
         this.ExtraEffectRequirementSetting = 0;

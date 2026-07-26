@@ -278,7 +278,7 @@ class AutoAttachExhibitionView
         {
             var s = this.Items[t];
             s.MoveItem(i);
-            this.DebugMode && Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 27, "Test");
+            this.DebugMode && Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 28, "Test");
             this.CurrentSelectState || 0 !== this.byt || s.ShowItemIndex !== this.CurrentShowItemIndex || s.GetSelectState() || (s.Select(); this.CurrentSelectState = !0)
         }
     }

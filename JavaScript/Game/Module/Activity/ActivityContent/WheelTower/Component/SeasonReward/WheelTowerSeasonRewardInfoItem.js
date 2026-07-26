@@ -13,13 +13,14 @@ class WheelTowerSeasonRewardInfoItem extends UiPanelBase_1.UiPanelBase
     {
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UITexture], [2, UE.UITexture]]
     }
-    Refresh(e)
+    Refresh(e, s)
     {
         e = e[0].ItemId;
         e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e);
-        this.SetTextureByPath(e.Icon; this.GetTexture(0));
-        this.SetTextureByPath(e.Icon; this.GetTexture(1));
-        this.SetTextureByPath(e.Icon; this.GetTexture(2))
+        s = s || e.Icon;
+        this.SetTextureByPath(s; this.GetTexture(0));
+        this.SetTextureByPath(s; this.GetTexture(1));
+        this.SetTextureByPath(s; this.GetTexture(2))
     }
 }
 exports.WheelTowerSeasonRewardInfoItem = WheelTowerSeasonRewardInfoItem;

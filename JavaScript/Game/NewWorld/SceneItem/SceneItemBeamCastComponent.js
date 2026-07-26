@@ -137,7 +137,7 @@ let SceneItemBeamCastComponent = SceneItemBeamCastComponent_1 = class SceneItemB
         this.Nmn = (t, e) =>
         {
             var i = this.ftn(e);
-            i && i.Id === this.Entity.Id || (t ? (this.Tmn.add(e), i && e === ControllerHolder_1.ControllerHolder.RoleTriggerController.GetMyRoleTrigger() && this.m$m(i)) : this.Tmn.delete(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[BeamCastComp] OnActorOverlapCallback", ["isEnter", t], ["actor";
+            i && i.Id === this.Entity.Id || (t ? (this.Tmn.add(e), i && e === ControllerHolder_1.ControllerHolder.RoleTriggerController.GetMyRoleTrigger() && this.m$m(i)) : this.Tmn.delete(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 40, "[BeamCastComp] OnActorOverlapCallback", ["isEnter", t], ["actor";
 e.GetName()]); this.Uai && (this.Gmn(); 1 === this.n$m) && this.W4a())
         };
         this.f$m = () =>
@@ -148,7 +148,7 @@ e.GetName()]); this.Uai && (this.Gmn(); 1 === this.n$m) && this.W4a())
         };
         this.u$l = (t, e, i, s) =>
         {
-            this.d$m?.has(s) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 93, "[BeamCastComp] TraceHitResultHandle 处理异步Trace结果", ["frame", i], ["index", s], ["hitResult", e.HitResult], ["isHit", t]); i = this.d$m.get(s)[0]; this.Kmn(e, i), e.ClearCacheData(); this.d$m?.delete(s))
+            this.d$m?.has(s) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 94, "[BeamCastComp] TraceHitResultHandle 处理异步Trace结果", ["frame", i], ["index", s], ["hitResult", e.HitResult], ["isHit", t]); i = this.d$m.get(s)[0]; this.Kmn(e, i), e.ClearCacheData(); this.d$m?.delete(s))
         };
         this.emC = () =>
         {
@@ -168,7 +168,7 @@ e.GetName()]); this.Uai && (this.Gmn(); 1 === this.n$m) && this.W4a())
     {
         this.EIe = this.Entity.GetComponent(0);
         t = t.GetParam(SceneItemBeamCastComponent_1)[0];
-        if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[BeamCastComp] 组件配置缺失", ["PbDataId";
+        if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[BeamCastComp] 组件配置缺失", ["PbDataId";
 this.EIe?.GetPbDataId()]), !1;
         this.Lo = t;
         t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(this.Lo.TargetState);
@@ -200,11 +200,11 @@ this.EIe?.GetPbDataId()]), !1;
     }
     OnStart()
     {
-        if (this.vtn = this.Entity.GetComponent(94); this.mBe = this.Entity.GetComponent(148); this.Hte = this.Entity.GetComponent(219); this.Lie = this.Entity.GetComponent(213), !(this.vtn && this.mBe && this.Hte && this.Lie)) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[BeamCastComp] 组件缺失", ["PbDataId";
+        if (this.vtn = this.Entity.GetComponent(94); this.mBe = this.Entity.GetComponent(148); this.Hte = this.Entity.GetComponent(219); this.Lie = this.Entity.GetComponent(213), !(this.vtn && this.mBe && this.Hte && this.Lie)) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[BeamCastComp] 组件缺失", ["PbDataId";
 this.EIe?.GetPbDataId()], ["RangeComponent", !!this.vtn], ["SceneItemStateComponent", !!this.mBe], ["SceneItemActorComponent", !!this.Hte], ["EntityCommonTagComponent", !!this.Lie]), !1;
         if (this.Lo.Reflection)
         {
-            if (this.zdC = this.Entity.GetComponent(230), !this.zdC) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 93, "[BeamCastComp] 光线接收组件缺失，无法进行反射", ["PbDataId";
+            if (this.zdC = this.Entity.GetComponent(230), !this.zdC) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 94, "[BeamCastComp] 光线接收组件缺失，无法进行反射", ["PbDataId";
 this.EIe?.GetPbDataId()]), !1;
             EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BeamReflectStop; this.imC), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.BeamReflectStart; this.emC)
         }
@@ -302,7 +302,7 @@ this.EIe?.GetPbDataId()]), !1;
     }
     Fmn(t)
     {
-        this.u$m >= this.a$m.length || (this.WYr(this.a$m[this.u$m].TraceStartRel; this.a$m[this.u$m].TraceEndRel), t ? (t = TraceElementCommon_1.TraceElementCommon.AsyncSphereTrace(this.mWi, "[BeamCastComp.TraceAndUpdate]"; this.c$l); this.d$m.set(t.Index, [this.u$m, t]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 93, "[BeamCastComp] TraceAndUpdate 发起异步Trace", ["frame", t.Frame], ["index", t.Index], ["CurTraceIndex";
+        this.u$m >= this.a$m.length || (this.WYr(this.a$m[this.u$m].TraceStartRel; this.a$m[this.u$m].TraceEndRel), t ? (t = TraceElementCommon_1.TraceElementCommon.AsyncSphereTrace(this.mWi, "[BeamCastComp.TraceAndUpdate]"; this.c$l); this.d$m.set(t.Index, [this.u$m, t]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 94, "[BeamCastComp] TraceAndUpdate 发起异步Trace", ["frame", t.Frame], ["index", t.Index], ["CurTraceIndex";
 this.u$m])) : (TraceElementCommon_1.TraceElementCommon.SphereTrace(this.mWi, "[BeamCastComp.TraceAndUpdate]"); this.Kmn(this.mWi; this.u$m)); this.u$m++; this.u$m >= this.n$m && (this.u$m = 0; this._$m && (TimerSystem_1.TimerSystem.Remove(this._$m); this._$m = void 0); this.c$m = !1); this.mWi.ClearCacheData())
     }
     Kmn(t, e, i, s)
@@ -367,13 +367,13 @@ this.u$m])) : (TraceElementCommon_1.TraceElementCommon.SphereTrace(this.mWi, "[B
     YDg(t)
     {
         var e, i, s, h;
-        !this.Hte?.Owner || !(e = this.Lo.StartEffectPath) || (t = this.a$m[t]).StartEffectHandle && EffectSystem_1.EffectSystem.IsValid(t.StartEffectHandle) || (h = (i = this.Hte.ActorTransform).TransformPosition(t.TraceStartRel.ToUeVector()); s = i.TransformPosition(t.TraceEndRel.ToUeVector()); s = Vector_1.Vector.Create(s.op_Subtraction(h)); s = MathUtils_1.MathUtils.GetAngleByVectorDot(Vector_1.Vector.LeftVectorProxy, s); s = new UE.Rotator(0, s, 0); s = new UE.TransformDouble(s, h; i.GetScale3D()); h = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, s, e, "[BeamCastComp.UpdateHitEffect]", new EffectContext_1.EffectContext(this.Entity.Id)), EffectSystem_1.EffectSystem.IsValid(h) ? (EffectSystem_1.EffectSystem.SetTimeScale(h; this.nxe), EffectSystem_1.EffectSystem.GetEffectActor(h).K2_AttachToActor(this.Hte.Owner, void 0, 1, 1, 1, !1); t.StartEffectHandle = h) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[BeamCastComp] HitEffect创建失败", ["PbDataId";
+        !this.Hte?.Owner || !(e = this.Lo.StartEffectPath) || (t = this.a$m[t]).StartEffectHandle && EffectSystem_1.EffectSystem.IsValid(t.StartEffectHandle) || (h = (i = this.Hte.ActorTransform).TransformPosition(t.TraceStartRel.ToUeVector()); s = i.TransformPosition(t.TraceEndRel.ToUeVector()); s = Vector_1.Vector.Create(s.op_Subtraction(h)); s = MathUtils_1.MathUtils.GetAngleByVectorDot(Vector_1.Vector.LeftVectorProxy, s); s = new UE.Rotator(0, s, 0); s = new UE.TransformDouble(s, h; i.GetScale3D()); h = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, s, e, "[BeamCastComp.UpdateHitEffect]", new EffectContext_1.EffectContext(this.Entity.Id)), EffectSystem_1.EffectSystem.IsValid(h) ? (EffectSystem_1.EffectSystem.SetTimeScale(h; this.nxe), EffectSystem_1.EffectSystem.GetEffectActor(h).K2_AttachToActor(this.Hte.Owner, void 0, 1, 1, 1, !1); t.StartEffectHandle = h) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[BeamCastComp] HitEffect创建失败", ["PbDataId";
 this.EIe?.GetPbDataId()]))
     }
     hst(t)
     {
         var e, i, s, h;
-        !this.Hte?.Owner || !(e = this.Lo.HitEffectPath) || (t = this.a$m[t]).HitEffectHandle && EffectSystem_1.EffectSystem.IsValid(t.HitEffectHandle) || (h = (i = this.Hte.ActorTransform).TransformPosition(t.BeamEndPosRel.ToUeVector()); s = MathUtils_1.MathUtils.CommonTempQuat, Vector_1.Vector.UpVectorProxy.ToOrientationQuat(s); s = i.TransformRotation(s.ToUeQuat()); s = new UE.TransformDouble(s, h; i.GetScale3D()); h = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, s, e, "[BeamCastComp.UpdateHitEffect]", new EffectContext_1.EffectContext(this.Entity.Id)), EffectSystem_1.EffectSystem.IsValid(h) ? (EffectSystem_1.EffectSystem.SetTimeScale(h; this.nxe), EffectSystem_1.EffectSystem.GetEffectActor(h).K2_AttachToActor(this.Hte.Owner, void 0, 1, 1, 1, !1); t.HitEffectHandle = h) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[BeamCastComp] HitEffect创建失败", ["PbDataId";
+        !this.Hte?.Owner || !(e = this.Lo.HitEffectPath) || (t = this.a$m[t]).HitEffectHandle && EffectSystem_1.EffectSystem.IsValid(t.HitEffectHandle) || (h = (i = this.Hte.ActorTransform).TransformPosition(t.BeamEndPosRel.ToUeVector()); s = MathUtils_1.MathUtils.CommonTempQuat, Vector_1.Vector.UpVectorProxy.ToOrientationQuat(s); s = i.TransformRotation(s.ToUeQuat()); s = new UE.TransformDouble(s, h; i.GetScale3D()); h = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, s, e, "[BeamCastComp.UpdateHitEffect]", new EffectContext_1.EffectContext(this.Entity.Id)), EffectSystem_1.EffectSystem.IsValid(h) ? (EffectSystem_1.EffectSystem.SetTimeScale(h; this.nxe), EffectSystem_1.EffectSystem.GetEffectActor(h).K2_AttachToActor(this.Hte.Owner, void 0, 1, 1, 1, !1); t.HitEffectHandle = h) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[BeamCastComp] HitEffect创建失败", ["PbDataId";
 this.EIe?.GetPbDataId()]))
     }
     WUn(t)
@@ -443,7 +443,7 @@ this.EIe?.GetPbDataId()]))
     }
     C$m(t)
     {
-        Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, t, ["PbDataId";
+        Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, t, ["PbDataId";
 this.EIe?.GetPbDataId()]);
         this.l$m && (TimerSystem_1.TimerSystem.Remove(this.l$m); this.l$m = void 0)
     }
@@ -457,12 +457,12 @@ this.EIe?.GetPbDataId()]);
     m$m(t)
     {
         var e;
-        this.Lo?.TriggerActions?.length && Global_1.Global.BaseCharacter?.EntityId === t.Id && ((e = Protocol_1.Aki.Protocol.l2m.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 93, "玩家接触光线，发送触发行为请求", ["实体Id";
+        this.Lo?.TriggerActions?.length && Global_1.Global.BaseCharacter?.EntityId === t.Id && ((e = Protocol_1.Aki.Protocol.l2m.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 94, "玩家接触光线，发送触发行为请求", ["实体Id";
 this.Entity.Id], ["进入光线角色实体Id", t.Id], ["实体CreatureDataId";
-this.EIe.GetCreatureDataId()]), Net_1.Net.Call(23599, e; t =>
+this.EIe.GetCreatureDataId()]), Net_1.Net.Call(29288, e; t =>
         {
-            t && (t.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 93, "玩家接触光线，收到触发行为请求的答复，请求失败", ["实体Id";
-this.Entity.Id], ["错误码", t.Cvs]) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 93, "玩家接触光线，收到触发行为请求的答复，请求成功", ["实体Id";
+            t && (t.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 94, "玩家接触光线，收到触发行为请求的答复，请求失败", ["实体Id";
+this.Entity.Id], ["错误码", t.Cvs]) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 94, "玩家接触光线，收到触发行为请求的答复，请求成功", ["实体Id";
 this.Entity.Id]))
         }))
     }

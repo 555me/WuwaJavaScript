@@ -3,10 +3,10 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-MathUtils_1 = require("../../Core/Utils/MathUtils");
+const MathUtils_1 = require("../../Core/Utils/MathUtils");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
-class TsAnimNotifyStateModifyMeshLocation extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateModifyMeshLocation extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -14,7 +14,9 @@ class TsAnimNotifyStateModifyMeshLocation extends UE.KuroAnimNotifyState
         this.RelativeLocation = void 0
     }
     Constructor()
-    {}
+    {
+        super.Constructor()
+    }
     K2_NotifyBegin(t, e, s)
     {
         var t = t.GetOwner();

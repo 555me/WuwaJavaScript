@@ -38,7 +38,7 @@ class SheriffQuestPanel extends WorldMapSecondaryUi_1.WorldMapSecondaryUi
         {
             if (this.QWi)
             {
-                let e = this.XI0();
+                let e = this.iT0();
                 e ? ControllerHolder_1.ControllerHolder.QuestNewController.RequestTrackQuest(this.FRe, !0, 2) : (void 0 !== (i = ModelManager_1.ModelManager.MapModel.GetMarkByQuestId(this.FRe))?.MarkId && MapController_1.MapController.RequestTrackMapMark(
                 {
                     MarkType: 12,
@@ -110,7 +110,7 @@ class SheriffQuestPanel extends WorldMapSecondaryUi_1.WorldMapSecondaryUi
         this.BtnBindInfo = [[4;
 this.g5m]]
     }
-    XI0()
+    iT0()
     {
         var e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.FRe);
         if (e && e.HasBehaviorTree() && !e.IsSuspend())

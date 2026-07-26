@@ -83,7 +83,7 @@ let ClientConditionListenerComponent = ClientConditionListenerComponent_1 = clas
             n = ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(t.ConditionListener.Condition, void 0, e);
             !(t.CheckResult = n) || t.ConditionListener.OnlyTriggerWhenConditionBecomesTrue && o === n || this.m8(t.ConditionListener, e)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 72, "条件监听信息不存在", ["incId", e])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 73, "条件监听信息不存在", ["incId", e])
     }
     m8(e, n)
     {

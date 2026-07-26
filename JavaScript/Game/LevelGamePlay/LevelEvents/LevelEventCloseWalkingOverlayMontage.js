@@ -13,7 +13,7 @@ class LevelEventCloseWalkingOverlayMontage extends LevelGeneralBase_1.LevelEvent
     ExecuteNew(e, a)
     {
         var l = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.EntityId);
-        l?.Entity && (l = PlayMontageUtils_1.PlayMontageUtils.EntityIsPlayingMontage(l.Entity.Id)) && (PlayMontageUtils_1.PlayMontageUtils.ClearAndEndMontage(l), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("LevelEvent", 42, "[OverlayMontage] 结束播放", ["PbDataId", e.EntityId], ["Uid", l]);
+        l?.Entity && (l = PlayMontageUtils_1.PlayMontageUtils.EntityIsPlayingMontage(l.Entity.Id)) && (PlayMontageUtils_1.PlayMontageUtils.ClearAndEndMontage(l), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("LevelEvent", 43, "[OverlayMontage] 结束播放", ["PbDataId", e.EntityId], ["Uid", l]);
         this.FinishExecute(!0)
     }
 }

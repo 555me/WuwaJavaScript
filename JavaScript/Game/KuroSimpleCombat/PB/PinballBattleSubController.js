@@ -89,7 +89,7 @@ class PinballBattleSubController extends KscSubControllerBase_1.KscSubController
         this.ZGg = Transform_1.Transform.Create();
         this.qne = Vector_1.Vector.Create();
         this.J9C = !1;
-        this.eQp = !1;
+        this.nQp = !1;
         this.KscTeamPlayer = void 0;
         this.Z9C = [];
         this.eHC = [];
@@ -100,32 +100,32 @@ class PinballBattleSubController extends KscSubControllerBase_1.KscSubController
         this.Qdp = void 0;
         this.qyp = void 0;
         this.cfp = !1;
-        this.G5p = void 0;
-        this.O5p = void 0;
+        this.H5p = void 0;
+        this.j5p = void 0;
         this.rAC = 0;
-        this.FJp = 0;
-        this.gr0 = 0;
+        this.jJp = 0;
+        this.vr0 = 0;
         this.eUC = void 0;
         this.A1p = void 0;
         this.L5C = void 0;
-        this.Hx0 = 0;
+        this.IB0 = 0;
         this.BJC = void 0;
         this.kJC = void 0;
         this.qJC = void 0;
         this.kpp = void 0;
         this.qpp = void 0;
-        this.Rxp = !1;
-        this.qKp = void 0;
-        this.Cs0 = void 0;
+        this.bxp = !1;
+        this.NKp = void 0;
+        this.Es0 = void 0;
         this.eFg = t =>
         {
             t.IsA(UE.KSC_Shape2D_Entity_Bar.StaticClass()) && this.OnAddKscBar(t)
         };
-        this.rXp = t =>
+        this.hXp = t =>
         {
             1 === t.AEs && this.GetModel().FirstWaveMonsterTracker.MarkServerDone()
         };
-        this.F5p = t =>
+        this.$5p = t =>
         {
             t.UAC && (this.GetModel().PreloadFormationData = t.UAC.kAC; ModelManager_1.ModelManager.PinballModel.CurLevelConfigId = t.UAC.gG_), t.fzp && (ModelManager_1.ModelManager.PinballModel.CurLevelId = t.fzp)
         };
@@ -148,23 +148,23 @@ class PinballBattleSubController extends KscSubControllerBase_1.KscSubController
             a = this.GetModel();
             (a.GameState = i) === Protocol_1.Aki.Protocol.ZAC._2s ? (e = t.UAC; a.LevelId = e.gG_; a.UsedReviveTime = e.BAC; a.MaxReviveTime = e.Sec; a.SetFormationData(e.kAC), a.MonsterAttrRate.set(7, e.$tp[0] * KscSubControllerBase_1.DIVIDED_TEN_THOUSAND), a.MonsterAttrRate.set(10, e.$tp[1] * KscSubControllerBase_1.DIVIDED_TEN_THOUSAND), a.MonsterAttrRate.set(3, e.$tp[2] * KscSubControllerBase_1.DIVIDED_TEN_THOUSAND); a.TeamBuffList = e.m_p; this.nHC()) : i === Protocol_1.Aki.Protocol.ZAC.Proto_SettlePreSubmit && (e = t.xAC; a.UsedReviveTime = e.BAC; a.MaxReviveTime = e.Sec);
             i === Protocol_1.Aki.Protocol.ZAC._2s ? this.b5C() : this.jLp();
-            this.X7p(t.Qaf)
+            this.e9p(t.Qaf)
         };
         this.bUC = t =>
         {
-            this.ps0(t)
+            this.Is0(t)
         };
         this.$Ge = (t, e) =>
         {
-            "PinballBattlePauseView" === t && this.Cs0?.SetResult()
+            "PinballBattlePauseView" === t && this.Es0?.SetResult()
         };
-        this.OKp = () =>
+        this.HKp = () =>
         {
-            this.qKp?.SetResult()
+            this.NKp?.SetResult()
         };
-        this.uDp = () =>
+        this.dDp = () =>
         {
-            this.Rxp || this.GetModel().CheckBonusFullWin() && (this.Rxp = !0; this.RequestBonusFullWin())
+            this.bxp || this.GetModel().CheckBonusFullWin() && (this.bxp = !0; this.RequestBonusFullWin())
         };
         this.$CC = (i, a, r) =>
         {
@@ -185,17 +185,17 @@ class PinballBattleSubController extends KscSubControllerBase_1.KscSubController
         {
             this.RequestTeamAllDie()
         };
-        this.N5p = () =>
+        this.W5p = () =>
         {
             if (!Info_1.Info.IsBuildShipping && this.QGg)
             {
                 var t = this.QGg.Entities_.Num();
                 e = this.QGg.ToAddEntities_.Num();
-                if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 67, "角色初始化更新", ["EntityNum", t], ["ToAddEntityNum", e]), 0 < e)
+                if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 68, "角色初始化更新", ["EntityNum", t], ["ToAddEntityNum", e]), 0 < e)
                     for (let t = 0; t < e; t++)
                     {
                         var i = this.QGg.ToAddEntities_.Get(t);
-                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 67, "存在等待加入的Entity", ["Name";
+                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 68, "存在等待加入的Entity", ["Name";
 i.GetName()])
                     }
             }
@@ -204,9 +204,9 @@ i.GetName()])
             {
                 var r = this.eHC[t];
                 s = a.length > t ? a[t] : void 0;
-                s && this.V5p(r, s)
+                s && this.K5p(r, s)
             }
-            this.G5p && ((0, puerts_1.releaseManualReleaseDelegate)(this.N5p); this.G5p = void 0)
+            this.H5p && ((0, puerts_1.releaseManualReleaseDelegate)(this.W5p); this.H5p = void 0)
         };
         this.gwC = 0;
         this.fwC = () =>
@@ -221,7 +221,7 @@ i.GetName()])
         this.Fyp = void 0;
         this.OnBossSkillStateChange = (t, e) =>
         {
-            1 === e && (this.GetModel().BossSkillTimes++, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("PinballBattle", 90, "[弹球战斗统计] Boss 技能释放次数增加 当前值" + this.GetModel().BossSkillTimes)
+            1 === e && (this.GetModel().BossSkillTimes++, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("PinballBattle", 91, "[弹球战斗统计] Boss 技能释放次数增加 当前值" + this.GetModel().BossSkillTimes)
         };
         this.Nyp = void 0
     }
@@ -264,7 +264,7 @@ i.GetName()])
         t.CureDamageId = 336;
         t.ShieldDamageId = 337;
         t.EnableCompactNumberFormat = !0;
-        t.DamageFormatType = 1, ControllerHolder_1.ControllerHolder.DamageUiController.SetUeDamageConfig(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 67, "PinballBattleSubController OnInitMap")
+        t.DamageFormatType = 1, ControllerHolder_1.ControllerHolder.DamageUiController.SetUeDamageConfig(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 68, "PinballBattleSubController OnInitMap")
     }
     OnMapLoaded()
     {
@@ -276,11 +276,11 @@ i.GetName()])
     {
         var t;
         e = ModelManager_1.ModelManager.PinballModel.CurLevelId;
-        0 === e ? Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 90, "PinballBattleSubController OnWorldDone levelId is 0") : (t = this.GetModel(); 2 === (e = ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(e)).Type && t.SetLevelScoreTargetList(Array.from(e.ScoreLevelReward.keys())); t.SetLevelConfig(e))
+        0 === e ? Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 91, "PinballBattleSubController OnWorldDone levelId is 0") : (t = this.GetModel(); 2 === (e = ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(e)).Type && t.SetLevelScoreTargetList(Array.from(e.ScoreLevelReward.keys())); t.SetLevelConfig(e))
     }
     OnWorldDone()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 67, "PinballBattleSubController OnWorldDone");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 68, "PinballBattleSubController OnWorldDone");
         this.xem.Init();
         var t = this.GetModel().KscPlayerHeadStateData;
         t && this.xem.OnPlayerHpChange(t);
@@ -292,8 +292,8 @@ i.GetName()])
         this.fwC();
         this.aHC();
         this.rAC = UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.Kuro.KuroBloomEnable"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.KuroBloomEnable 0");
-        this.FJp = UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.ScreenSizeCullRatioFactor"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenSizeCullRatioFactor 0");
-        this.gr0 = UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.DefaultFeature.AntiAliasing"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DefaultFeature.AntiAliasing 0"), InputExtraShowCursorCenter_1.InputExtraShowCursorCenter.RegisterExtraRefreshData(FORCE_SHOW_CURSOR_TAG,
+        this.jJp = UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.ScreenSizeCullRatioFactor"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenSizeCullRatioFactor 0");
+        this.vr0 = UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.DefaultFeature.AntiAliasing"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DefaultFeature.AntiAliasing 0"), InputExtraShowCursorCenter_1.InputExtraShowCursorCenter.RegisterExtraRefreshData(FORCE_SHOW_CURSOR_TAG,
         {
             IsShowCursor: () => !0
         });
@@ -307,7 +307,7 @@ i.GetName()])
     }
     OnWorldReset()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 67, "PinballBattleSubController OnWorldReset");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 68, "PinballBattleSubController OnWorldReset");
         this.ClearBulletWorld();
         this.XGg = void 0;
         this.YGg = void 0;
@@ -324,13 +324,13 @@ i.GetName()])
         this.eHC.length = 0;
         this.mFd();
         this.xem.Clear();
-        this.Qdp = void 0, (this.O5p = void 0, puerts_1.releaseManualReleaseDelegate)(this.$CC), (0, puerts_1.releaseManualReleaseDelegate)(this.Mip), (0, puerts_1.releaseManualReleaseDelegate)(this.Eip);
-        this.G5p && ((0, puerts_1.releaseManualReleaseDelegate)(this.N5p); this.G5p = void 0);
+        this.Qdp = void 0, (this.j5p = void 0, puerts_1.releaseManualReleaseDelegate)(this.$CC), (0, puerts_1.releaseManualReleaseDelegate)(this.Mip), (0, puerts_1.releaseManualReleaseDelegate)(this.Eip);
+        this.H5p && ((0, puerts_1.releaseManualReleaseDelegate)(this.W5p); this.H5p = void 0);
         this.Vyp();
         this.QGg?.ClearDamageInfo();
-        this.QGg?.ClearDamageTotalInfo(), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.KuroBloomEnable " + this.rAC), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenSizeCullRatioFactor " + this.FJp), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DefaultFeature.AntiAliasing " + this.gr0);
+        this.QGg?.ClearDamageTotalInfo(), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.KuroBloomEnable " + this.rAC), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenSizeCullRatioFactor " + this.jJp), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.DefaultFeature.AntiAliasing " + this.vr0);
         this.jLp();
-        this.Hx0 = 0;
+        this.IB0 = 0;
         this.rHC = !1;
         this.iHC = !1;
         this.J9C = !1;
@@ -342,16 +342,16 @@ i.GetName()])
         this.qpp = void 0;
         this.kpp?.Destroy();
         this.kpp = void 0;
-        this.Rxp = !1;
-        this.eQp = !1, InputExtraShowCursorCenter_1.InputExtraShowCursorCenter.UnRegisterExtraRefreshData(FORCE_SHOW_CURSOR_TAG), UiTimeDilation_1.UiTimeDilation.DeleteWaitSetTimeDilationTag(PinballBattleEntityRedirectFilter_1.PINBALL_PRE_RESET_TAG)
+        this.bxp = !1;
+        this.nQp = !1, InputExtraShowCursorCenter_1.InputExtraShowCursorCenter.UnRegisterExtraRefreshData(FORCE_SHOW_CURSOR_TAG), UiTimeDilation_1.UiTimeDilation.DeleteWaitSetTimeDilationTag(PinballBattleEntityRedirectFilter_1.PINBALL_PRE_RESET_TAG)
     }
     AddEvents()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UIViewPortSizeChanged; this.fwC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballScoreChanged; this.uDp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.$Ge)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UIViewPortSizeChanged; this.fwC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballScoreChanged; this.dDp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.$Ge)
     }
     RemoveEvents()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UIViewPortSizeChanged; this.fwC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballScoreChanged; this.uDp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.$Ge)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UIViewPortSizeChanged; this.fwC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballScoreChanged; this.dDp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.$Ge)
     }
     OnTick(t)
     {
@@ -366,7 +366,7 @@ i.GetName()])
     }
     async PreloadAsync()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 67, "PinballBattleSubController OnPreload"), await super.PreloadAsync(), await Promise.all([this.LoadBulletDt();
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 68, "PinballBattleSubController OnPreload"), await super.PreloadAsync(), await Promise.all([this.LoadBulletDt();
 this.LoadShapeWorldDa();
 this.LoadShapeWorldBoundsDa();
 this.LoadShapeMaterialDt();
@@ -387,7 +387,7 @@ this.Gpp()]);
         i = this.GetModel().GetBulletDtPath();
         ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.DataTable; t =>
         {
-            t?.IsValid() ? this.GetModel().BulletDataTable = t : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 67, "加载子弹DT失败", ["Path", i]);
+            t?.IsValid() ? this.GetModel().BulletDataTable = t : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 68, "加载子弹DT失败", ["Path", i]);
             e.SetResult(!0)
         }), await e.Promise
     }
@@ -397,7 +397,7 @@ this.Gpp()]);
         i = this.GetModel().GetWorldDaPath();
         ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.KSC_DA_Shape2D_World; t =>
         {
-            t?.IsValid() ? this.GetModel().ShapeWorldDa = t : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 67, "加载ShapeWorldDa失败", ["Path", i]);
+            t?.IsValid() ? this.GetModel().ShapeWorldDa = t : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 68, "加载ShapeWorldDa失败", ["Path", i]);
             e.SetResult(!0)
         }), await e.Promise
     }
@@ -407,7 +407,7 @@ this.Gpp()]);
         i = this.GetModel().GetWorldBoundsDaPath();
         ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.KSC_DA_Shape2D_WorldBounds; t =>
         {
-            t?.IsValid() ? this.GetModel().ShapeWorldBoundsDa = t : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 67, "加载ShapeWorldBoundsDa失败", ["Path", i]);
+            t?.IsValid() ? this.GetModel().ShapeWorldBoundsDa = t : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 68, "加载ShapeWorldBoundsDa失败", ["Path", i]);
             e.SetResult(!0)
         }), await e.Promise
     }
@@ -417,7 +417,7 @@ this.Gpp()]);
         i = this.GetModel().GetShapeMaterialDtPath();
         ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.DataTable; t =>
         {
-            t?.IsValid() ? this.GetModel().ShapeMaterialDt = t : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 67, "加载ShapeMaterial失败", ["Path", i]);
+            t?.IsValid() ? this.GetModel().ShapeMaterialDt = t : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 68, "加载ShapeMaterial失败", ["Path", i]);
             e.SetResult(!0)
         }), await e.Promise
     }
@@ -426,7 +426,7 @@ this.Gpp()]);
         var t = [];
         e = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballBroadcastBuffIdAll();
         if (e && 0 < e.length)
-            for (const i of e) this.H5p(i, t);
+            for (const i of e) this.Q5p(i, t);
         await Promise.all(t)
     }
     async LoadSummonBuffDa()
@@ -437,7 +437,7 @@ this.Gpp()]);
             for (const a of e)
             {
                 var i = a.SummonBuffId;
-                i && this.H5p(i, t)
+                i && this.Q5p(i, t)
             }
         await Promise.all(t)
     }
@@ -457,21 +457,21 @@ this.Gpp()]);
             if (o)
             {
                 i.RoleBornBuffsMap.set(l, o);
-                for (const h of o) this.H5p(h, e) && (r?.has(h) && (i.ComboEfficiency += r.get(h) ?? 0), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("PinballBattle", 67, "预加载角色初始Buff", ["buffId", h])
+                for (const h of o) this.Q5p(h, e) && (r?.has(h) && (i.ComboEfficiency += r.get(h) ?? 0), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("PinballBattle", 68, "预加载角色初始Buff", ["buffId", h])
             }
         }
         var t = i.TeamBuffList;
         if (t)
-            for (const _ of t) this.H5p(_, e) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 67, "预加载角色初始TeamBuff", ["buffId", _]);
+            for (const _ of t) this.Q5p(_, e) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 68, "预加载角色初始TeamBuff", ["buffId", _]);
         await Promise.all(e)
     }
-    H5p(e, t)
+    Q5p(e, t)
     {
-        if (this.O5p)
+        if (this.j5p)
         {
-            if (this.O5p.has(e)) return !1
+            if (this.j5p.has(e)) return !1
         }
-        else this.O5p = new Set;
+        else this.j5p = new Set;
         var i = KSCBuffById_1.configKSCBuffById.GetConfig(e)?.AssetPath;
         if (!i) return !1;
         const a = new CustomPromise_1.CustomPromise;
@@ -480,7 +480,7 @@ this.Gpp()]);
             t && (this.QGg?.LoadedBuffDa.Add(t, e); this.GetModel().LoadedBuffDaMap.set(e, t));
             a.SetResult(!0)
         }), t.push(a.Promise);
-        this.O5p.add(e), !0
+        this.j5p.add(e), !0
     }
     async GJC()
     {
@@ -513,7 +513,7 @@ this.FJC(e)]);
                 const i = new CustomPromise_1.CustomPromise;
                 ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.MaterialInstance; t =>
                 {
-                    t?.IsValid() ? this.A1p = t : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 67, "加载FeverBarMaterial失败", ["Path", e]);
+                    t?.IsValid() ? this.A1p = t : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 68, "加载FeverBarMaterial失败", ["Path", e]);
                     i.SetResult(!0)
                 }), await i.Promise
             }
@@ -528,7 +528,7 @@ this.FJC(e)]);
         var i;
         a = this.GetModel().GetKscEntityHandle(t.CreatureDataId);
         a = (a?.KscEntity && this.SetSpineCompTickEnabled(a.KscEntity, !1); this.GetModel().GetEntity(t.CreatureDataId));
-        a && (a = Protocol_1.Aki.Protocol.RWc.create(), (i = Protocol_1.Aki.Protocol.Gks.create()).X = t.Location.X; i.Y = t.Location.Y; i.Z = t.Location.Z; a.DJc = i, FNameUtil_1.FNameUtil.GetDynamicFName(t.ReasonName.toString()) !== KscData_1.KscEntityRemoveReason.Dead ? Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 90, "移除星弹奇游实体失败: 未处理移除原因", ["creatureDataId", t.CreatureDataId], ["reasonName", t.ReasonName]) : (this.jyp(t.CreatureDataId), (i = Protocol_1.Aki.Protocol.i1p.create()).F4n = t.KillerId; a.t1p = i, e[t.CreatureDataId] = a))
+        a && (a = Protocol_1.Aki.Protocol.RWc.create(), (i = Protocol_1.Aki.Protocol.Gks.create()).X = t.Location.X; i.Y = t.Location.Y; i.Z = t.Location.Z; a.DJc = i, FNameUtil_1.FNameUtil.GetDynamicFName(t.ReasonName.toString()) !== KscData_1.KscEntityRemoveReason.Dead ? Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 91, "移除星弹奇游实体失败: 未处理移除原因", ["creatureDataId", t.CreatureDataId], ["reasonName", t.ReasonName]) : (this.jyp(t.CreatureDataId), (i = Protocol_1.Aki.Protocol.i1p.create()).F4n = t.KillerId; a.t1p = i, e[t.CreatureDataId] = a))
     }
     InitPropertyConfigs()
     {
@@ -568,11 +568,11 @@ this.FJC(e)]);
                         t.AddDamageEffectData(s.Id, r)
                     }
                 }
-                else KscLog_1.KscLog.Error("Load", 67, KscEnv_1.KscEnv.KscWorld, "InitDamageIdConfig failed, No DamageData")
+                else KscLog_1.KscLog.Error("Load", 68, KscEnv_1.KscEnv.KscWorld, "InitDamageIdConfig failed, No DamageData")
             }
-            else KscLog_1.KscLog.Error("Load", 67, KscEnv_1.KscEnv.KscWorld, "InitDamageConfigsNew failed, No Configs")
+            else KscLog_1.KscLog.Error("Load", 68, KscEnv_1.KscEnv.KscWorld, "InitDamageConfigsNew failed, No Configs")
         }
-        else KscLog_1.KscLog.Error("Load", 67, KscEnv_1.KscEnv.KscWorld, "InitDamageConfigsNew failed, No World")
+        else KscLog_1.KscLog.Error("Load", 68, KscEnv_1.KscEnv.KscWorld, "InitDamageConfigsNew failed, No World")
     }
     InitEntityAndSkillDt()
     {
@@ -599,7 +599,7 @@ this.FJC(e)]);
     {}
     hHC(t, e)
     {
-        this.j5p(t, e.Q6n);
+        this.X5p(t, e.Q6n);
         var e = t.GetComponentByClass(UE.SpineSkeletonAnimationComponent.StaticClass());
         i = (e && e.IsValid() && e.SetTickableWhenPaused(!1), t.K2_GetComponentsByClass(UE.SpineSkeletonRendererComponent.StaticClass()));
         for (let t = 0; t < i.Num(); t++)
@@ -625,7 +625,7 @@ this.FJC(e)]);
             i = void 0;
             if (this.iHC)
             {
-                if (!(i = this.GetModel()?.FormationData) || 0 === i.length) return void(Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 67, "角色编队加载失败", ["FormationData", i]));
+                if (!(i = this.GetModel()?.FormationData) || 0 === i.length) return void(Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 68, "角色编队加载失败", ["FormationData", i]));
                 s = i.length
             }
             ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.AddEntityDt(this.GetCreatureSpawnId(), exports.PINBALL_TEAM_PLAYER_ENTITY_KEY, void 0; this.RXC.ToUeTransform(); t =>
@@ -654,8 +654,8 @@ this.FJC(e)]);
                                 var i = UE.NewArray(UE.BuiltinInt);
                                 for (const a of this.Z9C) i.Add(a);
                                 this.QGg?.InitTeamPlayerEntityIds(i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnKscPlayerCreate);
-                                this.G5p = (0, puerts_1.toManualReleaseDelegate)(this.N5p);
-                                this.QGg?.AssignWorldUpdateOnce(this.G5p)
+                                this.H5p = (0, puerts_1.toManualReleaseDelegate)(this.W5p);
+                                this.QGg?.AssignWorldUpdateOnce(this.H5p)
                             }
                         }
                     })
@@ -722,11 +722,11 @@ this.FJC(e)]);
     {
         var e, i;
         a = this.GetModel().WorldConfigCache;
-        a && ((e = Vector_1.Vector.Create(this.JGg)).X += a.CameraLocation.X, e.Y += a.CameraLocation.Y, e.Z += a.CameraLocation.Z; i = Rotator_1.Rotator.Create(a.CameraRotation.X, a.CameraRotation.Y, a.CameraRotation.Z); t = t ?? a.CameraFov; this.gwC = t; this.iQp(e, i, t))
+        a && ((e = Vector_1.Vector.Create(this.JGg)).X += a.CameraLocation.X, e.Y += a.CameraLocation.Y, e.Z += a.CameraLocation.Z; i = Rotator_1.Rotator.Create(a.CameraRotation.X, a.CameraRotation.Y, a.CameraRotation.Z); t = t ?? a.CameraFov; this.gwC = t; this.aQp(e, i, t))
     }
     OnInit()
     {
-        super.OnInit(), Net_1.Net.Register(23083; this.F5p), Net_1.Net.Register(18093; this.LUC), Net_1.Net.Register(27193; this.bUC), Net_1.Net.Register(18857; this.btp), Net_1.Net.Register(21056; this.HLp), Net_1.Net.Register(19764; this.rXp);
+        super.OnInit(), Net_1.Net.Register(23301; this.$5p), Net_1.Net.Register(21e3; this.LUC), Net_1.Net.Register(17817; this.bUC), Net_1.Net.Register(24120; this.btp), Net_1.Net.Register(19490; this.HLp), Net_1.Net.Register(19572; this.hXp);
         this.GetModel().FirstWaveMonsterTracker.OnAllSpawned = () =>
         {
             this.FirstStartLaunch()
@@ -738,11 +738,11 @@ this.FJC(e)]);
     }
     OnClear()
     {
-        super.OnClear(), Net_1.Net.UnRegister(23083), Net_1.Net.UnRegister(18093), Net_1.Net.UnRegister(27193), Net_1.Net.UnRegister(18857), Net_1.Net.UnRegister(21056), Net_1.Net.UnRegister(19764);
+        super.OnClear(), Net_1.Net.UnRegister(23301), Net_1.Net.UnRegister(21e3), Net_1.Net.UnRegister(17817), Net_1.Net.UnRegister(24120), Net_1.Net.UnRegister(19490), Net_1.Net.UnRegister(19572);
         this.GetModel().FirstWaveMonsterTracker.OnAllSpawned = void 0;
         this.GetModel().CurWaveMachineTracker.OnAllSpawned = void 0
     }
-    X7p(t)
+    e9p(t)
     {
         var e = ActivityControllerHolder_1.ActivityControllerHolder.PinballController;
         switch (t)
@@ -782,9 +782,9 @@ this.FJC(e)]);
         this.cfp = !0;
         this.StartAutoLaunchTimer()
     }
-    async ps0(e)
+    async Is0(e)
     {
-        UiManager_1.UiManager.IsViewOpen("PinballBattlePauseView") && (this.Cs0 = new CustomPromise_1.CustomPromise, await this.Cs0?.Promise; this.Cs0 = void 0);
+        UiManager_1.UiManager.IsViewOpen("PinballBattlePauseView") && (this.Es0 = new CustomPromise_1.CustomPromise, await this.Es0?.Promise; this.Es0 = void 0);
         const i = e.j7n;
         a = i.gG_;
         r = ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(a);
@@ -810,7 +810,7 @@ this.FJC(e)]);
             }
         let u = e.ulu;
         (u = 2 === r.Type ? !0 : u) && this.QGg?.SetVictory();
-        this.GKp(u, () =>
+        this.VKp(u, () =>
         {
             var t = {
                 LevelId: a,
@@ -828,22 +828,22 @@ this.FJC(e)]);
                 {
                     RoleId: r.ShowRoleId
                 });
-                this.tQp()
+                this.sQp()
             });
             this.ClearGame()
         });
         this.jLp()
     }
-    async GKp(t, e)
+    async VKp(t, e)
     {
-        ControllerHolder_1.ControllerHolder.ComicController.IsFadeBeforeHide && (this.qKp = new CustomPromise_1.CustomPromise, EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.OnBlackFadeScreenFinish; this.OKp), await this.qKp?.Promise; this.qKp = void 0), t ? ActivityControllerHolder_1.ActivityControllerHolder.PinballController?.ShowSuccessTips(e) : ActivityControllerHolder_1.ActivityControllerHolder.PinballController?.ShowFailureTips(e)
+        ControllerHolder_1.ControllerHolder.ComicController.IsFadeBeforeHide && (this.NKp = new CustomPromise_1.CustomPromise, EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.OnBlackFadeScreenFinish; this.HKp), await this.NKp?.Promise; this.NKp = void 0), t ? ActivityControllerHolder_1.ActivityControllerHolder.PinballController?.ShowSuccessTips(e) : ActivityControllerHolder_1.ActivityControllerHolder.PinballController?.ShowFailureTips(e)
     }
     RequestGameDataSync()
     {
         var t;
-        Time_1.Time.Now - this.Hx0 < GAME_SYNC_REJECT_TIME || (this.Hx0 = Time_1.Time.Now, (t = new Protocol_1.Aki.Protocol.PAC).YBs = this.GetModel().GetPayloadData(), Net_1.Net.Call(23428, t; t =>
+        Time_1.Time.Now - this.IB0 < GAME_SYNC_REJECT_TIME || (this.IB0 = Time_1.Time.Now, (t = new Protocol_1.Aki.Protocol.PAC).YBs = this.GetModel().GetPayloadData(), Net_1.Net.Call(26754, t; t =>
         {
-            t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckWarn() && Log_1.Log.Warn("PinballBattle", 90, "战斗数据定时同步返回错误", ["errorCode", t.Q4n], ["messageId", 29177])
+            t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckWarn() && Log_1.Log.Warn("PinballBattle", 91, "战斗数据定时同步返回错误", ["errorCode", t.Q4n], ["messageId", 27876])
         }))
     }
     b5C()
@@ -865,17 +865,17 @@ this.FJC(e)]);
     RequestTeamAllDie()
     {
         var t = new Protocol_1.Aki.Protocol.EAC;
-        Net_1.Net.Call(29468, t; t =>
+        Net_1.Net.Call(16279, t; t =>
         {
-            t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 15224)
+            t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 19073)
         })
     }
     RequestTeamRevive()
     {
         var t = new Protocol_1.Aki.Protocol.CAC;
-        Net_1.Net.Call(16397, t; t =>
+        Net_1.Net.Call(15531, t; t =>
         {
-            t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 25763)
+            t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 26851)
         })
     }
     RequestQuit()
@@ -883,43 +883,43 @@ this.FJC(e)]);
         this.jLp();
         var t = new Protocol_1.Aki.Protocol.TAC;
         t.YBs = this.GetModel().GetPayloadData();
-        t.rYC = !0, Net_1.Net.Call(26252, t; t =>
+        t.rYC = !0, Net_1.Net.Call(28899, t; t =>
         {
-            t && t.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 15335)
+            t && t.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 23372)
         })
     }
     async Restart(t)
     {
-        this.tQp();
+        this.sQp();
         var e, i;
         a = new Protocol_1.Aki.Protocol.TAC;
-        a = (a.YBs = this.GetModel().GetPayloadData(); a.rYC = !1, await Net_1.Net.CallAsync(26252, a));
-        a && (a.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(a.G9n, 15335); e = (a = this.GetModel()).LevelId, (i = ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(e)) ? (i = 0 < i.TrailRole.length, PinballBattleSubController.RequestEnterInst(e, i ? [] : t || a.FormationData.map(t => t.Q6n))) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "Restart,关卡配置为空", ["levelId", e]))
+        a = (a.YBs = this.GetModel().GetPayloadData(); a.rYC = !1, await Net_1.Net.CallAsync(28899, a));
+        a && (a.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(a.G9n, 23372); e = (a = this.GetModel()).LevelId, (i = ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(e)) ? (i = 0 < i.TrailRole.length, PinballBattleSubController.RequestEnterInst(e, i ? [] : t || a.FormationData.map(t => t.Q6n))) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 88, "Restart,关卡配置为空", ["levelId", e]))
     }
     RequestBonusFullWin()
     {
         this.jLp();
         var t = new Protocol_1.Aki.Protocol.LAC;
-        t.YBs = this.GetModel().GetPayloadData(), Net_1.Net.Call(17467, t; t =>
+        t.YBs = this.GetModel().GetPayloadData(), Net_1.Net.Call(18070, t; t =>
         {
-            t && t.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 19938)
+            t && t.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.G9n, 28773)
         })
     }
     RequestSettle()
     {
         this.jLp();
         var t = new Protocol_1.Aki.Protocol.vAC;
-        t.YBs = this.GetModel().GetPayloadData(), Net_1.Net.Call(29533, t; t =>
+        t.YBs = this.GetModel().GetPayloadData(), Net_1.Net.Call(24334, t; t =>
         {
-            t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 15561)
+            t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 15536)
         })
     }
     lup()
     {
         var t = new Protocol_1.Aki.Protocol.zop;
-        Net_1.Net.Call(15401, t; t =>
+        Net_1.Net.Call(17920, t; t =>
         {
-            t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 28517)
+            t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 27431)
         })
     }
     static RequestEnterInst(e, i)
@@ -929,19 +929,19 @@ this.FJC(e)]);
         if (r)
         {
             for (const s of i)
-                if (!ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleConfigById(s)) return void KscLog_1.KscLog.Error("Common", 90, KscEnv_1.KscEnv.KscWorld, "[星弹奇游]副本进入请求异常：角色配置为空", ["roleId", s]);
+                if (!ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleConfigById(s)) return void KscLog_1.KscLog.Error("Common", 91, KscEnv_1.KscEnv.KscWorld, "[星弹奇游]副本进入请求异常：角色配置为空", ["roleId", s]);
             a.gG_ = e;
             a.jAC = i, ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.$AC = a;
             let t = r.InstId;
             4 === r.Type && 0 < (i = ModelManager_1.ModelManager.PinballModel.ActivityData.GetDailyRandomLevelId()) && (a = ConfigManager_1.ConfigManager.PinballConfig.GetPinballLevelConfigById(i); t = a.InstId), ControllerHolder_1.ControllerHolder.InstanceDungeonController.PrewarTeamFightRequest(t, [])
         }
-        else KscLog_1.KscLog.Error("Common", 90, KscEnv_1.KscEnv.KscWorld, "[星弹奇游]副本进入请求异常：关卡配置为空", ["levelId", e])
+        else KscLog_1.KscLog.Error("Common", 91, KscEnv_1.KscEnv.KscWorld, "[星弹奇游]副本进入请求异常：关卡配置为空", ["levelId", e])
     }
     OnHandleHeadHpInfo(t)
     {
         var e = 4 === t.HeadUiType;
         i = 6 === t.HeadUiType;
-        e || i ? (e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPinballEntityHpChanged, t), i && this.GetModel().PinballBattleHeadStateManager?.UpdateHeadState(t)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("PinballBattle", 90, "未处理的KSC头部UI数据！EKSC_HeadUiType = " + t.HeadUiType)
+        e || i ? (e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPinballEntityHpChanged, t), i && this.GetModel().PinballBattleHeadStateManager?.UpdateHeadState(t)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("PinballBattle", 91, "未处理的KSC头部UI数据！EKSC_HeadUiType = " + t.HeadUiType)
     }
     OnHandlePlayerHeadHpInfo(t, e)
     {
@@ -999,7 +999,7 @@ this.FJC(e)]);
         return this.jCC += 1;
         this.jCC
     }
-    V5p(t, e)
+    K5p(t, e)
     {
         var i = this.GetModel();
         a = t.GetSkillComp().AttrSet_.Attrs_;
@@ -1009,14 +1009,14 @@ this.FJC(e)]);
             for (const C of s)
             {
                 var o = i.LoadedBuffDaMap.get(C);
-                o && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 67, "添加角色初始Buff", ["buffId", C], ["buffDa", o]), t.ApplyBuffSelf(o))
+                o && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 68, "添加角色初始Buff", ["buffId", C], ["buffDa", o]), t.ApplyBuffSelf(o))
             }
         s = i.TeamBuffList;
         if (s)
             for (const f of s)
             {
                 var l = i.LoadedBuffDaMap.get(f);
-                l && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 67, "添加角色初始TeamBuff", ["buffId", f], ["buffDa", l]), t.ApplyBuffSelf(l))
+                l && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 68, "添加角色初始TeamBuff", ["buffId", f], ["buffDa", l]), t.ApplyBuffSelf(l))
             }
         var n = new Map;
         this.GetModel().GetRoleBornAttrs(e, n);
@@ -1035,11 +1035,11 @@ this.FJC(e)]);
     SpawnEntityById(t, e, i, a)
     {
         const r = ConfigManager_1.ConfigManager.PinballBattleConfig.GetCreatureConfigById(e);
-        if (!r) return KscLog_1.KscLog.Error("Common", 67, KscEnv_1.KscEnv.KscWorld, "[弹球玩法]实体配置不存在", ["creatureConfig", r]), !1;
+        if (!r) return KscLog_1.KscLog.Error("Common", 68, KscEnv_1.KscEnv.KscWorld, "[弹球玩法]实体配置不存在", ["creatureConfig", r]), !1;
         var s, o;
         e = r.KscEntityId;
         l = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.GetEntityPathById(e);
-        if (!l) return KscLog_1.KscLog.Error("Common", 67, KscEnv_1.KscEnv.KscWorld, "[弹球玩法]实体资产路径不存在", ["simpleCombatId", e]), !1;
+        if (!l) return KscLog_1.KscLog.Error("Common", 68, KscEnv_1.KscEnv.KscWorld, "[弹球玩法]实体资产路径不存在", ["simpleCombatId", e]), !1;
         let n = void 0;
         return a && 0 < r.SummonLifeInherit && (o = (this.GetModel().KscEntities.get(a)?.KscEntity)?.GetSkillComp()?.AttrSet_?.Attrs_) && (n = {}; o = o.Get(2) ?? 0; s = r.SummonLifeInherit * KscSubControllerBase_1.DIVIDED_TEN_THOUSAND, 0 < (o = Math.ceil(o * s))) && (n[2] = o, n[3] = o, n[13] = o), ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.AsyncAddEntity(
         {
@@ -1186,13 +1186,13 @@ this.FJC(e)]);
     {
         var t = (t, e) =>
         {
-            1 === e && (t === DASH_SKILL_INDEX ? (this.GetModel().DashTimes++, Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 90, "[弹球战斗统计] 冲刺次数增加", ["当前值";
-this.GetModel().DashTimes])) : t === MAIN_SKILL_INDEX && (i.SkillTimes++, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("PinballBattle", 90, "[弹球战斗统计] 技能次数增加", ["当前值", i.SkillTimes]))
+            1 === e && (t === DASH_SKILL_INDEX ? (this.GetModel().DashTimes++, Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 91, "[弹球战斗统计] 冲刺次数增加", ["当前值";
+this.GetModel().DashTimes])) : t === MAIN_SKILL_INDEX && (i.SkillTimes++, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("PinballBattle", 91, "[弹球战斗统计] 技能次数增加", ["当前值", i.SkillTimes]))
         };
         r = (0, puerts_1.toManualReleaseDelegate)(t);
         t = (this.Gyp.push(t), e.AssignSkillStateChange(r); t =>
         {
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPinballRoleStateChange; this.GetModel().GetRoleIdByEntityId(e.EntityId_) ?? 0, t), t ? (i.ReviveTimes++, Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 90, "[弹球战斗统计] 复活次数增加 当前值" + i.ReviveTimes); this.j5p(e, a)) : (i.DieTimes++, Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 90, "[弹球战斗统计] 死亡次数增加 当前值" + i.DieTimes); this.j5p(e, a, 1))
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPinballRoleStateChange; this.GetModel().GetRoleIdByEntityId(e.EntityId_) ?? 0, t), t ? (i.ReviveTimes++, Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 91, "[弹球战斗统计] 复活次数增加 当前值" + i.ReviveTimes); this.X5p(e, a)) : (i.DieTimes++, Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 91, "[弹球战斗统计] 死亡次数增加 当前值" + i.DieTimes); this.X5p(e, a, 1))
         });
         r = (0, puerts_1.toManualReleaseDelegate)(t);
         this.Oyp.push(t), e.AssignPlayerStateChange(r)
@@ -1219,7 +1219,7 @@ this.GetModel().DashTimes])) : t === MAIN_SKILL_INDEX && (i.SkillTimes++, Log_1.
         t = t.DamageValue;
         r = this.QGg.DA_Shape2D_World.CollisionDamageId0;
         let s = this.GetModel().RoleTotalMap.get(this.GetModel().GetRoleIdByEntityId(e) ?? 0);
-        e === i && void 0 !== s ? (s.DropCostHp += t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 90, "[弹球战斗统计] 掉落陷阱伤害增加 当前值" + s.DropCostHp + "变化值" + t)) : (void 0 !== s && (BigInt(a) === r ? (this.GetModel().AttackTimes++, Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 90, "[弹球战斗统计] 普通攻击次数增加 当前值" + this.GetModel().AttackTimes)) : (this.GetModel().FullEnergyTimes++, Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 90, "[弹球战斗统计] 满能量攻击次数增加 当前值" + this.GetModel().FullEnergyTimes))), void 0 !== (s = this.GetModel().RoleTotalMap.get(this.GetModel().GetRoleIdByEntityId(i) ?? 0)) && (s.HitCostHp += t, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("PinballBattle", 90, "[弹球战斗统计] 怪物攻击伤害增加 当前值" + s.HitCostHp + "变化值" + t))
+        e === i && void 0 !== s ? (s.DropCostHp += t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 91, "[弹球战斗统计] 掉落陷阱伤害增加 当前值" + s.DropCostHp + "变化值" + t)) : (void 0 !== s && (BigInt(a) === r ? (this.GetModel().AttackTimes++, Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 91, "[弹球战斗统计] 普通攻击次数增加 当前值" + this.GetModel().AttackTimes)) : (this.GetModel().FullEnergyTimes++, Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 91, "[弹球战斗统计] 满能量攻击次数增加 当前值" + this.GetModel().FullEnergyTimes))), void 0 !== (s = this.GetModel().RoleTotalMap.get(this.GetModel().GetRoleIdByEntityId(i) ?? 0)) && (s.HitCostHp += t, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("PinballBattle", 91, "[弹球战斗统计] 怪物攻击伤害增加 当前值" + s.HitCostHp + "变化值" + t))
     }
     StartAutoLaunchTimer()
     {
@@ -1283,11 +1283,11 @@ this.GetModel().DashTimes])) : t === MAIN_SKILL_INDEX && (i.SkillTimes++, Log_1.
                             if (i.includes(o.RiskType))
                                 for (const n of a) ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.ModifyBuffAsync(r, !0, Number(n))
                         }
-                        else Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 90, `获取怪物类型配置失败！ConfigId: ${l.ConfigId}, MonsterTypeId: ` + s.MonsterType)
+                        else Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 91, `获取怪物类型配置失败！ConfigId: ${l.ConfigId}, MonsterTypeId: ` + s.MonsterType)
                     }
-                    else Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 90, "获取怪物配置失败！ConfigId: " + l.ConfigId)
+                    else Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 91, "获取怪物配置失败！ConfigId: " + l.ConfigId)
                 }
-                else Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 90, `获取怪物实体Id失败！ConfigId: ${l.ConfigId}, Uid: ` + l.Uid)
+                else Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 91, `获取怪物实体Id失败！ConfigId: ${l.ConfigId}, Uid: ` + l.Uid)
             }
     }
     Xyp(t)
@@ -1305,7 +1305,7 @@ this.GetModel().DashTimes])) : t === MAIN_SKILL_INDEX && (i.SkillTimes++, Log_1.
         t = this.GetModel().GetKscEntityByRoleId(t)?.KscEntity;
         t && ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.ModifyBuffAsync(t.EntityId_, !1; this.GetModel().WorldConfigCache.RoleChargeMaxBuffId)
     }
-    j5p(t, e, i)
+    X5p(t, e, i)
     {
         var a = this.GetModel().GetRoleSlotIndex(e);
         r = this.GetModel().FormationData?.length ?? 0;
@@ -1349,15 +1349,15 @@ this.GetModel().DashTimes])) : t === MAIN_SKILL_INDEX && (i.SkillTimes++, Log_1.
             if (t && !(t.Num() <= DASH_SKILL_INDEX)) return t.Get(DASH_SKILL_INDEX).DaSkill_?.CustomCostValue
         }
     }
-    iQp(t, e, i)
+    aQp(t, e, i)
     {
-        this.eQp || (this.eQp = !0, ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera?.PlayerComponent?.EnterFixSceneSubCamera(t, e, i, 0, 0, 1))
+        this.nQp || (this.nQp = !0, ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera?.PlayerComponent?.EnterFixSceneSubCamera(t, e, i, 0, 0, 1))
     }
-    tQp()
+    sQp()
     {
-        this.eQp && (this.eQp = !1, ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera?.PlayerComponent?.ExitFixSceneSubCamera())
+        this.nQp && (this.nQp = !1, ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera?.PlayerComponent?.ExitFixSceneSubCamera())
     }
-    Qt0()
+    Jt0()
     {
         var t = ModelManager_1.ModelManager.BulletModel?.GetKuroBulletWorld();
         if (t)
@@ -1379,13 +1379,13 @@ this.GetModel().DashTimes])) : t === MAIN_SKILL_INDEX && (i.SkillTimes++, Log_1.
     }
     ClearGame(t = !1)
     {
-        this.Qt0();
+        this.Jt0();
         this.QGg?.SetGameEnd();
         this.eHC.forEach(t =>
         {
             t.SetEntityActive(!1)
         });
-        this.EYc.PreReset(), t && this.tQp()
+        this.EYc.PreReset(), t && this.sQp()
     }
 }(exports.PinballBattleSubController = PinballBattleSubController).L1r = Stats_1.Stat.Create("PinballBattleSubController.Update");
 PinballBattleSubController.EnableSpineParallelUpdate = !1;

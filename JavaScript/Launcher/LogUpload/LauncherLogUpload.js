@@ -11,8 +11,8 @@ UE = require("ue");
 BaseConfigController_1 = require("../BaseConfig/BaseConfigController");
 NetworkDefine_1 = require("../NetworkDefine");
 Platform_1 = require("../Platform/Platform");
-LauncherLog_1 = require("../Util/LauncherLog");
 AppUtil_1 = require("../Update/AppUtil");
+LauncherLog_1 = require("../Util/LauncherLog");
 class LauncherLogUpload
 {
     static Init()
@@ -30,6 +30,27 @@ class LauncherLogUpload
     {
         return UE.KuroStaticLibrary.DirectoryExists(e)
     }
+    static S9v()
+    {
+        var e = cpp_1.KuroApplication.IniPlatformName();
+        switch (e)
+        {
+            case "XboxOne":
+            case "WinGDK":
+            case "XSX":
+                return "Xbox";
+            case "Windows":
+            case "Mac":
+            case "Linux":
+            case "PS5":
+            case "IOS":
+            case "Android":
+            case "OpenHarmony":
+                return e;
+            default:
+                return LauncherLog_1.LauncherLog.Error("未识别的平台, 默认归类到Default分类下", ["平台名", e]), "Default"
+        }
+    }
     static Zvi()
     {
         this.eMi();
@@ -38,6 +59,11 @@ class LauncherLogUpload
         var a = new Date;
         a = `${a.getFullYear()}.${a.getMonth()+1}.${a.getDate()}-${a.getHours()}.${a.getMinutes()}.` + a.getSeconds();
         return "" === this.tMi ? e + a + ".zip" : `${this.tMi}-${e}${a}.zip`
+    }
+    static M9v(e)
+    {
+        var a = new Date;
+        return "/" + a.getFullYear().toString() + "/" + (a.getMonth() + 1).toString() + "/" + a.getDate().toString() + "/" + this.S9v() + "/" + e
     }
     static SendLog(e)
     {
@@ -95,15 +121,16 @@ LauncherLogUpload.PreSendFiles = a =>
         {
             var s = i.split("/");
             s = s[s.length - 1].toLowerCase();
-            _ = s.split(".");
+            n = s.split(".");
             let e = void 0;
-            1 < _.length && (e = _[_.length - 1]), !s.startsWith("client") || s.startsWith("client_") || !e && "log" !== e || (s.startsWith("client-") ? r.push(i) : t.Add(i))
+            1 < n.length && (e = n[n.length - 1]), !s.startsWith("client") || s.startsWith("client_") || !e && "log" !== e || (s.startsWith("client-") ? r.push(i) : t.Add(i))
         }
     }
-    var e, l;
-    p = UE.KuroLauncherLibrary.GameSavedDir() + _a.oMi;
-    UE.KuroStaticLibrary.FileExists(p) && (l = (e = "", puerts_1.$ref)(""), UE.KuroStaticLibrary.LoadFileToString(l, p); e = (0, puerts_1.$unref)(l); _a.rMi = JSON.parse(e); _a.rMi.Paths = _a.rMi.Paths.filter(e => r.includes(e))), r.length > _a.iMi && (r.sort(), r.splice(0, r.length - _a.iMi)), 0 < (r = _a.rMi ? r.filter(e => !_a.rMi.Paths.includes(e)) : r).length && (p = /\d{4}.\d{1,2}.\d{1,2}-\d{1,2}.\d{1,2}.\d{1,2}/.exec(r[0])) && 0 < p?.length && (_a.ae = p[0]);
-    for (const U of r) t.Add(U);
-    UE.KuroTencentCOSLibrary.SetFilesToSend(t), UE.KuroTencentCOSLibrary.SetSendLogZipName(_a.Zvi())
+    var e;
+    _ = UE.KuroLauncherLibrary.GameSavedDir() + _a.oMi;
+    UE.KuroStaticLibrary.FileExists(_) && (c = (e = "", puerts_1.$ref)(""), UE.KuroStaticLibrary.LoadFileToString(c, _); e = (0, puerts_1.$unref)(c); _a.rMi = JSON.parse(e); _a.rMi.Paths = _a.rMi.Paths.filter(e => r.includes(e))), r.length > _a.iMi && (r.sort(), r.splice(0, r.length - _a.iMi)), 0 < (r = _a.rMi ? r.filter(e => !_a.rMi.Paths.includes(e)) : r).length && (_ = /\d{4}.\d{1,2}.\d{1,2}-\d{1,2}.\d{1,2}.\d{1,2}/.exec(r[0])) && 0 < _?.length && (_a.ae = _[0]);
+    for (const l of r) t.Add(l);
+    var c = _a.Zvi();
+    UE.KuroTencentCOSLibrary.SetFilesToSend(t), UE.KuroTencentCOSLibrary.SetSendLogZipName(c), UE.KuroTencentCOSLibrary.SetCloudPath(_a.M9v(c))
 };
 //# sourceMappingURL=LauncherLogUpload.js.map

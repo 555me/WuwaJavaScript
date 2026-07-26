@@ -15,7 +15,7 @@ class DragActorHandlerBase
     GetTargetEntity(e, r)
     {
         if (r && 1 === r.Type) return e === SELF_ENTITY_PB_DATA_ID ? EntitySystem_1.EntitySystem.Get(r.EntityId) : ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e)?.Entity;
-        Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 72, "DragActorHandlerBase.GetTargetEntity: context is not EntityContext")
+        Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 73, "DragActorHandlerBase.GetTargetEntity: context is not EntityContext")
     }
 }
 class DragActorOpenHandler extends DragActorHandlerBase

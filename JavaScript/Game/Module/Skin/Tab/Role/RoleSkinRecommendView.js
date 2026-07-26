@@ -32,7 +32,7 @@ class RoleSkinRecommendView extends UiTabViewBase_1.UiTabViewBase
     {
         var e = this.ExtraParams;
         i = (this.A6i = ModelManager_1.ModelManager.PayShopModel.GetRecommendDataById(e), ModelManager_1.ModelManager.PayShopModel.GetPayShopGoods(this.A6i.RecommendId));
-        i = (i || Log_1.Log.CheckError() && Log_1.Log.Error("Shop", 27, "PayShopData is null", ["id", e]); this.A6i.PrefabPath);
+        i = (i || Log_1.Log.CheckError() && Log_1.Log.Error("Shop", 28, "PayShopData is null", ["id", e]); this.A6i.PrefabPath);
         e = [];
         this.CFl = new RoleSkinRecommendItem_1.RoleSkinItemContent, e.push(this.CFl.CreateByResourceIdAsync(i)), await Promise.all(e);
         this.CFl.SetUiActive(!0);

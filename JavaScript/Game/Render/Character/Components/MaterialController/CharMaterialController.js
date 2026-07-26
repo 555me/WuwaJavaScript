@@ -32,7 +32,7 @@ class CharMaterialController extends CharRenderBase_1.CharRenderBase
     {
         let t = "";
         for (const e of this.AllMaterialControlRuntimeDataMap.values()) t += "[" + e.DataCache.Data.GetName() + "]   ";
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderCharacter", 40, "", ["当前存在的角色特效DA", t], ["Actor";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderCharacter", 41, "", ["当前存在的角色特效DA", t], ["Actor";
 this.Zhr])
     }
     Start()
@@ -71,10 +71,10 @@ this.Zhr]) : (this.MaterialContainer = t; t = this.RenderComponent.GetComponent(
             for (const a of this.xhr)
             {
                 var r = this.AllMaterialControlRuntimeDataMap.get(a);
-                r ? (r.Destroy(); this.AllMaterialControlRuntimeDataMap.delete(a), EventSystem_1.EventSystem.EmitWithTarget(this.RenderComponent, EventDefine_1.EEventName.OnRemoveMaterialController, a)) : Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 25, "材质控制器句柄重复移除", ["Actor";
+                r ? (r.Destroy(); this.AllMaterialControlRuntimeDataMap.delete(a), EventSystem_1.EventSystem.EmitWithTarget(this.RenderComponent, EventDefine_1.EEventName.OnRemoveMaterialController, a)) : Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 26, "材质控制器句柄重复移除", ["Actor";
 this.Zhr], ["handle", a])
             }
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 40, "自动移除材质控制器", ["Actor";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 41, "自动移除材质控制器", ["Actor";
 this.Zhr], ["handle array";
 this.xhr.join()]);
             this.xhr.length = 0;
@@ -94,11 +94,11 @@ this.xhr.join()]);
     }
     RemoveSkeletalMeshMaterialControllerData(t)
     {
-        for (const e of this.AllMaterialControlRuntimeDataMap.values()) e.SpecifiedMaterialIndexMap?.delete(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderCharacter", 25, "移除材质控制器部件", ["SkelName", t], ["handleId", e.Id])
+        for (const e of this.AllMaterialControlRuntimeDataMap.values()) e.SpecifiedMaterialIndexMap?.delete(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderCharacter", 26, "移除材质控制器部件", ["SkelName", t], ["handleId", e.Id])
     }
     OnResetRenderState()
     {
-        0 < this.AllMaterialControlRuntimeDataMap.size && Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderCharacter", 40, "移除全部材质控制器", ["Actor";
+        0 < this.AllMaterialControlRuntimeDataMap.size && Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderCharacter", 41, "移除全部材质控制器", ["Actor";
 this.GetRenderingComponent().GetOwner().GetName()]);
         for (const t of this.AllMaterialControlRuntimeDataMap.values()) t.IsDead = !0, t.UpdateEffect(this.MaterialContainer), t.Destroy();
         this.AllMaterialControlRuntimeDataMap.clear()
@@ -107,13 +107,13 @@ this.GetRenderingComponent().GetOwner().GetName()]);
     {
         var e;
         r = this.AllMaterialControlRuntimeDataMap.get(t);
-        return !!r && (e = this.GetRenderingComponent().GetOwner().GetName(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 40, "手动移除材质控制器", ["Actor", e], ["材质控制器", r.DataCache.DataName], ["handle", t]); r.IsDead = !0, r.UpdateEffect(this.MaterialContainer), r.Destroy(); this.AllMaterialControlRuntimeDataMap.delete(t); this.GFa(), !0)
+        return !!r && (e = this.GetRenderingComponent().GetOwner().GetName(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 41, "手动移除材质控制器", ["Actor", e], ["材质控制器", r.DataCache.DataName], ["handle", t]); r.IsDead = !0, r.UpdateEffect(this.MaterialContainer), r.Destroy(); this.AllMaterialControlRuntimeDataMap.delete(t); this.GFa(), !0)
     }
     RemoveMaterialControllerDataWithEnding(t)
     {
         var e;
         r = this.AllMaterialControlRuntimeDataMap.get(t);
-        return !!r && (e = this.GetRenderingComponent().GetOwner().GetName(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 40, "移除材质控制器WithEnding", ["Actor", e], ["材质控制器", r.DataCache.DataName], ["handle", t]); r.SetReadyToDie(), !0)
+        return !!r && (e = this.GetRenderingComponent().GetOwner().GetName(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 41, "移除材质控制器WithEnding", ["Actor", e], ["材质控制器", r.DataCache.DataName], ["handle", t]); r.SetReadyToDie(), !0)
     }
     AddMaterialControllerData(t, e)
     {
@@ -136,22 +136,22 @@ t.GetName()]);
     {
         var r;
         t = this.AllMaterialControlRuntimeDataMap.get(t);
-        return !!t && (r = this.GetRenderingComponent().GetOwner().GetName(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 40, "添加材质控制器DestroyCallback", ["Actor", r], ["材质控制器", t.DataCache.DataName]), t.AddDestroyCallback(e))
+        return !!t && (r = this.GetRenderingComponent().GetOwner().GetName(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 41, "添加材质控制器DestroyCallback", ["Actor", r], ["材质控制器", t.DataCache.DataName]), t.AddDestroyCallback(e))
     }
     RemoveMaterialControllerDataDestroyCallback(t, e)
     {
         var r;
         t = this.AllMaterialControlRuntimeDataMap.get(t);
-        return !!t && (r = this.GetRenderingComponent().GetOwner().GetName(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 40, "移除材质控制器DestroyCallback", ["Actor", r], ["材质控制器", t.DataCache.DataName]), t.RemoveDestroyCallback(e))
+        return !!t && (r = this.GetRenderingComponent().GetOwner().GetName(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 41, "移除材质控制器DestroyCallback", ["Actor", r], ["材质控制器", t.DataCache.DataName]), t.RemoveDestroyCallback(e))
     }
     DealWithExtraMesh(t, e)
     {
         if (6 === t.SpecifiedBodyType)
         {
-            if (!this.ExtraMesh) return Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 25, "材质控制器添加失败，ExtraMesh不存在", ["Actor";
+            if (!this.ExtraMesh) return Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 26, "材质控制器添加失败，ExtraMesh不存在", ["Actor";
 this.GetRenderingComponent().GetOwner().GetName()], ["添加的材质控制器名称";
 t.GetName()]), !1;
-            if (1 !== t.MaterialModifyType) return Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 25, "材质控制器添加失败，ExtraMesh只支持材质替换", ["Actor";
+            if (1 !== t.MaterialModifyType) return Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 26, "材质控制器添加失败，ExtraMesh只支持材质替换", ["Actor";
 this.GetRenderingComponent().GetOwner().GetName()], ["添加的材质控制器名称";
 t.GetName()]), !1;
             if (6 !== t.SpecifiedBodyType) return !1;

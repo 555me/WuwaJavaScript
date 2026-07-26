@@ -51,7 +51,7 @@ class TsTaskFindPositionInRange extends TsTaskAbortImmediatelyBase_1.default
                 if (this.TsRangeCenterKey)
                 {
                     var r = ControllerHolder_1.ControllerHolder.BlackboardController.GetVectorValueByEntity(i; this.TsRangeCenterKey);
-                    if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "不存在BlackboardKey", ["Key";
+                    if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 30, "不存在BlackboardKey", ["Key";
 this.TsRangeCenterKey]), void this.FinishExecute(!1);
                     this.RangeCenter = Vector_1.Vector.Create(r)
                 }

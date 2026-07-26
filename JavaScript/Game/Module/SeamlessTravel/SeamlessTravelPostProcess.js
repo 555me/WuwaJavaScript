@@ -41,15 +41,15 @@ class SeamlessTravelPostProcess
         this.Hte ? (this.CurrentBlendStatus = 0; this.nx = t; this.IsInit ? s(!0) : (this.ul1 = this.nx.EffectExpandTime * MathUtils_1.MathUtils.SecondToMillisecond; this.dl1 = this.nx.EffectCollapseTime * MathUtils_1.MathUtils.SecondToMillisecond; this._l1 = this.nx.TransitionWeatherDaPath; this.gl1(t =>
         {
             this.cl1 = !0, s(t)
-        }))) : Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 39, "[无缝传送PPV]初始化失败，无效的ActorComp", ["ActorName", Global_1.Global.BaseCharacter?.GetName()])
+        }))) : Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 40, "[无缝传送PPV]初始化失败，无效的ActorComp", ["ActorName", Global_1.Global.BaseCharacter?.GetName()])
     }
     gl1(i)
     {
         this.ll1 = ActorSystem_1.ActorSystem.Get(UE.KuroPostProcessVolume.StaticClass(); this.Hte?.ActorTransform ?? MathUtils_1.MathUtils.DefaultTransformDouble);
         this.ll1.IsValid() ? (GlobalData_1.GlobalData.IsPlayInEditor && this.ll1.SetActorLabel("SeamlessTravel_PostProcessVolume"); this.ll1.BlendWeight = 0; this.ll1.bUnbound = !0; this.ll1.bEnabled = !1; this.ll1.Priority = DEFAULT_TRANSITION_POSTPROCESS_PRIORITY, UE.KuroRenderingRuntimeBPPluginBPLibrary.MarkWorldPostProcessPriorityDirty(this.ll1); this._l1?.length ? ResourceSystem_1.ResourceSystem.LoadAsync(this._l1, UE.KuroWeatherDataAsset, (t, s) =>
         {
-            t ? (this.ll1?.SetWeatherDataAsset(t), i(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 39, "[无缝传送PPV] 加载DA失败", ["path", s], ["ActorName", Global_1.Global.BaseCharacter?.GetName()]), i(!1))
-        }, 100, "SeamlessTravel.PostProcess") : i(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 39, "[无缝传送PPV] 创建PPV失败", ["ActorName", Global_1.Global.BaseCharacter?.GetName()]), i(!1))
+            t ? (this.ll1?.SetWeatherDataAsset(t), i(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 40, "[无缝传送PPV] 加载DA失败", ["path", s], ["ActorName", Global_1.Global.BaseCharacter?.GetName()]), i(!1))
+        }, 100, "SeamlessTravel.PostProcess") : i(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 40, "[无缝传送PPV] 创建PPV失败", ["ActorName", Global_1.Global.BaseCharacter?.GetName()]), i(!1))
     }
     Tick(t)
     {

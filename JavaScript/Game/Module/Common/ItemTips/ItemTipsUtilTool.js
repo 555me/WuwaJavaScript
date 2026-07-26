@@ -47,11 +47,12 @@ class ItemTipsComponentUtilTool
     3: ItemTipsDefine_1.TipsCharacterData,
     4: ItemTipsDefine_1.TipsOverPowerData,
     5: ItemTipsDefine_1.TipsCardData,
-    6: ItemTipsDefine_1.TipsAbyssDangoData,
-    7: ItemTipsDefine_1.TipsHonamiStoryData,
-    8: ItemTipsDefine_1.TipsFurnitureData,
-    9: ItemTipsDefine_1.TipsRoleSkinData,
-    10: ItemTipsDefine_1.TipsPinballItemData
+    6: ItemTipsDefine_1.TipsHeadData,
+    7: ItemTipsDefine_1.TipsAbyssDangoData,
+    8: ItemTipsDefine_1.TipsHonamiStoryData,
+    9: ItemTipsDefine_1.TipsFurnitureData,
+    10: ItemTipsDefine_1.TipsRoleSkinData,
+    11: ItemTipsDefine_1.TipsPinballItemData
 };
 ItemTipsComponentUtilTool.UDl = {
     [0]: "ItemTipsComponent",
@@ -60,12 +61,13 @@ ItemTipsComponentUtilTool.UDl = {
     3: "ItemTipsComponent",
     4: "PowerTipsItem",
     5: "PersonalCardPreviewComponent",
-    6: "ItemTipsComponent",
-    7: "HonamiStoryTipsItem",
-    8: "FurnitureTipsItem",
-    9: "ItemTipsComponent",
-    10: "PinballTipsItem"
+    6: "PersonalHeadPreviewComponent",
+    7: "ItemTipsComponent",
+    8: "HonamiStoryTipsItem",
+    9: "FurnitureTipsItem",
+    10: "ItemTipsComponent",
+    11: "PinballTipsItem"
 };
-ItemTipsComponentUtilTool.fxt = new Map([[3, 2], [2, 1], [1, 3], [6, 5], [13, 6], [17, 7], [24, 8], [11, 9], [30, 10], [29, 10]]);
+ItemTipsComponentUtilTool.fxt = new Map([[3, 2], [2, 1], [1, 3], [6, 5], [13, 7], [17, 8], [24, 9], [11, 10], [30, 11], [29, 11]]);
 ItemTipsComponentUtilTool.OXs = new Map([[ItemDefines_1.EItemId.OverPower, 4]]);
 //# sourceMappingURL=ItemTipsUtilTool.js.map

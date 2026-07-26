@@ -61,11 +61,11 @@ class SpecialTransitionView extends UiViewBase_1.UiViewBase
             }
             catch (i)
             {
-                i instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Loading", 87, "SpecialTransitionView LoadSpine 异常", i, ["error", i.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Loading", 87, "SpecialTransitionView LoadSpine 异常", ["error", i])
+                i instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Loading", 88, "SpecialTransitionView LoadSpine 异常", i, ["error", i.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Loading", 88, "SpecialTransitionView LoadSpine 异常", ["error", i])
             }
             this.nOd.PlaySpineAnimation(e, t)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Loading", 87, "SpecialTransitionView LoadSpine 配置不存在", ["id", i])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Loading", 88, "SpecialTransitionView LoadSpine 配置不存在", ["id", i])
     }
     LoadTextureBg(i)
     {
@@ -85,7 +85,7 @@ class ChildSpineView extends UiPanelBase_1.UiPanelBase
             for (let i = 0; i < r.Num(); i++)
             {
                 var s = r.Get(i);
-                s.IsA(UE.UISpineRenderable.StaticClass()) && (s = s.GetOwner().GetComponentByClass(UE.SpineSkeletonAnimationComponent.StaticClass())) && (s.SetAnimation(0, e, t), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Loading", 87, "SpecialTransitionView 播放Spine动画", ["spineName", e], ["isLoop", t])
+                s.IsA(UE.UISpineRenderable.StaticClass()) && (s = s.GetOwner().GetComponentByClass(UE.SpineSkeletonAnimationComponent.StaticClass())) && (s.SetAnimation(0, e, t), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Loading", 88, "SpecialTransitionView 播放Spine动画", ["spineName", e], ["isLoop", t])
             }
         }
     }

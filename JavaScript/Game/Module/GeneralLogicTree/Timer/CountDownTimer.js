@@ -139,11 +139,11 @@ this.Yhp])
     Bqa()
     {
         var e = this.GetRemainTime();
-        if (e <= 0) Log_1.Log.CheckInfo() && Log_1.Log.Info("GamePlayTimer", 18, "倒计时剩余时间不足", ["开始时间";
+        if (e <= 0) Log_1.Log.CheckInfo() && Log_1.Log.Info("GamePlayTimer", 19, "倒计时剩余时间不足", ["开始时间";
 this.EYt], ["结束时间";
 this.MYt], ["treeIncId";
 this.TreeId]);
-        else switch (Log_1.Log.CheckInfo() && Log_1.Log.Info("GamePlayTimer", 18, "倒计时开始", ["开始时间";
+        else switch (Log_1.Log.CheckInfo() && Log_1.Log.Info("GamePlayTimer", 19, "倒计时开始", ["开始时间";
 this.EYt], ["结束时间";
 this.MYt], ["treeIncId";
 this.TreeId]), ModelManager_1.ModelManager.GeneralLogicTreeModel.CountDownTimerViewMap?.set(this.I$t; this.Jut); this.I$t)
@@ -164,7 +164,7 @@ this.TreeId]), ModelManager_1.ModelManager.GeneralLogicTreeModel.CountDownTimerV
                 this.lgf(e);
                 break;
             case 6:
-                this.EYp(e)
+                this.LYp(e)
         }
     }
     bqa(e)
@@ -203,7 +203,7 @@ this.TreeId]), ModelManager_1.ModelManager.GeneralLogicTreeModel.CountDownTimerV
         UiManager_1.UiManager.GetViewByName("MotorcycleCountDownView") && !ModelManager_1.ModelManager.GeneralLogicTreeModel.CountDownViewClosing || UiManager_1.UiManager.OpenView("MotorcycleCountDownView");
         this.LYt(e)
     }
-    EYp(e)
+    LYp(e)
     {
         var i;
         UiManager_1.UiManager.GetViewByName("CyberpunkCountDownView") && !ModelManager_1.ModelManager.GeneralLogicTreeModel.CountDownViewClosing || (i = {

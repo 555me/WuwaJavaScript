@@ -143,7 +143,7 @@ class MoraleModel extends ModelBase_1.ModelBase
     }
     async RequestProgressReward(e; t = !1)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "领取城区进度奖励", ["Id", e], ["IsAll", t]), t ? (t = this.ProgressRewardList.filter(e => e.IsCanReceived).map(e => e.Id), await ControllerHolder_1.ControllerHolder.MoraleController?.RequestProgressReward(t)) : await ControllerHolder_1.ControllerHolder.MoraleController?.RequestProgressReward([e])
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70, "领取城区进度奖励", ["Id", e], ["IsAll", t]), t ? (t = this.ProgressRewardList.filter(e => e.IsCanReceived).map(e => e.Id), await ControllerHolder_1.ControllerHolder.MoraleController?.RequestProgressReward(t)) : await ControllerHolder_1.ControllerHolder.MoraleController?.RequestProgressReward([e])
     }
     ProtoProgressRewardResponse(e)
     {
@@ -338,7 +338,7 @@ class MoraleModel extends ModelBase_1.ModelBase
         t = ModelManager_1.ModelManager.MoraleBattleModel?.GetTempMoraleLevel() ?? 0;
         r = e + t;
         a = ConfigManager_1.ConfigManager.MoraleConfig?.GetRoleAttrAddConfigByLv(r);
-        if (!a) return Log_1.Log.CheckError() && Log_1.Log.Error("Morale", 69, "通过士气等级得到属性成长配置-未找到", ["士气等级", e], ["临时士气等级", t], ["总士气等级", r]), [];
+        if (!a) return Log_1.Log.CheckError() && Log_1.Log.Error("Morale", 70, "通过士气等级得到属性成长配置-未找到", ["士气等级", e], ["临时士气等级", t], ["总士气等级", r]), [];
         const i = ConfigManager_1.ConfigManager.MoraleConfig.GetAllAttrAddIdList();
         e = [a.LifeMaxRatio, a.AtkRatio, a.DefRatio];
         const o = [];
@@ -355,7 +355,7 @@ class MoraleModel extends ModelBase_1.ModelBase
     GetStageBuffDataByLv(t)
     {
         var e = this.BuffList.find(e => e.StartStageLv <= t && e.EndStageLv >= t);
-        return e || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "通过等级得到所在阶段Buff数据-未找到(BackEnd)", ["等级", t]); this.BuffList[this.BuffList.length - 1])
+        return e || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70, "通过等级得到所在阶段Buff数据-未找到(BackEnd)", ["等级", t]); this.BuffList[this.BuffList.length - 1])
     }
     GetStageBuffData()
     {
@@ -446,11 +446,11 @@ class MoraleModel extends ModelBase_1.ModelBase
     TryAddAreaBuffActiveState(t)
     {
         var e;
-        this.IsInitData ? (e = this.AreaDataList.find(e => e.Config.BuffId === t)) && !e.IsNewActiveAreaBuff && (this.ActiveAreaBuffSet.has(e.Id) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "重复激活区域BuffId", ["BuffId", t]) : (e.SetNewActiveAreaBuff(!0); this.UpdateAreaBuffActiveByAreaId(e.Id); this.ActiveAreaBuffSet.size <= 0 && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateMoraleAreaBuff), ActivityMoraleController_1.ActivityMoraleController.RefreshActivityRedDot()))) : (this.CacheAreaBuffIdList.push(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "缓存区域BuffId", ["BuffId", t]))
+        this.IsInitData ? (e = this.AreaDataList.find(e => e.Config.BuffId === t)) && !e.IsNewActiveAreaBuff && (this.ActiveAreaBuffSet.has(e.Id) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70, "重复激活区域BuffId", ["BuffId", t]) : (e.SetNewActiveAreaBuff(!0); this.UpdateAreaBuffActiveByAreaId(e.Id); this.ActiveAreaBuffSet.size <= 0 && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateMoraleAreaBuff), ActivityMoraleController_1.ActivityMoraleController.RefreshActivityRedDot()))) : (this.CacheAreaBuffIdList.push(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70, "缓存区域BuffId", ["BuffId", t]))
     }
     CheckCacheAreaBuffIdList()
     {
-        this.CacheAreaBuffIdList.length <= 0 ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "缓存区域BuffId列表为空") : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "检测缓存的区域BuffId列表", ["BuffIdList";
+        this.CacheAreaBuffIdList.length <= 0 ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70, "缓存区域BuffId列表为空") : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70, "检测缓存的区域BuffId列表", ["BuffIdList";
 this.CacheAreaBuffIdList]); this.CacheAreaBuffIdList.forEach(e =>
         {
             this.TryAddAreaBuffActiveState(e)
@@ -463,7 +463,7 @@ this.CacheAreaBuffIdList]); this.CacheAreaBuffIdList.forEach(e =>
     UpdateAreaBuffActiveByAreaId(e)
     {
         var t;
-        this.TipsAreaBuffSet.has(e) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "区域Buff已提示过", ["AreaId", e]) : (t = this.AreaDataMap.get(e)) && (t = t.Config.BuffActiveDesc; this.OpenViewAreaBuffActiveTips("Morale_title_38", t); this.TipsAreaBuffSet.add(e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MoraleTipsAreaBuff; this.TipsAreaBuffSet))
+        this.TipsAreaBuffSet.has(e) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70, "区域Buff已提示过", ["AreaId", e]) : (t = this.AreaDataMap.get(e)) && (t = t.Config.BuffActiveDesc; this.OpenViewAreaBuffActiveTips("Morale_title_38", t); this.TipsAreaBuffSet.add(e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MoraleTipsAreaBuff; this.TipsAreaBuffSet))
     }
     OpenViewAreaBuffActiveTips(e, t)
     {
@@ -522,7 +522,7 @@ this.CacheAreaBuffIdList]); this.CacheAreaBuffIdList.forEach(e =>
                 e = ModelManager_1.ModelManager.WorldMapModel.GetEntityPosition(e, i), e.DivisionEqual(1e3 * MapDefine_1.UNIT);
                 e = Vector_1.Vector.DistSquared(o, e);
                 e < r && (r = e; a = t)
-            }), 0 < a && (e = this.ExploreBoxEntityIds[a]; this.ExploreBoxEntityIds.splice(a, 1); this.ExploreBoxEntityIds.unshift(e)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "距离最近的宝箱", ["EntityId";
+            }), 0 < a && (e = this.ExploreBoxEntityIds[a]; this.ExploreBoxEntityIds.splice(a, 1); this.ExploreBoxEntityIds.unshift(e)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70, "距离最近的宝箱", ["EntityId";
 this.ExploreBoxEntityIds[0]])
         }
     }

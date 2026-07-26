@@ -52,7 +52,7 @@ class MotorcycleDiyRootView extends UiViewBase_1.UiViewBase
             var i = new MotorcycleTabItem_1.MotorcycleTabItem;
             return i.OnRegisterViewCallback = e =>
             {
-                e && (e.OnTabCameraClick = this.uPg; e.OnSelectItemClick = this.TDp)
+                e && (e.OnTabCameraClick = this.uPg; e.OnSelectItemClick = this.LDp)
             }, i
         };
         this.uPg = e =>
@@ -84,7 +84,7 @@ class MotorcycleDiyRootView extends UiViewBase_1.UiViewBase
         {
             this.rSf.SetEnableClick(!1)
         };
-        this.TDp = (e, t, i) =>
+        this.LDp = (e, t, i) =>
         {
             this.oSf(e, t, i)
         };

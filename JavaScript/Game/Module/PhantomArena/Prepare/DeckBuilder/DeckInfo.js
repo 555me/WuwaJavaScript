@@ -66,7 +66,7 @@ class DeckInfo
                 AddCount: r.Count,
                 CardType: r.CardType
             });
-            0 !== e && Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 43, "卡组信息深拷贝失败", ["Result", e], ["CardId", r.CardId])
+            0 !== e && Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 44, "卡组信息深拷贝失败", ["Result", e], ["CardId", r.CardId])
         }
         return s
     }

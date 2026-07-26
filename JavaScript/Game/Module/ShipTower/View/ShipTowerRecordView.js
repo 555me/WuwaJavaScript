@@ -6,10 +6,13 @@ Object.defineProperty(exports, "__esModule",
 exports.ShipTowerRecordView = void 0;
 const UE = require("ue");
 Log_1 = require("../../../../Core/Common/Log");
+TimeUtil_1 = require("../../../Common/TimeUtil");
 ConfigManager_1 = require("../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../Manager/ModelManager");
 UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
 PopupCaptionItem_1 = require("../../../Ui/Common/PopupCaptionItem");
+UiManager_1 = require("../../../Ui/UiManager");
+ShareBtnItem_1 = require("../../Photograph/View/ShareBtnItem");
 GenericLayout_1 = require("../../Util/Layout/GenericLayout");
 LoopScrollView_1 = require("../../Util/ScrollView/LoopScrollView");
 ShipTowerAreaItem_1 = require("./ShipTowerAreaItem");
@@ -26,6 +29,7 @@ class ShipTowerRecordView extends UiViewBase_1.UiViewBase
         this.iJl = void 0;
         this.LD_ = void 0;
         this.Ns_ = void 0;
+        this.s3v = void 0;
         this.UA_ = () =>
         {
             var e = new ShipTowerAreaItem_1.ShipTowerAreaItem;
@@ -42,8 +46,33 @@ class ShipTowerRecordView extends UiViewBase_1.UiViewBase
             i = this.Ns_?.GetStageGradeResIdByScore(t);
             t = void 0 !== i;
             e?.SetUIActive(t), t && (t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i); this.SetTextureByPath(t, e));
-            this.PlaySequence("Switch"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 69, "", ["SelectData";
+            this.PlaySequence("Switch");
+            this.mKi(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 70, "", ["SelectData";
 this.iJl])
+        };
+        this.azv = () =>
+        {
+            var e, i, t;
+            r = this.iJl;
+            !r || !r.RecordList || r.RecordList.length <= 0 || (t = r.RecordList.reduce((e, i) => e + i.Score, 0); e = r.RecordList.reduce((e, i) => e + i.Wave, 0); i = this.Ns_?.GetStageGradeResIdByScore(t); t = {
+                ScreenShot: !0,
+                PrepareFullScreenShot: !1,
+                IsHiddenBattleView: !1,
+                HandBookPhotoData: void 0,
+                GachaData: void 0,
+                FragmentMemory: void 0,
+                RoleSkinData: void 0,
+                ShareId: 13,
+                ShipTowerRecordShareData:
+                {
+                    AreaTitle: r.Name,
+                    TotalScore: t,
+                    TotalWave: e,
+                    GradeResId: i,
+                    RecordList: r.RecordList,
+                    DateText: TimeUtil_1.TimeUtil.DateFormat2(new Date)
+                }
+            }, UiManager_1.UiManager.OpenView("PhotoSaveView", t))
         };
         this.VSi = () =>
         {
@@ -52,12 +81,12 @@ this.iJl])
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIButtonComponent], [2, UE.UILoopScrollViewComponent], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIText], [7, UE.UIText], [8, UE.UITexture], [9, UE.UIVerticalLayout], [10, UE.UIItem]]
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIButtonComponent], [2, UE.UILoopScrollViewComponent], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIText], [7, UE.UIText], [8, UE.UITexture], [9, UE.UIVerticalLayout], [10, UE.UIItem], [11, UE.UIItem]]
     }
     Es_()
     {
         this.uA_ = ModelManager_1.ModelManager.ShipTowerModel.RecordList;
-        this.Ns_ = ModelManager_1.ModelManager.ShipTowerModel.GetEndlessStageData(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 69, "", ["DataParam";
+        this.Ns_ = ModelManager_1.ModelManager.ShipTowerModel.GetEndlessStageData(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 70, "", ["DataParam";
 this.OpenParam])
     }
     async OnBeforeStartAsync()
@@ -67,7 +96,9 @@ this.OpenParam])
         this.zJa.SetCloseCallBack(this.CloseMe.bind(this));
         this.zJa.SetHelpBtnActive(!1);
         this.PA_ = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2); this.GetItem(10).GetOwner(); this.UA_, !0);
-        this.LD_ = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(9); this.VSi), await this.PA_.RefreshByDataAsync(this.uA_);
+        this.LD_ = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(9); this.VSi);
+        this.s3v = new ShareBtnItem_1.ShareBtnItem, await this.s3v.CreateThenShowByActorAsync(this.GetItem(11).GetOwner());
+        this.s3v.SetClickCallBack(this.azv), await this.PA_.RefreshByDataAsync(this.uA_);
         this.PA_.SelectGridProxy(this.kA_());
         this.uA_.length <= 0 && this.U$l(!0)
     }
@@ -84,6 +115,11 @@ this.OpenParam])
     kA_()
     {
         return 0
+    }
+    mKi()
+    {
+        this.s3v?.SetUiActive(!!this.Ns_?.IsEndLess);
+        this.Ns_?.IsEndLess && this.s3v?.SetShareActionId(13)
     }
 }
 exports.ShipTowerRecordView = ShipTowerRecordView;

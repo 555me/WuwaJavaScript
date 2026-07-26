@@ -113,7 +113,7 @@ class ParkourController extends ControllerBase_1.ControllerBase
             }
             return e && !StringUtils_1.StringUtils.IsEmpty(e) && n.GenerateFxByPath(e), n
         }
-        Log_1.Log.CheckError() && Log_1.Log.Error("Level", 31, "[GenerateParkPointActor] 生成Actor失败")
+        Log_1.Log.CheckError() && Log_1.Log.Error("Level", 32, "[GenerateParkPointActor] 生成Actor失败")
     }
     static MatchParkourRoleConfig(e)
     {

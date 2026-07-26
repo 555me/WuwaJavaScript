@@ -89,13 +89,13 @@ let SceneItemStateAudioComponent = SceneItemStateAudioComponent_1 = class SceneI
         };
         this.Y1n = (i, t) =>
         {
-            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 39, "[StateAudioComp] [疑难杂症] AkEvent回调", ["PbDataId";
+            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 40, "[StateAudioComp] [疑难杂症] AkEvent回调", ["PbDataId";
 this.EIe?.GetPbDataId()], ["CallbackType", i]); 2 === i)
             {
                 i = t;
                 if (i?.Label)
                 {
-                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 39, "[StateAudioComp] [疑难杂症] 解析AkEvent回调", ["PbDataId";
+                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 40, "[StateAudioComp] [疑难杂症] 解析AkEvent回调", ["PbDataId";
 this.EIe?.GetPbDataId()], ["Label", i.Label]);
                     let t = void 0;
                     try
@@ -104,7 +104,7 @@ this.EIe?.GetPbDataId()], ["Label", i.Label]);
                     }
                     catch
                     {
-                        return void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 39, "[StateAudioComp] [疑难杂症] AkEvent回调解析失败", ["PbDataId";
+                        return void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 40, "[StateAudioComp] [疑难杂症] AkEvent回调解析失败", ["PbDataId";
 this.EIe?.GetPbDataId()], ["Label", i.Label]))
                     }
                     "SoundTrackingEffectNotify" === t?.MarkerType && "Start" === t.Action && EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.PlaySoundTrackEffect, t.Length)
@@ -122,12 +122,12 @@ this.EIe?.GetPbDataId()], ["Label", i.Label]))
         return this.q1n = t;
         this.EIe = this.Entity.GetComponent(0);
         this.G1n = this.q1n.AudioRangeType;
-        this.N1n = this.q1n.AkEventType, !(!this.G1n || !this.N1n) || (t = this.EIe.GetPbDataId(), Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 39, "组件配置参数缺失", ["entityId", t]), !1)
+        this.N1n = this.q1n.AkEventType, !(!this.G1n || !this.N1n) || (t = this.EIe.GetPbDataId(), Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 40, "组件配置参数缺失", ["entityId", t]), !1)
     }
     OnStart()
     {
         var t;
-        if (this.cen = this.Entity.GetComponent(148), !this.cen) return t = this.EIe.GetPbDataId(), Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 39, "StateComponent不存在", ["entityId", t]), !1;
+        if (this.cen = this.Entity.GetComponent(148), !this.cen) return t = this.EIe.GetPbDataId(), Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 40, "StateComponent不存在", ["entityId", t]), !1;
         switch (this.W1n = this.cen.StateTagId; this.N1n.Type === IComponent_1.EAkEventType.Box && this.J1n(this.N1n); this.z1n(); this.G1n)
         {
             case IComponent_1.EAudioRangeType.RangeComp:
@@ -137,7 +137,7 @@ this.EIe?.GetPbDataId()], ["Label", i.Label]))
                 this.Z1n(!0);
                 break;
             case IComponent_1.EAudioRangeType.SceneActorRefComp:
-                if (this.Men = this.Entity.GetComponent(178), !this.Men) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 39, "SceneItemReferenceComponent不存在", ["entityConfigId";
+                if (this.Men = this.Entity.GetComponent(178), !this.Men) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 40, "SceneItemReferenceComponent不存在", ["entityConfigId";
 this.EIe.GetPbDataId()]), !1;
                 this.Men.AddOnPlayerOverlapCallback(this.Q1n)
         }
@@ -212,7 +212,7 @@ this.EIe?.GetPbDataId()])
         if (this.N1n.Type === IComponent_1.EAkEventType.Point && !e.PointIds?.length)
         {
             if (!this.V1n?.IsValid())
-                if (this.e_n(), !this.V1n?.IsValid()) return o = this.EIe.GetPbDataId(), void(Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 39, "AkComponent创建失败", ["entityId", o]));
+                if (this.e_n(), !this.V1n?.IsValid()) return o = this.EIe.GetPbDataId(), void(Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 40, "AkComponent创建失败", ["entityId", o]));
             this.V1n.bEnableOcclusion = !!e.EnableOcclusion;
             var o = (0, AudioSystem_1.parseAudioEventPath)(t);
             e = AudioSystem_1.AudioSystem.PostEvent(o; this.V1n,
@@ -230,7 +230,7 @@ this.EIe?.GetPbDataId()])
         if (this.N1n.Type === IComponent_1.EAkEventType.Point && e.PointIds?.length)
         {
             if (!this.V1n?.IsValid())
-                if (this.e_n(), !this.V1n?.IsValid()) return r = this.EIe.GetPbDataId(), void(Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 39, "AkComponent创建失败", ["entityId", r]));
+                if (this.e_n(), !this.V1n?.IsValid()) return r = this.EIe.GetPbDataId(), void(Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 40, "AkComponent创建失败", ["entityId", r]));
             var o = UE.NewArray(UE.TransformDouble);
             for (const a of e.PointIds)
             {
@@ -240,12 +240,12 @@ this.EIe?.GetPbDataId()])
                 else
                 {
                     s = ModelManager_1.ModelManager.CreatureModel.GetEntityData(a);
-                    if (!s) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 39, "多点音源位置实体不存在", ["entityId", a]));
+                    if (!s) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 40, "多点音源位置实体不存在", ["entityId", a]));
                     var n, h;
                     s = s.Transform;
                     s && (n = Vector_1.Vector.Create(s.Pos?.X ?? 0, s.Pos?.Y ?? 0, s.Pos?.Z ?? 0); h = Rotator_1.Rotator.Create(s.Rot?.X ?? 0, s.Rot?.Y ?? 0, s.Rot?.Z ?? 0); s = Vector_1.Vector.Create(s.Scale?.X ?? 0, s.Scale?.Y ?? 0, s.Scale?.Z ?? 0); t = new UE.TransformDouble(h.ToUeRotator(), n.ToUeVector(), s.ToUeVector()))
                 }
-                if (!t?.IsValid()) return void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 33, "未能获取到多点音源位置实体的有效Transform", ["entityId", a]));
+                if (!t?.IsValid()) return void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 34, "未能获取到多点音源位置实体的有效Transform", ["entityId", a]));
                 o.Add(t)
             }
             this.V1n.bEnableOcclusion = !!e.EnableOcclusion;
@@ -299,9 +299,9 @@ this.EIe?.GetPbDataId()])
     }
     PostAudioBoxEvent()
     {
-        this.j1n ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 39, "[AudioBox] 播放音频盒子", ["PbDataId";
+        this.j1n ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 40, "[AudioBox] 播放音频盒子", ["PbDataId";
 this.EIe?.GetPbDataId()], ["AkEventPath";
-this.j1n]), AudioController_1.AudioController.PostEvent(this.j1n, void 0, void 0, void 0, void 0, void 0, !0)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 39, "[AudioBox] 播放音频盒子失败, 缺少对应的AkEventPath配置", ["PbDataId";
+this.j1n]), AudioController_1.AudioController.PostEvent(this.j1n, void 0, void 0, void 0, void 0, void 0, !0)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 40, "[AudioBox] 播放音频盒子失败, 缺少对应的AkEventPath配置", ["PbDataId";
 this.EIe?.GetPbDataId()])
     }
 };

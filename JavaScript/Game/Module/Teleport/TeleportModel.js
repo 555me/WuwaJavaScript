@@ -53,7 +53,6 @@ class TeleportContext
         this.tTo = void 0;
         this.shh = void 0;
         this.Seamless = !1;
-        this.ForceInGameLoadMode = !1;
         this.IsInSeamlessTeleport = !1;
         this.SeamlessConfig = void 0;
         this.UseTreadmill = !1;
@@ -88,8 +87,7 @@ class TeleportContext
         this.TransitionConfigId = e.TransitionConfigId;
         this.TransitionConfig = void 0 !== this.TransitionConfigId && 0 < this.TransitionConfigId ? TeleportModel.ParseTransitionConfig(this.TransitionConfigId) : void 0;
         this.TeleportCfgId = e.TeleportCfgId;
-        this.GameCtx = e.GameCtx, e.NeedRestoreCamera && (this.NeedRestoreCamera = e.NeedRestoreCamera);
-        this.TransitionConfig?.Type === IAction_1.ETeleportTransitionType.Seamless ? (this.SeamlessConfig = new SeamlessTravelDefine_1.SeamlessTravelContext; this.SeamlessConfig.ParseParamsByConfig(this.TransitionConfig); this.ForceInGameLoadMode = this.TransitionConfig.IsNormalStreamingLoad ?? !1; this.Seamless = !0) : e.Option?.R$s && (this.SeamlessConfig = new SeamlessTravelDefine_1.SeamlessTravelContext; this.SeamlessConfig.ParseParamsByProto(this.Option.R$s); this.ForceInGameLoadMode = this.Option.R$s.sBv ?? !1; this.Seamless = !0), void 0 !== e.NeedRequestToServer && (this.NeedRequestToServer = e.NeedRequestToServer), void 0 !== e.NeedWaitStreaming && (this.NeedWaitStreaming = e.NeedWaitStreaming), void 0 !== e.DisableAutoFade && (this.DisableAutoFade = e.DisableAutoFade), void 0 !== e.KeepCameraRelativeRotation && (this.KeepCameraRelativeRotation = e.KeepCameraRelativeRotation), void 0 !== e.KeepSpeedRelativeRotation && (this.KeepSpeedRelativeRotation = e.KeepSpeedRelativeRotation), void 0 !== e.ElevatorEntity && (this.ElevatorEntity = e.ElevatorEntity);
+        this.GameCtx = e.GameCtx, e.NeedRestoreCamera && (this.NeedRestoreCamera = e.NeedRestoreCamera), !e.Option?.R$s && this.TransitionConfig?.Type !== IAction_1.ETeleportTransitionType.Seamless || (this.Seamless = !0), void 0 !== e.NeedRequestToServer && (this.NeedRequestToServer = e.NeedRequestToServer), void 0 !== e.NeedWaitStreaming && (this.NeedWaitStreaming = e.NeedWaitStreaming), void 0 !== e.DisableAutoFade && (this.DisableAutoFade = e.DisableAutoFade), void 0 !== e.KeepCameraRelativeRotation && (this.KeepCameraRelativeRotation = e.KeepCameraRelativeRotation), void 0 !== e.KeepSpeedRelativeRotation && (this.KeepSpeedRelativeRotation = e.KeepSpeedRelativeRotation), void 0 !== e.ElevatorEntity && (this.ElevatorEntity = e.ElevatorEntity);
         this.zIo = new GameModePromise_1.GameModePromise;
         this.x$s = new GameModePromise_1.GameModePromise;
         this.eTo = new GameModePromise_1.GameModePromise;
@@ -128,6 +126,8 @@ class TeleportContext
     }
     InitSeamlessContext()
     {
+        this.SeamlessConfig = new SeamlessTravelDefine_1.SeamlessTravelContext;
+        this.TransitionConfig?.Type === IAction_1.ETeleportTransitionType.Seamless ? this.SeamlessConfig.ParseParamsByConfig(this.TransitionConfig) : this.SeamlessConfig.ParseParamsByProto(this.Option.R$s);
         this.ScreenEffectStarted = new GameModePromise_1.GameModePromise;
         this.ScreenEffectEnded = new GameModePromise_1.GameModePromise;
         this.SceneEffectStarted = new GameModePromise_1.GameModePromise;
@@ -154,7 +154,7 @@ class TeleportModel extends ModelBase_1.ModelBase
         this.Bxe = void 0;
         this.bAg = void 0;
         this.RAg = void 0;
-        this.jx0 = !1;
+        this.TB0 = !1;
         this.IFf = !0
     }
     get TeleportContext()
@@ -195,16 +195,16 @@ class TeleportModel extends ModelBase_1.ModelBase
     }
     get IsSkillBlocked()
     {
-        return this.jx0
+        return this.TB0
     }
     set IsSkillBlocked(e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 79, "设置是否禁止释放技能", ["IsSkillBlocked", e]);
-        this.jx0 = e
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 80, "设置是否禁止释放技能", ["IsSkillBlocked", e]);
+        this.TB0 = e
     }
     SetAllowTeleportByUi(e, t)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 79, "传送: 设置是否允许UI发起传送", ["AllowTeleport", e], ["Reason", t]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 80, "传送: 设置是否允许UI发起传送", ["AllowTeleport", e], ["Reason", t]);
         this.IFf = e
     }
     get AllowTeleportByUi()
@@ -242,22 +242,22 @@ class TeleportModel extends ModelBase_1.ModelBase
     }
     CreateContext(e)
     {
-        0 < this.TFf.length && Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 79, "传送: 尝试在传送过程中再次发起传送, 需要关注");
+        0 < this.TFf.length && Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 80, "传送: 尝试在传送过程中再次发起传送, 需要关注");
         e = TeleportContext.CreateContext(e);
-        return this.TFf.push(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 79, "创建上下文", ["TeleportContextId", e.TeleportContextId], ["ClientReason", e.ClientReason], ["ServerReason", e.ServerReason]), e
+        return this.TFf.push(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 80, "创建上下文", ["TeleportContextId", e.TeleportContextId], ["ClientReason", e.ClientReason], ["ServerReason", e.ServerReason]), e
     }
     RemoveContext(t)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 79, "移除上下文", ["TeleportContextId", t.TeleportContextId]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 80, "移除上下文", ["TeleportContextId", t.TeleportContextId]);
         for (let e = 0; e < this.TFf.length; e++)
             if (this.TFf[e] === t) return void this.TFf.splice(e);
-        Log_1.Log.CheckError() && Log_1.Log.Error("TeleportMisc", 79, "移除上下文失败", ["TeleportContextId", t.TeleportContextId])
+        Log_1.Log.CheckError() && Log_1.Log.Error("TeleportMisc", 80, "移除上下文失败", ["TeleportContextId", t.TeleportContextId])
     }
     static ParseTransitionConfig(t)
     {
         var e = TeleportModel.ve.get(t);
-        if (e) return Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 79, "传送过渡配置缓存命中, 直接读取缓存结果", ["ConfigId", t]), e;
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 79, "传送过渡配置JSON解析", ["ConfigId", t]);
+        if (e) return Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 80, "传送过渡配置缓存命中, 直接读取缓存结果", ["ConfigId", t]), e;
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("TeleportMisc", 80, "传送过渡配置JSON解析", ["ConfigId", t]);
         e = TeleportTransitionConfigById_1.configTeleportTransitionConfigById.GetConfig(t);
         if (e)
         {
@@ -269,11 +269,11 @@ class TeleportModel extends ModelBase_1.ModelBase
             }
             catch (e)
             {
-                e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("TeleportMisc", 79, "传送过渡配置JSON解析失败", e, ["Error", e.message], ["ConfigId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("TeleportMisc", 79, "传送过渡配置JSON解析失败", ["Error", e], ["ConfigId", t])
+                e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("TeleportMisc", 80, "传送过渡配置JSON解析失败", e, ["Error", e.message], ["ConfigId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("TeleportMisc", 80, "传送过渡配置JSON解析失败", ["Error", e], ["ConfigId", t])
             }
-            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("TeleportMisc", 79, "传送过渡配置查询失败: Data为空", ["ConfigId", t])
+            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("TeleportMisc", 80, "传送过渡配置查询失败: Data为空", ["ConfigId", t])
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("TeleportMisc", 79, "传送过渡配置查询失败: 未找到配置", ["ConfigId", t])
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("TeleportMisc", 80, "传送过渡配置查询失败: 未找到配置", ["ConfigId", t])
     }
 }(exports.TeleportModel = TeleportModel).ve = new Map;
 //# sourceMappingURL=TeleportModel.js.map

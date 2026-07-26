@@ -34,7 +34,7 @@ class LevelConditionListenerCheckSceneItemDirection extends LevelListenerBase_1.
     }
     pMm()
     {
-        this.fMm?.Valid ? EventSystem_1.EventSystem.HasWithTarget(this.fMm, EventDefine_1.EEventName.OnSceneItemRotateStopped; this.Zge) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this; this.fMm, EventDefine_1.EEventName.OnSceneItemRotateStopped; this.Zge) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 39, "实体朝向条件监听失败: 实体无效")
+        this.fMm?.Valid ? EventSystem_1.EventSystem.HasWithTarget(this.fMm, EventDefine_1.EEventName.OnSceneItemRotateStopped; this.Zge) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this; this.fMm, EventDefine_1.EEventName.OnSceneItemRotateStopped; this.Zge) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 40, "实体朝向条件监听失败: 实体无效")
     }
     OnUnListen()
     {

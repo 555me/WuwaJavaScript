@@ -11,53 +11,53 @@ class WriteLetterModel extends ModelBase_1.ModelBase
     constructor()
     {
         super(...arguments);
-        this.Fmv = new Map
+        this.VSv = new Map
     }
     SetLetterContentsFromProto(e)
     {
-        if (this.Fmv.clear(), e)
+        if (this.VSv.clear(), e)
             for (const o of e)
             {
-                var t = o.Sp0;
-                r = this.Nmv(t);
-                t = o.Mp0;
+                var t = o.Pp0;
+                r = this.HSv(t);
+                t = o.Ap0;
                 if (t)
                     for (const s of t) s && r.add(s)
             }
     }
     ResetLetterContent(e)
     {
-        this.Fmv.delete(e)
+        this.VSv.delete(e)
     }
     RecordLetterContent(e, t)
     {
         t = t.TidTalk;
-        return !!t && !(e = this.Nmv(e)).has(t) && (e.add(t), !0)
+        return !!t && !(e = this.HSv(e)).has(t) && (e.add(t), !0)
     }
     HasLetterContent(e)
     {
-        e = this.Fmv.get(e);
+        e = this.VSv.get(e);
         return !!e && 0 < e.size
     }
     GetLetterContentKeys(e)
     {
-        return this.Fmv.get(e)
+        return this.VSv.get(e)
     }
     GetLetterContentPb(e)
     {
         var t;
-        r = this.Fmv.get(e);
-        if (r && 0 !== r.size) return (t = Protocol_1.Aki.Protocol.Ip0.create()).Sp0 = e;
-        t.Mp0 = Array.from(r), t
+        r = this.VSv.get(e);
+        if (r && 0 !== r.size) return (t = Protocol_1.Aki.Protocol.Bp0.create()).Pp0 = e;
+        t.Ap0 = Array.from(r), t
     }
     OnClear()
     {
-        return this.Fmv.clear(), !0
+        return this.VSv.clear(), !0
     }
-    Nmv(e)
+    HSv(e)
     {
-        let t = this.Fmv.get(e);
-        return t || (t = new Set; this.Fmv.set(e, t)), t
+        let t = this.VSv.get(e);
+        return t || (t = new Set; this.VSv.set(e, t)), t
     }
 }
 exports.WriteLetterModel = WriteLetterModel;

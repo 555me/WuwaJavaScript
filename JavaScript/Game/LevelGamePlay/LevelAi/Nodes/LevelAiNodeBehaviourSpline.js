@@ -92,7 +92,7 @@ class LevelAiNodeBehaviourSpline extends LevelAiStandaloneNode_1.LevelAiStandalo
     {
         var a = new GameSplineComponent_1.GameSplineComponent(this.SplineId);
         if (a.Initialize())
-            if (a.Option.Type !== IComponent_1.ESplineType.LevelAI) Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 29, "[LevelAiTaskMoveWithSpline] SplineComponent配置类型不是LevelAI", ["EntityId";
+            if (a.Option.Type !== IComponent_1.ESplineType.LevelAI) Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 30, "[LevelAiTaskMoveWithSpline] SplineComponent配置类型不是LevelAI", ["EntityId";
 this.CreatureDataComponent.GetPbDataId()], ["SplineEntityId";
 this.SplineId]);
             else
@@ -113,18 +113,18 @@ this.SplineId]);
                     var p, S;
                     A = e;
                     L = a.Option.Points[e];
-                    r.push(L), (L.Actions && 0 !== L.Actions.length || A === n - 1) && (L = this.ATe(a, r, t, A, v, _), h >= t && h <= A && !i && (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelAi", 42, "选择初始的移动状态", ["EntityId";
+                    r.push(L), (L.Actions && 0 !== L.Actions.length || A === n - 1) && (L = this.ATe(a, r, t, A, v, _), h >= t && h <= A && !i && (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelAi", 43, "选择初始的移动状态", ["EntityId";
 this.CreatureDataComponent.GetPbDataId()], ["最近的点", h], ["当前状态", s]); i = !0; this.CharacterPlanComponent.WorldState.SetIntWorldState(l, s); this.CharacterPlanComponent.WorldStateProxy.SetIntWorldState(l, s)); p = new SelfVarCompareParam(l, s), (S = new LevelAiDecoratorCompareVar_1.LevelAiDecoratorCompareVar).Serialize(this.CharacterPlanComponent; this.CreatureDataComponent, "检查巡逻状态 " + s.toString(), p), L.First.Decorators.push(S), s++; p = A === n - 1 ? 0 : s; S = new SelfVarSetParam(l, p), (A = new LevelAiTaskSetVar_1.LevelAiTaskSetVar).Serialize(this.CharacterPlanComponent; this.CreatureDataComponent, "设置下个巡逻状态 " + p.toString(), S), L.Last.NextNodes.push(A), o.NextNodes.push(L.First); r = []; t = e + 1)
                 }
                 this.DTe = !0
             }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 42, "[LevelAiTaskMoveWithSpline] GameSplineComponent初始化失败", ["EntityId";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 43, "[LevelAiTaskMoveWithSpline] GameSplineComponent初始化失败", ["EntityId";
 this.CreatureDataComponent.GetPbDataId()], ["SplineEntityId";
 this.SplineId])
     }
     ATe(t, i, r, e, s, a)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelAi", 42, "生成MoveAlongStep", ["EntityId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelAi", 43, "生成MoveAlongStep", ["EntityId";
 this.CreatureDataComponent.GetPbDataId()], ["startIndex", r], ["endIndex", e]);
         var o = new LevelAiTaskMoveAlong_1.LevelAiTaskMoveAlong;
         n = (o.Serialize(this.CharacterPlanComponent; this.CreatureDataComponent; this.Description + " 样条路径" + r + "到" + e), []);

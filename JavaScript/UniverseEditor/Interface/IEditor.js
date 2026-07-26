@@ -38,12 +38,14 @@ exports.multiplyValue = null,
     {
         e.Self = "Self";
         e.ParentChild = "ParentChild";
+        e.ParentChildAndActor = "ParentChildAndActor";
         e.SizeCell = "SizeCell";
         e.WpCell = "WpCell"
     }(EEntityActorLoadMode = exports.EEntityActorLoadMode || (exports.EEntityActorLoadMode = {}));
 exports.actorLoadOptions = {
     [EEntityActorLoadMode.Self]: "实体Actor",
     [EEntityActorLoadMode.ParentChild]: "父子链相关实体",
+    [EEntityActorLoadMode.ParentChildAndActor]: "父子链实体和特定Actor",
     [EEntityActorLoadMode.SizeCell]: "周边地形内容",
     [EEntityActorLoadMode.WpCell]: "所属地块内容"
 };

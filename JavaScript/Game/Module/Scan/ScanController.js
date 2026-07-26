@@ -72,7 +72,7 @@ class ScanData
                 this.AHg.sort((t, r) => t.Distance - r.Distance);
                 for (const o of this.AHg) this.NearbyEntityQueue.Push(o)
             }
-            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 31, "ScanController.FindNearbyEntities:当前角色组件为空")
+            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 32, "ScanController.FindNearbyEntities:当前角色组件为空")
         }
     }
     IsScanComplete()
@@ -115,7 +115,7 @@ class ScanController extends ControllerBase_1.ControllerBase
         var t;
         r = new ScanData(100 * (ConfigManager_1.ConfigManager.LevelGamePlayConfig?.ScanMaxDistance ?? 0), 100 * (ConfigManager_1.ConfigManager.LevelGamePlayConfig?.ScanShowInteractionEffectMaxDistance ?? 0));
         e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        e ? (e = e.Entity?.GetComponent(1)) ? (t = ActorSystem_1.ActorSystem.Spawn(UE.BP_Fx_Scanning_C.StaticClass(), e.ActorTransform, e.Owner)) ? (t.D_K2_SetActorLocation(e.ActorLocation, !1, void 0, !1); r.ScanningEffectActor = t, r.ScanningEffectActor.StartScanEffect(), r.FindNearbyEntities(); this.xHg.set(r.Id, r); this.S6.Stop()) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 31, "ScanController.StartScan:扫描特效Actor为空") : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 31, "ScanController.StartScan:当前角色组件为空") : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 31, "ScanController.StartScan:当前编队实体为空")
+        e ? (e = e.Entity?.GetComponent(1)) ? (t = ActorSystem_1.ActorSystem.Spawn(UE.BP_Fx_Scanning_C.StaticClass(), e.ActorTransform, e.Owner)) ? (t.D_K2_SetActorLocation(e.ActorLocation, !1, void 0, !1); r.ScanningEffectActor = t, r.ScanningEffectActor.StartScanEffect(), r.FindNearbyEntities(); this.xHg.set(r.Id, r); this.S6.Stop()) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 32, "ScanController.StartScan:扫描特效Actor为空") : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 32, "ScanController.StartScan:当前角色组件为空") : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 32, "ScanController.StartScan:当前编队实体为空")
     }
     static BHg(t, r)
     {

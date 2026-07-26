@@ -73,7 +73,7 @@ class TsTaskNpcSitOnChairAndLeave extends TsTaskAbortImmediatelyBase_1.default
     }
     set Phase(t)
     {
-        this.PhaseInternal !== t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "[TsTaskNpcSitOnChairAndLeave] 切换阶段", ["Path";
+        this.PhaseInternal !== t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "[TsTaskNpcSitOnChairAndLeave] 切换阶段", ["Path";
 this.MontagePath], ["Phase", t]); this.PhaseInternal = t)
     }
     InitTsVariables()
@@ -85,9 +85,9 @@ this.MontagePath], ["Phase", t]); this.PhaseInternal = t)
         this.InitTsVariables();
         var s;
         h = t.AiController;
-        h ? (this.Entity = h.CharAiDesignComp.Entity; this.Character = this.Entity.GetComponent(3); this.MoveComp = this.Entity.GetComponent(50); this.AnimComp = this.Entity.GetComponent(192); this.MoveComp?.CharacterMovement?.IsValid() ? (h = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.TsChairEntityId); this.ChairController = h?.Entity?.GetComponent(214)?.GetSubEntityInteractLogicController(); this.ChairController && this.ChairController.IsSceneInteractionLoadCompleted() ? "" === this.TsMontagePath ? (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50, "[TsTaskNpcSitOnChairAndLeave]无效的Montage路径", ["Type";
+        h ? (this.Entity = h.CharAiDesignComp.Entity; this.Character = this.Entity.GetComponent(3); this.MoveComp = this.Entity.GetComponent(50); this.AnimComp = this.Entity.GetComponent(192); this.MoveComp?.CharacterMovement?.IsValid() ? (h = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.TsChairEntityId); this.ChairController = h?.Entity?.GetComponent(214)?.GetSubEntityInteractLogicController(); this.ChairController && this.ChairController.IsSceneInteractionLoadCompleted() ? "" === this.TsMontagePath ? (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[TsTaskNpcSitOnChairAndLeave]无效的Montage路径", ["Type";
 t.GetClass().GetName()], ["PbDataId";
-this.Character.CreatureData.GetPbDataId()]); this.FinishExecute(!0)) : (this.ChairController.Possess(this.Entity); this.ChairController.IgnoreCollision(); this.IsPossessed = !0; h = this.Character.ActorLocationProxy; s = this.ChairController.GetSitLocation(); this.ChairSitPos.Set(s.X, s.Y, h.Z); this.ChairController.GetForwardDirection().Multiply(NEARBY_CHAIR_OFFSET; this.ChairNearbyPos); this.ChairNearbyPos.AdditionEqual(s); this.Phase = 1) : this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50, "[TsTaskNpcSitOnChairAndLeave]MoveComp不合法", ["Type";
+this.Character.CreatureData.GetPbDataId()]); this.FinishExecute(!0)) : (this.ChairController.Possess(this.Entity); this.ChairController.IgnoreCollision(); this.IsPossessed = !0; h = this.Character.ActorLocationProxy; s = this.ChairController.GetSitLocation(); this.ChairSitPos.Set(s.X, s.Y, h.Z); this.ChairController.GetForwardDirection().Multiply(NEARBY_CHAIR_OFFSET; this.ChairNearbyPos); this.ChairNearbyPos.AdditionEqual(s); this.Phase = 1) : this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[TsTaskNpcSitOnChairAndLeave]MoveComp不合法", ["Type";
 t.GetClass().GetName()], ["PbDataId";
 this.Character.CreatureData.GetPbDataId()]); this.FinishExecute(!0))) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";
 t.GetClass().GetName()]); this.FinishExecute(!0))
@@ -110,7 +110,7 @@ t.GetClass().GetName()]); this.FinishExecute(!0))
                 this.Finish(!0);
                 break;
             default:
-                Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50, "[TsTaskNpcSitOnChairAndLeave] 阶段切换出错", ["CurPhase";
+                Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[TsTaskNpcSitOnChairAndLeave] 阶段切换出错", ["CurPhase";
 this.Phase])
         }
     }

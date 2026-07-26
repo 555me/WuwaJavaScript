@@ -33,7 +33,7 @@ class EntityCooldownProbability
     {
         this.AudioEventCooldownTimeMap || (this.AudioEventCooldownTimeMap = new Map);
         var i = [];
-        for (const t of this.AudioEventCooldownTimeMap) Time_1.Time.Now - t[1].Time >= Math.max(t[1].Cooldown, GameAudioController_1.CHECK_TIME_OUT_COOLDOWN_RECORD) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[EntityCooldownProbability] 记录的AudioEvent冷却时间一定时间未使用过，删除该条记录", ["EntityId";
+        for (const t of this.AudioEventCooldownTimeMap) Time_1.Time.Now - t[1].Time >= Math.max(t[1].Cooldown, GameAudioController_1.CHECK_TIME_OUT_COOLDOWN_RECORD) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[EntityCooldownProbability] 记录的AudioEvent冷却时间一定时间未使用过，删除该条记录", ["EntityId";
 this.EntityId], ["ModelId";
 this.ModelId], ["AudioEvent", t[0]], ["IntervalTime", Time_1.Time.Now - t[1].Time]), i.push(t[0]));
         for (const o of i) this.AudioEventCooldownTimeMap.delete(o);
@@ -48,13 +48,13 @@ this.ModelId], ["AudioEvent", t[0]], ["IntervalTime", Time_1.Time.Now - t[1].Tim
             {
                 var n;
                 s = o.TagProbability.Get(i);
-                if (this.TagComp.HasTag(s.GameplayTag.TagId)) return (n = this.h_l(t, s.Probability, s.CooldownTime, e, r)) && e && r && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[EntityCooldownProbability] 通过了配置的概率和CD检查", ["EntityId";
+                if (this.TagComp.HasTag(s.GameplayTag.TagId)) return (n = this.h_l(t, s.Probability, s.CooldownTime, e, r)) && e && r && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[EntityCooldownProbability] 通过了配置的概率和CD检查", ["EntityId";
 this.EntityId], ["ModelId";
 this.ModelId], ["AudioEvent", t], ["Tag", s.GameplayTag.TagName], ["Probability", s.Probability], ["CooldownTime", s.CooldownTime]), n
             }
         }
         var i = this.h_l(t, o.DefaultProbability, o.DefaultCooldownTime, e, r);
-        return i && r && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[EntityCooldownProbability] 通过了默认概率和CD检查", ["EntityId";
+        return i && r && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[EntityCooldownProbability] 通过了默认概率和CD检查", ["EntityId";
 this.EntityId], ["ModelId";
 this.ModelId], ["AudioEvent", t], ["Probability", o.DefaultProbability], ["CooldownTime", o.DefaultCooldownTime]), i
     }
@@ -62,7 +62,7 @@ this.ModelId], ["AudioEvent", t], ["Probability", o.DefaultProbability], ["Coold
     {
         this.AudioEventCooldownTimeMap || (this.AudioEventCooldownTimeMap = new Map);
         var r = this.AudioEventCooldownTimeMap.has(i) ? Time_1.Time.Now - this.AudioEventCooldownTimeMap.get(i).Time : -1;
-        e && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[EntityCooldownProbability] 更新播放记录", ["EntityId";
+        e && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[EntityCooldownProbability] 更新播放记录", ["EntityId";
 this.EntityId], ["ModelId";
 this.ModelId], ["AudioEvent", i], ["距离上一次播放", r], ["Probability", t], ["CooldownTime", o]);
         this.AudioEventCooldownTimeMap.set(i,
@@ -78,7 +78,7 @@ this.ModelId], ["AudioEvent", i], ["距离上一次播放", r], ["Probability", 
             this.AudioEventCooldownTimeMap || (this.AudioEventCooldownTimeMap = new Map);
             var n = this.AudioEventCooldownTimeMap.has(i) ? Time_1.Time.Now - this.AudioEventCooldownTimeMap.get(i).Time : -1;
             if (n < 0 || o < n) return 0 !== o && e && this.UpdateCooldownRecord(i, t, o, r), !0;
-            r && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[EntityCooldownProbability] 播放Audio不满足CD检查", ["EntityId";
+            r && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[EntityCooldownProbability] 播放Audio不满足CD检查", ["EntityId";
 this.EntityId], ["ModelId";
 this.ModelId], ["AudioEvent", i], ["CooldownTime", o], ["距离上一次播放", n])
         }
@@ -87,7 +87,7 @@ this.ModelId], ["AudioEvent", i], ["CooldownTime", o], ["距离上一次播放",
     __l(i, t; o = !0)
     {
         var e;
-        return 1 === t || 0 === t ? 1 === t : (t <= (e = Math.random()) && o && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[EntityCooldownProbability] 播放Audio不满足概率检查", ["EntityId";
+        return 1 === t || 0 === t ? 1 === t : (t <= (e = Math.random()) && o && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[EntityCooldownProbability] 播放Audio不满足概率检查", ["EntityId";
 this.EntityId], ["ModelId";
 this.ModelId], ["AudioEvent", i], ["Probability", t], ["随机数", e]), e < t)
     }

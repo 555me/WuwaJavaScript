@@ -288,7 +288,7 @@ let CharacterStatisticsComponent = CharacterStatisticsComponent_1 = class Charac
         this.zOr = (t, i) =>
         {
             var e;
-            CharacterStatisticsComponent_1.$Or && this.Entity.GetComponent(0).IsRole() && (this.jOr.get(i) && (e = this.Entity.GetComponent(0).GetRoleConfig(), Log_1.Log.CheckError()) && Log_1.Log.Error("Character", 20, "记录技能开始使用时间时有技能未执行EndSkill", ["RoleName", ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(e.Name)], ["SkillId", i]); this.jOr.set(i, Time_1.Time.NowSeconds))
+            CharacterStatisticsComponent_1.$Or && this.Entity.GetComponent(0).IsRole() && (this.jOr.get(i) && (e = this.Entity.GetComponent(0).GetRoleConfig(), Log_1.Log.CheckError()) && Log_1.Log.Error("Character", 21, "记录技能开始使用时间时有技能未执行EndSkill", ["RoleName", ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(e.Name)], ["SkillId", i]); this.jOr.set(i, Time_1.Time.NowSeconds))
         };
         this.ZOr = (e, a) =>
         {
@@ -300,7 +300,7 @@ let CharacterStatisticsComponent = CharacterStatisticsComponent_1 = class Charac
                 let i = t.SkillOperationMap.get(s);
                 i || (i = new SkillOperationRecord(CharacterStatisticsComponent_1.tkr[s]), t.SkillOperationMap.set(s, i));
                 var r = this.jOr.get(a);
-                void 0 === r ? Log_1.Log.CheckError() && Log_1.Log.Error("Test", 20, "计算出现异常 EndSkill", ["Name", t.Name], ["Id", t.EntityId], ["Map";
+                void 0 === r ? Log_1.Log.CheckError() && Log_1.Log.Error("Test", 21, "计算出现异常 EndSkill", ["Name", t.Name], ["Id", t.EntityId], ["Map";
 this.jOr]) : (e = Time_1.Time.NowSeconds - r, i.AddOptCountAndTime(e));
                 this.jOr.set(a, void 0)
             }
@@ -320,7 +320,7 @@ this.jOr]) : (e = Time_1.Time.NowSeconds - r, i.AddOptCountAndTime(e));
                     let i = t.TagOperationMap.get(e);
                     var o = n.GetEntityType();
                     h = CharacterStatisticsComponent_1.StageInfo(o);
-                    i || (i = new SkillOperationRecord(h.get(e)), t.TagOperationMap.set(e, i)), Number.isNaN(s) ? Log_1.Log.CheckError() && Log_1.Log.Error("Test", 20, "计算出现异常 OnTagChanged", ["Id";
+                    i || (i = new SkillOperationRecord(h.get(e)), t.TagOperationMap.set(e, i)), Number.isNaN(s) ? Log_1.Log.CheckError() && Log_1.Log.Error("Test", 21, "计算出现异常 OnTagChanged", ["Id";
 this.Entity.Id], ["beginTime", a], ["Map";
 this.WOr], ["TagId", e]) : i.AddOptCountAndTime(s)
                 }
@@ -417,18 +417,18 @@ this.WOr], ["TagId", e]) : i.AddOptCountAndTime(s)
                 if (e || (e = new Map, C.set(c, e)), 0 < i)
                 {
                     let t = e.get(i);
-                    t || (C = skillTypeToString[i - 1]; t = new DamageStatisticsData(c, _, C, n), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 20, "伤害记录-技能", ["伤害ID", r], ["类型", C]), e.set(i, t)), t.AddDamageValue(s.Id, a);
+                    t || (C = skillTypeToString[i - 1]; t = new DamageStatisticsData(c, _, C, n), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 21, "伤害记录-技能", ["伤害ID", r], ["类型", C]), e.set(i, t)), t.AddDamageValue(s.Id, a);
                     t.GetTargetCount() > this.pkr && (this.pkr = t.GetTargetCount())
                 }
-                else if (5 !== (ModelManager_1.ModelManager.DamageModel?.GetDamageConfigById(r)).Type) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 20, "结算ID不在幻象表中", ["结算ID", r], ["子弹ID", o], ["buffID", h]);
+                else if (5 !== (ModelManager_1.ModelManager.DamageModel?.GetDamageConfigById(r)).Type) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 21, "结算ID不在幻象表中", ["结算ID", r], ["子弹ID", o], ["buffID", h]);
                 else
                 {
                     let t = e.get(6);
-                    t || (t = new DamageStatisticsData(c, _, skillTypeToString[6], n), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 20, "伤害记录-技能", ["伤害ID", r], ["类型", "声骸技能"]), e.set(6, t)), t.AddDamageValue(s.Id, a);
+                    t || (t = new DamageStatisticsData(c, _, skillTypeToString[6], n), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 21, "伤害记录-技能", ["伤害ID", r], ["类型", "声骸技能"]), e.set(6, t)), t.AddDamageValue(s.Id, a);
                     t.GetTargetCount() > this.pkr && (this.pkr = t.GetTargetCount())
                 }
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Test", 20, "获取不到roleData", ["roleId", t])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Test", 21, "获取不到roleData", ["roleId", t])
         }
     }
     static fkr(e, t, a, i, s)
@@ -451,9 +451,9 @@ this.WOr], ["TagId", e]) : i.AddOptCountAndTime(s)
                     i || (i = new DamageStatisticsData(n, o, attackTypeToString[r.Type], s), t.set(r.Type, i)), i.AddDamageValue(a.Id, e);
                     this.vkr < i.GetTargetCount() && (this.vkr = i.GetTargetCount())
                 }
-                else Log_1.Log.CheckError() && Log_1.Log.Error("Test", 20, "获取不到roleData", ["roleId", t])
+                else Log_1.Log.CheckError() && Log_1.Log.Error("Test", 21, "获取不到roleData", ["roleId", t])
             }
-            else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 20, "伤害表中找不到id", ["伤害Id", i])
+            else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 21, "伤害表中找不到id", ["伤害Id", i])
         }
     }
     static ExportStatisticsBySkillType()
@@ -537,7 +537,7 @@ this.WOr], ["TagId", e]) : i.AddOptCountAndTime(s)
     JOr(t)
     {
         var i;
-        CharacterStatisticsComponent_1.Tkr.has(t) && (this.KOr.get(t) && (i = this.Entity.GetComponent(0).GetRoleConfig(), Log_1.Log.CheckError()) && Log_1.Log.Error("Character", 20, "记录移动开始时间时有未执行OnMoveStateEnd", ["RoleName", ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(i.Name)], ["State", t]); this.KOr.set(t, Time_1.Time.NowSeconds))
+        CharacterStatisticsComponent_1.Tkr.has(t) && (this.KOr.get(t) && (i = this.Entity.GetComponent(0).GetRoleConfig(), Log_1.Log.CheckError()) && Log_1.Log.Error("Character", 21, "记录移动开始时间时有未执行OnMoveStateEnd", ["RoleName", ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(i.Name)], ["State", t]); this.KOr.set(t, Time_1.Time.NowSeconds))
     }
     YOr(e)
     {
@@ -549,7 +549,7 @@ this.WOr], ["TagId", e]) : i.AddOptCountAndTime(s)
             i || (i = new SkillOperationRecord(CharacterStatisticsComponent_1.Tkr.get(e)), t.MoveOperationMap.set(e, i));
             var s;
             r = this.KOr.get(e);
-            void 0 === r ? Log_1.Log.CheckError() && Log_1.Log.Error("Test", 20, "计算出现异常 OnMoveStateEnd", ["Name", t.Name], ["Id", t.EntityId], ["Map";
+            void 0 === r ? Log_1.Log.CheckError() && Log_1.Log.Error("Test", 21, "计算出现异常 OnMoveStateEnd", ["Name", t.Name], ["Id", t.EntityId], ["Map";
 this.KOr]) : (s = Time_1.Time.NowSeconds - r, i.AddOptCountAndTime(s));
             this.KOr.set(e, void 0)
         }
@@ -568,7 +568,7 @@ this.KOr]) : (s = Time_1.Time.NowSeconds - r, i.AddOptCountAndTime(s));
                 var i = this.Entity.GetComponent(0).GetEntityType();
                 i = CharacterStatisticsComponent_1.StageInfo(i);
                 if (i)
-                    for (var [e] of i) t.HasTag(e) && (this.UWi(e, !0), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Test", 20, "InitStageBeginTime", ["Id";
+                    for (var [e] of i) t.HasTag(e) && (this.UWi(e, !0), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Test", 21, "InitStageBeginTime", ["Id";
 this.Entity.Id], ["TagId", e])
             }
         }

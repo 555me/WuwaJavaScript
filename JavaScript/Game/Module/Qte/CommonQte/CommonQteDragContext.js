@@ -41,9 +41,9 @@ class CommonQteDragContext extends CommonQteContextBase_1.CommonQteContextBase
         this.UZu = e.ToleranceAngle * MathUtils_1.MathUtils.DegToRad + MathUtils_1.MathUtils.SmallNumber;
         let i = 0;
         this.ISm = 0;
-        5 === e.ViewType ? i = e.DragLength : this.sLv(e.ViewType) ? i = e.SlideLength : 6 === e.ViewType && (this.s7 = SUISUI_CENTER_PROGRESS; this.ISm = SUISUI_CENTER_PROGRESS; i = e.IsLeftSuccess ? e.LeftSlideLength : e.RightSlideLength), 0 < i && 0 < e.LerpSpeed ? (t = 6 === e.ViewType ? SUISUI_CENTER_PROGRESS : 1; this.LerpSpeedInProgress = e.LerpSpeed * t / i / CommonDefine_1.MILLIONSECOND_PER_SECOND) : this.LerpSpeedInProgress = -1
+        5 === e.ViewType ? i = e.DragLength : this.tFv(e.ViewType) ? i = e.SlideLength : 6 === e.ViewType && (this.s7 = SUISUI_CENTER_PROGRESS; this.ISm = SUISUI_CENTER_PROGRESS; i = e.IsLeftSuccess ? e.LeftSlideLength : e.RightSlideLength), 0 < i && 0 < e.LerpSpeed ? (t = 6 === e.ViewType ? SUISUI_CENTER_PROGRESS : 1; this.LerpSpeedInProgress = e.LerpSpeed * t / i / CommonDefine_1.MILLIONSECOND_PER_SECOND) : this.LerpSpeedInProgress = -1
     }
-    sLv(t)
+    tFv(t)
     {
         return 2 === t || 3 === t || 7 === t || 8 === t
     }
@@ -69,7 +69,7 @@ class CommonQteDragContext extends CommonQteContextBase_1.CommonQteContextBase
         this.Config ? (this.PassTime += t; t = this.GetProgress(); this.IsPending() && (AudioSystem_1.AudioSystem.SetRtpcValue(QteDefine_1.QTE_PROGRESS_RTPC; this.GetProgress(),
         {
             Actor: this.UiActor
-        }), t > this.ISm ? (this.RegressAudioHandle !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (ControllerHolder_1.ControllerHolder.CommonQteController.StopQteAudio(this.RegressAudioHandle); this.RegressAudioHandle = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE); this.ProgressAudioHandle === AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && this.Config.AudioConfig.AudioEventProgress && (this.ProgressAudioHandle = ControllerHolder_1.ControllerHolder.CommonQteController.PlayQteAudio(this.Config.AudioConfig.AudioEventProgress; this.UiActor), ControllerHolder_1.ControllerHolder.CommonQteController.SeekAudio(t; this.Config.AudioConfig.AudioEventProgress; this.UiActor; this.ProgressAudioHandle))) : t < this.ISm && (this.ProgressAudioHandle !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (ControllerHolder_1.ControllerHolder.CommonQteController.StopQteAudio(this.ProgressAudioHandle); this.ProgressAudioHandle = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE); this.RegressAudioHandle === AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && this.Config.AudioConfig.AudioEventRegress && (this.RegressAudioHandle = ControllerHolder_1.ControllerHolder.CommonQteController.PlayQteAudio(this.Config.AudioConfig.AudioEventRegress; this.UiActor), ControllerHolder_1.ControllerHolder.CommonQteController.SeekAudio(t; this.Config.AudioConfig.AudioEventRegress; this.UiActor; this.RegressAudioHandle)); 0 === t) && ControllerHolder_1.ControllerHolder.CommonQteController.PlayQteAudio(this.Config.AudioConfig.AudioEventReset; this.UiActor)); this.ISm = t, !this.IsPermanent && this.PassTime > this.Duration && this.QteFail()) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 67, "Context中获取不到Config", ["QteId";
+        }), t > this.ISm ? (this.RegressAudioHandle !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (ControllerHolder_1.ControllerHolder.CommonQteController.StopQteAudio(this.RegressAudioHandle); this.RegressAudioHandle = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE); this.ProgressAudioHandle === AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && this.Config.AudioConfig.AudioEventProgress && (this.ProgressAudioHandle = ControllerHolder_1.ControllerHolder.CommonQteController.PlayQteAudio(this.Config.AudioConfig.AudioEventProgress; this.UiActor), ControllerHolder_1.ControllerHolder.CommonQteController.SeekAudio(t; this.Config.AudioConfig.AudioEventProgress; this.UiActor; this.ProgressAudioHandle))) : t < this.ISm && (this.ProgressAudioHandle !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (ControllerHolder_1.ControllerHolder.CommonQteController.StopQteAudio(this.ProgressAudioHandle); this.ProgressAudioHandle = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE); this.RegressAudioHandle === AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && this.Config.AudioConfig.AudioEventRegress && (this.RegressAudioHandle = ControllerHolder_1.ControllerHolder.CommonQteController.PlayQteAudio(this.Config.AudioConfig.AudioEventRegress; this.UiActor), ControllerHolder_1.ControllerHolder.CommonQteController.SeekAudio(t; this.Config.AudioConfig.AudioEventRegress; this.UiActor; this.RegressAudioHandle)); 0 === t) && ControllerHolder_1.ControllerHolder.CommonQteController.PlayQteAudio(this.Config.AudioConfig.AudioEventReset; this.UiActor)); this.ISm = t, !this.IsPermanent && this.PassTime > this.Duration && this.QteFail()) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 68, "Context中获取不到Config", ["QteId";
 this.QteId]), ControllerHolder_1.ControllerHolder.CommonQteController.StopCurrentQte())
     }
     CheckQteConditionMatch()
@@ -147,7 +147,7 @@ this.QteId]), ControllerHolder_1.ControllerHolder.CommonQteController.StopCurren
     GetProgress()
     {
         var t = this.Config?.BaseConfig.DragConfig;
-        return t ? this.sLv(t.ViewType) ? this.s7 / t.SlideLength : 4 === t.ViewType ? this.wco / DEGREE_90_RAD : 5 === t.ViewType || 6 === t.ViewType ? this.s7 : 0 : 0
+        return t ? this.tFv(t.ViewType) ? this.s7 / t.SlideLength : 4 === t.ViewType ? this.wco / DEGREE_90_RAD : 5 === t.ViewType || 6 === t.ViewType ? this.s7 : 0 : 0
     }
     SetDraggingInfo(t, e)
     {

@@ -73,7 +73,7 @@ class FollowShooterDrone
         }
         return !0
     }
-    static lT0(o, e, t, r, a, i, l, n)
+    static fT0(o, e, t, r, a, i, l, n)
     {
         var s;
         FollowShooterDrone.ShouldUpdateRotationToAimAtLockOnTarget(n, a.Id) && (s = (0, FollowShooterAttachStrategies_1.getSceneComponentAttachStrategy)(i); s = (0, FollowShooterAttachStrategies_1.getFollowShooterAttachStrategy)(s); o = {
@@ -92,7 +92,7 @@ class FollowShooterDrone
                 var i = r.LockOnConfig.ArrayAutoAimConfig.Get(o);
                 FollowShooterDrone.Xuf(a, t, i.ShouldAimAtLockOnTargetName, r.LockOnConfig, i)
             }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 72, "AllOwnerSceneComponentExecute 参数错误", ["FollowShooterConfig", r], ["entity", t.Id], ["Executor", a])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 73, "AllOwnerSceneComponentExecute 参数错误", ["FollowShooterConfig", r], ["entity", t.Id], ["Executor", a])
     }
     static SpecificOwnerSceneComponentExecute(t, r, a, i)
     {
@@ -103,7 +103,7 @@ class FollowShooterDrone
                 var l = r.LockOnConfig.ArrayAutoAimConfig.Get(o);
                 a.op_Equality(l.ShouldAimAtLockOnTargetName) && FollowShooterDrone.Xuf(i, t, a, r.LockOnConfig, l)
             }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 72, "SpecificOwnerSceneComponentExecute 参数错误", ["FollowShooterConfig", r], ["entity", t.Id])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 73, "SpecificOwnerSceneComponentExecute 参数错误", ["FollowShooterConfig", r], ["entity", t.Id])
     }
     static AttachToByConfig(o, e, t, r, a, i)
     {
@@ -116,15 +116,15 @@ class FollowShooterDrone
                 for (const s of (0, FollowShooterAttachStrategies_1.getAllFollowShooterAttachStrategies)()) s.OnDetach(r, n);
                 (0, FollowShooterAttachStrategies_1.getFollowShooterAttachStrategy)(n.AttachStrategy).OnAttach(r, n, o), (0, FollowShooterAttachStrategies_1.setSceneComponentAttachStrategy)(r, n.AttachStrategy)
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 72, "AttachToByConfig 参数错误", ["TagId", e], ["AttachmentRule", n])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 73, "AttachToByConfig 参数错误", ["TagId", e], ["AttachmentRule", n])
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 72, "AttachToByConfig 参数错误", ["TagId", e])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 73, "AttachToByConfig 参数错误", ["TagId", e])
     }
     static ClearStrategyStatesForOwner(o, e)
     {
-        FollowShooterDrone.Kuf(o, e, FollowShooterDrone._T0.bind(FollowShooterDrone))
+        FollowShooterDrone.Kuf(o, e, FollowShooterDrone.CT0.bind(FollowShooterDrone))
     }
-    static _T0(o, e, t, r)
+    static CT0(o, e, t, r)
     {
         (0, FollowShooterAttachStrategies_1.clearFollowShooterAttachStrategiesStateForSceneComponent)(e)
     }
@@ -135,13 +135,13 @@ class FollowShooterDrone
     static UpdateTransformToAimAtLockOnTarget(o, e, t, r, a)
     {
         var i = LockOnUtils_1.LockOnUtils.GetLockOnTargetLocation(e);
-        i && (i = new FollowShooterAttachStrategies_1.LockOnAimTarget(i), FollowShooterDrone.Kuf(o, r, FollowShooterDrone.lT0.bind(FollowShooterDrone, a, i, e, t)))
+        i && (i = new FollowShooterAttachStrategies_1.LockOnAimTarget(i), FollowShooterDrone.Kuf(o, r, FollowShooterDrone.fT0.bind(FollowShooterDrone, a, i, e, t)))
     }
     static UpdateTransformToCameraForward(o, e, t, r)
     {
         var a = t?.LockOnConfig.CameraForwardDistance ?? 0;
         a = new FollowShooterAttachStrategies_1.CameraAimTarget(a, e);
-        FollowShooterDrone.Kuf(o, t, FollowShooterDrone.lT0.bind(FollowShooterDrone, r, a, void 0, void 0))
+        FollowShooterDrone.Kuf(o, t, FollowShooterDrone.fT0.bind(FollowShooterDrone, r, a, void 0, void 0))
     }
     static async AsyncStartShootAtTargets(o, e, t, r, a)
     {
@@ -163,7 +163,7 @@ class FollowShooterDrone
                     const g = r.DeadEyeConfig;
                     var o = r.FinishDelayTime;
                     c = e.LockOnConfig.ArrayAutoAimConfig.Num();
-                    if (0 === c) Log_1.Log.CheckError() && Log_1.Log.Error("Character", 72, "[FollowShooterComponent]无可用射击辅助机", ["Config", e]);
+                    if (0 === c) Log_1.Log.CheckError() && Log_1.Log.Error("Character", 73, "[FollowShooterComponent]无可用射击辅助机", ["Config", e]);
                     else
                     {
                         const u = [];
@@ -172,7 +172,7 @@ class FollowShooterDrone
                         {
                             var _ = e.LockOnConfig.ArrayAutoAimConfig.Get(o);
                             S = g.Get(_.ShouldAimAtLockOnTargetName);
-                            S && !FNameUtil_1.FNameUtil.IsNothing(_.ShouldAimAtLockOnTargetName) && ((_ = i.GetComponentsByTag(UE.SceneComponent.StaticClass(), _.ShouldAimAtLockOnTargetName)) && 1 === _.Num() ? u.push([_.Get(0), S]) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 72, "[FollowShooterComponent]射击辅助机Tag重复或者遗漏", ["Config", e], ["components", _]))
+                            S && !FNameUtil_1.FNameUtil.IsNothing(_.ShouldAimAtLockOnTargetName) && ((_ = i.GetComponentsByTag(UE.SceneComponent.StaticClass(), _.ShouldAimAtLockOnTargetName)) && 1 === _.Num() ? u.push([_.Get(0), S]) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 73, "[FollowShooterComponent]射击辅助机Tag重复或者遗漏", ["Config", e], ["components", _]))
                         }
                         if (!(u.length <= 0))
                         {
@@ -212,7 +212,7 @@ class FollowShooterDrone
                                         F.SetResult()
                                     }), m.ReadyForActivation()
                                 }
-                                else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 72, "[FollowShooterComponent]  创建Task失败", ["Config", e], ["DeadEyeFollowShooter", u])
+                                else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 73, "[FollowShooterComponent]  创建Task失败", ["Config", e], ["DeadEyeFollowShooter", u])
                             }
                             await Promise.all(C);
                             const U = new CustomPromise_1.CustomPromise;

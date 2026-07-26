@@ -81,7 +81,7 @@ let CharacterTimeScaleComponent = class CharacterTimeScaleComponent extends Pawn
             Actor: s
         }), n < AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD && this.LastAkTimeScale >= AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD ? AudioSystem_1.AudioSystem.PostEvent("time_scale_pause", s) : n >= AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD && this.LastAkTimeScale < AudioDefine_1.ENTITY_TIMESCALE_PAUSE_THRESHOLD && AudioSystem_1.AudioSystem.PostEvent("time_scale_resume", s));
         this.LastAkTimeScale = n;
-        this.LastAkCompTimeScale = r, t !== this.TimeScaleInternal && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 19, "实体流速变化", ["entityId";
+        this.LastAkCompTimeScale = r, t !== this.TimeScaleInternal && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 20, "实体流速变化", ["entityId";
 this.Entity.Id], ["newScale", t], ["oldScale";
 this.TimeScaleInternal], ["sourceType", i]); this.TimeScaleInternal = t, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitTimeScale, t, i); this.Entity.SetTimeDilation(this.TimeDilation))
     }

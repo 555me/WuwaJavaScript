@@ -120,13 +120,13 @@ class ManipulateConfig extends ConfigBase_1.ConfigBase
     {
         var a = DataTableUtil_1.DataTableUtil.GetDataTableRowFromName(11, t);
         if (a) return this.Dnr(a.ManipulatePoints, a.Duration, e);
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 31, "加载失败，Manipulate Precast表中没有该项", ["Row Name", t])
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 32, "加载失败，Manipulate Precast表中没有该项", ["Row Name", t])
     }
     GetItemLineValue(t, e)
     {
         var a = DataTableUtil_1.DataTableUtil.GetDataTableRowFromName(10, t);
         if (a) return this.Dnr(a.ManipulatePoints, a.Duration, e);
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 31, "加载失败，Manipulate Item表中没有该项", ["Row Name", t])
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 32, "加载失败，Manipulate Item表中没有该项", ["Row Name", t])
     }
     Dnr(t, e, a)
     {

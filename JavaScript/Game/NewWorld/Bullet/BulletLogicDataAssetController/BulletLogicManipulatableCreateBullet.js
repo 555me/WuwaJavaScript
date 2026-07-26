@@ -38,7 +38,6 @@ class BulletLogicManipulatableCreateBullet extends BulletLogicController_1.Bulle
                         ParentVictimId: e?.Id,
                         ParentTargetId: l.Target?.Id,
                         ParentId: this.Bullet.Id,
-                        DtType: l.BulletInitParams.DtType,
                         BattleContext: l.BulletInitParams.BattleContext,
                         ParentIds: void 0
                     }, a)

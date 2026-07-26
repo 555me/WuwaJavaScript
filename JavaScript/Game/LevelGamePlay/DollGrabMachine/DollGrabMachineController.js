@@ -23,7 +23,6 @@ GlobalData_1 = require("../../GlobalData");
 ControllerHolder_1 = require("../../Manager/ControllerHolder");
 ModelManager_1 = require("../../Manager/ModelManager");
 ConfirmBoxDefine_1 = require("../../Module/ConfirmBox/ConfirmBoxDefine");
-HelpController_1 = require("../../Module/Help/HelpController");
 TsInteractionUtils_1 = require("../../Module/Interaction/TsInteractionUtils");
 InputMappingsDefine_1 = require("../../Ui/InputDistribute/InputMappingsDefine");
 UiManager_1 = require("../../Ui/UiManager");
@@ -32,7 +31,7 @@ class DollGrabMachineController extends ControllerBase_1.ControllerBase
 {
     static get IsGameplayReady()
     {
-        return this.MU0
+        return this.eD0
     }
     static get IsEndlessMode()
     {
@@ -60,7 +59,7 @@ class DollGrabMachineController extends ControllerBase_1.ControllerBase
     }
     static get IsDangerousCountdown()
     {
-        return this.Q1v
+        return this.Pmv
     }
     static get EndlessRewardData()
     {
@@ -72,21 +71,21 @@ class DollGrabMachineController extends ControllerBase_1.ControllerBase
     }
     static OnInit()
     {
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("DollGrabMachine", 93, "[DollGrabMachineController] 初始化"), ModelManager_1.ModelManager.DollGrabModel.LoadDollGrabMachineGlobalConfig();
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("DollGrabMachine", 94, "[DollGrabMachineController] 初始化"), ModelManager_1.ModelManager.DollGrabModel.LoadDollGrabMachineGlobalConfig();
         this.PauseTick(), !0
     }
     static RegisterDollGrabMachine(e)
     {
-        this.C10.has(e) || (this.C10.add(e), ModelManager_1.ModelManager.DollGrabModel.LoadDollGrabClawSequence(this.p10))
+        this.I10.has(e) || (this.I10.add(e), ModelManager_1.ModelManager.DollGrabModel.LoadDollGrabClawSequence(this.T10))
     }
     static UnregisterDollGrabMachine(e)
     {
-        this.C10.has(e) && (this.C10.delete(e); this.Dhp === e && this.pwv && this.PreExitDollGrabMachine("Exception"); 0 === this.C10.size) && (ModelManager_1.ModelManager.DollGrabModel.DollGrabClawSequence = void 0)
+        this.I10.has(e) && (this.I10.delete(e); this.Dhp === e && this.RNv && this.PreExitDollGrabMachine("Exception"); 0 === this.I10.size) && (ModelManager_1.ModelManager.DollGrabModel.DollGrabClawSequence = void 0)
     }
     static StartDollGrabMachine(e)
     {
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.TargetDollGrabMachineId);
-        t && t.Entity ? (this.Dhp = t.Entity.GetComponent(374); this.Dhp ? (EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.RemoveEntity; this.Sxv) || EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.RemoveEntity; this.Sxv), t.Entity.GetComponent(219) ? (this.Dhp.StartDissolve(), TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("DollGrabMachineView"); this.IsEndlessMode && ControllerHolder_1.ControllerHolder.GuideController.TryStartGuide(DollGrabDefine_1.GUIDE_GROUP_ID_ENDLESS_MODE) ? (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GuideGroupFinished; this.dDe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GuideGroupBreak; this.dDe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GuideGroupRest; this.dDe)) : this.dDe(DollGrabDefine_1.GUIDE_GROUP_ID_ENDLESS_MODE), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnTeamLivingStateChange; this.t$s) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTeamLivingStateChange; this.t$s)) : Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 93, "[StartDollGrabMachineInternal] 娃娃机实体没有SceneItemActorComponent组件")) : Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 93, "[StartDollGrabMachine] 娃娃机实体没有SceneItemDollGrabMachineComponent组件", ["entityId", e.TargetDollGrabMachineId])) : Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 93, "[StartDollGrabMachine] 娃娃机实体不存在", ["entityId", e.TargetDollGrabMachineId])
+        t && t.Entity ? (this.Dhp = t.Entity.GetComponent(374); this.Dhp ? (EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.RemoveEntity; this.NZv) || EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.RemoveEntity; this.NZv), t.Entity.GetComponent(219) ? (this.Dhp.StartDissolve(), TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("DollGrabMachineView"), UiManager_1.UiManager.OpenView("DollGrabMachineView"); t = this.Dhp.Entity.GetComponent(0).GetPbDataId(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachineGameplayStateChanged, t, !0), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnTeamLivingStateChange; this.t$s) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTeamLivingStateChange; this.t$s)) : Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 94, "[StartDollGrabMachineInternal] 娃娃机实体没有SceneItemActorComponent组件")) : Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 94, "[StartDollGrabMachine] 娃娃机实体没有SceneItemDollGrabMachineComponent组件", ["entityId", e.TargetDollGrabMachineId])) : Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 94, "[StartDollGrabMachine] 娃娃机实体不存在", ["entityId", e.TargetDollGrabMachineId])
     }
     static RegisterTick(e)
     {
@@ -103,7 +102,7 @@ class DollGrabMachineController extends ControllerBase_1.ControllerBase
     static OnTick(e)
     {
         super.OnTick(e);
-        this.MU0 && (this.mLp -= e; this.EU0 -= e; this.EU0 < 0 && (this.EU0 = 0); this.mLp <= 0 ? this.PreExitDollGrabMachine("TimeUp") : (this.mLp < ModelManager_1.ModelManager.DollGrabModel.DangerousCountdown && !this.IsDangerousCountdown && (this.X1v(!0); this.Q1v = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachineDangerousCountdown, !0)); this.mLp >= ModelManager_1.ModelManager.DollGrabModel.DangerousCountdown && this.IsDangerousCountdown && (this.X1v(!1); this.Q1v = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachineDangerousCountdown, !1))));
+        this.eD0 && (this.mLp -= e; this.tD0 -= e; this.tD0 < 0 && (this.tD0 = 0); this.mLp <= 0 ? this.PreExitDollGrabMachine("TimeUp") : (this.mLp < ModelManager_1.ModelManager.DollGrabModel.DangerousCountdown && !this.IsDangerousCountdown && (this.Amv(!0); this.Pmv = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachineDangerousCountdown, !0)); this.mLp >= ModelManager_1.ModelManager.DollGrabModel.DangerousCountdown && this.IsDangerousCountdown && (this.Amv(!1); this.Pmv = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachineDangerousCountdown, !1))));
         for (const t of this.CLp) t.ExecuteTick(e)
     }
     static OnClickMoveInput(e, t)
@@ -131,7 +130,7 @@ class DollGrabMachineController extends ControllerBase_1.ControllerBase
                 case "向右移动":
                     this.Dhp.ClawMoveDirection.X += 1
             }
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("DollGrabMachine", 93, "[OnClickMoveInput] 按下按键", ["name", e], ["actionType", t], ["PressedKey", Array.from(this.ESm)], ["ClawMoveDirection.X";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("DollGrabMachine", 94, "[OnClickMoveInput] 按下按键", ["name", e], ["actionType", t], ["PressedKey", Array.from(this.ESm)], ["ClawMoveDirection.X";
 this.Dhp.ClawMoveDirection.X], ["ClawMoveDirection.Y";
 this.Dhp.ClawMoveDirection.Y])
         }
@@ -142,17 +141,17 @@ this.Dhp.ClawMoveDirection.Y])
     }
     static IsAllowMoveInput()
     {
-        return this.MU0 && void 0 !== this.Dhp
+        return this.eD0 && void 0 !== this.Dhp
     }
     static OnClickStart()
     {
         var e;
-        !this.pct && this.Dhp && ((e = Protocol_1.Aki.Protocol.K30.create()).ox0 = this.Dhp.Entity.GetComponent(0).GetCreatureDataId(); this.pct = !0, Net_1.Net.Call(28692, e; e =>
+        !this.pct && this.Dhp && ((e = Protocol_1.Aki.Protocol.R40.create()).Ox0 = this.Dhp.Entity.GetComponent(0).GetCreatureDataId(); this.pct = !0, Net_1.Net.Call(22299, e; e =>
         {
             if (this.pct = !1, void 0 !== e) switch (e.Q4n)
             {
                 case Protocol_1.Aki.Protocol.Q4n.KRs:
-                    this.pwv = !0;
+                    this.RNv = !0;
                     this.IsEndlessMode || AudioSystem_1.AudioSystem.PostEvent("play_interact_crane_game_ui_insert_coin_01"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachineStartCoolDown; this.Uhp);
                     break;
                 case Protocol_1.Aki.Protocol.Q4n.Proto_ErrNotEnoughItem:
@@ -160,48 +159,45 @@ this.Dhp.ClawMoveDirection.Y])
                     t.FunctionMap.set(1, () =>
                     {
                         this.PreExitDollGrabMachine("Exit")
-                    }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t), Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 93, "[StartDollGrabMachine] 玩家贝币不足");
+                    }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t), Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 94, "[StartDollGrabMachine] 玩家贝币不足");
                     break;
                 default:
-                    Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 93, "[StartDollGrabMachine] 开启玩法请求失败", ["errorCode", e.Q4n])
+                    Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 94, "[StartDollGrabMachine] 开启玩法请求失败", ["errorCode", e.Q4n])
             }
         }))
     }
     static OnClickGrab()
     {
-        this.MU0 && this.Dhp && 0 === this.Dhp.ClawState?.ClawState && (AudioSystem_1.AudioSystem.PostEvent("play_nteract_crane_game_crane_open"); this.Dhp.ChangeClawState(3))
+        this.eD0 && this.Dhp && 0 === this.Dhp.ClawState?.ClawState && (AudioSystem_1.AudioSystem.PostEvent("play_nteract_crane_game_crane_open"); this.Dhp.ChangeClawState(3))
     }
     static PreExitDollGrabMachine(t; e = !1)
     {
-        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("DollGrabMachine", 93, "[DollGrabMachine] 准备退出玩法", ["reason", t], ["isRequesting";
-this.pct], ["isGameplayReadyInternal";
-this.MU0]); this.pct || !this.Dhp) this.pct && this.Dhp && (this.gkv = t);
-        else if (this.MU0 || this.pwv)
-        {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("DollGrabMachine", 93, "[DollGrabMachine] 退出玩法", ["reason", t]);
-            const i = () =>
+        if (!this.pct && this.Dhp)
+            if (this.eD0 || this.RNv)
             {
-                var e = Protocol_1.Aki.Protocol._10.create();
-                e.ox0 = this.Dhp.Entity.GetComponent(0).GetCreatureDataId();
-                this.pct = !0, Net_1.Net.Call(24221, e; e =>
+                const i = () =>
                 {
-                    this.pct = !1, void 0 !== e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 93, "[OnClickEsc] Proto_DollGrabStopRequest", ["errorCode", e.Q4n]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DollGrabMachine", 93, "[DollGrabMachine] 退出玩法成功", ["reason", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachineEnd, t); this.Dhp?.OnStopDollGrabMachine(e); this.MU0 = !1; this.ESm.clear(); this.mLp = 0; this.gLp = 0; this.EU0 = 0; this.pwv = !1; this.gkv = void 0; this.X1v(!1); this.Q1v = !1, "Exception" === t) && this.ExitDollGrabMachine()
-                })
-            };
-            e ? (this.pct = !0, (e = Protocol_1.Aki.Protocol.L_0.create()).ox0 = this.Dhp.Entity.GetComponent(0).GetCreatureDataId(), Net_1.Net.Call(29108, e; e =>
-            {
-                this.pct = !1, void 0 !== e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 93, "[PauseDollGrabMachine] Proto_DollGrabPauseEndRequest fail", ["errorCode", e.Q4n]) : (this.ResumeTick(); this.Dhp.ResumeDollGrabMachine(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachineResume), i()))
-            })) : i()
-        }
+                    var e = Protocol_1.Aki.Protocol.C10.create();
+                    e.Ox0 = this.Dhp.Entity.GetComponent(0).GetCreatureDataId();
+                    this.pct = !0, Net_1.Net.Call(18711, e; e =>
+                    {
+                        this.pct = !1, void 0 !== e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 94, "[OnClickEsc] Proto_DollGrabStopRequest", ["errorCode", e.Q4n]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachineEnd, t); this.Dhp?.OnStopDollGrabMachine(e); this.eD0 = !1; this.ESm.clear(); this.mLp = 0; this.gLp = 0; this.tD0 = 0; this.RNv = !1; this.Amv(!1); this.Pmv = !1, "Exception" === t) && this.ExitDollGrabMachine()
+                    })
+                };
+                e ? (this.pct = !0, (e = Protocol_1.Aki.Protocol.D_0.create()).Ox0 = this.Dhp.Entity.GetComponent(0).GetCreatureDataId(), Net_1.Net.Call(29105, e; e =>
+                {
+                    this.pct = !1, void 0 !== e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 94, "[PauseDollGrabMachine] Proto_DollGrabPauseEndRequest fail", ["errorCode", e.Q4n]) : (this.ResumeTick(); this.Dhp.ResumeDollGrabMachine(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachineResume), i()))
+                })) : i()
+            }
         else "Exit" !== t && "Exception" !== t || this.ExitDollGrabMachine()
     }
     static ExitDollGrabMachine()
     {
         var e;
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnDollGrabMachineRemainingTimeAdd; this.fLp) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineRemainingTimeAdd; this.fLp);
-        this.Dhp && this.Dhp.Entity && (this.Dhp.StopDissolve(); e = this.Dhp.Entity.GetComponent(0).GetPbDataId(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachineGameplayStateChanged, e, !1); e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e)) && EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.Sxv) && EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.Sxv), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CloseView; this.Ckv) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.Ckv), UiManager_1.UiManager.IsViewOpen("DollGrabMachineView") && UiManager_1.UiManager.CloseView("DollGrabMachineView"), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTeamLivingStateChange; this.t$s), ModelManager_1.ModelManager.DollGrabModel.ExecuteRestorePlayerCamera(DollGrabDefine_1.DOLL_GRAB_MACHINE_CAMERA_REASON, () =>
+        this.Dhp && this.Dhp.Entity && (this.Dhp.StopDissolve(); e = this.Dhp.Entity.GetComponent(0).GetPbDataId(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachineGameplayStateChanged, e, !1); e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e)) && EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.NZv) && EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.NZv), UiManager_1.UiManager.CloseView("DollGrabMachineView"), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTeamLivingStateChange; this.t$s), ModelManager_1.ModelManager.DollGrabModel.ExecuteRestorePlayerCamera(DollGrabDefine_1.DOLL_GRAB_MACHINE_CAMERA_REASON, () =>
         {
-            this.mvv()
+            this.Iwv()
         })
     }
     static RestartDollGrabMachine()
@@ -218,116 +214,107 @@ this.MU0]); this.pct || !this.Dhp) this.pct && this.Dhp && (this.gkv = t);
     }
     static get AddRemainingTime()
     {
-        return this.EU0
+        return this.tD0
     }
     static PauseDollGrabMachine(t = !1)
     {
         var e;
-        this.Dhp && !this.pct && (this.MU0 ? (this.pct = !0, (e = Protocol_1.Aki.Protocol.T_0.create()).ox0 = this.Dhp.Entity.GetComponent(0).GetCreatureDataId(), Net_1.Net.Call(15135, e; e =>
+        this.Dhp && !this.pct && (this.eD0 ? (this.pct = !0, (e = Protocol_1.Aki.Protocol.A_0.create()).Ox0 = this.Dhp.Entity.GetComponent(0).GetCreatureDataId(), Net_1.Net.Call(24389, e; e =>
         {
-            this.pct = !1, void 0 !== e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 93, "[PauseDollGrabMachine] Proto_DollGrabPauseStartRequest fail", ["errorCode", e.Q4n]) : (this.PauseTick(); this.Dhp.PauseDollGrabMachine(), t ? (this.IsEndlessMode ? HelpController_1.HelpController.OpenHelpById(DollGrabDefine_1.HELP_ID_ENDLESS_MODE) : UiManager_1.UiManager.OpenView("DollGrabMachineHelpInfoView"), EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.CloseView; this.jz0)) : UiManager_1.UiManager.OpenView("DollGrabMachinePauseView"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachinePause)))
-        })) : t ? this.IsEndlessMode ? HelpController_1.HelpController.OpenHelpById(DollGrabDefine_1.HELP_ID_ENDLESS_MODE) : UiManager_1.UiManager.OpenView("DollGrabMachineHelpInfoView") : this.PreExitDollGrabMachine("Exit"))
+            this.pct = !1, void 0 !== e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 94, "[PauseDollGrabMachine] Proto_DollGrabPauseStartRequest fail", ["errorCode", e.Q4n]) : (this.PauseTick(); this.Dhp.PauseDollGrabMachine(), t ? (UiManager_1.UiManager.OpenView("DollGrabMachineHelpInfoView"), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.bJ0)) : UiManager_1.UiManager.OpenView("DollGrabMachinePauseView"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachinePause)))
+        })) : t ? UiManager_1.UiManager.OpenView("DollGrabMachineHelpInfoView") : this.PreExitDollGrabMachine("Exit"))
     }
     static ResumeDollGrabMachine()
     {
         var e;
-        this.MU0 && this.Dhp && !this.pct && (this.pct = !0, (e = Protocol_1.Aki.Protocol.L_0.create()).ox0 = this.Dhp.Entity.GetComponent(0).GetCreatureDataId(), Net_1.Net.Call(29108, e; e =>
+        this.eD0 && this.Dhp && !this.pct && (this.pct = !0, (e = Protocol_1.Aki.Protocol.D_0.create()).Ox0 = this.Dhp.Entity.GetComponent(0).GetCreatureDataId(), Net_1.Net.Call(29105, e; e =>
         {
-            this.pct = !1, void 0 !== e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 93, "[PauseDollGrabMachine] Proto_DollGrabPauseEndRequest fail", ["errorCode", e.Q4n]) : (this.ResumeTick(); this.Dhp.ResumeDollGrabMachine(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachineResume), void 0 !== this.gkv && (this.PreExitDollGrabMachine(this.gkv); this.gkv = void 0)))
+            this.pct = !1, void 0 !== e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 94, "[PauseDollGrabMachine] Proto_DollGrabPauseEndRequest fail", ["errorCode", e.Q4n]) : (this.ResumeTick(); this.Dhp.ResumeDollGrabMachine(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachineResume)))
         }))
     }
-    static X1v(e)
+    static Amv(e)
     {
         var t = ModelManager_1.ModelManager.DollGrabModel.DollGrabMachineGlobalConfig.倒计时屏幕特效.ToAssetPathName();
         0 !== t.length && (e && void 0 === this.Lod && this.Dhp ? this.Lod = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World; this.Dhp.ActorTransform, t, "[DollGrabMachineController.ToggleScreenEffect] 开启屏幕特效", new EffectContext_1.EffectContext(this.Dhp.Entity.Id)) : e || void 0 === this.Lod || (EffectSystem_1.EffectSystem.StopEffectById(this.Lod, "[DollGrabMachineController.ToggleScreenEffect] 停止屏幕特效", !0); this.Lod = void 0))
     }
-    static mvv()
+    static Iwv()
     {
-        this.Dhp && (this.Dhp.MainDollActor ? (ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.DisplayComponent.SetUiActive(!1), ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(8, 3, "SimpleLevelSequenceProcess"; this.gvv, ModelManager_1.ModelManager.DollGrabModel?.DollGrabMachineGlobalConfig?.黑幕淡入时间 ?? 0, IAction_1.EFadeInScreenShowType.Black)) : this.Dhp = void 0)
+        this.Dhp && (this.Dhp.MainDollActor ? (ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.DisplayComponent.SetUiActive(!1), ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(8, 3, "SimpleLevelSequenceProcess"; this.Twv, ModelManager_1.ModelManager.DollGrabModel?.DollGrabMachineGlobalConfig?.黑幕淡入时间 ?? 0, IAction_1.EFadeInScreenShowType.Black)) : this.Dhp = void 0)
     }
-    static fvv()
+    static Rwv()
     {
         var e;
-        this.gTl && this.Dhp && this.Dhp.MainDollActor && (Log_1.Log.CheckInfo() && Log_1.Log.Info("DollGrabMachine", 93, "[DollGrabMachineController] OnStartShowGrabSequenceInternal 绑定 播放"), (e = UE.NewArray(UE.Actor)).Add(this.Dhp.MainDollActor); this.Dhp.ToggleShowMainDollActor(!0, !1); this.gTl.SetBindingByTag(new UE.FName("WaWa"), e), e.Empty(); this.Cvv = ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.DisplayComponent.GetUnBoundSceneCamera(1); this.Cvv.IsKeepUi = !1; this.Cvv.FadeIn = 0; this.Cvv.FadeOut = 0, e.Add(this.Cvv.Camera); this.gTl.SetBindingByTag(new UE.FName("SequenceCamera"), e), e.Empty(); this.gTl.SequencePlayer?.OnFinished.Add(this.pvv), (e = ModelManager_1.ModelManager.DollGrabModel?.DollGrabMachineGlobalConfig) && 0 < e.黑幕持续时间 ? TimerSystem_1.TimerSystem.Delay(() =>
+        this.gTl && this.Dhp && this.Dhp.MainDollActor && (Log_1.Log.CheckInfo() && Log_1.Log.Info("DollGrabMachine", 94, "[DollGrabMachineController] OnStartShowGrabSequenceInternal 绑定 播放"), (e = UE.NewArray(UE.Actor)).Add(this.Dhp.MainDollActor); this.Dhp.ToggleShowMainDollActor(!0, !1); this.gTl.SetBindingByTag(new UE.FName("WaWa"), e), e.Empty(); this.Lwv = ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.DisplayComponent.GetUnBoundSceneCamera(1); this.Lwv.IsKeepUi = !1; this.Lwv.FadeIn = 0; this.Lwv.FadeOut = 0, e.Add(this.Lwv.Camera); this.gTl.SetBindingByTag(new UE.FName("SequenceCamera"), e), e.Empty(); this.gTl.SequencePlayer?.OnFinished.Add(this.wwv), (e = ModelManager_1.ModelManager.DollGrabModel?.DollGrabMachineGlobalConfig) && 0 < e.黑幕持续时间 ? TimerSystem_1.TimerSystem.Delay(() =>
         {
             ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(8, "SimpleLevelSequenceProcess", void 0, ModelManager_1.ModelManager.DollGrabModel?.DollGrabMachineGlobalConfig?.黑幕淡出时间 ?? 0)
-        }, 1e3 * e.黑幕持续时间) : ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(8, "SimpleLevelSequenceProcess", void 0, e?.黑幕淡出时间 ?? 0); 3 === ModelManager_1.ModelManager.CameraModel.MainModel.CameraMode ? ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.PlayerComponent.EnterSceneSubCamera(this.Cvv) : ControllerHolder_1.ControllerHolder.CameraController.EnterCameraMode(3, 0, 0, 0); this.Cvv.IsBinding = !0; this.gTl.SequencePlayer?.Play())
+        }, 1e3 * e.黑幕持续时间) : ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(8, "SimpleLevelSequenceProcess", void 0, e?.黑幕淡出时间 ?? 0); 3 === ModelManager_1.ModelManager.CameraModel.MainModel.CameraMode ? ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.PlayerComponent.EnterSceneSubCamera(this.Lwv) : ControllerHolder_1.ControllerHolder.CameraController.EnterCameraMode(3, 0, 0, 0); this.Lwv.IsBinding = !0; this.gTl.SequencePlayer?.Play())
     }
 }
 exports.DollGrabMachineController = DollGrabMachineController, (_a = DollGrabMachineController).Dhp = void 0;
 DollGrabMachineController.ESm = new Set;
-DollGrabMachineController.MU0 = !1;
-DollGrabMachineController.pwv = !1;
+DollGrabMachineController.eD0 = !1;
+DollGrabMachineController.RNv = !1;
 DollGrabMachineController.pct = !1;
-DollGrabMachineController.C10 = new Set;
+DollGrabMachineController.I10 = new Set;
 DollGrabMachineController.CLp = new Set;
 DollGrabMachineController.gLp = 0;
 DollGrabMachineController.mLp = 0;
-DollGrabMachineController.EU0 = 0;
+DollGrabMachineController.tD0 = 0;
 DollGrabMachineController.Lod = void 0;
-DollGrabMachineController.Q1v = !1;
+DollGrabMachineController.Pmv = !1;
 DollGrabMachineController.gTl = void 0;
-DollGrabMachineController.Cvv = void 0;
-DollGrabMachineController.gkv = void 0;
-DollGrabMachineController.p10 = () =>
+DollGrabMachineController.Lwv = void 0;
+DollGrabMachineController.T10 = () =>
 {
-    for (const e of _a.C10) e.OnClawSequenceLoaded()
-};
-DollGrabMachineController.dDe = e =>
-{
-    e === DollGrabDefine_1.GUIDE_GROUP_ID_ENDLESS_MODE && (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.GuideGroupFinished, _a.dDe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GuideGroupFinished, _a.dDe), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.GuideGroupBreak, _a.dDe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GuideGroupBreak, _a.dDe), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.GuideGroupRest, _a.dDe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GuideGroupRest, _a.dDe), UiManager_1.UiManager.OpenView("DollGrabMachineView"), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CloseView, _a.Ckv) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, _a.Ckv); e = _a.Dhp.Entity.GetComponent(0).GetPbDataId(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachineGameplayStateChanged, e, !0))
+    for (const e of _a.I10) e.OnClawSequenceLoaded()
 };
 DollGrabMachineController.Uhp = () =>
 {
     var e = Protocol_1.Aki.Protocol.Nfp.create();
-    e.ox0 = _a.Dhp.Entity.GetComponent(0).GetCreatureDataId();
+    e.Ox0 = _a.Dhp.Entity.GetComponent(0).GetCreatureDataId();
     _a.pct = !0;
-    _a.pwv = !1, Net_1.Net.Call(21870, e; e =>
+    _a.RNv = !1, Net_1.Net.Call(27741, e; e =>
     {
-        _a.pct = !1, void 0 !== e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 93, "[StartDollGrabMachine] 开启玩法请求失败", ["errorCode", e.Q4n]) : (_a.MU0 = !0, _a.Dhp.OnStartDollGrabMachine(); _a.mLp = 1e3 * _a.Dhp.TimeLimit; _a.gLp = _a.mLp, UiManager_1.UiManager.OpenView("DollGrabFloatCountDownView"), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnDollGrabMachineRemainingTimeAdd, _a.fLp) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDollGrabMachineRemainingTimeAdd, _a.fLp)))
+        _a.pct = !1, void 0 !== e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 94, "[StartDollGrabMachine] 开启玩法请求失败", ["errorCode", e.Q4n]) : (_a.eD0 = !0, _a.Dhp.OnStartDollGrabMachine(); _a.mLp = 1e3 * _a.Dhp.TimeLimit; _a.gLp = _a.mLp, UiManager_1.UiManager.OpenView("DollGrabFloatCountDownView"), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnDollGrabMachineRemainingTimeAdd, _a.fLp) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDollGrabMachineRemainingTimeAdd, _a.fLp)))
     })
 };
 DollGrabMachineController.fLp = e =>
 {
-    _a.mLp += e, _a.EU0 += e, _a.mLp > _a.gLp && (_a.EU0 -= _a.mLp - _a.gLp; _a.mLp = _a.gLp), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DollGrabMachine", 93, "[OnAddRemainingTime] 剩余时间增加", ["addTime", e], ["RemainingTime", _a.mLp])
+    _a.mLp += e, _a.tD0 += e, _a.mLp > _a.gLp && (_a.tD0 -= _a.mLp - _a.gLp; _a.mLp = _a.gLp), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DollGrabMachine", 94, "[OnAddRemainingTime] 剩余时间增加", ["addTime", e], ["RemainingTime", _a.mLp])
 };
-DollGrabMachineController.jz0 = e =>
+DollGrabMachineController.bJ0 = e =>
 {
-    !_a.MU0 || "DollGrabMachineHelpInfoView" !== e && "HelpGuideView" !== e || _a.ResumeDollGrabMachine()
+    _a.eD0 && "DollGrabMachineHelpInfoView" === e && _a.ResumeDollGrabMachine()
 };
-DollGrabMachineController.gvv = () =>
+DollGrabMachineController.Twv = () =>
 {
     var e, t;
-    _a.Dhp && _a.Dhp.MainDollActor && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("DollGrabMachine", 93, "[DollGrabMachineController] OnStartShowGrabSequenceInternal 构建Director"); e = new UE.TransformDouble, MathUtils_1.MathUtils.CommonTempVector.FromUeVector(ModelManager_1.ModelManager.DollGrabModel.DollGrabMachineGlobalConfig.阿布展示播放位置), MathUtils_1.MathUtils.CommonTempVector.FromUeVector(_a.Dhp.ActorTransform.GetRotation().RotateVector(MathUtils_1.MathUtils.CommonTempVector.ToUeVectorOld())), MathUtils_1.MathUtils.CommonTempVector2.FromUeVector(_a.Dhp.ActorTransform.GetLocation()), MathUtils_1.MathUtils.CommonTempVector2.Addition(MathUtils_1.MathUtils.CommonTempVector, MathUtils_1.MathUtils.CommonTempVector); e.SetTranslation(MathUtils_1.MathUtils.CommonTempVector.ToUeVector()); t = ActorSystem_1.ActorSystem.Get(UE.KuroLevelSequenceActor.StaticClass(), e, void 0, !1)) && (_a.gTl = t, _a.gTl.SetSequence(ModelManager_1.ModelManager.DollGrabModel.DollGrabShowSequence); t = _a.gTl.DefaultInstanceData; _a.gTl.bOverrideInstanceData = !0; t.TransformOrigin = e.op_ToTransform(); t.TransformOriginActor = _a.gTl; _a.gTl.DefaultInstanceData = t, _a.fvv())
+    _a.Dhp && _a.Dhp.MainDollActor && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("DollGrabMachine", 94, "[DollGrabMachineController] OnStartShowGrabSequenceInternal 构建Director"); e = new UE.TransformDouble, MathUtils_1.MathUtils.CommonTempVector.FromUeVector(ModelManager_1.ModelManager.DollGrabModel.DollGrabMachineGlobalConfig.阿布展示播放位置), MathUtils_1.MathUtils.CommonTempVector.FromUeVector(_a.Dhp.ActorTransform.GetRotation().RotateVector(MathUtils_1.MathUtils.CommonTempVector.ToUeVectorOld())), MathUtils_1.MathUtils.CommonTempVector2.FromUeVector(_a.Dhp.ActorTransform.GetLocation()), MathUtils_1.MathUtils.CommonTempVector2.Addition(MathUtils_1.MathUtils.CommonTempVector, MathUtils_1.MathUtils.CommonTempVector); e.SetTranslation(MathUtils_1.MathUtils.CommonTempVector.ToUeVector()); t = ActorSystem_1.ActorSystem.Get(UE.KuroLevelSequenceActor.StaticClass(), e, void 0, !1)) && (_a.gTl = t, _a.gTl.SetSequence(ModelManager_1.ModelManager.DollGrabModel.DollGrabShowSequence); t = _a.gTl.DefaultInstanceData; _a.gTl.bOverrideInstanceData = !0; t.TransformOrigin = e.op_ToTransform(); t.TransformOriginActor = _a.gTl; _a.gTl.DefaultInstanceData = t, _a.Rwv())
 };
-DollGrabMachineController.pvv = () =>
+DollGrabMachineController.wwv = () =>
 {
-    Log_1.Log.CheckInfo() && Log_1.Log.Info("DollGrabMachine", 93, "[DollGrabMachineController] OnStartShowGrabSequenceInternal 播放结束"), ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(8, 3, "SimpleLevelSequenceProcess", () =>
+    Log_1.Log.CheckInfo() && Log_1.Log.Info("DollGrabMachine", 94, "[DollGrabMachineController] OnStartShowGrabSequenceInternal 播放结束"), ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(8, 3, "SimpleLevelSequenceProcess", () =>
     {
-        _a.gTl.SequencePlayer?.OnFinished.Remove(_a.pvv), ActorSystem_1.ActorSystem.Put("DollGrabMachineController.ShowSequenceActorFinish", _a.gTl);
-        _a.gTl = void 0, ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.PlayerComponent.ExitSceneSubCamera(_a.Cvv), ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.DisplayComponent.RemoveBoundSceneCamera(_a.Cvv);
-        _a.Cvv = void 0, _a.Dhp.ToggleShowMainDollActor(!1, !0);
+        _a.gTl.SequencePlayer?.OnFinished.Remove(_a.wwv), ActorSystem_1.ActorSystem.Put("DollGrabMachineController.ShowSequenceActorFinish", _a.gTl);
+        _a.gTl = void 0, ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.PlayerComponent.ExitSceneSubCamera(_a.Lwv), ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.DisplayComponent.RemoveBoundSceneCamera(_a.Lwv);
+        _a.Lwv = void 0, _a.Dhp.ToggleShowMainDollActor(!1, !0);
         const e = ModelManager_1.ModelManager.DollGrabModel?.DollGrabMachineGlobalConfig;
         e && 0 < e.黑幕持续时间 ? TimerSystem_1.TimerSystem.Delay(() =>
         {
-            ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(8, "SimpleLevelSequenceProcess", _a.vvv, e.黑幕淡出时间 ?? 0)
-        }, 1e3 * e.黑幕持续时间) : ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(8, "SimpleLevelSequenceProcess", _a.vvv, e?.黑幕淡出时间 ?? 0)
+            ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(8, "SimpleLevelSequenceProcess", _a.bwv, e.黑幕淡出时间 ?? 0)
+        }, 1e3 * e.黑幕持续时间) : ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(8, "SimpleLevelSequenceProcess", _a.bwv, e?.黑幕淡出时间 ?? 0)
     }, 0, IAction_1.EFadeInScreenShowType.Black)
 };
-DollGrabMachineController.vvv = () =>
+DollGrabMachineController.bwv = () =>
 {
-    Log_1.Log.CheckInfo() && Log_1.Log.Info("DollGrabMachine", 93, "[DollGrabMachineController] OnStartShowGrabSequenceInternal 关闭退出黑幕");
+    Log_1.Log.CheckInfo() && Log_1.Log.Info("DollGrabMachine", 94, "[DollGrabMachineController] OnStartShowGrabSequenceInternal 关闭退出黑幕");
     _a.Dhp = void 0, ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.DisplayComponent.SetUiActive(!0)
 }, DollGrabMachineController.t$s = (e, t, i) =>
 {
-    e && 1 === t && 2 === i && (_a.PreExitDollGrabMachine("Exception"), Log_1.Log.CheckInfo()) && Log_1.Log.Info("DollGrabMachine", 93, "OnTeamLivingStateChange 角色死亡，关闭抓娃娃机")
+    e && 1 === t && 2 === i && (_a.PreExitDollGrabMachine("Exception"), Log_1.Log.CheckInfo()) && Log_1.Log.Info("DollGrabMachine", 94, "OnTeamLivingStateChange 角色死亡，关闭抓娃娃机")
 };
-DollGrabMachineController.Sxv = (e, t) =>
+DollGrabMachineController.NZv = (e, t) =>
 {
-    t.Entity === _a.Dhp.Entity && (Log_1.Log.CheckInfo() && Log_1.Log.Info("DollGrabMachine", 93, "OnDollGrabEntityDestroy 实体销毁，关闭抓娃娃机"), ControllerHolder_1.ControllerHolder.DollGrabMachineController.PreExitDollGrabMachine("Exception"), EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.RemoveEntity, _a.Sxv))
-};
-DollGrabMachineController.Ckv = e =>
-{
-    "DollGrabMachineView" === e && _a.PreExitDollGrabMachine("Exit")
+    t.Entity === _a.Dhp.Entity && (Log_1.Log.CheckInfo() && Log_1.Log.Info("DollGrabMachine", 94, "OnDollGrabEntityDestroy 实体销毁，关闭抓娃娃机"), ControllerHolder_1.ControllerHolder.DollGrabMachineController.PreExitDollGrabMachine("Exception"), EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.RemoveEntity, _a.NZv))
 };
 //# sourceMappingURL=DollGrabMachineController.js.map

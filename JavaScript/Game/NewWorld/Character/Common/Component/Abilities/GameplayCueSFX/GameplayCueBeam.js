@@ -43,8 +43,8 @@ class GameplayCueBeam extends GameplayCueBase_1.GameplayCueBase
     }
     ValidateBeamConfig()
     {
-        this.Instigator || Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 28, "无法获取Buff特效连线创建者");
-        this.InstigatorActor === this.ActorInternal && Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 28, "Buff特效连线两端不能是同一个人")
+        this.Instigator || Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 29, "无法获取Buff特效连线创建者");
+        this.InstigatorActor === this.ActorInternal && Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 29, "Buff特效连线两端不能是同一个人")
     }
     ShouldHideBeam()
     {

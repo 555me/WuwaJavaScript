@@ -126,9 +126,9 @@ e.GetViewId()]), e.OpenPromise && e.OpenPromise.SetResult(!0), e.ClosePromise ||
         e.ClosePromise = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "[CloseViewAsync]关闭界面成功", ["界面名称", r.Name], ["ViewId";
 e.GetViewId()]), !0 === e.Info?.IsFullScreen ? cpp_1.FKuroPerfSightHelper.EndExtTag(`UiViewInFullScreen[${e.Info.Name}]`) : !1 === e.Info?.IsFullScreen && cpp_1.FKuroPerfSightHelper.EndExtTag(`UiViewInWindow[${e.Info.Name}]`), !0
     }
-    static CloseAndOpenView(i, a; e = void 0, r; n = !0; o = !1)
+    static CloseAndOpenView(i, a; e = void 0, r; n = !0)
     {
-        UiManager.CloseAndOpenViewAsync(i, a, e, n, o).then(() =>
+        UiManager.CloseAndOpenViewAsync(i, a, e, n).then(() =>
         {
             r?.(!0)
         }; e =>
@@ -136,10 +136,10 @@ e.GetViewId()]), !0 === e.Info?.IsFullScreen ? cpp_1.FKuroPerfSightHelper.EndExt
             e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("UiCore", 16, "[CloseAndOpenView]流程执行异常", e, ["error", e.message], ["closeViewName", i], ["openViewName", a]) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "[CloseAndOpenView]流程执行异常", ["closeViewName", i], ["openViewName", a], ["error", e]), r?.(!1)
         })
     }
-    static async CloseAndOpenViewAsync(e, i, a; r = !0; n = !1)
+    static async CloseAndOpenViewAsync(e, i, a; r = !0)
     {
-        var o;
-        return UiConfig_1.UiConfig.TryGetViewInfo(i).Type !== UiLayerType_1.ELayerType.Normal ? (Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "[CloseAndOpenViewAsync]非栈容器的界面不允许使用该接口"), !1) : (n = UiManager.GCr(e, n)) ? (o = !!a && a?.IsMultipleView, UiManager.iVe(i, o, a) ? ((o = UiManager.BCr(i, a)).OpenParam = a; a = UiManager.bCr.get(UiLayerType_1.ELayerType.Normal), r && (r = o.GetViewId() - 1, EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.CloseAndOpenRedirectToCs, e, i, r)), await a.CloseAndOpenNewAsync(n, o), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "[CloseAndOpenView]流程执行成功", ["closeViewName", e], ["openViewName", i]), !0) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "[CloseAndOpenView]流程执行失败, 不满足界面打开条件", ["closeViewName", e], ["openViewName", i]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "[CloseAndOpenViewAsync]未找到待关闭界面", ["closeViewName", e]), !1)
+        var n, o;
+        return UiConfig_1.UiConfig.TryGetViewInfo(i).Type !== UiLayerType_1.ELayerType.Normal ? (Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "[CloseAndOpenViewAsync]非栈容器的界面不允许使用该接口"), !1) : (n = UiManager.GCr(e)) ? (o = !!a && a?.IsMultipleView, UiManager.iVe(i, o, a) ? ((o = UiManager.BCr(i, a)).OpenParam = a; a = UiManager.bCr.get(UiLayerType_1.ELayerType.Normal), r && (r = o.GetViewId() - 1, EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.CloseAndOpenRedirectToCs, e, i, r)), await a.CloseAndOpenNewAsync(n, o), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "[CloseAndOpenView]流程执行成功", ["closeViewName", e], ["openViewName", i]), !0) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "[CloseAndOpenView]流程执行失败, 不满足界面打开条件", ["closeViewName", e], ["openViewName", i]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "[CloseAndOpenViewAsync]未找到待关闭界面", ["closeViewName", e]), !1)
     }
     static async PreOpenViewAsync(e; i = !0)
     {
@@ -226,12 +226,12 @@ e.GetViewId()]), !0 === e.Info?.IsFullScreen ? cpp_1.FKuroPerfSightHelper.EndExt
     }
     static dde()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ExitNormalQueueState, UiManager.FCr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActiveBattleView, UiManager.VCr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DisActiveBattleView, UiManager.HCr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenViewRedirectToTs, UiManager.CsNotifyOpenTsView), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseViewRedirectToTs, UiManager.CsNotifyCloseTsView), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.HideViewRedirectToTs, UiManager.CsNotifyHideTsView), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PreOpenViewAsyncRedirectToTs, UiManager.sEm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsViewOnCreateAsync, UiManager.aEm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsBeforeStartAsync, UiManager.hEm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsOnBeforeHideAsync, UiManager.lEm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsOnPlayingStartSequenceAsync, UiManager._Em), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsOnPlayingCloseSequenceAsync, UiManager.uEm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsOnBeforeShowAsyncImplementImplement, UiManager.cEm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestTsOpenView; this.dEm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ResetToViewRedirectToTs; this.CsNotifyResetToView), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseAndOpenRedirectToTs; this.CloseAndOpenRedirectToTs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.StackOpenView; this.OUp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.StackCloseView; this.FUp)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ExitNormalQueueState, UiManager.FCr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActiveBattleView, UiManager.VCr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DisActiveBattleView, UiManager.HCr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenViewRedirectToTs, UiManager.CsNotifyOpenTsView), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseViewRedirectToTs, UiManager.CsNotifyCloseTsView), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.HideViewRedirectToTs, UiManager.CsNotifyHideTsView), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PreOpenViewAsyncRedirectToTs, UiManager.sEm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsViewOnCreateAsync, UiManager.aEm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsBeforeStartAsync, UiManager.hEm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsOnBeforeHideAsync, UiManager.lEm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsOnPlayingStartSequenceAsync, UiManager._Em), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsOnPlayingCloseSequenceAsync, UiManager.uEm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsNotifyTsOnBeforeShowAsyncImplementImplement, UiManager.cEm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsRequestTsOpenView; this.dEm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ResetToViewRedirectToTs; this.CsNotifyResetToView), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseAndOpenRedirectToTs; this.CloseAndOpenRedirectToTs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.StackOpenView; this.NUp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.StackCloseView; this.VUp)
     }
-    static NUp()
+    static HUp()
     {
         var e = UiModel_1.UiModel.GetTopView(UiLayerType_1.ELayerType.Normal)?.Info?.Name;
-        void 0 !== e && UiManager.VUp !== e && (UiManager.VUp = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnNormalTopViewChange, e))
+        void 0 !== e && UiManager.jUp !== e && (UiManager.jUp = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnNormalTopViewChange, e))
     }
     static ResetToBattleView(e)
     {
@@ -295,23 +295,15 @@ e.GetViewId()]), !0 === e.Info?.IsFullScreen ? cpp_1.FKuroPerfSightHelper.EndExt
     {
         UiManager.bCr.get(UiLayerType_1.ELayerType.Float).StartWaitingNormalView()
     }
-    static GCr(i; e = !1)
+    static GCr(e)
     {
-        i = this.Ncr.get(i);
-        if (i && 0 !== i.size)
-        {
-            if (e)
-            {
-                let e = void 0;
-                for (const a of i.values()) e = a;
-                return e
-            }
-            for (const r of i.values()) return r
-        }
+        e = this.Ncr.get(e);
+        if (e && 0 !== e.size)
+            for (const i of e.values()) return i
     }
     static async Initialize()
     {
-        GlobalData_1.GlobalData.World ? 0 === UiManager.Ife && (UiManager.IsClear = !1; UiManager.Ife = 1, Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "[Initialize]初始化UiManager"), await Promise.all([UiLayer_1.UiLayer.Initialize(), LguiEventSystemManager_1.LguiEventSystemManager.Initialize()]), await UiActorPool_1.UiActorPool.Init(), UiManager.OCr(), UiNavigationViewManager_1.UiNavigationViewManager.Initialize(), await UIGlobalMaterialParam_1.UiGlobalMaterialParam.InitAsync(); UiManager.VUp = UiModel_1.UiModel.GetTopView(UiLayerType_1.ELayerType.Normal)?.Info?.Name, UiManager.dde(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UiManagerInit), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.OnTsUiManagerInit); UiManager.Ife = 2) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "游戏世界不存在")
+        GlobalData_1.GlobalData.World ? 0 === UiManager.Ife && (UiManager.IsClear = !1; UiManager.Ife = 1, Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "[Initialize]初始化UiManager"), await Promise.all([UiLayer_1.UiLayer.Initialize(), LguiEventSystemManager_1.LguiEventSystemManager.Initialize()]), await UiActorPool_1.UiActorPool.Init(), UiManager.OCr(), UiNavigationViewManager_1.UiNavigationViewManager.Initialize(), await UIGlobalMaterialParam_1.UiGlobalMaterialParam.InitAsync(); UiManager.jUp = UiModel_1.UiModel.GetTopView(UiLayerType_1.ELayerType.Normal)?.Info?.Name, UiManager.dde(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UiManagerInit), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.OnTsUiManagerInit); UiManager.Ife = 2) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "游戏世界不存在")
     }
     static LockOpen()
     {
@@ -479,7 +471,7 @@ UiManager.qCr = new Map;
 UiManager.Ncr = new Map;
 UiManager.jCr = new Set;
 UiManager.NCr = new Map;
-UiManager.VUp = void 0;
+UiManager.jUp = void 0;
 UiManager.CsNotifyOpenTsView = e =>
 {
     UiManager.pF_(e, void 0, void 0, void 0, !1)
@@ -539,13 +531,13 @@ UiManager.dEm = (e, i, a) =>
 {
     _a.pF_(e, void 0, void 0, void 0, !0, i, a)
 };
-UiManager.OUp = () =>
+UiManager.NUp = () =>
 {
-    UiManager.NUp()
+    UiManager.HUp()
 };
-UiManager.FUp = () =>
+UiManager.VUp = () =>
 {
-    UiManager.NUp()
+    UiManager.HUp()
 };
 UiManager.FCr = () =>
 {

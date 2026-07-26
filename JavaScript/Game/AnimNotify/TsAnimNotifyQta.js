@@ -23,7 +23,7 @@ class TsAnimNotifyQta extends UE.KuroAnimNotify
     {}
     K2_Notify(r, e)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "AN触发Qta", ["";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "AN触发Qta", ["";
 this.QtaId]);
         r = r.GetOwner();
         if (!(r instanceof TsBaseCharacter_1.default)) return !1;

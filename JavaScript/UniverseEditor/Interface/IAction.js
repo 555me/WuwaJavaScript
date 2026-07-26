@@ -3,7 +3,7 @@ var EActionTargetEntity, ELogicProgramSpecialProcess, EEntityVarMatchType, EFlow
 
 function isOptionItem(e)
 {
-    return "Option" === e || "SystemOption" === e
+    return "Option" === e || "SystemOption" === e || "VisualNovelOption" === e
 }
 Object.defineProperty(exports, "__esModule",
 {
@@ -361,6 +361,9 @@ exports.actionInterfaceMap = {
     SummonEntity: void 0,
     DestroySummonedEntities: void 0,
     SetupMoraleSystem: void 0,
+    GiantToggleSystem: void 0,
+    GiantToggleModel: void 0,
+    GiantTriggerResponse: void 0,
     RunActorCustomEvent: void 0,
     RequestSystemFunction: void 0,
     PlayWalkingOverlayMontage: void 0,
@@ -392,6 +395,7 @@ exports.actionInterfaceMap = {
     AvgMoveRole: void 0,
     AvgFocusRole: void 0,
     AvgShakeUi: void 0,
+    VisualNovelModifyGrowthVar: void 0,
     DestroyDynamicEntities: void 0,
     SheriffUnlockClue: void 0,
     SheriffUnlockProgress: void 0,
@@ -402,8 +406,11 @@ exports.actionInterfaceMap = {
     ClientSetSeasonState: void 0,
     ToggleDragActorPlay: void 0,
     SetTargetElementalAbility: void 0,
+    ToggleEntityElementalAbility: void 0,
     DarkTideExecutePoisonCircle: void 0,
-    DarkTideSetMapMarkState: void 0
+    DarkTideSetMapMarkState: void 0,
+    DarkTideSwitchStage: void 0,
+    DarkTideInteractPickUp: void 0
 };
 exports.actionInterfaceRecordMap = exports.actionInterfaceMap,
     function (e)
@@ -464,8 +471,10 @@ exports.plotModeConfig = {
         Prompt: "头像浮框",
         Reigns: "王权玩法",
         PhoneMessage: "手机短信",
-        Avg: "AVG演出",
-        ControlEntity: "实体控制"
+        Avg: "AVG弹珠演出",
+        ControlEntity: "实体控制",
+        GiantSubtitle: "巨人字幕",
+        VisualNovel: "AVG视觉小说"
     },
     function (e)
     {
@@ -1341,7 +1350,8 @@ exports.isPerformanceTypeContainTag = isPerformanceTypeContainTag,
         e.RideMotorcycle = "RideMotorcycle";
         e.GetOffMotorcycle = "GetOffMotorcycle";
         e.MoneHackingDoor = "MoneHackingDoor";
-        e.MotorSoar = "MotorSoar"
+        e.MotorSoar = "MotorSoar";
+        e.ParticipateGroupPatrol = "ParticipateGroupPatrol"
     }(ELeisureInteract = exports.ELeisureInteract || (exports.ELeisureInteract = {})),
     function (e)
     {
@@ -1480,7 +1490,8 @@ exports.instrumentTypeCnMap = {
     function (e)
     {
         e.TeleportDungeon = "TeleportDungeon";
-        e.MotorRadioUI = "MotorRadioUI"
+        e.MotorRadioUI = "MotorRadioUI";
+        e.InteractiveItems = "InteractiveItems"
     }(EEnableFunctionType = exports.EEnableFunctionType || (exports.EEnableFunctionType = {})),
     function (e)
     {
@@ -1522,7 +1533,8 @@ exports.instrumentTypeCnMap = {
         e[e.Soaring = 210030] = "Soaring";
         e[e.SummonMotorcycle = 800001] = "SummonMotorcycle";
         e[e.MotorcycleCruise = 10001007] = "MotorcycleCruise";
-        e[e.MotorcycleHook = 10001027] = "MotorcycleHook"
+        e[e.MotorcycleHook = 10001027] = "MotorcycleHook";
+        e[e.MotorcycleCollect = 10001006] = "MotorcycleCollect"
     }(EExploreSkillType = exports.EExploreSkillType || (exports.EExploreSkillType = {}));
 exports.exploreSkillTypeMapper = {
         [EExploreSkillType.Hook]: "自由钩锁",
@@ -1530,7 +1542,7 @@ exports.exploreSkillTypeMapper = {
         [EExploreSkillType.Control]: "拉起控物",
         [EExploreSkillType.Scan]: "扫描",
         [EExploreSkillType.ShowVision]: "幻象展示",
-        [EExploreSkillType.ShowVision2]: "幻象展示2",
+        [EExploreSkillType.ShowVision2]: "声骸显像列表",
         [EExploreSkillType.Photo]: "拍照",
         [EExploreSkillType.PlaceTemporaryTeleport]: "放置临时传送点",
         [EExploreSkillType.DetectSoundBox]: "声匣探测",
@@ -1538,9 +1550,10 @@ exports.exploreSkillTypeMapper = {
         [EExploreSkillType.FollowShooterEnter]: "辅助机进入",
         [EExploreSkillType.FollowShooterExit]: "辅助机退出",
         [EExploreSkillType.Soaring]: "翱翔",
-        [EExploreSkillType.SummonMotorcycle]: "摩托召唤（暂未实现）",
+        [EExploreSkillType.SummonMotorcycle]: "摩托召唤",
         [EExploreSkillType.MotorcycleCruise]: "摩托巡航",
-        [EExploreSkillType.MotorcycleHook]: "摩托钩锁（暂未实现）"
+        [EExploreSkillType.MotorcycleHook]: "摩托钩锁-定点无人机",
+        [EExploreSkillType.MotorcycleCollect]: "摩托钩锁-采集（开发中）"
     },
     function (e)
     {

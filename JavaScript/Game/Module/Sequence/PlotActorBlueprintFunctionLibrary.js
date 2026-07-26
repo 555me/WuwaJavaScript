@@ -91,7 +91,7 @@ class PlotActorBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
             const r = t.GetComponentByClass(UE.NiagaraComponent.StaticClass());
             r && (t = I18nUtils_1.I18nUtils.GetI18nPathAtCurrentLanguage(e)) && ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.Texture2D; t =>
             {
-                t ? (r.SetKuroNiagaraEmitterCustomTexture("TextTex", "Mask", t); r.SetNiagaraVariableFloat("TexSize", t.Blueprint_GetSizeX() / t.Blueprint_GetSizeY())) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 83, "[LLX]加载贴图失败")
+                t ? (r.SetKuroNiagaraEmitterCustomTexture("TextTex", "Mask", t); r.SetNiagaraVariableFloat("TexSize", t.Blueprint_GetSizeX() / t.Blueprint_GetSizeY())) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 84, "[LLX]加载贴图失败")
             }, 102)
         }
     }

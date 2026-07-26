@@ -6,7 +6,8 @@ Object.defineProperty(exports, "__esModule",
 const UE = require("ue");
 Log_1 = require("../../Core/Common/Log");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
-class TsAnimNotifyStateWeaponHide extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateWeaponHide extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -18,7 +19,9 @@ class TsAnimNotifyStateWeaponHide extends UE.KuroAnimNotifyState
         this.ActivateTag = new UE.GameplayTag
     }
     Constructor()
-    {}
+    {
+        super.Constructor()
+    }
     K2_NotifyBegin(e, t)
     {
         e = e.GetOwner();

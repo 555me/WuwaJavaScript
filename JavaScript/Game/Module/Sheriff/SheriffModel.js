@@ -31,7 +31,7 @@ class SheriffModel extends ModelBase_1.ModelBase
         this.GmAnomalyStateMap = new Map;
         this.LastCacheAnomaly = 0;
         this.LastCacheClue = 0;
-        this.pTv = !0
+        this.R2v = !0
     }
     GetActivityData()
     {
@@ -115,7 +115,7 @@ class SheriffModel extends ModelBase_1.ModelBase
     {
         return ModelManager_1.ModelManager.PayShopModel.GetPayShopInfoMoney(this.ShopId)[0] ?? 0
     }
-    vTv()
+    L2v()
     {
         var e = this.GetShopCurrencyId();
         r = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(e);
@@ -129,18 +129,18 @@ class SheriffModel extends ModelBase_1.ModelBase
     }
     CheckShopRedDot()
     {
-        return !this.pTv && this.vTv()
+        return !this.R2v && this.L2v()
     }
     ReArmShopRedDot()
     {
-        UiManager_1.UiManager.IsViewOpen("SheriffShopView") || (this.pTv = !1; this.yTv())
+        UiManager_1.UiManager.IsViewOpen("SheriffShopView") || (this.R2v = !1; this.w2v())
     }
     ClearShopRedDot()
     {
-        this.pTv = !0;
-        this.yTv()
+        this.R2v = !0;
+        this.w2v()
     }
-    yTv()
+    w2v()
     {
         var e = ActivityControllerHolder_1.ActivityControllerHolder.SheriffController?.ActivityId ?? 0;
         0 < e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSheriffShopRedDotRefresh)
@@ -156,9 +156,9 @@ class SheriffModel extends ModelBase_1.ModelBase
     }
     UpdateZoneInfo(e)
     {
-        for (const r of e) this.UpdateAnomalyInfo(r.Ni0, r.Fi0);
-        this.UpdateCriminalInfo(r.Vi0, r.Fi0);
-        this.ZoneItemCountMap.set(r.Fi0, MathUtils_1.MathUtils.LongToNumber(r.n9n))
+        for (const r of e) this.UpdateAnomalyInfo(r.ci0, r.ui0);
+        this.UpdateCriminalInfo(r.di0, r.ui0);
+        this.ZoneItemCountMap.set(r.ui0, MathUtils_1.MathUtils.LongToNumber(r.n9n))
     }
     UpdateZoneItemCount(e, r)
     {
@@ -170,11 +170,11 @@ class SheriffModel extends ModelBase_1.ModelBase
         for (let e = 0; e < r.length; e++)
         {
             var n = r[e];
-            i = (this.AnomalyInfoMap.has(n.qi0) || this.AnomalyInfoMap.set(n.qi0, new SheriffDefine_1.SheriffAnomalyInfo); this.AnomalyInfoMap.get(n.qi0));
+            i = (this.AnomalyInfoMap.has(n.hi0) || this.AnomalyInfoMap.set(n.hi0, new SheriffDefine_1.SheriffAnomalyInfo); this.AnomalyInfoMap.get(n.hi0));
             if (e === o)
             {
                 var a = i.ClueIds;
-                s = (this.LastCacheAnomaly = n.qi0, n.Gi0 ?? []);
+                s = (this.LastCacheAnomaly = n.hi0, n.li0 ?? []);
                 let e = 0;
                 for (const f of s)
                     if (!a.includes(f))
@@ -185,14 +185,14 @@ class SheriffModel extends ModelBase_1.ModelBase
             }
             i.UpdateByProto(n, t)
         }
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Sheriff", 77, `UpdateAnomalyInfo LastCacheAnomaly=${this.LastCacheAnomaly} LastCacheClue=` + this.LastCacheClue)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Sheriff", 78, `UpdateAnomalyInfo LastCacheAnomaly=${this.LastCacheAnomaly} LastCacheClue=` + this.LastCacheClue)
     }
     UpdateCriminalInfo(e, r)
     {
         for (const o of e)
         {
-            this.CriminalInfoMap.has(o.ki0) || this.CriminalInfoMap.set(o.ki0, new SheriffDefine_1.SheriffCriminalInfo);
-            var t = this.CriminalInfoMap.get(o.ki0);
+            this.CriminalInfoMap.has(o.ai0) || this.CriminalInfoMap.set(o.ai0, new SheriffDefine_1.SheriffCriminalInfo);
+            var t = this.CriminalInfoMap.get(o.ai0);
             t.UpdateByProto(o, r);
             this.AnomalyInfoMap.get(t.AnomalyId)?.CalAnomalyState()
         }

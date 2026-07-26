@@ -22,7 +22,7 @@ class TestModuleBridge
         }
         catch (e)
         {
-            e instanceof Error ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 62, "找不到Test模块入口", ["error", e.stack || e.message]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 62, "找不到Test模块入口", ["error", e])
+            e instanceof Error ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 63, "找不到Test模块入口", ["error", e.stack || e.message]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 63, "找不到Test模块入口", ["error", e])
         }
     }
 }(exports.TestModuleBridge = TestModuleBridge).QUa = void 0;

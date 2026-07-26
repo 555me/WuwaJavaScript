@@ -15,8 +15,8 @@ class PlotAutoPlayComponent
         this.xOi = void 0;
         this.DXd = 0;
         this.$pt = void 0;
-        this.hJp = void 0;
-        this.lJp = void 0;
+        this._Jp = void 0;
+        this.uJp = void 0;
         this.Bgp = void 0;
         this.kgp = void 0;
         this.Yai = t =>
@@ -28,8 +28,8 @@ class PlotAutoPlayComponent
     {
         this.H5e = t.Toggle;
         this.DXd = t.WaitTime;
-        this.hJp = t.AutoInSeqName;
-        this.lJp = t.AutoOutSeqName;
+        this._Jp = t.AutoInSeqName;
+        this.uJp = t.AutoOutSeqName;
         this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.H5e.RootUIComp);
         this.Bgp = t.CheckTalkFinishedDelegate;
         this.kgp = t.ContinueToNextTalkDelegate;
@@ -45,7 +45,7 @@ class PlotAutoPlayComponent
     {
         var t = 0 !== ModelManager_1.ModelManager.PlotModel.PlotConfig.AutoPlayState;
         this.H5e.SetToggleState(t ? 1 : 0);
-        this.$pt && (t && this.hJp ? (this.$pt.StopCurrentSequence(); this.$pt.PlayOrReplaySequenceByName(this.hJp)) : !t && this.lJp && (this.$pt.StopCurrentSequence(); this.$pt.PlayOrReplaySequenceByName(this.lJp)))
+        this.$pt && (t && this._Jp ? (this.$pt.StopCurrentSequence(); this.$pt.PlayOrReplaySequenceByName(this._Jp)) : !t && this.uJp && (this.$pt.StopCurrentSequence(); this.$pt.PlayOrReplaySequenceByName(this.uJp)))
     }
     SetToggleActive(t)
     {

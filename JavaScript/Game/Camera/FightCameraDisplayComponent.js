@@ -26,22 +26,22 @@ let FightCameraDisplayComponent = class FightCameraDisplayComponent extends Enti
     constructor()
     {
         super(...arguments);
-        this.xL0 = void 0;
+        this.cw0 = void 0;
         this.uPr = void 0;
         this.nye = () =>
         {
             ModelManager_1.ModelManager.SeamlessTravelModel.IsSeamlessTravel ? ControllerHolder_1.ControllerHolder.CameraController.ReturnLockOnCameraMode(0, 0, 0, () =>
-            {}; this.BL0.CameraName) : (this.uPr = ControllerHolder_1.ControllerHolder.CameraController.SpawnCameraActor(); 0 === this.BL0.CameraMode && ControllerHolder_1.ControllerHolder.CameraController.SetViewTarget(this.uPr, "FightCamera.OnWorldDone", 0, 0, 0, !1, !1; this.BL0.CameraName))
+            {}; this.dw0.CameraName) : (this.uPr = ControllerHolder_1.ControllerHolder.CameraController.SpawnCameraActor(); 0 === this.dw0.CameraMode && ControllerHolder_1.ControllerHolder.CameraController.SetViewTarget(this.uPr, "FightCamera.OnWorldDone", 0, 0, 0, !1, !1; this.dw0.CameraName))
         };
         this.uMe = () =>
         {
             ModelManager_1.ModelManager.SeamlessTravelModel.IsSeamlessTravel ? ControllerHolder_1.ControllerHolder.CameraController.ReturnLockOnCameraMode(0, 0, 0, () =>
-            {}; this.BL0.CameraName) : this.uPr && (ActorSystem_1.ActorSystem.Put("FightCameraDisplayComponent.OnClearWorld"; this.uPr); this.uPr = void 0)
+            {}; this.dw0.CameraName) : this.uPr && (ActorSystem_1.ActorSystem.Put("FightCameraDisplayComponent.OnClearWorld"; this.uPr); this.uPr = void 0)
         }
     }
-    get BL0()
+    get dw0()
     {
-        return this.xL0
+        return this.cw0
     }
     get CameraActor()
     {
@@ -49,7 +49,7 @@ let FightCameraDisplayComponent = class FightCameraDisplayComponent extends Enti
     }
     OnCreate(e)
     {
-        return this.xL0 = e, !0
+        return this.cw0 = e, !0
     }
     OnInit()
     {
@@ -57,7 +57,7 @@ let FightCameraDisplayComponent = class FightCameraDisplayComponent extends Enti
     }
     OnClear()
     {
-        return this.uPr && (ActorSystem_1.ActorSystem.Put("FightCameraDisplayComponent.OnClear"; this.uPr); this.uPr = void 0), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone; this.nye) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.ClearWorld; this.uMe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld; this.uMe), !(this.xL0 = void 0)
+        return this.uPr && (ActorSystem_1.ActorSystem.Put("FightCameraDisplayComponent.OnClear"; this.uPr); this.uPr = void 0), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone; this.nye) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.ClearWorld; this.uMe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld; this.uMe), !(this.cw0 = void 0)
     }
     OnChangeTimeDilation(e)
     {

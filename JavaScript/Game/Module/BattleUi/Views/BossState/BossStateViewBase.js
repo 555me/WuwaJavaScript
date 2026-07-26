@@ -27,7 +27,7 @@ class BossStateViewBase extends BattleEntityChildView_1.BattleEntityChildView
         this.HasFallDownTag = !1;
         this.HasFightTag = !1;
         this.OnlyShowInBattleState = !1;
-        this.QF0 = void 0;
+        this.vN0 = void 0;
         this.OnBossHeathChanged = (t, i, e) =>
         {};
         this.u$e = t =>
@@ -87,12 +87,12 @@ class BossStateViewBase extends BattleEntityChildView_1.BattleEntityChildView
     }
     SetCheckValidCallback(t)
     {
-        this.QF0 = t
+        this.vN0 = t
     }
     CheckEntityValid()
     {
         var t = this.GetEntity();
-        return !(!(t && t.Valid && ModelManager_1.ModelManager.CharacterModel.IsValid(t.Id)) || t.GetComponent(0).GetRemoveState()) || (this.QF0?.(this), !1)
+        return !(!(t && t.Valid && ModelManager_1.ModelManager.CharacterModel.IsValid(t.Id)) || t.GetComponent(0).GetRemoveState()) || (this.vN0?.(this), !1)
     }
     OnActivate()
     {

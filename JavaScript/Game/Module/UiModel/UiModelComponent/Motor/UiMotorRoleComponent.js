@@ -108,7 +108,7 @@ let UiMotorRoleComponent = class UiMotorRoleComponent extends UiModelComponentBa
     {
         this.nlg = ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.AnimationAsset; e =>
         {
-            e ? i(e) : Log_1.Log.CheckError() && Log_1.Log.Error("UiModel", 58, "UiMotorRoleComponent LoadAnimByAnimPath animAsset is undefined", ["standAnim", t])
+            e ? i(e) : Log_1.Log.CheckError() && Log_1.Log.Error("UiModel", 59, "UiMotorRoleComponent LoadAnimByAnimPath animAsset is undefined", ["standAnim", t])
         }, 100, "Ui.UiSceneModel")
     }
     Wxg()

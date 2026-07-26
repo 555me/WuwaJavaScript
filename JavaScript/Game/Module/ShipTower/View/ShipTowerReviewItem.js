@@ -37,7 +37,7 @@ class ShipTowerReviewItem extends GridProxyAbstract_1.GridProxyAbstract
         e = this.GetTexture(2);
         i = (e?.SetUIActive(i), i && (i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(this.fGt.Grade); this.SetTextureByPath(i, e)); this.GetItem(4)?.SetUIActive(this.fGt.IsQuickPass), ModelManager_1.ModelManager.ShipTowerModel.GetStageIsEndlessById(this.fGt.StageId));
         this.GetSprite(5)?.SetUIActive(i);
-        this.GetText(3)?.SetUIActive(!i), i || (e = ModelManager_1.ModelManager.ShipTowerModel.GetStageOrderIndexById(this.fGt.StageId); this.GetText(3)?.SetText(e.toString())), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "ShipTowerReviewItem", ["Refresh";
+        this.GetText(3)?.SetUIActive(!i), i || (e = ModelManager_1.ModelManager.ShipTowerModel.GetStageOrderIndexById(this.fGt.StageId); this.GetText(3)?.SetText(e.toString())), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 70, "ShipTowerReviewItem", ["Refresh";
 this.fGt])
     }
 }

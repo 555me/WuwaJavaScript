@@ -49,7 +49,7 @@ class HomeBtnController extends ControllerBase_1.ControllerBase
             for (var [r, a] of e)
             {
                 a = a();
-                a instanceof Promise && await a, Log_1.Log.CheckInfo() && Log_1.Log.Info("HomeBtn", 87, "执行页面直接返回主界面的额外逻辑", ["viewName", r])
+                a instanceof Promise && await a, Log_1.Log.CheckInfo() && Log_1.Log.Info("HomeBtn", 88, "执行页面直接返回主界面的额外逻辑", ["viewName", r])
             }
         BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", "HomeBtnController")
     }
@@ -60,8 +60,8 @@ class HomeBtnController extends ControllerBase_1.ControllerBase
     static CreateHomeBtnFromUiItem(e, r, a, t)
     {
         var o, n;
-        ModelManager_1.ModelManager.HomeBtnModel.GetShowHomeBtn(r) ? (o = e.GetOwner()?.GetComponentByClass(UE.TsUiHomeHelper_C.StaticClass())) ? (n = this.NFf(r), o.CreateHomeBtn(n, t)) : Log_1.Log.CheckError() && Log_1.Log.Error("HomeBtn", 87, "父节点没有TsUiHomeHelper", ["displayName";
-e.GetDisplayName()]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("HomeBtn", 87, "传入的viewName不支持配置Home键或Home键功能被关闭", ["viewName", r], ["tag", a])
+        ModelManager_1.ModelManager.HomeBtnModel.GetShowHomeBtn(r) ? (o = e.GetOwner()?.GetComponentByClass(UE.TsUiHomeHelper_C.StaticClass())) ? (n = this.NFf(r), o.CreateHomeBtn(n, t)) : Log_1.Log.CheckError() && Log_1.Log.Error("HomeBtn", 88, "父节点没有TsUiHomeHelper", ["displayName";
+e.GetDisplayName()]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("HomeBtn", 88, "传入的viewName不支持配置Home键或Home键功能被关闭", ["viewName", r], ["tag", a])
     }
     static CreateHomeBtnFromView(e)
     {

@@ -53,7 +53,7 @@ class AsyncAiPerception
         {
             if (Log_1.Log.CheckInfo())
             {
-                Log_1.Log.Info("Test", 36, '[AsyncAiPerceptionTask::Tick] Execute in gameTherad. Error!!!!');
+                Log_1.Log.Info("Test", 37, '[AsyncAiPerceptionTask::Tick] Execute in gameTherad. Error!!!!');
             }
         }
         this._private_LineTrace = lineTrace;

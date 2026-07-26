@@ -540,14 +540,14 @@ this.dpt]]
         var t, e, i, a;
         r = ModelManager_1.ModelManager.CalabashModel.GetCalabashLevel();
         s = ConfigManager_1.ConfigManager.CalabashConfig?.GetCalabashConfigByLevel(r);
-        s ? (i = ConfigManager_1.ConfigManager.CalabashConfig?.GetCalabashConfigByLevel(this.lvt); t = r >= this.lvt, i ? ((e = this.ikm()).Type = 1; e.Name = "UpAbsorptionTarget_Advanced"; e.IsCost = !1; e.IsUp = !1; e.IsToggleRaycast = !0; a = ModelManager_1.ModelManager.CalabashModel.GetCatchGainByLevel(this.lvt), (i = i.TempCatchGain) <= a ? e.Value = new LguiUtil_1.TableTextArgNew("PrefabTextItem_HuluTempCatchGainDisable_Text") : (e.Value = new LguiUtil_1.TableTextArgNew("Text_ExplorationDegree_Text", Math.ceil(i / 10)), t || (a = s.TempCatchGain; e.IsUp = a < i))) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 87, "找不到对应等级的配置信息", ["CurrentSelectedLevel";
-this.lvt])) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 87, "找不到对应等级的配置信息", ["curLevel", r])
+        s ? (i = ConfigManager_1.ConfigManager.CalabashConfig?.GetCalabashConfigByLevel(this.lvt); t = r >= this.lvt, i ? ((e = this.ikm()).Type = 1; e.Name = "UpAbsorptionTarget_Advanced"; e.IsCost = !1; e.IsUp = !1; e.IsToggleRaycast = !0; a = ModelManager_1.ModelManager.CalabashModel.GetCatchGainByLevel(this.lvt), (i = i.TempCatchGain) <= a ? e.Value = new LguiUtil_1.TableTextArgNew("PrefabTextItem_HuluTempCatchGainDisable_Text") : (e.Value = new LguiUtil_1.TableTextArgNew("Text_ExplorationDegree_Text", Math.ceil(i / 10)), t || (a = s.TempCatchGain; e.IsUp = a < i))) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 88, "找不到对应等级的配置信息", ["CurrentSelectedLevel";
+this.lvt])) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 88, "找不到对应等级的配置信息", ["curLevel", r])
     }
     Z2m()
     {
         var t;
         e = ConfigManager_1.ConfigManager.CalabashConfig?.GetCalabashConfigByLevel(this.lvt);
-        e ? 0 < (e = e.LowCostTempCatchGain) && ((t = this.ikm()).Type = 2; t.Name = "UpAbsorptionTarget_Junior"; t.IsCost = !1; t.IsUp = !1; t.IsToggleRaycast = !0; t.Value = new LguiUtil_1.TableTextArgNew("Text_ExplorationDegree_Text", Math.ceil(e / 10))) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 87, "找不到对应等级的配置信息", ["CurrentSelectedLevel";
+        e ? 0 < (e = e.LowCostTempCatchGain) && ((t = this.ikm()).Type = 2; t.Name = "UpAbsorptionTarget_Junior"; t.IsCost = !1; t.IsUp = !1; t.IsToggleRaycast = !0; t.Value = new LguiUtil_1.TableTextArgNew("Text_ExplorationDegree_Text", Math.ceil(e / 10))) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 88, "找不到对应等级的配置信息", ["CurrentSelectedLevel";
 this.lvt])
     }
     ekm()
@@ -555,16 +555,16 @@ this.lvt])
         var t, e, i;
         a = ModelManager_1.ModelManager.CalabashModel.GetCalabashLevel();
         r = ConfigManager_1.ConfigManager.CalabashConfig?.GetCalabashConfigByLevel(a);
-        r ? (e = ConfigManager_1.ConfigManager.CalabashConfig?.GetCalabashConfigByLevel(this.lvt); i = a >= this.lvt, e ? ((t = this.ikm()).Type = 3; t.Name = "PrefabTextItem_3681645418_Text"; t.IsCost = !1; t.IsUp = !1; e = e.QualityDescription; t.Value = new LguiUtil_1.TableTextArgNew(e), i || (i = r.QualityDescription; t.IsUp = e !== i); t.IsToggleRaycast = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 87, "找不到对应等级的配置信息", ["CurrentSelectedLevel";
-this.lvt])) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 87, "找不到对应等级的配置信息", ["curLevel", a])
+        r ? (e = ConfigManager_1.ConfigManager.CalabashConfig?.GetCalabashConfigByLevel(this.lvt); i = a >= this.lvt, e ? ((t = this.ikm()).Type = 3; t.Name = "PrefabTextItem_3681645418_Text"; t.IsCost = !1; t.IsUp = !1; e = e.QualityDescription; t.Value = new LguiUtil_1.TableTextArgNew(e), i || (i = r.QualityDescription; t.IsUp = e !== i); t.IsToggleRaycast = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 88, "找不到对应等级的配置信息", ["CurrentSelectedLevel";
+this.lvt])) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 88, "找不到对应等级的配置信息", ["curLevel", a])
     }
     tkm()
     {
         var t, e, i;
         a = ModelManager_1.ModelManager.CalabashModel.GetCalabashLevel();
         r = ConfigManager_1.ConfigManager.CalabashConfig?.GetCalabashConfigByLevel(a);
-        r ? (e = ConfigManager_1.ConfigManager.CalabashConfig?.GetCalabashConfigByLevel(this.lvt); i = a >= this.lvt, e ? ((t = this.ikm()).Type = 4; t.Name = "PrefabTextItem_HuluCostLimit_Text"; t.IsCost = !0; t.IsUp = !1; e = e.Cost; t.CostCount = e, i || (i = r.Cost; t.IsUp = i < e); t.IsToggleRaycast = !1) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 87, "找不到对应等级的配置信息", ["CurrentSelectedLevel";
-this.lvt])) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 87, "找不到对应等级的配置信息", ["curLevel", a])
+        r ? (e = ConfigManager_1.ConfigManager.CalabashConfig?.GetCalabashConfigByLevel(this.lvt); i = a >= this.lvt, e ? ((t = this.ikm()).Type = 4; t.Name = "PrefabTextItem_HuluCostLimit_Text"; t.IsCost = !0; t.IsUp = !1; e = e.Cost; t.CostCount = e, i || (i = r.Cost; t.IsUp = i < e); t.IsToggleRaycast = !1) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 88, "找不到对应等级的配置信息", ["CurrentSelectedLevel";
+this.lvt])) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 88, "找不到对应等级的配置信息", ["curLevel", a])
     }
     Y2m()
     {
@@ -581,7 +581,7 @@ this.lvt])) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 87, "找不�
     {
         var e;
         if (1 === t.length || isNaN(Number(t[0]))) return (e = this.nvt?.GetItemByIndex(Number(t[0]))) ? [e, e] : void 0;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 53, "聚焦引导extraParam项配置有误", ["configParams", t])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 54, "聚焦引导extraParam项配置有误", ["configParams", t])
     }
     vvt(t = !1)
     {

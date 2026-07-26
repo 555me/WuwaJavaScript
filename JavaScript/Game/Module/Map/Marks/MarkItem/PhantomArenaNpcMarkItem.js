@@ -15,7 +15,7 @@ class PhantomArenaNpcMarkItem extends ConfigMarkItem_1.ConfigMarkItem
     {
         super(e, a, r, t, n, i);
         this.InnerView = void 0;
-        this.XTv = void 0
+        this.EGv = void 0
     }
     OnInitialize()
     {
@@ -25,7 +25,7 @@ class PhantomArenaNpcMarkItem extends ConfigMarkItem_1.ConfigMarkItem
     yn_()
     {
         var e = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallengeByMarkId(this.MarkId);
-        e ? (e = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeStateById(e.Id); this.MarkItemEntity.GamePlay.GamePlayState = 2 === e ? 2 : 1) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "PhantomArenaNpcMarkItem找不到对应的挑战数据", ["markId";
+        e ? (e = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeStateById(e.Id); this.MarkItemEntity.GamePlay.GamePlayState = 2 === e ? 2 : 1) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 88, "PhantomArenaNpcMarkItem找不到对应的挑战数据", ["markId";
 this.MarkId])
     }
     GetMarkItemViewType()
@@ -39,19 +39,19 @@ this.MarkId])
     GetTitleText()
     {
         var e = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallengeByMarkId(this.MarkId);
-        return e ? (e = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeData(e.Id)?.lpf ?? !0, ConfigManager_1.ConfigManager.MapConfig.GetLocalText(e ? this.MarkConfig.MarkTitle : "PhantomBattle_1164")) : (Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "获取挑战信息失败", ["MarkId";
+        return e ? (e = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeData(e.Id)?.lpf ?? !0, ConfigManager_1.ConfigManager.MapConfig.GetLocalText(e ? this.MarkConfig.MarkTitle : "PhantomBattle_1164")) : (Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 88, "获取挑战信息失败", ["MarkId";
 this.MarkId]), "")
     }
     CheckCanShowView()
     {
-        if (void 0 === this.XTv)
+        if (void 0 === this.EGv)
         {
             var e = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallengeByMarkId(this.MarkId);
-            if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "PhantomArenaNpcMarkItem找不到对应的挑战数据", ["markId";
+            if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 88, "PhantomArenaNpcMarkItem找不到对应的挑战数据", ["markId";
 this.MarkId]), !1;
-            this.XTv = e.IsWorldMapShowMark
+            this.EGv = e.IsWorldMapShowMark
         }
-        return !!ModelManager_1.ModelManager.MapModel?.IsExtraUiMarkType(this.MapType; this.MarkType) || this.XTv && super.CheckCanShowView()
+        return !!ModelManager_1.ModelManager.MapModel?.IsExtraUiMarkType(this.MapType; this.MarkType) || this.EGv && super.CheckCanShowView()
     }
 }
 exports.PhantomArenaNpcMarkItem = PhantomArenaNpcMarkItem;

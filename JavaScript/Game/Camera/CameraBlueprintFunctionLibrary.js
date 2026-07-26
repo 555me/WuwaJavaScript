@@ -58,11 +58,13 @@ class CameraBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static EnterCameraMode(r, e, a, t)
     {
-        ControllerHolder_1.ControllerHolder.CameraController.EnterCameraMode(r, e, a, t)
+        let o = a;
+        5 === o && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 105, "EnterCameraMode暂时不支持CurveAsset作为BlendFunction，已自动回退到Linear"); o = 0), ControllerHolder_1.ControllerHolder.CameraController.EnterCameraMode(r, e, o, t)
     }
     static ExitCameraMode(r, e, a, t)
     {
-        ControllerHolder_1.ControllerHolder.CameraController.ExitCameraMode(r, e, a, t)
+        let o = a;
+        5 === o && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 105, "ExitCameraMode暂时不支持CurveAsset作为BlendFunction，已自动回退到Linear"); o = 0), ControllerHolder_1.ControllerHolder.CameraController.ExitCameraMode(r, e, o, t)
     }
     static SetCameraRotation(r)
     {
@@ -112,7 +114,7 @@ class CameraBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static ExitCameraGuide()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraLookAt] ExitCameraGuide"), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.ExitCameraGuide()
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraLookAt] ExitCameraGuide"), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.ExitCameraGuide()
     }
     static EnterCameraExplore(r, e, a, t, o, i, n)
     {
@@ -209,21 +211,21 @@ class CameraBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     static SetXRayState(r)
     {
         var e = ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera?.LogicComponent?.CameraCollision;
-        e && (e.IsPlayerXRayEnable = r, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 57, "CameraBlueprintFunctionLibrary SetXRayState", ["isEnable", r])
+        e && (e.IsPlayerXRayEnable = r, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 58, "CameraBlueprintFunctionLibrary SetXRayState", ["isEnable", r])
     }
     static EnableCameraSpecificLockTarget(r, e)
     {
         var a;
-        return ModelManager_1.ModelManager?.CameraModel ? (a = ModelManager_1.ModelManager.CameraModel.MainModel.EnableCameraSpecificLockEntity(r, e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "CameraBlueprintFunctionLibrary EnableCameraSpecificLockTarget", ["entityId", r], ["priority", e], ["id", a]), a) : -1
+        return ModelManager_1.ModelManager?.CameraModel ? (a = ModelManager_1.ModelManager.CameraModel.MainModel.EnableCameraSpecificLockEntity(r, e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "CameraBlueprintFunctionLibrary EnableCameraSpecificLockTarget", ["entityId", r], ["priority", e], ["id", a]), a) : -1
     }
     static EnableCameraSpecificLockLocation(r, e)
     {
         var a;
-        return ModelManager_1.ModelManager?.CameraModel ? (r = Vector_1.Vector.Create(r); a = ModelManager_1.ModelManager.CameraModel.MainModel.EnableCameraSpecificLockLocation(r, e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 48, "CameraBlueprintFunctionLibrary EnableCameraSpecificLockLocation", ["location", r], ["priority", e], ["id", a]), a) : -1
+        return ModelManager_1.ModelManager?.CameraModel ? (r = Vector_1.Vector.Create(r); a = ModelManager_1.ModelManager.CameraModel.MainModel.EnableCameraSpecificLockLocation(r, e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 49, "CameraBlueprintFunctionLibrary EnableCameraSpecificLockLocation", ["location", r], ["priority", e], ["id", a]), a) : -1
     }
     static DisableCameraSpecificLockOnTarget(r)
     {
-        ModelManager_1.ModelManager?.CameraModel && (ModelManager_1.ModelManager.CameraModel.MainModel.DisableCameraSpecificLockTarget(r), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 57, "CameraBlueprintFunctionLibrary DisableCameraSpecificLockOnTarget", ["id", r])
+        ModelManager_1.ModelManager?.CameraModel && (ModelManager_1.ModelManager.CameraModel.MainModel.DisableCameraSpecificLockTarget(r), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 58, "CameraBlueprintFunctionLibrary DisableCameraSpecificLockOnTarget", ["id", r])
     }
     static IsCameraSpecificLockEnable()
     {
@@ -237,11 +239,11 @@ class CameraBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     static EnableSoftLockCamera()
     {
         var r;
-        return ModelManager_1.ModelManager?.CameraModel ? (r = ModelManager_1.ModelManager.CameraModel.MainModel.EnableSoftLock("Bp EnableSoftLockCamera1"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "CameraBlueprintFunctionLibrary EnableSoftLockCamera", ["handle", r]), r) : -1
+        return ModelManager_1.ModelManager?.CameraModel ? (r = ModelManager_1.ModelManager.CameraModel.MainModel.EnableSoftLock("Bp EnableSoftLockCamera1"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "CameraBlueprintFunctionLibrary EnableSoftLockCamera", ["handle", r]), r) : -1
     }
     static DisableSoftLockCamera(r)
     {
-        ModelManager_1.ModelManager?.CameraModel && (ModelManager_1.ModelManager.CameraModel.MainModel.DisableSoftLock(r, "Bp DisableSoftLockCamera"), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 57, "CameraBlueprintFunctionLibrary DisableSoftLockCamera", ["handle", r])
+        ModelManager_1.ModelManager?.CameraModel && (ModelManager_1.ModelManager.CameraModel.MainModel.DisableSoftLock(r, "Bp DisableSoftLockCamera"), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 58, "CameraBlueprintFunctionLibrary DisableSoftLockCamera", ["handle", r])
     }
     static SetCameraGravityMode(r, e)
     {
@@ -289,7 +291,7 @@ class CameraBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     static SetOcclusionDitherState(r)
     {
         var e = ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera?.LogicComponent?.CameraCollision;
-        e && (e.IsActiveOcclusionDither = r, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 104, "CameraBlueprintFunctionLibrary SetOcclusionDitherState12", ["isEnable", r])
+        e && (e.IsActiveOcclusionDither = r, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 105, "CameraBlueprintFunctionLibrary SetOcclusionDitherState12", ["isEnable", r])
     }
 }
 CameraBlueprintFunctionLibrary.CacheLookAtVector = void 0;

@@ -77,7 +77,7 @@ e.GetPbDataId()]), !0
         else if (ModelManager_1.ModelManager.SceneTeamModel.IsPhantomTeam) return;
         var t = e.Attacker.GetComponent(1);
         i = SceneItemHitUtils_1.SceneItemHitUtils.CheckHitDataMatchPlayerAttack(e);
-        !t?.Valid || !i && !this.RGp() || this.Lo?.HitBullet && !SceneItemHitUtils_1.SceneItemHitUtils.CheckHitDataMatchBulletType(this.Lo.HitBullet, e; this.Entity) || this.Xdn <= 0 || e.DamageId <= 0 || 0 < this.Xdn && ((t = this.Entity.GetComponent(0).GetBaseInfo()?.Category?.ControlMatchType) && "关卡.Common.被控物.爆裂鸣晶" === t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 31, "[爆裂鸣晶] ThrowDamageChangeRequest", ["Entity.Valid";
+        !t?.Valid || !i && !this.RGp() || this.Lo?.HitBullet && !SceneItemHitUtils_1.SceneItemHitUtils.CheckHitDataMatchBulletType(this.Lo.HitBullet, e; this.Entity) || this.Xdn <= 0 || e.DamageId <= 0 || 0 < this.Xdn && ((t = this.Entity.GetComponent(0).GetBaseInfo()?.Category?.ControlMatchType) && "关卡.Common.被控物.爆裂鸣晶" === t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 32, "[爆裂鸣晶] ThrowDamageChangeRequest", ["Entity.Valid";
 this.Entity.Valid]), LevelGamePlayController_1.LevelGamePlayController.ThrowDamageChangeRequest(this.Entity.Id, e.DamageId))
     }
     GetHitPoint()

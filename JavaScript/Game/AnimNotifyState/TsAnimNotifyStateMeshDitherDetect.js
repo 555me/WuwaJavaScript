@@ -3,11 +3,11 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-Log_1 = require("../../Core/Common/Log");
+const Log_1 = require("../../Core/Common/Log");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 ModelManager_1 = require("../Manager/ModelManager");
-class TsAnimNotifyStateMeshDitherDetect extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateMeshDitherDetect extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -17,18 +17,19 @@ class TsAnimNotifyStateMeshDitherDetect extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
+        super.Constructor();
         this.MeshDitherDetectConfigId = -1
     }
     K2_NotifyBegin(e, t, r)
     {
-        var a;
-        return !!this.MeshDitherDetectConfig && (e = e.GetOwner()) instanceof TsBaseCharacter_1.default && !!(a = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e.EntityId))?.Valid && !!(a = a.Entity.GetComponent(362))?.Valid && (this.MeshDitherDetectConfigId = a.EnableDetectDither(this.MeshDitherDetectConfig), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 57, "[Mesh虚化检测]ANS开启角色Mesh检测并虚化", ["Name";
+        var s;
+        return !!this.MeshDitherDetectConfig && (e = e.GetOwner()) instanceof TsBaseCharacter_1.default && !!(s = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e.EntityId))?.Valid && !!(s = s.Entity.GetComponent(362))?.Valid && (this.MeshDitherDetectConfigId = s.EnableDetectDither(this.MeshDitherDetectConfig), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 58, "[Mesh虚化检测]ANS开启角色Mesh检测并虚化", ["Name";
 e.GetName()]), !0)
     }
     K2_NotifyEnd(e, t)
     {
         var r;
-        return !!this.MeshDitherDetectConfig && (e = e.GetOwner()) instanceof TsBaseCharacter_1.default && !!(r = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e.EntityId))?.Valid && !!(r = r.Entity.GetComponent(362))?.Valid && (r.DisableDetectDither(this.MeshDitherDetectConfigId), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 57, "[Mesh虚化检测]ANS关闭角色Mesh检测并虚化", ["Name";
+        return !!this.MeshDitherDetectConfig && (e = e.GetOwner()) instanceof TsBaseCharacter_1.default && !!(r = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e.EntityId))?.Valid && !!(r = r.Entity.GetComponent(362))?.Valid && (r.DisableDetectDither(this.MeshDitherDetectConfigId), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 58, "[Mesh虚化检测]ANS关闭角色Mesh检测并虚化", ["Name";
 e.GetName()]), !0)
     }
     GetNotifyName()

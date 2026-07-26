@@ -56,7 +56,7 @@ class BulletUtil
         {
             ParamType: 2,
             IsControl: !0
-        }).EntityHandle.Id : Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), ModelManager_1.ModelManager.CharacterModel.IsValid(l) ? l === e.Entity.Id : (Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, "子弹对小队攻击，找不到当前控制玩家", ["Id", t.BulletRowName], ["Attacker", t.AttackerActorComp?.Owner?.GetName()], ["CurrentEntityId", l]), !1));
+        }).EntityHandle.Id : Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), ModelManager_1.ModelManager.CharacterModel.IsValid(l) ? l === e.Entity.Id : (Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 21, "子弹对小队攻击，找不到当前控制玩家", ["Id", t.BulletRowName], ["Attacker", t.AttackerActorComp?.Owner?.GetName()], ["CurrentEntityId", l]), !1));
         var l = t.AttackerCamp;
         let r = 0;
         o.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Player && (r = o.GetEntityCamp());
@@ -100,7 +100,7 @@ class BulletUtil
     static SummonBullet(t, e, o, l; r = void 0; a = void 0; i = !0)
     {
         var n;
-        t.NeedDestroy ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "子弹SummonBullet父子弹已销毁", ["子弹ID", t.BulletRowName]) : ((n = ControllerHolder_1.ControllerHolder.BulletController.GetActionCenter().CreateBulletActionInfo(11)).ChildrenType = e; n.Victim = o; n.IsStayInCharacter = l; n.CreateOnAuthority = i, r && (n.ParentImpactPoint = Vector_1.Vector.Create(r)), a && (n.ParentLastPosition = Vector_1.Vector.Create(a)), ControllerHolder_1.ControllerHolder.BulletController.GetActionRunner().AddAction(t, n))
+        t.NeedDestroy ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 21, "子弹SummonBullet父子弹已销毁", ["子弹ID", t.BulletRowName]) : ((n = ControllerHolder_1.ControllerHolder.BulletController.GetActionCenter().CreateBulletActionInfo(11)).ChildrenType = e; n.Victim = o; n.IsStayInCharacter = l; n.CreateOnAuthority = i, r && (n.ParentImpactPoint = Vector_1.Vector.Create(r)), a && (n.ParentLastPosition = Vector_1.Vector.Create(a)), ControllerHolder_1.ControllerHolder.BulletController.GetActionRunner().AddAction(t, n))
     }
     static CheckSupport(t, e)
     {
@@ -282,7 +282,7 @@ class BulletUtil
             o = (void 0 === e && (e = MathCommon_1.MathCommon.FlatAngle - .1); r.MoveInfo.BeginSpeedRotator.Pitch = MathUtils_1.MathUtils.ClampAngle(n.Pitch, i.Pitch - e, i.Pitch + t), a.get(3));
             l = (void 0 === o && (o = MathCommon_1.MathCommon.FlatAngle - .1), a.get(2));
             void 0 === l && (l = MathCommon_1.MathCommon.FlatAngle - .1);
-            r.MoveInfo.BeginSpeedRotator.Yaw = MathUtils_1.MathUtils.ClampAngle(n.Yaw, i.Yaw - l, i.Yaw + o), BulletConstant_1.BulletConstant.OpenMoveLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "ClampBeginRotatorStandard", ["BulletId", r.BulletRowName], ["Bullet", n], ["Attacker", i], ["Pitch.Limit", i.Pitch - e + ":" + (i.Pitch + t)], ["Yaw.Limit", i.Yaw - l + ":" + (i.Yaw + o)], ["Result", r.MoveInfo.BeginSpeedRotator]);
+            r.MoveInfo.BeginSpeedRotator.Yaw = MathUtils_1.MathUtils.ClampAngle(n.Yaw, i.Yaw - l, i.Yaw + o), BulletConstant_1.BulletConstant.OpenMoveLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 21, "ClampBeginRotatorStandard", ["BulletId", r.BulletRowName], ["Bullet", n], ["Attacker", i], ["Pitch.Limit", i.Pitch - e + ":" + (i.Pitch + t)], ["Yaw.Limit", i.Yaw - l + ":" + (i.Yaw + o)], ["Result", r.MoveInfo.BeginSpeedRotator]);
             r.MoveInfo.BeginSpeedRotator.Roll = 0, BulletPool_1.BulletPool.RecycleRotator(i), BulletPool_1.BulletPool.RecycleRotator(n)
         }
     }
@@ -336,7 +336,7 @@ class BulletUtil
             var r = ModelManager_1.ModelManager.CombatMessageModel.GenMessageId();
             n = Protocol_1.Aki.Protocol.kqC.create();
             n.qqC = i;
-            n.OqC = t, CombatMessage_1.CombatNet.Send(27454, e, n, l, r);
+            n.OqC = t, CombatMessage_1.CombatNet.Send(26393, e, n, l, r);
             a.MessageId = r
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "SpawnPatternFromAN 缺少上下文");
@@ -352,7 +352,7 @@ class BulletUtil
     {
         var l = t.BulletDataMain.Move;
         return l.IsLockScale && t.Actor.RootComponent.SetAbsolute(!1, !1, !0), t.ClearCacheLocationAndRotation(), t.ActorComponent.ResetAllCachedTime();
-        t.ActorComponent.NeedDetach = !0, EffectSystem_1.EffectSystem.AttachToEffectSkeletalMesh(o, t.Actor, l.BoneName, 0), BulletConstant_1.BulletConstant.OpenMoveLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Bullet", 20, "BulletUtil.AttachParentEffectSkeleton", ["Bullet", t.BulletRowName], ["NeedDetach", t.ActorComponent.NeedDetach]), t.Actor.D_K2_SetActorRelativeLocation(t.BornLocationOffset.ToUeVector(), !1, void 0, !1), t.Actor.K2_SetActorRelativeRotation(Rotator_1.Rotator.ZeroRotator, !1, void 0, !0), !0
+        t.ActorComponent.NeedDetach = !0, EffectSystem_1.EffectSystem.AttachToEffectSkeletalMesh(o, t.Actor, l.BoneName, 0), BulletConstant_1.BulletConstant.OpenMoveLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Bullet", 21, "BulletUtil.AttachParentEffectSkeleton", ["Bullet", t.BulletRowName], ["NeedDetach", t.ActorComponent.NeedDetach]), t.Actor.D_K2_SetActorRelativeLocation(t.BornLocationOffset.ToUeVector(), !1, void 0, !1), t.Actor.K2_SetActorRelativeRotation(Rotator_1.Rotator.ZeroRotator, !1, void 0, !0), !0
     }
     static AroundBulletAxisAndBeginVector(t, e, o, l, r; a = void 0)
     {
@@ -362,9 +362,9 @@ class BulletUtil
     static TagStackCountCondition(t, e)
     {
         e = e.split("#").map(t => t.trim());
-        if (2 !== e.length) return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "子弹数组Tag条件 格式错误! 参数需要2个!"), !1;
+        if (2 !== e.length) return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 21, "子弹数组Tag条件 格式错误! 参数需要2个!"), !1;
         var o = Number(e[1]);
-        if (isNaN(o)) return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "子弹数组Tag条件 格式错误! 参数需要是数字!"), !1;
+        if (isNaN(o)) return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 21, "子弹数组Tag条件 格式错误! 参数需要是数字!"), !1;
         switch (e[0])
         {
             case ">":
@@ -380,7 +380,7 @@ class BulletUtil
             case "!=":
                 return t !== o;
             default:
-                return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "子弹数组Tag条件 格式错误! 不支持的操作符!"), !1
+                return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 21, "子弹数组Tag条件 格式错误! 不支持的操作符!"), !1
         }
     }
 }(exports.BulletUtil = BulletUtil).TmpRotator = Rotator_1.Rotator.Create();

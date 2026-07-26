@@ -19,7 +19,7 @@ class BrakingState extends VehicleStateBase_1.VehicleStateBase
     }
     OnEnter(e, t)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "BrakingState.OnEnter", ["CreatureDataId";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 19, "BrakingState.OnEnter", ["CreatureDataId";
 this.BlackBoard.CreatureDataId], ["CurrentRunDistance";
 this.BlackBoard.CurrentRootDistance], ["CurrentMeshDistance";
 this.BlackBoard.CurrentMeshCenterDistance], ["brakingReason", t])

@@ -7,7 +7,8 @@ const UE = require("ue");
 FNameUtil_1 = require("../../Core/Utils/FNameUtil");
 Rotator_1 = require("../../Core/Utils/Math/Rotator");
 Vector_1 = require("../../Core/Utils/Math/Vector");
-class TsAnimNotifyStateDrinksTalk extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateDrinksTalk extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -29,6 +30,7 @@ class TsAnimNotifyStateDrinksTalk extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
+        super.Constructor();
         this.ActorLocation = Vector_1.Vector.Create();
         this.ActorRotation = Rotator_1.Rotator.Create()
     }

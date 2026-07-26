@@ -32,7 +32,7 @@ class LoadingShowData
     {
         e = Array.from(new Map(e.map(e => [e.ImageId, e])).values());
         e = e[Math.floor(Math.random() * e.length)];
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 71, "获取loading界面数据", ["id", e.LevelAreaId]), e.ImageId
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 72, "获取loading界面数据", ["id", e.LevelAreaId]), e.ImageId
     }
     Cvi()
     {

@@ -42,8 +42,8 @@ class SubMeshItem
         this.iwc = void 0;
         this.rwc = FNameUtil_1.FNameUtil.NONE;
         this.owc = Transform_1.Transform.Create();
-        this.OIv = !1;
-        this.FIv = void 0;
+        this.Qkv = !1;
+        this.Xkv = void 0;
         this.VisibleInternal = e.bVisible;
         this.iwc = e.GetAttachParent();
         this.rwc = e.GetAttachSocketName();
@@ -59,7 +59,7 @@ class SubMeshItem
     }
     get IsFrozen()
     {
-        return this.OIv
+        return this.Qkv
     }
     AttachToNewSocket(t, e)
     {
@@ -73,23 +73,23 @@ class SubMeshItem
     }
     TakeSnapshot()
     {
-        this.FIv = this.Mesh.K2_GetComponentToWorld();
+        this.Xkv = this.Mesh.K2_GetComponentToWorld();
         var t = this.Mesh.GetAnimInstance();
         t instanceof UE.KuroAnimInstance && t.SaveExtraFollowSnapshot()
     }
     ClearSnapshot()
     {
-        this.FIv = void 0
+        this.Xkv = void 0
     }
     FreezeToWorld(t = !0)
     {
         var e, s;
-        this.OIv || ((e = this.Mesh.GetAnimInstance()) instanceof UE.KuroAnimInstance ? (s = this.FIv ?? this.Mesh.K2_GetComponentToWorld(), e.FreezeExtraFollowAtWorldTransform(s)) : (this.Mesh.K2_DetachFromComponent(1, 1, 1, !0); this.FIv && this.Mesh.K2_SetWorldTransform(this.FIv, !1, void 0, !0)); this.SetVisible(t); this.OIv = !0)
+        this.Qkv || ((e = this.Mesh.GetAnimInstance()) instanceof UE.KuroAnimInstance ? (s = this.Xkv ?? this.Mesh.K2_GetComponentToWorld(), e.FreezeExtraFollowAtWorldTransform(s)) : (this.Mesh.K2_DetachFromComponent(1, 1, 1, !0); this.Xkv && this.Mesh.K2_SetWorldTransform(this.Xkv, !1, void 0, !0)); this.SetVisible(t); this.Qkv = !0)
     }
     Unfreeze()
     {
         var t;
-        this.OIv && ((t = this.Mesh.GetAnimInstance()) instanceof UE.KuroAnimInstance && t.UnfreezeExtraFollow(); this.ResetAttach(); this.ClearSnapshot(); this.OIv = !1)
+        this.Qkv && ((t = this.Mesh.GetAnimInstance()) instanceof UE.KuroAnimInstance && t.UnfreezeExtraFollow(); this.ResetAttach(); this.ClearSnapshot(); this.Qkv = !1)
     }
 }
 class SubMeshOrder

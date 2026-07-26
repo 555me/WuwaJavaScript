@@ -3194,7 +3194,88 @@ exports.entityDetailsAki = {
         Description: "",
         EntityType: "活字陨石(LivingCharMeteor)",
         EntityLogic: "Item",
-        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "TargetGearComponent", "TriggerComponent", "RangeComponent", "SceneBulletComponent", "SceneItemMovementComponent", "SceneItemLifeCycleComponent", "FightInteractComponent", "RotatorComponent2", "AttachTargetComponent"]
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "TargetGearComponent", "TriggerComponent", "RangeComponent", "SceneBulletComponent", "SceneItemMovementComponent", "SceneItemLifeCycleComponent", "FightInteractComponent", "RotatorComponent2", "AttachTargetComponent", "SceneItemAttributeComponent"]
+    },
+    ElementalHolder:
+    {
+        Category: "机关玩法类",
+        Owner: 4,
+        Status: "可使用",
+        Description: "",
+        EntityType: "匣子能力持有机关(ElementalHolder)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "ElementalHolderComponent"]
+    },
+    ElementalResponse:
+    {
+        Category: "机关玩法类",
+        Owner: 4,
+        Status: "可使用",
+        Description: "",
+        EntityType: "匣子能力响应机关(ElementalResponse)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "TargetGearComponent", "ElementalEffectComponent", "AttachTargetComponent", "SceneActorRefComponent"],
+        DefaultDisabledComponents: ["AttachTargetComponent", "SceneActorRefComponent", "TargetGearComponent"]
+    },
+    ElementalResponseComposite:
+    {
+        Category: "机关玩法类",
+        Owner: 15,
+        Status: "可使用",
+        Description: "",
+        EntityType: "匣子能力响应复合机关(ElementalResponseComposite)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "ElementalEffectComponent", "RangeComponent", "TriggerComponent", "TargetGearComponent", "SceneItemMovementComponent", "SceneItemAttributeComponent", "SceneItemLifeCycleComponent"]
+    },
+    ElementalResponseActorEntity:
+    {
+        Category: "机关玩法类",
+        Owner: 15,
+        Status: "可使用",
+        Description: "",
+        EntityType: "匣子能力响应Actor机关(ElementalResponseActorEntity)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "SceneActorRefComponent", "ElementalEffectComponent", "PathDrivenActorSpawnerComponent"]
+    },
+    FireBoxLamp:
+    {
+        Category: "机关玩法类",
+        Owner: 16,
+        Status: "可使用",
+        Description: "",
+        EntityType: "火匣灯笼(FireBoxLamp)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "ElementalHolderComponent", "ElementalEffectComponent", "TargetGearComponent", "FightInteractComponent", "LevelPrefabPerformComponent"]
+    },
+    FireBoxSearchlight:
+    {
+        Category: "机关玩法类",
+        Owner: 16,
+        Status: "可使用",
+        Description: "",
+        EntityType: "火匣探照灯(FireBoxSearchlight)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "ElementalHolderComponent", "ElementalEffectComponent", "RangeComponent", "TriggerComponent", "InteractComponent", "ProceduralVisualComponent"]
+    },
+    WoodenBoxJadeTree:
+    {
+        Category: "机关玩法类",
+        Owner: 17,
+        Status: "开发中",
+        Description: "",
+        EntityType: "木匣玉石树(WoodenBoxJadeTree)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "ElementalHolderComponent", "ElementalEffectComponent", "RangeComponent", "TriggerComponent", "InteractComponent", "ProceduralVisualComponent"]
+    },
+    ElementalResponseHook:
+    {
+        Category: "机关玩法类",
+        Owner: 22,
+        Status: "开发中",
+        Description: "",
+        EntityType: "匣子能力响应钩锁(ElementalResponseHook)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "ElementalEffectComponent", "HookLockPoint", "AttachTargetComponent", "SceneItemAttributeComponent", "SceneItemLifeCycleComponent"]
     }
 };
 exports.entityDetails = {

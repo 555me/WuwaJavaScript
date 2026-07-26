@@ -76,8 +76,8 @@ class MenuScrollSettingSwitchItem extends MenuScrollSettingBaseItem_1.MenuScroll
         if (!this.Data.GetEnable())
         {
             var i = this.Data.GetDisableOverrideText();
-            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 95, "选项被禁用", ["functionId";
-this.Data.FunctionId], ["overrideText", i]), void 0 !== i) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 95, "选项使用禁用覆写文本", ["functionId";
+            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 96, "选项被禁用", ["functionId";
+this.Data.FunctionId], ["overrideText", i]), void 0 !== i) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 96, "选项使用禁用覆写文本", ["functionId";
 this.Data.FunctionId], ["overrideText", i]), void this.GetText(1).ShowTextNew(i)
         }
         let e = this.Data.OptionsNameList[t];
@@ -105,7 +105,7 @@ this.Data.FunctionId], ["overrideText", i]), void this.GetText(1).ShowTextNew(i)
         var t = ModelManager_1.ModelManager.MenuModel?.GetDataCacheOrCurValue(this.Data.FunctionId);
         i = this.Data.OptionsValueList;
         let e = i.indexOf(t);
-        return e < 0 && (t = this.Data.OptionsDefault, (i = i.indexOf(t)) < 0 && Log_1.Log.CheckError() && Log_1.Log.Error("Menu", 64, "默认值不存在于可选值列表中，请策划策划策划检查配置", ["functionId";
+        return e < 0 && (t = this.Data.OptionsDefault, (i = i.indexOf(t)) < 0 && Log_1.Log.CheckError() && Log_1.Log.Error("Menu", 65, "默认值不存在于可选值列表中，请策划策划策划检查配置", ["functionId";
 this.Data.FunctionId], ["Default Value", t]); e = i), e
     }
     OnSetDetailVisible(t)

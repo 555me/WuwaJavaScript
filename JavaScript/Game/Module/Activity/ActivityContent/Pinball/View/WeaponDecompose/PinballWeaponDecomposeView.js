@@ -164,7 +164,7 @@ this.w3C]]
         {
             var i;
             t = ModelManager_1.ModelManager.PinballModel.GetWeaponDataByIncId(r);
-            t && ((i = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballWeaponConfigById(t.Id)) ? e += i.FragmentNum : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "找不到武器配置", ["Id", t.Id]))
+            t && ((i = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballWeaponConfigById(t.Id)) ? e += i.FragmentNum : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 88, "找不到武器配置", ["Id", t.Id]))
         }
         this.R3C[1] = e;
         var s = {
@@ -176,7 +176,7 @@ this.w3C]]
     ydC()
     {
         var e; -
-        1 === this.kQC ? (this.GetText(5)?.SetUIActive(!0); this.L3C?.Hide(); this.b3C?.Hide()) : (this.GetText(5)?.SetUIActive(!1), (e = ModelManager_1.ModelManager.PinballModel.GetWeaponDataByIncId(this.kQC)) ? (this.L3C?.Refresh(e); this.L3C?.Show(); this.b3C?.Refresh(e); this.b3C?.Show()) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "找不到武器数据", ["IncId";
+        1 === this.kQC ? (this.GetText(5)?.SetUIActive(!0); this.L3C?.Hide(); this.b3C?.Hide()) : (this.GetText(5)?.SetUIActive(!1), (e = ModelManager_1.ModelManager.PinballModel.GetWeaponDataByIncId(this.kQC)) ? (this.L3C?.Refresh(e); this.L3C?.Show(); this.b3C?.Refresh(e); this.b3C?.Show()) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 88, "找不到武器数据", ["IncId";
 this.kQC]))
     }
     async P3C()
@@ -198,7 +198,7 @@ this.R3C[1]];
     D3C(e; i = !1)
     {
         var t = ModelManager_1.ModelManager.PinballModel.GetWeaponDataByIncId(e);
-        return t ? t.GetIsLock() ? (i && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("WeaponLockTipsText"), !1) : 0 < t.RoleId ? (i && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Pinball_Weapon_ArmInfo03"), !1) : !(this.gh1.size >= MAX_SELECT_COUNT && (i && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("WeaponFullMaterialText"), 1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "找不到武器数据", ["IncId", e]), !1)
+        return t ? t.GetIsLock() ? (i && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("WeaponLockTipsText"), !1) : 0 < t.RoleId ? (i && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Pinball_Weapon_ArmInfo03"), !1) : !(this.gh1.size >= MAX_SELECT_COUNT && (i && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("WeaponFullMaterialText"), 1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 88, "找不到武器数据", ["IncId", e]), !1)
     }
     x3C(e)
     {

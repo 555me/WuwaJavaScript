@@ -87,7 +87,7 @@ this.Jvt]]
     async OnBeforeStartAsync()
     {
         var i;
-        this.$Tc = this.OpenParam, void 0 === this.$Tc || this.$Tc.length <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 58, "RacingBetsRewardView invalid OpenParam") : (this.H3e = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2); this.WTc); this.B7t = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1); this.fqe), await this.B7t.RefreshByDataAsync(this.$Tc); this.B7t.SelectGridProxy(0); this.HTc = this.$Tc[0]; i = this.HTc.GetRewardDataList(), await this.H3e.RefreshByDataAsync(i))
+        this.$Tc = this.OpenParam, void 0 === this.$Tc || this.$Tc.length <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 59, "RacingBetsRewardView invalid OpenParam") : (this.H3e = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(2); this.WTc); this.B7t = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1); this.fqe), await this.B7t.RefreshByDataAsync(this.$Tc); this.B7t.SelectGridProxy(0); this.HTc = this.$Tc[0]; i = this.HTc.GetRewardDataList(), await this.H3e.RefreshByDataAsync(i))
     }
     OnStart()
     {

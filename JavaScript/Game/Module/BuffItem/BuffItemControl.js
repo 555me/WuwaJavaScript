@@ -35,19 +35,19 @@ class BuffItemControl extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(21240, BuffItemControl.B0t), Net_1.Net.Register(26577, BuffItemControl.b0t)
+        Net_1.Net.Register(24446, BuffItemControl.B0t), Net_1.Net.Register(20389, BuffItemControl.b0t)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(21240), Net_1.Net.UnRegister(26577)
+        Net_1.Net.UnRegister(24446), Net_1.Net.UnRegister(20389)
     }
     static RequestUseBuffItem(e, g, r)
     {
         var t = new Protocol_1.Aki.Protocol.yzn;
         t.L8n = e;
         t.D8n = g;
-        t.Q6n = r, Log_1.Log.CheckInfo() && Log_1.Log.Info("BuffItem", 37, "[Inventory]客户端请求使用Buff道具", ["massage", t]);
-        Net_1.Net.Call(23338, t; r =>
+        t.Q6n = r, Log_1.Log.CheckInfo() && Log_1.Log.Info("BuffItem", 38, "[Inventory]客户端请求使用Buff道具", ["massage", t]);
+        Net_1.Net.Call(26812, t; r =>
         {
             if (r.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs)
             {
@@ -57,7 +57,7 @@ class BuffItemControl extends UiControllerBase_1.UiControllerBase
                     var o = t.L8n;
                     i = MathUtils_1.MathUtils.LongToNumber(t.lLs);
                     t = TimeUtil_1.TimeUtil.GetServerTime();
-                    Log_1.Log.CheckInfo() && Log_1.Log.Info("BuffItem", 37, "[Inventory]服务端返回Buff道具数据", ["endTimeStamp", i], ["nowTimeStamp", t], ["remainingTime", i - t], ["massage", r]);
+                    Log_1.Log.CheckInfo() && Log_1.Log.Info("BuffItem", 38, "[Inventory]服务端返回Buff道具数据", ["endTimeStamp", i], ["nowTimeStamp", t], ["remainingTime", i - t], ["massage", r]);
                     let e = ConfigManager_1.ConfigManager.TextConfig.GetTextById("UseBuffItemText");
                     var t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(o).Name;
                     t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t);
@@ -76,7 +76,7 @@ class BuffItemControl extends UiControllerBase_1.UiControllerBase
                         else n.SetBuffItemCdTimeStamp(o, i, a.Cd);
                         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnUseBuffItem, o, i, g)
                     }
-                    else Log_1.Log.CheckInfo() && Log_1.Log.Info("BuffItem", 37, "[Inventory]服务端返回Buff道具数据时，s.属性奖励表中找不到对应Buff道具", ["massage", r])
+                    else Log_1.Log.CheckInfo() && Log_1.Log.Info("BuffItem", 38, "[Inventory]服务端返回Buff道具数据时，s.属性奖励表中找不到对应Buff道具", ["massage", r])
                 }
             }
         })
@@ -101,7 +101,7 @@ class BuffItemControl extends UiControllerBase_1.UiControllerBase
                 }
                 else i.SetBuffItemCdTimeStamp(r, t, n.Cd)
             }
-            else Log_1.Log.CheckInfo() && Log_1.Log.Info("BuffItem", 37, "[Inventory]服务端通知Buff道具进入CD时，s.属性奖励表中找不到对应Buff道具", ["ItemId", e.L8n])
+            else Log_1.Log.CheckInfo() && Log_1.Log.Info("BuffItem", 38, "[Inventory]服务端通知Buff道具进入CD时，s.属性奖励表中找不到对应Buff道具", ["ItemId", e.L8n])
         }
     }
     static Q4l(e; r = !1)
@@ -158,7 +158,7 @@ exports.BuffItemControl = BuffItemControl, (_a = BuffItemControl).B0t = e =>
     var r = e.uLs;
     if (r)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("BuffItem", 37, "[Inventory]服务端通知Buff道具数据");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("BuffItem", 38, "[Inventory]服务端通知Buff道具数据");
         for (const t of r) _a.W4l(t)
     }
     r = e.QI_;
@@ -167,7 +167,7 @@ exports.BuffItemControl = BuffItemControl, (_a = BuffItemControl).B0t = e =>
 };
 BuffItemControl.b0t = e =>
 {
-    e.cLs && (Log_1.Log.CheckInfo() && Log_1.Log.Info("BuffItem", 37, "[Inventory]服务端通知Buff道具进入CD", ["ItemId", e.cLs.L8n], ["Cd", e.cLs.lLs]), _a.W4l(e.cLs));
+    e.cLs && (Log_1.Log.CheckInfo() && Log_1.Log.Info("BuffItem", 38, "[Inventory]服务端通知Buff道具进入CD", ["ItemId", e.cLs.L8n], ["Cd", e.cLs.lLs]), _a.W4l(e.cLs));
     e = e.QI_;
     if (e)
         for (const r of e) _a.Q4l(r, !0)

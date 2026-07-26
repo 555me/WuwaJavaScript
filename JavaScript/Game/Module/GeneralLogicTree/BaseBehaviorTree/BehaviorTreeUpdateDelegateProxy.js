@@ -35,7 +35,7 @@ class BehaviorTreeUpdateDelegateProxy
             if (o && t && t.Tree)
             {
                 for (const i of o) t.Tree.AddTreeVarUpdateDelegate(a, i), i(void 0, t.Tree.GetTreeVarByKey(a));
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 37, "[BehaviorTree] 正式绑定变量名称更新回调成功", ["VarType", r], ["VarName", a]);
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 38, "[BehaviorTree] 正式绑定变量名称更新回调成功", ["VarType", r], ["VarName", a]);
                 this.Mkd.delete(r)
             }
         }
@@ -58,13 +58,13 @@ class BehaviorTreeUpdateDelegateProxy
     {
         var a;
         t = ModelManager_1.ModelManager.InstanceDungeonModel.GetInstanceDungeonInfo();
-        t && t.Tree && ((a = this.u9u.get(e)) ? (t.Tree.AddTreeVarUpdateDelegate(a, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 37, "[BehaviorTree] 绑定变量名称更新回调成功", ["VarType", e], ["VarName", a])) : this.xFd(e, r))
+        t && t.Tree && ((a = this.u9u.get(e)) ? (t.Tree.AddTreeVarUpdateDelegate(a, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 38, "[BehaviorTree] 绑定变量名称更新回调成功", ["VarType", e], ["VarName", a])) : this.xFd(e, r))
     }
     RemoveTreeVarUpdateDelegate(e, r)
     {
         var a;
         t = ModelManager_1.ModelManager.InstanceDungeonModel.GetInstanceDungeonInfo();
-        t && t.Tree && ((a = this.u9u.get(e)) ? (t.Tree.RemoveTreeVarUpdateDelegate(a, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 37, "[BehaviorTree] 移除变量名称更新回调成功", ["VarType", e], ["VarName", a])) : this.Ikd(e, r))
+        t && t.Tree && ((a = this.u9u.get(e)) ? (t.Tree.RemoveTreeVarUpdateDelegate(a, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 38, "[BehaviorTree] 移除变量名称更新回调成功", ["VarType", e], ["VarName", a])) : this.Ikd(e, r))
     }
     xFd(e, r)
     {

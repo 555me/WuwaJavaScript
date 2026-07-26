@@ -23,7 +23,7 @@ class RogueArchiveInfoData
     }
     Update(t)
     {
-        if (this.SlotId = t.T4d; this.HasData = t.oqs; this.InstId = t.r6n; this.SeasonId = t.UHn; this.RoleIds = t.C5n ?? [], t.Q_0 ? this.RoguelikeInfo = new RoguelikeInfo_1.RoguelikeInfo(t.Q_0) : this.RoguelikeInfo = void 0; this.RoguelikeInfo && t.GSs)
+        if (this.SlotId = t.T4d; this.HasData = t.oqs; this.InstId = t.r6n; this.SeasonId = t.UHn; this.RoleIds = t.C5n ?? [], t.tu0 ? this.RoguelikeInfo = new RoguelikeInfo_1.RoguelikeInfo(t.tu0) : this.RoguelikeInfo = void 0; this.RoguelikeInfo && t.GSs)
             for (const s of Object.keys(t.GSs))
             {
                 var i = t.GSs[s] ?? 0;

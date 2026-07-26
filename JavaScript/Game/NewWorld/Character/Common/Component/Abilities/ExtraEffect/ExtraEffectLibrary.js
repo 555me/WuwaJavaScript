@@ -25,12 +25,12 @@ class BuffExtraEffectLibrary
             switch (i)
             {
                 case 3:
-                    var [T, b, y, l, p] = u;
+                    var [b, T, y, p, l] = u;
                     s.Requirements.push(
                     {
                         Type: i,
-                        RequireTargetType: T === StringUtils_1.ZERO_STRING ? 0 : 1,
-                        RequireInterval: new CharacterAttributeIntervalCheck_1.AttributeIntervalCheck(Number(b), Number(l), Number(p); 1 === Number(y))
+                        RequireTargetType: b === StringUtils_1.ZERO_STRING ? 0 : 1,
+                        RequireInterval: new CharacterAttributeIntervalCheck_1.AttributeIntervalCheck(Number(T), Number(p), Number(l); 1 === Number(y))
                     });
                     break;
                 case 6:
@@ -97,6 +97,13 @@ class BuffExtraEffectLibrary
                     {
                         Type: i,
                         BulletIds: u.map(e => BigInt(e))
+                    });
+                    break;
+                case 22:
+                    s.Requirements.push(
+                    {
+                        Type: i,
+                        DamageIds: u.map(e => Number(e))
                     });
                     break;
                 case 7:
@@ -188,7 +195,7 @@ class BuffExtraEffectLibrary
                     });
                     break;
                 default:
-                    Log_1.Log.CheckError() && Log_1.Log.Error("Character", 19, "未知的ExtraEffect条件类型", ["requireType", i], ["buffId", e])
+                    Log_1.Log.CheckError() && Log_1.Log.Error("Character", 20, "未知的ExtraEffect条件类型", ["requireType", i], ["buffId", e])
             }
         }
         var c = s.Limits;

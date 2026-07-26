@@ -73,7 +73,7 @@ this.IGo])
         };
         this.pGo = () =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("LoopScrollView", 24, "LoopScrollView.OnDestroy");
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("LoopScrollView", 25, "LoopScrollView.OnDestroy");
             this.cNo.GetOwner().OnPreDestroyed.Remove(this.pGo);
             this.cNo.OnGridsUpdate.Unbind();
             this.cNo.OnGridCreate.Unbind();
@@ -172,7 +172,7 @@ this.IGo])
         {
             var t = this.cNo.GridArray.Get(i);
             if (t) return t.GetUIItem();
-            Log_1.Log.CheckError() && Log_1.Log.Error("ScrollViewGrid", 24, "Grid is NULL!", ["DisplayIndex", i])
+            Log_1.Log.CheckError() && Log_1.Log.Error("ScrollViewGrid", 25, "Grid is NULL!", ["DisplayIndex", i])
         }
     }
     UnsafeGetGridProxy(i; t = !1)
@@ -181,7 +181,7 @@ this.IGo])
         if (-1 !== s)
         {
             if (!this.cGo || this.cGo.IsGridControlValid()) return this.uGo.GetGridProxy(s);
-            t && Log_1.Log.CheckError() && Log_1.Log.Error("ScrollViewGrid", 24, "动画还在播放时非法获取格子, gridIndex: " + i)
+            t && Log_1.Log.CheckError() && Log_1.Log.Error("ScrollViewGrid", 25, "动画还在播放时非法获取格子, gridIndex: " + i)
         }
     }
     ReloadGrids(i)
@@ -200,7 +200,7 @@ this.IGo])
     }
     UpdateData(i)
     {
-        i.length !== this.uGo.GetDataLength() ? Log_1.Log.CheckError() && Log_1.Log.Error("ScrollViewGrid", 24, `UpdateData要求新的数据长度必须跟旧的数据长度相等. 新长度: ${i.length}, 旧长度：` + this.uGo.GetDataLength()) : (this.uGo.SetData(i); this.RefreshAllGridProxies())
+        i.length !== this.uGo.GetDataLength() ? Log_1.Log.CheckError() && Log_1.Log.Error("ScrollViewGrid", 25, `UpdateData要求新的数据长度必须跟旧的数据长度相等. 新长度: ${i.length}, 旧长度：` + this.uGo.GetDataLength()) : (this.uGo.SetData(i); this.RefreshAllGridProxies())
     }
     RefreshAllGridProxies()
     {
@@ -268,7 +268,7 @@ this.IGo])
     async yNo(i, t)
     {
         var s;
-        this.cNo ? (s = this.fGo) ? (this.Iei = -1; this.NCi = -1; this.dNo = i; this.HDa = !0; this.mNo.length = 0; this.cNo.RefreshByData(s, i, t), await Promise.all(this.mNo), 0 < this.mNo.length && (this.mNo.length = 0; this.cNo.RefreshByData(s, i, t)); this.HDa = !1; this.fNo = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("LoopScrollView", 43, "更新数据错误，TemplateGrid为空!") : Log_1.Log.CheckError() && Log_1.Log.Error("LoopScrollView", 43, "更新数据错误，UILoopScrollViewComponent组件为空!")
+        this.cNo ? (s = this.fGo) ? (this.Iei = -1; this.NCi = -1; this.dNo = i; this.HDa = !0; this.mNo.length = 0; this.cNo.RefreshByData(s, i, t), await Promise.all(this.mNo), 0 < this.mNo.length && (this.mNo.length = 0; this.cNo.RefreshByData(s, i, t)); this.HDa = !1; this.fNo = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("LoopScrollView", 44, "更新数据错误，TemplateGrid为空!") : Log_1.Log.CheckError() && Log_1.Log.Error("LoopScrollView", 44, "更新数据错误，UILoopScrollViewComponent组件为空!")
     }
     IsGridDisplaying(i)
     {

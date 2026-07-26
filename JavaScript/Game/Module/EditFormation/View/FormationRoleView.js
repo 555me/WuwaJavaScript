@@ -130,7 +130,7 @@ class FormationRoleView extends UiPanelBase_1.UiPanelBase
             if (t.GetMatchTeamInfo())
             {
                 var e = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-                if (t.GetPrewarPlayerReadyState(e)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 95, "[玩法技能分支] [匹配] 玩家准备状态为true，不能切换技能形态", ["position";
+                if (t.GetPrewarPlayerReadyState(e)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 96, "[玩法技能分支] [匹配] 玩家准备状态为true，不能切换技能形态", ["position";
 this.cC], ["playerId", e]), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("ErrorCode_700039_Text");
                 t = ModelManager_1.ModelManager.RoleModel.GetRoleBranchIndexById(this.Mne, i), void this.eBC?.SetActiveBranchIndex(0 === t ? 1 : 0)
             }
@@ -147,7 +147,7 @@ this.cC], ["playerId", e]), ScrollingTipsController_1.ScrollingTipsController.Sh
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.SpineSkeletonAnimationComponent], [7, UE.UIItem], [8, UE.UIText], [9, UE.UIArtText], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UISprite], [14, UE.UISprite], [15, UE.UIItem], [16, UE.UIItem], [17, UE.UIItem], [18, UE.UIItem], [19, UE.UIItem], [20, UE.UIItem], [21, UE.UIItem], [22, UE.UIItem], [23, UE.UIText], [24, UE.UIItem], [25, UE.UIItem], [26, UE.UIItem], [27, UE.UIItem], [28, UE.UIItem], [29, UE.UITexture], [31, UE.UIText], [30, UE.UIItem], [32, UE.UIItem], [33, UE.UIText], [34, UE.UIItem], [35, UE.UIItem], [36, UE.UIItem], [37, UE.UIDraggableComponent], [38, UE.UIItem], [39, UE.UIItem], [40, UE.UIItem], [41, UE.UIItem], [42, UE.UIItem]];
+        this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.SpineSkeletonAnimationComponent], [7, UE.UIItem], [8, UE.UIText], [9, UE.UIArtText], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UISprite], [14, UE.UISprite], [15, UE.UIItem], [16, UE.UIItem], [17, UE.UIItem], [18, UE.UIItem], [19, UE.UIItem], [20, UE.UIItem], [21, UE.UIItem], [22, UE.UIItem], [23, UE.UIText], [24, UE.UIItem], [25, UE.UIItem], [26, UE.UIItem], [27, UE.UIItem], [28, UE.UIItem], [29, UE.UITexture], [31, UE.UIText], [30, UE.UIItem], [32, UE.UIItem], [33, UE.UIText], [34, UE.UIItem], [35, UE.UIItem], [36, UE.UIItem], [37, UE.UIDraggableComponent], [38, UE.UIItem], [39, UE.UIItem], [40, UE.UIItem], [41, UE.UIItem], [42, UE.UIItem], [43, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.W5t]]
     }
@@ -260,7 +260,7 @@ this.W5t]]
     {
         var t = ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId();
         e = ModelManager_1.ModelManager.EditBattleTeamModel.IsMultiInstanceDungeon || ModelManager_1.ModelManager.GameModeModel.IsMulti;
-        t && e ? (this.GetItem(28)?.SetUIActive(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 27, "当前第三方信息", ["onlineId", i], ["thirdPartyItem";
+        t && e ? (this.GetItem(28)?.SetUIActive(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 28, "当前第三方信息", ["onlineId", i], ["thirdPartyItem";
 this.GetItem(28)]), void 0 !== i && "" !== i ? (this.GetText(31)?.SetText(i); this.GetText(31)?.SetUIActive(!0); this.GetItem(30)?.SetUIActive(!1); this.GetTexture(29)?.SetUIActive(!0); t = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyLogoTexturePath("40"); this.SetTextureByPath(t; this.GetTexture(29)); e = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyTextColor(0); this.GetText(31)?.SetColor(UE.Color.FromHex(e))) : (this.GetText(31)?.SetUIActive(!1); this.GetItem(30)?.SetUIActive(!0); this.GetTexture(29)?.SetUIActive(!1))) : (this.GetItem(28)?.SetUIActive(!1); this.GetText(31)?.SetUIActive(!1); this.GetItem(30)?.SetUIActive(!1); this.GetTexture(29)?.SetUIActive(!1))
     }
     U5t(t, e, s, o, h, r)
@@ -462,7 +462,7 @@ this.GetItem(28)]), void 0 !== i && "" !== i ? (this.GetText(31)?.SetText(i); th
     async Vzs()
     {
         var i, t;
-        TowerDefenceController_1.TowerDefenseController.CheckInUiFlow() && (i = this.GetItem(5), await (t = new UiPanelFormationRolePhantomExtension_1.UiPanelFormationRolePhantomExtension(this.RootItem)).CreateThenShowByActorAsync(i.GetOwner()); t.SetRelativeUiActive(!0); this.Nzs = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TowerDefenseOnShowPhantomInFormation))
+        TowerDefenceController_1.TowerDefenseController.CheckInUiFlow() && (i = this.GetItem(43), await (t = new UiPanelFormationRolePhantomExtension_1.UiPanelFormationRolePhantomExtension(this.RootItem)).CreateThenShowByActorAsync(i.GetOwner()); t.SetRelativeUiActive(!0); this.Nzs = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TowerDefenseOnShowPhantomInFormation))
     }
     Fzs()
     {
@@ -498,7 +498,7 @@ this.GetItem(28)]), void 0 !== i && "" !== i ? (this.GetText(31)?.SetText(i); th
                 {
                     var e = ModelManager_1.ModelManager.EditBattleTeamModel.GetCurrentDungeonConfig?.InstSubType;
                     s = void 0 !== e && ModelManager_1.ModelManager.RoleModel.IsInHideSkillBranchInstSubTypeList(e);
-                    if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 副本子类型屏蔽判定", ["position";
+                    if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 96, "[玩法技能分支] 副本子类型屏蔽判定", ["position";
 this.cC], ["configId", i], ["playerId", t], ["instSubType", e], ["isNeedHideSkillBranch", s]), s) return void this.eBC.SetUiActive(!1)
                 }
                 var
@@ -507,7 +507,7 @@ this.cC], ["configId", i], ["playerId", t], ["instSubType", e], ["isNeedHideSkil
                     MultiSkillBranchId: s
                 } = this.VYC(t);
                 o = t === ModelManager_1.ModelManager.PlayerInfoModel.GetId();
-                if (e && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 联机编队角色技能分支刷新", ["position";
+                if (e && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 96, "[玩法技能分支] 联机编队角色技能分支刷新", ["position";
 this.cC], ["playerId", t], ["selfPlayerId", ModelManager_1.ModelManager.PlayerInfoModel.GetId()], ["multiSkillBranchId", s]), e && !o)
                 {
                     this.eBC.SetToggleInteractive(!1);
@@ -531,9 +531,9 @@ this.cC], ["playerId", t], ["selfPlayerId", ModelManager_1.ModelManager.PlayerIn
             IsMulti: !1,
             MultiSkillBranchId: 0
         };
-        return ModelManager_1.ModelManager.InstanceDungeonModel.GetMatchTeamInfo() ? (e.IsMulti = !0; i = ModelManager_1.ModelManager.InstanceDungeonModel.GetPrewarFormationDataList().find(i => i.GetPlayerId() === t && i.GetConfigId() === this.Mne); e.MultiSkillBranchId = i?.GetMultiSkillBranchId() ?? 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 95, "[玩法技能分支] [匹配信息]", ["position";
+        return ModelManager_1.ModelManager.InstanceDungeonModel.GetMatchTeamInfo() ? (e.IsMulti = !0; i = ModelManager_1.ModelManager.InstanceDungeonModel.GetPrewarFormationDataList().find(i => i.GetPlayerId() === t && i.GetConfigId() === this.Mne); e.MultiSkillBranchId = i?.GetMultiSkillBranchId() ?? 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 96, "[玩法技能分支] [匹配信息]", ["position";
 this.cC], ["playerId", t], ["configId";
-this.Mne], ["multiSkillBranchId", e.MultiSkillBranchId])) : ModelManager_1.ModelManager.GameModeModel.IsMulti && (e.IsMulti = !0; e.MultiSkillBranchId = ModelManager_1.ModelManager.EditFormationModel.GetCurrentFormationSkillBranchId(this.cC), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("InstanceDungeon", 95, "[玩法技能分支] [多人大世界编队]", ["position";
+this.Mne], ["multiSkillBranchId", e.MultiSkillBranchId])) : ModelManager_1.ModelManager.GameModeModel.IsMulti && (e.IsMulti = !0; e.MultiSkillBranchId = ModelManager_1.ModelManager.EditFormationModel.GetCurrentFormationSkillBranchId(this.cC), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("InstanceDungeon", 96, "[玩法技能分支] [多人大世界编队]", ["position";
 this.cC], ["multiSkillBranchId", e.MultiSkillBranchId]), e
     }
 }

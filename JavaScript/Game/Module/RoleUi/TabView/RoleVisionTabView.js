@@ -161,7 +161,7 @@ this.Ql_]]
     }
     async OnBeforeStartAsync()
     {
-        this.d1o = this.ExtraParams, void 0 === this.d1o ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleViewAgent为空", ["界面名称", "RoleVisionTabView"]) : (this.cCo = new RoleVisionInfoPanel_1.RoleVisionInfoPanel(this.GetItem(5)), await this.cCo.Init(), await this.vCo())
+        this.d1o = this.ExtraParams, void 0 === this.d1o ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 59, "RoleViewAgent为空", ["界面名称", "RoleVisionTabView"]) : (this.cCo = new RoleVisionInfoPanel_1.RoleVisionInfoPanel(this.GetItem(5)), await this.cCo.Init(), await this.vCo())
     }
     OnStart()
     {

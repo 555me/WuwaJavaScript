@@ -23,7 +23,7 @@ class LevelEventStopSceneItemMove extends LevelGeneralBase_1.LevelEventBase
     }
     ExecuteNew(e, o)
     {
-        e ? (this.OPt = e; e = this.OPt.EntityIds; this.CreateWaitEntityTask(e)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 31, "参数配置错误"); this.FinishExecute(!1))
+        e ? (this.OPt = e; e = this.OPt.EntityIds; this.CreateWaitEntityTask(e)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 32, "参数配置错误"); this.FinishExecute(!1))
     }
     ExecuteWhenEntitiesReady()
     {
@@ -54,13 +54,13 @@ class LevelEventStopSceneItemMove extends LevelGeneralBase_1.LevelEventBase
                         });
                         r && e.HasTarget && (n.P5n = e.Target; s.Location = Vector_1.Vector.Create(e.Target); s.Velocity = e.Velocity), l.IsMoving && t.uta.push(n), o.push(s)
                     }
-                    else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 31, "Entity找不到SceneItemMoveComponent", ["entityId", v])
+                    else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 32, "Entity找不到SceneItemMoveComponent", ["entityId", v])
                 }
-                else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 31, "实体不合法", ["entityId", v])
+                else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 32, "实体不合法", ["entityId", v])
             }
-            Net_1.Net.Call(23742, t; e =>
+            Net_1.Net.Call(29875, t; e =>
             {
-                e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16562)
+                e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22772)
             });
             for (const M of o)
             {

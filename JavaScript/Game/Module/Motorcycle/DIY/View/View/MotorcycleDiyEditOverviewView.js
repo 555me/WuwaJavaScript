@@ -27,8 +27,8 @@ class MotorcycleDiyEditOverviewView extends UiViewBase_1.UiViewBase
         this.iIg = [];
         this.ebl = void 0;
         this.rIg = 0;
-        this.IDp = void 0;
-        this.WQp = () =>
+        this.RDp = void 0;
+        this.zQp = () =>
         {};
         this.nIg = (e, t) =>
         {
@@ -54,7 +54,7 @@ class MotorcycleDiyEditOverviewView extends UiViewBase_1.UiViewBase
         this.aIg = (e, t, i) =>
         {
             var r;
-            4 === ModelManager_1.ModelManager.MotorcycleDiyModel.GetStickerState(e) ? (t.SetToggleState(0), (r = ModelManager_1.ModelManager.MotorcycleDiyModel.GetBanTips(2, e)) && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MotorDIYWarning01", r[0], r[1])) : (this.ebl && this.ebl.SetToggleState(0); this.ebl = t; this.ebl.SetToggleState(1), ModelManager_1.ModelManager.MotorcycleDiyModel.SetSelectStickerInfo(this.rIg, e); this.DB0(); this.kfo(this.rIg, !1))
+            4 === ModelManager_1.ModelManager.MotorcycleDiyModel.GetStickerState(e) ? (t.SetToggleState(0), (r = ModelManager_1.ModelManager.MotorcycleDiyModel.GetBanTips(2, e)) && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MotorDIYWarning01", r[0], r[1])) : (this.ebl && this.ebl.SetToggleState(0); this.ebl = t; this.ebl.SetToggleState(1), ModelManager_1.ModelManager.MotorcycleDiyModel.SetSelectStickerInfo(this.rIg, e); this.mk0(); this.kfo(this.rIg, !1))
         };
         this.xpt = () =>
         {
@@ -69,8 +69,8 @@ class MotorcycleDiyEditOverviewView extends UiViewBase_1.UiViewBase
     {
         var e = this.OpenParam;
         this.rIg = e.PartId;
-        this.IDp = e.LocalPresetData;
-        this.WQp = e.OnEditPresetChanged, MotorcycleDiyDefine_1.MOTORCYCLE_DIY_STICKER_PART.forEach((e, t) =>
+        this.RDp = e.LocalPresetData;
+        this.zQp = e.OnEditPresetChanged, MotorcycleDiyDefine_1.MOTORCYCLE_DIY_STICKER_PART.forEach((e, t) =>
         {
             var i = new MotorcycleDiyPartTabItem_1.MotorcycleDiyPartTabItemData;
             i.OutlookType = 2;
@@ -83,7 +83,7 @@ class MotorcycleDiyEditOverviewView extends UiViewBase_1.UiViewBase
         this.lqe.SetCloseCallBack(this.xpt);
         this.Oyf = new TabComponent_1.TabComponent(this.GetHorizontalLayout(2).RootUIComp; this.nIg; this.pqe, void 0);
         this.tIg = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(4); this.GetItem(5).GetOwner(); this.sIg, !0), await this.Oyf.RefreshTabItemAsync(this.Fyf);
-        this.DB0()
+        this.mk0()
     }
     OnBeforeShow()
     {
@@ -131,10 +131,10 @@ class MotorcycleDiyEditOverviewView extends UiViewBase_1.UiViewBase
         this.tIg.DeselectCurrentGridProxy();
         this.tIg.SelectGridProxy(i)
     }
-    DB0()
+    mk0()
     {
         var e, t;
-        i = this.IDp;
+        i = this.RDp;
         r = ModelManager_1.ModelManager.MotorcycleDiyModel;
         let o = !1;
         for ([e, t] of this.Oyf.GetTabItemMap())
@@ -143,7 +143,7 @@ class MotorcycleDiyEditOverviewView extends UiViewBase_1.UiViewBase
             a = this.Fyf[e].PartId;
             i ? (s = 0 <= (s = MotorcycleDiyDefine_1.MOTORCYCLE_DIY_STICKER_PART.indexOf(a)) && s < i.StickerIds.length ? i.StickerIds[s] : 0; a = r.GetSelectedStickerId(a) !== s; t.SetPresetRedDotVisible(a), a && (o = !0)) : t.SetPresetRedDotVisible(!1)
         }
-        this.WQp?.(2, o)
+        this.zQp?.(2, o)
     }
 }
 exports.MotorcycleDiyEditOverviewView = MotorcycleDiyEditOverviewView;

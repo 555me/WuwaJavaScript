@@ -49,12 +49,15 @@ this.N8e]]
             h = this.GetPrePosItem(h);
             void 0 === this.LineComponentList[s] ? LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_PastureSkillLine", h).then(i =>
             {
-                const t = new FloroRanchTechLine;
-                t.CreateThenShowByActorAsync(i).then(() =>
+                if (i)
                 {
-                    t.Refresh(this.Data.IsUnLock)
-                });
-                this.LineComponentList[s] = t
+                    const t = new FloroRanchTechLine;
+                    t.CreateThenShowByActorAsync(i).then(() =>
+                    {
+                        t.Refresh(this.Data.IsUnLock)
+                    });
+                    this.LineComponentList[s] = t
+                }
             }) : this.LineComponentList[s].Refresh(this.Data.IsUnLock)
         }
         var i = t.GetTechnologyCoinNum() >= this.Data.Cost;

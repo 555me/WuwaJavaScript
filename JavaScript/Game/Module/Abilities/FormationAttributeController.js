@@ -19,7 +19,7 @@ class FormationAttributeController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return this.ConfigList = FormationPropertyAll_1.configFormationPropertyAll.GetConfigList(), Net_1.Net.Register(18896, FormationAttributeController.FormationAttrNotify), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie), !0
+        return this.ConfigList = FormationPropertyAll_1.configFormationPropertyAll.GetConfigList(), Net_1.Net.Register(18969, FormationAttributeController.FormationAttrNotify), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie), !0
     }
     static OnTick(t)
     {
@@ -30,14 +30,14 @@ class FormationAttributeController extends ControllerBase_1.ControllerBase
     {
         return this.kBe();
         this.PauseLocks.clear();
-        this.PauseRateLocks.clear(), Net_1.Net.UnRegister(18896), !0
+        this.PauseRateLocks.clear(), Net_1.Net.UnRegister(18969), !0
     }
     static OnFormationAttrChanged(t)
     {
         var e, r;
         i = this.Model?.GetData(t);
-        i && (e = Protocol_1.Aki.Protocol.t1s.create(); r = Protocol_1.Aki.Protocol.q4s.create(); e.M6n = [r]; e.S6n = i.Timestamp; r.E6n = t; r.y6n = i.Value; r.I6n = i.Max; r.T6n = i.BaseMax; r.L6n = i.Speed, Net_1.Net.Call(27079, e, () =>
-        {}), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 19, "发送队伍属性变化push", ["clientTime", i.Timestamp], ["data", JSON.stringify(r)])
+        i && (e = Protocol_1.Aki.Protocol.t1s.create(); r = Protocol_1.Aki.Protocol.q4s.create(); e.M6n = [r]; e.S6n = i.Timestamp; r.E6n = t; r.y6n = i.Value; r.I6n = i.Max; r.T6n = i.BaseMax; r.L6n = i.Speed, Net_1.Net.Call(26954, e, () =>
+        {}), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 20, "发送队伍属性变化push", ["clientTime", i.Timestamp], ["data", JSON.stringify(r)])
     }
     static SetValue(t, e)
     {
@@ -220,7 +220,7 @@ class FormationAttributeController extends ControllerBase_1.ControllerBase
             catch (t)
             {
                 var o = [["attrId", e], ["newValue", r], ["oldValue", i]];
-                t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Event", 19, "队伍属性回调异常", t, ...o) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 19, "队伍属性回调异常", ...o)
+                t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Event", 20, "队伍属性回调异常", t, ...o) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 20, "队伍属性回调异常", ...o)
             }
             t = this.JBe.get(e);
             if (t)
@@ -239,7 +239,7 @@ class FormationAttributeController extends ControllerBase_1.ControllerBase
                         catch (t)
                         {
                             a = [["attrId", e], ["inInterval", a], ["ratio", s]];
-                            t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Event", 19, "队伍属性回调异常", t, ...a) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 19, "队伍属性回调异常", ...a)
+                            t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Event", 20, "队伍属性回调异常", t, ...a) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 20, "队伍属性回调异常", ...a)
                         }
                     }
                 }
@@ -264,7 +264,7 @@ class FormationAttributeController extends ControllerBase_1.ControllerBase
     }
     static AddThresholdListener(e, r, i, o, t)
     {
-        if (i < o) Log_1.Log.CheckError() && Log_1.Log.Error("Formation", 19, "尝试添加的阈值监听器上限小于下限", ["attrId", e], ["区间上限", i], ["区间下限", o]);
+        if (i < o) Log_1.Log.CheckError() && Log_1.Log.Error("Formation", 20, "尝试添加的阈值监听器上限小于下限", ["attrId", e], ["区间上限", i], ["区间下限", o]);
         else
         {
             let t = this.JBe.get(e);
@@ -297,7 +297,7 @@ exports.FormationAttributeController = FormationAttributeController, (_a = Forma
 FormationAttributeController.FormationAttrNotify = t =>
 {
     var r = MathUtils_1.MathUtils.LongToNumber(t.S6n ?? 0);
-    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 19, "收到队伍属性变化通知", ["serverTime", r], ["notify", JSON.stringify(t.M6n)]);
+    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "收到队伍属性变化通知", ["serverTime", r], ["notify", JSON.stringify(t.M6n)]);
     for (const n of t.M6n)
     {
         var i = n.E6n ?? 0;

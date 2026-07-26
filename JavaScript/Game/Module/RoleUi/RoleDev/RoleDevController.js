@@ -19,11 +19,11 @@ class RoleDevController extends UiControllerBase_1.UiControllerBase
 {
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(24769, RoleDevController.RoleUpdateDevelopTargetNotify), Net_1.Net.Register(26812, RoleDevController.RoleDevelopConfigUpdateNotify)
+        Net_1.Net.Register(20410, RoleDevController.RoleUpdateDevelopTargetNotify), Net_1.Net.Register(16470, RoleDevController.RoleDevelopConfigUpdateNotify)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(24769), Net_1.Net.UnRegister(26812)
+        Net_1.Net.UnRegister(20410), Net_1.Net.UnRegister(16470)
     }
     static OnAddEvents()
     {
@@ -47,19 +47,19 @@ class RoleDevController extends UiControllerBase_1.UiControllerBase
     static RequestRoleDevelopConfig(r)
     {
         var e = Protocol_1.Aki.Protocol.imd.create();
-        e.K7n = ModelManager_1.ModelManager.RoleDevModel.Version, Net_1.Net.Call(17287, e; e =>
+        e.K7n = ModelManager_1.ModelManager.RoleDevModel.Version, Net_1.Net.Call(26334, e; e =>
         {
             var o;
-            e ? (o = e.Pb_) ? (ModelManager_1.ModelManager.RoleDevModel.UpdateRoleDevConfig(o), r?.()) : Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 97, "RoleDevelopConfig Proto_Configs为空", ["response", e]) : Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "RoleDevelopConfig请求无响应", ["response", e])
+            e ? (o = e.Pb_) ? (ModelManager_1.ModelManager.RoleDevModel.UpdateRoleDevConfig(o), r?.()) : Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 98, "RoleDevelopConfig Proto_Configs为空", ["response", e]) : Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 89, "RoleDevelopConfig请求无响应", ["response", e])
         })
     }
     static RequestRecordRoleMarkOperation(e)
     {
         var o = Protocol_1.Aki.Protocol.IFd.create();
         o.Q6n = e;
-        o.IWn = 2, Net_1.Net.Call(24408, o; e =>
+        o.IWn = 2, Net_1.Net.Call(28745, o; e =>
         {
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24408) : Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "RoleUpdateDevelopTarget请求无响应", ["response", e])
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28745) : Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 89, "RoleUpdateDevelopTarget请求无响应", ["response", e])
         })
     }
     static UKd(o, r, t)
@@ -75,7 +75,7 @@ class RoleDevController extends UiControllerBase_1.UiControllerBase
         }
         catch (e)
         {
-            e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("RoleDev", 88, "构建角色培养日志数据失败", e, ["roleId", o], ["mainPage", r], ["subPage", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "构建角色培养日志数据失败", ["roleId", o], ["mainPage", r], ["subPage", t], ["error", String(e)])
+            e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("RoleDev", 89, "构建角色培养日志数据失败", e, ["roleId", o], ["mainPage", r], ["subPage", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 89, "构建角色培养日志数据失败", ["roleId", o], ["mainPage", r], ["subPage", t], ["error", String(e)])
         }
     }
     static xKd(o)
@@ -86,7 +86,7 @@ class RoleDevController extends UiControllerBase_1.UiControllerBase
         }
         catch (e)
         {
-            return Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "获取角色类型失败", ["roleId", o], ["error", String(e)]), 0
+            return Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 89, "获取角色类型失败", ["roleId", o], ["error", String(e)]), 0
         }
     }
     static LogRoleDevPageClick(e, o)
@@ -111,6 +111,6 @@ RoleDevController.RoleUpdateDevelopTargetNotify = e =>
 RoleDevController.RoleDevelopConfigUpdateNotify = e =>
 {
     e = e.Pb_;
-    e ? ModelManager_1.ModelManager.RoleDevModel.UpdateRoleDevConfig(e) : Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 97, "RoleDevelopConfigUpdateNotify Proto_Configs为空")
+    e ? ModelManager_1.ModelManager.RoleDevModel.UpdateRoleDevConfig(e) : Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 98, "RoleDevelopConfigUpdateNotify Proto_Configs为空")
 };
 //# sourceMappingURL=RoleDevController.js.map

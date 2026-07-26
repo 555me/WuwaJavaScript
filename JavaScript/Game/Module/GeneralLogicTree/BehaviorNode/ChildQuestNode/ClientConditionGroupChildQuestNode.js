@@ -15,11 +15,11 @@ class ClientConditionGroupChildQuestNode extends ChildQuestNodeBase_1.ChildQuest
     {
         super(...arguments);
         this.YO = void 0;
-        this.N1v = [];
-        this.V1v = !1;
+        this.Emv = [];
+        this.Imv = !1;
         this.Wqd = e =>
         {
-            this.H1v()
+            this.Tmv()
         }
     }
     get CorrelativeEntities()
@@ -31,43 +31,43 @@ class ClientConditionGroupChildQuestNode extends ChildQuestNodeBase_1.ChildQuest
     OnStart(e)
     {
         super.OnStart(e);
-        this.V1v = !1;
-        this.H1v()
+        this.Imv = !1;
+        this.Tmv()
     }
     OnEnd(e)
     {
-        this.V1v = !1, super.OnEnd(e)
+        this.Imv = !1, super.OnEnd(e)
     }
     AddEventsOnChildQuestStart()
     {
         super.AddEventsOnChildQuestStart();
-        this.j1v()
+        this.Rmv()
     }
     RemoveEventsOnChildQuestEnd()
     {
-        this.$1v(), super.RemoveEventsOnChildQuestEnd()
+        this.Lmv(), super.RemoveEventsOnChildQuestEnd()
     }
-    j1v()
+    Rmv()
     {
         if (this.YO && this.YO.Conditions)
             for (const t of this.YO.Conditions)
             {
                 var e = LevelListenerCenter_1.LevelListenerCenter.ListenToCondition(t.Type, t; this.Wqd; this.Context);
-                this.N1v.push(e)
+                this.Emv.push(e)
             }
     }
-    $1v()
+    Lmv()
     {
-        for (const e of this.N1v) LevelListenerCenter_1.LevelListenerCenter.UnListenTo(e);
-        this.N1v = []
+        for (const e of this.Emv) LevelListenerCenter_1.LevelListenerCenter.UnListenTo(e);
+        this.Emv = []
     }
-    H1v()
+    Tmv()
     {
-        this.V1v || this.W1v() && (this.V1v = !0; this.SubmitNode())
+        this.Imv || this.wmv() && (this.Imv = !0; this.SubmitNode())
     }
-    W1v()
+    wmv()
     {
-        return this.YO ? LevelGeneralController_1.LevelGeneralController.CheckConditionNew(this.YO, void 0; this.Context) : (Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 72, "ClientConditionGroupChildQuestNode: 条件组未初始化", ["NodeId";
+        return this.YO ? LevelGeneralController_1.LevelGeneralController.CheckConditionNew(this.YO, void 0; this.Context) : (Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 73, "ClientConditionGroupChildQuestNode: 条件组未初始化", ["NodeId";
 this.NodeId]), !1)
     }
 }

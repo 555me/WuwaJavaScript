@@ -23,7 +23,7 @@ class FilterChain
         this.yOc = t =>
         {
             var e = t;
-            t = (e || Log_1.Log.CheckDebug() && Log_1.Log.Debug("FilterWithState", 72, "[FilterChain] FilterCriteriaChanged", ["AllTypeFilters";
+            t = (e || Log_1.Log.CheckDebug() && Log_1.Log.Debug("FilterWithState", 73, "[FilterChain] FilterCriteriaChanged", ["AllTypeFilters";
 this.AllTypeFilters]); this.gOc.get(e));
             this.gOc.set(e, new Set);
             for (const i of t) this.fOc.delete(i);
@@ -53,7 +53,7 @@ this.AllTypeFilters]); this.gOc.get(e));
     {}
     AddFilter(e)
     {
-        if (this.gOc.has(e)) Log_1.Log.CheckWarn() && Log_1.Log.Warn("FilterWithState", 72, "FilterChain中已经有了这个Filter，不需要重复添加", ["Filter", e]);
+        if (this.gOc.has(e)) Log_1.Log.CheckWarn() && Log_1.Log.Warn("FilterWithState", 73, "FilterChain中已经有了这个Filter，不需要重复添加", ["Filter", e]);
         else
         {
             this.AllTypeFilters.get(e.FilterType).add(e);
@@ -84,7 +84,7 @@ this.AllTypeFilters]); this.gOc.get(e));
             this.AddTarget(i, t.FilterType);
             return !0
         }
-        return Log_1.Log.CheckWarn() && Log_1.Log.Warn("FilterWithState", 72, "RemoveFilter失败", ["Filter", t], ["FilterType", t.FilterType], ["AllTypeFilters";
+        return Log_1.Log.CheckWarn() && Log_1.Log.Warn("FilterWithState", 73, "RemoveFilter失败", ["Filter", t], ["FilterType", t.FilterType], ["AllTypeFilters";
 this.AllTypeFilters], ["FilterChain", this]), !1
     }
     AddTarget(t; e = 0)
@@ -96,7 +96,7 @@ this.AllTypeFilters], ["FilterChain", this]), !1
             for (const s of this.AllTypeFilters.get(r))(i = s.ExecuteCriteria(t)) === Filter_1.filterResult[s.FilterType] && (this.fOc.set(t, s); this.gOc.get(s).add(t));
             if (this.fOc.has(t)) break
         }
-        return this.pOc.Stop(), i ? (this.SOc(t, !0), !0) : (ModelManager_1.ModelManager.CreatureModel.EnableEntityLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("FilterWithState", 72, "FilterChain中的某个Normal Filter没有通过target筛选", ["Filter";
+        return this.pOc.Stop(), i ? (this.SOc(t, !0), !0) : (ModelManager_1.ModelManager.CreatureModel.EnableEntityLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("FilterWithState", 73, "FilterChain中的某个Normal Filter没有通过target筛选", ["Filter";
 this.fOc.get(t)], ["Target", t]), !1)
     }
     GetAllFilters()
@@ -109,9 +109,9 @@ this.fOc.get(t)], ["Target", t]), !1)
     {
         let e = !1;
         var i;
-        return this.fOc.has(t) && (i = this.fOc.get(t); this.gOc.get(i)?.delete(t) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("FilterWithState", 72, "[FilterChain] RemoveTarget，FilterHoldTargets和TargetsWithFilter不匹配", ["Filter", i], ["Target", t], ["TargetsPassed";
+        return this.fOc.has(t) && (i = this.fOc.get(t); this.gOc.get(i)?.delete(t) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("FilterWithState", 73, "[FilterChain] RemoveTarget，FilterHoldTargets和TargetsWithFilter不匹配", ["Filter", i], ["Target", t], ["TargetsPassed";
 this.COc], ["TargetsWithFilter";
-this.fOc]); e = e || this.fOc.delete(t)), !!(e = e || this.SOc(t, !1)) || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("FilterWithState", 72, "[FilterChain] RemoveTarget失败，没有这个Target", ["Target", t], ["TargetsPassed";
+this.fOc]); e = e || this.fOc.delete(t)), !!(e = e || this.SOc(t, !1)) || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("FilterWithState", 73, "[FilterChain] RemoveTarget失败，没有这个Target", ["Target", t], ["TargetsPassed";
 this.COc], ["TargetsWithFilter";
 this.fOc]), !1)
     }

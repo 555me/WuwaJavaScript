@@ -32,7 +32,7 @@ class LevelEventAddTrialCharacter extends LevelGeneralBase_1.LevelEventBase
     }
     ExecuteNew(e, t)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 48, "[AddTrialEvent] 开始");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 49, "[AddTrialEvent] 开始");
         this.vLe = e.AutoChange ?? !1;
         this.MLe = [];
         var r = e.CharacterGroupNew;
@@ -41,16 +41,16 @@ class LevelEventAddTrialCharacter extends LevelGeneralBase_1.LevelEventBase
         else
             for (const o of e.CharacterGroup) this.MLe.push(o);
         r = this.MLe.length;
-        r <= 0 ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 48, "[AddTrialEvent] 无试用角色id，完成"); this.AMd(!1)) : (this.LMd = e.EnterRangeEntities, (e = e.ActiveRange) ? (this.RMd = Vector_1.Vector.Create(); this.RMd.FromConfigVector(e.CheckPoint); this.wMd = e.CheckEnterRange) : (this.RMd = void 0; this.wMd = 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 48, "[AddTrialEvent] 开始等待"); this.PMd = TimerSystem_1.GameplayTimerSystem.Delay(() =>
+        r <= 0 ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 49, "[AddTrialEvent] 无试用角色id，完成"); this.AMd(!1)) : (this.LMd = e.EnterRangeEntities, (e = e.ActiveRange) ? (this.RMd = Vector_1.Vector.Create(); this.RMd.FromConfigVector(e.CheckPoint); this.wMd = e.CheckEnterRange) : (this.RMd = void 0; this.wMd = 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 49, "[AddTrialEvent] 开始等待"); this.PMd = TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 48, "[AddTrialEvent] 等待超时");
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 49, "[AddTrialEvent] 等待超时");
             this.PMd = void 0;
             this.AMd(!1)
         }, GlobalData_1.GlobalData.IsPlayInEditor ? 3e5 : 1e4 * r, void 0, "WaitAddTrialCharacter"))
     }
     OnTick(e)
     {
-        this.PMd && (this.DMd() ? ModelManager_1.ModelManager.SceneTeamModel.IsTeamReady && this.AMd(!0) : this.xMd() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 48, "[AddTrialEvent] 当前角色不在试用范围内"); this.AMd(!1)))
+        this.PMd && (this.DMd() ? ModelManager_1.ModelManager.SceneTeamModel.IsTeamReady && this.AMd(!0) : this.xMd() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 49, "[AddTrialEvent] 当前角色不在试用范围内"); this.AMd(!1)))
     }
     xMd()
     {
@@ -109,7 +109,7 @@ class LevelEventAddTrialCharacter extends LevelGeneralBase_1.LevelEventBase
     }
     AMd(e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 48, "[AddTrialEvent] 编队等待结束"), e && this.vLe && this.MLe && (e = this.tPr(this.MLe[0])) && !e.IsControl() && ControllerHolder_1.ControllerHolder.SceneTeamController.RequestChangeRole(e.GetCreatureDataId());
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 49, "[AddTrialEvent] 编队等待结束"), e && this.vLe && this.MLe && (e = this.tPr(this.MLe[0])) && !e.IsControl() && ControllerHolder_1.ControllerHolder.SceneTeamController.RequestChangeRole(e.GetCreatureDataId());
         this.PMd?.Remove();
         this.PMd = void 0;
         this.FinishExecute(!0)

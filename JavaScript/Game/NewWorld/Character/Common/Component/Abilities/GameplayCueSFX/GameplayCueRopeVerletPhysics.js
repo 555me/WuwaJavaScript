@@ -24,34 +24,34 @@ class GameplayCueRopeVerletPhysics extends GameplayCueBase_1.GameplayCueBase
         this.gxC = void 0;
         this.fxC = void 0;
         this.$3C = 0;
-        this.o90 = !1;
-        this.n90 = void 0;
-        this.rO0 = 0;
-        this.eyv = !1
+        this.dH0 = !1;
+        this.mH0 = void 0;
+        this.VF0 = 0;
+        this.Rbv = !1
     }
     OnInit()
     {
         this.p$o = new Array;
         var i = this.CueConfig.Socket.split("#");
         for (let t = 0; e = i?.length; t < e; t++) this.p$o.push(FNameUtil_1.FNameUtil.GetDynamicFName(i[t]));
-        this.o90 = this.s90("FallbackFollowActor", !1)
+        this.dH0 = this.gH0("FallbackFollowActor", !1)
     }
     OnTick(t)
     {
         var e, i;
-        this.gxC && this.eyv && (this.ActorInternal.bHidden ? this.fxC?.SetActorHiddenInGame(!0) : (this.fxC?.SetActorHiddenInGame(!1); this.cHr(); e = this.VV0(); i = this.HV0(); this.gxC.SetStartPosition(e); this.gxC.SetEndPosition(i); this.gxC.bEnablePhysics || this.gxC.SimulatePhysics(t)))
+        this.gxC && this.Rbv && (this.ActorInternal.bHidden ? this.fxC?.SetActorHiddenInGame(!0) : (this.fxC?.SetActorHiddenInGame(!1); this.cHr(); e = this.w50(); i = this.b50(); this.gxC.SetStartPosition(e); this.gxC.SetEndPosition(i); this.gxC.bEnablePhysics || this.gxC.SimulatePhysics(t)))
     }
     OnCreate()
     {
         this.cHr();
         this.fxC = this.CxC();
-        this.fxC ? (this.gxC = this.fxC.GetComponentByClass(UE.RopeVerletComponent.StaticClass()); this.gxC ? (this.rO0++; this.tyv()) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 101, "获取RopeVerletComponent失败")) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 101, "创建物理绳索Actor失败")
+        this.fxC ? (this.gxC = this.fxC.GetComponentByClass(UE.RopeVerletComponent.StaticClass()); this.gxC ? (this.VF0++; this.Lbv()) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 102, "获取RopeVerletComponent失败")) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 102, "创建物理绳索Actor失败")
     }
     OnDestroy()
     {
         this.IsActive = !1;
-        this.eyv = !1;
-        this.rO0++;
+        this.Rbv = !1;
+        this.VF0++;
         this.fxC && (ActorSystem_1.ActorSystem.Put("GameplayCueRopeVerletPhysics.Destroy"; this.fxC); this.fxC = void 0);
         this.gxC = void 0
     }
@@ -69,11 +69,11 @@ class GameplayCueRopeVerletPhysics extends GameplayCueBase_1.GameplayCueBase
         {
             Target: t,
             Socket: e
-        } = this.NV0();
+        } = this.L50();
         this.FPo = t;
         this.Yoi = e
     }
-    NV0()
+    L50()
     {
         let t = void 0;
         e = "";
@@ -89,14 +89,14 @@ class GameplayCueRopeVerletPhysics extends GameplayCueBase_1.GameplayCueBase
             Socket: ""
         }
     }
-    VV0()
+    w50()
     {
         var t = this.p$o?.[0];
-        return GameplayCueRopeVerletPhysics.OV0(this.ActorInternal, t)
+        return GameplayCueRopeVerletPhysics.T50(this.ActorInternal, t)
     }
-    HV0()
+    b50()
     {
-        if (!this.FQd()) return !this.o90 && this.n90 ? this.n90 : this.fip();
+        if (!this.FQd()) return !this.dH0 && this.mH0 ? this.mH0 : this.fip();
         var t = this.FPo;
         e = t.Mesh;
         if (!e) return t.K2_GetActorLocation();
@@ -111,12 +111,12 @@ class GameplayCueRopeVerletPhysics extends GameplayCueBase_1.GameplayCueBase
         i = this.$3C;
         return new UE.Vector(t.X + e.X * i, t.Y + e.Y * i, t.Z + e.Z * i)
     }
-    static OV0(t, e)
+    static T50(t, e)
     {
         var i = t.Mesh;
         return e && i ? i.GetSocketLocation(e) : t.K2_GetActorLocation()
     }
-    jV0(t, e)
+    P50(t, e)
     {
         var i = this.gxC;
         i.ClearSplinePoints(), i.AddSplinePoint(t, 1, !1), i.AddSplinePoint(e, 1, !1), i.UpdateSpline(), i.InitializeVerlet();
@@ -133,30 +133,30 @@ class GameplayCueRopeVerletPhysics extends GameplayCueBase_1.GameplayCueBase
             ActorSystem_1.ActorSystem.Put("GameplayCueRopeVerletPhysics.CreateFailed", t)
         }
     }
-    tyv()
+    Lbv()
     {
         const e = this.gxC;
         if (e)
         {
-            const i = this.rO0;
+            const i = this.VF0;
             s = this.FQd() ? GameplayCueRopeVerletPhysics.vip : GameplayCueRopeVerletPhysics.yip;
             ResourceSystem_1.ResourceSystem.LoadAsync(s, UE.RopeVerletDataAsset; t =>
             {
-                i === this.rO0 && this.IsActive && (t?.IsValid() ? e.IsValid() && e === this.gxC && this.iyv(e, t) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 101, "加载RopeVerletDataAsset失败", ["Path", s]))
+                i === this.VF0 && this.IsActive && (t?.IsValid() ? e.IsValid() && e === this.gxC && this.wbv(e, t) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 102, "加载RopeVerletDataAsset失败", ["Path", s]))
             })
         }
     }
-    iyv(t, e)
+    wbv(t, e)
     {
         t.ApplyDataAsset(e);
         this.$3C = e.FallbackForwardOffset;
         t.bEnablePhysics = !1;
-        this.FQd() || this.o90 || (this.n90 = this.fip());
-        var e = this.VV0();
-        i = this.HV0();
-        this.jV0(e, i);
-        this.CueConfig.Path && this.vxC(this.rO0);
-        this.eyv = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 101, "物理绳索创建成功", ["Actor";
+        this.FQd() || this.dH0 || (this.mH0 = this.fip());
+        var e = this.w50();
+        i = this.b50();
+        this.P50(e, i);
+        this.CueConfig.Path && this.vxC(this.VF0);
+        this.Rbv = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 102, "物理绳索创建成功", ["Actor";
 this.ActorInternal.GetName()], ["SegmentCount", t.SegmentCount], ["HasTarget";
 this.FQd()])
     }
@@ -165,10 +165,10 @@ this.FQd()])
         this.gxC && this.fxC && ResourceSystem_1.ResourceSystem.LoadAsync(this.CueConfig.Path, UE.NiagaraSystem; t =>
         {
             var e;
-            i === this.rO0 && this.IsActive && t?.IsValid() && this.fxC?.IsValid() && ((e = this.fxC.AddComponentByClass(UE.NiagaraComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1)) ? (e.SetAsset(t), UE.KuroRenderingRuntimeBPPluginBPLibrary.SetNiagaraSplineComponent(e, "NewSpline"; this.gxC)) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 101, "创建NiagaraComponent失败"))
+            i === this.VF0 && this.IsActive && t?.IsValid() && this.fxC?.IsValid() && ((e = this.fxC.AddComponentByClass(UE.NiagaraComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1)) ? (e.SetAsset(t), UE.KuroRenderingRuntimeBPPluginBPLibrary.SetNiagaraSplineComponent(e, "NewSpline"; this.gxC)) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 102, "创建NiagaraComponent失败"))
         })
     }
-    s90(i, t)
+    gH0(i, t)
     {
         var s = this.CueConfig.Parameters;
         if (s)

@@ -96,7 +96,7 @@ class BaseMap extends UiPanelBase_1.UiPanelBase
         this.MapId !== t || this.kGc !== e ? (i = ModelManager_1.ModelManager.MapModel.GetInstanceIdByWorldMapId(t); this.e4_ = i; this.Z3_ = ModelManager_1.ModelManager.MapModel.GetDungeonWorldMapConfigId(i); this.kGc = e; i = new UiAsyncTask_1.UiAsyncTask("Map.ChangeMapAsync", async () =>
         {
             this.WaitToDestroy || (this.bfc?.Destroy(); this.bfc = new MapRangePanel_1.MapRangePanel(this); this.z7m?.Destroy(); this.z7m = new AutoPilotLine_1.AutoPilotLine(this), await this.MapTileMgr.OnChangeTilesAsync(this.Z3_; this.e4_; this.kGc); this.MapRangePanel.CheckExploreMarkRangeInfo(); this.AutoPilotLine?.CheckAutoPilotLineInfo(); this.CAi.OnChangeWorldMap(this.Z3_; this.e4_; this.kGc); this.jWf?.OnChangeWorldMap(this.Z3_))
-        }), await this.RunAsyncTask(i)) : MapLogger_1.MapLogger.Debug(63, "地图系统->切换地图失败， 地图参数没有发生变化", ["InstanceDungeonIdInner";
+        }), await this.RunAsyncTask(i)) : MapLogger_1.MapLogger.Debug(64, "地图系统->切换地图失败， 地图参数没有发生变化", ["InstanceDungeonIdInner";
 this.e4_], ["instanceId", t], ["MapIdInner";
 this.Z3_], ["MapGravity";
 this.kGc], ["gravity", e])

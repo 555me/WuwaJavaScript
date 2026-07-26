@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule",
 const UE = require("ue");
 Info_1 = require("../../../../Core/Common/Info");
 Log_1 = require("../../../../Core/Common/Log");
+TsAnimNotifyStateBase_1 = require("../../../AnimNotifyState/TsAnimNotifyStateBase");
 TsBaseCharacter_1 = require("../../../Character/TsBaseCharacter");
 UiModelUtil_1 = require("../../../Module/UiModel/UiModelUtil");
 TsAnimNotifyUtils_1 = require("../../../Utils/TsAnimNotifyUtils");
@@ -18,7 +19,7 @@ class MaterialControllerData
     }
 }
 const materialControllerStateHandleMap = new Map;
-class AnimNotifyStateAddMaterialControllerDataGroup extends UE.KuroAnimNotifyState
+class AnimNotifyStateAddMaterialControllerDataGroup extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -31,26 +32,28 @@ class AnimNotifyStateAddMaterialControllerDataGroup extends UE.KuroAnimNotifySta
         this.OnlyAddOnUiActor = !1
     }
     Constructor()
-    {}
+    {
+        super.Constructor()
+    }
     K2_NotifyBegin(r, t, e)
     {
-        let a = -1;
+        let i = -1;
         if (this.IsAllValid(r, t))
         {
             t = r.GetOwner();
             if (t)
             {
-                var i = t instanceof TsBaseCharacter_1.default;
+                var a = t instanceof TsBaseCharacter_1.default;
                 o = t instanceof UE.TsUiSceneRoleActor_C || t instanceof UE.TsSkeletalObserver_C;
-                if ((!this.OnlyAddOnTsBaseCharacter || i) && (!this.OnlyAddOnUiActor || o) && (Info_1.Info.IsInCg() || !i || this.GameplayTagsCheck(t)) && (!o || this.UiModelTagsCheck(t)))
+                if ((!this.OnlyAddOnTsBaseCharacter || a) && (!this.OnlyAddOnUiActor || o) && (Info_1.Info.IsInCg() || !a || this.GameplayTagsCheck(t)) && (!o || this.UiModelTagsCheck(t)))
                 {
                     let e = void 0;
-                    if (0 <= (a = (i ? (e = t.CharRenderingComponent).CheckInit() || e.Init(t.RenderType) : (e = t.GetComponentByClass(UE.CharRenderingComponent_C.StaticClass())) || ((e = t.AddComponentByClass(UE.CharRenderingComponent_C.StaticClass(), !1, new UE.Transform, !1)).Init(8); e.SetLogicOwner(t)), e.AddMaterialControllerDataGroupWithAnimObject(this.MaterialAssetData, r))))
+                    if (0 <= (i = (a ? (e = t.CharRenderingComponent).CheckInit() || e.Init(t.RenderType) : (e = t.GetComponentByClass(UE.CharRenderingComponent_C.StaticClass())) || ((e = t.AddComponentByClass(UE.CharRenderingComponent_C.StaticClass(), !1, new UE.Transform, !1)).Init(8); e.SetLogicOwner(t)), e.AddMaterialControllerDataGroupWithAnimObject(this.MaterialAssetData, r))))
                     {
                         let t = materialControllerStateHandleMap.get(r);
                         t || (t = new Map, materialControllerStateHandleMap.set(r, t));
                         o = new MaterialControllerData;
-                        return o.HandleId = a;
+                        return o.HandleId = i;
                         o.CharRenderingComponent = e, t.set(this, o), !0
                     }
                 }
@@ -62,16 +65,16 @@ class AnimNotifyStateAddMaterialControllerDataGroup extends UE.KuroAnimNotifySta
     {
         var r = materialControllerStateHandleMap.get(t);
         if (!r) return !0;
-        var a = r.get(this);
-        if (!a) return !0;
+        var i = r.get(this);
+        if (!i) return !0;
         r.delete(this), r.size || materialControllerStateHandleMap.delete(t);
         try
         {
-            return a.CharRenderingComponent?.RemoveMaterialControllerDataGroupWithEnding(a.HandleId), !0
+            return i.CharRenderingComponent?.RemoveMaterialControllerDataGroupWithEnding(i.HandleId), !0
         }
         catch
         {
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderCharacter", 25, "AnimNotifyStateAddMaterialControllerData移除材质控制器特效失败", ["Actor", t?.GetOwner()?.GetName()], ["动画", e?.GetName()], ["handleId", a.HandleId])
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderCharacter", 26, "AnimNotifyStateAddMaterialControllerData移除材质控制器特效失败", ["Actor", t?.GetOwner()?.GetName()], ["动画", e?.GetName()], ["handleId", i.HandleId])
         }
         return !1
     }

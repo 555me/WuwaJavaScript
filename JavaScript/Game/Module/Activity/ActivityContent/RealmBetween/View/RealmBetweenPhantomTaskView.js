@@ -17,7 +17,6 @@ PopupCaptionItem_1 = require("../../../../../Ui/Common/PopupCaptionItem");
 GridProxyAbstract_1 = require("../../../../Util/Grid/GridProxyAbstract");
 LguiUtil_1 = require("../../../../Util/LguiUtil");
 GenericScrollViewNew_1 = require("../../../../Util/ScrollView/GenericScrollViewNew");
-ActivityRealmBetweenData_1 = require("../ActivityRealmBetweenData");
 ActivityRealmBetweenDefine_1 = require("../ActivityRealmBetweenDefine");
 CLICK_COOLDOWN_MS = 3e3;
 class RealmBetweenPhantomTaskView extends UiViewBase_1.UiViewBase
@@ -51,28 +50,23 @@ class RealmBetweenPhantomTaskView extends UiViewBase_1.UiViewBase
             this.CloseMe()
         }), await this.Refresh()
     }
-    OnBeforeShow()
-    {
-        var e, t, i;
-        for ([e, t] of this.CNe.PhantomDataMap.entries()) t && (i = e - ActivityRealmBetweenData_1.PHANTOM_ID_OFFSET; this.CNe.SaveFirstCheckRedDotState(4, i))
-    }
     async Refresh()
     {
         var e, t;
         i = this.CNe.PhantomDataMap;
         r = new Array;
-        let [a, s] = [0, 0];
-        o = -1;
+        let [s, o] = [0, 0];
+        a = -1;
         for ([e, t] of i.entries())
         {
             r.push(e);
             var n = ConfigManager_1.ConfigManager.ActivityRealmBetweenConfig.GetPhantomConfig(e);
             n = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(n.UnLockReward)[0][1];
-            t && (-1 === o && this.CNe.GetPhantomNewUnlockState(e) && (o = e), a += n), s += n
+            t && (-1 === a && this.CNe.GetPhantomNewUnlockState(e) && (a = e), s += n), o += n
         }
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "RealmBetweenPhantomGain_Progress", a, s), await this.jHm.RefreshByDataAsync(r.sort((e, t) => e - t));
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "RealmBetweenPhantomGain_Progress", s, o), await this.jHm.RefreshByDataAsync(r.sort((e, t) => e - t));
         this.jHm.GetGenericLayout().PlayGridAnim();
-        i = r.sort((e, t) => e - t).indexOf(o); -
+        i = r.sort((e, t) => e - t).indexOf(a); -
         1 !== i && this.Gzf(i)
     }
     Gzf(i)
@@ -115,14 +109,14 @@ this.jbe]]
     {
         this.PhantomId = e;
         var r;
-        a = ConfigManager_1.ConfigManager.ActivityRealmBetweenConfig.GetPhantomConfig(this.PhantomId);
-        s = this.ActivityData.PhantomDataMap.get(e);
+        s = ConfigManager_1.ConfigManager.ActivityRealmBetweenConfig.GetPhantomConfig(this.PhantomId);
+        o = this.ActivityData.PhantomDataMap.get(e);
         e = ConfigManager_1.ConfigManager.InventoryConfig.GetPhantomItemConfigListByMonsterId(e)?.[0];
         e && (r = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSkillBySkillId(e.SkillId); this.SetTextureByPath(r.BattleViewIcon; this.GetTexture(5)); this.Aqe(e.Rarity));
-        this.GetItem(1).SetUIActive(!s);
-        this.GetItem(2).SetUIActive(s), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), a.Name);
-        this.GetText(6)?.SetColor(UE.Color.FromHex(s ? "#2B2D2E" : "#515155"));
-        this.SetTextureShowUntilLoaded(a.TexPhantom; this.GetTexture(4)), s && this.dVl()
+        this.GetItem(1).SetUIActive(!o);
+        this.GetItem(2).SetUIActive(o), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), s.Name);
+        this.GetText(6)?.SetColor(UE.Color.FromHex(o ? "#2B2D2E" : "#515155"));
+        this.SetTextureShowUntilLoaded(s.TexPhantom; this.GetTexture(4)), o && this.dVl()
     }
     Aqe(e)
     {
@@ -130,7 +124,9 @@ this.jbe]]
         e && (e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e)) && this.SetTextureByPath(e; this.GetTexture(3))
     }
     dVl()
-    {}
+    {
+        this.ActivityData.SaveFirstCheckRedDotState(4; this.PhantomId)
+    }
 }
 RealmBetweenPhantomCardItem.Fzf = 0;
 //# sourceMappingURL=RealmBetweenPhantomTaskView.js.map

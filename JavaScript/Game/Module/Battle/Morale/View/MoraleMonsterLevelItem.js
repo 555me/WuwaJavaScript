@@ -94,7 +94,7 @@ class MoraleMonsterLevelItem extends StateExtraItemBase_1.StateExtraItemBase
         const i = new CustomPromise_1.CustomPromise;
         return ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.Texture; e =>
         {
-            e ? (void 0 === this.Leu && (this.Leu = new Map); this.Leu.set(s, e)) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 67, "怪物士气等级差图标加载失败", ["path", t]);
+            e ? (void 0 === this.Leu && (this.Leu = new Map); this.Leu.set(s, e)) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 68, "怪物士气等级差图标加载失败", ["path", t]);
             i.SetResult()
         }, 100), i.Promise
     }

@@ -28,18 +28,18 @@ class LevelFlowSetClientEntityVisible extends LevelFlowActionBase_1.LevelFlowAct
                 for (const o of e.EntityIds)
                 {
                     var t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(o)?.Entity;
-                    t?.Valid ? ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(t, e.Visible, "LevelEventSetClientEntityVisible", !0) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 31, "目标Entity不存在", ["PbDataId", o])
+                    t?.Valid ? ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(t, e.Visible, "LevelEventSetClientEntityVisible", !0) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 32, "目标Entity不存在", ["PbDataId", o])
                 }
                 this.FinishExecute(!0)
             }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 31, "目标Entity未配置");
+        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 32, "目标Entity未配置");
         this.FinishExecute(!1);
-        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "参数类型错误");
+        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "参数类型错误");
         this.FinishExecute(!1)
     }
     LogExecuteInfo()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 58, "执行行为", ["ActionId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 59, "执行行为", ["ActionId";
 this.ActionId], ["ActionName";
 this.constructor.name], ["EntityIds";
 this.pDe?.EntityIds], ["Visible";

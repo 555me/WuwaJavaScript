@@ -112,13 +112,13 @@ let SceneItemBuffProducerComponent = SceneItemBuffProducerComponent_1 = class Sc
     OnStart()
     {
         return this.Hte = this.Entity.GetComponent(219);
-        this.Hte ? (this.Mne = this.Hte.CreatureData.GetPbDataId(); this.wsn = this.Entity.GetComponent(213); this.wsn ? (this.mBe = this.Entity.GetComponent(148); this.mBe ? (this.b1n = !0; this._Mr = !0, ModelManager_1.ModelManager.GameModeModel.IsMulti && ModelManager_1.ModelManager.PlayerInfoModel.GetId() !== ModelManager_1.ModelManager.CreatureModel.GetWorldOwner() ? !(this._Mr = !1) : (this.vtn = this.Entity.GetComponent(94); this.vtn && (this.b1n = !1; this.vtn.AddOnPlayerOverlapCallback(this.gdn)); this.Cdn = this.mBe.State; this.Ore(), !0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 39, "[BuffProducerComp] 组件初始化失败 实体缺少SceneItemStateComponent", ["CreatureDataId";
+        this.Hte ? (this.Mne = this.Hte.CreatureData.GetPbDataId(); this.wsn = this.Entity.GetComponent(213); this.wsn ? (this.mBe = this.Entity.GetComponent(148); this.mBe ? (this.b1n = !0; this._Mr = !0, ModelManager_1.ModelManager.GameModeModel.IsMulti && ModelManager_1.ModelManager.PlayerInfoModel.GetId() !== ModelManager_1.ModelManager.CreatureModel.GetWorldOwner() ? !(this._Mr = !1) : (this.vtn = this.Entity.GetComponent(94); this.vtn && (this.b1n = !1; this.vtn.AddOnPlayerOverlapCallback(this.gdn)); this.Cdn = this.mBe.State; this.Ore(), !0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 40, "[BuffProducerComp] 组件初始化失败 实体缺少SceneItemStateComponent", ["CreatureDataId";
 this.Hte.CreatureData.GetCreatureDataId()], ["PbDataId";
 this.Mne], ["PlayerId";
-this.Hte.CreatureData.GetPlayerId()]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[BuffProducerComp] 组件初始化失败 实体缺少LevelTagComponent", ["CreatureDataId";
+this.Hte.CreatureData.GetPlayerId()]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 30, "[BuffProducerComp] 组件初始化失败 实体缺少LevelTagComponent", ["CreatureDataId";
 this.Hte.CreatureData.GetCreatureDataId()], ["PbDataId";
 this.Mne], ["PlayerId";
-this.Hte.CreatureData.GetPlayerId()]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[BuffProducerComp] 组件初始化失败 Actor Component Undefined"), !1)
+this.Hte.CreatureData.GetPlayerId()]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 30, "[BuffProducerComp] 组件初始化失败 Actor Component Undefined"), !1)
     }
     OnActivate()
     {

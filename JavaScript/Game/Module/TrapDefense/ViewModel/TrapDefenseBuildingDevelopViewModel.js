@@ -97,7 +97,7 @@ class TrapDefenseBuildingDevelopViewModel
                 var o = o.Id;
                 o = SimpleCombatDetailConfigBySimpleCombatIdAndSubTypeId_1.configSimpleCombatDetailConfigBySimpleCombatIdAndSubTypeId.GetConfig(o, t);
                 if (o) return o = o.PropertyId, ConfigManager_1.ConfigManager.TrapDefenseConfig.GetBaseProperty(o);
-                Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 77, "GetBuffData Error", ["templateId", e], ["subId", t])
+                Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 78, "GetBuffData Error", ["templateId", e], ["subId", t])
             }
         }
     }
@@ -300,19 +300,19 @@ class TrapDefenseBuildingDevelopViewModel
             this.SlotList.push(r)
         }
         for (const a of this.SlotList) a.InitSlotData(void 0);
-        for (const s of e) void 0 !== s.cHc ? (t = this.InAuxiliaryDataMap.get(s.cHc.s5n)) ? this.SlotList[s.q6n].InitSlotData(t) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 77, "未找到对应辅助机ID", ["ID", s.cHc.s5n]) : void 0 !== s.uHc && ((t = this.InBuildingDataMap.get(s.uHc.s5n)) ? (t.SetBuildingPrice(s.uHc.wJc, s.uHc.LJc); t.SetSellPrice(s.uHc.AJc); this.SlotList[s.q6n].InitSlotData(t)) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 77, "未找到对应建筑机关ID", ["ID", s.uHc.s5n]));
+        for (const s of e) void 0 !== s.cHc ? (t = this.InAuxiliaryDataMap.get(s.cHc.s5n)) ? this.SlotList[s.q6n].InitSlotData(t) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 78, "未找到对应辅助机ID", ["ID", s.cHc.s5n]) : void 0 !== s.uHc && ((t = this.InBuildingDataMap.get(s.uHc.s5n)) ? (t.SetBuildingPrice(s.uHc.wJc, s.uHc.LJc); t.SetSellPrice(s.uHc.AJc); this.SlotList[s.q6n].InitSlotData(t)) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 78, "未找到对应建筑机关ID", ["ID", s.uHc.s5n]));
         e = ModelManager_1.ModelManager.TrapDefenseModel?.GetCurInstToLevelData();
         if (e)
         {
             for (const f of e.Config.ForceAuxiliaryType)
             {
                 var i = this.InAuxiliaryDataMap.get(f);
-                i ? i.SetLockInBattle(!0) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 77, "未找到对应强制携带辅助机ID", ["ID", f])
+                i ? i.SetLockInBattle(!0) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 78, "未找到对应强制携带辅助机ID", ["ID", f])
             }
             for (const l of e.Config.ForceBuildingType)
             {
                 var n = this.InBuildingDataMap.get(l);
-                n ? n.SetLockInBattle(!0) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 77, "未找到对应强制携带建筑ID", ["ID", l])
+                n ? n.SetLockInBattle(!0) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 78, "未找到对应强制携带建筑ID", ["ID", l])
             }
         }
     }
@@ -366,14 +366,14 @@ class TrapDefenseBuildingDevelopViewModel
                 if (e >= this.SlotList.length) break;
                 this.SlotList[e].SetSlotData(r, !0)
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 77, "未找到对应辅助机ID", ["ID", t[e]])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 78, "未找到对应辅助机ID", ["ID", t[e]])
         }
         for (let e = 0; e < o.length; e++)
         {
             var i = e + t.length;
             if (i >= this.SlotList.length) break;
             var n = this.InBuildingDataMap.get(o[e]);
-            n ? this.SlotList[i].SetSlotData(n, !0) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 77, "未找到建筑ID", ["ID", o[e]])
+            n ? this.SlotList[i].SetSlotData(n, !0) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 78, "未找到建筑ID", ["ID", o[e]])
         }
         for (let e = t.length + o.length; e < this.SlotList.length; e++) this.SlotList[e].SetSlotData(void 0, !0);
         !(3 === e.Config.ModeType) && ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.CheckNeedSellBuilding() ? this.tzc() : ModelManager_1.ModelManager.TrapDefenseModel.ViewModelBuildingDevelop.UploadSlotChange()

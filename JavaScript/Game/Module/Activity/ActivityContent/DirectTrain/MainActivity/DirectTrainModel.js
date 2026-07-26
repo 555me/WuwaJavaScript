@@ -17,48 +17,48 @@ class DirectTrainModel extends ModelBase_1.ModelBase
     constructor()
     {
         super(...arguments);
-        this.pu0 = new Map;
-        this.yu0 = new Map;
-        this.Su0 = 0;
-        this.ayv = [];
-        this.hyv = []
+        this.Tu0 = new Map;
+        this.Lu0 = new Map;
+        this.wu0 = 0;
+        this.kbv = [];
+        this.Gbv = []
     }
     GetMainSubActivityIds()
     {
-        return this.ayv
+        return this.kbv
     }
     GetProSubActivityIds()
     {
-        return this.hyv
+        return this.Gbv
     }
     SetMainSubActivityIds(i)
     {
-        this.ayv.length = 0, i && this.ayv.push(...i)
+        this.kbv.length = 0, i && this.kbv.push(...i)
     }
     GetProMainActivityId()
     {
-        return this.Su0
+        return this.wu0
     }
     GetProMainActivityHelpId()
     {
-        return this.Su0 ? (ConfigManager_1.ConfigManager.ActivityConfig?.GetActivityConfig(this.Su0))?.HelpId ?? 0 : 0
+        return this.wu0 ? (ConfigManager_1.ConfigManager.ActivityConfig?.GetActivityConfig(this.wu0))?.HelpId ?? 0 : 0
     }
     GetSubActivityCache(i)
     {
-        return this.pu0.get(i)
+        return this.Tu0.get(i)
     }
     GetAllSubActivityCaches()
     {
-        return this.pu0
+        return this.Tu0
     }
     GetAllProSubActivityCaches()
     {
-        return this.yu0
+        return this.Lu0
     }
     BuildSubActivityViewModel(i)
     {
         var t;
-        i = this.pu0.get(i) ?? this.yu0.get(i);
+        i = this.Tu0.get(i) ?? this.Lu0.get(i);
         if (i) return (t = new DirectTrainSubActivityViewModel_1.DirectTrainSubActivityViewModel).LoadConfig(i), t
     }
     BuildSubActivityViewModels(t, e, r)
@@ -86,21 +86,21 @@ class DirectTrainModel extends ModelBase_1.ModelBase
             IsUnLock: t.IsUnLock(),
             IsFinish: t.FinishShowState,
             InShowTime: t.CheckIfInShowTime()
-        }; this.pu0.set(i, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[DirectTrainMain] RefreshSubActivityCache", ["subActivityId", i], ["解锁", t.IsUnLock], ["完成", t.IsFinish], ["展示中", t.InShowTime])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[DirectTrainMain] RefreshSubActivityCache 子活动数据缺失，跳过", ["subActivityId", i])
+        }; this.Tu0.set(i, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[DirectTrainMain] RefreshSubActivityCache", ["subActivityId", i], ["解锁", t.IsUnLock], ["完成", t.IsFinish], ["展示中", t.InShowTime])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[DirectTrainMain] RefreshSubActivityCache 子活动数据缺失，跳过", ["subActivityId", i])
     }
     RefreshProSubActivityCache(i)
     {
         var t = ModelManager_1.ModelManager.ActivityDirectTrainModel?.GetActivityById(i);
         if (t)
         {
-            var e = this.yu0.get(i);
+            var e = this.Lu0.get(i);
             if (e) e.IsUnLock = t.IsUnLock();
             e.IsFinish = t.FinishShowState;
             e.InShowTime = t.CheckIfInShowTime();
             else
             {
-                if (!this.hyv.includes(i)) return void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[DirectTrainPro] RefreshProSubActivityCache 子活动不在下发列表，跳过", ["subActivityId", i]));
-                this.yu0.set(i,
+                if (!this.Gbv.includes(i)) return void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[DirectTrainPro] RefreshProSubActivityCache 子活动不在下发列表，跳过", ["subActivityId", i]));
+                this.Lu0.set(i,
                 {
                     Id: i,
                     IsUnLock: t.IsUnLock(),
@@ -108,17 +108,17 @@ class DirectTrainModel extends ModelBase_1.ModelBase
                     InShowTime: t.CheckIfInShowTime()
                 })
             }
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[DirectTrainPro] RefreshProSubActivityCache", ["subActivityId", i], ["解锁", t.IsUnLock()], ["完成", t.FinishShowState], ["展示中", t.CheckIfInShowTime()])
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[DirectTrainPro] RefreshProSubActivityCache", ["subActivityId", i], ["解锁", t.IsUnLock()], ["完成", t.FinishShowState], ["展示中", t.CheckIfInShowTime()])
         }
     }
     LoadFromProInfoProto(i)
     {
-        if (this.yu0.clear(); this.Su0 = 0; this.hyv.length = 0, i)
+        if (this.Lu0.clear(); this.wu0 = 0; this.Gbv.length = 0, i)
         {
-            this.Su0 = i.H10?.s5n ?? 0;
-            var t = i.H10?.N10?.Jps;
-            t = (t && this.hyv.push(...t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[DirectTrainPro] 主活动下发子活动列表", ["Jps", t]), i.kjm ?? []);
-            if (t.length <= 0) Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[DirectTrainPro] 子活动数据为空");
+            this.wu0 = i.Y10?.s5n ?? 0;
+            var t = i.Y10?.Q10?.Jps;
+            t = (t && this.Gbv.push(...t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[DirectTrainPro] 主活动下发子活动列表", ["Jps", t]), i.kjm ?? []);
+            if (t.length <= 0) Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[DirectTrainPro] 子活动数据为空");
             else
             {
                 var e = [];
@@ -132,39 +132,39 @@ class DirectTrainModel extends ModelBase_1.ModelBase
                         IsFinish: o?.FinishShowState ?? !1,
                         InShowTime: o?.CheckIfInShowTime() ?? !1
                     };
-                    this.yu0.set(r, o), e.push(`子活动${r}: 解锁=${o.IsUnLock}, 完成=${o.IsFinish}, 展示中=` + o.InShowTime)
+                    this.Lu0.set(r, o), e.push(`子活动${r}: 解锁=${o.IsUnLock}, 完成=${o.IsFinish}, 展示中=` + o.InShowTime)
                 }
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[DirectTrainPro] 数据刷新完成", ["子活动列表", e.join(" | ")])
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[DirectTrainPro] 数据刷新完成", ["子活动列表", e.join(" | ")])
             }
         }
-        else Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[DirectTrainPro] proto 为空，跳过")
+        else Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[DirectTrainPro] proto 为空，跳过")
     }
-    Eu0()
+    Pu0()
     {
         return ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_ThroughTrainFirstCheck)
     }
     HasUnReadSubActivity()
     {
-        for (const i of this.pu0.keys())
+        for (const i of this.Tu0.keys())
             if (this.IsSubActivityRedDotOn(i)) return !0;
-        for (const t of this.yu0.keys())
+        for (const t of this.Lu0.keys())
             if (this.IsSubActivityRedDotOn(t)) return !0;
         return !1
     }
     IsSubActivityUnRead(i)
     {
-        var t = this.Eu0();
+        var t = this.Pu0();
         return !!t && !t.Has(i)
     }
     IsSubActivityRedDotOn(i)
     {
-        var t = this.pu0.get(i) ?? this.yu0.get(i);
+        var t = this.Tu0.get(i) ?? this.Lu0.get(i);
         return !!t && !(t.IsFinish || !t.IsUnLock) && this.IsSubActivityUnRead(i)
     }
     MarkSubActivityAsRead(i)
     {
-        var t = this.pu0.get(i) ?? this.yu0.get(i);
-        t && t.IsUnLock && (t = this.Eu0()) && !t.Has(i) && (t.Add(i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[DirectTrainMain] 标记已读", ["id", i]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityDirectTrainRedDotUpdate, 0))
+        var t = this.Tu0.get(i) ?? this.Lu0.get(i);
+        t && t.IsUnLock && (t = this.Pu0()) && !t.Has(i) && (t.Add(i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[DirectTrainMain] 标记已读", ["id", i]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityDirectTrainRedDotUpdate, 0))
     }
 }
 exports.DirectTrainModel = DirectTrainModel;

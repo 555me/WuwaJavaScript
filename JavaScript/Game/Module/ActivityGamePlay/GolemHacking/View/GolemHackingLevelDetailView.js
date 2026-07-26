@@ -41,17 +41,17 @@ class GolemHackingLevelDetailView extends UiViewBase_1.UiViewBase
         this.emu = () =>
         {
             var e = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
-            return e.ShowReceivedCallBack = this.XFp, e
+            return e.ShowReceivedCallBack = this.ZFp, e
         };
-        this.XFp = e =>
+        this.ZFp = e =>
         {
             return ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.GetActivityData().GetLevelInfo(this.CurLevelId).State === Protocol_1.Aki.Protocol.bRp.Proto_GolemCrackFinished
         };
         this.yXu = () =>
         {
-            ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.GetActivityData().CheckIfInOpenTime() ? ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.OpenGameplayView(this.CurLevelConfigId; this.G2n, !1; this.Pz0) : ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.CloseActivityView(new Set, !0)
+            ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.GetActivityData().CheckIfInOpenTime() ? ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.OpenGameplayView(this.CurLevelConfigId; this.G2n, !1; this.CJ0) : ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.CloseActivityView(new Set, !0)
         };
-        this.Pz0 = () =>
+        this.CJ0 = () =>
         {
             ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.IsActivityOpen = !0;
             var e = TimeUtil_1.TimeUtil.GetServerTime();

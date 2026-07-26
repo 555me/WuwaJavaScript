@@ -38,7 +38,7 @@ class MapAreaShowView extends UiViewBase_1.UiViewBase
         this.FOl = void 0;
         this.VOl = void 0;
         this.HOl = 0;
-        this.S70 = 0;
+        this.l90 = 0;
         this.DNl = void 0;
         this.R6e = () =>
         {
@@ -47,7 +47,7 @@ class MapAreaShowView extends UiViewBase_1.UiViewBase
         this.pqe = e =>
         {
             this.L6e = Time_1.Time.Now;
-            this.NOl = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 69, "触发选择", ["index";
+            this.NOl = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70, "触发选择", ["index";
 this.NOl]);
             this.jOl()
         };
@@ -64,7 +64,7 @@ this.NOl]);
         this.QOl = () =>
         {
             let e = 0;
-            0 !== this.S70 && (0 <= (o = this.VOl.findIndex(e => e.StateId === this.S70)) && (e = o); this.S70 = 0);
+            0 !== this.l90 && (0 <= (o = this.VOl.findIndex(e => e.StateId === this.l90)) && (e = o); this.l90 = 0);
             var t, i;
             o = this.FOl.GetTabItemMap();
             let n = !1;
@@ -121,8 +121,8 @@ this.NOl]);
         var e = this.DNl?.AreaId ?? MapUtil_1.MapUtil.GetWorldMapLevelOneAreaId();
         e = ConfigManager_1.ConfigManager.MapConfig.WorldMapNavigateAreaMap.get(e);
         t = this.DNl?.CountryId ?? e?.CountryId ?? 0;
-        this.S70 = e?.StateId ?? 0;
-        this.DNl && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 69, "params", ["国家id";
+        this.l90 = e?.StateId ?? 0;
+        this.DNl && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70, "params", ["国家id";
 this.DNl.CountryId], ["区域ID";
 this.DNl.AreaId]);
         let i = 0;

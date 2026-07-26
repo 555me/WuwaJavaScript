@@ -123,7 +123,7 @@ class InstanceDungeonEntranceModel extends ModelBase_1.ModelBase
     GetDungeonArchiveExpireLocalTips(e)
     {
         var t = this.GetDungeonArchiveType(e);
-        return t === Protocol_1.Aki.Protocol.tUc.Proto_OverdueTime ? "instance_Record_Clear1" : t === Protocol_1.Aki.Protocol.tUc.Proto_OverdueVersion ? "instance_Record_Clear2" : t === Protocol_1.Aki.Protocol.tUc.Proto_OverdueChangeSex ? "instance_Record_Clear3" : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("InstanceDungeon", 63, "副本入口->获取副本存档文本提示失败，出现了未处理的存档类型", ["dungeonId", e], ["archiveType", t]), "")
+        return t === Protocol_1.Aki.Protocol.tUc.Proto_OverdueTime ? "instance_Record_Clear1" : t === Protocol_1.Aki.Protocol.tUc.Proto_OverdueVersion ? "instance_Record_Clear2" : t === Protocol_1.Aki.Protocol.tUc.Proto_OverdueChangeSex ? "instance_Record_Clear3" : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("InstanceDungeon", 64, "副本入口->获取副本存档文本提示失败，出现了未处理的存档类型", ["dungeonId", e], ["archiveType", t]), "")
     }
     HasDungeonArchive(e)
     {

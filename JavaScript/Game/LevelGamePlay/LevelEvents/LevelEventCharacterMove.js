@@ -46,16 +46,16 @@ class LevelEventCharacterMove extends LevelGeneralBase_1.LevelEventBase
                     this.$Le = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(a.Target.EntityId);
                     break;
                 case "Triggered":
-                    if (!(t instanceof LevelGeneralContextDefine_1.TriggerContext && t.OtherEntityId)) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[LevelEventCharacterMove] context数据异常"), void this.FinishExecute(!1);
+                    if (!(t instanceof LevelGeneralContextDefine_1.TriggerContext && t.OtherEntityId)) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 40, "[LevelEventCharacterMove] context数据异常"), void this.FinishExecute(!1);
                     this.$Le = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(t.OtherEntityId);
                     break;
                 default:
-                    return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[LevelEventCharacterMove] 不支持的目标类型"), void this.FinishExecute(!1)
+                    return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 40, "[LevelEventCharacterMove] 不支持的目标类型"), void this.FinishExecute(!1)
             }
             this.$Le && !(this.$Le.Entity?.GetComponent(0))?.IsPlayer() && this.$Le.Entity?.GetComponent(1)?.SetActorLocation(this.zLe.ToUeVector(), "LevelEventCharacterMove:Gm推进", !1);
             this.FinishExecute(!0)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[LevelEventCharacterMove] 参数不合法");
+        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 40, "[LevelEventCharacterMove] 参数不合法");
         this.FinishExecute(!1)
     }
     ExecuteNew(e, t, r)
@@ -89,16 +89,16 @@ class LevelEventCharacterMove extends LevelGeneralBase_1.LevelEventBase
                     if (this.oDe(t)) break;
                     return void this.FinishExecute(!1);
                 default:
-                    return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[LevelEventCharacterMove] 不支持的目标类型"), void this.FinishExecute(!1)
+                    return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 40, "[LevelEventCharacterMove] 不支持的目标类型"), void this.FinishExecute(!1)
             }
             this.IsAsync && this.FinishExecute(!0)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[LevelEventCharacterMove] 参数不合法");
+        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 40, "[LevelEventCharacterMove] 参数不合法");
         this.FinishExecute(!1)
     }
     tDe()
     {
-        if (this.YLe = !0; this.$Le = ModelManager_1.ModelManager.CharacterModel?.GetHandleByEntity(Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()), !this.$Le?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[LevelEventCharacterMove] 找不到玩家目标"), !1;
+        if (this.YLe = !0; this.$Le = ModelManager_1.ModelManager.CharacterModel?.GetHandleByEntity(Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()), !this.$Le?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 40, "[LevelEventCharacterMove] 找不到玩家目标"), !1;
         var e = this.$Le.Entity.GetComponent(193);
         if (e.IsMovingToLocation() && e.StopMoveWithCallback(1, "LevelEventCharacterMove.HandleMovePlayer"), LevelEventCharacterMove.rDe(!1); this.IsAsync)
         {
@@ -113,9 +113,9 @@ class LevelEventCharacterMove extends LevelGeneralBase_1.LevelEventBase
     }
     iDe()
     {
-        if (!this.$Le?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[LevelEventCharacterMove] 找不到有效目标实体"), !1;
+        if (!this.$Le?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 40, "[LevelEventCharacterMove] 找不到有效目标实体"), !1;
         var e = this.$Le.Entity.GetComponent(50);
-        if (!this.$Le.Entity.GetComponent(0)?.IsCharacter() || !e) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[LevelEventCharacterMove] 目标实体非可移动角色"), !1;
+        if (!this.$Le.Entity.GetComponent(0)?.IsCharacter() || !e) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 40, "[LevelEventCharacterMove] 目标实体非可移动角色"), !1;
         if (this.$Le.Entity.Id === Global_1.Global.BaseCharacter?.GetEntityIdNoBlueprint()) return this.tDe();
         if (e.IsMovingToLocation() && e.StopMoveWithCallback(1, "LevelEventCharacterMove.HandleMoveEntity"); this.IsAsync)
         {
@@ -130,7 +130,7 @@ class LevelEventCharacterMove extends LevelGeneralBase_1.LevelEventBase
     }
     oDe(e)
     {
-        return e instanceof LevelGeneralContextDefine_1.TriggerContext && e.OtherEntityId ? (this.$Le = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(e.OtherEntityId); this.iDe()) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[LevelEventCharacterMove] context数据异常"), !1)
+        return e instanceof LevelGeneralContextDefine_1.TriggerContext && e.OtherEntityId ? (this.$Le = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(e.OtherEntityId); this.iDe()) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 40, "[LevelEventCharacterMove] context数据异常"), !1)
     }
     static rDe(e)
     {

@@ -329,7 +329,7 @@ class AdventureGuideModel extends ModelBase_1.ModelBase
             var o = i ? n : 0;
             return this.HandleInstanceDungeonEntranceJump(r, n, o, () =>
             {
-                this.Y0v(e.Conf.Id, n)
+                this.swv(e.Conf.Id, n)
             }), !0
         }
         if (2 === t)
@@ -338,7 +338,7 @@ class AdventureGuideModel extends ModelBase_1.ModelBase
             o = i ? a : 0;
             if (ModelManager_1.ModelManager.MapModel.MapMarkIsCanTeleport(e.Conf.MarkId)) return this.HandleInstanceDungeonEntranceJump(r, a, o, () =>
             {
-                this.Y0v(e.Conf.Id, a)
+                this.swv(e.Conf.Id, a)
             }), !0
         }
         return !1
@@ -359,12 +359,12 @@ class AdventureGuideModel extends ModelBase_1.ModelBase
             ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId = r
         })
     }
-    Y0v(e, t)
+    swv(e, t)
     {
         e = {
-            k0v: e
+            WLv: e
         };
-        ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.G0v = e;
+        ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.KLv = e;
         ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId = t
     }
     GetAllDetectMonsters()
@@ -503,7 +503,7 @@ class AdventureGuideModel extends ModelBase_1.ModelBase
     }
     UpdateByAdventureManualResponse(e)
     {
-        if (e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 17290);
+        if (e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 27833);
         else
         {
             this.P4l = !0;

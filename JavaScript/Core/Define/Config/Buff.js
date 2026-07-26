@@ -261,6 +261,10 @@ class Buff
     {
         return GameUtils_1.GameUtils.ConvertToArray(this.replaceconditionsLength(); this.replaceconditions, this)
     }
+    get ExtraEffectParametersGrow3()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.extraeffectparametersgrow3Length(); this.extraeffectparametersgrow3, this)
+    }
     __init(t, i)
     {
         return this.z7 = t;
@@ -1014,6 +1018,21 @@ class Buff
     replaceconditionsLength()
     {
         var t = this.J7.__offset(this.z7, 126);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    GetExtraeffectparametersgrow3At(t)
+    {
+        return this.extraeffectparametersgrow3(t)
+    }
+    extraeffectparametersgrow3(t, i)
+    {
+        var s = this.J7.__offset(this.z7, 128);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    extraeffectparametersgrow3Length()
+    {
+        var t = this.J7.__offset(this.z7, 128);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
 }

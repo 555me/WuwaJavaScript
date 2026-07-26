@@ -12,10 +12,7 @@ class TimeOfDayAnimController
 {
     static PlayTimeAnimation(e, i, r)
     {
-        TimeOfDayAnimController.CallBack = r, UiLayer_1.UiLayer.SetShowNormalMaskLayer(!0), TimeOfDayController_1.TimeOfDayController.PauseTime(), TimeOfDayController_1.TimeOfDayController.SyncGlobalGameTime(TimeOfDayModel_1.TodDayTime.ConvertToOneDaySecond(i)), UiManager_1.UiManager.OpenView("TimeOfDayLoadingView", void 0, (e, i) =>
-        {
-            UiLayer_1.UiLayer.SetShowNormalMaskLayer(!1), TimeOfDayController_1.TimeOfDayController.ResumeTimeScale(), TimeOfDayAnimController.CallBack && TimeOfDayAnimController.CallBack()
-        })
+        TimeOfDayAnimController.CallBack = r, UiLayer_1.UiLayer.SetShowNormalMaskLayer(!0), TimeOfDayController_1.TimeOfDayController.PauseTime(), TimeOfDayController_1.TimeOfDayController.SyncGlobalGameTime(TimeOfDayModel_1.TodDayTime.ConvertToOneDaySecond(i)), UiManager_1.UiManager.OpenView("TimeOfDayLoadingView")
     }
 }(exports.TimeOfDayAnimController = TimeOfDayAnimController).TickId = 0;
 TimeOfDayAnimController.PrePromise = void 0;

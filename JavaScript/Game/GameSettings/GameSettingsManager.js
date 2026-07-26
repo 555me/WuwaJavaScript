@@ -35,8 +35,8 @@ class GameSettingsManager
             for (const i of ConfigManager_1.ConfigManager.MenuBaseConfig.GetMenuBaseConfig())
             {
                 var [e, t] = this.CheckConfigValidByCheckList(i);
-                e ? this.ZMc(i) || i.FunctionId in GameSettingsDefine_1.EFunction ? this.Fsc.has(i.FunctionId) ? Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 64, "可应用的选项出现冲突，请认真检查配置【CheckList】", ["出现冲突的functionId", i.FunctionId], ["已保存的设置id";
-this.Fsc.get(i.FunctionId)?.Id], ["发生冲突的设置id", i.Id]) : this.Fsc.set(i.FunctionId, i) : Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 64, "存在未注册在EFunction中的功能（非按键），视作该功能不存在", ["cfg id", i.Id], ["cfg FunctionId", i.FunctionId]) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameSettings", 64, "非法设置项", ["cfg id", i.Id], ["cfg FunctionId", i.FunctionId], ["reason", t])
+                e ? this.ZMc(i) || i.FunctionId in GameSettingsDefine_1.EFunction ? this.Fsc.has(i.FunctionId) ? Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 65, "可应用的选项出现冲突，请认真检查配置【CheckList】", ["出现冲突的functionId", i.FunctionId], ["已保存的设置id";
+this.Fsc.get(i.FunctionId)?.Id], ["发生冲突的设置id", i.Id]) : this.Fsc.set(i.FunctionId, i) : Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 65, "存在未注册在EFunction中的功能（非按键），视作该功能不存在", ["cfg id", i.Id], ["cfg FunctionId", i.FunctionId]) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameSettings", 65, "非法设置项", ["cfg id", i.Id], ["cfg FunctionId", i.FunctionId], ["reason", t])
             }
         }
         return this.Fsc
@@ -202,7 +202,7 @@ this.Fsc.get(i.FunctionId)?.Id], ["发生冲突的设置id", i.Id]) : this.Fsc.s
         var t;
         i = GameSettingsDefine_1.function2GameSettings[e].GetCallbackOrGlobalKey;
         i = LocalStorage_1.LocalStorage.GetGlobal(i);
-        void 0 !== i && i < 50 && (t = Math.floor(22.22 + .555 * i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Menu", 64, "[ViewSensitivity]转化视角灵敏度", ["functionId", e], ["value", i], ["newValue", t]); this.$sc.get(e)?.CacheValue(t, 3))
+        void 0 !== i && i < 50 && (t = Math.floor(22.22 + .555 * i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Menu", 65, "[ViewSensitivity]转化视角灵敏度", ["functionId", e], ["value", i], ["newValue", t]); this.$sc.get(e)?.CacheValue(t, 3))
     }
     static Qsc(e, t, i)
     {
@@ -225,17 +225,17 @@ this.Fsc.get(i.FunctionId)?.Id], ["发生冲突的设置id", i.Id]) : this.Fsc.s
     }
     static Xsc()
     {
-        LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.IsConvertAllViewSensitivity, !1) || (Info_1.Info.IsPcPlatform() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Menu", 64, " [ViewSensitivity]转化Pc视角灵敏度"); this.Wsc(GameSettingsDefine_1.EFunction.HorizontalViewSensitivity); this.Wsc(GameSettingsDefine_1.EFunction.VerticalViewSensitivity); this.Wsc(GameSettingsDefine_1.EFunction.AimHorizontalViewSensitivity); this.Wsc(GameSettingsDefine_1.EFunction.AimVerticalViewSensitivity)), Info_1.Info.IsMobilePlatform() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Menu", 64, "[ViewSensitivity]转化Mobile视角灵敏度"); this.Wsc(GameSettingsDefine_1.EFunction.MobileHorizontalViewSensitivity); this.Wsc(GameSettingsDefine_1.EFunction.MobileVerticalViewSensitivity); this.Wsc(GameSettingsDefine_1.EFunction.MobileAimHorizontalViewSensitivity); this.Wsc(GameSettingsDefine_1.EFunction.MobileAimVerticalViewSensitivity)), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.IsConvertAllViewSensitivity, !0))
+        LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.IsConvertAllViewSensitivity, !1) || (Info_1.Info.IsPcPlatform() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Menu", 65, " [ViewSensitivity]转化Pc视角灵敏度"); this.Wsc(GameSettingsDefine_1.EFunction.HorizontalViewSensitivity); this.Wsc(GameSettingsDefine_1.EFunction.VerticalViewSensitivity); this.Wsc(GameSettingsDefine_1.EFunction.AimHorizontalViewSensitivity); this.Wsc(GameSettingsDefine_1.EFunction.AimVerticalViewSensitivity)), Info_1.Info.IsMobilePlatform() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Menu", 65, "[ViewSensitivity]转化Mobile视角灵敏度"); this.Wsc(GameSettingsDefine_1.EFunction.MobileHorizontalViewSensitivity); this.Wsc(GameSettingsDefine_1.EFunction.MobileVerticalViewSensitivity); this.Wsc(GameSettingsDefine_1.EFunction.MobileAimHorizontalViewSensitivity); this.Wsc(GameSettingsDefine_1.EFunction.MobileAimVerticalViewSensitivity)), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.IsConvertAllViewSensitivity, !0))
     }
     static Ysc()
     {
         var e = UE.KismetSystemLibrary.GetCommandLine();
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 64, "根据命令行判断是否为全屏模式", ["commandLine", e]), e.includes("-windowed") && this.$sc.get(GameSettingsDefine_1.EFunction.DISPLAYMODE)?.CacheValue(1, 3)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 65, "根据命令行判断是否为全屏模式", ["commandLine", e]), e.includes("-windowed") && this.$sc.get(GameSettingsDefine_1.EFunction.DISPLAYMODE)?.CacheValue(1, 3)
     }
     static zsc()
     {
         var e;
-        Platform_1.Platform.IsCloudGame() && (void 0 === (e = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDefaultDeviceRenderFeature()) ? Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 64, "云游戏时不能获得渲染Feature预设值") : this.Hsc(e, 0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.NGX.DLSS.Enable 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.NGX.DLSS.Quality -1"), CloudGameManagerLauncher_1.CloudGameManagerLauncher.IsPreLaunch) && (0 !== CloudGameManager_1.CloudGameManager.ScreenWidth && ((e = UE.GameUserSettings.GetGameUserSettings()).SetScreenResolution(new UE.IntPoint(CloudGameManager_1.CloudGameManager.ScreenWidth, CloudGameManager_1.CloudGameManager.ScreenHeight)), e.ApplySettings(!0)), Log_1.Log.CheckInfo()) && Log_1.Log.Info("CloudGame", 16, "初始化游戏设置 - 云游戏预启动分辨率设置", ["CloudGameManager.ScreenWidth", CloudGameManager_1.CloudGameManager.ScreenWidth], ["CloudGameManager.ScreenHeight", CloudGameManager_1.CloudGameManager.ScreenHeight])
+        Platform_1.Platform.IsCloudGame() && (void 0 === (e = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDefaultDeviceRenderFeature()) ? Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 65, "云游戏时不能获得渲染Feature预设值") : this.Hsc(e, 0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.NGX.DLSS.Enable 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.NGX.DLSS.Quality -1"), CloudGameManagerLauncher_1.CloudGameManagerLauncher.IsPreLaunch) && (0 !== CloudGameManager_1.CloudGameManager.ScreenWidth && ((e = UE.GameUserSettings.GetGameUserSettings()).SetScreenResolution(new UE.IntPoint(CloudGameManager_1.CloudGameManager.ScreenWidth, CloudGameManager_1.CloudGameManager.ScreenHeight)), e.ApplySettings(!0)), Log_1.Log.CheckInfo()) && Log_1.Log.Info("CloudGame", 16, "初始化游戏设置 - 云游戏预启动分辨率设置", ["CloudGameManager.ScreenWidth", CloudGameManager_1.CloudGameManager.ScreenWidth], ["CloudGameManager.ScreenHeight", CloudGameManager_1.CloudGameManager.ScreenHeight])
     }
     static ApplyCloudGameResolution()
     {
@@ -263,16 +263,16 @@ this.Fsc.get(i.FunctionId)?.Id], ["发生冲突的设置id", i.Id]) : this.Fsc.s
     {
         let e = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.IsUsingQualityPreset);
         var t, i;
-        !1 === e ? Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "[画质预设刷新] 本地保存了不使用画质预设") : void 0 === (t = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.ImageQuality)) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameSettings", 95, "[画质预设刷新] 本地未保存画质") : (void 0 === e && (i = GameSettingsManager.CheckIsMatchQualityRecommend(t; e =>
+        !1 === e ? Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 96, "[画质预设刷新] 本地保存了不使用画质预设") : void 0 === (t = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.ImageQuality)) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameSettings", 96, "[画质预设刷新] 本地未保存画质") : (void 0 === e && (i = GameSettingsManager.CheckIsMatchQualityRecommend(t; e =>
         {
             var t = GameSettingsDefine_1.function2GameSettings[e].GetCallbackOrGlobalKey;
             if ("number" == typeof t) return LocalStorage_1.LocalStorage.GetGlobal(t);
-            Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 95, "[画质预设刷新] 画质预设判断逻辑不适用当前配置", ["functionId", e])
-        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "[画质预设刷新] 本地未保存是否使用画质预设，比较本地画质与推荐画质是否匹配", ["isMatchRecommendQuality", i]); this.SetIsUsingQualityPreset(i); e = i), e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "[画质预设刷新] 应用推荐画质"), void 0 === (i = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDeviceRenderFeature(t)) ? Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 95, "[画质预设刷新] 推荐画质对应的渲染Feature不存在", ["cachedQuality", t]) : this.Hsc(i, 3)))
+            Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 96, "[画质预设刷新] 画质预设判断逻辑不适用当前配置", ["functionId", e])
+        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 96, "[画质预设刷新] 本地未保存是否使用画质预设，比较本地画质与推荐画质是否匹配", ["isMatchRecommendQuality", i]); this.SetIsUsingQualityPreset(i); e = i), e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 96, "[画质预设刷新] 应用推荐画质"), void 0 === (i = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDeviceRenderFeature(t)) ? Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 96, "[画质预设刷新] 推荐画质对应的渲染Feature不存在", ["cachedQuality", t]) : this.Hsc(i, 3)))
     }
     static SetIsUsingQualityPreset(e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "[画质预设刷新] 设置是否使用画质预设", ["isUsingQualityPreset", e]), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.IsUsingQualityPreset, e)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 96, "[画质预设刷新] 设置是否使用画质预设", ["isUsingQualityPreset", e]), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.IsUsingQualityPreset, e)
     }
     static o9f()
     {
@@ -310,7 +310,7 @@ this.Fsc.get(i.FunctionId)?.Id], ["发生冲突的设置id", i.Id]) : this.Fsc.s
     static TfC()
     {
         var e, t;
-        Info_1.Info.IsMobilePlatform() && (e = this.ValidApplyConfigMap.get(GameSettingsDefine_1.EFunction.SHADOWQUALITY); t = this.$sc.get(GameSettingsDefine_1.EFunction.SHADOWQUALITY), void 0 === e || void 0 === t || LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.HasResetMobileShadowQuality) || (e.OptionsValue.includes(2) && e.OptionsValue.includes(3) ? (3 === LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.ShadowQuality) && t.CacheValue(2, 3), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.HasResetMobileShadowQuality, !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 95, "移动端阴影质量重置逻辑不适用当前配置")))
+        Info_1.Info.IsMobilePlatform() && (e = this.ValidApplyConfigMap.get(GameSettingsDefine_1.EFunction.SHADOWQUALITY); t = this.$sc.get(GameSettingsDefine_1.EFunction.SHADOWQUALITY), void 0 === e || void 0 === t || LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.HasResetMobileShadowQuality) || (e.OptionsValue.includes(2) && e.OptionsValue.includes(3) ? (3 === LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.ShadowQuality) && t.CacheValue(2, 3), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.HasResetMobileShadowQuality, !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 96, "移动端阴影质量重置逻辑不适用当前配置")))
     }
     static eac()
     {
@@ -345,7 +345,7 @@ this.Fsc.get(i.FunctionId)?.Id], ["发生冲突的设置id", i.Id]) : this.Fsc.s
                 }
             }
         }
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "已刷新LoginOverride")
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 96, "已刷新LoginOverride")
     }
     static OverrideLoginCacheValue(e, t)
     {
@@ -379,7 +379,7 @@ this.Fsc.get(i.FunctionId)?.Id], ["发生冲突的设置id", i.Id]) : this.Fsc.s
     static nac()
     {
         var e = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDefaultDeviceRenderFeature();
-        void 0 === e ? Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 64, "当前机型没有设置默认画质", ["当前机型", GameSettingsDeviceRender_1.GameSettingsDeviceRender.DeviceType]) : this.Hsc(e, 10)
+        void 0 === e ? Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 65, "当前机型没有设置默认画质", ["当前机型", GameSettingsDeviceRender_1.GameSettingsDeviceRender.DeviceType]) : this.Hsc(e, 10)
     }
     static LJd()
     {
@@ -461,7 +461,7 @@ this.Fsc.get(i.FunctionId)?.Id], ["发生冲突的设置id", i.Id]) : this.Fsc.s
         this.IsValid(GameSettingsDefine_1.EFunction.DISPLAYMODE) && this.IsValid(GameSettingsDefine_1.EFunction.RESOLUTION) && (void 0 !== (i = this.GetInitValue(GameSettingsDefine_1.EFunction.DISPLAYMODE, !1)) && this.uac(GameSettingsDefine_1.EFunction.DISPLAYMODE, i, 2), void 0 !== (n = this.GetInitValue(GameSettingsDefine_1.EFunction.RESOLUTION))) && 1 === i && this.uac(GameSettingsDefine_1.EFunction.RESOLUTION, n, 2);
         var i = this.GetInitValue(GameSettingsDefine_1.EFunction.TEXTLANGUAGE);
         n = (this.IsValid(GameSettingsDefine_1.EFunction.TEXTLANGUAGE) && void 0 !== i && this.uac(GameSettingsDefine_1.EFunction.TEXTLANGUAGE, i, 2); this.GetInitValue(GameSettingsDefine_1.EFunction.VOICELANGUAGE));
-        this.IsValid(GameSettingsDefine_1.EFunction.VOICELANGUAGE) && void 0 !== n && this.uac(GameSettingsDefine_1.EFunction.VOICELANGUAGE, n, 2), GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsXuanJie ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 64, "小米显卡不满足Vulkan条件，强制关闭Vulkan"); this.ForceSaveValue(GameSettingsDefine_1.EFunction.Vulkan, 0); this._X1(GameSettingsDefine_1.EFunction.Vulkan, 0, 2)) : this.IsValid(GameSettingsDefine_1.EFunction.Vulkan) && !LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.VulkanChangeFlag) && this.o9f() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 64, "通过灰度测试的设备，强制开启Vulkan"); this.ForceSaveValue(GameSettingsDefine_1.EFunction.Vulkan, 1); this._X1(GameSettingsDefine_1.EFunction.Vulkan, 1, 2)), Info_1.Info.IsPcPlatform() && !GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsShowRayTracingSetting() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 64, "不满足光追条件，强制关闭光追"); this.ForceSaveValue(GameSettingsDefine_1.EFunction.RayTracing, 0); this.ForceSaveValue(GameSettingsDefine_1.EFunction.RayTracedReflection, 0); this.ForceSaveValue(GameSettingsDefine_1.EFunction.RayTracedGI, 0); this.ForceSaveValue(GameSettingsDefine_1.EFunction.RayTracedShadow, 0); this._X1(GameSettingsDefine_1.EFunction.RayTracing, 0, 2); this._X1(GameSettingsDefine_1.EFunction.RayTracedReflection, 0, 2); this._X1(GameSettingsDefine_1.EFunction.RayTracedGI, 0, 2); this._X1(GameSettingsDefine_1.EFunction.RayTracedShadow, 0, 2))
+        this.IsValid(GameSettingsDefine_1.EFunction.VOICELANGUAGE) && void 0 !== n && this.uac(GameSettingsDefine_1.EFunction.VOICELANGUAGE, n, 2), GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsXuanJie ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 65, "小米显卡不满足Vulkan条件，强制关闭Vulkan"); this.ForceSaveValue(GameSettingsDefine_1.EFunction.Vulkan, 0); this._X1(GameSettingsDefine_1.EFunction.Vulkan, 0, 2)) : this.IsValid(GameSettingsDefine_1.EFunction.Vulkan) && !LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.VulkanChangeFlag) && this.o9f() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 65, "通过灰度测试的设备，强制开启Vulkan"); this.ForceSaveValue(GameSettingsDefine_1.EFunction.Vulkan, 1); this._X1(GameSettingsDefine_1.EFunction.Vulkan, 1, 2)), Info_1.Info.IsPcPlatform() && !GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsShowRayTracingSetting() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 65, "不满足光追条件，强制关闭光追"); this.ForceSaveValue(GameSettingsDefine_1.EFunction.RayTracing, 0); this.ForceSaveValue(GameSettingsDefine_1.EFunction.RayTracedReflection, 0); this.ForceSaveValue(GameSettingsDefine_1.EFunction.RayTracedGI, 0); this.ForceSaveValue(GameSettingsDefine_1.EFunction.RayTracedShadow, 0); this._X1(GameSettingsDefine_1.EFunction.RayTracing, 0, 2); this._X1(GameSettingsDefine_1.EFunction.RayTracedReflection, 0, 2); this._X1(GameSettingsDefine_1.EFunction.RayTracedGI, 0, 2); this._X1(GameSettingsDefine_1.EFunction.RayTracedShadow, 0, 2))
     }
     static HandleInitDataOnOpenLoading()
     {
@@ -487,51 +487,51 @@ this.Fsc.get(i.FunctionId)?.Id], ["发生冲突的设置id", i.Id]) : this.Fsc.s
         if (this.IsValid(e))
         {
             var i = GameSettingsDefine_1.function2GameSettings[e];
-            if (void 0 !== i) return "function" == typeof (i = i.GetCallbackOrGlobalKey) ? i() : void 0 !== (i = LocalStorage_1.LocalStorage.GetGlobal(i)) ? i : void(t && Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 64, "【GetCurrent】当前选项未被保存在LocalStorage中", ["functionId", e]));
-            Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 64, "【GetCurrent】当前选项未能获取IGameSettings句柄", ["functionId", e])
+            if (void 0 !== i) return "function" == typeof (i = i.GetCallbackOrGlobalKey) ? i() : void 0 !== (i = LocalStorage_1.LocalStorage.GetGlobal(i)) ? i : void(t && Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 65, "【GetCurrent】当前选项未被保存在LocalStorage中", ["functionId", e]));
+            Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 65, "【GetCurrent】当前选项未能获取IGameSettings句柄", ["functionId", e])
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("GameSettings", 64, "在【GetCurrent】一个不符合条件的值", ["functionId", e])
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("GameSettings", 65, "在【GetCurrent】一个不符合条件的值", ["functionId", e])
     }
     static GetCurrentValueSafely(e; t = 0)
     {
         var i = this.GetCurrentValue(e, !1);
-        return void 0 !== i ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 64, "【GetCurrentValueSafely】使用【Current】", ["functionId", e], ["value", i]), i) : void 0 !== (i = this.GetInitValue(e, !1)) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 64, "【GetCurrentValueSafely】使用【Init】", ["functionId", e], ["value", i]), i) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("GameSettings", 64, "【GetCurrentValueSafely】当前选项不能正确获取数据来源, 使用【缺省值】", ["functionId", e], ["defaultValue", t]), t)
+        return void 0 !== i ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 65, "【GetCurrentValueSafely】使用【Current】", ["functionId", e], ["value", i]), i) : void 0 !== (i = this.GetInitValue(e, !1)) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 65, "【GetCurrentValueSafely】使用【Init】", ["functionId", e], ["value", i]), i) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("GameSettings", 65, "【GetCurrentValueSafely】当前选项不能正确获取数据来源, 使用【缺省值】", ["functionId", e], ["defaultValue", t]), t)
     }
     static GetInitValue(e; t = !0)
     {
         var i = this.$sc.get(e);
         if (void 0 !== i) return i.ValidInitValue;
-        t && Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 64, "【GetInitValue】当前选项不能正确获取数据来源", ["functionId", e])
+        t && Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 65, "【GetInitValue】当前选项不能正确获取数据来源", ["functionId", e])
     }
     static uac(e, t, i)
     {
         var n;
-        return this.IsValid(e) ? void 0 === (n = GameSettingsDefine_1.function2GameSettings[e].ApplyCallback) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 64, "[ApplyValue]该设置项不必应用", ["functionId", e]), !0) : n(t, i) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("GameSettings", 64, "在【应用】一个不符合条件的值", ["functionId", e]), !1)
+        return this.IsValid(e) ? void 0 === (n = GameSettingsDefine_1.function2GameSettings[e].ApplyCallback) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 65, "[ApplyValue]该设置项不必应用", ["functionId", e]), !0) : n(t, i) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("GameSettings", 65, "在【应用】一个不符合条件的值", ["functionId", e]), !1)
     }
     static _X1(e, t, i)
     {
         var n = GameSettingsDefine_1.function2GameSettings[e].ApplyCallback;
-        return void 0 === n ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 64, "[ForceApplyValue]该设置项不必应用", ["functionId", e]), !0) : n(t, i)
+        return void 0 === n ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 65, "[ForceApplyValue]该设置项不必应用", ["functionId", e]), !0) : n(t, i)
     }
     static dac(e, t)
     {
         var i;
-        return this.IsValid(e) ? "function" == typeof (i = GameSettingsDefine_1.function2GameSettings[e].GetCallbackOrGlobalKey) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("GameSettings", 64, "getter不必【Save】LocalStorage", ["functionId", e]), !1) : (LocalStorage_1.LocalStorage.SetGlobal(i, t), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 64, "设置项【Save】成功", ["functionId", e], ["value", t]), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("GameSettings", 64, "在【Save】一个不符合条件的值", ["functionId", e]), !1)
+        return this.IsValid(e) ? "function" == typeof (i = GameSettingsDefine_1.function2GameSettings[e].GetCallbackOrGlobalKey) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("GameSettings", 65, "getter不必【Save】LocalStorage", ["functionId", e]), !1) : (LocalStorage_1.LocalStorage.SetGlobal(i, t), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 65, "设置项【Save】成功", ["functionId", e], ["value", t]), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("GameSettings", 65, "在【Save】一个不符合条件的值", ["functionId", e]), !1)
     }
     static ForceSaveValue(e, t)
     {
         var i = GameSettingsDefine_1.function2GameSettings[e].GetCallbackOrGlobalKey;
-        return "function" == typeof i ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("GameSettings", 64, "getter不必【Force Save】LocalStorage", ["functionId", e]), !1) : (LocalStorage_1.LocalStorage.SetGlobal(i, t), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 64, "设置项【Force Save】成功", ["functionId", e], ["value", t]), !0)
+        return "function" == typeof i ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("GameSettings", 65, "getter不必【Force Save】LocalStorage", ["functionId", e]), !1) : (LocalStorage_1.LocalStorage.SetGlobal(i, t), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 65, "设置项【Force Save】成功", ["functionId", e], ["value", t]), !0)
     }
     static HandleValueChange(e, t, i)
     {
-        1 !== i || this.IsGameSettingsAppliedOnOpenLoading || (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "【HandleValueChange】登录界面态：覆盖 InitValueSourceCache", ["functionId", e], ["value", t]); this.OverrideLoginCacheValue(e, t));
-        this.uac(e, t, i) ? (this.dac(e, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshMenuSetting, e), GameSettingsDefine_1.function2GameSettings[e].HandleDoneCallback?.(t, i), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 64, "设置项【Handle】成功", ["functionId", e], ["value", t], ["reason", i])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("GameSettings", 64, "【HandleValueChange】设置项应用失败", ["functionId", e])
+        1 !== i || this.IsGameSettingsAppliedOnOpenLoading || (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 96, "【HandleValueChange】登录界面态：覆盖 InitValueSourceCache", ["functionId", e], ["value", t]); this.OverrideLoginCacheValue(e, t));
+        this.uac(e, t, i) ? (this.dac(e, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshMenuSetting, e), GameSettingsDefine_1.function2GameSettings[e].HandleDoneCallback?.(t, i), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 65, "设置项【Handle】成功", ["functionId", e], ["value", t], ["reason", i])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("GameSettings", 65, "【HandleValueChange】设置项应用失败", ["functionId", e])
     }
     static ReApply(e; t = 0; i = !0)
     {
         var n = this.GetCurrentValue(e, i);
-        return void 0 === n ? (i && Log_1.Log.CheckWarn() && Log_1.Log.Warn("GameSettings", 64, "不能获取用于ReApply的设置项值，放弃ReApply", ["functionId", e]), !1) : this.uac(e, n, t)
+        return void 0 === n ? (i && Log_1.Log.CheckWarn() && Log_1.Log.Warn("GameSettings", 65, "不能获取用于ReApply的设置项值，放弃ReApply", ["functionId", e]), !1) : this.uac(e, n, t)
     }
     static DumpValue(e)
     {
@@ -540,7 +540,7 @@ this.Fsc.get(i.FunctionId)?.Id], ["发生冲突的设置id", i.Id]) : this.Fsc.s
     static GetAudioCodeById(e)
     {
         var t = LanguageSystem_1.LanguageSystem.GetLanguageDefineByType(e);
-        return t ? t.AudioCode : (Log_1.Log.CheckError() && Log_1.Log.Error("Menu", 30, "LanguageSystem 未定义此语种", ["非法值", e]), CommonDefine_1.ENGLISH_ISO639_1)
+        return t ? t.AudioCode : (Log_1.Log.CheckError() && Log_1.Log.Error("Menu", 31, "LanguageSystem 未定义此语种", ["非法值", e]), CommonDefine_1.ENGLISH_ISO639_1)
     }
     static GetLanguageCodeById(e)
     {
@@ -551,7 +551,7 @@ this.Fsc.get(i.FunctionId)?.Id], ["发生冲突的设置id", i.Id]) : this.Fsc.s
     {
         var i, n;
         a = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDeviceRenderFeature(e);
-        if (void 0 === a) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("GameSettings", 95, "[画质预设刷新] 当前机型未配置该画质等级，按未匹配预设处理", ["quality", e], ["deviceType", GameSettingsDeviceRender_1.GameSettingsDeviceRender.DeviceType]), !1;
+        if (void 0 === a) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("GameSettings", 96, "[画质预设刷新] 当前机型未配置该画质等级，按未匹配预设处理", ["quality", e], ["deviceType", GameSettingsDeviceRender_1.GameSettingsDeviceRender.DeviceType]), !1;
         for ([i, n] of GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetOtherChangedValue(a))
             if ((i !== GameSettingsDefine_1.EFunction.MOBILERESOLUTION || Info_1.Info.IsMobilePlatform()) && (i !== GameSettingsDefine_1.EFunction.PCVSYNC || Info_1.Info.IsPcOrGamepadPlatform()) && !(i === GameSettingsDefine_1.EFunction.VOLUMEFOG && Info_1.Info.IsMacPlatform() || i === GameSettingsDefine_1.EFunction.NPCDENSITY && UE.KuroStaticLibrary.IsLowMemoryDevice() || i === GameSettingsDefine_1.EFunction.RayTracing || i === GameSettingsDefine_1.EFunction.AnisoLevel))
                 if (i === GameSettingsDefine_1.EFunction.SUPERRESOLUTION)
@@ -562,15 +562,15 @@ this.Fsc.get(i.FunctionId)?.Id], ["发生冲突的设置id", i.Id]) : this.Fsc.s
                         r = GameSettingsDefine_1.EFunction.SUPERRESOLUTION;
                         o = n;
                         g = ([s, r, o] = GameSettingsDeviceRender_1.GameSettingsDeviceRender.MapSuperResolutionRecommendValue(s, r, o), t(s) ?? 0);
-                        if (0 === g) return Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "画质相关项被手动修改过：未开启超级分辨率", ["superResolutionId", s]), !1;
+                        if (0 === g) return Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 96, "画质相关项被手动修改过：未开启超级分辨率", ["superResolutionId", s]), !1;
                         g = t(r) ?? 0;
-                        if (o !== g) return Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "画质相关项被手动修改过：超级分辨率质量档位", ["superResolutionId", s], ["qualityId", r], ["target value", o], ["current value", g]), !1
+                        if (o !== g) return Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 96, "画质相关项被手动修改过：超级分辨率质量档位", ["superResolutionId", s], ["qualityId", r], ["target value", o], ["current value", g]), !1
                     }
                 }
         else
         {
             s = t(i);
-            if (void 0 !== s && n !== s) return Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "画质相关项被手动修改过", ["functionId", i], ["target value", n]), !1
+            if (void 0 !== s && n !== s) return Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 96, "画质相关项被手动修改过", ["functionId", i], ["target value", n]), !1
         }
         return !0
     }

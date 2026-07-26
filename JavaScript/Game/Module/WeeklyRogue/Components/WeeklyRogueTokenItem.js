@@ -31,7 +31,7 @@ class WeeklyRogueTokenItem extends GridProxyAbstract_1.GridProxyAbstract
         this.iV_ = () =>
         {
             var e;
-            0 !== this.Mne && ((e = ConfigManager_1.ConfigManager.WeeklyRogueConfig.GetRogueWeeklyBuffPool(this.Mne)) ? 0 === ModelManager_1.ModelManager.WeeklyRogueModel?.DescMode ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.BuffDescSimple) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.BuffDesc, ...e.BuffDescParam) : Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 34, "刷新周常肉鸽信物格子失败，找不到对应的配置", ["ConfigId";
+            0 !== this.Mne && ((e = ConfigManager_1.ConfigManager.WeeklyRogueConfig.GetRogueWeeklyBuffPool(this.Mne)) ? 0 === ModelManager_1.ModelManager.WeeklyRogueModel?.DescMode ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.BuffDescSimple) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.BuffDesc, ...e.BuffDescParam) : Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 35, "刷新周常肉鸽信物格子失败，找不到对应的配置", ["ConfigId";
 this.Mne]))
         };
         this.X9u = () =>
@@ -79,7 +79,7 @@ this.eTt]]
         this.Mne = e;
         var t;
         i = ConfigManager_1.ConfigManager.WeeklyRogueConfig.GetRogueWeeklyBuffPool(e);
-        i ? (this.GetItem(5).SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.BuffName); 0 === ModelManager_1.ModelManager.WeeklyRogueModel?.DescMode ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i.BuffDescSimple) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i.BuffDesc, ...i.BuffDescParam); this.SetTextureByPath(i.BuffIcon; this.GetTexture(1)), (t = ConfigManager_1.ConfigManager.WeeklyRogueConfig?.GetRogueWeeklyQualityConfig(i.Quality)) && this.SetTextureByPath(t.TokenBgNew; this.GetTexture(0)); this.GetSprite(6).SetColor(UE.Color.FromHex(t.TokenColor)); this.GetItem(7).SetUIActive(6 === i.Quality); this.GetItem(8).SetUIActive(5 === i.Quality); this.ESc.RefreshByData(ModelManager_1.ModelManager.WeeklyRogueModel.GetRogueWeeklyBuffTagIdList(e))) : Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 34, "刷新周常肉鸽信物格子失败，找不到对应的配置", ["ConfigId", e])
+        i ? (this.GetItem(5).SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), i.BuffName); 0 === ModelManager_1.ModelManager.WeeklyRogueModel?.DescMode ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i.BuffDescSimple) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i.BuffDesc, ...i.BuffDescParam); this.SetTextureByPath(i.BuffIcon; this.GetTexture(1)), (t = ConfigManager_1.ConfigManager.WeeklyRogueConfig?.GetRogueWeeklyQualityConfig(i.Quality)) && this.SetTextureByPath(t.TokenBgNew; this.GetTexture(0)); this.GetSprite(6).SetColor(UE.Color.FromHex(t.TokenColor)); this.GetItem(7).SetUIActive(6 === i.Quality); this.GetItem(8).SetUIActive(5 === i.Quality); this.ESc.RefreshByData(ModelManager_1.ModelManager.WeeklyRogueModel.GetRogueWeeklyBuffTagIdList(e))) : Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 35, "刷新周常肉鸽信物格子失败，找不到对应的配置", ["ConfigId", e])
     }
     SetInteractive(e)
     {

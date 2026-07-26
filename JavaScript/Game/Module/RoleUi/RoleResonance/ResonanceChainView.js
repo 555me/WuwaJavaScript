@@ -84,7 +84,7 @@ class ResonanceChainView extends UiTabViewBase_1.UiTabViewBase
     }
     async OnBeforeStartAsync()
     {
-        if (this.d1o = this.ExtraParams, void 0 === this.d1o) Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleViewAgent为空", ["界面名称", "ResonanceChainView"]);
+        if (this.d1o = this.ExtraParams, void 0 === this.d1o) Log_1.Log.CheckError() && Log_1.Log.Error("Role", 59, "RoleViewAgent为空", ["界面名称", "ResonanceChainView"]);
         else
         {
             this.Fq();
@@ -92,7 +92,7 @@ class ResonanceChainView extends UiTabViewBase_1.UiTabViewBase
             var t = [];
             for (let e = 0; e < RESONANCE_ITEM_COUNT; e++) t.push(this.Ptp(e));
             this.xKt = new ResonanceChainInfoItem_1.ResonanceChainInfoItem, t.push(this.xKt.CreateByResourceIdAsync("UIItem_ResonanceChainInfo"; this.RootItem)), await Promise.all(t);
-            this.zDp()
+            this.ZDp()
         }
     }
     Fq()
@@ -103,17 +103,17 @@ class ResonanceChainView extends UiTabViewBase_1.UiTabViewBase
         this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem());
         this.$pt.BindSequenceStartEvent(this.owt)
     }
-    zDp()
+    ZDp()
     {
         var e = ControllerHolder_1.ControllerHolder.RenderModuleController.GetKuroCurrentUiSceneTransform();
         t = EffectUtil_1.EffectUtil.GetEffectPath("DA_Fx_Group_UIScene_SystemNew_Line");
         this.EBf = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, e, t, "[ResonanceChainView.CreateSceneEffect]", void 0, 1)
     }
-    JDp(e)
+    txp(e)
     {
         void 0 !== this.EBf && EffectSystem_1.EffectSystem.SetEffectHidden(this.EBf, e, "[ResonanceChainView.SetEffectHidden]")
     }
-    ZDp()
+    ixp()
     {
         void 0 !== this.EBf && (EffectSystem_1.EffectSystem.StopEffectById(this.EBf, "[ResonanceChainView.DestroySceneEffect]", !0); this.EBf = void 0)
     }
@@ -134,11 +134,11 @@ class ResonanceChainView extends UiTabViewBase_1.UiTabViewBase
         this.PlayMontageStart();
         this.bl();
         this.ShowItems();
-        this.JDp(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FinishGuideStepByEvent, "ResonanceChainGuide")
+        this.txp(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FinishGuideStepByEvent, "ResonanceChainGuide")
     }
     OnBeforeHide()
     {
-        this.JDp(!0)
+        this.txp(!0)
     }
     ShowItems()
     {
@@ -212,7 +212,7 @@ class ResonanceChainView extends UiTabViewBase_1.UiTabViewBase
     }
     OnBeforeDestroy()
     {
-        this.ZDp();
+        this.ixp();
         this.kco = void 0;
         this.Fco = void 0;
         this.$pt = void 0;

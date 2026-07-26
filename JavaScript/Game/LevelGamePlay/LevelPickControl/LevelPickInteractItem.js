@@ -40,13 +40,13 @@ class LevelPickInteractItem
     }
     OnPick()
     {
-        this.OQt ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 36, "Pick Item", ["actorName";
-this.OQt?.GetName()]); this.aGa && this.aGa(this.OQt)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 36, "[LevelPick]Owner is undefined when pick")
+        this.OQt ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 37, "Pick Item", ["actorName";
+this.OQt?.GetName()]); this.aGa && this.aGa(this.OQt)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 37, "[LevelPick]Owner is undefined when pick")
     }
     OnClick()
     {
-        this.OQt ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 36, "Click Item", ["actorName";
-this.OQt?.GetName()]); this.Zqe && this.Zqe(this.OQt)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 36, "[LevelPick]Owner is undefined when click")
+        this.OQt ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 37, "Click Item", ["actorName";
+this.OQt?.GetName()]); this.Zqe && this.Zqe(this.OQt)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 37, "[LevelPick]Owner is undefined when click")
     }
 }(exports.LevelPickInteractItem = LevelPickInteractItem).hGa = (0, puerts_1.$ref)(void 0);
 LevelPickInteractItem.lGa = (0, puerts_1.$ref)(void 0);

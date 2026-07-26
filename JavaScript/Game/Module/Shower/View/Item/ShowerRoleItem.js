@@ -31,7 +31,7 @@ this.kqe]]
     RefreshRoleInfo(e, i)
     {
         var t;
-        this.LW1 < 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Shower", 78, "位置信息错误", ["pos";
+        this.LW1 < 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Shower", 79, "位置信息错误", ["pos";
 this.LW1]) : (t = void 0 !== i; this.GetTexture(1)?.SetUIActive(!t); this.GetTexture(2)?.SetUIActive(!1), t && (t = i.GetRoleSkinId(); i = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(t).RoleHeadIconCircle; this.SetRoleSkinIcon(i; this.GetTexture(2), t, void 0, () =>
         {
             this.GetTexture(2)?.SetUIActive(!0)

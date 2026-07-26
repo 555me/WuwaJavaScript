@@ -27,14 +27,14 @@ class AudioPool
         o && (this.Z6.set(e, new AudioPoolItem_1.AudioPoolItem(e)); this.i8(e; o =>
         {
             var t = this.Z6.get(e);
-            t ? (t.AudioEvent = o, t.DoCallback()) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 21, "GetAudioPool 没有找到对应路径的音效缓存！", ["path", e])
+            t ? (t.AudioEvent = o, t.DoCallback()) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 22, "GetAudioPool 没有找到对应路径的音效缓存！", ["path", e])
         }))
     }
     AddCallbackToLoad(o, t)
     {
         var e = this.Z6.get(o);
         if (e) return e.AddCallback(t);
-        Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 21, "AddCallbackToLoad 没有找到对应路径的音效缓存！", ["path", o])
+        Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 22, "AddCallbackToLoad 没有找到对应路径的音效缓存！", ["path", o])
     }
     LoadAndAddCallback(e, o, t)
     {
@@ -45,18 +45,18 @@ class AudioPool
         this.i8(e; o =>
         {
             var t = this.Z6.get(e);
-            t ? (t.AudioEvent = o, t.DoCallback()) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 33, "LoadAndAddCallback 没有找到对应路径的音效缓存！", ["path", e])
+            t ? (t.AudioEvent = o, t.DoCallback()) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 34, "LoadAndAddCallback 没有找到对应路径的音效缓存！", ["path", e])
         })
     }
     DeleteCallback(o, t)
     {
         var e = this.Z6.get(o);
-        e ? e.DeleteCallback(t) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 21, "DeleteCallback 没有找到对应路径的音效缓存！", ["path", o])
+        e ? e.DeleteCallback(t) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 22, "DeleteCallback 没有找到对应路径的音效缓存！", ["path", o])
     }
     SetPlayFlag(o)
     {
         var t = this.Z6.get(o);
-        t ? t.UseTime = Time_1.Time.Now : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 21, "SetPlayFlag 没有找到对应路径的音效缓存！", ["path", o])
+        t ? t.UseTime = Time_1.Time.Now : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 22, "SetPlayFlag 没有找到对应路径的音效缓存！", ["path", o])
     }
     Tick(o)
     {
@@ -73,7 +73,7 @@ class AudioPool
     {
         StringUtils_1.StringUtils.IsNothing(t) ? e(void 0) : ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.AkAudioEvent; o =>
         {
-            o?.IsValid() || Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 21, "音效加载资源失败：", ["eventPath: ", t], ["time: ", Time_1.Time.Now]), e(o)
+            o?.IsValid() || Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 22, "音效加载资源失败：", ["eventPath: ", t], ["time: ", Time_1.Time.Now]), e(o)
         })
     }
     AddExternalSources(o, t)
@@ -83,7 +83,7 @@ class AudioPool
     SetExternalSourcesPlayFlag(o)
     {
         var t = this.t8.get(o);
-        t ? t.UseTime = Time_1.Time.Now : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 21, "SetExternalSourcesPlayFlag 没有找到对应路径的ExternalSources音效缓存！", ["path", o])
+        t ? t.UseTime = Time_1.Time.Now : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 22, "SetExternalSourcesPlayFlag 没有找到对应路径的ExternalSources音效缓存！", ["path", o])
     }
 }
 exports.AudioPool = AudioPool;

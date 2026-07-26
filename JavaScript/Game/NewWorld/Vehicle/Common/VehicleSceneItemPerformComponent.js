@@ -57,7 +57,7 @@ let VehicleSceneItemPerformComponent = class VehicleSceneItemPerformComponent ex
     EnterVehiclePerform(e)
     {
         var t;
-        e.PassengerEntity && (this.Rhu("EnterVehiclePerform"); this.PassengerTagMap.has(e.PassengerEntity) ? (t = e.PassengerEntity.GetComponent(0)?.GetPbDataId(), Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 42, "上次离开载具时Tag未清理", ["VehiclePbDataId";
+        e.PassengerEntity && (this.Rhu("EnterVehiclePerform"); this.PassengerTagMap.has(e.PassengerEntity) ? (t = e.PassengerEntity.GetComponent(0)?.GetPbDataId(), Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 43, "上次离开载具时Tag未清理", ["VehiclePbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["PassengerId", t], ["Tags";
 this.PassengerTagMap.get(e.PassengerEntity)]); this.RemoveAllTagsForPassenger(e.PassengerEntity)) : (this.PassengerTagMap.size || this.AddEnterVehicleTagsForVehicle(); this.PassengerTagMap.set(e.PassengerEntity, new Set); this.AddEnterVehicleTagsForPassenger(e.PassengerEntity)))
     }
@@ -68,13 +68,13 @@ this.PassengerTagMap.get(e.PassengerEntity)]); this.RemoveAllTagsForPassenger(e.
     AddEnterVehicleTagsForVehicle()
     {
         if (this.Config && 1 === this.PassengerInfoMap.size)
-            for (const e of this.Config.VehicleEnterTags) this.TagComp?.AddTag(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 42, "乘坐场景载具添加Tag", ["VehiclePbDataId";
+            for (const e of this.Config.VehicleEnterTags) this.TagComp?.AddTag(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 43, "乘坐场景载具添加Tag", ["VehiclePbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["Tag", e])
     }
     RemoveEnterVehicleTagsForVehicle()
     {
         if (this.Config && 1 === this.PassengerInfoMap.size)
-            for (const e of this.Config.VehicleEnterTags) this.TagComp?.RemoveTag(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 42, "离开场景载具移除Tag", ["VehiclePbDataId";
+            for (const e of this.Config.VehicleEnterTags) this.TagComp?.RemoveTag(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 43, "离开场景载具移除Tag", ["VehiclePbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["Tag", e])
     }
     AddEnterVehicleTagsForPassenger(e)
@@ -114,13 +114,13 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["Tag", e])
     }
     whu(e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 39, "提高载具Tick频率", ["ConfigId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 40, "提高载具Tick频率", ["ConfigId";
 this.EntityHandle?.PbDataId], ["Reason", e]);
         this.Entity.GameBudgetManagedToken && cpp_1.FKuroGameBudgetAllocatorInterface.MarkActorInFighting(GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsNormalEntityGroupConfig.GroupName; this.Entity.GameBudgetManagedToken, !0)
     }
     Ahu(e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 39, "降低载具Tick频率", ["ConfigId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 40, "降低载具Tick频率", ["ConfigId";
 this.EntityHandle?.PbDataId], ["Reason", e]);
         this.Entity.GameBudgetManagedToken && cpp_1.FKuroGameBudgetAllocatorInterface.MarkActorInFighting(GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsNormalEntityGroupConfig.GroupName; this.Entity.GameBudgetManagedToken, !1)
     }

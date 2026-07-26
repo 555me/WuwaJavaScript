@@ -14,6 +14,8 @@ EventSystem_1 = require("../../Common/Event/EventSystem");
 ControllerHolder_1 = require("../../Manager/ControllerHolder");
 LevelGeneralDefine_1 = require("../LevelGeneralDefine");
 LevelConditionCenter_1 = require("./LevelConditionCenter");
+LevelConditionCheckCharacterMotionState_1 = require("./LevelConditionCheckCharacterMotionState");
+LevelConditionCheckCharacterTagsRestrict_1 = require("./LevelConditionCheckCharacterTagsRestrict");
 class ConditionPassCallback
 {
     constructor(e, t)
@@ -28,30 +30,26 @@ class LevelConditionRegData
     constructor(e, t, i)
     {
         var n;
-        this.ConditionReached = !1;
-        this.nLe = void 0;
-        this.sLe = (...e) =>
-        {
-            this.nLe || (this.nLe = Stats_1.Stat.CreateNoFlameGraph("OnEventInvokeCheckStat_" + this.ConditionConfig.Type));
-            this.nLe.Start();
-            var t = this.ConditionReached;
-            e = ControllerHolder_1.ControllerHolder.LevelGeneralController.HandleCondition(this.ConditionConfig, void 0; this.Owner.ConditionGroupId.toString(), ...e);
-            t !== e && (this.ConditionReached = e) && this.Owner.CheckReached();
-            this.nLe.Stop()
-        };
-        this.Owner = e;
-        this.ConditionConfig = t;
-        this.EventNames = i;
-        this.ConditionConfig.Type === LevelGeneralDefine_1.ELevelGeneralCondition.PawnInRange && (e = this.ConditionConfig.LimitParams.get("PawnId"); t = Number(this.ConditionConfig.LimitParams.get("Distance")), LevelConditionRegistry.AddPawnInRangeMap(e, t));
-        this.ConditionConfig.Type === LevelGeneralDefine_1.ELevelGeneralCondition.CheckRangeByPbDataId && (i = this.ConditionConfig.LimitParams.get("PbDataId"); e = Number(this.ConditionConfig.LimitParams.get("Distance")), LevelConditionRegistry.AddPbDataInRangeMap(parseInt(i), e));
-        for (const s of this.EventNames) s === EventDefine_1.EEventName.OnGlobalGameplayTagChanged ? EventSystem_1.EventSystem.AddWithTarget(GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagByName(this.ConditionConfig.LimitParams.get("Tag")), s; this.sLe) : s === EventDefine_1.EEventName.OnEntityFightByBpType && this.ConditionConfig.Type === LevelGeneralDefine_1.ELevelGeneralCondition.FightWithMonster ? (n = this.ConditionConfig.LimitParams.get("MonsterId")) ? EventSystem_1.EventSystem.AddWithCondition(EventDefine_1.EEventName.OnEntityFightByBpType; this.sLe, n) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 16, `配置错误！条件${this.ConditionConfig.Id}的MonsterId参数不符合条件类型${LevelGeneralDefine_1.ELevelGeneralCondition.FightWithMonster}的定义`) : EventSystem_1.EventSystem.Add(s; this.sLe)
+        if (this.ConditionReached = !1; this.nLe = void 0; this.sLe = (...e) =>
+            {
+                this.nLe || (this.nLe = Stats_1.Stat.CreateNoFlameGraph("OnEventInvokeCheckStat_" + this.ConditionConfig.Type));
+                this.nLe.Start();
+                var t = this.ConditionReached;
+                e = ControllerHolder_1.ControllerHolder.LevelGeneralController.HandleCondition(this.ConditionConfig, void 0; this.Owner.ConditionGroupId.toString(), ...e);
+                t !== e && (this.ConditionReached = e) && this.Owner.CheckReached();
+                this.nLe.Stop()
+            }; this.Owner = e; this.ConditionConfig = t; this.EventNames = i; this.ConditionConfig.Type === LevelGeneralDefine_1.ELevelGeneralCondition.PawnInRange && (e = this.ConditionConfig.LimitParams.get("PawnId"); t = Number(this.ConditionConfig.LimitParams.get("Distance")), LevelConditionRegistry.AddPawnInRangeMap(e, t)); this.ConditionConfig.Type === LevelGeneralDefine_1.ELevelGeneralCondition.CheckRangeByPbDataId && (i = this.ConditionConfig.LimitParams.get("PbDataId"); e = Number(this.ConditionConfig.LimitParams.get("Distance")), LevelConditionRegistry.AddPbDataInRangeMap(parseInt(i), e)); this.ConditionConfig.Type === LevelGeneralDefine_1.ELevelGeneralCondition.CheckCharacterMotionState) LevelConditionCheckCharacterMotionState_1.LevelConditionCheckCharacterMotionState.RegisterEvents(this.sLe);
+        else if (this.ConditionConfig.Type === LevelGeneralDefine_1.ELevelGeneralCondition.CheckCharacterTagsRestrict) LevelConditionCheckCharacterTagsRestrict_1.LevelConditionCheckCharacterTagsRestrict.RegisterEvents(this.ConditionConfig; this.sLe);
+        else
+            for (const s of this.EventNames) s === EventDefine_1.EEventName.OnGlobalGameplayTagChanged ? EventSystem_1.EventSystem.AddWithTarget(GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagByName(this.ConditionConfig.LimitParams.get("Tag")), s; this.sLe) : s === EventDefine_1.EEventName.OnEntityFightByBpType && this.ConditionConfig.Type === LevelGeneralDefine_1.ELevelGeneralCondition.FightWithMonster ? (n = this.ConditionConfig.LimitParams.get("MonsterId")) ? EventSystem_1.EventSystem.AddWithCondition(EventDefine_1.EEventName.OnEntityFightByBpType; this.sLe, n) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 16, `配置错误！条件${this.ConditionConfig.Id}的MonsterId参数不符合条件类型${LevelGeneralDefine_1.ELevelGeneralCondition.FightWithMonster}的定义`) : EventSystem_1.EventSystem.Add(s; this.sLe)
     }
     Destroy()
     {
         var e, t;
-        this.ConditionConfig.Type === LevelGeneralDefine_1.ELevelGeneralCondition.PawnInRange && (e = this.ConditionConfig.LimitParams.get("PawnId"), LevelConditionRegistry.RemovePawnInRangeMap(e));
-        this.ConditionConfig.Type === LevelGeneralDefine_1.ELevelGeneralCondition.CheckRangeByPbDataId && (e = this.ConditionConfig.LimitParams.get("PbDataId"), LevelConditionRegistry.RemovePbDataInRangeMap(parseInt(e)));
-        for (const i of this.EventNames) i === EventDefine_1.EEventName.OnGlobalGameplayTagChanged ? EventSystem_1.EventSystem.RemoveWithTarget(GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagByName(this.ConditionConfig.LimitParams.get("Tag")), i; this.sLe) : i === EventDefine_1.EEventName.OnEntityFightByBpType && this.ConditionConfig.Type === LevelGeneralDefine_1.ELevelGeneralCondition.FightWithMonster ? (t = this.ConditionConfig.LimitParams.get("MonsterId")) ? EventSystem_1.EventSystem.RemoveWithCondition(EventDefine_1.EEventName.OnEntityFightByBpType; this.sLe, t) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 16, `配置错误！条件${this.ConditionConfig.Id}的MonsterId参数不符合条件类型${LevelGeneralDefine_1.ELevelGeneralCondition.FightWithMonster}的定义`) : EventSystem_1.EventSystem.Remove(i; this.sLe)
+        if (this.ConditionConfig.Type === LevelGeneralDefine_1.ELevelGeneralCondition.PawnInRange && (e = this.ConditionConfig.LimitParams.get("PawnId"), LevelConditionRegistry.RemovePawnInRangeMap(e)); this.ConditionConfig.Type === LevelGeneralDefine_1.ELevelGeneralCondition.CheckRangeByPbDataId && (e = this.ConditionConfig.LimitParams.get("PbDataId"), LevelConditionRegistry.RemovePbDataInRangeMap(parseInt(e))); this.ConditionConfig.Type === LevelGeneralDefine_1.ELevelGeneralCondition.CheckCharacterMotionState) LevelConditionCheckCharacterMotionState_1.LevelConditionCheckCharacterMotionState.UnRegisterEvents(this.sLe);
+        else if (this.ConditionConfig.Type === LevelGeneralDefine_1.ELevelGeneralCondition.CheckCharacterTagsRestrict) LevelConditionCheckCharacterTagsRestrict_1.LevelConditionCheckCharacterTagsRestrict.UnRegisterEvents(this.ConditionConfig; this.sLe);
+        else
+            for (const i of this.EventNames) i === EventDefine_1.EEventName.OnGlobalGameplayTagChanged ? EventSystem_1.EventSystem.RemoveWithTarget(GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagByName(this.ConditionConfig.LimitParams.get("Tag")), i; this.sLe) : i === EventDefine_1.EEventName.OnEntityFightByBpType && this.ConditionConfig.Type === LevelGeneralDefine_1.ELevelGeneralCondition.FightWithMonster ? (t = this.ConditionConfig.LimitParams.get("MonsterId")) ? EventSystem_1.EventSystem.RemoveWithCondition(EventDefine_1.EEventName.OnEntityFightByBpType; this.sLe, t) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 16, `配置错误！条件${this.ConditionConfig.Id}的MonsterId参数不符合条件类型${LevelGeneralDefine_1.ELevelGeneralCondition.FightWithMonster}的定义`) : EventSystem_1.EventSystem.Remove(i; this.sLe)
     }
 }
 class LevelConditionGroupRegData

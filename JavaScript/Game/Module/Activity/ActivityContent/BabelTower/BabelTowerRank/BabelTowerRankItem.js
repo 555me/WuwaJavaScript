@@ -57,7 +57,7 @@ class BabelTowerRankItem extends GridProxyAbstract_1.GridProxyAbstract
         this.tFe = void 0;
         this.gLt = void 0;
         this.$8i = void 0;
-        this.cIv = () =>
+        this.hkv = () =>
         {
             var e;
             !this.$8i?.ShowName || this.$8i.PlayerId <= 0 || (e = ModelManager_1.ModelManager.FriendModel).IsMyFriend(this.$8i.PlayerId) && (e.SelectedPlayerId = this.$8i.PlayerId; e.ShowingView = "FriendView"; e.FilterState = 1, UiManager_1.UiManager.OpenView("FriendProcessView"))
@@ -67,7 +67,7 @@ class BabelTowerRankItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UITexture], [3, UE.UITexture], [4, UE.UIText], [5, UE.UITexture], [6, UE.UIText], [7, UE.UIItem], [8, UE.UIHorizontalLayout], [9, UE.UIItem], [10, UE.UIText], [11, UE.UIText], [12, UE.UIButtonComponent]];
         this.BtnBindInfo = [[12;
-this.cIv]]
+this.hkv]]
     }
     OnStart()
     {
@@ -89,13 +89,13 @@ this.cIv]]
         var i = this.GetTexture(2);
         t = this.GetTexture(3);
         r = this.GetText(4);
-        e <= MAX_ROLE_COUNT ? (i?.SetUIActive(!0), t?.SetUIActive(!1), r?.SetUIActive(!0), r?.SetText(e.toString()); this.Dav(r, e); this.GetItem(0)?.SetUIActive(!0); this.GetItem(1)?.SetUIActive(!1); this.xav(e, i)) : (i?.SetUIActive(!1), t?.SetUIActive(!1), r?.SetUIActive(!0), r?.SetText(e.toString()); this.GetItem(0)?.SetUIActive(!0); this.GetItem(1)?.SetUIActive(!1); this.Dav(r, e))
+        e <= MAX_ROLE_COUNT ? (i?.SetUIActive(!0), t?.SetUIActive(!1), r?.SetUIActive(!0), r?.SetText(e.toString()); this.slv(r, e); this.GetItem(0)?.SetUIActive(!0); this.GetItem(1)?.SetUIActive(!1); this.alv(e, i)) : (i?.SetUIActive(!1), t?.SetUIActive(!1), r?.SetUIActive(!0), r?.SetText(e.toString()); this.GetItem(0)?.SetUIActive(!0); this.GetItem(1)?.SetUIActive(!1); this.slv(r, e))
     }
-    Dav(e, i)
+    slv(e, i)
     {
         e && (i = "Rank" + i; i = BabelTowerDefine_1.babelTowerRankOutlineColors[i] ?? BabelTowerDefine_1.babelTowerRankOutlineColors.RankDefault; e.SetFontOutlineColor(UE.Color.FromHex(i)))
     }
-    xav(e, i)
+    alv(e, i)
     {
         if (i)
         {

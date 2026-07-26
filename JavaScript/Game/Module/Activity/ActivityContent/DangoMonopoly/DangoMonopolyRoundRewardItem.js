@@ -35,7 +35,7 @@ class DangoMonopolyRoundRewardItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     Refresh(t)
     {
-        this.fGt = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "DangoRoundRewardItem", ["";
+        this.fGt = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "DangoRoundRewardItem", ["";
 this.fGt]);
         var t = this.fGt.IsReceived;
         i = (this.GetSprite(0)?.SetUIActive(!1); this.GetSprite(3)?.SetUIActive(t); this.GetText(2));

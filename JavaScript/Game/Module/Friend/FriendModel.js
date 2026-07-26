@@ -124,7 +124,7 @@ class FriendModel extends ModelBase_1.ModelBase
     GetFriendById(e)
     {
         if (e) return this.J6t.get(e);
-        Log_1.Log.CheckError() && Log_1.Log.Error("Friend", 27, "获取选中玩家时id不存在")
+        Log_1.Log.CheckError() && Log_1.Log.Error("Friend", 28, "获取选中玩家时id不存在")
     }
     GetFriendDataInApplicationById(e)
     {
@@ -207,7 +207,7 @@ class FriendModel extends ModelBase_1.ModelBase
                     case 3:
                         return this.GetRecentlyTeamData(i).PlayerData;
                     default:
-                        return void(Log_1.Log.CheckError() && Log_1.Log.Error("Friend", 27, "所属页签错误！", ["页签filter";
+                        return void(Log_1.Log.CheckError() && Log_1.Log.Error("Friend", 28, "所属页签错误！", ["页签filter";
 this.FilterState]))
                 }
             case "FriendSearchView":
@@ -217,7 +217,7 @@ this.FilterState]))
             case "OnlineWorldHallView":
                 return this.GetFriendById(i);
             default:
-                return void(Log_1.Log.CheckError() && Log_1.Log.Error("Friend", 27, "当前展示View错误！", ["view名", r]))
+                return void(Log_1.Log.CheckError() && Log_1.Log.Error("Friend", 28, "当前展示View错误！", ["view名", r]))
         }
     }
     ResetShowingView()

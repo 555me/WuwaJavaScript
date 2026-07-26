@@ -71,7 +71,7 @@ this.QBi]))
         if (this.GetRootItem().SetUIActive(!0), !this.Data.GetEnable())
         {
             var t = this.Data.GetDisableOverrideText();
-            if (void 0 !== t) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 95, "按钮使用禁用覆写文本", ["functionId";
+            if (void 0 !== t) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 96, "按钮使用禁用覆写文本", ["functionId";
 this.Data.FunctionId], ["overrideText", t]), void this.GetText(2).ShowTextNew(t)
         }
         t = MenuController_1.MenuController.GetTargetConfig(this.Data.FunctionId);

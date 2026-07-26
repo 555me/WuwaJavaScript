@@ -156,7 +156,7 @@ class VisionRefineChoosePanel extends UiPanelBase_1.UiPanelBase
     get ys_()
     {
         if (0 !== this.CurrentRefineType) return this.aRg;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 64, "主音洗练时不应该使用单选逻辑")
+        Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 65, "主音洗练时不应该使用单选逻辑")
     }
     get FilterSortGroupId()
     {
@@ -175,11 +175,11 @@ class VisionRefineChoosePanel extends UiPanelBase_1.UiPanelBase
     }
     get CurrentSelectedList()
     {
-        if (0 !== this.CurrentRefineType) Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 64, "辅音洗练时不应该使用多选逻辑");
+        if (0 !== this.CurrentRefineType) Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 65, "辅音洗练时不应该使用多选逻辑");
         else
         {
             if (void 0 !== this.CurrentCostType) return this.hRg.get(this.CurrentCostType);
-            Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 64, "主音洗练时尚未选择cost，检查调用时机")
+            Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 65, "主音洗练时尚未选择cost，检查调用时机")
         }
     }
     get CurrentRefineType()
@@ -194,7 +194,7 @@ class VisionRefineChoosePanel extends UiPanelBase_1.UiPanelBase
     get CurrentCostType()
     {
         if (1 !== this.CurrentRefineType) return this.uRg;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 64, "辅音洗练时不应该使用Cost逻辑")
+        Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 65, "辅音洗练时不应该使用Cost逻辑")
     }
     OnRegisterComponent()
     {
@@ -273,7 +273,7 @@ this.OnClickClose]]
                 this.uRg = 0
         }
         t = this.hRg.get(this.uRg);
-        void 0 === t || 0 !== t.length ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Calabash", 64, "已经选中dummy", ["CostType";
+        void 0 === t || 0 !== t.length ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Calabash", 65, "已经选中dummy", ["CostType";
 this.uRg], ["List", t]) : t.push(i)
     }
     RefreshList(i)
@@ -350,7 +350,7 @@ this.uRg], ["List", t]) : t.push(i)
             t.TabTextId = s;
             t.OnClick = () =>
             {
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Calabash", 64, "点击tab", ["type", e]);
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Calabash", 65, "点击tab", ["type", e]);
                 this.uRg = e;
                 this.CRg(e);
                 this.RefreshList(this.sRg), void 0 !== this.OnCostTabChangeCallback && this.OnCostTabChangeCallback()

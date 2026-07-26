@@ -299,7 +299,7 @@ this.constructor.name], ["component", t.name])
     RegisterToGameBudgetController(i, s)
     {
         if (GameBudgetInterfaceController_1.GameBudgetInterfaceController.IsOpen)
-            if (this.IW) Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 24, "Entity注册到时间预算管理器中失败，Token已经存在", ["entity";
+            if (this.IW) Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 25, "Entity注册到时间预算管理器中失败，Token已经存在", ["entity";
 this.constructor.name], ["GameBudgetManagedToken";
 this.yW]);
             else
@@ -478,13 +478,13 @@ this.constructor.name], ["error", t]);
         {
             var t = this.GetComponent(0)?.GetCreatureDataId();
             i = this.GetComponent(0)?.GetPbDataId();
-            void 0 !== t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 19, "[实体生命周期:创建实体] 实体执行执行PostActivate", ["CreatureDataId", t], ["PbDataId", i], ["EntityId";
+            void 0 !== t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 20, "[实体生命周期:创建实体] 实体执行执行PostActivate", ["CreatureDataId", t], ["PbDataId", i], ["EntityId";
 this.Id]);
             for (const s of this.Components) s.PostActivate();
             this.pW |= 16;
             this.ir_.Stop()
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 19, "Entity未执行Activate就执行PostActivate", ["Id";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 20, "Entity未执行Activate就执行PostActivate", ["Id";
 this.Id], ["entity";
 this.constructor.name])
     }
@@ -546,7 +546,7 @@ this.constructor.name], ["Handle", i], ["Reason", t]), i
     }
     EnableByKey(t; i = !0)
     {
-        Info_1.Info.IsBuildDevelopmentOrDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 48, "Entity.EnableByKey", ["EntityId";
+        Info_1.Info.IsBuildDevelopmentOrDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 49, "Entity.EnableByKey", ["EntityId";
 this.Id], ["EntityName";
 this.constructor.name], ["Key", t], ["RemoveAll", i]), 2 !== t && this.EnableByKey(2, !0);
         var s = this.X4a.get(t);
@@ -558,7 +558,7 @@ this.constructor.name], ["Key", t], ["RemoveAll", i]), 2 !== t && this.EnableByK
     }
     DisableByKey(t; i = !0)
     {
-        Info_1.Info.IsBuildDevelopmentOrDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 48, "Entity.DisableByKey", ["EntityId";
+        Info_1.Info.IsBuildDevelopmentOrDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 49, "Entity.DisableByKey", ["EntityId";
 this.Id], ["EntityName";
 this.constructor.name], ["Key", t], ["NoDuplicate", i]);
         var s = Math.max(0; this.X4a.get(t) ?? 0);

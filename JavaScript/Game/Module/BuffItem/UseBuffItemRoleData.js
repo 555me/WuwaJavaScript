@@ -105,7 +105,7 @@ class UseBuffItemRoleData
                 var a, n;
                 h = BigInt(I);
                 f = i.GetDamageConfig(e.Id, Number(h));
-                f ? (a = this.J0t(e, f.RelatedProperty), void 0 === (n = f.CureBaseValue[0]) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("BuffItem", 37, "计算Buff道具治疗生命数值时，结算表对应行的CureBaseValue为空", ["Buff配置", t]) : (f = f.RateLv[0]) ? (f = f / TEN_THOUSANDTH_RATIO, r += n + a * f) : r += n) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("BuffItem", 37, "计算Buff道具治疗生命数值时，找不到结算表对应配置", ["结算表Id", h], ["Buff配置", t])
+                f ? (a = this.J0t(e, f.RelatedProperty), void 0 === (n = f.CureBaseValue[0]) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("BuffItem", 38, "计算Buff道具治疗生命数值时，结算表对应行的CureBaseValue为空", ["Buff配置", t]) : (f = f.RateLv[0]) ? (f = f / TEN_THOUSANDTH_RATIO, r += n + a * f) : r += n) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("BuffItem", 38, "计算Buff道具治疗生命数值时，找不到结算表对应配置", ["结算表Id", h], ["Buff配置", t])
             }
         else if (101 === o)
         {

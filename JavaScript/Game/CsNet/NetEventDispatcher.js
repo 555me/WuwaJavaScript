@@ -18,7 +18,7 @@ class NetEventDispatcher
             Net_1.Net.CsCall(v, e, (e, t, n) =>
             {
                 var r, i;
-                void 0 === n ? Log_1.Log.CheckError() && Log_1.Log.Error("Net", 63, "[C#]Net.Call失败,返回数据为空:", ["requestMessageId", v], ["status", t], ["csRpcId", E]) : (t = n.MsgType; r = n.SeqNo; i = n.MessageId; n = n.MessageBuffer, EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.NotifyCsOnNetReceiveResponse, t, r, E, i, n))
+                void 0 === n ? Log_1.Log.CheckError() && Log_1.Log.Error("Net", 64, "[C#]Net.Call失败,返回数据为空:", ["requestMessageId", v], ["status", t], ["csRpcId", E]) : (t = n.MsgType; r = n.SeqNo; i = n.MessageId; n = n.MessageBuffer, EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.NotifyCsOnNetReceiveResponse, t, r, E, i, n))
             }, t)
         }
     }

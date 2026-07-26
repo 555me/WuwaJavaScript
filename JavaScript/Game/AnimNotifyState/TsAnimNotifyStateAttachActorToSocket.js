@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.TsAnimNotifyStateAttachActorToSocket = void 0;
 const UE = require("ue");
-class TsAnimNotifyStateAttachActorToSocket extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateAttachActorToSocket extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -20,11 +21,13 @@ class TsAnimNotifyStateAttachActorToSocket extends UE.KuroAnimNotifyState
         this.ScaleDetachRule = 1
     }
     Constructor()
-    {}
+    {
+        super.Constructor()
+    }
     K2_NotifyBegin(t, s, i)
     {
-        var o;
-        return !!this.ActorTag && !!(o = UE.KuroCollectActorComponent.GetActorWithTag(this.ActorTag, 0)) && (o?.K2_AttachToComponent(t; this.SocketName; this.LocationAttachRule; this.RotationAttachRule; this.ScaleAttachRule, !1), !0)
+        var e;
+        return !!this.ActorTag && !!(e = UE.KuroCollectActorComponent.GetActorWithTag(this.ActorTag, 0)) && (e?.K2_AttachToComponent(t; this.SocketName; this.LocationAttachRule; this.RotationAttachRule; this.ScaleAttachRule, !1), !0)
     }
     K2_NotifyEnd(t, s)
     {

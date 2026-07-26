@@ -228,7 +228,7 @@ class AutoPilotView extends UiPanelBase_1.UiPanelBase
     }
     async d0f()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 87, "播放共乘镜头（开始）"), await ControllerHolder_1.ControllerHolder.MovieModeController.PlaySpecialMovieCamera(ModelManager_1.ModelManager.ShipTogetherModel.MotorSharingMovieCameraConfig), Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 87, "播放共乘镜头（结束）")
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "播放共乘镜头（开始）"), await ControllerHolder_1.ControllerHolder.MovieModeController.PlaySpecialMovieCamera(ModelManager_1.ModelManager.ShipTogetherModel.MotorSharingMovieCameraConfig), Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "播放共乘镜头（结束）")
     }
     async m0f()
     {
@@ -255,7 +255,7 @@ class AutoPilotView extends UiPanelBase_1.UiPanelBase
         }, ControllerHolder_1.ControllerHolder.MovieModeController.EnterMovieMode(e; e =>
         {
             e && (ModelManager_1.ModelManager.BattleUiModel?.SetBattleUiAlpha(1), ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.SetChildrenVisible(17, [4, 41], !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAutoPilotTrackMarkVisibleChanged, !1), ModelManager_1.ModelManager.AutoPilotModel?.SetIsInMovieMode(!0); this.RefreshUiByIsInMovieMode(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCursor))
-        })) : Log_1.Log.CheckError() && Log_1.Log.Error("AutoPilot", 87, "EnterMovieMode: rowName is null")
+        })) : Log_1.Log.CheckError() && Log_1.Log.Error("AutoPilot", 88, "EnterMovieMode: rowName is null")
     }
     async ExitMovieMode(e)
     {

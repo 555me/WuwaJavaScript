@@ -36,11 +36,11 @@ class GuideTestUtil
 {
     static Debug(e, ...t)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, e, ...t)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, e, ...t)
     }
     static Error(e, ...t)
     {
-        Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 95, e, ...t)
+        Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 96, e, ...t)
     }
     static CheckIsTestGroup(e)
     {

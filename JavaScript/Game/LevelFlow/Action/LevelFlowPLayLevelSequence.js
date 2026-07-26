@@ -20,11 +20,11 @@ class LevelFlowPlayLevelSequence extends LevelFlowActionBase_1.LevelFlowActionBa
     }
     OnExecute()
     {
-        this.OPt ? (this.OPt.LevelSequencePath || (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "LevelSequence路径为空", ["Context", context]); this.FinishExecute(!1)), LevelFlowResourceManager_1.LevelFlowResourceManager.HandleSequence(this.OPt); this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "参数类型错误"); this.FinishExecute(!1))
+        this.OPt ? (this.OPt.LevelSequencePath || (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "LevelSequence路径为空", ["Context", context]); this.FinishExecute(!1)), LevelFlowResourceManager_1.LevelFlowResourceManager.HandleSequence(this.OPt); this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "参数类型错误"); this.FinishExecute(!1))
     }
     LogExecuteInfo()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 58, "执行行为", ["ActionId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 59, "执行行为", ["ActionId";
 this.ActionId], ["ActionName";
 this.constructor.name], ["LevelSequencePath";
 this.OPt.LevelSequencePath], ["Mark";

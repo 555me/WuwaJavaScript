@@ -127,7 +127,7 @@ class LevelAiPlan
     {
         var e;
         s = this.Levels[t.LevelIndex];
-        return -1 === t.StepIndex ? s.ParentStepId.Equal(LevelAiPlanStepId.None) ? this.yIe.StartNodes.values() : (e = this.GetStep(s.ParentStepId)) ? e.Node.NextNodes.values() : void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 29, "子层的父节点未定义")) : s.Steps[t.StepIndex].Node.NextNodes.values()
+        return -1 === t.StepIndex ? s.ParentStepId.Equal(LevelAiPlanStepId.None) ? this.yIe.StartNodes.values() : (e = this.GetStep(s.ParentStepId)) ? e.Node.NextNodes.values() : void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 30, "子层的父节点未定义")) : s.Steps[t.StepIndex].Node.NextNodes.values()
     }
     GetWorldState(t)
     {

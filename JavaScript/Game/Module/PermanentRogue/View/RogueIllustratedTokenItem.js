@@ -59,7 +59,7 @@ class RogueIllustratedTokenItem extends GridProxyAbstract_1.GridProxyAbstract
         {
             var e = RogueBattleUtils_1.RogueBattleUtils.GetTokenSortElementInfoByCount(t);
             await this.Mli.RefreshByDataAsync(e)
-        }); this.RunAsyncTask(r))) : Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 34, "RogueBattleTokenItem.Refresh data.Proto_RogueResToken is null")
+        }); this.RunAsyncTask(r))) : Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 35, "RogueBattleTokenItem.Refresh data.Proto_RogueResToken is null")
     }
 }
 exports.RogueIllustratedTokenItem = RogueIllustratedTokenItem;

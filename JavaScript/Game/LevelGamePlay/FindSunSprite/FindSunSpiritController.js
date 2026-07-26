@@ -30,7 +30,7 @@ class FindSunSpiritController
         o.ResetTimes = 0;
         o.OnFindSunSpiritFinish = r;
         var r = ModelManager_1.ModelManager.CameraModel?.MainModel.CurrentCameraActor;
-        r = (r && (o.CurrentCameraActor = r, cpp_1.FKuroGameBudgetAllocatorInterface.AddAssistantActor(r), Log_1.Log.CheckInfo()) && Log_1.Log.Info("LevelPlay", 48, "虚影找日灵，添加当前相机为辅助Actor"), Vector_1.Vector.Create());
+        r = (r && (o.CurrentCameraActor = r, cpp_1.FKuroGameBudgetAllocatorInterface.AddAssistantActor(r), Log_1.Log.CheckInfo()) && Log_1.Log.Info("LevelPlay", 49, "虚影找日灵，添加当前相机为辅助Actor"), Vector_1.Vector.Create());
         r = (r.FromConfigVector(e.Pos); o.LevelPosition = r, Rotator_1.Rotator.Create());
         a = e.Direction;
         a = (r.Set(a.Y ?? 0, a.Z ?? 0, a.X ?? 0); o.LevelRotator = r, Quat_1.Quat.Create());
@@ -99,7 +99,7 @@ class FindSunSpiritController
                 n = t.BoardSize;
                 l = n?.Y ?? 0;
                 const w = n?.X ?? 0;
-                if (l <= 0 || w <= 0) Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "虚影找日灵配置关卡大小异常", ["Id", e]);
+                if (l <= 0 || w <= 0) Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 49, "虚影找日灵配置关卡大小异常", ["Id", e]);
                 else
                 {
                     i.LevelWidth = w;
@@ -174,11 +174,11 @@ class FindSunSpiritController
             }
             catch (e)
             {
-                e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("LevelPlay", 48, "虚影找日灵配置异常", e, ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "虚影找日灵配置异常", ["error", e])
+                e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("LevelPlay", 49, "虚影找日灵配置异常", e, ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 49, "虚影找日灵配置异常", ["error", e])
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "虚影找日灵配置不存在", ["Id", e])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 49, "虚影找日灵配置不存在", ["Id", e])
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "虚影找日灵全局配置缺失")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 49, "虚影找日灵全局配置缺失")
     }
     static g4f()
     {
@@ -191,7 +191,7 @@ class FindSunSpiritController
             t = i.LevelWidth;
             n = i.LevelHeight;
             l = i.ModifierList?.length ?? 0;
-            (a <= 0 || l <= 0 || t <= 0 || n <= 0) && Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "虚影找日灵配置异常", ["gridLength", a], ["modifierLength", l], ["Width", t], ["Height", n]);
+            (a <= 0 || l <= 0 || t <= 0 || n <= 0) && Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 49, "虚影找日灵配置异常", ["gridLength", a], ["modifierLength", l], ["Width", t], ["Height", n]);
             let e = r.LevelPlay;
             e || (e = new FindSunSpiritModel_1.FindSunSpiritLevelPlay; r.LevelPlay = e);
             var _ = e.GridList;
@@ -226,7 +226,7 @@ class FindSunSpiritController
         var e, r, i, o;
         a = ModelManager_1.ModelManager.FindSunSpiritModel;
         t = a.CurrentCameraActor;
-        t = (t && (cpp_1.FKuroGameBudgetAllocatorInterface.RemoveAssistantActor(t); a.CurrentCameraActor = void 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("LevelPlay", 48, "虚影找日灵，移除辅助Actor"), ModelManager_1.ModelManager.CreatureModel.GetPlayerId());
+        t = (t && (cpp_1.FKuroGameBudgetAllocatorInterface.RemoveAssistantActor(t); a.CurrentCameraActor = void 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("LevelPlay", 49, "虚影找日灵，移除辅助Actor"), ModelManager_1.ModelManager.CreatureModel.GetPlayerId());
         t = (ControllerHolder_1.ControllerHolder.FormationDataController.RemovePlayerTag(t, 698343876), a.GameFinishResult);
         t && (e = a.UploadInfo; r = a.LevelPlay; i = a.LevelConfig, e) && r && i && ((o = new LogReportDefine_1.FindSunSpiritFinishLogEvent).i_config_id = e.PbDataId; o.i_id = i.CurrentLevelId; o.s_type_name = e.BlueprintType; o.i_paint_count = r.CurrentStep; o.i_count = a.ResetTimes, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(o)), ModelManager_1.ModelManager.FindSunSpiritModel.OnFindSunSpiritFinish?.(t);
         this.pAf(t)

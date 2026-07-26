@@ -87,32 +87,32 @@ class InteractionTargetSelector
                 this.nrg = this.RXe / 2;
                 this.srg = Number.MAX_VALUE;
                 this.arg = Number.MAX_VALUE;
-                for (const a of h)
+                for (const n of h)
                 {
-                    var o = a.Entity?.CheckGetComponent(1);
-                    _ = a.Entity?.CheckGetComponent(0);
-                    o?.Owner?.IsValid() && _ && (r && !LevelGamePlayController_1.LevelGamePlayController.MultiplayerLimitTypeCheck(_.GetEntityOnlineInteractType(), !1) || !LockOnUtils_1.LockOnUtils.IsValidLockOnTarget(a, i, void 0, !0) || !(_ = LockOnUtils_1.LockOnUtils.GetLockOnTargetLocation(o.Owner)) || !this.lrg(_) || this.$9g(_, o.Owner) || this.arg > this.srg || (s = o.Owner; this.srg = this.arg))
+                    var o = n.Entity?.CheckGetComponent(1);
+                    _ = n.Entity?.CheckGetComponent(0);
+                    o?.Owner?.IsValid() && _ && (r && !LevelGamePlayController_1.LevelGamePlayController.MultiplayerLimitTypeCheck(_.GetEntityOnlineInteractType(), !1) || !LockOnUtils_1.LockOnUtils.IsValidLockOnTarget(n, i, void 0, !0) || !(_ = LockOnUtils_1.LockOnUtils.GetLockOnTargetLocation(o.Owner)) || !this.lrg(_) || this.$9g(_, o.Owner) || this.arg > this.srg || (s = o.Owner; this.srg = this.arg))
                 }
             }
         }
         return s
     }
-    DetectBestTargetForMotorcycle()
+    DetectBestTargetForMotorcycle(t)
     {
-        if (this.hrg(); this.gCg.SetDrawDebugTrace(this.TraceDebugEnabled ? 1 : 0); this.uoe.SetDrawDebugTrace(this.TraceDebugEnabled ? 1 : 0), Global_1.Global.CharacterController)
+        if (this.ClearDetectionData(); this.gCg.SetDrawDebugTrace(this.TraceDebugEnabled ? 1 : 0); this.uoe.SetDrawDebugTrace(this.TraceDebugEnabled ? 1 : 0), Global_1.Global.CharacterController)
         {
             this.QWs.FromConfigVector(this.n$t.ActorLocationProxy);
-            var t = (0, puerts_1.$ref)(0);
-            e = (0, puerts_1.$ref)(0);
-            t = (Global_1.Global.CharacterController.GetViewportSize(t, e); this.DXe = (0, puerts_1.$unref)(t); this.RXe = (0, puerts_1.$unref)(e); this.rrg = this.DXe / 2; this.nrg = this.RXe / 2; this.UVd.FromConfigVector(this.n$t.ActorLocationProxy); this.xVd.FromConfigVector(this.n$t.ActorForwardProxy); this.n$t.ActorGravityDirectProxy);
-            e = Vector_1.Vector.DotProduct(this.n$t.ActorForwardProxy, t);
-            t.Multiply(e; this.kVd);
+            var e = (0, puerts_1.$ref)(0);
+            i = (0, puerts_1.$ref)(0);
+            e = (Global_1.Global.CharacterController.GetViewportSize(e, i); this.DXe = (0, puerts_1.$unref)(e); this.RXe = (0, puerts_1.$unref)(i); this.rrg = this.DXe / 2; this.nrg = this.RXe / 2; this.UVd.FromConfigVector(this.n$t.ActorLocationProxy); this.xVd.FromConfigVector(this.n$t.ActorForwardProxy); this.n$t.ActorGravityDirectProxy);
+            i = Vector_1.Vector.DotProduct(this.n$t.ActorForwardProxy, e);
+            e.Multiply(i; this.kVd);
             this.xVd.Subtraction(this.kVd; this.xVd);
             this.Yng = !0;
-            for (const i of GrapplingHookPointComponent_1.GrapplingHookPointComponent.MotorcycleDetectableHookPoints) !this.o1h(i) || this.QFg(i) && this.DSg(i) && this.lrg(i.HookLocation.ToUeVector()) && this.yzt(i) && this._rg(i) && this.urg(i) && this.Ogi(i) && this.x1h(i) && this.crg(i) && !(this.arg > this.srg) && (this.DetectedTargetLegal = !this.zng(i); this.DetectedTarget = i; this.srg = this.arg)
+            for (const r of GrapplingHookPointComponent_1.GrapplingHookPointComponent.MotorcycleDetectableHookPoints) !this.o1h(r) || t && r.HookInteractType && !t.has(r.HookInteractType) || !this.QFg(r) || this.DSg(r) && this.lrg(r.HookLocation.ToUeVector()) && this.yzt(r) && this._rg(r) && this.urg(r) && this.Ogi(r) && this.x1h(r) && this.crg(r) && !(this.arg > this.srg) && (this.DetectedTargetLegal = !this.zng(r); this.DetectedTarget = r; this.srg = this.arg)
         }
     }
-    hrg()
+    ClearDetectionData()
     {
         this.srg = Number.MAX_VALUE;
         this.arg = Number.MAX_VALUE;
@@ -193,7 +193,7 @@ class InteractionTargetSelector
                     var s = this.uoe.HitResult.Actors.Get(t);
                     s?.IsValid() && r.push(s.GetName())
                 }
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Motor", 72, "InteractionTargetSelector.CheckBlockMidwayByLocation", ["Actors", r])
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Motor", 73, "InteractionTargetSelector.CheckBlockMidwayByLocation", ["Actors", r])
         }
         return i && this.uoe.HitResult.bBlockingHit
     }

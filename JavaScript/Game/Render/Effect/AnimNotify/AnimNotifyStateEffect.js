@@ -62,7 +62,6 @@ class AnimNotifyStateEffect extends UE.KuroEffectMakerANS
         this.IgnoreWhenInvisible = !1;
         this.IgnoreWhenEntityNotInit = !1;
         this.DisableOnVehicle = !1;
-        this.InPlotIgnoreEffectURO = !1;
         this.ParamsMap = new Map;
         this.IsInited = !1;
         this.LastMeshComp = void 0;
@@ -119,7 +118,7 @@ class AnimNotifyStateEffect extends UE.KuroEffectMakerANS
                     (t = f.Model.CheckGetComponent(6)).AddAns("UiEffectAnsContext", r);
                     this.ParamsMap.set(e, new AnimNotifyStateEffectParams(void 0, r, !1, !1, h))
                 }
-                else this.IsUiModelTagChecked = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 97, "AnimNotifyStateEffect：UI模型特效Tag检查失败", ["meshComp", e?.GetName()], ["outer";
+                else this.IsUiModelTagChecked = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 98, "AnimNotifyStateEffect：UI模型特效Tag检查失败", ["meshComp", e?.GetName()], ["outer";
 e.GetOwner()?.GetName()], ["animation", i?.GetName()])
             }
         }
@@ -129,7 +128,7 @@ e.GetOwner()?.GetName()], ["animation", i?.GetName()])
             if (this.DisableOnVehicle && f instanceof TsBaseCharacter_1.default)
             {
                 s = f.GetEntityNoBlueprint()?.GetComponent(247);
-                if (s?.IsOnVehicle && "Motorcycle" === s.VehicleType) return Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 50, "AnimNotifyEffect: 特效不在骑乘摩托情况下播放", ["meshComp", e?.GetName()], ["outer", f?.GetName()], ["animation", i?.GetName()]), !1
+                if (s?.IsOnVehicle && "Motorcycle" === s.VehicleType) return Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 51, "AnimNotifyEffect: 特效不在骑乘摩托情况下播放", ["meshComp", e?.GetName()], ["outer", f?.GetName()], ["animation", i?.GetName()]), !1
             }
             r = this.SpawnEffectInternal(e, i);
             if (!r) return !1;
@@ -142,12 +141,12 @@ e.GetOwner()?.GetName()], ["animation", i?.GetName()])
     SpawnEffectInternal(t, e; i = !1)
     {
         var s = t.GetOwner();
-        if ((s instanceof TsBaseCharacter_1.default || s instanceof TsBaseVehicle_1.default) && !this.GameplayTagsCheck(s)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 50, "AnimNotifyStateEffect：特效GameplayTag检查失败", ["meshComp", t?.GetName()], ["outer";
+        if ((s instanceof TsBaseCharacter_1.default || s instanceof TsBaseVehicle_1.default) && !this.GameplayTagsCheck(s)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 51, "AnimNotifyStateEffect：特效GameplayTag检查失败", ["meshComp", t?.GetName()], ["outer";
 t.GetOwner()?.GetName()], ["animation", e?.GetName()]), 0;
         s = t.GetOwner();
         let f = void 0;
         r = (s.IsA(TsBaseCharacter_1.default.StaticClass()) && s.CharacterActorComponent?.Entity ? f = new SkeletalMeshEffectContext_1.SkeletalMeshEffectContext(s.CharacterActorComponent?.Entity.Id) : s.IsA(TsBaseVehicle_1.default.StaticClass()) && s.VehicleActorComponent?.Entity ? f = new SkeletalMeshEffectContext_1.SkeletalMeshEffectContext(s.VehicleActorComponent?.Entity.Id) : s.IsA(UE.TsEffectActor_C.StaticClass()) ? (f = new SkeletalMeshEffectContext_1.SkeletalMeshEffectContext(s.OwnerEntityId)).IsSyncEffectTimeScale = this.IsSyncEffectTimeScale || (ModelManager_1.ModelManager.CharacterModel?.EnabledSelfCentered ?? !1) : s.IsA(UE.EffectSystemActor.StaticClass()) ? (f = new SkeletalMeshEffectContext_1.SkeletalMeshEffectContext(s.GetOwnerEntityId())).IsSyncEffectTimeScale = this.IsSyncEffectTimeScale || (ModelManager_1.ModelManager.CharacterModel?.EnabledSelfCentered ?? !1) : f = new SkeletalMeshEffectContext_1.SkeletalMeshEffectContext(void 0); f.SkeletalMeshComp = t; f.SourceObject = s; f.CreateFromType = 1; f.AnsSlotName = this.EffectSlotName; f.IsSyncEventTimeToEffectTime = this.SyncEventTimeToEffectTime, s?.ActorHasTag(AnimNotifyStateEffect.TagFlagNoNiagara) && (f.PlayFlag |= 1), Info_1.Info.IsGameRunning() ? 3 : 0);
-        Info_1.Info.IsInCg() && (r = 0), GlobalData_1.GlobalData.IsUiSceneOpen || s.Tags.Contains(RenderConfig_1.RenderConfig.UIName) ? r = 1 : (s instanceof TsBaseCharacter_1.default && s.CharacterActorComponent?.Entity?.GetComponent(44) || s instanceof TsEffectActor_1.default && 0 === s.GetEffectType() || s?.IsA(UE.EffectSystemActor.StaticClass()) && 0 === s.GetEffectType() || this.InPlotIgnoreEffectURO && ModelManager_1.ModelManager.PlotModel?.IsInPlot) && (r = 0), EffectSystem_1.EffectSystem.InitializeWithPreview(!1);
+        Info_1.Info.IsInCg() && (r = 0), GlobalData_1.GlobalData.IsUiSceneOpen || s.Tags.Contains(RenderConfig_1.RenderConfig.UIName) ? r = 1 : (s instanceof TsBaseCharacter_1.default && s.CharacterActorComponent?.Entity?.GetComponent(44) || s instanceof TsEffectActor_1.default && 0 === s.GetEffectType() || s?.IsA(UE.EffectSystemActor.StaticClass()) && 0 === s.GetEffectType()) && (r = 0), EffectSystem_1.EffectSystem.InitializeWithPreview(!1);
         e = this.EffectDataAssetRef.ToAssetPathName();
         let h = void 0;
         n = (Info_1.Info.IsGameRunning() ? s instanceof TsBaseCharacter_1.default ? h = s.CharacterActorComponent?.GetReplaceEffect(e) : s instanceof TsBaseVehicle_1.default && (h = s.VehicleActorComponent?.GetReplaceEffect(e)) : h = EffectUtil_1.EffectUtil.GetPreviewReplaceEffectPath(e), 0);
@@ -214,9 +213,9 @@ t.GetOwner()?.GetName()], ["animation", e?.GetName()]), 0;
                 var f = i.Model;
                 if (f) return f.CheckGetComponent(6).ReduceAns("UiEffectAnsContext", s.UiEffectAnsContext);
                 this.ParamsMap.delete(t), !0;
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 25, "AnimNotifyStateEffect未成对，model为空")
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 26, "AnimNotifyStateEffect未成对，model为空")
             }
-            else this.IsUiModelTagChecked || Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 43, "AnimNotifyStateEffect未成对，UiEffectAnsContext为空");
+            else this.IsUiModelTagChecked || Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 44, "AnimNotifyStateEffect未成对，UiEffectAnsContext为空");
             return !1
         }
         if (this.PlayOnEnd)

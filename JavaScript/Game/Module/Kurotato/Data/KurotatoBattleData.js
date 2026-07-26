@@ -52,13 +52,13 @@ class KurotatoBattleData
     }
     SkillCountChanged(e)
     {
-        this.oUv(e)
+        this.VKv(e)
     }
     SkillRemainCdChanged(e)
     {
-        this.oUv(e)
+        this.VKv(e)
     }
-    oUv(e)
+    VKv(e)
     {
         for (const t of e.SkillCdInfoMap.keys())
             for (const r of this.fXc.values()) r.GetSkillId() === t && this.tyo.add(r);
@@ -110,10 +110,6 @@ class KurotatoBattleData
     GetChestCount()
     {
         return this.GetBehaviorTreeVarToNumber(IQuest_1.EKurotatoSystemVarType.TreasureBoxCount)
-    }
-    GetUpgradeCount()
-    {
-        return this.GetBehaviorTreeVarToNumber(IQuest_1.EKurotatoSystemVarType.UpgradeCount)
     }
     GetComboKillCount()
     {

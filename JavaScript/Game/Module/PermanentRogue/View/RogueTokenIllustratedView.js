@@ -127,7 +127,7 @@ class RogueTokenIllustratedView extends UiViewBase_1.UiViewBase
     _8c()
     {
         var e = ConfigManager_1.ConfigManager.DynamicTabConfig.GetViewTabList("RogueTokenIllustratedView");
-        return 0 === e.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 77, "Missing Rogue Illustrated View Config, Use Default"), "RogueIllustratedTokenTabView") : e[0].ChildViewName
+        return 0 === e.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 78, "Missing Rogue Illustrated View Config, Use Default"), "RogueIllustratedTokenTabView") : e[0].ChildViewName
     }
     c8c()
     {

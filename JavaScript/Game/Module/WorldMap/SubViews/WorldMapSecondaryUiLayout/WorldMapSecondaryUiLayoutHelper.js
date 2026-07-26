@@ -105,16 +105,28 @@ class WorldMapSecondaryUiLayoutHelper
     }
     static UpdateAutoPilotState(t)
     {
-        var e, a, r;
-        o = t.LayoutContext.MarkItem;
-        o && (a = ControllerHolder_1.ControllerHolder.AutoPilotController.GetAutoPilotAreaId(o.WorldPosition, o.MapId); this.d9m(t, a)) && (a = 0 !== (e = ModelManager_1.ModelManager.AutoPilotModel.AutoPilotAreaId) && e === a; r = ModelManager_1.ModelManager.ExploreSkillFlagModel.GetExploreSkillFlagEnable(IAction_1.EExploreSkillType.MotorcycleCruise), a ? r || (t.LayoutContext.MapTipsActivateTipPanel?.SetUiActive(!0), t.LayoutContext.MapTipsActivateTipPanel?.SetActivatedTip("AutoPilot_NavigationForbidden", !1)) : (t.LayoutContext.MapTipsActivateTipPanel?.SetUiActive(!0), t.LayoutContext.MapTipsActivateTipPanel?.SetActivatedTip(0 === e ? "AutoPilot_AreaNotSupported" : "AutoPilot_AreaIsolatedTips", !1)), t.UpdateAutoPilotNavBtn(o.IsAutoPilotTracked, a && r); t.SetDownStateBtnRootActive(!o.IsAutoPilotTracked), t.RefreshAutoPilotTrackBtnGroup(o.IsAutoPilotTracked))
+        var e, a;
+        r = t.LayoutContext.MarkItem;
+        r && (e = ControllerHolder_1.ControllerHolder.AutoPilotController.GetAutoPilotAreaId(r.WorldPosition, r.MapId); this.d9m(t, e)) && (a = !(e = [
+        {
+            Pass: 0 !== (a = ModelManager_1.ModelManager.AutoPilotModel.AutoPilotAreaId) && a === e,
+            TipTextId: 0 === a ? "AutoPilot_AreaNotSupported" : "AutoPilot_AreaIsolatedTips"
+        },
+        {
+            Pass: ModelManager_1.ModelManager.ExploreSkillFlagModel.GetExploreSkillFlagEnable(IAction_1.EExploreSkillType.MotorcycleCruise),
+            TipTextId: "AutoPilot_NavigationForbidden"
+        },
+        {
+            Pass: ModelManager_1.ModelManager.AutoPilotModel.CheckPlayerToTargetDistanceValid(r.WorldPosition),
+            TipTextId: "AutoPilot_OverCloseTips_1"
+        }].find(t => !t.Pass)), e && (t.LayoutContext.MapTipsActivateTipPanel?.SetUiActive(!0), t.LayoutContext.MapTipsActivateTipPanel?.SetActivatedTip(e.TipTextId, !1)), t.UpdateAutoPilotNavBtn(r.IsAutoPilotTracked, a); t.SetDownStateBtnRootActive(!r.IsAutoPilotTracked), t.RefreshAutoPilotTrackBtnGroup(r.IsAutoPilotTracked))
     }
     static d9m(t, e)
     {
-        e = this.zI0(t, e);
+        e = this.oT0(t, e);
         return t.SetAutoPilotNavBtnActive(e), e
     }
-    static zI0(t, e)
+    static oT0(t, e)
     {
         if (!ModelManager_1.ModelManager.WorldMapModel.IsCanAutoPilotTrack) return !1;
         if (t.LayoutContext.GetIsConfirmBtnActive() || !t.LayoutContext.TrackButtonItem.IsUiActiveInHierarchy()) return !1;

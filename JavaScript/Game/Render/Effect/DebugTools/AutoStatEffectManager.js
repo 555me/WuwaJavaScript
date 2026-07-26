@@ -89,7 +89,7 @@ class AutoStatEffectDataMgr
     }
     Play(i = 0; r = -1)
     {
-        Info_1.Info.IsBuildDevelopmentOrDebug ? (this.av(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 40, "加载特效路径"), ResourceSystem_1.ResourceSystem.LoadAsync(EFFECT_PATHS_DA_PATH, UE.PDA_EffectPaths_C; t =>
+        Info_1.Info.IsBuildDevelopmentOrDebug ? (this.av(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 41, "加载特效路径"), ResourceSystem_1.ResourceSystem.LoadAsync(EFFECT_PATHS_DA_PATH, UE.PDA_EffectPaths_C; t =>
         {
             var e = t.BasePaths;
             let s = 0;
@@ -97,14 +97,14 @@ class AutoStatEffectDataMgr
             1 !== r && r < e.Num() && (a = r);
             this.BasePaths = new Array;
             for (let t = s; t <= a; t++) this.BasePaths.push(e.Get(t));
-            this.TickId = TickSystem_1.TickSystem.Add(this.r6, "PlayEffectOneByOne").Id, Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 40, "加载特效路径完成", ["特效数量";
+            this.TickId = TickSystem_1.TickSystem.Add(this.r6, "PlayEffectOneByOne").Id, Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 41, "加载特效路径完成", ["特效数量";
 this.BasePaths.length], ["开始索引", s], ["结束索引", a], ["最大播放时长(ms)", AutoStatEffectDataMgr.s1r], ["播放间歇时长(ms)", AutoStatEffectDataMgr.a1r])
-        })) : Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 40, "shipping 包或test 包")
+        })) : Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 41, "shipping 包或test 包")
     }
     PlayWithTrace()
     {
-        Info_1.Info.IsBuildDevelopmentOrDebug ? (this.av(), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Stat NamedEvents"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Trace.Start"); this.r1r = !0; this.BasePaths = []; this.TickId = TickSystem_1.TickSystem.Add(this.r6, "PlayEffectOneByOne").Id, Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 40, "", ["特效数量";
-this.BasePaths.length], ["最大播放时长(ms)", AutoStatEffectDataMgr.s1r], ["播放间歇时长(ms)", AutoStatEffectDataMgr.a1r])) : Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 40, "shipping 包或test 包")
+        Info_1.Info.IsBuildDevelopmentOrDebug ? (this.av(), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Stat NamedEvents"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Trace.Start"); this.r1r = !0; this.BasePaths = []; this.TickId = TickSystem_1.TickSystem.Add(this.r6, "PlayEffectOneByOne").Id, Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 41, "", ["特效数量";
+this.BasePaths.length], ["最大播放时长(ms)", AutoStatEffectDataMgr.s1r], ["播放间歇时长(ms)", AutoStatEffectDataMgr.a1r])) : Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 41, "shipping 包或test 包")
     }
     Usi(t)
     {
@@ -140,7 +140,7 @@ this.BasePaths.length], ["最大播放时长(ms)", AutoStatEffectDataMgr.s1r], [
             var t = new Array;
             for (const a of this.t1r.values()) t.push(a.ToCsv());
             var e = `${UE.KismetSystemLibrary.GetProjectSavedDirectory()}Profiling/${Date.now()}_EffectStats.csv`;
-            e = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 40, "", ["保存统计信息", e]), UE.KuroStaticLibrary.SaveStringToFile(EffectStatData.CsvHeader + t.join("\n"), e));
+            e = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 41, "", ["保存统计信息", e]), UE.KuroStaticLibrary.SaveStringToFile(EffectStatData.CsvHeader + t.join("\n"), e));
             e = (this.t1r.length = 0; this.r1r && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Trace.Stop"), `[保存特效统计信息:${e}]`);
             s = new ConfirmBoxDefine_1.ConfirmBoxDataNew(33);
             s.SetTextArgs(e), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(s)
@@ -151,9 +151,9 @@ this.BasePaths.length], ["最大播放时长(ms)", AutoStatEffectDataMgr.s1r], [
             e ? (this.i1r++, (!this.o1r || this.i1r > AutoStatEffectDataMgr.u1r) && (this.o1r = this.BasePaths.pop(); this.i1r = 1), AutoStatEffectDataMgr.Dpe.Start(); s = AutoStatEffectDataMgr.GetMicrosecond(); this.rvi = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, e.D_GetTransform(); this.o1r, "[AutoStatEffectDataMgr.PlayNext]", void 0, 3; t =>
             {
                 EffectSystem_1.EffectSystem.DebugUpdate(t, !0)
-            }), EffectSystem_1.EffectSystem.IsValid(this.rvi) ? (e = AutoStatEffectDataMgr.GetMicrosecond(), AutoStatEffectDataMgr.Dpe.Stop(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 40, "", ["测试特效";
-this.o1r]); this.t1r.push(new EffectStatData(this.o1r, e - s))) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 40, "", ["播放特效失败";
-this.o1r])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 40, "未找到主角位置")
+            }), EffectSystem_1.EffectSystem.IsValid(this.rvi) ? (e = AutoStatEffectDataMgr.GetMicrosecond(), AutoStatEffectDataMgr.Dpe.Stop(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 41, "", ["测试特效";
+this.o1r]); this.t1r.push(new EffectStatData(this.o1r, e - s))) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 41, "", ["播放特效失败";
+this.o1r])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 41, "未找到主角位置")
         }
     }
 }(exports.AutoStatEffectDataMgr = AutoStatEffectDataMgr).u1r = 1;

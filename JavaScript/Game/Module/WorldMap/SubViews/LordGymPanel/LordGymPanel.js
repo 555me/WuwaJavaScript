@@ -207,7 +207,7 @@ class LordGymPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryUiLayou
     HandleTeleportAndTrack()
     {
         var e = this.LayoutContext.MarkItem;
-        !e.IsLocked && this.lql ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 43, "[地图系统]CommonGamePlayPanel->传送", ["markId", e.MarkId], ["IsTracked", e.IsTracked]), WorldMapController_1.WorldMapController.TryTeleport(e.MarkConfigId)) : this.HandleTrack()
+        !e.IsLocked && this.lql ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 44, "[地图系统]CommonGamePlayPanel->传送", ["markId", e.MarkId], ["IsTracked", e.IsTracked]), WorldMapController_1.WorldMapController.TryTeleport(e.MarkConfigId)) : this.HandleTrack()
     }
 }
 exports.LordGymPanel = LordGymPanel;

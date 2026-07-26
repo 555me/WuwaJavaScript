@@ -45,7 +45,7 @@ class RoleDevelopTabItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
         {
             ControllerHolder_1.ControllerHolder.RoleController.OpenRoleDevelopSelectTargetView(1)
         };
-        this.vt0 = () =>
+        this.Et0 = () =>
         {
             ControllerHolder_1.ControllerHolder.RoleController.OpenRoleDevelopSelectTargetView(1, ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId)
         }
@@ -56,7 +56,7 @@ class RoleDevelopTabItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
         this.BtnBindInfo = [[0;
 this.N8e], [6;
 this.wwc], [7;
-this.vt0]]
+this.Et0]]
     }
     OnStart()
     {
@@ -84,9 +84,9 @@ this.vt0]]
         this.GetTexture(1).SetUIActive(e);
         this.GetTexture(3).SetUIActive(!e);
         this.GetButton(6).RootUIComp.SetUIActive(!e);
-        this.GetButton(7).RootUIComp.SetUIActive(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "RoleProject_Target"), e ? (e = ModelManager_1.ModelManager.RoleDevelopModel.GetRoleDevelopData(t); this.GetText(5).SetText(e.GetDevelopRoleData().GetName()); this.yt0(e.GetHotRoleTag()); this.SetRoleIcon(e.GetDevelopRoleData().GetRoleIconPath(); this.GetTexture(1), t)) : (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "RoleProject_NoneTarget"); this.yt0(3))
+        this.GetButton(7).RootUIComp.SetUIActive(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "RoleProject_Target"), e ? (e = ModelManager_1.ModelManager.RoleDevelopModel.GetRoleDevelopData(t); this.GetText(5).SetText(e.GetDevelopRoleData().GetName()); this.It0(e.GetHotRoleTag()); this.SetRoleIcon(e.GetDevelopRoleData().GetRoleIconPath(); this.GetTexture(1), t)) : (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "RoleProject_NoneTarget"); this.It0(3))
     }
-    yt0(t)
+    It0(t)
     {
         this.oTd = new RoleDevelopTagItem_1.RoleDevelopTagItem;
         this.oTd.CreateByActorAsync(this.GetItem(2).GetOwner()).then(() =>

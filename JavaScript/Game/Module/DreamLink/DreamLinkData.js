@@ -385,7 +385,7 @@ class DreamLinkData extends ActivityData_1.ActivityBaseData
         t.RewardList = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(i.RewardId);
         t.MarkId = i.MarkId;
         this.RunTaskMap.set(e, t), t;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "[DreamLink] RunTask Config Error", ["Id", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 38, "[DreamLink] RunTask Config Error", ["Id", e])
     }
     Poh(e)
     {

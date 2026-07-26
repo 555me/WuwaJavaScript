@@ -136,7 +136,7 @@ class MarkItemView extends MarkPanelBase_1.MarkPanelBase
     InitializeView()
     {
         var e;
-        this.SId || (this.SId = !0; this.GetSprite(2).SetUIActive(!1); this.GetSprite(1).SetUIActive(!1); this.RefreshActorLabel(); this.RefreshParentSocketTransform(); this.Xd(); this.Wum(); this.ApplyRootAnchorOffset(); this.OnViewInitialize(); 2 === this.Holder?.MapType && (e = this.GetSprite(4), MapLogger_1.MapLogger.InfoOnce(this.Holder.MarkId ?? 0, 86, "MapMarkSprite", ["MarkId";
+        this.SId || (this.SId = !0; this.GetSprite(2).SetUIActive(!1); this.GetSprite(1).SetUIActive(!1); this.RefreshActorLabel(); this.RefreshParentSocketTransform(); this.Xd(); this.Wum(); this.ApplyRootAnchorOffset(); this.OnViewInitialize(); 2 === this.Holder?.MapType && (e = this.GetSprite(4), MapLogger_1.MapLogger.InfoOnce(this.Holder.MarkId ?? 0, 87, "MapMarkSprite", ["MarkId";
 this.Holder.MarkId ?? 0], ["className", e?.GetSprite()?.GetClass().GetName()], ["GetAtlasTexture", e?.sprite?.GetAtlasTexture()], ["bNotUseDynamicSpriteAtlas", e?.bNotUseDynamicSpriteAtlas])))
     }
     RefreshView()
@@ -234,7 +234,7 @@ this.Holder.MarkId ?? 0], ["className", e?.GetSprite()?.GetClass().GetName()], [
     OnUpdate(e; t = !1; i = !1)
     {
         var s;
-        void 0 === this.Holder || this.IsRegister ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 63, "Holder is undefined", ["IsDestroyOrDestroying";
+        void 0 === this.Holder || this.IsRegister ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 64, "Holder is undefined", ["IsDestroyOrDestroying";
 this.IsDestroyOrDestroying], ["IsRegister";
 this.IsRegister], ["isCreating";
 this.IsCreating]) : (this.yRi = i; this.bRi(); 2 === this.Holder.MapType && this.RootItem?.bIsUIActive && this.d1a(this.IsSelected), (s = this.Holder.IsCanShowView) && (s && !this.RootItem?.bIsUIActive && this.SetUiActive(!0), void 0 === this.MarkComponentContext || (this.gth(e, t); this.OnSafeUpdate(e, t, i); this.OnLateUpdate(), s) || this.Holder.NeedPlayShowOrHideSeq || this.SetUiActive(!1)))
@@ -260,7 +260,7 @@ this.IsCreating]) : (this.yRi = i; this.bRi(); 2 === this.Holder.MapType && this
     }
     bRi()
     {
-        if (void 0 === this.Holder) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 63, "Holder is undefined", ["ComponentState";
+        if (void 0 === this.Holder) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 64, "Holder is undefined", ["ComponentState";
 this.IsDestroyOrDestroying], ["isCreating";
 this.IsCreating]);
         else

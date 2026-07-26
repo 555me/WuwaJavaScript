@@ -70,7 +70,7 @@ class ItemMaterialSimpleController extends(exports.ItemMaterialControllerBase = 
             {
                 var h = e.GetMaterial(t);
                 let i = void 0;
-                this.CachedMaterials[s][1].push(h), h ? (i = h instanceof UE.MaterialInstanceDynamic ? h : e.CreateDynamicMaterialInstance(t, h); this.CachedMaterials[s][2].push(i)) : this.CachedMaterials[s][2].push(void 0), i || Log_1.Log.CheckError() && Log_1.Log.Error("Render", 32, "材质控制器 - 使用了空材质", ["Actor";
+                this.CachedMaterials[s][1].push(h), h ? (i = h instanceof UE.MaterialInstanceDynamic ? h : e.CreateDynamicMaterialInstance(t, h); this.CachedMaterials[s][2].push(i)) : this.CachedMaterials[s][2].push(void 0), i || Log_1.Log.CheckError() && Log_1.Log.Error("Render", 33, "材质控制器 - 使用了空材质", ["Actor";
 e.GetOwner().GetName()])
             }
         }
@@ -268,7 +268,7 @@ class ItemMaterialActorController extends ItemMaterialControllerBase
             {
                 var h = e.GetMaterial(t);
                 let i = void 0;
-                this.CachedMaterials[s][1].push(h), h ? (i = h instanceof UE.MaterialInstanceDynamic ? h : e.CreateDynamicMaterialInstance(t, h); this.CachedMaterials[s][2].push(i)) : this.CachedMaterials[s][2].push(void 0), i || Log_1.Log.CheckError() && Log_1.Log.Error("Render", 32, "材质控制器 - 使用了空材质", ["Actor";
+                this.CachedMaterials[s][1].push(h), h ? (i = h instanceof UE.MaterialInstanceDynamic ? h : e.CreateDynamicMaterialInstance(t, h); this.CachedMaterials[s][2].push(i)) : this.CachedMaterials[s][2].push(void 0), i || Log_1.Log.CheckError() && Log_1.Log.Error("Render", 33, "材质控制器 - 使用了空材质", ["Actor";
 e.GetOwner().GetName()])
             }
         }
@@ -280,7 +280,7 @@ e.GetOwner().GetName()])
             var e = this.CachedDecalMaterials.push([t, void 0, void 0]) - 1;
             s = t.GetDecalMaterial();
             let i = void 0;
-            (this.CachedDecalMaterials[e][1] = s) ? (i = s instanceof UE.MaterialInstanceDynamic ? s : t.CreateDynamicMaterialInstance(); this.CachedDecalMaterials[e][2] = i) : this.CachedDecalMaterials[e][2] = void 0, i || Log_1.Log.CheckError() && Log_1.Log.Error("Render", 32, "材质控制器 - 使用了空材质", ["Actor";
+            (this.CachedDecalMaterials[e][1] = s) ? (i = s instanceof UE.MaterialInstanceDynamic ? s : t.CreateDynamicMaterialInstance(); this.CachedDecalMaterials[e][2] = i) : this.CachedDecalMaterials[e][2] = void 0, i || Log_1.Log.CheckError() && Log_1.Log.Error("Render", 33, "材质控制器 - 使用了空材质", ["Actor";
 t.GetOwner().GetName()])
         }
     }

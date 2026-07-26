@@ -13,7 +13,7 @@ class RoguelikeBossChallengeListItem extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.ng0 = void 0;
+        this.cg0 = void 0;
         this.oof = () =>
         {
             var e = new RoguelikeBossChallengeBossItem_1.RoguelikeBossChallengeBossItem;
@@ -26,26 +26,26 @@ class RoguelikeBossChallengeListItem extends UiPanelBase_1.UiPanelBase
     }
     OnStart()
     {
-        this.ng0 = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1); this.oof; this.GetItem(2).GetOwner())
+        this.cg0 = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1); this.oof; this.GetItem(2).GetOwner())
     }
     RefreshBossList(e, s)
     {
-        this.ng0?.RefreshByData(e, () =>
+        this.cg0?.RefreshByData(e, () =>
         {
-            this.sg0(s)
+            this.dg0(s)
         })
     }
-    sg0(e)
+    dg0(e)
     {
-        if (this.ng0)
+        if (this.cg0)
         {
-            var s = this.ng0.GetLayoutItemList();
+            var s = this.cg0.GetLayoutItemList();
             t = s.length - 1;
             for (let e = 0; e < s.length; e++) s[e].SetArrowVisible(e < t);
-            this.Pf0(s, e)
+            this.qf0(s, e)
         }
     }
-    Pf0(e, s)
+    qf0(e, s)
     {
         if (0 !== s)
             for (const t of e)
@@ -53,7 +53,7 @@ class RoguelikeBossChallengeListItem extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeDestroy()
     {
-        this.ng0 = void 0
+        this.cg0 = void 0
     }
 }
 exports.RoguelikeBossChallengeListItem = RoguelikeBossChallengeListItem;

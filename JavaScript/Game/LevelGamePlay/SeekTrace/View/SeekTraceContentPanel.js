@@ -135,7 +135,7 @@ class SeekTraceContentPanel extends UiPanelBase_1.UiPanelBase
     {
         var t;
         i = ModelManager_1.ModelManager.SeekTraceModel.PanelWidth;
-        0 === i ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "SeekTrace初始化时面板大小为0") : (t = this.GetGridLayout(0).RootUIComp.Width; this.cod = t / i; this.uod = i / 2 - 1; this.ldd = this.uod + .5, (t = this.GetDraggable(7)).OnPointerBeginDragCallBack.Bind(this.cdd), t.OnPointerDragCallBack.Bind(this.vKe), t.OnPointerEndDragCallBack.Bind(this.mdd), t.OnPointerDownCallBack.Bind(this.cdd), t.OnPointerCancelCallBack.Bind(this.mdd), t.OnPointerUpCallBack.Bind(this.mdd); this.GetItem(4).SetUIActive(!0); this.GetItem(8).SetUIActive(!0); this.icd(); this.Cod())
+        0 === i ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 49, "SeekTrace初始化时面板大小为0") : (t = this.GetGridLayout(0).RootUIComp.Width; this.cod = t / i; this.uod = i / 2 - 1; this.ldd = this.uod + .5, (t = this.GetDraggable(7)).OnPointerBeginDragCallBack.Bind(this.cdd), t.OnPointerDragCallBack.Bind(this.vKe), t.OnPointerEndDragCallBack.Bind(this.mdd), t.OnPointerDownCallBack.Bind(this.cdd), t.OnPointerCancelCallBack.Bind(this.mdd), t.OnPointerUpCallBack.Bind(this.mdd); this.GetItem(4).SetUIActive(!0); this.GetItem(8).SetUIActive(!0); this.icd(); this.Cod())
     }
     OnBeforeShow()
     {
@@ -148,7 +148,7 @@ class SeekTraceContentPanel extends UiPanelBase_1.UiPanelBase
     }
     SetInteractEnable(t)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 48, "寻痕玩法设置可否交互", ["Enable", t]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 49, "寻痕玩法设置可否交互", ["Enable", t]);
         this.bad = t
     }
     ResetView()

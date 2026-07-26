@@ -109,7 +109,7 @@ class BattleHonamiStoryRoleItem extends UiPanelBase_1.UiPanelBase
             }
             this.P$m(t)
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("HonamiStory", 48, "拾取提示角色配置不存在", ["RoleId", i]);
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("HonamiStory", 49, "拾取提示角色配置不存在", ["RoleId", i]);
         this.Hjm?.()
     }
     P$m(e)

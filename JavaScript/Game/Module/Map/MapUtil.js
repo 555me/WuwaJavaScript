@@ -133,7 +133,7 @@ class MapUtil
         else
         {
             let e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t);
-            if (!(e = e || ModelManager_1.ModelManager.CreatureModel.GetEntityById(t)) || !e?.IsInit) return o = a === ModelManager_1.ModelManager.CreatureModel.GetInstanceId() ? a : ModelManager_1.ModelManager.WorldMapModel.CurrentWorldMapInstanceId, ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.RequestEntityPosition(o, t, i), i?.Equality(Vector_1.Vector.ZeroVectorProxy) && MapUtil.GetConfigPosition(t, i, a), n && i?.Equality(Vector_1.Vector.ZeroVectorProxy) && MapLogger_1.MapLogger.ErrorOnce(t, 63, "获取实体位置失败, 可能会导致地图或者主界面追踪追到原点", ["pbDataOrEntityId:", t], ["addHalfCapsule", r], ["传入的参数副本Id:", a], ["最终使用的副本Id:", o], ["当前玩家所处副本Id:", ModelManager_1.ModelManager.CreatureModel.GetInstanceId()], ["CurrentWorldMapConfigId:", ModelManager_1.ModelManager.WorldMapModel.CurrentWorldMapConfigId]), i ?? Vector_1.Vector.ZeroVectorProxy;
+            if (!(e = e || ModelManager_1.ModelManager.CreatureModel.GetEntityById(t)) || !e?.IsInit) return o = a === ModelManager_1.ModelManager.CreatureModel.GetInstanceId() ? a : ModelManager_1.ModelManager.WorldMapModel.CurrentWorldMapInstanceId, ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.RequestEntityPosition(o, t, i), i?.Equality(Vector_1.Vector.ZeroVectorProxy) && MapUtil.GetConfigPosition(t, i, a), n && i?.Equality(Vector_1.Vector.ZeroVectorProxy) && MapLogger_1.MapLogger.ErrorOnce(t, 64, "获取实体位置失败, 可能会导致地图或者主界面追踪追到原点", ["pbDataOrEntityId:", t], ["addHalfCapsule", r], ["传入的参数副本Id:", a], ["最终使用的副本Id:", o], ["当前玩家所处副本Id:", ModelManager_1.ModelManager.CreatureModel.GetInstanceId()], ["CurrentWorldMapConfigId:", ModelManager_1.ModelManager.WorldMapModel.CurrentWorldMapConfigId]), i ?? Vector_1.Vector.ZeroVectorProxy;
             ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.GetEntityPos(e, r, i)
         }
         return i
@@ -163,7 +163,7 @@ class MapUtil
                 if (i <= t.X && t.X <= o && n <= t.Y && t.Y <= M) return ConfigManager_1.ConfigManager.MapConfig.GetLocalText(_.MapName)
             }
         a = ConfigManager_1.ConfigManager.WorldMapConfig.GetAkiMapConfig(r);
-        return a ? ConfigManager_1.ConfigManager.MapConfig.GetLocalText(a.MapName) : (MapLogger_1.MapLogger.Error(63, "[地图系统]找不到副本Id对应的地图配置->", ["instanceId", e], ["mapId", r], ["worldPosition", t]), ConfigManager_1.ConfigManager.MapConfig.GetLocalText("Country_1_Title"))
+        return a ? ConfigManager_1.ConfigManager.MapConfig.GetLocalText(a.MapName) : (MapLogger_1.MapLogger.Error(64, "[地图系统]找不到副本Id对应的地图配置->", ["instanceId", e], ["mapId", r], ["worldPosition", t]), ConfigManager_1.ConfigManager.MapConfig.GetLocalText("Country_1_Title"))
     }
     static GetConfigPosition(e, t, r)
     {
@@ -263,8 +263,8 @@ class MapUtil
     static slh(e)
     {
         var t, r;
-        if (!(e.EntranceEntities.length < 1)) return t = e.EntranceEntities[0].DungeonId, void 0 === (r = ConfigManager_1.ConfigManager.WorldMapConfig.GetDungeonConfig(t)) && MapLogger_1.MapLogger.Error(63, "[地图系统]世界副本查找入口实体失败->入口副本配置为空", ["config", e], ["entranceDungeonId", t]), r;
-        MapLogger_1.MapLogger.Error(63, "[地图系统]世界副本查找入口实体失败->实体列表为空", ["config", e])
+        if (!(e.EntranceEntities.length < 1)) return t = e.EntranceEntities[0].DungeonId, void 0 === (r = ConfigManager_1.ConfigManager.WorldMapConfig.GetDungeonConfig(t)) && MapLogger_1.MapLogger.Error(64, "[地图系统]世界副本查找入口实体失败->入口副本配置为空", ["config", e], ["entranceDungeonId", t]), r;
+        MapLogger_1.MapLogger.Error(64, "[地图系统]世界副本查找入口实体失败->实体列表为空", ["config", e])
     }
     static GetLastBigScenePlayerUiPosition()
     {

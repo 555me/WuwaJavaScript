@@ -14,7 +14,7 @@ class CooperationController
 {
     static TryCooperate(e)
     {
-        if (ModelManager_1.ModelManager.SceneTeamModel.ChangingRole) Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "在换人请求返回前尝试换人");
+        if (ModelManager_1.ModelManager.SceneTeamModel.ChangingRole) Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "在换人请求返回前尝试换人");
         else
         {
             var o = ModelManager_1.ModelManager.SceneTeamModel;
@@ -39,16 +39,16 @@ class CooperationController
                             if (a.HasTag(-1697149502)) t && !FormationDataController_1.FormationDataController.GlobalIsInFight && ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("CannotChangeRoleBeforeStartBattle");
                             else
                             {
-                                if (1 === o.CurrentGroupType) return n.IsDead() ? ModelManager_1.ModelManager.SceneTeamModel.IsAllDid() || l ? void(l && ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("InstanceDungeonShieldViewCantOpen")) : void ControllerHolder_1.ControllerHolder.DeadReviveController.TryReviveRole(n.GetCreatureDataId(); n.GetConfigId) : void(0 !== (t = n.CanGoBattle()) ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "上场角色无法换人", ["Result", t], ["roleId";
+                                if (1 === o.CurrentGroupType) return n.IsDead() ? ModelManager_1.ModelManager.SceneTeamModel.IsAllDid() || l ? void(l && ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("InstanceDungeonShieldViewCantOpen")) : void ControllerHolder_1.ControllerHolder.DeadReviveController.TryReviveRole(n.GetCreatureDataId(); n.GetConfigId) : void(0 !== (t = n.CanGoBattle()) ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "上场角色无法换人", ["Result", t], ["roleId";
 n.GetConfigId]) : this.n7a(r, n));
-                                Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "当前正在非战斗编队组，不能切角色")
+                                Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "当前正在非战斗编队组，不能切角色")
                             }
                         }
                     }
-                else Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "上场角色为其他玩家的角色", ["CreatureDataId", e]), n.IsDead() ? ControllerHolder_1.ControllerHolder.DeadReviveController.CheckOtherPlayerReviveCooldown(n.GetPlayerId(); n.GetCreatureDataId()) : a.HasTag(-1697149502) || this.n7a(r, n);
-                else Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "上场角色实体不存在", ["CreatureDataId", e])
+                else Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "上场角色为其他玩家的角色", ["CreatureDataId", e]), n.IsDead() ? ControllerHolder_1.ControllerHolder.DeadReviveController.CheckOtherPlayerReviveCooldown(n.GetPlayerId(); n.GetCreatureDataId()) : a.HasTag(-1697149502) || this.n7a(r, n);
+                else Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "上场角色实体不存在", ["CreatureDataId", e])
             }
-            else Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "下场角色实体不存在或相同", ["CreatureDataId", e])
+            else Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "下场角色实体不存在或相同", ["CreatureDataId", e])
         }
     }
     static n7a(e, o)

@@ -46,7 +46,7 @@ class WorldMapController extends UiControllerBase_1.UiControllerBase
     static TryTeleport(e, r)
     {
         var o;
-        ModelManager_1.ModelManager.TeleportModel.AllowTeleportByUi ? ModelManager_1.ModelManager.MapModel.IsInstanceTeleportUnlock(e) ? this.TryEntityTeleport(e, r) : void 0 === (o = ConfigManager_1.ConfigManager.MapConfig.GetTeleportConfigById(e)) ? MapLogger_1.MapLogger.Error(63, "[地图系统]传送失败,找不到传送配置", ["teleportId", e]) : (o = ModelManager_1.ModelManager.WorldMapModel.GetEntityPosition(o.TeleportEntityConfigId, o.MapId), QuestController_1.QuestNewController.IsTrackPositionOutFailRange(o) ? ((o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(220)).FunctionMap.set(2, () =>
+        ModelManager_1.ModelManager.TeleportModel.AllowTeleportByUi ? ModelManager_1.ModelManager.MapModel.IsInstanceTeleportUnlock(e) ? this.TryEntityTeleport(e, r) : void 0 === (o = ConfigManager_1.ConfigManager.MapConfig.GetTeleportConfigById(e)) ? MapLogger_1.MapLogger.Error(64, "[地图系统]传送失败,找不到传送配置", ["teleportId", e]) : (o = ModelManager_1.ModelManager.WorldMapModel.GetEntityPosition(o.TeleportEntityConfigId, o.MapId), QuestController_1.QuestNewController.IsTrackPositionOutFailRange(o) ? ((o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(220)).FunctionMap.set(2, () =>
         {
             TeleportMisc_1.TeleportMisc.SendTeleportTransferRequest(e), r?.()
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(o)) : (TeleportMisc_1.TeleportMisc.SendTeleportTransferRequest(e), r?.())) : ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleTransmitLimit")
@@ -57,12 +57,12 @@ class WorldMapController extends UiControllerBase_1.UiControllerBase
     }
     static TryTeleportByEntityId(e, r)
     {
-        ModelManager_1.ModelManager.TeleportModel.AllowTeleportByUi ? ConfigManager_1.ConfigManager.MapConfig.GetIsInstanceTeleporterExist(e) ? void 0 !== ConfigManager_1.ConfigManager.MapConfig.GetInstEntityTeleportConfigById(e) && (TeleportMisc_1.TeleportMisc.SendTeleportTransferRequestByEntityId(e), r?.()) : MapLogger_1.MapLogger.Error(86, "[地图系统]传送失败,找不到传送配置", ["InstEntityTeleportId", e]) : ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleTransmitLimit")
+        ModelManager_1.ModelManager.TeleportModel.AllowTeleportByUi ? ConfigManager_1.ConfigManager.MapConfig.GetIsInstanceTeleporterExist(e) ? void 0 !== ConfigManager_1.ConfigManager.MapConfig.GetInstEntityTeleportConfigById(e) && (TeleportMisc_1.TeleportMisc.SendTeleportTransferRequestByEntityId(e), r?.()) : MapLogger_1.MapLogger.Error(87, "[地图系统]传送失败,找不到传送配置", ["InstEntityTeleportId", e]) : ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleTransmitLimit")
     }
     static MapOpenPush(e)
     {
         var r = new Protocol_1.Aki.Protocol.fas;
-        r.vjn = e, Net_1.Net.Send(27877, r)
+        r.vjn = e, Net_1.Net.Send(18214, r)
     }
     static OpenView(o, e, r, t)
     {
@@ -88,7 +88,7 @@ class WorldMapController extends UiControllerBase_1.UiControllerBase
         a = o.CurrentFocalMarkId;
         t === e && a === r || (UiManager_1.UiManager.IsViewShow("ItemTipsView") && UiManager_1.UiManager.CloseView("ItemTipsView"), UiManager_1.UiManager.IsViewShow("CommonRewardView") && UiManager_1.UiManager.CloseView("CommonRewardView"));
         o.CurrentFocalMarkType = e;
-        o.CurrentFocalMarkId = r, UiManager_1.UiManager.CloseAllPopView(), UiManager_1.UiManager.IsViewShow("WorldMapView") ? (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CloseAllExtraUiFromMap), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWorldMapTrackMarkItem, e, r)) : (t = {
+        o.CurrentFocalMarkId = r, UiManager_1.UiManager.IsViewShow("WorldMapView") ? (UiManager_1.UiManager.CloseAllPopView(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CloseAllExtraUiFromMap), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWorldMapTrackMarkItem, e, r)) : (t = {
             MarkType: e,
             MarkId: r,
             OpenFogId: 0
@@ -133,9 +133,9 @@ class WorldMapController extends UiControllerBase_1.UiControllerBase
     static Mdl(r)
     {
         var e = Protocol_1.Aki.Protocol.wg_.create();
-        Net_1.Net.Call(25652, e; e =>
+        Net_1.Net.Call(19320, e; e =>
         {
-            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 22296);
+            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 25112);
             e = {
                 InstanceDungeonId: r,
                 Position: Vector_1.Vector.Create(e.D7n, e.A7n, e.L7n)
@@ -168,9 +168,9 @@ class WorldMapController extends UiControllerBase_1.UiControllerBase
             Y: r.Y,
             Z: r.Z
         };
-        t.w7n = o, Net_1.Net.Call(27173, t; e =>
+        t.w7n = o, Net_1.Net.Call(22873, t; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16633)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27663)
         })
     }
     static EnableWorldNavigationDebug(e)
@@ -232,14 +232,14 @@ WorldMapController.nye = () =>
 WorldMapController.Uct = e =>
 {
     const r = ModelManager_1.ModelManager.WorldMapModel.PendingOpenWorldMapQuestId;
-    if (void 0 === r) Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 63, "【疑难杂症】地图聚焦行为->任务id被提前清空了", ["questId", r]), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AfterLogicTreeChildQuestNodeStatusChange, _a.Uct);
+    if (void 0 === r) Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 64, "【疑难杂症】地图聚焦行为->任务id被提前清空了", ["questId", r]), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AfterLogicTreeChildQuestNodeStatusChange, _a.Uct);
     else if (6 === e.Type && e.TreeConfigId === ModelManager_1.ModelManager.WorldMapModel.PendingOpenWorldMapQuestId)
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AfterLogicTreeChildQuestNodeStatusChange, _a.Uct);
         const r = ModelManager_1.ModelManager.WorldMapModel.PendingOpenWorldMapQuestId;
         ModelManager_1.ModelManager.WorldMapModel.PendingOpenWorldMapQuestId = void 0;
         var e = ModelManager_1.ModelManager.MapModel.GetMarkByQuestId(r);
-        void 0 === e ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 63, "地图聚焦行为失败->任务仍没有创建标记", ["questId", r]) : (e = {
+        void 0 === e ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 64, "地图聚焦行为失败->任务仍没有创建标记", ["questId", r]) : (e = {
             MarkId: e.MarkId,
             MarkType: e.MarkType
         }, ControllerHolder_1.ControllerHolder.WorldMapController.OpenView(2, !1, e, () =>

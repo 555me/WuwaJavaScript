@@ -79,7 +79,7 @@ class ImmutableArray extends Array
     }
     ZYa(t)
     {
-        Log_1.Log.CheckError() && Log_1.Log.Error("Core", 62, "ImmutableArray 不允许修改", ["函数名", t])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Core", 63, "ImmutableArray 不允许修改", ["函数名", t])
     }
 }
 exports.ImmutableArray = ImmutableArray;

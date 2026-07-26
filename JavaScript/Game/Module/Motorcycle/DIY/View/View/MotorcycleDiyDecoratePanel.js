@@ -47,7 +47,7 @@ this.Yyf]]
     {
         e = e.map((e, t) => new MotorcycleDiyDefine_1.MotorcycleDiyOutlookBoxItemData(3, e, t));
         this.aSf.RefreshByData(e);
-        this.GetItem(5).SetUIActive(ModelManager_1.ModelManager.MotorcycleDiyModel.RedDotHasNewDecorationByAnyPartVisible())
+        this.GetItem(5).SetUIActive(ModelManager_1.ModelManager.MotorcycleDiyModel.RedDotHasNewDecorationByAnyPart())
     }
     SetEditable(e)
     {

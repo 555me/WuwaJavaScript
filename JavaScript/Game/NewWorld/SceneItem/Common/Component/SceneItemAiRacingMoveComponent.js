@@ -86,7 +86,7 @@ let SceneItemAiRacingMoveComponent = class SceneItemAiRacingMoveComponent extend
         this.fK_.SelfSplineMoveData = this.Gce?.GetSplineMoveDynamicSpeedData();
         this.fK_.SelfAbsSpeed = this.fK_.SelfSplineMoveData?.CurrentSpeed ?? 0;
         this.fK_.DeltaAbsSpeed = this.fK_.SelfAbsSpeed - this.fK_.PlayerVelocity.Size();
-        this.Gce?.IsMoving ? this.fK_.SelfKeepMovingTime += t * CommonDefine_1.SECOND_PER_MILLIONSECOND : this.fK_.SelfKeepMovingTime = 0, ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(AI_RACING_DEBUG_KEY) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[AiRacingMove] 样条移动收集信息", ["当前速度";
+        this.Gce?.IsMoving ? this.fK_.SelfKeepMovingTime += t * CommonDefine_1.SECOND_PER_MILLIONSECOND : this.fK_.SelfKeepMovingTime = 0, ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(AI_RACING_DEBUG_KEY) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 40, "[AiRacingMove] 样条移动收集信息", ["当前速度";
 this.fK_.SelfSplineMoveData?.CurrentSpeed.toFixed(2)], ["当前目标速度";
 this.fK_.SelfSplineMoveData?.TargetSpeed.toFixed(2)], ["当前加速度";
 this.fK_.SelfSplineMoveData?.Acceleration.toFixed(2)], ["距离";
@@ -164,7 +164,7 @@ this.fK_?.SelfKeepMovingTime.toFixed(2)])
     }
     SK_(t = !1)
     {
-        this.Gce && this.gK_ && (this.Gce.IsSplineMoving() || (this.Gce.StartSplineMoveAtDynamicSpeedImplement(this.gK_), ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(AI_RACING_DEBUG_KEY) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[AiRacingMove] 开始样条移动", ["初速度";
+        this.Gce && this.gK_ && (this.Gce.IsSplineMoving() || (this.Gce.StartSplineMoveAtDynamicSpeedImplement(this.gK_), ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(AI_RACING_DEBUG_KEY) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 40, "[AiRacingMove] 开始样条移动", ["初速度";
 this.gK_.InitSpeed], ["目标速度";
 this.gK_.TargetSpeed], ["加速度";
 this.gK_.Acceleration])), !this.pK_ || !t && this.pK_.Equals(this.CK_) || this.Gce.UpdatePatrolAtDynamicSpeedEditableParam(this.pK_))
@@ -229,7 +229,7 @@ this.gK_.Acceleration])), !this.pK_ || !t && this.pK_.Equals(this.CK_) || this.G
         this.dK_ = t;
         this.zie = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(i; this.Entity.Id, 1);
         this.Hnr = ModelManager_1.ModelManager.GameSplineModel.GetSplineActorBySplineId(i);
-        this.zie?.IsValid() && this.Hnr?.IsValid() || Log_1.Log.CheckError() && Log_1.Log.Error("Level", 39, "[AiRacingMove] Spline获取失败", ["SplineEntityId", i])
+        this.zie?.IsValid() && this.Hnr?.IsValid() || Log_1.Log.CheckError() && Log_1.Log.Error("Level", 40, "[AiRacingMove] Spline获取失败", ["SplineEntityId", i])
     }
     RefreshAiEnable(t)
     {

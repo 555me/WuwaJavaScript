@@ -51,9 +51,9 @@ class LauncherGameSettingLib
     }
     static XSa(e, t, a; i = 0)
     {
-        var r;
+        var L;
         a = LauncherStorageLib_1.LauncherStorageLib.GetGlobal(a, void 0);
-        void 0 !== a ? (LauncherLog_1.LauncherLog.Debug("[LauncherGameSettingLib][GameSettings]设置游戏数据Map时，存在新版本的游戏设置，将读取新版本的游戏设置数据", ["functionId", t], ["value", a]), e.set(t, Number(a))) : (a = LauncherConfigLib_1.LauncherConfigLib.GetGameSettingsMenuConfigByFunctionId(t)) ? (r = a.GetDefaultValue(), LauncherLog_1.LauncherLog.Info("[LauncherGameSettingLib][GameSettings]设置游戏数据Map", ["functionId", t], ["defaultValue", r], ["NotFoundValue", i]), e.set(t, a ? r : i)) : (LauncherLog_1.LauncherLog.Info("[LauncherGameSettingLib][GameSettings]找不到设置系统表配置", ["functionId", t], ["NotFoundValue", i]), e.set(t, i))
+        void 0 !== a ? (LauncherLog_1.LauncherLog.Debug("[LauncherGameSettingLib][GameSettings]设置游戏数据Map时，存在新版本的游戏设置，将读取新版本的游戏设置数据", ["functionId", t], ["value", a]), e.set(t, Number(a))) : (a = LauncherConfigLib_1.LauncherConfigLib.GetGameSettingsMenuConfigByFunctionId(t)) ? (L = a.GetDefaultValue(), LauncherLog_1.LauncherLog.Info("[LauncherGameSettingLib][GameSettings]设置游戏数据Map", ["functionId", t], ["defaultValue", L], ["NotFoundValue", i]), e.set(t, a ? L : i)) : (LauncherLog_1.LauncherLog.Info("[LauncherGameSettingLib][GameSettings]找不到设置系统表配置", ["functionId", t], ["NotFoundValue", i]), e.set(t, i))
     }
     static rNi(e, t)
     {
@@ -108,20 +108,10 @@ class LauncherGameSettingLib
         }
         return t.length ? t.sort((e, t) => e.X === t.X ? t.Y - e.Y : t.X - e.X) : (LauncherLog_1.LauncherLog.Info("[LauncherGameSettingLib][GameSettings]获取当前分辨率列表失败"), t.push(UE.GameUserSettings.GetGameUserSettings().GetDesktopResolution())), 0 < t.length && 3620 === t[0].X && 2036 === t[0].Y && t.shift(), LauncherLog_1.LauncherLog.Debug("最后的分辨率列表结果", ["resolutionList", t]), t
     }
-    static sUv()
-    {
-        var e = this.GetResolutionList();
-        if (0 < e.length)
-        {
-            e = e[0].X / e[0].Y;
-            if (e < 1.8 || 2.6 < e) return LauncherLog_1.LauncherLog.Info("鸿蒙折叠屏适配", ["ScreenRatio", e]), !0
-        }
-        return !1
-    }
     static w6c(e)
     {
         var t;
-        Platform_1.Platform.IsRedMagicDevice() || (Platform_1.Platform.IsFoldingScreen() && Platform_1.Platform.IsAndroidPlatform() || Platform_1.Platform.IsOpenHarmonyPlatform() && this.sUv()) && ("Android_Low" === (t = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetDeviceProfileBaseProfileName()) ? UE.KismetSystemLibrary.ExecuteConsoleCommand(e, "r.MobileContentScaleFactor 2") : "Android_Mid" === t ? UE.KismetSystemLibrary.ExecuteConsoleCommand(e, "r.MobileContentScaleFactor 2.5") : "Android_High" === t || "Android_VeryHigh" === t ? UE.KismetSystemLibrary.ExecuteConsoleCommand(e, "r.MobileContentScaleFactor 3") : UE.KismetSystemLibrary.ExecuteConsoleCommand(e, "r.MobileContentScaleFactor 2"))
+        Platform_1.Platform.IsRedMagicDevice() || Platform_1.Platform.IsFoldingScreen() && (Platform_1.Platform.IsAndroidPlatform() || Platform_1.Platform.IsOpenHarmonyPlatform()) && ("Android_Low" === (t = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetDeviceProfileBaseProfileName()) ? UE.KismetSystemLibrary.ExecuteConsoleCommand(e, "r.MobileContentScaleFactor 2") : "Android_Mid" === t ? UE.KismetSystemLibrary.ExecuteConsoleCommand(e, "r.MobileContentScaleFactor 2.5") : "Android_High" === t || "Android_VeryHigh" === t ? UE.KismetSystemLibrary.ExecuteConsoleCommand(e, "r.MobileContentScaleFactor 3") : UE.KismetSystemLibrary.ExecuteConsoleCommand(e, "r.MobileContentScaleFactor 2"))
     }
 }(exports.LauncherGameSettingLib = LauncherGameSettingLib).Vve = void 0;
 //# sourceMappingURL=LauncherGameSettingLib.js.map

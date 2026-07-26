@@ -434,7 +434,7 @@ this.Entity.Id])
         e.YVn = Protocol_1.Aki.Protocol.L4s.create();
         e.YVn.Zjn = MathUtils_1.MathUtils.NumberToLong(t.GetComponent(0).GetCreatureDataId());
         e.YVn._Wn = MathUtils_1.MathUtils.BigIntToLong(BigInt(i.CaughtId));
-        e.YVn.uWn = !1, CombatMessage_1.CombatNet.Send(22650; this.Entity, e)
+        e.YVn.uWn = !1, CombatMessage_1.CombatNet.Send(21930; this.Entity, e)
     }
     Vh1(t, i)
     {
@@ -479,7 +479,7 @@ this.Hte?.ActorVelocity]), t.Targets.push(this.Entity);
         CombatLog_1.CombatLog.Info("Caught"; this.Entity, "结束被抓取");
         this.EndBeCaughtInternal();
         this.hWl || ((t = Protocol_1.Aki.Protocol.Le_.create()).YVn = Protocol_1.Aki.Protocol.L4s.create(); t.YVn.uWn = !0, CombatLog_1.CombatLog.Info("Caught"; this.Entity, "此对象结束被抓取,若联机通知远端", ["CaughtId";
-this.o4r?.CaughtId]), CombatMessage_1.CombatNet.Send(22650; this.Entity, t))
+this.o4r?.CaughtId]), CombatMessage_1.CombatNet.Send(21930; this.Entity, t))
     }
     EndBeCaughtHandle()
     {

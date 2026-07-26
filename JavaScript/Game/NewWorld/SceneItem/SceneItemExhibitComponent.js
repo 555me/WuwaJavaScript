@@ -71,7 +71,7 @@ let SceneItemExhibitComponent = SceneItemExhibitComponent_1 = class SceneItemExh
     {
         e = e.GetParam(SceneItemExhibitComponent_1)[0];
         return this.ExhibitData = e;
-        this.ExhibitData || Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "SceneItemExhibitComponent ExhibitData is undefined"), !0
+        this.ExhibitData || Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 59, "SceneItemExhibitComponent ExhibitData is undefined"), !0
     }
     OnStart()
     {
@@ -87,7 +87,7 @@ let SceneItemExhibitComponent = SceneItemExhibitComponent_1 = class SceneItemExh
     {
         var e, t;
         i = (this.ActorComp?.GetInteractionMainActor()).GetActorByKey(EXHIBIT_ACTOR_REFERENCE_KEY);
-        i ? (void 0 !== (e = this.ExhibitData.ExhibitConfig.ActiveEffect) && (this.tat = e.Path; t = Vector_1.Vector.Create(e.Offset.X ?? 0, e.Offset.Y ?? 0, e.Offset.Z ?? 0); this.j$o.SetLocation(this.ActorComp.Owner.D_K2_GetActorLocation()); this.j$o.GetLocation().Addition(t; this.j$o.GetLocation()); this.j$o.SetScale3D(Vector_1.Vector.Create(e.Scale, e.Scale, e.Scale))); i.SetActorTickEnabled(!0); i.PrimaryActorTick.bCanEverTick = !0; this.olg = i; this.CreatureDataComp.ExhibitionItemId <= 0 ? this.HideSkeletalMeshComponent() : this.RefreshSkeletalMeshComponent(this.CreatureDataComp.ExhibitionItemId, !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "SceneItemExhibitComponent exhibitActor is undefined")
+        i ? (void 0 !== (e = this.ExhibitData.ExhibitConfig.ActiveEffect) && (this.tat = e.Path; t = Vector_1.Vector.Create(e.Offset.X ?? 0, e.Offset.Y ?? 0, e.Offset.Z ?? 0); this.j$o.SetLocation(this.ActorComp.Owner.D_K2_GetActorLocation()); this.j$o.GetLocation().Addition(t; this.j$o.GetLocation()); this.j$o.SetScale3D(Vector_1.Vector.Create(e.Scale, e.Scale, e.Scale))); i.SetActorTickEnabled(!0); i.PrimaryActorTick.bCanEverTick = !0; this.olg = i; this.CreatureDataComp.ExhibitionItemId <= 0 ? this.HideSkeletalMeshComponent() : this.RefreshSkeletalMeshComponent(this.CreatureDataComp.ExhibitionItemId, !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 59, "SceneItemExhibitComponent exhibitActor is undefined")
     }
     OnTick(e)
     {
@@ -106,7 +106,7 @@ let SceneItemExhibitComponent = SceneItemExhibitComponent_1 = class SceneItemExh
     }
     y2g()
     {
-        EffectSystem_1.EffectSystem.IsValid(this.v2g) && (EffectSystem_1.EffectSystem.StopEffectById(this.v2g, "SceneItemExhibitComponent", !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 58, "SceneItemExhibitComponent ReleaseEffect EffectHandleId", ["EffectHandleId";
+        EffectSystem_1.EffectSystem.IsValid(this.v2g) && (EffectSystem_1.EffectSystem.StopEffectById(this.v2g, "SceneItemExhibitComponent", !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 59, "SceneItemExhibitComponent ReleaseEffect EffectHandleId", ["EffectHandleId";
 this.v2g]); this.v2g = 0)
     }
     RefreshSkeletalMeshComponent(e; t = !1)
@@ -133,22 +133,22 @@ this.v2g]); this.v2g = 0)
         if (2 === e)
         {
             var s = ConfigManager_1.ConfigManager.InventoryConfig.GetWeaponItemConfig(t);
-            if (!s) return void(Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "WeaponConfig is undefined", ["id", t]));
+            if (!s) return void(Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 59, "WeaponConfig is undefined", ["id", t]));
             i = s.Models;
             o = s.StandAnim
         }
         else
         {
-            if (10 !== e) return void(Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "Invalid ItemType", ["id", t], ["itemType", e]));
+            if (10 !== e) return void(Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 59, "Invalid ItemType", ["id", t], ["itemType", e]));
             s = WeaponSkinById_1.configWeaponSkinById.GetConfig(t);
-            if (!s) return void(Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "WeaponSkinConfig is undefined", ["id", t]));
+            if (!s) return void(Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 59, "WeaponSkinConfig is undefined", ["id", t]));
             i = s.Models;
             o = s.StandAnim
         }
         this.olg.SetActorHiddenInGame(!0);
         this.CharRenderingComponent?.ResetAllRenderingState();
         this.Zht();
-        this.ulg(), i.length <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "ModelIdList is empty", ["id", t]) : o.length <= 0 ? this.llg(i, () =>
+        this.ulg(), i.length <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 59, "ModelIdList is empty", ["id", t]) : o.length <= 0 ? this.llg(i, () =>
         {
             this.olg.SetActorHiddenInGame(!1);
             this.nlg = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue;
@@ -189,7 +189,7 @@ this.v2g]); this.v2g = 0)
             var i = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(e);
             i = ExhibitWeaponTransformById_1.configExhibitWeaponTransformById.GetConfig(i.TransformId);
             o = this.xdg(i, 1 < this.SkeletonComponentList.length);
-            if (o.length !== this.SkeletonComponentList.length) Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "WeaponLoadComplete transformList length not equal SkeletonComponentList length", ["itemId", e]);
+            if (o.length !== this.SkeletonComponentList.length) Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 59, "WeaponLoadComplete transformList length not equal SkeletonComponentList length", ["itemId", e]);
             else
             {
                 for (var [s, n] of this.SkeletonComponentList.entries()) n.K2_SetRelativeTransform(o[s].ToUeTransformOld(), !1, void 0, !1);
@@ -231,7 +231,7 @@ this.v2g]); this.v2g = 0)
         for (const i of e)
         {
             var t = ModelUtil_1.ModelUtil.GetModelConfig(i).网格体.ToAssetPathName();
-            !t || StringUtils_1.StringUtils.IsEmpty(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "SceneItemExhibitComponent meshPath is empty", ["modelId", i]) : _.push(t)
+            !t || StringUtils_1.StringUtils.IsEmpty(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 59, "SceneItemExhibitComponent meshPath is empty", ["modelId", i]) : _.push(t)
         }
         this.ulg();
         this.j7l = UiModelResourcesManager_1.UiModelResourcesManager.LoadUiModelResources(_, (e, t) =>
@@ -240,7 +240,7 @@ this.v2g]); this.v2g = 0)
             for (const r of _)
             {
                 var o = t?.get(r);
-                o ? i.push(o) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "SceneItemExhibitComponent LoadUiModelResources mesh is undefined", ["meshPath", r])
+                o ? i.push(o) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 59, "SceneItemExhibitComponent LoadUiModelResources mesh is undefined", ["meshPath", r])
             }
             this.mlg();
             this.Bwr(this.SkeletonComponentList; this.olg);
@@ -298,14 +298,14 @@ this.v2g]); this.v2g = 0)
     {
         this.nlg = ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.AnimationAsset; e =>
         {
-            e ? i(e) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "SceneItemExhibitComponent LoadAnimByModelId animAsset is undefined", ["standAnim", t])
+            e ? i(e) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 59, "SceneItemExhibitComponent LoadAnimByModelId animAsset is undefined", ["standAnim", t])
         }, 100, "Ui.PhantomUi")
     }
     ODg(t, i)
     {
         this.BDg = ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.AnimationAsset; e =>
         {
-            e ? i(e) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "SceneItemExhibitComponent LoadSecondAnimByModelId animAsset is undefined", ["secondAnim", t])
+            e ? i(e) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 59, "SceneItemExhibitComponent LoadSecondAnimByModelId animAsset is undefined", ["secondAnim", t])
         }, 100, "Ui.PhantomUi")
     }
     xdg(e, t)
@@ -328,7 +328,7 @@ this.v2g]); this.v2g = 0)
     }
     SetExhibitShowEffect(e)
     {
-        e ? EffectSystem_1.EffectSystem.IsValid(this.v2g) || this.tat && (this.v2g = EffectSystem_1.EffectSystem.SpawnEffect(this.ActorComp.Owner; this.j$o.ToUeTransform(); this.tat, "SceneItemExhibitComponent"), Log_1.Log.CheckInfo()) && Log_1.Log.Info("SceneItem", 58, "SceneItemExhibitComponent SetExhibitShowEffect EffectHandleId", ["EffectHandleId";
+        e ? EffectSystem_1.EffectSystem.IsValid(this.v2g) || this.tat && (this.v2g = EffectSystem_1.EffectSystem.SpawnEffect(this.ActorComp.Owner; this.j$o.ToUeTransform(); this.tat, "SceneItemExhibitComponent"), Log_1.Log.CheckInfo()) && Log_1.Log.Info("SceneItem", 59, "SceneItemExhibitComponent SetExhibitShowEffect EffectHandleId", ["EffectHandleId";
 this.v2g]) : this.y2g()
     }
     GetExhibitConfig()

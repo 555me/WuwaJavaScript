@@ -107,7 +107,7 @@ class EditBattleTeamModel extends ModelBase_1.ModelBase
     }
     SetLeaderPlayerId(e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "[EditBattleTeam]设置队长", ["PlayerId", e]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 49, "[EditBattleTeam]设置队长", ["PlayerId", e]);
         this.Z3t = e
     }
     get GetLeaderPlayerId()
@@ -273,7 +273,7 @@ class EditBattleTeamModel extends ModelBase_1.ModelBase
     ResetAllRoleSlotData()
     {
         for (const e of this.Y3t.values()) e.ResetRoleData();
-        this.e4t.clear(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "[EditBattleTeam]还原所有战前编队数据")
+        this.e4t.clear(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 49, "[EditBattleTeam]还原所有战前编队数据")
     }
     HasSameConfigIdInAnyOwnRoleSlot(e)
     {
@@ -327,7 +327,7 @@ class EditBattleTeamModel extends ModelBase_1.ModelBase
         for (let e = 1; e <= SceneTeamDefine_1.SCENE_TEAM_MAX_NUM; e++)
         {
             var t = this.GetRoleSlotData(e);
-            t.HasRole ? (t = t.GetRoleData, Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "[EditBattleTeam]战前编队 Position 号位的角色信息: RoleData ", ["Position", e], ["RoleData", t])) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "[EditBattleTeam]战前编队 Position 号位没有角色", ["Position", e])
+            t.HasRole ? (t = t.GetRoleData, Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 49, "[EditBattleTeam]战前编队 Position 号位的角色信息: RoleData ", ["Position", e], ["RoleData", t])) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 49, "[EditBattleTeam]战前编队 Position 号位没有角色", ["Position", e])
         }
     }
     SetCurrentEditPosition(e)
@@ -489,7 +489,7 @@ class EditBattleTeamModel extends ModelBase_1.ModelBase
         {
             var t = a.GetIndex();
             r = this.GetRoleSlotData(t);
-            r && (a.IsEmpty() && a.IsLeader() ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "[EditBattleTeam]此位置没有角色:{Position}", ["{Position}", t]) : a.IsEmpty() || (t = this.CreateRoleDataFromPrewarData(a); r.SetRoleData(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "[EditBattleTeam]当初始化所有联机战前编队数据时,玩家在线索引:OnlineIndex,玩家信息:PrewarFormation", ["OnlineIndex";
+            r && (a.IsEmpty() && a.IsLeader() ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 49, "[EditBattleTeam]此位置没有角色:{Position}", ["{Position}", t]) : a.IsEmpty() || (t = this.CreateRoleDataFromPrewarData(a); r.SetRoleData(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 49, "[EditBattleTeam]当初始化所有联机战前编队数据时,玩家在线索引:OnlineIndex,玩家信息:PrewarFormation", ["OnlineIndex";
 a.GetOnlineNumber()], ["PrewarFormation", a]), a.IsLeader() && (r = a.GetPlayerId(); this.SetLeaderPlayerId(r))))
         }
         void 0 === this.GetLeaderPlayerId && (e = ModelManager_1.ModelManager.PlayerInfoModel.GetId(); this.SetLeaderPlayerId(e)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshEditBattleRoleSlotData, "初始化所有多人联机的战前编队角色数据");
@@ -504,17 +504,17 @@ a.GetOnlineNumber()], ["PrewarFormation", a]), a.IsLeader() && (r = a.GetPlayerI
         var a = this.GetCurrentFightFormation.AutoRole;
         if (a && 0 < a.length)
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "[EditBattleTeam]当初始化所有单人战前编队数据时,此编队填写了自动上阵角色", ["autoRoleGroupIdList", a]);
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 49, "[EditBattleTeam]当初始化所有单人战前编队数据时,此编队填写了自动上阵角色", ["autoRoleGroupIdList", a]);
             let e = 1;
             for (const _ of a)
             {
                 var t;
                 o = this.GetRoleSlotData(e);
-                o && ((t = this.e4t.get(_)) ? (t = this.CreateRoleDataFromRoleInstance(t); o.SetRoleData(t), e++) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Formation", 48, "[EditBattleTeam]自动上阵角色配置的角色Id不在试用角色列表中", ["autoRoleGroupConfigId", _]))
+                o && ((t = this.e4t.get(_)) ? (t = this.CreateRoleDataFromRoleInstance(t); o.SetRoleData(t), e++) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Formation", 49, "[EditBattleTeam]自动上阵角色配置的角色Id不在试用角色列表中", ["autoRoleGroupConfigId", _]))
             }
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshEditBattleRoleSlotData, "自动上阵指定临时角色"), void this.PrintRoleSlotsDebugString()
         }
-        else if (this.HasAnyLimit()) Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "[EditBattleTeam]单人战前编队存在编队限制,将不会读取编队数据初始化");
+        else if (this.HasAnyLimit()) Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 49, "[EditBattleTeam]单人战前编队存在编队限制,将不会读取编队数据初始化");
         else
         {
             let t = void 0;
@@ -544,7 +544,7 @@ a.GetOnlineNumber()], ["PrewarFormation", a]), a.IsLeader() && (r = a.GetPlayerI
                     var s, f, d;
                     h = u.ConfigId;
                     g = u.RoleSkinId;
-                    h <= 0 || r !== u.PlayerId || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "[EditBattleTeam]当初始化所有单人战前编队数据时,编队位置:{Position},角色Id:{ConfigId},玩家Id:{PlayerId}", ["{Position}", e], ["{ConfigId}", h], ["{PlayerId}", u.PlayerId]), 0 < (s = this.GetMaxLimitRoleCount()) && e > s) || (s = this.GetRoleSlotData(e); this.CanAddRoleToEditTeam(h) && (f = new EditBattleRoleData_1.EditBattleRoleData; d = l.GetRoleDataById(h)?.GetLevelData().GetLevel() ?? 0, f.Init(r, h, g, 1, n, d, !0, !0); s.SetRoleData(f), e++))
+                    h <= 0 || r !== u.PlayerId || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 49, "[EditBattleTeam]当初始化所有单人战前编队数据时,编队位置:{Position},角色Id:{ConfigId},玩家Id:{PlayerId}", ["{Position}", e], ["{ConfigId}", h], ["{PlayerId}", u.PlayerId]), 0 < (s = this.GetMaxLimitRoleCount()) && e > s) || (s = this.GetRoleSlotData(e); this.CanAddRoleToEditTeam(h) && (f = new EditBattleRoleData_1.EditBattleRoleData; d = l.GetRoleDataById(h)?.GetLevelData().GetLevel() ?? 0, f.Init(r, h, g, 1, n, d, !0, !0); s.SetRoleData(f), e++))
                 }
             }
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshEditBattleRoleSlotData, "初始化所有单人的战前编队角色数据");

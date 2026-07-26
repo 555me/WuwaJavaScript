@@ -3,9 +3,9 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
-class TsAnimNotifyStateSetCollisionChannel extends UE.KuroAnimNotifyState
+const TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateSetCollisionChannel extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -13,25 +13,27 @@ class TsAnimNotifyStateSetCollisionChannel extends UE.KuroAnimNotifyState
         this.IgnoreChannels = void 0
     }
     Constructor()
-    {}
-    K2_NotifyBegin(e, t, r)
     {
-        var s = e.GetOwner();
+        super.Constructor()
+    }
+    K2_NotifyBegin(t, e, r)
+    {
+        var s = t.GetOwner();
         if (s instanceof TsBaseCharacter_1.default)
         {
             var a = this.IgnoreChannels.Num();
-            for (let e = 0; e < a; e++) s.CapsuleComponent.SetCollisionResponseToChannel(this.IgnoreChannels.Get(e), 0);
+            for (let t = 0; t < a; t++) s.CapsuleComponent.SetCollisionResponseToChannel(this.IgnoreChannels.Get(t), 0);
             return !0
         }
         return !1
     }
-    K2_NotifyEnd(e, t)
+    K2_NotifyEnd(t, e)
     {
-        var r = e.GetOwner();
+        var r = t.GetOwner();
         if (r instanceof TsBaseCharacter_1.default)
         {
             var s = this.IgnoreChannels.Num();
-            for (let e = 0; e < s; e++) r.CapsuleComponent.SetCollisionResponseToChannel(this.IgnoreChannels.Get(e), 2);
+            for (let t = 0; t < s; t++) r.CapsuleComponent.SetCollisionResponseToChannel(this.IgnoreChannels.Get(t), 2);
             return !0
         }
         return !1

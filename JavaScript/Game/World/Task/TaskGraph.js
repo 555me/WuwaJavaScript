@@ -36,7 +36,7 @@ class TaskGraph
         r = (0, TaskUtils_1.graphHasCycles)(this.GK1);
         if (r.HasCycle) throw new Error(`检测到了循环依赖:
 ` + r.Cycle.join("\n"));
-        TaskGraph.VisualizeTaskGraph && Log_1.Log.CheckDebug() && Log_1.Log.Debug("TaskGraph", 72, new TaskGraphVisualizer_1.TaskGraphVisualizer(s).Visualize())
+        TaskGraph.VisualizeTaskGraph && Log_1.Log.CheckDebug() && Log_1.Log.Debug("TaskGraph", 73, new TaskGraphVisualizer_1.TaskGraphVisualizer(s).Visualize())
     }
     async Run(t)
     {
@@ -59,7 +59,7 @@ class TaskGraph
             }
             catch (r)
             {
-                throw o.Failed = !0, r instanceof Error ? (Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("TaskGraph", 72, "TaskGraph执行异常", r, ["error", r.message], ["taskToRun", o]), r) : (Log_1.Log.CheckError() && Log_1.Log.Error("TaskGraph", 72, "TaskGraph执行异常", ["error", r], ["taskToRun", o]), new Error("TaskGraph执行异常"))
+                throw o.Failed = !0, r instanceof Error ? (Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("TaskGraph", 73, "TaskGraph执行异常", r, ["error", r.message], ["taskToRun", o]), r) : (Log_1.Log.CheckError() && Log_1.Log.Error("TaskGraph", 73, "TaskGraph执行异常", ["error", r], ["taskToRun", o]), new Error("TaskGraph执行异常"))
             }
             finally
             {

@@ -25,6 +25,7 @@ class BaseDiffPatchProcedure
     {
         this.jSr = !1;
         this.WSr = void 0;
+        this.HadOldResCleaned = !1;
         this.KSr = void 0;
         this.ViewMgr = void 0;
         this.RegistryExtraPack = async (e, t) => Promise.resolve();
@@ -103,8 +104,8 @@ class BaseDiffPatchProcedure
         try
         {
             var i = await t.HasContentOnRemote();
-            a = (r = await t.DownloadManifests(i); r = await t.ResolveManifests(), await this.RegistryExtraPack(t; this.ViewMgr), await this.OnAfterResolveManifests(t); this.GetPatchUpdateMode()), [, n, c] = await t.AnalyzeRequireFiles(a; this.IsFirstTimeUpdateForPackage(), o), [_, u, s] = (await t.DownloadFiles(n, c, !1), await t.ExecutePatch());
-            await t.DownloadMissFiles(u, s, _, !1), await t.MoveSameFiles(), t.ProcessRecord()
+            a = (r = await t.DownloadManifests(i); r = await t.ResolveManifests(), await this.RegistryExtraPack(t; this.ViewMgr), await this.OnAfterResolveManifests(t); this.GetPatchUpdateMode()), [, n, c] = await t.AnalyzeRequireFiles(a; this.IsFirstTimeUpdateForPackage(), o), [_, s, u] = (0 < n.length && (t.HadDiskChange = !0), await t.DownloadFiles(n, c, !1), await t.ExecutePatch());
+            0 < s.length && (t.HadDiskChange = !0), await t.DownloadMissFiles(s, u, _, !1), await t.MoveSameFiles(), t.ProcessRecord()
         }
         catch (e)
         {
@@ -121,20 +122,21 @@ class BaseDiffPatchProcedure
     async Complete()
     {
         var e = new HotPatchLogReport_1.HotPatchLog;
-        return e.s_step_id = "complete_hot_patch", HotPatchLogReport_1.HotPatchLogReport.Report(e), await this.ViewMgr.ShowInfo(!1, "CompleteHotFix"), await this.ViewMgr.WaitFrame(), LauncherFileLib_1.LauncherFileLib.ClearOldPackageResDir(), !0
+        return e.s_step_id = "complete_hot_patch", HotPatchLogReport_1.HotPatchLogReport.Report(e), await this.ViewMgr.ShowInfo(!1, "CompleteHotFix"), await this.ViewMgr.WaitFrame(), LauncherFileLib_1.LauncherFileLib.ClearOldPackageResDir();
+        this.HadOldResCleaned = LauncherFileLib_1.LauncherFileLib.HadDeletion, !0
     }
     async yza(e, t, o)
     {
         let r = void 0;
         var i = new HotPatchLogReport_1.HotPatchLog;
         i.s_step_id = "check_remote_config";
-        for (const u of e)
+        for (const s of e)
         {
-            LauncherLog_1.LauncherLog.Info("开始获取远程配置文件", ["prefix", u], ["configUrl", t]);
+            LauncherLog_1.LauncherLog.Info("开始获取远程配置文件", ["prefix", s], ["configUrl", t]);
             var a;
-            n = await (0, UrlPrefixHttpRequest_1.httpRequest)(u + t);
+            n = await (0, UrlPrefixHttpRequest_1.httpRequest)(s + t);
             c = new HotPatchLogReport_1.HotPatchLog;
-            _ = (c.s_url_prefix = u; c.s_step_id = "request_remote_config",
+            _ = (c.s_url_prefix = s; c.s_step_id = "request_remote_config",
             {
                 success: !0
             });
@@ -142,7 +144,7 @@ class BaseDiffPatchProcedure
                 Success: "failed",
                 Reason: n.Result,
                 HttpCode: n.Code
-            }; _.success = !1; _.info = a; c.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(_), HotPatchLogReport_1.HotPatchLogReport.Report(c)) : (LauncherLog_1.LauncherLog.Info("获取远程配置文件成功"); c.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(_), HotPatchLogReport_1.HotPatchLogReport.Report(c); a = (0, puerts_1.$ref)(void 0), UE.KuroLauncherLibrary.Decrypt(n.Result, a) ? (n = new RemoteConfig_1.RemoteVersionConfig(JSON.parse((0, puerts_1.$unref)(a))); _.success = !0; c.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(_), HotPatchLogReport_1.HotPatchLogReport.Report(c), o.set(u, n), void 0 !== n.UpdateTime && "number" == typeof n.UpdateTime && (void 0 === r || r.UpdateTime < n.UpdateTime) && (r = n)) : (LauncherLog_1.LauncherLog.Error("远程配置文件内容无法解析！"); _.success = !1; _.info = "failed, can not decrypt file"; c.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(_), HotPatchLogReport_1.HotPatchLogReport.Report(c); i.s_url_prefix = u; i.s_step_result = "decrypt config failed", HotPatchLogReport_1.HotPatchLogReport.Report(i)))
+            }; _.success = !1; _.info = a; c.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(_), HotPatchLogReport_1.HotPatchLogReport.Report(c)) : (LauncherLog_1.LauncherLog.Info("获取远程配置文件成功"); c.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(_), HotPatchLogReport_1.HotPatchLogReport.Report(c); a = (0, puerts_1.$ref)(void 0), UE.KuroLauncherLibrary.Decrypt(n.Result, a) ? (n = new RemoteConfig_1.RemoteVersionConfig(JSON.parse((0, puerts_1.$unref)(a))); _.success = !0; c.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(_), HotPatchLogReport_1.HotPatchLogReport.Report(c), o.set(s, n), void 0 !== n.UpdateTime && "number" == typeof n.UpdateTime && (void 0 === r || r.UpdateTime < n.UpdateTime) && (r = n)) : (LauncherLog_1.LauncherLog.Error("远程配置文件内容无法解析！"); _.success = !1; _.info = "failed, can not decrypt file"; c.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(_), HotPatchLogReport_1.HotPatchLogReport.Report(c); i.s_url_prefix = s; i.s_step_result = "decrypt config failed", HotPatchLogReport_1.HotPatchLogReport.Report(i)))
         }
         return r
     }
@@ -155,11 +157,11 @@ class BaseDiffPatchProcedure
         n = (i.s_step_id = "end_download_remote_config", new HotPatchLogReport_1.HotPatchLog);
         n.s_step_id = "check_remote_config";
         let c = t;
-        var _, u;
-        s = void 0 === c || e > c.UpdateTime ? e : c.UpdateTime;
+        var _, s;
+        u = void 0 === c || e > c.UpdateTime ? e : c.UpdateTime;
         let h = 0;
         L = 0;
-        for ([_, u] of o) void 0 === u.UpdateTime || "number" != typeof u.UpdateTime ? (LauncherLog_1.LauncherLog.Error("远程配置文件UpdateTime字段非法！"); n.s_url_prefix = _; n.s_step_result = "remote config field is illegal. field: UpdateTime", HotPatchLogReport_1.HotPatchLogReport.Report(n), L++) : u.UpdateTime < s && (LauncherLog_1.LauncherLog.Error("远程配置文件已过时！", ["prefix", _]); n.s_url_prefix = _; n.s_step_result = "out date"; n.i_latest_time = s; n.i_out_date_time = u.UpdateTime, HotPatchLogReport_1.HotPatchLogReport.Report(n), h++);
+        for ([_, s] of o) void 0 === s.UpdateTime || "number" != typeof s.UpdateTime ? (LauncherLog_1.LauncherLog.Error("远程配置文件UpdateTime字段非法！"); n.s_url_prefix = _; n.s_step_result = "remote config field is illegal. field: UpdateTime", HotPatchLogReport_1.HotPatchLogReport.Report(n), L++) : s.UpdateTime < u && (LauncherLog_1.LauncherLog.Error("远程配置文件已过时！", ["prefix", _]); n.s_url_prefix = _; n.s_step_result = "out date"; n.i_latest_time = u; n.i_out_date_time = s.UpdateTime, HotPatchLogReport_1.HotPatchLogReport.Report(n), h++);
         if (!c)
         {
             if (h <= 0 && L <= 0) return a.success = !1;

@@ -65,7 +65,7 @@ this.sDu]]
     }
     Es_()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69; this.constructor.name, ["DataParam";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70; this.constructor.name, ["DataParam";
 this.OpenParam]);
         this.Model = ModelManager_1.ModelManager.MoraleModel;
         var t = this.OpenParam?.AreaId ?? this.Model.AreaDataList[0].Id;

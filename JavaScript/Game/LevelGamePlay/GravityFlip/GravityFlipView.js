@@ -165,13 +165,13 @@ this.Xuc]]
         if (ModelManager_1.ModelManager.GravityFlipModel.NeedChangeGravity())
         {
             var e = ModelManager_1.ModelManager.GravityFlipModel.GravityFlipEntityCreatureDataId;
-            if (-1 === e) Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[GravityFlipView] 未找到重力翻转实体"), ControllerHolder_1.ControllerHolder.GravityFlipController.CancelWaitTeleport();
+            if (-1 === e) Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[GravityFlipView] 未找到重力翻转实体"), ControllerHolder_1.ControllerHolder.GravityFlipController.CancelWaitTeleport();
             else
             {
                 const i = ModelManager_1.ModelManager.GravityFlipModel.CurGravityFlipType;
                 var t = Protocol_1.Aki.Protocol.MY_.create();
                 t.bY_ = MathUtils_1.MathUtils.NumberToLong(e);
-                t.LY_ = i, Net_1.Net.Call(22827, t; e =>
+                t.LY_ = i, Net_1.Net.Call(29525, t; e =>
                 {
                     switch (e.Q4n)
                     {
@@ -183,7 +183,7 @@ this.Xuc]]
                             ControllerHolder_1.ControllerHolder.GravityFlipController.CancelWaitTeleport();
                             break;
                         default:
-                            ControllerHolder_1.ControllerHolder.GravityFlipController.CancelWaitTeleport(), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21037)
+                            ControllerHolder_1.ControllerHolder.GravityFlipController.CancelWaitTeleport(), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25977)
                     }
                     ModelManager_1.ModelManager.GravityFlipModel.GravityFlipComp.SetGravityDirection(i), i !== e.RY_ && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd; this.hWe); ModelManager_1.ModelManager.GravityFlipModel.CacheCorrectDirection = e.RY_)
                 })

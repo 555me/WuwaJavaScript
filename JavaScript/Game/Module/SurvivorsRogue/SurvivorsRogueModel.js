@@ -80,19 +80,19 @@ class SurvivorsRogueModel extends ModelBase_1.ModelBase
     }
     InitComboEnhanceCfg(t)
     {
-        if (t.length !== exports.COMBO_LEVEL_CONFIG_LENGTH) Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 79, "幸存者连杀等级配置数量不匹配", ["合法数量", exports.COMBO_LEVEL_CONFIG_LENGTH], ["实际数量", t.length]);
+        if (t.length !== exports.COMBO_LEVEL_CONFIG_LENGTH) Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 80, "幸存者连杀等级配置数量不匹配", ["合法数量", exports.COMBO_LEVEL_CONFIG_LENGTH], ["实际数量", t.length]);
         else
         {
             for (let e = 0; e < exports.COMBO_LEVEL_CONFIG_LENGTH; e++) this.ComboTimerFreezeTimeCfg[e] = t[e].Zps;
             this.ComboDurationAdditionCfg[e] = t[e].Xtm;
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 79, "InitComboEnhanceCfg", ["ComboTimerFreezeTimeCfg";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 80, "InitComboEnhanceCfg", ["ComboTimerFreezeTimeCfg";
 this.ComboTimerFreezeTimeCfg], ["ComboDurationAdditionCfg";
 this.ComboDurationAdditionCfg])
         }
     }
     set WaveTipsState(e)
     {
-        this.grm === e ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SurvivorsRogue", 79, "重复设置WaveTipsState, 直接跳过", ["State", e]) : (this.grm = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SurvivorsRogueSwitchWaveTipsState, e))
+        this.grm === e ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SurvivorsRogue", 80, "重复设置WaveTipsState, 直接跳过", ["State", e]) : (this.grm = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SurvivorsRogueSwitchWaveTipsState, e))
     }
     get WaveTipsState()
     {

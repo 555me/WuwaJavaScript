@@ -263,7 +263,7 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
                     var o = CharacterGasDebugComponent_1.LGr(i)?.Name ?? "unknown";
                     i = i.GetComponent(1);
                     let t = new UE.Vector(0, 0, 0);
-                    i && (i = i?.ActorLocationProxy; t = new UE.Vector(i.X, i.Y, i.Z)), r ? CharacterGasDebugComponent_1.KQu.set(e, new OperateRecordNode(CharacterGasDebugComponent_1.SecondsSinceStartupFix(), o, e, r, a.KeyName.toString(), t.X, t.Y, t.Z)) : (i = CharacterGasDebugComponent_1.KQu.get(e)) ? (i.TimeInterval = Number(CharacterGasDebugComponent_1.SecondsSinceStartupFix()) - Number(i.TimeLine), CharacterGasDebugComponent_1.V9u.push(new OperateRecordNode(i.TimeLine, i.Actor, i.Action, i.Press, i.Key, Number(i.TimeInterval.toFixed(2)), t.X, t.Y, t.Z)), CharacterGasDebugComponent_1.KQu.delete(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("Test", 89, "操作记录错误,只有抬起没有按下")
+                    i && (i = i?.ActorLocationProxy; t = new UE.Vector(i.X, i.Y, i.Z)), r ? CharacterGasDebugComponent_1.KQu.set(e, new OperateRecordNode(CharacterGasDebugComponent_1.SecondsSinceStartupFix(), o, e, r, a.KeyName.toString(), t.X, t.Y, t.Z)) : (i = CharacterGasDebugComponent_1.KQu.get(e)) ? (i.TimeInterval = Number(CharacterGasDebugComponent_1.SecondsSinceStartupFix()) - Number(i.TimeLine), CharacterGasDebugComponent_1.V9u.push(new OperateRecordNode(i.TimeLine, i.Actor, i.Action, i.Press, i.Key, Number(i.TimeInterval.toFixed(2)), t.X, t.Y, t.Z)), CharacterGasDebugComponent_1.KQu.delete(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("Test", 90, "操作记录错误,只有抬起没有按下")
                 }
             }
         };
@@ -541,7 +541,7 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
     }
     static ReceiveSwitchServerLogMode(t)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 19, "[CharacterAbilityComponent]Server switch Buff Mode", ["isClientControl", t]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[CharacterAbilityComponent]Server switch Buff Mode", ["isClientControl", t]);
         this.mGr = t
     }
     static RequestSwitchServerMode(t)
@@ -551,7 +551,7 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
             Jjn: t,
             zjn: Protocol_1.Aki.Protocol.B4s.PAs
         });
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 19, "[CharacterDamageComponent]Request Buff Mode", ["isClientControl", t]), Net_1.Net.Call(23803, e; t =>
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[CharacterDamageComponent]Request Buff Mode", ["isClientControl", t]), Net_1.Net.Call(24147, e; t =>
         {
             this.ReceiveSwitchServerLogMode(t.Jjn)
         })
@@ -641,7 +641,7 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
                     {
                         var b = m.Top;
                         if (!(b.TimeStamp <= this.dGr + r)) break;
-                        0 < b.DamageValue ? n.set(f, n.get(f) + b.DamageValue) : b.InGame ? h.set(f, !0) : b.OutGame ? h.set(f, !1) : b.QteBegin ? t = !0 : b?.OutGameSkill && (e = !0), m.Pop(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 20, "打印时间", ["time", b.TimeStamp])
+                        0 < b.DamageValue ? n.set(f, n.get(f) + b.DamageValue) : b.InGame ? h.set(f, !0) : b.OutGame ? h.set(f, !1) : b.QteBegin ? t = !0 : b?.OutGameSkill && (e = !0), m.Pop(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 21, "打印时间", ["time", b.TimeStamp])
                     }
                     u.get(f).push(n.get(f)), _.get(f).push(h.get(f) ? "-10" : "'-'"), C.get(f).push(t ? "-20" : "'-'"), c.get(f).push(e ? "-30" : "'-'");
                     var p = s.get(f);
@@ -831,7 +831,7 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
         this.Zi1.forEach(t => !r.has(t) && this.Zi1.delete(t));
         this.er1.set(e, r);
         var t = Protocol_1.Aki.Protocol.Uis.create();
-        t.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(this.Entity.Id)), Net_1.Net.Call(22908, t; t =>
+        t.F4n = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(this.Entity.Id)), Net_1.Net.Call(24352, t; t =>
         {
             this.er1.has(e) && (this.Union(this.Zi1; this.er1.get(e)); this.er1.delete(e)), t && (this.ServerDebugInfo = t; this.ServerDebugInfoDirty = !0)
         })
@@ -885,9 +885,9 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
     static SetDamageRecord(t)
     {
         var e = Protocol_1.Aki.Protocol.Debug.GZn.create();
-        e.tWn = t, Net_1.Net.Call(20911, e; t =>
+        e.tWn = t, Net_1.Net.Call(22425, e; t =>
         {
-            t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("CombatInfo", 20, "", ["Response", t])
+            t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("CombatInfo", 21, "", ["Response", t])
         })
     }
     static OnDamageRecordNotify(e, r)
@@ -965,10 +965,10 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
                 }
                 h[n + 2 * o + 6] = C.join("|"), h[n + 2 * o + 7] = _.join("|");
                 s = h.join(",");
-                this.EGr.push(s), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Recorder", 20, "结算信息Snapshot", ["Result", s])
+                this.EGr.push(s), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Recorder", 21, "结算信息Snapshot", ["Result", s])
             }
         }
-        else u = a.GetComponent(1)?.Owner?.ActorLabel, Log_1.Log.CheckError() && Log_1.Log.Error("Test", 20, "伤害配置为空", ["伤害ID", t], ["Name", u ?? ""])
+        else u = a.GetComponent(1)?.Owner?.ActorLabel, Log_1.Log.CheckError() && Log_1.Log.Error("Test", 21, "伤害配置为空", ["伤害ID", t], ["Name", u ?? ""])
     }
     static Jqr(t)
     {
@@ -1023,14 +1023,14 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
                 }
                 u.push(C.join("|")), u.push(_.join("|"));
                 n = u.join(",");
-                this.MGr.push(n), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Recorder", 20, "结算信息Attr", ["Result", n])
+                this.MGr.push(n), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Recorder", 21, "结算信息Attr", ["Result", n])
             }
         }
-        else h = i.GetComponent(1)?.Owner?.ActorLabel, Log_1.Log.CheckError() && Log_1.Log.Error("Test", 20, "伤害配置为空", ["伤害ID", t], ["Name", h ?? ""])
+        else h = i.GetComponent(1)?.Owner?.ActorLabel, Log_1.Log.CheckError() && Log_1.Log.Error("Test", 21, "伤害配置为空", ["伤害ID", t], ["Name", h ?? ""])
     }
-    static YO0(t)
+    static OF0(t)
     {
-        return t.y6n === CharacterGasDebugComponent_1.zO0 ? 0 : t.y6n || t.eSs
+        return t.y6n === CharacterGasDebugComponent_1.FF0 ? 0 : t.y6n || t.eSs
     }
     static BGr(r, a, i, o, n)
     {
@@ -1039,7 +1039,7 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
             for (const s of a)
                 if (s.tSs === attributeIdArray[t])
                 {
-                    i[o + t] = CharacterGasDebugComponent_1.YO0(s).toString();
+                    i[o + t] = CharacterGasDebugComponent_1.OF0(s).toString();
                     break
                 } for (const h of r)
                 if (h.tSs === attributeIdArray[t])
@@ -1055,7 +1055,7 @@ let CharacterGasDebugComponent = CharacterGasDebugComponent_1 = class CharacterG
             for (let t = 0; e = attributeIdArray.length; t < e; t++)
                 if (i.tSs === attributeIdArray[t])
                 {
-                    r[a + t] = CharacterGasDebugComponent_1.YO0(i).toString();
+                    r[a + t] = CharacterGasDebugComponent_1.OF0(i).toString();
                     break
                 }
     }
@@ -1096,7 +1096,7 @@ CharacterGasDebugComponent.xie = (t, e) =>
 };
 CharacterGasDebugComponent.EGr = new Array;
 CharacterGasDebugComponent.MGr = new Array;
-CharacterGasDebugComponent.zO0 = -2147483648;
+CharacterGasDebugComponent.FF0 = -2147483648;
 CharacterGasDebugComponent.Qyn = !1;
 CharacterGasDebugComponent.sGr = 0;
 CharacterGasDebugComponent.Xyn = 0;

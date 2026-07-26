@@ -38,7 +38,7 @@ this.nqe]]
     }
     OnBeforeCreate()
     {
-        void 0 === this.OpenParam ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 37, "RoleLevelUpSuccessAttributeView 打开失败,未传入界面数据") : (this.Pe = this.OpenParam; this.Dbt())
+        void 0 === this.OpenParam ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 38, "RoleLevelUpSuccessAttributeView 打开失败,未传入界面数据") : (this.Pe = this.OpenParam; this.Dbt())
     }
     async OnBeforeStartAsync()
     {

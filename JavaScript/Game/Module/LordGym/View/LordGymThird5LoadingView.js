@@ -21,14 +21,14 @@ class LordGymThird5LoadingView extends LoadingViewBase_1.LoadingViewBase
     UpdateProgressValue(e)
     {
         this.SetTextProgressValue(0, e);
-        this.uSv(e)
+        this.gAv(e)
     }
     SetTextProgressValue(e, t)
     {
         t = Math.round(t);
         this.GetText(e).SetText(t.toString() + "%")
     }
-    uSv(e)
+    gAv(e)
     {
         e = .9 + (1.1 - .9) * e / 100;
         this.GetItem(3).SetUIItemScale(new UE.Vector(e, e, e))

@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 const UE = require("ue");
-class TsAnimNotifyStateSetMovementMode extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateSetMovementMode extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -15,7 +16,9 @@ class TsAnimNotifyStateSetMovementMode extends UE.KuroAnimNotifyState
         this.LeaveCustomMode = 0
     }
     Constructor()
-    {}
+    {
+        super.Constructor()
+    }
     K2_NotifyBegin(t, e, s)
     {
         t = t.GetOwner();

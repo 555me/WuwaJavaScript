@@ -96,7 +96,7 @@ this.giC]]
     OnRefreshView()
     {
         this.GetText(8).SetText(ModelManager_1.ModelManager.RhythmShipModel.GetTaskProgressString(Protocol_1.Aki.Protocol._eC.Proto_Resident));
-        this.GetText(7).SetText(ModelManager_1.ModelManager.RhythmShipModel.GetTaskProgressString(Protocol_1.Aki.Protocol._eC.zx0));
+        this.GetText(7).SetText(ModelManager_1.ModelManager.RhythmShipModel.GetTaskProgressString(Protocol_1.Aki.Protocol._eC.UB0));
         this.NDn();
         this.Cxl()
     }

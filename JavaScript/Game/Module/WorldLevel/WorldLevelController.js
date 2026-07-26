@@ -59,17 +59,17 @@ class WorldLevelController extends UiControllerBase_1.UiControllerBase
     static SendWorldLevelDownRequest()
     {
         var e = Protocol_1.Aki.Protocol.q0s.create();
-        Net_1.Net.Call(16843, e; e =>
+        Net_1.Net.Call(29609, e; e =>
         {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.WorldLevelModel.OriginWorldLevel = e.uSs; ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel = e.cSs; ModelManager_1.ModelManager.WorldLevelModel.LastChangeWorldLevelTimeStamp = e.uOs, ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(WorldLevelController.GetLocalText("WorldLevelAdjustTo", ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel.toString()))) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25115))
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.WorldLevelModel.OriginWorldLevel = e.uSs; ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel = e.cSs; ModelManager_1.ModelManager.WorldLevelModel.LastChangeWorldLevelTimeStamp = e.uOs, ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(WorldLevelController.GetLocalText("WorldLevelAdjustTo", ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel.toString()))) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24910))
         })
     }
     static SendWorldLevelRegainRequest()
     {
         var e = Protocol_1.Aki.Protocol.O0s.create();
-        Net_1.Net.Call(22374, e; e =>
+        Net_1.Net.Call(26839, e; e =>
         {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.WorldLevelModel.OriginWorldLevel = e.uSs; ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel = e.cSs; ModelManager_1.ModelManager.WorldLevelModel.LastChangeWorldLevelTimeStamp = e.uOs, ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(WorldLevelController.GetLocalText("WorldLevelAdjustTo", ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel.toString()))) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18394))
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.WorldLevelModel.OriginWorldLevel = e.uSs; ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel = e.cSs; ModelManager_1.ModelManager.WorldLevelModel.LastChangeWorldLevelTimeStamp = e.uOs, ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(WorldLevelController.GetLocalText("WorldLevelAdjustTo", ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel.toString()))) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22879))
         })
     }
     static GetLocalText(e, t)

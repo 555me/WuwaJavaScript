@@ -107,7 +107,7 @@ class HonamiStoryMainView extends UiViewBase_1.UiViewBase
         this._eh = async () =>
         {
             var t, i;
-            ModelManager_1.ModelManager.FunctionModel.IsOpen(10112) ? UiManager_1.UiManager.OpenView("HonamiStoryLevelInfoView") : HonamiStoryUtil_1.HonamiStoryUtil.CheckInActivityQuest() ? (t = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData()) && (i = t.GetCurrentProgressAreaDataId(); t = t.GetHonamiStoryAreaData(i)) && (i = t.Config.DangerLevel; t = t.Config.MainBTId, HonamiStoryController_1.HonamiStoryController.SetHonamiStoryLoadingInfoByBtId(t), HonamiStoryController_1.HonamiStoryController.SendHonamiStoryItemEnterRequest(!1, i, !1)) : (t = HonamiStoryUtil_1.HonamiStoryUtil.GetMainLineInstId(); i = ModelManager_1.ModelManager.HonamiStoryModel.GetAllRoleIdList(), Log_1.Log.CheckInfo() && Log_1.Log.Info("HonamiStory", 78, "主线进穗波物语副本:", ["instId", t], ["roleIdList", i.join(",")]), HonamiStoryController_1.HonamiStoryController.SetHonamiStoryLoadingInfoByTimingOnly(1), await InstanceDungeonController_1.InstanceDungeonController.PrewarTeamFightRequest(t, [], HonamiStoryDefine_1.HONAMI_DUNGEON_ENTRANCE_ID, 0))
+            ModelManager_1.ModelManager.FunctionModel.IsOpen(10112) ? UiManager_1.UiManager.OpenView("HonamiStoryLevelInfoView") : HonamiStoryUtil_1.HonamiStoryUtil.CheckInActivityQuest() ? (t = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData()) && (i = t.GetCurrentProgressAreaDataId(); t = t.GetHonamiStoryAreaData(i)) && (i = t.Config.DangerLevel; t = t.Config.MainBTId, HonamiStoryController_1.HonamiStoryController.SetHonamiStoryLoadingInfoByBtId(t), HonamiStoryController_1.HonamiStoryController.SendHonamiStoryItemEnterRequest(!1, i, !1)) : (t = HonamiStoryUtil_1.HonamiStoryUtil.GetMainLineInstId(); i = ModelManager_1.ModelManager.HonamiStoryModel.GetAllRoleIdList(), Log_1.Log.CheckInfo() && Log_1.Log.Info("HonamiStory", 79, "主线进穗波物语副本:", ["instId", t], ["roleIdList", i.join(",")]), HonamiStoryController_1.HonamiStoryController.SetHonamiStoryLoadingInfoByTimingOnly(1), await InstanceDungeonController_1.InstanceDungeonController.PrewarTeamFightRequest(t, [], HonamiStoryDefine_1.HONAMI_DUNGEON_ENTRANCE_ID, 0))
         };
         this.V2i = () =>
         {
@@ -241,7 +241,7 @@ this.cOm]]
     {
         var i;
         e = this.GetButton(12);
-        e.RootUIComp.SetUIActive(!1), t && (t = void 0; i = new Array, ModelManager_1.ModelManager.CreatureModel.GetEntitiesWithPbDataId(this.Whm, i), (t = i[0]?.Entity) ? (i = t.GetComponent(1).ActorLocation; t = new Vector2D_1.Vector2D, HudUnitUtils_1.HudUnitUtils.PositionUtil.ProjectWorldToScreen(i, t) && e.RootUIComp.SetAnchorOffset(t.ToUeVector2D())) : Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "RefreshTalkButton: entity is null"))
+        e.RootUIComp.SetUIActive(!1), t && (t = void 0; i = new Array, ModelManager_1.ModelManager.CreatureModel.GetEntitiesWithPbDataId(this.Whm, i), (t = i[0]?.Entity) ? (i = t.GetComponent(1).ActorLocation; t = new Vector2D_1.Vector2D, HudUnitUtils_1.HudUnitUtils.PositionUtil.ProjectWorldToScreen(i, t) && e.RootUIComp.SetAnchorOffset(t.ToUeVector2D())) : Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 79, "RefreshTalkButton: entity is null"))
     }
     Bim()
     {

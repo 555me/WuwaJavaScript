@@ -12,7 +12,7 @@ class FlowActionChangeFormation extends FlowActionServerAction_1.FlowActionServe
 {
     OnExecute()
     {
-        ModelManager_1.ModelManager.PlotModel.IsInSequencePlot() && ModelManager_1.ModelManager.SequenceModel.IsPlaying ? (ControllerHolder_1.ControllerHolder.PlotController.ChangeFormation(); this.RequestServerAction(!1)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "禁止在非Seq剧情中使用切编队");
+        ModelManager_1.ModelManager.PlotModel.IsInSequencePlot() && ModelManager_1.ModelManager.SequenceModel.IsPlaying ? (ControllerHolder_1.ControllerHolder.PlotController.ChangeFormation(); this.RequestServerAction(!1)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "禁止在非Seq剧情中使用切编队");
         this.FinishExecute(!0)
     }
     OnBackgroundExecute()

@@ -86,7 +86,7 @@ class VulkanSetView extends UiViewBase_1.UiViewBase
     {
         var e = mobileRhiNameList[this.Q8u];
         t = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRHIName();
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameSettings", 64, "当前选中的RHI是", ["chosen", e], ["using", t]), e !== t
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameSettings", 65, "当前选中的RHI是", ["chosen", e], ["using", t]), e !== t
     }
 }
 exports.VulkanSetView = VulkanSetView;

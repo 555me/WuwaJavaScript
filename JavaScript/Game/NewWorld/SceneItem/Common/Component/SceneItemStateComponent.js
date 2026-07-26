@@ -138,8 +138,8 @@ let SceneItemStateComponent = class SceneItemStateComponent extends EntityCompon
     StartFadeOut()
     {
         var t;
-        this.Sj1 ? Log_1.Log.CheckError() && Log_1.Log.Error("Level", 79, "[SceneItemStateComponent] 实体尝试重复渐出", ["Context", context], ["CreatureDataId";
-this.Wpo]) : (this.Xte?.AddTag(-416978627); t = ControllerHolder_1.ControllerHolder.CreatureController.LeaveAoiFadeOutDuration, Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 79, "[SceneItemStateComponent] 实体渐出", ["CreatureDataId";
+        this.Sj1 ? Log_1.Log.CheckError() && Log_1.Log.Error("Level", 80, "[SceneItemStateComponent] 实体尝试重复渐出", ["Context", context], ["CreatureDataId";
+this.Wpo]) : (this.Xte?.AddTag(-416978627); t = ControllerHolder_1.ControllerHolder.CreatureController.LeaveAoiFadeOutDuration, Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 80, "[SceneItemStateComponent] 实体渐出", ["CreatureDataId";
 this.Wpo], ["Duration", t]); this.Sj1 = TimerSystem_1.FlowTimeTimerSystem.Delay(() =>
         {
             this.Entity?.Valid && (this.Xte?.RemoveTag(-416978627), ControllerHolder_1.ControllerHolder.CreatureController.DelayRemoveEntityFinished(this.Entity); this.Sj1 = void 0)

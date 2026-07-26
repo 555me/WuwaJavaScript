@@ -34,7 +34,7 @@ class FriendSearchView extends UiViewBase_1.UiViewBase
             this.Zxa = 0 === this.Zxa ? 1 : 0;
             this.tPa();
             this.Nah();
-            this.AA0();
+            this.lU0();
             this.Iwn()
         };
         this.fGe = () =>
@@ -109,7 +109,7 @@ class FriendSearchView extends UiViewBase_1.UiViewBase
 this.l9t], [6;
 this.ePa]]
     }
-    AA0()
+    lU0()
     {
         var e, t;
         1 === this.Zxa ? (e = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartySearchColor(0); t = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartySearchColor(1); this.GetSprite(10).SetColor(UE.Color.FromHex(e)); this.GetSprite(11).SetColor(UE.Color.FromHex(t))) : (this.GetSprite(10).SetColor(UE.Color.FromHex("E8E8E6FF")); this.GetSprite(11).SetColor(UE.Color.FromHex("FFFFFFFF")))
@@ -176,7 +176,7 @@ this.ePa]]
         this.d9t();
         this.tPa();
         this.Nah();
-        this.AA0();
+        this.lU0();
         this.Iwn()
     }
     d9t()

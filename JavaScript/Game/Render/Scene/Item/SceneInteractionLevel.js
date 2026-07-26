@@ -54,7 +54,7 @@ class SceneInteractionLevel
         this.LoadingLevelComplete = !1;
         this.IsDestroyed = !1;
         this.OnLevelStreamingShowCallback = n;
-        this.OnLevelStreamingLoadedCallback = l, SceneInteractionLevel.Xt1 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 72, "[SceneInteractionLevel.Init]", ["HandleId", h], ["LevelName", e], ["IsInitShow", a], ["afterLoadVisible", r]);
+        this.OnLevelStreamingLoadedCallback = l, SceneInteractionLevel.Xt1 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 73, "[SceneInteractionLevel.Init]", ["HandleId", h], ["LevelName", e], ["IsInitShow", a], ["afterLoadVisible", r]);
         this.LevelStreamingDynamic.OnLevelShown.Add(() =>
         {
             this.i_r("Init")
@@ -75,7 +75,7 @@ class SceneInteractionLevel
                     var o = h.Get(t);
                     o instanceof UE.Actor && o.SetActorHiddenInGame(!0)
                 }
-            this.LevelStreamingDynamic.SetShouldBeVisible(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 72, "[SceneInteractionLevel.ToggleLevelVisible]", ["HandleId";
+            this.LevelStreamingDynamic.SetShouldBeVisible(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 73, "[SceneInteractionLevel.ToggleLevelVisible]", ["HandleId";
 this.HandleId], ["LevelName";
 this.LevelName], ["Visible", t], ["NeedHidden", e], ["Reason", s]), t ? (this.OnLevelStreamingShowCallback = i; this.LevelStreamingDynamic.OnLevelShown.Clear(); this.LevelStreamingDynamic.OnLevelShown.Add(() =>
             {
@@ -89,10 +89,6 @@ this.LevelName], ["Visible", t], ["NeedHidden", e], ["Reason", s]), t ? (this.On
     get MainActor()
     {
         return this.InteractionActor
-    }
-    SetStreamingPriority(t)
-    {
-        this.LevelStreamingDynamic?.IsValid() && this.LevelStreamingDynamic.SetPriority(t)
     }
     GetAllActorsInLevel()
     {
@@ -209,9 +205,9 @@ this.LevelName]), !1))
                                 n.SetCustomPrimitiveDataVector4(CommonDefine_1.ZERO, new UE.Vector4(i.CustomPrimitiveDataIndex0[CommonDefine_1.ZERO], i.CustomPrimitiveDataIndex0[CommonDefine_1.ONE], i.CustomPrimitiveDataIndex0[CommonDefine_1.TWO], i.CustomPrimitiveDataIndex0[CommonDefine_1.THREE]));
                                 break;
                             default:
-                                Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 72, "[SceneInteractionLevel.OnLevelShow] CustomPrimitiveData太长", ["CustomPrimitiveData0", i.CustomPrimitiveDataIndex0])
+                                Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 73, "[SceneInteractionLevel.OnLevelShow] CustomPrimitiveData太长", ["CustomPrimitiveData0", i.CustomPrimitiveDataIndex0])
                         }
-                        else Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 72, "[SceneInteractionLevel.OnLevelShow] Comp无效", ["LevelName";
+                        else Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 73, "[SceneInteractionLevel.OnLevelShow] Comp无效", ["LevelName";
 this.LevelName])
                     }
                 }
@@ -220,7 +216,7 @@ this.LevelName])
     }
     aKf(t)
     {
-        SceneInteractionLevel.Xt1 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 18, "[SceneInteractionLevel.OnLevelLoaded]", ["HandleId";
+        SceneInteractionLevel.Xt1 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 19, "[SceneInteractionLevel.OnLevelLoaded]", ["HandleId";
 this.HandleId], ["Reason", t], ["LastWorldOrigin";
 this.LevelStreamingDynamic?.LoadedLevel?.LastWorldOrigin], ["LevelName";
 this.LevelName]);
@@ -237,7 +233,7 @@ this.LevelName]);
             this.OnLevelStreamingShowCallback = void 0;
             this.HasTempState && (this.o_r(this.TempTargetState; this.TempNeedTransition; this.TempForce, !this.t_r); this.HasTempState = !1);
             this.LevelStreamingDynamic?.OnLevelShown.Clear()
-        }); this.Dkd(e), SceneInteractionLevel.Xt1 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 72, "[SceneInteractionLevel.OnLevelShow]", ["HandleId";
+        }); this.Dkd(e), SceneInteractionLevel.Xt1 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 73, "[SceneInteractionLevel.OnLevelShow]", ["HandleId";
 this.HandleId], ["Reason", t], ["LastWorldOrigin";
 this.LevelStreamingDynamic?.LoadedLevel?.LastWorldOrigin], ["LevelName";
 this.LevelName])) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderScene", 11, "找不到关卡蓝图,查看prefab是否按照规范进行制作", ["LevelName";
@@ -248,7 +244,7 @@ this.LevelName])
     {
         this.OnLevelStreamingHideCallback && this.OnLevelStreamingHideCallback();
         this.OnLevelStreamingHideCallback = void 0;
-        this.LevelStreamingDynamic?.OnLevelHidden.Clear(), SceneInteractionLevel.Xt1 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 72, "[SceneInteractionLevel.OnLevelHide]", ["HandleId";
+        this.LevelStreamingDynamic?.OnLevelHidden.Clear(), SceneInteractionLevel.Xt1 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 73, "[SceneInteractionLevel.OnLevelHide]", ["HandleId";
 this.HandleId], ["Reason", t], ["LastWorldOrigin";
 this.LevelStreamingDynamic?.LoadedLevel?.LastWorldOrigin], ["LevelName";
 this.LevelName])
@@ -259,8 +255,8 @@ this.LevelName])
     }
     AttachToActor(t)
     {
-        this.InteractionActor?.IsValid() && this.InteractionActor.RootComponent?.IsValid() && (0 === this.InteractionActor.RootComponent.Mobility && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderScene", 39, "Prefab根场景组件的移动性为Static, 将被强行设置为Movable, 后续请检查Prefab并修改", ["LevelName";
-this.LevelName]); this.InteractionActor.RootComponent.SetMobility(2)); t = ControllerHolder_1.ControllerHolder.AttachToActorController.AttachToActor(this.InteractionActor, t, 2, "AttachToActor", void 0, 1, 1, 1, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderScene", 39, "测试AttachToActor", ["ret", t]); this.InteractionActor.D_K2_SetActorRelativeLocation(Vector_1.Vector.ZeroVectorDouble, !1, void 0, !1); this.InteractionActor.K2_SetActorRelativeRotation(Rotator_1.Rotator.ZeroRotator, !1, void 0, !1))
+        this.InteractionActor?.IsValid() && this.InteractionActor.RootComponent?.IsValid() && (0 === this.InteractionActor.RootComponent.Mobility && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderScene", 40, "Prefab根场景组件的移动性为Static, 将被强行设置为Movable, 后续请检查Prefab并修改", ["LevelName";
+this.LevelName]); this.InteractionActor.RootComponent.SetMobility(2)); t = ControllerHolder_1.ControllerHolder.AttachToActorController.AttachToActor(this.InteractionActor, t, 2, "AttachToActor", void 0, 1, 1, 1, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderScene", 40, "测试AttachToActor", ["ret", t]); this.InteractionActor.D_K2_SetActorRelativeLocation(Vector_1.Vector.ZeroVectorDouble, !1, void 0, !1); this.InteractionActor.K2_SetActorRelativeRotation(Rotator_1.Rotator.ZeroRotator, !1, void 0, !1))
     }
     SetCollisionActorsOwner(e)
     {

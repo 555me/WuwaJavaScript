@@ -47,7 +47,7 @@ class LowMemoryScalabilityController extends ControllerBase_1.ControllerBase
         }
         static FMg()
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 60, "Init Mobile Low Memory Settings"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wp.Runtime.UnloadHLODCellWhenAllHLODActorHidden 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wp.Runtime.EnableHLODCellMappingOptimization 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.KuroSurfaceRipple.Enable 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.KuroInstanceGrassInteraction.Enabled 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.KuroWeaponEnvInteraction.Enabled 0")
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 61, "Init Mobile Low Memory Settings"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wp.Runtime.UnloadHLODCellWhenAllHLODActorHidden 1")
         }
         static IsSpecialLowMemoryMap()
         {
@@ -73,15 +73,15 @@ class LowMemoryScalabilityController extends ControllerBase_1.ControllerBase
         {
             this.IsSpecialLowMemoryMap() && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "s.ContinuouslyIncrementalGCWhileLevelsPendingPurge 1"), GameSettingsManager_1.GameSettingsManager.ReApply(GameSettingsDefine_1.EFunction.LOADINGRANGESCALELEVEL, 0, !1) || this.kXg(1)
         }
-        static BUv()
+        static dzv()
             {
-                UE.KuroStaticLibrary.IsLowMemoryDevice() && 1 === Info_1.Info.PlatformType && (this.IsMengZhouMap() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 36, "Enter MengZhouMap Set Grid_Collision Range 150"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wp.Runtime.OverrideGridLoadingRanges Grid_StaticMesh_3m=35;
-                                Grid_StaticMesh_6m = 50; Grid_StaticMesh_12m = 50; Grid_Collision = 150; Grid_HLOD_6400 = 0; Grid_CustomSSSuperFar = 1500; Grid_CustomSSuperFar = 500; Grid_CustomSuperFar = 200; Grid_Imposter_400 = 10; Grid_Imposter_800 = 10; Grid_Imposter_1600 = 10;
+                UE.KuroStaticLibrary.IsLowMemoryDevice() && 1 === Info_1.Info.PlatformType && (this.IsMengZhouMap() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 37, "Enter MengZhouMap Set Grid_Collision Range 150"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wp.Runtime.OverrideGridLoadingRanges Grid_StaticMesh_3m=35;
+                                Grid_StaticMesh_6m = 50; Grid_StaticMesh_12m = 50; Grid_Collision = 150; Grid_HLOD_6400 = 2000; Grid_CustomSSSuperFar = 2000; Grid_CustomSSuperFar = 500; Grid_CustomSuperFar = 200;
                                 ")):(Log_1.Log.CheckInfo()&&Log_1.Log.Info("
-                                World ",36,"
+                                World ",37,"
                                 Leave MengZhouMap Resume Grid_Collision Range "),UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World,"
                                 wp.Runtime.OverrideGridLoadingRanges Grid_StaticMesh_3m = 35; Grid_StaticMesh_6m = 50; Grid_StaticMesh_12m = 50;
-                                ")))}}exports.LowMemoryScalabilityController=LowMemoryScalabilityController,(_a=LowMemoryScalabilityController).qMg=()=>{_a.HMg(),_a.Hwg(),_a.BUv()};
+                                ")))}}exports.LowMemoryScalabilityController=LowMemoryScalabilityController,(_a=LowMemoryScalabilityController).qMg=()=>{_a.HMg(),_a.Hwg(),_a.dzv()};
                                 LowMemoryScalabilityController.nye = () =>
                                 {
                                     _a.qMg(), ControllerHolder_1.ControllerHolder.WorldController.ManuallyResetStreamingPool()
@@ -90,10 +90,10 @@ class LowMemoryScalabilityController extends ControllerBase_1.ControllerBase
                                     _a.nye()
                                 }; LowMemoryScalabilityController.OMg = () =>
                                 {
-                                    _a.IsSpecialLowMemoryMap() && _a.BMg && 1 === Info_1.Info.PlatformType && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 60, "ManuallyClearStreamingPool In IOS Low Memory for Special Map"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streaming.PoolSize " + IOS_STREAMING_POOL_SIZE_IN_LOADING_LOW_MEMORY), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streaming.PoolSizeForMeshes " + IOS_STREAMING_POOL_SIZE_FOR_MESHES_IN_LOADING_LOW_MEMORY))
+                                    _a.IsSpecialLowMemoryMap() && _a.BMg && 1 === Info_1.Info.PlatformType && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 61, "ManuallyClearStreamingPool In IOS Low Memory for Special Map"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streaming.PoolSize " + IOS_STREAMING_POOL_SIZE_IN_LOADING_LOW_MEMORY), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streaming.PoolSizeForMeshes " + IOS_STREAMING_POOL_SIZE_FOR_MESHES_IN_LOADING_LOW_MEMORY))
                                 }; LowMemoryScalabilityController.GMg = () =>
                                 {
-                                    _a.IsSpecialLowMemoryMap() && _a.BMg && 1 === Info_1.Info.PlatformType && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 60, "ManuallyResetStreamingPool In IOS Low Memory for Special Map"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streaming.PoolSize " + IOS_STREAMING_POOL_SIZE_LOW_MEMORY), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streaming.PoolSizeForMeshes " + IOS_STREAMING_POOL_SIZE_FOR_MESHES_LOW_MEMORY))
+                                    _a.IsSpecialLowMemoryMap() && _a.BMg && 1 === Info_1.Info.PlatformType && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 61, "ManuallyResetStreamingPool In IOS Low Memory for Special Map"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streaming.PoolSize " + IOS_STREAMING_POOL_SIZE_LOW_MEMORY), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streaming.PoolSizeForMeshes " + IOS_STREAMING_POOL_SIZE_FOR_MESHES_LOW_MEMORY))
                                 }; LowMemoryScalabilityController.kXg = e =>
                                 {
                                     UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wp.Runtime.PlannedLoadingRangeScaleExtra 0")

@@ -132,7 +132,7 @@ class LifePointModel extends ModelBase_1.ModelBase
         {
             this.Config = i;
             this.Jh = EntitySystem_1.EntitySystem.Get(e);
-            this.Config.MaxStepRewardRule && (this.kFl = [...this.Config.MaxStepRewardRule]; this.kFl.sort((e, i) => i.PaintCount - e.PaintCount)), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 26, "生命点资源开始加载");
+            this.Config.MaxStepRewardRule && (this.kFl = [...this.Config.MaxStepRewardRule]; this.kFl.sort((e, i) => i.PaintCount - e.PaintCount)), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 27, "生命点资源开始加载");
             var t = new Array;
             for (const [o, i] of this.dUl)
             {
@@ -140,19 +140,19 @@ class LifePointModel extends ModelBase_1.ModelBase
                     const s = new CustomPromise_1.CustomPromise;
                     t.push(s.Promise), ResourceSystem_1.ResourceSystem.LoadAsync(i[2], UE.Texture2D; e =>
                     {
-                        ObjectUtils_1.ObjectUtils.IsValid(e) ? (this.GridTextureMap.set(o, e); s.SetResult()) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 26, "生命点资源加载错误", ["path", i[2]])
+                        ObjectUtils_1.ObjectUtils.IsValid(e) ? (this.GridTextureMap.set(o, e); s.SetResult()) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 27, "生命点资源加载错误", ["path", i[2]])
                     })
                 }
                 {
                     const r = new CustomPromise_1.CustomPromise;
                     t.push(r.Promise), ResourceSystem_1.ResourceSystem.LoadAsync(i[3], UE.Texture2D; e =>
                     {
-                        ObjectUtils_1.ObjectUtils.IsValid(e) ? (this.HitGridTextureMap.set(o, e); r.SetResult()) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 26, "生命点资源加载错误", ["path", i[2]])
+                        ObjectUtils_1.ObjectUtils.IsValid(e) ? (this.HitGridTextureMap.set(o, e); r.SetResult()) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 27, "生命点资源加载错误", ["path", i[2]])
                     })
                 }
             }
             await Promise.all(t);
-            this.IsDataInit = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 26, "生命点资源加载完毕")
+            this.IsDataInit = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 27, "生命点资源加载完毕")
         }
     }
     UnloadData()

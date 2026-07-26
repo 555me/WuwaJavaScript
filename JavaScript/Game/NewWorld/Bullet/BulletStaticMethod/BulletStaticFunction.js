@@ -152,7 +152,7 @@ class BulletStaticFunction
     {
         var e = t.EffectInfo;
         e = EffectSystem_1.EffectSystem.GetEffectActor(e.Effect);
-        e?.IsValid() ? e.K2_AttachToActor(t.Actor, FNameUtil_1.FNameUtil.NONE, 1, 1, 1, !0) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "接收父子弹特效为空")
+        e?.IsValid() ? e.K2_AttachToActor(t.Actor, FNameUtil_1.FNameUtil.NONE, 1, 1, 1, !0) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 21, "接收父子弹特效为空")
     }
     static GetNiagaraQualityLevel(t)
     {
@@ -180,7 +180,7 @@ class HitStaticFunction
     }
     static PlayHitAudioByActor(t, e, i)
     {
-        !e || StringUtils_1.StringUtils.IsBlank(e) || ControllerHolder_1.ControllerHolder.EffectAudioController.CheckHitEffectCooldownTime(4, e) || (ControllerHolder_1.ControllerHolder.EffectAudioController.AddPlayEffectAudio(e, t?.D_GetTransform(), 4; 0 === i ? 0 : 2, void 0, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 20, "播放子弹命中音效", ["Event", e]))
+        !e || StringUtils_1.StringUtils.IsBlank(e) || ControllerHolder_1.ControllerHolder.EffectAudioController.CheckHitEffectCooldownTime(4, e) || (ControllerHolder_1.ControllerHolder.EffectAudioController.AddPlayEffectAudio(e, t?.D_GetTransform(), 4; 0 === i ? 0 : 2, void 0, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 21, "播放子弹命中音效", ["Event", e]))
     }
     static CreateEffectContext(e, i)
     {

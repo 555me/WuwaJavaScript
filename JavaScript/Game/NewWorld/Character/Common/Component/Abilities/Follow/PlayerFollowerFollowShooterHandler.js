@@ -104,7 +104,7 @@ class PlayerFollowerFollowShooterHandler extends IFollow_1.PlayerFollowerSwallow
     }
     SetFollowShooterEnable(e, o; t = "")
     {
-        return this.Btg ? this.Btg.SetEnable(e, o, t) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 72, "SetFollowShooterEnable: CurrentFollower is undefined", ["Reason", t], ["PlayerId";
+        return this.Btg ? this.Btg.SetEnable(e, o, t) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 73, "SetFollowShooterEnable: CurrentFollower is undefined", ["Reason", t], ["PlayerId";
 this.j8]), !1)
     }
     GetFollowShooter()

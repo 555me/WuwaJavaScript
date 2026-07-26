@@ -38,7 +38,7 @@ class RechargeModel extends ModelBase_1.ModelBase
     GetPayIdAmount(e)
     {
         var r = this.Jso.get(e);
-        return r ? r.Amount : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 27, "获取PayId的服务器价格失败", ["id", e]), "0")
+        return r ? r.Amount : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 28, "获取PayId的服务器价格失败", ["id", e]), "0")
     }
     zso(e)
     {
@@ -49,7 +49,7 @@ class RechargeModel extends ModelBase_1.ModelBase
     GetPayIdProductId(e)
     {
         var r = this.Jso.get(e);
-        return r ? r.ProductId : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 27, "获取PayId的商品名称价格失败", ["id", e]), "")
+        return r ? r.ProductId : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 28, "获取PayId的商品名称价格失败", ["id", e]), "")
     }
 }
 exports.RechargeModel = RechargeModel;

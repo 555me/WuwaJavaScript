@@ -32,12 +32,12 @@ this.eTt]]
     {
         this.Pe = t;
         this.GetSprite(0).SetUIActive(!0);
-        this.z40(t);
+        this.PV0(t);
         this.Pe.IsUnLock ? (this.GetText(6).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), t.NameBottom)) : (this.GetText(6).SetUIActive(!1); this.GetText(3).SetText("???"));
         this.BNe();
         this.RefreshSelected(i)
     }
-    async z40(t)
+    async PV0(t)
     {
         var i = this.GetUiExtendToggleSpriteTransition(2);
         i && (t = QuestMultiLineUtils_1.QuestMultiLineUtils.GetPointSpritePaths(t), await this.SetExtendToggleSpriteTransitionByStateList(t.Idle, i, [0]), await this.SetExtendToggleSpriteTransitionByStateList(t.Hover, i, [1]), await this.SetExtendToggleSpriteTransitionByStateList(t.Pressed, i, [2]), await this.SetExtendToggleSpriteTransitionByStateList(t.Selected, i, [3, 4, 5]))

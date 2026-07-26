@@ -76,7 +76,7 @@ class ComposeCarryOnView extends UiViewBase_1.UiViewBase
         this.aTi = [];
         this.hTi = [];
         this.lTi = [];
-        this.nov = [];
+        this.Yov = [];
         this.Tjl = [];
         this.mFi = [];
         this.xjl = !1;
@@ -143,7 +143,7 @@ class ComposeCarryOnView extends UiViewBase_1.UiViewBase
                     this.lTi = i;
                     break;
                 case 5:
-                    this.nov = i;
+                    this.Yov = i;
                     break;
                 case 4:
                     this.Tjl = i
@@ -170,7 +170,7 @@ class ComposeCarryOnView extends UiViewBase_1.UiViewBase
                     this.BTi.RefreshByData(this.lTi);
                     break;
                 case 5:
-                    this.BTi.RefreshByData(this.nov);
+                    this.BTi.RefreshByData(this.Yov);
                     break;
                 case 4:
                     this.BTi.RefreshByData(this.Tjl)
@@ -219,7 +219,7 @@ class ComposeCarryOnView extends UiViewBase_1.UiViewBase
                         break;
                     case 5:
                         this.xuo = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(i.ConfigId).ItemId;
-                        t = this.nov.indexOf(i);
+                        t = this.Yov.indexOf(i);
                         break;
                     case 4:
                         this.xuo = i.ConfigId;
@@ -608,8 +608,8 @@ this.yGt, t] = this.xGt(t), ModelManager_1.ModelManager.ComposeModel?.IsInPurifi
                 this.xuo = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(e.ConfigId).ItemId;
                 break;
             case 5:
-                i = this.Kti ? this.wHl(this.nov) : this.PHl(this.nov);
-                e = this.nov[i];
+                i = this.Kti ? this.wHl(this.Yov) : this.PHl(this.Yov);
+                e = this.Yov[i];
                 this.RefreshTips(e);
                 this.xuo = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(e.ConfigId).ItemId;
                 break;
@@ -805,7 +805,7 @@ this.yGt, t] = this.xGt(t), ModelManager_1.ModelManager.ComposeModel?.IsInPurifi
                 t = this.G8l(this.lTi);
                 break;
             case 5:
-                t = this.G8l(this.nov);
+                t = this.G8l(this.Yov);
                 break;
             case 2:
                 t = this.G8l(this.hTi);

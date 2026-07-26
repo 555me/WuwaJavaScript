@@ -43,7 +43,7 @@ class EntityToLoadFilterChain extends FilterChain_1.FilterChain
         this.EntityToLoadParam = new EntityToLoadParam;
         this.LOc = t =>
         {
-            t.MaxLoadingCount < this.EntityToLoadParam.MaxLoadingCount && (this.EntityToLoadParam.MaxLoadingCount = t.MaxLoadingCount; this.EntityToLoadParam.MaxLoadingDebugName = t.MaxLoadingDebugName, ModelManager_1.ModelManager.CreatureModel.EnableEntityLog) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 60, "预加载实体:更新最大加载数量", ["MaxLoadingCount", t.MaxLoadingCount], ["DebugName", t.MaxLoadingDebugName]), t.LoadingInterval > this.EntityToLoadParam.LoadingInterval && (this.EntityToLoadParam.LoadingInterval = t.LoadingInterval; this.EntityToLoadParam.LoadingIntervalDebugName = t.LoadingIntervalDebugName, ModelManager_1.ModelManager.CreatureModel.EnableEntityLog) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 60, "预加载实体:更新帧间隔", ["FrameInterval", t.LoadingInterval], ["DebugName", t.LoadingIntervalDebugName])
+            t.MaxLoadingCount < this.EntityToLoadParam.MaxLoadingCount && (this.EntityToLoadParam.MaxLoadingCount = t.MaxLoadingCount; this.EntityToLoadParam.MaxLoadingDebugName = t.MaxLoadingDebugName, ModelManager_1.ModelManager.CreatureModel.EnableEntityLog) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 61, "预加载实体:更新最大加载数量", ["MaxLoadingCount", t.MaxLoadingCount], ["DebugName", t.MaxLoadingDebugName]), t.LoadingInterval > this.EntityToLoadParam.LoadingInterval && (this.EntityToLoadParam.LoadingInterval = t.LoadingInterval; this.EntityToLoadParam.LoadingIntervalDebugName = t.LoadingIntervalDebugName, ModelManager_1.ModelManager.CreatureModel.EnableEntityLog) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 61, "预加载实体:更新帧间隔", ["FrameInterval", t.LoadingInterval], ["DebugName", t.LoadingIntervalDebugName])
         }
     }
     get QueuedHeap()
@@ -107,7 +107,7 @@ class EntityToLoadFilterChain extends FilterChain_1.FilterChain
         this.PHa(t);
         this.TOc.set(t.Handle, t);
         this.jEa.push(t.Handle);
-        this.AddTarget(t.Handle), ModelManager_1.ModelManager.CreatureModel.EnableEntityLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 60, "预加载实体:进入加载队列", ["EntityId", t.Handle.Id], ["CreatureDataId", t.CreatureDataId], ["PbDataId", t.PbDataId], ["Priority", t.Priority], ["Order", t.Order], ["Version", t.Version], ["Remain";
+        this.AddTarget(t.Handle), ModelManager_1.ModelManager.CreatureModel.EnableEntityLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 61, "预加载实体:进入加载队列", ["EntityId", t.Handle.Id], ["CreatureDataId", t.CreatureDataId], ["PbDataId", t.PbDataId], ["Priority", t.Priority], ["Order", t.Order], ["Version", t.Version], ["Remain";
 this.IOc.Size])
     }
     RemovePair(t)

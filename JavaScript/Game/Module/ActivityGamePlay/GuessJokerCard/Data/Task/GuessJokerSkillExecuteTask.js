@@ -34,7 +34,7 @@ class GuessJokerSkillExecuteTask extends GuessJokerTaskBase_1.GuessJokerTaskBase
     {
         if (this.Pe)
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, `技能执行：玩家类型${this.PlayerType} 技能ID${this.SkillId} 是否使用` + this.IsUseSkill);
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 79, `技能执行：玩家类型${this.PlayerType} 技能ID${this.SkillId} 是否使用` + this.IsUseSkill);
             let e = !1;
             if (this.Pe.BXm && this.Pe.BXm.Yru)
             {

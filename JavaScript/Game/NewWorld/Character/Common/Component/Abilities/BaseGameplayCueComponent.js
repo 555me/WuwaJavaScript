@@ -71,6 +71,7 @@ function getGameplayCueClass(e, a)
         case 24:
         case 37:
         case 38:
+        case 39:
             return a ? void 0 : GameplayCueUIEffect_1.GameplayCueUIEffect;
         case 5:
             return GameplayCueUIEffect_1.GameplayCueUIEffect;
@@ -201,7 +202,7 @@ let BaseGameplayCueComponent = class BaseGameplayCueComponent extends EntityComp
     xJs(e)
     {
         var a = Protocol_1.Aki.Protocol.he_.create();
-        a.TJs = MathUtils_1.MathUtils.NumberToLong(e), CombatMessage_1.CombatNet.Send(16635; this.GetEntityHandle().Entity, a)
+        a.TJs = MathUtils_1.MathUtils.NumberToLong(e), CombatMessage_1.CombatNet.Send(21482; this.GetEntityHandle().Entity, a)
     }
     static GameplayCueNotify(e, a)
     {

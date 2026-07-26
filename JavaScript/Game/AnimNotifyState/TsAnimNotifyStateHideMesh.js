@@ -8,6 +8,7 @@ UE = require("ue");
 Log_1 = require("../../Core/Common/Log");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 TsBaseVehicle_1 = require("../NewWorld/Vehicle/TsBaseVehicle");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
 class HideMeshParams
 {
     constructor(e)
@@ -18,7 +19,7 @@ class HideMeshParams
     }
 }
 const actorAnsMap = new Map;
-class TsAnimNotifyStateHideMesh extends UE.KuroAnimNotifyState
+class TsAnimNotifyStateHideMesh extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -30,7 +31,9 @@ class TsAnimNotifyStateHideMesh extends UE.KuroAnimNotifyState
         this.Hide = !0
     }
     Constructor()
-    {}
+    {
+        super.Constructor()
+    }
     K2_NotifyBegin(e, t, i)
     {
         var s = e.GetOwner();
@@ -52,19 +55,19 @@ class TsAnimNotifyStateHideMesh extends UE.KuroAnimNotifyState
         }
         else r = e;
         if (!r) return !1;
-        let h = actorAnsMap.get(s);
-        h || (h = new Map, actorAnsMap.set(s, h));
-        var n = h.get(this);
-        if (n) return Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "TsAnimNotifyStateHideMesh Error.", ["Mesh", e?.GetName()], ["Anim", t?.GetName()]), !1;
-        if (n = new HideMeshParams(r), h.set(this, n), s instanceof TsBaseCharacter_1.default || s instanceof TsBaseVehicle_1.default)
+        let n = actorAnsMap.get(s);
+        n || (n = new Map, actorAnsMap.set(s, n));
+        var h = n.get(this);
+        if (h) return Log_1.Log.CheckError() && Log_1.Log.Error("Test", 6, "TsAnimNotifyStateHideMesh Error.", ["Mesh", e?.GetName()], ["Anim", t?.GetName()]), !1;
+        if (h = new HideMeshParams(r), n.set(this, h), s instanceof TsBaseCharacter_1.default || s instanceof TsBaseVehicle_1.default)
         {
             e = s.GetEntityNoBlueprint()?.GetComponent(49);
             e = (e ? e.StartForceDisableAnimOptimization(2, !1) : (s.GetEntityNoBlueprint()?.GetComponent(253))?.StartForceDisableAnimOptimization(2, !1); s.GetEntityNoBlueprint()?.GetComponent(241));
-            if (e) return n.HideKey = e.SetHideMesh(n.MeshComp, !this.Hide; this.HideChildren; this.HideChildrenActors, 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "HideMesh Begin", ["Animation", t?.GetName()], ["Hide";
-this.Hide], ["HideKey", n.HideKey]), !0
+            if (e) return h.HideKey = e.SetHideMesh(h.MeshComp, !this.Hide; this.HideChildren; this.HideChildrenActors, 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "HideMesh Begin", ["Animation", t?.GetName()], ["Hide";
+this.Hide], ["HideKey", h.HideKey]), !0
         }
         if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "HideMesh Begin2", ["Animation", t?.GetName()], ["Hide";
-this.Hide], ["HideKey", n.HideKey]); r.SetVisibility(!this.Hide; this.HideChildren); this.HideChildrenActors)
+this.Hide], ["HideKey", h.HideKey]); r.SetVisibility(!this.Hide; this.HideChildren); this.HideChildrenActors)
         {
             if (this.ChildMeshName)
             {
@@ -73,7 +76,7 @@ this.Hide], ["HideKey", n.HideKey]); r.SetVisibility(!this.Hide; this.HideChildr
                     --e)
                 {
                     var c = f.Get(e).GetOwner();
-                    c.bHidden || n.Children.push(c)
+                    c.bHidden || h.Children.push(c)
                 }
             }
             else
@@ -83,11 +86,11 @@ this.Hide], ["HideKey", n.HideKey]); r.SetVisibility(!this.Hide; this.HideChildr
                 for (let e = u.Num() - 1; 0 <= e;
                     --e)
                 {
-                    var d = u.Get(e);
-                    d.bHidden || n.Children.push(d)
+                    var _ = u.Get(e);
+                    _.bHidden || h.Children.push(_)
                 }
             }
-            for (const _ of n.Children) _.SetActorHiddenInGame(this.Hide)
+            for (const d of h.Children) d.SetActorHiddenInGame(this.Hide)
         }
         return !0
     }

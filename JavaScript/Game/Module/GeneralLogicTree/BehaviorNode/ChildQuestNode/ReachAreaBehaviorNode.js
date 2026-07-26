@@ -120,7 +120,7 @@ class ReachAreaBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBase
     OnStart(e)
     {
         super.OnStart(e);
-        this.IRe = TimerSystem_1.GameplayTimerSystem.Delay(this.OnTick, MIN_INTERVAL), 0 < ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(GeneralLogicTreeUtil_1.GENERAL_LOGIC_TREE_DEBUG_KEY) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("GeneralLogicTree", 72, "ReachAreaBehaviorNode.OnStart", ["PbDataId";
+        this.IRe = TimerSystem_1.GameplayTimerSystem.Delay(this.OnTick, MIN_INTERVAL), 0 < ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(GeneralLogicTreeUtil_1.GENERAL_LOGIC_TREE_DEBUG_KEY) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("GeneralLogicTree", 73, "ReachAreaBehaviorNode.OnStart", ["PbDataId";
 this.wDe], ["NodeId";
 this.NodeId])
     }
@@ -132,7 +132,7 @@ this.NodeId])
     {
         var e;
         return this.wY++;
-        this.Blackboard?.DungeonId !== ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.Id || ModelManager_1.ModelManager.TeleportModel.IsTeleport || this.Submitting || !this.Blackboard.IsTracking && this.wY % 2 != 0 || ModelManager_1.ModelManager.SceneTeamModel.IsAllDid() || this.OJa ? MAX_INTERVAL : (e = this.M$t(), 0 < ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(GeneralLogicTreeUtil_1.GENERAL_LOGIC_TREE_DEBUG_KEY) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("GeneralLogicTree", 72, "ReachAreaBehaviorNode.CheckReached", ["DistAndSpeedFactor", e], ["PbDataId";
+        this.Blackboard?.DungeonId !== ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.Id || ModelManager_1.ModelManager.TeleportModel.IsTeleport || this.Submitting || !this.Blackboard.IsTracking && this.wY % 2 != 0 || ModelManager_1.ModelManager.SceneTeamModel.IsAllDid() || this.OJa ? MAX_INTERVAL : (e = this.M$t(), 0 < ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(GeneralLogicTreeUtil_1.GENERAL_LOGIC_TREE_DEBUG_KEY) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("GeneralLogicTree", 73, "ReachAreaBehaviorNode.CheckReached", ["DistAndSpeedFactor", e], ["PbDataId";
 this.wDe], ["NodeId";
 this.NodeId]), 1 < e ? MathUtils_1.MathUtils.RangeClamp(e, MIN_FACTOR, MAX_FACTOR, MIN_INTERVAL, MAX_INTERVAL) : (this.SubmitNode(), MIN_INTERVAL))
     }

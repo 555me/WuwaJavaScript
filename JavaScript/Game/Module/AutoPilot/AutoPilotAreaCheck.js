@@ -33,13 +33,13 @@ class AutoPilotAreaCheck
                         if (a && a.BinSet && a.TestPoints)
                         {
                             let e = this.$we.get(i);
-                            e || (e = new Map; this.$we.set(i, e)), e.set(t, a), Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 87, "BinMap添加边界", ["Path", r])
+                            e || (e = new Map; this.$we.set(i, e)), e.set(t, a), Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "BinMap添加边界", ["Path", r])
                         }
-                        else Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 87, "BinMap添加边界出错", ["Path", r])
+                        else Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "BinMap添加边界出错", ["Path", r])
                     }, a.Init(r)
                 }
             }
-        else Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 87, "AutoPilotAreas为空")
+        else Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "AutoPilotAreas为空")
     }
     BinTest(e, o)
     {

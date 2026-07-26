@@ -36,7 +36,7 @@ class CommonQteCustomOptionItem extends UiPanelBase_1.UiPanelBase
         };
         this.BOi = (t, i) =>
         {
-            this.sit?.IsValidInput() ? this.bOi(i) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "通用Qte输入无效")
+            this.sit?.IsValidInput() ? this.bOi(i) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "通用Qte输入无效")
         };
         this.jj_ = (t, i) =>
         {
@@ -111,17 +111,17 @@ class CommonQteCustomOptionItem extends UiPanelBase_1.UiPanelBase
     }
     HQa()
     {
-        this.NQa || (this.NQa = !0, Info_1.Info.IsInTouch()) || (InputDistributeController_1.InputDistributeController.BindActionIgnoreLimit(this.FQa; this.BOi), Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "通用QTE绑定Action", ["Action";
+        this.NQa || (this.NQa = !0, Info_1.Info.IsInTouch()) || (InputDistributeController_1.InputDistributeController.BindActionIgnoreLimit(this.FQa; this.BOi), Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "通用QTE绑定Action", ["Action";
 this.FQa]); this.FQa === InputMappingsDefine_1.actionMappings.幻象1 && InputDistributeController_1.InputDistributeController.BindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.通用交互; this.jj_))
     }
     jQa()
     {
-        this.NQa && (this.NQa = !1, Info_1.Info.IsInTouch() || (InputDistributeController_1.InputDistributeController.UnBindActionIgnoreLimit(this.FQa; this.BOi), Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "通用QTE解绑Action", ["Action";
+        this.NQa && (this.NQa = !1, Info_1.Info.IsInTouch() || (InputDistributeController_1.InputDistributeController.UnBindActionIgnoreLimit(this.FQa; this.BOi), Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "通用QTE解绑Action", ["Action";
 this.FQa]); this.FQa === InputMappingsDefine_1.actionMappings.幻象1 && InputDistributeController_1.InputDistributeController.UnBindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.通用交互; this.jj_)))
     }
     OnPress()
     {
-        this.sit?.IsValidInput() ? this.bOi(0) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "通用Qte输入无效")
+        this.sit?.IsValidInput() ? this.bOi(0) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "通用Qte输入无效")
     }
     bOi(t)
     {

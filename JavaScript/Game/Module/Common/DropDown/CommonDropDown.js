@@ -27,11 +27,11 @@ class CommonDropDown extends UiPanelBase_1.UiPanelBase
         this.eGe = void 0;
         this.ypt = void 0;
         this.hLt = CommonDefine_1.INVALID_VALUE;
-        this.yEv = !1;
+        this.Bxv = !1;
         this.lLt = void 0;
         this._Lt = void 0;
         this.Swu = void 0;
-        this.YXp = void 0;
+        this.eYp = void 0;
         this.uLt = 2;
         this.cLt = !1;
         this.mLt = Transform_1.Transform.Create();
@@ -43,7 +43,7 @@ class CommonDropDown extends UiPanelBase_1.UiPanelBase
         this.ije = () =>
         {
             var t = this.GetItem(1);
-            t.bIsUIActive ? (this.vLt(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDropDownListVisibleChanged, !1)) : (t.SetUIActive(!0); this.cLt = !0; this.MLt().finally(void 0); this.YXp?.(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDropDownListVisibleChanged, !0))
+            t.bIsUIActive ? (this.vLt(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDropDownListVisibleChanged, !1)) : (t.SetUIActive(!0); this.cLt = !0; this.MLt().finally(void 0); this.eYp?.(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDropDownListVisibleChanged, !0))
         };
         this.sGe = (t, i, s) =>
         {
@@ -63,7 +63,7 @@ class CommonDropDown extends UiPanelBase_1.UiPanelBase
             this.hLt = t;
             this.yLt(i);
             this.ILt();
-            this.yEv || this._Lt?.(this.hLt; this.ypt[this.hLt])
+            this.Bxv || this._Lt?.(this.hLt; this.ypt[this.hLt])
         };
         this.SLt = t => void 0 !== this.Swu ? this.Swu(this.hLt, t) : this.hLt !== t;
         this.vLt = () =>
@@ -161,9 +161,9 @@ this.ije]]
     }
     SetSelectedIndex(t; i = !0)
     {
-        this.yEv = !i;
+        this.Bxv = !i;
         this.eGe.GetLayoutItemByKey(t).SetToggle(!0);
-        this.yEv = !1
+        this.Bxv = !1
     }
     GetSelectedIndex()
     {
@@ -179,7 +179,7 @@ this.ije]]
     }
     SetOnOpenCall(t)
     {
-        this.YXp = t
+        this.eYp = t
     }
     GetDropDownItemObject(t)
     {

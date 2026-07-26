@@ -46,17 +46,17 @@ class QuickHackViewBase extends UiTickViewBase_1.UiTickViewBase
     {
         super(...arguments);
         this.$pt = void 0;
-        this._xp = void 0;
+        this.cxp = void 0;
         this.Swc = void 0;
-        this.qGp = 0;
+        this.GGp = 0;
         this.Kti = void 0;
         this.FQd = !1;
         this.tXC = void 0;
-        this.cxp = !1;
-        this.Pzp = void 0;
-        this._$p = -1;
-        this.KM0 = !1;
-        this.QM0 = !1;
+        this.mxp = !1;
+        this.qzp = void 0;
+        this.p$p = -1;
+        this.eE0 = !1;
+        this.tE0 = !1;
         this.eFC = (i, t) =>
         {
             var i = MathUtils_1.MathUtils.Clamp(i, 0, t);
@@ -72,13 +72,13 @@ class QuickHackViewBase extends UiTickViewBase_1.UiTickViewBase
         {
             var i = Math.floor(i);
             t = Math.floor(ModelManager_1.ModelManager.QuickHackModel.RamManager?.GetMaxRam() ?? 0);
-            this.dxp(i, t, !0)
+            this.gxp(i, t, !0)
         };
         this.ZGC = i =>
         {
             var t = Math.floor(ModelManager_1.ModelManager.QuickHackModel.RamManager?.GetCurrentRam() ?? 0);
             i = Math.floor(i);
-            this.dxp(t, i)
+            this.gxp(t, i)
         };
         this.tFC = () =>
         {
@@ -91,11 +91,11 @@ class QuickHackViewBase extends UiTickViewBase_1.UiTickViewBase
         this.sXC = i =>
         {
             this.aXC(i);
-            this.NGp()
+            this.VGp()
         };
         this.AIf = (i, t) =>
         {
-            this.Pzp?.IsValid() && "Sequence_Start" === t && this.Pzp.Play()
+            this.qzp?.IsValid() && "Sequence_Start" === t && this.qzp.Play()
         };
         this.OnShowMouseCursor = i =>
         {
@@ -112,8 +112,8 @@ class QuickHackViewBase extends UiTickViewBase_1.UiTickViewBase
         const t = new CustomPromise_1.CustomPromise;
         ResourceSystem_1.ResourceSystem.LoadAsync(QuickHackDefine_1.QUICK_HACK_RAM_SELECTED_CURVE, UE.CurveFloat; i =>
         {
-            this._xp = new QuickHackRamBar_1.QuickHackRamBar;
-            this._xp.Init(this.GetSprite(this.GetUiComponentType(14)); this.GetSprite(this.GetUiComponentType(15)); this.GetSprite(this.GetUiComponentType(16)); this.GetSprite(this.GetUiComponentType(17)); this.GetItem(this.GetUiComponentType(0)), i);
+            this.cxp = new QuickHackRamBar_1.QuickHackRamBar;
+            this.cxp.Init(this.GetSprite(this.GetUiComponentType(14)); this.GetSprite(this.GetUiComponentType(15)); this.GetSprite(this.GetUiComponentType(16)); this.GetSprite(this.GetUiComponentType(17)); this.GetItem(this.GetUiComponentType(0)), i);
             t.SetResult()
         }), await t.Promise;
         this.Swc = new QuickHackSkillPanel_1.QuickHackSkillPanel, await this.Swc.InitSkillItemsAsync(this.GetSkillItems())
@@ -123,14 +123,14 @@ class QuickHackViewBase extends UiTickViewBase_1.UiTickViewBase
         this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem);
         this.RootActor.OnSequencePlayEvent.Bind(this.AIf);
         var i = this.GetVerticalLayout(this.GetUiComponentType(1));
-        this.Pzp = i.GetOwner().GetComponentByClass(UE.UIInturnAnimController.StaticClass())
+        this.qzp = i.GetOwner().GetComponentByClass(UE.UIInturnAnimController.StaticClass())
     }
     OnBeforeShow()
     {
         var i, t;
         e = ModelManager_1.ModelManager.QuickHackModel;
         s = e.RamManager;
-        s && (t = 0 < (i = e.DurationLimitTotalTime); this.GetItem(this.GetUiComponentType(10)).SetUIActive(t), t && this.eFC(e.DurationLimitRemainTime, i); t = Math.floor(s.GetCurrentRam()); e = Math.floor(s.GetMaxRam()); this.dxp(t, e); this.XM0(), QuickHackController_1.QuickHackController.UpdateLockTarget(0); this.iFC(!0, !0); this.mxp(); this.UpdateKeyItem(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnShowMouseCursor; this.OnShowMouseCursor), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange; this.UpdateKeyItem), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuickHackAllSkillChange; this.tFC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuickHackSelectSkillChange; this.rFC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuickHackDurationLimitChange; this.eFC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuickHackCurrentRamChange; this.zGC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuickHackMaxRamChange; this.ZGC), UiProhibitFightInputCenter_1.UiProhibitFightInputCenter.RegisterExtraRefreshData(this.Info.Name, this), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(); this.RefreshInput(!0))
+        s && (t = 0 < (i = e.DurationLimitTotalTime); this.GetItem(this.GetUiComponentType(10)).SetUIActive(t), t && this.eFC(e.DurationLimitRemainTime, i); t = Math.floor(s.GetCurrentRam()); e = Math.floor(s.GetMaxRam()); this.gxp(t, e); this.iE0(), QuickHackController_1.QuickHackController.UpdateLockTarget(0); this.iFC(!0, !0); this.fxp(); this.UpdateKeyItem(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnShowMouseCursor; this.OnShowMouseCursor), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange; this.UpdateKeyItem), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuickHackAllSkillChange; this.tFC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuickHackSelectSkillChange; this.rFC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuickHackDurationLimitChange; this.eFC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuickHackCurrentRamChange; this.zGC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuickHackMaxRamChange; this.ZGC), UiProhibitFightInputCenter_1.UiProhibitFightInputCenter.RegisterExtraRefreshData(this.Info.Name, this), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(); this.RefreshInput(!0))
     }
     OnBeforeHide()
     {
@@ -149,36 +149,36 @@ class QuickHackViewBase extends UiTickViewBase_1.UiTickViewBase
     {
         this.$pt?.Clear();
         this.$pt = void 0;
-        this._xp?.Clear();
-        this._xp = void 0;
+        this.cxp?.Clear();
+        this.cxp = void 0;
         this.Swc = void 0;
-        this.Pzp = void 0
+        this.qzp = void 0
     }
     OnTick(i)
     {
         QuickHackController_1.QuickHackController.UpdateLockTarget(i);
-        this.mxp();
-        this.u$p();
-        this._xp?.TickRamBar(i)
+        this.fxp();
+        this.v$p();
+        this.cxp?.TickRamBar(i)
     }
-    dxp(i, t; e = !1)
+    gxp(i, t; e = !1)
     {
-        this._xp?.RefreshRam(i, t, e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(this.GetUiComponentType(2)), QuickHackDefine_1.QUICK_HACK_RAM_TITLE_TEXT, i, t)
+        this.cxp?.RefreshRam(i, t, e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(this.GetUiComponentType(2)), QuickHackDefine_1.QUICK_HACK_RAM_TITLE_TEXT, i, t)
     }
-    mxp()
+    fxp()
     {
         var i = QuickHackController_1.QuickHackController.GetClosestOnScreenTarget();
         t = void 0 !== i;
         t !== this.FQd && ((this.FQd = t) ? (this.$pt.StopSequenceByKey("CheckOut"); this.$pt.PlaySequencePurely("CheckIn")) : (this.$pt.StopSequenceByKey("CheckIn"); this.$pt.PlaySequencePurely("CheckOut")));
-        this.Kti && (t ? (t = i.Id) !== this.qGp && (this.qGp = t, !(i = (t = i.Entity.GetComponent(0)).GetEntityTidName()) || (i = PublicUtil_1.PublicUtil.GetConfigTextByKey(i), StringUtils_1.StringUtils.IsBlank(i)) ? this.Kti.SetActive(!1) : (t = (t = t.GetMonsterComponent()?.BossViewConfig?.TidBossSubTitle) ? i + PublicUtil_1.PublicUtil.GetConfigTextByKey(t) : i; this.Kti.SetActive(!0); this.Kti.RefreshTitle(t))) : (this.qGp = 0; this.Kti.SetActive(!1)))
+        this.Kti && (t ? (t = i.Id) !== this.GGp && (this.GGp = t, !(i = (t = i.Entity.GetComponent(0)).GetEntityTidName()) || (i = PublicUtil_1.PublicUtil.GetConfigTextByKey(i), StringUtils_1.StringUtils.IsBlank(i)) ? this.Kti.SetActive(!1) : (t = (t = t.GetMonsterComponent()?.BossViewConfig?.TidBossSubTitle) ? i + PublicUtil_1.PublicUtil.GetConfigTextByKey(t) : i; this.Kti.SetActive(!0); this.Kti.RefreshTitle(t))) : (this.GGp = 0; this.Kti.SetActive(!1)))
     }
-    u$p()
+    v$p()
     {
         var i, t;
-        e = this.c$p();
-        e !== this._$p && (i = 0 < (this._$p = e); this.KM0 !== i && (this.KM0 = i; this.XM0()), (t = this.GetText(this.GetUiComponentType(9))).SetUIActive(i), i) && LguiUtil_1.LguiUtil.SetLocalTextNew(t, QuickHackDefine_1.QUICK_HACK_SKILL_UPLOAD_TEXT, (e * MathUtils_1.MathUtils.MillisecondToSecond).toFixed(1))
+        e = this.y$p();
+        e !== this.p$p && (i = 0 < (this.p$p = e); this.eE0 !== i && (this.eE0 = i; this.iE0()), (t = this.GetText(this.GetUiComponentType(9))).SetUIActive(i), i) && LguiUtil_1.LguiUtil.SetLocalTextNew(t, QuickHackDefine_1.QUICK_HACK_SKILL_UPLOAD_TEXT, (e * MathUtils_1.MathUtils.MillisecondToSecond).toFixed(1))
     }
-    c$p()
+    y$p()
     {
         var i = ModelManager_1.ModelManager.QuickHackModel.TargetSelector?.GetLockTargetInfo();
         if (i && void 0 !== i.HackType)
@@ -187,19 +187,19 @@ class QuickHackViewBase extends UiTickViewBase_1.UiTickViewBase
     }
     iFC(i; t = !1)
     {
-        this.NGp();
+        this.VGp();
         var e = ModelManager_1.ModelManager.QuickHackModel;
         s = e.CurrentSkillList;
         e = e.CurrentSelectSkill;
-        this.Swc && s && 0 !== s?.length && e ? (i && (this.Swc.RefreshByData(s); this.gxp(!0, t)); this.tXC?.UnRegisterOnCheckSkillCanUse(this.sXC); this.tXC = e; this.aXC(e.GetSkillCanUseInfo()), e.RegisterOnCheckSkillCanUse(this.sXC), 0 <= (i = s.indexOf(e)) && this.Swc.Select(i); s = e.GetConfig(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(this.GetUiComponentType(5)), s.SkillName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(this.GetUiComponentType(6)), s.SkillTag), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(this.GetUiComponentType(7)), s.SkillDescribe); i = s.Duration; this.QM0 !== (e = 0 < i) && (this.QM0 = e; this.XM0()), (s = this.GetText(this.GetUiComponentType(8))).SetUIActive(e), e && LguiUtil_1.LguiUtil.SetLocalTextNew(s, QuickHackDefine_1.QUICK_HACK_SKILL_DURATION_TEXT, (i * MathUtils_1.MathUtils.MillisecondToSecond).toFixed(1))) : (this.tXC?.UnRegisterOnCheckSkillCanUse(this.sXC); this.tXC = void 0; this.gxp(!1, t))
+        this.Swc && s && 0 !== s?.length && e ? (i && (this.Swc.RefreshByData(s); this.Cxp(!0, t)); this.tXC?.UnRegisterOnCheckSkillCanUse(this.sXC); this.tXC = e; this.aXC(e.GetSkillCanUseInfo()), e.RegisterOnCheckSkillCanUse(this.sXC), 0 <= (i = s.indexOf(e)) && this.Swc.Select(i); s = e.GetConfig(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(this.GetUiComponentType(5)), s.SkillName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(this.GetUiComponentType(6)), s.SkillTag), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(this.GetUiComponentType(7)), s.SkillDescribe); i = s.Duration; this.tE0 !== (e = 0 < i) && (this.tE0 = e; this.iE0()), (s = this.GetText(this.GetUiComponentType(8))).SetUIActive(e), e && LguiUtil_1.LguiUtil.SetLocalTextNew(s, QuickHackDefine_1.QUICK_HACK_SKILL_DURATION_TEXT, (i * MathUtils_1.MathUtils.MillisecondToSecond).toFixed(1))) : (this.tXC?.UnRegisterOnCheckSkillCanUse(this.sXC); this.tXC = void 0; this.Cxp(!1, t))
     }
-    XM0()
+    iE0()
     {
-        this.KM0 || this.QM0 ? this.GetItem(this.GetUiComponentType(19)).SetUIActive(!0) : this.GetItem(this.GetUiComponentType(19)).SetUIActive(!1)
+        this.eE0 || this.tE0 ? this.GetItem(this.GetUiComponentType(19)).SetUIActive(!0) : this.GetItem(this.GetUiComponentType(19)).SetUIActive(!1)
     }
-    gxp(i; t = !1)
+    Cxp(i; t = !1)
     {
-        (t || i !== this.cxp || i) && ((this.cxp = i) ? (this.$pt.StopSequenceByKey("Close01", !1, !0); this.$pt.StopSequenceByKey("Start02", !1, !0); this.$pt.PlaySequencePurely("Start02")) : (this.$pt.StopSequenceByKey("Start02"); this.$pt.PlaySequencePurely("Close01"), t && this.$pt.StopSequenceByKey("Close01", !1, !0)))
+        (t || i !== this.mxp || i) && ((this.mxp = i) ? (this.$pt.StopSequenceByKey("Close01", !1, !0); this.$pt.StopSequenceByKey("Start02", !1, !0); this.$pt.PlaySequencePurely("Start02")) : (this.$pt.StopSequenceByKey("Start02"); this.$pt.PlaySequencePurely("Close01"), t && this.$pt.StopSequenceByKey("Close01", !1, !0)))
     }
     CheckCondition()
     {
@@ -222,10 +222,10 @@ class QuickHackViewBase extends UiTickViewBase_1.UiTickViewBase
     }
     OnUpdateCurrentSkillCanUse(i)
     {}
-    NGp()
+    VGp()
     {
         var i, t;
-        this._xp && ((i = ModelManager_1.ModelManager.QuickHackModel.CurrentSelectSkill) ? (t = i.GetSkillCanUseInfo(); this._xp.SelectRam(t.IsSuccess ? i.GetConfig().RamCost : 0)) : this._xp.SelectRam(0))
+        this.cxp && ((i = ModelManager_1.ModelManager.QuickHackModel.CurrentSelectSkill) ? (t = i.GetSkillCanUseInfo(); this.cxp.SelectRam(t.IsSuccess ? i.GetConfig().RamCost : 0)) : this.cxp.SelectRam(0))
     }
 }
 exports.QuickHackViewBase = QuickHackViewBase;

@@ -39,7 +39,7 @@ let RoleGaitComponent = class RoleGaitComponent extends EntityComponent_1.Entity
         this.Xte = void 0;
         this.RoleForbidMovementHelper = void 0;
         this.RoleGaitUnEnableState = new Map;
-        this.RXp = !1;
+        this.UXp = !1;
         this.Xin = t =>
         {
             t ? (this.Xte.RemoveTag(388142570); this.$zo.RemoveBuffByTag(388142570); this.RoleGaitUnEnableState.get(2).add(-63548288); this.RoleGaitUnEnableState.get(3).add(-63548288)) : (this.RoleGaitUnEnableState.get(2).delete(-63548288); this.RoleGaitUnEnableState.get(3).delete(-63548288));
@@ -173,7 +173,7 @@ let RoleGaitComponent = class RoleGaitComponent extends EntityComponent_1.Entity
                     case CharacterUnifiedStateTypes_1.ECharMoveState.Walk:
                     case CharacterUnifiedStateTypes_1.ECharMoveState.Run:
                     case CharacterUnifiedStateTypes_1.ECharMoveState.Sprint:
-                        this.RXp ? this.Gce.Speed < STOP_SPEED && this.HBr.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Stand) : this.SetRunStop();
+                        this.UXp ? this.Gce.Speed < STOP_SPEED && this.HBr.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Stand) : this.SetRunStop();
                         break;
                     default:
                         this.Gce.Speed < STOP_SPEED && this.HBr.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Stand)
@@ -226,7 +226,7 @@ let RoleGaitComponent = class RoleGaitComponent extends EntityComponent_1.Entity
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 6, "设置禁用跑停动作", ["EntityId";
 this.Entity.Id], ["enable", t]);
-        this.RXp = t
+        this.UXp = t
     }
 };
 RoleGaitComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(105)], RoleGaitComponent);

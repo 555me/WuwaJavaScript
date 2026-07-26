@@ -30,27 +30,27 @@ class KurotatoController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(21675; this.vcC), Net_1.Net.Register(16697; this.ycC), Net_1.Net.Register(28125; this.ScC), Net_1.Net.Register(25924; this.McC), Net_1.Net.Register(29637; this.EcC), Net_1.Net.Register(28135; this.IcC), Net_1.Net.Register(26299; this.y60), Net_1.Net.Register(27197; this.TcC), Net_1.Net.Register(19144; this.y$p), Net_1.Net.Register(16408; this.XJp), Net_1.Net.Register(21642; this.yy0), Net_1.Net.Register(18757; this.dR0), Net_1.Net.Register(22203; this.YJp), Net_1.Net.Register(29784; this.Pgv), Net_1.Net.Register(15704; this.PUv)
+        Net_1.Net.Register(26085; this.vcC), Net_1.Net.Register(17018; this.ycC), Net_1.Net.Register(24259; this.ScC), Net_1.Net.Register(18689; this.McC), Net_1.Net.Register(28757; this.EcC), Net_1.Net.Register(26544; this.IcC), Net_1.Net.Register(29666; this.i80), Net_1.Net.Register(16492; this.TcC), Net_1.Net.Register(15453; this.T$p), Net_1.Net.Register(16143; this.ZJp), Net_1.Net.Register(26316; this.wy0), Net_1.Net.Register(17448; this.$R0), Net_1.Net.Register(25607; this.eZp), Net_1.Net.Register(24181; this.nSv), Net_1.Net.Register(21233; this.CYv)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(21675), Net_1.Net.UnRegister(16697), Net_1.Net.UnRegister(28125), Net_1.Net.UnRegister(25924), Net_1.Net.UnRegister(29637), Net_1.Net.UnRegister(28135), Net_1.Net.UnRegister(26299), Net_1.Net.UnRegister(27197), Net_1.Net.UnRegister(19144), Net_1.Net.UnRegister(16408), Net_1.Net.UnRegister(21642), Net_1.Net.UnRegister(18757), Net_1.Net.UnRegister(22203), Net_1.Net.UnRegister(29784), Net_1.Net.UnRegister(15704)
+        Net_1.Net.UnRegister(26085), Net_1.Net.UnRegister(17018), Net_1.Net.UnRegister(24259), Net_1.Net.UnRegister(18689), Net_1.Net.UnRegister(28757), Net_1.Net.UnRegister(26544), Net_1.Net.UnRegister(29666), Net_1.Net.UnRegister(16492), Net_1.Net.UnRegister(15453), Net_1.Net.UnRegister(16143), Net_1.Net.UnRegister(26316), Net_1.Net.UnRegister(17448), Net_1.Net.UnRegister(25607), Net_1.Net.UnRegister(24181), Net_1.Net.UnRegister(21233)
     }
     static OnAddEvents()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInstanceChange; this.jUc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.$Ge)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInstanceChange; this.jUc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoPlayerOneHpLeft; this.$20), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.$Ge)
     }
     static OnRemoveEvents()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInstanceChange; this.jUc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.$Ge)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInstanceChange; this.jUc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoPlayerOneHpLeft; this.$20), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.$Ge)
     }
     static OnAddOpenViewCheckFunction()
     {
-        UiManager_1.UiManager.AddOpenViewCheckFunction("LevelUpView", KurotatoController.nUv, "KurotatoController.CheckCanOpenLevelUpView")
+        UiManager_1.UiManager.AddOpenViewCheckFunction("LevelUpView", KurotatoController.FKv, "KurotatoController.CheckCanOpenLevelUpView")
     }
     static OnRemoveOpenViewCheckFunction()
     {
-        UiManager_1.UiManager.RemoveOpenViewCheckFunction("LevelUpView", KurotatoController.nUv)
+        UiManager_1.UiManager.RemoveOpenViewCheckFunction("LevelUpView", KurotatoController.FKv)
     }
     static RequestEnterInst(e, t, o)
     {
@@ -66,57 +66,57 @@ class KurotatoController extends UiControllerBase_1.UiControllerBase
     }
     static async RequestKurotatoLevelRecordDelete(e)
     {
-        var t = Protocol_1.Aki.Protocol.Uwv.create();
-        e = (t.gG_ = e, await Net_1.Net.CallAsync(27985, t));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 20735)
+        var t = Protocol_1.Aki.Protocol.v3v.create();
+        e = (t.gG_ = e, await Net_1.Net.CallAsync(15739, t));
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 26980)
     }
     static async RequestKurotatoChestRewardSelect(e)
     {
         var t = Protocol_1.Aki.Protocol.jYg.create();
-        e = (t.AJg = e, await Net_1.Net.CallAsync(27661, t));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 18758)
+        e = (t.AJg = e, await Net_1.Net.CallAsync(18811, t));
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 17303)
     }
     static async RequestKurotatoUpgradeRewardSelect(e)
     {
         var t = Protocol_1.Aki.Protocol.KYg.create();
-        e = (t.IJg = e, await Net_1.Net.CallAsync(20342, t));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 26429)
+        e = (t.IJg = e, await Net_1.Net.CallAsync(15564, t));
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 18302)
     }
     static async RequestKurotatoUpgradeRewardRefresh()
     {
         var e = Protocol_1.Aki.Protocol.XYg.create();
-        e = await Net_1.Net.CallAsync(19786, e);
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 28705) && (ModelManager_1.ModelManager.KurotatoModel.SetUpgradeRewardData(e.DJg), !0)
+        e = await Net_1.Net.CallAsync(19466, e);
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 21842) && (ModelManager_1.ModelManager.KurotatoModel.SetUpgradeRewardData(e.DJg), !0)
     }
     static async RequestKurotatoShopProductSelect(e)
     {
         var t = Protocol_1.Aki.Protocol.zYg.create();
-        e = (t.IJg = e, await Net_1.Net.CallAsync(23948, t));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 20363) && (ModelManager_1.ModelManager.KurotatoModel.SetShopData(e.DJg), !0)
+        e = (t.IJg = e, await Net_1.Net.CallAsync(20518, t));
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 18024) && (ModelManager_1.ModelManager.KurotatoModel.SetShopData(e.DJg), !0)
     }
     static async RequestKurotatoShopRewardLock(e)
     {
         var t = Protocol_1.Aki.Protocol.eJg.create();
-        e = (t.IJg = e, await Net_1.Net.CallAsync(23107, t));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 16688) && (ModelManager_1.ModelManager.KurotatoModel.SetShopData(e.DJg), !0)
+        e = (t.IJg = e, await Net_1.Net.CallAsync(18252, t));
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 21589) && (ModelManager_1.ModelManager.KurotatoModel.SetShopData(e.DJg), !0)
     }
     static async RequestKurotatoShopRewardRefresh()
     {
         var e = Protocol_1.Aki.Protocol.iJg.create();
-        e = await Net_1.Net.CallAsync(22356, e);
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 16354) && (ModelManager_1.ModelManager.KurotatoModel.SetShopData(e.DJg), !0)
+        e = await Net_1.Net.CallAsync(19667, e);
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 28906) && (ModelManager_1.ModelManager.KurotatoModel.SetShopData(e.DJg), !0)
     }
     static async RequestKurotatoEndShopStep(e)
     {
         var t = Protocol_1.Aki.Protocol.aJg.create();
-        e = (t.BJg = e, await Net_1.Net.CallAsync(24812, t));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 21360)
+        e = (t.BJg = e, await Net_1.Net.CallAsync(28894, t));
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 28418)
     }
     static async RequestKurotatoStepAdvance()
     {
-        var e = Protocol_1.Aki.Protocol.efv.create();
-        e = (e.aJu = "UAd"; e.UAd = Protocol_1.Aki.Protocol.rfv.create(), await Net_1.Net.CallAsync(18766, e));
-        return !(!e || e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 27590), 1))
+        var e = Protocol_1.Aki.Protocol.ESv.create();
+        e = (e.aJu = "UAd"; e.UAd = Protocol_1.Aki.Protocol.TSv.create(), await Net_1.Net.CallAsync(22894, e));
+        return !(!e || e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 27859), 1))
     }
     static CheckInKurotatoInstance()
     {
@@ -126,53 +126,53 @@ class KurotatoController extends UiControllerBase_1.UiControllerBase
     static async RequestKurotatoRefineWeapon(e)
     {
         var t = Protocol_1.Aki.Protocol.lJg.create();
-        e = (t.Qtm = e, await Net_1.Net.CallAsync(28496, t));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 27032) && (ModelManager_1.ModelManager.KurotatoModel.UpdateWeapon(e.DJg), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("kurotato_weaponcombinsucceed"), !0)
+        e = (t.Qtm = e, await Net_1.Net.CallAsync(19495, t));
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 24124) && (ModelManager_1.ModelManager.KurotatoModel.UpdateWeapon(e.DJg), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("kurotato_weaponcombinsucceed"), !0)
     }
     static async RequestKurotatoRoleRecord()
     {
         var e = Protocol_1.Aki.Protocol.gEp.create();
-        e = await Net_1.Net.CallAsync(28986, e);
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 20066) && (ModelManager_1.ModelManager.KurotatoModel.SetRoleSaveState(Protocol_1.Aki.Protocol.tXp.Proto_ClientSaved), ModelManager_1.ModelManager.KurotatoModel.MarkNeedShowSaveTip(), !0)
+        e = await Net_1.Net.CallAsync(19994, e);
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 15923) && (ModelManager_1.ModelManager.KurotatoModel.SetRoleSaveState(Protocol_1.Aki.Protocol.sXp.Proto_ClientSaved), ModelManager_1.ModelManager.KurotatoModel.MarkNeedShowSaveTip(), !0)
     }
     static async RequestKurotatoSettlement()
     {
-        var e = Protocol_1.Aki.Protocol.YQp.create();
-        e = await Net_1.Net.CallAsync(16386, e);
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 27147)
+        var e = Protocol_1.Aki.Protocol.tXp.create();
+        e = await Net_1.Net.CallAsync(21185, e);
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 24442)
     }
     static async RequestKurotatoEndSpecialWaveCombat()
     {
-        var e = Protocol_1.Aki.Protocol.Go0.create();
-        e = await Net_1.Net.CallAsync(18316, e);
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 15848)
+        var e = Protocol_1.Aki.Protocol.$o0.create();
+        e = await Net_1.Net.CallAsync(22215, e);
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 26978)
     }
     static async RequestKurotatoReChallenge(e)
     {
-        var t = Protocol_1.Aki.Protocol.pp0.create();
-        e = (t.yp0 = e, await Net_1.Net.CallAsync(18264, t));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 21500) && (ModelManager_1.ModelManager.KurotatoModel.ClearInGameData(), !0)
+        var t = Protocol_1.Aki.Protocol.Tp0.create();
+        e = (t.bp0 = e, await Net_1.Net.CallAsync(24301, t));
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 20950)
     }
     static async RequestKurotatoSellWeapon(e)
     {
         var t = Protocol_1.Aki.Protocol.KCC.create();
-        e = (t.Qtm = e, await Net_1.Net.CallAsync(19680, t));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 23432) && (ModelManager_1.ModelManager.KurotatoModel.UpdateWeapon(e.DJg), !0)
+        e = (t.Qtm = e, await Net_1.Net.CallAsync(25593, t));
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 27017) && (ModelManager_1.ModelManager.KurotatoModel.UpdateWeapon(e.DJg), !0)
     }
     static async RequestKurotatoGoldAdd(e)
     {
-        var t = Protocol_1.Aki.Protocol.fEv.create();
-        e = (t.pEv = e, await Net_1.Net.CallAsync(27337, t));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 25722, !1)
+        var t = Protocol_1.Aki.Protocol.Lxv.create();
+        e = (t.bxv = e, await Net_1.Net.CallAsync(25435, t));
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 23893, !1)
     }
     static async RequestKurotatoConditionGroupState(t)
     {
         const o = new Set;
-        var e = Protocol_1.Aki.Protocol.tAv.create();
-        e = (e.rAv = 135; e.Ghu = [t], await Net_1.Net.CallAsync(16543, e));
-        return ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 16794) || e.oAv.find(e => e.XBd === t)?.qS_.forEach(e => o.add(e)), o
+        var e = Protocol_1.Aki.Protocol.F7v.create();
+        e = (e.V7v = 135; e.Ghu = [t], await Net_1.Net.CallAsync(23525, e));
+        return ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 20332) || e.H7v.find(e => e.XBd === t)?.qS_.forEach(e => o.add(e)), o
     }
-    static Rxv()
+    static eey()
     {
         if (!UiManager_1.UiManager.IsViewOpen("KurotatoPauseView"))
         {
@@ -194,40 +194,40 @@ class KurotatoController extends UiControllerBase_1.UiControllerBase
             UiManager_1.UiManager.OpenView("KurotatoMainView", e)
         }), ControllerHolder_1.ControllerHolder.SplashScreenController.PushSplashScreenTask(t))
     }
-    static H0v()
+    static ZLv()
     {
         var e = ModelManager_1.ModelManager.KurotatoModel;
         e.GetBattleMusicStarted() && (e.SetBattleMusicStarted(!1), AudioSystem_1.AudioSystem.PostEvent(KUROTATO_BATTLE_MUSIC_STOP))
     }
     static LeaveInstanceDungeon()
     {
-        KurotatoController.H0v();
+        KurotatoController.ZLv();
         var e = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController?.GetActivityData();
-        e && !e.CheckIfClose() && (KurotatoController.z10 = !0), ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon()
+        e && !e.CheckIfClose() && (KurotatoController.o_0 = !0), ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon()
     }
-}(exports.KurotatoController = KurotatoController).z10 = !1, KurotatoController.$Ge = e =>
+}(exports.KurotatoController = KurotatoController).o_0 = !1, KurotatoController.$Ge = e =>
 {
-    "KurotatoPauseView" === e && KurotatoController.Rxv()
+    "KurotatoPauseView" === e && KurotatoController.eey()
 };
-KurotatoController.nUv = () => !KurotatoController.CheckInKurotatoInstance();
+KurotatoController.FKv = () => !KurotatoController.CheckInKurotatoInstance();
 KurotatoController.vcC = e =>
 {
-    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Kurotato", 86, "OnKurotatoStepUpdateNotify", ["_wd", e._wd], ["fJg", e.fJg], ["gJg", e.gJg], ["CJg", e.CJg], ["pJg", e.pJg], ["xAd", e.xAd], ["UAd", e.UAd], ["CurWaveNum", ModelManager_1.ModelManager.KurotatoModel.CurWaveNum]), ModelManager_1.ModelManager.KurotatoModel.SetStepData(e);
+    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Kurotato", 87, "OnKurotatoStepUpdateNotify", ["_wd", e._wd], ["fJg", e.fJg], ["gJg", e.gJg], ["CJg", e.CJg], ["pJg", e.pJg], ["xAd", e.xAd], ["UAd", e.UAd], ["CurWaveNum", ModelManager_1.ModelManager.KurotatoModel.CurWaveNum]), ModelManager_1.ModelManager.KurotatoModel.SetStepData(e);
     var e = ModelManager_1.ModelManager.KurotatoModel.GetStep();
     t = (0 !== e || ModelManager_1.ModelManager.KurotatoModel.GetBattleMusicStarted() || (ModelManager_1.ModelManager.KurotatoModel.SetBattleMusicStarted(!0), AudioSystem_1.AudioSystem.PostEvent(KUROTATO_BATTLE_MUSIC_PLAY)), ModelManager_1.ModelManager.KurotatoModel.GetPrevStep());
-    6 !== e && 6 === t && ModelManager_1.ModelManager.KurotatoModel.GetIsStepStart() ? UiManager_1.UiManager.IsViewOpen("KurotatoContentView") || UiManager_1.UiManager.OpenView("KurotatoContentView") : 0 === e && UiManager_1.UiManager.IsViewOpen("KurotatoContentView") && UiManager_1.UiManager.CloseView("KurotatoContentView"), KurotatoController.Rxv()
+    0 !== e && 0 === t ? UiManager_1.UiManager.IsViewOpen("KurotatoContentView") || UiManager_1.UiManager.OpenView("KurotatoContentView") : 0 === e && UiManager_1.UiManager.IsViewOpen("KurotatoContentView") && UiManager_1.UiManager.CloseView("KurotatoContentView"), KurotatoController.eey()
 };
 KurotatoController.ycC = e =>
 {
-    ModelManager_1.ModelManager.KurotatoModel.SetChestRewardData(e.L8n, e.PJg, e.I9n, e.EJg), KurotatoController.Rxv()
+    ModelManager_1.ModelManager.KurotatoModel.SetChestRewardData(e.L8n, e.PJg, e.I9n, e.EJg), KurotatoController.eey()
 };
 KurotatoController.ScC = e =>
 {
-    ModelManager_1.ModelManager.KurotatoModel.SetUpgradeRewardData(e.DJg), KurotatoController.Rxv()
+    ModelManager_1.ModelManager.KurotatoModel.SetUpgradeRewardData(e.DJg), KurotatoController.eey()
 };
 KurotatoController.McC = e =>
 {
-    ModelManager_1.ModelManager.KurotatoModel.SetCurLevelId(e.gG_), ModelManager_1.ModelManager.KurotatoModel.SetRoleId(e.s4c), ModelManager_1.ModelManager.KurotatoModel.SetSystemPropertyValues(e.VIC, e.HIC), ModelManager_1.ModelManager.KurotatoModel.UpdateItemPanel(e.vJg), ModelManager_1.ModelManager.KurotatoModel.UpdateWeapon(e.yJg), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Kurotato", 86, "OnKurotatoSystemInfoNotify", ["CurLevelId", ModelManager_1.ModelManager.KurotatoModel.GetCurLevelId()], ["CurWaveNum", ModelManager_1.ModelManager.KurotatoModel.CurWaveNum]), ModelManager_1.ModelManager.KurotatoModel.BattleData.SetBehaviorTreeVar(e.i9u), KscController_1.KuroSimpleCombatController.CurSubController?.OnSystemInfoNotify(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnSystemInfoUpdate)
+    ModelManager_1.ModelManager.KurotatoModel.SetCurLevelId(e.gG_), ModelManager_1.ModelManager.KurotatoModel.SetRoleId(e.s4c), ModelManager_1.ModelManager.KurotatoModel.SetSystemPropertyValues(e.VIC, e.HIC), ModelManager_1.ModelManager.KurotatoModel.UpdateItemPanel(e.vJg), ModelManager_1.ModelManager.KurotatoModel.UpdateWeapon(e.yJg), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Kurotato", 87, "OnKurotatoSystemInfoNotify", ["CurLevelId", ModelManager_1.ModelManager.KurotatoModel.GetCurLevelId()], ["CurWaveNum", ModelManager_1.ModelManager.KurotatoModel.CurWaveNum]), ModelManager_1.ModelManager.KurotatoModel.BattleData.SetBehaviorTreeVar(e.i9u), KscController_1.KuroSimpleCombatController.CurSubController?.OnSystemInfoNotify(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnSystemInfoUpdate)
 };
 KurotatoController.EcC = e =>
 {
@@ -241,50 +241,55 @@ KurotatoController.IcC = e =>
         Count: e.UJg.m9n
     }, e.lWn)
 };
-KurotatoController.y60 = e =>
+KurotatoController.i80 = e =>
 {
     ModelManager_1.ModelManager.KurotatoModel.UpdateItemPanel(e.DJg)
 };
 KurotatoController.TcC = e =>
 {
     ModelManager_1.ModelManager.KurotatoModel.UpdateWeapon(e.DJg)
-}, KurotatoController.y$p = e =>
+}, KurotatoController.T$p = e =>
 {
-    KurotatoController.H0v(), ModelManager_1.ModelManager.KurotatoModel.SetSettlementData(e), UiManager_1.UiManager.OpenView("KurotatoSettleView")
+    KurotatoController.ZLv(), ModelManager_1.ModelManager.KurotatoModel.SetSettlementData(e), UiManager_1.UiManager.OpenView("KurotatoSettleView")
 };
-KurotatoController.XJp = e =>
+KurotatoController.ZJp = e =>
 {
-    ModelManager_1.ModelManager.KurotatoModel.SetRoleSaveState(e.tXp), ModelManager_1.ModelManager.KurotatoModel.SetRoleSaveIsPopView(e.iXp), ModelManager_1.ModelManager.KurotatoModel.SetRoleSaveInstInfos(e.iE_ ?? []), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnRoleSaveStateUpdate), e.iXp && (e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(509), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
+    ModelManager_1.ModelManager.KurotatoModel.SetRoleSaveState(e.sXp), ModelManager_1.ModelManager.KurotatoModel.SetRoleSaveIsPopView(e.aXp), ModelManager_1.ModelManager.KurotatoModel.SetRoleSaveInstInfos(e.iE_ ?? []), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnRoleSaveStateUpdate), e.aXp && (e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(509), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
 };
 KurotatoController.nye = () =>
 {
-    KurotatoController.z10 && (KurotatoController.z10 = !1, KurotatoController.tHu())
+    KurotatoController.o_0 && (KurotatoController.o_0 = !1, KurotatoController.tHu())
 };
 KurotatoController.jUc = (e, t) =>
 {
-    e = 0 < e ? ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e) : void 0;
-    t = 51 === (0 < t ? ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(t) : void 0)?.InstSubType, t ? ControllerHolder_1.ControllerHolder.SkillButtonUiController.AddEventInterface(ModelManager_1.ModelManager.KurotatoModel.BattleData) : ControllerHolder_1.ControllerHolder.SkillButtonUiController.RemoveEventInterface(ModelManager_1.ModelManager.KurotatoModel.BattleData);
-    e = 51 === e?.InstSubType;
-    e && !t && KurotatoController.H0v(), e && ModelManager_1.ModelManager.KurotatoModel.ClearInGameData()
+    e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e);
+    t = 51 === ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(t)?.InstSubType;
+    t ? ControllerHolder_1.ControllerHolder.SkillButtonUiController.AddEventInterface(ModelManager_1.ModelManager.KurotatoModel.BattleData) : ControllerHolder_1.ControllerHolder.SkillButtonUiController.RemoveEventInterface(ModelManager_1.ModelManager.KurotatoModel.BattleData), 51 !== e?.InstSubType || t || (KurotatoController.ZLv(), ModelManager_1.ModelManager.KurotatoModel.ClearInGameData())
 };
-KurotatoController.yy0 = e =>
+KurotatoController.wy0 = e =>
 {
     EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnPropertyUpdate, e.VIC), ModelManager_1.ModelManager.KurotatoModel.UpdateSystemPropertyValues(e.VIC, e.HIC)
-};
-KurotatoController.dR0 = e =>
+}, KurotatoController.$20 = () =>
 {
-    ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("kurotato_weaponcombinsucceed"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnWeaponRefined, e.nS0)
-};
-KurotatoController.YJp = e =>
+    var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(532);
+    e.FunctionMap.set(2, () =>
+    {
+        KurotatoController.RequestKurotatoEndSpecialWaveCombat()
+    }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
+}, KurotatoController.$R0 = e =>
 {
-    KurotatoController.H0v(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnPlayerDie)
+    ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("kurotato_weaponcombinsucceed"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnWeaponRefined, e.cS0)
 };
-KurotatoController.Pgv = e =>
+KurotatoController.eZp = e =>
 {
-    ModelManager_1.ModelManager.KurotatoModel.SetReChallengeCount(e.Jcv, e.Zcv)
+    KurotatoController.ZLv(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnPlayerDie)
 };
-KurotatoController.PUv = e =>
+KurotatoController.nSv = e =>
 {
-    ModelManager_1.ModelManager.KurotatoModel.SetNextWaveType(e.Vz0, e.cxv), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnNextWaveTypeUpdate)
+    ModelManager_1.ModelManager.KurotatoModel.SetReChallengeCount(e.xpv, e.Bpv)
+};
+KurotatoController.CYv = e =>
+{
+    ModelManager_1.ModelManager.KurotatoModel.SetNextWaveType(e.UZ0, e.LZv), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnNextWaveTypeUpdate)
 };
 //# sourceMappingURL=KurotatoController.js.map

@@ -27,26 +27,26 @@ class MotorcycleDevelopController extends ControllerBase_1.ControllerBase
     }
     static OnRegisterNetEvent()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenSet; this.DQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenUpdate; this.RQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterVehicle; this.M6l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveVehicle; this.E6l), Net_1.Net.Register(21779, MotorcycleDevelopController.Tmf), Net_1.Net.Register(28733, MotorcycleDevelopController.bmf), Net_1.Net.Register(22507, MotorcycleDevelopController.Rmf), Net_1.Net.Register(23199, MotorcycleDevelopController.wmf), Net_1.Net.Register(25480, MotorcycleDevelopController.Lmf), Net_1.Net.Register(18309, MotorcycleDevelopController.Pmf), Net_1.Net.Register(28112, MotorcycleDevelopController.$ng)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenSet; this.DQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenUpdate; this.RQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterVehicle; this.M6l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveVehicle; this.E6l), Net_1.Net.Register(18534, MotorcycleDevelopController.Tmf), Net_1.Net.Register(25509, MotorcycleDevelopController.bmf), Net_1.Net.Register(27976, MotorcycleDevelopController.Rmf), Net_1.Net.Register(22563, MotorcycleDevelopController.wmf), Net_1.Net.Register(29395, MotorcycleDevelopController.Lmf), Net_1.Net.Register(26587, MotorcycleDevelopController.Pmf), Net_1.Net.Register(26485, MotorcycleDevelopController.$ng)
     }
     static OnUnRegisterNetEvent()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenSet; this.DQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenUpdate; this.RQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterVehicle; this.M6l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveVehicle; this.E6l), Net_1.Net.UnRegister(21779), Net_1.Net.UnRegister(28733), Net_1.Net.UnRegister(22507), Net_1.Net.UnRegister(23199), Net_1.Net.UnRegister(25480), Net_1.Net.UnRegister(18309), Net_1.Net.UnRegister(28112)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenSet; this.DQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenUpdate; this.RQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterVehicle; this.M6l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveVehicle; this.E6l), Net_1.Net.UnRegister(18534), Net_1.Net.UnRegister(25509), Net_1.Net.UnRegister(27976), Net_1.Net.UnRegister(22563), Net_1.Net.UnRegister(29395), Net_1.Net.UnRegister(26587), Net_1.Net.UnRegister(26485)
     }
     static RequestMotorInfo()
     {
         var e = new Protocol_1.Aki.Protocol.ecf;
-        Net_1.Net.Call(28324, e; e =>
+        Net_1.Net.Call(26961, e; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26425) : (ModelManager_1.ModelManager.MotorcycleDevelopModel.UpdateMotorInfo(e.ccf), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDevelopInfoUpdate); this.F8g = !1)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27581) : (ModelManager_1.ModelManager.MotorcycleDevelopModel.UpdateMotorInfo(e.ccf), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDevelopInfoUpdate); this.F8g = !1)
         })
     }
     static RequestMotorTechLevelUp(o)
     {
         var e = new Protocol_1.Aki.Protocol.Yuf;
-        e.dcf = o, Net_1.Net.Call(17479, e; e =>
+        e.dcf = o, Net_1.Net.Call(28622, e; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18391) : (ModelManager_1.ModelManager.MotorcycleDevelopModel.UpdateOneTechTree(e.mcf), MotorcycleDevelopController.UDf(o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDevelopTechTreeUpdate, !0))
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19362) : (ModelManager_1.ModelManager.MotorcycleDevelopModel.UpdateOneTechTree(e.mcf), MotorcycleDevelopController.UDf(o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDevelopTechTreeUpdate, !0))
         })
     }
     static UDf(e)
@@ -66,25 +66,25 @@ class MotorcycleDevelopController extends ControllerBase_1.ControllerBase
     static RequestMotorTechTreeSwitch(e, o)
     {
         var t = new Protocol_1.Aki.Protocol.ncf;
-        t.fcf = e, Net_1.Net.Call(21732, t; e =>
+        t.fcf = e, Net_1.Net.Call(25231, t; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16930) : (o && o(), ModelManager_1.ModelManager.MotorcycleDevelopModel.UpdateCurTreeType(e.gcf), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDevelopTechTreeUpdate, !1))
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23652) : (o && o(), ModelManager_1.ModelManager.MotorcycleDevelopModel.UpdateCurTreeType(e.gcf), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDevelopTechTreeUpdate, !1))
         })
     }
     static RequestMotorLevelOneKeyReward()
     {
         var e = new Protocol_1.Aki.Protocol.Juf;
-        Net_1.Net.Call(25504, e; e =>
+        Net_1.Net.Call(16527, e; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15001) : (ModelManager_1.ModelManager.MotorcycleDevelopModel.UpdateMotorRewardedMaxLevel(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDevelopInfoUpdate))
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19868) : (ModelManager_1.ModelManager.MotorcycleDevelopModel.UpdateMotorRewardedMaxLevel(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MotorDevelopInfoUpdate))
         })
     }
     static RequestMotorTechTaskOneKeyReward(e)
     {
         var o = new Protocol_1.Aki.Protocol.icf;
-        o.B6n = e, Net_1.Net.Call(21939, o; e =>
+        o.B6n = e, Net_1.Net.Call(22052, o; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20191)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27415)
         })
     }
     static OpenMotorTechTreeSwitchView()

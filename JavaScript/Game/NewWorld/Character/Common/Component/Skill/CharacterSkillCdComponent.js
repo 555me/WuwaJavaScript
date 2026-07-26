@@ -169,13 +169,13 @@ let CharacterSkillCdComponent = class CharacterSkillCdComponent extends BaseSkil
         let r = 0;
         o = 1;
         if (this.HasModifyCdEffect)
-            for (const n of this.BuffComp.BuffEffectManager.FilterById(49)) this.Hoa(n, e, i) && (0 === n.ModifyType ? r += n.ModifyValue : 1 === n.ModifyType && (o *= n.ModifyValue));
+            for (const n of this.BuffComp.BuffEffectManager.FilterById(49)) this.Hoa(n, e, i) && (0 === n.ModifyType || 2 === n.ModifyType ? r += n.ModifyValue : 1 === n.ModifyType && (o *= n.ModifyValue));
         var s = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId());
         if ((s?.GetComponent(224))?.HasModifyCdEffect)
         {
             s = s?.GetComponent(227);
             if (s)
-                for (const l of s.BuffEffectManager.FilterById(49)) this.Hoa(l, e, i) && (0 === l.ModifyType ? r += l.ModifyValue : 1 === l.ModifyType && (o *= l.ModifyValue))
+                for (const l of s.BuffEffectManager.FilterById(49)) this.Hoa(l, e, i) && (0 === l.ModifyType || 2 === l.ModifyType ? r += l.ModifyValue : 1 === l.ModifyType && (o *= l.ModifyValue))
         }
         return (t + r) * o
     }
@@ -198,7 +198,7 @@ this.Entity.Id], ["limitCount", e], ["skillID", t]), !1)
     ResetCdDelayTime(t)
     {
         var e = this.qzr.get(t);
-        return e ? (e.ResetDelayCd() && ((e = Protocol_1.Aki.Protocol.qe_.create()).r5n = t, CombatMessage_1.CombatNet.Send(29983; this.Entity, e); this.EZo?.ResetMultiSkills(t, !0)), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "修改CD不生效，该技能不记录CD", ["EntityId";
+        return e ? (e.ResetDelayCd() && ((e = Protocol_1.Aki.Protocol.qe_.create()).r5n = t, CombatMessage_1.CombatNet.Send(20045; this.Entity, e); this.EZo?.ResetMultiSkills(t, !0)), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "修改CD不生效，该技能不记录CD", ["EntityId";
 this.Entity.Id], ["skillID", t]), !1)
     }
 };

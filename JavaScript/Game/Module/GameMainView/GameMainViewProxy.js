@@ -9,6 +9,7 @@ Log_1 = require("../../../Core/Common/Log");
 EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
 TouchUiEditApplyHelper_1 = require("../../InputSettings/TouchUiEdit/TouchUiEditApplyHelper");
+ModelManager_1 = require("../../Manager/ModelManager");
 UiManager_1 = require("../../Ui/UiManager");
 PositionPanel_1 = require("../BattleUi/Views/BattleChildViewPanel/PositionPanel");
 JoystickPanel_1 = require("./CommonChildPanel/JoystickPanel");
@@ -61,7 +62,8 @@ this.OnBeforeStartAsync()])
     AfterShow()
     {
         this.RCd();
-        this.OnAfterShow(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActiveBattleView), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotStart)
+        this.OnAfterShow();
+        this.ND0(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActiveBattleView), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotStart)
     }
     BeforeHide()
     {
@@ -71,7 +73,8 @@ this.OnBeforeStartAsync()])
     AfterHide()
     {
         for (const e of this.ChildPanelMap.values()) e.HideBattleChildViewPanel();
-        this.OnAfterHide()
+        this.OnAfterHide();
+        this.VD0()
     }
     LVd()
     {
@@ -193,6 +196,14 @@ this.$Pd()])
     }
     async OnPlayingHideSequenceAsync()
     {}
+    ND0()
+    {
+        void 0 !== this.BattleUiCommonChildVisibleReason && ModelManager_1.ModelManager.BattleUiModel.ChildViewData.AddBattleUiCommonChildVisibleReason(this.BattleUiCommonChildVisibleReason)
+    }
+    VD0()
+    {
+        void 0 !== this.BattleUiCommonChildVisibleReason && ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveBattleUiCommonChildVisibleReason(this.BattleUiCommonChildVisibleReason)
+    }
     GetGuideUiItemAndUiItemForShowEx(e)
     {
         var t, i;

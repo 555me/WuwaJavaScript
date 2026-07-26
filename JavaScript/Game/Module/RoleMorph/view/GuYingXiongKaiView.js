@@ -34,15 +34,15 @@ class GuYingXiongKaiView extends UiTickViewBase_1.UiTickViewBase
         };
         this.hu1 = () =>
         {
-            ControllerHolder_1.ControllerHolder.InputDistributeController.InputAction(InputMappingsDefine_1.actionMappings.攻击, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 20, "攻击按下")
+            ControllerHolder_1.ControllerHolder.InputDistributeController.InputAction(InputMappingsDefine_1.actionMappings.攻击, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 21, "攻击按下")
         };
         this.lu1 = () =>
         {
-            ControllerHolder_1.ControllerHolder.InputDistributeController.InputAction(InputMappingsDefine_1.actionMappings.攻击, !1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 20, "攻击取消")
+            ControllerHolder_1.ControllerHolder.InputDistributeController.InputAction(InputMappingsDefine_1.actionMappings.攻击, !1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 21, "攻击取消")
         };
         this._u1 = () =>
         {
-            ControllerHolder_1.ControllerHolder.InputDistributeController.InputAction(InputMappingsDefine_1.actionMappings.攻击, !1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 20, "攻击释放")
+            ControllerHolder_1.ControllerHolder.InputDistributeController.InputAction(InputMappingsDefine_1.actionMappings.攻击, !1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 21, "攻击释放")
         };
         this.AO1 = 0
     }
@@ -111,7 +111,7 @@ this.GetItem(4).GetOwner()];
                 e = e - n.Y;
                 if (!(Math.abs(i) < r && Math.abs(e) < s))
                 {
-                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 20, "坐标", ["dx, dy", i + ", " + e], ["sX, sY", r + ", " + s]);
+                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 21, "坐标", ["dx, dy", i + ", " + e], ["sX, sY", r + ", " + s]);
                     let t = Math.atan2(e, i) * MathUtils_1.MathUtils.RadToDeg;
                     t < 0 && (t += 360);
                     n = Math.floor((t + HALF_SECTOR_ANGLE_SIZE) * SECTOR_ANGLE_SIZE) % SECTOR_NUM;

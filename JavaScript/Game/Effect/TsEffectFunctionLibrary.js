@@ -58,7 +58,7 @@ t.GetName()], ["Reason", n]);
         else Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 3, "SpawnEffectWithActor失败，因为CallObject无效", ["Actor";
 f.GetName()], ["Reason", n]);
         else Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 3, "TsEffectFunctionLibrary.SpawnEffectWithActor失败，因为effectActor参数无效", ["Reason", n]);
-        else Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 29, "TsEffectFunctionLibrary.SpawnEffectWithActor仅能于编辑时调用", ["Path", c], ["Reason", n])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 30, "TsEffectFunctionLibrary.SpawnEffectWithActor仅能于编辑时调用", ["Path", c], ["Reason", n])
     }
     static InitializeWithPreview(e)
     {
@@ -150,7 +150,7 @@ g.Get(e).Value])
             }
             EffectSystem_1.EffectSystem.SetEffectParameterNiagara(e, o)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 25, "特效句柄无效")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 26, "特效句柄无效")
     }
     static EditorTickHandle(e, t)
     {
@@ -186,15 +186,15 @@ g.Get(e).Value])
     }
     static SetEffectHiddenInGame(e, t)
     {
-        EffectSystem_1.EffectSystem.IsValid(e) ? EffectSystem_1.EffectSystem.SetEffectHidden(e, t, "TsEffectFunctionLibrary.SetEffectHiddenInGame") : Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 45, "设置EffectHiddenInGame,但找不到对应", ["handle", e])
+        EffectSystem_1.EffectSystem.IsValid(e) ? EffectSystem_1.EffectSystem.SetEffectHidden(e, t, "TsEffectFunctionLibrary.SetEffectHiddenInGame") : Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 46, "设置EffectHiddenInGame,但找不到对应", ["handle", e])
     }
     static SetEffectIgnoreVisibilityOptimize(e, t)
     {
-        EffectSystem_1.EffectSystem.IsValid(e) ? EffectSystem_1.EffectSystem.SetEffectIgnoreVisibilityOptimize(e, t) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 36, "设置EffectIgnoreVisibilityOptimize，句柄失效", ["handle", e])
+        EffectSystem_1.EffectSystem.IsValid(e) ? EffectSystem_1.EffectSystem.SetEffectIgnoreVisibilityOptimize(e, t) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 37, "设置EffectIgnoreVisibilityOptimize，句柄失效", ["handle", e])
     }
     static SetEffectStoppingTime(e, t)
     {
-        EffectSystem_1.EffectSystem.IsValid(e) ? EffectSystem_1.EffectSystem.SetEffectStoppingTime(e, t) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 36, "设置EffectStoppingTime，句柄失效", ["handle", e])
+        EffectSystem_1.EffectSystem.IsValid(e) ? EffectSystem_1.EffectSystem.SetEffectStoppingTime(e, t) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 37, "设置EffectStoppingTime，句柄失效", ["handle", e])
     }
     static SetGlobalStoppingTime(e, t)
     {

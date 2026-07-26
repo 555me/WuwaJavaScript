@@ -12,13 +12,13 @@ class BowTrapRollbackCapture extends WuWaGoGameplayEntityBase_1.GameplayEntityRo
     constructor(t)
     {
         super(t);
-        this.FN0 = 0;
-        this.FN0 = t.PeekLastShootRound()
+        this.l30 = 0;
+        this.l30 = t.PeekLastShootRound()
     }
     Restore()
     {
         super.Restore();
-        this.Entity.MarkShotInRound(this.FN0)
+        this.Entity.MarkShotInRound(this.l30)
     }
 }
 class WuWaGoBowTrapEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEntityBase
@@ -26,15 +26,15 @@ class WuWaGoBowTrapEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEntit
     constructor(t, e, o, r)
     {
         super(IComponent_1.EWuWaGoEntityType.BowTrap, t, e, o);
-        this.Z00 = Vector_1.Vector.Create();
-        this.FN0 = -1;
-        this.Z00 = WuWaGoBowTrapEntity.ev0(o)
+        this.sv0 = Vector_1.Vector.Create();
+        this.l30 = -1;
+        this.sv0 = WuWaGoBowTrapEntity.av0(o)
     }
     get Direction()
     {
-        return this.Z00
+        return this.sv0
     }
-    static ev0(t)
+    static av0(t)
     {
         var e = Vector_1.Vector.Create();
         return t.Quaternion().RotateVector(Vector_1.Vector.RightVectorProxy, e);
@@ -42,19 +42,19 @@ class WuWaGoBowTrapEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEntit
     }
     CanShootInRound(t)
     {
-        return "关卡.Common.状态.激活" === this.State && this.FN0 !== t
+        return "关卡.Common.状态.激活" === this.State && this.l30 !== t
     }
     MarkShotInRound(t)
     {
-        this.FN0 !== t && (this.MarkRollbackDirty(); this.FN0 = t)
+        this.l30 !== t && (this.MarkRollbackDirty(); this.l30 = t)
     }
     PeekLastShootRound()
     {
-        return this.FN0
+        return this.l30
     }
     Destroy()
     {
-        this.FN0 = -1, super.Destroy()
+        this.l30 = -1, super.Destroy()
     }
     CaptureRollback()
     {
@@ -62,7 +62,7 @@ class WuWaGoBowTrapEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEntit
     }
     RestoreInitialStateForGameOver()
     {
-        this.FN0 = -1;
+        this.l30 = -1;
         this.RestoreInitialStateWithStateChanged()
     }
     OnStateChanged(t)

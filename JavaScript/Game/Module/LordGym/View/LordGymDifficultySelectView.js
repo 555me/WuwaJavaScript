@@ -79,7 +79,7 @@ this.qPl], [14, () =>
     {
         var e = this.OpenParam;
         e ? (this.LordEntranceSetId = e.LordEntranceSetId; this.LordEntranceId = e.LordEntranceId, LordGymEntranceSetById_1.configLordGymEntranceSetById.GetConfig(this.LordEntranceSetId) && (this.LordList = ModelManager_1.ModelManager.LordGymModel.GetLordGymEntranceList(this.LordEntranceId); this.LordList) && (this.LordDifficultyScrollView = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1); this.GetItem(2).GetOwner(); this.Nxl, !0); this.bOe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(6); this.rOe); this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem, await Promise.all([this.LordDifficultyScrollView?.RefreshByDataAsync(this.LordList);
-this.CaptionItem.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())]); e = LordGymEntranceById_1.configLordGymEntranceById.GetConfig(this.LordEntranceId); this.CaptionItem.SetTitleByTextIdAndArgNew(e.EntranceTitle); this.CaptionItem.SetHelpCallBack(this.dpt); this.nyi())) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 43, "领主道馆打开错误, ILordGymDifficultySelectViewParam为空")
+this.CaptionItem.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())]); e = LordGymEntranceById_1.configLordGymEntranceById.GetConfig(this.LordEntranceId); this.CaptionItem.SetTitleByTextIdAndArgNew(e.EntranceTitle); this.CaptionItem.SetHelpCallBack(this.dpt); this.nyi())) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 44, "领主道馆打开错误, ILordGymDifficultySelectViewParam为空")
     }
     OnHandleLoadScene()
     {

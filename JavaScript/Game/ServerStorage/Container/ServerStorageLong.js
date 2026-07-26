@@ -12,7 +12,7 @@ class ServerStorageLong extends ServerStorageValueEntry_1.ServerStorageValueEntr
 {
     Serialize(e)
     {
-        e.xjg ? this.Data = Number(MathUtils_1.MathUtils.LongToBigInt(e.xjg.R5n)) : Log_1.Log.CheckError() && Log_1.Log.Error("ServerStorage", 58, "ServerStorageLong Serialize error, Proto_LongData is null", ["key";
+        e.xjg ? this.Data = Number(MathUtils_1.MathUtils.LongToBigInt(e.xjg.R5n)) : Log_1.Log.CheckError() && Log_1.Log.Error("ServerStorage", 59, "ServerStorageLong Serialize error, Proto_LongData is null", ["key";
 this.Key], ["info", e])
     }
     Deserialize()
@@ -21,7 +21,7 @@ this.Key], ["info", e])
         if (this.Data) return (e = ServerStorageUtil_1.ServerStorageUtil.CreateDefaultStorageInfo(this.Key)).xjg = {
             R5n: this.Data
         }, e;
-        Log_1.Log.CheckError() && Log_1.Log.Error("ServerStorage", 58, "ServerStorageLong Deserialize error, Data is null", ["key";
+        Log_1.Log.CheckError() && Log_1.Log.Error("ServerStorage", 59, "ServerStorageLong Deserialize error, Data is null", ["key";
 this.Key])
     }
 }

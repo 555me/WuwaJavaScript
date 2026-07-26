@@ -196,8 +196,9 @@ class FragmentMemoryTopicData
     }
     GetCollectRedDotState()
     {
-        for (const t of this.nwn)
-            if (t.GetIfCanGetReward()) return !0;
+        if (this.swn)
+            for (const t of this.nwn)
+                if (t.GetIfCanGetReward()) return !0;
         return !1
     }
     GetClueEntrance()

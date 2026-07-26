@@ -27,7 +27,7 @@ class SpecialItemConfig extends ConfigBase_1.ConfigBase
         for (const t of a.AllowTags)
         {
             var r = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t);
-            r ? o.push(r) : Log_1.Log.CheckError() && Log_1.Log.Error("Item", 39, "特殊道具Tag不存在,请检查配置", ["configId", e], ["tagName", t])
+            r ? o.push(r) : Log_1.Log.CheckError() && Log_1.Log.Error("Item", 40, "特殊道具Tag不存在,请检查配置", ["configId", e], ["tagName", t])
         }
         return o
     }
@@ -38,7 +38,7 @@ class SpecialItemConfig extends ConfigBase_1.ConfigBase
         for (const t of a.BanTags)
         {
             var r = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(t);
-            r ? o.push(r) : Log_1.Log.CheckError() && Log_1.Log.Error("Item", 39, "特殊道具Tag不存在,请检查配置", ["configId", e], ["tagName", t])
+            r ? o.push(r) : Log_1.Log.CheckError() && Log_1.Log.Error("Item", 40, "特殊道具Tag不存在,请检查配置", ["configId", e], ["tagName", t])
         }
         return o
     }

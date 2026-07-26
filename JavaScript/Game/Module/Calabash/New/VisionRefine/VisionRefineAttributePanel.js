@@ -42,7 +42,7 @@ this.T1c]]
     RefreshItemNow(t)
     {
         var e;
-        t.length < 2 ? Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 75, "声骸属性少于2") : (e = t[0]; t = t[1]; this.S1c.RefreshUi(e); this.M1c.RefreshUi(t); this.E1c.RefreshUi(t))
+        t.length < 2 ? Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 76, "声骸属性少于2") : (e = t[0]; t = t[1]; this.S1c.RefreshUi(e); this.M1c.RefreshUi(t); this.E1c.RefreshUi(t))
     }
     RefreshItemSwitch(t)
     {

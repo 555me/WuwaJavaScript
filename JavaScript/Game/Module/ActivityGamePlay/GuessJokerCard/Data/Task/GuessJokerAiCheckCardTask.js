@@ -33,7 +33,7 @@ class GuessJokerAiCheckCardTask extends GuessJokerTaskBase_1.GuessJokerTaskBase
         var r = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetHandCardsByPlayer(0);
         const s = this.nY1;
         var o = r.findIndex(e => e.Id === s);
-        if (-1 === o) return Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, `检查卡牌：${s}不存在`), [];
+        if (-1 === o) return Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, `检查卡牌：${s}不存在`), [];
         var e = r.length;
         t = Math.min(GuessJokerDefine_1.GUESS_JOKER_AI_CHECK_CARD_MAX_LENGTH, e);
         t = Math.floor(Math.random() * t) + GuessJokerDefine_1.GUESS_JOKER_AI_CHECK_CARD_MIN_LENGTH;
@@ -58,7 +58,7 @@ class GuessJokerAiCheckCardTask extends GuessJokerTaskBase_1.GuessJokerTaskBase
             for (let e = n; e <= o; e++) c.push(r[e].Id);
         else
             for (let e = n; e >= o; e--) c.push(r[e].Id);
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, "Ai检查卡牌：" + c.join(",")), c
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 79, "Ai检查卡牌：" + c.join(",")), c
     }
 }
 exports.GuessJokerAiCheckCardTask = GuessJokerAiCheckCardTask;

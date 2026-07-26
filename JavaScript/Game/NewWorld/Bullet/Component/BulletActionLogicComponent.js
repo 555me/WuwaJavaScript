@@ -73,7 +73,7 @@ let BulletActionLogicComponent = class BulletActionLogicComponent extends Entity
         this.wBr = void 0;
         this.BBr = void 0;
         this.bBr = void 0;
-        this.qa0 = void 0;
+        this.ja0 = void 0;
         this.qBr = void 0;
         this.GBr = void 0;
         this.lhc = void 0;
@@ -94,7 +94,7 @@ let BulletActionLogicComponent = class BulletActionLogicComponent extends Entity
             for (const o of t)
             {
                 var e = this.FBr(o);
-                0 === o.ExecuteStage ? (this.xBr || (this.xBr = []); this.xBr.push(e)) : 2 === o.ExecuteStage ? (this.BBr || (this.BBr = []); this.BBr.push(e)) : 1 === o.ExecuteStage ? (this.wBr || (this.wBr = []); this.wBr.push(e)) : 3 === o.ExecuteStage ? (this.bBr || (this.bBr = []); this.bBr.push(e)) : 4 === o.ExecuteStage ? (this.qBr || (this.qBr = []); this.qBr.push(e)) : 5 === o.ExecuteStage ? (this.GBr || (this.GBr = []); this.GBr.push(e)) : 6 === o.ExecuteStage ? (this.lhc || (this.lhc = []); this.lhc.push(e)) : 7 === o.ExecuteStage && (this.qa0 || (this.qa0 = []); this.qa0.push(e)), e.NeedTick && (this.NBr || (this.NBr = []); this.NBr.push(e))
+                0 === o.ExecuteStage ? (this.xBr || (this.xBr = []); this.xBr.push(e)) : 2 === o.ExecuteStage ? (this.BBr || (this.BBr = []); this.BBr.push(e)) : 1 === o.ExecuteStage ? (this.wBr || (this.wBr = []); this.wBr.push(e)) : 3 === o.ExecuteStage ? (this.bBr || (this.bBr = []); this.bBr.push(e)) : 4 === o.ExecuteStage ? (this.qBr || (this.qBr = []); this.qBr.push(e)) : 5 === o.ExecuteStage ? (this.GBr || (this.GBr = []); this.GBr.push(e)) : 6 === o.ExecuteStage ? (this.lhc || (this.lhc = []); this.lhc.push(e)) : 7 === o.ExecuteStage && (this.ja0 || (this.ja0 = []); this.ja0.push(e)), e.NeedTick && (this.NBr || (this.NBr = []); this.NBr.push(e))
             }
         return !0
     }
@@ -108,8 +108,8 @@ let BulletActionLogicComponent = class BulletActionLogicComponent extends Entity
             for (const o of this.wBr) o.OnInit();
         if (this.bBr)
             for (const i of this.bBr) i.OnInit();
-        if (this.qa0)
-            for (const l of this.qa0) l.OnInit();
+        if (this.ja0)
+            for (const l of this.ja0) l.OnInit();
         if (this.qBr)
             for (const a of this.qBr) a.OnInit();
         if (this.GBr)
@@ -137,8 +137,8 @@ let BulletActionLogicComponent = class BulletActionLogicComponent extends Entity
             for (const o of this.BBr) o.OnBulletDestroy();
         if (this.bBr)
             for (const i of this.bBr) i.OnBulletDestroy();
-        if (this.qa0)
-            for (const l of this.qa0) l.OnBulletDestroy();
+        if (this.ja0)
+            for (const l of this.ja0) l.OnBulletDestroy();
         if (this.qBr)
             for (const a of this.qBr) a.OnBulletDestroy();
         if (this.GBr)
@@ -169,12 +169,12 @@ let BulletActionLogicComponent = class BulletActionLogicComponent extends Entity
     }
     ActionCollision(t)
     {
-        if (this.qa0)
-            for (const e of this.qa0) e.BulletLogicAction(t)
+        if (this.ja0)
+            for (const e of this.ja0) e.BulletLogicAction(t)
     }
     ActionSupport(t)
     {
-        if ((!this.qBr || this.qBr?.length <= 0) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Bullet", 20, "与子弹碰撞, 执行Support", ["This.Id";
+        if ((!this.qBr || this.qBr?.length <= 0) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Bullet", 21, "与子弹碰撞, 执行Support", ["This.Id";
 this.a7o.BulletRowName], ["this.OnSupportController.Len";
 this.qBr?.length]); this.qBr)
             for (const e of this.qBr) e.BulletLogicAction(t)

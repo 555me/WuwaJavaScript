@@ -1,13 +1,13 @@
 "use strict";
 var GamePlayElevatorComponent_1;
-__decorate = this && this.__decorate || function (t, e, i, o)
+__decorate = this && this.__decorate || function (t, e, i, r)
 {
-    var r;
+    var o;
     s = arguments.length;
-    h = s < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, i) : o;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(t, e, i, o);
+    h = s < 3 ? e : null === r ? r = Object.getOwnPropertyDescriptor(e, i) : r;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(t, e, i, r);
     else
-        for (var a = t.length - 1; 0 <= a; a--)(r = t[a]) && (h = (s < 3 ? r(h) : 3 < s ? r(e, i, h) : r(e, i)) || h);
+        for (var a = t.length - 1; 0 <= a; a--)(o = t[a]) && (h = (s < 3 ? o(h) : 3 < s ? o(e, i, h) : o(e, i)) || h);
     return 3 < s && h && Object.defineProperty(e, i, h), h
 };
 Object.defineProperty(exports, "__esModule",
@@ -60,22 +60,22 @@ let GamePlayElevatorComponent = GamePlayElevatorComponent_1 = class GamePlayElev
         this._un = void 0;
         this.EIe = void 0;
         this.HYo = void 0;
-        this.Lb0 = "";
+        this.nP0 = "";
         this.uun = -0;
         this.cun = -0;
         this.dun = 1;
         this.Cun = 0;
-        this.bv0 = 0;
+        this.kv0 = 0;
         this.tuu = !1;
-        this.wb0 = !1;
+        this.sP0 = !1;
         this.Mun = !1;
         this.Eun = !1;
         this.Sun = void 0;
         this.yun = void 0;
         this.Iun = void 0;
-        this.kv0 = void 0;
-        this.Fv0 = 0;
-        this.bb0 = void 0;
+        this.Hv0 = void 0;
+        this.Kv0 = 0;
+        this.aP0 = void 0;
         this.cz = void 0;
         this.kRe = void 0;
         this.KHr = t =>
@@ -95,13 +95,13 @@ let GamePlayElevatorComponent = GamePlayElevatorComponent_1 = class GamePlayElev
         };
         this.wun = t =>
         {
-            var e, i, o;
-            this.IsMovingOrTeleporting() && (e = this.Hv0(); o = void 0; i = Global_1.Global.BaseCharacter) && (o = i.CharacterActorComponent.Entity.GetComponent(189)) && (t ? (t = i.D_K2_GetActorLocation().Z; this.Hte.ActorLocationProxy.Z < t && (o.AddBuff(e,
+            var e, i, r;
+            this.IsMovingOrTeleporting() && (e = this.Yv0(); r = void 0; i = Global_1.Global.BaseCharacter) && (r = i.CharacterActorComponent.Entity.GetComponent(189)) && (t ? (t = i.D_K2_GetActorLocation().Z; this.Hte.ActorLocationProxy.Z < t && (r.AddBuff(e,
             {
-                InstigatorId: o.CreatureDataId,
+                InstigatorId: r.CreatureDataId,
                 Duration: this.Bun(),
                 Reason: "电梯添加buff"
-            }), EventSystem_1.EventSystem.EmitWithTarget(o.Entity, EventDefine_1.EEventName.ElevatorMove); this.Pb0())) : (o.RemoveBuff(e, -1, "电梯移除buff"); this.Ab0()))
+            }), EventSystem_1.EventSystem.EmitWithTarget(r.Entity, EventDefine_1.EEventName.ElevatorMove); this.hP0())) : (r.RemoveBuff(e, -1, "电梯移除buff"); this.lP0()))
         };
         this.bun = (t, e) =>
         {
@@ -126,60 +126,60 @@ let GamePlayElevatorComponent = GamePlayElevatorComponent_1 = class GamePlayElev
     {
         t = t.GetParam(GamePlayElevatorComponent_1)[0];
         if (!t) throw Error("创建GamePlayElevatorComponent缺少配置参数");
-        this.kv0 = t.CustomLiftBuffType;
+        this.Hv0 = t.CustomLiftBuffType;
         this.cz = Vector_1.Vector.Create(0, 0, 0);
         this.kRe = Vector_1.Vector.Create(0, 0, 0);
         this.Sun = [];
         this.yun = [];
         this.EIe = this.Entity.GetComponent(0);
         this.HYo = this.EIe.GetPbDataId();
-        this.Lb0 = "Elevator_" + this.HYo;
+        this.nP0 = "Elevator_" + this.HYo;
         var e = this.EIe.GetInitLocation();
         i = e.X || 0;
-        o = e.Y || 0;
+        r = e.Y || 0;
         e = e.Z || 0;
         return this.dun = 0 < (this.EIe.LiftFloor ?? 0) ? this.EIe.LiftFloor : 1;
         this.Cun = 0;
         this.tuu = !1;
-        this.wb0 = void 0 !== t.AutoConfig;
+        this.sP0 = void 0 !== t.AutoConfig;
         this.Mun = t.AutoConfig?.IsCircle ?? !1;
         this.Eun = !1;
         this.cun = t.AutoConfig?.Interval ?? 0;
         this.uun = 0, t.SafePoint && (this.aun = Vector_1.Vector.Create(t.SafePoint.X ?? 0, t.SafePoint.Y ?? 0, t.SafePoint.Z ?? 0));
         this.Hte = this.Entity.GetComponent(1);
-        this.Ub0 = new IElevatorMoveStrategy_1.ElevatorContext;
-        this.Ub0.ActorComp = this.Hte;
-        this.Ub0.Entity = this.Entity;
-        this.Ub0.EntityConfigId = this.HYo;
-        this.Ub0.CurFloor = this.dun;
-        this.Ub0.TargetFloor = this.Cun;
-        this.Ub0.State = this.ac;
-        this.Ub0.IsAnnular = this.Mun;
-        this.Ub0.MaxSpeed = t.MaxSpeed;
-        this.Ub0.UniformMovement = t.UniformMovement;
-        this.Ub0.DelayMoveTime = t.TurnTime, t.UseFloorSeqMarkMapping ? this.Db0 = new ElevatorSequenceMoveStrategy_1.ElevatorSequenceMoveStrategy : this.Db0 = new ElevatorNormalMoveStrategy_1.ElevatorNormalMoveStrategy;
-        this.Db0.InitFromConfig(t; this.Ub0, i, o, e), !0
+        this._P0 = new IElevatorMoveStrategy_1.ElevatorContext;
+        this._P0.ActorComp = this.Hte;
+        this._P0.Entity = this.Entity;
+        this._P0.EntityConfigId = this.HYo;
+        this._P0.CurFloor = this.dun;
+        this._P0.TargetFloor = this.Cun;
+        this._P0.State = this.ac;
+        this._P0.IsAnnular = this.Mun;
+        this._P0.MaxSpeed = t.MaxSpeed;
+        this._P0.UniformMovement = t.UniformMovement;
+        this._P0.DelayMoveTime = t.TurnTime, t.UseFloorSeqMarkMapping ? this.uP0 = new ElevatorSequenceMoveStrategy_1.ElevatorSequenceMoveStrategy : this.uP0 = new ElevatorNormalMoveStrategy_1.ElevatorNormalMoveStrategy;
+        this.uP0.InitFromConfig(t; this._P0, i, r, e), !0
     }
     OnInit()
     {
-        return this.Db0.OnInit(), !0
+        return this.uP0.OnInit(), !0
     }
     OnStart()
     {
         return this.vtn = this.Entity.GetComponent(94);
         this.vtn && (this.vtn.AddOnPlayerOverlapCallback(this.wun); this.vtn.AddOnEntityOverlapCallback(this.xun));
         this._un = this.Entity.GetComponent(145);
-        this.Db0.OnStart(() =>
+        this.uP0.OnStart(() =>
         {
-            this.xb0()
+            this.cP0()
         }), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.OnSceneInteractionLoadCompleted), !0
     }
     OnClear()
     {
         return this.vtn && (this.vtn.RemoveOnPlayerOverlapCallback(this.wun); this.vtn.RemoveOnEntityOverlapCallback(this.xun)), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.OnSceneInteractionLoadCompleted) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.OnSceneInteractionLoadCompleted);
-        this.Bb0();
-        this.kb0();
-        this.Db0.OnClear(), !0
+        this.dP0();
+        this.mP0();
+        this.uP0.OnClear(), !0
     }
     OnForceTick(t)
     {
@@ -187,40 +187,37 @@ let GamePlayElevatorComponent = GamePlayElevatorComponent_1 = class GamePlayElev
     }
     ptg(t)
     {
-        this.Tun() || (3 === this.ac ? this.Qv0(t) : 1 !== this.ac && 2 !== this.ac || this.tuu && this.Dun() || (this.Db0.TickMove(t); this.Db0.CheckAndFinishMove(() =>
+        this.Tun() || (3 === this.ac ? this.ty0(t) : 1 !== this.ac && 2 !== this.ac || this.tuu && this.Dun() || (this.uP0.TickMove(t); this.uP0.CheckAndFinishMove(() =>
         {
-            this.qb0()
+            this.gP0()
         })))
     }
     ouu(t)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 79, "EnterState", ["EntityConfigId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "EnterState", ["EntityConfigId";
 this.HYo], ["Before";
 this.ac], ["After", t]);
-        688751696 === this.HYo && Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "EnterState", ["EntityConfigId";
-this.HYo], ["Before";
-this.ac], ["After", t], ["实体坐标", Vector_1.Vector.Create(this.Hte?.Owner?.D_K2_GetActorLocation())], ["角色坐标", Vector_1.Vector.Create(Global_1.Global.BaseCharacter?.D_K2_GetActorLocation())]);
         var e = this.ac;
-        switch (this.ac = t; this.Ub0.State = t)
+        switch (this.ac = t; this._P0.State = t)
         {
             case 3:
             case 0:
-                this.Yv0(!1);
-                this.zv0();
+                this.ry0(!1);
+                this.oy0();
                 break;
             case 1:
-                this.Db0 instanceof ElevatorNormalMoveStrategy_1.ElevatorNormalMoveStrategy && this.Db0.SetPathMoveStartTimeStamp(UE.GameplayStatics.GetTimeSeconds(this.Hte.Owner));
-                this.Gb0();
+                this.uP0 instanceof ElevatorNormalMoveStrategy_1.ElevatorNormalMoveStrategy && this.uP0.SetPathMoveStartTimeStamp(UE.GameplayStatics.GetTimeSeconds(this.Hte.Owner));
+                this.fP0();
                 break;
             case 2:
-                this.Gb0()
+                this.fP0()
         }
         this.oFe(e, t)
     }
-    Ob0()
+    CP0()
     {
         this.ouu(4);
-        var t = this.Db0.GetTeleportEndPosition();
+        var t = this.uP0.GetTeleportEndPosition();
         this.Kun() ? ControllerHolder_1.ControllerHolder.TeleportController.TeleportElevatorAndPlayerSeparately(
         {
             ClientReason: "ElevatorTeleportPlayer",
@@ -231,17 +228,17 @@ this.ac], ["After", t], ["实体坐标", Vector_1.Vector.Create(this.Hte?.Owner?
             this.ouu(2)
         }) : (this.Entity.GetComponent(1).SetActorLocation(t.ToUeVector()); this.ouu(2))
     }
-    Gb0()
+    fP0()
     {
-        this.Yv0(!0);
-        this.zv0();
-        this.Db0.OnEnterMovePhase()
+        this.ry0(!0);
+        this.oy0();
+        this.uP0.OnEnterMovePhase()
     }
-    Yv0(t)
+    ry0(t)
     {
         this._un && (this._un.IsMoving = t)
     }
-    zv0()
+    oy0()
     {
         this.tuu = 0 < this.Cun && this.Cun < this.dun
     }
@@ -249,9 +246,9 @@ this.ac], ["After", t], ["实体坐标", Vector_1.Vector.Create(this.Hte?.Owner?
     {
         t !== e && (0 !== t && 3 !== t || 1 !== e && 2 !== e ? 1 !== t && 2 !== t || 0 !== e && 3 !== e || this.huu(!1) : this.huu(!0))
     }
-    Hv0()
+    Yv0()
     {
-        return this.kv0 === IComponent_1.ELiftBuffType.AllowJumpDash ? CharacterBuffIds_1.buffId.ElevatorBuff2 : CharacterBuffIds_1.buffId.ElevatorBuff
+        return this.Hv0 === IComponent_1.ELiftBuffType.AllowJumpDash ? CharacterBuffIds_1.buffId.ElevatorBuff2 : CharacterBuffIds_1.buffId.ElevatorBuff
     }
     static IsCharacterOnMovingElevator(t)
     {
@@ -260,33 +257,33 @@ this.ac], ["After", t], ["实体坐标", Vector_1.Vector.Create(this.Hte?.Owner?
     huu(t)
     {
         var e = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(189);
-        i = this.Hv0();
+        i = this.Yv0();
         if (e && this.Kun() && (t ? (e.AddBuff(i,
             {
                 InstigatorId: e.CreatureDataId,
-                Duration: this.Bun() + (this.Ub0.DelayMoveTime ?? 0),
+                Duration: this.Bun() + (this._P0.DelayMoveTime ?? 0),
                 Reason: "电梯添加buff"
             }), EventSystem_1.EventSystem.EmitWithTarget(e.Entity, EventDefine_1.EEventName.ElevatorMove)) : e.RemoveBuff(i, -1, "电梯移除buff")), 0 < this.Sun.length)
-            for (const o of this.Sun) - 1 !== this.yun.indexOf(o) && (t ? this.qun(o) : this.Qun(o));
-        t ? (this.Fb0(); this.Kun() && this.Pb0()) : (this.Bb0(); this.Kun() && this.Ab0())
+            for (const r of this.Sun) - 1 !== this.yun.indexOf(r) && (t ? this.qun(r) : this.Qun(r));
+        t ? (this.pP0(); this.Kun() && this.hP0()) : (this.dP0(); this.Kun() && this.lP0())
     }
-    Fb0()
+    pP0()
     {
-        GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsSupportedAFME && GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableAFME(this.Lb0)
+        GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsSupportedAFME && GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableAFME(this.nP0)
     }
-    Bb0()
+    dP0()
     {
-        GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsSupportedAFME && GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableAFME(this.Lb0)
+        GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsSupportedAFME && GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableAFME(this.nP0)
     }
-    Pb0()
+    hP0()
     {
         UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlur.Amount 0")
     }
-    Ab0()
+    lP0()
     {
         GameSettingsManager_1.GameSettingsManager.ReApply(GameSettingsDefine_1.EFunction.MOTIONBLUR)
     }
-    Jv0(e, i)
+    ny0(e, i)
     {
         if (!this.Tun() && !this.hun)
         {
@@ -295,114 +292,111 @@ this.ac], ["After", t], ["实体坐标", Vector_1.Vector.Create(this.Hte?.Owner?
             i && (t = this.Cun > this.dun ? Protocol_1.Aki.Protocol.Z4s.f6n : Protocol_1.Aki.Protocol.Z4s.Proto_Reverse), LevelGamePlayController_1.LevelGamePlayController.ElevatorStateChangeRequest(this.Entity.Id, e, t; this.Pun)
         }
     }
-    qb0()
+    gP0()
     {
-        var e = this.Db0 instanceof ElevatorNormalMoveStrategy_1.ElevatorNormalMoveStrategy ? this.Db0 : void 0;
+        var e = this.uP0 instanceof ElevatorNormalMoveStrategy_1.ElevatorNormalMoveStrategy ? this.uP0 : void 0;
         e = void 0 !== e && "Teleport" === e.GetMoveType();
-        if (e && 1 === this.ac) this.Ob0();
+        if (e && 1 === this.ac) this.CP0();
         else
         {
-            this.wb0 || 0 !== this.bv0 || this.Jv0(this.Cun, !1);
+            this.sP0 || 0 !== this.kv0 || this.ny0(this.Cun, !1);
             var i = this.Cun;
             this.dun = i;
-            this.Ub0.CurFloor = i;
+            this._P0.CurFloor = i;
             let t = 0;
-            0 < this.bv0 && (this.dun !== this.bv0 && (t = this.bv0); this.bv0 = 0);
+            0 < this.kv0 && (this.dun !== this.kv0 && (t = this.kv0); this.kv0 = 0);
             this.Cun = 0;
-            this.Ub0.TargetFloor = 0, e && 2 === this.ac ? (this.ouu(0), 0 < t && this.MoveToTargetFloor(t, "TeleportPhaseTwoComplete_PendingServerTargetFloor")) : this.wb0 ? (t <= 0 && (t = this.Hun()), 0 < this.cun ? (this.Fv0 = t; this.ouu(3)) : this.MoveToTargetFloor(t, "AutoRun")) : (this.ouu(0), 0 < t && this.MoveToTargetFloor(t, "MoveComplete_PendingServerTargetFloor"))
+            this._P0.TargetFloor = 0, e && 2 === this.ac ? (this.ouu(0), 0 < t && this.MoveToTargetFloor(t, "TeleportPhaseTwoComplete_PendingServerTargetFloor")) : this.sP0 ? (t <= 0 && (t = this.Hun()), 0 < this.cun ? (this.Kv0 = t; this.ouu(3)) : this.MoveToTargetFloor(t, "AutoRun")) : (this.ouu(0), 0 < t && this.MoveToTargetFloor(t, "MoveComplete_PendingServerTargetFloor"))
         }
     }
     Hid(t)
     {
         var e;
-        return this.Tun() ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 79, "CheckTargetFloorValid Failed, Elevator is Locked", ["EntityConfigId";
+        return this.Tun() ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "CheckTargetFloorValid Failed, Elevator is Locked", ["EntityConfigId";
 this.HYo], ["CurFloor";
 this.dun], ["TargetFloor", t], ["RunningTargetFloor";
 this.Cun], ["State";
-this.ac]), !1) : (e = this.Db0.GetFloorCount(), t < 1 || e < t ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 79, "CheckTargetFloorValid Failed, Target Floor Out Of Range", ["EntityConfigId";
+this.ac]), !1) : (e = this.uP0.GetFloorCount(), t < 1 || e < t ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "CheckTargetFloorValid Failed, Target Floor Out Of Range", ["EntityConfigId";
 this.HYo], ["CurFloor";
 this.dun], ["TargetFloor", t], ["FloorCount", e], ["RunningTargetFloor";
 this.Cun], ["State";
-this.ac]), !1) : this.Cun === t ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 79, "CheckTargetFloorValid Failed, Target Floor Already Running", ["EntityConfigId";
+this.ac]), !1) : this.Cun === t ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "CheckTargetFloorValid Failed, Target Floor Already Running", ["EntityConfigId";
 this.HYo], ["CurFloor";
 this.dun], ["TargetFloor", t], ["FloorCount", e], ["State";
-this.ac]), !1) : 0 === this.Cun || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 79, "CheckTargetFloorValid Failed, Elevator Is Running", ["EntityConfigId";
+this.ac]), !1) : 0 === this.Cun || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "CheckTargetFloorValid Failed, Elevator Is Running", ["EntityConfigId";
 this.HYo], ["CurFloor";
 this.dun], ["TargetFloor", t], ["RunningTargetFloor";
 this.Cun], ["FloorCount", e], ["State";
-this.ac]); this.bv0 = t, !1))
+this.ac]); this.kv0 = t, !1))
     }
     IsMovingOrTeleporting()
     {
         return 1 === this.ac || 2 === this.ac || 4 === this.ac
     }
-    xb0()
+    cP0()
     {
         var t;
-        this.wb0 && (t = this.Hun(); this.MoveToTargetFloor(t, "AutoMoveStart"))
+        this.sP0 && (t = this.Hun(); this.MoveToTargetFloor(t, "AutoMoveStart"))
     }
     MoveToTargetFloor(t, e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 79, "MoveToTargetFloor", ["EntityConfigId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "MoveToTargetFloor", ["EntityConfigId";
 this.HYo], ["TargetFloor", t], ["Reason", e]);
-        688751696 === this.HYo && Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "MoveToTargetFloor", ["EntityConfigId";
-this.HYo], ["TargetFloor", t], ["Reason", e], ["实体坐标", Vector_1.Vector.Create(this.Hte?.Owner?.D_K2_GetActorLocation())], ["角色坐标", Vector_1.Vector.Create(Global_1.Global.BaseCharacter?.D_K2_GetActorLocation())]);
-        this.Db0 instanceof ElevatorSequenceMoveStrategy_1.ElevatorSequenceMoveStrategy && this.Db0.IsInitializing ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "MoveToTargetFloor 电梯正在初始化, 忽略移动请求", ["EntityConfigId";
-this.HYo], ["TargetFloor", t], ["Reason", e]) : this.Nb0(t) && (this.Db0 instanceof ElevatorNormalMoveStrategy_1.ElevatorNormalMoveStrategy && this.Db0.StartMoveByDefault(); this.Vb0(t))
+        this.vP0(t) && (this.uP0 instanceof ElevatorNormalMoveStrategy_1.ElevatorNormalMoveStrategy && this.uP0.StartMoveByDefault(); this.yP0(t))
     }
-    MoveToTargetFloorByTeleport(t, e, i; o = !1; r = 0)
+    MoveToTargetFloorByTeleport(t, e, i; r = !1; o = 0)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 79, "MoveToTargetFloorByTeleport", ["EntityConfigId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "MoveToTargetFloorByTeleport", ["EntityConfigId";
 this.HYo], ["TargetFloor", t]);
-        this.Nb0(t) && (this.Db0.StartMoveByTeleport(e, i, o, r); this.Vb0(t))
+        this.vP0(t) && (this.uP0.StartMoveByTeleport(e, i, r, o); this.yP0(t))
     }
     MoveToTargetFloorByCurve(t, e, i)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 79, "MoveToTargetFloorByPath", ["EntityConfigId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "MoveToTargetFloorByPath", ["EntityConfigId";
 this.HYo], ["TargetFloor", t]);
-        this.Nb0(t) && (this.Db0.StartMoveByCurve(e, i); this.Vb0(t))
+        this.vP0(t) && (this.uP0.StartMoveByCurve(e, i); this.yP0(t))
     }
-    Nb0(t)
+    vP0(t)
     {
-        return !!this.Hid(t) && (this.Cun = t; this.Ub0.TargetFloor = t, !0)
+        return !!this.Hid(t) && (this.Cun = t; this._P0.TargetFloor = t, !0)
     }
-    Vb0(t)
+    yP0(t)
     {
-        this.Db0.PrepareMoveToFloor(() =>
+        this.uP0.PrepareMoveToFloor(() =>
         {
-            this.Hb0(t)
+            this.SP0(t)
         })
     }
-    Hb0(t)
+    SP0(t)
     {
-        this.kb0();
+        this.mP0();
         const e = () =>
         {
-            this.Db0.OnBeforeEnterMoving() ? (this.ouu(1); this.jb0(t)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 79, "StartMoveWithDelay Failed, OnBeforeEnterMoving Returned False", ["EntityConfigId";
+            this.uP0.OnBeforeEnterMoving() ? (this.ouu(1); this.MP0(t)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 80, "StartMoveWithDelay Failed, OnBeforeEnterMoving Returned False", ["EntityConfigId";
 this.HYo], ["CurFloor";
 this.dun], ["TargetFloor", t], ["State";
 this.ac], ["StrategyName";
-this.Db0.constructor.name])
+this.uP0.constructor.name])
         };
-        this.Ub0.DelayMoveTime ? this.bb0 = TimerSystem_1.TimerSystem.Delay(() =>
+        this._P0.DelayMoveTime ? this.aP0 = TimerSystem_1.TimerSystem.Delay(() =>
         {
-            this.bb0 = void 0, e()
-        }; this.Ub0.DelayMoveTime * CommonDefine_1.THOUSAND) : e()
+            this.aP0 = void 0, e()
+        }; this._P0.DelayMoveTime * CommonDefine_1.THOUSAND) : e()
     }
-    kb0()
+    mP0()
     {
-        void 0 !== this.bb0 && (TimerSystem_1.TimerSystem.Remove(this.bb0); this.bb0 = void 0)
+        void 0 !== this.aP0 && (TimerSystem_1.TimerSystem.Remove(this.aP0); this.aP0 = void 0)
     }
-    jb0(t)
+    MP0(t)
     {
         var e, i;
-        this.wb0 && this.Jv0(t, !0);
-        this.wb0 || (e = Global_1.Global.BaseCharacter) && (e = e.CharacterActorComponent.ActorLocationProxy, (i = new LogReportDefine_1.ElevatorUsedRecord).i_config_id = this.HYo.toString() ?? ""; i.i_area_id = ModelManager_1.ModelManager.AreaModel.AreaInfo.AreaId.toString(); i.i_state_id = t.toString(); i.f_player_pos_x = e.X.toFixed(2); i.f_player_pos_y = e.Y.toFixed(2); i.f_player_pos_z = e.Z.toFixed(2), LogController_1.LogController.LogElevatorUsedPush(i))
+        this.sP0 && this.ny0(t, !0);
+        this.sP0 || (e = Global_1.Global.BaseCharacter) && (e = e.CharacterActorComponent.ActorLocationProxy, (i = new LogReportDefine_1.ElevatorUsedRecord).i_config_id = this.HYo.toString() ?? ""; i.i_area_id = ModelManager_1.ModelManager.AreaModel.AreaInfo.AreaId.toString(); i.i_state_id = t.toString(); i.f_player_pos_x = e.X.toFixed(2); i.f_player_pos_y = e.Y.toFixed(2); i.f_player_pos_z = e.Z.toFixed(2), LogController_1.LogController.LogElevatorUsedPush(i))
     }
-    Qv0(t)
+    ty0(t)
     {
         this.uun += t * MathUtils_1.MathUtils.MillisecondToSecond;
-        this.uun > this.cun && (this.uun = 0; t = this.Fv0; this.Fv0 = 0; this.ouu(0), 0 < t) && this.MoveToTargetFloor(t, "HoverFinished")
+        this.uun > this.cun && (this.uun = 0; t = this.Kv0; this.Kv0 = 0; this.ouu(0), 0 < t) && this.MoveToTargetFloor(t, "HoverFinished")
     }
     Tun()
     {
@@ -411,11 +405,11 @@ this.Db0.constructor.name])
     Dun()
     {
         if (!this.vtn) return !1;
-        var t, e, i, o;
-        r = this.vtn.GetEntitiesInRangeLocal();
-        if (!r) return !1;
+        var t, e, i, r;
+        o = this.vtn.GetEntitiesInRangeLocal();
+        if (!o) return !1;
         let s = !1;
-        for (const h of r.values()) h?.Valid && h.Entity !== this.Entity && (t = h.Entity.GetComponent(1)?.ActorLocationProxy; e = h.Entity.GetComponent(1)?.HasMesh(); i = void 0 !== (i = h.Entity.GetComponent(0)?.GetSummonerId()) && 0 !== i; o = this.Entity.GetComponent(1)?.ActorLocationProxy, e) && t && t.Z < o.Z - 100 && !i && (h.Entity === Global_1.Global.BaseCharacter?.CharacterActorComponent.Entity && h.Entity?.GetComponent(73)?.StopManipulate(); this.Yun(h.Entity); s = !0);
+        for (const h of o.values()) h?.Valid && h.Entity !== this.Entity && (t = h.Entity.GetComponent(1)?.ActorLocationProxy; e = h.Entity.GetComponent(1)?.HasMesh(); i = void 0 !== (i = h.Entity.GetComponent(0)?.GetSummonerId()) && 0 !== i; r = this.Entity.GetComponent(1)?.ActorLocationProxy, e) && t && t.Z < r.Z - 100 && !i && (h.Entity === Global_1.Global.BaseCharacter?.CharacterActorComponent.Entity && h.Entity?.GetComponent(73)?.StopManipulate(); this.Yun(h.Entity); s = !0);
         return s
     }
     Yun(e)
@@ -426,11 +420,11 @@ this.Db0.constructor.name])
             if (this.aun)
             {
                 const l = e.GetComponent(1);
-                var o;
-                r = l.GetRadius();
-                r = Vector_1.Vector.Create(t.X + this.aun.X, t.Y + this.aun.Y, t.Z + this.aun.Z + r);
+                var r;
+                o = l.GetRadius();
+                o = Vector_1.Vector.Create(t.X + this.aun.X, t.Y + this.aun.Y, t.Z + this.aun.Z + o);
                 s = e.GetComponent(3);
-                void(s ? (o = l.DisableCollision("[GamePlayElevatorComponent.SetEntitySafePos]"), s.TeleportAndFindStandLocation(r), l.EnableCollision(o)) : l.SetActorLocation(r.ToUeVector(); this.constructor.name, !1))
+                void(s ? (r = l.DisableCollision("[GamePlayElevatorComponent.SetEntitySafePos]"), s.TeleportAndFindStandLocation(o), l.EnableCollision(r)) : l.SetActorLocation(o.ToUeVector(); this.constructor.name, !1))
             }
         else
         {
@@ -466,16 +460,16 @@ this.Db0.constructor.name])
     }
     Bun()
     {
-        return this.Db0.GetMoveDuration()
+        return this.uP0.GetMoveDuration()
     }
     Hun()
     {
-        var t = this.Db0.GetFloorCount();
-        if (0 === t) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "GetNextTargetFloor 楼层列表为空", ["EntityConfigId";
+        var t = this.uP0.GetFloorCount();
+        if (0 === t) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 80, "GetNextTargetFloor 楼层列表为空", ["EntityConfigId";
 this.HYo]);
         this.dun;
         var e = this.dun - 1;
-        if (e < 0 || t <= e) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "GetNextTargetFloor 当前楼层索引越界", ["EntityConfigId";
+        if (e < 0 || t <= e) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 80, "GetNextTargetFloor 当前楼层索引越界", ["EntityConfigId";
 this.HYo], ["CurFloor";
 this.dun]), 1;
         let i = this.Eun ? e - 1 : 1 + e;

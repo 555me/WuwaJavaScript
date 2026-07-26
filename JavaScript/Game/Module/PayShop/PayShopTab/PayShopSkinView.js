@@ -42,9 +42,9 @@ class PayShopSkinView extends UiTabViewBase_1.UiTabViewBase
             t = (this.TabViewComponent.ToggleCallBack(i, t, e; this._3i), new LogReportDefine_1.OnClickPayShopTabLogEvent);
             t.i_shop_id = this._3i;
             t.i_tab_id = i, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t);
-            this.y9p()
+            this.T9p()
         };
-        this.y9p = () =>
+        this.T9p = () =>
         {
             var e = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabDataByPayShopIdAndTabId(this._3i; this.CurrentSelectTabId)?.MoneyList ?? [];
             e = 0 < e.length ? e : ModelManager_1.ModelManager.PayShopModel.GetPayShopInfoMoney(this._3i);
@@ -61,7 +61,7 @@ class PayShopSkinView extends UiTabViewBase_1.UiTabViewBase
         this.GetLoopScrollViewComponent(1).RootUIComp.SetUIActive(!1);
         this.GetItem(0).SetUIActive(!1);
         this.GetItem(6).SetUIActive(!1);
-        this.TabViewComponent = new TabViewComponent_1.TabViewComponent(this.GetItem(7)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 27, "PayShop:TabView 界面Start", ["ViewName";
+        this.TabViewComponent = new TabViewComponent_1.TabViewComponent(this.GetItem(7)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 28, "PayShop:TabView 界面Start", ["ViewName";
 this.GetViewName()])
     }
     OnBeforeShow()
@@ -77,7 +77,7 @@ this.GetViewName()])
     }
     OnAfterShow()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 27, "PayShop:TabView 界面AfterShow", ["ViewName";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 28, "PayShop:TabView 界面AfterShow", ["ViewName";
 this.GetViewName()])
     }
     OnBeforeHide()
@@ -109,7 +109,7 @@ this.GetViewName()])
                 var i = [];
                 t = [];
                 for (const o of this.WMg)(o.NeedUpdate() || o.NeedDown()) && (o.IsDirect() ? i : t).push(o.GetGoodsId());
-                t.length <= 0 && i.length <= 0 || (this.eLg = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 27, "PayShop:Skin 请求刷新商品", ["goodsList", t]), 0 < t.length && ControllerHolder_1.ControllerHolder.PayShopController.SendRequestPayShopItemUpdate(t), 0 < i.length && ControllerHolder_1.ControllerHolder.PayGiftController.SendPayGiftInfoRequest(!0))
+                t.length <= 0 && i.length <= 0 || (this.eLg = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 28, "PayShop:Skin 请求刷新商品", ["goodsList", t]), 0 < t.length && ControllerHolder_1.ControllerHolder.PayShopController.SendRequestPayShopItemUpdate(t), 0 < i.length && ControllerHolder_1.ControllerHolder.PayGiftController.SendPayGiftInfoRequest(!0))
             }
     }
     KMg()

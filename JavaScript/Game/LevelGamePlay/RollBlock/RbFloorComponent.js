@@ -27,7 +27,7 @@ let RbFloorComponent = class RbFloorComponent extends RbBaseComponent_1.RbBaseCo
     }
     OnStart()
     {
-        if (this.EIe = this.Entity.GetComponent(0), !this.EIe) return Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 31, "[RbItemComp] CreatureDataComp is null"), !1;
+        if (this.EIe = this.Entity.GetComponent(0), !this.EIe) return Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[RbItemComp] CreatureDataComp is null"), !1;
         var e = this.EIe?.RbFloorInfo?.gff;
         if (e)
             for (const o of e) this.OccupiedCellIndex.push(new SceneItemJigsawBaseComponent_1.JigsawIndex(o.iPs, o.rPs));

@@ -271,12 +271,12 @@ this.OnDelBtnClick]]
     HandleTeleport()
     {
         var t = this.LayoutContext.MarkItem;
-        return !!t && !t.IsLocked && (MapLogger_1.MapLogger.Debug(86, "[地图系统]->传送", ["markId", t.MarkId], ["IsTracked", t.IsTracked]), 0 !== t.MarkConfig?.InstanceDungeonId ? WorldMapController_1.WorldMapController.TryEntityTeleport(t.MarkConfigId) : WorldMapController_1.WorldMapController.TryTeleport(t.MarkConfigId), !0)
+        return !!t && !t.IsLocked && (MapLogger_1.MapLogger.Debug(87, "[地图系统]->传送", ["markId", t.MarkId], ["IsTracked", t.IsTracked]), 0 !== t.MarkConfig?.InstanceDungeonId ? WorldMapController_1.WorldMapController.TryEntityTeleport(t.MarkConfigId) : WorldMapController_1.WorldMapController.TryTeleport(t.MarkConfigId), !0)
     }
     HandleTrack()
     {
         var t = this.LayoutContext.MarkItem;
-        t && (this.CheckAndShowCrossMapTips(t), MapLogger_1.MapLogger.Debug(63, "[地图系统]->追踪", ["markId", t.MarkId], ["IsTracked", t.IsTracked]), MapController_1.MapController.RequestTrackMapMark(
+        t && (this.CheckAndShowCrossMapTips(t), MapLogger_1.MapLogger.Debug(64, "[地图系统]->追踪", ["markId", t.MarkId], ["IsTracked", t.IsTracked]), MapController_1.MapController.RequestTrackMapMark(
         {
             MarkType: t.MarkType,
             MarkId: t.MarkId,

@@ -233,14 +233,14 @@ this.ForceSpeed]) : this.VehicleMovement.Velocity = this.ForceSpeed.ToUeVectorOl
     }
     EnableUeMovementTick(t)
     {
-        this.AutoUpdateUeMovementTickState && this.UeMovementMgrComp && this.UeMovementDisableHandle && (this.UeMovementMgrComp.Enable(this.UeMovementDisableHandle, t); this.UeMovementDisableHandle = 0; this.StopMoveContinuousTime = 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Vehicle", 50, "开启移动组件Tick", ["PbDataId";
+        this.AutoUpdateUeMovementTickState && this.UeMovementMgrComp && this.UeMovementDisableHandle && (this.UeMovementMgrComp.Enable(this.UeMovementDisableHandle, t); this.UeMovementDisableHandle = 0; this.StopMoveContinuousTime = 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Vehicle", 51, "开启移动组件Tick", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["Reason", t])
     }
     DisableUeMovementTick(t)
     {
-        this.AutoUpdateUeMovementTickState && this.UeMovementMgrComp && (this.UeMovementDisableHandle ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 72, "关闭移动组件Tick时已经有人Disable了, 保持不变", ["PbDataId";
+        this.AutoUpdateUeMovementTickState && this.UeMovementMgrComp && (this.UeMovementDisableHandle ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 73, "关闭移动组件Tick时已经有人Disable了, 保持不变", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["Reason", t], ["DisableInfo";
-this.UeMovementMgrComp?.DumpDisableInfo()]) : (this.UeMovementDisableHandle = this.UeMovementMgrComp.Disable(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 72, "关闭移动组件Tick", ["PbDataId";
+this.UeMovementMgrComp?.DumpDisableInfo()]) : (this.UeMovementDisableHandle = this.UeMovementMgrComp.Disable(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 73, "关闭移动组件Tick", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["Reason", t])))
     }
     UpdateUeMovementDisableState(t)

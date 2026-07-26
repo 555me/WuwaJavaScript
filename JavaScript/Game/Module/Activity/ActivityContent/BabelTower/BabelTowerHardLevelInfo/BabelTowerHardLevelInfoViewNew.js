@@ -25,16 +25,16 @@ class BabelTowerHardLevelInfoViewNew extends UiViewBase_1.UiViewBase
         this.lqe = void 0;
         this.gKo = void 0;
         this.YGl = void 0;
-        this.z50 = void 0;
+        this.q60 = void 0;
         this.PGd = void 0;
-        this.xtv = () =>
+        this.viv = () =>
         {
             this.GetItem(4)?.SetUIActive(!1);
-            this.z50?.SetUiActive(!0);
-            this.z50?.Refresh();
+            this.q60?.SetUiActive(!0);
+            this.q60?.Refresh();
             this.YGl?.SetRoleDetailBtnVisible(!0)
         };
-        this.jQ0 = () =>
+        this.PX0 = () =>
         {
             this.YGl?.RefreshTeamRole()
         };
@@ -42,7 +42,7 @@ class BabelTowerHardLevelInfoViewNew extends UiViewBase_1.UiViewBase
         {
             this.YGl?.RefreshTeamRole()
         };
-        this.Btv = () =>
+        this.yiv = () =>
         {
             this.GetItem(4)?.SetUIActive(!0);
             this.YGl?.SetRoleDetailBtnVisible(!1)
@@ -65,7 +65,7 @@ class BabelTowerHardLevelInfoViewNew extends UiViewBase_1.UiViewBase
         };
         this.f9f = e =>
         {
-            this.z50?.RefreshRoleSkillBranch(e);
+            this.q60?.RefreshRoleSkillBranch(e);
             this.YGl?.RefreshSkillBranchIcon()
         }
     }
@@ -90,7 +90,7 @@ this.wcg]]
     }
     async OnBeforeStartAsync()
     {
-        this.PGd = this.OpenParam, await this.U3e(), await this.ktv(), await this.Gtv(), await this.qtv();
+        this.PGd = this.OpenParam, await this.U3e(), await this.Siv(), await this.Miv(), await this.Eiv();
         this.NjC()
     }
     async U3e()
@@ -102,24 +102,24 @@ this.wcg]]
         });
         this.lqe.SetHomeBtnShowState(!ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance())
     }
-    async ktv()
+    async Siv()
     {
-        this.z50 = new BabelTowerHardLevelRoleTeamPanel_1.BabelTowerHardLevelRoleTeamPanel, await this.z50.CreateByActorAsync(this.GetItem(6).GetOwner());
-        this.z50.SetUiActive(!1);
-        this.z50.OnRefreshCallBack = this.jQ0;
-        this.z50.OnSelectModeChange = this.fof;
-        this.z50.OnPanelClose = this.Btv;
+        this.q60 = new BabelTowerHardLevelRoleTeamPanel_1.BabelTowerHardLevelRoleTeamPanel, await this.q60.CreateByActorAsync(this.GetItem(6).GetOwner());
+        this.q60.SetUiActive(!1);
+        this.q60.OnRefreshCallBack = this.PX0;
+        this.q60.OnSelectModeChange = this.fof;
+        this.q60.OnPanelClose = this.yiv;
         this.YGl?.SetRoleDetailBtnVisible(!1)
     }
-    async Gtv()
+    async Miv()
     {
         this.gKo = new BabelTowerHardLevelStarItem_1.BabelTowerHardLevelStarItem, await this.gKo.CreateThenShowByActorAsync(this.GetItem(4).GetOwner());
         this.gKo.SetLookBtnClickCallback(this.ISC)
     }
-    async qtv()
+    async Eiv()
     {
         this.YGl = new BabelTowerHardLevelRightItem_1.BabelTowerHardLevelRightItem, await this.YGl.CreateThenShowByActorAsync(this.GetItem(5).GetOwner());
-        this.YGl.OnClickBattleTeamCallBack = this.xtv
+        this.YGl.OnClickBattleTeamCallBack = this.viv
     }
     NjC()
     {
@@ -140,9 +140,9 @@ this.wcg]]
     OnBeforeShow()
     {
         var e;
-        this.PGd && (this.e60(); this.ch_(); this.YGl?.SetLevelInfo(this.PGd); this.z50?.SetLevelInfo(this.PGd); this.z50?.Refresh(); e = !ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(this.PGd.BabelTowerLevelId)?.IsDifficult; this.GetButton(7)?.RootUIComp.SetUIActive(!e))
+        this.PGd && (this.F60(); this.ch_(); this.YGl?.SetLevelInfo(this.PGd); this.q60?.SetLevelInfo(this.PGd); this.q60?.Refresh(); e = !ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(this.PGd.BabelTowerLevelId)?.IsDifficult; this.GetButton(7)?.RootUIComp.SetUIActive(!e))
     }
-    e60()
+    F60()
     {
         var e, t;
         this.PGd && (t = (e = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(this.PGd.BabelTowerLevelId))?.IsDifficult ?? !1; this.GetTexture(2)?.SetUIActive(t); this.GetTexture(3)?.SetUIActive(t), t && e?.BossTexture && this.SetTextureByPath(e.BossTexture; this.GetTexture(3)); this.lqe?.SetTitleLocalText(t ? "BabelSelect_boss" : "BabelSelect_xiaoguai"))

@@ -41,7 +41,7 @@ class ItemInspectEffectCenter
         this.GVd = void 0;
         this.iQu = (e, t) =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 48, "物品检视效果执行完成", ["EffectType";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 49, "物品检视效果执行完成", ["EffectType";
 t.GetEffectType()], ["Result", e]);
             this.szu.delete(t);
             this.kxe()

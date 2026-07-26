@@ -135,7 +135,7 @@ class TimeUtil
         n = new Date;
         a = new Date(t * TimeUtil.InverseMillisecond);
         i = e ? t - i : i - t;
-        t = (i < 0 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Mail", 27, "时间非法"), i / 86400);
+        t = (i < 0 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Mail", 28, "时间非法"), i / 86400);
         let m = t;
         return t < 2 && (m = e ? n.getMonth() < a.getMonth() ? 1 : a.getDate() - n.getDate() : n.getMonth() > a.getMonth() ? 1 : n.getDate() - a.getDate()), parseInt(m.toFixed(0))
     }
@@ -143,21 +143,21 @@ class TimeUtil
     {
         var i = Time_1.Time.ServerTimeStamp / TimeUtil.InverseMillisecond;
         e = e ? t - i : i - t;
-        e < 0 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Mail", 27, "时间非法");
+        e < 0 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Mail", 28, "时间非法");
         return Math.floor(e / 86400)
     }
     static CalculateHourGapBetweenNow(t, e)
     {
         var i = TimeUtil.GetServerTimeStamp() / TimeUtil.InverseMillisecond;
         e = e ? t - i : i - t;
-        e < 0 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Mail", 27, "时间非法");
+        e < 0 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Mail", 28, "时间非法");
         return e / 3600
     }
     static CalculateMinuteGapBetweenNow(t, e)
     {
         var i = Time_1.Time.ServerTimeStamp / TimeUtil.InverseMillisecond;
         e = e ? t - i : i - t;
-        e < 0 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Mail", 27, "时间非法");
+        e < 0 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Mail", 28, "时间非法");
         return e / 60
     }
     static GetCoolDown(t)

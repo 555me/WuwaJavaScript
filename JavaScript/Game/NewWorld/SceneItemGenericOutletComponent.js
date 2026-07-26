@@ -74,7 +74,7 @@ let SceneItemGenericOutletComponent = SceneItemGenericOutletComponent_1 = class 
         this.Qal = e;
         var t;
         i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
-        void 0 === i || void 0 === i.Entity ? EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity; this.GUe) : (this.EntityInSocket = i.Entity, void 0 === (i = this.EntityInSocket.GetComponent(219)) ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "雕像交互点的雕像没有ActorComponent", ["relationId", e]) : (this.$al(this.EntityInSocket), void 0 === (t = this.GetMatchLocation(this.EntityInSocket)) ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "雕像交互点的雕像没有匹配位置", ["relationId", e]) : i.SetActorLocation(t.ToUeVector(), "[SceneItemGenericOutletComponent.InitMatch]", !1)))
+        void 0 === i || void 0 === i.Entity ? EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity; this.GUe) : (this.EntityInSocket = i.Entity, void 0 === (i = this.EntityInSocket.GetComponent(219)) ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "雕像交互点的雕像没有ActorComponent", ["relationId", e]) : (this.$al(this.EntityInSocket), void 0 === (t = this.GetMatchLocation(this.EntityInSocket)) ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "雕像交互点的雕像没有匹配位置", ["relationId", e]) : i.SetActorLocation(t.ToUeVector(), "[SceneItemGenericOutletComponent.InitMatch]", !1)))
     }
     TryMatch(e)
     {
@@ -120,16 +120,16 @@ let SceneItemGenericOutletComponent = SceneItemGenericOutletComponent_1 = class 
     {
         var o = this.Hte?.CreatureData.GetCreatureDataId();
         e = e.GetComponent(0)?.GetCreatureDataId();
-        r = (void 0 !== o && void 0 !== e || Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "拉取雕像请求匹配雕像交互点时出错", ["outletCreatureId", o], ["selfCreatureId", e]), Protocol_1.Aki.Protocol.NC_.create());
+        r = (void 0 !== o && void 0 !== e || Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "拉取雕像请求匹配雕像交互点时出错", ["outletCreatureId", o], ["selfCreatureId", e]), Protocol_1.Aki.Protocol.NC_.create());
         o = (r.F4n = MathUtils_1.MathUtils.NumberToLong(o); r._Kn = MathUtils_1.MathUtils.NumberToLong(e), Protocol_1.Aki.Protocol.Gks.create());
         e = (o.X = t.X; o.Y = t.Y; o.Z = t.Z, Protocol_1.Aki.Protocol.D2s.create());
         e.Pitch = i.Pitch;
         e.Yaw = i.Yaw;
         e.Roll = i.Roll;
         r.l8n = o;
-        r._8n = e, Net_1.Net.Call(29773, r; e =>
+        r._8n = e, Net_1.Net.Call(21839, r; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22404)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27213)
         })
     }
 };

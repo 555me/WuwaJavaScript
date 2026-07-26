@@ -61,7 +61,7 @@ this.cbf]]
             s && (this.GetText(1)?.SetText("+" + s.Ugg); this.GetText(3)?.SetText("+" + s.aE_); this.GetText(5)?.SetText("+" + s.a4g));
             this.GetItem(7)?.SetUIActive(e.Rgg)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 71, "摩托战斗结算数据异常")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 72, "摩托战斗结算数据异常")
     }
 }
 exports.MotorFightSuccessView = MotorFightSuccessView;

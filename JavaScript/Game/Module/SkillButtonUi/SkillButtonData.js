@@ -93,8 +93,10 @@ class SkillButtonData
         this.PSo = "";
         this.SkillIconName = "";
         this.xSo = void 0;
+        this.Czv = void 0;
         this.wSo = "";
         this.Aot = void 0;
+        this.pzv = void 0;
         this.npo = !1;
         this.BSo = !0;
         this.CustomHandle = void 0;
@@ -137,7 +139,7 @@ class SkillButtonData
         if (this.qxa = s, (this.Config = i) instanceof SkillButton_1.SkillButton || i instanceof SkillCommonButton_1.SkillCommonButton ? this.ConfigRole = i : i instanceof SkillFollowerButton_1.SkillFollowerButton ? this.ConfigFollower = i : i instanceof SkillVehicleButton_1.SkillVehicleButton && (this.ConfigVehicle = i); this.DefaultSkillId = i.SkillId; this.PriorityConfig = h; this.SkillIdTagMap.clear(); this.DynamicEffectTagIdMap.clear(), h)
         {
             for (var [l, a] of h.SkillIdTagMap) this.SkillIdTagMap.set(l, a);
-            for (var [f, u] of h.DynamicEffectTagMap) this.DynamicEffectTagIdMap.set(f, u)
+            for (var [u, f] of h.DynamicEffectTagMap) this.DynamicEffectTagIdMap.set(u, f)
         }
         for ([e, r] of i.SkillIdTagMap) this.SkillIdTagMap.set(e, r);
         this.RO = i.ActionType;
@@ -224,6 +226,8 @@ class SkillButtonData
         this.TotalCoolDownCustom = 0;
         this.HideCoolDownTextCustom = !1;
         this.IsEnableDotIndicator = !1;
+        this.Czv = void 0;
+        this.pzv = void 0;
         this.gvl = !0;
         this.pvl = !1;
         this.fvl = 0;
@@ -267,8 +271,8 @@ this.MaxAttributeId]);
         }
         if (h)
         {
-            for (const f of h.EnableTags) this.gSo.push(f);
-            for (const u of h.HiddenTags) this.pSo.push(u);
+            for (const u of h.EnableTags) this.gSo.push(u);
+            for (const f of h.HiddenTags) this.pSo.push(f);
             for (const d of h.VisibleTags) this.Tdm.push(d);
             for (const v of h.ShowLongPressTags) this.ConfigShowLongPressTagIds.push(v)
         }
@@ -286,7 +290,7 @@ this.MaxAttributeId]);
             {
                 let t = this.fSo.get(i);
                 t || (t = new Set; this.fSo.set(i, t));
-                for (const c of s.ArrayInt) t.add(c)
+                for (const S of s.ArrayInt) t.add(S)
             } e = SkillButtonData.GetCommonDisableTagIdByButtonType(this.CSo), e && this.pri.push(e);
         this.pri.push(1008164187);
         h = SkillButtonData.GetCommonHiddenTagIdByButtonType(this.CSo);
@@ -448,7 +452,15 @@ this.MaxAttributeId]);
     }
     GetMaxAttributeColor()
     {
-        return this.xSo
+        return this.Czv || this.xSo
+    }
+    SetCustomOverrideMaxAttributeColor(t)
+    {
+        this.Czv = t
+    }
+    GetCustomOverrideMaxAttributeColor()
+    {
+        return this.Czv
     }
     GetMaxAttributeEffectPath()
     {
@@ -456,7 +468,15 @@ this.MaxAttributeId]);
     }
     GetFrameSpriteColor()
     {
-        return this.Aot
+        return this.pzv || this.Aot
+    }
+    SetCustomOverrideFrameSpriteColor(t)
+    {
+        this.pzv = t
+    }
+    GetCustomOverrideFrameSpriteColor()
+    {
+        return this.pzv
     }
     GetIsLongPressControlCamera()
     {

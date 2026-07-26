@@ -418,27 +418,27 @@ class Formula
     constructor(r)
     {
         this.Xgr = void 0;
-        this.Jjp = "";
+        this.r$p = "";
         this.Params = void 0;
         this.lDt = void 0;
         this.$gr = new Map;
         this.X71 = new Set;
         this.context = void 0;
-        this.Zjp = void 0;
+        this.o$p = void 0;
         this.vAa = !1;
         this.olh = new Map;
         this.zQn = new Set;
-        this.Jjp = r;
+        this.r$p = r;
         this.Xgr = FormulaCacheManager.Acquire(r);
         this.Params = void 0
     }
     get FormulaStr()
     {
-        return this.Jjp
+        return this.r$p
     }
     Dispose()
     {
-        this.vAa || (FormulaCacheManager.Release(this.Jjp); this.Zjp && (FormulaParamsCacheManager.Release(this.Zjp); this.Zjp = void 0); this.vAa = !0)
+        this.vAa || (FormulaCacheManager.Release(this.r$p); this.o$p && (FormulaParamsCacheManager.Release(this.o$p); this.o$p = void 0); this.vAa = !0)
     }
     SetBuiltinFunctions(r)
     {
@@ -458,8 +458,8 @@ class Formula
     }
     SetDefaultParams(r)
     {
-        return void 0 !== this.Params || void 0 !== this.Zjp ? Log_1.Log.CheckError() && Log_1.Log.Error("Event", 19, "Formula重复设置默认参数", ["formula";
-this.Jjp]) : !r || r.length <= 0 ? this.Params = {} : (this.Zjp = r; this.Params = {
+        return void 0 !== this.Params || void 0 !== this.o$p ? Log_1.Log.CheckError() && Log_1.Log.Error("Event", 20, "Formula重复设置默认参数", ["formula";
+this.r$p]) : !r || r.length <= 0 ? this.Params = {} : (this.o$p = r; this.Params = {
             ...FormulaParamsCacheManager.Acquire(r)
         }), this
     }
@@ -562,9 +562,9 @@ this.Jjp]) : !r || r.length <= 0 ? this.Params = {} : (this.Zjp = r; this.Params
         }
         catch (r)
         {
-            e = void 0, r instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Event", 19, "Trigger条件解析异常", r, ["formula";
-this.Jjp], ["error", r.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 19, "Trigger条件解析异常", ["formula";
-this.Jjp], ["error", r])
+            e = void 0, r instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Event", 20, "Trigger条件解析异常", r, ["formula";
+this.r$p], ["error", r.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 20, "Trigger条件解析异常", ["formula";
+this.r$p], ["error", r])
         }
         finally
         {

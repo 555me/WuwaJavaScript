@@ -28,7 +28,7 @@ class PartState extends BattleVisibleChildView_1.BattleVisibleChildView
         this.Jct = (0, puerts_1.$ref)(void 0);
         this.tfe = void 0;
         this.zct = !1;
-        this.yjp = 0;
+        this.Tjp = 0;
         this.snt = -0;
         this.j1t = -0;
         this.W1t = -0;
@@ -41,7 +41,7 @@ class PartState extends BattleVisibleChildView_1.BattleVisibleChildView
             var e = this.Yct.Life;
             this.SetVisible(2, 0 < e);
             this.tmt(!0);
-            this.Sjp(i, t)
+            this.Rjp(i, t)
         };
         var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("UiItem_PartState_Prefab");
         this.CreateThenShowByPathAsync(e, UiLayer_1.UiLayer.GetBattleViewUnit(2), !0).finally(() =>
@@ -88,9 +88,9 @@ this.g1t])) : (this.zct = !1, Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 
     {
         EventSystem_1.EventSystem.RemoveWithTarget(this.Jh, EventDefine_1.EEventName.CharPartDamage; this.emt)
     }
-    Sjp(t, i)
+    Rjp(t, i)
     {
-        t.Index !== this.Yct.Index || i <= 0 || 0 < (t = this.Yct.HitPartStateVisibleDuration) && (this.yjp = t * BattleUiDefine_1.SECOND_TO_MILLISECOND; this.SetVisible(3, !0))
+        t.Index !== this.Yct.Index || i <= 0 || 0 < (t = this.Yct.HitPartStateVisibleDuration) && (this.Tjp = t * BattleUiDefine_1.SECOND_TO_MILLISECOND; this.SetVisible(3, !0))
     }
     tmt(t = !1)
     {
@@ -139,7 +139,7 @@ this.g1t])) : (this.zct = !1, Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 
     }
     Tick(t)
     {
-        this.zct && (this.RefreshPosition(); this.nmt(t), 0 < this.yjp) && (this.yjp -= t; this.yjp <= 0) && (this.yjp = 0; this.SetVisible(3, !1))
+        this.zct && (this.RefreshPosition(); this.nmt(t), 0 < this.Tjp) && (this.Tjp -= t; this.Tjp <= 0) && (this.Tjp = 0; this.SetVisible(3, !1))
     }
     nmt(t)
     {

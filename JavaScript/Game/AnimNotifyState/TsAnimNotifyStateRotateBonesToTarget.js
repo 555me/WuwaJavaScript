@@ -3,11 +3,11 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-Error.stackTraceLimit = 500;
-const UE = require("ue");
+const TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+UE = (Error.stackTraceLimit = 500, require("ue"));
 Vector_1 = require("../../Core/Utils/Math/Vector");
 tmpVector = Vector_1.Vector.Create();
-class TsAnimNotifyStateRotateBonesToTarget extends UE.KuroAnimNotifyState
+class TsAnimNotifyStateRotateBonesToTarget extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -24,6 +24,7 @@ class TsAnimNotifyStateRotateBonesToTarget extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
+        super.Constructor();
         this.HandleMap = new Map;
         this.PauseHandleMap = new Map
     }
@@ -34,9 +35,9 @@ class TsAnimNotifyStateRotateBonesToTarget extends UE.KuroAnimNotifyState
     K2_NotifyBegin(t, s, e)
     {
         this.Init();
-        var i, h;
+        var i, r;
         t = t.GetOwner();
-        return !!t.CharacterActorComponent && !!(i = t.GetEntityNoBlueprint()?.GetComponent(192)?.RotateBonesToTargetMgr) && (this.PauseRotate ? ((h = this.PauseHandleMap.get(t)) && i.ClearPause(h, .1); this.PauseHandleMap.set(t, i.PauseByNames(this.BoneNames; this.StartLerpTime))) : ((h = this.HandleMap.get(t)) && i.StopBoneToTarget(h, .1), tmpVector.FromUeVector(this.DefaultOffset), tmpVector.Z += t.CharacterActorComponent.DefaultHalfHeight; i.SetDefaultTarget(tmpVector; this.LerpSpeed; this.TargetUpdateThreshold); this.HandleMap.set(t; i.SetBoneToTarget(this.BoneNames; this.StartLerpTime))), !0)
+        return !!t.CharacterActorComponent && !!(i = t.GetEntityNoBlueprint()?.GetComponent(192)?.RotateBonesToTargetMgr) && (this.PauseRotate ? ((r = this.PauseHandleMap.get(t)) && i.ClearPause(r, .1); this.PauseHandleMap.set(t, i.PauseByNames(this.BoneNames; this.StartLerpTime))) : ((r = this.HandleMap.get(t)) && i.StopBoneToTarget(r, .1), tmpVector.FromUeVector(this.DefaultOffset), tmpVector.Z += t.CharacterActorComponent.DefaultHalfHeight; i.SetDefaultTarget(tmpVector; this.LerpSpeed; this.TargetUpdateThreshold); this.HandleMap.set(t; i.SetBoneToTarget(this.BoneNames; this.StartLerpTime))), !0)
     }
     K2_NotifyEnd(t, s)
     {

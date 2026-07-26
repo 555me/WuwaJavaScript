@@ -36,9 +36,9 @@ class DropCatchGameplayController extends UiControllerBase_1.UiControllerBase
     {
         var r = new Protocol_1.Aki.Protocol.etC;
         r.otC = e.GameplayId;
-        r.SMs = MathUtils_1.MathUtils.Clamp(e.Score, 0, MathUtils_1.MathUtils.Int32Max), Net_1.Net.Call(17429, r; e =>
+        r.SMs = MathUtils_1.MathUtils.Clamp(e.Score, 0, MathUtils_1.MathUtils.Int32Max), Net_1.Net.Call(29501, r; e =>
         {
-            e && (e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 17429), t())
+            e && (e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 29501), t())
         })
     }
     static EndGameplay()
@@ -58,9 +58,9 @@ class DropCatchGameplayController extends UiControllerBase_1.UiControllerBase
     static async RequestHistoryScore()
     {
         var e = new Protocol_1.Aki.Protocol.dCC;
-        e = await Net_1.Net.CallAsync(25463, e);
+        e = await Net_1.Net.CallAsync(18003, e);
         if (e)
-            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18421);
+            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19630);
             else
                 for (const t of e.OUs) ModelManager_1.ModelManager.DropCatchModel?.AddGameplayScoreRecord(t.otC, t.SMs)
     }

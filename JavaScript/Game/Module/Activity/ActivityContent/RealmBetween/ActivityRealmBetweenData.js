@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.ActivityRealmBetweenData = exports.PHANTOM_ID_OFFSET = void 0;
+exports.ActivityRealmBetweenData = void 0;
 const EventDefine_1 = require("../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../Common/Event/EventSystem");
 ConfigManager_1 = require("../../../../Manager/ConfigManager");
@@ -11,7 +11,6 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 ActivityCommonDefine_1 = require("../../ActivityCommonDefine");
 ActivityData_1 = require("../../ActivityData");
 ActivityRealmBetweenDefine_1 = require("./ActivityRealmBetweenDefine");
-exports.PHANTOM_ID_OFFSET = 6e6;
 class ActivityRealmBetweenData extends ActivityData_1.ActivityBaseData
 {
     constructor()
@@ -47,23 +46,22 @@ class ActivityRealmBetweenData extends ActivityData_1.ActivityBaseData
         this.nVl();
         this.aVl();
         this.DHm();
-        t = t.qJp;
-        t && (this.TravelLevel = t.GJp; this.tVl = t.GJp; this.rVl = this.GetCurrentExp(); this.iVl = this.GetExpItemCount())
+        t = t.NJp;
+        t && (this.TravelLevel = t.VJp; this.tVl = t.VJp; this.rVl = this.GetCurrentExp(); this.iVl = this.GetExpItemCount())
     }
     PhraseEx(t)
     {
-        t = t.qJp;
+        t = t.NJp;
         t && this.RefreshRealmBetweenData(t)
     }
     RefreshRealmBetweenData(t)
     {
-        this.TravelLevel = t.GJp;
+        this.TravelLevel = t.VJp;
         for (const e of t.CE_) this.UnlockAreaData(e);
         for (const r of t.E$s) this.RefreshTravelTaskData(r);
         this.TaskFinalRewardData.IsReceived = t.mE_;
         for (const i of t.dE_) this.UnlockPhantom(i);
-        for (const s of t.gE_) this.RefreshMotorChallengePlayData(s);
-        for (const a of this.MotorChallengePlayDataMap.keys()) this.RefreshMotorChallengeUnlockState(a)
+        for (const s of t.gE_) this.RefreshMotorChallengePlayData(s)
     }
     GetExDataRedPointShowState()
     {
@@ -308,7 +306,6 @@ class ActivityRealmBetweenData extends ActivityData_1.ActivityBaseData
     }
     GetPhantomNewUnlockState(t)
     {
-        t -= exports.PHANTOM_ID_OFFSET;
         return 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, 4, t, 0)
     }
     DHm()
@@ -330,7 +327,6 @@ class ActivityRealmBetweenData extends ActivityData_1.ActivityBaseData
         var e = this.MotorChallengePlayDataMap.get(t.Djm);
         if (e)
         {
-            e.IsUnlock = !0;
             e.HighestPoint = t.vE_;
             for (const i of e.RewardIds)
             {

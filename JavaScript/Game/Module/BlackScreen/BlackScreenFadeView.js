@@ -45,18 +45,18 @@ class BlackScreenFadeView extends UiPanelBase_1.UiPanelBase
         this.XCl = void 0;
         this.f0t = () =>
         {
-            this.a1e ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 45, "黑幕FadeIn结束"), ModelManager_1.ModelManager.LevelLoadingModel.FinishCameraShowPromise()) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 45, "黑幕FadeOut结束"), ModelManager_1.ModelManager.LevelLoadingModel.FinishCameraHidePromise(); this.SetActive(!1); BlackScreenFadeController_1.BlackScreenFadeController.NeedInputDis = !1, ModelManager_1.ModelManager.InputDistributeModel.RefreshInputDistributeTag(), Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 45, "黑幕输入恢复", ["BlackScreenFadeController.NeedInputDis", BlackScreenFadeController_1.BlackScreenFadeController.NeedInputDis]), UiManager_1.UiManager.RemoveOpenViewCheckFunction("All", BlackScreenFadeController_1.BlackScreenFadeController.CheckCanOpen), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBlackFadeScreenFinish), GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableFrameGeneration("BlackScreen"))
+            this.a1e ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 46, "黑幕FadeIn结束"), ModelManager_1.ModelManager.LevelLoadingModel.FinishCameraShowPromise()) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 46, "黑幕FadeOut结束"), ModelManager_1.ModelManager.LevelLoadingModel.FinishCameraHidePromise(); this.SetActive(!1); BlackScreenFadeController_1.BlackScreenFadeController.NeedInputDis = !1, ModelManager_1.ModelManager.InputDistributeModel.RefreshInputDistributeTag(), Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 46, "黑幕输入恢复", ["BlackScreenFadeController.NeedInputDis", BlackScreenFadeController_1.BlackScreenFadeController.NeedInputDis]), UiManager_1.UiManager.RemoveOpenViewCheckFunction("All", BlackScreenFadeController_1.BlackScreenFadeController.CheckCanOpen), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBlackFadeScreenFinish), GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableFrameGeneration("BlackScreen"))
         };
         this.p0t = () =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 45, "开始显示黑屏"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBlackFadeScreenStart);
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 46, "开始显示黑屏"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBlackFadeScreenStart);
             this.v0t(this.m0t);
             this.SetActive(!0);
             this.yAl()
         };
         this.M0t = () =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 45, "开始隐藏黑屏");
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 46, "开始隐藏黑屏");
             this.SetActive(!0);
             this.v0t(this.m0t);
             this.yAl();
@@ -73,7 +73,7 @@ class BlackScreenFadeView extends UiPanelBase_1.UiPanelBase
         this.I0t = e =>
         {
             this._0t += e;
-            this._0t > GUARANTEED_TIME && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 45, "触发保底机制,内部隐藏黑屏"); this.HideItem())
+            this._0t > GUARANTEED_TIME && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 46, "触发保底机制,内部隐藏黑屏"); this.HideItem())
         };
         this.$ug = () =>
         {
@@ -130,11 +130,11 @@ class BlackScreenFadeView extends UiPanelBase_1.UiPanelBase
         switch (e)
         {
             case IAction_1.EFadeInScreenShowType.Black:
-                this.g0t?.SetColor(ColorUtils_1.ColorUtils.ColorBlack), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 45, "改变黑幕颜色为黑色");
+                this.g0t?.SetColor(ColorUtils_1.ColorUtils.ColorBlack), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 46, "改变黑幕颜色为黑色");
                 ModelManager_1.ModelManager.PlotModel.LastPlotColor = PlotModel_1.COLOR_BLACK;
                 break;
             case IAction_1.EFadeInScreenShowType.White:
-                this.g0t?.SetColor(ColorUtils_1.ColorUtils.ColorWhile), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 45, "改变黑幕颜色为白色");
+                this.g0t?.SetColor(ColorUtils_1.ColorUtils.ColorWhile), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 46, "改变黑幕颜色为白色");
                 ModelManager_1.ModelManager.PlotModel.LastPlotColor = PlotModel_1.COLOR_WHITE
         }
         this.XCl?.SetColor(ColorUtils_1.ColorUtils.ColorBlack)
@@ -144,11 +144,11 @@ class BlackScreenFadeView extends UiPanelBase_1.UiPanelBase
         switch (e)
         {
             case IAction_1.EFadeInScreenShowType.Black:
-                this.g0t?.SetColor(ColorUtils_1.ColorUtils.ColorBlack), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 45, "改变黑幕颜色为黑色");
+                this.g0t?.SetColor(ColorUtils_1.ColorUtils.ColorBlack), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 46, "改变黑幕颜色为黑色");
                 ModelManager_1.ModelManager.PlotModel.LastPlotColor = PlotModel_1.COLOR_BLACK;
                 break;
             case IAction_1.EFadeInScreenShowType.White:
-                this.g0t?.SetColor(ColorUtils_1.ColorUtils.ColorWhile), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 45, "改变黑幕颜色为白色");
+                this.g0t?.SetColor(ColorUtils_1.ColorUtils.ColorWhile), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 46, "改变黑幕颜色为白色");
                 ModelManager_1.ModelManager.PlotModel.LastPlotColor = PlotModel_1.COLOR_WHITE
         }
         this.XCl?.SetColor(ColorUtils_1.ColorUtils.ColorBlack);
@@ -190,7 +190,7 @@ class BlackScreenFadeView extends UiPanelBase_1.UiPanelBase
     SetFadeTime(e)
     {
         this.u0t = e;
-        this.c0t = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 45, "现在的Fade时间为：", ["this.FadeTime";
+        this.c0t = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 46, "现在的Fade时间为：", ["this.FadeTime";
 this.u0t], ["this.FullFadeTime";
 this.c0t])
     }

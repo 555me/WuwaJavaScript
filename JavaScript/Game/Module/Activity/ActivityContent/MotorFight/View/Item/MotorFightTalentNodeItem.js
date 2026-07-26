@@ -48,12 +48,15 @@ this.N8e]]
             h = this.GetPrePosItem(h);
             void 0 === this.LineComponentList[s] ? LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_MotorFightTogLine", h).then(t =>
             {
-                const i = new MotorFightTalentLine;
-                i.CreateThenShowByActorAsync(t).then(() =>
+                if (t)
                 {
-                    i.Refresh(this.Data.IsUnLock)
-                });
-                this.LineComponentList[s] = i
+                    const i = new MotorFightTalentLine;
+                    i.CreateThenShowByActorAsync(t).then(() =>
+                    {
+                        i.Refresh(this.Data.IsUnLock)
+                    });
+                    this.LineComponentList[s] = i
+                }
             }) : this.LineComponentList[s].Refresh(this.Data.IsUnLock)
         }
         var t = i.GetTalentCoinNum() >= this.Data.Cost;

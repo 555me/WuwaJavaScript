@@ -13,7 +13,7 @@ class OpenSystemFixCook extends OpenSystemBase_1.OpenSystemBase
 {
     async ExecuteOpenView(e, t)
     {
-        return e.BoardId ? (ControllerHolder_1.ControllerHolder.CookController.SetCurrentFixId(e.BoardId); 1 === t.Type && (t = EntitySystem_1.EntitySystem.Get(t.EntityId); t = MathUtils_1.MathUtils.NumberToLong(t?.GetComponent(0).GetCreatureDataId()), ControllerHolder_1.ControllerHolder.CookController.SetCurrentEntityId(t)), ControllerHolder_1.ControllerHolder.CookController.ShowFixCookView()) : (Log_1.Log.CheckError() && Log_1.Log.Error("Level", 64, "打开厨具修复参数有误", ["BoardId", e.BoardId]), !1)
+        return e.BoardId ? (ControllerHolder_1.ControllerHolder.CookController.SetCurrentFixId(e.BoardId); 1 === t.Type && (t = EntitySystem_1.EntitySystem.Get(t.EntityId); t = MathUtils_1.MathUtils.NumberToLong(t?.GetComponent(0).GetCreatureDataId()), ControllerHolder_1.ControllerHolder.CookController.SetCurrentEntityId(t)), ControllerHolder_1.ControllerHolder.CookController.ShowFixCookView()) : (Log_1.Log.CheckError() && Log_1.Log.Error("Level", 65, "打开厨具修复参数有误", ["BoardId", e.BoardId]), !1)
     }
     GetViewName(e)
     {

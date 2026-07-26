@@ -49,7 +49,7 @@ class DeserializeConfig
             Value: 0,
             Position: i
         };
-        return e.byteLength >= i + 8 ? (e = e.getFloat64(i, !0); s.Position = i + 8; s.Value = e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Config", 62, "配置表序列化 float64 类型出错，请检查配置表定义与配置表数据是否一致！", ...o); s.Success = !1), DeserializeConfig.dtl.Stop(), s
+        return e.byteLength >= i + 8 ? (e = e.getFloat64(i, !0); s.Position = i + 8; s.Value = e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Config", 63, "配置表序列化 float64 类型出错，请检查配置表定义与配置表数据是否一致！", ...o); s.Success = !1), DeserializeConfig.dtl.Stop(), s
     }
     static ParseBoolean(e; i = 0, ...o)
     {

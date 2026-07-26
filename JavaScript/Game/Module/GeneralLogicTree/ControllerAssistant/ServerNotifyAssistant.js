@@ -30,25 +30,25 @@ class ServerNotifyAssistant extends ControllerAssistantBase_1.ControllerAssistan
         {
             var r = MathUtils_1.MathUtils.LongToBigInt(e.C9n);
             o = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(r);
-            o ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 18, "行为树节点状态更新", ["树Id", o.TreeConfigId], ["节点Id", e.b5n], ["节点状态", GeneralLogicTreeDefine_1.btNodeStatusLogString[e.H6n]]), o.UpdateNodeState(0, e.b5n, e.H6n)) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "收到节点状态更新协议时：行为树不存在，1.检查本地配置是否正确 2.服务端检查协议下发顺序", ["treeId", r])
+            o ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 19, "行为树节点状态更新", ["树Id", o.TreeConfigId], ["节点Id", e.b5n], ["节点状态", GeneralLogicTreeDefine_1.btNodeStatusLogString[e.H6n]]), o.UpdateNodeState(0, e.b5n, e.H6n)) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "收到节点状态更新协议时：行为树不存在，1.检查本地配置是否正确 2.服务端检查协议下发顺序", ["treeId", r])
         };
         this.$$t = e =>
         {
             var r = MathUtils_1.MathUtils.LongToBigInt(e.C9n);
             o = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(r);
-            o ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Quest", 18, "行为树节点进度更新", ["树Id", o.TreeConfigId], ["节点Id", e.b5n]), o.UpdateNodeProgress(e.b5n, e.nvs)) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "收到节点进度更新协议时：行为树不存在，1.检查本地配置是否正确 2.服务端检查协议下发顺序", ["treeId", r])
+            o ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Quest", 19, "行为树节点进度更新", ["树Id", o.TreeConfigId], ["节点Id", e.b5n]), o.UpdateNodeProgress(e.b5n, e.nvs)) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "收到节点进度更新协议时：行为树不存在，1.检查本地配置是否正确 2.服务端检查协议下发顺序", ["treeId", r])
         };
         this.Y$t = e =>
         {
             var r = MathUtils_1.MathUtils.LongToBigInt(e.C9n);
             r = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(r);
-            r ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 18, "行为树ChildQuest节点状态更新", ["树Id", r.TreeConfigId], ["节点Id", e.b5n], ["ChildQuest子节点状态", GeneralLogicTreeDefine_1.btChildQuestNodeStatusLogString[e.H6n]]), r.UpdateChildQuestNodeState(e.b5n, e.H6n, 0)) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "收到子任务节点状态更新协议时：行为树不存在，1.检查本地配置是否正确 2.服务端检查协议下发顺序", ["treeId", e.C9n])
+            r ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 19, "行为树ChildQuest节点状态更新", ["树Id", r.TreeConfigId], ["节点Id", e.b5n], ["ChildQuest子节点状态", GeneralLogicTreeDefine_1.btChildQuestNodeStatusLogString[e.H6n]]), r.UpdateChildQuestNodeState(e.b5n, e.H6n, 0)) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "收到子任务节点状态更新协议时：行为树不存在，1.检查本地配置是否正确 2.服务端检查协议下发顺序", ["treeId", e.C9n])
         };
         this.J$t = e =>
         {
             var r = MathUtils_1.MathUtils.LongToBigInt(e.C9n);
             r = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(r);
-            r ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("GeneralLogicTree", 18, "服务器通知客户端做回退准备", ["treeConfigId", r.TreeConfigId]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GeneralLogicTreePrepareRollback, r.TreeConfigId), r.PrepareRollback(e.NEs, e.kEs)) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "服务器通知回退准备时：行为树不存在，1.检查本地配置是否正确 2.服务端检查协议下发顺序", ["treeId", e.C9n])
+            r ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("GeneralLogicTree", 19, "服务器通知客户端做回退准备", ["treeConfigId", r.TreeConfigId]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GeneralLogicTreePrepareRollback, r.TreeConfigId), r.PrepareRollback(e.NEs, e.kEs)) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "服务器通知回退准备时：行为树不存在，1.检查本地配置是否正确 2.服务端检查协议下发顺序", ["treeId", e.C9n])
         };
         this.z$t = e =>
         {
@@ -60,7 +60,7 @@ class ServerNotifyAssistant extends ControllerAssistantBase_1.ControllerAssistan
             o = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(r);
             if (o)
             {
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("GeneralLogicTree", 18, "服务器通知行为树回退", ["treeConfigId", o.TreeConfigId]);
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("GeneralLogicTree", 19, "服务器通知行为树回退", ["treeConfigId", o.TreeConfigId]);
                 var t = ModelManager_1.ModelManager.GeneralLogicTreeModel;
                 i = o.IsTracking();
                 t.RemoveBehaviorTree(r, 1);
@@ -69,7 +69,7 @@ class ServerNotifyAssistant extends ControllerAssistantBase_1.ControllerAssistan
                 t = new ActionTask_1.ActionTask("OnRollbackInfoNotify", () => (ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(2, "BehaviorTreeRollbackNotify"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GeneralLogicTreePrepareRollbackFinish, n?.TreeConfigId ?? 0), !0));
                 TaskSystem_1.TaskSystem.AddTask(t), TaskSystem_1.TaskSystem.Run()
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "收到服务器回退通知时：行为树不存在，1.检查本地配置是否正确 2.服务端检查协议下发顺序", ["treeId", r]), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(2, "BehaviorTreeRollbackNotify")
+            else Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "收到服务器回退通知时：行为树不存在，1.检查本地配置是否正确 2.服务端检查协议下发顺序", ["treeId", r]), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(2, "BehaviorTreeRollbackNotify")
         };
         this.Ahl = e =>
         {
@@ -79,19 +79,19 @@ class ServerNotifyAssistant extends ControllerAssistantBase_1.ControllerAssistan
         {
             var r = MathUtils_1.MathUtils.LongToBigInt(e.C9n);
             o = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(r);
-            o ? o.UpdateOccupations(e.b5n, e._Es, e.uEs) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "收到服务器挂起通知时：行为树不存在，1.检查本地配置是否正确 2.服务端检查协议下发顺序", ["treeId", r])
+            o ? o.UpdateOccupations(e.b5n, e._Es, e.uEs) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "收到服务器挂起通知时：行为树不存在，1.检查本地配置是否正确 2.服务端检查协议下发顺序", ["treeId", r])
         };
         this.iYt = e =>
         {
             var r = MathUtils_1.MathUtils.LongToBigInt(e.C9n);
             o = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(r);
-            o ? o.UpdateTimer(e.HEs) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "服务器通知更新定时器时：行为树不存在，1.检查本地配置是否正确 2.服务端检查协议下发顺序", ["treeId", r])
+            o ? o.UpdateTimer(e.HEs) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "服务器通知更新定时器时：行为树不存在，1.检查本地配置是否正确 2.服务端检查协议下发顺序", ["treeId", r])
         };
         this.oYt = e =>
         {
             var r = MathUtils_1.MathUtils.LongToBigInt(e.C9n);
             o = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(r);
-            o || Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 31, "服务器通知更新变量时：行为树不存在，1.检查本地配置是否正确 2.服务端检查协议下发顺序", ["treeId", r]), o.UpdateTreeVars(e)
+            o || Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 32, "服务器通知更新变量时：行为树不存在，1.检查本地配置是否正确 2.服务端检查协议下发顺序", ["treeId", r]), o.UpdateTreeVars(e)
         };
         this.rYt = e =>
         {
@@ -129,11 +129,11 @@ class ServerNotifyAssistant extends ControllerAssistantBase_1.ControllerAssistan
                         }), o.FunctionMap.set(2, () =>
                         {
                             this.OpenSystemBoardResultRequest(1, t.w5n)
-                        }), ConfirmBoxController_1.ConfirmBoxController.ShowConfirmBoxNew(o)) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "ActionOpenSystemBoardNotify:打开带返回值的确认框时，服务端下发参数为空");
+                        }), ConfirmBoxController_1.ConfirmBoxController.ShowConfirmBoxNew(o)) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "ActionOpenSystemBoardNotify:打开带返回值的确认框时，服务端下发参数为空");
                         break;
                     case Protocol_1.Aki.Protocol.tw_.Proto_SoaringChallenge:
                         o = t.mS_;
-                        if (!o) return void(Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "ActionOpenSystemBoardNotify:打开翱翔结算时，服务端下发参数为空"));
+                        if (!o) return void(Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "ActionOpenSystemBoardNotify:打开翱翔结算时，服务端下发参数为空"));
                         o = new GeneralLogicTreeDefine_1.FlySettlementViewParams(o.SMs, o.aS_, o.hS_, o.lS_, ModelManager_1.ModelManager.GeneralLogicTreeModel.HistorySoarScore, t.w5n);
                         UiManager_1.UiManager.OpenView("FlySettlementView", o);
                         break;
@@ -144,18 +144,18 @@ class ServerNotifyAssistant extends ControllerAssistantBase_1.ControllerAssistan
                         break;
                     case Protocol_1.Aki.Protocol.tw_.Proto_GreatSwordChallenge:
                         o = t.j$c;
-                        if (!o) return void(Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 88, "ActionOpenSystemBoardNotify:打开大剑挑战时，服务端下发参数为空"));
+                        if (!o) return void(Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 89, "ActionOpenSystemBoardNotify:打开大剑挑战时，服务端下发参数为空"));
                         ControllerHolder_1.ControllerHolder.GreatSwordController.RequestGreatSwordInfoAndOpenView(o.s5n, t.w5n);
                         break;
                     case Protocol_1.Aki.Protocol.tw_.Proto_InfrHandIn:
                         o = t.O3m;
-                        if (!o) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Infrastructure", 86, "ActionOpenSystemBoardNotify:打开基建交付时，服务端下发参数为空"));
+                        if (!o) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Infrastructure", 87, "ActionOpenSystemBoardNotify:打开基建交付时，服务端下发参数为空"));
                         if (ModelManager_1.ModelManager.CreatureModel.GetIsLoadingScene()) return void ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.OpenSystemBoardResultRequest(0, t.w5n);
                         InfrastructureController_1.InfrastructureController.OpenMaterialDelivery(o.h5n, o.s5n, t.w5n, 1);
                         break;
                     case Protocol_1.Aki.Protocol.tw_.Proto_MotorRaceChallenge:
                         o = t.sAf;
-                        if (!o) return void(Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 71, "ActionOpenSystemBoardNotify:打开摩托模拟赛结算时，服务端下发参数为空"));
+                        if (!o) return void(Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 72, "ActionOpenSystemBoardNotify:打开摩托模拟赛结算时，服务端下发参数为空"));
                         o = new GeneralLogicTreeDefine_1.MotorSettlementViewParams(o.SMs, o.aS_, o.hS_, o.lS_, t.w5n);
                         UiManager_1.UiManager.OpenView("MotorRaceSettlementView", o)
                 }
@@ -166,11 +166,11 @@ class ServerNotifyAssistant extends ControllerAssistantBase_1.ControllerAssistan
     {}
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(18424; this.X$t), Net_1.Net.Register(18729; this.$$t), Net_1.Net.Register(29641; this.Y$t), Net_1.Net.Register(18166; this.J$t), Net_1.Net.Register(19525; this.z$t), Net_1.Net.Register(29840; this.Z$t), Net_1.Net.Register(25590; this.eYt), Net_1.Net.Register(21387; this.iYt), Net_1.Net.Register(21186; this.oYt), Net_1.Net.Register(27019; this.rYt), Net_1.Net.Register(28787; this.nYt), Net_1.Net.Register(28297; this.sYt), Net_1.Net.Register(20385; this.uMa), Net_1.Net.Register(25954; this.Ahl)
+        Net_1.Net.Register(20143; this.X$t), Net_1.Net.Register(26566; this.$$t), Net_1.Net.Register(21167; this.Y$t), Net_1.Net.Register(21007; this.J$t), Net_1.Net.Register(15971; this.z$t), Net_1.Net.Register(24541; this.Z$t), Net_1.Net.Register(18763; this.eYt), Net_1.Net.Register(21694; this.iYt), Net_1.Net.Register(21485; this.oYt), Net_1.Net.Register(23728; this.rYt), Net_1.Net.Register(27135; this.nYt), Net_1.Net.Register(28329; this.sYt), Net_1.Net.Register(27121; this.uMa), Net_1.Net.Register(18694; this.Ahl)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(18424), Net_1.Net.UnRegister(18729), Net_1.Net.UnRegister(29641), Net_1.Net.UnRegister(18166), Net_1.Net.UnRegister(29840), Net_1.Net.UnRegister(25590), Net_1.Net.UnRegister(21387), Net_1.Net.UnRegister(21186), Net_1.Net.UnRegister(27019), Net_1.Net.UnRegister(28787), Net_1.Net.UnRegister(28297), Net_1.Net.UnRegister(20385), Net_1.Net.UnRegister(25954)
+        Net_1.Net.UnRegister(20143), Net_1.Net.UnRegister(26566), Net_1.Net.UnRegister(21167), Net_1.Net.UnRegister(21007), Net_1.Net.UnRegister(24541), Net_1.Net.UnRegister(18763), Net_1.Net.UnRegister(21694), Net_1.Net.UnRegister(21485), Net_1.Net.UnRegister(23728), Net_1.Net.UnRegister(27135), Net_1.Net.UnRegister(28329), Net_1.Net.UnRegister(27121), Net_1.Net.UnRegister(18694)
     }
     OpenSystemBoardResultRequest(e, r)
     {
@@ -181,9 +181,9 @@ class ServerNotifyAssistant extends ControllerAssistantBase_1.ControllerAssistan
             j7n: e,
             w5n: r
         });
-        Net_1.Net.Call(16596, o; e =>
+        Net_1.Net.Call(19462, o; e =>
         {
-            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 20997, void 0, !1)
+            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 25764, void 0, !1)
         })
     }
 }

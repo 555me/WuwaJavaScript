@@ -19,9 +19,10 @@ class AppUtil
     {
         Platform_1.Platform.IsPs5Platform() ? LauncherLog_1.LauncherLog.Error("Ps平台不允许主动退出") : Platform_1.Platform.IsCloudGameRunningHotPatch() ? cpp_1.KuroApplication.ExitWithCode(!1, e, 1) : cpp_1.KuroApplication.ExitWithReason(!1, e)
     }
-    static QuitGameOnPatchSuccess(e = "")
+    static QuitGameOnPatchSuccess(e = ""; t = !0)
     {
-        Platform_1.Platform.IsCloudGameRunningHotPatch() && cpp_1.KuroApplication.ExitWithCode(!1, e, 0)
+        var r;
+        Platform_1.Platform.IsCloudGameRunningHotPatch() && (r = t ? 0 : 2, LauncherLog_1.LauncherLog.Info("[ExitCode] QuitGameOnPatchSuccess", ["reason", e], ["hasUpdate", t], ["exitCode", r]), cpp_1.KuroApplication.ExitWithCode(!1, e, r))
     }
     static GetNetworkConnectionType()
     {

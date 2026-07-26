@@ -3,11 +3,11 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-Log_1 = require("../../Core/Common/Log");
+const Log_1 = require("../../Core/Common/Log");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 ModelManager_1 = require("../Manager/ModelManager");
-class TsAnimNotifyStateRequestSignal extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateRequestSignal extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -15,27 +15,29 @@ class TsAnimNotifyStateRequestSignal extends UE.KuroAnimNotifyState
         this.Signal = 0
     }
     Constructor()
-    {}
+    {
+        super.Constructor()
+    }
     K2_NotifyBegin(e, r, t)
     {
         e = e?.GetOwner();
         if (!(e instanceof TsBaseCharacter_1.default)) return !1;
         var e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e.EntityId);
         a = e?.Entity?.GetComponent(336);
-        o = e?.Entity?.GetComponent(334);
-        if (!a || !o) return !1;
-        a = o.GetHoldingHandsOtherEntity();
-        o = a?.GetComponent(0);
+        s = e?.Entity?.GetComponent(334);
+        if (!a || !s) return !1;
+        a = s.GetHoldingHandsOtherEntity();
+        s = a?.GetComponent(0);
         a = a?.GetComponent(336);
-        if (!a || !o) return !1;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 50, "[InteractivePerform] 尝试请求交互表现", ["Source", e.PbDataId], ["Target";
-o.GetPbDataId()], ["Signal";
+        if (!a || !s) return !1;
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 51, "[InteractivePerform] 尝试请求交互表现", ["Source", e.PbDataId], ["Target";
+s.GetPbDataId()], ["Signal";
 this.Signal], ["Context", r?.GetName()]);
-        o = {
+        s = {
             Signal: this.Signal,
             Source: e.Entity
         };
-        return a.AddRequestSignal(o), !0
+        return a.AddRequestSignal(s), !0
     }
     K2_NotifyEnd(e, r)
     {

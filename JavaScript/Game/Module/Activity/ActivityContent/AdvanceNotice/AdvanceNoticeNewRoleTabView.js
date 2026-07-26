@@ -18,7 +18,7 @@ class AdvanceNoticeNewRoleTabView extends AdvanceNoticeTabViewBase_1.AdvanceNoti
     {
         super(...arguments);
         this.Ept = void 0;
-        this.vYp = new Map;
+        this.EYp = new Map;
         this.YBi = void 0
     }
     OnRegisterComponent()
@@ -51,7 +51,7 @@ class AdvanceNoticeNewRoleTabView extends AdvanceNoticeTabViewBase_1.AdvanceNoti
     {
         if (this.YBi?.Hide(), !StringUtils_1.StringUtils.IsBlank(s))
         {
-            let e = this.vYp.get(i);
+            let e = this.EYp.get(i);
             if (e) e.Show();
             else
             {
@@ -64,7 +64,7 @@ class AdvanceNoticeNewRoleTabView extends AdvanceNoticeTabViewBase_1.AdvanceNoti
                         e = new AdvanceNoticeItemView_1.AdvanceNoticeItemView
                 }
                 await e?.CreateThenShowByPathAsync(s; this.GetItem(11));
-                this.vYp.set(i, e)
+                this.EYp.set(i, e)
             }
             this.YBi = e
         }

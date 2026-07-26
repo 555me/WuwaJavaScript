@@ -92,7 +92,7 @@ let BatchBulletCasterComponent = BatchBulletCasterComponent_1 = class BatchBulle
     {
         if (!(!this.R0n || this.R0n.BatchList.length < 0 || this.CCl <= 0 || this.pCl))
         {
-            this.pCl = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[BatchBulletCasterComponent] StartLoop", ["PbDataId";
+            this.pCl = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 40, "[BatchBulletCasterComponent] StartLoop", ["PbDataId";
 this.EIe?.GetPbDataId()]);
             for (const t of this.gCl) t.Start()
         }
@@ -101,7 +101,7 @@ this.EIe?.GetPbDataId()]);
     {
         if (this.pCl)
         {
-            this.pCl = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[BatchBulletCasterComponent] StopLoop", ["PbDataId";
+            this.pCl = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 40, "[BatchBulletCasterComponent] StopLoop", ["PbDataId";
 this.EIe?.GetPbDataId()]);
             for (const t of this.gCl) t.Stop()
         }

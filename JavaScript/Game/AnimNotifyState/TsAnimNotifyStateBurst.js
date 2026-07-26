@@ -3,10 +3,10 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-Log_1 = require("../../Core/Common/Log");
+const Log_1 = require("../../Core/Common/Log");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
-class TsAnimNotifyStateBurst extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateBurst extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -16,16 +16,18 @@ class TsAnimNotifyStateBurst extends UE.KuroAnimNotifyState
         this.是否无敌 = !0
     }
     Constructor()
-    {}
-    K2_NotifyBegin(t, e, r)
+    {
+        super.Constructor()
+    }
+    K2_NotifyBegin(t, e, s)
     {
         t = t.GetOwner();
         if (t instanceof TsBaseCharacter_1.default)
         {
-            var s = t.CharacterActorComponent?.Entity;
-            if (s) return (s = s.GetComponent(222)) && (this.不能切人 && s.TagContainer.UpdateExactTag(2, -1697149502, 1); this.是否无敌) && s.TagContainer.UpdateExactTag(2, 501201e3, 1);
+            var r = t.CharacterActorComponent?.Entity;
+            if (r) return (r = r.GetComponent(222)) && (this.不能切人 && r.TagContainer.UpdateExactTag(2, -1697149502, 1); this.是否无敌) && r.TagContainer.UpdateExactTag(2, 501201e3, 1);
             t.CharacterMovement.HitPriority = this.HitPriority, !0;
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 20, "No Entity for TsBaseCharacter", ["Name";
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 21, "No Entity for TsBaseCharacter", ["Name";
 t.GetName()])
         }
         return !1
@@ -35,10 +37,10 @@ t.GetName()])
         t = t.GetOwner();
         if (t instanceof TsBaseCharacter_1.default)
         {
-            var r = t.CharacterActorComponent?.Entity;
-            if (r) return (r = r.GetComponent(222)) && (this.不能切人 && r.TagContainer.UpdateExactTag(2, -1697149502, -1); this.是否无敌) && r.TagContainer.UpdateExactTag(2, 501201e3, -1);
+            var s = t.CharacterActorComponent?.Entity;
+            if (s) return (s = s.GetComponent(222)) && (this.不能切人 && s.TagContainer.UpdateExactTag(2, -1697149502, -1); this.是否无敌) && s.TagContainer.UpdateExactTag(2, 501201e3, -1);
             t.GetEntityNoBlueprint().GetComponent(193).ResetHitPriorityAndGoThrough(), !0;
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 20, "No Entity for TsBaseCharacter", ["Name";
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 21, "No Entity for TsBaseCharacter", ["Name";
 t.GetName()])
         }
         return !1

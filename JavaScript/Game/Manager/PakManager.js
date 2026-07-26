@@ -24,14 +24,14 @@ class PakManager
     }
     static TestPakMounted()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 21, "测试Pak挂载");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 22, "测试Pak挂载");
         var e = UE.KuroLauncherLibrary.GameSavedDir() + "Saved/Paks/pakchunk103-WindowsNoEditor.pak";
         UE.KuroPakMountStatic.MountPak(e, 9999)
     }
     static vih()
     {
         var e;
-        PakKeyUpdate_1.PakKeyUpdate.NeedExtPakKeys && 0 < PakKeyUpdate_1.PakKeyUpdate.UpdateCheckInterval && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 21, "启动 pak timer."); e = 1e3 * PakKeyUpdate_1.PakKeyUpdate.UpdateCheckInterval; PakManager.xBe = TimerSystem_1.GameplayTimerSystem.Forever(() =>
+        PakKeyUpdate_1.PakKeyUpdate.NeedExtPakKeys && 0 < PakKeyUpdate_1.PakKeyUpdate.UpdateCheckInterval && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 22, "启动 pak timer."); e = 1e3 * PakKeyUpdate_1.PakKeyUpdate.UpdateCheckInterval; PakManager.xBe = TimerSystem_1.GameplayTimerSystem.Forever(() =>
         {
             PakKeyUpdate_1.PakKeyUpdate.CheckPakKey(void 0, void 0).catch(e =>
             {}), VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo() && PakKeyUpdate_1.PakKeyUpdate.CheckVideoPakKey(void 0, void 0).catch(e =>
@@ -48,7 +48,7 @@ class PakManager
     static Eih()
     {
         var e, a;
-        UE.KuroPakMountStatic.IsSha1CheckWorking() || (0 < (e = UE.KuroPakMountStatic.GetSha1CheckFailedCount()) ? (Log_1.Log.CheckError() && Log_1.Log.Error("ErrorCode", 21, "文件Sha1校验失败", ["Count", e]); e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(33); a = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ResourceVerificationFailed_Text"); e.SetTextArgs(a), e.FunctionMap.set(1, () =>
+        UE.KuroPakMountStatic.IsSha1CheckWorking() || (0 < (e = UE.KuroPakMountStatic.GetSha1CheckFailedCount()) ? (Log_1.Log.CheckError() && Log_1.Log.Error("ErrorCode", 22, "文件Sha1校验失败", ["Count", e]); e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(33); a = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ResourceVerificationFailed_Text"); e.SetTextArgs(a), e.FunctionMap.set(1, () =>
         {
             PakManager.Iih()
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : void 0 !== PakManager.Sih && (TimerSystem_1.GameplayTimerSystem.Remove(PakManager.Sih); PakManager.Sih = void 0))
@@ -66,6 +66,6 @@ PakManager.Sih = void 0;
 PakManager.yih = 6e4;
 PakManager.Upm = e =>
 {
-    Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 21, "Pak挂载", ["Filename", e]), (0, MultiTextLang_1.ClearMultiTextLangStatementIdsAndCache)()
+    Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 22, "Pak挂载", ["Filename", e]), (0, MultiTextLang_1.ClearMultiTextLangStatementIdsAndCache)()
 };
 //# sourceMappingURL=PakManager.js.map

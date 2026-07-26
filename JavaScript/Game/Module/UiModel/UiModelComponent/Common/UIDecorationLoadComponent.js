@@ -117,7 +117,7 @@ let UiDecorationLoadComponent = class UiDecorationLoadComponent extends UiModelC
     }
     LoadModelByModelId(e, t; i = !1, s, o; r = !1)
     {
-        e === this.UiModelDataComponent.ModelConfigId && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "重复加载模型", ["modelId", e]);
+        e === this.UiModelDataComponent.ModelConfigId && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 44, "重复加载模型", ["modelId", e]);
         this.SkipAttachOnLoadComplete = r;
         this.UiModelDataComponent.ModelConfigId = e;
         this.PartIndex = t;
@@ -126,7 +126,7 @@ let UiDecorationLoadComponent = class UiDecorationLoadComponent extends UiModelC
     }
     LoadModel(i, s; o = 0)
     {
-        1 === this.UiModelDataComponent?.GetModelLoadState() && (this.CancelLoad(), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Character", 43, "取消上一个模型加载");
+        1 === this.UiModelDataComponent?.GetModelLoadState() && (this.CancelLoad(), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Character", 44, "取消上一个模型加载");
         this.UiModelDataComponent?.ClearLoadingVisible(), i && this.UiModelDataComponent?.SetVisible(!1);
         this.UiModelDataComponent?.SetModelLoadState(1);
         let e = this.GetUiAnimClassPath();
@@ -140,7 +140,7 @@ let UiDecorationLoadComponent = class UiDecorationLoadComponent extends UiModelC
     {
         var e = this.UiModelDataComponent.ModelConfigId;
         t = (this.UiModelDataComponent?.SetModelLoadState(2); this.UiModelDataComponent?.GetDitherEffectValue() ?? 1);
-        this.UiModelDataComponent?.SetDitherEffect(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "DecorationLoad FinishLoad", ["modelId", e], ["ditherValue", t]);
+        this.UiModelDataComponent?.SetDitherEffect(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 98, "DecorationLoad FinishLoad", ["modelId", e], ["ditherValue", t]);
         this.SkipAttachOnLoadComplete || this.AttachToTarget();
         this.LoadFinishCallBack?.()
     }
@@ -149,7 +149,7 @@ let UiDecorationLoadComponent = class UiDecorationLoadComponent extends UiModelC
         var e, t, i, s, o;
         r = this.UiModelDataComponent.ModelConfigId;
         h = this.UiAttachActorComponent?.MainMeshComponent;
-        h ? (e = this.UiModelActorComponent?.MainMeshComponent; this.IsSetMasterFollow() ? (o = h.IsValid(); t = h.SkeletalMesh; i = e?.IsValid() ?? !1; s = e?.SkeletalMesh, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "DecorationLoad AttachToTarget SetMasterPose", ["modelId", r], ["parentValid", o], ["parentSkelMesh", t?.GetName()], ["childValid", i], ["childSkelMesh", s?.GetName()]), e?.SetMasterPoseComponent(h, !0); this.UiModelActorComponent.Actor.K2_AttachToComponent(h, FNameUtil_1.FNameUtil.NONE, 0, 0, 0, !1)) : (o = this.GetAttachSocketName(this.PartIndex), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "DecorationLoad AttachToTarget Socket", ["modelId", r], ["socket", o.toString()]); this.UiModelActorComponent.Actor.K2_AttachToComponent(h, o, 2, 2, 2, !1); this.UiModelActorComponent.Actor.K2_SetActorRelativeTransform(this.GetAttachTransform(this.PartIndex), !1, void 0, !1))) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "DecorationLoad AttachToTarget 父Mesh为空", ["modelId", r])
+        h ? (e = this.UiModelActorComponent?.MainMeshComponent; this.IsSetMasterFollow() ? (o = h.IsValid(); t = h.SkeletalMesh; i = e?.IsValid() ?? !1; s = e?.SkeletalMesh, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 98, "DecorationLoad AttachToTarget SetMasterPose", ["modelId", r], ["parentValid", o], ["parentSkelMesh", t?.GetName()], ["childValid", i], ["childSkelMesh", s?.GetName()]), e?.SetMasterPoseComponent(h, !0); this.UiModelActorComponent.Actor.K2_AttachToComponent(h, FNameUtil_1.FNameUtil.NONE, 0, 0, 0, !1)) : (o = this.GetAttachSocketName(this.PartIndex), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 98, "DecorationLoad AttachToTarget Socket", ["modelId", r], ["socket", o.toString()]); this.UiModelActorComponent.Actor.K2_AttachToComponent(h, o, 2, 2, 2, !1); this.UiModelActorComponent.Actor.K2_SetActorRelativeTransform(this.GetAttachTransform(this.PartIndex), !1, void 0, !1))) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 98, "DecorationLoad AttachToTarget 父Mesh为空", ["modelId", r])
     }
     CancelLoad()
     {

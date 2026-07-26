@@ -9,7 +9,6 @@ UE = require("ue");
 Info_1 = require("../../Core/Common/Info");
 Log_1 = require("../../Core/Common/Log");
 MultiTextLang_1 = require("../../Core/Define/ConfigQuery/MultiTextLang");
-PerformanceLimitByViewName_1 = require("../../Core/Define/ConfigQuery/PerformanceLimitByViewName");
 MathUtils_1 = require("../../Core/Utils/MathUtils");
 Platform_1 = require("../../Launcher/Platform/Platform");
 EventDefine_1 = require("../Common/Event/EventDefine");
@@ -29,7 +28,7 @@ class GameSettingsDeviceRender
         if (void 0 === this.qsc)
         {
             var e = ConfigManager_1.ConfigManager.GameSettingsConfig.GetDeviceRenderFeatureConfigListByDeviceId(this.DeviceType);
-            if (void 0 === e) return void(Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 64, "当前机型未定义RenderFeature", ["deviceType";
+            if (void 0 === e) return void(Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 65, "当前机型未定义RenderFeature", ["deviceType";
 this.DeviceType]));
             this.qsc = new Map;
             for (const t of e) this.qsc.set(t.QualityType, t)
@@ -41,7 +40,7 @@ this.DeviceType]));
         if (void 0 === this.Osc)
         {
             var e = ConfigManager_1.ConfigManager.GameSettingsConfig.GetDeviceRenderFeatureConfigListByDeviceId(this.DeviceType);
-            if (void 0 === e) return void(Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 64, "当前机型未定义RenderFeature", ["deviceType";
+            if (void 0 === e) return void(Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 65, "当前机型未定义RenderFeature", ["deviceType";
 this.DeviceType]));
             for (const t of e)
                 if (1 === t.DefaultQuality)
@@ -97,7 +96,7 @@ this.DeviceType]));
         this.CPUBrand = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetCPUBrand();
         this.IsSupportedAFME = UE.KismetRenderingLibrary.IsSupportedAFME();
         this.LowMemoryDeviceMark = UE.KismetSystemLibrary.GetConsoleVariableIntValue("memory.LowMemoryDeviceMark"), UE.KuroFFXFSR3BlueprintLibrary.IsSupported() && (UE.KuroFFXFSR3BlueprintLibrary.DumpAMDGPUInfos(), UE.KuroFFXFSR3BlueprintLibrary.SupportFI()) && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnStartLoadingState, GameSettingsDeviceRender.TempDisableFFXFIWhenLoading), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFinishLoadingState, GameSettingsDeviceRender.RecoverFFXFITempStateWhenLoading), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkStart, GameSettingsDeviceRender.TempDisableFFXFIWhenSeqC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd, GameSettingsDeviceRender.RecoverFFXFITempStateFromSeqC)), Info_1.Info.IsMobilePlatform() && !this.IsVulkanRHI() && this.Qud.includes("Xiaomi") && (this.Kud = !0), Platform_1.Platform.IsMobilePlatform() ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Mobile.UseClusteredDeferredShading -1") : UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Mobile.UseClusteredDeferredShading 2"), Platform_1.Platform.IsIOSPlatform() ? (this.DeviceType = 32; this.DeviceScore < 150 ? this.DeviceType = 31 : 250 < this.DeviceScore && this.DeviceScore < 360 ? this.DeviceType = 33 : 360 <= this.DeviceScore ? this.DeviceType = 34 : 650 <= this.DeviceScore && (this.DeviceType = 35), UE.KuroStaticLibrary.IsLowMemoryDevice() && (this.DeviceType = 31)) : Platform_1.Platform.IsAndroidPlatform() || 0 === UE.KuroRenderingRuntimeBPPluginBPLibrary.GetWorldFeatureLevel(GlobalData_1.GlobalData.World) ? ("Android_Lowest" === this.UNa ? this.DeviceType = 21 : "Android_Low" === this.UNa ? this.DeviceType = 22 : "Android_Mid" === this.UNa ? this.DeviceType = 23 : "Android_High" === this.UNa ? this.DeviceType = 24 : "Android_VeryHigh" === this.UNa ? this.DeviceType = 25 : this.DeviceType = 22; this.IsHuaweiAndroid() || this.IsMaliNewSocOrXclipseOrPowerVR() || UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.HZBOcclusion 2")) : Platform_1.Platform.IsPs5Platform() ? this.DeviceType = 41 : Platform_1.Platform.IsMacPlatform() ? "Mac_Low" === this.UNa ? this.DeviceType = 11 : "Mac_Mid" === this.UNa || "Mac_High" === this.UNa ? this.DeviceType = 12 : "Mac_VeryHigh" === this.UNa ? (this.DeviceType = 13; this.DeviceScore = 550) : this.DeviceType = 13 : Platform_1.Platform.IsCloudGame() ? this.DeviceType = 51 : "Windows_Lowest" === this.UNa ? this.DeviceType = 11 : "Windows_Low" === this.UNa ? this.DeviceType = 12 : "Windows_Mid" === this.UNa ? this.DeviceType = 13 : "Windows_High" === this.UNa ? this.DeviceType = 14 : "Windows_VeryHigh" === this.UNa ? this.DeviceType = 15 : "Windows_Highest" === this.UNa ? this.DeviceType = 16 : "Windows" === this.UNa ? this.DeviceType = 14 : this.DeviceType = 13;
-        this.iml(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 64, "初始化当前设备基本信息", ["VendorName";
+        this.iml(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 65, "初始化当前设备基本信息", ["VendorName";
 this.DNa], ["CPUBrand";
 this.CPUBrand], ["DeviceName";
 this.RNa], ["BaseProfileName";
@@ -292,24 +291,28 @@ this.LowMemoryDeviceMark])
     }
     static IsHuaweiAndroid()
     {
-        return this.DNa ? !(!this.RNa.includes("Maleoon") || !Info_1.Info.IsAndroidPlatform()) : (Log_1.Log.CheckError() && Log_1.Log.Error("Render", 40, "GameSettingsManager尚未初始化"), !1)
+        return this.DNa ? !(!this.RNa.includes("Maleoon") || !Info_1.Info.IsAndroidPlatform()) : (Log_1.Log.CheckError() && Log_1.Log.Error("Render", 41, "GameSettingsManager尚未初始化"), !1)
+    }
+    static IsNvidiaGPU()
+    {
+        return "NVIDIA" === this.DNa
     }
     static IsUltraGpuDevice()
     {
-        return this.DNa ? !("NVIDIA" !== this.DNa || !this.RNa.includes("RTX")) : (Log_1.Log.CheckError() && Log_1.Log.Error("Render", 40, "GameSettingsManager尚未初始化"), !1)
+        return this.DNa ? !(!this.IsNvidiaGPU() || !this.RNa.includes("RTX")) : (Log_1.Log.CheckError() && Log_1.Log.Error("Render", 41, "GameSettingsManager尚未初始化"), !1)
     }
     static IsNvidia4060()
     {
-        return "NVIDIA" === this.DNa && this.RNa.includes("4060")
+        return this.IsNvidiaGPU() && this.RNa.includes("4060")
     }
     static IsNvidia5060AndAbove()
     {
         var e = /\bRTX\s*(50\d{2})\b/i.exec(this.RNa);
-        return !!e && (e = parseInt(e[1], 10), "NVIDIA" === this.DNa) && 5060 <= e
+        return !!e && (e = parseInt(e[1], 10); this.IsNvidiaGPU()) && 5060 <= e
     }
     static Is120FrameGPU()
     {
-        return this.DNa ? ("AMD" === this.DNa || "NVIDIA" === this.DNa || "Intel" === this.DNa) && 1300 < this.DeviceScore || "Intel" === this.DNa && 0 === UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRayTracingSupportedType() : (Log_1.Log.CheckError() && Log_1.Log.Error("Render", 40, "GameQualitySettingsManager尚未初始化"), !1)
+        return this.DNa ? !("AMD" !== this.DNa && !this.IsNvidiaGPU() && "Intel" !== this.DNa || !(1300 < this.DeviceScore)) || "Intel" === this.DNa && 0 === UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRayTracingSupportedType() : (Log_1.Log.CheckError() && Log_1.Log.Error("Render", 41, "GameQualitySettingsManager尚未初始化"), !1)
     }
     static IsLaptopCPU_Old()
     {
@@ -318,11 +321,11 @@ this.LowMemoryDeviceMark])
     static IsLaptopCPU()
     {
         var e, t;
-        return this.IsLaptopCPU_Old() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 92, "IsOldLaptopCPU"), !0) : (e = this.CPUBrand.toUpperCase()).includes("INTEL") ? (t = /\b\d+(K|F|KF|T)\b/, /\b\d+(HX|HK|H|P|U|Y|G1|G2|G3|G4|G5|G6|G7)\b/.test(e) && !t.test(e)) : !!e.includes("AMD") && (t = /\b(H|HS|HX|U)\b/, /\b\d+(H|HS|HX|U)\b/.test(e) || t.test(e))
+        return this.IsLaptopCPU_Old() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 93, "IsOldLaptopCPU"), !0) : (e = this.CPUBrand.toUpperCase()).includes("INTEL") ? (t = /\b\d+(K|F|KF|T)\b/, /\b\d+(HX|HK|H|P|U|Y|G1|G2|G3|G4|G5|G6|G7)\b/.test(e) && !t.test(e)) : !!e.includes("AMD") && (t = /\b(H|HS|HX|U)\b/, /\b\d+(H|HS|HX|U)\b/.test(e) || t.test(e))
     }
     static IsNvidiaLaptopGPU()
     {
-        return "NVIDIA" === this.DNa && this.RNa.includes("Laptop")
+        return this.IsNvidiaGPU() && this.RNa.includes("Laptop")
     }
     static IsFrameRate120DeviceForAllDevice()
     {
@@ -342,7 +345,7 @@ this.LowMemoryDeviceMark])
     }
     static WOu()
     {
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 68, "判断IsFrameRate120Device", ["this.CPUFrequency";
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 69, "判断IsFrameRate120Device", ["this.CPUFrequency";
 this.CPUFrequency], ["this.CPUCoresIncludingHyperthreads";
 this.CPUCoresIncludingHyperthreads], ["this.AMDX3DCPU";
 this.oCd()], ["this.IsLaptopCPU";
@@ -387,7 +390,7 @@ this.Is120FrameGPU()]), !(!(3e3 <= this.CPUFrequency && 16 <= this.CPUCoresInclu
     }
     static IsDlssGpuDevice()
     {
-        return this.DNa ? !("NVIDIA" !== this.DNa || !this.RNa.includes("RTX")) : (Log_1.Log.CheckError() && Log_1.Log.Error("Render", 40, "GameSettingsManager尚未初始化"), !1)
+        return this.DNa ? !(!this.IsNvidiaGPU() || !this.RNa.includes("RTX")) : (Log_1.Log.CheckError() && Log_1.Log.Error("Render", 41, "GameSettingsManager尚未初始化"), !1)
     }
     static Rq1(e)
     {
@@ -399,24 +402,24 @@ this.Is120FrameGPU()]), !(!(3e3 <= this.CPUFrequency && 16 <= this.CPUCoresInclu
     }
     static IsRayTracingGpuDevice()
     {
-        if ("intel" === this.DNa.toLowerCase()) return (e = 0 === UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRayTracingSupportedType()) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Render", 64, "Intel显卡，引擎底层检测不支持光追", ["deviceName";
+        if ("intel" === this.DNa.toLowerCase()) return (e = 0 === UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRayTracingSupportedType()) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Render", 65, "Intel显卡，引擎底层检测不支持光追", ["deviceName";
 this.RNa]), e;
-        if ("amd" === this.DNa.toLowerCase()) return void 0 === (e = this.T$1(this.RNa)) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Render", 64, "非AMD RX系列，或者型号解析不出来，不能开启光追", ["deviceName";
-this.RNa]), !1) : MathUtils_1.MathUtils.InRangeArray(e, [6700, 6799]) || MathUtils_1.MathUtils.InRangeArray(e, [7600, 7699]) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Render", 64, "AMD RX 某些型号不支持光追", ["amdSeriesNumber", e]), !1) : MathUtils_1.MathUtils.InRangeArray(e, [9e3, 9999]) && this.IsDriverNeedUpdateForRayTracingAMD9000() ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Render", 73, "AMD 9000 驱动不支持光追", ["amdSeriesNumber", e]), !1) : ((t = 0 === UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRayTracingSupportedType()) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Render", 64, "AMD显卡满足型号要求，但引擎底层检测不支持光追", ["amdSeriesNumber", e]), t);
+        if ("amd" === this.DNa.toLowerCase()) return void 0 === (e = this.T$1(this.RNa)) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Render", 65, "非AMD RX系列，或者型号解析不出来，不能开启光追", ["deviceName";
+this.RNa]), !1) : MathUtils_1.MathUtils.InRangeArray(e, [6700, 6799]) || MathUtils_1.MathUtils.InRangeArray(e, [7600, 7699]) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Render", 65, "AMD RX 某些型号不支持光追", ["amdSeriesNumber", e]), !1) : MathUtils_1.MathUtils.InRangeArray(e, [9e3, 9999]) && this.IsDriverNeedUpdateForRayTracingAMD9000() ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Render", 74, "AMD 9000 驱动不支持光追", ["amdSeriesNumber", e]), !1) : ((t = 0 === UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRayTracingSupportedType()) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Render", 65, "AMD显卡满足型号要求，但引擎底层检测不支持光追", ["amdSeriesNumber", e]), t);
         if ("nvidia" === this.DNa.toLowerCase())
         {
-            if (this.RNa.toLowerCase().includes("titan rtx")) return (e = 0 === UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRayTracingSupportedType()) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Render", 64, "NVIDIA Titan RTX，引擎底层检测不支持光追"), e;
+            if (this.RNa.toLowerCase().includes("titan rtx")) return (e = 0 === UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRayTracingSupportedType()) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Render", 65, "NVIDIA Titan RTX，引擎底层检测不支持光追"), e;
             var e;
             t = this.Rq1(this.RNa);
-            if (void 0 === t) Log_1.Log.CheckWarn() && Log_1.Log.Warn("Render", 64, "非RTX系列，或者型号解析不出来，不能开启光追", ["deviceName";
+            if (void 0 === t) Log_1.Log.CheckWarn() && Log_1.Log.Warn("Render", 65, "非RTX系列，或者型号解析不出来，不能开启光追", ["deviceName";
 this.RNa]);
             else
             {
-                if (2070 <= t && (t < 3e3 || 3060 <= t)) return (e = 0 === UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRayTracingSupportedType()) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Render", 64, "NVIDIA显卡满足型号要求，但引擎底层检测不支持光追", ["nvSeriesNumber", t]), e;
-                Log_1.Log.CheckWarn() && Log_1.Log.Warn("Render", 64, "NVIDIA RTX 型号未达到光追白名单要求", ["nvSeriesNumber", t])
+                if (2070 <= t && (t < 3e3 || 3060 <= t)) return (e = 0 === UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRayTracingSupportedType()) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Render", 65, "NVIDIA显卡满足型号要求，但引擎底层检测不支持光追", ["nvSeriesNumber", t]), e;
+                Log_1.Log.CheckWarn() && Log_1.Log.Warn("Render", 65, "NVIDIA RTX 型号未达到光追白名单要求", ["nvSeriesNumber", t])
             }
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Render", 64, "不可识别的显卡类型，不能开启光追", ["vendorName";
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Render", 65, "不可识别的显卡类型，不能开启光追", ["vendorName";
 this.DNa], ["deviceName";
 this.RNa]);
         return !1
@@ -428,11 +431,11 @@ this.RNa]);
     }
     static IsShowRayTracingSetting()
     {
-        return this.IsRayTracingGpuDevice() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 64, "允许显示光追设置：当前设备为支持光追的设备"), !0) : 1 === UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRayTracingSupportedType() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 64, "允许显示光追设置：设备不支持 DXR 1.1"), !0)
+        return this.IsRayTracingGpuDevice() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 65, "允许显示光追设置：当前设备为支持光追的设备"), !0) : 1 === UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRayTracingSupportedType() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 65, "允许显示光追设置：设备不支持 DXR 1.1"), !0)
     }
     static IsDlss3HardwareSchedulingDisabled()
     {
-        return this.DNa ? GameSettingsDeviceRender.IsNvidiaDlssPluginLoaded() && GameSettingsDeviceRender.IsNvidiaStreamlinePluginLoaded() ? 5 === UE.StreamlineLibraryDLSSG.QueryDLSSGSupport() : (Log_1.Log.CheckError() && Log_1.Log.Error("Render", 73, "DlSS or Streamline尚未加载"), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Render", 40, "GameSettingsManager尚未初始化"), !1)
+        return this.DNa ? GameSettingsDeviceRender.IsNvidiaDlssPluginLoaded() && GameSettingsDeviceRender.IsNvidiaStreamlinePluginLoaded() ? 5 === UE.StreamlineLibraryDLSSG.QueryDLSSGSupport() : (Log_1.Log.CheckError() && Log_1.Log.Error("Render", 74, "DlSS or Streamline尚未加载"), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Render", 41, "GameSettingsManager尚未初始化"), !1)
     }
     static IsDlssSupported()
     {
@@ -440,12 +443,15 @@ this.RNa]);
     }
     static IsDlss3GpuDevice()
     {
-        return this.DNa ? !("NVIDIA" !== this.DNa || !this.RNa.includes("RTX 40") && !this.RNa.includes("RTX 50")) : (Log_1.Log.CheckError() && Log_1.Log.Error("Render", 40, "GameSettingsManager尚未初始化"), !1)
+        return this.DNa ? !(!this.IsNvidiaGPU() || !this.RNa.includes("RTX 40") && !this.RNa.includes("RTX 50")) : (Log_1.Log.CheckError() && Log_1.Log.Error("Render", 41, "GameSettingsManager尚未初始化"), !1)
     }
     static IsFsrDevice()
     {
-        var e, t, i, s;
-        return Info_1.Info.IsPs5Platform() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 92, "PS5不支持Fsr"), !1) : (e = GameSettingsDeviceRender.IsDlssGpuDevice(); t = GameSettingsDeviceRender.IsXess2Supported(); i = GameSettingsDeviceRender.IsMetalFxDevice(); s = GameSettingsDeviceRender.IsFsr3Supported() && UE.KuroFFXFSR3BlueprintLibrary.IsGlobalSwitchOn(), !(e || t || i || s))
+        var e = GameSettingsDeviceRender.IsDlssGpuDevice();
+        t = GameSettingsDeviceRender.IsXess2Supported();
+        i = GameSettingsDeviceRender.IsMetalFxDevice();
+        s = GameSettingsDeviceRender.IsFsr3Supported() && UE.KuroFFXFSR3BlueprintLibrary.IsGlobalSwitchOn();
+        return !(e || t || i || s)
     }
     static IsXess2Supported()
     {
@@ -544,17 +550,17 @@ this.RNa]);
                     --e)
                 {
                     var s = i.Get(e);
-                    s && t.push(s), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 64, "", ["resolution", s])
+                    s && t.push(s), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 65, "", ["resolution", s])
                 }
             }
-            t.length ? t.sort((e, t) => e.X === t.X ? t.Y - e.Y : t.X - e.X) : (t.push(UE.GameUserSettings.GetGameUserSettings().GetDesktopResolution()), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Menu", 40, "获取分辨率列表失败"))
+            t.length ? t.sort((e, t) => e.X === t.X ? t.Y - e.Y : t.X - e.X) : (t.push(UE.GameUserSettings.GetGameUserSettings().GetDesktopResolution()), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Menu", 41, "获取分辨率列表失败"))
         }
         return 0 < t.length && 3620 === t[0].X && 2036 === t[0].Y && t.shift(), t
     }
     static GetResolutionIndexByList(e)
     {
         var t = this.GetResolutionList();
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 64, "获取分辨率索引时的列表", ["resolutionList", t], ["current resolution", e]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 65, "获取分辨率索引时的列表", ["resolutionList", t], ["current resolution", e]);
         let i = 0;
         for (const s of t)
         {
@@ -580,7 +586,7 @@ this.RNa]);
                         } this.jve = e
             }
             else this.jve = UE.GameUserSettings.GetGameUserSettings().GetDesktopResolution();
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 40, `默认分辨率：${this.jve.X}x` + this.jve.Y)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 41, `默认分辨率：${this.jve.X}x` + this.jve.Y)
         }
         return this.jve
     }
@@ -590,7 +596,7 @@ this.RNa]);
     }
     static GetFrameIndexByList(e)
     {
-        return 1 === Info_1.Info.PlatformType ? GameSettingsDeviceRenderDefine_1.frameRateListIos.includes(e) ? GameSettingsDeviceRenderDefine_1.frameRateListIos.indexOf(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 64, "[ios]当前帧数不在帧数列表中，返回0", ["frameRate", e], ["list", GameSettingsDeviceRenderDefine_1.frameRateListIos]), 0) : 2 === Info_1.Info.PlatformType ? GameSettingsDeviceRender.eMe.includes(e) ? GameSettingsDeviceRender.eMe.indexOf(e) : 40 <= e && e <= 45 && GameSettingsDeviceRender.eMe.includes(40) ? GameSettingsDeviceRender.eMe.indexOf(40) : (Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 64, "[android]当前帧数不在帧数列表中，返回0", ["frameRate", e], ["list", GameSettingsDeviceRender.eMe]), 0) : 10 === Info_1.Info.PlatformType ? GameSettingsDeviceRenderDefine_1.frameRateListOpenHarmony.includes(e) ? GameSettingsDeviceRenderDefine_1.frameRateListOpenHarmony.indexOf(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 64, "[openharmony]当前帧数不在帧数列表中，返回0", ["frameRate", e], ["list", GameSettingsDeviceRenderDefine_1.frameRateListOpenHarmony]), 0) : GameSettingsDeviceRenderDefine_1.frameRateListPc.includes(e) ? GameSettingsDeviceRenderDefine_1.frameRateListPc.indexOf(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 64, "[pc]当前帧数不在帧数列表中，返回0", ["frameRate", e], ["list", GameSettingsDeviceRender.eMe]), 0)
+        return 1 === Info_1.Info.PlatformType ? GameSettingsDeviceRenderDefine_1.frameRateListIos.includes(e) ? GameSettingsDeviceRenderDefine_1.frameRateListIos.indexOf(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 65, "[ios]当前帧数不在帧数列表中，返回0", ["frameRate", e], ["list", GameSettingsDeviceRenderDefine_1.frameRateListIos]), 0) : 2 === Info_1.Info.PlatformType ? GameSettingsDeviceRender.eMe.includes(e) ? GameSettingsDeviceRender.eMe.indexOf(e) : 40 <= e && e <= 45 && GameSettingsDeviceRender.eMe.includes(40) ? GameSettingsDeviceRender.eMe.indexOf(40) : (Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 65, "[android]当前帧数不在帧数列表中，返回0", ["frameRate", e], ["list", GameSettingsDeviceRender.eMe]), 0) : 10 === Info_1.Info.PlatformType ? GameSettingsDeviceRenderDefine_1.frameRateListOpenHarmony.includes(e) ? GameSettingsDeviceRenderDefine_1.frameRateListOpenHarmony.indexOf(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 65, "[openharmony]当前帧数不在帧数列表中，返回0", ["frameRate", e], ["list", GameSettingsDeviceRenderDefine_1.frameRateListOpenHarmony]), 0) : GameSettingsDeviceRenderDefine_1.frameRateListPc.includes(e) ? GameSettingsDeviceRenderDefine_1.frameRateListPc.indexOf(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 65, "[pc]当前帧数不在帧数列表中，返回0", ["frameRate", e], ["list", GameSettingsDeviceRender.eMe]), 0)
     }
     static GetFrameByList(e)
     {
@@ -621,38 +627,38 @@ this.RNa]);
     {
         try
         {
-            0 === e ? (UE.StreamlineLibraryDLSSG.SetDLSSGMode(0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 47, "EnableDLSSG 0")) : this.Xn_ && (this.IsRTX50() ? 1 === e ? UE.StreamlineLibraryDLSSG.SetDLSSGMode(17) : 2 === e ? UE.StreamlineLibraryDLSSG.SetDLSSGMode(23) : 3 === e && UE.StreamlineLibraryDLSSG.SetDLSSGMode(31) : UE.StreamlineLibraryDLSSG.SetDLSSGMode(251), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Game", 47, "EnableDLSSG", ["Mode";
+            0 === e ? (UE.StreamlineLibraryDLSSG.SetDLSSGMode(0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 48, "EnableDLSSG 0")) : this.Xn_ && (this.IsRTX50() ? 1 === e ? UE.StreamlineLibraryDLSSG.SetDLSSGMode(17) : 2 === e ? UE.StreamlineLibraryDLSSG.SetDLSSGMode(23) : 3 === e && UE.StreamlineLibraryDLSSG.SetDLSSGMode(31) : UE.StreamlineLibraryDLSSG.SetDLSSGMode(251), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Game", 48, "EnableDLSSG", ["Mode";
 this.GAd]);
             this.ApplyUnlimitedFrameRate(0 != e)
         }
         catch (e)
         {
-            e instanceof Error ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Game", 47, "Module Streamline not found", ["error", e.message]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Game", 47, "Module Streamline not found", ["error", "Unknown"])
+            e instanceof Error ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Game", 48, "Module Streamline not found", ["error", e.message]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Game", 48, "Module Streamline not found", ["error", "Unknown"])
         }
     }
     static EnableDLSSG(e)
     {
         this.Xn_ = 0 !== e;
-        this.GAd = e, GameSettingsDeviceRender.Ptv(this.Xn_);
-        0 === e ? (UE.StreamlineLibraryReflex.SetReflexMode(0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 47, "SetReflexMode 0")) : (UE.StreamlineLibraryReflex.SetReflexMode(3), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 47, "SetReflexMode 3")), GameSettingsDeviceRender.ApplyUnlimitedFrameRate(this.Xn_)
+        this.GAd = e, GameSettingsDeviceRender.fiv(this.Xn_);
+        0 === e ? (UE.StreamlineLibraryReflex.SetReflexMode(0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 48, "SetReflexMode 0")) : (UE.StreamlineLibraryReflex.SetReflexMode(3), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 48, "SetReflexMode 3")), GameSettingsDeviceRender.ApplyUnlimitedFrameRate(this.Xn_)
     }
     static IsEnableDLSSG()
     {
         return this.Xn_
     }
-    static Ptv(e)
+    static fiv(e)
     {
         e = e ? 1 : 0;
-        UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streamline.DLSSG.RetainResourcesWhenOff " + e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 47, "SetDLSSGRetainResourcesWhenOff", ["Value", e])
+        UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streamline.DLSSG.RetainResourcesWhenOff " + e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 48, "SetDLSSGRetainResourcesWhenOff", ["Value", e])
     }
     static TemporaryDisableDLSSG(e)
     {
-        GameSettingsDeviceRender.IsDlss3GpuDevice() && GameSettingsDeviceRender.IsNvidiaStreamlinePluginLoaded() && (this.cZ_.set(e, 1), 0 < this.cZ_.size && GameSettingsDeviceRender.ApplyDLSSG(0), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Functional", 47, "disable DLSSG temploary", ["key", e], ["num";
+        GameSettingsDeviceRender.IsDlss3GpuDevice() && GameSettingsDeviceRender.IsNvidiaStreamlinePluginLoaded() && (this.cZ_.set(e, 1), 0 < this.cZ_.size && GameSettingsDeviceRender.ApplyDLSSG(0), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Functional", 48, "disable DLSSG temploary", ["key", e], ["num";
 this.cZ_.size])
     }
     static CancelTemporaryDisableDLSSG(e)
     {
-        GameSettingsDeviceRender.IsDlss3GpuDevice() && GameSettingsDeviceRender.IsNvidiaStreamlinePluginLoaded() && (this.cZ_.delete(e); 0 === this.cZ_.size && GameSettingsDeviceRender.IsEnableDLSSG() && GameSettingsDeviceRender.ApplyDLSSG(this.GAd), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Functional", 47, "recover DLSSG", ["key", e], ["num";
+        GameSettingsDeviceRender.IsDlss3GpuDevice() && GameSettingsDeviceRender.IsNvidiaStreamlinePluginLoaded() && (this.cZ_.delete(e); 0 === this.cZ_.size && GameSettingsDeviceRender.IsEnableDLSSG() && GameSettingsDeviceRender.ApplyDLSSG(this.GAd), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Functional", 48, "recover DLSSG", ["key", e], ["num";
 this.cZ_.size])
     }
     static EnableAFME(e)
@@ -673,13 +679,13 @@ this.cZ_.size])
     static TemporaryDisableAFME(e)
     {
         var t;
-        this.IsSupportedAFME && (t = 0 === this.VQ1.size; this.VQ1.set(e, 1), t && this.ApplyAFME(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Functional", 40, "disable AFME temploary", ["key", e], ["num";
+        this.IsSupportedAFME && (t = 0 === this.VQ1.size; this.VQ1.set(e, 1), t && this.ApplyAFME(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Functional", 41, "disable AFME temploary", ["key", e], ["num";
 this.VQ1.size], ["ApplyAFME", t])
     }
     static CancelTemporaryDisableAFME(e)
     {
         var t;
-        this.IsSupportedAFME && 0 < this.VQ1.size && (this.VQ1.delete(e), (t = 0 === this.VQ1.size) && this.ApplyAFME(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Functional", 40, "recover AFME", ["key", e], ["num";
+        this.IsSupportedAFME && 0 < this.VQ1.size && (this.VQ1.delete(e), (t = 0 === this.VQ1.size) && this.ApplyAFME(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Functional", 41, "recover AFME", ["key", e], ["num";
 this.VQ1.size], ["ApplyAFME", t])
     }
     static ToggleFFXFIStateTemporarily(t, i)
@@ -691,7 +697,7 @@ this.VQ1.size], ["ApplyAFME", t])
             r = 0 !== a;
             GameSettingsUtils_1.GameSettingsUtils.IsTemporaryFFXFIApplyMode(t) && (i ? GameSettingsUtils_1.GameSettingsUtils.LeaveTemporaryFFXFIApplyState() : GameSettingsUtils_1.GameSettingsUtils.EnterTemporaryFFXFIApplyState());
             let e = !0;
-            !GameSettingsUtils_1.GameSettingsUtils.IsTemporaryFFXFIApplyMode(s) || !GameSettingsUtils_1.GameSettingsUtils.IsTemporaryFFXFIApplyMode(t) || t <= s ? i ? GameSettingsUtils_1.GameSettingsUtils.ApplyFsr3Fg(r ? 1 : 0, GameSettingsUtils_1.EFFXFIApplyMode.Default) : GameSettingsUtils_1.GameSettingsUtils.ApplyFsr3Fg(0, t) : e = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 91, "ToggleFFXFIStateTemporarily", ["currMode", GameSettingsUtils_1.EFFXFIApplyMode[s]], ["applyMode", GameSettingsUtils_1.EFFXFIApplyMode[t]], ["result", e], ["bRecover", i], ["defaultState", a])
+            !GameSettingsUtils_1.GameSettingsUtils.IsTemporaryFFXFIApplyMode(s) || !GameSettingsUtils_1.GameSettingsUtils.IsTemporaryFFXFIApplyMode(t) || t <= s ? i ? GameSettingsUtils_1.GameSettingsUtils.ApplyFsr3Fg(r ? 1 : 0, GameSettingsUtils_1.EFFXFIApplyMode.Default) : GameSettingsUtils_1.GameSettingsUtils.ApplyFsr3Fg(0, t) : e = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 92, "ToggleFFXFIStateTemporarily", ["currMode", GameSettingsUtils_1.EFFXFIApplyMode[s]], ["applyMode", GameSettingsUtils_1.EFFXFIApplyMode[t]], ["result", e], ["bRecover", i], ["defaultState", a])
         }
     }
     static TempDisableFFXFIWhenLoading()
@@ -722,32 +728,31 @@ this.bWd])
     }
     static EnableXefg(e)
     {
-        this.Jgv = e;
-        0 == this.Zgv.size && this.ApplyXefg(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Game", 0, "EnableXefg", ["XefgMode";
-this.Jgv], ["XefgDisableTemporaryKeys";
-this.Zgv])
+        this.ySv = e;
+        0 == this.SSv.size && this.ApplyXefg(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Game", 0, "EnableXefg", ["XefgMode";
+this.ySv])
     }
     static TemporaryDisableXefg(e)
     {
-        GameSettingsDeviceRender.IsXess2Supported() && (0 == this.Zgv.size && this.ApplyXefg(0); this.Zgv.set(e; this.Jgv), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Functional", 47, "disable Xefg temporary", ["key", e], ["num";
-this.Zgv.size])
+        GameSettingsDeviceRender.IsXess2Supported() && (0 == this.SSv.size && this.ApplyXefg(0); this.SSv.set(e; this.ySv), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Functional", 48, "disable Xefg temporary", ["key", e], ["num";
+this.SSv.size])
     }
     static CancelTemporaryDisableXefg(e)
     {
-        (this.Zgv.has(e) || "CursorVisialbe" === e) && GameSettingsDeviceRender.IsXess2Supported() && (this.Zgv.delete(e); 0 == this.Zgv.size && this.ApplyXefg(this.Jgv), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Functional", 47, "enable Xefg temporary", ["key", e], ["value";
-this.Jgv], ["num";
-this.Zgv.size])
+        this.SSv.has(e) && GameSettingsDeviceRender.IsXess2Supported() && (this.SSv.delete(e); 0 == this.SSv.size && this.ApplyXefg(this.ySv), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Functional", 48, "enable Xefg temporary", ["key", e], ["value";
+this.ySv], ["num";
+this.SSv.size])
     }
     static TemporaryDisableFrameGeneration(e)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 92, "TemporaryDisableFrameGeneration", ["reason", e]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 93, "TemporaryDisableFrameGeneration", ["reason", e]);
         this.IsSupportedAFME && this.TemporaryDisableAFME(e), GameSettingsDeviceRender.IsDlss3GpuDevice() && GameSettingsDeviceRender.IsNvidiaStreamlinePluginLoaded() && this.TemporaryDisableDLSSG(e);
         this.IsFFXFISupported() && this.ToggleFFXFIStateTemporarily(GameSettingsUtils_1.EFFXFIApplyMode.UIView, !1);
         this.IsXess2Supported() && this.TemporaryDisableXefg(e)
     }
     static CancelTemporaryDisableFrameGeneration(e)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 92, "CancelTemporaryDisableFrameGeneration", ["reason", e]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 93, "CancelTemporaryDisableFrameGeneration", ["reason", e]);
         this.IsSupportedAFME && this.CancelTemporaryDisableAFME(e), GameSettingsDeviceRender.IsDlss3GpuDevice() && GameSettingsDeviceRender.IsNvidiaStreamlinePluginLoaded() && this.CancelTemporaryDisableDLSSG(e);
         this.IsFFXFISupported() && this.ToggleFFXFIStateTemporarily(GameSettingsUtils_1.EFFXFIApplyMode.UIView, !0);
         this.IsXess2Supported() && this.CancelTemporaryDisableXefg(e)
@@ -767,15 +772,15 @@ this.Zgv.size])
                 var r = a.find(e => e >= t);
                 t = void 0 !== r ? Math.min(r, t) : a[a.length - 1];
                 this.Nxu && 0 < t && (i = t / 2)
-            } this.Kud && (t = 60, Info_1.Info.IsMobilePlatform()) && this.Nxu && (i = 30), Info_1.Info.IsAndroidPlatform() && this.Nxu && GameSettingsDeviceRender.IsEnergySavingFrameInterpolationSupported() && (t = 60; i = 30, Log_1.Log.CheckInfo()) && Log_1.Log.Info("GameSettings", 95, "节能插帧-锁定帧数为30");
+            } this.Kud && (t = 60, Info_1.Info.IsMobilePlatform()) && this.Nxu && (i = 30), Info_1.Info.IsAndroidPlatform() && this.Nxu && GameSettingsDeviceRender.IsEnergySavingFrameInterpolationSupported() && (t = 60; i = 30, Log_1.Log.CheckInfo()) && Log_1.Log.Info("GameSettings", 96, "节能插帧-锁定帧数为30");
         r = UE.GameUserSettings.GetGameUserSettings();
-        r.SetFrameRateLimit(i), (Info_1.Info.IsAndroidPlatform() || Info_1.Info.IsOpenHarmonyPlatform()) && r.SetFramePace(t), r.ApplySettings(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 91, "ApplyFrameRate", ["InputFrameRate", e]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 91, "ApplyFrameRate", ["RealFrameRate", i]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 91, "ApplyFrameRate", ["FinalFrameRate", t]), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(801, e.toString()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SettingFrameRateChanged, t)
+        r.SetFrameRateLimit(i), (Info_1.Info.IsAndroidPlatform() || Info_1.Info.IsOpenHarmonyPlatform()) && r.SetFramePace(t), r.ApplySettings(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 92, "ApplyFrameRate", ["InputFrameRate", e]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 92, "ApplyFrameRate", ["RealFrameRate", i]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 92, "ApplyFrameRate", ["FinalFrameRate", t]), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(801, e.toString()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SettingFrameRateChanged, t)
     }
     static ApplyUnlimitedFrameRate(e)
     {
         e ? this.ApplyFrameRate(0) : this.ApplyFrameRate(this.BNa);
         var t = UE.GameUserSettings.GetGameUserSettings();
-        1 === GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.PCVSYNC) && (t.SetVSyncEnabled(!e), t.ApplySettings(!0)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 91, "ApplyUnlimitedFrameRate", ["value", e])
+        1 === GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.PCVSYNC) && (t.SetVSyncEnabled(!e), t.ApplySettings(!0)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 92, "ApplyUnlimitedFrameRate", ["value", e])
     }
     static get FrameRate()
     {
@@ -850,28 +855,20 @@ this.Zgv.size])
         {
             e.FrameLimit && i++, e.CacheWorldFrame && s++
         }), Info_1.Info.IsPcOrGamepadPlatform() || (0 < i ? this.SetFrameRateTemploary(30) : this.CancelFrameRateTemploary(); this.ApplyFrameRate(this.BNa));
-        1 === s ? (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.CacheSceneColor.Start"); this.InCacheSceneColorMode = 1) : 0 === s && (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.CacheSceneColor.Stop"); this.InCacheSceneColorMode = 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Game", 47, "performanceControl:RefreshPerformanceLimit result", ["reason", e], ["frameLimit", i], ["cacheWorldFrame", s])
+        1 === s ? (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.CacheSceneColor.Start"); this.InCacheSceneColorMode = 1) : 0 === s && (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.CacheSceneColor.Stop"); this.InCacheSceneColorMode = 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Game", 48, "performanceControl:RefreshPerformanceLimit result", ["reason", e], ["frameLimit", i], ["cacheWorldFrame", s])
     }
-    static ApplyPerformanceLimit(e)
+    static ApplyPerformanceLimit(e, t, i)
     {
-        var t = PerformanceLimitByViewName_1.configPerformanceLimitByViewName.GetConfig(e);
-        t && (this.PerformanceLimitRunning.set(e,
+        this.PerformanceLimitRunning.set(e,
         {
-            FrameLimit: t.FrameLimit,
-            CacheWorldFrame: t.CacheWorldFrame
-        }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Game", 47, "performanceControl:ApplyPerformanceLimit", ["source", e], ["frameLimit", t.FrameLimit], ["cacheWorldFrame", t.CacheWorldFrame]); this.RefreshPerformanceLimit(e))
+            FrameLimit: i,
+            CacheWorldFrame: t
+        }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Game", 48, "performanceControl:ApplyPerformanceLimit", ["source", e], ["frameLimit", i], ["cacheWorldFrame", t]);
+        this.RefreshPerformanceLimit(e)
     }
     static CancelPerformanceLimit(e)
     {
-        this.PerformanceLimitRunning.delete(e) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Game", 47, "performanceControl:CancelPerformanceLimit", ["source", e]); this.RefreshPerformanceLimit(e))
-    }
-    static ApplyPerformanceSeqLimit(e)
-    {
-        this.ApplyPerformanceLimit(e + GameSettingsDeviceRenderDefine_1.PERFORMENCELIMIT_SEQ_TAIL)
-    }
-    static CancelPerformanceSeqLimit(e)
-    {
-        this.CancelPerformanceLimit(e + GameSettingsDeviceRenderDefine_1.PERFORMENCELIMIT_SEQ_TAIL)
+        this.PerformanceLimitRunning.delete(e) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Game", 48, "performanceControl:CancelPerformanceLimit", ["source", e]); this.RefreshPerformanceLimit(e))
     }
     static CancelAllPerformanceLimit()
     {
@@ -960,7 +957,7 @@ this.Zgv.size])
     static IsEnergySavingFrameInterpolationSupported()
     {
         var e = 1 === UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.Mobile.EnergySavingFrameInterpolation");
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 95, "IsEnergySavingFrameInterpolationSupported", ["isSupported", e]), e
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 96, "IsEnergySavingFrameInterpolationSupported", ["isSupported", e]), e
     }
 }(exports.GameSettingsDeviceRender = GameSettingsDeviceRender).qsc = void 0;
 GameSettingsDeviceRender.Osc = void 0;
@@ -1008,6 +1005,6 @@ GameSettingsDeviceRender.Gsc = new Map;
 GameSettingsDeviceRender.cZ_ = new Map;
 GameSettingsDeviceRender.VQ1 = new Map;
 GameSettingsDeviceRender.bWd = 0;
-GameSettingsDeviceRender.Jgv = 0;
-GameSettingsDeviceRender.Zgv = new Map;
+GameSettingsDeviceRender.ySv = 0;
+GameSettingsDeviceRender.SSv = new Map;
 //# sourceMappingURL=GameSettingsDeviceRender.js.map

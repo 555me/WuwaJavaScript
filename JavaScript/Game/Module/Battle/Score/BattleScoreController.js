@@ -11,11 +11,11 @@ class BattleScoreController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return Net_1.Net.Register(16581; this.pIn), Net_1.Net.Register(24532; this.cul), !0
+        return Net_1.Net.Register(23436; this.pIn), Net_1.Net.Register(15924; this.cul), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(16581), Net_1.Net.UnRegister(24532), !0
+        return Net_1.Net.UnRegister(23436), Net_1.Net.UnRegister(15924), !0
     }
 }(exports.BattleScoreController = BattleScoreController).pIn = e =>
 {

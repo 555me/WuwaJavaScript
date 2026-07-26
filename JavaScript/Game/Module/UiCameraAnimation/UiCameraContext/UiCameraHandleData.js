@@ -27,7 +27,7 @@ class UiCameraHandleData
     {
         this.DPo = void 0;
         this.RPo = void 0;
-        this.hAv = void 0;
+        this.r9v = void 0;
         this.UPo = void 0;
         this.XAo = void 0;
         this.APo = void 0;
@@ -71,7 +71,7 @@ class UiCameraHandleData
     {
         this.DPo = void 0;
         this.RPo = void 0;
-        this.hAv = void 0;
+        this.r9v = void 0;
         this.UPo = void 0;
         this.PPo = void 0;
         this.xPo = void 0;
@@ -115,11 +115,11 @@ class UiCameraHandleData
     }
     set OwnerViewName(t)
     {
-        this.hAv = t
+        this.r9v = t
     }
     get OwnerViewName()
     {
-        return this.hAv ?? this.RPo
+        return this.r9v ?? this.RPo
     }
     set UiCameraMappingConfig(t)
     {
@@ -231,7 +231,7 @@ class UiCameraHandleData
                 const e = UE.KismetMathLibrary.Conv_VectorToVectorDouble(t.Location);
                 return e
             }
-            if (RenderModuleController_1.RenderModuleController.DebugNewUiSceneWorkflow && RenderModuleController_1.RenderModuleController.DebugInUiSceneRendering) return (i = new UE.VectorDouble).X = t.Location.X + RenderModuleController_1.RenderModuleController.DebugUiSceneLoadOffset.X;
+            if (RenderModuleController_1.RenderModuleController.DebugInUiSceneRendering) return (i = new UE.VectorDouble).X = t.Location.X + RenderModuleController_1.RenderModuleController.DebugUiSceneLoadOffset.X;
             i.Y = t.Location.Y + RenderModuleController_1.RenderModuleController.DebugUiSceneLoadOffset.Y;
             i.Z = t.Location.Z + RenderModuleController_1.RenderModuleController.DebugUiSceneLoadOffset.Z, i;
             const e = UE.KismetMathLibrary.Conv_VectorToVectorDouble(t.Location);
@@ -266,10 +266,10 @@ class UiCameraHandleData
             case 1:
                 var r;
                 a = this.GetTargetSkeletalMeshTransform();
-                return a ? (s = (r = this.GetTargetSkeletalMesh()).GetOwner())?.IsValid() ? s.D_K2_GetActorLocation().Equals(r.D_K2_GetComponentLocation(), MathUtils_1.MathUtils.SmallNumber) ? e : UE.KismetMathLibrary.D_TransformLocation(a, e) : void 0 : void(Log_1.Log.CheckError() && Log_1.Log.Error("CameraAnimation", 58, "播放Ui镜头获得对应相机位置时，拿不到对应的Actor骨骼，不播放镜头动画"));
+                return a ? (s = (r = this.GetTargetSkeletalMesh()).GetOwner())?.IsValid() ? s.D_K2_GetActorLocation().Equals(r.D_K2_GetComponentLocation(), MathUtils_1.MathUtils.SmallNumber) ? e : UE.KismetMathLibrary.D_TransformLocation(a, e) : void 0 : void(Log_1.Log.CheckError() && Log_1.Log.Error("CameraAnimation", 59, "播放Ui镜头获得对应相机位置时，拿不到对应的Actor骨骼，不播放镜头动画"));
             case 2:
                 var s = this.GetTargetSkeletalMeshSocketTransform();
-                return s ? UE.KismetMathLibrary.D_TransformLocation(s, e) : void(Log_1.Log.CheckError() && Log_1.Log.Error("CameraAnimation", 58, "播放Ui镜头获得对应相机位置时，拿不到对应的Actor骨骼，不播放镜头动画"))
+                return s ? UE.KismetMathLibrary.D_TransformLocation(s, e) : void(Log_1.Log.CheckError() && Log_1.Log.Error("CameraAnimation", 59, "播放Ui镜头获得对应相机位置时，拿不到对应的Actor骨骼，不播放镜头动画"))
         }
     }
     GetDefaultRotation()
@@ -324,7 +324,7 @@ class UiCameraHandleData
                 return CameraUtility_1.CameraUtility.GetRotatorInNormal(r, r), r.ToUeRotator();
             case 3:
                 var e = this.GetTargetActor();
-                return e ? (r = e.D_GetTransform(), (e = this.GetTargetSkeletalMesh()) ? (e = e.RelativeRotation; e = Rotator_1.Rotator.Create(e.Pitch + i.Pitch, e.Yaw + i.Yaw, e.Roll + i.Roll), UE.KismetMathLibrary.D_TransformRotation(r, e.ToUeRotator())) : void(Log_1.Log.CheckError() && Log_1.Log.Error("CameraAnimation", 58, "播放Ui镜头获得对应相机旋转时，拿不到对应的Actor骨骼，不播放镜头动画"))) : void(Log_1.Log.CheckError() && Log_1.Log.Error("CameraAnimation", 58, "播放Ui镜头获得对应相机旋转时，拿不到对应的Actor，不播放镜头动画"))
+                return e ? (r = e.D_GetTransform(), (e = this.GetTargetSkeletalMesh()) ? (e = e.RelativeRotation; e = Rotator_1.Rotator.Create(e.Pitch + i.Pitch, e.Yaw + i.Yaw, e.Roll + i.Roll), UE.KismetMathLibrary.D_TransformRotation(r, e.ToUeRotator())) : void(Log_1.Log.CheckError() && Log_1.Log.Error("CameraAnimation", 59, "播放Ui镜头获得对应相机旋转时，拿不到对应的Actor骨骼，不播放镜头动画"))) : void(Log_1.Log.CheckError() && Log_1.Log.Error("CameraAnimation", 59, "播放Ui镜头获得对应相机旋转时，拿不到对应的Actor，不播放镜头动画"))
         }
     }
     GetTargetPostProcessBlendWeight()

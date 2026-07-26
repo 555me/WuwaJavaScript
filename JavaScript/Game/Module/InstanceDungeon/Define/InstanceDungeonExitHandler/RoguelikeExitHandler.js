@@ -19,13 +19,13 @@ class RoguelikeExitHandler extends InstanceDungeonExitHandlerBase_1.InstanceDung
     HandleExit(e)
     {
         var r;
-        ModelManager_1.ModelManager.RoguelikeModel.CheckInRoguelike() ? (r = ModelManager_1.ModelManager.RoguelikeModel?.RogueModeType) === Protocol_1.Aki.Protocol.ou0.Proto_NormalInst ? this.Zm0() : r === Protocol_1.Aki.Protocol.ou0.Proto_TowerTrial && this.eg0() : ModelManager_1.ModelManager.WeeklyRogueModel.CheckIsInWeeklyRogue() ? this.tg0() : ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeonRequest()
+        ModelManager_1.ModelManager.RoguelikeModel.CheckInRoguelike() ? (r = ModelManager_1.ModelManager.RoguelikeModel?.RogueModeType) === Protocol_1.Aki.Protocol.uu0.Proto_NormalInst ? this.sg0() : r === Protocol_1.Aki.Protocol.uu0.Proto_TowerTrial && this.ag0() : ModelManager_1.ModelManager.WeeklyRogueModel.CheckIsInWeeklyRogue() ? this.hg0() : ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeonRequest()
     }
-    Zm0()
+    sg0()
     {
         UiManager_1.UiManager.OpenView("RoguelikeExitTips")
     }
-    eg0()
+    ag0()
     {
         const e = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId;
         var r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(514);
@@ -39,7 +39,7 @@ class RoguelikeExitHandler extends InstanceDungeonExitHandlerBase_1.InstanceDung
         });
         r.IsEscViewTriggerCallBack = !1, ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(r)
     }
-    tg0()
+    hg0()
     {
         UiManager_1.UiManager.OpenView("WeeklyRogueExitTips")
     }

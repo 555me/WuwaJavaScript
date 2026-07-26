@@ -23,11 +23,11 @@ class QuestMultiLineTimeLinePanel extends UiPanelBase_1.UiPanelBase
         this.Ewp = void 0;
         this.Iwp = 0;
         this.xqe = void 0;
-        this.eS0 = void 0;
-        this.tS0 = void 0;
+        this.aS0 = void 0;
+        this.hS0 = void 0;
         this.$pt = void 0;
-        this.atv = 0;
-        this.htv = 0;
+        this.Xtv = 0;
+        this.Ytv = 0;
         this.qLn = () =>
         {
             var i = this.Iwp - 1;
@@ -44,7 +44,7 @@ class QuestMultiLineTimeLinePanel extends UiPanelBase_1.UiPanelBase
         };
         this.Ga_ = () =>
         {
-            this.iS0()
+            this.lS0()
         }
     }
     OnRegisterComponent()
@@ -63,15 +63,15 @@ this.GLn]]
             var i = new QuestMultiLineTimePointItem_1.QuestMultiLineTimePointItem;
             return i.SetFunction(this.OnClickTimePoint), i
         });
-        this.eS0 = this.GetItem(6);
-        this.tS0 = this.GetItem(7);
-        this.eS0?.SetUIActive(!1);
-        this.tS0?.SetUIActive(!1);
+        this.aS0 = this.GetItem(6);
+        this.hS0 = this.GetItem(7);
+        this.aS0?.SetUIActive(!1);
+        this.hS0?.SetUIActive(!1);
         this.xqe.BindScrollValueChange(this.Ga_);
         this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem());
-        var i = this.ltv();
-        i = (i && (this.atv = i.GetWidth()); this.GetRootItem());
-        i && (this.htv = i.GetWidth())
+        var i = this.ztv();
+        i = (i && (this.Xtv = i.GetWidth()); this.GetRootItem());
+        i && (this.Ytv = i.GetWidth())
     }
     OnBeforeDestroy()
     {
@@ -82,20 +82,20 @@ this.GLn]]
     {
         this.Lbp = i;
         this.Mwp = QuestMultiLineUtils_1.QuestMultiLineUtils.GetUnlockTimePointData(this.Lbp), await this.xqe?.RefreshByDataAsync(this.Mwp);
-        this._tv();
+        this.Jtv();
         this.RefreshLeftRightBtnState();
-        this.iS0()
+        this.lS0()
     }
-    _tv()
+    Jtv()
     {
-        var i = this.ltv();
+        var i = this.ztv();
         t = this.GetHorizontalLayout(1);
         e = this.GetRootItem();
         s = this.Mwp;
         h = this.xqe?.GetItemByIndex(0);
-        i && t && e && s && h && !(this.atv <= 0) && 0 !== (s = s.length) && ((s = s * h.GetWidth() + (s - 1) * t.GetSpacing() + (h = t.GetPadding()).Left + h.Right) <= this.atv ? (t = this.atv - s; i.SetWidth(s); e.SetWidth(this.htv - t)) : (i.SetWidth(this.atv); e.SetWidth(this.htv)))
+        i && t && e && s && h && !(this.Xtv <= 0) && 0 !== (s = s.length) && ((s = s * h.GetWidth() + (s - 1) * t.GetSpacing() + (h = t.GetPadding()).Left + h.Right) <= this.Xtv ? (t = this.Xtv - s; i.SetWidth(s); e.SetWidth(this.Ytv - t)) : (i.SetWidth(this.Xtv); e.SetWidth(this.Ytv)))
     }
-    ltv()
+    ztv()
     {
         return this.GetScrollViewWithScrollbar(0)?.GetOwner()?.K2_GetRootComponent()
     }
@@ -114,7 +114,7 @@ this.GLn]]
     SelectTimePoint(i)
     {
         var t;
-        return !!i.IsUnLock && !(!(t = this.Mwp)?.length || !this.xqe || (t = t.indexOf(i)) < 0 || (this.Iwp = t; this.xqe.SelectGridProxy(this.Iwp, !1); this.RefreshLeftRightBtnState(); this.iS0(), 0))
+        return !!i.IsUnLock && !(!(t = this.Mwp)?.length || !this.xqe || (t = t.indexOf(i)) < 0 || (this.Iwp = t; this.xqe.SelectGridProxy(this.Iwp, !1); this.RefreshLeftRightBtnState(); this.lS0(), 0))
     }
     GetGuideTimePointUiItem(i)
     {
@@ -130,7 +130,7 @@ this.GLn]]
         var t = this.Mwp;
         t?.length && this.xqe && ((t = t.indexOf(i)) < 0 || (i = this.xqe.GetScrollItemByIndex(t)?.GetRootItem()) && this.xqe.LateScrollTo(i, void 0, !1))
     }
-    iS0()
+    lS0()
     {
         if (this.xqe)
         {
@@ -146,8 +146,8 @@ this.GLn]]
             let i = !1;
             s = !1;
             t && (i = 1 === this.xqe.IsItemFullyOutOfViewport(t, QuestMultiLineDefine_1.TIME_LINE_SCROLL_TOLERANCE)), e && (s = 2 === this.xqe.IsItemInViewport(e, QuestMultiLineDefine_1.TIME_LINE_SCROLL_TOLERANCE));
-            this.eS0?.SetUIActive(s);
-            this.tS0?.SetUIActive(i)
+            this.aS0?.SetUIActive(s);
+            this.hS0?.SetUIActive(i)
         }
     }
     async PlayShowAnimAsync()

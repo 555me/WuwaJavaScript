@@ -20,18 +20,18 @@ class QuickHackMarksView extends BattleChildView_1.BattleChildView
     constructor()
     {
         super(...arguments);
-        this.Rzp = void 0;
-        this.N9p = void 0;
+        this.Dzp = void 0;
+        this.W9p = void 0;
         this.cz = void 0;
-        this.H9p = void 0;
-        this.j9p = t =>
+        this.Q9p = void 0;
+        this.X9p = t =>
         {
-            this.Lzp(t)
+            this.xzp(t)
         };
-        this.G9p = t =>
+        this.H9p = t =>
         {
             var e;
-            this.N9p && (e = this.N9p.get(t)) && (this.N9p.delete(t), e.Destroy())
+            this.W9p && (e = this.W9p.get(t)) && (this.W9p.delete(t), e.Destroy())
         }
     }
     Initialize(t)
@@ -41,19 +41,19 @@ class QuickHackMarksView extends BattleChildView_1.BattleChildView
         if (t)
         {
             t.UpdateMarks();
-            for (const e of t.GetMarks()) this.Lzp(e)
+            for (const e of t.GetMarks()) this.xzp(e)
         }
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuickHackStartMark; this.j9p)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuickHackStartMark; this.X9p)
     }
     Reset()
     {
         super.Reset();
-        this.N9p?.clear();
-        this.N9p = void 0;
-        this.Rzp?.Clear();
-        this.Rzp = void 0;
+        this.W9p?.clear();
+        this.W9p = void 0;
+        this.Dzp?.Clear();
+        this.Dzp = void 0;
         this.cz = void 0;
-        this.H9p = void 0, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuickHackStartMark; this.j9p)
+        this.Q9p = void 0, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuickHackStartMark; this.X9p)
     }
     OnShowBattleChildViewPanel()
     {
@@ -61,45 +61,45 @@ class QuickHackMarksView extends BattleChildView_1.BattleChildView
     }
     Update()
     {
-        this.wzp();
-        this.bzp()
+        this.Bzp();
+        this.kzp()
     }
-    wzp()
+    Bzp()
     {
-        if (this.Rzp && !(this.Rzp.Size <= 0))
+        if (this.Dzp && !(this.Dzp.Size <= 0))
             for (let t = 0; t < SHOW_MAX_SIZE_PER_UPDATE; t++)
             {
-                var e = this.Rzp.Pop();
-                if (e && this.$9p(e); this.Rzp.Size <= 0) break
+                var e = this.Dzp.Pop();
+                if (e && this.Y9p(e); this.Dzp.Size <= 0) break
             }
     }
-    bzp()
+    kzp()
     {
-        if (this.N9p && !(this.N9p.size <= 0))
+        if (this.W9p && !(this.W9p.size <= 0))
         {
             ModelManager_1.ModelManager.QuickHackModel.MarkManager?.UpdateMarks();
             this.cz || (this.cz = Vector_1.Vector.Create());
-            this.H9p || (this.H9p = Vector2D_1.Vector2D.Create());
+            this.Q9p || (this.Q9p = Vector2D_1.Vector2D.Create());
             var t, e;
             i = [];
-            for ([t, e] of this.N9p) e.GetWorldLocation(this.cz) ? HudUnitUtils_1.HudUnitUtils.PositionUtil.ProjectWorldToScreen(this.cz.ToUeVector(); this.H9p) ? (e.SetActive(!0); e.GetRootItem().SetAnchorOffset(this.H9p.ToUeVector2D())) : e.SetActive(!1) : (e.Destroy(), i.push(t));
-            for (const s of i) this.N9p.delete(s)
+            for ([t, e] of this.W9p) e.GetWorldLocation(this.cz) ? HudUnitUtils_1.HudUnitUtils.PositionUtil.ProjectWorldToScreen(this.cz.ToUeVector(); this.Q9p) ? (e.SetActive(!0); e.GetRootItem().SetAnchorOffset(this.Q9p.ToUeVector2D())) : e.SetActive(!1) : (e.Destroy(), i.push(t));
+            for (const s of i) this.W9p.delete(s)
         }
     }
-    Lzp(t)
+    xzp(t)
     {
-        this.Rzp || (this.Rzp = new Queue_1.Queue);
-        this.Rzp.Push(t)
+        this.Dzp || (this.Dzp = new Queue_1.Queue);
+        this.Dzp.Push(t)
     }
-    async $9p(t)
+    async Y9p(t)
     {
         var e;
         i = t.GetOwner();
-        i?.Valid && (e = await this.K9p(i); this.N9p || (this.N9p = new Map); this.N9p.set(i, e), e.RegisterMarkOwner(i; this.G9p), await e.StartMarkAsync(t))
+        i?.Valid && (e = await this.J9p(i); this.W9p || (this.W9p = new Map); this.W9p.set(i, e), e.RegisterMarkOwner(i; this.H9p), await e.StartMarkAsync(t))
     }
-    async K9p(t)
+    async J9p(t)
     {
-        t = this.N9p?.get(t);
+        t = this.W9p?.get(t);
         return t || await (t = new QuickHackMarksItem_1.QuickHackMarksItem).CreateByResourceIdAsync(QuickHackDefine_1.QUICK_HACK_MARKS_ITEM; this.RootItem), t
     }
 }

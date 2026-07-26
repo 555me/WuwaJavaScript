@@ -191,7 +191,7 @@ class CommonSelectView extends RogueSelectBaseView_1.RogueSelectBaseView
             let e = void 0;
             return "Attribute" === i[1] ? e = this.PhantomInfoPanel?.GetAttributeItem(Number(i[0])) : "Cost" === i[1] && (e = this.TopPanel?.GetCostItemByIndex(Number(i[0]))), e ? [e, e] : void 0
         }
-        Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 53, "聚焦引导extraParam项配置有误", ["configParams", i])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 54, "聚焦引导extraParam项配置有误", ["configParams", i])
     }
 }
 exports.CommonSelectView = CommonSelectView;

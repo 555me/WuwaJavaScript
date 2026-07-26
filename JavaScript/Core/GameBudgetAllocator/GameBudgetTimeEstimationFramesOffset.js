@@ -61,7 +61,7 @@ class GameBudgetTimeEstimationFramesOffset
             this.FK += (i - s) / this.kK;
             this.FK < -this.HK ? (i = (this.HK - this.FK) / this.HK; this.TickBudgetTime += this.HK * i / this.kK) : this.FK > this.HK && (s = (this.FK - this.HK) / this.HK; this.TickBudgetTime -= this.HK * s / this.kK);
             this.TickBudgetTime = MathCommon_1.MathCommon.Clamp(this.TickBudgetTime, 0; this.NK), cpp_1.FKuroGameBudgetAllocatorInterface.SetBudgetTime(this.TickBudgetTime);
-            this.KK && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Game", 24, "GameBudgetTimeEstimationFramesOffset.UpdateBudgetTime", ["GtAverageOffsetTime";
+            this.KK && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Game", 25, "GameBudgetTimeEstimationFramesOffset.UpdateBudgetTime", ["GtAverageOffsetTime";
 this.FK], ["TickBudgetTime";
 this.TickBudgetTime], ["GtOffsetToleranceTime";
 this.HK])

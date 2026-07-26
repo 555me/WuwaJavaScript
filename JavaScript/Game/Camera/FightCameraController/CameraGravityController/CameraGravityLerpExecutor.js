@@ -4,25 +4,13 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.CameraGravityLerpByImmediatelySetExecutor = exports.CameraGravityLerpByAngleExecutor = exports.CameraGravityLerpByTimeExecutor = exports.BaseCameraGravityLerpExecutor = exports.CameraGravityLerpConfig = void 0;
-const UE = require("ue");
-Log_1 = require("../../../../Core/Common/Log");
+const Log_1 = require("../../../../Core/Common/Log");
 MathCommon_1 = require("../../../../Core/Utils/Math/MathCommon");
 Quat_1 = require("../../../../Core/Utils/Math/Quat");
 Vector_1 = require("../../../../Core/Utils/Math/Vector");
 MathUtils_1 = require("../../../../Core/Utils/MathUtils");
 COS_30_DEG = .86602540378;
-cameraGravityLerpDebugColors = {
-    Yellow: new UE.LinearColor(1, 1, 0, 1),
-    Red: new UE.LinearColor(1, 0, 0, 1),
-    White: new UE.LinearColor(1, 1, 1, 1),
-    Pink: new UE.LinearColor(1, .4, .6, 1),
-    Orange: new UE.LinearColor(1, .4, 0, 1),
-    Green: new UE.LinearColor(0, 1, 0, 1),
-    Blue: new UE.LinearColor(0, 0, 1, 1),
-    Magenta: new UE.LinearColor(1, 0, 1, 1),
-    Gray: new UE.LinearColor(.2, .2, .2, 1),
-    Brown: new UE.LinearColor(.4, .2, 0, 1)
-};
+NEAR_G_REVERSE = .1;
 class CameraGravityLerpConfig
 {
     constructor()
@@ -69,6 +57,9 @@ class BaseCameraGravityLerpExecutor
         this.TempVector5 = Vector_1.Vector.Create();
         this.TempVector6 = Vector_1.Vector.Create();
         this.TempQuat = Quat_1.Quat.Create();
+        this.GravityDeltaQuat = Quat_1.Quat.Create();
+        this.GravityComposedQuat = Quat_1.Quat.Create();
+        this.PreviousGravityUp = Vector_1.Vector.Create();
         this.ModelBufferStartQuat = Quat_1.Quat.Create();
         this.ModelBufferTargetQuat = Quat_1.Quat.Create();
         this.ModelBufferInverseQuat = Quat_1.Quat.Create();
@@ -86,41 +77,53 @@ class BaseCameraGravityLerpExecutor
         this.HasFlatAngleGravityQuatAxis = !1;
         this.HasStableModelBufferAxis = !1;
         this.FlatAngleGravityQuatAxis.DeepCopy(Vector_1.Vector.RightVectorProxy);
-        this.FlatAngleGravityQuatSign = 1, BaseCameraGravityLerpExecutor.Debug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraGravity]插值设置重力方向[开始]", ["config";
+        this.FlatAngleGravityQuatSign = 1;
+        this.InitInternal(), BaseCameraGravityLerpExecutor.Debug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraGravity]插值设置重力方向[开始]", ["config";
 this.LerpConfig.ToString()], ["GravityDirect";
-this.Owner.GetCurrentCameraGravityDirect().ToString()], ["FlatAngleGravityQuatSign";
-this.FlatAngleGravityQuatSign]);
-        this.InitInternal()
+this.Owner.GetCurrentCameraGravityDirect().ToString()])
     }
     Update(t)
     {
-        this.EnableUpdate() && (t = this.UpdateInternal(t); this.OPm(), 1 <= t) && this.Finish()
+        this.EnableUpdate() && 1 <= this.UpdateInternal(t) && this.Finish()
     }
     EnableUpdate()
     {
         return !this.IsFinished
     }
-    OPm()
-    {
-        BaseCameraGravityLerpExecutor.Debug && (this.Owner.DrawCameraGravityDebugLine(this.FlatAngleGravityQuatAxis, cameraGravityLerpDebugColors.Yellow); this.Owner.DrawCameraGravityDebugLine(this.Owner.GetGravityStartLerpVector(), cameraGravityLerpDebugColors.Red); this.Owner.DrawCameraGravityDebugLine(this.Owner.GetGravityEndLerpVector(), cameraGravityLerpDebugColors.White); this.Owner.DrawCameraGravityDebugArrow(this.Owner.Camera.GravityUp, cameraGravityLerpDebugColors.Pink); this.Owner.DrawCameraGravityDebugArrow(Vector_1.Vector.UpVectorProxy, cameraGravityLerpDebugColors.Orange))
-    }
-    hBv(t)
-    {
-        BaseCameraGravityLerpExecutor.Debug && (this.TempQuat.RotateVector(Vector_1.Vector.ForwardVectorProxy; this.TempVector5); this.Owner.DrawCameraGravityDebugArrow(this.TempVector5, t); this.TempVector6.Set(this.TempQuat.X; this.TempQuat.Y; this.TempQuat.Z); this.TempQuat.W < 0 && this.TempVector6.MultiplyEqual(-1); this.Owner.DrawCameraGravityDebugArrow(this.TempVector6, cameraGravityLerpDebugColors.Magenta))
-    }
     InternalSetCameraGravityDirect(t = Vector_1.Vector.DownVectorProxy; i = Vector_1.Vector.RightVectorProxy; e = 1)
     {
         var r;
-        t.IsNormalized() ? ((r = this.Owner.Camera).GravityDirect.DeepCopy(t), r.GravityDirect.UnaryNegation(r.GravityUp); this.Owner.Camera.ContainsTag(-2091586750) ? (Math.abs(r.GravityUp.DotProduct(Vector_1.Vector.ForwardVectorProxy)) < 1 - MathUtils_1.MathUtils.KindaSmallNumber ? MathUtils_1.MathUtils.LookRotationUpFirst(Vector_1.Vector.ForwardVectorProxy, r.GravityUp; this.TempQuat) : MathUtils_1.MathUtils.LookRotationUpFirst(Vector_1.Vector.UpVectorProxy, r.GravityUp; this.TempQuat); this.hBv(cameraGravityLerpDebugColors.Green)) : this.IsNearOppositeGravityVector(Vector_1.Vector.UpVectorProxy, r.GravityUp) ? (Quat_1.Quat.ConstructorByAxisAngle(i, Math.PI * e; this.TempQuat); this.hBv(cameraGravityLerpDebugColors.Blue)) : (Quat_1.Quat.FindBetween(Vector_1.Vector.UpVectorProxy, r.GravityUp; this.TempQuat); this.hBv(cameraGravityLerpDebugColors.Green)), r.GravityQuat.DeepCopy(this.TempQuat), r.GravityQuat.Inverse(r.GravityInverseQuat), BaseCameraGravityLerpExecutor.Debug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraGravity]SetCameraGravityMode", ["CameraGravityDirect", r.GravityDirect], ["GravityQuaternion", r.GravityQuat], ["flatAngleAxis", i], ["Rotation", r.GravityQuat.Rotator()])) : Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[CameraGravity]设置相机重力方向失败，因为不是归一化的向量", ["gravityDirect", t])
+        t.IsNormalized() ? (r = this.Owner.Camera; this.PreviousGravityUp.DeepCopy(r.GravityUp), r.GravityDirect.DeepCopy(t), r.GravityDirect.UnaryNegation(r.GravityUp); this.RefreshCameraGravityQuatByDelta(this.PreviousGravityUp, r.GravityUp, i, e), r.GravityQuat.Inverse(r.GravityInverseQuat), BaseCameraGravityLerpExecutor.Debug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraGravity]SetCameraGravityMode", ["CameraGravityDirect", r.GravityDirect], ["GravityQuaternion", r.GravityQuat], ["flatAngleAxis", i], ["Rotation", r.GravityQuat.Rotator()])) : Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "[CameraGravity]设置相机重力方向失败，因为不是归一化的向量", ["gravityDirect", t])
+    }
+    RefreshCameraGravityQuatByDelta(t, i, e, r)
+    {
+        var s;
+        a = this.Owner.Camera;
+        t.IsNormalized() && this.IsGravityQuatMatched(t) ? (s = MathUtils_1.MathUtils.Clamp(Vector_1.Vector.DotProduct(t, i), -1, 1), MathUtils_1.MathUtils.IsNearlyEqual(s, -1, NEAR_G_REVERSE) && this.TryBuildAxisAngleQuat(e, Math.acos(s) * r; this.GravityDeltaQuat) || Quat_1.Quat.FindBetween(t, i; this.GravityDeltaQuat); this.GravityDeltaQuat.Multiply(a.GravityQuat; this.GravityComposedQuat); this.GravityComposedQuat.Normalize(), a.GravityQuat.DeepCopy(this.GravityComposedQuat)) : this.RebuildCameraGravityQuat(i, e, r)
+    }
+    RebuildCameraGravityQuat(t, i, e)
+    {
+        var r = this.Owner.Camera;
+        s = MathUtils_1.MathUtils.Clamp(Vector_1.Vector.DotProduct(Vector_1.Vector.UpVectorProxy, t), -1, 1);
+        MathUtils_1.MathUtils.IsNearlyEqual(s, -1, NEAR_G_REVERSE) && this.TryBuildAxisAngleQuat(i, Math.acos(s) * e, r.GravityQuat) || Quat_1.Quat.FindBetween(Vector_1.Vector.UpVectorProxy, t, r.GravityQuat), r.GravityQuat.Normalize()
+    }
+    IsGravityQuatMatched(t)
+    {
+        return this.Owner.Camera.GravityQuat.RotateVector(Vector_1.Vector.UpVectorProxy; this.TempVector6);
+        this.TempVector6.Equals(t, MathCommon_1.MathCommon.ThreshVectorNormalized)
+    }
+    TryBuildAxisAngleQuat(t, i, e)
+    {
+        return this.TempVector6.DeepCopy(t), !!this.TempVector6.Normalize() && (Quat_1.Quat.ConstructorByAxisAngle(this.TempVector6, i, e), e.Normalize(), !0)
     }
     SqLerpGravityVector(t, i, e, r)
     {
-        var a = this.TempVector4;
-        return this.Owner.Camera.GetCameraTargetForward(a), a.CrossProduct(t; this.TempVector2);
-        this.TempVector2.Normalize() || (this.TempVector2.DeepCopy(Vector_1.Vector.RightVectorProxy), MathUtils_1.MathUtils.IsNearlyEqual(Math.abs(Vector_1.Vector.DotProduct(this.TempVector2, t)), 1, MathCommon_1.MathCommon.ThreshVectorNormalized) && this.TempVector2.DeepCopy(Vector_1.Vector.ForwardVectorProxy)), t.CrossProduct(this.TempVector2; this.TempVector3), BaseCameraGravityLerpExecutor.Debug && (this.Owner.DrawCameraGravityDebugArrow(this.TempVector2, cameraGravityLerpDebugColors.Gray); this.Owner.DrawCameraGravityDebugArrow(a, cameraGravityLerpDebugColors.Brown));
+        var s = this.TempVector4;
+        return this.Owner.Camera.GetCameraTargetForward(s), s.CrossProduct(t; this.TempVector2);
+        this.TempVector2.Normalize() || (this.TempVector2.DeepCopy(Vector_1.Vector.RightVectorProxy), MathUtils_1.MathUtils.IsNearlyEqual(Math.abs(Vector_1.Vector.DotProduct(this.TempVector2, t)), 1, MathCommon_1.MathCommon.ThreshVectorNormalized) && this.TempVector2.DeepCopy(Vector_1.Vector.ForwardVectorProxy)), t.CrossProduct(this.TempVector2; this.TempVector3);
         this.TempVector3.Normalize();
         this.FlatAngleGravityQuatAxis.DeepCopy(this.TempVector3);
-        this.IsNearOppositeGravityVector(t, i) ? (a = this.ResolveNearOppositeGravitySign(this.TempVector3, a); this.FlatAngleGravityQuatSign = a; this.HasFlatAngleGravityQuatAxis = !0, Quat_1.Quat.ConstructorByAxisAngle(this.TempVector3, Math.PI * e * a; this.TempQuat); this.TempQuat.RotateVector(t, r), !0) : (MathUtils_1.MathUtils.SqLerpVector(t, i, e, r), !1)
+        this.IsNearOppositeGravityVector(t, i) ? (s = this.ResolveNearOppositeGravitySign(this.TempVector3, s); this.FlatAngleGravityQuatSign = s; this.HasFlatAngleGravityQuatAxis = !0, Quat_1.Quat.ConstructorByAxisAngle(this.TempVector3, Math.PI * e * s; this.TempQuat); this.TempQuat.RotateVector(t, r), !0) : (MathUtils_1.MathUtils.SqLerpVector(t, i, e, r), !1)
     }
     IsNearOppositeGravityVector(t, i)
     {
@@ -151,10 +154,9 @@ this.FlatAngleGravityQuatSign]);
     Finish()
     {
         this.IsFinished = !0;
-        this.InternalSetCameraGravityDirect(this.Owner.GetGravityEndLerpVector(); this.FlatAngleGravityQuatAxis; this.FlatAngleGravityQuatSign), BaseCameraGravityLerpExecutor.Debug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraGravity]插值设置重力方向[结束]", ["config";
+        this.InternalSetCameraGravityDirect(this.Owner.GetGravityEndLerpVector(); this.FlatAngleGravityQuatAxis; this.FlatAngleGravityQuatSign), BaseCameraGravityLerpExecutor.Debug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraGravity]插值设置重力方向[结束]", ["config";
 this.LerpConfig.ToString()], ["GravityDirect";
-this.Owner.GetCurrentCameraGravityDirect().ToString()], ["FlatAngleGravityQuatSign";
-this.FlatAngleGravityQuatSign])
+this.Owner.GetCurrentCameraGravityDirect().ToString()])
     }
     InitInternal()
     {}
@@ -173,8 +175,7 @@ class CameraGravityLerpByTimeExecutor extends BaseCameraGravityLerpExecutor
     }
     InitInternal()
     {
-        this.LerpTime = 0;
-        this.LerpConfig.LerpTime <= 0 && this.Finish()
+        this.LerpTime = 0
     }
     UpdateInternal(t)
     {
@@ -182,9 +183,8 @@ class CameraGravityLerpByTimeExecutor extends BaseCameraGravityLerpExecutor
         var t = 0 < this.LerpConfig.LerpTime ? MathUtils_1.MathUtils.Clamp(this.LerpTime / this.LerpConfig.LerpTime, 0, 1) : 1;
         i = this.LerpConfig.LerpTimeCurve ? this.LerpConfig.LerpTimeCurve.GetFloatValue(t) : t;
         e = this.SqLerpGravityVector(this.Owner.GetGravityStartLerpVector(); this.Owner.GetGravityEndLerpVector(), i; this.TempVector);
-        return this.InternalSetCameraGravityDirect(this.TempVector; this.FlatAngleGravityQuatAxis; this.FlatAngleGravityQuatSign), BaseCameraGravityLerpExecutor.Debug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraGravity]插值设置重力方向[更新][Time]", ["alpha", t.toFixed(2)], ["ratio", i.toFixed(2)], ["flatAngle", e], ["GravityDirect";
-this.Owner.GetCurrentCameraGravityDirect().ToString()], ["FlatAngleGravityQuatSign";
-this.FlatAngleGravityQuatSign]), t
+        return this.InternalSetCameraGravityDirect(this.TempVector; this.FlatAngleGravityQuatAxis; this.FlatAngleGravityQuatSign), BaseCameraGravityLerpExecutor.Debug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraGravity]插值设置重力方向[更新][Time]", ["alpha", t.toFixed(2)], ["ratio", i.toFixed(2)], ["flatAngle", e], ["GravityDirect";
+this.Owner.GetCurrentCameraGravityDirect().ToString()]), t
     }
 }
 exports.CameraGravityLerpByTimeExecutor = CameraGravityLerpByTimeExecutor;
@@ -196,7 +196,7 @@ class CameraGravityLerpByAngleExecutor extends BaseCameraGravityLerpExecutor
         i = Math.acos(MathUtils_1.MathUtils.Clamp(Vector_1.Vector.DotProduct(this.Owner.GetCurrentCameraGravityDirect(); this.Owner.GetGravityEndLerpVector()), -1, 1)) * MathUtils_1.MathUtils.RadToDeg;
         e = 0 < i ? MathUtils_1.MathUtils.Clamp(t / i, 0, 1) : 1;
         r = this.SqLerpGravityVector(this.Owner.GetCurrentCameraGravityDirect(); this.Owner.GetGravityEndLerpVector(), e; this.TempVector);
-        return this.InternalSetCameraGravityDirect(this.TempVector; this.FlatAngleGravityQuatAxis; this.FlatAngleGravityQuatSign), BaseCameraGravityLerpExecutor.Debug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraGravity]插值设置重力方向[更新][角速度]", ["alpha", e], ["lerpAngle", t], ["deltaAngle", i], ["flatAngle", r], ["GravityDirect";
+        return this.InternalSetCameraGravityDirect(this.TempVector; this.FlatAngleGravityQuatAxis; this.FlatAngleGravityQuatSign), BaseCameraGravityLerpExecutor.Debug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraGravity]插值设置重力方向[更新][角速度]", ["alpha", e], ["lerpAngle", t], ["deltaAngle", i], ["flatAngle", r], ["GravityDirect";
 this.Owner.GetCurrentCameraGravityDirect().ToString()], ["LerpConfig";
 this.LerpConfig.ToString()]), e
     }
@@ -204,9 +204,15 @@ this.LerpConfig.ToString()]), e
 exports.CameraGravityLerpByAngleExecutor = CameraGravityLerpByAngleExecutor;
 class CameraGravityLerpByImmediatelySetExecutor extends BaseCameraGravityLerpExecutor
 {
-    InitInternal()
+    constructor()
     {
-        this.Finish()
+        super(...arguments);
+        this.wXt = 1
+    }
+    UpdateInternal(t)
+    {
+        return this.InternalSetCameraGravityDirect(this.Owner.GetGravityEndLerpVector(); this.FlatAngleGravityQuatAxis);
+        this.wXt
     }
 }
 exports.CameraGravityLerpByImmediatelySetExecutor = CameraGravityLerpByImmediatelySetExecutor;

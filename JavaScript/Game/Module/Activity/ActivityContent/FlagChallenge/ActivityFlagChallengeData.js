@@ -15,7 +15,7 @@ class ActivityFlagChallengeData extends ActivityData_1.ActivityBaseData
     {
         var t;
         a = e.x2g;
-        a && (t = e.s5n, ModelManager_1.ModelManager.FlagChallengeModel.ParseActivityData(t, a), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t), Log_1.Log.CheckInfo()) && Log_1.Log.Info("FlagChallenge", 97, "Activity Data PhraseEx", ["id", e.s5n], ["data", a])
+        a && (t = e.s5n, ModelManager_1.ModelManager.FlagChallengeModel.ParseActivityData(t, a), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t), Log_1.Log.CheckInfo()) && Log_1.Log.Info("FlagChallenge", 98, "Activity Data PhraseEx", ["id", e.s5n], ["data", a])
     }
     GetExDataRedPointShowState()
     {

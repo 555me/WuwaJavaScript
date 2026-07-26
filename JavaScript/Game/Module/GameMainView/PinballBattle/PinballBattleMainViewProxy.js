@@ -17,6 +17,10 @@ class PinballBattleMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy
         super(...arguments);
         this.BattlePanel = void 0
     }
+    get BattleUiCommonChildVisibleReason()
+    {
+        return 5
+    }
     ShouldCreateJoystickPanel()
     {
         return !1

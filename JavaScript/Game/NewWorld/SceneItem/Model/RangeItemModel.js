@@ -19,7 +19,7 @@ class RangeItemModel extends ModelBase_1.ModelBase
     }
     AddBoxRange(e, o)
     {
-        this.ksr.has(e) && Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[RangeItemModel] Box Range Id 重复", ["BoxRangeItem";
+        this.ksr.has(e) && Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 30, "[RangeItemModel] Box Range Id 重复", ["BoxRangeItem";
 o.GetName()]);
         this.ksr.set(e, o)
     }

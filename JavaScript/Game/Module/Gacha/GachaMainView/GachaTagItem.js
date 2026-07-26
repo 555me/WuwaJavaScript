@@ -56,7 +56,7 @@ this.uWt]]
     InitData()
     {
         var e, t;
-        this.Data && (e = this.Data.PoolInfo.Id, (e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewInfo(e)) ? (this.SetSpriteByPath(e.TagNotSelectedSpritePath; this.GetSprite(0), !1); this.SetSpriteByPath(e.TagSelectedSpritePath; this.GetSprite(1), !1); this.GetItem(4).SetUIActive(!0); e = e.Type, (t = (e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewTypeConfig(e)).TagText) && !StringUtils_1.StringUtils.IsBlank(t) ? (this.GetItem(4).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e.TagText); t = UE.Color.FromHex(e.TagColor); this.GetSprite(5).SetColor(t)) : this.GetItem(4).SetUIActive(!1)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Gacha", 34, "获取抽卡界面信息失败，请检查GachaViewInfo表，GachaId:" + this.GachaId))
+        this.Data && (e = this.Data.PoolInfo.Id, (e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewInfo(e)) ? (this.SetSpriteByPath(e.TagNotSelectedSpritePath; this.GetSprite(0), !1); this.SetSpriteByPath(e.TagSelectedSpritePath; this.GetSprite(1), !1); this.GetItem(4).SetUIActive(!0); e = e.Type, (t = (e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewTypeConfig(e)).TagText) && !StringUtils_1.StringUtils.IsBlank(t) ? (this.GetItem(4).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e.TagText); t = UE.Color.FromHex(e.TagColor); this.GetSprite(5).SetColor(t)) : this.GetItem(4).SetUIActive(!1)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Gacha", 35, "获取抽卡界面信息失败，请检查GachaViewInfo表，GachaId:" + this.GachaId))
     }
     Refresh(e, t, i)
     {

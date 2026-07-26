@@ -30,9 +30,9 @@ class ActivityDirectTrainData extends ActivityData_1.ActivityBaseData
     }
     PhraseEx(t)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 63, "[剧情直通车]PhraseEx()->", ["直通车数据, data:", t]);
-        t = t.Utv;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 63, "[剧情直通车]PhraseEx 2()->", ["throughTrainActivityData", t]), t && (this.IsFinished = t.CM_), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityDirectTrainDataUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityDirectTrainRedDotUpdate; this.Id)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 64, "[剧情直通车]PhraseEx()->", ["直通车数据, data:", t]);
+        t = t.miv;
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 64, "[剧情直通车]PhraseEx 2()->", ["throughTrainActivityData", t]), t && (this.IsFinished = t.CM_), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityDirectTrainDataUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityDirectTrainRedDotUpdate; this.Id)
     }
     get HaveDisplayedGotoRedDot()
     {

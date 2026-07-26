@@ -47,8 +47,8 @@ class SpecialSkillAimingBase extends SpecialSkillBase_1.SpecialSkillBase
         this.Opu = void 0;
         this.HFt = 0;
         this.jma = new Vector2D_1.Vector2D;
-        this.fsv = Vector_1.Vector.Create();
-        this.d1v = Vector_1.Vector.Create()
+        this._av = Vector_1.Vector.Create();
+        this.hmv = Vector_1.Vector.Create()
     }
     OnStart()
     {
@@ -56,8 +56,8 @@ class SpecialSkillAimingBase extends SpecialSkillBase_1.SpecialSkillBase
         this.Lie = this.SpecialSkillComponent.Entity.GetComponent(222);
         this.Hte?.IsAutonomousProxy && (this.Opu = new AimingLockOnInfo; this.rqo = this.Lie.ListenForTagAddOrRemove(this.AimingTagId, (i, t) =>
         {
-            this.psv(t)
-        }); this.psv(this.Lie.HasTag(this.AimingTagId)))
+            this.uav(t)
+        }); this.uav(this.Lie.HasTag(this.AimingTagId)))
     }
     OnEnd()
     {
@@ -83,7 +83,7 @@ class SpecialSkillAimingBase extends SpecialSkillBase_1.SpecialSkillBase
     {
         this.DoOnTargetUnlocked(i, t)
     }
-    psv(i)
+    uav(i)
     {
         this.eMc !== i && (this.ara(); this.eMc = i; this.HFt = 0, i ? this.OnAimingStart() : this.OnAimingEnd())
     }
@@ -93,7 +93,7 @@ class SpecialSkillAimingBase extends SpecialSkillBase_1.SpecialSkillBase
     }
     LockOnCircle(i, t)
     {
-        this.wz0(i; i =>
+        this.yJ0(i; i =>
         {
             i = i.Size();
             return t < i ? Number.MAX_VALUE : i
@@ -101,14 +101,14 @@ class SpecialSkillAimingBase extends SpecialSkillBase_1.SpecialSkillBase
     }
     LockOnRect(i, s, r)
     {
-        this.wz0(i; i =>
+        this.yJ0(i; i =>
         {
             var t = Math.abs(i.X);
             e = Math.abs(i.Y);
             return s < t || r < e ? Number.MAX_VALUE : i.Size()
         })
     }
-    wz0(i, t)
+    yJ0(i, t)
     {
         var e = [];
         s = (ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRange(i, 496, e); this.Hte.Actor.Camp);
@@ -148,19 +148,19 @@ class SpecialSkillAimingBase extends SpecialSkillBase_1.SpecialSkillBase
                     }
                 } let c = r?.Handle;
         _ = r?.SocketName ?? "";
-        r && (this.d1v.DeepCopy(this.Hte.ActorLocationProxy); i = r.Handle.Entity.GetComponent(1).Owner; e = this.m1v(this.d1v, r.TargetLocation, i)) && (i = this.g1v(e, o)) && (c = i; _ = "");
+        r && (this.hmv.DeepCopy(this.Hte.ActorLocationProxy); i = r.Handle.Entity.GetComponent(1).Owner; e = this.lmv(this.hmv, r.TargetLocation, i)) && (i = this._mv(e, o)) && (c = i; _ = "");
         c === this.Opu.Target && _ === this.Opu.SocketName || (this.Opu.Target && this.OnTargetUnlocked(this.Opu.Target; this.Opu.SocketName), c && this.OnTargetLocked(c, _); this.Opu.Target = c; this.Opu.SocketName = _, EventSystem_1.EventSystem.Emit(this.SwitchLockTargetEventName, c, _))
     }
     CheckLockOnPoint(i, t, e, s)
     {
-        t = this.q0v(i, t, e);
+        t = this.QLv(i, t, e);
         if (HudUnitUtils_1.HudUnitUtils.PositionUtil.ProjectWorldToScreen(t.ToUeVector(); this.jma))
         {
             s = s(this.jma);
             if (s !== Number.MAX_VALUE)
             {
                 var r = i.Entity.GetComponent(1).Owner;
-                if (!r?.IsValid() || r.WasRecentlyPassVisibilityTest(.1)) return {
+                if (!r?.IsValid() || r.WasRecentlyRenderedOnScreen(.1)) return {
                     Handle: i,
                     SocketName: e,
                     Score: s,
@@ -169,12 +169,12 @@ class SpecialSkillAimingBase extends SpecialSkillBase_1.SpecialSkillBase
             }
         }
     }
-    m1v(i, t, e)
+    lmv(i, t, e)
     {
         if (!this.Lie?.HasTag(-471465943))
         {
-            SpecialSkillAimingBase.f1v || (SpecialSkillAimingBase.f1v = UE.NewObject(UE.TraceLineElement.StaticClass()); SpecialSkillAimingBase.f1v.bIsSingle = !0; SpecialSkillAimingBase.f1v.bIgnoreSelf = !0, SpecialSkillAimingBase.f1v.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.PawnMonster));
-            var s = SpecialSkillAimingBase.f1v;
+            SpecialSkillAimingBase.umv || (SpecialSkillAimingBase.umv = UE.NewObject(UE.TraceLineElement.StaticClass()); SpecialSkillAimingBase.umv.bIsSingle = !0; SpecialSkillAimingBase.umv.bIgnoreSelf = !0, SpecialSkillAimingBase.umv.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.PawnMonster));
+            var s = SpecialSkillAimingBase.umv;
             i = (s.WorldContextObject = this.Hte.Owner; s.SetDrawDebugTrace(1), TraceElementCommon_1.TraceElementCommon.SetStartLocation(s, i), TraceElementCommon_1.TraceElementCommon.SetEndLocation(s, t), TraceElementCommon_1.TraceElementCommon.LineTrace(s, PROFILE_KEY));
             if (i && s.HitResult.bBlockingHit)
             {
@@ -184,20 +184,20 @@ class SpecialSkillAimingBase extends SpecialSkillBase_1.SpecialSkillBase
             }
         }
     }
-    g1v(i, t)
+    _mv(i, t)
     {
         for (const e of t)
             if ((e.Entity?.GetComponent(1))?.Owner === i) return e
     }
-    q0v(i, t, e)
+    QLv(i, t, e)
     {
-        if (e) return this.GetBoneLocation(i, e; this.fsv);
-        this.fsv;
+        if (e) return this.GetBoneLocation(i, e; this._av);
+        this._av;
         if (t)
         {
             e = i.Entity.GetComponent(3);
-            if (e) return this.fsv.FromUeVector(e.GetBoneLocation(t));
-            this.fsv
+            if (e) return this._av.FromUeVector(e.GetBoneLocation(t));
+            this._av
         }
         return i.Entity.GetComponent(1).ActorLocationProxy
     }
@@ -206,5 +206,5 @@ class SpecialSkillAimingBase extends SpecialSkillBase_1.SpecialSkillBase
         i = SkillUtils_1.SkillUtils.GetTargetSocketTransform(i.Entity, t, 0, "瞄准特殊技能", 2);
         i ? e.FromUeVector(i.GetLocation()) : e.Reset()
     }
-}(exports.SpecialSkillAimingBase = SpecialSkillAimingBase).f1v = void 0;
+}(exports.SpecialSkillAimingBase = SpecialSkillAimingBase).umv = void 0;
 //# sourceMappingURL=SpecialSkillAimingBase.js.map

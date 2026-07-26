@@ -37,7 +37,7 @@ this.Fqp]]
     {
         this.Oqp = e;
         var i = ModelManager_1.ModelManager.GachaAccumulateModel.GetAccumulateData(e);
-        i && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 95, "[通用卡池累抽] 默认Tips刷新", ["累抽组", e], ["当前抽数", i.CurGachaNum], ["未领数";
+        i && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 96, "[通用卡池累抽] 默认Tips刷新", ["累抽组", e], ["当前抽数", i.CurGachaNum], ["未领数";
 i.GetUnTakeRewardNum()], ["全部已领";
 i.GetIfTakeAllReward()]); this.It1(i); this.Nqp(i); this.Vqp(i); this.Hqp(i); this.Qbe(i); this.jqp(i); this.$qp(i), t) && this.bco()
     }

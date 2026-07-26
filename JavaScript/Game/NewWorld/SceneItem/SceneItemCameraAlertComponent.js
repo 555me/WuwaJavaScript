@@ -89,7 +89,7 @@ let SceneItemCameraAlertComponent = SceneItemCameraAlertComponent_1 = class Scen
             for (const i of t.AvailableStates)
             {
                 var e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(i);
-                if (void 0 === e) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[CameraAlertComp] 探测状态Tag有误", ["TagName", i], ["EntityId";
+                if (void 0 === e) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[CameraAlertComp] 探测状态Tag有误", ["TagName", i], ["EntityId";
 this.Entity.Id]), !1;
                 this.wJl.add(e)
             }
@@ -102,9 +102,9 @@ this.Entity.Id]), !1;
         return this.vtn = this.Entity.GetComponent(94);
         this.mBe = this.Entity.GetComponent(148);
         this.Hte = this.Entity.GetComponent(219);
-        this.vtn && this.Hte ? (t = this.vtn.GetShapeConfig()) ? "Cone" !== t.Type ? (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 57, "[CameraAlert] 组件初始化类型错误", ["type", t.Type]), !1) : (this.t2a = t.Radius; this.e2a = t.Height; this.Zqa.Set(t.Center.X ?? 0, t.Center.Y ?? 0, t.Center.Z ?? 0); this.t2a < 0 || this.e2a < 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 57, "[CameraAlert] 组件初始化参数错误", ["ConeRadius";
+        this.vtn && this.Hte ? (t = this.vtn.GetShapeConfig()) ? "Cone" !== t.Type ? (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "[CameraAlert] 组件初始化类型错误", ["type", t.Type]), !1) : (this.t2a = t.Radius; this.e2a = t.Height; this.Zqa.Set(t.Center.X ?? 0, t.Center.Y ?? 0, t.Center.Z ?? 0); this.t2a < 0 || this.e2a < 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "[CameraAlert] 组件初始化参数错误", ["ConeRadius";
 this.t2a], ["ConeHeight";
-this.e2a]), !1) : (this.Rmt(), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.H0n) || EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.H0n), !0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 57, "[CameraAlert] 组件初始化数据为空"), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 57, "[CameraAlertComp] 组件缺失", ["RangeComponent", !!this.vtn], ["StateComp", !!this.mBe], ["ActorComp", !!this.Hte]), !1)
+this.e2a]), !1) : (this.Rmt(), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.H0n) || EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.H0n), !0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "[CameraAlert] 组件初始化数据为空"), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "[CameraAlertComp] 组件缺失", ["RangeComponent", !!this.vtn], ["StateComp", !!this.mBe], ["ActorComp", !!this.Hte]), !1)
     }
     OnActivate()
     {

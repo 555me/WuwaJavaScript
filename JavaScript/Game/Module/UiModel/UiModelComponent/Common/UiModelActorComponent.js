@@ -155,7 +155,7 @@ let UiModelActorComponent = class UiModelActorComponent extends UiModelComponent
     }
     Pwr(i, e, s, o; h = 0)
     {
-        if (0 !== this.ywr?.ModelActorType) Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "actor类型必须为TsUiSceneRoleActor");
+        if (0 !== this.ywr?.ModelActorType) Log_1.Log.CheckError() && Log_1.Log.Error("Character", 44, "actor类型必须为TsUiSceneRoleActor");
         else
         {
             this.CharRenderingComponent.ResetAllRenderingState();
@@ -182,10 +182,10 @@ let UiModelActorComponent = class UiModelActorComponent extends UiModelComponent
             if (o && 0 < o.length)
                 for (const c of o) this.PPm(c);
             this.Awr();
-            this.Z0v()
+            this.lwv()
         }
     }
-    Z0v()
+    lwv()
     {
         if (this.ywr && !(this.ywr.ModelConfigId <= 0) && 0 === this.ywr.ModelType)
         {
@@ -232,7 +232,7 @@ let UiModelActorComponent = class UiModelActorComponent extends UiModelComponent
     SetTransformByTag(e)
     {
         var t = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName(e), 1);
-        t ? this.Actor.D_K2_SetActorTransform(t.D_GetTransform(), !1, void 0, !1) : Log_1.Log.CheckError() && Log_1.Log.Error("UiSceneRoleActor", 43, "查找不到标签对象", ["标签Tag", e])
+        t ? this.Actor.D_K2_SetActorTransform(t.D_GetTransform(), !1, void 0, !1) : Log_1.Log.CheckError() && Log_1.Log.Error("UiSceneRoleActor", 44, "查找不到标签对象", ["标签Tag", e])
     }
     SetAllMeshComponentRelativeTransform(e; t = !1, i; s = !1)
     {
@@ -247,12 +247,12 @@ let UiModelActorComponent = class UiModelActorComponent extends UiModelComponent
             t = t.GetLinkedAnimGraphInstanceByTag(CharacterNameDefines_1.CharacterNameDefines.ABP_BASE);
             if (t)
             {
-                if (this.Iwr || (this.Iwr = ResourceSystem_1.ResourceSystem.GetLoadedAsset(RoleDefine_1.UI_ABP_PATH, UE.Class); this.Iwr)) return t.IsA(this.Iwr) ? t : void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiComponent", 43, "Ui场景以下网格体动画蓝图 LinkedAnimGraph节点父类配置错误，应该为ABP_Performance_{角色}", ["Mesh:", e.SkeletalMesh.GetName()]));
-                Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 43, "Ui场景 基本路径网格体动画蓝图错误", ["现错误Path:", "/Game/Aki/Character/Role/Common/ABP_PerformanceRole.ABP_PerformanceRole_C"])
+                if (this.Iwr || (this.Iwr = ResourceSystem_1.ResourceSystem.GetLoadedAsset(RoleDefine_1.UI_ABP_PATH, UE.Class); this.Iwr)) return t.IsA(this.Iwr) ? t : void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiComponent", 44, "Ui场景以下网格体动画蓝图 LinkedAnimGraph节点父类配置错误，应该为ABP_Performance_{角色}", ["Mesh:", e.SkeletalMesh.GetName()]));
+                Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 44, "Ui场景 基本路径网格体动画蓝图错误", ["现错误Path:", "/Game/Aki/Character/Role/Common/ABP_PerformanceRole.ABP_PerformanceRole_C"])
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 43, "Ui场景以下网格体动画状态机ABP_Performance_{角色}_PC需要重新生成", ["Mesh:", e.SkeletalMesh.GetName()])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 44, "Ui场景以下网格体动画状态机ABP_Performance_{角色}_PC需要重新生成", ["Mesh:", e.SkeletalMesh.GetName()])
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 43, "Ui场景以下网格体AnimInstance获取失败", ["Mesh:", e.SkeletalMesh?.GetName()])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 44, "Ui场景以下网格体AnimInstance获取失败", ["Mesh:", e.SkeletalMesh?.GetName()])
     }
     Lwr(e, t)
     {
@@ -267,7 +267,7 @@ let UiModelActorComponent = class UiModelActorComponent extends UiModelComponent
     {
         var t = e.GetAnimInstance();
         if (t) return t;
-        Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 58, "Ui团子获取网格体AnimInstance失败", ["Mesh:", e.SkeletalMesh?.GetName()])
+        Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 59, "Ui团子获取网格体AnimInstance失败", ["Mesh:", e.SkeletalMesh?.GetName()])
     }
 };
 UiModelActorComponent = __decorate([(0, UiModelComponentInterface_1.RegisterUiModelComponentImplements)(0, 1), (0, UiModelComponentDefine_1.RegisterUiModelComponent)(1)], UiModelActorComponent);

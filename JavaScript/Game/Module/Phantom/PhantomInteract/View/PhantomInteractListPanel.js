@@ -85,7 +85,7 @@ class PhantomInteractListPanel extends UiPanelBase_1.UiPanelBase
         this.sUf = () =>
         {
             var [t, s] = this.rUf.Update(Time_1.Time.DeltaTime);
-            this.rUf.IsBeforeLongPressThreshold() || (this.rUf.CheckIsMoved() ? (this.aUf(this.nUf), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 95, "Long press cancelled due to movement")) : (t && this.T7i(); this.rUf.LongPressProgress < 1 ? (this.IMf?.SetUiActive(!0); this.IMf?.SetFillProgress(this.rUf.LongPressProgress)) : this.IMf?.SetUiActive(!1), s && this.OnHoverCb && this.nUf && this.OnHoverCb(this.nUf, !0)))
+            this.rUf.IsBeforeLongPressThreshold() || (this.rUf.CheckIsMoved() ? (this.aUf(this.nUf), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 96, "Long press cancelled due to movement")) : (t && this.T7i(); this.rUf.LongPressProgress < 1 ? (this.IMf?.SetUiActive(!0); this.IMf?.SetFillProgress(this.rUf.LongPressProgress)) : this.IMf?.SetUiActive(!1), s && this.OnHoverCb && this.nUf && this.OnHoverCb(this.nUf, !0)))
         };
         this.pMf = t =>
         {

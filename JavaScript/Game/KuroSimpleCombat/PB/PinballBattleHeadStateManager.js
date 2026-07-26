@@ -66,7 +66,7 @@ class PinballBattleHeadStateManager
         t = headUiTypeDefine.get(e.HeadUiType);
         if (t) return (a = new t.Class).InitScaleCurve(this.ult);
         t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t.ResourceId), a.CreateThenShowByPathAsync(t, UiLayer_1.UiLayer.WorldSpaceUiRootItem, !0), a;
-        Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 90, `未注册的头部状态UI类型！EntityId: ${e.EntityId} HeadUiType: ` + e.HeadUiType)
+        Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 91, `未注册的头部状态UI类型！EntityId: ${e.EntityId} HeadUiType: ` + e.HeadUiType)
     }
 }
 exports.PinballBattleHeadStateManager = PinballBattleHeadStateManager;

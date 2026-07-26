@@ -66,7 +66,7 @@ class CiacconaGalModel extends ModelBase_1.ModelBase
     UpdateByServerActivityData(a, t)
     {
         var i = a.J3c;
-        i ? (this.UpdateAllChapterData(i.e4c); this.UpdateAllEndingData(i.i4c); this.UpdateProgressRewardData(i.t4c); this.X4c = this.GetActivityDataById(t); this.X4c.UpdateByServerData(i); this.X4c.UpdateEndTime(Number(MathUtils_1.MathUtils.LongToBigInt(a.xps))); this.DataUpdateMask = 4294967295) : Log_1.Log.CheckError() && Log_1.Log.Error("CiacconaGal", 74, "夏空活动服务器数据异常")
+        i ? (this.UpdateAllChapterData(i.e4c); this.UpdateAllEndingData(i.i4c); this.UpdateProgressRewardData(i.t4c); this.X4c = this.GetActivityDataById(t); this.X4c.UpdateByServerData(i); this.X4c.UpdateEndTime(Number(MathUtils_1.MathUtils.LongToBigInt(a.xps))); this.DataUpdateMask = 4294967295) : Log_1.Log.CheckError() && Log_1.Log.Error("CiacconaGal", 75, "夏空活动服务器数据异常")
     }
     UpdateAllChapterData(a)
     {

@@ -11,7 +11,7 @@ class SurvivorsRogueInputLayer extends InputLayer_1.InputLayer
 {
     GetLayerType()
     {
-        return 8
+        return 9
     }
     HandlePress(e, r)
     {

@@ -33,7 +33,7 @@ class PayShopTabItem extends CommonTabItem_1.CommonTabItem
         this.AFi = e;
         var t;
         i = ModelManager_1.ModelManager.PayShopModel.GetPayShopInfoById(e);
-        i && ((t = this.Mqp.get(e)) ? t.SetUIActive(!0) : (t = i.TabContentPath) && (i = (await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync(t; this.GetItem(6))).GetComponentByClass(UE.UIItem.StaticClass()); this.Mqp.set(e, i); i.SetUIActive(!0)))
+        i && ((t = this.Mqp.get(e)) ? t.SetUIActive(!0) : (t = i.TabContentPath) && (i = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync(t; this.GetItem(6))) && (t = i.GetComponentByClass(UE.UIItem.StaticClass()); this.Mqp.set(e, t); t.SetUIActive(!0)))
     }
     RegisterViewModule(e)
     {

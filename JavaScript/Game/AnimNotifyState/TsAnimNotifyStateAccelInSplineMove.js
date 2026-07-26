@@ -3,13 +3,13 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-Log_1 = require("../../Core/Common/Log");
+const Log_1 = require("../../Core/Common/Log");
 Vector_1 = require("../../Core/Utils/Math/Vector");
 MathUtils_1 = require("../../Core/Utils/MathUtils");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 CharacterSplineMoveComponent_1 = require("../NewWorld/Character/Common/Component/CharacterSplineMoveComponent");
-class TsAnimNotifyStateAccelInSplineMove extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateAccelInSplineMove extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -18,6 +18,7 @@ class TsAnimNotifyStateAccelInSplineMove extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
+        super.Constructor();
         this.AddSpeedMap = void 0
     }
     K2_NotifyTick(t, e, i)

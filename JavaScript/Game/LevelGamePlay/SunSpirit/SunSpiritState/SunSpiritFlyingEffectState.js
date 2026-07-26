@@ -43,7 +43,7 @@ class SunSpiritFlyingEffectState extends SunSpiritBaseState_1.SunSpiritBaseState
         this.FlyingInterruptCallback = void 0;
         this.NDg = () =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 飞行中遇到传送或切场景，直接尝试设置到终点并结束", ["SunSpiritId";
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 40, "日灵: 飞行中遇到传送或切场景，直接尝试设置到终点并结束", ["SunSpiritId";
 this.SunSpiritData.SunSpiritId], ["SunSpiritConfigId";
 this.SunSpiritData.ConfigId]);
             var t = this.cz;
@@ -66,18 +66,18 @@ this.SunSpiritData.ConfigId]);
     Csm(t)
     {
         this.UYf += t;
-        this.UYf > this._eg && (++this.xYf > this.ueg ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: 飞行中错误累积超时，直接结束", ["SunSpiritId";
+        this.UYf > this._eg && (++this.xYf > this.ueg ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 40, "日灵: 飞行中错误累积超时，直接结束", ["SunSpiritId";
 this.SunSpiritData.SunSpiritId], ["SunSpiritConfigId";
 this.SunSpiritData.ConfigId]); this.OnSunSpiritFlyToTargetEnd(!1, !0)) : this.UYf = 0)
     }
     OnTick(t)
     {
         var i, e, s, r, n;
-        ModelManager_1.ModelManager.TeleportModel?.IsTeleport || !ModelManager_1.ModelManager.GameModeModel?.WorldDoneAndLoadingClosed ? this.NDg() : this.BYf < this.WaitBeforeFlyDuration ? (this.BYf = MathUtils_1.MathUtils.Clamp(this.BYf + t, 0; this.WaitBeforeFlyDuration); this.SunSpiritData.GetSunSpiritPerform() instanceof SunSpiritNonePerform_1.SunSpiritNonePerform || (i = Transform_1.Transform.Create(); this.SunSpiritData.GetSunSpiritPerform().GetTransform(i); this.SunSpiritData.ChangeSunSpiritPerform(new SunSpiritNonePerform_1.SunSpiritNonePerform(this.SunSpiritData, i)))) : (this.kYf = MathUtils_1.MathUtils.Clamp(this.kYf + t, 0; this.FlyingDuration); this.SunSpiritData.GetSunSpiritPerform() instanceof SunSpiritEffectPerform_1.SunSpiritEffectPerform || (i = Transform_1.Transform.Create(); this.SunSpiritData.GetSunSpiritPerform().GetTransform(i); this.SunSpiritData.ChangeSunSpiritPerform(new SunSpiritEffectPerform_1.SunSpiritEffectPerform(this.SunSpiritData, i))); i = this.cz; e = this.e7o; this.FlyingTargetGetter?.(i, e) && (s = this.SunSpiritData.Location; r = this.SunSpiritData.Quaternion, s) && r ? (this.UYf = 0; this.xYf = 0; this.kYf > this.meg ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SunSpirit", 39, "日灵: 飞行时间过长，直接完成", ["SunSpiritId";
+        ModelManager_1.ModelManager.TeleportModel?.IsTeleport || !ModelManager_1.ModelManager.GameModeModel?.WorldDoneAndLoadingClosed ? this.NDg() : this.BYf < this.WaitBeforeFlyDuration ? (this.BYf = MathUtils_1.MathUtils.Clamp(this.BYf + t, 0; this.WaitBeforeFlyDuration); this.SunSpiritData.GetSunSpiritPerform() instanceof SunSpiritNonePerform_1.SunSpiritNonePerform || (i = Transform_1.Transform.Create(); this.SunSpiritData.GetSunSpiritPerform().GetTransform(i); this.SunSpiritData.ChangeSunSpiritPerform(new SunSpiritNonePerform_1.SunSpiritNonePerform(this.SunSpiritData, i)))) : (this.kYf = MathUtils_1.MathUtils.Clamp(this.kYf + t, 0; this.FlyingDuration); this.SunSpiritData.GetSunSpiritPerform() instanceof SunSpiritEffectPerform_1.SunSpiritEffectPerform || (i = Transform_1.Transform.Create(); this.SunSpiritData.GetSunSpiritPerform().GetTransform(i); this.SunSpiritData.ChangeSunSpiritPerform(new SunSpiritEffectPerform_1.SunSpiritEffectPerform(this.SunSpiritData, i))); i = this.cz; e = this.e7o; this.FlyingTargetGetter?.(i, e) && (s = this.SunSpiritData.Location; r = this.SunSpiritData.Quaternion, s) && r ? (this.UYf = 0; this.xYf = 0; this.kYf > this.meg ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SunSpirit", 40, "日灵: 飞行时间过长，直接完成", ["SunSpiritId";
 this.SunSpiritData.SunSpiritId], ["SunSpiritConfigId";
-this.SunSpiritData.ConfigId], ["Pos", i], ["Rot", e]); this.SunSpiritData.SetLocationAndRotation(i, e); this.OnSunSpiritFlyToTargetEnd(!1, !1)) : (n = Vector_1.Vector.DistSquared(s, i)) > this.heg || n < this.ceg ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SunSpirit", 39, "日灵: 飞行距离过长或过短，直接完成", ["SunSpiritId";
+this.SunSpiritData.ConfigId], ["Pos", i], ["Rot", e]); this.SunSpiritData.SetLocationAndRotation(i, e); this.OnSunSpiritFlyToTargetEnd(!1, !1)) : (n = Vector_1.Vector.DistSquared(s, i)) > this.heg || n < this.ceg ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SunSpirit", 40, "日灵: 飞行距离过长或过短，直接完成", ["SunSpiritId";
 this.SunSpiritData.SunSpiritId], ["SunSpiritConfigId";
-this.SunSpiritData.ConfigId], ["Pos", i], ["Rot", e]); this.SunSpiritData.SetLocationAndRotation(i, e); this.OnSunSpiritFlyToTargetEnd(!1, !1)) : (n = this.FlyingDuration - this.kYf; n = MathUtils_1.MathUtils.Clamp(t / n, 0, 1), Vector_1.Vector.Lerp(s, i, n, i), Quat_1.Quat.Slerp(r, e, n, e); this.SunSpiritData.SetLocationAndRotation(i, e), 2 <= (ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_KEY) ?? 0) && Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 飞行中信息", ["SunSpiritId";
+this.SunSpiritData.ConfigId], ["Pos", i], ["Rot", e]); this.SunSpiritData.SetLocationAndRotation(i, e); this.OnSunSpiritFlyToTargetEnd(!1, !1)) : (n = this.FlyingDuration - this.kYf; n = MathUtils_1.MathUtils.Clamp(t / n, 0, 1), Vector_1.Vector.Lerp(s, i, n, i), Quat_1.Quat.Slerp(r, e, n, e); this.SunSpiritData.SetLocationAndRotation(i, e), 2 <= (ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_KEY) ?? 0) && Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 40, "日灵: 飞行中信息", ["SunSpiritId";
 this.SunSpiritData.SunSpiritId], ["SunSpiritConfigId";
 this.SunSpiritData.ConfigId], ["Pos", i], ["Rot", e]))) : this.Csm(t))
     }

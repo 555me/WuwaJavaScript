@@ -243,7 +243,7 @@ this.cUu]]
         if (this.UpdateHeight = 0, 2 !== o)
         {
             h = i;
-            if (!h) return Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 77, "SDC Data Transform Fail", ["Id";
+            if (!h) return Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "SDC Data Transform Fail", ["Id";
 i.GetItemId()]), !1;
             var a = [];
             for (const _ of h.GetMainPropList()) a.push(

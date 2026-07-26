@@ -118,7 +118,7 @@ e.GetName()])
     }
     Warn(e, r, ...t)
     {
-        KscLog_1.KscLog.Warn("Skill", 85, e, r, ...t)
+        KscLog_1.KscLog.Warn("Skill", 86, e, r, ...t)
     }
 }
 exports.default = TsAnimNotifyKSCSkillBehavior;

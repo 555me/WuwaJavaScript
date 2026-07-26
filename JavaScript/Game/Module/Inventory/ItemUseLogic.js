@@ -65,7 +65,7 @@ class ItemUseLogic
 exports.ItemUseLogic = ItemUseLogic, (_a = ItemUseLogic).TryUseParameterItem = (e; r = 1) =>
 {
     var o = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(e);
-    return !!o && (0 === o.Parameters.size ? (Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 37, "使用道具失败,使用参数为空", ["ItemId", e]), !1) : (ControllerHolder_1.ControllerHolder.InventoryController.RequestItemUse(e, r), !0))
+    return !!o && (0 === o.Parameters.size ? (Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 38, "使用道具失败,使用参数为空", ["ItemId", e]), !1) : (ControllerHolder_1.ControllerHolder.InventoryController.RequestItemUse(e, r), !0))
 };
 ItemUseLogic.TryUseUiPlayItem = (e; r = 0) =>
 {
@@ -206,7 +206,7 @@ ItemUseLogic.TryUseBuffEquipItem = e =>
 {
     var r = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(e);
     if (!r) return !1;
-    if (0 === r.Parameters.size) return Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 37, "使用道具失败,使用参数为空", ["ItemId", e]), !1;
+    if (0 === r.Parameters.size) return Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 38, "使用道具失败,使用参数为空", ["ItemId", e]), !1;
     var r = ConfigManager_1.ConfigManager.BuffItemConfig;
     o = ModelManager_1.ModelManager.BuffItemModel;
     if (r.IsEquipBuffItem(e) && !o.IsEquippedBuffItem(e))

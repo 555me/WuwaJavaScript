@@ -87,7 +87,7 @@ class CommonRoleSkillBranchSwitchItem extends UiPanelBase_1.UiPanelBase
     }
     SetToggleInteractive(t)
     {
-        t || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 设置技能分支切换按钮不可交互");
+        t || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 96, "[玩法技能分支] 设置技能分支切换按钮不可交互");
         this.GetBranchToggle()?.SetSelfInteractive(t)
     }
 }

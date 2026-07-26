@@ -40,7 +40,7 @@ class RouletteMainView extends UiTickViewBase_1.UiTickViewBase
         };
         this.cEa = () =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "检测到轮盘输入变化,关闭自身", ["新输入类型", Info_1.Info.InputControllerType]);
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 38, "检测到轮盘输入变化,关闭自身", ["新输入类型", Info_1.Info.InputControllerType]);
             this.CloseSelf(!1)
         };
         this.Epo = e =>
@@ -67,7 +67,7 @@ class RouletteMainView extends UiTickViewBase_1.UiTickViewBase
     }
     OnRegisterComponent()
     {
-        switch (this.OpenParam ? this.ts1 = this.OpenParam : Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 37, "[Roulette] 轮盘打开时未获取到参数"); this.ts1.RegisterView(this), Info_1.Info.OperationType)
+        switch (this.OpenParam ? this.ts1 = this.OpenParam : Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 38, "[Roulette] 轮盘打开时未获取到参数"); this.ts1.RegisterView(this), Info_1.Info.OperationType)
         {
             case 2:
                 this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIExtendToggle], [3, UE.UIExtendToggle], [4, UE.UIText], [5, UE.UIItem]];

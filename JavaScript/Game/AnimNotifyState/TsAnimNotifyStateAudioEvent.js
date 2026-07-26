@@ -12,8 +12,9 @@ GlobalData_1 = require("../GlobalData");
 ControllerHolder_1 = require("../Manager/ControllerHolder");
 ModelManager_1 = require("../Manager/ModelManager");
 EffectUtil_1 = require("../Utils/EffectUtil");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
 DEFAULT_FADE_DURATION = 500;
-class TsAnimNotifyStateAudioEvent extends UE.KuroAnimNotifyState
+class TsAnimNotifyStateAudioEvent extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -31,6 +32,7 @@ class TsAnimNotifyStateAudioEvent extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
+        super.Constructor();
         this.NotifyDuration = 0;
         this.HandleMap = new Map
     }
@@ -40,7 +42,7 @@ class TsAnimNotifyStateAudioEvent extends UE.KuroAnimNotifyState
     }
     K2_NotifyBegin(e, i, o)
     {
-        if (this.NotifyDuration = o, !this.AudioEvent) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 56, "[Game.AnimNotifyState] 无效的 AudioEvent", ["AnimNotify";
+        if (this.NotifyDuration = o, !this.AudioEvent) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 57, "[Game.AnimNotifyState] 无效的 AudioEvent", ["AnimNotify";
 this.GetName()], ["AnimSequence", UE.KismetSystemLibrary.GetPathName(i)]), !1;
         let t = this.AudioEvent.ToAssetPathName();
         o = e.GetOuter();
@@ -77,7 +79,7 @@ this.GetName()], ["AnimSequence", UE.KismetSystemLibrary.GetPathName(i)]), !1;
             {
                 TransitionDuration: this.FadeDuration,
                 TransitionFadeCurve: this.FadeCurve
-            }); this.HandleMap.delete(o), ControllerHolder_1.ControllerHolder.GameAudioController.RemoveEvent(o, s), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 56, "[Game.AnimNotifyState] StopEvent", ["Handle", s], ["AnimNotify";
+            }); this.HandleMap.delete(o), ControllerHolder_1.ControllerHolder.GameAudioController.RemoveEvent(o, s), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 57, "[Game.AnimNotifyState] StopEvent", ["Handle", s], ["AnimNotify";
 this.GetName()], ["AnimSequence", UE.KismetSystemLibrary.GetPathName(e)], ["Owner";
 t.GetOwner()?.GetName()]); i = this.TrailingAudioEvent && (0, AudioSystem_1.parseAudioEventPath)(this.TrailingAudioEvent)) && this.PostAudioEvent(i, t, e)
         }
@@ -96,9 +98,9 @@ t.GetOwner()?.GetName()]); i = this.TrailingAudioEvent && (0, AudioSystem_1.pars
     {
         var o;
         s = e.GetOwner();
-        if (s?.IsValid()) return GlobalData_1.GlobalData.GameInstance ? void(this.Follow ? (o = ControllerHolder_1.ControllerHolder.GameAudioController.PostEvent(s, t; this.SocketName)) && (this.HandleMap.set(s, o), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 56, "[Game.AnimNotifyState] PostEvent", ["EventName", t], ["Handle", o], ["AnimNotify";
+        if (s?.IsValid()) return GlobalData_1.GlobalData.GameInstance ? void(this.Follow ? (o = ControllerHolder_1.ControllerHolder.GameAudioController.PostEvent(s, t; this.SocketName)) && (this.HandleMap.set(s, o), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 57, "[Game.AnimNotifyState] PostEvent", ["EventName", t], ["Handle", o], ["AnimNotify";
 this.GetName()], ["AnimSequence", UE.KismetSystemLibrary.GetPathName(i)], ["Owner";
-e.GetOwner()?.GetName()]) : (o = e.D_GetSocketTransform(this.SocketName), (o = AudioSystem_1.AudioSystem.PostEvent(t, o)) && (this.HandleMap.set(s, o), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 56, "[Game.AnimNotifyState] PostEvent", ["EventName", t], ["Handle", o], ["AnimNotify";
+e.GetOwner()?.GetName()]) : (o = e.D_GetSocketTransform(this.SocketName), (o = AudioSystem_1.AudioSystem.PostEvent(t, o)) && (this.HandleMap.set(s, o), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 57, "[Game.AnimNotifyState] PostEvent", ["EventName", t], ["Handle", o], ["AnimNotify";
 this.GetName()], ["AnimSequence", UE.KismetSystemLibrary.GetPathName(i)], ["Owner";
 e.GetOwner()?.GetName()]))) : (o = AudioSystem_1.AudioSystem.GetAkComponent(s,
         {

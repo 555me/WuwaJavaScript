@@ -55,7 +55,7 @@ class QuestView extends UiTickViewBase_1.UiTickViewBase
         this.Hmu = new QuestViewButton_1.QuestViewButton;
         this.$mu = new QuestViewButton_1.QuestViewButton;
         this.AH1 = new FocusModeToggle_1.FocusModeToggle;
-        this.xcv = 0;
+        this.spv = 0;
         this.Nno = !1;
         this.Ono = !1;
         this.kno = 0;
@@ -175,7 +175,7 @@ class QuestView extends UiTickViewBase_1.UiTickViewBase
             }
             this.GetItem(14).SetUIActive(!t);
             this.GetItem(12).SetUIActive(t);
-            this.GetItem(12).SetAnchorOffset(Vector2D_1.Vector2D.ZeroVector), Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 18, "任务界面是否为空", ["是否为空", t]);
+            this.GetItem(12).SetAnchorOffset(Vector2D_1.Vector2D.ZeroVector), Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 19, "任务界面是否为空", ["是否为空", t]);
             this.Ono = !t;
             this.Ono ? this.Nno && this.Oei(i.GetDefaultItem()?.QuestId) : (this.Ono = !1; this.UiViewSequence?.StopSequenceByKey("Sle"); this.GetItem(0).SetUIActive(!1))
         };
@@ -218,8 +218,8 @@ class QuestView extends UiTickViewBase_1.UiTickViewBase
         };
         this.OW1 = () =>
         {
-            this.Fno ? (QuestController_1.QuestNewController.RequestTrackQuest(this.kno, !1, 1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 18, "取消任务追踪", ["任务Id";
-this.kno]); this.Wmu(this.kno); this.eso()) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "QuestView.OnLeftButtonClick:当前处于未追踪状态，不可取消追踪", ["任务Id";
+            this.Fno ? (QuestController_1.QuestNewController.RequestTrackQuest(this.kno, !1, 1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 19, "取消任务追踪", ["任务Id";
+this.kno]); this.Wmu(this.kno); this.eso()) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "QuestView.OnLeftButtonClick:当前处于未追踪状态，不可取消追踪", ["任务Id";
 this.kno])
         };
         this.qW1 = () =>
@@ -229,7 +229,7 @@ this.kno])
             if (t)
             {
                 var i = e.GetQuestSpecialState(t);
-                switch (Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 49, "QuestView.OnClickTrack,specialState", ["specialState", i]), i)
+                switch (Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 50, "QuestView.OnClickTrack,specialState", ["specialState", i]), i)
                 {
                     case 2:
                         QuestController_1.QuestNewController.SetVideoResourceDownloadTriggerId(this.kno), ModelManager_1.ModelManager.SubPackageDownLoadModel.OpenSubPackageByQuest(this.kno);
@@ -281,27 +281,27 @@ this.kno])
                         this.Fno ? this.Wfu() : this.DH1()
                 }
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "点击追踪按钮时:找不到任务", ["任务Id";
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "点击追踪按钮时:找不到任务", ["任务Id";
 this.kno])
         };
         this.DH1 = (e = !0) =>
         {
             var t = QuestController_1.QuestNewController.RequestTrackQuest(this.kno, !0, 1);
-            switch (Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 49, "QuestView.点击追踪按钮时:发送追踪请求至后端", ["任务Id";
+            switch (Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 50, "QuestView.点击追踪按钮时:发送追踪请求至后端", ["任务Id";
 this.kno], ["追踪结果", t]), t)
             {
                 case 1:
-                    return void(Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "QuestView.点击追踪按钮时:找不到任务", ["任务Id";
+                    return void(Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "QuestView.点击追踪按钮时:找不到任务", ["任务Id";
 this.kno]));
                 case 2:
-                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 18, "QuestView.不允许强制切出", ["任务Id";
+                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 19, "QuestView.不允许强制切出", ["任务Id";
 this.kno]);
                     var i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Task_NoSwitch_Tips");
                     return void ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(i);
                 case 3:
                     return void ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("FollowQuestStepGuide");
                 case 4:
-                    return void(Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "QuestView.专注模式下不允许切换任务追踪", ["newQuestId";
+                    return void(Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "QuestView.专注模式下不允许切换任务追踪", ["newQuestId";
 this.kno]))
             }
             if (e && this.Wfu()) return;
@@ -351,13 +351,13 @@ this.kno]))
                             }), !0
                         }
                     }
-                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Quest", 18, "QuestView.点击Go按钮时:找不到任务标记id", ["任务Id";
+                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Quest", 19, "QuestView.点击Go按钮时:找不到任务标记id", ["任务Id";
 this.kno])
                 }
-                else Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "QuestView.点击Go按钮时:找不到任务节点", ["任务Id";
+                else Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "QuestView.点击Go按钮时:找不到任务节点", ["任务Id";
 this.kno])
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "QuestView.点击Go按钮时:找不到任务", ["任务Id";
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "QuestView.点击Go按钮时:找不到任务", ["任务Id";
 this.kno]);
             return !1
         };
@@ -436,7 +436,7 @@ this.xDd]]
         this.GetText(13).SetUIActive(!0);
         this.GetItem(0).SetUIActive(!1);
         this.GetItem(16).SetUIActive(!1);
-        this.GetButton(30).GetRootComponent().SetUIActive(!0), ModelManager_1.ModelManager.SubPackageDownLoadModel.UpdaterDownLoadSize(), ModelManager_1.ModelManager.SubPackageDownLoadModel.UpdaterFinishState();
+        this.GetButton(30).GetRootComponent().SetUIActive(!ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance()), ModelManager_1.ModelManager.SubPackageDownLoadModel.UpdaterDownLoadSize(), ModelManager_1.ModelManager.SubPackageDownLoadModel.UpdaterFinishState();
         this.UiViewSequence.AddSequenceStartEvent("Start"; this.OnStartSequenceEvent);
         this.UiViewSequence.AddSequenceStartEvent("ShowView"; this.OnStartSequenceEvent);
         this.UiViewSequence.AddSequenceStartEvent("Sle"; this.Jno);
@@ -450,7 +450,7 @@ this.xDd]]
         this.AH1.BindToggleCallback(this.PH1; this.xH1);
         this.AH1.Hide();
         var e = this.GetSprite(24);
-        e = (this.xcv = e?.GetHeight() ?? 0, new LogReportDefine_1.QuestViewEnterLogEvent);
+        e = (this.spv = e?.GetHeight() ?? 0, new LogReportDefine_1.QuestViewEnterLogEvent);
         ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e)
     }
     OnAfterShow()
@@ -574,7 +574,7 @@ this.xDd]]
     Wfu()
     {
         var e = this.BH1();
-        return e || (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("FollowQuestStepGuide"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 49, "QuestView.点击追踪按钮时:找不到默认的地图标记", ["任务Id";
+        return e || (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("FollowQuestStepGuide"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 50, "QuestView.点击追踪按钮时:找不到默认的地图标记", ["任务Id";
 this.kno])), e
     }
     eso()
@@ -705,7 +705,7 @@ this.kno])), e
             const i = t.GetOwner().GetComponentByClass(UE.UISpriteTransition.StaticClass());
             ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.LGUISpriteData_BaseObject, (e, t) =>
             {
-                e && e.IsValid() ? i.SetAllTransitionSprite(e) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "设置Sprite失败，图片加载失败", ["图片路径", t])
+                e && e.IsValid() ? i.SetAllTransitionSprite(e) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "设置Sprite失败，图片加载失败", ["图片路径", t])
             }, 102)
         }
     }
@@ -715,14 +715,14 @@ this.kno])), e
         e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e);
         e && e.HasBehaviorTree() ? (t.SetUIActive(!0); this.jno || (this.jno = new QuestViewStep_1.QuestViewStep(0, -1), await this.jno.CreateThenShowByActorAsync(t.GetOwner(), 1)); e = e.Tree?.GetBlackBoard()?.CreateShowData(!1), await this.jno.Update(e); this.jno.SetActive(!0)) : t.SetUIActive(!1)
     }
-    s1v(e)
+    wdv(e)
     {
         var t = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e);
         return !!t && 15 !== t.Type && !(!(t = ModelManager_1.ModelManager.QuestNewModel.GetDisplayRewardInfo(e)) || 0 === t.length)
     }
     rso(e)
     {
-        if (this.Wno.splice(0; this.Wno.length); this.s1v(e))
+        if (this.Wno.splice(0; this.Wno.length); this.wdv(e))
         {
             e = ModelManager_1.ModelManager.QuestNewModel.GetDisplayRewardInfo(e);
             const t = this.GetItem(18);
@@ -748,7 +748,7 @@ this.kno])), e
         s = this.GetSprite(24);
         o = this.GetItem(23);
         e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e);
-        e && o && s && (e.TagId ? (t = QuestTagById_1.configQuestTagById.GetConfig(e.TagId)) ? (s?.SetStretchLeft(0), s?.SetStretchRight(0), s?.SetHeight(this.xcv), (i = this.GetText(25)) && (LguiUtil_1.LguiUtil.SetLocalTextNew(i, t.Text); i.SetUIActive(!0)); o.SetUIActive(!0); e.TagId === TEMP_CYBERPUNK_TAG_ID && (s?.SetStretchLeft(TEMP_CYBERPUNK_TAG_STRETCH_LEFT), s?.SetHeight(TEMP_CYBERPUNK_TAG_HEIGHT)); this.SetSpriteByPath(t.BgSpritePath, s, !1)) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "找不到任务标签配置", ["questId", e.Id], ["TagId", e.TagId]) : o.SetUIActive(!1))
+        e && o && s && (e.TagId ? (t = QuestTagById_1.configQuestTagById.GetConfig(e.TagId)) ? (s?.SetStretchLeft(0), s?.SetStretchRight(0), s?.SetHeight(this.spv), (i = this.GetText(25)) && (LguiUtil_1.LguiUtil.SetLocalTextNew(i, t.Text); i.SetUIActive(!0)); o.SetUIActive(!0); e.TagId === TEMP_CYBERPUNK_TAG_ID && (s?.SetStretchLeft(TEMP_CYBERPUNK_TAG_STRETCH_LEFT), s?.SetHeight(TEMP_CYBERPUNK_TAG_HEIGHT)); this.SetSpriteByPath(t.BgSpritePath, s, !1)) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "找不到任务标签配置", ["questId", e.Id], ["TagId", e.TagId]) : o.SetUIActive(!1))
     }
     GetGuideUiItemAndUiItemForShowEx(e)
     {
@@ -769,7 +769,7 @@ this.kno])), e
                 }
             }
         }
-        Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 53, "聚焦引导configParams项配置有误", ["configParams", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 54, "聚焦引导configParams项配置有误", ["configParams", e])
     }
     GetGuideScrollViewToLock()
     {

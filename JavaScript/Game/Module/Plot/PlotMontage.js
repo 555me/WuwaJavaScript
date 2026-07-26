@@ -19,7 +19,7 @@ class PlotMontage
         {
             MontagePath: o.ActionMontage.Path,
             IsLoop: !1
-        }); this.tj_.add(e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 26, "NPC播放蒙太奇", ["Id", e.PbDataId], ["Montage", o.ActionMontage.Path])
+        }); this.tj_.add(e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 27, "NPC播放蒙太奇", ["Id", e.PbDataId], ["Montage", o.ActionMontage.Path])
     }
     StopAllMontage()
     {

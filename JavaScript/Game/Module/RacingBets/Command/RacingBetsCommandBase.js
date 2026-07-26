@@ -20,11 +20,11 @@ class RacingBetsCommandBase
     }
     async Execute()
     {
-        this.za1(), Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBetsDungeon", 58, "Command Start", ["CommandInfo";
+        this.za1(), Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBetsDungeon", 59, "Command Start", ["CommandInfo";
 this.LogInfo()], ["CommandIndex";
 this.CommandIndex], ["CommandType";
 this.CommandType]);
-        this.OnActive(), await this.OnExecute(), Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBetsDungeon", 58, "Command Finish", ["CommandInfo";
+        this.OnActive(), await this.OnExecute(), Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBetsDungeon", 59, "Command Finish", ["CommandInfo";
 this.LogInfo()], ["CommandIndex";
 this.CommandIndex], ["CommandType";
 this.CommandType]);

@@ -10,10 +10,10 @@ class RoguelikeAchieveViewModel
     {
         this.InstId = 0;
         this.ArchiveSlotList = [];
-        this._f0 = !1;
+        this.Cf0 = !1;
         this.Oo1 = void 0;
-        this.uf0 = -1;
-        this.cf0 = !1
+        this.pf0 = -1;
+        this.vf0 = !1
     }
     Init(e)
     {
@@ -58,11 +58,11 @@ class RoguelikeAchieveViewModel
     }
     get IsTempRecordSaved()
     {
-        return this._f0
+        return this.Cf0
     }
     set IsTempRecordSaved(e)
     {
-        this._f0 = e
+        this.Cf0 = e
     }
     get ShouldShowTempRecord()
     {
@@ -78,27 +78,27 @@ class RoguelikeAchieveViewModel
     }
     get SelectedRecordGridIndex()
     {
-        return this.uf0
+        return this.pf0
     }
     set SelectedRecordGridIndex(e)
     {
-        this.uf0 = e
+        this.pf0 = e
     }
     get IsTempRecordSelected()
     {
-        return this.cf0
+        return this.vf0
     }
     set IsTempRecordSelected(e)
     {
-        this.cf0 = e
+        this.vf0 = e
     }
     get SelectedArchiveInfoData()
     {
-        return this.cf0 ? this.TempRecordInfo : this.SelectedSlotData?.ArchiveInfoData
+        return this.vf0 ? this.TempRecordInfo : this.SelectedSlotData?.ArchiveInfoData
     }
     get SelectedSlotData()
     {
-        if (!(this.uf0 < 0)) return this.ArchiveSlotList[this.uf0]
+        if (!(this.pf0 < 0)) return this.ArchiveSlotList[this.pf0]
     }
 }
 exports.RoguelikeAchieveViewModel = RoguelikeAchieveViewModel;

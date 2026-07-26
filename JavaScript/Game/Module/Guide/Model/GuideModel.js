@@ -229,11 +229,11 @@ class GuideModel extends ModelBase_1.ModelBase
                     for ([r, o] of this.CurrentGroupMap)
                     {
                         var u = ConfigManager_1.ConfigManager.GuideConfig.GetGroup(r);
-                        if (void 0 === u) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 64, "当前引导组缓存不存在客户端配置", ["组Id", r]));
+                        if (void 0 === u) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 65, "当前引导组缓存不存在客户端配置", ["组Id", r]));
                         if (u.Priority > t.Priority) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "引导组当前缓存中存在更高优先级的引导, 不能触发新引导", ["当前组Id", e], ["高优先级组Id", r]));
-                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "新引导组优先级校验通过", ["当前组Id", r], ["新组Id", e], ["当前步骤Id", o.CurrentGuideStep?.Id], ["当前组ExcludeStepIdSet", o.BreakExcludeStepIdSet]);
+                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "新引导组优先级校验通过", ["当前组Id", r], ["新组Id", e], ["当前步骤Id", o.CurrentGuideStep?.Id], ["当前组ExcludeStepIdSet", o.BreakExcludeStepIdSet]);
                         let i = o.CurrentGuideStep?.Id ?? 0;
-                        0 === i && (i = o.StepInfoList[0]?.Id ?? 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Guide", 95, "[TryGetGuideGroup.优先级校验] 当前引导步骤为0，使用第一个步骤Id", ["当前组Id", r], ["第一个步骤Id", i]), o.BreakExcludeStepIdSet?.has(i) && s.push(r)
+                        0 === i && (i = o.StepInfoList[0]?.Id ?? 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Guide", 96, "[TryGetGuideGroup.优先级校验] 当前引导步骤为0，使用第一个步骤Id", ["当前组Id", r], ["第一个步骤Id", i]), o.BreakExcludeStepIdSet?.has(i) && s.push(r)
                     }
                     var i = t.OnlineMode;
                     if (GuideController_1.GuideController.CheckAvailableWhenOnline(i))
@@ -246,7 +246,7 @@ class GuideModel extends ModelBase_1.ModelBase
                             {
                                 if (0 < s.length)
                                     for (const h of s) this.CurrentGroupMap.get(h).Reset();
-                                this.CurrentGroupMap.delete(h), Log_1.Log.CheckInfo() && Log_1.Log.Info("Guide", 95, "当前引导组优先级低于新引导组，且配置了BreakExcludeStepId，当前引导组被重置", ["当前组Id", h], ["新组Id", e]);
+                                this.CurrentGroupMap.delete(h), Log_1.Log.CheckInfo() && Log_1.Log.Info("Guide", 96, "当前引导组优先级低于新引导组，且配置了BreakExcludeStepId，当前引导组被重置", ["当前组Id", h], ["新组Id", e]);
                                 var n = new GuideGroupInfo_1.GuideGroupInfo(e);
                                 return this.CurrentGroupMap.set(n.Id, n), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, "创建引导组数据成功", ["组Id", e]), n
                             }
@@ -254,7 +254,7 @@ class GuideModel extends ModelBase_1.ModelBase
                         }
                         else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "引导组的入队条件组不通过", ["组Id", e], ["conditionGroupId", d])
                     }
-                    else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 64, "引导组用于是否联机的情况不匹配", ["组Id", e], ["OnlineMode", i], ["是否处于联机", ModelManager_1.ModelManager.GameModeModel.IsMulti])
+                    else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 65, "引导组用于是否联机的情况不匹配", ["组Id", e], ["OnlineMode", i], ["是否处于联机", ModelManager_1.ModelManager.GameModeModel.IsMulti])
                 }
             else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "引导组服务端已记录完成且未配置为可重复完成, 不能重复执行", ["组Id", e]);
             else Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "引导组的客户端配置不存在, 无法创建", ["组Id", e])
@@ -308,12 +308,12 @@ class GuideModel extends ModelBase_1.ModelBase
     AddFocusGuideGroupToView(e)
     {
         var i, t;
-        e?.CurrentGuideStep && 4 === e.CurrentGuideStep.Config.ContentType && (i = ConfigManager_1.ConfigManager.GuideConfig.GetGuideFocus(e.CurrentGuideStep.Id)) && (i = i.ViewName; this.FocusGroupMapByView.has(i) ? (t = this.FocusGroupMapByView.get(i)).find(i => i.Id === e.Id) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 74, "尝试添加已存在的引导组到View", ["组Id", e.Id], ["View", i]) : t.push(e) : this.FocusGroupMapByView.set(i, [e]))
+        e?.CurrentGuideStep && 4 === e.CurrentGuideStep.Config.ContentType && (i = ConfigManager_1.ConfigManager.GuideConfig.GetGuideFocus(e.CurrentGuideStep.Id)) && (i = i.ViewName; this.FocusGroupMapByView.has(i) ? (t = this.FocusGroupMapByView.get(i)).find(i => i.Id === e.Id) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 75, "尝试添加已存在的引导组到View", ["组Id", e.Id], ["View", i]) : t.push(e) : this.FocusGroupMapByView.set(i, [e]))
     }
     RemoveFocusGuideGroupFromView(e)
     {
         var i, t, r;
-        e?.CurrentGuideStep && 4 === e.CurrentGuideStep.Config.ContentType && (i = ConfigManager_1.ConfigManager.GuideConfig.GetGuideFocus(e.CurrentGuideStep.Id)) && (i = i.ViewName; this.FocusGroupMapByView.has(i) ? 0 <= (r = (t = this.FocusGroupMapByView.get(i)).findIndex(i => i.Id === e.Id)) ? t.splice(r, 1) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 74, "尝试从View中移除不存在的引导组", ["组Id", e.Id], ["View", i]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 74, "尝试从不存在的View中移除引导组", ["组Id", e.Id], ["View", i]))
+        e?.CurrentGuideStep && 4 === e.CurrentGuideStep.Config.ContentType && (i = ConfigManager_1.ConfigManager.GuideConfig.GetGuideFocus(e.CurrentGuideStep.Id)) && (i = i.ViewName; this.FocusGroupMapByView.has(i) ? 0 <= (r = (t = this.FocusGroupMapByView.get(i)).findIndex(i => i.Id === e.Id)) ? t.splice(r, 1) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 75, "尝试从View中移除不存在的引导组", ["组Id", e.Id], ["View", i]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 75, "尝试从不存在的View中移除引导组", ["组Id", e.Id], ["View", i]))
     }
     FinishFocusGuideGroupOnView(i)
     {
@@ -323,7 +323,7 @@ class GuideModel extends ModelBase_1.ModelBase
             for (const t of e) this.FinishGroup(t.Id);
             this.FocusGroupMapByView.delete(i)
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 74, "尝试结束不存在的引导组", ["View", i])
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 75, "尝试结束不存在的引导组", ["View", i])
     }
     static GetAvailableDungeonIdList(i)
     {
@@ -357,23 +357,23 @@ class GuideModel extends ModelBase_1.ModelBase
     static CheckDungeonAvailableForSetDefine(i, e; t = !1)
     {
         var r = ConfigManager_1.ConfigManager.GuideConfig?.GetGuideDungeonSet(i);
-        return r ? !!this.$dC(r, e, t) : (t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[CheckDungeonAvailableForSetDefine] FALSE 类型集合不存在", ["setDefineId", i], ["dungeonId", e]), !1)
+        return r ? !!this.$dC(r, e, t) : (t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "[CheckDungeonAvailableForSetDefine] FALSE 类型集合不存在", ["setDefineId", i], ["dungeonId", e]), !1)
     }
     static $dC(i, e; t = !1)
     {
-        if (i.ExcludeIdList.includes(e)) t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[TypeSet] FALSE 引导组副本Id在排除列表中", ["组Id", i.StrId], ["副本Id", e]);
+        if (i.ExcludeIdList.includes(e)) t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "[TypeSet] FALSE 引导组副本Id在排除列表中", ["组Id", i.StrId], ["副本Id", e]);
         else
         {
-            if (i.DungeonIdList.includes(e)) return t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[TypeSet] TRUE 引导组副本Id在包含列表中", ["组Id", i.StrId], ["副本Id", e]), !0;
+            if (i.DungeonIdList.includes(e)) return t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "[TypeSet] TRUE 引导组副本Id在包含列表中", ["组Id", i.StrId], ["副本Id", e]), !0;
             var r = ConfigManager_1.ConfigManager.InstanceDungeonConfig?.GetConfig(e);
             if (r)
             {
                 for (const s of i.DungeonTypeSetList)
                 {
                     var o = ConfigManager_1.ConfigManager.GuideConfig?.GetGuideDungeonTypeSet(s);
-                    if (o && (o.InstType === r.InstType && o.InstSubType === r.InstSubType)) return t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[TypeSet] TRUE 引导组副本Id在类型集合中", ["组Id", i.StrId], ["副本Id", e], ["副本类型", r.InstType], ["副本子类型", r.InstSubType], ["类型集合Id", o.Id], ["类型集合类型", o.InstType], ["类型集合子类型", o.InstSubType]), !0
+                    if (o && (o.InstType === r.InstType && o.InstSubType === r.InstSubType)) return t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "[TypeSet] TRUE 引导组副本Id在类型集合中", ["组Id", i.StrId], ["副本Id", e], ["副本类型", r.InstType], ["副本子类型", r.InstSubType], ["类型集合Id", o.Id], ["类型集合类型", o.InstType], ["类型集合子类型", o.InstSubType]), !0
                 }
-                t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[TypeSet] FALSE 引导组副本Id在类型集合中未找到", ["组Id", i.StrId], ["副本Id", e], ["副本类型", r.InstType], ["副本子类型", r.InstSubType])
+                t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "[TypeSet] FALSE 引导组副本Id在类型集合中未找到", ["组Id", i.StrId], ["副本Id", e], ["副本类型", r.InstType], ["副本子类型", r.InstSubType])
             }
         }
         return !1

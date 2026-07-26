@@ -53,7 +53,7 @@ class BpActorController extends ControllerBase_1.ControllerBase
             this.Ovp.clear();
             this.PBC.length = 0;
             this.ABC.length = 0;
-            this._L0.clear()
+            this.VL0.clear()
         }
     }
     static SetDebugSpecialMediaSingleModeEnabled(t)
@@ -65,40 +65,40 @@ class BpActorController extends ControllerBase_1.ControllerBase
             this.Ovp.clear();
             this.PBC.length = 0;
             this.ABC.length = 0;
-            this._L0.clear();
+            this.VL0.clear();
             this.JBp = void 0;
             this.ZBp = void 0;
             this.rkp = !1;
             this.okp = !1;
-            this.ikp(), Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 79, "[BpActorController] 已开启单资源调试模式, 正在从DA直接加载固定资源")
+            this.ikp(), Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 80, "[BpActorController] 已开启单资源调试模式, 正在从DA直接加载固定资源")
         }
         else this.JBp = void 0;
-        this.ZBp = void 0, ControllerHolder_1.ControllerHolder.WorldController.ForceGarbageCollection(!0), Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 79, "[BpActorController] 已关闭单资源调试模式")
+        this.ZBp = void 0, ControllerHolder_1.ControllerHolder.WorldController.ForceGarbageCollection(!0), Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 80, "[BpActorController] 已关闭单资源调试模式")
     }
-    static g8p(t, o, r)
+    static S8p(t, o, r)
     {
-        return 0 < this.Ovp.size ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 79, "[BpActorController] DebugImmediatePlayMedia_Special: 已有视频播放中, 跳过新播放请求", ["Actor";
+        return 0 < this.Ovp.size ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 80, "[BpActorController] DebugImmediatePlayMedia_Special: 已有视频播放中, 跳过新播放请求", ["Actor";
 t.GetName()], ["DataAsset";
 o.GetName()]), !1) : this.JBp && this.ZBp ? (t.AllocatePlayerAsset(this.JBp; this.ZBp), t.Start(); this.Ovp.set(o,
         {
             MediaPlayer: this.JBp,
             MediaTexture: this.ZBp,
             Actors: new Set([t])
-        }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 79, "[BpActorController] DebugImmediatePlayMedia_Special: 立即播放", ["PbDataId", r], ["Actor";
+        }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 80, "[BpActorController] DebugImmediatePlayMedia_Special: 立即播放", ["PbDataId", r], ["Actor";
 t.GetName()], ["DataAsset";
 o.GetName()], ["ShareMediaPlayer";
 this.JBp.GetName()], ["ShareMediaTexture";
-this.ZBp.GetName()]), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("World", 79, "[BpActorController] DebugImmediatePlayMedia_Special: 固定资源尚未就绪(DA直接加载中)", ["Actor";
+this.ZBp.GetName()]), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("World", 80, "[BpActorController] DebugImmediatePlayMedia_Special: 固定资源尚未就绪(DA直接加载中)", ["Actor";
 t.GetName()]), !1)
     }
-    static f8p(t, o, r, e)
+    static M8p(t, o, r, e)
     {
         var i = this.Ovp.get(o);
-        return i && i.Actors.has(t) ? (i.Actors.delete(t); this.Ovp.delete(o), t.Stop(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 79, "[BpActorController] DebugImmediateStopMedia_Special: 立即停止, 保留固定资源", ["Actor";
+        return i && i.Actors.has(t) ? (i.Actors.delete(t); this.Ovp.delete(o), t.Stop(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 80, "[BpActorController] DebugImmediateStopMedia_Special: 立即停止, 保留固定资源", ["Actor";
 t.GetName()], ["DataAsset";
 o.GetName()], ["ShareMediaPlayer";
 this.JBp?.GetName()], ["ShareMediaTexture";
-this.ZBp?.GetName()])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 79, "[BpActorController] DebugImmediateStopMedia_Special: Actor无需停止", ["PbDataId", r], ["Actor";
+this.ZBp?.GetName()])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 80, "[BpActorController] DebugImmediateStopMedia_Special: Actor无需停止", ["PbDataId", r], ["Actor";
 t.GetName()], ["DataAsset";
 o.GetName()], ["Reason";
 e === EPendingStopReason.OutOfAOI ? "OutOfAOI" : "ManualControl"], ["IsMainPlayer", t.IsMainPlayer]), !0
@@ -125,62 +125,62 @@ e === EPendingStopReason.OutOfAOI ? "OutOfAOI" : "ManualControl"], ["IsMainPlaye
     static RegisterBpActor(t, o)
     {
         var r;
-        if (o?.IsValid()) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 79, "[BpActorController] RegisterBpActor", ["BPI_SceneBp";
-o.GetName()], ["GroupTag", t]), t.op_Equality(Media_Actor_Group) ? o ? (o.SetActorTickEnabled(!1), void this.VSa.add(o)) : void(Log_1.Log.CheckError() && Log_1.Log.Error("World", 38, "BpActorController MediaActor 只能放在Actor下实现接口")) : t.op_Equality(Media_Actor_Group_Extra) ? o ? (o.SetActorTickEnabled(!1), void this.gzl.add(o)) : void(Log_1.Log.CheckError() && Log_1.Log.Error("World", 38, "BpActorController MediaActor_Extra 只能放在Actor下实现接口")) : t.op_Equality(Media_Actor_Group_Special) ? (r = o) ? (r.SetActorTickEnabled(!1); this.RBC.add(r), void this.ikp()) : void(Log_1.Log.CheckError() && Log_1.Log.Error("World", 79, "[BpActorController] RegisterBpActor 失败: Actor类型错误")) : t.op_Equality(Scene_Capture_3To2_Group) ? (r = o) instanceof UE.BP_SceneCapture_3To2_C ? void this.pnv(r) : void(Log_1.Log.CheckError() && Log_1.Log.Error("World", 105, "[BpActorController] SceneCapture_3To2 Actor类型错误", ["SceneBpActor";
-o.GetName()])) : void(Log_1.Log.CheckError() && Log_1.Log.Error("World", 38, "SceneBp 注册失败,没有对应的处理类型"));
-        Log_1.Log.CheckError() && Log_1.Log.Error("World", 38, "BpActorController sceneBp 是空的")
+        if (o?.IsValid()) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 80, "[BpActorController] RegisterBpActor", ["BPI_SceneBp";
+o.GetName()], ["GroupTag", t]), t.op_Equality(Media_Actor_Group) ? o ? (o.SetActorTickEnabled(!1), void this.VSa.add(o)) : void(Log_1.Log.CheckError() && Log_1.Log.Error("World", 39, "BpActorController MediaActor 只能放在Actor下实现接口")) : t.op_Equality(Media_Actor_Group_Extra) ? o ? (o.SetActorTickEnabled(!1), void this.gzl.add(o)) : void(Log_1.Log.CheckError() && Log_1.Log.Error("World", 39, "BpActorController MediaActor_Extra 只能放在Actor下实现接口")) : t.op_Equality(Media_Actor_Group_Special) ? (r = o) ? (r.SetActorTickEnabled(!1); this.RBC.add(r), void this.ikp()) : void(Log_1.Log.CheckError() && Log_1.Log.Error("World", 80, "[BpActorController] RegisterBpActor 失败: Actor类型错误")) : t.op_Equality(Scene_Capture_3To2_Group) ? (r = o) instanceof UE.BP_SceneCapture_3To2_C ? void this.dsv(r) : void(Log_1.Log.CheckError() && Log_1.Log.Error("World", 106, "[BpActorController] SceneCapture_3To2 Actor类型错误", ["SceneBpActor";
+o.GetName()])) : void(Log_1.Log.CheckError() && Log_1.Log.Error("World", 39, "SceneBp 注册失败,没有对应的处理类型"));
+        Log_1.Log.CheckError() && Log_1.Log.Error("World", 39, "BpActorController sceneBp 是空的")
     }
-    static async pnv(t)
+    static async dsv(t)
     {
         var o;
         r = t.RTSoft.ToAssetPathName();
-        r && "None" !== r ? (o = await new LoadAsyncPromise_1.LoadAsyncPromise(r, UE.TextureRenderTarget2D).Promise, t.IsValid() ? o?.IsValid() ? (t.RT = o, Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 105, "[BpActorController] BP_SceneCapture_3To2_C RTSoft加载完成", ["Actor";
+        r && "None" !== r ? (o = await new LoadAsyncPromise_1.LoadAsyncPromise(r, UE.TextureRenderTarget2D).Promise, t.IsValid() ? o?.IsValid() ? (t.RT = o, Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 106, "[BpActorController] BP_SceneCapture_3To2_C RTSoft加载完成", ["Actor";
 t.GetName()], ["RTSoft", r], ["RT";
-o.GetName()])) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 105, "[BpActorController] BP_SceneCapture_3To2_C RTSoft加载失败", ["Actor";
-t.GetName()], ["RTSoft", r]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 105, "[BpActorController] RTSoft加载完成后BP_SceneCapture_3To2_C已失效", ["RTSoft", r])) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 105, "[BpActorController] BP_SceneCapture_3To2_C未配置RTSoft", ["Actor";
+o.GetName()])) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 106, "[BpActorController] BP_SceneCapture_3To2_C RTSoft加载失败", ["Actor";
+t.GetName()], ["RTSoft", r]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 106, "[BpActorController] RTSoft加载完成后BP_SceneCapture_3To2_C已失效", ["RTSoft", r])) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 106, "[BpActorController] BP_SceneCapture_3To2_C未配置RTSoft", ["Actor";
 t.GetName()])
     }
     static UnregisterBpActor(t, o)
     {
         if (o?.IsValid())
         {
-            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 38, "[BpActorController] UnregisterBpActor", ["BPI_SceneBp";
-o.GetName()], ["GroupTag", t]), t.op_Equality(Media_Actor_Group)) return o ? (this.VSa.delete(o), void(0 === this.VSa.size && this.HSa?.IsValid() && (this.HSa.Stop(); this.HSa = void 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("World", 38, "BpActorController MediaActor 移除最后一个 关掉当前"))) : void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 38, "BpActorController MediaActor 只能放在Actor下实现接口"));
-            if (t.op_Equality(Media_Actor_Group_Extra)) return o ? (this.gzl.delete(o), void(0 === this.gzl.size && this.pzl?.IsValid() && (this.pzl.Stop(); this.pzl = void 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("World", 38, "BpActorController MediaActor_Extra 移除最后一个 关掉当前"))) : void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 38, "BpActorController MediaActor_Extra 只能放在Actor下实现接口"));
+            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 39, "[BpActorController] UnregisterBpActor", ["BPI_SceneBp";
+o.GetName()], ["GroupTag", t]), t.op_Equality(Media_Actor_Group)) return o ? (this.VSa.delete(o), void(0 === this.VSa.size && this.HSa?.IsValid() && (this.HSa.Stop(); this.HSa = void 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("World", 39, "BpActorController MediaActor 移除最后一个 关掉当前"))) : void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 39, "BpActorController MediaActor 只能放在Actor下实现接口"));
+            if (t.op_Equality(Media_Actor_Group_Extra)) return o ? (this.gzl.delete(o), void(0 === this.gzl.size && this.pzl?.IsValid() && (this.pzl.Stop(); this.pzl = void 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("World", 39, "BpActorController MediaActor_Extra 移除最后一个 关掉当前"))) : void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 39, "BpActorController MediaActor_Extra 只能放在Actor下实现接口"));
             if (t.op_Equality(Media_Actor_Group_Special))
             {
                 var r = o;
                 if (r)
                 {
                     this.RBC.delete(r);
-                    var e = this.pU0(r);
+                    var e = this.YU0(r);
                     i = r.MediaPlayDataAsset;
                     a = i ? this.Ovp.get(i) : void 0;
-                    if (a?.Actors.delete(r) ?? !1 ? (0 !== a.Actors.size && !r.IsMainPlayer || (this.Ovp.delete(i); this._L0.add(r)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 79, "[BpActorController] UnregisterBpActor: 清理Special Actor播放状态", ["Actor";
+                    if (a?.Actors.delete(r) ?? !1 ? (0 !== a.Actors.size && !r.IsMainPlayer || (this.Ovp.delete(i); this.VL0.add(r)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 80, "[BpActorController] UnregisterBpActor: 清理Special Actor播放状态", ["Actor";
 r.GetName()], ["DataAsset", i?.GetName()], ["IsMainPlayer", r.IsMainPlayer], ["移除待播放", e.PendingPlayRemoved], ["移除待停止", e.PendingCloseRemoved], ["资源组剩余Actor数量", a.Actors.size], ["资源组已移除";
-0 === a.Actors.size || r.IsMainPlayer])) : (e.PendingPlayRemoved || e.PendingCloseRemoved) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 79, "[BpActorController] UnregisterBpActor: 清理Special Actor待处理队列", ["Actor";
+0 === a.Actors.size || r.IsMainPlayer])) : (e.PendingPlayRemoved || e.PendingCloseRemoved) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 80, "[BpActorController] UnregisterBpActor: 清理Special Actor待处理队列", ["Actor";
 r.GetName()], ["DataAsset", i?.GetName()], ["IsMainPlayer", r.IsMainPlayer], ["移除待播放", e.PendingPlayRemoved], ["移除待停止", e.PendingCloseRemoved]); 0 === this.RBC.size)
                     {
                         for (const l of this.Ovp.values())
-                            for (const s of l.Actors) s?.IsValid() && (s.Stop(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("World", 79, "[BpActorController] UnregisterBpActor: ActiveResourceGroups移除最后一个时, 停止所有正在Play的Actor", ["Actor", s?.GetName()], ["DataAsset", s.MediaPlayDataAsset?.GetName()], ["IsMainPlayer", s.IsMainPlayer]);
+                            for (const s of l.Actors) s?.IsValid() && (s.Stop(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("World", 80, "[BpActorController] UnregisterBpActor: ActiveResourceGroups移除最后一个时, 停止所有正在Play的Actor", ["Actor", s?.GetName()], ["DataAsset", s.MediaPlayDataAsset?.GetName()], ["IsMainPlayer", s.IsMainPlayer]);
                         this.Ovp.clear();
                         this.PBC.length = 0;
                         this.ABC.length = 0;
-                        this._L0.clear();
+                        this.VL0.clear();
                         this.LBC.length = 0;
                         this.bBC.length = 0;
                         this.rkp = !1;
-                        this.okp = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 79, "[BpActorController] UnregisterBpActor: RegisterMediaActors_Special移除最后一个时, 清空所有资源引用")
+                        this.okp = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 80, "[BpActorController] UnregisterBpActor: RegisterMediaActors_Special移除最后一个时, 清空所有资源引用")
                     }
                 }
-                else Log_1.Log.CheckError() && Log_1.Log.Error("World", 79, "[BpActorController] UnregisterBpActor失败: Actor类型错误", ["SceneBpActor";
+                else Log_1.Log.CheckError() && Log_1.Log.Error("World", 80, "[BpActorController] UnregisterBpActor失败: Actor类型错误", ["SceneBpActor";
 o.GetName()], ["GroupTag", t])
             }
-            else t.op_Equality(Scene_Capture_3To2_Group) || Log_1.Log.CheckError() && Log_1.Log.Error("World", 38, "SceneBp 反注册失败,没有对应的处理类型")
+            else t.op_Equality(Scene_Capture_3To2_Group) || Log_1.Log.CheckError() && Log_1.Log.Error("World", 39, "SceneBp 反注册失败,没有对应的处理类型")
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("World", 38, "BpActorController sceneBp 是空的")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("World", 39, "BpActorController sceneBp 是空的")
     }
-    static pU0(t)
+    static YU0(t)
     {
         var o = this.PBC.indexOf(t);
         r = -1 !== o;
@@ -206,23 +206,23 @@ o.GetName()], ["GroupTag", t])
     }
     static PendingPlayMedia_Special(t, o)
     {
-        if (!t?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("World", 79, "[BpActorController] PendingPlayMedia_Special失败: Actor无效", ["PbDataId", o], ["Actor", t?.GetName()]), !1;
-        if (!this.RBC.has(t)) return Log_1.Log.CheckError() && Log_1.Log.Error("World", 79, "[BpActorController] PendingPlayMedia_Special失败: Actor未注册", ["PbDataId", o], ["Actor";
+        if (!t?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("World", 80, "[BpActorController] PendingPlayMedia_Special失败: Actor无效", ["PbDataId", o], ["Actor", t?.GetName()]), !1;
+        if (!this.RBC.has(t)) return Log_1.Log.CheckError() && Log_1.Log.Error("World", 80, "[BpActorController] PendingPlayMedia_Special失败: Actor未注册", ["PbDataId", o], ["Actor";
 t.GetName()], ["DataAsset", t.MediaPlayDataAsset?.GetName()], ["IsMainPlayer", t.IsMainPlayer]), !1;
         var r = t.MediaPlayDataAsset;
-        if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("World", 79, "[BpActorController] PendingPlayMedia_Special失败: Actor没有MediaPlayDataAsset", ["PbDataId", o], ["Actor";
+        if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("World", 80, "[BpActorController] PendingPlayMedia_Special失败: Actor没有MediaPlayDataAsset", ["PbDataId", o], ["Actor";
 t.GetName()], ["IsMainPlayer", t.IsMainPlayer]), !1;
         var e;
         i = this.Ovp.get(r);
-        if (i?.Actors.has(t)) - 1 !== (e = this.ABC.indexOf(t)) ? (this.ABC.splice(e, 1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 79, "[BpActorController] PendingPlayMedia_Special成功: Actor已在播放中, 取消待停止请求", ["PbDataId", o], ["Actor";
+        if (i?.Actors.has(t)) - 1 !== (e = this.ABC.indexOf(t)) ? (this.ABC.splice(e, 1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 80, "[BpActorController] PendingPlayMedia_Special成功: Actor已在播放中, 取消待停止请求", ["PbDataId", o], ["Actor";
 t.GetName()], ["DataAsset";
-r.GetName()], ["IsMainPlayer", t.IsMainPlayer])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 79, "[BpActorController] PendingPlayMedia_Special忽略: Actor已在播放中", ["PbDataId", o], ["Actor";
+r.GetName()], ["IsMainPlayer", t.IsMainPlayer])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 80, "[BpActorController] PendingPlayMedia_Special忽略: Actor已在播放中", ["PbDataId", o], ["Actor";
 t.GetName()], ["DataAsset";
 r.GetName()], ["IsMainPlayer", t.IsMainPlayer]);
         else
         {
-            if (this.DebugSpecialMediaSingleModeEnabled) return this.g8p(t, r, o);
-            this.PBC.includes(t) || (this.PBC.push(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 79, "[BpActorController] PendingPlayMedia_Special成功: 播放请求已入队等待分帧执行", ["PbDataId", o], ["Actor";
+            if (this.DebugSpecialMediaSingleModeEnabled) return this.S8p(t, r, o);
+            this.PBC.includes(t) || (this.PBC.push(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 80, "[BpActorController] PendingPlayMedia_Special成功: 播放请求已入队等待分帧执行", ["PbDataId", o], ["Actor";
 t.GetName()], ["DataAsset";
 r.GetName()], ["已有资源组", i ? "是" : "否"]))
         }
@@ -230,23 +230,23 @@ r.GetName()], ["已有资源组", i ? "是" : "否"]))
     }
     static PendingStopMedia_Special(t, o; r = EPendingStopReason.ManualControl)
     {
-        if (!t?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("World", 79, "[BpActorController] PendingStopMedia_Special失败: Actor无效", ["PbDataId", o], ["Actor", t?.GetName()]), !1;
+        if (!t?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("World", 80, "[BpActorController] PendingStopMedia_Special失败: Actor无效", ["PbDataId", o], ["Actor", t?.GetName()]), !1;
         var e = t.MediaPlayDataAsset;
         if (e)
         {
-            if (this.DebugSpecialMediaSingleModeEnabled) return this.f8p(t, e, o, r);
+            if (this.DebugSpecialMediaSingleModeEnabled) return this.M8p(t, e, o, r);
             var i = this.Ovp.get(e);
-            i && i.Actors.has(t) ? this.ABC.includes(t) || (this.ABC.push(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 79, "[BpActorController] PendingStopMedia_Special成功: 停止请求已入队等待分帧执行", ["PbDataId", o], ["Actor";
+            i && i.Actors.has(t) ? this.ABC.includes(t) || (this.ABC.push(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 80, "[BpActorController] PendingStopMedia_Special成功: 停止请求已入队等待分帧执行", ["PbDataId", o], ["Actor";
 t.GetName()], ["DataAsset";
 e.GetName()], ["Reason";
-r === EPendingStopReason.OutOfAOI ? "OutOfAOI" : "ManualControl"])) : -1 !== (i = this.PBC.indexOf(t)) ? (this.PBC.splice(i, 1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 79, "[BpActorController] PendingStopMedia_Special成功: Actor尚未播放, 取消待播放请求", ["PbDataId", o], ["Actor";
+r === EPendingStopReason.OutOfAOI ? "OutOfAOI" : "ManualControl"])) : -1 !== (i = this.PBC.indexOf(t)) ? (this.PBC.splice(i, 1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 80, "[BpActorController] PendingStopMedia_Special成功: Actor尚未播放, 取消待播放请求", ["PbDataId", o], ["Actor";
 t.GetName()], ["DataAsset";
 e.GetName()], ["Reason";
-r === EPendingStopReason.OutOfAOI ? "OutOfAOI" : "ManualControl"])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 79, "[BpActorController] PendingStopMedia_Special失败: Actor无需停止", ["PbDataId", o], ["Actor";
+r === EPendingStopReason.OutOfAOI ? "OutOfAOI" : "ManualControl"])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 80, "[BpActorController] PendingStopMedia_Special失败: Actor无需停止", ["PbDataId", o], ["Actor";
 t.GetName()], ["DataAsset";
 e.GetName()], ["IsMainPlayer", t.IsMainPlayer])
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 79, "[BpActorController] PendingStopMedia_Special失败: Actor没有MediaPlayDataAsset", ["PbDataId", o], ["Actor";
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 80, "[BpActorController] PendingStopMedia_Special失败: Actor没有MediaPlayDataAsset", ["PbDataId", o], ["Actor";
 t.GetName()], ["IsMainPlayer", t.IsMainPlayer]);
         return !0
     }
@@ -261,9 +261,9 @@ t.GetName()], ["IsMainPlayer", t.IsMainPlayer]);
                 if (this.okp = !1; this.rkp = !0, r)
                 {
                     if (this.DebugSpecialMediaSingleModeEnabled) t = 0 < r.MediaPlayerArray.Num() ? r.MediaPlayerArray.Get(0) : void 0;
-                    o = 0 < r.MediaTextureArray.Num() ? r.MediaTextureArray.Get(0) : void 0, t && o ? (this.JBp = t; this.ZBp = o, Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 79, "[BpActorController] TryLoadSpecialMediaActorAsset: 单资源调试模式, 已从DA直接加载固定资源", ["DebugFixedMediaPlayer";
+                    o = 0 < r.MediaTextureArray.Num() ? r.MediaTextureArray.Get(0) : void 0, t && o ? (this.JBp = t; this.ZBp = o, Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 80, "[BpActorController] TryLoadSpecialMediaActorAsset: 单资源调试模式, 已从DA直接加载固定资源", ["DebugFixedMediaPlayer";
 t.GetName()], ["DebugFixedMediaTexture";
-o.GetName()])) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 79, "[BpActorController] TryLoadSpecialMediaActorAsset: 单资源调试模式, DA中没有可用的Player或Texture", ["MediaPlayerArrayNum", r.MediaPlayerArray.Num()], ["MediaTextureArrayNum", r.MediaTextureArray.Num()]);
+o.GetName()])) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 80, "[BpActorController] TryLoadSpecialMediaActorAsset: 单资源调试模式, DA中没有可用的Player或Texture", ["MediaPlayerArrayNum", r.MediaPlayerArray.Num()], ["MediaTextureArrayNum", r.MediaTextureArray.Num()]);
                     else if (0 === this.LBC.length)
                         for (let t = 0; t < r.MediaPlayerArray.Num(); t++)
                         {
@@ -273,7 +273,7 @@ o.GetName()])) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 79, "[BpActo
                             this.bBC.push(i)
                         }
                 }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("World", 79, "[BpActorController] LoadAsset失败: MediaAssetPool 加载失败")
+            else Log_1.Log.CheckError() && Log_1.Log.Error("World", 80, "[BpActorController] LoadAsset失败: MediaAssetPool 加载失败")
         }
     }
     static OXf()
@@ -318,68 +318,68 @@ o.GetName()])) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 79, "[BpActo
                 this.WSa === MEDIA_ACTOR_Extra_CHECKFRAME_PLAY && this.lo_()
             }
         }
-        0 < this.RBC.size && (this.DebugSpecialMediaDisabled || this.rkp && (this.w9p(); this.m8_++; this.m8_ >= MEDIA_ACTOR_SPECIAL_FRAMES_PER_ACTION) && (this.m8_ = 0; this.DBC()))
+        0 < this.RBC.size && (this.DebugSpecialMediaDisabled || this.rkp && (this.D9p(); this.m8_++; this.m8_ >= MEDIA_ACTOR_SPECIAL_FRAMES_PER_ACTION) && (this.m8_ = 0; this.DBC()))
     }
-    static w9p()
+    static D9p()
     {
         var t, o, r, e;
         i = ControllerHolder_1.ControllerHolder.CameraController.MainModel.CameraLocation;
         for ([t, o] of this.Ovp)
-            for (const a of o.Actors) a?.IsValid() && ((r = Vector_1.Vector.Create()).FromUeVector(a.D_K2_GetActorLocation()); r = Vector_1.Vector.Dist(i, r); e = this.C7f(a)) && e < r && !this.ABC.includes(a) && (this.PendingStopMedia_Special(a, void 0, EPendingStopReason.OutOfAOI), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("World", 79, "[BpActorController] CheckMediaActor_Special_OutOfAOI: Actor超出AOI范围, 停止播放", ["Actor";
+            for (const a of o.Actors) a?.IsValid() && ((r = Vector_1.Vector.Create()).FromUeVector(a.D_K2_GetActorLocation()); r = Vector_1.Vector.Dist(i, r); e = this.C7f(a)) && e < r && !this.ABC.includes(a) && (this.PendingStopMedia_Special(a, void 0, EPendingStopReason.OutOfAOI), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("World", 80, "[BpActorController] CheckMediaActor_Special_OutOfAOI: Actor超出AOI范围, 停止播放", ["Actor";
 a.GetName()], ["DataAsset", t?.GetName()], ["Distance", r], ["AoiRange", e], ["IsMainPlayer", a.IsMainPlayer])
     }
-    static b9p(t)
+    static x9p(t)
     {
         var o, r;
         return !!t?.IsValid() && (o = ControllerHolder_1.ControllerHolder.CameraController.MainModel.CameraLocation, (r = Vector_1.Vector.Create()).FromUeVector(t.D_K2_GetActorLocation()); o = Vector_1.Vector.Dist(o, r), !(r = this.C7f(t)) || o <= r)
     }
-    static uL0()
+    static HL0()
     {
-        for (const t of this._L0) t?.IsValid() || this._L0.delete(t);
-        return 0 < this._L0.size
+        for (const t of this.VL0) t?.IsValid() || this.VL0.delete(t);
+        return 0 < this.VL0.size
     }
     static DBC()
     {
         let t = void 0;
         var o, r, e, i;
-        0 < this.ABC.length ? (t = this.ABC.shift())?.IsValid() && (o = t.MediaPlayDataAsset) && (r = this.Ovp.get(o)) && (r.Actors.delete(t); 0 === r.Actors.size ? (this.Ovp.delete(o); this._L0.add(t), t.Stop(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 79, "[BpActorController] ProcessMediaActorOneAction: 资源组无Actor, 停止播放(资源将在回调中释放)", ["Actor";
-t.GetName()], ["DataAsset", o?.GetName()], ["ShareMediaPlayer", r.MediaPlayer?.GetName()], ["ShareMediaTexture", r.MediaTexture?.GetName()], ["IsMainPlayer", t.IsMainPlayer])) : (t.Stop(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 79, "[BpActorController] ProcessMediaActorOneAction: 资源组仍有其他Actor", ["Actor";
-t.GetName()], ["DataAsset", o?.GetName()], ["ShareMediaPlayer", r.MediaPlayer?.GetName()], ["ShareMediaTexture", r.MediaTexture?.GetName()], ["剩余Actor数量", r.Actors.size], ["IsMainPlayer", t.IsMainPlayer]))) : 0 < this.PBC.length && (t = this.PBC.shift())?.IsValid() && (this.RBC.has(t) ? (o = t.MediaPlayDataAsset) && (this.b9p(t) ? (r = this.Ovp.get(o)) ? r.Actors.has(t) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 79, "[BpActorController] ProcessMediaActorOneAction: Actor已在资源组中, 跳过重复播放", ["Actor";
-t.GetName()], ["DataAsset", o?.GetName()], ["IsMainPlayer", t.IsMainPlayer]) : (t.AllocatePlayerAsset(r.MediaPlayer, r.MediaTexture); t.IsMainPlayer = !1, t.Start(), r.Actors.add(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 79, "[BpActorController] ProcessMediaActorOneAction: 复用已有资源组", ["Actor";
-t.GetName()], ["DataAsset", o?.GetName()], ["ShareMediaPlayer", r.MediaPlayer?.GetName()], ["ShareMediaTexture", r.MediaTexture?.GetName()], ["资源组Actor数量", r.Actors.size], ["IsMainPlayer", t.IsMainPlayer])) : this.Ovp.size >= MEDIA_ACTOR_SPECIAL_MAX_ACTIVE ? Log_1.Log.CheckError() && Log_1.Log.Error("World", 79, "[BpActorController] ProcessMediaActorOneAction: 资源组已满, 无法分配新资源", ["Actor";
+        0 < this.ABC.length ? (t = this.ABC.shift())?.IsValid() && (o = t.MediaPlayDataAsset) && (r = this.Ovp.get(o)) && (r.Actors.delete(t); 0 === r.Actors.size ? (this.Ovp.delete(o); this.VL0.add(t), t.Stop(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 80, "[BpActorController] ProcessMediaActorOneAction: 资源组无Actor, 停止播放(资源将在回调中释放)", ["Actor";
+t.GetName()], ["DataAsset", o?.GetName()], ["ShareMediaPlayer", r.MediaPlayer?.GetName()], ["ShareMediaTexture", r.MediaTexture?.GetName()], ["IsMainPlayer", t.IsMainPlayer])) : (t.Stop(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 80, "[BpActorController] ProcessMediaActorOneAction: 资源组仍有其他Actor", ["Actor";
+t.GetName()], ["DataAsset", o?.GetName()], ["ShareMediaPlayer", r.MediaPlayer?.GetName()], ["ShareMediaTexture", r.MediaTexture?.GetName()], ["剩余Actor数量", r.Actors.size], ["IsMainPlayer", t.IsMainPlayer]))) : 0 < this.PBC.length && (t = this.PBC.shift())?.IsValid() && (this.RBC.has(t) ? (o = t.MediaPlayDataAsset) && (this.x9p(t) ? (r = this.Ovp.get(o)) ? r.Actors.has(t) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 80, "[BpActorController] ProcessMediaActorOneAction: Actor已在资源组中, 跳过重复播放", ["Actor";
+t.GetName()], ["DataAsset", o?.GetName()], ["IsMainPlayer", t.IsMainPlayer]) : (t.AllocatePlayerAsset(r.MediaPlayer, r.MediaTexture); t.IsMainPlayer = !1, t.Start(), r.Actors.add(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 80, "[BpActorController] ProcessMediaActorOneAction: 复用已有资源组", ["Actor";
+t.GetName()], ["DataAsset", o?.GetName()], ["ShareMediaPlayer", r.MediaPlayer?.GetName()], ["ShareMediaTexture", r.MediaTexture?.GetName()], ["资源组Actor数量", r.Actors.size], ["IsMainPlayer", t.IsMainPlayer])) : this.Ovp.size >= MEDIA_ACTOR_SPECIAL_MAX_ACTIVE ? Log_1.Log.CheckError() && Log_1.Log.Error("World", 80, "[BpActorController] ProcessMediaActorOneAction: 资源组已满, 无法分配新资源", ["Actor";
 t.GetName()], ["DataAsset", o?.GetName()], ["当前资源组数量";
-this.Ovp.size], ["最大资源组数量", MEDIA_ACTOR_SPECIAL_MAX_ACTIVE], ["IsMainPlayer", t.IsMainPlayer]) : 0 !== this.LBC.length && 0 !== this.bBC.length || !this.uL0() ? this.xBC(t) && (r = t.ShareMediaPlayer; e = t.ShareMediaTexture, r) && e && (i = {
+this.Ovp.size], ["最大资源组数量", MEDIA_ACTOR_SPECIAL_MAX_ACTIVE], ["IsMainPlayer", t.IsMainPlayer]) : 0 !== this.LBC.length && 0 !== this.bBC.length || !this.HL0() ? this.xBC(t) && (r = t.ShareMediaPlayer; e = t.ShareMediaTexture, r) && e && (i = {
             MediaPlayer: r,
             MediaTexture: e,
             Actors: new Set([t])
-        }; this.Ovp.set(o, i); t.IsMainPlayer = !0, t.Start(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("World", 79, "[BpActorController] ProcessMediaActorOneAction: 创建新资源组", ["Actor";
+        }; this.Ovp.set(o, i); t.IsMainPlayer = !0, t.Start(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("World", 80, "[BpActorController] ProcessMediaActorOneAction: 创建新资源组", ["Actor";
 t.GetName()], ["DataAsset", o?.GetName()], ["ShareMediaPlayer", r?.GetName()], ["ShareMediaTexture", e?.GetName()], ["当前资源组数量";
-this.Ovp.size], ["IsMainPlayer", t.IsMainPlayer]) : (this.PBC.push(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 79, "[BpActorController] ProcessMediaActorOneAction: 资源正在异步释放中, 延后播放请求", ["Actor";
+this.Ovp.size], ["IsMainPlayer", t.IsMainPlayer]) : (this.PBC.push(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 80, "[BpActorController] ProcessMediaActorOneAction: 资源正在异步释放中, 延后播放请求", ["Actor";
 t.GetName()], ["DataAsset", o?.GetName()], ["PendingReleaseCount";
-this._L0.size], ["AvailableMediaPlayerPool";
+this.VL0.size], ["AvailableMediaPlayerPool";
 this.LBC.length], ["AvailableMediaTexturePool";
-this.bBC.length])) : (this.PBC.push(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 79, "[BpActorController] ProcessMediaActorOneAction: Actor不在AOI内, 跳过本次播放, 等待下次检查", ["Actor";
+this.bBC.length])) : (this.PBC.push(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 80, "[BpActorController] ProcessMediaActorOneAction: Actor不在AOI内, 跳过本次播放, 等待下次检查", ["Actor";
 t.GetName()], ["DataAsset";
-o.GetName()]))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 79, "[BpActorController] ProcessMediaActorOneAction: Actor已反注册, 跳过待播放请求", ["Actor";
+o.GetName()]))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 80, "[BpActorController] ProcessMediaActorOneAction: Actor已反注册, 跳过待播放请求", ["Actor";
 t.GetName()], ["DataAsset", t.MediaPlayDataAsset?.GetName()], ["IsMainPlayer", t.IsMainPlayer]))
     }
     static xBC(t)
     {
         var o, r;
-        return 0 === this.LBC.length || 0 === this.bBC.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("World", 79, "[BpActorController] AllocateToMediaPlayActor失败: 没有可用的资源", ["AvailableMediaPlayerPool";
+        return 0 === this.LBC.length || 0 === this.bBC.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("World", 80, "[BpActorController] AllocateToMediaPlayActor失败: 没有可用的资源", ["AvailableMediaPlayerPool";
 this.LBC.length], ["AvailableMediaTexturePool";
-this.bBC.length]), !1) : (o = this.LBC.pop(), (r = this.bBC.pop()).SetMediaPlayer(o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 79, "[BpActorController] AllocateToMediaPlayActor", ["Actor";
+this.bBC.length]), !1) : (o = this.LBC.pop(), (r = this.bBC.pop()).SetMediaPlayer(o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 80, "[BpActorController] AllocateToMediaPlayActor", ["Actor";
 t.GetName()], ["DataAsset", t.MediaPlayDataAsset?.GetName()], ["ShareMediaPlayer", o?.GetName()], ["ShareMediaTexture", r?.GetName()], ["IsMainPlayer", t.IsMainPlayer]), t.AllocatePlayerAsset(o, r), !0)
     }
     static ReleaseFromMediaPlayActor(t)
     {
         var o, r, e, i;
         a = t;
-        a?.IsValid() ? (this._L0.delete(a); o = a.ShareMediaPlayer; r = a.ShareMediaTexture; e = a.MediaPlayDataAsset, o && r ? this.DebugSpecialMediaSingleModeEnabled ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 79, "[BpActorController] ShouldDebugSkipRelease: 不释放固定资源", ["Actor";
-a.GetName()], ["DataAsset", a.MediaPlayDataAsset?.GetName()], ["ShareMediaPlayer", a.ShareMediaPlayer?.GetName()], ["ShareMediaTexture", a.ShareMediaTexture?.GetName()], ["IsMainPlayer", a.IsMainPlayer]) : (i = e ? this.Ovp.get(e) : void 0)?.MediaPlayer === o && i.MediaTexture === r ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 79, "[BpActorController] ReleaseFromMediaPlayActor: 资源组仍存在, 不释放资源(还在被其他Actor复用)", ["Actor";
-a.GetName()], ["DataAsset", e?.GetName()], ["ShareMediaPlayer", o?.GetName()], ["ShareMediaTexture", r?.GetName()], ["IsMainPlayer", a.IsMainPlayer]) : (this.LBC.push(o); this.bBC.push(r); r.SetMediaPlayer(void 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 79, "[BpActorController] ReleaseFromMediaPlayActor: 资源已释放回池", ["Actor";
-a.GetName()], ["DataAsset", e?.GetName()], ["ShareMediaPlayer", o?.GetName()], ["ShareMediaTexture", r?.GetName()], ["IsMainPlayer", a.IsMainPlayer])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 79, "[BpActorController] ReleaseFromMediaPlayActor失败: player或texture为空", ["Actor";
-a.GetName()], ["DataAsset", e?.GetName()], ["ShareMediaPlayer", o?.GetName()], ["ShareMediaTexture", r?.GetName()], ["IsMainPlayer", a.IsMainPlayer])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 79, "[BpActorController] ReleaseFromMediaPlayActor失败: sceneBpActor类型错误", ["SceneBpActor";
+        a?.IsValid() ? (this.VL0.delete(a); o = a.ShareMediaPlayer; r = a.ShareMediaTexture; e = a.MediaPlayDataAsset, o && r ? this.DebugSpecialMediaSingleModeEnabled ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 80, "[BpActorController] ShouldDebugSkipRelease: 不释放固定资源", ["Actor";
+a.GetName()], ["DataAsset", a.MediaPlayDataAsset?.GetName()], ["ShareMediaPlayer", a.ShareMediaPlayer?.GetName()], ["ShareMediaTexture", a.ShareMediaTexture?.GetName()], ["IsMainPlayer", a.IsMainPlayer]) : (i = e ? this.Ovp.get(e) : void 0)?.MediaPlayer === o && i.MediaTexture === r ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 80, "[BpActorController] ReleaseFromMediaPlayActor: 资源组仍存在, 不释放资源(还在被其他Actor复用)", ["Actor";
+a.GetName()], ["DataAsset", e?.GetName()], ["ShareMediaPlayer", o?.GetName()], ["ShareMediaTexture", r?.GetName()], ["IsMainPlayer", a.IsMainPlayer]) : (this.LBC.push(o); this.bBC.push(r); r.SetMediaPlayer(void 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 80, "[BpActorController] ReleaseFromMediaPlayActor: 资源已释放回池", ["Actor";
+a.GetName()], ["DataAsset", e?.GetName()], ["ShareMediaPlayer", o?.GetName()], ["ShareMediaTexture", r?.GetName()], ["IsMainPlayer", a.IsMainPlayer])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 80, "[BpActorController] ReleaseFromMediaPlayActor失败: player或texture为空", ["Actor";
+a.GetName()], ["DataAsset", e?.GetName()], ["ShareMediaPlayer", o?.GetName()], ["ShareMediaTexture", r?.GetName()], ["IsMainPlayer", a.IsMainPlayer])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 80, "[BpActorController] ReleaseFromMediaPlayActor失败: sceneBpActor类型错误", ["SceneBpActor";
 t.GetName()])
     }
     static C7f(t)
@@ -407,7 +407,7 @@ t.GetName()])
                 i = (a.FromUeVector(i.D_K2_GetActorLocation()), Vector_1.Vector.Dist(e, a));
                 i < o && !this.p7f(l) && (o = i; t = l)
             }
-            t?.IsValid() && this.HSa === t ? (r = this.C7f(t)) && r + AOI_OFFSET < o && (this.HSa.Stop(); this.HSa = void 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("World", 38, "BpActorController MediaActor 超出Aoi 关掉当前") : (this.HSa.Stop(); this.HSa = void 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 38, "BpActorController MediaActor 要切换新的或不可见 关掉当前"))
+            t?.IsValid() && this.HSa === t ? (r = this.C7f(t)) && r + AOI_OFFSET < o && (this.HSa.Stop(); this.HSa = void 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("World", 39, "BpActorController MediaActor 超出Aoi 关掉当前") : (this.HSa.Stop(); this.HSa = void 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 39, "BpActorController MediaActor 要切换新的或不可见 关掉当前"))
         }
     }
     static ao_()
@@ -425,7 +425,7 @@ t.GetName()])
                 i = (a.FromUeVector(i.D_K2_GetActorLocation()), Vector_1.Vector.DistSquared(e, a));
                 i < o && !this.p7f(l) && (o = i; t = l)
             }
-            t?.IsValid() && (o = Math.sqrt(o); r = this.C7f(t)) && r > o && (t.Start(); this.HSa = t, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("World", 38, "BpActorController MediaActor 当前可见并距离小于AOI 开始播放")
+            t?.IsValid() && (o = Math.sqrt(o); r = this.C7f(t)) && r > o && (t.Start(); this.HSa = t, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("World", 39, "BpActorController MediaActor 当前可见并距离小于AOI 开始播放")
         }
     }
     static ho_()
@@ -443,7 +443,7 @@ t.GetName()])
                 i = (a.FromUeVector(i.D_K2_GetActorLocation()), Vector_1.Vector.Dist(e, a));
                 i < o && !this.p7f(l) && (o = i; t = l)
             }
-            t?.IsValid() && this.pzl === t ? (r = this.C7f(t)) && r + AOI_OFFSET < o && (this.pzl.Stop(); this.pzl = void 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("World", 38, "BpActorController MediaActor Extra 超出Aoi 关掉当前") : (this.pzl.Stop(); this.pzl = void 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 38, "BpActorController MediaActor Extra 要切换新的或不可见 关掉当前"))
+            t?.IsValid() && this.pzl === t ? (r = this.C7f(t)) && r + AOI_OFFSET < o && (this.pzl.Stop(); this.pzl = void 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("World", 39, "BpActorController MediaActor Extra 超出Aoi 关掉当前") : (this.pzl.Stop(); this.pzl = void 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 39, "BpActorController MediaActor Extra 要切换新的或不可见 关掉当前"))
         }
     }
     static lo_()
@@ -461,7 +461,7 @@ t.GetName()])
                 i = (a.FromUeVector(i.D_K2_GetActorLocation()), Vector_1.Vector.DistSquared(e, a));
                 i < o && !this.p7f(l) && (o = i; t = l)
             }
-            t?.IsValid() && (o = Math.sqrt(o); r = this.C7f(t)) && r > o && (t.Start(); this.pzl = t, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("World", 38, "BpActorController MediaActor Extra 当前可见并距离小于AOI 开始播放")
+            t?.IsValid() && (o = Math.sqrt(o); r = this.C7f(t)) && r > o && (t.Start(); this.pzl = t, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("World", 39, "BpActorController MediaActor Extra 当前可见并距离小于AOI 开始播放")
         }
     }
 }(exports.BpActorController = BpActorController).DebugMediaDisabled = !1;
@@ -483,7 +483,7 @@ BpActorController.RBC = new Set;
 BpActorController.Ovp = new Map;
 BpActorController.PBC = new Array;
 BpActorController.ABC = new Array;
-BpActorController._L0 = new Set;
+BpActorController.VL0 = new Set;
 BpActorController.m8_ = 0;
 BpActorController.zag = t =>
 {

@@ -54,7 +54,7 @@ class GameplayCueEffect extends GameplayCueMagnitude_1.GameplayCueMagnitude
     OnInit()
     {
         super.OnInit();
-        this.IsInstant && 0 !== this.CueConfig.Magni && Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 28, "瞬间型Buff特效不能应用特效幅度，因为瞬间型Buff特效依赖特效自身管理生命周期", ["BuffId";
+        this.IsInstant && 0 !== this.CueConfig.Magni && Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 29, "瞬间型Buff特效不能应用特效幅度，因为瞬间型Buff特效依赖特效自身管理生命周期", ["BuffId";
 this.BuffId], ["CueId";
 this.CueConfig.Id]);
         var t = Vector_1.Vector.Create(this.CueConfig.Location.X; this.CueConfig.Location.Y; this.CueConfig.Location.Z);
@@ -167,7 +167,7 @@ this.CueConfig.Id]);
                 var s = e.Get(t);
                 if (s instanceof UE.SkeletalMeshComponent && s.GetName() === this.CueConfig.CompName) return s
             }
-            Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 28, "Cue信息错误！或者无法找到合适的组件", ["CueId";
+            Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 29, "Cue信息错误！或者无法找到合适的组件", ["CueId";
 this.CueConfig.Id])
         }
     }

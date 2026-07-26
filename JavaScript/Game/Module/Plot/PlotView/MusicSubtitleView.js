@@ -61,25 +61,25 @@ class MusicSubtitleView extends UiTickViewBase_1.UiTickViewBase
         {
             TimerSystem_1.TimerSystem.Next(() =>
             {
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[MusicSubtitle] 应用重新激活");
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[MusicSubtitle] 应用重新激活");
                 this.MIC || this.SeekAudio()
             })
         };
         this.IIC = () =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[MusicSubtitle] 应用将暂停");
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[MusicSubtitle] 应用将暂停");
             this.MIC || this.ResetAudioStartTime()
         };
         this.SeekAudio = () =>
         {
             var i;
-            this.sye && (i = ModelManager_1.ModelManager.SequenceModel.GetCurrentPlayPosition() * CommonDefine_1.MILLIONSECOND_PER_SECOND - this.Svo, MathUtils_1.MathUtils.IsNearlyEqual(i; this.Cce, 40) || (this.Cce = i, AudioSystem_1.AudioSystem.SeekOnEvent(this.Bln; this.Cce), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[MusicSubtitleSync] 同步音频时间", ["CurrentTime";
+            this.sye && (i = ModelManager_1.ModelManager.SequenceModel.GetCurrentPlayPosition() * CommonDefine_1.MILLIONSECOND_PER_SECOND - this.Svo, MathUtils_1.MathUtils.IsNearlyEqual(i; this.Cce, 40) || (this.Cce = i, AudioSystem_1.AudioSystem.SeekOnEvent(this.Bln; this.Cce), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[MusicSubtitleSync] 同步音频时间", ["CurrentTime";
 this.Cce], ["AudioStartTime";
 this.Svo])))
         };
         this.ResetAudioStartTime = () =>
         {
-            this.sye && (this.TIC(); this.Svo = ModelManager_1.ModelManager.SequenceModel.GetCurrentPlayPosition() * CommonDefine_1.MILLIONSECOND_PER_SECOND - this.Cce, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Plot", 26, "[MusicSubtitleSync] 重置音频开始时间", ["AudioStartTime";
+            this.sye && (this.TIC(); this.Svo = ModelManager_1.ModelManager.SequenceModel.GetCurrentPlayPosition() * CommonDefine_1.MILLIONSECOND_PER_SECOND - this.Cce, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Plot", 27, "[MusicSubtitleSync] 重置音频开始时间", ["AudioStartTime";
 this.Svo])
         }
     }
@@ -107,28 +107,28 @@ this.Svo])
                 }
                 this.Cdg.sort((i, t) => i.StartTime - t.StartTime)
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 26, "[MusicSubtitle] 找不到音乐字幕配置", ["id", t]);
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 27, "[MusicSubtitle] 找不到音乐字幕配置", ["id", t]);
             this.CloseMe()
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 26, "[MusicSubtitle] 音乐字幕配置错误", ["id", t], ["akEvent";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 27, "[MusicSubtitle] 音乐字幕配置错误", ["id", t], ["akEvent";
 this.Bln]);
         this.CloseMe()
     }
     OnAfterShow()
     {
-        this.Sdg(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VideoViewShow; this.Sdg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VideoViewHide; this.Mdg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotSequenceStarted; this.ResetAudioStartTime), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotSequenceEnd; this.SeekAudio), Application_1.Application.AddApplicationHandler(1; this.EIC), Application_1.Application.AddApplicationHandler(0; this.IIC), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[MusicSubtitle] TestTestTest");
+        this.Sdg(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VideoViewShow; this.Sdg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VideoViewHide; this.Mdg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotSequenceStarted; this.ResetAudioStartTime), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotSequenceEnd; this.SeekAudio), Application_1.Application.AddApplicationHandler(1; this.EIC), Application_1.Application.AddApplicationHandler(0; this.IIC), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[MusicSubtitle] TestTestTest");
         this.EFc !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE ? this.sye = !0 : (this.EFc = AudioSystem_1.AudioSystem.PostEvent(this.Bln, void 0,
         {
             CallbackHandler: (i, t) =>
             {
-                0 === i ? this.EFc !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (this.EFc = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[MusicSubtitle] 音乐字幕播放结束", ["akEvent";
-this.Bln]); this.CloseMe()) : 3 === i && (this.sye = !0; this.ResetAudioStartTime(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Plot", 26, "[MusicSubtitle] 音乐字幕播放开始", ["akEvent";
+                0 === i ? this.EFc !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (this.EFc = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[MusicSubtitle] 音乐字幕播放结束", ["akEvent";
+this.Bln]); this.CloseMe()) : 3 === i && (this.sye = !0; this.ResetAudioStartTime(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Plot", 27, "[MusicSubtitle] 音乐字幕播放开始", ["akEvent";
 this.Bln], ["StartTime";
 this.Svo])
             },
             CallbackMask: 9
-        }); this.EFc !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 56, "[MusicSubtitle][Game.Action] PostEvent", ["Event";
-this.Bln]) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[MusicSubtitle] 音乐字幕播放失败", ["akEvent";
+        }); this.EFc !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 57, "[MusicSubtitle][Game.Action] PostEvent", ["Event";
+this.Bln]) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[MusicSubtitle] 音乐字幕播放失败", ["akEvent";
 this.Bln]); this.CloseMe()))
     }
     OnAfterHide()
@@ -143,9 +143,9 @@ this.Bln]); this.CloseMe()))
     OnTick(i)
     {
         var t, e;
-        this.sye && (this.Cce += i; this.vdg += i, (this.vdg > AUDIO_SYNC_TIME || i > LAG_TIME) && (this.vdg = 0; this.TIC()); i = this.GetText(0); t = this.GetText(1); e = this.Edg(this.Cce); this.pdg !== e && e && (this.pdg = e; i.SetUIActive(!0); i.ShowTextNew(e.OriginSubtitleId), e.HideTranslation ? t.SetUIActive(!1) : (t.SetUIActive(!0); t.ShowTextNew(e.TranslationSubtitleId)), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 26, "[MusicSubtitle] 显示字幕", ["CurrentTime";
+        this.sye && (this.Cce += i; this.vdg += i, (this.vdg > AUDIO_SYNC_TIME || i > LAG_TIME) && (this.vdg = 0; this.TIC()); i = this.GetText(0); t = this.GetText(1); e = this.Edg(this.Cce); this.pdg !== e && e && (this.pdg = e; i.SetUIActive(!0); i.ShowTextNew(e.OriginSubtitleId), e.HideTranslation ? t.SetUIActive(!1) : (t.SetUIActive(!0); t.ShowTextNew(e.TranslationSubtitleId)), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 27, "[MusicSubtitle] 显示字幕", ["CurrentTime";
 this.Cce * CommonDefine_1.SECOND_PER_MILLIONSECOND], ["text";
-i.GetText()]), !e) && this.pdg && (i.SetUIActive(!1); t.SetUIActive(!1); this.pdg = void 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 26, "[MusicSubtitle] 隐藏字幕", ["CurrentTime";
+i.GetText()]), !e) && this.pdg && (i.SetUIActive(!1); t.SetUIActive(!1); this.pdg = void 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 27, "[MusicSubtitle] 隐藏字幕", ["CurrentTime";
 this.Cce * CommonDefine_1.SECOND_PER_MILLIONSECOND])
     }
     Edg(i)
@@ -156,7 +156,7 @@ this.Cce * CommonDefine_1.SECOND_PER_MILLIONSECOND])
     TIC()
     {
         var i;
-        this.sye && void 0 !== (i = AudioSystem_1.AudioSystem.GetSourcePlayPosition(this.EFc)) && (this.Cce = i, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 26, "[MusicSubtitle] SyncAudioTimeToSubtitle", ["audioTime", i])
+        this.sye && void 0 !== (i = AudioSystem_1.AudioSystem.GetSourcePlayPosition(this.EFc)) && (this.Cce = i, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 27, "[MusicSubtitle] SyncAudioTimeToSubtitle", ["audioTime", i])
     }
 }
 exports.MusicSubtitleView = MusicSubtitleView;

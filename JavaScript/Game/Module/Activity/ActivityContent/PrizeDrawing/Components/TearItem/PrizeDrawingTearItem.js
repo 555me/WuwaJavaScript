@@ -52,7 +52,7 @@ class PrizeDrawingTearItemSingle extends(exports.PrizeDrawingTearItemBase = Priz
     async OnBeforeStartAsync()
     {
         var e, i;
-        !this.RewardList || this.RewardList.length <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 90, "一番赏刮奖卡传入奖励数据为空！") : (i = 1 === (e = this.RewardList[0]).Times && 0 !== e.Rare; this.GetText(4)?.SetText("x" + e.Count); this.GetText(2)?.SetText("x" + e.Times), await Promise.all([this.SetItemIconAsync(this.GetTexture(0), e.ItemId);
+        !this.RewardList || this.RewardList.length <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 91, "一番赏刮奖卡传入奖励数据为空！") : (i = 1 === (e = this.RewardList[0]).Times && 0 !== e.Rare; this.GetText(4)?.SetText("x" + e.Count); this.GetText(2)?.SetText("x" + e.Times), await Promise.all([this.SetItemIconAsync(this.GetTexture(0), e.ItemId);
 this.SetTextureAsync(this.RareIdToTexPath(e.Rare, i); this.GetTexture(5))]))
     }
 }
@@ -66,7 +66,7 @@ class PrizeDrawingTearItemDouble extends PrizeDrawingTearItemBase
     async OnBeforeStartAsync()
     {
         var e, i;
-        !this.RewardList || this.RewardList.length <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 90, "一番赏刮奖卡传入奖励数据为空！") : (e = this.RewardList[0]; i = this.RewardList[1]; this.GetText(7)?.SetText("x" + e.Count); this.GetText(2)?.SetText("x" + e.Times); this.GetText(8)?.SetText("x" + i.Count); this.GetText(5)?.SetText("x" + i.Times), await Promise.all([this.SetItemIconAsync(this.GetTexture(0), e.ItemId);
+        !this.RewardList || this.RewardList.length <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 91, "一番赏刮奖卡传入奖励数据为空！") : (e = this.RewardList[0]; i = this.RewardList[1]; this.GetText(7)?.SetText("x" + e.Count); this.GetText(2)?.SetText("x" + e.Times); this.GetText(8)?.SetText("x" + i.Count); this.GetText(5)?.SetText("x" + i.Times), await Promise.all([this.SetItemIconAsync(this.GetTexture(0), e.ItemId);
 this.SetTextureAsync(this.RareIdToTexPath(e.Rare); this.GetTexture(9));
 this.SetItemIconAsync(this.GetTexture(3), i.ItemId);
 this.SetTextureAsync(this.RareIdToTexPath(i.Rare); this.GetTexture(10))]))

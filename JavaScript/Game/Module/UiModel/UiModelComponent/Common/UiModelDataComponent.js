@@ -60,7 +60,7 @@ let UiModelDataComponent = class UiModelDataComponent extends UiModelComponentBa
         else
         {
             if (this.yne === e) return !1;
-            this.yne = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("UiComponent", 58, "设置Ui模型显隐", ["ModelUseWay";
+            this.yne = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("UiComponent", 59, "设置Ui模型显隐", ["ModelUseWay";
 this.Owner.UseWay], ["Visible", e]);
             this.Owner.OnVisibleChange(e)
         }

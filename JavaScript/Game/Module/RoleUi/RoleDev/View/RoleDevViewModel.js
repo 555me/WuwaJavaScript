@@ -32,7 +32,7 @@ class RoleDevViewModel
         this.byd.length = 0;
         var e, t;
         o = ConfigManager_1.ConfigManager.RoleDevConfig.GetAllRoleDevProsListConfig();
-        for (const a of o) 6 !== a.TypeId && 0 !== a.TypeId && (e = RoleDevUtils_1.RoleDevUtils.IsProspectTimeValid(a.Id); t = RoleDevUtils_1.RoleDevUtils.IsGachaValid(a.GachaId), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("RoleDev", 88, "角色配置信息", ["roleId", a.Id], ["typeId", a.TypeId], ["gachaId", a.GachaId], ["isForecastValid", e], ["isGachaValid", t]);
+        for (const a of o) 6 !== a.TypeId && 0 !== a.TypeId && (e = RoleDevUtils_1.RoleDevUtils.IsProspectTimeValid(a.Id); t = RoleDevUtils_1.RoleDevUtils.IsGachaValid(a.GachaId), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("RoleDev", 89, "角色配置信息", ["roleId", a.Id], ["typeId", a.TypeId], ["gachaId", a.GachaId], ["isForecastValid", e], ["isGachaValid", t]);
         o = o.filter(e =>
         {
             var t;

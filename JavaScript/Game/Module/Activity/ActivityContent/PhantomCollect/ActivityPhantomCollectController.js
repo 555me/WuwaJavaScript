@@ -23,16 +23,16 @@ class ActivityPhantomCollectController extends ActivityControllerBase_1.Activity
         {
             ActivityPhantomCollectController.ActivityId = t.w6n;
             var e = ActivityPhantomCollectController.GetCurrentActivityDataById();
-            e ? t.oMs ? (e.UpadatePhantomCollectReward(t.oMs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhantomCollectUpdate, t.oMs.h5n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ActivityPhantomCollectController.ActivityId)) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 34, "声骇收集活动数据更新错误:", ["ActivityId:", t.w6n]) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 34, "声骇收集活动数据更新错误，没有活动数据:", ["ActivityId:", t.w6n])
+            e ? t.oMs ? (e.UpadatePhantomCollectReward(t.oMs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhantomCollectUpdate, t.oMs.h5n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ActivityPhantomCollectController.ActivityId)) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 35, "声骇收集活动数据更新错误:", ["ActivityId:", t.w6n]) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 35, "声骇收集活动数据更新错误，没有活动数据:", ["ActivityId:", t.w6n])
         }
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(16267; this.OnPhantomCollectUpdateNotify)
+        Net_1.Net.Register(23347; this.OnPhantomCollectUpdateNotify)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(16267)
+        Net_1.Net.UnRegister(23347)
     }
     OnGetActivityResource(t)
     {
@@ -60,9 +60,9 @@ class ActivityPhantomCollectController extends ActivityControllerBase_1.Activity
     static async PhantomCollectRewardReceiveRequest(t)
     {
         var e = new Protocol_1.Aki.Protocol.k$n;
-        e = (e.h5n = t; e.w6n = ActivityPhantomCollectController.ActivityId, await Net_1.Net.CallAsync(29618, e));
+        e = (e.h5n = t; e.w6n = ActivityPhantomCollectController.ActivityId, await Net_1.Net.CallAsync(24335, e));
         if (e)
-            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29618);
+            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24335);
             else
             {
                 e = ActivityPhantomCollectController.GetCurrentActivityDataById();

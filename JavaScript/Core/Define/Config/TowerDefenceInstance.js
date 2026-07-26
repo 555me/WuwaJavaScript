@@ -32,6 +32,10 @@ class TowerDefenceInstance
     {
         return this.difficulty()
     }
+    get BossRush()
+    {
+        return this.bossrush()
+    }
     get SortId()
     {
         return this.sortid()
@@ -106,9 +110,14 @@ class TowerDefenceInstance
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    sortid()
+    bossrush()
     {
         var t = this.J7.__offset(this.z7, 14);
+        return !!t && !!this.J7.readInt8(this.z7 + t)
+    }
+    sortid()
+    {
+        var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     GetOptionalbuffAt(t)
@@ -117,58 +126,58 @@ class TowerDefenceInstance
     }
     optionalbuff(t)
     {
-        var i = this.J7.__offset(this.z7, 16);
+        var i = this.J7.__offset(this.z7, 18);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     optionalbuffLength()
     {
-        var t = this.J7.__offset(this.z7, 16);
+        var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     optionalbuffArray()
     {
-        var t = this.J7.__offset(this.z7, 16);
+        var t = this.J7.__offset(this.z7, 18);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     openday()
     {
-        var t = this.J7.__offset(this.z7, 18);
+        var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     condition()
     {
-        var t = this.J7.__offset(this.z7, 20);
+        var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     rewardid()
     {
-        var t = this.J7.__offset(this.z7, 22);
+        var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     rewardscore()
     {
-        var t = this.J7.__offset(this.z7, 24);
+        var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     levelrewarddesc(t)
     {
-        var i = this.J7.__offset(this.z7, 26);
+        var i = this.J7.__offset(this.z7, 28);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     baseentityid()
     {
-        var t = this.J7.__offset(this.z7, 28);
+        var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     unlockscorelimit()
     {
-        var t = this.J7.__offset(this.z7, 30);
+        var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     isdifficult()
     {
-        var t = this.J7.__offset(this.z7, 32);
+        var t = this.J7.__offset(this.z7, 34);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
 }

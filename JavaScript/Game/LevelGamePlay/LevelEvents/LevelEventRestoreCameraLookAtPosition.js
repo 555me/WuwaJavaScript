@@ -16,7 +16,7 @@ class LevelEventRestoreCameraLookAtPosition extends LevelGeneralBase_1.LevelEven
     }
     ExecuteNew(e, o)
     {
-        this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraLookAt] LevelEventRestoreCameraLookAtPosition Start"), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera?.LogicComponent?.ExitCameraGuide();
+        this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraLookAt] LevelEventRestoreCameraLookAtPosition Start"), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera?.LogicComponent?.ExitCameraGuide();
         this.FinishExecute(!0)
     }
     ExecuteInGm(e, o)

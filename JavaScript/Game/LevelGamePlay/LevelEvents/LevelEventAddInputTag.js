@@ -41,7 +41,7 @@ class LevelEventAddInputTag extends LevelGeneralBase_1.LevelEventBase
                     break;
                 case IAction_1.ELimitPlayOperation.AllowMoveNew:
                     ControllerHolder_1.ControllerHolder.InputController.SetMoveControlEnabled(n.Type.Forward, n.Type.Back, n.Type.Left, n.Type.Right);
-                    e = "FightInputRoot.FightInput.AxisInput.MoveInput", o?.Valid && (o.GetComponent(222)?.AddTag(477750727), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Test", 29, "[LevelEventAddInputTag.ExecuteNew] AddTag 禁止冲刺");
+                    e = "FightInputRoot.FightInput.AxisInput.MoveInput", o?.Valid && (o.GetComponent(222)?.AddTag(477750727), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Test", 30, "[LevelEventAddInputTag.ExecuteNew] AddTag 禁止冲刺");
                     break;
                 case IAction_1.ELimitPlayOperation.AllowUi:
                     e = "UiInputRoot";
@@ -53,7 +53,7 @@ class LevelEventAddInputTag extends LevelGeneralBase_1.LevelEventBase
                     e = "BlockAllInputTag";
                     break;
                 default:
-                    return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 24, "没有定义ELimitPlayOperation对应什么InputTag!", ["ELimitPlayOperation", n.Type]))
+                    return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 25, "没有定义ELimitPlayOperation对应什么InputTag!", ["ELimitPlayOperation", n.Type]))
             }
             LevelEventLockInputState_1.LevelEventLockInputState.IsLockInput() ? (LevelEventLockInputState_1.LevelEventLockInputState.InputTagNames.push(e), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag()) : (ModelManager_1.ModelManager.InputDistributeModel.SetInputDistributeTag(e), LevelEventLockInputState_1.LevelEventLockInputState.Lock([e]))
         }

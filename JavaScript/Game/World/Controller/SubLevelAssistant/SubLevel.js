@@ -58,7 +58,7 @@ this.Path]);
     }
     async SetLevelVisible(e, i; t = !0)
     {
-        this.Level && this.Level.IsLevelLoaded() ? (t && 1 === this.LoadState && await this.LoadPromise.Promise; this.DependOnBeginPlayLogic ? await this.zz1(this.Level, e, i) : await this.Jz1(e, i)) : Log_1.Log.CheckError() && Log_1.Log.Error("GameMode", 18, "SetLevelVisible:失败,Level未加载完毕", ["path";
+        this.Level && this.Level.IsLevelLoaded() ? (t && 1 === this.LoadState && await this.LoadPromise.Promise; this.DependOnBeginPlayLogic ? await this.zz1(this.Level, e, i) : await this.Jz1(e, i)) : Log_1.Log.CheckError() && Log_1.Log.Error("GameMode", 19, "SetLevelVisible:失败,Level未加载完毕", ["path";
 this.Path], ["LinkId";
 this.LinkId], ["bVisible", e], ["reason", i])
     }
@@ -67,7 +67,7 @@ this.LinkId], ["bVisible", e], ["reason", i])
         var s = e.IsLevelVisible();
         if (s !== i)
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameMode", 18, "SetLevelVisibleWithBeginPlay:开始", ["path";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameMode", 19, "SetLevelVisibleWithBeginPlay:开始", ["path";
 this.Path], ["LinkId";
 this.LinkId], ["bVisible", i], ["reason", t]);
             const a = new CustomPromise_1.CustomPromise;
@@ -78,7 +78,7 @@ this.LinkId], ["bVisible", i], ["reason", t]);
             o = i ? e.OnLevelShown : e.OnLevelHidden;
             o.Add(s);
             e.SetShouldBeVisible(i), await a.Promise, o.Remove(s);
-            this.Yz1 = i, Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameMode", 18, "SetLevelVisibleWithBeginPlay:结束", ["path";
+            this.Yz1 = i, Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameMode", 19, "SetLevelVisibleWithBeginPlay:结束", ["path";
 this.Path], ["LinkId";
 this.LinkId], ["bVisible", i], ["reason", t])
         }
@@ -86,11 +86,11 @@ this.LinkId], ["bVisible", i], ["reason", t])
     async Jz1(e, i)
     {
         var t;
-        this.Yz1 !== e && (this.Yz1 = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameMode", 18, "SetLevelVisibleNoBeginPlay:开始", ["path";
+        this.Yz1 !== e && (this.Yz1 = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameMode", 19, "SetLevelVisibleNoBeginPlay:开始", ["path";
 this.Path], ["LinkId";
-this.LinkId], ["bVisible", e], ["reason", i]); t = UE.KuroSubLevelVisibleSubsystem.GetSubSystem(GlobalData_1.GlobalData.GameInstance); this.Pd1 = new CustomPromise_1.CustomPromise; t = t.SetLevelActorsVisible(this.LinkId, e; this.xd1), await this.Pd1.Promise, t || Log_1.Log.CheckError() && Log_1.Log.Error("GameMode", 18, "SetLevelVisibleNoBeginPlay:失败,Actors为空", ["path";
+this.LinkId], ["bVisible", e], ["reason", i]); t = UE.KuroSubLevelVisibleSubsystem.GetSubSystem(GlobalData_1.GlobalData.GameInstance); this.Pd1 = new CustomPromise_1.CustomPromise; t = t.SetLevelActorsVisible(this.LinkId, e; this.xd1), await this.Pd1.Promise, t || Log_1.Log.CheckError() && Log_1.Log.Error("GameMode", 19, "SetLevelVisibleNoBeginPlay:失败,Actors为空", ["path";
 this.Path], ["LinkId";
-this.LinkId], ["bVisible", e], ["reason", i]), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("GameMode", 18, "SetLevelVisibleNoBeginPlay:结束", ["path";
+this.LinkId], ["bVisible", e], ["reason", i]), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("GameMode", 19, "SetLevelVisibleNoBeginPlay:结束", ["path";
 this.Path], ["LinkId";
 this.LinkId], ["bVisible", e], ["reason", i])
     }

@@ -89,7 +89,7 @@ let BaseExploreComponent = class BaseExploreComponent extends EntityComponent_1.
         return this.ActorComponent = this.Entity.GetComponent(1);
         this.SkillComponent = this.Entity.GetComponent(44);
         this.TagComponent = this.Entity.GetComponent(222);
-        this.CheckDisableComponent() ? this.Disable("CheckDisableComponent") : Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79; this.LogKey + "OnExploreComponentStart", ["ClientEntityId";
+        this.CheckDisableComponent() ? this.Disable("CheckDisableComponent") : Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80; this.LogKey + "OnExploreComponentStart", ["ClientEntityId";
 this.Entity.Id], ["PendingHighlightSkill", !!this.PendingHighlightSkill]), !0
     }
     CheckDisableComponent()
@@ -106,18 +106,18 @@ this.Entity.Id], ["PendingHighlightSkill", !!this.PendingHighlightSkill]), !0
     }
     OnExploreComponentEnable(t)
     {
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79; this.LogKey + "OnExploreComponentEnable", ["EntityId";
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80; this.LogKey + "OnExploreComponentEnable", ["EntityId";
 this.Entity.Id], ["ExploreComponentEnabled";
 this.ExploreComponentEnabled], ["Reason", t]), !this.ExploreComponentEnabled && (ModelManager_1.ModelManager.ExploreModel.RegisterExploreComponent(this); this.ExploreComponentEnabled = !0; this.InitHighlightHandle(), !0)
     }
     OnExploreComponentDisable(t)
     {
-        if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79; this.LogKey + "OnExploreComponentDisable", ["EntityId";
+        if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80; this.LogKey + "OnExploreComponentDisable", ["EntityId";
 this.Entity.Id], ["ExploreComponentEnabled";
 this.ExploreComponentEnabled], ["Reason", t]), !this.ExploreComponentEnabled) return !1;
         this.InteractingTarget?.ChangeHookPointState(0);
-        t = ModelManager_1.ModelManager.ExploreModel?.ActiveCompositeSession;
-        return t?.EnterSent && !this.IsHookEndByInterrupt ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79; this.LogKey + "OnExploreComponentDisable: 复合技能流程中, 跳过SendHookEndRequest, 等待终止技能发送", ["CompositeName", t.Config.Name]) : this.SendHookEndRequest(this.InteractingTarget);
+        t = ModelManager_1.ModelManager.ExploreModel.CompositeExploreSkillSession.ActiveCompositeSession;
+        return t?.EnterSent && !this.IsHookEndByInterrupt ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80; this.LogKey + "OnExploreComponentDisable: 复合技能流程中, 跳过SendHookEndRequest, 等待终止技能发送", ["CompositeName", t.Config.Name]) : this.SendHookEndRequest(this.InteractingTarget);
         this.InteractingTarget = void 0;
         this.CancelLockTarget("OnExploreComponentDisable", !0), !(this.ExploreComponentEnabled = !1)
     }
@@ -125,20 +125,22 @@ this.ExploreComponentEnabled], ["Reason", t]), !this.ExploreComponentEnabled) re
     {}
     OnDetectedTargetChanged(t)
     {}
+    ClearDetectedTarget(t)
+    {}
     ForceLockTarget(t, e)
     {
-        return t?.Valid ? t === this.InteractingTarget ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 79; this.LogKey + "锁定目标失败, 锁定目标和当前正在交互的目标相同", ["Reason", e]), !1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79; this.LogKey + "锁定目标", ["TargetEntityConfigId", t?.EntityConfigId], ["Reason", e]); this.IsLockingTarget = !0; this.FocusTargetLegalExceptSkill = !0; this.SetFocusTarget(t, !0), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 79; this.LogKey + "锁定目标失败, 钩锁点实体不合法", ["EntityConfigId", t?.EntityConfigId], ["Reason", e]), !1)
+        return t?.Valid ? t === this.InteractingTarget ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 80; this.LogKey + "锁定目标失败, 锁定目标和当前正在交互的目标相同", ["Reason", e]), !1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80; this.LogKey + "锁定目标", ["TargetEntityConfigId", t?.EntityConfigId], ["Reason", e]); this.IsLockingTarget = !0; this.FocusTargetLegalExceptSkill = !0; this.SetFocusTarget(t, !0), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 80; this.LogKey + "锁定目标失败, 钩锁点实体不合法", ["EntityConfigId", t?.EntityConfigId], ["Reason", e]), !1)
     }
     CancelLockTarget(t, e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79; this.LogKey + "取消目标锁定", ["Reason", t]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80; this.LogKey + "取消目标锁定", ["Reason", t]);
         this.IsLockingTarget = !1, e && this.SetFocusTarget(void 0)
     }
     SetFocusTarget(t; e = !0)
     {
         var i = this.FocusTarget;
         this.FocusTargetLegal = !!t?.Valid && e;
-        this.FocusTarget = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79; this.LogKey + "设置当前焦距目标", ["TargetEntityConfigId", t?.EntityConfigId], ["TargetLegal", !!t?.Valid && e], ["Type", t?.Valid ? t.GetHookInteractType() : "None"]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ExploreComponentTargetChanged);
+        this.FocusTarget = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80; this.LogKey + "设置当前焦距目标", ["TargetEntityConfigId", t?.EntityConfigId], ["TargetLegal", !!t?.Valid && e], ["Type", t?.Valid ? t.GetHookInteractType() : "None"]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ExploreComponentTargetChanged);
         this.OnDetectedTargetChanged(i)
     }
     GetInteractingTargetLocation()
@@ -147,22 +149,22 @@ this.ExploreComponentEnabled], ["Reason", t]), !this.ExploreComponentEnabled) re
     }
     InitHighlightHandle()
     {
-        this.HighlightLogic ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79; this.LogKey + "高亮模块已经完成初始化", ["ClientEntityId";
+        this.HighlightLogic ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80; this.LogKey + "高亮模块已经完成初始化", ["ClientEntityId";
 this.Entity.Id]) : (this.HighlightLogic = new HighlightExploreSkillLogic_1.HighlightExploreSkillLogic; this.HighlightLogic.Init(this); this.PendingHighlightSkill?.(); this.PendingHighlightSkill = void 0)
     }
     ShowHighlightExploreSkill(t, e, i, o, s, r, h)
     {
-        this.HighlightLogic ? this.HighlightLogic.ShowHighlightExploreSkill(t, e, i, o, s, r, h) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 79; this.LogKey + "尝试高亮探索技能时, 组件还未初始化完成, 缓存高亮操作, 考虑修改配置", ["ClientEntityId";
+        this.HighlightLogic ? this.HighlightLogic.ShowHighlightExploreSkill(t, e, i, o, s, r, h) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 80; this.LogKey + "尝试高亮探索技能时, 组件还未初始化完成, 缓存高亮操作, 考虑修改配置", ["ClientEntityId";
 this.Entity.Id], ["ExploreToolId", t], ["Duration", e]); this.PendingHighlightSkill = () =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79; this.LogKey + "执行缓存的高亮操作", ["ClientEntityId";
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80; this.LogKey + "执行缓存的高亮操作", ["ClientEntityId";
 this.Entity.Id], ["ExploreToolId", t], ["Duration", e]);
             this.ShowHighlightExploreSkill(t, e, i, o, s, r, h)
         })
     }
     HideHighlightExploreSkill()
     {
-        this.HighlightLogic ? this.HighlightLogic.HideHighlightExploreSkill() : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 79; this.LogKey + "尝试取消探索技能高亮时, 组件还未初始化完成, 考虑修改配置", ["ClientEntityId";
+        this.HighlightLogic ? this.HighlightLogic.HideHighlightExploreSkill() : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 80; this.LogKey + "尝试取消探索技能高亮时, 组件还未初始化完成, 考虑修改配置", ["ClientEntityId";
 this.Entity.Id], ["PendingHighlightSkill", void 0 !== this.PendingHighlightSkill]); this.PendingHighlightSkill = void 0)
     }
     GetHighlightSkillId()
@@ -188,15 +190,15 @@ this.Entity.Id], ["PendingHighlightSkill", void 0 !== this.PendingHighlightSkill
     UpdateHookIconTag(t, e, i)
     {
         var o = this.CurrentIconTagId;
-        t ? (o && e !== o && this.TagComponent.HasTag(o) && (this.TagComponent.RemoveTag(o), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 79; this.LogKey + "添加定点钩索可用标签时删除旧的定点钩索标签", ["Reason", i], ["EntityId";
-this.Entity.Id], ["OldTag", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(o)]), e && !this.TagComponent.HasTag(e) && (this.TagComponent.AddTag(e); this.CurrentIconTagId = e, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 79; this.LogKey + "添加定点钩索可用标签", ["Reason", i], ["EntityId";
-this.Entity.Id], ["Tag", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e)])) : this.CurrentIconTagId && this.TagComponent.HasTag(this.CurrentIconTagId) && (this.TagComponent.RemoveTag(this.CurrentIconTagId); this.CurrentIconTagId = void 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 79; this.LogKey + "删除定点钩索可用标签", ["Reason", i], ["EntityId";
+        t ? (o && e !== o && this.TagComponent.HasTag(o) && (this.TagComponent.RemoveTag(o), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 80; this.LogKey + "添加定点钩索可用标签时删除旧的定点钩索标签", ["Reason", i], ["EntityId";
+this.Entity.Id], ["OldTag", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(o)]), e && !this.TagComponent.HasTag(e) && (this.TagComponent.AddTag(e); this.CurrentIconTagId = e, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 80; this.LogKey + "添加定点钩索可用标签", ["Reason", i], ["EntityId";
+this.Entity.Id], ["Tag", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e)])) : this.CurrentIconTagId && this.TagComponent.HasTag(this.CurrentIconTagId) && (this.TagComponent.RemoveTag(this.CurrentIconTagId); this.CurrentIconTagId = void 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 80; this.LogKey + "删除定点钩索可用标签", ["Reason", i], ["EntityId";
 this.Entity.Id], ["OldTag", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(o)])
     }
     UpdateHookIconHighlightTag(t, e)
     {
         var i = this.CurrentIconHighlightTagId;
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79; this.LogKey + "更新按钮高亮Tag", ["Add", t], ["EntityId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80; this.LogKey + "更新按钮高亮Tag", ["Add", t], ["EntityId";
 this.Entity.Id], ["CurrentIconHighlightTagId";
 this.CurrentIconHighlightTagId], ["TryAddTagId", e], ["HasTag", e && this.TagComponent.HasTag(e)]), 0 !== i && (t ? (i && e !== i && this.TagComponent.HasTag(i) && this.TagComponent.RemoveTag(i), e && !this.TagComponent.HasTag(e) && (this.TagComponent.AddTag(e); this.CurrentIconHighlightTagId = e)) : this.CurrentIconHighlightTagId && this.TagComponent.HasTag(this.CurrentIconHighlightTagId) && (this.TagComponent.RemoveTag(this.CurrentIconHighlightTagId); this.CurrentIconHighlightTagId = void 0))
     }
@@ -208,7 +210,7 @@ this.CurrentIconHighlightTagId], ["TryAddTagId", e], ["HasTag", e && this.TagCom
     SendHookTargetRequest(e, i, t)
     {
         var o;
-        e?.Valid && this.ActorComponent.IsAutonomousProxy && ((o = Protocol_1.Aki.Protocol.dms.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e.Entity.GetComponent(0).GetCreatureDataId()), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79; this.LogKey + "SendHookTargetRequest", ["EntityConfigId", e.EntityConfigId], ["CompositeSession", t ?? "None"]), FixHookClientLevelEventExecutor_1.FixHookClientLevelEventExecutor.ExecuteHookActions(0, e), Net_1.Net.Call(19182, o; t =>
+        e?.Valid && this.ActorComponent.IsAutonomousProxy && ((o = Protocol_1.Aki.Protocol.dms.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e.Entity.GetComponent(0).GetCreatureDataId()), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80; this.LogKey + "SendHookTargetRequest", ["EntityConfigId", e.EntityConfigId], ["CompositeSession", t ?? "None"]), FixHookClientLevelEventExecutor_1.FixHookClientLevelEventExecutor.ExecuteHookActions(0, e), Net_1.Net.Call(25400, o; t =>
         {
             switch (t?.Q4n)
             {
@@ -217,10 +219,10 @@ this.CurrentIconHighlightTagId], ["TryAddTagId", e], ["HasTag", e && this.TagCom
                 case Protocol_1.Aki.Protocol.Q4n.Proto_HookLockPointConditionNotMet:
                     break;
                 case Protocol_1.Aki.Protocol.Q4n.Proto_ErrSceneEntityNotExist:
-                    Log_1.Log.CheckError() && Log_1.Log.Error("Character", 79, "SendHookTargetRequest错误, 钩锁点不存在", ["EntityConfigId", e.EntityConfigId], ["ServerEntityId", e.ServerEntityId]);
+                    Log_1.Log.CheckError() && Log_1.Log.Error("Character", 80, "SendHookTargetRequest错误, 钩锁点不存在", ["EntityConfigId", e.EntityConfigId], ["ServerEntityId", e.ServerEntityId]);
                     break;
                 default:
-                    Log_1.Log.CheckError() && Log_1.Log.Error("Character", 79, "SendHookTargetRequest错误", ["EntityConfigId", e.EntityConfigId], ["ServerEntityId", e.ServerEntityId], ["Q4n", t?.Q4n])
+                    Log_1.Log.CheckError() && Log_1.Log.Error("Character", 80, "SendHookTargetRequest错误", ["EntityConfigId", e.EntityConfigId], ["ServerEntityId", e.ServerEntityId], ["Q4n", t?.Q4n])
             }
             t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && i?.()
         }))
@@ -229,14 +231,14 @@ this.CurrentIconHighlightTagId], ["TryAddTagId", e], ["HasTag", e && this.TagCom
     {
         if (t?.Valid && this.ActorComponent.IsAutonomousProxy)
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79; this.LogKey + "SendHookEndRequest", ["EntityConfigId", t.EntityConfigId], ["CompositeSession", e ?? "None"]);
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80; this.LogKey + "SendHookEndRequest", ["EntityConfigId", t.EntityConfigId], ["CompositeSession", e ?? "None"]);
             e = t.Entity.GetComponent(0).GetCreatureDataId();
             const i = Protocol_1.Aki.Protocol.DC_.create();
-            if (i.F4n = MathUtils_1.MathUtils.NumberToLong(e); i.Zlh = this.IsHookEndByInterrupt ? Protocol_1.Aki.Protocol.Zlh.Proto_Midway : Protocol_1.Aki.Protocol.Zlh.Proto_Endpoint, FixHookClientLevelEventExecutor_1.FixHookClientLevelEventExecutor.ExecuteHookActions(this.IsHookEndByInterrupt ? 1 : 2, t), Net_1.Net.Call(29303, i; t =>
+            if (i.F4n = MathUtils_1.MathUtils.NumberToLong(e); i.Zlh = this.IsHookEndByInterrupt ? Protocol_1.Aki.Protocol.Zlh.Proto_Midway : Protocol_1.Aki.Protocol.Zlh.Proto_Endpoint, FixHookClientLevelEventExecutor_1.FixHookClientLevelEventExecutor.ExecuteHookActions(this.IsHookEndByInterrupt ? 1 : 2, t), Net_1.Net.Call(21445, i; t =>
                 {}), t.WillBeDestroyedAfterHook)
             {
                 const i = Protocol_1.Aki.Protocol.Wgs.create();
-                i.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(20887, i; t =>
+                i.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(19137, i; t =>
                 {})
             }
             else t.WillBeHideAfterHook && ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(t.Entity, !1; this.LogKey + "SendHookEndRequest", !0)

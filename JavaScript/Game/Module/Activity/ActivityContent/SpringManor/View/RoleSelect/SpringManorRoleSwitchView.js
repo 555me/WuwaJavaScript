@@ -36,7 +36,7 @@ class SpringManorRoleSwitchView extends UiViewBase_1.UiViewBase
         this.qAt = () =>
         {
             var i, e;
-            0 !== this.HI1 && (ModelManager_1.ModelManager.SpringManorModel.IsRoleDead(this.HI1) ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ErrorCode_300038_Text") : void 0 === (e = ModelManager_1.ModelManager.EditFormationModel?.GetCurrentFormationData) ? Log_1.Log.CheckError() && Log_1.Log.Error("SpringManor", 90, "检查试用角色时无当前编队数据！") : (i = e.GetRoleIdList; e = e.GetCurrentRolePosition - 1, RoleUtils_1.RoleUtils.HasMultiTrialRole(this.HI1, i, e) ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("EditBattleTeamMultiTrialRole") : (this.E5t(), ActivityControllerHolder_1.ActivityControllerHolder.SpringManorController?.ChangeRoleRequest(this.HI1).then(() =>
+            0 !== this.HI1 && (ModelManager_1.ModelManager.SpringManorModel.IsRoleDead(this.HI1) ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ErrorCode_300038_Text") : void 0 === (e = ModelManager_1.ModelManager.EditFormationModel?.GetCurrentFormationData) ? Log_1.Log.CheckError() && Log_1.Log.Error("SpringManor", 91, "检查试用角色时无当前编队数据！") : (i = e.GetRoleIdList; e = e.GetCurrentRolePosition - 1, RoleUtils_1.RoleUtils.HasMultiTrialRole(this.HI1, i, e) ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("EditBattleTeamMultiTrialRole") : (this.E5t(), ActivityControllerHolder_1.ActivityControllerHolder.SpringManorController?.ChangeRoleRequest(this.HI1).then(() =>
             {
                 this.svi()
             }))))

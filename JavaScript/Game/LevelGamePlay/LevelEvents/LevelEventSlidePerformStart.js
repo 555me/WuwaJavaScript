@@ -12,7 +12,7 @@ class LevelEventSlidePerformStart extends LevelGeneralBase_1.LevelEventBase
     ExecuteNew(e, r)
     {
         var l;
-        e ? (l = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()) && l.GetComponent(40)?.StartRailSlide(e.SlideEntityId, e.SlidePerformConfig.SlopeSlidePerformDaPath) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 42, "LevelEventSlidePerformStart 参数配置错误")
+        e ? (l = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()) && l.GetComponent(40)?.StartRailSlide(e.SlideEntityId, e.SlidePerformConfig.SlopeSlidePerformDaPath) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 43, "LevelEventSlidePerformStart 参数配置错误")
     }
 }
 exports.LevelEventSlidePerformStart = LevelEventSlidePerformStart;

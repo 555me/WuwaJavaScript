@@ -1,13 +1,14 @@
 "use strict";
-var __decorate = this && this.__decorate || function (t, e, i, s)
+var BaseAnimationComponent_1;
+__decorate = this && this.__decorate || function (t, e, i, s)
 {
     var a;
     h = arguments.length;
-    r = h < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, e, i, s);
+    n = h < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(t, e, i, s);
     else
-        for (var n = t.length - 1; 0 <= n; n--)(a = t[n]) && (r = (h < 3 ? a(r) : 3 < h ? a(e, i, r) : a(e, i)) || r);
-    return 3 < h && r && Object.defineProperty(e, i, r), r
+        for (var r = t.length - 1; 0 <= r; r--)(a = t[r]) && (n = (h < 3 ? a(n) : 3 < h ? a(e, i, n) : a(e, i)) || n);
+    return 3 < h && n && Object.defineProperty(e, i, n), n
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -23,6 +24,7 @@ EntitySystem_1 = require("../../../../../Core/Entity/EntitySystem");
 RegisterComponent_1 = require("../../../../../Core/Entity/RegisterComponent");
 TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem");
 FNameUtil_1 = require("../../../../../Core/Utils/FNameUtil");
+Quat_1 = require("../../../../../Core/Utils/Math/Quat");
 Vector_1 = require("../../../../../Core/Utils/Math/Vector");
 Vector2D_1 = require("../../../../../Core/Utils/Math/Vector2D");
 MathUtils_1 = require("../../../../../Core/Utils/MathUtils");
@@ -41,7 +43,7 @@ WALK_F = "Walk_F";
 WALK_POSE_F = "Walk_Pose_F";
 xAngleLimits = [-31 * MathUtils_1.MathUtils.DegToRad, 31 * MathUtils_1.MathUtils.DegToRad];
 yAngleLimits = [-18 * MathUtils_1.MathUtils.DegToRad, 31 * MathUtils_1.MathUtils.DegToRad];
-let BaseAnimationComponent = class BaseAnimationComponent extends EntityComponent_1.EntityComponent
+let BaseAnimationComponent = BaseAnimationComponent_1 = class BaseAnimationComponent extends EntityComponent_1.EntityComponent
 {
     constructor()
     {
@@ -60,20 +62,21 @@ let BaseAnimationComponent = class BaseAnimationComponent extends EntityComponen
         this.DisableHumanIk = !1;
         this.R2r = [...xAngleLimits];
         this.U2r = [...yAngleLimits];
-        this.Ja0 = [...xAngleLimits];
-        this.Za0 = [...yAngleLimits];
+        this.nh0 = [...xAngleLimits];
+        this.sh0 = [...yAngleLimits];
         this.NoLimitForXAngle = !1;
         this.SightDirect = Vector_1.Vector.Create();
         this.LookAtBlendSpaceVector2D = Vector2D_1.Vector2D.Create();
         this.EnableBlendSpaceLookAtInner = !1;
         this.SightDirect2 = Vector_1.Vector.Create();
         this.SightDirectIsEqual = !0;
+        this.ShellAnimInstanceInternal = void 0;
         this.MainAnimInstanceInternal = void 0;
         this.SpecialAnimInstanceInternal = void 0;
         this.IsPlayer = !1;
         this.ForceDisableAnimOptimizationSet = new Set;
         this.DefaultVisibilityBasedAnimTickOption = 3;
-        this.Hmv = new Map;
+        this.cvv = new Map;
         this.NoUpdateMeshes = void 0;
         this.CurMontageTimerHandle = void 0
     }
@@ -97,6 +100,10 @@ let BaseAnimationComponent = class BaseAnimationComponent extends EntityComponen
     {
         return this.EnableBlendSpaceLookAtInner
     }
+    get ShellAnimInstance()
+    {
+        return this.ShellAnimInstanceInternal
+    }
     get MainAnimInstance()
     {
         return this.MainAnimInstanceInternal
@@ -111,24 +118,24 @@ let BaseAnimationComponent = class BaseAnimationComponent extends EntityComponen
     }
     GetMontageManager(t = 0)
     {
-        let e = this.Hmv.get(t);
-        return e || ((e = new MontageManager_1.MontageManager).Init(this, t); this.Hmv.set(t, e)), e
+        let e = this.cvv.get(t);
+        return e || ((e = new MontageManager_1.MontageManager).Init(this, t); this.cvv.set(t, e)), e
     }
     FindGroupByMontageHandleId(t)
     {
-        for (var [e, i] of this.Hmv)
+        for (var [e, i] of this.cvv)
             if (i.IsMontagePlaying(t)) return e
     }
     StopMontageByHandleId(e)
     {
-        this.Hmv.forEach(t =>
+        this.cvv.forEach(t =>
         {
             t.StopMontage(e)
         })
     }
     ClearCallbackByHandleId(e)
     {
-        this.Hmv.forEach(t =>
+        this.cvv.forEach(t =>
         {
             t.ClearCallback(e)
         })
@@ -137,17 +144,17 @@ let BaseAnimationComponent = class BaseAnimationComponent extends EntityComponen
     {
         return this.R2r = [...xAngleLimits];
         this.U2r = [...yAngleLimits];
-        this.Ja0 = [...xAngleLimits];
-        this.Za0 = [...yAngleLimits];
+        this.nh0 = [...xAngleLimits];
+        this.sh0 = [...yAngleLimits];
         this.GetMontageManager(0), !0
     }
     OnClear()
     {
-        return this.Hmv.forEach(t =>
+        return this.cvv.forEach(t =>
         {
             t.Clear()
         });
-        this.Hmv.clear();
+        this.cvv.clear();
         this.NoUpdateMeshes?.clear(), !0
     }
     OnEnable()
@@ -161,15 +168,15 @@ let BaseAnimationComponent = class BaseAnimationComponent extends EntityComponen
     SetSightLimit(t, e; i = !1)
     {
         this.R2r = [t[0] * MathUtils_1.MathUtils.DegToRad, t[1] * MathUtils_1.MathUtils.DegToRad];
-        this.U2r = [e[0] * MathUtils_1.MathUtils.DegToRad, e[1] * MathUtils_1.MathUtils.DegToRad], i && (this.Ja0[0] = this.R2r[0]; this.Ja0[1] = this.R2r[1]; this.Za0[0] = this.U2r[0]; this.Za0[1] = this.U2r[1]);
+        this.U2r = [e[0] * MathUtils_1.MathUtils.DegToRad, e[1] * MathUtils_1.MathUtils.DegToRad], i && (this.nh0[0] = this.R2r[0]; this.nh0[1] = this.R2r[1]; this.sh0[0] = this.U2r[0]; this.sh0[1] = this.U2r[1]);
         this.NoLimitForXAngle = this.R2r[0] <= -Math.PI && this.R2r[1] >= Math.PI
     }
     ResetSightLimit()
     {
-        this.R2r[0] = this.Ja0[0];
-        this.R2r[1] = this.Ja0[1];
-        this.U2r[0] = this.Za0[0];
-        this.U2r[1] = this.Za0[1]
+        this.R2r[0] = this.nh0[0];
+        this.R2r[1] = this.nh0[1];
+        this.U2r[0] = this.sh0[0];
+        this.U2r[1] = this.sh0[1]
     }
     SetHeadBaseYaw(t)
     {
@@ -219,6 +226,18 @@ let BaseAnimationComponent = class BaseAnimationComponent extends EntityComponen
     {
         return this.SightDirect
     }
+    GetWorldSightDirect(t)
+    {
+        return this.Mesh ? (BaseAnimationComponent_1.lWv.FromUeQuat(this.Mesh.K2_GetComponentQuaternion()), BaseAnimationComponent_1.lWv.RotateVector(this.SightDirect, t)) : t.DeepCopy(this.SightDirect), t
+    }
+    GetWorldDefaultSightDirect(t)
+    {
+        return this.Mesh ? (BaseAnimationComponent_1.lWv.FromUeQuat(this.Mesh.K2_GetComponentQuaternion()), BaseAnimationComponent_1.lWv.RotateVector(Vector_1.Vector.RightVectorProxy, t)) : t.DeepCopy(Vector_1.Vector.RightVectorProxy), t
+    }
+    GetBoneWorldLocation(t, e)
+    {
+        return this.Mesh && e.FromUeVector(this.Mesh.D_GetSocketLocation(t)), e
+    }
     GetTsLookAt()
     {
         return this.LookAtBlendSpaceVector2D
@@ -242,7 +261,7 @@ let BaseAnimationComponent = class BaseAnimationComponent extends EntityComponen
                     {
                         var i;
                         s = e.Get(t);
-                        s.IsA(UE.AnimSequence.StaticClass()) && ((i = (s = s).GetName()).includes(RUN_F) || i.includes(RUN_POSE_F) || i.includes(WALK_F) || i.includes(WALK_POSE_F)) && s.bEnableRootMotion && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Pawn", 29, "Npc移动相关动画资源错误使用了RootMotion", ["AssetName";
+                        s.IsA(UE.AnimSequence.StaticClass()) && ((i = (s = s).GetName()).includes(RUN_F) || i.includes(RUN_POSE_F) || i.includes(WALK_F) || i.includes(WALK_POSE_F)) && s.bEnableRootMotion && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Pawn", 30, "Npc移动相关动画资源错误使用了RootMotion", ["AssetName";
 this.ActorComp.Actor.GetName()], ["AnimName", i])
                     }
             }
@@ -251,8 +270,9 @@ this.ActorComp.Actor.GetName()], ["AnimName", i])
     GetAnimInstanceFromMesh()
     {
         this.Vwr();
+        this.ShellAnimInstanceInternal = this.Mesh.GetAnimInstance();
         this.MainAnimInstanceInternal = this.Mesh.GetLinkedAnimGraphInstanceByTag(CharacterNameDefines_1.CharacterNameDefines.ABP_BASE);
-        this.MainAnimInstanceInternal || (this.MainAnimInstanceInternal = this.Mesh.GetAnimInstance());
+        this.MainAnimInstanceInternal || (this.MainAnimInstanceInternal = this.ShellAnimInstanceInternal);
         this.SpecialAnimInstanceInternal = this.Mesh.GetLinkedAnimGraphInstanceByTag(CharacterNameDefines_1.CharacterNameDefines.ABP_SPECIAL)
     }
     StartAnimInstance()
@@ -289,21 +309,21 @@ this.ActorComp.Actor.GetName()], ["AnimName", i])
     }
     Vwr()
     {
-        this.Actor.Mesh.GetLinkedAnimGraphInstanceByTag(FNameUtil_1.FNameUtil.NONE) && Log_1.Log.CheckError() && Log_1.Log.Error("Character", 57, "检测出该Actor有空的动画LinkGraph节点,将会影响同步,GAS等功能,请找对应策划修复", ["Actor";
+        this.Actor.Mesh.GetLinkedAnimGraphInstanceByTag(FNameUtil_1.FNameUtil.NONE) && Log_1.Log.CheckError() && Log_1.Log.Error("Character", 58, "检测出该Actor有空的动画LinkGraph节点,将会影响同步,GAS等功能,请找对应策划修复", ["Actor";
 this.ActorComp.Owner.GetName()], ["AnimInstance";
 this.Actor.Mesh.GetAnimInstance()?.GetName()])
     }
     static LerpDirect2dByMaxAngle(t, e, i, s; a = !1)
     {
         let h = MathUtils_1.MathUtils.GetAngleByVector2D(t);
-        r = (h < SPLIT_LINE && (h += 360), MathUtils_1.MathUtils.GetAngleByVector2D(e));
-        r < SPLIT_LINE && (r += 360);
+        n = (h < SPLIT_LINE && (h += 360), MathUtils_1.MathUtils.GetAngleByVector2D(e));
+        n < SPLIT_LINE && (n += 360);
         t = Math.asin(t.Z) * MathUtils_1.MathUtils.RadToDeg;
         e = Math.asin(e.Z) * MathUtils_1.MathUtils.RadToDeg;
-        let n = r - h;
-        o = (a && (180 < n ? n -= 360 : n < -180 && (n += 360)), e - t);
-        a = Math.sqrt(n * n + o * o), i < a && (n *= i / a, o *= i / a);
-        e = h + n, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "AngleOffset Final", ["resultAngle", e]);
+        let r = n - h;
+        o = (a && (180 < r ? r -= 360 : r < -180 && (r += 360)), e - t);
+        a = Math.sqrt(r * r + o * o), i < a && (r *= i / a, o *= i / a);
+        e = h + r, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "AngleOffset Final", ["resultAngle", e]);
         i = t + o;
         a = i * MathUtils_1.MathUtils.DegToRad;
         s.Z = Math.sin(a);
@@ -314,14 +334,14 @@ this.Actor.Mesh.GetAnimInstance()?.GetName()])
     static LerpVector2dByAlpha(t, e, i, s; a = !1)
     {
         let h = MathUtils_1.MathUtils.GetAngleByVector2D(t);
-        r = (h < SPLIT_LINE && (h += 360), MathUtils_1.MathUtils.GetAngleByVector2D(e));
-        r < SPLIT_LINE && (r += 360);
+        n = (h < SPLIT_LINE && (h += 360), MathUtils_1.MathUtils.GetAngleByVector2D(e));
+        n < SPLIT_LINE && (n += 360);
         t = Math.asin(t.Z) * MathUtils_1.MathUtils.RadToDeg;
         e = Math.asin(e.Z) * MathUtils_1.MathUtils.RadToDeg;
-        let n = r - h;
-        a && (180 < n ? n -= 360 : n < -180 && (n += 360));
-        a = e - t, n *= i, a *= i;
-        e = h + n;
+        let r = n - h;
+        a && (180 < r ? r -= 360 : r < -180 && (r += 360));
+        a = e - t, r *= i, a *= i;
+        e = h + r;
         i = (t + a) * MathUtils_1.MathUtils.DegToRad;
         s.Z = Math.sin(i);
         t = Math.cos(i);
@@ -336,14 +356,14 @@ this.Actor.Mesh.GetAnimInstance()?.GetName()])
     }
     StartForceDisableAnimOptimization(t; e = !0)
     {
-        return this.ForceDisableAnimOptimizationSet.has(t) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 35, "动画优化强制关闭-重复", ["reason", t]), !1) : (this.ForceDisableAnimOptimizationSet.add(t); this.RefreshAnimOptimization(), e && TimerSystem_1.TimerSystem.Delay(() =>
+        return this.ForceDisableAnimOptimizationSet.has(t) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 36, "动画优化强制关闭-重复", ["reason", t]), !1) : (this.ForceDisableAnimOptimizationSet.add(t); this.RefreshAnimOptimization(), e && TimerSystem_1.TimerSystem.Delay(() =>
         {
             this.CancelForceDisableAnimOptimization(t)
         }, FORCE_DISABLE_ANIM_OPTIMIZATION_TIME), !0)
     }
     StartForceDisableAnimOptimization2(t)
     {
-        return !this.ForceDisableAnimOptimizationSet.has(t) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 35, "动画优化强制关闭-开始", ["reason", t]); this.ForceDisableAnimOptimizationSet.add(t); this.RefreshAnimOptimization(), !0)
+        return !this.ForceDisableAnimOptimizationSet.has(t) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 36, "动画优化强制关闭-开始", ["reason", t]); this.ForceDisableAnimOptimizationSet.add(t); this.RefreshAnimOptimization(), !0)
     }
     CancelForceDisableAnimOptimization(t)
     {
@@ -419,9 +439,10 @@ this.Actor.Mesh.GetAnimInstance()?.GetName()])
     }
     OnTick(t)
     {
-        for (var [, e] of this.Hmv) e.OnTick(t)
+        for (var [, e] of this.cvv) e.OnTick(t)
     }
 };
-BaseAnimationComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(49)], BaseAnimationComponent);
+BaseAnimationComponent.lWv = Quat_1.Quat.Create();
+BaseAnimationComponent = BaseAnimationComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(49)], BaseAnimationComponent);
 exports.BaseAnimationComponent = BaseAnimationComponent;
 //# sourceMappingURL=BaseAnimationComponent.js.map

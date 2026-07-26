@@ -53,12 +53,12 @@ this.CreatureData?.GetCreatureDataId()]), !1
     }
     SetActorRotation(t, o, e)
     {
-        return e ? (MathUtils_1.MathUtils.IsValidRotator(t) ? (MotorcycleActorComponent_1.TmpRotator.FromUeRotator(t), MotorcycleActorComponent_1.TmpRotator.Quaternion(VehicleActorComponent_1.VehicleActorComponent.TmpQuat); this.ActorQuatProxy.Inverse(MotorcycleActorComponent_1.TmpQuat2), VehicleActorComponent_1.VehicleActorComponent.TmpQuat.Multiply(MotorcycleActorComponent_1.TmpQuat2, MotorcycleActorComponent_1.TmpQuat3); this.VehicleMoveComp.VehicleMovement.MoveMotorcycle(Vector_1.Vector.ZeroVector, MotorcycleActorComponent_1.TmpQuat3.ToUeQuat(), e); this.ResetRotationCachedTime(); this.DebugMovementComp && this.DebugMovementComp.MarkDebugRecord(o + ".SetActorRotation", 1)) : Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 30, "SetActorRotation NaN"), !1) : super.SetActorRotation(t, o, e)
+        return e ? (MathUtils_1.MathUtils.IsValidRotator(t) ? (MotorcycleActorComponent_1.TmpRotator.FromUeRotator(t), MotorcycleActorComponent_1.TmpRotator.Quaternion(VehicleActorComponent_1.VehicleActorComponent.TmpQuat); this.ActorQuatProxy.Inverse(MotorcycleActorComponent_1.TmpQuat2), VehicleActorComponent_1.VehicleActorComponent.TmpQuat.Multiply(MotorcycleActorComponent_1.TmpQuat2, MotorcycleActorComponent_1.TmpQuat3); this.VehicleMoveComp.VehicleMovement.MoveMotorcycle(Vector_1.Vector.ZeroVector, MotorcycleActorComponent_1.TmpQuat3.ToUeQuat(), e); this.ResetRotationCachedTime(); this.DebugMovementComp && this.DebugMovementComp.MarkDebugRecord(o + ".SetActorRotation", 1)) : Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "SetActorRotation NaN"), !1) : super.SetActorRotation(t, o, e)
     }
     SetActorLocationAndRotation(t, o, e, r, c)
     {
         var n;
-        return r ? (MathUtils_1.MathUtils.IsValidVector(t) && MathUtils_1.MathUtils.IsValidRotator(o) ? (VehicleActorComponent_1.VehicleActorComponent.TmpVector.FromUeVector(t), VehicleActorComponent_1.VehicleActorComponent.TmpVector.SubtractionEqual(this.ActorLocationProxy), MotorcycleActorComponent_1.TmpRotator.FromUeRotator(o), MotorcycleActorComponent_1.TmpRotator.Quaternion(VehicleActorComponent_1.VehicleActorComponent.TmpQuat); this.ActorQuatProxy.Inverse(MotorcycleActorComponent_1.TmpQuat2), c && ((n = new FunctionRequestProxy_1.FunctionRequestWithPriority).ModuleName = e; n.Priority = c; this.SetRotationRequestProxy.DecideCall(n) || MotorcycleActorComponent_1.TmpQuat.DeepCopy(Quat_1.Quat.IdentityProxy)), VehicleActorComponent_1.VehicleActorComponent.TmpQuat.Multiply(MotorcycleActorComponent_1.TmpQuat2, MotorcycleActorComponent_1.TmpQuat3); this.VehicleMoveComp.VehicleMovement.MoveMotorcycle(VehicleActorComponent_1.VehicleActorComponent.TmpVector.ToUeVectorOld(), MotorcycleActorComponent_1.TmpQuat3.ToUeQuat(), r); this.DebugMovementComp && this.DebugMovementComp.MarkDebugRecord(e + ".SetActorLocationAndRotation", 1); this.ResetTransformCachedTime(); this.OnTeleport()) : Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 30, "SetActorLocationAndRotation NaN"), !1) : super.SetActorLocationAndRotation(t, o, e, r, c)
+        return r ? (MathUtils_1.MathUtils.IsValidVector(t) && MathUtils_1.MathUtils.IsValidRotator(o) ? (VehicleActorComponent_1.VehicleActorComponent.TmpVector.FromUeVector(t), VehicleActorComponent_1.VehicleActorComponent.TmpVector.SubtractionEqual(this.ActorLocationProxy), MotorcycleActorComponent_1.TmpRotator.FromUeRotator(o), MotorcycleActorComponent_1.TmpRotator.Quaternion(VehicleActorComponent_1.VehicleActorComponent.TmpQuat); this.ActorQuatProxy.Inverse(MotorcycleActorComponent_1.TmpQuat2), c && ((n = new FunctionRequestProxy_1.FunctionRequestWithPriority).ModuleName = e; n.Priority = c; this.SetRotationRequestProxy.DecideCall(n) || MotorcycleActorComponent_1.TmpQuat.DeepCopy(Quat_1.Quat.IdentityProxy)), VehicleActorComponent_1.VehicleActorComponent.TmpQuat.Multiply(MotorcycleActorComponent_1.TmpQuat2, MotorcycleActorComponent_1.TmpQuat3); this.VehicleMoveComp.VehicleMovement.MoveMotorcycle(VehicleActorComponent_1.VehicleActorComponent.TmpVector.ToUeVectorOld(), MotorcycleActorComponent_1.TmpQuat3.ToUeQuat(), r); this.DebugMovementComp && this.DebugMovementComp.MarkDebugRecord(e + ".SetActorLocationAndRotation", 1); this.ResetTransformCachedTime(); this.OnTeleport()) : Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "SetActorLocationAndRotation NaN"), !1) : super.SetActorLocationAndRotation(t, o, e, r, c)
     }
     SetActorTransform(t, o, e, r)
     {
@@ -78,12 +78,12 @@ this.CreatureData?.GetCreatureDataId()]), !1
     EnterFirstPersonMode()
     {
         super.EnterFirstPersonMode();
-        this.ActorInternal?.CharRenderingComponent?.SetMaterialPropertyFloatV2(RenderConfig_1.RenderConfig.TexMipOffset, TEX_MIP_OFFSET, 0, 0, 17), Log_1.Log.CheckInfo() && Log_1.Log.Info("Motor", 57, "设置摩托第一人称材质参数")
+        this.ActorInternal?.CharRenderingComponent?.SetMaterialPropertyFloatV2(RenderConfig_1.RenderConfig.TexMipOffset, TEX_MIP_OFFSET, 0, 0, 17), Log_1.Log.CheckInfo() && Log_1.Log.Info("Motor", 58, "设置摩托第一人称材质参数")
     }
     ExitFirstPersonMode()
     {
         super.ExitFirstPersonMode();
-        this.ActorInternal?.CharRenderingComponent?.SetMaterialPropertyFloatV2(RenderConfig_1.RenderConfig.TexMipOffset, TEX_MIP_OFFSET_DEFAULT, 0, 0, 17), Log_1.Log.CheckInfo() && Log_1.Log.Info("Motor", 57, "还原摩托第一人称材质参数")
+        this.ActorInternal?.CharRenderingComponent?.SetMaterialPropertyFloatV2(RenderConfig_1.RenderConfig.TexMipOffset, TEX_MIP_OFFSET_DEFAULT, 0, 0, 17), Log_1.Log.CheckInfo() && Log_1.Log.Info("Motor", 58, "还原摩托第一人称材质参数")
     }
     AddActorWorldOffset(t, o, e)
     {

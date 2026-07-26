@@ -41,9 +41,9 @@ class PayShopBigItem extends GridProxyAbstract_1.GridProxyAbstract
         this.lFg = () =>
         {};
         this.$Fg = void 0;
-        this.lzp = [20, 21];
-        this._zp = [22, 23];
-        this.uzp = [24, 25];
+        this.dzp = [20, 21];
+        this.mzp = [22, 23];
+        this.gzp = [24, 25];
         this.R3i = () =>
         {
             this.Pe && this.IsUiActiveInHierarchy() && (this.RefreshCommonItem(); this.RefreshRechargeItem(); this.G71(); this.iFi(); this.pJd(); this.F71(); this.RefreshRedDot(); this.Pe instanceof PayShopGoods_1.PayShopGoods) && (this.N71(this.Pe) || this.V71(this.Pe)) && this.TryEmitRefreshTips()
@@ -233,7 +233,7 @@ this.jbe]]
     {
         let s = [];
         e = [];
-        e = 1 === i ? (s = this.uzp, [...this.lzp, ...this._zp]) : 4 === t ? (s = this.lzp, [...this._zp, ...this.uzp]) : (s = this._zp, [...this.lzp, ...this.uzp]);
+        e = 1 === i ? (s = this.gzp, [...this.dzp, ...this.mzp]) : 4 === t ? (s = this.dzp, [...this.mzp, ...this.gzp]) : (s = this.mzp, [...this.dzp, ...this.gzp]);
         for (const h of s) this.GetItem(h)?.SetUIActive(!0);
         for (const r of e) this.GetItem(r)?.SetUIActive(!1)
     }

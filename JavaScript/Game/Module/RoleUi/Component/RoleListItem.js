@@ -180,9 +180,9 @@ class RoleIconItem extends UiPanelBase_1.UiPanelBase
         this.jPt = e.GetRoleConfig().QualityId;
         this.SetRoleIconByRoleIdOrSkinId(e.GetRoleConfig().RoleHeadIconBig; this.GetTexture(0); e.GetRoleId(); e.GetRoleSkinId(), void 0, "RoleRootView");
         this.mFe(this.jPt);
-        this.lNp(this.jPt)
+        this.dNp(this.jPt)
     }
-    lNp(e)
+    dNp(e)
     {
         4 === e ? this.$pt.PlaySequencePurely("Purple") : 5 === e && this.$pt.PlaySequencePurely("Yellow")
     }

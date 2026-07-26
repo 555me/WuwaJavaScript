@@ -47,25 +47,25 @@ UiCameraAnimationController.PushCameraHandle = (e, a; i = !0) =>
     {
         if (UiCameraAnimationManager_1.UiCameraAnimationManager.IsActivate())
         {
-            Log_1.Log.CheckError() && Log_1.Log.Error("CameraAnimation", 58, "当打开主界面时，Ui镜头栈有未抛出的数据，检查是否没有关闭界面，或手动播放了Ui镜头但没有手动抛出");
-            for (const t of UiCameraAnimationManager_1.UiCameraAnimationManager.GetHandleDataStack()) Log_1.Log.CheckError() && Log_1.Log.Error("CameraAnimation", 58, "未抛出的Ui镜头数据", ["HandleName", t.HandleName], ["ViewName", t.ViewName]);
+            Log_1.Log.CheckError() && Log_1.Log.Error("CameraAnimation", 59, "当打开主界面时，Ui镜头栈有未抛出的数据，检查是否没有关闭界面，或手动播放了Ui镜头但没有手动抛出");
+            for (const t of UiCameraAnimationManager_1.UiCameraAnimationManager.GetHandleDataStack()) Log_1.Log.CheckError() && Log_1.Log.Error("CameraAnimation", 59, "未抛出的Ui镜头数据", ["HandleName", t.HandleName], ["ViewName", t.ViewName]);
             UiCameraAnimationManager_1.UiCameraAnimationManager.ClearDisplay()
         }
     }
     else
     {
         var n = UiCameraAnimationManager_1.UiCameraAnimationManager.GetCameraMappingData(e);
-        n && (n = n.GetUiCameraDelayTime(), Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "当打开界面时", ["viewName", e], ["delayTime", n]), 0 < n && i ? UiCameraAnimationController.HAo(n, e, a) : (UiCameraAnimationController.VAo(), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByOpenView(e, a, i)))
+        n && (n = n.GetUiCameraDelayTime(), Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "当打开界面时", ["viewName", e], ["delayTime", n]), 0 < n && i ? UiCameraAnimationController.HAo(n, e, a) : (UiCameraAnimationController.VAo(), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByOpenView(e, a, i)))
     }
 };
 UiCameraAnimationController.GAo = e =>
 {
     var a = UiCameraAnimationManager_1.UiCameraAnimationManager.GetCameraMappingData(e);
-    a && (a = a.GetUiCameraDelayTime(), Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "当打开页签界面时", ["tabViewName", e], ["delayTime", a]), 0 < a ? UiCameraAnimationController.HAo(a, e) : (UiCameraAnimationController.VAo(), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByOpenView(e)))
+    a && (a = a.GetUiCameraDelayTime(), Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "当打开页签界面时", ["tabViewName", e], ["delayTime", a]), 0 < a ? UiCameraAnimationController.HAo(a, e) : (UiCameraAnimationController.VAo(), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByOpenView(e)))
 };
 UiCameraAnimationController.PopCameraHandle = (e, a, i; n = !0) =>
 {
-    Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "当隐藏界面时", ["viewName", e]), UiCameraAnimationController.VAo(), UiCameraAnimationManager_1.UiCameraAnimationManager.PopCameraHandleByCloseView(e, a?.Name, i, n)
+    Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "当隐藏界面时", ["viewName", e]), UiCameraAnimationController.VAo(), UiCameraAnimationManager_1.UiCameraAnimationManager.PopCameraHandleByCloseView(e, a?.Name, i, n)
 };
 UiCameraAnimationController.EnterUiCameraMode = () =>
 {
@@ -86,7 +86,7 @@ UiCameraAnimationController.DeepCopyCamera = e =>
 UiCameraAnimationController.NAo = e =>
 {
     var a = UiCameraAnimationManager_1.UiCameraAnimationManager.GetCurrentCameraHandle();
-    a && a.GetHandleData() && a.GetIsActivate() && a.GetViewName() === e && a.IsViewInLoading && (Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "当界面加载完成时,重新激活镜头状态"), UiCameraAnimationManager_1.UiCameraAnimationManager.ReactivateCameraHandle(!1, !0))
+    a && a.GetHandleData() && a.GetIsActivate() && a.GetViewName() === e && a.IsViewInLoading && (Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "当界面加载完成时,重新激活镜头状态"), UiCameraAnimationManager_1.UiCameraAnimationManager.ReactivateCameraHandle(!1, !0))
 };
 UiCameraAnimationController.QAo = () =>
 {
@@ -116,18 +116,18 @@ UiCameraAnimationController.zpe = (e, a) =>
 UiCameraAnimationController.GUe = (e, a, i) =>
 {
     var n = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-    n && a.Id === n.Id && (Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "当玩家角色添加实体时,重新激活镜头状态"), UiCameraAnimationManager_1.UiCameraAnimationManager.ReactivateCameraHandle())
+    n && a.Id === n.Id && (Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "当玩家角色添加实体时,重新激活镜头状态"), UiCameraAnimationManager_1.UiCameraAnimationManager.ReactivateCameraHandle())
 };
 UiCameraAnimationController.Y2e = () =>
 {
-    Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "当角色系统切换角色时,尝试重新激活镜头状态"), UiCameraAnimationManager_1.UiCameraAnimationManager.ReactivateCameraHandle()
+    Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "当角色系统切换角色时,尝试重新激活镜头状态"), UiCameraAnimationManager_1.UiCameraAnimationManager.ReactivateCameraHandle()
 };
 UiCameraAnimationController.r51 = () =>
 {
-    Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 78, "当角色形态改变时,尝试重新激活镜头状态"), UiCameraAnimationManager_1.UiCameraAnimationManager.ReactivateCameraHandle()
+    Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 79, "当角色形态改变时,尝试重新激活镜头状态"), UiCameraAnimationManager_1.UiCameraAnimationManager.ReactivateCameraHandle()
 };
 UiCameraAnimationController.FAo = () =>
 {
-    Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "当Ui场景加载完成时,尝试重新激活镜头状态"), UiCameraAnimationManager_1.UiCameraAnimationManager.ReactivateCameraHandle()
+    Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "当Ui场景加载完成时,尝试重新激活镜头状态"), UiCameraAnimationManager_1.UiCameraAnimationManager.ReactivateCameraHandle()
 };
 //# sourceMappingURL=UiCameraAnimationController.js.map

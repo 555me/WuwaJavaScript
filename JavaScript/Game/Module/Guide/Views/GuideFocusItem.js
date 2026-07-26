@@ -43,22 +43,22 @@ class GuideFocusItem extends UiPanelBase_1.UiPanelBase
         this.Iwm = new UE.Vector2D(0, 0);
         this.Twm = new UE.Vector(0, 0, 0);
         this.eXg = !1;
-        this.OUv = void 0;
-        this.FUv = new UE.Vector2D(0, 0);
-        this.NUv = !1;
+        this.Ozv = void 0;
+        this.Fzv = new UE.Vector2D(0, 0);
+        this.Nzv = !1;
         this.Fr = () =>
         {
             GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnButtonClick enter");
             var e = this.Nzt;
-            if (this.kzt(); this.eXg) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "引导框连点，不重复执行点击回调");
+            if (this.kzt(); this.eXg) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "引导框连点，不重复执行点击回调");
             else if (this.eXg = !0, e?.IsInteractable() && this.xzt.bIsUIActive)
             {
                 if (e.IsA(UE.UIExtendButtonComponent.StaticClass()))
                 {
                     var t = e;
-                    if (!t.OnClickCallBack.IsBound() && 0 < t.HelpGroupId) return GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 74, "OnButtonClick execute parent SetDelegateForHelpClick UIExtendButtonComponent"), void ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(t.HelpGroupId)
+                    if (!t.OnClickCallBack.IsBound() && 0 < t.HelpGroupId) return GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 75, "OnButtonClick execute parent SetDelegateForHelpClick UIExtendButtonComponent"), void ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(t.HelpGroupId)
                 }
-                e.IsA(UE.UIButtonComponent.StaticClass()) ? (t = e).OnClickCallBack.IsBound() && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnButtonClick execute parent OnClickCallBack UIButtonComponent"), t.OnClickCallBack.Execute()) : e.IsA(UE.UISelectableButtonComponent.StaticClass()) ? (t = e).OnClickCallBack.IsBound() && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnButtonClick execute parent OnClickCallBack UISelectableButtonComponent"), t.OnClickCallBack.Execute()) : e.IsA(UE.UIToggleComponent.StaticClass()) ? (e.SetState(!e.IsOn, !0), GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnButtonClick execute parent SetState UIToggleComponent")) : e.IsA(UE.UIExtendToggle.StaticClass()) ? (t = e, GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnButtonClick execute parent SetToggleState ETT_Checked UIExtendToggle"); this.Config.EnableAllToggleState ? 0 === t.GetToggleState() ? t.SetToggleState(1, !0) : 1 === t.GetToggleState() && t.SetToggleState(0, !0) : 0 === t.GetToggleState() && t.SetToggleState(1, !0); 2 === t.GetToggleState() && t.OnUndeterminedClicked && GuideFocusItem.IsOpenLog && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 95, "OnButtonClick execute parent OnUndeterminedClicked UIExtendToggle"), t.OnUndeterminedClicked.Broadcast())) : e.IsA(UE.UISliderComponent.StaticClass()) && (t = e).OnValueChangeCb.IsBound() && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnButtonClick execute parent OnValueChangeCb UISliderComponent"), t.OnValueChangeCb.Execute(t.Value))
+                e.IsA(UE.UIButtonComponent.StaticClass()) ? (t = e).OnClickCallBack.IsBound() && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnButtonClick execute parent OnClickCallBack UIButtonComponent"), t.OnClickCallBack.Execute()) : e.IsA(UE.UISelectableButtonComponent.StaticClass()) ? (t = e).OnClickCallBack.IsBound() && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnButtonClick execute parent OnClickCallBack UISelectableButtonComponent"), t.OnClickCallBack.Execute()) : e.IsA(UE.UIToggleComponent.StaticClass()) ? (e.SetState(!e.IsOn, !0), GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnButtonClick execute parent SetState UIToggleComponent")) : e.IsA(UE.UIExtendToggle.StaticClass()) ? (t = e, GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnButtonClick execute parent SetToggleState ETT_Checked UIExtendToggle"); this.Config.EnableAllToggleState ? 0 === t.GetToggleState() ? t.SetToggleState(1, !0) : 1 === t.GetToggleState() && t.SetToggleState(0, !0) : 0 === t.GetToggleState() && t.SetToggleState(1, !0); 2 === t.GetToggleState() && t.OnUndeterminedClicked && GuideFocusItem.IsOpenLog && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 96, "OnButtonClick execute parent OnUndeterminedClicked UIExtendToggle"), t.OnUndeterminedClicked.Broadcast())) : e.IsA(UE.UISliderComponent.StaticClass()) && (t = e).OnValueChangeCb.IsBound() && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnButtonClick execute parent OnValueChangeCb UISliderComponent"), t.OnValueChangeCb.Execute(t.Value))
             }
         };
         this.Fzt = () =>
@@ -75,17 +75,17 @@ class GuideFocusItem extends UiPanelBase_1.UiPanelBase
         };
         this.b91 = () =>
         {
-            GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 74, "OnButtonHover enter");
+            GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 75, "OnButtonHover enter");
             var e;
             t = this.Nzt;
-            t?.IsValid() && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 74, "OnButtonHover execute self"), t.IsA(UE.UIButtonComponent.StaticClass()) ? (e = t).OnPointEnterCallBack.IsBound() && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 74, "OnButtonHover execute parent UIButtonComponent"), e.OnPointEnterCallBack.Execute()) : t.IsA(UE.UIExtendToggle.StaticClass()) && ((e = t).OnHover && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 74, "OnButtonHover execute parent UIExtendToggle"), e.OnHover.Broadcast()), e.OnPointEnterCallBack.IsBound()) && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 74, "OnButtonHover execute parent UIExtendToggle"); t = e.GetToggleState(), e.OnPointEnterCallBack.Execute(t)))
+            t?.IsValid() && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 75, "OnButtonHover execute self"), t.IsA(UE.UIButtonComponent.StaticClass()) ? (e = t).OnPointEnterCallBack.IsBound() && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 75, "OnButtonHover execute parent UIButtonComponent"), e.OnPointEnterCallBack.Execute()) : t.IsA(UE.UIExtendToggle.StaticClass()) && ((e = t).OnHover && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 75, "OnButtonHover execute parent UIExtendToggle"), e.OnHover.Broadcast()), e.OnPointEnterCallBack.IsBound()) && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 75, "OnButtonHover execute parent UIExtendToggle"); t = e.GetToggleState(), e.OnPointEnterCallBack.Execute(t)))
         };
         this.R91 = () =>
         {
-            GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 74, "OnButtonUnHover enter");
+            GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 75, "OnButtonUnHover enter");
             var e;
             t = this.Nzt;
-            t?.IsValid() && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 74, "OnButtonUnHover execute self"), t.IsA(UE.UIButtonComponent.StaticClass()) ? (e = t).OnPointExitCallBack.IsBound() && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 74, "OnButtonUnHover execute parent UIButtonComponent"), e.OnPointExitCallBack.Execute()) : t.IsA(UE.UIExtendToggle.StaticClass()) && ((e = t).OnUnHover && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 74, "OnButtonUnHover execute parent UIExtendToggle"), e.OnUnHover.Broadcast()), e.OnPointExitCallBack.IsBound()) && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 74, "OnButtonUnHover execute parent UIButtonComponent"); t = e.GetToggleState(), e.OnPointExitCallBack.Execute(t)))
+            t?.IsValid() && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 75, "OnButtonUnHover execute self"), t.IsA(UE.UIButtonComponent.StaticClass()) ? (e = t).OnPointExitCallBack.IsBound() && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 75, "OnButtonUnHover execute parent UIButtonComponent"), e.OnPointExitCallBack.Execute()) : t.IsA(UE.UIExtendToggle.StaticClass()) && ((e = t).OnUnHover && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 75, "OnButtonUnHover execute parent UIExtendToggle"), e.OnUnHover.Broadcast()), e.OnPointExitCallBack.IsBound()) && (GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 75, "OnButtonUnHover execute parent UIButtonComponent"); t = e.GetToggleState(), e.OnPointExitCallBack.Execute(t)))
         };
         this.Hzt = e =>
         {
@@ -178,15 +178,15 @@ this.Fr]]
     }
     OnBeforeShow()
     {
-        this.Owner?.Config?.UseMask ? (ControllerHolder_1.ControllerHolder.GuideController.CheckHasNewTagInHookNameForShow(this.Owner.Config) ? (this.OUv = this.wzt, UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForGuide(this.wzt)) : (this.OUv = this.xzt, UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForGuide(this.xzt)), UiNavigationGlobalData_1.UiNavigationGlobalData.AddBlockListenerFocusTag("GuideFocus")) : this.Nzt?.FocusListenerDelegate.Bind(() =>
+        this.Owner?.Config?.UseMask ? (ControllerHolder_1.ControllerHolder.GuideController.CheckHasNewTagInHookNameForShow(this.Owner.Config) ? (this.Ozv = this.wzt, UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForGuide(this.wzt)) : (this.Ozv = this.xzt, UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForGuide(this.xzt)), UiNavigationGlobalData_1.UiNavigationGlobalData.AddBlockListenerFocusTag("GuideFocus")) : this.Nzt?.FocusListenerDelegate.Bind(() =>
         {
             this.kzt()
         })
     }
     OnAfterHide()
     {
-        this.OUv = void 0;
-        this.NUv = !1;
+        this.Ozv = void 0;
+        this.Nzv = !1;
         this.Owner?.Config?.UseMask ? (UiNavigationGlobalData_1.UiNavigationGlobalData.DeleteBlockListenerFocusTag("GuideFocus"), UiNavigationNewController_1.UiNavigationNewController.ResetNavigationFocusForGuide()) : this.Nzt?.FocusListenerDelegate.Unbind()
     }
     OnAfterShow()
@@ -212,25 +212,25 @@ this.Fr]]
     }
     OnTick(e)
     {
-        this.IsShowOrShowing && this.RootItem?.IsValid() && this.xzt?.IsValid() && (this.ApplyButtonFollow(); this.ApplyBgFollow(); this.VUv(); this.Pzt?.OnTick(e))
+        this.IsShowOrShowing && this.RootItem?.IsValid() && this.xzt?.IsValid() && (this.ApplyButtonFollow(); this.ApplyBgFollow(); this.Vzv(); this.Pzt?.OnTick(e))
     }
-    VUv()
+    Vzv()
     {
         if (Info_1.Info.IsInGamepad())
         {
-            var e = this.OUv;
+            var e = this.Ozv;
             if (e?.IsValid())
             {
                 var t = e.GetPositionInViewportWithPivot(!0, new UE.Vector2D(.5, .5));
-                if (this.NUv)
+                if (this.Nzv)
                 {
-                    var i = Math.abs(t.X - this.FUv.X);
-                    o = Math.abs(t.Y - this.FUv.Y);
+                    var i = Math.abs(t.X - this.Fzv.X);
+                    o = Math.abs(t.Y - this.Fzv.Y);
                     if (i < GUIDE_CURSOR_FOLLOW_THRESHOLD && o < GUIDE_CURSOR_FOLLOW_THRESHOLD) return
                 }
-                this.FUv.X = t.X;
-                this.FUv.Y = t.Y;
-                this.NUv = !0, UiNavigationNewController_1.UiNavigationNewController.RefreshNavigationMousePositionForGuide(e)
+                this.Fzv.X = t.X;
+                this.Fzv.Y = t.Y;
+                this.Nzv = !0, UiNavigationNewController_1.UiNavigationNewController.RefreshNavigationMousePositionForGuide(e)
             }
         }
     }

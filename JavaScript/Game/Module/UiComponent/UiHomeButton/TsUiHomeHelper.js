@@ -32,7 +32,7 @@ class TsUiHomeHelper extends UE.LGUIBehaviour
     }
     CreateHomeBtn(e, t)
     {
-        this.HasCreate ? Log_1.Log.CheckError() && Log_1.Log.Error("HomeBtn", 87, "Home键被重复创建") : this.CreateHomeBtnAsync(e, t)
+        this.HasCreate ? Log_1.Log.CheckError() && Log_1.Log.Error("HomeBtn", 88, "Home键被重复创建") : this.CreateHomeBtnAsync(e, t)
     }
     async CreateHomeBtnAsync(e, t)
     {

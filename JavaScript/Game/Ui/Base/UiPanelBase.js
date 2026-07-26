@@ -51,7 +51,7 @@ this.constructor.name]); this.OnAutoDestroy(); this.Destroy())
         };
         this.do_ = () =>
         {
-            this.IsDestroyOrDestroying || this.WaitToDestroy || Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 37, "对象已销毁,生命周期不同步请检查", ["Ts类名";
+            this.IsDestroyOrDestroying || this.WaitToDestroy || Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 38, "对象已销毁,生命周期不同步请检查", ["Ts类名";
 this.constructor.name])
         };
         this.PostClickAudioEvent = t =>
@@ -432,7 +432,7 @@ this.OnHideAsyncImplementImplement()]);
     }
     BindOnClickEvents()
     {
-        for (const t of this.BtnBindInfo) this.F_r.has(t[0]) ? this.BindOnClickEvent(t[0], t[1]) : Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 20, "检查BtnBindInfo中的项是否没有在ComponentsRegisterInfo中注册")
+        for (const t of this.BtnBindInfo) this.F_r.has(t[0]) ? this.BindOnClickEvent(t[0], t[1]) : Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 21, "检查BtnBindInfo中的项是否没有在ComponentsRegisterInfo中注册")
     }
     BindOnClickEvent(t, i)
     {
@@ -608,6 +608,11 @@ this.OnHideAsyncImplementImplement()]);
     {
         t = this.F_r.get(t);
         if (t && t[0] === UE.UIExtendToggleTextureTransition) return t[1]
+    }
+    GetUiExtendToggleTextTransition(t)
+    {
+        t = this.F_r.get(t);
+        if (t && t[0] === UE.UIExtendToggleTextTransition) return t[1]
     }
     GetUiSizeControlByOther(t)
     {

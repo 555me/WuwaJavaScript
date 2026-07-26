@@ -30,7 +30,7 @@ class TsDecoratorCheckAnimalState extends UE.BTDecorator_BlueprintBase
     PerformConditionCheckAI(t, e)
     {
         var s = t.AiController;
-        if (!s) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "错误的Controller类型", ["Type";
+        if (!s) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 30, "错误的Controller类型", ["Type";
 t.GetClass().GetName()]), !1;
         this.InitTsVariables();
         t = s.CharActorComp.Entity.GetComponent(16);

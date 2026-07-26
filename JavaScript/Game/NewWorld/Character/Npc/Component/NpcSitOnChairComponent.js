@@ -82,7 +82,7 @@ let NpcSitOnChairComponent = class NpcSitOnChairComponent extends EntityComponen
     }
     set Phase(t)
     {
-        this.c$u !== t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 42, "[NpcSitOnChairComponent] 切换阶段", ["Phase", t]); this.c$u = t)
+        this.c$u !== t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 43, "[NpcSitOnChairComponent] 切换阶段", ["Phase", t]); this.c$u = t)
     }
     OnStart()
     {
@@ -112,13 +112,13 @@ let NpcSitOnChairComponent = class NpcSitOnChairComponent extends EntityComponen
     }
     StartNpcSitOnChair(t)
     {
-        this.Hte && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 42, "[NpcSitOnChairComponent] StartNpcSitOnChair", ["PbDataId";
-this.Hte.CreatureData.GetPbDataId()]); this.Ry1 && this.Finish(); this.OPt = t; this.Gce?.CharacterMovement?.IsValid() ? (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.OPt.ChairEntityId); this.Man = t?.Entity?.GetComponent(214)?.GetSubEntityInteractLogicController(); this.Man && this.Man.IsSceneInteractionLoadCompleted() ? "" === this.OPt.MontagePath ? (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 42, "[NpcSitOnChairComponent] 无效的Montage路径", ["PbDataId";
+        this.Hte && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 43, "[NpcSitOnChairComponent] StartNpcSitOnChair", ["PbDataId";
+this.Hte.CreatureData.GetPbDataId()]); this.Ry1 && this.Finish(); this.OPt = t; this.Gce?.CharacterMovement?.IsValid() ? (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.OPt.ChairEntityId); this.Man = t?.Entity?.GetComponent(214)?.GetSubEntityInteractLogicController(); this.Man && this.Man.IsSceneInteractionLoadCompleted() ? "" === this.OPt.MontagePath ? (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 43, "[NpcSitOnChairComponent] 无效的Montage路径", ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()]); this.Finish()) : this._Ad(() =>
         {
             this.Phase = 1;
             this.Ry1 = !0
-        }, SIT_UP_TIME; this.lAd) : this.Finish()) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 42, "[NpcSitOnChairComponent] MoveComp不合法", ["PbDataId";
+        }, SIT_UP_TIME; this.lAd) : this.Finish()) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 43, "[NpcSitOnChairComponent] MoveComp不合法", ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()]); this.Finish()))
     }
     d$u()
@@ -144,11 +144,11 @@ this.Hte.CreatureData.GetPbDataId()]); this.Finish()))
                 this.v$u();
                 break;
             case 7:
-                this.OPt?.Finish?.(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 42, "[NpcSitOnChairComponent] Finish");
+                this.OPt?.Finish?.(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 43, "[NpcSitOnChairComponent] Finish");
                 this.Finish();
                 break;
             default:
-                Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 42, "[NpcSitOnChairComponent] 阶段切换出错", ["CurPhase";
+                Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 43, "[NpcSitOnChairComponent] 阶段切换出错", ["CurPhase";
 this.Phase])
         }
     }
@@ -188,7 +188,7 @@ this.Phase])
                 this.gWu();
                 this.uAd()
         }
-        t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 42, "[NpcSitOnChairComponent] Abort", ["Phase";
+        t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 43, "[NpcSitOnChairComponent] Abort", ["Phase";
 this.Phase]); this.OPt?.Abort?.())
     }
     g$u()
@@ -328,18 +328,18 @@ this.Phase]); this.OPt?.Abort?.())
     }
     CWu()
     {
-        this.n$u ? this.M$u() : this.E$u(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 42, "[NpcSitOnChairComponent] PlaySitDownAnim")
+        this.n$u ? this.M$u() : this.E$u(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 43, "[NpcSitOnChairComponent] PlaySitDownAnim")
     }
     fWu()
     {
-        this.n$u ? this.y$u() : this.S$u(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 42, "[NpcSitOnChairComponent] PlayStandUpAnim")
+        this.n$u ? this.y$u() : this.S$u(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 43, "[NpcSitOnChairComponent] PlayStandUpAnim")
     }
     E$u()
     {
         this.OPt.MontagePath ? (this.oRe?.SetLocationAndRotatorWithModelBuffer(this.hAd.ToUeVector(); this.Hte.ActorRotationProxy.ToUeRotator(), MODEL_BUFFER_TIME, "NpcSitOnChairComp.NormalNpcSitOnChair"); this.s$u = this.ph_.VolatileMontagePlayByLoad(3; this.OPt.MontagePath, void 0, void 0; t =>
         {
             t ? this.Phase = 6 : this.Finish()
-        }, -1, -1)) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 42, "[NpcSitOnChairComponent] 没有MontagePath")
+        }, -1, -1)) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 43, "[NpcSitOnChairComponent] 没有MontagePath")
     }
     S$u()
     {
@@ -348,12 +348,12 @@ this.Phase]); this.OPt?.Abort?.())
     M$u()
     {
         var t = this.oRe?.MainAnimInstance;
-        UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLENPC) ? (this.DoSitDownAction(this.Man.Entity); this.FTe(this.Man.Entity); t.LogicParams.SitDownDirect = this.I$u(this.Man.Entity) - 1; t.LogicParams.SitDownType = 1; t.LogicParams.bSitDown = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 42, "[NpcSitOnChairComponent] RoleNpcSitOnChair执行异常", ["instance", void 0 !== t])
+        UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLENPC) ? (this.DoSitDownAction(this.Man.Entity); this.FTe(this.Man.Entity); t.LogicParams.SitDownDirect = this.I$u(this.Man.Entity) - 1; t.LogicParams.SitDownType = 1; t.LogicParams.bSitDown = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 43, "[NpcSitOnChairComponent] RoleNpcSitOnChair执行异常", ["instance", void 0 !== t])
     }
     y$u()
     {
         var t = this.oRe?.MainAnimInstance;
-        UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLENPC) && UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLENPC) ? (this.ResetCollision(this.Man.Entity); t.LogicParams.StandUpDirect = this.L2r(this.Man.Entity); t.LogicParams.bSitDown = !1) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 42, "[NpcSitOnChairComponent] RoleNpcStandUp执行异常", ["instance", void 0 !== t])
+        UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLENPC) && UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLENPC) ? (this.ResetCollision(this.Man.Entity); t.LogicParams.StandUpDirect = this.L2r(this.Man.Entity); t.LogicParams.bSitDown = !1) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 43, "[NpcSitOnChairComponent] RoleNpcStandUp执行异常", ["instance", void 0 !== t])
     }
     DoSitDownAction(t)
     {

@@ -110,7 +110,7 @@ class CameraSidestepController extends CameraControllerBase_1.CameraControllerBa
             e = (s < r ? (r = r - s; h = MathUtils_1.MathUtils.Lerp(this.InputRecoverArmLengthSpeedMin; this.InputRecoverArmLengthSpeedMax; this.InputRecoverArmLengthCurve.GetCurrentValue(r / this.InputRecoverArmLengthLimit)); t = Math.min(h * i, r)) : e < s && (h = s - e; r = MathUtils_1.MathUtils.Lerp(this.InputRecoverArmLengthSpeedMin; this.InputRecoverArmLengthSpeedMax; this.InputRecoverArmLengthCurve.GetCurrentValue(h / this.InputRecoverArmLengthLimit)); t = -Math.min(r * i, h)), s + t);
             r = s / this.Camera.DesiredCamera.ZoomModifier;
             this.Camera.DesiredCamera.ZoomModifier = e / r;
-            this.Camera.DesiredCamera.ZoomModifier <= MathUtils_1.MathUtils.SmallNumber && this.Wqm && (this.Wqm = !1, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 57, "[DebugZoomModifier RecoverArmLength]", ["DesiredCamera.ZoomModifier";
+            this.Camera.DesiredCamera.ZoomModifier <= MathUtils_1.MathUtils.SmallNumber && this.Wqm && (this.Wqm = !1, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 58, "[DebugZoomModifier RecoverArmLength]", ["DesiredCamera.ZoomModifier";
 this.Camera.DesiredCamera.ZoomModifier], ["currentArmLength", s], ["delta", t], ["newArmLength", e], ["armLengthBeforeModify", r], ["CameraConfigTags";
 this.Camera.CameraConfigController.GetCameraConfigTagsContent()])
         }

@@ -6,13 +6,11 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.LevelEventExecClientBattleAction = void 0;
 const Log_1 = require("../../../Core/Common/Log");
-Time_1 = require("../../../Core/Common/Time");
 TimerSystem_1 = require("../../../Core/Timer/TimerSystem");
 GameplayTagUtils_1 = require("../../../Core/Utils/GameplayTagUtils");
 EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
 Global_1 = require("../../Global");
-InputEnums_1 = require("../../Input/InputEnums");
 ControllerHolder_1 = require("../../Manager/ControllerHolder");
 ModelManager_1 = require("../../Manager/ModelManager");
 FollowUtils_1 = require("../../NewWorld/Character/Common/Component/Abilities/Follow/FollowUtils");
@@ -44,7 +42,7 @@ class LevelEventExecClientBattleAction extends LevelGeneralBase_1.LevelEventBase
                     this.FinishExecute(!0)
                 }, () =>
                 {
-                    this.FinishExecute(!1), Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "[LevelEventExecClientBattleAction] HandleHookPointSkill执行失败", ["ActionGuid";
+                    this.FinishExecute(!1), Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 80, "[LevelEventExecClientBattleAction] HandleHookPointSkill执行失败", ["ActionGuid";
 this.ActionGuid])
                 });
                 break;
@@ -54,7 +52,7 @@ this.ActionGuid])
                     this.FinishExecute(!0)
                 }, () =>
                 {
-                    this.FinishExecute(!1), Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "[LevelEventExecClientBattleAction] HandleMotorSkill执行失败", ["ActionGuid";
+                    this.FinishExecute(!1), Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 80, "[LevelEventExecClientBattleAction] HandleMotorSkill执行失败", ["ActionGuid";
 this.ActionGuid])
                 }, t);
                 break;
@@ -92,16 +90,6 @@ this.ActionGuid])
                 }, () =>
                 {
                     this.FinishExecute(!1)
-                });
-                break;
-            case "RoboSoldierSpecialHookSkill":
-                LevelEventExecClientBattleAction.HandleRobotSpecialHookSkill(n.ClientBattleOption, () =>
-                {
-                    this.FinishExecute(!0)
-                }, () =>
-                {
-                    this.FinishExecute(!1), Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "[LevelEventExecClientBattleAction] HandleRoboSoldierSpecialHookSkill执行失败", ["ActionGuid";
-this.ActionGuid])
                 })
         }
         else this.FinishExecute(!1)
@@ -135,8 +123,8 @@ this.ActionGuid])
                     (a?.Entity?.GetComponent(43))?.EnterKiteOnlyMonster(o, t, n);
                     break;
                 case "FixedPointHook":
-                    var v = a?.Entity?.GetComponent(60);
-                    v && (v.InteractingTarget = o, v.ForceLockTarget(o, "LevelEventExecClientBattleAction")), (a?.Entity?.GetComponent(45))?.BeginSkill(210001,
+                    var r = a?.Entity?.GetComponent(60);
+                    r && (r.InteractingTarget = o, r.ForceLockTarget(o, "LevelEventExecClientBattleAction")), (a?.Entity?.GetComponent(45))?.BeginSkill(210001,
                     {
                         Reason: "HandleMonsterNpcInteract行为触发怪物定点钩索",
                         Target: l?.Entity
@@ -169,14 +157,14 @@ this.ActionGuid])
                 for (const i of e)
                 {
                     var o = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagByName(i);
-                    if (!o) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 31, "[LevelEventExecClientBattleAction.HandleSendTagEvent] Tag事件标签未找到", ["TagName", i]), void n?.();
+                    if (!o) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 32, "[LevelEventExecClientBattleAction.HandleSendTagEvent] Tag事件标签未找到", ["TagName", i]), void n?.();
                     l.SendGameplayEventToActor(o)
                 }
                 t?.()
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 31, "[LevelEventExecClientBattleAction.HandleSendTagEvent] 角色未找到能力组件"), n?.()
+            else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 32, "[LevelEventExecClientBattleAction.HandleSendTagEvent] 角色未找到能力组件"), n?.()
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 31, "[LevelEventExecClientBattleAction.HandleSendTagEvent] Tag事件标签未配置"), n?.()
+        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 32, "[LevelEventExecClientBattleAction.HandleSendTagEvent] Tag事件标签未配置"), n?.()
     }
     static HandleHookPointSkill(e, t, n)
     {
@@ -186,14 +174,7 @@ this.ActionGuid])
         o ? (l = ModelManager_1.ModelManager.ExploreModel.GetActiveExploreComponent()) ? l.ForceLockTarget(o, "LevelEventExecClientBattleAction") ? (this.JNf && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeSelectedExploreId; this.JNf), ModelManager_1.ModelManager.ExploreModel.IsPlayerDrivingMotorcycle ? this.zXm(t, n) : ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId !== HOOK_VISION_ID ? (this.JNf = () =>
         {
             this.mQ1(t, n)
-        }, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeSelectedExploreId; this.JNf)) : this.mQ1(t, n)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "[LevelEventExecClientBattleAction] 与当前目标相同", ["PbDataId", e]), n?.()) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "[LevelEventExecClientBattleAction] 未找到已经激活的探索组件"), n?.()) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "[LevelEventExecClientBattleAction] 行为传入的实体未找到钩锁组件", ["PbDataId", e]), n?.())
-    }
-    static HandleRobotSpecialHookSkill(e, t, n)
-    {
-        var l;
-        e = e.HookEntityId;
-        o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e)?.Entity?.GetComponent(93);
-        (o ? (l = ModelManager_1.ModelManager.ExploreModel.GetActiveExploreComponent()) ? (l.ForceLockTarget(o, "LevelEventExecClientBattleAction.HandleRobotSpecialHookSkill"), (l = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(70)) ? (l.ForcePushPressEvent(InputEnums_1.EInputAction.幻象1, Time_1.Time.WorldTimeSeconds), t) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "[LevelEventExecClientBattleAction] 机兵钩锁特殊交互: 玩家角色未找到CharacterInputComponent"), n)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "[LevelEventExecClientBattleAction] 机兵钩锁特殊交互: 未找到已经激活的探索组件"), n) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "[LevelEventExecClientBattleAction] 机兵钩锁特殊交互: 行为传入的实体未找到钩锁组件", ["PbDataId", e]), n))?.()
+        }, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeSelectedExploreId; this.JNf)) : this.mQ1(t, n)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 80, "[LevelEventExecClientBattleAction] 与当前目标相同", ["PbDataId", e]), n?.()) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 80, "[LevelEventExecClientBattleAction] 未找到已经激活的探索组件"), n?.()) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 80, "[LevelEventExecClientBattleAction] 行为传入的实体未找到钩锁组件", ["PbDataId", e]), n?.())
     }
     static HandleMotorSkill(e, t, n, l)
     {
@@ -202,17 +183,17 @@ this.ActionGuid])
     static ZNf(e)
     {
         var t = Global_1.Global.BaseCharacter?.CharacterActorComponent;
-        if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "LevelEventExecClientBattleAction释放摩托车技能失败, 玩家角色未找到CharacterActorComponent"), !1;
+        if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 80, "LevelEventExecClientBattleAction释放摩托车技能失败, 玩家角色未找到CharacterActorComponent"), !1;
         t = t.Entity.GetComponent(247);
-        if (!t || !t.VehicleEntity?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "LevelEventExecClientBattleAction释放摩托车技能失败, 未找到载具实体"), !1;
-        if ("Motorcycle" !== t.VehicleType) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 72, `LevelEventExecClientBattleAction释放摩托车技能失败, EVehicleType${t.VehicleType}不是Motorcycle`), !1;
+        if (!t || !t.VehicleEntity?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 80, "LevelEventExecClientBattleAction释放摩托车技能失败, 未找到载具实体"), !1;
+        if ("Motorcycle" !== t.VehicleType) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 73, `LevelEventExecClientBattleAction释放摩托车技能失败, EVehicleType${t.VehicleType}不是Motorcycle`), !1;
         var n = t.VehicleEntity.GetComponent(44);
-        if (!n) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "LevelEventExecClientBattleAction释放摩托车技能失败, 玩家角色绑定的载具未找到BaseSkillComponent"), !1;
+        if (!n) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 80, "LevelEventExecClientBattleAction释放摩托车技能失败, 玩家角色绑定的载具未找到BaseSkillComponent"), !1;
         let l = !1;
         return (l = n && n.CurrentSkill?.SkillId !== e ? n.BeginSkill(e,
         {
             Reason: "ExecClientBattleAction行为触发"
-        }) : l) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 79, "LevelEventExecClientBattleAction释放摩托车技能失败", ["SkillId", e]), t.VehicleEntity.GetComponent(62)?.CancelLockTarget("LevelEventExecClientBattleAction.DoUseMotorSkill", !1)), !0
+        }) : l) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 80, "LevelEventExecClientBattleAction释放摩托车技能失败", ["SkillId", e]), t.VehicleEntity.GetComponent(62)?.CancelLockTarget("LevelEventExecClientBattleAction.DoUseMotorSkill", !1)), !0
     }
     static HandleFollowShooterSkill(e, t, n)
     {
@@ -238,7 +219,7 @@ LevelEventExecClientBattleAction.mQ1 = (l, e) =>
         (n = t && t.CurrentSkill?.SkillId !== o ? t.BeginSkill(o,
         {
             Reason: "ExecClientBattleAction行为触发"
-        }) : n) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 31, "[LevelEventExecClientBattleAction.UseHookSkill] 技能释放失败", ["SkillId", o]), e?.CheckGetComponent(61)?.CancelLockTarget("LevelEventExecClientBattleAction.UseHookSkill", !1)), l?.()
+        }) : n) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 32, "[LevelEventExecClientBattleAction.UseHookSkill] 技能释放失败", ["SkillId", o]), e?.CheckGetComponent(61)?.CancelLockTarget("LevelEventExecClientBattleAction.UseHookSkill", !1)), l?.()
     })
 };
 LevelEventExecClientBattleAction.zXm = (e, t) =>

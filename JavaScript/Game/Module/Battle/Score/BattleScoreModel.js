@@ -53,7 +53,7 @@ class BattleScoreModel extends ModelBase_1.ModelBase
     UpdateScoreEnable(e, t)
     {
         this.Hul.set(e, t), t || this.vIn.set(e, 0);
-        this.CacheScoreConfig(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleScoreEnableChanged, e, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "战斗评分开关改变", ["scoreId", e], ["enable", t])
+        this.CacheScoreConfig(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleScoreEnableChanged, e, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "战斗评分开关改变", ["scoreId", e], ["enable", t])
     }
     GetScoreConfig(e; t = !1)
     {

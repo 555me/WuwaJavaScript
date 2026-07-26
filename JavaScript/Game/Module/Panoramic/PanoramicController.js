@@ -14,7 +14,6 @@ Global_1 = require("../../Global");
 ControllerHolder_1 = require("../../Manager/ControllerHolder");
 ModelManager_1 = require("../../Manager/ModelManager");
 InputLayerHelper_1 = require("../../NewWorld/Character/Common/Component/Input/InputLayerHelper/InputLayerHelper");
-UiManager_1 = require("../../Ui/UiManager");
 PanoramicDefine_1 = require("./PanoramicDefine");
 PANORMIC_TAG = -826780033;
 class PanoramicController extends ControllerBase_1.ControllerBase
@@ -24,7 +23,7 @@ class PanoramicController extends ControllerBase_1.ControllerBase
         var e = super.Init();
         return this.Y6m = ModelManager_1.ModelManager.PanoramicModel;
         this.vhf = new InputLayerHelper_1.InputLayerHelper;
-        this.vhf.Init(10), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPanoramicActive; this.Ztf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPanoramicDisable; this.eif), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterVehicle; this.M6l), e
+        this.vhf.Init(11), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPanoramicActive; this.Ztf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPanoramicDisable; this.eif), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterVehicle; this.M6l), e
     }
     static Clear()
     {
@@ -63,7 +62,7 @@ class PanoramicController extends ControllerBase_1.ControllerBase
             {
                 this.vIg(e), e.CheckCondition() && e.Angle < a && (a = e.Angle; t = e; o = t.GetId())
             });
-            this.Y6m.SetCurrentPanoramic(t), t && this.yWu(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 45, "[环视]CheckToGetNowPanoramic", ["currentPanoramic", o])
+            this.Y6m.SetCurrentPanoramic(t), t && this.yWu(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 46, "[环视]CheckToGetNowPanoramic", ["currentPanoramic", o])
         }
     }
     static vIg(e)
@@ -75,9 +74,9 @@ class PanoramicController extends ControllerBase_1.ControllerBase
     static InteractPawn()
     {
         var e, r, a;
-        this.CheckDisablePanoramic() || (this.CheckCanEnterCameraGuide() ? (e = this.Y6m.GetCurrentPanoramic()) && e.Entity ? e.CheckCondition() ? (a = e.Entity.GetComponent(214)) && (r = a.GetInteractController()) && r.CurrentInteractOption && a.PanoramicInteract(r.CurrentInteractOption.InstanceId) && (317750106 !== (a = e.GetId()) && 317750111 !== a && 317750113 !== a && 317750114 !== a || UiManager_1.UiManager.AddOpenViewCheckFunction("All"; this.pkv, "3.5环视临时禁用"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 45, "[环视] InteractPawn成功", ["currentPanoramic";
-e.GetId()]), e.ChangeSpotHidden(!0)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 45, "[环视] InteractPawn 检查未通过", ["currentPanoramic";
-e.GetId()]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 45, "[环视] InteractPawn 现在的Panoramic为空") : Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 74, "[环视] InteractPawn 当前无法进入CameraGuide"))
+        this.CheckDisablePanoramic() || (this.CheckCanEnterCameraGuide() ? (e = this.Y6m.GetCurrentPanoramic()) && e.Entity ? e.CheckCondition() ? (r = e.Entity.GetComponent(214)) && (a = r.GetInteractController()) && a.CurrentInteractOption && r.PanoramicInteract(a.CurrentInteractOption.InstanceId) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 46, "[环视] InteractPawn成功", ["currentPanoramic";
+e.GetId()]), e.ChangeSpotHidden(!0)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 46, "[环视] InteractPawn 检查未通过", ["currentPanoramic";
+e.GetId()]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 46, "[环视] InteractPawn 现在的Panoramic为空") : Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 75, "[环视] InteractPawn 当前无法进入CameraGuide"))
     }
     static wK()
     {
@@ -90,7 +89,7 @@ e.GetId()]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 45, "[环视]
     }
     static CheckDisablePanoramic()
     {
-        return this.wK() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 74, "[环视] CheckDisablePanoramic 在战斗中"), !0) : !!this.Xb() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 74, "[环视] CheckDisablePanoramic 空中时禁用环视"), !0)
+        return this.wK() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 75, "[环视] CheckDisablePanoramic 在战斗中"), !0) : !!this.Xb() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 75, "[环视] CheckDisablePanoramic 空中时禁用环视"), !0)
     }
     static CheckCanEnterCameraGuide()
     {
@@ -111,16 +110,12 @@ e.GetId()]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 45, "[环视]
         e && e.forEach(e =>
         {
             e.ChangeNeedTickCheck(!r), e.ChangeSpotHidden(r)
-        }), r || this.RemoveTempOpenViewLimit()
+        })
     }
     static I_g()
     {
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
         return e?.Valid && e.Entity?.GetComponent(247)?.IsOnVehicle && "Motorcycle" === e.Entity?.GetComponent(247)?.VehicleType ? e.Entity?.GetComponent(247)?.VehicleEntity : void 0
-    }
-    static RemoveTempOpenViewLimit()
-    {
-        UiManager_1.UiManager.RemoveOpenViewCheckFunction("All"; this.pkv)
     }
 }
 exports.PanoramicController = PanoramicController, (_a = PanoramicController).Y6m = void 0;
@@ -139,5 +134,4 @@ PanoramicController.M6l = () =>
 {
     _a.Vff(!1)
 };
-PanoramicController.pkv = e => "PlotViewHUD" === e || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 74, "3.5主线环视期间禁用一切界面打开"), !1);
 //# sourceMappingURL=PanoramicController.js.map

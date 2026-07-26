@@ -41,7 +41,7 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase
         this.SubPackageDownLoadList = [];
         this.KeyIncludeSubPackageList = [];
         this.HaveTipsOutOfSpaceList = [];
-        this.nB0 = void 0;
+        this.FB0 = void 0;
         this.QFm = !1;
         this.OnDownloadFinish = (e, r) =>
         {
@@ -319,7 +319,7 @@ class SubPackageDownLoadModel extends ModelBase_1.ModelBase
     CheckGuideQuestNeedDownLoad()
     {
         var e = [];
-        for (const o of this.nB0 ?? (this.nB0 = GuideDownLoadQuestAll_1.configGuideDownLoadQuestAll.GetConfigList() ?? []))
+        for (const o of this.FB0 ?? (this.FB0 = GuideDownLoadQuestAll_1.configGuideDownLoadQuestAll.GetConfigList() ?? []))
         {
             var r = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(o.QuestId);
             if (3 !== r && 2 !== r)

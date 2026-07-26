@@ -230,7 +230,7 @@ let BaseSplineMoveComponent = class BaseSplineMoveComponent extends EntityCompon
         this.TmpQuat = Quat_1.Quat.Create();
         this.TmpQuat1 = Quat_1.Quat.Create();
         this.TmpRotator = Rotator_1.Rotator.Create();
-        this.Tav = !1;
+        this.Jhv = !1;
         this.OnTeleportWrapper = () =>
         {
             (this.SplineMoveParamsMap.size || this.SplineStack.length) && this.OnTeleportChangeLocation()
@@ -396,7 +396,7 @@ this.SplineStack.length]), i || this.SelectNextSplineMove())
     {}
     OnSelectNextSplineMoveBegin()
     {
-        this.Tav = !!this.CurrentSplineMoveParams?.UseSplineGravity
+        this.Jhv = !!this.CurrentSplineMoveParams?.UseSplineGravity
     }
     OnSelectNextSplineMoveEnd()
     {
@@ -404,7 +404,7 @@ this.SplineStack.length]), i || this.SelectNextSplineMove())
         this.LastSplineDirection.DeepCopy(this.SplineDirection);
         this.LastSplineLocation.DeepCopy(this.SplineLocation);
         this.LastTimeKey = exports.INVALID_TIME_KEY;
-        this.CurrentSplineMoveParams?.UseSplineGravity ? this.UpdateSplineGravity(0) : this.Tav && this.UpdateSplineGravity(2)
+        this.CurrentSplineMoveParams?.UseSplineGravity ? this.UpdateSplineGravity(0) : this.Jhv && this.UpdateSplineGravity(2)
     }
     UpdateSplineLocationAndDirection()
     {

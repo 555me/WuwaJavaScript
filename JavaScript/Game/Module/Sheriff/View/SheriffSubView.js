@@ -22,7 +22,7 @@ class SheriffSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.t4f = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo;
         this.zdp = e =>
         {
-            e === this.ActivityBaseData?.Id && this.STv()
+            e === this.ActivityBaseData?.Id && this.b2v()
         };
         this._Qm = () =>
         {
@@ -36,10 +36,7 @@ class SheriffSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         };
         this.jho = () =>
         {
-            ModelManager_1.ModelManager.SheriffModel.ClearShopRedDot(), UiManager_1.UiManager.OpenView("SheriffShopView", void 0, (e, i) =>
-            {
-                e && UiManager_1.UiManager.GetViewByName("CommonActivityView")?.AddChildViewById(i)
-            })
+            ModelManager_1.ModelManager.SheriffModel.ClearShopRedDot(), UiManager_1.UiManager.OpenView("SheriffShopView")
         };
         this.tWt = () =>
         {
@@ -60,23 +57,23 @@ this.jho]]
     {
         this._Qm();
         this.G_l();
-        this.STv()
+        this.b2v()
     }
     OnRefreshView()
     {
         this._Qm();
         this.G_l();
-        this.STv()
+        this.b2v()
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshGoods; this._Qm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSheriffShopRedDotRefresh; this._Qm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.zdp)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSheriffShopRedDotRefresh; this._Qm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.zdp)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGoods; this._Qm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSheriffShopRedDotRefresh; this._Qm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.zdp)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSheriffShopRedDotRefresh; this._Qm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.zdp)
     }
-    STv()
+    b2v()
     {
         this.t4f.SetFunctionRedDotVisible(this.ActivityBaseData?.IsUnlockRedDotActive() ?? !1)
     }

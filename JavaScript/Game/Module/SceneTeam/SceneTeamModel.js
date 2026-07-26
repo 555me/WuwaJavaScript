@@ -133,7 +133,7 @@ class SceneTeamModel extends ModelBase_1.ModelBase
         var a = this.$po.get(t);
         if (a)
         {
-            if (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "切换编队组", ["PlayerId", t], ["GroupType", r]), r !== a.GetCurrentGroupType())
+            if (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "切换编队组", ["PlayerId", t], ["GroupType", r]), r !== a.GetCurrentGroupType())
             {
                 this.uMl(t, a, r);
                 let e = o;
@@ -141,7 +141,7 @@ class SceneTeamModel extends ModelBase_1.ModelBase
                 this.tvo(e, i)
             }
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 48, "切换编队组玩家不存在", ["PlayerId", t])
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 49, "切换编队组玩家不存在", ["PlayerId", t])
     }
     uMl(e, t, r)
     {
@@ -202,7 +202,7 @@ class SceneTeamModel extends ModelBase_1.ModelBase
                     for (const c of d.GroupRoleList)
                         if (c.RoleId === n)
                         {
-                            Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "更新编队组数据时，覆盖服务端当前角色", ["ServerRoleId", e], ["ClientRoleId", n]);
+                            Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "更新编队组数据时，覆盖服务端当前角色", ["ServerRoleId", e], ["ClientRoleId", n]);
                             e = n;
                             break
                         } t.UpdateGroup(d.GroupType, d.GroupRoleList, e, d.LivingState ?? 1, d.IsFixedLocation ?? !1)
@@ -225,13 +225,13 @@ class SceneTeamModel extends ModelBase_1.ModelBase
     }
     tvo(a; n = !1)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "刷新出战编队，开始");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "刷新出战编队，开始");
         this._Mm();
         this.RefreshLastTransform();
         this.aPr.length = 0;
         this.Jpo.clear();
         this.SeamlessWaitUpdateTeamTimer && (this.SeamlessWaitUpdateTeamTimer.Remove(); this.SeamlessWaitUpdateTeamTimer = void 0);
-        this.Vpo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "刷新出战编队，中断等待"); this.Vpo.Cancel());
+        this.Vpo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "刷新出战编队，中断等待"); this.Vpo.Cancel());
         this.ziC = Date.now();
         let s = void 0;
         h = !1;
@@ -254,9 +254,9 @@ class SceneTeamModel extends ModelBase_1.ModelBase
                 }
             }
         }
-        this.GetTeamItems(!0).length <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 48, "刷新出战编队，当前玩家无角色实体") : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "刷新出战编队，等待加载开始"); this.Vpo = WaitEntityTask_1.WaitEntityTask.Create("SceneTeamModel.TeamGoBattle", e; e =>
+        this.GetTeamItems(!0).length <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 49, "刷新出战编队，当前玩家无角色实体") : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "刷新出战编队，等待加载开始"); this.Vpo = WaitEntityTask_1.WaitEntityTask.Create("SceneTeamModel.TeamGoBattle", e; e =>
         {
-            e || Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 48, "刷新出战编队，加载角色失败"), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "刷新出战编队，等待加载结束");
+            e || Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 49, "刷新出战编队，加载角色失败"), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "刷新出战编队，等待加载结束");
             this.RefreshLastTransform();
             this.Bvl(a);
             var e = s?.EntityHandle;
@@ -269,7 +269,7 @@ class SceneTeamModel extends ModelBase_1.ModelBase
             }));
             else
             {
-                Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 48, "刷新出战编队，当前角色不可上阵");
+                Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 49, "刷新出战编队，当前角色不可上阵");
                 for (const i of this.aPr)
                     if (i.IsMyRole() && i.CanControl())
                     {
@@ -282,7 +282,7 @@ class SceneTeamModel extends ModelBase_1.ModelBase
                         {
                             FilterSameRole: !1
                         }), void this.pHs()
-                    } if (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 48, "刷新出战编队，未找到存活角色"), s)
+                    } if (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 49, "刷新出战编队，未找到存活角色"), s)
                 {
                     this.ChangeRole(s.GetCreatureDataId(),
                     {
@@ -292,7 +292,7 @@ class SceneTeamModel extends ModelBase_1.ModelBase
                     const o = s.EntityHandle?.Entity;
                     o?.DisableByKey(1, !0)
                 }
-                else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 48, "刷新出战编队，数据错误，当前玩家找不到可上阵角色", ["CurrentRole";
+                else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 49, "刷新出战编队，数据错误，当前玩家找不到可上阵角色", ["CurrentRole";
 this.$po.get(l)?.GetCurrentGroup()?.GetCurrentRole()])
             }
             this.pHs()
@@ -310,7 +310,7 @@ this.$po.get(l)?.GetCurrentGroup()?.GetCurrentRole()])
         this.IsTeamReady = !0;
         this.LoadTeamPromise?.SetResult(!0);
         this.LoadTeamPromise = void 0;
-        this.ivo(), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "刷新出战编队，结束")
+        this.ivo(), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "刷新出战编队，结束")
     }
     ivo()
     {
@@ -348,7 +348,7 @@ this.$po.get(l)?.GetCurrentGroup()?.GetCurrentRole()])
                     for (const n of this.aPr)
                         if (n.GetCreatureDataId() === i)
                         {
-                            Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "更新联机场景队伍"), n.UpdateEntityHandle();
+                            Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "更新联机场景队伍"), n.UpdateEntityHandle();
                             this.ivo();
                             break
                         }
@@ -369,7 +369,7 @@ this.$po.get(l)?.GetCurrentGroup()?.GetCurrentRole()])
     }
     AddPreloadEntity(e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "添加预加载角色实体", ["CreatureDataId", e]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "添加预加载角色实体", ["CreatureDataId", e]);
         this.bhl.add(e)
     }
     GetPreloadEntityData(e)
@@ -500,13 +500,13 @@ this.$po.get(l)?.GetCurrentGroup()?.GetCurrentRole()])
     }
     ChangeRole(e; t = void 0)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "开始切换角色", ["CreatureDataId", e]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "开始切换角色", ["CreatureDataId", e]);
         var r, i, o, a, n;
         s = this.GetTeamItem(e,
         {
             ParamType: 3
         });
-        s && s.IsMyRole() ? (r = t?.ForceChangeRole ?? !1, s.CanControl(r) ? (r = this.GetCurrentTeamItem?.EntityHandle, (i = s.EntityHandle) ? (o = ModelManager_1.ModelManager.PlayerInfoModel.GetId(); this.$po.get(o)?.GetCurrentGroup()?.SetCurrentRole(s.GetCreatureDataId()); this.YBi = s, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBeforeChangeRole, i, r); o = t?.UseGoBattleSkill ?? !1; s = t?.CoolDown ?? 0; a = t?.GoDownWaitSkillEnd ?? !1; n = t?.AllowRefreshTransform ?? !i.Entity?.Active; t = t?.ForceInheritTransform ?? !0; this.Xpo.Start(), RoleTeamComponent_1.RoleTeamComponent.OnChangeRole(r, i, o, s, a, n, t); this.Xpo.Stop(), r && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRoleGoDown, r.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeRole, i, r)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 48, "角色实体无效", ["CreatureDataId", e])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 48, "角色不允许操控", ["CreatureDataId", e])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 48, "队伍实例不存在或非本机角色", ["CreatureDataId", e])
+        s && s.IsMyRole() ? (r = t?.ForceChangeRole ?? !1, s.CanControl(r) ? (r = this.GetCurrentTeamItem?.EntityHandle, (i = s.EntityHandle) ? (o = ModelManager_1.ModelManager.PlayerInfoModel.GetId(); this.$po.get(o)?.GetCurrentGroup()?.SetCurrentRole(s.GetCreatureDataId()); this.YBi = s, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBeforeChangeRole, i, r); o = t?.UseGoBattleSkill ?? !1; s = t?.CoolDown ?? 0; a = t?.GoDownWaitSkillEnd ?? !1; n = t?.AllowRefreshTransform ?? !i.Entity?.Active; t = t?.ForceInheritTransform ?? !0; this.Xpo.Start(), RoleTeamComponent_1.RoleTeamComponent.OnChangeRole(r, i, o, s, a, n, t); this.Xpo.Stop(), r && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRoleGoDown, r.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeRole, i, r)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 49, "角色实体无效", ["CreatureDataId", e])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 49, "角色不允许操控", ["CreatureDataId", e])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneTeam", 49, "队伍实例不存在或非本机角色", ["CreatureDataId", e])
     }
     OtherPlayerChangeRole(e, t)
     {
@@ -515,7 +515,7 @@ this.$po.get(l)?.GetCurrentGroup()?.GetCurrentRole()])
     RefreshLastTransform()
     {
         var e = this.GetCurrentEntity;
-        e?.Valid ? (e = ControllerHolder_1.ControllerHolder.CharacterController.GetActor(e))?.IsValid() ? (e = e.D_GetTransform(); this.Zpo = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneTeam", 48, "刷新继承位置信息成功", ["transform", e.ToString()])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneTeam", 48, "刷新继承位置信息时，当前角色Actor已失效") : Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneTeam", 48, "刷新继承位置信息时，当前角色实体已失效")
+        e?.Valid ? (e = ControllerHolder_1.ControllerHolder.CharacterController.GetActor(e))?.IsValid() ? (e = e.D_GetTransform(); this.Zpo = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneTeam", 49, "刷新继承位置信息成功", ["transform", e.ToString()])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneTeam", 49, "刷新继承位置信息时，当前角色Actor已失效") : Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneTeam", 49, "刷新继承位置信息时，当前角色实体已失效")
     }
     SetLastTransform(e)
     {
@@ -551,7 +551,7 @@ this.$po.get(l)?.GetCurrentGroup()?.GetCurrentRole()])
     }
     RoleDeathEnded(e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "开始执行队伍角色死亡逻辑", ["EntityId", e]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "开始执行队伍角色死亡逻辑", ["EntityId", e]);
         var e = this.GetTeamItem(e,
         {
             ParamType: 1
@@ -563,7 +563,7 @@ this.$po.get(l)?.GetCurrentGroup()?.GetCurrentRole()])
             i = e.GetPlayerId();
             i = this.$po.get(i)?.GetCurrentGroup();
             if (i && r === i.GetGroupType())
-                if (2 === i.GetLivingState() || e.IsAutoRole()) Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "隐藏死亡角色"), t.DisableByKey(1, !0);
+                if (2 === i.GetLivingState() || e.IsAutoRole()) Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "隐藏死亡角色"), t.DisableByKey(1, !0);
                 else if (t.GetComponent(3)?.IsAutonomousProxy)
             {
                 e = this.GetCurrentTeamItem;
@@ -574,20 +574,20 @@ this.$po.get(l)?.GetCurrentGroup()?.GetCurrentRole()])
                             if (a.CanControl())
                             {
                                 var o = a.GetCreatureDataId();
-                                Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "前台角色死亡进行切人", ["CreatureDataId", o]), ControllerHolder_1.ControllerHolder.SceneTeamController.RequestChangeRole(o,
+                                Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "前台角色死亡进行切人", ["CreatureDataId", o]), ControllerHolder_1.ControllerHolder.SceneTeamController.RequestChangeRole(o,
                                 {
                                     GoBattleInvincible: !0
                                 });
                                 break
                             }
                     }
-                else Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "当前角色未死亡");
-                else Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "死亡时编队无当前角色")
+                else Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "当前角色未死亡");
+                else Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "死亡时编队无当前角色")
             }
-            else Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "非逻辑主控死亡不进行切人");
-            else Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "死亡角色非玩家当前编队", ["DeadGroupType", r], ["CurrentGroupType", i?.GetGroupType()])
+            else Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "非逻辑主控死亡不进行切人");
+            else Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "死亡角色非玩家当前编队", ["DeadGroupType", r], ["CurrentGroupType", i?.GetGroupType()])
         }
-        else Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "无法获取死亡角色Entity")
+        else Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "无法获取死亡角色Entity")
     }
     IsAllDid()
     {
@@ -647,7 +647,7 @@ this.$po.get(l)?.GetCurrentGroup()?.GetCurrentRole()])
                     })
                 }
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("SceneTeam", 48, "初始化失败队伍失败，GetSpawnTransform为空。")
+            else Log_1.Log.CheckError() && Log_1.Log.Error("SceneTeam", 49, "初始化失败队伍失败，GetSpawnTransform为空。")
         }
     }
 }

@@ -78,9 +78,9 @@ class PlotPortraitItem extends UiPanelBase_1.UiPanelBase
         {
             const s = this.Pzi;
             r = SpeakerById_1.configSpeakerById.GetConfig(s.WhoId);
-            StringUtils_1.StringUtils.IsEmpty(r?.HeadIconAsset) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "对话人不存在或头像未配置", ["id", s.WhoId]) : (this.he = PublicUtil_1.PublicUtil.GetConfigIdByTable(0, r.Id), ResourceSystem_1.ResourceSystem.LoadAsync(r.HeadIconAsset, UE.Texture; t =>
+            StringUtils_1.StringUtils.IsEmpty(r?.HeadIconAsset) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "对话人不存在或头像未配置", ["id", s.WhoId]) : (this.he = PublicUtil_1.PublicUtil.GetConfigIdByTable(0, r.Id), ResourceSystem_1.ResourceSystem.LoadAsync(r.HeadIconAsset, UE.Texture; t =>
             {
-                ObjectUtils_1.ObjectUtils.IsValid(t) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "对话人头像资源为空", ["id", s.WhoId], ["path", r.HeadIconAsset]);
+                ObjectUtils_1.ObjectUtils.IsValid(t) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "对话人头像资源为空", ["id", s.WhoId], ["path", r.HeadIconAsset]);
                 this.wk = t;
                 i.SetResult()
             }), await i.Promise)
@@ -91,15 +91,15 @@ class PlotPortraitItem extends UiPanelBase_1.UiPanelBase
             o = MonsterDisplayById_1.configMonsterDisplayById.GetConfig(h.MonsterDisplayId);
             StringUtils_1.StringUtils.IsEmpty(o?.MonsterPileIconAsset) ? (this.Ozi = PublicUtil_1.PublicUtil.GetConfigIdByTable(3, o.Id); this.he = PublicUtil_1.PublicUtil.GetConfigIdByTable(2, o.Id), ResourceSystem_1.ResourceSystem.LoadAsync(o.MonsterPileIconAsset, UE.Texture; t =>
             {
-                ObjectUtils_1.ObjectUtils.IsValid(t) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 18, "怪物半身像资源为空", ["id", h.MonsterDisplayId], ["path", o.MonsterPileIconAsset]);
+                ObjectUtils_1.ObjectUtils.IsValid(t) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 19, "怪物半身像资源为空", ["id", h.MonsterDisplayId], ["path", o.MonsterPileIconAsset]);
                 this.wk = t;
                 i.SetResult()
-            }), await i.Promise) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "怪物显示不存在或未配置", ["id", [h.MonsterDisplayId]])
+            }), await i.Promise) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "怪物显示不存在或未配置", ["id", [h.MonsterDisplayId]])
         }
         else
         {
             var t, e;
-            1 === this.Pzi.Type && (t = this.Pzi, (e = SpeakerById_1.configSpeakerById.GetConfig(t.WhoId)) ? this.he = PublicUtil_1.PublicUtil.GetConfigIdByTable(0, e.Id) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "对话人不存在", ["id", t.WhoId]))
+            1 === this.Pzi.Type && (t = this.Pzi, (e = SpeakerById_1.configSpeakerById.GetConfig(t.WhoId)) ? this.he = PublicUtil_1.PublicUtil.GetConfigIdByTable(0, e.Id) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "对话人不存在", ["id", t.WhoId]))
         }
     }
     OnStart()

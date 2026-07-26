@@ -59,7 +59,7 @@ class ItemRewardModel extends ModelBase_1.ModelBase
         return t.SetRewardInfo(e);
         t.SetItemList(s), t
     }
-    RefreshCommonRewardDataFromConfig(e, t, i, s, r, a, o, n; h = !0)
+    RefreshCommonRewardDataFromConfig(e, t, i, s, r, a, o, n; l = !0; h = !1)
     {
         e = ConfigManager_1.ConfigManager.ItemRewardConfig.GetCommonRewardViewDisplayConfig(e);
         if (e) return t = {
@@ -74,14 +74,15 @@ class ItemRewardModel extends ModelBase_1.ModelBase
             RightBtnTextId: a,
             LeftAction: o,
             RightAction: n,
-            TipsCanSkip: h
+            DisableMaskClose: h,
+            TipsCanSkip: l
         };
         this.q0i || this.NewRewardData();
         this.q0i.SetRewardInfo(t);
         this.q0i.SetItemList(i);
         this.q0i
     }
-    CreateCommonRewardDataFromConfig(e, t, i, s, r, a, o, n; h = !0)
+    CreateCommonRewardDataFromConfig(e, t, i, s, r, a, o, n; l = !0; h = !1)
     {
         var e = ConfigManager_1.ConfigManager.ItemRewardConfig.GetCommonRewardViewDisplayConfig(e);
         if (e) return t = {
@@ -96,7 +97,8 @@ class ItemRewardModel extends ModelBase_1.ModelBase
             RightBtnTextId: a,
             LeftAction: o,
             RightAction: n,
-            TipsCanSkip: h
+            DisableMaskClose: h,
+            TipsCanSkip: l
         }, (e = new RewardData_1.RewardData).SetRewardInfo(t);
         e.SetItemList(i), e
     }
@@ -122,7 +124,7 @@ class ItemRewardModel extends ModelBase_1.ModelBase
         this.q0i.SetItemList(i), s && this.q0i.SetProgressQueue(s);
         this.q0i
     }
-    RefreshExploreRewardDataFromConfig(e; t = !0, i, s, r, a, o, n, h, l, d, I, p, w, m, C)
+    RefreshExploreRewardDataFromConfig(e; t = !0, i, s, r, a, o, n, l, h, d, I, p, w, C, m)
     {
         e = ConfigManager_1.ConfigManager.ItemRewardConfig.GetExploreRewardDisplayConfig(e);
         if (e) return t = {
@@ -130,7 +132,7 @@ class ItemRewardModel extends ModelBase_1.ModelBase
             ViewName: "ExploreRewardView",
             AudioId: e.AudioId,
             IsSuccess: t,
-            Title: C ?? e.Title,
+            Title: m ?? e.Title,
             TitleHexColor: e.TitleHexColor,
             TitleIconPath: e.TitleIconPath,
             TitleIconHexColor: e.TitleIconHexColor,
@@ -140,14 +142,14 @@ class ItemRewardModel extends ModelBase_1.ModelBase
             ExploreBarTipsTextId: e.ExploreBarTipsTextId,
             IsDescription: e.IsDescription,
             Description: e.Description,
-            OnCloseCallback: h,
-            Tip: l,
+            OnCloseCallback: l,
+            Tip: h,
             IsShowOnlineChallengePlayer: d,
             IsRewardMultiLine: w
         };
         this.q0i || this.NewRewardData();
         this.q0i.SetRewardInfo(t), i && ItemRewardRoleDevelopStateTagUtil_1.ItemRewardRoleDevelopStateTagUtil.FillRewardRoleDevelopStateTagType(i);
-        this.q0i.SetItemList(i), s && this.q0i.SetExploreRecordInfo(s), r && this.q0i.SetExploreBarDataList(r), a && this.q0i.SetButtonInfoList(a), o && this.q0i.SetTargetReached(o), n && this.q0i.SetStateToggle(n), I && this.q0i.SetExploreFriendDataList(I), p && this.q0i.SetScoreReached(p), m && this.q0i.SetAccumulatedScoreData(m);
+        this.q0i.SetItemList(i), s && this.q0i.SetExploreRecordInfo(s), r && this.q0i.SetExploreBarDataList(r), a && this.q0i.SetButtonInfoList(a), o && this.q0i.SetTargetReached(o), n && this.q0i.SetStateToggle(n), I && this.q0i.SetExploreFriendDataList(I), p && this.q0i.SetScoreReached(p), C && this.q0i.SetAccumulatedScoreData(C);
         this.q0i
     }
     RefreshExploreRewardDataFromConfigNew(e)

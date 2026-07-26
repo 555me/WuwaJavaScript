@@ -49,7 +49,7 @@ class RoleSkillConfig extends ConfigBase_1.ConfigBase
         GetSkillTreeNode(e)
         {
             var l = SkillTreeById_1.configSkillTreeById.GetConfig(e);
-            return void 0 === l && Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "技能树配置为空，Id = ", ["nodeId", e]), l
+            return void 0 === l && Log_1.Log.CheckError() && Log_1.Log.Error("Role", 44, "技能树配置为空，Id = ", ["nodeId", e]), l
         }
         GetSkillTreeNodeListByGroupId(e)
         {
@@ -58,14 +58,14 @@ class RoleSkillConfig extends ConfigBase_1.ConfigBase
         GetSkillTreeNodeByGroupIdAndIndex(e, l)
         {
             var i = SkillTreeByNodeGroupAndNodeIndex_1.configSkillTreeByNodeGroupAndNodeIndex.GetConfig(e, l);
-            return void 0 === i && Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "技能树配置为空，NodeGroup = " + e + ";
+            return void 0 === i && Log_1.Log.CheckError() && Log_1.Log.Error("Role", 44, "技能树配置为空，NodeGroup = " + e + ";
                 NodeIndex = "+l),i}GetSkillTreeNodeByGroupIdAndSkillId(e,l){e=this.GetSkillTreeNodeListByGroupId(e);
                 if (void 0 !== e) return e.find(e => e.SkillId === l)
             }
             GetSkillConditionById(e)
             {
                 var l = SkillConditionById_1.configSkillConditionById.GetConfig(e);
-                return void 0 === l && Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "技能条件配置为空，Id = ", ["skillConditionId", e]), l
+                return void 0 === l && Log_1.Log.CheckError() && Log_1.Log.Error("Role", 44, "技能条件配置为空，Id = ", ["skillConditionId", e]), l
             }
             GetRoleSkillTreeConsume(e, l)
             {
@@ -85,17 +85,17 @@ class RoleSkillConfig extends ConfigBase_1.ConfigBase
             GetRoleSkillDescriptionConfigById(e)
             {
                 var l = SkillDescriptionById_1.configSkillDescriptionById.GetConfig(e);
-                return void 0 === l && Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "技能描述配置为空，Id = ", ["id", e]), l
+                return void 0 === l && Log_1.Log.CheckError() && Log_1.Log.Error("Role", 44, "技能描述配置为空，Id = ", ["id", e]), l
             }
             GetAllRoleSkillDescConfigByGroupId(e)
             {
                 var l = SkillDescriptionBySkillLevelGroupId_1.configSkillDescriptionBySkillLevelGroupId.GetConfigList(e);
-                return void 0 === l && Log_1.Log.CheckError() && Log_1.Log.Error("Role", 37, "技能描述配置为空", ["GroupId", e]), l
+                return void 0 === l && Log_1.Log.CheckError() && Log_1.Log.Error("Role", 38, "技能描述配置为空", ["GroupId", e]), l
             }
             GetSkillInputConfigById(e)
             {
                 var l = SkillInputById_1.configSkillInputById.GetConfig(e);
-                return void 0 === l && Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "技能出招表配置为空，Id = ", ["skillInputId", e]), l
+                return void 0 === l && Log_1.Log.CheckError() && Log_1.Log.Error("Role", 44, "技能出招表配置为空，Id = ", ["skillInputId", e]), l
             }
             GetRoleSkillInputConfigById(e)
             {
@@ -109,7 +109,7 @@ class RoleSkillConfig extends ConfigBase_1.ConfigBase
             GetRoleSkillFightTrickList(e)
             {
                 var l = RoleSkillFightTrickByRoleId_1.configRoleSkillFightTrickByRoleId.GetConfigList(e);
-                return 0 === l.length && Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "没有找到任意的战斗技巧表数据", ["roleId", e]), l
+                return 0 === l.length && Log_1.Log.CheckError() && Log_1.Log.Error("Role", 44, "没有找到任意的战斗技巧表数据", ["roleId", e]), l
             }
         }
         exports.RoleSkillConfig = RoleSkillConfig;

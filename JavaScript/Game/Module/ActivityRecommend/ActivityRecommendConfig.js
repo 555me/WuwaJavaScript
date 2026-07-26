@@ -31,7 +31,7 @@ class ActivityRecommendConfig extends ConfigBase_1.ConfigBase
     GetCurrentGroupId()
     {
         var e = ActivityRecommendCurrentAll_1.configActivityRecommendCurrentAll.GetConfigList();
-        return e && 0 !== e.length ? (1 < e.length && Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 63, "活动推荐->ActivityRecommendCurrent 出现多条配置，仅取首条", ["count", e.length]), e[0].ActivityGroup) : 0
+        return e && 0 !== e.length ? (1 < e.length && Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 64, "活动推荐->ActivityRecommendCurrent 出现多条配置，仅取首条", ["count", e.length]), e[0].ActivityGroup) : 0
     }
     GetCurrentRecord(e)
     {

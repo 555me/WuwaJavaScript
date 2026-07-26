@@ -77,7 +77,7 @@ class RacingBetsBettingView extends UiTickViewBase_1.UiTickViewBase
         this.lDc = () =>
         {
             var i;
-            this.$xc.IsAbuDango ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("RacingBets", 78, "阿布团子不能下注") : ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(297)).FunctionMap.set(2, () =>
+            this.$xc.IsAbuDango ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("RacingBets", 79, "阿布团子不能下注") : ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(297)).FunctionMap.set(2, () =>
             {
                 var i = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData();
                 t = i.GetBetCostCount(this.Wxc);
@@ -116,7 +116,7 @@ this._Dc]]
     {
         const t = this.OpenParam;
         var i;
-        t ? (this.Kxc = t.LegMatchData; this.Bxc = this.Kxc.GetAllDangoActorDataList(); i = this.Bxc.findIndex(i => t.SelectDangoId === i.DangoId); this.$xc = this.Bxc[i]; this.Xxc = t.DangoActorList, await this.eQt()) : Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 58, "RacingBetsBettingView Invalid Param")
+        t ? (this.Kxc = t.LegMatchData; this.Bxc = this.Kxc.GetAllDangoActorDataList(); i = this.Bxc.findIndex(i => t.SelectDangoId === i.DangoId); this.$xc = this.Bxc[i]; this.Xxc = t.DangoActorList, await this.eQt()) : Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 59, "RacingBetsBettingView Invalid Param")
     }
     async eQt()
     {

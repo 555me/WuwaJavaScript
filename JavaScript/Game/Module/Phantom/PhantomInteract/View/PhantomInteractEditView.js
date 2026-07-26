@@ -73,7 +73,7 @@ class PhantomInteractEditView extends UiViewBase_1.UiViewBase
         this.g_p = new Map;
         this.swf = (t, ...e) =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 95, t, ...e)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 96, t, ...e)
         };
         this.g8e = t =>
         {

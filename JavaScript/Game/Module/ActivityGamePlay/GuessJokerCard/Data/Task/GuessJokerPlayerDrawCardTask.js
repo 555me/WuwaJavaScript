@@ -35,7 +35,7 @@ class GuessJokerPlayerDrawCardTask extends GuessJokerTaskBase_1.GuessJokerTaskBa
         var e;
         o ? (ModelManager_1.ModelManager.GuessJokerGamePlayModel.SetNpcEnterInteractiveStage(!0), o.UpdateCurrentPlayer(0); o.SetPlayerCardClickCallback((e, o, s) =>
         {
-            this.IsFinished() ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 78, "任务已完成，忽略点击") : s ? this.J7g(e) : this.z7g(e, o)
+            this.IsFinished() ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 79, "任务已完成，忽略点击") : s ? this.J7g(e) : this.z7g(e, o)
         }), (e = []).push(new GuessJokerCollectCardsAction_1.GuessJokerCollectCardsAction(1, 5)), 1 <= ModelManager_1.ModelManager.GuessJokerGamePlayModel.RoundNumber && e.push(new GuessJokerRoundStartTipAction_1.GuessJokerRoundStartTipAction(0)), e.push(new GuessJokerCallbackWithCompleteAction_1.GuessJokerCallbackWithCompleteAction(e =>
         {
             o.ShowPlayerDrawCardTip(!0, e)
@@ -47,7 +47,7 @@ class GuessJokerPlayerDrawCardTask extends GuessJokerTaskBase_1.GuessJokerTaskBa
     }
     z7g(e, o)
     {
-        if (this.Y7g) Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 78, "已经抽过牌，忽略选牌操作");
+        if (this.Y7g) Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 79, "已经抽过牌，忽略选牌操作");
         else
         {
             var s = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetGamePlayView();
@@ -66,7 +66,7 @@ class GuessJokerPlayerDrawCardTask extends GuessJokerTaskBase_1.GuessJokerTaskBa
     }
     J7g(n)
     {
-        if (this.Y7g) Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 78, "已经抽过牌，忽略重复点击");
+        if (this.Y7g) Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 79, "已经抽过牌，忽略重复点击");
         else if (this.CanSendRequest())
         {
             const a = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetGamePlayView();
@@ -127,7 +127,7 @@ class GuessJokerPlayerDrawCardTask extends GuessJokerTaskBase_1.GuessJokerTaskBa
                 }))
             }
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 78, "抽卡请求进行中，忽略重复点击")
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 79, "抽卡请求进行中，忽略重复点击")
     }
     OnComplete()
     {

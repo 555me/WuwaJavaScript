@@ -3,12 +3,12 @@ var CharacterGlideComponent_1;
 __decorate = this && this.__decorate || function (t, e, i, h)
 {
     var s;
-    o = arguments.length;
-    a = o < 3 ? e : null === h ? h = Object.getOwnPropertyDescriptor(e, i) : h;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) a = Reflect.decorate(t, e, i, h);
+    a = arguments.length;
+    o = a < 3 ? e : null === h ? h = Object.getOwnPropertyDescriptor(e, i) : h;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) o = Reflect.decorate(t, e, i, h);
     else
-        for (var r = t.length - 1; 0 <= r; r--)(s = t[r]) && (a = (o < 3 ? s(a) : 3 < o ? s(e, i, a) : s(e, i)) || a);
-    return 3 < o && a && Object.defineProperty(e, i, a), a
+        for (var r = t.length - 1; 0 <= r; r--)(s = t[r]) && (o = (a < 3 ? s(o) : 3 < a ? s(e, i, o) : s(e, i)) || o);
+    return 3 < a && o && Object.defineProperty(e, i, o), o
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -18,12 +18,14 @@ exports.CharacterGlideComponent = exports.SoarConfigParams = exports.SOAR_CAMERA
 const cpp_1 = require("cpp");
 puerts_1 = require("puerts");
 UE = require("ue");
+Info_1 = require("../../../../../Core/Common/Info");
 Log_1 = require("../../../../../Core/Common/Log");
 Time_1 = require("../../../../../Core/Common/Time");
 CommonParamById_1 = require("../../../../../Core/Define/ConfigCommon/CommonParamById");
 EntityComponent_1 = require("../../../../../Core/Entity/EntityComponent");
 RegisterComponent_1 = require("../../../../../Core/Entity/RegisterComponent");
 ResourceSystem_1 = require("../../../../../Core/Resource/ResourceSystem");
+FNameUtil_1 = require("../../../../../Core/Utils/FNameUtil");
 Quat_1 = require("../../../../../Core/Utils/Math/Quat");
 Rotator_1 = require("../../../../../Core/Utils/Math/Rotator");
 Vector_1 = require("../../../../../Core/Utils/Math/Vector");
@@ -33,6 +35,7 @@ EventSystem_1 = require("../../../../Common/Event/EventSystem");
 GlobalData_1 = require("../../../../GlobalData");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 FormationAttributeController_1 = require("../../../../Module/Abilities/FormationAttributeController");
+GamepadController_1 = require("../../../../Module/Gamepad/GamepadController");
 ScrollingTipsController_1 = require("../../../../Module/ScrollingTips/ScrollingTipsController");
 GravityUtils_1 = require("../../../../Utils/GravityUtils");
 VoxelUtils_1 = require("../../../../Utils/VoxelUtils");
@@ -190,6 +193,7 @@ let CharacterGlideComponent = CharacterGlideComponent_1 = class CharacterGlideCo
         this.K5r = Vector_1.Vector.Create();
         this.Q5r = Quat_1.Quat.Create();
         this.Ydl = Vector_1.Vector.Create();
+        this.wvv = void 0;
         this.DVr = () =>
         {
             this.RefreshSoarBoost();
@@ -232,7 +236,7 @@ let CharacterGlideComponent = CharacterGlideComponent_1 = class CharacterGlideCo
                     t = Math.asin(t / this.Hte.ActorVelocityProxy.Size()) * MathUtils_1.MathUtils.RadToDeg;
                     t > (CommonParamById_1.configCommonParamById.GetIntConfig("SoarUpwardThreshold") ?? 30) ? this.p$l = 2 : t > (CommonParamById_1.configCommonParamById.GetIntConfig("SoarDownwardThreshold") ?? -45) ? this.p$l = 1 : this.p$l = 0
                 }
-                else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 39, "Soar not allowed", ["Reason", e[1]]);
+                else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 40, "Soar not allowed", ["Reason", e[1]]);
                 this.Xte?.HasTag(-8769906) || FormationAttributeController_1.FormationAttributeController.GetValue(1) <= 10 ? this.ExitSoarState() : (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Flying_Tip_001"); this.EnterGlideState())
             }
         };
@@ -355,7 +359,7 @@ this.Hte.InputDirectProxy]);
         this.j5r.EndTask();
         this.j5r = void 0;
         this.e7l.EndTask();
-        this.e7l = void 0, EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit; this.OnStateInherit), !0
+        this.e7l = void 0, EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit; this.OnStateInherit), !(this.wvv = void 0)
     }
     EnterGlideState(t = "CharacterGlideComponent")
     {
@@ -421,15 +425,20 @@ this.Entity.Id], ["NewMovementMode", t]);
             e = 0;
             var h;
             s = this.Hte.InputDirectProxy.X > this.Hkl.SoarBalanceInputThreshold;
-            o = (t = s ? (e = this.Hkl.SoarBalanceSpeed2; this.Hkl.SoarBalanceSpeedThreshold2) : (e = this.Hkl.SoarBalanceSpeed; this.Hkl.SoarBalanceSpeedThreshold); this.Hte.ActorVelocityProxy);
-            a = o.SizeSquared();
-            a > t * t || (s ? (CharacterGlideComponent_1.Lz.DeepCopy(o), CharacterGlideComponent_1.Lz.MultiplyEqual(e / Math.sqrt(a))) : this.Hte.ActorQuatProxy.RotateVector(this.Hkl.SoarBalanceVelocity, CharacterGlideComponent_1.Lz), CharacterGlideComponent_1.Lz.SubtractionEqual(o); s = CharacterGlideComponent_1.Lz.SizeSquared(); a = Math.abs(o.Size() - e); h = MathUtils_1.MathUtils.RangeClamp(a, 0; this.Hkl.SoarBalanceAccelOffset; this.Hkl.SoarBalanceAccelMin; this.Hkl.SoarBalanceAccelMax); this.SoarBalanceOn = !0; this.Hkl.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 6, "Soar BALANCE", ["OffsetVector", CharacterGlideComponent_1.Lz], ["speedOffset", a], ["accel", h]), h * h * i * i < s && CharacterGlideComponent_1.Lz.MultiplyEqual(h * i / Math.sqrt(s)), CharacterGlideComponent_1.Lz.AdditionEqual(o); this.Hte.SetActorVelocity(CharacterGlideComponent_1.Lz))
+            a = (t = s ? (e = this.Hkl.SoarBalanceSpeed2; this.Hkl.SoarBalanceSpeedThreshold2) : (e = this.Hkl.SoarBalanceSpeed; this.Hkl.SoarBalanceSpeedThreshold); this.Hte.ActorVelocityProxy);
+            o = a.SizeSquared();
+            o > t * t || (s ? (CharacterGlideComponent_1.Lz.DeepCopy(a), CharacterGlideComponent_1.Lz.MultiplyEqual(e / Math.sqrt(o))) : this.Hte.ActorQuatProxy.RotateVector(this.Hkl.SoarBalanceVelocity, CharacterGlideComponent_1.Lz), CharacterGlideComponent_1.Lz.SubtractionEqual(a); s = CharacterGlideComponent_1.Lz.SizeSquared(); o = Math.abs(a.Size() - e); h = MathUtils_1.MathUtils.RangeClamp(o, 0; this.Hkl.SoarBalanceAccelOffset; this.Hkl.SoarBalanceAccelMin; this.Hkl.SoarBalanceAccelMax); this.SoarBalanceOn = !0; this.Hkl.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 6, "Soar BALANCE", ["OffsetVector", CharacterGlideComponent_1.Lz], ["speedOffset", o], ["accel", h]), h * h * i * i < s && CharacterGlideComponent_1.Lz.MultiplyEqual(h * i / Math.sqrt(s)), CharacterGlideComponent_1.Lz.AdditionEqual(a); this.Hte.SetActorVelocity(CharacterGlideComponent_1.Lz))
         }
     }
     SetSoarBoostOn(t)
     {
+        var e = this.t7l;
         this.t7l = t && void 0 !== this.Xte && !this.Xte.HasTag(1601406518);
-        this.RefreshSoarBoost()
+        this.RefreshSoarBoost(), !e && this.t7l && this.Xte?.HasTag(-2027866845) && this.bvv()
+    }
+    bvv()
+    {
+        Info_1.Info.IsInGamepad() && (this.wvv || (this.wvv = ResourceSystem_1.ResourceSystem.Load(CharacterGlideComponent_1.Pvv, UE.KuroForceFeedbackEffect); this.wvv) ? GamepadController_1.GamepadController.PlayKuroForceFeedback(this.wvv, CharacterGlideComponent_1.Avv, !1, !1, !1, "XaBoost") : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 105, "Failed to load XaBoostShakeAsset"))
     }
     iCl(t, e)
     {
@@ -438,9 +447,9 @@ this.Entity.Id], ["NewMovementMode", t]);
     }
     Zhh(t, e, i)
     {
-        var h, s, o;
-        this.Hte && (i = MathUtils_1.MathUtils.RangeClamp(i; this.Hkl.SoarSpeedThresholdMin; this.Hkl.SoarSpeedThresholdMax; this.Hkl.SoarInputNormalAngleMin; this.Hkl.SoarInputNormalAngleMax); this.Hte.ActorQuatProxy.Inverse(CharacterGlideComponent_1.az), CharacterGlideComponent_1.az.RotateVector(this.K5r, CharacterGlideComponent_1.Lz); h = Math.atan2(CharacterGlideComponent_1.Lz.Z, CharacterGlideComponent_1.Lz.X) * MathUtils_1.MathUtils.RadToDeg; this.Q5r.RotateVector(Vector_1.Vector.UpVectorProxy, CharacterGlideComponent_1.Tz), CharacterGlideComponent_1.az.RotateVector(CharacterGlideComponent_1.Tz, CharacterGlideComponent_1.Lz); o = Math.atan2(CharacterGlideComponent_1.Lz.Z, CharacterGlideComponent_1.Lz.X) * MathUtils_1.MathUtils.RadToDeg; s = -this.Ydl.X * i + o; this.Hkl.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 6, "Soar Normal", ["InputAngle", i], ["currentAngle", h], ["baseAngle", o], ["OffsetNormalAngle";
-this.Ioh], ["targetAngle", s]); i = s - (h + this.Ioh); o = (this.t7l ? this.Hkl.SoarBoostNormalSpeed : this.Hkl.SoarNormalSpeed) * t, Math.abs(i) < o ? this.Ioh += i : this.Ioh += Math.sign(i) * o; s = Math.pow(1 - (this.t7l ? this.Hkl.SoarBoostNormalLerp : this.Hkl.SoarNormalLerp), t); i = MathUtils_1.MathUtils.Clamp(h + this.Ioh * (1 - s); this.Hkl.SoarPitchMin; this.Hkl.SoarPitchMax); this.Ioh *= s; o = i * MathUtils_1.MathUtils.DegToRad; CharacterGlideComponent_1.Lz.X = Math.cos(o); CharacterGlideComponent_1.Lz.Y = 0; CharacterGlideComponent_1.Lz.Z = Math.sin(o); this.Hte.ActorQuatProxy.RotateVector(CharacterGlideComponent_1.Lz; this.K5r); this.Hkl.DebugDraw) && (CharacterGlideComponent_1.Lz.X = 100 * Math.cos((i + this.Ioh) * MathUtils_1.MathUtils.DegToRad); CharacterGlideComponent_1.Lz.Y = 0; CharacterGlideComponent_1.Lz.Z = 100 * Math.sin((i + this.Ioh) * MathUtils_1.MathUtils.DegToRad); this.Hte.ActorQuatProxy.RotateVector(CharacterGlideComponent_1.Lz, CharacterGlideComponent_1.Tz), CharacterGlideComponent_1.Tz.AdditionEqual(this.Hte.ActorLocationProxy), UE.KismetSystemLibrary.D_DrawDebugArrow(this.Hte.Actor; this.Hte.ActorLocation, CharacterGlideComponent_1.Tz.ToUeVector(), 100, blueColor, void 0, 10))
+        var h, s, a;
+        this.Hte && (i = MathUtils_1.MathUtils.RangeClamp(i; this.Hkl.SoarSpeedThresholdMin; this.Hkl.SoarSpeedThresholdMax; this.Hkl.SoarInputNormalAngleMin; this.Hkl.SoarInputNormalAngleMax); this.Hte.ActorQuatProxy.Inverse(CharacterGlideComponent_1.az), CharacterGlideComponent_1.az.RotateVector(this.K5r, CharacterGlideComponent_1.Lz); h = Math.atan2(CharacterGlideComponent_1.Lz.Z, CharacterGlideComponent_1.Lz.X) * MathUtils_1.MathUtils.RadToDeg; this.Q5r.RotateVector(Vector_1.Vector.UpVectorProxy, CharacterGlideComponent_1.Tz), CharacterGlideComponent_1.az.RotateVector(CharacterGlideComponent_1.Tz, CharacterGlideComponent_1.Lz); a = Math.atan2(CharacterGlideComponent_1.Lz.Z, CharacterGlideComponent_1.Lz.X) * MathUtils_1.MathUtils.RadToDeg; s = -this.Ydl.X * i + a; this.Hkl.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 6, "Soar Normal", ["InputAngle", i], ["currentAngle", h], ["baseAngle", a], ["OffsetNormalAngle";
+this.Ioh], ["targetAngle", s]); i = s - (h + this.Ioh); a = (this.t7l ? this.Hkl.SoarBoostNormalSpeed : this.Hkl.SoarNormalSpeed) * t, Math.abs(i) < a ? this.Ioh += i : this.Ioh += Math.sign(i) * a; s = Math.pow(1 - (this.t7l ? this.Hkl.SoarBoostNormalLerp : this.Hkl.SoarNormalLerp), t); i = MathUtils_1.MathUtils.Clamp(h + this.Ioh * (1 - s); this.Hkl.SoarPitchMin; this.Hkl.SoarPitchMax); this.Ioh *= s; a = i * MathUtils_1.MathUtils.DegToRad; CharacterGlideComponent_1.Lz.X = Math.cos(a); CharacterGlideComponent_1.Lz.Y = 0; CharacterGlideComponent_1.Lz.Z = Math.sin(a); this.Hte.ActorQuatProxy.RotateVector(CharacterGlideComponent_1.Lz; this.K5r); this.Hkl.DebugDraw) && (CharacterGlideComponent_1.Lz.X = 100 * Math.cos((i + this.Ioh) * MathUtils_1.MathUtils.DegToRad); CharacterGlideComponent_1.Lz.Y = 0; CharacterGlideComponent_1.Lz.Z = 100 * Math.sin((i + this.Ioh) * MathUtils_1.MathUtils.DegToRad); this.Hte.ActorQuatProxy.RotateVector(CharacterGlideComponent_1.Lz, CharacterGlideComponent_1.Tz), CharacterGlideComponent_1.Tz.AdditionEqual(this.Hte.ActorLocationProxy), UE.KismetSystemLibrary.D_DrawDebugArrow(this.Hte.Actor; this.Hte.ActorLocation, CharacterGlideComponent_1.Tz.ToUeVector(), 100, blueColor, void 0, 10))
     }
     tCl(e, i)
     {
@@ -470,35 +479,35 @@ this.Ioh], ["targetAngle", s]); i = s - (h + this.Ioh); o = (this.t7l ? this.Hkl
         var i = this.Hte;
         h = this.Xdl;
         s = this.oRe?.HasKuroRootMotion;
-        o = !i.InputDirectProxy.IsNearlyZero();
-        const a = i.ActorVelocityProxy;
-        var r = a.Size();
+        a = !i.InputDirectProxy.IsNearlyZero();
+        const o = i.ActorVelocityProxy;
+        var r = o.Size();
         n = h.CurrentSplineMoveParams;
-        if (n.Spline?.IsValid() || Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 50, "[CharGlideComp][Soar] 无法获取风道轨道组件", ["EntityId";
-this.Entity.Id], ["SplineId", n.Id], ["LeaveTime", n.EarliestLeaveTime], ["NowTime", Time_1.Time.NowSeconds]), s || !o)
+        if (n.Spline?.IsValid() || Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 51, "[CharGlideComp][Soar] 无法获取风道轨道组件", ["EntityId";
+this.Entity.Id], ["SplineId", n.Id], ["LeaveTime", n.EarliestLeaveTime], ["NowTime", Time_1.Time.NowSeconds]), s || !a)
         {
             var s = h.IsPositiveMoving;
-            o = n.Spline.GetDistanceAlongSplineAtSplineInputKey(h.SplineTimeKey);
+            a = n.Spline.GetDistanceAlongSplineAtSplineInputKey(h.SplineTimeKey);
             let t = n.Spline.GetNumberOfSplinePoints();
             n.Spline.IsClosedLoop() || --t;
-            var _ = n.Spline.GetInputKeyAtDistanceAlongSpline(o + Math.max(this.Hkl.SoarSplineMinSpeed, r) * (s ? .5 : -.5)) * t;
-            this.Hkl.DebugDraw && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "Soar Spline", ["CurrentKeyTime", h.SplineTimeKey], ["Predict", _], ["dist", o], ["add", Math.max(this.Hkl.SoarSplineMinSpeed, r) * (s ? .5 : -.5)]), UE.KismetSystemLibrary.D_DrawDebugArrow(i.Actor, i.ActorLocation, CharacterGlideComponent_1.Lz.ToUeVector(), 100, greenColor, void 0, 10)), CharacterGlideComponent_1.Lz.FromUeVector(n.Spline.GetDirectionAtSplineInputKey(_, 1)), s || CharacterGlideComponent_1.Lz.MultiplyEqual(-1), MathUtils_1.MathUtils.SqInterpToVector(this.Zdl, CharacterGlideComponent_1.Lz; this.Hkl.SoarSplineRotateAngleSpeedWithoutInput * e; this.Zdl)
+            var _ = n.Spline.GetInputKeyAtDistanceAlongSpline(a + Math.max(this.Hkl.SoarSplineMinSpeed, r) * (s ? .5 : -.5)) * t;
+            this.Hkl.DebugDraw && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 6, "Soar Spline", ["CurrentKeyTime", h.SplineTimeKey], ["Predict", _], ["dist", a], ["add", Math.max(this.Hkl.SoarSplineMinSpeed, r) * (s ? .5 : -.5)]), UE.KismetSystemLibrary.D_DrawDebugArrow(i.Actor, i.ActorLocation, CharacterGlideComponent_1.Lz.ToUeVector(), 100, greenColor, void 0, 10)), CharacterGlideComponent_1.Lz.FromUeVector(n.Spline.GetDirectionAtSplineInputKey(_, 1)), s || CharacterGlideComponent_1.Lz.MultiplyEqual(-1), MathUtils_1.MathUtils.SqInterpToVector(this.Zdl, CharacterGlideComponent_1.Lz; this.Hkl.SoarSplineRotateAngleSpeedWithoutInput * e; this.Zdl)
         }
         else CharacterGlideComponent_1.Lz.Set(this.Hkl.SoarSplineInputAngleCos; this.Hkl.SoarSplineInputAngleSin * i.InputDirectProxy.Y, -this.Hkl.SoarSplineInputAngleSin * i.InputDirectProxy.X), CharacterGlideComponent_1.Lz.Normalize();
         this.Q5r.RotateVector(CharacterGlideComponent_1.Lz, CharacterGlideComponent_1.Lz);
-        this.Hte.ActorQuatProxy.Inverse(CharacterGlideComponent_1.az), CharacterGlideComponent_1.az.RotateVector(CharacterGlideComponent_1.Lz, CharacterGlideComponent_1.Tz), CharacterGlideComponent_1.Tz.X < this.Hkl.SoarSplineInputDirectMinX && (CharacterGlideComponent_1.Tz.X = this.Hkl.SoarSplineInputDirectMinX, 1 <= (o = CharacterGlideComponent_1.Tz.SizeSquared2D()) ? (CharacterGlideComponent_1.Tz.Y = Math.sign(CharacterGlideComponent_1.Tz.Y) * Math.sqrt(1 - CharacterGlideComponent_1.Tz.X * CharacterGlideComponent_1.Tz.X); CharacterGlideComponent_1.Tz.Z = 0) : CharacterGlideComponent_1.Tz.Z = Math.sign(CharacterGlideComponent_1.Tz.Z) * Math.sqrt(1 - o); this.Hte.ActorQuatProxy.RotateVector(CharacterGlideComponent_1.Tz, CharacterGlideComponent_1.Lz)), MathUtils_1.MathUtils.SqInterpToVector(this.Zdl, CharacterGlideComponent_1.Lz; this.Hkl.SoarSplineRotateAngleSpeedWithInput * e; this.Zdl);
-        MathUtils_1.MathUtils.SqLerpVector(a; this.Zdl, 1 - Math.pow(1 - this.Hkl.SoarSplineRotateLerp, e), CharacterGlideComponent_1.Lz);
+        this.Hte.ActorQuatProxy.Inverse(CharacterGlideComponent_1.az), CharacterGlideComponent_1.az.RotateVector(CharacterGlideComponent_1.Lz, CharacterGlideComponent_1.Tz), CharacterGlideComponent_1.Tz.X < this.Hkl.SoarSplineInputDirectMinX && (CharacterGlideComponent_1.Tz.X = this.Hkl.SoarSplineInputDirectMinX, 1 <= (a = CharacterGlideComponent_1.Tz.SizeSquared2D()) ? (CharacterGlideComponent_1.Tz.Y = Math.sign(CharacterGlideComponent_1.Tz.Y) * Math.sqrt(1 - CharacterGlideComponent_1.Tz.X * CharacterGlideComponent_1.Tz.X); CharacterGlideComponent_1.Tz.Z = 0) : CharacterGlideComponent_1.Tz.Z = Math.sign(CharacterGlideComponent_1.Tz.Z) * Math.sqrt(1 - a); this.Hte.ActorQuatProxy.RotateVector(CharacterGlideComponent_1.Tz, CharacterGlideComponent_1.Lz)), MathUtils_1.MathUtils.SqInterpToVector(this.Zdl, CharacterGlideComponent_1.Lz; this.Hkl.SoarSplineRotateAngleSpeedWithInput * e; this.Zdl);
+        MathUtils_1.MathUtils.SqLerpVector(o; this.Zdl, 1 - Math.pow(1 - this.Hkl.SoarSplineRotateLerp, e), CharacterGlideComponent_1.Lz);
         i.SetActorVelocity(CharacterGlideComponent_1.Lz), MathUtils_1.MathUtils.LookRotationUpFirst(CharacterGlideComponent_1.Lz, i.MoveComp.GravityUp, CharacterGlideComponent_1.KJ), CharacterGlideComponent_1.KJ.Rotator(CharacterGlideComponent_1.Gue);
-        i.SetActorRotation(CharacterGlideComponent_1.Gue.ToUeRotator(), "SoarSpline", !1), a.Normalize();
-        var _ = MathUtils_1.MathUtils.Clamp(h.SplineDirection.DotProduct(a), -1, 1);
+        i.SetActorRotation(CharacterGlideComponent_1.Gue.ToUeRotator(), "SoarSpline", !1), o.Normalize();
+        var _ = MathUtils_1.MathUtils.Clamp(h.SplineDirection.DotProduct(o), -1, 1);
         s = (1 - Math.acos(Math.abs(_)) * MathUtils_1.MathUtils.RadToDeg / 45) * this.Hkl.SoarSplineAccel;
-        o = MathUtils_1.MathUtils.Clamp(r + s * e; this.Hkl.SoarSplineMinSpeed; this.SoarBoostOn && 0 < n.SoarSprintLimit ? n.SoarSprintLimit : n.MaxSoarSplineSpeed);
-        if (a.Multiply(o, CharacterGlideComponent_1.Lz); i.SetActorVelocity(CharacterGlideComponent_1.Lz), e > MathUtils_1.MathUtils.SmallNumber && (h.SplineLocation.Subtraction(i.ActorLocationProxy, CharacterGlideComponent_1.Lz); _ = CharacterGlideComponent_1.Lz.Size(); r = MathUtils_1.MathUtils.RangeClamp(_; this.Hkl.SoarSplinePushCenterDistMin; this.Hkl.SoarSplinePushCenterDistMax; this.Hkl.SoarSplinePushCenterSpeedMin; this.Hkl.SoarSplinePushCenterSpeedMax), CharacterGlideComponent_1.Lz.MultiplyEqual(Math.min(1, r * e / _)), i.MoveComp.MoveCharacter(CharacterGlideComponent_1.Lz, e, "Soar.Spline.Push")); this.SoarBoostOn && this.ija(t, e); this.Hkl.DebugDraw)
+        a = MathUtils_1.MathUtils.Clamp(r + s * e; this.Hkl.SoarSplineMinSpeed; this.SoarBoostOn && 0 < n.SoarSprintLimit ? n.SoarSprintLimit : n.MaxSoarSplineSpeed);
+        if (o.Multiply(a, CharacterGlideComponent_1.Lz); i.SetActorVelocity(CharacterGlideComponent_1.Lz), e > MathUtils_1.MathUtils.SmallNumber && (h.SplineLocation.Subtraction(i.ActorLocationProxy, CharacterGlideComponent_1.Lz); _ = CharacterGlideComponent_1.Lz.Size(); r = MathUtils_1.MathUtils.RangeClamp(_; this.Hkl.SoarSplinePushCenterDistMin; this.Hkl.SoarSplinePushCenterDistMax; this.Hkl.SoarSplinePushCenterSpeedMin; this.Hkl.SoarSplinePushCenterSpeedMax), CharacterGlideComponent_1.Lz.MultiplyEqual(Math.min(1, r * e / _)), i.MoveComp.MoveCharacter(CharacterGlideComponent_1.Lz, e, "Soar.Spline.Push")); this.SoarBoostOn && this.ija(t, e); this.Hkl.DebugDraw)
         {
-            const a = i.ActorVelocityProxy;
-            i.ActorLocationProxy.Addition(a, CharacterGlideComponent_1.Lz), UE.KismetSystemLibrary.D_DrawDebugArrow(i.Actor, i.ActorLocation, CharacterGlideComponent_1.Lz.ToUeVector(), 100, redColor, void 0, 10);
+            const o = i.ActorVelocityProxy;
+            i.ActorLocationProxy.Addition(o, CharacterGlideComponent_1.Lz), UE.KismetSystemLibrary.D_DrawDebugArrow(i.Actor, i.ActorLocation, CharacterGlideComponent_1.Lz.ToUeVector(), 100, redColor, void 0, 10);
             this.Zdl.Multiply(100, CharacterGlideComponent_1.Lz), CharacterGlideComponent_1.Lz.AdditionEqual(i.ActorLocationProxy), UE.KismetSystemLibrary.D_DrawDebugArrow(i.Actor, i.ActorLocation, CharacterGlideComponent_1.Lz.ToUeVector(), 100, blueColor, void 0, 10);
-            s = a;
+            s = o;
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 6, "Soar Spline", ["Speed", s.Size()], ["Planar", s.Size2D()], ["Z", s.Z])
         }
         return UE.KuroMovementBPLibrary.KuroSoar(e, t, n.SoarFriction, 0, Vector_1.Vector.ZeroVector, Vector_1.Vector.ZeroVector; this.SoarBoostOn && 0 < n.SoarSprintLimit ? n.SoarSprintLimit : n.MaxSoarSplineSpeed)
@@ -515,7 +524,7 @@ this.Entity.Id], ["SplineId", n.Id], ["LeaveTime", n.EarliestLeaveTime], ["NowTi
         {
             InstigatorId: e.CreatureDataId,
             Reason: "CharGlideComp.RefreshSoarMaterialEffect"
-        }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 50, "添加遨游表现效果", ["PbDataId", t])) : (e?.RemoveBuff(ROAM_EFFECT_BUFF_ID, -1, "CharGlideComp.RefreshSoarMaterialEffect"); this.Xte?.RemoveTag(1850415886), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 50, "移除遨游表现效果", ["PbDataId", t]))
+        }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 51, "添加遨游表现效果", ["PbDataId", t])) : (e?.RemoveBuff(ROAM_EFFECT_BUFF_ID, -1, "CharGlideComp.RefreshSoarMaterialEffect"); this.Xte?.RemoveTag(1850415886), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 51, "移除遨游表现效果", ["PbDataId", t]))
     }
 };
 CharacterGlideComponent.Lz = Vector_1.Vector.Create();
@@ -523,6 +532,8 @@ CharacterGlideComponent.Tz = Vector_1.Vector.Create();
 CharacterGlideComponent.Gue = Rotator_1.Rotator.Create();
 CharacterGlideComponent.az = Quat_1.Quat.Create();
 CharacterGlideComponent.KJ = Quat_1.Quat.Create();
+CharacterGlideComponent.Pvv = "/Game/Aki/Character/Role/Common/Data/GamePadShake/ABP_GamePlay/FF_BaseAnim_XA_Shake.FF_BaseAnim_XA_Shake";
+CharacterGlideComponent.Avv = FNameUtil_1.FNameUtil.GetDynamicFName("CharacterGlide.XaBoostShake");
 CharacterGlideComponent = CharacterGlideComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(67)], CharacterGlideComponent);
 exports.CharacterGlideComponent = CharacterGlideComponent;
 //# sourceMappingURL=CharacterGlideComponent.js.map

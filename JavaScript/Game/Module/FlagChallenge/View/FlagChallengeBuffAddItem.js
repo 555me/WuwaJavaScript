@@ -24,7 +24,7 @@ class FlagChallengeBuffAddItem extends GridProxyAbstract_1.GridProxyAbstract
         var t = this.GetTexture(0);
         this.SetTextureByPath(e.IconPath, t);
         this.GetText(1).ShowTextNew(e.NameKey);
-        this.GetText(2).SetText(e.Value), Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 97; this.constructor.name, ["";
+        this.GetText(2).SetText(e.Value), Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 98; this.constructor.name, ["";
 this.ItemData])
     }
 }

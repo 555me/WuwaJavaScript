@@ -30,7 +30,7 @@ class CommonQteFullScreenPullItem extends CommonQteItemBase_1.CommonQteItemBase
         this.ASm = 0;
         this.aXa = 0;
         this.DSm = 0;
-        this.aLv = 1;
+        this.iFv = 1;
         this.OZu = void 0;
         this.glm = Vector_1.Vector.Create();
         this.Wad = !1;
@@ -107,12 +107,12 @@ class CommonQteFullScreenPullItem extends CommonQteItemBase_1.CommonQteItemBase
     }
     TryApplyQteUiConfig(t)
     {
-        t && (this.DZu = t.SlideLength; this.aLv = 1; this.DSm = 1; 3 === t.ViewType || 8 === t.ViewType ? this.DSm = -1 : 2 === t.ViewType ? this.DSm = 1 : 7 === t.ViewType && (this.aLv = 0; this.DSm = 1); this.aXa = t.LerpSpeed / CommonDefine_1.MILLIONSECOND_PER_SECOND; this.yOm = t.CheckByRealTimeInput)
+        t && (this.DZu = t.SlideLength; this.iFv = 1; this.DSm = 1; 3 === t.ViewType || 8 === t.ViewType ? this.DSm = -1 : 2 === t.ViewType ? this.DSm = 1 : 7 === t.ViewType && (this.iFv = 0; this.DSm = 1); this.aXa = t.LerpSpeed / CommonDefine_1.MILLIONSECOND_PER_SECOND; this.yOm = t.CheckByRealTimeInput)
     }
     OnPlayQteStart()
     {
         this.SetUiActive(!0);
-        this.SPe?.PlayLevelSequenceByName("Start")
+        this.SPe?.PlayLevelSequenceByName("Start"), !this.IsMobile && this.IsQteInteractive && this.Qtt?.Show()
     }
     RefreshUiOffset()
     {
@@ -145,16 +145,16 @@ class CommonQteFullScreenPullItem extends CommonQteItemBase_1.CommonQteItemBase
     {
         var i;
         s = this.glm.HeadingAngle();
-        e = this.hLv();
+        e = this.rFv();
         let h = 0;
         Info_1.Info.IsInGamepad() ? this.aXa < 0 ? (h = e * GAMEPAD_ENHANCE_RATE * this.DSm * this.DZu; this.PSm = h) : ((i = e * this.DSm) <= MathUtils_1.MathUtils.SmallNumber ? this.PSm = MathUtils_1.MathUtils.InterpConstantTo(this.PSm, 0, t; this.aXa) : this.PSm = MathUtils_1.MathUtils.InterpConstantTo(this.PSm; this.DZu, t; this.aXa * i); h = this.PSm) : (h = e * this.DSm + this.ASm, 0 < this.aXa ? this.PSm = MathUtils_1.MathUtils.InterpConstantTo(this.PSm, h, t; this.aXa) : this.PSm = h);
         this.PSm = MathUtils_1.MathUtils.Clamp(this.PSm, 0; this.DZu);
         this.CommonQteContext.SetDraggingInfo(this.PSm, s);
         this.yOm && this.CommonQteContext.CheckDragComplete(h, s) && this.CommonQteContext.SetPreResult(!0)
     }
-    hLv()
+    rFv()
     {
-        return 0 === this.aLv ? this.glm.X : this.glm.Y
+        return 0 === this.iFv ? this.glm.X : this.glm.Y
     }
 }
 exports.CommonQteFullScreenPullItem = CommonQteFullScreenPullItem;

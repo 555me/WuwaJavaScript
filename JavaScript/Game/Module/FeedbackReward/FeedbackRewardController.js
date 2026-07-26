@@ -19,11 +19,11 @@ class FeedbackRewardController extends UiControllerBase_1.UiControllerBase
 {
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(29729; this.a0g)
+        Net_1.Net.Register(23755; this.a0g)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(29729)
+        Net_1.Net.UnRegister(23755)
     }
     static OnAddEvents()
     {
@@ -36,14 +36,14 @@ class FeedbackRewardController extends UiControllerBase_1.UiControllerBase
     static async GivebackInfoRequest()
     {
         var e = new Protocol_1.Aki.Protocol.ACg;
-        e = await Net_1.Net.CallAsync(18676, e);
+        e = await Net_1.Net.CallAsync(18802, e);
         this.h0g(e)
     }
     static async GivebackRewardRequest()
     {
         var e;
         r = ModelManager_1.ModelManager.FeedbackRewardModel.GetCanClaimRewardIds();
-        r.length <= 0 || ((e = new Protocol_1.Aki.Protocol.UCg).RBg = r; r = await Net_1.Net.CallAsync(27190, e); this.l0g(r))
+        r.length <= 0 || ((e = new Protocol_1.Aki.Protocol.UCg).RBg = r; r = await Net_1.Net.CallAsync(29917, e); this.l0g(r))
     }
 }
 exports.FeedbackRewardController = FeedbackRewardController, (_a = FeedbackRewardController).xkt = () =>
@@ -52,9 +52,9 @@ exports.FeedbackRewardController = FeedbackRewardController, (_a = FeedbackRewar
 };
 FeedbackRewardController.bGC = !1, FeedbackRewardController.$5e = () =>
 {
-    _a.Gjp()
+    _a.Hjp()
 };
-FeedbackRewardController.Gjp = (e = !1) =>
+FeedbackRewardController.Hjp = (e = !1) =>
 {
     var r;
     _a.bGC || ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() || (r = ModelManager_1.ModelManager.FeedbackRewardModel.GetCanClaimRewardIds()) && 0 < r.length && (r = new SplashScreenTask_1.SplashScreenTask(7, 0, () =>
@@ -71,6 +71,6 @@ FeedbackRewardController.l0g = e =>
 FeedbackRewardController.a0g = e =>
 {
     e = e.qCg;
-    e && (ModelManager_1.ModelManager.FeedbackRewardModel.CurrentPointCount = e.Yma; ModelManager_1.ModelManager.FeedbackRewardModel.CurrentLoginDayCount = e.kCg, ModelManager_1.ModelManager.FeedbackRewardModel.RefreshFeedBackRewardMapState(e.H91), ModelManager_1.ModelManager.FeedbackRewardModel.RefreshFeedBackTask(e.vlu), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FeedbackRewardRefresh), _a.Gjp(!0))
+    e && (ModelManager_1.ModelManager.FeedbackRewardModel.CurrentPointCount = e.Yma; ModelManager_1.ModelManager.FeedbackRewardModel.CurrentLoginDayCount = e.kCg, ModelManager_1.ModelManager.FeedbackRewardModel.RefreshFeedBackRewardMapState(e.H91), ModelManager_1.ModelManager.FeedbackRewardModel.RefreshFeedBackTask(e.vlu), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FeedbackRewardRefresh), _a.Hjp(!0))
 };
 //# sourceMappingURL=FeedbackRewardController.js.map

@@ -33,7 +33,7 @@ class PinballMainRootViewBase extends UiViewBase_1.UiViewBase
     {
         var i;
         this.OnRegisterContentItem();
-        this.DefaultChildViewName ? this.ContentItem ? (i = await this.qCu(this.DefaultChildViewName); this.OCu.Push(i)) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 43, "未注册内容节点") : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 43, "未注册默认界面")
+        this.DefaultChildViewName ? this.ContentItem ? (i = await this.qCu(this.DefaultChildViewName); this.OCu.Push(i)) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 44, "未注册内容节点") : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 44, "未注册默认界面")
     }
     async OnShowAsyncImplementImplement()
     {
@@ -107,7 +107,7 @@ this.OCu.Peek().HideAsync()])
     }
     async CloseChildViewAsync(i)
     {
-        return i !== this.OCu.Peek() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 43, "要关闭的界面不是当前界面"), !1) : this.CloseCurChildViewAsync()
+        return i !== this.OCu.Peek() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("PinballBattle", 44, "要关闭的界面不是当前界面"), !1) : this.CloseCurChildViewAsync()
     }
     GetChildViewStackNum()
     {

@@ -2,13 +2,13 @@
 var _a;
 __decorate = this && this.__decorate || function (e, t, i, a)
 {
-    var o;
-    n = arguments.length;
-    r = n < 3 ? t : null === a ? a = Object.getOwnPropertyDescriptor(t, i) : a;
+    var n;
+    o = arguments.length;
+    r = o < 3 ? t : null === a ? a = Object.getOwnPropertyDescriptor(t, i) : a;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(e, t, i, a);
     else
-        for (var l = e.length - 1; 0 <= l; l--)(o = e[l]) && (r = (n < 3 ? o(r) : 3 < n ? o(t, i, r) : o(t, i)) || r);
-    return 3 < n && r && Object.defineProperty(t, i, r), r
+        for (var l = e.length - 1; 0 <= l; l--)(n = e[l]) && (r = (o < 3 ? n(r) : 3 < o ? n(t, i, r) : n(t, i)) || r);
+    return 3 < o && r && Object.defineProperty(t, i, r), r
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -36,6 +36,7 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 BulletController_1 = require("../../../NewWorld/Bullet/BulletController");
 AbilityEvent_1 = require("../../../NewWorld/Character/Common/Component/Abilities/AbilityEvent");
 GameplayCueController_1 = require("../../../NewWorld/Character/Common/Component/Abilities/GameplayCueSFX/Controller/GameplayCueController");
+RenderUtil_1 = require("../../../Render/Utils/RenderUtil");
 UiTimeDilation_1 = require("../../../Ui/Base/UiTimeDilation");
 UiManager_1 = require("../../../Ui/UiManager");
 GameModeController_1 = require("../../../World/Controller/GameModeController");
@@ -48,11 +49,11 @@ class BattleLinkController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return Net_1.Net.Register(18163; this.JAl), Net_1.Net.Register(19572; this.ZAl), !0
+        return Net_1.Net.Register(20628; this.JAl), Net_1.Net.Register(18433; this.ZAl), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(18163), Net_1.Net.UnRegister(19572);
+        return Net_1.Net.UnRegister(20628), Net_1.Net.UnRegister(18433);
         this.Nmt(), !0
     }
     static OnPreload()
@@ -120,10 +121,10 @@ class BattleLinkController extends ControllerBase_1.ControllerBase
             var i = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
             i = ModelManager_1.ModelManager.SceneTeamModel.GetTeamPlayerData(i).GetCurrentGroup().GetRoleList();
             let e = 0;
-            for (const o of i)
+            for (const n of i)
             {
-                var a = ModelManager_1.ModelManager.CreatureModel.GetEntity(o.CreatureDataId);
-                a.Entity.Id === t && (this.Ash.set(a.Entity.Id, a), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 67, "[BattleLink]缓存Entity成功", ["entityId", t]);
+                var a = ModelManager_1.ModelManager.CreatureModel.GetEntity(n.CreatureDataId);
+                a.Entity.Id === t && (this.Ash.set(a.Entity.Id, a), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 68, "[BattleLink]缓存Entity成功", ["entityId", t]);
                 this.Ash.has(a.Entity.Id) && (e += 1)
             }
             e === i.length && (this.Dsh = !1)
@@ -132,23 +133,23 @@ class BattleLinkController extends ControllerBase_1.ControllerBase
     static UseLinkSkill(e)
     {
         var t, i;
-        e && (this.Zqi ? ModelManager_1.ModelManager.BattleLinkModel.HasLinkEntityId(e.Id) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]触发队友大招失败, 该entity已触发过", ["entityId", e.Id]) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]触发队友大招成功", ["MessageId";
+        e && (this.Zqi ? ModelManager_1.ModelManager.BattleLinkModel.HasLinkEntityId(e.Id) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[BattleLink]触发队友大招失败, 该entity已触发过", ["entityId", e.Id]) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[BattleLink]触发队友大招成功", ["MessageId";
 this.Zqi], ["entityId", e.Id]); e = e.GetComponent(189); t = MathUtils_1.MathUtils.LongToBigInt(this.Zqi), (i = CommonParamById_1.configCommonParamById.GetLong54Config("LinkSkillNotifyBuff")) && e.AddBuff(i,
         {
             InstigatorId: e.CreatureDataId,
             Reason: "触发Link大招",
             PreMessageId: t
-        })) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]触发队友大招失败", ["MessageId";
+        })) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[BattleLink]触发队友大招失败", ["MessageId";
 this.Zqi]))
     }
     static StartLink(e = 0)
     {
         e = 0 === e ? TimeUtil_1.TimeUtil.GetServerTimeStamp() : e;
-        UiManager_1.UiManager.IsViewOpen("BattleLinkView") ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBattleLinkRestart, e) : UiManager_1.UiManager.OpenView("BattleLinkView", e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]Link倒计时开始")
+        UiManager_1.UiManager.IsViewOpen("BattleLinkView") ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBattleLinkRestart, e) : UiManager_1.UiManager.OpenView("BattleLinkView", e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[BattleLink]Link倒计时开始")
     }
     static StopLink()
     {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBattleLinkStop), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]Link倒计时结束")
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBattleLinkStop), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[BattleLink]Link倒计时结束")
     }
     static StartLinkExplosion()
     {
@@ -161,7 +162,7 @@ this.Zqi]))
         {
             this.j3 = void 0;
             this.t$a()
-        }, 100) : this.eJa(); this.LinkExplosionStart()) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]分屏衔接播放失败"))
+        }, 100) : this.eJa(); this.LinkExplosionStart()) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[BattleLink]分屏衔接播放失败"))
     }
     static eJa()
     {
@@ -172,7 +173,7 @@ this.Zqi]))
             this.j3 = void 0;
             this.eRe();
             this.t$a()
-        }, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]播放分屏衔接")
+        }, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[BattleLink]播放分屏衔接")
     }
     static eRe()
     {
@@ -184,31 +185,31 @@ this.Zqi]))
         var e = ModelManager_1.ModelManager.BattleLinkModel;
         t = e?.GetSplitScreenMainBp();
         i = e?.GetSplitScreenSeq();
-        t && i && this.awa ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]分屏Seq开始播放"), AudioSystem_1.AudioSystem.SetState("sp_rogue_link_vo_reuse_burst", "vo_reuse"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 42, "[BattleLink]Link分屏开始播放"), e.InitBeforeStart(), e.PlayRoleAnim(), AudioSystem_1.AudioSystem.SetState("game_rogue_link_state", "in_link"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 42, "[BattleLink]Link音乐切入"), e.PlayRoleLinkAudio(); this.Mth = new UE.Rotator; e = ControllerHolder_1.ControllerHolder.CameraController.MainModel.CameraRotator; this.Mth.Pitch = e.Pitch; this.Mth.Yaw = e.Yaw; this.Mth.Roll = e.Roll, CameraController_1.CameraController.MainModel.SequenceCamera.PlayerComponent.SetBlendTime(0, 0), CameraController_1.CameraController.MainModel.SequenceCamera.PlayerComponent.StopSequence(); e = ModelManager_1.ModelManager.CameraModel.MainModel.SequenceCamera.DisplayComponent.CineCamera; this.awa.SetSequence(i); this.GPe.Add(e); this.awa.SetBindingByTag(seqCameraTag; this.GPe, !1); this.GPe.Empty(); this.GPe.Add(t); this.awa.SetBindingByTag(characterTag; this.GPe, !1); this.GPe.Empty(), CameraController_1.CameraController.EnterCameraMode(1); t.SetActorHiddenInGame(!1), t.Start(); this.awa.SequencePlayer.OnFinished.Clear(); this.awa.SequencePlayer.OnFinished.Add(this.uwa); this.awa.SequencePlayer.Play()) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]分屏Seq播放失败"); this.LinkExplosionEnd())
+        t && i && this.awa ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[BattleLink]分屏Seq开始播放"), AudioSystem_1.AudioSystem.SetState("sp_rogue_link_vo_reuse_burst", "vo_reuse"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 43, "[BattleLink]Link分屏开始播放"), e.InitBeforeStart(), e.PlayRoleAnim(), AudioSystem_1.AudioSystem.SetState("game_rogue_link_state", "in_link"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 43, "[BattleLink]Link音乐切入"), e.PlayRoleLinkAudio(); this.Mth = new UE.Rotator; e = ControllerHolder_1.ControllerHolder.CameraController.MainModel.CameraRotator; this.Mth.Pitch = e.Pitch; this.Mth.Yaw = e.Yaw; this.Mth.Roll = e.Roll, CameraController_1.CameraController.MainModel.SequenceCamera.PlayerComponent.SetBlendTime(0, 0), CameraController_1.CameraController.MainModel.SequenceCamera.PlayerComponent.StopSequence(); e = ModelManager_1.ModelManager.CameraModel.MainModel.SequenceCamera.DisplayComponent.CineCamera; this.awa.SetSequence(i); this.GPe.Add(e); this.awa.SetBindingByTag(seqCameraTag; this.GPe, !1); this.GPe.Empty(); this.GPe.Add(t); this.awa.SetBindingByTag(characterTag; this.GPe, !1); this.GPe.Empty(), CameraController_1.CameraController.EnterCameraMode(1); t.SetActorHiddenInGame(!1), t.Start(); this.awa.SequencePlayer.OnFinished.Clear(); this.awa.SequencePlayer.OnFinished.Add(this.uwa); this.awa.SequencePlayer.Play(), RenderUtil_1.RenderUtil.BeginPSOSyncMode()) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[BattleLink]分屏Seq播放失败"); this.LinkExplosionEnd())
     }
     static LinkExplosionStart()
     {
         UiTimeDilation_1.UiTimeDilation.AddWaitSetTimeDilationTag("BattleLinkController.LinkExplosionStart");
         this.dgl = !0;
-        this.tJa = BattleUiControl_1.BattleUiControl.SetBattleViewInvisible(), GameModeController_1.GameModeController.SetTimeDilation(0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]分屏假时停开始")
+        this.tJa = BattleUiControl_1.BattleUiControl.SetBattleViewInvisible(), GameModeController_1.GameModeController.SetTimeDilation(0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[BattleLink]分屏假时停开始")
     }
     static LinkExplosionEnd()
     {
-        if (UiTimeDilation_1.UiTimeDilation.DeleteWaitSetTimeDilationTag("BattleLinkController.LinkExplosionStart"); this.dgl = !1; this.tJa && BattleUiControl_1.BattleUiControl.SetBattleViewVisible(this.tJa); this.tJa = void 0, GameModeController_1.GameModeController.SetTimeDilation(1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]分屏假时停结束"), ModelManager_1.ModelManager.BattleLinkModel?.ResetLinkSkillStatus(); this.Zqi)
+        if (UiTimeDilation_1.UiTimeDilation.DeleteWaitSetTimeDilationTag("BattleLinkController.LinkExplosionStart"); this.dgl = !1; this.tJa && BattleUiControl_1.BattleUiControl.SetBattleViewVisible(this.tJa); this.tJa = void 0, GameModeController_1.GameModeController.SetTimeDilation(1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[BattleLink]分屏假时停结束"), ModelManager_1.ModelManager.BattleLinkModel?.ResetLinkSkillStatus(); this.Zqi)
         {
             var i;
             a = MathUtils_1.MathUtils.LongToBigInt(this.Zqi);
-            o = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity;
-            n = o.GetComponent(189);
+            n = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity;
+            o = n.GetComponent(189);
             let e = void 0;
             t = void 0;
             if (ModelManager_1.ModelManager.BattleLinkModel?.CheckInDreamLink() ? (e = CommonParamById_1.configCommonParamById.GetLong54ArrayConfig("LinkBrustBuffs"); t = CommonParamById_1.configCommonParamById.GetLong54ArrayConfig("LinkBrustBullets")) : (i = ModelManager_1.ModelManager.BattleLinkModel?.GetLinkConfig()) && (e = i.BuffIdsInBrust; t = i.BulletIdsInBrust), e)
                 for (const l of e)
                 {
                     var r = Number(l);
-                    n.AddBuff(r,
+                    o.AddBuff(r,
                     {
-                        InstigatorId: n.CreatureDataId,
+                        InstigatorId: o.CreatureDataId,
                         Reason: "Link爆发结束增加buff",
                         PreMessageId: a
                     });
@@ -216,7 +217,7 @@ this.Zqi]))
                     this.vBu.push(r)
                 }
             if (t)
-                for (const s of t) BulletController_1.BulletController.CreateBulletCustomTarget(o, s.toString(), void 0,
+                for (const s of t) BulletController_1.BulletController.CreateBulletCustomTarget(n, s.toString(), void 0,
                 {}, a)
         }
     }
@@ -227,7 +228,7 @@ this.Zqi]))
             var e = (ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity)?.GetComponent(189);
             if (e)
             {
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]离开Link爆发状态, 开始移除Link爆发Buff");
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[BattleLink]离开Link爆发状态, 开始移除Link爆发Buff");
                 for (const t of this.vBu) e.RemoveBuff(t, -1, "离开Link爆发状态移除buff")
             }
             this.vBu.length = 0
@@ -249,10 +250,10 @@ this.Zqi]))
         {
             var t = ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems();
             const a = [];
-            for (const o of t)
+            for (const n of t)
             {
-                var i = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(o.GetConfigId);
-                i && o.IsDead() && a.push(i)
+                var i = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(n.GetConfigId);
+                i && n.IsDead() && a.push(i)
             }
             e = e.filter(e => !a.includes(e)), ModelManager_1.ModelManager.BattleLinkModel.SetRoleIdList(e), ModelManager_1.ModelManager.BattleLinkModel.ResetMainBp()
         }
@@ -272,17 +273,17 @@ this.Zqi]))
     static OnNewLinkStateNotify(e, t, i)
     {
         var a = i?.$8n ?? 0;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]接收Link状态改变通知", ["status", t.lMs], ["msgId", a]), e?.Valid && (this.SetMessageId(a), ModelManager_1.ModelManager.BattleLinkModel?.HandleNewLinkStateNotify(t, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnNewLinkStatusChanged, Number(t.lMs)); t.lMs === Protocol_1.Aki.Protocol.qn1.Proto_Burst ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBattleLinkStatusChanged, 4) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBattleLinkStatusChanged, 0))
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[BattleLink]接收Link状态改变通知", ["status", t.lMs], ["msgId", a]), e?.Valid && (this.SetMessageId(a), ModelManager_1.ModelManager.BattleLinkModel?.HandleNewLinkStateNotify(t, i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnNewLinkStatusChanged, Number(t.lMs)); t.lMs === Protocol_1.Aki.Protocol.qn1.Proto_Burst ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBattleLinkStatusChanged, 4) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBattleLinkStatusChanged, 0))
     }
     static OnExitLinkBurst()
     {
-        AudioSystem_1.AudioSystem.SetState("game_rogue_link_state", "not_in_link"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 42, "[BattleLink]Link音乐切出");
+        AudioSystem_1.AudioSystem.SetState("game_rogue_link_state", "not_in_link"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 43, "[BattleLink]Link音乐切出");
         this.yBu()
     }
     static RequestNewLinkBurst()
     {
         var e, t;
-        void 0 !== this.Zqi && (e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity) && (t = MathUtils_1.MathUtils.LongToBigInt(this.Zqi), CombatMessage_1.CombatNet.Send(29617, e, Protocol_1.Aki.Protocol.kn1.create(), t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]Link爆发请求", ["msgId", t]); this.SLd ? (ModelManager_1.ModelManager.BattleLinkModel.SetRoleIdList(this.SLd), ModelManager_1.ModelManager.BattleLinkModel.ResetMainBp()) : this.RefreshAliveRoleIdList(); this.TryPlaySplitScreen())
+        void 0 !== this.Zqi && (e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity) && (t = MathUtils_1.MathUtils.LongToBigInt(this.Zqi), CombatMessage_1.CombatNet.Send(29774, e, Protocol_1.Aki.Protocol.kn1.create(), t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[BattleLink]Link爆发请求", ["msgId", t]); this.SLd ? (ModelManager_1.ModelManager.BattleLinkModel.SetRoleIdList(this.SLd), ModelManager_1.ModelManager.BattleLinkModel.ResetMainBp()) : this.RefreshAliveRoleIdList(); this.TryPlaySplitScreen())
     }
     static async NewLinkBurstTest()
     {
@@ -316,7 +317,7 @@ BattleLinkController.BJe = (e, t, i) =>
 {
     _a.Dsh && !_a.Ash.has(e) && _a.Rsh(e);
     var a = _a.Ash.get(e);
-    a ? 3 === (a.Entity?.GetComponent(45)?.GetSkillInfo(t))?.SkillGenre && ModelManager_1.ModelManager.BattleLinkModel.CanUseLinkSkill(e) && (ModelManager_1.ModelManager.BattleLinkModel.AddLinkEntityId(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBattleLinkStop), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBattleLinkStatusChanged, 3)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]EntityCache中找不到entity", ["entityId", e])
+    a ? 3 === (a.Entity?.GetComponent(45)?.GetSkillInfo(t))?.SkillGenre && ModelManager_1.ModelManager.BattleLinkModel.CanUseLinkSkill(e) && (ModelManager_1.ModelManager.BattleLinkModel.AddLinkEntityId(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBattleLinkStop), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBattleLinkStatusChanged, 3)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[BattleLink]EntityCache中找不到entity", ["entityId", e])
 };
 BattleLinkController.dLe = () =>
 {
@@ -358,18 +359,18 @@ BattleLinkController.ELd = (t, e) =>
 };
 BattleLinkController.uwa = () =>
 {
-    _a.Zza = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]分屏Seq播放结束"), AudioSystem_1.AudioSystem.SetState("sp_rogue_link_vo_reuse_burst", "none"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 42, "[BattleLink]Link分屏播放结束");
+    _a.Zza = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[BattleLink]分屏Seq播放结束"), AudioSystem_1.AudioSystem.SetState("sp_rogue_link_vo_reuse_burst", "none"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 43, "[BattleLink]Link分屏播放结束");
     var e = ModelManager_1.ModelManager.BattleLinkModel?.GetSplitScreenMainBp();
     e = (e?.End(), e?.SetActorHiddenInGame(!0), ModelManager_1.ModelManager.CameraModel.MainModel.SequenceCamera.DisplayComponent.CineCamera);
-    e.GetAttachParentActor() && e.K2_DetachFromActor(), CameraController_1.CameraController.ExitCameraMode(1), _a.Mth && (CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.SetRotation(_a.Mth); _a.Mth = void 0), _a.LinkExplosionEnd()
+    e.GetAttachParentActor() && e.K2_DetachFromActor(), CameraController_1.CameraController.ExitCameraMode(1), _a.Mth && (CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.SetRotation(_a.Mth); _a.Mth = void 0), _a.LinkExplosionEnd(), RenderUtil_1.RenderUtil.EndPSOSyncMode()
 };
 BattleLinkController.JAl = e =>
 {
-    ModelManager_1.ModelManager.BattleLinkModel?.HandleLinkingStateNotify(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]接收Link状态改变通知", ["status", e.sT_], ["msgId", e._Vn])
+    ModelManager_1.ModelManager.BattleLinkModel?.HandleLinkingStateNotify(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[BattleLink]接收Link状态改变通知", ["status", e.sT_], ["msgId", e._Vn])
 };
 BattleLinkController.ZAl = e =>
 {
-    ModelManager_1.ModelManager.BattleLinkModel?.HandleLinkExitNotify(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]接收Link退出通知", ["status", e.sT_], ["reason", e.x9n]), _a.OnExitLinkBurst()
+    ModelManager_1.ModelManager.BattleLinkModel?.HandleLinkExitNotify(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[BattleLink]接收Link退出通知", ["status", e.sT_], ["reason", e.x9n]), _a.OnExitLinkBurst()
 }, __decorate([CombatMessage_1.CombatNet.Listen("Bn1", !1)], BattleLinkController, "OnNewLinkStateNotify", null);
 exports.BattleLinkController = BattleLinkController;
 //# sourceMappingURL=BattleLinkController.js.map

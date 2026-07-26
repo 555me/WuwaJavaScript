@@ -33,9 +33,9 @@ class PartStatePanel
     InitializePartStatePanel()
     {
         this.Ore();
-        this.oB0()
+        this.OB0()
     }
-    oB0()
+    OB0()
     {
         var t = ModelManager_1.ModelManager.CreatureModel.GetAllEntities();
         if (t)

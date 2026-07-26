@@ -58,7 +58,7 @@ this.IOe]]
     }
     Refresh(t)
     {
-        this.fGt = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69; this.constructor.name, ["";
+        this.fGt = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70; this.constructor.name, ["";
 this.fGt]);
         this.GetText(1).ShowTextNew(this.fGt.TaskDesc);
         this.NVc();

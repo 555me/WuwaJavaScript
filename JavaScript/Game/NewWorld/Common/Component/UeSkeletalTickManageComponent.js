@@ -322,7 +322,7 @@ this.Hte?.Owner?.GetName()]);
     SetSkeletalMeshTickType(t)
     {
         var i;
-        return this.TickType !== t && (i = this.Hte?.CreatureData.GetPbDataId(); this.TickType = t, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 50, "[SetSkeletalMeshTickType] 设置SkeletalMeshTickType", ["Type", t], ["PbDataId", i]), !0
+        return this.TickType !== t && (i = this.Hte?.CreatureData.GetPbDataId(); this.TickType = t, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 51, "[SetSkeletalMeshTickType] 设置SkeletalMeshTickType", ["Type", t], ["PbDataId", i]), !0
     }
     CheckMainMesh(t)
     {
@@ -338,7 +338,7 @@ this.Hte?.Owner?.GetName()]);
     }
     StartForceDisableAnimDelay(t)
     {
-        return this.ForceDisableAnimDelaySet.has(t) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 31, "动画缓动强制关闭 - 重复", ["Reason", t]), !1) : (this.ForceDisableAnimDelaySet.add(t), !0)
+        return this.ForceDisableAnimDelaySet.has(t) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 32, "动画缓动强制关闭 - 重复", ["Reason", t]), !1) : (this.ForceDisableAnimDelaySet.add(t), !0)
     }
     CancelForceDisableAnimDelay(t)
     {

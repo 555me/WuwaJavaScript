@@ -26,12 +26,12 @@ class SplineConstrainedDragView extends UiViewBase_1.UiViewBase
     {
         super(...arguments);
         this.lqe = void 0;
-        this.acv = void 0;
-        this.hcv = -1;
-        this.lcv = void 0;
-        this._cv = () =>
+        this.LCv = void 0;
+        this.wCv = -1;
+        this.bCv = void 0;
+        this.PCv = () =>
         {
-            this.ucv()
+            this.ACv()
         };
         this.lil = () =>
         {
@@ -45,25 +45,25 @@ class SplineConstrainedDragView extends UiViewBase_1.UiViewBase
         };
         this.Pgt = e =>
         {
-            e && (5 <= ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(SplineConstrainedCommonDefine_1.DEBUG_KEY) && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 72, "[SplineConstrainedDragView] OnDragBegin", ["eventData", e]), ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.OnPointerBegin(e.pointerPosition))
+            e && (5 <= ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(SplineConstrainedCommonDefine_1.DEBUG_KEY) && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 73, "[SplineConstrainedDragView] OnDragBegin", ["eventData", e]), ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.OnPointerBegin(e.pointerPosition))
         };
         this.bQi = e =>
         {
-            e && e.isDragging && (5 <= ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(SplineConstrainedCommonDefine_1.DEBUG_KEY) && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 72, "[SplineConstrainedDragView] OnDragMoved", ["eventData", e]), ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.OnPointerMove(e.pointerPosition))
+            e && e.isDragging && (5 <= ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(SplineConstrainedCommonDefine_1.DEBUG_KEY) && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 73, "[SplineConstrainedDragView] OnDragMoved", ["eventData", e]), ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.OnPointerMove(e.pointerPosition))
         };
         this.xgt = e =>
         {
-            5 <= ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(SplineConstrainedCommonDefine_1.DEBUG_KEY) && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 72, "[SplineConstrainedDragView] OnDragEnded", ["eventData", e]), ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.OnPointerEnd()
+            5 <= ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(SplineConstrainedCommonDefine_1.DEBUG_KEY) && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 73, "[SplineConstrainedDragView] OnDragEnded", ["eventData", e]), ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.OnPointerEnd()
         };
         this.N8i = e =>
         {};
         this.$Rf = (e, n) =>
         {
-            7 <= ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(SplineConstrainedCommonDefine_1.DEBUG_KEY) && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 72, "[SplineConstrainedDragView] OnAxis", ["axisName", e], ["value", n]), ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.OnGamepadAxis(e, n)
+            7 <= ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(SplineConstrainedCommonDefine_1.DEBUG_KEY) && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 73, "[SplineConstrainedDragView] OnAxis", ["axisName", e], ["value", n]), ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.OnGamepadAxis(e, n)
         };
         this.bOi = (e, n) =>
         {
-            if (7 <= ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(SplineConstrainedCommonDefine_1.DEBUG_KEY) && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 72, "[SplineConstrainedDragView] OnInput", ["actionName", e], ["actionType", n]); 0 === n) switch (e)
+            if (7 <= ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(SplineConstrainedCommonDefine_1.DEBUG_KEY) && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 73, "[SplineConstrainedDragView] OnInput", ["actionName", e], ["actionType", n]); 0 === n) switch (e)
             {
                 case InputMappingsDefine_1.actionMappings.UI键盘Q手柄LB:
                     ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.SwitchActiveDragByStep(-1);
@@ -92,11 +92,11 @@ class SplineConstrainedDragView extends UiViewBase_1.UiViewBase
     OnAddEventListener()
     {
         var e = this.GetDraggable(3);
-        e.OnPointerDragCallBack.Bind(this.bQi), e.OnPointerBeginDragCallBack.Bind(this.Pgt), e.OnPointerEndDragCallBack.Bind(this.xgt), e.OnPointerDownCallBack.Bind(this.Pgt), e.OnPointerUpCallBack.Bind(this.xgt), e.OnPointerScrollCallBack.Bind(this.N8i), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiScroll1; this.$Rf), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiScroll2; this.$Rf), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.UI键盘Q手柄LB; this.bOi), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.UI键盘E手柄RB; this.bOi), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.UI左摇杆上; this.bOi), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.UI左摇杆下; this.bOi), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.UI左摇杆左; this.bOi), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.UI左摇杆右; this.bOi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DragActorPlayConditionRecheck; this._cv)
+        e.OnPointerDragCallBack.Bind(this.bQi), e.OnPointerBeginDragCallBack.Bind(this.Pgt), e.OnPointerEndDragCallBack.Bind(this.xgt), e.OnPointerDownCallBack.Bind(this.Pgt), e.OnPointerUpCallBack.Bind(this.xgt), e.OnPointerScrollCallBack.Bind(this.N8i), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiScroll1; this.$Rf), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiScroll2; this.$Rf), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.UI键盘Q手柄LB; this.bOi), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.UI键盘E手柄RB; this.bOi), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.UI左摇杆上; this.bOi), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.UI左摇杆下; this.bOi), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.UI左摇杆左; this.bOi), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.UI左摇杆右; this.bOi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DragActorPlayConditionRecheck; this.PCv)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DragActorPlayConditionRecheck; this._cv);
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DragActorPlayConditionRecheck; this.PCv);
         var e = this.GetDraggable(3);
         e.OnPointerDragCallBack.Unbind(), e.OnPointerBeginDragCallBack.Unbind(), e.OnPointerEndDragCallBack.Unbind(), e.OnPointerDownCallBack.Unbind(), e.OnPointerUpCallBack.Unbind(), e.OnPointerScrollCallBack.Unbind(), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiScroll1; this.$Rf), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiScroll2; this.$Rf), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.UI键盘Q手柄LB; this.bOi), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.UI键盘E手柄RB; this.bOi), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.UI左摇杆上; this.bOi), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.UI左摇杆下; this.bOi), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.UI左摇杆左; this.bOi), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.UI左摇杆右; this.bOi)
     }
@@ -112,16 +112,16 @@ class SplineConstrainedDragView extends UiViewBase_1.UiViewBase
         n = (n && !StringUtils_1.StringUtils.IsBlank(n) && this.GetText(2)?.SetText(PublicUtil_1.PublicUtil.GetConfigTextByKey(n)); e.GetHintTid());
         n && !StringUtils_1.StringUtils.IsBlank(n) && this.GetText(8)?.SetText(PublicUtil_1.PublicUtil.GetConfigTextByKey(n));
         this.lqe.SetCloseBtnActive(!e.GetDisableExit());
-        this.ucv()
+        this.ACv()
     }
-    ucv()
+    ACv()
     {
         var e, n, i, t, r;
         o = ModelManager_1.ModelManager.SplineConstrainedDragModel;
         s = Info_1.Info.IsInGamepad();
         l = ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.GetDraggableCount();
         o = o.GetActiveSplineConstrainedDrag()?.GetDragHintType();
-        this.acv === s && this.hcv === l && this.lcv === o || (this.acv = s; this.hcv = l; this.lcv = o; e = this.GetItem(4); n = this.GetItem(5); i = this.GetItem(6); t = this.GetItem(7); r = this.GetText(8), s ? (r?.SetUIActive(!1), e?.SetUIActive(1 < l), n?.SetUIActive(o === IComponent_1.EDragHintType.Horizontal), i?.SetUIActive(o === IComponent_1.EDragHintType.Vertical), t?.SetUIActive(o === IComponent_1.EDragHintType.FourWay)) : (e?.SetUIActive(!1), n?.SetUIActive(!1), i?.SetUIActive(!1), t?.SetUIActive(!1), r?.SetUIActive(!0)))
+        this.LCv === s && this.wCv === l && this.bCv === o || (this.LCv = s; this.wCv = l; this.bCv = o; e = this.GetItem(4); n = this.GetItem(5); i = this.GetItem(6); t = this.GetItem(7); r = this.GetText(8), s ? (r?.SetUIActive(!1), e?.SetUIActive(1 < l), n?.SetUIActive(o === IComponent_1.EDragHintType.Horizontal), i?.SetUIActive(o === IComponent_1.EDragHintType.Vertical), t?.SetUIActive(o === IComponent_1.EDragHintType.FourWay)) : (e?.SetUIActive(!1), n?.SetUIActive(!1), i?.SetUIActive(!1), t?.SetUIActive(!1), r?.SetUIActive(!0)))
     }
 }
 exports.SplineConstrainedDragView = SplineConstrainedDragView;

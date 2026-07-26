@@ -12,7 +12,7 @@ class LevelConditionOnFlagChallengeCalculatedLevelOver extends LevelGeneralBase_
     Check(e, l)
     {
         var a;
-        return 0 !== e.LimitParams.size && ((a = Number(e.LimitParams.get("Level"))) ? a <= ModelManager_1.ModelManager.FlagChallengeBattleModel.GetCalculatedLevel() : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 95, "LevelConditionOnFlagChallengeCalculatedLevelOver配置错误！条件的参数不应该为空", ["inConditionInfo.Id", e.Id]), !1))
+        return 0 !== e.LimitParams.size && ((a = Number(e.LimitParams.get("Level"))) ? a <= ModelManager_1.ModelManager.FlagChallengeBattleModel.GetCalculatedLevel() : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 96, "LevelConditionOnFlagChallengeCalculatedLevelOver配置错误！条件的参数不应该为空", ["inConditionInfo.Id", e.Id]), !1))
     }
 }
 exports.LevelConditionOnFlagChallengeCalculatedLevelOver = LevelConditionOnFlagChallengeCalculatedLevelOver;

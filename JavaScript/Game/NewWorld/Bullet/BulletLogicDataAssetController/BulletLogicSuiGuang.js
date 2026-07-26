@@ -32,7 +32,6 @@ class BulletLogicSuiGuang extends BulletLogicController_1.BulletLogicController
             ParentVictimId: l,
             ParentTargetId: this.a7o.Target?.Id,
             ParentId: this.Bullet.Id,
-            DtType: this.a7o.BulletInitParams.DtType,
             BattleContext: this.a7o.BulletInitParams.BattleContext,
             ParentIds: void 0
         }; this.a7o.ContextId), BulletController_1.BulletController.DestroyBullet(this.Bullet.Id, !1)

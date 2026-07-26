@@ -302,7 +302,7 @@ class KeySettingRowData
                 e = s[t];
                 if (s[t] = i[t], i[t] = e; this.BothActionSyncAllExclusive)
                 {
-                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 95, "同步互换类型设置到所有独占类型: " + this.wPi?.Id);
+                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 96, "同步互换类型设置到所有独占类型: " + this.wPi?.Id);
                     for (const h of InputBindingDefine_1.inputBindingTypesArray) this.OneActionBinding.SetKeys(i, h);
                     this.TwoActionBinding.SetKeys(s, h)
                 }

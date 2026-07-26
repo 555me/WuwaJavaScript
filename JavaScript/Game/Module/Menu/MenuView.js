@@ -146,7 +146,7 @@ class MenuView extends UiViewBase_1.UiViewBase
         };
         this.Rla = t =>
         {
-            if (t.length < 2) Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 64, "引导配置MenuView时参数不足", ["ForTabType应有2个参数，但是实际只有", t.length]);
+            if (t.length < 2) Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 65, "引导配置MenuView时参数不足", ["ForTabType应有2个参数，但是实际只有", t.length]);
             else
             {
                 var i, n;
@@ -159,12 +159,12 @@ class MenuView extends UiViewBase_1.UiViewBase
                         break
                     } var t = this.Ivt.GetTabItemByIndex(e);
                 if (t) return this.Ivt.ScrollToToggleByIndex(e), [t = t.GetRootItem(), t];
-                Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 64, "引导配置MenuView时，未找到指定页签", ["targetIndex", e])
+                Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 65, "引导配置MenuView时，未找到指定页签", ["targetIndex", e])
             }
         };
         this.xla = e =>
         {
-            if (e.length < 2) Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 64, "引导配置MenuView时参数不足", ["ForKeySetting应有2个参数，但是实际只有", e.length]);
+            if (e.length < 2) Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 65, "引导配置MenuView时参数不足", ["ForKeySetting应有2个参数，但是实际只有", e.length]);
             else
             {
                 var e = Number(e[1]);
@@ -174,13 +174,13 @@ class MenuView extends UiViewBase_1.UiViewBase
                 {
                     if (i) return [i, i]
                 }
-                else Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 64, "引导配置MenuView时找不到key setting", ["key setting id", e])
+                else Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 65, "引导配置MenuView时找不到key setting", ["key setting id", e])
             }
         };
         this.EYa = void 0;
         this.IYa = e =>
         {
-            if (e.length < 2) Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 64, "引导配置MenuView时参数不足", ["ForMenuConfig应有2个参数，但是实际只有", e.length]);
+            if (e.length < 2) Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 65, "引导配置MenuView时参数不足", ["ForMenuConfig应有2个参数，但是实际只有", e.length]);
             else
             {
                 const i = Number(e[1]);
@@ -191,7 +191,7 @@ class MenuView extends UiViewBase_1.UiViewBase
                     this.EYa = !1
                 })), !this.EYa && (t = this.xqe.GetGrid(e)) ? (this.xqe.AddListenerOnItemClear(e, () =>
                 {
-                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 64, "当item拖出view之后，停止引导@[MenuView]"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FinishGuideStepByEvent, MenuDefine_1.STOP_GUIDE_TAG)
+                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 65, "当item拖出view之后，停止引导@[MenuView]"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FinishGuideStepByEvent, MenuDefine_1.STOP_GUIDE_TAG)
                 }), [t, t]) : void 0
             }
         };
@@ -292,7 +292,7 @@ this.uWa]]
     {
         Platform_1.Platform.IsCloudGame() || Info_1.Info.IsHomeConsolePlatform() ? this.GetItem(9)?.SetUIActive(!1) : (this.XUg = new ButtonItem_1.ButtonItem(this.GetItem(9)); this.XUg.SetFunction(this.PCg); this.X6d());
         this.Ivt.SelectToggleByIndex(0, !0);
-        this.GetButton(6)?.RootUIComp.SetUIActive(Info_1.Info.IsMobileInputModel() && Info_1.Info.IsInGamepad() && GameSettingsManager_1.GameSettingsManager.IsGameSettingsAppliedOnOpenLoading);
+        this.GetButton(6)?.RootUIComp.SetUIActive(Info_1.Info.IsMobileInputModel() && Info_1.Info.IsInGamepad());
         ModelManager_1.ModelManager.MenuModel.HasApplyRecommendData = !1
     }
     OnBeforeDestroy()
@@ -337,8 +337,8 @@ this.uWa]]
     GetGuideUiItemAndUiItemForShowEx(e)
     {
         var t;
-        if (!(e.length < 1)) return (t = this.Ula.get(e[0])) ? t(e) : void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 64, "引导配置MenuView，Extra键值与代码不匹配", ["配置中的值", e[0]]));
-        Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 64, "引导配置MenuView时，必须要有Extra参数")
+        if (!(e.length < 1)) return (t = this.Ula.get(e[0])) ? t(e) : void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 65, "引导配置MenuView，Extra键值与代码不匹配", ["配置中的值", e[0]]));
+        Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 65, "引导配置MenuView时，必须要有Extra参数")
     }
     peh()
     {
@@ -463,9 +463,9 @@ this.uWa]]
     async J6d()
     {
         var e;
-        ModelManager_1.ModelManager.MenuModel?.HasDataCache() ? (this.GetItem(7)?.SetUIActive(!0); this.Ivt?.SetCloseBtnShowState(!1); this.GetButton(6)?.RootUIComp.SetUIActive(!1); this.Jum?.PlaySequence("Progressing"); this.kQ_ || (this.kQ_ = !0, (e = await ModelManager_1.ModelManager.MenuModel.ApplyDataCache()) < 500 && await TimerSystem_1.GameplayTimerSystem.Wait(500 - e); this.ZXp(), MenuController_1.MenuController.BeforeViewClose(); this.CloseMe())) : (this.ZXp(), MenuController_1.MenuController.BeforeViewClose(); this.CloseMe())
+        ModelManager_1.ModelManager.MenuModel?.HasDataCache() ? (this.GetItem(7)?.SetUIActive(!0); this.Ivt?.SetCloseBtnShowState(!1); this.GetButton(6)?.RootUIComp.SetUIActive(!1); this.Jum?.PlaySequence("Progressing"); this.kQ_ || (this.kQ_ = !0, (e = await ModelManager_1.ModelManager.MenuModel.ApplyDataCache()) < 500 && await TimerSystem_1.GameplayTimerSystem.Wait(500 - e); this.rYp(), MenuController_1.MenuController.BeforeViewClose(); this.CloseMe())) : (this.rYp(), MenuController_1.MenuController.BeforeViewClose(); this.CloseMe())
     }
-    ZXp()
+    rYp()
     {
         GameSettingsManager_1.GameSettingsManager.IsGameSettingsAppliedOnOpenLoading || GameSettingsManager_1.GameSettingsManager.RefreshLoginOverrideCache()
     }

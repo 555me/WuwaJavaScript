@@ -101,7 +101,7 @@ class TipsVisionComponent extends ItemTipsBaseSubComponent_1.TipsBaseSubComponen
         var i = t.EquippedId;
         e = t.IsEquip;
         let s = void 0;
-        i && !(s = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(i)) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ItemHint", 27, "找不到装备角色但是认为被装备中", ["roleId", i], ["visionId", t.IncId], ["visionConfigId", t.ConfigId]); this.GetItem(8).SetUIActive(!1)) : (this.GetItem(8).SetUIActive(e), s && (i = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(s.GetRoleSkinId()), e) && i && (this.SetRoleSkinIcon(i.GetRoleSkinConfig().RoleHeadIcon; this.GetTexture(9); i.GetItemId()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "VisionEquipping"; s.GetName())))
+        i && !(s = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(i)) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ItemHint", 28, "找不到装备角色但是认为被装备中", ["roleId", i], ["visionId", t.IncId], ["visionConfigId", t.ConfigId]); this.GetItem(8).SetUIActive(!1)) : (this.GetItem(8).SetUIActive(e), s && (i = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(s.GetRoleSkinId()), e) && i && (this.SetRoleSkinIcon(i.GetRoleSkinConfig().RoleHeadIcon; this.GetTexture(9); i.GetItemId()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "VisionEquipping"; s.GetName())))
     }
     SetLockButtonShow(t)
     {

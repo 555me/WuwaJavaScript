@@ -356,14 +356,14 @@ class RogueBattleTeamRoleSelectView extends UiViewBase_1.UiViewBase
     }
     GetGuideUiItemAndUiItemForShowEx(e)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "进入聚焦引导GetGuideUiItemAndUiItemForShowEx", ["configParams", e]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "进入聚焦引导GetGuideUiItemAndUiItemForShowEx", ["configParams", e]);
         var t = Number(e[0]);
         if (0 !== t)
         {
             t = this.r1o(t);
             if (t) return [t, t]
         }
-        Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 95, "聚焦引导extraParam项配置有误", ["configParams", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 96, "聚焦引导extraParam项配置有误", ["configParams", e])
     }
     r1o(t)
     {

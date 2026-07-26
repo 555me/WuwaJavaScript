@@ -24,7 +24,7 @@ class FirstPersonTurretSkillItem extends BattleSkillItem_1.BattleSkillItem
     {
         super(...arguments);
         this.CSo = void 0;
-        this.Nwv = new Set
+        this.L3v = new Set
     }
     Initialize(t)
     {
@@ -37,7 +37,7 @@ class FirstPersonTurretSkillItem extends BattleSkillItem_1.BattleSkillItem
     Refresh(t)
     {
         super.Refresh(t);
-        this.Vwv()
+        this.w3v()
     }
     RefreshKey()
     {
@@ -55,13 +55,13 @@ class FirstPersonTurretSkillItem extends BattleSkillItem_1.BattleSkillItem
     {
         var t = Global_1.Global.CharacterController;
         if (t)
-            for (const e of this.Nwv) t.SetActionEnable(e, !0);
-        this.Nwv.clear()
+            for (const e of this.L3v) t.SetActionEnable(e, !0);
+        this.L3v.clear()
     }
-    Vwv()
+    w3v()
     {
         var t = this.SkillButtonData?.GetActionName();
-        t && (Global_1.Global.CharacterController?.SetActionEnable(t, !1); this.Nwv.add(t))
+        t && (Global_1.Global.CharacterController?.SetActionEnable(t, !1); this.L3v.add(t))
     }
 }
 class FirstPersonTurretRoleHpPanel extends UiPanelBase_1.UiPanelBase
@@ -193,18 +193,18 @@ class FirstPersonTurretView extends UiTickViewBase_1.UiTickViewBase
         this.OnExitClicked = void 0;
         this.jet = void 0;
         this.det = [];
-        this.Sa0 = new Map;
-        this.Zyv = void 0;
+        this.wa0 = new Map;
+        this.rAv = void 0;
         this.VNd = void 0;
-        this.eSv = void 0;
-        this.tSv = void 0;
-        this.Ma0 = () =>
+        this.oAv = void 0;
+        this.nAv = void 0;
+        this.ba0 = () =>
         {
             this.OnExitClicked?.()
         };
         this.lqt = () =>
         {
-            this.uDv()
+            this.sWv()
         };
         this.uZe = () =>
         {
@@ -212,67 +212,67 @@ class FirstPersonTurretView extends UiTickViewBase_1.UiTickViewBase
         };
         this.gZe = (t, e) =>
         {
-            this.Ea0(t; t =>
+            this.Pa0(t; t =>
             {
                 t.GetSkillButtonData() && t.RefreshEnable()
             })
         };
         this.pZe = t =>
         {
-            this.Ea0(t; t =>
+            this.Pa0(t; t =>
             {
                 t.GetSkillButtonData() && (t.RefreshVisible(), t.RefreshKey())
             })
         };
         this.vZe = t =>
         {
-            this.Ea0(t; t =>
+            this.Pa0(t; t =>
             {
                 t.GetSkillButtonData() && t.RefreshDynamicEffect()
             })
         };
         this.b6g = (t; e = -1; i = 0) =>
         {
-            this.Ea0(t; t =>
+            this.Pa0(t; t =>
             {
                 t.GetSkillButtonData() && t.RefreshCustomHdData(e, i)
             })
         };
         this.EZe = t =>
         {
-            this.Ia0(t)
+            this.Aa0(t)
         };
         this.yZe = t =>
         {
-            this.Ea0(t; t =>
+            this.Pa0(t; t =>
             {
                 t.RefreshAttribute(!0)
             })
         };
         this.IZe = t =>
         {
-            this.Ea0(t; t =>
+            this.Pa0(t; t =>
             {
                 t.RefreshSkillIcon(), t.RefreshSkillName()
             })
         };
         this.TZe = t =>
         {
-            this.Ea0(t; t =>
+            this.Pa0(t; t =>
             {
                 t.RefreshSkillCoolDown()
             })
         };
         this.lvl = t =>
         {
-            this.Ea0(t; t =>
+            this.Pa0(t; t =>
             {
                 t.RefreshSkillButtonLongPress(), t.RefreshConfigLongPress()
             })
         };
         this.$Xd = t =>
         {
-            this.Ea0(t; t =>
+            this.Pa0(t; t =>
             {
                 t.RefreshExtraEffect()
             })
@@ -286,9 +286,9 @@ class FirstPersonTurretView extends UiTickViewBase_1.UiTickViewBase
     {
         this.GetItem((Info_1.Info.IsInTouch(), 0))?.SetUIActive(!1);
         this.jet = this.GetButton(Info_1.Info.IsInTouch() ? 6 : 5);
-        this.jet?.OnClickCallBack.Bind(this.Ma0), await Promise.all([this.iSv();
-this.Ta0()]);
-        this.uDv();
+        this.jet?.OnClickCallBack.Bind(this.ba0), await Promise.all([this.sAv();
+this.Ua0()]);
+        this.sWv();
         this.Cet();
         for (const t of this.det) t.RefreshEnable(!0), t.RefreshSkillCoolDownOnShow()
     }
@@ -300,115 +300,111 @@ this.Ta0()]);
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonDataRefresh; this.uZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonEnableRefresh; this.gZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonVisibleRefresh; this.pZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonDynamicEffectRefresh; this.vZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonCustomRefresh; this.b6g), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonSkillIdRefresh; this.EZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonAttributeRefresh; this.yZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonIconPathRefresh; this.IZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonCdRefresh; this.TZe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonLongPressRefresh; this.lvl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillButtonExtraEffectRefresh; this.$Xd), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange; this.lqt)
     }
-    OnAfterShow()
-    {
-        this.uDv()
-    }
     OnTick(t)
     {
-        this.rSv();
-        this.oSv();
-        this.Zyv?.Tick(t);
+        this.aAv();
+        this.hAv();
+        this.rAv?.Tick(t);
         for (const e of this.det) e.Tick(t)
     }
     OnBeforeDestroy()
     {
         ControllerHolder_1.ControllerHolder.GamepadController.RemoveFeedbackReason("FirstPersonTurret");
-        this.Zyv = void 0;
-        for (const t of this.det) t.RestoreActionInput(), t.Destroy();
+        this.rAv = void 0;
+        for (const t of this.det) t.RestoreActionInput();
         this.det.length = 0;
-        this.Sa0.clear();
-        this.nSv()
+        this.wa0.clear();
+        this.lAv()
     }
-    async iSv()
+    async sAv()
     {
         var t = this.GetItem(Info_1.Info.IsInTouch() ? 7 : 6)?.GetOwner();
-        t && (this.Zyv = new FirstPersonTurretRoleHpPanel; this.AddChild(this.Zyv), await this.Zyv.OnlyCreateByActorAsync(t))
+        t && (this.rAv = new FirstPersonTurretRoleHpPanel; this.AddChild(this.rAv), await this.rAv.OnlyCreateByActorAsync(t))
     }
-    nSv()
+    lAv()
     {
         this.VNd = void 0;
-        this.eSv = void 0;
-        this.tSv = void 0
+        this.oAv = void 0;
+        this.nAv = void 0
     }
-    rSv()
+    aAv()
     {
         var t = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel?.KscPlayerEntity;
         t ? (t = t.GetSkillComp()?.AttrSet_?.Attrs_; this.VNd = t || void 0) : this.VNd = void 0
     }
-    oSv()
+    hAv()
     {
         var t, e;
-        this.VNd && (t = this.VNd.Get(3) ?? 0; e = this.VNd.Get(2) ?? 0; this.sSv(t, e))
+        this.VNd && (t = this.VNd.Get(3) ?? 0; e = this.VNd.Get(2) ?? 0; this._Av(t, e))
     }
-    sSv(t, e)
+    _Av(t, e)
     {
-        this.eSv === t && this.tSv === e || (this.eSv = t; this.tSv = e; this.Zyv?.Refresh(this.eSv; this.tSv))
+        this.oAv === t && this.nAv === e || (this.oAv = t; this.nAv = e; this.rAv?.Refresh(this.oAv; this.nAv))
     }
-    async Ta0()
+    async Ua0()
     {
-        Info_1.Info.IsInTouch() ? await Promise.all([this.Ra0(this.GetButton(2),
+        Info_1.Info.IsInTouch() ? await Promise.all([this.Da0(this.GetButton(2),
             {
                 InputIndex: 0,
                 ButtonType: 4
             });
-this.Ra0(this.GetButton(3),
+this.Da0(this.GetButton(3),
             {
                 InputIndex: 1,
                 ButtonType: 4
             });
-this.Ra0(this.GetButton(4),
+this.Da0(this.GetButton(4),
             {
                 InputIndex: 2,
                 ButtonType: 6
             });
-this.Ra0(this.GetButton(5),
+this.Da0(this.GetButton(5),
             {
                 InputIndex: 3,
                 ButtonType: 8
-            })]) : await Promise.all([this.Ra0(this.GetButton(2),
+            })]) : await Promise.all([this.Da0(this.GetButton(2),
             {
                 InputIndex: 0,
                 ButtonType: 4
             });
-this.Ra0(this.GetButton(3),
+this.Da0(this.GetButton(3),
             {
                 InputIndex: 1,
                 ButtonType: 6
             });
-this.Ra0(this.GetButton(4),
+this.Da0(this.GetButton(4),
             {
                 InputIndex: 2,
                 ButtonType: 8
             })])
     }
-    async Ra0(t, e)
+    async Da0(t, e)
     {
         var i;
         t = t?.GetOwner();
-        t && (await (i = new FirstPersonTurretSkillItem).NewByRootActorAsync(t, e); this.det.push(i), void 0 !== (t = i.GetTurretButtonType())) && ((e = this.Sa0.get(t)) ? e.push(i) : this.Sa0.set(t, [i]))
+        t && (i = new FirstPersonTurretSkillItem; this.AddChild(i), await i.NewByRootActorAsync(t, e); this.det.push(i), void 0 !== (t = i.GetTurretButtonType())) && ((e = this.wa0.get(t)) ? e.push(i) : this.wa0.set(t, [i]))
     }
     Cet()
     {
-        this.Ia0(4);
-        this.Ia0(6);
-        this.Ia0(8)
+        this.Aa0(4);
+        this.Aa0(6);
+        this.Aa0(8)
     }
-    Ia0(i)
+    Aa0(i)
     {
-        this.Ea0(i; t =>
+        this.Pa0(i; t =>
         {
             var e = ModelManager_1.ModelManager.SkillButtonUiModel?.GetSkillButtonDataByButton(i);
             e && e.GetSkillId() ? t.Refresh(e) : t.Deactivate()
         })
     }
-    Ea0(t, e)
+    Pa0(t, e)
     {
-        t = this.Sa0.get(t);
+        t = this.wa0.get(t);
         if (t)
             for (const i of t) e(i)
     }
-    uDv()
+    sWv()
     {
         Info_1.Info.IsInGamepad() ? ControllerHolder_1.ControllerHolder.GamepadController.TryAddFeedbackReason("FirstPersonTurret", PS_FEEDBACK_ID) : ControllerHolder_1.ControllerHolder.GamepadController.RemoveFeedbackReason("FirstPersonTurret")
     }

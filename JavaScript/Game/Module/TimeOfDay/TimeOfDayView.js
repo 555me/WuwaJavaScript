@@ -194,7 +194,7 @@ class TimeOfDayView extends UiTickViewBase_1.UiTickViewBase
         };
         this.L1i = () =>
         {
-            TimeOfDayController_1.TimeOfDayController.AdjustTime(this.jTo.ToSecond, Protocol_1.Aki.Protocol.C4s.Proto_PlayerOperate), TimeOfDayController_1.TimeOfDayController.PauseTime(), UiLayer_1.UiLayer.SetShowNormalMaskLayer(!0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 27, "OnClickBtnConfirm:" + ModelManager_1.ModelManager.CameraModel.MainModel.CurrentCameraActor.GetName());
+            TimeOfDayController_1.TimeOfDayController.AdjustTime(this.jTo.ToSecond, Protocol_1.Aki.Protocol.C4s.Proto_PlayerOperate), TimeOfDayController_1.TimeOfDayController.PauseTime(), UiLayer_1.UiLayer.SetShowNormalMaskLayer(!0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 28, "OnClickBtnConfirm:" + ModelManager_1.ModelManager.CameraModel.MainModel.CurrentCameraActor.GetName());
             var i = CommonParamById_1.configCommonParamById.GetIntConfig("TimeCameraSettingName");
             t = CommonParamById_1.configCommonParamById.GetIntConfig("TimeCameraBlendDataName");
             t = (this.O3t = UiCameraAnimationManager_1.UiCameraAnimationManager.PlayCameraAnimationFromCurrent(i.toString(), t.toString()), ConfigManager_1.ConfigManager.UiCameraAnimationConfig.GetUiCameraAnimationConfig(i.toString()));

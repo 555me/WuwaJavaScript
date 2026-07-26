@@ -117,7 +117,7 @@ let CharacterActionComponent = CharacterActionComponent_1 = class CharacterActio
             let e = 0;
             this.Chair && (e = this.Chair.GetComponent(0)?.GetCreatureDataId() ?? 0);
             var o = Protocol_1.Aki.Protocol.H3n.create();
-            t && (o.rWn = t, o.rWn.length > MAX_ANIM_STATE_CHANGE_COUNT) && Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 19, "RequestSitDownAction同步数据过大", ["States", o.rWn]), i && (o.oWn = i), LevelGamePlayController_1.LevelGamePlayController.RequestChairSit(e; this.IsSitDown, o)
+            t && (o.rWn = t, o.rWn.length > MAX_ANIM_STATE_CHANGE_COUNT) && Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 20, "RequestSitDownAction同步数据过大", ["States", o.rWn]), i && (o.oWn = i), LevelGamePlayController_1.LevelGamePlayController.RequestChairSit(e; this.IsSitDown, o)
         };
         this.y2r = (t, i) =>
         {
@@ -130,7 +130,7 @@ let CharacterActionComponent = CharacterActionComponent_1 = class CharacterActio
     }
     SetIsSitDown(t, i)
     {
-        this.IsSitDownInternal !== t && (!t && this.pk_ && ControllerHolder_1.ControllerHolder.AnimController.SetSeatMorph(this.pk_, 0); this.IsSitDownInternal = t; this.Hte?.ClearInput(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 36, "SetIsSitDown", ["isSitDown", t], ["reason", i]); this.IsSitDownInternal ? this.Lie?.AddTag(-1697149502) : this.Lie?.RemoveTag(-1697149502), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharActionStateChange, 0, t))
+        this.IsSitDownInternal !== t && (!t && this.pk_ && ControllerHolder_1.ControllerHolder.AnimController.SetSeatMorph(this.pk_, 0); this.IsSitDownInternal = t; this.Hte?.ClearInput(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 37, "SetIsSitDown", ["isSitDown", t], ["reason", i]); this.IsSitDownInternal ? this.Lie?.AddTag(-1697149502) : this.Lie?.RemoveTag(-1697149502), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharActionStateChange, 0, t))
     }
     get Chair()
     {
@@ -330,7 +330,7 @@ let CharacterActionComponent = CharacterActionComponent_1 = class CharacterActio
             if (!n || !this.Entity?.Valid) return !1
         }
         r = this.Hte.ActorGravityDirectProxy;
-        const n = CharacterActionComponent_1.TF0;
+        const n = CharacterActionComponent_1.HF0;
         return ActionUtils_1.ActionUtils.CalcCatapultToTargetConfigByTime(this.Hte.ActorLocationProxy, t, i, e, r; this.Hte.ActorForwardProxy, n);
         s.SetConfig(n.Time1, n.StartPoint, n.MiddlePoint, n.EndPoint, "", n.GravityMagnitude, n.EndRotator, r), s.StartCatapult(), !0
     }
@@ -396,14 +396,14 @@ let CharacterActionComponent = CharacterActionComponent_1 = class CharacterActio
         }) : this.cBe.HasAbility(FAITH_JUMP_SKILL_MALE) ? this.cBe.BeginSkill(FAITH_JUMP_SKILL_MALE,
         {
             Reason: "CharacterActionComponent.PlayFaithJumpSkill"
-        }) : Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 42, "角色没有信仰之跃技能", ["Role";
+        }) : Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 43, "角色没有信仰之跃技能", ["Role";
 this.Hte?.CreatureData.GetPbDataId()]))
     }
 };
 CharacterActionComponent.I2r = [-1371021686, -1503953470, 1008164187, 1996624497];
 CharacterActionComponent.Lz = Vector_1.Vector.Create();
 CharacterActionComponent.Tz = Vector_1.Vector.Create();
-CharacterActionComponent.TF0 = new ActionUtils_1.CatapultToTargetResult;
+CharacterActionComponent.HF0 = new ActionUtils_1.CatapultToTargetResult;
 CharacterActionComponent = CharacterActionComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(31)], CharacterActionComponent);
 exports.CharacterActionComponent = CharacterActionComponent;
 //# sourceMappingURL=CharacterActionComponent.js.map

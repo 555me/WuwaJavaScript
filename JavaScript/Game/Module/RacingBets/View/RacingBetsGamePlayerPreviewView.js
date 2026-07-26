@@ -68,11 +68,11 @@ class RacingBetsGamePlayPreviewView extends UiViewBase_1.UiViewBase
             this.U8i && CameraController_1.CameraController.MainModel.FreeCamera?.InputComponent?.UnBindAxes(), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiMoveForward; this.OnUiMove), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiMoveRight; this.OnUiMove);
             var e = {
                 DangoList: this.Ckc,
-                CloseCallback: this.czp
+                CloseCallback: this.Czp
             };
             UiManager_1.UiManager.OpenView("RacingBetsDangoSkillView", e)
         };
-        this.czp = () =>
+        this.Czp = () =>
         {
             this.U8i && CameraController_1.CameraController.MainModel.FreeCamera?.InputComponent?.BindAxes(this.GetDraggable(4)), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiMoveForward; this.OnUiMove), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiMoveRight; this.OnUiMove)
         };

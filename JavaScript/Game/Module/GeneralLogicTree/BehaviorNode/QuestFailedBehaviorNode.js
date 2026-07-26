@@ -82,7 +82,7 @@ class RangeFailedEffectRangeEntitiesHandler extends RangeFailedEffectHandler
         }
         catch (e)
         {
-            e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("GeneralLogicTree", 72, "WaitVolumeAndSpawnEffectThenSetParam执行异常", e, ["context", i], ["shape", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 72, "WaitVolumeAndSpawnEffectThenSetParam执行异常", ["context", i], ["shape", t], ["error", e])
+            e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("GeneralLogicTree", 73, "WaitVolumeAndSpawnEffectThenSetParam执行异常", e, ["context", i], ["shape", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 73, "WaitVolumeAndSpawnEffectThenSetParam执行异常", ["context", i], ["shape", t], ["error", e])
         }
     }
     static async EN1(e, t)
@@ -127,12 +127,12 @@ class RangeFailedEffectRangeEntitiesHandler extends RangeFailedEffectHandler
         for (const r of e.RangeEntities)
         {
             var t = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(r);
-            if (!t) return void(Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 72, "[RangeFailedEffectRangeEntitiesHandler.ExecuteProcessing] 本地无法找到实体数据", ["rangeEntityPbDataId", r]));
+            if (!t) return void(Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 73, "[RangeFailedEffectRangeEntitiesHandler.ExecuteProcessing] 本地无法找到实体数据", ["rangeEntityPbDataId", r]));
             var i = (0, IComponent_1.getComponent)(t.ComponentsData, "SplineComponent");
-            if (!i) return void(Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 72, "[RangeFailedEffectRangeEntitiesHandler.ExecuteProcessing] 无法找到样条组件配置", ["rangeEntityPbDataId", r]));
+            if (!i) return void(Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 73, "[RangeFailedEffectRangeEntitiesHandler.ExecuteProcessing] 无法找到样条组件配置", ["rangeEntityPbDataId", r]));
             t = (0, IComponent_1.getComponent)(t.ComponentsData, "RangeComponent");
-            if (!t) return void(Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 72, "[RangeFailedEffectRangeEntitiesHandler.ExecuteProcessing] 无法找到范围组件配置", ["rangeEntityPbDataId", r]));
-            "Volume" === t.Shape.Type ? i.Option.Type === IComponent_1.ESplineType.Range ? RangeFailedEffectRangeEntitiesHandler.SN1(t.Shape, i.Option.Points, e) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 72, "[RangeFailedEffectRangeEntitiesHandler.ExecuteProcessing] 配置的样条类型未支持", ["ESplineType", i.Option.Type], ["rangeEntityPbDataId", r]) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 72, "[RangeFailedEffectRangeEntitiesHandler.ExecuteProcessing] 配置的Range未支持", ["shape.Type", t.Shape.Type], ["rangeEntityPbDataId", r])
+            if (!t) return void(Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 73, "[RangeFailedEffectRangeEntitiesHandler.ExecuteProcessing] 无法找到范围组件配置", ["rangeEntityPbDataId", r]));
+            "Volume" === t.Shape.Type ? i.Option.Type === IComponent_1.ESplineType.Range ? RangeFailedEffectRangeEntitiesHandler.SN1(t.Shape, i.Option.Points, e) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 73, "[RangeFailedEffectRangeEntitiesHandler.ExecuteProcessing] 配置的样条类型未支持", ["ESplineType", i.Option.Type], ["rangeEntityPbDataId", r]) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 73, "[RangeFailedEffectRangeEntitiesHandler.ExecuteProcessing] 配置的Range未支持", ["shape.Type", t.Shape.Type], ["rangeEntityPbDataId", r])
         }
     }
 }
@@ -154,7 +154,7 @@ class RangeFailedEffectFixedPointHandler extends RangeFailedEffectHandler
     {
         EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, new UE.TransformDouble(Rotator_1.Rotator.ZeroRotator, i.RangeFailedEffectCenterPos.ToUeVector(), Vector_1.Vector.OneVectorDouble), i.RangeFailedEffectPath, "[QuestFailedBehaviorNode.RangeFailedEffectFixedPointHandler]", void 0, 3, void 0, (e, t) =>
         {
-            5 !== e ? Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "GeneralLogicTree:CheckPointEffectController.SpawnEffect 错误", ["result", e]) : t && (i.RangeEffectHandleId = t, EffectSystem_1.EffectSystem.SetEffectDataFloatConstParam(t, FNameUtil_1.FNameUtil.GetDynamicFName("CircleRadius"), i.RangeFailedEffectRadius), EffectSystem_1.EffectSystem.RegisterCustomCheckOwnerFunc(t, () => 0 !== i.RangeEffectHandleId))
+            5 !== e ? Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "GeneralLogicTree:CheckPointEffectController.SpawnEffect 错误", ["result", e]) : t && (i.RangeEffectHandleId = t, EffectSystem_1.EffectSystem.SetEffectDataFloatConstParam(t, FNameUtil_1.FNameUtil.GetDynamicFName("CircleRadius"), i.RangeFailedEffectRadius), EffectSystem_1.EffectSystem.RegisterCustomCheckOwnerFunc(t, () => 0 !== i.RangeEffectHandleId))
         })
     }
 }
@@ -183,7 +183,7 @@ class QuestFailedBehaviorNode extends BehaviorNodeBase_1.BehaviorNodeBase
                 C9n: MathUtils_1.MathUtils.BigIntToLong(this.TreeIncId),
                 b5n: this.NodeId,
                 g9n: e
-            }), Net_1.Net.Call(19866, t; e =>
+            }), Net_1.Net.Call(27164, t; e =>
             {
                 switch (e.BEs)
                 {
@@ -192,7 +192,7 @@ class QuestFailedBehaviorNode extends BehaviorNodeBase_1.BehaviorNodeBase
                     case Protocol_1.Aki.Protocol.Q4n.Proto_ErrBehaviorTreeNotFound:
                         break;
                     default:
-                        ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 17878)
+                        ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 16559)
                 }
             }))
         };
@@ -213,9 +213,9 @@ class QuestFailedBehaviorNode extends BehaviorNodeBase_1.BehaviorNodeBase
                 C9n: MathUtils_1.MathUtils.BigIntToLong(this.TreeIncId),
                 b5n: this.NodeId
             });
-            Net_1.Net.Call(19033, e; e =>
+            Net_1.Net.Call(15094, e; e =>
             {
-                e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 24652)
+                e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 22648)
             })
         };
         this.NodeType = "QuestFailed"
@@ -263,7 +263,7 @@ class QuestFailedBehaviorNode extends BehaviorNodeBase_1.BehaviorNodeBase
         var e;
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe);
         this.B$t(!0);
-        this.A$t = !0, Net_1.Net.Register(20352; e =>
+        this.A$t = !0, Net_1.Net.Register(19811; e =>
         {
             e = Number(MathUtils_1.MathUtils.LongToBigInt(e.dps));
             this.R$t = 0 !== e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSneakFoundChange; this.R$t, e)
@@ -272,15 +272,15 @@ class QuestFailedBehaviorNode extends BehaviorNodeBase_1.BehaviorNodeBase
         {
             d9n: e,
             C9n: MathUtils_1.MathUtils.BigIntToLong(this.TreeIncId)
-        }), Net_1.Net.Call(15202, e; e =>
+        }), Net_1.Net.Call(27357, e; e =>
         {
-            e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 22246)
+            e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 27574)
         }))
     }
     O$t()
     {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SneakEnd), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe);
-        this.A$t && (Net_1.Net.UnRegister(20352); this.A$t = !1)
+        this.A$t && (Net_1.Net.UnRegister(19811); this.A$t = !1)
     }
     N$t()
     {

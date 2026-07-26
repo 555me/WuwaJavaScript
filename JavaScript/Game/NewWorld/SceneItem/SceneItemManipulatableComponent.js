@@ -139,7 +139,7 @@ let SceneItemManipulatableComponent = SceneItemManipulatableComponent_1 = class 
         this.ConfigAssistantHoldOffset = void 0;
         this.MovementTargetLocation = void 0;
         this.MovementTargetRotation = void 0;
-        this.YU0 = !0;
+        this.wD0 = !0;
         this.ZOe = void 0;
         this.Sbo = void 0;
         this.VDl = void 0;
@@ -234,10 +234,10 @@ let SceneItemManipulatableComponent = SceneItemManipulatableComponent_1 = class 
         };
         this.KDl = (t, e, i) =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 19, "[Manipulate] 控物状态改变", ["creatureId";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 20, "[Manipulate] 控物状态改变", ["creatureId";
 this.u1t?.GetCreatureDataId()], ["entityId";
 this.Entity.Id], ["pbDataId";
-this.u1t?.GetPbDataId()], ["state", t], ["fromRemote", e], ["reason", i]), e && (void 0 === t ? (this.KTl(1), Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 19, "[Manipulate] 设置了无效的控物状态", ["creatureId";
+this.u1t?.GetPbDataId()], ["state", t], ["fromRemote", e], ["reason", i]), e && (void 0 === t ? (this.KTl(1), Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 20, "[Manipulate] 设置了无效的控物状态", ["creatureId";
 this.u1t?.GetCreatureDataId()], ["entityId";
 this.Entity.Id], ["pbDataId";
 this.u1t?.GetPbDataId()], ["state", t], ["fromRemote", e], ["场景物件状态";
@@ -250,7 +250,7 @@ this.inn?.GetTagNames()])) : this.LoadingBaseConfigFinish && this.KTl(t))
         };
         this.UPi = (t, e) =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 31, "[电池] 改变状态", ["State";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 32, "[电池] 改变状态", ["State";
 this.inn.GetTagNames()]), -1611484717 === t ? (this.inn.RemoveTag(-938118674); this.inn.AddTag(1926099076)) : -1660917319 === t && (this.inn.RemoveTag(1926099076); this.inn.AddTag(-938118674))
         };
         this.qpn = (t, e) =>
@@ -292,11 +292,11 @@ this.inn.GetTagNames()]), -1611484717 === t ? (this.inn.RemoveTag(-938118674); t
     }
     SetEnableTargetLocationCalculation(t)
     {
-        this.YU0 = t
+        this.wD0 = t
     }
     get IsEnableTargetLocationCalculation()
     {
-        return this.YU0
+        return this.wD0
     }
     get CannotCastWithoutTarget()
     {
@@ -373,7 +373,7 @@ this.inn.GetTagNames()]), -1611484717 === t ? (this.inn.RemoveTag(-938118674); t
         this.epn = this.u1t.ControllerId;
         this.epn !== INVALID_ID && this.u1t.IsShowingHandFx && this.Fpn(this.epn, !0);
         var t = this.u1t.GetPbEntityInitData();
-        return t && GravityUtils_1.GravityUtils.IsEntityGravityLimitGravity(t) && (this.Oc1 = GravityUtils_1.GravityUtils.GetGravityDirectByEntityData(t)), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.UPi), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnManipulatableSceneItemPosInFoundation; this.qpn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnManipulateCancelChanting; this.Apn), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.Rnn), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemSwitchMoveControl; this.$Dl), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 31, "[电池] OnStart", ["State";
+        return t && GravityUtils_1.GravityUtils.IsEntityGravityLimitGravity(t) && (this.Oc1 = GravityUtils_1.GravityUtils.GetGravityDirectByEntityData(t)), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.UPi), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnManipulatableSceneItemPosInFoundation; this.qpn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnManipulateCancelChanting; this.Apn), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.Rnn), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemSwitchMoveControl; this.$Dl), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 32, "[电池] OnStart", ["State";
 this.inn.GetTagNames()]);
         this.Vpn();
         this.Hpn();
@@ -499,7 +499,7 @@ this.inn.GetTagNames()]);
                             this.QDl.SetHitCallback(this.Upn)
                     }
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 19, "[Manipulate] 加载控物配置失败", ["creatureId";
+            else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 20, "[Manipulate] 加载控物配置失败", ["creatureId";
 this.u1t?.GetCreatureDataId()], ["entityId";
 this.Entity.Id], ["pbDataId";
 this.u1t?.GetPbDataId()], ["path";
@@ -510,9 +510,9 @@ this.Config?.BaseCfg.CommonConfig])
     {
         var t, e;
         this.ActivatedOutlet = void 0;
-        this.u1t.RelationId && (e = (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.u1t.RelationId))?.Entity?.GetComponent(219), t?.IsInit && e?.GetIsSceneInteractionLoadCompleted() ? (this.Tpn(t; this.u1t.PbRelationMatchCfgIndex); this.Lpn(t)) : t?.IsInit || e?.GetIsSceneInteractionLoadCompleted() ? t?.IsInit && !e?.GetIsSceneInteractionLoadCompleted() && (EventSystem_1.EventSystem.AddWithTarget(t.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.b8_), Log_1.Log.CheckInfo()) && Log_1.Log.Info("SceneItem", 31, "[ManipulatableComp] 底座实体加载完成，但预制体未加载完成", ["被控物Id";
+        this.u1t.RelationId && (e = (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.u1t.RelationId))?.Entity?.GetComponent(219), t?.IsInit && e?.GetIsSceneInteractionLoadCompleted() ? (this.Tpn(t; this.u1t.PbRelationMatchCfgIndex); this.Lpn(t)) : t?.IsInit || e?.GetIsSceneInteractionLoadCompleted() ? t?.IsInit && !e?.GetIsSceneInteractionLoadCompleted() && (EventSystem_1.EventSystem.AddWithTarget(t.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.b8_), Log_1.Log.CheckInfo()) && Log_1.Log.Info("SceneItem", 32, "[ManipulatableComp] 底座实体加载完成，但预制体未加载完成", ["被控物Id";
 this.u1t.GetPbDataId()], ["底座Id";
-this.u1t.RelationId]) : (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity; this.Ipn), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 31, "[ManipulatableComp] 被控物比底座先加载完成", ["被控物Id";
+this.u1t.RelationId]) : (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity; this.Ipn), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 32, "[ManipulatableComp] 被控物比底座先加载完成", ["被控物Id";
 this.u1t.GetPbDataId()], ["底座Id";
 this.u1t.RelationId])))
     }
@@ -621,7 +621,7 @@ this.u1t.RelationId])))
         this.rpn && (TimerSystem_1.TimerSystem.Remove(this.rpn); this.rpn = void 0);
         this.NeedRemoveControllerId && this.bpn();
         this.Gpn();
-        this.Config.BaseCfg.InitialGravity && (this.ActorComp.PhysicsMode = 3), e && ((h = Protocol_1.Aki.Protocol.ums.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.u1t.GetCreatureDataId()); h.cKn = MathUtils_1.MathUtils.NumberToLong(t), Net_1.Net.Call(19591, h; t =>
+        this.Config.BaseCfg.InitialGravity && (this.ActorComp.PhysicsMode = 3), e && ((h = Protocol_1.Aki.Protocol.ums.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.u1t.GetCreatureDataId()); h.cKn = MathUtils_1.MathUtils.NumberToLong(t), Net_1.Net.Call(24660, h; t =>
         {
             switch (t.Q4n)
             {
@@ -629,7 +629,7 @@ this.u1t.RelationId])))
                 case Protocol_1.Aki.Protocol.Q4n.Proto_ErrBeControlledEntityNotExist:
                     break;
                 default:
-                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 21037)
+                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 25977)
             }
         })), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnManipulatedItemPosReset)
     }
@@ -713,7 +713,7 @@ this.u1t.RelationId])))
     Bpn(t)
     {
         var e, i, s;
-        this.ForceMoving || this.PlayingMatchSequence || (3 === this.ActorComp.PhysicsMode && (e = Vector_1.Vector.Create(this.Wnr); this.ActorComp.ActorLocationProxy.Subtraction(e, e); e = e.Size(), e /= t * TimeUtil_1.TimeUtil.Millisecond; i = Vector_1.Vector.Create(); s = Vector_1.Vector.Create(); this.ActorComp.ActorRotationProxy.Vector(s); this.qHr.Vector(i), i.Subtraction(s, i); s = i.Size(), s /= t * TimeUtil_1.TimeUtil.Millisecond; this.ManipulateBaseConfig.打开速度Log && Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[Manipulate] 速度", ["size", e]), e < this.ManipulateBaseConfig.可再被控速度最小值 && (this.tpn = !0); this.ActorComp?.ActorInitNotStandardGravity ? e < FAKE_GRAVITY_MIN_VELOCITY && s < FAKE_GRAVITY_MIN_ANGLE ? (this.ppn++; this.ppn > ZERO_VELOCITY_FRAME_NUM && (this.ActorComp.PhysicsMode = 0)) : this.ppn = 0 : e < MIN_VELOCITY && 0 == s ? (this.ppn++; this.ppn > ZERO_VELOCITY_FRAME_NUM && (this.ActorComp.PhysicsMode = 0)) : this.ppn = 0); 0 === this.ActorComp.PhysicsMode && (this.lpn = !0; this.tpn = !0))
+        this.ForceMoving || this.PlayingMatchSequence || (3 === this.ActorComp.PhysicsMode && (e = Vector_1.Vector.Create(this.Wnr); this.ActorComp.ActorLocationProxy.Subtraction(e, e); e = e.Size(), e /= t * TimeUtil_1.TimeUtil.Millisecond; i = Vector_1.Vector.Create(); s = Vector_1.Vector.Create(); this.ActorComp.ActorRotationProxy.Vector(s); this.qHr.Vector(i), i.Subtraction(s, i); s = i.Size(), s /= t * TimeUtil_1.TimeUtil.Millisecond; this.ManipulateBaseConfig.打开速度Log && Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[Manipulate] 速度", ["size", e]), e < this.ManipulateBaseConfig.可再被控速度最小值 && (this.tpn = !0); this.ActorComp?.ActorInitNotStandardGravity ? e < FAKE_GRAVITY_MIN_VELOCITY && s < FAKE_GRAVITY_MIN_ANGLE ? (this.ppn++; this.ppn > ZERO_VELOCITY_FRAME_NUM && (this.ActorComp.PhysicsMode = 0)) : this.ppn = 0 : e < MIN_VELOCITY && 0 == s ? (this.ppn++; this.ppn > ZERO_VELOCITY_FRAME_NUM && (this.ActorComp.PhysicsMode = 0)) : this.ppn = 0); 0 === this.ActorComp.PhysicsMode && (this.lpn = !0; this.tpn = !0))
     }
     Oec()
     {
@@ -722,9 +722,9 @@ this.u1t.RelationId])))
     bpn()
     {
         var t, e;
-        this.epn === INVALID_ID ? this.IsCanBeHeld = !0 : (t = this.u1t?.GetCreatureDataId(), (e = Protocol_1.Aki.Protocol.Tds.create()).F4n = MathUtils_1.MathUtils.NumberToLong(t); e.xWn = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 31, "[Manipulate] RequestRemoveControllerId", ["location";
+        this.epn === INVALID_ID ? this.IsCanBeHeld = !0 : (t = this.u1t?.GetCreatureDataId(), (e = Protocol_1.Aki.Protocol.Tds.create()).F4n = MathUtils_1.MathUtils.NumberToLong(t); e.xWn = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 32, "[Manipulate] RequestRemoveControllerId", ["location";
 this.ActorComp?.ActorLocationProxy], ["id";
-this.u1t?.GetPbDataId()]); this.IsRequestingRemoveControllerId = !0, Net_1.Net.Call(23788, e; t =>
+this.u1t?.GetPbDataId()]); this.IsRequestingRemoveControllerId = !0, Net_1.Net.Call(24151, e; t =>
         {
             switch (this.IsRequestingRemoveControllerId = !1, t.Q4n)
             {
@@ -737,7 +737,7 @@ this.u1t?.GetPbDataId()]); this.IsRequestingRemoveControllerId = !0, Net_1.Net.C
                     this.IsCanBeHeld = !0;
                     break;
                 default:
-                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 21037)
+                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 25977)
             }
         }))
     }
@@ -748,7 +748,7 @@ this.u1t?.GetPbDataId()]); this.IsRequestingRemoveControllerId = !0, Net_1.Net.C
     }
     SetState(t, e)
     {
-        this._pn?.HasMoveAuthority() ? (this.KTl(t); this._pn?.ModifyBlackboard(ManipulatableStateKey, t, e)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 19, "[Manipulate] 没有移动权限，不能主动设置控物状态", ["creatureId";
+        this._pn?.HasMoveAuthority() ? (this.KTl(t); this._pn?.ModifyBlackboard(ManipulatableStateKey, t, e)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 20, "[Manipulate] 没有移动权限，不能主动设置控物状态", ["creatureId";
 this.u1t?.GetCreatureDataId()], ["entityId";
 this.Entity.Id], ["pbDataId";
 this.u1t?.GetPbDataId()], ["State", t], ["reason", e])
@@ -763,8 +763,8 @@ this.u1t?.GetPbDataId()], ["State", t], ["reason", e])
     }
     KTl(t)
     {
-        if (1 === t && (this.YU0 = !0); this.zl_) return this.t6 > CHANGE_MODE_NAX_COUNT ? void(Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[ChangeCurrentStateInner] 产生嵌套循环层数过高，不往后执行", ["PbDataId";
-this.u1t?.GetPbDataId()], ["NewState", t])) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 31, "[ChangeCurrentStateInner] 产生嵌套设置，加入队列", ["PbDataId";
+        if (1 === t && (this.wD0 = !0); this.zl_) return this.t6 > CHANGE_MODE_NAX_COUNT ? void(Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[ChangeCurrentStateInner] 产生嵌套循环层数过高，不往后执行", ["PbDataId";
+this.u1t?.GetPbDataId()], ["NewState", t])) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 32, "[ChangeCurrentStateInner] 产生嵌套设置，加入队列", ["PbDataId";
 this.u1t?.GetPbDataId()], ["NewState", t]), void this.Jl_.Push(t));
         this.zl_ = !0;
         this.t6++;
@@ -809,14 +809,14 @@ this.u1t?.GetPbDataId()], ["NewState", t]), void this.Jl_.Push(t));
             case 2:
                 h = this.VDl
         }
-        if (h ? this.ZOe !== h && (e = this.ZOe; i = this._pn?.HasMoveAuthority() ?? !1; this.ZOe?.Exit(i); this.ZOe = h; this.ZOe?.Enter(i), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnManipulatableItemStateModified, s, t; this.Entity, e, h)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 19, "[Manipulate] 切换控物状态时找不到对应的状态类，请检查状态是否合法及是否完成了LoadBaseConfig", ["creatureId";
+        if (h ? this.ZOe !== h && (e = this.ZOe; i = this._pn?.HasMoveAuthority() ?? !1; this.ZOe?.Exit(i); this.ZOe = h; this.ZOe?.Enter(i), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnManipulatableItemStateModified, s, t; this.Entity, e, h)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 20, "[Manipulate] 切换控物状态时找不到对应的状态类，请检查状态是否合法及是否完成了LoadBaseConfig", ["creatureId";
 this.u1t?.GetCreatureDataId()], ["entityId";
 this.Entity.Id], ["pdDataId";
 this.u1t?.GetPbDataId()], ["State", t]); this.zl_ = !1; this.t6 <= CHANGE_MODE_NAX_COUNT)
             for (; !this.Jl_.Empty;)
             {
                 var a = this.Jl_.Pop();
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 31, "[ChangeCurrentStateInner] 执行队列中的MovementMode", ["PbDataId";
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 32, "[ChangeCurrentStateInner] 执行队列中的MovementMode", ["PbDataId";
 this.u1t?.GetPbDataId()], ["NewState", a]);
                 this.KTl(a)
             }
@@ -865,7 +865,7 @@ this.u1t?.GetPbDataId()], ["NewState", a]);
         var t = this.u1t?.GetCreatureDataId();
         e = Protocol_1.Aki.Protocol.nms.create();
         e.F4n = MathUtils_1.MathUtils.NumberToLong(t);
-        this.Config?.DestroyCfg?.StopPhysicAfterDestroyed && this.ActorComp.GetPrimitiveComponent()?.SetSimulatePhysics(!1), Net_1.Net.Call(24600, e; t =>
+        this.Config?.DestroyCfg?.StopPhysicAfterDestroyed && this.ActorComp.GetPrimitiveComponent()?.SetSimulatePhysics(!1), Net_1.Net.Call(24213, e; t =>
         {
             switch (t.Q4n)
             {
@@ -874,7 +874,7 @@ this.u1t?.GetPbDataId()], ["NewState", a]);
                     this.a_n && (TimerSystem_1.TimerSystem.Remove(this.a_n); this.a_n = void 0);
                     break;
                 default:
-                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 27896)
+                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 23205)
             }
         })
     }
@@ -915,7 +915,7 @@ this.u1t?.GetPbDataId()], ["NewState", a]);
             this.npn = !0;
             this.ForceMoving = !1
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 39, "[SceneItemManipulatableComponent.ForceStopDropping] 尝试强停物理掉落时，被控物不处于脱手掉落状态，返回", ["State", t], ["NeedRemoveControllerId";
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 40, "[SceneItemManipulatableComponent.ForceStopDropping] 尝试强停物理掉落时，被控物不处于脱手掉落状态，返回", ["State", t], ["NeedRemoveControllerId";
 this.NeedRemoveControllerId], ["PbDataId";
 this.u1t?.GetPbDataId()])
     }

@@ -28,7 +28,7 @@ class UiModelUtil
     {
         var a = e.CheckGetComponent(4);
         e = e.CheckGetComponent(1)?.MainMeshComponent;
-        e ? a?.PlayEffectOnRoot(t, e, CharacterNameDefines_1.CharacterNameDefines.ROOT, !0) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "MainMeshComponent为空")
+        e ? a?.PlayEffectOnRoot(t, e, CharacterNameDefines_1.CharacterNameDefines.ROOT, !0) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 44, "MainMeshComponent为空")
     }
     static PlayEffectOnRoot(e, t)
     {
@@ -41,13 +41,13 @@ class UiModelUtil
         e = e.CheckGetComponent(1);
         t = EffectUtil_1.EffectUtil.GetEffectPath(t);
         e = e?.MainMeshComponent;
-        e ? r && (r = r.PlayEffectByPath(t, e, CharacterNameDefines_1.CharacterNameDefines.ROOT, !0, !1, Vector_1.Vector.ZeroVectorDouble, Rotator_1.Rotator.ZeroRotator, Vector_1.Vector.OneVectorDouble, !0), EffectSystem_1.EffectSystem.AddFinishCallback(r, a)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "MainMeshComponent为空")
+        e ? r && (r = r.PlayEffectByPath(t, e, CharacterNameDefines_1.CharacterNameDefines.ROOT, !0, !1, Vector_1.Vector.ZeroVectorDouble, Rotator_1.Rotator.ZeroRotator, Vector_1.Vector.OneVectorDouble, !0), EffectSystem_1.EffectSystem.AddFinishCallback(r, a)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 44, "MainMeshComponent为空")
     }
     static PlayEffectAtRootComponentByPath(e, t)
     {
         var a = e.CheckGetComponent(4);
         e = e.CheckGetComponent(1)?.Actor?.RootComponent;
-        e ? a?.PlayEffectOnRoot(t, e, FNameUtil_1.FNameUtil.EMPTY, !0) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "Actor为空")
+        e ? a?.PlayEffectOnRoot(t, e, FNameUtil_1.FNameUtil.EMPTY, !0) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 44, "Actor为空")
     }
     static PlayEffectAtRootComponent(e, t)
     {

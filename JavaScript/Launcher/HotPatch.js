@@ -76,10 +76,10 @@ class HotPatch
     {
         HotPatch.USr.MountGamePak(), LauncherLog_1.LauncherLog.Info("Game Pak mounted, preloading Blueprint Types."), UE.KuroLauncherLibrary.ReloadShaderLibrary(), UE.KuroLauncherLibrary.PreloadRequiredBp(), UE.KuroStaticLibrary.IsEditor(HotPatch.USr) || UE.KismetSystemLibrary.ExecuteConsoleCommand(HotPatch.USr.GetWorld(), "DisableAllScreenMessages"), UE.Actor.SetKuroNetMode(1), LauncherLog_1.LauncherLog.Info("Launch success, ready to call main. Byebye launcher."), BaseConfigController_1.BaseConfigController.LoadConfigVersion(), BaseConfigController_1.BaseConfigController.LoadPatchBuildInfo(!0), UE.WwiseExternalSourceStatics.InitExternalSourceConfigs(), UE.PuertsBlueprintLibrary.SetEnableBlueprintBind(!0), require("../Game/Main")
     }
-    static PSr(e, t)
+    static PSr(e, t, a)
     {
         UE.KismetSystemLibrary.ControlScreensaver(!0);
-        HotPatch.State = 3, LauncherLog_1.LauncherLog.Info("热更完成"), HotPatch.HotFixSceneManager.Destroy(), e && t instanceof OHDiffPatchProcedure_1.OpenHarmonyDiffPatchProcedure && t.CleanupPresetResources(), Platform_1.Platform.IsCloudGameRunningHotPatch() ? AppUtil_1.AppUtil.QuitGameOnPatchSuccess("HotPatchFinish") : HotPatch.StartLogin()
+        HotPatch.State = 3, LauncherLog_1.LauncherLog.Info("热更完成"), HotPatch.HotFixSceneManager.Destroy(), e && t instanceof OHDiffPatchProcedure_1.OpenHarmonyDiffPatchProcedure && t.CleanupPresetResources(), Platform_1.Platform.IsCloudGameRunningHotPatch() ? AppUtil_1.AppUtil.QuitGameOnPatchSuccess("HotPatchFinish", a ?? e) : HotPatch.StartLogin()
     }
     static async ProcessLineDiff(e)
     {
@@ -150,8 +150,8 @@ class HotPatch
             u.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(d), HotPatchLogReport_1.HotPatchLogReport.Report(u);
             h.info = d.info;
             p.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(h), HotPatchLogReport_1.HotPatchLogReport.Report(p), LauncherLog_1.LauncherLog.Info("应用配置了不需要执行热更流程，直接进入游戏", ["NeedHotPatch", o]), LanguageUpdateManager_1.LanguageUpdateManager.Init(HotPatch.RSr);
-            const g = await HotPatch.rga(n, r, !0);
-            return g ? (await HotPatch.wSr(r), await HotPatch.BSr(r), r.Destroy(), void HotPatch.PSr(!1)) : void 0
+            const L = await HotPatch.rga(n, r, !0);
+            return L ? (await HotPatch.wSr(r), await HotPatch.BSr(r), r.Destroy(), void HotPatch.PSr(!1)) : void 0
         }
         u.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(d), HotPatchLogReport_1.HotPatchLogReport.Report(u);
         o = UE.KuroLauncherLibrary.IsSeparateVideo();
@@ -171,20 +171,20 @@ class HotPatch
                 if (d)
                 {
                     LauncherLog_1.LauncherLog.Info("需要更新app", ["CurAppVer", UE.KuroLauncherLibrary.GetAppVersion()], ["LatestAppVer", RemoteConfig_1.RemoteInfo.NewConfig.PackageVersion]);
-                    const L = {
+                    const H = {
                         NeedUpdateApp: !0
                     };
-                    o.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(L), HotPatchLogReport_1.HotPatchLogReport.Report(o), HotPatchLogReport_1.HotPatchLogReport.ReportLogin(HotPatchLogReport_1.LoginLogEventDefine.Update, "update_failed");
+                    o.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(H), HotPatchLogReport_1.HotPatchLogReport.Report(o), HotPatchLogReport_1.HotPatchLogReport.ReportLogin(HotPatchLogReport_1.LoginLogEventDefine.Update, "update_failed");
                     h.success = !1;
                     h.info = "app need update";
                     p.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(h), HotPatchLogReport_1.HotPatchLogReport.Report(p), HotPatchKuroSdk_1.HotPatchKuroSdk.ReportEvent(SdkReportData_1.HotPatchReportData.CreateData(3, new Map([["eventParams", "check_app_version_failed"]]))), await PackageUpdateController_1.PackageUpdateController.TryOpenPackageUpdateTipsView(r), void await r.WaitFrame()
                 }
                 else
                 {
-                    const L = {
+                    const H = {
                         NeedUpdateApp: !1
                     };
-                    o.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(L), HotPatchKuroSdk_1.HotPatchKuroSdk.ReportEvent(SdkReportData_1.HotPatchReportData.CreateData(2, new Map([["eventParams", "check_app_version"]])));
+                    o.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(H), HotPatchKuroSdk_1.HotPatchKuroSdk.ReportEvent(SdkReportData_1.HotPatchReportData.CreateData(2, new Map([["eventParams", "check_app_version"]])));
                     o.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(
                     {
                         NeedUpdateApp: !1
@@ -204,7 +204,7 @@ class HotPatch
                         u = new DiffUpdate_1.DiffUpdate(u, o, P, d);
                         if (await s.UpdateResource(!1, u, !0))
                         {
-                            o = new HotPatchLogReport_1.HotPatchLog;
+                            var o = new HotPatchLogReport_1.HotPatchLog;
                             P = (o.s_step_id = "launcher_hp_mount_launcher", HotPatchLogReport_1.HotPatchLogReport.Report(o), HotPatchKuroSdk_1.HotPatchKuroSdk.ReportEvent(SdkReportData_1.HotPatchReportData.CreateData(5, new Map([["eventParams", "update_launcher"]]))), new HotPatchLogReport_1.HotPatchLog);
                             d = (P.s_step_id = "launcher_hp_wether_reboot_launcher", HotPatchLogReport_1.HotPatchLogReport.Report(P), u.NeedReboot());
                             if (d) u.MountFiles(), (o = new HotPatchLogReport_1.HotPatchLog).s_step_id = "restart_launcher", HotPatchLogReport_1.HotPatchLogReport.Report(o);
@@ -213,51 +213,52 @@ class HotPatch
                             p.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(h), HotPatchLogReport_1.HotPatchLogReport.Report(p), LauncherLog_1.LauncherLog.Info("热更器有更新需要重启，开始重启热更器！"), HotFixSceneManager_1.HotFixSceneManager.StopHotPatchBgm(), r.Destroy(), LauncherProcedure_1.LauncherProcedure.Destroy(), UE.KuroSqliteLibrary.CloseAllConnections(), UE.GameplayStatics.OpenLevel(HotPatch.RSr, new UE.FName("/Game/Aki/Map/Launch/Bootstrap"));
                             else
                             {
-                                const g = await HotPatch.rga(n, r);
-                                if (g)
+                                const L = await HotPatch.rga(n, r);
+                                if (L)
                                 {
-                                    P = new HotPatchLogReport_1.HotPatchLog;
-                                    u = (P.s_step_id = "log_sdk_login", HotPatchLogReport_1.HotPatchLogReport.Report(P), r.RefreshViewLoginStateBeforeLogin(), LauncherServer_1.LauncherServer.PingAllRegion(), await HotFixManager_1.HotFixManager.SdkLogin(r.RefreshViewLoginStateOnLoginSuccess), LauncherLog_1.LauncherLog.Info("HotFix阶段-完成登录"), HotFixManager_1.HotFixManager.LoginData ? HotPatchLogReport_1.HotPatchLoginReport.Report(HotPatchLogReport_1.HotPatchLoginReport.CreateHotPatchLog("pre_login_initial", "success", "pre_login_initial", HotFixManager_1.HotFixManager.LoginData.Uid)) : HotPatchLogReport_1.HotPatchLoginReport.Report(HotPatchLogReport_1.HotPatchLoginReport.CreateHotPatchLog("pre_login_initial", "fail")), new HotPatchLogReport_1.HotPatchLog);
-                                    o = (u.s_step_id = "launcher_hp_pak_key_update", HotPatchLogReport_1.HotPatchLogReport.Report(u), await PakKeyUpdate_1.PakKeyUpdate.CheckPakKey(void 0, void 0), VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo() && await PakKeyUpdate_1.PakKeyUpdate.CheckVideoPakKey(void 0, void 0), LanguageUpdateManager_1.LanguageUpdateManager.Init(HotPatch.RSr), new HotPatchLogReport_1.HotPatchLog);
-                                    P = (o.s_step_id = "launcher_hp_update_resource", HotPatchLogReport_1.HotPatchLogReport.Report(o), new UrlPrefixDownload_1.UrlPrefixDownload);
-                                    u = new UpdateEvent_1.UpdateReportEvent("resource");
-                                    o = new UpdateEvent_1.UpdateUiEvent(r, "resource");
-                                    VideoResUpdate_1.VideoResUpdate.SetUiEvent(o);
+                                    var P = new HotPatchLogReport_1.HotPatchLog;
+                                    o = (P.s_step_id = "log_sdk_login", HotPatchLogReport_1.HotPatchLogReport.Report(P), r.RefreshViewLoginStateBeforeLogin(), LauncherServer_1.LauncherServer.PingAllRegion(), await HotFixManager_1.HotFixManager.SdkLogin(r.RefreshViewLoginStateOnLoginSuccess), LauncherLog_1.LauncherLog.Info("HotFix阶段-完成登录"), HotFixManager_1.HotFixManager.LoginData ? HotPatchLogReport_1.HotPatchLoginReport.Report(HotPatchLogReport_1.HotPatchLoginReport.CreateHotPatchLog("pre_login_initial", "success", "pre_login_initial", HotFixManager_1.HotFixManager.LoginData.Uid)) : HotPatchLogReport_1.HotPatchLoginReport.Report(HotPatchLogReport_1.HotPatchLoginReport.CreateHotPatchLog("pre_login_initial", "fail")), new HotPatchLogReport_1.HotPatchLog);
+                                    P = (o.s_step_id = "launcher_hp_pak_key_update", HotPatchLogReport_1.HotPatchLogReport.Report(o), await PakKeyUpdate_1.PakKeyUpdate.CheckPakKey(void 0, void 0), VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo() && await PakKeyUpdate_1.PakKeyUpdate.CheckVideoPakKey(void 0, void 0), LanguageUpdateManager_1.LanguageUpdateManager.Init(HotPatch.RSr), new HotPatchLogReport_1.HotPatchLog);
+                                    o = (P.s_step_id = "launcher_hp_update_resource", HotPatchLogReport_1.HotPatchLogReport.Report(P), new UrlPrefixDownload_1.UrlPrefixDownload);
+                                    P = new UpdateEvent_1.UpdateReportEvent("resource");
+                                    l = new UpdateEvent_1.UpdateUiEvent(r, "resource");
+                                    VideoResUpdate_1.VideoResUpdate.SetUiEvent(l);
                                     let e = [ResPackageInfo_1.ResPackageInfo.ResourceInfo];
-                                    var l = ResPackageInfo_1.ResPackageInfo.GetAllLanguageInfos();
+                                    var g = ResPackageInfo_1.ResPackageInfo.GetAllLanguageInfos();
                                     let t = !1;
-                                    for (const H of l) H.SkipLangUpdateButMountFileModify() && (t = !0);
-                                    e = e.concat(l);
-                                    l = new DiffUpdate_1.DiffUpdate(e, P, o, u);
-                                    if (l.AddSpaceNotEnoughHandler((e, t, a) =>
+                                    for (const f of g) f.SkipLangUpdateButMountFileModify() && (t = !0);
+                                    e = e.concat(g);
+                                    g = new DiffUpdate_1.DiffUpdate(e, o, l, P);
+                                    if (g.AddSpaceNotEnoughHandler((e, t, a) =>
                                         {
                                             ResourceUpdateManager_1.ResourceDiffUpdaterManager.ReportResDownloadDeviceStorageState(e, t, a)
-                                        }), HotPatchKuroSdk_1.HotPatchKuroSdk.ReportEvent(SdkReportData_1.HotPatchReportData.CreateData(4, new Map([["eventParams", "update_voice"]]))); s.RegistryExtraPack = async (e, t) => ResourceUpdateManager_1.ResourceDiffUpdaterManager.CheckOptionalPacks(e, t); P = await s.UpdateResource(!0, l, !1), ResourceUpdateManager_1.ResourceDiffUpdaterManager.ReportInitialResDownloadState(P), P)
+                                        }), HotPatchKuroSdk_1.HotPatchKuroSdk.ReportEvent(SdkReportData_1.HotPatchReportData.CreateData(4, new Map([["eventParams", "update_voice"]]))); s.RegistryExtraPack = async (e, t) => ResourceUpdateManager_1.ResourceDiffUpdaterManager.CheckOptionalPacks(e, t); o = await s.UpdateResource(!0, g, !1), ResourceUpdateManager_1.ResourceDiffUpdaterManager.ReportInitialResDownloadState(o), o)
                                     {
                                         HotPatchKuroSdk_1.HotPatchKuroSdk.ReportEvent(SdkReportData_1.HotPatchReportData.CreateData(5, new Map([["eventParams", "update_voice"]])));
-                                        o = new HotPatchLogReport_1.HotPatchLog;
-                                        u = (o.s_step_id = "launcher_hp_pre_complete", HotPatchLogReport_1.HotPatchLogReport.Report(o), HotFixManager_1.HotFixManager.LoginData ? HotPatchLogReport_1.HotPatchLoginReport.Report(HotPatchLogReport_1.HotPatchLoginReport.CreateHotPatchLog("update_finish", "success", "update_finish", HotFixManager_1.HotFixManager.LoginData.Uid)) : HotPatchLogReport_1.HotPatchLoginReport.Report(HotPatchLogReport_1.HotPatchLoginReport.CreateHotPatchLog("update_finish", "success")), s.PreComplete(), new HotPatchLogReport_1.HotPatchLog);
-                                        P = (u.s_step_id = "launcher_hp_wether_restart_app", HotPatchLogReport_1.HotPatchLogReport.Report(u); d = l.NeedReboot(), UE.KuroLauncherLibrary.IsStartupMountSuccess());
-                                        if (d || t || !P)
+                                        l = new HotPatchLogReport_1.HotPatchLog;
+                                        P = (l.s_step_id = "launcher_hp_pre_complete", HotPatchLogReport_1.HotPatchLogReport.Report(l), HotFixManager_1.HotFixManager.LoginData ? HotPatchLogReport_1.HotPatchLoginReport.Report(HotPatchLogReport_1.HotPatchLoginReport.CreateHotPatchLog("update_finish", "success", "update_finish", HotFixManager_1.HotFixManager.LoginData.Uid)) : HotPatchLogReport_1.HotPatchLoginReport.Report(HotPatchLogReport_1.HotPatchLoginReport.CreateHotPatchLog("update_finish", "success")), s.PreComplete(), new HotPatchLogReport_1.HotPatchLog);
+                                        o = (P.s_step_id = "launcher_hp_wether_restart_app", HotPatchLogReport_1.HotPatchLogReport.Report(P); d = g.NeedReboot(), UE.KuroLauncherLibrary.IsStartupMountSuccess());
+                                        if (d || t || !o)
                                         {
-                                            o = new HotPatchLogReport_1.HotPatchLog;
-                                            if (o.s_step_id = "need_restart_app_to_complete_update", HotPatchLogReport_1.HotPatchLogReport.Report(o); h.success = !0; h.info = "need restart app to complete update"; p.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(h), HotPatchLogReport_1.HotPatchLogReport.Report(p), CloudGameManagerLauncher_1.CloudGameManagerLauncher.IsPreLaunch) return void AppUtil_1.AppUtil.QuitGame("ProcessLine");
+                                            l = new HotPatchLogReport_1.HotPatchLog;
+                                            if (l.s_step_id = "need_restart_app_to_complete_update", HotPatchLogReport_1.HotPatchLogReport.Report(l); h.success = !0; h.info = "need restart app to complete update"; p.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(h), HotPatchLogReport_1.HotPatchLogReport.Report(p), CloudGameManagerLauncher_1.CloudGameManagerLauncher.IsPreLaunch) return void AppUtil_1.AppUtil.QuitGame("ProcessLine");
                                             let e = !1;
-                                            t = ("Windows" === n && (P = "172" === (u = HotPatchKuroSdk_1.HotPatchKuroSdk.GetChannelId()) || "170" === u || "205" === u, Platform_1.Platform.IsCloudGame() || P || (e = !0)), d && l.IsHotFixOrNot() ? "HotFixRestartToCompleteHotFix" : "HotFixRestartToRepairFiles");
+                                            t = ("Windows" === n && (o = "172" === (P = HotPatchKuroSdk_1.HotPatchKuroSdk.GetChannelId()) || "170" === P || "205" === P, Platform_1.Platform.IsCloudGame() || o || (e = !0)), d && g.IsHotFixOrNot() ? "HotFixRestartToCompleteHotFix" : "HotFixRestartToRepairFiles");
                                             a = "HotFixQuit";
                                             e && (t = "HotFixRestartToCompleteHotFix" === t ? "HotFixRestartToCompleteHotFixWin" : "HotFixRestartToRepairFilesWin"; a = "ConfirmText"), void(await r.ShowDialog(!1, "HotFixTipsTitle", t, void 0, void 0, a) && ("Windows" === n ? (e && UE.KuroLauncherLibrary.CreateRestartFile(), AppUtil_1.AppUtil.QuitGame("ProcessLine")) : "IOS" === n || "Mac" === n || "OpenHarmony" === n ? AppUtil_1.AppUtil.QuitGame("ProcessLine") : UE.KuroLauncherLibrary.RestartApplication('@echo off\nset /a "pid=%~1"\nset "exe_path=%~2"\n:waitloop\ntasklist | findstr /C:" %pid% " >nul\nif errorlevel 1 (\n\tgoto launch\n) else (\n\ttaskkill /pid %pid% /f >nul\n\ttimeout /t 1 /nobreak >nul\n\tgoto waitloop\n)\n:launch\nstart "" "%exe_path%"\nexit 0')))
                                         }
                                         else
                                         {
                                             HotPatchKuroSdk_1.HotPatchKuroSdk.ReportEvent(SdkReportData_1.HotPatchReportData.CreateData(4, new Map([["eventParams", "mount_pak"]])));
-                                            o = new HotPatchLogReport_1.HotPatchLog;
-                                            u = (o.s_step_id = "launcher_hp_mount_resource", HotPatchLogReport_1.HotPatchLogReport.Report(o), l.MountFiles(), VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo() && VideoResUpdate_1.VideoResUpdate.MountPaks(), HotPatchKuroSdk_1.HotPatchKuroSdk.ReportEvent(SdkReportData_1.HotPatchReportData.CreateData(5, new Map([["eventParams", "mount_pak"]]))), new HotPatchLogReport_1.HotPatchLog);
-                                            P = (u.s_step_id = "launcher_hp_procedure_complete", HotPatchLogReport_1.HotPatchLogReport.Report(u), HotPatchLogReport_1.HotPatchLoginReport.Report(HotPatchLogReport_1.HotPatchLoginReport.CreateHotPatchLog("update_check_passed", "success")), await s.Complete(), LauncherLog_1.LauncherLog.Info("热更流程执行完毕，开始进入游戏场景"), HotPatchLogReport_1.HotPatchLogReport.ReportLogin(HotPatchLogReport_1.LoginLogEventDefine.Update, "update_success"); h.success = !0; p.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(h), HotPatchLogReport_1.HotPatchLogReport.Report(p), new HotPatchLogReport_1.HotPatchLog);
-                                            d = (P.s_step_id = "launcher_hp_check_driver", HotPatchLogReport_1.HotPatchLogReport.Report(P), await HotPatch.wSr(r), "Android" !== n && "IOS" !== n && "OpenHarmony" !== n || UE.KuroLauncherLibrary.ReloadShaderLibrary(), new HotPatchLogReport_1.HotPatchLog);
-                                            o = (d.s_step_id = "launcher_hp_compile_shader", HotPatchLogReport_1.HotPatchLogReport.Report(d), await HotPatch.BSr(r), new HotPatchLogReport_1.HotPatchLog);
-                                            l = (o.s_step_id = "launcher_hp_close_view", HotPatchLogReport_1.HotPatchLogReport.Report(o), await r.CloseHotFix(), new HotPatchLogReport_1.HotPatchLog);
-                                            u = (l.s_step_id = "launcher_hp_call_finish", HotPatchLogReport_1.HotPatchLogReport.Report(l), HotPatch.PSr(!0, s), new HotPatchLogReport_1.HotPatchLog);
-                                            u.s_step_id = "launcher_hp_all_complete", HotPatchLogReport_1.HotPatchLogReport.Report(u), HotFixManager_1.HotFixManager.LoginData && HotPatchLogReport_1.HotPatchLoginReport.ReportGameLoadComplete(HotPatchLogReport_1.HotPatchLoginReport.CreateHotPatchLog("game_load_complete", "success", "game_load_complete", HotFixManager_1.HotFixManager.LoginData.Uid)), PreDownloadManager_1.PreDownloadManager.Get()
+                                            l = new HotPatchLogReport_1.HotPatchLog;
+                                            P = (l.s_step_id = "launcher_hp_mount_resource", HotPatchLogReport_1.HotPatchLogReport.Report(l), g.MountFiles(), VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo() && VideoResUpdate_1.VideoResUpdate.MountPaks(), HotPatchKuroSdk_1.HotPatchKuroSdk.ReportEvent(SdkReportData_1.HotPatchReportData.CreateData(5, new Map([["eventParams", "mount_pak"]]))), new HotPatchLogReport_1.HotPatchLog);
+                                            o = (P.s_step_id = "launcher_hp_procedure_complete", HotPatchLogReport_1.HotPatchLogReport.Report(P), HotPatchLogReport_1.HotPatchLoginReport.Report(HotPatchLogReport_1.HotPatchLoginReport.CreateHotPatchLog("update_check_passed", "success")), await s.Complete(), LauncherLog_1.LauncherLog.Info("热更流程执行完毕，开始进入游戏场景"), HotPatchLogReport_1.HotPatchLogReport.ReportLogin(HotPatchLogReport_1.LoginLogEventDefine.Update, "update_success"); h.success = !0; p.s_step_result = LauncherSerialize_1.LauncherJson.Stringify(h), HotPatchLogReport_1.HotPatchLogReport.Report(p), new HotPatchLogReport_1.HotPatchLog);
+                                            d = (o.s_step_id = "launcher_hp_check_driver", HotPatchLogReport_1.HotPatchLogReport.Report(o), await HotPatch.wSr(r), "Android" !== n && "IOS" !== n && "OpenHarmony" !== n || UE.KuroLauncherLibrary.ReloadShaderLibrary(), new HotPatchLogReport_1.HotPatchLog);
+                                            l = (d.s_step_id = "launcher_hp_compile_shader", HotPatchLogReport_1.HotPatchLogReport.Report(d), await HotPatch.BSr(r), new HotPatchLogReport_1.HotPatchLog);
+                                            P = (l.s_step_id = "launcher_hp_close_view", HotPatchLogReport_1.HotPatchLogReport.Report(l), await r.CloseHotFix(), new HotPatchLogReport_1.HotPatchLog);
+                                            o = (P.s_step_id = "launcher_hp_call_finish", HotPatchLogReport_1.HotPatchLogReport.Report(P), u.HadDiskChange || g.HadDiskChange || s.HadOldResCleaned);
+                                            n = (LauncherLog_1.LauncherLog.Info("[ExitCode] final summary", ["launcherDiff.HadDiskChange", u.HadDiskChange], ["resourceDiff.HadDiskChange", g.HadDiskChange], ["HadOldResCleaned", s.HadOldResCleaned], ["hasAnyDiskChange", o]), HotPatch.PSr(!0, s, o), new HotPatchLogReport_1.HotPatchLog);
+                                            n.s_step_id = "launcher_hp_all_complete", HotPatchLogReport_1.HotPatchLogReport.Report(n), HotFixManager_1.HotFixManager.LoginData && HotPatchLogReport_1.HotPatchLoginReport.ReportGameLoadComplete(HotPatchLogReport_1.HotPatchLoginReport.CreateHotPatchLog("game_load_complete", "success", "game_load_complete", HotFixManager_1.HotFixManager.LoginData.Uid)), PreDownloadManager_1.PreDownloadManager.Get()
                                         }
                                     }
                                     else HotPatchKuroSdk_1.HotPatchKuroSdk.ReportEvent(SdkReportData_1.HotPatchReportData.CreateData(6, new Map([["eventParams", "update_voice_update_resource_fail"]]))), HotPatchLogReport_1.HotPatchLogReport.ReportLogin(HotPatchLogReport_1.LoginLogEventDefine.Update, "update_failed");

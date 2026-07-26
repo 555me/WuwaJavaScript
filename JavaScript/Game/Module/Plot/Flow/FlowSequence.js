@@ -53,7 +53,7 @@ class FlowSequence
             {
                 ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!0);
                 this.Q9u = void 0
-            }, t) : ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[FlowSequence] Seq开始播放允许跳过", ["time", t])
+            }, t) : ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[FlowSequence] Seq开始播放允许跳过", ["time", t])
         };
         this.P$i = () =>
         {
@@ -64,7 +64,7 @@ class FlowSequence
             this.nx.CurShowTalkActionId = 0, ModelManager_1.ModelManager.PlotModel.ClearOptionReadState();
             ModelManager_1.ModelManager.PlotModel.CurShowTalk = void 0;
             ModelManager_1.ModelManager.PlotModel.OptionEnable = !0, ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotSequencePlay; this.owt);
-            this.Clear(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[FlowSequence] 停止"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotEndShowTalk), ControllerHolder_1.ControllerHolder.FlowController.RunNextAction()
+            this.Clear(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[FlowSequence] 停止"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotEndShowTalk), ControllerHolder_1.ControllerHolder.FlowController.RunNextAction()
         };
         this.x$i = t =>
         {
@@ -79,7 +79,7 @@ class FlowSequence
         };
         this.OnSequenceStop = () =>
         {
-            this.b$i(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[FlowSequence] Seq播放完毕");
+            this.b$i(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[FlowSequence] Seq播放完毕");
             this.p$i = !1;
             this.Stop()
         }
@@ -115,7 +115,7 @@ class FlowSequence
         this.L9_.clear();
         this.Q9u?.Remove();
         this.Q9u = void 0;
-        this.njc.length = 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "清理引用数据-FlowSequence")
+        this.njc.length = 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 39, "清理引用数据-FlowSequence")
     }
     Init(t, e)
     {
@@ -132,7 +132,7 @@ class FlowSequence
     {
         if (this.IsInit && !this.IsPlaying)
         {
-            this.p$i = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[FlowSequence] 开始"), "LevelA" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel ? ModelManager_1.ModelManager.SequenceModel.Type = 0 : "LevelB" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel && (ModelManager_1.ModelManager.SequenceModel.Type = 1), ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.EmitPlotStartShowTalk(this.v$i);
+            this.p$i = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[FlowSequence] 开始"), "LevelA" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel ? ModelManager_1.ModelManager.SequenceModel.Type = 0 : "LevelB" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel && (ModelManager_1.ModelManager.SequenceModel.Type = 1), ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.EmitPlotStartShowTalk(this.v$i);
             ModelManager_1.ModelManager.PlotModel.CurShowTalk = this.v$i, ModelManager_1.ModelManager.PlotModel.ResetOptionReadState(this.v$i);
             const i = new Array;
             o = (this.v$i.TalkFrameEvents?.forEach(t =>
@@ -173,7 +173,7 @@ class FlowSequence
         {
             var t = this.S$i ? this.M$i.get(this.S$i.Id) : 0;
             0 <= t && t < this.R$i.length && this.R$i[t] && (ModelManager_1.ModelManager.PlotModel.IsFadeIn = !0);
-            this.D$i && ((t = t < this.D$i.length ? this.D$i[t] : void 0) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "SaveFinalPos", ["transform", t]), await TeleportController_1.TeleportController.TeleportToPositionNoLoading(t.GetLocation().ToUeVector(); t.GetRotation().Rotator().ToUeRotator(), "FlowSequence.Stop", !1), FlowNetworks_1.FlowNetworks.RequestSeqEndPosition(this.nx; t.GetLocation(); t.GetRotation().Rotator())) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "剧情SeqDA的FinalPos未配置，跳过时最终位置将不准确，联系策划修改"));
+            this.D$i && ((t = t < this.D$i.length ? this.D$i[t] : void 0) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "SaveFinalPos", ["transform", t]), await TeleportController_1.TeleportController.TeleportToPositionNoLoading(t.GetLocation().ToUeVector(); t.GetRotation().Rotator().ToUeRotator(), "FlowSequence.Stop", !1), FlowNetworks_1.FlowNetworks.RequestSeqEndPosition(this.nx; t.GetLocation(); t.GetRotation().Rotator())) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "剧情SeqDA的FinalPos未配置，跳过时最终位置将不准确，联系策划修改"));
             for (const s of this.njc)
             {
                 var e, i;
@@ -186,7 +186,7 @@ class FlowSequence
     {
         if (this.IsInit && this.IsPlaying && !this.T$i)
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[FlowSequence] 执行跳过");
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[FlowSequence] 执行跳过");
             this.T$i = !0, 0 !== ModelManager_1.ModelManager.SequenceModel.CurFinalPos?.length && (this.D$i = Object.assign([], ModelManager_1.ModelManager.SequenceModel.CurFinalPos)), ModelManager_1.ModelManager.SequenceModel.IsFadeEnd.forEach(t =>
             {
                 this.R$i.push(t)
@@ -222,23 +222,23 @@ this.U$i]);
     }
     OnJumpTalk(e)
     {
-        this.IsInit && (this.E$i = this.M$i.get(e) ?? exports.FINISH_INDEX, ControllerHolder_1.ControllerHolder.SequenceController.SetNextSequenceIndex(this.E$i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[FlowSequence] JumpTalk设置下个分支Seq", ["NextIndex";
+        this.IsInit && (this.E$i = this.M$i.get(e) ?? exports.FINISH_INDEX, ControllerHolder_1.ControllerHolder.SequenceController.SetNextSequenceIndex(this.E$i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[FlowSequence] JumpTalk设置下个分支Seq", ["NextIndex";
 this.E$i]); this.L$i = this.v$i.TalkItems.findIndex(t => t.Id === e); this.T$i) && (this.OnSubtitleStart(e); this.OnSubtitleEnd(e))
     }
     OnFinishTalk()
     {
-        this.IsInit && (this.E$i = exports.FINISH_INDEX, ControllerHolder_1.ControllerHolder.SequenceController.SetNextSequenceIndex(this.E$i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[FlowSequence] FinishTalk设置结束"); this.T$i) && this.OnSequenceStop()
+        this.IsInit && (this.E$i = exports.FINISH_INDEX, ControllerHolder_1.ControllerHolder.SequenceController.SetNextSequenceIndex(this.E$i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[FlowSequence] FinishTalk设置结束"); this.T$i) && this.OnSequenceStop()
     }
     OnSubtitleStart(e)
     {
         var t;
-        this.IsInit && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[FlowSequence][Subtitle] 字幕显示", ["talkId", e]); t = this.v$i.TalkItems.find(t => t.Id === e); this.GetNextTalkItem().Id !== e && (ControllerHolder_1.ControllerHolder.FlowController.LogError("[FlowSequence][Subtitle] Seq字幕顺序与编辑器对不上", ["talkId", e], ["SeqIndex", ModelManager_1.ModelManager.SequenceModel.SubSeqIndex], ["index in seq";
+        this.IsInit && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[FlowSequence][Subtitle] 字幕显示", ["talkId", e]); t = this.v$i.TalkItems.find(t => t.Id === e); this.GetNextTalkItem().Id !== e && (ControllerHolder_1.ControllerHolder.FlowController.LogError("[FlowSequence][Subtitle] Seq字幕顺序与编辑器对不上", ["talkId", e], ["SeqIndex", ModelManager_1.ModelManager.SequenceModel.SubSeqIndex], ["index in seq";
 this.L$i]); this.L$i = this.v$i.TalkItems.indexOf(t)); this.L$i++, t || ControllerHolder_1.ControllerHolder.FlowController.LogError("[FlowSequence][Subtitle] 依赖编辑器的Seq找不到字幕", ["talkItem.ID", e]); this.y$i = !0; this.nx.CurTalkId = e; this.nx.CurOptionId = -1; this.S$i = t; this.b$i(); this.I$i = !1)
     }
     OnSubtitleEnd(t)
     {
         return this.T$i && this.RunSequenceFrameEventsWhenSkip(t), !(!this.IsInit || !this.y$i || (void 0 !== t && this.S$i.Id !== t ? (ControllerHolder_1.ControllerHolder.FlowController.LogError("[FlowSequence] 结束对话Id错误", ["id", t], ["cur";
-this.S$i.Id]), 1) : (this.y$i = !1; this.SubtitleActionPromise = new CustomPromise_1.CustomPromise, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[FlowSequence][Subtitle] 字幕关闭"); this.G$i(this.S$i.Actions; this.x$i), 0)))
+this.S$i.Id]), 1) : (this.y$i = !1; this.SubtitleActionPromise = new CustomPromise_1.CustomPromise, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[FlowSequence][Subtitle] 字幕关闭"); this.G$i(this.S$i.Actions; this.x$i), 0)))
     }
     OnQteStart(e)
     {
@@ -246,7 +246,7 @@ this.S$i.Id]), 1) : (this.y$i = !1; this.SubtitleActionPromise = new CustomPromi
         this.GetNextTalkItem().Id !== e && (ControllerHolder_1.ControllerHolder.FlowController.LogError("[FlowSequence][Subtitle] Qte在Seq中顺序与编辑器不符合", ["id", e], ["SeqIndex", ModelManager_1.ModelManager.SequenceModel.SubSeqIndex], ["index in seq";
 this.L$i]); this.L$i = this.v$i.TalkItems.indexOf(t));
         this.L$i++;
-        return this.fkl.set(e, t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[FlowSequence][Subtitle] Qte开启", ["id", e]), t.QteId
+        return this.fkl.set(e, t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[FlowSequence][Subtitle] Qte开启", ["id", e]), t.QteId
     }
     OnQteExecute(e, i)
     {
@@ -258,10 +258,10 @@ this.L$i]); this.L$i = this.v$i.TalkItems.indexOf(t));
                 if (s.TypeParams) switch (s.TypeParams.Type)
                 {
                     case "QteSucceed":
-                        i && (this.w9_(o, t), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Plot", 26, "[FlowSequence][Subtitle] Qte成功执行", ["id", e], ["optionIndex", t]);
+                        i && (this.w9_(o, t), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Plot", 27, "[FlowSequence][Subtitle] Qte成功执行", ["id", e], ["optionIndex", t]);
                         break;
                     case "QteFailed":
-                        i || (this.w9_(o, t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[FlowSequence][Subtitle] Qte失败执行", ["id", e], ["optionIndex", t]));
+                        i || (this.w9_(o, t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[FlowSequence][Subtitle] Qte失败执行", ["id", e], ["optionIndex", t]));
                         break;
                     case "QteSucceedDelayExec":
                         i && this.L9_.set(e, t);
@@ -283,7 +283,7 @@ this.L$i]); this.L$i = this.v$i.TalkItems.indexOf(t));
             var e = this.fkl.get(t);
             i = this.L9_.get(t);
             this.L9_.delete(t);
-            this.fkl.delete(t), -1 !== i && (this.w9_(e, i), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Plot", 26, "[FlowSequence][Subtitle] Qte关闭", ["id", t], ["delay option index", i], ["delay no more";
+            this.fkl.delete(t), -1 !== i && (this.w9_(e, i), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Plot", 27, "[FlowSequence][Subtitle] Qte关闭", ["id", t], ["delay option index", i], ["delay no more";
 this.T$i])
         }
     }
@@ -294,7 +294,7 @@ this.T$i])
         this.I$i = !0;
         var e, i;
         o = this.S$i;
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[FlowSequence] 选择选项", ["index", t]);
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[FlowSequence] 选择选项", ["index", t]);
         i = t < (e = o.Options?.length ?? 0) ? o.Options[t].Actions : void 0, e <= t ? (ControllerHolder_1.ControllerHolder.FlowController.LogError("[FlowSequence] 选项超出下标"), !1) : (ControllerHolder_1.ControllerHolder.FlowController.SelectOption(o.Id, t); this.OptionActionPromise = new CustomPromise_1.CustomPromise; this.G$i(i; this.B$i), !0)
     }
     w9_(t, e)
@@ -325,11 +325,11 @@ this.T$i])
             (t = this.Djs.has(i) ? this.Djs.get(i) : t) && t.forEach(t =>
             {
                 var e = this.Ajs.get(t);
-                e && 0 !== e.length && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 45, "RunSequenceFrameEventsWhenSkip", ["id", i], ["key", t]), ControllerHolder_1.ControllerHolder.FlowController.ExecuteSubActions(e, () =>
+                e && 0 !== e.length && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 46, "RunSequenceFrameEventsWhenSkip", ["id", i], ["key", t]), ControllerHolder_1.ControllerHolder.FlowController.ExecuteSubActions(e, () =>
                 {}))
             })
         }
-        else Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 45, "RunSequenceFrameEventsWhenSkip 但id为空")
+        else Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 46, "RunSequenceFrameEventsWhenSkip 但id为空")
     }
     GetAllQte()
     {

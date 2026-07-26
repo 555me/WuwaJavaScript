@@ -63,7 +63,7 @@ class SeamlessTravelKeepKite
     }
     Init(t, i)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "[无缝传送KeepKite] 初始化KeepKite(开始)");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 40, "[无缝传送KeepKite] 初始化KeepKite(开始)");
         this.Hte = Global_1.Global.BaseCharacter?.CharacterActorComponent;
         this.Hte ? this.IsInit ? i?.(!0) : (this.nx = t; this.nx ? (this.p41 = KITE_HOOK_BEAM_EFFECT_PATH; this.v41 = KITE_HOOK_BALL_EFFECT_PATH; this.y41 = KITE_HOOK_BEAM_OWNER_SOCKET; this.I41 = i; this.h41?.IsValid() || ResourceSystem_1.ResourceSystem.LoadAsync(DEFAULT_KITE_SKELETAL_MESH_PATH, UE.SkeletalMesh; t =>
         {
@@ -77,7 +77,7 @@ class SeamlessTravelKeepKite
         }, 100, "SeamlessTravel"); this.d41?.IsValid() || ResourceSystem_1.ResourceSystem.LoadAsync(this.v41, UE.NiagaraSystem; t =>
         {
             t?.IsValid() ? (this.d41 = t; this.T41()) : this.b41()
-        }, 100, "SeamlessTravel"); this.T41()) : i?.(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 39, "[无缝传送KeepKite] 初始化失败，无效的ActorComp", ["ActorName", Global_1.Global.BaseCharacter?.GetName()]), i?.(!1))
+        }, 100, "SeamlessTravel"); this.T41()) : i?.(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 40, "[无缝传送KeepKite] 初始化失败，无效的ActorComp", ["ActorName", Global_1.Global.BaseCharacter?.GetName()]), i?.(!1))
     }
     b41()
     {
@@ -102,7 +102,7 @@ class SeamlessTravelKeepKite
         }); this.f41.K2_AttachToComponent(this.Hte.Actor.Mesh, FNameUtil_1.FNameUtil.GetDynamicFName(this.y41), 2, 2, 2, !1); this.f41.SetActorHiddenInGame(!0); this.AWu = this.g41.AddComponentByClass(UE.NiagaraComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1); this.AWu.SetAsset(this.d41), TimerSystem_1.TimerSystem.Next(() =>
         {
             UE.KuroEffectLibrary.SetNiagaraSimulationMinDeltaTime(this.AWu, -1), UE.KuroEffectLibrary.SetNiagaraFrameDeltaTime(this.AWu, 1)
-        }); this.g41.SetActorHiddenInGame(!0); this.UpdateKeepKite(); this.cl1 = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "[无缝传送KeepKite] 初始化KeepKite(完成)"); this.R41()) : this.b41()
+        }); this.g41.SetActorHiddenInGame(!0); this.UpdateKeepKite(); this.cl1 = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 40, "[无缝传送KeepKite] 初始化KeepKite(完成)"); this.R41()) : this.b41()
     }
     Tick(t)
     {
@@ -115,7 +115,7 @@ class SeamlessTravelKeepKite
     }
     Destroy()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "[无缝传送KeepKite] 清理KeepKite");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 40, "[无缝传送KeepKite] 清理KeepKite");
         this.cl1 = !1;
         this.c41 = void 0;
         this.C41 = void 0, ActorSystem_1.ActorSystem.Put("SeamlessTravelKeepKite.Destroy"; this.f41);
@@ -133,12 +133,12 @@ class SeamlessTravelKeepKite
     AppearEffect(t)
     {
         var i, s, e;
-        this.IsInit ? this.IsActive ? t?.(!0) : this.u41?.IsValid() && this.Hte?.Actor.IsValid() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "[无缝传送KeepKite] 显示效果"); this.mQo = !0, (i = this.Hte.Entity.GetComponent(111))?.GetIsHooking() && "KiteHook" === i.GetCurrentTarget()?.GetHookInteractType() && (i.GetCurrentTargetEntity().Entity?.Disable("[无缝传送KeepKite] 隐藏风筝声骸"); i.SetIsHookEndByInterrupt(!0), (this.Hte.Entity?.GetComponent(45))?.EndSkill(InputDefine_1.SKILL_ID_XA_KITE, "[无缝传送KeepKite] 停止勾风筝技能")); this.u41.SetActorHiddenInGame(!1); this.f41?.SetActorHiddenInGame(!1); this.g41?.SetActorHiddenInGame(!1); i = this.Hte.SkeletalMesh; s = this.Hte.Entity.GetComponent(89)?.Hulu; e = this.u41.SkeletalMeshComponent, i?.IsValid() && (this.PWu = i.bCastHiddenShadow; i.bCastHiddenShadow = !0), s?.IsValid() && (this.xWu = s.bCastHiddenShadow; s.bCastHiddenShadow = !0), e?.IsValid() && (e.bCastHiddenShadow = !0); this.C41?.IsValid() && (this.C41.bCastHiddenShadow = !0); this.AWu?.IsValid() && (this.AWu.bCastHiddenShadow = !0), t?.(!0)) : t?.(!1) : t?.(!1)
+        this.IsInit ? this.IsActive ? t?.(!0) : this.u41?.IsValid() && this.Hte?.Actor.IsValid() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 40, "[无缝传送KeepKite] 显示效果"); this.mQo = !0, (i = this.Hte.Entity.GetComponent(111))?.GetIsHooking() && "KiteHook" === i.GetCurrentTarget()?.GetHookInteractType() && (i.GetCurrentTargetEntity().Entity?.Disable("[无缝传送KeepKite] 隐藏风筝声骸"); i.SetIsHookEndByInterrupt(!0), (this.Hte.Entity?.GetComponent(45))?.EndSkill(InputDefine_1.SKILL_ID_XA_KITE, "[无缝传送KeepKite] 停止勾风筝技能")); this.u41.SetActorHiddenInGame(!1); this.f41?.SetActorHiddenInGame(!1); this.g41?.SetActorHiddenInGame(!1); i = this.Hte.SkeletalMesh; s = this.Hte.Entity.GetComponent(89)?.Hulu; e = this.u41.SkeletalMeshComponent, i?.IsValid() && (this.PWu = i.bCastHiddenShadow; i.bCastHiddenShadow = !0), s?.IsValid() && (this.xWu = s.bCastHiddenShadow; s.bCastHiddenShadow = !0), e?.IsValid() && (e.bCastHiddenShadow = !0); this.C41?.IsValid() && (this.C41.bCastHiddenShadow = !0); this.AWu?.IsValid() && (this.AWu.bCastHiddenShadow = !0), t?.(!0)) : t?.(!1) : t?.(!1)
     }
     DisappearEffect(t)
     {
         var i, s, e;
-        this.IsInit ? (this.IsActive && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 39, "[无缝传送KeepKite] 隐藏效果"); this.mQo = !1; this.u41?.SetActorHiddenInGame(!0); this.f41?.SetActorHiddenInGame(!0); this.g41?.SetActorHiddenInGame(!0); i = this.Hte?.SkeletalMesh; s = this.Hte?.Entity.GetComponent(89)?.Hulu; e = this.u41?.SkeletalMeshComponent, i?.IsValid() && void 0 !== this.PWu && (i.bCastHiddenShadow = this.PWu), s?.IsValid() && void 0 !== this.xWu && (s.bCastHiddenShadow = this.xWu), e?.IsValid() && (e.bCastHiddenShadow = !1); this.C41?.IsValid() && (this.C41.bCastHiddenShadow = !1); this.AWu?.IsValid()) && (this.AWu.bCastHiddenShadow = !1), t?.(!0)) : t?.(!1)
+        this.IsInit ? (this.IsActive && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 40, "[无缝传送KeepKite] 隐藏效果"); this.mQo = !1; this.u41?.SetActorHiddenInGame(!0); this.f41?.SetActorHiddenInGame(!0); this.g41?.SetActorHiddenInGame(!0); i = this.Hte?.SkeletalMesh; s = this.Hte?.Entity.GetComponent(89)?.Hulu; e = this.u41?.SkeletalMeshComponent, i?.IsValid() && void 0 !== this.PWu && (i.bCastHiddenShadow = this.PWu), s?.IsValid() && void 0 !== this.xWu && (s.bCastHiddenShadow = this.xWu), e?.IsValid() && (e.bCastHiddenShadow = !1); this.C41?.IsValid() && (this.C41.bCastHiddenShadow = !1); this.AWu?.IsValid()) && (this.AWu.bCastHiddenShadow = !1), t?.(!0)) : t?.(!1)
     }
     SetInitData(t, i)
     {

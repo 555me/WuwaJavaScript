@@ -23,11 +23,11 @@ class AoiController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return Net_1.Net.Register(17992, AoiController.Jgr), Net_1.Net.Register(19063, AoiController.zgr), Net_1.Net.Register(16951, AoiController.Zgr), Net_1.Net.Register(21938, AoiController.e0r), Net_1.Net.Register(29745, AoiController.t0r), Net_1.Net.Register(16817, AoiController.i0r), Net_1.Net.Register(24033, AoiController.o0r), !0
+        return Net_1.Net.Register(27235, AoiController.Jgr), Net_1.Net.Register(26920, AoiController.zgr), Net_1.Net.Register(29646, AoiController.Zgr), Net_1.Net.Register(24934, AoiController.e0r), Net_1.Net.Register(23010, AoiController.t0r), Net_1.Net.Register(28512, AoiController.i0r), Net_1.Net.Register(22623, AoiController.o0r), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(17992), Net_1.Net.UnRegister(19063), Net_1.Net.UnRegister(16951), Net_1.Net.UnRegister(21938), Net_1.Net.UnRegister(29745), Net_1.Net.UnRegister(16817), Net_1.Net.UnRegister(24033), !0
+        return Net_1.Net.UnRegister(27235), Net_1.Net.UnRegister(26920), Net_1.Net.UnRegister(29646), Net_1.Net.UnRegister(24934), Net_1.Net.UnRegister(23010), Net_1.Net.UnRegister(28512), Net_1.Net.UnRegister(22623), !0
     }
     static r0r(e, o, r)
     {
@@ -49,7 +49,7 @@ class AoiController extends ControllerBase_1.ControllerBase
                 else
                 {
                     const i = ControllerHolder_1.ControllerHolder.CreatureController.CreateEntity(e, "AOI");
-                    i?.Valid && (ModelManager_1.ModelManager.GameModeModel.MapDone ? ControllerHolder_1.ControllerHolder.CreatureController.LoadEntityAsync(i) : (e = (l = ModelManager_1.ModelManager.GameModeModel).LoadingPhase, l.PreAwakeEntityDuringLoad && 12 <= e && e <= 13 && ModelManager_1.ModelManager.CreatureModel.IsEntityNeedPreAwake(i) && ControllerHolder_1.ControllerHolder.CreatureController.LoadEntityAsync(i, void 0, !0)))
+                    i?.Valid && ModelManager_1.ModelManager.GameModeModel.MapDone && ControllerHolder_1.ControllerHolder.CreatureController.LoadEntityAsync(i)
                 }
             }
             else r.IsFinished = !0

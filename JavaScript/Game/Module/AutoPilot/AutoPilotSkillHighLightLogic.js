@@ -27,17 +27,17 @@ class AutoPilotSkillHighLightLogic
         };
         this.Mzo = () =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 87, "高亮时间结束，玩家探索技能取消高亮");
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "高亮时间结束，玩家探索技能取消高亮");
             this.Ezo()
         };
         this.Szo = () =>
         {
-            ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId === this.Kng ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 87, "切换探索技能，玩家探索技能高亮"); this.NDc()) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 87, "切换探索技能，玩家探索技能取消高亮"); this.VDc())
+            ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId === this.Kng ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "切换探索技能，玩家探索技能高亮"); this.NDc()) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "切换探索技能，玩家探索技能取消高亮"); this.VDc())
         };
         this.yzo = (t, i, e) =>
         {
             var o = PhantomUtil_1.PhantomUtil.GetVisionData(this.Kng);
-            o && i === o.技能ID && (Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 87, "使用高亮技能，玩家探索技能取消高亮", ["Id";
+            o && i === o.技能ID && (Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "使用高亮技能，玩家探索技能取消高亮", ["Id";
 this.Kng]); this.Ezo())
         }
     }
@@ -52,11 +52,11 @@ this.Kng]); this.Ezo())
     }
     ShowHighlightExploreSkill()
     {
-        this.Xng ? Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 87, "上一次高亮探索技能未结束") : (this.VhC = ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId, Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 87, "主动触发玩家探索技能高亮"); this.Izo())
+        this.Xng ? Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "上一次高亮探索技能未结束") : (this.VhC = ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId, Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "主动触发玩家探索技能高亮"); this.Izo())
     }
     HideHighlightExploreSkill()
     {
-        this.Xng && (Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 87, "主动触发玩家探索技能取消高亮"); this.Ezo())
+        this.Xng && (Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "主动触发玩家探索技能取消高亮"); this.Ezo())
     }
     NDc()
     {

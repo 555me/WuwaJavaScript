@@ -26,7 +26,7 @@ class QuickHackSkillItem extends UiPanelBase_1.UiPanelBase
         this.vq = !0;
         this.q$C = ResourceSystem_1.ResourceSystem.InvalidId;
         this.G$C = ResourceSystem_1.ResourceSystem.InvalidId;
-        this.vL0 = "";
+        this.zL0 = "";
         this.t$C = e =>
         {
             this.$8d(e.IsSuccess)
@@ -38,7 +38,7 @@ class QuickHackSkillItem extends UiPanelBase_1.UiPanelBase
         };
         this.vjm = () =>
         {
-            StringUtils_1.StringUtils.IsBlank(this.vL0) || AudioSystem_1.AudioSystem.PostEvent(this.vL0)
+            StringUtils_1.StringUtils.IsBlank(this.zL0) || AudioSystem_1.AudioSystem.PostEvent(this.zL0)
         }
     }
     OnRegisterComponent()
@@ -53,7 +53,7 @@ class QuickHackSkillItem extends UiPanelBase_1.UiPanelBase
     }
     InitSelectSkillAudioPath(e)
     {
-        this.vL0 = e
+        this.zL0 = e
     }
     PlayUseSkillSequence()
     {

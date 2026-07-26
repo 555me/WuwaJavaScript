@@ -152,14 +152,14 @@ let SceneItemProgressControlComponent = SceneItemProgressControlComponent_1 = cl
         {
             var i;
             s = this.ftn(e);
-            void 0 !== s && void 0 !== (i = s.Entity?.GetComponent(0)?.GetBaseInfo()) && (0, IUtil_1.isMatchCategory)(i.Category; this.poC.Match) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 93, "[ProgressControlComp] OnActorOverlapCallback", ["PbDataId";
+            void 0 !== s && void 0 !== (i = s.Entity?.GetComponent(0)?.GetBaseInfo()) && (0, IUtil_1.isMatchCategory)(i.Category; this.poC.Match) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 94, "[ProgressControlComp] OnActorOverlapCallback", ["PbDataId";
 this.EIe?.GetPbDataId()], ["OverlapActor", e.ActorLabel], ["OverlapEntityId", s.Id], ["OverlapCreatureDataId", s.CreatureDataId]), t ? this.poC?.RayCastCheck ? (i = this.voC?.push(e); t = this.MoC(e, s, i - 1); this.yoC.set(e, t); this.EoC(); this.IoC()) : this.ToC(!0, e) : (this.voC.splice(this.voC.indexOf(e), 1); this.ToC(!1, e)))
         };
         this.RoC = (t, e, i, s) =>
         {
             if (this.d$m?.has(s))
             {
-                this.mmu && Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 93, "[ProgressControlComp] OnAsyncTraceHitResultHandle 处理异步Trace结果", ["frame", i], ["index", s], ["hitResult", e.HitResult], ["isHit", t]);
+                this.mmu && Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 94, "[ProgressControlComp] OnAsyncTraceHitResultHandle 处理异步Trace结果", ["frame", i], ["index", s], ["hitResult", e.HitResult], ["isHit", t]);
                 i = this.d$m.get(s)[0];
                 if (i < this.voC.length)
                 {
@@ -194,7 +194,7 @@ this.EIe?.GetPbDataId()], ["OverlapActor", e.ActorLabel], ["OverlapEntityId", s.
             case "MatchTargetChargingDevice":
                 break;
             default:
-                return Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 39, "[SceneItemProgressControlComponent.OnCreate] 不支持的进度控制类型", ["PbDataId";
+                return Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 40, "[SceneItemProgressControlComponent.OnCreate] 不支持的进度控制类型", ["PbDataId";
 this.EIe.GetPbDataId()]), !1
         }
         return !0
@@ -222,7 +222,7 @@ this.EIe.GetPbDataId()]), !1
     OnActivate()
     {
         this.d1n("[SceneItemProgressControlComponent.OnActivate] 初始停止进度控制");
-        this.I1n(), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.m1n) ? Log_1.Log.CheckError() && Log_1.Log.Error("Temp", 31, "SceneItemProgressControlComponent.OnActivate: 重复添加事件", ["PbDataId";
+        this.I1n(), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.m1n) ? Log_1.Log.CheckError() && Log_1.Log.Error("Temp", 32, "SceneItemProgressControlComponent.OnActivate: 重复添加事件", ["PbDataId";
 this.EIe.GetPbDataId()]) : EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.m1n);
         this.g1n()
     }
@@ -268,7 +268,7 @@ this.EIe.GetPbDataId()]) : EventSystem_1.EventSystem.AddWithTarget(this.Entity, 
     L1n()
     {
         var t = Protocol_1.Aki.Protocol.zls.create();
-        t.F4n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), Net_1.Net.Call(21369, t; t =>
+        t.F4n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId()), Net_1.Net.Call(24077, t; t =>
         {})
     }
     g1n()
@@ -556,7 +556,7 @@ this.EIe.GetPbDataId()]) : EventSystem_1.EventSystem.AddWithTarget(this.Entity, 
     EoC()
     {
         var t, e;
-        0 !== this.voC.length && (this.u$m += 1; this.u$m %= this.voC.length; t = this.voC[this.u$m]; e = this.yoC.get(t); this.WYr(e.ActorLocation, e.AllOverlapActors); this.mmu && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 93, "[ProgressControlComp] TickTrace", ["CurTraceIndex";
+        0 !== this.voC.length && (this.u$m += 1; this.u$m %= this.voC.length; t = this.voC[this.u$m]; e = this.yoC.get(t); this.WYr(e.ActorLocation, e.AllOverlapActors); this.mmu && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 94, "[ProgressControlComp] TickTrace", ["CurTraceIndex";
 this.u$m], ["TraceTargetActor", t]); this.mWi.SetDrawDebugTrace(2); this.mWi.DrawTime = 5); e = TraceElementCommon_1.TraceElementCommon.AsyncLineTrace(this.mWi, "SceneItemProgressControlComponent.AsyncTraceCheckObstacle"; this.c$l); this.d$m.set(e.Index, [this.u$m, e]))
     }
     ftn(t)
@@ -571,7 +571,7 @@ this.u$m], ["TraceTargetActor", t]); this.mWi.SetDrawDebugTrace(2); this.mWi.Dra
     {
         if (this.Q0n() && this.U0n !== e && this.poC && this.poC.ProgressPerformanceAttribute)
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 93, "[ProgressControlComp] ChangeAnimState", ["PbDataId";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 94, "[ProgressControlComp] ChangeAnimState", ["PbDataId";
 this.EIe?.GetPbDataId()], ["FromAnimState";
 this.U0n], ["ToAnimState", e]);
             var i = this.U0n;

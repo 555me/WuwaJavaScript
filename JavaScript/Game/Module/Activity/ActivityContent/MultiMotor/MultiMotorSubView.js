@@ -75,7 +75,7 @@ this.cxl.CreateThenShowByActorAsync(r.GetOwner())]);
     {}
     OnRefreshView()
     {
-        this.ActivityBaseData.LocalConfig && (this.Pqe(); this.mGe(); this.jqe(); this.VNe(); this._Oe(); this.ZPa(); this.Bl0(); this.Cxl(); this.BO0())
+        this.ActivityBaseData.LocalConfig && (this.Pqe(); this.mGe(); this.jqe(); this.VNe(); this._Oe(); this.ZPa(); this.Vl0(); this.Cxl(); this.fO0())
     }
     Cxl()
     {
@@ -88,7 +88,7 @@ this.cxl.CreateThenShowByActorAsync(r.GetOwner())]);
         t = this.ActivityBaseData.CanPreOpen();
         return !i && t
     }
-    Bl0()
+    Vl0()
     {
         var i = this.ActivityBaseData;
         this.GetText(5)?.SetText(i.FinishedLevelCount.toString());
@@ -99,7 +99,7 @@ this.cxl.CreateThenShowByActorAsync(r.GetOwner())]);
         var i = this.ActivityBaseData;
         this.GetItem(7)?.SetUIActive(i?.HasAnyRewardRedDot ?? !1)
     }
-    BO0()
+    fO0()
     {
         var i = this.ActivityBaseData?.TaskDataMap;
         let t = 0;

@@ -104,7 +104,7 @@ class RoleAttributeTabView extends UiTabViewBase_1.UiTabViewBase
                         };
                         ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.Hah = e, InstanceDungeonController_1.InstanceDungeonController.PrewarTeamFightRequest(r, t, 0, 0)
                     }
-                    else Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "未配置出战人物")
+                    else Log_1.Log.CheckError() && Log_1.Log.Error("Role", 44, "未配置出战人物")
                 }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
             }
         };
@@ -146,7 +146,7 @@ this.OnRoleSkinClick]]
     }
     OnStart()
     {
-        this.RoleViewAgent = this.ExtraParams, void 0 === this.RoleViewAgent ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleViewAgent为空", ["界面名称", "RoleAttributeTabView"]) : (this.RoleSystemUiParams = this.RoleViewAgent.GetRoleSystemUiParams(); this.dVi = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor(); this.Ndo = 0; this.Odo = new ButtonItem_1.ButtonItem(this.GetItem(1)); this.kdo = new ButtonItem_1.ButtonItem(this.GetItem(15)); this.Odo.SetFunction(this.LevelUpClick); this.kdo.SetFunction(this.BreakthroughClick); this.SetButtonUiActive(20, !1); this.Uho(); this.$be = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(10); this.vke); this.Klo = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(17); this.qdo))
+        this.RoleViewAgent = this.ExtraParams, void 0 === this.RoleViewAgent ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 59, "RoleViewAgent为空", ["界面名称", "RoleAttributeTabView"]) : (this.RoleSystemUiParams = this.RoleViewAgent.GetRoleSystemUiParams(); this.dVi = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor(); this.Ndo = 0; this.Odo = new ButtonItem_1.ButtonItem(this.GetItem(1)); this.kdo = new ButtonItem_1.ButtonItem(this.GetItem(15)); this.Odo.SetFunction(this.LevelUpClick); this.kdo.SetFunction(this.BreakthroughClick); this.SetButtonUiActive(20, !1); this.Uho(); this.$be = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(10); this.vke); this.Klo = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(17); this.qdo))
     }
     Uho()
     {

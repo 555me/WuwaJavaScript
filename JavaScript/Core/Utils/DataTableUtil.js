@@ -27,14 +27,14 @@ class DataTableUtil
         {
             var t = (0, puerts_1.$ref)(void 0);
             if (cpp_1.FKuroDataTableFunctionLibrary.GetDataTableRowFromName(a, e, t)) return (0, puerts_1.$unref)(t);
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("DataTableUtil", 43, "获取预加载DT行配置失败", ["RowName", e])
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("DataTableUtil", 44, "获取预加载DT行配置失败", ["RowName", e])
         }
     }
     static xJ(a)
     {
         var e;
         t = DataTableUtil.wJ.get(a);
-        return t || ((e = exports.dataTablePaths.get(a)) ? ((t = ResourceSystem_1.ResourceSystem.GetLoadedAsset(e, UE.DataTable)) ? DataTableUtil.wJ.set(a, t) : Log_1.Log.CheckError() && Log_1.Log.Error("DataTableUtil", 36, "获取预加载DT失败,请检查是否在预加载前访问该接口", ["DTPath", e]), t) : void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("DataTableUtil", 36, "所获取的DT不在DataTableUtil管理中", ["DTEnum", a])))
+        return t || ((e = exports.dataTablePaths.get(a)) ? ((t = ResourceSystem_1.ResourceSystem.GetLoadedAsset(e, UE.DataTable)) ? DataTableUtil.wJ.set(a, t) : Log_1.Log.CheckError() && Log_1.Log.Error("DataTableUtil", 37, "获取预加载DT失败,请检查是否在预加载前访问该接口", ["DTPath", e]), t) : void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("DataTableUtil", 37, "所获取的DT不在DataTableUtil管理中", ["DTEnum", a])))
     }
     static GetDataTableAllRowNames(a, e)
     {
@@ -75,7 +75,7 @@ class DataTableUtil
             for (const r of t)
             {
                 var i = DataTableUtil.GetDataTableRow(a, r);
-                i ? e.push([r, i]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("DataTableUtil", 36, "[GetAllDataTableRowFromTableWithRowName]GetRowValue Failed", ["Table", a?.GetName()], ["RowName", r])
+                i ? e.push([r, i]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("DataTableUtil", 37, "[GetAllDataTableRowFromTableWithRowName]GetRowValue Failed", ["Table", a?.GetName()], ["RowName", r])
             }
         }
         return e

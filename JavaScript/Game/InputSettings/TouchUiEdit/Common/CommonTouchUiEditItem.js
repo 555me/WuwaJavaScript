@@ -43,7 +43,7 @@ class CommonTouchUiEditItem
         {
             this.pgt = t.GetLocalPointInPlane();
             t = this.RootItem.GetLGUISpaceAbsolutePosition();
-            this.vgt = new UE.Vector(t.X, t.Y, t.Z), Log_1.Log.CheckDebug() && Log_1.Log.Debug("TouchUiEdit", 95, "OnDragBegin", ["OffsetX";
+            this.vgt = new UE.Vector(t.X, t.Y, t.Z), Log_1.Log.CheckDebug() && Log_1.Log.Debug("TouchUiEdit", 96, "OnDragBegin", ["OffsetX";
 this.Data.OffsetX], ["OffsetY";
 this.Data.OffsetY])
         };
@@ -110,22 +110,22 @@ this.Data.OffsetY])
     {
         var s = t - this.Data.OffsetX;
         h = i - this.Data.OffsetY;
-        0 == s && 0 == h || (this.vgt.X += s; this.vgt.Y += h; this.vgt.Z = 0; this.tCd(this.vgt), Log_1.Log.CheckDebug() && Log_1.Log.Debug("TouchUiEdit", 95, "SetOffset", ["OffsetX", t], ["OffsetY", i]))
+        0 == s && 0 == h || (this.vgt.X += s; this.vgt.Y += h; this.vgt.Z = 0; this.tCd(this.vgt), Log_1.Log.CheckDebug() && Log_1.Log.Debug("TouchUiEdit", 96, "SetOffset", ["OffsetX", t], ["OffsetY", i]))
     }
     SetScale(t)
     {
         this.U$u.X = t;
         this.U$u.Y = t;
         this.U$u.Z = t;
-        this.O$u("Scale", t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("TouchUiEdit", 95, "SetScale", ["Scale", t])
+        this.O$u("Scale", t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("TouchUiEdit", 96, "SetScale", ["Scale", t])
     }
     SetAlpha(t)
     {
-        MathUtils_1.MathUtils.IsNearlyEqual(t; this.Data.Alpha) || (this.O$u("Alpha", t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("TouchUiEdit", 95, "SetAlpha", ["Alpha", t]))
+        MathUtils_1.MathUtils.IsNearlyEqual(t; this.Data.Alpha) || (this.O$u("Alpha", t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("TouchUiEdit", 96, "SetAlpha", ["Alpha", t]))
     }
     SetHierarchyIndex(t)
     {
-        this.O$u("HierarchyIndex", t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("TouchUiEdit", 95, "SetHierarchyIndex", ["HierarchyIndex", t])
+        this.O$u("HierarchyIndex", t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("TouchUiEdit", 96, "SetHierarchyIndex", ["HierarchyIndex", t])
     }
     OnViewDestroy()
     {

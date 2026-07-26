@@ -47,7 +47,7 @@ class HonamiScanMachinePanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecond
     {
         var r;
         e = this.LayoutContext.MarkItem;
-        return !(!e || e.IsLocked || ((r = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetScanMachineById(e.MarkConfig.EntityConfigId)) ? (MapLogger_1.MapLogger.Debug(86, "[地图系统]->传送", ["markId", e.MarkId], ["IsTracked", e.IsTracked]), HonamiStoryController_1.HonamiStoryController.SetHonamiStoryLoadingInfoByTimingOnly(8), WorldMapController_1.WorldMapController.TryTeleportByEntityId(r.InstEntityTeleportId), 0) : (MapLogger_1.MapLogger.Debug(86, "[地图系统]->传送失败,找不到传送配置", ["markId", e.MarkId], ["IsTracked", e.IsTracked]), 1)))
+        return !(!e || e.IsLocked || ((r = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetScanMachineById(e.MarkConfig.EntityConfigId)) ? (MapLogger_1.MapLogger.Debug(87, "[地图系统]->传送", ["markId", e.MarkId], ["IsTracked", e.IsTracked]), HonamiStoryController_1.HonamiStoryController.SetHonamiStoryLoadingInfoByTimingOnly(8), WorldMapController_1.WorldMapController.TryTeleportByEntityId(r.InstEntityTeleportId), 0) : (MapLogger_1.MapLogger.Debug(87, "[地图系统]->传送失败,找不到传送配置", ["markId", e.MarkId], ["IsTracked", e.IsTracked]), 1)))
     }
 }
 exports.HonamiScanMachinePanel = HonamiScanMachinePanel;

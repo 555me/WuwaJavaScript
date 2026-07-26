@@ -39,7 +39,7 @@ let LockComponent = class LockComponent extends EntityComponent_1.EntityComponen
             case Protocol_1.Aki.Protocol.U3s.Proto_Unlockable:
                 this.onn = 1960897308;
                 break;
-            case Protocol_1.Aki.Protocol.U3s.Proto_Unlocked:
+            case Protocol_1.Aki.Protocol.U3s.V1v:
                 this.onn = 1196894179;
                 break;
             default:

@@ -1,0 +1,159 @@
+"use strict";
+Object.defineProperty(exports, "__esModule",
+{
+    value: !0
+});
+exports.RoverlikeSubViewBlessingReinforcement = void 0;
+const UE = require("ue");
+EventDefine_1 = require("../../../../../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../../../../../Common/Event/EventSystem");
+ConfigManager_1 = require("../../../../../../../Manager/ConfigManager");
+ControllerHolder_1 = require("../../../../../../../Manager/ControllerHolder");
+ModelManager_1 = require("../../../../../../../Manager/ModelManager");
+UiManager_1 = require("../../../../../../../Ui/UiManager");
+ButtonItem_1 = require("../../../../../../Common/Button/ButtonItem");
+GenericLayout_1 = require("../../../../../../Util/Layout/GenericLayout");
+LguiUtil_1 = require("../../../../../../Util/LguiUtil");
+RoverlikeBlessingCardItem_1 = require("../../Card/RoverlikeBlessingCardItem");
+RoverlikeActionSubViewBase_1 = require("../RoverlikeActionSubViewBase");
+class RoverlikeSubViewBlessingReinforcement extends RoverlikeActionSubViewBase_1.RoverlikeActionSubViewBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.IRv = void 0;
+        this.TRv = void 0;
+        this.RRv = void 0;
+        this.LRv = -1;
+        this.Qho = () =>
+        {
+            this.TryInteractAction(() =>
+            {
+                var e;
+                this.LRv < 0 || !this.TRv || (e = this.TRv.Entries[this.LRv]) && this.wRv(e)
+            })
+        };
+        this.bRv = () =>
+        {
+            this.TryInteractAction(() =>
+            {
+                this.TRv && (this.TRv.CanRefresh() ? ControllerHolder_1.ControllerHolder.RoverlikeController.RoverRogueRefreshGainRequest(this.TRv.BindId) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("RoverRogue_InsufficientFund"))
+            })
+        };
+        this.PRv = i =>
+        {
+            var e;
+            !this.TRv || (e = this.TRv.Entries.findIndex(e => e.IncId === i.IncId)) < 0 || e === this.LRv || (this.LRv = e; this.ARv())
+        };
+        this.URv = () =>
+        {
+            var e = new RoverlikeBlessingCardItem_1.RoverlikeBlessingCardItem;
+            return e.BindOnItemSelect(this.PRv), e
+        };
+        this.DRv = e =>
+        {
+            e === ModelManager_1.ModelManager.RoverlikeModel.GoldItemId && this.ZGe()
+        }
+    }
+    get SubViewType()
+    {
+        return 3
+    }
+    get ResourceId()
+    {
+        return "UiItem_RogueBlessingEnhance"
+    }
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[0, UE.UIHorizontalLayout], [1, UE.UIItem], [2, UE.UIButtonComponent], [3, UE.UIItem], [4, UE.UIText]];
+        this.BtnBindInfo = [[2;
+this.Qho]]
+    }
+    OnStart()
+    {
+        this.IRv = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0); this.URv);
+        this.RRv = new ButtonItem_1.ButtonItem(this.GetItem(3));
+        this.RRv.SetFunction(this.bRv)
+    }
+    OnBeforeDestroy()
+    {
+        this.TRv = void 0
+    }
+    OnBeforeShow()
+    {
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerCurrencyChange; this.DRv)
+    }
+    OnBeforeHide()
+    {
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerCurrencyChange; this.DRv)
+    }
+    wRv(e)
+    {
+        var i = ConfigManager_1.ConfigManager.RoverlikeConfig.GetBlessConfig(e.ConfigId);
+        i = {
+            CurBlessId: e.ConfigId,
+            NewBlessId: i?.NextBlessId ?? 0,
+            Type: 1,
+            OnConfirm: () =>
+            {
+                ControllerHolder_1.ControllerHolder.RoverlikeController.RoverRogueChooseDataResultRequest(this.TRv.BindId, e.IncId)
+            }
+        };
+        UiManager_1.UiManager.OpenView("RoverlikeBlessingReplaceView", i)
+    }
+    xRv(e)
+    {
+        this.IRv.RefreshByData(e, void 0, !0)
+    }
+    ARv()
+    {
+        this.IRv.SelectGridProxy(this.LRv);
+        this.ZGe();
+        this.m$v()
+    }
+    m$v()
+    {
+        var e = ModelManager_1.ModelManager.RoverlikeModel.ActionSubViewManager?.GetActionTopPanel();
+        if (e)
+        {
+            if (0 <= this.LRv && this.TRv)
+            {
+                var i = this.TRv.Entries[this.LRv];
+                if (i) return void e.SetHighlightByBlessId(i.ConfigId)
+            }
+            e.ClearHighlight()
+        }
+    }
+    ZGe()
+    {
+        this.GetButton(2).SetSelfInteractive(0 <= this.LRv);
+        var e, i;
+        t = this.TRv.EnableRefresh();
+        this.GetItem(3).SetUIActive(t), t && (t = this.GetText(4); e = this.TRv.HasRefreshTime(); i = this.TRv.HasRefreshCost(); this.RRv?.SetEnableClick(e); this.RRv?.SetLocalTextNew("RoverRogue_RefreshCount"; this.TRv.UseTime; this.TRv.MaxTime), LguiUtil_1.LguiUtil.SetLocalTextNew(t, "RoverRogue_RefreshCost"; this.TRv.RefreshCost); t.SetChangeColor(!i, t.changeColor))
+    }
+    OnRefreshSubView()
+    {
+        var e = this.OpenParam;
+        e = ModelManager_1.ModelManager.RoverlikeModel.ActionData?.GetChooseDataByBindId(e);
+        if (e && 0 !== e.Entries.length)
+        {
+            this.TRv = e;
+            this.LRv = -1;
+            var i = [];
+            for (const s of this.TRv.Entries)
+            {
+                var t = {
+                    BlessId: s.ConfigId,
+                    IncId: s.IncId,
+                    IsUp: !0
+                };
+                i.push(t)
+            }
+            this.xRv(i);
+            this.ZGe();
+            this.m$v()
+        }
+    }
+}
+exports.RoverlikeSubViewBlessingReinforcement = RoverlikeSubViewBlessingReinforcement;
+//# sourceMappingURL=RoverlikeSubViewBlessingReinforcement.js.map

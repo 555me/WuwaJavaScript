@@ -145,8 +145,8 @@ class UiViewStackContainer extends UiViewContainer_1.UiViewContainer
     async Qcr(e, i)
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "OpenViewImplement 界面打开开始", ["ViewName", e.Info?.Name], ["path", e.Info.UiPath]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OpenView, e.Info.Name; e.GetViewId());
-        var t = i?.Info.ScenePath;
-        t = (t && e.Info.ScenePath === t && (e.SkipLoadScene = !0; e.SceneLoaded = !0; i.SkipReleaseScene = !0), e.WillLoadScene());
+        var t = i?.Info.SceneId;
+        t = (t && e.Info.SceneId === t && (e.SkipLoadScene = !0; e.SceneLoaded = !0; i.SkipReleaseScene = !0), e.WillLoadScene());
         o = (t && (o = e.GetBlackScreenTypeOnOpenViewLoadScene(), await BlackScreenController_1.BlackScreenController.AddBlackScreenAsync(o, e.Info.Name)), ConfigManager_1.ConfigManager.UiViewConfig.GetUiShowConfig(e.Info.Name));
         o.StartBlackScreen && !StringUtils_1.StringUtils.IsBlank(o.StartBlackScreen.ShowAnimName) && await BlackScreenController_1.BlackScreenController.AddBlackScreenAsync(o.StartBlackScreen.ShowAnimName, e.Info.Name), await e.CreateAsync() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "OpenViewImplement 界面Start", ["ViewName", e.Info?.Name]), await e.StartAsync(), o.StartBlackScreen && !StringUtils_1.StringUtils.IsBlank(o.StartBlackScreen.HideAnimName) && BlackScreenController_1.BlackScreenController.RemoveBlackScreen(o.StartBlackScreen.HideAnimName, e.Info.Name), i?.WillReleaseScene() || t ? (o = e.GetBlackScreenTypeOnShowViewLoadScene(), await BlackScreenController_1.BlackScreenController.AddBlackScreenAsync(o, e.Info.Name), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "OpenViewImplement 上个界面Hide", ["LastViewName", i?.Info?.Name]), await i.HideAsync(), BlackScreenController_1.BlackScreenController.RemoveBlackScreen("Close", e.Info.Name); this.LDc(e, !1), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "OpenViewImplement 界面Show", ["ViewName", e.Info?.Name]), await e.ShowAsync()) : (this.LDc(e, !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "OpenViewImplement 界面Show,上个界面Hide", ["ViewName", e.Info?.Name], ["LastViewName", i?.Info?.Name]), await Promise.all([i?.HideAsync();
 e.ShowAsync()])), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "界面打开完成", ["path", e.Info.UiPath])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiCore", 10, "[OpenStackViewAsync] CreateAsync failed", ["ViewName", e.Info.Name])
@@ -181,8 +181,8 @@ e.ShowAsync()])), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "界面�
             {
                 this.jcr();
                 this.Hcr(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "CloseAndOpenNewAsync 入栈", ["ViewName", i.Info.Name]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OpenView, i.Info.Name; i.GetViewId());
-                var t = e?.Info.ScenePath;
-                if (t && i.Info.ScenePath === t && (i.SkipLoadScene = !0; i.SceneLoaded = !0; e.SkipReleaseScene = !0), !await i.CreateAsync()) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiCore", 10, "[CloseAndOpenNewAsync] CreateAsync failed", ["ViewName", i.Info.Name]));
+                var t = e?.Info.SceneId;
+                if (t && i.Info.SceneId === t && (i.SkipLoadScene = !0; i.SceneLoaded = !0; e.SkipReleaseScene = !0), !await i.CreateAsync()) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiCore", 10, "[CloseAndOpenNewAsync] CreateAsync failed", ["ViewName", i.Info.Name]));
                 await i.StartAsync(), await this.gpi(e, i, !0)
             }
             else this.Mcr(e) && await this.gpi(e, void 0);
@@ -233,8 +233,8 @@ e.ShowAsync()])), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 10, "界面�
         o = (o && this.$cr(o); this.Ocr.findIndex(e => e.View === i && 1 === e.PendingType));
         if (0 <= o && this.Ocr.splice(o, 1), void 0 !== e)
         {
-            o = e?.Info.ScenePath;
-            o && i.Info.ScenePath === o && (i.SkipReleaseScene = !0; e.SkipLoadScene = !0);
+            o = e?.Info.SceneId;
+            o && i.Info.SceneId === o && (i.SkipReleaseScene = !0; e.SkipLoadScene = !0);
             const s = ConfigManager_1.ConfigManager.UiViewConfig.GetUiShowConfig(i.Info.Name);
             r = e?.WillLoadScene();
             n = i.WillReleaseScene();

@@ -55,7 +55,7 @@ class PayShopGoodsData
         this.UnFinishedCondition = void 0;
         this.LimitBuyConditionId = 0;
         this.WZa = !1;
-        this.YL0 = 0;
+        this.ww0 = 0;
         this.yhh = "";
         this.gK1 = [];
         this.CloudGameTime = 0;
@@ -67,7 +67,8 @@ class PayShopGoodsData
         this.ShowRecommendTag = !1;
         this.IsShowHaveNum = !1;
         this.IsBuyMaxButton = !1;
-        this.PayPackageType = void 0
+        this.PayPackageType = void 0;
+        this.ConfirmLimitCount = 0
     }
     Phrase(t)
     {
@@ -91,7 +92,7 @@ class PayShopGoodsData
         if (0 < i)
         {
             var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(i);
-            if (!e) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Shop", 71, "活动商品对应的活动数据为空", ["goodsId";
+            if (!e) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Shop", 72, "活动商品对应的活动数据为空", ["goodsId";
 this.Id], ["activityId", i]));
             this.EndTime = e.EndShowTime
         }
@@ -116,8 +117,9 @@ this.Id], ["activityId", i]));
         this.ShowRecommendTag = t.S9u;
         this.IsShowHaveNum = t.kBp;
         this.IsBuyMaxButton = t.qBp;
+        this.ConfirmLimitCount = t.CHv;
         this.MFi();
-        this.zL0()
+        this.bw0()
     }
     GetIfCanBuy()
     {
@@ -213,7 +215,7 @@ this.Id], ["activityId", i]));
         this.ShowStageImage = t.ShowStageImage;
         this.IFi = 1;
         this.WZa = t.IsRemind;
-        this.YL0 = t.VersionGroupId;
+        this.ww0 = t.VersionGroupId;
         this.CloudGameTime = t.CloudGameTime;
         this.CloudGameIcon = t.CloudGameIcon;
         this.CloudGameDesc = t.CloudGameDesc;
@@ -221,7 +223,7 @@ this.Id], ["activityId", i]));
         this.yhh = t.ProductId;
         this.DisclaimerText = t.DisclaimerText, ModelManager_1.ModelManager.RechargeModel.SetRechargeInfo(t.PayId, t.Amount, t.ProductId);
         this.he = t.GetName();
-        this.zL0()
+        this.bw0()
     }
     PhraseFromTempData(t, i)
     {
@@ -343,13 +345,13 @@ this.Id], ["activityId", i]));
     }
     GetIfNeedRemind()
     {
-        if (0 < this.YL0)
+        if (0 < this.ww0)
         {
-            const i = this.JL0();
+            const i = this.Pw0();
             var t = i.Get(this.Id);
-            return this.WZa && t !== this.YL0
+            return this.WZa && t !== this.ww0
         }
-        const i = this.ZL0();
+        const i = this.Aw0();
         var t = i.Get(this.Id);
         t = void 0 === t ? void 0 : t >>> 0;
         e = Math.floor(this.pk / PayShopDefine_1.MS_PER_SECOND);
@@ -363,12 +365,12 @@ this.Id], ["activityId", i]));
     }
     SaveRemindState(t)
     {
-        if (0 < this.YL0)
+        if (0 < this.ww0)
         {
-            const i = this.JL0();
-            return i.Get(this.Id) === this.YL0 ? -1 : (i.Set(this.Id; this.YL0), 0)
+            const i = this.Pw0();
+            return i.Get(this.Id) === this.ww0 ? -1 : (i.Set(this.Id; this.ww0), 0)
         }
-        const i = this.ZL0();
+        const i = this.Aw0();
         var e = i.Get(this.Id);
         e = void 0 === e ? void 0 : e >>> 0;
         s = Math.floor(this.pk / PayShopDefine_1.MS_PER_SECOND);
@@ -381,19 +383,19 @@ this.Id], ["activityId", i]));
         s = Math.floor(t / PayShopDefine_1.MS_PER_SECOND);
         return i.Set(this.Id, 0 | s), 0
     }
-    JL0()
+    Pw0()
     {
         return ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_VersionPayGiftRedDot)
     }
-    ZL0()
+    Aw0()
     {
         return ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_NormalPayGiftRedDot)
     }
-    zL0()
+    bw0()
     {
-        0 < this.YL0 && 0 !== this.UpdateType && Log_1.Log.CheckError() && Log_1.Log.Error("Shop", 106, "版本礼包不应同时配置周期刷新", ["goodsId";
+        0 < this.ww0 && 0 !== this.UpdateType && Log_1.Log.CheckError() && Log_1.Log.Error("Shop", 107, "版本礼包不应同时配置周期刷新", ["goodsId";
 this.Id], ["versionGroupId";
-this.YL0], ["updateType";
+this.ww0], ["updateType";
 this.UpdateType])
     }
     GetCouponList()

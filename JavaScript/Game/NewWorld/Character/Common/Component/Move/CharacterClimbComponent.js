@@ -187,7 +187,7 @@ let CharacterClimbComponent = CharacterClimbComponent_1 = class CharacterClimbCo
         this.LastExitClimbType = 5;
         this.lYr = !1;
         this._Yr = 0;
-        this.Xo0 = !1;
+        this.in0 = !1;
         this.uYr = void 0;
         this.cYr = void 0;
         this.y5a = Vector_1.Vector.Create();
@@ -286,7 +286,7 @@ this.y5a]); this.Hte.SetActorLocation(this.y5a.ToUeVector(), "ExitClimb Capsule 
     }
     SetIsAllowEarlyExitClimb(t)
     {
-        this.Xo0 = t
+        this.in0 = t
     }
     UpdateClimbDebug()
     {
@@ -435,7 +435,7 @@ this.Hte.ActorVelocityProxy]), (s = ModelManager_1.ModelManager.TraceElementMode
     }
     ClimbPress(t)
     {
-        this.HBr.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb && (2 === this.H$r || 1 === this.H$r && this.Xo0) && (this.TYr(); this.SYr = Time_1.Time.Now + CAN_ENTER_CLIMB_CD)
+        this.HBr.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb && (2 === this.H$r || 1 === this.H$r && this.in0) && (this.TYr(); this.SYr = Time_1.Time.Now + CAN_ENTER_CLIMB_CD)
     }
     rJr(t, i)
     {
@@ -520,7 +520,7 @@ this.Hte.ActorLocationProxy])
             {
                 const h = (0, puerts_1.$unref)(this.uYr);
                 this.az.FromUeQuat(h.GetRotation());
-                this.az.GetForwardVector(this.Lz), GravityUtils_1.GravityUtils.GetAngleOffsetInGravityAbsForActor(this.Hte; this.Lz, t) > ENTER_CLIMB_ANGLE ? s && Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 42, "超过一定角度则不允许进入攀爬", ["speedDirect", t], ["TmpVector";
+                this.az.GetForwardVector(this.Lz), GravityUtils_1.GravityUtils.GetAngleOffsetInGravityAbsForActor(this.Hte; this.Lz, t) > ENTER_CLIMB_ANGLE ? s && Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 43, "超过一定角度则不允许进入攀爬", ["speedDirect", t], ["TmpVector";
 this.Lz]) : this.Hte.Actor.KuroSetMovementMode(
                 {
                     Mode: 6,
@@ -533,11 +533,11 @@ this.Lz]) : this.Hte.Actor.KuroSetMovementMode(
                         this.SetEnterClimbType(i);
                         4 === i ? (this.HBr.SwitchFastClimb(!0), (t = Vector_1.Vector.Create(h.GetRotation().GetForwardVector())).Normalize(MathUtils_1.MathUtils.SmallNumber); this._Yr = this.rJr(this.Hte.ActorForwardProxy, t)) : this._Yr = 0;
                         this.nJr(h, NORMAL_CACHE_TIME);
-                        this.hYr = !0, s && Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 42, "成功进入攀爬状态")
+                        this.hYr = !0, s && Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 43, "成功进入攀爬状态")
                     }
                 })
             }
-        else s && Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 42, "TryStartClimb检测非法，进入攀爬失败")
+        else s && Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 43, "TryStartClimb检测非法，进入攀爬失败")
     }
     aJr()
     {
@@ -761,20 +761,20 @@ this.CYr]); this.CYr = void 0)
     }
     DetectClimbWithDirect(t, i; s = !1)
     {
-        if (!this.Active || this.HBr.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb) return s && Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 42, "已处于攀爬状态，进入攀爬检测失败"), !1;
+        if (!this.Active || this.HBr.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb) return s && Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 43, "已处于攀爬状态，进入攀爬检测失败"), !1;
         switch (this.SetClimbState(0); this.Q$r.D_TryUpArrives(i; this.eJr(this.pYr); this.uYr))
         {
             case 1:
-                return this.tJr(2, (0, puerts_1.$unref)(this.uYr)), s && Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 42, "到顶退出进入攀爬"), !0;
+                return this.tJr(2, (0, puerts_1.$unref)(this.uYr)), s && Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 43, "到顶退出进入攀爬"), !0;
             case 2:
-                return this.tJr(7, (0, puerts_1.$unref)(this.uYr)), s && Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 42, "地面登上进入攀爬"), !0
+                return this.tJr(7, (0, puerts_1.$unref)(this.uYr)), s && Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 43, "地面登上进入攀爬"), !0
         }
         return this.Y8c.FromUeVector(i);
         this.sJr(t ? 4 : this.Gce.IsJump ? 2 : 0; this.Y8c, s), 0 !== this.H$r
     }
     ResetClimbObjectConfig(t)
     {
-        this.jWm(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "重新设置KuroClimbObject攀爬参数", ["key", t])
+        this.jWm(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "重新设置KuroClimbObject攀爬参数", ["key", t])
     }
     jWm(t)
     {
@@ -839,7 +839,7 @@ this.CYr]); this.CYr = void 0)
             let t = 180 / Math.PI * Math.atan2(h.Y, h.X);
             i = (t < 0 && (t += 360), t += s.LogicParams.ClimbOnWallAngleRef, 0);
             i = t < 90 ? t / 90 : t < 180 ? 1 : t < 270 ? -1 : (t - 360) / 90;
-            i = MathUtils_1.MathUtils.Clamp(i, -1, 1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "CalculateClimbDirection", ["ClimbInput", h], ["ClimbOnWallAngle", s.LogicParams.ClimbOnWallAngleRef], ["Angle", t], ["TmpClimbLR", i], ["FastClimbMix", s.FastClimbMix], ["ClimbBrakeMix", s.ClimbBrakeMix], ["ClimbDirection", s.ClimbDirection], ["LocationProxy", s.LocationProxy], ["Velocity", s.Velocity], ["ActorForward", s.ActorForward], ["Acceleration", s.Acceleration], ["LowerBodyRotator", s.LowerBodyRotator])
+            i = MathUtils_1.MathUtils.Clamp(i, -1, 1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "CalculateClimbDirection", ["ClimbInput", h], ["ClimbOnWallAngle", s.LogicParams.ClimbOnWallAngleRef], ["Angle", t], ["TmpClimbLR", i], ["FastClimbMix", s.FastClimbMix], ["ClimbBrakeMix", s.ClimbBrakeMix], ["ClimbDirection", s.ClimbDirection], ["LocationProxy", s.LocationProxy], ["Velocity", s.Velocity], ["ActorForward", s.ActorForward], ["Acceleration", s.Acceleration], ["LowerBodyRotator", s.LowerBodyRotator])
         }
     }
 };

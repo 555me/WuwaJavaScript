@@ -20,8 +20,8 @@ class LevelConditionCheckPlayerRelativeAngle extends LevelGeneralBase_1.LevelCon
             if (i) e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i)?.Entity;
             else
             {
-                if (!n) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 79, "上下文不合法"), !1;
-                if (!n.EntityId) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 31, "LevelConditionCheckPlayerRelativeAngle: entityId为空", ["pbDataId", i]), !1;
+                if (!n) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 80, "上下文不合法"), !1;
+                if (!n.EntityId) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 32, "LevelConditionCheckPlayerRelativeAngle: entityId为空", ["pbDataId", i]), !1;
                 e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(n.EntityId)?.Entity
             }
             if (e && e.Valid)
@@ -42,13 +42,13 @@ class LevelConditionCheckPlayerRelativeAngle extends LevelGeneralBase_1.LevelCon
                             for (const d of o.ValidAngleRanges)
                                 if (a >= d.Min && a <= d.Max) return !0
                         }
-                        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelCondition", 31, "LevelConditionCheckPlayerRelativeAngle: 当前角色实体缺少BaseActorComponent组件")
+                        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelCondition", 32, "LevelConditionCheckPlayerRelativeAngle: 当前角色实体缺少BaseActorComponent组件")
                     }
-                    else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelCondition", 31, "LevelConditionCheckPlayerRelativeAngle: 未找到当前角色实体")
+                    else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelCondition", 32, "LevelConditionCheckPlayerRelativeAngle: 未找到当前角色实体")
                 }
-                else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelCondition", 31, "LevelConditionCheckPlayerRelativeAngle: 目标实体缺少BaseActorComponent组件", ["pbDataId", i])
+                else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelCondition", 32, "LevelConditionCheckPlayerRelativeAngle: 目标实体缺少BaseActorComponent组件", ["pbDataId", i])
             }
-            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelCondition", 31, "LevelConditionCheckPlayerRelativeAngle: 未找到目标实体", ["pbDataId", i])
+            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelCondition", 32, "LevelConditionCheckPlayerRelativeAngle: 未找到目标实体", ["pbDataId", i])
         }
         return !1
     }

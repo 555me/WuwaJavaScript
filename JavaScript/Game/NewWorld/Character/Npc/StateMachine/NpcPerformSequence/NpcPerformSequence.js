@@ -31,14 +31,14 @@ class NpcPerformSequence
         };
         this.pLo = () =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 36, "[CollectionItemDisplay]Npc表现Sequence播放完成", ["SequenceName";
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 37, "[CollectionItemDisplay]Npc表现Sequence播放完成", ["SequenceName";
 this.SPe?.Sequence?.GetName()]);
             this.$ne()
         }
     }
     Destroy()
     {
-        this.SPe?.IsValid() && this.SPe.IsPlaying() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 36, "[CollectionItemDisplay]开始销毁Npc表现Sequence时，Sequence仍在播放，等播放完成后销毁"); this.SPe.OnFinished.Clear(); this.SPe.OnFinished.Add(this.lGn)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 36, "[CollectionItemDisplay]开始销毁Npc表现Sequence"); this._Gn())
+        this.SPe?.IsValid() && this.SPe.IsPlaying() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 37, "[CollectionItemDisplay]开始销毁Npc表现Sequence时，Sequence仍在播放，等播放完成后销毁"); this.SPe.OnFinished.Clear(); this.SPe.OnFinished.Add(this.lGn)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 37, "[CollectionItemDisplay]开始销毁Npc表现Sequence"); this._Gn())
     }
     _Gn()
     {
@@ -73,7 +73,7 @@ this.SPe?.Sequence?.GetName()]);
     Play(e)
     {
         var t;
-        this.IsValid() ? (this.IsPlaying() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 36, "[CollectionItemDisplay]尝试播放Npc表现Sequence时，Sequence正在播放中,停止后重新播放"); this.Oot()), (t = CameraController_1.CameraController.MainModel.SequenceCamera.DisplayComponent.CineCamera).ResetSeqCineCamSetting(); this.AddBindingByTag(sequenceCameraTag, t), CameraController_1.CameraController.EnterCameraMode(1, 0); this.Vtr(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPlayNpcPerformSequence)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 36, "[CollectionItemDisplay]尝试播放Npc表现Sequence时，LevelSequencePlayer为空或不可用")
+        this.IsValid() ? (this.IsPlaying() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 37, "[CollectionItemDisplay]尝试播放Npc表现Sequence时，Sequence正在播放中,停止后重新播放"); this.Oot()), (t = CameraController_1.CameraController.MainModel.SequenceCamera.DisplayComponent.CineCamera).ResetSeqCineCamSetting(); this.AddBindingByTag(sequenceCameraTag, t), CameraController_1.CameraController.EnterCameraMode(1, 0); this.Vtr(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPlayNpcPerformSequence)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 37, "[CollectionItemDisplay]尝试播放Npc表现Sequence时，LevelSequencePlayer为空或不可用")
     }
     AddBindingByTag(e, t)
     {
@@ -92,7 +92,7 @@ this.SPe?.Sequence?.GetName()]);
     }
     Vtr(e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 36, "[CollectionItemDisplay]开始播放Npc表现Sequence", ["SequenceName";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 37, "[CollectionItemDisplay]开始播放Npc表现Sequence", ["SequenceName";
 this.SPe?.Sequence?.GetName()]);
         this.Otr = e;
         this.SPe.OnFinished.Add(this.pLo);
@@ -100,7 +100,7 @@ this.SPe?.Sequence?.GetName()]);
     }
     Stop()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 36, "[CollectionItemDisplay]Npc表现Sequence被停止");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 37, "[CollectionItemDisplay]Npc表现Sequence被停止");
         this.Oot()
     }
     Oot()

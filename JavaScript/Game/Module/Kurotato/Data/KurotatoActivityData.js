@@ -21,7 +21,7 @@ class KurotatoActivityData extends ActivityData_1.ActivityBaseData
     constructor()
     {
         super(...arguments);
-        this.Is0 = 0;
+        this.As0 = 0;
         this.sTp = new Map;
         this.aTp = new Map;
         this.Avc = new Map;
@@ -40,16 +40,16 @@ class KurotatoActivityData extends ActivityData_1.ActivityBaseData
     }
     get KurotatoConfigId()
     {
-        return this.Is0
+        return this.As0
     }
     OnInit(t)
     {
-        t.CEp ? (t = ConfigManager_1.ConfigManager.KurotatoConfig.GetActivityConfig(this.Id); this.Is0 = t?.Id ?? 0; this.ncg(); this.hcg(); this._Tp(); this.uTp()) : Log_1.Log.CheckError() && Log_1.Log.Error("Kurotato", 71, "Kurotato活动数据不存在")
+        t.CEp ? (t = ConfigManager_1.ConfigManager.KurotatoConfig.GetActivityConfig(this.Id); this.As0 = t?.Id ?? 0; this.ncg(); this.hcg(); this._Tp(); this.uTp()) : Log_1.Log.CheckError() && Log_1.Log.Error("Kurotato", 72, "Kurotato活动数据不存在")
     }
     PhraseEx(t)
     {
         t = t.CEp;
-        t ? (this.UpdateLevelData(t.pEp); this.UpdateRoleData(t.vEp); this.UpdateKurotatoItemDataList(t.SEp); this.UpdateKurotatoWeaponDataList(t.yEp); this.rqp(t.MEp); this.oqp(t.EEp); this.COp(t.jif)) : Log_1.Log.CheckError() && Log_1.Log.Error("Kurotato", 71, "Kurotato活动数据不存在")
+        t ? (this.UpdateLevelData(t.pEp); this.UpdateRoleData(t.vEp); this.UpdateKurotatoItemDataList(t.SEp); this.UpdateKurotatoWeaponDataList(t.yEp); this.rqp(t.MEp); this.oqp(t.EEp); this.COp(t.jif)) : Log_1.Log.CheckError() && Log_1.Log.Error("Kurotato", 72, "Kurotato活动数据不存在")
     }
     GetExDataFinishShowState()
     {
@@ -79,7 +79,7 @@ class KurotatoActivityData extends ActivityData_1.ActivityBaseData
     {
         var e = this.sTp.get(t);
         if (e) return e;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Kurotato", 71, "获取KurotatoLevelData失败", ["id", t])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Kurotato", 72, "获取KurotatoLevelData失败", ["id", t])
     }
     IsLevelUnLock(t)
     {
@@ -112,14 +112,14 @@ this.sTp.size]
     {
         let e = 0;
         var r = this.aTp.get(t);
-        if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("Kurotato", 71, "获取KurotatoLevelData列表失败,LevelGroup下不存在关卡", ["LevelGroupId", t]), [0, 0];
+        if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("Kurotato", 72, "获取KurotatoLevelData列表失败,LevelGroup下不存在关卡", ["LevelGroupId", t]), [0, 0];
         for (const o of r) o.IsFinished && e++;
         return [e, r.length]
     }
     GetLatestUnfinishedLevelId(t)
     {
         var e = this.aTp.get(t);
-        if (!e || 0 === e.length) return Log_1.Log.CheckError() && Log_1.Log.Error("Kurotato", 71, "获取KurotatoLevelData列表失败,LevelGroup下不存在关卡", ["LevelGroupId", t]), 0;
+        if (!e || 0 === e.length) return Log_1.Log.CheckError() && Log_1.Log.Error("Kurotato", 72, "获取KurotatoLevelData列表失败,LevelGroup下不存在关卡", ["LevelGroupId", t]), 0;
         for (const r of e)
             if (!r.IsFinished) return r.Id;
         return e[e.length - 1].Id
@@ -177,7 +177,7 @@ this.sTp.size]
     {
         var e = this.Avc.get(t);
         if (e) return e;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Kurotato", 71, "获取KurotatoRoleData失败", ["id", t])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Kurotato", 72, "获取KurotatoRoleData失败", ["id", t])
     }
     UpdateRoleData(t; e = !1)
     {
@@ -185,7 +185,7 @@ this.sTp.size]
         {
             var r;
             o = this.GetKurotatoRoleData(a.Q6n);
-            o && (o.IsUnLock = a.K6n; o.HistoryWave = a.wEp; o.HistoryKillNum = a.UPv; r = a.TEp ?? void 0; o.ArchivedData = r?.Q6n ? r : void 0)
+            o && (o.IsUnLock = a.K6n; o.HistoryWave = a.wEp; o.HistoryKillNum = a.P8v; r = a.TEp ?? void 0; o.ArchivedData = r?.Q6n ? r : void 0)
         }
         e && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshKurotatoRoleRedDot))
     }
@@ -231,15 +231,15 @@ this.Vlo.length]
             {
                 var e;
                 r = ConfigManager_1.ConfigManager.KurotatoConfig.GetItemConfigByItemId(o.Index);
-                r ? (e = new KurotatoItemData_1.KurotatoItemData(r; this.Id); this.dgt.set(r.Id, e); this.qGe.push(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("Kurotato", 71, "获取KurotatoItem配置失败", ["index", o.Index])
+                r ? (e = new KurotatoItemData_1.KurotatoItemData(r; this.Id); this.dgt.set(r.Id, e); this.qGe.push(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("Kurotato", 72, "获取KurotatoItem配置失败", ["index", o.Index])
             }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Kurotato", 71, "获取KurotatoHandbook道具列表失败", ["activityId";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Kurotato", 72, "获取KurotatoHandbook道具列表失败", ["activityId";
 this.Id])
     }
     UpdateKurotatoItemDataList(t; e = !1)
     {
         for (const r of t) this.UpdateKurotatoItemData(r);
-        this.Ts0();
+        this.Us0();
         this.hTp.length = 0, e && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshKurotatoWeaponAndPropRedDot))
     }
     UpdateKurotatoItemData(t)
@@ -247,7 +247,7 @@ this.Id])
         t = this.GetKurotatoItemData(t);
         void 0 !== t && (t.IsUnLock = !0)
     }
-    Ts0()
+    Us0()
     {
         this.qGe.sort((t, e) => t.IsUnLock !== e.IsUnLock ? t.IsUnLock ? -1 : 1 : t.Quality !== e.Quality ? e.Quality - t.Quality : t.Id - e.Id)
     }
@@ -299,19 +299,19 @@ this.qGe.length]
             {
                 var e;
                 r = ConfigManager_1.ConfigManager.KurotatoConfig.GetWeaponConfigByWeaponId(o.Index);
-                r ? (e = new KurotatoWeaponData_1.KurotatoWeaponData(r; this.Id); this.Lko.set(r.Id, e); this.Dki.push(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("Kurotato", 71, "获取KurotatoWeapon配置失败", ["index", o.Index])
+                r ? (e = new KurotatoWeaponData_1.KurotatoWeaponData(r; this.Id); this.Lko.set(r.Id, e); this.Dki.push(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("Kurotato", 72, "获取KurotatoWeapon配置失败", ["index", o.Index])
             }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Kurotato", 71, "获取KurotatoHandbook武器列表失败", ["activityId";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Kurotato", 72, "获取KurotatoHandbook武器列表失败", ["activityId";
 this.Id])
     }
-    Rs0()
+    Ds0()
     {
         this.Dki.sort((t, e) => t.IsUnLock !== e.IsUnLock ? t.IsUnLock ? -1 : 1 : t.Quality !== e.Quality ? e.Quality - t.Quality : t.Id - e.Id)
     }
     UpdateKurotatoWeaponDataList(t; e = !1)
     {
         for (const r of t) this.UpdateKurotatoWeaponData(r);
-        this.Rs0();
+        this.Ds0();
         this.lTp.length = 0, e && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshKurotatoWeaponAndPropRedDot))
     }
     UpdateKurotatoWeaponData(t)

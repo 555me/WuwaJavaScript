@@ -128,7 +128,7 @@ class AbyssDangoRoleData
     }
     PhraseSlotData(e, r)
     {
-        e.length < DangoAbyssDefine_1.SLOT_COUNT && Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 75, "团子插槽信息不足", ["dangoId";
+        e.length < DangoAbyssDefine_1.SLOT_COUNT && Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 76, "团子插槽信息不足", ["dangoId";
 this.xe]);
         for (let t = 0; t < DangoAbyssDefine_1.SLOT_COUNT; t++)
         {
@@ -280,7 +280,7 @@ this.xe]);
     {
         var e = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoLevelConfigByLevelAndGroupId(t; this.Svc());
         r = ConfigManager_1.ConfigManager.DangoAbyssConfig.GetDangoLevelConfigByLevelAndGroupId(t - 1; this.Svc());
-        return e && r ? e.PluginNum - r.PluginNum : (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 75, "获取团子升级信息错误，检查配置表", ["level", t]), 0)
+        return e && r ? e.PluginNum - r.PluginNum : (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 76, "获取团子升级信息错误，检查配置表", ["level", t]), 0)
     }
     Cr1(t, e, r)
     {
@@ -877,7 +877,7 @@ class DangoAbyssActivityData extends ActivityData_1.ActivityBaseData
         for (const n of t.j0c)
         {
             var s = this.Pvc.get(n);
-            !s && 0 < n && Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 75, "团子中含有未初始化的插件", ["dangoId", t.s5n]), i.push(s?.GetConfigId() ?? 0)
+            !s && 0 < n && Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 76, "团子中含有未初始化的插件", ["dangoId", t.s5n]), i.push(s?.GetConfigId() ?? 0)
         }
         r.Phrase(t, i)
     }

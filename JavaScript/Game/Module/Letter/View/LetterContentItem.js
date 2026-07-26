@@ -18,19 +18,19 @@ class LetterContentItem extends GridProxyAbstract_1.GridProxyAbstract
     constructor()
     {
         super(...arguments);
-        this.LC0 = void 0;
+        this.xC0 = void 0;
         this.y5r = void 0;
-        this.wC0 = void 0;
-        this.bC0 = 0;
-        this.PC0 = 0;
-        this.AC0 = -1;
+        this.BC0 = void 0;
+        this.kC0 = 0;
+        this.qC0 = 0;
+        this.GC0 = -1;
         this.sye = !1;
-        this.dIv = !1;
+        this.lkv = !1;
         this.Otr = void 0;
         this.Rlg = () =>
         {
             var t = (this.y5r?.GetAudioDuration() ?? 0) / CommonDefine_1.MILLIONSECOND_PER_SECOND;
-            this.UC0(Math.max(this.PC0, t))
+            this.OC0(Math.max(this.qC0, t))
         }
     }
     OnRegisterComponent()
@@ -40,38 +40,38 @@ class LetterContentItem extends GridProxyAbstract_1.GridProxyAbstract
     Refresh(t, i, e)
     {
         var o, s, r;
-        this.AC0 !== t.Id && (this.AC0 = t.Id; this.sye = !1; this.dIv = !1; this.Otr = void 0; this.DC0(); o = this.GetText(0)) && (t.TidTalk ? LguiUtil_1.LguiUtil.SetLocalTextNew(o, t.TidTalk) : o.SetText(""); o.SetAlpha("InnerVoice" === t.Style?.Type ? .67 : 1); s = (r = o.GetOwner())?.GetComponentByClass(UE.UIEffectTextAnimation.StaticClass()); r = r?.GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), s && r ? (this.LC0 = new PlotTextWriterComponent_1.PlotTextWriterComponent; this.LC0.Init(
+        this.GC0 !== t.Id && (this.GC0 = t.Id; this.sye = !1; this.lkv = !1; this.Otr = void 0; this.FC0(); o = this.GetText(0)) && (t.TidTalk ? LguiUtil_1.LguiUtil.SetLocalTextNew(o, t.TidTalk) : o.SetText(""); o.SetAlpha("InnerVoice" === t.Style?.Type ? .67 : 1); s = (r = o.GetOwner())?.GetComponentByClass(UE.UIEffectTextAnimation.StaticClass()); r = r?.GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass()), s && r ? (this.xC0 = new PlotTextWriterComponent_1.PlotTextWriterComponent; this.xC0.Init(
         {
             TextComponent: o,
             TextAnimComp: s,
             TweenComp: r
-        }); this.PC0 = PlotComponentUtils_1.PlotComponentUtils.GetTextWriterAnimDuration(t, o, PlotComponentUtils_1.PlotComponentUtils.GetTextWriterAnimSpeed(!1)); this.LC0.SetPlayDuration(this.PC0); this.y5r = new PlotTextAudioComponent_1.PlotTextAudioComponent; this.y5r.Init(
+        }); this.qC0 = PlotComponentUtils_1.PlotComponentUtils.GetTextWriterAnimDuration(t, o, PlotComponentUtils_1.PlotComponentUtils.GetTextWriterAnimSpeed(!1)); this.xC0.SetPlayDuration(this.qC0); this.y5r = new PlotTextAudioComponent_1.PlotTextAudioComponent; this.y5r.Init(
         {
             OnAudioStartDelegate: this.Rlg
-        }); this.y5r.TryPlayTalkAudioByTalkItem(t); this.bC0 = Date.now() + PlotComponentUtils_1.PlotComponentUtils.GetTalkWaitTime(t); this.sye = !0; this.LC0.Play(); this.UC0(this.PC0)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[LetterContentItem] 文本打字机组件缺失", ["TalkId", t.Id]))
+        }); this.y5r.TryPlayTalkAudioByTalkItem(t); this.kC0 = Date.now() + PlotComponentUtils_1.PlotComponentUtils.GetTalkWaitTime(t); this.sye = !0; this.xC0.Play(); this.OC0(this.qC0)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[LetterContentItem] 文本打字机组件缺失", ["TalkId", t.Id]))
     }
     ForceComplete()
     {
-        this.sye && (this.LC0?.JumpToEnd(); this.y5r?.StopAudio(); this.xC0(); this.bC0 = 0; this.sye = !1; this.mIv())
+        this.sye && (this.xC0?.JumpToEnd(); this.y5r?.StopAudio(); this.NC0(); this.kC0 = 0; this.sye = !1; this._kv())
     }
     IsInProtectTime()
     {
-        return Date.now() < this.bC0
+        return Date.now() < this.kC0
     }
     GetProtectRemainingMs()
     {
-        return Math.max(0; this.bC0 - Date.now())
+        return Math.max(0; this.kC0 - Date.now())
     }
     IsFinished()
     {
-        return this.dIv
+        return this.lkv
     }
     SetOnFinished(t)
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[WL-Finish] ContentItem.SetOnFinished", ["TalkId";
-this.AC0], ["HasFiredFinished";
-this.dIv]);
-        this.dIv ? t() : this.Otr = t
+this.GC0], ["HasFiredFinished";
+this.lkv]);
+        this.lkv ? t() : this.Otr = t
     }
     GetKey(t)
     {
@@ -79,33 +79,33 @@ this.dIv]);
     }
     OnBeforeDestroy()
     {
-        this.DC0()
+        this.FC0()
     }
-    UC0(t)
+    OC0(t)
     {
-        this.xC0();
+        this.NC0();
         t = Math.max(0, Math.floor(t * CommonDefine_1.MILLIONSECOND_PER_SECOND));
-        t <= 0 ? (this.sye = !1; this.mIv()) : this.wC0 = TimerSystem_1.GameplayTimerSystem.Delay(() =>
+        t <= 0 ? (this.sye = !1; this._kv()) : this.BC0 = TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
-            this.wC0 = void 0;
+            this.BC0 = void 0;
             this.sye = !1;
-            this.mIv()
+            this._kv()
         }, t)
     }
-    mIv()
+    _kv()
     {
         var t;
-        this.dIv || (this.dIv = !0; t = this.Otr; this.Otr = void 0, t?.())
+        this.lkv || (this.lkv = !0; t = this.Otr; this.Otr = void 0, t?.())
     }
-    xC0()
+    NC0()
     {
-        this.wC0 && (TimerSystem_1.GameplayTimerSystem.Remove(this.wC0); this.wC0 = void 0)
+        this.BC0 && (TimerSystem_1.GameplayTimerSystem.Remove(this.BC0); this.BC0 = void 0)
     }
-    DC0()
+    FC0()
     {
-        this.xC0();
-        this.LC0?.Clear();
-        this.LC0 = void 0;
+        this.NC0();
+        this.xC0?.Clear();
+        this.xC0 = void 0;
         this.y5r?.StopAudio();
         this.y5r = void 0
     }

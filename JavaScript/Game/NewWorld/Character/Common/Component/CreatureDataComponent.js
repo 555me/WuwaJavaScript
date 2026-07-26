@@ -95,7 +95,7 @@ let CreatureDataComponent = CreatureDataComponent_1 = class CreatureDataComponen
         this.IsShowingHandFx = !1;
         this.AutonomousId = 0;
         this.nxl = 0;
-        this.XXp = [];
+        this.ZXp = [];
         this.OccupiedGridInfo = new Map;
         this.DynamicGridInfo = [];
         this.BoardCanMove = !0;
@@ -316,17 +316,17 @@ let CreatureDataComponent = CreatureDataComponent_1 = class CreatureDataComponen
     }
     SetEntityConditionalName(t)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 26, "实体名称改变", ["id";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 27, "实体名称改变", ["id";
 this.wDe], ["name", t]), StringUtils_1.StringUtils.IsEmpty(t) ? this.xm1 = void 0 : this.xm1 = t
     }
     SetEntityEntityConditionSecondName(t)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 26, "实体称号改变", ["id";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 27, "实体称号改变", ["id";
 this.wDe], ["name", t]), StringUtils_1.StringUtils.IsEmpty(t) ? this.Um1 = void 0 : this.Um1 = t
     }
     SetEntityEntityConditionFunctionPath(t)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 26, "实体图标改变", ["id";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 27, "实体图标改变", ["id";
 this.wDe], ["name", t]), StringUtils_1.StringUtils.IsEmpty(t) ? this.Dm1 = void 0 : this.Dm1 = t
     }
     SetMovementByProtocol(t)
@@ -388,7 +388,7 @@ this.wDe], ["name", t]), StringUtils_1.StringUtils.IsEmpty(t) ? this.Dm1 = void 
             var t = this.GetBaseInfo()?.Camp;
             if (void 0 !== t) return t
         }
-        return Log_1.Log.CheckError() && Log_1.Log.Error("Character", 28, "[清理CDT_EntityConfig]该实体没有对应的Pb表信息Camp", ["CreatureDataId";
+        return Log_1.Log.CheckError() && Log_1.Log.Error("Character", 29, "[清理CDT_EntityConfig]该实体没有对应的Pb表信息Camp", ["CreatureDataId";
 this.GetCreatureDataId()], ["TidName";
 this.GetEntityTidName()], ["PbDataId";
 this.GetPbDataId()]), 0
@@ -413,11 +413,11 @@ this.GetPbDataId()]), 0
     }
     GetOrnamentIds()
     {
-        return this.XXp
+        return this.ZXp
     }
     SetOrnamentIds(t)
     {
-        this.XXp = t
+        this.ZXp = t
     }
     GetParaglidingSkinId()
     {
@@ -592,7 +592,7 @@ this.GetPbDataId()]), 0
         {
             var t = this.D_GetLocationIsSnap();
             if (t) return t;
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Entity", 72, "寻找实体最近吸附的合法位置失败", ["MovementInfo";
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Entity", 73, "寻找实体最近吸附的合法位置失败", ["MovementInfo";
 this.eXr], ["InitData";
 this.dXr])
         }
@@ -765,7 +765,7 @@ this.hd1])
             {
                 var t = this.GetAutoRoleConfig();
                 if (t) return t.ModelId;
-                Log_1.Log.CheckError() && Log_1.Log.Error("Character", 48, "Ai角色缺少配置", ["CreatureDataId";
+                Log_1.Log.CheckError() && Log_1.Log.Error("Character", 49, "Ai角色缺少配置", ["CreatureDataId";
 this.GetCreatureDataId()], ["RoleId";
 this.dFe])
             }
@@ -773,7 +773,7 @@ this.dFe])
             e = this.GetSkinModelId();
             return 0 < e ? e : t ? t.MeshId : 0
         }
-        return 0 < this.GetSkinModelId() ? this.GetSkinModelId() : (e = this.GetPbModelConfig()) ? e.ModelId : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 28, "[清理CDT_EntityConfig]该实体没有对应的Pb表信息", ["CreatureDataId";
+        return 0 < this.GetSkinModelId() ? this.GetSkinModelId() : (e = this.GetPbModelConfig()) ? e.ModelId : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 29, "[清理CDT_EntityConfig]该实体没有对应的Pb表信息", ["CreatureDataId";
 this.GetCreatureDataId()], ["TidName";
 this.GetEntityTidName()], ["PbDataId";
 this.GetPbDataId()]), 0)
@@ -840,7 +840,7 @@ this.GetPbDataId()]), 0)
     {
         if (this.t4r) return this.t4r;
         let t = "";
-        this.fie === Protocol_1.Aki.Protocol.kks.Proto_Player ? (e = this.GetRoleConfig(); t = e.EntityProperty.toString()) : (e = this.GetBaseInfo())?.EntityPropertyId ? t = e.EntityPropertyId.toString() : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 28, "[清理CDT_EntityConfig]该实体没有对应的Pb表信息EntityPropertyId", ["CreatureDataId";
+        this.fie === Protocol_1.Aki.Protocol.kks.Proto_Player ? (e = this.GetRoleConfig(); t = e.EntityProperty.toString()) : (e = this.GetBaseInfo())?.EntityPropertyId ? t = e.EntityPropertyId.toString() : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 29, "[清理CDT_EntityConfig]该实体没有对应的Pb表信息EntityPropertyId", ["CreatureDataId";
 this.GetCreatureDataId()], ["TidName";
 this.GetEntityTidName()], ["PbDataId";
 this.GetPbDataId()]);
@@ -1032,7 +1032,7 @@ this.nGl]) : (this.nGl = 0; this.BIl = 0)
                     break;
                 case "_DC":
                     o = C._DC;
-                    this.XXp = o.uDC ?? [];
+                    this.ZXp = o.uDC ?? [];
                     break;
                 case "sI_":
                     var s = C.sI_;
@@ -1149,8 +1149,8 @@ this.nGl]) : (this.nGl = 0; this.BIl = 0)
                 case "bpp":
                     this.DollGrabMachineInfo = C.bpp;
                     break;
-                case "A3p":
-                    this.DollGrabShowcaseInfo = C.A3p
+                case "N3p":
+                    this.DollGrabShowcaseInfo = C.N3p
             }
         }
     }
@@ -1262,7 +1262,7 @@ this.nGl]) : (this.nGl = 0; this.BIl = 0)
         this.mXr = !0;
         var t = Protocol_1.Aki.Protocol.kes.create();
         t.F4n = MathUtils_1.MathUtils.NumberToLong(this.Wpo);
-        t.JWn = !0, Net_1.Net.Call(17583, t, () =>
+        t.JWn = !0, Net_1.Net.Call(15482, t, () =>
         {})
     }
     IsRealMonster()

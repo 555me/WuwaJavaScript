@@ -45,7 +45,7 @@ class RbLightBeamItemLogic extends RbItemLogicBase_1.RbItemLogicBase
         this.Nmn = (t, e) =>
         {
             var i;
-            this.dsg || (i = this.ftn(e)) && i.Id === this.Owner.Entity.Id || (this._4g(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RollBlock", 93, "[RbLightBeamItemLogic] OnActorOverlapCallback", ["CreatureDataId";
+            this.dsg || (i = this.ftn(e)) && i.Id === this.Owner.Entity.Id || (this._4g(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RollBlock", 94, "[RbLightBeamItemLogic] OnActorOverlapCallback", ["CreatureDataId";
 this.Owner.CreatureDataId], ["actor";
 e.GetName()], ["selfEntity";
 this.Owner.Entity.Id], ["actorEntity", i?.Id], ["impactPoint";
@@ -53,7 +53,7 @@ this.l4g]))
         };
         this.F0n = t =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("RollBlock", 93, "[RbLightBeamItemLogic] SceneItemLockPropChange", ["isLock", t], ["CreatureDataId";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("RollBlock", 94, "[RbLightBeamItemLogic] SceneItemLockPropChange", ["isLock", t], ["CreatureDataId";
 this.Owner.CreatureDataId], ["selfEntity";
 this.Owner.Entity.Id]), t ? (this.u4g(); this._sg.Empty(); this.csg.Empty(); this.v$m()) : (this._4g(); this.p$m())
         }
@@ -62,7 +62,7 @@ this.Owner.Entity.Id]), t ? (this.u4g(); this._sg.Empty(); this.csg.Empty(); thi
     {
         var e = this.Owner.ActorTransform;
         e = (this.zln = e.GetLocation(); this.vtn = this.Owner.Entity.GetComponent(94), t);
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("RollBlock", 93, "[RbLightBeamItemLogic.Start] 激光机关初始化", ["CreatureDataId";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("RollBlock", 94, "[RbLightBeamItemLogic.Start] 激光机关初始化", ["CreatureDataId";
 this.Owner.CreatureDataId], ["selfEntity";
 this.Owner.Entity.Id], ["LaserPoints", e.oYf]);
         this.Csg(e.oYf), 1 < this._sg.Num() && (this.psg(); this._4g());
@@ -82,7 +82,7 @@ this.Owner.Entity.Id], ["LaserPoints", e.oYf]);
     }
     OnRbItemUpdate(t)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("RollBlock", 93, "[RbLightBeamItemLogic.OnRbItemUpdate] 激光机关更新", ["CreatureDataId";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("RollBlock", 94, "[RbLightBeamItemLogic.OnRbItemUpdate] 激光机关更新", ["CreatureDataId";
 this.Owner.CreatureDataId], ["selfEntity";
 this.Owner.Entity.Id], ["LaserPoints", t.oYf]);
         t = this.Csg(t.oYf);
@@ -107,7 +107,7 @@ this.Owner.Entity.Id], ["LaserPoints", t.oYf]);
             this._sg.Add(new UE.VectorDouble(e.X - this.zln.X, e.Y - this.zln.Y, e.Z - this.zln.Z));
             i = new UE.VectorDouble(e.X, e.Y, e.Z);
             return this.csg.Add(i);
-            this.$Ag.Add(i), e.Equals(t, MathCommon_1.MathCommon.KindaSmallNumber) || (this._sg.Add(new UE.VectorDouble(t.X - this.zln.X, t.Y - this.zln.Y, t.Z - this.zln.Z)); s = new UE.VectorDouble(t.X, t.Y, t.Z); this.csg.Add(s); this.$Ag.Add(s)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RollBlock", 93, "[RbLightBeamItemLogic.UpdatePoints] 激光点更新", ["CreatureDataId";
+            this.$Ag.Add(i), e.Equals(t, MathCommon_1.MathCommon.KindaSmallNumber) || (this._sg.Add(new UE.VectorDouble(t.X - this.zln.X, t.Y - this.zln.Y, t.Z - this.zln.Z)); s = new UE.VectorDouble(t.X, t.Y, t.Z); this.csg.Add(s); this.$Ag.Add(s)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RollBlock", 94, "[RbLightBeamItemLogic.UpdatePoints] 激光点更新", ["CreatureDataId";
 this.Owner.CreatureDataId], ["FirstPoint", e], ["LastPoint", t]), !0
         }
         return !1
@@ -151,7 +151,7 @@ this.Owner.CreatureDataId], ["FirstPoint", e], ["LastPoint", t]), !0
             if (this.UAe.FromUeVector(this.zln), e)
             {
                 var i = GameSplineUtils_1.GameSplineUtils.GenerateGuideEffect(this.UAe; this._sg, e);
-                if (!i) return void(Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 93, "[RbLightBeamItemLogic] GenerateGuideEffect failed", ["CreatureDataId";
+                if (!i) return void(Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 94, "[RbLightBeamItemLogic] GenerateGuideEffect failed", ["CreatureDataId";
 this.Owner.CreatureDataId], ["EffectPath", e]));
                 this.rvi = i.EffectHandle;
                 var s = i.SplineComp;

@@ -45,8 +45,8 @@ let BaseDeathComponent = class BaseDeathComponent extends EntityComponent_1.Enti
     }
     ExecuteDeath(t)
     {
-        return this.IsDeadInternal ? (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 19, "实体重复死亡", ["entityId";
-this.Entity.Id]), !1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 19, "[DeathComponent]执行角色死亡逻辑", ["Entity";
+        return this.IsDeadInternal ? (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 20, "实体重复死亡", ["entityId";
+this.Entity.Id]), !1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 20, "[DeathComponent]执行角色死亡逻辑", ["Entity";
 this.Entity.toString()], ["PbDataId";
 this.Entity?.GetComponent(0)?.GetPbDataId()]); this.IsDeadInternal = !0; this.TimeScaleComponent?.RemoveAllTimeScale(), !0)
     }

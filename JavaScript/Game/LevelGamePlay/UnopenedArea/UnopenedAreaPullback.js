@@ -60,7 +60,7 @@ class UnopenedAreaPullback
     }
     vBe()
     {
-        this.sBe = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 42, "开始执行拉回移动操作,禁用玩家输入");
+        this.sBe = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 43, "开始执行拉回移动操作,禁用玩家输入");
         var e = this.dBe?.Entity?.GetComponent(248)?.IsOnVehicle ?? !1;
         this.SBe(!0, e);
         this.yBe(!1);
@@ -68,7 +68,7 @@ class UnopenedAreaPullback
     }
     EBe()
     {
-        this.sBe = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 42, "退出拉回移动操作,恢复玩家控制");
+        this.sBe = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 43, "退出拉回移动操作,恢复玩家控制");
         this.SBe(!1);
         this.yBe(!0);
         this.TBe(this.dBe)
@@ -81,12 +81,12 @@ class UnopenedAreaPullback
     }
     OnEnter()
     {
-        return this._Be.DeepCopy(ModelManager_1.ModelManager.MapModel.GetLastSafeLocation()), !this._Be.IsNearlyZero() && (this.lBe = void 0; this.CBe(); this.LBe(!0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 42, "--------进入了未开放区域--------", ["EnterLoc";
+        return this._Be.DeepCopy(ModelManager_1.ModelManager.MapModel.GetLastSafeLocation()), !this._Be.IsNearlyZero() && (this.lBe = void 0; this.CBe(); this.LBe(!0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 43, "--------进入了未开放区域--------", ["EnterLoc";
 this._Be]), !0)
     }
     OnExit()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 42, "- - - - 离开了未开放区域- - - - ");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 43, "- - - - 离开了未开放区域- - - - ");
         this.LBe(!1);
         this.sBe && this.EBe()
     }
@@ -124,13 +124,13 @@ this._Be]), !0)
     }
     RBe()
     {
-        ModelManager_1.ModelManager.SceneTeamModel.IsAllDid() || (this.sBe && this.EBe(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 42, "在未开放区域待太久，开始传送"); this.UBe())
+        ModelManager_1.ModelManager.SceneTeamModel.IsAllDid() || (this.sBe && this.EBe(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 43, "在未开放区域待太久，开始传送"); this.UBe())
     }
     UBe()
     {
-        Net_1.Net.Call(16437, Protocol_1.Aki.Protocol.ECs.create(); e =>
+        Net_1.Net.Call(15466, Protocol_1.Aki.Protocol.ECs.create(); e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26433)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21402)
         })
     }
     TBe(e)
@@ -184,15 +184,15 @@ this._Be]), !0)
     }
     SBe(e; t = !1)
     {
-        e ? this.lBe || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 42, "开启定时器传送", ["Time", TELEPORT_DELAY_TIME]); this.lBe = TimerSystem_1.TimerSystem.Delay(() =>
+        e ? this.lBe || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 43, "开启定时器传送", ["Time", TELEPORT_DELAY_TIME]); this.lBe = TimerSystem_1.TimerSystem.Delay(() =>
         {
             this.RBe();
             this.lBe = void 0
-        }, t ? TELEPORT_DELAY_TIME_GONDOLA : TELEPORT_DELAY_TIME)) : (this.lBe && TimerSystem_1.TimerSystem.Has(this.lBe) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 42, "移除定时器传送"), TimerSystem_1.TimerSystem.Remove(this.lBe)); this.lBe = void 0)
+        }, t ? TELEPORT_DELAY_TIME_GONDOLA : TELEPORT_DELAY_TIME)) : (this.lBe && TimerSystem_1.TimerSystem.Has(this.lBe) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 43, "移除定时器传送"), TimerSystem_1.TimerSystem.Remove(this.lBe)); this.lBe = void 0)
     }
     t2m(e)
     {
-        this.lBe && TimerSystem_1.TimerSystem.Has(this.lBe) && (e ? this.lBe.IsPause() || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 39, "暂停传送定时器"); this.lBe.Pause()) : this.lBe.IsPause() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 39, "恢复传送定时器"); this.lBe.Resume()))
+        this.lBe && TimerSystem_1.TimerSystem.Has(this.lBe) && (e ? this.lBe.IsPause() || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 40, "暂停传送定时器"); this.lBe.Pause()) : this.lBe.IsPause() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 40, "恢复传送定时器"); this.lBe.Resume()))
     }
     gBe(e, t)
     {

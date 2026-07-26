@@ -37,8 +37,8 @@ class MoraleBuffActiveTips extends UiTickViewBase_1.UiTickViewBase
     {
         var t;
         this.CurShowInfo = this.ShowBuffList.shift();
-        this.CurShowInfo ? (this.TipCountDown = ConfigManager_1.ConfigManager.MoraleConfig.GetMoraleBuffShowTime(), (t = ModelManager_1.ModelManager.MoraleModel.BuffMap.get(this.CurShowInfo.BuffId)) ? (this.GetText(1).ShowTextNew(t.Config.BuffName); this.GetText(2).ShowTextNew(t.Config.BuffDescDetail); this.UpdateState()) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "buffData is not find", ["buffId";
-this.CurShowInfo.BuffId])) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "buffData show is finish"); this.CloseMe())
+        this.CurShowInfo ? (this.TipCountDown = ConfigManager_1.ConfigManager.MoraleConfig.GetMoraleBuffShowTime(), (t = ModelManager_1.ModelManager.MoraleModel.BuffMap.get(this.CurShowInfo.BuffId)) ? (this.GetText(1).ShowTextNew(t.Config.BuffName); this.GetText(2).ShowTextNew(t.Config.BuffDescDetail); this.UpdateState()) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70, "buffData is not find", ["buffId";
+this.CurShowInfo.BuffId])) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70, "buffData show is finish"); this.CloseMe())
     }
     UpdateState()
     {
@@ -114,7 +114,7 @@ this.CurShowInfo.BuffId])) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale"
     }
     fiu()
     {
-        0 < this.ShowBuffList.length ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "刷新下个Buff数据"); this.s9_()) : this.CloseMe()
+        0 < this.ShowBuffList.length ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70, "刷新下个Buff数据"); this.s9_()) : this.CloseMe()
     }
     async s9_()
     {

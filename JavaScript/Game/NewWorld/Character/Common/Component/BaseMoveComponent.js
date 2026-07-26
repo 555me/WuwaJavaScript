@@ -162,8 +162,8 @@ let BaseMoveComponent = BaseMoveComponent_1 = class BaseMoveComponent extends En
         this.ConfigChainLengthSquared = -1;
         this.CurrentChainLengthSquared = 0;
         this.ChainCenter = Vector_1.Vector.Create();
-        this.Xwv = Vector_1.Vector.Create();
-        this.Ywv = Vector_1.Vector.Create();
+        this.B3v = Vector_1.Vector.Create();
+        this.k3v = Vector_1.Vector.Create();
         this.ForceSpeed = Vector_1.Vector.Create(INVALID_FORCE_SPEED, INVALID_FORCE_SPEED, INVALID_FORCE_SPEED);
         this.Acceleration = Vector_1.Vector.Create();
         this.PreviousVelocity = Vector_1.Vector.Create();
@@ -257,7 +257,7 @@ let BaseMoveComponent = BaseMoveComponent_1 = class BaseMoveComponent extends En
     ClampOffsetByChain(t)
     {
         var i, e, s;
-        return this.ConfigChainLengthSquared < 0 || (i = Math.sqrt(this.ConfigChainLengthSquared); s = this.Xwv; this.ActorComp.ActorLocationProxy.Addition(t, s); e = this.Ywv; this.ChainCenter.Subtraction(s, e), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.ActorComp, e), (s = e.SizeSquared()) > this.ConfigChainLengthSquared && (s = Math.sqrt(s), e.MultiplyEqual((s - i) / s), t.AdditionEqual(e))), t
+        return this.ConfigChainLengthSquared < 0 || (i = Math.sqrt(this.ConfigChainLengthSquared); s = this.B3v; this.ActorComp.ActorLocationProxy.Addition(t, s); e = this.k3v; this.ChainCenter.Subtraction(s, e), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.ActorComp, e), (s = e.SizeSquared()) > this.ConfigChainLengthSquared && (s = Math.sqrt(s), e.MultiplyEqual((s - i) / s), t.AdditionEqual(e))), t
     }
     SetForceSpeed(t)
     {
@@ -372,7 +372,7 @@ let BaseMoveComponent = BaseMoveComponent_1 = class BaseMoveComponent extends En
     }
     ResetMovementSetting(t)
     {
-        this.MovementData ? this.UseDebugMovementSetting ? this.ApplyDebugMovementSetting() : this.ResetMovementSettingByDirectionState(t) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 57, "以下BP_{Character}没有在蓝图中配置Dt_BaseMovementSetting找对应的蓝图负责人处理", ["Character";
+        this.MovementData ? this.UseDebugMovementSetting ? this.ApplyDebugMovementSetting() : this.ResetMovementSettingByDirectionState(t) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 58, "以下BP_{Character}没有在蓝图中配置Dt_BaseMovementSetting找对应的蓝图负责人处理", ["Character";
 this.ActorComp.Actor.GetName()])
     }
     ResetMaxSpeed(t)
@@ -514,7 +514,7 @@ this.ActorComp.Actor.GetName()], ["Offset", t])
     }
     PrintAnimInstanceMovementInfo()
     {
-        Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 57, "TickInfo:", ["HasMoveInput";
+        Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 58, "TickInfo:", ["HasMoveInput";
 this.HasMoveInput])
     }
     InitCreatureProperty()
@@ -550,7 +550,7 @@ this.HasMoveInput])
     }
     CanUpdateMovingRotation()
     {
-        return this.UnifiedStateComponent.DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection || !this.AnimComp?.Valid || !this.AnimComp.HasKuroRootMotion || this.AnimComp.MainAnimInstance.GetMainAnimsCurveValueWithDelta(CharacterNameDefines_1.CharacterNameDefines.ROOT_ROTATABLE, 0) >= ROTATABLE_THREADHOLD
+        return this.UnifiedStateComponent.DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection || !this.AnimComp?.Valid || !this.AnimComp.HasKuroRootMotion || this.AnimComp.ShellAnimInstance.GetMainAnimsCurveValueWithDelta(CharacterNameDefines_1.CharacterNameDefines.ROOT_ROTATABLE, 0) >= ROTATABLE_THREADHOLD
     }
     SetLockedRotation(t)
     {
@@ -586,7 +586,7 @@ this.HasMoveInput])
     SetAddMoveWorld(t, i, e, s, h; o = 0; r = 0; a = 1)
     {
         if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("Game", 14, "[CharacterMoveComponent.SetAddMoveWorldNew] 叠加位移失败，速度为空"), 0;
-        if (GlobalData_1.GlobalData.IsPlayInEditor && (a <= r || MathUtils_1.MathUtils.Clamp(r, 0, 1) !== r || MathUtils_1.MathUtils.Clamp(a, 0, 1) !== a)) return Log_1.Log.CheckError() && Log_1.Log.Error("Game", 20, "速度曲线配置错误", ["Min", r], ["Max", a]), 0;
+        if (GlobalData_1.GlobalData.IsPlayInEditor && (a <= r || MathUtils_1.MathUtils.Clamp(r, 0, 1) !== r || MathUtils_1.MathUtils.Clamp(a, 0, 1) !== a)) return Log_1.Log.CheckError() && Log_1.Log.Error("Game", 21, "速度曲线配置错误", ["Min", r], ["Max", a]), 0;
         let n = void 0;
         if (s && (n = this.VelocityAdditionMap.get(s))) return t.ContainsNaN() && Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "SetAddMoveWorld Contains NaN", ["speed", t]);
         n.ElapsedTime = 0;
@@ -627,9 +627,9 @@ this.HasMoveInput])
     }
     OnTickGravityScale()
     {
-        this.CurrentGravityScale.Enable && (this.CurrentGravityScale.ElapsedTime >= this.CurrentGravityScale.Duration || this.UnifiedStateComponent?.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Air ? (OPEN_DEBUG && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 20, "OnTickGravityScale结束", ["Entity.Id";
-this.Entity.Id]); this.CharacterMovement.GravityScale = 2; this.CurrentGravityScale.Enable = !1) : (this.CurrentGravityScale.ElapsedTime += this.DeltaTimeSeconds, OPEN_DEBUG && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 20, "OnTickGravityScale", ["Entity.Id";
-this.Entity.Id]); this.CurrentGravityScale.VelocityTop < Math.abs(this.CharacterMovement.Velocity.Z) ? this.CharacterMovement.GravityScale = 2 * (0 < this.CharacterMovement.Velocity.Z ? this.CurrentGravityScale.ScaleUp : this.CurrentGravityScale.ScaleDown) : (this.CharacterMovement.GravityScale = 2 * this.CurrentGravityScale.ScaleTop; this.CurrentGravityScale.ForceVelocityZero && (this.CharacterMovement.Velocity = Vector_1.Vector.ZeroVector)), OPEN_DEBUG && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 20, "受击重力", ["EntityId";
+        this.CurrentGravityScale.Enable && (this.CurrentGravityScale.ElapsedTime >= this.CurrentGravityScale.Duration || this.UnifiedStateComponent?.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Air ? (OPEN_DEBUG && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 21, "OnTickGravityScale结束", ["Entity.Id";
+this.Entity.Id]); this.CharacterMovement.GravityScale = 2; this.CurrentGravityScale.Enable = !1) : (this.CurrentGravityScale.ElapsedTime += this.DeltaTimeSeconds, OPEN_DEBUG && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 21, "OnTickGravityScale", ["Entity.Id";
+this.Entity.Id]); this.CurrentGravityScale.VelocityTop < Math.abs(this.CharacterMovement.Velocity.Z) ? this.CharacterMovement.GravityScale = 2 * (0 < this.CharacterMovement.Velocity.Z ? this.CurrentGravityScale.ScaleUp : this.CurrentGravityScale.ScaleDown) : (this.CharacterMovement.GravityScale = 2 * this.CurrentGravityScale.ScaleTop; this.CurrentGravityScale.ForceVelocityZero && (this.CharacterMovement.Velocity = Vector_1.Vector.ZeroVector)), OPEN_DEBUG && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 21, "受击重力", ["EntityId";
 this.Entity.Id], ["Velocity";
 this.CharacterMovement.Velocity.Z], ["GravityScale";
 this.CharacterMovement.GravityScale])))

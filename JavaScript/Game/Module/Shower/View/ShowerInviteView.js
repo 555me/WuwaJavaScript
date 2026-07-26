@@ -32,7 +32,7 @@ class ShowerInviteView extends UiViewBase_1.UiViewBase
         this.xW1 = 0;
         this.l7i = e =>
         {
-            "ShowerInviteView" === e.ViewName && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 78, "OnCameraFinish:ShowerInviteView OnCameraFinish"), TimerSystem_1.TimerSystem.Next(() =>
+            "ShowerInviteView" === e.ViewName && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 79, "OnCameraFinish:ShowerInviteView OnCameraFinish"), TimerSystem_1.TimerSystem.Next(() =>
             {
                 this.GW1()
             }))

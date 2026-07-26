@@ -188,7 +188,7 @@ class PhantomArenaBattleModel extends ModelBase_1.ModelBase
         this.SetTurnCountResultEnd(!0);
         var t = this.GetDealCardNotify();
         e = this.GetPhantomBattleSettleNotify();
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 77, "声骸竞技场BvB结算表现结束", ["canNext", void 0 !== t || void 0 !== e]), t ? ControllerHolder_1.ControllerHolder.PhantomArenaBattleController.PhantomBattleDealCardNotify(t) : e && ControllerHolder_1.ControllerHolder.PhantomArenaBattleController.TriggerPhantomBattleBoardSettle()
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 78, "声骸竞技场BvB结算表现结束", ["canNext", void 0 !== t || void 0 !== e]), t ? ControllerHolder_1.ControllerHolder.PhantomArenaBattleController.PhantomBattleDealCardNotify(t) : e && ControllerHolder_1.ControllerHolder.PhantomArenaBattleController.TriggerPhantomBattleBoardSettle()
     }
     GetPhantomTagMap()
     {

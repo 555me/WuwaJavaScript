@@ -65,13 +65,13 @@ let NpcTimetableComponent = class NpcTimetableComponent extends EntityComponent_
         };
         this.OnPatrolStartOrResume = e =>
         {
-            this.IsBehaviorTreeRunning || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "[NpcTimetable] 清除样条存档", ["PbDataId";
+            this.IsBehaviorTreeRunning || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "[NpcTimetable] 清除样条存档", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["PatrolData";
 this.LastSavedPatrolData]); this.LastSavedPatrolData = void 0)
         };
         this.OnPatrolPauseOrStop = e =>
         {
-            this.IsBehaviorTreeRunning || this.CurTimetableData?.SplineId === e && this.CurTimetableData.IsMatchTime(ModelManager_1.ModelManager.TimeOfDayModel.GameTime) && (this.LastSavedPatrolData = this.PatrolComp?.SavePatrolData(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("NPC", 50, "[NpcTimetable] 保存样条存档", ["PbDataId";
+            this.IsBehaviorTreeRunning || this.CurTimetableData?.SplineId === e && this.CurTimetableData.IsMatchTime(ModelManager_1.ModelManager.TimeOfDayModel.GameTime) && (this.LastSavedPatrolData = this.PatrolComp?.SavePatrolData(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("NPC", 51, "[NpcTimetable] 保存样条存档", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["PatrolData";
 this.LastSavedPatrolData])
         }
@@ -116,7 +116,7 @@ this.LastSavedPatrolData])
     TrySaveTimetableSavedData()
     {
         var e, t;
-        return !!this.CurTimetableData && (this.LastSavedPatrolData = this.PatrolComp?.SavePatrolData(), !!this.AiComp?.TsAiController.BrainComponent?.IsValid()) && this.CurTimetableData.BehaviorTreePath === this.AiComp.CurrentAiBehaviorTree && !(!(t = this.AiComp.TsAiController.BrainComponent) || !t.IsA(UE.BehaviorTreeComponent.StaticClass()) || (e = (0, puerts_1.$ref)(new UE.BtSaveLoadRecord); t = UE.KuroAILibrary.SaveBehaviorTreeNodeInfoWithSubtree(t, e); e = (0, puerts_1.$unref)(e), t && ((t = new NpcTimetableController_1.TimetableSavedData(this.CurTimetableData)).BehaviorTreeData.Path = this.AiComp.CurrentAiBehaviorTree; t.BehaviorTreeData.BtRecord = e; t.PatrolData = this.LastSavedPatrolData?.DeepCopy(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "[NpcTimetable] 暂存日程存档", ["PbDataId";
+        return !!this.CurTimetableData && (this.LastSavedPatrolData = this.PatrolComp?.SavePatrolData(), !!this.AiComp?.TsAiController.BrainComponent?.IsValid()) && this.CurTimetableData.BehaviorTreePath === this.AiComp.CurrentAiBehaviorTree && !(!(t = this.AiComp.TsAiController.BrainComponent) || !t.IsA(UE.BehaviorTreeComponent.StaticClass()) || (e = (0, puerts_1.$ref)(new UE.BtSaveLoadRecord); t = UE.KuroAILibrary.SaveBehaviorTreeNodeInfoWithSubtree(t, e); e = (0, puerts_1.$unref)(e), t && ((t = new NpcTimetableController_1.TimetableSavedData(this.CurTimetableData)).BehaviorTreeData.Path = this.AiComp.CurrentAiBehaviorTree; t.BehaviorTreeData.BtRecord = e; t.PatrolData = this.LastSavedPatrolData?.DeepCopy(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "[NpcTimetable] 暂存日程存档", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["BTPath", t.BehaviorTreeData.Path], ["NodeInfo", t.BehaviorTreeData.BtRecord.Items], ["PatrolInfo", t.PatrolData]); this.LastSavedData = t), 0))
     }
     CanLoadTimetableSavedData()
@@ -132,15 +132,15 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["BTPath", t.BehaviorTreeData.Path]
     LoadBehaviorSavedData(e)
     {
         var t, i;
-        e.IsValid() && (t = this.AiComp.TsAiController.BrainComponent; i = e.ConsumeRecord(), UE.KuroAILibrary.LoadBehaviorTreeNodeInfoFromRecordItem(t, i), e.IsValid() || ControllerHolder_1.ControllerHolder.NpcTimetableController.ClearTimetableSavedData(this.CreatureId, "NoNextRecord"), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("NPC", 50, "[NpcTimetable] 读取日程存档", ["PbDataId";
+        e.IsValid() && (t = this.AiComp.TsAiController.BrainComponent; i = e.ConsumeRecord(), UE.KuroAILibrary.LoadBehaviorTreeNodeInfoFromRecordItem(t, i), e.IsValid() || ControllerHolder_1.ControllerHolder.NpcTimetableController.ClearTimetableSavedData(this.CreatureId, "NoNextRecord"), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("NPC", 51, "[NpcTimetable] 读取日程存档", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["BTPath", e.Path], ["ParentNodeId", i.RunBehaviorNodeId], ["NodeInfo", i.SavedNodeMap])
     }
     SendTimetableSavedDataToExternal()
     {
         var e, t;
-        this.CurTimetableData && (this.LastSavedData && this.LastSavedData.TimetableConfig === this.CurTimetableData && this.LastSavedData.TimetableConfig.IsMatchTime(ModelManager_1.ModelManager.TimeOfDayModel.GameTime) && ControllerHolder_1.ControllerHolder.NpcTimetableController.SaveTimetableSavedData(this.CreatureId; this.LastSavedData); this.LastSavedPatrolData?.SplineId) && 1 === this.LastSavedPatrolData.State && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "[NpcTimetable] 请求样条模拟", ["PbDataId";
+        this.CurTimetableData && (this.LastSavedData && this.LastSavedData.TimetableConfig === this.CurTimetableData && this.LastSavedData.TimetableConfig.IsMatchTime(ModelManager_1.ModelManager.TimeOfDayModel.GameTime) && ControllerHolder_1.ControllerHolder.NpcTimetableController.SaveTimetableSavedData(this.CreatureId; this.LastSavedData); this.LastSavedPatrolData?.SplineId) && 1 === this.LastSavedPatrolData.State && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "[NpcTimetable] 请求样条模拟", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["InstanceId", ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.Id], ["PatrolData";
-this.LastSavedPatrolData]); e = this.ActorComp.CreatureData.GetCreatureDataId(), (t = Protocol_1.Aki.Protocol.DhC.create()).r6n = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.Id; t.OhC = this.LastSavedPatrolData.SplineId; t.GhC = this.LastSavedPatrolData.PointId; t.V4n = this.LastSavedPatrolData.Direction; t.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(28462, t, () =>
+this.LastSavedPatrolData]); e = this.ActorComp.CreatureData.GetCreatureDataId(), (t = Protocol_1.Aki.Protocol.DhC.create()).r6n = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.Id; t.OhC = this.LastSavedPatrolData.SplineId; t.GhC = this.LastSavedPatrolData.PointId; t.V4n = this.LastSavedPatrolData.Direction; t.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(16083, t, () =>
         {}))
     }
     SwitchTimetable(e; t = ""; i = !1)
@@ -149,7 +149,7 @@ this.LastSavedPatrolData]); e = this.ActorComp.CreatureData.GetCreatureDataId(),
         this.DelaySwitchHandle = void 0;
         i = i ? ControllerHolder_1.ControllerHolder.NpcTimetableController.GetMaxDelaySwitchTime() : 0;
         i = MathUtils_1.MathUtils.GetRandomFloatNumber(0, i);
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "[NpcTimetable] 切换日程", ["PbDataId";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "[NpcTimetable] 切换日程", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["StartTime", e.StartTime], ["EndTime", e.EndTime], ["BTPath", e.BehaviorTreePath], ["SplineId", e.SplineId], ["Reason", t], ["Delay", i]), i < TimerSystem_1.MIN_TIME ? this.SwitchTimetableInternal(e) : this.DelaySwitchHandle = TimerSystem_1.TimerSystem.Delay(() =>
         {
             this.DelaySwitchHandle = void 0;
@@ -158,7 +158,7 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["StartTime", e.StartTime], ["EndTi
     }
     SwitchTimetableInternal(t)
     {
-        this.CurTimetableData = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "[NpcTimetable] 执行日程表切换，当前时间信息", ["PbDataId";
+        this.CurTimetableData = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "[NpcTimetable] 执行日程表切换，当前时间信息", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["Hour", ModelManager_1.ModelManager.TimeOfDayModel.GameTime.Hour], ["Minute", ModelManager_1.ModelManager.TimeOfDayModel.GameTime.Minute % 60], ["Second", ModelManager_1.ModelManager.TimeOfDayModel.GameTime.Second % 60]), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnNpcSwitchTimetable);
         var e = ControllerHolder_1.ControllerHolder.NpcTimetableController.GetTimetableSavedData(this.CreatureId);
         t.SplineId && e?.BehaviorTreeData.Path !== t.BehaviorTreePath ? (this.AiComp?.DisableAi("NpcTimetableComp.SwitchTimetable"); e = {
@@ -176,20 +176,20 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["Hour", ModelManager_1.ModelManage
     }
     StopTimetable(e = ""; t = !1)
     {
-        this.CurTimetableData && (this.DelaySwitchHandle?.Remove(); this.DelaySwitchHandle = void 0; t = t ? ControllerHolder_1.ControllerHolder.NpcTimetableController.GetMaxDelaySwitchTime() : 0; t = MathUtils_1.MathUtils.GetRandomFloatNumber(0, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "[NpcTimetable] 停止日程", ["PbDataId";
+        this.CurTimetableData && (this.DelaySwitchHandle?.Remove(); this.DelaySwitchHandle = void 0; t = t ? ControllerHolder_1.ControllerHolder.NpcTimetableController.GetMaxDelaySwitchTime() : 0; t = MathUtils_1.MathUtils.GetRandomFloatNumber(0, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "[NpcTimetable] 停止日程", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["StartTime";
 this.CurTimetableData?.StartTime], ["EndTime";
 this.CurTimetableData?.EndTime], ["BTPath";
 this.CurTimetableData?.BehaviorTreePath], ["SplineId";
-this.CurTimetableData?.SplineId], ["Reason", e], ["Delay", t]), t < TimerSystem_1.MIN_TIME ? this.gU0() : this.DelaySwitchHandle = TimerSystem_1.TimerSystem.Delay(() =>
+this.CurTimetableData?.SplineId], ["Reason", e], ["Delay", t]), t < TimerSystem_1.MIN_TIME ? this.KU0() : this.DelaySwitchHandle = TimerSystem_1.TimerSystem.Delay(() =>
         {
             this.DelaySwitchHandle = void 0;
-            this.gU0()
+            this.KU0()
         }, t))
     }
-    gU0()
+    KU0()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "[NpcTimetable] 执行日程表停止，当前时间信息", ["PbDataId";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "[NpcTimetable] 执行日程表停止，当前时间信息", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["Hour", ModelManager_1.ModelManager.TimeOfDayModel.GameTime.Hour], ["Minute", ModelManager_1.ModelManager.TimeOfDayModel.GameTime.Minute % 60], ["Second", ModelManager_1.ModelManager.TimeOfDayModel.GameTime.Second % 60]), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnNpcStopTimetable);
         var e = this.CurTimetableData?.SplineId ?? 0;
         this.CurTimetableData = void 0;

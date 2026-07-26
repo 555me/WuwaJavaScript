@@ -258,7 +258,7 @@ this.Fmg()]);
         {
             t = t.Entity.GetComponent(359);
             if (t) return t;
-            Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, `刷新场景物品展示模型失败，PbDataId: ${i}，Entity没有ActorComponent`)
+            Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 59, `刷新场景物品展示模型失败，PbDataId: ${i}，Entity没有ActorComponent`)
         }
     }
     fmg(i, t)

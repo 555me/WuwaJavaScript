@@ -20,6 +20,7 @@ GenericLayout_1 = require("../../Util/Layout/GenericLayout");
 LguiUtil_1 = require("../../Util/LguiUtil");
 PhonographAlbumItem_1 = require("../Component/PhonographAlbumItem");
 PhonographMusicPlayItem_1 = require("../Component/PhonographMusicPlayItem");
+PHONO_MUSIC_HELP_ID = 653;
 class PhonographView extends UiTickViewBase_1.UiTickViewBase
 {
     constructor()
@@ -47,24 +48,24 @@ class PhonographView extends UiTickViewBase_1.UiTickViewBase
             var o;
             this.bsg = e;
             this.AlbumGenericLayout.SelectGridProxy(r);
-            const i = (this.MusicMap.get(e) ?? []).sort((e, r) =>
+            const t = (this.MusicMap.get(e) ?? []).sort((e, r) =>
             {
                 var o = ModelManager_1.ModelManager.PhonographModel.CurrentPlayMusicId === e;
-                i = ModelManager_1.ModelManager.PhonographModel.CurrentPlayMusicId === r;
-                return o && !i ? -1 : !o && i ? 1 : ModelManager_1.ModelManager.PhonographModel.IsNewMusic(e) && !ModelManager_1.ModelManager.PhonographModel.IsNewMusic(r) ? -1 : !ModelManager_1.ModelManager.PhonographModel.IsNewMusic(e) && ModelManager_1.ModelManager.PhonographModel.IsNewMusic(r) ? 1 : ModelManager_1.ModelManager.PhonographModel.IsUnlockMusic(e) && !ModelManager_1.ModelManager.PhonographModel.IsUnlockMusic(r) ? -1 : !ModelManager_1.ModelManager.PhonographModel.IsUnlockMusic(e) && ModelManager_1.ModelManager.PhonographModel.IsUnlockMusic(r) ? 1 : e - r
+                t = ModelManager_1.ModelManager.PhonographModel.CurrentPlayMusicId === r;
+                return o && !t ? -1 : !o && t ? 1 : ModelManager_1.ModelManager.PhonographModel.IsNewMusic(e) && !ModelManager_1.ModelManager.PhonographModel.IsNewMusic(r) ? -1 : !ModelManager_1.ModelManager.PhonographModel.IsNewMusic(e) && ModelManager_1.ModelManager.PhonographModel.IsNewMusic(r) ? 1 : ModelManager_1.ModelManager.PhonographModel.IsUnlockMusic(e) && !ModelManager_1.ModelManager.PhonographModel.IsUnlockMusic(r) ? -1 : !ModelManager_1.ModelManager.PhonographModel.IsUnlockMusic(e) && ModelManager_1.ModelManager.PhonographModel.IsUnlockMusic(r) ? 1 : e - r
             });
-            let t = 0;
+            let i = 0;
             n = -1;
-            for (const a of i) ModelManager_1.ModelManager.PhonographModel.IsUnlockMusic(a) && t++, ModelManager_1.ModelManager.PhonographModel?.CurrentPlayMusicId === a && (o = ModelManager_1.ModelManager.PhonographModel?.CurrentPlayMusicId) && (n = i.indexOf(o));
-            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), "PrefabTextItem_1090321532_Text", t, i.length);
-            ModelManager_1.ModelManager.PhonographModel.CurrentSelectMusicId = -1 !== n ? i[n] : 0;
+            for (const a of t) ModelManager_1.ModelManager.PhonographModel.IsUnlockMusic(a) && i++, ModelManager_1.ModelManager.PhonographModel?.CurrentPlayMusicId === a && (o = ModelManager_1.ModelManager.PhonographModel?.CurrentPlayMusicId) && (n = t.indexOf(o));
+            LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), "PrefabTextItem_1090321532_Text", i, t.length);
+            ModelManager_1.ModelManager.PhonographModel.CurrentSelectMusicId = -1 !== n ? t[n] : 0;
             this.RefreshSwitchBtn(ModelManager_1.ModelManager.PhonographModel.CurrentSelectMusicId);
             this.MusicGenericLayout?.GetUiAnimController()?.Stop();
             r = new UiAsyncTask_1.UiAsyncTask("PhonographView.OnClickAlbumItem", async () =>
             {
-                var e = i.map(async e => ModelManager_1.ModelManager.PhonographModel.GetMusicDuration(e));
+                var e = t.map(async e => ModelManager_1.ModelManager.PhonographModel.GetMusicDuration(e));
                 const o = await Promise.all(e);
-                e = i.map((e, r) => (
+                e = t.map((e, r) => (
                 {
                     Id: e,
                     Duration: o[r]
@@ -91,13 +92,18 @@ class PhonographView extends UiTickViewBase_1.UiTickViewBase
             o = ModelManager_1.ModelManager.PhonographModel.RecordMusicId === r ? 0 : r;
             ModelManager_1.ModelManager.PhonographModel.RecordMusicId = o, ModelManager_1.ModelManager.PhonographModel.IsGlobal ? (ModelManager_1.ModelManager.PhonographModel.GlobalMusicId = o, ControllerHolder_1.ControllerHolder.PhonographController.SendMusicSaveRequest(o)) : (e = ModelManager_1.ModelManager.PhonographModel?.EntityId; 0 === o ? ModelManager_1.ModelManager.PhonographModel.RemovePlayIdRecord(e) : ModelManager_1.ModelManager.PhonographModel.SetPlayIdRecord(e; this.Hzd)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhonographSetBgm, o);
             this.RefreshSwitchBtn(r), 0 !== o ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("PhonographSwitchMusicSuccess") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("PhonographSwitchMusicCancel")
+        };
+        this.OnClickLimitTimeRule = e =>
+        {
+            ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(PHONO_MUSIC_HELP_ID)
         }
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIVerticalLayout], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIVerticalLayout], [5, UE.UIItem], [6, UE.UIText], [7, UE.UIButtonComponent], [8, UE.UIText], [9, UE.UIText], [10, UE.UIText], [11, UE.UIScrollViewWithScrollbarComponent]];
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIVerticalLayout], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIVerticalLayout], [5, UE.UIItem], [6, UE.UIText], [7, UE.UIButtonComponent], [8, UE.UIText], [9, UE.UIText], [10, UE.UIText], [11, UE.UIScrollViewWithScrollbarComponent], [12, UE.UIButtonComponent]];
         this.BtnBindInfo = [[7;
-this.OnClickSetBgMusic]]
+this.OnClickSetBgMusic], [12;
+this.OnClickLimitTimeRule]]
     }
     async OnBeforeStartAsync()
     {
@@ -107,19 +113,19 @@ this.OnClickSetBgMusic]]
         var e = new Set;
         r = ConfigManager_1.ConfigManager.PhonographConfig?.GetMusicList() ?? [];
         const o = new Map;
-        let i = 0;
-        for (const t of r)
-            for (const n of t.Album) e.has(n) || (e.add(n), o.set(n, ConfigManager_1.ConfigManager.PhonographConfig.GetMusicAlbumById(n)));
+        let t = 0;
+        for (const i of r)
+            for (const n of i.Album) e.has(n) || (e.add(n), o.set(n, ConfigManager_1.ConfigManager.PhonographConfig.GetMusicAlbumById(n)));
         this.MusicMap.has(n) || this.MusicMap.set(n, []);
-        this.MusicMap.get(n).push(t.Id);
-        t.Id === ModelManager_1.ModelManager.PhonographModel.CurrentPlayMusicId && (i = n);
+        this.MusicMap.get(n).push(i.Id);
+        i.Id === ModelManager_1.ModelManager.PhonographModel.CurrentPlayMusicId && (t = n);
         r = Array.from(e), r.sort((e, r) =>
         {
             e = o.get(e);
             r = o.get(r);
             return e.SortIndex - r.SortIndex
         }), await this.AlbumGenericLayout.RefreshByDataAsync(r);
-        r = r.indexOf(i);
+        r = r.indexOf(t);
         this.AlbumGenericLayout.SelectGridProxy(r <= 0 ? 0 : r, !0);
         this.CaptionComponent = new PopupCaptionItem_1.PopupCaptionItem;
         this.CaptionComponent.SetCloseCallBack(() =>
@@ -143,8 +149,8 @@ this.OnClickSetBgMusic]]
     }
     RefreshAlbumInfo(e)
     {
-        e = ConfigManager_1.ConfigManager.PhonographConfig?.GetMusicAlbumById(e);
-        e && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e.Title), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), e.Desc), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.Title))
+        var r = ConfigManager_1.ConfigManager.PhonographConfig?.GetMusicAlbumById(e);
+        r && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), r.Title), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), r.Desc), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), r.Title), ModelManager_1.ModelManager.MotorcycleMusicPlayerModel?.IsTimeLimitAlbum(e) ? this.GetButton(12)?.RootUIComp.SetUIActive(!0) : this.GetButton(12)?.RootUIComp.SetUIActive(!1))
     }
     RefreshMusicInfo(e)
     {

@@ -45,10 +45,10 @@ class MapTileItem
         const h = this.Y__.MapId;
         t && !StringUtils_1.StringUtils.IsEmpty(t.MapTilePath) ? (this.MUe = ResourceSystem_1.ResourceSystem.LoadAsync(t.MapTilePath, UE.Texture; this._Tf, 102, "Ui.MapUi"), Info_1.Info.IsPcOrGamepadPlatform() && !StringUtils_1.StringUtils.IsEmpty(t.HdMapTilePath) && 2 === e && (this.MUe = ResourceSystem_1.ResourceSystem.LoadAsync(t.HdMapTilePath, UE.Texture; e =>
         {
-            void 0 === e && Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63, "[地图系统]->loadHdCallback 高清切块贴图为空", ["MapId", h], ["TileX", s], ["TileY", i], ["assetData", t]);
+            void 0 === e && Log_1.Log.CheckError() && Log_1.Log.Error("Map", 64, "[地图系统]->loadHdCallback 高清切块贴图为空", ["MapId", h], ["TileX", s], ["TileY", i], ["assetData", t]);
             o.SetCustomMaterialScalarParameter(HD_SCALAR_NAME, 1);
             o.SetCustomMaterialTextureParameter(HD_TEXTURE_NAME, e)
-        }, 102, "Ui.MapUi"))) : (Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63, "[地图系统]->切块贴图为空", ["MapId", h], ["TileX", s], ["TileY", i]); o.SetTexture(void 0); o.SetColor(r))
+        }, 102, "Ui.MapUi"))) : (Log_1.Log.CheckError() && Log_1.Log.Error("Map", 64, "[地图系统]->切块贴图为空", ["MapId", h], ["TileX", s], ["TileY", i]); o.SetTexture(void 0); o.SetColor(r))
     }
     OnUnload()
     {

@@ -16,6 +16,7 @@ PopupCaptionItem_1 = require("../../../../../Ui/Common/PopupCaptionItem");
 UiManager_1 = require("../../../../../Ui/UiManager");
 ButtonItem_1 = require("../../../../Common/Button/ButtonItem");
 ConfirmBoxDefine_1 = require("../../../../ConfirmBox/ConfirmBoxDefine");
+ShareBtnItem_1 = require("../../../../Photograph/View/ShareBtnItem");
 LguiUtil_1 = require("../../../../Util/LguiUtil");
 GenericScrollViewNew_1 = require("../../../../Util/ScrollView/GenericScrollViewNew");
 ActivityControllerHolder_1 = require("../../../ActivityControllerHolder");
@@ -34,6 +35,7 @@ class WheelTowerModeDetailView extends UiViewBase_1.UiViewBase
         this.TeamScrollView = void 0;
         this.wH1 = void 0;
         this.BossHandBookButtonItem = void 0;
+        this.s3v = void 0;
         this.gXg = (e, t) =>
         {
             this.BossScrollView?.SelectGridProxy(e)
@@ -89,7 +91,7 @@ class WheelTowerModeDetailView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UITexture], [3, UE.UIText], [4, UE.UIText], [5, UE.UIButtonComponent], [6, UE.UIText], [7, UE.UISprite], [8, UE.UIText], [9, UE.UIScrollViewWithScrollbarComponent], [10, UE.UIButtonComponent], [11, UE.UIScrollViewWithScrollbarComponent], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UIText], [15, UE.UIButtonComponent], [16, UE.UIItem], [17, UE.UITexture], [18, UE.UITexture], [19, UE.UITexture], [20, UE.UITexture], [21, UE.UITexture], [22, UE.UITexture], [23, UE.UIButtonComponent], [24, UE.UIItem], [25, UE.UIItem], [26, UE.UISprite], [27, UE.UISprite], [28, UE.UITexture]];
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UITexture], [3, UE.UIText], [4, UE.UIText], [5, UE.UIButtonComponent], [6, UE.UIText], [7, UE.UISprite], [8, UE.UIText], [9, UE.UIScrollViewWithScrollbarComponent], [10, UE.UIButtonComponent], [11, UE.UIScrollViewWithScrollbarComponent], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UIText], [15, UE.UIButtonComponent], [16, UE.UIItem], [17, UE.UITexture], [18, UE.UITexture], [19, UE.UITexture], [20, UE.UITexture], [21, UE.UITexture], [22, UE.UITexture], [23, UE.UIButtonComponent], [24, UE.UIItem], [25, UE.UIItem], [26, UE.UISprite], [27, UE.UISprite], [28, UE.UITexture], [29, UE.UIItem]];
         this.BtnBindInfo = [[10;
 this.yjt], [5;
 this.pXg], [15;
@@ -105,7 +107,7 @@ this.vXg]]
         t = new WheelTowerTitleItem_1.WheelTowerTitleItem;
         i = ModelManager_1.ModelManager.WheelTowerModel.EndlessMode;
         t = (e.push(t.CreateThenShowByActorAsync(this.GetItem(1).GetOwner(), i)); this.wH1 = new ButtonItem_1.ButtonItem; this.wH1.SetFunction(this.xMo), e.push(this.wH1.CreateThenShowByActorAsync(this.GetItem(16).GetOwner())); this.yXg());
-        t = (e.push(this.TeamScrollView.RefreshByDataAsync(t, !0)); this.BossHandBookButtonItem = new WheelTowerBossHandBookButtonItem_1.WheelTowerBossHandBookButtonItem, e.push(this.BossHandBookButtonItem.CreateThenShowByActorAsync(this.GetButton(23).RootUIComp.GetOwner())), await Promise.all(e); this._rm(); this.GetItem(24)?.SetUIActive(ModelManager_1.ModelManager.WheelTowerModel.EndlessMode); this.GetItem(25)?.SetUIActive(!ModelManager_1.ModelManager.WheelTowerModel.EndlessMode); this.GetSprite(7));
+        t = (e.push(this.TeamScrollView.RefreshByDataAsync(t, !0)); this.BossHandBookButtonItem = new WheelTowerBossHandBookButtonItem_1.WheelTowerBossHandBookButtonItem, e.push(this.BossHandBookButtonItem.CreateThenShowByActorAsync(this.GetButton(23).RootUIComp.GetOwner())); this.s3v = new ShareBtnItem_1.ShareBtnItem, e.push(this.s3v.CreateThenShowByActorAsync(this.GetItem(29).GetOwner())), await Promise.all(e); this._rm(); this.GetItem(24)?.SetUIActive(ModelManager_1.ModelManager.WheelTowerModel.EndlessMode); this.GetItem(25)?.SetUIActive(!ModelManager_1.ModelManager.WheelTowerModel.EndlessMode); this.GetSprite(7));
         e = (t?.SetChangeColor(i, t.changeColor); this.GetSprite(26)?.SetUIActive(i); this.GetSprite(27)?.SetUIActive(!i); this.GetTexture(28));
         e?.SetChangeColor(i, e.changeColor), ModelManager_1.ModelManager.WheelTowerModel.ActivityData.ReadRedDot()
     }
@@ -121,6 +123,19 @@ this.vXg]]
         else
             for (; e.length < NORMAL_MODE_TEAM_MAX_NUM;) e.push(void 0);
         return e
+    }
+    a3v()
+    {
+        var e;
+        this.s3v && (e = 0 !== ModelManager_1.ModelManager.WheelTowerModel.GetTotalScore() && ModelManager_1.ModelManager.WheelTowerModel.EndlessMode; this.s3v?.SetUiActive(e), e) && (this.s3v.SetShareActionId(11); this.s3v.SetClickCallBack(() =>
+        {
+            UiManager_1.UiManager.OpenView("PhotoSaveView",
+            {
+                ScreenShot: !1,
+                IsHiddenBattleView: !1,
+                ShareId: 11
+            })
+        }))
     }
     uof()
     {
@@ -138,7 +153,7 @@ this.vXg]]
             this.TeamScrollView?.SelectGridProxy(t);
             var e = this.TeamScrollView.GetItemByIndex(t);
             this.TeamScrollView?.LateScrollTo(e)
-        }), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "WheelTower_RoundSelect_ScoreTitle", t + 1); e = r.GetRoundTotalScore(t); this.GetText(4)?.SetText(e.toString()); i = r.GetTotalScoreLevel(e), [i, r] = (this.qSC(i); r.GetScoreRange(e)); this.GetText(6)?.SetText(r.toString()); e = (e - i) / (r - i); this.GetSprite(7)?.SetFillAmount(e); this.cof(t); this.ZGe(t))
+        }), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "WheelTower_RoundSelect_ScoreTitle", t + 1); e = r.GetRoundTotalScore(t); this.GetText(4)?.SetText(e.toString()); i = r.GetTotalScoreLevel(e), [i, r] = (this.qSC(i); r.GetScoreRange(e)); this.GetText(6)?.SetText(r.toString()); e = (e - i) / (r - i); this.GetSprite(7)?.SetFillAmount(e); this.cof(t); this.ZGe(t); this.a3v())
     }
     qSC(e)
     {

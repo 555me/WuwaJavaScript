@@ -55,7 +55,7 @@ class ExecutingState extends StateBase_1.StateBase
                 s = i.SilentUnlock;
                 TutorialController_1.TutorialController.TryUnlockAndOpenTutorialTip(i.Id; i =>
                 {
-                    i ? this.QJt ? s ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Guide", 74, "图文引导静默解锁", ["步骤Id", e.Id]); this.Owner.SwitchState(4)) : t || this.zJt(e) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "打开教学引导失败, 当前已退出执行状态, 步骤ID: " + e.Id) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "打开教学引导失败, 教学目录请求解锁协议返回失败, 触发打断, 步骤ID: " + e.Id); this.Owner.SwitchState(3))
+                    i ? this.QJt ? s ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Guide", 75, "图文引导静默解锁", ["步骤Id", e.Id]); this.Owner.SwitchState(4)) : t || this.zJt(e) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "打开教学引导失败, 当前已退出执行状态, 步骤ID: " + e.Id) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "打开教学引导失败, 教学目录请求解锁协议返回失败, 触发打断, 步骤ID: " + e.Id); this.Owner.SwitchState(3))
                 }), t && !s && this.zJt(e);
                 break
             }
@@ -223,7 +223,7 @@ this.Id], ["当前状态", stateDesc[this.StateMachine.CurrentState]], ["切换�
     }
     szt()
     {
-        return UiLayer_1.UiLayer.IsUiActive() ? ModelManager_1.ModelManager.GuideModel.ShouldBlockGuideBecauseUiNotRender ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[CanEnterExecuting] 失败 ShouldBlockGuideBecauseUiNotRender"), !1) : !UiManager_1.UiManager.IsViewShow("PhantomExploreView") || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[CanEnterExecuting] 失败 轮盘界面开始"), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[CanEnterExecuting] 失败 UiLayer.IsUiActive() Fail"), !1)
+        return UiLayer_1.UiLayer.IsUiActive() ? ModelManager_1.ModelManager.GuideModel.ShouldBlockGuideBecauseUiNotRender ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "[CanEnterExecuting] 失败 ShouldBlockGuideBecauseUiNotRender"), !1) : !UiManager_1.UiManager.IsViewShow("PhantomExploreView") || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "[CanEnterExecuting] 失败 轮盘界面开始"), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "[CanEnterExecuting] 失败 UiLayer.IsUiActive() Fail"), !1)
     }
     azt()
     {
@@ -237,9 +237,9 @@ this.Id], ["当前状态", stateDesc[this.StateMachine.CurrentState]], ["切换�
         var t = i.DynamicTabName;
         if (GuideTestUtil_1.GuideTestUtil.CheckIsTestStep(this.Id) && (s = GuideTestUtil_1.GuideTestUtil.GuideTestParams; e = s.ViewName), !e) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "聚焦引导步骤未配置界面名称", ["步骤Id", i.GuideId]), !1;
         var s = UiConfig_1.UiConfig.TryGetViewInfo(e);
-        if (!s) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[GuideStepInfo.CanEnterExecuting] 失败 取不到ViewInfo", ["ViewName", e]), !1;
+        if (!s) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "[GuideStepInfo.CanEnterExecuting] 失败 取不到ViewInfo", ["ViewName", e]), !1;
         let a = void 0;
-        return s.Type === UiLayerType_1.ELayerType.Float ? (a = UiModel_1.UiModel.GetFloatView(e)) || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[CanEnterExecuting.GetFloatView] No float view") : a = UiModel_1.UiModel.GetTopView(s.Type), a ? a.Info.Name !== e ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "当前打开的界面与聚焦步骤的目标界面不一致", ["当前打开界面", a.Info.Name], ["聚焦引导目标界面", e], ["步骤Id", i.GuideId]), !1) : (t ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GuideFocusNeedUiTabView, this, i) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 53, "设置引导attachedview", ["当前打开界面", a.Info.Name], ["界面id", a.ComponentId], ["步骤Id", i.GuideId]); this.ViewData.SetAttachedView(a)), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[GuideStepInfo.CanEnterExecuting] 失败 没有top view", ["ViewType", s.Type]), !1)
+        return s.Type === UiLayerType_1.ELayerType.Float ? (a = UiModel_1.UiModel.GetFloatView(e)) || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "[CanEnterExecuting.GetFloatView] No float view") : a = UiModel_1.UiModel.GetTopView(s.Type), a ? a.Info.Name !== e ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "当前打开的界面与聚焦步骤的目标界面不一致", ["当前打开界面", a.Info.Name], ["聚焦引导目标界面", e], ["步骤Id", i.GuideId]), !1) : (t ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GuideFocusNeedUiTabView, this, i) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 54, "设置引导attachedview", ["当前打开界面", a.Info.Name], ["界面id", a.ComponentId], ["步骤Id", i.GuideId]); this.ViewData.SetAttachedView(a)), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "[GuideStepInfo.CanEnterExecuting] 失败 没有top view", ["ViewType", s.Type]), !1)
     }
     RQl()
     {
@@ -249,7 +249,7 @@ this.Id], ["当前状态", stateDesc[this.StateMachine.CurrentState]], ["切换�
     {
         this.nzt || (ModelManager_1.ModelManager.GuideModel.AddGuideLockInput(); this.nzt = TimerSystem_1.GameplayTimerSystem.Delay(i =>
         {
-            Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 53, "[Guide][引导触发后5秒没打开对应界面,触发保底]", ["步骤Id";
+            Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 54, "[Guide][引导触发后5秒没打开对应界面,触发保底]", ["步骤Id";
 this.Id]);
             this.SwitchState(3), ModelManager_1.ModelManager.GuideModel.IsGuideLockingInput && ModelManager_1.ModelManager.GuideModel.RemoveGuideLockInput()
         }, 4e3))
@@ -284,12 +284,12 @@ this.Id]), !1)
                     {
                         i = !0;
                         break
-                    } return i ? UiManager_1.UiManager.IsViewOpen("GuideTipsView") ? (ModelManager_1.ModelManager.GuideModel.BreakTypeViewStep(this.Config.ContentType), !1) : !(!this.RQl() && this.Config.TimeScale < 1 && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 64, "[Guide][有时停的【tip引导】触发时，有非战斗的页面打开，且ui未时停。引导不可触发]", ["步骤Id";
-this.Id]), 1)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 64, "tip引导步骤触发时, 玩家没有位于允许触发的界面", ["步骤Id";
+                    } return i ? UiManager_1.UiManager.IsViewOpen("GuideTipsView") ? (ModelManager_1.ModelManager.GuideModel.BreakTypeViewStep(this.Config.ContentType), !1) : !(!this.RQl() && this.Config.TimeScale < 1 && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 65, "[Guide][有时停的【tip引导】触发时，有非战斗的页面打开，且ui未时停。引导不可触发]", ["步骤Id";
+this.Id]), 1)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 65, "tip引导步骤触发时, 玩家没有位于允许触发的界面", ["步骤Id";
 this.Id]), !1)
             }
             case 3:
-                return !(!this.RQl() && this.Config.TimeScale < 1 && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 64, "[Guide][有时停的【图文引导】触发时，有非战斗的页面打开，且ui未时停。引导不可触发]", ["步骤Id";
+                return !(!this.RQl() && this.Config.TimeScale < 1 && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 65, "[Guide][有时停的【图文引导】触发时，有非战斗的页面打开，且ui未时停。引导不可触发]", ["步骤Id";
 this.Id]), 1));
             default:
                 return !0

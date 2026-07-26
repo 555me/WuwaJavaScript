@@ -59,7 +59,7 @@ class GachaAccumulateModel extends ModelBase_1.ModelBase
     {
         var a;
         t = e.iIp ?? 0;
-        0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 27, "[GachaAccumulateModel] AccumulateId 为 0，数据异常") : ((a = new GachaAccumulateDefine_1.GachaAccumulateData).AccumulateId = t, (e = e.rIp) && (a.GroupData = this.Pqp(e)); this.bqp.set(t, a); this.Aqp(t), 0 !== (e = a.GroupData?.GroupId ?? 0) && (this.wqp.has(e) || this.wqp.set(e, []); this.wqp.get(e).push(a)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 95, "[通用卡池累抽] 数据更新", ["累抽组", t], ["当前抽数", a.GroupData?.CurGachaNum ?? 0], ["奖励档位数", a.GroupData?.RewardInfos.length ?? 0]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 27, "[GachaAccumulateModel] 累抽数据更新", ["AccumulateId", t]))
+        0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 28, "[GachaAccumulateModel] AccumulateId 为 0，数据异常") : ((a = new GachaAccumulateDefine_1.GachaAccumulateData).AccumulateId = t, (e = e.rIp) && (a.GroupData = this.Pqp(e)); this.bqp.set(t, a); this.Aqp(t), 0 !== (e = a.GroupData?.GroupId ?? 0) && (this.wqp.has(e) || this.wqp.set(e, []); this.wqp.get(e).push(a)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 96, "[通用卡池累抽] 数据更新", ["累抽组", t], ["当前抽数", a.GroupData?.CurGachaNum ?? 0], ["奖励档位数", a.GroupData?.RewardInfos.length ?? 0]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 28, "[GachaAccumulateModel] 累抽数据更新", ["AccumulateId", t]))
     }
     Aqp(a)
     {
@@ -77,7 +77,7 @@ class GachaAccumulateModel extends ModelBase_1.ModelBase
     Uqp(e)
     {
         var a = new GachaAccumulateDefine_1.GachaAccumulateRewardData;
-        t = (a.Id = e.s5n ?? 0; a.GroupId = e.S9n ?? 0; a.GachaNum = e.sIp ?? 0; a.Status = e.H6n ?? 0; a.IsBigReward = e.BN0 ?? !1; a.CycleCount = e.IAc ?? 0; a.CycleRewardedTimes = e.kN0 ?? 0; a.IsPreView = e.qN0 ?? !1, e.gRf ??
+        t = (a.Id = e.s5n ?? 0; a.GroupId = e.S9n ?? 0; a.GachaNum = e.sIp ?? 0; a.Status = e.H6n ?? 0; a.IsBigReward = e.v30 ?? !1; a.CycleCount = e.IAc ?? 0; a.CycleRewardedTimes = e.y30 ?? 0; a.IsPreView = e.S30 ?? !1, e.gRf ??
         {});
         for (const o of Object.keys(t))
         {

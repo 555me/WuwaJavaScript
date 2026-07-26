@@ -31,7 +31,7 @@ this.kqe]]
     }
     get Level()
     {
-        return 0 === this.yq && Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJokerSelectRoleItem获取LevelId为0");
+        return 0 === this.yq && Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "GuessJokerSelectRoleItem获取LevelId为0");
         this.yq
     }
     Refresh(e, t, r)

@@ -22,8 +22,23 @@ exports.mailParamHandlerMapDefine = new Map([["iconId",
 {
     Handler: (e, a) =>
     {
+        var a = a.split("/").map(e => e.trim()).filter(e => 0 < e.length);
+        r = Number(a[0]);
+        !isNaN(r) && 0 < r && e.SetShowSubContentJumpId(r), 1 < a.length && (r = Number(a[1]), isNaN(r) || e.SetShowSubContentJumpParam(r)), 2 < a.length && (r = Number(a[2]), isNaN(r) || e.SetShowSubContentJumpParam2(r))
+    }
+}], ["jumpParam",
+{
+    Handler: (e, a) =>
+    {
         a = Number(a);
-        isNaN(a) || e.SetShowSubContentJumpId(a)
+        isNaN(a) || e.SetShowSubContentJumpParam(a)
+    }
+}], ["jumpParam2",
+{
+    Handler: (e, a) =>
+    {
+        a = Number(a);
+        isNaN(a) || e.SetShowSubContentJumpParam2(a)
     }
 }], ["url",
 {

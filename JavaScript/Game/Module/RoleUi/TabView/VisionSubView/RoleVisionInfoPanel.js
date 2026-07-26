@@ -39,7 +39,7 @@ class RoleVisionInfoPanel extends UiPanelBase_1.UiPanelBase
                 ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView()
             }), i.FunctionMap.set(2, () =>
             {
-                ControllerHolder_1.ControllerHolder.PhantomBattleController.SendPhantomAutoPutRequest(e.GetRoleId(), t), ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView(), UiManager_1.UiManager.CloseView("VisionRecommendView")
+                ControllerHolder_1.ControllerHolder.PhantomBattleController.SendPhantomAutoPutRequest(e.GetRoleId(), t), ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView(), UiManager_1.UiManager.CloseView("VisionNewRecommendView")
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)
         };
         this.HCo = () =>
@@ -48,7 +48,7 @@ class RoleVisionInfoPanel extends UiPanelBase_1.UiPanelBase
                 RoleId: this.d1o.GetCurSelectRoleId(),
                 IsFromRoleDev: !1
             };
-            UiManager_1.UiManager.OpenView("VisionRecommendView", e)
+            UiManager_1.UiManager.OpenView("VisionNewRecommendView", e)
         };
         this.D3e = () =>
         {

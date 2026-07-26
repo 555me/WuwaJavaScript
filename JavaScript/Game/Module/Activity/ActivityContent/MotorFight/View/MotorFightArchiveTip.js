@@ -47,7 +47,7 @@ this.sMg]]
         this.CNe = ActivityControllerHolder_1.ActivityControllerHolder.MotorFightController.GetMotorFightActivityData();
         var i;
         t = this.CNe.GetLastSavedLevelData();
-        t ? (this.nMg = t.gG_; i = this.CNe.GetLevelDataById(this.nMg); i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.LevelName); this.GetText(2)?.SetText(i); i = MathUtils_1.MathUtils.LongToNumber(t.fAs); i = TimeUtil_1.TimeUtil.GetTimeDataFormatWithHour(i); this.GetText(3)?.SetText(i); this.GetText(4)?.SetText(t.SMs.toString())) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 71, "摩托战斗存档数据不存在")
+        t ? (this.nMg = t.gG_; i = this.CNe.GetLevelDataById(this.nMg); i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i.LevelName); this.GetText(2)?.SetText(i); i = MathUtils_1.MathUtils.LongToNumber(t.fAs); i = TimeUtil_1.TimeUtil.GetTimeDataFormatWithHour(i); this.GetText(3)?.SetText(i); this.GetText(4)?.SetText(t.SMs.toString())) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 72, "摩托战斗存档数据不存在")
     }
 }
 exports.MotorFightArchiveTip = MotorFightArchiveTip;

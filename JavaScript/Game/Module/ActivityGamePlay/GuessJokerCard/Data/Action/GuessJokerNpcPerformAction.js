@@ -21,8 +21,8 @@ class GuessJokerNpcPerformAction extends GuessJokerActionBase_1.GuessJokerAction
         this.ac = 0;
         this.Aag = e =>
         {
-            e !== this.ac ? Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "OnGuessJokerFinishPokerPerformAction state is not match", ["notify state", e], ["this.State";
-this.ac]) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 78, "OnGuessJokerFinishPokerPerformAction!!"); this.Done = !0)
+            e !== this.ac ? Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "OnGuessJokerFinishPokerPerformAction state is not match", ["notify state", e], ["this.State";
+this.ac]) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 79, "OnGuessJokerFinishPokerPerformAction!!"); this.Done = !0)
         };
         this.tLf = e;
         this.iLf = s;

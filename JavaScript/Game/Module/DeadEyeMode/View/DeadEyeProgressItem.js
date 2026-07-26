@@ -34,7 +34,7 @@ class DeadEyeProgressItem extends UiPanelBase_1.UiPanelBase
             this.tzm(e.CurrentEnergy);
             this.CT1 = t === e.CurrentEnergy ? LERP_TIME : 0;
             this.ezm = this.JYm.GetValue();
-            this._lf(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DeadEye", 18, "Progress:OnLockedTarget", ["oldEnergy", t], ["ReduceSliderLerpStartValue";
+            this._lf(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DeadEye", 19, "Progress:OnLockedTarget", ["oldEnergy", t], ["ReduceSliderLerpStartValue";
 this.ezm], ["curEnergy", e.CurrentEnergy])
         }
     }

@@ -49,7 +49,7 @@ class EnrichmentAreaPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondary
     HandleTrack()
     {
         var r = this.LayoutContext.MarkItem;
-        r && (this.CheckAndShowCrossMapTips(r), MapLogger_1.MapLogger.Debug(63, "[地图系统]->追踪", ["markId", r.MarkId], ["IsTracked", r.IsTracked]), MapController_1.MapController.RequestTrackMapMark(
+        r && (this.CheckAndShowCrossMapTips(r), MapLogger_1.MapLogger.Debug(64, "[地图系统]->追踪", ["markId", r.MarkId], ["IsTracked", r.IsTracked]), MapController_1.MapController.RequestTrackMapMark(
         {
             MarkType: r.MarkType,
             MarkId: r.MarkId,

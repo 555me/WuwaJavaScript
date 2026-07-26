@@ -16,8 +16,8 @@ class SheriffMainConclusionInfo extends GridProxyAbstract_1.GridProxyAbstract
     {
         super();
         this.Proxy = i;
-        this.LT0 = void 0;
-        this.wT0 = () => new SheriffConclusionClueInfo
+        this.nR0 = void 0;
+        this.sR0 = () => new SheriffConclusionClueInfo
     }
     OnRegisterComponent()
     {
@@ -25,7 +25,7 @@ class SheriffMainConclusionInfo extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnStart()
     {
-        this.LT0 = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2); this.wT0)
+        this.nR0 = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2); this.sR0)
     }
     Refresh(i, e, t)
     {
@@ -34,7 +34,7 @@ class SheriffMainConclusionInfo extends GridProxyAbstract_1.GridProxyAbstract
         r = PublicUtil_1.PublicUtil.GetConfigTextByKey(`ReasoningQuestion_${r.Id}_QuestionDesc`);
         i = this.Proxy.GetQuestionList().indexOf(i);
         r = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "Inference_Desc_" + (27 + i), r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), s); this.Proxy.GetClueRecords(i));
-        this.LT0.RefreshByData(r, void 0, !0)
+        this.nR0.RefreshByData(r, void 0, !0)
     }
 }
 exports.SheriffMainConclusionInfo = SheriffMainConclusionInfo;

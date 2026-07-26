@@ -50,7 +50,7 @@ let SceneItemTimeStopMachineComponent = SceneItemTimeStopMachineComponent_1 = cl
         this.bJa = !1;
         this.g_n = (e, t) =>
         {
-            e !== this.A1r && this.bJa ? (this.bJa = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 31, "[结束时停]"); this.JMn()) : e !== this.A1r || this.bJa || (this.bJa = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 31, "[开始时停]"); this.zMn())
+            e !== this.A1r && this.bJa ? (this.bJa = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 32, "[结束时停]"); this.JMn()) : e !== this.A1r || this.bJa || (this.bJa = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 32, "[开始时停]"); this.zMn())
         };
         this.Fm = (e, t) =>
         {

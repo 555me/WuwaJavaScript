@@ -1,13 +1,13 @@
 "use strict";
-var __decorate = this && this.__decorate || function (e, r, t, i)
+var __decorate = this && this.__decorate || function (e, t, i, r)
 {
-    var n;
-    o = arguments.length;
-    s = o < 3 ? r : null === i ? i = Object.getOwnPropertyDescriptor(r, t) : i;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) s = Reflect.decorate(e, r, t, i);
+    var o;
+    a = arguments.length;
+    n = a < 3 ? t : null === r ? r = Object.getOwnPropertyDescriptor(t, i) : r;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(e, t, i, r);
     else
-        for (var h = e.length - 1; 0 <= h; h--)(n = e[h]) && (s = (o < 3 ? n(s) : 3 < o ? n(r, t, s) : n(r, t)) || s);
-    return 3 < o && s && Object.defineProperty(r, t, s), s
+        for (var _ = e.length - 1; 0 <= _; _--)(o = e[_]) && (n = (a < 3 ? o(n) : 3 < a ? o(t, i, n) : o(t, i)) || n);
+    return 3 < a && n && Object.defineProperty(t, i, n), n
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -18,16 +18,53 @@ const RegisterComponent_1 = require("../../../../../Core/Entity/RegisterComponen
 ModelManager_1 = require("../../../../Manager/ModelManager");
 BaseVehiclePerformComponent_1 = require("../../../Vehicle/Common/BaseVehiclePerformComponent");
 VehicleConfig_1 = require("../../../Vehicle/Common/VehicleConfig");
+NpcVehicleRiderController_1 = require("../Controller/NpcVehicleRiderController");
 let NpcVehiclePerformComponent = class NpcVehiclePerformComponent extends BaseVehiclePerformComponent_1.BaseVehiclePerformComponent
 {
     constructor()
     {
         super(...arguments);
-        this.ActorComp = void 0
+        this.ActorComp = void 0;
+        this.tty = new Map([[!1,
+        {
+            Left: "/Game/Aki/Character/NPC/AlienNPC/Level_A/SA1MuNiuLiuMa/CommonAnim/Montage/Gameplay_Horse_Ride_Up_Left_MaleM_Montage.Gameplay_Horse_Ride_Up_Left_MaleM_Montage",
+            Right: "/Game/Aki/Character/NPC/AlienNPC/Level_A/SA1MuNiuLiuMa/CommonAnim/Montage/Gameplay_Horse_Ride_Up_Right_MaleM_Montage.Gameplay_Horse_Ride_Up_Right_MaleM_Montage"
+        }], [!0,
+        {
+            Left: "/Game/Aki/Character/NPC/AlienNPC/Level_A/SA1MuNiuLiuMa/CommonAnim/Montage/Gameplay_Horse_Ride_Up_Left_FemaleM_Montage.Gameplay_Horse_Ride_Up_Left_FemaleM_Montage",
+            Right: "/Game/Aki/Character/NPC/AlienNPC/Level_A/SA1MuNiuLiuMa/CommonAnim/Montage/Gameplay_Horse_Ride_Up_Right_FemaleM_Montage.Gameplay_Horse_Ride_Up_Right_FemaleM_Montage"
+        }]]);
+        this.ity = new Map([[!1,
+        {
+            Left: "/Game/Aki/Character/NPC/AlienNPC/Level_A/SA1MuNiuLiuMa/CommonAnim/Montage/Gameplay_Horse_Ride_Down_Left_MaleM_Montage.Gameplay_Horse_Ride_Down_Left_MaleM_Montage",
+            Right: "/Game/Aki/Character/NPC/AlienNPC/Level_A/SA1MuNiuLiuMa/CommonAnim/Montage/Gameplay_Horse_Ride_Down_Right_MaleM_Montage.Gameplay_Horse_Ride_Down_Right_MaleM_Montage"
+        }], [!0,
+        {
+            Left: "/Game/Aki/Character/NPC/AlienNPC/Level_A/SA1MuNiuLiuMa/CommonAnim/Montage/Gameplay_Horse_Ride_Down_Left_FemaleM.Gameplay_Horse_Ride_Down_Left_FemaleM",
+            Right: "/Game/Aki/Character/NPC/AlienNPC/Level_A/SA1MuNiuLiuMa/CommonAnim/Montage/Gameplay_Horse_Ride_Down_Right_FemaleM_Montage.Gameplay_Horse_Ride_Down_Right_FemaleM_Montage"
+        }]])
+    }
+    GetEnterVehicleHorseMontage(e, t)
+    {
+        t = this.tty.get(t);
+        return t ? 1 === e ? t.Right : t.Left : ""
+    }
+    GetLeaveVehicleHorseMontage(e, t)
+    {
+        t = this.ity.get(t);
+        return t ? 1 === e ? t.Right : t.Left : ""
     }
     OnStart()
     {
         return !!super.OnStart() && (this.ActorComp = this.Entity.GetComponent(3); this.CanBeenManipulated = !1, !!this.InitVehicleConfig())
+    }
+    OnPostActivate()
+    {
+        super.OnPostActivate(), NpcVehicleRiderController_1.NpcVehicleRiderController.TryRegisterNpcVehicle(this.Entity)
+    }
+    OnEnd()
+    {
+        return !!super.OnEnd() && (NpcVehicleRiderController_1.NpcVehicleRiderController.TryUnregisterNpcVehicle(this.Entity), !0)
     }
     InitVehicleConfig()
     {
@@ -36,54 +73,54 @@ let NpcVehiclePerformComponent = class NpcVehiclePerformComponent extends BaseVe
         this.ConfigInternal = this.Config.DeepCopy();
         this.Config.Init()
     }
-    TryEnter(e, r)
+    TryEnter(e, t)
     {
-        return "Thunderbird" === this.VehicleType ? super.TryEnter(e, r) : !!this.EnterConditionCheck(e, r) && (this.Enter(e, r), !0)
+        return "Thunderbird" === this.VehicleType ? super.TryEnter(e, t) : !!this.EnterConditionCheck(e, t) && (this.Enter(e, t), !0)
     }
-    TryEnterAtOnce(e, r; t = 0, i)
+    TryEnterAtOnce(e, t; i = 0, r)
     {
-        return this.EnterConditionCheck(e, r) ? (this.Enter(e, r), BaseVehiclePerformComponent_1.ALWAYS_SUCCESS_VEHICLE_PREPERFORM_HANDLE) : 0
+        return this.EnterConditionCheck(e, t) ? (this.Enter(e, t), BaseVehiclePerformComponent_1.ALWAYS_SUCCESS_VEHICLE_PREPERFORM_HANDLE) : 0
     }
-    Enter(e, r; t = !1)
+    Enter(e, t; i = !1)
     {
         if ("Thunderbird" !== this.VehicleType)
         {
-            var i = e.GetComponent(0);
-            if (i?.IsRole())
+            var r = e.GetComponent(0);
+            if (r?.IsRole())
             {
-                var n = ModelManager_1.ModelManager.VehicleModel.GetPlayerVehicleData(i.GetPlayerId());
-                if (!n) return;
-                n = n.DeepCopy();
-                n.EntityCreatureId = i.GetCreatureDataId();
-                n.VehicleCreatureId = this.ActorComp.CreatureData.GetCreatureDataId();
-                n.Seat = r, ModelManager_1.ModelManager.VehicleModel.UpdatePlayerVehicleData(n)
+                var o = ModelManager_1.ModelManager.VehicleModel.GetPlayerVehicleData(r.GetPlayerId());
+                if (!o) return;
+                o = o.DeepCopy();
+                o.EntityCreatureId = r.GetCreatureDataId();
+                o.VehicleCreatureId = this.ActorComp.CreatureData.GetCreatureDataId();
+                o.Seat = t, ModelManager_1.ModelManager.VehicleModel.UpdatePlayerVehicleData(o)
             }
         }
-        super.Enter(e, r, t)
+        super.Enter(e, t, i)
     }
-    TryLeave(e; r = 0)
+    TryLeave(e; t = 0)
     {
-        return "Thunderbird" === this.VehicleType ? super.TryLeave(e, r) : !!this.LeaveConditionCheck(e) && (this.Leave(e, r), !0)
+        return "Thunderbird" === this.VehicleType ? super.TryLeave(e, t) : !!this.LeaveConditionCheck(e) && (this.Leave(e, t), !0)
     }
-    TryLeaveAtOnce(e; r = 0, t, i)
+    TryLeaveAtOnce(e; t = 0, i, r)
     {
-        return this.LeaveConditionCheck(e) ? (this.Leave(e, r), BaseVehiclePerformComponent_1.ALWAYS_SUCCESS_VEHICLE_PREPERFORM_HANDLE) : 0
+        return this.LeaveConditionCheck(e) ? (this.Leave(e, t), BaseVehiclePerformComponent_1.ALWAYS_SUCCESS_VEHICLE_PREPERFORM_HANDLE) : 0
     }
-    Leave(e; r = 0; t = !1)
+    Leave(e; t = 0; i = !1)
     {
         if ("Thunderbird" !== this.VehicleType)
         {
-            var i = e.GetComponent(0);
-            if (i?.IsRole())
+            var r = e.GetComponent(0);
+            if (r?.IsRole())
             {
-                i = ModelManager_1.ModelManager.VehicleModel.GetPlayerVehicleData(i.GetPlayerId());
-                if (!i) return;
-                i = i.DeepCopy();
-                i.VehicleCreatureId = 0;
-                i.ExitType = r, ModelManager_1.ModelManager.VehicleModel.UpdatePlayerVehicleData(i)
+                r = ModelManager_1.ModelManager.VehicleModel.GetPlayerVehicleData(r.GetPlayerId());
+                if (!r) return;
+                r = r.DeepCopy();
+                r.VehicleCreatureId = 0;
+                r.ExitType = t, ModelManager_1.ModelManager.VehicleModel.UpdatePlayerVehicleData(r)
             }
         }
-        super.Leave(e, r, t)
+        super.Leave(e, t, i)
     }
     GetVehicleVelocity(e)
     {

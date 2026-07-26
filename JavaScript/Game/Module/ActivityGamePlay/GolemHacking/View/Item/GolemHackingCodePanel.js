@@ -30,7 +30,7 @@ class GolemHackingCodePanel extends UiPanelBase_1.UiPanelBase
         this.BarLayout = void 0;
         this.InputLayout = void 0;
         this.BarAnimCount = -1;
-        this.Mtv = 0;
+        this.uiv = 0;
         this.XL1 = () =>
         {
             var e = this.Proxy.GetHelpTipsInfo();
@@ -39,7 +39,7 @@ class GolemHackingCodePanel extends UiPanelBase_1.UiPanelBase
         this.vXu = () =>
         {
             var e = Time_1.Time.Now;
-            e - this.Mtv < RESET_COOLDOWN || (this.Mtv = e; this.Proxy.Reset())
+            e - this.uiv < RESET_COOLDOWN || (this.uiv = e; this.Proxy.Reset())
         };
         this.$cp = (e, i) =>
         {
@@ -63,7 +63,7 @@ class GolemHackingCodePanel extends UiPanelBase_1.UiPanelBase
             this.GetTexture(1)?.SetAnchorOffsetX(SCAN_START);
             for (const e of this.CodeLayout.GetLayoutItemList()) e.OnMatrixUnHover()
         };
-        this.G$p = () =>
+        this.H$p = () =>
         {
             -1 !== this.BarAnimCount && (this.BarAnimCount--; 0 === this.BarAnimCount) && (this.Proxy.OnOneTurnEndAfterAnim(), UiLayer_1.UiLayer.SetShowNormalMaskLayer(!1); this.BarAnimCount = -1)
         };
@@ -78,12 +78,12 @@ class GolemHackingCodePanel extends UiPanelBase_1.UiPanelBase
         this.zcp = () =>
         {
             var e = new GolemHackingCodeKeyBarItem_1.GolemHackingCodeKeyBarItem;
-            return e.OnAnimEndCallback = this.G$p, e
+            return e.OnAnimEndCallback = this.H$p, e
         };
         this.Jcp = () =>
         {
             var e = new GolemHackingCodeInputItem_1.GolemHackingCodeInputItem;
-            return e.OnBarAnimEnd = this.G$p, e
+            return e.OnBarAnimEnd = this.H$p, e
         }
     }
     OnRegisterComponent()

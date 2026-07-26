@@ -153,7 +153,8 @@ class BattleUiModel extends ModelBase_1.ModelBase
         this.GuestEffect = !1;
         this.gH1 = void 0;
         this.CH1 = void 0;
-        this.pJ1 = new Map
+        this.pJ1 = new Map;
+        this.TopPanelHooks = []
     }
     OnInit()
     {
@@ -497,12 +498,12 @@ class BattleUiModel extends ModelBase_1.ModelBase
     SetMissionViewData(t, e)
     {
         var i, s;
-        this._$1 ? e ? (this._$1.set(t, e); 0 === e.DataSource && (i = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(e.Id)) && (i.IsPendingDestroy = !0)) : ((i = this._$1.get(t)) && 0 === i.DataSource && (s = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(i.Id)) && (s.IsPendingDestroy = !1, ModelManager_1.ModelManager.GeneralLogicTreeModel.TryToRemovePendingDestroy(i.Id)); this._$1.delete(t)) : Log_1.Log.CheckError() && Log_1.Log.Error("BattleUiSet", 18, "BattleUiModel.SetMissionViewData 失败, MissionViewData还未初始化", ["viewType", t], ["showData", e])
+        this._$1 ? e ? (this._$1.set(t, e); 0 === e.DataSource && (i = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(e.Id)) && (i.IsPendingDestroy = !0)) : ((i = this._$1.get(t)) && 0 === i.DataSource && (s = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(i.Id)) && (s.IsPendingDestroy = !1, ModelManager_1.ModelManager.GeneralLogicTreeModel.TryToRemovePendingDestroy(i.Id)); this._$1.delete(t)) : Log_1.Log.CheckError() && Log_1.Log.Error("BattleUiSet", 19, "BattleUiModel.SetMissionViewData 失败, MissionViewData还未初始化", ["viewType", t], ["showData", e])
     }
     spm(t)
     {
         var e;
-        void 0 === t ? this.opm = this.apm() : (e = this.GetRuleById(t)) ? this.opm = e : (Log_1.Log.CheckError() && Log_1.Log.Error("BattleUiSet", 78, "设置追踪显示规则失败，规则id不存在", ["ruleId", t]); this.opm = this.apm())
+        void 0 === t ? this.opm = this.apm() : (e = this.GetRuleById(t)) ? this.opm = e : (Log_1.Log.CheckError() && Log_1.Log.Error("BattleUiSet", 79, "设置追踪显示规则失败，规则id不存在", ["ruleId", t]); this.opm = this.apm())
     }
     apm()
     {
@@ -517,7 +518,7 @@ class BattleUiModel extends ModelBase_1.ModelBase
             if (e.Id === t)
             {
                 if (e.Enabled) return e;
-                Log_1.Log.CheckError() && Log_1.Log.Error("BattleUiSet", 78, "追踪显示规则未激活", ["ruleId", t])
+                Log_1.Log.CheckError() && Log_1.Log.Error("BattleUiSet", 79, "追踪显示规则未激活", ["ruleId", t])
             }
     }
     GetAllRule()
@@ -532,7 +533,7 @@ class BattleUiModel extends ModelBase_1.ModelBase
     {
         var i;
         s = t ? this.GetRuleById(t) : this.apm();
-        s ? s.Id === this.opm.Id ? Log_1.Log.CheckError() && Log_1.Log.Error("BattleUiSet", 78, "追踪显示规则相同，无需更新", ["ruleId", t]) : (i = this.GetAllMissionViewData(); this.spm(s.Id), e && this.hpm(i)) : Log_1.Log.CheckError() && Log_1.Log.Error("BattleUiSet", 78, "追踪显示规则不存在", ["ruleId", t])
+        s ? s.Id === this.opm.Id ? Log_1.Log.CheckError() && Log_1.Log.Error("BattleUiSet", 79, "追踪显示规则相同，无需更新", ["ruleId", t]) : (i = this.GetAllMissionViewData(); this.spm(s.Id), e && this.hpm(i)) : Log_1.Log.CheckError() && Log_1.Log.Error("BattleUiSet", 79, "追踪显示规则不存在", ["ruleId", t])
     }
     hpm(t)
     {
@@ -560,7 +561,7 @@ class BattleUiModel extends ModelBase_1.ModelBase
     }
     RemoveGuest(t)
     {
-        0 !== this.GuestId && (this.GuestId !== t ? Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 26, "GuestId不匹配，移除失败", ["guestId", t], ["curGuestId";
+        0 !== this.GuestId && (this.GuestId !== t ? Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 27, "GuestId不匹配，移除失败", ["guestId", t], ["curGuestId";
 this.GuestId]) : (this.GuestId = 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshGuest)))
     }
     InitHeadIconEnergyBarConfig()
@@ -600,7 +601,8 @@ this.GuestId]) : (this.GuestId = 0, EventSystem_1.EventSystem.Emit(EventDefine_1
         if (e !== i) switch (this.pJ1.set(t, e), t)
         {
             case 0:
-                e ? UiManager_1.UiManager.OpenView("RailSlideView") : UiManager_1.UiManager.CloseView("RailSlideView");
+                var s = this.vXe?.GameplayTagComponent?.HasTag(-1208622587) ?? !1;
+                e ? s ? UiManager_1.UiManager.OpenView("SwordControlFlightView") : UiManager_1.UiManager.OpenView("RailSlideView") : (UiManager_1.UiManager.IsViewOpen("SwordControlFlightView") && UiManager_1.UiManager.CloseView("SwordControlFlightView"), UiManager_1.UiManager.IsViewOpen("RailSlideView") && UiManager_1.UiManager.CloseView("RailSlideView"));
                 break;
             case 2:
                 e ? UiManager_1.UiManager.OpenView("MotorcycleRailMoveView") : UiManager_1.UiManager.CloseView("MotorcycleRailMoveView");
@@ -679,6 +681,15 @@ this.GuestId]) : (this.GuestId = 0, EventSystem_1.EventSystem.Emit(EventDefine_1
     SetCount(t, e)
     {
         this._jd.set(t, e)
+    }
+    RegisterTopPanelHook(t)
+    {
+        this.TopPanelHooks.includes(t) || this.TopPanelHooks.push(t)
+    }
+    UnregisterTopPanelHook(t)
+    {
+        t = this.TopPanelHooks.indexOf(t); -
+        1 !== t && this.TopPanelHooks.splice(t, 1)
     }
     TestAwait()
     {

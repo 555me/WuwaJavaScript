@@ -37,7 +37,7 @@ class EventVolumeInfo
             Actor: this.Owner,
             TransitionDuration: 2e3,
             TransitionFadeCurve: 5
-        }), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[RoleAudioVolumeInfo] 更新RTPC设置", ["EntityId", e.EntityId], ["RoleId", e.RoleId], ["Dist", Math.sqrt(e.GetDistSquared())], ["Volume", o])
+        }), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 43, "[RoleAudioVolumeInfo] 更新RTPC设置", ["EntityId", e.EntityId], ["RoleId", e.RoleId], ["Dist", Math.sqrt(e.GetDistSquared())], ["Volume", o])
     }
 }
 class RoleVolumeInfo
@@ -149,7 +149,7 @@ class RoleVolumeMapInfo
             }
             if (this.LastPlayEntityId !== this.CurrentPlayEntityId)
             {
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[RoleAudioVolumeInfo] 当前优先播放角色切换", ["优先实体ID";
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[RoleAudioVolumeInfo] 当前优先播放角色切换", ["优先实体ID";
 this.CurrentPlayEntityId], ["优先范围";
 2 === o ? "内圈" : "外圈"], ["有音乐的角色数量", t.length]);
                 for (const u of this.RoleVolumeMap) u[1].SetPlayEvent(u[0] === this.CurrentPlayEntityId);
@@ -165,7 +165,7 @@ this.CurrentPlayEntityId], ["优先范围";
             var o = e.Entity?.GetComponent(3);
             o && this.TeamEntityIdList.push(o.Entity.Id)
         }
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[RoleAudioVolumeInfo] 维护当前队伍实体ID列表", ["TeamEntityIdList";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[RoleAudioVolumeInfo] 维护当前队伍实体ID列表", ["TeamEntityIdList";
 this.TeamEntityIdList])
     }
     MaintainMapData()
@@ -188,12 +188,12 @@ this.TeamEntityIdList])
         this.RoleVolumeMap.get(o)?.RemoveEvent(e);
         this.RoleVolumeMap.get(o)?.Empty() && TimerSystem_1.TimerSystem.Delay(() =>
         {
-            this.RoleVolumeMap?.has(o) && (this.RoleVolumeMap.get(o)?.Empty() ? (this.RoleVolumeMap.delete(o); this.CurrentPlayEntityId === o && (this.LastPlayEntityId = -1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[RoleAudioVolumeInfo] 音乐播放完成，移除Map数据", ["EntityId", o])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[RoleAudioVolumeInfo] 音乐播放完成，在保护时间内又新增了音乐播放，不移除Map数据", ["EntityId", o]))
+            this.RoleVolumeMap?.has(o) && (this.RoleVolumeMap.get(o)?.Empty() ? (this.RoleVolumeMap.delete(o); this.CurrentPlayEntityId === o && (this.LastPlayEntityId = -1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[RoleAudioVolumeInfo] 音乐播放完成，移除Map数据", ["EntityId", o])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[RoleAudioVolumeInfo] 音乐播放完成，在保护时间内又新增了音乐播放，不移除Map数据", ["EntityId", o]))
         }, RoleAudioVolumeInfo.DelayTime)
     }
     AQc(o, e)
     {
-        return this.RoleVolumeMap.has(o) || (this.RoleVolumeMap.set(o, new RoleVolumeInfo(e, o)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[RoleAudioVolumeInfo] 初始化RoleVolumeInfo", ["roleId", e], ["entityId", o]));
+        return this.RoleVolumeMap.has(o) || (this.RoleVolumeMap.set(o, new RoleVolumeInfo(e, o)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[RoleAudioVolumeInfo] 初始化RoleVolumeInfo", ["roleId", e], ["entityId", o]));
         this.RoleVolumeMap.get(o)
     }
     Empty()
@@ -221,7 +221,7 @@ class RoleAudioVolumeInfo
         t = (RoleAudioVolumeInfo.SplitDistanceSquared = e * e; RoleAudioVolumeInfo.DelayTime = CommonParamById_1.configCommonParamById.GetIntConfig("BgmDelayTime"); RoleAudioVolumeInfo.CorrectionRatio = CommonParamById_1.configCommonParamById.GetFloatConfig("BgmCorrectionRatio"), CommonParamById_1.configCommonParamById.GetStringArrayConfig("BgmCheckEventList"));
         if (t && 0 < t.length)
             for (const i of t) RoleAudioVolumeInfo.CheckEventList.push(i);
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[RoleAudioVolumeInfo] 初始化", ["BgmMaxDistance", o], ["BgmSplitDistance", e], ["BgmDelayTime", RoleAudioVolumeInfo.DelayTime], ["BgmCorrectionRatio", RoleAudioVolumeInfo.CorrectionRatio], ["BgmCheckEventList", RoleAudioVolumeInfo.CheckEventList]), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam; this.dLe)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[RoleAudioVolumeInfo] 初始化", ["BgmMaxDistance", o], ["BgmSplitDistance", e], ["BgmDelayTime", RoleAudioVolumeInfo.DelayTime], ["BgmCorrectionRatio", RoleAudioVolumeInfo.CorrectionRatio], ["BgmCheckEventList", RoleAudioVolumeInfo.CheckEventList]), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam; this.dLe)
     }
     Clear()
     {
@@ -247,10 +247,10 @@ class RoleAudioVolumeInfo
                 CallbackMask: 1,
                 CallbackHandler: (o, e) =>
                 {
-                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[RoleAudioVolumeInfo] 音乐播放完成回调", ["EntityId", r], ["RoleId", l], ["Handle", n], ["Event", t]);
+                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[RoleAudioVolumeInfo] 音乐播放完成回调", ["EntityId", r], ["RoleId", l], ["Handle", n], ["Event", t]);
                     this.PQc.RemoveEvent(r, n)
                 }
-            }); this.PQc.AddEvent(r, l, n, t, o); i = !0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[RoleAudioVolumeInfo] 开始播放具有音量调节的音乐", ["EntityId", r], ["RoleId", l], ["Handle", n], ["Event", t])
+            }); this.PQc.AddEvent(r, l, n, t, o); i = !0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 43, "[RoleAudioVolumeInfo] 开始播放具有音量调节的音乐", ["EntityId", r], ["RoleId", l], ["Handle", n], ["Event", t])
         }
         return n = i ? n : AudioSystem_1.AudioSystem.PostEvent(t, e)
     }

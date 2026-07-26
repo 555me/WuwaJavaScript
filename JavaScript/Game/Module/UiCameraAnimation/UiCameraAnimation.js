@@ -63,9 +63,9 @@ class UiCameraAnimation
     }
     PlayUiCameraAnimation(i, t, s)
     {
-        this.ResetUiCameraBlendAnimation(), t.CanApplyAnimationHandle() ? this.MAo(i, s, t) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "播放界面摄像机动画------开始", ["fromHandleName", i.ToString()], ["toHandleName", t.ToString()], ["blendDataName", s], ["timeLength";
-this.uAo]); this.eAo.Deactivate(), UiCameraAnimationManager_1.UiCameraAnimationManager.UiCameraSpringStructure.SetCameraActorRelativeLocation(Vector_1.Vector.ZeroVectorDouble); this.eAo.SetWidgetCameraAttachToAnimationActor(); this.uAo <= 0 ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "播放界面摄像机动画时间<=0，会立马结束动画", ["timeLength";
-this.uAo]); this.EAo()) : (this.SAo(); this.yAo(this.tAo.LevelSequence; this.tAo.PlayRate; this.tAo.bReverse))) : Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "刷新动画数据失败", ["fromHandleName", i.ToString()], ["toHandleName", t.ToString()], ["blendDataName", s]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "无法播放镜头动画：原因是找不到对应插槽或骨骼模型为空", ["toHandleData", t.ToString()])
+        this.ResetUiCameraBlendAnimation(), t.CanApplyAnimationHandle() ? this.MAo(i, s, t) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "播放界面摄像机动画------开始", ["fromHandleName", i.ToString()], ["toHandleName", t.ToString()], ["blendDataName", s], ["timeLength";
+this.uAo]); this.eAo.Deactivate(), UiCameraAnimationManager_1.UiCameraAnimationManager.UiCameraSpringStructure.SetCameraActorRelativeLocation(Vector_1.Vector.ZeroVectorDouble); this.eAo.SetWidgetCameraAttachToAnimationActor(); this.uAo <= 0 ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "播放界面摄像机动画时间<=0，会立马结束动画", ["timeLength";
+this.uAo]); this.EAo()) : (this.SAo(); this.yAo(this.tAo.LevelSequence; this.tAo.PlayRate; this.tAo.bReverse))) : Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "刷新动画数据失败", ["fromHandleName", i.ToString()], ["toHandleName", t.ToString()], ["blendDataName", s]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "无法播放镜头动画：原因是找不到对应插槽或骨骼模型为空", ["toHandleData", t.ToString()])
     }
     MAo(i, t, s)
     {
@@ -90,7 +90,7 @@ this.uAo]); this.EAo()) : (this.SAo(); this.yAo(this.tAo.LevelSequence; this.tAo
     StopUiCameraAnimation()
     {
         var i;
-        this.dAo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "播放界面摄像机动画------停止", ["fromHandleName";
+        this.dAo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "播放界面摄像机动画------停止", ["fromHandleName";
 this.mAo?.ToString()], ["toHandleName";
 this.dAo?.ToString()]); this.cAo && (i = {
             FinishType: 1,
@@ -101,7 +101,7 @@ this.dAo?.ToString()]); this.cAo && (i = {
     EAo()
     {
         var i;
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "播放界面摄像机动画------完成", ["fromHandleName";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "播放界面摄像机动画------完成", ["fromHandleName";
 this.mAo.ToString()], ["toHandleName";
 this.dAo?.ToString()]);
         this.cAo && (i = {

@@ -14,7 +14,7 @@ class FlagChallengeUtils
     {
         a = "" + a + n;
         n = FlagChallengeDefine_1.flagChallengeStyleRes[e][a];
-        return n || (Log_1.Log.CheckError() && Log_1.Log.Error("FlagChallenge", 97, "未定义的资源", ["style", e], ["key", a]), "")
+        return n || (Log_1.Log.CheckError() && Log_1.Log.Error("FlagChallenge", 98, "未定义的资源", ["style", e], ["key", a]), "")
     }
     static IsInFlagChallengeDungeon()
     {

@@ -58,7 +58,7 @@ class RoleSkinModel extends ModelBase_1.ModelBase
     GetRoleSkinData(e)
     {
         var o = this.tMl.get(e);
-        return o || (11 === ConfigManager_1.ConfigManager.InventoryConfig?.GetItemDataTypeByConfigId(e) ? (o = new RoleSkinData_1.RoleSkinData(e); this.tMl.set(e, o), o) : void(Log_1.Log.CheckError() && Log_1.Log.Error("RoleSkin", 58, "无效的皮肤道具id", ["itemId", e])))
+        return o || (11 === ConfigManager_1.ConfigManager.InventoryConfig?.GetItemDataTypeByConfigId(e) ? (o = new RoleSkinData_1.RoleSkinData(e); this.tMl.set(e, o), o) : void(Log_1.Log.CheckError() && Log_1.Log.Error("RoleSkin", 59, "无效的皮肤道具id", ["itemId", e])))
     }
     GetRoleSkinDataByRoleId(e)
     {

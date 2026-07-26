@@ -61,7 +61,7 @@ class GrapplingHookPoint extends UiPanelBase_1.UiPanelBase
         this.GetItem(0).SetUIActive(!1);
         this.GetItem(1).SetUIActive(!1);
         this.GetItem(2).SetUIActive(!1);
-        this.Flg && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 79, "钩锁点可用状态变化, 显示交互提示"); this.Qtt?.GetRootItem().SetUIActive(!0));
+        this.Flg && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 80, "钩锁点可用状态变化, 显示交互提示"); this.Qtt?.GetRootItem().SetUIActive(!0));
         this.yiC(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiMotorcycleStateChanged; this.Wef), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkStart; this.Xht), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd; this.Yht)
     }
     yiC()
@@ -70,11 +70,11 @@ class GrapplingHookPoint extends UiPanelBase_1.UiPanelBase
     }
     EnableMarker()
     {
-        this.Flg || (this.Flg = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 79, "钩锁点可用状态变化, 显示交互提示"); this.Qtt?.GetRootItem().SetUIActive(!0))
+        this.Flg || (this.Flg = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 80, "钩锁点可用状态变化, 显示交互提示"); this.Qtt?.GetRootItem().SetUIActive(!0))
     }
     DisableMarker()
     {
-        this.Flg && (this.Flg = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 79, "钩锁点可用状态变化, 隐藏交互提示"); this.Qtt?.GetRootItem().SetUIActive(!1))
+        this.Flg && (this.Flg = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 80, "钩锁点可用状态变化, 隐藏交互提示"); this.Qtt?.GetRootItem().SetUIActive(!1))
     }
     UpdateHookPointLocation(e)
     {

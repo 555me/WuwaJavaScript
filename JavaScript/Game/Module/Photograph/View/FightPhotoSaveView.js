@@ -41,23 +41,23 @@ class FightPhotoSaveView extends UiViewBase_1.UiViewBase
         this.ZWi = () =>
         {
             var e;
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("FightPhotograph", 71, "点击保存截图按钮"), ControllerHolder_1.ControllerHolder.KuroSdkController.CheckPhotoPermission() ? this.zWi(!1; this.eKi; this.DAr; this.MJl) : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(169)).FunctionMap.set(1; this.tKi), e.FunctionMap.set(2, () =>
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("FightPhotograph", 72, "点击保存截图按钮"), ControllerHolder_1.ControllerHolder.KuroSdkController.CheckPhotoPermission() ? this.zWi(!1; this.eKi; this.DAr; this.MJl) : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(169)).FunctionMap.set(1; this.tKi), e.FunctionMap.set(2, () =>
             {
                 PhotographController_1.PhotographController.CouldRequestPhotoPermission() ? (LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.RequestPhotoPermissionMinTime, TimeUtil_1.TimeUtil.GetServerTime() + CommonParamById_1.configCommonParamById.GetIntConfig("PermissionRequestsTimeId")), ControllerHolder_1.ControllerHolder.KuroSdkController.RequestPhotoPermission(this.iKi)) : this.tKi()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
         };
         this.eKi = (e, o, t) =>
         {
-            switch (this.IAr = e; this.TAr = o; this.LAr = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("FightPhotograph", 71, "截图完成，截图结果进行保存", ["width", e], ["height", o], ["ColorSize", t?.Num()]), Info_1.Info.PlatformType)
+            switch (this.IAr = e; this.TAr = o; this.LAr = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("FightPhotograph", 72, "截图完成，截图结果进行保存", ["width", e], ["height", o], ["ColorSize", t?.Num()]), Info_1.Info.PlatformType)
             {
                 case 2:
                     var r = (0, puerts_1.$ref)(void 0);
                     r = (UE.KuroGameScreenshotBPLibrary.ConvertColorsToBitmap(e, o, t, r), (0, puerts_1.$unref)(r));
-                    Log_1.Log.CheckInfo() && Log_1.Log.Info("FightPhotograph", 71, "截图保存至Android相册", ["bitmapSize", r?.Num()]), UE.KuroGameScreenshotBPLibrary.SaveColorArrayToAndroidAlbum(e, o, r), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("SaveGalleryPathTips");
+                    Log_1.Log.CheckInfo() && Log_1.Log.Info("FightPhotograph", 72, "截图保存至Android相册", ["bitmapSize", r?.Num()]), UE.KuroGameScreenshotBPLibrary.SaveColorArrayToAndroidAlbum(e, o, r), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("SaveGalleryPathTips");
                     break;
                 case 1:
-                    if (!UE.KuroGameScreenshotBPLibrary.IsPhotoLibraryAuthorized()) return Log_1.Log.CheckInfo() && Log_1.Log.Info("FightPhotograph", 71, "没有获得IOS相册权限，请求权限，请求完成后再次尝试截图"), void ScreenShotManager_1.ScreenShotManager.RequestIOSPhotoLibraryAuthorization();
-                    Log_1.Log.CheckInfo() && Log_1.Log.Info("FightPhotograph", 71, "截图保存IOS相册", ["colors", t?.Num()]), UE.KuroGameScreenshotBPLibrary.SaveColorArrayToIosAlbum(e, o, t), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("SaveGalleryPathTips");
+                    if (!UE.KuroGameScreenshotBPLibrary.IsPhotoLibraryAuthorized()) return Log_1.Log.CheckInfo() && Log_1.Log.Info("FightPhotograph", 72, "没有获得IOS相册权限，请求权限，请求完成后再次尝试截图"), void ScreenShotManager_1.ScreenShotManager.RequestIOSPhotoLibraryAuthorization();
+                    Log_1.Log.CheckInfo() && Log_1.Log.Info("FightPhotograph", 72, "截图保存IOS相册", ["colors", t?.Num()]), UE.KuroGameScreenshotBPLibrary.SaveColorArrayToIosAlbum(e, o, t), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("SaveGalleryPathTips");
                     break;
                 case 8:
                     break;
@@ -65,14 +65,14 @@ class FightPhotoSaveView extends UiViewBase_1.UiViewBase
                     r = this.EJl();
                     r = (this.KWi = this.fKi(r), UE.BlueprintPathsLibrary.ProjectUserDir());
                     r = r + this.KWi;
-                    UE.KuroGameScreenshotBPLibrary.SaveScreenshot(r, e, o, t), Log_1.Log.CheckInfo() && Log_1.Log.Info("FightPhotograph", 71, "截图保存至游戏安装文件夹", ["path";
+                    UE.KuroGameScreenshotBPLibrary.SaveScreenshot(r, e, o, t), Log_1.Log.CheckInfo() && Log_1.Log.Info("FightPhotograph", 72, "截图保存至游戏安装文件夹", ["path";
 this.KWi]), Platform_1.Platform.IsCloudGame() || ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("SavePathTips"; this.KWi)
             }
             this.oKi()
         };
         this.DAr = e =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("FightPhotograph", 71, "允许权限后重新截图", ["isGranted", e], ["width";
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("FightPhotograph", 72, "允许权限后重新截图", ["isGranted", e], ["width";
 this.IAr], ["height";
 this.TAr], ["colorsSize";
 this.LAr?.Num()]), !e || this.IAr <= 0 || this.TAr <= 0 || !this.LAr || (UE.KuroGameScreenshotBPLibrary.SaveColorArrayToIosAlbum(this.IAr; this.TAr; this.LAr), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("SaveGalleryPathTips"));
@@ -92,7 +92,7 @@ this.LAr?.Num()]), !e || this.IAr <= 0 || this.TAr <= 0 || !this.LAr || (UE.Kuro
         this.MJl = e =>
         {
             var o;
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("FightPhotograph", 71, "PS Test OnPhotoCompressed");
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("FightPhotograph", 72, "PS Test OnPhotoCompressed");
             8 === Info_1.Info.PlatformType && (o = this.EJl(), UE.GameplayStatics.ExportPngPhotoFromData(e, o))
         };
         this.iKi = e =>
@@ -124,21 +124,21 @@ this.nKi]]
         e = (this.QWi = new PhotoSaveMarkItem_1.PhotoSaveMarkItem, e.push(this.QWi.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), await Promise.all(e); this.p5_ = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.PhotoAndShareShowPlayerName, !0); this.p5_ ? 1 : 0);
         this.GetExtendToggle(1)?.SetToggleState(e);
         this.uKi();
-        this.GetText(8)?.SetUIActive(ControllerHolder_1.ControllerHolder.PhotographController.IsSatisfyAllConditions()), PhotographController_1.PhotographController.PrepareFightPhotoCapture(), await this.fmv(), PhotographController_1.PhotographController.OnFightPhotoCaptured()
+        this.GetText(8)?.SetUIActive(ControllerHolder_1.ControllerHolder.PhotographController.IsSatisfyAllConditions()), PhotographController_1.PhotographController.PrepareFightPhotoCapture(), await this.H0v(), PhotographController_1.PhotographController.OnFightPhotoCaptured()
     }
-    async fmv()
+    async H0v()
     {
         const o = UE.WidgetLayoutLibrary.GetViewportSize(GlobalData_1.GlobalData.World);
         var e;
-        this.Cmv(!1), await this.mXd(), Info_1.Info.IsPs5Platform() ? (await this.mXd(), await this.mXd(), (e = ScreenShotManager_1.ScreenShotManager.CreateTextureFromBuffer(0, 0, o.X, o.Y)) ? this.GetTexture(4)?.SetTexture(e) : Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 71, "战斗拍照预览：CreateTextureFromBuffer 返回 undefined"), ControllerHolder_1.ControllerHolder.PhotographController.TrySaveFightPhotoFromBuffer(0, 0, o.X, o.Y), ControllerHolder_1.ControllerHolder.PhotographController.FightPhotoLogReport(); this.pmv()) : await new Promise(i =>
+        this.j0v(!1), await this.mXd(), Info_1.Info.IsPs5Platform() ? ((e = ScreenShotManager_1.ScreenShotManager.CreateTextureFromBuffer(0, 0, o.X, o.Y)) ? this.GetTexture(4)?.SetTexture(e) : Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 72, "战斗拍照预览：CreateTextureFromBuffer 返回 undefined"), ControllerHolder_1.ControllerHolder.PhotographController.TrySaveFightPhotoFromBuffer(0, 0, o.X, o.Y), ControllerHolder_1.ControllerHolder.PhotographController.FightPhotoLogReport(); this.$0v()) : await new Promise(i =>
         {
             var e = ScreenShotManager_1.ScreenShotManager.PrepareTakeScreenshot("", 0, 0, o.X, o.Y, !1);
             e ? (e.OnTakeScreenshotCapturedDelegate.Clear(), e.OnTakeScreenshotCapturedDelegate.Add((e, o, t) =>
             {
                 var r = UE.LGUIBPLibrary.CreateTexture2DFromColors(e, o, t);
-                r ? this.GetTexture(4)?.SetTexture(r) : Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 71, "战斗拍照预览：CreateTexture2DFromColors 返回 undefined"), ControllerHolder_1.ControllerHolder.PhotographController.TrySaveFightPhoto(e, o, t), ControllerHolder_1.ControllerHolder.PhotographController.FightPhotoLogReport();
-                this.pmv(), i()
-            }), e.TakeScreenshot()) : (Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 71, "战斗拍照预览：PrepareTakeScreenshot 返回 undefined"); this.pmv(), i())
+                r ? this.GetTexture(4)?.SetTexture(r) : Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 72, "战斗拍照预览：CreateTexture2DFromColors 返回 undefined"), ControllerHolder_1.ControllerHolder.PhotographController.TrySaveFightPhoto(e, o, t), ControllerHolder_1.ControllerHolder.PhotographController.FightPhotoLogReport();
+                this.$0v(), i()
+            }), e.TakeScreenshot()) : (Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 72, "战斗拍照预览：PrepareTakeScreenshot 返回 undefined"); this.$0v(), i())
         })
     }
     OnBeforeHide()
@@ -165,18 +165,17 @@ this.nKi]]
         const a = UE.BlueprintPathsLibrary.ProjectUserDir() + this.KWi;
         h = UE.WidgetLayoutLibrary.GetViewportSize(GlobalData_1.GlobalData.World);
         n = Info_1.Info.IsPs5Platform();
-        s = n ? 1 : this.vmv(h);
-        PhotographController_1.PhotographController.PrepareFightPhotoCapture();
-        this.Cmv(this.p5_), TimerSystem_1.GameplayTimerSystem.Next(() =>
+        s = n ? 1 : this.W0v(h);
+        this.j0v(this.p5_), TimerSystem_1.GameplayTimerSystem.Next(() =>
         {
             var e = ScreenShotManager_1.ScreenShotManager.PrepareTakeScreenshot(a, 0, 0, h.X, h.Y, o, h.X, h.Y, s);
             e ? (e.OnTakeScreenshotCapturedDelegate.Add((e, o, t) =>
             {
-                this.pmv(), PhotographController_1.PhotographController.OnFightPhotoCaptured(), r(e, o, t)
-            }), t && e.OnIOSPhotoLibraryAuthorizationCompletedDelegate.Add(t), i && e.OnTakeScreenshotCompressedDelegate.Add(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("FightPhotograph", 71, "开始战斗拍照保存截图", ["isSaveFile", o], ["multiplier", s]), n ? e.TakeScreenshot() : e.TakeScreenshotHighRes(s)) : (Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 71, "战斗拍照保存：PrepareTakeScreenshot 返回 undefined"); this.pmv(), PhotographController_1.PhotographController.OnFightPhotoCaptured())
+                this.$0v(), r(e, o, t)
+            }), t && e.OnIOSPhotoLibraryAuthorizationCompletedDelegate.Add(t), i && e.OnTakeScreenshotCompressedDelegate.Add(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("FightPhotograph", 72, "开始战斗拍照保存截图", ["isSaveFile", o], ["multiplier", s]), n ? e.TakeScreenshot() : e.TakeScreenshotHighRes(s)) : (Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 72, "战斗拍照保存：PrepareTakeScreenshot 返回 undefined"); this.$0v())
         })
     }
-    vmv(e)
+    W0v(e)
     {
         let o = 1;
         var t = ConfigManager_1.ConfigManager.PhotographConfig?.GetFightPhotoSetupConfigById(1);
@@ -196,11 +195,11 @@ this.nKi]]
     {
         this.CloseMe()
     }
-    Cmv(e)
+    j0v(e)
     {
         this.GetRootItem()?.SetUIActive(!1), UE.LGUIBPLibrary.ResetGlobalBlurUIItem(GlobalData_1.GlobalData.GameInstance.GetWorld()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhotographViewCaptureMode, !0, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPreparePhotoScreenShot, !1)
     }
-    pmv()
+    $0v()
     {
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhotographViewCaptureMode, !1, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPreparePhotoScreenShot, !0);
         this.GetRootItem()?.SetUIActive(!0)

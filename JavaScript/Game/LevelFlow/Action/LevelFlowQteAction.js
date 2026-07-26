@@ -20,7 +20,7 @@ class LevelFlowQteAction extends LevelFlowActionBase_1.LevelFlowActionBase
         this.RXd = void 0;
         this.$El = () =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 58, "Qte成功");
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 59, "Qte成功");
             this.IXd = !0;
             this.TXd = !0;
             this.Bxl = void 0;
@@ -28,7 +28,7 @@ class LevelFlowQteAction extends LevelFlowActionBase_1.LevelFlowActionBase
         };
         this.bxl = () =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 58, "Qte失败");
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 59, "Qte失败");
             this.IXd = !0;
             this.TXd = !1;
             this.Bxl = void 0;

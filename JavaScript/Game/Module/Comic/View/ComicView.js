@@ -17,10 +17,10 @@ class ComicView extends UiViewBase_1.UiViewBase
         super(...arguments);
         this.OpenParam = void 0;
         this.slp = void 0;
-        this.KFp = void 0;
+        this.pFp = void 0;
         this.aPe = () =>
         {
-            this.KFp || this.NextPageAsync()
+            this.pFp || this.NextPageAsync()
         };
         this.alp = () =>
         {
@@ -32,7 +32,7 @@ class ComicView extends UiViewBase_1.UiViewBase
         };
         this.Wpu = (e, i) =>
         {
-            "Sequence_Comic_Switch" === i && this.KFp?.SetResult()
+            "Sequence_Comic_Switch" === i && this.pFp?.SetResult()
         }
     }
     OnRegisterComponent()
@@ -59,7 +59,7 @@ class ComicView extends UiViewBase_1.UiViewBase
     }
     async NextPageAsync()
     {
-        this.KFp || (this.KFp = new CustomPromise_1.CustomPromise; this.UiViewSequence?.PlayOrReplaySequenceByName("Switch", !0), await this.KFp.Promise; this.KFp = void 0; this.slp?.NextPage())
+        this.pFp || (this.pFp = new CustomPromise_1.CustomPromise; this.UiViewSequence?.PlayOrReplaySequenceByName("Switch", !0), await this.pFp.Promise; this.pFp = void 0; this.slp?.NextPage())
     }
     async OnBeforeHideAsync()
     {

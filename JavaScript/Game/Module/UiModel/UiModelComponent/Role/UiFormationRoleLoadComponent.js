@@ -62,7 +62,7 @@ let UiFormationRoleLoadComponent = class UiFormationRoleLoadComponent extends Ui
     }
     LoadModel(l, e; h = 0)
     {
-        1 === this.UiModelDataComponent?.GetModelLoadState() && (this.CancelLoad(), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Character", 43, "取消上一个模型加载");
+        1 === this.UiModelDataComponent?.GetModelLoadState() && (this.CancelLoad(), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Character", 44, "取消上一个模型加载");
         this.UiModelDataComponent?.ClearLoadingVisible(), l && this.UiModelDataComponent?.SetVisible(!1);
         this.UiModelDataComponent?.SetModelLoadState(1);
         const d = this.GetMainMeshPath();

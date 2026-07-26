@@ -38,12 +38,12 @@ class UiCameraComponent
     }
     Activate()
     {
-        this.ZRo || (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCamera", 58, "激活相机组件", ["Name";
+        this.ZRo || (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCamera", 59, "激活相机组件", ["Name";
 this.constructor.name]); this.OnAddEvents(); this.OnActivate(); this.ZRo = !0)
     }
     Deactivate()
     {
-        this.ZRo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCamera", 58, "休眠相机组件", ["Name";
+        this.ZRo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCamera", 59, "休眠相机组件", ["Name";
 this.constructor.name]); this.RemoveTick(); this.OnRemoveEvents(); this.OnDeactivate(); this.ZRo = !1)
     }
     EnableTick()

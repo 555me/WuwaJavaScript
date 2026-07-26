@@ -34,7 +34,7 @@ exports.Fsm = void 0,
                 this.ConfigReplaceTagName = ""
             }
         };
-        s.TaskRandomMontage = class o
+        s.TaskRandomMontage = class h
         {
             constructor()
             {
@@ -44,7 +44,7 @@ exports.Fsm = void 0,
                 this.RandomByClient = !1
             }
         };
-        s.TaskLeaveFight = class h
+        s.TaskLeaveFight = class o
         {
             constructor()
             {
@@ -194,7 +194,9 @@ exports.Fsm = void 0,
         {
             constructor()
             {
-                this.CueIds = void 0
+                this.CueIds = void 0;
+                this.ConfigReplaceTagId = 0;
+                this.ConfigReplaceTagName = ""
             }
         };
         s.ActionStopMontage = class w
@@ -321,7 +323,9 @@ exports.Fsm = void 0,
             constructor()
             {
                 this.CueIds = void 0;
-                this.HideOnLoading = !1
+                this.HideOnLoading = !1;
+                this.ConfigReplaceTagId = 0;
+                this.ConfigReplaceTagName = ""
             }
         };
         s.BindDisableActor = class T
@@ -374,7 +378,9 @@ exports.Fsm = void 0,
                 this.IsBlockCamera = !1;
                 this.IsBlockPawnOnExit = !1;
                 this.IsBulletDetectOnExit = !1;
-                this.IsBlockCameraOnExit = !1
+                this.IsBlockCameraOnExit = !1;
+                this.IsActiveOcclusionDither = !1;
+                this.IsActiveOcclusionDitherOnExit = !1
             }
         };
         s.BindPartPanelVisible = class Z
@@ -419,7 +425,7 @@ exports.Fsm = void 0,
         };
         s.BindDisableCollision = class is
         {};
-        s.Condition = class os
+        s.Condition = class hs
         {
             constructor()
             {
@@ -429,7 +435,7 @@ exports.Fsm = void 0,
                 this.Name = void 0
             }
         };
-        s.CondAnd = class hs
+        s.CondAnd = class os
         {
             constructor()
             {

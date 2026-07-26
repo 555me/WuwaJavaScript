@@ -19,7 +19,7 @@ class ChargeSlashGameplayController extends ControllerBase_1.ControllerBase
 {
     static StartChargeSlash(a)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("ChargeSlash", 31, "[ChargeSlashGameplayController] StartChargeSlash");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("ChargeSlash", 32, "[ChargeSlashGameplayController] StartChargeSlash");
         a = a.GetHookInteractConfig();
         if (a)
         {
@@ -38,31 +38,31 @@ class ChargeSlashGameplayController extends ControllerBase_1.ControllerBase
                             {
                                 this.v51.delete(r), ChargeSlashGameplayController.fb1(o, s)
                             }, s * MathUtils_1.MathUtils.SecondToMillisecond);
-                            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ChargeSlash", 31, "StartChargeSlash", ["pbDataId", r], ["randomTime", s]), t ? this.v51.set(r, t) : Log_1.Log.CheckError() && Log_1.Log.Error("ChargeSlash", 31, "[StartChargeSlash] timerHandle is null", ["pbDataId", r])
+                            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ChargeSlash", 32, "StartChargeSlash", ["pbDataId", r], ["randomTime", s]), t ? this.v51.set(r, t) : Log_1.Log.CheckError() && Log_1.Log.Error("ChargeSlash", 32, "[StartChargeSlash] timerHandle is null", ["pbDataId", r])
                         }
-                        else Log_1.Log.CheckError() && Log_1.Log.Error("ChargeSlash", 31, "[StartChargeSlash] Entity has no curveControlComp", ["pbDataId", r])
+                        else Log_1.Log.CheckError() && Log_1.Log.Error("ChargeSlash", 32, "[StartChargeSlash] Entity has no curveControlComp", ["pbDataId", r])
                     }
-                else Log_1.Log.CheckError() && Log_1.Log.Error("ChargeSlash", 31, "[StartChargeSlash] entity is not init", ["pbDataId", r]);
-                else Log_1.Log.CheckError() && Log_1.Log.Error("ChargeSlash", 31, "[StartChargeSlash] cannont find entity", ["pbDataId", r])
+                else Log_1.Log.CheckError() && Log_1.Log.Error("ChargeSlash", 32, "[StartChargeSlash] entity is not init", ["pbDataId", r]);
+                else Log_1.Log.CheckError() && Log_1.Log.Error("ChargeSlash", 32, "[StartChargeSlash] cannont find entity", ["pbDataId", r])
             }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("ChargeSlash", 31, "[StartChargeSlash] interactConfig is null")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("ChargeSlash", 32, "[StartChargeSlash] interactConfig is null")
     }
     static StopChargeSlash(a)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("ChargeSlash", 31, "[ChargeSlashGameplayController] StopChargeSlash");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("ChargeSlash", 32, "[ChargeSlashGameplayController] StopChargeSlash");
         a = a.GetHookInteractConfig();
         if (a)
             for (const t of a.TargetEntityIds)
             {
                 var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t);
-                e && e.Entity ? e.IsInit && e.Entity.IsInit ? (e = e.Entity.GetComponent(330)) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ChargeSlash", 31, "StopChargeSlash", ["pbDataId", t]); this.v51.has(t) ? (TimerSystem_1.TimerSystem.Remove(this.v51.get(t)); this.v51.delete(t)) : e.StopPerformance()) : Log_1.Log.CheckError() && Log_1.Log.Error("ChargeSlash", 31, "[StopChargeSlash] Entity has no curveControlComp", ["pbDataId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("ChargeSlash", 31, "[StopChargeSlash] entity is not init", ["pbDataId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("ChargeSlash", 31, "[StopChargeSlash] cannont find entity", ["pbDataId", t])
+                e && e.Entity ? e.IsInit && e.Entity.IsInit ? (e = e.Entity.GetComponent(330)) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ChargeSlash", 32, "StopChargeSlash", ["pbDataId", t]); this.v51.has(t) ? (TimerSystem_1.TimerSystem.Remove(this.v51.get(t)); this.v51.delete(t)) : e.StopPerformance()) : Log_1.Log.CheckError() && Log_1.Log.Error("ChargeSlash", 32, "[StopChargeSlash] Entity has no curveControlComp", ["pbDataId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("ChargeSlash", 32, "[StopChargeSlash] entity is not init", ["pbDataId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("ChargeSlash", 32, "[StopChargeSlash] cannont find entity", ["pbDataId", t])
             }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("ChargeSlash", 31, "[StopChargeSlash] interactConfig is null")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("ChargeSlash", 32, "[StopChargeSlash] interactConfig is null")
     }
     static fb1(a, e)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ChargeSlash", 31, "SceneItemStartPerformance", ["pbDataId", a.Entity.GetComponent(0)?.GetPbDataId()]), a.StartPerformance(e)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ChargeSlash", 32, "SceneItemStartPerformance", ["pbDataId", a.Entity.GetComponent(0)?.GetPbDataId()]), a.StartPerformance(e)
     }
     static Cb1()
     {
@@ -89,17 +89,17 @@ class ChargeSlashGameplayController extends ControllerBase_1.ControllerBase
     }
     static StartChargeSlashScanEffect(e)
     {
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("ChargeSlash", 31, "[ChargeSlashGameplayController] StartChargeSlashScanEffect");
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("ChargeSlash", 32, "[ChargeSlashGameplayController] StartChargeSlashScanEffect");
         this._A++, ResourceSystem_1.ResourceSystem.LoadAsync(SCAN_EFFECT_CLASS_PATH, UE.Class; a =>
         {
-            a ? ((a = ActorSystem_1.ActorSystem.Spawn(a, e, void 0)).StartScanEffect(); this.uQ1.set(this._A, new SpecificScanEffectData_1.SpecificScanEffectData(this._A, a; e.GetLocation()))) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 31, "加载ChargeSlash扫描特效失败", ["path", SCAN_EFFECT_CLASS_PATH])
+            a ? ((a = ActorSystem_1.ActorSystem.Spawn(a, e, void 0)).StartScanEffect(); this.uQ1.set(this._A, new SpecificScanEffectData_1.SpecificScanEffectData(this._A, a; e.GetLocation()))) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 32, "加载ChargeSlash扫描特效失败", ["path", SCAN_EFFECT_CLASS_PATH])
         });
         this._A
     }
     static StopChargeSlashScanEffect(a)
     {
         var e = this.uQ1.get(a);
-        e ? (ActorSystem_1.ActorSystem.Put("StopChargeSlashScanEffect", e.EffectActor); this.uQ1.delete(a)) : Log_1.Log.CheckError() && Log_1.Log.Error("ChargeSlash", 31, "[StopChargeSlashScanEffect] data is null", ["id", a])
+        e ? (ActorSystem_1.ActorSystem.Put("StopChargeSlashScanEffect", e.EffectActor); this.uQ1.delete(a)) : Log_1.Log.CheckError() && Log_1.Log.Error("ChargeSlash", 32, "[StopChargeSlashScanEffect] data is null", ["id", a])
     }
     static StopAllChargeSlashScanEffect()
     {

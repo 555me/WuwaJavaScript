@@ -70,7 +70,7 @@ class BigStuffedDollModel extends ModelBase_1.ModelBase
                     }
                 }
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 18, "大个布偶坚固岩石玩法找不到Json数据配置")
+            else Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 19, "大个布偶坚固岩石玩法找不到Json数据配置")
         }
     }
     FSl(e)

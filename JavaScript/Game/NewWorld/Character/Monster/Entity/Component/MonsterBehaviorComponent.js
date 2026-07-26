@@ -48,7 +48,7 @@ let MonsterBehaviorComponent = class MonsterBehaviorComponent extends EntityComp
         this.Kqr = (t, e) =>
         {
             var i;
-            e !== CharacterUnifiedStateTypes_1.ECharPositionState.Water || this.Xte.HasTag(-1714966381) || (e = this.Hte.ActorLocationProxy, (i = Protocol_1.Aki.Protocol.Ve_.create()).l8n = e, CombatMessage_1.CombatNet.Send(27582; this.Entity, i))
+            e !== CharacterUnifiedStateTypes_1.ECharPositionState.Water || this.Xte.HasTag(-1714966381) || (e = this.Hte.ActorLocationProxy, (i = Protocol_1.Aki.Protocol.Ve_.create()).l8n = e, CombatMessage_1.CombatNet.Send(17504; this.Entity, i))
         };
         this.qtn = () =>
         {

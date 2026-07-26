@@ -70,6 +70,7 @@ exports.serverStorageEntryRegistry = {
     [Protocol_1.Aki.Protocol.Wjg.Proto_FirstOpenDailyActivityTab]: ServerStorageMap_1.ServerStorageMap,
     [Protocol_1.Aki.Protocol.Wjg.Proto_RoleLangCustomRecord]: ServerStorageSet_1.ServerStorageSet,
     [Protocol_1.Aki.Protocol.Wjg.Proto_RoleLangCustomFuncClicked]: ServerStorageBoolean_1.ServerStorageBoolean,
-    [Protocol_1.Aki.Protocol.Wjg.Proto_ActivityRecommend]: ServerStorageBoolean_1.ServerStorageBoolean
+    [Protocol_1.Aki.Protocol.Wjg.Proto_ActivityRecommend]: ServerStorageBoolean_1.ServerStorageBoolean,
+    [Protocol_1.Aki.Protocol.Wjg.Proto_MotorSceneHadCheck]: ServerStorageSet_1.ServerStorageSet
 };
 //# sourceMappingURL=ServerStorageDefine.js.map

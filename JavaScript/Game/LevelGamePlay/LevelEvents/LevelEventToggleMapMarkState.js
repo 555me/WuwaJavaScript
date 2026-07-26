@@ -38,7 +38,7 @@ class LevelEventToggleMapMarkState extends LevelGeneralBase_1.LevelEventBase
                     {
                         o.NeedFocus = !1;
                         o = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(a.MarkId);
-                        if (!o) return Log_1.Log.CheckError() && Log_1.Log.Error("Map", 49, "缺少MapMark表缺少地图配置", ["MarkId", a.MarkId]), void this.Finish();
+                        if (!o) return Log_1.Log.CheckError() && Log_1.Log.Error("Map", 50, "缺少MapMark表缺少地图配置", ["MarkId", a.MarkId]), void this.Finish();
                         a = {
                             MarkId: a.MarkId,
                             MarkType: o.ObjectType,

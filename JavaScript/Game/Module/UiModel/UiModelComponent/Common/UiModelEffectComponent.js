@@ -123,12 +123,12 @@ let UiModelEffectComponent = class UiModelEffectComponent extends UiModelCompone
     OnModelVisibleChange(t)
     {
         var e = this.rb1.GetDitherEffectValue();
-        t && !this.Zla && e > this.e1a && (this.Zla = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "可见性变化-显示特效"); this.SetAllEffectShowState(this.Zla)), !t && this.Zla && (this.Zla = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "可见性变化-隐藏特效"); this.SetAllEffectShowState(this.Zla)), t ? this.VCm() : this.jCm()
+        t && !this.Zla && e > this.e1a && (this.Zla = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 98, "可见性变化-显示特效"); this.SetAllEffectShowState(this.Zla)), !t && this.Zla && (this.Zla = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 98, "可见性变化-隐藏特效"); this.SetAllEffectShowState(this.Zla)), t ? this.VCm() : this.jCm()
     }
     OnModelDitherEffectChange(t)
     {
         var e = this.rb1.GetVisible();
-        t > this.e1a && !this.Zla && e && (this.Zla = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "Dither变化-显示特效"); this.SetAllEffectShowState(this.Zla)), t < this.t1a && this.Zla && (this.Zla = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "Dither变化-隐藏特效"); this.SetAllEffectShowState(this.Zla))
+        t > this.e1a && !this.Zla && e && (this.Zla = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 98, "Dither变化-显示特效"); this.SetAllEffectShowState(this.Zla)), t < this.t1a && this.Zla && (this.Zla = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 98, "Dither变化-隐藏特效"); this.SetAllEffectShowState(this.Zla))
     }
     PlayEffectOnRoot(t, e, i, o)
     {
@@ -142,7 +142,7 @@ let UiModelEffectComponent = class UiModelEffectComponent extends UiModelCompone
             i = EffectSystem_1.EffectSystem.GetEffectActor(t);
             i && i.IsValid() && (h && !f ? (i.K2_AttachToComponent(o, s, 0, 0, 0, !1); e = new UE.TransformDouble(n, r, l), i.D_K2_SetActorRelativeTransform(e, !1, void 0, !0)) : (e = o.D_GetSocketTransform(s, 0), i.D_K2_SetActorLocationAndRotation(e.TransformPosition(r), e.TransformRotation(n.Quaternion()).Rotator(), !1, void 0, !0), i.D_SetActorScale3D(l)); i.SetActorHiddenInGame(!this.Zla && !a); this.NeedSetUiScale) && this.Vnp.set(t, o)
         }, i);
-        return EffectSystem_1.EffectSystem.IsValid(e) && (this.led.add(e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("UiModel", 97, "播放特效(ByPath)", ["effectPath", t], ["handle", e]), e
+        return EffectSystem_1.EffectSystem.IsValid(e) && (this.led.add(e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("UiModel", 98, "播放特效(ByPath)", ["effectPath", t], ["handle", e]), e
     }
     PlayEffectByContext(o)
     {
@@ -152,7 +152,7 @@ let UiModelEffectComponent = class UiModelEffectComponent extends UiModelCompone
             i = EffectSystem_1.EffectSystem.GetEffectActor(t);
             i && i.IsValid() && (o.Attached && !o.AttachLocationOnly ? (i.K2_AttachToComponent(o.AttachTargetComponent, o.SocketName, o.LocationRule, o.RotationRule, o.ScaleRule, !1); e = new UE.TransformDouble(o.Rotator, o.Location, o.Scale), i.D_K2_SetActorRelativeTransform(e, !1, void 0, !0)) : (e = o.AttachTargetComponent.D_GetSocketTransform(o.SocketName, 0), i.D_K2_SetActorLocationAndRotation(e.TransformPosition(o.Location), e.TransformRotation(o.Rotator.Quaternion()).Rotator(), !1, void 0, !0), i.D_SetActorScale3D(o.Scale)); i.SetActorHiddenInGame(!this.Zla && !o.IsForceShow); this.NeedSetUiScale) && o.AttachTargetComponent && this.Vnp.set(t, o.AttachTargetComponent)
         }, o.Callback);
-        return EffectSystem_1.EffectSystem.IsValid(t) && (this.led.add(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("UiModel", 97, "播放特效(ByContext)", ["effectPath", o.EffectPath], ["handle", t]), t
+        return EffectSystem_1.EffectSystem.IsValid(t) && (this.led.add(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("UiModel", 98, "播放特效(ByContext)", ["effectPath", o.EffectPath], ["handle", t]), t
     }
     PlayEffectByAnsContext(t)
     {
@@ -167,11 +167,11 @@ let UiModelEffectComponent = class UiModelEffectComponent extends UiModelCompone
     HideEffectByAnsContext(t)
     {
         t = this.Ywr.get(t);
-        t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "隐藏Ans特效", ["handle", t]), EffectSystem_1.EffectSystem.SetEffectHidden(t, !0))
+        t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 98, "隐藏Ans特效", ["handle", t]), EffectSystem_1.EffectSystem.SetEffectHidden(t, !0))
     }
     DestroyAllEffect()
     {
-        this.led && 0 !== this.led.size && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "销毁全部特效", ["effectCount";
+        this.led && 0 !== this.led.size && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 98, "销毁全部特效", ["effectCount";
 this.led.size], ["handles", [...this.led]]); this.led.forEach(t =>
         {
             EffectSystem_1.EffectSystem.IsValid(t) && (EffectSystem_1.EffectSystem.SetEffectHidden(t, !0), EffectSystem_1.EffectSystem.StopEffectById(t, "[RoleAnimStateEffectManager.RecycleEffect]", !0))
@@ -179,7 +179,7 @@ this.led.size], ["handles", [...this.led]]); this.led.forEach(t =>
     }
     SetAllEffectShowState(e)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "设置全部特效显示状态", ["state", e], ["effectCount";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 98, "设置全部特效显示状态", ["state", e], ["effectCount";
 this.led.size], ["handles", [...this.led]]);
         this.led.forEach(t =>
         {
@@ -202,7 +202,7 @@ this.led.size], ["handles", [...this.led]]);
     }
     StopEffect(t; e = !0)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 97, "停止特效", ["handle", t], ["bFastStop", e]), EffectSystem_1.EffectSystem.IsValid(t) && (EffectSystem_1.EffectSystem.StopEffectById(t, "[RoleAnimStateEffectManager.StopEffect]", e), !e) || this.led.delete(t);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiModel", 98, "停止特效", ["handle", t], ["bFastStop", e]), EffectSystem_1.EffectSystem.IsValid(t) && (EffectSystem_1.EffectSystem.StopEffectById(t, "[RoleAnimStateEffectManager.StopEffect]", e), !e) || this.led.delete(t);
         this.Vnp.delete(t)
     }
     EBd(t)

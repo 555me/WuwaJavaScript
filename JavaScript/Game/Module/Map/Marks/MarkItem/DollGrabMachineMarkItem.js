@@ -29,7 +29,8 @@ class DollGrabMachineMarkItem extends ConfigMarkItem_1.ConfigMarkItem
     UpdateGamePlayState()
     {
         var e = this.GetEntityId();
-        ModelManager_1.ModelManager.MapModel.IsMarkHideByServer(this.MapId, e) ? this.MarkItemEntity.GamePlay.GamePlayState = 3 : (e = ModelManager_1.ModelManager.DollGrabModel.IsDollGrabMachineDeliveryComplete(this.MapId, e); this.MarkItemEntity.GamePlay.GamePlayState = e ? 2 : 1)
+        e = ModelManager_1.ModelManager.DollGrabModel.IsDollGrabMachineDeliveryComplete(this.MapId, e);
+        this.MarkItemEntity.GamePlay.GamePlayState = e ? 2 : 1
     }
     GetEntityId()
     {

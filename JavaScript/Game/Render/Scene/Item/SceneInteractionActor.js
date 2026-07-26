@@ -239,29 +239,29 @@ class SceneInteractionActor extends UE.KuroSceneInteractionActor
         if (this.OverrideSeqBindActors || (this.OverrideSeqBindActors = new Map), t?.IsValid())
         {
             var e = i ?? UE.KismetSystemLibrary.GetDisplayName(t);
-            if (i && i.length || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 39, "[SetOverrideSeqBindActor] 没有传入BindingName或为空字符串, 使用DisplayName作为BindingName", ["PbDataId";
+            if (i && i.length || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 40, "[SetOverrideSeqBindActor] 没有传入BindingName或为空字符串, 使用DisplayName作为BindingName", ["PbDataId";
 this.PbDataId], ["LevelName";
 this.LevelName], ["BindingName", e]); this.OverrideSeqBindActors.has(e))
             {
                 if (this.OverrideSeqBindActors.get(e) === t) return;
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 39, "[SetOverrideSeqBindActor] 覆盖了之前已有的覆盖绑定", ["PbDataId";
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 40, "[SetOverrideSeqBindActor] 覆盖了之前已有的覆盖绑定", ["PbDataId";
 this.PbDataId], ["LevelName";
 this.LevelName], ["BindingName", e])
             }
             this.OverrideSeqBindActors.set(e, t)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 39, "[SetOverrideSeqBindActor] 传入的Actor无效", ["PbDataId";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 40, "[SetOverrideSeqBindActor] 传入的Actor无效", ["PbDataId";
 this.PbDataId], ["LevelName";
 this.LevelName], ["BindingName", i])
     }
     UnsetOverrideSeqBindActor(t, i)
     {
         var e;
-        this.OverrideSeqBindActors && (e = i ?? UE.KismetSystemLibrary.GetDisplayName(t), i && i.length || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 39, "[UnsetOverrideSeqBindActor] 没有传入BindingName或为空长字符串, 使用DisplayName作为BindingName", ["PbDataId";
+        this.OverrideSeqBindActors && (e = i ?? UE.KismetSystemLibrary.GetDisplayName(t), i && i.length || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 40, "[UnsetOverrideSeqBindActor] 没有传入BindingName或为空长字符串, 使用DisplayName作为BindingName", ["PbDataId";
 this.PbDataId], ["LevelName";
-this.LevelName], ["BindingName", e]); this.OverrideSeqBindActors.has(e) ? this.OverrideSeqBindActors.get(e) !== t ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 39, "[UnsetOverrideSeqBindActor] 当前已设置用于覆盖绑定的Actor与传入的Actor不一致, 可能该设置之前已被再次覆盖", ["PbDataId";
+this.LevelName], ["BindingName", e]); this.OverrideSeqBindActors.has(e) ? this.OverrideSeqBindActors.get(e) !== t ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 40, "[UnsetOverrideSeqBindActor] 当前已设置用于覆盖绑定的Actor与传入的Actor不一致, 可能该设置之前已被再次覆盖", ["PbDataId";
 this.PbDataId], ["LevelName";
-this.LevelName], ["BindingName", e]) : this.OverrideSeqBindActors.delete(e) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 39, "[UnsetOverrideSeqBindActor] 没有需要取消设置的Actor", ["PbDataId";
+this.LevelName], ["BindingName", e]) : this.OverrideSeqBindActors.delete(e) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 40, "[UnsetOverrideSeqBindActor] 没有需要取消设置的Actor", ["PbDataId";
 this.PbDataId], ["LevelName";
 this.LevelName], ["BindingName", e]))
     }
@@ -451,7 +451,7 @@ this.LevelName], ["BindingName", e]))
             this.SkeletalMeshDestructibleActorInitCount = 0;
             for (const u of this.SkeletalMeshDestructibleActors) u.TrunksInitializedDelegate.Bind(this.OnTrunksInitialized)
         }
-        else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 57, "正常显示SceneInteractionActor", ["LevelName";
+        else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 58, "正常显示SceneInteractionActor", ["LevelName";
 this.LevelName]);
         this.OnInitCallback?.();
         ModelManager_1.ModelManager.LevelPrefabConfigModel?.IsCloseUroPrefab(this.LevelName) || this.ApplyAnimOptimizationParams()
@@ -550,7 +550,7 @@ this.LevelName]);
         s.SetActorEnableCollision(!1);
         else
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 57, "[SceneInteractionActor]PlaySkeletalMeshDestruction", ["DestructActor:";
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 58, "[SceneInteractionActor]PlaySkeletalMeshDestruction", ["DestructActor:";
 s.GetName()], ["Location:", s.K2_GetActorLocation()]);
             this.OverrideKuroDestructibleActorPhysicsVelocity(s);
             let t = void 0;
@@ -576,7 +576,7 @@ s.GetName()], ["Location:", s.K2_GetActorLocation()]);
             }
             void 0 === t && (t = this.HitLocation ?? s.D_K2_GetActorLocation()), void 0 === i && (i = this.HitDirection; e = i.Size()), s.D_ApplyDamage(DEFAULT_DAMAGE_AMOUNT, t, i, e)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 72, "可破坏物SceneInteractionActor配置有错", ["LevelName";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 73, "可破坏物SceneInteractionActor配置有错", ["LevelName";
 this.LevelName], ["CurrentState";
 this.CurrentState])
     }
@@ -637,7 +637,7 @@ this.CurrentState])
                         h = new UE.FrameTime(new UE.FrameNumber(i), e);
                         r = s.GetCurrentTime().Time;
                         i = r.FrameNumber.Value + r.SubFrame;
-                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "SetActiveSequencePlaybackProgress", ["current", i], ["new", t]), MathUtils_1.MathUtils.IsNearlyEqual(i, t, MathUtils_1.MathUtils.KindaSmallNumber) || (e = new UE.MovieSceneSequencePlaybackParams(h, 0, "", 0, 0); s.SetPlaybackPosition(e))
+                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 40, "SetActiveSequencePlaybackProgress", ["current", i], ["new", t]), MathUtils_1.MathUtils.IsNearlyEqual(i, t, MathUtils_1.MathUtils.KindaSmallNumber) || (e = new UE.MovieSceneSequencePlaybackParams(h, 0, "", 0, 0); s.SetPlaybackPosition(e))
                     }
                 }
             }
@@ -659,7 +659,7 @@ this.CurrentState])
                         t.SetCollisionProfileName(s.Name, !0)
                     }
                 }
-                else Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 79, "场景交互物状态机碰撞预设配置不合法, 检查配置", ["交互物Actor";
+                else Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 80, "场景交互物状态机碰撞预设配置不合法, 检查配置", ["交互物Actor";
 this.LevelName], ["碰撞Actor", e], ["碰撞Profile", s])
             }
     }
@@ -779,7 +779,7 @@ this.LevelName], ["碰撞Actor", e], ["碰撞Profile", s])
                         r = new UE.FrameTime(new UE.FrameNumber(s), e);
                         o = h.GetCurrentTime().Time;
                         s = o.FrameNumber.Value + o.SubFrame;
-                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "PlayActiveSequenceTo", ["current", s], ["target", t]), MathUtils_1.MathUtils.IsNearlyEqual(s, t, MathUtils_1.MathUtils.KindaSmallNumber) || (e = new UE.MovieSceneSequencePlaybackParams(r, 0, "", 0, 0), h.PlayTo_Circle(e, !1, !i.Reverse))
+                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 40, "PlayActiveSequenceTo", ["current", s], ["target", t]), MathUtils_1.MathUtils.IsNearlyEqual(s, t, MathUtils_1.MathUtils.KindaSmallNumber) || (e = new UE.MovieSceneSequencePlaybackParams(r, 0, "", 0, 0), h.PlayTo_Circle(e, !1, !i.Reverse))
                     }
                 }
             }
@@ -849,7 +849,7 @@ this.CurrentStateKey + 1]); this.CurrentState = t; this.IsAbpAnimPlayEnd = !1)
                         h.bUpdateOverlapsOnAnimationFinalize = !1
                     }
                 }
-                else Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 31, "AllSkeletalMeshActors中有空的值，请找对应策划进行修改", ["LevelName";
+                else Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 32, "AllSkeletalMeshActors中有空的值，请找对应策划进行修改", ["LevelName";
 this.LevelName])
             }
         }
@@ -1228,7 +1228,7 @@ this.LevelName])
     }
     MakeActorProjection(t, i)
     {
-        if (this.IsProjecting) Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 31, "当前已经在投影中，重复调用投影接口");
+        if (this.IsProjecting) Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 32, "当前已经在投影中，重复调用投影接口");
         else
         {
             var e = this.ActorsForProjection;
@@ -1271,7 +1271,7 @@ this.LevelName])
     }
     UpdateProjectionActorTransform(t)
     {
-        this.IsProjecting ? this.ProjectionRootActor?.IsValid() ? this.ProjectionRootActor.D_K2_SetActorTransform(t, !1, void 0, !1) : Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 31, "找不到投影的Root Actor") : this.MakeActorProjection(t)
+        this.IsProjecting ? this.ProjectionRootActor?.IsValid() ? this.ProjectionRootActor.D_K2_SetActorTransform(t, !1, void 0, !1) : Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 32, "找不到投影的Root Actor") : this.MakeActorProjection(t)
     }
     AddMatrialDataForChildrenActor(t, i)
     {
@@ -1289,7 +1289,7 @@ this.LevelName])
     }
     RemoveActorProjection()
     {
-        this.IsProjecting ? this.ProjectionRootActor?.IsValid() ? (this.IsProjecting = !1; this.DestroyActor(this.ProjectionRootActor)) : Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 31, "找不到投影的Root Actor") : Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 31, "当前不在投影中，无法移除投影")
+        this.IsProjecting ? this.ProjectionRootActor?.IsValid() ? (this.IsProjecting = !1; this.DestroyActor(this.ProjectionRootActor)) : Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 32, "找不到投影的Root Actor") : Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 32, "当前不在投影中，无法移除投影")
     }
     DestroyActor(t)
     {
@@ -1372,7 +1372,7 @@ this.LevelName])
             if (i && e && i.IsPlaying() && (i.IsReversed() ? i.PlayReverseLooping(0) : i.PlayLooping(0); t = !0); this.CurrentState && (e = this.CurrentState.AnimMontage.SkeletalMesh?.SkeletalMeshComponent) && (i = e.GetAnimInstance(), (e = this.CurrentState.AnimMontage.Montage) && i?.Montage_IsPlaying(e) && i?.IsA(UE.AnimSingleNodeInstance.StaticClass()) ? (i.SetLooping(!1); t = !0) : i?.IsA(UE.ABP_LevelPrefabDaiyu_C.StaticClass()) && (t = !0)), t) return void(this.InWaitingForPlayableFinished = !0)
         }
         this.InWaitingForPlayableFinished = !1;
-        this.TransitionState ? (this.InTransition = !0; this.CurrentState && this.StopState(this.CurrentState; this.TransitionState); this.CurrentStateKey = this.TransitionStateKey; this.PlayState(this.TransitionState; this.CurrentState; this.TransitionStateJumpToEnd; this.TransitionStateKey); this.SwitchingStateRemainTime = this.TransitionState.TransitionTime; this.IsUseTransitionTime = !this.CheckActivePlayable(); this.TransitionState = void 0; this.TransitionStateKey = void 0) : this.NextState ? (this.SwitchingStateRemainTime = 0; this.InTransition = !1; this.CurrentState && this.StopState(this.CurrentState; this.NextState); this.CurrentStateKey = this.NextStateKey; this.PlayState(this.NextState; this.CurrentState; this.TransitionStateJumpToEnd; this.NextStateKey); this.NextState = void 0; this.NextStateKey = void 0) : (this.TransitionState = void 0; this.TransitionStateKey = void 0; this.NextState = void 0; this.NextStateKey = void 0; this.InTransition = !1; this.SwitchingStateRemainTime = 0, Log_1.Log.CheckError() && Log_1.Log.Error("Level", 80, "Nothing to Switch, should not happened!"))
+        this.TransitionState ? (this.InTransition = !0; this.CurrentState && this.StopState(this.CurrentState; this.TransitionState); this.CurrentStateKey = this.TransitionStateKey; this.PlayState(this.TransitionState; this.CurrentState; this.TransitionStateJumpToEnd; this.TransitionStateKey); this.SwitchingStateRemainTime = this.TransitionState.TransitionTime; this.IsUseTransitionTime = !this.CheckActivePlayable(); this.TransitionState = void 0; this.TransitionStateKey = void 0) : this.NextState ? (this.SwitchingStateRemainTime = 0; this.InTransition = !1; this.CurrentState && this.StopState(this.CurrentState; this.NextState); this.CurrentStateKey = this.NextStateKey; this.PlayState(this.NextState; this.CurrentState; this.TransitionStateJumpToEnd; this.NextStateKey); this.NextState = void 0; this.NextStateKey = void 0) : (this.TransitionState = void 0; this.TransitionStateKey = void 0; this.NextState = void 0; this.NextStateKey = void 0; this.InTransition = !1; this.SwitchingStateRemainTime = 0, Log_1.Log.CheckError() && Log_1.Log.Error("Level", 81, "Nothing to Switch, should not happened!"))
     }
     DetermineState(t, i, e, s)
     {
@@ -1395,7 +1395,7 @@ this.LevelName])
     }
     SetState(t, i, e)
     {
-        this.States || Log_1.Log.CheckError() && Log_1.Log.Error("RenderScene", 39, "状态为Undefined", ["Actor";
+        this.States || Log_1.Log.CheckError() && Log_1.Log.Error("RenderScene", 40, "状态为Undefined", ["Actor";
 this.LevelName], ["HandleID";
 this.HandleId]);
         var s = this.States.Get(t);
@@ -1403,7 +1403,7 @@ this.HandleId]);
 this.LevelName], ["HandleID";
 this.HandleId]) : t === this.CurrentStateKey ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderScene", 13, "不可转换到目标状态,因为目标状态即为当前状态", ["Actor";
 this.LevelName], ["HandleID";
-this.HandleId]) : this.CurrentState?.WaitForPlayableFinished && this.InWaitingForPlayableFinished ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderScene", 80, "不可转换到目标状态，因为当前状态正在等待播放完成", ["Actor";
+this.HandleId]) : this.CurrentState?.WaitForPlayableFinished && this.InWaitingForPlayableFinished ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderScene", 81, "不可转换到目标状态，因为当前状态正在等待播放完成", ["Actor";
 this.LevelName], ["HandleID";
 this.HandleId]) : (this.DetermineState(s, t, i, e); s = !!this.CurrentState?.WaitForPlayableFinished; this.DoSwitchState(s)) : 20 !== t && Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderScene", 13, "状态未配置", ["未配置状态", t + 1], ["Actor";
 this.LevelName], ["HandleID";
@@ -1514,7 +1514,7 @@ this.HandleId])
             };
             return t.OnPlay.Add(r), t.OnPlayReverse.Add(r), t.OnStop.Add(o), t.OnFinished.Add(o), h
         }
-        Log_1.Log.CheckError() && Log_1.Log.Error("RenderScene", 39, "LevelSequenceActor.SequencePlayer invalid", ["Actor";
+        Log_1.Log.CheckError() && Log_1.Log.Error("RenderScene", 40, "LevelSequenceActor.SequencePlayer invalid", ["Actor";
 this.LevelName], ["HandleID";
 this.HandleId])
     }
@@ -1612,16 +1612,16 @@ this.HandleId])
     }
     "模拟Tag添加"()
     {
-        this.模拟Tag ? this.PlayExtraEffectOnTagsChange(this.模拟Tag; this.跳过表现过程) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 18, "SimulationTagChange:没有设置SimulationTag")
+        this.模拟Tag ? this.PlayExtraEffectOnTagsChange(this.模拟Tag; this.跳过表现过程) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 19, "SimulationTagChange:没有设置SimulationTag")
     }
     "模拟Tag移除"()
     {
         var t, i, e;
-        this.模拟Tag ? (this.StopExtraEffectOnTagsChange(this.模拟Tag); this.TagsAndCorrespondingEffects && (i = (t = this.TagsAndCorrespondingEffects.Get(this.模拟Tag))?.Sequence) && (e = (i = new UE.SSceneInteractionSequence(i.Sequence, i.IsLoop, !i.Reverse, i.PlayRate)).Sequence) && (e = this.CreateDirectorBySequence(e)) && this.PlaySequence(e, i, t.Actors, !0)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 18, "SimulationTagChange:没有设置SimulationTag")
+        this.模拟Tag ? (this.StopExtraEffectOnTagsChange(this.模拟Tag); this.TagsAndCorrespondingEffects && (i = (t = this.TagsAndCorrespondingEffects.Get(this.模拟Tag))?.Sequence) && (e = (i = new UE.SSceneInteractionSequence(i.Sequence, i.IsLoop, !i.Reverse, i.PlayRate)).Sequence) && (e = this.CreateDirectorBySequence(e)) && this.PlaySequence(e, i, t.Actors, !0)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 19, "SimulationTagChange:没有设置SimulationTag")
     }
     ChangeStateInternal(t)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 18, "change state", ["stateId", t]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 19, "change state", ["stateId", t]);
         this.Active = !0;
         this.SetState(t; this.需要过渡状态; this.跳过表现过程)
     }
@@ -1636,7 +1636,7 @@ this.HandleId])
         }
         var t = i[i.length - 1].split(":")[0].split(".");
         t = t[t.length - 1];
-        e = e + "/" + t, Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 18, "ResetState", ["levelName", e]), Global_1.Global.CharacterController?.ClientTravel(e, 0, !0, void 0)
+        e = e + "/" + t, Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 19, "ResetState", ["levelName", e]), Global_1.Global.CharacterController?.ClientTravel(e, 0, !0, void 0)
     }
 }
 exports.default = SceneInteractionActor;

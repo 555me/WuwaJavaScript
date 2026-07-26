@@ -76,9 +76,9 @@ class RotateBonesToTargetManager
         this.cBe = void 0;
         this.bre = void 0;
         this.OPt = new DoublyList_1.default(void 0);
-        this.eh0 = new DoublyList_1.default(void 0);
+        this.ah0 = new DoublyList_1.default(void 0);
         this.vKa = new Map;
-        this.th0 = new Map;
+        this.hh0 = new Map;
         this.nXa = Vector_1.Vector.Create();
         this.sXa = !1;
         this.MKa = Vector_1.Vector.Create();
@@ -91,9 +91,9 @@ class RotateBonesToTargetManager
     ClearObject()
     {
         return this.OPt.RemoveAllNodeWithoutHead();
-        this.eh0.RemoveAllNodeWithoutHead();
+        this.ah0.RemoveAllNodeWithoutHead();
         this.vKa.clear();
-        this.th0.clear();
+        this.hh0.clear();
         this.MKa.Reset(), !0
     }
     SetDefaultTarget(t, s, e)
@@ -126,17 +126,17 @@ this.nXa])
     PauseByNames(t, s)
     {
         t = new RotateBonesParams(++this.Ffe, t);
-        return t.Set(s, 1; this.th0);
-        this.eh0.AddTail(t), t.Handle
+        return t.Set(s, 1; this.hh0);
+        this.ah0.AddTail(t), t.Handle
     }
     ClearPause(t, s)
     {
-        let e = this.eh0.GetHeadNode()?.Next;
+        let e = this.ah0.GetHeadNode()?.Next;
         for (; e;)
         {
             if (e.Element?.Handle === t)
             {
-                e.Element.Set(s, 0; this.th0);
+                e.Element.Set(s, 0; this.hh0);
                 break
             }
             e = e.Next
@@ -150,9 +150,9 @@ this.nXa])
         {
             for (; e && e !== i;) e.Element?.GetAndUpdate(s; this.vKa), e.Element?.IsEnd() && this.OPt.RemoveThis(e);
             e = e.Pre;
-            let t = this.eh0.GetTailNode();
-            var h = this.eh0.GetHeadNode();
-            for (this.th0.clear(); t && t !== h;) t.Element?.GetAndUpdate(s; this.th0), t.Element?.IsEnd() && this.eh0.RemoveThis(t);
+            let t = this.ah0.GetTailNode();
+            var h = this.ah0.GetHeadNode();
+            for (this.hh0.clear(); t && t !== h;) t.Element?.GetAndUpdate(s; this.hh0), t.Element?.IsEnd() && this.ah0.RemoveThis(t);
             t = t.Pre;
             this.lXa(this.lle);
             var r;
@@ -166,7 +166,7 @@ this.nXa])
         t.Empty();
         for (var [s, e] of this.vKa)
         {
-            var i = this.th0.get(s);
+            var i = this.hh0.get(s);
             i = void 0 !== i ? e * (1 - i) : e;
             0 !== i && t.Add(s, i)
         }

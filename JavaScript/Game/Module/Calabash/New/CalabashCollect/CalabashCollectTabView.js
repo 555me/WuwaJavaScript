@@ -94,7 +94,7 @@ class CalabashCollectTabView extends UiTabViewBase_1.UiTabViewBase
         };
         this.Npt = (e = !1) =>
         {
-            if (this.Apt) Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 43, "重复进入声骸图鉴的内部界面");
+            if (this.Apt) Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 44, "重复进入声骸图鉴的内部界面");
             else
             {
                 this.Apt = !0;
@@ -132,7 +132,7 @@ class CalabashCollectTabView extends UiTabViewBase_1.UiTabViewBase
                 }, 100; this.MemoryTag);
                 this.Ipt.CanPitchInput = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CalabashQuitInternalView)
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 43, "重复退出声骸图鉴的内部界面")
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 44, "重复退出声骸图鉴的内部界面")
         }
     }
     OnRegisterComponent()
@@ -207,7 +207,7 @@ this.xpt]]
     }
     Fpt()
     {
-        if (this.Upt !== ResourceSystem_1.ResourceSystem.InvalidId || void 0 !== UiSceneManager_1.UiSceneManager.GetHandBookVision()) Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 43, "声骸模型重复加载");
+        if (this.Upt !== ResourceSystem_1.ResourceSystem.InvalidId || void 0 !== UiSceneManager_1.UiSceneManager.GetHandBookVision()) Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 44, "声骸模型重复加载");
         else
         {
             this.Tpt.SetLoadingActive(!0);
@@ -252,7 +252,7 @@ this.xpt]]
     {
         var i = UiCameraManager_1.UiCameraManager.Get().GetUiCameraComponent(UiCameraControlRotationComponent_1.UiCameraControlRotationComponent);
         t = UiSceneManager_1.UiSceneManager.GetHandBookVision();
-        t ? t.CameraArmLength <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 43, "相机臂长配置为空") : (e = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashDevelopRewardByMonsterId(e), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(e.HandBookCamera, !1, !1); i.SetArmLength(t.CameraArmLength), t?.SetActorHiddenInGame(!1), t?.PlayStart(); this.Tpt?.SetLoadingActive(!1)) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 43, "声骸模型为空")
+        t ? t.CameraArmLength <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 44, "相机臂长配置为空") : (e = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashDevelopRewardByMonsterId(e), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(e.HandBookCamera, !1, !1); i.SetArmLength(t.CameraArmLength), t?.SetActorHiddenInGame(!1), t?.PlayStart(); this.Tpt?.SetLoadingActive(!1)) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 44, "声骸模型为空")
     }
     kpt()
     {

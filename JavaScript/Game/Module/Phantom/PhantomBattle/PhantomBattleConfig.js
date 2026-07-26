@@ -54,12 +54,12 @@ class PhantomBattleConfig extends ConfigBase_1.ConfigBase
     GetPhantomItemList()
     {
         var e = PhantomItemAll_1.configPhantomItemAll.GetConfigList();
-        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取幻象道具配置列表失败, 请检查配置表"), e
+        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 28, "获取幻象道具配置列表失败, 请检查配置表"), e
     }
     GetPhantomItemById(e)
     {
         var t = PhantomItemByItemId_1.configPhantomItemByItemId.GetConfig(e);
-        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取幻象道具配置失败, 请检查配置表", ["id", e]), t
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 28, "获取幻象道具配置失败, 请检查配置表", ["id", e]), t
     }
     GetPhantomItemByParentMonsterId(e)
     {
@@ -72,7 +72,7 @@ class PhantomBattleConfig extends ConfigBase_1.ConfigBase
     GetPhantomSkillList(e)
     {
         var t = PhantomSkillByPhantomSkillId_1.configPhantomSkillByPhantomSkillId.GetConfigList(e);
-        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取幻象技能配置列表失败, 请检查配置表", ["SkillId", e]), t
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 28, "获取幻象技能配置列表失败, 请检查配置表", ["SkillId", e]), t
     }
     GetPhantomSkillDescExByPhantomSkillIdAndQuality(e; t = 2)
     {
@@ -96,7 +96,7 @@ class PhantomBattleConfig extends ConfigBase_1.ConfigBase
     GetPhantomSkillBySkillId(e)
     {
         var t = PhantomSkillByPhantomSkillId_1.configPhantomSkillByPhantomSkillId.GetConfigList(e);
-        return 0 === t?.length && Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 27, "获取幻象技能配置失败, 请检查配置表, 也可能是探索技能", ["SkillId", e]), t[0]
+        return 0 === t?.length && Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 28, "获取幻象技能配置失败, 请检查配置表, 也可能是探索技能", ["SkillId", e]), t[0]
     }
     GetPhantomRareConfig(e)
     {
@@ -105,73 +105,73 @@ class PhantomBattleConfig extends ConfigBase_1.ConfigBase
     GetPhantomRareConfigAll()
     {
         var e = PhantomRarityAll_1.configPhantomRarityAll.GetConfigList();
-        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 75, "获取幻象洗炼材料配置失败, 请检查配置表"), e
+        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 76, "获取幻象洗炼材料配置失败, 请检查配置表"), e
     }
     GetPhantomVicePolishConfigAll()
     {
         var e = PhantomVicePolishConfigAll_1.configPhantomVicePolishConfigAll.GetConfigList();
-        return void 0 === e && Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 75, "获取幻象辅音洗炼材料配置失败, 请检查配置表"), e
+        return void 0 === e && Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 76, "获取幻象辅音洗炼材料配置失败, 请检查配置表"), e
     }
     GetPhantomQualityByItemQuality(e)
     {
         var t = PhantomQualityByQuality_1.configPhantomQualityByQuality.GetConfig(e);
-        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取幻象品质配置失败, 请检查配置表", ["id", e]), t
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 28, "获取幻象品质配置失败, 请检查配置表", ["id", e]), t
     }
     GetPhantomMainPropertyById(e)
     {
         var t = PhantomMainPropertyById_1.configPhantomMainPropertyById.GetConfig(e);
-        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取幻象主属性配置失败, 请检查配置表", ["id", e]), t
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 28, "获取幻象主属性配置失败, 请检查配置表", ["id", e]), t
     }
     GetPhantomMainPropertyByRandGroupId(e)
     {
         var t = PhantomMainPropertyByRandGroupId_1.configPhantomMainPropertyByRandGroupId.GetConfigList(e);
         if (t) return t;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 75, "获取幻象主属性方案组失败, 请检查配表", ["id", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 76, "获取幻象主属性方案组失败, 请检查配表", ["id", e])
     }
     GetPhantomMainPropertyItemId(e)
     {
         var t = PhantomMainPropItemById_1.configPhantomMainPropItemById.GetConfig(e);
-        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取幻象主属性配置失败, 请检查配置表", ["id", e]), t
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 28, "获取幻象主属性配置失败, 请检查配置表", ["id", e]), t
     }
     GetPhantomSubPropertyById(e)
     {
         var t = PhantomSubPropertyById_1.configPhantomSubPropertyById.GetConfig(e);
-        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取幻象属性配置失败, 请检查配置表", ["id", e]), t
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 28, "获取幻象属性配置失败, 请检查配置表", ["id", e]), t
     }
     GetPhantomFetterList()
     {
         var e = PhantomFetterAll_1.configPhantomFetterAll.GetConfigList();
-        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取幻象羁绊配置列表失败, 请检查配置表"), e
+        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 28, "获取幻象羁绊配置列表失败, 请检查配置表"), e
     }
     GetPhantomFetterGroupList()
     {
         var e = PhantomFetterGroupAll_1.configPhantomFetterGroupAll.GetConfigList();
-        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取幻象羁绊配置列表失败, 请检查配置表"), e
+        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 28, "获取幻象羁绊配置列表失败, 请检查配置表"), e
     }
     GetPhantomFetterById(e)
     {
         var t = PhantomFetterById_1.configPhantomFetterById.GetConfig(e);
-        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取幻象羁绊配置失败, 请检查配置表", ["Id", e]), t
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 28, "获取幻象羁绊配置失败, 请检查配置表", ["Id", e]), t
     }
     GetPhantomLevelExpByGroupIdAndLevel(e, t)
     {
         var r = PhantomLevelByGroupIdAndLevel_1.configPhantomLevelByGroupIdAndLevel.GetConfig(e, t);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取幻象升级消耗配置失败, 请检查配置表", ["groupId", e], ["level", t]), r.Exp
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 28, "获取幻象升级消耗配置失败, 请检查配置表", ["groupId", e], ["level", t]), r.Exp
     }
     GetPhantomLevelListByGroupId(e)
     {
         var t = PhantomLevelByGroupId_1.configPhantomLevelByGroupId.GetConfigList(e);
-        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取幻象升级消耗配置列表失败, 请检查配置表", ["groupId", e]), t
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 28, "获取幻象升级消耗配置列表失败, 请检查配置表", ["groupId", e]), t
     }
     GetItemInfoById(e)
     {
         var t = ItemInfoById_1.configItemInfoById.GetConfig(e);
-        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取道具配置失败, 请检查配置表", ["itemId", e]), t
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 28, "获取道具配置失败, 请检查配置表", ["itemId", e]), t
     }
     GetPhantomExpItemById(e)
     {
         var t = PhantomExpItemByItemId_1.configPhantomExpItemByItemId.GetConfig(e);
-        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取幻象经验道具配置失败, 请检查配置表", ["itemId", e]), t
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 28, "获取幻象经验道具配置失败, 请检查配置表", ["itemId", e]), t
     }
     GetPhantomExpItemList()
     {
@@ -184,7 +184,7 @@ class PhantomBattleConfig extends ConfigBase_1.ConfigBase
     GetPhantomGrowthValueByGrowthIdAndLevel(e, t)
     {
         var r = PhantomGrowthByGrowthIdAndLevel_1.configPhantomGrowthByGrowthIdAndLevel.GetConfig(e, t);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取幻象成长曲线值配置失败, 请检查配置表", ["growthId", e], ["level", t]), r.Value
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 28, "获取幻象成长曲线值配置失败, 请检查配置表", ["growthId", e], ["level", t]), r.Value
     }
     GetPhantomSubPropertyByPropId(e)
     {
@@ -197,7 +197,7 @@ class PhantomBattleConfig extends ConfigBase_1.ConfigBase
     GetTrailPhantomPropItemById(e)
     {
         var t = TrialPhantomPropItemById_1.configTrialPhantomPropItemById.GetConfig(e);
-        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "获取configTrialPhantomPropItemById, 请检查配置表", ["id", e]), t.Prop
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 28, "获取configTrialPhantomPropItemById, 请检查配置表", ["id", e]), t.Prop
     }
     GetQualityIdentifyCost(e)
     {

@@ -39,7 +39,7 @@ class EffectModelHelper
         if (t && r)
         {
             let e = void 0;
-            return (e = c ? UE.KuroEffectLibrary.AddSceneComponentWithTransform(t, r, o, f, c) : UE.KuroEffectLibrary.AddSceneComponent(t, r, o, f)) || Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 25, "特效试图生成在不属于任何世界的actor上", ["Actor", t], ["ComponentClass", r], ["EffectDataPath", p ? p.GetName() : "unknown"]), e
+            return (e = c ? UE.KuroEffectLibrary.AddSceneComponentWithTransform(t, r, o, f, c) : UE.KuroEffectLibrary.AddSceneComponent(t, r, o, f)) || Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 26, "特效试图生成在不属于任何世界的actor上", ["Actor", t], ["ComponentClass", r], ["EffectDataPath", p ? p.GetName() : "unknown"]), e
         }
     }
 }

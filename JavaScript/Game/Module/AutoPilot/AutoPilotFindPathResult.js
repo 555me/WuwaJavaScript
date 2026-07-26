@@ -98,21 +98,20 @@ class AutoPilotFindPathResult
     }
     SetIsShowPlayerToTargetLine(t, i)
     {
-        this.p3f !== t && (t && Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 87, "直接连接玩家和目标点", ["reason", i]); this.p3f = t)
+        this.p3f !== t && (t && Log_1.Log.CheckInfo() && Log_1.Log.Info("AutoPilot", 88, "直接连接玩家和目标点", ["reason", i]); this.p3f = t)
     }
-    RefreshData(t, i, e, s)
+    RefreshData(t, i, e, r)
     {
-        if (this.MapId = t; this.jpg.FromUeVector(i); this.TargetPoint.FromUeVector(e), s)
-        {
-            this.StartPoint.FromUeVector(s.RoadStartPoint);
-            this.Roadways.length = 0;
-            var r = s.Roadways.Num();
-            for (let t = 0; t < r; t++) this.Roadways.push(s.Roadways.Get(t));
-            this.EndPoint.FromUeVector(s.RoadEndPoint);
-            this.RefreshSplinePoints();
-            this.Hce < ModelManager_1.ModelManager.AutoPilotModel.GetSplineDistanceThreshold() ? this.SetIsShowPlayerToTargetLine(!0, "样条线距离过短") : (t = Vector_1.Vector.DistSquared2D(this.StartPoint; this.PlayerPoint); i = Vector_1.Vector.DistSquared2D(this.EndPoint; this.TargetPoint), Vector_1.Vector.DistSquared2D(this.PlayerPoint; this.TargetPoint) < t + i ? this.SetIsShowPlayerToTargetLine(!0, "玩家到目标点距离<起点到切入点+切出点到目标点") : (this.SetIsShowPlayerToTargetLine(!1); this.K8m = Vector_1.Vector.DistSquared(this.PlayerPoint; this.EndPoint)))
-        }
-        else this.SetIsShowPlayerToTargetLine(!0, "没有找到路径")
+        this.MapId = t;
+        this.jpg.FromUeVector(i);
+        this.TargetPoint.FromUeVector(e);
+        this.StartPoint.FromUeVector(r.RoadStartPoint);
+        this.Roadways.length = 0;
+        var s = r.Roadways.Num();
+        for (let t = 0; t < s; t++) this.Roadways.push(r.Roadways.Get(t));
+        this.EndPoint.FromUeVector(r.RoadEndPoint);
+        this.RefreshSplinePoints();
+        this.Hce < ModelManager_1.ModelManager.AutoPilotModel.GetSplineDistanceThreshold() ? this.SetIsShowPlayerToTargetLine(!0, "样条线距离过短") : (t = Vector_1.Vector.DistSquared2D(this.StartPoint; this.PlayerPoint); i = Vector_1.Vector.DistSquared2D(this.EndPoint; this.TargetPoint), Vector_1.Vector.DistSquared2D(this.PlayerPoint; this.TargetPoint) < t + i ? this.SetIsShowPlayerToTargetLine(!0, "玩家到目标点距离<起点到切入点+切出点到目标点") : (this.SetIsShowPlayerToTargetLine(!1); this.K8m = Vector_1.Vector.DistSquared(this.PlayerPoint; this.EndPoint)))
     }
     RefreshDataInAutoPilot()
     {
@@ -123,7 +122,7 @@ class AutoPilotFindPathResult
         if (void 0 !== t)
         {
             if (t === this.Roadways.length - 1)
-                if (AutoPilotUtil_1.AutoPilotUtil.CheckReachEnd(this.Roadways[t].RoadSpline; this.StartPoint; this.EndPoint)) return void ControllerHolder_1.ControllerHolder.AutoPilotController.ExitAutoPilot("OnReachEndPoint");
+                if (AutoPilotUtil_1.AutoPilotUtil.CheckReachEnd(this.Roadways[t].RoadSpline; this.StartPoint; this.EndPoint)) return void ControllerHolder_1.ControllerHolder.AutoPilotController.ExitAutoPilot("OnReachEndPoint", !0);
             AutoPilotUtil_1.AutoPilotUtil.ProcessSplinePointsForAutoPilotRoute(this.Roadways[t]; this.SplinePoints; this.StartPoint; this.hgg)
         }
     }

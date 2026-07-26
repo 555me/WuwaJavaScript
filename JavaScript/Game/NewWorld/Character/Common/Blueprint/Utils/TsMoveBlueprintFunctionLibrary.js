@@ -351,10 +351,10 @@ class TsMoveBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     {
         return EntitySystem_1.EntitySystem.GetComponent(t, 122)?.LastRightSpeed ?? 0
     }
-    static SetPendulumData(t, e, i, n, r, o, a, s, m, y, c, _)
+    static SetPendulumData(t, e, i, n, r, o, s, a, m, y, c, _)
     {
         t = EntitySystem_1.EntitySystem.GetComponent(t, 79);
-        t?.Valid && t.SetPendulumData(e, i, n, r, o, a, s, m, y, c, _)
+        t?.Valid && t.SetPendulumData(e, i, n, r, o, s, a, m, y, c, _)
     }
     static Reset(t)
     {
@@ -438,11 +438,34 @@ class TsMoveBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
         n = EntitySystem_1.EntitySystem.GetComponent(t, 192);
         n?.Valid && (e = e; n = n.AnimLogicParamsSetter, (i = EntitySystem_1.EntitySystem.GetComponent(t, 3))?.Valid && (i = i.InputDirectProxy, n.InputDirect.Equals(i) || (n.InputDirect.DeepCopy(i); e.InputDirectRef = i.ToUeVectorOld())), (i = EntitySystem_1.EntitySystem.GetComponent(t, 50))?.Valid) && (t = i.IsMoving, n.IsMoving !== t && (n.IsMoving = t; e.IsMovingRef = t); t = i.HasMoveInput, n.HasMoveInput !== t) && (n.HasMoveInput = t; e.HasMoveInputRef = t)
     }
-    static UpdateAnimInfoMoveRoleNpc(t, e)
+    static UpdateAnimInfoMoveRoleNpc(e, t)
     {
-        var i, n;
-        r = EntitySystem_1.EntitySystem.GetComponent(t, 192);
-        r?.Valid && (e = e; r = r.AnimLogicParamsSetter, (i = EntitySystem_1.EntitySystem.GetComponent(t, 3))?.Valid && (i = i.InputDirectProxy, r.InputDirect.Equals(i) || (r.InputDirect.DeepCopy(i); e.InputDirectRef = i.ToUeVectorOld())), (i = EntitySystem_1.EntitySystem.GetComponent(t, 50))?.Valid && (n = i.Acceleration, r.Acceleration.Equals(n) || (r.Acceleration.DeepCopy(n); e.AccelerationRef = n.ToUeVectorOld()); n = i.IsMoving, r.IsMoving !== n && (r.IsMoving = n; e.IsMovingRef = n); n = i.HasMoveInput, r.HasMoveInput !== n && (r.HasMoveInput = n; e.HasMoveInputRef = n); n = i.Speed, r.Speed !== n && (r.Speed = n; e.SpeedRef = n); n = i.IsRegionMoveMode, r.IsRegionMoveMode !== n) && (r.IsRegionMoveMode = n; e.IsRegionMoveModeRef = n), (i = EntitySystem_1.EntitySystem.GetComponent(t, 247))?.Valid) && (n = i.IsDriver, r.IsDriver !== n && (r.IsDriver = n; e.IsDriver = n); t = i.IsOnVehicle, r.IsOnVehicle !== t && (r.IsOnVehicle = t; e.IsOnVehicle = t); n = i.IsOnVehicleWithOther, r.IsOnVehicleWithOther !== n && (r.IsOnVehicleWithOther = n; e.IsOnVehicleWithOther = n); t = i.VehicleTypeInt, r.VehicleType !== t) && (r.VehicleType = t; e.VehicleType = t)
+        var i = EntitySystem_1.EntitySystem.GetComponent(e, 192);
+        if (i?.Valid)
+        {
+            var i = i.AnimLogicParamsSetter;
+            n = EntitySystem_1.EntitySystem.GetComponent(e, 3);
+            r = (n?.Valid && (r = n.InputDirectProxy, i.InputDirect.Equals(r) || (i.InputDirect.DeepCopy(r); t.InputDirectRef = r.ToUeVectorOld())), EntitySystem_1.EntitySystem.GetComponent(e, 50));
+            r = (r?.Valid && (o = r.Acceleration, i.Acceleration.Equals(o) || (i.Acceleration.DeepCopy(o); t.AccelerationRef = o.ToUeVectorOld()); o = r.IsMoving, i.IsMoving !== o && (i.IsMoving = o; t.IsMovingRef = o); o = r.HasMoveInput, i.HasMoveInput !== o && (i.HasMoveInput = o; t.HasMoveInputRef = o); o = r.Speed, i.Speed !== o && (i.Speed = o; t.SpeedRef = o); o = r.IsRegionMoveMode, i.IsRegionMoveMode !== o) && (i.IsRegionMoveMode = o; t.IsRegionMoveModeRef = o), EntitySystem_1.EntitySystem.GetComponent(e, 247));
+            r = (r?.Valid && (o = r.IsDriver, i.IsDriver !== o && (i.IsDriver = o; t.IsDriver = o); o = r.IsOnVehicle, i.IsOnVehicle !== o && (i.IsOnVehicle = o; t.IsOnVehicle = o); o = r.IsOnVehicleWithOther, i.IsOnVehicleWithOther !== o && (i.IsOnVehicleWithOther = o; t.IsOnVehicleWithOther = o); o = r.VehicleTypeInt, i.VehicleType !== o) && (i.VehicleType = o; t.VehicleType = o), !!EntitySystem_1.EntitySystem.GetComponent(e, 250)?.Valid);
+            if (i.EnableAdditiveTurn !== r && (i.EnableAdditiveTurn = r; t.EnableAdditiveTurnRef = r), r && n?.Valid)
+            {
+                var o = Time_1.Time.DeltaTimeSeconds;
+                e = n.ActorRotationProxy.Yaw;
+                if (!i.TurnYawRateHasLast || o <= 0) i.TurnYawRateHasLast = !0;
+                i.TurnYawRate = 0;
+                else
+                {
+                    let t = e - i.TurnYawRateLastYaw;
+                    180 < t ? t -= 360 : t < -180 && (t += 360);
+                    r = t / o;
+                    n = MathUtils_1.MathUtils.Clamp(8 * o, 0, 1);
+                    i.TurnYawRate = MathUtils_1.MathUtils.Lerp(i.TurnYawRate, r, n)
+                }
+                i.TurnYawRateLastYaw = e;
+                t.TurnYawRateRef = MathUtils_1.MathUtils.Clamp(i.TurnYawRate, -180, 180)
+            }
+        }
     }
     static TurnOnAutomaticFlightMode(t, e)
     {
@@ -494,15 +517,15 @@ class TsMoveBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
         }
         i = t.Entity.GetComponent(50), tmpVector.FromUeVector(n);
         r = GravityUtils_1.GravityUtils.GetZnInGravityForActor(t, tmpVector);
-        let a = r;
-        i?.Valid ? a += i.CharacterMovement.GetGravityZ() * e * (1 - o * CharacterSwimComponent_1.SWIMMING_BUOYANCY) : a += 1960 * e * (1 - o * CharacterSwimComponent_1.SWIMMING_BUOYANCY);
-        n = (r + (a *= Math.pow(CharacterSwimComponent_1.SWIMMING_DECELERATION, e))) / 2 * e;
+        let s = r;
+        i?.Valid ? s += i.CharacterMovement.GetGravityZ() * e * (1 - o * CharacterSwimComponent_1.SWIMMING_BUOYANCY) : s += 1960 * e * (1 - o * CharacterSwimComponent_1.SWIMMING_BUOYANCY);
+        n = (r + (s *= Math.pow(CharacterSwimComponent_1.SWIMMING_DECELERATION, e))) / 2 * e;
         n = MathUtils_1.MathUtils.Clamp(n, 2 * (o - 1) * t.ScaledHalfHeight, 2 * o * t.ScaledHalfHeight);
-        return tmpVector.Reset(), GravityUtils_1.GravityUtils.AddZnInGravityForActor(t, tmpVector, n), i?.Valid ? i.MoveCharacter(tmpVector, e, "SimpleSwim") : t.AddActorWorldOffset(tmpVector.ToUeVector(), "SimpleSwim", !0), tmpVector2.Reset(), GravityUtils_1.GravityUtils.AddZnInGravityForActor(t, tmpVector2, a), tmpVector2.ToUeVector()
+        return tmpVector.Reset(), GravityUtils_1.GravityUtils.AddZnInGravityForActor(t, tmpVector, n), i?.Valid ? i.MoveCharacter(tmpVector, e, "SimpleSwim") : t.AddActorWorldOffset(tmpVector.ToUeVector(), "SimpleSwim", !0), tmpVector2.Reset(), GravityUtils_1.GravityUtils.AddZnInGravityForActor(t, tmpVector2, s), tmpVector2.ToUeVector()
     }
-    static EnterRoll(t, e, i, n, r, o, a)
+    static EnterRoll(t, e, i, n, r, o, s)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 42)?.EnterRoll(e, i, n, r, o, a)
+        EntitySystem_1.EntitySystem.GetComponent(t, 42)?.EnterRoll(e, i, n, r, o, s)
     }
     static LeaveRoll(t)
     {
@@ -545,6 +568,22 @@ class TsMoveBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
             0 < i && (MathUtils_1.MathUtils.CommonTempVector.MultiplyEqual(i), TsMoveBlueprintFunctionLibrary.MoveCharacterDetectFloor(t.ActorComp, MathUtils_1.MathUtils.CommonTempVector), t?.MoveCharacter(MathUtils_1.MathUtils.CommonTempVector, Time_1.Time.DeltaTimeSeconds, "TsMoveBlueprintFunctionLibrary.MoveCharacter"))
         }
         return !0
+    }
+    static StartAssistedWalk(t)
+    {
+        EntitySystem_1.EntitySystem.GetComponent(t, 50)?.MoveController.StartAssistedWalk()
+    }
+    static EnterAssistedWalkIdle(t)
+    {
+        EntitySystem_1.EntitySystem.GetComponent(t, 50)?.MoveController.EnterAssistedWalkIdle()
+    }
+    static EnterAssistedWalking(t)
+    {
+        EntitySystem_1.EntitySystem.GetComponent(t, 50)?.MoveController.EnterAssistedWalking()
+    }
+    static LeftAssistedWalking(t)
+    {
+        EntitySystem_1.EntitySystem.GetComponent(t, 50)?.MoveController.LeftAssistedWalking()
     }
     static LeftStartSwing(t)
     {

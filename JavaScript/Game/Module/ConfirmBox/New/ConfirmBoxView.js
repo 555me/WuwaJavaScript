@@ -165,11 +165,16 @@ this.Bke]]
     }
     Mqt()
     {
-        var t = this.OpenParam;
-        i = this.GetExtendToggle(6);
-        e = this.GetText(7);
-        i.RootUIComp.SetUIActive(t.HasToggle);
-        this.ToggleFunction = void 0, t.HasToggle && e && (StringUtils_1.StringUtils.IsBlank(t.ToggleText) ? StringUtils_1.StringUtils.IsBlank(t.ToggleTextKey) ? i.RootUIComp.SetUIActive(!1) : LguiUtil_1.LguiUtil.SetLocalTextNew(e, t.ToggleTextKey) : e.SetText(t.ToggleText); this.ToggleFunction = t.GetToggleFunction())
+        const e = this.OpenParam;
+        e.HasToggle || 1 === ConfigManager_1.ConfigManager.ConfirmBoxConfig.GetConfirmBoxConfig(e.ConfigId)?.ToggleType && (e.HasToggle = !0; e.ToggleTextKey = "Text_Confirmation_Box_Prompt"; e.SetToggleFunction(t =>
+        {
+            var i = ModelManager_1.ModelManager.ConfirmBoxModel;
+            i && (t ? i.NotShowAgainSet.add(e.ConfigId) : i.NotShowAgainSet.delete(e.ConfigId))
+        }));
+        var t = this.GetExtendToggle(6);
+        i = this.GetText(7);
+        t.RootUIComp.SetUIActive(e.HasToggle);
+        this.ToggleFunction = void 0, e.HasToggle && i && (StringUtils_1.StringUtils.IsBlank(e.ToggleText) ? StringUtils_1.StringUtils.IsBlank(e.ToggleTextKey) ? t.RootUIComp.SetUIActive(!1) : LguiUtil_1.LguiUtil.SetLocalTextNew(i, e.ToggleTextKey) : i.SetText(e.ToggleText); this.ToggleFunction = e.GetToggleFunction())
     }
     OnBeforeDestroy()
     {

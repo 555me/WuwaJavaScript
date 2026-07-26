@@ -5,7 +5,9 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.PayShopModel = void 0;
 const Log_1 = require("../../../Core/Common/Log");
+MultiTextLang_1 = require("../../../Core/Define/ConfigQuery/MultiTextLang");
 ModelBase_1 = require("../../../Core/Framework/ModelBase");
+StringUtils_1 = require("../../../Core/Utils/StringUtils");
 EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
 LocalStorage_1 = require("../../Common/LocalStorage");
@@ -14,6 +16,8 @@ TimeUtil_1 = require("../../Common/TimeUtil");
 ConfigManager_1 = require("../../Manager/ConfigManager");
 ModelManager_1 = require("../../Manager/ModelManager");
 HonamiStoryUtil_1 = require("../HonamiStory/HonamiStoryUtil");
+ItemRewardDefine_1 = require("../ItemReward/ItemRewardDefine");
+RewardItemData_1 = require("../ItemReward/RewardData/RewardItemData");
 PayShopGoods_1 = require("./PayShopData/PayShopGoods");
 PayShopGoodsData_1 = require("./PayShopData/PayShopGoodsData");
 PayShopInfoData_1 = require("./PayShopData/PayShopInfoData");
@@ -35,23 +39,25 @@ class PayShopModel extends ModelBase_1.ModelBase
         this.PFi = !1;
         this.xFi = new Array;
         this.BusinessCompliance = !1;
-        this.Bov = new Map([[7, () => 0 < this.GetPayShopTabIdList(7, !1).length]]);
+        this.Rnv = new Map([[7, () => 0 < this.GetPayShopTabIdList(7, !1).length]]);
         this.L4a = (e, t) => e.GetGoodsData().GetSortValue() !== t.GetGoodsData().GetSortValue() ? e.GetGoodsData().GetSortValue() - t.GetGoodsData().GetSortValue() : e.GetGoodsId() - t.GetGoodsId();
         this.A4a = (e, t) => e.GetItemData().Quality !== t.GetItemData().Quality ? t.GetItemData().Quality - e.GetItemData().Quality : e.GetGoodsData().GetSortValue() !== t.GetGoodsData().GetSortValue() ? e.GetGoodsData().GetSortValue() - t.GetGoodsData().GetSortValue() : e.GetGoodsId() - t.GetGoodsId();
         this.Qjs = (e, t) =>
         {
-            var o, r;
-            return e.IsSoldOut() !== t.IsSoldOut() ? e.IsSoldOut() ? 1 : -1 : e.IfCanBuy() !== t.IfCanBuy() ? e.IfCanBuy() ? -1 : 1 : (o = e.GetItemData(); r = t.GetItemData(), o.Quality !== r.Quality ? r.Quality - o.Quality : e.GetGoodsData().GetSortValue() !== t.GetGoodsData().GetSortValue() ? e.GetGoodsData().GetSortValue() - t.GetGoodsData().GetSortValue() : e.GetGoodsId() - t.GetGoodsId())
+            var r, a;
+            return e.IsSoldOut() !== t.IsSoldOut() ? e.IsSoldOut() ? 1 : -1 : e.IfCanBuy() !== t.IfCanBuy() ? e.IfCanBuy() ? -1 : 1 : (r = e.GetItemData(); a = t.GetItemData(), r.Quality !== a.Quality ? a.Quality - r.Quality : e.GetGoodsData().GetSortValue() !== t.GetGoodsData().GetSortValue() ? e.GetGoodsData().GetSortValue() - t.GetGoodsData().GetSortValue() : e.GetGoodsId() - t.GetGoodsId())
         };
         this.wFi = (e, t) =>
         {
-            var o, r;
-            return e.IsSoldOut() !== t.IsSoldOut() ? e.IsSoldOut() ? 1 : -1 : e.IsLocked() !== t.IsLocked() ? e.IsLocked() ? 1 : -1 : e.IfCanBuy() !== t.IfCanBuy() ? e.IfCanBuy() ? -1 : 1 : e.GetGoodsData().GetSortValue() !== t.GetGoodsData().GetSortValue() ? e.GetGoodsData().GetSortValue() - t.GetGoodsData().GetSortValue() : (o = e.GetItemData(); r = t.GetItemData(), o.Quality !== r.Quality ? r.Quality - o.Quality : e.GetGoodsId() - t.GetGoodsId())
-        }
+            var r, a;
+            return e.IsSoldOut() !== t.IsSoldOut() ? e.IsSoldOut() ? 1 : -1 : e.IsLocked() !== t.IsLocked() ? e.IsLocked() ? 1 : -1 : e.IfCanBuy() !== t.IfCanBuy() ? e.IfCanBuy() ? -1 : 1 : e.GetGoodsData().GetSortValue() !== t.GetGoodsData().GetSortValue() ? e.GetGoodsData().GetSortValue() - t.GetGoodsData().GetSortValue() : (r = e.GetItemData(); a = t.GetItemData(), r.Quality !== a.Quality ? a.Quality - r.Quality : e.GetGoodsId() - t.GetGoodsId())
+        };
+        this.ConsoleExtraPerformancePayGiftId = 0;
+        this.vDv = new Map
     }
     IsPayShopVisible(e)
     {
-        e = this.Bov.get(e);
+        e = this.Rnv.get(e);
         return !e || e()
     }
     set Version(e)
@@ -69,8 +75,8 @@ class PayShopModel extends ModelBase_1.ModelBase
     GetTabInfoByPayShopIdId(e)
     {
         var t;
-        for (const o of this.GetPayShopIdList())
-            if (o === e) return t = this.GetPayShopInfoDynamicTabId(o), ConfigManager_1.ConfigManager.DynamicTabConfig.GetTabViewConfById(t)
+        for (const r of this.GetPayShopIdList())
+            if (r === e) return t = this.GetPayShopInfoDynamicTabId(r), ConfigManager_1.ConfigManager.DynamicTabConfig.GetTabViewConfById(t)
     }
     SetPayShopInfoList(e)
     {
@@ -79,11 +85,11 @@ class PayShopModel extends ModelBase_1.ModelBase
     }
     SetPayShopRecommendData(e)
     {
-        for (const r of e)
+        for (const a of e)
         {
-            var t = r.s5n;
-            o = this.g2d.get(t);
-            o ? o.Phrase(r) : ((o = new PayShopRecommendData_1.PayShopRecommendData).Phrase(r); this.g2d.set(t, o))
+            var t = a.s5n;
+            r = this.g2d.get(t);
+            r ? r.Phrase(a) : ((r = new PayShopRecommendData_1.PayShopRecommendData).Phrase(a); this.g2d.set(t, r))
         }
     }
     CheckRecommendHasBought(e, t)
@@ -100,10 +106,10 @@ class PayShopModel extends ModelBase_1.ModelBase
         if (0 !== e.length)
         {
             this.f2d = [];
-            for (const o of e)
+            for (const r of e)
             {
                 var t = new PayShopTabData_1.PayShopTabData;
-                t.Phrase(o);
+                t.Phrase(r);
                 this.f2d.push(t)
             }
         }
@@ -115,14 +121,14 @@ class PayShopModel extends ModelBase_1.ModelBase
     }
     SetPayShopGoodsList(e)
     {
-        var t, o;
-        r = new Set;
-        for (const a of e)
+        var t, r;
+        a = new Set;
+        for (const o of e)
         {
-            let e = this.uFi.get(a.s5n);
-            e ? this.RefreshPayShopGoods(a) : (t = a.tjn, (o = this.DFi.get(t) ?? new Set).add(a.s5n); this.DFi.set(t, o); e = this.qFi(a, t)), r.add(e.GetTabId())
+            let e = this.uFi.get(o.s5n);
+            e ? this.RefreshPayShopGoods(o) : (t = o.tjn, (r = this.DFi.get(t) ?? new Set).add(o.s5n); this.DFi.set(t, r); e = this.qFi(o, t)), a.add(e.GetTabId())
         }
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshGoodsList, r)
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshGoodsList, a)
     }
     GetPayShopInfoById(e)
     {
@@ -131,15 +137,15 @@ class PayShopModel extends ModelBase_1.ModelBase
     BFi(e)
     {
         var t = e.s5n;
-        o = e.bMs;
-        r = new Set;
-        for (const a of o) r.add(a.s5n);
-        this.qFi(a, t);
-        this.DFi.set(t, r);
-        o = this.m2d.get(t) ?? new PayShopInfoData_1.PayShopInfoData;
-        o.Phrase(e);
-        this.m2d.set(t, o);
-        this.PFi = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:Root 刷新商城数据", ["ShopId", t], ["goodsLength", r.size])
+        r = e.bMs;
+        a = new Set;
+        for (const o of r) a.add(o.s5n);
+        this.qFi(o, t);
+        this.DFi.set(t, a);
+        r = this.m2d.get(t) ?? new PayShopInfoData_1.PayShopInfoData;
+        r.Phrase(e);
+        this.m2d.set(t, r);
+        this.PFi = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:Root 刷新商城数据", ["ShopId", t], ["goodsLength", a.size])
     }
     RefreshPayShopGoods(e)
     {
@@ -149,20 +155,20 @@ class PayShopModel extends ModelBase_1.ModelBase
     }
     qFi(e, t)
     {
-        var o = new PayShopGoodsData_1.PayShopGoodsData;
-        e = (o.Phrase(e), new PayShopGoods_1.PayShopGoods(t));
-        return e.SetGoodsData(o);
-        this.uFi.set(o.Id, e), e
+        var r = new PayShopGoodsData_1.PayShopGoodsData;
+        e = (r.Phrase(e), new PayShopGoods_1.PayShopGoods(t));
+        return e.SetGoodsData(r);
+        this.uFi.set(r.Id, e), e
     }
     UnLockPayShopGoods(e)
     {
         var t = new Map;
-        for (const r of e)
+        for (const a of e)
         {
-            var o = this.uFi.get(r);
-            o.SetUnLock();
-            let e = t.get(o.PayShopId);
-            (e = e || new Set).add(o.GetTabId()), t.set(o.PayShopId, e)
+            var r = this.uFi.get(a);
+            r.SetUnLock();
+            let e = t.get(r.PayShopId);
+            (e = e || new Set).add(r.GetTabId()), t.set(r.PayShopId, e)
         }
         this.PFi = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UnLockGoods, t)
     }
@@ -173,47 +179,47 @@ class PayShopModel extends ModelBase_1.ModelBase
             this.xFi.push(t)
         }); this.xFi.sort((e, t) =>
         {
-            var o = this.GetPayShopInfoSort(e);
-            r = this.GetPayShopInfoSort(t);
-            return o !== r ? o - r : e - t
+            var r = this.GetPayShopInfoSort(e);
+            a = this.GetPayShopInfoSort(t);
+            return r !== a ? r - a : e - t
         })) : this.xFi
     }
-    GetPayShopTabIdList(a; e = !0)
+    GetPayShopTabIdList(o; e = !0)
     {
         var t = new Set;
-        if (1 === a)
-            for (const r of this.GetNeedShowRecommendData()) t.has(r.Id) || t.add(r.Id);
+        if (1 === o)
+            for (const a of this.GetNeedShowRecommendData()) t.has(a.Id) || t.add(a.Id);
         else
-            for (const i of this.cAv(a)) this.dAv(a, i) && t.add(i.GetTabId());
-        if (6 === a)
+            for (const i of this.p9v(o)) this.v9v(o, i) && t.add(i.GetTabId());
+        if (6 === o)
             for (const n of ModelManager_1.ModelManager.PayGiftModel.GetSkinTabList()) t.add(n);
-        7 === a && ModelManager_1.ModelManager.WeekCardModel.GetViewModel(1).IsKindOpen() && t.add(PayShopDefine_1.NEW_PLAYER_SHOP_WEEK_CARD_TAB_ID);
-        var o = Array.from(t);
-        return e && o.sort((e, t) =>
+        7 === o && ModelManager_1.ModelManager.WeekCardModel.GetViewModel(1).IsKindOpen() && t.add(PayShopDefine_1.NEW_PLAYER_SHOP_WEEK_CARD_TAB_ID);
+        var r = Array.from(t);
+        return e && r.sort((e, t) =>
         {
-            var o = this.GetPayShopTabDataByPayShopIdAndTabId(a, e);
-            r = this.GetPayShopTabDataByPayShopIdAndTabId(a, t);
-            o = o ? o.Sort : 0;
+            var r = this.GetPayShopTabDataByPayShopIdAndTabId(o, e);
+            a = this.GetPayShopTabDataByPayShopIdAndTabId(o, t);
             r = r ? r.Sort : 0;
-            return o !== r ? o - r : e - t
-        }), o
+            a = a ? a.Sort : 0;
+            return r !== a ? r - a : e - t
+        }), r
     }
-    cAv(e)
+    p9v(e)
     {
         var t;
-        o = [];
-        r = this.DFi.get(e);
-        if (r)
-            for (const a of r) o.push(this.uFi.get(a));
-        if (this.E60(e))
-            for (const i of ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsList()) i.PayShopId === e && ((t = i.GetGetPayGiftData()) && t.ShowInShop() && t.CanShowInShopTab()) && o.push(i);
-        return o
+        r = [];
+        a = this.DFi.get(e);
+        if (a)
+            for (const o of a) r.push(this.uFi.get(o));
+        if (this.n80(e))
+            for (const i of ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsList()) i.PayShopId === e && ((t = i.GetGetPayGiftData()) && t.ShowInShop() && t.CanShowInShopTab()) && r.push(i);
+        return r
     }
-    dAv(e, t)
+    v9v(e, t)
     {
-        var o = t.GetTabId();
-        if ((7 === e || 3 === e && PayShopDefine_1.giftBagShopSpecialTabList.includes(o)) && !t.CheckGoodIfShow()) return !1;
-        t = this.GetPayShopTabDataByPayShopIdAndTabId(e, o);
+        var r = t.GetTabId();
+        if ((7 === e || 3 === e && PayShopDefine_1.giftBagShopSpecialTabList.includes(r)) && !t.CheckGoodIfShow()) return !1;
+        t = this.GetPayShopTabDataByPayShopIdAndTabId(e, r);
         if (t && 0 < t.BeginTime && 0 < t.EndTime)
         {
             e = TimeUtil_1.TimeUtil.GetServerTime();
@@ -225,17 +231,17 @@ class PayShopModel extends ModelBase_1.ModelBase
     {
         var t = this.DFi.get(e);
         if (!t) return 0;
-        let o = 0;
-        r = 0;
+        let r = 0;
+        a = 0;
         for (const s of t)
         {
-            var a, i;
+            var o, i;
             n = this.uFi.get(s).GetTabId();
-            0 === o && 0 === r ? (o = n; a = this.GetPayShopTabDataByPayShopIdAndTabId(e, o); r = a ? a.Sort : 0) : (i = (a = this.GetPayShopTabDataByPayShopIdAndTabId(e, o)) ? a.Sort : 0, (r > i || r === i && o > n) && (o = n; r = i))
+            0 === r && 0 === a ? (r = n; o = this.GetPayShopTabDataByPayShopIdAndTabId(e, r); a = o ? o.Sort : 0) : (i = (o = this.GetPayShopTabDataByPayShopIdAndTabId(e, r)) ? o.Sort : 0, (a > i || a === i && r > n) && (r = n; a = i))
         }
-        return o
+        return r
     }
-    E60(e)
+    n80(e)
     {
         return PayShopDefine_1.payGiftRoutedShopSet.has(e)
     }
@@ -245,48 +251,48 @@ class PayShopModel extends ModelBase_1.ModelBase
     }
     GetPayShopGoodsByTabType(e; t = 1)
     {
-        var o = [];
-        if (this.E60(e))
-            for (const i of ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsList()) i.PayShopId === e && i.GetGetPayGiftData().ShowInShop() && i.GetGetPayGiftData().CanShowInShopTab() && o.push(i);
+        var r = [];
+        if (this.n80(e))
+            for (const i of ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsList()) i.PayShopId === e && i.GetGetPayGiftData().ShowInShop() && i.GetGetPayGiftData().CanShowInShopTab() && r.push(i);
         else if (this.aUl(e))
-            for (const n of ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsList()) n.GetTabId() === t && n.GetGetPayGiftData().ShowInSkinTab() && n.GetGetPayGiftData().CanShowInShopTab() && o.push(n);
-        var r = this.DFi.get(e);
-        if (r)
-            for (const s of r)
+            for (const n of ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsList()) n.GetTabId() === t && n.GetGetPayGiftData().ShowInSkinTab() && n.GetGetPayGiftData().CanShowInShopTab() && r.push(n);
+        var a = this.DFi.get(e);
+        if (a)
+            for (const s of a)
             {
-                var a = this.uFi.get(s);
-                o.push(a)
+                var o = this.uFi.get(s);
+                r.push(o)
             }
-        return o
+        return r
     }
     GetGoodsInTab(e, t)
     {
-        var o = [];
-        for (const a of this.DFi.get(e))
+        var r = [];
+        for (const o of this.DFi.get(e))
         {
-            var r = this.uFi.get(a);
-            o.push(r)
+            var a = this.uFi.get(o);
+            r.push(a)
         }
-        for (const i of o)
+        for (const i of r)
             if (i.GetItemData().ItemId === t)
                 if (i.CheckGoodIfShow()) return i
     }
-    GetPayShopTabData(e; t = 1; o = !0)
+    GetPayShopTabData(e; t = 1; r = !0)
     {
         if (-1 === e || 0 === e) return [];
-        var r = [];
-        for (const a of this.GetPayShopGoodsByTabType(e, t)) a.GetTabId() === t && a.CheckGoodIfShow() && r.push(a);
-        return o ? this.R4a(e, r) : r
+        var a = [];
+        for (const o of this.GetPayShopGoodsByTabType(e, t)) o.GetTabId() === t && o.CheckGoodIfShow() && a.push(o);
+        return r ? this.R4a(e, a) : a
     }
     R4a(e, t)
     {
         if (1 === this.GetPayShopInfoSortRule(e))
         {
-            var o = [];
-            r = [];
+            var r = [];
             a = [];
-            for (const i of t)(i.IsSoldOut() ? a : i.IfCanBuy() ? o : r).push(i);
-            return o.sort(this.A4a), r.sort(this.L4a), a.sort(this.A4a), o.concat(r).concat(a)
+            o = [];
+            for (const i of t)(i.IsSoldOut() ? o : i.IfCanBuy() ? r : a).push(i);
+            return r.sort(this.A4a), a.sort(this.L4a), o.sort(this.A4a), r.concat(a).concat(o)
         }
         e = this.$js(e);
         return t.sort(e)
@@ -319,8 +325,8 @@ class PayShopModel extends ModelBase_1.ModelBase
     }
     UpdatePayShopGoodsCount(e, t)
     {
-        var o = this.uFi.get(e);
-        o.IsLimitGoods() && (o.AddBoughtCount(t), o.IsSoldOut()) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GoodsSoldOut, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshGoods, e, o.PayShopId; o.GetTabId())
+        var r = this.uFi.get(e);
+        r.IsLimitGoods() && (r.AddBoughtCount(t), r.IsSoldOut()) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GoodsSoldOut, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshGoods, e, r.PayShopId; r.GetTabId())
     }
     UpdateActivityPayShopGoodsCount(e, t)
     {
@@ -330,7 +336,7 @@ class PayShopModel extends ModelBase_1.ModelBase
     GetNeedCheckGoods(e)
     {
         var t = [];
-        for (const o of this.GetPayShopGoodsByTabType(e)) o.IsShowInShop() && (o.InUpdateTime() || o.InUnPermanentSellTime() || o.WillSell()) && t.push(o);
+        for (const r of this.GetPayShopGoodsByTabType(e)) r.IsShowInShop() && (r.InUpdateTime() || r.InUnPermanentSellTime() || r.WillSell()) && t.push(r);
         return t
     }
     CheckPayShopEntranceHasRedDot()
@@ -346,8 +352,8 @@ class PayShopModel extends ModelBase_1.ModelBase
         if (100 === e) return !LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopRechargeRedDot, !1) && ModelManager_1.ModelManager.PayItemModel.HasBonusData();
         var t = this.GetPayShopInfoTabViewType(e);
         if (PayShopDefine_1.payShopViewTabType.includes(t))
-            for (const o of this.GetPayShopTabIdList(e, !1))
-                if (this.CheckPayShopTabHasRedDot(e, o)) return !0;
+            for (const r of this.GetPayShopTabIdList(e, !1))
+                if (this.CheckPayShopTabHasRedDot(e, r)) return !0;
         return !1
     }
     CheckPayShopTabHasRedDot(e; t = 1)
@@ -355,13 +361,13 @@ class PayShopModel extends ModelBase_1.ModelBase
         if (1 === e) return this.Hzl(e, t);
         if (7 === e && t === PayShopDefine_1.NEW_PLAYER_SHOP_WEEK_CARD_TAB_ID) return ModelManager_1.ModelManager.WeekCardModel.GetViewModel(1).GetRedDotState();
         if (6 === e && 1 !== t)
-            for (const r of ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsList())
-                if (r.GetTabId() === t)
+            for (const a of ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsList())
+                if (a.GetTabId() === t)
                 {
-                    var o = r.GetGetPayGiftData();
-                    if (o.ShowInSkinTab() && o.CanShowInShopTab() && r.GetIfNeedRemind()) return !0
-                } for (const a of this.GetPayShopTabData(e, t, !1))
-            if (a.GetIfNeedRemind()) return !0;
+                    var r = a.GetGetPayGiftData();
+                    if (r.ShowInSkinTab() && r.CanShowInShopTab() && a.GetIfNeedRemind()) return !0
+                } for (const o of this.GetPayShopTabData(e, t, !1))
+            if (o.GetIfNeedRemind()) return !0;
         return !1
     }
     Hzl(e; t = 1)
@@ -370,23 +376,23 @@ class PayShopModel extends ModelBase_1.ModelBase
     }
     ReadShopItemCheckFlag(t; e = 1)
     {
-        let o = [];
-        r = !1;
-        for (const a of o = this.E60(t) ? ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsList().filter(e => e.PayShopId === t) : this.GetPayShopTabData(t, e, !1)) a.IsSoldOut() || a.IsLocked() || !a.IfCanBuy() || ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked; a.GetGoodsId()) || (ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked; a.GetGoodsId()); r = !0);
-        return r && ModelManager_1.ModelManager.NewFlagModel.SaveNewFlagConfig(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked), r
+        let r = [];
+        a = !1;
+        for (const o of r = this.n80(t) ? ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsList().filter(e => e.PayShopId === t) : this.GetPayShopTabData(t, e, !1)) o.IsSoldOut() || o.IsLocked() || !o.IfCanBuy() || ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked; o.GetGoodsId()) || (ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked; o.GetGoodsId()); a = !0);
+        return a && ModelManager_1.ModelManager.NewFlagModel.SaveNewFlagConfig(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked), a
     }
     CheckShopItemCheckFlag(t; e = 1)
     {
-        let o = [];
-        for (const r of o = this.E60(t) ? ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsList().filter(e => e.PayShopId === t) : this.GetPayShopTabData(t, e, !1))
-            if (!r.IsSoldOut() && !r.IsLocked() && r.IfCanBuy())
-                if (!ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked; r.GetGoodsId())) return !0;
+        let r = [];
+        for (const a of r = this.n80(t) ? ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsList().filter(e => e.PayShopId === t) : this.GetPayShopTabData(t, e, !1))
+            if (!a.IsSoldOut() && !a.IsLocked() && a.IfCanBuy())
+                if (!ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked; a.GetGoodsId())) return !0;
         return !1
     }
     GetPayShopItemQualitySpriteByItemIdAndQuality(e, t)
     {
-        var o = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(e);
-        return (13 === o ? ConfigManager_1.ConfigManager.DangoAbyssConfig.GetAbyssQualityById(t) : 17 === o || HonamiStoryUtil_1.HonamiStoryUtil.CheckIsPluginBoxItem(e) ? ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryQuality(t) : ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(t)).PayShopQualitySprite
+        var r = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(e);
+        return (13 === r ? ConfigManager_1.ConfigManager.DangoAbyssConfig.GetAbyssQualityById(t) : 17 === r || HonamiStoryUtil_1.HonamiStoryUtil.CheckIsPluginBoxItem(e) ? ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryQuality(t) : ConfigManager_1.ConfigManager.ItemConfig.GetQualityConfig(t)).PayShopQualitySprite
     }
     GetPayShopInfoTabViewType(e)
     {
@@ -416,16 +422,16 @@ class PayShopModel extends ModelBase_1.ModelBase
     GetPayShopTableList(e)
     {
         var t = new Array;
-        for (const r of this.f2d) r.ShopId === e && t.push(r);
-        var o = [];
+        for (const a of this.f2d) a.ShopId === e && t.push(a);
+        var r = [];
         t.sort((e, t) => e.Sort - t.Sort);
-        for (const a of t) a.Enable && o.push(a.TabId);
-        return o
+        for (const o of t) o.Enable && r.push(o.TabId);
+        return r
     }
     GetPayShopTabDataByPayShopIdAndTabId(e, t)
     {
-        for (const o of this.f2d)
-            if (o.ShopId === e && o.TabId === t) return o
+        for (const r of this.f2d)
+            if (r.ShopId === e && r.TabId === t) return r
     }
     GetRecommendData()
     {
@@ -445,10 +451,68 @@ class PayShopModel extends ModelBase_1.ModelBase
     {
         return this.g2d.get(e)
     }
+    AddPreviewPayGiftEntry(e, t)
+    {
+        e <= 0 || this.vDv.set(e, t)
+    }
+    TryGetPreviewPayGiftEntry(e)
+    {
+        return this.vDv.get(e)
+    }
+    ClearPreviewPayGiftEntries()
+    {
+        0 !== this.vDv.size && this.vDv.clear()
+    }
+    TryBuildConsoleExtraPayGiftPreview(e)
+    {
+        if (e === ItemRewardDefine_1.PAY_REASON)
+        {
+            e = this.ConsoleExtraPerformancePayGiftId;
+            if (!(e <= 0))
+            {
+                this.ConsoleExtraPerformancePayGiftId = 0;
+                var t = ModelManager_1.ModelManager.PayGiftModel?.GetPayGiftDataById(e);
+                if (t)
+                {
+                    var r;
+                    a = this.yDv(t);
+                    if (0 !== a.length) return r = a[0].ConfigId;
+                    t = {
+                        EndStampSec: Math.floor(Date.now() / 1e3) + ItemRewardDefine_1.CONSOLE_EXTRA_PAY_GIFT_PREVIEW_DURATION_SEC,
+                        Title: this.SDv(t),
+                        RewardListDesc: this.MDv(t)
+                    };
+                    this.AddPreviewPayGiftEntry(r, t),
+                    {
+                        PreviewItems: a
+                    };
+                    Log_1.Log.CheckWarn() && Log_1.Log.Warn("Shop", 28, "[ConsoleExtraPayGift] preview items empty, fallback", ["payGiftId", e])
+                }
+                else Log_1.Log.CheckError() && Log_1.Log.Error("Shop", 28, "[ConsoleExtraPayGift] payGiftData missing, fallback to normal flow", ["payGiftId", e])
+            }
+        }
+    }
+    yDv(e)
+    {
+        var t;
+        return !(e.ItemId <= 0 || e.ItemCount <= 0) && (t = 0 < (t = (t = ConfigManager_1.ConfigManager.PayShopConfig) ? t.GetPreviewPayGiftItemTemplateId() : 0) ? t : e.ItemId, (t = new RewardItemData_1.RewardItemData(t, e.ItemCount)).SetShowTimeFlag(!0), t) ? [t] : []
+    }
+    SDv(e)
+    {
+        var e = e.ItemId;
+        return !(e <= 0) && (e = ConfigManager_1.ConfigManager.InventoryConfig?.GetItemConfigData(e)?.Name) && !StringUtils_1.StringUtils.IsEmpty(e) ? e : ""
+    }
+    MDv(e)
+    {
+        var e = e.ItemId;
+        return e <= 0 ? "" : (e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e).Name, StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Common_Get_PayGift"), MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e)))
+    }
     ClearData()
     {
         this.DFi.clear();
-        this.uFi.clear()
+        this.uFi.clear();
+        this.vDv.clear();
+        this.ConsoleExtraPerformancePayGiftId = 0
     }
 }
 exports.PayShopModel = PayShopModel;

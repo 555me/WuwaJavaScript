@@ -3,21 +3,23 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-ControllerHolder_1 = require("../Manager/ControllerHolder");
-class TsAnimNotifyStateEnableSequenceCameraDither extends UE.KuroAnimNotifyState
+const ControllerHolder_1 = require("../Manager/ControllerHolder");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateEnableSequenceCameraDither extends TsAnimNotifyStateBase_1.default
 {
     Constructor()
-    {}
-    K2_NotifyBegin(e, r, t)
+    {
+        super.Constructor()
+    }
+    K2_NotifyBegin(e, t, r)
     {
         var o = ControllerHolder_1.ControllerHolder.CameraController.MainModel.SequenceCamera?.PlayerComponent;
         return !!o && (o.SetDitherEffectEnable(0), !0)
     }
-    K2_NotifyEnd(e, r)
+    K2_NotifyEnd(e, t)
     {
-        var t = ControllerHolder_1.ControllerHolder.CameraController.MainModel.SequenceCamera?.PlayerComponent;
-        return !!t && (t.SetDitherEffectDisable(0), !0)
+        var r = ControllerHolder_1.ControllerHolder.CameraController.MainModel.SequenceCamera?.PlayerComponent;
+        return !!r && (r.SetDitherEffectDisable(0), !0)
     }
     GetNotifyName()
     {

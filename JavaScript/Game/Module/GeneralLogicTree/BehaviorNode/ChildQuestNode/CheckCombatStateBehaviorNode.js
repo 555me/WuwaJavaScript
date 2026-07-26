@@ -25,7 +25,7 @@ class CheckCombatStateBehaviorNode extends TickBehaviorNode_1.TickBehaviorNode
     }
     OnCreate(e)
     {
-        return !(!super.OnCreate(e) || (e = e.Condition).Type !== IQuest_1.EChildQuest.DetectCombatState || (this.AXt = e.EntityId; this.PXt = [e.EntityId]; this.AXt ? (this.UXt = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e.State); this.UXt ? (this.Foa = "Ne" !== e.Compare, 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "行为树检测的GameplayTag不存在", ["tag", e.State]), 1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "行为树检测实体的GameplayTag时，实体不存在"), 1)))
+        return !(!super.OnCreate(e) || (e = e.Condition).Type !== IQuest_1.EChildQuest.DetectCombatState || (this.AXt = e.EntityId; this.PXt = [e.EntityId]; this.AXt ? (this.UXt = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e.State); this.UXt ? (this.Foa = "Ne" !== e.Compare, 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "行为树检测的GameplayTag不存在", ["tag", e.State]), 1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "行为树检测实体的GameplayTag时，实体不存在"), 1)))
     }
     OnTick()
     {

@@ -48,7 +48,7 @@ class ConcomitantWeaponHelper
     {
         var r;
         t = ModelManager_1.ModelManager.CreatureModel?.GetEntity(e);
-        t?.Valid && t.Entity && (r = t.Entity.GetComponent(3)) && (t = this.GetConcomitantWeaponSubMeshNames(t.Entity)) && (this.Opg(r, o, t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Character", 28, "同步武器到伴生物完成", ["concomitantServerId", e])
+        t?.Valid && t.Entity && (r = t.Entity.GetComponent(3)) && (t = this.GetConcomitantWeaponSubMeshNames(t.Entity)) && (this.Opg(r, o, t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Character", 29, "同步武器到伴生物完成", ["concomitantServerId", e])
     }
     static Opg(e, o, r)
     {
@@ -104,7 +104,7 @@ class ConcomitantWeaponHelper
                     e && a && a.SetAnimClass(e)
                 })
             }
-        }) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 28, "武器模型配置不存在", ["modelId", e])
+        }) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 29, "武器模型配置不存在", ["modelId", e])
     }
     static Fpg(e)
     {

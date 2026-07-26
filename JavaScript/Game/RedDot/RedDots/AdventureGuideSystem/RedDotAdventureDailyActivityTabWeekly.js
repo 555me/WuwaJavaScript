@@ -15,7 +15,7 @@ class RedDotAdventureDailyActivityTabWeekly extends RedDotBase_1.RedDotBase
     }
     OnGetEvents()
     {
-        return [EventDefine_1.EEventName.WeeklyChallengeRefresh, EventDefine_1.EEventName.WeeklyChallengeRewardStateChanged, EventDefine_1.EEventName.WeeklyChallengeScoreChanged, EventDefine_1.EEventName.DailyActivityMainTabOpened, EventDefine_1.EEventName.OnServerStorageInfoInited]
+        return [EventDefine_1.EEventName.WeeklyChallengeRefresh, EventDefine_1.EEventName.WeeklyChallengeRewardStateChanged, EventDefine_1.EEventName.WeeklyChallengeScoreChanged, EventDefine_1.EEventName.WeeklyChallengeRefreshRedDotChanged, EventDefine_1.EEventName.OnServerStorageInfoInited]
     }
     IsAllEventParamAsUId()
     {

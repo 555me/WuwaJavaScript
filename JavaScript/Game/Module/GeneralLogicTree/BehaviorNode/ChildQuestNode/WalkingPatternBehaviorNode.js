@@ -60,10 +60,10 @@ class WalkingPatternBehaviorNode extends TickBehaviorNode_1.TickBehaviorNode
         this.Hnr = ActorSystem_1.ActorSystem.Get(TsGameSplineActor_1.default.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble);
         this.zie = GameSplineUtils_1.GameSplineUtils.InitGameSplineBySplineEntity(e.SplineEntityId; this.Hnr);
         var t = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(e.SplineEntityId);
-        if (void 0 === t) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 31, "[WalkingPatternBehaviorNode]找不到entityData", ["SplineEntityId", e.SplineEntityId]), !1;
-        if (void 0 === (0, IComponent_1.getComponent)(t.ComponentsData, "SplineComponent")) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 31, "[WalkingPatternBehaviorNode]找不到SplineComponent", ["SplineEntityId", e.SplineEntityId]), !1;
+        if (void 0 === t) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 32, "[WalkingPatternBehaviorNode]找不到entityData", ["SplineEntityId", e.SplineEntityId]), !1;
+        if (void 0 === (0, IComponent_1.getComponent)(t.ComponentsData, "SplineComponent")) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 32, "[WalkingPatternBehaviorNode]找不到SplineComponent", ["SplineEntityId", e.SplineEntityId]), !1;
         t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.EndEntityId);
-        if (!t?.Valid || !t.Entity?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 31, "[WalkingPatternBehaviorNode]找不到EndEntity", ["EndEntityId", e.EndEntityId]), !1;
+        if (!t?.Valid || !t.Entity?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 32, "[WalkingPatternBehaviorNode]找不到EndEntity", ["EndEntityId", e.EndEntityId]), !1;
         this.qsh = t.Entity;
         e = GlobalConfigFromCsvByName_1.configGlobalConfigFromCsvByName.GetConfig("WalkingPattern.MinDist");
         return e && (this.Fsh = parseInt(e.Value)), (e = GlobalConfigFromCsvByName_1.configGlobalConfigFromCsvByName.GetConfig("WalkingPattern.MaxDist")) && (this.Hln = parseInt(e.Value)), (e = GlobalConfigFromCsvByName_1.configGlobalConfigFromCsvByName.GetConfig("WalkingPattern.CheckPointDist")) && (this.Wlh = parseInt(e.Value)), !0
@@ -99,10 +99,10 @@ class WalkingPatternBehaviorNode extends TickBehaviorNode_1.TickBehaviorNode
     SubmitNode()
     {
         var e, t;
-        this.Blackboard.ContainTag(6) || this.Blackboard.IsSuspend() || (this.OnBeforeSubmit(), (e = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetNodeConfig(this.Context.BtType; this.Context.TreeConfigId; this.Context.NodeId)) ? "ChildQuest" !== e.Type ? this.OnAfterSubmit(!1) : ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(e.Condition.PreConditions, void 0) ? (TimeOfDayController_1.TimeOfDayController.SyncServerGameTime(ModelManager_1.ModelManager.TimeOfDayModel.GameTime.Second); e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTreeOwnerId(this.Context.TreeIncId), (t = Protocol_1.Aki.Protocol.aC_.create()).d9n = e ?? 0; t.C9n = MathUtils_1.MathUtils.BigIntToLong(this.Context.TreeIncId); t.b5n = this.Context.NodeId; t.Eps = this.Vsh, Net_1.Net.Call(26695, t; e =>
+        this.Blackboard.ContainTag(6) || this.Blackboard.IsSuspend() || (this.OnBeforeSubmit(), (e = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetNodeConfig(this.Context.BtType; this.Context.TreeConfigId; this.Context.NodeId)) ? "ChildQuest" !== e.Type ? this.OnAfterSubmit(!1) : ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(e.Condition.PreConditions, void 0) ? (TimeOfDayController_1.TimeOfDayController.SyncServerGameTime(ModelManager_1.ModelManager.TimeOfDayModel.GameTime.Second); e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTreeOwnerId(this.Context.TreeIncId), (t = Protocol_1.Aki.Protocol.aC_.create()).d9n = e ?? 0; t.C9n = MathUtils_1.MathUtils.BigIntToLong(this.Context.TreeIncId); t.b5n = this.Context.NodeId; t.Eps = this.Vsh, Net_1.Net.Call(26890, t; e =>
         {
-            this.OnAfterSubmit(e?.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs), e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15996)
-        })) : (e = ConfigManager_1.ConfigManager.ErrorCodeConfig.GetTextByErrorId(Protocol_1.Aki.Protocol.Q4n.Proto_ErrPreCondition), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GeneralLogicTree", 31, e); this.OnAfterSubmit(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 31, "提交节点失败，找不到节点配置", ["TreeType", GeneralLogicTreeDefine_1.btTypeLogString[this.Context.BtType]], ["TreeId";
+            this.OnAfterSubmit(e?.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs), e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20452)
+        })) : (e = ConfigManager_1.ConfigManager.ErrorCodeConfig.GetTextByErrorId(Protocol_1.Aki.Protocol.Q4n.Proto_ErrPreCondition), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GeneralLogicTree", 32, e); this.OnAfterSubmit(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 32, "提交节点失败，找不到节点配置", ["TreeType", GeneralLogicTreeDefine_1.btTypeLogString[this.Context.BtType]], ["TreeId";
 this.Context.TreeConfigId], ["NodeId";
 this.Context.NodeId]); this.OnAfterSubmit(!1)))
     }

@@ -57,12 +57,12 @@ this.PWd]]
             let e = "";
             e = 0 < l.SkillId ? ConfigManager_1.ConfigManager.RoleSkillConfig.GetSkillConfigById(l.SkillId).Icon : l.PropertyNodeIcon;
             this.SetSpriteTransitionByPath(e; this.GetUiSpriteTransition(0));
-            this.I9p(l.SkillId)
+            this.b9p(l.SkillId)
         }
         r = ModelManager_1.ModelManager.RoleModel.IsRoleOwned(i.RoleId);
         this.GetButton(3).SetSelfInteractive(r)
     }
-    I9p(e)
+    b9p(e)
     {
         var i = this.GetItem(4);
         l = this.GetTexture(5);

@@ -42,7 +42,7 @@ class MotorFightRoleData
     {
         var e = this.Lo.TrialRole;
         t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e);
-        return t ? t.Name : (Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 71, "摩托战斗角色不存在", ["roleId", e]), "")
+        return t ? t.Name : (Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 72, "摩托战斗角色不存在", ["roleId", e]), "")
     }
     get TrialRoleId()
     {

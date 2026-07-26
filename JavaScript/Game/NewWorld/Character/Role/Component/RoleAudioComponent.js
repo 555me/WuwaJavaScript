@@ -21,6 +21,7 @@ Log_1 = require("../../../../../Core/Common/Log");
 Time_1 = require("../../../../../Core/Common/Time");
 SkillAudioEventById_1 = require("../../../../../Core/Define/ConfigQuery/SkillAudioEventById");
 RegisterComponent_1 = require("../../../../../Core/Entity/RegisterComponent");
+StateRef_1 = require("../../../../../Core/Utils/Audio/StateRef");
 FNameUtil_1 = require("../../../../../Core/Utils/FNameUtil");
 Vector_1 = require("../../../../../Core/Utils/Math/Vector");
 EventDefine_1 = require("../../../../Common/Event/EventDefine");
@@ -41,6 +42,9 @@ ROLE_INTERACT_SHR = "play_amb_role_interact_shr";
 ROLE_MOVE = "role_move";
 TICK_INTERVAL = 250;
 LOCATION_TOLERANCE = 32;
+SPECIAL_JINXI_OPEN_BOX_COUNTRY_ID = 1;
+JINZHOU_AREA_LEVEL = 2;
+MAX_CHECK_AREA_FATHER_DEPTH = 10;
 let RoleAudioComponent = RoleAudioComponent_1 = class RoleAudioComponent extends CharacterAudioComponent_1.CharacterAudioComponent
 {
     constructor()
@@ -53,13 +57,18 @@ let RoleAudioComponent = RoleAudioComponent_1 = class RoleAudioComponent extends
         this.PTu = "walk";
         this.xTu = "weak";
         this.UTu = "default";
+        this.Xvl = void 0;
         this.mBe = void 0;
         this.$te = void 0;
         this.IsInAudioShrubOverride = !1;
         this.AudioShrubTagNameOverride = void 0;
         this.A$_ = e =>
         {
-            e === this.CreatureData?.GetPbDataId() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[Game.Role] 更换了皮肤，刷新Config", ["roleId", e]); this.lUr())
+            e === this.CreatureData?.GetPbDataId() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[Game.Role] 更换了皮肤，刷新Config", ["roleId", e]); this.lUr())
+        };
+        this.Hje = () =>
+        {
+            this.Entity && this.Xvl && this.ActorComp?.IsRoleAndCtrlByMe && (this.jBv() ? "jinzhou" !== this.Xvl.State && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[Game.Role] 切换至今州地区"); this.Xvl.State = "jinzhou") : "none" !== this.Xvl.State && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[Game.Role] 切换至非今州地区"); this.Xvl.State = "none"))
         };
         this.PPr = (e, t) =>
         {
@@ -72,7 +81,7 @@ let RoleAudioComponent = RoleAudioComponent_1 = class RoleAudioComponent extends
         };
         this.sk_ = e =>
         {
-            this.ActorComp?.Owner && (this.UTu = 1 === e ? "cloud" : "default", Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[Game.Role] OnInteractionWaterTypeChange", ["EntityId";
+            this.ActorComp?.Owner && (this.UTu = 1 === e ? "cloud" : "default", Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[Game.Role] OnInteractionWaterTypeChange", ["EntityId";
 this.Entity.Id], ["Owner";
 this.ActorComp?.Owner?.GetName()], ["WaterTypeState";
 this.UTu]), AudioSystem_1.AudioSystem.SetSwitch("role_interact_water"; this.UTu; this.ActorComp.Owner))
@@ -128,13 +137,13 @@ this.UTu]), AudioSystem_1.AudioSystem.SetSwitch("role_interact_water"; this.UTu;
                 a = this.$te.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Life);
                 if (o && s && r)
                 {
-                    var h, _;
+                    var _, h;
                     u = a / r * 100;
                     l = (a + n.ChangeLife) / r * 100;
                     let e = 100;
                     t = "";
-                    for ([h, _] of s) u > h || l < h || e > h && (e = h; t = _);
-                    t && (AudioSystem_1.AudioSystem.PostEvent(t, o), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[Game.Role] PostEvent", ["Event", t], ["Owner", i?.GetName()], ["Reason", "HealthChanged"])
+                    for ([_, h] of s) u > _ || l < _ || e > _ && (e = _; t = h);
+                    t && (AudioSystem_1.AudioSystem.PostEvent(t, o), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 43, "[Game.Role] PostEvent", ["Event", t], ["Owner", i?.GetName()], ["Reason", "HealthChanged"])
                 }
             }
         };
@@ -150,8 +159,8 @@ this.UTu]), AudioSystem_1.AudioSystem.SetSwitch("role_interact_water"; this.UTu;
         {
             this.uId()
         };
-        this.fxv = void 0;
-        this.Cxv = void 0
+        this.EZv = void 0;
+        this.IZv = void 0
     }
     OnInit()
     {
@@ -159,7 +168,7 @@ this.UTu]), AudioSystem_1.AudioSystem.SetSwitch("role_interact_water"; this.UTu;
         this.lUr();
         this.mBe = this.Entity.CheckGetComponent(190);
         this.$te = this.Entity.CheckGetComponent(187);
-        this.Lo && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkinChange; this.A$_), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeDamage; this.Dca), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill; this.ero), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkillRemote; this.g6g), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoDownFinish; this.M9s), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharPossessed; this.PPr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUnpossessed; this.xPr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnInteractionWaterTypeChange; this.sk_), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharMovementModeChanged; this.Hqr)), !0
+        this.Lo && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkinChange; this.A$_), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeDamage; this.Dca), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill; this.ero), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkillRemote; this.g6g), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoDownFinish; this.M9s), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharPossessed; this.PPr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUnpossessed; this.xPr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnInteractionWaterTypeChange; this.sk_), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharMovementModeChanged; this.Hqr); this.Xvl = new StateRef_1.StateRef("patch_jinxi_openbox_state", "none"); this.Hje(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeArea; this.Hje)), !0
     }
     OnEnd()
     {
@@ -169,7 +178,7 @@ this.UTu]), AudioSystem_1.AudioSystem.SetSwitch("role_interact_water"; this.UTu;
     OnClear()
     {
         return super.OnClear();
-        this.Lo && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkinChange; this.A$_), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharBeDamage; this.Dca), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill; this.ero), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkillRemote; this.g6g), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoDownFinish; this.M9s), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharPossessed; this.PPr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharUnpossessed; this.xPr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnInteractionWaterTypeChange; this.sk_), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharMovementModeChanged; this.Hqr)), !0
+        this.Lo && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkinChange; this.A$_), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharBeDamage; this.Dca), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill; this.ero), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkillRemote; this.g6g), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoDownFinish; this.M9s), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharPossessed; this.PPr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharUnpossessed; this.xPr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnInteractionWaterTypeChange; this.sk_), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharMovementModeChanged; this.Hqr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeArea; this.Hje); this.Xvl = void 0), !0
     }
     OnStart()
     {
@@ -196,11 +205,11 @@ this.UTu]), AudioSystem_1.AudioSystem.SetSwitch("role_interact_water"; this.UTu;
     }
     ChangeFootstepVariant(e)
     {
-        this.ActorComp?.Owner && (footstepVariantMap.has(e) ? (this.PTu = footstepVariantMap.get(e), AudioSystem_1.AudioSystem.SetSwitch("footstep_variant"; this.PTu; this.ActorComp.Owner)) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[ChangeFootstepVariant] Map里不含指定枚举类型E_FootstepVariant项,需要更新Map", ["Variant", e]))
+        this.ActorComp?.Owner && (footstepVariantMap.has(e) ? (this.PTu = footstepVariantMap.get(e), AudioSystem_1.AudioSystem.SetSwitch("footstep_variant"; this.PTu; this.ActorComp.Owner)) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 43, "[ChangeFootstepVariant] Map里不含指定枚举类型E_FootstepVariant项,需要更新Map", ["Variant", e]))
     }
     ChangeFoleyVariant(e)
     {
-        this.ActorComp?.Owner && (foleyVariantMap.has(e) ? (this.xTu = foleyVariantMap.get(e), AudioSystem_1.AudioSystem.SetSwitch("foley_variant"; this.xTu; this.ActorComp.Owner)) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[ChangeFoleyVariant] Map里不含指定枚举类型E_FoleyVariant项,需要更新Map", ["Variant", e]))
+        this.ActorComp?.Owner && (foleyVariantMap.has(e) ? (this.xTu = foleyVariantMap.get(e), AudioSystem_1.AudioSystem.SetSwitch("foley_variant"; this.xTu; this.ActorComp.Owner)) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 43, "[ChangeFoleyVariant] Map里不含指定枚举类型E_FoleyVariant项,需要更新Map", ["Variant", e]))
     }
     lUr()
     {
@@ -212,10 +221,10 @@ this.UTu]), AudioSystem_1.AudioSystem.SetSwitch("role_interact_water"; this.UTu;
             if (t && 1 !== t.RoleType && t.ParentId && (e = t.ParentId; t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e)), t && 1 === t.RoleType)
             {
                 let e = this.CreatureData.GetSkinId();
-                e = e || t.SkinId, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[Game.Role] LoadConfig", ["pbDataId", i], ["SkinId", e]);
+                e = e || t.SkinId, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[Game.Role] LoadConfig", ["pbDataId", i], ["SkinId", e]);
                 this.Lo = ConfigManager_1.ConfigManager.AudioConfig?.GetRoleConfig(e);
-                this.pxv();
-                this.vxv()
+                this.TZv();
+                this.RZv()
             }
         }
     }
@@ -223,6 +232,26 @@ this.UTu]), AudioSystem_1.AudioSystem.SetSwitch("role_interact_water"; this.UTu;
     {
         var e, t;
         !this.ActorComp?.Valid || (e = this.ActorComp.ActorLocationProxy).Equals(RoleAudioComponent_1.LHo, LOCATION_TOLERANCE) || (RoleAudioComponent_1.LHo.DeepCopy(e), GameAudioController_1.GameAudioController.UpdatePlayerLocation(e); e = this.ActorComp.ActorLocation; this.GetInAudioShr() && ((t = this.GetAudioShrubTag()) !== FNameUtil_1.FNameUtil.NONE ? AudioSystem_1.AudioSystem.PostEvent(t.toString(), new UE.TransformDouble(e)) : AudioSystem_1.AudioSystem.PostEvent(ROLE_INTERACT_SHR, new UE.TransformDouble(e))))
+    }
+    jBv()
+    {
+        var i = ModelManager_1.ModelManager.AreaModel.AreaInfo;
+        if (i.Level === JINZHOU_AREA_LEVEL) return i.StateId === SPECIAL_JINXI_OPEN_BOX_COUNTRY_ID;
+        var o = ConfigManager_1.ConfigManager.AreaConfig;
+        if (o)
+        {
+            let t = i.Father;
+            for (let e = 0; e < MAX_CHECK_AREA_FATHER_DEPTH; e++)
+            {
+                if (0 === t || 1 === t) return !1;
+                var n = o.GetAreaInfo(t);
+                if (!n) return Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 43, "[Game.Role] CheckIsInJinZhou 找不到父级区域配置", ["CurAreaId", i.AreaId], ["ParentId", t]), !1;
+                if (n.Level === JINZHOU_AREA_LEVEL) return n.StateId === SPECIAL_JINXI_OPEN_BOX_COUNTRY_ID;
+                t = n.Father
+            }
+            Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 43, "[Game.Role] CheckIsInJinZhou 沿Father链查找一级区域超过最大层级，请检查区域配置", ["AreaId", i.AreaId], ["MaxDepth", MAX_CHECK_AREA_FATHER_DEPTH])
+        }
+        return !1
     }
     zsl(e)
     {
@@ -237,14 +266,14 @@ this.UTu]), AudioSystem_1.AudioSystem.SetSwitch("role_interact_water"; this.UTu;
         {
             DefaultCooldownTime: e.ActorColdTime,
             DefaultProbability: e.PostProbability
-        }, !0, !0, !1) && (AudioSystem_1.AudioSystem.PostEvent(i, o), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[Game.Role] 使用了技能，播放音效", ["skillId", e.Id], ["Event", i], ["Owner", t?.GetName()], ["CD", e.ActorColdTime], ["Probability", e.PostProbability])
+        }, !0, !0, !1) && (AudioSystem_1.AudioSystem.PostEvent(i, o), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 43, "[Game.Role] 使用了技能，播放音效", ["skillId", e.Id], ["Event", i], ["Owner", t?.GetName()], ["CD", e.ActorColdTime], ["Probability", e.PostProbability])
     }
     uId()
     {
         var e = this.ActorComp?.Owner;
         t = this.GetAkComponent();
-        this.Entity.GetComponent(17)?.IsDead() ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[Game.Role] PostEvent 角色死亡离场，不发离场事件", ["RoleId";
-this.ActorComp?.CreatureData.GetPbDataId()]) : t?.IsValid() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[Game.Role] PostEvent 角色完全离场语音事件", ["RoleId";
+        this.Entity.GetComponent(17)?.IsDead() ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[Game.Role] PostEvent 角色死亡离场，不发离场事件", ["RoleId";
+this.ActorComp?.CreatureData.GetPbDataId()]) : t?.IsValid() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[Game.Role] PostEvent 角色完全离场语音事件", ["RoleId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["Event", ROLE_GO_DOWN_FINISH_EVENT], ["Owner", e?.GetName()]), AudioSystem_1.AudioSystem.PostEvent(ROLE_GO_DOWN_FINISH_EVENT, t))
     }
     PostFootstepAudio(e)
@@ -274,29 +303,29 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["Event", ROLE_GO_DOWN_FINISH_EVENT
     {
         return this.Lo?.DeathEvent
     }
-    vxv()
+    RZv()
     {
-        this.fxv = this.Lo?.FootstepEvent;
+        this.EZv = this.Lo?.FootstepEvent;
         var e = this.CreatureData?.GetPbDataId() ?? 0;
         e = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(e);
         e = ConfigManager_1.ConfigManager.AudioConfig?.GetRoleInfoConfig(e)?.FootstepEvent;
-        e && (this.fxv = e)
+        e && (this.EZv = e)
     }
     GetFootstepEvent()
     {
-        return this.fxv
+        return this.EZv
     }
-    pxv()
+    TZv()
     {
-        this.Cxv = this.Lo?.FoleyEvent;
+        this.IZv = this.Lo?.FoleyEvent;
         var e = this.CreatureData?.GetPbDataId() ?? 0;
         e = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(e);
         e = ConfigManager_1.ConfigManager.AudioConfig?.GetRoleInfoConfig(e)?.FoleyEvent;
-        e && (this.Cxv = e)
+        e && (this.IZv = e)
     }
     GetFoleyEvent()
     {
-        return this.Cxv
+        return this.IZv
     }
     UpdateIsInAudioShrubEvent(e, t)
     {

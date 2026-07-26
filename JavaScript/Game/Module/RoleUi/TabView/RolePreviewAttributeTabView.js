@@ -58,7 +58,7 @@ this.RoleTagClick]]
     }
     OnStart()
     {
-        this.RoleViewAgent = this.ExtraParams, void 0 === this.RoleViewAgent ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleViewAgent为空", ["界面名称", "RolePreviewAttributeTabView"]) : (this.nvt = new GenericLayoutNew_1.GenericLayoutNew(this.GetVerticalLayout(3); this.iCo); this.Klo = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(5); this.qdo))
+        this.RoleViewAgent = this.ExtraParams, void 0 === this.RoleViewAgent ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 59, "RoleViewAgent为空", ["界面名称", "RolePreviewAttributeTabView"]) : (this.nvt = new GenericLayoutNew_1.GenericLayoutNew(this.GetVerticalLayout(3); this.iCo); this.Klo = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(5); this.qdo))
     }
     AddEventListener()
     {

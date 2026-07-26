@@ -5,44 +5,19 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.GearAndBowTrapRoundStepExecutor = void 0;
 const Log_1 = require("../../../../Core/Common/Log");
-EventDefine_1 = require("../../../Common/Event/EventDefine");
-EventSystem_1 = require("../../../Common/Event/EventSystem");
 BowTrapController_1 = require("../Controller/GameplayEntity/BowTrapController");
 GearTrapController_1 = require("../Controller/GameplayEntity/GearTrapController");
-DAMAGE_BATCH_REASON = "GearAndBowTrapRoundStep";
 class GearAndBowTrapRoundStepExecutor
 {
-    constructor(e, t, o)
+    constructor(o, r, e)
     {
-        this.ZB0 = e;
-        this.ek0 = t;
-        this.tk0 = o
+        this.xk0 = o;
+        this.Bk0 = r;
+        this.kk0 = e
     }
-    async Execute(e, t, o)
+    async Execute(o, r, e)
     {
-        if (this.ek0() === o)
-            if (6 === e) this.tk0();
-            else
-            {
-                var r = this.ZB0(6) ?? [];
-                t = t.filter(e => e instanceof GearTrapController_1.GearTrapController);
-                r = r.filter(e => e instanceof BowTrapController_1.BowTrapController);
-                if (0 === t.length && 0 === r.length) this.tk0();
-                else if (this.tk0(void 0, `GearAndBowTrapBatch:G${t.length}:B` + r.length), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "开始联合批量行动", ["step", e], ["gearCount", t.length], ["bowCount", r.length]), await Promise.all(t.map(async e => e.PrepareBeforeBatchExecuteAction())); this.ek0() === o)
-                {
-                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWuWaGoDamageBatchStateChanged, !0, DAMAGE_BATCH_REASON);
-                    try
-                    {
-                        await Promise.all([...t.map(async e => e.ExecuteAction()), ...r.map(async e => e.ExecuteAction())])
-                    }
-                    finally
-                    {
-                        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWuWaGoDamageBatchStateChanged, !1, DAMAGE_BATCH_REASON)
-                    }
-                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "结束联合批量行动", ["step", e], ["gearCount", t.length], ["bowCount", r.length]);
-                    this.tk0()
-                }
-            }
+        this.Bk0() === e && (6 !== o && (e = this.xk0(6) ?? []; r = r.filter(o => o instanceof GearTrapController_1.GearTrapController); e = e.filter(o => o instanceof BowTrapController_1.BowTrapController), 0 !== r.length || 0 !== e.length) && (this.kk0(void 0, `GearAndBowTrapBatch:G${r.length}:B` + e.length), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "开始联合批量行动", ["step", o], ["gearCount", r.length], ["bowCount", e.length]), await Promise.all([...r.map(async o => o.ExecuteAction()), ...e.map(async o => o.ExecuteAction())]), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("WuWaGo", 19, "结束联合批量行动", ["step", o], ["gearCount", r.length], ["bowCount", e.length]); this.kk0())
     }
 }
 exports.GearAndBowTrapRoundStepExecutor = GearAndBowTrapRoundStepExecutor;

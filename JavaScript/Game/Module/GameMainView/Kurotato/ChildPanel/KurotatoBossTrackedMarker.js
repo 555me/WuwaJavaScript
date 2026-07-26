@@ -86,7 +86,7 @@ class KurotatoBossTrackedMarker extends UiPanelBase_1.UiPanelBase
     OnAfterShow()
     {
         super.OnAfterShow();
-        this.InRange ? this.SetUiActive(!1) : (this.AnimSequencePlayer?.IsPlayingSequence("Close") && this.AnimSequencePlayer.StopSequenceByKey("Close"); this.AnimSequencePlayer?.PlayOrReplaySequenceByName("Start"))
+        this.InRange ? this.SetUiActive(!1) : (this.AnimSequencePlayer.IsPlayingSequence("Close") && this.AnimSequencePlayer.StopSequenceByKey("Close"); this.AnimSequencePlayer.PlayOrReplaySequenceByName("Start"))
     }
     OnBeforeShow()
     {
@@ -109,25 +109,25 @@ class KurotatoBossTrackedMarker extends UiPanelBase_1.UiPanelBase
     }
     Recycle()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Kurotato", 86, "KurotatoBossTrackedMarker.Recycle"), UiActorPool_1.UiActorPool.RecycleAsync(this.MarkerActor; this.ResourceId)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Kurotato", 87, "KurotatoBossTrackedMarker.Recycle"), UiActorPool_1.UiActorPool.RecycleAsync(this.MarkerActor; this.ResourceId)
     }
     DelayRecycle()
     {
-        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Kurotato", 86, "KurotatoBossTrackedMarker.DelayRecycle"); this.AnimSequencePlayer?.IsPlayingSequence("Start")) this.AnimSequencePlayer.StopSequenceByKey("Start");
-        else if (this.AnimSequencePlayer?.IsPlayingSequence("Close")) return;
-        this.AnimSequencePlayer?.PlayOrReplaySequenceByName("Close")
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Kurotato", 87, "KurotatoBossTrackedMarker.DelayRecycle"); this.AnimSequencePlayer.IsPlayingSequence("Start")) this.AnimSequencePlayer.StopSequenceByKey("Start");
+        else if (this.AnimSequencePlayer.IsPlayingSequence("Close")) return;
+        this.AnimSequencePlayer.PlayOrReplaySequenceByName("Close")
     }
     OnTick(t)
     {
         var i;
-        this.TickEnabled && Global_1.Global.CharacterController && this.TrackedEntity && (i = this.TrackedEntity.KscEntity) && (this.UpdateTargetPosition(i.D_K2_GetActorLocation()); this.tmv(t))
+        this.TickEnabled && Global_1.Global.CharacterController && this.TrackedEntity && (i = this.TrackedEntity.KscEntity) && (this.UpdateTargetPosition(i.D_K2_GetActorLocation()); this.ryv(t))
     }
-    tmv(t)
+    ryv(t)
     {
         var i;
-        !this.AttrMap && (this.AttrMap = this.TrackedEntity?.KscEntity?.GetSkillComp()?.AttrSet_?.Attrs_, !this.AttrMap) || this.MaxHp <= 0 || (i = MathUtils_1.MathUtils.Clamp(this.CurHp / this.MaxHp, 0, 1); this.CurrentBarPercent < 0 ? this.imv(i) : i >= this.CurrentBarPercent ? (i !== this.CurrentBarPercent && this.imv(i); this.HpBarLerpTime = -1) : ((this.HpBarLerpTime < 0 || i !== this.TargetBarPercent) && (this.SourceBarPercent = this.CurrentBarPercent; this.TargetBarPercent = i; this.HpBarLerpTime = 0); this.HpBarLerpTime += t; this.HpBarLerpTime >= this.HpBarLerpDuration ? (this.imv(this.TargetBarPercent); this.HpBarLerpTime = -1) : (i = this.HpBarLerpTime / this.HpBarLerpDuration; this.imv(MathUtils_1.MathUtils.Lerp(this.SourceBarPercent; this.TargetBarPercent, i)))))
+        !this.AttrMap && (this.AttrMap = this.TrackedEntity?.KscEntity?.GetSkillComp()?.AttrSet_?.Attrs_, !this.AttrMap) || this.MaxHp <= 0 || (i = MathUtils_1.MathUtils.Clamp(this.CurHp / this.MaxHp, 0, 1); this.CurrentBarPercent < 0 ? this.oyv(i) : i >= this.CurrentBarPercent ? (i !== this.CurrentBarPercent && this.oyv(i); this.HpBarLerpTime = -1) : ((this.HpBarLerpTime < 0 || i !== this.TargetBarPercent) && (this.SourceBarPercent = this.CurrentBarPercent; this.TargetBarPercent = i; this.HpBarLerpTime = 0); this.HpBarLerpTime += t; this.HpBarLerpTime >= this.HpBarLerpDuration ? (this.oyv(this.TargetBarPercent); this.HpBarLerpTime = -1) : (i = this.HpBarLerpTime / this.HpBarLerpDuration; this.oyv(MathUtils_1.MathUtils.Lerp(this.SourceBarPercent; this.TargetBarPercent, i)))))
     }
-    imv(t)
+    oyv(t)
     {
         this.CurrentBarPercent = t;
         this.TextureHpBar.SetFillAmount(t)

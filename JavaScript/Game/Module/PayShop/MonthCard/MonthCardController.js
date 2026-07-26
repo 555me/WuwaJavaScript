@@ -33,8 +33,8 @@ class MonthCardController extends UiControllerBase_1.UiControllerBase
     static async RequestMonthCardData()
     {
         var e = Protocol_1.Aki.Protocol.vhs.create();
-        e = await Net_1.Net.CallAsync(15529, e);
-        e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? this.H2i(e.Pbs) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23358))
+        e = await Net_1.Net.CallAsync(29887, e);
+        e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? this.H2i(e.Pbs) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26034))
     }
     static j2i()
     {
@@ -62,11 +62,11 @@ class MonthCardController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(23112, MonthCardController.Q2i), Net_1.Net.Register(25536, MonthCardController.X2i)
+        Net_1.Net.Register(25210, MonthCardController.Q2i), Net_1.Net.Register(28652, MonthCardController.X2i)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(23112), Net_1.Net.UnRegister(25536)
+        Net_1.Net.UnRegister(25210), Net_1.Net.UnRegister(28652)
     }
 }
 exports.MonthCardController = MonthCardController, (_a = MonthCardController).NTn = () =>
@@ -82,7 +82,7 @@ MonthCardController.Q2i = e =>
     var r = e.m9n;
     t = e.L8n;
     e = e.Pbs;
-    t = (Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 37, "MonthCard:【月卡每日奖励】信息推送 - MonthCardDailyRewardNotify", ["Count", r], ["itemId", t], ["remainDays", e]), [
+    t = (Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 38, "MonthCard:【月卡每日奖励】信息推送 - MonthCardDailyRewardNotify", ["Count", r], ["itemId", t], ["remainDays", e]), [
     {
         IncId: 0,
         ItemId: t
@@ -93,7 +93,7 @@ MonthCardController.Q2i = e =>
 MonthCardController.X2i = e =>
 {
     var r = e.Pbs;
-    e = (Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 37, "MonthCard:【月卡购买通知】-MonthCardBuyNotify-信息推送", ["remainDays", r]), [
+    e = (Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 38, "MonthCard:【月卡购买通知】-MonthCardBuyNotify-信息推送", ["remainDays", r]), [
     {
         IncId: 0,
         ItemId: e.L8n

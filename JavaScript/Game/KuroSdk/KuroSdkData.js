@@ -502,7 +502,7 @@ class KuroSdkControllerTool
     {
         var s = this.GetCreateRoleInfoData();
         s = Json_1.Json.Stringify(s) ?? "";
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "SdkGetRoleInfo", ["data", s]), s
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "SdkGetRoleInfo", ["data", s]), s
     }
     static GetCreateRoleInfoData()
     {
@@ -555,12 +555,12 @@ class KuroSdkControllerTool
     {
         var s = this.GetRoleInfoData();
         s = Json_1.Json.Stringify(s) ?? "";
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "SdkGetRoleInfo", ["data", s]), s
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "SdkGetRoleInfo", ["data", s]), s
     }
     static GetPaymentInfo(s, t)
     {
         var e;
-        return 4 === Info_1.Info.PlatformType || 1 === Info_1.Info.PlatformType || CloudGameManager_1.CloudGameManager.IsCloudGame ? ((e = new PayInfoMacIos).RoleId = t.roleId.toString(); e.RoleName = t.roleName.toString(); e.ServerId = t.serverId.toString(); e.ServerName = t.serverName.toString(); e.CpOrder = s.cpOrderId.toString(); e.CallbackUrl = s.callbackUrl.toString(); e.GamePropID = s.product_id.toString(); e.GoodsName = s.goodsName.toString(); e.GoodsDesc = s.goodsDesc.toString(); e.Price = s.price.toString(); e.GoodsCurrency = "", Json_1.Json.Stringify(e) ?? "") : ((e = new SdkPayObject).RoleInfo = t; e.OrderInfo = s; t = Json_1.Json.Stringify(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "SdkJson", ["sdkJson", t]), t ?? "")
+        return 4 === Info_1.Info.PlatformType || 1 === Info_1.Info.PlatformType || CloudGameManager_1.CloudGameManager.IsCloudGame ? ((e = new PayInfoMacIos).RoleId = t.roleId.toString(); e.RoleName = t.roleName.toString(); e.ServerId = t.serverId.toString(); e.ServerName = t.serverName.toString(); e.CpOrder = s.cpOrderId.toString(); e.CallbackUrl = s.callbackUrl.toString(); e.GamePropID = s.product_id.toString(); e.GoodsName = s.goodsName.toString(); e.GoodsDesc = s.goodsDesc.toString(); e.Price = s.price.toString(); e.GoodsCurrency = "", Json_1.Json.Stringify(e) ?? "") : ((e = new SdkPayObject).RoleInfo = t; e.OrderInfo = s; t = Json_1.Json.Stringify(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "SdkJson", ["sdkJson", t]), t ?? "")
     }
     static GetSdkPayProduct(s, t, e, o, r)
     {
@@ -597,7 +597,7 @@ class KuroSdkControllerTool
     {
         var e = new OpenSdkUrlWndParam;
         s = (e.title = s; e.wndUrl = t, Json_1.Json.Stringify(e));
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "SdkJson", ["sdkJson", s ?? ""]), s
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "SdkJson", ["sdkJson", s ?? ""]), s
     }
 }
 exports.KuroSdkControllerTool = KuroSdkControllerTool;

@@ -40,25 +40,25 @@ class AdamSmasherSelectView extends UiViewBase_1.UiViewBase
     {
         super(...arguments);
         this.lqe = void 0;
-        this.uHp = void 0;
+        this.fHp = void 0;
         this.SUC = void 0;
-        this.cHp = void 0;
+        this.CHp = void 0;
         this.T8e = void 0;
-        this.dHp = [];
-        this.mHp = 1;
-        this.vzp = [];
-        this.$o0 = [];
+        this.pHp = [];
+        this.vHp = 1;
+        this.Rzp = [];
+        this.Jo0 = [];
         this.c1o = new UE.TransformDouble(new UE.Rotator(0, 0, 0), new UE.VectorDouble(0, 0, 0), new UE.VectorDouble(1, 1, 1));
         this.ChangeStageId = e =>
         {
-            this.mHp = e;
-            this.gHp();
-            this.fHp();
-            this.Ot0()
+            this.vHp = e;
+            this.yHp();
+            this.SHp();
+            this.Ht0()
         };
         this.PiC = () =>
         {
-            UiManager_1.UiManager.OpenView("AdamSmasherFormationView"; this.mHp)
+            UiManager_1.UiManager.OpenView("AdamSmasherFormationView"; this.vHp)
         };
         this.fFo = () =>
         {
@@ -83,7 +83,7 @@ class AdamSmasherSelectView extends UiViewBase_1.UiViewBase
         this.rOe = () =>
         {
             var e = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
-            return e.ShowReceivedCallBack = () => AdamSmasherController_1.AdamSmasherController.IsStageCleared(this.mHp), e
+            return e.ShowReceivedCallBack = () => AdamSmasherController_1.AdamSmasherController.IsStageCleared(this.vHp), e
         }
     }
     OnRegisterComponent()
@@ -93,10 +93,10 @@ class AdamSmasherSelectView extends UiViewBase_1.UiViewBase
     async OnBeforeStartAsync()
     {
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem;
-        this.uHp = new ButtonItem_1.ButtonItem;
+        this.fHp = new ButtonItem_1.ButtonItem;
         this.SUC = new AdamSmasherLockBtnPanel;
         this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(11); this.rOe), await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
-this.uHp.CreateThenShowByActorAsync(this.GetButton(13).RootUIComp.GetOwner());
+this.fHp.CreateThenShowByActorAsync(this.GetButton(13).RootUIComp.GetOwner());
 this.SUC.CreateThenShowByActorAsync(this.GetItem(14).GetOwner())])
     }
     OnStart()
@@ -108,13 +108,13 @@ this.SUC.CreateThenShowByActorAsync(this.GetItem(14).GetOwner())])
         this.lqe.SetCloseCallBack(this.I5t);
         this.lqe.SetHelpCallBack(this.fFo);
         this.lqe.SetHomeBtnShowState(!0);
-        this.uHp.SetFunction(this.PiC), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "AdamChallenge_Name");
-        this.cHp = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1); this.vz1);
-        this.CHp();
+        this.fHp.SetFunction(this.PiC), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "AdamChallenge_Name");
+        this.CHp = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1); this.vz1);
+        this.MHp();
         this.Og();
-        this.XW0()
+        this.GK0()
     }
-    XW0()
+    GK0()
     {
         LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.CyberPunkBossEntranceFirstClicked, !1) || (LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.CyberPunkBossEntranceFirstClicked, !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, CyberPunkController_1.CyberPunkController.CurrentActivityId))
     }
@@ -128,26 +128,26 @@ this.SUC.CreateThenShowByActorAsync(this.GetItem(14).GetOwner())])
     }
     OnBeforeDestroy()
     {
-        this.Wo0();
-        this.Ft0("[AdamSmasherSelectView.OnBeforeDestroy]")
+        this.Zo0();
+        this.jt0("[AdamSmasherSelectView.OnBeforeDestroy]")
     }
-    CHp()
+    MHp()
     {
-        if (this.dHp = ConfigManager_1.ConfigManager.CyberPunkConfig.GetStageConfigList(CyberPunkController_1.CyberPunkController.CurrentActivityId) ?? []; 0 === this.dHp.length) Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 99, "[AdamSmasherSelectView] 关卡列表为空");
+        if (this.pHp = ConfigManager_1.ConfigManager.CyberPunkConfig.GetStageConfigList(CyberPunkController_1.CyberPunkController.CurrentActivityId) ?? []; 0 === this.pHp.length) Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 100, "[AdamSmasherSelectView] 关卡列表为空");
         else
         {
             let t = 0;
-            for (let e = this.dHp.length - 1; 0 <= e; e--)
+            for (let e = this.pHp.length - 1; 0 <= e; e--)
             {
-                var i = this.dHp[e];
+                var i = this.pHp[e];
                 if (AdamSmasherController_1.AdamSmasherController.IsStageUnlocked(i.Id))
                 {
                     t = i.Id;
                     break
                 }
             }
-            0 === t && 0 < this.dHp.length && (t = this.dHp[0].Id);
-            this.mHp = t
+            0 === t && 0 < this.pHp.length && (t = this.pHp[0].Id);
+            this.vHp = t
         }
     }
     OnHandleLoadScene()
@@ -155,22 +155,22 @@ this.SUC.CreateThenShowByActorAsync(this.GetItem(14).GetOwner())])
         UiSceneManager_1.UiSceneManager.HasAdamSmasherSkeletalHandle() || UiSceneManager_1.UiSceneManager.InitAdamSmasherSkeletalHandle();
         var e = UiSceneManager_1.UiSceneManager.GetAdamSmasherSkeletalHandle();
         e?.Model && UiModelUtil_1.UiModelUtil.SetTransformByTag(e.Model, "MonsterCase");
-        this.Ot0()
+        this.Ht0()
     }
     OnHandleReleaseScene()
     {
-        this.Wo0();
-        this.Ft0("[AdamSmasherSelectView.OnHandleReleaseScene]"), UiSceneManager_1.UiSceneManager.DestroyAdamSmasherSkeletalHandle()
+        this.Zo0();
+        this.jt0("[AdamSmasherSelectView.OnHandleReleaseScene]"), UiSceneManager_1.UiSceneManager.DestroyAdamSmasherSkeletalHandle()
     }
     Og()
     {
-        this.pHp();
-        this.fHp();
+        this.EHp();
+        this.SHp();
         this.tEC()
     }
-    pHp()
+    EHp()
     {
-        var e = this.dHp.map((e, t) => (
+        var e = this.pHp.map((e, t) => (
         {
             StageId: e.Id,
             IndexText: (t + 1).toString(),
@@ -178,29 +178,29 @@ this.SUC.CreateThenShowByActorAsync(this.GetItem(14).GetOwner())])
             IsUnlocked: AdamSmasherController_1.AdamSmasherController.IsStageUnlocked(e.Id),
             IsHard: 1 === e.IsHard
         }));
-        this.cHp.RefreshByData(e, () =>
+        this.CHp.RefreshByData(e, () =>
         {
-            this.gHp()
+            this.yHp()
         })
     }
-    fHp()
+    SHp()
     {
         this.RPd()
     }
     RPd()
     {
-        var e = ConfigManager_1.ConfigManager.CyberPunkConfig.GetStageConfig(this.mHp);
-        e && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "AdamChallenge_Level", e.Level), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e.Title), 0 < e.BuffNum.length ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), e.BuffDesc, ...e.BuffNum) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), e.BuffDesc), (e = AdamSmasherController_1.AdamSmasherController.GetStageRecordText(this.mHp)) ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), "AdamChallenge_BestScore"); this.GetText(10).SetText(e)) : (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), "NoPassRecord"); this.GetText(10).SetText("")); this.KGt(); this.vHp())
+        var e = ConfigManager_1.ConfigManager.CyberPunkConfig.GetStageConfig(this.vHp);
+        e && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "AdamChallenge_Level", e.Level), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e.Title), 0 < e.BuffNum.length ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), e.BuffDesc, ...e.BuffNum) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), e.BuffDesc), (e = AdamSmasherController_1.AdamSmasherController.GetStageRecordText(this.vHp)) ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), "AdamChallenge_BestScore"); this.GetText(10).SetText(e)) : (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), "NoPassRecord"); this.GetText(10).SetText("")); this.KGt(); this.IHp())
     }
     KGt()
     {
-        var e = AdamSmasherController_1.AdamSmasherController.GetSelectedStageRewardPreview(this.mHp);
+        var e = AdamSmasherController_1.AdamSmasherController.GetSelectedStageRewardPreview(this.vHp);
         e && 0 < e.length && this.T8e.RefreshByData(e)
     }
-    vHp()
+    IHp()
     {
-        var e = AdamSmasherController_1.AdamSmasherController.IsStageUnlocked(this.mHp);
-        this.uHp?.SetEnableClick(e);
+        var e = AdamSmasherController_1.AdamSmasherController.IsStageUnlocked(this.vHp);
+        this.fHp?.SetEnableClick(e);
         this.GetButton(13)?.RootUIComp.SetUIActive(e);
         this.SUC?.SetUiActive(!e)
     }
@@ -209,27 +209,27 @@ this.SUC.CreateThenShowByActorAsync(this.GetItem(14).GetOwner())])
         var e = ActivityControllerHolder_1.ActivityControllerHolder.CyberPunkController?.GetTimeVisibleAndRemainTimeText();
         e && this.GetText(3)?.SetText(e)
     }
-    gHp()
+    yHp()
     {
-        for (const e of this.cHp?.GetLayoutItemList() ?? []) e.SetToggleActive(e.GetStageId() === this.mHp)
+        for (const e of this.CHp?.GetLayoutItemList() ?? []) e.SetToggleActive(e.GetStageId() === this.vHp)
     }
-    async Ot0()
+    async Ht0()
     {
-        var e = this.Nt0();
-        e && (this.Vt0(e), await this.Ht0(e))
+        var e = this.$t0();
+        e && (this.Wt0(e), await this.Kt0(e))
     }
-    Nt0()
+    $t0()
     {
-        return ConfigManager_1.ConfigManager.CyberPunkConfig.GetStageConfig(this.mHp)
+        return ConfigManager_1.ConfigManager.CyberPunkConfig.GetStageConfig(this.vHp)
     }
-    Vt0(e)
+    Wt0(e)
     {
-        e = this.jt0(e);
-        this.Ft0("[AdamSmasherSelectView.RefreshSceneEffects]"), e.LordUiSceneEffect && !StringUtils_1.StringUtils.IsBlank(e.LordUiSceneEffect) && this.vzp.push(EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World; this.c1o, e.LordUiSceneEffect, "AdamSmasherSceneEffect", void 0, 1))
+        e = this.Qt0(e);
+        this.jt0("[AdamSmasherSelectView.RefreshSceneEffects]"), e.LordUiSceneEffect && !StringUtils_1.StringUtils.IsBlank(e.LordUiSceneEffect) && this.Rzp.push(EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World; this.c1o, e.LordUiSceneEffect, "AdamSmasherSceneEffect", void 0, 1))
     }
-    async Ht0(t)
+    async Kt0(t)
     {
-        var e = this.jt0(t);
+        var e = this.Qt0(t);
         i = UiSceneManager_1.UiSceneManager.GetAdamSmasherSkeletalHandle();
         if (i?.Model && !(e.MeshId <= 0))
         {
@@ -241,8 +241,8 @@ this.SUC.CreateThenShowByActorAsync(this.GetItem(14).GetOwner())])
             if (r && s && o && a)
             {
                 const n = e.MaterialController;
-                if (r.ModelConfigId === e.MeshId) this.$t0(t, o);
-                this.Ko0(n, s);
+                if (r.ModelConfigId === e.MeshId) this.Xt0(t, o);
+                this.en0(n, s);
                 else
                 {
                     const l = e.StandAnim;
@@ -252,39 +252,39 @@ this.SUC.CreateThenShowByActorAsync(this.GetItem(14).GetOwner())])
                     s.LoadModelByModelId(e.MeshId, !0, () =>
                     {
                         var e;
-                        this.$t0(t, o), StringUtils_1.StringUtils.IsBlank(l) || ((e = s.GetLoadedResource(l)) ? a.PlayAnimation(e, !0) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 99, "[AdamSmasherSelectView] 待机动画预加载失败", ["StageId", t.Id], ["StandAnim", l]));
-                        this.Ko0(n, s);
+                        this.Xt0(t, o), StringUtils_1.StringUtils.IsBlank(l) || ((e = s.GetLoadedResource(l)) ? a.PlayAnimation(e, !0) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 100, "[AdamSmasherSelectView] 待机动画预加载失败", ["StageId", t.Id], ["StandAnim", l]));
+                        this.en0(n, s);
                         h.SetResult()
                     }, i), await h.Promise
                 }
             }
         }
     }
-    $t0(e, t)
+    Xt0(e, t)
     {
-        var e = this.jt0(e);
+        var e = this.Qt0(e);
         e.Location.length < 3 || e.Rotator.length < 3 || e.Zoom.length < 3 || (e = new UE.Transform(new UE.Rotator(e.Rotator[0], e.Rotator[1], e.Rotator[2]), new UE.Vector(e.Location[0], e.Location[1], e.Location[2]), new UE.Vector(e.Zoom[0], e.Zoom[1], e.Zoom[2])); t.SetAllMeshComponentRelativeTransform(e, !1, void 0, !1))
     }
-    Ft0(e)
+    jt0(e)
     {
-        for (const t of this.vzp) EffectSystem_1.EffectSystem.IsValid(t) && EffectSystem_1.EffectSystem.StopEffectById(t, e, !0);
-        this.vzp.length = 0
+        for (const t of this.Rzp) EffectSystem_1.EffectSystem.IsValid(t) && EffectSystem_1.EffectSystem.StopEffectById(t, e, !0);
+        this.Rzp.length = 0
     }
-    Ko0(e, t)
+    en0(e, t)
     {
         var i;
-        this.Wo0(), StringUtils_1.StringUtils.IsBlank(e) || (i = UiSceneManager_1.UiSceneManager.GetAdamSmasherSkeletalHandle()?.Model?.CheckGetComponent(5), (t = t.GetLoadedResource(e)) ? (i = i?.AddRenderingMaterialByData(t)) && this.$o0.push(i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 99, "[AdamSmasherSelectView] 材质控制器加载失败", ["MaterialController", e]))
+        this.Zo0(), StringUtils_1.StringUtils.IsBlank(e) || (i = UiSceneManager_1.UiSceneManager.GetAdamSmasherSkeletalHandle()?.Model?.CheckGetComponent(5), (t = t.GetLoadedResource(e)) ? (i = i?.AddRenderingMaterialByData(t)) && this.Jo0.push(i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 100, "[AdamSmasherSelectView] 材质控制器加载失败", ["MaterialController", e]))
     }
-    Wo0()
+    Zo0()
     {
-        if (!(this.$o0.length <= 0))
+        if (!(this.Jo0.length <= 0))
         {
             var e = UiSceneManager_1.UiSceneManager.GetAdamSmasherSkeletalHandle()?.Model?.CheckGetComponent(5);
-            for (const t of this.$o0) e?.RemoveRenderingMaterial(t);
-            this.$o0.length = 0
+            for (const t of this.Jo0) e?.RemoveRenderingMaterial(t);
+            this.Jo0.length = 0
         }
     }
-    jt0(e)
+    Qt0(e)
     {
         return {
             MeshId: e.MeshId ?? 0,

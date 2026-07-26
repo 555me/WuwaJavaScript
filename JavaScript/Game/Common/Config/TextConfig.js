@@ -26,7 +26,7 @@ class TextConfig extends ConfigBase_1.ConfigBase
     {
         var r = GenderTextByMaleText_1.configGenderTextByMaleText.GetConfig(e);
         if (r) return t ? r.MaleText : r.FemaleText;
-        Log_1.Log.CheckWarn() && Log_1.Log.Warn("TextUtil", 35, "GenderText表查找不到Id = ", ["id", e])
+        Log_1.Log.CheckWarn() && Log_1.Log.Warn("TextUtil", 36, "GenderText表查找不到Id = ", ["id", e])
     }
     GetMultiTextByKey(e, t)
     {

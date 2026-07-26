@@ -58,12 +58,12 @@ class MapRogueModel extends ModelBase_1.ModelBase
     }
     PrintAllOpList()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("RogueBattle", 37, "[MapRogue] 指令队列打印开始", ["InBattle";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("RogueBattle", 38, "[MapRogue] 指令队列打印开始", ["InBattle";
 this.GameInfo?.InBattle]);
         for (let e = 0; e < this.GameOpList.length; e++)
         {
             var t = this.GameOpList[e];
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("RogueBattle", 37, "[MapRogue] 指令", ["Index", e], ["Data", t.ToString()])
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("RogueBattle", 38, "[MapRogue] 指令", ["Index", e], ["Data", t.ToString()])
         }
     }
     AddOpData(e; t = !0)
@@ -101,18 +101,18 @@ this.GameInfo?.InBattle]);
             case Protocol_1.Aki.Protocol.OEc.Proto_ChangeEventByPos:
                 o = new MapRogueOpChangeEvent_1.MapRogueOpChangeEvent
         }
-        o && (o.Update(e; this.GameInfo); this.GameOpList.push(o); this.GameOpMap.set(e.w5n, o), t && this.GameOpList.sort(this.kHc), Log_1.Log.CheckInfo()) && Log_1.Log.Info("RogueBattle", 37, "[MapRogue] 新增指令", ["Index";
+        o && (o.Update(e; this.GameInfo); this.GameOpList.push(o); this.GameOpMap.set(e.w5n, o), t && this.GameOpList.sort(this.kHc), Log_1.Log.CheckInfo()) && Log_1.Log.Info("RogueBattle", 38, "[MapRogue] 新增指令", ["Index";
 this.GameOpList.length - 1], ["Data", o.ToString()])
     }
     RemoveOpData(t)
     {
         var e;
-        this.GameInfo && (e = this.GameOpMap.get(t)) && (e.Delete(this.GameInfo), -1 !== (e = this.GameOpList.findIndex(e => e.IncId === t)) && this.GameOpList.splice(e, 1); this.GameOpMap.delete(t), Log_1.Log.CheckInfo()) && Log_1.Log.Info("RogueBattle", 37, "[MapRogue] 删除指令", ["Index", e], ["IncId", t])
+        this.GameInfo && (e = this.GameOpMap.get(t)) && (e.Delete(this.GameInfo), -1 !== (e = this.GameOpList.findIndex(e => e.IncId === t)) && this.GameOpList.splice(e, 1); this.GameOpMap.delete(t), Log_1.Log.CheckInfo()) && Log_1.Log.Info("RogueBattle", 38, "[MapRogue] 删除指令", ["Index", e], ["IncId", t])
     }
     UpdateOpData(e)
     {
         var t = this.GameOpMap.get(e.w5n);
-        t && (t.Update(e; this.GameInfo), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("RogueBattle", 37, "[MapRogue] 更新指令", ["Data", t.ToString()])
+        t && (t.Update(e; this.GameInfo), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("RogueBattle", 38, "[MapRogue] 更新指令", ["Data", t.ToString()])
     }
     GetOpData(e)
     {

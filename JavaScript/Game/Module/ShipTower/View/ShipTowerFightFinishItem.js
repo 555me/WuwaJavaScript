@@ -26,7 +26,7 @@ class ShipTowerFightFinishItem extends GridProxyAbstract_1.GridProxyAbstract
         this.GetText(2).SetText(i.ScoreB.toString());
         this.GetText(3).ShowTextNew(i.TotalTitle);
         this.GetText(4).ShowTextNew(i.TitleA);
-        this.GetText(5).ShowTextNew(i.TitleB), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "ShipTowerFightFinishItem", ["Refresh";
+        this.GetText(5).ShowTextNew(i.TitleB), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 70, "ShipTowerFightFinishItem", ["Refresh";
 this.fGt])
     }
 }

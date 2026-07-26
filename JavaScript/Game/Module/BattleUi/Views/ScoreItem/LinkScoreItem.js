@@ -91,11 +91,11 @@ class LinkScoreItem extends BaseScoreItem_1.BaseScoreItem
     }
     OnBattleScoreChanged(t, e)
     {
-        this.rDu && (this.IsHideOrHiding && this.ShowScore(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "Link评分变化", ["scoreId", t], ["score", e]), e < this.IBn.LowerUpperLimits[0] ? this.SBn = void 0 : e >= this.TBn.LowerUpperLimits[1] ? this.SBn = this.TBn : this.SBn = this.IBn; this.SIn(e; this.SBn))
+        this.rDu && (this.IsHideOrHiding && this.ShowScore(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "Link评分变化", ["scoreId", t], ["score", e]), e < this.IBn.LowerUpperLimits[0] ? this.SBn = void 0 : e >= this.TBn.LowerUpperLimits[1] ? this.SBn = this.TBn : this.SBn = this.IBn; this.SIn(e; this.SBn))
     }
     SIn(t, e)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "Link评分UI更新", ["score", t], ["level", e?.Level]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "Link评分UI更新", ["score", t], ["level", e?.Level]);
         this.nel = !!e;
         this.uel(t);
         this.IsShowOrShowing ? t >= this.xte && !this.sel ? (this.sel = !0; this.SPe?.StopSequenceByKey("Restart"); this.SPe?.PlaySequencePurely("Full")) : t !== this.xte && this.sel && (this.sel = !1; this.SPe?.StopSequenceByKey("Full"); this.SPe?.PlaySequencePurely("Restart")) : this.ShowScore()
@@ -121,7 +121,7 @@ class LinkScoreItem extends BaseScoreItem_1.BaseScoreItem
                 t > i && (t = i; this.IBn = s), e < i && (e = i; this.TBn = s)
             }
             this.xte = this.TBn.LowerUpperLimits[0];
-            this.xte <= 0 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "Link评分最大值不合法", ["MaxScore";
+            this.xte <= 0 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "Link评分最大值不合法", ["MaxScore";
 this.xte])
         }
     }

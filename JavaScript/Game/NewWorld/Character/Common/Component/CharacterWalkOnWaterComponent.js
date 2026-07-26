@@ -121,7 +121,7 @@ let CharacterWalkOnWaterComponent = class CharacterWalkOnWaterComponent extends 
         };
         this.DVr = (t, i) =>
         {
-            this.IsActive && i === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && (this.UKr() || this.AKr() || this._Kr() ? this.mBe.SetPositionSubState(CharacterUnifiedStateTypes_1.ECharPositionSubState.WaterSurface) : (this.mBe.SetPositionSubState(CharacterUnifiedStateTypes_1.ECharPositionSubState.None), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 36, "[WalkOnWater] EnterGround")))
+            this.IsActive && i === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && (this.UKr() || this.AKr() || this._Kr() ? this.mBe.SetPositionSubState(CharacterUnifiedStateTypes_1.ECharPositionSubState.WaterSurface) : (this.mBe.SetPositionSubState(CharacterUnifiedStateTypes_1.ECharPositionSubState.None), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 37, "[WalkOnWater] EnterGround")))
         };
         this.T1u = (t, i, e, s) =>
         {
@@ -234,7 +234,7 @@ let CharacterWalkOnWaterComponent = class CharacterWalkOnWaterComponent extends 
                 this.UuC.push(this.Hip; this.DuC);
                 for (const e of this.UuC) e.Activate()
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 72, "CharacterWalkOnWaterComponent: kuroTrailCollisionAsset is invalid", ["path", t])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 73, "CharacterWalkOnWaterComponent: kuroTrailCollisionAsset is invalid", ["path", t])
         }
     }
     TKr(t)
@@ -330,7 +330,7 @@ let CharacterWalkOnWaterComponent = class CharacterWalkOnWaterComponent extends 
     }
     GKr()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 36, "[WalkOnWater] EnterUpToWalkOnWater");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 37, "[WalkOnWater] EnterUpToWalkOnWater");
         this.cz.DeepCopy(this.Hte.ActorVelocityProxy), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.Hte; this.cz);
         this.Hte.SetActorVelocity(this.cz);
         this.Hte?.Actor.KuroSetMovementMode(
@@ -345,13 +345,13 @@ let CharacterWalkOnWaterComponent = class CharacterWalkOnWaterComponent extends 
     }
     NKr()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 36, "[WalkOnWater] ExitUpToWalkOnWater");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 37, "[WalkOnWater] ExitUpToWalkOnWater");
         this.Gce.CharacterMovement.MaxCustomMovementSpeed = this.EKr
     }
     OKr()
     {
         this.cz.DeepCopy(this.Hte.ActorVelocityProxy), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.Hte; this.cz);
-        this.Hte.SetActorVelocity(this.cz), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 36, "[WalkOnWater] EnterWalkOnWater");
+        this.Hte.SetActorVelocity(this.cz), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 37, "[WalkOnWater] EnterWalkOnWater");
         this.EnableOrDisableWalkOnWater(!0, "CharWalkOnWaterComp");
         this.Hte?.Actor.KuroSetMovementMode(
         {
@@ -361,7 +361,7 @@ let CharacterWalkOnWaterComponent = class CharacterWalkOnWaterComponent extends 
     }
     kKr(t = !1)
     {
-        t && this._Kr() && this.qKr(TimeUtil_1.TimeUtil.InverseMillisecond), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 36, "[WalkOnWater] ExitWalkOnWater");
+        t && this._Kr() && this.qKr(TimeUtil_1.TimeUtil.InverseMillisecond), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 37, "[WalkOnWater] ExitWalkOnWater");
         this.EnableOrDisableWalkOnWater(!1, "CharWalkOnWaterComp")
     }
     tKr(t, i)
@@ -393,7 +393,7 @@ let CharacterWalkOnWaterComponent = class CharacterWalkOnWaterComponent extends 
                 this.OKr();
                 break;
             case 0:
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 36, "[WalkOnWater] EnterNone");
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 37, "[WalkOnWater] EnterNone");
                 this.ADu(0);
                 this.c8g?.IsFloating ? this.c8g.ExternalEnterFloatingState() : 5 === this.Gce.CharacterMovement.MovementMode || 6 === this.Gce.CharacterMovement.MovementMode && this.Gce.CharacterMovement.CustomMovementMode === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_LEISURE || this.Hte?.Actor.OnMovementModeChanged || this.Hte?.Actor.KuroSetMovementMode(
                 {
@@ -413,7 +413,7 @@ let CharacterWalkOnWaterComponent = class CharacterWalkOnWaterComponent extends 
                 this.kKr(!this.IsActive);
                 break;
             case 0:
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 36, "[WalkOnWater] ExitNone");
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 37, "[WalkOnWater] ExitNone");
                 this.mBe.SetPositionSubState(CharacterUnifiedStateTypes_1.ECharPositionSubState.WaterSurface)
         }
     }
@@ -427,7 +427,7 @@ let CharacterWalkOnWaterComponent = class CharacterWalkOnWaterComponent extends 
         this.UKr() ? i = this.MKr < ENTER_WALK_ON_WATER_DEPTH ? 2 : 1 : this._Kr() ? i = 1 : 0 !== this.WalkOnWaterStage && (i = this.AKr() ? 2 : 0);
         this.DKr(i);
         this.jKr(t);
-        0 === this.WalkOnWaterStage ? (this.wKr -= t; this.wKr < 0 && (this.wKr = CHECK_IN_GROUND_INTERVAL; this.mBe?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground) && this.mBe?.PositionSubState === CharacterUnifiedStateTypes_1.ECharPositionSubState.WaterSurface && (this.mBe.SetPositionSubState(CharacterUnifiedStateTypes_1.ECharPositionSubState.None), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Movement", 36, "[WalkOnWater] EnterGround")) : this.PDu(t);
+        0 === this.WalkOnWaterStage ? (this.wKr -= t; this.wKr < 0 && (this.wKr = CHECK_IN_GROUND_INTERVAL; this.mBe?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground) && this.mBe?.PositionSubState === CharacterUnifiedStateTypes_1.ECharPositionSubState.WaterSurface && (this.mBe.SetPositionSubState(CharacterUnifiedStateTypes_1.ECharPositionSubState.None), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Movement", 37, "[WalkOnWater] EnterGround")) : this.PDu(t);
         this.SKr.DeepCopy(this.Hte.ActorLocationProxy)
     }
     PDu(t)
@@ -493,7 +493,7 @@ let CharacterWalkOnWaterComponent = class CharacterWalkOnWaterComponent extends 
     }
     ADu(t)
     {
-        this.WaterDepthType !== t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 36, "[WalkOnWater] SetWaterDepthType", ["preType";
+        this.WaterDepthType !== t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 37, "[WalkOnWater] SetWaterDepthType", ["preType";
 this.WaterDepthType], ["newType", t]); this.xDu(this.WaterDepthType, !1); this.WaterDepthType = t; this.xDu(t, !0))
     }
     EnableOrDisableWalkOnWater(t, i; e = !1)

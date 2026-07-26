@@ -29,7 +29,7 @@ class ServerStorageMapMap extends ServerStorageContainerEntry_1.ServerStorageCon
                     a.set(Number(r), S)
                 }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("ServerStorage", 58, "ServerStorageMapMap Serialize error, Proto_MapMapData is null", ["key";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("ServerStorage", 59, "ServerStorageMapMap Serialize error, Proto_MapMapData is null", ["key";
 this.Key], ["info", e])
     }
     Deserialize()

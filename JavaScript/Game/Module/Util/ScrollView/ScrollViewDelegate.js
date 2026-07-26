@@ -39,17 +39,17 @@ class ScrollViewDelegate
     }
     OnGridsUpdate(i, t, s, e)
     {
-        i >= this.RKe || t >= this.INo.length ? Log_1.Log.CheckError() && Log_1.Log.Error("ScrollViewGrid", 43, `参数值非法 gridIndex: ${i} displayIndex: ${t} Data.length: ${this.RKe} Proxies.length: ` + this.INo.length) : (-1 !== this.RNo && (this.RNo < s || this.RNo > e) && (this.UNo = void 0); this.TNo[t] = !0; this.RefreshGridProxy(i, t))
+        i >= this.RKe || t >= this.INo.length ? Log_1.Log.CheckError() && Log_1.Log.Error("ScrollViewGrid", 44, `参数值非法 gridIndex: ${i} displayIndex: ${t} Data.length: ${this.RKe} Proxies.length: ` + this.INo.length) : (-1 !== this.RNo && (this.RNo < s || this.RNo > e) && (this.UNo = void 0); this.TNo[t] = !0; this.RefreshGridProxy(i, t))
     }
     RefreshGridProxy(i, t)
     {
         var s, e, r;
-        i >= this.RKe || t >= this.INo.length ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("ScrollViewGrid", 43, `参数值非法 gridIndex: ${i} displayIndex: ${t} Data.length: ${this.RKe} Proxies.length: ` + this.INo.length) : (s = this.GetGridProxy(t)) ? s.Refresh ? ((e = -1 !== i && i === this.RNo) && !this.UNo && (this.UNo = s); r = this.ANo(i, t); s.GridIndex = i; s.DisplayIndex = t, s.Refresh(r, e, i)) : Log_1.Log.CheckError() && Log_1.Log.Error("ScrollViewGrid", 43, "Proxy没有实现同步刷新方法Refresh") : Log_1.Log.CheckError() && Log_1.Log.Error("ScrollViewGrid", 43, `Proxy获取异常 gridIndex: ${i} displayIndex: ${t} Data.length: ${this.RKe} Proxies.length: ` + this.INo.length)
+        i >= this.RKe || t >= this.INo.length ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("ScrollViewGrid", 44, `参数值非法 gridIndex: ${i} displayIndex: ${t} Data.length: ${this.RKe} Proxies.length: ` + this.INo.length) : (s = this.GetGridProxy(t)) ? s.Refresh ? ((e = -1 !== i && i === this.RNo) && !this.UNo && (this.UNo = s); r = this.ANo(i, t); s.GridIndex = i; s.DisplayIndex = t, s.Refresh(r, e, i)) : Log_1.Log.CheckError() && Log_1.Log.Error("ScrollViewGrid", 44, "Proxy没有实现同步刷新方法Refresh") : Log_1.Log.CheckError() && Log_1.Log.Error("ScrollViewGrid", 44, `Proxy获取异常 gridIndex: ${i} displayIndex: ${t} Data.length: ${this.RKe} Proxies.length: ` + this.INo.length)
     }
     async RefreshGridProxyAsync(i, t)
     {
         var s, e, r;
-        i >= this.RKe || t >= this.INo.length ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("ScrollViewGrid", 43, `参数值非法 gridIndex: ${i} displayIndex: ${t} Data.length: ${this.RKe} Proxies.length: ` + this.INo.length) : (s = this.GetGridProxy(t)) ? s.RefreshAsync ? ((e = -1 !== i && i === this.RNo) && !this.UNo && (this.UNo = s); r = this.ANo(i, t); s.GridIndex = i; s.DisplayIndex = t, await s.RefreshAsync(r, e, i)) : Log_1.Log.CheckError() && Log_1.Log.Error("ScrollViewGrid", 43, "Proxy没有实现异步刷新方法RefreshAsync") : Log_1.Log.CheckError() && Log_1.Log.Error("ScrollViewGrid", 43, `Proxy获取异常 gridIndex: ${i} displayIndex: ${t} Data.length: ${this.RKe} Proxies.length: ` + this.INo.length)
+        i >= this.RKe || t >= this.INo.length ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("ScrollViewGrid", 44, `参数值非法 gridIndex: ${i} displayIndex: ${t} Data.length: ${this.RKe} Proxies.length: ` + this.INo.length) : (s = this.GetGridProxy(t)) ? s.RefreshAsync ? ((e = -1 !== i && i === this.RNo) && !this.UNo && (this.UNo = s); r = this.ANo(i, t); s.GridIndex = i; s.DisplayIndex = t, await s.RefreshAsync(r, e, i)) : Log_1.Log.CheckError() && Log_1.Log.Error("ScrollViewGrid", 44, "Proxy没有实现异步刷新方法RefreshAsync") : Log_1.Log.CheckError() && Log_1.Log.Error("ScrollViewGrid", 44, `Proxy获取异常 gridIndex: ${i} displayIndex: ${t} Data.length: ${this.RKe} Proxies.length: ` + this.INo.length)
     }
     ANo(i, t)
     {
@@ -62,24 +62,24 @@ class ScrollViewDelegate
     }
     CreateGridProxy(i, t)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ScrollViewGrid", 43, `CreateProxy displayIndex: ${i}, Proxies.length: ` + this.INo.length);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ScrollViewGrid", 44, `CreateProxy displayIndex: ${i}, Proxies.length: ` + this.INo.length);
         var s = this.INo[i];
-        return s ? Log_1.Log.CheckError() && Log_1.Log.Error("ScrollViewGrid", 43, "Proxy已经存在", ["DisplayIndex", i]) : ((s = this.oOi()).CreateThenShowByActor(t); this.INo[i] = s; this.TNo[i] = !1; s.ScrollViewDelegate = this), s
+        return s ? Log_1.Log.CheckError() && Log_1.Log.Error("ScrollViewGrid", 44, "Proxy已经存在", ["DisplayIndex", i]) : ((s = this.oOi()).CreateThenShowByActor(t); this.INo[i] = s; this.TNo[i] = !1; s.ScrollViewDelegate = this), s
     }
     async CreateGridProxyAsync(i, t; s = !0)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ScrollViewGrid", 43, `CreateProxy displayIndex: ${i}, Proxies.length: ` + this.INo.length);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ScrollViewGrid", 44, `CreateProxy displayIndex: ${i}, Proxies.length: ` + this.INo.length);
         var e = this.INo[i];
-        return e ? Log_1.Log.CheckError() && Log_1.Log.Error("ScrollViewGrid", 43, "Proxy已经存在 displayIndex: ", ["displayIndex", i]) : (((e = this.oOi()).ScrollViewDelegate = this).INo[i] = e; this.TNo[i] = !1, s ? await e.CreateThenShowByActorAsync(t) : await e.CreateByActorAsync(t); this.TNo[i] = !0), e
+        return e ? Log_1.Log.CheckError() && Log_1.Log.Error("ScrollViewGrid", 44, "Proxy已经存在 displayIndex: ", ["displayIndex", i]) : (((e = this.oOi()).ScrollViewDelegate = this).INo[i] = e; this.TNo[i] = !1, s ? await e.CreateThenShowByActorAsync(t) : await e.CreateByActorAsync(t); this.TNo[i] = !0), e
     }
     GetGridProxy(i)
     {
-        if (this.TNo.length < i || !this.TNo[i]) Log_1.Log.CheckDebug() && Log_1.Log.Debug("ScrollViewGrid", 43, "获取Proxy非法，请检查初始动画是否尚未播放完成。displayIndex: " + i);
+        if (this.TNo.length < i || !this.TNo[i]) Log_1.Log.CheckDebug() && Log_1.Log.Debug("ScrollViewGrid", 44, "获取Proxy非法，请检查初始动画是否尚未播放完成。displayIndex: " + i);
         else
         {
             var t = this.INo[i];
             if (t) return t;
-            Log_1.Log.CheckError() && Log_1.Log.Error("ScrollViewGrid", 43, "无法获取Proxy", ["DisplayIndex", i])
+            Log_1.Log.CheckError() && Log_1.Log.Error("ScrollViewGrid", 44, "无法获取Proxy", ["DisplayIndex", i])
         }
     }
     ClearGridProxy(i, t)

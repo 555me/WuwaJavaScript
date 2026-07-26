@@ -88,13 +88,13 @@ let RoadNetworkNavigationComponent = RoadNetworkNavigationComponent_1 = class Ro
         this.hDg = () =>
         {
             var t = this.lDg();
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "车流载具预制体:加载完毕", ["CreatureDataId";
-this.Wpo], ["PlayerInInitLocation", !t]), t ? this._Dg() : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "车流载具预制体:玩家在出生范围", ["CreatureDataId";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 19, "车流载具预制体:加载完毕", ["CreatureDataId";
+this.Wpo], ["PlayerInInitLocation", !t]), t ? this._Dg() : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 19, "车流载具预制体:玩家在出生范围", ["CreatureDataId";
 this.Wpo]); this.aDg = TimerSystem_1.TimerSystem.Forever(this.uDg, 1e3))
         };
         this.uDg = () =>
         {
-            this.lDg() && (TimerSystem_1.TimerSystem.Has(this.aDg) && TimerSystem_1.TimerSystem.Remove(this.aDg), Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "车流载具预制体:玩家离开出生范围", ["CreatureDataId";
+            this.lDg() && (TimerSystem_1.TimerSystem.Has(this.aDg) && TimerSystem_1.TimerSystem.Remove(this.aDg), Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 19, "车流载具预制体:玩家离开出生范围", ["CreatureDataId";
 this.Wpo]); this._Dg())
         };
         this.wAm = () =>
@@ -103,7 +103,7 @@ this.Wpo]); this._Dg())
             var t = this.n$t?.GetInteractionSkeletalMeshActor();
             e = (this.emn = t?.SkeletalMeshComponent; this.Entity.GetComponent(94));
             e = (e && e.SetRangeActorParent(t, !1, FNameUtil_1.FNameUtil.GetDynamicFName("BoostPad")); this.LaunchVehicle());
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "车流载具预制体:显示", ["CreatureDataId";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 19, "车流载具预制体:显示", ["CreatureDataId";
 this.Wpo], ["RecentlyRenderedOnScreen";
 this.JPg], ["LaunchSuccess", e]), e && this.Nln?.SetEnableMovementSync(!0, "RoadNetworkNavigationComponent Enable")
         };
@@ -115,7 +115,7 @@ this.JPg], ["LaunchSuccess", e]), e && this.Nln?.SetEnableMovementSync(!0, "Road
         {
             if (t.size)
                 for (const e of t)
-                    if (e === this.emn) return this.M_g = !0, void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "OnMotorcycleBaseMovementChanged", ["CreatureDataId";
+                    if (e === this.emn) return this.M_g = !0, void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 19, "OnMotorcycleBaseMovementChanged", ["CreatureDataId";
 this.Wpo], ["baseMovement", e]));
             this.M_g = !1
         };
@@ -146,7 +146,7 @@ this.Wpo], ["baseMovement", e]));
         this.OnComponentHit = (t, e, i, s, h) =>
         {
             var o = this.xig();
-            !o || e !== o || TimeUtil_1.TimeUtil.GetServerTimeStamp() - this.FY1 < HIT_INTERVAL || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "摩托碰撞车流载具", ["CreatureDataId";
+            !o || e !== o || TimeUtil_1.TimeUtil.GetServerTimeStamp() - this.FY1 < HIT_INTERVAL || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 19, "摩托碰撞车流载具", ["CreatureDataId";
 this.Wpo], ["otherActor", e?.GetName()], ["IsPlayerStandOn";
 this.wig]); this.FY1 = TimeUtil_1.TimeUtil.GetServerTimeStamp(); o = 201106; 0 === ModelManager_1.ModelManager.AchievementModel.GetAchievementData(o)?.GetFinishState() && ControllerHolder_1.ControllerHolder.AchievementController.RequestAchievementFinish(o), ModelManager_1.ModelManager.VehicleStreamModel.EnableDebug && UE.KismetSystemLibrary.DrawDebugSphere(t, h.ImpactPoint, 15, 12, ColorUtils_1.ColorUtils.LinearYellow, 1); this.Pig && (e = "[RoadNetworkNavigationComponent]"; this.jUn && EffectSystem_1.EffectSystem.StopEffectById(this.jUn, e, !1); o = UE.KismetMathLibrary.WD_LocalToWorld(GlobalData_1.GlobalData.World, h.ImpactPoint); this.Aig.SetLocation(o); this.jUn = this.hst(this.Pig; this.Aig.ToUeTransform(), e)))
         };
@@ -315,17 +315,17 @@ this.wig]); this.FY1 = TimeUtil_1.TimeUtil.GetServerTimeStamp(); o = 201106; 0 =
                     0 < r && (t += r), t < MIN_BUFFER_TIME_LENGTH || t > BLINK_MOVE_MIN_TIME ? (this.HasModelBuffer() && this.StopModelBuffer(); this.n$t.SetActorLocationAndRotation(e, i, h + "bufferTime不合法", o)) : (r = this.emn.D_K2_GetComponentToWorld(); this.n$t.SetActorLocationAndRotationExceptSkeletalMesh(this.n3m, e, i, h, o); this.n3m.BufferNowTime = 0; this.n3m.BufferTimeLength = t; this.Iag(!0, 1); this.n3m.D_GetTransformOffsetInWorld(r; this.n$t.ActorTransform; this.OutTransformOffsetRef))
                 }
         else this.n$t.SetActorLocationAndRotation(e, i, h + "移动表现优化，Mesh缓动", o);
-        else Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 18, "AnimationComp is undefined", ["PbDataId";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 19, "AnimationComp is undefined", ["PbDataId";
 this.wDe], ["CreatureDataId";
 this.Wpo], ["timeLength", s]);
-        else Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 18, "ActorComponent is undefined", ["PbDataId";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 19, "ActorComponent is undefined", ["PbDataId";
 this.wDe], ["CreatureDataId";
 this.Wpo], ["timeLength", s])
     }
     StopModelBuffer()
     {
         this.n3m?.StopModelBuffer();
-        this.Iag(!1, 1), ModelManager_1.ModelManager.VehicleStreamModel.EnableDebug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "StopModelBuffer", ["CreatureDataId";
+        this.Iag(!1, 1), ModelManager_1.ModelManager.VehicleStreamModel.EnableDebug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 19, "StopModelBuffer", ["CreatureDataId";
 this.Wpo])
     }
     HasModelBuffer()
@@ -342,9 +342,9 @@ this.Wpo])
     }
     Iag(t, e)
     {
-        this.n3m && (t ? (this.Mag.delete(e); this.Mag.size || this.n3m.IsComponentTickEnabled() || (this.n3m.SetComponentTickEnabled(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "SetModelBufferComponentTickable", ["PbDataId";
+        this.n3m && (t ? (this.Mag.delete(e); this.Mag.size || this.n3m.IsComponentTickEnabled() || (this.n3m.SetComponentTickEnabled(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 19, "SetModelBufferComponentTickable", ["PbDataId";
 this.wDe], ["CreatureDataId";
-this.Wpo], ["source", e], ["enable", !0]))) : (this.Mag.set(e, !0); this.n3m.IsComponentTickEnabled() && (this.n3m.SetComponentTickEnabled(!1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("VehicleStream", 18, "SetModelBufferComponentTickable", ["PbDataId";
+this.Wpo], ["source", e], ["enable", !0]))) : (this.Mag.set(e, !0); this.n3m.IsComponentTickEnabled() && (this.n3m.SetComponentTickEnabled(!1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("VehicleStream", 19, "SetModelBufferComponentTickable", ["PbDataId";
 this.wDe], ["CreatureDataId";
 this.Wpo], ["source", e], ["enable", !1])))
     }

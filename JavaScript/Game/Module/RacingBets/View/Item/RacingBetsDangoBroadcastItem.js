@@ -21,7 +21,7 @@ class RacingBetsDangoBroadcastItem extends UiPanelBase_1.UiPanelBase
         this.Kxc = void 0;
         this.$pt = void 0;
         this.eop = !1;
-        this.kjp = !1;
+        this.Njp = !1;
         this.Mxe = i =>
         {
             "TipsHide" === i && this.eop && (this.GetItem(0).SetUIActive(!1); this.eop = !1)
@@ -47,7 +47,7 @@ class RacingBetsDangoBroadcastItem extends UiPanelBase_1.UiPanelBase
     }
     OnTick(i)
     {
-        this.Yv1 ? (this.zv1(i); this.Xv1 += i; this.Xv1 > this.IRC && !this.kjp && (this.kjp = !0; this.eop = !0; this.$pt?.PlaySequencePurely("TipsHide")); this.Xv1 > this.Kv1 && (this.Xv1 = 0; this.Yv1 = !1)) : this.Jv1()
+        this.Yv1 ? (this.zv1(i); this.Xv1 += i; this.Xv1 > this.IRC && !this.Njp && (this.Njp = !0; this.eop = !0; this.$pt?.PlaySequencePurely("TipsHide")); this.Xv1 > this.Kv1 && (this.Xv1 = 0; this.Yv1 = !1)) : this.Jv1()
     }
     zv1(i)
     {
@@ -58,7 +58,7 @@ class RacingBetsDangoBroadcastItem extends UiPanelBase_1.UiPanelBase
     {
         this.Yv1 = !0;
         this.eop = !1;
-        this.kjp = !1;
+        this.Njp = !1;
         var i = this.GetText(1);
         e = this.GetItem(3);
         t = this.GetTexture(2);

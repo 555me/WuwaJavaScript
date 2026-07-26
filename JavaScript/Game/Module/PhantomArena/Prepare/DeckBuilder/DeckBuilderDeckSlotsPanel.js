@@ -282,7 +282,7 @@ class DeckBuilderDeckSlotsPanel extends UiPanelBase_1.UiPanelBase
     {
         return this.WTu.OnDeselected(!1);
         this.dYm?.FieldSlotItem?.OnDeselected(!1);
-        this.NormalSlotScrollLayout.SelectGridProxy(t), t < 0 || t >= this.CurNormalSlotDataList.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 43, "SelectNormalCardSlotByIndex Error, index out of range"), !1) : (this.ZX1 = this.CurNormalSlotDataList[t].SlotInfo.CardId, !0)
+        this.NormalSlotScrollLayout.SelectGridProxy(t), t < 0 || t >= this.CurNormalSlotDataList.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 44, "SelectNormalCardSlotByIndex Error, index out of range"), !1) : (this.ZX1 = this.CurNormalSlotDataList[t].SlotInfo.CardId, !0)
     }
     RefreshOutlookByCardId(i)
     {

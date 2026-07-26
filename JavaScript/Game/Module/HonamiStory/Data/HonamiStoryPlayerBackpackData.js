@@ -22,7 +22,7 @@ class HonamiStoryPlayerBackpackData
     }
     Init(t)
     {
-        t.Wmd ? (this.Config = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryBackPack(t.Wmd.Vmd); this.wfd(); this.RefreshEquipInfo(t.O$d); this.RefreshGridItemInfo(t.Wmd.k$d)) : Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 58, "Proto_EquipRack is undefined")
+        t.Wmd ? (this.Config = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryBackPack(t.Wmd.Vmd); this.wfd(); this.RefreshEquipInfo(t.O$d); this.RefreshGridItemInfo(t.Wmd.k$d)) : Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 59, "Proto_EquipRack is undefined")
     }
     wfd()
     {
@@ -44,12 +44,12 @@ class HonamiStoryPlayerBackpackData
     }
     RefreshRoleInfoByPosition(t, e)
     {
-        e < 0 || e >= this.Tfd.length ? Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "RefreshRoleInfoByPosition 无效position", ["position", e]) : (this.Tfd[e].SetRoleInfo(t); this.UpdateAllRoleSlots())
+        e < 0 || e >= this.Tfd.length ? Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 79, "RefreshRoleInfoByPosition 无效position", ["position", e]) : (this.Tfd[e].SetRoleInfo(t); this.UpdateAllRoleSlots())
     }
     RefreshWeaponInfoByPosition(t, e)
     {
         var o = this.GetRoleEquipDataByPosition(e);
-        o ? (o.SetWeaponInfo(t); this.UpdateAllRoleSlots()) : Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "RefreshWeaponInfoByPosition 无效position", ["position", e])
+        o ? (o.SetWeaponInfo(t); this.UpdateAllRoleSlots()) : Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 79, "RefreshWeaponInfoByPosition 无效position", ["position", e])
     }
     RefreshGridItemInfo(t)
     {
@@ -59,7 +59,7 @@ class HonamiStoryPlayerBackpackData
         {
             var i;
             r = ModelManager_1.ModelManager.HonamiStoryModel.CreateHonamiStoryItemData(n.x$d, n.B$d);
-            2 === r.GetItemType() ? Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 58, "Invalid EquipItemType", ["itemId";
+            2 === r.GetItemType() ? Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 59, "Invalid EquipItemType", ["itemId";
 r.GetItemId()], ["itemType";
 r.GetItemType()]) : (o.add(r.GetPosition()), (i = this.bfd.get(r.GetPosition())) && i.GetIncId() === r.GetIncId() || (this.SetRoleItemData(r); this.bfd.set(r.GetPosition(), r)))
         }
@@ -116,7 +116,7 @@ r.GetItemType()]) : (o.add(r.GetPosition()), (i = this.bfd.get(r.GetPosition()))
     {
         var e = Math.floor(t / HonamiStoryDefine_1.HONAMI_ROLE_SLOT_OFFSET) - 1;
         if (!(e < 0 || e >= this.Tfd.length)) return this.Tfd[e];
-        Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 58, "HonamiStoryPlayerBackpackData Invalid position", ["position", t])
+        Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 59, "HonamiStoryPlayerBackpackData Invalid position", ["position", t])
     }
     GetRoleEquipDataByPosition(t)
     {

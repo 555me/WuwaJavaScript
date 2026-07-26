@@ -176,7 +176,7 @@ class PawnInteractController
             var e = (0, IComponent_1.getComponent)(i.ComponentsData, "InteractComponent");
             if (e)
             {
-                if (e.InteractStyleType && (this.NeedActiveUi = !1); this.PreTalkConfigs = e.PreFlow, e.Range && (this.Irr = e.Range), e.RangesByTags)
+                if ("Panorama" === e.InteractStyleType?.Type && (this.NeedActiveUi = !1); this.PreTalkConfigs = e.PreFlow, e.Range && (this.Irr = e.Range), e.RangesByTags)
                     for (const r of e.RangesByTags) this.$3f.set(r.Tag, r);
                 if (e.ExitRange && (this.Trr = e.ExitRange), e.SectorRange && (this.SectorRange = e.SectorRange), e.SectorRangeFromPlayerToEntity) switch (e.SectorRangeFromPlayerToEntity.Type)
                 {
@@ -271,7 +271,7 @@ t.GetPbDataId()])
                     r.RandomOptionIndex = n;
                     this.prr.push(r)
                 }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 18, "找不到随机交互组件的配置", ["实体配置Id", e])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 19, "找不到随机交互组件的配置", ["实体配置Id", e])
     }
     Brr(e)
     {
@@ -453,18 +453,18 @@ t.GetPbDataId()])
     }
     AddDynamicInteractOption(t, i, e; r = !1; n = !0)
     {
-        if (!this.prr) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 36, "AddDynamicInteractOption failed. Controller is not init", ["PbDataId";
+        if (!this.prr) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 37, "AddDynamicInteractOption failed. Controller is not init", ["PbDataId";
 this.GetPbDataId()]), -1;
         let s = 0;
         o = 0;
         i && (i instanceof LevelGeneralContextDefine_1.QuestContext ? (o = 1; s = i.QuestId) : i instanceof LevelGeneralContextDefine_1.GeneralLogicTreeContext && i.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && (o = 1; s = i.TreeConfigId));
         r = this.Orr(t, 1, i, 0, o, r);
-        return r.OptionContentId = s, void 0 !== e && (r.TidContent = e), "Direct" === t.DoIntactType && (this.D_d = t.Guid; this.x_d = t.Icon), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "AddDynamicInteractOption success", ["PbDataId";
+        return r.OptionContentId = s, void 0 !== e && (r.TidContent = e), "Direct" === t.DoIntactType && (this.D_d = t.Guid; this.x_d = t.Icon), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 37, "AddDynamicInteractOption success", ["PbDataId";
 this.GetPbDataId()]);
         this.prr.push(r);
         this.Mrr.push(r);
         1 === o && (this.Err.push(r); this.Vrr()), i && (e = this.Hrr(r.Context); this.ChangeOptionDisabled(r.InstanceId, !e));
-        this.NeedActiveUi && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 45, "[环视]设置为无法交互"); this.ChangeOptionDisabled(r.InstanceId, !1)), n && this.Grr();
+        this.NeedActiveUi && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 46, "[环视]设置为无法交互"); this.ChangeOptionDisabled(r.InstanceId, !1)), n && this.Grr();
         this.frr?.Entity.Valid && EventSystem_1.EventSystem.EmitWithTarget(this.frr.Entity, EventDefine_1.EEventName.OnAddDynamicOption), r.InstanceId
     }
     Vrr()
@@ -508,7 +508,7 @@ this.GetPbDataId()]);
                 break
             } return n && this.Grr();
         this.frr?.Entity.Valid && EventSystem_1.EventSystem.EmitWithTarget(this.frr.Entity, EventDefine_1.EEventName.OnRemoveDynamicOption);
-        this.D_d === i && (this.D_d = void 0; this.x_d = void 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "RemoveDynamicInteractOption success", ["PbDataId";
+        this.D_d === i && (this.D_d = void 0; this.x_d = void 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 37, "RemoveDynamicInteractOption success", ["PbDataId";
 this.GetPbDataId()], ["IsMatch", n]), n
     }
     AddClientInteractOption(t, i; e = "Option", r, n; s = 0, o, h)
@@ -584,11 +584,13 @@ this.GetPbDataId()], ["IsMatch", n]), n
     get ShowOptions()
     {
         var e = new Array;
+        let r = !1;
+        ModelManager_1.ModelManager.RecallQuestModel?.IsInRecallInstance() && !ModelManager_1.ModelManager.CreatureModel.GetEntityData(this.GetPbDataId())?.InSleep && (r = !0);
         for (const t of this.Err) StringUtils_1.StringUtils.IsEmpty(t.TidContent) || t.Disabled || "Option" !== t.DoIntactType || this.Nrr(t) && e.push(t);
         for (let t = 0; i = this.prr.length; t < i; t++)
         {
-            var r = this.prr[t];
-            StringUtils_1.StringUtils.IsEmpty(r.TidContent) || r.Disabled || "Option" !== r.DoIntactType || 1 === r.ContentType || this.Nrr(r) && e.push(r)
+            var n = this.prr[t];
+            StringUtils_1.StringUtils.IsEmpty(n.TidContent) || n.Disabled || "Option" !== n.DoIntactType || 1 === n.ContentType || r && 1 !== n.OptionType && !n.KeepInRecall || this.Nrr(n) && e.push(n)
         }
         return e.push(void 0), e
     }
@@ -679,7 +681,7 @@ this.GetPbDataId()], ["IsMatch", n]), n
         i = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
         e = i.Entity.GetComponent(3);
         i = i.Entity.GetComponent(31)?.ExecutionTrace;
-        return i ? (TraceElementCommon_1.TraceElementCommon.SetStartLocation(i, e.ActorLocationProxy), TraceElementCommon_1.TraceElementCommon.SetEndLocation(i; this.Hte.ActorLocationProxy), !!TraceElementCommon_1.TraceElementCommon.LineTrace(i, PROFILE_DETECT_VISIBLE_BLOCK) && (t = PawnInteractController.cz, e.ActorUpProxy.Multiply(e.HalfHeight - DETECT_VISIBLE_BLOCK_HEIGHT_OFFSET, t), e.ActorLocationProxy.Addition(t, t), TraceElementCommon_1.TraceElementCommon.SetStartLocation(i, t), (0, RegisterComponent_1.isComponentInstance)(this.Hte, 3) ? (e = PawnInteractController.fz; this.Hte.ActorUpProxy.Multiply(this.Hte.HalfHeight - DETECT_VISIBLE_BLOCK_HEIGHT_OFFSET, e); this.Hte.ActorLocationProxy.Addition(e, e), TraceElementCommon_1.TraceElementCommon.SetEndLocation(i, e)) : TraceElementCommon_1.TraceElementCommon.SetEndLocation(i; this.Hte.ActorLocationProxy), !!TraceElementCommon_1.TraceElementCommon.LineTrace(i, PROFILE_DETECT_VISIBLE_BLOCK))) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 36, "ExecutionTrace is undefined"), !1)
+        return i ? (TraceElementCommon_1.TraceElementCommon.SetStartLocation(i, e.ActorLocationProxy), TraceElementCommon_1.TraceElementCommon.SetEndLocation(i; this.Hte.ActorLocationProxy), !!TraceElementCommon_1.TraceElementCommon.LineTrace(i, PROFILE_DETECT_VISIBLE_BLOCK) && (t = PawnInteractController.cz, e.ActorUpProxy.Multiply(e.HalfHeight - DETECT_VISIBLE_BLOCK_HEIGHT_OFFSET, t), e.ActorLocationProxy.Addition(t, t), TraceElementCommon_1.TraceElementCommon.SetStartLocation(i, t), (0, RegisterComponent_1.isComponentInstance)(this.Hte, 3) ? (e = PawnInteractController.fz; this.Hte.ActorUpProxy.Multiply(this.Hte.HalfHeight - DETECT_VISIBLE_BLOCK_HEIGHT_OFFSET, e); this.Hte.ActorLocationProxy.Addition(e, e), TraceElementCommon_1.TraceElementCommon.SetEndLocation(i, e)) : TraceElementCommon_1.TraceElementCommon.SetEndLocation(i; this.Hte.ActorLocationProxy), !!TraceElementCommon_1.TraceElementCommon.LineTrace(i, PROFILE_DETECT_VISIBLE_BLOCK))) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 37, "ExecutionTrace is undefined"), !1)
     }
     HandlePreInterativeLogic()
     {
@@ -758,7 +760,7 @@ this.GetPbDataId()], ["IsMatch", n]), n
     }
     HandleInteractResponse(t, i)
     {
-        this.frr?.Valid && (this.frr.SetServerLockInteract(i, "Interaction Response"); this.frr.SetInteractionState(!0, "接收交互应答")), t !== Protocol_1.Aki.Protocol.Q4n.KRs ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 36, "交互失败", ["errorCode", t]); this.frr.SetServerLockInteract(!1, "交互失败"), t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrSceneEntityNotExist && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractRange && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractCd && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPreCondition && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractOptionGuidInvalid && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractIsNotParticipant && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteracTreeSuspend && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrorBanInteractEntity && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t, 21923), !ModelManager_1.ModelManager.PlotModel.IsInPlot && UiManager_1.UiManager.IsViewShow("PlotView") && PlotController_1.PlotController.EndInteraction(!1, !0)) : ((i = this.Hte?.Entity?.GetComponent(156)) && i.CloseAllCollisions(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInteractDropItemSuccess))
+        this.frr?.Valid && (this.frr.SetServerLockInteract(i, "Interaction Response"); this.frr.SetInteractionState(!0, "接收交互应答")), t !== Protocol_1.Aki.Protocol.Q4n.KRs ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 37, "交互失败", ["errorCode", t]); this.frr.SetServerLockInteract(!1, "交互失败"), t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrSceneEntityNotExist && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractRange && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractCd && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPreCondition && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractOptionGuidInvalid && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteractIsNotParticipant && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrInteracTreeSuspend && t !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrorBanInteractEntity && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t, 17192), !ModelManager_1.ModelManager.PlotModel.IsInPlot && UiManager_1.UiManager.IsViewShow("PlotView") && PlotController_1.PlotController.EndInteraction(!1, !0)) : ((i = this.Hte?.Entity?.GetComponent(156)) && i.CloseAllCollisions(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInteractDropItemSuccess))
     }
     HandleInteractClientAction()
     {

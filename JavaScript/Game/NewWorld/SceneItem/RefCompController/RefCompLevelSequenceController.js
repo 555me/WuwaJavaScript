@@ -22,25 +22,25 @@ class SplineConstrainedDragSequenceProgressController
     constructor()
     {
         this.$vn = void 0;
-        this.Gzp = 0;
-        this.Ozp = 0;
-        this._$0 = !1;
+        this.Vzp = 0;
+        this.Hzp = 0;
+        this.J$0 = !1;
         this.OnSequenceLoaded = (e, t) =>
         {
             var o, i;
-            e?.IsValid() ? (this.$vn ? this.$vn.SetSequenceData(e) : this.$vn = new SimpleLevelSequenceActor_1.default(e); this.$vn.UpdateSettings(!0); this.$vn.SetOriginTransform(), (e = this.$vn.GetPlayer())?.IsValid() && (i = e.GetStartTime(); o = e.GetEndTime(); this.Ozp = (i.Time.FrameNumber.Value + i.Time.SubFrame) * i.Rate.Denominator / i.Rate.Numerator; i = (o.Time.FrameNumber.Value + o.Time.SubFrame) * o.Rate.Denominator / o.Rate.Numerator; this.Gzp = i - this.Ozp; this._$0 || (ModelManager_1.ModelManager.SplineConstrainedDragModel.AcquireForbidEvalDisable(); this._$0 = !0), e.Play(); e.SetPlayRate(0))) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 72, "[SplineConstrainedDragSequenceProgressController] Sequence 加载失败", ["Path", t])
+            e?.IsValid() ? (this.$vn ? this.$vn.SetSequenceData(e) : this.$vn = new SimpleLevelSequenceActor_1.default(e); this.$vn.UpdateSettings(!0); this.$vn.SetOriginTransform(), (e = this.$vn.GetPlayer())?.IsValid() && (i = e.GetStartTime(); o = e.GetEndTime(); this.Hzp = (i.Time.FrameNumber.Value + i.Time.SubFrame) * i.Rate.Denominator / i.Rate.Numerator; i = (o.Time.FrameNumber.Value + o.Time.SubFrame) * o.Rate.Denominator / o.Rate.Numerator; this.Vzp = i - this.Hzp; this.J$0 || (ModelManager_1.ModelManager.SplineConstrainedDragModel.AcquireForbidEvalDisable(); this.J$0 = !0), e.Play(); e.SetPlayRate(0))) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[SplineConstrainedDragSequenceProgressController] Sequence 加载失败", ["Path", t])
         }
     }
     SetSequenceProgress(e)
     {
         var t;
-        !this.$vn || !(t = this.$vn.GetPlayer())?.IsValid() || this.Gzp <= 0 || (e = Math.max(0, Math.min(1, e)); e = this.Ozp + e * this.Gzp; e = new UE.MovieSceneSequencePlaybackParams(new UE.FrameTime, e, "", 1, 1); t.SetPlaybackPosition(e))
+        !this.$vn || !(t = this.$vn.GetPlayer())?.IsValid() || this.Vzp <= 0 || (e = Math.max(0, Math.min(1, e)); e = this.Hzp + e * this.Vzp; e = new UE.MovieSceneSequencePlaybackParams(new UE.FrameTime, e, "", 1, 1); t.SetPlaybackPosition(e))
     }
     Destroy()
     {
         this.$vn && this.$vn.Clear();
         this.$vn = void 0;
-        this._$0 && (ModelManager_1.ModelManager.SplineConstrainedDragModel.ReleaseForbidEvalDisable(); this._$0 = !1)
+        this.J$0 && (ModelManager_1.ModelManager.SplineConstrainedDragModel.ReleaseForbidEvalDisable(); this.J$0 = !1)
     }
 }
 exports.SplineConstrainedDragSequenceProgressController = SplineConstrainedDragSequenceProgressController;
@@ -75,7 +75,7 @@ class RefCompLevelSequenceController extends RefCompControllerBase_1.RefCompCont
         for (; this.O2_ && !this.O2_.Empty;)
         {
             var e = this.O2_.Pop();
-            e && !e.LoadAsyncFinished && e.ResourceSystemId !== ResourceSystem_1.ResourceSystem.InvalidId && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[SceneItemReference] OnEnd时清理仍在等待的资源加载", ["PbDataId";
+            e && !e.LoadAsyncFinished && e.ResourceSystemId !== ResourceSystem_1.ResourceSystem.InvalidId && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 40, "[SceneItemReference] OnEnd时清理仍在等待的资源加载", ["PbDataId";
 this.PbDataId], ["ResourceId", e.ResourceSystemId], ["ResourcePath", e.Path]), ResourceSystem_1.ResourceSystem.CancelAsyncLoad(e.ResourceSystemId))
         }
         this.SimpleSequenceActor && this.SimpleSequenceActor.Clear()
@@ -142,7 +142,7 @@ this.PbDataId], ["ResourceId", e.ResourceSystemId], ["ResourcePath", e.Path]), R
     }
     G2_(e, t, o; i = 100)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[SceneItemReference] 通过保序回调的方式异步加载资源：开始加载", ["PbDataId";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 40, "[SceneItemReference] 通过保序回调的方式异步加载资源：开始加载", ["PbDataId";
 this.PbDataId], ["Path", e]);
         this.O2_ || (this.O2_ = new Queue_1.Queue);
         const r = new ResourceLoadCallbackHandle(e, o);
@@ -154,10 +154,10 @@ this.PbDataId], ["Path", e]);
     }
     F2_(e, t)
     {
-        for (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[SceneItemReference] 通过保序回调的方式异步加载资源：加载完成", ["PbDataId";
+        for (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 40, "[SceneItemReference] 通过保序回调的方式异步加载资源：加载完成", ["PbDataId";
 this.PbDataId], ["Path", e.Path]); e.Asset = t; e.LoadAsyncFinished = !0; this.O2_ && !this.O2_.Empty && this.O2_.Front?.LoadAsyncFinished;)
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[SceneItemReference] 通过保序回调的方式异步加载资源：执行回调", ["PbDataId";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 40, "[SceneItemReference] 通过保序回调的方式异步加载资源：执行回调", ["PbDataId";
 this.PbDataId], ["Path", e.Path]);
             const o = this.O2_.Pop();
             RefCompDefine_1.PrePhysicsSequenceConfig.Check(o?.Path) ? ControllerHolder_1.ControllerHolder.PlotController.NextAfterTick(() =>
@@ -168,7 +168,7 @@ this.PbDataId], ["Path", e.Path]);
     }
     ForceSwitchSceneCamera(e)
     {
-        return this.SimpleSequenceActor ? this.SimpleSequenceActor.ForceSwitchSceneCamera(e) : (e && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 45, "时间控制装置启动请求:失败，SimpleSequenceActor为空"), !1)
+        return this.SimpleSequenceActor ? this.SimpleSequenceActor.ForceSwitchSceneCamera(e) : (e && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 46, "时间控制装置启动请求:失败，SimpleSequenceActor为空"), !1)
     }
     OnChangeTimeDilation(e)
     {
@@ -187,7 +187,7 @@ this.PbDataId], ["Path", e.Path]);
         var t;
         if (!StringUtils_1.StringUtils.IsBlank(e) && "None" !== e) return t = new SplineConstrainedDragSequenceProgressController;
         this.G2_(e, UE.LevelSequence, t.OnSequenceLoaded), t;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 72, "[SplineConstrainedDragSequenceProgressController] Sequence 路径无效", ["Path", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[SplineConstrainedDragSequenceProgressController] Sequence 路径无效", ["Path", e])
     }
 }(exports.RefCompLevelSequenceController = RefCompLevelSequenceController).MJ = Stats_1.Stat.Create("RefCompLevelSequenceController");
 //# sourceMappingURL=RefCompLevelSequenceController.js.map

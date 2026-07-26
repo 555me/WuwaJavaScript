@@ -21,8 +21,8 @@ class RoleDevelopOverviewMaterialItem extends GridProxyAbstract_1.GridProxyAbstr
         super(...arguments);
         this.fGt = void 0;
         this.DLu = void 0;
-        this.mVp = void 0;
-        this.gVp = () => new RoleDevelopProjectMaterialListItem_1.RoleDevelopProjectMaterialListItem;
+        this.vVp = void 0;
+        this.yVp = () => new RoleDevelopProjectMaterialListItem_1.RoleDevelopProjectMaterialListItem;
         this.IOe = () =>
         {
             var e;
@@ -38,7 +38,7 @@ class RoleDevelopOverviewMaterialItem extends GridProxyAbstract_1.GridProxyAbstr
     {
         this.DLu = new ButtonItem_1.ButtonItem, await this.DLu.CreateThenShowByActorAsync(this.GetItem(4).GetOwner());
         this.DLu.SetFunction(this.IOe);
-        this.mVp = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2); this.gVp)
+        this.vVp = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2); this.yVp)
     }
     Refresh(e, t, i)
     {
@@ -51,15 +51,15 @@ class RoleDevelopOverviewMaterialItem extends GridProxyAbstract_1.GridProxyAbstr
         t = e.GroupItem;
         i = ConfigManager_1.ConfigManager.RoleDevConfig.GetTypeManageConfig(t.Type);
         i = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.TypeDescribe), RoleDevelopUtil_1.RoleDevelopUtil.SortItemsByQuality([...t.Items]));
-        i = (this.mVp.RefreshByData(i); this.fVp(e), RoleDevelopUtil_1.RoleDevelopUtil.CheckIsItemsHaveUnknownMaterial(t.Items));
+        i = (this.vVp.RefreshByData(i); this.SVp(e), RoleDevelopUtil_1.RoleDevelopUtil.CheckIsItemsHaveUnknownMaterial(t.Items));
         this.DLu.SetUiActive(!i);
         this.DLu.SetLocalTextNew(i ? "RoleProject_Access_None" : "RoleProject_Button03");
         this.DLu.SetEnableClick(!i);
         this.GetItem(7).SetUIActive(i), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "RoleProject_Access_None");
         this.GetItem(6).SetUIActive(ModelManager_1.ModelManager.RoleDevelopModel.IsItemGroupCanBeSupplemented(t));
-        this.M9p()
+        this.L9p()
     }
-    fVp(e)
+    SVp(e)
     {
         e = e.GroupItem;
         const t = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevStaticConfig()?.UnknownItemId;
@@ -71,7 +71,7 @@ class RoleDevelopOverviewMaterialItem extends GridProxyAbstract_1.GridProxyAbstr
         r = this.GetText(1);
         e ? (r.SetUIActive(!0); e = ConfigManager_1.ConfigManager.ExchangeRewardConfig.GetExchangeShareConfig(1); i = ModelManager_1.ModelManager.ExchangeRewardModel.GetExchangeRewardShareCount(1); i = (e = e.MaxCount) - i, LguiUtil_1.LguiUtil.SetLocalText(r, AdventureGuideController_1.RECEIVED_COUNT, i + "/" + e)) : r.SetUIActive(!1)
     }
-    M9p()
+    L9p()
     {
         var t = this.fGt.GroupItem;
         if (t.Items.every(e => RoleDevelopUtil_1.RoleDevelopUtil.IsUnknownItem(e.ItemId))) this.GetItem(5).SetUIActive(!1);

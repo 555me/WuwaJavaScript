@@ -83,7 +83,7 @@ class MotorcycleArrowGenerate
         this.OnSceneMoveEnd = () =>
         {
             KscEnv_1.KscEnv.KscWorld?.SceneMovement?.OnSceneMoveThreshold.Unbind();
-            this.WaitToNextSubLevel = !1, 0 !== this.WaitCollectionSelect.size ? KscLog_1.KscLog.Info("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]等待藏品选择完毕再进入下一个子关卡", ["Wait";
+            this.WaitToNextSubLevel = !1, 0 !== this.WaitCollectionSelect.size ? KscLog_1.KscLog.Info("Common", 86, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]等待藏品选择完毕再进入下一个子关卡", ["Wait";
 this.WaitCollectionSelect]) : this.SubController.EnterNextSubLevel()
         }
     }
@@ -149,7 +149,7 @@ this.WaitCollectionSelect]) : this.SubController.EnterNextSubLevel()
     StartGenerate()
     {
         var t;
-        this.IsStartGenerate || this.IsGenerateFinish() || (this.IsStartGenerate = !0, (t = KscEnv_1.KscEnv.KscWorld?.SceneMovement) ? (t.OnSceneMoveThreshold.Bind(this.OnSceneMoveThreshold); this.zOf(t); this.NotifyFightRefreshNextWaveGroup()) : KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]场景移动组件为空"))
+        this.IsStartGenerate || this.IsGenerateFinish() || (this.IsStartGenerate = !0, (t = KscEnv_1.KscEnv.KscWorld?.SceneMovement) ? (t.OnSceneMoveThreshold.Bind(this.OnSceneMoveThreshold); this.zOf(t); this.NotifyFightRefreshNextWaveGroup()) : KscLog_1.KscLog.Error("Common", 86, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]场景移动组件为空"))
     }
     StopGenerate()
     {
@@ -182,7 +182,7 @@ this.WaitCollectionSelect]) : this.SubController.EnterNextSubLevel()
     {
         var i = this.GetSpawnUid();
         let o = void 0;
-        return (o = r ? ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetBossRefreshById(t.RefreshId) : ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetMonsterRefreshById(t.RefreshId)) ? this.SpawnMonsterByMonsterId(i, o.MonsterId, s, e) ? i : 0 : (KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]怪物刷新配置不存在", ["Id", t.RefreshId], ["isElite", r]), 0)
+        return (o = r ? ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetBossRefreshById(t.RefreshId) : ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetMonsterRefreshById(t.RefreshId)) ? this.SpawnMonsterByMonsterId(i, o.MonsterId, s, e) ? i : 0 : (KscLog_1.KscLog.Error("Common", 86, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]怪物刷新配置不存在", ["Id", t.RefreshId], ["isElite", r]), 0)
     }
     SpawnMonsterByMonsterId(t, s, e, r)
     {
@@ -197,19 +197,19 @@ this.WaitCollectionSelect]) : this.SubController.EnterNextSubLevel()
             Transform: e,
             Buffs: KscUtil_1.KscUtil.ToBuffParam(a.BornBuff, h),
             AttributeMap: this.SubController.GetOverrideAttrs(r, o)
-        }), !0) : (KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]实体资产路径不存在", ["simpleCombatId", i]), !1)) : (KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]怪物配置不存在", ["monsterId", s]), !1)
+        }), !0) : (KscLog_1.KscLog.Error("Common", 86, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]实体资产路径不存在", ["simpleCombatId", i]), !1)) : (KscLog_1.KscLog.Error("Common", 86, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]怪物配置不存在", ["monsterId", s]), !1)
     }
     SpawnMonsterBoss(t, s, e)
     {
         var r = this.GetSpawnUid();
         i = ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetBossRefreshById(t.RefreshId);
-        if (!i) return KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]Boss刷新配置不存在", ["Id", t.RefreshId]), 0;
+        if (!i) return KscLog_1.KscLog.Error("Common", 86, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]Boss刷新配置不存在", ["Id", t.RefreshId]), 0;
         t = ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetMonsterConfigById(i.MonsterId);
-        if (!t) return KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]Boss配置不存在", ["monsterId", i.MonsterId]), 0;
+        if (!t) return KscLog_1.KscLog.Error("Common", 86, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]Boss配置不存在", ["monsterId", i.MonsterId]), 0;
         var i = t.MonsterTemptId;
         o = t.AttrConfig;
         n = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.GetEntityPathById(i);
-        if (!n) return KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]实体资产路径不存在", ["simpleCombatId", i]), 0;
+        if (!n) return KscLog_1.KscLog.Error("Common", 86, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]实体资产路径不存在", ["simpleCombatId", i]), 0;
         let h = void 0;
         t.SplineId && (h = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(t.SplineId, r, 2))?.IsValid() && this.CreatureIdToSplineId.set(r, t.SplineId);
         var a = MathUtils_1.MathUtils.CommonTempVector;
@@ -227,7 +227,7 @@ this.WaitCollectionSelect]) : this.SubController.EnterNextSubLevel()
             FinishCallback: t =>
             {
                 var s = t.GetMoveComponent();
-                this.SubController.Model?.KscPlayerEntity ? s && s.IsA(UE.KSC_Move_MultiStage.StaticClass()) ? s.SetTargetEntity(this.SubController.Model.KscPlayerEntity) : KscLog_1.KscLog.Error("Load", 20, t, "Boss移动组件不是MultiStage") : KscLog_1.KscLog.Error("Load", 20, t, "Boss设置玩家为目标时玩家还未创建???")
+                this.SubController.Model?.KscPlayerEntity ? s && s.IsA(UE.KSC_Move_MultiStage.StaticClass()) ? s.SetTargetEntity(this.SubController.Model.KscPlayerEntity) : KscLog_1.KscLog.Error("Load", 21, t, "Boss移动组件不是MultiStage") : KscLog_1.KscLog.Error("Load", 21, t, "Boss设置玩家为目标时玩家还未创建???")
             }
         });
         this.SubController.OnBossCreate(r, e.BossFightTime, t.Desc), r
@@ -236,12 +236,12 @@ this.WaitCollectionSelect]) : this.SubController.EnterNextSubLevel()
     {
         var e = this.GetSpawnUid();
         i = ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetBuffRefreshByRefreshId(t);
-        if (!i) return KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]buff门刷新配置不存在", ["Id", t]), 0;
+        if (!i) return KscLog_1.KscLog.Error("Common", 86, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]buff门刷新配置不存在", ["Id", t]), 0;
         t = ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetBuffGateConfigById(i.BuffGateId);
-        if (!t) return KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]buff门配置不存在", ["BuffGateId", i.BuffGateId]), 0;
+        if (!t) return KscLog_1.KscLog.Error("Common", 86, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]buff门配置不存在", ["BuffGateId", i.BuffGateId]), 0;
         var i = t.GateTemptId;
         o = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.GetEntityPathById(i);
-        if (!o) return KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]实体资产路径不存在", ["simpleCombatId", i]), 0;
+        if (!o) return KscLog_1.KscLog.Error("Common", 86, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]实体资产路径不存在", ["simpleCombatId", i]), 0;
         var n = MathUtils_1.MathUtils.CommonTempVector;
         n.Set(0, 0, t.Height), r.AddToTranslation(n.ToUeVector());
         const h = KscEnv_1.KscEnv.KscWorld.SceneMovement;
@@ -275,7 +275,7 @@ this.WaitCollectionSelect]) : this.SubController.EnterNextSubLevel()
     SendBossBornNotify(t)
     {
         var s;
-        2 !== t.GenerateType && 4 !== t.GenerateType || ((s = Protocol_1.Aki.Protocol.PHg.create()).vjf = this.CurGenerateGroupIndex; s.THg = t.RefreshId; s.yjf = this.SubController.GetModel().SubLevelIndex, Net_1.Net.Send(29146, s))
+        2 !== t.GenerateType && 4 !== t.GenerateType || ((s = Protocol_1.Aki.Protocol.PHg.create()).vjf = this.CurGenerateGroupIndex; s.THg = t.RefreshId; s.yjf = this.SubController.GetModel().SubLevelIndex, Net_1.Net.Send(27495, s))
     }
     MultiplyStringValues(t, e)
     {
@@ -293,9 +293,9 @@ this.WaitCollectionSelect]) : this.SubController.EnterNextSubLevel()
         if (!this.IsGenerateFinish())
         {
             const s = Protocol_1.Aki.Protocol.djf.create();
-            s.vjf = this.CurGenerateGroupIndex, Net_1.Net.Call(26098, s; t =>
+            s.vjf = this.CurGenerateGroupIndex, Net_1.Net.Call(25384, s; t =>
             {
-                t && t.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]通知服务端刷新下一波次组失败", ["ErrCode", t.G9n], ["GroupIndex", s.vjf])
+                t && t.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && KscLog_1.KscLog.Error("Common", 86, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]通知服务端刷新下一波次组失败", ["ErrCode", t.G9n], ["GroupIndex", s.vjf])
             })
         }
     }
@@ -326,9 +326,9 @@ this.WaitCollectionSelect]) : this.SubController.EnterNextSubLevel()
         var o = Protocol_1.Aki.Protocol._Pf.create();
         r = (o.F4n = s; o.vjf = t.WaveGroupIndex; o.Xsg = e; o.Ysg = r; this.SubController.GetModel().SubLevelIndex);
         r = this.GenerateUniqueId(r, t.WaveGroupIndex, s);
-        this.EntityDeadLocationMap.set(r, Vector_1.Vector.Create(i)), e && this.WaitCollectionSelect.add(r), Net_1.Net.Call(25656, o; t =>
+        this.EntityDeadLocationMap.set(r, Vector_1.Vector.Create(i)), e && this.WaitCollectionSelect.add(r), Net_1.Net.Call(29572, o; t =>
         {
-            t && t.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]通知服务端怪物死亡失败", ["ErrCode", t.G9n])
+            t && t.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && KscLog_1.KscLog.Error("Common", 86, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]通知服务端怪物死亡失败", ["ErrCode", t.G9n])
         })
     }
     AddBuffByBuffGate(s, t, e, r, i; o = 0)
@@ -342,10 +342,10 @@ this.WaitCollectionSelect]) : this.SubController.EnterNextSubLevel()
                 this.BuffGateBornGroup.add(o)
             }
             var r = ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetBuffGateByRefreshId(e);
-            r ? (KscLog_1.KscLog.Info("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]请求选择buff门", ["buffGateId", e]); o = r.buffEffect, (r = Protocol_1.Aki.Protocol.kZf.create()).vjf = t, r.$As = o; r.FZf = e; r.yjf = i, Net_1.Net.Call(25941, r; t =>
+            r ? (KscLog_1.KscLog.Info("Common", 86, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]请求选择buff门", ["buffGateId", e]); o = r.buffEffect, (r = Protocol_1.Aki.Protocol.kZf.create()).vjf = t, r.$As = o; r.FZf = e; r.yjf = i, Net_1.Net.Call(29282, r; t =>
             {
-                t && (t.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]请求选择buff门失败", ["ErrCode", t.G9n], ["buffGateId", e]) : (KscLog_1.KscLog.Info("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]请求选择buff门成功", ["buffGateId", e]); this.SubModel?.HeadStateManager.CreateMotorcycleBuffItem(s)))
-            })) : KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]buff门刷新配置不存在", ["BuffGateId", e])
+                t && (t.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? KscLog_1.KscLog.Error("Common", 86, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]请求选择buff门失败", ["ErrCode", t.G9n], ["buffGateId", e]) : (KscLog_1.KscLog.Info("Common", 86, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]请求选择buff门成功", ["buffGateId", e]); this.SubModel?.HeadStateManager.CreateMotorcycleBuffItem(s)))
+            })) : KscLog_1.KscLog.Error("Common", 86, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]buff门刷新配置不存在", ["BuffGateId", e])
         }
     }
     UpdateCurrentGroupWaveIndex(t)
@@ -380,7 +380,7 @@ this.WaitCollectionSelect]) : this.SubController.EnterNextSubLevel()
                 BuffGateId: i
             })
         }
-        else KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]buff门位置不存在", ["RecordId", t])
+        else KscLog_1.KscLog.Error("Common", 86, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]buff门位置不存在", ["RecordId", t])
     }
     OnBuffDropGateRemove(t)
     {

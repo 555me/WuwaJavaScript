@@ -37,7 +37,6 @@ class LevelPlayInfo extends LogicTreeContainer_1.LogicTreeContainer
         this.C1i = 0;
         this.Upi = void 0;
         this.Api = void 0;
-        this.WBv = void 0;
         this.Mpf = void 0;
         this.RQ1 = 0;
         this.p1i = 0;
@@ -53,7 +52,7 @@ class LevelPlayInfo extends LogicTreeContainer_1.LogicTreeContainer
         this.RangeAbsorbPhantom = void 0;
         this.RewardConfig = void 0;
         this.xku = void 0;
-        this.Wl0 = void 0;
+        this.Zl0 = void 0;
         this.pnC = !1;
         this.u1i = t;
         this.Lpi = !1;
@@ -150,7 +149,7 @@ class LevelPlayInfo extends LogicTreeContainer_1.LogicTreeContainer
     }
     SetTrackPriorityOverride(t)
     {
-        this.Mpf = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 78, "设置玩法追踪优先级覆盖", ["玩法id";
+        this.Mpf = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 79, "设置玩法追踪优先级覆盖", ["玩法id";
 this.u1i], ["玩法名";
 this.Name], ["原优先级";
 this.Api?.TrackPriority ?? LevelPlayDefine_1.INVALID_LEVELPLAY_TRACKPRIORITY], ["新优先级", t ?? "使用配置值"])
@@ -213,8 +212,8 @@ this.Api?.TrackPriority ?? LevelPlayDefine_1.INVALID_LEVELPLAY_TRACKPRIORITY], [
     }
     get nsl()
     {
-        return this.Wl0 || (this.Wl0 = new RangeCheck_1.RangeCheck);
-        this.Wl0
+        return this.Zl0 || (this.Zl0 = new RangeCheck_1.RangeCheck);
+        this.Zl0
     }
     get RangeAbsorbPbDataIds()
     {
@@ -230,7 +229,7 @@ this.Api?.TrackPriority ?? LevelPlayDefine_1.INVALID_LEVELPLAY_TRACKPRIORITY], [
         var t = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(this.u1i);
         if (t)
         {
-            switch (this.d1i = t.LevelId; this.m1i = t.LevelPlayEntityId; this.C1i = t.InstanceId ?? 0; this.c1i = PublicUtil_1.PublicUtil.GetConfigTextByKey(t.TidName); this.KKm = t.TidName; this.Upi = t.LevelPlayMark; this.Api = t.LevelPlayTrack; this.Rpi = !0; this.E1i = t.LevelPlayOpenActions; this.wpi = t.EnterInRangeActions; this.Bpi = t.OnlineType; this.bpi = t.Type; this.RQ1 = t.CustomIcon ?? 0; this.RangeAbsorbPhantom = t.RangeAbsorbPhantom; this.RewardConfig = t.RewardConfig; this.Children = t.Children; this.pnC = t.IsTrackOnlyWhenQuestBind ?? !1; this.Wl0 = new RangeCheck_1.RangeCheck, t.LevelPlayRewardConfig.Type)
+            switch (this.d1i = t.LevelId; this.m1i = t.LevelPlayEntityId; this.C1i = t.InstanceId ?? 0; this.c1i = PublicUtil_1.PublicUtil.GetConfigTextByKey(t.TidName); this.KKm = t.TidName; this.Upi = t.LevelPlayMark; this.Api = t.LevelPlayTrack; this.Rpi = !0; this.E1i = t.LevelPlayOpenActions; this.wpi = t.EnterInRangeActions; this.Bpi = t.OnlineType; this.bpi = t.Type; this.RQ1 = t.CustomIcon ?? 0; this.RangeAbsorbPhantom = t.RangeAbsorbPhantom; this.RewardConfig = t.RewardConfig; this.Children = t.Children; this.pnC = t.IsTrackOnlyWhenQuestBind ?? !1; this.Zl0 = new RangeCheck_1.RangeCheck, t.LevelPlayRewardConfig.Type)
             {
                 case "Interact":
                     this.p1i = t.LevelPlayRewardConfig.RewardId;
@@ -245,14 +244,14 @@ this.Api?.TrackPriority ?? LevelPlayDefine_1.INVALID_LEVELPLAY_TRACKPRIORITY], [
             }
             this.Api && this.ChangeLevelPlayTrackRange(this.Api.TrackRadius)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 18, "创建玩法时找不到玩法配置", ["玩法id";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 19, "创建玩法时找不到玩法配置", ["玩法id";
 this.u1i])
     }
     Destroy()
     {
         super.Destroy();
-        this.Wl0?.OnClear();
-        this.Wl0 = void 0
+        this.Zl0?.OnClear();
+        this.Zl0 = void 0
     }
     UpdateFirstPass(t)
     {
@@ -277,12 +276,12 @@ this.u1i])
     UpdateDistanceSquared(t)
     {
         var e = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetEntityConfigPosition(this.LevelPlayEntityId);
-        e ? this.CacheDistanceSquared = this.qpi(e, t) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneGameplay", 18, "配置的玩法追踪坐标为空", ["玩法id";
+        e ? this.CacheDistanceSquared = this.qpi(e, t) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneGameplay", 19, "配置的玩法追踪坐标为空", ["玩法id";
 this.u1i])
     }
     IsInTrackRange()
     {
-        return void 0 === this.WBv && this.Api?.RangeEntity ? this.EqC() : this.IqC()
+        return this.Api?.RangeEntity ? this.EqC() : this.IqC()
     }
     IqC()
     {
@@ -305,11 +304,6 @@ this.u1i])
     {
         t = t ?? this.Api?.TrackRadius;
         t && (this.TrackRadiusSquared = t * t)
-    }
-    SetCustomTrackRadius(t)
-    {
-        this.WBv = t;
-        this.ChangeLevelPlayTrackRange(t)
     }
     GetNodeRewardId(t)
     {

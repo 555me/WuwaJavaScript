@@ -20,7 +20,7 @@ class PinballBattleTipsBase extends UiViewBase_1.UiViewBase
         this.tEt = PinballDefine_1.PINBALL_DEFAULT_TIPS_DURATION;
         this.PNo = void 0;
         this.ZCr = !1;
-        this.Sr0 = !1;
+        this.Tr0 = !1;
         this.FQe = e =>
         {
             "PinballBattlePauseView" === e && this.sUC && !this.sUC.IsPause() && this.sUC.Pause()
@@ -33,8 +33,8 @@ class PinballBattleTipsBase extends UiViewBase_1.UiViewBase
     OnStart()
     {
         var e = this.OpenParam;
-        i = (this.Sr0 = e.MoveToBehind ?? !1, ModelManager_1.ModelManager.PinballModel?.GetBattleCenterRootItem());
-        i && (this.SetParentUiItem(i); this.Sr0) && this.GetRootItem()?.SetAsFirstHierarchy();
+        i = (this.Tr0 = e.MoveToBehind ?? !1, ModelManager_1.ModelManager.PinballModel?.GetBattleCenterRootItem());
+        i && (this.SetParentUiItem(i); this.Tr0) && this.GetRootItem()?.SetAsFirstHierarchy();
         this.PNo = e.CloseCallback;
         this.ZCr = e.AddMask ?? !1;
         this.ZCr && this.YIp(!0);

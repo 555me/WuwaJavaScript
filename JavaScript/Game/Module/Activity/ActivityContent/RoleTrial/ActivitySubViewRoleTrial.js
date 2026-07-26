@@ -42,7 +42,7 @@ class ActivitySubViewRoleTrial extends ActivitySubViewBase_1.ActivitySubViewBase
         this.Qnp = [void 0, void 0];
         this.Xnp = [void 0, void 0];
         this.Ynp = [void 0, void 0];
-        this.IV0 = !1;
+        this.I50 = !1;
         this.CurrentRoleId = 0;
         this.iFe = void 0;
         this.oFe = t =>
@@ -50,13 +50,13 @@ class ActivitySubViewRoleTrial extends ActivitySubViewBase_1.ActivitySubViewBase
             if (t === this.ActivityBaseData.Id)
             {
                 t = this.ActivityBaseData.RoleIdList;
-                this.LN0(t.length);
+                this.s30(t.length);
                 let i = this.CurrentRoleId;
                 const e = 0 < t.length && !t.includes(i);
                 e && (i = t[0]);
                 this.Urf.RefreshByData(t, () =>
                 {
-                    this.wN0(i, e);
+                    this.a30(i, e);
                     this.Ake(i);
                     this.znp();
                     this.Jnp()
@@ -172,8 +172,8 @@ this.GetButton(26)?.RootUIComp];
         {
             let i = t[0];
             void 0 !== this.OpenParam ? i = this.OpenParam : this.ActivityBaseData.CurrentRoleId && t.includes(this.ActivityBaseData.CurrentRoleId) && (i = this.ActivityBaseData.CurrentRoleId);
-            this.IV0 = this.ActivityBaseData.GetIsNewByRoleId(i);
-            this.LN0(t.length);
+            this.I50 = this.ActivityBaseData.GetIsNewByRoleId(i);
+            this.s30(t.length);
             this.Urf.RefreshByData(t, () =>
             {
                 this.rFe(i);
@@ -182,7 +182,7 @@ this.GetButton(26)?.RootUIComp];
             })
         }
     }
-    LN0(i)
+    s30(i)
     {
         var t = this.GetScrollViewWithScrollbar(20);
         e = this.GetHorizontalLayout(2);
@@ -192,7 +192,7 @@ this.GetButton(26)?.RootUIComp];
     }
     OnBeforeShow()
     {
-        if (this.Urf?.BindScrollValueChange(this.Jnp), !this.IV0)
+        if (this.Urf?.BindScrollValueChange(this.Jnp), !this.I50)
         {
             var i = this.ActivityBaseData.RoleIdList;
             for (const e of i)
@@ -205,7 +205,7 @@ this.GetButton(26)?.RootUIComp];
                     break
                 }
         }
-        this.IV0 = !1
+        this.I50 = !1
     }
     OnAddEventListener()
     {
@@ -324,7 +324,7 @@ this.Urf.GetItemByIndex(e[e.length - 1])] : [void 0, void 0]
         i = this.ActivityBaseData.RoleIdList.indexOf(i);
         0 <= i && this.Urf.GetScrollItemByIndex(i)?.SetToggleState(!0, !0)
     }
-    wN0(i, t)
+    a30(i, t)
     {
         var e = this.ActivityBaseData.RoleIdList;
         s = e.indexOf(i);

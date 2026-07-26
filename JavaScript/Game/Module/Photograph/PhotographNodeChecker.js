@@ -185,7 +185,7 @@ t => this.eJC(t)]
         if (!r?.Entity?.Valid) return !1;
         var r = PhotoTargetCandidate.CreateFromEntity(r);
         e = ControllerHolder_1.ControllerHolder.PhotographController.GetAllCheckPoints(t.EntityId);
-        if (!e || 0 === e.length) return Log_1.Log.CheckError() && Log_1.Log.Error("Photograph", 26, "[PhotographNodeChecker] 获取拍照目标实体检查点失败", ["EntityId", t.EntityId]), !1;
+        if (!e || 0 === e.length) return Log_1.Log.CheckError() && Log_1.Log.Error("Photograph", 27, "[PhotographNodeChecker] 获取拍照目标实体检查点失败", ["EntityId", t.EntityId]), !1;
         var i = this.rJC(r, t);
         a = r.GetActor();
         let o = !0;

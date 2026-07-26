@@ -24,9 +24,9 @@ class ActivityNewPlayerSupportActivityV2Data extends ActivityData_1.ActivityBase
     constructor()
     {
         super(...arguments);
-        this.GA0 = void 0;
+        this.fU0 = void 0;
         this.Cwm = void 0;
-        this.OA0 = new Map
+        this.CU0 = new Map
     }
     get CurUseTrialRoleData()
     {
@@ -34,30 +34,30 @@ class ActivityNewPlayerSupportActivityV2Data extends ActivityData_1.ActivityBase
     }
     get NbWeekCardEndShowTime()
     {
-        return MathUtils_1.MathUtils.LongToNumber(this.GA0?.LP0 ?? 0)
+        return MathUtils_1.MathUtils.LongToNumber(this.fU0?.nA0 ?? 0)
     }
     get NbGiftPackEndShowTime()
     {
-        return MathUtils_1.MathUtils.LongToNumber(this.GA0?.wP0 ?? 0)
+        return MathUtils_1.MathUtils.LongToNumber(this.fU0?.sA0 ?? 0)
     }
     get NbGachaEndShowTime()
     {
-        return MathUtils_1.MathUtils.LongToNumber(this.GA0?.bP0 ?? 0)
+        return MathUtils_1.MathUtils.LongToNumber(this.fU0?.aA0 ?? 0)
     }
     get NbLivenessEndShowTime()
     {
-        return MathUtils_1.MathUtils.LongToNumber(this.GA0?.X30 ?? 0)
+        return MathUtils_1.MathUtils.LongToNumber(this.fU0?.w40 ?? 0)
     }
     get NewPlayerPoolFinalGachaRoleId()
     {
-        return this.GA0?.G8g ?? 0
+        return this.fU0?.G8g ?? 0
     }
     PhraseEx(e)
     {
         this.Cwm = NewPlayerSupportActivityV2ById_1.configNewPlayerSupportActivityV2ById.GetConfig(this.Id) ?? NewPlayerSupportActivityV2All_1.configNewPlayerSupportActivityV2All.GetConfigList()?.[0];
-        this.FA0();
-        this.GA0 = e.TP0;
-        this.GA0 && (this.jqf(this.GA0.zLf ?? []); this.Wqf(this.GA0.sRf; this.GA0.l_g))
+        this.pU0();
+        this.fU0 = e.rA0;
+        this.fU0 && (this.jqf(this.fU0.zLf ?? []); this.Wqf(this.fU0.sRf; this.fU0.l_g))
     }
     UpdateCurUseTrialRole(e, t)
     {
@@ -69,23 +69,23 @@ class ActivityNewPlayerSupportActivityV2Data extends ActivityData_1.ActivityBase
     }
     UpdateDeduplicateGachaRoleIds(e)
     {
-        this.GA0 && (this.GA0.RP0 = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id))
+        this.fU0 && (this.fU0.oA0 = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id))
     }
     MarkWeekCardEntranceClicked()
     {
-        this.NA0(CACHE_KEY_WEEK_CARD_CLICKED)
+        this.vU0(CACHE_KEY_WEEK_CARD_CLICKED)
     }
     MarkGiftPackEntranceClicked()
     {
-        this.NA0(CACHE_KEY_GIFT_PACK_CLICKED)
+        this.vU0(CACHE_KEY_GIFT_PACK_CLICKED)
     }
     MarkGachaEntranceClicked()
     {
-        this.NA0(CACHE_KEY_GACHA_CLICKED)
+        this.vU0(CACHE_KEY_GACHA_CLICKED)
     }
     MarkLivenessEntranceClicked()
     {
-        this.NA0(CACHE_KEY_LIVENESS_CLICKED)
+        this.vU0(CACHE_KEY_LIVENESS_CLICKED)
     }
     GetDisplayRemainEndTime()
     {
@@ -118,7 +118,7 @@ class ActivityNewPlayerSupportActivityV2Data extends ActivityData_1.ActivityBase
         t = this.CurUseTrialRoleData?.TrialRoleGroupId;
         if (e && t)
         {
-            e = this.OA0.get(t);
+            e = this.CU0.get(t);
             if (e) return {
                 RolePathResourceId: String(e.RolePathMale ?? ""),
                 BgPathResourceId: String(e.RoleBgPathMale ?? "")
@@ -127,27 +127,27 @@ class ActivityNewPlayerSupportActivityV2Data extends ActivityData_1.ActivityBase
     }
     GetTrialRoleEntranceRedDotState()
     {
-        return this.HA0()
+        return this.SU0()
     }
     GetWeekCardEntranceRedDotState()
     {
-        return this.jA0()
+        return this.MU0()
     }
     GetGiftPackEntranceRedDotState()
     {
-        return this.$A0()
+        return this.EU0()
     }
     GetGachaEntranceRedDotState()
     {
-        return this.WA0()
+        return this.IU0()
     }
     GetLivenessEntranceRedDotState()
     {
-        return this.siv()
+        return this.$iv()
     }
     GetExDataRedPointShowState()
     {
-        return this.HA0()
+        return this.SU0()
     }
     GetExDataFinishShowState()
     {
@@ -179,51 +179,51 @@ class ActivityNewPlayerSupportActivityV2Data extends ActivityData_1.ActivityBase
         });
         ModelManager_1.ModelManager.TrialRoleModel.AddTrialRoles(r)
     }
-    HA0()
+    SU0()
     {
         return ModelManager_1.ModelManager.TrialRoleModel.GetDataListByType(4).some(e => ModelManager_1.ModelManager.TrialRoleModel.GetTrialRoleUnlockRedDotById(e.TrialRoleGroupId))
     }
-    siv()
+    $iv()
     {
-        return this.aiv() && !this.KA0(CACHE_KEY_LIVENESS_CLICKED)
+        return this.Wiv() && !this.TU0(CACHE_KEY_LIVENESS_CLICKED)
     }
-    aiv()
+    Wiv()
     {
         return ModelManager_1.ModelManager.FunctionModel.IsOpen(10023005)
     }
-    jA0()
+    MU0()
     {
-        return this.hiv(this.Cwm?.WeekCardContinueDays; this.Cwm?.WeekCardIds, 0 < this.NbWeekCardEndShowTime) && !this.KA0(CACHE_KEY_WEEK_CARD_CLICKED)
+        return this.Kiv(this.Cwm?.WeekCardContinueDays; this.Cwm?.WeekCardIds, 0 < this.NbWeekCardEndShowTime) && !this.TU0(CACHE_KEY_WEEK_CARD_CLICKED)
     }
-    $A0()
+    EU0()
     {
-        return this.hiv(this.Cwm?.PayGiftsContinueDays; this.Cwm?.PayGifts, 0 < this.NbGiftPackEndShowTime) && !this.KA0(CACHE_KEY_GIFT_PACK_CLICKED)
+        return this.Kiv(this.Cwm?.PayGiftsContinueDays; this.Cwm?.PayGifts, 0 < this.NbGiftPackEndShowTime) && !this.TU0(CACHE_KEY_GIFT_PACK_CLICKED)
     }
-    WA0()
+    IU0()
     {
-        return this.hiv(this.Cwm?.GachaContinueDays; this.Cwm?.GachaIds, 0 < this.NbGachaEndShowTime) && !this.KA0(CACHE_KEY_GACHA_CLICKED)
+        return this.Kiv(this.Cwm?.GachaContinueDays; this.Cwm?.GachaIds, 0 < this.NbGachaEndShowTime) && !this.TU0(CACHE_KEY_GACHA_CLICKED)
     }
-    NA0(e)
+    vU0(e)
     {
         ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, e, 0, 0, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id)
     }
-    KA0(e)
+    TU0(e)
     {
         return 1 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, e, 0, 0)
     }
-    hiv(e, t, i)
+    Kiv(e, t, i)
     {
-        return !!this.CheckIfInShowTime() && (!!i || !(void 0 === e || void 0 === t || t.length <= 0) && this.QA0() >= Math.max(e, 1))
+        return !!this.CheckIfInShowTime() && (!!i || !(void 0 === e || void 0 === t || t.length <= 0) && this.RU0() >= Math.max(e, 1))
     }
-    QA0()
+    RU0()
     {
         var e;
         return this.BeginShowTime <= 0 ? 0 : (e = Math.max(TimeUtil_1.TimeUtil.GetServerTime() - this.BeginShowTime, 0), Math.floor(e / TimeUtil_1.TimeUtil.OneDaySeconds) + 1)
     }
-    FA0()
+    pU0()
     {
-        this.OA0.clear();
-        for (const e of NewPlayerSupV2TrialByActivityId_1.configNewPlayerSupV2TrialByActivityId.GetConfigList(this.Id) ?? []) this.OA0.set(e.TrialRoleGroupId, e)
+        this.CU0.clear();
+        for (const e of NewPlayerSupV2TrialByActivityId_1.configNewPlayerSupV2TrialByActivityId.GetConfigList(this.Id) ?? []) this.CU0.set(e.TrialRoleGroupId, e)
     }
 }
 exports.ActivityNewPlayerSupportActivityV2Data = ActivityNewPlayerSupportActivityV2Data;

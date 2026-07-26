@@ -18,7 +18,7 @@ class GolemHackingCodeInputItem extends GridProxyAbstract_1.GridProxyAbstract
         this.SequencePlayer = void 0;
         this.TimerHandle = void 0;
         this.OnBarAnimEnd = void 0;
-        this.HJp = t =>
+        this.KJp = t =>
         {
             "Success" !== t && "Fail" !== t || this.OnBarAnimEnd?.()
         }
@@ -30,7 +30,7 @@ class GolemHackingCodeInputItem extends GridProxyAbstract_1.GridProxyAbstract
     OnStart()
     {
         this.SequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem());
-        this.SequencePlayer.BindSequenceCloseEvent(this.HJp)
+        this.SequencePlayer.BindSequenceCloseEvent(this.KJp)
     }
     Refresh(t, s, i)
     {

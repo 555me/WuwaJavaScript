@@ -73,7 +73,7 @@ class MotorcycleArrowHpPlayerItem extends UiPanelBase_1.UiPanelBase
     InitPlayerData()
     {
         var e = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel?.KscPlayerEntity;
-        e && (e = e.GetSkillComp()?.AttrSet_?.Attrs_) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiComponent", 85, "[摩托战斗]UI初始化角色生命值成功"); this.VNd = e; this.RefreshHpInfo())
+        e && (e = e.GetSkillComp()?.AttrSet_?.Attrs_) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiComponent", 86, "[摩托战斗]UI初始化角色生命值成功"); this.VNd = e; this.RefreshHpInfo())
     }
     RefreshHpInfo()
     {

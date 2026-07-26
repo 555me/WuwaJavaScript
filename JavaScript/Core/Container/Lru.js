@@ -152,6 +152,21 @@ class Lru
         t.Next = void 0, --this.n6;
         this.u7 -= t.Count, t.Count >= USED_THRESHOLD && --this.c7
     }
+    Remove(t)
+    {
+        var i = this._7.get(t);
+        if (!i) return !1;
+        for (const h of i)
+        {
+            this.C7(h);
+            h.Count = 0;
+            var s = h.Value;
+            this.m7.unregister(s);
+            this.ve.delete(s);
+            this.h7?.(s)
+        }
+        return this._7.delete(t), !0
+    }
     d7()
     {
         var t, i, s;

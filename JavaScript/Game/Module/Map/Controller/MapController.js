@@ -97,7 +97,7 @@ class MapController extends ControllerWithAssistantBase_1.ControllerWithAssistan
     }
     static async RequestMapData()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 34, "开始请求地图数据"), await MapController.cYt(0).RequestTrackInfo(), await MapController.cYt(1).RequestTeleportData(), await MapController.cYt(2).RequestUnlockedAreaInfo(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 34, "结束请求地图数据")
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 35, "开始请求地图数据"), await MapController.cYt(0).RequestTrackInfo(), await MapController.cYt(1).RequestTeleportData(), await MapController.cYt(2).RequestUnlockedAreaInfo(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 35, "结束请求地图数据")
     }
     static GetMarkPosition(e, t)
     {
@@ -107,7 +107,7 @@ class MapController extends ControllerWithAssistantBase_1.ControllerWithAssistan
     {
         var r, a;
         o = MapController.GetMarkPosition(e, t);
-        return !o || (a = (r = ConfigManager_1.ConfigManager.WorldMapConfig.GetCommonIntArray("MarkCollisionRange"))[0]; r = r[1]; a = o.Z >= a && o.Z <= r, o && !a) ? Vector2D_1.Vector2D.Create(e, -t) : (a || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Map", 63, "MapController.GetNewCustomMarkPosition()", ["自定义地图标记不在有效范围 Z轴坐标:", o.Z]), o)
+        return !o || (a = (r = ConfigManager_1.ConfigManager.WorldMapConfig.GetCommonIntArray("MarkCollisionRange"))[0]; r = r[1]; a = o.Z >= a && o.Z <= r, o && !a) ? Vector2D_1.Vector2D.Create(e, -t) : (a || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Map", 64, "MapController.GetNewCustomMarkPosition()", ["自定义地图标记不在有效范围 Z轴坐标:", o.Z]), o)
     }
     static RequestMapMarkReplace(e, t)
     {

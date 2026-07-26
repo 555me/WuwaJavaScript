@@ -69,7 +69,7 @@ class RoleSkillBranchPopView extends UiViewBase_1.UiViewBase
         var t = this.OpenParam;
         if (t)
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 95, "[玩法技能分支] 打开分支弹窗", ["PreferredTabIndex", t.PreferredTabIndex], ["TabData", t.TeamTabs]);
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Formation", 96, "[玩法技能分支] 打开分支弹窗", ["PreferredTabIndex", t.PreferredTabIndex], ["TabData", t.TeamTabs]);
             this.pua = t.TeamTabs.filter(e => 0 < e.TeamData.length).map(e => e.TeamData.map(([e, t]) =>
             {
                 var i = new RoleData;

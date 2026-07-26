@@ -233,7 +233,7 @@ class FlagChallengeModel extends ModelBase_1.ModelBase
         var t, r;
         a = this.GetTotalLevel(e);
         n = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetRoleGrowthConfigListByActivityId(e);
-        if (!n) return Log_1.Log.CheckError() && Log_1.Log.Error("FlagChallenge", 97, "未找到角色成长配置", ["ActivityId", e]), [];
+        if (!n) return Log_1.Log.CheckError() && Log_1.Log.Error("FlagChallenge", 98, "未找到角色成长配置", ["ActivityId", e]), [];
         let i = 0;
         o = 0;
         l = 0;
@@ -262,7 +262,7 @@ class FlagChallengeModel extends ModelBase_1.ModelBase
     GetAllRoleAttrAddDesc(e)
     {
         var t = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetRoleGrowthConfigListByActivityId(e);
-        if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("FlagChallenge", 97, "未找到角色成长配置", ["ActivityId", e]), "";
+        if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("FlagChallenge", 98, "未找到角色成长配置", ["ActivityId", e]), "";
         var r, a, n;
         i = this.GetTotalLevel(e) + 1;
         let o = void 0;
@@ -275,7 +275,7 @@ class FlagChallengeModel extends ModelBase_1.ModelBase
                 break
             }
         }
-        return o ? (r = o.LifeMaxRatio / 100; a = o.AtkRatio / 100; n = o.DefRatio / 100, StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Morale_32_Buff_KeepLevel"), a + "%", r + "%", n + "%")) : (Log_1.Log.CheckError() && Log_1.Log.Error("FlagChallenge", 97, "未找到角色成长等级区间", ["ActivityId", e], ["Level", i]), "")
+        return o ? (r = o.LifeMaxRatio / 100; a = o.AtkRatio / 100; n = o.DefRatio / 100, StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Morale_32_Buff_KeepLevel"), a + "%", r + "%", n + "%")) : (Log_1.Log.CheckError() && Log_1.Log.Error("FlagChallenge", 98, "未找到角色成长等级区间", ["ActivityId", e], ["Level", i]), "")
     }
 }
 exports.FlagChallengeModel = FlagChallengeModel;

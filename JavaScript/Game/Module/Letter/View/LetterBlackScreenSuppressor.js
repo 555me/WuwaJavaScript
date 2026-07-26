@@ -13,16 +13,16 @@ class LetterBlackScreenSuppressor
 {
     constructor()
     {
-        this.eLv = !1;
-        this.kPv = IAction_1.EFadeInScreenShowType.Black
+        this.LOv = !1;
+        this.G8v = IAction_1.EFadeInScreenShowType.Black
     }
     Suppress()
     {
-        this.eLv || LevelLoadingController_1.LevelLoadingController.CheckIsOpen(3) && (this.eLv = !0; this.kPv = BlackScreenFadeController_1.BlackScreenFadeController.GetScreenColorType() ?? IAction_1.EFadeInScreenShowType.Black; Global_1.Global.CharacterCameraManager.FadeAmount = 0, LevelLoadingController_1.LevelLoadingController.CloseLoading(0))
+        this.LOv || LevelLoadingController_1.LevelLoadingController.CheckIsOpen(3) && (this.LOv = !0; this.G8v = BlackScreenFadeController_1.BlackScreenFadeController.GetScreenColorType() ?? IAction_1.EFadeInScreenShowType.Black; Global_1.Global.CharacterCameraManager.FadeAmount = 0, LevelLoadingController_1.LevelLoadingController.CloseLoading(0))
     }
     async Restore()
     {
-        this.eLv && (this.eLv = !1, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(0, 3, void 0, FADE_IN_DURATION_SEC; this.kPv, !1, !1))
+        this.LOv && (this.LOv = !1, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(0, 3, void 0, FADE_IN_DURATION_SEC; this.G8v, !1, !1))
     }
 }
 exports.LetterBlackScreenSuppressor = LetterBlackScreenSuppressor;

@@ -33,7 +33,7 @@ class VideoLauncher
             BlackBorderFadeOutTime: o?.BlackBorderFadeOutTime,
             Mp4BlendAnim: o?.Mp4BlendAnim,
             SeamlessEndOnTick: o?.SeamlessEndOnTick
-        }; a = o?.InPlot, Log_1.Log.CheckInfo() && Log_1.Log.Info("Video", 38, "打开视频播放界面", ["视频配置", e]), UiManager_1.UiManager.IsViewShow("VideoView") ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlayVideo; this.pDe) : a ? await ModelManager_1.ModelManager.PreloadModelNew.PlotAssetManager.OpenVideoViewAsync(this.pDe) : await UiManager_1.UiManager.OpenViewAsync("VideoView"; this.pDe)) : i?.()
+        }; a = o?.InPlot, Log_1.Log.CheckInfo() && Log_1.Log.Info("Video", 39, "打开视频播放界面", ["视频配置", e]), UiManager_1.UiManager.IsViewShow("VideoView") ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlayVideo; this.pDe) : a ? await ModelManager_1.ModelManager.PreloadModelNew.PlotAssetManager.OpenVideoViewAsync(this.pDe) : await UiManager_1.UiManager.OpenViewAsync("VideoView"; this.pDe)) : i?.()
     }
     static CloseVideoCg(e)
     {

@@ -21,12 +21,12 @@ class UnopenedAreaController extends ControllerBase_1.ControllerBase
     }
     static OnTick(e)
     {
-        this.tBe && this.mMv?.Tick(e)
+        this.tBe && this.zUv?.Tick(e)
     }
     static OnClear()
     {
-        return this.gMv.Clear();
-        this.fMv.Clear();
+        return this.JUv.Clear();
+        this.ZUv.Clear();
         this.oBe.Clear();
         this.poi(), !0
     }
@@ -49,34 +49,34 @@ class UnopenedAreaController extends ControllerBase_1.ControllerBase
     static OnEnterUnopenedArea()
     {
         var e;
-        this.mMv || ((e = this.fMv.QueryBorderConfig()) ? (this.fMv.SetBorderConfig(e); this.mMv = this.fMv) : this.mMv = this.gMv, EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnChangeRole; this.xie) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie); this.mMv.OnEnter() ? this.CMv(!0) : this.poi())
+        this.zUv || ((e = this.ZUv.QueryBorderConfig()) ? (this.ZUv.SetBorderConfig(e); this.zUv = this.ZUv) : this.zUv = this.JUv, EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnChangeRole; this.xie) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie); this.zUv.OnEnter() ? this.eDv(!0) : this.poi())
     }
     static OnExitUnopenedArea()
     {
-        this.mMv && (this.CMv(!1); this.mMv.OnExit(); this.poi())
+        this.zUv && (this.eDv(!1); this.zUv.OnExit(); this.poi())
     }
     static poi()
     {
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnChangeRole; this.xie) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.xie);
-        this.mMv = void 0
+        this.zUv = void 0
     }
-    static CMv(e)
+    static eDv(e)
     {
         var t = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint();
-        t && (EventSystem_1.EventSystem.EmitWithTarget(t, EventDefine_1.EEventName.OnEnterOrExitUnopenedArea, e); this.mMv?.ForbidVehicleOnEnter) && EventSystem_1.EventSystem.EmitWithTarget(t, EventDefine_1.EEventName.OnForbidVehicleInUnopenedArea, e)
+        t && (EventSystem_1.EventSystem.EmitWithTarget(t, EventDefine_1.EEventName.OnEnterOrExitUnopenedArea, e); this.zUv?.ForbidVehicleOnEnter) && EventSystem_1.EventSystem.EmitWithTarget(t, EventDefine_1.EEventName.OnForbidVehicleInUnopenedArea, e)
     }
     static CheckInPullback()
     {
-        return this.gMv.GetInPullback
+        return this.JUv.GetInPullback
     }
 }(exports.UnopenedAreaController = UnopenedAreaController).tBe = !1;
-UnopenedAreaController.gMv = new UnopenedAreaPullback_1.UnopenedAreaPullback;
-UnopenedAreaController.fMv = new UnopenedAreaCustomEffect_1.UnopenedAreaCustomEffect;
+UnopenedAreaController.JUv = new UnopenedAreaPullback_1.UnopenedAreaPullback;
+UnopenedAreaController.ZUv = new UnopenedAreaCustomEffect_1.UnopenedAreaCustomEffect;
 UnopenedAreaController.oBe = new UnopenedAreaCheck_1.UnopenedAreaCheck;
-UnopenedAreaController.mMv = void 0;
+UnopenedAreaController.zUv = void 0;
 UnopenedAreaController.xie = (e, t) =>
 {
-    var n = UnopenedAreaController.mMv;
+    var n = UnopenedAreaController.zUv;
     n && (n.OnChangeRole(e, t), t?.Valid && (EventSystem_1.EventSystem.EmitWithTarget(t.Entity, EventDefine_1.EEventName.OnEnterOrExitUnopenedArea, !1), n.ForbidVehicleOnEnter) && EventSystem_1.EventSystem.EmitWithTarget(t.Entity, EventDefine_1.EEventName.OnForbidVehicleInUnopenedArea, !1), e?.Valid) && (EventSystem_1.EventSystem.EmitWithTarget(e.Entity, EventDefine_1.EEventName.OnEnterOrExitUnopenedArea, !0), n.ForbidVehicleOnEnter) && EventSystem_1.EventSystem.EmitWithTarget(e.Entity, EventDefine_1.EEventName.OnForbidVehicleInUnopenedArea, !0)
 };
 //# sourceMappingURL=UnopenedAreaController.js.map

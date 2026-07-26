@@ -36,7 +36,7 @@ class ShipTowerScoreTargetItem extends GridProxyAbstract_1.GridProxyAbstract
         this.GetText(3).SetText(this.fGt.ScoreTarget.toString());
         this.GetSprite(0).SetUIActive(!this.fGt.IsFinish);
         this.GetSprite(1).SetUIActive(this.fGt.IsFinish);
-        this.Ma_(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 69; this.constructor.name, ["Refresh";
+        this.Ma_(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70; this.constructor.name, ["Refresh";
 this.fGt])
     }
     Ma_()

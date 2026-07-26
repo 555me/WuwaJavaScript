@@ -76,11 +76,10 @@ class LguiUtil
     {
         const a = LguiUtil.GetRootActorMemoryTag(r, o);
         n = new CustomPromise_1.CustomPromise;
+        _ = void 0 !== r;
         return ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.PrefabAsset, (t, e) =>
         {
-            t = UE.LGUIBPLibrary.LoadPrefabWithAsset(i, t, r);
-            LguiUtil.SetRootActorMemoryTag(t, a);
-            n.SetResult(t)
+            _ && !r.IsValid() ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("LguiUtil", 44, "加载预制体回来后父节点已销毁", ["path", e]); n.SetResult(void 0)) : (e = UE.LGUIBPLibrary.LoadPrefabWithAsset(i, t, r); LguiUtil.SetRootActorMemoryTag(e, a); n.SetResult(e))
         }, e, a), n.Promise
     }
     static CopyItem(t, e)
@@ -332,12 +331,12 @@ t.GetText()]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LguiUtil", 10, "替换�
             const i = LguiUtil.GetRootActorMemoryTag(o, e);
             ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.PrefabAsset, (t, e) =>
             {
-                s[r] = t, (++l >= n.length || l >= n.length) && (s.forEach((t, e) =>
+                s[r] = t, (++l >= n.length || l >= n.length) && (o.IsValid() ? (s.forEach((t, e) =>
                 {
                     var t = UE.LGUIBPLibrary.LoadPrefabWithAsset(GlobalData_1.GlobalData.World, t, o);
                     r = (LguiUtil.SetRootActorMemoryTag(t, i); t.GetComponentByClass(UE.UIItem.StaticClass()));
                     r && (r.SetPivot(Vector2D_1.Vector2D.ZeroVector), g[e] = t)
-                }); o.SetText(a), _) && _(g)
+                }); o.SetText(a), _ && _(g)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LguiUtil", 44, "加载预制体回来后text节点已销毁", ["prefabs", n.join(",")]))
             }, 100, i)
         })
     }

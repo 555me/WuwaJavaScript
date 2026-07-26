@@ -27,12 +27,12 @@ class SurvivorsRogueCardComponent extends UiPanelBase_1.UiPanelBase
     }
     OnRefresh()
     {
-        Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 37, "没有实现 OnRefresh", ["ComponentName";
+        Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 38, "没有实现 OnRefresh", ["ComponentName";
 this.constructor.name])
     }
     OnGetResourceId()
     {
-        Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 37, "没有实现 GetResourceId", ["ComponentName";
+        Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 38, "没有实现 GetResourceId", ["ComponentName";
 this.constructor.name])
     }
     SetActive(e)

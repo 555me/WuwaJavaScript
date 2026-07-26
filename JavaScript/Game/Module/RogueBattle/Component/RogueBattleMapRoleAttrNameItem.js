@@ -69,7 +69,7 @@ class RogueBattleMapRoleAttributeNameItem extends UiPanelBase_1.UiPanelBase
         else
         {
             r = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e);
-            if (!r) return void(Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 77, "没有角色数据", ["roleId", e]));
+            if (!r) return void(Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 78, "没有角色数据", ["roleId", e]));
             this.GetText(0).SetText(ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(r.Name));
             const s = ConfigManager_1.ConfigManager.ElementInfoConfig.GetElementInfo(r.ElementId);
             n = ConfigManager_1.ConfigManager.ElementInfoConfig.GetElementInfoLocalName(s.Name);

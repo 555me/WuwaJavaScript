@@ -107,7 +107,7 @@ class FlowShowTalk
     }
     async j$i(t)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[FlowShowTalk][Subtitle] 字幕显示", ["id", t.Id]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[FlowShowTalk][Subtitle] 字幕显示", ["id", t.Id]);
         this.Context.CurTalkId = t.Id;
         this.Context.CurOptionId = -1;
         this.gjs = !1;
@@ -129,11 +129,11 @@ class FlowShowTalk
     }
     mbn(t)
     {
-        !this.CurShowTalk || this.gjs || this.fOC || this.IsShowingSubtitle || (t = t ?? this.S$i, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[FlowShowTalk][Subtitle] 字幕完成", ["id", t.Id]); this.gjs = !0; this.S$i = void 0, ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.OnSubmitSubtitle(), ControllerHolder_1.ControllerHolder.FlowController.ExecuteSubActions(t.Actions; this.F$i))
+        !this.CurShowTalk || this.gjs || this.fOC || this.IsShowingSubtitle || (t = t ?? this.S$i, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[FlowShowTalk][Subtitle] 字幕完成", ["id", t.Id]); this.gjs = !0; this.S$i = void 0, ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.OnSubmitSubtitle(), ControllerHolder_1.ControllerHolder.FlowController.ExecuteSubActions(t.Actions; this.F$i))
     }
     HandleShowTalkItemOption(t, e)
     {
-        this.Context?.CurShowTalk && -1 === this.Context.CurOptionId && this.fjs && (this.O$i = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "[FlowShowTalk][Subtitle] 选择选项", ["index", t]); this.Context.CurOptionId = t; this.fjs = !1, ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.OnSelectedOptions(), ControllerHolder_1.ControllerHolder.FlowController.SelectOption(this.Context.CurTalkId, t), ControllerHolder_1.ControllerHolder.FlowController.ExecuteSubActions(e; this.OnOptionActionCompleted))
+        this.Context?.CurShowTalk && -1 === this.Context.CurOptionId && this.fjs && (this.O$i = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "[FlowShowTalk][Subtitle] 选择选项", ["index", t]); this.Context.CurOptionId = t; this.fjs = !1, ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.OnSelectedOptions(), ControllerHolder_1.ControllerHolder.FlowController.SelectOption(this.Context.CurTalkId, t), ControllerHolder_1.ControllerHolder.FlowController.ExecuteSubActions(e; this.OnOptionActionCompleted))
     }
     Skip()
     {

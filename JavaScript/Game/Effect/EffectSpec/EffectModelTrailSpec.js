@@ -53,7 +53,7 @@ class EffectModelTrailSpec extends EffectSpec_1.EffectSpec
         {
             if (this.EffectModel.AttachToBones)
             {
-                if (this.UseBones = !0; this.AttachCount = this.EffectModel.AttachBoneNames.Num(); this.AttachCount < 2) return void(Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 25, "拖尾特效绑定点数量不足", ["DA文件";
+                if (this.UseBones = !0; this.AttachCount = this.EffectModel.AttachBoneNames.Num(); this.AttachCount < 2) return void(Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 26, "拖尾特效绑定点数量不足", ["DA文件";
 this.EffectModel.GetName()]));
                 this.AttachBoneNames = new Array;
                 this.AttachLocations = new Array;
@@ -61,7 +61,7 @@ this.EffectModel.GetName()]));
                 {
                     var s = this.EffectModel.AttachBoneNames.Get(i);
                     let t = Vector_1.Vector.Create(0, 0, 0);
-                    if (this.EffectModel.RelativeLocations.Num() > i && (t = Vector_1.Vector.Create(this.EffectModel.RelativeLocations.Get(i))), !this.SkeletalMeshComp.DoesSocketExist(s)) return void(Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 25, "拖尾特效找不到插槽", ["DA文件";
+                    if (this.EffectModel.RelativeLocations.Num() > i && (t = Vector_1.Vector.Create(this.EffectModel.RelativeLocations.Get(i))), !this.SkeletalMeshComp.DoesSocketExist(s)) return void(Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 26, "拖尾特效找不到插槽", ["DA文件";
 this.EffectModel.GetName()], ["网格体";
 this.SkeletalMeshComp.GetName()], ["插槽名", s]));
                     this.AttachBoneNames.push(s);
@@ -70,7 +70,7 @@ this.SkeletalMeshComp.GetName()], ["插槽名", s]));
             }
             else
             {
-                if (this.UseBones = !1; this.AttachCount = this.EffectModel.RelativeLocations.Num(); this.AttachCount < 2) return void(Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 25, "拖尾特效绑定点数量不足", ["DA文件";
+                if (this.UseBones = !1; this.AttachCount = this.EffectModel.RelativeLocations.Num(); this.AttachCount < 2) return void(Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 26, "拖尾特效绑定点数量不足", ["DA文件";
 this.EffectModel.GetName()]));
                 this.AttachLocations = new Array;
                 for (let t = 0; t < this.AttachCount; t++)
@@ -98,7 +98,7 @@ this.EffectModel.GetName()]));
             this.IsDead = !1;
             this.DissipateLeft = 0
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 25, "拖尾特效错误：没有寻找到骨骼模型", ["DA文件";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 26, "拖尾特效错误：没有寻找到骨骼模型", ["DA文件";
 this.EffectModel.GetName()])
     }
     OnTick()
@@ -114,7 +114,7 @@ this.EffectModel.GetName()])
                 h = UE.KuroCurveLibrary.GetValue_Vector(h; this.LifeTime.TotalPassTime);
                 this.LocationsFromCurve[e].FromUeVector(h)
             }
-            if (this.BezierMeshComp.GetLayerNum() > this.MaxLayerNum && (Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 25, "拖尾特效太长", ["特效名";
+            if (this.BezierMeshComp.GetLayerNum() > this.MaxLayerNum && (Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 26, "拖尾特效太长", ["特效名";
 this.EffectModel.GetName()]); this.SetDead()), !this.IsDead)
             {
                 for (let t = 0; t < this.AttachCount; t++)

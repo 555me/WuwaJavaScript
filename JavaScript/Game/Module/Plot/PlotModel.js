@@ -113,7 +113,7 @@ class PlotConfig
                 this.hRC(t);
                 break;
             case "ControlEntity":
-                this.Yl0(t)
+                this.r10(t)
         }
         if (this.lRC(t), t.SubtitleStyle) switch (t.SubtitleStyle.Type)
         {
@@ -220,7 +220,7 @@ class PlotConfig
         this.SkipTalkWhenFighting = t.Interruptible;
         this.SkipHiddenBlackScreenAtEnd = !0, ControllerHolder_1.ControllerHolder.PlotController.EnableViewControl(!1)
     }
-    Yl0(t)
+    r10(t)
     {
         this.CameraMode = 1;
         this.CanInteractive = !1;
@@ -257,100 +257,100 @@ class OptionReadGraph
 {
     constructor(t)
     {
-        this.UT0 = void 0;
+        this._R0 = void 0;
         this.fJ = [];
-        this.wk0 = [];
-        this.oTv = new Map;
-        this.nTv = new Map;
-        this.sTv = new Map;
-        this.aTv = new Set;
-        this.UT0 = t
+        this.l20 = [];
+        this.d2v = new Map;
+        this.m2v = new Map;
+        this.g2v = new Map;
+        this.f2v = new Set;
+        this._R0 = t
     }
     Init()
     {
-        this.hTv();
+        this.C2v();
         this.$K1()
     }
     IsOptionEntryFullyRead(t, e, i, r)
     {
-        t = this.lTv(t, e);
-        return void 0 !== t && this._Tv(t, i, r, new Set)
+        t = this.p2v(t, e);
+        return void 0 !== t && this.v2v(t, i, r, new Set)
     }
-    hTv()
+    C2v()
     {
-        var t = this.UT0;
+        var t = this._R0;
         if (t?.TalkItems)
             for (var [e, i] of t.TalkItems.entries())
-                if (this.sTv.set(i.Id, e), i.Options?.length)
+                if (this.g2v.set(i.Id, e), i.Options?.length)
                 {
                     var r;
                     s = this.fJ.length;
                     o = new OptionReadGroup(i, e);
-                    l = (this.fJ.push(o); this.oTv.set(i.Id, s), new Map);
-                    this.nTv.set(i.Id, l);
+                    l = (this.fJ.push(o); this.d2v.set(i.Id, s), new Map);
+                    this.m2v.set(i.Id, l);
                     for ([r] of i.Options.entries())
                     {
                         var a = new OptionReadNode(i.Id, r);
-                        h = this.wk0.length;
-                        this.wk0.push(a), o.OptionNodeIndices.push(h), l.set(r, h)
+                        h = this.l20.length;
+                        this.l20.push(a), o.OptionNodeIndices.push(h), l.set(r, h)
                     }
                 }
     }
     $K1()
     {
-        if (this.UT0?.TalkItems.length)
+        if (this._R0?.TalkItems.length)
         {
-            for (const t of this.uTv([0], new Set)) this.cTv(t, new Set);
-            for (let t = 0; t < this.fJ.length; t++) this.cTv(t, new Set)
+            for (const t of this.y2v([0], new Set)) this.S2v(t, new Set);
+            for (let t = 0; t < this.fJ.length; t++) this.S2v(t, new Set)
         }
     }
-    cTv(t, e)
+    S2v(t, e)
     {
-        if (!e.has(t) && !this.aTv.has(t))
+        if (!e.has(t) && !this.f2v.has(t))
         {
             var i = this.fJ[t];
             if (i)
             {
                 e.add(t);
-                for (const r of i.OptionNodeIndices) this.dTv(r, i, e);
+                for (const r of i.OptionNodeIndices) this.M2v(r, i, e);
                 e.delete(t);
-                this.aTv.add(t)
+                this.f2v.add(t)
             }
         }
     }
-    dTv(t, e, i)
+    M2v(t, e, i)
     {
-        var r = this.wk0[t];
+        var r = this.l20[t];
         t = e.TalkItem.Options?.[r.OptionIndex];
         if (t)
         {
-            e = this.VSv(e.TalkItemIndex, t.Actions);
-            for (const s of this.uTv(e, i)) r.DependencyGroupIndices.includes(s) || r.DependencyGroupIndices.push(s);
-            this.cTv(s, i)
+            e = this._Uv(e.TalkItemIndex, t.Actions);
+            for (const s of this.y2v(e, i)) r.DependencyGroupIndices.includes(s) || r.DependencyGroupIndices.push(s);
+            this.S2v(s, i)
         }
     }
-    uTv(t, e)
+    y2v(t, e)
     {
         for (var i = new Array; r = new Set; s = [...t]; 0 < s.length;)
         {
             var o, l;
             a = s.shift();
-            !this.UT0 || a < 0 || a >= this.UT0.TalkItems.length || r.has(a) || (r.add(a); o = this.UT0.TalkItems[a], void 0 !== (l = this.oTv.get(o.Id)) ? e.has(l) || i.includes(l) || i.push(l) : (l = this.jSv(o.Actions), s.push(...l || this.$Sv(a))))
+            !this._R0 || a < 0 || a >= this._R0.TalkItems.length || r.has(a) || (r.add(a); o = this._R0.TalkItems[a], void 0 !== (l = this.d2v.get(o.Id)) ? e.has(l) || i.includes(l) || i.push(l) : (l = this.cUv(o.Actions), s.push(...l || this.dUv(a))))
         }
         return i
     }
-    VSv(t, e)
+    _Uv(t, e)
     {
-        return this.jSv(e) ?? this.$Sv(t)
+        return this.cUv(e) ?? this.dUv(t)
     }
-    jSv(t)
+    cUv(t)
     {
         for (const i of t ?? [])
             if (!i.Disabled && !i.EdLocalDisabled) switch (i.Name)
             {
                 case "JumpTalk":
                     var e = i.Params.TalkId;
-                    e = this.sTv.get(e);
+                    e = this.g2v.get(e);
                     return void 0 !== e ? [e] : [];
                 case "FinishTalk":
                 case "FinishState":
@@ -358,46 +358,46 @@ class OptionReadGraph
                     return []
             }
     }
-    $Sv(t)
+    dUv(t)
     {
-        return this.UT0 && (t = t + 1) < this.UT0.TalkItems.length ? [t] : []
+        return this._R0 && (t = t + 1) < this._R0.TalkItems.length ? [t] : []
     }
-    _Tv(t, e, i, r)
+    v2v(t, e, i, r)
     {
         if (!r.has(t))
         {
-            var s = this.wk0[t];
+            var s = this.l20[t];
             if (!s) return !1;
             r.add(t);
             for (const o of s.DependencyGroupIndices)
-                if (!this.mTv(o, e, i, r)) return r.delete(t), !1;
+                if (!this.E2v(o, e, i, r)) return r.delete(t), !1;
             r.delete(t)
         }
         return !0
     }
-    mTv(t, e, i, r)
+    E2v(t, e, i, r)
     {
         var s = this.fJ[t];
         if (s)
             for (const a of s.OptionNodeIndices)
             {
-                var o = this.wk0[a];
+                var o = this.l20[a];
                 l = s.TalkItem.Options?.[o.OptionIndex];
-                if (this.VRv(l, o.OptionIndex, s.TalkItem, i))
+                if (this.Mqv(l, o.OptionIndex, s.TalkItem, i))
                 {
                     if (!e.get(o.TalkItemId)?.has(o.OptionIndex)) return !1;
-                    if (!this._Tv(a, e, i, r)) return !1
+                    if (!this.v2v(a, e, i, r)) return !1
                 }
             }
         return !0
     }
-    VRv(t, e, i, r)
+    Mqv(t, e, i, r)
     {
         return !(!t || t.HiddenOption) && (r(t, e, i) || !!t.OptionLockTip)
     }
-    lTv(t, e)
+    p2v(t, e)
     {
-        return this.nTv.get(t)?.get(e)
+        return this.m2v.get(t)?.get(e)
     }
 }
 class PlotModel extends ModelBase_1.ModelBase
@@ -419,7 +419,7 @@ class PlotModel extends ModelBase_1.ModelBase
         this.qYi = void 0;
         this.PlotPendingList = new Array;
         this.GrayOptionMap = new Map;
-        this.gTv = void 0;
+        this.I2v = void 0;
         this.CurContext = void 0;
         this.GYi = !1;
         this.NYi = void 0;
@@ -481,7 +481,7 @@ class PlotModel extends ModelBase_1.ModelBase
         this.IsTeleportTransitionSeq = !1;
         this.OnShowCenterTextFinished = () =>
         {
-            this.PlayFlow = void 0, ModelManager_1.ModelManager.TeleportModel.TeleportContext?.CgTeleportCompleted && (ModelManager_1.ModelManager.TeleportModel.TeleportContext.CgTeleportCompleted.SetResult(!0), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Teleport", 45, "ModelManager.TeleportModel!.CgTeleportCompleted!.SetResult(true)")
+            this.PlayFlow = void 0, ModelManager_1.ModelManager.TeleportModel.TeleportContext?.CgTeleportCompleted && (ModelManager_1.ModelManager.TeleportModel.TeleportContext.CgTeleportCompleted.SetResult(!0), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Teleport", 46, "ModelManager.TeleportModel!.CgTeleportCompleted!.SetResult(true)")
         }
     }
     get ShouldShowDebugInfoOnView()
@@ -518,7 +518,7 @@ class PlotModel extends ModelBase_1.ModelBase
         if (t.StateActions)
         {
             if (!this.IsInPlot) return !0;
-            ("Prompt" === this.PlotConfig.PlotLevel || "Prompt" !== t.PlotLevel) && this.PendingPlot(t) ? "LevelD" !== this.PlotConfig.PlotLevel && "Prompt" !== this.PlotConfig.PlotLevel || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "打断当前DE级剧情", ["Level";
+            ("Prompt" === this.PlotConfig.PlotLevel || "Prompt" !== t.PlotLevel) && this.PendingPlot(t) ? "LevelD" !== this.PlotConfig.PlotLevel && "Prompt" !== this.PlotConfig.PlotLevel || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "打断当前DE级剧情", ["Level";
 this.PlotConfig.PlotLevel], ["FlowIncId";
 this.PlotResult.FlowIncId], ["FlowListName";
 this.PlotResult.FlowListName], ["FlowId";
@@ -566,9 +566,9 @@ this.PlotResult.StateId]); this.IsServerNotify ? ControllerHolder_1.ControllerHo
             var i = this.PlotPendingList[t];
             if ("Prompt" !== i.PlotLevel && "Prompt" === e.PlotLevel) return !1;
             if ("LevelD" !== i.PlotLevel && "Prompt" !== i.PlotLevel) break;
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "缓存队列中的D级剧情被中断/后台播放", ["FlowIncId", i.FlowIncId], ["FlowListName", i.FlowListName], ["FlowId", i.FlowId], ["PlotState", i.StateId], ["IsServer", i.IsServerNotify]), i.IsServerNotify ? i.IsBackground = !0 : this.PlotPendingList.pop()
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "缓存队列中的D级剧情被中断/后台播放", ["FlowIncId", i.FlowIncId], ["FlowListName", i.FlowListName], ["FlowId", i.FlowId], ["PlotState", i.StateId], ["IsServer", i.IsServerNotify]), i.IsServerNotify ? i.IsBackground = !0 : this.PlotPendingList.pop()
         }
-        return this.PlotPendingList.push(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "剧情被缓存", ["FlowIncId", e.FlowIncId], ["FlowListName", e.FlowListName], ["FlowId", e.FlowId], ["PlotState", e.StateId]), !0
+        return this.PlotPendingList.push(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "剧情被缓存", ["FlowIncId", e.FlowIncId], ["FlowListName", e.FlowListName], ["FlowId", e.FlowId], ["PlotState", e.StateId]), !0
     }
     SetPendingPlotState(t, e, i, r)
     {
@@ -627,7 +627,7 @@ this.PlotResult.StateId]); this.IsServerNotify ? ControllerHolder_1.ControllerHo
     }
     FinishTemplate()
     {
-        this.PlotTemplate.IsInTemplate && (Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 26, "没有配置关闭模板，已做保底处理，请策划修改", ["FlowListName";
+        this.PlotTemplate.IsInTemplate && (Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 27, "没有配置关闭模板，已做保底处理，请策划修改", ["FlowListName";
 this.PlotResult.FlowListName], ["FlowId";
 this.PlotResult.FlowId], ["PlotState";
 this.PlotResult.StateId]); this.PlotTemplate.EndTemplateNew())
@@ -711,17 +711,17 @@ this.PlotResult.StateId]); this.PlotTemplate.EndTemplateNew())
     ClearOptionReadState()
     {
         this.GrayOptionMap.clear();
-        this.gTv = void 0
+        this.I2v = void 0
     }
     ResetOptionReadState(t)
     {
         this.ClearOptionReadState();
-        this.gTv = new OptionReadGraph(t);
-        this.gTv.Init()
+        this.I2v = new OptionReadGraph(t);
+        this.I2v.Init()
     }
     IsOptionEntryFullyRead(t, e)
     {
-        return !!this.gTv?.IsOptionEntryFullyRead(t, e; this.GrayOptionMap, (t, e, i) => this.CheckOptionCondition(t, e, i))
+        return !!this.I2v?.IsOptionEntryFullyRead(t, e; this.GrayOptionMap, (t, e, i) => this.CheckOptionCondition(t, e, i))
     }
     CheckOptionCondition(t, e, i)
     {
@@ -840,38 +840,24 @@ this.PlotResult.StateId]); this.PlotTemplate.EndTemplateNew())
     GetAbpMontageConfig(t; e = !1)
     {
         e = e && 1 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender();
-        if (!PublicUtil_1.PublicUtil.UseDbConfig())
-        {
-            this.WZ || this.QZ();
-            const r = this.WZ.get(t);
-            return r ?
-            {
-                ...r,
-                ActionMontage: e ? r.MaleVariant ?? "" : r.ActionMontage
-            } : void 0
-        }
+        if (!PublicUtil_1.PublicUtil.UseDbConfig()) return this.WZ || this.QZ();
+        i = this.WZ.get(t), e && i && (i.ActionMontage = i.MaleVariant ?? ""), i;
         if (this.WZ || (this.WZ = new Map), !this.WZ.get(t))
         {
             var i = ConfigManager_1.ConfigManager.PlotMontageConfig.GetPlotAbpMontageConfig(t);
             if (!i) return;
-            const r = {
+            e = {
                 Id: i.Id,
-                ActionMontage: i.Montage,
+                ActionMontage: e ? i.MaleVariant : i.Montage,
                 ExpressionMontage: "",
                 MouthSequence: "",
                 InitState: i.InitState,
                 EndState: i.EndState,
-                DisableBlinkCurve: i.DisableBlinkCurve,
-                MaleVariant: i.MaleVariant
+                DisableBlinkCurve: i.DisableBlinkCurve
             };
-            this.WZ.set(t, r)
+            this.WZ.set(t, e)
         }
-        const r = this.WZ.get(t);
-        return r ?
-        {
-            ...r,
-            ActionMontage: e ? r.MaleVariant ?? "" : r.ActionMontage
-        } : void 0
+        return this.WZ.get(t)
     }
     Rmu()
     {

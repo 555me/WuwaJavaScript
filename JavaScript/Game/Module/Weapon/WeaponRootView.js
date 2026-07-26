@@ -69,7 +69,7 @@ class WeaponRootView extends UiViewBase_1.UiViewBase
     OnBeforeCreate()
     {
         var e = this.OpenParam;
-        e ? (e.IsFromRoleRootView || ModelManager_1.ModelManager.WeaponModel.SetCurSelectViewName(2); this.DOo = e.WeaponIncId; this.nxl = e.WeaponSkinId; this.N2i = UiSceneManager_1.UiSceneManager.InitWeaponObserver(); this.O2i = UiSceneManager_1.UiSceneManager.InitWeaponScabbardObserver()) : Log_1.Log.CheckError() && Log_1.Log.Error("Weapon", 43, "进入武器培养界面未传参")
+        e ? (e.IsFromRoleRootView || ModelManager_1.ModelManager.WeaponModel.SetCurSelectViewName(2); this.DOo = e.WeaponIncId; this.nxl = e.WeaponSkinId; this.N2i = UiSceneManager_1.UiSceneManager.InitWeaponObserver(); this.O2i = UiSceneManager_1.UiSceneManager.InitWeaponScabbardObserver()) : Log_1.Log.CheckError() && Log_1.Log.Error("Weapon", 44, "进入武器培养界面未传参")
     }
     async OnBeforeStartAsync()
     {
@@ -147,7 +147,7 @@ class WeaponRootView extends UiViewBase_1.UiViewBase
         if (1 === e.length)
         {
             if (!this.TabComponent) return;
-            if (!this.TabComponent.GetTabComponent().GetLayout()) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 53, "角色界面聚焦引导的额外参数配置有误, 找不到Layout", ["configParams", e]));
+            if (!this.TabComponent.GetTabComponent().GetLayout()) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 54, "角色界面聚焦引导的额外参数配置有误, 找不到Layout", ["configParams", e]));
             const t = Number(e[0]);
             e = this.TabComponent.GetTabItemByIndex(this.TabDataList.findIndex(e => e.Id === t)).GetRootItem();
             if (e) return [e, e]

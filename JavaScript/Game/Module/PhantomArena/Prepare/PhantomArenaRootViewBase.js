@@ -31,7 +31,7 @@ class PhantomArenaRootViewBase extends UiViewBase_1.UiViewBase
     {
         var e;
         this.OnRegisterContentItem();
-        this.DefaultChildViewName ? this.ContentItem ? (e = await this.qCu(this.DefaultChildViewName); this.OCu.Push(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 43, "未注册内容节点") : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 43, "未注册默认界面")
+        this.DefaultChildViewName ? this.ContentItem ? (e = await this.qCu(this.DefaultChildViewName); this.OCu.Push(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 44, "未注册内容节点") : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 44, "未注册默认界面")
     }
     async OnShowAsyncImplementImplement()
     {
@@ -107,7 +107,7 @@ i.ShowAsync()]).finally(() =>
     }
     async CloseChildViewAsync(e)
     {
-        return e !== this.OCu.Peek() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomArena", 43, "要关闭的界面不是当前界面"), !1) : this.CloseCurChildViewAsync()
+        return e !== this.OCu.Peek() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomArena", 44, "要关闭的界面不是当前界面"), !1) : this.CloseCurChildViewAsync()
     }
     GetCurChildView()
     {

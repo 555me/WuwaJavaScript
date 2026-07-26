@@ -33,26 +33,26 @@ class BabelTowerHardLevelRightItem extends UiPanelBase_1.UiPanelBase
             var i = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(this.PGd.BabelTowerLevelId);
             t = i.IsDifficult;
             r = i.OptionalBabelBuff;
-            s = [];
-            a = BabelTowerController_1.BabelTowerController.GetBabelTowerData();
+            a = [];
+            s = BabelTowerController_1.BabelTowerController.GetBabelTowerData();
             for (const o of r)
             {
                 let e = 0;
-                t && (a.GetBuffIsLock(o) ? e = 1 : 0 < (l = a.GetBuffIsUse(o)) && l !== this.PGd.BabelTowerLevelId && (e = 2));
+                t && (s.GetBuffIsLock(o) ? e = 1 : 0 < (l = s.GetBuffIsUse(o)) && l !== this.PGd.BabelTowerLevelId && (e = 2));
                 var l = {
                     Id: o,
                     State: e,
                     LevelId: this.PGd?.BabelTowerLevelId,
                     IsRecommend: i.RecommendBuff.includes(o)
                 };
-                s.push(l)
+                a.push(l)
             }
             r = {
                 LevelId: this.PGd.BabelTowerLevelId,
                 CurrentSelectBuffList: [...this.PGd.BuffList],
                 ShowBuffId: e,
                 MaxSelectBuffCount: i.OptionalBabelBuffNum,
-                AllBuffList: s,
+                AllBuffList: a,
                 OnConfirmCallBack: this.Woc
             };
             UiManager_1.UiManager.OpenView("BabelTowerBuffSelectView", r)
@@ -70,11 +70,11 @@ class BabelTowerHardLevelRightItem extends UiPanelBase_1.UiPanelBase
         {
             BabelTowerController_1.BabelTowerController.BabelTowerStartRequest(this.PGd.InstanceId; this.PGd.RoleList; this.PGd.BabelTowerLevelId; this.PGd.BuffList, BabelTowerController_1.BabelTowerController.BuildSkillBranchListFromRoleList(this.PGd.RoleList))
         };
-        this.Ntv = () =>
+        this.Riv = () =>
         {
             var e = this.PGd?.RoleList.filter(e => 0 < e) ?? [];
             i = e[e.length - 1] ?? 0;
-            e = this.JSv(i, e);
+            e = this.EUv(i, e);
             ControllerHolder_1.ControllerHolder.RoleController.OpenRoleMainViewByParam(
             {
                 AgentType: 0,
@@ -84,7 +84,7 @@ class BabelTowerHardLevelRightItem extends UiPanelBase_1.UiPanelBase
                 Source: 2
             })
         };
-        this.vUv = () =>
+        this.BXv = () =>
         {
             var e = new FormationRoleSkillBranchPopView_1.RoleSkillBranchPopViewParams;
             e.Load([this.PGd?.RoleList ?? []]), UiManager_1.UiManager.OpenView("RoleSkillBranchPopView", e)
@@ -95,14 +95,14 @@ class BabelTowerHardLevelRightItem extends UiPanelBase_1.UiPanelBase
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIText], [3, UE.UITexture], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIButtonComponent], [11, UE.UIButtonComponent], [12, UE.UIButtonComponent]];
         this.BtnBindInfo = [[12;
 this.tPu], [11;
-this.Ntv], [10;
-this.vUv]]
+this.Riv], [10;
+this.BXv]]
     }
     async OnBeforeStartAsync()
     {
-        await this.Vtv(), await this.gzg()
+        await this.Liv(), await this.gzg()
     }
-    async Vtv()
+    async Liv()
     {
         this.xs_ = new BabelTowerLevelBuffItem_1.BabelTowerLevelBuffItem, await this.xs_.CreateThenShowByActorAsync(this.GetItem(6).GetOwner());
         this.xs_.OnClickBtnCallBack = this.o_c;
@@ -121,7 +121,7 @@ this.vUv]]
         i = e?.IsDifficult ?? !1;
         this.GetItem(1)?.SetUIActive(i);
         this.GetItem(0)?.SetUIActive(!i);
-        this.GetItem(4)?.SetUIActive(i), i && e?.BossTitleTexture && this.SetTextureByPath(e.BossTitleTexture; this.GetTexture(3)), i && e?.BossNameText && !StringUtils_1.StringUtils.IsBlank(e?.BossNameText) && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.BossNameText), e?.LevelDesText && !StringUtils_1.StringUtils.IsBlank(e?.LevelDesText) && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e.LevelDesText);
+        this.GetItem(4)?.SetUIActive(i), i && e?.BossTitleTexture && this.SetTextureByPath(e.BossTitleTexture; this.GetTexture(3)), i && e?.BossNameText && !StringUtils_1.StringUtils.IsBlank(e?.BossNameText) && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.BossNameText), e?.DesText && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e.LevelDesText);
         this.tst();
         this.RefreshTeamRole()
     }
@@ -162,11 +162,11 @@ this.vUv]]
         i = (this.xs_?.RefreshItem(this.PGd.BuffCount < 1, i), 1 < e?.length ? e[1] : 0);
         this.Rs_?.RefreshItem(this.PGd.BuffCount < 2, i)
     }
-    JSv(e, i)
+    EUv(e, i)
     {
-        return e >= RoleDefine_1.ROBOT_DATA_MIN_ID ? this.ZSv() : [...new Set([...i, ...ModelManager_1.ModelManager.RoleModel.GetRoleIdList()])]
+        return e >= RoleDefine_1.ROBOT_DATA_MIN_ID ? this.IUv() : [...new Set([...i, ...ModelManager_1.ModelManager.RoleModel.GetRoleIdList()])]
     }
-    ZSv()
+    IUv()
     {
         var e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(this.PGd.InstanceId)?.FightFormationId;
         i = [];

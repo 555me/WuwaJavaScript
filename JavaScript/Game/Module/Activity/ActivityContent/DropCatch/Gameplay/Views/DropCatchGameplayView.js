@@ -146,7 +146,7 @@ this.Esp()])
             Icon: t,
             Score: i,
             IsOrangeScore: "InSkill" === this.MSr.GetGameplayLogic()?.GetGameplayRoleMgr().GetRole()?.GetSkillState()
-        }; e.OpenParam = s; e.Show()) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "FloatEffPool Get is null") : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "floatEffPos is null")
+        }; e.OpenParam = s; e.Show()) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 88, "FloatEffPool Get is null") : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 88, "floatEffPos is null")
     }
     async CreateDropItemFxView(t, i)
     {
@@ -154,7 +154,7 @@ this.Esp()])
         e ? (e.OpenParam = {
             Type: t,
             Pos: i
-        }; e.Show()) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "DropItemFxPool Get is null")
+        }; e.Show()) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 88, "DropItemFxPool Get is null")
     }
     async TQg()
     {
@@ -200,7 +200,7 @@ this.XuC.CreateByActorAsync(this.GetItem(19).GetOwner())])
         var t, i;
         this.vQg ? (this.vQg.Hide(), (t = this.MSr?.GetGameplayLogic()?.GetRole()) ? (i = {
             RoleId: t.GetRoleId()
-        }; this.vQg.OpenParam = i; this.vQg.UpdateRolePos(t.GetRolePos()), await this.vQg.RefreshSpine(); this.vQg.PlayAnimation(t.GetAnimState()); this.vQg.Show()) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "GetRole is null")) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "RoleView is null")
+        }; this.vQg.OpenParam = i; this.vQg.UpdateRolePos(t.GetRolePos()), await this.vQg.RefreshSpine(); this.vQg.PlayAnimation(t.GetAnimState()); this.vQg.Show()) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 88, "GetRole is null")) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 88, "RoleView is null")
     }
     PQg()
     {
@@ -218,7 +218,7 @@ this.XuC.CreateByActorAsync(this.GetItem(19).GetOwner())])
                 IsFinish: !1
             })
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "获取关卡配置失败", ["Id";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 88, "获取关卡配置失败", ["Id";
 this.MSr.GetCurGameplayId()])
     }
     ZuC()
@@ -243,7 +243,7 @@ this.MSr.GetCurGameplayId()])
             }
             return this.YuC[i]
         }
-        Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "DropItemLayerTemplate is null")
+        Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 88, "DropItemLayerTemplate is null")
     }
     GetRoleUiParent()
     {
@@ -253,12 +253,12 @@ this.MSr.GetCurGameplayId()])
     {
         var t;
         i = this.MSr.GetGameplayLogic()?.GetRole();
-        i ? (t = i.GetEnergy(); i = i.GetMaxEnergy(); this.GetSprite(10)?.SetFillAmount(t / i)) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "获取角色失败")
+        i ? (t = i.GetEnergy(); i = i.GetMaxEnergy(); this.GetSprite(10)?.SetFillAmount(t / i)) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 88, "获取角色失败")
     }
     UpdateRoleSkillState()
     {
         var t;
-        this.MSr.GetGameplayConfig()?.IsSpecial || ((t = this.MSr.GetGameplayLogic()?.GetRole()) ? ("Enable" === (t = t.GetSkillState()) ? (this.PlaySequence("FullEnergy"), AudioSystem_1.AudioSystem.PostEvent("play_ui_goldcatch_efx_energy_full")) : this.PlaySequence("Disable"), "Enable" !== t || this.GetButton(3)?.IsSelfInteractive || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "DropCatchSkillActive"); this.GetButton(3)?.SetSelfInteractive("Enable" === t), "InSkill" === t ? (this.vQg?.GetFxView()?.PlaySpeedUp(), AudioSystem_1.AudioSystem.SetState("game_sys_fever", "fever")) : (this.vQg?.GetFxView()?.HideSpeedUp(), AudioSystem_1.AudioSystem.SetState("game_sys_fever", "none"))) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "获取角色失败"))
+        this.MSr.GetGameplayConfig()?.IsSpecial || ((t = this.MSr.GetGameplayLogic()?.GetRole()) ? ("Enable" === (t = t.GetSkillState()) ? (this.PlaySequence("FullEnergy"), AudioSystem_1.AudioSystem.PostEvent("play_ui_goldcatch_efx_energy_full")) : this.PlaySequence("Disable"), "Enable" !== t || this.GetButton(3)?.IsSelfInteractive || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "DropCatchSkillActive"); this.GetButton(3)?.SetSelfInteractive("Enable" === t), "InSkill" === t ? (this.vQg?.GetFxView()?.PlaySpeedUp(), AudioSystem_1.AudioSystem.SetState("game_sys_fever", "fever")) : (this.vQg?.GetFxView()?.HideSpeedUp(), AudioSystem_1.AudioSystem.SetState("game_sys_fever", "none"))) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 88, "获取角色失败"))
     }
     UpdateScore()
     {

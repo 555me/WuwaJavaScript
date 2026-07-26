@@ -3,13 +3,14 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-Vector_1 = require("../../../Core/Utils/Math/Vector");
+const Vector_1 = require("../../../Core/Utils/Math/Vector");
 TsBaseCharacter_1 = require("../../Character/TsBaseCharacter");
 ModelManager_1 = require("../../Manager/ModelManager");
 BaseLockOnComponent_1 = require("../../NewWorld/Character/Common/Component/LockOn/BaseLockOnComponent");
+TsAnimNotifyStateBase_1 = require("../../AnimNotifyState/TsAnimNotifyStateBase");
 ActorUtils_1 = require("../../Utils/ActorUtils");
-class CameraNofityStateFocusInput extends UE.KuroAnimNotifyState
+CameraUtility_1 = require("../CameraUtility");
+class CameraNofityStateFocusInput extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -17,10 +18,12 @@ class CameraNofityStateFocusInput extends UE.KuroAnimNotifyState
         this.MinDistance = -0;
         this.MaxDistance = 1e3;
         this.LockOnPart = "";
+        this.生效客户端类型 = 1;
         this.LockOnMap = new Map
     }
     Constructor()
     {
+        super.Constructor();
         this.LockOnMap = new Map
     }
     K2_NotifyBegin(e, t, r)
@@ -29,17 +32,20 @@ class CameraNofityStateFocusInput extends UE.KuroAnimNotifyState
         if (e instanceof TsBaseCharacter_1.default && !this.LockOnMap.has(e.EntityId))
         {
             var a = ActorUtils_1.ActorUtils.GetEntityByActor(e);
-            s = e.GetEntityNoBlueprint();
-            if (s?.Valid)
+            if (CameraUtility_1.CameraUtility.CheckCameraEffectiveClientType(a; this.生效客户端类型))
             {
-                var o = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-                if (!o) return !1;
-                var s = s.GetComponent(1)?.ActorLocationProxy;
-                n = o.Entity.GetComponent(1)?.ActorLocationProxy;
-                s = Vector_1.Vector.Dist(s, n);
-                if (s < this.MinDistance || s > this.MaxDistance) return !1;
-                n = o?.Entity?.GetComponent(36);
-                n && ((s = new BaseLockOnComponent_1.LockOnInfo).EntityHandle = a; s.SocketName = "None" === this.LockOnPart ? "" : this.LockOnPart; this.LockOnMap.set(e.EntityId, s), n.ForceLookAt(s, !0))
+                var i = e.GetEntityNoBlueprint();
+                if (i?.Valid)
+                {
+                    var s = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
+                    if (!s) return !1;
+                    var i = i.GetComponent(1)?.ActorLocationProxy;
+                    o = s.Entity.GetComponent(1)?.ActorLocationProxy;
+                    i = Vector_1.Vector.Dist(i, o);
+                    if (i < this.MinDistance || i > this.MaxDistance) return !1;
+                    o = s?.Entity?.GetComponent(36);
+                    o && ((i = new BaseLockOnComponent_1.LockOnInfo).EntityHandle = a; i.SocketName = "None" === this.LockOnPart ? "" : this.LockOnPart; this.LockOnMap.set(e.EntityId, i), o.ForceLookAt(i, !0))
+                }
             }
         }
         return !1

@@ -72,7 +72,7 @@ this.ISC]]
     }
     iam()
     {
-        var e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipTaskIdByTypeAndActivityId(Protocol_1.Aki.Protocol._eC.zx0, ModelManager_1.ModelManager.RhythmShipModel.ActivityId);
+        var e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipTaskIdByTypeAndActivityId(Protocol_1.Aki.Protocol._eC.UB0, ModelManager_1.ModelManager.RhythmShipModel.ActivityId);
         e = ModelManager_1.ModelManager.RhythmShipModel.SortTaskItem(e, !0);
         this.ubf?.RefreshByData(e, void 0, !0)
     }

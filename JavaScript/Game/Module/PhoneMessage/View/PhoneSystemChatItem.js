@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.EndLineChatItem = exports.EndLineChatGridData = exports.RewardChatItem = exports.RewardChatGridData = exports.BirthdayChatItem = exports.BirthdayChatGridData = exports.TaskChatItem = exports.TaskChatGridData = exports.TipsChatItem = exports.TipsChatGridData = void 0;
+exports.EndLineChatItem = exports.EndLineChatGridData = exports.RewardChatItem = exports.RewardChatGridData = exports.BirthdayChatItem = exports.BirthdayChatGridData = exports.TaskChatItem = exports.TaskChatGridData = exports.TipsChatItem = exports.TipsChatGridData = exports.PhoneMsgLinkButton = void 0;
 const UE = require("ue");
 CustomPromise_1 = require("../../../../Core/Common/CustomPromise");
 Log_1 = require("../../../../Core/Common/Log");
@@ -14,6 +14,7 @@ ConfigManager_1 = require("../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../Manager/ModelManager");
 UiAsyncTask_1 = require("../../../Ui/Base/UiAsyncTask");
+UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 UiManager_1 = require("../../../Ui/UiManager");
 CommonItemSmallItemGrid_1 = require("../../Common/ItemGrid/CommonItemSmallItemGrid");
 LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer");
@@ -22,6 +23,30 @@ QuestUtil_1 = require("../../QuestNew/QuestUtil");
 SyncGridProxyAbstract_1 = require("../../Util/Grid/SyncGridProxyAbstract");
 LguiUtil_1 = require("../../Util/LguiUtil");
 GenericScrollViewNew_1 = require("../../Util/ScrollView/GenericScrollViewNew");
+class PhoneMsgLinkButton extends UiPanelBase_1.UiPanelBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.ZOv = 0;
+        this.eFv = () =>
+        {
+            ControllerHolder_1.ControllerHolder.InfoDisplayController.OpenInfoDisplay(this.ZOv)
+        }
+    }
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIText], [2, UE.UIText]];
+        this.BtnBindInfo = [[0;
+this.eFv]]
+    }
+    RefreshContent(t, e)
+    {
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t);
+        this.ZOv = e
+    }
+}
+exports.PhoneMsgLinkButton = PhoneMsgLinkButton;
 class TipsChatGridData
 {
     constructor(t)
@@ -203,7 +228,7 @@ this.Zlf]]
         {
             var t = ResourceSystem_1.ResourceSystem.LoadAsync(s, UE.Texture, (t, e) =>
             {
-                this._xg.delete(s), t && t.IsValid() ? i(t) : (Log_1.Log.CheckError() && Log_1.Log.Error("UiImageSetting", 78, "加载Texture失败", ["图片路径", e]), i(void 0))
+                this._xg.delete(s), t && t.IsValid() ? i(t) : (Log_1.Log.CheckError() && Log_1.Log.Error("UiImageSetting", 79, "加载Texture失败", ["图片路径", e]), i(void 0))
             }, 102);
             t !== ResourceSystem_1.ResourceSystem.InvalidId ? this._xg.set(s, t) : i(void 0)
         })

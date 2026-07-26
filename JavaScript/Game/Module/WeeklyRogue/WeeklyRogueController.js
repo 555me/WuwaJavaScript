@@ -116,7 +116,7 @@ class WeeklyRogueController extends ActivityControllerBase_1.ActivityControllerB
                         const a = new CustomPromise_1.CustomPromise;
                         ControllerHolder_1.ControllerHolder.SubLevelController.ChangeSubLevel(o, r, 0, e, t; e =>
                         {
-                            e ? a.SetResult(!0) : Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 34, "周常肉鸽子关卡加载失败", ["unloads", o], ["newLoads", r])
+                            e ? a.SetResult(!0) : Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 35, "周常肉鸽子关卡加载失败", ["unloads", o], ["newLoads", r])
                         }), await a.Promise
                     }
                     return await this.GotoNextRoomRequest(), await LevelLoadingController_1.LevelLoadingController.WaitCloseLoading(15, "WeeklyRogueController_SubLevelNotify", 1), !0
@@ -169,7 +169,7 @@ this.NewLinkStage]);
     {
         var e = ActivityManager_1.ActivityManager.GetActivityController(Protocol_1.Aki.Protocol.uks.Proto_RogueWeekly);
         if (e) return e;
-        Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 34, "OpenSystemWeeklyRogueToken controller is null")
+        Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 35, "OpenSystemWeeklyRogueToken controller is null")
     }
     OnOpenView(e)
     {
@@ -207,11 +207,11 @@ this.NewLinkStage]);
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(22099; this.uV_), Net_1.Net.Register(21658; this.dV_), Net_1.Net.Register(29329; this.mV_), Net_1.Net.Register(16124; this.fV_), Net_1.Net.Register(19464; this.j7_), Net_1.Net.Register(18685; this.gH_), Net_1.Net.Register(17888; this.$_c), Net_1.Net.Register(20761; this.FYd)
+        Net_1.Net.Register(19818; this.uV_), Net_1.Net.Register(28743; this.dV_), Net_1.Net.Register(18682; this.mV_), Net_1.Net.Register(18719; this.fV_), Net_1.Net.Register(24589; this.j7_), Net_1.Net.Register(29783; this.gH_), Net_1.Net.Register(26418; this.$_c), Net_1.Net.Register(16472; this.FYd)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(22099), Net_1.Net.UnRegister(21658), Net_1.Net.UnRegister(29329), Net_1.Net.UnRegister(16124), Net_1.Net.UnRegister(19464), Net_1.Net.UnRegister(18685), Net_1.Net.UnRegister(17888), Net_1.Net.UnRegister(20761)
+        Net_1.Net.UnRegister(19818), Net_1.Net.UnRegister(28743), Net_1.Net.UnRegister(18682), Net_1.Net.UnRegister(18719), Net_1.Net.UnRegister(24589), Net_1.Net.UnRegister(29783), Net_1.Net.UnRegister(26418), Net_1.Net.UnRegister(16472)
     }
     UWa(o)
     {
@@ -221,30 +221,30 @@ this.NewLinkStage]);
     {
         var e = new Protocol_1.Aki.Protocol.yN_;
         e.RHn = ModelManager_1.ModelManager.WeeklyRogueModel.CurrentBindId;
-        e.c5n = ModelManager_1.ModelManager.WeeklyRogueModel.SelectEntry.c5n, Net_1.Net.Call(29742, e; e =>
+        e.c5n = ModelManager_1.ModelManager.WeeklyRogueModel.SelectEntry.c5n, Net_1.Net.Call(21488, e; e =>
         {
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29742, e.lvs), o?.(!1)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 34, "选择选项成功", ["选项索引:", ModelManager_1.ModelManager.WeeklyRogueModel.SelectEntry.c5n], ["当前BindId:", ModelManager_1.ModelManager.WeeklyRogueModel.CurrentBindId]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeeklyRogueSelectOption), o?.(!0)) : o?.(!1)
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21488, e.lvs), o?.(!1)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 35, "选择选项成功", ["选项索引:", ModelManager_1.ModelManager.WeeklyRogueModel.SelectEntry.c5n], ["当前BindId:", ModelManager_1.ModelManager.WeeklyRogueModel.CurrentBindId]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeeklyRogueSelectOption), o?.(!0)) : o?.(!1)
         })
     }
     async SelectArtifactRequest()
     {
         var e = new Protocol_1.Aki.Protocol.f9u;
-        e = (e.bN_ = ModelManager_1.ModelManager.WeeklyRogueModel.CycleId; e.c5n = ModelManager_1.ModelManager.WeeklyRogueModel.SelectEntry.c5n, await Net_1.Net.CallAsync(21511, e));
-        return !!e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21511), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 37, "[WeeklyRogue] 神器选择成功", ["Index", ModelManager_1.ModelManager.WeeklyRogueModel.SelectEntry.c5n]), !0))
+        e = (e.bN_ = ModelManager_1.ModelManager.WeeklyRogueModel.CycleId; e.c5n = ModelManager_1.ModelManager.WeeklyRogueModel.SelectEntry.c5n, await Net_1.Net.CallAsync(24757, e));
+        return !!e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24757), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 38, "[WeeklyRogue] 神器选择成功", ["Index", ModelManager_1.ModelManager.WeeklyRogueModel.SelectEntry.c5n]), !0))
     }
     InstanceSettleRequest(o)
     {
         var e = new Protocol_1.Aki.Protocol.CN_;
-        Net_1.Net.Call(26839, e; e =>
+        Net_1.Net.Call(15348, e; e =>
         {
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26839), o?.(!1)) : (ModelManager_1.ModelManager.WeeklyRogueModel.HasLastInfo() && (ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.LastInstInfo = void 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 34, "打开结算界面"), o?.(!0)) : o?.(!1)
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15348), o?.(!1)) : (ModelManager_1.ModelManager.WeeklyRogueModel.HasLastInfo() && (ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.LastInstInfo = void 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 35, "打开结算界面"), o?.(!0)) : o?.(!1)
         })
     }
     async GotoNextRoomRequest(e = !0)
     {
         var o = new Protocol_1.Aki.Protocol.dN_;
-        e = (o.C9u = e, await Net_1.Net.CallAsync(28133, o));
-        e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28133) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 34, "进入下一层成功"), ModelManager_1.ModelManager.WeeklyRogueModel.CheckIsInWeeklyRogue() && ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(15)))
+        e = (o.C9u = e, await Net_1.Net.CallAsync(25978, o));
+        e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25978) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 35, "进入下一层成功"), ModelManager_1.ModelManager.WeeklyRogueModel.CheckIsInWeeklyRogue() && ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(15)))
     }
     BlackFlowerRewardRequest(e, o, r, t)
     {
@@ -252,70 +252,70 @@ this.NewLinkStage]);
         a.A5n = e;
         a.k7_ = r;
         a.lUl = o;
-        a.nAf = t, Net_1.Net.Call(22878, a; e =>
+        a.nAf = t, Net_1.Net.Call(29958, a; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22878) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 34, "黑花奖励领取成功"), o && (ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.FreeCount = e.rAf - e.iAf; ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.FreeCountMax = e.rAf))
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29958) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 35, "黑花奖励领取成功"), o && (ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.FreeCount = e.rAf - e.iAf; ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.FreeCountMax = e.rAf))
         })
     }
     RogueWeeklyStartRequest(e)
     {
         var o = new Protocol_1.Aki.Protocol.MN_;
         o.bN_ = ModelManager_1.ModelManager.WeeklyRogueModel.CycleId;
-        o.fUs = e, Net_1.Net.Call(27931, o; e =>
+        o.fUs = e, Net_1.Net.Call(29662, o; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27931) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 34, "进入周常成功")
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29662) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 35, "进入周常成功")
         })
     }
     async RogueWeeklyArtifactSelectStartRequest()
     {
         var e = new Protocol_1.Aki.Protocol.d9u;
-        e = await Net_1.Net.CallAsync(26579, e);
-        e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26579) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 37, "[WeeklyRogue] 开始神器选择"), await UiManager_1.UiManager.OpenViewAsync("WeeklyRogueSelectArtifactView", e.UN_)))
+        e = await Net_1.Net.CallAsync(16255, e);
+        e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16255) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 38, "[WeeklyRogue] 开始神器选择"), await UiManager_1.UiManager.OpenViewAsync("WeeklyRogueSelectArtifactView", e.UN_)))
     }
     MultiRogueWeeklyRewardRequest()
     {
         var e = new Protocol_1.Aki.Protocol.u8u;
         e.w6n = ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.Id;
         const o = ModelManager_1.ModelManager.WeeklyRogueModel.GetScoreRewardData().DataPageList[0].DataList.flatMap(e => 1 === e.RewardState && void 0 !== e.Id ? [e.Id] : []);
-        0 !== o.length && (e.v9n = o, Net_1.Net.Call(22597, e; e =>
+        0 !== o.length && (e.v9n = o, Net_1.Net.Call(25747, e; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22597) : (o.forEach(e =>
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25747) : (o.forEach(e =>
             {
                 ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.SetScoreRewardState(e, Protocol_1.Aki.Protocol.zps.ovs)
-            }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView, ModelManager_1.ModelManager.WeeklyRogueModel.GetScoreRewardData()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeeklyRogueRedDotInfoRefresh), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 34, "周常积分奖励领取成功"))
+            }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView, ModelManager_1.ModelManager.WeeklyRogueModel.GetScoreRewardData()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WeeklyRogueRedDotInfoRefresh), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 35, "周常积分奖励领取成功"))
         }))
     }
     async RogueWeeklyLastInfoRequest()
     {
         var e = new Protocol_1.Aki.Protocol.Btc;
-        e = (e.w6n = ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.Id, await Net_1.Net.CallAsync(24216, e));
-        e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24216) : ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.LastInstInfo = e.LN_)
+        e = (e.w6n = ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.Id, await Net_1.Net.CallAsync(24278, e));
+        e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24278) : ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData.LastInstInfo = e.LN_)
     }
     async OpenTokenSelectViewById(e)
     {
         ModelManager_1.ModelManager.WeeklyRogueModel.CurrentBindId = e;
         var o;
         r = ModelManager_1.ModelManager.WeeklyRogueModel.GetOptionByBindId(e);
-        return r ? (o = this.GetViewNameByType(r.h5n)) ? void 0 !== await UiManager_1.UiManager.OpenViewAsync(o, r) : (Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 34, "获取视图名失败", ["boardId", e]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 34, "获取选项数据失败", ["boardId", e]), !1)
+        return r ? (o = this.GetViewNameByType(r.h5n)) ? void 0 !== await UiManager_1.UiManager.OpenViewAsync(o, r) : (Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 35, "获取视图名失败", ["boardId", e]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 35, "获取选项数据失败", ["boardId", e]), !1)
     }
     GetViewNameByType(e)
     {
         switch (e)
         {
-            case Protocol_1.Aki.Protocol.HN_.Proto_Goods:
+            case Protocol_1.Aki.Protocol.HN_.J1v:
                 return "WeeklyRogueShop";
             case Protocol_1.Aki.Protocol.HN_.Proto_CommonBuff:
                 return "WeeklyRogueSelectToken";
             case Protocol_1.Aki.Protocol.HN_.Proto_Unknow:
                 return;
             default:
-                return void(Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 34, "未知选项类型", ["optionType", e]))
+                return void(Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 35, "未知选项类型", ["optionType", e]))
         }
     }
     RequestNewLinkBurst()
     {
         var e;
-        return this.NewLinkStage === Protocol_1.Aki.Protocol.qn1.CTs && !!(e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity) && (CombatMessage_1.CombatNet.Send(29617, e, Protocol_1.Aki.Protocol.kn1.create()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 17, "周常肉鸽Link爆发请求"), !0)
+        return this.NewLinkStage === Protocol_1.Aki.Protocol.qn1.CTs && !!(e = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity) && (CombatMessage_1.CombatNet.Send(29774, e, Protocol_1.Aki.Protocol.kn1.create()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 17, "周常肉鸽Link爆发请求"), !0)
     }
     cJu()
     {

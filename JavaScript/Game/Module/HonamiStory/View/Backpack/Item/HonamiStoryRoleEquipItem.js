@@ -295,7 +295,7 @@ this.jR1]]
                 var o = ConfigManager_1.ConfigManager.EditBattleTeamConfig?.GetFightFormationConfig(r.FightFormationId);
                 if (o)
                 {
-                    Log_1.Log.CheckInfo() && Log_1.Log.Info("HonamiStory", 78, "OnRoleItemClicked 编队配置信息", ["dungeonId", i.AreaInstId], ["formationId", r.FightFormationId]);
+                    Log_1.Log.CheckInfo() && Log_1.Log.Info("HonamiStory", 79, "OnRoleItemClicked 编队配置信息", ["dungeonId", i.AreaInstId], ["formationId", r.FightFormationId]);
                     var i = o.TrialRole;
                     a = [];
                     n = [];

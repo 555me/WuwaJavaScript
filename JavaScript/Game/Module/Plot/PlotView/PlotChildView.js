@@ -28,7 +28,7 @@ class PlotChildView extends UiPanelBase_1.UiPanelBase
             var e = (0, puerts_1.$ref)(void 0);
             if (!StringUtils_1.StringUtils.IsEmpty(t))
             {
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 45, "Ui预览图:播放Spine动画", ["spineName", t], ["isLoop", i], ["freeze", s]);
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 46, "Ui预览图:播放Spine动画", ["spineName", t], ["isLoop", i], ["freeze", s]);
                 this.RootItem?.GetAllAttachUIChildren(e);
                 var o = (0, puerts_1.$unref)(e);
                 for (let e = 0; e < o.Num(); e++)
@@ -52,8 +52,8 @@ class PlotChildView extends UiPanelBase_1.UiPanelBase
             var e = (0, puerts_1.$ref)(void 0);
             if (!StringUtils_1.StringUtils.IsEmpty(t))
             {
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 45, "Ui预览图:关闭Spine动画", ["spineName", t]);
-                this.Bcv(t);
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 46, "Ui预览图:关闭Spine动画", ["spineName", t]);
+                this.apv(t);
                 this.RootItem?.GetAllAttachUIChildren(e);
                 var s = (0, puerts_1.$unref)(e);
                 for (let e = 0; e < s.Num(); e++)
@@ -81,7 +81,7 @@ class PlotChildView extends UiPanelBase_1.UiPanelBase
     }
     async PreOpenAsync(e, t)
     {
-        t ? await this.CreateByResourceIdAsync(t, e, !1) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 45, "Ui预览图:预加载Ui预览图，但Ui预制体名称为空", ["uiName", t])
+        t ? await this.CreateByResourceIdAsync(t, e, !1) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 46, "Ui预览图:预加载Ui预览图，但Ui预制体名称为空", ["uiName", t])
     }
     async OpenAsync(e, t, i; s = !0; r = !1)
     {
@@ -103,19 +103,19 @@ class PlotChildView extends UiPanelBase_1.UiPanelBase
                 this.PlaySpineAnimation(i, s)
             }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 45, "Ui预览图:打开Ui预览图，但Ui预制体名称为空", ["uiName", t])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 46, "Ui预览图:打开Ui预览图，但Ui预制体名称为空", ["uiName", t])
     }
     async OpenAsyncInArray(e, t, i; s = !1)
     {
         if (t)
         {
-            s ? (this.SetUiParent(e), await this.ShowAsync()) : await this.CreateThenShowByResourceIdAsync(t, e, !1);
+            s ? await this.ShowAsync() : await this.CreateThenShowByResourceIdAsync(t, e, !1), await this.CreateThenShowByResourceIdAsync(t, e, !1);
             this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
             this.LevelSequencePlayer?.PlayLevelSequenceByName("Start", !1);
             this.LevelSequencePlayer?.PlayLevelSequenceByName("Loop", !1);
             for (let e = 0; e < i.Num(); e++) this.PlaySpineAnimation(i.Get(e).Name; i.Get(e).NeedLoop)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 45, "Ui预览图:打开Ui预览图，但Ui预制体名称为空", ["uiName", t])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 46, "Ui预览图:打开Ui预览图，但Ui预制体名称为空", ["uiName", t])
     }
     async PlayUiLevelSequence(e)
     {
@@ -127,7 +127,7 @@ class PlotChildView extends UiPanelBase_1.UiPanelBase
     {
         await this.LevelSequencePlayer?.PlaySequenceAsync("Close", new CustomPromise_1.CustomPromise), await this.HideAsync(), await this.DestroyAsync()
     }
-    Bcv(e)
+    apv(e)
     {
         var t = this.slm.get(e);
         t && 0 !== t.size && (t.forEach(e =>

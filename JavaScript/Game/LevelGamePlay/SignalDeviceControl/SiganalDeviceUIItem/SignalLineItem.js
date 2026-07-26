@@ -72,7 +72,7 @@ class LinkingLineItem extends UiPanelBase_1.UiPanelBase
         var i = ModelManager_1.ModelManager.SignalDeviceModel.RotateMap.get(i);
         e = ModelManager_1.ModelManager.SignalDeviceModel.CacheRotator;
         e.Yaw = i;
-        this.GetRootItem().SetUIRelativeRotation(e.ToUeRotator()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 35, "RotateLine", ["angle", i])
+        this.GetRootItem().SetUIRelativeRotation(e.ToUeRotator()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 36, "RotateLine", ["angle", i])
     }
     SetLineHalf(i)
     {

@@ -59,7 +59,7 @@ class SignalDeviceModel extends ModelBase_1.ModelBase
     Linking(t)
     {
         var e = this.cPe[this.cPe.length - 1];
-        !this.cPe.includes(t) && 0 !== this.NeighboringType(e, t) && this.dPe(t) ? (this.cPe.push(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSignalDeviceLinking, !0, e; this.uPe[e].Color === this.CurrentColor, t; this.uPe[t].Color === this.CurrentColor); this.uPe[t].Color === this.CurrentColor && this.CheckLinking(t)) : 1 < this.cPe.length && this.cPe.indexOf(t) === this.cPe.length - 2 ? (this.cPe.pop(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSignalDeviceLinking, !1, e; this.uPe[e].Color === this.CurrentColor, t; this.uPe[t].Color === this.CurrentColor)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 35, "Linking Fail", ["index", t])
+        !this.cPe.includes(t) && 0 !== this.NeighboringType(e, t) && this.dPe(t) ? (this.cPe.push(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSignalDeviceLinking, !0, e; this.uPe[e].Color === this.CurrentColor, t; this.uPe[t].Color === this.CurrentColor); this.uPe[t].Color === this.CurrentColor && this.CheckLinking(t)) : 1 < this.cPe.length && this.cPe.indexOf(t) === this.cPe.length - 2 ? (this.cPe.pop(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSignalDeviceLinking, !1, e; this.uPe[e].Color === this.CurrentColor, t; this.uPe[t].Color === this.CurrentColor)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 36, "Linking Fail", ["index", t])
     }
     NeighboringType(t, e)
     {
@@ -112,7 +112,7 @@ class SignalDeviceModel extends ModelBase_1.ModelBase
         {
             var t = Protocol_1.Aki.Protocol.wJn.create();
             t.a5n = "0";
-            t.h5n = Protocol_1.Aki.Protocol.h3s.Proto_SignalDevice, Net_1.Net.Call(29133, t; t =>
+            t.h5n = Protocol_1.Aki.Protocol.h3s.Proto_SignalDevice, Net_1.Net.Call(24544, t; t =>
             {
                 t.BEs === Protocol_1.Aki.Protocol.Q4n.KRs && (this.gPe(), SignalDeviceController_1.SignalDeviceController.CallFinishCallback())
             })

@@ -51,15 +51,15 @@ class ItemSort extends CommonSort_1.CommonSort
             i = 0;
             return t instanceof CommonItemData_1.CommonItemData && (e = t.IsLimitTimeItem() ? 1 : 0), (i = r instanceof CommonItemData_1.CommonItemData ? r.IsLimitTimeItem() ? 1 : 0 : i) - e
         };
-        this.zXp = t =>
+        this.tYp = t =>
         {
             t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t.GetConfigId())?.ShowTypes?.at(0);
             return void 0 === t ? 0 : ConfigManager_1.ConfigManager.InventoryConfig.GetItemShowTypeConfig(t)?.ItemSort ?? 0
         };
-        this.JXp = (t, r, s) =>
+        this.iYp = (t, r, s) =>
         {
-            t = this.zXp(t);
-            return this.zXp(r) - t
+            t = this.tYp(t);
+            return this.tYp(r) - t
         }
     }
     OnInitSortMap()
@@ -72,7 +72,7 @@ class ItemSort extends CommonSort_1.CommonSort
         this.SortMap.set(6; this.rRt);
         this.SortMap.set(7; this.HDt);
         this.SortMap.set(8; this.nRt);
-        this.SortMap.set(9; this.JXp)
+        this.SortMap.set(9; this.iYp)
     }
 }
 exports.ItemSort = ItemSort;

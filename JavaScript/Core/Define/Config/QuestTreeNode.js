@@ -100,6 +100,10 @@ class QuestTreeNode
     {
         return this.imagelargefemale()
     }
+    get RecallId()
+    {
+        return this.recallid()
+    }
     __init(t, s)
     {
         return this.z7 = t;
@@ -283,6 +287,11 @@ class QuestTreeNode
         var s = this.J7.__offset(this.z7, 46);
         s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    recallid()
+    {
+        var t = this.J7.__offset(this.z7, 48);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }
 exports.QuestTreeNode = QuestTreeNode;

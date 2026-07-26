@@ -25,7 +25,7 @@ class CombatNet
 {
     static CheckHandle(e, t, o, a)
     {
-        return "function" == typeof e || (Log_1.Log.CheckError() && Log_1.Log.Error("MultiplayerCombat", 19, "CombatMessage notify callback should be static function", ["MessageKey", t], ["MessageId", o], ["FunctionName", a]), !1)
+        return "function" == typeof e || (Log_1.Log.CheckError() && Log_1.Log.Error("MultiplayerCombat", 20, "CombatMessage notify callback should be static function", ["MessageKey", t], ["MessageId", o], ["FunctionName", a]), !1)
     }
     static Listen(o, s; i = !1)
     {
@@ -42,7 +42,7 @@ class CombatNet
                     Listener: void 0,
                     Preprocessor: void 0
                 }; this.NotifyMap.set(n, e));
-                1 === e.Type || e.Listener ? Log_1.Log.CheckError() && Log_1.Log.Error("MultiplayerCombat", 19, "重复注册函数监听", ["MessageKey", o], ["MessageId", n], ["FunctionName", t]) : (e.IsSync = e.IsSync ?? s; this.CheckHandle(a, o, n, t) && (e.Listener = (e, t, o) =>
+                1 === e.Type || e.Listener ? Log_1.Log.CheckError() && Log_1.Log.Error("MultiplayerCombat", 20, "重复注册函数监听", ["MessageKey", o], ["MessageId", n], ["FunctionName", t]) : (e.IsSync = e.IsSync ?? s; this.CheckHandle(a, o, n, t) && (e.Listener = (e, t, o) =>
                 {
                     r.value?.call(a, e, t, o)
                 }))
@@ -64,7 +64,7 @@ class CombatNet
                     Listener: void 0,
                     Preprocessor: void 0
                 }; this.NotifyMap.set(s, e));
-                1 === e.Type || e.Preprocessor ? Log_1.Log.CheckError() && Log_1.Log.Error("MultiplayerCombat", 19, "不能为组件listener注册预处理函数或重复注册预处理函数", ["MessageKey", o], ["MessageId", s], ["FunctionName", t]) : e.Preprocessor = (e, t, o) => r.value?.call(a, e, t, o)
+                1 === e.Type || e.Preprocessor ? Log_1.Log.CheckError() && Log_1.Log.Error("MultiplayerCombat", 20, "不能为组件listener注册预处理函数或重复注册预处理函数", ["MessageKey", o], ["MessageId", s], ["FunctionName", t]) : e.Preprocessor = (e, t, o) => r.value?.call(a, e, t, o)
             }
         }
     }

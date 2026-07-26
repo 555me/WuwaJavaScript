@@ -71,7 +71,7 @@ class RacingBetsInitDungeonCommand extends RacingBetsCommandBase_1.RacingBetsCom
         }), await e.Promise, await ChessController_1.ChessController.InitChessGameAsync(this.fkc; this.mkc; this.fkc[this.fkc.length - 1].Id);
         this.s3c(this.mkc);
         this.GqC();
-        this.VWp()
+        this.KWp()
     }
     s3c(e)
     {
@@ -104,7 +104,7 @@ class RacingBetsInitDungeonCommand extends RacingBetsCommandBase_1.RacingBetsCom
             Type: r
         }))
     }
-    VWp()
+    KWp()
     {
         var e, t;
         o = CommonParamById_1.configCommonParamById.GetStringConfig("RacingBetsFinalLoopEffect");

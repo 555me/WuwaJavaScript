@@ -193,7 +193,7 @@ this.g5C.CreateThenShowByActorAsync(this.GetItem(16).GetOwner())]);
         this.GetExtendToggle(2).CanExecuteChange.Bind(() => 0 !== this.hfm);
         this.GetExtendToggle(3).CanExecuteChange.Bind(() => 1 !== this.hfm);
         var t = ModelManager_1.ModelManager.PhoneMsgModel;
-        t = (this.OAf = t.CurrentUsingChatDialogId; this.GAf = t.CurrentUsingChatBgId; this.Flf(); this.Nlf(); this.Bz0());
+        t = (this.OAf = t.CurrentUsingChatDialogId; this.GAf = t.CurrentUsingChatBgId; this.Flf(); this.Nlf(); this.EJ0());
         t = (t || (this.Alf[0].Data.IsSelected = !0; this.Plf[0].Data.IsSelected = !0; this.S7f = 0; this.M7f = 0; this.xlf()), ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatBgConfig(this.GAf));
         t && this.SetTextureByPath(t.ChatBgPathBig; this.GetTexture(10));
         this.f5C.RefreshSpeakerNameTextColor(this.GAf);
@@ -202,7 +202,7 @@ this.g5C.CreateThenShowByActorAsync(this.GetItem(16).GetOwner())]);
         this.GetItem(6).SetUIActive(!1);
         this.C5C()
     }
-    Bz0()
+    EJ0()
     {
         if (this.OpenParam)
         {
@@ -212,32 +212,32 @@ this.g5C.CreateThenShowByActorAsync(this.GetItem(16).GetOwner())]);
                 if (ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatDialogConfig(i))
                 {
                     var t = this.Plf.findIndex(t => t.GetDialogId() === i);
-                    if (0 <= t) return this.kz0(t), !0
+                    if (0 <= t) return this.IJ0(t), !0
                 }
                 if (ConfigManager_1.ConfigManager.PhoneMsgConfig.GetChatBgConfig(i))
                 {
                     t = this.Alf.findIndex(t => t.GetBgId() === i);
-                    if (0 <= t) return this.Gz0(t), !0
+                    if (0 <= t) return this.TJ0(t), !0
                 }
             }
         }
         return !1
     }
-    kz0(t)
+    IJ0(t)
     {
         0 === this.hfm || this.xlf();
-        this.qz0(t)
+        this.RJ0(t)
     }
-    Gz0(t)
+    TJ0(t)
     {
         1 !== this.hfm && this.Blf();
-        this.Oz0(t)
+        this.LJ0(t)
     }
-    qz0(t)
+    RJ0(t)
     {
         t < 0 || t >= this.Plf.length || (0 <= this.S7f && this.S7f < this.Plf.length && (this.Plf[this.S7f].Data.IsSelected = !1; this.Llf.GetProxyByGridIndex(this.S7f)?.SetToggleState(!1)); this.S7f = t; this.OAf = this.Plf[t].GetDialogId(); this.Plf[t].Data.IsSelected = !0; this.Llf.GetProxyByGridIndex(t)?.SetToggleState(!0); this.C5C(); this.Olf())
     }
-    Oz0(t)
+    LJ0(t)
     {
         t < 0 || t >= this.Alf.length || (0 <= this.M7f && this.M7f < this.Alf.length && (this.Alf[this.M7f].Data.IsSelected = !1; this.Llf.GetProxyByGridIndex(this.M7f)?.SetToggleState(!1)); this.M7f = t; this.GAf = this.Alf[t].GetBgId(); this.Alf[t].Data.IsSelected = !0; this.Llf.GetProxyByGridIndex(t)?.SetToggleState(!0); this.C5C(); this.WNe())
     }
@@ -430,14 +430,14 @@ class SettingPanelChatRightItem extends UiPanelBase_1.UiPanelBase
     {
         var i = new UiAsyncTask_1.UiAsyncTask("SettingPanelChatRightItem.TryLoadDynamicDialogNode", async () =>
         {
-            await this.EAv(t)
+            await this.cjv(t)
         });
         this.RunAsyncTask(i)
     }
-    async EAv(t)
+    async cjv(t)
     {
         var i = this.GetItem(21);
-        i.SetUIActive(!1), t && (this.tbp && this.tbp.IsValid() && (UE.LGUIBPLibrary.DestroyActorWithHierarchy(this.tbp, !0); this.tbp = void 0); i.SetUIActive(!0); this.tbp = await LguiUtil_1.LguiUtil.LoadPrefabByAsync(t, i); this.tbp) && this.tbp.IsValid() && ((t = this.tbp.K2_GetComponentsByClass(UE.UIItem.StaticClass())) && 0 < t.Num() && (i = t.Get(0); this.ibp = new LevelSequencePlayer_1.LevelSequencePlayer(i)); this.ibp?.PlayLevelSequenceByName("Idle"))
+        t ? (this.tbp && this.tbp.IsValid() && (UE.LGUIBPLibrary.DestroyActorWithHierarchy(this.tbp, !0); this.tbp = void 0); i.SetUIActive(!0); this.tbp = await LguiUtil_1.LguiUtil.LoadPrefabByAsync(t, i); this.tbp && this.tbp.IsValid() && ((t = this.tbp.K2_GetComponentsByClass(UE.UIItem.StaticClass())) && 0 < t.Num() && (t = t.Get(0); this.ibp = new LevelSequencePlayer_1.LevelSequencePlayer(t)); this.ibp?.PlayLevelSequenceByName("Idle"))) : i.SetUIActive(!1)
     }
 }
 exports.SettingPanelChatRightItem = SettingPanelChatRightItem;
@@ -483,11 +483,11 @@ this.kqe]]
     {
         var i = new UiAsyncTask_1.UiAsyncTask("PhoneMsgDialogItem.TryLoadDynamicDialogNode", async () =>
         {
-            await this.EAv(t)
+            await this.cjv(t)
         });
         this.RunAsyncTask(i)
     }
-    async EAv(t)
+    async cjv(t)
     {
         var i = this.GetItem(5);
         i.SetUIActive(!1), t && (this.tbp && this.tbp.IsValid() && (UE.LGUIBPLibrary.DestroyActorWithHierarchy(this.tbp, !0); this.tbp = void 0); i.SetUIActive(!0); this.tbp = await LguiUtil_1.LguiUtil.LoadPrefabByAsync(t, i); this.tbp) && this.tbp.IsValid() && ((t = this.tbp.K2_GetComponentsByClass(UE.UIItem.StaticClass())) && 0 < t.Num() && (i = t.Get(0); this.ibp = new LevelSequencePlayer_1.LevelSequencePlayer(i)); this.ibp?.PlayLevelSequenceByName("Idle"))

@@ -27,7 +27,7 @@ class RhythmGameRoleInfoPanel extends UiPanelBase_1.UiPanelBase
     OnBeforeShow()
     {
         var e = this.OpenParam;
-        void 0 === e ? Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 58, "RhythmGameRoleInfoPanel OpenParam is undefined") : (this.rjC = e, (e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmRoleById(e)) && (this.DVC = e.RoleSkillMusic; this.SetTextureShowUntilLoaded(e.RoleHeadTexture2; this.GetTexture(0)); this.GetItem(1).SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.RoleSkillText)))
+        void 0 === e ? Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 59, "RhythmGameRoleInfoPanel OpenParam is undefined") : (this.rjC = e, (e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmRoleById(e)) && (this.DVC = e.RoleSkillMusic; this.SetTextureShowUntilLoaded(e.RoleHeadTexture2; this.GetTexture(0)); this.GetItem(1).SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.RoleSkillText)))
     }
     OnAfterShow()
     {

@@ -41,7 +41,7 @@ class MoraleAreaProgressTips extends UiTickViewBase_1.UiTickViewBase
     }
     Es_()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69; this.constructor.name, ["DataParam";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70; this.constructor.name, ["DataParam";
 this.OpenParam])
     }
     async OnBeforeStartAsync()
@@ -117,7 +117,7 @@ this.OpenParam])
         h = a * t / r;
         o = e / r + h;
         i?.SetValue(o);
-        this.GridProgressTime <= 0 && this.UpdateProgressText(e + a * t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "UpdateNewProgress", ["percent", s], ["limitPercent", t], ["start", e], ["total", r], ["add", a], ["addPercent", h], ["value", o])
+        this.GridProgressTime <= 0 && this.UpdateProgressText(e + a * t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70, "UpdateNewProgress", ["percent", s], ["limitPercent", t], ["start", e], ["total", r], ["add", a], ["addPercent", h], ["value", o])
     }
     UpdateGridProgress(s)
     {
@@ -133,7 +133,7 @@ this.OpenParam])
         {
             s.SetUiProgressByScore(r)
         });
-        this.UpdateProgressText(r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "UpdateGridProgress", ["percent", s], ["limitPercent", t], ["start", i], ["add", e], ["value", r])
+        this.UpdateProgressText(r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70, "UpdateGridProgress", ["percent", s], ["limitPercent", t], ["start", i], ["add", e], ["value", r])
     }
     async InitCurve()
     {
@@ -202,7 +202,7 @@ this.OpenParam])
     }
     LogInfo()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "LogInfo", ["IsPlayingNewProgress";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70, "LogInfo", ["IsPlayingNewProgress";
 this.IsPlayingNewProgress], ["IsPlayingGridProgress";
 this.IsPlayingGridProgress], ["NewProgressTime";
 this.NewProgressTime], ["GridProgressTime";

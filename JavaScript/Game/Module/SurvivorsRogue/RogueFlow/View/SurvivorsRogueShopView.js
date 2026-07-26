@@ -107,7 +107,7 @@ this.L1i]]
     {
         var e;
         this.CommandIncId = this.OpenParam.CommandIncId;
-        this.CommandIncId ? !(e = ModelManager_1.ModelManager.SurvivorsRogueModel.CommandQueue.GetCommandByIncId(this.CommandIncId)) || (this.Command = e; e = []; this.Qwd = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1); this.Y5i, void 0, !0); this.qwd = new SurvivorsRogueViewBase_1.SurvivorsRogueViewBase, e.push(this.qwd.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), await Promise.all(e); this.qwd.SetMainTitleVisible(!1), await this.Z$1(); this.Command.AfterDelete) ? this.CloseMe() : this.Command.BindView(this) : Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 37, "[SurvivorsRogue] 界面打开时缺少CommandIncId")
+        this.CommandIncId ? !(e = ModelManager_1.ModelManager.SurvivorsRogueModel.CommandQueue.GetCommandByIncId(this.CommandIncId)) || (this.Command = e; e = []; this.Qwd = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1); this.Y5i, void 0, !0); this.qwd = new SurvivorsRogueViewBase_1.SurvivorsRogueViewBase, e.push(this.qwd.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), await Promise.all(e); this.qwd.SetMainTitleVisible(!1), await this.Z$1(); this.Command.AfterDelete) ? this.CloseMe() : this.Command.BindView(this) : Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 38, "[SurvivorsRogue] 界面打开时缺少CommandIncId")
     }
     OnBeforeDestroy()
     {

@@ -118,7 +118,7 @@ this.AMo]]
     {
         var e;
         this.yil.Bind(this.AOe);
-        0 === this.RSc().GetAllDangoList().length ? Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 27, "没有团子数据") : (e = this.yil.GetDangoId(); e = ModelManager_1.ModelManager.DangoAbyssModel.GetDangoAbyssRoleData(e); this.Cwc(e); this.v4e())
+        0 === this.RSc().GetAllDangoList().length ? Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 28, "没有团子数据") : (e = this.yil.GetDangoId(); e = ModelManager_1.ModelManager.DangoAbyssModel.GetDangoAbyssRoleData(e); this.Cwc(e); this.v4e())
     }
     OnAfterDestroy()
     {
@@ -143,13 +143,13 @@ this.AMo]]
     EGc()
     {
         var e = this.yil.GetDangoId();
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 75, "点击团子", ["DangoId", e]), ModelManager_1.ModelManager.DangoAbyssModel.SetDangoHasCheck(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshAbyssDevelopRedDot);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 76, "点击团子", ["DangoId", e]), ModelManager_1.ModelManager.DangoAbyssModel.SetDangoHasCheck(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshAbyssDevelopRedDot);
         this.eGe.RefreshWithoutDataSync()
     }
     IGc()
     {
         var e = this.yil.GetSlotIndex();
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 75, "RootView OnSlotIndexUpdate, " + e)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 76, "RootView OnSlotIndexUpdate, " + e)
     }
     OnBeforeDestroy()
     {

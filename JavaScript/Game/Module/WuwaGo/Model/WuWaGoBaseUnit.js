@@ -13,17 +13,17 @@ class ActorWorldRollbackCapture
     {
         this.Unit = t;
         this.QTc = void 0;
-        this.tW0 = void 0;
-        this.iW0 = !1;
+        this.HW0 = void 0;
+        this.jW0 = !1;
         this.QTc = Vector_1.Vector.Create();
-        this.tW0 = Rotator_1.Rotator.Create();
+        this.HW0 = Rotator_1.Rotator.Create();
         var r = t.GetWorldLocation();
         t = t.GetWorldRotation();
-        r && t && (this.QTc.Set(r.X, r.Y, r.Z); this.tW0.Set(t.Pitch, t.Yaw, t.Roll); this.iW0 = !0)
+        r && t && (this.QTc.Set(r.X, r.Y, r.Z); this.HW0.Set(t.Pitch, t.Yaw, t.Roll); this.jW0 = !0)
     }
     RestoreActorWorldTransform()
     {
-        return !!this.iW0 && (this.Unit.SetActorWorldTransform(this.QTc; this.tW0), !0)
+        return !!this.jW0 && (this.Unit.SetActorWorldTransform(this.QTc; this.HW0), !0)
     }
 }
 exports.ActorWorldRollbackCapture = ActorWorldRollbackCapture;
@@ -31,28 +31,28 @@ class WuWaGoBaseUnit
 {
     constructor(t, r)
     {
-        this.dz0 = t;
-        this.mz0 = r;
+        this.tJ0 = t;
+        this.iJ0 = r;
         this.Id = 0;
-        this.Id = ++WuWaGoBaseUnit.is0
+        this.Id = ++WuWaGoBaseUnit.ls0
     }
     get Coordinate()
     {
-        return this.dz0
+        return this.tJ0
     }
     get Rotator()
     {
-        return this.mz0
+        return this.iJ0
     }
     SetCoordinate(t)
     {
         this.MarkRollbackDirty();
-        this.dz0.DeepCopy(t)
+        this.tJ0.DeepCopy(t)
     }
     SetRotator(t)
     {
         this.MarkRollbackDirty();
-        this.mz0.DeepCopy(t)
+        this.iJ0.DeepCopy(t)
     }
     MarkRollbackDirty()
     {
@@ -106,5 +106,5 @@ class WuWaGoBaseUnit
         var s = this.GetActorRaw();
         s?.IsValid() && (this.MarkRollbackDirty(), s.D_K2_SetActorLocationAndRotation(t.ToUeVector(), r.ToUeRotator(), !1, void 0, o))
     }
-}(exports.WuWaGoBaseUnit = WuWaGoBaseUnit).is0 = 0;
+}(exports.WuWaGoBaseUnit = WuWaGoBaseUnit).ls0 = 0;
 //# sourceMappingURL=WuWaGoBaseUnit.js.map

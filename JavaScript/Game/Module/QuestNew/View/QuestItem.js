@@ -63,7 +63,7 @@ class QuestItem extends UiPanelBase_1.UiPanelBase
         this.gno();
         this.UpdateTrackIconActive();
         e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.QuestId);
-        e ? (this.TreeId = e.TreeId ?? BigInt(0); this.Eno(e); this.y5C(e); this.Sno(); this.yno(e); this.lct(e); this.Ino(e); this.UpdateFunctionIcon(e); this.Tno(e); this.kfa(e); t = ModelManager_1.ModelManager.QuestNewModel.IsInFocusOnQuest(this.QuestId); this.GetSprite(14)?.SetUIActive(t), RedDotController_1.RedDotController.BindRedDot("QuestViewItem"; this.GetItem(6), void 0; this.QuestId)) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "任务界面任务Item更新时找不到任务", ["任务Id";
+        e ? (this.TreeId = e.TreeId ?? BigInt(0); this.Eno(e); this.y5C(e); this.Sno(); this.yno(e); this.lct(e); this.Ino(e); this.UpdateFunctionIcon(e); this.Tno(e); this.kfa(e); t = ModelManager_1.ModelManager.QuestNewModel.IsInFocusOnQuest(this.QuestId); this.GetSprite(14)?.SetUIActive(t), RedDotController_1.RedDotController.BindRedDot("QuestViewItem"; this.GetItem(6), void 0; this.QuestId)) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "任务界面任务Item更新时找不到任务", ["任务Id";
 this.QuestId])
     }
     SetActiveItem(e)
@@ -216,7 +216,7 @@ this.QuestId])
                         e && a.UseOriginalSize && s()
                     }), a.UseOriginalSize || s()
                 }
-                else Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "找不到任务标签配置", ["questId", e.Id], ["TagId", i])
+                else Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "找不到任务标签配置", ["questId", e.Id], ["TagId", i])
             }
             else t.SetUIActive(!1)
         }

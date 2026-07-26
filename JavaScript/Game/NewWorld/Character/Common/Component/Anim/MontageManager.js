@@ -22,7 +22,7 @@ class MontageManager
     constructor()
     {
         this.hJ = 1;
-        this.FAv = !1;
+        this.b$v = !1;
         this.oRe = void 0;
         this.sDe = void 0;
         this.hs = 0;
@@ -31,7 +31,7 @@ class MontageManager
         this.VG1 = void 0;
         this.nj_ = void 0;
         this.ej_ = void 0;
-        this.NAv = void 0;
+        this.P$v = void 0;
         this.sj_ = void 0;
         this.aj_ = void 0;
         this.hj_ = !1;
@@ -40,20 +40,20 @@ class MontageManager
         this.lj_ = new Queue_1.Queue;
         this._j_ = (t, e) =>
         {
-            this.cj_.Montage_IsActive(t) || t === this.sj_ && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 26, "[Montage] 实体播放蒙太奇结束", ["pbDataId";
+            this.cj_.Montage_IsActive(t) || t === this.sj_ && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 27, "[Montage] 实体播放蒙太奇结束", ["pbDataId";
 this.sDe.PbDataId], ["handle";
 this.hJ], ["bInterrupted", e], ["path";
-this.aj_]); this.VAv(); this.uj_(e))
+this.aj_]); this.A$v(); this.uj_(e))
         };
-        this.Xd0 = (t, e) =>
+        this.im0 = (t, e) =>
         {
             if (t === this.sj_)
             {
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 26, "[Montage] 实体播放蒙太奇BlendOut", ["pbDataId";
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 27, "[Montage] 实体播放蒙太奇BlendOut", ["pbDataId";
 this.sDe.PbDataId], ["handle";
 this.hJ], ["bInterrupted", e], ["path";
 this.aj_]);
-                const i = this.NAv;
+                const i = this.P$v;
                 this.hj_ ? this.lj_.Push(() =>
                 {
                     i?.(t, e)
@@ -81,9 +81,9 @@ this.aj_]);
     }
     Clear()
     {
-        this.hj_ && (Log_1.Log.CheckError() && Log_1.Log.Error("BasePerform", 26, "[Montage] NeedQueue true when clear", ["pbDataId";
+        this.hj_ && (Log_1.Log.CheckError() && Log_1.Log.Error("BasePerform", 27, "[Montage] NeedQueue true when clear", ["pbDataId";
 this.sDe?.PbDataId]); this.hj_ = !1);
-        this.VAv();
+        this.A$v();
         this.oRe && (this.oRe.IgnoreMontageBlinkCurve = !1);
         this.oRe = void 0;
         this.sDe = void 0;
@@ -94,7 +94,7 @@ this.sDe?.PbDataId]); this.hj_ = !1);
         this.aj_ = void 0;
         this.nj_ = void 0;
         this.ej_ = void 0;
-        this.NAv = void 0;
+        this.P$v = void 0;
         this.Pkp = void 0;
         this.lj_.Clear()
     }
@@ -104,7 +104,7 @@ this.sDe?.PbDataId]); this.hj_ = !1);
     }
     PlayMontage(a)
     {
-        if (this.hj_) return a.OnEndCallback?.(void 0, !0), Log_1.Log.CheckError() && Log_1.Log.Error("BasePerform", 26, "[Montage] 播放蒙太奇嵌套", ["pbDataId";
+        if (this.hj_) return a.OnEndCallback?.(void 0, !0), Log_1.Log.CheckError() && Log_1.Log.Error("BasePerform", 27, "[Montage] 播放蒙太奇嵌套", ["pbDataId";
 this.sDe.PbDataId], ["EntityId";
 this.sDe.Entity.Id]), -1;
         this.hj_ = !0;
@@ -113,9 +113,9 @@ this.sDe.Entity.Id]), -1;
         this.sj_ && (a.MontagePath !== this.aj_ && a.MontageAsset !== this.sj_ || (t = this.cj_.Montage_GetCurrentSection(this.sj_); o = this.sj_, a.InSectionToStartMontageAt ? t.op_Equality(a.InSectionToStartMontageAt) && (r = this.cj_.Montage_GetPosition(this.sj_)) : t.op_Equality(CharacterNameDefines_1.CharacterNameDefines.END_SECTION) || (r = this.cj_.Montage_GetPosition(this.sj_))); this.w31 = this.sj_);
         this.uj_();
         const n = this.hJ;
-        if (a.OnStartCallback?.(n; this.hs); this.ej_ = a.OnEndCallback; this.nj_ = a.OnPlayCallback; this.NAv = a.OnBlendOutCallback, StringUtils_1.StringUtils.IsEmpty(a.MontagePath) && !ObjectUtils_1.ObjectUtils.IsValid(a.MontageAsset))
+        if (a.OnStartCallback?.(n; this.hs); this.ej_ = a.OnEndCallback; this.nj_ = a.OnPlayCallback; this.P$v = a.OnBlendOutCallback, StringUtils_1.StringUtils.IsEmpty(a.MontagePath) && !ObjectUtils_1.ObjectUtils.IsValid(a.MontageAsset))
         {
-            for (Log_1.Log.CheckError() && Log_1.Log.Error("BasePerform", 26, "[Montage] 实体播放蒙太奇路径和资产都为空", ["pbDataId";
+            for (Log_1.Log.CheckError() && Log_1.Log.Error("BasePerform", 27, "[Montage] 实体播放蒙太奇路径和资产都为空", ["pbDataId";
 this.sDe.PbDataId]); this.uj_(); this.hj_ = !1; !this.lj_.Empty;) this.lj_.Pop()?.();
             return -1
         }
@@ -139,13 +139,13 @@ this.sDe.PbDataId]); this.uj_(); this.hj_ = !1; !this.lj_.Empty;) this.lj_.Pop()
                             break
                         }
                     }
-                    void 0 === e && Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 26, "[Montage] PlayMontage找不到片段", ["montage";
+                    void 0 === e && Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 27, "[Montage] PlayMontage找不到片段", ["montage";
 t.GetName()], ["section", a.InSectionToStartMontageAt])
                 }
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 26, "[Montage] 实体播放蒙太奇", ["pbDataId";
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 27, "[Montage] 实体播放蒙太奇", ["pbDataId";
 this.sDe.PbDataId], ["handle", n], ["startTime", e], ["isLoop", a.IsLoop], ["path";
 this.aj_], ["duration", a.Duration]);
-                this.cj_.Montage_Play(this.sj_, void 0, void 0, e, !a.KeepOtherMontage) ? (this.mj_(a.Duration); this.fj_(a.IsLoop), o || this.HAv(); this.Akp(n, a.DisableBlinkCurve ?? !1); this.nj_?.(this.sj_)) : (this.nj_?.(this.sj_), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 26, "[Montage] 蒙太奇播放失败", ["pbDataId";
+                this.cj_.Montage_Play(this.sj_, void 0, void 0, e, !a.KeepOtherMontage) ? (this.mj_(a.Duration); this.fj_(a.IsLoop), o || this.U$v(); this.Akp(n, a.DisableBlinkCurve ?? !1); this.nj_?.(this.sj_)) : (this.nj_?.(this.sj_), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 27, "[Montage] 蒙太奇播放失败", ["pbDataId";
 this.sDe.PbDataId], ["handle", n], ["startTime", e], ["isLoop", a.IsLoop], ["path";
 this.aj_]); this._j_(this.sj_, !0))
             }
@@ -168,7 +168,7 @@ this.aj_]); this._j_(this.sj_, !0))
             else if (this.j7l !== ResourceSystem_1.ResourceSystem.InvalidId) this.uj_();
             else
             {
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 26, "[Montage] 实体停止蒙太奇", ["id";
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 27, "[Montage] 实体停止蒙太奇", ["id";
 this.sDe.PbDataId], ["handle";
 this.hJ], ["method", t.Method], ["path";
 this.aj_]);
@@ -189,22 +189,22 @@ this.aj_]);
                         this.cj_.Montage_Stop(o; this.sj_);
                         break;
                     case 1:
-                        e ? (this.cj_.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.START_SECTION, CharacterNameDefines_1.CharacterNameDefines.END_SECTION; this.sj_); this.cj_.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION, CharacterNameDefines_1.CharacterNameDefines.END_SECTION; this.sj_)) : i ? this.cj_.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.DEFAULT_SECTION_NAME, CharacterNameDefines_1.CharacterNameDefines.NULL_SECTION; this.sj_) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 26, "[Montage] 蒙太奇既没有Default也没有End片段，直接混出", ["pbDataId";
+                        e ? (this.cj_.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.START_SECTION, CharacterNameDefines_1.CharacterNameDefines.END_SECTION; this.sj_); this.cj_.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION, CharacterNameDefines_1.CharacterNameDefines.END_SECTION; this.sj_)) : i ? this.cj_.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.DEFAULT_SECTION_NAME, CharacterNameDefines_1.CharacterNameDefines.NULL_SECTION; this.sj_) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 27, "[Montage] 蒙太奇既没有Default也没有End片段，直接混出", ["pbDataId";
 this.sDe.PbDataId], ["path";
 this.aj_]); this.cj_.Montage_Stop(o; this.sj_));
                         break;
                     case 4:
-                        e ? this.cj_.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION, CharacterNameDefines_1.CharacterNameDefines.END_SECTION; this.sj_) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 26, "[Montage] 蒙太奇没有End片段，直接混出", ["pbDataId";
+                        e ? this.cj_.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION, CharacterNameDefines_1.CharacterNameDefines.END_SECTION; this.sj_) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 27, "[Montage] 蒙太奇没有End片段，直接混出", ["pbDataId";
 this.sDe.PbDataId], ["path";
 this.aj_]); this.cj_.Montage_Stop(o; this.sj_));
                         break;
                     case 2:
-                        e ? this.cj_.Montage_JumpToSection(CharacterNameDefines_1.CharacterNameDefines.END_SECTION; this.sj_) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 26, "[Montage] 蒙太奇没有End片段，直接混出", ["pbDataId";
+                        e ? this.cj_.Montage_JumpToSection(CharacterNameDefines_1.CharacterNameDefines.END_SECTION; this.sj_) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 27, "[Montage] 蒙太奇没有End片段，直接混出", ["pbDataId";
 this.sDe.PbDataId], ["path";
 this.aj_]); this.cj_.Montage_Stop(o; this.sj_));
                         break;
                     case 3:
-                        e ? (r = this.cj_.Montage_GetPosition(this.sj_), o < (r = this.sj_.SequenceLength - r) && this.cj_.Montage_SetPlayRate(this.sj_, r / o); this.oRe.MainAnimInstance.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION, CharacterNameDefines_1.CharacterNameDefines.END_SECTION; this.sj_)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 26, "[Montage] 蒙太奇没有End片段，直接混出", ["pbDataId";
+                        e ? (r = this.cj_.Montage_GetPosition(this.sj_), o < (r = this.sj_.SequenceLength - r) && this.cj_.Montage_SetPlayRate(this.sj_, r / o); this.oRe.MainAnimInstance.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION, CharacterNameDefines_1.CharacterNameDefines.END_SECTION; this.sj_)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 27, "[Montage] 蒙太奇没有End片段，直接混出", ["pbDataId";
 this.sDe.PbDataId], ["path";
 this.aj_]); this.cj_.Montage_Stop(o; this.sj_));
                         break;
@@ -227,7 +227,7 @@ this.aj_]); this.cj_.Montage_Stop(o; this.sj_));
                                 void 0 !== e && (this.cj_.Montage_Play(this.sj_, void 0, void 0, e, !1); this.cj_.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION, CharacterNameDefines_1.CharacterNameDefines.END_SECTION; this.sj_))
                             }
                         }
-                        else Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 26, "[Montage] 蒙太奇没有End片段，直接混出", ["pbDataId";
+                        else Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 27, "[Montage] 蒙太奇没有End片段，直接混出", ["pbDataId";
 this.sDe.PbDataId], ["path";
 this.aj_]);
                         this.cj_.Montage_Stop(o; this.sj_)
@@ -238,16 +238,16 @@ this.aj_]);
     }
     ClearCallback(t)
     {
-        void 0 !== t && this.hJ !== t || (this.nj_ = void 0; this.ej_ = void 0; this.NAv = void 0)
+        void 0 !== t && this.hJ !== t || (this.nj_ = void 0; this.ej_ = void 0; this.P$v = void 0)
     }
     DetachWithoutStop(t = !1)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 26, "[Montage] DetachWithoutStop", ["pbDataId";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 27, "[Montage] DetachWithoutStop", ["pbDataId";
 this.sDe?.PbDataId], ["handle";
 this.hJ], ["path";
 this.aj_], ["currentMontage";
 this.sj_?.GetName()], ["CurrentMontagePath";
-this.aj_]), (this.sj_ || this.aj_) && (this.VAv(); this.uj_(t))
+this.aj_]), (this.sj_ || this.aj_) && (this.A$v(); this.uj_(t))
     }
     mj_(t = 0; e = 1, i)
     {
@@ -277,18 +277,18 @@ this.aj_]), (this.sj_ || this.aj_) && (this.VAv(); this.uj_(t))
                     break
                 }
             }
-            e || i ? t ? e ? this.cj_.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION, CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION; this.sj_) : i && this.cj_.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.DEFAULT_SECTION_NAME, CharacterNameDefines_1.CharacterNameDefines.DEFAULT_SECTION_NAME; this.sj_) : e ? this.cj_.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION, CharacterNameDefines_1.CharacterNameDefines.END_SECTION; this.sj_) : i && this.cj_.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.DEFAULT_SECTION_NAME, CharacterNameDefines_1.CharacterNameDefines.NULL_SECTION; this.sj_) : Log_1.Log.CheckError() && Log_1.Log.Error("BasePerform", 26, "[Montage] 蒙太奇片段不合法", ["montage";
+            e || i ? t ? e ? this.cj_.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION, CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION; this.sj_) : i && this.cj_.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.DEFAULT_SECTION_NAME, CharacterNameDefines_1.CharacterNameDefines.DEFAULT_SECTION_NAME; this.sj_) : e ? this.cj_.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION, CharacterNameDefines_1.CharacterNameDefines.END_SECTION; this.sj_) : i && this.cj_.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.DEFAULT_SECTION_NAME, CharacterNameDefines_1.CharacterNameDefines.NULL_SECTION; this.sj_) : Log_1.Log.CheckError() && Log_1.Log.Error("BasePerform", 27, "[Montage] 蒙太奇片段不合法", ["montage";
 this.sj_.GetName()], ["pbDataId";
 this.sDe.PbDataId])
         }
     }
-    HAv()
+    U$v()
     {
-        this.FAv || (this.cj_.OnMontageEnded.Add(this._j_); this.cj_.OnMontageBlendingOut.Add(this.Xd0); this.FAv = !0)
+        this.b$v || (this.cj_.OnMontageEnded.Add(this._j_); this.cj_.OnMontageBlendingOut.Add(this.im0); this.b$v = !0)
     }
-    VAv()
+    A$v()
     {
-        this.FAv && (this.oRe && this.oRe.MainAnimInstance && (this.cj_.OnMontageEnded.Remove(this._j_); this.cj_.OnMontageBlendingOut.Remove(this.Xd0)); this.FAv = !1)
+        this.b$v && (this.oRe && this.oRe.MainAnimInstance && (this.cj_.OnMontageEnded.Remove(this._j_); this.cj_.OnMontageBlendingOut.Remove(this.im0)); this.b$v = !1)
     }
     uj_(t = !0)
     {
@@ -303,7 +303,7 @@ this.sDe.PbDataId])
         a = this.ej_;
         this.nj_ = void 0;
         this.ej_ = void 0;
-        this.NAv = void 0, s || (i || (this.hj_ ? this.lj_.Push(() =>
+        this.P$v = void 0, s || (i || (this.hj_ ? this.lj_.Push(() =>
         {
             h?.(void 0)
         }) : h?.(void 0)); this.hj_ ? this.lj_.Push(() =>
@@ -322,7 +322,7 @@ this.sDe.PbDataId])
     dj_(e)
     {
         var i = (0, PerformMachine_1.getSlotGroupName)(this.hs);
-        if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("BasePerform", 26, "[Montage] 未知的PerformGroup", ["group";
+        if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("BasePerform", 27, "[Montage] 未知的PerformGroup", ["group";
 this.hs], ["pbDataId";
 this.sDe.PbDataId]), !1;
         var t = this.oRe?.GetSkeleton();
@@ -347,7 +347,7 @@ this.sDe.PbDataId]), !1;
                 for (let t = 0; t < n; t++)
                 {
                     var _ = o.Get(t);
-                    if (!s.has(_.SlotName.toString())) return Log_1.Log.CheckError() && Log_1.Log.Error("BasePerform", 26, "[Montage] 蒙太奇Slot不属于目标SlotGroup", ["montage";
+                    if (!s.has(_.SlotName.toString())) return Log_1.Log.CheckError() && Log_1.Log.Error("BasePerform", 27, "[Montage] 蒙太奇Slot不属于目标SlotGroup", ["montage";
 e.GetName()], ["slot", _.SlotName.toString()], ["group";
 this.hs], ["slotGroup", i], ["pbDataId";
 this.sDe.PbDataId]), !1

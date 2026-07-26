@@ -374,7 +374,7 @@ this.Path]), EffectSystem_1.EffectSystem.StopEffect(this, "[EffectHandle.OnActor
     }
     AddFinishCallback(t)
     {
-        t && (this.age || (this.age = new Set); this.age.has(t) || (EffectEnvironment_1.EffectEnvironment.UseLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 36, "特效框架:AddFinishCallback", ["句柄Id";
+        t && (this.age || (this.age = new Set); this.age.has(t) || (EffectEnvironment_1.EffectEnvironment.UseLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 37, "特效框架:AddFinishCallback", ["句柄Id";
 this.Id], ["Path";
 this.Path]); this.age.add(t)))
     }
@@ -426,7 +426,7 @@ this.Path]); this.age.add(t)))
             {
                 if (!this.IsExternalActor && this.ege?.IsValid() && !this.IsPreview)
                 {
-                    EffectEnvironment_1.EffectEnvironment.UseLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 36, "特效框架:EffectHandle Detach", ["句柄Id";
+                    EffectEnvironment_1.EffectEnvironment.UseLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 37, "特效框架:EffectHandle Detach", ["句柄Id";
 this.Id], ["Path";
 this.Path]);
                     this.ege.K2_DetachFromActor();
@@ -493,7 +493,7 @@ this.age.size]);
     }
     InitEffectActorAfterPendingInit()
     {
-        this.ege && this.InitCache && this.InitCache.EffectActorHandle ? (this.InitCache.EffectActorHandle.InitEffectActor(this.ege, this); this.Ege && void 0 !== this.yW && (this.InitTickOptimize(), GameBudgetInterfaceController_1.GameBudgetInterfaceController.UpdateRegisterActor(this.lge; this.yW; this.ege))) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 36, "[EffectHandle]InitEffectActor Failed")
+        this.ege && this.InitCache && this.InitCache.EffectActorHandle ? (this.InitCache.EffectActorHandle.InitEffectActor(this.ege, this); this.Ege && void 0 !== this.yW && (this.InitTickOptimize(), GameBudgetInterfaceController_1.GameBudgetInterfaceController.UpdateRegisterActor(this.lge; this.yW; this.ege))) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 37, "[EffectHandle]InitEffectActor Failed")
     }
     PlayEffectAfterPendingInit()
     {
@@ -560,7 +560,7 @@ this.Path]); this.uW?.Stop(), !1) : (this.IsRoot() && this.ege?.IsValid() && thi
         else
         {
             this.phh && (this.phh = !1, UE.KuroEffectLibrary.SetEffectActorSpawnInUIScene(this.ege, !1, !0));
-            this.yW && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 24, "EffectHandle RegisterTick: 重复注册Tick", ["EffectHandle";
+            this.yW && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 25, "EffectHandle RegisterTick: 重复注册Tick", ["EffectHandle";
 this.constructor.name], ["Path";
 this.Path]); this.UnregisterTick());
             let t = void 0;
@@ -581,7 +581,7 @@ this.Path]); this.UnregisterTick());
     }
     OnEnabledChange(t, i)
     {
-        this.IsRoot() && t && this.IsPendingInit && EffectSystem_1.EffectSystem.InitHandleWhenEnable(this), EffectEnvironment_1.EffectEnvironment.UseLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 36, "特效框架:OnEnabledChange", ["句柄Id";
+        this.IsRoot() && t && this.IsPendingInit && EffectSystem_1.EffectSystem.InitHandleWhenEnable(this), EffectEnvironment_1.EffectEnvironment.UseLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 37, "特效框架:OnEnabledChange", ["句柄Id";
 this.Id], ["IsRoot";
 this.IsRoot()], ["Path";
 this.Path], ["Enable", t]);
@@ -589,12 +589,12 @@ this.Path], ["Enable", t]);
     }
     SeekDelta(t, i; e = !1)
     {
-        this.tge?.IsValid() ? this.tge.SeekDelta(t, e, i) : Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 36, "[EffectHandle]SeekDelta Failed", ["handleId";
+        this.tge?.IsValid() ? this.tge.SeekDelta(t, e, i) : Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 37, "[EffectHandle]SeekDelta Failed", ["handleId";
 this.Id])
     }
     SeekTo(t, i)
     {
-        return this.tge?.IsValid() ? (EffectEnvironment_1.EffectEnvironment.OpenTickOptimize && this.tge?.HasInitTickOptimize ? cpp_1.FKuroEffectSystemInterface.EffectSeekTo(this.Id, t, i) : this.tge.SeekTo(t, !1, i), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 36, "[EffectHandle]SeekTo Failed", ["handleId";
+        return this.tge?.IsValid() ? (EffectEnvironment_1.EffectEnvironment.OpenTickOptimize && this.tge?.HasInitTickOptimize ? cpp_1.FKuroEffectSystemInterface.EffectSeekTo(this.Id, t, i) : this.tge.SeekTo(t, !1, i), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 37, "[EffectHandle]SeekTo Failed", ["handleId";
 this.Id]), !1)
     }
     SeekToTimeWithProcess(t, i; e = !1)
@@ -614,7 +614,7 @@ this.Id]), !1)
         {
             var t = this.InitCache?.Location;
             if (t) return t;
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 36, "LocationProxy is undefined", ["handleId";
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 37, "LocationProxy is undefined", ["handleId";
 this.Id], ["path";
 this.InitCache?.Path])
         }
@@ -662,7 +662,7 @@ this.InitCache?.Path])
         t ? t.length < EffectSystem_1.EFFECT_REASON_LENGTH_LIMIT ? Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "PlayEffect的Reason字符串长度必须大于等于限制字符数量", ["Reason", t], ["限制的字符数量", EffectSystem_1.EFFECT_REASON_LENGTH_LIMIT]) : (this.PlayReason = t; this.IsPendingInit ? this.yge() : this.IsDone() ? (EffectEnvironment_1.EffectEnvironment.UseLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 3, "特效框架:播放特效", ["句柄Id";
 this.Id], ["IsRoot";
 this.IsRoot()], ["Path";
-this.Path], ["Reason", t]); this.IsLoop && this.IsRoot() && (this.nx && (this.nx.EntityId || this.nx.SourceObject) || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Render", 36, "特效框架:对应循环特效没有指定Owner,设置保底生命周期，保底时间为10分钟", ["句柄Id";
+this.Path], ["Reason", t]); this.IsLoop && this.IsRoot() && (this.nx && (this.nx.EntityId || this.nx.SourceObject) || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Render", 37, "特效框架:对应循环特效没有指定Owner,设置保底生命周期，保底时间为10分钟", ["句柄Id";
 this.Id], ["Path";
 this.Path], ["CreateReason";
 this.CreateReason]); this.GetEffectSpec()?.SetLifeCycle(MAX_LOOP_EFFECT_WITHOUT_OWNER_TIME_OF_EXISTENCE))); this.Play(t)) : this.IsPendingPlay = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "PlayEffect的Reason不能使用undefined", ["Reason", t])
@@ -689,7 +689,7 @@ this.Path])
     }
     OnVisibilityChanged(t; i = !0)
     {
-        this.tge?.IsValid() ? (i && (this.iOn = t); this.tge.VisibilityChanged(t)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 36, "特效框架:OnVisibilityChanged Failed", ["handleId";
+        this.tge?.IsValid() ? (i && (this.iOn = t); this.tge.VisibilityChanged(t)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 37, "特效框架:OnVisibilityChanged Failed", ["handleId";
 this.Id])
     }
     OnGlobalTimeScaleChange()
@@ -737,7 +737,7 @@ this.Id])
     }
     AttachToEffectSkeletalMesh(t, i, e)
     {
-        this.IsEffectActorValid ? this.ege ? this.ExecuteAttachToEffectSkeletalMesh(t, i, e) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 36, "特效框架: 调用AttachToEffectActor时，EffectActor为空") : this.InitCache?.EffectActorHandle.SetBeAttached(t, i, e)
+        this.IsEffectActorValid ? this.ege ? this.ExecuteAttachToEffectSkeletalMesh(t, i, e) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 37, "特效框架: 调用AttachToEffectActor时，EffectActor为空") : this.InitCache?.EffectActorHandle.SetBeAttached(t, i, e)
     }
     ExecuteAttachToEffectSkeletalMesh(t, i, e)
     {
@@ -772,7 +772,7 @@ this.Id])
     {
         e && (this.Wk_ = t);
         e = t || this.Wk_;
-        this.GetEffectActor()?.SetActorHiddenInGame(e), EffectEnvironment_1.EffectEnvironment.UseLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 36, "特效框架:显隐特效", ["句柄Id";
+        this.GetEffectActor()?.SetActorHiddenInGame(e), EffectEnvironment_1.EffectEnvironment.UseLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 37, "特效框架:显隐特效", ["句柄Id";
 this.Id], ["Path";
 this.Path], ["Hidden", t], ["LogicHidden";
 this.Wk_], ["Reason", i])

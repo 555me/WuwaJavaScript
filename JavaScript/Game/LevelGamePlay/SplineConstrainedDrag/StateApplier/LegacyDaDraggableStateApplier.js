@@ -13,38 +13,38 @@ class LegacyDaDraggableStateApplier
 {
     constructor(e)
     {
-        this.Bev = e;
+        this.Etv = e;
         this.Xbo = void 0
     }
     Initialize(e)
     {}
     ApplyState(e, a)
     {
-        3 === a ? this.kev(e) : this.im0()
+        3 === a ? this.Itv(e) : this.lm0()
     }
     Dispose(e)
     {
-        this.im0()
+        this.lm0()
     }
-    kev(a)
+    Itv(a)
     {
-        if (this.im0(), a?.IsValid())
-            if (this.Bev)
+        if (this.lm0(), a?.IsValid())
+            if (this.Etv)
             {
-                var t = ModelManager_1.ModelManager.SplineConstrainedDragModel.GetSelectionMatCacheEntry(this.Bev);
+                var t = ModelManager_1.ModelManager.SplineConstrainedDragModel.GetSelectionMatCacheEntry(this.Etv);
                 let e = t?.Asset;
                 if (!e?.IsValid())
                 {
-                    if (!(e = ResourceSystem_1.ResourceSystem.Load(this.Bev, ItemMaterialControllerActorData_1.default))?.IsValid()) return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 72, "[LegacyDaDraggableStateApplier] AddSelectionMaterial sync load failed", ["path";
-this.Bev]));
+                    if (!(e = ResourceSystem_1.ResourceSystem.Load(this.Etv, ItemMaterialControllerActorData_1.default))?.IsValid()) return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[LegacyDaDraggableStateApplier] AddSelectionMaterial sync load failed", ["path";
+this.Etv]));
                     t && (t.Asset = e)
                 }
                 this.Xbo = ItemMaterialManager_1.ItemMaterialManager.AddMaterialData(a, e)
             }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 72, "[LegacyDaDraggableStateApplier] AddSelectionMaterial: DraggableActorEffectDa is empty", ["actor";
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 73, "[LegacyDaDraggableStateApplier] AddSelectionMaterial: DraggableActorEffectDa is empty", ["actor";
 a.GetName()])
     }
-    im0()
+    lm0()
     {
         void 0 !== this.Xbo && (ItemMaterialManager_1.ItemMaterialManager.DisableActorData(this.Xbo); this.Xbo = void 0)
     }

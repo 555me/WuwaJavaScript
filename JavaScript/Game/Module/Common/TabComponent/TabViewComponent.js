@@ -18,7 +18,7 @@ class TabViewComponent
         this.pq1 = void 0;
         this.y9 = void 0;
         this.jbt = new Map;
-        this.UXp = void 0;
+        this.kXp = void 0;
         this.Wbt = (i, t) =>
         {
             var e = this.pq1 ?? this.y9;
@@ -35,7 +35,7 @@ class TabViewComponent
         for (const i of this.jbt.values()) i.Destroy();
         this.jbt.clear()
     }
-    AXp(i)
+    qXp(i)
     {
         i = this.jbt.get(i);
         i && (i.IsCreateOrCreating || i.IsStarting ? Log_1.Log.CheckInfo() && Log_1.Log.Info("UiTabModule", 10, "异步加载中,不执行页签隐藏", ["TabViewName";
@@ -54,8 +54,8 @@ this.pq1]) : (i.HideUiTabView(!0); this.pq1 = void 0))
         let r = this.jbt.get(h);
         r ? (r.SetParams(i); r.SetExtraParams(s)) : (o = UiTabViewStorage_1.UiTabViewStorage.GetUiTabViewBase(t), (r = new o.CreateUiTabView).SetTabViewName(t); r.SetParams(i); r.SetExtraParams(s); this.Kbt(e, r); this.jbt.set(h, r), r.CreateByResourceIdAsync(o.ResourceId; this.Hbt).then(() =>
         {
-            this.pq1 === h ? (void 0 !== this.UXp && this.AXp(this.UXp); this.UXp = h, r?.ShowUiTabViewFromToggle()) : r?.HideUiTabView(!0)
-        })), r.IsCreateOrCreating || r.IsStarting || (void 0 !== this.UXp && this.AXp(this.UXp); this.UXp = h; r.ShowUiTabViewFromToggle())
+            this.pq1 === h ? (void 0 !== this.kXp && this.qXp(this.kXp); this.kXp = h, r?.ShowUiTabViewFromToggle()) : r?.HideUiTabView(!0)
+        })), r.IsCreateOrCreating || r.IsStarting || (void 0 !== this.kXp && this.qXp(this.kXp); this.kXp = h; r.ShowUiTabViewFromToggle())
     }
     ToggleCallBack(i, t; e = void 0; s = void 0; o = void 0)
     {
@@ -70,13 +70,13 @@ this.pq1]) : (i.HideUiTabView(!0); this.pq1 = void 0))
     }
     vq1(i; t = void 0)
     {
-        return 1 === this.Cq1 && void 0 === t ? (Log_1.Log.CheckError() && Log_1.Log.Error("UiTabModule", 27, "索引模式下必须传入索引"), "") : 1 === this.Cq1 ? StringUtils_1.StringUtils.Format("{0}_{1}", i, t.toString()) : i
+        return 1 === this.Cq1 && void 0 === t ? (Log_1.Log.CheckError() && Log_1.Log.Error("UiTabModule", 28, "索引模式下必须传入索引"), "") : 1 === this.Cq1 ? StringUtils_1.StringUtils.Format("{0}_{1}", i, t.toString()) : i
     }
     GetCurrentTabViewName(i = void 0)
     {
         var t;
-        if (1 !== this.Cq1 || void 0 !== i) return 1 === this.Cq1 ? 2 !== (t = this.pq1?.split("_"))?.length ? void(Log_1.Log.CheckError() && Log_1.Log.Error("UiTabModule", 27, "索引模式下Key不符合规范")) : t[1] !== i?.toString() ? void(Log_1.Log.CheckError() && Log_1.Log.Error("UiTabModule", 27, "索引模式下Key索引不一致")) : t[0] : this.pq1;
-        Log_1.Log.CheckError() && Log_1.Log.Error("UiTabModule", 27, "索引模式下必须传入索引")
+        if (1 !== this.Cq1 || void 0 !== i) return 1 === this.Cq1 ? 2 !== (t = this.pq1?.split("_"))?.length ? void(Log_1.Log.CheckError() && Log_1.Log.Error("UiTabModule", 28, "索引模式下Key不符合规范")) : t[1] !== i?.toString() ? void(Log_1.Log.CheckError() && Log_1.Log.Error("UiTabModule", 28, "索引模式下Key索引不一致")) : t[0] : this.pq1;
+        Log_1.Log.CheckError() && Log_1.Log.Error("UiTabModule", 28, "索引模式下必须传入索引")
     }
     GetCurrentTabView()
     {

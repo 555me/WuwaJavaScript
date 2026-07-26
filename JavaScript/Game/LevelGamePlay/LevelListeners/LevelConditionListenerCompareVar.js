@@ -83,16 +83,16 @@ class LevelConditionListenerCompareVar extends LevelListenerBase_1.LevelListener
                 {
                     this.kHa = void 0;
                     var e = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(t.RefId)?.Entity;
-                    e?.Valid ? this.rqd(e, t.Name) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 39, "实体变量条件监听失败: 实体无效")
+                    e?.Valid ? this.rqd(e, t.Name) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 40, "实体变量条件监听失败: 实体无效")
                 }, void 0, !1, !0);
                 break;
             case "Quest":
                 var e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(t.RefId)?.Tree;
-                e ? this.oqd(e, t.Name) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 39, "实体变量条件监听失败: 任务无效");
+                e ? this.oqd(e, t.Name) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 40, "实体变量条件监听失败: 任务无效");
                 break;
             case "LevelPlay":
                 e = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayInfo(t.RefId)?.Tree;
-                e ? this.oqd(e, t.Name) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 39, "实体变量条件监听失败: 玩法无效")
+                e ? this.oqd(e, t.Name) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 40, "实体变量条件监听失败: 玩法无效")
         }
     }
     eqd(e)
@@ -102,11 +102,11 @@ class LevelConditionListenerCompareVar extends LevelListenerBase_1.LevelListener
             case 1:
             case 5:
                 var t = LevelGamePlayUtils_1.LevelGamePlayUtils.GetEntityHandle(void 0; this.Context)?.Entity;
-                t?.Valid ? this.rqd(t, e.Name) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 39, "实体变量条件监听失败: 实体无效");
+                t?.Valid ? this.rqd(t, e.Name) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 40, "实体变量条件监听失败: 实体无效");
                 break;
             case 6:
                 t = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.Context.TreeIncId, !0);
-                t ? this.oqd(t, e.Name) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 39, "实体变量条件监听失败: 行为树无效")
+                t ? this.oqd(t, e.Name) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 40, "实体变量条件监听失败: 行为树无效")
         }
     }
     iqd(e)

@@ -26,7 +26,7 @@ class CharacterBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     {}
     static SetPartCollisionSwitch(t, e, r, a, i, n)
     {
-        t?.IsValid() && t.CharacterActorComponent?.Valid ? t.CharacterActorComponent.SetPartCollisionSwitch(e, r, a, i, n) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 20, "传入的character为空1")
+        t?.IsValid() && t.CharacterActorComponent?.Valid ? t.CharacterActorComponent.SetPartCollisionSwitch(e, r, a, i, n) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 21, "传入的character为空1")
     }
     static ResetPartCollisionSwitch(t, e)
     {
@@ -53,8 +53,8 @@ class CharacterBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
         var t = CharacterStatisticsComponent_1.CharacterStatisticsComponent.ExportRecord();
         if (t)
         {
-            if (UE.KuroStaticLibrary.SaveStringToFile(t, UE.BlueprintPathsLibrary.ProjectSavedDir() + SAVE_PATH + "OperationRecord.csv", !0) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 20, "OperationRecord写入完成"), CharacterBlueprintFunctionLibrary.SaveCharacterStatisticsData())) return !0;
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 20, "OperationRecord写入失败")
+            if (UE.KuroStaticLibrary.SaveStringToFile(t, UE.BlueprintPathsLibrary.ProjectSavedDir() + SAVE_PATH + "OperationRecord.csv", !0) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 21, "OperationRecord写入完成"), CharacterBlueprintFunctionLibrary.SaveCharacterStatisticsData())) return !0;
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 21, "OperationRecord写入失败")
         }
         return !1
     }
@@ -64,14 +64,14 @@ class CharacterBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
         e = CharacterStatisticsComponent_1.CharacterStatisticsComponent.ExportStatisticsBySkillType();
         r = !t;
         a = !e;
-        if (r || a) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 20, "读取数据为空", ["A表为空", a], ["B表为空", r]);
+        if (r || a) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 21, "读取数据为空", ["A表为空", a], ["B表为空", r]);
         else
         {
             a = UE.BlueprintPathsLibrary.ProjectSavedDir();
             r = UE.KuroStaticLibrary.SaveStringToFile(t, a + SAVE_PATH + "DamageStatisticsRecord_B.csv", !0);
             t = UE.KuroStaticLibrary.SaveStringToFile(e, a + SAVE_PATH + "DamageStatisticsRecord_A.csv", !0);
-            if (r && t) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 20, "DamageRecord_B写入完成"), !0;
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 20, "DamageRecord_B写入失败", ["A", t], ["B", r])
+            if (r && t) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 21, "DamageRecord_B写入完成"), !0;
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 21, "DamageRecord_B写入失败", ["A", t], ["B", r])
         }
         return !1
     }
@@ -171,13 +171,13 @@ class CharacterBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
         const a = r * TimeUtil_1.TimeUtil.InverseMillisecond * e;
         ControllerHolder_1.ControllerHolder.CharacterController.EnterSelfCenteredMode(t, e, r), 0 < a && (CharacterBlueprintFunctionLibrary.ResumeTimeHandle = TimerSystem_1.TimerSystem.Delay(() =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("TimeDilation", 57, "EnableSelfCentered StopTimerSystem", ["selfCenteredMode", t], ["timeDilation", e], ["interval(ms)", a], ["timerHandle.Id", CharacterBlueprintFunctionLibrary.ResumeTimeHandle?.Id]);
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("TimeDilation", 58, "EnableSelfCentered StopTimerSystem", ["selfCenteredMode", t], ["timeDilation", e], ["interval(ms)", a], ["timerHandle.Id", CharacterBlueprintFunctionLibrary.ResumeTimeHandle?.Id]);
             5 === t ? ControllerHolder_1.ControllerHolder.CharacterController.ExitSkillSelfCenteredMode() : ControllerHolder_1.ControllerHolder.CharacterController.ExitSelfCenteredMode(t), CharacterBlueprintFunctionLibrary.ResumeTimeHandle?.Valid() && (CharacterBlueprintFunctionLibrary.ResumeTimeHandle.Remove(); CharacterBlueprintFunctionLibrary.ResumeTimeHandle = void 0)
-        }, a), Log_1.Log.CheckInfo()) && Log_1.Log.Info("TimeDilation", 57, "EnableSelfCentered EnableTimerSystem", ["timeDilation", e], ["selfCenteredMode", t], ["interval(ms)", a], ["timerHandle.Id", CharacterBlueprintFunctionLibrary.ResumeTimeHandle?.Id])
+        }, a), Log_1.Log.CheckInfo()) && Log_1.Log.Info("TimeDilation", 58, "EnableSelfCentered EnableTimerSystem", ["timeDilation", e], ["selfCenteredMode", t], ["interval(ms)", a], ["timerHandle.Id", CharacterBlueprintFunctionLibrary.ResumeTimeHandle?.Id])
     }
     static DisableSelfCentered(t)
     {
-        ControllerHolder_1.ControllerHolder.CharacterController.ExitSelfCenteredMode(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("TimeDilation", 57, "DisableSelfCentered", ["selfCenteredMode", t])
+        ControllerHolder_1.ControllerHolder.CharacterController.ExitSelfCenteredMode(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("TimeDilation", 58, "DisableSelfCentered", ["selfCenteredMode", t])
     }
     static IsAnySelfCenteredModeEnabled()
     {

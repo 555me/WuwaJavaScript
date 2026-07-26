@@ -23,10 +23,10 @@ class KurotatoTabMainView extends UiViewBase_1.UiViewBase
         this.pua = [];
         this.Ivt = void 0;
         this.TabViewComponent = void 0;
-        this.iZp = void 0;
-        this.rZp = 0;
+        this.sZp = void 0;
+        this.aZp = 0;
         this.Cua = 0;
-        this.ZUv = void 0;
+        this.Zzv = void 0;
         this.fqe = (t, e) =>
         {
             return new KurotatoTabItem_1.KurotatoTabItem
@@ -36,7 +36,7 @@ class KurotatoTabMainView extends UiViewBase_1.UiViewBase
             this.Cua = t;
             var e = this.pua[t];
             t = this.Ivt.GetTabItemByIndex(t);
-            o = this.oZp();
+            o = this.hZp();
             this.TabViewComponent.ToggleCallBack(e, e.ViewName, t, o)
         };
         this.yqe = t =>
@@ -49,9 +49,9 @@ class KurotatoTabMainView extends UiViewBase_1.UiViewBase
         {
             this.CloseMe()
         };
-        this.nZp = () =>
+        this.lZp = () =>
         {
-            this.iZp && (this.rZp = 0 === this.rZp ? 1 : 0; this.exv(); this.pqe(this.Cua))
+            this.sZp && (this.aZp = 0 === this.aZp ? 1 : 0; this.eJv(); this.pqe(this.Cua))
         }
     }
     OnRegisterComponent()
@@ -60,9 +60,9 @@ class KurotatoTabMainView extends UiViewBase_1.UiViewBase
     }
     async OnBeforeStartAsync()
     {
-        this.iZp = this.OpenParam;
-        this.iZp && (this.rZp = this.iZp.DefaultIndex), await Promise.all([this.EdC();
-this.txv()])
+        this.sZp = this.OpenParam;
+        this.sZp && (this.aZp = this.sZp.DefaultIndex), await Promise.all([this.EdC();
+this.tJv()])
     }
     async EdC()
     {
@@ -86,24 +86,24 @@ this.txv()])
         });
         this.TabViewComponent = new TabViewComponent_1.TabViewComponent(this.GetItem(1)), await this.Ivt.RefreshTabItemByLengthAsync(this.pua.length)
     }
-    async txv()
+    async tJv()
     {
-        this.ZUv = new ButtonItem_1.ButtonItem;
-        this.ZUv.SetFunction(this.nZp), await this.ZUv.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
+        this.Zzv = new ButtonItem_1.ButtonItem;
+        this.Zzv.SetFunction(this.lZp), await this.Zzv.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
     }
     OnBeforeShow()
     {
-        var t = void 0 !== this.iZp && 1 < this.iZp.InstInfos.length;
-        this.ZUv?.SetActive(t), t && this.exv();
+        var t = void 0 !== this.sZp && 1 < this.sZp.InstInfos.length;
+        this.Zzv?.SetActive(t), t && this.eJv();
         this.Ivt?.SelectToggleByIndex(0, !0)
     }
-    exv()
+    eJv()
     {
-        this.ZUv?.SetLocalTextNew(0 === this.rZp ? "Kurotato_Save_Old" : "Kurotato_Save_New")
+        this.Zzv?.SetLocalTextNew(0 === this.aZp ? "Kurotato_Save_Old" : "Kurotato_Save_New")
     }
-    oZp()
+    hZp()
     {
-        if (this.iZp) return this.iZp.InstInfos[this.rZp]
+        if (this.sZp) return this.sZp.InstInfos[this.aZp]
     }
     GetGuideUiItemAndUiItemForShowEx(t)
     {

@@ -98,7 +98,7 @@ class FloroRanchShopView extends UiViewBase_1.UiViewBase
                     })
                 }
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "商店没有选中商品！")
+            else Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "商店没有选中商品！")
         };
         this.dlo = () =>
         {
@@ -108,7 +108,7 @@ class FloroRanchShopView extends UiViewBase_1.UiViewBase
                 this.InitShopItemDataList(t.flu);
                 this.tLu(!0);
                 this.zqo?.Play()
-            })) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "商店刷新 allowedRefresh 为 false")
+            })) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "商店刷新 allowedRefresh 为 false")
         };
         this.Ndu = () =>
         {
@@ -214,7 +214,7 @@ this.lyt]]
                 o ? e?.SetUIActive(!0) : e?.SetUIActive(!1)
             }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "商店没有选中商品！")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "商店没有选中商品！")
     }
     $zc()
     {
@@ -244,7 +244,7 @@ this.lyt]]
     Xpd()
     {
         var t, i;
-        this.TAu ? (t = ModelManager_1.ModelManager.FloroRanchGamePlayModel.ActivityId; i = ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId, FloroRanchController_1.FloroRanchController.SendFloroRanchCloseTaskRequest(t, i; this.TAu.w5n)) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "商店数据为空！ 无法发送关闭任务请求")
+        this.TAu ? (t = ModelManager_1.ModelManager.FloroRanchGamePlayModel.ActivityId; i = ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId, FloroRanchController_1.FloroRanchController.SendFloroRanchCloseTaskRequest(t, i; this.TAu.w5n)) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "商店数据为空！ 无法发送关闭任务请求")
     }
     InitShopItemDataList(t)
     {
@@ -278,7 +278,7 @@ this.lyt]]
             case Protocol_1.Aki.Protocol.bou.Proto_ShopToy:
                 return new FloroRanchShopItemData_1.FloroRanchShopItemToyData(t);
             default:
-                return void(Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "FloroRanch商店物品类型错误", ["type", t.h5n]))
+                return void(Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "FloroRanch商店物品类型错误", ["type", t.h5n]))
         }
     }
 }

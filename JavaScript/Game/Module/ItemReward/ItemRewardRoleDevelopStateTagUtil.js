@@ -8,11 +8,11 @@ const ConfigManager_1 = require("../../Manager/ConfigManager");
 ModelManager_1 = require("../../Manager/ModelManager");
 class ItemRewardRoleDevelopStateTagUtil
 {
-    static pQp(e)
+    static LQp(e)
     {
         return ModelManager_1.ModelManager.RoleDevelopModel?.GetExpItemRequirementState?.(e)
     }
-    static xu0(e)
+    static Nu0(e)
     {
         switch (e)
         {
@@ -26,7 +26,7 @@ class ItemRewardRoleDevelopStateTagUtil
                 return
         }
     }
-    static vQp(e)
+    static wQp(e)
     {
         var a = ModelManager_1.ModelManager.RoleDevelopModel;
         t = ConfigManager_1.ConfigManager.RoleDevConfig;
@@ -38,8 +38,8 @@ class ItemRewardRoleDevelopStateTagUtil
                 t = t.GetItemJumpGroupConfig(e)?.ItemType;
                 if (1 === t || 2 === t)
                 {
-                    t = ItemRewardRoleDevelopStateTagUtil.pQp(e);
-                    t = ItemRewardRoleDevelopStateTagUtil.xu0(t);
+                    t = ItemRewardRoleDevelopStateTagUtil.LQp(e);
+                    t = ItemRewardRoleDevelopStateTagUtil.Nu0(t);
                     if (void 0 !== t) return t
                 }
                 t = a.GetDevelopRoleNeedItemCount(e);
@@ -53,7 +53,7 @@ class ItemRewardRoleDevelopStateTagUtil
         if (a && a.DevTargetRoleId)
             for (const r of e)
             {
-                var t = ItemRewardRoleDevelopStateTagUtil.vQp(r);
+                var t = ItemRewardRoleDevelopStateTagUtil.wQp(r);
                 void 0 !== t && r.SetRoleDevelopStateTagType(t)
             }
     }

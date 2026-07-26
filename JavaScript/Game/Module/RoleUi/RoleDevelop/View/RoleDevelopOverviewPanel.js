@@ -25,20 +25,21 @@ class RoleDevelopOverviewPanel extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.mVp = void 0;
-        this.SVp = void 0;
-        this.yVp = 0;
-        this.Acv = 0;
+        this.vVp = void 0;
+        this.RVp = void 0;
+        this.TVp = 0;
+        this.p6v = 0;
+        this.zCv = 0;
         this.Wpa = () =>
         {
             var e = ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId;
             e <= 0 || (ModelManager_1.ModelManager.RoleModel.IsRoleOwned(e) ? RoleController_1.RoleController.OpenRoleMainView(0, e) : 0 < (e = RoleDevelopUtil_1.RoleDevelopUtil.GetHotRoleGachaIds(e, !0)).length && GachaController_1.GachaController.OpenGachaView(e[0]))
         };
-        this.Je0 = () =>
+        this.it0 = () =>
         {
             const i = ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId;
             var e;
-            i <= 0 || !ModelManager_1.ModelManager.RoleModel.IsRoleOwned(i) || this.Ze0(i) && (e = {
+            i <= 0 || !ModelManager_1.ModelManager.RoleModel.IsRoleOwned(i) || this.rt0(i) && (e = {
                 AgentType: 0,
                 FinishCallback: (e, t) =>
                 {
@@ -50,47 +51,50 @@ class RoleDevelopOverviewPanel extends UiPanelBase_1.UiPanelBase
                 }
             }, ControllerHolder_1.ControllerHolder.RoleController.OpenRoleMainViewByParam(e))
         };
-        this.gVp = () => new RoleDevelopOverviewMaterialItem_1.RoleDevelopOverviewMaterialItem;
-        this.EVp = () => new RoleDevelopProjectPhantomSuitItem_1.RoleDevelopProjectPhantomSuitItem;
-        this.et0 = e =>
+        this.yVp = () => new RoleDevelopOverviewMaterialItem_1.RoleDevelopOverviewMaterialItem;
+        this.wVp = () => new RoleDevelopProjectPhantomSuitItem_1.RoleDevelopProjectPhantomSuitItem;
+        this.ot0 = e =>
         {
             var t = ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId;
             0 < t && RoleDevelopUtil_1.RoleDevelopUtil.HandleItemJump(t, e)
         };
-        this.tt0 = () =>
+        this.nt0 = () =>
         {
             var e = ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId;
             e <= 0 || (e = {
                 RoleId: e,
                 IsFromRoleDev: !0,
                 SuccessCallBack: this.eRm,
-                GetSelectedFetterGroupIdCallBack: this.MVp
-            }, UiManager_1.UiManager.OpenView("VisionRecommendView", e))
+                GetSelectedFetterGroupIdCallBack: this.LVp,
+                GetSelectedFirstVisionMonsterIdCallBack: this.v6v
+            }, UiManager_1.UiManager.OpenView("VisionNewRecommendView", e))
         };
         this.qdi = e =>
         {
-            var t = this.mVp?.GetLayoutItemList();
-            t && (this.Az0() !== t.length ? this.RefreshView() : this.mVp?.RefreshWithoutDataSync())
+            var t = this.vVp?.GetLayoutItemList();
+            t && (this.pJ0() !== t.length ? this.RefreshView() : this.vVp?.RefreshWithoutDataSync())
         };
-        this.it0 = () =>
+        this.st0 = () =>
         {
             ControllerHolder_1.ControllerHolder.RoleController.OpenRoleDevelopSelectTargetView(1)
         };
-        this.eRm = (e, t) =>
+        this.eRm = (e, t, i) =>
         {
-            this.yVp = t;
-            this.IVp(!0)
+            this.TVp = t;
+            this.p6v = i;
+            this.bVp(!0), ControllerHolder_1.ControllerHolder.RoleController.RequestUpdateDevelopTarget(e, 1, t, i)
         };
-        this.MVp = e => this.yVp
+        this.LVp = e => this.TVp;
+        this.v6v = e => this.p6v
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UISprite], [3, UE.UIButtonComponent], [4, UE.UIItem], [5, UE.UIButtonComponent], [6, UE.UIVerticalLayout], [7, UE.UIItem], [8, UE.UIButtonComponent], [9, UE.UIVerticalLayout], [10, UE.UIItem], [11, UE.UIButtonComponent], [12, UE.UIText], [13, UE.UIText], [14, UE.UIText], [15, UE.UIItem], [16, UE.UIItem]];
         this.BtnBindInfo = [[3;
 this.Wpa], [5;
-this.Je0], [8;
-this.tt0], [11;
-this.it0]]
+this.it0], [8;
+this.nt0], [11;
+this.st0]]
     }
     async OnBeforeStartAsync()
     {
@@ -98,8 +102,8 @@ this.it0]]
     }
     OnStart()
     {
-        this.mVp = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(6); this.gVp);
-        this.SVp = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(9); this.EVp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange; this.qdi)
+        this.vVp = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(6); this.yVp);
+        this.RVp = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(9); this.wVp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange; this.qdi)
     }
     OnBeforeDestroy()
     {
@@ -109,15 +113,15 @@ this.it0]]
     {
         var t, i, o, r, l;
         a = ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId;
-        n = 0 < a;
-        this.GetItem(0).SetUIActive(!n);
-        this.GetItem(1).SetUIActive(n), n && (n = ModelManager_1.ModelManager.RoleModel.IsRoleOwned(a); o = 0 < RoleDevelopUtil_1.RoleDevelopUtil.GetHotRoleGachaIds(a, !0).length; this.GetItem(16).SetUIActive(n || o), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(13), o && !n ? "RoleProject_GuideBookTitle02" : "RoleProject_GuideBookTitle01"); o = ModelManager_1.ModelManager.RoleDevelopModel.GetRoleDevelopData(a)) && (r = o.GetProjectData(); o = o.GetDevelopRoleData(); this.Acv !== a && (this.yVp = o.GetRecommendFetterGroupId(); this.Acv = a); n = n && this.Ze0(a); i = r.GetSkillPlanNeedItems(); l = this.Uz0(a)) && (t = RoleDevelopUtil_1.RoleDevelopUtil.BuildGroupItemDataByNeedItems(l, !0, !0, !0).map(e => (
+        s = 0 < a;
+        this.GetItem(0).SetUIActive(!s);
+        this.GetItem(1).SetUIActive(s), s && (s = ModelManager_1.ModelManager.RoleModel.IsRoleOwned(a); o = 0 < RoleDevelopUtil_1.RoleDevelopUtil.GetHotRoleGachaIds(a, !0).length; this.GetItem(16).SetUIActive(s || o), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(13), o && !s ? "RoleProject_GuideBookTitle02" : "RoleProject_GuideBookTitle01"); o = ModelManager_1.ModelManager.RoleDevelopModel.GetRoleDevelopData(a)) && (r = o.GetProjectData(); o = o.GetDevelopRoleData(); this.zCv !== a && (this.TVp = o.GetRecommendFetterGroupId(); this.p6v = o.GetRecommendFirstVisionMonsterId(); this.zCv = a); s = s && this.rt0(a); i = r.GetSkillPlanNeedItems(); l = this.vJ0(a)) && (t = RoleDevelopUtil_1.RoleDevelopUtil.BuildGroupItemDataByNeedItems(l, !0, !0, !0).map(e => (
         {
             GroupItem: e,
-            JumpCallback: this.et0
-        })); this.mVp?.RefreshByData(t); t = this.rt0(l); l = o.GetRoleLevel() >= r.GetRoleTargetLevel(); i = 0 === i.length; o = o.GetWeaponLevel() >= r.GetWeaponTargetLevel(); r = l && i && !n && o; l = this.GetText(12), r ? LguiUtil_1.LguiUtil.SetLocalTextNew(l, "RoleProject_ChoseRole_FinishTips") : t ? LguiUtil_1.LguiUtil.SetLocalTextNew(l, "RoleProject_ChoseRole_ItemTips02") : LguiUtil_1.LguiUtil.SetLocalTextNew(l, "RoleProject_GuideBookTitle00"); this.GetSprite(2).SetUIActive(t); this.GetItem(4).SetUIActive(n), n && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), "RoleProject_GuideBookTips01"), RoleDevelopUtil_1.RoleDevelopUtil.IsAnyProspectRole(a) ? this.GetItem(15).SetUIActive(!1) : (this.GetItem(15).SetUIActive(!0); this.IVp(e)))
+            JumpCallback: this.ot0
+        })); this.vVp?.RefreshByData(t); t = this.at0(l); l = o.GetRoleLevel() >= r.GetRoleTargetLevel(); i = 0 === i.length; o = o.GetWeaponLevel() >= r.GetWeaponTargetLevel(); r = l && i && !s && o; l = this.GetText(12), r ? LguiUtil_1.LguiUtil.SetLocalTextNew(l, "RoleProject_ChoseRole_FinishTips") : t ? LguiUtil_1.LguiUtil.SetLocalTextNew(l, "RoleProject_ChoseRole_ItemTips02") : LguiUtil_1.LguiUtil.SetLocalTextNew(l, "RoleProject_GuideBookTitle00"); this.GetSprite(2).SetUIActive(t); this.GetItem(4).SetUIActive(s), s && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(14), "RoleProject_GuideBookTips01"), RoleDevelopUtil_1.RoleDevelopUtil.IsAnyProspectRole(a) ? this.GetItem(15).SetUIActive(!1) : (this.GetItem(15).SetUIActive(!0); this.bVp(e)))
     }
-    rt0(e)
+    at0(e)
     {
         var t = new Map;
         for (const l of e) RoleDevelopUtil_1.RoleDevelopUtil.IsUnknownItem(l.ItemId) || t.set(l.ItemId, (t.get(l.ItemId) ?? 0) + l.Count);
@@ -127,29 +131,29 @@ this.it0]]
             if (r.GetItemCountByConfigId(i) < o) return !1;
         return !0
     }
-    Ze0(e)
+    rt0(e)
     {
         var t;
         e = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByRoleDataId(e);
         return !(e instanceof WeaponInstance_1.WeaponInstance) || (t = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevStaticConfig().WeaponQualityThreshold; e.GetItemConfig().QualityId < t)
     }
-    IVp(e)
+    bVp(e)
     {
         var t = ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId;
         t = ModelManager_1.ModelManager.RoleDevelopModel.GetRoleDevelopData(t);
-        t && (!e && 0 < this.SVp.GetDisplayGridNum() ? this.SVp?.RefreshWithoutDataSync() : (e = t.GetDevelopRoleData().GetRecommendPhantomSuits(this.yVp); this.SVp?.RefreshByData(e)))
+        t && (!e && 0 < this.RVp.GetDisplayGridNum() ? this.RVp?.RefreshWithoutDataSync() : (e = t.GetDevelopRoleData().GetRecommendPhantomSuits(this.TVp; this.p6v); this.RVp?.RefreshByData(e)))
     }
-    Az0()
+    pJ0()
     {
         var e = ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId;
-        return !(e <= 0) && (e = this.Uz0(e)) ? RoleDevelopUtil_1.RoleDevelopUtil.BuildGroupItemDataByNeedItems(e, !0, !0, !0).length : 0
+        return !(e <= 0) && (e = this.vJ0(e)) ? RoleDevelopUtil_1.RoleDevelopUtil.BuildGroupItemDataByNeedItems(e, !0, !0, !0).length : 0
     }
-    Uz0(e)
+    vJ0(e)
     {
         var t;
         i = ModelManager_1.ModelManager.RoleDevelopModel.GetRoleDevelopData(e);
         if (i) return i = i.GetProjectData();
-        e = ModelManager_1.ModelManager.RoleModel.IsRoleOwned(e) && this.Ze0(e);
+        e = ModelManager_1.ModelManager.RoleModel.IsRoleOwned(e) && this.rt0(e);
         t = [...i.GetRoleUpgradeNeedItems(), ...i.GetRoleBreachNeedItems(), ...i.GetSkillPlanNeedItems()], e || t.push(...i.GetWeaponUpgradeNeedItems(), ...i.GetWeaponBreachNeedItems()), t
     }
 }

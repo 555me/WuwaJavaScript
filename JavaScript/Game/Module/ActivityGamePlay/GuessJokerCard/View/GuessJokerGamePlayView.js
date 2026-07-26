@@ -99,7 +99,7 @@ class GuessJokerGamePlayView extends UiViewBase_1.UiViewBase
         {
             var e = [];
             for (const i of ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetPlayerPlayCardIdList()) e.push(...i.CardIdList);
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, "玩家出牌：" + e.join(","));
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 79, "玩家出牌：" + e.join(","));
             this.TLf?.(e)
         };
         this.xLf = () =>
@@ -291,7 +291,7 @@ this.QJu]]
         if (!i)
         {
             var t = this.GetItem(e);
-            if (!t) return void(Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "Item not found: " + e));
+            if (!t) return void(Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "Item not found: " + e));
             i = new LevelSequencePlayer_1.LevelSequencePlayer(t);
             this.TDg.set(e, i)
         }

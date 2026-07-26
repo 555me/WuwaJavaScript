@@ -96,7 +96,7 @@ class DangoAbyssModel extends ModelBase_1.ModelBase
     OnAbyssLikeNotify(e)
     {
         var t;
-        this.vyc ? (t = this.vyc.GetPlayerInfoByPlayerId(e.W5n)) ? (t.SetLikeCount(e.V0c); this.SetLikeRecord(e.A71)) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 27, "没有找到玩家数据") : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 27, "没有结算数据但是收到了喜欢通知")
+        this.vyc ? (t = this.vyc.GetPlayerInfoByPlayerId(e.W5n)) ? (t.SetLikeCount(e.V0c); this.SetLikeRecord(e.A71)) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 28, "没有找到玩家数据") : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 28, "没有结算数据但是收到了喜欢通知")
     }
     GetPlayerLikeCount(e)
     {
@@ -116,37 +116,37 @@ class DangoAbyssModel extends ModelBase_1.ModelBase
     {
         var t = this.GetCurrentOpenAbyssActivityData();
         if (t) return t.GetRoleDataById(e);
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 27, "当前深渊团子没有开启")
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 28, "当前深渊团子没有开启")
     }
     GetAbyssUnLockState(e)
     {
         var t = this.GetCurrentOpenAbyssActivityData();
-        return t ? t.GetAbyssChallengeDataById(e).GetIfUnlock() : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 27, "当前深渊团子没有开启"), !1)
+        return t ? t.GetAbyssChallengeDataById(e).GetIfUnlock() : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 28, "当前深渊团子没有开启"), !1)
     }
     GetAbyssMaxProgress(e)
     {
         var t = this.GetCurrentOpenAbyssActivityData();
-        return t ? t.GetAbyssChallengeDataById(e).GetMaxProgress() : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 27, "当前深渊团子没有开启"), 0)
+        return t ? t.GetAbyssChallengeDataById(e).GetMaxProgress() : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 28, "当前深渊团子没有开启"), 0)
     }
     GetAbyssTimeLimitState(e)
     {
         var t = this.GetCurrentOpenAbyssActivityData();
-        return t ? t.GetAbyssChallengeDataById(e).GetOverUnlockTime() : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 27, "当前深渊团子没有开启"), !1)
+        return t ? t.GetAbyssChallengeDataById(e).GetOverUnlockTime() : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 28, "当前深渊团子没有开启"), !1)
     }
     GetAbyssConditionFinishState(e)
     {
         var t = this.GetCurrentOpenAbyssActivityData();
-        return t ? t.GetAbyssChallengeDataById(e).GetConditionFinishState() : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 27, "当前深渊团子没有开启"), !1)
+        return t ? t.GetAbyssChallengeDataById(e).GetConditionFinishState() : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 28, "当前深渊团子没有开启"), !1)
     }
     GetAbyssUnlockTimeText(e)
     {
         var t = this.GetCurrentOpenAbyssActivityData();
-        return t ? t.GetAbyssChallengeDataById(e).GetLeftTimeText() : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 27, "当前深渊团子没有开启"), "")
+        return t ? t.GetAbyssChallengeDataById(e).GetLeftTimeText() : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 28, "当前深渊团子没有开启"), "")
     }
     GetAbyssPreChallengeFinishState(e)
     {
         var t = this.GetCurrentOpenAbyssActivityData();
-        return t ? t.GetPreChallengeFinishState(e) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 27, "当前深渊团子没有开启"), !1)
+        return t ? t.GetPreChallengeFinishState(e) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 28, "当前深渊团子没有开启"), !1)
     }
     CheckIsSelf(e)
     {
@@ -554,7 +554,7 @@ class DangoAbyssModel extends ModelBase_1.ModelBase
     {
         let r = [...ModelManager_1.ModelManager.DangoAbyssModel.GetDangoAbyssRoleData(e.DangoId).GetEquipItems()];
         var a = e.SlotIndex;
-        return 2 === t || 6 === t || 7 === t ? r[a] = e.IncId : 4 === t || 5 === t ? r = this._Nc(r, e.IncId, a) : 3 === t ? r[a] = 0 : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 75, "非法的插件装备状态", ["dangoId", e.DangoId], ["state", t]), r
+        return 2 === t || 6 === t || 7 === t ? r[a] = e.IncId : 4 === t || 5 === t ? r = this._Nc(r, e.IncId, a) : 3 === t ? r[a] = 0 : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 76, "非法的插件装备状态", ["dangoId", e.DangoId], ["state", t]), r
     }
     GetPluginItemIncIdBySlotIndex(e, t)
     {

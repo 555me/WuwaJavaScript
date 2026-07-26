@@ -50,7 +50,7 @@ class ActivityDailyAdventureData extends ActivityData_1.ActivityBaseData
                     r.CurrentProgress = n.lMs;
                     r.TargetProgress = n.j6n;
                     r.TaskState = exports.rewardStateResolver[n.H6n];
-                    this.XNe.set(n.s5n, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 37, "[日常探险活动] 任务信息打印", ["TaskId", n.s5n], ["State", r.TaskState])
+                    this.XNe.set(n.s5n, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 38, "[日常探险活动] 任务信息打印", ["TaskId", n.s5n], ["State", r.TaskState])
                 }
                 for (const a of this.QNe.values())
                 {
@@ -59,7 +59,7 @@ class ActivityDailyAdventureData extends ActivityData_1.ActivityBaseData
                 }
             }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "[日常探险活动] 活动数据未找到", ["ActivityId";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 38, "[日常探险活动] 活动数据未找到", ["ActivityId";
 this.Id])
     }
     $Ne(t)
@@ -68,7 +68,7 @@ this.Id])
         for (const r of t)
         {
             var e = ConfigManager_1.ConfigManager.ActivityDailyAdventureConfig.GetDailyAdventurePointConfig(r);
-            i = (e || Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "[日常探险活动] 积分奖励数据不存在", ["Id", r]), new ActivityDailyAdventureDefine_1.DailyAdventureRewardData);
+            i = (e || Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 38, "[日常探险活动] 积分奖励数据不存在", ["Id", r]), new ActivityDailyAdventureDefine_1.DailyAdventureRewardData);
             i.RewardId = r;
             i.Point = e.NeedPt;
             this.QNe.set(r, i)

@@ -53,11 +53,11 @@ class LogController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return Net_1.Net.Register(17142; this.SLn), !0
+        return Net_1.Net.Register(24229; this.SLn), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(17142), !0
+        return Net_1.Net.UnRegister(24229), !0
     }
     static qfr(o)
     {
@@ -66,38 +66,38 @@ class LogController extends ControllerBase_1.ControllerBase
     }
     static LogBattleStartPush(o; e = !1)
     {
-        LOG_SWITCH && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 28, "日志上报-开始战斗日志", ["内容", o]), e ? this.qfr(o) : LogReportController_1.LogReportController.LogReport(o)
+        LOG_SWITCH && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 29, "日志上报-开始战斗日志", ["内容", o]), e ? this.qfr(o) : LogReportController_1.LogReportController.LogReport(o)
     }
     static LogBattleEndPush(o; e = !1)
     {
-        LOG_SWITCH && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 28, "日志上报-战斗结算日志", ["内容", o]), e ? this.qfr(o) : LogReportController_1.LogReportController.LogReport(o)
+        LOG_SWITCH && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 29, "日志上报-战斗结算日志", ["内容", o]), e ? this.qfr(o) : LogReportController_1.LogReportController.LogReport(o)
     }
     static LogSingleCharacterStatusPush(o; e = !1)
     {
-        LOG_SWITCH && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 28, "日志上报-单个角色日志", ["内容", o]), e ? this.qfr(o) : LogReportController_1.LogReportController.LogReport(o)
+        LOG_SWITCH && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 29, "日志上报-单个角色日志", ["内容", o]), e ? this.qfr(o) : LogReportController_1.LogReportController.LogReport(o)
     }
     static LogSingleMonsterStatusPush(o; e = !1)
     {
-        LOG_SWITCH && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 28, "日志上报-单个怪物日志", ["内容", o]), e ? this.qfr(o) : LogReportController_1.LogReportController.LogReport(o)
+        LOG_SWITCH && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 29, "日志上报-单个怪物日志", ["内容", o]), e ? this.qfr(o) : LogReportController_1.LogReportController.LogReport(o)
     }
     static LogCharacterDeathPush(o, e; t = !1)
     {
         var r;
         l = new LogReportDefine_1.DeathRecord;
         l.i_area_id = ModelManager_1.ModelManager.AreaModel.AreaInfo.AreaId;
-        l.i_area_level = ModelManager_1.ModelManager.AreaModel.AreaInfo.Level, Global_1.Global.BaseCharacter ? (r = Global_1.Global.BaseCharacter.D_K2_GetActorLocation(); l.f_x = r.X; l.f_y = r.Y; l.f_z = r.Z; l.i_death_reason = e; l.i_death_role_id = o, LOG_SWITCH && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 28, "日志上报-单机大世界死亡", ["内容", l]), t ? this.qfr(l) : LogReportController_1.LogReportController.LogReport(l)) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 4, "日志上报-单机大世界死亡，当前不存在Global.BaseCharacter", ["roleId", o])
+        l.i_area_level = ModelManager_1.ModelManager.AreaModel.AreaInfo.Level, Global_1.Global.BaseCharacter ? (r = Global_1.Global.BaseCharacter.D_K2_GetActorLocation(); l.f_x = r.X; l.f_y = r.Y; l.f_z = r.Z; l.i_death_reason = e; l.i_death_role_id = o, LOG_SWITCH && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 29, "日志上报-单机大世界死亡", ["内容", l]), t ? this.qfr(l) : LogReportController_1.LogReportController.LogReport(l)) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 4, "日志上报-单机大世界死亡，当前不存在Global.BaseCharacter", ["roleId", o])
     }
     static LogRoleSkillReportPush(o, e; t = !1)
     {
-        o.s_reports = Json_1.Json.Stringify(e), LOG_SWITCH && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 28, "日志上报-角色技能日志", ["内容", o.s_reports]), t ? this.qfr(o) : LogReportController_1.LogReportController.LogReport(o)
+        o.s_reports = Json_1.Json.Stringify(e), LOG_SWITCH && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 29, "日志上报-角色技能日志", ["内容", o.s_reports]), t ? this.qfr(o) : LogReportController_1.LogReportController.LogReport(o)
     }
     static LogMonsterSkillReportPush(o, e; t = !1)
     {
-        o.s_reports = Json_1.Json.Stringify(e), LOG_SWITCH && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 28, "日志上报-怪物技能日志", ["内容", o.s_reports]), t ? this.qfr(o) : LogReportController_1.LogReportController.LogReport(o)
+        o.s_reports = Json_1.Json.Stringify(e), LOG_SWITCH && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 29, "日志上报-怪物技能日志", ["内容", o.s_reports]), t ? this.qfr(o) : LogReportController_1.LogReportController.LogReport(o)
     }
     static LogDoubleBallReport(o, e; t = !1)
     {
-        o.s_reports = Json_1.Json.Stringify(Array.from(e.values())), LOG_SWITCH && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 28, "日志上报-协奏作用日志", ["内容", o]), t ? this.qfr(o) : LogReportController_1.LogReportController.LogReport(o)
+        o.s_reports = Json_1.Json.Stringify(Array.from(e.values())), LOG_SWITCH && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 29, "日志上报-协奏作用日志", ["内容", o]), t ? this.qfr(o) : LogReportController_1.LogReportController.LogReport(o)
     }
     static LogTriggerBuffDamagePush(o)
     {
@@ -108,23 +108,23 @@ class LogController extends ControllerBase_1.ControllerBase
         e.f_player_pos_x = o.Location.X.toFixed(2);
         e.f_player_pos_y = o.Location.Y.toFixed(2);
         e.f_player_pos_z = o.Location.Z.toFixed(2);
-        e.i_damage = o.Damage.toString(), LOG_SWITCH && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 35, "日志上报-地形机关buff伤害日志", ["内容", e]), LogReportController_1.LogReportController.LogReport(e)
+        e.i_damage = o.Damage.toString(), LOG_SWITCH && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 36, "日志上报-地形机关buff伤害日志", ["内容", e]), LogReportController_1.LogReportController.LogReport(e)
     }
     static LogElevatorUsedPush(o)
     {
-        LOG_SWITCH && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 35, "日志上报-电梯使用日志", ["内容", o]), LogReportController_1.LogReportController.LogReport(o)
+        LOG_SWITCH && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 36, "日志上报-电梯使用日志", ["内容", o]), LogReportController_1.LogReportController.LogReport(o)
     }
     static LogInstFightStartPush(o)
     {
-        LOG_SWITCH && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 28, "日志上报-副本开始日志", ["内容", o]), LogReportController_1.LogReportController.LogReport(o)
+        LOG_SWITCH && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 29, "日志上报-副本开始日志", ["内容", o]), LogReportController_1.LogReportController.LogReport(o)
     }
     static LogInstFightEndPush(o)
     {
-        LOG_SWITCH && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 28, "日志上报-副本结束日志", ["内容", o]), LogReportController_1.LogReportController.LogReport(o)
+        LOG_SWITCH && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 29, "日志上报-副本结束日志", ["内容", o]), LogReportController_1.LogReportController.LogReport(o)
     }
     static LogRoleDevPush(o)
     {
-        LOG_SWITCH && Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 88, "日志上报-角色培养计划日志", ["内容", o]), LogReportController_1.LogReportController.LogReport(o)
+        LOG_SWITCH && Log_1.Log.CheckDebug() && Log_1.Log.Debug("RoleDev", 89, "日志上报-角色培养计划日志", ["内容", o]), LogReportController_1.LogReportController.LogReport(o)
     }
     static SetCurrentUploadLogId(o)
     {
@@ -180,15 +180,15 @@ Buff信息: ${n?.GetAllBuffs().map(o=>`${o.Id} ${o.Handle} `+o.StackCount+(o.IsA
 Tag信息: ` + t?.TagContainer.GetExactTagsDebugString().replace(/\n/g, ",").replace(/\s/g, ""))
         }), g += `
 ***********
-战斗协议信息: MessagePackDataLength: ${ModelManager_1.ModelManager.CombatMessageModel.MessagePack.R5n.length}, SystemNowSeconds: ${Time_1.Time.SystemNowSeconds}, CombatMessageSendLastTime: ` + ModelManager_1.ModelManager.CombatMessageModel.CombatMessageSendLastTime, o && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 28, `本地打印关键信息快照:
+战斗协议信息: MessagePackDataLength: ${ModelManager_1.ModelManager.CombatMessageModel.MessagePack.R5n.length}, SystemNowSeconds: ${Time_1.Time.SystemNowSeconds}, CombatMessageSendLastTime: ` + ModelManager_1.ModelManager.CombatMessageModel.CombatMessageSendLastTime, o && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 29, `本地打印关键信息快照:
 ` + g), g
     }
     static RequestOutputDebugInfo()
     {
         var o = new Protocol_1.Aki.Protocol.Debug.FZn;
-        o.GKn = LogController.OutputDebugInfo(), Net_1.Net.Call(20197, o; o =>
+        o.GKn = LogController.OutputDebugInfo(), Net_1.Net.Call(16223, o; o =>
         {
-            o && Log_1.Log.CheckInfo() && Log_1.Log.Info("Log", 37, "[Debug]服务器端战斗状态信息打印")
+            o && Log_1.Log.CheckInfo() && Log_1.Log.Info("Log", 38, "[Debug]服务器端战斗状态信息打印")
         })
     }
 }(exports.LogController = LogController).Gfr = TickSystem_1.TickSystem.InvalidId;

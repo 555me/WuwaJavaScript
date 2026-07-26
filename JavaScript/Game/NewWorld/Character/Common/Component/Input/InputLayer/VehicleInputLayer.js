@@ -34,7 +34,7 @@ class VehicleInputLayer extends InputLayer_1.InputLayer
             this.Aia = n.AddComponentByClass(s, !1, MathUtils_1.MathUtils.DefaultTransform, !1);
             this.Aia.OwnerActor = n;
             this.xBu = this.Aia
-        }) : Log_1.Log.CheckError() && Log_1.Log.Error("Input", 67, "[VehicleInputLayer]加载BpInput失败", ["Role";
+        }) : Log_1.Log.CheckError() && Log_1.Log.Error("Input", 68, "[VehicleInputLayer]加载BpInput失败", ["Role";
 n.GetName()]))
     }
     Clear()

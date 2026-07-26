@@ -17,7 +17,7 @@ class FormationOnlineItem extends UiPanelBase_1.UiPanelBase
         super();
         this.fht = void 0;
         this.pht = void 0;
-        this.RA0 = void 0;
+        this.oU0 = void 0;
         this.vht = !1;
         this.Mht = !1;
         this.Eht = !1;
@@ -63,13 +63,13 @@ class FormationOnlineItem extends UiPanelBase_1.UiPanelBase
     }
     RefreshThirdPartyItem(t)
     {
-        this.InAsyncLoading() ? this.RA0 = t : (this.RA0 = t; this.LA0(t); this.sPa(t); this.fht && this.Erh(this.fht))
+        this.InAsyncLoading() ? this.oU0 = t : (this.oU0 = t; this.nU0(t); this.sPa(t); this.fht && this.Erh(this.fht))
     }
     sPa(t)
     {
         ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() ? (t = "" !== t; this.GetItem(5)?.SetUIActive(!t)) : this.GetItem(5)?.SetUIActive(!1)
     }
-    async LA0(t)
+    async nU0(t)
     {
         ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() ? (t = "" !== t; this.GetTexture(4)?.SetUIActive(t); t = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyLogoTexturePath("36"); this.SetTextureByPath(t; this.GetTexture(4)), await Promise.resolve()) : this.GetTexture(4)?.SetUIActive(!1)
     }
@@ -85,7 +85,7 @@ class FormationOnlineItem extends UiPanelBase_1.UiPanelBase
     yht()
     {
         void 0 !== this.fht && (this.SetNameText(this.fht); this.fht = void 0);
-        this.pht && (this.SetOnlineNumber(this.pht); this.pht = void 0), void 0 !== this.RA0 && (this.RefreshThirdPartyItem(this.RA0); this.RA0 = void 0);
+        this.pht && (this.SetOnlineNumber(this.pht); this.pht = void 0), void 0 !== this.oU0 && (this.RefreshThirdPartyItem(this.oU0); this.oU0 = void 0);
         this.GetItem(0).SetUIActive(this.Mht);
         this.Iht(this.Eht);
         this.SetIsGrayByOtherControl(this.vht)

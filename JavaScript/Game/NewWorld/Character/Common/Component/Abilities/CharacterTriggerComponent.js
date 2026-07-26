@@ -27,7 +27,7 @@ TriggerType_1 = require("./Trigger/TriggerType");
 function checkRoleAttr(e, t, r, n)
 {
     var o = (e?.GetComponent(187))?.GetCurrentValue(r);
-    return o ? 0 === t ? o < n ? 1 : 0 : 1 === t ? o === n ? 1 : 0 : 2 === t && n < o ? 1 : 0 : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 85, "被动获取不到属性", ["owner", e?.Id], ["attrId", r]), 0)
+    return o ? 0 === t ? o < n ? 1 : 0 : 1 === t ? o === n ? 1 : 0 : 2 === t && n < o ? 1 : 0 : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 86, "被动获取不到属性", ["owner", e?.Id], ["attrId", r]), 0)
 }
 const builtinFunc = {
     GetTags: e =>
@@ -112,7 +112,7 @@ const builtinFunc = {
         for (const i of o) 1 === t && i.Entity?.GetComponent(0).GetPlayerId() !== a || i.Entity?.GetComponent(222)?.HasTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(r)) && n++;
         return n
     },
-    GetArrayElement: (e, t) => 0 <= t && t < e.length ? e[t] : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 85, "被动获取数组元素异常index不合法", ["index", t], ["array", e]), 0)
+    GetArrayElement: (e, t) => 0 <= t && t < e.length ? e[t] : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 86, "被动获取数组元素异常index不合法", ["index", t], ["array", e]), 0)
 };
 let triggerHandleCounter = 0;
 CharacterTriggerComponent = class CharacterTriggerComponent extends EntityComponent_1.EntityComponent
@@ -157,11 +157,11 @@ CharacterTriggerComponent = class CharacterTriggerComponent extends EntityCompon
     }
     AddTrigger(t, e, r)
     {
-        if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 19, "添加Trigger失败，找不到对应配置", ["owner";
+        if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "添加Trigger失败，找不到对应配置", ["owner";
 this.Entity.Id]), TriggerType_1.INVALID_TRIGGER_HANDLE;
         var n = TriggerType_1.ETriggerEvent[t.Type];
         n = Trigger_1.Trigger.GetClass(n);
-        if (void 0 === n) return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 19, "添加Trigger失败, 找不到对应的Trigger类型或客户端未作实现", ["owner";
+        if (void 0 === n) return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "添加Trigger失败, 找不到对应的Trigger类型或客户端未作实现", ["owner";
 this.Entity.Id], ["triggerType", t.Type]), TriggerType_1.INVALID_TRIGGER_HANDLE;
         var o = triggerHandleCounter++;
         try
@@ -172,8 +172,8 @@ this.Entity.Id], ["triggerType", t.Type]), TriggerType_1.INVALID_TRIGGER_HANDLE;
         }
         catch (e)
         {
-            return e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Battle", 19, "创建Trigger实例失败", e, ["owner";
-this.Entity.Id], ["triggerType", t.Type], ["formula", t.Formula], ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 19, "创建Trigger实例失败", ["owner";
+            return e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Battle", 20, "创建Trigger实例失败", e, ["owner";
+this.Entity.Id], ["triggerType", t.Type], ["formula", t.Formula], ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "创建Trigger实例失败", ["owner";
 this.Entity.Id], ["triggerType", t.Type], ["formula", t.Formula], ["error", e]), TriggerType_1.INVALID_TRIGGER_HANDLE
         }
         return o

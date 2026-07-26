@@ -16,7 +16,7 @@ class RedDotRhythmShipTimeLimitTask extends RedDotBase_1.RedDotBase
     }
     OnCheck(e)
     {
-        return ModelManager_1.ModelManager.RhythmShipModel.GetCanTaskGetReward(Protocol_1.Aki.Protocol._eC.zx0)
+        return ModelManager_1.ModelManager.RhythmShipModel.GetCanTaskGetReward(Protocol_1.Aki.Protocol._eC.UB0)
     }
 }
 exports.RedDotRhythmShipTimeLimitTask = RedDotRhythmShipTimeLimitTask;

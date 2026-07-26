@@ -92,8 +92,8 @@ class MenuDetailPopView extends UiViewBase_1.UiViewBase
             for (let i = 0; i < t.ItemList.length; i++) this.x5e[i]?.RefreshByData(t.ItemList[i]);
             this.GetItem(1).SetUIActive(!0)
         }
-        else e ? (this.pHC?.RefreshByData(t.ItemList[0]), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), t.ItemList[0].Title), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 95, "设置弹窗刷新-宽视频", ["Item.Title", t.ItemList?.at(0)?.Title])) : this.EnC?.RefreshByData(t.ItemList[0]);
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 95, "设置弹窗刷新", ["isMulti", i], ["isFirstWideVideo", e], ["WideVideoTitle", t.ItemList?.at(0)?.Title])
+        else e ? (this.pHC?.RefreshByData(t.ItemList[0]), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), t.ItemList[0].Title), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 96, "设置弹窗刷新-宽视频", ["Item.Title", t.ItemList?.at(0)?.Title])) : this.EnC?.RefreshByData(t.ItemList[0]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 96, "设置弹窗刷新", ["isMulti", i], ["isFirstWideVideo", e], ["WideVideoTitle", t.ItemList?.at(0)?.Title])
     }
     InC(i)
     {

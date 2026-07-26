@@ -82,7 +82,7 @@ class GameModeModel extends ModelBase_1.ModelBase
         this.S5u = new Map;
         this.P5u = new Map;
         this.aOd = void 0;
-        this.X80 = void 0;
+        this.q70 = void 0;
         this.nEr = 0;
         this.IsSameMapTraveling = !1;
         this.LoadWorldProfiler = new LogProfiler_1.LogProfiler("加载世界");
@@ -123,7 +123,7 @@ class GameModeModel extends ModelBase_1.ModelBase
         this.Dbn = void 0;
         this.MEr = void 0;
         this.U$_ = void 0;
-        this.Y80 = void 0;
+        this.G70 = void 0;
         this.SEr = !1;
         this.A3u = GameMode_1.ELoadMapMode.ClientTravel;
         this.O5u = !1;
@@ -447,11 +447,11 @@ this.OMr?.size]), !1)
     }
     get PlayFlowPb()
     {
-        return this.X80
+        return this.q70
     }
     set PlayFlowPb(e)
     {
-        this.X80 = e
+        this.q70 = e
     }
     CreateShapedStreamingSource(e = 100; t = 1)
     {
@@ -477,11 +477,11 @@ this.OMr?.size]), !1)
     ScaleStreamingSource(e, t)
     {
         var i;
-        !Info_1.Info.IsLowMemoryDevice && 1 === e || (i = this.S5u.get(e)) && i === t || (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 60, "缩放流送源", ["Type", e], ["Scale", t]); this.S5u.set(e, t); this.M5u())
+        !Info_1.Info.IsLowMemoryDevice && 1 === e || (i = this.S5u.get(e)) && i === t || (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 61, "缩放流送源", ["Type", e], ["Scale", t]); this.S5u.set(e, t); this.M5u())
     }
     CleanScaleStreamingSource(e)
     {
-        (Info_1.Info.IsLowMemoryDevice || 1 !== e) && this.S5u.delete(e) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 60, "清理缩放流送源", ["Type", e]); this.M5u(!0))
+        (Info_1.Info.IsLowMemoryDevice || 1 !== e) && this.S5u.delete(e) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 61, "清理缩放流送源", ["Type", e]); this.M5u(!0))
     }
     E5u()
     {
@@ -501,22 +501,22 @@ this.OMr?.size]), !1)
                 if (0 < this.S5u.size)
                 {
                     var s = this.E5u();
-                    o = (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 60, "更新流送源缩放", ["Scale", s]), i.Shapes.Num());
+                    o = (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 61, "更新流送源缩放", ["Scale", s]), i.Shapes.Num());
                     let e = void 0;
                     t = void 0;
                     0 < o && (e = i.Shapes.Get(0)), 1 < o && (t = i.Shapes.Get(1)), e ? e.LoadingRangeScale = s : (e = new UE.StreamingSourceShape(!0, s, 0, !1, 360, void 0, void 0), i.Shapes.Add(e)), t || (t = new UE.StreamingSourceShape(!1, 1, ResourceSystem_1.STREAMING_SOURCE_RADIUS, !1, 360, void 0, void 0), i.Shapes.Add(t))
                 }
-            else Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 60, "重置流送源缩放"), i.Shapes.Empty()
+            else Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 61, "重置流送源缩放"), i.Shapes.Empty()
         }
     }
     DisableHLODStreaming(e; t = 0)
     {
         var i = this.P5u.get(e);
-        void 0 !== i && i === t || (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 60, "禁用流送HLOD", ["Type", e], ["Level", t]); this.P5u.set(e, t); this.x5u())
+        void 0 !== i && i === t || (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 61, "禁用流送HLOD", ["Type", e], ["Level", t]); this.P5u.set(e, t); this.x5u())
     }
     EnableHLODStreaming(e)
     {
-        this.P5u.delete(e) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 60, "开启流送HLOD", ["Type", e]); this.x5u(!0))
+        this.P5u.delete(e) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 61, "开启流送HLOD", ["Type", e]); this.x5u(!0))
     }
     CHd()
     {
@@ -543,13 +543,13 @@ this.OMr?.size]), !1)
                 e = this.CHd();
                 if (1 < e)
                 {
-                    Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 60, "重置HLOD流送", ["Level", e]);
+                    Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 61, "重置HLOD流送", ["Level", e]);
                     for (const o of WorldDefine_1.firstHLODGridNames) i.delete(o);
                     for (const r of WorldDefine_1.secondHLODGridNames) i.delete(r)
                 }
                 else
                 {
-                    Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 60, "更新HLOD流送", ["Level", e]);
+                    Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 61, "更新HLOD流送", ["Level", e]);
                     for (const h of WorldDefine_1.secondHLODGridNames) i.add(h);
                     if (1 === e)
                         for (const n of WorldDefine_1.firstHLODGridNames) i.delete(n);
@@ -558,7 +558,7 @@ this.OMr?.size]), !1)
                 }
                 t.TargetGrids.Empty();
                 for (const d of i) t.TargetGrids.Add(d);
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 60, "更新HLOD流送", ["Enabled";
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 61, "更新HLOD流送", ["Enabled";
 0 === this.P5u.size])
             }
         }
@@ -611,7 +611,7 @@ this.BornRotator], ["TargetGrids", t.join(", ")])
     }
     AddDataLayer(e)
     {
-        return this.DataLayerSet.has(e) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 29, "[GameModeModel.AddDataLayer] 重复添加DataLayer。", ["Path", e]), !1) : (this.DataLayerSet.add(e), !0)
+        return this.DataLayerSet.has(e) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 30, "[GameModeModel.AddDataLayer] 重复添加DataLayer。", ["Path", e]), !1) : (this.DataLayerSet.add(e), !0)
     }
     RemoveDataLayer(e)
     {
@@ -699,7 +699,7 @@ this.BornRotator], ["TargetGrids", t.join(", ")])
     }
     get PlayFlowEndPromise()
     {
-        return this.Y80
+        return this.G70
     }
     get RenderAssetDone()
     {
@@ -715,7 +715,7 @@ this.BornRotator], ["TargetGrids", t.join(", ")])
     }
     set LoadMapMode(e)
     {
-        e >= GameMode_1.ELoadMapMode.Max || e < GameMode_1.ELoadMapMode.ClientTravel || !Number.isInteger(e) ? (Log_1.Log.CheckError() && Log_1.Log.Error("World", 72, "f.副本.xlsx表AkiMapSource Sheet 填错LoadMapMode值", ["loadMapMode", e], ["MapPath";
+        e >= GameMode_1.ELoadMapMode.Max || e < GameMode_1.ELoadMapMode.ClientTravel || !Number.isInteger(e) ? (Log_1.Log.CheckError() && Log_1.Log.Error("World", 73, "f.副本.xlsx表AkiMapSource Sheet 填错LoadMapMode值", ["loadMapMode", e], ["MapPath";
 this.MapPath]); this.A3u = GameMode_1.ELoadMapMode.ClientTravel) : this.A3u = e
     }
     get ForceClientTravel()
@@ -748,7 +748,7 @@ this.MapPath]); this.A3u = GameMode_1.ELoadMapMode.ClientTravel) : this.A3u = e
         this.MEr = new GameModePromise_1.GameModePromise;
         this.U$_ = new GameModePromise_1.GameModePromise;
         this.gEr = new GameModePromise_1.GameModePromise;
-        this.Y80 = new GameModePromise_1.GameModePromise
+        this.G70 = new GameModePromise_1.GameModePromise
     }
     ResetPromise()
     {
@@ -762,7 +762,7 @@ this.MapPath]); this.A3u = GameMode_1.ELoadMapMode.ClientTravel) : this.A3u = e
         this.MEr = void 0;
         this.U$_ = void 0;
         this.gEr = void 0;
-        this.Y80 = void 0
+        this.G70 = void 0
     }
     CreateChangeModePromise()
     {

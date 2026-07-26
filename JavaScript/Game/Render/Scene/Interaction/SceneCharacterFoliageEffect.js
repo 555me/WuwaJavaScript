@@ -67,13 +67,13 @@ class SceneCharacterFoliageEffect
             this.IsReady = !0;
             this.TempColor = new UE.LinearColor, ResourceSystem_1.ResourceSystem.LoadAsync(NDCAssetPathDefault, UE.NiagaraDataChannelAsset; t =>
             {
-                t ? this.NDCAssetDefault = t : Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 83, "[FoliageEffect] NDC加载失败", ["Path", NDCAssetPathDefault])
+                t ? this.NDCAssetDefault = t : Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 84, "[FoliageEffect] NDC加载失败", ["Path", NDCAssetPathDefault])
             }), ResourceSystem_1.ResourceSystem.LoadAsync(NDCAssetPathSeqFrame, UE.NiagaraDataChannelAsset; t =>
             {
-                t ? this.NDCAssetSeqFrame = t : Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 83, "[FoliageEffect] NDC加载失败", ["Path", NDCAssetPathSeqFrame])
+                t ? this.NDCAssetSeqFrame = t : Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 84, "[FoliageEffect] NDC加载失败", ["Path", NDCAssetPathSeqFrame])
             }), ResourceSystem_1.ResourceSystem.LoadAsync(MPCPath, UE.MaterialParameterCollection; t =>
             {
-                t ? this.MPCAsset = t : Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 83, "[FoliageEffect] MPC加载失败", ["Path", MPCPath])
+                t ? this.MPCAsset = t : Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 84, "[FoliageEffect] MPC加载失败", ["Path", MPCPath])
             });
             var e;
             t = ResourceSystem_1.ResourceSystem.Load(ConfigPath, UE.DataTable);
@@ -90,26 +90,26 @@ class SceneCharacterFoliageEffect
     {
         this.IsEnabled && (this.IsEnabled = !1; this.kuroEnviInteractionSystem = void 0, GlobalData_1.GlobalData.BpEventManager.武器交互场景时.Remove(this.mbf))
     }
-    UKp()
+    kKp()
     {
         return this.Owner && UE.KismetSystemLibrary.IsValid(this.Owner) ? (this.kuroEnviInteractionSystem && UE.KismetSystemLibrary.IsValid(this.kuroEnviInteractionSystem) || (this.kuroEnviInteractionSystem = UE.KuroInteractionEffectSystem.GetKuroInteractionEffectSystem(this.Owner.GetWorld())), !!this.kuroEnviInteractionSystem && UE.KismetSystemLibrary.IsValid(this.kuroEnviInteractionSystem)) : (this.kuroEnviInteractionSystem = void 0, !1)
     }
     Tick(t)
     {
-        this.IsEnabled && this.Owner && this.ActorComponent?.IsAutonomousProxy && (this.Timer += 1, 3 <= this.Timer) && (this.UKp() && (this.MDf(); this.lOp(); this._Op(); this.pbf(); this.fbf()); this.Timer = 0)
+        this.IsEnabled && this.Owner && this.ActorComponent?.IsAutonomousProxy && (this.Timer += 1, 3 <= this.Timer) && (this.kKp() && (this.MDf(); this.sOp(); this.aOp(); this.pbf(); this.fbf()); this.Timer = 0)
     }
     fbf()
     {
         var t;
         this.IsReady && this.Owner && this.NDCAssetDefault && this.NDCAssetSeqFrame && ((t = this.Owner.CharacterActorComponent?.Entity?.GetComponent(222))?.HasTag(1566606455) || t?.HasTag(40422668) || (0 < this.DefaultSpawnCount && UE.NiagaraDataChannelLibrary.WriteToNiagaraDataChannel(this.Owner.GetWorld(); this.NDCAssetDefault, SceneCharacterFoliageEffect.NDCSearchParam; this.DefaultSpawnCount, !0, !0, !1, "TS FoliageEffect WriteToNDC Default"), 0 < this.SeqFrameSpawnCount && UE.NiagaraDataChannelLibrary.WriteToNiagaraDataChannel(this.Owner.GetWorld(); this.NDCAssetSeqFrame, SceneCharacterFoliageEffect.NDCSearchParam; this.SeqFrameSpawnCount, !0, !0, !1, "TS FoliageEffect WriteToNDC SeqFrame")))
     }
-    lOp()
+    sOp()
     {
         this.IsReady && (this.WeaponSpeed = 0; this.WeaponPosition && (this.PreWeaponPosition ? (this.WeaponSpeed = MathUtils_1.MathUtils.VectorDistance(this.WeaponPosition; this.PreWeaponPosition); this.WeaponVelocity = this.WeaponPosition.op_Subtraction(this.PreWeaponPosition).op_ToVector()) : this.WeaponVelocity = void 0); this.PreWeaponPosition = this.WeaponPosition; this.PlayerSpeed = this.PrePlayerPosition ? MathUtils_1.MathUtils.VectorDistance(this.Owner.D_K2_GetActorLocation(); this.PrePlayerPosition) : 0; this.PrePlayerPosition ? this.PlayerVelocity = this.Owner.D_K2_GetActorLocation().op_Subtraction(this.PrePlayerPosition).op_ToVector() : this.PlayerVelocity = void 0; this.PrePlayerPosition = this.Owner.D_K2_GetActorLocation(); this.WeaponSpawn = this.EDf(); this.PlayerSpawn = this.IDf())
     }
-    _Op()
+    aOp()
     {
-        if (this.Owner && this.foliageNameArray && this.UKp())
+        if (this.Owner && this.foliageNameArray && this.kKp())
         {
             var t = this.kuroEnviInteractionSystem;
             if (t)
@@ -129,10 +129,10 @@ class SceneCharacterFoliageEffect
                         if (0 < a) switch (h.EffectIndex)
                         {
                             case 0:
-                                this.uOp(this.WeightSpawnArrayDefault, a, h);
+                                this.hOp(this.WeightSpawnArrayDefault, a, h);
                                 break;
                             case 1:
-                                this.uOp(this.WeightSpawnArraySeqFrame, a, h)
+                                this.hOp(this.WeightSpawnArraySeqFrame, a, h)
                         }
                     }
                 }
@@ -149,10 +149,10 @@ class SceneCharacterFoliageEffect
                             if (0 < r.SpawnNum) switch (r.EffectIndex)
                             {
                                 case 0:
-                                    this.uOp(this.WeightSpawnArrayDefault, r.SpawnNum, r);
+                                    this.hOp(this.WeightSpawnArrayDefault, r.SpawnNum, r);
                                     break;
                                 case 1:
-                                    this.uOp(this.WeightSpawnArraySeqFrame, r.SpawnNum, r)
+                                    this.hOp(this.WeightSpawnArraySeqFrame, r.SpawnNum, r)
                             }
                         }
                     }
@@ -168,18 +168,18 @@ class SceneCharacterFoliageEffect
     {
         if (this.MPCAsset)
         {
-            if (this.WeaponPosition && this.cOp(SceneCharacterFoliageEffect.MPC_LeaveSpawnPosition; this.WeaponPosition.X; this.WeaponPosition.Y; this.WeaponPosition.Z, 0); this.Owner)
+            if (this.WeaponPosition && this.lOp(SceneCharacterFoliageEffect.MPC_LeaveSpawnPosition; this.WeaponPosition.X; this.WeaponPosition.Y; this.WeaponPosition.Z, 0); this.Owner)
             {
-                if (this.dOp(SceneCharacterFoliageEffect.MPC_OnMotorcycle; this.OnMotorcycle ? 1 : 0); this.dOp(SceneCharacterFoliageEffect.MPC_PlayerSpeed; this.PlayerSpeed); this.PrePlayerPosition)
+                if (this._Op(SceneCharacterFoliageEffect.MPC_OnMotorcycle; this.OnMotorcycle ? 1 : 0); this._Op(SceneCharacterFoliageEffect.MPC_PlayerSpeed; this.PlayerSpeed); this.PrePlayerPosition)
                 {
                     let t = this.PrePlayerPosition.X;
                     e = this.PrePlayerPosition.Y;
                     i = this.PrePlayerPosition.Z;
                     this.OnMotorcycle && this.Owner.CharacterActorComponent && this.PlayerMotorcycleSpawnOffset && (t += this.PlayerMotorcycleSpawnOffset.X, e += this.PlayerMotorcycleSpawnOffset.Y, i += this.PlayerMotorcycleSpawnOffset.Z);
-                    this.cOp(SceneCharacterFoliageEffect.MPC_PlayerSpawnPosition, t, e, i, 0)
+                    this.lOp(SceneCharacterFoliageEffect.MPC_PlayerSpawnPosition, t, e, i, 0)
                 }
-                this.WeaponVelocity && this.cOp(SceneCharacterFoliageEffect.MPC_WeaponVelocity; this.WeaponVelocity.X; this.WeaponVelocity.Y; this.WeaponVelocity.Z, 0);
-                this.PlayerVelocity && this.cOp(SceneCharacterFoliageEffect.MPC_PlayerVelocity; this.PlayerVelocity.X; this.PlayerVelocity.Y; this.PlayerVelocity.Z, 0)
+                this.WeaponVelocity && this.lOp(SceneCharacterFoliageEffect.MPC_WeaponVelocity; this.WeaponVelocity.X; this.WeaponVelocity.Y; this.WeaponVelocity.Z, 0);
+                this.PlayerVelocity && this.lOp(SceneCharacterFoliageEffect.MPC_PlayerVelocity; this.PlayerVelocity.X; this.PlayerVelocity.Y; this.PlayerVelocity.Z, 0)
             }
             this.DefaultSpawnCount = this.Jup();
             this.SeqFrameSpawnCount = this.Zup()
@@ -193,7 +193,7 @@ class SceneCharacterFoliageEffect
         let f = 0;
         for (let t = 0; t < c;
             ++t) f += this.WeightSpawnArrayDefault[t][0];
-        return f <= 0 ? 0 : (e = this.WeightSpawnArrayDefault[0][0]; h = this.WeightSpawnArrayDefault[Math.min(1, c - 1)][0] + e; s = this.WeightSpawnArrayDefault[Math.min(2, c - 1)][0] + h; r = this.WeightSpawnArrayDefault[0][1].TypeIndex; t = this.WeightSpawnArrayDefault[Math.min(1, c - 1)][1].TypeIndex; i = this.WeightSpawnArrayDefault[Math.min(2, c - 1)][1].TypeIndex; a = this.WeightSpawnArrayDefault[Math.min(3, c - 1)][1].TypeIndex; this.cOp(SceneCharacterFoliageEffect.MPC_SpawnParam0, r, 0, t, e); this.cOp(SceneCharacterFoliageEffect.MPC_SpawnParam1, i, h, a, s); r = this.mOp(this.WeightSpawnArrayDefault[0][1]); t = this.vbf(this.WeightSpawnArrayDefault[0][1].HeightClamp) ? r : 10; e = this.mOp(this.WeightSpawnArrayDefault[Math.min(1, c - 1)][1]); i = this.vbf(this.WeightSpawnArrayDefault[Math.min(1, c - 1)][1].HeightClamp) ? e : 10; h = this.mOp(this.WeightSpawnArrayDefault[Math.min(2, c - 1)][1]); a = this.vbf(this.WeightSpawnArrayDefault[Math.min(2, c - 1)][1].HeightClamp) ? h : 10; s = this.mOp(this.WeightSpawnArrayDefault[Math.min(3, c - 1)][1]); r = this.vbf(this.WeightSpawnArrayDefault[Math.min(3, c - 1)][1].HeightClamp) ? s : 10; this.dOp(SceneCharacterFoliageEffect.MPC_SpawnNum, f); this.Owner && (this.cOp(SceneCharacterFoliageEffect.MPC_PlayerSpawnOffset0; this.WeightSpawnArrayDefault[0][1].PlayerSpawnOffset.X; this.WeightSpawnArrayDefault[0][1].PlayerSpawnOffset.Y; this.WeightSpawnArrayDefault[0][1].PlayerSpawnOffset.Z, 0); this.cOp(SceneCharacterFoliageEffect.MPC_PlayerSpawnOffset1; this.WeightSpawnArrayDefault[Math.min(1, c - 1)][1].PlayerSpawnOffset.X; this.WeightSpawnArrayDefault[Math.min(1, c - 1)][1].PlayerSpawnOffset.Y; this.WeightSpawnArrayDefault[Math.min(1, c - 1)][1].PlayerSpawnOffset.Z, 0); this.cOp(SceneCharacterFoliageEffect.MPC_PlayerSpawnOffset2; this.WeightSpawnArrayDefault[Math.min(2, c - 1)][1].PlayerSpawnOffset.X; this.WeightSpawnArrayDefault[Math.min(2, c - 1)][1].PlayerSpawnOffset.Y; this.WeightSpawnArrayDefault[Math.min(2, c - 1)][1].PlayerSpawnOffset.Z, 0); this.cOp(SceneCharacterFoliageEffect.MPC_PlayerSpawnOffset3; this.WeightSpawnArrayDefault[Math.min(3, c - 1)][1].PlayerSpawnOffset.X; this.WeightSpawnArrayDefault[Math.min(3, c - 1)][1].PlayerSpawnOffset.Y; this.WeightSpawnArrayDefault[Math.min(3, c - 1)][1].PlayerSpawnOffset.Z, 0); this.cOp(SceneCharacterFoliageEffect.MPC_PlayerPercent0123, t, i, a, r)), MathUtils_1.MathUtils.GetFloatPointCeil(this.gOp(this.WeightSpawnArrayDefault, c)))
+        return f <= 0 ? 0 : (e = this.WeightSpawnArrayDefault[0][0]; h = this.WeightSpawnArrayDefault[Math.min(1, c - 1)][0] + e; s = this.WeightSpawnArrayDefault[Math.min(2, c - 1)][0] + h; r = this.WeightSpawnArrayDefault[0][1].TypeIndex; t = this.WeightSpawnArrayDefault[Math.min(1, c - 1)][1].TypeIndex; i = this.WeightSpawnArrayDefault[Math.min(2, c - 1)][1].TypeIndex; a = this.WeightSpawnArrayDefault[Math.min(3, c - 1)][1].TypeIndex; this.lOp(SceneCharacterFoliageEffect.MPC_SpawnParam0, r, 0, t, e); this.lOp(SceneCharacterFoliageEffect.MPC_SpawnParam1, i, h, a, s); r = this.uOp(this.WeightSpawnArrayDefault[0][1]); t = this.vbf(this.WeightSpawnArrayDefault[0][1].HeightClamp) ? r : 10; e = this.uOp(this.WeightSpawnArrayDefault[Math.min(1, c - 1)][1]); i = this.vbf(this.WeightSpawnArrayDefault[Math.min(1, c - 1)][1].HeightClamp) ? e : 10; h = this.uOp(this.WeightSpawnArrayDefault[Math.min(2, c - 1)][1]); a = this.vbf(this.WeightSpawnArrayDefault[Math.min(2, c - 1)][1].HeightClamp) ? h : 10; s = this.uOp(this.WeightSpawnArrayDefault[Math.min(3, c - 1)][1]); r = this.vbf(this.WeightSpawnArrayDefault[Math.min(3, c - 1)][1].HeightClamp) ? s : 10; this._Op(SceneCharacterFoliageEffect.MPC_SpawnNum, f); this.Owner && (this.lOp(SceneCharacterFoliageEffect.MPC_PlayerSpawnOffset0; this.WeightSpawnArrayDefault[0][1].PlayerSpawnOffset.X; this.WeightSpawnArrayDefault[0][1].PlayerSpawnOffset.Y; this.WeightSpawnArrayDefault[0][1].PlayerSpawnOffset.Z, 0); this.lOp(SceneCharacterFoliageEffect.MPC_PlayerSpawnOffset1; this.WeightSpawnArrayDefault[Math.min(1, c - 1)][1].PlayerSpawnOffset.X; this.WeightSpawnArrayDefault[Math.min(1, c - 1)][1].PlayerSpawnOffset.Y; this.WeightSpawnArrayDefault[Math.min(1, c - 1)][1].PlayerSpawnOffset.Z, 0); this.lOp(SceneCharacterFoliageEffect.MPC_PlayerSpawnOffset2; this.WeightSpawnArrayDefault[Math.min(2, c - 1)][1].PlayerSpawnOffset.X; this.WeightSpawnArrayDefault[Math.min(2, c - 1)][1].PlayerSpawnOffset.Y; this.WeightSpawnArrayDefault[Math.min(2, c - 1)][1].PlayerSpawnOffset.Z, 0); this.lOp(SceneCharacterFoliageEffect.MPC_PlayerSpawnOffset3; this.WeightSpawnArrayDefault[Math.min(3, c - 1)][1].PlayerSpawnOffset.X; this.WeightSpawnArrayDefault[Math.min(3, c - 1)][1].PlayerSpawnOffset.Y; this.WeightSpawnArrayDefault[Math.min(3, c - 1)][1].PlayerSpawnOffset.Z, 0); this.lOp(SceneCharacterFoliageEffect.MPC_PlayerPercent0123, t, i, a, r)), MathUtils_1.MathUtils.GetFloatPointCeil(this.cOp(this.WeightSpawnArrayDefault, c)))
     }
     Zup()
     {
@@ -203,7 +203,7 @@ class SceneCharacterFoliageEffect
         let f = 0;
         for (let t = 0; t < c;
             ++t) f += this.WeightSpawnArraySeqFrame[t][0];
-        return f <= 0 ? 0 : (e = this.WeightSpawnArraySeqFrame[0][0]; h = this.WeightSpawnArraySeqFrame[Math.min(1, c - 1)][0] + e; s = this.WeightSpawnArraySeqFrame[Math.min(2, c - 1)][0] + h; r = this.WeightSpawnArraySeqFrame[0][1].TypeIndex; t = this.WeightSpawnArraySeqFrame[Math.min(1, c - 1)][1].TypeIndex; i = this.WeightSpawnArraySeqFrame[Math.min(2, c - 1)][1].TypeIndex; a = this.WeightSpawnArraySeqFrame[Math.min(3, c - 1)][1].TypeIndex; this.cOp(SceneCharacterFoliageEffect.MPC_SpawnParam0_SF, r, 0, t, e); this.cOp(SceneCharacterFoliageEffect.MPC_SpawnParam1_SF, i, h, a, s); r = this.mOp(this.WeightSpawnArraySeqFrame[0][1]); t = this.vbf(this.WeightSpawnArraySeqFrame[0][1].HeightClamp) ? r : 10; e = this.mOp(this.WeightSpawnArraySeqFrame[Math.min(1, c - 1)][1]); i = this.vbf(this.WeightSpawnArraySeqFrame[Math.min(1, c - 1)][1].HeightClamp) ? e : 10; h = this.mOp(this.WeightSpawnArraySeqFrame[Math.min(2, c - 1)][1]); a = this.vbf(this.WeightSpawnArraySeqFrame[Math.min(2, c - 1)][1].HeightClamp) ? h : 10; s = this.mOp(this.WeightSpawnArraySeqFrame[Math.min(3, c - 1)][1]); r = this.vbf(this.WeightSpawnArraySeqFrame[Math.min(3, c - 1)][1].HeightClamp) ? s : 10; this.dOp(SceneCharacterFoliageEffect.MPC_SpawnNum_SF, f); this.Owner && (this.cOp(SceneCharacterFoliageEffect.MPC_PlayerSpawnOffset0_SF; this.WeightSpawnArraySeqFrame[0][1].PlayerSpawnOffset.X; this.WeightSpawnArraySeqFrame[0][1].PlayerSpawnOffset.Y; this.WeightSpawnArraySeqFrame[0][1].PlayerSpawnOffset.Z, 0); this.cOp(SceneCharacterFoliageEffect.MPC_PlayerSpawnOffset1_SF; this.WeightSpawnArraySeqFrame[Math.min(1, c - 1)][1].PlayerSpawnOffset.X; this.WeightSpawnArraySeqFrame[Math.min(1, c - 1)][1].PlayerSpawnOffset.Y; this.WeightSpawnArraySeqFrame[Math.min(1, c - 1)][1].PlayerSpawnOffset.Z, 0); this.cOp(SceneCharacterFoliageEffect.MPC_PlayerSpawnOffset2_SF; this.WeightSpawnArraySeqFrame[Math.min(2, c - 1)][1].PlayerSpawnOffset.X; this.WeightSpawnArraySeqFrame[Math.min(2, c - 1)][1].PlayerSpawnOffset.Y; this.WeightSpawnArraySeqFrame[Math.min(2, c - 1)][1].PlayerSpawnOffset.Z, 0); this.cOp(SceneCharacterFoliageEffect.MPC_PlayerSpawnOffset3_SF; this.WeightSpawnArraySeqFrame[Math.min(3, c - 1)][1].PlayerSpawnOffset.X; this.WeightSpawnArraySeqFrame[Math.min(3, c - 1)][1].PlayerSpawnOffset.Y; this.WeightSpawnArraySeqFrame[Math.min(3, c - 1)][1].PlayerSpawnOffset.Z, 0); this.cOp(SceneCharacterFoliageEffect.MPC_PlayerPercent0123_SF, t, i, a, r)), MathUtils_1.MathUtils.GetFloatPointCeil(this.gOp(this.WeightSpawnArraySeqFrame, c)))
+        return f <= 0 ? 0 : (e = this.WeightSpawnArraySeqFrame[0][0]; h = this.WeightSpawnArraySeqFrame[Math.min(1, c - 1)][0] + e; s = this.WeightSpawnArraySeqFrame[Math.min(2, c - 1)][0] + h; r = this.WeightSpawnArraySeqFrame[0][1].TypeIndex; t = this.WeightSpawnArraySeqFrame[Math.min(1, c - 1)][1].TypeIndex; i = this.WeightSpawnArraySeqFrame[Math.min(2, c - 1)][1].TypeIndex; a = this.WeightSpawnArraySeqFrame[Math.min(3, c - 1)][1].TypeIndex; this.lOp(SceneCharacterFoliageEffect.MPC_SpawnParam0_SF, r, 0, t, e); this.lOp(SceneCharacterFoliageEffect.MPC_SpawnParam1_SF, i, h, a, s); r = this.uOp(this.WeightSpawnArraySeqFrame[0][1]); t = this.vbf(this.WeightSpawnArraySeqFrame[0][1].HeightClamp) ? r : 10; e = this.uOp(this.WeightSpawnArraySeqFrame[Math.min(1, c - 1)][1]); i = this.vbf(this.WeightSpawnArraySeqFrame[Math.min(1, c - 1)][1].HeightClamp) ? e : 10; h = this.uOp(this.WeightSpawnArraySeqFrame[Math.min(2, c - 1)][1]); a = this.vbf(this.WeightSpawnArraySeqFrame[Math.min(2, c - 1)][1].HeightClamp) ? h : 10; s = this.uOp(this.WeightSpawnArraySeqFrame[Math.min(3, c - 1)][1]); r = this.vbf(this.WeightSpawnArraySeqFrame[Math.min(3, c - 1)][1].HeightClamp) ? s : 10; this._Op(SceneCharacterFoliageEffect.MPC_SpawnNum_SF, f); this.Owner && (this.lOp(SceneCharacterFoliageEffect.MPC_PlayerSpawnOffset0_SF; this.WeightSpawnArraySeqFrame[0][1].PlayerSpawnOffset.X; this.WeightSpawnArraySeqFrame[0][1].PlayerSpawnOffset.Y; this.WeightSpawnArraySeqFrame[0][1].PlayerSpawnOffset.Z, 0); this.lOp(SceneCharacterFoliageEffect.MPC_PlayerSpawnOffset1_SF; this.WeightSpawnArraySeqFrame[Math.min(1, c - 1)][1].PlayerSpawnOffset.X; this.WeightSpawnArraySeqFrame[Math.min(1, c - 1)][1].PlayerSpawnOffset.Y; this.WeightSpawnArraySeqFrame[Math.min(1, c - 1)][1].PlayerSpawnOffset.Z, 0); this.lOp(SceneCharacterFoliageEffect.MPC_PlayerSpawnOffset2_SF; this.WeightSpawnArraySeqFrame[Math.min(2, c - 1)][1].PlayerSpawnOffset.X; this.WeightSpawnArraySeqFrame[Math.min(2, c - 1)][1].PlayerSpawnOffset.Y; this.WeightSpawnArraySeqFrame[Math.min(2, c - 1)][1].PlayerSpawnOffset.Z, 0); this.lOp(SceneCharacterFoliageEffect.MPC_PlayerSpawnOffset3_SF; this.WeightSpawnArraySeqFrame[Math.min(3, c - 1)][1].PlayerSpawnOffset.X; this.WeightSpawnArraySeqFrame[Math.min(3, c - 1)][1].PlayerSpawnOffset.Y; this.WeightSpawnArraySeqFrame[Math.min(3, c - 1)][1].PlayerSpawnOffset.Z, 0); this.lOp(SceneCharacterFoliageEffect.MPC_PlayerPercent0123_SF, t, i, a, r)), MathUtils_1.MathUtils.GetFloatPointCeil(this.cOp(this.WeightSpawnArraySeqFrame, c)))
     }
     EDf()
     {
@@ -227,13 +227,13 @@ class SceneCharacterFoliageEffect
         this.TempColor.B = i;
         this.TempColor.A = h
     }
-    mOp(t)
+    uOp(t)
     {
         var e = this.PlayerSpawn * t.MoveSpawn;
         t = this.WeaponSpawn * t.WeaponSpawn;
         return Math.round(MathUtils_1.MathUtils.Clamp((.001 + e) / (t + e + .001), 0, 1) * PLAYER_PERCENT_SCALE)
     }
-    gOp(e, i)
+    cOp(e, i)
     {
         let h = 0;
         for (let t = 0; t < i;
@@ -245,7 +245,7 @@ class SceneCharacterFoliageEffect
         }
         return h
     }
-    uOp(e, t, i)
+    hOp(e, t, i)
     {
         var h = t * i.Weight;
         let a = e.length;
@@ -261,12 +261,12 @@ class SceneCharacterFoliageEffect
         }
         a >= MAX_SPAWN_TYPE_COUNT && e.length >= MAX_SPAWN_TYPE_COUNT || (e.splice(a, 0, [t, i]), e.length > MAX_SPAWN_TYPE_COUNT && (e.length = MAX_SPAWN_TYPE_COUNT))
     }
-    dOp(t, e)
+    _Op(t, e)
     {
         var i;
         this.MPCAsset && this.Owner && (i = t.toString(); this.ScalarParameterCache.get(i) !== e) && (this.ScalarParameterCache.set(i, e), UE.KismetMaterialLibrary.SetScalarParameterValue(this.Owner.GetWorld(); this.MPCAsset, t, e))
     }
-    cOp(t, e, i, h, a)
+    lOp(t, e, i, h, a)
     {
         var s, r;
         this.MPCAsset && (s = t.toString(), (r = this.VectorParameterCache.get(s)) && r[0] === e && r[1] === i && r[2] === h && r[3] === a || (this.VectorParameterCache.set(s, [e, i, h, a]); this.Jlr(e, i, h, a), UE.KismetMaterialLibrary.SetVectorParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(); this.MPCAsset, t; this.TempColor)))

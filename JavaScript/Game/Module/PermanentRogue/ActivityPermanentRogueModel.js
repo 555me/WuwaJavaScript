@@ -65,7 +65,7 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
         {
             var t = Number(o);
             r = e[o];
-            this.N6c.set(t, e[o]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPlayerCurrencyChange, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RogueBattle", 37, "[MapRogue] 常驻肉鸽货币初始化", ["ItemId", t], ["ItemId", r])
+            this.N6c.set(t, e[o]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPlayerCurrencyChange, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RogueBattle", 38, "[MapRogue] 常驻肉鸽货币初始化", ["ItemId", t], ["ItemId", r])
         }
         this.Nw1.clear();
         for (const n of RogueResThemeAll_1.configRogueResThemeAll.GetConfigList()) this.Nw1.set(n.SkillItem, n.Id)
@@ -78,7 +78,7 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
             o = e[i];
             n = this.N6c.get(r);
             a = (this.Nw1.has(r) && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PermanentRogueSkillCurrencyRedDotUpdate; this.Nw1.get(r)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PermanentRogueSeasonRedDotUpdate; this.Nw1.get(r))), void 0 !== n ? this.N6c.set(r, n + o) : this.N6c.set(r, o), ModelManager_1.ModelManager.MapRogueModel.GameInfo);
-            a && (a.InBattle ? 0 < o && ControllerHolder_1.ControllerHolder.ItemHintController.AddRoguelikeItemList(r, o) : t && ConfigManager_1.ConfigManager.MapRogueConfig.GetGlobalParamConfig().ShowCurrencyChangeEventType.includes(t) && ModelManager_1.ModelManager.MapRogueModel.GameInfo?.PushGetItemData(r, o)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPlayerCurrencyChange, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RogueBattle", 37, "[MapRogue] 常驻肉鸽货币变更", ["ItemId", r], ["ItemId", n ?? 0 + o])
+            a && (a.InBattle ? 0 < o && ControllerHolder_1.ControllerHolder.ItemHintController.AddRoguelikeItemList(r, o) : t && ConfigManager_1.ConfigManager.MapRogueConfig.GetGlobalParamConfig().ShowCurrencyChangeEventType.includes(t) && ModelManager_1.ModelManager.MapRogueModel.GameInfo?.PushGetItemData(r, o)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPlayerCurrencyChange, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RogueBattle", 38, "[MapRogue] 常驻肉鸽货币变更", ["ItemId", r], ["ItemId", n ?? 0 + o])
         }
     }
     GetCurrency(e)
@@ -131,7 +131,7 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
         for (const r of this.GetActivityData().GetAllIllustratedState())
         {
             var t = RogueResCollectionByIdKey_1.configRogueResCollectionByIdKey.GetConfig(r[0]);
-            t ? (t = t.Type, e.get(t) || e.set(t, [0, 0]), e.get(t)[1]++, e.get(t)[0] += r[1] === Protocol_1.Aki.Protocol.zps.Z6n ? 0 : 1) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 77, "未找到肉鸽图鉴配置", ["collectId", r[0]])
+            t ? (t = t.Type, e.get(t) || e.set(t, [0, 0]), e.get(t)[1]++, e.get(t)[0] += r[1] === Protocol_1.Aki.Protocol.zps.Z6n ? 0 : 1) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 78, "未找到肉鸽图鉴配置", ["collectId", r[0]])
         }
         return e
     }
@@ -315,7 +315,7 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
     {
         var t = this.GetInstDungeonEndingReachedCount(e);
         r = this.Rs1.get(e)?.size ?? 0;
-        return 0 === r ? (Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 77, "副本未配置结局数据！", ["instId", e]), 0) : t === r ? 2 : ModelManager_1.ModelManager.InstanceDungeonEntranceModel.CheckInstanceUnlock(e) ? 1 : 0
+        return 0 === r ? (Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 78, "副本未配置结局数据！", ["instId", e]), 0) : t === r ? 2 : ModelManager_1.ModelManager.InstanceDungeonEntranceModel.CheckInstanceUnlock(e) ? 1 : 0
     }
     GetInstDungeonEndingTotalCount(e)
     {
@@ -333,7 +333,7 @@ class ActivityPermanentRogueModel extends ModelBase_1.ModelBase
         let r = 0;
         var o = this.GetActivityData();
         n = RogueResDungeonConfigById_1.configRogueResDungeonConfigById.GetConfig(e).SeasonId;
-        if (!this.Rs1.get(e)) return Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 77, "未找到副本相关结局", ["InstId", e]), 0;
+        if (!this.Rs1.get(e)) return Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 78, "未找到副本相关结局", ["InstId", e]), 0;
         for (const i of this.Rs1.get(e)) r += o.GetEndingReachedById(n, i) ? 1 : 0;
         return r
     }

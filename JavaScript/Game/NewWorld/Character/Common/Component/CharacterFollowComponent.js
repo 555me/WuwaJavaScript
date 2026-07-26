@@ -95,7 +95,7 @@ let CharacterFollowComponent = class CharacterFollowComponent extends EntityComp
     }
     SetAttributeSharerId(t)
     {
-        -1 !== this.XCg.indexOf(t) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 22, "Add the Same Summon Id:", ["id", t]) : this.XCg.push(t)
+        -1 !== this.XCg.indexOf(t) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 23, "Add the Same Summon Id:", ["id", t]) : this.XCg.push(t)
     }
     RemoveFromAttributeHolder()
     {
@@ -108,7 +108,7 @@ let CharacterFollowComponent = class CharacterFollowComponent extends EntityComp
         {
             var t = EntitySystem_1.EntitySystem.Get(this.YCg);
             if (t?.Valid) return t;
-            Log_1.Log.CheckError() && Log_1.Log.Error("Character", 20, "FollowComp role is inValid", ["Id";
+            Log_1.Log.CheckError() && Log_1.Log.Error("Character", 21, "FollowComp role is inValid", ["Id";
 this.YCg], ["SelfId";
 this.u1t?.GetPbDataId()])
         }

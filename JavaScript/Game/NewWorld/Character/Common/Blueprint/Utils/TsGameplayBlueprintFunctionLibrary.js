@@ -128,7 +128,7 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static AddPassiveSkill(t, e)
     {
-        Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 19, "废弃接口已无效")
+        Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "废弃接口已无效")
     }
     static RemovePassiveSkill(t, e)
     {
@@ -145,7 +145,7 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
         {
             InstigatorId: t,
             Reason: "AddBuffForDebug"
-        }) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 19, "添加buff对象没有BuffComponent", ["TargetEntityId", e], ["BuffId", i]))
+        }) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 20, "添加buff对象没有BuffComponent", ["TargetEntityId", e], ["BuffId", i]))
     }
     static SendCombatEventForDebug(t, e, i, r)
     {
@@ -173,7 +173,7 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     static AddBuffFromGA(i, r, n, a, o)
     {
         a = TsGameplayBlueprintFunctionLibrary.GetSpecialBuffToSkillId(Number(n), a);
-        if ("" === a && -1 === CharacterBuffIds_1.specialIgnoreGaBuff.findIndex(t => t === Number(n))) Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 35, "AddBuffFromGA的SkillId为空", ["buffId", n]);
+        if ("" === a && -1 === CharacterBuffIds_1.specialIgnoreGaBuff.findIndex(t => t === Number(n))) Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 36, "AddBuffFromGA的SkillId为空", ["buffId", n]);
         else
         {
             var s = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(i);
@@ -188,7 +188,7 @@ class TsGameplayBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
                     Reason: `技能${a}GA${e}的buff添加`,
                     PreMessageId: t,
                     OuterStackCount: o
-                }) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 19, "添加buff对象没有BuffComponent", ["Target";
+                }) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 20, "添加buff对象没有BuffComponent", ["Target";
 r.GetName()], ["BuffId", n]))
             }
         }
@@ -728,7 +728,7 @@ r.GetName()], ["BuffId", n]))
     static GetDtSkillInfo(t)
     {
         t = EntitySystem_1.EntitySystem.GetComponent(t, 44);
-        if (t?.Valid) return t.DtSkillInfo
+        if (t?.Valid) return t.GetFightDataTable(0, 1)
     }
     static GetDtSkillInfoMapForDebug(t)
     {
@@ -736,7 +736,7 @@ r.GetName()], ["BuffId", n]))
         if (t?.Valid)
         {
             const i = UE.NewMap(UE.BuiltinInt, UE.DataTable);
-            return t.DtSkillInfoMapForDebug.forEach((t, e) =>
+            return t.GetDebugFightDataTables(0).forEach((t, e) =>
             {
                 i.Add(e, t)
             }), i
@@ -817,10 +817,10 @@ r.GetName()], ["BuffId", n]))
             Reason: "TsGameplayBlueprintFunctionLibrary.BeginSkillAsync"
         }).then(t =>
         {
-            n?.Callback ? n.Callback.Broadcast(t) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 28, "BeginSkillAsync eventBinder 无效，无法广播结果", ["entityId", e], ["skillId", i.toString()])
+            n?.Callback ? n.Callback.Broadcast(t) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 29, "BeginSkillAsync eventBinder 无效，无法广播结果", ["entityId", e], ["skillId", i.toString()])
         }).catch(t =>
         {
-            Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 28, "BeginSkillAsync 异常", ["entityId", e], ["skillId", i.toString()], ["error", String(t)])
+            Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 29, "BeginSkillAsync 异常", ["entityId", e], ["skillId", i.toString()], ["error", String(t)])
         })
     }
     static SkillBehaviorBegin(t, e, i)
@@ -1411,6 +1411,12 @@ r.GetName()], ["BuffId", n]))
         t = EntitySystem_1.EntitySystem.GetComponent(t, 74);
         t && t.QuantumDiffusionInteract()
     }
+    static GetShootSwordManipulateInteractActors(t)
+    {
+        var t = EntitySystem_1.EntitySystem.GetComponent(t, 74);
+        e = UE.NewArray(UE.Actor);
+        return t && t.GetShootSwordManipulateInteractActors(e), e
+    }
     static GetManipulateInteractLocation(t)
     {
         t = EntitySystem_1.EntitySystem.GetComponent(t, 74);
@@ -1480,7 +1486,7 @@ r.GetName()], ["BuffId", n]))
     }
     static SetEntityEnable(t, e, i, r)
     {
-        i?.IsValid() ? (i = `[蓝图:${i.GetName()}] ` + r, (r = EntitySystem_1.EntitySystem.Get(t))?.Valid && ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(r, e, i, !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 28, "调用SetEntityEnable失败，因为callObject为空")
+        i?.IsValid() ? (i = `[蓝图:${i.GetName()}] ` + r, (r = EntitySystem_1.EntitySystem.Get(t))?.Valid && ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(r, e, i, !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 29, "调用SetEntityEnable失败，因为callObject为空")
     }
     static SetActorVisible(t, e, i, r, n; a = !1)
     {
@@ -1495,7 +1501,7 @@ r.GetName()], ["BuffId", n]))
     static ChangeAiControllerDebugDraw(t, e)
     {
         var i = EntitySystem_1.EntitySystem.GetComponent(t, 53);
-        i?.Valid ? i.SetDebugDraw(e) : Log_1.Log.CheckError() && Log_1.Log.Error("AI", 42, "实体不含AiComp", ["entityId", t])
+        i?.Valid ? i.SetDebugDraw(e) : Log_1.Log.CheckError() && Log_1.Log.Error("AI", 43, "实体不含AiComp", ["entityId", t])
     }
     static GetBeHitAnimType(t)
     {
@@ -1545,14 +1551,14 @@ r.GetName()], ["BuffId", n]))
             }
             for (const c of r)
             {
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "FunctionGraphs", ["Name";
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "FunctionGraphs", ["Name";
 c.GetName()]);
                 var s = c?.Nodes;
                 for (let t = 0; t < s.Num(); t++)
                 {
                     var l;
                     y = s.Get(t);
-                    y instanceof UE.K2Node_Variable && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "Change Graph Node", ["Name";
+                    y instanceof UE.K2Node_Variable && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "Change Graph Node", ["Name";
 y.GetName()], ["MemberName", y.VariableReference.MemberName], ["MemberGuid", y.VariableReference.MemberGuid], ["MemberScope", y.VariableReference.MemberScope], ["MemberParent", y.VariableReference.MemberParent?.GetName()]); l = y.VariableReference.MemberName.toString(), i.has(l)) && (y.VariableReference.MemberName = FNameUtil_1.FNameUtil.GetDynamicFName(i.get(l)); y.VariableReference.MemberGuid.A = 0; y.VariableReference.MemberGuid.B = 0; y.VariableReference.MemberGuid.C = 0; y.VariableReference.MemberGuid.D = 0)
                 }
             }
@@ -1568,7 +1574,7 @@ y.GetName()], ["MemberName", y.VariableReference.MemberName], ["MemberGuid", y.V
         }
         catch
         {
-            return void(Log_1.Log.CheckError() && Log_1.Log.Error("AI", 42, "添加监听输入的PbDataId转number异常", ["pbDataId", t]))
+            return void(Log_1.Log.CheckError() && Log_1.Log.Error("AI", 43, "添加监听输入的PbDataId转number异常", ["pbDataId", t]))
         }
         if (0 !== e)
         {
@@ -1691,10 +1697,10 @@ y.GetName()], ["MemberName", y.VariableReference.MemberName], ["MemberGuid", y.V
         {
             const r = t.EntityId;
             n = BulletUtil_1.BulletUtil.GetSkillContextId(t.GetEntityNoBlueprint(), i.SkillId);
-            TimerSystem_1.TimerSystem.Has(TsGameplayBlueprintFunctionLibrary.FlyingFeatherHandle) && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 42, "[FlyingFeather] 存在异常的飞雷神羽毛定时器，移除定时器", ["HandleId", TsGameplayBlueprintFunctionLibrary.FlyingFeatherHandle?.Id]), TimerSystem_1.TimerSystem.Remove(TsGameplayBlueprintFunctionLibrary.FlyingFeatherHandle); TsGameplayBlueprintFunctionLibrary.FlyingFeatherHandle = void 0), i.BulletDelayTime > TimerSystem_1.MIN_TIME && i.BulletDelayTime < TimerSystem_1.MAX_TIME ? (TsGameplayBlueprintFunctionLibrary.FlyingFeatherHandle = TimerSystem_1.TimerSystem.Delay(() =>
+            TimerSystem_1.TimerSystem.Has(TsGameplayBlueprintFunctionLibrary.FlyingFeatherHandle) && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 43, "[FlyingFeather] 存在异常的飞雷神羽毛定时器，移除定时器", ["HandleId", TsGameplayBlueprintFunctionLibrary.FlyingFeatherHandle?.Id]), TimerSystem_1.TimerSystem.Remove(TsGameplayBlueprintFunctionLibrary.FlyingFeatherHandle); TsGameplayBlueprintFunctionLibrary.FlyingFeatherHandle = void 0), i.BulletDelayTime > TimerSystem_1.MIN_TIME && i.BulletDelayTime < TimerSystem_1.MAX_TIME ? (TsGameplayBlueprintFunctionLibrary.FlyingFeatherHandle = TimerSystem_1.TimerSystem.Delay(() =>
             {
                 TsGameplayBlueprintFunctionLibrary.FlyingFeatherHandle = void 0, TsGameplayBlueprintFunctionLibrary.EmitFeatherBullet(t, e, i, r, n)
-            }, i.BulletDelayTime), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 42, "[FlyingFeather] 开始延时等待创建飞雷神羽毛子弹", ["HandleId", TsGameplayBlueprintFunctionLibrary.FlyingFeatherHandle?.Id], ["DelayTime", i.BulletDelayTime])) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 42, "[FlyingFeather] 直接创建飞雷神羽毛子弹"), TsGameplayBlueprintFunctionLibrary.EmitFeatherBullet(t, e, i, r, n))
+            }, i.BulletDelayTime), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 43, "[FlyingFeather] 开始延时等待创建飞雷神羽毛子弹", ["HandleId", TsGameplayBlueprintFunctionLibrary.FlyingFeatherHandle?.Id], ["DelayTime", i.BulletDelayTime])) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 43, "[FlyingFeather] 直接创建飞雷神羽毛子弹"), TsGameplayBlueprintFunctionLibrary.EmitFeatherBullet(t, e, i, r, n))
         }
     }
     static EmitFeatherBullet(e, t, i, r, n)
@@ -1709,24 +1715,24 @@ y.GetName()], ["MemberName", y.VariableReference.MemberName], ["MemberGuid", y.V
                 SkillContextId: n,
                 InitTargetLocation: MathUtils_1.MathUtils.CommonTempVector.ToUeVector()
             }, n)?.GetBulletInfo().BulletEntityId;
-            s = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 42, "[FlyingFeather] 创建飞雷神羽毛子弹", ["bulletId", o]); t =>
+            s = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 43, "[FlyingFeather] 创建飞雷神羽毛子弹", ["bulletId", o]); t =>
             {
-                t.BulletEntityId === o && (TsGameplayBlueprintFunctionLibrary.ChangeFlyingFeatherMove(r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 42, "[FlyingFeather] 监听到羽毛子弹销毁", ["bulletId", o]), TimerSystem_1.TimerSystem.Has(TsGameplayBlueprintFunctionLibrary.FlyingFeatherHandle) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 42, "[FlyingFeather] 移除保底销毁羽毛子弹定时器", ["HandleId", TsGameplayBlueprintFunctionLibrary.FlyingFeatherHandle?.Id]), TimerSystem_1.TimerSystem.Remove(TsGameplayBlueprintFunctionLibrary.FlyingFeatherHandle)); TsGameplayBlueprintFunctionLibrary.FlyingFeatherHandle = void 0, e.CharacterActorComponent?.Entity) && EventSystem_1.EventSystem.RemoveWithTarget(e.CharacterActorComponent.Entity, EventDefine_1.EEventName.BulletDestroy, s)
+                t.BulletEntityId === o && (TsGameplayBlueprintFunctionLibrary.ChangeFlyingFeatherMove(r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 43, "[FlyingFeather] 监听到羽毛子弹销毁", ["bulletId", o]), TimerSystem_1.TimerSystem.Has(TsGameplayBlueprintFunctionLibrary.FlyingFeatherHandle) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 43, "[FlyingFeather] 移除保底销毁羽毛子弹定时器", ["HandleId", TsGameplayBlueprintFunctionLibrary.FlyingFeatherHandle?.Id]), TimerSystem_1.TimerSystem.Remove(TsGameplayBlueprintFunctionLibrary.FlyingFeatherHandle)); TsGameplayBlueprintFunctionLibrary.FlyingFeatherHandle = void 0, e.CharacterActorComponent?.Entity) && EventSystem_1.EventSystem.RemoveWithTarget(e.CharacterActorComponent.Entity, EventDefine_1.EEventName.BulletDestroy, s)
             });
             TsGameplayBlueprintFunctionLibrary.FlyingFeatherHandle = TimerSystem_1.TimerSystem.Delay(() =>
             {
                 TsGameplayBlueprintFunctionLibrary.FlyingFeatherHandle = void 0, TsGameplayBlueprintFunctionLibrary.ChangeFlyingFeatherMove(r);
                 var t = e.CharacterActorComponent?.Entity;
-                t && EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.BulletDestroy, s) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 42, "[FlyingFeather] 触发保底销毁羽毛子弹，移除子弹监听"), EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.BulletDestroy, s))
-            }, MathUtils_1.MathUtils.Clamp(i.MaxChangeStateTime, TimerSystem_1.MIN_TIME, TimerSystem_1.MAX_TIME)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 42, "[FlyingFeather] 开启保底销毁羽毛子弹定时器", ["HandleId", TsGameplayBlueprintFunctionLibrary.FlyingFeatherHandle?.Id]), EventSystem_1.EventSystem.AddWithTarget(e.CharacterActorComponent.Entity, EventDefine_1.EEventName.BulletDestroy, s)
+                t && EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.BulletDestroy, s) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 43, "[FlyingFeather] 触发保底销毁羽毛子弹，移除子弹监听"), EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.BulletDestroy, s))
+            }, MathUtils_1.MathUtils.Clamp(i.MaxChangeStateTime, TimerSystem_1.MIN_TIME, TimerSystem_1.MAX_TIME)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 43, "[FlyingFeather] 开启保底销毁羽毛子弹定时器", ["HandleId", TsGameplayBlueprintFunctionLibrary.FlyingFeatherHandle?.Id]), EventSystem_1.EventSystem.AddWithTarget(e.CharacterActorComponent.Entity, EventDefine_1.EEventName.BulletDestroy, s)
         }
     }
     static ChangeFlyingFeatherMove(t)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 42, "[FlyingFeather] 飞雷神转成移动状态");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 43, "[FlyingFeather] 飞雷神转成移动状态");
         var e = EntitySystem_1.EntitySystem.GetComponent(t, 222);
         t = EntitySystem_1.EntitySystem.GetComponent(t, 110);
-        e && t?.GetIsHooking() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 42, "[FlyingFeather] 添加飞雷神移动中Tag"), e.HasTag(-1281048221) || e.AddTag(-1281048221))
+        e && t?.GetIsHooking() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 43, "[FlyingFeather] 添加飞雷神移动中Tag"), e.HasTag(-1281048221) || e.AddTag(-1281048221))
     }
     static GetFlyingFeatherTargetId(t)
     {
@@ -1783,15 +1789,15 @@ y.GetName()], ["MemberName", y.VariableReference.MemberName], ["MemberGuid", y.V
     {
         const r = EntitySystem_1.EntitySystem.Get(e);
         var t;
-        ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(r)?.Valid ? e !== Global_1.Global.BaseCharacter?.GetEntityIdNoBlueprint() ? Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "开始索道移动失败，实体为非主控角色", ["id", e]) : (t = EntitySystem_1.EntitySystem.GetComponent(e, 110)?.GetCurrentTarget()) && "CableWay" === t.GetHookInteractType() ? (t = t.GetHookInteractConfig().SplineEntityId, ControllerHolder_1.ControllerHolder.SplineMoveTaskController.GetEntityCurSplineMoveTask(e) && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Entity", 31, "开始索道移动时，角色还有样条任务未结束，清理旧任务", ["id", e]), ControllerHolder_1.ControllerHolder.SplineMoveTaskController.EndEntityTasks(e)), r?.GetComponent(222)?.AddTag(-82341994), (r?.GetComponent(40))?.StartRailSlide(t, "/Game/Aki/Data/Level/RailSlide/DA_Strop.DA_Strop"; t =>
+        ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(r)?.Valid ? e !== Global_1.Global.BaseCharacter?.GetEntityIdNoBlueprint() ? Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 32, "开始索道移动失败，实体为非主控角色", ["id", e]) : (t = EntitySystem_1.EntitySystem.GetComponent(e, 110)?.GetCurrentTarget()) && "CableWay" === t.GetHookInteractType() ? (t = t.GetHookInteractConfig().SplineEntityId, ControllerHolder_1.ControllerHolder.SplineMoveTaskController.GetEntityCurSplineMoveTask(e) && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Entity", 32, "开始索道移动时，角色还有样条任务未结束，清理旧任务", ["id", e]), ControllerHolder_1.ControllerHolder.SplineMoveTaskController.EndEntityTasks(e)), r?.GetComponent(222)?.AddTag(-82341994), (r?.GetComponent(40))?.StartRailSlide(t, "/Game/Aki/Data/Level/RailSlide/DA_Strop.DA_Strop"; t =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 31, "索道移动结束", ["id", e]), r?.GetComponent(222)?.RemoveTag(-82341994), i.Callback.Broadcast(t)
-        })) : Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "开始索道移动失败，当前目标不是索道", ["id", e]) : Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "开始索道移动失败，实体无效", ["id", e])
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 32, "索道移动结束", ["id", e]), r?.GetComponent(222)?.RemoveTag(-82341994), i.Callback.Broadcast(t)
+        })) : Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 32, "开始索道移动失败，当前目标不是索道", ["id", e]) : Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 32, "开始索道移动失败，实体无效", ["id", e])
     }
     static StopCableWayMove(t)
     {
         var e = EntitySystem_1.EntitySystem.Get(t);
-        ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(e)?.Valid ? t !== Global_1.Global.BaseCharacter?.GetEntityIdNoBlueprint() ? Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "结束索道移动失败，实体为非主控角色", ["id", t]) : (e?.GetComponent(40))?.SetExitSplineRailSlide("GA主动停止") : Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "结束索道移动失败，实体无效", ["id", t])
+        ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(e)?.Valid ? t !== Global_1.Global.BaseCharacter?.GetEntityIdNoBlueprint() ? Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 32, "结束索道移动失败，实体为非主控角色", ["id", t]) : (e?.GetComponent(40))?.SetExitSplineRailSlide("GA主动停止") : Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 32, "结束索道移动失败，实体无效", ["id", t])
     }
     static GetBuffInstigatorId(t, e, i)
     {
@@ -1837,7 +1843,7 @@ y.GetName()], ["MemberName", y.VariableReference.MemberName], ["MemberGuid", y.V
     {
         var e;
         i = EntitySystem_1.EntitySystem.GetComponent(t, 93);
-        i?.Valid ? "PilotThrow" !== (e = i?.GetHookInteractConfig())?.Type ? Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "开启铁驭玩法相机失败, 当前探索组件正在交互的目标交互类型不合法", ["EHookInteractType", e?.Type]) : (ControllerHolder_1.ControllerHolder.PilotThrowController.EnterInteractHookPoint(i.EntityConfigId, e.TitanEntityId, e.TargetList), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.EnterSpecialGameplayCamera(1)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 79, "[TsExploreComponentBlueprintFunctionLibrary]开启铁驭玩法相机失败", ["TargetEntityId", t])
+        i?.Valid ? "PilotThrow" !== (e = i?.GetHookInteractConfig())?.Type ? Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 32, "开启铁驭玩法相机失败, 当前探索组件正在交互的目标交互类型不合法", ["EHookInteractType", e?.Type]) : (ControllerHolder_1.ControllerHolder.PilotThrowController.EnterInteractHookPoint(i.EntityConfigId, e.TitanEntityId, e.TargetList), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.EnterSpecialGameplayCamera(1)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 80, "[TsExploreComponentBlueprintFunctionLibrary]开启铁驭玩法相机失败", ["TargetEntityId", t])
     }
     static GetCurrentTargetPilotSkeletalMeshComponent(t)
     {
@@ -1853,13 +1859,13 @@ y.GetName()], ["MemberName", y.VariableReference.MemberName], ["MemberGuid", y.V
                 {
                     e = e.GetComponent(1)?.Owner;
                     if (e && e.IsValid()) return UE.LGUIBPLibrary.GetComponentInChildren(e, UE.SkeletalMeshComponent.StaticClass(), !1);
-                    Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "获取当前钩锁目标铁驭Actor失败，铁驭Actor无效", ["id", t])
+                    Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 32, "获取当前钩锁目标铁驭Actor失败，铁驭Actor无效", ["id", t])
                 }
-                else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "获取当前钩锁目标铁驭Actor失败，当前目标不是铁驭", ["id", t])
+                else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 32, "获取当前钩锁目标铁驭Actor失败，当前目标不是铁驭", ["id", t])
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "获取当前钩锁目标铁驭Actor失败，当前目标不是铁驭钩锁", ["id", t])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 32, "获取当前钩锁目标铁驭Actor失败，当前目标不是铁驭钩锁", ["id", t])
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "获取当前钩锁目标铁驭Actor失败，实体无效", ["id", t])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 32, "获取当前钩锁目标铁驭Actor失败，实体无效", ["id", t])
     }
     static GetPilotCurrentInRangePoint()
     {

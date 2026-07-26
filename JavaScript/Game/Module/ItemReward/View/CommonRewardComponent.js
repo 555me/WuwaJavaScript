@@ -41,7 +41,7 @@ class CommonRewardComponent
         };
         this.OnClickMaskButton = () =>
         {
-            this.HasButtons() || this.Dto.OnCloseView && this.Dto.OnCloseView()
+            (this.$Tt?.GetRewardInfo())?.DisableMaskClose || this.HasButtons() || this.Dto.OnCloseView && this.Dto.OnCloseView()
         };
         this.tNe = () =>
         {

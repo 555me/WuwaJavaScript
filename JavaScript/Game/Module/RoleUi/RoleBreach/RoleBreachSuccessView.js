@@ -39,7 +39,7 @@ this.OnMaskClickInternal]]
     {
         var e, t, i;
         r = this.OpenParam;
-        r ? (this.dFe = r.RoleDataId; this.rIm = r.OnMaskClick; e = (r = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.dFe).GetLevelData()).GetBreachLevel(); t = r.GetMaxBreachLevel(); i = r.GetLevel(); r = r.GetCurrentMaxLevel(); this.GetText(2).SetText(i.toString()); this.GetText(3).SetText(r.toString()); this.StarLayout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0); this.vke), await this.UpdateStar(e, t)) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 78, "RoleBreachSuccessView OpenParam is not valid")
+        r ? (this.dFe = r.RoleDataId; this.rIm = r.OnMaskClick; e = (r = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.dFe).GetLevelData()).GetBreachLevel(); t = r.GetMaxBreachLevel(); i = r.GetLevel(); r = r.GetCurrentMaxLevel(); this.GetText(2).SetText(i.toString()); this.GetText(3).SetText(r.toString()); this.StarLayout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0); this.vke), await this.UpdateStar(e, t)) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 79, "RoleBreachSuccessView OpenParam is not valid")
     }
     OnAfterPlayStartSequence()
     {

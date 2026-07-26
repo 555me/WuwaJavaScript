@@ -135,7 +135,7 @@ class ShipTowerDescView extends UiViewBase_1.UiViewBase
         };
         this.ca_ = e =>
         {
-            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "OnRoleTeamSelect", ["formationData", e]); this.$s_)
+            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 70, "OnRoleTeamSelect", ["formationData", e]); this.$s_)
             {
                 var t;
                 i = this.$s_.Index;
@@ -184,7 +184,7 @@ this.mBC]]
     {
         this.Ns_ = ModelManager_1.ModelManager.ShipTowerModel.GetStageDataById(this.OpenParam.StageId);
         this.OpenParam?.ApplyTeamEditStageId ? this.Ns_.CopyTeamRoleToEdit(this.OpenParam.ApplyTeamEditStageId) : this.OpenParam?.IsOpenCover || this.Ns_.UpdateToEdit();
-        this.z8_ = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "ShipTowerDescView", ["DataParam";
+        this.z8_ = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 70, "ShipTowerDescView", ["DataParam";
 this.OpenParam])
     }
     async OnBeforeStartAsync()

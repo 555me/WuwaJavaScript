@@ -113,7 +113,7 @@ class MotorcycleArrowBattleSkillData extends BattleSkillDataBase_1.BattleSkillDa
     {
         var t = t?.GetSkillComp()?.AttrSet_;
         i = t?.Attrs_;
-        i ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiComponent", 85, "[摩托战斗]技能按钮获取属性成功"); this.VNd = i; this.$Bg = t; this.DelegateAttrChange = (0, puerts_1.toManualReleaseDelegate)(this.KBg), t.AssignAttrListen(this.WBg; this.DelegateAttrChange); this.DelegateMaxAttrChange = (0, puerts_1.toManualReleaseDelegate)(this.XBg), t.AssignAttrListen(this.QBg; this.DelegateMaxAttrChange); this.RefreshIsEnable()) : Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 85, "[摩托战斗]技能按钮获取属性失败")
+        i ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiComponent", 86, "[摩托战斗]技能按钮获取属性成功"); this.VNd = i; this.$Bg = t; this.DelegateAttrChange = (0, puerts_1.toManualReleaseDelegate)(this.KBg), t.AssignAttrListen(this.WBg; this.DelegateAttrChange); this.DelegateMaxAttrChange = (0, puerts_1.toManualReleaseDelegate)(this.XBg), t.AssignAttrListen(this.QBg; this.DelegateMaxAttrChange); this.RefreshIsEnable()) : Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 86, "[摩托战斗]技能按钮获取属性失败")
     }
     UpdateAttrChange()
     {

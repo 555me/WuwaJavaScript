@@ -183,7 +183,7 @@ this.tWt]]
             {
                 var s, h;
                 i = DropPackageById_1.configDropPackageById.GetConfig(t).DropPreview;
-                1 < i.size && Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 43, "奖励物品数量大于1，请检查配置", ["cardRoleConfig", e]);
+                1 < i.size && Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 44, "奖励物品数量大于1，请检查配置", ["cardRoleConfig", e]);
                 for ([s, h] of i)
                 {
                     var r = [
@@ -226,7 +226,7 @@ this.tWt]]
                     Params: a
                 })
             }
-            i.length !== this.k61.length || s.length !== this.k61.length ? Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 43, "技能名称、技能描述数量不一致，请检查配置", ["cardRoleConfig", t]) : (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), i[this.U61]), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), s[this.U61].Desc, ...s[this.U61].Params))
+            i.length !== this.k61.length || s.length !== this.k61.length ? Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 44, "技能名称、技能描述数量不一致，请检查配置", ["cardRoleConfig", t]) : (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), i[this.U61]), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), s[this.U61].Desc, ...s[this.U61].Params))
         }
     }
 }

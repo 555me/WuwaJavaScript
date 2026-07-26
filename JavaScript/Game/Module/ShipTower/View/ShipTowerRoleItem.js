@@ -31,7 +31,7 @@ class ShipTowerRoleItem extends GridProxyAbstract_1.GridProxyAbstract
         var r, t, i;
         this.fGt = e;
         this.va_(!1);
-        this.GetItem(3).SetUIActive(!1), e.RoleIdEdit && (r = (i = (t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e.RoleIdEdit))?.GetRoleConfig() ?? ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e.RoleIdEdit)).RoleHeadIconCircle; t = t?.GetRoleSkinId() ?? i.SkinId; this.SetRoleSkinIcon(r; this.GetTexture(2), t, void 0; this.va_.bind(this, !0)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "ShipTowerRoleItem", ["Refresh";
+        this.GetItem(3).SetUIActive(!1), e.RoleIdEdit && (r = (i = (t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e.RoleIdEdit))?.GetRoleConfig() ?? ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e.RoleIdEdit)).RoleHeadIconCircle; t = t?.GetRoleSkinId() ?? i.SkinId; this.SetRoleSkinIcon(r; this.GetTexture(2), t, void 0; this.va_.bind(this, !0)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 70, "ShipTowerRoleItem", ["Refresh";
 this.fGt]); i = ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIndexInCurrentGamePlay(e.RoleIdEdit); this.GetItem(3).SetUIActive(-1 < i), -1 < i) && this.gBC(i)
     }
     va_(e)

@@ -15,7 +15,7 @@ class HeadIconEnergyBarRuibeika extends HeadIconEnergyBarBase_1.HeadIconEnergyBa
         super(...arguments);
         this._ii = 0;
         this.DP_ = !1;
-        this.bF0 = []
+        this.YN0 = []
     }
     OnRegisterComponent()
     {
@@ -23,9 +23,9 @@ class HeadIconEnergyBarRuibeika extends HeadIconEnergyBarBase_1.HeadIconEnergyBa
     }
     async OnBeforeStartAsync()
     {
-        this.lL0(this.bF0, 1, 0), await super.OnBeforeStartAsync()
+        this.NL0(this.YN0, 1, 0), await super.OnBeforeStartAsync()
     }
-    lL0(t, e, i)
+    NL0(t, e, i)
     {
         var r = this.GetItem(e);
         s = this.GetItem(i);
@@ -50,24 +50,24 @@ class HeadIconEnergyBarRuibeika extends HeadIconEnergyBarBase_1.HeadIconEnergyBa
         };
         this.ListenForTagAddOrRemoveChanged(-729811300, e(0));
         this.ListenForTagAddOrRemoveChanged(-1803752494, e(1));
-        this.Owt(this.gZ0(), !0)
+        this.Owt(this.oev(), !0)
     }
     OnBeforeShow()
     {
-        this._ii = this.gZ0(), super.OnBeforeShow();
+        this._ii = this.oev(), super.OnBeforeShow();
         this.Gdl(!0, !0)
     }
-    gZ0()
+    oev()
     {
         return this.TagComponent?.HasTag(-1803752494) ? 1 : 0
     }
-    fZ0()
+    nev()
     {
         return 0 === this._ii ? 4 : 3
     }
-    CZ0()
+    sev()
     {
-        var e = this.fZ0();
+        var e = this.nev();
         this.StopTweenAnim(4 === e ? 3 : 4);
         this.PlayTweenAnim(e)
     }
@@ -83,7 +83,7 @@ class HeadIconEnergyBarRuibeika extends HeadIconEnergyBarBase_1.HeadIconEnergyBa
     {
         var i = this.PercentMachine.GetCurPercent();
         r = 1 <= i;
-        s = this.bF0;
+        s = this.YN0;
         a = .5 / s.length;
         n = r ? s.length : Math.floor(i * s.length);
         for (let e = 0; e < s.length;
@@ -92,7 +92,7 @@ class HeadIconEnergyBarRuibeika extends HeadIconEnergyBarBase_1.HeadIconEnergyBa
             var h = 0 === e ? a < i : e < n;
             s[e].SetVisible(h; 0 === this._ii, t)
         }
-        this.GetItem(2)?.SetUIActive(r), (e || r && !this.DP_) && this.CZ0();
+        this.GetItem(2)?.SetUIActive(r), (e || r && !this.DP_) && this.sev();
         this.DP_ = r
     }
 }

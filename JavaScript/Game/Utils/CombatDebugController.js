@@ -26,7 +26,7 @@ class CombatDebugController extends ControllerBase_1.ControllerBase
     }
     static CombatContextInfoMessage(e, t, o)
     {
-        CombatLog_1.CombatLog.DebugCombatInfo.has("Message") && this.lgr.get(t) && (o = o.K8n) && (e = `[Message][${e}][${t}][EntityId:${MathUtils_1.MathUtils.LongToBigInt(o.F4n)}][PlayerId:${MathUtils_1.MathUtils.LongToNumber(o.Y8n)}][MessageId:${MathUtils_1.MathUtils.LongToBigInt(o.$8n)}][PreMessageId:${MathUtils_1.MathUtils.LongToBigInt(o.X8n)}]`, Log_1.Log.CheckInfo()) && Log_1.Log.Info("CombatInfo", 50, e)
+        CombatLog_1.CombatLog.DebugCombatInfo.has("Message") && this.lgr.get(t) && (o = o.K8n) && (e = `[Message][${e}][${t}][EntityId:${MathUtils_1.MathUtils.LongToBigInt(o.F4n)}][PlayerId:${MathUtils_1.MathUtils.LongToNumber(o.Y8n)}][MessageId:${MathUtils_1.MathUtils.LongToBigInt(o.$8n)}][PreMessageId:${MathUtils_1.MathUtils.LongToBigInt(o.X8n)}]`, Log_1.Log.CheckInfo()) && Log_1.Log.Info("CombatInfo", 51, e)
     }
     static FilterCmd(e)
     {
@@ -56,13 +56,13 @@ class CombatDebugController extends ControllerBase_1.ControllerBase
             const FormationAttributeController = require("../Module/Abilities/FormationAttributeController").FormationAttributeController;
             
 `;
-            ret = (game, Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 19, "脚本执行...", ["代码", filteredScript]), String(eval(preProcess + filteredScript)));
-            return Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 19, "脚本执行执行完成", ["返回值", ret]), ret
+            ret = (game, Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 20, "脚本执行...", ["代码", filteredScript]), String(eval(preProcess + filteredScript)));
+            return Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 20, "脚本执行执行完成", ["返回值", ret]), ret
         }
         catch (error)
         {
-            return error instanceof Error ? (Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Editor", 19, "脚本执行异常", error, ["err", error.name], ["msg", error.message]), `${error.name}:${error.message}
-` + error.stack) : (Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 19, "脚本执行异常", ["error", error]), String(error))
+            return error instanceof Error ? (Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Editor", 20, "脚本执行异常", error, ["err", error.name], ["msg", error.message]), `${error.name}:${error.message}
+` + error.stack) : (Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 20, "脚本执行异常", ["error", error]), String(error))
         }
     }
     static DataReport(e, t)

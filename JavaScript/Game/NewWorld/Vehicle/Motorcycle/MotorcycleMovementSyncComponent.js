@@ -29,7 +29,7 @@ let MotorcycleMovementSyncComponent = class MotorcycleMovementSyncComponent exte
         this.zup = (e, t) =>
         {
             var o;
-            this.ActorComp.IsMoveAutonomousProxy && ((o = Protocol_1.Aki.Protocol.Htp.create()).LWn = e; o.F4n = MathUtils_1.MathUtils.NumberToLong(this.ActorComp.CreatureData.GetCreatureDataId()), Net_1.Net.Send(17444, o))
+            this.ActorComp.IsMoveAutonomousProxy && ((o = Protocol_1.Aki.Protocol.Htp.create()).LWn = e; o.F4n = MathUtils_1.MathUtils.NumberToLong(this.ActorComp.CreatureData.GetCreatureDataId()), Net_1.Net.Send(29740, o))
         }
     }
     OnPostActivate()

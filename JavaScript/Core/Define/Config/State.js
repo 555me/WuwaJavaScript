@@ -28,18 +28,18 @@ class State
     {
         return this.sortindex()
     }
-    get AudioName()
+    get WwiseStateName()
     {
-        return this.audioname()
+        return this.wwisestatename()
     }
-    __init(t, s)
+    __init(t, e)
     {
         return this.z7 = t;
-        this.J7 = s, this
+        this.J7 = e, this
     }
-    static getRootAsState(t, s)
+    static getRootAsState(t, e)
     {
-        return (s || new State).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new State).__init(t.readInt32(t.position()) + t.position(), t)
     }
     stateid()
     {
@@ -48,26 +48,26 @@ class State
     }
     statename(t)
     {
-        var s = this.J7.__offset(this.z7, 6);
-        s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        var e = this.J7.__offset(this.z7, 6);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
     countryid(t)
     {
-        var s = this.J7.__offset(this.z7, 8);
-        s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        var e = this.J7.__offset(this.z7, 8);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
     sortindex()
     {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    audioname(t)
+    wwisestatename(t)
     {
-        var s = this.J7.__offset(this.z7, 12);
-        s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+        var e = this.J7.__offset(this.z7, 12);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
 }
 exports.State = State;

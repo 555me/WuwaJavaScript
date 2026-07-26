@@ -14,7 +14,7 @@ class DollGrabMachineCountDownView extends UiViewBase_1.UiViewBase
     {
         super(...arguments);
         this.Pxf = void 0;
-        this.xU0 = e =>
+        this.cD0 = e =>
         {
             this.UiViewSequence?.IsInSequence() && this.UiViewSequence?.StopSequenceByKey("Start")
         }
@@ -26,11 +26,11 @@ class DollGrabMachineCountDownView extends UiViewBase_1.UiViewBase
     OnBeforeShow()
     {
         this.Pxf = this.GetItem(0);
-        this.Pxf?.SetAnchorOffsetY(0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDollGrabMachineEnd; this.xU0)
+        this.Pxf?.SetAnchorOffsetY(0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDollGrabMachineEnd; this.cD0)
     }
     OnAfterPlayStartSequence()
     {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachineEndCoolDown), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineEnd; this.xU0);
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachineEndCoolDown), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineEnd; this.cD0);
         this.CloseMe()
     }
 }

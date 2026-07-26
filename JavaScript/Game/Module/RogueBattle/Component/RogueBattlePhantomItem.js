@@ -43,7 +43,7 @@ this.eTt]]
         e.uIc ? (this.Data = e, (s = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResPokemon(e.uIc.v9n)) && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), s.PokemonName); this.SetTextureByPath(s.PokemonIcon; this.GetTexture(0)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), s.PokemonSkillDesc); this.GetText(2).SetUIActive(1 === ModelManager_1.ModelManager.RogueBattleModel.DescMode), (s = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResQualityConfig(s.Quality)) && (this.SetTextureByPath(s.PhantomBgA; this.GetTexture(6)); this.SetTextureByPath(s.PhantomBgB; this.GetTexture(7))); s = new UiAsyncTask_1.UiAsyncTask("RogueBattlePhantomItem.Refresh", async () =>
         {
             await this.AffixLayout.RefreshByDataAsync(e.uIc.e5c)
-        }); this.RunAsyncTask(s))) : Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 34, "不是声骸类型的数据", ["Type", e.hIc])
+        }); this.RunAsyncTask(s))) : Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 35, "不是声骸类型的数据", ["Type", e.hIc])
     }
     OnSelected(e)
     {

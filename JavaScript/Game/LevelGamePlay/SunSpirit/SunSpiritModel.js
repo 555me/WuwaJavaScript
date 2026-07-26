@@ -181,7 +181,7 @@ class SunSpiritModel extends ModelBase_1.ModelBase
                                 for (const h of o) _.Add(h);
                                 return _
                             }
-                            Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 50, "加载日灵外观DA失败", ["InstId", i], ["ConfigId", t], ["Path", e])
+                            Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 51, "加载日灵外观DA失败", ["InstId", i], ["ConfigId", t], ["Path", e])
                         }
                     }
                 }
@@ -227,7 +227,7 @@ class SunSpiritModel extends ModelBase_1.ModelBase
     }
     GetSunSpiritConfig()
     {
-        return this.aeg || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: 获取配置时配置异步加载尚未完成，触发同步加载兜底，需要关注加载性能"); this.aeg = new SunSpiritConfig_1.SunSpiritConfig; this.LoadAndInitSunSpiritConfig(!1));
+        return this.aeg || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 40, "日灵: 获取配置时配置异步加载尚未完成，触发同步加载兜底，需要关注加载性能"); this.aeg = new SunSpiritConfig_1.SunSpiritConfig; this.LoadAndInitSunSpiritConfig(!1));
         this.aeg
     }
     nrC(e)
@@ -241,10 +241,10 @@ class SunSpiritModel extends ModelBase_1.ModelBase
         i && !this.orC.has(i) && this.orC.add(i);
         i = SUN_SPIRIT_CONFIG_DA_PATH;
         if (e)
-            if (this.seg !== ResourceSystem_1.ResourceSystem.InvalidId) Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "加载配置: 异步加载中，不重复加载", ["Path", i]);
+            if (this.seg !== ResourceSystem_1.ResourceSystem.InvalidId) Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 40, "加载配置: 异步加载中，不重复加载", ["Path", i]);
             else
             {
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "加载配置: 异步加载", ["Path", i]);
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 40, "加载配置: 异步加载", ["Path", i]);
                 let t = !1;
                 e = ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.BP_SunSpiritConfig_C, (e, i) =>
                 {
@@ -254,7 +254,7 @@ class SunSpiritModel extends ModelBase_1.ModelBase
                 });
                 t || (this.seg = e)
             }
-        else this.seg !== ResourceSystem_1.ResourceSystem.InvalidId && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "加载配置: 异步加载中，取消并改为同步加载", ["Path", i]), ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.seg); this.seg = ResourceSystem_1.ResourceSystem.InvalidId);
+        else this.seg !== ResourceSystem_1.ResourceSystem.InvalidId && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 40, "加载配置: 异步加载中，取消并改为同步加载", ["Path", i]), ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.seg); this.seg = ResourceSystem_1.ResourceSystem.InvalidId);
         this.OnLoadSunSpiritConfig(ResourceSystem_1.ResourceSystem.Load(i, UE.BP_SunSpiritConfig_C), i);
         this.nrC(!0)
     }
@@ -265,7 +265,7 @@ class SunSpiritModel extends ModelBase_1.ModelBase
     }
     OnLoadSunSpiritConfig(e, i)
     {
-        this.seg = ResourceSystem_1.ResourceSystem.InvalidId, e?.IsValid() ? (this.aeg || (this.aeg = new SunSpiritConfig_1.SunSpiritConfig); this.aeg.UpdateFromUeData(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "初始化日灵配置成功", ["Path", i])) : Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 39, "加载日灵配置DA失败", ["Path", i])
+        this.seg = ResourceSystem_1.ResourceSystem.InvalidId, e?.IsValid() ? (this.aeg || (this.aeg = new SunSpiritConfig_1.SunSpiritConfig); this.aeg.UpdateFromUeData(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 40, "初始化日灵配置成功", ["Path", i])) : Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 40, "加载日灵配置DA失败", ["Path", i])
     }
     GetDebugString()
     {

@@ -41,7 +41,7 @@ this.kVc]]
     }
     Es_()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69; this.constructor.name, ["DataParam";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70; this.constructor.name, ["DataParam";
 this.OpenParam])
     }
     async OnBeforeStartAsync()
@@ -93,12 +93,12 @@ this.OpenParam])
     }
     DiceAnimStart()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("DangoMonopoly", 69, "RollDice=>掷骰子动画开始");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("DangoMonopoly", 70, "RollDice=>掷骰子动画开始");
         this.SetDiceVisible(!0)
     }
     DiceAnimEnd()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("DangoMonopoly", 69, "RollDice=>掷骰子动画结束");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("DangoMonopoly", 70, "RollDice=>掷骰子动画结束");
         this.IsRollDiceFinish = !0;
         this.ActivityData.RollDice.DiceOutlineBp?.SetActorHiddenInGame(!0);
         this.CloseMe()
@@ -110,7 +110,7 @@ this.OpenParam])
     }
     async PlayBuffEffect(t)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("DangoMonopoly", 69, "RollDice=>展示特性效果");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("DangoMonopoly", 70, "RollDice=>展示特性效果");
         t = (ConfigManager_1.ConfigManager.ActivityDangoMonopolyConfig?.GetProperty(t))?.PropertyInfo[0];
         if (t) switch (t)
         {

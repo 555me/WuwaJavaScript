@@ -33,7 +33,7 @@ class SdkLoadPopUpView extends UiViewBase_1.UiViewBase
         e && 0 < e && (this.qnl = e; this.R6t(); this.TDe = TimerSystem_1.GameplayTimerSystem.Forever(() =>
         {
             this.qnl--;
-            this.qnl < 0 && (this.CloseMe(), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("KuroSdk", 27, "SDK:读取中弹窗触发自动关闭", ["reason";
+            this.qnl < 0 && (this.CloseMe(), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("KuroSdk", 28, "SDK:读取中弹窗触发自动关闭", ["reason";
 this.Pe.OpenReason])
         }, TIMERGAP))
     }

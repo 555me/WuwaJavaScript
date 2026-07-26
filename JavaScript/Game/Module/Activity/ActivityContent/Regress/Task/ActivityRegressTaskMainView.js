@@ -150,7 +150,7 @@ class ActivityRegressTaskMainView extends UiViewBase_1.UiViewBase
                 await (i = new ActivityRegressDoubleDropSubView_1.ActivityRegressDoubleDropSubView).CreateThenShowByResourceIdAsync("UiItem_CircumfluenceChallenge", t);
                 break;
             default:
-                Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 63, "回流活动->未定义的子任务界面类型!", ["viewType", e])
+                Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 64, "回流活动->未定义的子任务界面类型!", ["viewType", e])
         }
         return i
     }

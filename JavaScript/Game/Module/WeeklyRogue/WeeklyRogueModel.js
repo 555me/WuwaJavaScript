@@ -25,7 +25,7 @@ class WeeklyRogueModel extends ModelBase_1.ModelBase
         this.I2u = new Map;
         this.ModifierIdInForce = 0;
         this.OptionMap = new Map;
-        this.B80 = new Map;
+        this.E70 = new Map;
         this.CurrentLayer = 0;
         this.MaxLayer = 0;
         this.CurrentBindId = 0;
@@ -42,15 +42,15 @@ class WeeklyRogueModel extends ModelBase_1.ModelBase
     }
     get CurrencyDictMap()
     {
-        return this.B80
+        return this.E70
     }
     SetCurrency(e, t)
     {
-        this.B80.set(e, t)
+        this.E70.set(e, t)
     }
     GetCurrency(e)
     {
-        return this.B80.get(e) ?? 0
+        return this.E70.get(e) ?? 0
     }
     get CycleId()
     {
@@ -75,7 +75,7 @@ class WeeklyRogueModel extends ModelBase_1.ModelBase
     get ActivityData()
     {
         var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.CurrentActivityId);
-        return e || (Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 37, "周常肉鸽数据未创建,请检查调用时机", ["Id";
+        return e || (Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 38, "周常肉鸽数据未创建,请检查调用时机", ["Id";
 this.CurrentActivityId]), new WeeklyRogueData_1.WeeklyRogueData)
     }
     HasLastInfo()

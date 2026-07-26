@@ -14,7 +14,7 @@ class LordInInstanceExitHandler extends InstanceDungeonExitHandlerBase_1.Instanc
     Checker()
     {
         var e;
-        return !(!ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() || (e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(), !(e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e))) || !LordInInstanceExitHandler._Ev.has(e.InstSubType))
+        return !(!ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() || (e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(), !(e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e))) || !LordInInstanceExitHandler.Axv.has(e.InstSubType))
     }
     HandleExit(e)
     {
@@ -27,5 +27,5 @@ class LordInInstanceExitHandler extends InstanceDungeonExitHandlerBase_1.Instanc
             ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeonRequest(), e?.ConfirmBack && e?.ConfirmBack()
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(r)
     }
-}(exports.LordInInstanceExitHandler = LordInInstanceExitHandler)._Ev = new Set([3, 4, 61, 62, 63, 64, 65]);
+}(exports.LordInInstanceExitHandler = LordInInstanceExitHandler).Axv = new Set([3, 4, 61, 62, 63, 64, 65]);
 //# sourceMappingURL=LordInInstanceExitHandler.js.map

@@ -44,15 +44,15 @@ class MotorcycleDiyEditRootView extends UiViewBase_1.UiViewBase
         this.lIg = 0;
         this._Ig = 0;
         this.DYg = !1;
-        this.EDp = !1;
-        this.IDp = void 0;
-        this.bGp = void 0;
+        this.TDp = !1;
+        this.RDp = void 0;
+        this.wGp = void 0;
         this.R6e = (i, t) =>
         {
             var e = new MotorcycleTabItem_1.MotorcycleEditTabItem;
             return e.OnRegisterViewCallback = i =>
             {
-                i && (i.OnTabCameraClick = this.uPg; i.OnSelectItemClick = this.TDp; i.GetLocalPresetData = this.RDp; i.OnEditPresetChanged = this.WQp)
+                i && (i.OnTabCameraClick = this.uPg; i.OnSelectItemClick = this.LDp; i.GetLocalPresetData = this.bDp; i.OnEditPresetChanged = this.zQp)
             }, e
         };
         this.Bpt = i =>
@@ -80,11 +80,11 @@ class MotorcycleDiyEditRootView extends UiViewBase_1.UiViewBase
             this.fIf(i);
             this.Ezf()
         };
-        this.TDp = (i, t, e) =>
+        this.LDp = (i, t, e) =>
         {
             this.oSf(i, t, e)
         };
-        this.WQp = (i, e) =>
+        this.zQp = (i, e) =>
         {
             if (this.Ivt && 0 !== this.yvt.length)
             {
@@ -109,9 +109,9 @@ class MotorcycleDiyEditRootView extends UiViewBase_1.UiViewBase
                         }
             }
         };
-        this.RDp = () =>
+        this.bDp = () =>
         {
-            if (0 !== this.bGp) return this.IDp
+            if (0 !== this.wGp) return this.RDp
         };
         this.gIf = () =>
         {
@@ -121,7 +121,7 @@ class MotorcycleDiyEditRootView extends UiViewBase_1.UiViewBase
         };
         this.sSf = () =>
         {
-            this.KQp()
+            this.JQp()
         };
         this.tSf = () =>
         {
@@ -137,13 +137,13 @@ class MotorcycleDiyEditRootView extends UiViewBase_1.UiViewBase
         };
         this.CloseClick = () =>
         {
-            var i = 0 === this.bGp;
-            this.EDp || i ? (i = i ? 511 : 490, (i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(i)).FunctionMap.set(1, () =>
+            var i = 0 === this.wGp;
+            this.TDp || i ? (i = i ? 511 : 490, (i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(i)).FunctionMap.set(1, () =>
             {
                 var i = {
-                    FrameId: this.IDp.FrameId,
-                    StickerIds: this.IDp.StickerIds,
-                    DecorationIds: this.IDp.DecorateIds
+                    FrameId: this.RDp.FrameId,
+                    StickerIds: this.RDp.StickerIds,
+                    DecorationIds: this.RDp.DecorateIds
                 };
                 MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.LoadMotorByParam(i, () =>
                 {
@@ -151,7 +151,7 @@ class MotorcycleDiyEditRootView extends UiViewBase_1.UiViewBase
                 })
             }), i.FunctionMap.set(2, () =>
             {
-                this.KQp()
+                this.JQp()
             }); i.IsEscViewTriggerCallBack = !1, ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)) : this.CloseMe()
         }
     }
@@ -166,7 +166,7 @@ this.sSf]]
     OnStart()
     {
         var i = this.OpenParam;
-        i && (this.rmo = i.OpenTabView; this.IDp = i.PresetData; this.bGp = i.CustomMode);
+        i && (this.rmo = i.OpenTabView; this.RDp = i.PresetData; this.wGp = i.CustomMode);
         this.InitTabComponent();
         this.GetButton(7).RootUIComp.SetUIActive(!0);
         this._rm()
@@ -243,17 +243,17 @@ this.sSf]]
     {
         i = 2 === i;
         this.GetExtendToggle(3).RootUIComp.SetUIActive(i && 3 === t);
-        i = this.bDp();
-        t = 0 === this.bGp;
+        i = this.PDp();
+        t = 0 === this.wGp;
         this.GetButton(7).SetSelfInteractive(i || t);
-        this.EDp = i
+        this.TDp = i
     }
-    bDp()
+    PDp()
     {
         var i, t, e, o, r, s;
-        return !!this.IDp && (i = (e = ModelManager_1.ModelManager.MotorcycleDiyModel).GetSelectedStickerIdList(); t = e.GetSelectedDecorationIdList(); e = e.GetSelectedFrameId(); o = this.IDp.StickerIds ?? []; r = this.IDp.DecorateIds ?? []; s = this.IDp.FrameId ?? 0, !this.wDp(i, o) || !this.wDp(t, r) || e !== s)
+        return !!this.RDp && (i = (e = ModelManager_1.ModelManager.MotorcycleDiyModel).GetSelectedStickerIdList(); t = e.GetSelectedDecorationIdList(); e = e.GetSelectedFrameId(); o = this.RDp.StickerIds ?? []; r = this.RDp.DecorateIds ?? []; s = this.RDp.FrameId ?? 0, !this.ADp(i, o) || !this.ADp(t, r) || e !== s)
     }
-    wDp(t, e)
+    ADp(t, e)
     {
         if (t !== e)
         {
@@ -263,29 +263,29 @@ this.sSf]]
         }
         return !0
     }
-    KQp()
+    JQp()
     {
-        0 === this.bGp ? this.QQp().then(i =>
+        0 === this.wGp ? this.ZQp().then(i =>
         {
             i && (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("DIYProjectTips02"); this.CloseMe())
-        }) : this.LDp().then(i =>
+        }) : this.wDp().then(i =>
         {
-            i && (this.GetButton(7).SetSelfInteractive(!1); this.EDp = !1, ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("DIYProjectTips04"); this.CloseMe())
+            i && (this.GetButton(7).SetSelfInteractive(!1); this.TDp = !1, ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("DIYProjectTips04"); this.CloseMe())
         })
     }
-    async QQp(i = !1)
+    async ZQp(i = !1)
     {
         var t = ModelManager_1.ModelManager.MotorcycleDiyModel;
         e = t.GetSelectedStickerIdList();
         o = t.GetSelectedDecorationIdList();
         r = t.GetSelectedFrameId();
-        s = this.IDp.Name;
+        s = this.RDp.Name;
         return await ControllerHolder_1.ControllerHolder.MotorcycleDiyController.CreateMotorOutlookPresetRequestAsync(e, o, r, s) === Protocol_1.Aki.Protocol.Q4n.KRs && (0 <= (e = t.GetAllPresetDataList(!0).length - 1) && !i && this.OpenParam.OnNewCustomPresetCreated?.(e), !0)
     }
-    async LDp()
+    async wDp()
     {
         var i, t, e, o, r;
-        return !(!this.EDp || !this.IDp || (i = ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedStickerIdList(); t = ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedDecorationIdList(); e = ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedFrameId(); o = this.IDp.CustomId; r = this.IDp.Name, await ControllerHolder_1.ControllerHolder.MotorcycleDiyController.EditMotorOutlookPresetRequestAsync(o, i, t, e, r) !== Protocol_1.Aki.Protocol.Q4n.KRs) || (this.IDp.StickerIds = i; this.IDp.DecorateIds = t; this.IDp.FrameId = e, 0))
+        return !(!this.TDp || !this.RDp || (i = ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedStickerIdList(); t = ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedDecorationIdList(); e = ModelManager_1.ModelManager.MotorcycleDiyModel.GetSelectedFrameId(); o = this.RDp.CustomId; r = this.RDp.Name, await ControllerHolder_1.ControllerHolder.MotorcycleDiyController.EditMotorOutlookPresetRequestAsync(o, i, t, e, r) !== Protocol_1.Aki.Protocol.Q4n.KRs) || (this.RDp.StickerIds = i; this.RDp.DecorateIds = t; this.RDp.FrameId = e, 0))
     }
     n8_()
     {
@@ -319,7 +319,7 @@ this.sSf]]
     {
         this.UiBehaviourHomeBtn?.AddExtraAsyncCallback(async () =>
         {
-            0 === this.bGp ? await this.QQp(!0) : await this.LDp()
+            0 === this.wGp ? await this.ZQp(!0) : await this.wDp()
         })
     }
 }

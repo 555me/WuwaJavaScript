@@ -67,14 +67,14 @@ class TsTaskFindPositionInNavRange extends TsTaskAbortImmediatelyBase_1.default
                 if (this.TsRangeCenterKey)
                 {
                     var o = ControllerHolder_1.ControllerHolder.BlackboardController.GetVectorValueByEntity(s; this.TsRangeCenterKey);
-                    if (!o) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 42, "不存在BlackboardKey", ["Key";
+                    if (!o) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 43, "不存在BlackboardKey", ["Key";
 this.TsRangeCenterKey]), void this.FinishExecute(!1);
                     this.RangeCenter.DeepCopy(o)
                 }
                 else this.RangeCenter.DeepCopy(i.ActorLocationProxy);
                 this.InitRangeInfo(r);
                 o = this.RandomPosition;
-                this.GetRandomPosition(t, i, o) ? (ControllerHolder_1.ControllerHolder.BlackboardController.SetVectorValueByEntity(s; this.TsBlackboardKey, o.X, o.Y, o.Z), o.SubtractionEqual(i.ActorLocationProxy), ControllerHolder_1.ControllerHolder.BlackboardController.SetVectorValueByEntity(s; this.TsBlackboardDirection, o.X, o.Y, o.Z); this.FinishExecute(!0)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 42, "TsTaskFindPositionInNavRange.未寻到合法点", ["center";
+                this.GetRandomPosition(t, i, o) ? (ControllerHolder_1.ControllerHolder.BlackboardController.SetVectorValueByEntity(s; this.TsBlackboardKey, o.X, o.Y, o.Z), o.SubtractionEqual(i.ActorLocationProxy), ControllerHolder_1.ControllerHolder.BlackboardController.SetVectorValueByEntity(s; this.TsBlackboardDirection, o.X, o.Y, o.Z); this.FinishExecute(!0)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 43, "TsTaskFindPositionInNavRange.未寻到合法点", ["center";
 this.RangeCenter], ["radius";
 this.TsRangeRadius]); this.FinishExecute(!1))
             }

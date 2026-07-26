@@ -26,7 +26,7 @@ class WorldMapMultiFloorComponent extends MapComponent_1.MapComponent
         {
             this.Ial(e, !0, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapSubMapChangedFromUpdate, e)
         };
-        this.E70 = () =>
+        this.u90 = () =>
         {
             var e = this.yal;
             void 0 !== this.SelectedMultiMapGroupId && void 0 !== e && 0 !== e && this.NYa.Map.ShowSubMapTile(this.SelectedMultiMapGroupId, e, !0)
@@ -40,7 +40,7 @@ class WorldMapMultiFloorComponent extends MapComponent_1.MapComponent
     {
         var e = this.Parent;
         if (void 0 !== e) return e;
-        this.LogError(63, "[地图系统]->二级界面组件没有附加到容器下！")
+        this.LogError(64, "[地图系统]->二级界面组件没有附加到容器下！")
     }
     get SelectedMultiMapGroupId()
     {
@@ -52,11 +52,11 @@ class WorldMapMultiFloorComponent extends MapComponent_1.MapComponent
     }
     OnEnable()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSubMapChanged; this.OnChangeMultiMapFloor), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MultiMapUnlockChanged; this.E70)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSubMapChanged; this.OnChangeMultiMapFloor), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MultiMapUnlockChanged; this.u90)
     }
     OnDisable()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapSubMapChanged; this.OnChangeMultiMapFloor), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MultiMapUnlockChanged; this.E70)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapSubMapChanged; this.OnChangeMultiMapFloor), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MultiMapUnlockChanged; this.u90)
     }
     Reset()
     {

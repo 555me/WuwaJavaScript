@@ -92,7 +92,7 @@ class PhantomArenaEntranceRepeatTabView extends PhantomArenaChildViewBase_1.Phan
     {
         var e;
         t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleChallenge(this.hyc);
-        t ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.ChallengeName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t.NpcDesc); t = ModelManager_1.ModelManager.PhantomArenaModel.GetRewardListByChallengeId(this.hyc); this.a71.RefreshByData(t); t = ModelManager_1.ModelManager.PhantomArenaModel.GetMasterLevel(this.ActivityId); t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetRepeatGymExpWeekLimitByLevel(t); e = ModelManager_1.ModelManager.PhantomArenaModel.GetMasterExpWeek(this.ActivityId), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(6), "PhantomBattle_1117", e, t)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 75, "获取挑战信息失败", ["ChallengeId";
+        t ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.ChallengeName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), t.NpcDesc); t = ModelManager_1.ModelManager.PhantomArenaModel.GetRewardListByChallengeId(this.hyc); this.a71.RefreshByData(t); t = ModelManager_1.ModelManager.PhantomArenaModel.GetMasterLevel(this.ActivityId); t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetRepeatGymExpWeekLimitByLevel(t); e = ModelManager_1.ModelManager.PhantomArenaModel.GetMasterExpWeek(this.ActivityId), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(6), "PhantomBattle_1117", e, t)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 76, "获取挑战信息失败", ["ChallengeId";
 this.hyc])
     }
     Yhu()

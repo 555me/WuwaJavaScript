@@ -35,7 +35,7 @@ class TuningStandModel extends ModelBase_1.ModelBase
         this.Config = t;
         this.ResetTimes = 0;
         this.InitGridData();
-        this.InitTalkBubble(), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 77, "调律台资源开始加载")
+        this.InitTalkBubble(), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 78, "调律台资源开始加载")
     }
     GetIsPressing()
     {
@@ -217,7 +217,7 @@ class TuningStandModel extends ModelBase_1.ModelBase
                 }
             } for (const o of e)
             if (o[1] === i) return o[0];
-        return Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 77, "Check Recover Leading Error", ["RecoverList", t]), -1
+        return Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 78, "Check Recover Leading Error", ["RecoverList", t]), -1
     }
     RecoverGrid(t)
     {

@@ -65,9 +65,9 @@ class VisionRefineSubResultView extends UiViewBase_1.UiViewBase
         this.nhd = new VisionRefineBatchResultButton;
         this.nhd.OnClickCallback = this.p5t, await this.nhd.CreateThenShowByActorAsync(this.GetItem(5).GetOwner());
         this.nhd.SetText("Text_Confirm_Text"), t.ConfirmTipTextId && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), t.ConfirmTipTextId);
-        this.P4p(t)
+        this.B4p(t)
     }
-    P4p(i)
+    B4p(i)
     {
         var e;
         i.HasRecommendData ? (e = this.LMC(i.LeftAttrList), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), HAVE_AVAILABLE_ATTR_TEXT_ID, e); this.GetText(7)?.SetUIActive(!0); e = this.LMC(i.RightAttrList), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), HAVE_AVAILABLE_ATTR_TEXT_ID, e); this.GetText(8)?.SetUIActive(!0)) : (this.GetText(7)?.SetUIActive(!1); this.GetText(8)?.SetUIActive(!1))
@@ -89,7 +89,7 @@ class VisionRefineSubResultView extends UiViewBase_1.UiViewBase
         var i;
         e = this.OpenParam;
         t = e.UniqueId;
-        void 0 !== t && (void 0 === (i = ModelManager_1.ModelManager.InventoryModel.GetAttributeItemData(t)) ? Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 75, "Proto_PhantomPolishResponse.Proto_UpdateInfo为空") : (i.CanLock() && !i.GetIsLock() && ControllerHolder_1.ControllerHolder.InventoryController.ItemLockRequest(t, !0), e.OnClickConfirm && await e.OnClickConfirm(); this.CloseMe()))
+        void 0 !== t && (void 0 === (i = ModelManager_1.ModelManager.InventoryModel.GetAttributeItemData(t)) ? Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 76, "Proto_PhantomPolishResponse.Proto_UpdateInfo为空") : (i.CanLock() && !i.GetIsLock() && ControllerHolder_1.ControllerHolder.InventoryController.ItemLockRequest(t, !0), e.OnClickConfirm && await e.OnClickConfirm(); this.CloseMe()))
     }
 }
 exports.VisionRefineSubResultView = VisionRefineSubResultView;

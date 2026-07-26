@@ -13,9 +13,9 @@ class RoguelikeBossChallengeBuffListItem extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.Sf0 = void 0;
+        this.wf0 = void 0;
         this.CurrentDataList = [];
-        this.Mf0 = () => new RoguelikeBossChallengeDebuffItem_1.RoguelikeBossChallengeDebuffItem
+        this.bf0 = () => new RoguelikeBossChallengeDebuffItem_1.RoguelikeBossChallengeDebuffItem
     }
     OnRegisterComponent()
     {
@@ -23,16 +23,16 @@ class RoguelikeBossChallengeBuffListItem extends UiPanelBase_1.UiPanelBase
     }
     OnStart()
     {
-        this.Sf0 = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1); this.Mf0; this.GetItem(2).GetOwner())
+        this.wf0 = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1); this.bf0; this.GetItem(2).GetOwner())
     }
     RefreshBuffList(e)
     {
         this.CurrentDataList = e;
-        this.Sf0?.RefreshByData(e)
+        this.wf0?.RefreshByData(e)
     }
     OnBeforeDestroy()
     {
-        this.Sf0 = void 0;
+        this.wf0 = void 0;
         this.CurrentDataList = []
     }
 }

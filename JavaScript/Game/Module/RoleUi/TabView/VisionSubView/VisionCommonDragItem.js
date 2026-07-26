@@ -90,9 +90,9 @@ class VisionCommonDragItem
         {
             var i;
             this.Fgo();
-            this.Vgo(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 27, "OnPointUp", ["OnPointUp";
-this.Xy]), ModelManager_1.ModelManager.PhantomBattleModel.CheckIfCurrentDragIndex(this.Xy) && (ModelManager_1.ModelManager.PhantomBattleModel.ClearCurrentDragIndex(); this.Ggo ? this.Hgo() ? this.jgo(!0) : this.jgo() : this.$8i ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 27, "OnPointUp", ["this.IfBeginDrag";
-this.cgo]); i = this.Uqe < CLICKTIME, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 27, "OnPointUp", ["timeState", i]); this.cgo || this.jgo()) : this.Wgo() && this.jgo(!0))
+            this.Vgo(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 28, "OnPointUp", ["OnPointUp";
+this.Xy]), ModelManager_1.ModelManager.PhantomBattleModel.CheckIfCurrentDragIndex(this.Xy) && (ModelManager_1.ModelManager.PhantomBattleModel.ClearCurrentDragIndex(); this.Ggo ? this.Hgo() ? this.jgo(!0) : this.jgo() : this.$8i ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 28, "OnPointUp", ["this.IfBeginDrag";
+this.cgo]); i = this.Uqe < CLICKTIME, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 28, "OnPointUp", ["timeState", i]); this.cgo || this.jgo()) : this.Wgo() && this.jgo(!0))
         };
         this.Agt = t =>
         {

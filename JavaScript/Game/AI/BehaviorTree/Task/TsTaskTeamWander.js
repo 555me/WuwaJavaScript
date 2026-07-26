@@ -117,7 +117,7 @@ class TsTaskTeamWander extends TsTaskAbortImmediatelyBase_1.default
                         if (Time_1.Time.Now > this.NextDetectAllyTime && (this.NextDetectAllyTime = Time_1.Time.Now + ALLY_DETECT_PERIOD, AiContollerLibrary_1.AiControllerLibrary.AllyBlockDirections(s; this.TmpSelfToTarget; this.TsAllyDetect; this.BlockDirectionsCache)); this.UpdateCurrentMoveDirection(a, o, h; this.BlockDirectionsCache, r.ActorLocationProxy; this.TmpSelfToTarget); this.NavigationInterval > NAV_INTERVAL_TIME)
                         {
                             if (this.NavigationInterval = 0; this.SetMoveToLocation(this.Destination, s.CharActorComp, e)) return;
-                            Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "TeamWander 寻路失败", ["EntityId", r.Entity.Id]);
+                            Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "TeamWander 寻路失败", ["EntityId", r.Entity.Id]);
                             this.StopMoveToLocation(s.CharActorComp)
                         }
                         const l = r.Entity.GetComponent(50);

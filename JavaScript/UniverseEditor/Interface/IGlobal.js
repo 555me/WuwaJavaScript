@@ -91,7 +91,8 @@ function getGlobalConfig()
         TimeSchedulePath: "Content/Data/Json/TimeSchedule.json",
         AiBehaviorTreePath: "Content/Data/Json/AiBehaviorTree.json",
         RecallDataConfigPath: "Content/Data/Json/RecallData.json",
-        CombatOperationCaptureDir: "Content/Data/CombatOperationCapture"
+        CombatOperationCaptureDir: "Content/Data/CombatOperationCapture",
+        RecallEntityConfigPath: "Content/Data/Json/RecallEntityConfig.json"
     } :
     {
         FlowListDir: "../Config/Raw/Tables/k.可视化编辑/j.剧情",
@@ -185,7 +186,8 @@ function getGlobalConfig()
         DungeonAreaReachableDataPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/DungeonAreaReachableData.json",
         TimeSchedulePath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/TimeSchedule.json",
         AiBehaviorTreePath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/AiBehaviorTree.json",
-        RecallDataConfigPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/RecallData.json"
+        RecallDataConfigPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__/Json/RecallData.json",
+        RecallEntityConfigPath: "../Config/Raw/Tables/k.可视化编辑/__Temp__Json/RecallEntityConfig.json"
     }
 }
 exports.GLOBAL_CONFIG_PATH = (0, Init_1.isUe5)() ? "Content/Aki/Data/Json/Global.json" : "../Config/Raw/Tables/k.可视化编辑/Global.json";
@@ -280,6 +282,7 @@ exports.globalConfigTemp = {
     QuestListExportDir: "Content/Aki/UniverseEditorConfig/Quest",
     LevelPlayListExportDir: "Content/Aki/UniverseEditorConfig/LevelPlay",
     RecallDataConfigPath: "Content/Aki/UniverseEditorConfig/Json/RecallData.json",
-    CombatOperationCaptureDir: "Content/Aki/UniverseEditorConfig/CombatOperationCapture"
+    CombatOperationCaptureDir: "Content/Aki/UniverseEditorConfig/CombatOperationCapture",
+    RecallEntityConfigPath: "Content/Aki/UniverseEditorConfig/Json/RecallEntityConfig.json"
 };
 //# sourceMappingURL=IGlobal.js.map

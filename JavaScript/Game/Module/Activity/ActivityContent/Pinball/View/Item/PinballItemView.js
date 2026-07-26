@@ -35,25 +35,25 @@ class PinballItemView extends UiPanelBase_1.UiPanelBase
         super(...arguments);
         this.Data = void 0;
         this.wxC = [];
-        this.m3p = void 0;
-        this.g3p = 0;
+        this.p3p = void 0;
+        this.v3p = 0;
         this.LongPressButton = void 0;
         this.swt = void 0;
         this.LPt = void 0;
         this.rEd = void 0;
-        this.cXp = void 0;
+        this.CXp = void 0;
         this.yPt = void 0;
         this.IPt = void 0;
         this.TPt = void 0;
         this.DPt = void 0;
         this.RPt = void 0;
         this.hwt = void 0;
-        this.f3p = async t =>
+        this.y3p = async t =>
         {
             var i;
-            e = ++this.g3p;
+            e = ++this.v3p;
             s = this.GetItem(8);
-            s && (t = t.GoodsData?.GetGoodsId() ?? 0; i = ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked, t), 0 < t && !i ? this.m3p || (t = new PinballShopItemNewTagView_1.PinballShopItemNewTagView, await (this.m3p = t).CreateThenShowByResourceIdAsync(PinballShopItemNewTagView_1.PinballShopItemNewTagView.ResourceId, s), e !== this.g3p && this.m3p === t && (await t.DestroyAsync(); this.m3p = void 0)) : await this.C3p())
+            s && (t = t.GoodsData?.GetGoodsId() ?? 0; i = ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked, t), 0 < t && !i ? this.p3p || (t = new PinballShopItemNewTagView_1.PinballShopItemNewTagView, await (this.p3p = t).CreateThenShowByResourceIdAsync(PinballShopItemNewTagView_1.PinballShopItemNewTagView.ResourceId, s), e !== this.v3p && this.p3p === t && (await t.DestroyAsync(); this.p3p = void 0)) : await this.S3p())
         };
         this.CPt = new Set;
         this.mPt = new Map;
@@ -117,9 +117,9 @@ class PinballItemView extends UiPanelBase_1.UiPanelBase
         {
             this.hwt && this.hwt(t, this; this.Data)
         };
-        this.dXp = () =>
+        this.pXp = () =>
         {
-            this.cXp?.(
+            this.CXp?.(
             {
                 View: this,
                 State: this.GetItemToggle().GetToggleState(),
@@ -143,15 +143,15 @@ this.GetSprite(4)];
     }
     OnBeforeDestroy()
     {
-        this.m3p?.DestroyAsync();
-        this.m3p = void 0;
+        this.p3p?.DestroyAsync();
+        this.p3p = void 0;
         this.AxC();
         this.LongPressButton?.Clear();
         this.LongPressButton = void 0
     }
     async Apply(t)
     {
-        switch (await this.C3p(); this.oEd(), (this.Data = t).Type)
+        switch (await this.S3p(); this.oEd(), (this.Data = t).Type)
         {
             case 0:
                 await this.ApplyTypeWeapon(t);
@@ -169,7 +169,7 @@ this.GetSprite(4)];
     }
     RefreshByShopData(t)
     {
-        t && (this.G2p(t); this.F3i(t); this.O2p(t); this.RefreshRainbow((t.GoodsData?.GetItemData()?.Quality ?? 0) === MAX_QUALITY_ID); this.F2p(t); this.f3p(t))
+        t && (this.G2p(t); this.F3i(t); this.O2p(t); this.RefreshRainbow((t.GoodsData?.GetItemData()?.Quality ?? 0) === MAX_QUALITY_ID); this.F2p(t); this.y3p(t))
     }
     G2p(t)
     {
@@ -192,15 +192,15 @@ this.GetSprite(4)];
         s = this.GetItem(8);
         s && (i = t.GoodsData?.GetGoodsId() ?? 0; e = ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopTabItemChecked, i); s.SetUIActive(t.BuyLimitCountTextVisible || 0 < i && !e))
     }
-    async C3p()
+    async S3p()
     {
-        this.m3p && (await this.m3p.DestroyAsync(); this.m3p = void 0)
+        this.p3p && (await this.p3p.DestroyAsync(); this.p3p = void 0)
     }
     ApplyTypeItem(t)
     {
         this.ApplyBase();
         var i = ConfigManager_1.ConfigManager.ItemConfig?.GetConfig(t.Item[0].ItemId);
-        i && (this.TrySetTextureByPath(i.Icon; this.GetTexture(6)); this.RefreshTxt(t.Item[1].toString()), (t = qualityColorListMap.get(i.QualityId)) ? (this.RefreshColor(t); this.RefreshRainbow(i.QualityId === MAX_QUALITY_ID)) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "没有对应品质颜色列表", ["qualityId", i.QualityId]))
+        i && (this.TrySetTextureByPath(i.Icon; this.GetTexture(6)); this.RefreshTxt(t.Item[1].toString()), (t = qualityColorListMap.get(i.QualityId)) ? (this.RefreshColor(t); this.RefreshRainbow(i.QualityId === MAX_QUALITY_ID)) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 88, "没有对应品质颜色列表", ["qualityId", i.QualityId]))
     }
     async ApplyTypeRole(t)
     {
@@ -213,7 +213,7 @@ this.GetSprite(4)];
             else
             {
                 var e = ConfigManager_1.ConfigManager.RoleConfig?.GetRoleConfig(i.RoleId);
-                if (!e) return void(Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "角色表角色配置不存在", ["RoleId", i.RoleId]));
+                if (!e) return void(Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 88, "角色表角色配置不存在", ["RoleId", i.RoleId]));
                 this.RefreshTxtByTextId(e.Name)
             }
             this.TrySetSpriteByPath(ROLE_SPRITE_QUALITY_PATH; this.GetSprite(3), !1);
@@ -230,7 +230,7 @@ this.RefreshComponent(PinballItemGridLockComponent_1.PinballItemGridLockComponen
 this.RefreshComponent(PinballItemGridUnavailableWeaponComponent_1.PinballItemGridUnavailableWeaponComponent, o, 1, o)];
             await Promise.all(i)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "星弹奇游角色配置不存在", ["RoleId", t.Id])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 88, "星弹奇游角色配置不存在", ["RoleId", t.Id])
     }
     async ApplyTypeWeapon(t)
     {
@@ -241,7 +241,7 @@ this.RefreshComponent(PinballItemGridUnavailableWeaponComponent_1.PinballItemGri
 this.RefreshComponent(PinballItemGridLockComponent_1.PinballItemGridLockComponent, i, 0, i);
 this.RefreshComponent(PinballItemGridRoleHeadComponent_1.PinballItemGridRoleHeadComponent, e, 0, t.RoleId);
 this.RefreshReduceBtnComponent(t.NeedReduceBtn ?? !1);
-this.RefreshComponent(PinballItemGridWeaponReplaceComponent_1.PinballItemGridWeaponReplaceComponent, s, 0, s)], await Promise.all(a)) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "没有对应品质颜色列表", ["qualityId", o.QualityId])) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "没有对应武器配置", ["id", t.Id])
+this.RefreshComponent(PinballItemGridWeaponReplaceComponent_1.PinballItemGridWeaponReplaceComponent, s, 0, s)], await Promise.all(a)) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 88, "没有对应品质颜色列表", ["qualityId", o.QualityId])) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 88, "没有对应武器配置", ["id", t.Id])
     }
     ApplyTypeMonster(t)
     {
@@ -266,7 +266,7 @@ this.RefreshComponent(PinballItemGridWeaponReplaceComponent_1.PinballItemGridWea
             this.RefreshTxtByTextId(i.Name);
             this.TrySetTextureByPath(i.Icon; this.GetTexture(6))
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "没有对应怪物配置", ["id", t.Id])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 88, "没有对应怪物配置", ["id", t.Id])
     }
     ApplyBase()
     {
@@ -344,7 +344,7 @@ this.RefreshComponent(PinballItemGridWeaponReplaceComponent_1.PinballItemGridWea
     PxC()
     {
         var t = this.GetItemToggle();
-        t && (t.OnStateChange.Add(this.PPt), t.CanExecuteChange.Bind(this.Lke), t.FocusListenerDelegate.Bind(this.dXp))
+        t && (t.OnStateChange.Add(this.PPt), t.CanExecuteChange.Bind(this.Lke), t.FocusListenerDelegate.Bind(this.pXp))
     }
     AxC()
     {
@@ -403,7 +403,7 @@ this.RefreshComponent(PinballItemGridWeaponReplaceComponent_1.PinballItemGridWea
     }
     BindFocusFocusListenerDelegate(t)
     {
-        this.cXp = t
+        this.CXp = t
     }
 }
 exports.PinballItemView = PinballItemView;

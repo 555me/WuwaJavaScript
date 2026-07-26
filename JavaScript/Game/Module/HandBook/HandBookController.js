@@ -33,7 +33,7 @@ class HandBookController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(21693; e =>
+        Net_1.Net.Register(29009; e =>
         {
             ModelManager_1.ModelManager.HandBookModel.UpdateHandBookActiveStateMap(e.h5n, e.cws), e.dws && (this.Aei(e.h5n, e.cws); e.h5n === ModelManager_1.ModelManager.HandBookModel.GetServerHandBookType(2)) && (2 === (e = ConfigManager_1.ConfigManager.HandBookConfig.GetGeographyHandBookConfig(e.cws.s5n))?.GeographyTabType ? this.ShowPanoramicPointUnlockTips(e) : this.Pei(e))
         })
@@ -66,13 +66,13 @@ class HandBookController extends UiControllerBase_1.UiControllerBase
     static async SendIllustratedRedDotRequest()
     {
         var e = Protocol_1.Aki.Protocol.pos.create();
-        e = await Net_1.Net.CallAsync(29427, e);
+        e = await Net_1.Net.CallAsync(23814, e);
         e && ModelManager_1.ModelManager.HandBookModel.InitHandBookRedDotList(e._ws)
     }
     static async SendIllustratedInfoRequestAsync(e)
     {
         var t = Protocol_1.Aki.Protocol.Sos.create();
-        a = (t.E9n = ModelManager_1.ModelManager.HandBookModel.GetServerHandBookTypeList(e), await Net_1.Net.CallAsync(16357, t));
+        a = (t.E9n = ModelManager_1.ModelManager.HandBookModel.GetServerHandBookTypeList(e), await Net_1.Net.CallAsync(17767, t));
         if (a)
         {
             ModelManager_1.ModelManager.HandBookModel.ClearHandBookActiveStateMap();
@@ -88,7 +88,7 @@ class HandBookController extends UiControllerBase_1.UiControllerBase
     static async SendIllustratedInfoRequest(e)
     {
         var t = Protocol_1.Aki.Protocol.Sos.create();
-        a = (t.E9n = ModelManager_1.ModelManager.HandBookModel.GetServerHandBookTypeList(e), await Net_1.Net.CallAsync(16357, t));
+        a = (t.E9n = ModelManager_1.ModelManager.HandBookModel.GetServerHandBookTypeList(e), await Net_1.Net.CallAsync(17767, t));
         if (a)
         {
             ModelManager_1.ModelManager.HandBookModel.ClearHandBookActiveStateMap();
@@ -104,18 +104,18 @@ class HandBookController extends UiControllerBase_1.UiControllerBase
     {
         const a = Protocol_1.Aki.Protocol.Los.create();
         a.h5n = ModelManager_1.ModelManager.HandBookModel.GetServerHandBookType(t);
-        a.s5n = e, Net_1.Net.Call(18465, a; e =>
+        a.s5n = e, Net_1.Net.Call(23227, a; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17286, e.lvs) : ModelManager_1.ModelManager.HandBookModel.UpdateRedDot(t, a.s5n))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21468, e.lvs) : ModelManager_1.ModelManager.HandBookModel.UpdateRedDot(t, a.s5n))
         })
     }
     static SendIllustratedUnlockRequest(e, t)
     {
         var a = Protocol_1.Aki.Protocol.yos.create();
         a.h5n = ModelManager_1.ModelManager.HandBookModel.GetServerHandBookType(e);
-        a.s5n = t, Net_1.Net.Call(29853, a; e =>
+        a.s5n = t, Net_1.Net.Call(27196, a; e =>
         {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28542, e.lvs)
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19848, e.lvs)
         })
     }
     static GetCollectProgress(e)
@@ -174,7 +174,7 @@ this.GetCollectProgressMax(e)]
     static async RoleIllustratedInfoRequest()
     {
         var e = Protocol_1.Aki.Protocol.Xad.create();
-        e = await Net_1.Net.CallAsync(27633, e);
+        e = await Net_1.Net.CallAsync(18736, e);
         e && (ModelManager_1.ModelManager.HandBookModel.RefreshRoleHandBookOpenTime(e.zad), ModelManager_1.ModelManager.HandBookModel.RefreshWeaponHandBookOpenTime(e.Jad))
     }
     static ShowPanoramicPointUnlockTips(e)

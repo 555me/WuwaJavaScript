@@ -85,7 +85,7 @@ class NetworkDetectionView extends UiViewBase_1.UiViewBase
         this.$ic = () =>
         {
             this.qic = 4, ControllerHolder_1.ControllerHolder.KuroSdkController.OpenCustomerService(1);
-            this.Oic.Hide(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 63, "网络检测->上传日志完成，打开联系客服");
+            this.Oic.Hide(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 64, "网络检测->上传日志完成，打开联系客服");
             this.CloseMe()
         }
     }
@@ -134,7 +134,7 @@ this.Cwn]]
         t = Info_1.Info.IsPlayInEditor;
         t = e || t;
         this.GetItem(0).SetUIActive(t);
-        this.E9i.SetEnableClick(!t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 63, "网络检测->Login阶段初始化", ["isGlobalPlayer", e], ["needSelectServer", t]), t || (0 < (e = ModelManager_1.ModelManager.LoginServerModel.GetLoginServersByClientRegion())?.length ? (ModelManager_1.ModelManager.NetworkDetectionModel.CurrentSelectServerData = e[0]; this.vbc()) : Log_1.Log.CheckError() && Log_1.Log.Error("Login", 63, "网络检测->初始化服务器数据失败，服务器列表为空", ["serverList", e]))
+        this.E9i.SetEnableClick(!t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 64, "网络检测->Login阶段初始化", ["isGlobalPlayer", e], ["needSelectServer", t]), t || (0 < (e = ModelManager_1.ModelManager.LoginServerModel.GetLoginServersByClientRegion())?.length ? (ModelManager_1.ModelManager.NetworkDetectionModel.CurrentSelectServerData = e[0]; this.vbc()) : Log_1.Log.CheckError() && Log_1.Log.Error("Login", 64, "网络检测->初始化服务器数据失败，服务器列表为空", ["serverList", e]))
     }
     OnBeforeHide()
     {
@@ -179,7 +179,7 @@ this.Cwn]]
                 i = LauncherNetworkDetectionModel_1.LauncherNetworkDetectionModel.GenerateTraceCode();
                 this.Lgu = i;
                 this.Fic = t + " " + i;
-                this.GetText(8).SetText(this.Fic), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 63, "网络检测->开始检测", ["检测编码:(traceId)", i]);
+                this.GetText(8).SetText(this.Fic), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 64, "网络检测->开始检测", ["检测编码:(traceId)", i]);
                 this.E9i.SetLocalTextNew("NetworkDetection_Submit");
                 break;
             default:

@@ -261,7 +261,7 @@ class WorldMapModel extends ModelBase_1.ModelBase
     CheckGamePlayIsTracked(e)
     {
         var t, r;
-        return !(!this.NavigateMarkShowRangeInfo || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 69, "检查玩法是否需要追踪", ["playInfo-playId", e.Id], ["NavigateMarkShowRangeInfo";
+        return !(!this.NavigateMarkShowRangeInfo || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 70, "检查玩法是否需要追踪", ["playInfo-playId", e.Id], ["NavigateMarkShowRangeInfo";
 this.NavigateMarkShowRangeInfo]); this.NavigateMarkShowRangeInfo.GamePlayId !== e.Id) || UiManager_1.UiManager.IsViewOpen("WorldMapView") || this.NavigateMarkShowRangeInfo.IsDiscover || (e = this.NavigateMarkShowRangeInfo.MarkId; t = this.NavigateMarkShowRangeInfo.MarkType; r = this.NavigateMarkShowRangeInfo.ExploreTypeName; r = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(r, r); this.NavigateMarkShowRangeInfo.IsDiscover = !0, ModelManager_1.ModelManager.MapModel.CreateTempMapMark(e), ControllerHolder_1.ControllerHolder.MapController.RequestTrackMapMark(
         {
             MarkType: t,

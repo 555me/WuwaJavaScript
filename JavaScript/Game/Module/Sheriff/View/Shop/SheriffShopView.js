@@ -19,7 +19,7 @@ class SheriffShopView extends UiViewBase_1.UiViewBase
     constructor()
     {
         super(...arguments);
-        this.yL0 = [];
+        this.JL0 = [];
         this.qVl = 0;
         this.dqc = new PopupCaptionItem_1.PopupCaptionItem;
         this.U6m = void 0;
@@ -40,7 +40,7 @@ class SheriffShopView extends UiViewBase_1.UiViewBase
         this.nAc = () =>
         {
             this.k6m();
-            this.rD0()
+            this.BD0()
         }
     }
     OnRegisterComponent()
@@ -64,7 +64,7 @@ this.bHm()]), await this.cQa();
     OnStart()
     {
         this.k6m();
-        this.rD0();
+        this.BD0();
         this.U6m.GetLayoutItemList().forEach(e =>
         {
             e.Level === this.qVl && e.SetSelect()
@@ -82,21 +82,21 @@ this.bHm()]), await this.cQa();
     }
     async bHm()
     {
-        this.yL0 = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabIdList(ModelManager_1.ModelManager.SheriffModel.ShopId, !1);
-        this.yL0.sort((e, t) => e - t);
-        this.qVl = this.yL0[0];
+        this.JL0 = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabIdList(ModelManager_1.ModelManager.SheriffModel.ShopId, !1);
+        this.JL0.sort((e, t) => e - t);
+        this.qVl = this.JL0[0];
         this.U6m = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4), () =>
         {
             var e = new SheriffShopItems_1.SheriffShopMenuItem;
             return e.SetOnClickToggleItem(this.B6m), e
-        }; this.GetItem(5).GetOwner()), await this.U6m.RefreshByDataAsync(this.yL0)
+        }; this.GetItem(5).GetOwner()), await this.U6m.RefreshByDataAsync(this.JL0)
     }
     k6m()
     {
         var e = ModelManager_1.ModelManager.SheriffModel.GetShopDataList(this.qVl);
         this.x6m.RefreshByData(e)
     }
-    rD0()
+    BD0()
     {
         var e = ModelManager_1.ModelManager.SheriffModel;
         t = this.GetText(1);

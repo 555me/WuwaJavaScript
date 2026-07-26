@@ -46,7 +46,7 @@ class LevelEventVehicleMoveWithPathLine extends LevelGeneralBase_1.LevelEventBas
                 this.Cuc();
                 break;
             default:
-                Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "不支持的目标类型", ["Type";
+                Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 51, "不支持的目标类型", ["Type";
 this.OPt.TargetVehicle.Type]);
                 this.FinishExecute(!1)
         }
@@ -68,7 +68,7 @@ this.OPt.TargetVehicle.Type]);
                 this.Jh = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.VehicleId)?.Entity;
                 break;
             default:
-                Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "不支持的目标类型", ["Type", e.Type])
+                Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 51, "不支持的目标类型", ["Type", e.Type])
         }
     }
     guc()
@@ -77,18 +77,18 @@ this.OPt.TargetVehicle.Type]);
         {
             var e = Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(247)?.VehicleEntity;
             if (e) return e;
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 50, "获取玩家载具失败，玩家当前表现上并未乘坐载具")
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 51, "获取玩家载具失败，玩家当前表现上并未乘坐载具")
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "获取玩家载具失败，找不到全局玩家角色")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 51, "获取玩家载具失败，找不到全局玩家角色")
     }
     YdC(e)
     {
-        if (5 !== e.Type) Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "获取载具失败，尝试从非触发器获取触发实体对象", ["Type", e.Type], ["SubType", e.SubType]);
+        if (5 !== e.Type) Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 51, "获取载具失败，尝试从非触发器获取触发实体对象", ["Type", e.Type], ["SubType", e.SubType]);
         else
         {
             var t;
-            if (e.OtherEntityId) return (t = EntitySystem_1.EntitySystem.Get(e.OtherEntityId)) || Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "获取载具失败，无法获取实体对象", ["EntityId", e.OtherEntityId]), t;
-            Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "获取载具失败，触发器实体ID不合法", ["EntityId", e.OtherEntityId])
+            if (e.OtherEntityId) return (t = EntitySystem_1.EntitySystem.Get(e.OtherEntityId)) || Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 51, "获取载具失败，无法获取实体对象", ["EntityId", e.OtherEntityId]), t;
+            Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 51, "获取载具失败，触发器实体ID不合法", ["EntityId", e.OtherEntityId])
         }
     }
     Cuc()
@@ -112,7 +112,7 @@ this.OPt.TargetVehicle.Type]);
             }
             this.FinishExecute(!0)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "设置载具控制状态失败，无法找到目标实体");
+        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 51, "设置载具控制状态失败，无法找到目标实体");
         this.FinishExecute(!1)
     }
 }

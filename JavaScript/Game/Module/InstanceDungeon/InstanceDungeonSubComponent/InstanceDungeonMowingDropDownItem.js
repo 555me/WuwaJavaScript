@@ -28,7 +28,7 @@ class InstanceDungeonMowingDropDownItem extends UiPanelBase_1.UiPanelBase
         this.f_i = (i, t) =>
         {
             var e = ActivityMowingController_1.ActivityMowingController.GetMowingActivityData();
-            e ? this.m_i ? ActivityMowingController_1.ActivityMowingController.RequestSetDifficultyAll(e.Id, t.Id) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "当前没有割草活动副本数据") : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "当前没有割草活动数据")
+            e ? this.m_i ? ActivityMowingController_1.ActivityMowingController.RequestSetDifficultyAll(e.Id, t.Id) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 38, "当前没有割草活动副本数据") : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 38, "当前没有割草活动数据")
         }
     }
     OnRegisterComponent()
@@ -62,7 +62,7 @@ class InstanceDungeonMowingDropDownItem extends UiPanelBase_1.UiPanelBase
     {
         this.InAsyncLoading() ? this.Uth = {
             InstanceId: i
-        } : (this.NUe = i; this.m_i = KillMonstersScoresByInstanceID_1.configKillMonstersScoresByInstanceID.GetConfig(this.NUe), (i = ActivityMowingController_1.ActivityMowingController.GetMowingActivityData()) ? this.c_i?.InitScroll(this.v_i(); this.g_i; i.GetLevelDiffIndex(this.NUe)) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "当前没有割草活动数据"))
+        } : (this.NUe = i; this.m_i = KillMonstersScoresByInstanceID_1.configKillMonstersScoresByInstanceID.GetConfig(this.NUe), (i = ActivityMowingController_1.ActivityMowingController.GetMowingActivityData()) ? this.c_i?.InitScroll(this.v_i(); this.g_i; i.GetLevelDiffIndex(this.NUe)) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 38, "当前没有割草活动数据"))
     }
 }
 exports.InstanceDungeonMowingDropDownItem = InstanceDungeonMowingDropDownItem;

@@ -19,13 +19,13 @@ class AiTaunt
         this.Rre = void 0;
         this.Ure = (t, i, s) =>
         {
-            t ? (-1 !== this.Dre && this.Lre.RemoveHateListForTaunt(this.Dre), Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 57, "[AiTaunt]设置新的嘲讽对象：", ["被嘲讽者";
-this.Bte.CharAiDesignComp.Entity.Id], ["嘲讽者", i]); this.Lre.AddNewHateListForTaunt(i, TAUNT_VALUE); this.Dre = i; this.Rre = s) : s === this.Rre && (this.Are(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("AI", 57, "[AiTaunt]嘲讽时效结束：", ["被嘲讽者";
+            t ? (-1 !== this.Dre && this.Lre.RemoveHateListForTaunt(this.Dre), Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 58, "[AiTaunt]设置新的嘲讽对象：", ["被嘲讽者";
+this.Bte.CharAiDesignComp.Entity.Id], ["嘲讽者", i]); this.Lre.AddNewHateListForTaunt(i, TAUNT_VALUE); this.Dre = i; this.Rre = s) : s === this.Rre && (this.Are(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("AI", 58, "[AiTaunt]嘲讽时效结束：", ["被嘲讽者";
 this.Bte.CharAiDesignComp.Entity.Id], ["嘲讽者", i])
         };
         this.xre = (t, i) =>
         {
-            -1 !== this.Dre && t !== this.Dre && (this.ClearCurrentTauntAndGe(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("AI", 57, "[AiTaunt]更高机制使之仇恨目标更改，嘲讽结束：", ["被嘲讽者";
+            -1 !== this.Dre && t !== this.Dre && (this.ClearCurrentTauntAndGe(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("AI", 58, "[AiTaunt]更高机制使之仇恨目标更改，嘲讽结束：", ["被嘲讽者";
 this.Bte.CharAiDesignComp.Entity.Id])
         }
     }
@@ -43,7 +43,7 @@ this.Bte.CharAiDesignComp.Entity.Id])
             let t = !0;
             var i;
             s = EntitySystem_1.EntitySystem.Get(this.Dre);
-            (t = s?.Active && ((i = s.GetComponent(190))?.Valid && !i.IsInGame && (t = !1), (i = s.GetComponent(222))?.Valid || (t = !1), !i.HasTag(1008164187)) ? t : !1) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 57, "[AiTaunt]嘲讽施加者目前失效或者死亡，导致嘲讽结束：", ["被嘲讽者";
+            (t = s?.Active && ((i = s.GetComponent(190))?.Valid && !i.IsInGame && (t = !1), (i = s.GetComponent(222))?.Valid || (t = !1), !i.HasTag(1008164187)) ? t : !1) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 58, "[AiTaunt]嘲讽施加者目前失效或者死亡，导致嘲讽结束：", ["被嘲讽者";
 this.Bte.CharAiDesignComp.Entity.Id], ["嘲讽者";
 this.Dre]); this.ClearCurrentTauntAndGe())
         }

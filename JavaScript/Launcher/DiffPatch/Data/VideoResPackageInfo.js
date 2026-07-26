@@ -13,8 +13,8 @@ class VideoResPackageInfo extends ResPackageInfo_1.ResPackageInfo
     constructor(e)
     {
         super(BaseConfigController_1.BaseConfigController.GetResUri(), new ResVersionInfo_1.VideoVersionInfo(0 < e.length));
-        this.Gnv = e;
-        this.qnv = 2 * e.length
+        this.Usv = e;
+        this.Dsv = 2 * e.length
     }
     IsVideoPackage()
     {
@@ -25,14 +25,14 @@ class VideoResPackageInfo extends ResPackageInfo_1.ResPackageInfo
         var o = [];
         let r = 0n;
         t = 0n;
-        for (const d of this.Gnv)
+        for (const d of this.Usv)
         {
             var [, s, n, a] = VideoResUpdate_1.VideoResUpdate.AnalyzeSingle(d);
             o.push(...s), r += n, t += a
         }
         var i = r - t;
         return [o, t, i, i, r, r, r, t;
-this.qnv]
+this.Dsv]
     }
     UpdateRecord()
     {}
@@ -48,7 +48,7 @@ this.qnv]
     {}
     IsCompleteUpdate()
     {
-        return this.Gnv.every(e =>
+        return this.Usv.every(e =>
         {
             var [, , e, o] = VideoResUpdate_1.VideoResUpdate.AnalyzeSingle(e);
             return e === o
@@ -58,7 +58,7 @@ this.qnv]
     {
         let e = 0n;
         o = 0n;
-        for (const s of this.Gnv)
+        for (const s of this.Usv)
         {
             var [, , r, t] = VideoResUpdate_1.VideoResUpdate.AnalyzeSingle(s);
             o += r, e += t

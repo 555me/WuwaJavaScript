@@ -55,7 +55,7 @@ this.hqt]]
         this.iqt = new GuideCountDownItem_1.GuideCountDownItem(this.oqt);
         this.iqt.Init(this.GetItem(0));
         this.sqt = this.OpenParam;
-        this.sqt && ((i = CommunicateById_1.configCommunicateById.GetConfig(this.sqt)) ? (e = SpeakerById_1.configSpeakerById.GetConfig(i.Talker)) ? (this.uqt(e); this.cqt(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "找不到通讯对话人配置", ["talkerId", i.Talker]) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "找不到通讯配置", ["communicateId";
+        this.sqt && ((i = CommunicateById_1.configCommunicateById.GetConfig(this.sqt)) ? (e = SpeakerById_1.configSpeakerById.GetConfig(i.Talker)) ? (this.uqt(e); this.cqt(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "找不到通讯对话人配置", ["talkerId", i.Talker]) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "找不到通讯配置", ["communicateId";
 this.sqt]))
     }
     uqt(e)

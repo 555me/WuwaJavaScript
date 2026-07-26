@@ -14,7 +14,7 @@ class DailyActivityMainTabItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         super(...arguments);
         this.Esc = 1;
-        this.X90 = void 0;
+        this.GH0 = void 0;
         this.OnToggleCallBack = void 0;
         this.kqe = t =>
         {
@@ -34,16 +34,16 @@ this.kqe]]
         r && this.GetText(2).ShowTextNew(r.Tag);
         this.EUt(e);
         this.GetItem(3).SetUIActive(t.IsFinished);
-        this.Y90(t.TabType)
+        this.qH0(t.TabType)
     }
-    Y90(t)
+    qH0(t)
     {
         t = 1 === t ? "AdventureDailyActivityTabDaily" : "AdventureDailyActivityTabWeekly";
-        this.X90 !== t && (this.W8e(), RedDotController_1.RedDotController.BindRedDot(t; this.GetItem(4)); this.X90 = t)
+        this.GH0 !== t && (this.W8e(), RedDotController_1.RedDotController.BindRedDot(t; this.GetItem(4)); this.GH0 = t)
     }
     W8e()
     {
-        void 0 !== this.X90 && (RedDotController_1.RedDotController.UnBindRedDot(this.X90); this.X90 = void 0)
+        void 0 !== this.GH0 && (RedDotController_1.RedDotController.UnBindRedDot(this.GH0); this.GH0 = void 0)
     }
     OnBeforeDestroy()
     {

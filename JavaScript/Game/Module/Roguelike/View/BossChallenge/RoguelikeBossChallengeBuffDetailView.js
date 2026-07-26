@@ -16,7 +16,7 @@ class RoguelikeBossChallengeBuffDetailView extends UiViewBase_1.UiViewBase
     {
         super(...arguments);
         this.lqe = void 0;
-        this.yf0 = void 0;
+        this.Lf0 = void 0;
         this.lPe = () =>
         {
             this.CloseMe()
@@ -30,8 +30,8 @@ class RoguelikeBossChallengeBuffDetailView extends UiViewBase_1.UiViewBase
     {
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.lqe.SetCloseCallBack(this.lPe);
-        this.yf0 = new RoguelikeBossChallengeBuffListItem_1.RoguelikeBossChallengeBuffListItem, await this.yf0.CreateByActorAsync(this.GetItem(1).GetOwner());
-        this.AddChild(this.yf0)
+        this.Lf0 = new RoguelikeBossChallengeBuffListItem_1.RoguelikeBossChallengeBuffListItem, await this.Lf0.CreateByActorAsync(this.GetItem(1).GetOwner());
+        this.AddChild(this.Lf0)
     }
     OnStart()
     {
@@ -40,7 +40,7 @@ class RoguelikeBossChallengeBuffDetailView extends UiViewBase_1.UiViewBase
     OnBeforeDestroy()
     {
         this.lqe = void 0;
-        this.yf0 = void 0
+        this.Lf0 = void 0
     }
     TJ1()
     {
@@ -55,7 +55,7 @@ class RoguelikeBossChallengeBuffDetailView extends UiViewBase_1.UiViewBase
                 t = new Set;
                 o = [];
                 for (const n of e) 0 === n || t.has(n) || (t.add(n), (s = new RoguelikeBossChallengeDefine_1.RoguelikeBossChallengeBuffData).Id = n; s.IsActive = n === i; s.DescMode = 1, o.push(s));
-                this.yf0?.RefreshBuffList(o)
+                this.Lf0?.RefreshBuffList(o)
             }
         }
     }

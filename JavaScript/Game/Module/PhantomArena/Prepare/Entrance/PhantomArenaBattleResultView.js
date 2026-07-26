@@ -48,7 +48,7 @@ this.I5t]]
     {
         var e = this.OpenParam;
         this.Nvr = e.Result;
-        this.Nvr.DS_ || Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 75, "结算页数据为空");
+        this.Nvr.DS_ || Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 76, "结算页数据为空");
         this.Vnu = e.CallbackOnClose;
         this.Oau = new ExpTweenComponent_1.ExpTweenComponent(this.GetSprite(16); this.GetSprite(10); this.GetSprite(17), void 0)
     }
@@ -82,7 +82,7 @@ this.I5t]]
         var e;
         i = this.Nvr?.nD1 ? "GenericPromptTypes_3_GeneralText" : "GenericPromptTypes_4_GeneralText";
         i = (LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(0), i); this.Nvr.nD1 && this.Nvr.Mzm !== Protocol_1.Aki.Protocol.Ezm.Proto_CommonSettle && this.Nvr.Mzm !== Protocol_1.Aki.Protocol.Ezm.Proto_Skip);
-        this.GetText(20)?.SetUIActive(i), i && ((i = this.Nvr.Mzm) in PhantomArenaDefine_1.phantomBattleSettleReasonToTextId ? (e = PhantomArenaDefine_1.phantomBattleSettleReasonToTextId[i], LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(20), e)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 71, "声骸bvb结算类型不存在对应的结算文本", ["settleType", i]))
+        this.GetText(20)?.SetUIActive(i), i && ((i = this.Nvr.Mzm) in PhantomArenaDefine_1.phantomBattleSettleReasonToTextId ? (e = PhantomArenaDefine_1.phantomBattleSettleReasonToTextId[i], LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(20), e)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 72, "声骸bvb结算类型不存在对应的结算文本", ["settleType", i]))
     }
     Hnu()
     {

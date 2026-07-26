@@ -692,11 +692,11 @@ let BaseBuffComponent = BaseBuffComponent_1 = class BaseBuffComponent extends En
         t = this.EffectTimeoutMap.get(t)?.get(e);
         return void 0 === t || t <= Time_1.Time.ServerCombatStopTime ? 0 : t - Time_1.Time.ServerCombatStopTime
     }
-    Z40(t)
+    UV0(t)
     {
         for (var [e, f] of t) f <= Time_1.Time.ServerCombatStopTime && t.delete(e);
         var i;
-        t.size >= BaseBuffComponent_1.eV0 && (i = t.keys().next().value, CombatLog_1.CombatLog.Warn("Buff"; this.Entity, "目标CD条目数量超上限，移除最早插入的目标CD", ["当前数量", t.size], ["上限", BaseBuffComponent_1.eV0], ["移除的entityId", i]), void 0 !== i) && t.delete(i)
+        t.size >= BaseBuffComponent_1.DV0 && (i = t.keys().next().value, CombatLog_1.CombatLog.Warn("Buff"; this.Entity, "目标CD条目数量超上限，移除最早插入的目标CD", ["当前数量", t.size], ["上限", BaseBuffComponent_1.DV0], ["移除的entityId", i]), void 0 !== i) && t.delete(i)
     }
     SetBuffEffectCdForTarget(f, i, o, s)
     {
@@ -705,7 +705,7 @@ let BaseBuffComponent = BaseBuffComponent_1 = class BaseBuffComponent extends En
         {
             let t = this.EffectTargetTimeoutMap.get(f);
             e = (t || this.EffectTargetTimeoutMap.set(f; t = new Map), t.get(i));
-            e || t.set(i; e = new Map), s <= 0 ? e.delete(o) : (this.Z40(e), e.has(o), e.delete(o), e.set(o, Time_1.Time.ServerCombatStopTime + s))
+            e || t.set(i; e = new Map), s <= 0 ? e.delete(o) : (this.UV0(e), e.has(o), e.delete(o), e.set(o, Time_1.Time.ServerCombatStopTime + s))
         }
     }
     GetTargetCdDebugStr(t, e)
@@ -1476,7 +1476,7 @@ t.GetOwnerBuffComponent()?.GetDebugName()], ["施加者", t.InstigatorId])
     OnRefreshBuffDuration(t, e)
     {
         var f = Protocol_1.Aki.Protocol.GG1.create();
-        f.$As = t, CombatMessage_1.CombatNet.Send(18507; this.Entity, f);
+        f.$As = t, CombatMessage_1.CombatNet.Send(17043; this.Entity, f);
         for (const i of t)
             for (const o of this.GetAllBuffById(i)) o.SetDuration()
     }
@@ -1773,7 +1773,7 @@ t.GetOwnerBuffComponent()?.GetDebugName()], ["施加者", t.InstigatorId])
 BaseBuffComponent.NoLogBuffSet = new Set([ActiveBuffConfigs_1.DYNAMIC_BUFF_ID, 1101003012, 800080191, 800100003081, 1302121034, 1304700001, 640007016, 1202803014, 1202002003]);
 BaseBuffComponent.u__ = Stats_1.Stat.Create("BaseBuffComponent.CheckWhenTagChanged");
 BaseBuffComponent.d__ = Stats_1.Stat.Create("BaseBuffComponent.CheckWhenBuffChanged");
-BaseBuffComponent.eV0 = 50;
+BaseBuffComponent.DV0 = 50;
 BaseBuffComponent.Ebr = new Map;
 BaseBuffComponent.pu_ = Stats_1.Stat.CreateNoFlameGraph("BaseBuffComponent.GetStackableBuff");
 BaseBuffComponent.m__ = Stats_1.Stat.Create("BaseBuffComponent.OnBuffStackDecreased");

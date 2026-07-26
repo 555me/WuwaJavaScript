@@ -24,13 +24,13 @@ class RoleGiftController extends ActivityControllerBase_1.ActivityControllerBase
     {
         super(...arguments);
         this.OAp = !1;
-        this.rJp = !1;
+        this.aJp = !1;
         this.nye = () =>
         {
             var e;
             PublicUtil_1.PublicUtil.GetIsSilentLogin() ? RoleGiftUtil_1.RoleGiftUtil.Debug("RoleGift 开屏任务跳过：静默登录") : SplashScreenById_1.configSplashScreenById.GetConfig(9) ? (e = this.TryGetSingleActivityData()) ? this.FAp(e) : (this.OAp = !0, RoleGiftUtil_1.RoleGiftUtil.Debug("RoleGift 开屏：暂无活动数据，待活动信息更新后重试")) : RoleGiftUtil_1.RoleGiftUtil.Debug("RoleGift 开屏任务跳过：开屏动画表无 RoleGiftActivity 配置")
         };
-        this.oJp = e =>
+        this.hJp = e =>
         {
             e = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(e);
             e && e.Type === Protocol_1.Aki.Protocol.uks.Proto_RoleGiftActivity && this.FAp(e)
@@ -42,11 +42,11 @@ class RoleGiftController extends ActivityControllerBase_1.ActivityControllerBase
     }
     OnAddEvents()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnReceiveActivityData; this.AFe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityViewRefreshCurrent; this.oJp)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnReceiveActivityData; this.AFe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityViewRefreshCurrent; this.hJp)
     }
     OnRemoveEvents()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnReceiveActivityData; this.AFe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityViewRefreshCurrent; this.oJp)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnReceiveActivityData; this.AFe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityViewRefreshCurrent; this.hJp)
     }
     NAp()
     {
@@ -57,13 +57,13 @@ class RoleGiftController extends ActivityControllerBase_1.ActivityControllerBase
     {
         if (ModelManager_1.ModelManager.GameModeModel?.IsMulti) RoleGiftUtil_1.RoleGiftUtil.Debug("RoleGift 开屏任务跳过：多人在线模式");
         else if (e.NeedSplash())
-            if (this.rJp) RoleGiftUtil_1.RoleGiftUtil.Debug("RoleGift 开屏任务跳过：开屏动画已入过队");
+            if (this.aJp) RoleGiftUtil_1.RoleGiftUtil.Debug("RoleGift 开屏任务跳过：开屏动画已入过队");
             else
             {
                 const i = e.Id;
                 e = new SplashScreenTask_1.SplashScreenTask(9, 0, () =>
                 {
-                    this.rJp = !0, UiManager_1.UiManager.OpenView("RoleGiftSplashView", i)
+                    this.aJp = !0, UiManager_1.UiManager.OpenView("RoleGiftSplashView", i)
                 });
                 RoleGiftUtil_1.RoleGiftUtil.Debug("RoleGift 开屏任务入队", ["activityId", i]), ControllerHolder_1.ControllerHolder.SplashScreenController.PushSplashScreenTask(e, t)
             }
@@ -107,7 +107,7 @@ class RoleGiftController extends ActivityControllerBase_1.ActivityControllerBase
     {
         var t, i;
         o = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(e);
-        o && o.CheckIfInOpenTime() ? (i = new Protocol_1.Aki.Protocol.$ep, (t = o.GetRoleGiftConfigId()) <= 0 ? RoleGiftUtil_1.RoleGiftUtil.Debug("RoleGiftRewardRequest 中断：configId无效", ["activityId", e], ["configId", t]) : (i.gps = t, void 0 === (i = await Net_1.Net.CallAsync(29903, i)) ? RoleGiftUtil_1.RoleGiftUtil.Debug("RoleGiftRewardRequest 中断：响应为空", ["configId", t]) : i.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (RoleGiftUtil_1.RoleGiftUtil.Error("RoleGiftRewardRequest 失败：错误码", ["configId", t], ["Q4n", i.Q4n]), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(i.Q4n, 15612)) : (RoleGiftUtil_1.RoleGiftUtil.Debug("RoleGiftRewardRequest 成功", ["configId", t]); o.SetHadGetReward(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, o.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, o.Id)))) : RoleGiftUtil_1.RoleGiftUtil.Debug("RoleGiftRewardRequest 中断：无数据或不在开放时间", ["activityId", e], ["hasData", !!o])
+        o && o.CheckIfInOpenTime() ? (i = new Protocol_1.Aki.Protocol.$ep, (t = o.GetRoleGiftConfigId()) <= 0 ? RoleGiftUtil_1.RoleGiftUtil.Debug("RoleGiftRewardRequest 中断：configId无效", ["activityId", e], ["configId", t]) : (i.gps = t, void 0 === (i = await Net_1.Net.CallAsync(18158, i)) ? RoleGiftUtil_1.RoleGiftUtil.Debug("RoleGiftRewardRequest 中断：响应为空", ["configId", t]) : i.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (RoleGiftUtil_1.RoleGiftUtil.Error("RoleGiftRewardRequest 失败：错误码", ["configId", t], ["Q4n", i.Q4n]), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(i.Q4n, 15260)) : (RoleGiftUtil_1.RoleGiftUtil.Debug("RoleGiftRewardRequest 成功", ["configId", t]); o.SetHadGetReward(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, o.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, o.Id)))) : RoleGiftUtil_1.RoleGiftUtil.Debug("RoleGiftRewardRequest 中断：无数据或不在开放时间", ["activityId", e], ["hasData", !!o])
     }
 }
 exports.RoleGiftController = RoleGiftController;

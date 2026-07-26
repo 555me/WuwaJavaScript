@@ -44,7 +44,7 @@ class SurvivorsRogueEntityRedirectFilter extends KscSubControllerBase_1.KscEntit
     OnCreateEntity(e, r)
     {
         e = SurvivorsRogueEntityModel_1.SurvivorsRogueEntityModelBuilder.Get(e, r);
-        return !!e && ((r = this.FillUpModelInfo(e)) ? (Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 60, "创建幸存者实体失败: " + r, ["creatureId", e.Uid], ["templateId", e.TemplateId], ["combatId", e.CombatId], ["subTypeId", e.SubTypeId]), e.Release()) : this.YNu(e), !0)
+        return !!e && ((r = this.FillUpModelInfo(e)) ? (Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 61, "创建幸存者实体失败: " + r, ["creatureId", e.Uid], ["templateId", e.TemplateId], ["combatId", e.CombatId], ["subTypeId", e.SubTypeId]), e.Release()) : this.YNu(e), !0)
     }
     YNu(e)
     {
@@ -56,7 +56,7 @@ class SurvivorsRogueEntityRedirectFilter extends KscSubControllerBase_1.KscEntit
         else
         {
             t = e.TryAddEntity(r);
-            if (t) return Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 60, "创建幸存者实体失败: " + t, ["creatureId", r.Uid], ["templateId", r.TemplateId], ["subTypeId", r.SubTypeId]), void r.Release()
+            if (t) return Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 61, "创建幸存者实体失败: " + t, ["creatureId", r.Uid], ["templateId", r.TemplateId], ["subTypeId", r.SubTypeId]), void r.Release()
         }
         ModelManager_1.ModelManager.GameModeModel.MapDone ? this.ZNu(r) : this.Bed.push(r)
     }

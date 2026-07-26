@@ -30,7 +30,7 @@ class PinballSettleResultBonusStrategy extends PinballSettleResultStrategyBase_1
             for ([t, r] of e.ScoreLevelReward) l.push(t), s.push(r);
             this.Context.ShowProgressRewardList(this.Context.GetOpenParam().Score, l, s)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "星弹奇游关卡配置不存在", ["LevelId";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 88, "星弹奇游关卡配置不存在", ["LevelId";
 this.Context.GetOpenParam().LevelId])
     }
     RefreshButtons()

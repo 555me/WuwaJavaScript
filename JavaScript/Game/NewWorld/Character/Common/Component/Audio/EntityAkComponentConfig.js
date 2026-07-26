@@ -104,12 +104,12 @@ class EntityAkComponentConfig extends ConfigBase_1.ConfigBase
                             r.Floor = n.Model1Floor;
                             r.FloorEvent = n.Model1FloorEventPath, i.CurLoadCount++, ResourceSystem_1.ResourceSystem.LoadAsync(n.Model1RtpcPath, UE.AkRtpc; o =>
                             {
-                                r.Rtpc = o, i.CurLoadCount--, r.Rtpc || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 57, "音频组件配置表配置的音频路径无效 /Config/y.音频组件配置表/角色音频配置", ["Id", n.Id], ["Path", n.Model1RtpcPath])
+                                r.Rtpc = o, i.CurLoadCount--, r.Rtpc || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 58, "音频组件配置表配置的音频路径无效 /Config/y.音频组件配置表/角色音频配置", ["Id", n.Id], ["Path", n.Model1RtpcPath])
                             });
                             r.CeilInterpolation = n.Model1CeilInterpolation;
                             r.FloorInterpolation = n.Model1FloorInterpolation, i.FoleySynthModel1Configs.push(r)
                         }
-                        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 57, "音频组件配置表配置的音频骨骼Id无效 /Config/y.音频组件配置表/角色音频配置", ["Id", t], ["ConfigId", t])
+                        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 58, "音频组件配置表配置的音频骨骼Id无效 /Config/y.音频组件配置表/角色音频配置", ["Id", t], ["ConfigId", t])
                     }
                     for (const s of o.Model2Config)
                     {
@@ -124,25 +124,25 @@ class EntityAkComponentConfig extends ConfigBase_1.ConfigBase
                             d.FloorEvent = y.Model2FloorPath;
                             d.FloorPrecent = y.Model2FloorPrecent, i.CurLoadCount++, ResourceSystem_1.ResourceSystem.LoadAsync(y.Model2RptcVelocityMax, UE.AkRtpc; o =>
                             {
-                                d.RtpcVelMax = o, i.CurLoadCount--, d.RtpcVelMax || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 57, "音频组件配置表配置的音频路径无效 /Config/y.音频组件配置表/角色音频配置", ["Id", y.Id], ["Path", y.Model2RptcVelocityMax])
+                                d.RtpcVelMax = o, i.CurLoadCount--, d.RtpcVelMax || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 58, "音频组件配置表配置的音频路径无效 /Config/y.音频组件配置表/角色音频配置", ["Id", y.Id], ["Path", y.Model2RptcVelocityMax])
                             }), i.CurLoadCount++, ResourceSystem_1.ResourceSystem.LoadAsync(y.Model2RptcAccelerationMax, UE.AkRtpc; o =>
                             {
-                                d.RtpcAccMax = o, i.CurLoadCount--, d.RtpcAccMax || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 57, "音频组件配置表配置的音频路径无效 /Config/y.音频组件配置表/角色音频配置", ["Id", y.Id], ["Path", y.Model2RptcAccelerationMax])
+                                d.RtpcAccMax = o, i.CurLoadCount--, d.RtpcAccMax || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 58, "音频组件配置表配置的音频路径无效 /Config/y.音频组件配置表/角色音频配置", ["Id", y.Id], ["Path", y.Model2RptcAccelerationMax])
                             }), i.CurLoadCount++, ResourceSystem_1.ResourceSystem.LoadAsync(y.Model2RptcVelocityDuring, UE.AkRtpc; o =>
                             {
-                                d.RtpcVelDur = o, i.CurLoadCount--, d.RtpcVelDur || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 57, "音频组件配置表配置的音频路径无效 /Config/y.音频组件配置表/角色音频配置", ["Id", y.Id], ["Path", y.Model2RptcVelocityDuring])
+                                d.RtpcVelDur = o, i.CurLoadCount--, d.RtpcVelDur || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 58, "音频组件配置表配置的音频路径无效 /Config/y.音频组件配置表/角色音频配置", ["Id", y.Id], ["Path", y.Model2RptcVelocityDuring])
                             });
                             d.CeilInterpolation = y.Model2CeilInterpolation;
                             d.FloorInterpolation = y.Model2FloorInterpolation, i.FoleySynthModel2Configs.push(d)
                         }
-                        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 57, "音频组件配置表配置的音频骨骼Id无效 /Config/y.音频组件配置表/角色音频配置", ["Id", s], ["ConfigId", s])
+                        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 58, "音频组件配置表配置的音频骨骼Id无效 /Config/y.音频组件配置表/角色音频配置", ["Id", s], ["ConfigId", s])
                     }
                     return i.Model2AccelerationMaxCount = o.Model2AccMaxCount;
                     i.Model2VelocityMaxCount = o.Model2VelMaxCount, i
                 }
-                Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 57, "该角色未在角色音频配置表中配置 /Config/y.音频组件配置表/音频运动实体配置", ["Id", e], ["现替换Id", DEFAULT_DB_ID])
+                Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 58, "该角色未在角色音频配置表中配置 /Config/y.音频组件配置表/音频运动实体配置", ["Id", e], ["现替换Id", DEFAULT_DB_ID])
             }
-            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 57, "该角色未在角色音频配置表中默认值配置 /Config/y.音频组件配置表/音频运动实体配置", ["默认值Id", DEFAULT_DB_ID])
+            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 58, "该角色未在角色音频配置表中默认值配置 /Config/y.音频组件配置表/音频运动实体配置", ["默认值Id", DEFAULT_DB_ID])
         }
     }
     GetCharacterAudioConfigByEntity(o)
@@ -158,9 +158,9 @@ class EntityAkComponentConfig extends ConfigBase_1.ConfigBase
         if (e)
         {
             if (e.Id !== DEFAULT_DB_ID) return e;
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 57, "该角色未在角色音频配置表中配置 /Config/y.音频组件配置表/角色音频配置 ", ["Id", o], ["现替换Id", DEFAULT_DB_ID])
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 58, "该角色未在角色音频配置表中配置 /Config/y.音频组件配置表/角色音频配置 ", ["Id", o], ["现替换Id", DEFAULT_DB_ID])
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 57, "该角色未在角色音频配置表中默认值配置 /Config/y.音频组件配置表/角色音频配置 ", ["默认值Id", DEFAULT_DB_ID])
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 58, "该角色未在角色音频配置表中默认值配置 /Config/y.音频组件配置表/角色音频配置 ", ["默认值Id", DEFAULT_DB_ID])
     }
 }
 exports.EntityAkComponentConfig = EntityAkComponentConfig;

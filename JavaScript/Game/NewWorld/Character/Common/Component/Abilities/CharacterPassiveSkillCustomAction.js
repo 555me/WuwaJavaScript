@@ -82,7 +82,7 @@ class CharacterPassiveSkillCustomAction
     static AddCustomAction(t, l, e)
     {
         if (t) return new ConditionFormula_1.Formula(t.SkillActionScript).SetBuiltinFunctions(e).SetContextBuiltinFunctions(builtinFuncMap).SetDefaultParams(t.ActionScriptParams).SetDefaultParam("Owner", l);
-        Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 85, "被动自定义行为创建失败", ["owner", l.Id])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 86, "被动自定义行为创建失败", ["owner", l.Id])
     }
 }
 exports.CharacterPassiveSkillCustomAction = CharacterPassiveSkillCustomAction;

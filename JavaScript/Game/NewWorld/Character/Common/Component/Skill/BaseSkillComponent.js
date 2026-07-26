@@ -7,7 +7,7 @@ __decorate = this && this.__decorate || function (t, i, e, s)
     o = n < 3 ? i : null === s ? s = Object.getOwnPropertyDescriptor(i, e) : s;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) o = Reflect.decorate(t, i, e, s);
     else
-        for (var r = t.length - 1; 0 <= r; r--)(l = t[r]) && (o = (n < 3 ? l(o) : 3 < n ? l(i, e, o) : l(i, e)) || o);
+        for (var h = t.length - 1; 0 <= h; h--)(l = t[h]) && (o = (n < 3 ? l(o) : 3 < n ? l(i, e, o) : l(i, e)) || o);
     return 3 < n && o && Object.defineProperty(i, e, o), o
 };
 Object.defineProperty(exports, "__esModule",
@@ -25,7 +25,6 @@ EntityComponent_1 = require("../../../../../../Core/Entity/EntityComponent");
 EntitySystem_1 = require("../../../../../../Core/Entity/EntitySystem");
 RegisterComponent_1 = require("../../../../../../Core/Entity/RegisterComponent");
 TimerSystem_1 = require("../../../../../../Core/Timer/TimerSystem");
-DataTableUtil_1 = require("../../../../../../Core/Utils/DataTableUtil");
 Rotator_1 = require("../../../../../../Core/Utils/Math/Rotator");
 Transform_1 = require("../../../../../../Core/Utils/Math/Transform");
 Vector_1 = require("../../../../../../Core/Utils/Math/Vector");
@@ -42,9 +41,9 @@ PreloadDefine_1 = require("../../../../../Preload/PreloadDefine");
 ActorUtils_1 = require("../../../../../Utils/ActorUtils");
 CombatLog_1 = require("../../../../../Utils/CombatLog");
 EffectUtil_1 = require("../../../../../Utils/EffectUtil");
-FightDebugUtil_1 = require("../../../FightDebugUtil");
 BaseAbilityComponent_1 = require("../Abilities/BaseAbilityComponent");
 CharacterBuffIds_1 = require("../Abilities/CharacterBuffIds");
+CharacterFightDataTables_1 = require("./CharacterFightDataTables");
 Skill_1 = require("./Skill");
 SkillBehaviorAction_1 = require("./SkillBehavior/SkillBehaviorAction");
 SkillBehaviorCondition_1 = require("./SkillBehavior/SkillBehaviorCondition");
@@ -98,16 +97,10 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
         this.StartOnGivenList = [];
         this.cel = [];
         this.lZr = void 0;
-        this._Zr = void 0;
+        this.TT0 = void 0;
         this.w6a = new Map;
-        this.DtSkillInfoExtraList = void 0;
-        this.DtSkillInfoMapForDebug = new Map;
         this.a3m = !1;
-        this.DtBulletInfo = void 0;
-        this.DtBulletInfoExtraList = void 0;
         this.DtKuroBulletInfo = void 0;
-        this.DtHitEffect = void 0;
-        this.DtHitEffectExtraList = void 0;
         this.EIe = void 0;
         this.Bzr = void 0;
         this.TagComp = void 0;
@@ -201,13 +194,10 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
     {
         return this.aZr.get(exports.SKILL_GROUP_MAIN)?.[SKILL_GROUP_INDEX]
     }
-    get DtSkillInfo()
+    IsStrengthCostEffective(t)
     {
-        return this._Zr
-    }
-    set DtSkillInfo(t)
-    {
-        this._Zr = t
+        var i = this.EIe;
+        return 0 < Math.abs(t) && !i.IsAutoRole() && !(i.IsMonster() && 4 === i.GetMonsterMatchType())
     }
     GetSkillIdByName(t)
     {
@@ -218,55 +208,78 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
         t = this.MontageComp?.GetMontageInfo(t);
         return !!t && (t.SkillId ?? 0) !== (this.CurrentSkill?.SkillId ?? 0)
     }
-    GetSkillInfo(t)
+    GetSkillInfo(i)
     {
-        if (this._Zr && 0 !== t)
+        if (0 !== i)
         {
             if (!GlobalData_1.GlobalData.IsPlayInEditor)
             {
-                var e = this.LoadedSkills.get(t);
+                var e = this.LoadedSkills.get(i);
                 if (e) return e.SkillInfo
             }
-            var s = t.toString();
-            let i = DataTableUtil_1.DataTableUtil.GetDataTableRow(this._Zr, s);
-            if (this.DtSkillInfoExtraList)
-                for (const r of this.DtSkillInfoExtraList)
+            let t = this.TT0.FindSkillInfo(i; this.EIe.GetEntityType());
+            if (!t)
+                for (const n of this.EIe.CustomServerEntityIds)
                 {
-                    var l = DataTableUtil_1.DataTableUtil.GetDataTableRow(r, s);
+                    var s = ModelManager_1.ModelManager.CreatureModel.GetEntity(n);
+                    if (s)
+                    {
+                        t = s.Entity?.GetComponent(44)?.GetSkillInfo(i);
+                        break
+                    }
+                }
+            if (!t)
+                for (const o of this.EIe.VisionServerEntityIds)
+                {
+                    var l = ModelManager_1.ModelManager.CreatureModel.GetEntity(o);
                     if (l)
                     {
-                        i = l;
+                        t = l.Entity?.GetComponent(44)?.GetSkillInfo(i);
                         break
                     }
                 }
-            if (!(i = this.DtSkillInfoMapForDebug && (e = this.DtSkillInfoMapForDebug.get(FightDebugUtil_1.FightDebugUtil.DtSkillTypeForDebug); e = DataTableUtil_1.DataTableUtil.GetDataTableRow(e, s)) ? e : i))
-            {
-                let t = void 0;
-                var e = this.EIe.GetEntityType();
-                e === Protocol_1.Aki.Protocol.kks.Proto_Player ? t = ConfigManager_1.ConfigManager.WorldConfig.GetRoleCommonSkillInfo() : e === Protocol_1.Aki.Protocol.kks.Proto_Monster ? t = ConfigManager_1.ConfigManager.WorldConfig.GetMonsterCommonSkillInfo() : e === Protocol_1.Aki.Protocol.kks.Proto_Vision && (t = ConfigManager_1.ConfigManager.WorldConfig.GetVisionCommonSkillInfo()), t && (i = DataTableUtil_1.DataTableUtil.GetDataTableRow(t, s))
-            }
-            if (!i)
-                for (const h of this.EIe.CustomServerEntityIds)
-                {
-                    var n = ModelManager_1.ModelManager.CreatureModel.GetEntity(h);
-                    if (n)
-                    {
-                        i = n.Entity?.GetComponent(44)?.GetSkillInfo(t);
-                        break
-                    }
-                }
-            if (!i)
-                for (const a of this.EIe.VisionServerEntityIds)
-                {
-                    var o = ModelManager_1.ModelManager.CreatureModel.GetEntity(a);
-                    if (o)
-                    {
-                        i = o.Entity?.GetComponent(44)?.GetSkillInfo(t);
-                        break
-                    }
-                }
-            return i || this.EIe.VisionControlCreatureDataId && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.EIe.VisionControlCreatureDataId)) && (i = e.Entity?.GetComponent(44)?.GetSkillInfo(t)), i
+            return t || this.EIe.VisionControlCreatureDataId && (e = ModelManager_1.ModelManager.CreatureModel.GetEntity(this.EIe.VisionControlCreatureDataId)) && (t = e.Entity?.GetComponent(44)?.GetSkillInfo(i)), t
         }
+    }
+    SetFightDataTable(t, i, e)
+    {
+        this.TT0.SetTable(t, i, e)
+    }
+    ClearFightDataTables(t, i)
+    {
+        this.TT0.ClearTables(t, i)
+    }
+    AddFightDataTable(t, i, e)
+    {
+        this.TT0.AddTable(t, i, e)
+    }
+    RemoveFightDataTable(t, i, e)
+    {
+        this.TT0.RemoveTable(t, i, e)
+    }
+    SetDebugFightDataTable(t, i, e)
+    {
+        this.TT0.SetDebugTable(t, i, e)
+    }
+    GetFightDataTable(t; i = 1)
+    {
+        return this.TT0.GetTable(t, i; this.EIe.GetEntityType())
+    }
+    GetDebugFightDataTables(t)
+    {
+        return this.TT0.GetDebugTables(t)
+    }
+    GetSkillInfoRows(t = 1)
+    {
+        return this.TT0.EnumerateSkillInfoRows(t; this.EIe.GetEntityType())
+    }
+    GetFightDataTableSnapshot(t)
+    {
+        return this.TT0.CreateSnapshot(t; this.EIe.GetEntityType())
+    }
+    GetHitEffectInfo(t)
+    {
+        return this.TT0.FindHitEffect(t)
     }
     GetSkill(t)
     {
@@ -284,7 +297,7 @@ let BaseSkillComponent = BaseSkillComponent_1 = class BaseSkillComponent extends
             if (i) return i.InterruptLevel;
             i = this.GetSkillInfo(t);
             if (i) return i.InterruptLevel;
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 22, "没有该技能的打断等级", ["玩家id";
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 23, "没有该技能的打断等级", ["玩家id";
 this.Entity.Id], ["skillID", t])
         }
         return -1
@@ -293,6 +306,7 @@ this.Entity.Id], ["skillID", t])
     {
         return this.SZr = new AnimNotifyStateSkillRotateStyle;
         this.IZr = new SkillRotateTarget;
+        this.TT0 = new CharacterFightDataTables_1.FightDataTableCollection;
         this.EIe = this.Entity.CheckGetComponent(0);
         this.ActorComp = this.Entity.CheckGetComponent(1), !0
     }
@@ -335,15 +349,15 @@ this.Entity.Id], ["skillID", t])
     }
     wZr()
     {
-        this.qk_.PreloadSkillIds.forEach(t =>
+        for (const e of this.qk_.GetPreloadedSkillIds())
         {
-            var i = this.GetSkillInfo(t);
-            i && this.OZr(t, i)
-        });
-        for (const i of this.GetAllSkillId(5))
+            var t = this.GetSkillInfo(e);
+            t && this.OZr(e, t)
+        }
+        for (const s of this.GetAllSkillId(5))
         {
-            var t = this.GetSkillInfo(i);
-            t && this.w6a.set(t.SkillName.toString(), i)
+            var i = this.GetSkillInfo(s);
+            i && this.w6a.set(i.SkillName.toString(), s)
         }
     }
     OZr(i, e)
@@ -475,9 +489,9 @@ this.Entity.Id], ["skillID", t])
         let n = !0;
         if (t === exports.SKILL_GROUP_MAIN)
         {
-            var o, r, h;
+            var o, h, r;
             a = this.CurrentSkill;
-            a && (S = a.InterruptLevel < i; o = a.InterruptLevel === i && this.vZr; r = this.IsMainSkillReadyEnd; h = ModelManager_1.ModelManager.SkillCdModel?.SkillDebugMode ?? !1, S || o || r || h ? e.push(a) : (n = !1, s.push(a.InterruptLevel.toString()), s.push(i.toString()), s.push(this.vZr.toString()), s.push(this.IsMainSkillReadyEnd.toString())))
+            a && (S = a.InterruptLevel < i; o = a.InterruptLevel === i && this.vZr; h = this.IsMainSkillReadyEnd; r = ModelManager_1.ModelManager.SkillCdModel?.SkillDebugMode ?? !1, S || o || h || r ? e.push(a) : (n = !1, s.push(a.InterruptLevel.toString()), s.push(i.toString()), s.push(this.vZr.toString()), s.push(this.IsMainSkillReadyEnd.toString())))
         }
         else
         {
@@ -536,7 +550,7 @@ this.IsMainSkillReadyEnd], ["InterruptLevel", t.InterruptLevel]);
     {
         var e, s;
         l = t.SkillInfo;
-        return this.ActorComp.IsAutonomousProxy || l.AutonomouslyBySimulate ? this.TagComp.HasTag(-1388400236) && !l.SkillCanBeginWithoutControl && l.GroupId === exports.SKILL_GROUP_MAIN ? "角色处于不可控制状态" : this.TagComp.HasTag(1008164187) ? "角色处于死亡状态" : this.uZr?.IsFrozen() && l.GroupId === exports.SKILL_GROUP_MAIN ? "角色处于冰冻状态" : this.IsSkillGenreForbidden(l) ? "该类别技能被临时禁止" : t.AbilityClass && t.AbilityClass.IsChildOf(UE.Ga_Passive_C.StaticClass()) && !ModelManager_1.ModelManager.SkillCdModel?.SkillDebugMode ? "策划可能误把被动GA放在普攻0技能组里" : this.IsSkillInCd(t.SkillId) ? "技能处于CD中" : 0 !== l.StrengthCost && FormationAttributeController_1.FormationAttributeController.GetValue(1) <= 1 ? "体力不足" : this.dZr?.IsMultiSkill(l) && !this.dZr.CanStartMultiSkill(t) ? "多段技能启动失败" : (s = this.EIe.GetEntityType(); e = this.bre?.AiController?.IsWaitingSwitchControl(); s === Protocol_1.Aki.Protocol.kks.Proto_Monster && !l.AutonomouslyBySimulate && e ? "在等待切换控制权期间，不允许释放普通技能" : this.HZr(t, i; s = []) ? "" : "技能打断失败[" + s.join(",") + "]") : "非主控无权限释放技能"
+        return this.ActorComp.IsAutonomousProxy || l.AutonomouslyBySimulate ? this.TagComp.HasTag(-1388400236) && !l.SkillCanBeginWithoutControl && l.GroupId === exports.SKILL_GROUP_MAIN ? "角色处于不可控制状态" : this.TagComp.HasTag(1008164187) ? "角色处于死亡状态" : this.uZr?.IsFrozen() && l.GroupId === exports.SKILL_GROUP_MAIN ? "角色处于冰冻状态" : this.IsSkillGenreForbidden(l) ? "该类别技能被临时禁止" : t.AbilityClass && t.AbilityClass.IsChildOf(UE.Ga_Passive_C.StaticClass()) && !ModelManager_1.ModelManager.SkillCdModel?.SkillDebugMode ? "策划可能误把被动GA放在普攻0技能组里" : this.IsSkillInCd(t.SkillId) ? "技能处于CD中" : this.IsStrengthCostEffective(l.StrengthCost) && FormationAttributeController_1.FormationAttributeController.GetValue(1) <= 1 ? "体力不足" : this.dZr?.IsMultiSkill(l) && !this.dZr.CanStartMultiSkill(t) ? "多段技能启动失败" : (s = this.EIe.GetEntityType(); e = this.bre?.AiController?.IsWaitingSwitchControl(); s === Protocol_1.Aki.Protocol.kks.Proto_Monster && !l.AutonomouslyBySimulate && e ? "在等待切换控制权期间，不允许释放普通技能" : this.HZr(t, i; s = []) ? "" : "技能打断失败[" + s.join(",") + "]") : "非主控无权限释放技能"
     }
     KZr(t)
     {
@@ -649,12 +663,12 @@ this.CurrentSkill?.SkillName], ["原因", n]), BaseSkillComponent_1.kzr.Stop(), 
         if (n.AbilityClass && n.AbilityClass.IsChildOf(UE.Ga_Passive_C.StaticClass())) return CombatLog_1.CombatLog.Warn("Skill"; this.Entity, "被动技能不模拟", ["技能Id", t]), !1;
         n.Active && n.IsSimulated && CombatLog_1.CombatLog.Warn("Skill"; this.Entity, "重复释放远端技能", ["技能Id", t]);
         var o = n.SkillInfo;
-        r = this.StateMachineComp?.StateMachineGroup?.IsCurrentTaskSkill(t);
-        if (this.FightStateComp && n.SkillInfo.GroupId === exports.SKILL_GROUP_MAIN && !r)
+        h = this.StateMachineComp?.StateMachineGroup?.IsCurrentTaskSkill(t);
+        if (this.FightStateComp && n.SkillInfo.GroupId === exports.SKILL_GROUP_MAIN && !h)
         {
-            r = this.FightStateComp.TrySwitchSkillState(n.InterruptLevel, n.SkillInfo, !1);
-            if (!r) return !1;
-            n.FightStateHandle = r
+            h = this.FightStateComp.TrySwitchSkillState(n.InterruptLevel, n.SkillInfo, !1);
+            if (!h) return !1;
+            n.FightStateHandle = h
         }
         else n.FightStateHandle = 0;
         return CombatLog_1.CombatLog.Info("Skill"; this.Entity, "执行远端技能", ["技能Id", t], ["技能名", n.SkillName], ["特殊技能", e], ["打断等级", n.InterruptLevel]), e && (this.CurrentSkill && this.FZr(this.CurrentSkill, "远端特殊技能"); this.ActorComp.SetMoveControlled(!1, s, "远端特殊技能"));
@@ -673,7 +687,7 @@ this.CurrentSkill?.SkillName], ["原因", n]), BaseSkillComponent_1.kzr.Stop(), 
         if (t.IsA(UE.Ga_Passive_C.StaticClass()))
         {
             const e = this.cBn.get(t.GetClass());
-            return e ? ((s = t).当前技能数据名 = e.toString(); s.SkillId = e, (s = this.GetSkill(e)) ? SkillMessageController_1.SkillMessageController.UseSkillRequest(this.Entity, s, 0) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 35, "被动GA没找到skill", ["skillId", e])) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 35, "被动GA没找到skillId", ["skillId", e], ["ga";
+            return e ? ((s = t).当前技能数据名 = e.toString(); s.SkillId = e, (s = this.GetSkill(e)) ? SkillMessageController_1.SkillMessageController.UseSkillRequest(this.Entity, s, 0) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 36, "被动GA没找到skill", ["skillId", e])) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 36, "被动GA没找到skillId", ["skillId", e], ["ga";
 t.GetName()]), -1
         }
         if (!this.lZr) return CombatLog_1.CombatLog.Error("Skill"; this.Entity, "GA已启动，但没有找到对应技能", ["GA";
@@ -704,7 +718,7 @@ t.GetName()])
     XZr(t)
     {
         var i, e;
-        this.hZr.has(t.SkillId) || (this.hZr.add(t.SkillId), BaseSkillComponent_1.Wzr.Start(), SkillUtils_1.SkillUtils.Log(1, 0; this.Entity, "BaseSkillComponent.DoSkillBegin", ["技能Id", t.SkillId], ["技能名", t.SkillName]); i = this.GetSkillInfo(t.SkillId), t.BeginSkill(), ModelManager_1.ModelManager.CombatMessageModel?.AddSkillRefCount(t.MNc); this.YZr(i.GroupId, t), BaseSkillComponent_1.Kzr.Start(), SkillMessageController_1.SkillMessageController.UseSkillRequest(this.Entity, t; this.SkillTarget?.Id ?? 0), BaseSkillComponent_1.Kzr.Stop(), BaseSkillComponent_1.Qzr.Start(); this.zZr(t), BaseSkillComponent_1.Qzr.Stop(), BaseSkillComponent_1.Xzr.Start(); this.dZr?.IsMultiSkill(t.SkillInfo) && this.dZr.StartMultiSkill(t, !1); this.dZr?.StartCd(t.SkillId, t.SkillInfo.SkillGenre), 0 < Math.abs(i.StrengthCost) && !this.EIe.IsAutoRole() && FormationAttributeController_1.FormationAttributeController.AddValue(1, i.StrengthCost), BaseSkillComponent_1.Xzr.Stop(); e = this.GetSkillLevelBySkillInfoId(t.SkillId), BaseSkillComponent_1.$zr.Start(), t.BeginSkillBuffAndTag(e), BaseSkillComponent_1.$zr.Stop(); i.GroupId === exports.SKILL_GROUP_MAIN && (this.IsMainSkillReadyEnd = !1; this.DoSkillBeginMoveAction(t, i)), i.AutonomouslyBySimulate && this.ActorComp.SetMoveControlled(!0, i.MoveControllerTime, "特殊技能"); this.hZr.delete(t.SkillId), BaseSkillComponent_1.Wzr.Stop())
+        this.hZr.has(t.SkillId) || (this.hZr.add(t.SkillId), BaseSkillComponent_1.Wzr.Start(), SkillUtils_1.SkillUtils.Log(1, 0; this.Entity, "BaseSkillComponent.DoSkillBegin", ["技能Id", t.SkillId], ["技能名", t.SkillName]); i = this.GetSkillInfo(t.SkillId), t.BeginSkill(), ModelManager_1.ModelManager.CombatMessageModel?.AddSkillRefCount(t.MNc); this.YZr(i.GroupId, t), BaseSkillComponent_1.Kzr.Start(), SkillMessageController_1.SkillMessageController.UseSkillRequest(this.Entity, t; this.SkillTarget?.Id ?? 0), BaseSkillComponent_1.Kzr.Stop(), BaseSkillComponent_1.Qzr.Start(); this.zZr(t), BaseSkillComponent_1.Qzr.Stop(), BaseSkillComponent_1.Xzr.Start(); this.dZr?.IsMultiSkill(t.SkillInfo) && this.dZr.StartMultiSkill(t, !1); this.dZr?.StartCd(t.SkillId, t.SkillInfo.SkillGenre); this.IsStrengthCostEffective(i.StrengthCost) && FormationAttributeController_1.FormationAttributeController.AddValue(1, i.StrengthCost), BaseSkillComponent_1.Xzr.Stop(); e = this.GetSkillLevelBySkillInfoId(t.SkillId), BaseSkillComponent_1.$zr.Start(), t.BeginSkillBuffAndTag(e), BaseSkillComponent_1.$zr.Stop(); i.GroupId === exports.SKILL_GROUP_MAIN && (this.IsMainSkillReadyEnd = !1; this.DoSkillBeginMoveAction(t, i)), i.AutonomouslyBySimulate && this.ActorComp.SetMoveControlled(!0, i.MoveControllerTime, "特殊技能"); this.hZr.delete(t.SkillId), BaseSkillComponent_1.Wzr.Stop())
     }
     DoSkillEnd(t)
     {
@@ -743,7 +757,7 @@ t.GetName()])
         e = this.AbilityComp?.GetCurrentWaitAndPlayedMontageCorrespondingGa();
         for ([t, i] of this.LoadedSkills)
             if (i.Active && i.ActiveAbility === e) return t;
-        return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 22, "不存在该GA的技能", ["玩家id";
+        return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 23, "不存在该GA的技能", ["玩家id";
 this.Entity.Id]), 0
     }
     get SkillAcceptInput()
@@ -916,7 +930,7 @@ this.Entity.Id]), 0
     }
     SetGaPassiveClassToSkillMap(t, i)
     {
-        this.cBn.get(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("Character", 35, "GaPassiveClass重复,多个Skill用了一个GA", ["existedSkillId";
+        this.cBn.get(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("Character", 36, "GaPassiveClass重复,多个Skill用了一个GA", ["existedSkillId";
 this.cBn.get(t)], ["curSkillId", i]) : this.cBn.set(t, i)
     }
     GiveSkillDebug(t)
@@ -940,74 +954,14 @@ this.cBn.get(t)], ["curSkillId", i]) : this.cBn.set(t, i)
     {
         let i = this.cn_.get(t);
         return i || (i = Stats_1.Stat.CreateNoFlameGraph("BeginSkill " + t); this.cn_.set(t, i)), i
-    }* GetAllSkillId(t = 7)
+    }
+    GetAllSkillId(t = 7)
     {
-        var i = new Set;
-        if (this.DtSkillInfoExtraList && 4 & t)
-            for (const r of this.DtSkillInfoExtraList)
-            {
-                var e = new Array;
-                DataTableUtil_1.DataTableUtil.GetDataTableAllRowNamesFromTable(r, e);
-                for (const h of e)
-                {
-                    var s = Number(h);
-                    i.has(s) || (i.add(s), yield s)
-                }
-            }
-        if (this._Zr && 1 & t)
-        {
-            var l = new Array;
-            DataTableUtil_1.DataTableUtil.GetDataTableAllRowNamesFromTable(this._Zr, l);
-            for (const a of l)
-            {
-                var n = Number(a);
-                i.has(n) || (i.add(n), yield n)
-            }
-        }
-        if (2 & t)
-        {
-            let t = [];
-            switch (this.EIe.GetEntityType())
-            {
-                case Protocol_1.Aki.Protocol.kks.Proto_Player:
-                    t = ConfigManager_1.ConfigManager.WorldConfig.GetRoleCommonSkillRowNames();
-                    break;
-                case Protocol_1.Aki.Protocol.kks.Proto_Monster:
-                    t = ConfigManager_1.ConfigManager.WorldConfig.GetMonsterCommonSkillRowNames();
-                    break;
-                case Protocol_1.Aki.Protocol.kks.Proto_Vision:
-                    t = ConfigManager_1.ConfigManager.WorldConfig.GetVisionCommonSkillRowNames()
-            }
-            for (const S of t)
-            {
-                var o = Number(S);
-                i.has(o) || (i.add(o), yield o)
-            }
-        }
-    }* GetAllBulletId(t = 7)
+        return this.TT0.EnumerateSkillIds(t; this.EIe.GetEntityType())
+    }
+    GetAllBulletId(t = 7)
     {
-        var i = new Set;
-        if (this.DtBulletInfoExtraList && 4 & t)
-            for (const n of this.DtBulletInfoExtraList)
-            {
-                var e = new Array;
-                DataTableUtil_1.DataTableUtil.GetDataTableAllRowNamesFromTable(n, e);
-                for (const o of e)
-                {
-                    var s = BigInt(o);
-                    i.has(s) || (i.add(s), yield s)
-                }
-            }
-        if (this.DtBulletInfo && 1 & t)
-        {
-            t = new Array;
-            DataTableUtil_1.DataTableUtil.GetDataTableAllRowNamesFromTable(this.DtBulletInfo, t);
-            for (const r of t)
-            {
-                var l = BigInt(r);
-                i.has(l) || (i.add(l), yield l)
-            }
-        }
+        return this.TT0.EnumerateBulletIds(t)
     }
     GetExtraTargetLocation(t)
     {

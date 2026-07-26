@@ -103,17 +103,17 @@ this.VoiceModule]) await e.PrepareManifests()
         t = (this.StartTime = t.getTime(), [this.BlockModule;
 this.VideoModule;
 this.VoiceModule]), [, , , , i] = e.CalcNeedSizeInfo();
-        this.WAv = i;
-        this.IsGrayBoxHit() && void 0 !== HotFixManager_1.HotFixManager.LaunchSubPackageHttpData ? (this.UpdateDecision(), await this.jhv(e, a)) : (LauncherLog_1.LauncherLog.Info("Optional package 不满足下载条件, 直接全量下载.", ["GrayBoxHit", "" + this.IsGrayBoxHit()], ["HttpDataUndefined", "" + (void 0 === HotFixManager_1.HotFixManager.LaunchSubPackageHttpData)]); a = OptionalPackSelector_1.OptionalPackSelector.SelectMax(t; this.Context); this.KAv = a; this.ResUpdateState = 1; this.SetResSize(1, a.maxSize + i), e.AppendResPackageInfo(a.maxPacks))
+        this.B$v = i;
+        this.IsGrayBoxHit() && void 0 !== HotFixManager_1.HotFixManager.LaunchSubPackageHttpData ? (this.UpdateDecision(), await this.Suv(e, a)) : (LauncherLog_1.LauncherLog.Info("Optional package 不满足下载条件, 直接全量下载.", ["GrayBoxHit", "" + this.IsGrayBoxHit()], ["HttpDataUndefined", "" + (void 0 === HotFixManager_1.HotFixManager.LaunchSubPackageHttpData)]); a = OptionalPackSelector_1.OptionalPackSelector.SelectMax(t; this.Context); this.k$v = a; this.ResUpdateState = 1; this.SetResSize(1, a.maxSize + i), e.AppendResPackageInfo(a.maxPacks))
     }
-    static async jhv(e, a)
+    static async Suv(e, a)
     {
         var t = this.GetResSize(2);
         i = this.GetResSize(1);
         let o = !1;
         (0, ProcedureUtil_1.isFirstTimeUpdateForPackage)() && (LauncherStorageLib_1.LauncherStorageLib.DeleteDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.SelectedMaxOrMinPackType), LauncherLog_1.LauncherLog.Info("Optional package 大版本变动，清除上次选包记录"));
         var r = LauncherStorageLib_1.LauncherStorageLib.GetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.SelectedMaxOrMinPackType, 0);
-        switch (0 === r ? (void 0 !== (t = this.$hv(t, i)) ? (this.ResUpdateState = t; o = !0) : (HotFixManager_1.HotFixManager.DownLoadViewChosePromise = new Promise(e =>
+        switch (0 === r ? (void 0 !== (t = this.Muv(t, i)) ? (this.ResUpdateState = t; o = !0) : (HotFixManager_1.HotFixManager.DownLoadViewChosePromise = new Promise(e =>
             {
                 HotFixManager_1.HotFixManager.DownLoadViewChoseDoneCallBack = e
             }); a.SetDownLoadActive(!0), await HotFixManager_1.HotFixManager.DownLoadViewChosePromise; this.ResUpdateState = HotFixManager_1.HotFixManager.ResDownLoadType; this.KXg = 1, LauncherLog_1.LauncherLog.Info("Optional package 用户选择下载类型: " + this.ResUpdateState)), LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.SelectedMaxOrMinPackType; this.ResUpdateState), LauncherLog_1.LauncherLog.Info("Optional package 记录玩家选择的包体类型: " + this.ResUpdateState)) : (this.ResUpdateState = 1 === r ? 1 : 2, LauncherLog_1.LauncherLog.Info("Optional package 使用玩家上次选择的包体类型: " + this.ResUpdateState); o = !0); this.ReportInitialResDownloadState(!1, !0), o && (i = Number(this.GetResSize(this.ResUpdateState)); HotFixManager_1.HotFixManager.NeedDownLoadByte = i, (t = VideoResUpdate_1.VideoResUpdate.GetFreeSpace()) < i) && (LauncherLog_1.LauncherLog.Info(`Optional package 剩余空间不足, 需要: ${i} bytes, 剩余: ${t} bytes`); HotFixManager_1.HotFixManager.FreeSpaceCheckPromise = new Promise(e =>
@@ -122,16 +122,16 @@ this.VoiceModule]), [, , , , i] = e.CalcNeedSizeInfo();
             }); a.SetFreeSpaceTipsPopActive(!0), await HotFixManager_1.HotFixManager.FreeSpaceCheckPromise, LauncherLog_1.LauncherLog.Info("Optional package 剩余空间已满足，继续进入热更下载")); this.ResUpdateState)
         {
             case 1:
-                e.AppendResPackageInfo(this.KAv.maxPacks);
+                e.AppendResPackageInfo(this.k$v.maxPacks);
                 break;
             case 2:
-                e.AppendResPackageInfo(this.KAv.minPacks);
+                e.AppendResPackageInfo(this.k$v.minPacks);
                 break;
             default:
                 LauncherLog_1.LauncherLog.Error("Optional package 未知下载选项: " + this.ResUpdateState)
         }
     }
-    static $hv(e, a)
+    static Muv(e, a)
     {
         var a = Number(a / PackSelectionTypes_1.MB_SIZE);
         e = Number(e / PackSelectionTypes_1.MB_SIZE);
@@ -145,8 +145,8 @@ this.VoiceModule]), [, , , , i] = e.CalcNeedSizeInfo();
 this.VideoModule;
 this.VoiceModule];
         e = OptionalPackSelector_1.OptionalPackSelector.Select(e; this.Context);
-        a = (this.KAv = e).minSize + this.WAv;
-        e = e.maxSize + this.WAv;
+        a = (this.k$v = e).minSize + this.B$v;
+        e = e.maxSize + this.B$v;
         this.SetResSize(1, e);
         this.SetResSize(2, a), LauncherLog_1.LauncherLog.Info(`Optional package 分包计算完成: 全量包大小: ${Number(e/PackSelectionTypes_1.MB_SIZE).toFixed(2)} MB, 精简包大小: ${Number(a/PackSelectionTypes_1.MB_SIZE).toFixed(2)} MB`)
     }
@@ -185,9 +185,7 @@ this.VoiceModule];
 }(exports.ResourceDiffUpdaterManager = ResourceDiffUpdaterManager).BlockModule = new BlockResourceModule_1.BlockResourceModule;
 ResourceDiffUpdaterManager.VideoModule = new VideoResourceModule_1.VideoResourceModule;
 ResourceDiffUpdaterManager.VoiceModule = new VoiceResourceModule_1.VoiceResourceModule;
-ResourceDiffUpdaterManager.k2f = new Map;
-ResourceDiffUpdaterManager.KAv = void 0;
-ResourceDiffUpdaterManager.WAv = 0n;
+ResourceDiffUpdaterManager.k2f = new Map, ResourceDiffUpdaterManager.k$v = void 0, ResourceDiffUpdaterManager.B$v = 0n;
 ResourceDiffUpdaterManager.ResUpdateState = 0;
 ResourceDiffUpdaterManager.TraceId = -1;
 ResourceDiffUpdaterManager.StartTime = -1;

@@ -29,7 +29,7 @@ class LevelFlowModel extends ModelBase_1.ModelBase
         this.kXd = (e, t) =>
         {
             if (t)
-                if (e.SectionId !== this.xXd.SectionId) Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "section回调异常");
+                if (e.SectionId !== this.xXd.SectionId) Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "section回调异常");
                 else if (this.xXd.Exit(); this.BXd++; this.BXd < this.TTf.GetCapacity())
             {
                 const e = this.TTf.GetSection(this.BXd);
@@ -40,7 +40,7 @@ class LevelFlowModel extends ModelBase_1.ModelBase
         };
         this.Lrm = (e, t) =>
         {
-            this.UUf ? (this.wXt(); this.Ovg?.(t); this.Ovg = void 0) : t ? e.SectionId !== this.xXd.SectionId ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "section回调异常") : this.xXd.Enter() : Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "回退都失败了，怎么能成功呢")
+            this.UUf ? (this.wXt(); this.Ovg?.(t); this.Ovg = void 0) : t ? e.SectionId !== this.xXd.SectionId ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "section回调异常") : this.xXd.Enter() : Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "回退都失败了，怎么能成功呢")
         };
         this.mTm = (e, t) =>
         {

@@ -29,14 +29,12 @@ class VoiceLanguageSelectView extends LanguageSettingViewBase_1.LanguageSettingV
             if (void 0 === this.SelectedToggle) this.bBi();
             else
             {
-                var e = !GameSettingsManager_1.GameSettingsManager.IsGameSettingsAppliedOnOpenLoading;
+                var e;
+                a = !GameSettingsManager_1.GameSettingsManager.IsGameSettingsAppliedOnOpenLoading;
                 switch (this.SelectedToggle.Updater.Status)
                 {
                     case 2:
-                        this.IsConfirm = !0;
-                        var a;
-                        t = GameSettingsManager_1.GameSettingsManager.GetAudioCodeById(this.SelectedToggle.GetIndex()) !== LanguageSystem_1.LanguageSystem.PackageAudio;
-                        e ? t && LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.RoleLangCustomNeedCover, !0) : (a = 1 === this.CoverRoleLangToggle.GetToggleState(), ModelManager_1.ModelManager.RoleLangCustomModel && t && (ModelManager_1.ModelManager.RoleLangCustomModel.NeedCoverAllPlayer = !a));
+                        this.IsConfirm = !0, a ? LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.RoleLangCustomNeedCover, !0) : (e = 1 === this.CoverRoleLangToggle.GetToggleState(), ModelManager_1.ModelManager.RoleLangCustomModel && (ModelManager_1.ModelManager.RoleLangCustomModel.NeedCoverAllPlayer = !e));
                         this.bBi();
                         break;
                     case 0:
@@ -51,7 +49,7 @@ class VoiceLanguageSelectView extends LanguageSettingViewBase_1.LanguageSettingV
     {
         super.OnStart();
         var e = CommonParamById_1.configCommonParamById.GetBoolConfig("NeedShowRoleLangCustom");
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.CoverRoleTxt, "Override_VoiceDIY_CustomTip"), e ? !GameSettingsManager_1.GameSettingsManager.IsGameSettingsAppliedOnOpenLoading ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.RoleLangDeleteHintTxt, "Notice_VoiceDIY_LanguageChange") : ModelManager_1.ModelManager.RoleLangCustomModel && (ModelManager_1.ModelManager.RoleLangCustomModel.NeedCoverAllPlayer = !1) : (this.RoleLangDeleteHint.SetUIActive(!1); this.CoverRoleLangToggle.RootUIComp.SetUIActive(!1))
+        LguiUtil_1.LguiUtil.SetLocalTextNew(this.CoverRoleTxt, "Override_VoiceDIY_CustomTip"), e ? (e = !GameSettingsManager_1.GameSettingsManager.IsGameSettingsAppliedOnOpenLoading; this.RoleLangDeleteHint.SetUIActive(e), e ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.RoleLangDeleteHintTxt, "Notice_VoiceDIY_LanguageChange") : ModelManager_1.ModelManager.RoleLangCustomModel && (ModelManager_1.ModelManager.RoleLangCustomModel.NeedCoverAllPlayer = !1)) : (this.RoleLangDeleteHint.SetUIActive(!1); this.CoverRoleLangToggle.RootUIComp.SetUIActive(!1))
     }
     InitScrollViewData()
     {
@@ -70,22 +68,18 @@ class VoiceLanguageSelectView extends LanguageSettingViewBase_1.LanguageSettingV
     {
         super.OnRefreshView(e);
         var a = this.MenuDataIns.OptionsNameList[e.GetIndex()];
-        e.SetMainText(a), void 0 !== this.SelectedToggle && (this.HUv(this.SelectedToggle); this.qBv(this.SelectedToggle))
+        e.SetMainText(a);
+        this.Hzv(e)
     }
     OnSelected(e, a)
     {
         2 === e.Updater.Status ? this.ConfirmButton.SetLocalText("PowerConfirm") : this.ConfirmButton.SetLocalText("GoToDownload");
-        this.HUv(e);
-        this.qBv(e)
+        this.Hzv(e)
     }
-    HUv(e)
+    Hzv(e)
     {
         var a;
         !CommonParamById_1.configCommonParamById.GetBoolConfig("NeedShowRoleLangCustom") || !GameSettingsManager_1.GameSettingsManager.IsGameSettingsAppliedOnOpenLoading || 0 === (LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleLangCustomRecord) ?? new Set).size || (a = 2 === e.Updater.Status, GameSettingsManager_1.GameSettingsManager.GetAudioCodeById(e.GetIndex()) === LanguageSystem_1.LanguageSystem.PackageAudio) ? this.CoverRoleLangToggle.RootUIComp.SetUIActive(!1) : this.CoverRoleLangToggle.RootUIComp.SetUIActive(a)
-    }
-    qBv(e)
-    {
-        GameSettingsManager_1.GameSettingsManager.IsGameSettingsAppliedOnOpenLoading || GameSettingsManager_1.GameSettingsManager.GetAudioCodeById(e.GetIndex()) === LanguageSystem_1.LanguageSystem.PackageAudio ? this.RoleLangDeleteHint.SetUIActive(!1) : (e = 2 === e.Updater.Status; this.RoleLangDeleteHint.SetUIActive(e))
     }
 }
 exports.VoiceLanguageSelectView = VoiceLanguageSelectView;
@@ -104,9 +98,10 @@ class VoiceLanguageSelectToggle extends LanguageSettingViewBase_1.LanguageToggle
     {
         super.OnStart();
         var e = GameSettingsManager_1.GameSettingsManager.GetAudioCodeById(this.Index);
-        e = (this.Updater = LanguageUpdateManager_1.LanguageUpdateManager.GetUpdater(e); this.GetText(2));
+        e = (this.Updater = LanguageUpdateManager_1.LanguageUpdateManager.GetUpdater(e); this.Updater.CalculateDownloadStatus("VoiceLanguageSelectToggle OnStart before set ui"); this.GetText(2));
         e.SetUIActive(!0);
-        this.PreToggled ? LguiUtil_1.LguiUtil.SetLocalText(e, "InUse") : 2 !== this.Updater.Status ? LguiUtil_1.LguiUtil.SetLocalText(e, "NotDownloaded") : e.SetText("")
+        this.PreToggled ? LguiUtil_1.LguiUtil.SetLocalText(e, "InUse") : 2 !== this.Updater.Status ? LguiUtil_1.LguiUtil.SetLocalText(e, "NotDownloaded") : e.SetText("");
+        this.Updater.CalculateDownloadStatus("VoiceLanguageSelectToggle OnStart after set ui")
     }
 }
 exports.VoiceLanguageSelectToggle = VoiceLanguageSelectToggle;

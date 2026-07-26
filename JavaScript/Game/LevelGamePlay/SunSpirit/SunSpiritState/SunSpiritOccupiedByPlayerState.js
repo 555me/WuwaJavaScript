@@ -44,11 +44,11 @@ class SunSpiritOccupiedByPlayerState extends SunSpiritBaseState_1.SunSpiritBaseS
         if (n && this.peg(n)) e.Set(n.GetLocation(); n.GetRotation(); n.GetScale3D());
         else
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: SunSpiritFlyingToPlayerState.GetInitTransform 当前位置不合法，重新查询角色附近的可用位置", ["SpiritConfigId";
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 40, "日灵: SunSpiritFlyingToPlayerState.GetInitTransform 当前位置不合法，重新查询角色附近的可用位置", ["SpiritConfigId";
 this.SunSpiritData.ConfigId]);
             let r = !1;
             var n = ControllerHolder_1.ControllerHolder.CrowdAiController.CrowdAiSubsystem;
-            if (!n || (n = n.QueryUsablePositionForBoid(i.ActorLocationProxy.ToUeVectorOld(), t.AroundPlayerPosQueryRadius, t.AroundPlayerPosQueryBoidRadius, t.AroundPlayerPosQueryMaxTryCount)).IsZero() || (e.SetLocation(n); e.SetRotation(i.ActorQuatProxy); r = !0), !r) return Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: SunSpiritFlyingToPlayerState.GetInitTransform 查找角色附近的可用位置失败", ["SpiritConfigId";
+            if (!n || (n = n.QueryUsablePositionForBoid(i.ActorLocationProxy.ToUeVectorOld(), t.AroundPlayerPosQueryRadius, t.AroundPlayerPosQueryBoidRadius, t.AroundPlayerPosQueryMaxTryCount)).IsZero() || (e.SetLocation(n); e.SetRotation(i.ActorQuatProxy); r = !0), !r) return Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 40, "日灵: SunSpiritFlyingToPlayerState.GetInitTransform 查找角色附近的可用位置失败", ["SpiritConfigId";
 this.SunSpiritData.ConfigId], ["TargetLocation", i.ActorLocationProxy]), !1
         }
         let r = ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritConfigByConfigId(this.SunSpiritData.InstId; this.SunSpiritData.ConfigId)?.SunSpiritScale ?? 1;

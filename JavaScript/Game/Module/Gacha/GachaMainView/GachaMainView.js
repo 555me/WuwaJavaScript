@@ -74,17 +74,17 @@ class GachaMainView extends UiTickViewBase_1.UiTickViewBase
         this.djt = void 0;
         this.Cjt = void 0;
         this.KOm = void 0;
-        this.SEv = void 0;
-        this.MEv = void 0;
-        this.BY0 = [];
+        this.kxv = void 0;
+        this.Gxv = void 0;
+        this.Ez0 = [];
         this.gjt = void 0;
         this.Dvt = !1;
         this._Ma = 0;
         this.TDe = void 0;
-        this.C9p = void 0;
+        this.M9p = void 0;
         this.fjt = new Queue_1.Queue;
         this.pjt = !1;
-        this.p9p = () =>
+        this.E9p = () =>
         {
             var e = this.vjt;
             e && 0 !== (e = e.GetPoolEndTimeByPoolInfo(this.Mjt)) && (e = e - TimeUtil_1.TimeUtil.GetServerTime(); e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat9(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), "Text_GachaRemainingTime_Text", e.CountDownText))
@@ -104,7 +104,7 @@ class GachaMainView extends UiTickViewBase_1.UiTickViewBase
         this.dpt = () =>
         {
             var e;
-            this.vjt ? 0 === this.vjt.UsePoolId ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("SelfGacha_NoDetail_Tips") : (UiManager_1.UiManager.OpenView("GachaPoolDetailView"; this.vjt.GetPoolInfo(this.vjt.UsePoolId)), (e = new LogReportDefine_1.OnClickGachaOperationLogEvent).i_gacha_id = this.vjt.Id; e.i_operation_type = 3, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 34, "OnHelpBtnClick CurGachaInfo is null")
+            this.vjt ? 0 === this.vjt.UsePoolId ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("SelfGacha_NoDetail_Tips") : (UiManager_1.UiManager.OpenView("GachaPoolDetailView"; this.vjt.GetPoolInfo(this.vjt.UsePoolId)), (e = new LogReportDefine_1.OnClickGachaOperationLogEvent).i_gacha_id = this.vjt.Id; e.i_operation_type = 3, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 35, "OnHelpBtnClick CurGachaInfo is null")
         };
         this.Sjt = () =>
         {
@@ -352,7 +352,7 @@ this.Tjt]]
     }
     OnStart()
     {
-        this.C9p = TimerSystem_1.TimerSystem.Forever(this.p9p, 1e3);
+        this.M9p = TimerSystem_1.TimerSystem.Forever(this.E9p, 1e3);
         this.GetItem(33)?.SetUIActive(!1)
     }
     async OnBeforeStartAsync()
@@ -365,11 +365,11 @@ this.Cjt.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())]);
         this.KOm = new ButtonItem_1.ButtonItem(this.GetItem(23));
         this.KOm.SetFunction(this.Tjt);
         var e = this.GetItem(34);
-        this.SEv = new GachaDiscountTagItem_1.GachaDiscountTagItem;
-        this.MEv = new GachaDiscountTagItem_1.GachaDiscountTagItem, await Promise.all([this.SEv.CreateThenShowByResourceIdAsync("UiItem_LuckdrawTagA", e);
-this.MEv.CreateThenShowByResourceIdAsync("UiItem_LuckdrawTagB", e)]);
-        this.SEv.SetUiActive(!1);
-        this.MEv.SetUiActive(!1);
+        this.kxv = new GachaDiscountTagItem_1.GachaDiscountTagItem;
+        this.Gxv = new GachaDiscountTagItem_1.GachaDiscountTagItem, await Promise.all([this.kxv.CreateThenShowByResourceIdAsync("UiItem_LuckdrawTagA", e);
+this.Gxv.CreateThenShowByResourceIdAsync("UiItem_LuckdrawTagB", e)]);
+        this.kxv.SetUiActive(!1);
+        this.Gxv.SetUiActive(!1);
         e.SetUIActive(!1);
         this.cjt = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(14); this.bjt);
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
@@ -396,7 +396,7 @@ this.MEv.CreateThenShowByResourceIdAsync("UiItem_LuckdrawTagB", e)]);
         this.jjt();
         this.Wjt();
         this.Kjt();
-        this.v9p(), UiLayer_1.UiLayer.SetShowMaskLayer("GachaMainViewRefresh", !1)
+        this.I9p(), UiLayer_1.UiLayer.SetShowMaskLayer("GachaMainViewRefresh", !1)
     }
     async ITt()
     {
@@ -410,7 +410,7 @@ this.vjt.ItemId]); e = this.lqe.GetCurrencyItemList()) && (e[0]?.SetButtonFuncti
         this.Eqp?.SetActive(!1);
         this.vjt && 0 !== (i = this.vjt.GachaAccumulateId) && (void 0 === this.Eqp && (this.Eqp = new GachaAccumulateTipsItem_1.GachaAccumulateTipsItem, await this.Eqp.CreateByActorAsync(this.GetItem(31).GetOwner())), await this.Eqp.RefreshView(i, e); this.Eqp.SetActive(!0))
     }
-    v9p()
+    I9p()
     {
         var e = this.vjt.GachaAccumulateId;
         0 !== e && ModelManager_1.ModelManager.GachaAccumulateModel.IfGachaAccumulateNeedAutoOpenTips(e) && (UiManager_1.UiManager.OpenView("GachaAccumulateBonusView", e), ModelManager_1.ModelManager.GachaAccumulateModel.SaveGachaAccumulateAutoOpenTips(e))
@@ -418,15 +418,15 @@ this.vjt.ItemId]); e = this.lqe.GetCurrencyItemList()) && (e[0]?.SetButtonFuncti
     jjt()
     {
         var e, i, t;
-        this.Fjt && (e = (i = ModelManager_1.ModelManager.GachaModel.GetEffectiveGachaButtons(this.vjt)).find(e => e.Times === this.djt.Times); i = i.find(e => e.Times === this.Cjt.Times); t = 0 !== this.vjt.UsePoolId; this.djt.GetRootItem().SetUIActive(!!e && t); this.Cjt.GetRootItem().SetUIActive(!!i && t), e && this.djt.Refresh(this.Fjt, e), i && this.Cjt.Refresh(this.Fjt, i); t = 0 === this.vjt?.UsePoolId; this.KOm?.SetActive(t); this.EEv(t); e = (5 === this.Mjt?.UiType && !LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FirstOpenCommonWeaponSelect, !1)) ?? !1; this.KOm?.SetRedDotVisible(t && e); i = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewInfo(this.Ejt)) && (t = i.Type) && (e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewTypeConfig(t)) && (i = e.GachaButtonTip; t = StringUtils_1.StringUtils.IsBlank(i); this.GetText(24).SetUIActive(!t), t || LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(24), i); this.kY0())
+        this.Fjt && (e = (i = ModelManager_1.ModelManager.GachaModel.GetEffectiveGachaButtons(this.vjt)).find(e => e.Times === this.djt.Times); i = i.find(e => e.Times === this.Cjt.Times); t = 0 !== this.vjt.UsePoolId; this.djt.GetRootItem().SetUIActive(!!e && t); this.Cjt.GetRootItem().SetUIActive(!!i && t), e && this.djt.Refresh(this.Fjt, e), i && this.Cjt.Refresh(this.Fjt, i); t = 0 === this.vjt?.UsePoolId; this.KOm?.SetActive(t); this.qxv(t); e = (5 === this.Mjt?.UiType && !LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FirstOpenCommonWeaponSelect, !1)) ?? !1; this.KOm?.SetRedDotVisible(t && e); i = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewInfo(this.Ejt)) && (t = i.Type) && (e = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewTypeConfig(t)) && (i = e.GachaButtonTip; t = StringUtils_1.StringUtils.IsBlank(i); this.GetText(24).SetUIActive(!t), t || LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(24), i); this.Iz0())
     }
-    EEv(e)
+    qxv(e)
     {
         var i = this.GetItem(34);
         e = e ? ModelManager_1.ModelManager.GachaModel.GetSelectPoolButtonTag(this.vjt) : void 0;
-        e ? (i.SetUIActive(!0); 0 === e.Kind ? (this.SEv.SetUiActive(!1); this.MEv.SetUiActive(!0); this.MEv.SetContent(e.Text)) : (this.MEv.SetUiActive(!1); this.SEv.SetUiActive(!0); 1 === e.Kind ? this.SEv.SetLocalText("SaleTag_1") : this.SEv.SetLocalText("SaleTag_2", e.DiscountPct))) : (this.SEv.SetUiActive(!1); this.MEv.SetUiActive(!1); i.SetUIActive(!1))
+        e ? (i.SetUIActive(!0); 0 === e.Kind ? (this.kxv.SetUiActive(!1); this.Gxv.SetUiActive(!0); this.Gxv.SetContent(e.Text)) : (this.Gxv.SetUiActive(!1); this.kxv.SetUiActive(!0); 1 === e.Kind ? this.kxv.SetLocalText("SaleTag_1") : this.kxv.SetLocalText("SaleTag_2", e.DiscountPct))) : (this.kxv.SetUiActive(!1); this.Gxv.SetUiActive(!1); i.SetUIActive(!1))
     }
-    async kY0()
+    async Iz0()
     {
         var e = this.GetItem(32);
         if (e)
@@ -434,21 +434,21 @@ this.vjt.ItemId]); e = this.lqe.GetCurrencyItemList()) && (e[0]?.SetButtonFuncti
             var i = this.vjt?.GachaDiscountInfos ?? [];
             t = this.vjt?.IsShowProgress ?? !1;
             a = 0 < i.length && t;
-            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 95, "[卡池折扣] 进度列表刷新", ["卡池Id";
+            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 96, "[卡池折扣] 进度列表刷新", ["卡池Id";
 this.vjt?.Id ?? 0], ["档位数", i.length], ["展示进度", t]); e.SetUIActive(a), a)
             {
-                await this.GY0(i.length);
-                for (let e = 0; e < this.BY0.length; e++)
+                await this.Tz0(i.length);
+                for (let e = 0; e < this.Ez0.length; e++)
                 {
-                    var s = this.BY0[e];
+                    var s = this.Ez0[e];
                     e < i.length ? (s.GetRootItem().SetUIActive(!0), s.Refresh(i[e])) : s.GetRootItem().SetUIActive(!1)
                 }
             }
             else
-                for (const r of this.BY0) r.GetRootItem().SetUIActive(!1)
+                for (const r of this.Ez0) r.GetRootItem().SetUIActive(!1)
         }
     }
-    async GY0(i)
+    async Tz0(i)
     {
         var t = this.GetItem(33);
         a = this.GetItem(32);
@@ -456,7 +456,7 @@ this.vjt?.Id ?? 0], ["档位数", i.length], ["展示进度", t]); e.SetUIActive
         {
             var s = [];
             r = [];
-            for (let e = this.BY0.length; e < i; e++)
+            for (let e = this.Ez0.length; e < i; e++)
             {
                 var o = LguiUtil_1.LguiUtil.CopyItem(t, a);
                 h = (o.SetUIActive(!0), new GachaDiscountTimesItem_1.GachaDiscountTimesItem);
@@ -464,7 +464,7 @@ this.vjt?.Id ?? 0], ["档位数", i.length], ["展示进度", t]); e.SetUIActive
             }
             await Promise.all(r);
             for (const e of s) this.AddChild(e);
-            this.BY0.push(e)
+            this.Ez0.push(e)
         }
     }
     Kjt()
@@ -537,7 +537,7 @@ this.vjt?.Id ?? 0], ["档位数", i.length], ["展示进度", t]); e.SetUIActive
     }
     OnBeforeDestroy()
     {
-        this.C9p && (TimerSystem_1.TimerSystem.Remove(this.C9p); this.C9p = void 0);
+        this.M9p && (TimerSystem_1.TimerSystem.Remove(this.M9p); this.M9p = void 0);
         this.lqe?.Destroy()
     }
     SelectGachaTagById(i)
@@ -553,7 +553,7 @@ this.vjt?.Id ?? 0], ["档位数", i.length], ["展示进度", t]); e.SetUIActive
             var t = this.SelectGachaTagById(i);
             if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, "抽卡聚焦引导", ["配置Id", i]), t && this.djt) return [i = this.djt.GetRootItem(), i]
         }
-        Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 53, "聚焦引导extraParam项配置有误", ["configParams", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 54, "聚焦引导extraParam项配置有误", ["configParams", e])
     }
 }
 exports.GachaMainView = GachaMainView;

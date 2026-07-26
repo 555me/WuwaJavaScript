@@ -22,7 +22,7 @@ class GameplayAbilityVisionControl extends GameplayAbilityVisionBase_1.GameplayA
         this.BZo = void 0;
         this.kQo = 0;
         this.ota = void 0;
-        this.HWp = !1;
+        this.QWp = !1;
         this._yo = (i, t, e) =>
         {
             t < Number.EPSILON && (this.TeamComponent?.SetTeamTag(1); this.GameplayTagComponent.HasTag(GameplayAbilityVisionMisc_1.skillTag) ? this.wZo || (this.wZo = this.GameplayTagComponent.ListenForTagAddOrRemove(GameplayAbilityVisionMisc_1.skillTag, (i, t) =>
@@ -34,7 +34,7 @@ class GameplayAbilityVisionControl extends GameplayAbilityVisionBase_1.GameplayA
     OnCreate()
     {
         var i, t, e, o;
-        this.CreatureDataComponent.SummonType === Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantPhantomRole && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 28, "GameplayAbilityVisionControl.OnCreate"); this.qZo(this.CreatureDataComponent.GetCreatureDataId()); this.AttributeComponent.AddListener(GameplayAbilityVisionMisc_1.controlVisionEnergy; this._yo); i = ModelManager_1.ModelManager.PlayerInfoModel.GetId() ?? 0; e = (t = this.EntityHandle.Entity.GetComponent(0)).GetRoleId(), (o = new SceneTeamData_1.SceneTeamRole).CreatureDataId = t.GetCreatureDataId(); o.RoleId = e, ModelManager_1.ModelManager.SceneTeamModel.UpdateGroupData(i,
+        this.CreatureDataComponent.SummonType === Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantPhantomRole && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 29, "GameplayAbilityVisionControl.OnCreate"); this.qZo(this.CreatureDataComponent.GetCreatureDataId()); this.AttributeComponent.AddListener(GameplayAbilityVisionMisc_1.controlVisionEnergy; this._yo); i = ModelManager_1.ModelManager.PlayerInfoModel.GetId() ?? 0; e = (t = this.EntityHandle.Entity.GetComponent(0)).GetRoleId(), (o = new SceneTeamData_1.SceneTeamRole).CreatureDataId = t.GetCreatureDataId(); o.RoleId = e, ModelManager_1.ModelManager.SceneTeamModel.UpdateGroupData(i,
         {
             GroupType: -1,
             GroupRoleList: [o],
@@ -44,7 +44,7 @@ class GameplayAbilityVisionControl extends GameplayAbilityVisionBase_1.GameplayA
     OnDestroy()
     {
         var i;
-        this.CreatureDataComponent.SummonType === Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantPhantomRole && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 28, "GameplayAbilityVisionControl.OnDestroy"); this.qZo(void 0); this.AttributeComponent.RemoveListener(GameplayAbilityVisionMisc_1.controlVisionEnergy; this._yo); this.bZo(); i = ModelManager_1.ModelManager.PlayerInfoModel.GetId() ?? 0, ModelManager_1.ModelManager.SceneTeamModel.UpdateGroupData(i,
+        this.CreatureDataComponent.SummonType === Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantPhantomRole && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 29, "GameplayAbilityVisionControl.OnDestroy"); this.qZo(void 0); this.AttributeComponent.RemoveListener(GameplayAbilityVisionMisc_1.controlVisionEnergy; this._yo); this.bZo(); i = ModelManager_1.ModelManager.PlayerInfoModel.GetId() ?? 0, ModelManager_1.ModelManager.SceneTeamModel.UpdateGroupData(i,
         {
             GroupType: -1,
             GroupRoleList: [],
@@ -54,7 +54,7 @@ class GameplayAbilityVisionControl extends GameplayAbilityVisionBase_1.GameplayA
     }
     OnActivateAbility()
     {
-        if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 28, "GameplayAbilityVisionControl.OnActivateAbility"), GameplayAbilityVisionControl.VisionControlHandle) return !1;
+        if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 29, "GameplayAbilityVisionControl.OnActivateAbility"), GameplayAbilityVisionControl.VisionControlHandle) return !1;
         var i = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Entity, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantPhantomRole);
         if (!i) return !1;
         i.Entity.CheckGetComponent(104)?.SetTeamTag(2);
@@ -66,7 +66,7 @@ class GameplayAbilityVisionControl extends GameplayAbilityVisionBase_1.GameplayA
     }
     OnEndAbility()
     {
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 28, "GameplayAbilityVisionControl.OnEndAbility"), !(!GameplayAbilityVisionControl.VisionControlHandle || this.HWp || (this.HWp = !0; this.NZo(), 0))
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 29, "GameplayAbilityVisionControl.OnEndAbility"), !(!GameplayAbilityVisionControl.VisionControlHandle || this.QWp || (this.QWp = !0; this.NZo(), 0))
     }
     qZo(i)
     {
@@ -90,7 +90,7 @@ class GameplayAbilityVisionControl extends GameplayAbilityVisionBase_1.GameplayA
     {
         this.ota = TimerSystem_1.TimerSystem.Delay(() =>
         {
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 28, "幻象消失材质没有正常结束，被保底");
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 29, "幻象消失材质没有正常结束，被保底");
             this.Cga()
         }, GameplayAbilityVisionMisc_1.VISION_HIDDEN_DELAY);
         var i = GameplayAbilityVisionControl.VisionControlHandle.Entity.GetComponent(23);
@@ -111,7 +111,7 @@ class GameplayAbilityVisionControl extends GameplayAbilityVisionBase_1.GameplayA
     Cga()
     {
         this.ota = void 0;
-        this.HWp = !1;
+        this.QWp = !1;
         this.CueComponent.AddCue(GameplayAbilityVisionMisc_1.ROLE_APPEAR_CUE_ID,
         {
             Sync: !0,

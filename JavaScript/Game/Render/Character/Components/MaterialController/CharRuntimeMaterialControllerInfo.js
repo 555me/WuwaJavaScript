@@ -326,7 +326,7 @@ class CharMaterialControlDataCacheMgr
                 {
                     for (const r of this.WaitingRemoveDataCacheNames) this.DataCacheGcCountDownTime.delete(r);
                     this.DataCacheMap.has(r) && this.DataCacheMap.delete(r);
-                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 40, "DataCache删除", ["数量";
+                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 41, "DataCache删除", ["数量";
 this.WaitingRemoveDataCacheNames.length]);
                     this.WaitingRemoveDataCacheNames.length = 0
                 }
@@ -356,7 +356,7 @@ this.WaitingRemoveDataCacheNames.length]);
     {
         var i;
         h = this.DataCacheMap.get(t);
-        h ? (--h.RefCount, h.RefCount <= 0 && (i = GlobalData_1.GlobalData.IsPlayInEditor ? CharMaterialControlDataCacheMgr.Nlr : CharMaterialControlDataCacheMgr.Olr; this.DataCacheGcCountDownTime.set(t, i), h.RefCount < 0) && Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 40, "RecycleDataCache: dataCache引用计数出错")) : Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 40, "RecycleDataCache: dataCache不存在")
+        h ? (--h.RefCount, h.RefCount <= 0 && (i = GlobalData_1.GlobalData.IsPlayInEditor ? CharMaterialControlDataCacheMgr.Nlr : CharMaterialControlDataCacheMgr.Olr; this.DataCacheGcCountDownTime.set(t, i), h.RefCount < 0) && Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 41, "RecycleDataCache: dataCache引用计数出错")) : Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 41, "RecycleDataCache: dataCache不存在")
     }
 }
 CharMaterialControlDataCacheMgr.Olr = 6e4;
@@ -524,15 +524,15 @@ this.DataCache.SpecifiedBodyType])
     }
     UpdateState(i, h)
     {
-        if (this.IsDead) Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 40, "RuntimeData UpdateState: 已经结束的效果，还在更新", ["id";
+        if (this.IsDead) Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 41, "RuntimeData UpdateState: 已经结束的效果，还在更新", ["id";
 this.Id], ["updated";
 this.G8a], ["data";
 this.DataCache.DataName]);
         else if (2 !== this.DataCache.DataType)
-            if (this.DataCache.WholeLoopTime <= 0) Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 40, "材质控制器的总时长需大于0", ["data";
+            if (this.DataCache.WholeLoopTime <= 0) Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 41, "材质控制器的总时长需大于0", ["data";
 this.DataCache.DataName]);
         this.IsDead = !0;
-        else if (1 === this.DataCache.DataType && this.DataCache.DataLoopTime <= 0) Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 40, "Runtime类型材质控制器的Loop时长需大于0", ["data";
+        else if (1 === this.DataCache.DataType && this.DataCache.DataLoopTime <= 0) Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 41, "Runtime类型材质控制器的Loop时长需大于0", ["data";
 this.DataCache.DataName]);
         this.IsDead = !0;
         else if (this.DataCache.IgnoreTimeDilation || !RenderModuleController_1.RenderModuleController.IsGamePaused)
@@ -579,7 +579,7 @@ this.DataCache.DataName]);
         {
             var t = this.DataCache.WholeLoopTime - this.WholeLoopTimeCounter;
             if (t < this.DataCache.DataLoopEnd) return void(this.CurrentTimeCounter = this.DataCache.DataLoopEnd - t);
-            Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 40, "SetReadyToDie: End阶段的剩余时间小于End时间", ["leftTime", t], ["WholeLoopTimeCounter";
+            Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 41, "SetReadyToDie: End阶段的剩余时间小于End时间", ["leftTime", t], ["WholeLoopTimeCounter";
 this.WholeLoopTimeCounter], ["WholeLoopTime";
 this.DataCache.WholeLoopTime], ["DataLoopEnd";
 this.DataCache.DataLoopEnd])

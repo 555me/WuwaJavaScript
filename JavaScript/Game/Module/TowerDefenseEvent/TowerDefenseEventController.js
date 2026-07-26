@@ -121,7 +121,7 @@ class TowerDefenseEventController extends ControllerBase_1.ControllerBase
     }
     static InitMap()
     {
-        this.Tju(), Net_1.Net.Register(25112, TowerDefenseEventController.bJu), Net_1.Net.Register(15809, TowerDefenseEventController.Ded)
+        this.Tju(), Net_1.Net.Register(29192, TowerDefenseEventController.bJu), Net_1.Net.Register(15830, TowerDefenseEventController.Ded)
     }
     static OnWorldDone()
     {
@@ -130,7 +130,7 @@ class TowerDefenseEventController extends ControllerBase_1.ControllerBase
     }
     static OnWorldReset()
     {
-        this.IsWorldInit && (this.IsWorldInit = !1, Net_1.Net.UnRegister(25112), Net_1.Net.UnRegister(15809); this.nHu())
+        this.IsWorldInit && (this.IsWorldInit = !1, Net_1.Net.UnRegister(29192), Net_1.Net.UnRegister(15830); this.nHu())
     }
     static OnEntityRemoved(e, t)
     {
@@ -183,7 +183,7 @@ class TowerDefenseEventController extends ControllerBase_1.ControllerBase
                         break
                     }
                     default:
-                        return void(Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "移除塔防实体失败: 未处理移除原因", ["creatureDataId", e.CreatureDataId], ["reasonName", e.ReasonName]))
+                        return void(Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 61, "移除塔防实体失败: 未处理移除原因", ["creatureDataId", e.CreatureDataId], ["reasonName", e.ReasonName]))
                 }(0, TowerDefenseEventEntityModel_1.isTypeOfSpecialCellBaseInfo)(r) && (i = Protocol_1.Aki.Protocol.lfd.create(); s.sfd = i), t[e.CreatureDataId] = s
             }
         }
@@ -271,12 +271,12 @@ class TowerDefenseEventController extends ControllerBase_1.ControllerBase
             if (TrapDefenseBattleGuideManager_1.TrapDefenseBattleGuideManager.CheckCanExecuteAndShowFailTips("SpawnMonster"))
             {
                 var e = Protocol_1.Aki.Protocol.cFu.create();
-                e = await Net_1.Net.CallAsync(28404, e);
+                e = await Net_1.Net.CallAsync(29346, e);
                 if (e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs) return !0;
-                Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "开始战斗失败", ["errorCode", e?.Q4n])
+                Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 61, "开始战斗失败", ["errorCode", e?.Q4n])
             }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "开始战斗失败: 当前不在准备阶段");
+        else Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 61, "开始战斗失败: 当前不在准备阶段");
         return !1
     }
     static fku(e)
@@ -315,7 +315,7 @@ class TowerDefenseEventController extends ControllerBase_1.ControllerBase
         this.RaycastResult.Reset();
         this.gku.BeginInit(e);
         var t = TowerDefenseEventConfig_1.TowerDefenseEventConfig.FillUpModelInfo(this.gku);
-        return this.gku.EndInit(), t ? (Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "预览陷阱失败: " + t, ["configId", e], ["trapId";
+        return this.gku.EndInit(), t ? (Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 61, "预览陷阱失败: " + t, ["configId", e], ["trapId";
 this.gku.TrapId], ["level";
 this.gku.Level], ["branchId";
 this.gku.BranchId], ["templateId";
@@ -345,24 +345,24 @@ this.gku.PrefabPath]), !1) : (this.pku(), EventSystem_1.EventSystem.Emit(EventDe
     static async OccupyTrap()
     {
         var e, t, r;
-        return !(!this.RaycastResult.IsCanBuild || !this.gku.IsInPreview() || ((t = this.RaycastResult.Grid)?.IsValid() ? !TrapDefenseBattleGuideManager_1.TrapDefenseBattleGuideManager.CheckCanExecuteAndShowFailTips("ConstructTrap") || ((e = TowerDefenseEventEntityModel_1.TowerDefenseEventTrapModel.GetTrapModel(this.gku)).UpdateData(t.GetBuildingGridGuidString(); this.RaycastResult.Coords), (r = (t = await this.vku(e)) === Protocol_1.Aki.Protocol.Q4n.KRs) || Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "占用陷阱失败，服务器请求失败", ["errorCode", t]), e.Release(), !r) : (Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "占用陷阱失败，网格无效"), 1)))
+        return !(!this.RaycastResult.IsCanBuild || !this.gku.IsInPreview() || ((t = this.RaycastResult.Grid)?.IsValid() ? !TrapDefenseBattleGuideManager_1.TrapDefenseBattleGuideManager.CheckCanExecuteAndShowFailTips("ConstructTrap") || ((e = TowerDefenseEventEntityModel_1.TowerDefenseEventTrapModel.GetTrapModel(this.gku)).UpdateData(t.GetBuildingGridGuidString(); this.RaycastResult.Coords), (r = (t = await this.vku(e)) === Protocol_1.Aki.Protocol.Q4n.KRs) || Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 61, "占用陷阱失败，服务器请求失败", ["errorCode", t]), e.Release(), !r) : (Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 61, "占用陷阱失败，网格无效"), 1)))
     }
     static async vku(e)
     {
         var t = Protocol_1.Aki.Protocol.Dfu.create();
         r = (t.v9n = e.ConfigId, Protocol_1.Aki.Protocol.jfu.create());
-        r = (r.bPu = e.GridId; r.iPs = e.Coords.X; r.rPs = e.Coords.Y; r.Nfu = TowerDefenseEventUtility_1.TowerDefenseEventUtility.ConvertDegree2Direction(e.Degree); t.Vfu = r, await Net_1.Net.CallAsync(16486, t));
+        r = (r.bPu = e.GridId; r.iPs = e.Coords.X; r.rPs = e.Coords.Y; r.Nfu = TowerDefenseEventUtility_1.TowerDefenseEventUtility.ConvertDegree2Direction(e.Degree); t.Vfu = r, await Net_1.Net.CallAsync(15108, t));
         return r && r.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (e.Uid = MathUtils_1.MathUtils.LongToNumber(r.s5n)), r?.Q4n
     }
     static async UnOccupyTrap()
     {
         var e, t;
-        return !!this.RaycastResult.IsCanRecycle && (this.RaycastResult.Grid?.IsValid() ? (e = this.RaycastResult.RaycastTarget.GetTapModel()) && e.IsValid() && (0, TowerDefenseEventEntityModel_1.isTypeOfTrapInfo)(e) ? !!TrapDefenseBattleGuideManager_1.TrapDefenseBattleGuideManager.CheckCanExecuteAndShowFailTips("RecycleTrap") && ((t = (e = await this.Sku(e)) === Protocol_1.Aki.Protocol.Q4n.KRs) || Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "占用陷阱失败，服务器请求失败", ["errorCode", e]), t) : (Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "取消占用陷阱失败，陷阱数据无效"), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "取消占用陷阱失败，网格无效"), !1))
+        return !!this.RaycastResult.IsCanRecycle && (this.RaycastResult.Grid?.IsValid() ? (e = this.RaycastResult.RaycastTarget.GetTapModel()) && e.IsValid() && (0, TowerDefenseEventEntityModel_1.isTypeOfTrapInfo)(e) ? !!TrapDefenseBattleGuideManager_1.TrapDefenseBattleGuideManager.CheckCanExecuteAndShowFailTips("RecycleTrap") && ((t = (e = await this.Sku(e)) === Protocol_1.Aki.Protocol.Q4n.KRs) || Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 61, "占用陷阱失败，服务器请求失败", ["errorCode", e]), t) : (Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 61, "取消占用陷阱失败，陷阱数据无效"), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 61, "取消占用陷阱失败，网格无效"), !1))
     }
     static async Sku(e)
     {
         var t = Protocol_1.Aki.Protocol.kfu.create();
-        e = (t.s5n = e.Uid, await Net_1.Net.CallAsync(20223, t));
+        e = (t.s5n = e.Uid, await Net_1.Net.CallAsync(17084, t));
         return e?.Q4n
     }
     static rPd()
@@ -397,12 +397,12 @@ TowerDefenseEventController.bJu = e =>
         case "oJu":
             _a.rYc = 1;
             var t = e.oJu;
-            t ? _a.RJu(t) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "预览阶段数据为空"), ModelManager_1.ModelManager.TrapDefenseModel.BattleData.HasStartAkEvent ? AudioSystem_1.AudioSystem.SetState("tower_defence_music_2_6", "none") : (ModelManager_1.ModelManager.TrapDefenseModel?.BattleData.SetHasStartAkEvent(!0), AudioSystem_1.AudioSystem.PostEvent("play_2_6_tower_defence_music_ingame"));
+            t ? _a.RJu(t) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 61, "预览阶段数据为空"), ModelManager_1.ModelManager.TrapDefenseModel.BattleData.HasStartAkEvent ? AudioSystem_1.AudioSystem.SetState("tower_defence_music_2_6", "none") : (ModelManager_1.ModelManager.TrapDefenseModel?.BattleData.SetHasStartAkEvent(!0), AudioSystem_1.AudioSystem.PostEvent("play_2_6_tower_defence_music_ingame"));
             break;
         case "nJu":
             _a.rYc = 2;
             t = e.nJu;
-            t ? _a.wJu(t) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "战斗阶段数据为空"), AudioSystem_1.AudioSystem.SetState("tower_defence_music_2_6", "battle");
+            t ? _a.wJu(t) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 61, "战斗阶段数据为空"), AudioSystem_1.AudioSystem.SetState("tower_defence_music_2_6", "battle");
             break;
         case "sJu":
             _a.rYc = 3

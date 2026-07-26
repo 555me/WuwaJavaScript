@@ -29,7 +29,7 @@ class FightPhotoResultView extends UiViewBase_1.UiViewBase
         {
             ActivityControllerHolder_1.ActivityControllerHolder.FightPhotoController.LeaveInstanceDungeon()
         };
-        this.gmv = () =>
+        this.V0v = () =>
         {
             var e, t;
             i = ActivityControllerHolder_1.ActivityControllerHolder.FightPhotoController.GetActivityData();
@@ -43,7 +43,7 @@ class FightPhotoResultView extends UiViewBase_1.UiViewBase
 this.CEd], [11;
 this.pEd], [12;
 this.vEd], [15;
-this.gmv]]
+this.V0v]]
     }
     OnStart()
     {

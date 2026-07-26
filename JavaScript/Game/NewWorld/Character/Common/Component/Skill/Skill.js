@@ -62,7 +62,7 @@ class Skill
         this.NeedPlayMontageIndex = exports.MONTAGE_INVALID_INDEX;
         this.Wzo = [];
         this.Kzo = new Map;
-        this.KKp = void 0;
+        this.JKp = void 0;
         this.oGl = 0;
         this.ExtraTargetLocation = void 0;
         this.Xzo = 0;
@@ -166,7 +166,7 @@ class Skill
     Clear()
     {
         return this.Active && this.EndSkill();
-        this.QKp();
+        this.ZKp();
         this.Hzo && (this.cBe.Entity.GetComponent(19).ClearAbility(this.Hzo); this.Hzo = void 0);
         this.cBe = void 0;
         this.$zo = void 0;
@@ -304,9 +304,10 @@ this.SkillName], ["索引", t])
     }
     BeginSkillBuffAndTag(i)
     {
-        if (this.Xzo = i; this.IsSimulated || this.XKp(); this.Dzo.Start(); this.$zo && (t = this.$zo.AddTagWithReturnHandle(this.SkillTagIds); this.Wzo.push(t)); this.Dzo.Stop(); this.Lie && this.SkillInfo.GroupId === BaseSkillComponent_1.SKILL_GROUP_MAIN && (this.Rzo.Start(); this.SkillInfo.IsFullBodySkill ? this.Lie.AddTag(1996624497) : this.Lie.AddTag(704115290); this.Rzo.Stop()); this.$zo && !this.IsSimulated)
+        if (this.Xzo = i; this.IsSimulated || this.eQp(); this.Dzo.Start(); this.$zo && (t = this.$zo.AddTagWithReturnHandle(this.SkillTagIds); this.Wzo.push(t)); this.Dzo.Stop(); this.Lie && this.SkillInfo.GroupId === BaseSkillComponent_1.SKILL_GROUP_MAIN && (this.Rzo.Start(); this.SkillInfo.IsFullBodySkill ? this.Lie.AddTag(1996624497) : this.Lie.AddTag(704115290); this.Rzo.Stop()); this.$zo && !this.IsSimulated)
         {
-            this.Uzo.Start(), 0 < Math.abs(this.SkillInfo.StrengthCost) && (t = this.$zo.AddBuffLocal(CharacterBuffIds_1.buffId.SkillStrengthForbidden,
+            this.Uzo.Start();
+            this.cBe.IsStrengthCostEffective(this.SkillInfo.StrengthCost) && (t = this.$zo.AddBuffLocal(CharacterBuffIds_1.buffId.SkillStrengthForbidden,
             {
                 InstigatorId: this.$zo.CreatureDataId,
                 Reason: `技能${this.SkillId}存在体力消耗`,
@@ -351,7 +352,7 @@ this.SkillName], ["索引", t])
     EndSkill()
     {
         if (!this.Active) return !1;
-        if (this.QKp(); this.InterruptLevel = this.SkillInfo.InterruptLevel; this.qzo = !1; this.ActiveAbility = void 0; this.cBe.FightStateComp?.ExitState(this.FightStateHandle); this.eZo(); this.Zzo(); this.Azo.Start(); this.Wzo.forEach(t =>
+        if (this.ZKp(); this.InterruptLevel = this.SkillInfo.InterruptLevel; this.qzo = !1; this.ActiveAbility = void 0; this.cBe.FightStateComp?.ExitState(this.FightStateHandle); this.eZo(); this.Zzo(); this.Azo.Start(); this.Wzo.forEach(t =>
             {
                 this.$zo?.RemoveBuffByHandle(t, -1, "技能结束移除")
             }); this.Wzo.length = 0; this.Azo.Stop(); this.Lie && this.SkillInfo.GroupId === BaseSkillComponent_1.SKILL_GROUP_MAIN && (this.Pzo.Start(); this.SkillInfo.IsFullBodySkill ? this.Lie.RemoveTag(1996624497) : this.Lie.RemoveTag(704115290); this.Pzo.Stop()); this.SkillBehaviorAnimNotifyMessageId = void 0; this.$zo && !this.IsSimulated)
@@ -419,19 +420,19 @@ this.SkillName], ["MontageIndex", t]), !1;
         for (const i of this.Kzo.values())
             for (const s of i) EffectSystem_1.EffectSystem.IsValid(s.EffectHandle) && EffectSystem_1.EffectSystem.SetEffectHidden(s.EffectHandle, t, "Skill")
     }
-    XKp()
+    eQp()
     {
-        this.QKp();
+        this.ZKp();
         var t = this.SkillInfo.BurstLockTime;
         const i = this.vHr;
         t <= 0 || !i || (t = TimerSystem_1.TimerSystem.Delay(() =>
         {
-            this.KKp = void 0, i.RemoveNormalizeTimeScaleLock(BURST_LOCK_KEY)
-        }, t * TimeUtil_1.TimeUtil.InverseMillisecond)) && (this.KKp = t, i.AddNormalizeTimeScaleLock(BURST_LOCK_KEY, !0))
+            this.JKp = void 0, i.RemoveNormalizeTimeScaleLock(BURST_LOCK_KEY)
+        }, t * TimeUtil_1.TimeUtil.InverseMillisecond)) && (this.JKp = t, i.AddNormalizeTimeScaleLock(BURST_LOCK_KEY, !0))
     }
-    QKp()
+    ZKp()
     {
-        this.KKp && (TimerSystem_1.TimerSystem.Remove(this.KKp); this.KKp = void 0);
+        this.JKp && (TimerSystem_1.TimerSystem.Remove(this.JKp); this.JKp = void 0);
         this.vHr?.RemoveNormalizeTimeScaleLock(BURST_LOCK_KEY)
     }
     $La()

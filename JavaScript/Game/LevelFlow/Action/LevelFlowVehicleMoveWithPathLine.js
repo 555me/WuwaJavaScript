@@ -36,7 +36,7 @@ class LevelFlowVehicleMoveWithPathLine extends LevelFlowActionBase_1.LevelFlowAc
                 this.CreateWaitEntityTask(this.OPt.TargetVehicle.VehicleId);
                 break;
             default:
-                Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "不支持的目标类型", ["Type";
+                Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 51, "不支持的目标类型", ["Type";
 this.OPt.TargetVehicle.Type])
         }
         else this.FinishExecute(!1)
@@ -57,13 +57,13 @@ this.OPt.TargetVehicle.Type])
                 this.Jh = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e.VehicleId)?.Entity;
                 break;
             default:
-                Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "不支持的目标类型", ["Type", e.Type])
+                Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 51, "不支持的目标类型", ["Type", e.Type])
         }
     }
     guc()
     {
         if (Global_1.Global.BaseCharacter) return Global_1.Global.BaseCharacter.CharacterActorComponent.Entity.GetComponent(247)?.VehicleEntity;
-        Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "获取玩家载具失败，找不到全局玩家角色")
+        Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 51, "获取玩家载具失败，找不到全局玩家角色")
     }
     Cuc()
     {
@@ -83,12 +83,12 @@ this.OPt.TargetVehicle.Type])
             }
             this.FinishExecute(!0)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "设置载具控制状态失败，无法找到目标实体");
+        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 51, "设置载具控制状态失败，无法找到目标实体");
         this.FinishExecute(!1)
     }
     LogExecuteInfo()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 58, "执行行为", ["ActionId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 59, "执行行为", ["ActionId";
 this.ActionId], ["ActionName";
 this.constructor.name], ["ControlType";
 this.OPt.ControlType.Type], ["SplineEntityId";

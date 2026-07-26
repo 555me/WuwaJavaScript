@@ -124,7 +124,7 @@ class LevelFlowResourceManager
     }
     static G2_(e, t, o; r = 100)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[SceneItemReference] 通过保序回调的方式异步加载资源：开始加载", ["Path", e]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 40, "[SceneItemReference] 通过保序回调的方式异步加载资源：开始加载", ["Path", e]);
         this.O2_ || (this.O2_ = new Queue_1.Queue);
         const a = new ResourceLoadCallbackHandle(e, o);
         return this.O2_.Push(a);
@@ -135,9 +135,9 @@ class LevelFlowResourceManager
     }
     static F2_(e, t)
     {
-        for (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[SceneItemReference] 通过保序回调的方式异步加载资源：加载完成", ["Path", e.Path]); e.Asset = t; e.LoadAsyncFinished = !0; this.O2_ && !this.O2_.Empty && this.O2_.Front?.LoadAsyncFinished;)
+        for (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 40, "[SceneItemReference] 通过保序回调的方式异步加载资源：加载完成", ["Path", e.Path]); e.Asset = t; e.LoadAsyncFinished = !0; this.O2_ && !this.O2_.Empty && this.O2_.Front?.LoadAsyncFinished;)
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[SceneItemReference] 通过保序回调的方式异步加载资源：执行回调", ["Path", e.Path]);
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 40, "[SceneItemReference] 通过保序回调的方式异步加载资源：执行回调", ["Path", e.Path]);
             var o = this.O2_.Pop();
             o?.Callback?.(o.Asset, o.Path)
         }
@@ -148,7 +148,7 @@ class LevelFlowResourceManager
     }
     static ShowHookEffect(t, e, o)
     {
-        if (this.v1m.has(t)) Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "HookCue已经存在", ["EntityId", t]);
+        if (this.v1m.has(t)) Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "HookCue已经存在", ["EntityId", t]);
         else
         {
             var r = UE.KuroCollectActorComponent.GetActorWithTag(FNameUtil_1.FNameUtil.GetDynamicFName(e), 0);
@@ -164,7 +164,7 @@ class LevelFlowResourceManager
                         if (s)
                         {
                             var s = s.GetEntityType();
-                            if (s !== Protocol_1.Aki.Protocol.kks.Proto_Player && s !== Protocol_1.Aki.Protocol.kks.HI_) Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "Entity不是Character或Vehicle", ["EntityId", t]);
+                            if (s !== Protocol_1.Aki.Protocol.kks.Proto_Player && s !== Protocol_1.Aki.Protocol.kks.HI_) Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "Entity不是Character或Vehicle", ["EntityId", t]);
                             else
                             {
                                 let e = void 0;
@@ -173,13 +173,13 @@ class LevelFlowResourceManager
                                 this.y1m.set(t, r)
                             }
                         }
-                        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "Entity没有ActorComponent", ["EntityId", t])
+                        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "Entity没有ActorComponent", ["EntityId", t])
                     }
-                    else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "Entity加载超时或已被移除", ["EntityId", t])
+                    else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "Entity加载超时或已被移除", ["EntityId", t])
                 }
-                else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "Invalid GamePlayCue Id", ["CueId", o])
+                else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "Invalid GamePlayCue Id", ["CueId", o])
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "Actor加载超时或已被移除", ["TargetTag", e])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "Actor加载超时或已被移除", ["TargetTag", e])
         }
     }
     static HideHookEffect(e)
@@ -203,7 +203,7 @@ class LevelFlowResourceManager
     }
     static async LoadDestructibleActor(o, r)
     {
-        if (this.fTm.has(o)) Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "DestructibleActor已经存在", ["Key", o]);
+        if (this.fTm.has(o)) Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "DestructibleActor已经存在", ["Key", o]);
         else
         {
             await this.tJ();
@@ -238,13 +238,13 @@ class LevelFlowResourceManager
                         let e = void 0;
                         0 === c.RotateParam.Type && (e = a.GetComponentByClass(UE.KuroFauxPhysicsAxisRotateComponent.StaticClass()), void 0 !== c.RotateParam.LocalRotationAxis && (e.LocalRotationAxis = c.RotateParam.LocalRotationAxis), c.RotateParam.AngularForceRadians && e.ApplyAngularForce(c.RotateParam.AngularForceRadians), c.RotateParam.AngularImpulseRadians && e.ApplyAngularImpulse(c.RotateParam.AngularImpulseRadians), c.RotateParam.AngleMovementRadians) && e.ApplyAngularMovement(c.RotateParam.AngleMovementRadians), e?.IsValid() && s.K2_AttachToComponent(e, void 0, 2, 2, 2, !1), s.K2_SetActorRelativeTransform(r.SpawnDestructibleParam.ModelTransform, !1, void 0, !1)
                     }
-                    else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "DestructibleActor加载失败", ["Key", o]);
+                    else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "DestructibleActor加载失败", ["Key", o]);
                     this.ReleaseDestructibleActor(o)
                 }
-                else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "DestructibleAsset加载失败", ["Key", o]);
+                else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "DestructibleAsset加载失败", ["Key", o]);
                 this.ReleaseDestructibleActor(o)
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "DestructibleActor加载失败", ["Key", o])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "DestructibleActor加载失败", ["Key", o])
         }
     }
     static ReleaseDestructibleActor(e)

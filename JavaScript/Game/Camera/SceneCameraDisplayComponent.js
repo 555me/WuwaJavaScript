@@ -6,14 +6,14 @@ var __decorate = this && this.__decorate || function (t, i, e, s)
     a = r < 3 ? i : null === s ? s = Object.getOwnPropertyDescriptor(i, e) : s;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) a = Reflect.decorate(t, i, e, s);
     else
-        for (var n = t.length - 1; 0 <= n; n--)(h = t[n]) && (a = (r < 3 ? h(a) : 3 < r ? h(i, e, a) : h(i, e)) || a);
+        for (var o = t.length - 1; 0 <= o; o--)(h = t[o]) && (a = (r < 3 ? h(a) : 3 < r ? h(i, e, a) : h(i, e)) || a);
     return 3 < r && a && Object.defineProperty(i, e, a), a
 };
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.SceneCameraDisplayComponent = exports.SceneSubCamera = exports.SceneFixInputData = exports.CameraAberrationView = void 0;
+exports.SceneCameraDisplayComponent = exports.SceneSubCamera = exports.SceneCameraFollowConfig = exports.SceneFixInputData = exports.CameraAberrationView = void 0;
 const UE = require("ue");
 ActorSystem_1 = require("../../Core/Actor/ActorSystem");
 Log_1 = require("../../Core/Common/Log");
@@ -34,8 +34,8 @@ InputDistributeController_1 = require("../Ui/InputDistribute/InputDistributeCont
 InputDistributeDefine_1 = require("../Ui/InputDistribute/InputDistributeDefine");
 UiLayer_1 = require("../Ui/UiLayer");
 CameraController_1 = require("./CameraController");
-DEFAULT_CAMER_FOV = 75;
-MINI_CAMER_FOV = 15;
+DEFAULT_CAMERA_FOV = 75;
+MINI_CAMERA_FOV = 15;
 class CameraAberrationView
 {
     constructor()
@@ -45,12 +45,12 @@ class CameraAberrationView
         this.FadeInTime = .5;
         this.FadeOutTime = .5;
         this.SceneCameraFadeOutTime = .5;
-        this.BJd = DEFAULT_CAMER_FOV;
+        this.BJd = DEFAULT_CAMERA_FOV;
         this.kJd = !1;
         this.qJd = !1;
         this.OJd = Vector_1.Vector.Create();
         this.GJd = 0;
-        this.FJd = DEFAULT_CAMER_FOV;
+        this.FJd = DEFAULT_CAMERA_FOV;
         this.NJd = 0;
         this.Iii = 0;
         this.VJd = void 0;
@@ -78,20 +78,20 @@ class CameraAberrationView
     }
     EnablePerspectiveToOrthographicView(t; i = void 0)
     {
-        t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[正交镜头]启动正交镜头，从透视过渡到正交", ["FadeInTime";
+        t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[正交镜头]启动正交镜头，从透视过渡到正交", ["FadeInTime";
 this.FadeInTime], ["BasicLocation";
 this.BasicLocation]); this.Camera = t; this.BJd = this.Camera.GetCineCameraComponent().FieldOfView; this.kJd = !0; this.OJd.DeepCopy(this.Camera.D_K2_GetActorLocation()); this.cz.DeepCopy(this.BasicLocation); this.cz.SubtractionEqual(this.OJd); this.GJd = this.cz.Size(); this.FJd = this.BJd; this.NJd = this.GJd * Math.tan(.5 * this.FJd * MathUtils_1.MathUtils.DegToRad); this.Iii = 0; this.VJd = i; this.jJd = !1, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlur.TargetFPS 1200"))
     }
     EnableOrthographicToPerspectiveToView(t; i = void 0)
     {
-        t ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[正交镜头]启动正交镜头，从正交过渡到透视1", ["FadeOutTime";
+        t ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[正交镜头]启动正交镜头，从正交过渡到透视1", ["FadeOutTime";
 this.FadeOutTime], ["BasicLocation";
 this.BasicLocation]); this.Camera = t; this.qJd = !0; this.OJd.DeepCopy(this.Camera.D_K2_GetActorLocation()); this.cz.DeepCopy(this.BasicLocation); this.cz.SubtractionEqual(this.OJd); this.GJd = this.cz.Size(); this.FJd = this.Camera.GetCineCameraComponent().FieldOfView; this.NJd = this.GJd * Math.tan(.5 * this.FJd * MathUtils_1.MathUtils.DegToRad); this.Iii = 0; this.VJd = i; this.jJd = !1, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlur.TargetFPS -1")) : i?.()
     }
     Update(t)
     {
         var i, e, s;
-        this.kJd ? (this.Iii = Math.min(this.Iii + t; this.FadeInTime); s = MathUtils_1.MathUtils.IsNearlyZero(this.FadeInTime) ? 1 : this.Iii / this.FadeInTime; i = MathUtils_1.MathUtils.Lerp(this.FJd, MINI_CAMER_FOV, s); e = this.NJd / Math.tan(.5 * i * MathUtils_1.MathUtils.DegToRad); this.cie.DeepCopy(this.Camera.K2_GetActorRotation()); this.cie.Vector(this.cz); this.fz.DeepCopy(this.OJd); this.fz.SubtractionEqual(this.cz.MultiplyEqual(e - this.GJd)); this.Camera.D_K2_SetActorLocation(this.fz.ToUeVector(), !1, void 0, !1); this.Camera.GetCineCameraComponent().SetFieldOfView(i); this.Camera.GetCineCameraComponent().FocusSettings.ManualFocusDistance = e, (1 <= s || this.Camera.GetCineCameraComponent().FieldOfView <= MINI_CAMER_FOV) && (this.kJd = !1; this.VJd?.())) : this.qJd && (this.Iii = Math.min(this.Iii + t; this.FadeOutTime); i = MathUtils_1.MathUtils.IsNearlyZero(this.FadeOutTime) ? 1 : this.Iii / this.FadeOutTime; e = MathUtils_1.MathUtils.Lerp(this.FJd; this.BJd, i); s = this.NJd / Math.tan(.5 * e * MathUtils_1.MathUtils.DegToRad); this.cie.DeepCopy(this.Camera.K2_GetActorRotation()); this.cie.Vector(this.cz); this.fz.DeepCopy(this.OJd); this.fz.SubtractionEqual(this.cz.MultiplyEqual(s - this.GJd)); this.Camera.D_K2_SetActorLocation(this.fz.ToUeVector(), !1, void 0, !1); this.Camera.GetCineCameraComponent().SetFieldOfView(e); this.Camera.GetCineCameraComponent().FocusSettings.ManualFocusDistance = s; this.Iii > this.HJd && !this.jJd && (this.jJd = !0; this.VJd?.()), 1 <= i || this.Camera.GetCineCameraComponent().FieldOfView >= this.BJd) && (this.jJd || (this.jJd = !0; this.VJd?.()); this.qJd = !1)
+        this.kJd ? (this.Iii = Math.min(this.Iii + t; this.FadeInTime); s = MathUtils_1.MathUtils.IsNearlyZero(this.FadeInTime) ? 1 : this.Iii / this.FadeInTime; i = MathUtils_1.MathUtils.Lerp(this.FJd, MINI_CAMERA_FOV, s); e = this.NJd / Math.tan(.5 * i * MathUtils_1.MathUtils.DegToRad); this.cie.DeepCopy(this.Camera.K2_GetActorRotation()); this.cie.Vector(this.cz); this.fz.DeepCopy(this.OJd); this.fz.SubtractionEqual(this.cz.MultiplyEqual(e - this.GJd)); this.Camera.D_K2_SetActorLocation(this.fz.ToUeVector(), !1, void 0, !1); this.Camera.GetCineCameraComponent().SetFieldOfView(i); this.Camera.GetCineCameraComponent().FocusSettings.ManualFocusDistance = e, (1 <= s || this.Camera.GetCineCameraComponent().FieldOfView <= MINI_CAMERA_FOV) && (this.kJd = !1; this.VJd?.())) : this.qJd && (this.Iii = Math.min(this.Iii + t; this.FadeOutTime); i = MathUtils_1.MathUtils.IsNearlyZero(this.FadeOutTime) ? 1 : this.Iii / this.FadeOutTime; e = MathUtils_1.MathUtils.Lerp(this.FJd; this.BJd, i); s = this.NJd / Math.tan(.5 * e * MathUtils_1.MathUtils.DegToRad); this.cie.DeepCopy(this.Camera.K2_GetActorRotation()); this.cie.Vector(this.cz); this.fz.DeepCopy(this.OJd); this.fz.SubtractionEqual(this.cz.MultiplyEqual(s - this.GJd)); this.Camera.D_K2_SetActorLocation(this.fz.ToUeVector(), !1, void 0, !1); this.Camera.GetCineCameraComponent().SetFieldOfView(e); this.Camera.GetCineCameraComponent().FocusSettings.ManualFocusDistance = s; this.Iii > this.HJd && !this.jJd && (this.jJd = !0; this.VJd?.()), 1 <= i || this.Camera.GetCineCameraComponent().FieldOfView >= this.BJd) && (this.jJd || (this.jJd = !0; this.VJd?.()); this.qJd = !1)
     }
 }
 exports.CameraAberrationView = CameraAberrationView;
@@ -135,6 +135,30 @@ class SceneFixInputData
     }
 }
 exports.SceneFixInputData = SceneFixInputData;
+class SceneCameraFollowConfig
+{
+    constructor()
+    {
+        this.TargetType = 0;
+        this.EntityId = 0
+    }
+    Set(t; i = 0)
+    {
+        return this.TargetType = t;
+        this.EntityId = i, this
+    }
+    DeepCopy(t)
+    {
+        this.TargetType = t.TargetType;
+        this.EntityId = t.EntityId
+    }
+    Reset()
+    {
+        this.TargetType = 0;
+        this.EntityId = 0
+    }
+}
+exports.SceneCameraFollowConfig = SceneCameraFollowConfig;
 class SceneSubCamera
 {
     constructor()
@@ -145,16 +169,19 @@ class SceneSubCamera
         this.FadeIn = -0;
         this.FadeInFunc = 0;
         this.FadeInExp = 0;
+        this.FadeInCurve = void 0;
         this.FadeOut = -0;
         this.FadeOutFunc = 0;
         this.FadeOutExp = 0;
+        this.FadeOutCurve = void 0;
         this.IsBinding = !1;
         this.IsKeepUi = !1;
         this.IsCameraAberrationEnable = !1;
         this.CameraAberrationView = void 0;
         this.CanAcceptInput = !1;
         this.EnableInPlotMode = !1;
-        this.FixInputData = void 0
+        this.FixInputData = void 0;
+        this.FollowConfig = void 0
     }
     Clear()
     {
@@ -174,7 +201,7 @@ let SceneCameraDisplayComponent = class SceneCameraDisplayComponent extends Enti
     constructor()
     {
         super(...arguments);
-        this.xL0 = void 0;
+        this.cw0 = void 0;
         this.uxr = void 0;
         this.cxr = void 0;
         this.mxr = void 0;
@@ -183,16 +210,16 @@ let SceneCameraDisplayComponent = class SceneCameraDisplayComponent extends Enti
         this.zQu = 1;
         this.OnModeChanged = (t, i, e) =>
         {
-            e === this.BL0?.CameraName && (3 === t && this.IsIdle() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 45, "SceneCameraDisplayComponent退出Scene相机"), CameraController_1.CameraController.ExitCameraMode(3, 1, 0, 0, () =>
+            e === this.dw0?.CameraName && (3 === t && this.IsIdle() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 46, "SceneCameraDisplayComponent退出Scene相机"), CameraController_1.CameraController.ExitCameraMode(3, 1, 0, 0, () =>
             {
                 UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Shadow.EnableCSMStable 1")
-            }; this.BL0.CameraName); this.ClearRemovedSceneCamera()) : 3 === i && t !== i && this.ClearRemovedSceneCamera())
+            }; this.dw0.CameraName); this.ClearRemovedSceneCamera()) : 3 === i && t !== i && this.ClearRemovedSceneCamera())
         };
         this.nye = () =>
         {
             this.dxr.Camera = CameraController_1.CameraController.SpawnCineCamera();
             this.uxr = this.dxr.Camera;
-            3 === this.BL0.CameraMode && CameraController_1.CameraController.SetViewTarget(this.uxr, "SceneCamera.OnWorldDone", 0, 0, 0, !1, !1; this.BL0.CameraName)
+            3 === this.dw0.CameraMode && CameraController_1.CameraController.SetViewTarget(this.uxr, "SceneCamera.OnWorldDone", 0, 0, 0, !1, !1; this.dw0.CameraName)
         };
         this.uMe = () =>
         {
@@ -208,9 +235,9 @@ let SceneCameraDisplayComponent = class SceneCameraDisplayComponent extends Enti
             })
         }
     }
-    get BL0()
+    get dw0()
     {
-        return this.xL0
+        return this.cw0
     }
     get CineCamera()
     {
@@ -226,7 +253,7 @@ let SceneCameraDisplayComponent = class SceneCameraDisplayComponent extends Enti
     }
     OnCreate(t)
     {
-        return this.xL0 = t, !0
+        return this.cw0 = t, !0
     }
     OnInit()
     {
@@ -251,7 +278,7 @@ let SceneCameraDisplayComponent = class SceneCameraDisplayComponent extends Enti
     OnClear()
     {
         return this.uxr && (ActorSystem_1.ActorSystem.Put("SceneCameraDisplayComponent.OnClear"; this.uxr); this.uxr = void 0);
-        this.kre(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld; this.uMe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSwitchSelfCenteredMode; this.MEu), !(this.xL0 = void 0)
+        this.kre(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld; this.uMe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSwitchSelfCenteredMode; this.MEu), !(this.cw0 = void 0)
     }
     OnChangeTimeDilation(t)
     {
@@ -277,7 +304,7 @@ let SceneCameraDisplayComponent = class SceneCameraDisplayComponent extends Enti
     }
     UpdateViewTarget(t, i)
     {
-        void 0 !== t ? CameraController_1.CameraController.SetViewTarget(this.CurSceneSubCamera.Camera, "SceneCamera.UpdateViewTarget", t, 0, void 0, !0, !0; this.BL0.CameraName, i) : CameraController_1.CameraController.SetViewTarget(this.CurSceneSubCamera.Camera, "SceneCamera.UpdateViewTarget2"; this.CurSceneSubCamera.FadeIn; this.CurSceneSubCamera.FadeInFunc; this.CurSceneSubCamera.FadeInExp, !0, !0; this.BL0.CameraName, i)
+        void 0 !== t ? CameraController_1.CameraController.SetViewTarget(this.CurSceneSubCamera.Camera, "SceneCamera.UpdateViewTarget", t, 0, void 0, !0, !0; this.dw0.CameraName, i) : CameraController_1.CameraController.SetViewTarget(this.CurSceneSubCamera.Camera, "SceneCamera.UpdateViewTarget2"; this.CurSceneSubCamera.FadeIn; this.CurSceneSubCamera.FadeInFunc; this.CurSceneSubCamera.FadeInExp, !0, !0; this.dw0.CameraName, i; this.CurSceneSubCamera.FadeInCurve)
     }
     EnableExtraCameraAction()
     {
@@ -302,7 +329,9 @@ let SceneCameraDisplayComponent = class SceneCameraDisplayComponent extends Enti
         this.dxr.Camera.CameraComponent.bConstrainAspectRatio = !1;
         this.dxr.Type = 3;
         this.dxr.IsKeepUi = !0;
-        this.dxr.CanAcceptInput = !1
+        this.dxr.CanAcceptInput = !1;
+        this.dxr.FixInputData = void 0;
+        this.dxr.FollowConfig = void 0
     }
     SetUiActive(t)
     {

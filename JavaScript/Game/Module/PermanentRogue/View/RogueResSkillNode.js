@@ -19,17 +19,17 @@ class RogueResSkillLine extends UiPanelBase_1.UiPanelBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UISprite]]
     }
-    Refresh(e, t, s)
+    Refresh(e, t, i)
     {
         e ? this.GetSprite(4).SetColor(UE.Color.FromHex("AA9B6AFF")) : this.GetSprite(4).SetColor(UE.Color.FromHex("43434380"));
         this.GetItem(0).SetUIActive(0 === t);
-        this.GetItem(3).SetUIActive(1 === s && 1 === t);
-        this.GetItem(2).SetUIActive(1 === s && -1 === t)
+        this.GetItem(3).SetUIActive(1 === i && 1 === t);
+        this.GetItem(2).SetUIActive(1 === i && -1 === t)
     }
 }
 class RogueResSkillNode extends UiPanelBase_1.UiPanelBase
 {
-    constructor(e, t, s)
+    constructor(e, t, i)
     {
         super();
         this.Data = void 0;
@@ -42,7 +42,7 @@ class RogueResSkillNode extends UiPanelBase_1.UiPanelBase
         };
         this.Data = t;
         this.PreItem = e;
-        this.GridPanelItem = s
+        this.GridPanelItem = i
     }
     OnRegisterComponent()
     {
@@ -64,28 +64,31 @@ class RogueResSkillNode extends UiPanelBase_1.UiPanelBase
         u = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetSkillLevelById(this.Data.Id);
         e = u === this.Data.Consule.length;
         const a = RogueResSortById_1.configRogueResSortById.GetConfig(this.Data.Id);
-        for (let i = 0; i < a.PostId.length; i++)
+        for (let s = 0; s < a.PostId.length; s++)
         {
-            var t = RogueResSortById_1.configRogueResSortById.GetConfig(a.PostId[i]);
-            const E = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetSkillLevelById(a.PostId[i]);
+            var t = RogueResSortById_1.configRogueResSortById.GetConfig(a.PostId[s]);
+            const E = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetSkillLevelById(a.PostId[s]);
             U = t.Row - a.Row;
             t = this.GetOutPosItem(U);
-            void 0 === this.LineComponentList[i] ? LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_RoguelikeSkillLine", t).then(e =>
+            void 0 === this.LineComponentList[s] ? LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_RoguelikeSkillLine", t).then(e =>
             {
-                const t = new RogueResSkillLine;
-                var s = e.GetComponentByClass(UE.UIItem.StaticClass());
-                0 == U ? s.SetWidth(r) : s.SetWidth(Math.sqrt(h * h + o * o) - 2 * n);
-                s.SetAnchorOffsetX(0), t.CreateThenShowByActorAsync(e).then(() =>
+                if (e)
                 {
-                    t.Refresh(0 < u && 0 < E, U, a.Row)
-                });
-                this.LineComponentList[i] = t
-            }) : this.LineComponentList[i].Refresh(0 < u && 0 < E, U, a.Row)
+                    const i = new RogueResSkillLine;
+                    var t = e.GetComponentByClass(UE.UIItem.StaticClass());
+                    0 == U ? t.SetWidth(r) : t.SetWidth(Math.sqrt(h * h + o * o) - 2 * n);
+                    t.SetAnchorOffsetX(0), i.CreateThenShowByActorAsync(e).then(() =>
+                    {
+                        i.Refresh(0 < u && 0 < E, U, a.Row)
+                    });
+                    this.LineComponentList[s] = i
+                }
+            }) : this.LineComponentList[s].Refresh(0 < u && 0 < E, U, a.Row)
         }
-        var s = RogueResTalentTreeDescById_1.configRogueResTalentTreeDescById.GetConfig(this.Data.Describe);
-        i = RogueResThemeById_1.configRogueResThemeById.GetConfig(this.Data.SeasonId);
-        i = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetCurrency(i.SkillItem) >= this.Data.Consule[u];
-        this.SetSpriteByPath(s.TalentIcon; this.GetSprite(9), !1), ModelManager_1.ModelManager.ActivityPermanentRogueModel?.SelectSkillId === this.Data.Id && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RogueResSelectSkill, this), u < 0 ? (this.GetItem(6).SetUIActive(!0); this.GetItem(7).SetUIActive(!1); this.GetItem(8).SetUIActive(!1); this.GetItem(10).SetUIActive(!1); this.GetItem(12).SetUIActive(!0); this.GetSprite(9).SetColor(UE.Color.FromHex("808080"))) : (0 === u ? (this.GetItem(6).SetUIActive(!0); this.GetItem(7).SetUIActive(!1); this.GetItem(8).SetUIActive(!1); this.GetItem(10).SetUIActive(i)) : (this.GetItem(6).SetUIActive(!1); this.GetItem(7).SetUIActive(!e); this.GetItem(8).SetUIActive(e); this.GetItem(10).SetUIActive(!e && i)); this.GetItem(12).SetUIActive(!1); this.GetSprite(9).SetColor(UE.Color.FromHex("FFFFFF")))
+        var i = RogueResTalentTreeDescById_1.configRogueResTalentTreeDescById.GetConfig(this.Data.Describe);
+        s = RogueResThemeById_1.configRogueResThemeById.GetConfig(this.Data.SeasonId);
+        s = ModelManager_1.ModelManager.ActivityPermanentRogueModel.GetCurrency(s.SkillItem) >= this.Data.Consule[u];
+        this.SetSpriteByPath(i.TalentIcon; this.GetSprite(9), !1), ModelManager_1.ModelManager.ActivityPermanentRogueModel?.SelectSkillId === this.Data.Id && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RogueResSelectSkill, this), u < 0 ? (this.GetItem(6).SetUIActive(!0); this.GetItem(7).SetUIActive(!1); this.GetItem(8).SetUIActive(!1); this.GetItem(10).SetUIActive(!1); this.GetItem(12).SetUIActive(!0); this.GetSprite(9).SetColor(UE.Color.FromHex("808080"))) : (0 === u ? (this.GetItem(6).SetUIActive(!0); this.GetItem(7).SetUIActive(!1); this.GetItem(8).SetUIActive(!1); this.GetItem(10).SetUIActive(s)) : (this.GetItem(6).SetUIActive(!1); this.GetItem(7).SetUIActive(!e); this.GetItem(8).SetUIActive(e); this.GetItem(10).SetUIActive(!e && s)); this.GetItem(12).SetUIActive(!1); this.GetSprite(9).SetColor(UE.Color.FromHex("FFFFFF")))
     }
     GetOutPosItem(e)
     {

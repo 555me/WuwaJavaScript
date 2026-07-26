@@ -61,7 +61,7 @@ class RewardSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemG
             case 1:
             {
                 var m = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t);
-                const l = {
+                const d = {
                     Data: e,
                     Type: 2,
                     ItemConfigId: t,
@@ -72,27 +72,27 @@ class RewardSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemG
                     TopRightTextColor: i,
                     IsDoubleRewardVisible: n
                 };
-                return void this.Apply(l)
+                return void this.Apply(d)
             }
             case 3:
             {
                 if (0 !== ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(t).ParentMonsterId) break;
                 var m = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(e.UniqueId);
-                d = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(e.UniqueId);
-                const l = {
+                l = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(e.UniqueId);
+                const d = {
                     Data: e,
                     Type: 3,
-                    ItemConfigId: d.GetConfigId(!0),
-                    QualityId: d.GetQuality(),
+                    ItemConfigId: l.GetConfigId(!0),
+                    QualityId: l.GetQuality(),
                     TopRightTextId: a,
                     TopRightTextBgColor: r,
                     TopRightTextColor: i,
-                    FetterGroupId: d.GetFetterGroupId(),
+                    FetterGroupId: l.GetFetterGroupId(),
                     IsPhantomLock: m.GetIsLock(),
                     IsPhantomDeprecate: m.GetIsDeprecated(),
                     IsDoubleRewardVisible: n
                 };
-                return void this.Apply(l)
+                return void this.Apply(d)
             }
             case 21:
             case 26:
@@ -100,7 +100,7 @@ class RewardSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemG
             case 27:
                 s = !1
         }
-        const l = {
+        const d = {
             Data: e,
             Type: 4,
             ItemConfigId: t,
@@ -109,9 +109,10 @@ class RewardSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemG
             TopRightTextId: a,
             TopRightTextBgColor: r,
             TopRightTextColor: i,
-            IsDoubleRewardVisible: n
+            IsDoubleRewardVisible: n,
+            IsTimeFlagVisible: e.GetShowTimeFlag()
         };
-        this.Apply(l)
+        this.Apply(d)
     }
 }
 exports.RewardSmallItemGrid = RewardSmallItemGrid;

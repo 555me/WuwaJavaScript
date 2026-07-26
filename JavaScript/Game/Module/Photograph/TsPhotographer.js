@@ -384,13 +384,13 @@ class TsPhotographer extends UE.Actor
             if (t)
             {
                 this.UpdateDitheredNpcDistance(this.CameraNpcSphereTrace.HitResult);
-                for (var [h, s] of this.DitheredNpcDistanceMap) this.IsCharacterIgnoreNpcDither(h) ? (h.SetDitherEffect(1, 3), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, `[NPC Dither] 存在忽略Tag,恢复Npc'${h?.GetName()}'Dither`)) : (h.SetDitherEffect(this.GetNpcDitherValue(h, s), 3), (s = this.DitheredNpcSet.has(h)) && this.DitheredNpcSet.delete(h); this.DitheredNpcSet.add(h), s || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[NPC Dither] 应用Npc Dither", ["actor?.GetName()", h?.GetName()]))
+                for (var [h, s] of this.DitheredNpcDistanceMap) this.IsCharacterIgnoreNpcDither(h) ? (h.SetDitherEffect(1, 3), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, `[NPC Dither] 存在忽略Tag,恢复Npc'${h?.GetName()}'Dither`)) : (h.SetDitherEffect(this.GetNpcDitherValue(h, s), 3), (s = this.DitheredNpcSet.has(h)) && this.DitheredNpcSet.delete(h); this.DitheredNpcSet.add(h), s || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "[NPC Dither] 应用Npc Dither", ["actor?.GetName()", h?.GetName()]))
             }
             var e = this.DitheredNpcSet.values();
             for (let t = 0; t < this.DitheredNpcSet.size - i; t++)
             {
                 var r = e.next().value;
-                this.IsCharacterRenderingType(r) && (r.SetDitherEffect(1, 3), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Camera", 57, `[NPC Dither] 恢复Npc'${r?.GetName()}'Dither`);
+                this.IsCharacterRenderingType(r) && (r.SetDitherEffect(1, 3), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Camera", 58, `[NPC Dither] 恢复Npc'${r?.GetName()}'Dither`);
                 this.DitheredNpcSet.delete(r)
             }
         }

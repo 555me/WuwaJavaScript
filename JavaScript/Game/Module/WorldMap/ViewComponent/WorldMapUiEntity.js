@@ -254,7 +254,6 @@ class WorldMapUiEntity extends MapEntity_1.MapEntity
     RegisterComponents()
     {
         this.ViewPortSize = WorldMapUtil_1.WorldMapUtil.GetViewportSize();
-        this.AddComponent(19);
         this.AddComponent(1);
         this.AddComponent(2);
         this.AddComponent(3);
@@ -263,6 +262,7 @@ class WorldMapUiEntity extends MapEntity_1.MapEntity
         this.AddComponent(7);
         this.AddComponent(8);
         this.AddComponent(9);
+        this.AddComponent(19);
         this.AddComponent(4).ScaleChangeEvent = this.n4o, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMarkItemTrackStateChange; this.OnMarkItemTrackStateChanged), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMarkItemAutoPilotTrackStateChange; this.OnMarkItemAutoPilotTrackStateChanged), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MarkForceVisibleChanged; this.kH_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ScenePlayerLocationChanged; this.OnPlayerMarkPositionChanged), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMapMarkTaskComplete; this.Fll), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapPositionChanged; this.a4o), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapUpdateMultiMap; this.g5l), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSelectMultiMap; this.Zbn)
     }
     OnDispose()

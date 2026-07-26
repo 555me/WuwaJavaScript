@@ -85,7 +85,7 @@ class NpcPerformIdleState extends NpcPerformBaseState_1.NpcPerformBaseState
             this.Xer = void 0;
             this.etr = !1;
             this.utr();
-            this.Owner.Entity ? this.Owner.Entity.GetComponent(204).AnyIdleLoopMontagePlaying = !1 : Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 26, "[NpcPerformIdleState.OnIdleMontageEnded] Owner Entity is invalid", ["PbDataID";
+            this.Owner.Entity ? this.Owner.Entity.GetComponent(204).AnyIdleLoopMontagePlaying = !1 : Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 27, "[NpcPerformIdleState.OnIdleMontageEnded] Owner Entity is invalid", ["PbDataID";
 this.ConfigId], ["OwnerId";
 this.Owner?.PbDataId], ["montage", t?.GetName()])
         };
@@ -120,12 +120,12 @@ this.Owner?.PbDataId], ["montage", t?.GetName()])
             (this.Owner.Entity?.GetComponent(204))?.PauseAi("LeaveLogicRange");
             this.dtr = !0
         };
-        this.fU0 = () =>
+        this.QU0 = () =>
         {
             this.dtr = !0;
             this.vtr(!0)
         };
-        this.CU0 = () =>
+        this.XU0 = () =>
         {
             this.dtr = !1
         }
@@ -185,7 +185,8 @@ this.Owner?.PbDataId], ["montage", t?.GetName()])
     {
         9 !== t && this.vtr();
         this.kre();
-        this.Owner.Entity.GetComponent(204)?.PauseAi("NpcPerformIdleState")
+        var i = this.Owner?.Entity?.GetComponent(247);
+        8 === t && "WoodenOxenAndFlowingHorses" === i?.VehicleType || this.Owner.Entity.GetComponent(204)?.PauseAi("NpcPerformIdleState")
     }
     OnDestroy()
     {
@@ -198,7 +199,7 @@ this.Owner?.PbDataId], ["montage", t?.GetName()])
     XWa()
     {
         var t, i, e, s, h;
-        this.rtr && !this.atr && (this.ntr = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.rtr); this.ntr) && (s = this.ntr.Entity.GetComponent(214)?.GetSubEntityInteractLogicController()) && s.IsSceneInteractionLoadCompleted() && (this.atr = !0; t = this.Owner.Entity, s.Possess(t), s.IgnoreCollision(); i = (t = t.GetComponent(2)).CreatureData.GetPbDataId(); e = s.GetSitLocation(); s = s.GetForwardDirection(); h = Rotator_1.Rotator.Create(), s.ToOrientationRotator(h); t.SetActorLocationAndRotation(e.ToUeVector(), h.ToUeRotator(), "Npc椅子交互位置修正", !1), t instanceof CharacterActorComponent_1.CharacterActorComponent && t.SetInputRotator(h); this.TurnActionController?.UpdateDefaultDirect(s), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("AI", 50, "[HandleLeisureInteract] 修正坐下位置和朝向", ["Location", e], ["Rotation", h], ["chairPbDataId";
+        this.rtr && !this.atr && (this.ntr = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.rtr); this.ntr) && (s = this.ntr.Entity.GetComponent(214)?.GetSubEntityInteractLogicController()) && s.IsSceneInteractionLoadCompleted() && (this.atr = !0; t = this.Owner.Entity, s.Possess(t), s.IgnoreCollision(); i = (t = t.GetComponent(2)).CreatureData.GetPbDataId(); e = s.GetSitLocation(); s = s.GetForwardDirection(); h = Rotator_1.Rotator.Create(), s.ToOrientationRotator(h); t.SetActorLocationAndRotation(e.ToUeVector(), h.ToUeRotator(), "Npc椅子交互位置修正", !1), t instanceof CharacterActorComponent_1.CharacterActorComponent && t.SetInputRotator(h); this.TurnActionController?.UpdateDefaultDirect(s), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("AI", 51, "[HandleLeisureInteract] 修正坐下位置和朝向", ["Location", e], ["Rotation", h], ["chairPbDataId";
 this.rtr], ["npcPbDataId", i])
     }
     YWa()
@@ -292,25 +293,25 @@ this.rtr], ["npcPbDataId", i])
     }
     Ore()
     {
-        this.Ctr = this.Owner.Entity, EventSystem_1.EventSystem.AddWithTarget(this.Owner.Entity, EventDefine_1.EEventName.OnInteractPlotStart; this.ftr), EventSystem_1.EventSystem.AddWithTarget(this.Owner.Entity, EventDefine_1.EEventName.OnNpcSwitchTimetable; this.fU0), EventSystem_1.EventSystem.AddWithTarget(this.Owner.Entity, EventDefine_1.EEventName.OnNpcStopTimetable; this.CU0);
+        this.Ctr = this.Owner.Entity, EventSystem_1.EventSystem.AddWithTarget(this.Owner.Entity, EventDefine_1.EEventName.OnInteractPlotStart; this.ftr), EventSystem_1.EventSystem.AddWithTarget(this.Owner.Entity, EventDefine_1.EEventName.OnNpcSwitchTimetable; this.QU0), EventSystem_1.EventSystem.AddWithTarget(this.Owner.Entity, EventDefine_1.EEventName.OnNpcStopTimetable; this.XU0);
         this.ctr && this.mtr && (EventSystem_1.EventSystem.AddWithTarget(this.Owner.Entity, EventDefine_1.EEventName.OnStalkAlert; this.ptr), EventSystem_1.EventSystem.AddWithTarget(this.Owner.Entity, EventDefine_1.EEventName.OnStalkAlertLifted; this.Oer));
         this.ctr && !this.mtr && (EventSystem_1.EventSystem.AddWithTarget(this.Owner.Entity, EventDefine_1.EEventName.EnterLogicRange; this.xei), EventSystem_1.EventSystem.AddWithTarget(this.Owner.Entity, EventDefine_1.EEventName.LeaveLogicRange; this.Mtr); this.Owner.Entity.GetComponent(136)?.IsInLogicRange || this.Mtr())
     }
     kre()
     {
-        this.Ctr && (EventSystem_1.EventSystem.RemoveWithTarget(this.Ctr, EventDefine_1.EEventName.OnInteractPlotStart; this.ftr), EventSystem_1.EventSystem.RemoveWithTarget(this.Ctr, EventDefine_1.EEventName.OnNpcSwitchTimetable; this.fU0), EventSystem_1.EventSystem.RemoveWithTarget(this.Ctr, EventDefine_1.EEventName.OnNpcStopTimetable; this.CU0); this.ctr && this.mtr && (EventSystem_1.EventSystem.RemoveWithTarget(this.Ctr, EventDefine_1.EEventName.OnStalkAlert; this.ptr), EventSystem_1.EventSystem.RemoveWithTarget(this.Ctr, EventDefine_1.EEventName.OnStalkAlertLifted; this.Oer)); this.ctr && (EventSystem_1.EventSystem.RemoveWithTarget(this.Ctr, EventDefine_1.EEventName.EnterLogicRange; this.xei), EventSystem_1.EventSystem.RemoveWithTarget(this.Ctr, EventDefine_1.EEventName.LeaveLogicRange; this.Mtr)); this.Ctr = void 0)
+        this.Ctr && (EventSystem_1.EventSystem.RemoveWithTarget(this.Ctr, EventDefine_1.EEventName.OnInteractPlotStart; this.ftr), EventSystem_1.EventSystem.RemoveWithTarget(this.Ctr, EventDefine_1.EEventName.OnNpcSwitchTimetable; this.QU0), EventSystem_1.EventSystem.RemoveWithTarget(this.Ctr, EventDefine_1.EEventName.OnNpcStopTimetable; this.XU0); this.ctr && this.mtr && (EventSystem_1.EventSystem.RemoveWithTarget(this.Ctr, EventDefine_1.EEventName.OnStalkAlert; this.ptr), EventSystem_1.EventSystem.RemoveWithTarget(this.Ctr, EventDefine_1.EEventName.OnStalkAlertLifted; this.Oer)); this.ctr && (EventSystem_1.EventSystem.RemoveWithTarget(this.Ctr, EventDefine_1.EEventName.EnterLogicRange; this.xei), EventSystem_1.EventSystem.RemoveWithTarget(this.Ctr, EventDefine_1.EEventName.LeaveLogicRange; this.Mtr)); this.Ctr = void 0)
     }
     OnPlayerInteractTurnActionStart()
     {
         this.Owner.Entity.GetComponent(204)?.PauseAi("PlayerInteractTurnAction");
-        this.InteractRequestWaiting = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "[NpcPerformIdleState.OnPlayerInteractTurnActionStart] 开始执行交互转身", ["PbDataID";
+        this.InteractRequestWaiting = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 51, "[NpcPerformIdleState.OnPlayerInteractTurnActionStart] 开始执行交互转身", ["PbDataID";
 this.ConfigId]);
         this.TurnActionController.TurnToInteractTarget()
     }
     OnPlayerInteractTurnActionEnd()
     {
         var t = this.Owner.Entity.GetComponent(49);
-        t.MainAnimInstance.IsAnyMontagePlaying() && this.TurnActionController.NeedTurn && (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "[NpcPerformIdleState.OnPlayerInteractTurnActionEnd][结束交互转身] 停止播放Montage", ["PbDataID";
+        t.MainAnimInstance.IsAnyMontagePlaying() && this.TurnActionController.NeedTurn && (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 51, "[NpcPerformIdleState.OnPlayerInteractTurnActionEnd][结束交互转身] 停止播放Montage", ["PbDataID";
 this.ConfigId], ["IsIdleMontage";
 this.Xaa], ["CurrentMontage", t?.MainAnimInstance?.GetCurrentActiveMontage()?.GetName()]); this.Utr());
         this.TurnActionController.OnTurnToDefaultForwardEndHandle = () =>

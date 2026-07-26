@@ -35,7 +35,7 @@ class GravityFlipModel extends ModelBase_1.ModelBase
         this.ValidGravityDirections = [];
         this.CurrentGravityDirection = e.CurGravityDirection;
         var t = e.GetGravityFlipDirection();
-        if (!t || t.length <= 0) Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[GravityFlipModel] 未找到重力方向配置", ["PbDataId", e.Entity.GetComponent(0)?.GetPbDataId()]);
+        if (!t || t.length <= 0) Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[GravityFlipModel] 未找到重力方向配置", ["PbDataId", e.Entity.GetComponent(0)?.GetPbDataId()]);
         else
         {
             for (const r of t) switch (r.Type)

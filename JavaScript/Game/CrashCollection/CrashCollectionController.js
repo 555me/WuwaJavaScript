@@ -134,16 +134,16 @@ CrashCollectionController.cCe = e =>
 {
     _a.TCe.Start();
     var t = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GameQualitySettingLevel;
-    t = (e !== t && Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 36, "CrashSight GatherQualityLevel"), _a.cDa(t));
+    t = (e !== t && Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 37, "CrashSight GatherQualityLevel"), _a.cDa(t));
     t?.Start(), cpp_1.FCrashSightProxy.SetCustomDataByFName(_a.LCe, e.toString()), t?.Stop(), _a.TCe.Stop()
 };
 CrashCollectionController.q01 = e =>
 {
-    Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 36, "CrashSight GatherRayTracing"), cpp_1.FCrashSightProxy.SetCustomData(_a.F01, e.toString())
+    Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 37, "CrashSight GatherRayTracing"), cpp_1.FCrashSightProxy.SetCustomData(_a.F01, e.toString())
 };
 CrashCollectionController.G01 = e =>
 {
-    Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 36, "CrashSight GatherDlssFg"), cpp_1.FCrashSightProxy.SetCustomData(_a.N01, e.toString())
+    Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 37, "CrashSight GatherDlssFg"), cpp_1.FCrashSightProxy.SetCustomData(_a.N01, e.toString())
 };
 CrashCollectionController.tEl = new Array;
 CrashCollectionController.Xoo = e =>

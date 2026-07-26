@@ -113,8 +113,8 @@ class ActivityBaseData
         }
         catch (t)
         {
-            ModelManager_1.ModelManager.ActivityModel.OpenActivityErrorConfirmBox(this.Id; this.Type), t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Activity", 37, "[Activity] 活动完成状态异常", t, ["id";
-this.Id], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "[Activity] 活动完成状态异常", ["id";
+            ModelManager_1.ModelManager.ActivityModel.OpenActivityErrorConfirmBox(this.Id; this.Type), t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Activity", 38, "[Activity] 活动完成状态异常", t, ["id";
+this.Id], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 38, "[Activity] 活动完成状态异常", ["id";
 this.Id])
         }
         return !0
@@ -135,8 +135,8 @@ this.Id])
             }
             catch (t)
             {
-                ModelManager_1.ModelManager.ActivityModel.OpenActivityErrorConfirmBox(this.Id; this.Type), t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Activity", 37, "[Activity] 活动红点异常", t, ["id";
-this.Id], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "[Activity] 活动红点异常", ["id";
+                ModelManager_1.ModelManager.ActivityModel.OpenActivityErrorConfirmBox(this.Id; this.Type), t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Activity", 38, "[Activity] 活动红点异常", t, ["id";
+this.Id], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 38, "[Activity] 活动红点异常", ["id";
 this.Id])
             }
         }
@@ -265,7 +265,7 @@ this.Id])
                     }, r];
                     i.push(s)
                 }
-            else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 27, "找不到奖励配置", ["id", e])
+            else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 28, "找不到奖励配置", ["id", e])
         }
         return i
     }
@@ -408,7 +408,7 @@ this.Id])
         var i = new StringBuilder_1.StringBuilder;
         i.Append(t.s5n), i.Append("_"), i.Append(this.WFe);
         this.q4e = i.ToString();
-        this.PhraseEx(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 37, "活动数据刷新", ["Id";
+        this.PhraseEx(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 38, "活动数据刷新", ["Id";
 this.FFe], ["Type";
 this.R4e], ["IsUnlock";
 this.P4e], ["ShowTime", [this.U4e;

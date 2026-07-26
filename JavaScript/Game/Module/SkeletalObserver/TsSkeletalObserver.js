@@ -29,7 +29,7 @@ class TsSkeletalObserver extends UE.Actor
         this.UseWay = e;
         this.Model = UiModelSystem_1.UiModelSystem.CreateUiModelByUseWay(e, this);
         this.Model?.Init();
-        this.Model?.Start(), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 27, "TsSkeletalObserver Init", ["UseWay";
+        this.Model?.Start(), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 28, "TsSkeletalObserver Init", ["UseWay";
 this.UseWay])
     }
     ReceiveTick(e)
@@ -40,7 +40,7 @@ this.UseWay])
     {
         this.Model?.End();
         this.Model?.Clear();
-        this.Model = void 0, ActorSystem_1.ActorSystem.Put("TsSkeletalObserver.Destroy", this), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 27, "TsSkeletalObserver Destroy", ["UseWay";
+        this.Model = void 0, ActorSystem_1.ActorSystem.Put("TsSkeletalObserver.Destroy", this), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 28, "TsSkeletalObserver Destroy", ["UseWay";
 this.UseWay])
     }
 }

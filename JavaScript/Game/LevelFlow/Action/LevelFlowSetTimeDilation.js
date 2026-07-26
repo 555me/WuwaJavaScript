@@ -23,12 +23,12 @@ class LevelFlowSetTimeDilation extends LevelFlowActionBase_1.LevelFlowActionBase
     OnExecute()
     {
         var e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.E0);
-        e?.Valid && e.Entity?.Valid ? (e.Entity.SetTimeDilation(this.s1t); this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "LevelFlowSetTimeDilation 实体不存在", ["EntityId";
+        e?.Valid && e.Entity?.Valid ? (e.Entity.SetTimeDilation(this.s1t); this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "LevelFlowSetTimeDilation 实体不存在", ["EntityId";
 this.E0]); this.FinishExecute(!1))
     }
     LogExecuteInfo()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 58, "执行行为", ["ActionId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 59, "执行行为", ["ActionId";
 this.ActionId], ["ActionName";
 this.constructor.name], ["EntityId";
 this.E0], ["TimeDilation";

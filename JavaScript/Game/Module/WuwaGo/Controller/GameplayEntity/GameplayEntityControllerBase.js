@@ -6,9 +6,6 @@ Object.defineProperty(exports, "__esModule",
 exports.GameplayEntityControllerBase = void 0;
 const UE = require("ue");
 AudioSystem_1 = require("../../../../../Core/Audio/AudioSystem");
-Rotator_1 = require("../../../../../Core/Utils/Math/Rotator");
-Vector_1 = require("../../../../../Core/Utils/Math/Vector");
-ModelManager_1 = require("../../../../Manager/ModelManager");
 WuWaGoGlobal_1 = require("../../WuWaGoGlobal");
 ExecutableUnitBase_1 = require("../ExecutableUnitBase");
 class GameplayEntityControllerBase extends ExecutableUnitBase_1.ExecutableUnitBase
@@ -19,7 +16,7 @@ class GameplayEntityControllerBase extends ExecutableUnitBase_1.ExecutableUnitBa
         this.Entity = t;
         this.GameData = e;
         this.GameMode = i;
-        this.FB0 = void 0
+        this.Sk0 = void 0
     }
     get Id()
     {
@@ -48,12 +45,6 @@ class GameplayEntityControllerBase extends ExecutableUnitBase_1.ExecutableUnitBa
         if (t && e)
             for (const i of e) t.RemoveTag(i)
     }
-    ResetActorToEntityConfigInitialTransform()
-    {
-        var t = ModelManager_1.ModelManager.CreatureModel?.GetCompleteEntityData(this.Entity.EntityPbDataId)?.Transform;
-        e = this.Entity.GetActorAsObject();
-        return !!(t && e instanceof UE.Actor && e.IsValid()) && (this.Entity.SceneItemMoveComponent?.StopMove(!1, !1); this.Entity.SetActorWorldTransform(Vector_1.Vector.Create(t.Pos?.X ?? 0, t.Pos?.Y ?? 0, t.Pos?.Z ?? 0), Rotator_1.Rotator.Create(t.Rot?.Y ?? 0, t.Rot?.Z ?? 0, t.Rot?.X ?? 0), !0), !0)
-    }
     RegisterAttachedGridMoveParticipant()
     {
         this.GameData.GetGridById(this.Entity.StandGridId)?.RegisterMoveParticipant(this.GetAttachedGridMoveParticipant())
@@ -64,7 +55,7 @@ class GameplayEntityControllerBase extends ExecutableUnitBase_1.ExecutableUnitBa
     }
     GetAttachedGridMoveParticipant()
     {
-        return this.FB0 ??=
+        return this.Sk0 ??=
         {
             ParticipantKey: this.Type + ":" + this.Entity.Id,
             CreateWorldMoveTarget: t => this.CreateAttachedGridWorldMoveTarget(t),
@@ -73,7 +64,7 @@ class GameplayEntityControllerBase extends ExecutableUnitBase_1.ExecutableUnitBa
                 this.CommitAttachedGridMove(t)
             }
         };
-        this.FB0
+        this.Sk0
     }
     CreateAttachedGridWorldMoveTarget(t)
     {

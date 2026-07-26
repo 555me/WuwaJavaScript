@@ -55,16 +55,16 @@ class MarqueeController extends UiControllerBase_1.UiControllerBase
     static CloseMarqueeView(e = !0)
     {
         var n = ModelManager_1.ModelManager.MarqueeModel.CurMarquee;
-        ModelManager_1.ModelManager.MarqueeModel.RemoveMarqueeData(n?.Id) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Marquee", 27, "跑马灯数据异常, 数据重复删除", ["incId", n?.Id]);
+        ModelManager_1.ModelManager.MarqueeModel.RemoveMarqueeData(n?.Id) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Marquee", 28, "跑马灯数据异常, 数据重复删除", ["incId", n?.Id]);
         ModelManager_1.ModelManager.MarqueeModel.CurMarquee = void 0, UiManager_1.UiManager.IsViewShow("MarqueeView") ? UiManager_1.UiManager.CloseView("MarqueeView", () =>
         {
-            e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Marquee", 27, "关闭跑马灯检查下一个跑马灯"), MarqueeController.QAi())
-        }) : e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Marquee", 27, "检查下一个跑马灯"), MarqueeController.QAi())
+            e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Marquee", 28, "关闭跑马灯检查下一个跑马灯"), MarqueeController.QAi())
+        }) : e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Marquee", 28, "检查下一个跑马灯"), MarqueeController.QAi())
     }
     static QAi()
     {
         var e;
-        UiManager_1.UiManager.IsViewShow("MarqueeView") || UiManager_1.UiManager.IsViewOpen("MarqueeView") ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Marquee", 27, "CheckMarquee", ["IsViewShow", UiManager_1.UiManager.IsViewShow("MarqueeView")], ["IsViewOpen", UiManager_1.UiManager.IsViewOpen("MarqueeView")]) : (ModelManager_1.ModelManager.MarqueeModel.SortMarqueeQueue(), (e = ModelManager_1.ModelManager.MarqueeModel.PeekMarqueeData()) ? this.CheckCurMarqueeValid(e) && PublicUtil_1.PublicUtil.IsInIpWhiteList(e.WhiteLists) ? UiManager_1.UiManager.OpenView("MarqueeView") : (ModelManager_1.ModelManager.MarqueeModel.RemoveMarqueeData(e.Id), MarqueeController.QAi()) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Marquee", 27, "获取队列的第一个跑马灯数据空"))
+        UiManager_1.UiManager.IsViewShow("MarqueeView") || UiManager_1.UiManager.IsViewOpen("MarqueeView") ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Marquee", 28, "CheckMarquee", ["IsViewShow", UiManager_1.UiManager.IsViewShow("MarqueeView")], ["IsViewOpen", UiManager_1.UiManager.IsViewOpen("MarqueeView")]) : (ModelManager_1.ModelManager.MarqueeModel.SortMarqueeQueue(), (e = ModelManager_1.ModelManager.MarqueeModel.PeekMarqueeData()) ? this.CheckCurMarqueeValid(e) && PublicUtil_1.PublicUtil.IsInIpWhiteList(e.WhiteLists) ? UiManager_1.UiManager.OpenView("MarqueeView") : (ModelManager_1.ModelManager.MarqueeModel.RemoveMarqueeData(e.Id), MarqueeController.QAi()) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Marquee", 28, "获取队列的第一个跑马灯数据空"))
     }
     static CheckCurMarqueeValid(e)
     {

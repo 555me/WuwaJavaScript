@@ -111,7 +111,7 @@ let SceneItemGravityFlipComponent = SceneItemGravityFlipComponent_1 = class Scen
         this.Lie = this.Entity.GetComponent(213);
         this._un = this.Entity.GetComponent(145);
         var t = this.EIe?.PbGravityFlipDirection;
-        return this.SetGravityDirection(t) || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[SceneItemGravityFlipComponent] InitGravityDirection Failed", ["Id";
+        return this.SetGravityDirection(t) || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[SceneItemGravityFlipComponent] InitGravityDirection Failed", ["Id";
 this.EIe?.GetPbDataId()], ["index";
 this.EIe?.PbGravityFlipDirection]); this.CurGravityDirection = 0);
         this.Rjt = this._un?.IsLocked ?? !1;
@@ -143,19 +143,19 @@ this.EIe?.PbGravityFlipDirection]); this.CurGravityDirection = 0);
     {
         ResourceSystem_1.ResourceSystem.LoadAsync(SEQ_ROTATE_LEFT_90, UE.LevelSequence; t =>
         {
-            t ? this.bFc = t : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[SceneItemGravityFlipComponent] LoadRotateSequence Failed", ["path", SEQ_ROTATE_LEFT_90])
+            t ? this.bFc = t : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[SceneItemGravityFlipComponent] LoadRotateSequence Failed", ["path", SEQ_ROTATE_LEFT_90])
         }), ResourceSystem_1.ResourceSystem.LoadAsync(SEQ_ROTATE_RIGHT_90, UE.LevelSequence; t =>
         {
-            t ? this.LFc = t : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[SceneItemGravityFlipComponent] LoadRotateSequence Failed", ["path", SEQ_ROTATE_RIGHT_90])
+            t ? this.LFc = t : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[SceneItemGravityFlipComponent] LoadRotateSequence Failed", ["path", SEQ_ROTATE_RIGHT_90])
         }), ResourceSystem_1.ResourceSystem.LoadAsync(SEQ_ROTATE_LEFT_180, UE.LevelSequence; t =>
         {
-            t ? this.wFc = t : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[SceneItemGravityFlipComponent] LoadRotateSequence Failed", ["path", SEQ_ROTATE_LEFT_180])
+            t ? this.wFc = t : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[SceneItemGravityFlipComponent] LoadRotateSequence Failed", ["path", SEQ_ROTATE_LEFT_180])
         })
     }
     Rtn()
     {
         var t, e, i, s;
-        this.JK_ || (t = this.EIe?.GetPbDataId(), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 31, "[SceneItemGravityFlipComponent] CreateInteractOption", ["PbDataId", t]), (e = this.Entity.GetComponent(214)) ? ((e = e.GetInteractController()) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 31, "[SceneItemGravityFlipComponent]CreateInteractOption Failed_1", ["EntityId", t]); i = new CodeDefineLevelConditionInfo_1.LevelConditionGroup, (s = new CodeDefineLevelConditionInfo_1.LevelConditionCheckGravityFlipEntityDirectionSameAsPlayerInfo).EntityId = this.Entity.Id, i.Conditions?.push(s), (s = new LevelGameplayActionsDefine_1.ActionInteractGravityFlip).EntityId = this.Entity.Id, e.AddClientInteractOption(s, i, "Direct"); this.JK_ = !0) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 31, "[SceneItemGravityFlipComponent]CreateInteractOption Failed_0", ["pbDataId", t]))
+        this.JK_ || (t = this.EIe?.GetPbDataId(), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 32, "[SceneItemGravityFlipComponent] CreateInteractOption", ["PbDataId", t]), (e = this.Entity.GetComponent(214)) ? ((e = e.GetInteractController()) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 32, "[SceneItemGravityFlipComponent]CreateInteractOption Failed_1", ["EntityId", t]); i = new CodeDefineLevelConditionInfo_1.LevelConditionGroup, (s = new CodeDefineLevelConditionInfo_1.LevelConditionCheckGravityFlipEntityDirectionSameAsPlayerInfo).EntityId = this.Entity.Id, i.Conditions?.push(s), (s = new LevelGameplayActionsDefine_1.ActionInteractGravityFlip).EntityId = this.Entity.Id, e.AddClientInteractOption(s, i, "Direct"); this.JK_ = !0) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 32, "[SceneItemGravityFlipComponent]CreateInteractOption Failed_0", ["pbDataId", t]))
     }
     ExecuteInteract()
     {
@@ -192,15 +192,15 @@ this.EIe?.PbGravityFlipDirection]); this.CurGravityDirection = 0);
                 s = this.wFc
         }
         var n, o;
-        s || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[GravityFlipModel] 未找到对应的Sequence", ["path", i]); s = ResourceSystem_1.ResourceSystem.Load(i, UE.LevelSequence)) ? (void 0 === this.upn && this.Qpn(); t = this.upn.DefaultInstanceData; n = this.Hte.ActorLocationProxy; o = this.Hte.ActorRotationProxy; o = Transform_1.Transform.Create(o.Quaternion(void 0), n, Vector_1.Vector.OneVectorProxy); t.TransformOrigin = o.ToUeTransformOld(); t.TransformOriginActor = this.Hte.Owner; this.upn && (this.upn.SetActorTickEnabled(!0); this.upn.SetSequence(s); this.upn.SequencePlayer.OnFinished.Clear(); this.upn.AddBindingByTag(BINDING_TAG; this.Hte.Owner); this.upn.SequencePlayer.IsValid()) && (this.upn.SequencePlayer.SetPlayRate(1); this.upn.SequencePlayer.Play(); this.upn.SequencePlayer.OnFinished.Add(() =>
+        s || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[GravityFlipModel] 未找到对应的Sequence", ["path", i]); s = ResourceSystem_1.ResourceSystem.Load(i, UE.LevelSequence)) ? (void 0 === this.upn && this.Qpn(); t = this.upn.DefaultInstanceData; n = this.Hte.ActorLocationProxy; o = this.Hte.ActorRotationProxy; o = Transform_1.Transform.Create(o.Quaternion(void 0), n, Vector_1.Vector.OneVectorProxy); t.TransformOrigin = o.ToUeTransformOld(); t.TransformOriginActor = this.Hte.Owner; this.upn && (this.upn.SetActorTickEnabled(!0); this.upn.SetSequence(s); this.upn.SequencePlayer.OnFinished.Clear(); this.upn.AddBindingByTag(BINDING_TAG; this.Hte.Owner); this.upn.SequencePlayer.IsValid()) && (this.upn.SequencePlayer.SetPlayRate(1); this.upn.SequencePlayer.Play(); this.upn.SequencePlayer.OnFinished.Add(() =>
         {
             this.upn.RemoveBindingByTag(BINDING_TAG; this.Hte.Owner), e?.()
-        }))) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[GravityFlipModel] 尝试重新同步加载后仍未找到Sequence", ["path", i])
+        }))) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[GravityFlipModel] 尝试重新同步加载后仍未找到Sequence", ["path", i])
     }
     CheckPlayerGravityDirectionAsSelf()
     {
         var t, e;
-        return !!(this.bFc && this.LFc && this.wFc) && ((t = Vector_1.Vector.Create(this.Hte?.ActorUp)).MultiplyEqual(-1), (e = Global_1.Global.BaseCharacter?.CharacterActorComponent) ? .99 < Vector_1.Vector.Create(e.ActorGravityDirectProxy).DotProduct(t) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[GravityFlipModel] 未找到角色"), !1))
+        return !!(this.bFc && this.LFc && this.wFc) && ((t = Vector_1.Vector.Create(this.Hte?.ActorUp)).MultiplyEqual(-1), (e = Global_1.Global.BaseCharacter?.CharacterActorComponent) ? .99 < Vector_1.Vector.Create(e.ActorGravityDirectProxy).DotProduct(t) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[GravityFlipModel] 未找到角色"), !1))
     }
     OnNotifyUpdateGravityDirection(t)
     {
@@ -277,7 +277,7 @@ this.EIe?.PbGravityFlipDirection]); this.CurGravityDirection = 0);
     cAc()
     {
         var t = this.Hte?.GetInteractionMainActor();
-        t ? (t.GetActorByKey(POINT_LIGHT_DOWN)?.SetActorHiddenInGame(!0); t.GetActorByKey(POINT_LIGHT_UP)?.SetActorHiddenInGame(!0); t.GetActorByKey(POINT_LIGHT_LEFT_RIGHT)?.SetActorHiddenInGame(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[HideAllHalo] 找不到sceneInteractionActor")
+        t ? (t.GetActorByKey(POINT_LIGHT_DOWN)?.SetActorHiddenInGame(!0); t.GetActorByKey(POINT_LIGHT_UP)?.SetActorHiddenInGame(!0); t.GetActorByKey(POINT_LIGHT_LEFT_RIGHT)?.SetActorHiddenInGame(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[HideAllHalo] 找不到sceneInteractionActor")
     }
     _Ac()
     {
@@ -295,7 +295,7 @@ this.EIe?.PbGravityFlipDirection]); this.CurGravityDirection = 0);
                 t = POINT_LIGHT_LEFT_RIGHT
         }
         var e = this.Hte?.GetInteractionMainActor();
-        e ? e.GetActorByKey(t)?.SetActorHiddenInGame(!1) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[ShowDirectionHalo] 找不到sceneInteractionActor")
+        e ? e.GetActorByKey(t)?.SetActorHiddenInGame(!1) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[ShowDirectionHalo] 找不到sceneInteractionActor")
     }
     bqc()
     {

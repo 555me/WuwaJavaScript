@@ -155,7 +155,7 @@ class SequenceModel extends ModelBase_1.ModelBase
         this.StartTransformBlendDuration = 0;
         this.StartTransformBlendCallback = void 0;
         this.IsControlEntity = !1;
-        this.ForceStreamHandle && (this.ForceStreamHandle.Cancel(); this.ForceStreamHandle = void 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "清理引用数据-SequenceModel")
+        this.ForceStreamHandle && (this.ForceStreamHandle.Cancel(); this.ForceStreamHandle = void 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 39, "清理引用数据-SequenceModel")
     }
     GetCurrentSequence()
     {

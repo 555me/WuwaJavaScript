@@ -41,6 +41,7 @@ CustomInteractHandler_1 = require("./InteractHandler/CustomInteractHandler");
 MechascoutDragInteractHandler_1 = require("./InteractHandler/MechascoutDragInteractHandler");
 PullGiantInteractHandler_1 = require("./InteractHandler/PullGiantInteractHandler");
 QuantumDiffusionInteractHandler_1 = require("./InteractHandler/QuantumDiffusionInteractHandler");
+ShootSwordInteractHandler_1 = require("./InteractHandler/ShootSwordInteractHandler");
 StatueInteractHandler_1 = require("./InteractHandler/StatueInteractHandler");
 PROFILE_KEY = "CharacterManipulateInteractComponent_RefreshTarget";
 MANIPULATE_VISION_ID = 1003;
@@ -52,10 +53,10 @@ let CharacterManipulateInteractComponent = CharacterManipulateInteractComponent_
     {
         super(...arguments);
         this.vsg = void 0;
-        this.As0 = void 0;
-        this.Us0 = void 0;
-        this.Ds0 = void 0;
-        this.xs0 = new Map;
+        this.Gs0 = void 0;
+        this.Os0 = void 0;
+        this.Fs0 = void 0;
+        this.Ns0 = new Map;
         this.$7r = new Set;
         this.gri = void 0;
         this.bsr = void 0;
@@ -69,10 +70,11 @@ let CharacterManipulateInteractComponent = CharacterManipulateInteractComponent_
         this.rrn = !1;
         this.erl = void 0;
         this.trl = void 0;
+        this.Pgv = void 0;
         this.a7r = () =>
         {
             var t;
-            ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId === MANIPULATE_VISION_ID ? this.rrn && this.lHr(!0, "控物技能切换结束，加上对应的Tag") : (t = ModelManager_1.ModelManager.RouletteModel.OnSettingExploreSkillIdList)[t.length - 1] === MANIPULATE_VISION_ID ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 48, "请求切换控物中忽略目标清除") : (this.hHr = void 0; this.lHr(!1, "切换到其他技能，清除目标，并删除对应的Tag"))
+            ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId === MANIPULATE_VISION_ID ? this.rrn && this.lHr(!0, "控物技能切换结束，加上对应的Tag") : (t = ModelManager_1.ModelManager.RouletteModel.OnSettingExploreSkillIdList)[t.length - 1] === MANIPULATE_VISION_ID ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 49, "请求切换控物中忽略目标清除") : (this.hHr = void 0; this.lHr(!1, "切换到其他技能，清除目标，并删除对应的Tag"); this.Pgv?.Clear())
         };
         this.Interacting = !1;
         this.rHr = void 0;
@@ -94,21 +96,21 @@ let CharacterManipulateInteractComponent = CharacterManipulateInteractComponent_
     }
     get TagComp()
     {
-        return this.As0
+        return this.Gs0
     }
     get BuffComp()
     {
-        return this.Us0
+        return this.Os0
     }
     get CreatureDataComp()
     {
-        return this.Ds0
+        return this.Fs0
     }
     set hHr(t)
     {
         var e = void 0 !== t && this.z7r;
         e || ModelManager_1.ModelManager.ExploreModel.AutoResetSkillFinished ? e || this.lHr(e, "目标为空，或目标不合法") : this.rrn = !1;
-        this.BestTargetInternal === t && this.CurrentPointLegal === this.z7r || (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnManipulateSwitchToNewTarget, void 0 !== t && this.z7r, t?.Entity, !1); this.BestTargetInternal?.TryChangeManipulateInteractPointState(0); this.BestTargetInternal = t; this.CurrentPointLegal = this.z7r; this.BestTargetInternal?.TryChangeManipulateInteractPointState(this.z7r ? 1 : 2), void 0 !== t && this.z7r && this.lHr(!1, "搜索到新的目标，清除掉当前Tag", !1); this.z7r && (this.erl = this.trl; this.trl = this.BestTargetInternal?.MarkTagId), Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 31, "[CharacterManipulateInteractComponent]刷新目标更新Tag", ["MarkTagId";
+        this.BestTargetInternal === t && this.CurrentPointLegal === this.z7r || (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnManipulateSwitchToNewTarget, void 0 !== t && this.z7r, t?.Entity, !1); this.BestTargetInternal?.TryChangeManipulateInteractPointState(0); this.BestTargetInternal = t; this.CurrentPointLegal = this.z7r; this.BestTargetInternal?.TryChangeManipulateInteractPointState(this.z7r ? 1 : 2), void 0 !== t && this.z7r && this.lHr(!1, "搜索到新的目标，清除掉当前Tag", !1); this.z7r && (this.erl = this.trl; this.trl = this.BestTargetInternal?.MarkTagId), Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 32, "[CharacterManipulateInteractComponent]刷新目标更新Tag", ["MarkTagId";
 this.trl ? GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(this.trl) : "undefined"], ["PervTagId";
 this.erl ? GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(this.erl) : "undefined"]))
     }
@@ -119,20 +121,22 @@ this.erl ? GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(this.erl) : "undef
     OnStart()
     {
         this.vsg = this.Entity.GetComponent(3);
-        this.As0 = this.Entity.GetComponent(222);
-        this.Us0 = this.Entity.GetComponent(189);
-        this.Ds0 = this.Entity.GetComponent(0);
+        this.Gs0 = this.Entity.GetComponent(222);
+        this.Os0 = this.Entity.GetComponent(189);
+        this.Fs0 = this.Entity.GetComponent(0);
         this.gri = CameraController_1.CameraController.MainModel.FightCamera.GetComponent(5);
         this.EffectPath = CommonParamById_1.configCommonParamById.GetStringConfig("ManipulateInteractEffectPath");
         this.Bbn = ModelManager_1.ModelManager.ManipulateInteractModel;
         this.InitTraceInfo();
         this.dde();
-        var t = this.Bs0();
-        return this.xs0.set(IComponent_1.EExploreSkillInteractType.PullGiant, new PullGiantInteractHandler_1.PullGiantInteractHandler(t));
-        this.xs0.set(IComponent_1.EExploreSkillInteractType.StatueInteractPoint, new StatueInteractHandler_1.StatueInteractHandler(t));
-        this.xs0.set(IComponent_1.EExploreSkillInteractType.Custom, new CustomInteractHandler_1.CustomInteractHandler(t));
-        this.xs0.set(IComponent_1.EExploreSkillInteractType.QuantumDiffusion, new QuantumDiffusionInteractHandler_1.QuantumDiffusionInteractHandler(t));
-        this.xs0.set(IComponent_1.EExploreSkillInteractType.MechascoutDrag, new MechascoutDragInteractHandler_1.MechascoutDragInteractHandler(t)), !0
+        var t = this.Vs0();
+        return this.Ns0.set(IComponent_1.EExploreSkillInteractType.PullGiant, new PullGiantInteractHandler_1.PullGiantInteractHandler(t));
+        this.Ns0.set(IComponent_1.EExploreSkillInteractType.StatueInteractPoint, new StatueInteractHandler_1.StatueInteractHandler(t));
+        this.Ns0.set(IComponent_1.EExploreSkillInteractType.Custom, new CustomInteractHandler_1.CustomInteractHandler(t));
+        this.Ns0.set(IComponent_1.EExploreSkillInteractType.QuantumDiffusion, new QuantumDiffusionInteractHandler_1.QuantumDiffusionInteractHandler(t));
+        this.Ns0.set(IComponent_1.EExploreSkillInteractType.MechascoutDrag, new MechascoutDragInteractHandler_1.MechascoutDragInteractHandler(t));
+        this.Pgv = new ShootSwordInteractHandler_1.ShootSwordInteractHandler(t);
+        this.Ns0.set(IComponent_1.EExploreSkillInteractType.ArrowInteractPoint; this.Pgv), !0
     }
     OnEnable()
     {
@@ -140,7 +144,7 @@ this.erl ? GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(this.erl) : "undef
     }
     OnTick(t)
     {
-        Global_1.Global.BaseCharacter === this.ActorComp.Actor && (this._Hr(-1726247959, 0 < this.Bbn.InRangePoints.size); this.uHr() ? this.cHr() : this.mHr())
+        Global_1.Global.BaseCharacter === this.ActorComp.Actor && (this._Hr(-1726247959, 0 < this.Bbn.InRangePoints.size || 0 < this.Bbn.ShootSwordInRangePoints.size); this.uHr() ? (this.Pgv?.Refresh(); this.cHr()) : (this.mHr(); this.Pgv?.Clear()))
     }
     cHr()
     {
@@ -151,7 +155,7 @@ this.erl ? GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(this.erl) : "undef
             this.$7r.clear(), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.bsr; this.ActorComp.ActorLocation);
             this.z7r = !0;
             var i = new Set;
-            for (const s of this.Bbn.InRangePoints) s.Valid ? s.IsLocked || s.IsForbidden || (s.CheckCondition() ? this.x1h(s.MatchRoleOption) && s.TypeSpecialCheck() && this.$7r.add(s) : this.hHr === s && this.mHr()) : i.add(s);
+            for (const s of this.Bbn.InRangePoints) s.Valid ? s.IsShootSwordInteractPoint || s.IsLocked || s.IsForbidden || (s.CheckCondition() ? this.x1h(s.MatchRoleOption) && s.TypeSpecialCheck() && this.$7r.add(s) : this.hHr === s && this.mHr()) : i.add(s);
             for (const o of i) this.Bbn.InRangePoints.delete(o);
             var r;
             a = this.ActorComp.ActorLocationProxy;
@@ -218,63 +222,65 @@ this.erl ? GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(this.erl) : "undef
     lHr(t, e; i = !0)
     {
         var r;
-        (this.trl || this.erl) && (r = this.trl ?? this.erl, t ? this.TagComp.HasTag(r) || (this.TagComp.AddTag(r), Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 31, "AddOrRemoveMarkingTag", ["MarkTagId";
+        (this.trl || this.erl) && (r = this.trl ?? this.erl, t ? this.TagComp.HasTag(r) || (this.TagComp.AddTag(r), Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 32, "AddOrRemoveMarkingTag", ["MarkTagId";
 this.trl ? GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(this.trl) : "undefined"], ["PervTagId";
-this.erl ? GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(this.erl) : "undefined"], ["Reason", e], ["isAdd", t])) : (this.TagComp.HasTag(r) && (this.TagComp.RemoveTag(r), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Temp", 31, "AddOrRemoveMarkingTag", ["MarkTagId";
+this.erl ? GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(this.erl) : "undefined"], ["Reason", e], ["isAdd", t])) : (this.TagComp.HasTag(r) && (this.TagComp.RemoveTag(r), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Temp", 32, "AddOrRemoveMarkingTag", ["MarkTagId";
 this.trl ? GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(this.trl) : "undefined"], ["PervTagId";
-this.erl ? GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(this.erl) : "undefined"], ["Reason", e], ["isAdd", t]), i && void 0 !== this.trl && (this.trl = void 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Temp", 31, "[CharacterManipulateInteractComponent] AddOrRemoveMarkingTag ClearTagId", ["MarkTagId";
+this.erl ? GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(this.erl) : "undefined"], ["Reason", e], ["isAdd", t]), i && void 0 !== this.trl && (this.trl = void 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Temp", 32, "[CharacterManipulateInteractComponent] AddOrRemoveMarkingTag ClearTagId", ["MarkTagId";
 this.trl ? GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(this.trl) : "undefined"], ["PervTagId";
 this.erl ? GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(this.erl) : "undefined"])))
     }
     OnClear()
     {
-        return this.vsg = void 0;
-        this.As0 = void 0;
+        return this.Pgv?.Clear();
+        this.Pgv = void 0;
+        this.vsg = void 0;
+        this.Gs0 = void 0;
         this.Cde(), !0
     }
     StartPullGiantInteract()
     {
-        return this.xs0.get(IComponent_1.EExploreSkillInteractType.PullGiant).Start()
+        return this.Ns0.get(IComponent_1.EExploreSkillInteractType.PullGiant).Start()
     }
     EndPullGiantInteract()
     {
-        this.xs0.get(IComponent_1.EExploreSkillInteractType.PullGiant).End()
+        this.Ns0.get(IComponent_1.EExploreSkillInteractType.PullGiant).End()
     }
     StartStatueInteract()
     {
-        return this.xs0.get(IComponent_1.EExploreSkillInteractType.StatueInteractPoint).Start()
+        return this.Ns0.get(IComponent_1.EExploreSkillInteractType.StatueInteractPoint).Start()
     }
     EndStatueInteract()
     {
-        this.xs0.get(IComponent_1.EExploreSkillInteractType.StatueInteractPoint).End()
+        this.Ns0.get(IComponent_1.EExploreSkillInteractType.StatueInteractPoint).End()
     }
     StartCustomInteract()
     {
-        return this.xs0.get(IComponent_1.EExploreSkillInteractType.Custom).Start()
+        return this.Ns0.get(IComponent_1.EExploreSkillInteractType.Custom).Start()
     }
     EndCustomInteract()
     {
-        this.xs0.get(IComponent_1.EExploreSkillInteractType.Custom).End()
+        this.Ns0.get(IComponent_1.EExploreSkillInteractType.Custom).End()
     }
     QuantumDiffusionInteract()
     {
-        this.xs0.get(IComponent_1.EExploreSkillInteractType.QuantumDiffusion).Start()
+        this.Ns0.get(IComponent_1.EExploreSkillInteractType.QuantumDiffusion).Start()
     }
     StartMechascoutDragInteract()
     {
-        return this.xs0.get(IComponent_1.EExploreSkillInteractType.MechascoutDrag).Start()
+        return this.Ns0.get(IComponent_1.EExploreSkillInteractType.MechascoutDrag).Start()
     }
     EndMechascoutDragInteract()
     {
-        this.xs0.get(IComponent_1.EExploreSkillInteractType.MechascoutDrag).End()
+        this.Ns0.get(IComponent_1.EExploreSkillInteractType.MechascoutDrag).End()
     }
-    Bs0()
+    Vs0()
     {
         return this
     }
     CheckBeforeInteract(t)
     {
-        return this.BestTargetInternal?.Type !== t && this.SelectedTargetInternal?.Type !== t ? (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 48, "[CheckInteractTarget] 当前选中目标类型不匹配"), !1) : !(!this.CurrentPointLegal || (this.ChooseTargetOnStartSkill?.Valid || this.BestTargetInternal?.Valid ? this.Interacting && (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 48, "[CheckInteractTarget] 当前角色已经在交互中"), 1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 48, "[CheckInteractTarget] 当前没有选中任何目标"), 1)))
+        return this.BestTargetInternal?.Type !== t && this.SelectedTargetInternal?.Type !== t ? (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 49, "[CheckInteractTarget] 当前选中目标类型不匹配"), !1) : !(!this.CurrentPointLegal || (this.ChooseTargetOnStartSkill?.Valid || this.BestTargetInternal?.Valid ? this.Interacting && (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 49, "[CheckInteractTarget] 当前角色已经在交互中"), 1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 49, "[CheckInteractTarget] 当前没有选中任何目标"), 1)))
     }
     SpawnEffect()
     {
@@ -286,15 +292,19 @@ this.erl ? GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(this.erl) : "undef
     {
         var t;
         e = this.SelectedTargetInternal?.CreatureDataId;
-        void 0 !== e && (!(t = this.SelectedTargetInternal?.InteractActions) || t.length <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 31, "[CharacterManipulateInteractComponent]请求执行的行为组为空", ["PbDataId";
-this.SelectedTargetInternal?.Entity.GetComponent(0)?.GetPbDataId()]) : ((t = Protocol_1.Aki.Protocol.Jhf.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(16024, t; t =>
+        void 0 !== e && (!(t = this.SelectedTargetInternal?.InteractActions) || t.length <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 32, "[CharacterManipulateInteractComponent]请求执行的行为组为空", ["PbDataId";
+this.SelectedTargetInternal?.Entity.GetComponent(0)?.GetPbDataId()]) : ((t = Protocol_1.Aki.Protocol.Jhf.create()).F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(18586, t; t =>
         {
-            this.SelectedTargetInternal = void 0, t.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Cvs, 19147)
+            this.SelectedTargetInternal = void 0, t.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Cvs, 24768)
         })))
     }
     GetTargetLocation()
     {
         return this.SelectedTargetInternal?.Location ?? this.hHr.Location
+    }
+    GetShootSwordManipulateInteractActors(t)
+    {
+        this.Pgv ? this.Pgv.GetShootReadyActors(t) : t.Empty()
     }
     _Hr(t, e)
     {
@@ -303,7 +313,8 @@ this.SelectedTargetInternal?.Entity.GetComponent(0)?.GetPbDataId()]) : ((t = Pro
     ClearTarget()
     {
         this.lHr(!1, "切换角色时清除Tag");
-        this.BestTargetInternal = void 0
+        this.BestTargetInternal = void 0;
+        this.Pgv?.Clear()
     }
     SetDataFromOldRole(t)
     {

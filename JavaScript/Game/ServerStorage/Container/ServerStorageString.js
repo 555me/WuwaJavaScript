@@ -11,7 +11,7 @@ class ServerStorageString extends ServerStorageValueEntry_1.ServerStorageValueEn
 {
     Serialize(e)
     {
-        e.Bjg ? this.Data = e.Bjg.R5n : Log_1.Log.CheckError() && Log_1.Log.Error("ServerStorage", 58, "ServerStorageString Serialize error, Proto_StringData is null", ["key";
+        e.Bjg ? this.Data = e.Bjg.R5n : Log_1.Log.CheckError() && Log_1.Log.Error("ServerStorage", 59, "ServerStorageString Serialize error, Proto_StringData is null", ["key";
 this.Key], ["info", e])
     }
     Deserialize()
@@ -20,7 +20,7 @@ this.Key], ["info", e])
         if (this.Data) return (e = ServerStorageUtil_1.ServerStorageUtil.CreateDefaultStorageInfo(this.Key)).Bjg = {
             R5n: this.Data
         }, e;
-        Log_1.Log.CheckError() && Log_1.Log.Error("ServerStorage", 58, "ServerStorageString Deserialize error, Data is null", ["key";
+        Log_1.Log.CheckError() && Log_1.Log.Error("ServerStorage", 59, "ServerStorageString Deserialize error, Data is null", ["key";
 this.Key])
     }
 }

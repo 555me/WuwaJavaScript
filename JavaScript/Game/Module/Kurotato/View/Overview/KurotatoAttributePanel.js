@@ -23,14 +23,14 @@ class KurotatoAttributePanel extends UiPanelBase_1.UiPanelBase
         super(...arguments);
         this.LoopScrollView = void 0;
         this.f6m = 1;
-        this.tZp = void 0;
-        this.jgv = new Map;
-        this.$xv = void 0;
-        this.oPv = () =>
+        this.nZp = void 0;
+        this.vSv = new Map;
+        this.Sty = void 0;
+        this.G6v = () =>
         {
             this.RefreshAttributeList()
         };
-        this.Wxv = () =>
+        this.Mty = () =>
         {
             this.RefreshAttributeList()
         };
@@ -54,51 +54,42 @@ this.zb1]]
     OnStart()
     {
         this.edC();
-        this.CdC();
-        this.R3a(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnPropertyUpdate; this.oPv);
-        this.$xv = (0, puerts_1.toManualReleaseDelegate)(this.Wxv), ModelManager_1.ModelManager.KurotatoModel.BattleData.AssignAllPlayerAttrListen(this.$xv)
-    }
-    HideAllChangeFx()
-    {
-        if (this.LoopScrollView)
-        {
-            var e = this.LoopScrollView.GetDisplayGridStartIndex();
-            i = this.LoopScrollView.GetDisplayGridEndIndex();
-            for (let t = Math.max(0, e); t <= i; t++) this.LoopScrollView.UnsafeGetGridProxy(t)?.HideChangeFx()
-        }
+        this.R3a();
+        this.CdC(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnPropertyUpdate; this.G6v);
+        this.Sty = (0, puerts_1.toManualReleaseDelegate)(this.Mty), ModelManager_1.ModelManager.KurotatoModel.BattleData.AssignAllPlayerAttrListen(this.Sty)
     }
     OnBeforeDestroy()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnPropertyUpdate; this.oPv);
-        this.$xv && (ModelManager_1.ModelManager.KurotatoModel.BattleData.RemoveAllPlayerAttrListen(this.$xv), (0, puerts_1.releaseManualReleaseDelegate)(this.Wxv); this.$xv = void 0)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnPropertyUpdate; this.G6v);
+        this.Sty && (ModelManager_1.ModelManager.KurotatoModel.BattleData.RemoveAllPlayerAttrListen(this.Sty), (0, puerts_1.releaseManualReleaseDelegate)(this.Mty); this.Sty = void 0)
     }
     SetSavePropertyMap(t)
     {
-        this.tZp = t;
+        this.nZp = t;
         this.LoopScrollView && this.CdC()
     }
     ShowPreview(t)
     {
-        this.jgv.clear();
-        for (const e of t) this.jgv.set(e.PropertyId, e);
+        this.vSv.clear();
+        for (const e of t) this.vSv.set(e.PropertyId, e);
         this.LoopScrollView && this.CdC()
     }
     ClearPreview()
     {
-        this.jgv.clear();
+        this.vSv.clear();
         this.LoopScrollView && this.CdC()
     }
     RefreshAttributeList()
     {
         if (this.LoopScrollView)
         {
-            var e = this.cov();
+            var e = this.rnv();
             i = this.LoopScrollView.GetDisplayGridStartIndex();
-            s = this.LoopScrollView.GetDisplayGridEndIndex();
-            for (let t = Math.max(0, i); t <= s && t < e.length; t++)
+            r = this.LoopScrollView.GetDisplayGridEndIndex();
+            for (let t = Math.max(0, i); t <= r && t < e.length; t++)
             {
-                var r = this.LoopScrollView.TryGetCachedData(t);
-                r && r.AttrId === e[t].AttrId && r.Value !== e[t].Value && (e[t].JustChanged = !0)
+                var s = this.LoopScrollView.TryGetCachedData(t);
+                s && s.AttrId === e[t].AttrId && s.Value !== e[t].Value && (e[t].JustChanged = !0)
             }
             this.LoopScrollView.RefreshByData(e)
         }
@@ -117,23 +108,23 @@ this.zb1]]
     }
     CdC()
     {
-        this.LoopScrollView.RefreshByData(this.cov())
+        this.LoopScrollView.RefreshByData(this.rnv())
     }
-    cov()
+    rnv()
     {
         const i = ModelManager_1.ModelManager.KurotatoModel;
-        s = void 0 !== this.tZp;
+        r = void 0 !== this.nZp;
         return ConfigManager_1.ConfigManager.KurotatoConfig.GetAllProperty().filter(t => t.RoleType === this.f6m).sort((t, e) => t.Priority - e.Priority).map(t =>
         {
-            var e = !s && i.IsPropertyLocked(t.Id);
+            var e = !r && i.IsPropertyLocked(t.Id);
             return {
                 AttrId: t.Id,
-                Value: this.tZp ? this.tZp[t.Id.toString()] ?? 0 : i.GetPropertyValue(t.Id),
+                Value: this.nZp ? this.nZp[t.Id.toString()] ?? 0 : i.GetPropertyValue(t.Id),
                 IsRecommend: !1,
                 BaseValue: t.BasicValue,
                 IsLocked: e,
                 LockedValue: e ? i.GetPropertyLockedValue(t.Id) : 0,
-                Preview: this.jgv.get(t.Id)
+                Preview: this.vSv.get(t.Id)
             }
         })
     }
@@ -147,33 +138,32 @@ class AttributeItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     Refresh(e, t, i)
     {
-        var s = ConfigManager_1.ConfigManager.KurotatoConfig.GetPropertyById(e.AttrId);
-        s = (this.SetTextureByPath(s.Icon; this.GetTexture(0)); this.GetText(1).ShowTextNew(s.ShowName); this.GetText(2));
-        r = e.IsLocked ?? !1;
+        var r = ConfigManager_1.ConfigManager.KurotatoConfig.GetPropertyById(e.AttrId);
+        r = (this.SetTextureByPath(r.Icon; this.GetTexture(0)); this.GetText(1).ShowTextNew(r.ShowName); this.GetText(2));
+        s = e.IsLocked ?? !1;
         o = e.Preview;
-        h = void 0 !== o && void 0 !== o.LockValue;
-        if (r) s.SetText(KurotatoUtil_1.KurotatoUtil.GetPropertyShowValue(e.AttrId, e.LockedValue ?? 0));
-        else if (h && void 0 !== o && void 0 !== o.LockValue) s.SetText(KurotatoUtil_1.KurotatoUtil.GetPropertyShowValue(e.AttrId, o.LockValue));
+        a = void 0 !== o && void 0 !== o.LockValue;
+        if (s) r.SetText(KurotatoUtil_1.KurotatoUtil.GetPropertyShowValue(e.AttrId, e.LockedValue ?? 0));
+        else if (a && void 0 !== o && void 0 !== o.LockValue) r.SetText(KurotatoUtil_1.KurotatoUtil.GetPropertyShowValue(e.AttrId, o.LockValue));
         else
         {
             let t = KurotatoUtil_1.KurotatoUtil.GetPropertyShowValue(e.AttrId, e.Value);
             void 0 === o || StringUtils_1.StringUtils.IsEmpty(o.ValueStr) || (t = t + " " + o.ValueStr);
-            s.SetText(t)
+            r.SetText(t)
         }
-        KurotatoUtil_1.KurotatoUtil.ApplyAttrColor(s, e.Value, e.BaseValue, r || h);
+        KurotatoUtil_1.KurotatoUtil.ApplyAttrColor(r, e.Value, e.BaseValue, s || a);
         o = i % 2 == 0;
         this.GetSprite(3).SetUIActive(o);
         this.GetSprite(4).SetUIActive(!o);
-        s = this.GetSprite(5);
-        s.SetChangeColor(o, s.changeColor);
-        r = ConfigManager_1.ConfigManager.KurotatoConfig.GetCharacterById(ModelManager_1.ModelManager.KurotatoModel.GetRoleId())?.MainProperty;
-        this.GetSprite(7).SetUIActive(r?.includes(e.AttrId) ?? !1);
-        h = this.GetUiNiagara(6);
-        e.JustChanged && h.SetUIActive(!0)
+        r = this.GetSprite(5);
+        r.SetChangeColor(o, r.changeColor);
+        s = ConfigManager_1.ConfigManager.KurotatoConfig.GetCharacterById(ModelManager_1.ModelManager.KurotatoModel.GetRoleId())?.MainProperty;
+        this.GetSprite(7).SetUIActive(s?.includes(e.AttrId) ?? !1), e.JustChanged && this.onv()
     }
-    HideChangeFx()
+    onv()
     {
-        this.GetUiNiagara(6)?.SetUIActive(!1)
+        var t = this.GetUiNiagara(6);
+        t && (t.SetUIActive(!1); t.SetUIActive(!0))
     }
 }
 //# sourceMappingURL=KurotatoAttributePanel.js.map

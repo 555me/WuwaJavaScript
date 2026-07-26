@@ -104,12 +104,12 @@ class CombinationAxisHandle
                 var e = [];
                 i.GetKeyNameList(e);
                 for (const s of e)
-                    if (InputSettingsManager_1.InputSettingsManager.IsCombinationAxis(this.Hde, s) && this.iEv(this.Hde, s)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "[Input]当前已经按下组合键Axis主键，现在按下了任意组合键Axis副键，不会执行副键自己的Axis输入", ["axisName", t], ["keyName", s]), !1
+                    if (InputSettingsManager_1.InputSettingsManager.IsCombinationAxis(this.Hde, s) && this.GDv(this.Hde, s)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "[Input]当前已经按下组合键Axis主键，现在按下了任意组合键Axis副键，不会执行副键自己的Axis输入", ["axisName", t], ["keyName", s]), !1
             }
         }
         return !0
     }
-    iEv(t, i)
+    GDv(t, i)
     {
         t = InputSettingsManager_1.InputSettingsManager.GetCombinationAxisBindingByKeyName(t, i);
         if (t)

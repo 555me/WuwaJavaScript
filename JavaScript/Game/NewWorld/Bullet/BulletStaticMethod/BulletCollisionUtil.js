@@ -155,7 +155,7 @@ class BulletCollisionUtil
                         var u = l.ReplaceBulletHitEffect;
                         t = l.Effect.ToAssetPathName();
                         s = (s?.GetHitEffectReplacedIgnoreBones())?.has(i) ?? !1;
-                        if ((t = BulletCollisionUtil.Dha(t, a?.受击特效.ToAssetPathName(), s)) && (i = ControllerHolder_1.ControllerHolder.EffectAudioController.CheckSpecialInstanceDungeonEvent(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "受击特效加入处理列表", ["Event", t], ["skip", i]), i || BulletCollisionUtil.oSa.set(t, 2)), r && (t = l.Audio.ToAssetPathName(); t = BulletCollisionUtil.Dha(t, a?.受击音效.ToAssetPathName(), s)) && (i = ControllerHolder_1.ControllerHolder.EffectAudioController.CheckSpecialInstanceDungeonEvent(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "受击音效加入处理列表", ["Event", t], ["skip", i]), i || BulletCollisionUtil.oSa.set(t, 3)), u) return BulletCollisionUtil.oSa
+                        if ((t = BulletCollisionUtil.Dha(t, a?.受击特效.ToAssetPathName(), s)) && (i = ControllerHolder_1.ControllerHolder.EffectAudioController.CheckSpecialInstanceDungeonEvent(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "受击特效加入处理列表", ["Event", t], ["skip", i]), i || BulletCollisionUtil.oSa.set(t, 2)), r && (t = l.Audio.ToAssetPathName(); t = BulletCollisionUtil.Dha(t, a?.受击音效.ToAssetPathName(), s)) && (i = ControllerHolder_1.ControllerHolder.EffectAudioController.CheckSpecialInstanceDungeonEvent(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "受击音效加入处理列表", ["Event", t], ["skip", i]), i || BulletCollisionUtil.oSa.set(t, 3)), u) return BulletCollisionUtil.oSa
                     }
                 }
                 t = BulletCollisionUtil.prh(e, o, _, n), (t = BulletCollisionUtil.Aha(t, a?.命中特效.ToAssetPathName())) && BulletCollisionUtil.oSa.set(t, 1)
@@ -170,7 +170,7 @@ class BulletCollisionUtil
     static prh(t, l, e, o)
     {
         var i = t.EffectOnHit.get(9);
-        return !StringUtils_1.StringUtils.IsBlank(i) && e?.HasTag(501201e3) ? i : (e = t.EffectOnHit.get(12), !StringUtils_1.StringUtils.IsBlank(e) && o?.GetComponent(222)?.HasTag(412116357) ? e : l ? t.EffectOnHit.get(7) ?? t.EffectOnHit.get(4) : t.EffectOnHit.get(4))
+        return !StringUtils_1.StringUtils.IsBlank(i) && e?.HasTag(501201e3) ? i : (e = t.EffectOnHit.get(12), !StringUtils_1.StringUtils.IsBlank(e) && o?.GetComponent(222)?.HasTag(412116357) ? e : t.EffectOnHit.get(l ? 7 : 4))
     }
     static Aha(t, l)
     {
@@ -191,7 +191,7 @@ class BulletCollisionUtil
         {
             i = _.EffectOnHitConf.get(0);
             let t = void 0;
-            t = i ? (i.EnableHighLimit && BulletCollisionUtil.ye1(l, i.HighLimit, r), i.Scale) : Vector_1.Vector.OneVectorProxy, BulletCollisionUtil.oHo.Set(r, s.Quaternion(), t), BulletCollisionUtil.rHo.Start(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "命中特效位置", ["TF", r]);
+            t = i ? (i.EnableHighLimit && BulletCollisionUtil.ye1(l, i.HighLimit, r), i.Scale) : Vector_1.Vector.OneVectorProxy, BulletCollisionUtil.oHo.Set(r, s.Quaternion(), t), BulletCollisionUtil.rHo.Start(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 21, "命中特效位置", ["TF", r]);
             var c = l.Attacker?.GetComponent(69)?.HitEffectMap;
             B = l.Attacker?.GetComponent(1);
             n = l.Attacker?.GetComponent(57);
@@ -299,8 +299,8 @@ class BulletCollisionUtil
     static GetImpactPointCharacter(t, l, e)
     {
         var o, i, a, r;
-        t instanceof UE.CapsuleComponent ? (o = l.GetActorLocation(), e.FromUeVector(t.D_GetUpVector()); this.nHo.FromUeVector(t.D_K2_GetComponentLocation()), o.Subtraction(this.nHo; this.sHo); r = Vector_1.Vector.DotProduct(this.sHo, e); i = Math.sign(r); a = Math.abs(r); r = Math.min(t.CapsuleHalfHeight, a) * i, e.MultiplyEqual(r), e.AdditionEqual(this.nHo), ModelManager_1.ModelManager.BulletModel.ShowBulletCollision(l.Attacker.Id) && UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, e.ToUeVector(), 4, 8, ColorUtils_1.ColorUtils.LinearBlue, 2, 3), o.Subtraction(e; this.aHo); this.aHo.Normalize(); this.aHo.MultiplyEqual(t.CapsuleRadius), e.AdditionEqual(this.aHo), ModelManager_1.ModelManager.BulletModel.ShowBulletCollision(l.Attacker.Id) && UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, e.ToUeVector(), 4, 8, ColorUtils_1.ColorUtils.LinearYellow, 2, 3), BulletConstant_1.BulletConstant.OpenHitActorLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "命中特效 碰撞点 角色", ["boneName";
-t.GetName()], ["bulletRowName", l.BulletRowName])) : t instanceof UE.BoxComponent ? BulletCollisionUtil.GetHitPointBoxComp(t, l, e) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Bullet", 20, "击中了其它形状组件作为部位碰撞体", ["boneName", t?.GetName()], ["actorName", t?.GetOwner().GetName()]), e.FromUeVector(l.GetActorLocation()))
+        t instanceof UE.CapsuleComponent ? (o = l.GetActorLocation(), e.FromUeVector(t.D_GetUpVector()); this.nHo.FromUeVector(t.D_K2_GetComponentLocation()), o.Subtraction(this.nHo; this.sHo); r = Vector_1.Vector.DotProduct(this.sHo, e); i = Math.sign(r); a = Math.abs(r); r = Math.min(t.CapsuleHalfHeight, a) * i, e.MultiplyEqual(r), e.AdditionEqual(this.nHo), ModelManager_1.ModelManager.BulletModel.ShowBulletCollision(l.Attacker.Id) && UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, e.ToUeVector(), 4, 8, ColorUtils_1.ColorUtils.LinearBlue, 2, 3), o.Subtraction(e; this.aHo); this.aHo.Normalize(); this.aHo.MultiplyEqual(t.CapsuleRadius), e.AdditionEqual(this.aHo), ModelManager_1.ModelManager.BulletModel.ShowBulletCollision(l.Attacker.Id) && UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, e.ToUeVector(), 4, 8, ColorUtils_1.ColorUtils.LinearYellow, 2, 3), BulletConstant_1.BulletConstant.OpenHitActorLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 21, "命中特效 碰撞点 角色", ["boneName";
+t.GetName()], ["bulletRowName", l.BulletRowName])) : t instanceof UE.BoxComponent ? BulletCollisionUtil.GetHitPointBoxComp(t, l, e) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Bullet", 21, "击中了其它形状组件作为部位碰撞体", ["boneName", t?.GetName()], ["actorName", t?.GetOwner().GetName()]), e.FromUeVector(l.GetActorLocation()))
     }
     static GetHitPointBoxComp(t, l, e, o)
     {
@@ -312,9 +312,9 @@ t.GetName()], ["bulletRowName", l.BulletRowName])) : t instanceof UE.BoxComponen
         r = i.Y;
         i = i.Z;
         a = this.cHo(this._Ho; this.uHo, [-a, -r, -i], [a, r, i]; this.mHo);
-        this.lHo.TransformPosition(this.mHo, e), 1 !== a && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Bullet", 20, "理论上必须有一个碰撞点才对", ["Bullet", l.BulletRowName], ["Part";
+        this.lHo.TransformPosition(this.mHo, e), 1 !== a && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Bullet", 21, "理论上必须有一个碰撞点才对", ["Bullet", l.BulletRowName], ["Part";
 t.GetName()], ["Victim";
-t.GetOwner()?.GetName()]), BulletConstant_1.BulletConstant.OpenHitActorLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "命中特效 碰撞点 角色 Box", ["boneName";
+t.GetOwner()?.GetName()]), BulletConstant_1.BulletConstant.OpenHitActorLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 21, "命中特效 碰撞点 角色 Box", ["boneName";
 t.GetName()], ["bulletRowName", l.BulletRowName], ["outPoint", e]), ModelManager_1.ModelManager.BulletModel.ShowBulletCollision(l.Attacker.Id) && (UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, e.ToUeVector(), 4, 8, ColorUtils_1.ColorUtils.LinearYellow, 2, 3), UE.KismetSystemLibrary.D_DrawDebugLine(GlobalData_1.GlobalData.World, o.ToUeVector(); this.lHo.GetLocation().ToUeVector(), ColorUtils_1.ColorUtils.LinearBlue, 2, 3));
         this.hHo.Stop()
     }
@@ -341,7 +341,7 @@ t.GetName()], ["bulletRowName", l.BulletRowName], ["outPoint", e]), ModelManager
         var o = BulletPool_1.BulletPool.CreateVector();
         i = (o.FromUeVector(t.D_K2_GetComponentLocation()), BulletPool_1.BulletPool.CreateVector());
         const a = t.D_GetComponentBounds().SphereRadius;
-        if (Math.abs(l.MoveInfo.BulletSpeed) < MathUtils_1.MathUtils.SmallNumber ? t.IsA(UE.BoxComponent.StaticClass()) ? BulletCollisionUtil.GetHitPointBoxComp(t, l, e, l.AttackerActorComp.ActorLocationProxy) : (l.AttackerActorComp.ActorLocationProxy.Subtraction(o, i), i.Normalize(), i.MultiplyEqual(a), i.Addition(o, e)) : e.FromUeVector(l.CollisionInfo.LastFramePosition), BulletPool_1.BulletPool.RecycleVector(o), BulletPool_1.BulletPool.RecycleVector(i), BulletConstant_1.BulletConstant.OpenHitActorLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "命中特效 碰撞点 场景物", ["boneName";
+        if (Math.abs(l.MoveInfo.BulletSpeed) < MathUtils_1.MathUtils.SmallNumber ? t.IsA(UE.BoxComponent.StaticClass()) ? BulletCollisionUtil.GetHitPointBoxComp(t, l, e, l.AttackerActorComp.ActorLocationProxy) : (l.AttackerActorComp.ActorLocationProxy.Subtraction(o, i), i.Normalize(), i.MultiplyEqual(a), i.Addition(o, e)) : e.FromUeVector(l.CollisionInfo.LastFramePosition), BulletPool_1.BulletPool.RecycleVector(o), BulletPool_1.BulletPool.RecycleVector(i), BulletConstant_1.BulletConstant.OpenHitActorLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 21, "命中特效 碰撞点 场景物", ["boneName";
 t.GetName()], ["radius", a], ["bulletRowName", l.BulletRowName]), ModelManager_1.ModelManager.BulletModel.ShowBulletTrace(l.Attacker.Id))
         {
             const a = 4;

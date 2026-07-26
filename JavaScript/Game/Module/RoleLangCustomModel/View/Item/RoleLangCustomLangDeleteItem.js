@@ -20,7 +20,7 @@ class RoleLangCustomLangDeleteItem extends GridProxyAbstract_1.GridProxyAbstract
         this.OnToggleStateChangedCallback = void 0;
         this.OnToggleSelectedCheck = void 0;
         this.ItemData = void 0;
-        this.rl0 = () => !0;
+        this._l0 = () => !0;
         this.sui = e =>
         {
             this.OnToggleStateChangedCallback?.(this.ItemData; 1 === e)
@@ -40,7 +40,7 @@ class RoleLangCustomLangDeleteItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnStart()
     {
-        this.GetExtendToggle(0).CanExecuteChange.Bind(this.rl0);
+        this.GetExtendToggle(0).CanExecuteChange.Bind(this._l0);
         this.GetExtendToggle(0).OnStateChange.Add(this.sui);
         this.GetExtendToggle(0).OnUndeterminedClicked.Add(this.yMa)
     }
@@ -71,9 +71,9 @@ class RoleLangCustomLangDeleteItem extends GridProxyAbstract_1.GridProxyAbstract
             let e = "";
             t = (e = i ? "Label_VoiceDIY_Use" : s ? "VoiceDIY_DefaultVoice" : a ? "Label_VoiceDIY_Downloading" : "Label_VoiceDIY_Not_Downloaded"; this.GetText(5).ShowTextNew(e); this.GetSprite(14).SetUIActive(o || s), !1);
             a && (t = ModelManager_1.ModelManager.RoleLangCustomModel.GetUpdateManager().IsDownloading(this.ItemData));
-            this.GetSprite(15).SetUIActive(a && t);
-            this.GetSprite(16).SetUIActive(a && !t);
-            this.GetSprite(17).SetUIActive(i), i ? this.GetSprite(4)?.SetColor(RoleLangCustomLangDeleteItem.Zx0) : o || s ? this.GetSprite(4)?.SetColor(RoleLangCustomLangDeleteItem.eB0) : a && this.GetSprite(4)?.SetColor(RoleLangCustomLangDeleteItem.tB0)
+            this.GetSprite(15).SetUIActive(a && !t);
+            this.GetSprite(16).SetUIActive(a && t);
+            this.GetSprite(17).SetUIActive(i), i ? this.GetSprite(4)?.SetColor(RoleLangCustomLangDeleteItem.xB0) : o || s ? this.GetSprite(4)?.SetColor(RoleLangCustomLangDeleteItem.BB0) : a && this.GetSprite(4)?.SetColor(RoleLangCustomLangDeleteItem.kB0)
         }
     }
     IsSameAsGlobalLang()
@@ -89,7 +89,7 @@ class RoleLangCustomLangDeleteItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         this.ToggleIsEnable() && this.GetExtendToggle(0).SetToggleState(e ? 1 : 0, t)
     }
-}(exports.RoleLangCustomLangDeleteItem = RoleLangCustomLangDeleteItem).eB0 = UE.Color.FromHex("#99a4ad");
-RoleLangCustomLangDeleteItem.tB0 = UE.Color.FromHex("#dae4e5");
-RoleLangCustomLangDeleteItem.Zx0 = UE.Color.FromHex("#79e4b5");
+}(exports.RoleLangCustomLangDeleteItem = RoleLangCustomLangDeleteItem).BB0 = UE.Color.FromHex("#99a4ad");
+RoleLangCustomLangDeleteItem.kB0 = UE.Color.FromHex("#dae4e5");
+RoleLangCustomLangDeleteItem.xB0 = UE.Color.FromHex("#79e4b5");
 //# sourceMappingURL=RoleLangCustomLangDeleteItem.js.map

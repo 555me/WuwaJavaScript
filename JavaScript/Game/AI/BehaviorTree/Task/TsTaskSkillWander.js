@@ -116,7 +116,7 @@ class TsTaskSkillWander extends TsTaskAbortImmediatelyBase_1.default
                     if (!h && this.NavigationInterval > NAV_INTERVAL_TIME)
                     {
                         if (this.NavigationInterval = 0; this.SetMoveToLocation(this.TmpVector, r, i, e.ActorLocationProxy)) return;
-                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "SkillWander 寻路失败", ["EntityId", r.Entity.Id]);
+                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "SkillWander 寻路失败", ["EntityId", r.Entity.Id]);
                         this.StopMoveToLocation(r)
                     }
                     o = r.Entity.GetComponent(50);

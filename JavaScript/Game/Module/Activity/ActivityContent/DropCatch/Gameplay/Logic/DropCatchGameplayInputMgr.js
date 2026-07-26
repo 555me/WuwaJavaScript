@@ -28,17 +28,17 @@ class DropCatchGameplayInputMgr extends DropCatchGameplayBaseMgr_1.DropCatchGame
     Set(t, e, a)
     {
         var i = this.MKg.get(t);
-        i ? i.Set(e, a) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "InputChannel未注册", ["channel:", t])
+        i ? i.Set(e, a) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 88, "InputChannel未注册", ["channel:", t])
     }
     Get(t, e)
     {
         var a = this.MKg.get(t);
-        return a ? a.Get(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "InputChannel未注册", ["channel:", t]), e)
+        return a ? a.Get(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 88, "InputChannel未注册", ["channel:", t]), e)
     }
     Delete(t, e)
     {
         var a = this.MKg.get(t);
-        a ? a.Delete(e) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "InputChannel未注册", ["channel:", t])
+        a ? a.Delete(e) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 88, "InputChannel未注册", ["channel:", t])
     }
     Destroy()
     {

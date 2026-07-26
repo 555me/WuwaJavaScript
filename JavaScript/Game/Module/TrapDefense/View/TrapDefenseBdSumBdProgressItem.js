@@ -31,7 +31,7 @@ class TrapDefenseBdSumBdProgressItem extends GridProxyAbstract_1.GridProxyAbstra
         }
         r = e.BdData.GetCurActiveQualityPool();
         const t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_BdProgress_" + r);
-        this.SetSpriteByPath(t; this.GetSprite(2), !1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 69; this.constructor.name, ["";
+        this.SetSpriteByPath(t; this.GetSprite(2), !1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefenseEvent", 70; this.constructor.name, ["";
 this.ItemData])
     }
     SetQualityArrowShow(e)

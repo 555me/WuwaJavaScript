@@ -46,9 +46,9 @@ this.Jvt]]
                     var e = ModelManager_1.ModelManager.InfoDisplayModel.GetAnimName();
                     s = (0, puerts_1.$ref)(UE.NewArray(UE.BuiltinString));
                     s = (this.GetSpine(2)?.GetAnimations(s), (0, puerts_1.$unref)(s));
-                    s && 0 < s.Num() ? s.Contains(e) ? this.GetSpine(2).SetAnimation(0, e, !0) : Log_1.Log.CheckError() && Log_1.Log.Error("PhoneSystem", 43, `[Spine异常]Spine骨骼资源中不支持该动画名： ${e}, 
+                    s && 0 < s.Num() ? s.Contains(e) ? this.GetSpine(2).SetAnimation(0, e, !0) : Log_1.Log.CheckError() && Log_1.Log.Error("PhoneSystem", 44, `[Spine异常]Spine骨骼资源中不支持该动画名： ${e}, 
                             请检查资源是否为通用资源（通用资源强制使用"idle"）,
-                            请检查男女查分是否正确`) : Log_1.Log.CheckError() && Log_1.Log.Error("PhoneSystem", 43, "[Spine异常]Spine骨骼资源中动画名列表无法获取，或为空列表，请检查！")
+                            请检查男女查分是否正确`) : Log_1.Log.CheckError() && Log_1.Log.Error("PhoneSystem", 44, "[Spine异常]Spine骨骼资源中动画名列表无法获取，或为空列表，请检查！")
                 })
         }
     }

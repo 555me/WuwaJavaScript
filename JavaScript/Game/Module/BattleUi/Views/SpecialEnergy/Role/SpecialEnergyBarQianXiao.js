@@ -120,7 +120,7 @@ class SpecialEnergyBarQianXiao extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
         if (t !== this._ii || i)
         {
             i = this._ii;
-            switch (this._ii = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "千咲能量条改变状态", ["状态", t]); 2 === i && 2 !== t && (this.StopTweenAnim(20); this.PlayTweenAnim(18); this.Rdt?.SetState(2); this.NOm(!1)); this._ii)
+            switch (this._ii = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "千咲能量条改变状态", ["状态", t]); 2 === i && 2 !== t && (this.StopTweenAnim(20); this.PlayTweenAnim(18); this.Rdt?.SetState(2); this.NOm(!1)); this._ii)
             {
                 case 0:
                     this.GetItem(3)?.SetUIActive(!0);
@@ -164,7 +164,7 @@ class SpecialEnergyBarQianXiao extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
         const s = new CustomPromise_1.CustomPromise;
         return ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.CurveFloat; t =>
         {
-            t ? (this.Rdt?.SetGearRollbackCurve(t); s.SetResult(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 67, "千咲能量条曲线加载失败", ["Path", i]); s.SetResult(!1))
+            t ? (this.Rdt?.SetGearRollbackCurve(t); s.SetResult(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 68, "千咲能量条曲线加载失败", ["Path", i]); s.SetResult(!1))
         }), s.Promise
     }
 }

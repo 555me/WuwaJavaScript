@@ -25,7 +25,7 @@ class LevelEventAddBuffClientPrePerformance extends LevelGeneralBase_1.LevelEven
     GetPreMessageId(e)
     {
         var t = e.Entity.GetComponent(286);
-        return t?.Valid ? t.ClientPrePerformancePreMessageId : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 72, `[${this.GetDebugName()}] 触发器所属实体获取ClientTriggerComponent失败`, ["entityHandle", e], ["clientTriggerComponent", t]), BigInt(0))
+        return t?.Valid ? t.ClientPrePerformancePreMessageId : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 73, `[${this.GetDebugName()}] 触发器所属实体获取ClientTriggerComponent失败`, ["entityHandle", e], ["clientTriggerComponent", t]), BigInt(0))
     }
     ExecuteNew(e, t)
     {
@@ -49,15 +49,15 @@ class LevelEventAddBuffClientPrePerformance extends LevelGeneralBase_1.LevelEven
                                 PreMessageId: o,
                                 Reason: `[${this.GetDebugName()}] ExecuteNew`
                             });
-                        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 72, `[${this.GetDebugName()}] 获取 BuffComponent失败`, ["buffComponent", i], ["targetEntityHandle", r])
+                        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 73, `[${this.GetDebugName()}] 获取 BuffComponent失败`, ["buffComponent", i], ["targetEntityHandle", r])
                     }
-                    else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 72, `[${this.GetDebugName()}] 获取PreMessageId失败`, ["preMessageId", o])
+                    else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 73, `[${this.GetDebugName()}] 获取PreMessageId失败`, ["preMessageId", o])
                 }
-                else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 72, `[${this.GetDebugName()}] 触发器组件所属实体不存在或者无效`, ["triggerEntityHandle", n])
+                else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 73, `[${this.GetDebugName()}] 触发器组件所属实体不存在或者无效`, ["triggerEntityHandle", n])
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 72, `[${this.GetDebugName()}] 加Buff的目标实体不存在或者无效`, ["targetEntityHandle", r])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 73, `[${this.GetDebugName()}] 加Buff的目标实体不存在或者无效`, ["targetEntityHandle", r])
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 72, `[${this.GetDebugName()}] 未支持的context.Type`, ["context", t])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 73, `[${this.GetDebugName()}] 未支持的context.Type`, ["context", t])
     }
 }
 exports.LevelEventAddBuffClientPrePerformance = LevelEventAddBuffClientPrePerformance;

@@ -68,7 +68,7 @@ class BigStuffedRingSpecialAreaItem extends BigStuffedRingSubItem_1.BigStuffedRi
         this.Ebl.RemoveGoodArea(t);
         var e;
         s = this.Ebl.GetValidAreas();
-        0 === this.RingConfig.InvalidBox.length ? i ? (i = BigStuffedDefine_1.BIGSTUFFEDDOLL_RINGCELLCOUNT / this.RingConfig.MultiBoxGroup, Number.isInteger(i) ? (i = this.evl(this.RingConfig.RandomBox); e = BigStuffedDefine_1.BIGSTUFFEDDOLL_RINGCELLCOUNT / this.RingConfig.MultiBoxGroup; e = this.rvl(t * e + t + 1, t * e - i); this.tvl(t, 0, e, i)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 18, "[BigStuffedDoll]格子扩展配置有误：不可被等分", ["配置组数";
+        0 === this.RingConfig.InvalidBox.length ? i ? (i = BigStuffedDefine_1.BIGSTUFFEDDOLL_RINGCELLCOUNT / this.RingConfig.MultiBoxGroup, Number.isInteger(i) ? (i = this.evl(this.RingConfig.RandomBox); e = BigStuffedDefine_1.BIGSTUFFEDDOLL_RINGCELLCOUNT / this.RingConfig.MultiBoxGroup; e = this.rvl(t * e + t + 1, t * e - i); this.tvl(t, 0, e, i)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 19, "[BigStuffedDoll]格子扩展配置有误：不可被等分", ["配置组数";
 this.RingConfig.MultiBoxGroup])) : (this.$fl ? (e = (this.$fl.StartCellIndex + BigStuffedDefine_1.BIGSTUFFEDDOLL_RINGCELLCOUNT / 2) % BigStuffedDefine_1.BIGSTUFFEDDOLL_RINGCELLCOUNT; i = this.evl(this.RingConfig.RandomBox); this.tvl(t, 0, e, i)) : this.xbl(t, s[t]); e = this.Ebl.GetGoodArea(t); this.$fl = new BigStuffedDefine_1.ContinuousArea(t, e.StartCellIndex, e.EndCellIndex, e.ArrowDirection)) : t < s.length && this.xbl(t, s[t])
     }
     xbl(t, i)
@@ -90,7 +90,7 @@ this.RingConfig.MultiBoxGroup])) : (this.$fl ? (e = (this.$fl.StartCellIndex + B
         this.Ebl.RemovePerfectArea(t);
         var i, e, s;
         h = this.RingConfig.PerfectBox;
-        0 !== h && ((i = this.Ebl.GetGoodArea(t)) ? (s = i.StartCellIndex; e = i.EndCellIndex; e = (0, BigStuffedDefine_1.calculateCellSize)(s, e); s = this.rvl(s, s + e - h) % BigStuffedDefine_1.BIGSTUFFEDDOLL_RINGCELLCOUNT; this.wbl() ? this.tvl(i.ContinuousIndex, 2, s, h) : this.tvl(i.ContinuousIndex, 1, s, h)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 18, "[BigStuffedDoll]生成完美格子错误：找不到连续区域", ["连续区域索引", t]))
+        0 !== h && ((i = this.Ebl.GetGoodArea(t)) ? (s = i.StartCellIndex; e = i.EndCellIndex; e = (0, BigStuffedDefine_1.calculateCellSize)(s, e); s = this.rvl(s, s + e - h) % BigStuffedDefine_1.BIGSTUFFEDDOLL_RINGCELLCOUNT; this.wbl() ? this.tvl(i.ContinuousIndex, 2, s, h) : this.tvl(i.ContinuousIndex, 1, s, h)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 19, "[BigStuffedDoll]生成完美格子错误：找不到连续区域", ["连续区域索引", t]))
     }
     wbl()
     {

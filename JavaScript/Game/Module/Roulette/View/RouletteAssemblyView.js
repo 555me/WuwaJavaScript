@@ -62,7 +62,7 @@ class RouletteAssemblyView extends UiTickViewBase_1.UiTickViewBase
         };
         this.cEa = () =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "检测到输入设备变化,切换装配界面表现", ["新输入类型", Info_1.Info.InputControllerType]);
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 38, "检测到输入设备变化,切换装配界面表现", ["新输入类型", Info_1.Info.InputControllerType]);
             this.xfo()
         };
         this.wfo = t =>
@@ -79,7 +79,7 @@ class RouletteAssemblyView extends UiTickViewBase_1.UiTickViewBase
         };
         this.SelectAssemblyGridIndex = 0;
         this.TempKeepSelect = !1;
-        this.NJp = () =>
+        this.$Jp = () =>
         {
             var t;
             this.Mfo.IsGridDisplaying(this.SelectAssemblyGridIndex) && (t = this.Mfo.UnsafeGetGridProxy(this.SelectAssemblyGridIndex)?.GetRootItem()) && UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(t)
@@ -170,7 +170,7 @@ class RouletteAssemblyView extends UiTickViewBase_1.UiTickViewBase
         };
         this.Nfo = () =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "保存当前轮盘数据", ["Type";
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 38, "保存当前轮盘数据", ["Type";
 this.ts1.CurrentRouletteType]), ControllerHolder_1.ControllerHolder.RouletteController.SaveRouletteDataRequest(this.ts1.CurrentRouletteListSaveData; t =>
             {
                 t || this.fpo(this.ts1.CurrentRouletteType)
@@ -192,7 +192,7 @@ this.ts1.CurrentRouletteType]), ControllerHolder_1.ControllerHolder.RouletteCont
     }
     OnRegisterComponent()
     {
-        this.OpenParam ? this.ts1 = this.OpenParam : Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 37, "[Roulette] 装配界面打开时未获取到参数");
+        this.OpenParam ? this.ts1 = this.OpenParam : Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 38, "[Roulette] 装配界面打开时未获取到参数");
         this.ts1.RegisterView(this);
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIExtendToggle], [4, UE.UIExtendToggle], [5, UE.UILoopScrollViewComponent], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIExtendToggle], [12, UE.UIItem], [13, UE.UIText], [14, UE.UIItem], [15, UE.UIItem], [16, UE.UIItem]];
         this.BtnBindInfo = [[3;
@@ -202,11 +202,11 @@ this._Ia]]
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerMainTypeChange; this.cEa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRouletteItemSelect; this.wfo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRouletteSaveDataChange; this.Hfo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRouletteItemUnlock; this.Ufo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RouletteNavigationComponentEmit; this.NJp)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerMainTypeChange; this.cEa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRouletteItemSelect; this.wfo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRouletteSaveDataChange; this.Hfo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRouletteItemUnlock; this.Ufo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RouletteNavigationComponentEmit; this.$Jp)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerMainTypeChange; this.cEa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRouletteItemSelect; this.wfo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRouletteSaveDataChange; this.Hfo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRouletteItemUnlock; this.Ufo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RouletteNavigationComponentEmit; this.NJp)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerMainTypeChange; this.cEa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRouletteItemSelect; this.wfo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRouletteSaveDataChange; this.Hfo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRouletteItemUnlock; this.Ufo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RouletteNavigationComponentEmit; this.$Jp)
     }
     async OnBeforeStartAsync()
     {
@@ -254,7 +254,7 @@ this._Ia]]
     }
     OnBeforeShow()
     {
-        this.UOt ? (this.nAd.SelectTab(this.ts1.CurrentRouletteType); this.UOt = !1) : (this.Esi(!0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 95, "刷新滑动列表2", ["this.ViewProxy.AssemblyGridDataMap";
+        this.UOt ? (this.nAd.SelectTab(this.ts1.CurrentRouletteType); this.UOt = !1) : (this.Esi(!0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 96, "刷新滑动列表2", ["this.ViewProxy.AssemblyGridDataMap";
 this.ts1.AssemblyGridDataMap]));
         this.ts1.BeforeShow();
         this.Rfo?.RefreshPhantomInteractEquipmentPanel();
@@ -305,7 +305,7 @@ this.ts1.AssemblyGridDataMap]));
     {
         var i;
         if (1 === t.length || isNaN(Number(t[0]))) return i = Number(t[0]), (i = this.Mfo?.GetGridAndScrollToByJudge(i, (t, i) => t === i.Id)) ? [i, i] : void 0;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 53, "聚焦引导extraParam项配置有误", ["configParams", t])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 54, "聚焦引导extraParam项配置有误", ["configParams", t])
     }
     epo()
     {
@@ -377,7 +377,7 @@ this.ts1.AssemblyGridDataMap]));
             this.TempKeepSelect = t;
             this.RefreshItemFilterSort(30, s)
         }
-        else Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "未收到选中轮盘格子数据,无法刷新")
+        else Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 38, "未收到选中轮盘格子数据,无法刷新")
     }
     kfo(t, i)
     {
@@ -503,7 +503,7 @@ this.ts1.AssemblyGridDataMap]));
                 0 !== i && (t = ControllerHolder_1.ControllerHolder.SpecialItemController.IsSpecialItem(i) ? 13 : 1; this.Efo = t), (1 === t ? this.ToggleLeft : this.ToggleRight).SetToggleState(1)
             }
         }
-        else Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "未收到选中轮盘格子数据,无法刷新")
+        else Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 38, "未收到选中轮盘格子数据,无法刷新")
     }
     $fo(t, i)
     {

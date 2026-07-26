@@ -31,7 +31,7 @@ class QuickHackSkillConditionHelper
     {
         this.zjC = new Map([["CheckTargetTypeMatch", new QuickHackSkillCondition_1.QuickHackSkillCheckTargetMatch], ["CheckRamEnough", new QuickHackSkillCondition_1.QuickHackSkillCheckRamEnough], ["CheckUsageCountEnough", new QuickHackSkillCondition_1.QuickHackSkillCheckUsageCountEnough], ["CheckAnyMonsterTypeMatch", new QuickHackSkillCondition_1.QuickHackSkillCheckAnyMonsterTypeMatch], ["CheckAnySceneItemCanHack", new QuickHackSkillCondition_1.QuickHackSkillCheckAnySceneItemCanHack], ["CheckAnyTargetNotBeenUsedSkill", new QuickHackSkillCondition_1.QuickHackSkillCheckAnyTargetNotBeenUsedSkill]]);
         this.JjC = new Map([["CheckTargetTypeMatch", [EventDefine_1.EEventName.OnQuickHackTargetChange]], ["CheckRamEnough", [EventDefine_1.EEventName.OnQuickHackCurrentRamChange]], ["CheckAnyMonsterTypeMatch", [EventDefine_1.EEventName.OnQuickHackTargetChange]], ["CheckAnySceneItemCanHack", [EventDefine_1.EEventName.OnQuickHackTargetChange, EventDefine_1.EEventName.OnQuickHackSceneItemStateChange]], ["CheckAnyTargetNotBeenUsedSkill", [EventDefine_1.EEventName.OnQuickHackTargetChange, EventDefine_1.EEventName.OnQuickHackCurrentRamChange]]]);
-        this.Au0 = new Map([[0, ["CheckAnyMonsterTypeMatch", "CheckAnyTargetNotBeenUsedSkill"]], [1, ["CheckAnySceneItemCanHack", "CheckAnyTargetNotBeenUsedSkill"]], [2, ["CheckAnyTargetNotBeenUsedSkill"]]])
+        this.Gu0 = new Map([[0, ["CheckAnyMonsterTypeMatch", "CheckAnyTargetNotBeenUsedSkill"]], [1, ["CheckAnySceneItemCanHack", "CheckAnyTargetNotBeenUsedSkill"]], [2, ["CheckAnyTargetNotBeenUsedSkill"]]])
     }
     CheckConditions(e, n, t, i)
     {
@@ -63,7 +63,7 @@ class QuickHackSkillConditionHelper
     }
     GetTargetExtraConditions(e)
     {
-        return this.Au0.get(e)
+        return this.Gu0.get(e)
     }
 }
 exports.QuickHackSkillConditionHelper = QuickHackSkillConditionHelper;

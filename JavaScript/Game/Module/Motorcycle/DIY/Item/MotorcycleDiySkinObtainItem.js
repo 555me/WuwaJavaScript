@@ -16,7 +16,7 @@ class MotorcycleDiySkinObtainItem extends UiPanelBase_1.UiPanelBase
         super(...arguments);
         this.Uou = 0;
         this.OnClickObtainBack = void 0;
-        this.pw0 = () =>
+        this.Yw0 = () =>
         {
             this.Uou <= 0 || (this.OnClickObtainBack?.(), SkipTaskManager_1.SkipTaskManager.RunByConfigId(this.Uou))
         }
@@ -25,7 +25,7 @@ class MotorcycleDiySkinObtainItem extends UiPanelBase_1.UiPanelBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIText]];
         this.BtnBindInfo = [[0;
-this.pw0]]
+this.Yw0]]
     }
     Refresh(i)
     {

@@ -126,11 +126,11 @@ class KuroSdkController extends ControllerBase_1.ControllerBase
     }
     static Gpi()
     {
-        Net_1.Net.Register(15668, KuroSdkController._ja)
+        Net_1.Net.Register(29791, KuroSdkController._ja)
     }
     static Npi()
     {
-        Net_1.Net.UnRegister(15668)
+        Net_1.Net.UnRegister(29791)
     }
     static RefreshOnlineHallActivity()
     {
@@ -148,7 +148,7 @@ class KuroSdkController extends ControllerBase_1.ControllerBase
     }
     static uSe()
     {
-        void 0 === KuroSdkController.cSe && (Platform_1.Platform.IsAndroidPlatform() && !this.GetIfGlobalSdk() ? KuroSdkController.cSe = new PlatformSdkAndroid_1.PlatformSdkAndroid : Platform_1.Platform.IsAndroidPlatform() && this.GetIfGlobalSdk() ? KuroSdkController.cSe = new PlatformSdkAndroidGlobal_1.PlatformSdkAndroidGlobal : Platform_1.Platform.IsIOSPlatform() && this.GetIfGlobalSdk() ? KuroSdkController.cSe = new PlatformSdkIosGlobal_1.PlatformSdkIosGlobal : Platform_1.Platform.IsIOSPlatform() && !this.GetIfGlobalSdk() ? KuroSdkController.cSe = new PlatformSdkIos_1.PlatformSdkIos : Platform_1.Platform.IsWindowsOnlyPlatform() && !this.GetIfGlobalSdk() ? Platform_1.Platform.IsCloudGame() ? CloudGameManager_1.CloudGameManager.IsWebPlatform ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 58, "云游戏Web SDK初始化"); KuroSdkController.cSe = new PlatformCloudSdkWeb_1.PlatformCloudSdkWeb) : "Android" === Platform_1.Platform.CloudGamePlatform ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 58, "云游戏Android SDK初始化"); KuroSdkController.cSe = new PlatformCloudSdkAndroid_1.PlatformCloudSdkAndroid) : "IOS" === Platform_1.Platform.CloudGamePlatform || "Mac" === Platform_1.Platform.CloudGamePlatform ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 58, "云游戏Ios SDK初始化"); KuroSdkController.cSe = new PlatformCloudSdkIos_1.PlatformCloudSdkIos) : KuroSdkController.cSe = new PlatformSdkWindows_1.PlatformSdkWindows : KuroSdkController.cSe = new PlatformSdkWindows_1.PlatformSdkWindows : Platform_1.Platform.IsWindowsOnlyPlatform() && this.GetIfGlobalSdk() ? KuroSdkController.cSe = new PlatformSdkWindowsGlobal_1.PlatformSdkWindowsGlobal : Platform_1.Platform.IsMacPlatform() && !this.GetIfGlobalSdk() ? KuroSdkController.cSe = new PlatformSdkMac_1.PlatformSdkMac : Platform_1.Platform.IsMacPlatform() && this.GetIfGlobalSdk() ? KuroSdkController.cSe = new PlatformSdkMacGlobal_1.PlatformSdkMacGlobal : (Platform_1.Platform.IsXSXPlatform() || Platform_1.Platform.IsWinGDKPlatform()) && this.GetIfGlobalSdk() ? KuroSdkController.cSe = new PlatformXSXGlobal_1.PlatformXSXGlobal : Platform_1.Platform.IsOpenHarmonyPlatform() ? KuroSdkController.cSe = new PlatformSdkOpenHarmony_1.PlatformSdkOpenHarmony : Log_1.Log.CheckError() && Log_1.Log.Error("KuroSdk", 27, "未找到合适的PlatformSdk实例"))
+        void 0 === KuroSdkController.cSe && (Platform_1.Platform.IsAndroidPlatform() && !this.GetIfGlobalSdk() ? KuroSdkController.cSe = new PlatformSdkAndroid_1.PlatformSdkAndroid : Platform_1.Platform.IsAndroidPlatform() && this.GetIfGlobalSdk() ? KuroSdkController.cSe = new PlatformSdkAndroidGlobal_1.PlatformSdkAndroidGlobal : Platform_1.Platform.IsIOSPlatform() && this.GetIfGlobalSdk() ? KuroSdkController.cSe = new PlatformSdkIosGlobal_1.PlatformSdkIosGlobal : Platform_1.Platform.IsIOSPlatform() && !this.GetIfGlobalSdk() ? KuroSdkController.cSe = new PlatformSdkIos_1.PlatformSdkIos : Platform_1.Platform.IsWindowsOnlyPlatform() && !this.GetIfGlobalSdk() ? Platform_1.Platform.IsCloudGame() ? CloudGameManager_1.CloudGameManager.IsWebPlatform ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 59, "云游戏Web SDK初始化"); KuroSdkController.cSe = new PlatformCloudSdkWeb_1.PlatformCloudSdkWeb) : "Android" === Platform_1.Platform.CloudGamePlatform ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 59, "云游戏Android SDK初始化"); KuroSdkController.cSe = new PlatformCloudSdkAndroid_1.PlatformCloudSdkAndroid) : "IOS" === Platform_1.Platform.CloudGamePlatform || "Mac" === Platform_1.Platform.CloudGamePlatform ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 59, "云游戏Ios SDK初始化"); KuroSdkController.cSe = new PlatformCloudSdkIos_1.PlatformCloudSdkIos) : KuroSdkController.cSe = new PlatformSdkWindows_1.PlatformSdkWindows : KuroSdkController.cSe = new PlatformSdkWindows_1.PlatformSdkWindows : Platform_1.Platform.IsWindowsOnlyPlatform() && this.GetIfGlobalSdk() ? KuroSdkController.cSe = new PlatformSdkWindowsGlobal_1.PlatformSdkWindowsGlobal : Platform_1.Platform.IsMacPlatform() && !this.GetIfGlobalSdk() ? KuroSdkController.cSe = new PlatformSdkMac_1.PlatformSdkMac : Platform_1.Platform.IsMacPlatform() && this.GetIfGlobalSdk() ? KuroSdkController.cSe = new PlatformSdkMacGlobal_1.PlatformSdkMacGlobal : (Platform_1.Platform.IsXSXPlatform() || Platform_1.Platform.IsWinGDKPlatform()) && this.GetIfGlobalSdk() ? KuroSdkController.cSe = new PlatformXSXGlobal_1.PlatformXSXGlobal : Platform_1.Platform.IsOpenHarmonyPlatform() ? KuroSdkController.cSe = new PlatformSdkOpenHarmony_1.PlatformSdkOpenHarmony : Log_1.Log.CheckError() && Log_1.Log.Error("KuroSdk", 28, "未找到合适的PlatformSdk实例"))
     }
     static GetIfGlobalSdk()
     {
@@ -176,7 +176,7 @@ class KuroSdkController extends ControllerBase_1.ControllerBase
     }
     static _Se()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "当前sdkarea!!!" + BaseConfigController_1.BaseConfigController.GetPublicValue("SdkArea"));
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "当前sdkarea!!!" + BaseConfigController_1.BaseConfigController.GetPublicValue("SdkArea"));
         KuroSdkController.fSe = PublicUtil_1.PublicUtil.GetIfGlobalSdk()
     }
     static GetAgreement()
@@ -257,10 +257,10 @@ class KuroSdkController extends ControllerBase_1.ControllerBase
     static OpenUserCenter()
     {
         var e;
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "OpenUserCenter"), PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn ? (e = ModelManager_1.ModelManager.LoginModel.GetSdkLoginConfig()?.Uid) ? PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().OpenUserCenter(e, () =>
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "OpenUserCenter"), PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn ? (e = ModelManager_1.ModelManager.LoginModel.GetSdkLoginConfig()?.Uid) ? PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().OpenUserCenter(e, () =>
         {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkRefreshAccessToken)
-        }) : (Log_1.Log.CheckError() && Log_1.Log.Error("KuroSdk", 27, "OpenUserCenter", ["userId", e]), PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().OpenUserCenter("test", () =>
+        }) : (Log_1.Log.CheckError() && Log_1.Log.Error("KuroSdk", 28, "OpenUserCenter", ["userId", e]), PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().OpenUserCenter("test", () =>
         {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkRefreshAccessToken)
         })) : KuroSdkController.cSe?.OpenUserCenter()
@@ -274,7 +274,7 @@ class KuroSdkController extends ControllerBase_1.ControllerBase
         if (KuroSdkController.CanUseSdk())
         {
             let e = void 0;
-            e = 1 < r.length ? (l = r[0]; t = r[1]; o = r[2]; a = r[3]; n = r[4], KuroSdkData_1.KuroSdkControllerTool.GetSdkPayProduct(l, t, o, a, n)) : r[0], Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "SdkPay", ["SdkPay", e]);
+            e = 1 < r.length ? (l = r[0]; t = r[1]; o = r[2]; a = r[3]; n = r[4], KuroSdkData_1.KuroSdkControllerTool.GetSdkPayProduct(l, t, o, a, n)) : r[0], Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "SdkPay", ["SdkPay", e]);
             var t, o, a, n;
             l = new LogReportDefine_1.StartSdkPayEvent;
             l.s_sdk_pay_order = e.cpOrderId;
@@ -383,7 +383,7 @@ class KuroSdkController extends ControllerBase_1.ControllerBase
     }
     static CancelCurrentWaitPayItemTimer(e = !0)
     {
-        e && (ModelManager_1.ModelManager.KuroSdkModel.CurrentPayItemName = "", Log_1.Log.CheckInfo()) && Log_1.Log.Info("KuroSdk", 27, "CancelCurrentWaitPayItemTimer clearPayItem"), void 0 !== this.ySe && (TimerSystem_1.GameplayTimerSystem.Remove(this.ySe); this.ySe = void 0)
+        e && (ModelManager_1.ModelManager.KuroSdkModel.CurrentPayItemName = "", Log_1.Log.CheckInfo()) && Log_1.Log.Info("KuroSdk", 28, "CancelCurrentWaitPayItemTimer clearPayItem"), void 0 !== this.ySe && (TimerSystem_1.GameplayTimerSystem.Remove(this.ySe); this.ySe = void 0)
     }
     static CancelQueryProductTimer()
     {
@@ -412,11 +412,11 @@ class KuroSdkController extends ControllerBase_1.ControllerBase
     static RequestServerPlayOnlyState()
     {
         var e = new Protocol_1.Aki.Protocol.Um_;
-        e = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "RequestServerPlayStationPlayOnlyState"), Net_1.Net.Call(23088, e; e =>
+        e = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "RequestServerPlayStationPlayOnlyState"), Net_1.Net.Call(29952, e; e =>
         {
             ModelManager_1.ModelManager.KuroSdkModel.SetPlayStationPlayOnlyState(e.Oxa)
         }), new Protocol_1.Aki.Protocol.iTC);
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "RequestServerPlayStationPlayOnlyState"), Net_1.Net.Call(22332, e; e =>
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "RequestServerPlayStationPlayOnlyState"), Net_1.Net.Call(16406, e; e =>
         {
             ModelManager_1.ModelManager.KuroSdkModel.SetXboxPlayOnlyState(e.cTC)
         })
@@ -424,7 +424,7 @@ class KuroSdkController extends ControllerBase_1.ControllerBase
     static RequestWebSign()
     {
         var e = new Protocol_1.Aki.Protocol.yv_;
-        Net_1.Net.Call(27863, e; e =>
+        Net_1.Net.Call(20272, e; e =>
         {
             ModelManager_1.ModelManager.KuroSdkModel.NoticeSign = e?.VE_ ?? "";
             this.q3l(0)
@@ -437,31 +437,31 @@ class KuroSdkController extends ControllerBase_1.ControllerBase
         e && e.forEach((e, r) =>
         {
             t.push(r)
-        }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "上报屏蔽列表", ["length", t.length]);
-        e = new Protocol_1.Aki.Protocol.mC_, Info_1.Info.IsPs5Platform() && (e.Srh = t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "RequestServerPlayStationPlayOnlyState"), Net_1.Net.Call(19462, e; e =>
+        }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "上报屏蔽列表", ["length", t.length]);
+        e = new Protocol_1.Aki.Protocol.mC_, Info_1.Info.IsPs5Platform() && (e.Srh = t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "RequestServerPlayStationPlayOnlyState"), Net_1.Net.Call(17068, e; e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "RequestUpdatePlayStationBlockAccount")
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "RequestUpdatePlayStationBlockAccount")
         });
         e = new Protocol_1.Aki.Protocol.JIC;
-        Info_1.Info.IsXboxPlatform() && (e.sTC = t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "RequestServerPlayStationPlayOnlyState"), Net_1.Net.Call(27119, e; e =>
+        Info_1.Info.IsXboxPlatform() && (e.sTC = t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "RequestServerPlayStationPlayOnlyState"), Net_1.Net.Call(22114, e; e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "RequestUpdatePlayStationBlockAccount")
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "RequestUpdatePlayStationBlockAccount")
         })
     }
     static RequestChangeServerPlayStationPlayOnlyState(r)
     {
         var e = new Protocol_1.Aki.Protocol.Pm_;
-        e.Oxa = r, Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "RequestChangeServerPlayStationPlayOnlyState", ["state", r]), Net_1.Net.Call(18784, e; e =>
+        e.Oxa = r, Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "RequestChangeServerPlayStationPlayOnlyState", ["state", r]), Net_1.Net.Call(25871, e; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19340) : ModelManager_1.ModelManager.KuroSdkModel.SetPlayStationPlayOnlyState(r)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25432) : ModelManager_1.ModelManager.KuroSdkModel.SetPlayStationPlayOnlyState(r)
         })
     }
     static RequestChangeServerXboxPlayOnlyState(r)
     {
         var e = new Protocol_1.Aki.Protocol.eTC;
-        e.cTC = r, Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "RequestChangeServerXboxPlayOnlyState", ["state", r]), Net_1.Net.Call(16129, e; e =>
+        e.cTC = r, Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "RequestChangeServerXboxPlayOnlyState", ["state", r]), Net_1.Net.Call(16027, e; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19340), ModelManager_1.ModelManager.KuroSdkModel.SetXboxPlayOnlyState(r)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25432), ModelManager_1.ModelManager.KuroSdkModel.SetXboxPlayOnlyState(r)
         })
     }
     static uja()
@@ -475,7 +475,7 @@ class KuroSdkController extends ControllerBase_1.ControllerBase
             var e = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.LastReviewTime) ?? 0;
             r = ConfigManager_1.ConfigManager.CommonConfig.GetReviewCd() ?? 0;
             t = TimeUtil_1.TimeUtil.GetServerTime();
-            r < t - e ? (LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.LastReviewTime, t); this.cja()) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "TryOpenReview", ["currentTime", t], ["lastReviewTime", e], ["cd", r]); ModelManager_1.ModelManager.KuroSdkModel.NeedOpenReviewState = !1)
+            r < t - e ? (LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.LastReviewTime, t); this.cja()) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "TryOpenReview", ["currentTime", t], ["lastReviewTime", e], ["cd", r]); ModelManager_1.ModelManager.KuroSdkModel.NeedOpenReviewState = !1)
         }, ModelManager_1.ModelManager.KuroSdkModel.ReviewDelay)
     }
     static cja()
@@ -494,7 +494,7 @@ class KuroSdkController extends ControllerBase_1.ControllerBase
     }
     static SetCursor(e)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "SetCursor", ["path", e]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "SetCursor", ["path", e]);
         this.cSe && this.cSe.SetCursor(e)
     }
     static Lnl()
@@ -547,7 +547,7 @@ class KuroSdkController extends ControllerBase_1.ControllerBase
         this.F3l((e, r) =>
         {
             var t;
-            e ? (t = ModelManager_1.ModelManager.KuroSdkModel.GetNoticeUrl(r, o); this.OpenWebView("", t, !0, !0, !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "OpenPostWebViewOnClient", ["urlIndex", r])) : Log_1.Log.CheckError() && Log_1.Log.Error("KuroSdk", 27, "OpenPostWebViewOnClientFail", ["state", e], ["urlIndex", r])
+            e ? (t = ModelManager_1.ModelManager.KuroSdkModel.GetNoticeUrl(r, o); this.OpenWebView("", t, !0, !0, !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "OpenPostWebViewOnClient", ["urlIndex", r])) : Log_1.Log.CheckError() && Log_1.Log.Error("KuroSdk", 28, "OpenPostWebViewOnClientFail", ["state", e], ["urlIndex", r])
         }, 0)
     }
     static F3l(o; a = 0)
@@ -569,18 +569,18 @@ class KuroSdkController extends ControllerBase_1.ControllerBase
     static TryInitIntroductionParam()
     {
         var e;
-        this.Vrd || (e = ModelManager_1.ModelManager.KuroSdkModel.GetIntroductionVersionUrl(), Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "TryInitIntroductionParam", ["url", e]); this.Nrd(e, (e, r, t) =>
+        this.Vrd || (e = ModelManager_1.ModelManager.KuroSdkModel.GetIntroductionVersionUrl(), Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "TryInitIntroductionParam", ["url", e]); this.Nrd(e, (e, r, t) =>
         {
-            e ? (t = Json_1.Json.Parse(t), ModelManager_1.ModelManager.KuroSdkModel.SetIntroductionData(t)) : (t = ModelManager_1.ModelManager.KuroSdkModel.GetIntroductionVersionUrl(), Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "TryInitIntroductionParam fail", ["state", e], ["code", r], ["url", t]));
+            e ? (t = Json_1.Json.Parse(t), ModelManager_1.ModelManager.KuroSdkModel.SetIntroductionData(t)) : (t = ModelManager_1.ModelManager.KuroSdkModel.GetIntroductionVersionUrl(), Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "TryInitIntroductionParam fail", ["state", e], ["code", r], ["url", t]));
             this.Vrd = !1
         }))
     }
     static JZh()
     {
         var e;
-        !this.D3l() || "" === (e = ModelManager_1.ModelManager.LoginServerModel.GetCurrentLoginServerId()) || "0" === e || this.V3l || (this.V3l = !0; e = ModelManager_1.ModelManager.KuroSdkModel.GetEntryPointUrl(), Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "TryInitPostWebView", ["url", e]); this.Nrd(e, (e, r, t) =>
+        !this.D3l() || "" === (e = ModelManager_1.ModelManager.LoginServerModel.GetCurrentLoginServerId()) || "0" === e || this.V3l || (this.V3l = !0; e = ModelManager_1.ModelManager.KuroSdkModel.GetEntryPointUrl(), Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "TryInitPostWebView", ["url", e]); this.Nrd(e, (e, r, t) =>
         {
-            e ? (t = Json_1.Json.Parse(t), ModelManager_1.ModelManager.KuroSdkModel.SetEntryPointData(t)) : (t = ModelManager_1.ModelManager.KuroSdkModel.GetEntryPointUrl(), Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "TryInitPostWebView fail", ["state", e], ["code", r], ["url", t]));
+            e ? (t = Json_1.Json.Parse(t), ModelManager_1.ModelManager.KuroSdkModel.SetEntryPointData(t)) : (t = ModelManager_1.ModelManager.KuroSdkModel.GetEntryPointUrl(), Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "TryInitPostWebView fail", ["state", e], ["code", r], ["url", t]));
             this.V3l = !1
         }))
     }
@@ -734,7 +734,7 @@ class KuroSdkController extends ControllerBase_1.ControllerBase
     {
         return PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn ? PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().GetCommunicationRestrictedAsync(e) : KuroSdkController.cSe ? KuroSdkController.cSe?.CheckPrivilege(3) ? 0 : 1 : Promise.resolve(0)
     }
-    static CA0()
+    static XA0()
     {
         var e;
         Info_1.Info.IsXboxPlatform() && (e = KuroSdkController.CheckPrivilege(4); this.RequestChangeServerXboxPlayOnlyState(!e))
@@ -769,21 +769,21 @@ KuroSdkController.b3a = e =>
 };
 KuroSdkController.A0l = () =>
 {
-    Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "ApplicationHasReactivatedDelegate"), ControllerHolder_1.ControllerHolder.PayItemController.RequestSdkCheckout(2);
+    Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "ApplicationHasReactivatedDelegate"), ControllerHolder_1.ControllerHolder.PayItemController.RequestSdkCheckout(2);
     var e = new PlatformSdkReportData_1.PlatformReportTerminateGame;
     PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().ReportToThirdParty(e)
 };
 KuroSdkController.gXn = () =>
 {
-    Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "AndroidScreenChangeCallBack"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAndroidConfigurationChange);
+    Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "AndroidScreenChangeCallBack"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAndroidConfigurationChange);
     var e = UiLayer_1.UiLayer.UiRootItem?.GetRenderCanvas();
-    e && Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "旋转后LguiCanvasViewPort", ["viewPortX";
+    e && Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "旋转后LguiCanvasViewPort", ["viewPortX";
 e.GetViewportSize().X], ["viewPortY";
 e.GetViewportSize().Y])
 };
 KuroSdkController.h3d = e =>
 {
-    KuroSdkController.CanUseSdk() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "ShowVirtualKeyboard", ["state", e]), Info_1.Info.IsWinGDKPlatform() ? e && UE.KuroStaticXSXLibrary.ShowKeyBoard(e) : UE.KuroSDKStaticLibrary.ShowVirtualKeyboard(e))
+    KuroSdkController.CanUseSdk() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "ShowVirtualKeyboard", ["state", e]), UE.KuroSDKStaticLibrary.ShowVirtualKeyboard(e))
 };
 KuroSdkController.Gro = () =>
 {
@@ -792,7 +792,7 @@ KuroSdkController.Gro = () =>
 KuroSdkController.RefreshMultiPlayerActivity = () =>
 {
     var e, r;
-    Info_1.Info.IsXboxPlatform() && (e = ModelManager_1.ModelManager.PlayerInfoModel.GetId(); e = ControllerHolder_1.ControllerHolder.OnlineController.GetPlayerIdByPlayerSessionId(e.toString()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "RefreshMultiPlayerActivity", ["playerSession", e], ["ModelManager.OnlineModel!.GetIsMyTeam()", ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam()], ["ModelManager.GameModeModel!.IsMulti", ModelManager_1.ModelManager.GameModeModel.IsMulti], ["ModelManager.OnlineModel!.GetGameJoinTypeToPlayStationJoinType()", ModelManager_1.ModelManager.OnlineModel.GetGameJoinTypeToPlayStationJoinType()]); r = ModelManager_1.ModelManager.KuroSdkModel.GetRoomRestriction(), ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam()) && ModelManager_1.ModelManager.GameModeModel.IsMulti && _a.SetMultiPlayerActivity(ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamSize(), ModelManager_1.ModelManager.OnlineModel.TeamMaxSize, e, r)
+    Info_1.Info.IsXboxPlatform() && (e = ModelManager_1.ModelManager.PlayerInfoModel.GetId(); e = ControllerHolder_1.ControllerHolder.OnlineController.GetPlayerIdByPlayerSessionId(e.toString()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "RefreshMultiPlayerActivity", ["playerSession", e], ["ModelManager.OnlineModel!.GetIsMyTeam()", ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam()], ["ModelManager.GameModeModel!.IsMulti", ModelManager_1.ModelManager.GameModeModel.IsMulti], ["ModelManager.OnlineModel!.GetGameJoinTypeToPlayStationJoinType()", ModelManager_1.ModelManager.OnlineModel.GetGameJoinTypeToPlayStationJoinType()]); r = ModelManager_1.ModelManager.KuroSdkModel.GetRoomRestriction(), ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam()) && ModelManager_1.ModelManager.GameModeModel.IsMulti && _a.SetMultiPlayerActivity(ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamSize(), ModelManager_1.ModelManager.OnlineModel.TeamMaxSize, e, r)
 };
 KuroSdkController.kbm = e =>
 {
@@ -807,7 +807,7 @@ KuroSdkController.Hig = r =>
     PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.GetSdkBlockingUser().then(e =>
     {
         e = JSON.stringify(Object.fromEntries(e));
-        EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsResponseSdkBlockingUserData, r, e ?? ""), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "jsonResult", ["jsonResult", e])
+        EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsResponseSdkBlockingUserData, r, e ?? ""), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "jsonResult", ["jsonResult", e])
     })
 };
 KuroSdkController.jig = (r, e) =>
@@ -815,7 +815,7 @@ KuroSdkController.jig = (r, e) =>
     PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.GetTargetRelation(e).then(e =>
     {
         e = JSON.stringify(Object.fromEntries(e));
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "jsonResult", ["jsonResult", e]), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsResponseSdkTargetRelationData, r, e ?? "")
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "jsonResult", ["jsonResult", e]), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsResponseSdkTargetRelationData, r, e ?? "")
     })
 }, KuroSdkController.$ig = (r, e) =>
 {
@@ -855,7 +855,7 @@ KuroSdkController.FWe = () =>
 };
 KuroSdkController.xkt = () =>
 {
-    _a.RequestServerPlayOnlyState(), _a.RequestUpdatePlatformBlockAccount(), _a.RequestWebSign(), _a.CA0(), _a.TryInitIntroductionParam()
+    _a.RequestServerPlayOnlyState(), _a.RequestUpdatePlatformBlockAccount(), _a.RequestWebSign(), _a.XA0(), _a.TryInitIntroductionParam()
 };
 KuroSdkController.lqt = () =>
 {

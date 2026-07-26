@@ -32,6 +32,8 @@ class GameplayCueUIEffect extends GameplayCueBase_1.GameplayCueBase
             case 37:
             case 38:
                 return EventDefine_1.EEventName.CharOnBuffAddUITexture;
+            case 39:
+                return EventDefine_1.EEventName.OnRoverlikeQSkillBuff;
             case 4:
                 return EventDefine_1.EEventName.CharOnBuffAddUIPrefab;
             case 5:

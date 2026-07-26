@@ -59,8 +59,8 @@ class MapModel extends ModelBase_1.ModelBase
         this.rQd = void 0;
         this.LastHighLevelAreaInner = void 0;
         this.hAg = void 0;
-        this.uI0 = void 0;
-        this.Q80 = void 0;
+        this.pI0 = void 0;
+        this.k70 = void 0;
         this.yW1 = new Map;
         this.SW1 = new TrimLru_1.TrimLru(3)
     }
@@ -93,8 +93,8 @@ class MapModel extends ModelBase_1.ModelBase
         this.of1 = new Map;
         this.rQd = new Map;
         this.hAg = new Map;
-        this.uI0 = new Map;
-        this.Q80 = new Map;
+        this.pI0 = new Map;
+        this.k70 = new Map;
         this.InitTeleportMarkQueryCache(), !0
     }
     OnChangeMode()
@@ -127,7 +127,7 @@ class MapModel extends ModelBase_1.ModelBase
         this.CacheEnrichmentAreaWorldMapCircle = void 0;
         this.CacheEnrichmentAreaEntityId = 0;
         this.hAg = void 0;
-        this.uI0 = void 0, !(this.Q80 = void 0)
+        this.pI0 = void 0, !(this.k70 = void 0)
     }
     GetUnlockedTeleportMap()
     {
@@ -256,7 +256,7 @@ class MapModel extends ModelBase_1.ModelBase
             PositionX: t.P5n?.X ?? 0,
             PositionY: t.P5n?.Y ?? 0,
             PositionZ: t.P5n?.Z ?? 0
-        }), MapLogger_1.MapLogger.Debug(63, "标记系统->CacheMapFishingShipMark", ["MarkInfo", t]);
+        }), MapLogger_1.MapLogger.Debug(64, "标记系统->CacheMapFishingShipMark", ["MarkInfo", t]);
         this.TryRecreateShipMark()
     }
     TryRecreateShipMark()
@@ -343,14 +343,14 @@ class MapModel extends ModelBase_1.ModelBase
     {
         if (this.EDi)
         {
-            MapLogger_1.MapLogger.Debug(63, "标记系统->CreateDynamicMark", ["DynamicMarkCreateInfo", r]);
+            MapLogger_1.MapLogger.Debug(64, "标记系统->CreateDynamicMark", ["DynamicMarkCreateInfo", r]);
             let e = this.EDi.get(r.MarkType);
             t = (e || (e = new Map; this.EDi.set(r.MarkType, e)), void 0);
             e.forEach(e =>
             {
                 this.wDi(r) && e.TrackTarget instanceof Vector_1.Vector && r.TrackTarget instanceof Vector_1.Vector && e.TrackTarget.Equality(r.TrackTarget) && (t = e);
                 e.MarkId === r.MarkId && (t = e)
-            }), t && (MapLogger_1.MapLogger.Debug(63, "标记系统->existMarkInfo", ["DynamicMarkCreateInfo", r]); this.RemoveMapMark(t.MarkType, t.MarkId)), e.set(r.MarkId, r);
+            }), t && (MapLogger_1.MapLogger.Debug(64, "标记系统->existMarkInfo", ["DynamicMarkCreateInfo", r]); this.RemoveMapMark(t.MarkType, t.MarkId)), e.set(r.MarkId, r);
             this.TDi?.set(r.MarkId, r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CreateMapMark, r)
         }
     }
@@ -420,7 +420,7 @@ class MapModel extends ModelBase_1.ModelBase
     RemoveMapMark(e, t)
     {
         var r;
-        this.EDi && void 0 !== e && void 0 !== t && (r = this.EDi.get(e)) && (this.RemoveTrackMarkId(t); r = r.delete(t); this.TDi?.delete(t), r) && (MapLogger_1.MapLogger.Debug(63, "标记系统->RemoveMapMark", ["markType", e], ["markId", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RemoveMapMark, e, t))
+        this.EDi && void 0 !== e && void 0 !== t && (r = this.EDi.get(e)) && (this.RemoveTrackMarkId(t); r = r.delete(t); this.TDi?.delete(t), r) && (MapLogger_1.MapLogger.Debug(64, "标记系统->RemoveMapMark", ["markType", e], ["markId", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RemoveMapMark, e, t))
     }
     RemoveMapMarkByType(e)
     {
@@ -453,12 +453,12 @@ class MapModel extends ModelBase_1.ModelBase
     RemoveDynamicMapMark(e)
     {
         var t = this.TDi?.get(e);
-        t ? this.RemoveMapMark(t?.MarkType, t?.MarkId) : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63, "找不到mark id:", ["markId", e])
+        t ? this.RemoveMapMark(t?.MarkType, t?.MarkId) : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 64, "找不到mark id:", ["markId", e])
     }
     UpdateCustomMarkInfo(e, t)
     {
         var r;
-        this.EDi && ((r = this.EDi.get(9)) ? r.get(e).TrackTarget = t : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63, "找不到markId"))
+        this.EDi && ((r = this.EDi.get(9)) ? r.get(e).TrackTarget = t : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 64, "找不到markId"))
     }
     ReplaceCustomMarkIcon(e, t)
     {
@@ -832,8 +832,8 @@ class MapModel extends ModelBase_1.ModelBase
     GetDungeonEntranceConfig(e)
     {
         var t, r;
-        if (!(e.EntranceEntities.length < 1)) return t = e.EntranceEntities[0].DungeonId, void 0 === (r = ConfigManager_1.ConfigManager.WorldMapConfig.GetDungeonConfig(t)) && MapLogger_1.MapLogger.ErrorOnce(e.Id, 63, "世界副本查找入口实体失败->入口副本配置为空", ["副本Id", e.Id], ["entranceDungeonId", t]), r;
-        MapLogger_1.MapLogger.ErrorOnce(e.Id, 63, "世界副本查找入口实体失败->实体列表为空", ["副本Id", e.Id])
+        if (!(e.EntranceEntities.length < 1)) return t = e.EntranceEntities[0].DungeonId, void 0 === (r = ConfigManager_1.ConfigManager.WorldMapConfig.GetDungeonConfig(t)) && MapLogger_1.MapLogger.ErrorOnce(e.Id, 64, "世界副本查找入口实体失败->入口副本配置为空", ["副本Id", e.Id], ["entranceDungeonId", t]), r;
+        MapLogger_1.MapLogger.ErrorOnce(e.Id, 64, "世界副本查找入口实体失败->实体列表为空", ["副本Id", e.Id])
     }
     GetMarkMapConfigId(e, t)
     {
@@ -976,7 +976,7 @@ class MapModel extends ModelBase_1.ModelBase
         if (void 0 === r)
         {
             var a = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(e);
-            if (void 0 === a) return MapLogger_1.MapLogger.ErrorOnce(e, 63, "查询标记追踪目标->目标的标记配置和数据都为空", ["trackTargetMarkId", e], ["targetMarkType", t]), i;
+            if (void 0 === a) return MapLogger_1.MapLogger.ErrorOnce(e, 64, "查询标记追踪目标->目标的标记配置和数据都为空", ["trackTargetMarkId", e], ["targetMarkType", t]), i;
             i = a.EntityConfigId ?? Vector_1.Vector.Create(a.MarkVector)
         }
         else i = r.TrackTarget;
@@ -1004,7 +1004,7 @@ class MapModel extends ModelBase_1.ModelBase
                 });
                 this.SW1.Put(e, r);
                 n = ConfigManager_1.ConfigManager.MapConfig.GetConfigMarkMap().get(e);
-                const d = n ? MapModel.M70(n.MultiMapFloorId, n.ConnetMultiMapFloorId) : 0;
+                const d = n ? MapModel._90(n.MultiMapFloorId, n.ConnetMultiMapFloorId) : 0;
                 f = 0 !== d;
                 s = CommonParamById_1.configCommonParamById.GetIntConfig("SameLayerQuickTransferRange") * MapDefine_1.UNIT;
                 const g = s * s;
@@ -1012,8 +1012,8 @@ class MapModel extends ModelBase_1.ModelBase
                 {
                     if (f)
                     {
-                        var r = e[1] <= g && MapModel.M70(e[0].MultiMapId, e[0].ConnectMultiMapIds) === d ? 0 : 1;
-                        i = t[1] <= g && MapModel.M70(t[0].MultiMapId, t[0].ConnectMultiMapIds) === d ? 0 : 1;
+                        var r = e[1] <= g && MapModel._90(e[0].MultiMapId, e[0].ConnectMultiMapIds) === d ? 0 : 1;
+                        i = t[1] <= g && MapModel._90(t[0].MultiMapId, t[0].ConnectMultiMapIds) === d ? 0 : 1;
                         if (r != i) return r - i
                     }
                     return e[1] - t[1]
@@ -1038,7 +1038,7 @@ class MapModel extends ModelBase_1.ModelBase
             FailedReason: 0
         }
     }
-    static M70(e, t)
+    static _90(e, t)
     {
         return 0 === e && 0 < t.length ? t[0] : e
     }
@@ -1089,41 +1089,41 @@ class MapModel extends ModelBase_1.ModelBase
     }
     InitExtraUiMarkId(e)
     {
-        this.uI0?.set(e, new Set)
+        this.pI0?.set(e, new Set)
     }
     AddExtraUiMarkId(e, t)
     {
-        this.uI0?.has(e) || this.InitExtraUiMarkId(e);
-        this.uI0?.get(e)?.add(t)
+        this.pI0?.has(e) || this.InitExtraUiMarkId(e);
+        this.pI0?.get(e)?.add(t)
     }
     HasExtraUiMarkId(e)
     {
-        return void 0 !== this.uI0?.get(e)
+        return void 0 !== this.pI0?.get(e)
     }
     IsExtraUiMarkId(e, t)
     {
-        return this.uI0?.get(e)?.has(t) ?? !1
+        return this.pI0?.get(e)?.has(t) ?? !1
     }
     ClearExtraUiMarkId(e)
     {
-        this.uI0?.delete(e)
+        this.pI0?.delete(e)
     }
     SetExtraUiTileRange(e, t)
     {
-        this.Q80?.set(e, t)
+        this.k70?.set(e, t)
     }
     ClearExtraUiTileRange(e)
     {
-        this.Q80?.delete(e)
+        this.k70?.delete(e)
     }
     HasExtraUiTileRange(e)
     {
-        return this.Q80?.has(e) ?? !1
+        return this.k70?.has(e) ?? !1
     }
     IsInExtraUiTileRange(e, t)
     {
         var r;
-        e = this.Q80?.get(e);
+        e = this.k70?.get(e);
         return !e || (r = Math.ceil(t.X / MapDefine_1.DETAIL_TILE_REALSIZE); t = Math.ceil(t.Y / MapDefine_1.DETAIL_TILE_REALSIZE), r >= e.MinX && r <= e.MaxX && t >= e.MinY && t <= e.MaxY)
     }
 }

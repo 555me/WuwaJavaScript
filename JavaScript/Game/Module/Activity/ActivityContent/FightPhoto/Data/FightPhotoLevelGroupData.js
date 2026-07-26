@@ -14,13 +14,13 @@ class FightPhotoLevelGroupData
         this.Lo = void 0;
         this.yPd = [];
         this.NAu = 0;
-        this.TD0 = [];
+        this.nx0 = [];
         this.Lo = t
     }
     PushFightPhotoLevel(t)
     {
         this.yPd.push(t);
-        for (const e of t.TargetRoles) this.TD0.includes(e) || this.TD0.push(e)
+        for (const e of t.TargetRoles) this.nx0.includes(e) || this.nx0.push(e)
     }
     get LevelIdList()
     {
@@ -94,12 +94,12 @@ class FightPhotoLevelGroupData
     get TargetRoleName()
     {
         var t, e;
-        return 1 < this.TD0.length ? this.Lo.TargetRoleListName : void 0 === (t = this.TD0[0]) ? "" : (e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t)) ? e.Name : (Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 71, "关卡组拍照目标不存在", ["levelGroupId";
+        return 1 < this.nx0.length ? this.Lo.TargetRoleListName : void 0 === (t = this.nx0[0]) ? "" : (e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t)) ? e.Name : (Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 72, "关卡组拍照目标不存在", ["levelGroupId";
 this.Lo.Id], ["roleId", t]), "")
     }
     get TargetRoleIds()
     {
-        return this.TD0
+        return this.nx0
     }
 }
 exports.FightPhotoLevelGroupData = FightPhotoLevelGroupData;

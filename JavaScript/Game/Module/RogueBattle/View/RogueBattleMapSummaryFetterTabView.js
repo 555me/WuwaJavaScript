@@ -122,7 +122,7 @@ class RogueBattleMapSummaryFettersTabView extends UiTabViewBase_1.UiTabViewBase
         {
             var r = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResBond(h.Id);
             a = r.Rarity;
-            i.get(a)?.push(r.Id), i.get(a) || Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 77, "常驻肉鸽缺少羁绊类型", ["bondId", r.Id], ["type", a])
+            i.get(a)?.push(r.Id), i.get(a) || Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 78, "常驻肉鸽缺少羁绊类型", ["bondId", r.Id], ["type", a])
         }
         var o = new Array;
         for (const g of t)
@@ -149,7 +149,7 @@ class RogueBattleMapSummaryFettersTabView extends UiTabViewBase_1.UiTabViewBase
         var t = ModelManager_1.ModelManager.RogueBattleModel.GetRoleBondDataById(e);
         i = ModelManager_1.ModelManager.RogueBattleModel.GetRoleBondDataById(e);
         t = ConfigManager_1.ConfigManager.RogueBattleConfig.GetBondLvConfigByLv(t.F6n);
-        i ? (t = UE.Color.FromHex(t.LvColor); this.GetText(6).SetColor(t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), "RogueResSynergyLV", i.F6n); this.GetText(14).SetText("" + i.Whc); i = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResBond(e); this.GetText(5).SetColor(t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), i.Name); this.SetTextureByPath(i.Icon; this.GetTexture(4)); this.SetTextureByPath(i.Icon; this.GetTexture(3))) : Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 77, "未找到羁绊", ["bondId", e])
+        i ? (t = UE.Color.FromHex(t.LvColor); this.GetText(6).SetColor(t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), "RogueResSynergyLV", i.F6n); this.GetText(14).SetText("" + i.Whc); i = ConfigManager_1.ConfigManager.RogueBattleConfig.GetRogueResBond(e); this.GetText(5).SetColor(t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), i.Name); this.SetTextureByPath(i.Icon; this.GetTexture(4)); this.SetTextureByPath(i.Icon; this.GetTexture(3))) : Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 78, "未找到羁绊", ["bondId", e])
     }
     Ake(e)
     {

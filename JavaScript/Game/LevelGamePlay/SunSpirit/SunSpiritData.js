@@ -60,7 +60,7 @@ class SunSpiritData
     }
     StopAllAndSetNextSunSpiritState(t; i = !1)
     {
-        !i && 0 === this.nsm.Size && this.ac.IsSameState(t) ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 当前状态和目标状态相同，不执行切换") : (this.StopAllSunSpiritState(); this.SetNextSunSpiritState(t))
+        !i && 0 === this.nsm.Size && this.ac.IsSameState(t) ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 40, "日灵: 当前状态和目标状态相同，不执行切换") : (this.StopAllSunSpiritState(); this.SetNextSunSpiritState(t))
     }
     GetSunSpiritState()
     {

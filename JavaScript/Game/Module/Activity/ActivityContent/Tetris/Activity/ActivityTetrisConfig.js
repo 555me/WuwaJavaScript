@@ -87,7 +87,7 @@ class ActivityTetrisConfig extends ConfigBase_1.ConfigBase
     GetAllGroupByActivityId(e)
     {
         var r = TetrisByActivityId_1.configTetrisByActivityId.GetConfigList(e);
-        if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("Log", 99, "俄罗斯方块配置找不到对应的活动id", ["activityId", e]), [];
+        if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("Log", 100, "俄罗斯方块配置找不到对应的活动id", ["activityId", e]), [];
         var i = new Map;
         for (const s of r) i.has(s.GroupId) || i.set(s.GroupId, []), i.get(s.GroupId).push(s.Id);
         var t, o;
@@ -102,22 +102,22 @@ class ActivityTetrisConfig extends ConfigBase_1.ConfigBase
     GetLevelConfig(e)
     {
         var r = TetrisById_1.configTetrisById.GetConfig(e);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Log", 99, "俄罗斯方块找不到对应关卡配置", ["id", e]), r
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Log", 100, "俄罗斯方块找不到对应关卡配置", ["id", e]), r
     }
     GetGroupLevels(e, r)
     {
         var i = TetrisByActivityIdAndGroupId_1.configTetrisByActivityIdAndGroupId.GetConfigList(e, r);
-        return i || Log_1.Log.CheckError() && Log_1.Log.Error("Log", 99, "俄罗斯方块找不到对应关卡配置", ["activityId", e], ["groupId", r]), i
+        return i || Log_1.Log.CheckError() && Log_1.Log.Error("Log", 100, "俄罗斯方块找不到对应关卡配置", ["activityId", e], ["groupId", r]), i
     }
     GetSetting(e)
     {
         var r = TetrisSettingByKey_1.configTetrisSettingByKey.GetConfig(e);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Log", 99, "俄罗斯方块找不到对应游戏设置", ["key", e]), r
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Log", 100, "俄罗斯方块找不到对应游戏设置", ["key", e]), r
     }
     GetGemConfig(e)
     {
         var r = TetrisGemById_1.configTetrisGemById.GetConfig(e);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Log", 99, "俄罗斯方块找不到对应宝石配置", ["id", e]), r
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Log", 100, "俄罗斯方块找不到对应宝石配置", ["id", e]), r
     }
 }
 exports.ActivityTetrisConfig = ActivityTetrisConfig;

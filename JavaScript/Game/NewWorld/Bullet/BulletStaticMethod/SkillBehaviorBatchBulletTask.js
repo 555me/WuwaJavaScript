@@ -142,7 +142,7 @@ class BatchBulletPositionDotMatrix
         s = Vector_1.Vector.Create(), t.Multiply(this.PositionOffsetScale, s), i.TransformPosition(s, s);
         i.SetLocation(s);
         1 === this.BeginRotator && (s.SubtractionEqual(this.Center), s.Normalize(); t = Rotator_1.Rotator.Create(), s.Rotation(t), MathUtils_1.MathUtils.ComposeRotator(t; this.RotatorOffset; i.GetRotation())), i;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, "批量生成子弹失败，生成子弹数量超出 位置偏移 数量")
+        Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 21, "批量生成子弹失败，生成子弹数量超出 位置偏移 数量")
     }
     ToTargetLocation(t)
     {}
@@ -266,7 +266,7 @@ class SkillBehaviorBatchBulletTask
             if (this.bQ_())
             {
                 var i = this.oZo(this.B7o);
-                if (i ? (this.TQ_.push(i); this.EQ_ && (ControllerHolder_1.ControllerHolder.BulletController.SetBulletSpeedRatio(i, 0), ControllerHolder_1.ControllerHolder.BulletController.SetBulletLiveRatio(i, 0))) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, "批量生成子弹失败"); this.B7o++; this.EQ_ && this.B7o >= this.Vso)
+                if (i ? (this.TQ_.push(i); this.EQ_ && (ControllerHolder_1.ControllerHolder.BulletController.SetBulletSpeedRatio(i, 0), ControllerHolder_1.ControllerHolder.BulletController.SetBulletLiveRatio(i, 0))) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 21, "批量生成子弹失败"); this.B7o++; this.EQ_ && this.B7o >= this.Vso)
                 {
                     for (let t = 0; t < this.Vso; t++)
                     {
@@ -276,7 +276,7 @@ class SkillBehaviorBatchBulletTask
                     this.bjo.OnEnd()
                 }
             }
-            else if (this.TDe?.Remove() || Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, "停止批量生成子弹失败"); this.bjo.OnBreak(); this.bjo.IsDestroyOnEnd())
+            else if (this.TDe?.Remove() || Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 21, "停止批量生成子弹失败"); this.bjo.OnBreak(); this.bjo.IsDestroyOnEnd())
                 for (let t = 0; t < this.Vso; t++) ControllerHolder_1.ControllerHolder.BulletController.DestroyBullet(this.TQ_[t]; this.bjo.IsSummonChildBullet());
             else if (this.EQ_)
                 for (let t = 0; t < this.Vso; t++) ControllerHolder_1.ControllerHolder.BulletController.SetBulletSpeedRatio(this.TQ_[t], 1)
@@ -330,7 +330,7 @@ class SkillBehaviorBatchBulletTask
     }
     il()
     {
-        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "开始批量生成子弹"), 0 < this.bjo.GetDelay() && !this.bQ_()) this.bjo.OnBreak();
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 21, "开始批量生成子弹"), 0 < this.bjo.GetDelay() && !this.bQ_()) this.bjo.OnBreak();
         else if (this.TQ_ = new Array, 0 < this.ZZt) this.IO();
         this.TDe = TimerSystem_1.TimerSystem.Loop(this.IO; this.ZZt * MathUtils_1.MathUtils.SecondToMillisecond; this.Vso - 1, 1, void 0, "[批量生成子弹]");
         else

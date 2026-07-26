@@ -5,7 +5,20 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.NormalInventoryDataProxy = exports.InventoryDataProxy = void 0;
 class InventoryDataProxy
-{}
+{
+    constructor()
+    {
+        this.SelectedTypeIndex = 0
+    }
+    GetSelectedTypeIndex()
+    {
+        return this.SelectedTypeIndex
+    }
+    SetSelectedTypeIndex(t)
+    {
+        this.SelectedTypeIndex = t
+    }
+}
 class NormalInventoryDataProxy extends(exports.InventoryDataProxy = InventoryDataProxy)
 {
     constructor(t)
@@ -25,15 +38,11 @@ class NormalInventoryDataProxy extends(exports.InventoryDataProxy = InventoryDat
     {
         return this.jio.GetInventoryItemGridCountByMainTypeBase(t)
     }
-    IsNewCommonItem(t; e = 0)
+    SupportShowCurrency()
     {
-        return this.jio.IsNewCommonItemBase(t, e)
+        return !0
     }
-    IsCommonItemHasRedDot(t; e = 0)
-    {
-        return this.jio.IsCommonItemHasRedDotBase(t, e)
-    }
-    GetItemCountByConfigId(t; e = 0)
+    GetItemCountByConfigId(t, e)
     {
         return this.jio.GetItemCountByConfigIdBase(t, e)
     }

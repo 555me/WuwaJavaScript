@@ -95,7 +95,7 @@ class UiBehaviorLevelSequence
     AddSequenceStartEvent(e, t)
     {
         let i = this.hcr.get(e);
-        i || (i = new Set; this.hcr.set(e, i)), i.has(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 27, "AddSequenceStartEvent重复添加。") : i.add(t)
+        i || (i = new Set; this.hcr.set(e, i)), i.has(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 28, "AddSequenceStartEvent重复添加。") : i.add(t)
     }
     StopSequenceByKey(e; t = !1; i = !1)
     {
@@ -107,7 +107,7 @@ class UiBehaviorLevelSequence
     }
     PlaySequence(e; t = !1; i = void 0)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 27, "开始PlaySequence", ["Name", e]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 28, "开始PlaySequence", ["Name", e]);
         this.lcr = e;
         this.rcr.PlaySequence(e, t, i)
     }
@@ -125,7 +125,7 @@ class UiBehaviorLevelSequence
     }
     PlaySequencePurely(e; t = !1; i = !1)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 27, "开始PurePlaySequence", ["Name", e]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 28, "开始PurePlaySequence", ["Name", e]);
         this.lcr = e;
         this.rcr?.PlaySequencePurely(e, t, i)
     }

@@ -3,11 +3,11 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
+const TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 Global_1 = require("../Global");
 ControllerHolder_1 = require("../Manager/ControllerHolder");
-class TsAnimNotifyStateCameraStateChange extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateCameraStateChange extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -17,13 +17,15 @@ class TsAnimNotifyStateCameraStateChange extends UE.KuroAnimNotifyState
         this.切人时恢复跟随 = !1
     }
     Constructor()
-    {}
-    K2_NotifyBegin(e, r, t)
+    {
+        super.Constructor()
+    }
+    K2_NotifyBegin(e, t, r)
     {
         e = e.GetOwner();
         return (!this.是否为单客户端 || e instanceof TsBaseCharacter_1.default && Global_1.Global.BaseCharacter === e) && (ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.IsFollowing = this.是否跟随; ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.RestoreFollowingOnChangeRole = this.切人时恢复跟随, !0)
     }
-    K2_NotifyEnd(e, r)
+    K2_NotifyEnd(e, t)
     {
         e = e.GetOwner();
         return (!this.是否为单客户端 || e instanceof TsBaseCharacter_1.default && Global_1.Global.BaseCharacter === e) && (ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.IsFollowing = !0)

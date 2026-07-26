@@ -27,11 +27,11 @@ class CursorController extends UiControllerBase_1.UiControllerBase
     {
         var o;
         r = UE.KuroStaticLibrary.GetSlateApplicationCursorPos();
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 27, "InitMouseByMousePos", ["viewPortMousePosition.X", r.X], ["viewPortMousePosition.Y", r.Y]), (0 < r.X || 0 < r.Y) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 27, "Mouse在屏幕内"); o = UE.KuroStaticLibrary.GetGameViewPort(), UE.KuroStaticLibrary.DoGameViewPortMouseEnter(o, r.X, r.Y))
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 28, "InitMouseByMousePos", ["viewPortMousePosition.X", r.X], ["viewPortMousePosition.Y", r.Y]), (0 < r.X || 0 < r.Y) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 28, "Mouse在屏幕内"); o = UE.KuroStaticLibrary.GetGameViewPort(), UE.KuroStaticLibrary.DoGameViewPortMouseEnter(o, r.X, r.Y))
     }
     static SetWindowCursorStyle()
     {
-        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 27, "SetWindowCursorStyle"), Info_1.Info.IsInKeyBoard())
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 28, "SetWindowCursorStyle"), Info_1.Info.IsInKeyBoard())
         {
             let o = "";
             o = Info_1.Info.IsPlayInEditor ? "Aki/UI/Module/Cursor/SourceResource" : "Aki/Cursor";

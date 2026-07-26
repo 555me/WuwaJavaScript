@@ -27,7 +27,7 @@ class GridAppearAnimationBase
         this.Tick = t =>
         {
             this.OnUpdate(t)
-        }, t || Log_1.Log.CheckError() && Log_1.Log.Error("ScrollViewGrid", 24, "设置错误，gridPreserver为空!");
+        }, t || Log_1.Log.CheckError() && Log_1.Log.Error("ScrollViewGrid", 25, "设置错误，gridPreserver为空!");
         this.GridPreserver = t
     }
     IsGridControlValid()

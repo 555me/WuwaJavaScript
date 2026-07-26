@@ -24,7 +24,7 @@ class LevelEventPlayMontage extends LevelGeneralBase_1.LevelEventBase
         this.gLe = void 0;
         this.zpe = (e, t) =>
         {
-            this.sDe === t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 26, "实体被移除,PlayMontage保底结束", ["PbDataId", t.PbDataId]), EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity; this.zpe) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity; this.zpe); this.FinishExecute(!0))
+            this.sDe === t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 27, "实体被移除,PlayMontage保底结束", ["PbDataId", t.PbDataId]), EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity; this.zpe) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity; this.zpe); this.FinishExecute(!0))
         };
         this.ej_ = () =>
         {
@@ -39,24 +39,24 @@ class LevelEventPlayMontage extends LevelGeneralBase_1.LevelEventBase
     ExecuteNew(e, t)
     {
         if (e)
-            if ("Normal" !== e.ActionMontage.MontageType || StringUtils_1.StringUtils.IsEmpty(e.ActionMontage.Path)) Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "[LevelEventPlayMontage]蒙太奇类型错误或路径为空", ["MontageType", e.ActionMontage.MontageType], ["Path", e.ActionMontage.Path]);
+            if ("Normal" !== e.ActionMontage.MontageType || StringUtils_1.StringUtils.IsEmpty(e.ActionMontage.Path)) Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 51, "[LevelEventPlayMontage]蒙太奇类型错误或路径为空", ["MontageType", e.ActionMontage.MontageType], ["Path", e.ActionMontage.Path]);
         this.FinishExecute(!1);
         else
         {
             if (this.E0 = e.EntityId; this.gLe = e, !this.E0 && 1 === t.Type)
             {
                 e = (EntitySystem_1.EntitySystem.Get(t.EntityId ?? 0)?.GetComponent(1))?.CreatureData.GetPbDataId();
-                if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "[LevelEventPlayMontage] 无法从行为上下文中获取PbDataId", ["EntityId", t.EntityId]), void this.FinishExecute(!1);
+                if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 51, "[LevelEventPlayMontage] 无法从行为上下文中获取PbDataId", ["EntityId", t.EntityId]), void this.FinishExecute(!1);
                 this.E0 = e
             }
             this.E0 ? (this.sDe = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.E0); this.sDe?.Entity?.IsInit ? this.zCa() : WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId("LevelEventPlayMontage.ExecuteNew"; this.E0; e =>
             {
-                e ? this.zCa() : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 50, "[LevelEventPlayMontage] 等待实体加载超时", ["PbDataId";
+                e ? this.zCa() : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 51, "[LevelEventPlayMontage] 等待实体加载超时", ["PbDataId";
 this.E0], ["Timeout", DEFAULT_WAIT_ENTITY_TIMEOUT]); this.FinishExecute(!1))
-            }, DEFAULT_WAIT_ENTITY_TIMEOUT, !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "[LevelEventPlayMontage] 无法获取执行Montage的实体", ["PbDataId";
+            }, DEFAULT_WAIT_ENTITY_TIMEOUT, !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 51, "[LevelEventPlayMontage] 无法获取执行Montage的实体", ["PbDataId";
 this.E0]); this.FinishExecute(!1))
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "[LevelEventPlayMontage]关卡事件参数为空");
+        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 51, "[LevelEventPlayMontage]关卡事件参数为空");
         this.FinishExecute(!1)
     }
     zCa()
@@ -86,7 +86,7 @@ this.E0], ["Name", e.Owner.GetName()]); this.FinishExecute(!0)) : (e = this.sDe.
             IsLoop: !i,
             Duration: this.gLe.Duration,
             OnEndCallback: this.ej_
-        }))) : this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "播放蒙太奇时找不到Entity", ["PbDataId";
+        }))) : this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 51, "播放蒙太奇时找不到Entity", ["PbDataId";
 this.E0]); this.FinishExecute(!1))
     }
 }

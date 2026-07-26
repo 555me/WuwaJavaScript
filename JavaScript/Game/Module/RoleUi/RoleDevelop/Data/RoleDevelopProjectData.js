@@ -142,9 +142,9 @@ class RoleDevelopProjectData extends RoleDevelopProjectBaseData_1.RoleDevelopPro
         o = e.GetWeaponLevel();
         e = e.GetWeaponExp();
         for (let e = o; e < a; e++) r += t.GetLevelExp(e);
-        return r = r + this.Z4p() - e
+        return r = r + this.oVp() - e
     }
-    Z4p()
+    oVp()
     {
         var e = this.DevelopRoleData;
         r = e.GetWeaponInstance();
@@ -218,7 +218,7 @@ class RoleDevelopProjectData extends RoleDevelopProjectBaseData_1.RoleDevelopPro
         e = this.GetCultivateProject();
         t = e.PrefectSkillLevel ?? [];
         a = ConfigManager_1.ConfigManager.RoleDevConfig.GetCanLevelUpSkillNodeIndexList();
-        if (a.length !== t.length) return Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 97, "LevelUpSkillNodeIndexList长度与PrefectSkillLevel长度不一致"), [];
+        if (a.length !== t.length) return Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 98, "LevelUpSkillNodeIndexList长度与PrefectSkillLevel长度不一致"), [];
         var o = [];
         i = [];
         l = [];
@@ -264,11 +264,11 @@ class RoleDevelopProjectData extends RoleDevelopProjectBaseData_1.RoleDevelopPro
             var t = i.SkillNodeId;
             a = r ? ModelManager_1.ModelManager.RoleModel.GetRoleSkillTreeNodeLevel(this.Id, t) : i.CurrentLevel;
             o = i.TargetLevel;
-            this.fo0(t, a, o, e)
+            this.yo0(t, a, o, e)
         }
         return Array.from(e.values())
     }
-    fo0(r, t, a, o)
+    yo0(r, t, a, o)
     {
         if (!(a - t <= 0))
             for (let e = t + 1; e <= a; e++)

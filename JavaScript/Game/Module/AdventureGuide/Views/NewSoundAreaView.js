@@ -47,29 +47,29 @@ class NewSoundAreaView extends UiTabViewBase_1.UiTabViewBase
         super(...arguments);
         this.$8i = void 0;
         this.r8e = void 0;
-        this.zE0 = void 0;
+        this.oI0 = void 0;
         this.Scg = [];
         this.s8e = [];
         this.a8e = 4;
         this.H6e = void 0;
         this.ODu = void 0;
         this.qDu = void 0;
-        this.JE0 = void 0;
+        this.nI0 = void 0;
         this.GDu = 0;
-        this.ZE0 = 0;
-        this.eI0 = new Array;
+        this.sI0 = 0;
+        this.aI0 = new Array;
         this.l8e = void 0;
         this._8e = void 0;
         this.u8e = 0;
         this.t5e = 0;
         this.i7i = new Array;
         this.Anl = !1;
-        this.Ke0 = !1;
-        this.wG0 = !1;
-        this.Qe0 = void 0;
-        this.Xe0 = void 0;
+        this.ze0 = !1;
+        this.DO0 = !1;
+        this.Je0 = void 0;
+        this.Ze0 = void 0;
         this.A$f = void 0;
-        this.Ye0 = void 0;
+        this.et0 = void 0;
         this.si_ = t =>
         {
             if (this.s8e)
@@ -77,8 +77,8 @@ class NewSoundAreaView extends UiTabViewBase_1.UiTabViewBase
         };
         this.S9d = () =>
         {
-            this.Ke0 && this.r8e?.RefreshProxyDirectly(0);
-            this.Ye0?.RefreshView(!0);
+            this.ze0 && this.r8e?.RefreshProxyDirectly(0);
+            this.et0?.RefreshView(!0);
             this.a8e !== ROLE_DEVELOP_TYPE && this.p8e()
         };
         this.FDu = e => new OneTextTitleItem_1.OneTextTitleItem(e);
@@ -88,8 +88,8 @@ class NewSoundAreaView extends UiTabViewBase_1.UiTabViewBase
         {
             return new NewSoundSuitDropDownItem_1.NewSoundSuitDropDownItem(e)
         };
-        this.tI0 = e => new NewSoundSuitDropDownTitle_1.WeaponTitleItem(e);
-        this.iI0 = e => new NewSoundSuitDropDownItem_1.NewSoundWeaponDropDownItem(e);
+        this.hI0 = e => new NewSoundSuitDropDownTitle_1.WeaponTitleItem(e);
+        this.lI0 = e => new NewSoundSuitDropDownItem_1.NewSoundWeaponDropDownItem(e);
         this.Wid = e =>
         {
             ModelManager_1.ModelManager.AdventureGuideModel.CurrentShowLevel = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.NewSoundAreaRefreshReward, e);
@@ -118,17 +118,17 @@ class NewSoundAreaView extends UiTabViewBase_1.UiTabViewBase
         {
             return Number(e)
         };
-        this.rI0 = e =>
+        this._I0 = e =>
         {
-            this.ZE0 = e;
-            this.oI0();
+            this.sI0 = e;
+            this.uI0();
             this._8e?.GetCurrentSequence() ? this._8e?.ReplaySequenceByKey("Switch") : this._8e?.PlayLevelSequenceByName("Switch")
         };
-        this.nI0 = (e, t) =>
+        this.cI0 = (e, t) =>
         {
-            this.rI0(t)
+            this._I0(t)
         };
-        this.sI0 = e => Number(e);
+        this.dI0 = e => Number(e);
         this.gjg = (e, t) =>
         {
             var i = [];
@@ -138,9 +138,9 @@ class NewSoundAreaView extends UiTabViewBase_1.UiTabViewBase
                 s.Area !== e ? !s.IsVisible && "" === s.TabTextId || i.push(o) : !(s.IsVisible = t) && "" === s.TabTextId || i.push(o)
             }
             var r = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(i);
-            this.zE0?.RefreshByData(r)
+            this.oI0?.RefreshByData(r)
         };
-        this.APv = !1;
+        this.c8v = !1;
         this.f8e = () =>
         {
             UiManager_1.UiManager.OpenView("LordGymChallengeRecordView")
@@ -167,18 +167,18 @@ this.f8e]]
         this._8e?.Clear();
         this._8e = void 0;
         this.qDu?.Destroy();
-        this.JE0?.Destroy();
+        this.nI0?.Destroy();
         this.ODu?.Destroy(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleDevTargetRoleIdChange; this.S9d)
     }
     async OnBeforeStartAsync()
     {
         var e = [];
-        t = (this.ODu = new CommonDropDown_1.CommonDropDown(this.GetItem(15); this.NDu; this.FDu), e.push(this.ODu.Init()); this.qDu = new CommonDropDown_1.CommonDropDown(this.GetItem(27); this.jDu; this.VDu), e.push(this.qDu.Init()); this.JE0 = new CommonDropDown_1.CommonDropDown(this.GetItem(32); this.iI0; this.tI0), e.push(this.JE0.Init()); this.A$f = new RegressPanel, e.push(this.A$f.CreateByActorAsync(this.GetItem(29).GetOwner())); this.Ye0 = new RoleDevelopOverviewPanel_1.RoleDevelopOverviewPanel, e.push(this.Ye0.CreateByActorAsync(this.GetItem(31).GetOwner())), AdventureGuideController_1.AdventureGuideController.GetPlayerType());
+        t = (this.ODu = new CommonDropDown_1.CommonDropDown(this.GetItem(15); this.NDu; this.FDu), e.push(this.ODu.Init()); this.qDu = new CommonDropDown_1.CommonDropDown(this.GetItem(27); this.jDu; this.VDu), e.push(this.qDu.Init()); this.nI0 = new CommonDropDown_1.CommonDropDown(this.GetItem(32); this.lI0; this.hI0), e.push(this.nI0.Init()); this.A$f = new RegressPanel, e.push(this.A$f.CreateByActorAsync(this.GetItem(29).GetOwner())); this.et0 = new RoleDevelopOverviewPanel_1.RoleDevelopOverviewPanel, e.push(this.et0.CreateByActorAsync(this.GetItem(31).GetOwner())), AdventureGuideController_1.AdventureGuideController.GetPlayerType());
         (t.includes(2) || t.includes(1)) && e.push(ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.NewTrialRoleGetNightmarePhantomInstInfoRequest()), await Promise.all(e)
     }
     OnStart()
     {
-        this.Qe0 = (e, t) =>
+        this.Je0 = (e, t) =>
         {
             if (6 === this.a8e || 62 === this.a8e)
             {
@@ -187,12 +187,12 @@ this.f8e]]
             }
             var s, r;
             this.a8e = e;
-            this.wG0 = !0;
-            e === ROLE_DEVELOP_TYPE ? (this.A$f?.SetUiActive(!1); this.GDu = 0; this.QDu(); this.H6e?.SetToggleState(0, !1); this.H6e = t; this.RefreshDungeonType(); this.GetItem(26)?.SetUIActive(!1); this.GetItem(31)?.SetUIActive(!0); this.Ye0?.RefreshView(); this.GetItem(16)?.SetUIActive(!1); this._8e?.GetCurrentSequence() ? this._8e?.ReplaySequenceByKey("Switch") : this._8e?.PlayLevelSequenceByName("Switch")) : (this.GetItem(31)?.SetUIActive(!1); i = AdventureGuideController_1.AdventureGuideController.GetPlayerType(); this.A$f?.SetUiActive((i.includes(2) || i.includes(1)) && 22 === this.a8e); i = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetSecondaryGuideDataConf(e); this.GDu = i?.DropDownTypeId ?? 0; this.QDu(); this.H6e?.SetToggleState(0, !1); this.H6e = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AdventureHelpBtn, i.HelpGroupId); this.t5e = i.HelpGroupId; this.RefreshDungeonType(), 2 !== this.GDu && 3 !== this.GDu && this.p8e(); 1 === this.GDu ? this.Wid(ModelManager_1.ModelManager.AdventureGuideModel.CurrentShowLevel) : 2 === this.GDu ? (ModelManager_1.ModelManager.AdventureGuideModel.HandleShowNightMareParam && (ModelManager_1.ModelManager.AdventureGuideModel.CurrentSelectSuitIndex = 0; this.qDu?.SetSelectedIndex(0)); this.Qid(ModelManager_1.ModelManager.AdventureGuideModel.CurrentSelectSuitIndex)) : 3 === this.GDu && this.rI0(this.ZE0); this._8e?.GetCurrentSequence() ? this._8e?.ReplaySequenceByKey("Switch") : this._8e?.PlayLevelSequenceByName("Switch"), (e = ActivityDoubleRewardController_1.ActivityDoubleRewardController.GetAdventureUpActivity(this.a8e)) ? (this.GetItem(16).SetUIActive(!0); t = e.GetNumTxtAndParam(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(23), 0 < t[1] ? "Reward_doubling_tips" : "Reward_doubling_end_tips", t[1], t[2]); this.GetText(17).SetUIActive(!1)) : ([i, e, t, s, r] = ModelManager_1.ModelManager.ActivityRegressModel.GetDetectionDoubleDropTuple(this.a8e), i && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(17), s, e, t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(23), r); this.GetText(17).SetUIActive(!0)); this.GetItem(16).SetUIActive(i)))
+            this.DO0 = !0;
+            e === ROLE_DEVELOP_TYPE ? (this.A$f?.SetUiActive(!1); this.GDu = 0; this.QDu(); this.H6e?.SetToggleState(0, !1); this.H6e = t; this.RefreshDungeonType(); this.GetItem(26)?.SetUIActive(!1); this.GetItem(31)?.SetUIActive(!0); this.et0?.RefreshView(); this.GetItem(16)?.SetUIActive(!1); this._8e?.GetCurrentSequence() ? this._8e?.ReplaySequenceByKey("Switch") : this._8e?.PlayLevelSequenceByName("Switch")) : (this.GetItem(31)?.SetUIActive(!1); i = AdventureGuideController_1.AdventureGuideController.GetPlayerType(); this.A$f?.SetUiActive((i.includes(2) || i.includes(1)) && 22 === this.a8e); i = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetSecondaryGuideDataConf(e); this.GDu = i?.DropDownTypeId ?? 0; this.QDu(); this.H6e?.SetToggleState(0, !1); this.H6e = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AdventureHelpBtn, i.HelpGroupId); this.t5e = i.HelpGroupId; this.RefreshDungeonType(), 2 !== this.GDu && 3 !== this.GDu && this.p8e(); 1 === this.GDu ? this.Wid(ModelManager_1.ModelManager.AdventureGuideModel.CurrentShowLevel) : 2 === this.GDu ? (ModelManager_1.ModelManager.AdventureGuideModel.HandleShowNightMareParam && (ModelManager_1.ModelManager.AdventureGuideModel.CurrentSelectSuitIndex = 0; this.qDu?.SetSelectedIndex(0)); this.Qid(ModelManager_1.ModelManager.AdventureGuideModel.CurrentSelectSuitIndex)) : 3 === this.GDu && this._I0(this.sI0); this._8e?.GetCurrentSequence() ? this._8e?.ReplaySequenceByKey("Switch") : this._8e?.PlayLevelSequenceByName("Switch"), (e = ActivityDoubleRewardController_1.ActivityDoubleRewardController.GetAdventureUpActivity(this.a8e)) ? (this.GetItem(16).SetUIActive(!0); t = e.GetNumTxtAndParam(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(23), 0 < t[1] ? "Reward_doubling_tips" : "Reward_doubling_end_tips", t[1], t[2]); this.GetText(17).SetUIActive(!1)) : ([i, e, t, s, r] = ModelManager_1.ModelManager.ActivityRegressModel.GetDetectionDoubleDropTuple(this.a8e), i && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(17), s, e, t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(23), r); this.GetText(17).SetUIActive(!0)); this.GetItem(16).SetUIActive(i)))
         };
-        this.Xe0 = e => this.a8e !== e;
+        this.Ze0 = e => this.a8e !== e;
         this.r8e = new MultiTemplateScrollView_1.MultiTemplateScrollView(this.GetMultiTemplateScrollViewComponent(1));
-        this.zE0 = new MultiTemplateScrollView_1.MultiTemplateScrollView(this.GetMultiTemplateScrollViewComponent(24)), ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupArray().forEach(e =>
+        this.oI0 = new MultiTemplateScrollView_1.MultiTemplateScrollView(this.GetMultiTemplateScrollViewComponent(24)), ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupArray().forEach(e =>
         {
             this.i7i.push(e.Id)
         });
@@ -203,13 +203,13 @@ this.f8e]]
         this.qDu.InitScroll(this.i7i; this.WDu; this.i7i.indexOf(ModelManager_1.ModelManager.AdventureGuideModel.CurrentSelectSuitIndex), !1);
         ConfigManager_1.ConfigManager.MappingConfig.GetWeaponConfList()?.forEach(e =>
         {
-            this.eI0.push(e.Value)
+            this.aI0.push(e.Value)
         });
-        this.eI0.sort((e, t) => e - t);
-        this.eI0.unshift(0);
-        this.JE0.SetOnSelectCall(this.nI0);
-        this.JE0.SetShowType(0);
-        this.JE0.InitScroll(this.eI0; this.sI0, 0, !1);
+        this.aI0.sort((e, t) => e - t);
+        this.aI0.unshift(0);
+        this.nI0.SetOnSelectCall(this.cI0);
+        this.nI0.SetShowType(0);
+        this.nI0.InitScroll(this.aI0; this.dI0, 0, !1);
         this.u8e = ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel - 1;
         var t = [];
         for (let e = AdventureDefine_1.WORLD_LEVEL_MIN; e <= AdventureDefine_1.WORLD_LEVEL_MAX; e++) t.push(e);
@@ -232,7 +232,7 @@ this.f8e]]
     wnl()
     {
         var e;
-        this.Anl && (this.Anl = !1; e = this.zE0?.GetProxyByGridIndex(0)) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForViewByRootItem(e.GetRootItem(), "Group3", !0)
+        this.Anl && (this.Anl = !1; e = this.oI0?.GetProxyByGridIndex(0)) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForViewByRootItem(e.GetRootItem(), "Group3", !0)
     }
     p8e()
     {
@@ -258,13 +258,13 @@ this.f8e]]
             for (let e = 0; e < t; e++) 29 === r[e]?.Conf?.Secondary && 0 === h || ((i = new NewSoundDetectItem_1.NewSoundDetectItemData).DetectRecordData = r[e]; i.TracingList = n, (s = new AdventureDefine_1.NewSoundDetectTabItemData).Dungeon = i, o.push(new NewSoundDetectTabItem_1.NewSoundDetectTabItemDungeonData(s)));
             const a = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(o);
             a.ScrollToGridIndex = 0;
-            this.zE0?.RefreshByData(a);
+            this.oI0?.RefreshByData(a);
             this.wnl()
         }
         else
         {
             const a = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext([]);
-            void this.zE0?.RefreshByData(a)
+            void this.oI0?.RefreshByData(a)
         }
     }
     lY1(e)
@@ -320,11 +320,11 @@ this.f8e]]
         this.Scg = Array.from(t.values()).sort((e, t) => t.Data.Sort - e.Data.Sort);
         e = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.Scg);
         e.ScrollToGridIndex = 0;
-        this.zE0?.RefreshByData(e)
+        this.oI0?.RefreshByData(e)
     }
     OnBeforeShow()
     {
-        this.APv || (this.iw1(); this.APv = !0);
+        this.c8v || (this.iw1(); this.c8v = !0);
         this.l8e?.PlayLevelSequenceByName("Start"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AdventureHelpBtn; this.t5e)
     }
     iw1()
@@ -336,7 +336,7 @@ this.f8e]]
         s = "NewSoundAreaView" === i && ModelManager_1.ModelManager.FunctionModel.IsOpen(10097);
         let r = void 0;
         o = 0;
-        var t = (r = t ? e?.OpenParam : this.wG0 ? this.a8e : s ? ROLE_DEVELOP_TYPE : 4) === ROLE_DEVELOP_TYPE;
+        var t = (r = t ? e?.OpenParam : this.DO0 ? this.a8e : s ? ROLE_DEVELOP_TYPE : 4) === ROLE_DEVELOP_TYPE;
         h = (t || void 0 === r || 0 <= (e = this.s8e.indexOf(Number(r))) && (o = e); this.s8e.length);
         n = new Array;
         for (let e = 0; e < h; e++)
@@ -347,18 +347,18 @@ this.f8e]]
                 TypeId: this.s8e[e]
             }, n.push(a))
         }
-        this.ze0(n, o, t), "NewSoundAreaView" === i && (s = ModelManager_1.ModelManager.RedDotModel.GetRedDot("AdventureNewSoundAreaTab")) && s.IsRedDotActive() && AdventureGuideController_1.AdventureGuideController.RecordAdventureNewSoundAreaTabClick()
+        this.tt0(n, o, t), "NewSoundAreaView" === i && (s = ModelManager_1.ModelManager.RedDotModel.GetRedDot("AdventureNewSoundAreaTab")) && s.IsRedDotActive() && AdventureGuideController_1.AdventureGuideController.RecordAdventureNewSoundAreaTabClick()
     }
-    ze0(e, t, i)
+    tt0(e, t, i)
     {
         var s = [];
         let r = t;
         var t = this.GetViewName();
-        this.Ke0 = "NewSoundAreaView" === t && ModelManager_1.ModelManager.FunctionModel.IsOpen(10097);
-        this.Ke0 && (t = {
+        this.ze0 = "NewSoundAreaView" === t && ModelManager_1.ModelManager.FunctionModel.IsOpen(10097);
+        this.ze0 && (t = {
             TypeId: ROLE_DEVELOP_TYPE
-        }, s.push(new RoleDevelopTabItem_1.RoleDevelopTabItemData(t; this.Qe0; this.Xe0)), i || r++);
-        for (const h of e) s.push(new NewSoundTypeItem_1.NewSoundTypeItemGridData(h; this.Qe0; this.Xe0));
+        }, s.push(new RoleDevelopTabItem_1.RoleDevelopTabItemData(t; this.Je0; this.Ze0)), i || r++);
+        for (const h of e) s.push(new NewSoundTypeItem_1.NewSoundTypeItemGridData(h; this.Je0; this.Ze0));
         t = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(s);
         t.ScrollToGridIndex = r;
         this.r8e.RefreshByData(t);
@@ -487,11 +487,11 @@ this.f8e]]
     }
     GetGuideUiItemAndUiItemForShowEx(e)
     {
-        if (1 !== e.length || isNaN(Number(e[0]))) Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 53, "聚焦引导extraParam项配置有误", ["configParams", e]);
+        if (1 !== e.length || isNaN(Number(e[0]))) Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 54, "聚焦引导extraParam项配置有误", ["configParams", e]);
         else
         {
             e = Number(e[0]);
-            if (0 === e) return (t = this.zE0?.GetProxyByGridIndex(0)) && (t = t.GetRootItem()) ? [t, t] : void 0;
+            if (0 === e) return (t = this.oI0?.GetProxyByGridIndex(0)) && (t = t.GetRootItem()) ? [t, t] : void 0;
             var t = this.s8e.indexOf(e);
             if (0 <= t)
             {
@@ -507,9 +507,9 @@ this.f8e]]
     QDu()
     {
         var e, t;
-        0 === this.GDu ? this.GetItem(19).SetUIActive(!1) : (this.GetItem(19).SetUIActive(!0); this.GetItem(15)?.SetUIActive(1 === this.GDu); e = 2 === this.GDu; t = 3 === this.GDu, e && this.Vav(); this.qDu?.GetRootItem().SetUIActive(e); this.JE0?.GetRootItem().SetUIActive(t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(28), ConfigManager_1.ConfigManager.AdventureModuleConfig.GetDropDownConfig(this.GDu)?.Text ?? ""))
+        0 === this.GDu ? this.GetItem(19).SetUIActive(!1) : (this.GetItem(19).SetUIActive(!0); this.GetItem(15)?.SetUIActive(1 === this.GDu); e = 2 === this.GDu; t = 3 === this.GDu, e && this.glv(); this.qDu?.GetRootItem().SetUIActive(e); this.nI0?.GetRootItem().SetUIActive(t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(28), ConfigManager_1.ConfigManager.AdventureModuleConfig.GetDropDownConfig(this.GDu)?.Text ?? ""))
     }
-    Vav()
+    glv()
     {
         var [, e] = ModelManager_1.ModelManager.AdventureGuideModel.GetCanShowDungeonRecordsByType(this.a8e);
         const t = new Set;
@@ -530,12 +530,12 @@ this.f8e]]
         e ? this.lY1(i) : this._Y1(i);
         this.$8i = void 0
     }
-    oI0()
+    uI0()
     {
         var [e, t] = ModelManager_1.ModelManager.AdventureGuideModel.GetCanShowDungeonRecordsByType(this.a8e);
         let i = [];
-        if (this.ZE0)
-            for (const s of t) s.Conf.WeaponFetterGroup.includes(this.ZE0) && i.push(s);
+        if (this.sI0)
+            for (const s of t) s.Conf.WeaponFetterGroup.includes(this.sI0) && i.push(s);
         else i = t;
         e ? this.lY1(i) : this._Y1(i);
         this.$8i = void 0

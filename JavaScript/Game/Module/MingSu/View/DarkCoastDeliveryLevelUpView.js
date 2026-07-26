@@ -31,7 +31,7 @@ this.Jvt]]
     {
         var e;
         i = this.OpenParam;
-        void 0 === i ? Log_1.Log.CheckError() && Log_1.Log.Error("MingSuTi", 58, "DarkCoastDeliveryLevelUpView 无效输入") : (this.EQa = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3); this.IQa); e = i.GetLevelDataList(), await this.EQa.RefreshByDataAsync(e); e = i.GetLevelTexture(i.PreLevel); i = i.GetLevelTexture(i.CurLevel); this.SetTextureShowUntilLoaded(e; this.GetTexture(1)); this.SetTextureShowUntilLoaded(i; this.GetTexture(2)))
+        void 0 === i ? Log_1.Log.CheckError() && Log_1.Log.Error("MingSuTi", 59, "DarkCoastDeliveryLevelUpView 无效输入") : (this.EQa = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3); this.IQa); e = i.GetLevelDataList(), await this.EQa.RefreshByDataAsync(e); e = i.GetLevelTexture(i.PreLevel); i = i.GetLevelTexture(i.CurLevel); this.SetTextureShowUntilLoaded(e; this.GetTexture(1)); this.SetTextureShowUntilLoaded(i; this.GetTexture(2)))
     }
 }
 exports.DarkCoastDeliveryLevelUpView = DarkCoastDeliveryLevelUpView;

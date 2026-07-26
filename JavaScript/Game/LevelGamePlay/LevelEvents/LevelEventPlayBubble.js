@@ -26,7 +26,7 @@ class LevelEventPlayBubble extends LevelGeneralBase_1.LevelEventBase
                 var l = (EntitySystem_1.EntitySystem.Get(e ?? 0)?.GetComponent(1))?.CreatureData.GetCreatureDataId();
                 l && (r = this.Cig(l, t.Flow))
             }
-            r ? (ControllerHolder_1.ControllerHolder.DynamicFlowController.AddDynamicFlow(r); this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "添加动态冒泡失败,无法创建动态冒泡数据", ["EntityId", t.EntityId], ["FlowId", t.Flow.FlowId], ["FlowName", t.Flow.FlowListName], ["State", t.Flow.StateId], ["ContextType", o.Type]); this.FinishExecute(!1))
+            r ? (ControllerHolder_1.ControllerHolder.DynamicFlowController.AddDynamicFlow(r); this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 51, "添加动态冒泡失败,无法创建动态冒泡数据", ["EntityId", t.EntityId], ["FlowId", t.Flow.FlowId], ["FlowName", t.Flow.FlowListName], ["State", t.Flow.StateId], ["ContextType", o.Type]); this.FinishExecute(!1))
         }
         else this.FinishExecute(!1)
     }

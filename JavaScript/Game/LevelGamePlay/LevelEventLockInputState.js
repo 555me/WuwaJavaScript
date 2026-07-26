@@ -4,7 +4,9 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.LevelEventLockInputState = void 0;
-const InputDistributeDefine_1 = require("../Ui/InputDistribute/InputDistributeDefine");
+const EventDefine_1 = require("../Common/Event/EventDefine");
+EventSystem_1 = require("../Common/Event/EventSystem");
+InputDistributeDefine_1 = require("../Ui/InputDistribute/InputDistributeDefine");
 class LevelEventLockInputState
 {
     static get RealLockInput()
@@ -13,14 +15,16 @@ class LevelEventLockInputState
     }
     static Lock(t)
     {
+        var e = !this.CLe;
         this.CLe = !0;
-        this.InputTagNames = t
+        this.InputTagNames = t, e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLevelInputLockChanged, !0)
     }
     static Unlock()
     {
+        var t = this.CLe;
         this.CLe = !1;
         this.InputLimitEsc = !1;
-        this.InputTagNames = []
+        this.InputTagNames = [], t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLevelInputLockChanged, !1)
     }
     static IsLockInput()
     {

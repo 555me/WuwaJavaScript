@@ -34,11 +34,11 @@ class SkillMessageController extends ControllerBase_1.ControllerBase
     }
     static OnInit()
     {
-        return Net_1.Net.Register(25844, SkillMessageController.sCc), !0
+        return Net_1.Net.Register(24054, SkillMessageController.sCc), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(25844), SkillMessageController.UIt.clear(), !0
+        return Net_1.Net.UnRegister(24054), SkillMessageController.UIt.clear(), !0
     }
     static PreUseSkillNotify(e, o)
     {
@@ -78,7 +78,7 @@ class SkillMessageController extends ControllerBase_1.ControllerBase
         n.dVn.EVn = i;
         n.Qh1 = e.BattleContext?.BattleFlags.map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e)) ?? [];
         const C = e.FightStateHandle;
-        return C && (n.dVn.mVn = l.FightStateComp?.GetFightState() ?? 0), CombatMessage_1.CombatNet.Call(18258, o, n; e =>
+        return C && (n.dVn.mVn = l.FightStateComp?.GetFightState() ?? 0), CombatMessage_1.CombatNet.Call(17540, o, n; e =>
         {
             o.IsEnd || (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? C && l.FightStateComp?.ConfirmState(C) : (CombatLog_1.CombatLog.Info("Skill", o, "技能释放服务器拒绝，技能终止", ["技能Id", e.dVn?.r5n]), l.EndSkill(MathUtils_1.MathUtils.LongToNumber(e.dVn.r5n), "SkillMessageController.UseSkillRequest")))
         }, _, c), !0
@@ -86,7 +86,7 @@ class SkillMessageController extends ControllerBase_1.ControllerBase
     static EndSkillRequest(e, o, t)
     {
         var l;
-        return e ? ((l = Protocol_1.Aki.Protocol.ne_.create()).dVn = Protocol_1.Aki.Protocol.W3s.create(); l.dVn.r5n = o; l.dVn.J8n = Time_1.Time.NowSeconds; l.x9n = t.Reason; l.WSl = Protocol_1.Aki.Protocol.WSl.create(); l.WSl.F4n = t.EntityId; l.WSl.r5n = t.SkillId; l.WSl.Mjn = t.BulletId, CombatMessage_1.CombatNet.Send(27644, e, l), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("MultiplayerCombat", 14, "[CreatureController.EndSkillRequest] entityId无效。", ["EntityId", void 0]), !1)
+        return e ? ((l = Protocol_1.Aki.Protocol.ne_.create()).dVn = Protocol_1.Aki.Protocol.W3s.create(); l.dVn.r5n = o; l.dVn.J8n = Time_1.Time.NowSeconds; l.x9n = t.Reason; l.WSl = Protocol_1.Aki.Protocol.WSl.create(); l.WSl.F4n = t.EntityId; l.WSl.r5n = t.SkillId; l.WSl.Mjn = t.BulletId, CombatMessage_1.CombatNet.Send(20417, e, l), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("MultiplayerCombat", 14, "[CreatureController.EndSkillRequest] entityId无效。", ["EntityId", void 0]), !1)
     }
     static MontageRequest(o, e, t, l, r; a = 1; s = ""; i = 0; _ = void 0; c = void 0)
     {
@@ -103,7 +103,7 @@ class SkillMessageController extends ControllerBase_1.ControllerBase
         l.SVn = i;
         e = Protocol_1.Aki.Protocol.w3n.create();
         e.dVn = t;
-        e.pVn = l, CombatMessage_1.CombatNet.Call(17842, o, e; e =>
+        e.pVn = l, CombatMessage_1.CombatNet.Call(16541, o, e; e =>
         {
             if (!o.IsEnd) switch (e.Q4n)
             {
@@ -120,21 +120,21 @@ class SkillMessageController extends ControllerBase_1.ControllerBase
         var s = Protocol_1.Aki.Protocol.Pe_.create();
         s.yVn = l;
         s.lVn = t;
-        s.r5n = o, CombatMessage_1.CombatNet.Send(26668, e, Protocol_1.Aki.Protocol.Pe_.create(s), r, a)
+        s.r5n = o, CombatMessage_1.CombatNet.Send(29839, e, Protocol_1.Aki.Protocol.Pe_.create(s), r, a)
     }
     static PassiveSkillAddRequest(e, o; t = void 0)
     {
         CombatLog_1.CombatLog.Info("Skill", e, "添加被动Request", ["被动技能Id", o]);
         var l = Protocol_1.Aki.Protocol.Be_.create();
         r = (l.IVn = MathUtils_1.MathUtils.NumberToLong(o); l.TVn = e.GetComponent(0).GetCreatureDataId(), ModelManager_1.ModelManager.CombatMessageModel.GenMessageId());
-        return 0n === t && CombatLog_1.CombatLog.Error("Message", e, "请求服务器添加被动技能时，发送的PreMessageId无效", ["entity", e], ["skillId", o], ["preCombatMessageId", t], ["combatMessageId", r]), CombatMessage_1.CombatNet.Send(15020, e, Protocol_1.Aki.Protocol.Be_.create(l), t, r), r
+        return 0n === t && CombatLog_1.CombatLog.Error("Message", e, "请求服务器添加被动技能时，发送的PreMessageId无效", ["entity", e], ["skillId", o], ["preCombatMessageId", t], ["combatMessageId", r]), CombatMessage_1.CombatNet.Send(27373, e, Protocol_1.Aki.Protocol.Be_.create(l), t, r), r
     }
     static PassiveSkillRemoveRequest(e, o; t = void 0; l = void 0)
     {
         CombatLog_1.CombatLog.Info("Skill", e, "移除被动Request", ["被动技能Id", o]);
         var r = Protocol_1.Aki.Protocol.je_.create();
         r.IVn = MathUtils_1.MathUtils.NumberToLong(o);
-        r.TVn = e.GetComponent(0).GetCreatureDataId(), CombatMessage_1.CombatNet.Send(21852, e, Protocol_1.Aki.Protocol.je_.create(r), t, l)
+        r.TVn = e.GetComponent(0).GetCreatureDataId(), CombatMessage_1.CombatNet.Send(27845, e, Protocol_1.Aki.Protocol.je_.create(r), t, l)
     }
     static aCc(e, o)
     {

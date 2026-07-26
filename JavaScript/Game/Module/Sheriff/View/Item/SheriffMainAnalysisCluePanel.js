@@ -30,7 +30,7 @@ class SheriffMainAnalysisCluePanel extends UiTabViewBase_1.UiTabViewBase
         this.Olf = () =>
         {
             var i;
-            this.CurTalkIndex < this.TalkList.length ? (this.DialogPanel.RefreshDialogText(this.TalkList[this.CurTalkIndex]); this.CurTalkIndex++) : 1 === this.ClueState ? (this.ClueState = 2; this.MT0(this.QuestionAnalysisConfig.ResultDesc); this.CurTalkIndex = 0; this.DialogPanel.RefreshNextBtnText(void 0 !== this.QuestionAnalysisConfig?.EndingId); this.DialogPanel.RefreshDialogPanel(2); i = this.Proxy.GetCurQuestionIndex(); i = this.Proxy.GetQuestionIdByIndex(i); this.DialogPanel.RefreshTitleText(`ReasoningQuestion_${i}_QuestionDesc`); this.Proxy.SetConclusionKey(this.TalkList[this.CurTalkIndex]); this.DialogPanel.RefreshDialogText(this.TalkList[this.CurTalkIndex])) : this.ClueState
+            this.CurTalkIndex < this.TalkList.length ? (this.DialogPanel.RefreshDialogText(this.TalkList[this.CurTalkIndex]); this.CurTalkIndex++) : 1 === this.ClueState ? (this.ClueState = 2; this.eR0(this.QuestionAnalysisConfig.ResultDesc); this.CurTalkIndex = 0; this.DialogPanel.RefreshNextBtnText(void 0 !== this.QuestionAnalysisConfig?.EndingId); this.DialogPanel.RefreshDialogPanel(2); i = this.Proxy.GetCurQuestionIndex(); i = this.Proxy.GetQuestionIdByIndex(i); this.DialogPanel.RefreshTitleText(`ReasoningQuestion_${i}_QuestionDesc`); this.Proxy.SetConclusionKey(this.TalkList[this.CurTalkIndex]); this.DialogPanel.RefreshDialogText(this.TalkList[this.CurTalkIndex])) : this.ClueState
         }
     }
     OnRegisterComponent()
@@ -79,9 +79,9 @@ class SheriffMainAnalysisCluePanel extends UiTabViewBase_1.UiTabViewBase
             {
                 this.QuestionAnalysisConfig = h;
                 break
-            } this.QuestionAnalysisConfig ? (this.ClueState = 1; this.MT0(this.QuestionAnalysisConfig.ReasoningStateId), (this.QuestionAnalysisConfig.NextQuestionId || this.QuestionAnalysisConfig.EndingId) && this.DialogPanel.SetNextQuestionIdOrEnding(this.QuestionAnalysisConfig)) : (this.ClueState = 0; this.Proxy.SetFailureCount(); i = ConfigManager_1.ConfigManager.SheriffConfig.GetQuestionById(e); this.MT0(i.FailResultDesc))
+            } this.QuestionAnalysisConfig ? (this.ClueState = 1; this.eR0(this.QuestionAnalysisConfig.ReasoningStateId), (this.QuestionAnalysisConfig.NextQuestionId || this.QuestionAnalysisConfig.EndingId) && this.DialogPanel.SetNextQuestionIdOrEnding(this.QuestionAnalysisConfig)) : (this.ClueState = 0; this.Proxy.SetFailureCount(); i = ConfigManager_1.ConfigManager.SheriffConfig.GetQuestionById(e); this.eR0(i.FailResultDesc))
     }
-    MT0(i)
+    eR0(i)
     {
         this.CurTalkIndex = 0;
         this.TalkList.length = 0;
@@ -115,7 +115,7 @@ class SheriffMainAnalysisClueDialogPanel extends UiPanelBase_1.UiPanelBase
         {
             this.Proxy.DoAfterAnalysisClueLogic(!1; this.QuestionConfig)
         };
-        this.ET0 = () =>
+        this.tR0 = () =>
         {
             this.RefreshDialogCallback?.()
         }
@@ -125,7 +125,7 @@ class SheriffMainAnalysisClueDialogPanel extends UiPanelBase_1.UiPanelBase
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIButtonComponent], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIButtonComponent], [7, UE.UIItem], [8, UE.UISprite]];
         this.BtnBindInfo = [[6;
 this.Ko1], [1;
-this.ET0]]
+this.tR0]]
     }
     OnStart()
     {

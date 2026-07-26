@@ -83,7 +83,7 @@ class BulletInfo
         this.bHo = void 0;
         this.qHo = void 0;
         this.GHo = void 0;
-        this.c70 = void 0;
+        this.e90 = void 0;
         this.IsAutonomousProxy = !1;
         this.AttackerCamp = 0;
         this.AttackerPlayerId = 0;
@@ -245,7 +245,7 @@ this.BulletRowName]), BulletController_1.BulletController.DestroyBullet(this.Bul
     }
     GetCollisionLocation(t = !0)
     {
-        return t && !BulletInfo.InAfterTick ? Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, "GetCollisionLocation只能在AfterTick中使用", ["BulletEntityId";
+        return t && !BulletInfo.InAfterTick ? Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 21, "GetCollisionLocation只能在AfterTick中使用", ["BulletEntityId";
 this.BulletEntityId], ["BulletRowName";
 this.BulletRowName]) : this.GetCollisionLocationFrame < Time_1.Time.Frame && (this.GetCollisionLocationFrame = Time_1.Time.Frame, !this.IsCollisionRelativeLocationZero && this.CollisionInfo.CollisionComponent ? this.AHo.FromUeVector(this.CollisionInfo.CollisionComponent.D_K2_GetComponentLocation()) : this.AHo.FromUeVector(this.ActorComponent.ActorLocationProxy));
         this.AHo
@@ -271,7 +271,7 @@ this.BulletRowName]) : this.GetCollisionLocationFrame < Time_1.Time.Frame && (th
         this.bHo = void 0;
         this.qHo = void 0;
         this.GHo = void 0;
-        this.c70 = void 0
+        this.e90 = void 0
     }
     get AttackerCreatureDataComp()
     {
@@ -305,8 +305,8 @@ this.BulletRowName]) : this.GetCollisionLocationFrame < Time_1.Time.Frame && (th
     }
     get AttackerTagComponent()
     {
-        return this.c70 || (this.c70 = this.Attacker?.GetComponent(222));
-        this.c70
+        return this.e90 || (this.e90 = this.Attacker?.GetComponent(222));
+        this.e90
     }
     get Target()
     {

@@ -24,16 +24,16 @@ class ActivitySevenDaySignController extends ActivityControllerBase_1.ActivityCo
         super(...arguments);
         this.w3e = e =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 37, "[ActivitySevenDaySign][OnNotify]收到签到状态通知", ["ActivityId", e.w6n], ["SignIndex", e.c5n], ["SignState", e.zps]), ModelManager_1.ModelManager.ActivityModel.GetActivityById(e.w6n)?.UpdateActivityData(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, e.w6n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.w6n)
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 38, "[ActivitySevenDaySign][OnNotify]收到签到状态通知", ["ActivityId", e.w6n], ["SignIndex", e.c5n], ["SignState", e.zps]), ModelManager_1.ModelManager.ActivityModel.GetActivityById(e.w6n)?.UpdateActivityData(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent, e.w6n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, e.w6n)
         }
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(27630; this.w3e)
+        Net_1.Net.Register(18773; this.w3e)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(27630)
+        Net_1.Net.UnRegister(18773)
     }
     OnOpenView(e)
     {}
@@ -50,13 +50,13 @@ class ActivitySevenDaySignController extends ActivityControllerBase_1.ActivityCo
             case 3:
                 return "UiView_NewcomerSignIn";
             default:
-                return Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "签到活动类型配置错误", ["Type", t.Type]), ""
+                return Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 38, "签到活动类型配置错误", ["Type", t.Type]), ""
         }
     }
     OnCreateSubPageComponent(e)
     {
         var t = ConfigManager_1.ConfigManager.ActivitySevenDaySignConfig.GetActivitySignById(e.Id);
-        if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "签到活动未查到对应配置", ["Id", e.Id]), new ActivitySevenDaySignView_1.ActivitySevenDaySignView;
+        if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 38, "签到活动未查到对应配置", ["Id", e.Id]), new ActivitySevenDaySignView_1.ActivitySevenDaySignView;
         switch (t.Type)
         {
             case 1:
@@ -66,7 +66,7 @@ class ActivitySevenDaySignController extends ActivityControllerBase_1.ActivityCo
             case 3:
                 return new ActivitySubViewNewcomerSignIn_1.ActivitySubViewNewcomerSignIn;
             default:
-                return Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "签到活动类型配置错误", ["Type", t.Type]), new ActivitySevenDaySignView_1.ActivitySevenDaySignView
+                return Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 38, "签到活动类型配置错误", ["Type", t.Type]), new ActivitySevenDaySignView_1.ActivitySevenDaySignView
         }
     }
     OnCreateActivityData(e)
@@ -81,17 +81,17 @@ class ActivitySevenDaySignController extends ActivityControllerBase_1.ActivityCo
     {
         var e = Protocol_1.Aki.Protocol.I$n.create();
         e.w6n = t;
-        e.c5n = i, Net_1.Net.Call(24390, e; e =>
+        e.c5n = i, Net_1.Net.Call(19471, e; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27466) : (ModelManager_1.ModelManager.ActivityModel.GetActivityById(t).SetRewardToGotState(i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t))
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27535) : (ModelManager_1.ModelManager.ActivityModel.GetActivityById(t).SetRewardToGotState(i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t))
         })
     }
     static GetActivityFreeDrop(t)
     {
-        var e = Protocol_1.Aki.Protocol.sP0.create();
-        e.w6n = t, Net_1.Net.Call(19770, e; e =>
+        var e = Protocol_1.Aki.Protocol.GP0.create();
+        e.w6n = t, Net_1.Net.Call(27198, e; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17310) : ModelManager_1.ModelManager.ActivityModel.GetActivityById(t).SetFreeRewardIsGet(!0)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22122) : ModelManager_1.ModelManager.ActivityModel.GetActivityById(t).SetFreeRewardIsGet(!0)
         })
     }
 }

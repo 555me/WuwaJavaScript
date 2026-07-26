@@ -34,7 +34,7 @@ class ItemInspectController extends ControllerBase_1.ControllerBase
 {
     static BindItemInspectActor(e)
     {
-        e.IsValid() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 48, "绑定物品检视Actor", ["Actor";
+        e.IsValid() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 49, "绑定物品检视Actor", ["Actor";
 e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
     }
     static TriggerRangeDebug()
@@ -53,7 +53,7 @@ e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
             Radius: r.Radius
         }, M; n.GetCameraRotation()));
         r = (0, ItemInspectPointManagerCreator_1.createPointManager)(t.InteractPointsConfig);
-        o && r ? ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor?.IsValid() ? ((M = UE.NewObject(UE.TraceLineElement.StaticClass())).WorldContextObject = GlobalData_1.GlobalData.World; M.bIsSingle = !0, M.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldDynamic); n = t.TextUiConfig, ModelManager_1.ModelManager.ItemInspectModel.InitData(n.Type, t.RotateSpeed, o, r, t.ItemInteractFinishEffect, M, a), (o = ModelManager_1.ModelManager.ItemInspectModel.GetViewName()) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 48, "物品检视玩法开始"), ControllerHolder_1.ControllerHolder.SequenceController.PauseSequence("ItemInspect"), e?.(o), UiManager_1.UiManager.OpenViewByPlot(o, n, () =>
+        o && r ? ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor?.IsValid() ? ((M = UE.NewObject(UE.TraceLineElement.StaticClass())).WorldContextObject = GlobalData_1.GlobalData.World; M.bIsSingle = !0, M.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldDynamic); n = t.TextUiConfig, ModelManager_1.ModelManager.ItemInspectModel.InitData(n.Type, t.RotateSpeed, o, r, t.ItemInteractFinishEffect, M, a), (o = ModelManager_1.ModelManager.ItemInspectModel.GetViewName()) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 49, "物品检视玩法开始"), ControllerHolder_1.ControllerHolder.SequenceController.PauseSequence("ItemInspect"), e?.(o), UiManager_1.UiManager.OpenViewByPlot(o, n, () =>
         {
             ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor && ModelManager_1.ModelManager.ItemInspectModel.OpenViewReady()
         }); this.u0d(() =>
@@ -74,11 +74,11 @@ e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
                 a = ModelManager_1.ModelManager.ItemInspectModel.GetDarkStageBlendTime();
                 this.r0d(0, e, a)
             }))
-        })) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "物品检视界面类型未实现，开启失败"), a?.(!1), ModelManager_1.ModelManager.ItemInspectModel.ClearData())) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "物品检视未绑定原物品，开启失败"), a?.(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "物品检视配置不合法，开启失败"), a?.(!1))
+        })) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 49, "物品检视界面类型未实现，开启失败"), a?.(!1), ModelManager_1.ModelManager.ItemInspectModel.ClearData())) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 49, "物品检视未绑定原物品，开启失败"), a?.(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 49, "物品检视配置不合法，开启失败"), a?.(!1))
     }
     static FinishItemInspect(a)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 48, "物品检视玩法结束");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 49, "物品检视玩法结束");
         var e = ModelManager_1.ModelManager.ItemInspectModel.GetDarkStageAlpha();
         r = ModelManager_1.ModelManager.ItemInspectModel.GetDarkStageBlendTime();
         this.r0d(e, 0, r, () =>
@@ -90,7 +90,7 @@ e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
     }
     static InterruptItemInspect()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 48, "物品检视玩法中断");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 49, "物品检视玩法中断");
         var e = ModelManager_1.ModelManager.ItemInspectModel.GetViewName();
         e = (e && UiManager_1.UiManager.IsViewOpen(e) && UiManager_1.UiManager.CloseView(e), ModelManager_1.ModelManager.ItemInspectModel.CurItemId);
         0 < e && (SceneInteractionManager_1.SceneInteractionManager.Get().ToggleSceneInteractionVisible(e, !1, !0, void 0, "FinishItemInspect"), SceneInteractionManager_1.SceneInteractionManager.Get().DestroySceneInteraction(e));
@@ -167,13 +167,13 @@ e.GetName()]); ModelManager_1.ModelManager.ItemInspectModel.OriginItemActor = e)
     }
     static InteractPoint(e, a)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 48, "物品检视，执行交互效果开始");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 49, "物品检视，执行交互效果开始");
         this.hzu();
         this.ResetRotateInput();
         const r = ModelManager_1.ModelManager.ItemInspectModel.GetPointManager();
         var t = () =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 48, "物品检视，执行交互效果结束"), r.CheckPoint(e), a()
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 49, "物品检视，执行交互效果结束"), r.CheckPoint(e), a()
         };
         o = r.GetPoint(e);
         n = o?.EffectConfigs;

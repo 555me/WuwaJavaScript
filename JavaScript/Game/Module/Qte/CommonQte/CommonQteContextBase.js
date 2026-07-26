@@ -84,7 +84,7 @@ class CommonQteContextBase
     {}
     QteSuccess()
     {
-        2 !== this.State && (this.State = 2, Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "通用Qte触发成功", ["HandleId";
+        2 !== this.State && (this.State = 2, Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "通用Qte触发成功", ["HandleId";
 this.HandleId], ["QteId";
 this.QteId]); this.OnQteSuccess(); this.SuccessCallback && this.SuccessCallback(this); this.SuccessCallback = void 0, -1 === this.GroupHandleId) && ControllerHolder_1.ControllerHolder.CommonQteController.StopQte(this.HandleId)
     }
@@ -96,7 +96,7 @@ this.QteId]); this.OnQteSuccess(); this.SuccessCallback && this.SuccessCallback(
     }
     QteFail()
     {
-        3 !== this.State && (this.State = 3, Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "通用Qte触发失败", ["HandleId";
+        3 !== this.State && (this.State = 3, Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "通用Qte触发失败", ["HandleId";
 this.HandleId], ["Id";
 this.QteId]); this.OnQteFail(); this.FailCallback && this.FailCallback(this); this.FailCallback = void 0, -1 === this.GroupHandleId) && ControllerHolder_1.ControllerHolder.CommonQteController.StopQte(this.HandleId)
     }
@@ -190,7 +190,7 @@ this.QteId]); this.OnQteFail(); this.FailCallback && this.FailCallback(this); th
     {
         var e = QteInputActionMappingByQteInputActionId_1.configQteInputActionMappingByQteInputActionId.GetConfig(t);
         if (e) return e.QteInputActionName;
-        Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 102, "QTE输入行为映射不存在", ["action", t], ["QteId", i])
+        Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 103, "QTE输入行为映射不存在", ["action", t], ["QteId", i])
     }
 }
 exports.CommonQteContextBase = CommonQteContextBase;

@@ -52,7 +52,7 @@ let CharacterVisionComponent = class CharacterVisionComponent extends EntityComp
     {
         super(...arguments);
         this.VJm = void 0;
-        this.b3p = void 0;
+        this.D3p = void 0;
         this.aen = new Map;
         this.HJm = [];
         this.Bhh = void 0;
@@ -88,7 +88,7 @@ let CharacterVisionComponent = class CharacterVisionComponent extends EntityComp
         var t = this.Entity.GetComponent(0).ComponentDataMap.get("uys");
         e = t?.uys?.CIs;
         t = t?.uys?.WOp;
-        e = (this.VJm || (this.VJm = e ? [...e] : []); this.b3p || (this.b3p = t); this.jJm(); this.Entity.GetComponent(222));
+        e = (this.VJm || (this.VJm = e ? [...e] : []); this.D3p || (this.D3p = t); this.jJm(); this.Entity.GetComponent(222));
         e && (this.YTc = e.ListenForTagAnyCountChanged(exports.visionTriggerTag, (t, e, i, o) =>
         {
             o < t && SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.ActivateAbilityVision, i)
@@ -114,7 +114,7 @@ let CharacterVisionComponent = class CharacterVisionComponent extends EntityComp
     SetVisionData(t)
     {
         this.VJm = [...t.CIs];
-        this.b3p = t.WOp;
+        this.D3p = t.WOp;
         this.jJm()
     }
     GetVisionLevel()
@@ -154,7 +154,7 @@ let CharacterVisionComponent = class CharacterVisionComponent extends EntityComp
     }
     GetVisionControlSkillId()
     {
-        return this.b3p?.r5n ?? 0
+        return this.D3p?.r5n ?? 0
     }
     HandlePress(t, e)
     {
@@ -208,7 +208,7 @@ let CharacterVisionComponent = class CharacterVisionComponent extends EntityComp
     fmm(t)
     {
         var e = Protocol_1.Aki.Protocol.Ddm.create();
-        e.Udm = t, CombatMessage_1.CombatNet.Send(18994; this.Entity, e)
+        e.Udm = t, CombatMessage_1.CombatNet.Send(23489; this.Entity, e)
     }
     static VisionTriggerNotify(t, e)
     {

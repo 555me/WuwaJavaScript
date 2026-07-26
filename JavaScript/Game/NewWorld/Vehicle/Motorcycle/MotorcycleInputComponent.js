@@ -61,7 +61,7 @@ class AssistedInputInfo
     }
     SetAutoState(t)
     {
-        t !== this.LastState && (this.LastState = t; this.UpdateAutoTag(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Input", 42, "[MotorInput] 切换输入辅助状态", ["Type";
+        t !== this.LastState && (this.LastState = t; this.UpdateAutoTag(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Input", 43, "[MotorInput] 切换输入辅助状态", ["Type";
 this.DebugText], ["Entity";
 this.TagComp?.Entity.Id], ["Running", t])
     }
@@ -76,7 +76,7 @@ this.TagComp?.Entity.Id], ["Running", t])
     ResetAutoState(t)
     {
         this.ClearTimeAccumulation();
-        this.SetAutoState(!1), t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 42, "[MotorInput] 打断输入辅助", ["Type";
+        this.SetAutoState(!1), t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 43, "[MotorInput] 打断输入辅助", ["Type";
 this.DebugText], ["Entity";
 this.TagComp?.Entity.Id], ["context", t])
     }
@@ -352,7 +352,7 @@ let MotorcycleInputComponent = MotorcycleInputComponent_1 = class MotorcycleInpu
     }
     ExecuteInputCommand(t, i)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 67, "[MotorcycleInputComponent.ExecuteInputCommand]执行指令", ["action", t.Action], ["commandType", t.Command.CommandType], ["commandValue", t.Command.IntValue], ["eventId", t.Id]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 68, "[MotorcycleInputComponent.ExecuteInputCommand]执行指令", ["action", t.Action], ["commandType", t.Command.CommandType], ["commandValue", t.Command.IntValue], ["eventId", t.Id]);
         var s = t.Command;
         switch (s.CommandType)
         {
@@ -382,7 +382,7 @@ let MotorcycleInputComponent = MotorcycleInputComponent_1 = class MotorcycleInpu
     ExecuteSkill(t)
     {
         var i;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 67, "[MotorcycleInputComponent.ExecuteSkill] ExecuteSkill", ["SkillId", t.IntValue]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 68, "[MotorcycleInputComponent.ExecuteSkill] ExecuteSkill", ["SkillId", t.IntValue]);
         this.LastInputSeconds = Time_1.Time.NowSeconds;
         210012 === t.IntValue ? (i = this.Entity.GetComponent(251))?.Driver && i.TryLeave(i.Driver) : this.WZo(t.IntValue)
     }

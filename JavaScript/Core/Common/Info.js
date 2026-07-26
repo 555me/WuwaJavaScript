@@ -130,7 +130,7 @@ class Info
             default:
                 this.sXi = 0
         }
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Platform", 24, "初始化平台类型", ["PlatformType";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Platform", 25, "初始化平台类型", ["PlatformType";
 this.sXi]);
         var t = InfoDefine_1.defaultPlatformAndInputControllerMap.get(this.sXi);
         void 0 !== t ? this.SwitchInputControllerType(t, "InitializePlatformType") : Log_1.Log.CheckError() && Log_1.Log.Error("Platform", 10, "找不到平台默认对应的输入类型", ["PlatformType";
@@ -140,24 +140,24 @@ this.sXi])
     {
         Platform_1.Platform.IsCloudGame() && ("Android" === t || "IOS" === t ? Info.SwitchInputControllerType(5, "InitCloudGame Mobile") : "Mac" !== t && "Windows" !== t || Info.SwitchInputControllerType(1, "InitCloudGame Desktop"))
     }
-    static SetInputControllerType(t, s)
+    static SetInputControllerType(t, i)
     {
-        var i;
+        var s;
         this.rEa !== t && (1 === t && 5 === this.rEa && Log_1.Log.CheckError() && Log_1.Log.Error("Platform", 10, "[PlatformDebug]从Touch输入方式切换成了键鼠的输入方式", ["lastInputController";
-this.rEa], ["inputController", t]); i = this.rEa; this.rEa = t; this.aEa(), Info.Iya?.(i; this.rEa), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Platform", 16, "设置输入方式", ["lastInputController", i], ["InputController";
-this.rEa], ["Reason", s])
+this.rEa], ["inputController", t]); s = this.rEa; this.rEa = t; this.aEa(), Info.Iya?.(s; this.rEa), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Platform", 16, "设置输入方式", ["lastInputController", s], ["InputController";
+this.rEa], ["Reason", i])
     }
     static hEa(t)
     {
-        var s;
+        var i;
         t = InfoDefine_1.showTypeAndInputControllerMap[t];
-        t !== this.aXi && (s = this.aXi; this.aXi = t, Info.Tya?.(s, t))
+        t !== this.aXi && (i = this.aXi; this.aXi = t, Info.Tya?.(i, t))
     }
     static aEa()
     {
         var t;
-        s = InfoDefine_1.inputControllerMainTypeMap[this.rEa];
-        s !== this.oEa && (t = this.oEa; this.InputControllerMainType = s, Info.Lya?.(t, s))
+        i = InfoDefine_1.inputControllerMainTypeMap[this.rEa];
+        i !== this.oEa && (t = this.oEa; this.InputControllerMainType = i, Info.Lya?.(t, i))
     }
     static IsPcOrGamepadPlatform()
     {
@@ -170,10 +170,6 @@ this.rEa], ["Reason", s])
     static IsXboxPlatform()
     {
         return 6 === this.sXi || 9 === this.sXi || 11 === this.sXi
-    }
-    static IsXSXPlatform()
-    {
-        return 9 === this.sXi
     }
     static IsWinGDKPlatform()
     {
@@ -265,11 +261,11 @@ this.rEa], ["Reason", s])
     }
     static IsPcInputModel()
     {
-        return 4 === this.sXi || 5 === this.sXi || 11 === this.sXi || 3 === this.sXi && (!Platform_1.Platform.IsCloudGame() || "Mac" === Platform_1.Platform.CloudGamePlatform || "Windows" === Platform_1.Platform.CloudGamePlatform)
+        return 4 === this.sXi || 5 === this.sXi || 3 === this.sXi && (!Platform_1.Platform.IsCloudGame() || "Mac" === Platform_1.Platform.CloudGamePlatform || "Windows" === Platform_1.Platform.CloudGamePlatform)
     }
-    static SwitchInputControllerType(t, s)
+    static SwitchInputControllerType(t, i)
     {
-        0 === t ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Platform", 10, "传入了EInputControllerType.None类型", ["Reason", s]) : this.IsGmLockGamepad || this.IsMobileInputModel() && 1 === t || this.IsPcInputModel() && 5 === t || (this.SetInputControllerType(t, s); this.hEa(t))
+        0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("Platform", 10, "传入了EInputControllerType.None类型", ["Reason", i]) : this.IsGmLockGamepad || this.IsMobileInputModel() && 1 === t || this.IsPcInputModel() && 5 === t || (this.SetInputControllerType(t, i); this.hEa(t))
     }
     static SetInputTypeChangeFunc(t)
     {

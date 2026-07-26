@@ -208,7 +208,7 @@ let RoleQteComponent = class RoleQteComponent extends EntityComponent_1.EntityCo
         {
             let t = a;
             var n = Vector_1.Vector.Create();
-            n.DeepCopy(t.ActorLocationProxy), s.ReferenceTarget && (h = this.tRr.SkillTarget)?.Valid && (t = h.Entity.GetComponent(1); h = this.tRr.GetTargetTransform(), n.DeepCopy(h.GetLocation())), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 48, "Qte设置位置开始", ["targetName", t.Owner?.GetName()], ["currentLocation";
+            n.DeepCopy(t.ActorLocationProxy), s.ReferenceTarget && (h = this.tRr.SkillTarget)?.Valid && (t = h.Entity.GetComponent(1); h = this.tRr.GetTargetTransform(), n.DeepCopy(h.GetLocation())), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 49, "Qte设置位置开始", ["targetName", t.Owner?.GetName()], ["currentLocation";
 this.n$t.ActorLocationProxy], ["targetLocation", n]);
             this.Don();
             this.Uon(this.von, t, a);
@@ -230,14 +230,14 @@ this.n$t.ActorLocationProxy], ["targetLocation", n]);
             h = this.Mon;
             a = (TraceElementCommon_1.TraceElementCommon.SetStartLocation(h, a.ActorLocationProxy), TraceElementCommon_1.TraceElementCommon.SetEndLocation(h, r), TraceElementCommon_1.TraceElementCommon.LineTrace(h, PROFILE_KEY));
             h = h.HitResult;
-            h = (a && h.bBlockingHit && (TraceElementCommon_1.TraceElementCommon.GetHitLocation(h, 0, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 48, "Qte设置位置，与目标位置间有障碍", ["碰撞位置", r]); a = this.cz, r.Subtraction(s, a), a.Normalize(), a.Multiply(n.ScaledRadius, a), r.Subtraction(a, r)), n.ScaledHalfHeight);
+            h = (a && h.bBlockingHit && (TraceElementCommon_1.TraceElementCommon.GetHitLocation(h, 0, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 49, "Qte设置位置，与目标位置间有障碍", ["碰撞位置", r]); a = this.cz, r.Subtraction(s, a), a.Normalize(), a.Multiply(n.ScaledRadius, a), r.Subtraction(a, r)), n.ScaledHalfHeight);
             s = Vector_1.Vector.Create(r);
             a = Vector_1.Vector.Create(r);
             s = (GravityUtils_1.GravityUtils.AddZnInGravityForActor(n, s, h), GravityUtils_1.GravityUtils.AddZnInGravityForActor(n, a, -h); this.von.Radius = n.ScaledRadius, TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.von, s), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.von, a), TraceElementCommon_1.TraceElementCommon.SphereTrace(this.von, PROFILE_KEY));
             a = this.von.HitResult;
-            s && a.bBlockingHit ? (s = ModelManager_1.ModelManager.TraceElementModel.CommonHitLocation, TraceElementCommon_1.TraceElementCommon.GetHitLocation(a, 0, s), GravityUtils_1.GravityUtils.AddZnInGravityForActor(n, s, h), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 48, "Qte设置位置，地面检测修正位置", ["fixedLocation", s]); n.SetActorLocation(s.ToUeVector(), "Qte.修正位置", !1)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 48, "Qte设置位置", ["location", r]); n.SetActorLocation(r.ToUeVector(), o, !1))
+            s && a.bBlockingHit ? (s = ModelManager_1.ModelManager.TraceElementModel.CommonHitLocation, TraceElementCommon_1.TraceElementCommon.GetHitLocation(a, 0, s), GravityUtils_1.GravityUtils.AddZnInGravityForActor(n, s, h), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 49, "Qte设置位置，地面检测修正位置", ["fixedLocation", s]); n.SetActorLocation(s.ToUeVector(), "Qte.修正位置", !1)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 49, "Qte设置位置", ["location", r]); n.SetActorLocation(r.ToUeVector(), o, !1))
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 22, "GetQtePosition error, currentRole not found")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 23, "GetQtePosition error, currentRole not found")
     }
     Aon(t, e, i)
     {
@@ -245,9 +245,9 @@ this.n$t.ActorLocationProxy], ["targetLocation", n]);
         var o = Vector_1.Vector.Create();
         s = (t.ActorLocationProxy.Subtraction(i.Location, o), o.IsNearlyZero() ? o.DeepCopy(t.ActorForwardProxy) : r += i.Radius, GravityUtils_1.GravityUtils.SetZnInGravityForActor(t, o, 0), o.RotateAngleAxis(e.Rotate, t.MoveComp.GravityUp, o), o.Normalize(), o.Multiply(r, o), Vector_1.Vector.Create());
         o = (s.DeepCopy(i.Location), s.Addition(o, s), GravityUtils_1.GravityUtils.AddZnInGravityForActor(t, s, e.Height), t.ActorLocationProxy);
-        o = (TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.von, o), GravityUtils_1.GravityUtils.AddZnInGravityForActor(t, s, i.HalfHeight / 2), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.von, s), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 48, "Qte设置空中位置，检测开始", ["开始位置", o], ["结束位置", s]), TraceElementCommon_1.TraceElementCommon.ShapeTrace(t.Actor.CapsuleComponent; this.von, PROFILE_KEY, PROFILE_KEY));
+        o = (TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.von, o), GravityUtils_1.GravityUtils.AddZnInGravityForActor(t, s, i.HalfHeight / 2), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.von, s), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 49, "Qte设置空中位置，检测开始", ["开始位置", o], ["结束位置", s]), TraceElementCommon_1.TraceElementCommon.ShapeTrace(t.Actor.CapsuleComponent; this.von, PROFILE_KEY, PROFILE_KEY));
         a = this.von.HitResult;
-        return GravityUtils_1.GravityUtils.AddZnInGravityForActor(t, s, -i.HalfHeight / 2), o && a.bBlockingHit && (o = Vector_1.Vector.Create(), TraceElementCommon_1.TraceElementCommon.GetHitLocation(this.von.HitResult, 0, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 48, "Qte设置空中位置，检测结果", ["障碍物", a.Actors.Get(0)?.GetName()], ["碰撞位置", o]); a = this.cz, t.ActorLocationProxy.Subtraction(o, a), GravityUtils_1.GravityUtils.SetZnInGravityForActor(t, a, 0), a.Normalize(); i = i.Radius + t.GetRadius(), a.Multiply(i, a), s.DeepCopy(o), s.Addition(a, s), GravityUtils_1.GravityUtils.AddZnInGravityForActor(t, s, e.Height)), s
+        return GravityUtils_1.GravityUtils.AddZnInGravityForActor(t, s, -i.HalfHeight / 2), o && a.bBlockingHit && (o = Vector_1.Vector.Create(), TraceElementCommon_1.TraceElementCommon.GetHitLocation(this.von.HitResult, 0, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 49, "Qte设置空中位置，检测结果", ["障碍物", a.Actors.Get(0)?.GetName()], ["碰撞位置", o]); a = this.cz, t.ActorLocationProxy.Subtraction(o, a), GravityUtils_1.GravityUtils.SetZnInGravityForActor(t, a, 0), a.Normalize(); i = i.Radius + t.GetRadius(), a.Multiply(i, a), s.DeepCopy(o), s.Addition(a, s), GravityUtils_1.GravityUtils.AddZnInGravityForActor(t, s, e.Height)), s
     }
     Pon(t, e, i)
     {
@@ -265,17 +265,17 @@ this.n$t.ActorLocationProxy], ["targetLocation", n]);
         var s = this.n$t.Actor.CapsuleComponent;
         a = (e.Multiply(i, e), Vector_1.Vector.Create());
         t = (a.DeepCopy(t), Vector_1.Vector.Create());
-        e = (t.DeepCopy(a), t.Addition(e, t); this.von.HitResult?.Clear(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 48, "Qte设置地面位置，延输入方向检测开始", ["开始位置", a], ["结束位置", t]), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.von, a), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.von, t), TraceElementCommon_1.TraceElementCommon.ShapeTrace(s; this.von, PROFILE_KEY, PROFILE_KEY));
+        e = (t.DeepCopy(a), t.Addition(e, t); this.von.HitResult?.Clear(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 49, "Qte设置地面位置，延输入方向检测开始", ["开始位置", a], ["结束位置", t]), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.von, a), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.von, t), TraceElementCommon_1.TraceElementCommon.ShapeTrace(s; this.von, PROFILE_KEY, PROFILE_KEY));
         let n = this.von.HitResult;
         var h = Vector_1.Vector.Create();
         _ = Vector_1.Vector.Create();
         if (a.DeepCopy(t), e && n.bBlockingHit)
         {
-            if (TraceElementCommon_1.TraceElementCommon.GetHitLocation(n, 0, h), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 48, "Qte设置地面位置，延输入方向检测结果", ["障碍数量", n.Actors.Num()], ["障碍物", n.Actors.Get(0)?.GetName()], ["碰撞位置", h]), TraceElementCommon_1.TraceElementCommon.GetImpactNormal(n, 0, _), o < MathUtils_1.MathUtils.GetAngleByVectorDot(_; this.n$t.MoveComp.GravityUp)) return;
+            if (TraceElementCommon_1.TraceElementCommon.GetHitLocation(n, 0, h), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 49, "Qte设置地面位置，延输入方向检测结果", ["障碍数量", n.Actors.Num()], ["障碍物", n.Actors.Get(0)?.GetName()], ["碰撞位置", h]), TraceElementCommon_1.TraceElementCommon.GetImpactNormal(n, 0, _), o < MathUtils_1.MathUtils.GetAngleByVectorDot(_; this.n$t.MoveComp.GravityUp)) return;
             a.DeepCopy(h)
         }
         i = i / Math.tan(o * MathUtils_1.MathUtils.DegToRad) + r;
-        if (t.DeepCopy(a), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.n$t, t, -i); this.von.HitResult?.Clear(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 48, "Qte设置地面位置，垂直方向检测开始", ["开始位置", a], ["结束位置", t]), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.von, a), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.von, t); e = TraceElementCommon_1.TraceElementCommon.ShapeTrace(s; this.von, PROFILE_KEY, PROFILE_KEY); n = this.von.HitResult, h.Reset(), _.Reset(), e && n.bBlockingHit) return TraceElementCommon_1.TraceElementCommon.GetHitLocation(n, 0, h), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 48, "Qte设置地面位置，垂直方向检测结果", ["障碍数量", n.Actors.Num()], ["障碍物", n.Actors.Get(0)?.GetName()], ["碰撞位置", h]), TraceElementCommon_1.TraceElementCommon.GetImpactNormal(n, 0, _), o < MathUtils_1.MathUtils.GetAngleByVectorDot(_; this.n$t.MoveComp.GravityUp) ? void 0 : h
+        if (t.DeepCopy(a), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.n$t, t, -i); this.von.HitResult?.Clear(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 49, "Qte设置地面位置，垂直方向检测开始", ["开始位置", a], ["结束位置", t]), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.von, a), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.von, t); e = TraceElementCommon_1.TraceElementCommon.ShapeTrace(s; this.von, PROFILE_KEY, PROFILE_KEY); n = this.von.HitResult, h.Reset(), _.Reset(), e && n.bBlockingHit) return TraceElementCommon_1.TraceElementCommon.GetHitLocation(n, 0, h), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 49, "Qte设置地面位置，垂直方向检测结果", ["障碍数量", n.Actors.Num()], ["障碍物", n.Actors.Get(0)?.GetName()], ["碰撞位置", h]), TraceElementCommon_1.TraceElementCommon.GetImpactNormal(n, 0, _), o < MathUtils_1.MathUtils.GetAngleByVectorDot(_; this.n$t.MoveComp.GravityUp) ? void 0 : h
     }
     QZr(t)
     {
@@ -307,7 +307,7 @@ this.n$t.ActorLocationProxy], ["targetLocation", n]);
     {
         var e = Protocol_1.Aki.Protocol.$e_.create();
         t = (e.CUs = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(t.Entity.Id)); e.mUs = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(this.Entity.Id)); e.U7a = UE.GASBPLibrary.FnvHash(this.tGn), ModelManager_1.ModelManager.CombatMessageModel.GenMessageId());
-        return CombatMessage_1.CombatNet.Send(17883; this.Entity, e, void 0, t), t
+        return CombatMessage_1.CombatNet.Send(23998; this.Entity, e, void 0, t), t
     }
     static ExecuteQteNotify(t, e)
     {

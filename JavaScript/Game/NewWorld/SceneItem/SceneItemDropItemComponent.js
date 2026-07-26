@@ -339,7 +339,7 @@ this.Entity.Id], ["Location", a], ["zOffset", i])
     FixBornLocation()
     {
         var t, e;
-        return !(!Global_1.Global.BaseCharacter || !Global_1.Global.BaseCharacter.CapsuleComponent || (t = ControllerHolder_1.ControllerHolder.CreatureController.CheckEnableEntityLog(this.Ovr.GetEntityType()), !(e = this.rXm(-3e3 + FIX_SPAWN_TRACE_HEIGHT, t))[0]) || (this.Hte?.SetActorLocation(e[1].ToUeVector(), "SceneItemDropItemComponent.FixBornLocation"), t && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 18, "[SceneItemDropItemComponent.FixBornLocation] 实体地面修正:后", ["CreatureDataId";
+        return !(!Global_1.Global.BaseCharacter || !Global_1.Global.BaseCharacter.CapsuleComponent || (t = ControllerHolder_1.ControllerHolder.CreatureController.CheckEnableEntityLog(this.Ovr.GetEntityType()), !(e = this.rXm(-3e3 + FIX_SPAWN_TRACE_HEIGHT, t))[0]) || (this.Hte?.SetActorLocation(e[1].ToUeVector(), "SceneItemDropItemComponent.FixBornLocation"), t && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 19, "[SceneItemDropItemComponent.FixBornLocation] 实体地面修正:后", ["CreatureDataId";
 this.Ovr.GetCreatureDataId()], ["PbDataId";
 this.Ovr.GetPbDataId()], ["K2_GetActorLocation";
 this.Hte?.Owner?.D_K2_GetActorLocation()]), 0))
@@ -347,13 +347,13 @@ this.Hte?.Owner?.D_K2_GetActorLocation()]), 0))
     rXm(t; e = !0)
     {
         var i, o, a;
-        return this.Hte?.Valid ? (i = this.Hte.ActorLocationProxy, ModelManager_1.ModelManager.TraceElementModel.CommonStartLocation.Reset(), ModelManager_1.ModelManager.TraceElementModel.CommonEndLocation.Reset(); o = ModelManager_1.ModelManager.TraceElementModel.CommonStartLocation; a = ModelManager_1.ModelManager.TraceElementModel.CommonEndLocation; this.Hte.ActorUpProxy.Multiply(-FIX_SPAWN_TRACE_HEIGHT, o); this.Hte.ActorUpProxy.Multiply(t, a), o.AdditionEqual(i), a.AdditionEqual(i); this.FixBornLocationInternal(i, o, a, !1, e)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 18, "[SceneItemDropItemComponent.FixBornLocation] ActorComp为空。", ["CreatureDataId";
+        return this.Hte?.Valid ? (i = this.Hte.ActorLocationProxy, ModelManager_1.ModelManager.TraceElementModel.CommonStartLocation.Reset(), ModelManager_1.ModelManager.TraceElementModel.CommonEndLocation.Reset(); o = ModelManager_1.ModelManager.TraceElementModel.CommonStartLocation; a = ModelManager_1.ModelManager.TraceElementModel.CommonEndLocation; this.Hte.ActorUpProxy.Multiply(-FIX_SPAWN_TRACE_HEIGHT, o); this.Hte.ActorUpProxy.Multiply(t, a), o.AdditionEqual(i), a.AdditionEqual(i); this.FixBornLocationInternal(i, o, a, !1, e)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 19, "[SceneItemDropItemComponent.FixBornLocation] ActorComp为空。", ["CreatureDataId";
 this.Ovr.GetCreatureDataId()], ["PbDataId";
 this.Ovr.GetPbDataId()]), [!1, void 0])
     }
     FixBornLocationInternal(t, e, i, a; r = !0)
     {
-        r && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 18, "[SceneItemDropItemComponent.FixBornLocation] 实体地面修正:前", ["CreatureDataId";
+        r && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 19, "[SceneItemDropItemComponent.FixBornLocation] 实体地面修正:前", ["CreatureDataId";
 this.Ovr.GetCreatureDataId()], ["PbDataId";
 this.Ovr.GetPbDataId()], ["K2_GetActorLocation";
 this.Hte?.Owner?.D_K2_GetActorLocation()], ["ActorLocationProxy", t], ["InitLocation";
@@ -363,7 +363,7 @@ this.Ovr.GetInitLocation()], ["射线开始位置", e], ["射线结束位置", i
         for (const c of ModelManager_1.ModelManager.WorldModel.ActorsToIgnoreSet) o.ActorsToIgnore.Add(c);
         var n = TraceElementCommon_1.TraceElementCommon.LineTrace(o, PROFILE_KEY);
         s = o.HitResult;
-        if (r && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 18, "[SceneItemDropItemComponent.FixBornLocation] 实体地面修正:检测地面结果", ["CreatureDataId";
+        if (r && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 19, "[SceneItemDropItemComponent.FixBornLocation] 实体地面修正:检测地面结果", ["CreatureDataId";
 this.Ovr.GetCreatureDataId()], ["PbDataId";
 this.Ovr.GetPbDataId()], ["isHit", n], ["hitResult.bBlockingHit", s.bBlockingHit], ["allowStartPenetrating", a], ["hitResult.bStartPenetrating", s.bStartPenetrating]), n && s.bBlockingHit)
         {
@@ -380,7 +380,7 @@ this.Ovr.GetPbDataId()], ["isHit", n], ["hitResult.bBlockingHit", s.bBlockingHit
                 var m = s.Actors.Get(t);
                 if (m?.IsValid() && (e += m.GetName() + ", ", !m.IsA(UE.Character.StaticClass())))
                 {
-                    if (!a && s.TimeArray.Get(t) < MathUtils_1.MathUtils.SmallNumber) return r && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 18, "[SceneItemDropItemComponent.FixBornLocation] 实体地面修正:起始碰撞", ["CreatureDataId";
+                    if (!a && s.TimeArray.Get(t) < MathUtils_1.MathUtils.SmallNumber) return r && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 19, "[SceneItemDropItemComponent.FixBornLocation] 实体地面修正:起始碰撞", ["CreatureDataId";
 this.Ovr.GetCreatureDataId()], ["PbDataId";
 this.Ovr.GetPbDataId()], ["isHit", n], ["hitResult.bBlockingHit", s.bBlockingHit], ["allowStartPenetrating", a], ["hitResult.bStartPenetrating", s.bStartPenetrating], ["hitResult.time", s.TimeArray.Get(t)]), [!1, void 0];
                     i = t;
@@ -388,7 +388,7 @@ this.Ovr.GetPbDataId()], ["isHit", n], ["hitResult.bBlockingHit", s.bBlockingHit
                     break
                 }
             }
-            return r && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 18, "[SceneItemDropItemComponent.FixBornLocation] 实体地面修正:射线碰到地面", ["CreatureDataId";
+            return r && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 19, "[SceneItemDropItemComponent.FixBornLocation] 实体地面修正:射线碰到地面", ["CreatureDataId";
 this.Ovr.GetCreatureDataId()], ["PbDataId";
 this.Ovr.GetPbDataId()], ["Actors", e], ["HitLocationIndex", i], ["HitLocationName", o], ["经过修正的位置", _]), ModelManager_1.ModelManager.TraceElementModel.ClearLineTrace(), [!0, _]
         }

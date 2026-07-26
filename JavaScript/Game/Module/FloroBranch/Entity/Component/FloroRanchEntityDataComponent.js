@@ -55,8 +55,8 @@ let FloroRanchEntityDataComponent = class FloroRanchEntityDataComponent extends 
         this.StartDay = t.Rru;
         this.TagId = t.m5n;
         this.TagData.SetTagId(this.TagId);
-        var i = t.bc0;
-        i && this.TagData.SetDynamicParams(Number(MathUtils_1.MathUtils.LongToBigInt(i.Pc0)), Number(MathUtils_1.MathUtils.LongToBigInt(i.Ac0)), Number(MathUtils_1.MathUtils.LongToBigInt(i.Uc0)));
+        var i = t.kc0;
+        i && this.TagData.SetDynamicParams(Number(MathUtils_1.MathUtils.LongToBigInt(i.qc0)), Number(MathUtils_1.MathUtils.LongToBigInt(i.Gc0)), Number(MathUtils_1.MathUtils.LongToBigInt(i.Oc0)));
         this.BJ1(t.Uru);
         this.Count = t.D8n;
         this.DailySaleData.SetAmount(Number(MathUtils_1.MathUtils.LongToBigInt(t.a7u)))
@@ -81,7 +81,7 @@ let FloroRanchEntityDataComponent = class FloroRanchEntityDataComponent extends 
     AddBuff(t)
     {
         var i = this.BuffMap.get(t.Tru);
-        i ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "Buff is already exist!", ["Entity";
+        i ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 59, "Buff is already exist!", ["Entity";
 this.Info()], ["BuffId";
 i.GetConfigId()], ["BuffInstanceId";
 i.GetInstanceId()], ["AddBuffInstanceId", t.Tru]) : ((i = new FloroRanchBuffData_1.FloroRanchBuffData).RefreshBuffData(t); this.BuffMap.set(i.GetInstanceId(), i); this.AddBuffDataToShowList(i))
@@ -89,13 +89,13 @@ i.GetInstanceId()], ["AddBuffInstanceId", t.Tru]) : ((i = new FloroRanchBuffData
     RemoveBuff(t)
     {
         var i = this.BuffMap.get(t.Tru);
-        i ? (this.BuffMap.delete(i.GetInstanceId()), i.IsShowOnTip && this.TipShowBuffList.splice(this.TipShowBuffList.indexOf(i), 1), i.IsShowEffect && this.$Hu.splice(this.$Hu.indexOf(i), 1)) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "Buff is not exist!", ["Entity";
+        i ? (this.BuffMap.delete(i.GetInstanceId()), i.IsShowOnTip && this.TipShowBuffList.splice(this.TipShowBuffList.indexOf(i), 1), i.IsShowEffect && this.$Hu.splice(this.$Hu.indexOf(i), 1)) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 59, "Buff is not exist!", ["Entity";
 this.Info()], ["BuffId", t.s5n], ["BuffInstanceId", t.Tru])
     }
     RefreshBuff(t)
     {
         var i = this.BuffMap.get(t.Tru);
-        i ? i.RefreshBuffData(t) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "Buff is not exist!", ["Entity";
+        i ? i.RefreshBuffData(t) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 59, "Buff is not exist!", ["Entity";
 this.Info()], ["BuffId", t.s5n], ["BuffInstanceId", t.Tru])
     }
     AddBuffDataToShowList(t)

@@ -296,7 +296,7 @@ let SmartObjectComponent = class SmartObjectComponent extends EntityComponent_1.
     }
     CEl(e = !1)
     {
-        if (!e && (this.mEl < 0 || this.mEl >= this.uEl.SplineData.Points.length - 1)) Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "服务器下发的LastPassIndex不合法", ["PbDataId";
+        if (!e && (this.mEl < 0 || this.mEl >= this.uEl.SplineData.Points.length - 1)) Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 32, "服务器下发的LastPassIndex不合法", ["PbDataId";
 this.EIe?.GetPbDataId()]);
         else
         {
@@ -312,7 +312,7 @@ this.EIe?.GetPbDataId()]);
             var e = TimeOfDayModel_1.TodDayTime.ConvertFromHourMinute(i.Points[this.mEl].Hours, i.Points[this.mEl].Minutes);
             n = TimeOfDayModel_1.TodDayTime.ConvertFromHourMinute(i.Points[this.mEl + 1].Hours, i.Points[this.mEl + 1].Minutes);
             r = (s - e) / (n - e);
-            o = ((r < 0 || 1 < r) && Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "服务器下发的LastPassIndex与当前游戏时间不符", ["PbDataId";
+            o = ((r < 0 || 1 < r) && Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 32, "服务器下发的LastPassIndex与当前游戏时间不符", ["PbDataId";
 this.EIe?.GetPbDataId()]); this.cEl.GetDistanceAlongSplineAtSplineInputKey(this.mEl));
             const v = this.cEl.GetDistanceAlongSplineAtSplineInputKey(this.mEl + 1);
             var a = v - o;

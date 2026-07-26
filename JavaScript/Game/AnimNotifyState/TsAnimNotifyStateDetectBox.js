@@ -11,6 +11,7 @@ Vector_1 = require("../../Core/Utils/Math/Vector");
 MathUtils_1 = require("../../Core/Utils/MathUtils");
 TraceElementCommon_1 = require("../../Core/Utils/TraceElementCommon");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
 class DetectStateBox
 {
     constructor(t)
@@ -23,7 +24,7 @@ class DetectStateBox
 }
 exports.DetectStateBox = DetectStateBox;
 const detectStateMap = new Map;
-class TsAnimNotifyStateDetectBox extends UE.KuroAnimNotifyState
+class TsAnimNotifyStateDetectBox extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -40,7 +41,9 @@ class TsAnimNotifyStateDetectBox extends UE.KuroAnimNotifyState
         this.DebugDraw = !1
     }
     Constructor()
-    {}
+    {
+        super.Constructor()
+    }
     GetNotifyName()
     {
         return "盒体检测碰撞"
@@ -68,18 +71,18 @@ class TsAnimNotifyStateDetectBox extends UE.KuroAnimNotifyState
         {
             var r = detectStateMap.get(t.GetEntityIdNoBlueprint());
             t = t.CharacterActorComponent;
-            if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("AnimNotify", 20, "获取不到状态", ["Owner", t.Owner?.GetName()], ["蒙太奇路径", UE.KismetSystemLibrary.GetPathName(e)]), !1;
+            if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("AnimNotify", 21, "获取不到状态", ["Owner", t.Owner?.GetName()], ["蒙太奇路径", UE.KismetSystemLibrary.GetPathName(e)]), !1;
             if (r.BoxElement.SetBoxOrientation(t.ActorRotationProxy.Pitch, t.ActorRotationProxy.Yaw, t.ActorRotationProxy.Roll), r.BoxElement.SetStartLocation(r.LastFramePosition.X, r.LastFramePosition.Y, r.LastFramePosition.Z), MathUtils_1.MathUtils.TransformPosition(t.ActorLocationProxy, t.ActorRotationProxy, t.ActorScaleProxy, r.Offset, r.CurrentPosition), r.BoxElement.SetEndLocation(r.CurrentPosition.X, r.CurrentPosition.Y, r.CurrentPosition.Z), r.LastFramePosition.FromUeVector(r.CurrentPosition), TraceElementCommon_1.TraceElementCommon.BoxTrace(r.BoxElement, "ANS_DetectBox"))
                 if (this.SendGamePlayEvent)
                 {
                     r = t.Entity.GetComponent(19);
-                    if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("AnimNotify", 20, "使用DetectBoxANS的角色没有AbilityComponent", ["Owner", t.Owner?.GetName()], ["蒙太奇路径", UE.KismetSystemLibrary.GetPathName(e)]), !1;
+                    if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("AnimNotify", 21, "使用DetectBoxANS的角色没有AbilityComponent", ["Owner", t.Owner?.GetName()], ["蒙太奇路径", UE.KismetSystemLibrary.GetPathName(e)]), !1;
                     r.SendGameplayEventToActor(this.TagOnHit)
                 }
             else
             {
                 r = t.Entity.GetComponent(222);
-                if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("AnimNotify", 20, "使用DetectBoxANS的角色没有BaseTagComponent", ["Owner", t.Owner?.GetName()], ["蒙太奇路径", UE.KismetSystemLibrary.GetPathName(e)]), !1;
+                if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("AnimNotify", 21, "使用DetectBoxANS的角色没有BaseTagComponent", ["Owner", t.Owner?.GetName()], ["蒙太奇路径", UE.KismetSystemLibrary.GetPathName(e)]), !1;
                 r.AddTag(this.TagOnHit?.TagId)
             }
         }
@@ -93,11 +96,11 @@ class TsAnimNotifyStateDetectBox extends UE.KuroAnimNotifyState
             var i = t.GetEntityIdNoBlueprint();
             r = detectStateMap.get(i);
             t = t.CharacterActorComponent;
-            if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("AnimNotify", 20, "获取不到状态", ["Owner", t.Owner?.GetName()], ["蒙太奇路径", UE.KismetSystemLibrary.GetPathName(e)]), !1;
+            if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("AnimNotify", 21, "获取不到状态", ["Owner", t.Owner?.GetName()], ["蒙太奇路径", UE.KismetSystemLibrary.GetPathName(e)]), !1;
             if (r.BoxElement.Dispose(), detectStateMap.delete(i), t && !this.SendGamePlayEvent)
             {
                 r = t.Entity.GetComponent(222);
-                if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("AnimNotify", 20, "使用DetectSphereANS的角色没有BaseTagComponent", ["Owner", t.Owner?.GetName()], ["蒙太奇路径", UE.KismetSystemLibrary.GetPathName(e)]), !1;
+                if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("AnimNotify", 21, "使用DetectSphereANS的角色没有BaseTagComponent", ["Owner", t.Owner?.GetName()], ["蒙太奇路径", UE.KismetSystemLibrary.GetPathName(e)]), !1;
                 r.RemoveTag(this.TagOnHit?.TagId)
             }
         }

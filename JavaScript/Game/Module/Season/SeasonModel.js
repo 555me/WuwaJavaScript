@@ -16,31 +16,31 @@ class SeasonModel extends ModelBase_1.ModelBase
     constructor()
     {
         super(...arguments);
-        this.Clv = void 0;
-        this.plv = void 0;
+        this.Xuv = void 0;
+        this.Yuv = void 0;
         this.kke = 0;
-        this.vlv = void 0;
-        this.tMv = void 0;
-        this.ylv = 0;
-        this.Slv = void 0;
-        this.Mlv = void 0;
-        this.Elv = void 0;
-        this.Ilv = [];
-        this.Tlv = new Map;
-        this.Rlv = new Set;
-        this.Llv = new Set
+        this.zuv = void 0;
+        this.RUv = void 0;
+        this.Juv = 0;
+        this.Zuv = void 0;
+        this.ecv = void 0;
+        this.tcv = void 0;
+        this.icv = [];
+        this.rcv = new Map;
+        this.ocv = new Set;
+        this.ncv = new Set
     }
     get IsMaterialReady()
     {
-        return !!this.Clv?.IsValid()
+        return !!this.Xuv?.IsValid()
     }
     get MaterialAsset()
     {
-        return this.Clv
+        return this.Xuv
     }
     get TimelineParamName()
     {
-        return this.plv
+        return this.Yuv
     }
     get CurrentValue()
     {
@@ -52,95 +52,95 @@ class SeasonModel extends ModelBase_1.ModelBase
     }
     get LastWrittenValue()
     {
-        return this.vlv
+        return this.zuv
     }
     set LastWrittenValue(e)
     {
-        this.vlv = e
+        this.zuv = e
     }
     get LastReportedSeason()
     {
-        return this.tMv
+        return this.RUv
     }
     set LastReportedSeason(e)
     {
-        this.tMv = e
+        this.RUv = e
     }
     get DriverPhase()
     {
-        return this.ylv
+        return this.Juv
     }
     set DriverPhase(e)
     {
-        this.ylv = e
+        this.Juv = e
     }
     get LoopConfig()
     {
-        return this.Slv
+        return this.Zuv
     }
     set LoopConfig(e)
     {
         var t;
-        (this.Slv = e) ? ((t = [])[0] = e.SpringConfig, t[1] = e.SummerConfig, t[2] = e.AutumnConfig, t[3] = e.WinterConfig; this.Mlv = t) : this.Mlv = void 0
+        (this.Zuv = e) ? ((t = [])[0] = e.SpringConfig, t[1] = e.SummerConfig, t[2] = e.AutumnConfig, t[3] = e.WinterConfig; this.ecv = t) : this.ecv = void 0
     }
     get LoopConfigByIndex()
     {
-        return this.Mlv
+        return this.ecv
     }
     get LoopState()
     {
-        return this.Elv
+        return this.tcv
     }
     set LoopState(e)
     {
-        this.Elv = e
+        this.tcv = e
     }
     get SwitchQueue()
     {
-        return this.Ilv
+        return this.icv
     }
     get ActiveAreaIds()
     {
-        return this.Rlv
+        return this.ocv
     }
     RegisterVolume(e)
     {
         var t;
         s = e.SeasonAreaId;
-        0 !== s && ((t = this.Tlv.get(s)) && t !== e && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Season", 18, "同一 SeasonAreaId 配到多个 volume", ["areaId", s]); this.Tlv.set(s, e))
+        0 !== s && ((t = this.rcv.get(s)) && t !== e && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Season", 19, "同一 SeasonAreaId 配到多个 volume", ["areaId", s]); this.rcv.set(s, e))
     }
     UnregisterVolume(e)
     {
         var t = e.SeasonAreaId;
-        0 !== t && this.Tlv.get(t) === e && this.Tlv.delete(t)
+        0 !== t && this.rcv.get(t) === e && this.rcv.delete(t)
     }
     IsAreaActive(e)
     {
-        return this.Rlv.has(e)
+        return this.ocv.has(e)
     }
     ActivateArea(e)
     {
-        0 !== e && this.Rlv.add(e)
+        0 !== e && this.ocv.add(e)
     }
     DeactivateArea(e)
     {
-        0 !== e && this.Rlv.delete(e)
+        0 !== e && this.ocv.delete(e)
     }
     MarkPlayerInside(e)
     {
-        0 !== e && this.Llv.add(e)
+        0 !== e && this.ncv.add(e)
     }
     MarkPlayerOutside(e)
     {
-        0 !== e && this.Llv.delete(e)
+        0 !== e && this.ncv.delete(e)
     }
     IsPlayerInside(e)
     {
-        return this.Llv.has(e)
+        return this.ncv.has(e)
     }
     PushSwitchJob(e, t, s, i)
     {
-        this.Ilv.push(
+        this.icv.push(
         {
             TargetSeason: e.Season,
             TargetValue: t,
@@ -151,32 +151,32 @@ class SeasonModel extends ModelBase_1.ModelBase
     }
     PeekSwitchHead()
     {
-        return this.Ilv[0]
+        return this.icv[0]
     }
     PopSwitchHead()
     {
-        return this.Ilv.shift()
+        return this.icv.shift()
     }
     ClearSwitchQueue()
     {
-        this.Ibv(!1);
-        this.Ilv.length = 0
+        this.R4v(!1);
+        this.icv.length = 0
     }
     ResetRuntime()
     {
-        this.Ibv(!1);
-        this.ylv = 0;
-        this.Slv = void 0;
-        this.Mlv = void 0;
-        this.Elv = void 0;
-        this.Ilv.length = 0;
-        this.Tlv.clear();
-        this.Rlv.clear();
-        this.Llv.clear()
+        this.R4v(!1);
+        this.Juv = 0;
+        this.Zuv = void 0;
+        this.ecv = void 0;
+        this.tcv = void 0;
+        this.icv.length = 0;
+        this.rcv.clear();
+        this.ocv.clear();
+        this.ncv.clear()
     }
-    Ibv(e)
+    R4v(e)
     {
-        for (const s of this.Ilv)
+        for (const s of this.icv)
         {
             var t = s.OnComplete;
             if (t)
@@ -188,7 +188,7 @@ class SeasonModel extends ModelBase_1.ModelBase
                 }
                 catch (e)
                 {
-                    Log_1.Log.CheckError() && Log_1.Log.Error("Season", 18, "切换回调抛异常", ["error", e?.message ?? String(e)])
+                    Log_1.Log.CheckError() && Log_1.Log.Error("Season", 19, "切换回调抛异常", ["error", e?.message ?? String(e)])
                 }
             }
         }
@@ -197,7 +197,7 @@ class SeasonModel extends ModelBase_1.ModelBase
     {
         return ResourceSystem_1.ResourceSystem.LoadAsync(SeasonDefine_1.SEASON_MPC_PATH, UE.MaterialParameterCollection; e =>
         {
-            e?.IsValid() ? (this.Clv = e; this.plv = FNameUtil_1.FNameUtil.GetDynamicFName(SeasonDefine_1.SEASON_TIMELINE_PARAM_NAME), (e = GlobalData_1.GlobalData.GameInstance?.GetWorld()) && (this.kke = UE.KismetMaterialLibrary.GetScalarParameterValue(e; this.Clv; this.plv); this.vlv = this.kke)) : Log_1.Log.CheckError() && Log_1.Log.Error("Season", 18, "MPC加载失败", ["Path", SeasonDefine_1.SEASON_MPC_PATH])
+            e?.IsValid() ? (this.Xuv = e; this.Yuv = FNameUtil_1.FNameUtil.GetDynamicFName(SeasonDefine_1.SEASON_TIMELINE_PARAM_NAME), (e = GlobalData_1.GlobalData.GameInstance?.GetWorld()) && (this.kke = UE.KismetMaterialLibrary.GetScalarParameterValue(e; this.Xuv; this.Yuv); this.zuv = this.kke)) : Log_1.Log.CheckError() && Log_1.Log.Error("Season", 19, "MPC加载失败", ["Path", SeasonDefine_1.SEASON_MPC_PATH])
         }), !0
     }
     OnLeaveLevel()
@@ -207,7 +207,7 @@ class SeasonModel extends ModelBase_1.ModelBase
     OnClear()
     {
         return this.ResetRuntime();
-        this.Clv = void 0, !(this.plv = void 0)
+        this.Xuv = void 0, !(this.Yuv = void 0)
     }
 }
 exports.SeasonModel = SeasonModel;

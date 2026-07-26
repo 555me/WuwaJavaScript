@@ -18,7 +18,7 @@ class BlockResourceModule extends BaseResourceModule_1.BaseResourceModule
     async PrepareManifests()
     {
         var e = Array.from(ResPackageInfo_1.ResPackageInfo.OptionalDownLoadInfo.values());
-        return this.Ghv(e)
+        return this.muv(e)
     }
     ClassifyPacks(e; a = !1)
     {
@@ -63,7 +63,7 @@ class BlockResourceModule extends BaseResourceModule_1.BaseResourceModule
             maxSize: t
         }
     }
-    async Ghv(e)
+    async muv(e)
     {
         if (0 === e.length) return LauncherLog_1.LauncherLog.Info("No block package to analysis manifests."), !0;
         var a = new UrlPrefixDownload_1.UrlPrefixDownload;
@@ -87,12 +87,12 @@ class BlockResourceModule extends BaseResourceModule_1.BaseResourceModule
     GetCoreBlockIds(e)
     {
         var a = new Set;
-        for (const o of this.qhv(e)) a.add(o);
-        for (const r of this.Ohv()) a.add(r);
-        for (const n of this.Fhv(e)) a.add(n);
+        for (const o of this.guv(e)) a.add(o);
+        for (const r of this.fuv()) a.add(r);
+        for (const n of this.Cuv(e)) a.add(n);
         return LauncherLog_1.LauncherLog.Info("最终核心包地块列表: " + [...a]), a
     }
-    qhv(e)
+    guv(e)
     {
         var a = new Set;
         for (const s of e.positions)
@@ -132,7 +132,7 @@ class BlockResourceModule extends BaseResourceModule_1.BaseResourceModule
         }
         return LauncherLog_1.LauncherLog.Info("依据登陆数据进核心包地块: " + [...n]), n
     }
-    Ohv()
+    fuv()
     {
         var e = new Set;
         for (const a of PackSelectionTables_1.downLoadSubPackageTable.GetAll())
@@ -142,10 +142,10 @@ class BlockResourceModule extends BaseResourceModule_1.BaseResourceModule
                 for (const o of a.Area) e.add(o)
             } return e
     }
-    Fhv(e)
+    Cuv(e)
     {
         var a = new Set;
-        for (const r of this.Nhv(e.finishedQuests))
+        for (const r of this.puv(e.finishedQuests))
         {
             var o = PackSelectionTables_1.downLoadSubPackageTable.GetById(r);
             if (o)
@@ -154,7 +154,7 @@ class BlockResourceModule extends BaseResourceModule_1.BaseResourceModule
         }
         return 0 < a.size && LauncherLog_1.LauncherLog.Info("依据关键任务完成度进核心包地块: " + [...a]), a
     }
-    Nhv(a)
+    puv(a)
     {
         var e = [];
         for (const o of PackSelectionTables_1.recommendPackTable.GetAll())

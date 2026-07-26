@@ -37,8 +37,8 @@ let RbItemComponent = class RbItemComponent extends RbBaseComponent_1.RbBaseComp
     }
     OnStart()
     {
-        if (this.EIe = this.Entity.GetComponent(0), !this.EIe) return Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 31, "[RbItemComp] CreatureDataComp is null"), !1;
-        if (this.vsg = this.Entity.GetComponent(219), !this.vsg) return Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 31, "[RbItemComp] ActorCompInternal is null"), !1;
+        if (this.EIe = this.Entity.GetComponent(0), !this.EIe) return Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[RbItemComp] CreatureDataComp is null"), !1;
+        if (this.vsg = this.Entity.GetComponent(219), !this.vsg) return Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[RbItemComp] ActorCompInternal is null"), !1;
         var e = this.EIe?.RbItemInfo?.gff;
         if (e)
             for (const t of e) this.OccupiedCellIndex.push(new SceneItemJigsawBaseComponent_1.JigsawIndex(t.iPs, t.rPs));
@@ -51,7 +51,7 @@ let RbItemComponent = class RbItemComponent extends RbBaseComponent_1.RbBaseComp
     wPm()
     {
         var e = this.EIe.RbItemInfo;
-        e ? (void 0 !== e.DPm && (this.RPm = new RbBreakableObstacleItemLogic_1.RbBreakableObstacleItemLogic(this); this.RPm.Start(e.DPm)), void 0 !== e.rYf && (this.RPm = new RbLightBeamItemLogic_1.RbLightBeamItemLogic(this); this.RPm.Start(e.rYf))) : Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 31, "[RbItemComp] rbItemInfo is null", ["CreatureDataId";
+        e ? (void 0 !== e.DPm && (this.RPm = new RbBreakableObstacleItemLogic_1.RbBreakableObstacleItemLogic(this); this.RPm.Start(e.DPm)), void 0 !== e.rYf && (this.RPm = new RbLightBeamItemLogic_1.RbLightBeamItemLogic(this); this.RPm.Start(e.rYf))) : Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[RbItemComp] rbItemInfo is null", ["CreatureDataId";
 this.EIe.GetCreatureDataId()])
     }
     OnEnable()
@@ -64,7 +64,7 @@ this.EIe.GetCreatureDataId()])
     }
     UpdateRollBlockItem(e)
     {
-        e ? (this.EIe.RbItemInfo = e; this.RPm && (void 0 !== e.DPm && this.RPm.OnRbItemUpdate(e.DPm), void 0 !== e.rYf) && this.RPm.OnRbItemUpdate(e.rYf)) : Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 93, "[UpdateRollBlockItem] rbItemInfo is null", ["CreatureDataId";
+        e ? (this.EIe.RbItemInfo = e; this.RPm && (void 0 !== e.DPm && this.RPm.OnRbItemUpdate(e.DPm), void 0 !== e.rYf) && this.RPm.OnRbItemUpdate(e.rYf)) : Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 94, "[UpdateRollBlockItem] rbItemInfo is null", ["CreatureDataId";
 this.EIe.GetCreatureDataId()])
     }
     get ActorTransform()

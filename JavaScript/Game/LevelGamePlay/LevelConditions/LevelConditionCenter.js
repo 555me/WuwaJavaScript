@@ -27,14 +27,18 @@ LevelConditionCheckBattleRoleIsNot_1 = require("./LevelConditionCheckBattleRoleI
 LevelConditionCheckBattleRoleWeaponType_1 = require("./LevelConditionCheckBattleRoleWeaponType");
 LevelConditionCheckBuff_1 = require("./LevelConditionCheckBuff");
 LevelConditionCheckCalabashLevel_1 = require("./LevelConditionCheckCalabashLevel");
+LevelConditionCheckCameraMode_1 = require("./LevelConditionCheckCameraMode");
 LevelConditionCheckCameraParam_1 = require("./LevelConditionCheckCameraParam");
+LevelConditionCheckCharacterMotionState_1 = require("./LevelConditionCheckCharacterMotionState");
 LevelConditionCheckCharacterTag_1 = require("./LevelConditionCheckCharacterTag");
 LevelConditionCheckCharacterTagByEvent_1 = require("./LevelConditionCheckCharacterTagByEvent");
+LevelConditionCheckCharacterTagsRestrict_1 = require("./LevelConditionCheckCharacterTagsRestrict");
 LevelConditionCheckCharacterVehicleTagByEvent_1 = require("./LevelConditionCheckCharacterVehicleTagByEvent");
 LevelConditionCheckClientEvent_1 = require("./LevelConditionCheckClientEvent");
 LevelConditionCheckClientQuestNode_1 = require("./LevelConditionCheckClientQuestNode");
 LevelConditionCheckClientUseSkill_1 = require("./LevelConditionCheckClientUseSkill");
 LevelConditionCheckClientUseVisionSkill_1 = require("./LevelConditionCheckClientUseVisionSkill");
+LevelConditionCheckGameplayClosedSegment_1 = require("./LevelConditionCheckGameplayClosedSegment");
 LevelConditionCheckComboTeachingState_1 = require("./LevelConditionCheckComboTeachingState");
 LevelConditionCheckCurrentCharacter_1 = require("./LevelConditionCheckCurrentCharacter");
 LevelConditionCheckCurWorldLevel_1 = require("./LevelConditionCheckCurWorldLevel");
@@ -114,10 +118,13 @@ LevelConditionCheckMapFocusByQuestId_1 = require("./LevelConditionCheckMapFocusB
 LevelConditionCheckMoraleLevelRange_1 = require("./LevelConditionCheckMoraleLevelRange");
 LevelConditionCheckMotorFightLevelFinished_1 = require("./LevelConditionCheckMotorFightLevelFinished");
 LevelConditionCheckMusicBeatsEvent_1 = require("./LevelConditionCheckMusicBeatsEvent");
+LevelConditionCheckNewPlayerSupportV2_1 = require("./LevelConditionCheckNewPlayerSupportV2");
 LevelConditionCheckOnSelectSettingMainType_1 = require("./LevelConditionCheckOnSelectSettingMainType");
 LevelConditionCheckOnTrap_1 = require("./LevelConditionCheckOnTrap");
+LevelConditionCheckOperationRestrict_1 = require("./LevelConditionCheckOperationRestrict");
 LevelConditionCheckOriginWorldLevel_1 = require("./LevelConditionCheckOriginWorldLevel");
 LevelConditionCheckPhantom_1 = require("./LevelConditionCheckPhantom");
+LevelConditionCheckPhantomTeam_1 = require("./LevelConditionCheckPhantomTeam");
 LevelConditionCheckPinballPass_1 = require("./LevelConditionCheckPinballPass");
 LevelConditionCheckPinballWeaponCount_1 = require("./LevelConditionCheckPinballWeaponCount");
 LevelConditionCheckPlayerEnterClientTriggerDir_1 = require("./LevelConditionCheckPlayerEnterClientTriggerDir");
@@ -130,6 +137,7 @@ LevelConditionCheckPlayerUseSkill_1 = require("./LevelConditionCheckPlayerUseSki
 LevelConditionCheckPopIsTargetOrEmpty_1 = require("./LevelConditionCheckPopIsTargetOrEmpty");
 LevelConditionCheckPositionRolePhantomSkillEquip_1 = require("./LevelConditionCheckPositionRolePhantomSkillEquip");
 LevelConditionCheckPureModeWhenBattleViewActive_1 = require("./LevelConditionCheckPureModeWhenBattleViewActive");
+LevelConditionCheckQuestClosedSegment_1 = require("./LevelConditionCheckQuestClosedSegment");
 LevelConditionCheckRangeByPbDataId_1 = require("./LevelConditionCheckRangeByPbDataId");
 LevelConditionCheckRangeSphere_1 = require("./LevelConditionCheckRangeSphere");
 LevelConditionCheckRhythmShipSubLevelHasRank_1 = require("./LevelConditionCheckRhythmShipSubLevelHasRank");
@@ -138,7 +146,6 @@ LevelConditionCheckRogueCanUnlockSkill_1 = require("./LevelConditionCheckRogueCa
 LevelConditionCheckRogueTerm_1 = require("./LevelConditionCheckRogueTerm");
 LevelConditionCheckRoleLevel_1 = require("./LevelConditionCheckRoleLevel");
 LevelConditionCheckRoleOwned_1 = require("./LevelConditionCheckRoleOwned");
-LevelConditionCheckNewPlayerSupportV2_1 = require("./LevelConditionCheckNewPlayerSupportV2");
 LevelConditionCheckRoleSkillTargetLevel_1 = require("./LevelConditionCheckRoleSkillTargetLevel");
 LevelConditionCheckRoleTargetLevel_1 = require("./LevelConditionCheckRoleTargetLevel");
 LevelConditionCheckSceneItemDirection_1 = require("./LevelConditionCheckSceneItemDirection");
@@ -157,6 +164,8 @@ LevelConditionCheckTetrisScore_1 = require("./LevelConditionCheckTetrisScore");
 LevelConditionCheckTodTimePeriod_1 = require("./LevelConditionCheckTodTimePeriod");
 LevelConditionCheckTrackQuest_1 = require("./LevelConditionCheckTrackQuest");
 LevelConditionCheckTrafficBlocked_1 = require("./LevelConditionCheckTrafficBlocked");
+LevelConditionCheckInteractiveItemsFunctionEnable_1 = require("./LevelConditionCheckInteractiveItemsFunctionEnable");
+LevelConditionCheckTrialRole_1 = require("./LevelConditionCheckTrialRole");
 LevelConditionCheckTypeItemPickUp_1 = require("./LevelConditionCheckTypeItemPickUp");
 LevelConditionCheckUIOpen_1 = require("./LevelConditionCheckUIOpen");
 LevelConditionCheckUIOpenDone_1 = require("./LevelConditionCheckUIOpenDone");
@@ -252,13 +261,13 @@ class LevelConditionCenter
 {
     static StartMusicBeatCounter(e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelCondition", 79, "[音乐节拍] 音乐节拍开始计数", ["MusicEventType", e]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelCondition", 80, "[音乐节拍] 音乐节拍开始计数", ["MusicEventType", e]);
         this.Lgd.set(e, 0)
     }
     static AddMusicBeatCounter(e)
     {
         var i = this.Lgd.get(e);
-        void 0 === i ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 79, "[音乐节拍] 添加音乐节拍计数失败, 音乐类型计数器不存在", ["EMusicEventType", e]) : (LevelConditionCenter.MusicBeatLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelCondition", 79, "[音乐节拍] 音乐节拍增加计数", ["MusicEventType", e], ["BeatCount", i + 1]); this.Lgd.set(e, i + 1))
+        void 0 === i ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 80, "[音乐节拍] 添加音乐节拍计数失败, 音乐类型计数器不存在", ["EMusicEventType", e]) : (LevelConditionCenter.MusicBeatLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelCondition", 80, "[音乐节拍] 音乐节拍增加计数", ["MusicEventType", e], ["BeatCount", i + 1]); this.Lgd.set(e, i + 1))
     }
     static GetMusicBeatCounter(e)
     {
@@ -590,7 +599,16 @@ class LevelConditionCenter
         this.$Te("CheckFollowShooterActive", LevelConditionCheckFollowShooterActive_1.LevelConditionCheckFollowShooterActive);
         this.$Te("CheckEntitySelfDirection", LevelConditionCheckEntitySelfDirection_1.LevelConditionCheckEntitySelfDirection);
         this.$Te("CheckEntityPrefabPerformanceType", LevelConditionCheckEntityPerformanceType_1.LevelConditionCheckEntityPerformanceType);
-        this.$Te("CheckIsInDollGrabGamePlay", LevelConditionCheckDollGrabMachineGameplay_1.LevelConditionCheckDollGrabMachineGameplay)
+        this.$Te("CheckIsInDollGrabGamePlay", LevelConditionCheckDollGrabMachineGameplay_1.LevelConditionCheckDollGrabMachineGameplay);
+        this.$Te(E_LGC.CheckTrialRole, LevelConditionCheckTrialRole_1.LevelConditionCheckTrialRole, [EventDefine_1.EEventName.OnRoleTrialStateChanged]);
+        this.$Te(E_LGC.CheckInteractiveItemsFunctionEnable, LevelConditionCheckInteractiveItemsFunctionEnable_1.LevelConditionCheckInteractiveItemsFunctionEnable, [EventDefine_1.EEventName.OnInteractiveItemsFunctionEnableChanged]);
+        this.$Te(E_LGC.CheckPhantomTeam, LevelConditionCheckPhantomTeam_1.LevelConditionCheckPhantomTeam, [EventDefine_1.EEventName.OnUpdateTeamGroupType]);
+        this.$Te(E_LGC.CheckOperationRestrict, LevelConditionCheckOperationRestrict_1.LevelConditionCheckOperationRestrict, [EventDefine_1.EEventName.OnLevelInputLockChanged]);
+        this.$Te(E_LGC.CheckCameraMode, LevelConditionCheckCameraMode_1.LevelConditionCheckCameraMode, [EventDefine_1.EEventName.CameraModeChanged]);
+        this.$Te(E_LGC.CheckGameplayClosedSegment, LevelConditionCheckGameplayClosedSegment_1.LevelConditionCheckGameplayClosedSegment, [EventDefine_1.EEventName.OnInstanceChange, EventDefine_1.EEventName.OnEnterVehicle, EventDefine_1.EEventName.OnGeneralLogicTreeTimerUpdate]);
+        this.$Te(E_LGC.CheckCharacterTagsRestrict, LevelConditionCheckCharacterTagsRestrict_1.LevelConditionCheckCharacterTagsRestrict, [EventDefine_1.EEventName.OnGlobalGameplayTagChanged]);
+        this.$Te(E_LGC.CheckQuestClosedSegment, LevelConditionCheckQuestClosedSegment_1.LevelConditionCheckQuestClosedSegment, [EventDefine_1.EEventName.GeneralLogicTreeOccupationInfoChanged]);
+        this.$Te(E_LGC.CheckCharacterMotionState, LevelConditionCheckCharacterMotionState_1.LevelConditionCheckCharacterMotionState, [EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged, EventDefine_1.EEventName.CharOnPositionStateChanged, EventDefine_1.EEventName.CharOnPositionSubStateChanged])
     }
     static $Te(e, i, n)
     {

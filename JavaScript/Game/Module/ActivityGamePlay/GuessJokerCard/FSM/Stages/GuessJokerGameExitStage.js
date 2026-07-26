@@ -15,7 +15,7 @@ class GuessJokerGameExitStage extends GuessJokerStageBase_1.GuessJokerStageBase
         ModelManager_1.ModelManager.GuessJokerGamePlayModel.CloseGamePlayViewAsync().then(() =>
         {}).catch(e =>
         {
-            Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJoker关闭游戏界面失败", ["error", e])
+            Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "GuessJoker关闭游戏界面失败", ["error", e])
         });
         var e = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetRoleId();
         e = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerAiConfigByRoleId(e)?.NpcId;

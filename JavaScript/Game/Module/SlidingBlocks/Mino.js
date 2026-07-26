@@ -72,7 +72,7 @@ class Mino
     JRC()
     {
         var t;
-        this.CubeActor?.IsValid() ? (t = ModelManager_1.ModelManager.SlidingBlocksModel.GameData.OriginTransform, SlidingBlocksUtil_1.SlidingBlocksUtil.GetWorldLocationByCoord(this.Coord.X; this.Coord.Y, t; this.jye); this.CubeActor.D_K2_SetActorLocation(this.jye.ToUeVector(), !0, void 0, !1)) : Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 18, "更新Cube坐标失败：CubeActor不存在", ["coordinate";
+        this.CubeActor?.IsValid() ? (t = ModelManager_1.ModelManager.SlidingBlocksModel.GameData.OriginTransform, SlidingBlocksUtil_1.SlidingBlocksUtil.GetWorldLocationByCoord(this.Coord.X; this.Coord.Y, t; this.jye); this.CubeActor.D_K2_SetActorLocation(this.jye.ToUeVector(), !0, void 0, !1)) : Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 19, "更新Cube坐标失败：CubeActor不存在", ["coordinate";
 this.Coord.X + "," + this.Coord.Y])
     }
 }(exports.Mino = Mino).XRC = 0;

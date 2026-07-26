@@ -98,10 +98,6 @@ class WorldMapExtraUiPanel extends UiPanelBase_1.UiPanelBase
     {}
     GetBackgroundMusicAudioEvent()
     {}
-    SetOpenParam(e)
-    {
-        this.OpenParam = e
-    }
 }
 exports.WorldMapExtraUiPanel = WorldMapExtraUiPanel;
 //# sourceMappingURL=WorldMapExtraUiPanel.js.map

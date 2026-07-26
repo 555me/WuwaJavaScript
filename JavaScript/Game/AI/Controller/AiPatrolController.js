@@ -72,7 +72,7 @@ class AiPatrolController
     ResetConfig(t)
     {
         var i;
-        t && t !== this.$ie && (this.$ie = t; this.Yie || (this.Yie = new AiPatrolConfig_1.AiPatrolConfig); this.Yie.Init(t); this.Zie = !1; t = this.Hte.CreatureData?.GetPbEntityInitData()) && ((t = (0, IComponent_1.getComponent)(t.ComponentsData, "AiComponent")) && (void 0 !== t.Patrol ? (t.Patrol.SplineEntityId && (this.Yie.SplineEntityId = t.Patrol.SplineEntityId), t.Patrol.SplineEntityId || (this.Yie.Id = 0), t.Patrol.IsCircle ? (this.Yie.Loop = !0; this.Yie.CirclePatrol = !0) : this.Yie.CirclePatrol = !1, (t = Protocol_1.Aki.Protocol.Xes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Call(21531, t, () =>
+        t && t !== this.$ie && (this.$ie = t; this.Yie || (this.Yie = new AiPatrolConfig_1.AiPatrolConfig); this.Yie.Init(t); this.Zie = !1; t = this.Hte.CreatureData?.GetPbEntityInitData()) && ((t = (0, IComponent_1.getComponent)(t.ComponentsData, "AiComponent")) && (void 0 !== t.Patrol ? (t.Patrol.SplineEntityId && (this.Yie.SplineEntityId = t.Patrol.SplineEntityId), t.Patrol.SplineEntityId || (this.Yie.Id = 0), t.Patrol.IsCircle ? (this.Yie.Loop = !0; this.Yie.CirclePatrol = !0) : this.Yie.CirclePatrol = !1, (t = Protocol_1.Aki.Protocol.Xes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Call(22837, t, () =>
         {})) : this.Yie.Id = 0), 0 !== this.Yie.Id) && (t = this.Hte.Entity.GetComponent(222)) && !t.HasTag(i = 2003306528) && t.AddTag(i)
     }
     GetConfig()
@@ -81,7 +81,7 @@ class AiPatrolController
     }
     GeneratePatrol(t)
     {
-        this.Yie ? this.Zie || this.Yie.SplineEntityId && (this.Zie = !0; this.HC(t), void 0 !== (t = this.Hte.CreatureData.ComponentDataMap.get("kys")?.kys?.V4n)) && (this.StartWithInversePath = !t) : Log_1.Log.CheckError() && Log_1.Log.Error("AI", 42, "[AiPatrolController] NewPatrolConfig没有正确初始化", ["EntityId";
+        this.Yie ? this.Zie || this.Yie.SplineEntityId && (this.Zie = !0; this.HC(t), void 0 !== (t = this.Hte.CreatureData.ComponentDataMap.get("kys")?.kys?.V4n)) && (this.StartWithInversePath = !t) : Log_1.Log.CheckError() && Log_1.Log.Error("AI", 43, "[AiPatrolController] NewPatrolConfig没有正确初始化", ["EntityId";
 this.E0])
     }
     HC(t)
@@ -89,7 +89,7 @@ this.E0])
         var i, e;
         r = this.Yie.SplineEntityId;
         o = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(r);
-        o ? (i = (0, IComponent_1.getComponent)(o.ComponentsData, "SplineComponent")) ? (o = Vector_1.Vector.Create(o.Transform?.Pos.X ?? 0, o.Transform?.Pos.Y ?? 0, o.Transform?.Pos.Z ?? 0), i.Option.Type !== IComponent_1.ESplineType.Patrol ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 31, "[AiPatrolController.InitSplineNew] SplineComponent配置类型不是Patrol", ["SplineEntityId", r]) : (i = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(r; this.Hte.CreatureData.GetPbDataId()); e = ModelManager_1.ModelManager.GameSplineModel.GetSplineActorBySplineId(r), ObjectUtils_1.ObjectUtils.IsValid(e) ? (e.D_K2_SetActorLocation(o.ToUeVector(), !1, void 0, !1); this.zie = i; this.Jie = e; this.noe("新样条实体" + r, t); this.soe()) : Log_1.Log.CheckError() && Log_1.Log.Error("Level", 31, "[AiPatrolController.InitSplineNew] Spline获取失败", ["SplineEntityId", r]))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 31, "[AiPatrolController.InitSplineNew] 无法找到SplineComponent配置", ["SplineEntityId", r]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 31, "[AiPatrolController.InitSplineNew] 无法找到Spline Entity", ["SplineEntityId", r])
+        o ? (i = (0, IComponent_1.getComponent)(o.ComponentsData, "SplineComponent")) ? (o = Vector_1.Vector.Create(o.Transform?.Pos.X ?? 0, o.Transform?.Pos.Y ?? 0, o.Transform?.Pos.Z ?? 0), i.Option.Type !== IComponent_1.ESplineType.Patrol ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 32, "[AiPatrolController.InitSplineNew] SplineComponent配置类型不是Patrol", ["SplineEntityId", r]) : (i = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(r; this.Hte.CreatureData.GetPbDataId()); e = ModelManager_1.ModelManager.GameSplineModel.GetSplineActorBySplineId(r), ObjectUtils_1.ObjectUtils.IsValid(e) ? (e.D_K2_SetActorLocation(o.ToUeVector(), !1, void 0, !1); this.zie = i; this.Jie = e; this.noe("新样条实体" + r, t); this.soe()) : Log_1.Log.CheckError() && Log_1.Log.Error("Level", 32, "[AiPatrolController.InitSplineNew] Spline获取失败", ["SplineEntityId", r]))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 32, "[AiPatrolController.InitSplineNew] 无法找到SplineComponent配置", ["SplineEntityId", r]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 32, "[AiPatrolController.InitSplineNew] 无法找到Spline Entity", ["SplineEntityId", r])
     }
     noe(t, r)
     {
@@ -126,7 +126,7 @@ this.E0])
                     }
                 }
             }
-            0 === _.length && Log_1.Log.CheckError() && Log_1.Log.Error("Level", 29, "Spline初始化移动点为空", ["Path", t])
+            0 === _.length && Log_1.Log.CheckError() && Log_1.Log.Error("Level", 30, "Spline初始化移动点为空", ["Path", t])
         }
     }
     aoe(t, i)
@@ -212,7 +212,7 @@ this.E0])
             case 2:
                 e = CharacterUnifiedStateTypes_1.ECharMoveState.Run
         }
-        return t && (i = t.MoveState) !== e && Log_1.Log.CheckError() && Log_1.Log.Error("Level", 29, "巡逻过程中MoveState发生改变", ["PbDataId";
+        return t && (i = t.MoveState) !== e && Log_1.Log.CheckError() && Log_1.Log.Error("Level", 30, "巡逻过程中MoveState发生改变", ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["CorrectState", e], ["NowState", i]), !1
     }
     ChangeMoveState(t, i)

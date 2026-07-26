@@ -71,7 +71,7 @@ class GuideEffectAssistant extends ControllerAssistantBase_1.ControllerAssistant
                         t = -1;
                         for ([s, n] of i)
                         {
-                            if (!n.SplinePoints) return void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 31, "当前追踪任务Spline未找到", ["TrackQuestId:";
+                            if (!n.SplinePoints) return void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 32, "当前追踪任务Spline未找到", ["TrackQuestId:";
 this.$oo], ["SplineId", s]));
                             var [r, a, _] = this.tro(o, n);
                             !r || _ > ConfigManager_1.ConfigManager.LevelGamePlayConfig.GenExtraGuideEffectMaxDist || (n.BestIndex = a, _ < e && (e = _; t = s))
@@ -83,14 +83,14 @@ this.$oo], ["SplineId", s]));
                         {
                             var h;
                             c = this.oro(o, l, l.BestIndex; f === t && E);
-                            this.Yoo <= 0 ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 31, "当前位置无法生成spline", ["TrackQuestId:";
+                            this.Yoo <= 0 ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 32, "当前位置无法生成spline", ["TrackQuestId:";
 this.$oo], ["SplineId", f]) : (h = l.SplineData.Effect; h = this.rro(h, c); l.CurActor = c, EffectSystem_1.EffectSystem.IsValid(h) && (l.EffectHandle = h; l.State = 1, EffectSystem_1.EffectSystem.GetEffectActor(h).K2_AttachToActor(c, void 0, 2, 2, 2, !1), (c = EffectSystem_1.EffectSystem.GetNiagaraComponent(h)) instanceof UE.NiagaraComponent && c.ReinitializeSystem(); this.Joo === IComponent_1.EEffectSplineCreateMode.EquidistantPoint && (h = Math.ceil(l.SplineLength / this._0e); c.SetIntParameter(new UE.FName("SpawnCount"), h)); l.ShowTime = Time_1.Time.Now; l.HideTime = l.ShowTime + l.Duration * TimeUtil_1.TimeUtil.InverseMillisecond))
                         }
                     }
-                    else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 33, "当前追踪任务未配置引导特效", ["TrackQuestId:";
+                    else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 34, "当前追踪任务未配置引导特效", ["TrackQuestId:";
 this.$oo])
                 }
-            else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 33, "当前无追踪任务")
+            else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 34, "当前无追踪任务")
         };
         this.nro = (e, t, i) =>
         {
@@ -110,7 +110,7 @@ this.$oo])
     }
     rro(e, t)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Guide", 31, "[GuideEffectAssistant] 生成新的特效");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Guide", 32, "[GuideEffectAssistant] 生成新的特效");
         var i = MathUtils_1.MathUtils.DefaultTransformDouble;
         return EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, i, e, "[GuideEffectAssistant.GenerateEffectHandle]", new EffectContext_1.EffectContext(void 0, t))
     }
@@ -213,7 +213,7 @@ this.$oo])
     {
         var i;
         s = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(e);
-        s ? (i = (0, IComponent_1.getComponent)(s.ComponentsData, "SplineComponent")) ? (s = Vector_1.Vector.Create(s.Transform?.Pos.X ?? 0, s.Transform?.Pos.Y ?? 0, s.Transform?.Pos.Z ?? 0), i.Option.Type !== IComponent_1.ESplineType.Effect ? Log_1.Log.CheckError() && Log_1.Log.Error("Level", 31, "[SceneItemGuidePathComponent.LoadPathAsset] SplineComponent配置类型不是Effect", ["SplineEntityId", e]) : (this.Joo = i.Option.CreateOption.Type; this.Joo === IComponent_1.EEffectSplineCreateMode.EquidistantPoint && (i = i.Option.CreateOption; this._0e = i.Space), Global_1.Global.BaseCharacter ? this._Am(e, s, t) : (this.sAm = e; this.aAm = s; this.hAm = t, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.lAm)))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 31, "[SceneItemGuidePathComponent.LoadPathAsset] 无法找到SplineComponent配置", ["SplineEntityId", e]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 31, "[SceneItemGuidePathComponent.LoadPathAsset] 无法找到Spline Entity", ["SplineEntityId", e])
+        s ? (i = (0, IComponent_1.getComponent)(s.ComponentsData, "SplineComponent")) ? (s = Vector_1.Vector.Create(s.Transform?.Pos.X ?? 0, s.Transform?.Pos.Y ?? 0, s.Transform?.Pos.Z ?? 0), i.Option.Type !== IComponent_1.ESplineType.Effect ? Log_1.Log.CheckError() && Log_1.Log.Error("Level", 32, "[SceneItemGuidePathComponent.LoadPathAsset] SplineComponent配置类型不是Effect", ["SplineEntityId", e]) : (this.Joo = i.Option.CreateOption.Type; this.Joo === IComponent_1.EEffectSplineCreateMode.EquidistantPoint && (i = i.Option.CreateOption; this._0e = i.Space), Global_1.Global.BaseCharacter ? this._Am(e, s, t) : (this.sAm = e; this.aAm = s; this.hAm = t, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.lAm)))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 32, "[SceneItemGuidePathComponent.LoadPathAsset] 无法找到SplineComponent配置", ["SplineEntityId", e]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 32, "[SceneItemGuidePathComponent.LoadPathAsset] 无法找到Spline Entity", ["SplineEntityId", e])
     }
     _Am(e, t, i)
     {
@@ -240,7 +240,7 @@ this.$oo])
             i.SplineData = n.SplineData;
             i.SplineLength = s.GetSplineLength()
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Level", 31, "[SceneItemGuidePathComponent.LoadPathAsset] Spline生成失败", ["SplineEntityId", e])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Level", 32, "[SceneItemGuidePathComponent.LoadPathAsset] Spline生成失败", ["SplineEntityId", e])
     }
     ClearQuestTraceEffect(e)
     {

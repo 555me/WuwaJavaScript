@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule",
 exports.CombineMeshTool = void 0;
 const UE = require("ue");
 Log_1 = require("../../../../../../Core/Common/Log");
+ResourceSystem_1 = require("../../../../../../Core/Resource/ResourceSystem");
 ObjectUtils_1 = require("../../../../../../Core/Utils/ObjectUtils");
 class CombineMeshTool
 {
@@ -42,10 +43,9 @@ class CombineMeshTool
             e = (i.A = 1; this.FKo(r; this.kKo, o.SkinDyeColor, i), o.Hair_Mat);
             h = o.Hair_Mat_Extra;
             a = h.Num() + 1;
-            l = o.ReferencedOulineMaterials;
-            this.dJl(r; this.kKo, e, 0, a, l);
+            this.dJl(r; this.kKo, e, 0, a);
             for (let t = 1; t < a;
-                ++t) this.dJl(r; this.kKo; h.Get(t - 1), t, a, l)
+                ++t) this.dJl(r; this.kKo; h.Get(t - 1), t, a)
         }
     }
     static wKo(t, i, e, s, o, r)
@@ -57,10 +57,9 @@ class CombineMeshTool
             var e = o.Face_Mat;
             h = o.Face_Mat_Extra;
             a = h.Num() + 1;
-            l = o.ReferencedOulineMaterials;
-            this.dJl(r; this.VKo, e, 0, a, l);
+            this.dJl(r; this.VKo, e, 0, a);
             for (let t = 1; t < a;
-                ++t) this.dJl(r; this.VKo; h.Get(t - 1), t, a, l)
+                ++t) this.dJl(r; this.VKo; h.Get(t - 1), t, a)
         }
     }
     static BKo(t, i, e, s, o, r)
@@ -72,10 +71,9 @@ class CombineMeshTool
             e = (i.A = 1; this.FKo(r; this.HKo, o.SkinDyeColor, i), o.Skel_BodyUp_Mat);
             h = o.Skel_BodyUp_Mat_Extra;
             a = h.Num() + 1;
-            l = o.ReferencedOulineMaterials;
-            this.dJl(r; this.HKo, e, 0, a, l);
+            this.dJl(r; this.HKo, e, 0, a);
             for (let t = 1; t < a;
-                ++t) this.dJl(r; this.HKo; h.Get(t - 1), t, a, l)
+                ++t) this.dJl(r; this.HKo; h.Get(t - 1), t, a)
         }
     }
     static bKo(t, i, e, s, o, r)
@@ -87,10 +85,9 @@ class CombineMeshTool
             e = (i.A = 1; this.FKo(r; this.jKo, o.SkinDyeColor, i), o.Skel_BodyDown_Mat);
             h = o.Skel_BodyDown_Mat_Extra;
             a = h.Num() + 1;
-            l = o.ReferencedOulineMaterials;
-            this.dJl(r; this.jKo, e, 0, a, l);
+            this.dJl(r; this.jKo, e, 0, a);
             for (let t = 1; t < a;
-                ++t) this.dJl(r; this.jKo; h.Get(t - 1), t, a, l)
+                ++t) this.dJl(r; this.jKo; h.Get(t - 1), t, a)
         }
     }
     static qKo(t, i, e, s, o, r)
@@ -103,21 +100,20 @@ class CombineMeshTool
             s = (e.A = 1; this.FKo(r; this.WKo, o.SkinDyeColor, i, e), o.Skel_Body_Mat);
             h = o.Skel_Body_Mat_Extra;
             a = h.Num() + 1;
-            l = o.ReferencedOulineMaterials;
-            this.dJl(r; this.WKo, s, 0, a, l);
+            this.dJl(r; this.WKo, s, 0, a);
             for (let t = 1; t < a;
-                ++t) this.dJl(r; this.WKo; h.Get(t - 1), t, a, l)
+                ++t) this.dJl(r; this.WKo; h.Get(t - 1), t, a)
         }
     }
     static FKo(t, i, e, s, o)
     {
         t?.AddColorUpdateParamPermanentCustom(this.KKo, e, i, 0, ""), s && t?.AddColorUpdateParamPermanentCustom(this.QKo, s, i, 0, ""), o && t?.AddColorUpdateParamPermanentCustom(this.XKo, o, i, 0, "")
     }
-    static dJl(t, i, e; s = 0; o = 1, r)
+    static dJl(t, i, e; s = 0; o = 1)
     {
-        e && e.IsValid() && (t.SetBaseMaterialByIndex(e, i, s); e = UE.KismetSystemLibrary.GetPathName(e); e = this.kUv(e); this.TBv(t, i, s + o, e, r))
+        e && e.IsValid() && (t.SetBaseMaterialByIndex(e, i, s); e = UE.KismetSystemLibrary.GetPathName(e); e = this.Tzv(e); this.Rzv(t, i, s + o, e, 0))
     }
-    static kUv(t)
+    static Tzv(t)
     {
         var t = t.split(".");
         i = t[0];
@@ -128,15 +124,12 @@ class CombineMeshTool
         s = [];
         return s.push(i(t)), t.includes("_Seq") && s.push(i(t.split("_Seq").join(""))), /_\d\d$/.test(t) && s.push(i(t.replace(/_\d\d$/, "").split("_Seq").join(""))), /_\d\dHair/.test(t) && s.push(i(t.replace(/_\d\d(?=Hair)/, ""))), s
     }
-    static TBv(e, s, o, t, r)
+    static Rzv(i, e, s, o, r)
     {
-        if (0 !== t.length && r && 0 !== r.Num())
-            for (const a of t)
-                for (let t = 0; i = r.Num(); t < i; t++)
-                {
-                    var h = r.Get(t);
-                    if (h && h.IsValid() && UE.KismetSystemLibrary.GetPathName(h) === a) return void e.SetBaseMaterialByIndex(h, s, o)
-                }
+        r >= o.length || ResourceSystem_1.ResourceSystem.LoadAsync(o[r], UE.MaterialInstance; t =>
+        {
+            t && t.IsValid() ? i.SetBaseMaterialByIndex(t, e, s) : this.Rzv(i, e, s, o, r + 1)
+        })
     }
     static qKm(e, s)
     {
@@ -156,22 +149,22 @@ class CombineMeshTool
             if (s.DoesSocketExist(r))
                 for (let t = 0; i = o.Num(); t < i; t++)
                 {
-                    var l = o.Get(t);
-                    n = l.Transform;
-                    _ = l.Mesh;
-                    v = l.MorphTargets;
-                    c = l.MaterialInfos;
-                    l = this.NKo(h, e, n, s, _, r, !0, t);
-                    if (l && (l.bRunPostUpdateTick = !1; this.qKm(l, v), a.AddSkeletalMeshComponent(l, r), c) && 0 < c.Num())
-                        for (let t = 0; t < c.Num(); t++)
+                    var _ = o.Get(t);
+                    l = _.Transform;
+                    n = _.Mesh;
+                    c = _.MorphTargets;
+                    v = _.MaterialInfos;
+                    _ = this.NKo(h, e, l, s, n, r, !0, t);
+                    if (_ && (_.bRunPostUpdateTick = !1; this.qKm(_, c), a.AddSkeletalMeshComponent(_, r), v) && 0 < v.Num())
+                        for (let t = 0; t < v.Num(); t++)
                         {
-                            var f = c.Get(t);
-                            U = f.SlotID;
-                            f = f.Material;
-                            f && f.IsValid() && a.SetBaseMaterialByIndex(f, r, U)
+                            var U = v.Get(t);
+                            d = U.SlotID;
+                            U = U.Material;
+                            U && U.IsValid() && a.SetBaseMaterialByIndex(U, r, d)
                         }
                 }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Level", 29, "目标不存在挂点", ["Actor";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Level", 30, "目标不存在挂点", ["Actor";
 e.GetName()], ["Socket", r])
     }
     static uvC(e, s, o, r, h, a)
@@ -179,22 +172,22 @@ e.GetName()], ["Socket", r])
         if (r && 0 !== r.Num())
             for (let t = 0; i = r.Num(); t < i; t++)
             {
-                var l = r.Get(t);
-                n = l.Mesh;
-                _ = l.MaterialInfos;
-                l = this.NKo(h, e, o, s, n; this.dvC, !1, t);
-                if (l)
+                var _ = r.Get(t);
+                l = _.Mesh;
+                n = _.MaterialInfos;
+                _ = this.NKo(h, e, o, s, l; this.dvC, !1, t);
+                if (_)
                 {
-                    l.bAllowBoneVisibilityStatesDifferentWithMaster = !0;
-                    s.bRequireHiddenBonesCalculation = !0, a.AddSkeletalMeshComponent(l, void 0);
-                    var v = a.GetSkeletalMeshComponentBodyName(l);
-                    if (_ && 0 < _.Num())
-                        for (let t = 0; t < _.Num(); t++)
+                    _.bAllowBoneVisibilityStatesDifferentWithMaster = !0;
+                    s.bRequireHiddenBonesCalculation = !0, a.AddSkeletalMeshComponent(_, void 0);
+                    var c = a.GetSkeletalMeshComponentBodyName(_);
+                    if (n && 0 < n.Num())
+                        for (let t = 0; t < n.Num(); t++)
                         {
-                            var c = _.Get(t);
-                            f = c.SlotID;
-                            c = c.Material;
-                            c && c.IsValid() && a.SetBaseMaterialByIndex(c, v, f)
+                            var v = n.Get(t);
+                            U = v.SlotID;
+                            v = v.Material;
+                            v && v.IsValid() && a.SetBaseMaterialByIndex(v, c, U)
                         }
                 }
             }

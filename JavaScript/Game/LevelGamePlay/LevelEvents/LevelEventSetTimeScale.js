@@ -13,7 +13,7 @@ class LevelEventSetTimeScale extends LevelGeneralBase_1.LevelEventBase
 {
     ExecuteNew(e, l, o)
     {
-        if (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 57, "[LevelEventSetTimeScale]"), e)
+        if (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 58, "[LevelEventSetTimeScale]"), e)
         {
             if ("Global" === e.Config.Type)
             {
@@ -23,10 +23,10 @@ class LevelEventSetTimeScale extends LevelGeneralBase_1.LevelEventBase
                     const t = e.Duration * TimeUtil_1.TimeUtil.InverseMillisecond;
                     0 < t && (ControllerHolder_1.ControllerHolder.CharacterController.EnterSelfCenteredMode(3, e.TimeScale, e.Duration); LevelEventSetTimeScale.pE1 = TimerSystem_1.GameplayTimerSystem.Delay(() =>
                     {
-                        ControllerHolder_1.ControllerHolder.CharacterController.ExitSelfCenteredMode(3), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 57, "[LevelEventSetTimeScale] AutoClose", ["interval(ms)", t])
-                    }, t), Log_1.Log.CheckInfo()) && Log_1.Log.Info("LevelEvent", 57, "[LevelEventSetTimeScale] Open", ["interval(ms)", t])
+                        ControllerHolder_1.ControllerHolder.CharacterController.ExitSelfCenteredMode(3), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 58, "[LevelEventSetTimeScale] AutoClose", ["interval(ms)", t])
+                    }, t), Log_1.Log.CheckInfo()) && Log_1.Log.Info("LevelEvent", 58, "[LevelEventSetTimeScale] Open", ["interval(ms)", t])
                 }
-                else "Close" === e.Type && (1 === e.TimeScaleCloseSource ? ControllerHolder_1.ControllerHolder.CharacterController.ExitSelfCenteredMode(3) : 2 === e.TimeScaleCloseSource ? ControllerHolder_1.ControllerHolder.CharacterController.ExitSkillSelfCenteredMode() : ControllerHolder_1.ControllerHolder.CharacterController.ExitAllSelfCenteredMode(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("LevelEvent", 57, "[LevelEventSetTimeScale] Close", ["TimeScaleCloseSource", e.TimeScaleCloseSource ?? -1])
+                else "Close" === e.Type && (1 === e.TimeScaleCloseSource ? ControllerHolder_1.ControllerHolder.CharacterController.ExitSelfCenteredMode(3) : 2 === e.TimeScaleCloseSource ? ControllerHolder_1.ControllerHolder.CharacterController.ExitSkillSelfCenteredMode() : ControllerHolder_1.ControllerHolder.CharacterController.ExitAllSelfCenteredMode(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("LevelEvent", 58, "[LevelEventSetTimeScale] Close", ["TimeScaleCloseSource", e.TimeScaleCloseSource ?? -1])
             }
         }
         else this.FinishExecute(!0)

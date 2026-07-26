@@ -17,7 +17,7 @@ class LevelBuffSetWalkableFloorAngle extends LevelBuffBase_1.LevelBuffBase
     {
         var e = this.Entity.CheckGetComponent(193).CharacterMovement;
         l = (this.s$o = e.WalkableFloorAngle, Number(this.Params[0]));
-        l ? e.SetWalkableFloorAngle(l) : Log_1.Log.CheckError() && Log_1.Log.Error("Level", 28, "LevelBuffSetWalkableFloorAngle玩法效果缺少参数", ["Buff";
+        l ? e.SetWalkableFloorAngle(l) : Log_1.Log.CheckError() && Log_1.Log.Error("Level", 29, "LevelBuffSetWalkableFloorAngle玩法效果缺少参数", ["Buff";
 this.BuffId])
     }
     OnRemoved(e)

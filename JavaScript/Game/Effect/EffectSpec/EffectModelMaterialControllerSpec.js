@@ -36,7 +36,7 @@ class EffectModelMaterialControllerSpec extends EffectSpec_1.EffectSpec
     }
     OnInit()
     {
-        return this.EffectModel.MaterialControllerData || this.EffectModel.MaterialControllerGroupData || Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 25, "EffectModelMaterialController未配置材质控制器或材质控制器组", ["EffectModelData";
+        return this.EffectModel.MaterialControllerData || this.EffectModel.MaterialControllerGroupData || Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 26, "EffectModelMaterialController未配置材质控制器或材质控制器组", ["EffectModelData";
 this.EffectModel.GetName()]), !0
     }
     OnPlay()
@@ -44,7 +44,7 @@ this.EffectModel.GetName()]), !0
         this.MaterialControllerHandle = void 0;
         this.MaterialControllerGroupHandle = void 0;
         this.RenderComp = this.GetOrCreateRenderingComponent();
-        this.RenderComp || Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 25, "EffectModelMaterialController播放失败，找不到渲染组件或骨骼网格体", ["EffectModelData";
+        this.RenderComp || Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 26, "EffectModelMaterialController播放失败，找不到渲染组件或骨骼网格体", ["EffectModelData";
 this.EffectModel.GetName()]);
         this.EffectModel.MaterialControllerData && (this.MaterialControllerHandle = this.RenderComp?.AddMaterialControllerData(this.EffectModel.MaterialControllerData));
         this.EffectModel.MaterialControllerGroupData && (this.MaterialControllerGroupHandle = this.RenderComp?.AddMaterialControllerData(this.EffectModel.MaterialControllerGroupData))

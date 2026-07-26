@@ -17,7 +17,7 @@ class PhotographQuickController extends ControllerBase_1.ControllerBase
 {
     static get Model()
     {
-        return this.DYp
+        return this.qYp
     }
     static Init()
     {
@@ -61,7 +61,7 @@ class PhotographQuickController extends ControllerBase_1.ControllerBase
         this.Model.InitHandlerForCaptureCollect()
     }
 }
-exports.PhotographQuickController = PhotographQuickController, (_a = PhotographQuickController).DYp = new PhotographQuickModel_1.PhotographQuickModel;
+exports.PhotographQuickController = PhotographQuickController, (_a = PhotographQuickController).qYp = new PhotographQuickModel_1.PhotographQuickModel;
 PhotographQuickController.q8i = (e, t) =>
 {
     var i;

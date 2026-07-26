@@ -187,7 +187,7 @@ class PersonalModel extends ModelBase_1.ModelBase
         {
             var a = t[e];
             i = this.Bha(a.J7n);
-            void 0 === i ? Log_1.Log.CheckError() && Log_1.Log.Error("Personal", 58, "初始化卡牌,无效CardId", ["cardId", a.J7n]) : i.RefreshData(a.qSs ?? !1, !0)
+            void 0 === i ? Log_1.Log.CheckError() && Log_1.Log.Error("Personal", 59, "初始化卡牌,无效CardId", ["cardId", a.J7n]) : i.RefreshData(a.qSs ?? !1, !0)
         }
     }
     wha()
@@ -218,7 +218,7 @@ class PersonalModel extends ModelBase_1.ModelBase
     AddCardUnlockList(e, t)
     {
         var r = this.Bha(e);
-        void 0 === r ? Log_1.Log.CheckError() && Log_1.Log.Error("Personal", 58, "新解锁卡牌,无效CardId", ["cardId", e]) : (r.RefreshData(t, !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPersonalCardRefreshRedDot))
+        void 0 === r ? Log_1.Log.CheckError() && Log_1.Log.Error("Personal", 59, "新解锁卡牌,无效CardId", ["cardId", e]) : (r.RefreshData(t, !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPersonalCardRefreshRedDot))
     }
     GetCardDataList()
     {
@@ -271,7 +271,7 @@ class PersonalModel extends ModelBase_1.ModelBase
     GetPlayerHeadData(e; t = !0)
     {
         var r = this.C3l.get(e);
-        return void 0 === r && t && Log_1.Log.CheckError() && Log_1.Log.Error("Personal", 58, "获取玩家头像数据失败", ["playerHeadId", e]), r
+        return void 0 === r && t && Log_1.Log.CheckError() && Log_1.Log.Error("Personal", 59, "获取玩家头像数据失败", ["playerHeadId", e]), r
     }
     GetPlayerShowHeadDataList()
     {
@@ -354,7 +354,7 @@ class PersonalModel extends ModelBase_1.ModelBase
     GetPlayerTitleStarLevel(e)
     {
         var t = this.Qac.get(e);
-        return t ? t.StarLevel ?? 0 : (Log_1.Log.CheckError() && Log_1.Log.Error("Personal", 71, "称号id无效", ["playerTitleId", e]), 0)
+        return t ? t.StarLevel ?? 0 : (Log_1.Log.CheckError() && Log_1.Log.Error("Personal", 72, "称号id无效", ["playerTitleId", e]), 0)
     }
     GetPlayerTitleList()
     {

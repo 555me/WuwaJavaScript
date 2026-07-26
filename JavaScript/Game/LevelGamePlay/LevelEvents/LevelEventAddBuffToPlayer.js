@@ -18,7 +18,7 @@ class LevelEventAddBuffToPlayer extends LevelEventAddBuffClientPrePerformance_1.
                 return ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
             case 3:
             case 4:
-                Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 72, `[${this.GetDebugName()}] 剧情、玩法演出编队类型角色触发了实体的TriggerComponent，不合理`, ["context", e])
+                Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 73, `[${this.GetDebugName()}] 剧情、玩法演出编队类型角色触发了实体的TriggerComponent，不合理`, ["context", e])
         }
     }
     GetBuffIds(e)

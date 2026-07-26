@@ -194,7 +194,7 @@ class ShipTowerStageData
     }
     UpdateCurSelectTeamIndex(e)
     {
-        this.CurSelectTeamIndex === e ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 78, "UpdateCurSelectTeamIndex", ["index", e]) : this.CurSelectTeamIndex = e
+        this.CurSelectTeamIndex === e ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 79, "UpdateCurSelectTeamIndex", ["index", e]) : this.CurSelectTeamIndex = e
     }
     UpdateOtherTeamRoleToModel(t)
     {

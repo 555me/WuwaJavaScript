@@ -54,7 +54,7 @@ class TetrisGridRow
         {
             const m = this.PLC.get(c);
             var o = SlidingBlocksGlobal_1.SlidingBlocksGlobal.GetMinoDestroyEffectPath(e.PlayMode);
-            o = this.C8p(o; e =>
+            o = this.y8p(o; e =>
             {
                 e = ItemMaterialManager_1.ItemMaterialManager.AddMaterialData(m.CubeActor, e);
                 this.adp.set(c, e)
@@ -71,7 +71,7 @@ class TetrisGridRow
                 _.SetResult()
             }, r * TimeUtil_1.TimeUtil.InverseMillisecond), await _.Promise
         }
-        EffectSystem_1.EffectSystem.StopEffectById(t, "Tetromino.TryExecuteLineClear", !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "lineClear特效播放完毕");
+        EffectSystem_1.EffectSystem.StopEffectById(t, "Tetromino.TryExecuteLineClear", !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 19, "lineClear特效播放完毕");
         for (const u of i)
         {
             var l = this.PLC.get(u);
@@ -93,10 +93,10 @@ class TetrisGridRow
         {
             i.SetResult()
         });
-        return await i.Promise, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "生成消除特效", ["y";
+        return await i.Promise, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 19, "生成消除特效", ["y";
 this.RowIndex]), t
     }
-    async C8p(e, i)
+    async y8p(e, i)
     {
         if (e && !StringUtils_1.StringUtils.IsBlank(e))
         {

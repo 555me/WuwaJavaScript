@@ -50,9 +50,7 @@ class TaskMarkItemView extends ServerMarkItemView_1.ServerMarkItemView
     bl()
     {
         this.VRi();
-        this.OnIconPathChanged(this.Holder.IconPath);
-        this.MarkItemTopRightIconHandle.Update();
-        this.MarkItemTopRightIconHandle.ApplyModified()
+        this.OnIconPathChanged(this.Holder.IconPath)
     }
     VRi()
     {
@@ -80,14 +78,14 @@ class TaskMarkItemView extends ServerMarkItemView_1.ServerMarkItemView
             {
                 var r;
                 a = this.Holder;
-                h = a.RangeMarkShowDis;
-                n = h + 2;
+                n = a.RangeMarkShowDis;
+                h = n + 2;
                 let e = 0;
                 t = !1;
                 i = !0;
-                t = 0 !== a.RangeMarkShowDisUp || 0 !== a.RangeMarkShowDisDown ? (r = (s.Z - this.Holder.WorldPosition.Z) * MapDefine_1.FLOAT_0_01; e = Vector_1.Vector.Dist2D(s; this.Holder.WorldPosition) * MapDefine_1.FLOAT_0_01; i = r < a.RangeMarkShowDisUp && r > a.RangeMarkShowDisDown, e > h && r > a.RangeMarkShowDisUp && r < a.RangeMarkShowDisDown) : (e = Vector_1.Vector.Dist(s; this.Holder.WorldPosition) * MapDefine_1.FLOAT_0_01) > h;
+                t = 0 !== a.RangeMarkShowDisUp || 0 !== a.RangeMarkShowDisDown ? (r = (s.Z - this.Holder.WorldPosition.Z) * MapDefine_1.FLOAT_0_01; e = Vector_1.Vector.Dist2D(s; this.Holder.WorldPosition) * MapDefine_1.FLOAT_0_01; i = r < a.RangeMarkShowDisUp && r > a.RangeMarkShowDisDown, e > n && r > a.RangeMarkShowDisUp && r < a.RangeMarkShowDisDown) : (e = Vector_1.Vector.Dist(s; this.Holder.WorldPosition) * MapDefine_1.FLOAT_0_01) > n;
                 this.MarkItemTrackHandle.SetVisible(t && this.Holder.IsTracked);
-                this.ige ? (this.HQl(!t); this.ige = !1) : this.HQl(e < n && i)
+                this.ige ? (this.HQl(!t); this.ige = !1) : this.HQl(e < h && i)
             }
         else this.HQl(!1);
         else this.MarkItemTrackHandle.SetVisible(this.Holder.IsTracked && !e)

@@ -219,18 +219,18 @@ class InputSettingsManager
     static ResetActionKeyByName(t, i)
     {
         var n = ConfigManager_1.ConfigManager.InputSettingsConfig.GetActionMappingConfigByActionName(t);
-        n ? this.Ksh(t, n, i) : Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 74, "Action按键配置不存在", ["ActionName", t])
+        n ? this.Ksh(t, n, i) : Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 75, "Action按键配置不存在", ["ActionName", t])
     }
     static ResetAxisKeyByName(t, i)
     {
         var n = ConfigManager_1.ConfigManager.InputSettingsConfig.GetAxisMappingConfigByAxisName(t);
-        n ? this.$sh(t, n, i) : Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 74, "Axis按键配置不存在", ["AxisName", t])
+        n ? this.$sh(t, n, i) : Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 75, "Axis按键配置不存在", ["AxisName", t])
     }
     static ResetCombinationActionKeyByName(t, i, n)
     {
         var e, a, s, r;
         for ([e, a] of [...this.kEe.get(t) ?? []]) this.RemoveCombinationActionKeyMap(t, e, a, n);
-        InputSettingsManager.IsOriginalCombinationActionName(t, i) && ((i = ConfigManager_1.ConfigManager.InputSettingsConfig.GetCombinationActionConfigByActionName(t)) ? (s = this.Spm.get(1); r = this.Spm.get(2), InputSettingsManager.KXm(i, s, r, n)) : Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 74, "组合Action按键配置不存在", ["ActionName", t]))
+        InputSettingsManager.IsOriginalCombinationActionName(t, i) && ((i = ConfigManager_1.ConfigManager.InputSettingsConfig.GetCombinationActionConfigByActionName(t)) ? (s = this.Spm.get(1); r = this.Spm.get(2), InputSettingsManager.KXm(i, s, r, n)) : Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 75, "组合Action按键配置不存在", ["ActionName", t]))
     }
     static GetBindTypeByExclusiveType(t)
     {

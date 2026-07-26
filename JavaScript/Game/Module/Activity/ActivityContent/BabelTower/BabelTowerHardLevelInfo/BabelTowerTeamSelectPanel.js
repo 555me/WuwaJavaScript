@@ -15,17 +15,17 @@ class BabelTowerTeamSelectPanel extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.OnTeamSelect = void 0;
-        this.zQ0 = void 0;
+        this.GX0 = void 0;
         this.Ia_ = [];
-        this.JQ0 = void 0;
-        this.Gbv = -1;
+        this.qX0 = void 0;
+        this.b4v = -1;
         this.Grf = () =>
         {
             var e = new BabelTowerPreTeamItem_1.BabelTowerPreTeamItem;
             return e.OnClickCallback = (e, i) =>
             {
-                this.Gbv = i;
-                this.qbv();
+                this.b4v = i;
+                this.P4v();
                 this.OnTeamSelect?.(e)
             }, e
         }
@@ -36,26 +36,26 @@ class BabelTowerTeamSelectPanel extends UiPanelBase_1.UiPanelBase
     }
     OnStart()
     {
-        this.zQ0 = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0); this.Grf);
+        this.GX0 = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0); this.Grf);
         var e = this.GetItem(1);
-        e && (this.JQ0 = e; this.JQ0.SetUIActive(!1))
+        e && (this.qX0 = e; this.qX0.SetUIActive(!1))
     }
     RefreshTeamList()
     {
-        this.Gbv = -1;
+        this.b4v = -1;
         this.Ia_ = ModelManager_1.ModelManager.BabelTowerModel.GetPresetTeamList();
-        this.zQ0?.RefreshByData(this.Ia_, () =>
+        this.GX0?.RefreshByData(this.Ia_, () =>
         {
-            this.qbv()
+            this.P4v()
         }, !0);
-        this.JQ0?.SetUIActive(this.Ia_.length <= 0)
+        this.qX0?.SetUIActive(this.Ia_.length <= 0)
     }
-    qbv()
+    P4v()
     {
-        var e = this.zQ0?.GetScrollItemList();
+        var e = this.GX0?.GetScrollItemList();
         e && e.forEach((e, i) =>
         {
-            i = i === this.Gbv;
+            i = i === this.b4v;
             e.ForceSetSelected(i)
         })
     }

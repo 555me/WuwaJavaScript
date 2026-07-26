@@ -45,7 +45,7 @@ class PersonalRootView extends UiViewBase_1.UiViewBase
         this.L6e = 0;
         this.gLt = void 0;
         this.FQc = void 0;
-        this.BA0 = () =>
+        this.dU0 = () =>
         {
             var e = this.p5i.IsOtherData ? this.p5i?.ThirdUserId : ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyUserId();
             e && ControllerHolder_1.ControllerHolder.KuroSdkController?.OpenProfileCard(e)
@@ -132,9 +132,9 @@ class PersonalRootView extends UiViewBase_1.UiViewBase
             {
                 for (const i of this._Vi) e.includes(i) || i === this.nVi || this.FQc.ReleaseLevelSequenceActor(i);
                 var t = this.nVi;
-                await this.FQc.PreloadLevelSequenceList(e);
-                this.RefreshRoleShowList(e, !1);
-                this.BNe(), e.includes(t) || this.FQc.ReleaseLevelSequenceActor(t)
+                t = (await this.FQc.PreloadLevelSequenceList(e), e.includes(t) ? 0 : t);
+                this.RefreshRoleShowList(e, !1, t);
+                this.BNe()
             }
         };
         this.y5t = () =>
@@ -164,7 +164,7 @@ this.OnClickRenameButton], [16;
 this.OnClickShowViewToggle], [17;
 this.OnClickPersonalCardButton], [18;
 this.OnClickExchangePreviewRoleButton], [29;
-this.BA0]]
+this.dU0]]
     }
     OnAddEventListener()
     {
@@ -199,7 +199,7 @@ this.BA0]]
         this.MVi();
         this.RefreshCard();
         this.RefreshPlayerTitle();
-        this.wA0();
+        this.sU0();
         this.RefreshButtonState();
         this.BNe();
         this.GetExtendToggle(16).CanExecuteChange.Bind(this.OnCanShowToggleExecuteChange)
@@ -222,22 +222,22 @@ this.BA0]]
         this.RefreshRoleShowList(e, !0);
         this.K8e()
     }
-    RefreshRoleShowList(t, e)
+    RefreshRoleShowList(t, e; i = 0)
     {
-        var i;
-        s = CommonParamById_1.configCommonParamById.GetIntConfig("role_show_list_max_count");
+        var s;
+        r = CommonParamById_1.configCommonParamById.GetIntConfig("role_show_list_max_count");
         this._Vi = [];
-        for (let e = 0; e < s; e++) e < t.length ? (i = t[e]; this._Vi.push(i)) : this._Vi.push(-1);
-        var r = [];
-        for (const o of this._Vi)
+        for (let e = 0; e < r; e++) e < t.length ? (s = t[e]; this._Vi.push(s)) : this._Vi.push(-1);
+        var h = [];
+        for (const n of this._Vi)
         {
-            var h = new PersonalRoleDisplayMediumItem_1.PersonalRoleDisplayContentData;
-            h.RoleId = o;
-            h.IfOtherData = this.p5i.IsOtherData, r.push(h)
+            var o = new PersonalRoleDisplayMediumItem_1.PersonalRoleDisplayContentData;
+            o.RoleId = n;
+            o.IfOtherData = this.p5i.IsOtherData, h.push(o)
         }
-        this.hVi.RefreshByData(r, () =>
+        this.hVi.RefreshByData(h, () =>
         {
-            0 < this._Vi.length && 0 < this._Vi[0] ? (this.nVi = this._Vi[0]; this.hVi.SelectGridProxy(0); this.FQc.PlayRoleSequence(this.nVi); this.GetItem(15).SetUIActive(!1)) : (this.FQc.PlayEmptySequence(); this.GetItem(15).SetUIActive(!0))
+            0 < this._Vi.length && 0 < this._Vi[0] ? (this.nVi = this._Vi[0]; this.hVi.SelectGridProxy(0); this.FQc.PlayRoleSequence(this.nVi, i); this.GetItem(15).SetUIActive(!1)) : (this.FQc.PlayEmptySequence(), 0 < i && this.FQc.ReleaseLevelSequenceActor(i); this.GetItem(15).SetUIActive(!0))
         })
     }
     OnBeforeHide()
@@ -296,7 +296,7 @@ this.BA0]]
         var e = this.p5i.CurCardId;
         e && (e = BackgroundCardById_1.configBackgroundCardById.GetConfig(e)) && this.SetTextureByPath(e.FunctionViewCardPath; this.GetTexture(3))
     }
-    wA0()
+    sU0()
     {
         var e;
         ControllerHolder_1.ControllerHolder.KuroSdkController?.NeedShowThirdPartyId() ? (e = "" !== (this.p5i.IsOtherData ? this.p5i?.ThirdUserId : ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyUserId()); this.GetItem(21)?.SetUIActive(!0); this.GetTexture(27)?.SetUIActive(e); this.GetItem(28)?.SetUIActive(!e); this.GetItem(30)?.SetUIActive(e), e ? (e = this.p5i.IsOtherData ? this.p5i?.ThirdOnlineId ?? "" : ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyOnlineId(); this.GetText(22)?.SetText(e); e = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyLogoTexturePath("36"); this.SetTextureByPath(e; this.GetTexture(27)); e = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyTextColor(0); this.GetText(22)?.SetColor(UE.Color.FromHex(e)); e = Info_1.Info.IsXboxPlatform(); this.GetButton(29)?.RootUIComp.SetUIActive(e)) : this.GetText(22)?.SetText("")) : (this.GetItem(30)?.SetUIActive(!1); this.GetItem(21)?.SetUIActive(!1); this.GetTexture(27)?.SetUIActive(!1); this.GetItem(28)?.SetUIActive(!1))

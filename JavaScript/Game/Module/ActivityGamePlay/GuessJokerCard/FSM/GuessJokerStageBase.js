@@ -21,7 +21,7 @@ class GuessJokerStageBase
     {
         this.IsActive = !0;
         this.OnEnter();
-        this.OnAddEventListener(), Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, `Enter ${this.constructor.name} stage`)
+        this.OnAddEventListener(), Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 79, `Enter ${this.constructor.name} stage`)
     }
     Tick(e)
     {
@@ -31,7 +31,7 @@ class GuessJokerStageBase
     {
         this.OnRemoveEventListener();
         this.OnExit();
-        this.IsActive = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, `Exit ${this.constructor.name} stage`)
+        this.IsActive = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 79, `Exit ${this.constructor.name} stage`)
     }
     OnCreate()
     {}

@@ -78,7 +78,7 @@ class GuessJokerGamePlayModel extends ModelBase_1.ModelBase
     OnInit()
     {
         var e = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerLevelList();
-        return 0 === e.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJoker初始化失败：关卡配置表为空"), !1) : (this.yq = e[0].Id, !0)
+        return 0 === e.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "GuessJoker初始化失败：关卡配置表为空"), !1) : (this.yq = e[0].Id, !0)
     }
     OnClear()
     {
@@ -93,7 +93,7 @@ class GuessJokerGamePlayModel extends ModelBase_1.ModelBase
     }
     EnterGame(e, t, r)
     {
-        ModelManager_1.ModelManager.SpringManorModel.ActivityData ? this.C_u ? Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJoker进入游戏失败：游戏已经开始") : (this.InitGame(); this.InitData(e, t, r); this.InitStateMachine(); this.ChangeState(1); this.EVu()) : Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJoker进入游戏失败：活动数据不存在")
+        ModelManager_1.ModelManager.SpringManorModel.ActivityData ? this.C_u ? Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "GuessJoker进入游戏失败：游戏已经开始") : (this.InitGame(); this.InitData(e, t, r); this.InitStateMachine(); this.ChangeState(1); this.EVu()) : Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "GuessJoker进入游戏失败：活动数据不存在")
     }
     NextRound()
     {
@@ -130,7 +130,7 @@ class GuessJokerGamePlayModel extends ModelBase_1.ModelBase
         r = ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerLevelById(t);
         if (r)
         {
-            if (this.dFe = r.AiRole, Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, "GuessJoker初始化Npc roleId", ["levelId", t], ["RoleId";
+            if (this.dFe = r.AiRole, Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 79, "GuessJoker初始化Npc roleId", ["levelId", t], ["RoleId";
 this.dFe]), e.xXm && e.xXm.Yru)
             {
                 for (const a of e.xXm.Yru)
@@ -139,7 +139,7 @@ this.dFe]), e.xXm && e.xXm.Yru)
                     s.SetBelongPlayerType(1);
                     this.rnu.set(a, s)
                 }
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, "GuessJoker初始化AI手牌", ["cardIdList", e.xXm.Yru.join(",")])
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 79, "GuessJoker初始化AI手牌", ["cardIdList", e.xXm.Yru.join(",")])
             }
             if (e.BXm && e.BXm.Yru)
             {
@@ -149,7 +149,7 @@ this.dFe]), e.xXm && e.xXm.Yru)
                     i.SetBelongPlayerType(0);
                     this.rnu.set(o, i)
                 }
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, "GuessJoker初始化玩家手牌", ["cardIdList", e.BXm.Yru.join(",")])
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 79, "GuessJoker初始化玩家手牌", ["cardIdList", e.BXm.Yru.join(",")])
             }
             this.RoundNumber = 0;
             this.FirstPlayerTurn = GuessJokerUtils_1.GuessJokerUtils.ServerPlayerTransToClient(e.mvf);
@@ -160,7 +160,7 @@ this.dFe]), e.xXm && e.xXm.Yru)
             this.IsFinish = r?.FirstPass ?? !1;
             this.ShowInitialNoPairTip = !this.r9g(1) || !this.r9g(0)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJoker初始化数据失败：关卡配置不存在", ["levelId", t])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "GuessJoker初始化数据失败：关卡配置不存在", ["levelId", t])
     }
     GetBlankCardData()
     {
@@ -171,7 +171,7 @@ this.dFe]), e.xXm && e.xXm.Yru)
     {
         for (const e of this.rnu.values())
             if (1 === e.Type) return e.Id;
-        return Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJoker获取鬼牌失败：鬼牌数据不存在"), -1
+        return Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "GuessJoker获取鬼牌失败：鬼牌数据不存在"), -1
     }
     RemoveCardData(e)
     {
@@ -221,7 +221,7 @@ this.dFe]), e.xXm && e.xXm.Yru)
     {
         UiCameraAnimationManager_1.UiCameraAnimationManager.DisablePlayerActor(), UiManager_1.UiManager.OpenView("GuessJokerGamePlayView"; this.EntityId, (e, t) =>
         {
-            e ? (this.nLf = UiManager_1.UiManager.GetView(t); this.Q9o || (this.Q9o = new GuessJokerActionRunner_1.GuessJokerActionRunner); this.Llg || (this.Llg = new GuessJokerPlotActionRunner_1.GuessJokerPlotActionRunner); this.SetNpcPokerState(0), r?.()) : (Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJoker打开游戏界面失败"); this.ExitGame())
+            e ? (this.nLf = UiManager_1.UiManager.GetView(t); this.Q9o || (this.Q9o = new GuessJokerActionRunner_1.GuessJokerActionRunner); this.Llg || (this.Llg = new GuessJokerPlotActionRunner_1.GuessJokerPlotActionRunner); this.SetNpcPokerState(0), r?.()) : (Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "GuessJoker打开游戏界面失败"); this.ExitGame())
         })
     }
     async CloseGamePlayViewAsync()
@@ -233,15 +233,15 @@ this.dFe]), e.xXm && e.xXm.Yru)
     GetGamePlayView()
     {
         if (this.nLf) return this.nLf;
-        Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJoker获取游戏界面失败：游戏界面未打开")
+        Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "GuessJoker获取游戏界面失败：游戏界面未打开")
     }
     PushActions(e)
     {
-        this.Q9o ? this.Q9o.PushActions(e) : Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJoker PushActions Fail：ActionRunner is undefined")
+        this.Q9o ? this.Q9o.PushActions(e) : Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "GuessJoker PushActions Fail：ActionRunner is undefined")
     }
     PushPlotActions(e)
     {
-        this.Llg ? this.Llg.PushPlotActions(e) : Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJoker PushPlotActions Fail：PlotActionRunner is undefined")
+        this.Llg ? this.Llg.PushPlotActions(e) : Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "GuessJoker PushPlotActions Fail：PlotActionRunner is undefined")
     }
     SetWinner(e)
     {
@@ -288,7 +288,7 @@ this.dFe]), e.xXm && e.xXm.Yru)
     }
     GetRoleData(e)
     {
-        return 1 === e ? this.W2f || void(Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJoker获取角色数据失败：AI角色数据不存在")) : this.Q2f || void(Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJoker获取角色数据失败：玩家角色数据不存在"))
+        return 1 === e ? this.W2f || void(Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "GuessJoker获取角色数据失败：AI角色数据不存在")) : this.Q2f || void(Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "GuessJoker获取角色数据失败：玩家角色数据不存在"))
     }
     UpdateHp(e, t)
     {
@@ -346,7 +346,7 @@ this.dFe]), e.xXm && e.xXm.Yru)
     }
     UpdateCardBelongPlayerType(e; t = void 0)
     {
-        Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 78, `更新卡牌归属玩家类型：${e.join(",")}, ` + t);
+        Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 79, `更新卡牌归属玩家类型：${e.join(",")}, ` + t);
         for (const s of e)
         {
             var r = this.rnu.get(s);
@@ -409,7 +409,7 @@ this.dFe]), e.xXm && e.xXm.Yru)
     {
         var t;
         r = this.GetNpcAnimInst(this.EntityId);
-        return !!r && (1 !== e && 2 !== e || (t = Math.floor(Math.random() * GuessJokerDefine_1.GUESS_JOKER_AI_BECHOOSE_CARD_EMOTION_COUNT); r.SetBeChooseEmotionIndex(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, "Set NPC Be Choose Emotion Index：" + t)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, "Set NPC Poker State：" + (0, GuessJokerDefine_1.getPokerStateName)(e)); r.SetPokerState(e), !0)
+        return !!r && (1 !== e && 2 !== e || (t = Math.floor(Math.random() * GuessJokerDefine_1.GUESS_JOKER_AI_BECHOOSE_CARD_EMOTION_COUNT); r.SetBeChooseEmotionIndex(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 79, "Set NPC Be Choose Emotion Index：" + t)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 79, "Set NPC Poker State：" + (0, GuessJokerDefine_1.getPokerStateName)(e)); r.SetPokerState(e), !0)
     }
     SetNpcEnterInteractiveStage(e)
     {
@@ -430,7 +430,7 @@ this.dFe]), e.xXm && e.xXm.Yru)
     SetNpcIdleState(e)
     {
         var t = this.GetNpcAnimInst(this.EntityId);
-        return !!t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, "【action】Set NPC Idle State：" + (0, GuessJokerDefine_1.getPokerIdleStateName)(e)); t.SetPokerIdleState(e), !0)
+        return !!t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 79, "【action】Set NPC Idle State：" + (0, GuessJokerDefine_1.getPokerIdleStateName)(e)); t.SetPokerIdleState(e), !0)
     }
     GetNpcAnimInst(e)
     {
@@ -442,7 +442,7 @@ this.dFe]), e.xXm && e.xXm.Yru)
             {
                 t = t.GetLinkedAnimGraphInstanceByTag(CharacterNameDefines_1.CharacterNameDefines.ABP_GAMEPLAY);
                 if (t) return t;
-                Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJoker获取NPC动画实例失败：动画实例不存在", ["NpcId", e], ["AnimInstance", t ? "存在" : "不存在"])
+                Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "GuessJoker获取NPC动画实例失败：动画实例不存在", ["NpcId", e], ["AnimInstance", t ? "存在" : "不存在"])
             }
         }
     }
@@ -450,7 +450,7 @@ this.dFe]), e.xXm && e.xXm.Yru)
     {
         var e = [];
         for (const t of ConfigManager_1.ConfigManager.GuessJokerConfig.GetJokerLevelList()) e.push(t.Id);
-        return 0 === e.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJoker获取关卡ID列表失败：关卡配置表为空"), []) : e
+        return 0 === e.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "GuessJoker获取关卡ID列表失败：关卡配置表为空"), []) : e
     }
     SetActiveDialogLogic(e)
     {

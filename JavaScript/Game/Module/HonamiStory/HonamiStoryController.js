@@ -43,7 +43,7 @@ class HonamiStoryController extends ActivityControllerBase_1.ActivityControllerB
                 t = ConfigManager_1.ConfigManager.HonamiStoryConfig.GetAllActivityConfig();
                 let o = 0;
                 for (const r of t) o = r.ActivityId;
-                0 !== o && (e.w6n = o, Net_1.Net.Call(24170, e; e =>
+                0 !== o && (e.w6n = o, Net_1.Net.Call(20902, e; e =>
                 {
                     e && e.I$d && ModelManager_1.ModelManager.HonamiStoryModel.InitActivityInfo(o, e.I$d)
                 }))
@@ -83,11 +83,11 @@ class HonamiStoryController extends ActivityControllerBase_1.ActivityControllerB
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(24415, HonamiStoryController.mQd), Net_1.Net.Register(17565, HonamiStoryController.OnHonamiStoryInstInfoNotify), Net_1.Net.Register(26023, HonamiStoryController.gQd), Net_1.Net.Register(15730, HonamiStoryController.CQd), Net_1.Net.Register(15621, HonamiStoryController.pQd), Net_1.Net.Register(23463, HonamiStoryController.dwm), Net_1.Net.Register(25446, HonamiStoryController.vQd), Net_1.Net.Register(18872, HonamiStoryController.OnHonamiStoryScoreRewardInfoUpdateNotify), Net_1.Net.Register(19355, HonamiStoryController.yQd), Net_1.Net.Register(27116, HonamiStoryController.SQd), Net_1.Net.Register(15606, HonamiStoryController.MQd), Net_1.Net.Register(29317, HonamiStoryController.EQd), Net_1.Net.Register(22660, HonamiStoryController.IQd), Net_1.Net.Register(20536, HonamiStoryController.Rem), Net_1.Net.Register(25791, HonamiStoryController.wnm), Net_1.Net.Register(28981, HonamiStoryController.tam), Net_1.Net.Register(20486, HonamiStoryController.Elm), Net_1.Net.Register(19650, HonamiStoryController.hLm), Net_1.Net.Register(17825, HonamiStoryController.lLm), Net_1.Net.Register(25645, HonamiStoryController._Lm), Net_1.Net.Register(16679, HonamiStoryController.yQm), Net_1.Net.Register(29192, HonamiStoryController.N1f)
+        Net_1.Net.Register(21975, HonamiStoryController.mQd), Net_1.Net.Register(17774, HonamiStoryController.OnHonamiStoryInstInfoNotify), Net_1.Net.Register(29117, HonamiStoryController.gQd), Net_1.Net.Register(22101, HonamiStoryController.CQd), Net_1.Net.Register(20471, HonamiStoryController.pQd), Net_1.Net.Register(22799, HonamiStoryController.dwm), Net_1.Net.Register(24010, HonamiStoryController.vQd), Net_1.Net.Register(23305, HonamiStoryController.OnHonamiStoryScoreRewardInfoUpdateNotify), Net_1.Net.Register(22478, HonamiStoryController.yQd), Net_1.Net.Register(19425, HonamiStoryController.SQd), Net_1.Net.Register(23081, HonamiStoryController.MQd), Net_1.Net.Register(27134, HonamiStoryController.EQd), Net_1.Net.Register(25303, HonamiStoryController.IQd), Net_1.Net.Register(28708, HonamiStoryController.Rem), Net_1.Net.Register(21337, HonamiStoryController.wnm), Net_1.Net.Register(16079, HonamiStoryController.tam), Net_1.Net.Register(27840, HonamiStoryController.Elm), Net_1.Net.Register(19993, HonamiStoryController.hLm), Net_1.Net.Register(25800, HonamiStoryController.lLm), Net_1.Net.Register(25023, HonamiStoryController._Lm), Net_1.Net.Register(25907, HonamiStoryController.yQm), Net_1.Net.Register(21260, HonamiStoryController.N1f)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(24415), Net_1.Net.UnRegister(17565), Net_1.Net.UnRegister(26023), Net_1.Net.UnRegister(22660), Net_1.Net.UnRegister(15730), Net_1.Net.UnRegister(15621), Net_1.Net.UnRegister(23463), Net_1.Net.UnRegister(25446), Net_1.Net.UnRegister(18872), Net_1.Net.UnRegister(19355), Net_1.Net.UnRegister(27116), Net_1.Net.UnRegister(15606), Net_1.Net.UnRegister(29317), Net_1.Net.UnRegister(20536), Net_1.Net.UnRegister(25791), Net_1.Net.UnRegister(28981), Net_1.Net.UnRegister(20486), Net_1.Net.UnRegister(19650), Net_1.Net.UnRegister(17825), Net_1.Net.UnRegister(25645), Net_1.Net.UnRegister(16679)
+        Net_1.Net.UnRegister(21975), Net_1.Net.UnRegister(17774), Net_1.Net.UnRegister(29117), Net_1.Net.UnRegister(25303), Net_1.Net.UnRegister(22101), Net_1.Net.UnRegister(20471), Net_1.Net.UnRegister(22799), Net_1.Net.UnRegister(24010), Net_1.Net.UnRegister(23305), Net_1.Net.UnRegister(22478), Net_1.Net.UnRegister(19425), Net_1.Net.UnRegister(23081), Net_1.Net.UnRegister(27134), Net_1.Net.UnRegister(28708), Net_1.Net.UnRegister(21337), Net_1.Net.UnRegister(16079), Net_1.Net.UnRegister(27840), Net_1.Net.UnRegister(19993), Net_1.Net.UnRegister(25800), Net_1.Net.UnRegister(25023), Net_1.Net.UnRegister(25907)
     }
     static TryHonamiStoryInstLeave(e = !1)
     {
@@ -97,7 +97,7 @@ class HonamiStoryController extends ActivityControllerBase_1.ActivityControllerB
             ConfirmCallback: () =>
             {
                 var e = new Protocol_1.Aki.Protocol.v$d;
-                Net_1.Net.Call(17471, e, () =>
+                Net_1.Net.Call(20664, e, () =>
                 {})
             }
         };
@@ -144,7 +144,7 @@ class HonamiStoryController extends ActivityControllerBase_1.ActivityControllerB
     }
     static p_f(e, o)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("HonamiStory", 48, "穗波安全撤离更新", ["Safe", e]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("HonamiStory", 49, "穗波安全撤离更新", ["Safe", e]);
         ModelManager_1.ModelManager.HonamiStoryModel.CanSafeLeave === e ? e && o && this.TryHonamiStoryInstLeave(!1) : (ModelManager_1.ModelManager.HonamiStoryModel.CanSafeLeave = e) && (o ? this.TryHonamiStoryInstLeave(!0) : this.ShowSafeLeaveUpdate())
     }
     static ShowSafeLeaveUpdate()
@@ -154,17 +154,17 @@ class HonamiStoryController extends ActivityControllerBase_1.ActivityControllerB
     static SendHonamiStoryMascotRewardRequest(o, t)
     {
         var e = new Protocol_1.Aki.Protocol.i$d;
-        e.H$d = o, Net_1.Net.Call(28966, e; e =>
+        e.H$d = o, Net_1.Net.Call(24069, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22451) : (ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData().GetHonamiStoryMascotData(o).UpdateState(2), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnHonamiStoryMascotRewardReceive, o), t()))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25627) : (ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData().GetHonamiStoryMascotData(o).UpdateState(2), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnHonamiStoryMascotRewardReceive, o), t()))
         })
     }
     static SendHonamiStoryAreaSecretRewardRequest(o, t)
     {
         var e = new Protocol_1.Aki.Protocol.n$d;
-        e.k4d = o, Net_1.Net.Call(16920, e; e =>
+        e.k4d = o, Net_1.Net.Call(24921, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29232) : (ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData().GetHonamiStoryAreaData(o).UpdateCollectMascotState(2), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnHonamiStoryAreaSecretRewardReceive, o), t()))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26109) : (ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData().GetHonamiStoryAreaData(o).UpdateCollectMascotState(2), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnHonamiStoryAreaSecretRewardReceive, o), t()))
         })
     }
     static async LeaveHonamiDungeon()
@@ -175,8 +175,8 @@ class HonamiStoryController extends ActivityControllerBase_1.ActivityControllerB
     static async SendHonamiStoryBagOperateRequest(e)
     {
         var o = new Protocol_1.Aki.Protocol.kHd;
-        e = (o.V$d = e; o.w6n = ModelManager_1.ModelManager.HonamiStoryModel.ActivityId, await Net_1.Net.CallAsync(21361, o));
-        if (ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 17697)) return !1;
+        e = (o.V$d = e; o.w6n = ModelManager_1.ModelManager.HonamiStoryModel.ActivityId, await Net_1.Net.CallAsync(21743, o));
+        if (ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 17662)) return !1;
         ModelManager_1.ModelManager.HonamiStoryModel.UpdateBackPackContext(o.V$d);
         let t = !1;
         for (const e of o.V$d) 3 === e.Qmd && (t = !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnHonamiStoryBackpackUpdate, e);
@@ -186,16 +186,16 @@ class HonamiStoryController extends ActivityControllerBase_1.ActivityControllerB
     {
         var o = new Protocol_1.Aki.Protocol.GHd;
         o.w6n = ModelManager_1.ModelManager.HonamiStoryModel.ActivityId;
-        o.Q6n = e, Net_1.Net.Call(26719, o; e =>
+        o.Q6n = e, Net_1.Net.Call(19695, o; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27332) : (e = e.Q6n, ModelManager_1.ModelManager.HonamiStoryModel.UpdateRoleList(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnHonamiStoryRoleEquipChanged), ModelManager_1.ModelManager.HonamiStoryModel.SetQuickAllDirty()))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23706) : (e = e.Q6n, ModelManager_1.ModelManager.HonamiStoryModel.UpdateRoleList(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnHonamiStoryRoleEquipChanged), ModelManager_1.ModelManager.HonamiStoryModel.SetQuickAllDirty()))
         })
     }
     static async SendHonamiStoryPickUpItemRequest(e, o, t)
     {
         var r = new Protocol_1.Aki.Protocol.u$d;
-        a = (r.G$d = HonamiStoryUtil_1.HonamiStoryUtil.GetHonamiStoryItemAddInfo(o, t), await Net_1.Net.CallAsync(29385, r));
-        return ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(a, 21231) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("HonamiStory", 77, "Send wrong PickUpItemRequest", ["itemId";
+        a = (r.G$d = HonamiStoryUtil_1.HonamiStoryUtil.GetHonamiStoryItemAddInfo(o, t), await Net_1.Net.CallAsync(16598, r));
+        return ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(a, 16048) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("HonamiStory", 78, "Send wrong PickUpItemRequest", ["itemId";
 o.GetItemId()], ["itemPos", t], ["itemNormalCross";
 o.GetIsCross()], ["dragCross";
 o.GetIsDragCross()], ["baseWidth";
@@ -210,16 +210,16 @@ o.GetBaseGridHeight(!1)]), !1) : (ModelManager_1.ModelManager.HonamiStoryModel.G
         n = (a.Qmd = 3, new Protocol_1.Aki.Protocol.V$d);
         l = (n.Qmd = 4, HonamiStoryUtil_1.HonamiStoryUtil.GetHonamiStoryItemRemoveInfo(e));
         l = (a.G$d.push(l), HonamiStoryUtil_1.HonamiStoryUtil.GetHonamiStoryItemAddInfo(e, o));
-        e = (n.G$d.push(l), r.push(a), r.push(n), t.V$d = r; t.w6n = ModelManager_1.ModelManager.HonamiStoryModel.ActivityId, await Net_1.Net.CallAsync(21361, t));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 17697) && (ModelManager_1.ModelManager.HonamiStoryModel.UpdateBackPackContext(t.V$d), ModelManager_1.ModelManager.HonamiStoryModel.SetQuickAllDirty(), !0)
+        e = (n.G$d.push(l), r.push(a), r.push(n), t.V$d = r; t.w6n = ModelManager_1.ModelManager.HonamiStoryModel.ActivityId, await Net_1.Net.CallAsync(21743, t));
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 17662) && (ModelManager_1.ModelManager.HonamiStoryModel.UpdateBackPackContext(t.V$d), ModelManager_1.ModelManager.HonamiStoryModel.SetQuickAllDirty(), !0)
     }
     static SendHonamiStoryDiscardItemRequest(l)
     {
         const i = new Protocol_1.Aki.Protocol.d$d;
-        i.V$d = l, Net_1.Net.Call(25658, i; e =>
+        i.V$d = l, Net_1.Net.Call(20028, i; e =>
         {
             if (e)
-                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23922);
+                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19926);
                 else
                 {
                     let e = 4 === l.Qmd;
@@ -250,8 +250,8 @@ o.GetBaseGridHeight(!1)]), !1) : (ModelManager_1.ModelManager.HonamiStoryModel.G
     {
         var t = new Protocol_1.Aki.Protocol.NHd;
         r = e.GetSlotId();
-        r = (t.b4d = o; t.T4d = r, await Net_1.Net.CallAsync(19940, t));
-        if (ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(r, 19984)) return !1;
+        r = (t.b4d = o; t.T4d = r, await Net_1.Net.CallAsync(26396, t));
+        if (ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(r, 25562)) return !1;
         e.SetIsUnlock(!0);
         t = ModelManager_1.ModelManager.HonamiStoryModel.GetBackpackLogic();
         return t && t.OnUnlockSlot(o), ModelManager_1.ModelManager.HonamiStoryModel.SetQuickAllDirty(), !0
@@ -273,8 +273,8 @@ o.GetBaseGridHeight(!1)]), !1) : (ModelManager_1.ModelManager.HonamiStoryModel.G
         }
         a.push(n), a.push(l), r.V$d = a;
         r.w6n = ModelManager_1.ModelManager.HonamiStoryModel.ActivityId;
-        t = await Net_1.Net.CallAsync(21361, r);
-        if (ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(t, 17697)) return !1;
+        t = await Net_1.Net.CallAsync(21743, r);
+        if (ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(t, 17662)) return !1;
         ModelManager_1.ModelManager.HonamiStoryModel.UpdateBackPackContext(a);
         for (const d of a) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnHonamiStoryBackpackUpdate, d);
         return !0
@@ -284,10 +284,10 @@ o.GetBaseGridHeight(!1)]), !1) : (ModelManager_1.ModelManager.HonamiStoryModel.G
         const a = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData();
         var e = new Protocol_1.Aki.Protocol.ibm;
         e.w6n = a.Id;
-        e.abm = t, Net_1.Net.Call(28478, e; e =>
+        e.abm = t, Net_1.Net.Call(15931, e; e =>
         {
             if (e)
-                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23478);
+                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29443);
                 else
                 {
                     for (const o of t) a.GetPermanentTaskData(o).UpdateState(2);
@@ -300,10 +300,10 @@ o.GetBaseGridHeight(!1)]), !1) : (ModelManager_1.ModelManager.HonamiStoryModel.G
         const a = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData();
         var e = new Protocol_1.Aki.Protocol.a$d;
         e.w6n = a.Id;
-        e.hbm = t, Net_1.Net.Call(27575, e; e =>
+        e.hbm = t, Net_1.Net.Call(20792, e; e =>
         {
             if (e)
-                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19808);
+                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27509);
                 else
                 {
                     for (const o of t) a.GetLimitTaskData(o).UpdateState(2);
@@ -316,10 +316,10 @@ o.GetBaseGridHeight(!1)]), !1) : (ModelManager_1.ModelManager.HonamiStoryModel.G
         var e = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData();
         o = new Protocol_1.Aki.Protocol.l$d;
         o.w6n = e.Id;
-        o.q4d = r, Net_1.Net.Call(23924, o; e =>
+        o.q4d = r, Net_1.Net.Call(27131, o; e =>
         {
             if (e)
-                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19677);
+                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19907);
                 else
                 {
                     var o = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData();
@@ -333,10 +333,10 @@ o.GetBaseGridHeight(!1)]), !1) : (ModelManager_1.ModelManager.HonamiStoryModel.G
         var t = new Protocol_1.Aki.Protocol.HHd;
         t.w4d = e;
         t.b4d = o;
-        t.w6n = ModelManager_1.ModelManager.HonamiStoryModel.ActivityId, Net_1.Net.Call(29103, t; e =>
+        t.w6n = ModelManager_1.ModelManager.HonamiStoryModel.ActivityId, Net_1.Net.Call(27003, t; e =>
         {
             var o, t, r;
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17959) : (o = e.w4d; e = e.b4d, (t = ModelManager_1.ModelManager.HonamiStoryModel.GetWeaponEquipState(o)) && (t = t.GetPosition(); r = ModelManager_1.ModelManager.HonamiStoryModel.GetRoleEquipDataByPosition(e)?.GetWeaponId() ?? 0, ModelManager_1.ModelManager.HonamiStoryModel.UpdateWeaponByPosition(r, t)), ModelManager_1.ModelManager.HonamiStoryModel.UpdateWeaponByPosition(o, e), a(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnHonamiStoryRoleEquipChanged), ModelManager_1.ModelManager.HonamiStoryModel.SetQuickAllDirty()))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20134) : (o = e.w4d; e = e.b4d, (t = ModelManager_1.ModelManager.HonamiStoryModel.GetWeaponEquipState(o)) && (t = t.GetPosition(); r = ModelManager_1.ModelManager.HonamiStoryModel.GetRoleEquipDataByPosition(e)?.GetWeaponId() ?? 0, ModelManager_1.ModelManager.HonamiStoryModel.UpdateWeaponByPosition(r, t)), ModelManager_1.ModelManager.HonamiStoryModel.UpdateWeaponByPosition(o, e), a(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnHonamiStoryRoleEquipChanged), ModelManager_1.ModelManager.HonamiStoryModel.SetQuickAllDirty()))
         })
     }
     static SendHonamiStoryItemEnterRequest(e, o, t)
@@ -358,10 +358,10 @@ o.GetBaseGridHeight(!1)]), !1) : (ModelManager_1.ModelManager.HonamiStoryModel.G
         const t = ModelManager_1.ModelManager.HonamiStoryModel.GetActivityData();
         var o = new Protocol_1.Aki.Protocol.ZHd;
         o.j$d = e;
-        o.w6n = t.Id, Net_1.Net.Call(26645, o; e =>
+        o.w6n = t.Id, Net_1.Net.Call(22925, o; e =>
         {
             if (e)
-                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17007);
+                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27301);
                 else if (!(e.j$d.length <= 0))
             {
                 for (const o of e.j$d) t.GetItemCollectionData(o).UpdateState(2);
@@ -372,16 +372,16 @@ o.GetBaseGridHeight(!1)]), !1) : (ModelManager_1.ModelManager.HonamiStoryModel.G
     static SendHonamiStoryActivateTalentRequest(e, o)
     {
         var t = new Protocol_1.Aki.Protocol.YHd;
-        t.P4d = e, Net_1.Net.Call(28744, t; e =>
+        t.P4d = e, Net_1.Net.Call(15132, t; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22498) : o())
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27067) : o())
         })
     }
     static async RequestHonamiStoryLifeSupportUp()
     {
         var e = new Protocol_1.Aki.Protocol.KHd;
-        e = (e.w6n = ModelManager_1.ModelManager.HonamiStoryModel.ActivityId, await Net_1.Net.CallAsync(25748, e));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 24666) && (ModelManager_1.ModelManager.HonamiStoryModel.GetPlayerData().SetLifeSupportLevel(e.y4d), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnHonamiStoryLifeSupportLevelUp), !0)
+        e = (e.w6n = ModelManager_1.ModelManager.HonamiStoryModel.ActivityId, await Net_1.Net.CallAsync(20323, e));
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 19416) && (ModelManager_1.ModelManager.HonamiStoryModel.GetPlayerData().SetLifeSupportLevel(e.y4d), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnHonamiStoryLifeSupportLevelUp), !0)
     }
     static async RequestSwitchItem(e, o, t, r, a, n)
     {
@@ -391,8 +391,8 @@ o.GetBaseGridHeight(!1)]), !1) : (ModelManager_1.ModelManager.HonamiStoryModel.G
         m = (_.Qmd = a, new Protocol_1.Aki.Protocol.V$d);
         M = (m.Qmd = n, HonamiStoryUtil_1.HonamiStoryUtil.GetHonamiStoryItemRemoveInfo(e));
         M = (_.G$d.push(M), HonamiStoryUtil_1.HonamiStoryUtil.GetHonamiStoryItemAddInfo(e, r));
-        M = (m.G$d.push(M), o && (e = HonamiStoryUtil_1.HonamiStoryUtil.GetHonamiStoryItemRemoveInfo(o), m.G$d.push(e); r = HonamiStoryUtil_1.HonamiStoryUtil.GetHonamiStoryItemAddInfo(o, t), _.G$d.push(r)), i.push(_), i.push(m), l.V$d = i; l.w6n = ModelManager_1.ModelManager.HonamiStoryModel.ActivityId, await Net_1.Net.CallAsync(21361, l));
-        if (ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(M, 17697)) return !1;
+        M = (m.G$d.push(M), o && (e = HonamiStoryUtil_1.HonamiStoryUtil.GetHonamiStoryItemRemoveInfo(o), m.G$d.push(e); r = HonamiStoryUtil_1.HonamiStoryUtil.GetHonamiStoryItemAddInfo(o, t), _.G$d.push(r)), i.push(_), i.push(m), l.V$d = i; l.w6n = ModelManager_1.ModelManager.HonamiStoryModel.ActivityId, await Net_1.Net.CallAsync(21743, l));
+        if (ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(M, 17662)) return !1;
         ModelManager_1.ModelManager.HonamiStoryModel.UpdateBackPackContext(i);
         for (const d of i) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnHonamiStoryBackpackUpdate, d);
         return 3 !== a && 3 !== n || ModelManager_1.ModelManager.HonamiStoryModel.SetQuickAllDirty(), !0
@@ -403,8 +403,8 @@ o.GetBaseGridHeight(!1)]), !1) : (ModelManager_1.ModelManager.HonamiStoryModel.G
         a = [];
         n = new Protocol_1.Aki.Protocol.V$d;
         t = (n.Qmd = t, HonamiStoryUtil_1.HonamiStoryUtil.GetHonamiStoryItemSwapInfo(e, o));
-        e = (n.G$d.push(t), a.push(n), r.V$d = a; r.w6n = ModelManager_1.ModelManager.HonamiStoryModel.ActivityId, await Net_1.Net.CallAsync(21361, r));
-        if (ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 17697)) return !1;
+        e = (n.G$d.push(t), a.push(n), r.V$d = a; r.w6n = ModelManager_1.ModelManager.HonamiStoryModel.ActivityId, await Net_1.Net.CallAsync(21743, r));
+        if (ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 17662)) return !1;
         ModelManager_1.ModelManager.HonamiStoryModel.UpdateBackPackContext(a);
         for (const l of a) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnHonamiStoryBackpackUpdate, l);
         return !0
@@ -420,8 +420,8 @@ o.GetBaseGridHeight(!1)]), !1) : (ModelManager_1.ModelManager.HonamiStoryModel.G
         m = (l.G$d.push(m), HonamiStoryUtil_1.HonamiStoryUtil.GetHonamiStoryItemAddInfo(e, t));
         e = (i.G$d.push(m), HonamiStoryUtil_1.HonamiStoryUtil.GetHonamiStoryItemRemoveInfo(o));
         t = (i.G$d.push(e), HonamiStoryUtil_1.HonamiStoryUtil.GetHonamiStoryItemAddInfo(o, r));
-        m = (_.G$d.push(t), n.push(l), n.push(i), n.push(_), a.V$d = n; a.w6n = ModelManager_1.ModelManager.HonamiStoryModel.ActivityId, await Net_1.Net.CallAsync(21361, a));
-        if (ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(m, 17697)) return !1;
+        m = (_.G$d.push(t), n.push(l), n.push(i), n.push(_), a.V$d = n; a.w6n = ModelManager_1.ModelManager.HonamiStoryModel.ActivityId, await Net_1.Net.CallAsync(21743, a));
+        if (ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(m, 17662)) return !1;
         ModelManager_1.ModelManager.HonamiStoryModel.UpdateBackPackContext(a.V$d);
         for (const M of a.V$d) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnHonamiStoryBackpackUpdate, M);
         return ModelManager_1.ModelManager.HonamiStoryModel.SetQuickAllDirty(), !0
@@ -447,8 +447,8 @@ o.GetBaseGridHeight(!1)]), !1) : (ModelManager_1.ModelManager.HonamiStoryModel.G
             l.G$d.push(i), t[String(n)].L4d.push(d.ItemData.GetIncId())
         }
         o.mYd = t;
-        o = await Net_1.Net.CallAsync(25304, o);
-        if (ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(o, 17735)) return !1;
+        o = await Net_1.Net.CallAsync(16551, o);
+        if (ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(o, 25503)) return !1;
         let _ = 0;
         for (const S of e)
         {
@@ -469,8 +469,8 @@ o.GetBaseGridHeight(!1)]), !1) : (ModelManager_1.ModelManager.HonamiStoryModel.G
     static async RequestHonamiStoryLockItem(e, o, t)
     {
         var r = new Protocol_1.Aki.Protocol._Yd;
-        o = (r.cYd = o; r.Y5n = t; r.dYd = e, await Net_1.Net.CallAsync(22602, r));
-        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(o, 29741) && (e = t ? "HonamiStory_ItemLocked" : "HonamiStory_ItemUnLocked", ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(e), !0)
+        o = (r.cYd = o; r.Y5n = t; r.dYd = e, await Net_1.Net.CallAsync(23578, r));
+        return !ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(o, 16529) && (e = t ? "HonamiStory_ItemLocked" : "HonamiStory_ItemUnLocked", ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(e), !0)
     }
     static iif(e)
     {
@@ -674,7 +674,7 @@ HonamiStoryController.o1m = () =>
 };
 HonamiStoryController.FWe = () =>
 {
-    ModelManager_1.ModelManager.HonamiStoryModel.CacheShowSafeLeaveUpdate && _a.ShowSafeLeaveUpdate(), HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryAreaDungeon() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("HonamiStory", 78, "OnWorldDoneAndCloseLoading 自动追踪第一个未完成的支线任务"), ModelManager_1.ModelManager.HonamiStoryModel.InitSubQuestTrack())
+    ModelManager_1.ModelManager.HonamiStoryModel.CacheShowSafeLeaveUpdate && _a.ShowSafeLeaveUpdate(), HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryAreaDungeon() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("HonamiStory", 79, "OnWorldDoneAndCloseLoading 自动追踪第一个未完成的支线任务"), ModelManager_1.ModelManager.HonamiStoryModel.InitSubQuestTrack())
 };
 HonamiStoryController.n1m = (e, o, t) =>
 {

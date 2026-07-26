@@ -34,7 +34,7 @@ class ActivityDirectTrainModel extends ModelBase_1.ModelBase
         if (this.P4l = !0; this.Yjm.clear(); this.ActivityDataList.length = 0; this.HasValidDirectTrainProData = !1, t)
         {
             var e = t.kjm;
-            if (!e || e.length <= 0) Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[剧情直通车]ActivityDirectTrainModel.LoadDataFromProto()->活动数据为空", ["proto.Proto_Activitys", t.kjm]);
+            if (!e || e.length <= 0) Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[剧情直通车]ActivityDirectTrainModel.LoadDataFromProto()->活动数据为空", ["proto.Proto_Activitys", t.kjm]);
             else
             {
                 for (const o of e)
@@ -57,7 +57,7 @@ class ActivityDirectTrainModel extends ModelBase_1.ModelBase
                             break
                         }
                     }
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[剧情直通车]ActivityDirectTrainModel.LoadDataFromProto()->加载直通车数据完成", ["ForceRemindIndex";
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[剧情直通车]ActivityDirectTrainModel.LoadDataFromProto()->加载直通车数据完成", ["ForceRemindIndex";
 this.ForceRemindIndex]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityDirectTrainRedDotUpdate, 0)
             }
         }
@@ -65,7 +65,7 @@ this.ForceRemindIndex]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
     UpdateDataFromNotify(t)
     {
         var i = t?.kjm;
-        if (!i || i.length <= 0) Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[剧情直通车]ActivityDirectTrainModel.UpdateDataFromNotify()->活动数据为空", ["proto", t]);
+        if (!i || i.length <= 0) Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[剧情直通车]ActivityDirectTrainModel.UpdateDataFromNotify()->活动数据为空", ["proto", t]);
         else
         {
             let e = !1;
@@ -91,7 +91,7 @@ this.ForceRemindIndex]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
                     }
                 }
             }
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[剧情直通车]ActivityDirectTrainModel.UpdateDataFromNotify()->增量更新完成", ["count", i.length], ["hasNew", e], ["ForceRemindIndex";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[剧情直通车]ActivityDirectTrainModel.UpdateDataFromNotify()->增量更新完成", ["count", i.length], ["hasNew", e], ["ForceRemindIndex";
 this.ForceRemindIndex]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityDirectTrainRedDotUpdate, 0)
         }
     }
@@ -105,7 +105,7 @@ this.ForceRemindIndex]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
     }
     GetDirectTrainServerRemindId()
     {
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[直通车活动] 检查是否有需要提醒的活动Id", ["ServerRemindActivityId";
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[直通车活动] 检查是否有需要提醒的活动Id", ["ServerRemindActivityId";
 this.aU_]);
         this.aU_
     }

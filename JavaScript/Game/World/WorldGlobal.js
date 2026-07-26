@@ -120,15 +120,15 @@ class WorldGlobal
     }
 }(exports.WorldGlobal = WorldGlobal).OnStatStart = () =>
 {
-    GlobalData_1.GlobalData.World && !Info_1.Info.IsBuildShipping && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Stat", 33, "STAT统计开启"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "STAT STARTFILE"))
+    GlobalData_1.GlobalData.World && !Info_1.Info.IsBuildShipping && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Stat", 34, "STAT统计开启"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "STAT STARTFILE"))
 };
 WorldGlobal.OnStatStop = () =>
 {
-    GlobalData_1.GlobalData.World && !Info_1.Info.IsBuildShipping && (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "STAT STOPFILE"), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Stat", 33, "STAT统计结束")
+    GlobalData_1.GlobalData.World && !Info_1.Info.IsBuildShipping && (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "STAT STOPFILE"), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Stat", 34, "STAT统计结束")
 };
 WorldGlobal.ResetLoadTime = () =>
 {
-    GlobalData_1.GlobalData.World && !Info_1.Info.IsBuildShipping && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Stat", 33, "重置LoadTime时长"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "LoadTimes.TestTime 0"))
+    GlobalData_1.GlobalData.World && !Info_1.Info.IsBuildShipping && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Stat", 34, "重置LoadTime时长"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "LoadTimes.TestTime 0"))
 };
 WorldGlobal.GetLoadTime = () =>
 {
@@ -136,11 +136,11 @@ WorldGlobal.GetLoadTime = () =>
 };
 WorldGlobal.LoadTimesCheckBegin = (o = "default") =>
 {
-    GlobalData_1.GlobalData.World && !Info_1.Info.IsBuildShipping && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Stat", 33, "LoadTime统计开启：", ["groupName", o]), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "LoadTimes.TestSwitch 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "LoadTimes.DumpTest Start " + o))
+    GlobalData_1.GlobalData.World && !Info_1.Info.IsBuildShipping && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Stat", 34, "LoadTime统计开启：", ["groupName", o]), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "LoadTimes.TestSwitch 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "LoadTimes.DumpTest Start " + o))
 };
 WorldGlobal.LoadTimesCheckEnd = () =>
 {
-    GlobalData_1.GlobalData.World && !Info_1.Info.IsBuildShipping && (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "LoadTimes.DumpTest LOWTIME=-1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "LoadTimes.TestSwitch 0"), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Stat", 33, "LoadTime统计结束")
+    GlobalData_1.GlobalData.World && !Info_1.Info.IsBuildShipping && (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "LoadTimes.DumpTest LOWTIME=-1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "LoadTimes.TestSwitch 0"), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Stat", 34, "LoadTime统计结束")
 };
 WorldGlobal.YEr = o =>
 {

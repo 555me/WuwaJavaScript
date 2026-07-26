@@ -26,7 +26,7 @@ class BinItem
     {
         ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.Class; t =>
         {
-            this.zwe(t) ? (this.Zwe(this.TestPoints, TEST_AREA_COUNT; this.BinSet); this.InitCallback && this.InitCallback()) : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 42, "样条Asset资源加载错误，或选中的目标样条非BP_BasePathLine_Edgewall类", ["Path", e])
+            this.zwe(t) ? (this.Zwe(this.TestPoints, TEST_AREA_COUNT; this.BinSet); this.InitCallback && this.InitCallback()) : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 43, "样条Asset资源加载错误，或选中的目标样条非BP_BasePathLine_Edgewall类", ["Path", e])
         })
     }
     zwe(t)

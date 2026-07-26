@@ -28,45 +28,45 @@ class SpecialEnergyBarLuXi extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
     constructor()
     {
         super(...arguments);
-        this.NP0 = void 0;
-        this.VP0 = void 0;
+        this.vA0 = void 0;
+        this.yA0 = void 0;
         this.pMc = void 0;
-        this.HP0 = !1;
-        this.ix0 = !1;
-        this.jP0 = !1;
-        this.$P0 = !1;
+        this.SA0 = !1;
+        this.kx0 = !1;
+        this.MA0 = !1;
+        this.EA0 = !1;
         this.b0n = !1;
         this._ii = 0;
-        this.WP0 = !1;
-        this.KP0 = new SpecialEnergyBarPercentMachine_1.SpecialEnergyBarPercentMachinePro;
-        this.QP0 = FNameUtil_1.FNameUtil.GetDynamicFName("密度U");
-        this.XP0 = FNameUtil_1.FNameUtil.GetDynamicFName("强度U");
-        this.YP0 = void 0;
-        this.zP0 = void 0;
-        this.JP0 = LINE_FLOW_ANIM_DURATION;
-        this.ZP0 = LINE_FLOW_ANIM_TRIGGER_INTERVAL;
-        this.eA0 = 0;
-        this.tA0 = (t, i) =>
+        this.IA0 = !1;
+        this.TA0 = new SpecialEnergyBarPercentMachine_1.SpecialEnergyBarPercentMachinePro;
+        this.RA0 = FNameUtil_1.FNameUtil.GetDynamicFName("密度U");
+        this.LA0 = FNameUtil_1.FNameUtil.GetDynamicFName("强度U");
+        this.wA0 = void 0;
+        this.bA0 = void 0;
+        this.PA0 = LINE_FLOW_ANIM_DURATION;
+        this.AA0 = LINE_FLOW_ANIM_TRIGGER_INTERVAL;
+        this.UA0 = 0;
+        this.DA0 = (t, i) =>
         {
-            this.HP0 = i;
+            this.SA0 = i;
             this.b0n = !0
         };
-        this.rx0 = (t, i) =>
+        this.qx0 = (t, i) =>
         {
-            this.ix0 = i;
+            this.kx0 = i;
             this.b0n = !0
         };
-        this.iA0 = (t, i) =>
+        this.xA0 = (t, i) =>
         {
-            this.jP0 = i;
+            this.MA0 = i;
             this.b0n = !0
         };
-        this.rA0 = (t, i) =>
+        this.BA0 = (t, i) =>
         {
-            this.$P0 = i;
+            this.EA0 = i;
             this.b0n = !0
         };
-        this.oA0 = (t, i, s) =>
+        this.kA0 = (t, i, s) =>
         {
             this.OnWeakAttributeChanged()
         }
@@ -77,22 +77,22 @@ class SpecialEnergyBarLuXi extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
     }
     OnInitData()
     {
-        this.NP0 = ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(RED_CONFIG_ID)
+        this.vA0 = ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(RED_CONFIG_ID)
     }
     AddEvents()
     {
         super.AddEvents();
-        this.ListenForTagAddOrRemoveChanged(normalActivateTag; this.tA0);
-        this.ListenForTagAddOrRemoveChanged(normalActivateTag2; this.rx0);
-        this.ListenForTagAddOrRemoveChanged(redOverclockTag; this.iA0);
-        this.ListenForTagAddOrRemoveChanged(redWeakTag; this.rA0);
-        this.ListenForAttributeChanged(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy2; this.oA0);
-        this.ListenForAttributeChanged(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy2Max; this.oA0)
+        this.ListenForTagAddOrRemoveChanged(normalActivateTag; this.DA0);
+        this.ListenForTagAddOrRemoveChanged(normalActivateTag2; this.qx0);
+        this.ListenForTagAddOrRemoveChanged(redOverclockTag; this.xA0);
+        this.ListenForTagAddOrRemoveChanged(redWeakTag; this.BA0);
+        this.ListenForAttributeChanged(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy2; this.kA0);
+        this.ListenForAttributeChanged(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy2Max; this.kA0)
     }
     RemoveEvents()
     {
-        this.RemoveListenAttributeChanged(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy2; this.oA0);
-        this.RemoveListenAttributeChanged(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy2Max; this.oA0)
+        this.RemoveListenAttributeChanged(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy2; this.kA0);
+        this.RemoveListenAttributeChanged(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy2Max; this.kA0)
     }
     OnWeakAttributeChanged()
     {
@@ -101,13 +101,13 @@ class SpecialEnergyBarLuXi extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
             var i = this.AttributeComponent.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy2);
             s = this.AttributeComponent.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy2Max);
             let t = 0 < s ? i / s : 0;
-            this.KP0.SetTargetPercent(t);
+            this.TA0.SetTargetPercent(t);
             this.OnWeakPercentChanged()
         }
     }
     OnWeakPercentChanged()
     {
-        var t = this.KP0.GetCurPercent();
+        var t = this.TA0.GetCurPercent();
         this.GetSprite(7)?.SetFillAmount(t)
     }
     async OnBeforeStartAsync()
@@ -117,29 +117,29 @@ class SpecialEnergyBarLuXi extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
     }
     async InitBarItem()
     {
-        this.VP0 = new SpecialEnergyBarLuXiSlot_1.SpecialEnergyBarLuXiSlot;
-        this.VP0.InitData(this.RoleData; this.NP0);
-        this.VP0.ForbidFullEffect = !0;
-        this.VP0.ForceHideBottomLine = !0, await this.VP0.InitByActorAsync(this.GetItem(6).GetOwner());
+        this.yA0 = new SpecialEnergyBarLuXiSlot_1.SpecialEnergyBarLuXiSlot;
+        this.yA0.InitData(this.RoleData; this.vA0);
+        this.yA0.ForbidFullEffect = !0;
+        this.yA0.ForceHideBottomLine = !0, await this.yA0.InitByActorAsync(this.GetItem(6).GetOwner());
         this.pMc = new SpecialEnergyBarLuXiSlot_1.SpecialEnergyBarLuXiSlot;
         this.pMc.InitData(this.RoleData; this.Config);
         this.pMc.ForceHideBottomLine = !0, await this.pMc.InitByActorAsync(this.GetItem(4).GetOwner())
     }
     OnStart()
     {
-        this.KP0.Duration = 1e3 * this.NP0.ExtraFloatParams[0];
-        this.YP0 = ResourceSystem_1.ResourceSystem.Load(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(LINE_FLOW_DENSITY_CURVE), UE.CurveFloat);
-        this.zP0 = ResourceSystem_1.ResourceSystem.Load(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(LINE_FLOW_INTENSITY_CURVE), UE.CurveFloat);
+        this.TA0.Duration = 1e3 * this.vA0.ExtraFloatParams[0];
+        this.wA0 = ResourceSystem_1.ResourceSystem.Load(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(LINE_FLOW_DENSITY_CURVE), UE.CurveFloat);
+        this.bA0 = ResourceSystem_1.ResourceSystem.Load(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(LINE_FLOW_INTENSITY_CURVE), UE.CurveFloat);
         this.InitTweenAnim(13);
         this.InitTweenAnim(14);
         this.InitTweenAnim(15);
         this.InitTweenAnim(16);
-        this.eA0 = this.PercentMachine.GetCurPercent();
-        this.nA0(0);
-        this.HP0 = this.TagComponent?.HasTag(normalActivateTag) ?? !1;
-        this.ix0 = this.TagComponent?.HasTag(normalActivateTag2) ?? !1;
-        this.jP0 = this.TagComponent?.HasTag(redOverclockTag) ?? !1;
-        this.$P0 = this.TagComponent?.HasTag(redWeakTag) ?? !1;
+        this.UA0 = this.PercentMachine.GetCurPercent();
+        this.qA0(0);
+        this.SA0 = this.TagComponent?.HasTag(normalActivateTag) ?? !1;
+        this.kx0 = this.TagComponent?.HasTag(normalActivateTag2) ?? !1;
+        this.MA0 = this.TagComponent?.HasTag(redOverclockTag) ?? !1;
+        this.EA0 = this.TagComponent?.HasTag(redWeakTag) ?? !1;
         this._Oe(!0);
         this.OnWeakAttributeChanged()
     }
@@ -147,15 +147,15 @@ class SpecialEnergyBarLuXi extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
     {
         super.OnBarPercentChanged();
         var t = this.PercentMachine.GetCurPercent();
-        i = t > this.eA0;
+        i = t > this.UA0;
         s = 1 <= t;
-        this.WP0 !== s && (this.WP0 = s; this.xB0(); this.sA0(); this.aA0(); 0 === this._ii) && this.PlayTweenAnim(14);
-        1 === this._ii && i && !this.WP0 && this.hA0();
-        this.eA0 = t
+        this.IA0 !== s && (this.IA0 = s; this.gk0(); this.GA0(); this.OA0(); 0 === this._ii) && this.PlayTweenAnim(14);
+        1 === this._ii && i && !this.IA0 && this.FA0();
+        this.UA0 = t
     }
     _Oe(t = !1)
     {
-        this.$P0 ? this.Owt(3, t) : this.jP0 ? this.Owt(2, t) : this.HP0 || this.ix0 ? this.Owt(1, t) : this.Owt(0, t)
+        this.EA0 ? this.Owt(3, t) : this.MA0 ? this.Owt(2, t) : this.SA0 || this.kx0 ? this.Owt(1, t) : this.Owt(0, t)
     }
     Owt(t; i = !1)
     {
@@ -168,22 +168,22 @@ class SpecialEnergyBarLuXi extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
                     this.GetItem(0)?.SetUIActive(!0);
                     this.GetItem(5)?.SetUIActive(!1);
                     this.GetItem(3)?.SetUIActive(!1);
-                    this.xB0();
-                    this.sA0(), i || 0 !== s && 1 !== s && this.PlayTweenAnim(16);
+                    this.gk0();
+                    this.GA0(), i || 0 !== s && 1 !== s && this.PlayTweenAnim(16);
                     break;
                 case 1:
                     this.GetItem(0)?.SetUIActive(!0);
                     this.GetItem(5)?.SetUIActive(!1);
                     this.GetItem(3)?.SetUIActive(!0);
-                    this.xB0();
-                    this.sA0(), i || (0 !== s && 1 !== s && this.PlayTweenAnim(16); this.PlayTweenAnim(14); this.hA0());
+                    this.gk0();
+                    this.GA0(), i || (0 !== s && 1 !== s && this.PlayTweenAnim(16); this.PlayTweenAnim(14); this.FA0());
                     break;
                 case 2:
                     this.GetItem(0)?.SetUIActive(!1);
                     this.GetItem(5)?.SetUIActive(!0);
                     this.GetItem(11)?.SetUIActive(!0);
                     this.GetUiNiagara(12)?.SetUIActive(!1);
-                    this.aA0(), i || 2 !== s && 3 !== s && this.PlayTweenAnim(15);
+                    this.OA0(), i || 2 !== s && 3 !== s && this.PlayTweenAnim(15);
                     break;
                 case 3:
                     this.GetItem(0)?.SetUIActive(!1);
@@ -194,41 +194,41 @@ class SpecialEnergyBarLuXi extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
             }
         }
     }
-    sA0()
+    GA0()
     {
         let t = !1;
-        0 === this._ii ? t = this.WP0 : 1 === this._ii && (t = !0);
+        0 === this._ii ? t = this.IA0 : 1 === this._ii && (t = !0);
         this.GetItem(2)?.SetUIActive(t);
         this.pMc?.SetColorState(t ? 1 : 0)
     }
-    xB0()
+    gk0()
     {
-        var t = 1 === this._ii && !this.WP0;
+        var t = 1 === this._ii && !this.IA0;
         this.GetTexture(8)?.SetUIActive(t)
     }
-    aA0()
+    OA0()
     {
-        this.GetUiNiagara(9)?.SetUIActive(2 === this._ii && this.WP0)
+        this.GetUiNiagara(9)?.SetUIActive(2 === this._ii && this.IA0)
     }
-    hA0()
+    FA0()
     {
-        this.ZP0 < LINE_FLOW_ANIM_TRIGGER_INTERVAL || (this.ZP0 = 0; this.JP0 = 0; this.nA0(0); this.PlayTweenAnim(13))
+        this.AA0 < LINE_FLOW_ANIM_TRIGGER_INTERVAL || (this.AA0 = 0; this.PA0 = 0; this.qA0(0); this.PlayTweenAnim(13))
     }
-    nA0(t)
+    qA0(t)
     {
         var i;
         s = this.GetTexture(8);
-        s && (i = this.YP0?.GetFloatValue(t = t / 1e3) ?? 0; t = this.zP0?.GetFloatValue(t) ?? 0; s.SetCustomMaterialScalarParameter(this.QP0, i); s.SetCustomMaterialScalarParameter(this.XP0, t))
+        s && (i = this.wA0?.GetFloatValue(t = t / 1e3) ?? 0; t = this.bA0?.GetFloatValue(t) ?? 0; s.SetCustomMaterialScalarParameter(this.RA0, i); s.SetCustomMaterialScalarParameter(this.LA0, t))
     }
     Tick(t)
     {
         super.Tick(t);
-        this.VP0?.Tick(t);
+        this.yA0?.Tick(t);
         this.pMc?.Tick(t);
         this.b0n && (this._Oe(); this.b0n = !1);
-        this.KP0.Update(t) && this.OnWeakPercentChanged();
-        this.ZP0 < LINE_FLOW_ANIM_TRIGGER_INTERVAL && (this.ZP0 = Math.min(this.ZP0 + t, LINE_FLOW_ANIM_TRIGGER_INTERVAL));
-        this.JP0 < LINE_FLOW_ANIM_DURATION && (this.JP0 = Math.min(this.JP0 + t, LINE_FLOW_ANIM_DURATION); this.nA0(this.JP0))
+        this.TA0.Update(t) && this.OnWeakPercentChanged();
+        this.AA0 < LINE_FLOW_ANIM_TRIGGER_INTERVAL && (this.AA0 = Math.min(this.AA0 + t, LINE_FLOW_ANIM_TRIGGER_INTERVAL));
+        this.PA0 < LINE_FLOW_ANIM_DURATION && (this.PA0 = Math.min(this.PA0 + t, LINE_FLOW_ANIM_DURATION); this.qA0(this.PA0))
     }
 }
 exports.SpecialEnergyBarLuXi = SpecialEnergyBarLuXi;

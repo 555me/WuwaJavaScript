@@ -105,9 +105,9 @@ this.otp]]
     RefreshSoldOutState()
     {
         var t, e;
-        this.ItemProxy && (e = this.GetItem(6); t = this.ItemProxy; e.SetUIActive(t.SoldOutItemVisible), t.SoldOutItemVisible) && t.SoldOutTextData && (e = this.y3p(e)) && GameplayShopUtil_1.GameplayShopUtil.SetText(e, t.SoldOutTextData)
+        this.ItemProxy && (e = this.GetItem(6); t = this.ItemProxy; e.SetUIActive(t.SoldOutItemVisible), t.SoldOutItemVisible) && t.SoldOutTextData && (e = this.I3p(e)) && GameplayShopUtil_1.GameplayShopUtil.SetText(e, t.SoldOutTextData)
     }
-    y3p(t)
+    I3p(t)
     {
         var e = t.GetOwner();
         if (e)

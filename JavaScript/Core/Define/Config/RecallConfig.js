@@ -53,6 +53,26 @@ class RecallConfig
     {
         return GameUtils_1.GameUtils.ConvertToArray(this.entrytagsLength(); this.entrytags, this)
     }
+    get FunctionIds()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.functionidsLength(); this.functionids, this)
+    }
+    get QuestName()
+    {
+        return this.questname()
+    }
+    get ChapterName()
+    {
+        return this.chaptername()
+    }
+    get SmallChapterName()
+    {
+        return this.smallchaptername()
+    }
+    get AreaTexture()
+    {
+        return this.areatexture()
+    }
     __init(t, s)
     {
         return this.z7 = t;
@@ -176,6 +196,49 @@ class RecallConfig
     {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    GetFunctionidsAt(t)
+    {
+        return this.functionids(t)
+    }
+    functionids(t)
+    {
+        var s = this.J7.__offset(this.z7, 20);
+        return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
+    }
+    functionidsLength()
+    {
+        var t = this.J7.__offset(this.z7, 20);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    functionidsArray()
+    {
+        var t = this.J7.__offset(this.z7, 20);
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
+    }
+    questname(t)
+    {
+        var s = this.J7.__offset(this.z7, 22);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    chaptername(t)
+    {
+        var s = this.J7.__offset(this.z7, 24);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    smallchaptername(t)
+    {
+        var s = this.J7.__offset(this.z7, 26);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
+    areatexture(t)
+    {
+        var s = this.J7.__offset(this.z7, 28);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
 }
 exports.RecallConfig = RecallConfig;

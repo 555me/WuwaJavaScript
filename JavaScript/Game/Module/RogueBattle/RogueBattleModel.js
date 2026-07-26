@@ -84,7 +84,7 @@ class RogueBattleModel extends ModelBase_1.ModelBase
     {
         var e = this.TotalGainDataMap.get(Protocol_1.Aki.Protocol.hIc.RUs);
         if (e) return e.get(t)?.mIc;
-        Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 34, "没有角色数据")
+        Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 35, "没有角色数据")
     }
     GetIncIdByRoleId(t)
     {
@@ -96,7 +96,7 @@ class RogueBattleModel extends ModelBase_1.ModelBase
     GetRoleList()
     {
         var t = this.TotalGainDataMap.get(Protocol_1.Aki.Protocol.hIc.RUs);
-        if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 34, "没有角色数据"), [];
+        if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 35, "没有角色数据"), [];
         var e = [];
         for (const o of t.values())
         {
@@ -113,7 +113,7 @@ class RogueBattleModel extends ModelBase_1.ModelBase
             for (const o of e.values())
                 if (o.mIc.if1 === t) return !0
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 34, "没有角色数据");
+        else Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 35, "没有角色数据");
         return !1
     }
     GetRoleBondDataById(t)

@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.EndlessAudioStateInfo = exports.GMAEPLAY_MUSIC_EVENT_NAME = exports.ROOF_DISSOLVE_EVENT_NAME = exports.CLAW_MOVE_VERTICAL_EVENT_NAME = exports.CLAW_MOVE_HORIZONTAL_EVENT_NAME = exports.CONVEYOR_BELT_EVENT_NAME = exports.HELP_ID_ENDLESS_MODE = exports.GUIDE_GROUP_ID_ENDLESS_MODE = exports.BASE_ASPECT_RATIO = exports.DollGrabCameraConfig = exports.DollGrabMachineItem = exports.DOLL_GRAB_MACHINE_CAMERA_REASON = exports.SHOWCASE_CAMERA_REASON = exports.LIGHT_GROUP_ACTOR_REF_KEY = exports.ROOF_ACTOR_REF_KEY = exports.BOUNDARY_TRIGGER_GROUP_REF_KEY = exports.CONVEYOR_BELT_MESH_BP_REF_KEY = exports.DISSOLVE_ACTOR_REF_KEY = exports.ENDLESS_SPAWN_POINT_REF_KEY = exports.ELEMENT_CONTAINER_REF_KEY = exports.CLAW_CHAIN_REF_KEY = exports.CLAW_ROOT_CTRL_KEY = exports.CONVEYOR_BELT_REF_KEY = exports.TELEPORT_TRIGGER_REF_KEY = exports.DOLL_ITEM_POOL_REF_KEY = exports.DROP_TRIGGER_REF_KEY = exports.CLAW_ANIM_SEQ_REF_KEY = exports.CLAW_REF_KEY = exports.DG_CONFIG_DA_PATH = exports.DollDeliveryInfo = exports.DollMapInfo = exports.DollItemInfo = exports.DollGrabMachineClawDirection = void 0;
+exports.EndlessAudioStateInfo = exports.GMAEPLAY_MUSIC_EVENT_NAME = exports.ROOF_DISSOLVE_EVENT_NAME = exports.CLAW_MOVE_VERTICAL_EVENT_NAME = exports.CLAW_MOVE_HORIZONTAL_EVENT_NAME = exports.CONVEYOR_BELT_EVENT_NAME = exports.BASE_ASPECT_RATIO = exports.DollGrabCameraConfig = exports.DollGrabMachineItem = exports.DOLL_GRAB_MACHINE_CAMERA_REASON = exports.SHOWCASE_CAMERA_REASON = exports.LIGHT_GROUP_ACTOR_REF_KEY = exports.ROOF_ACTOR_REF_KEY = exports.BOUNDARY_TRIGGER_GROUP_REF_KEY = exports.CONVEYOR_BELT_MESH_BP_REF_KEY = exports.DISSOLVE_ACTOR_REF_KEY = exports.ENDLESS_SPAWN_POINT_REF_KEY = exports.ELEMENT_CONTAINER_REF_KEY = exports.CLAW_CHAIN_REF_KEY = exports.CLAW_ROOT_CTRL_KEY = exports.CONVEYOR_BELT_REF_KEY = exports.TELEPORT_TRIGGER_REF_KEY = exports.DOLL_ITEM_POOL_REF_KEY = exports.DROP_TRIGGER_REF_KEY = exports.CLAW_ANIM_SEQ_REF_KEY = exports.CLAW_REF_KEY = exports.DG_CONFIG_DA_PATH = exports.DollDeliveryInfo = exports.DollMapInfo = exports.DollItemInfo = exports.DollGrabMachineClawDirection = void 0;
 const AudioSystem_1 = require("../../../Core/Audio/AudioSystem");
 DollGrabItemsCsvById_1 = require("../../../Core/Define/ConfigQuery/DollGrabItemsCsvById");
 TimerSystem_1 = require("../../../Core/Timer/TimerSystem");
@@ -146,8 +146,6 @@ class DollGrabCameraConfig
 }
 exports.DollGrabCameraConfig = DollGrabCameraConfig;
 exports.BASE_ASPECT_RATIO = 16 / 9;
-exports.GUIDE_GROUP_ID_ENDLESS_MODE = 34303;
-exports.HELP_ID_ENDLESS_MODE = 671;
 exports.CONVEYOR_BELT_EVENT_NAME = "play_nteract_crane_game_conveyor_belt_loop";
 exports.CLAW_MOVE_HORIZONTAL_EVENT_NAME = "play_nteract_crane_game_crane_move";
 exports.CLAW_MOVE_VERTICAL_EVENT_NAME = "play_nteract_crane_game_crane_up_down";

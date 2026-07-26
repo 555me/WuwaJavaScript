@@ -12,33 +12,33 @@ class RoleDevelopRoleProspectData extends RoleDevelopRoleBaseData_1.RoleDevelopR
     {
         return 1
     }
-    tVp()
+    sVp()
     {
         return ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsProjectConfig(this.Id)
     }
     GetName()
     {
-        return this.tVp().RoleName
+        return this.sVp().RoleName
     }
     GetElementId()
     {
-        return this.tVp().ElementId
+        return this.sVp().ElementId
     }
     GetRoleIllustrationPath()
     {
-        return this.tVp().FormationRoleCard
+        return this.sVp().FormationRoleCard
     }
     GetRoleIconPath()
     {
-        return this.tVp().RoleHeadIcon
+        return this.sVp().RoleHeadIcon
     }
     GetRoleSmallIconPath()
     {
-        return this.tVp().RoleHeadIconSmall
+        return this.sVp().RoleHeadIconSmall
     }
     GetRoleCircleIconPath()
     {
-        return this.tVp().RoleHeadIconSmall
+        return this.sVp().RoleHeadIconSmall
     }
     GetKeyProperty()
     {
@@ -66,7 +66,7 @@ class RoleDevelopRoleProspectData extends RoleDevelopRoleBaseData_1.RoleDevelopR
     }
     GetRoleTargetLevel()
     {
-        return this.tVp().RoleGoalLevel
+        return this.sVp().RoleGoalLevel
     }
     GetRoleTargetBreachLevel()
     {
@@ -74,7 +74,7 @@ class RoleDevelopRoleProspectData extends RoleDevelopRoleBaseData_1.RoleDevelopR
     }
     GetWeaponType()
     {
-        return this.tVp().WeaponType
+        return this.sVp().WeaponType
     }
     GetWeaponInstance()
     {}
@@ -96,7 +96,7 @@ class RoleDevelopRoleProspectData extends RoleDevelopRoleBaseData_1.RoleDevelopR
     }
     GetWeaponTargetLevel()
     {
-        return this.tVp().WeaponGoalLevel
+        return this.sVp().WeaponGoalLevel
     }
     GetWeaponTargetBreachLevel()
     {
@@ -118,11 +118,15 @@ class RoleDevelopRoleProspectData extends RoleDevelopRoleBaseData_1.RoleDevelopR
     {
         return !1
     }
-    GetRecommendPhantomSuits(e)
+    GetRecommendPhantomSuits(e, t)
     {
         return []
     }
     GetRecommendFetterGroupId()
+    {
+        return 0
+    }
+    GetRecommendFirstVisionMonsterId()
     {
         return 0
     }

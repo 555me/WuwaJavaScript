@@ -7,7 +7,6 @@ exports.KurotatoRoleAttributeItem = void 0;
 const UE = require("ue");
 ConfigManager_1 = require("../../../../Manager/ConfigManager");
 GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
-LguiUtil_1 = require("../../../Util/LguiUtil");
 KurotatoUtil_1 = require("../../KurotatoUtil");
 class KurotatoRoleAttributeItem extends GridProxyAbstract_1.GridProxyAbstract
 {
@@ -16,7 +15,7 @@ class KurotatoRoleAttributeItem extends GridProxyAbstract_1.GridProxyAbstract
         super(...arguments);
         this.ScrollViewDelegate = void 0
     }
-    Refresh(t, r, i)
+    Refresh(t, r, e)
     {
         this.Update(t)
     }
@@ -28,10 +27,10 @@ class KurotatoRoleAttributeItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         this.GetSprite(0).useChangeColor = this.GridIndex % 2 == 1;
         var r = ConfigManager_1.ConfigManager.KurotatoConfig.GetPropertyById(t.AttrId);
-        r = (this.SetTextureByPath(r.Icon; this.GetTexture(1)); this.GetText(2).ShowTextNew(r.ShowName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), r.Desc, ...r.DescParams); this.GetText(4));
-        i = t.IsLocked ?? !1;
-        e = i ? t.LockedValue ?? 0 : t.Value;
-        r.SetText(KurotatoUtil_1.KurotatoUtil.GetPropertyShowValue(t.AttrId, e)), KurotatoUtil_1.KurotatoUtil.ApplyAttrColor(r, t.Value, t.BaseValue, i)
+        r = (this.SetTextureByPath(r.Icon; this.GetTexture(1)); this.GetText(2).ShowTextNew(r.ShowName); this.GetText(3).ShowTextNew(r.Desc); this.GetText(4));
+        e = t.IsLocked ?? !1;
+        i = e ? t.LockedValue ?? 0 : t.Value;
+        r.SetText(KurotatoUtil_1.KurotatoUtil.GetPropertyShowValue(t.AttrId, i)), KurotatoUtil_1.KurotatoUtil.ApplyAttrColor(r, t.Value, t.BaseValue, e)
     }
 }
 exports.KurotatoRoleAttributeItem = KurotatoRoleAttributeItem;

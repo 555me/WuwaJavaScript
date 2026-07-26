@@ -25,7 +25,7 @@ class GameSettingsLevelRender
             {
                 var e = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.RenderSettings.get(n);
                 t = GameSettingsLevelRender.Ove.get(n);
-                UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, t + " " + e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 59, "进入特殊副本-调整渲染参数", ["设置", t], ["为", e])
+                UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, t + " " + e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 60, "进入特殊副本-调整渲染参数", ["设置", t], ["为", e])
             }
             GameSettingsLevelRender.SetLevelRenderSettingsStat.Stop()
         }
@@ -39,7 +39,7 @@ class GameSettingsLevelRender
             {
                 var e = GameSettingsLevelRender.kve.get(n);
                 t = GameSettingsLevelRender.Ove.get(n);
-                UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, t + " " + e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 59, "退出特殊副本-调整渲染参数", ["设置", t], ["为", e])
+                UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, t + " " + e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 60, "退出特殊副本-调整渲染参数", ["设置", t], ["为", e])
             }
             GameSettingsLevelRender.RevertLevelRenderSettingsStat.Stop()
         }

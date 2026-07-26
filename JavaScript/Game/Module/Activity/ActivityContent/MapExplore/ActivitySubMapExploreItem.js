@@ -62,7 +62,7 @@ this.rJs]]
         this.GetItem(4).SetUIActive(this.fGt.IsCanGet);
         t = this.fGt.IsComplete;
         t = t ? 2 : 0;
-        this.qA_()?.SetToggleStateForce(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 69, "", ["";
+        this.qA_()?.SetToggleStateForce(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 70, "", ["";
 this.fGt])
     }
     qA_()

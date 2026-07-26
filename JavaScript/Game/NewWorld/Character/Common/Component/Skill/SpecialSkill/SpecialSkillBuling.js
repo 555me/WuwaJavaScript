@@ -27,7 +27,7 @@ class SpecialSkillBuling extends SpecialSkillBase_1.SpecialSkillBase
         this.vFd = [];
         this._yo = (t, i, e) =>
         {
-            0 === i && 0 !== this.ewu.length && (this.ewu.length = 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 67, "SpecialSkillBuling 卜灵特殊能量被清空")
+            0 === i && 0 !== this.ewu.length && (this.ewu.length = 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 68, "SpecialSkillBuling 卜灵特殊能量被清空")
         }
     }
     OnStart()
@@ -58,7 +58,7 @@ class SpecialSkillBuling extends SpecialSkillBase_1.SpecialSkillBase
     {
         var i;
         e = t[1];
-        void 0 !== e && CharacterAttributeTypes_1.specialEnergyIds.includes(e) ? void 0 === (i = t[2]) || i < 0 || 3 <= i ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "SpecialSkillBuling 槽位型特殊能量标记值不合法", ["slotEnergyType", i]) : 0 === i ? (t = t[3] ?? 1; this.RemoveSlotSpecialEnergy(e, t)) : this.AddSlotSpecialEnergy(e, i) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "SpecialSkillBuling 槽位型特殊能量Id不合法", ["specialEnergyId", e])
+        void 0 !== e && CharacterAttributeTypes_1.specialEnergyIds.includes(e) ? void 0 === (i = t[2]) || i < 0 || 3 <= i ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "SpecialSkillBuling 槽位型特殊能量标记值不合法", ["slotEnergyType", i]) : 0 === i ? (t = t[3] ?? 1; this.RemoveSlotSpecialEnergy(e, t)) : this.AddSlotSpecialEnergy(e, i) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "SpecialSkillBuling 槽位型特殊能量Id不合法", ["specialEnergyId", e])
     }
     AddSlotSpecialEnergy(t, i)
     {
@@ -77,7 +77,7 @@ class SpecialSkillBuling extends SpecialSkillBase_1.SpecialSkillBase
     {
         let t = 0;
         for (const i of this.ewu) t = (t <<= SLOT_BITS) + i;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "SpecialSkillBuling", ["卜灵特殊能量";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "SpecialSkillBuling", ["卜灵特殊能量";
 this.ewu], ["", t]);
         this.$te?.SetBaseValue(slotSpecialEnergyType, t)
     }
@@ -98,7 +98,7 @@ this.ewu], ["", t]);
     SFd()
     {
         var t = this.EFd();
-        (!t && this.pFd || t) && (this.Xte?.RemoveTag(this.pFd); this.pFd = void 0), t && (this.Xte?.AddTag(t); this.pFd = t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "SpecialSkillBuling", ["卜灵特殊能量Tag";
+        (!t && this.pFd || t) && (this.Xte?.RemoveTag(this.pFd); this.pFd = void 0), t && (this.Xte?.AddTag(t); this.pFd = t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "SpecialSkillBuling", ["卜灵特殊能量Tag";
 this.pFd]);
         for (let t = 0; t < SLOT_COUNT; t++)
         {

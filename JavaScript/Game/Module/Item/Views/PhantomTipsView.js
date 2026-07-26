@@ -72,7 +72,7 @@ this._ql()]);
     {
         var i;
         t = this.OpenParam;
-        void 0 === t ? (Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 58, "PhantomTipsView无效输入"); this.CloseMe()) : void 0 === (i = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(t)) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 58, "PhantomTipsView无效uniqueId", ["uniqueId", t]); this.CloseMe()) : (this.Hqe(i); this._Oe(i); t = this.rgi ? "Golden" : "Start01"; this.UiViewSequence.StartSequenceName = t; this.UiViewSequence.AddSequenceFinishEvent(t; this.Moh))
+        void 0 === t ? (Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 59, "PhantomTipsView无效输入"); this.CloseMe()) : void 0 === (i = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomDataBase(t)) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 59, "PhantomTipsView无效uniqueId", ["uniqueId", t]); this.CloseMe()) : (this.Hqe(i); this._Oe(i); t = this.rgi ? "Golden" : "Start01"; this.UiViewSequence.StartSequenceName = t; this.UiViewSequence.AddSequenceFinishEvent(t; this.Moh))
     }
     Hqe(i)
     {

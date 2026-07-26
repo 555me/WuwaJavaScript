@@ -30,11 +30,11 @@ class FormationDataController extends ControllerBase_1.ControllerBase
     }
     static OnInit()
     {
-        return Net_1.Net.Register(25249, FormationDataController.BHa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange; this.lqt), !0
+        return Net_1.Net.Register(16385, FormationDataController.BHa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange; this.lqt), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(25249), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange; this.lqt), !0
+        return Net_1.Net.UnRegister(16385), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange; this.lqt), !0
     }
     static OnTick(t)
     {
@@ -112,27 +112,27 @@ class FormationDataController extends ControllerBase_1.ControllerBase
     }
     static NotifyInFight(t)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 24, "NotifyInFight: " + t), t && LoadModeManager_1.LoadModeManager.ClearReasonAndResetLoadMode("FormationDataController.NotifyInFight 进战保底清除"), FormationDataController.wK !== t && (FormationDataController.wK = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBattleStateChanged, t))
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 25, "NotifyInFight: " + t), t && LoadModeManager_1.LoadModeManager.ClearReasonAndResetLoadMode("FormationDataController.NotifyInFight 进战保底清除"), FormationDataController.wK !== t && (FormationDataController.wK = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBattleStateChanged, t))
     }
     static AddPlayerTag(t, e)
     {
         var r = this.GetPlayerEntity(t)?.GetComponent(217);
-        r ? r?.AddTag(e) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 19, "找不到对应的PlayerTag组件", ["PlayerId", t])
+        r ? r?.AddTag(e) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "找不到对应的PlayerTag组件", ["PlayerId", t])
     }
     static RemovePlayerTag(t, e)
     {
         var r = this.GetPlayerEntity(t)?.GetComponent(217);
-        r ? r?.RemoveTag(e) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 19, "找不到对应的PlayerTag组件", ["PlayerId", t], ["tagId", e])
+        r ? r?.RemoveTag(e) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 20, "找不到对应的PlayerTag组件", ["PlayerId", t], ["tagId", e])
     }
     static GetPlayerTagCount(t, e)
     {
         var r = this.GetPlayerEntity(t)?.GetComponent(217);
-        return r ? r?.GetTagCount(e) ?? 0 : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 19, "找不到对应的PlayerTag组件", ["PlayerId", t]), 0)
+        return r ? r?.GetTagCount(e) ?? 0 : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "找不到对应的PlayerTag组件", ["PlayerId", t]), 0)
     }
     static HasPlayerTag(t, e; r = !1)
     {
         var a = this.GetPlayerEntity(t)?.GetComponent(217);
-        return a ? r && a?.TagContainerHasTag(e) || a?.HasTag(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 19, "找不到对应的PlayerTag组件", ["PlayerId", t]), !1)
+        return a ? r && a?.TagContainerHasTag(e) || a?.HasTag(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "找不到对应的PlayerTag组件", ["PlayerId", t]), !1)
     }
     static SetKeyboardLockEnemyMode(t)
     {
@@ -173,7 +173,7 @@ FormationDataController.BHa = t =>
 {
     var e = t.W5n;
     r = _a.GetPlayerEntity(e)?.GetComponent(242);
-    r ? r.UpdatePlayerFollowers(t.OI_) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 48, "找不到对应的PlayerFollower组件", ["PlayerId", e])
+    r ? r.UpdatePlayerFollowers(t.OI_) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 49, "找不到对应的PlayerFollower组件", ["PlayerId", e])
 };
 FormationDataController.ibe = [];
 FormationDataController.bie = [];

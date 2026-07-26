@@ -43,7 +43,7 @@ class WorldMapSecondaryUiAutoPilotContext
         this.I4o = t =>
         {
             var e;
-            9 === t.MarkType && ((e = this.v3o?.GetMarkItem(9, t.MarkId)) ? ((e = e).IsCreated = !0; this.U8f(e, !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("AutoPilot", 87, "获取不到创建的自定义标记", ["MarkId", t.MarkId]))
+            9 === t.MarkType && ((e = this.v3o?.GetMarkItem(9, t.MarkId)) ? ((e = e).IsCreated = !0; this.U8f(e, !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("AutoPilot", 88, "获取不到创建的自定义标记", ["MarkId", t.MarkId]))
         };
         this.HandleQuickGotoAutoPilot = () =>
         {
@@ -63,7 +63,7 @@ class WorldMapSecondaryUiAutoPilotContext
             })).finally(() =>
             {
                 this._9m?.()
-            }) : Log_1.Log.CheckError() && Log_1.Log.Error("AutoPilot", 87, "快速前往寻路起点失败，寻路结果为空")
+            }) : Log_1.Log.CheckError() && Log_1.Log.Error("AutoPilot", 88, "快速前往寻路起点失败，寻路结果为空")
         }
     }
     SetUiParent(t)

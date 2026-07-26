@@ -16,12 +16,12 @@ class SpecialEnergyBarThunder extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
     constructor()
     {
         super(...arguments);
-        this.Xnv = void 0;
+        this.Gav = void 0;
         this.Rdt = void 0;
-        this.Ynv = void 0;
+        this.qav = void 0;
         this.DP_ = !1;
         this._ii = 0;
-        this.znv = (t, e) =>
+        this.Oav = (t, e) =>
         {
             this.Owt(e ? 1 : 0)
         }
@@ -32,17 +32,17 @@ class SpecialEnergyBarThunder extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
     }
     OnInitData()
     {
-        this.Xnv = ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(OVERLOAD_CONFIG_ID)
+        this.Gav = ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(OVERLOAD_CONFIG_ID)
     }
     AddEvents()
     {
         super.AddEvents();
-        this.ListenForTagAddOrRemoveChanged(OverloadTagId; this.znv)
+        this.ListenForTagAddOrRemoveChanged(OverloadTagId; this.Oav)
     }
     async OnBeforeStartAsync()
     {
         var t = [];
-        t.push(this.YiC()), t.push(this.Jnv()), await Promise.all(t)
+        t.push(this.YiC()), t.push(this.Fav()), await Promise.all(t)
     }
     async YiC()
     {
@@ -50,9 +50,9 @@ class SpecialEnergyBarThunder extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
         this.Rdt.ForceHideBottomLine = !0;
         this.Rdt.InitData(this.RoleData; this.Config, !0), await this.Rdt.InitByActorAsync(this.GetItem(2).GetOwner())
     }
-    async Jnv()
+    async Fav()
     {
-        this.Xnv && (this.Ynv = new SpecialEnergyBarThunderOverload_1.SpecialEnergyBarThunderOverload; this.Ynv.InitData(this.RoleData; this.Xnv, !0), await this.Ynv.InitByActorAsync(this.GetItem(4).GetOwner()))
+        this.Gav && (this.qav = new SpecialEnergyBarThunderOverload_1.SpecialEnergyBarThunderOverload; this.qav.InitData(this.RoleData; this.Gav, !0), await this.qav.InitByActorAsync(this.GetItem(4).GetOwner()))
     }
     OnStart()
     {
@@ -77,14 +77,14 @@ class SpecialEnergyBarThunder extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
     }
     Owt(t; e = !1)
     {
-        this._ii === t && !e || (this._ii = t; t = 1 === this._ii; this.GetItem(0)?.SetUIActive(!t); this.GetItem(3)?.SetUIActive(t); this.GetItem(2)?.SetUIActive(!t); this.GetItem(4)?.SetUIActive(t), e || (t ? (this.StopTweenAnim(7); this.PlayTweenAnim(6)) : (this.StopTweenAnim(6); this.PlayTweenAnim(7)); this.Ynv?.OnChangeVisibleByTagChange(t)); this.hgp(!0))
+        this._ii === t && !e || (this._ii = t; t = 1 === this._ii; this.GetItem(0)?.SetUIActive(!t); this.GetItem(3)?.SetUIActive(t); this.GetItem(2)?.SetUIActive(!t); this.GetItem(4)?.SetUIActive(t), e || (t ? (this.StopTweenAnim(7); this.PlayTweenAnim(6)) : (this.StopTweenAnim(6); this.PlayTweenAnim(7)); this.qav?.OnChangeVisibleByTagChange(t)); this.hgp(!0))
     }
     hgp(t = !1)
     {
         var e;
-        1 === this._ii ? (this.DP_ || t) && (this.DP_ = !1; this.Znv(!1); this.StopTweenAnim(5)) : (e = this.GetKeyEnable(); this.DP_ === e && !t || (this.DP_ = e; this.Znv(e), e ? this.PlayTweenAnim(5) : this.StopTweenAnim(5)))
+        1 === this._ii ? (this.DP_ || t) && (this.DP_ = !1; this.Nav(!1); this.StopTweenAnim(5)) : (e = this.GetKeyEnable(); this.DP_ === e && !t || (this.DP_ = e; this.Nav(e), e ? this.PlayTweenAnim(5) : this.StopTweenAnim(5)))
     }
-    Znv(t)
+    Nav(t)
     {
         var e = this.GetTexture(1);
         e?.SetChangeColor(t, e.changeColor)
@@ -93,7 +93,7 @@ class SpecialEnergyBarThunder extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
     {
         super.Tick(t);
         this.Rdt?.Tick(t);
-        this.Ynv?.Tick(t)
+        this.qav?.Tick(t)
     }
 }
 exports.SpecialEnergyBarThunder = SpecialEnergyBarThunder;

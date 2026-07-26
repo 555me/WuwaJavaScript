@@ -51,54 +51,54 @@ class SequenceAssistant extends SeqBaseAssistant_1.SeqBaseAssistant
         this.gio = void 0;
         this.fio = !1;
         this.vio = void 0;
-        this.nNp = 0;
+        this.aNp = 0;
         this.qua = new Set;
         this.hzl = new Map;
-        this.v80 = void 0;
-        this.y80 = void 0;
-        this.S80 = !1;
-        this.M80 = !1;
-        this.Cev = void 0;
-        this.E80 = () =>
+        this.W80 = void 0;
+        this.K80 = void 0;
+        this.Q80 = !1;
+        this.X80 = !1;
+        this.ntv = void 0;
+        this.Y80 = () =>
         {
             var e;
-            t = this.v80;
+            t = this.W80;
             i = this.Model.CurLevelSeqActor?.SequencePlayer;
-            void 0 !== t && 3 === this.Model.State && i && (e = i.GetCurrentTime().Time.FrameNumber.Value; this.S80 || (e < t ? this.I80() : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "SequenceAssistant:Sequence加速到达目标", ["curFrame", e], ["targetFrame", t]); this.T80(), i.Play())))
+            void 0 !== t && 3 === this.Model.State && i && (e = i.GetCurrentTime().Time.FrameNumber.Value; this.Q80 || (e < t ? this.z80() : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "SequenceAssistant:Sequence加速到达目标", ["curFrame", e], ["targetFrame", t]); this.J80(), i.Play())))
         };
-        this.R80 = () =>
+        this.Z80 = () =>
         {
-            this.S80 && !this.Model.IsPaused && this.L80()
+            this.Q80 && !this.Model.IsPaused && this.e70()
         }
     }
     Load(t)
     {
-        StringUtils_1.StringUtils.IsEmpty(this.Model.Config?.Path) ? (ControllerHolder_1.ControllerHolder.FlowController.LogError("剧情SequenceDA路径为空，检查配置"), t(!1)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "[剧情加载等待] SequenceDA-开始"); this.Cio = ModelManager_1.ModelManager.PreloadModelNew.PlotAssetManager.GetAsset(this.Model.Config.Path, UE.BP_SequenceData_C; e =>
+        StringUtils_1.StringUtils.IsEmpty(this.Model.Config?.Path) ? (ControllerHolder_1.ControllerHolder.FlowController.LogError("剧情SequenceDA路径为空，检查配置"), t(!1)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 39, "[剧情加载等待] SequenceDA-开始"); this.Cio = ModelManager_1.ModelManager.PreloadModelNew.PlotAssetManager.GetAsset(this.Model.Config.Path, UE.BP_SequenceData_C; e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "[剧情加载等待] SequenceDA-结束");
-            this.Cio = ResourceSystem_1.ResourceSystem.InvalidId, ObjectUtils_1.ObjectUtils.IsValid(e) ? (this.Model.SequenceData = e; this.Cio = ResourceSystem_1.ResourceSystem.InvalidId, t(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 38, "DA加载失败"), t(!1))
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 39, "[剧情加载等待] SequenceDA-结束");
+            this.Cio = ResourceSystem_1.ResourceSystem.InvalidId, ObjectUtils_1.ObjectUtils.IsValid(e) ? (this.Model.SequenceData = e; this.Cio = ResourceSystem_1.ResourceSystem.InvalidId, t(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 39, "DA加载失败"), t(!1))
         }))
     }
     PreAllPlay()
     {
-        void 0 === this.Model.EndLeastTime && (this.Model.EndLeastTime = ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.SequenceEndLeastTime; this.Model.EndLeastTime < TimerSystem_1.MIN_TIME * TimeUtil_1.TimeUtil.Millisecond) && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "配置的最后一句话淡出时间不能小于最小时间", ["CurTime";
+        void 0 === this.Model.EndLeastTime && (this.Model.EndLeastTime = ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.SequenceEndLeastTime; this.Model.EndLeastTime < TimerSystem_1.MIN_TIME * TimeUtil_1.TimeUtil.Millisecond) && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "配置的最后一句话淡出时间不能小于最小时间", ["CurTime";
 this.Model.EndLeastTime], ["MinTime", TimerSystem_1.MIN_TIME * TimeUtil_1.TimeUtil.Millisecond]); this.Model.EndLeastTime = SequenceDefine_1.DEFAULT_LAST_SUBTITLE_TIME);
         this.Model.DurationOffset = 0;
         this.Mio();
-        this.Model.UseRuntimeData ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "运行时获取FadeEnd数据"); this.Eio()) : this.Sio(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "处理FadeEnd数据完成", ["FadeEnd";
+        this.Model.UseRuntimeData ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "运行时获取FadeEnd数据"); this.Eio()) : this.Sio(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "处理FadeEnd数据完成", ["FadeEnd";
 this.Model.IsFadeEnd]);
-        this.Model.SequenceData.SaveFinalTransform ? (this.Model.UseRuntimeData ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "运行时处理SequenceData最终位置"); this.yio()) : this.Iio(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "处理SequenceData数据完成", ["FinalPosNum";
-this.Model.CurFinalPos.length])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "不使用最终位置");
-        0 === this.Model.Type && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 45, "过场生成SubSeuqenceMap"); this.lzl());
-        this.nNp = 0;
+        this.Model.SequenceData.SaveFinalTransform ? (this.Model.UseRuntimeData ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "运行时处理SequenceData最终位置"); this.yio()) : this.Iio(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "处理SequenceData数据完成", ["FinalPosNum";
+this.Model.CurFinalPos.length])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 39, "不使用最终位置");
+        0 === this.Model.Type && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 46, "过场生成SubSeuqenceMap"); this.lzl());
+        this.aNp = 0;
         var e = ModelManager_1.ModelManager.SequenceModel.GetCurrentSequence();
         e = (this.egl(e) ? ModelManager_1.ModelManager.PlotModel.LastPlotAspect = 2.38 : ModelManager_1.ModelManager.PlotModel.LastPlotAspect = 1.77, GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.FlowAdaptation));
-        e && BlackScreenFadeController_1.BlackScreenFadeController.ChangeAspect(ModelManager_1.ModelManager.PlotModel.LastPlotAspect) && (e = CommonParamById_1.configCommonParamById.GetIntConfig("BlackScreenFadeLerpFullTime") ?? 3; this.nNp = e)
+        e && BlackScreenFadeController_1.BlackScreenFadeController.ChangeAspect(ModelManager_1.ModelManager.PlotModel.LastPlotAspect) && (e = CommonParamById_1.configCommonParamById.GetIntConfig("BlackScreenFadeLerpFullTime") ?? 3; this.aNp = e)
     }
     PreEachPlay()
     {
         var e = this.Model.GetCurrentSequence();
-        ObjectUtils_1.ObjectUtils.IsValid(e) ? (this.fio = !0; this.gR1(); this.Tio(); this.Lio(); this.Dio(); this.Model.UseRuntimeData ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "运行时处理SequenceData帧信息"); this.Rio()) : this.Uio(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "处理SequenceData数据完成", ["SubtitleStartNum";
+        ObjectUtils_1.ObjectUtils.IsValid(e) ? (this.fio = !0; this.gR1(); this.Tio(); this.Lio(); this.Dio(); this.Model.UseRuntimeData ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "运行时处理SequenceData帧信息"); this.Rio()) : this.Uio(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "处理SequenceData数据完成", ["SubtitleStartNum";
 this.Model.CurSubtitleStartFrames.length], ["SubtitleEndNum";
 this.Model.CurSubtitleEndFrames.length], ["ShotStartNum";
 this.Model.CurShotStartFrames.length], ["ShotEndNum";
@@ -107,10 +107,10 @@ this.Model.SubSeqIndex])
     }
     Play(e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "开始播放剧情Sequence：", ["Name";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "开始播放剧情Sequence：", ["Name";
 this.Model.CurLevelSeqActor.GetSequence().GetName()]);
-        var t = this.nNp;
-        (this.nNp = 0) < t ? LevelLoadingController_1.LevelLoadingController.CloseLoading(0, "PlaySequence", () =>
+        var t = this.aNp;
+        (this.aNp = 0) < t ? LevelLoadingController_1.LevelLoadingController.CloseLoading(0, "PlaySequence", () =>
         {
             this.lwr(e)
         }, t) : (LevelLoadingController_1.LevelLoadingController.CloseLoading(0, "PlaySequence", void 0, 0); this.lwr(e))
@@ -136,7 +136,7 @@ this.Model.CurLevelSeqActor.GetSequence().GetName()]);
     EachStop()
     {
         ControllerHolder_1.ControllerHolder.SequenceController.FlushDialogueState();
-        this.T80();
+        this.J80();
         this.fio = !1;
         this.Model.CurLevelSeqActor.SequencePlayer.OnStop.Clear();
         this.vio = void 0;
@@ -152,7 +152,7 @@ this.Model.CurLevelSeqActor.GetSequence().GetName()]);
     End()
     {
         this.Cio !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.Cio); this.Cio = ResourceSystem_1.ResourceSystem.InvalidId);
-        this.fio && (this.T80(); this.Model.CurLevelSeqActor.SequencePlayer.OnStop.Clear(); this.Model.CurLevelSeqActor.SequencePlayer.GoToEndAndStop(0); this.Model.CurLevelSeqActor.ResetBindings(), ActorSystem_1.ActorSystem.Put("SequenceAssistant.End"; this.Model.CurLevelSeqActor); this.Model.CurLevelSeqActor = void 0);
+        this.fio && (this.J80(); this.Model.CurLevelSeqActor.SequencePlayer.OnStop.Clear(); this.Model.CurLevelSeqActor.SequencePlayer.GoToEndAndStop(0); this.Model.CurLevelSeqActor.ResetBindings(), ActorSystem_1.ActorSystem.Put("SequenceAssistant.End"; this.Model.CurLevelSeqActor); this.Model.CurLevelSeqActor = void 0);
         this.gio && this.gio.Remove();
         this.Model.RelativeTransform = void 0;
         this.Model.DurationOffset = 0;
@@ -174,7 +174,7 @@ this.Model.CurLevelSeqActor.GetSequence().GetName()]);
                 t.Add(SequenceDefine_1.FEMALE_TAG);
                 break;
             default:
-                Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 45, "Reattach获取不到性别")
+                Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 46, "Reattach获取不到性别")
         }
         t.Add(SequenceDefine_1.HERO_TAG), UE.KuroSequenceRuntimeFunctionLibrary.SearchAttachAndReattach(e, t, SequenceDefine_1.FREEATTACH_TAG), UE.KuroSequenceRuntimeFunctionLibrary.ResetMovieSceneCompiledData(e);
         var i = e.MovieScene.MasterTracks;
@@ -207,7 +207,7 @@ this.Model.CurLevelSeqActor.GetSequence().GetName()]);
                 UE.KuroSequenceRuntimeFunctionLibrary.MuteTrackByTag(e, SequenceDefine_1.FEMALE_TAG, !1), UE.KuroSequenceRuntimeFunctionLibrary.MuteTrackByTag(e, SequenceDefine_1.MALE_TAG, !0);
                 break;
             default:
-                Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "剧情Seq播放时无法获取性别"), UE.KuroSequenceRuntimeFunctionLibrary.MuteTrackByTag(e, SequenceDefine_1.FEMALE_TAG, !0), UE.KuroSequenceRuntimeFunctionLibrary.MuteTrackByTag(e, SequenceDefine_1.MALE_TAG, !0)
+                Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "剧情Seq播放时无法获取性别"), UE.KuroSequenceRuntimeFunctionLibrary.MuteTrackByTag(e, SequenceDefine_1.FEMALE_TAG, !0), UE.KuroSequenceRuntimeFunctionLibrary.MuteTrackByTag(e, SequenceDefine_1.MALE_TAG, !0)
         }
         UE.KuroSequenceRuntimeFunctionLibrary.ResetMovieSceneCompiledData(e);
         var i = e.MovieScene.MasterTracks;
@@ -282,7 +282,7 @@ this.Model.SequenceData.绑定起始点标签]) : t = e
     {
         this.Model.CurLevelSeqActor.bOverrideInstanceData = !0;
         var e = this.Model.CurLevelSeqActor.DefaultInstanceData;
-        this.Model.RelativeTransform && (e.TransformOrigin = this.Model.RelativeTransform.ToUeTransformOld()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "剧情Sequence起始点被改变", ["x", e.TransformOrigin.GetTranslation().X], ["y", e.TransformOrigin.GetTranslation().Y], ["z", e.TransformOrigin.GetTranslation().Z])
+        this.Model.RelativeTransform && (e.TransformOrigin = this.Model.RelativeTransform.ToUeTransformOld()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "剧情Sequence起始点被改变", ["x", e.TransformOrigin.GetTranslation().X], ["y", e.TransformOrigin.GetTranslation().Y], ["z", e.TransformOrigin.GetTranslation().Z])
     }
     Aio()
     {
@@ -372,7 +372,7 @@ this.Model.SequenceData.绑定起始点标签]) : t = e
     {
         if (this.Model.SequenceData.GeneratedData)
             for (let e = 0; e < this.Model.SequenceData.GeneratedData.IsFadeEnd.Num(); e++) this.Model.IsFadeEnd.push(this.Model.SequenceData.GeneratedData.IsFadeEnd.Get(e));
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "使用了最终黑幕，却没有后处理")
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "使用了最终黑幕，却没有后处理")
     }
     Iio()
     {
@@ -389,27 +389,27 @@ this.Model.SequenceData.绑定起始点标签]) : t = e
                 this.Model.AddFinalPos(Transform_1.Transform.Create(s.Quaternion(), r, Vector_1.Vector.OneVectorProxy))
             }
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 38, "使用了最终位置，但是没有后处理位置。")
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 39, "使用了最终位置，但是没有后处理位置。")
     }
     JumpToNextSubtitleOrChildSeq()
     {
-        this.w80(!1)
+        this.t70(!1)
     }
     AccelerateToNextSubtitleOrChildSeq(e)
     {
-        this.Cev = e;
-        this.w80(!0)
+        this.ntv = e;
+        this.t70(!0)
     }
     ClearAccelerateCallback()
     {
-        this.Cev = void 0
+        this.ntv = void 0
     }
-    w80(e)
+    t70(e)
     {
         var t, i, r;
-        this.Model.IsPaused ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "JumpSequence Cache"); this.Model.NeedJumpWhenResume = !0) : (this.Model.NeedJumpWhenResume = !1; i = (t = this.Model.CurLevelSeqActor.SequencePlayer).GetCurrentTime().Time.FrameNumber.Value, void 0 === (r = this.b80(i)) ? e && this.T80() : r === this.Model.CurEndFrame ? (this.T80(); this.P80(i, t)) : i < r && r < this.Model.CurEndFrame ? e ? this.A80(i, r, t) : (this.T80(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "SequenceAssistant:Sequence跳至下一句", ["curFrame", i], ["targetFrame", r]); this.xio(r)) : e && this.T80())
+        this.Model.IsPaused ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "JumpSequence Cache"); this.Model.NeedJumpWhenResume = !0) : (this.Model.NeedJumpWhenResume = !1; i = (t = this.Model.CurLevelSeqActor.SequencePlayer).GetCurrentTime().Time.FrameNumber.Value, void 0 === (r = this.i70(i)) ? e && this.J80() : r === this.Model.CurEndFrame ? (this.J80(); this.r70(i, t)) : i < r && r < this.Model.CurEndFrame ? e ? this.o70(i, r, t) : (this.J80(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "SequenceAssistant:Sequence跳至下一句", ["curFrame", i], ["targetFrame", r]); this.xio(r)) : e && this.J80())
     }
-    b80(e)
+    i70(e)
     {
         let t = MAX_FRAME;
         for (const o of this.Model.CurSubtitleStartFrames)
@@ -431,61 +431,61 @@ this.Model.SequenceData.绑定起始点标签]) : t = e
         var s = this.Model.GetType();
         return 0 === (r = 1 === s ? t : Math.min(t, i)) || r === MAX_FRAME || r >= this.Model.CurEndFrame ? this.Model.CurEndFrame : r
     }
-    P80(e, t)
+    r70(e, t)
     {
         const i = this.Model.CurEndFrame;
         this.Model.WillFinish() ? (this.Model.CurEndFrame - e) / this.Model.CurFrameRate > this.Model.EndLeastTime && (LevelLoadingController_1.LevelLoadingController.OpenLoading(0, 3, "SequenceJumpToEnd", void 0; this.Model.EndLeastTime), ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!1); this.gio = TimerSystem_1.TimerSystem.Delay(() =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "Sequence最后一句话淡出跳至结束", ["curFrame", e], ["targetFrame", i]);
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "Sequence最后一句话淡出跳至结束", ["curFrame", e], ["targetFrame", i]);
             this.gio = void 0, t.GoToEndAndStop(0)
-        }; this.Model.EndLeastTime * TimeUtil_1.TimeUtil.InverseMillisecond)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "Sequence跳至结束", ["curFrame", e], ["targetFrame", i]), t.OnStop.Clear(), t.GoToEndAndStop(0); this.vio && (ControllerHolder_1.ControllerHolder.SequenceController.FlushDialogueState(); this.Model.TwiceAnimFlag = !0; this.vio(); this.Model.TwiceAnimFlag = !1))
+        }; this.Model.EndLeastTime * TimeUtil_1.TimeUtil.InverseMillisecond)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "Sequence跳至结束", ["curFrame", e], ["targetFrame", i]), t.OnStop.Clear(), t.GoToEndAndStop(0); this.vio && (ControllerHolder_1.ControllerHolder.SequenceController.FlushDialogueState(); this.Model.TwiceAnimFlag = !0; this.vio(); this.Model.TwiceAnimFlag = !1))
     }
-    A80(e, t, i)
+    o70(e, t, i)
     {
-        void 0 === this.y80 && (this.y80 = i.GetPlayRate());
-        this.v80 = t;
-        this.S80 = !1;
-        this.U80(i);
-        var r = this.y80 * ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequenceAccelerateRate;
-        i.SetPlayRate(r), i.PlayTo(this.D80(t)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "SequenceAssistant:Sequence加速至下一句", ["curFrame", e], ["targetFrame", t], ["recoverPlayRate";
-this.y80], ["acceleratePlayRate", r])
+        void 0 === this.K80 && (this.K80 = i.GetPlayRate());
+        this.W80 = t;
+        this.Q80 = !1;
+        this.n70(i);
+        var r = this.K80 * ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequenceAccelerateRate;
+        i.SetPlayRate(r), i.PlayTo(this.s70(t)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "SequenceAssistant:Sequence加速至下一句", ["curFrame", e], ["targetFrame", t], ["recoverPlayRate";
+this.K80], ["acceleratePlayRate", r])
     }
-    U80(e)
+    n70(e)
     {
-        this.M80 || (this.M80 = !0, e.OnPause.Add(this.E80), e.OnPlay.Add(this.R80))
+        this.X80 || (this.X80 = !0, e.OnPause.Add(this.Y80), e.OnPlay.Add(this.Z80))
     }
-    x80()
+    a70()
     {
         var e;
-        this.M80 && ((e = this.Model.CurLevelSeqActor?.SequencePlayer)?.OnPause.Remove(this.E80), e?.OnPlay.Remove(this.R80); this.M80 = !1)
+        this.X80 && ((e = this.Model.CurLevelSeqActor?.SequencePlayer)?.OnPause.Remove(this.Y80), e?.OnPlay.Remove(this.Z80); this.X80 = !1)
     }
-    T80()
+    J80()
     {
-        var e = this.y80;
-        this.v80 = void 0;
-        this.y80 = void 0;
-        this.S80 = !1;
-        this.Cev?.();
-        this.Cev = void 0;
-        this.x80(), void 0 !== e && this.Model.CurLevelSeqActor?.SequencePlayer?.SetPlayRate(e)
+        var e = this.K80;
+        this.W80 = void 0;
+        this.K80 = void 0;
+        this.Q80 = !1;
+        this.ntv?.();
+        this.ntv = void 0;
+        this.a70(), void 0 !== e && this.Model.CurLevelSeqActor?.SequencePlayer?.SetPlayRate(e)
     }
-    I80()
+    z80()
     {
-        var e = this.y80;
-        void 0 !== this.v80 && void 0 !== e && (this.S80 = !0; this.Model.CurLevelSeqActor?.SequencePlayer?.SetPlayRate(e))
+        var e = this.K80;
+        void 0 !== this.W80 && void 0 !== e && (this.Q80 = !0; this.Model.CurLevelSeqActor?.SequencePlayer?.SetPlayRate(e))
     }
-    L80()
+    e70()
     {
-        var e = this.v80;
-        t = this.y80;
+        var e = this.W80;
+        t = this.K80;
         i = this.Model.CurLevelSeqActor?.SequencePlayer;
-        void 0 !== e && void 0 !== t && i && (e <= i.GetCurrentTime().Time.FrameNumber.Value ? this.T80() : (this.S80 = !1; i.SetPlayRate(t * ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequenceAccelerateRate), i.PlayTo(this.D80(e))))
+        void 0 !== e && void 0 !== t && i && (e <= i.GetCurrentTime().Time.FrameNumber.Value ? this.J80() : (this.Q80 = !1; i.SetPlayRate(t * ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequenceAccelerateRate), i.PlayTo(this.s70(e))))
     }
     xio(e; t = 0)
     {
-        3 === this.Model.State && this.Model.CurLevelSeqActor.SequencePlayer.SetPlaybackPositionWithNoEval(this.D80(e, t))
+        3 === this.Model.State && this.Model.CurLevelSeqActor.SequencePlayer.SetPlaybackPositionWithNoEval(this.s70(e, t))
     }
-    D80(e; t = 0)
+    s70(e; t = 0)
     {
         e = new UE.FrameNumber(e);
         e = new UE.FrameTime(e, 0);
@@ -493,13 +493,13 @@ this.y80], ["acceleratePlayRate", r])
     }
     PauseSequence(e)
     {
-        3 !== this.Model.State ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "剧情Sequence未开始播放") : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "Sequence Pause", ["reason", e]); this.Model.CurLevelSeqActor.SequencePlayer.IsPlaying() && (this.I80(); this.Model.CurLevelSeqActor.SequencePlayer.PauseOnNextFrame()); this.Model.IsPaused = !0, e && this.qua.add(e))
+        3 !== this.Model.State ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "剧情Sequence未开始播放") : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "Sequence Pause", ["reason", e]); this.Model.CurLevelSeqActor.SequencePlayer.IsPlaying() && (this.z80(); this.Model.CurLevelSeqActor.SequencePlayer.PauseOnNextFrame()); this.Model.IsPaused = !0, e && this.qua.add(e))
     }
     ResumeSequence(e)
     {
-        3 !== this.Model.State ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "剧情Sequence未开始播放") : (e && this.qua.delete(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "Sequence Resume", ["reason", e], ["reasonSet";
+        3 !== this.Model.State ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "剧情Sequence未开始播放") : (e && this.qua.delete(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "Sequence Resume", ["reason", e], ["reasonSet";
 this.qua], ["NeedJump";
-this.Model.NeedJumpWhenResume]), 0 < this.qua.size || (this.Model.CurLevelSeqActor.SequencePlayer.IsPaused() && this.Model.CurLevelSeqActor.SequencePlayer.Play(); this.Model.IsPaused = !1; this.Model.NeedJumpWhenResume ? this.w80(!1) : this.L80()))
+this.Model.NeedJumpWhenResume]), 0 < this.qua.size || (this.Model.CurLevelSeqActor.SequencePlayer.IsPaused() && this.Model.CurLevelSeqActor.SequencePlayer.Play(); this.Model.IsPaused = !1; this.Model.NeedJumpWhenResume ? this.t70(!1) : this.e70()))
     }
     Rio()
     {
@@ -664,7 +664,7 @@ this.Model.NeedJumpWhenResume]), 0 < this.qua.size || (this.Model.CurLevelSeqAct
             o = i.剧情资源.Get(t);
             let e = void 0;
             (e = i.GeneratedData?.IsCustomizedFinalPos ? this.GetFinalPosition(o, SequenceDefine_1.FINAL_POS_TAG) : this.GetFinalPosition(o, FNameUtil_1.FNameUtil.IsNothing(i.GeneratedData?.BlendOutTag) ? SequenceDefine_1.HERO_TAG : i.GeneratedData.BlendOutTag)) ? (r = Rotator_1.Rotator.Create(e.Rotator()); s = Vector_1.Vector.Create(e.GetLocation()); o = (0 !== i.类型 && 2 !== i.类型 || (r.Yaw += 90), s.IsNearlyZero() && ControllerHolder_1.ControllerHolder.FlowController.LogError("Seq最终位置提取到0点坐标", ["name";
-o.GetName()]), Transform_1.Transform.Create(r.Quaternion(), s, Vector_1.Vector.OneVectorProxy)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "提取到坐标点", ["index", t], ["result", o]); this.Model.AddFinalPos(o)) : (this.Model.CurFinalPos.push(void 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "提取不到坐标点", ["index", t]))
+o.GetName()]), Transform_1.Transform.Create(r.Quaternion(), s, Vector_1.Vector.OneVectorProxy)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "提取到坐标点", ["index", t], ["result", o]); this.Model.AddFinalPos(o)) : (this.Model.CurFinalPos.push(void 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "提取不到坐标点", ["index", t]))
         }
     }
     GetFinalPosition(t, i)
@@ -864,13 +864,13 @@ o.GetName()]), Transform_1.Transform.Create(r.Quaternion(), s, Vector_1.Vector.O
     }
     LoadNecessaryData(t)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "[剧情加载等待] SequenceDA-开始");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 39, "[剧情加载等待] SequenceDA-开始");
         this.Cio = ResourceSystem_1.ResourceSystem.LoadAsync(this.Model.Config.Path, UE.BP_SequenceData_C; e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "[剧情加载等待] SequenceDA-结束");
-            this.Cio = ResourceSystem_1.ResourceSystem.InvalidId, ObjectUtils_1.ObjectUtils.IsValid(e) && (this.Model.SequenceData = e; this.Cio = ResourceSystem_1.ResourceSystem.InvalidId; this.Model.SubSeqLen = this.Model.SequenceData.剧情资源.Num(); this.Model.LastIndex = 0; this.Model.SubSeqIndex = 0; this.Model.NextIndex = 0; this.Mio(); this.Model.UseRuntimeData ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "运行时获取FadeEnd数据"); this.Eio()) : this.Sio(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "处理FadeEnd数据完成", ["FadeEnd";
-this.Model.IsFadeEnd]); this.Model.SequenceData.SaveFinalTransform ? (this.Model.UseRuntimeData ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "运行时处理SequenceData最终位置"); this.yio()) : this.Iio(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "处理SequenceData数据完成", ["FinalPosNum";
-this.Model.CurFinalPos.length])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "不使用最终位置"); 0 === this.Model.Type) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 45, "过场生成SubSeuqenceMap"); this.lzl()), t?.()
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 39, "[剧情加载等待] SequenceDA-结束");
+            this.Cio = ResourceSystem_1.ResourceSystem.InvalidId, ObjectUtils_1.ObjectUtils.IsValid(e) && (this.Model.SequenceData = e; this.Cio = ResourceSystem_1.ResourceSystem.InvalidId; this.Model.SubSeqLen = this.Model.SequenceData.剧情资源.Num(); this.Model.LastIndex = 0; this.Model.SubSeqIndex = 0; this.Model.NextIndex = 0; this.Mio(); this.Model.UseRuntimeData ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "运行时获取FadeEnd数据"); this.Eio()) : this.Sio(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "处理FadeEnd数据完成", ["FadeEnd";
+this.Model.IsFadeEnd]); this.Model.SequenceData.SaveFinalTransform ? (this.Model.UseRuntimeData ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "运行时处理SequenceData最终位置"); this.yio()) : this.Iio(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "处理SequenceData数据完成", ["FinalPosNum";
+this.Model.CurFinalPos.length])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 39, "不使用最终位置"); 0 === this.Model.Type) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 46, "过场生成SubSeuqenceMap"); this.lzl()), t?.()
         })
     }
     ReadNeedHidePlayer()
@@ -886,9 +886,9 @@ this.Model.CurFinalPos.length])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pl
                     for (let e = 0; e < t.endFrameArray.length; e++)
                         if (i < t.endFrameArray[e]) return !t.havePlayerArray[e]
             }
-            else Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 45, "不存在的subInfo")
+            else Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 46, "不存在的subInfo")
         }
-        else Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 45, "读取现在的Seq失败");
+        else Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 46, "读取现在的Seq失败");
         return !1
     }
     lzl()
@@ -917,7 +917,7 @@ this.Model.CurFinalPos.length])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pl
                 {
                     var h;
                     l = o.Get(e);
-                    l instanceof UE.MovieSceneSubSection && l && (l.SubSequence ? (h = !!l.SubSequence.FindBindingByTag(SequenceDefine_1.HERO_TAG).Guid.IsValid(), n.havePlayerArray.push(h), n.endFrameArray.push(l.GetEndFrame().Value.Value)) : Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 45, "失效的SubSequence", ["name";
+                    l instanceof UE.MovieSceneSubSection && l && (l.SubSequence ? (h = !!l.SubSequence.FindBindingByTag(SequenceDefine_1.HERO_TAG).Guid.IsValid(), n.havePlayerArray.push(h), n.endFrameArray.push(l.GetEndFrame().Value.Value)) : Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 46, "失效的SubSequence", ["name";
 l.GetName()]))
                 }
                 this.hzl.set(t, n)

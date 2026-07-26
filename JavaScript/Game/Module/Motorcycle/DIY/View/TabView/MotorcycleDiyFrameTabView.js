@@ -89,7 +89,7 @@ this.pmf]]
     {
         void 0 !== this.kyf && this.kfo(!0)
     }
-    EO0(e, i)
+    dF0(e, i)
     {
         for (const t of ConfigManager_1.ConfigManager.MotorDiyConfig.GetAllMotorSkinList())
             if (t.BindFrame === e && e !== i) return !0;
@@ -104,7 +104,7 @@ this.pmf]]
         {
             var r;
             o = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFrameConfig(a);
-            !o || 0 === ModelManager_1.ModelManager.MotorcycleDiyModel.GetFrameState(a) || this.EO0(a, t) || ((r = new MotorcycleDiyDefine_1.MotorcycleDiyFrameItemData).ItemId = a; r.QualityId = o.QualityId; r.SortIndex = o.SortIndex; r.IsDefault = a === t, e.push(r))
+            !o || 0 === ModelManager_1.ModelManager.MotorcycleDiyModel.GetFrameState(a) || this.dF0(a, t) || ((r = new MotorcycleDiyDefine_1.MotorcycleDiyFrameItemData).ItemId = a; r.QualityId = o.QualityId; r.SortIndex = o.SortIndex; r.IsDefault = a === t, e.push(r))
         }
         return e
     }

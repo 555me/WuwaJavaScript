@@ -91,7 +91,7 @@ let UiModelLoadComponent = class UiModelLoadComponent extends UiModelComponentBa
                         if (f.DecorationMeshConfigArray)
                             for (const m of M = this.GetModelMeshDecorationList(f.DecorationMeshConfigArray)) i.Add(m.SkeletalMesh)
                     }
-                0 !== (this.UiModelMorphComponent?.GetMorphType() ?? 0) ? (h || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 78, "形态mainMesh为空"), l || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 78, "形态animClass为空"); this.UiModelActorComponent?.ChangeMesh(h, l, n, M, p)) : this.UiModelActorComponent?.ChangeMesh(t, v, s, o, p), C ? ((d = new MeshStreamTaskContext_1.MeshStreamTaskContext).SkeletalMeshes = i; d.OnTaskFinish = () =>
+                0 !== (this.UiModelMorphComponent?.GetMorphType() ?? 0) ? (h || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 79, "形态mainMesh为空"), l || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 79, "形态animClass为空"); this.UiModelActorComponent?.ChangeMesh(h, l, n, M, p)) : this.UiModelActorComponent?.ChangeMesh(t, v, s, o, p), C ? ((d = new MeshStreamTaskContext_1.MeshStreamTaskContext).SkeletalMeshes = i; d.OnTaskFinish = () =>
                 {
                     this.FinishLoad();
                     var e = this.UiModelDataComponent?.GetLoadingVisible() ?? !0;
@@ -168,14 +168,14 @@ let UiModelLoadComponent = class UiModelLoadComponent extends UiModelComponentBa
     }
     LoadModelByModelId(e; t = !1, i, s)
     {
-        e === this.UiModelDataComponent.ModelConfigId && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "重复加载模型", ["modelId", e]);
+        e === this.UiModelDataComponent.ModelConfigId && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 44, "重复加载模型", ["modelId", e]);
         this.UiModelDataComponent.ModelConfigId = e;
         this.LoadFinishCallBack = i;
         this.LoadModel(t, s)
     }
     LoadModel(i, s; r = 0)
     {
-        1 === this.UiModelDataComponent?.GetModelLoadState() && (this.CancelLoad(), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Character", 43, "取消上一个模型加载");
+        1 === this.UiModelDataComponent?.GetModelLoadState() && (this.CancelLoad(), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Character", 44, "取消上一个模型加载");
         this.UiModelDataComponent?.ClearLoadingVisible(), i && this.UiModelDataComponent?.SetVisible(!1);
         this.UiModelMorphComponent?.ClearData();
         this.UiModelDataComponent?.SetModelLoadState(1);

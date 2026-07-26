@@ -3,9 +3,9 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-AudioSystem_1 = require("../../Core/Audio/AudioSystem");
+const AudioSystem_1 = require("../../Core/Audio/AudioSystem");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
 DEFAULT_FADE_DURATION = 500;
 class FoleyEventHandle
 {
@@ -17,7 +17,7 @@ class FoleyEventHandle
         this.EventName = e
     }
 }
-class TsAnimNotifyStateFoleyAudioEvent extends UE.KuroAnimNotifyState
+class TsAnimNotifyStateFoleyAudioEvent extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -30,6 +30,7 @@ class TsAnimNotifyStateFoleyAudioEvent extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
+        super.Constructor();
         this.InitVariables = !1;
         this.HandleMap = void 0
     }

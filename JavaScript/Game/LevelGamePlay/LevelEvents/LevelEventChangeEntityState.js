@@ -31,7 +31,7 @@ class LevelEventChangeEntityState extends LevelGeneralBase_1.LevelEventBase
                     this.fLe = [this.Lo.EntityId];
                     break;
                 case IAction_1.EChangeEntityState.Loop:
-                    return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 26, "不支持的切换实体状态"), void this.FinishExecute(!0);
+                    return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 27, "不支持的切换实体状态"), void this.FinishExecute(!0);
                 case IAction_1.EChangeEntityState.BatchDirectly:
                     e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(this.Lo.State);
                     this.fLe = this.Lo.EntityIds

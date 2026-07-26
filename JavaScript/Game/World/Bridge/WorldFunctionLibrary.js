@@ -80,7 +80,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
             e = PhantomUtil_1.PhantomUtil.GetSummonedEntity(e, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantPhantomRole);
             if (e) return e.Id
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 28, "无法找到拥有者实体", ["ownerEntityId", t]);
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 29, "无法找到拥有者实体", ["ownerEntityId", t]);
         return 0
     }
     static GetVisionEntityId(t)
@@ -102,7 +102,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
             for (const o of t.VisionServerEntityIds)
             {
                 var r = ModelManager_1.ModelManager.CreatureModel.GetEntity(o);
-                r ? e.push(r.Id) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 28, "无法找到幻象实体", ["serverId", o])
+                r ? e.push(r.Id) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 29, "无法找到幻象实体", ["serverId", o])
             }
         t = UE.NewArray(UE.BuiltinInt);
         return WorldGlobal_1.WorldGlobal.ToUeInt32Array(e, t), t
@@ -124,12 +124,12 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
     static GetSummonerEntityId(t)
     {
         var e = EntitySystem_1.EntitySystem.Get(t);
-        return e?.Valid ? (e = e.GetComponent(0), ModelManager_1.ModelManager.CreatureModel.GetEntityId(e.GetSummonerId())) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 28, "幻象实体已销毁！", ["visionEntityId", t]), 0)
+        return e?.Valid ? (e = e.GetComponent(0), ModelManager_1.ModelManager.CreatureModel.GetEntityId(e.GetSummonerId())) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 29, "幻象实体已销毁！", ["visionEntityId", t]), 0)
     }
     static GetVisionId(t)
     {
         var e = EntitySystem_1.EntitySystem.Get(t);
-        return e?.Valid ? e.GetComponent(0).GetVisionComponent()?.VisionId ?? 0 : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 28, "幻象实体已销毁！", ["visionEntityId", t]), 0)
+        return e?.Valid ? e.GetComponent(0).GetVisionComponent()?.VisionId ?? 0 : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 29, "幻象实体已销毁！", ["visionEntityId", t]), 0)
     }
     static SetVisionPos(t, e)
     {
@@ -143,7 +143,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
     {
         var e;
         r = EntitySystem_1.EntitySystem.Get(t);
-        return r ? (r = r.GetComponent(0); e = UE.NewArray(UE.BuiltinInt), WorldGlobal_1.WorldGlobal.ToUeInt32Array(r.SummonEntityIds.map(t => ModelManager_1.ModelManager.CreatureModel.GetEntityId(t)), e), e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 28, "无法找到拥有者实体", ["ownerEntityId", t]), UE.NewArray(UE.BuiltinInt))
+        return r ? (r = r.GetComponent(0); e = UE.NewArray(UE.BuiltinInt), WorldGlobal_1.WorldGlobal.ToUeInt32Array(r.SummonEntityIds.map(t => ModelManager_1.ModelManager.CreatureModel.GetEntityId(t)), e), e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 29, "无法找到拥有者实体", ["ownerEntityId", t]), UE.NewArray(UE.BuiltinInt))
     }
     static SummonRequest(t, e, r, o, a)
     {
@@ -218,7 +218,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
     static GetEntityDestructible(t)
     {
         var e = EntitySystem_1.EntitySystem.Get(t);
-        return e ? void 0 !== e.GetComponent(116) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 39, "无法找到实体", ["entityId", t]), !1)
+        return e ? void 0 !== e.GetComponent(116) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 40, "无法找到实体", ["entityId", t]), !1)
     }
     static AddPrivateTags(t, e)
     {
@@ -588,7 +588,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
         l.v9n = e;
         l.l8n = WorldGlobal_1.WorldGlobal.ToTsVector(o.GetLocation());
         l._8n = WorldGlobal_1.WorldGlobal.ToTsRotator(o.GetRotation().Rotator());
-        l.mKn = a, Net_1.Net.Send(15253, l)
+        l.mKn = a, Net_1.Net.Send(16857, l)
     }
     static GetTestSpawnTemplateEntityString()
     {
@@ -660,6 +660,11 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
         o = UE.NewArray(UE.Actor);
         for (const a of ModelManager_1.ModelManager.CreatureModel.GetAllEntities()) a?.IsInit && (e = a.Entity.GetComponent(0).GetPbDataId()) && r.Contains(e) && (e = a.Entity.GetComponent(1)) && o.Add(e.Owner);
         return o
+    }
+    static GetLivingCharMeteorAttackTargets()
+    {
+        var t = UE.NewArray(UE.Actor);
+        return ControllerHolder_1.ControllerHolder.LivingCharMeteorController.GetTargetActorsWithAutoWake(t), t
     }
     static MonsterBoomRequest(t, e)
     {
@@ -773,7 +778,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
     {
         UE.GameplayStatics.SetGlobalTimeDilation(GlobalData_1.GlobalData.GameInstance, ModelManager_1.ModelManager.CharacterModel.SelfCenteredTimeDilation * t);
         var e = Protocol_1.Aki.Protocol.GCs.create();
-        e.dKn = t, Net_1.Net.Send(16566, e)
+        e.dKn = t, Net_1.Net.Send(29732, e)
     }
     static GetTimeDilation()
     {
@@ -843,13 +848,13 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
     {
         var t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
         e = FollowUtils_1.FollowUtils.GetPlayerFollowVehicle(t, "Motorcycle");
-        return e?.Entity ? e?.Entity?.Active : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Entity", 72, "玩家没有跟随的摩托车 ", ["PlayerId", t]), !1)
+        return e?.Entity ? e?.Entity?.Active : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Entity", 73, "玩家没有跟随的摩托车 ", ["PlayerId", t]), !1)
     }
     static SetPlayerFollowerMotorEnable(t)
     {
         var e = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
         r = FollowUtils_1.FollowUtils.GetPlayerFollowVehicle(e, "Motorcycle");
-        r?.Entity ? ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(r.Entity, t, "WorldFunctionLibrary.SetPlayerFollowerMotorEnable", !0) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Entity", 72, "玩家没有跟随的摩托车", ["PlayerId", e])
+        r?.Entity ? ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(r.Entity, t, "WorldFunctionLibrary.SetPlayerFollowerMotorEnable", !0) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Entity", 73, "玩家没有跟随的摩托车", ["PlayerId", e])
     }
     static IsPlayerFollowerNeedInput(t, e)
     {
@@ -900,7 +905,7 @@ class WorldFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static IsBulletCreateByFollowShooter(t)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 79, "IsBulletCreateByFollowShooter");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 80, "IsBulletCreateByFollowShooter");
         t = ModelManager_1.ModelManager.BulletModel.GetBulletEntityById(t)?.GetBulletInfo()?.Attacker;
         return !!t?.Valid && void 0 !== t.GetComponent(240)
     }

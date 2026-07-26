@@ -39,6 +39,7 @@ ItemInspectController_1 = require("../LevelGamePlay/ItemInspect/ItemInspectContr
 LevelGamePlayController_1 = require("../LevelGamePlay/LevelGamePlayController");
 LevelGeneralController_1 = require("../LevelGamePlay/LevelGeneralController");
 LevelPickInteractController_1 = require("../LevelGamePlay/LevelPickControl/LevelPickInteractController");
+LivingCharMeteorController_1 = require("../LevelGamePlay/LivingCharMeteor/LivingCharMeteorController");
 ResetPlayerController_1 = require("../LevelGamePlay/ResetPlayer/ResetPlayerController");
 RollBlockController_1 = require("../LevelGamePlay/RollBlock/RollBlockController");
 SeekTraceController_1 = require("../LevelGamePlay/SeekTrace/SeekTraceController");
@@ -58,6 +59,7 @@ AdamSmasherController_1 = require("../Module/Activity/ActivityContent/CyberPunk/
 DropCatchGameplayController_1 = require("../Module/Activity/ActivityContent/DropCatch/Gameplay/DropCatchGameplayController");
 FishingController_1 = require("../Module/Activity/ActivityContent/Fishing/FishingController");
 MoonChasingController_1 = require("../Module/Activity/ActivityContent/MoonChasing/Main/MoonChasingController");
+RoverlikeController_1 = require("../Module/Activity/ActivityContent/Roverlike/RoverlikeController");
 SpringManorController_1 = require("../Module/Activity/ActivityContent/SpringManor/SpringManorController");
 TetrisController_1 = require("../Module/Activity/ActivityContent/Tetris/TetrisController");
 ActivityController_1 = require("../Module/Activity/ActivityController");
@@ -141,7 +143,9 @@ HandBookController_1 = require("../Module/HandBook/HandBookController");
 HelpController_1 = require("../Module/Help/HelpController");
 HideActorController_1 = require("../Module/HideActor/HideActorController");
 HoldingHandsController_1 = require("../Module/HoldHands/HoldingHandsController");
+BattleViewDynamicUIController_1 = require("../Module/BattleUi/BattleViewDynamicUI/BattleViewDynamicUIController");
 HudUnitController_1 = require("../Module/HudUnit/HudUnitController");
+IdlePerformController_1 = require("../Module/IdlePerform/IdlePerformController");
 InfluenceReputationController_1 = require("../Module/Influence/Controller/InfluenceReputationController");
 InfoDisplayController_1 = require("../Module/InfoDisplay/InfoDisplayController");
 ExchangeRewardController_1 = require("../Module/InstanceDungeon/ExchangeReward/ExchangeRewardController");
@@ -198,6 +202,7 @@ MotorcycleMusicPlayerController_1 = require("../Module/Motorcycle/MusicPlayer/Mo
 KuroMoveTriggerController_1 = require("../Module/Movement/KuroMoveTriggerController");
 MovementLockController_1 = require("../Module/MovementLock/MovementLockController");
 MovieModeController_1 = require("../Module/MovieMode/MovieModeController");
+MusicalInstrumentController_1 = require("../Module/MusicalInstrument/MusicalInstrumentController");
 OnlineController_1 = require("../Module/Online/OnlineController");
 PanoramicController_1 = require("../Module/Panoramic/PanoramicController");
 ParallelPackageController_1 = require("../Module/ParallelPackage/ParallelPackageController");
@@ -254,6 +259,7 @@ SceneTeamController_1 = require("../Module/SceneTeam/SceneTeamController");
 ScreenShotController_1 = require("../Module/ScreenShot/ScreenShotController");
 ScrollingTipsController_1 = require("../Module/ScrollingTips/ScrollingTipsController");
 SeamlessTravelController_1 = require("../Module/SeamlessTravel/SeamlessTravelController");
+SeasonController_1 = require("../Module/Season/SeasonController");
 ShipTowerController_1 = require("../Module/ShipTower/ShipTowerController");
 ShopController_1 = require("../Module/Shop/ShopController");
 SignalDecodeController_1 = require("../Module/SignalDecode/SignalDecodeController");
@@ -295,7 +301,6 @@ WorldLevelController_1 = require("../Module/WorldLevel/WorldLevelController");
 RegionalTerminalController_1 = require("../Module/WorldMap/RegionalTerminal/RegionalTerminalController");
 WorldMapController_1 = require("../Module/WorldMap/WorldMapController");
 WuWaGoController_1 = require("../Module/WuwaGo/Controller/WuWaGoController");
-SeasonController_1 = require("../Module/Season/SeasonController");
 BulletController_1 = require("../NewWorld/Bullet/BulletController");
 CharacterController_1 = require("../NewWorld/Character/CharacterController");
 CharacterShadowController_1 = require("../NewWorld/Character/CharacterShadowController");
@@ -304,11 +309,13 @@ PassiveSkillPlayerQueueController_1 = require("../NewWorld/Character/Common/Comp
 DynamicFlowController_1 = require("../NewWorld/Character/Common/Component/Flow/DynamicFlowController");
 PerformController_1 = require("../NewWorld/Character/Common/Component/Performance/PerformController");
 CharacterEmotionBubbleController_1 = require("../NewWorld/Character/Common/Controller/CharacterEmotionBubbleController");
+CharacterRailSlideController_1 = require("../NewWorld/Character/Common/Controller/CharacterRailSlideController");
 MonsterGroupEcologyController_1 = require("../NewWorld/Character/Monster/Controller/MonsterGroupEcologyController");
 MonsterGroupPatrolController_1 = require("../NewWorld/Character/Monster/Controller/MonsterGroupPatrolController");
 CrowdAiController_1 = require("../NewWorld/Character/Npc/Controller/CrowdAiController");
 NpcPerformController_1 = require("../NewWorld/Character/Npc/Controller/NpcPerformController");
 NpcTimetableController_1 = require("../NewWorld/Character/Npc/Controller/NpcTimetableController");
+NpcVehicleRiderController_1 = require("../NewWorld/Character/Npc/Controller/NpcVehicleRiderController");
 RoleAudioController_1 = require("../NewWorld/Character/Role/RoleAudioController");
 RoleTriggerController_1 = require("../NewWorld/Character/Role/RoleTriggerController");
 ChargeSlashGameplayController_1 = require("../NewWorld/SceneItem/Controller/ChargeSlashGameplayController");
@@ -440,6 +447,8 @@ class ControllerRegisterManager
         this.qp(ReConnectController_1.ReConnectController);
         ControllerHolder_1.ControllerHolder.LevelGamePlayController = LevelGamePlayController_1.LevelGamePlayController;
         this.qp(LevelGamePlayController_1.LevelGamePlayController);
+        ControllerHolder_1.ControllerHolder.LivingCharMeteorController = LivingCharMeteorController_1.LivingCharMeteorController;
+        this.qp(LivingCharMeteorController_1.LivingCharMeteorController);
         ControllerHolder_1.ControllerHolder.MingSuController = MingSuController_1.MingSuController;
         this.qp(MingSuController_1.MingSuController);
         ControllerHolder_1.ControllerHolder.WeaponController = WeaponController_1.WeaponController;
@@ -600,8 +609,12 @@ class ControllerRegisterManager
         this.qp(InventoryGiftController_1.InventoryGiftController);
         ControllerHolder_1.ControllerHolder.InfluenceReputationController = InfluenceReputationController_1.InfluenceReputationController;
         this.qp(InfluenceReputationController_1.InfluenceReputationController);
+        ControllerHolder_1.ControllerHolder.BattleViewDynamicUIController = BattleViewDynamicUIController_1.BattleViewDynamicUIController;
+        this.qp(BattleViewDynamicUIController_1.BattleViewDynamicUIController);
         ControllerHolder_1.ControllerHolder.HudUnitController = HudUnitController_1.HudUnitController;
         this.qp(HudUnitController_1.HudUnitController);
+        ControllerHolder_1.ControllerHolder.IdlePerformController = IdlePerformController_1.IdlePerformController;
+        this.qp(IdlePerformController_1.IdlePerformController);
         ControllerHolder_1.ControllerHolder.SceneItemBuffController = SceneItemBuffController_1.SceneItemBuffController;
         this.qp(SceneItemBuffController_1.SceneItemBuffController);
         ControllerHolder_1.ControllerHolder.GameAudioController = GameAudioController_1.GameAudioController;
@@ -748,6 +761,8 @@ class ControllerRegisterManager
         this.qp(PerformController_1.PerformController);
         ControllerHolder_1.ControllerHolder.CharacterEmotionBubbleController = CharacterEmotionBubbleController_1.CharacterEmotionBubbleController;
         this.qp(CharacterEmotionBubbleController_1.CharacterEmotionBubbleController);
+        ControllerHolder_1.ControllerHolder.CharacterRailSlideController = CharacterRailSlideController_1.CharacterRailSlideController;
+        this.qp(CharacterRailSlideController_1.CharacterRailSlideController);
         ControllerHolder_1.ControllerHolder.GamepadController = GamepadController_1.GamepadController;
         this.qp(GamepadController_1.GamepadController);
         ControllerHolder_1.ControllerHolder.FastJsObjectController = FastJsObjectController_1.FastJsObjectController;
@@ -869,7 +884,9 @@ class ControllerRegisterManager
         ControllerHolder_1.ControllerHolder.DangoGlobalController = DangoGlobalController_1.DangoGlobalController;
         this.qp(DangoGlobalController_1.DangoGlobalController);
         ControllerHolder_1.ControllerHolder.UpdateRateOptimizeController = UpdateRateOptimizeController_1.UpdateRateOptimizeController;
-        this.qp(UpdateRateOptimizeController_1.UpdateRateOptimizeController), "true" === BaseConfigController_1.BaseConfigController.GetPackageConfigOrDefault("WaterMask", "false") && this.qp(WaterMaskController_1.WaterMaskView), Info_1.Info.IsBuildShipping || TestModuleBridge_1.TestModuleBridge.TryGetTestModuleExports().then(r =>
+        this.qp(UpdateRateOptimizeController_1.UpdateRateOptimizeController);
+        ControllerHolder_1.ControllerHolder.NpcVehicleRiderController = NpcVehicleRiderController_1.NpcVehicleRiderController;
+        this.qp(NpcVehicleRiderController_1.NpcVehicleRiderController), "true" === BaseConfigController_1.BaseConfigController.GetPackageConfigOrDefault("WaterMask", "false") && this.qp(WaterMaskController_1.WaterMaskView), Info_1.Info.IsBuildShipping || TestModuleBridge_1.TestModuleBridge.TryGetTestModuleExports().then(r =>
         {
             r && r.GmController && (this.qp(r.GmController); this.PBe(r.GmController), r.GmController.Init())
         }), Info_1.Info.IsPlayInEditor && TestModuleBridge_1.TestModuleBridge.TryGetTestModuleExports().then(r =>
@@ -1028,6 +1045,8 @@ class ControllerRegisterManager
         this.qp(NpcTimetableController_1.NpcTimetableController);
         ControllerHolder_1.ControllerHolder.DropCatchGameplayController = DropCatchGameplayController_1.DropCatchGameplayController;
         this.qp(DropCatchGameplayController_1.DropCatchGameplayController);
+        ControllerHolder_1.ControllerHolder.RoverlikeController = RoverlikeController_1.RoverlikeController;
+        this.qp(RoverlikeController_1.RoverlikeController);
         ControllerHolder_1.ControllerHolder.WeaponEnvInteractionAudioController = WeaponEnvInteractionAudioController_1.WeaponEnvInteractionAudioController;
         this.qp(WeaponEnvInteractionAudioController_1.WeaponEnvInteractionAudioController);
         ControllerHolder_1.ControllerHolder.CameraNearClipController = CameraNearClipController_1.CameraNearClipController;
@@ -1061,7 +1080,9 @@ class ControllerRegisterManager
         ControllerHolder_1.ControllerHolder.FirstPersonTurretController = FirstPersonTurretController_1.FirstPersonTurretController;
         this.qp(FirstPersonTurretController_1.FirstPersonTurretController);
         ControllerHolder_1.ControllerHolder.HudOnlyPopupController = HudOnlyPopupController_1.HudOnlyPopupController;
-        this.qp(HudOnlyPopupController_1.HudOnlyPopupController), !0
+        this.qp(HudOnlyPopupController_1.HudOnlyPopupController);
+        ControllerHolder_1.ControllerHolder.MusicalInstrumentController = MusicalInstrumentController_1.MusicalInstrumentController;
+        this.qp(MusicalInstrumentController_1.MusicalInstrumentController), !0
     }
     static RegisterTick()
     {
@@ -1077,6 +1098,7 @@ class ControllerRegisterManager
         this.PBe(QuestController_1.QuestNewController);
         this.PBe(ItemHintController_1.ItemHintController);
         this.PBe(HudUnitController_1.HudUnitController);
+        this.PBe(IdlePerformController_1.IdlePerformController);
         this.PBe(RoleTriggerController_1.RoleTriggerController);
         this.PBe(CharacterShadowController_1.CharacterShadowController);
         this.PBe(AiModelController_1.AiModelController);

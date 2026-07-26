@@ -88,9 +88,9 @@ class VisionDragItem extends UiPanelBase_1.UiPanelBase
         {
             var i;
             this.Fgo();
-            this.Vgo(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 27, "OnPointUp", ["OnPointUp";
-this.Xy]), ModelManager_1.ModelManager.PhantomBattleModel.CheckIfCurrentDragIndex(this.Xy) && (ModelManager_1.ModelManager.PhantomBattleModel.ClearCurrentDragIndex(); this.$8i ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 27, "OnPointUp", ["this.IfBeginDrag";
-this.cgo]); i = this.Uqe < CLICKTIME, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 27, "OnPointUp", ["timeState", i]); this.cgo || this.jgo()) : this.Wgo() && this.jgo(!0))
+            this.Vgo(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 28, "OnPointUp", ["OnPointUp";
+this.Xy]), ModelManager_1.ModelManager.PhantomBattleModel.CheckIfCurrentDragIndex(this.Xy) && (ModelManager_1.ModelManager.PhantomBattleModel.ClearCurrentDragIndex(); this.$8i ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 28, "OnPointUp", ["this.IfBeginDrag";
+this.cgo]); i = this.Uqe < CLICKTIME, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 28, "OnPointUp", ["timeState", i]); this.cgo || this.jgo()) : this.Wgo() && this.jgo(!0))
         };
         this.cgo = !1;
         this.OnDragEnd = t =>

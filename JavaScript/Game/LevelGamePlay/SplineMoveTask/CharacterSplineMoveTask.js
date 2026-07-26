@@ -34,7 +34,7 @@ class CharacterSplineMoveTask extends SplineMoveTaskBase_1.SplineMoveTaskBase
         this.B7 = void 0;
         this.xsa = (e, t) =>
         {
-            this.EntityHandle?.Entity?.Valid && t !== CharacterUnifiedStateTypes_1.ECharPositionState.Climb && (t = this.EntityHandle.Entity.GetComponent(50)) && t.IsMovingToLocation() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "MoveWithSpline打断墙上移动"), t.StopMoveWithCallback(2, "CharacterSplineMoveTask.MoveAlongPath"))
+            this.EntityHandle?.Entity?.Valid && t !== CharacterUnifiedStateTypes_1.ECharPositionState.Climb && (t = this.EntityHandle.Entity.GetComponent(50)) && t.IsMovingToLocation() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "MoveWithSpline打断墙上移动"), t.StopMoveWithCallback(2, "CharacterSplineMoveTask.MoveAlongPath"))
         }
     }
     static Create(e, t)
@@ -79,7 +79,7 @@ this.EntityHandle.PbDataId], ["Name", e.Owner.GetName()]), t.DisableAi("LevelEve
         })) : this.gLe?.MoveOnWallConfig ? (e = this.EntityHandle.Entity.GetComponent(339)) ? ((t = Vector_1.Vector.Create()).FromConfigVector(this.gLe?.MoveOnWallConfig.WallDetectDir), Rotator_1.Rotator.Create(t.Y, t.Z, t.X).Vector(t), e.EnterSplineClimb(this.Spline, t; e =>
         {
             this.EndTask(e)
-        })) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 82, "[CharacterSplineMoveTask] 样条跑墙失败，无SplineClimbComponent"); this.EndTask(!1)) : (this.LCl(); this.ODe())
+        })) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 83, "[CharacterSplineMoveTask] 样条跑墙失败，无SplineClimbComponent"); this.EndTask(!1)) : (this.LCl(); this.ODe())
     }
     n1p()
     {
@@ -108,7 +108,7 @@ this.EntityHandle.PbDataId], ["Name", e.Owner.GetName()]), t.DisableAi("LevelEve
         var t, i, r;
         s = this.EntityHandle.Entity.GetComponent(1);
         a = this.nKl(e, s.Owner);
-        return a[0] ? (a = a[1]; t = CharacterSplineMoveTask.jye, TraceElementCommon_1.TraceElementCommon.GetImpactNormal(a, 0, t), t.MultiplyEqual(CHARACTER_TRACE_DISTANCE); i = CharacterSplineMoveTask.RTe, TraceElementCommon_1.TraceElementCommon.GetImpactPoint(a, 0, i), i.AdditionEqual(t); r = (a = this.EntityHandle.Entity.GetComponent(192)).GetMeshTransform(); s.SetActorLocation(i.ToUeVector(), "MoveWithSplineDetectClimb", !0); a.SetModelBuffer(r, 10), (s = t).UnaryNegation(s); this.EntityHandle.Entity.GetComponent(115)?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb || (this.EntityHandle.Entity.GetComponent(38)?.DetectClimbWithDirect(!1, s.ToUeVector(), !0) ?? !1)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 42, "MoveWithSpline上墙失败,射线检测不到墙面", ["loc", e]), !1)
+        return a[0] ? (a = a[1]; t = CharacterSplineMoveTask.jye, TraceElementCommon_1.TraceElementCommon.GetImpactNormal(a, 0, t), t.MultiplyEqual(CHARACTER_TRACE_DISTANCE); i = CharacterSplineMoveTask.RTe, TraceElementCommon_1.TraceElementCommon.GetImpactPoint(a, 0, i), i.AdditionEqual(t); r = (a = this.EntityHandle.Entity.GetComponent(192)).GetMeshTransform(); s.SetActorLocation(i.ToUeVector(), "MoveWithSplineDetectClimb", !0); a.SetModelBuffer(r, 10), (s = t).UnaryNegation(s); this.EntityHandle.Entity.GetComponent(115)?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb || (this.EntityHandle.Entity.GetComponent(38)?.DetectClimbWithDirect(!1, s.ToUeVector(), !0) ?? !1)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "MoveWithSpline上墙失败,射线检测不到墙面", ["loc", e]), !1)
     }
     ODe()
     {
@@ -123,7 +123,7 @@ this.EntityHandle.PbDataId], ["Name", e.Owner.GetName()]), t.DisableAi("LevelEve
                         X: n.Transform.Pos.X ?? 0,
                         Y: n.Transform.Pos.Y ?? 0,
                         Z: n.Transform.Pos.Z ?? 0
-                    }, Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 42, "MoveWithSpline当前位置上墙失败，启用保底检测", ["CurrentLoc", t.ActorLocationProxy], ["DefaultLoc", n]); e = this.sKl(n)), !e) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 42, "MoveWithSpline上墙失败"), void this.EndTask(!1)
+                    }, Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "MoveWithSpline当前位置上墙失败，启用保底检测", ["CurrentLoc", t.ActorLocationProxy], ["DefaultLoc", n]); e = this.sKl(n)), !e) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "MoveWithSpline上墙失败"), void this.EndTask(!1)
             }
             var i = this.SplineData && this.SplineData.Points.length;
             r = [];

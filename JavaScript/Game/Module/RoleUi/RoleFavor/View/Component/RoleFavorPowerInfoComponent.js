@@ -22,7 +22,7 @@ class RoleFavorPowerInfoComponent extends RoleFavorViewComponentBase_1.RoleFavor
     }
     OnSetData(o)
     {
-        1 !== o.FavorContentType ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 78, "不支持的好感度类型", ["favorTabType", o.FavorContentType]) : this.guo = o.ConfigData
+        1 !== o.FavorContentType ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 79, "不支持的好感度类型", ["favorTabType", o.FavorContentType]) : this.guo = o.ConfigData
     }
     OnRefreshView()
     {

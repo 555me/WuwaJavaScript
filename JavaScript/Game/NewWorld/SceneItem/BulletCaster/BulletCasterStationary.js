@@ -56,13 +56,13 @@ this.CasterConfig.WarningWidth]], EffectSystem_1.EffectSystem.SetEffectParameter
         var e = this.OwnerEntity.GetComponent(1).ActorTransform;
         e = this.CasterRelTransform.ToUeTransform().op_Multiply(e);
         t = ControllerHolder_1.ControllerHolder.BulletController.GetSceneBulletOwner();
-        if (!t?.IsInit) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 72, "Bullet生成错误, 找场景子弹owner还未初始化", ["OwnerEntityId";
+        if (!t?.IsInit) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 73, "Bullet生成错误, 找场景子弹owner还未初始化", ["OwnerEntityId";
 this.OwnerEntity.Id], ["sceneBulletOwner", t], ["MovementType", IComponent_1.EBatchBulletMovementType.Stationary]), -1;
         t = ControllerHolder_1.ControllerHolder.BulletController.CreateBulletCustomTarget(t.Entity; this.CasterConfig.BulletType.toString(), e,
         {
             InitTargetLocation: e.GetLocation()
         }; this.BulletContextId);
-        if (!t?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 72, "Bullet生成错误", ["OwnerEntityId";
+        if (!t?.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 73, "Bullet生成错误", ["OwnerEntityId";
 this.OwnerEntity.Id], ["BulletContextId";
 this.BulletContextId], ["MovementType", IComponent_1.EBatchBulletMovementType.Stationary]), -1;
         const r = t.Id;

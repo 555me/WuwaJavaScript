@@ -43,7 +43,7 @@ class CardItemBase extends UiPanelBase_1.UiPanelBase
     zS1(e)
     {
         var t = this.GetComponent(e);
-        return t ? Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 43, "重复添加组件") : (t = new CardItemDefine_1.cardItemCreatorMap[e]; this.S1.set(e, t)), t
+        return t ? Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 44, "重复添加组件") : (t = new CardItemDefine_1.cardItemCreatorMap[e]; this.S1.set(e, t)), t
     }
     GetComponent(e)
     {

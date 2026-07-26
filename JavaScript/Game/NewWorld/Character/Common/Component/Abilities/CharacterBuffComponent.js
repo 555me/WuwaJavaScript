@@ -258,7 +258,7 @@ this.GetDebugName()], ["说明", s?.Desc])
     RemoveBuffByTag(r; i = void 0, f)
     {
         var t;
-        void 0 !== r && (this.HasBuffAuthority() ? this.RemoveBuffByTagLocal(r, i, f) : ((t = Protocol_1.Aki.Protocol.Y3n.create()).bjn = [r]; t.Rjn = MathUtils_1.MathUtils.NumberToLong(f ?? 0), CombatMessage_1.CombatNet.Call(17628; this.Entity, t; t =>
+        void 0 !== r && (this.HasBuffAuthority() ? this.RemoveBuffByTagLocal(r, i, f) : ((t = Protocol_1.Aki.Protocol.Y3n.create()).bjn = [r]; t.Rjn = MathUtils_1.MathUtils.NumberToLong(f ?? 0), CombatMessage_1.CombatNet.Call(24948; this.Entity, t; t =>
         {
             if (t?.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrSceneEntityNotExist)
             {
@@ -348,27 +348,27 @@ this.GetDebugName()], ["说明", s?.Desc])
     }
     BroadcastAddBuff(t, e, o, r, i)
     {
-        !t || t.Id < 0 || !this.NeedBroadcastBuff(t, r) || !t.IsInstantBuff() && t.Handle < 0 || ((r = Protocol_1.Aki.Protocol.ie_.create()).uVn = t.Handle; r.s5n = MathUtils_1.MathUtils.NumberToLong(t.Id); r.F6n = t.Level, t.InstigatorId && (r.Rjn = MathUtils_1.MathUtils.NumberToLong(t.InstigatorId)); r.xjn = e; r.x9n = i; r.n5n = t.GetRemainDuration(); r.wjn = t.ServerId; r.Bjn = t.StackCount; r.tcp = MathUtils_1.MathUtils.NumberToLong(0), void 0 !== t.GetConfigOverrideListenerId() && void 0 !== (e = t.Config.Id) && e !== t.Id && (r.tcp = MathUtils_1.MathUtils.NumberToLong(e)), CombatMessage_1.CombatNet.Send(29439; this.Entity, Protocol_1.Aki.Protocol.ie_.create(r), t.PreMessageId, t.MessageId, o))
+        !t || t.Id < 0 || !this.NeedBroadcastBuff(t, r) || !t.IsInstantBuff() && t.Handle < 0 || ((r = Protocol_1.Aki.Protocol.ie_.create()).uVn = t.Handle; r.s5n = MathUtils_1.MathUtils.NumberToLong(t.Id); r.F6n = t.Level, t.InstigatorId && (r.Rjn = MathUtils_1.MathUtils.NumberToLong(t.InstigatorId)); r.xjn = e; r.x9n = i; r.n5n = t.GetRemainDuration(); r.wjn = t.ServerId; r.Bjn = t.StackCount; r.tcp = MathUtils_1.MathUtils.NumberToLong(0), void 0 !== t.GetConfigOverrideListenerId() && void 0 !== (e = t.Config.Id) && e !== t.Id && (r.tcp = MathUtils_1.MathUtils.NumberToLong(e)), CombatMessage_1.CombatNet.Send(22678; this.Entity, Protocol_1.Aki.Protocol.ie_.create(r), t.PreMessageId, t.MessageId, o))
     }
     BroadcastActivateBuff(t, e)
     {
         var o;
-        CharacterBuffComponent_1.R__.Start(), !t || t.Id < 0 || !this.NeedBroadcastBuff(t) || ((o = Protocol_1.Aki.Protocol.pe_.create()).uVn = t.Handle; o.qjn = e, CombatMessage_1.CombatNet.Send(28202; this.Entity, o)), CharacterBuffComponent_1.R__.Stop()
+        CharacterBuffComponent_1.R__.Start(), !t || t.Id < 0 || !this.NeedBroadcastBuff(t) || ((o = Protocol_1.Aki.Protocol.pe_.create()).uVn = t.Handle; o.qjn = e, CombatMessage_1.CombatNet.Send(25271; this.Entity, o)), CharacterBuffComponent_1.R__.Stop()
     }
     BroadcastBuffStackChanged(t, e, o, r, i, f, a, s)
     {
         var n;
-        !t || t.Id < 0 || !this.NeedBroadcastBuff(t) || ((n = Protocol_1.Aki.Protocol.Re_.create()).cVn = t.Handle; n.Gjn = o; n.Ojn = r; n.Rjn = s ?? 0, n.$L1 = 1 === i; n.WL1 = 1 === f, 0 < (o = t.GetRemainDuration()) && (n.n5n = o); n.x9n = a ?? "", CombatMessage_1.CombatNet.Send(20056; this.Entity, n))
+        !t || t.Id < 0 || !this.NeedBroadcastBuff(t) || ((n = Protocol_1.Aki.Protocol.Re_.create()).cVn = t.Handle; n.Gjn = o; n.Ojn = r; n.Rjn = s ?? 0, n.$L1 = 1 === i; n.WL1 = 1 === f, 0 < (o = t.GetRemainDuration()) && (n.n5n = o); n.x9n = a ?? "", CombatMessage_1.CombatNet.Send(25789; this.Entity, n))
     }
     BroadcastRemoveBuff(t, e, o, r, i, f)
     {
         var a;
-        !t || t.Id < 0 || !this.NeedBroadcastBuff(t) || ((a = Protocol_1.Aki.Protocol.re_.create()).uVn = t.Handle; a.F4n = MathUtils_1.MathUtils.NumberToLong(this.CreatureDataId); a.Ojn = e; a.x9n = i ?? ""; a.Rjn = MathUtils_1.MathUtils.NumberToLong(f ?? 0), CombatMessage_1.CombatNet.Send(29211; this.Entity, a, r, void 0, o))
+        !t || t.Id < 0 || !this.NeedBroadcastBuff(t) || ((a = Protocol_1.Aki.Protocol.re_.create()).uVn = t.Handle; a.F4n = MathUtils_1.MathUtils.NumberToLong(this.CreatureDataId); a.Ojn = e; a.x9n = i ?? ""; a.Rjn = MathUtils_1.MathUtils.NumberToLong(f ?? 0), CombatMessage_1.CombatNet.Send(26179; this.Entity, a, r, void 0, o))
     }
     RemoveBuffOrder(o, r, i, f)
     {
         var t;
-        o <= 0 || (CharacterBuffController_1.default.GetBuffDefinition(o, i), (t = Protocol_1.Aki.Protocol.X3n.create()).s5n = MathUtils_1.MathUtils.NumberToLong(o); t.Bjn = r; t.x9n = i ?? ""; t.Rjn = MathUtils_1.MathUtils.NumberToLong(f ?? 0); this.WaitRemoveBuffResponse.set(o, (this.WaitRemoveBuffResponse.get(o) ?? 0) + 1), CombatMessage_1.CombatNet.Call(20643; this.Entity, t; t =>
+        o <= 0 || (CharacterBuffController_1.default.GetBuffDefinition(o, i), (t = Protocol_1.Aki.Protocol.X3n.create()).s5n = MathUtils_1.MathUtils.NumberToLong(o); t.Bjn = r; t.x9n = i ?? ""; t.Rjn = MathUtils_1.MathUtils.NumberToLong(f ?? 0); this.WaitRemoveBuffResponse.set(o, (this.WaitRemoveBuffResponse.get(o) ?? 0) + 1), CombatMessage_1.CombatNet.Call(22866; this.Entity, t; t =>
         {
             var e = (this.WaitRemoveBuffResponse.get(o) ?? 0) - 1;
             e <= 0 ? this.WaitRemoveBuffResponse.delete(o) : this.WaitRemoveBuffResponse.set(o, e), t?.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrSceneEntityNotExist && (e = this.GetBuffById(o)) && this.RemoveBuffInner(e.Handle, r, !0, i, void 0, !1, f)
@@ -391,7 +391,7 @@ this.GetDebugName()], ["说明", s?.Desc])
         var t;
         o <= 0 || (this.PendingAddBuff.set(o, Time_1.Time.Now), (t = Protocol_1.Aki.Protocol.Q3n.create()).s5n = MathUtils_1.MathUtils.NumberToLong(o); t.F6n = i; t.Bjn = f; t.Rjn = MathUtils_1.MathUtils.NumberToLong(r); t.xjn = a; t.n5n = n; t.wjn = h ?? 0; t.Pjn = u; t.x9n = C, c && (t.ZG1 = {
             JG1: MathUtils_1.MathUtils.BigIntToLong(c)
-        }), CombatMessage_1.CombatNet.Call(26161; this.Entity, t; t =>
+        }), CombatMessage_1.CombatNet.Call(27423; this.Entity, t; t =>
         {
             var e;
             this.PendingAddBuff.delete(o), t?.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrSceneEntityNotExist && this.AddBuffInner(o, CharacterBuffController_1.default.GetBuffDefinition(o, C), r, i, f, a, s, void 0, n, void 0, h ?? 0, C, u, !1, !1, void 0, c), t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && r !== ActiveBuffConfigs_1.NULL_INSTIGATOR_ID && (t = ModelManager_1.ModelManager.CreatureModel.GetEntity(r)?.Entity; e = CharacterBuffController_1.default.GetBuffDefinition(o, C), t) && e && SceneTeamController_1.SceneTeamController.EmitAbilityEvent(t, 3, o, o; this.Entity, t, f && 0 < f ? f : e.DefaultStackCount, c)
@@ -400,7 +400,7 @@ this.GetDebugName()], ["说明", s?.Desc])
     RefreshBuffDurationOrder(t, e)
     {
         var o = Protocol_1.Aki.Protocol.GG1.create();
-        o.$As = t, CombatMessage_1.CombatNet.Send(18507; this.Entity, o)
+        o.$As = t, CombatMessage_1.CombatNet.Send(17043; this.Entity, o)
     }
     UpdateSysGrowBuff(t)
     {
@@ -447,7 +447,7 @@ this.GetDebugName()], ["说明", s?.Desc])
     {
         super.SetBuffEffectCd(t, e, o);
         t = this.GetBuffById(t)?.Handle ?? ActiveBuffConfigs_1.INVALID_BUFF_HANDLE;
-        this.HasBuffAuthority() && t !== ActiveBuffConfigs_1.INVALID_BUFF_HANDLE && o > NO_BROADCAST_CD_THRESHOLD && ((o = Protocol_1.Aki.Protocol.Ge_.create()).cVn = t; o.c5n = e, CombatMessage_1.CombatNet.Send(22201; this.Entity, o))
+        this.HasBuffAuthority() && t !== ActiveBuffConfigs_1.INVALID_BUFF_HANDLE && o > NO_BROADCAST_CD_THRESHOLD && ((o = Protocol_1.Aki.Protocol.Ge_.create()).cVn = t; o.c5n = e, CombatMessage_1.CombatNet.Send(17315; this.Entity, o))
     }
     GetDebugBuffString(t = "")
     {

@@ -44,7 +44,7 @@ class VelocityCacheInfo
     }
     Dump()
     {
-        GlobalData_1.GlobalData.IsPlayInEditor && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 50, "Dump", ["Frame";
+        GlobalData_1.GlobalData.IsPlayInEditor && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 51, "Dump", ["Frame";
 this.Frame], ["CurZ1";
 this.SpeedZ], ["CurZ2";
 this.VelocityZ], ["LastZ";
@@ -284,7 +284,7 @@ this.Entity.Id]);
                 this.Msn.ConsumeForceFallingSpeed();
                 var i, e;
                 s = this.Entity.GetComponent(137)?.CurrentTimeScale ?? 1;
-                !this.Msn.NeedRootMotionWhenAttached && this.Msn.IsSpecialMove || (this.Msn && (this.Msn.GetAndConsumeAddMove(t * MathUtils_1.MathUtils.MillisecondToSecond * s, UeMovementTickManageComponent_1.Lz, UeMovementTickManageComponent_1.Gue), UeMovementTickManageComponent_1.Lz.IsNearlyZero() || (3 === this.o4o.MovementMode ? this.Hte.AddActorWorldOffset(UeMovementTickManageComponent_1.Lz.ToUeVector(), "AddMove", !0) : this.o4o.SetAddMove(UeMovementTickManageComponent_1.Lz.ToUeVector())), UeMovementTickManageComponent_1.Gue.IsNearlyZero() || this.Hte?.AddActorLocalRotation(UeMovementTickManageComponent_1.Gue.ToUeRotator(), "叠加旋转", !1)); i = 1 < this.Entity.GetTickInterval(); this.ForbiddenTickPose = i || this.Frozen || UeSkeletalTickManageComponent_1.UeSkeletalTickController.EnabledNewSkelTickTiming; this.Qzl = 0, (e = this.oRe?.Actor?.Mesh) && e.bEnableUpdateRateOptimizations && this.oRe?.MainAnimInstance?.HasKuroRootMotionAnim() && 2 !== this.Hte?.Actor.BasedMovement?.MovementBase?.Mobility && (e.GetAnimUpdateRateParameters(this.prl), !(e = (0, puerts_1.$unref)(this.prl)).bSkipUpdate) && e.UpdateRate > this.Entity.GetTickInterval() && (this.Qzl = e.UpdateRate * t * ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation / Math.max(1; this.Entity.GetTickInterval())), i && this.oRe?.Valid && this.Hte.Owner.WasRecentlyRenderedOnScreen() && (this.Qzl = Math.max(t * ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation; this.Qzl)); this.Qzl <= CharacterAnimationComponent_1.MIN_BUFFER_TIME_LENGTH || !this.oRe ? this.o4o.KuroTickComponentOutside(t * MathUtils_1.MathUtils.MillisecondToSecond * s) : (this.Kzl = this.oRe.GetMeshTransform(); this.$zl.DeepCopy(this.Hte.ActorLocationProxy); this.Xzl.DeepCopy(this.Hte.ActorRotationProxy); this.o4o.KuroTickComponentOutside(t * MathUtils_1.MathUtils.MillisecondToSecond * s); this.Hte.ResetAllCachedTime()));
+                !this.Msn.NeedRootMotionWhenAttached && this.Msn.IsSpecialMove || (this.Msn && (this.Msn.GetAndConsumeAddMove(t * MathUtils_1.MathUtils.MillisecondToSecond * s, UeMovementTickManageComponent_1.Lz, UeMovementTickManageComponent_1.Gue), UeMovementTickManageComponent_1.Lz.IsNearlyZero() || (3 === this.o4o.MovementMode ? this.Hte.AddActorWorldOffset(UeMovementTickManageComponent_1.Lz.ToUeVector(), "AddMove", !0) : this.o4o.SetAddMove(UeMovementTickManageComponent_1.Lz.ToUeVector())), UeMovementTickManageComponent_1.Gue.IsNearlyZero() || this.Hte?.AddActorLocalRotation(UeMovementTickManageComponent_1.Gue.ToUeRotator(), "叠加旋转", !1)); i = 1 < this.Entity.GetTickInterval(); this.ForbiddenTickPose = i || this.Frozen || UeSkeletalTickManageComponent_1.UeSkeletalTickController.EnabledNewSkelTickTiming; this.Qzl = 0, (e = this.oRe?.Actor?.Mesh) && e.bEnableUpdateRateOptimizations && 2 !== this.Hte?.Actor.BasedMovement?.MovementBase?.Mobility && (e.GetAnimUpdateRateParameters(this.prl), !(e = (0, puerts_1.$unref)(this.prl)).bSkipUpdate) && e.UpdateRate > this.Entity.GetTickInterval() && (this.Qzl = e.UpdateRate * t * ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation / Math.max(1; this.Entity.GetTickInterval())), i && this.oRe?.Valid && this.Hte.Owner.WasRecentlyRenderedOnScreen() && (this.Qzl = Math.max(t * ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation; this.Qzl)); this.Qzl <= CharacterAnimationComponent_1.MIN_BUFFER_TIME_LENGTH || !this.oRe ? this.o4o.KuroTickComponentOutside(t * MathUtils_1.MathUtils.MillisecondToSecond * s) : (this.Kzl = this.oRe.GetMeshTransform(); this.$zl.DeepCopy(this.Hte.ActorLocationProxy); this.Xzl.DeepCopy(this.Hte.ActorRotationProxy); this.o4o.KuroTickComponentOutside(t * MathUtils_1.MathUtils.MillisecondToSecond * s); this.Hte.ResetAllCachedTime()));
                 this.$k_ = !0
             }
         }
@@ -340,7 +340,7 @@ this.Isn], ["Current", Time_1.Time.Frame]);
         if (this.EnableVelocityInfoCache)
             if (this.VelocityInfoCacheArray.length)
             {
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 50, "[b1123700] Dump cached velocity infos", ["PbDataId";
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 51, "[b1123700] Dump cached velocity infos", ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()], ["Frame", UE.KismetSystemLibrary.GetFrameCount()], ["Name";
 this.Hte?.Actor.GetName()], ["Size";
 this.VelocityInfoCacheArray.length], ["OnlyLast", e], ["Reason", i]);
@@ -352,9 +352,9 @@ this.VelocityInfoCacheArray.length], ["OnlyLast", e], ["Reason", i]);
                 }
                 else
                     for (const s of this.VelocityInfoCacheArray) t += s.Dump();
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 50, "[b1123700] DumpInfos", ["Info", t])
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 51, "[b1123700] DumpInfos", ["Info", t])
             }
-        else Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 50, "[b1123700] Cannot dump velocity infos for empty cache", ["PbDataId";
+        else Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 51, "[b1123700] Cannot dump velocity infos for empty cache", ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()], ["Frame", UE.KismetSystemLibrary.GetFrameCount()], ["Name";
 this.Hte?.Actor.GetName()], ["Reason", i])
     }

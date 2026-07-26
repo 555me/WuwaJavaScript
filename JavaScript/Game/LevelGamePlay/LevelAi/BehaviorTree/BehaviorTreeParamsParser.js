@@ -12,7 +12,7 @@ DynamicFlowController_1 = require("../../../NewWorld/Character/Common/Component/
 BehaviorTreeDefines_1 = require("./BehaviorTreeDefines");
 class BehaviorTreeParamsUtils
 {
-    static mbv(e)
+    static f4v(e)
     {
         switch (e)
         {
@@ -55,7 +55,7 @@ class BehaviorTreeParamsUtils
             case "Target":
                 return e.EntityId;
             default:
-                Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50, "[BehaviorTreeParamsUtils] GetPbDataIdByConfig 未知的目标类型")
+                Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[BehaviorTreeParamsUtils] GetPbDataIdByConfig 未知的目标类型")
         }
         return 0
     }
@@ -101,7 +101,7 @@ class BehaviorTreeParamsUtils
                 t.IsClientVariable = this.Mca(e, a);
                 break;
             default:
-                return void(Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50, "[BehaviorTreeParamsUtils] ParseVarRef 未知的变量来源"))
+                return void(Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[BehaviorTreeParamsUtils] ParseVarRef 未知的变量来源"))
         }
         return t
     }
@@ -115,7 +115,7 @@ class BehaviorTreeParamsUtils
             Level: e.Level,
             Content: e.Content
         };
-        Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50, "[ParseTsTaskLogParams] 参数解析错误", ["PbDataId", a.CurEntityInfo?.Id], ["StateId", a.StateId], ["SplineId", a.SplineId], ["PointId", a.SplinePointIndex])
+        Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[ParseTsTaskLogParams] 参数解析错误", ["PbDataId", a.CurEntityInfo?.Id], ["StateId", a.StateId], ["SplineId", a.SplineId], ["PointId", a.SplinePointIndex])
     }
     static ParseTsTaskPatrolParams(e, a)
     {
@@ -152,9 +152,9 @@ class BehaviorTreeParamsUtils
                 VarType: e.VarRight.Type,
                 VarValue: e.VarRight.Value
             };
-            Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50, "[ParseTsTaskBlackboardSetValuesParams] SetVar的左值不为客户端变量", ["PbDataId", a.CurEntityInfo?.Id], ["StateId", a.StateId], ["SplineId", a.SplineId], ["PointId", a.SplinePointIndex])
+            Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[ParseTsTaskBlackboardSetValuesParams] SetVar的左值不为客户端变量", ["PbDataId", a.CurEntityInfo?.Id], ["StateId", a.StateId], ["SplineId", a.SplineId], ["PointId", a.SplinePointIndex])
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50, "[ParseTsTaskBlackboardSetValuesParams] SetVar参数类型错误", ["PbDataId", a.CurEntityInfo?.Id], ["StateId", a.StateId], ["SplineId", a.SplineId], ["PointId", a.SplinePointIndex])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[ParseTsTaskBlackboardSetValuesParams] SetVar参数类型错误", ["PbDataId", a.CurEntityInfo?.Id], ["StateId", a.StateId], ["SplineId", a.SplineId], ["PointId", a.SplinePointIndex])
     }
     static ParseTsTaskPlayMontageParams(a, t, r)
     {
@@ -172,7 +172,7 @@ class BehaviorTreeParamsUtils
                 KeepMontageWhenEnd: a.KeepMontageWhenEnd ?? !1,
                 bShowPropertyDetails: !1
             };
-            Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50, "[ParseTsTaskPlayMontageParams] 注册Montage找不到配置", ["PbDataId", t.CurEntityInfo?.Id], ["StateId", t.StateId], ["SplineId", t.SplineId], ["PointId", t.SplinePointIndex], ["MontageId", a.MontageId], ["IsAbp", a.IsAbpMontage])
+            Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[ParseTsTaskPlayMontageParams] 注册Montage找不到配置", ["PbDataId", t.CurEntityInfo?.Id], ["StateId", t.StateId], ["SplineId", t.SplineId], ["PointId", t.SplinePointIndex], ["MontageId", a.MontageId], ["IsAbp", a.IsAbpMontage])
         }
     }
     static ParseTsTaskPlayWalkingOverlayMontageParams(e, a)
@@ -265,7 +265,7 @@ class BehaviorTreeParamsUtils
                 RepeatTimes: a.RepeatTimes ?? 0,
                 LoopDuration: s.Option.Duration ?? 0
             };
-            Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50, "[ParseTsTaskNpcSitOnChairParams] 坐下Montage找不到配置", ["PbDataId", t.CurEntityInfo?.Id], ["StateId", t.StateId], ["SplineId", t.SplineId], ["PointId", t.SplinePointIndex])
+            Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[ParseTsTaskNpcSitOnChairParams] 坐下Montage找不到配置", ["PbDataId", t.CurEntityInfo?.Id], ["StateId", t.StateId], ["SplineId", t.SplineId], ["PointId", t.SplinePointIndex])
         }
     }
     static ParseTsTaskNpcLeisureInteractParams(e, a, t)
@@ -281,7 +281,7 @@ class BehaviorTreeParamsUtils
                 var s = this.ParseTsTaskNpcSitOnChairParams(e, a, t);
                 return s && (s.ActionType = "SitOnChair"; s.UsedBySwitch = r.Option.KeepState ?? !1), s;
             default:
-                return void(Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50, "[ParseTsTaskNpcLeisureInteractParams] 不支持的交互类型", ["PbDataId", a.CurEntityInfo?.Id], ["Type", r.Option.Type], ["StateId", a.StateId], ["SplineId", a.SplineId], ["PointId", a.SplinePointIndex]))
+                return void(Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[ParseTsTaskNpcLeisureInteractParams] 不支持的交互类型", ["PbDataId", a.CurEntityInfo?.Id], ["Type", r.Option.Type], ["StateId", a.StateId], ["SplineId", a.SplineId], ["PointId", a.SplinePointIndex]))
         }
     }
     static ParseTsTaskMoveToTargetParams(e, a)
@@ -364,7 +364,7 @@ class BehaviorTreeParamsUtils
                     LookAtConfigs: t
                 }
             }
-            Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50, "[ParseTsTaskEnableEntityLookAtParams] 只支持看向目标的注视类型", ["PbDataId", a.CurEntityInfo?.Id], ["Key", e.Key])
+            Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[ParseTsTaskEnableEntityLookAtParams] 只支持看向目标的注视类型", ["PbDataId", a.CurEntityInfo?.Id], ["Key", e.Key])
         }
     }
     static ParseTsTaskDisableEntityLookAtParams(e, a)
@@ -409,14 +409,14 @@ class BehaviorTreeParamsUtils
                 VarType: e.Var2.Type,
                 VarValue: e.Var2.Value
             };
-            Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50, "[ParseTsDecoratorBlackboardValuesCompareParams] 参数校验错误", ["PbDataId", a.CurEntityInfo?.Id], ["StateId", a.StateId], ["SplineId", a.SplineId], ["PointId", a.SplinePointIndex])
+            Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[ParseTsDecoratorBlackboardValuesCompareParams] 参数校验错误", ["PbDataId", a.CurEntityInfo?.Id], ["StateId", a.StateId], ["SplineId", a.SplineId], ["PointId", a.SplinePointIndex])
         }
     }
     static ParseTsDecoratorWeatherStateCheckParams(e, a)
     {
         if (e)
         {
-            var t = this.mbv(e.Compare);
+            var t = this.f4v(e.Compare);
             if (void 0 !== t) return {
                 CheckType: t,
                 WeatherStateId: e.WeatherId
@@ -427,7 +427,7 @@ class BehaviorTreeParamsUtils
     {
         if (e)
         {
-            var t = this.mbv(e.Compare);
+            var t = this.f4v(e.Compare);
             if (void 0 !== t) return {
                 CheckType: t,
                 StartTime:
@@ -447,7 +447,7 @@ class BehaviorTreeParamsUtils
     {
         if (e)
         {
-            var t = this.mbv(e.Compare);
+            var t = this.f4v(e.Compare);
             if (void 0 !== t) return {
                 CheckType: t,
                 TimePeriod: e.TimePeriod
@@ -458,7 +458,7 @@ class BehaviorTreeParamsUtils
     {
         if (e)
         {
-            var t = this.mbv(e.Compare);
+            var t = this.f4v(e.Compare);
             if (void 0 !== t) return {
                 CheckType: t,
                 LevelPlayId: e.LevelId,
@@ -470,7 +470,7 @@ class BehaviorTreeParamsUtils
     {
         if (e)
         {
-            var t = this.mbv(e.Compare);
+            var t = this.f4v(e.Compare);
             if (void 0 !== t) return {
                 CheckType: t,
                 StatusEntityId: e.EntityId,
@@ -482,7 +482,7 @@ class BehaviorTreeParamsUtils
     {
         if (e)
         {
-            var t = this.mbv(e.Compare);
+            var t = this.f4v(e.Compare);
             if (void 0 !== t) return {
                 CheckType: t,
                 QuestId: e.QuestId,
@@ -500,7 +500,7 @@ class BehaviorTreeParamsUtils
             };
             if (e.Compare)
             {
-                e = this.mbv(e.Compare);
+                e = this.f4v(e.Compare);
                 if (void 0 === e) return;
                 t.CheckType = e
             }
@@ -511,7 +511,7 @@ class BehaviorTreeParamsUtils
     {
         if (e)
         {
-            var t = this.mbv(e.Compare);
+            var t = this.f4v(e.Compare);
             if (void 0 !== t) return {
                 CheckType: t,
                 SourcePbDataId: this.Sca(e.TargetA),
@@ -522,7 +522,7 @@ class BehaviorTreeParamsUtils
     }
     static ParseTsDecoratorVarCompareParams(e, a)
     {
-        var t = this.mbv(e.Compare);
+        var t = this.f4v(e.Compare);
         if (void 0 !== t)
         {
             var r = this.Eca(e.Var1, a);
@@ -551,78 +551,78 @@ class BehaviorTreeParseRegistry
 {
     constructor()
     {
-        this.gbv = new Map;
-        this.fbv = new Map;
-        this.Cbv = new Map
+        this.C4v = new Map;
+        this.p4v = new Map;
+        this.v4v = new Map
     }
     static Instance()
     {
-        return this.cj || (this.cj = new BehaviorTreeParseRegistry; this.cj.pbv());
+        return this.cj || (this.cj = new BehaviorTreeParseRegistry; this.cj.y4v());
         this.cj
     }
     RegisterNode(e, a)
     {
-        this.gbv.set(e, a)
+        this.C4v.set(e, a)
     }
     RegisterActionMapping(e, a)
     {
-        this.fbv.set(e, a)
+        this.p4v.set(e, a)
     }
     RegisterConditionMapping(e, a)
     {
-        this.Cbv.set(e, a)
+        this.v4v.set(e, a)
     }
     GetNodeEntry(e)
     {
-        return this.gbv.get(e)
+        return this.C4v.get(e)
     }
     GetNodeByAction(e)
     {
-        return this.fbv.get(e)
+        return this.p4v.get(e)
     }
     GetNodeByCondition(e)
     {
-        return this.Cbv.get(e)
+        return this.v4v.get(e)
     }
     GetClassPath(e)
     {
-        return this.gbv.get(e)?.classPath
+        return this.C4v.get(e)?.classPath
     }
     GetActionClassPath(e)
     {
-        e = this.fbv.get(e);
-        if (void 0 !== e) return this.gbv.get(e)?.classPath
+        e = this.p4v.get(e);
+        if (void 0 !== e) return this.C4v.get(e)?.classPath
     }
     GetConditionClassPath(e)
     {
-        e = this.Cbv.get(e);
-        if (void 0 !== e) return this.gbv.get(e)?.classPath
+        e = this.v4v.get(e);
+        if (void 0 !== e) return this.C4v.get(e)?.classPath
     }
     ParseNode(e, a, t, r)
     {
-        var s = this.gbv.get(e);
+        var s = this.C4v.get(e);
         if (s) return s.parse(a, t, r);
-        Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50, "[BehaviorTreeParseRegistry] ParseNode 不支持的节点类型", ["Node", e], ["PbDataId", t.CurEntityInfo?.Id], ["StateId", t.StateId])
+        Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[BehaviorTreeParseRegistry] ParseNode 不支持的节点类型", ["Node", e], ["PbDataId", t.CurEntityInfo?.Id], ["StateId", t.StateId])
     }
     ParseAction(e, a, t, r)
     {
-        var s = this.fbv.get(e);
+        var s = this.p4v.get(e);
         if (void 0 !== s) return this.ParseNode(s, a, t, r);
-        Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50, "[BehaviorTreeParseRegistry] ParseAction 不支持的Action类型", ["Action", e], ["PbDataId", t.CurEntityInfo?.Id], ["StateId", t.StateId])
+        Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[BehaviorTreeParseRegistry] ParseAction 不支持的Action类型", ["Action", e], ["PbDataId", t.CurEntityInfo?.Id], ["StateId", t.StateId])
     }
     ParseCondition(e, a, t)
     {
-        var r = this.Cbv.get(e);
+        var r = this.v4v.get(e);
         if (void 0 !== r) return this.ParseNode(r, a, t);
-        Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50, "[BehaviorTreeParseRegistry] ParseCondition 不支持的Condition类型", ["Condition", e], ["PbDataId", t.CurEntityInfo?.Id], ["StateId", t.StateId])
+        Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[BehaviorTreeParseRegistry] ParseCondition 不支持的Condition类型", ["Condition", e], ["PbDataId", t.CurEntityInfo?.Id], ["StateId", t.StateId])
     }
-    pbv()
+    y4v()
     {
-        this.vbv();
-        this.ybv();
-        this.Sbv()
+        this.S4v();
+        this.M4v();
+        this.E4v()
     }
-    vbv()
+    S4v()
     {
         const s = BehaviorTreeParamsUtils;
         this.RegisterNode(0,
@@ -855,7 +855,7 @@ class BehaviorTreeParseRegistry
             {})
         })
     }
-    ybv()
+    M4v()
     {
         this.RegisterActionMapping("Log", 0);
         this.RegisterActionMapping("SetVar", 5);
@@ -874,7 +874,7 @@ class BehaviorTreeParseRegistry
         this.RegisterActionMapping("EnableEntityLookAt", 20);
         this.RegisterActionMapping("DisableEntityLookAt", 21)
     }
-    Sbv()
+    E4v()
     {
         this.RegisterConditionMapping("CompareVar", 34);
         this.RegisterConditionMapping("CompareQuestState", 32);

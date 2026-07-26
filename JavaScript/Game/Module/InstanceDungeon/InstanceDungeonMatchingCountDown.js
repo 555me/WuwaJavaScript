@@ -25,7 +25,7 @@ class InstanceDungeonMatchingCountDown extends UiPanelBase_1.UiPanelBase
         this.n_i = () =>
         {
             var e;
-            "Close" === this.T1i ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 27, "当前正在播放Close动画，不响应点击事件") : 3 !== (e = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingState()) && 2 !== e && (this.PlayAnimation("Close"); this.y1i) && this.y1i()
+            "Close" === this.T1i ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 28, "当前正在播放Close动画，不响应点击事件") : 3 !== (e = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingState()) && 2 !== e && (this.PlayAnimation("Close"); this.y1i) && this.y1i()
         };
         this.yct = e =>
         {

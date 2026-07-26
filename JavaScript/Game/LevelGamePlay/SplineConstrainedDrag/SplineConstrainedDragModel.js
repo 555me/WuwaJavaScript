@@ -15,19 +15,19 @@ class SplineConstrainedDragModel extends ModelBase_1.ModelBase
     constructor()
     {
         super(...arguments);
-        this.Pev = !1;
-        this.n4p = new Map;
-        this.om0 = void 0;
-        this.nm0 = 0;
-        this.sm0 = new Map;
-        this.am0 = void 0;
-        this.hm0 = 0;
-        this.lm0 = 0;
-        this.wlv = !1;
-        this.Dev = void 0;
-        this.xev = void 0;
-        this.scv = void 0;
-        this.l$0 = 0;
+        this.ptv = !1;
+        this.l4p = new Map;
+        this.um0 = void 0;
+        this.cm0 = 0;
+        this.dm0 = new Map;
+        this.mm0 = void 0;
+        this.gm0 = 0;
+        this.fm0 = 0;
+        this.Ycv = !1;
+        this.Stv = void 0;
+        this.Mtv = void 0;
+        this.RCv = void 0;
+        this.z$0 = 0;
         this.KuroHitResult = new UE.KuroHitResult;
         this.TempPointerPosition = Vector_1.Vector.Create();
         this.TempBeginScreenPosition = Vector_1.Vector.Create();
@@ -35,7 +35,7 @@ class SplineConstrainedDragModel extends ModelBase_1.ModelBase
         this.TempPointerScreenDelta = Vector_1.Vector.Create();
         this.TempGamepadScreenDelta = Vector_1.Vector.Create();
         this.TempActorScreenPos2D = new UE.Vector2D;
-        this.yxv = !1
+        this.FZv = !1
     }
     OnInit()
     {
@@ -43,160 +43,160 @@ class SplineConstrainedDragModel extends ModelBase_1.ModelBase
     }
     OnClear()
     {
-        for (var [, t] of this.n4p) t.Clear();
-        return this.n4p.clear();
-        this.om0 = void 0;
-        this.nm0 = 0;
-        this.sm0.clear();
-        this.am0 = void 0;
-        this.hm0 = 0;
-        this.lm0 = 0;
-        this.wlv = !1;
-        this.Dev = void 0;
-        this.xev = void 0;
-        this.scv = void 0;
+        for (var [, t] of this.l4p) t.Clear();
+        return this.l4p.clear();
+        this.um0 = void 0;
+        this.cm0 = 0;
+        this.dm0.clear();
+        this.mm0 = void 0;
+        this.gm0 = 0;
+        this.fm0 = 0;
+        this.Ycv = !1;
+        this.Stv = void 0;
+        this.Mtv = void 0;
+        this.RCv = void 0;
         this.LastPointerPosition.Reset();
-        this.Pev = !1, 0 < this.l$0 && (this.l$0 = 0, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 1")), !(this.yxv = !1)
+        this.ptv = !1, 0 < this.z$0 && (this.z$0 = 0, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 1")), !(this.FZv = !1)
     }
     GetDragActorPlayActive()
     {
-        return this.Pev
+        return this.ptv
     }
     SetDragActorPlayActive(t)
     {
-        this.Pev !== t && (this.Pev = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DragActorPlayActivationChanged, t))
+        this.ptv !== t && (this.ptv = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DragActorPlayActivationChanged, t))
     }
     BroadcastDragActorPlayConditionRecheck()
     {
-        this.Pev && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DragActorPlayConditionRecheck)
+        this.ptv && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DragActorPlayConditionRecheck)
     }
     RegisterKuroSplineConstrainedDrag(t, e)
     {
-        this.n4p.set(t, e)
+        this.l4p.set(t, e)
     }
     UnregisterKuroSplineConstrainedDrag(t)
     {
-        var e = this.n4p.get(t);
-        e && (this.om0 === e && (this.om0 = void 0; this.nm0 = 0), e.Clear(); this.n4p.delete(t))
+        var e = this.l4p.get(t);
+        e && (this.um0 === e && (this.um0 = void 0; this.cm0 = 0), e.Clear(); this.l4p.delete(t))
     }
     GetKuroSplineConstrainedDrag(t)
     {
-        return this.n4p.get(t)
+        return this.l4p.get(t)
     }
     GetAllKuroSplineConstrainedDrags()
     {
-        return this.n4p
+        return this.l4p
     }
     GetActiveSplineConstrainedDrag()
     {
-        return this.om0
+        return this.um0
     }
     GetActiveDragSource()
     {
-        return this.nm0
+        return this.cm0
     }
     GetActiveDragActorKey()
     {
-        return this.om0?.GetActorKey()
+        return this.um0?.GetActorKey()
     }
     SetActiveSplineConstrainedDrag(t, e)
     {
-        this.om0 = t;
-        this.nm0 = void 0 === t ? 0 : e
+        this.um0 = t;
+        this.cm0 = void 0 === t ? 0 : e
     }
     GetSelectionMatCacheEntry(t)
     {
-        return this.sm0.get(t)
+        return this.dm0.get(t)
     }
     AddSelectionMatRef(t, e)
     {
-        var i = this.sm0.get(t);
+        var i = this.dm0.get(t);
         return i ? (i.RefHolders.add(e), !1) : (i = {
             Asset: void 0,
             RefHolders: new Set([e])
-        }; this.sm0.set(t, i), !0)
+        }; this.dm0.set(t, i), !0)
     }
     SetSelectionMatAsset(t, e)
     {
-        t = this.sm0.get(t);
+        t = this.dm0.get(t);
         t && (t.Asset = e)
     }
     RemoveSelectionMatRefByHolder(t)
     {
-        for (var [e, i] of this.sm0) i.RefHolders.delete(t) && 0 === i.RefHolders.size && this.sm0.delete(e)
+        for (var [e, i] of this.dm0) i.RefHolders.delete(t) && 0 === i.RefHolders.size && this.dm0.delete(e)
     }
     GetSelectionMatHandle()
     {
-        return this.am0
+        return this.mm0
     }
     SetSelectionMatHandle(t)
     {
-        this.am0 = t
+        this.mm0 = t
     }
     GetTitleTid()
     {
-        return this.Dev
+        return this.Stv
     }
     GetDescTid()
     {
-        return this.xev
+        return this.Mtv
     }
     SetTitleTid(t)
     {
-        this.Dev = t
+        this.Stv = t
     }
     SetDescTid(t)
     {
-        this.xev = t
+        this.Mtv = t
     }
     GetHintTid()
     {
-        return this.scv
+        return this.RCv
     }
     SetHintTid(t)
     {
-        this.scv = t
+        this.RCv = t
     }
     GetGamepadAxisX()
     {
-        return this.hm0
+        return this.gm0
     }
     GetGamepadAxisY()
     {
-        return this.lm0
+        return this.fm0
     }
     SetGamepadAxisX(t)
     {
-        this.hm0 = t
+        this.gm0 = t
     }
     SetGamepadAxisY(t)
     {
-        this.lm0 = t
+        this.fm0 = t
     }
     GetGamepadDragPaused()
     {
-        return this.wlv
+        return this.Ycv
     }
     SetGamepadDragPaused(t)
     {
-        this.wlv = t
+        this.Ycv = t
     }
     AcquireForbidEvalDisable()
     {
-        this.l$0++;
-        1 === this.l$0 && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 0")
+        this.z$0++;
+        1 === this.z$0 && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 0")
     }
     ReleaseForbidEvalDisable()
     {
-        this.l$0 <= 0 || (this.l$0--; 0 === this.l$0 && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 1"))
+        this.z$0 <= 0 || (this.z$0--; 0 === this.z$0 && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 1"))
     }
     SetDisableExit(t)
     {
-        this.yxv = t
+        this.FZv = t
     }
     GetDisableExit()
     {
-        return this.yxv
+        return this.FZv
     }
 }
 exports.SplineConstrainedDragModel = SplineConstrainedDragModel;

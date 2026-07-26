@@ -78,7 +78,7 @@ class ForgingModel extends ModelBase_1.ModelBase
     }
     CreateForgingDataList()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Forging", 49, "初始化锻造数据相关数据列表");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Forging", 50, "初始化锻造数据相关数据列表");
         this.sLi || (this.sLi = new Array);
         this.sLi.length = 0;
         for (const o of ConfigManager_1.ConfigManager.ForgingConfig.GetForgeList())

@@ -106,7 +106,7 @@ class BattleUiFormationPanelData
     }
     SetInputType(e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 48, "切换编队ActionInputHandler", ["type", e]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 49, "切换编队ActionInputHandler", ["type", e]);
         this.HIt = this.Nk_.get(e)
     }
     RegisterInputHandler(e, t)

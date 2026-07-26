@@ -34,7 +34,7 @@ class ActivityRougeData extends ActivityData_1.ActivityBaseData
     PhraseEx(e)
     {
         e = e.Wps;
-        e ? (this.Mgl = e.PS_; ModelManager_1.ModelManager.RoguelikeModel.TempCountdown = e.PS_?.dps; this.qra = this.GetIfFirstOpen()) : Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 58, "ActivityRougeData无肉鸽额外数据")
+        e ? (this.Mgl = e.PS_; ModelManager_1.ModelManager.RoguelikeModel.TempCountdown = e.PS_?.dps; this.qra = this.GetIfFirstOpen()) : Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 59, "ActivityRougeData无肉鸽额外数据")
     }
     NeedSelfControlFirstRedPoint()
     {

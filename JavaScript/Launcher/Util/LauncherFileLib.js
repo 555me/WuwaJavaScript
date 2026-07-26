@@ -15,25 +15,25 @@ class LauncherFileLib
     {
         var e, a;
         i = UE.KuroLauncherLibrary.GetAppVersion();
-        o = UE.KuroLauncherLibrary.GameSavedDir() + "Resources/";
-        n = UE.KuroStaticLibrary.GetDirectories(o);
+        n = UE.KuroLauncherLibrary.GameSavedDir() + "Resources/";
+        o = UE.KuroStaticLibrary.GetDirectories(n);
         let u = LauncherStorageLib_1.LauncherStorageLib.GetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.PreDownloadConfig, "");
         LauncherLog_1.LauncherLog.Info("pre download record", ["preVer", u]), u && ([, e] = BaseDefine_1.VersionInfo.TryParse(i), [, a] = BaseDefine_1.VersionInfo.TryParse(u), BaseDefine_1.VersionInfo.LessThanOrEqual(a, e)) && (u = "", LauncherLog_1.LauncherLog.Info("pre download record is <= appVer, preVer reset.", ["appVer", i], ["preVer", u]));
-        var s = n.Num();
-        for (let e = 0; e < s; e++)
+        var L = o.Num();
+        for (let e = 0; e < L; e++)
         {
-            var c = n.Get(e);
-            c === i || "Video" === c || u && c === u || r && c === r || UE.KuroLauncherLibrary.DeleteDirectory(o + c)
+            var c = o.Get(e);
+            c === i || "Video" === c || u && c === u || r && c === r || (UE.KuroLauncherLibrary.DeleteDirectory(n + c); LauncherFileLib.HadDeletion = !0)
         }
     }
     static ClearResDirs(r, a)
     {
         var i = UE.KuroStaticLibrary.GetDirectories(r);
-        o = i.Num();
-        for (let e = 0; e < o; e++)
+        n = i.Num();
+        for (let e = 0; e < n; e++)
         {
-            var n = i.Get(e);
-            a.has(n) || UE.KuroLauncherLibrary.DeleteDirectory(r + n)
+            var o = i.Get(e);
+            a.has(o) || (UE.KuroLauncherLibrary.DeleteDirectory(r + o); LauncherFileLib.HadDeletion = !0)
         }
     }
     static RemoveDownloadFile(e)
@@ -42,6 +42,5 @@ class LauncherFileLib
         var r = e + LauncherEnum_1.TEMP_DOWNLOAD_SUFFIX;
         e && UE.BlueprintPathsLibrary.FileExists(r) && UE.KuroLauncherLibrary.DeleteFile(r)
     }
-}
-exports.LauncherFileLib = LauncherFileLib;
+}(exports.LauncherFileLib = LauncherFileLib).HadDeletion = !1;
 //# sourceMappingURL=LauncherFileLib.js.map

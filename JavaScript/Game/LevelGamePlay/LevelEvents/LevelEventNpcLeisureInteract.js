@@ -23,7 +23,7 @@ class LevelEventNpcLeisureInteract extends LevelGeneralBase_1.LevelEventBase
             case IAction_1.ENpcLeisureInteract.Swing:
                 (ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t.Option.TargetNpcId)?.Entity)?.GetComponent(338)?.StartSwing(t.Option.SwingDa, t.Option.EntityId, t.Option.SkipSitDown)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 42, " LevelEventNpcLeisureInteract, 坐下参数为空")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 43, " LevelEventNpcLeisureInteract, 坐下参数为空")
     }
 }
 exports.LevelEventNpcLeisureInteract = LevelEventNpcLeisureInteract;

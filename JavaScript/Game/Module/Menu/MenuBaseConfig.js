@@ -24,7 +24,7 @@ class MenuBaseConfig extends ConfigBase_1.ConfigBase
     {
         var e = MenuConfigAll_1.configMenuConfigAll.GetConfigList();
         if (e && 0 < e.length) return e;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Menu", 64, "没有基础配置文件，请检查配置表是否缺失")
+        Log_1.Log.CheckError() && Log_1.Log.Error("Menu", 65, "没有基础配置文件，请检查配置表是否缺失")
     }
     GetMainConfig()
     {
@@ -35,7 +35,7 @@ class MenuBaseConfig extends ConfigBase_1.ConfigBase
             for (const i of e) n.set(i.Id, i);
             return n
         }
-        Log_1.Log.CheckError() && Log_1.Log.Error("Menu", 64, "没有对应的主类型基础配置，请检查配置表是否缺失")
+        Log_1.Log.CheckError() && Log_1.Log.Error("Menu", 65, "没有对应的主类型基础配置，请检查配置表是否缺失")
     }
     GetMainTypeConfigById(e)
     {

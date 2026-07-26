@@ -37,7 +37,7 @@ class ActivityBlackCoastData extends ActivityData_1.ActivityBaseData
             for (const r of t.rM_)
             {
                 var e = this.GetProgressRewardDataById(r);
-                e ? e.Achieved = !0 : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 37, "[BlackCoastActivity] 奖励Id不存在", ["RewardId", r])
+                e ? e.Achieved = !0 : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 38, "[BlackCoastActivity] 奖励Id不存在", ["RewardId", r])
             }
         }
     }
@@ -142,7 +142,7 @@ class ActivityBlackCoastData extends ActivityData_1.ActivityBaseData
         for (const r of t)
         {
             var e = this.ROe.get(r.s5n);
-            e ? e.StageUpdate(r) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 37, "[BlackCoastActivity] 活动Stage不存在", ["Id", r.s5n])
+            e ? e.StageUpdate(r) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 38, "[BlackCoastActivity] 活动Stage不存在", ["Id", r.s5n])
         }
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id)
     }

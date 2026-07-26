@@ -16,11 +16,6 @@ LetterBlackScreenSuppressor_1 = require("./LetterBlackScreenSuppressor");
 LetterPanel_1 = require("./LetterPanel");
 LETTER_BACKUP_TITLE_TID = "Text_LetterBackupDisplay_Title";
 
-function buildLetterTitleTid(e)
-{
-    return `WriteLetter_${e}_Title`
-}
-
 function buildSyntheticTalkItems(e)
 {
     if (!e || 0 === e.size) return [];
@@ -46,6 +41,7 @@ function normalizeOpenParam(e)
         if ("number" == typeof e.LetterId && !Number.isNaN(e.LetterId)) return {
             LetterId: e.LetterId,
             Items: e.Items,
+            TitleText: e.TitleText,
             LetterStyle: e.LetterStyle
         }
 }
@@ -55,11 +51,11 @@ class LetterBackupDisplayView extends UiViewBase_1.UiViewBase
     {
         super(...arguments);
         this.lqe = void 0;
-        this.sp0 = void 0;
-        this.ZRv = new LetterBlackScreenSuppressor_1.LetterBlackScreenSuppressor;
+        this.dp0 = void 0;
+        this.ROv = new LetterBlackScreenSuppressor_1.LetterBlackScreenSuppressor;
         this.I5t = () =>
         {
-            this.BPv()
+            this.k8v()
         }
     }
     OnRegisterComponent()
@@ -68,36 +64,36 @@ class LetterBackupDisplayView extends UiViewBase_1.UiViewBase
     }
     async OnBeforeStartAsync()
     {
-        this.ZRv.Suppress();
+        this.ROv.Suppress();
         var t = normalizeOpenParam(this.OpenParam);
         if (t)
         {
             var r = WriteLetterById_1.configWriteLetterById.GetConfig(t.LetterId);
-            r = void 0 !== r && !!r.Title;
+            r = t.TitleText ?? r?.Title;
             i = this.GetItem(0);
-            i = (i && (this.lqe = new PopupCaptionItem_1.PopupCaptionItem(i), r ? this.lqe.SetTitleLocalText(buildLetterTitleTid(t.LetterId)) : this.lqe.SetTitleLocalText(LETTER_BACKUP_TITLE_TID); this.lqe.SetHelpBtnActive(!1); this.lqe.SetCloseCallBack(this.I5t)); this.GetText(1));
-            r = (i && (r ? LguiUtil_1.LguiUtil.SetLocalTextNew(i, buildLetterTitleTid(t.LetterId)) : LguiUtil_1.LguiUtil.SetLocalTextNew(i, LETTER_BACKUP_TITLE_TID)); this.GetItem(2));
+            i = (i && (this.lqe = new PopupCaptionItem_1.PopupCaptionItem(i), r ? this.lqe.SetTitle(r) : this.lqe.SetTitleLocalText(LETTER_BACKUP_TITLE_TID); this.lqe.SetHelpBtnActive(!1); this.lqe.SetCloseCallBack(this.I5t)); this.GetText(1));
+            r = (i && (r ? i.SetText(r) : LguiUtil_1.LguiUtil.SetLocalTextNew(i, LETTER_BACKUP_TITLE_TID)); this.GetItem(2));
             if (r)
             {
-                this.sp0 = new LetterPanel_1.LetterPanel, await this.sp0.CreateThenShowByActorAsync(r.GetOwner());
+                this.dp0 = new LetterPanel_1.LetterPanel, await this.dp0.CreateThenShowByActorAsync(r.GetOwner());
                 let e;
                 e = t.Items || ((i = ModelManager_1.ModelManager.WriteLetterModel?.GetLetterContentKeys(t.LetterId)) && 0 < i.size ? buildSyntheticTalkItems(i) : WriteLetterController_1.WriteLetterController.CollectDisplayTalkItemsByLetterId(t.LetterId) ?? []);
                 r = t.LetterStyle ?? WriteLetterController_1.WriteLetterController.GetLetterStyleByLetterId(t.LetterId);
-                this.sp0.ShowReadOnly(e, r)
+                this.dp0.ShowReadOnly(e, r)
             }
             else Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 7, "[LetterBackupDisplayView] 信件面板parent缺失")
         }
         else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[LetterBackupDisplayView] OpenParam非法或缺失", ["OpenParam", String(this.OpenParam)]);
         this.CloseMe()
     }
-    async BPv()
+    async k8v()
     {
-        await this.ZRv.Restore();
+        await this.ROv.Restore();
         this.CloseMe()
     }
     OnBeforeDestroy()
     {
-        this.ZRv.Restore()
+        this.ROv.Restore()
     }
 }
 exports.LetterBackupDisplayView = LetterBackupDisplayView;

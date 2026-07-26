@@ -188,14 +188,14 @@ this.Umr]))
     }
     static Zpc(e)
     {
-        var t = this.Imr();
-        "NetWorkMaskView" !== e && (t ? GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableFrameGeneration("CursorVisialbe") : GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableFrameGeneration("CursorVisialbe"))
+        var t = this.IsImmersiveMouseModeEnabled() && !this.IsImmersiveInputPaused();
+        t = this.Umr.HasAny() && !t;
+        this.SetAlwaysShowCursor(t), "NetWorkMaskView" !== e && (t ? GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableFrameGeneration("CursorVisialbe") : GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableFrameGeneration("CursorVisialbe"))
     }
     static Imr()
     {
-        var e = this.IsImmersiveMouseModeEnabled() && !this.IsImmersiveInputPaused();
-        e = this.Umr.HasAny() && !e;
-        return this.SetAlwaysShowCursor(e), e
+        var e = this.Umr.HasAny();
+        this.SetAlwaysShowCursor(e)
     }
     static Tmr()
     {

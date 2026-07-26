@@ -65,7 +65,7 @@ class EditFormationModel extends ModelBase_1.ModelBase
                 var f = g[0];
                 d = g[1];
                 u = g[2];
-                l.AddRoleData(f.Q6n, f.eI_, f.F6n, d, u, f.ajC), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 编队角色更新Notify", ["formationId", s], ["roleId", f.Q6n], ["playerId", d], ["localPlayerId", ModelManager_1.ModelManager.PlayerInfoModel.GetId()], ["multiSkillBranchIndex", f.ajC])
+                l.AddRoleData(f.Q6n, f.eI_, f.F6n, d, u, f.ajC), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 96, "[玩法技能分支] 编队角色更新Notify", ["formationId", s], ["roleId", f.Q6n], ["playerId", d], ["localPlayerId", ModelManager_1.ModelManager.PlayerInfoModel.GetId()], ["multiSkillBranchIndex", f.ajC])
             }
             s === r && (this.a5t = l)
         }
@@ -204,7 +204,7 @@ class EditFormationModel extends ModelBase_1.ModelBase
     ApplyCurrentFormationData(t)
     {
         t = this.s5t.get(t);
-        t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "设置当前编队数据 [ApplyCurrentFormationData]", ["data", t]); this.a5t = t)
+        t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 49, "设置当前编队数据 [ApplyCurrentFormationData]", ["data", t]); this.a5t = t)
     }
     IsMyPosition(t)
     {

@@ -36,7 +36,7 @@ class PilotThrowModel extends ModelBase_1.ModelBase
     get Setting()
     {
         if (this.kKm) return this.kKm;
-        Log_1.Log.CheckError() && Log_1.Log.Error("PilotThrow", 31, "[PilotThrowModel] SettingDataAsset is undefined")
+        Log_1.Log.CheckError() && Log_1.Log.Error("PilotThrow", 32, "[PilotThrowModel] SettingDataAsset is undefined")
     }
     get AimPointInRangeDist()
     {
@@ -75,7 +75,7 @@ class PilotThrowModel extends ModelBase_1.ModelBase
         {
             ResourceSystem_1.ResourceSystem.LoadAsync(SETTING_DA_PATH, UE.BP_PilotThrowGameplaySetting_C; t =>
             {
-                t ? this.kKm = t : Log_1.Log.CheckError() && Log_1.Log.Error("PilotThrow", 31, "[PilotThrowModel] Load DA_PilotThrowSetting Failed", ["Path", SETTING_DA_PATH])
+                t ? this.kKm = t : Log_1.Log.CheckError() && Log_1.Log.Error("PilotThrow", 32, "[PilotThrowModel] Load DA_PilotThrowSetting Failed", ["Path", SETTING_DA_PATH])
             })
         }), !0
     }

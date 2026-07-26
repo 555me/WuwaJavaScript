@@ -57,7 +57,7 @@ class ExploreRewardView extends UiViewBase_1.UiViewBase
         this.P_c = void 0;
         this.rv1 = void 0;
         this.Ilm = void 0;
-        this.ig0 = void 0;
+        this.lg0 = void 0;
         this.Het = [];
         this.efi = () =>
         {
@@ -127,7 +127,7 @@ class ExploreRewardView extends UiViewBase_1.UiViewBase
         this.N0i.BabelTowerSuccessData && await this.x_c();
         this.N0i.DangoAbyssSuccessData && await this.ov1();
         this.N0i.HonamiTowerSuccessData && await this.Tlm();
-        this.N0i.RoguelikeBossChallengeData && await this.rg0();
+        this.N0i.RoguelikeBossChallengeData && await this._g0();
         var t = this.N0i.ButtonInfoList;
         if (t && 0 < t?.length)
         {
@@ -170,8 +170,8 @@ class ExploreRewardView extends UiViewBase_1.UiViewBase
         this.Z0i = void 0;
         this.J0i?.Destroy();
         this.J0i = void 0;
-        this.ig0?.Destroy();
-        this.ig0 = void 0;
+        this.lg0?.Destroy();
+        this.lg0 = void 0;
         this.H5_?.Destroy();
         this.H5_ = void 0;
         for (const e of this.Het) e.Destroy();
@@ -316,11 +316,11 @@ class ExploreRewardView extends UiViewBase_1.UiViewBase
         t = this.N0i.HonamiTowerSuccessData;
         t && (e = this.GetItem(20); this.Ilm = new RewardExploreHonamiTowerSuccessItem_1.RewardExploreHonamiTowerSuccessItem, await this.Ilm.CreateThenShowByResourceIdAsync("UiItem_HonamiStoryTowerResult", e); this.Ilm.Refresh(t))
     }
-    async rg0()
+    async _g0()
     {
         var e;
         t = this.N0i.RoguelikeBossChallengeData;
-        t && (e = this.GetItem(20); this.ig0 = new RewardExploreRoguelikeBossChallengeItem_1.RewardExploreRoguelikeBossChallengeItem, await this.ig0.CreateThenShowByResourceIdAsync("Uiitem_ResultRogueBattleData", e); this.ig0.Refresh(t))
+        t && (e = this.GetItem(20); this.lg0 = new RewardExploreRoguelikeBossChallengeItem_1.RewardExploreRoguelikeBossChallengeItem, await this.lg0.CreateThenShowByResourceIdAsync("Uiitem_ResultRogueBattleData", e); this.lg0.Refresh(t))
     }
     afi(e, t)
     {

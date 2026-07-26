@@ -56,7 +56,7 @@ class RoleNewJoinView extends UiViewBase_1.UiViewBase
         };
         this.BKt = i =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 27, "GachaScene被关闭"), i && (UiManager_1.UiManager.IsViewShow(this.Info.Name) && this.CloseMe(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AfterCloseGachaScene))
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 28, "GachaScene被关闭"), i && (UiManager_1.UiManager.IsViewShow(this.Info.Name) && this.CloseMe(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AfterCloseGachaScene))
         };
         this._0o = () =>
         {

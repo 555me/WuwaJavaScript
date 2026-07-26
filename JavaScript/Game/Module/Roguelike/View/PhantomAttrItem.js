@@ -19,7 +19,7 @@ class PhantomAttrItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         super(...arguments);
         this.AffixEntry = void 0;
-        this.Jf0 = void 0;
+        this.nC0 = void 0;
         this.Mli = void 0;
         this.rho = void 0;
         this.SPe = void 0;
@@ -31,7 +31,7 @@ class PhantomAttrItem extends GridProxyAbstract_1.GridProxyAbstract
     Update(e)
     {
         this.AffixEntry = e.AffixEntry;
-        this.Jf0 = e.RoguelikeInfo;
+        this.nC0 = e.RoguelikeInfo;
         this.PKt()
     }
     OnRegisterComponent()
@@ -55,7 +55,7 @@ class PhantomAttrItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     nho()
     {
-        var e = this.Jf0.GetIsUnlock(this.AffixEntry);
+        var e = this.nC0.GetIsUnlock(this.AffixEntry);
         this.GetSprite(3).SetUIActive(e);
         this.GetSprite(4).SetUIActive(!e)
     }

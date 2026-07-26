@@ -47,7 +47,7 @@ this.OnToggleClick]]
         var r = this.GetSprite(1);
         i = (r.SetChangeColor(i % 2 != 0, r.changeColor), e.Type);
         let o = void 0;
-        (o = 1 === i ? ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.MotorcycleKscEntity : ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel?.KscPlayerEntity) ? (r = o.GetSkillComp()?.AttrSet_?.Attrs_) ? (r = (r.Get(e.Config.AttriId) ?? 0) * e.Config.Ratio * RoleDefine_1.MUL_RATIO; e = e.Config.IsNeedPercentSign ? "%" : ""; this.GetText(3)?.SetText(r + e)) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 71, "实体属性不存在", ["type", i]): Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 71, "实体不存在", ["type", i])
+        (o = 1 === i ? ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.MotorcycleKscEntity : ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel?.KscPlayerEntity) ? (r = o.GetSkillComp()?.AttrSet_?.Attrs_) ? (r = (r.Get(e.Config.AttriId) ?? 0) * e.Config.Ratio * RoleDefine_1.MUL_RATIO; e = e.Config.IsNeedPercentSign ? "%" : ""; this.GetText(3)?.SetText(r + e)) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 72, "实体属性不存在", ["type", i]): Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 72, "实体不存在", ["type", i])
     }
     OnBeforeDestroy()
     {

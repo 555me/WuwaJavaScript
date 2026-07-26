@@ -39,7 +39,7 @@ function visionSkill1Function(e; i = !1)
                     if ((e = t && 2 === t.类型 ? t.技能ID : e) === InputDefine_1.SKILL_ID_MOTORCYCLE_SHOW_VISION_ENTRY && r.HasAnyTag([-1330336472, -1699006823, 761126017, -1281364710])) return;
                     if (pullCollectionMutexSkillIds.has(e) && r.HasTag(1376124731)) return
                 }
-                if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 79, "摩托车释放技能", ["skillId", e]), 0 !== e)
+                if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 80, "摩托车释放技能", ["skillId", e]), 0 !== e)
                 {
                     if (i || ModelManager_1.ModelManager.ExploreSkillFlagModel.GetExploreSkillFlagEnable(e)) return ModelManager_1.ModelManager.RouletteModel.TrySendExploreToolGeneralUseLogData(n, e, l?.FocusTarget?.EntityConfigId), (0, InputFunctionCommon_1.createSkillCommand)(o, e);
                     ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("ExploreTeleporterBan")

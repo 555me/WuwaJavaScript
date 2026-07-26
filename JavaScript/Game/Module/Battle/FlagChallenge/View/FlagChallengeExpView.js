@@ -198,7 +198,7 @@ class FlagChallengeExpView extends BattleVisibleChildView_1.BattleVisibleChildVi
         i = ModelManager_1.ModelManager.FlagChallengeModel.GetCalculatedLevel(t);
         s = ModelManager_1.ModelManager.FlagChallengeModel.GetCalculatedLevelExp(t);
         s = ModelManager_1.ModelManager.FlagChallengeModel.GetTargetLevelExpProgress(t, i, s);
-        i = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 97, "[FlagChallengeExpView] 士气值界面更新", ["level", i], ["expProgress", s]); this.Wft = i; this.iki = i; this.RL1?.SetText(i.toString()); this.xL1 = s, MathUtils_1.MathUtils.RangeClamp(s, 0, 1, UI_BAR_MIN_PERCENT, UI_BAR_MAX_PERCENT));
+        i = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 98, "[FlagChallengeExpView] 士气值界面更新", ["level", i], ["expProgress", s]); this.Wft = i; this.iki = i; this.RL1?.SetText(i.toString()); this.xL1 = s, MathUtils_1.MathUtils.RangeClamp(s, 0, 1, UI_BAR_MIN_PERCENT, UI_BAR_MAX_PERCENT));
         this.TL1?.SetFillAmount(i);
         this.XN1?.SetUIActive(!1);
         this.UQ = ModelManager_1.ModelManager.FlagChallengeModel.GetMaxLevel(t);

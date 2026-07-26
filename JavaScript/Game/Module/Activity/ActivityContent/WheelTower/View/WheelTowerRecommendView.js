@@ -51,7 +51,7 @@ class WheelTowerRecommendView extends UiViewBase_1.UiViewBase
         e = ModelManager_1.ModelManager.WheelTowerModel.ActivityData.GetLevelRecommendTeam(e, r);
         this.GetText(1)?.SetUIActive(0 === e.length), await this.Ea_.RefreshByDataAsync(e), e.forEach(e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] BossRush刷新推荐", ["RoleId", e.C5n[0]], ["SkillBranchId", e.sjC[0]])
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 96, "[玩法技能分支] BossRush刷新推荐", ["RoleId", e.C5n[0]], ["SkillBranchId", e.sjC[0]])
         })
     }
 }

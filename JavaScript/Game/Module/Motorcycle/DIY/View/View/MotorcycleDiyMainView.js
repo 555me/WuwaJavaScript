@@ -11,6 +11,7 @@ EventDefine_1 = require("../../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../../Common/Event/EventSystem");
 ConfigManager_1 = require("../../../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../../../Manager/ModelManager");
+RedDotController_1 = require("../../../../../RedDot/RedDotController");
 UiTabViewBase_1 = require("../../../../../Ui/Base/UiTabViewBase");
 UiManager_1 = require("../../../../../Ui/UiManager");
 UiCameraInputComponent_1 = require("../../../../Common/UiCamera/UiCameraInputComponent");
@@ -30,7 +31,7 @@ class MotorcycleDiyMainView extends UiTabViewBase_1.UiTabViewBase
         this.Zyf = void 0;
         this.CameraInputComponent = new UiCameraInputComponent_1.UiCameraInputComponent;
         this.eSf = !1;
-        this.yw0 = !1;
+        this.Jw0 = !1;
         this.tSf = () =>
         {
             this.eSf = !this.eSf;
@@ -46,22 +47,27 @@ class MotorcycleDiyMainView extends UiTabViewBase_1.UiTabViewBase
             i = CommonParamById_1.configCommonParamById.GetStringConfig(i) ?? "";
             UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(i, !0, !0, "1001")
         };
-        this.Sw0 = () =>
+        this.Zw0 = () =>
         {
             UiManager_1.UiManager.OpenView("MotorcycleDiySkinView")
         };
         this.iSf = () =>
         {
             UiManager_1.UiManager.OpenView("MotorcycleDiyImportPresetView")
+        };
+        this.cEv = e =>
+        {
+            UiManager_1.UiManager.OpenView("MotorcycleScenePopupView")
         }
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIItem], [2, UE.UIButtonComponent], [3, UE.UITexture], [4, UE.UIText], [6, UE.UIText], [7, UE.UIText], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIButtonComponent], [12, UE.UIItem], [13, UE.UIDraggableComponent], [14, UE.UIItem]];
+        this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIItem], [2, UE.UIButtonComponent], [3, UE.UITexture], [4, UE.UIText], [6, UE.UIText], [7, UE.UIText], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIButtonComponent], [12, UE.UIItem], [13, UE.UIDraggableComponent], [14, UE.UIItem], [15, UE.UIExtendToggle], [16, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.tSf], [2;
-this.Sw0], [11;
-this.iSf]]
+this.Zw0], [11;
+this.iSf], [15;
+this.cEv]]
     }
     async OnBeforeStartAsync()
     {
@@ -78,27 +84,29 @@ this.Zyf.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())];
     {
         var e = ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedSkinId();
         e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorSkinConfig(e);
-        this.yw0 = e.Editable;
+        this.Jw0 = e.Editable;
         this.SetTextureByPath(e.MainIcon; this.GetTexture(3)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), e.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), e.BgDescription);
         this.zyf.Refresh(ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedFrameId());
-        this.zyf.SetEditable(this.yw0);
+        this.zyf.SetEditable(this.Jw0);
         this.Jyf.Refresh(ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedStickerIdList());
-        this.Jyf.SetEditable(this.yw0);
+        this.Jyf.SetEditable(this.Jw0);
         this.Zyf.Refresh(ModelManager_1.ModelManager.MotorcycleDiyModel.GetEquippedDecorationIdList());
-        this.Zyf.SetEditable(this.yw0);
-        this.GetButton(11).RootUIComp.SetUIActive(this.yw0);
+        this.Zyf.SetEditable(this.Jw0);
+        this.GetButton(11).RootUIComp.SetUIActive(this.Jw0);
         this.GetDraggable(13).RootUIComp.SetUIActive(this.eSf);
         this.CameraInputComponent.CanCameraInput = this.eSf, ModelManager_1.ModelManager.MotorcycleDevelopModel.UpdateSelectedTreeType(0);
-        this.GetItem(14).SetUIActive(ModelManager_1.ModelManager.MotorcycleDiyModel.RedDotHasNewSkin())
+        this.GetItem(14).SetUIActive(ModelManager_1.ModelManager.MotorcycleDiyModel.RedDotHasNewSkin());
+        e = this.GetItem(16);
+        RedDotController_1.RedDotController.BindRedDot("MotorcycleSceneButtonRedDot", e)
     }
     OnAfterShow()
     {
         this.CameraInputComponent.Start();
-        this.CameraInputComponent.TryActivate(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "MotorDiyViewShow")
+        this.CameraInputComponent.TryActivate(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMotorDiyViewShow)
     }
     OnBeforeHide()
     {
-        this.CameraInputComponent.End()
+        this.CameraInputComponent.End(), RedDotController_1.RedDotController.UnBindRedDot("MotorcycleSceneButtonRedDot")
     }
     InitCameraInputData()
     {

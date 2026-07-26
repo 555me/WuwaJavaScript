@@ -10,11 +10,12 @@ class HudUnitManager
     {
         var s = new t;
         t = (s.Initialize(), t.name);
-        this.Hni.set(t, s)
+        return this.Hni.set(t, s), s
     }
     static TryNew(t)
     {
-        this.Get(t) || this.New(t)
+        var s = this.Get(t);
+        s || (s = this.New(t)).OnShowHud()
     }
     static Destroy(t)
     {

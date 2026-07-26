@@ -24,7 +24,7 @@ class DirectTrainSubActivityItem extends GridProxyAbstract_1.GridProxyAbstract
         };
         this.Bco = () =>
         {
-            this.Pe && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[DirectTrainMain] SubActivityItem 点击", ["subActivityId";
+            this.Pe && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[DirectTrainMain] SubActivityItem 点击", ["subActivityId";
 this.Pe.SubActivityId]); this.Pe.ReportOpenModule(), ModelManager_1.ModelManager.DirectTrainModel?.MarkSubActivityAsRead(this.Pe.SubActivityId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Pe.MainActivityId), UiManager_1.UiManager.OpenView("DirectTrainDetailView"; this.Pe))
         }
     }
@@ -36,7 +36,7 @@ this.Bco]]
     }
     Refresh(t, i, e)
     {
-        this.Pe = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[DirectTrainMain] SubActivityItem Refresh", ["subActivityId", t.SubActivityId], ["gridIndex", e]);
+        this.Pe = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[DirectTrainMain] SubActivityItem Refresh", ["subActivityId", t.SubActivityId], ["gridIndex", e]);
         this._Oe()
     }
     OnStart()

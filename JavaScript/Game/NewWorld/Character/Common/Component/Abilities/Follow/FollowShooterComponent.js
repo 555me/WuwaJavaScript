@@ -184,14 +184,14 @@ let FollowShooterComponent = class FollowShooterComponent extends EntityComponen
         };
         this.par = (t, e, i) =>
         {
-            0 <= ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(FOLLOW_SHOOTER_DEBUG_KEY) && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 72, "FollowShooterComponent.OnAddMaterialController", ["Data";
+            0 <= ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(FOLLOW_SHOOTER_DEBUG_KEY) && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 73, "FollowShooterComponent.OnAddMaterialController", ["Data";
 t.GetName()], ["UserData", e], ["Handle", i], ["Handles";
 this.MaterialControllerHandles]);
             this.IsWaitingForMaterialController && this.MaterialControllerHandles.add(i)
         };
         this.var = t =>
         {
-            0 <= ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(FOLLOW_SHOOTER_DEBUG_KEY) && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 72, "FollowShooterComponent.OnRemoveMaterialController", ["Handle", t], ["Handles";
+            0 <= ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(FOLLOW_SHOOTER_DEBUG_KEY) && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 73, "FollowShooterComponent.OnRemoveMaterialController", ["Handle", t], ["Handles";
 this.MaterialControllerHandles]);
             this.IsWaitingForMaterialController && this.MaterialControllerHandles.delete(t) && 0 === this.MaterialControllerHandles.size && (ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(this.Entity, !0, "OnRemoveMaterialController.SetEnable"); this.IsWaitingForMaterialController = !1)
         };
@@ -212,7 +212,7 @@ this.MaterialControllerHandles]);
         this.EIe = this.Entity.GetComponent(0);
         this.PlayerId = this.EIe?.GetPlayerId() ?? 0;
         this.IsAutonomousProxy = this.PlayerId === ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        this.IsAutonomousProxy && (t = this.EIe?.GetPbEntityInitData())?.ComponentsData && (this.rXg(); this.H9g = new CustomPriorityManager_1.CustomPriorityManager("FollowShooterComponent: " + t.Id); t = (0, IComponent_1.getComponent)(t.ComponentsData, "FollowShooterComponent")) && (this.LockableCategories = t.LockableCategories; this.Bhh = InputController_1.InputController.CreateInputLayer(5); this.LoadPromise = new CustomPromise_1.CustomPromise, ResourceSystem_1.ResourceSystem.LoadAsync(t.Config, UE.BP_FollowShooterConfig_C; t =>
+        this.IsAutonomousProxy && (t = this.EIe?.GetPbEntityInitData())?.ComponentsData && (this.rXg(); this.H9g = new CustomPriorityManager_1.CustomPriorityManager("FollowShooterComponent: " + t.Id); t = (0, IComponent_1.getComponent)(t.ComponentsData, "FollowShooterComponent")) && (this.LockableCategories = t.LockableCategories; this.Bhh = InputController_1.InputController.CreateInputLayer(6); this.LoadPromise = new CustomPromise_1.CustomPromise, ResourceSystem_1.ResourceSystem.LoadAsync(t.Config, UE.BP_FollowShooterConfig_C; t =>
         {
             this.ResetConfig(t);
             this.LoadPromise?.SetResult();
@@ -491,7 +491,7 @@ this.MaterialControllerHandles]);
             {
                 var i = this.FollowShooterConfig.LockOnConfig.ArrayAutoAimConfig.Get(t);
                 s = i.ShouldAimAtLockOnTargetName;
-                if (FNameUtil_1.FNameUtil.IsNothing(s)) Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 72, "FollowShooterComponent.RefreshTagListener ShouldAimAtLockOnTargetName为空", ["Index", t]);
+                if (FNameUtil_1.FNameUtil.IsNothing(s)) Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "FollowShooterComponent.RefreshTagListener ShouldAimAtLockOnTargetName为空", ["Index", t]);
                 else
                 {
                     for (let t = 0; t < i.MapAttachToFollowingWhileHasTag.Num(); t++) this.u$g(i.MapAttachToFollowingWhileHasTag.GetKey(t); this.Huf, s);

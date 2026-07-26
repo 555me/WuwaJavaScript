@@ -37,7 +37,7 @@ class PlayerInfoModel extends ModelBase_1.ModelBase
     }
     SetId(e)
     {
-        this.xe = e, LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.RecentlyLoginUID, e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Log", 37, "设置当前UID", ["UID", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ChangePlayerInfoId, e)
+        this.xe = e, LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.RecentlyLoginUID, e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Log", 38, "设置当前UID", ["UID", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ChangePlayerInfoId, e)
     }
     GetIconList()
     {

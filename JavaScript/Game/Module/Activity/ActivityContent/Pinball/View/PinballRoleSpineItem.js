@@ -35,7 +35,7 @@ class PinballRoleSpineItem extends UiPanelBase_1.UiPanelBase
     }
     async RefreshRoleAsync(i; e = "Idle_Fight"; s = !0)
     {
-        i <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Pinball", 43, "[PinballRoleSpineItem]  角色id无效") : this.v$e ? Log_1.Log.CheckError() && Log_1.Log.Error("Pinball", 43, "[PinballRoleSpineItem]  正在加载角色资源，无法刷新") : (this.v$e = !0; this.RoleId = i; this.RoleSpineAnim = e, await this.LoadRoleSpineAsync(i).finally(() =>
+        i <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Pinball", 44, "[PinballRoleSpineItem]  角色id无效") : this.v$e ? Log_1.Log.CheckError() && Log_1.Log.Error("Pinball", 44, "[PinballRoleSpineItem]  正在加载角色资源，无法刷新") : (this.v$e = !0; this.RoleId = i; this.RoleSpineAnim = e, await this.LoadRoleSpineAsync(i).finally(() =>
         {
             this.v$e = !1
         }) && this.SetSpineAnim(this.RoleSpineAnim, s))

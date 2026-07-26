@@ -26,7 +26,7 @@ class FloroRanchStageFsm extends FloroRanchFsmBase_1.FloroRanchFsmBase
     CheckCanChangeState(e, a)
     {
         var t = FloroRanchDefine_1.floroRanchStageTransitionMap[e];
-        return !(!t || !t.includes(a)) || (Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanchStageFsm 检查状态转换失败", ["curStateType", e], ["nextStateType", a]), !1)
+        return !(!t || !t.includes(a)) || (Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 59, "FloroRanchStageFsm 检查状态转换失败", ["curStateType", e], ["nextStateType", a]), !1)
     }
 }
 exports.FloroRanchStageFsm = FloroRanchStageFsm;

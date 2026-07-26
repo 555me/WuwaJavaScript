@@ -100,10 +100,6 @@ class SceneInteractionManager
         h = UE.LevelStreamingDynamic.LoadLevelInstance(h, l, i.op_ToVector(), r, f, u);
         return (0, puerts_1.$unref)(f) && h ? ((u = new SceneInteractionLevel_1.SceneInteractionLevel).Init(h, l, i, r, e, t, n, s, o, c, a); this.UniqueLevelInstanceId++; this.AllSceneInteractionInfos.set(e, u), e) : -1
     }
-    SetLevelStreamingPriority(e, t)
-    {
-        this.AllSceneInteractionInfos?.get(e)?.SetStreamingPriority(t)
-    }
     DestroySceneInteraction(e)
     {
         var t = this.AllSceneInteractionInfos.get(e);
@@ -301,7 +297,7 @@ class SceneInteractionManager
     UnregisterWaterEffectObject(t)
     {
         var e = this.WaterObjects.findIndex(e => e === t); -
-        1 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 25, "要移除的SceneObjectWaterEffect不存在队列中"), t && t.BeforeUnregistered()) : (t.BeforeUnregistered(); this.WaterObjects[e] = this.WaterObjects[this.WaterObjects.length - 1]; this.WaterObjects.pop())
+        1 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 26, "要移除的SceneObjectWaterEffect不存在队列中"), t && t.BeforeUnregistered()) : (t.BeforeUnregistered(); this.WaterObjects[e] = this.WaterObjects[this.WaterObjects.length - 1]; this.WaterObjects.pop())
     }
     RegisterAirWallEffectObject(e)
     {
@@ -310,7 +306,7 @@ class SceneInteractionManager
     UnregisterAirWallEffectObject(t)
     {
         var e = this.AirWallObjects.findIndex(e => e === t); -
-        1 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 31, "要移除的SceneObjectAirWallEffect不存在队列中"), t && t.BeforeUnregistered()) : (t.BeforeUnregistered(); this.AirWallObjects[e] = this.AirWallObjects[this.AirWallObjects.length - 1]; this.AirWallObjects.pop())
+        1 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 32, "要移除的SceneObjectAirWallEffect不存在队列中"), t && t.BeforeUnregistered()) : (t.BeforeUnregistered(); this.AirWallObjects[e] = this.AirWallObjects[this.AirWallObjects.length - 1]; this.AirWallObjects.pop())
     }
     PlayExtraEffectByTag(e, t, i)
     {

@@ -20,7 +20,7 @@ class TowerDefenseInputLayer extends InputLayer_1.InputLayer
     }
     GetLayerType()
     {
-        return 7
+        return 8
     }
     HandlePress(e, r)
     {

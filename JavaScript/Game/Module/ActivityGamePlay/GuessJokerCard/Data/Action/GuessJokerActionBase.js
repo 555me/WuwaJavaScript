@@ -22,7 +22,7 @@ class GuessJokerActionBase
         this.Done = !1;
         this.ZRf = 0;
         this.OnAddEventListener();
-        this.OnStart(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, "GuessJokerActionBase：Start", ["ActionType";
+        this.OnStart(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 79, "GuessJokerActionBase：Start", ["ActionType";
 this.constructor.name], ["ActionId";
 this.ActionId])
     }
@@ -33,7 +33,7 @@ this.ActionId])
     Finish()
     {
         this.OnFinish();
-        this.OnRemoveEventListener(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, "GuessJokerActionBase：Finish", ["ActionType";
+        this.OnRemoveEventListener(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 79, "GuessJokerActionBase：Finish", ["ActionType";
 this.constructor.name], ["ActionId";
 this.ActionId])
     }

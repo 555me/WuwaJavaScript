@@ -64,7 +64,6 @@ class BulletActionDestroyBullet extends BulletActionBase_1.BulletActionBase
                 SkillContextId: this.BulletInfo.BulletInitParams.SkillContextId,
                 ParentTargetId: this.BulletInfo.Target?.Id,
                 ParentId: this.BulletInfo.Entity.Id,
-                DtType: this.BulletInfo.BulletInitParams.DtType,
                 BattleContext: this.BulletInfo.BulletInitParams.BattleContext,
                 ParentIds: void 0
             }; this.BulletInfo.ContextId)) && BulletUtil_1.BulletUtil.ProcessHandOverEffectToSon(this.BulletInfo, o))

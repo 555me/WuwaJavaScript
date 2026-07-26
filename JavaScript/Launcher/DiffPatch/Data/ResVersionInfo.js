@@ -237,7 +237,7 @@ class VideoVersionInfo extends ResVersionInfo
     constructor(e)
     {
         super("video", "video", new Map);
-        this.knv = e
+        this.Asv = e
     }
     Init()
     {}
@@ -247,7 +247,7 @@ class VideoVersionInfo extends ResVersionInfo
     }
     HasContentOnRemote()
     {
-        return this.knv
+        return this.Asv
     }
     get ManifestHash()
     {

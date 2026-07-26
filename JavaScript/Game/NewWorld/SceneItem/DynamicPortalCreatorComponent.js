@@ -43,7 +43,7 @@ let DynamicPortalCreatorComponent = DynamicPortalCreatorComponent_1 = class Dyna
             var e = Protocol_1.Aki.Protocol.Jha.create();
             e.F4n = MathUtils_1.MathUtils.NumberToLong(this.EIe.GetCreatureDataId());
             e.Mjn = t.BulletId;
-            e.ila = !0, Net_1.Net.Call(21291, e; t =>
+            e.ila = !0, Net_1.Net.Call(25564, e; t =>
             {
                 switch (t?.Q4n)
                 {
@@ -51,7 +51,7 @@ let DynamicPortalCreatorComponent = DynamicPortalCreatorComponent_1 = class Dyna
                     case Protocol_1.Aki.Protocol.Q4n.Proto_ErrPortalCreatorActive:
                         break;
                     default:
-                        ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 19012)
+                        ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 26043)
                 }
             })
         }

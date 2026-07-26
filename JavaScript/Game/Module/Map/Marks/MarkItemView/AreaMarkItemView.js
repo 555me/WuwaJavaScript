@@ -43,7 +43,7 @@ class AreaMarkItemView extends ConfigMarkItemView_1.ConfigMarkItemView
             });
             this.MarkItemNameHandle.SetVisible(!0)
         }
-        else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 63, "缺少区域配置", ["标记id";
+        else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 64, "缺少区域配置", ["标记id";
 this.Holder.MarkId.toString()]);
         this.MarkItemNameHandle.SetVisible(!1)
     }

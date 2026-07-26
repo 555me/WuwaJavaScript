@@ -87,7 +87,7 @@ let PanoramicPointComponent = class PanoramicPointComponent extends EntityCompon
         this.Hte = this.Entity.GetComponent(1);
         var t;
         i = this.Hte?.CreatureData?.GetPbEntityInitData();
-        return i && (this.xe = this.Hte?.CreatureData?.GetPbDataId() ?? -1; i = (0, IComponent_1.getComponent)(i.ComponentsData, "InteractComponent")) && i?.InteractStyleType && (this.AngleRange = i.InteractStyleType.TriggerAngle ?? 180; this.Range = i.InteractStyleType.TriggerRange ?? 200; this.SafeRange = i.InteractStyleType.ProtectRange ?? -1; this.TargetPos.X = i.InteractStyleType.TargetPos.X ?? 0; this.TargetPos.Y = i.InteractStyleType.TargetPos.Y ?? 0; this.TargetPos.Z = i.InteractStyleType.TargetPos.Z ?? 0; this.jBr = this.Entity.GetComponent(134); this.jBr && this.jBr.SetSightRange(this.Range), i?.InteractStyleType?.TargetPos && (t = this.Entity.GameBudgetManagedToken; this.Jq1 = EnvironmentalPerceptionController_1.EnvironmentalPerceptionController.CreatePlayerPerceptionEvent(); this.Jq1.Init(this.Range, t, () =>
+        return i && (this.xe = this.Hte?.CreatureData?.GetPbDataId() ?? -1; i = (0, IComponent_1.getComponent)(i.ComponentsData, "InteractComponent")) && i?.InteractStyleType && "Panorama" === i.InteractStyleType.Type && (t = i.InteractStyleType; this.AngleRange = t.TriggerAngle ?? 180; this.Range = t.TriggerRange ?? 200; this.SafeRange = t.ProtectRange ?? -1; this.TargetPos.X = t.TargetPos.X ?? 0; this.TargetPos.Y = t.TargetPos.Y ?? 0; this.TargetPos.Z = t.TargetPos.Z ?? 0; this.jBr = this.Entity.GetComponent(134); this.jBr && this.jBr.SetSightRange(this.Range), i?.InteractStyleType?.TargetPos && (t = this.Entity.GameBudgetManagedToken; this.Jq1 = EnvironmentalPerceptionController_1.EnvironmentalPerceptionController.CreatePlayerPerceptionEvent(); this.Jq1.Init(this.Range, t, () =>
         {
             this.s21()
         }, () =>
@@ -136,8 +136,8 @@ let PanoramicPointComponent = class PanoramicPointComponent extends EntityCompon
         this.Kr = !1;
         this.e21 = !0;
         var t = this.Hte?.CreatureData?.GetPbDataId();
-        i = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 45, "[环视]等待交互点组件创建(开始)", ["pbDataId", t]), await this._21());
-        i && ModelManager_1.ModelManager.PanoramicModel.AddPoint(this.xe, this), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 45, "[环视]等待交互点组件创建(完毕)", ["pbDataId", t]);
+        i = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 46, "[环视]等待交互点组件创建(开始)", ["pbDataId", t]), await this._21());
+        i && ModelManager_1.ModelManager.PanoramicModel.AddPoint(this.xe, this), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 46, "[环视]等待交互点组件创建(完毕)", ["pbDataId", t]);
         this.Zq1 ? (this.Zq1.SetResult(); this.toh = !0) : this.Yfe()
     }
     async _21()
@@ -150,12 +150,12 @@ let PanoramicPointComponent = class PanoramicPointComponent extends EntityCompon
     }
     a21()
     {
-        this.Zq1 && (this.Lqi?.IsPending() && this.Lqi.SetResult(); this.Yfe(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Panoramic", 45, "[环视]交互点组件销毁", ["PbDataId";
+        this.Zq1 && (this.Lqi?.IsPending() && this.Lqi.SetResult(); this.Yfe(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Panoramic", 46, "[环视]交互点组件销毁", ["PbDataId";
 this.xe])
     }
     ChangeSpotHidden(t)
     {
-        this.PointView && this.PointView.GetActive() !== !t && (this.PointView.SetUiActive(!t); this.e21 = !t; this.PointView.ChangePointType(0), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Panoramic", 45, "[环视]交互点组件显隐", ["PbDataId";
+        this.PointView && this.PointView.GetActive() !== !t && (this.PointView.SetUiActive(!t); this.e21 = !t; this.PointView.ChangePointType(0), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Panoramic", 46, "[环视]交互点组件显隐", ["PbDataId";
 this.xe], ["value", !t])
     }
     ChangeSpotType(t)
@@ -187,7 +187,7 @@ this.xe], ["value", !t])
                 for (let t = 0; t < o.Actors.Num(); t++)
                 {
                     var r = o.Actors.Get(t);
-                    r && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 45, "[环视]射线检测被遮挡", ["PbDataId";
+                    r && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 46, "[环视]射线检测被遮挡", ["PbDataId";
 this.xe], ["actor";
 r.GetName()])
                 }
@@ -201,7 +201,7 @@ r.GetName()])
                 for (let t = 0; t < s.Actors.Num(); t++)
                 {
                     var n = s.Actors.Get(t);
-                    n && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 45, "[环视]射线检测被遮挡", ["PbDataId";
+                    n && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 46, "[环视]射线检测被遮挡", ["PbDataId";
 this.xe], ["actor";
 n.GetName()])
                 }
@@ -221,7 +221,7 @@ n.GetName()])
     {
         var t, i;
         e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        return !!e && !(!(e = e.Entity.GetComponent(1)?.ActorLocationProxy) || (t = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(this.xe); i = Vector_1.Vector.Create(), t && t?.Transform && i.FromConfigVector(t?.Transform?.Pos), Vector_1.Vector.Dist2D(e, i) < this.SafeRange && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 45, "[环视]CheckInShowRange 在保护范围内", ["pbDataId";
+        return !!e && !(!(e = e.Entity.GetComponent(1)?.ActorLocationProxy) || (t = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(this.xe); i = Vector_1.Vector.Create(), t && t?.Transform && i.FromConfigVector(t?.Transform?.Pos), Vector_1.Vector.Dist2D(e, i) < this.SafeRange && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 46, "[环视]CheckInShowRange 在保护范围内", ["pbDataId";
 this.xe]), 1)))
     }
     CheckInAngle()
@@ -229,7 +229,7 @@ this.xe]), 1)))
         var t, i, e, o, r;
         s = ControllerHolder_1.ControllerHolder.CameraController?.MainModel?.CurrentCameraActor;
         let n = PanoramicDefine_1.PANORAMIC_MAX_ANGLE;
-        return s && (t = Vector_1.Vector.Create(); r = Vector_1.Vector.Create(); i = Vector_1.Vector.Create(); e = Vector_1.Vector.Create(); o = Vector_1.Vector.Create(), r.FromUeVector(s.D_K2_GetActorLocation()); this.TargetPos.Subtraction(r, t); t.GetSafeNormal(i, MathUtils_1.MathUtils.SmallNumber), e.FromUeVector(s.GetActorForwardVector()); e.GetSafeNormal(o, MathUtils_1.MathUtils.SmallNumber); r = Vector_1.Vector.DotProduct(i, o); n = Math.acos(r) * MathUtils_1.MathUtils.RadToDeg), !(n > this.AngleRange && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 45, "[环视]CheckInShowRange 不在范围角度内", ["pbDataId";
+        return s && (t = Vector_1.Vector.Create(); r = Vector_1.Vector.Create(); i = Vector_1.Vector.Create(); e = Vector_1.Vector.Create(); o = Vector_1.Vector.Create(), r.FromUeVector(s.D_K2_GetActorLocation()); this.TargetPos.Subtraction(r, t); t.GetSafeNormal(i, MathUtils_1.MathUtils.SmallNumber), e.FromUeVector(s.GetActorForwardVector()); e.GetSafeNormal(o, MathUtils_1.MathUtils.SmallNumber); r = Vector_1.Vector.DotProduct(i, o); n = Math.acos(r) * MathUtils_1.MathUtils.RadToDeg), !(n > this.AngleRange && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 46, "[环视]CheckInShowRange 不在范围角度内", ["pbDataId";
 this.xe]), 1))
     }
     UpdateCondition()

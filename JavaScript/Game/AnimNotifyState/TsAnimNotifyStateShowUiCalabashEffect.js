@@ -83,9 +83,9 @@ class TsAnimNotifyStateShowUiCalabashEffect extends UE.KuroEffectMakerANS
             {
                 if (i.Model) return i.Model.CheckGetComponent(6).ReduceAns("UiEffectAnsContext", f.UiEffectAnsContext);
                 this.ParamsMap.delete(t), !0;
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 25, "AnimNotifyStateEffect未成对，model为空")
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 26, "AnimNotifyStateEffect未成对，model为空")
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 43, "AnimNotifyStateEffect未成对，UiEffectAnsContext为空")
+            else Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 44, "AnimNotifyStateEffect未成对，UiEffectAnsContext为空")
         }
         return !1
     }

@@ -63,9 +63,9 @@ this.ANe.CreateThenShowByActorAsync(s.GetOwner())]);
     }
     OnRefreshView()
     {
-        this.ActivityBaseData.LocalConfig && (this.Pqe(); this.mGe(); this.jqe(); this._Oe(); this.gbc(); this.r60())
+        this.ActivityBaseData.LocalConfig && (this.Pqe(); this.mGe(); this.jqe(); this._Oe(); this.gbc(); this.H60())
     }
-    r60()
+    H60()
     {
         var [t, i] = BabelTowerController_1.BabelTowerController.GetBabelTowerData().GetNormalQuestCount();
         this.GetText(6).SetText("/" + i);

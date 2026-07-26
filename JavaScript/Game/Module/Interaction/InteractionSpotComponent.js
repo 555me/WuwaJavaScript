@@ -60,19 +60,19 @@ let InteractionSpotComponent = InteractionSpotComponent_1 = class InteractionSpo
         this.Kr = !1;
         this.e21 = !0;
         this.yB = void 0;
-        this.iE0 = !1;
-        this.Rv0 = !1;
-        this.Lv0 = !1;
+        this.lE0 = !1;
+        this.Dv0 = !1;
+        this.xv0 = !1;
         this.t21 = t =>
         {
             t = ModelManager_1.ModelManager.InteractionModel?.GetInteractEntityByIndex(t);
-            this.Rv0 = t === this.Entity.Id;
-            this.SpotView?.SetIsSelect(this.Rv0)
+            this.Dv0 = t === this.Entity.Id;
+            this.SpotView?.SetIsSelect(this.Dv0)
         };
         this.i21 = t =>
         {
-            this.Lv0 = t;
-            this.SpotView?.SetIsInEntityInteractRange(this.Lv0)
+            this.xv0 = t;
+            this.SpotView?.SetIsInEntityInteractRange(this.xv0)
         };
         this.DestroyShowSpotEvent = () =>
         {
@@ -136,13 +136,13 @@ let InteractionSpotComponent = InteractionSpotComponent_1 = class InteractionSpo
     }
     SetSuppressLongPressProgress(t)
     {
-        this.iE0 = t;
+        this.lE0 = t;
         this.SpotView?.SetSuppressLongPressProgress(t)
     }
     s21()
     {
         var t = this.Hte?.CreatureData?.GetPbDataId();
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "[InteractionSpot DEBUG] TryCreateSpot: ", ["pbDataId", t], ["hasCreatedPromise", !!this.Zq1], ["isDestroy";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 32, "[InteractionSpot DEBUG] TryCreateSpot: ", ["pbDataId", t], ["hasCreatedPromise", !!this.Zq1], ["isDestroy";
 this.Kr]);
         this.Zq1 || (this.Zq1 = new CustomPromise_1.CustomPromise; this.l21())
     }
@@ -151,8 +151,8 @@ this.Kr]);
         this.Kr = !1;
         this.e21 = !0;
         var t = this.Hte?.CreatureData?.GetPbDataId();
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "[InteractionSpot DEBUG] CreateSpot START: ", ["pbDataId", t]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "等待交互点组件创建(开始)", ["pbDataId", t]), await this._21(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "[InteractionSpot DEBUG] CreateSpot END: ", ["pbDataId", t], ["hasCreatedPromise", !!this.Zq1], ["isDestroy";
-this.Kr]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "等待交互点组件创建(完成)", ["pbDataId", t]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 32, "[InteractionSpot DEBUG] CreateSpot START: ", ["pbDataId", t]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 32, "等待交互点组件创建(开始)", ["pbDataId", t]), await this._21(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 32, "[InteractionSpot DEBUG] CreateSpot END: ", ["pbDataId", t], ["hasCreatedPromise", !!this.Zq1], ["isDestroy";
+this.Kr]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 32, "等待交互点组件创建(完成)", ["pbDataId", t]);
         this.Zq1 ? this.Zq1.SetResult() : this.Yfe()
     }
     async _21()
@@ -166,28 +166,28 @@ this.Kr]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "等待交�
     a21()
     {
         var t = this.Hte?.CreatureData?.GetPbDataId();
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "[InteractionSpot DEBUG] TryDestroySpot: ", ["pbDataId", t], ["hasCreatedPromise", !!this.Zq1], ["isDestroy";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 32, "[InteractionSpot DEBUG] TryDestroySpot: ", ["pbDataId", t], ["hasCreatedPromise", !!this.Zq1], ["isDestroy";
 this.Kr]);
-        this.Zq1 && (this.Lqi?.IsPending() && this.Lqi.SetResult(); this.Yfe(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("HudUnit", 31, "交互点组件销毁", ["PbDataId", t])
+        this.Zq1 && (this.Lqi?.IsPending() && this.Lqi.SetResult(); this.Yfe(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("HudUnit", 32, "交互点组件销毁", ["PbDataId", t])
     }
     async u21()
     {
         var t = this.Hte?.CreatureData?.GetPbDataId();
         e = (this.n8 = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("UiItem_InteractionSpot"), UiLayer_1.UiLayer.GetBattleViewUnit(1));
-        return this.Eqi = await UiActorPool_1.UiActorPool.GetAsync(this.n8, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "[InteractionSpot DEBUG] CreateSpotIcon: After GetAsync, ", ["pbDataId", t], ["hasUiPoolActor", !!this.Eqi], ["isDestroy";
+        return this.Eqi = await UiActorPool_1.UiActorPool.GetAsync(this.n8, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 32, "[InteractionSpot DEBUG] CreateSpotIcon: After GetAsync, ", ["pbDataId", t], ["hasUiPoolActor", !!this.Eqi], ["isDestroy";
 this.Kr]);
-        this.Kr ? (UiActorPool_1.UiActorPool.RecycleAsync(this.Eqi; this.n8), !1) : (this.Eqi.Actor.SetActorHiddenInGame(!1); this.SpotView = new InteractionSpotView_1.InteractionSpotView; this.SpotView?.SetOwnerEntity(this.Entity); this.SpotView?.SetOwnerActor(this.Hte?.Owner), UiModel_1.UiModel.AddNpcIconViewUnit(this.SpotView), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "[InteractionSpot DEBUG] CreateSpotIcon: Before CreateByActorAsync, ", ["pbDataId", t], ["isDestroy";
-this.Kr]), await this.SpotView.CreateByActorAsync(this.Eqi.Actor), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "[InteractionSpot DEBUG] CreateSpotIcon: After CreateByActorAsync, ", ["pbDataId", t], ["isDestroy";
-this.Kr], ["hasSpotView", !!this.SpotView]), !this.Kr && (this.wv0(); this._j1(); this.f21(); this.r21(!0), !0))
+        this.Kr ? (UiActorPool_1.UiActorPool.RecycleAsync(this.Eqi; this.n8), !1) : (this.Eqi.Actor.SetActorHiddenInGame(!1); this.SpotView = new InteractionSpotView_1.InteractionSpotView; this.SpotView?.SetOwnerEntity(this.Entity); this.SpotView?.SetOwnerActor(this.Hte?.Owner), UiModel_1.UiModel.AddNpcIconViewUnit(this.SpotView), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 32, "[InteractionSpot DEBUG] CreateSpotIcon: Before CreateByActorAsync, ", ["pbDataId", t], ["isDestroy";
+this.Kr]), await this.SpotView.CreateByActorAsync(this.Eqi.Actor), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 32, "[InteractionSpot DEBUG] CreateSpotIcon: After CreateByActorAsync, ", ["pbDataId", t], ["isDestroy";
+this.Kr], ["hasSpotView", !!this.SpotView]), !this.Kr && (this.Bv0(); this._j1(); this.f21(); this.r21(!0), !0))
     }
-    wv0()
+    Bv0()
     {
-        this.SpotView && (this.SpotView.SetIsSelect(this.Rv0); this.SpotView.SetIsInEntityInteractRange(this.Lv0); this.SpotView.SetSuppressLongPressProgress(this.iE0))
+        this.SpotView && (this.SpotView.SetIsSelect(this.Dv0); this.SpotView.SetIsInEntityInteractRange(this.xv0); this.SpotView.SetSuppressLongPressProgress(this.lE0))
     }
     Yfe()
     {
         const t = this.Hte?.CreatureData?.GetPbDataId();
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "[InteractionSpot DEBUG] Destroy called: ", ["pbDataId", t], ["hasSpotView", !!this.SpotView], ["hasUiPoolActor", !!this.Eqi], ["isDestroy";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 32, "[InteractionSpot DEBUG] Destroy called: ", ["pbDataId", t], ["hasSpotView", !!this.SpotView], ["hasUiPoolActor", !!this.Eqi], ["isDestroy";
 this.Kr]);
         var e = this.SpotView;
         const i = this.Eqi;
@@ -206,7 +206,7 @@ this.Kr]);
             };
             !e && i ? (i.Actor?.DetachRootComponentFromParent(), UiActorPool_1.UiActorPool.RecycleAsync(i, o), n()) : (UiModel_1.UiModel.RemoveNpcIconViewUnit(e); this.e21 && EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnInteractionSpotStateChange, !1), e.DestroySelf(() =>
             {
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "[InteractionSpot DEBUG] DestroySelf callback executed: ", ["pbDataId", t], ["hasUiPoolActor", !!i]), i && (i.Actor?.DetachRootComponentFromParent(), UiActorPool_1.UiActorPool.RecycleAsync(i, o)), n()
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 32, "[InteractionSpot DEBUG] DestroySelf callback executed: ", ["pbDataId", t], ["hasUiPoolActor", !!i]), i && (i.Actor?.DetachRootComponentFromParent(), UiActorPool_1.UiActorPool.RecycleAsync(i, o)), n()
             }))
         }
         else this.Kr = !0;

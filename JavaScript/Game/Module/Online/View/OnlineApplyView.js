@@ -52,7 +52,7 @@ this.uHe]]
         this.pNi = this.GetSprite(6);
         this.RefreshView();
         this.sPa();
-        this.wA0()
+        this.sU0()
     }
     OnTick(e)
     {
@@ -81,7 +81,7 @@ this.uHe]]
         var e;
         ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() ? (e = "" !== ModelManager_1.ModelManager.OnlineModel.CurrentApply.ThirdOnlineId; this.GetItem(15)?.SetUIActive(!e)) : this.GetItem(15)?.SetUIActive(!1)
     }
-    wA0()
+    sU0()
     {
         var e;
         ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() ? (e = "" !== ModelManager_1.ModelManager.OnlineModel.CurrentApply.ThirdOnlineId; this.GetItem(16)?.SetUIActive(e), e && (e = ModelManager_1.ModelManager.OnlineModel.CurrentApply.ThirdOnlineId; this.GetText(17)?.SetText(e)); e = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyLogoTexturePath("40"); this.SetTextureByPath(e; this.GetTexture(18)); e = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyTextColor(0); this.GetText(17)?.SetColor(UE.Color.FromHex(e))) : this.GetItem(16)?.SetUIActive(!1)

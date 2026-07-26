@@ -39,7 +39,7 @@ class AiWeaponModel extends ModelBase_1.ModelBase
     {
         var t = t.GetComponent(0).GetPbModelConfig();
         o = this.GetStaticWeaponModelConfigs(e, t.ModelId);
-        return o || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 57, "Ai改变武器失败,原因Config配置错误", ["Char", t.ModelId], ["Item config id", e]), o
+        return o || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 58, "Ai改变武器失败,原因Config配置错误", ["Char", t.ModelId], ["Item config id", e]), o
     }
     HasWeaponConfig(e, t)
     {

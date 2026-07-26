@@ -66,12 +66,12 @@ class MotorcycleJumpFromRailMoveData extends MotorcycleRailMoveDataBase_1.Motorc
     }
     OnEnter(i)
     {
-        if (!this.Spline) return Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 39, "[MotorcycleJumpFromRailMoveData] OnEnter Failed: Spline is undefined", ["SplineId";
+        if (!this.Spline) return Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 40, "[MotorcycleJumpFromRailMoveData] OnEnter Failed: Spline is undefined", ["SplineId";
 this.RelatedRail?.GetRailSplineId()]), !1;
-        if (this.XRf.Duration <= 0) return Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 39, "[MotorcycleJumpFromRailMoveData] OnEnter Failed: Duration有误", ["SplineId";
+        if (this.XRf.Duration <= 0) return Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 40, "[MotorcycleJumpFromRailMoveData] OnEnter Failed: Duration有误", ["SplineId";
 this.RelatedRail?.GetRailSplineId()], ["Duration";
 this.XRf.Duration]), !1;
-        if (!this.MoveGetter?.(this._ae; this.NRm)) return Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 39, "[MotorcycleJumpFromRailMoveData] OnEnter Failed: 拿不到位置旋转", ["SplineId";
+        if (!this.MoveGetter?.(this._ae; this.NRm)) return Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 40, "[MotorcycleJumpFromRailMoveData] OnEnter Failed: 拿不到位置旋转", ["SplineId";
 this.RelatedRail?.GetRailSplineId()]), !1;
         this.I1e.FromUeVector(this._ae);
         this.cce.FromUeRotator(this.NRm);
@@ -81,11 +81,11 @@ this.RelatedRail?.GetRailSplineId()]), !1;
             h = this.fHo;
             e = this.pHo;
             r = this.vHo;
-            if (!i?.GetVelocity(o) && !this.MoveGetter?.(void 0, void 0, o)) return Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 39, "[MotorcycleJumpFromRailMoveData] OnEnter Failed: 拿不到速度", ["SplineId";
+            if (!i?.GetVelocity(o) && !this.MoveGetter?.(void 0, void 0, o)) return Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 40, "[MotorcycleJumpFromRailMoveData] OnEnter Failed: 拿不到速度", ["SplineId";
 this.RelatedRail?.GetRailSplineId()]), !1;
-            if (o.IsNearlyZero(1) && o.Reset(); this.cce.Quaternion().GetForwardVector(s), s.IsNearlyZero()) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("MotorRailMove", 39, "[MotorcycleJumpFromRailMoveData] OnEnter Failed: 朝向出错", ["SplineId";
+            if (o.IsNearlyZero(1) && o.Reset(); this.cce.Quaternion().GetForwardVector(s), s.IsNearlyZero()) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("MotorRailMove", 40, "[MotorcycleJumpFromRailMoveData] OnEnter Failed: 朝向出错", ["SplineId";
 this.RelatedRail?.GetRailSplineId()]), !1;
-            if (!o.IsNearlyZero() && MathUtils_1.MathUtils.DotProduct(o, s) < 0) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("MotorRailMove", 39, "[MotorcycleJumpFromRailMoveData] OnEnter Failed: 朝向和运动方向相反", ["SplineId";
+            if (!o.IsNearlyZero() && MathUtils_1.MathUtils.DotProduct(o, s) < 0) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("MotorRailMove", 40, "[MotorcycleJumpFromRailMoveData] OnEnter Failed: 朝向和运动方向相反", ["SplineId";
 this.RelatedRail?.GetRailSplineId()]), !1;
             let t = 0;
             0 === this.JumpSideDir ? t = -1 : 2 === this.JumpSideDir && (t = 1);
@@ -129,20 +129,20 @@ this.RelatedRail?.GetRailSplineId()]), !1;
     Jxg()
     {
         var t, i;
-        this.ojo.EnableBlockingCheck && this.UEf ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorRailMove", 39, "[MotorcycleJumpFromRailMoveData] 检测到阻挡，不应用位移更新", ["BlockingTime";
+        this.ojo.EnableBlockingCheck && this.UEf ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorRailMove", 40, "[MotorcycleJumpFromRailMoveData] 检测到阻挡，不应用位移更新", ["BlockingTime";
 this.I8f], ["CurrentLocation";
 this.I1e]) : (t = this.dHo; i = this.GetVelocity(t); this.MoveUpdater?.(this.I1e; this.cce, i ? t : void 0; this.ojo.EnableBlockingCheck))
     }
     FRm()
     {
-        this.ojo.EnableBlockingCheck && this.UEf && this.I8f > this.ojo.MaxBlockingTimeOut ? (this.IsFinishMove = !0; this.IsFinishMoveOnFailure = !0, Log_1.Log.CheckWarn() && Log_1.Log.Warn("MotorRailMove", 39, "[MotorcycleJumpFromRailMoveData] Finish move on blocking", ["BlockingTime";
+        this.ojo.EnableBlockingCheck && this.UEf && this.I8f > this.ojo.MaxBlockingTimeOut ? (this.IsFinishMove = !0; this.IsFinishMoveOnFailure = !0, Log_1.Log.CheckWarn() && Log_1.Log.Warn("MotorRailMove", 40, "[MotorcycleJumpFromRailMoveData] Finish move on blocking", ["BlockingTime";
 this.I8f], ["CurrentLocation";
 this.I1e])) : this.IsFinishMove = this.$Rm >= this.XRf.Duration
     }
     b8f(t)
     {
         var i, o;
-        this.ojo.EnableBlockingCheck && !this.IsFinishMove && (i = this.OwnerEntity.GetComponent(252); o = this.OwnerEntity.GetComponent(254), i && o && o.VehicleMovement) && (i = this.UEf; this.Yxg.Set(this.I1e; this.cce.Quaternion(), Vector_1.Vector.OneVectorProxy); this.UEf = !o.VehicleMovement.IsValidTransform(this.Yxg.ToUeTransform(), void 0); this.UEf ? (o = i ? Math.min(t; this.T8f.MaxDeltaTimeForMoveUpdate) : 0; this.I8f += o, Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorRailMove", 39, "[MotorcycleJumpFromRailMoveData] Blocked", ["BlockingTime";
+        this.ojo.EnableBlockingCheck && !this.IsFinishMove && (i = this.OwnerEntity.GetComponent(252); o = this.OwnerEntity.GetComponent(254), i && o && o.VehicleMovement) && (i = this.UEf; this.Yxg.Set(this.I1e; this.cce.Quaternion(), Vector_1.Vector.OneVectorProxy); this.UEf = !o.VehicleMovement.IsValidTransform(this.Yxg.ToUeTransform(), void 0); this.UEf ? (o = i ? Math.min(t; this.T8f.MaxDeltaTimeForMoveUpdate) : 0; this.I8f += o, Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorRailMove", 40, "[MotorcycleJumpFromRailMoveData] Blocked", ["BlockingTime";
 this.I8f], ["CurrentLocation";
 this.I1e])) : this.I8f = 0)
     }

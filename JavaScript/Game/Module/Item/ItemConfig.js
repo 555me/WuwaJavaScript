@@ -30,7 +30,7 @@ class ItemConfig extends ConfigBase_1.ConfigBase
     {
         var i = SpecialItemById_1.configSpecialItemById.GetConfig(e);
         if (i) return i;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Item", 37, "获取特殊物品配置错误", ["specialItemId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Item", 38, "获取特殊物品配置错误", ["specialItemId", e])
     }
     GetMainTypeConfig(e)
     {

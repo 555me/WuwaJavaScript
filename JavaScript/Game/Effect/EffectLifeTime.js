@@ -41,7 +41,7 @@ class EffectLifeTime
         {
             this.qge = void 0;
             this.Rge?.GetHandle()?.SetTimeScale(1);
-            this.SetTimeScale(1), EffectEnvironment_1.EffectEnvironment.UseLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 36, "特效框架：特效设置TimeScale为极小值，没有及时置回，造成泄漏", ["句柄Id";
+            this.SetTimeScale(1), EffectEnvironment_1.EffectEnvironment.UseLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 37, "特效框架：特效设置TimeScale为极小值，没有及时置回，造成泄漏", ["句柄Id";
 this.Rge?.GetHandle()?.Id], ["Path";
 this.Rge?.GetHandle()?.Path], ["CreateReason";
 this.Rge?.GetHandle()?.CreateReason])
@@ -94,10 +94,10 @@ this.Rge?.GetHandle()?.CreateReason])
     }
     SetLifeCycle(i)
     {
-        Info_1.Info.IsGameRunning() && (this.Bge && (this.IsLoop || Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 36, "特效框架：SetLifeCycle时非循环特效仍然存在上一次的生命周期计时器，可能之前已经泄漏，或者不正确使用多次设置生命周期", ["句柄Id";
+        Info_1.Info.IsGameRunning() && (this.Bge && (this.IsLoop || Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 37, "特效框架：SetLifeCycle时非循环特效仍然存在上一次的生命周期计时器，可能之前已经泄漏，或者不正确使用多次设置生命周期", ["句柄Id";
 this.Rge?.GetHandle()?.Id], ["Path";
 this.Rge?.GetHandle()?.Path], ["TimerHandler";
-this.Bge.Id]), TimerSystem_1.TimerSystem.Remove(this.Bge); this.Bge = void 0); i = i * TimeUtil_1.TimeUtil.InverseMillisecond; this.Bge = this.Oge(i), EffectEnvironment_1.EffectEnvironment.UseLog) && Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 36, "特效框架：设置生命周期计时器", ["句柄Id";
+this.Bge.Id]), TimerSystem_1.TimerSystem.Remove(this.Bge); this.Bge = void 0); i = i * TimeUtil_1.TimeUtil.InverseMillisecond; this.Bge = this.Oge(i), EffectEnvironment_1.EffectEnvironment.UseLog) && Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 37, "特效框架：设置生命周期计时器", ["句柄Id";
 this.Rge?.GetHandle()?.Id], ["Path";
 this.Rge?.GetHandle()?.Path], ["TimerHandle";
 this.Bge?.Id], ["LifeTime", i])
@@ -109,14 +109,14 @@ this.Bge?.Id], ["LifeTime", i])
     UpdateLifeCycle(i)
     {
         var t, e;
-        Info_1.Info.IsGameRunning() && (this.Bge ? (t = this.Bge.Id, TimerSystem_1.TimerSystem.Remove(this.Bge); this.Bge = void 0; e = i * TimeUtil_1.TimeUtil.InverseMillisecond; this.Bge = this.Oge(e), EffectEnvironment_1.EffectEnvironment.UseLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 36, "特效框架：更新生命周期计时器", ["句柄Id";
+        Info_1.Info.IsGameRunning() && (this.Bge ? (t = this.Bge.Id, TimerSystem_1.TimerSystem.Remove(this.Bge); this.Bge = void 0; e = i * TimeUtil_1.TimeUtil.InverseMillisecond; this.Bge = this.Oge(e), EffectEnvironment_1.EffectEnvironment.UseLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 37, "特效框架：更新生命周期计时器", ["句柄Id";
 this.Rge?.GetHandle()?.Id], ["Path";
 this.Rge?.GetHandle()?.Path], ["OldTimerHandle", t], ["TimerHandle";
 this.Bge?.Id], ["LifeTime", e])) : this.SetLifeCycle(i))
     }
     SetTimeScale(i)
     {
-        this.bge !== i && (this.bge = i, EffectEnvironment_1.EffectEnvironment.UseLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 36, "特效框架:LifeTime SetTimeScale", ["句柄Id";
+        this.bge !== i && (this.bge = i, EffectEnvironment_1.EffectEnvironment.UseLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 37, "特效框架:LifeTime SetTimeScale", ["句柄Id";
 this.Rge.GetHandle()?.Id], ["Path";
 this.Rge.GetHandle()?.Path], ["timeScale", i]); this.Bge) && (0 < i ? (TimerSystem_1.TimerSystem.IsPause(this.Bge) && TimerSystem_1.TimerSystem.Resume(this.Bge), TimerSystem_1.TimerSystem.ChangeDilation(this.Bge, i)) : TimerSystem_1.TimerSystem.IsPause(this.Bge) || TimerSystem_1.TimerSystem.Pause(this.Bge))
     }

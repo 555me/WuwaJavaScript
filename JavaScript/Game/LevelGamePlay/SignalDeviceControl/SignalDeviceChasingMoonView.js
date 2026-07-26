@@ -67,7 +67,7 @@ class SignalDeviceChasingMoonView extends UiViewBase_1.UiViewBase
         this.FAe = (e, i, t, n, s) =>
         {
             var o, r;
-            this.UPe(e, i, t, n, s), e ? (this.Lo[n].Color === IAction_1.EPieceColorType.White && (e = (t ? this.EPe : this.pPe).GetRootItem(); e = LguiUtil_1.LguiUtil.CopyItem(e; this.yPe[n]); o = t ? SignalLineItem_1.LinkingLineItem.Create(4) : SignalLineItem_1.LinkingLineItem.Create(3); r = ModelManager_1.ModelManager.SignalDeviceModel.NeighboringType(i, n); this.IPe[n].SetLineData(e, o, r, i, t)); this.Lo[i].Color === IAction_1.EPieceColorType.White && (e = this.IPe[i].FromIndex; o = this.IPe[i].IsFromDot, Math.abs(e - n) === 2 * SignalDeviceModel_1.ROWNUM || 2 === Math.abs(e - n) ? (r = (o || s ? this.EPe : this.pPe).GetRootItem(); t = LguiUtil_1.LguiUtil.CopyItem(r; this.yPe[i]); r = SignalLineItem_1.LinkingLineItem.Create(4); this.IPe[i].ResetStraightLineData(t, r, n)) : Math.abs(e - n) === SignalDeviceModel_1.ROWNUM - 1 || Math.abs(e - n) === SignalDeviceModel_1.ROWNUM + 1 ? (r = ((t = o || s) ? this.APe(e, o, i, n, s) ? this.vPe : this.MPe : this.fPe).GetRootItem(); r = LguiUtil_1.LguiUtil.CopyItem(r; this.yPe[i]); t = t ? this.APe(e, o, i, n, s) ? SignalLineItem_1.LinkingLineItem.Create(0) : SignalLineItem_1.LinkingLineItem.Create(1) : SignalLineItem_1.LinkingLineItem.Create(2); this.IPe[i].ResetCornerLineData(r, t, i, n, s)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Temp", 35, "OnSignalDeviceLinking From Error", ["from", i], ["beforeIndex", e], ["to", n]))) : (this.IPe[i].ClearLineData(); this.Lo[n].Color === IAction_1.EPieceColorType.White && this.IPe[n].SetLineHalf())
+            this.UPe(e, i, t, n, s), e ? (this.Lo[n].Color === IAction_1.EPieceColorType.White && (e = (t ? this.EPe : this.pPe).GetRootItem(); e = LguiUtil_1.LguiUtil.CopyItem(e; this.yPe[n]); o = t ? SignalLineItem_1.LinkingLineItem.Create(4) : SignalLineItem_1.LinkingLineItem.Create(3); r = ModelManager_1.ModelManager.SignalDeviceModel.NeighboringType(i, n); this.IPe[n].SetLineData(e, o, r, i, t)); this.Lo[i].Color === IAction_1.EPieceColorType.White && (e = this.IPe[i].FromIndex; o = this.IPe[i].IsFromDot, Math.abs(e - n) === 2 * SignalDeviceModel_1.ROWNUM || 2 === Math.abs(e - n) ? (r = (o || s ? this.EPe : this.pPe).GetRootItem(); t = LguiUtil_1.LguiUtil.CopyItem(r; this.yPe[i]); r = SignalLineItem_1.LinkingLineItem.Create(4); this.IPe[i].ResetStraightLineData(t, r, n)) : Math.abs(e - n) === SignalDeviceModel_1.ROWNUM - 1 || Math.abs(e - n) === SignalDeviceModel_1.ROWNUM + 1 ? (r = ((t = o || s) ? this.APe(e, o, i, n, s) ? this.vPe : this.MPe : this.fPe).GetRootItem(); r = LguiUtil_1.LguiUtil.CopyItem(r; this.yPe[i]); t = t ? this.APe(e, o, i, n, s) ? SignalLineItem_1.LinkingLineItem.Create(0) : SignalLineItem_1.LinkingLineItem.Create(1) : SignalLineItem_1.LinkingLineItem.Create(2); this.IPe[i].ResetCornerLineData(r, t, i, n, s)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Temp", 36, "OnSignalDeviceLinking From Error", ["from", i], ["beforeIndex", e], ["to", n]))) : (this.IPe[i].ClearLineData(); this.Lo[n].Color === IAction_1.EPieceColorType.White && this.IPe[n].SetLineHalf())
         };
         this.UPe = (e, i, t, n, s) =>
         {
@@ -139,7 +139,7 @@ this.vPe.CreateThenShowByResourceIdAsync("UiItem_LinkLineDCM")])
             this.GetText(4).SetText(ConfigManager_1.ConfigManager.TextConfig.GetTextById("SignalDeviceDescriptionText") ?? "???");
             this.GetText(7).SetText(ConfigManager_1.ConfigManager.TextConfig.GetTextById("SignalDeviceResetText") ?? "???")
         }
-        else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 35, "配置格子数不对")
+        else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 36, "配置格子数不对")
     }
     OnBeforeDestroy()
     {
@@ -153,7 +153,7 @@ this.vPe.CreateThenShowByResourceIdAsync("UiItem_LinkLineDCM")])
     }
     APe(e, i, t, n, s)
     {
-        return i ? Math.abs(t - e) === SignalDeviceModel_1.ROWNUM ? (t - e) * (n - t) == -SignalDeviceModel_1.ROWNUM : 1 === Math.abs(t - e) ? (t - e) * (n - t) === SignalDeviceModel_1.ROWNUM : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Temp", 35, "IsCornerLeftOrRight Error"), !1) : s ? 1 === Math.abs(t - e) ? (t - e) * (n - t) == -SignalDeviceModel_1.ROWNUM : Math.abs(t - e) === SignalDeviceModel_1.ROWNUM ? (t - e) * (n - t) === SignalDeviceModel_1.ROWNUM : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Temp", 35, "IsCornerLeftOrRight Error"), !1) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Temp", 35, "IsCornerLeftOrRight no dot"), !1)
+        return i ? Math.abs(t - e) === SignalDeviceModel_1.ROWNUM ? (t - e) * (n - t) == -SignalDeviceModel_1.ROWNUM : 1 === Math.abs(t - e) ? (t - e) * (n - t) === SignalDeviceModel_1.ROWNUM : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Temp", 36, "IsCornerLeftOrRight Error"), !1) : s ? 1 === Math.abs(t - e) ? (t - e) * (n - t) == -SignalDeviceModel_1.ROWNUM : Math.abs(t - e) === SignalDeviceModel_1.ROWNUM ? (t - e) * (n - t) === SignalDeviceModel_1.ROWNUM : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Temp", 36, "IsCornerLeftOrRight Error"), !1) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Temp", 36, "IsCornerLeftOrRight no dot"), !1)
     }
     async xPe(e)
     {

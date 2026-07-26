@@ -75,21 +75,21 @@ this.RZt.Id]), !1)
     xZt()
     {
         var i;
-        return this.OQt ? this.OQt.GetRootItem() && this.OQt.GetActive() ? (i = this.PZt, !!this.HRv() || !(!this.Rwm() && (this.fvm(i.GuideMarkName, i.GuideMarkNameForShow) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "聚焦引导索引完成[GuideMark]"), 0) : this.gvm(i.ExtraParam) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "聚焦引导索引完成[ExtraParam]"), 0) : !this.Cvm(i.HookName, i.HookNameForShow) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "聚焦引导索引完成[HookName]"), 0)))) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, `聚焦引导 ${this.RZt.Id} 依附界面还没打开, 打开后再来`), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, `聚焦引导 ${this.RZt.Id} AttachedUiComponentAction为空`), !1)
+        return this.OQt ? this.OQt.GetRootItem() && this.OQt.GetActive() ? (i = this.PZt, !!this.Eqv() || !(!this.Rwm() && (this.fvm(i.GuideMarkName, i.GuideMarkNameForShow) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "聚焦引导索引完成[GuideMark]"), 0) : this.gvm(i.ExtraParam) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "聚焦引导索引完成[ExtraParam]"), 0) : !this.Cvm(i.HookName, i.HookNameForShow) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "聚焦引导索引完成[HookName]"), 0)))) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, `聚焦引导 ${this.RZt.Id} 依附界面还没打开, 打开后再来`), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, `聚焦引导 ${this.RZt.Id} AttachedUiComponentAction为空`), !1)
     }
     Rwm()
     {
         var i = this.RZt;
         e = this.PZt.MultiGuideBox;
         if (!e || 0 === e.length) return !1;
-        if (!this.mvm) return Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 74, "未挂载UiGuideMark组件", ["步骤Id", i.Id]), !1;
-        if (0 !== this.mvm.Type) return Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 74, "UiGuideMark组件类型错误, 应为Parent, 请检查预制体", ["步骤Id", i.Id]), !1;
-        if (0 === this.mvm.Children.Num()) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 74, "UiGuideMark组件下节点列表为空@2,这可能是对应节点还未生成", ["步骤Id", i.Id]), !1;
+        if (!this.mvm) return Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 75, "未挂载UiGuideMark组件", ["步骤Id", i.Id]), !1;
+        if (0 !== this.mvm.Type) return Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 75, "UiGuideMark组件类型错误, 应为Parent, 请检查预制体", ["步骤Id", i.Id]), !1;
+        if (0 === this.mvm.Children.Num()) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 75, "UiGuideMark组件下节点列表为空@2,这可能是对应节点还未生成", ["步骤Id", i.Id]), !1;
         var t = [];
         for (const r of e)
         {
             var s = this.mvm.Children.Get(r);
-            if (!s || !s.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 74, "UiGuideMark组件下未找到指定名称的节点", ["步骤Id", i.Id], ["节点名称", r]), !1;
+            if (!s || !s.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 75, "UiGuideMark组件下未找到指定名称的节点", ["步骤Id", i.Id], ["节点名称", r]), !1;
             s = s.GetUIItem();
             if (!s) return !1;
             t.push(s)
@@ -101,16 +101,16 @@ this.RZt.Id]), !1)
         var t = this.RZt;
         let s = e;
         if (!i) return !1;
-        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, "寻找聚焦目标 [GuideMark]", ["步骤Id", t.Id], ["GuideMarkName", i], ["GuideMarkNameForShow", s]); s = s || i, !this.mvm) return Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 74, "未挂载UiGuideMark组件, 尝试其他方式获取聚焦控件", ["步骤Id", t.Id]), !1;
-        if (0 !== this.mvm.Type) return Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 74, "UiGuideMark组件类型错误, 应为Parent, 请检查预制体", ["步骤Id", t.Id]), !1;
-        if (0 === this.mvm.Children.Num()) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 74, "UiGuideMark组件下节点列表为空@1,这可能是对应节点还未生成", ["步骤Id", t.Id]), !1;
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 16, "寻找聚焦目标 [GuideMark]", ["步骤Id", t.Id], ["GuideMarkName", i], ["GuideMarkNameForShow", s]); s = s || i, !this.mvm) return Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 75, "未挂载UiGuideMark组件, 尝试其他方式获取聚焦控件", ["步骤Id", t.Id]), !1;
+        if (0 !== this.mvm.Type) return Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 75, "UiGuideMark组件类型错误, 应为Parent, 请检查预制体", ["步骤Id", t.Id]), !1;
+        if (0 === this.mvm.Children.Num()) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 75, "UiGuideMark组件下节点列表为空@1,这可能是对应节点还未生成", ["步骤Id", t.Id]), !1;
         e = this.mvm.Children.Get(i);
-        if (!e || !e.IsValid()) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 95, "UiGuideMark索引-没找到对应目标或目标无效,这可能是对应节点还未生成", ["步骤Id", t.Id], ["要寻找的Mark名字", i]), !1;
+        if (!e || !e.IsValid()) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 96, "UiGuideMark索引-没找到对应目标或目标无效,这可能是对应节点还未生成", ["步骤Id", t.Id], ["要寻找的Mark名字", i]), !1;
         i = e.GetUIItem();
-        if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 95, "UiGuideMark索引-目标无效@2", ["步骤Id", t.Id]), !1;
+        if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 96, "UiGuideMark索引-目标无效@2", ["步骤Id", t.Id]), !1;
         t.ViewData.SetAttachedUiItem(i);
         e = this.mvm.Children.Get(s);
-        return e && e.IsValid() ? (i = e.GetUIItem()) ? (t.ViewData.SetAttachedUiItemForShow(i), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 95, "UiGuideMark索引-目标无效@4", ["步骤Id", t.Id]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 95, "UiGuideMark索引-目标无效@3", ["步骤Id", t.Id]), !1)
+        return e && e.IsValid() ? (i = e.GetUIItem()) ? (t.ViewData.SetAttachedUiItemForShow(i), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 96, "UiGuideMark索引-目标无效@4", ["步骤Id", t.Id]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 96, "UiGuideMark索引-目标无效@3", ["步骤Id", t.Id]), !1)
     }
     gvm(i)
     {
@@ -128,7 +128,7 @@ this.UZt], ["引导组id", t.OwnerGroup.Id], ["聚焦引导Id", t.Id], ["出错�
 this.AZt], ["引导应该依附的界面";
 this.UZt], ["引导组id", t.OwnerGroup.Id], ["聚焦引导Id", t.Id], ["出错的挂点名称", i]), !1)
     }
-    HRv()
+    Eqv()
     {
         var i;
         return !!GuideTestUtil_1.GuideTestUtil.CheckIsGmTest(this.PZt) && ((i = GuideTestUtil_1.GuideTestUtil.GuideTestParams).HookName ? (GuideTestUtil_1.GuideTestUtil.Debug("聚焦引导GM测试模式, 通过HookName挂点:" + i.HookName); this.Cvm(i.HookName, i.HookNameForShow)) : i.MarkName ? (GuideTestUtil_1.GuideTestUtil.Debug("聚焦引导GM测试模式, 通过GuideMarkName挂点:" + i.MarkName); this.fvm(i.MarkName, i.MarkNameForShow)) : !!(i.ExtraParams && 0 < i.ExtraParams.length) && (GuideTestUtil_1.GuideTestUtil.Debug("聚焦引导GM测试模式, 通过ExtraParam挂点:" + i.ExtraParams.join(",")); this.gvm(i.ExtraParams)))

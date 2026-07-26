@@ -57,12 +57,12 @@ class BattleLogicController extends ControllerBase_1.ControllerBase
                 case Protocol_1.Aki.Protocol.JEs.Proto_Init:
             }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("World", 19, "[CreatureController.EntityLivingStatusNotify] EntityLivingStatusNotify失败, Entity无效或不存在。", ["CreatureDataId", t.s5n])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("World", 20, "[CreatureController.EntityLivingStatusNotify] EntityLivingStatusNotify失败, Entity无效或不存在。", ["CreatureDataId", t.s5n])
     }
     static OnEntityLivingStatusNotify(t)
     {
         var e = ModelManager_1.ModelManager.CreatureModel.GetEntity(MathUtils_1.MathUtils.LongToNumber(t.s5n));
-        e?.Valid && e.Entity ? this.ExecuteEntityLivingStatus(e.Entity, t) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 19, "[CreatureController.EntityLivingStatusNotify] EntityLivingStatusNotify失败, Entity无效或不存在。", ["CreatureDataId", t.s5n])
+        e?.Valid && e.Entity ? this.ExecuteEntityLivingStatus(e.Entity, t) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 20, "[CreatureController.EntityLivingStatusNotify] EntityLivingStatusNotify失败, Entity无效或不存在。", ["CreatureDataId", t.s5n])
     }
     static d0r(t)
     {

@@ -40,6 +40,10 @@ class TowerDefencePhantom
     {
         return this.skillgroup()
     }
+    get BuffApplyPlan()
+    {
+        return this.buffapplyplan()
+    }
     get ActivityId()
     {
         return this.activityid()
@@ -92,9 +96,14 @@ class TowerDefencePhantom
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    activityid()
+    buffapplyplan()
     {
         var t = this.J7.__offset(this.z7, 18);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    activityid()
+    {
+        var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }

@@ -29,7 +29,8 @@ uiPopFrameViewCtorMap = {
     13: ["UiView_CatapultStoryPopupB", PopupTypeBigItem_1.PopupTypeBigItem],
     14: ["UiView_CatapultStoryPopupM", PopupTypeMiddleItem_1.PopupTypeMiddleItem],
     15: ["UiView_CatapultStoryPopupS", PopupTypeSmallItem_1.PopupTypeSmallItem],
-    16: ["UiView_PopupB", PopupTypeBigItem_1.PopupTypeBigItem]
+    16: ["UiView_PopupB", PopupTypeBigItem_1.PopupTypeBigItem],
+    17: ["UiView_PopupS", PopupTypeSmallItem_1.PopupTypeSmallItem]
 };
 class UiPopFrameViewRegisterCenter
 {

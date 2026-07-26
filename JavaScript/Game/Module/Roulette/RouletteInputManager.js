@@ -149,8 +149,8 @@ class RouletteInputTouch extends RouletteInputBase
         {
             var t = Global_1.Global.CharacterController;
             if (!t) return;
-            if (this.O0o < 0) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 37, "当前轮盘输入方式为触屏,未检测到对应触屏Id或初始位置"));
-            this.BeginPos = t.GetTouchPosition(this.O0o) ?? Vector2D_1.Vector2D.Create(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "[轮盘界面]触屏开启信息", ["TouchId";
+            if (this.O0o < 0) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 38, "当前轮盘输入方式为触屏,未检测到对应触屏Id或初始位置"));
+            this.BeginPos = t.GetTouchPosition(this.O0o) ?? Vector2D_1.Vector2D.Create(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 38, "[轮盘界面]触屏开启信息", ["TouchId";
 this.O0o], ["Pos";
 this.BeginPos])
         }

@@ -188,7 +188,7 @@ class EffectModelNiagaraSpec extends EffectSpec_1.EffectSpec
     bgl()
     {
         var t;
-        this.T0e?.IsValid() ? (this.T0e.SetVisibility(!0, !1); this.T0e.ResetOverrideParametersAndActivate(); this.EffectModel?.IgnoreMobileSimulationOptimize && UE.KuroEffectLibrary.SetNiagaraSimulationMinDeltaTime(this.T0e, -1); this.T0e.HasAnyEmittersComplete() && (this.T0e.SetAsset(void 0); this.T0e.SetAsset(this.L0e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("RenderEffect", 36, "彻底重启NiagaraComponent"); this.T0e.HasSkeletalMeshDataInterface() && UE.KuroRenderingRuntimeBPPluginBPLibrary.SetNiagaraSkeletalMeshComponentWithoutWarning(this.T0e, EffectModelNiagaraSpec.SkeletalMeshString; this.GetSkeletalMeshComp()), (t = this.Handle?.GetContext()) && EffectModelNiagaraSpec.IsNeedQualityBias(t.EntityId) && this.T0e.SetEmitterQualityLevelBias(EffectEnvironment_1.EffectEnvironment.EffectQualityBiasRemote); 0 === this.GetHandle().GetEffectType() ? this.T0e.SetRenderInBurst(!0) : this.T0e.SetRenderInBurst(!1); this.UpdateParameter(!0); this.opl && (this.opl.InitNiagaraComponent(this.T0e); this.opl = void 0); this.oWl()) : this.opl && (this.opl = void 0)
+        this.T0e?.IsValid() ? (this.T0e.SetVisibility(!0, !1); this.T0e.ResetOverrideParametersAndActivate(); this.EffectModel?.IgnoreMobileSimulationOptimize && UE.KuroEffectLibrary.SetNiagaraSimulationMinDeltaTime(this.T0e, -1); this.T0e.HasAnyEmittersComplete() && (this.T0e.SetAsset(void 0); this.T0e.SetAsset(this.L0e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("RenderEffect", 37, "彻底重启NiagaraComponent"); this.T0e.HasSkeletalMeshDataInterface() && UE.KuroRenderingRuntimeBPPluginBPLibrary.SetNiagaraSkeletalMeshComponentWithoutWarning(this.T0e, EffectModelNiagaraSpec.SkeletalMeshString; this.GetSkeletalMeshComp()), (t = this.Handle?.GetContext()) && EffectModelNiagaraSpec.IsNeedQualityBias(t.EntityId) && this.T0e.SetEmitterQualityLevelBias(EffectEnvironment_1.EffectEnvironment.EffectQualityBiasRemote); 0 === this.GetHandle().GetEffectType() ? this.T0e.SetRenderInBurst(!0) : this.T0e.SetRenderInBurst(!1); this.UpdateParameter(!0); this.opl && (this.opl.InitNiagaraComponent(this.T0e); this.opl = void 0); this.oWl()) : this.opl && (this.opl = void 0)
     }
     OnPreStop()
     {
@@ -237,7 +237,7 @@ class EffectModelNiagaraSpec extends EffectSpec_1.EffectSpec
     }
     DebugErrorNiagaraPauseCount()
     {
-        return this.T0e && this.T0e.IsPaused() !== this.R0e ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 36, "NiagaraPauseError", ["CachePaused";
+        return this.T0e && this.T0e.IsPaused() !== this.R0e ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 37, "NiagaraPauseError", ["CachePaused";
 this.R0e], ["UePause";
 this.T0e.IsPaused()], ["Path";
 this.Handle.Path]), 1) : 0
@@ -307,6 +307,6 @@ EffectModelNiagaraSpec.H0e = t =>
 EffectModelNiagaraSpec.Q0e = 0;
 EffectModelNiagaraSpec.W0e = (t, i) =>
 {
-    _a.Q0e++, EffectModelNiagaraSpec.K0e.has(t) && ((t = EffectModelNiagaraSpec.K0e.get(t)) && (t.R0e = i), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("RenderEffect", 36, "OnSystemPausedDelegate", ["Count", _a.Q0e])
+    _a.Q0e++, EffectModelNiagaraSpec.K0e.has(t) && ((t = EffectModelNiagaraSpec.K0e.get(t)) && (t.R0e = i), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("RenderEffect", 37, "OnSystemPausedDelegate", ["Count", _a.Q0e])
 };
 //# sourceMappingURL=EffectModelNiagaraSpec.js.map

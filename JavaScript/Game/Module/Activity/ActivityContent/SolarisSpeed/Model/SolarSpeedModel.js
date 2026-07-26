@@ -114,24 +114,24 @@ class SolarSpeedModel extends ModelBase_1.ModelBase
     {
         var t = this.UVa.GetLevelIdByInstanceId(e);
         if (void 0 !== t) return this.xVa.GetRankingById(t);
-        Log_1.Log.CheckError() && Log_1.Log.Error("SolarSpeed", 64, "不能通过instanceId找到levelId，策划检查配置", ["instanceId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("SolarSpeed", 65, "不能通过instanceId找到levelId，策划检查配置", ["instanceId", e])
     }
     GetHistoryHighScoreByInstanceId(e)
     {
         var t = this.UVa.GetLevelIdByInstanceId(e);
         if (void 0 !== t) return this.xVa.GetScoreById(t);
-        Log_1.Log.CheckError() && Log_1.Log.Error("SolarSpeed", 64, "不能通过instanceId找到levelId，策划检查配置", ["instanceId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("SolarSpeed", 65, "不能通过instanceId找到levelId，策划检查配置", ["instanceId", e])
     }
     GetHistoryLapRecordByInstanceId(e)
     {
         var t = this.UVa.GetLevelIdByInstanceId(e);
         if (void 0 !== t) return this.xVa.GetLapRecord(t);
-        Log_1.Log.CheckError() && Log_1.Log.Error("SolarSpeed", 64, "不能通过instanceId找到levelId，策划检查配置", ["instanceId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("SolarSpeed", 65, "不能通过instanceId找到levelId，策划检查配置", ["instanceId", e])
     }
     GetMedalPathByRank(e)
     {
         if (!(e < 1 || e > SolarSpeedDefine_1.medalTexPathMap.length)) return SolarSpeedDefine_1.medalTexPathMap[e - 1];
-        Log_1.Log.CheckWarn() && Log_1.Log.Warn("SolarSpeed", 64, "rank值超出奖牌资源索引范围", ["rank", e])
+        Log_1.Log.CheckWarn() && Log_1.Log.Warn("SolarSpeed", 65, "rank值超出奖牌资源索引范围", ["rank", e])
     }
     GetInstanceSubtitleTextIdByInstanceId(e)
     {

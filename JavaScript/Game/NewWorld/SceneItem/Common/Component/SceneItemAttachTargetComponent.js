@@ -1,14 +1,14 @@
 "use strict";
 var SceneItemAttachTargetComponent_1;
-__decorate = this && this.__decorate || function (t, e, n, i)
+__decorate = this && this.__decorate || function (t, e, i, n)
 {
-    var s;
-    a = arguments.length;
-    o = a < 3 ? e : null === i ? i = Object.getOwnPropertyDescriptor(e, n) : i;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) o = Reflect.decorate(t, e, n, i);
+    var a;
+    s = arguments.length;
+    h = s < 3 ? e : null === n ? n = Object.getOwnPropertyDescriptor(e, i) : n;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(t, e, i, n);
     else
-        for (var h = t.length - 1; 0 <= h; h--)(s = t[h]) && (o = (a < 3 ? s(o) : 3 < a ? s(e, n, o) : s(e, n)) || o);
-    return 3 < a && o && Object.defineProperty(e, n, o), o
+        for (var o = t.length - 1; 0 <= o; o--)(a = t[o]) && (h = (s < 3 ? a(h) : 3 < s ? a(e, i, h) : a(e, i)) || h);
+    return 3 < s && h && Object.defineProperty(e, i, h), h
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -19,7 +19,10 @@ const Log_1 = require("../../../../../Core/Common/Log");
 EntityComponent_1 = require("../../../../../Core/Entity/EntityComponent");
 RegisterComponent_1 = require("../../../../../Core/Entity/RegisterComponent");
 Vector_1 = require("../../../../../Core/Utils/Math/Vector");
+EventDefine_1 = require("../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../Common/Event/EventSystem");
+ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
+ModelManager_1 = require("../../../../Manager/ModelManager");
 SceneItemDynamicAttachTargetComponent_1 = require("./SceneItemDynamicAttachTargetComponent");
 let SceneItemAttachTargetComponent = SceneItemAttachTargetComponent_1 = class SceneItemAttachTargetComponent extends EntityComponent_1.EntityComponent
 {
@@ -32,7 +35,27 @@ let SceneItemAttachTargetComponent = SceneItemAttachTargetComponent_1 = class Sc
         this.rln = void 0;
         this.nln = void 0;
         this.Iln = void 0;
-        this.zOc = void 0
+        this.zOc = void 0;
+        this.Hte = void 0;
+        this.Gce = void 0;
+        this.bey = !1;
+        this.Pey = !1;
+        this.Aey = void 0;
+        this.Uey = () =>
+        {
+            this.Dey()
+        };
+        this.gi1 = () =>
+        {
+            this.Dey();
+            this.bey = !0
+        };
+        this.Ci1 = () =>
+        {
+            this.Dey();
+            var t = this.bey;
+            this.bey = !1, t || this.Pey || (t = this.xey())?.SplineEntityId && this.Aey === t.SplineEntityId && this.Bey()
+        }
     }
     static get Dependencies()
     {
@@ -41,7 +64,7 @@ let SceneItemAttachTargetComponent = SceneItemAttachTargetComponent_1 = class Sc
     OnInitData(t)
     {
         t = t.GetParam(SceneItemAttachTargetComponent_1)[0];
-        if (this.Lo = t; this.EIe = this.Entity.GetComponent(0); this.Lo?.AttachTarget)
+        if (this.Lo = t; this.EIe = this.Entity.GetComponent(0); this.Gey() || this.Lo?.AttachTarget)
         {
             switch (this.Iln = new SceneItemDynamicAttachTargetComponent_1.AttachParam; this.Lo.PosRule)
             {
@@ -80,7 +103,7 @@ let SceneItemAttachTargetComponent = SceneItemAttachTargetComponent_1 = class Sc
                     break;
                 case "Actor":
                     var e = this.Lo.AttachTarget.ActorRef.PathName.split(".");
-                    if (e.length < 3) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemAttachTargetComponent] Invalid ActorRefConfig", ["PbDataId:";
+                    if (e.length < 3) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemAttachTargetComponent] Invalid ActorRefConfig", ["PbDataId:";
 this.EIe?.GetPbDataId()]), !1;
                     this.nln = e[1] + "." + e[2]
             }
@@ -91,16 +114,59 @@ this.EIe?.GetPbDataId()]);
     }
     OnStart()
     {
-        return this.zOc = this.Entity.GetComponent(140), !!this.zOc || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[SceneItemAttachTargetComponent] Invalid DynamicAttachComp", ["PbDataId:";
+        return this.Hte = this.Entity.GetComponent(219);
+        this.Hte ? this.qey() && (this.Gce = this.Entity.GetComponent(143), !this.Gce) ? (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[SceneItemAttachTargetComponent] Invalid MoveComp", ["PbDataId:";
+this.EIe?.GetPbDataId()]), !1) : !!this.Gey() || (this.zOc = this.Entity.GetComponent(140), !!this.zOc) || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[SceneItemAttachTargetComponent] Invalid DynamicAttachComp", ["PbDataId:";
+this.EIe?.GetPbDataId()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[SceneItemAttachTargetComponent] Invalid ActorComp", ["PbDataId:";
 this.EIe?.GetPbDataId()]), !1)
     }
     OnActivate()
     {
-        this.fln()
+        this.qey() ? this.Si1() : this.Bey()
     }
     OnEnd()
     {
-        return this.pln(), EventSystem_1.EventSystem.RemoveAllTargetUseKey(this), !0
+        return this.Pey ? this.Oey() : this.zOc && this.pln(), EventSystem_1.EventSystem.RemoveAllTargetUseKey(this), !0
+    }
+    qey()
+    {
+        return "OnMoveWithSplineEnd" === this.Lo?.AttachTiming?.Type
+    }
+    Gey()
+    {
+        return "SpecialRuleSwordRail" === this.Lo?.PosRule || "SpecialRuleSwordRail" === this.Lo?.RotRule
+    }
+    xey()
+    {
+        if (this.qey()) return this.Lo?.AttachTiming
+    }
+    Si1()
+    {
+        var t = this.xey();
+        t?.SplineEntityId ? (this.Dey(), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemSplineMoveStarted; this.Uey) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this; this.Entity, EventDefine_1.EEventName.OnSceneItemSplineMoveStarted; this.Uey), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemSplineMoveBroken; this.gi1) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this; this.Entity, EventDefine_1.EEventName.OnSceneItemSplineMoveBroken; this.gi1), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemSplineMoveStopped; this.Ci1) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this; this.Entity, EventDefine_1.EEventName.OnSceneItemSplineMoveStopped; this.Ci1)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[SceneItemAttachTargetComponent] OnMoveWithSplineEnd AttachTiming SplineEntityId invalid", ["PbDataId:";
+this.EIe?.GetPbDataId()], ["SplineEntityId", t?.SplineEntityId])
+    }
+    Dey()
+    {
+        var t = this.Gce?.GetCurSplineMoveTask();
+        t && (this.Aey = t.SplineEntityId)
+    }
+    Fey()
+    {
+        var t;
+        e = this.Hte?.Owner;
+        e?.IsValid() ? (t = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.GetComponent(1)?.Owner)?.IsValid() ? this.Pey = ControllerHolder_1.ControllerHolder.AttachToActorController.AttachToActor(e, t, 2, "SceneItemAttachTargetComponent.AttachBySpecialRuleSwordRail", void 0, 1, 1, 1, !1, !0, !1, !0, !1) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[SceneItemAttachTargetComponent] SpecialRuleSwordRail target actor invalid", ["PbDataId:";
+this.EIe?.GetPbDataId()]) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 7, "[SceneItemAttachTargetComponent] SceneItemActor invalid", ["PbDataId:";
+this.EIe?.GetPbDataId()])
+    }
+    Bey()
+    {
+        this.Gey() ? this.Fey() : this.fln()
+    }
+    Oey()
+    {
+        var t = this.Hte?.Owner;
+        t?.IsValid() && ControllerHolder_1.ControllerHolder.AttachToActorController.DetachActor(t, !1, "SceneItemAttachTargetComponent.DetachBySpecialRuleSwordRail", 1, 1, 1) && (this.Pey = !1)
     }
     fln()
     {

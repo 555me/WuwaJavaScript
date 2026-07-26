@@ -44,7 +44,7 @@ this.eTt]]
     Refresh(e)
     {
         var t, i, s;
-        e ? (i = (this.Data = e).GetCurrentState(); s = e.NeedPlayUnlockSequence(); t = 0 === i || 3 === i || s, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[周年庆入口] Refresh 入口状态", ["subId";
+        e ? (i = (this.Data = e).GetCurrentState(); s = e.NeedPlayUnlockSequence(); t = 0 === i || 3 === i || s, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 96, "[周年庆入口] Refresh 入口状态", ["subId";
 e.GetSubId()], ["activityId";
 e.GetActivityId()], ["state", i], ["hasActivityData", !!e.GetActivityData()], ["needPlayUnlockSequence", s], ["isLock", t]), (i = ConfigManager_1.ConfigManager.AnniversaryActivityConfig.GetAnniversaryEntranceById(e.GetSubId())) && this.SetTextureByPath(i.IconPath; this.GetTexture(3)), (s = ConfigManager_1.ConfigManager.ActivityConfig.GetActivityConfig(e.GetActivityId())) && this.GetText(12)?.ShowTextNew(s.Title); this.GetItem(6)?.SetUIActive(!1); this.Euo(t); this.GetItem(4)?.SetUIActive(!1); this.GetTexture(5)?.SetUIActive(!1); this.RefreshRedDotItem(); this.RefreshFinished(); this.ChildUpdateStateInfo(); this.OnTipsTimerTick()) : this.Euo(!0)
     }

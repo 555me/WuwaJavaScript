@@ -18,17 +18,17 @@ class KurotatoModel extends ModelBase_1.ModelBase
     {
         super(...arguments);
         this.RcC = -1;
-        this.Lxv = -1;
-        this.zh0 = !1;
+        this.tey = -1;
+        this.ol0 = !1;
         this.yxd = 0;
         this.gUp = 0;
-        this.j0v = !1;
+        this.ewv = !1;
         this.BattleData = KurotatoBattleData_1.KurotatoBattleData.Create();
         this.bcC = 0;
         this.LcC = !1;
         this.wcC = [];
-        this.J10 = 0;
-        this.Z10 = 0;
+        this.n_0 = 0;
+        this.s_0 = 0;
         this.PcC = 0;
         this.AcC = 0;
         this.DcC = 0;
@@ -36,21 +36,21 @@ class KurotatoModel extends ModelBase_1.ModelBase
         this.TAu = [];
         this.xcC = new Map;
         this.BcC = [];
-        this.nD0 = new Map;
-        this.Ixv = new Map;
+        this.qD0 = new Map;
+        this.KZv = new Map;
         this.kcC = 0;
         this.dFe = 10001;
-        this.AUv = Protocol_1.Aki.Protocol.Hz0.Proto_KurotatoNextWaveTypeDefault;
-        this.Txv = 0;
+        this.pYv = Protocol_1.Aki.Protocol.DZ0.Proto_KurotatoNextWaveTypeDefault;
+        this.QZv = 0;
         this.HideShopNotBuyConfirmBox = !1;
         this.HideSellWeaponConfirmBox = !1;
-        this.S$p = void 0;
-        this.JJp = Protocol_1.Aki.Protocol.tXp.Proto_Undefine;
-        this.ZJp = !1;
-        this.eZp = [];
-        this.Agv = !1;
-        this.Ugv = 0;
-        this.Dgv = 0
+        this.R$p = void 0;
+        this.iZp = Protocol_1.Aki.Protocol.sXp.Proto_Undefine;
+        this.rZp = !1;
+        this.oZp = [];
+        this.sSv = !1;
+        this.aSv = 0;
+        this.hSv = 0
     }
     OnClear()
     {
@@ -59,18 +59,18 @@ class KurotatoModel extends ModelBase_1.ModelBase
     ClearInGameData()
     {
         this.RcC = -1;
-        this.Lxv = -1;
-        this.zh0 = !1;
+        this.tey = -1;
+        this.ol0 = !1;
         this.yxd = 0;
         this.gUp = 0;
-        this.nD0.clear();
-        this.Ixv.clear();
+        this.qD0.clear();
+        this.KZv.clear();
         this.BattleData.Clear();
         this.bcC = 0;
         this.LcC = !1;
         this.wcC = [];
-        this.J10 = 0;
-        this.Z10 = 0;
+        this.n_0 = 0;
+        this.s_0 = 0;
         this.PcC = 0;
         this.AcC = 0;
         this.DcC = 0;
@@ -80,15 +80,14 @@ class KurotatoModel extends ModelBase_1.ModelBase
         this.BcC = [];
         this.kcC = 0;
         this.dFe = 10001;
-        this.AUv = Protocol_1.Aki.Protocol.Hz0.Proto_KurotatoNextWaveTypeDefault;
-        this.Txv = 0;
-        this.S$p = void 0
+        this.pYv = Protocol_1.Aki.Protocol.DZ0.Proto_KurotatoNextWaveTypeDefault;
+        this.QZv = 0
     }
     SetStepData(t)
     {
-        this.zh0 = t.g9n;
+        this.ol0 = t.g9n;
         let e = this.RcC;
-        switch (t._wd && (e = 0), t.fJg && (e = 1), t.gJg && (e = 2), t.CJg && (e = 3), t.pJg && (e = 4), t.xAd && (e = 5), (e = t.UAd ? 6 : e) !== this.RcC && (this.Lxv = this.RcC; this.RcC = e); this.RcC)
+        switch (t._wd && (e = 0), t.fJg && (e = 1), t.gJg && (e = 2), t.CJg && (e = 3), t.pJg && (e = 4), t.xAd && (e = 5), (e = t.UAd ? 6 : e) !== this.RcC && (this.tey = this.RcC; this.RcC = e); this.RcC)
         {
             case 0:
                 this.bcC = t._wd.SJg;
@@ -110,19 +109,19 @@ class KurotatoModel extends ModelBase_1.ModelBase
     }
     GetPrevStep()
     {
-        return this.Lxv
+        return this.tey
     }
     GetIsStepStart()
     {
-        return this.zh0
+        return this.ol0
     }
     GetBattleMusicStarted()
     {
-        return this.j0v
+        return this.ewv
     }
     SetBattleMusicStarted(t)
     {
-        this.j0v = t
+        this.ewv = t
     }
     SetCurLevelId(t)
     {
@@ -164,16 +163,16 @@ class KurotatoModel extends ModelBase_1.ModelBase
     }
     SetNextWaveType(t, e)
     {
-        this.AUv = t;
-        this.Txv = e
+        this.pYv = t;
+        this.QZv = e
     }
     GetNextWaveNum()
     {
-        return this.Txv
+        return this.QZv
     }
     GetIsNextWaveSpecial()
     {
-        return this.AUv === Protocol_1.Aki.Protocol.Hz0.Proto_KurotatoNextWaveTypeSpecial
+        return this.pYv === Protocol_1.Aki.Protocol.DZ0.Proto_KurotatoNextWaveTypeSpecial
     }
     get CurWaveNum()
     {
@@ -201,11 +200,11 @@ class KurotatoModel extends ModelBase_1.ModelBase
     }
     GetUpgradeRewardIndex()
     {
-        return this.J10
+        return this.n_0
     }
     GetUpgradeRewardCount()
     {
-        return this.Z10
+        return this.s_0
     }
     GetChestItemId()
     {
@@ -252,8 +251,8 @@ class KurotatoModel extends ModelBase_1.ModelBase
     ClearUpgradeRewardData()
     {
         this.wcC = [];
-        this.J10 = 0;
-        this.Z10 = 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnUpgradeRewardDataChanged)
+        this.n_0 = 0;
+        this.s_0 = 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnUpgradeRewardDataChanged)
     }
     ClearChestRewardData()
     {
@@ -358,26 +357,26 @@ class KurotatoModel extends ModelBase_1.ModelBase
     }
     SetSystemPropertyValues(t, e)
     {
-        this.nD0.clear();
+        this.qD0.clear();
         this.UpdateSystemPropertyValues(t, e)
     }
     UpdateSystemPropertyValues(t, e)
     {
-        for (var [s, r] of Object.entries(t)) this.nD0.set(Number(s), r);
-        this.Ixv.clear();
-        for (var [i, a] of Object.entries(e)) this.Ixv.set(Number(i), a)
+        for (var [s, r] of Object.entries(t)) this.qD0.set(Number(s), r);
+        this.KZv.clear();
+        for (var [i, a] of Object.entries(e)) this.KZv.set(Number(i), a)
     }
     GetSystemPropertyValue(t)
     {
-        return this.nD0.get(t) ?? 0
+        return this.qD0.get(t) ?? 0
     }
     IsSystemPropertyLocked(t)
     {
-        return this.Ixv.has(t)
+        return this.KZv.has(t)
     }
     GetSystemPropertyLockedValue(t)
     {
-        return this.Ixv.get(t) ?? 0
+        return this.KZv.get(t) ?? 0
     }
     GetPropertyValue(t)
     {
@@ -395,8 +394,8 @@ class KurotatoModel extends ModelBase_1.ModelBase
     {
         this.wcC = t.MJg;
         this.kcC = t.fm1;
-        this.J10 = t.I9n;
-        this.Z10 = t.EJg, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnUpgradeRewardDataChanged)
+        this.n_0 = t.I9n;
+        this.s_0 = t.EJg, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnUpgradeRewardDataChanged)
     }
     SetChestRewardData(t, e, s, r)
     {
@@ -432,7 +431,7 @@ class KurotatoModel extends ModelBase_1.ModelBase
     }
     SetSettlementData(t)
     {
-        var t = t.ZQp;
+        var t = t.oXp;
         e = t.vJg?.RJg?.map(t => (
         {
             ItemId: t.L8n,
@@ -446,9 +445,9 @@ class KurotatoModel extends ModelBase_1.ModelBase
             PreWaveDealtDamage: t.Rpp
         })) ?? [];
         r = new Map;
-        if (t.oNp)
-            for (var [i, a] of Object.entries(t.oNp)) r.set(Number(i), a);
-        this.S$p = {
+        if (t.lNp)
+            for (var [i, a] of Object.entries(t.lNp)) r.set(Number(i), a);
+        this.R$p = {
             IsPass: t.JX_,
             CompletionTime: t.pgp,
             ItemPanelData: e,
@@ -458,69 +457,69 @@ class KurotatoModel extends ModelBase_1.ModelBase
             PropertyMap: r,
             UnlockWeapons: t.yEp,
             UnlockItems: t.SEp,
-            UnlockRoles: t.dr0
+            UnlockRoles: t.Cr0
         }
     }
     GetSettlementData()
     {
-        return this.S$p
+        return this.R$p
     }
     ClearSettlementData()
     {
-        this.S$p = void 0
+        this.R$p = void 0
     }
     MarkNeedShowSaveTip()
     {
-        this.Agv = !0
+        this.sSv = !0
     }
     ConsumeNeedShowSaveTip()
     {
-        return !!this.Agv && !(this.Agv = !1)
+        return !!this.sSv && !(this.sSv = !1)
     }
     SetRoleSaveState(t)
     {
-        this.JJp = t
+        this.iZp = t
     }
     GetRoleSaveState()
     {
-        return this.JJp
+        return this.iZp
     }
     SetRoleSaveIsPopView(t)
     {
-        this.ZJp = t
+        this.rZp = t
     }
     GetRoleSaveIsPopView()
     {
-        return this.ZJp
+        return this.rZp
     }
     SetRoleSaveInstInfos(t)
     {
-        this.eZp = t
+        this.oZp = t
     }
     GetRoleSaveInstInfos()
     {
-        return this.eZp
+        return this.oZp
     }
     SetReChallengeCount(t, e)
     {
-        this.Ugv = t;
-        this.Dgv = e
+        this.aSv = t;
+        this.hSv = e
     }
     GetMaxReChallengeCount()
     {
-        return this.Ugv
+        return this.aSv
     }
     GetUsedReChallengeCount()
     {
-        return this.Dgv
+        return this.hSv
     }
     GetRemainReChallengeCount()
     {
-        return Math.max(0; this.Ugv - this.Dgv)
+        return Math.max(0; this.aSv - this.hSv)
     }
     IsReChallengeCountUnlimited()
     {
-        return -1 === this.Ugv
+        return -1 === this.aSv
     }
     GetRoleDataByKurotatoRoleId(t)
     {

@@ -154,10 +154,6 @@ class SkillVehicleButton
     {
         return GameUtils_1.GameUtils.ConvertToArray(this.hidelongpresstagsLength(); this.hidelongpresstags, this)
     }
-    get CustomHandleId()
-    {
-        return this.customhandleid()
-    }
     get CustomHandleIds()
     {
         return GameUtils_1.GameUtils.ConvertToArray(this.customhandleidsLength(); this.customhandleids, this)
@@ -443,28 +439,23 @@ class SkillVehicleButton
         var t = this.J7.__offset(this.z7, 56);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    customhandleid()
-    {
-        var t = this.J7.__offset(this.z7, 58);
-        return t ? this.J7.readInt32(this.z7 + t) : 0
-    }
     GetCustomhandleidsAt(t)
     {
         return this.customhandleids(t)
     }
     customhandleids(t)
     {
-        var s = this.J7.__offset(this.z7, 60);
+        var s = this.J7.__offset(this.z7, 58);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     customhandleidsLength()
     {
-        var t = this.J7.__offset(this.z7, 60);
+        var t = this.J7.__offset(this.z7, 58);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     customhandleidsArray()
     {
-        var t = this.J7.__offset(this.z7, 60);
+        var t = this.J7.__offset(this.z7, 58);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
 }

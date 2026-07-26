@@ -24,7 +24,7 @@ class TetrisGridColumn
     }
     AddData(i, t)
     {
-        return this.PLC.has(i) ? (Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 18, "AddColumnFailed:重复添加", ["x";
+        return this.PLC.has(i) ? (Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 19, "AddColumnFailed:重复添加", ["x";
 this.ColumnIndex], ["y", i]), !1) : (this.PLC.set(i, t), !0)
     }
     RemoveData(i)

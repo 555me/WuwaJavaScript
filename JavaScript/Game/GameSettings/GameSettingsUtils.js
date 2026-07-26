@@ -55,22 +55,22 @@ class GameSettingsUtils
         PerfSightController_1.PerfSightController.IsEnable && (UE.PerfSightHelper.PostEvent(800, a.toString()), UE.PerfSightHelper.PostEvent(814, GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetD3D12Type().toString()), UE.PerfSightHelper.PostEvent(815, GameSettingsDeviceRender_1.GameSettingsDeviceRender.CPUFrequency.toString()), UE.PerfSightHelper.PostEvent(816, GameSettingsDeviceRender_1.GameSettingsDeviceRender.CPUCoresIncludingHyperthreads.toString()), UE.PerfSightHelper.PostEvent(825, GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsVulkanRHI().toString()));
         cpp_1.FCrashSightProxy.SetCustomData("DX12", GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetD3D12Type().toString()), cpp_1.FCrashSightProxy.SetCustomData("Vulkan", GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsVulkanRHI().toString());
         var t = UE.GameUserSettings.GetGameUserSettings();
-        if (!t) return Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 64, "GetGameUserSettings失败", ["qualityLevel", a]), !1;
+        if (!t) return Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 65, "GetGameUserSettings失败", ["qualityLevel", a]), !1;
         var e = Info_1.Info.IsPcOrGamepadPlatform();
         r = Info_1.Info.IsMobilePlatform();
         l = Info_1.Info.IsPs5Platform() || Info_1.Info.IsXboxPlatform() && !Info_1.Info.IsWinGDKPlatform();
-        if (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 64, "ApplyImageQualityOnly: ", ["isPcOrGamepadPlatform", e], ["isMobilePlatform", r], ["isSingleImageQualityOption", l]), e)
+        if (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 65, "ApplyImageQualityOnly: ", ["isPcOrGamepadPlatform", e], ["isMobilePlatform", r], ["isSingleImageQualityOption", l]), e)
         {
             if (l)
             {
                 let e = a;
-                e = 3 === a ? 1 : 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 59, "优先应用的画质等级[done]@[PS5/XSX]", ["PS5/XSX quality level", e]);
+                e = 3 === a ? 1 : 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 60, "优先应用的画质等级[done]@[PS5/XSX]", ["PS5/XSX quality level", e]);
                 t.SetGameQualitySettingLevel(e)
             }
-            else t.SetGameQualitySettingLevel(a), Info_1.Info.IsMacPlatform() && (2 < a ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage 70") : 2 === a ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage 65") : 1 === a ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage 60") : 0 === a && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage 55")), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 64, "优先应用的画质等级[done]@[Pc或手柄平台]", ["quality level", a]);
+            else t.SetGameQualitySettingLevel(a), Info_1.Info.IsMacPlatform() && (2 < a ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage 70") : 2 === a ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage 65") : 1 === a ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage 60") : 0 === a && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage 55")), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 65, "优先应用的画质等级[done]@[Pc或手柄平台]", ["quality level", a]);
             t.ApplySettings(!0)
         }
-        else r && (t.SetMobileGameQualitySettingLevel(a), Log_1.Log.CheckInfo()) && Log_1.Log.Info("GameSettings", 64, "优先应用的画质等级[done]@[移动端平台]", ["quality level", a]);
+        else r && (t.SetMobileGameQualitySettingLevel(a), Log_1.Log.CheckInfo()) && Log_1.Log.Info("GameSettings", 65, "优先应用的画质等级[done]@[移动端平台]", ["quality level", a]);
         return UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.World, RenderDataManager_1.RenderDataManager.Get().GetGlobalShaderParameters(), new UE.FName("KuroMaterialQualityLevel"), a);
         this.yxC = UE.KismetSystemLibrary.GetConsoleVariableFloatValue("r.Kuro.Foliage.GrassCullDistanceMax");
         this.SxC = UE.KismetSystemLibrary.GetConsoleVariableFloatValue("r.Kuro.Foliage.MobileGrassCullDistanceMax");
@@ -110,7 +110,7 @@ class GameSettingsUtils
     static ApplyHighestFps(e)
     {
         var a = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetFrameByList(e);
-        return GameSettingsDeviceRender_1.GameSettingsDeviceRender.ApplyFrameRate(a), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameSettings", 64, "[FPSDebug]ApplyHighestFps", ["value", e], ["FPS", a]), !0
+        return GameSettingsDeviceRender_1.GameSettingsDeviceRender.ApplyFrameRate(a), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameSettings", 65, "[FPSDebug]ApplyHighestFps", ["value", e], ["FPS", a]), !0
     }
     static ApplyNiagaraQuality(e)
     {
@@ -122,21 +122,21 @@ class GameSettingsUtils
     {
         if (PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(805, a.toString()), Info_1.Info.IsPcOrGamepadPlatform())
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameSettings", 64, "ApplyImageDetail[pc和主机]", ["传入value", a], ["pcToonOutlineDrawDistanceFar", 4e3], ["pcToonOutlineDrawDistanceNear", 2e3]), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.ToonOutlineDrawDistancePc " + (1 < a ? 4e3 : 2e3));
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameSettings", 65, "ApplyImageDetail[pc和主机]", ["传入value", a], ["pcToonOutlineDrawDistanceFar", 4e3], ["pcToonOutlineDrawDistanceNear", 2e3]), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.ToonOutlineDrawDistancePc " + (1 < a ? 4e3 : 2e3));
             let e;
             var t = UE.KuroStaticLibrary.GetVideoMemoryGB();
-            e = t <= 2 ? a < 2 ? 0 : a - 1 : 0 === a ? 0 : a + 1, UE.StreamableRenderAsset.SetKuroStreamingQualityLevel(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 92, "SetKuroStreamingQualityLevel", ["videoMemoryGB", t], ["streamingQualityLevel", e])
+            e = t <= 2 ? a < 2 ? 0 : a - 1 : 0 === a ? 0 : a + 1, UE.StreamableRenderAsset.SetKuroStreamingQualityLevel(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 93, "SetKuroStreamingQualityLevel", ["videoMemoryGB", t], ["streamingQualityLevel", e])
         }
         else
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameSettings", 64, "ApplyImageDetail[移动端]", ["传入value", a], ["mobileToonOutlineDrawDistanceFar", 500], ["mobileToonOutlineDrawDistanceNear", 500]), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.ToonOutlineDrawDistanceMobile 500");
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameSettings", 65, "ApplyImageDetail[移动端]", ["传入value", a], ["mobileToonOutlineDrawDistanceFar", 500], ["mobileToonOutlineDrawDistanceNear", 500]), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.ToonOutlineDrawDistanceMobile 500");
             var t = MathUtils_1.MathUtils.Clamp(a, 0, 2);
             t = (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "foliage.DensityType " + t), GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAndroidPlatformScreenBetter());
             e = (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Mobile.SceneObjMobileSSR " + (2 < a && t ? 1 : 0)), GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAndroidPlatformNotLow());
             e = (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Mobile.TreeRimLight " + (2 < a && e ? 1 : 0)), GlobalData_1.GlobalData.World.GetWorld().K2_GetWorldSettings());
             r = MathUtils_1.MathUtils.Clamp(a, 0, 2) + 1;
-            e = (e?.bEnableWorldPartition && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 59, "UpdateFoliageDataLayer", ["foliageDataLayerValue", r]), UE.KuroRenderingRuntimeBPPluginBPLibrary.UpdateFoliageDataLayer(GlobalData_1.GlobalData.World, r)), t && GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAndroidAdreno());
-            UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.AutoExposure " + (2 < a && e ? 1 : 0)), UE.StreamableRenderAsset.SetKuroStreamingQualityLevel(a), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 92, "SetKuroStreamingQualityLevel", ["streamingQualityLevel", a])
+            e = (e?.bEnableWorldPartition && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 60, "UpdateFoliageDataLayer", ["foliageDataLayerValue", r]), UE.KuroRenderingRuntimeBPPluginBPLibrary.UpdateFoliageDataLayer(GlobalData_1.GlobalData.World, r)), t && GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAndroidAdreno());
+            UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.AutoExposure " + (2 < a && e ? 1 : 0)), UE.StreamableRenderAsset.SetKuroStreamingQualityLevel(a), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 93, "SetKuroStreamingQualityLevel", ["streamingQualityLevel", a])
         }
         return !0
     }
@@ -155,7 +155,7 @@ class GameSettingsUtils
         {
             var a = GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAndroidPlatformAOValid() || GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsIOSPlatformAOValid();
             t = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.SHADOWQUALITY);
-            if (void 0 === t) return Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 64, "【移动端】设定场景AO时，不能获得阴影质量保存值"), !1;
+            if (void 0 === t) return Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 65, "【移动端】设定场景AO时，不能获得阴影质量保存值"), !1;
             t = 0 < t && a ? e : 0;
             UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Mobile.SSAO " + t), UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.World, RenderDataManager_1.RenderDataManager.Get().GetGlobalShaderParameters(), new UE.FName("EnableMobileScreenAO"), t), RenderDataManager_1.RenderDataManager.Get().SetGrassAo(t), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(810, t.toString())
         }
@@ -165,7 +165,7 @@ class GameSettingsUtils
     {
         let a = e;
         e = GameSettingsController_1.GameSettingsController.KuroRenderQualityLocalIndex;
-        return e >= GameSettingsDefine_1.HEAVY_SCENEVULUME_INDEX_START && e <= GameSettingsDefine_1.HEAVY_SCENEVULUME_INDEX_END && a > GameSettingsDefine_1.NPC_DENSITY_PC_THRESHOLD && (a = GameSettingsDefine_1.NPC_DENSITY_PC_THRESHOLD, Log_1.Log.CheckInfo()) && Log_1.Log.Info("GameSettings", 59, "KuroLocalRenderSettingIndex Change npcDensity 2"), UE.KuroStaticLibrary.IsLowMemoryDevice() && a > GameSettingsDefine_1.NPC_DENSITY_THRESHOLD && (a = GameSettingsDefine_1.NPC_DENSITY_THRESHOLD), ControllerHolder_1.ControllerHolder.CreatureController.RefreshDensityLevel(a), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(806, a.toString()), !0
+        return e >= GameSettingsDefine_1.HEAVY_SCENEVULUME_INDEX_START && e <= GameSettingsDefine_1.HEAVY_SCENEVULUME_INDEX_END && a > GameSettingsDefine_1.NPC_DENSITY_PC_THRESHOLD && (a = GameSettingsDefine_1.NPC_DENSITY_PC_THRESHOLD, Log_1.Log.CheckInfo()) && Log_1.Log.Info("GameSettings", 60, "KuroLocalRenderSettingIndex Change npcDensity 2"), UE.KuroStaticLibrary.IsLowMemoryDevice() && a > GameSettingsDefine_1.NPC_DENSITY_THRESHOLD && (a = GameSettingsDefine_1.NPC_DENSITY_THRESHOLD), ControllerHolder_1.ControllerHolder.CreatureController.RefreshDensityLevel(a), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(806, a.toString()), !0
     }
     static ApplyNvidiaSuperSamplingEnable(e, a)
     {
@@ -183,7 +183,7 @@ class GameSettingsUtils
     static ApplyNvidiaSuperSamplingQuality(e)
     {
         var a, t;
-        return !(!GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsDlssGpuDevice() || (t = GameSettingsController_1.GameSettingsController.KuroRenderQualityLocalIndex; this.kYc === e && this.OYc === t) || (this.OYc = t; this.kYc = e, GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsNvidiaDlssPluginLoaded() && (99 === e ? t >= GameSettingsDefine_1.HEAVY_SCENEVULUME_INDEX_START && t <= GameSettingsDefine_1.HEAVY_SCENEVULUME_INDEX_END ? (a = (t = UE.GameUserSettings.GetGameUserSettings().GetScreenResolution()).X; t = t.Y, 3e3 < a || 3e3 < t ? (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.NGX.DLSS.Quality.Auto 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.NGX.DLSS.Quality -2"), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 59, "KuroLocalRenderSettingIndex Change DLSS.Quality -2")) : (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.NGX.DLSS.Quality.Auto 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.NGX.DLSS.Quality -1"), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 59, "KuroLocalRenderSettingIndex Change DLSS.Quality -1"))) : UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.NGX.DLSS.Quality.Auto 1") : (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.NGX.DLSS.Quality.Auto 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.NGX.DLSS.Quality " + e)), PerfSightController_1.PerfSightController.IsEnable) && UE.PerfSightHelper.PostEvent(812, e.toString()), 0))
+        return !(!GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsDlssGpuDevice() || (t = GameSettingsController_1.GameSettingsController.KuroRenderQualityLocalIndex; this.kYc === e && this.OYc === t) || (this.OYc = t; this.kYc = e, GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsNvidiaDlssPluginLoaded() && (99 === e ? t >= GameSettingsDefine_1.HEAVY_SCENEVULUME_INDEX_START && t <= GameSettingsDefine_1.HEAVY_SCENEVULUME_INDEX_END ? (a = (t = UE.GameUserSettings.GetGameUserSettings().GetScreenResolution()).X; t = t.Y, 3e3 < a || 3e3 < t ? (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.NGX.DLSS.Quality.Auto 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.NGX.DLSS.Quality -2"), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 60, "KuroLocalRenderSettingIndex Change DLSS.Quality -2")) : (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.NGX.DLSS.Quality.Auto 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.NGX.DLSS.Quality -1"), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 60, "KuroLocalRenderSettingIndex Change DLSS.Quality -1"))) : UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.NGX.DLSS.Quality.Auto 1") : (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.NGX.DLSS.Quality.Auto 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.NGX.DLSS.Quality " + e)), PerfSightController_1.PerfSightController.IsEnable) && UE.PerfSightHelper.PostEvent(812, e.toString()), 0))
     }
     static ApplyNvidiaSuperSamplingSharpness(e)
     {
@@ -199,15 +199,15 @@ class GameSettingsUtils
     }
     static ApplyFsrEnable(e)
     {
-        return !(GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsDlssGpuDevice() || GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsMetalFxDevice() || Info_1.Info.IsXSXPlatform() || (Info_1.Info.IsGamepadPlatform() ? (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.TemporalAASamples 4"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.FidelityFX.FSR.PrimaryUpscale 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage 77"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MipMapLODBias -0.3765"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.TemporalAACurrentFrameWeight 0.09")) : (Info_1.Info.IsPcPlatform() ? (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.NGX.DLSS.Enable 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.TemporalAASamples 4"); 1 === e ? (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.FidelityFX.FSR.PrimaryUpscale 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage 77"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MipMapLODBias -0.3765"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.TemporalAACurrentFrameWeight 0.09")) : (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.FidelityFX.FSR.PrimaryUpscale 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage 100"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MipMapLODBias 0.0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.TemporalAACurrentFrameWeight 0.25"))) : 1 === e ? (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.FidelityFX.FSR.RCAS.Enabled 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.TemporalAA.ClampTolerant 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.TemporalAA.SharpenLimitDepth 10")) : (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.FidelityFX.FSR.RCAS.Enabled 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.TemporalAA.ClampTolerant 2"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.TemporalAA.SharpenLimitDepth -1")), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(813, e.toString())), 0))
+        return !(GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsDlssGpuDevice() || GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsMetalFxDevice() || !GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFsr3Supported() || (Info_1.Info.IsGamepadPlatform() ? (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.TemporalAASamples 4"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.FidelityFX.FSR.PrimaryUpscale 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage 77"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MipMapLODBias -0.3765"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.TemporalAACurrentFrameWeight 0.09")) : (Info_1.Info.IsPcPlatform() ? (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.NGX.DLSS.Enable 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.TemporalAASamples 4"); 1 === e ? (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.FidelityFX.FSR.PrimaryUpscale 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage 77"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MipMapLODBias -0.3765"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.TemporalAACurrentFrameWeight 0.09")) : (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.FidelityFX.FSR.PrimaryUpscale 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage 100"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MipMapLODBias 0.0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.TemporalAACurrentFrameWeight 0.25"))) : 1 === e ? (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.FidelityFX.FSR.RCAS.Enabled 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.TemporalAA.ClampTolerant 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.TemporalAA.SharpenLimitDepth 10")) : (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.FidelityFX.FSR.RCAS.Enabled 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.TemporalAA.ClampTolerant 2"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.TemporalAA.SharpenLimitDepth -1")), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(813, e.toString())), 0))
     }
     static ApplyXessEnable(e)
     {
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Game", 40, "ApplyXessEnable", ["XessEnable", e]), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.XeSS.Enabled " + e), !0
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Game", 41, "ApplyXessEnable", ["XessEnable", e]), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.XeSS.Enabled " + e), !0
     }
     static ApplyXessQuality(e)
     {
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Game", 40, "ApplyXessQuality", ["XessQuality", e]), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.XeSS.Quality " + e), !0
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Game", 41, "ApplyXessQuality", ["XessQuality", e]), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.XeSS.Quality " + e), !0
     }
     static ApplyXess2Enable(e)
     {
@@ -221,15 +221,15 @@ this.bWd]), GameSettingsDeviceRender_1.GameSettingsDeviceRender.EnableXeSS(this.
     }
     static ApplyXess2Quality(e)
     {
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 91, "ApplyXess2Quality", ["Xess2Quality", e + 2]), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.XeSS.Quality " + (e + 2)), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(831, e.toString()), !0
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 92, "ApplyXess2Quality", ["Xess2Quality", e + 2]), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.XeSS.Quality " + (e + 2)), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(831, e.toString()), !0
     }
     static ApplyFsr3Enable(e)
     {
-        return !!UE.KuroFFXFSR3BlueprintLibrary.IsGlobalSwitchOn() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 91, "ApplyFsr3Enable", ["r.FidelityFX.FSR3.Enabled", e]), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.FidelityFX.FSR3.Enabled " + e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 91, "ApplyFsr3Enable", ["r.TemporalAA.Upsampling", e]), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.TemporalAA.Upsampling " + e), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(832, e.toString()), !0)
+        return !!UE.KuroFFXFSR3BlueprintLibrary.IsGlobalSwitchOn() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 92, "ApplyFsr3Enable", ["r.FidelityFX.FSR3.Enabled", e]), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.FidelityFX.FSR3.Enabled " + e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 92, "ApplyFsr3Enable", ["r.TemporalAA.Upsampling", e]), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.TemporalAA.Upsampling " + e), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(832, e.toString()), !0)
     }
     static ApplyFsr3Fg(e, a)
     {
-        return !!UE.KuroFFXFSR3BlueprintLibrary.IsGlobalSwitchOn() && !!GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFFXFISupported() && (this.Cjd = a; this.pjd[a] = e; this.g6d = !(0 === e); this.IsInTemporaryFFXFIApplyState() && !this.IsTemporaryFFXFIApplyMode(a) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 91, "ApplyFsr3Fg", ["IsInTemporaryFFXFIApplyState, failed to apply DefaultMode ", e]) : (GameSettingsDeviceRender_1.GameSettingsDeviceRender.ApplyUnlimitedFrameRate(this.g6d), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 91, "ApplyFsr3Fg", ["Fsr3FgApplyMode", EFFXFIApplyMode[a]]), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.FidelityFX.FI.Enabled " + e), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(826, e.toString())), !0)
+        return !!UE.KuroFFXFSR3BlueprintLibrary.IsGlobalSwitchOn() && !!GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFFXFISupported() && (this.Cjd = a; this.pjd[a] = e; this.g6d = !(0 === e); this.IsInTemporaryFFXFIApplyState() && !this.IsTemporaryFFXFIApplyMode(a) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 92, "ApplyFsr3Fg", ["IsInTemporaryFFXFIApplyState, failed to apply DefaultMode ", e]) : (GameSettingsDeviceRender_1.GameSettingsDeviceRender.ApplyUnlimitedFrameRate(this.g6d), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 92, "ApplyFsr3Fg", ["Fsr3FgApplyMode", EFFXFIApplyMode[a]]), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.FidelityFX.FI.Enabled " + e), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(826, e.toString())), !0)
     }
     static IsFsr3FgEnable()
     {
@@ -262,11 +262,11 @@ this.bWd]), GameSettingsDeviceRender_1.GameSettingsDeviceRender.EnableXeSS(this.
     static ApplyFsr3Quality(e)
     {
         var a;
-        return !!UE.KuroFFXFSR3BlueprintLibrary.IsGlobalSwitchOn() && (a = 2 - e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 91, "ApplyFsr3Quality", ["r.FidelityFX.FSR3.QualityMode", a]), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.FidelityFX.FSR3.QualityMode " + a), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(833, e.toString()), !0)
+        return !!UE.KuroFFXFSR3BlueprintLibrary.IsGlobalSwitchOn() && (a = 2 - e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Render", 92, "ApplyFsr3Quality", ["r.FidelityFX.FSR3.QualityMode", a]), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.FidelityFX.FSR3.QualityMode " + a), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(833, e.toString()), !0)
     }
     static ApplyMetalFxEnable(e)
     {
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Game", 40, "ApplyMetalFxEnable", ["MetalFxEnable", e]), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MetalFxUpscale " + e), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.TemporalAA.SharpenLimitDepth " + (1 === e ? 20 : -1)), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(818, e.toString()), !0
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Game", 41, "ApplyMetalFxEnable", ["MetalFxEnable", e]), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MetalFxUpscale " + e), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.TemporalAA.SharpenLimitDepth " + (1 === e ? 20 : -1)), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(818, e.toString()), !0
     }
     static ApplyBloomEnable(e)
     {
@@ -274,7 +274,7 @@ this.bWd]), GameSettingsDeviceRender_1.GameSettingsDeviceRender.EnableXeSS(this.
     }
     static ApplyIrxEnable(e)
     {
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Game", 40, "ApplyIrxEnable", ["IrxEnable", e]);
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Game", 41, "ApplyIrxEnable", ["IrxEnable", e]);
         1 === e ? GameSettingsDeviceRender_1.GameSettingsDeviceRender.TurnOnIRX() : GameSettingsDeviceRender_1.GameSettingsDeviceRender.TurnOffIRX(), !0
     }
     static ApplySceneLightQuality(e)
@@ -308,7 +308,7 @@ this.bWd]), GameSettingsDeviceRender_1.GameSettingsDeviceRender.EnableXeSS(this.
         let l = 1;
         var i = cpp_1.KuroScreen.GetPhysicalScreenResolutionV2().X;
         n = cpp_1.KuroScreen.GetPhysicalScreenResolutionV2().Y;
-        return GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAndroidHighResolutionDevice() && 0 < n && (i < n && n < 1280 * t ? l = 1280 * t / n : n < i && n < 720 * t && (l = 720 * t / n); i = Math.min(r * l, 100), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.SecondaryScreenPercentage.GameViewport " + i), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Game", 40, "分辨率校正", ["deviceScaleCorrect", l], ["secondaryScreenPercentage", r], ["newSecondaryScreenPercentage", i]), GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDefaultScreenResolution().Y < 750 && r < 70 && (a = Math.min(1.5 * a, 100)), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(803, e.toString()), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage " + a), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Game", 16, "分辨率参数设置", ["r.ScreenPercentage", a]), !0
+        return GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsAndroidHighResolutionDevice() && 0 < n && (i < n && n < 1280 * t ? l = 1280 * t / n : n < i && n < 720 * t && (l = 720 * t / n); i = Math.min(r * l, 100), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.SecondaryScreenPercentage.GameViewport " + i), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Game", 41, "分辨率校正", ["deviceScaleCorrect", l], ["secondaryScreenPercentage", r], ["newSecondaryScreenPercentage", i]), GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDefaultScreenResolution().Y < 750 && r < 70 && (a = Math.min(1.5 * a, 100)), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(803, e.toString()), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage " + a), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Game", 16, "分辨率参数设置", ["r.ScreenPercentage", a]), !0
     }
     static ApplySuperResolution(e)
     {
@@ -345,7 +345,7 @@ this.bWd]), GameSettingsDeviceRender_1.GameSettingsDeviceRender.EnableXeSS(this.
             case 2:
                 a = ModelManager_1.ModelManager.MenuModel.HighShake
         }
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameSettings", 64, "相机抖动强度真实值", ["setting value", e], ["strength", a]), ModelManager_1.ModelManager.CameraModel.MainModel.SetCameraShakeModify(a)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameSettings", 65, "相机抖动强度真实值", ["setting value", e], ["strength", a]), ModelManager_1.ModelManager.CameraModel.MainModel.SetCameraShakeModify(a)
     }
     static ApplyTextLanguage(e)
     {
@@ -518,20 +518,21 @@ this.bWd]), GameSettingsDeviceRender_1.GameSettingsDeviceRender.EnableXeSS(this.
     {
         0 < e && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "sg.RayTracingQuality " + e);
         var a = UE.BlueprintPathsLibrary.ProjectSavedDir() + "SaveGames/RTX.json";
-        a = (UE.KuroStaticLibrary.FileExists(a) && UE.KuroStaticLibrary.DeleteFile(a), UE.KuroRenderingRuntimeBPPluginBPLibrary.SetRayTracingEnable(0 < e), 0 < e && GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsDlss3GpuDevice());
-        return UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MegaLights.Allowed " + (a ? 1 : 0)), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 73, "MegaLights 开关", ["rayTracing", e], ["allowMegaLights", a]), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(821, e.toString()), !0
+        a = (UE.KuroStaticLibrary.FileExists(a) && UE.KuroStaticLibrary.DeleteFile(a), UE.KuroRenderingRuntimeBPPluginBPLibrary.SetRayTracingEnable(0 < e), !GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsNvidiaGPU() || GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsDlss3GpuDevice());
+        a = 0 < e && a;
+        return UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MegaLights.Allowed " + (a ? 1 : 0)), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 74, "MegaLights 开关", ["rayTracing", e], ["allowMegaLights", a]), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(821, e.toString()), !0
     }
     static ApplyRayTracedReflection(e)
     {
-        return 0 < e ? (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Lumen.Reflections.Allow 1"), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 73, "光追反射开启")) : (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Lumen.Reflections.Allow 0"), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 73, "光追反射关闭")), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(822, e.toString()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateRayTraceReflection, 0 < e), !0
+        return 0 < e ? (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Lumen.Reflections.Allow 1"), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 74, "光追反射开启")) : (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Lumen.Reflections.Allow 0"), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 74, "光追反射关闭")), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(822, e.toString()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateRayTraceReflection, 0 < e), !0
     }
     static ApplyRayTracedGI(e)
     {
-        return 0 < e ? (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Lumen.DiffuseIndirect.Allow 1"), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 73, "光追全局光照开启")) : (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Lumen.DiffuseIndirect.Allow 0"), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 73, "光追全局光照关闭")), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(823, e.toString()), !0
+        return 0 < e ? (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Lumen.DiffuseIndirect.Allow 1"), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 74, "光追全局光照开启")) : (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Lumen.DiffuseIndirect.Allow 0"), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 74, "光追全局光照关闭")), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(823, e.toString()), !0
     }
     static ApplyRayTracedShadow(e)
     {
-        return 0 < e ? (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.RayTracing.Shadows 1"), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 73, "光追阴影开启")) : (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.RayTracing.Shadows 0"), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 73, "光追阴影关闭")), !0
+        return 0 < e ? (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.RayTracing.Shadows 1"), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 74, "光追阴影开启")) : (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.RayTracing.Shadows 0"), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 74, "光追阴影关闭")), !0
     }
     static ApplySaturationClient(e)
     {
@@ -639,25 +640,25 @@ this.bWd]), GameSettingsDeviceRender_1.GameSettingsDeviceRender.EnableXeSS(this.
     }
     static MapGamepadDeadZoneUiToEngine(e)
     {
-        return Info_1.Info.IsIosPlatform() ? .01 * (e - 10) : e / 100 * .9
+        return Info_1.Info.IsIosPlatform() ? e - 10 : e / 100 * .9
     }
     static ApplyGamepadLeftStickDeadZone(e)
     {
-        this.Q70(e, ["Gamepad_LeftX", "Gamepad_LeftY"])
+        this.q90(e, ["Gamepad_LeftX", "Gamepad_LeftY"])
     }
     static ApplyGamepadRightStickDeadZone(e)
     {
-        this.Q70(e, ["Gamepad_RightX", "Gamepad_RightY"])
+        this.q90(e, ["Gamepad_RightX", "Gamepad_RightY"])
     }
     static ApplyGamepadLeftTriggerDeadZone(e)
     {
-        this.Q70(e, ["Gamepad_LeftTriggerAxis"])
+        this.q90(e, ["Gamepad_LeftTriggerAxis"])
     }
     static ApplyGamepadRightTriggerDeadZone(e)
     {
-        this.Q70(e, ["Gamepad_RightTriggerAxis"])
+        this.q90(e, ["Gamepad_RightTriggerAxis"])
     }
-    static Q70(e, a)
+    static q90(e, a)
     {
         var t = this.MapGamepadDeadZoneUiToEngine(e);
         for (const r of a) UE.KuroStaticLibrary.SetInputKeyDeadZone(Global_1.Global.CharacterController, 0, new UE.Key(new UE.FName(r)), t)
@@ -717,7 +718,7 @@ this.bWd]), GameSettingsDeviceRender_1.GameSettingsDeviceRender.EnableXeSS(this.
     {
         var a, t;
         r = ModelManager_1.ModelManager.MenuModel.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.IMAGEQUALITY);
-        return void 0 !== r && !!(r = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDeviceRenderFeature(r)) && (a = ((r = r.LoadingRangeScale) - 100) / 2; a = MathUtils_1.MathUtils.Clamp(100 + a * e, 100, r) / 100, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wp.Runtime.PlannedLoadingRangeScaleExtra " + a), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wp.Runtime.LoadingRangeScaleExtra " + a), void 0 !== this.yxC && void 0 !== this.SxC && void 0 !== this.MxC && (Info_1.Info.IsPcOrGamepadPlatform() ? (r = this.yxC * a, UE.KuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Float("r.Kuro.Foliage.GrassCullDistanceMax", r); t = this.MxC + .3 * e, UE.KuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Float("foliage.LODDistanceScale", t), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 92, "ApplyLoadingRangeScaleLevel", ["grassCullDistance", r], ["grassLODDistanceScale", t])) : (r = this.SxC * a, UE.KuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Float("r.Kuro.Foliage.MobileGrassCullDistanceMax", r); t = this.MxC + .15 * e, UE.KuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Float("foliage.LODDistanceScale", t), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 92, "ApplyLoadingRangeScaleLevel", ["grassCullDistance", r], ["grassLODDistanceScale", t]))), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LoadingRangeScaleChanged, a), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(838, e.toString()), !0)
+        return void 0 !== r && !!(r = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDeviceRenderFeature(r)) && (a = ((r = r.LoadingRangeScale) - 100) / 2; a = MathUtils_1.MathUtils.Clamp(100 + a * e, 100, r) / 100, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wp.Runtime.PlannedLoadingRangeScaleExtra " + a), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wp.Runtime.LoadingRangeScaleExtra " + a), void 0 !== this.yxC && void 0 !== this.SxC && void 0 !== this.MxC && (Info_1.Info.IsPcOrGamepadPlatform() ? (r = this.yxC * a, UE.KuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Float("r.Kuro.Foliage.GrassCullDistanceMax", r); t = this.MxC + .3 * e, UE.KuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Float("foliage.LODDistanceScale", t), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 93, "ApplyLoadingRangeScaleLevel", ["grassCullDistance", r], ["grassLODDistanceScale", t])) : (r = this.SxC * a, UE.KuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Float("r.Kuro.Foliage.MobileGrassCullDistanceMax", r); t = this.MxC + .15 * e, UE.KuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Float("foliage.LODDistanceScale", t), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 93, "ApplyLoadingRangeScaleLevel", ["grassCullDistance", r], ["grassLODDistanceScale", t]))), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LoadingRangeScaleChanged, a), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(838, e.toString()), !0)
     }
 }(exports.GameSettingsUtils = GameSettingsUtils).kYc = void 0;
 GameSettingsUtils.OYc = void 0;

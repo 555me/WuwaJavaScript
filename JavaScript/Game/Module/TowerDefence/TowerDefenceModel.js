@@ -80,7 +80,7 @@ class TowerDefenseModel extends ModelBase_1.ModelBase
     }
     OnLeaveLevel()
     {
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 64, "标记真正的离开场景时机，用于还原数据");
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 65, "标记真正的离开场景时机，用于还原数据");
         this.PhantomMessageCache.OwnPhantomInBattleDataCache.clear(), !0
     }
     ICa()
@@ -96,6 +96,7 @@ class TowerDefenseModel extends ModelBase_1.ModelBase
                     var r = {
                         Name: o.Title,
                         Description: o.Description,
+                        UnlockDescription: o.UnlockDescription,
                         ExpThreshold: o.ExpLevel
                     };
                     e.push(r)
@@ -123,12 +124,12 @@ class TowerDefenseModel extends ModelBase_1.ModelBase
         t = e.GetPlayerId();
         e = e.GetConfigId;
         r = this.GetOwnerData(t, e);
-        return r ? (r.PhantomId <= 0 && Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 64, "塔防战斗中获取声骸ID失败：未赋值声骸", ["PlayerID", t], ["RoleCfgID", e], ["Owner Data", r]), r.PhantomId) : (Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 64, "塔防战斗中获取声骸ID失败：未获取OwnerData", ["PlayerID", t], ["RoleCfgID", e], ["Owner Data", r]), TowerDefenceDefine_1.DEFAULT_ID)
+        return r ? (r.PhantomId <= 0 && Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 65, "塔防战斗中获取声骸ID失败：未赋值声骸", ["PlayerID", t], ["RoleCfgID", e], ["Owner Data", r]), r.PhantomId) : (Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 65, "塔防战斗中获取声骸ID失败：未获取OwnerData", ["PlayerID", t], ["RoleCfgID", e], ["Owner Data", r]), TowerDefenceDefine_1.DEFAULT_ID)
     }
     SZs(e)
     {
         var t = this.fZs.get(e);
-        return t ? t.SkillDataList : (Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 64, "未能获得塔防声骸技能配置", ["TowerDefensePhantomId", e]), [])
+        return t ? t.SkillDataList : (Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 65, "未能获得塔防声骸技能配置", ["TowerDefensePhantomId", e]), [])
     }
     GetCurrentPhantomSkillCfgListInBattle()
     {
@@ -157,7 +158,7 @@ class TowerDefenseModel extends ModelBase_1.ModelBase
         if (t)
         {
             var n = this.fZs.get(t.s5n);
-            if (!n) return Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 64, "战斗中声骸ID，协议与配置不匹配，以协议ID找不到配置数据", ["协议声骸ID", t.s5n]), r;
+            if (!n) return Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 65, "战斗中声骸ID，协议与配置不匹配，以协议ID找不到配置数据", ["协议声骸ID", t.s5n]), r;
             var o = t.F6n;
             let e = 0;
             1 <= o && 1 < n.MaxLevel && (e = (n.MaxLevel === t.F6n ? n.SkillDataList[o - 2] : n.SkillDataList[o - 1]).ExpThreshold ?? 0);
@@ -233,6 +234,7 @@ class TowerDefenseModel extends ModelBase_1.ModelBase
                     RewardState: o,
                     RewardButtonText: this.Vea(o),
                     RewardButtonRedDot: 1 === o,
+                    ProgressText: this.uQv(T.Score),
                     ClickFunction: () =>
                     {
                         TowerDefenceController_1.TowerDefenseController.RequestScoreReward(T.Id)
@@ -247,9 +249,9 @@ class TowerDefenseModel extends ModelBase_1.ModelBase
             var s, f;
             c = [];
             h = TowerDefenceInstanceById_1.configTowerDefenceInstanceById.GetConfig(I.Id);
-            D = h.InstanceId;
-            l = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(D);
-            l = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(l.MapName);
+            l = h.InstanceId;
+            D = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(l);
+            D = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(D.MapName);
             d = h.RewardId;
             for ([s, f] of DropPackageById_1.configDropPackageById.GetConfig(d).DropPreview) c.push([
             {
@@ -257,21 +259,22 @@ class TowerDefenseModel extends ModelBase_1.ModelBase
                 IncId: 0
             }, f]);
             d = this.PhantomMessageCache.GetPassRewardStateById(I.Id);
-            D = {
-                Id: D,
+            l = {
+                Id: l,
                 NameText: "",
                 NameTextId: h.IsDifficult ? "TowerDefenceclear" : "ConditionGroup_12100401_HintText",
-                NameTextArgs: h.IsDifficult ? [l] : [l, h.RewardScore.toString()],
+                NameTextArgs: h.IsDifficult ? [D] : [D, h.RewardScore.toString()],
                 RewardList: c,
                 RewardState: d,
                 RewardButtonText: this.Vea(d),
                 RewardButtonRedDot: 1 === d,
+                ProgressText: h.IsDifficult ? void 0 : this.uQv(h.RewardScore),
                 ClickFunction: () =>
                 {
                     TowerDefenceController_1.TowerDefenseController.RequestInstanceReward(I.Id)
                 }
             };
-            (h.IsDifficult ? a : i).push(D)
+            (h.IsDifficult ? a : i).push(l)
         }
         i.sort(this.Vil), a.sort(this.Vil);
         var _ = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("TowerDefenceFullPoint");
@@ -298,6 +301,10 @@ class TowerDefenseModel extends ModelBase_1.ModelBase
             Source: "TowerDefence"
         });
         return _
+    }
+    uQv(e)
+    {
+        return Math.min(this.PhantomMessageCache.TotalScore, e) + "/" + e
     }
     Vea(e)
     {
@@ -376,7 +383,7 @@ class TowerDefenseModel extends ModelBase_1.ModelBase
     TryAddTimerInBattle(e, t, r)
     {
         var n;
-        void 0 !== e && (this.TimerCacheInBattle.has(t) || this.TimerCacheInBattle.set(t, new Map), (n = this.TimerCacheInBattle.get(t)).has(r) && (n.get(r).Remove(), Log_1.Log.CheckError()) && Log_1.Log.Error("TowerDefense", 64, "同一玩家的同一角色已经有timer用于复活倒计时，其将被停止，用新timer取代", ["playerId", t], ["roleId", r]), n.set(r, e))
+        void 0 !== e && (this.TimerCacheInBattle.has(t) || this.TimerCacheInBattle.set(t, new Map), (n = this.TimerCacheInBattle.get(t)).has(r) && (n.get(r).Remove(), Log_1.Log.CheckError()) && Log_1.Log.Error("TowerDefense", 65, "同一玩家的同一角色已经有timer用于复活倒计时，其将被停止，用新timer取代", ["playerId", t], ["roleId", r]), n.set(r, e))
     }
     TryRemoveTimerInBattle(e, t)
     {
@@ -404,6 +411,14 @@ class TowerDefenseModel extends ModelBase_1.ModelBase
         for (const r of e)
             if (r.ActivityId === this.PhantomMessageCache.Id && t.TotalScore >= r.Score && !t.ScoreRewardCache.has(r.Id)) return !0;
         return !1
+    }
+    GetMaxScoreRewardThreshold()
+    {
+        var e = TowerDefenceRewardAll_1.configTowerDefenceRewardAll.GetConfigList();
+        if (!e) return 0;
+        let t = 0;
+        for (const r of e) r.ActivityId === this.PhantomMessageCache.Id && r.Score > t && (t = r.Score);
+        return t
     }
     CheckHasPassReward()
     {
@@ -476,8 +491,6 @@ this.PhantomMessageCache.Id]), !1)
     }
     CheckPhantomIsOccupied(e)
     {
-        for (const t of this.PhantomOwnerDataList)
-            if (t.PhantomId !== TowerDefenceDefine_1.DEFAULT_ID && t.PhantomId === e) return !0;
         return !1
     }
     GetOwnerData(e, t)
@@ -544,7 +557,7 @@ class ParsedTowerDefenseMsg extends ActivityData_1.ActivityBaseData
     PhraseEx(e)
     {
         var t = e.pzs;
-        t ? this.ParseTowerDefenseActivityData(t) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 64, "塔防数据为空，请确认活动协议类型是否正确", ["ActivityId", e.s5n], ["ActivityType", e.h5n])
+        t ? this.ParseTowerDefenseActivityData(t) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 65, "塔防数据为空，请确认活动协议类型是否正确", ["ActivityId", e.s5n], ["ActivityType", e.h5n])
     }
     GetExDataRedPointShowState()
     {
@@ -552,7 +565,7 @@ class ParsedTowerDefenseMsg extends ActivityData_1.ActivityBaseData
     }
     ParseTowerDefenseActivityData(e)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 64, "解析塔防活动数据", ["data", e]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 65, "解析塔防活动数据", ["data", e]);
         this.ScoreRewardCache.clear();
         this.TotalScore = 0;
         for (const r of e.Szs)
@@ -565,7 +578,7 @@ class ParsedTowerDefenseMsg extends ActivityData_1.ActivityBaseData
     }
     ParseTowerDefenseInstanceDataList(e; t = !0)
     {
-        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 64, "解析塔防关卡数据", ["dataList", e], ["是否全量更新", t]), t)
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 65, "解析塔防关卡数据", ["dataList", e], ["是否全量更新", t]), t)
         {
             this.TotalScore = 0;
             this.StageListCache.length = 0;
@@ -582,13 +595,13 @@ class ParsedTowerDefenseMsg extends ActivityData_1.ActivityBaseData
                     Rewarded: i.mLs,
                     Record: i.tBs,
                     RecordOverThreshold: i.tBs >= r.RewardScore
-                }; this.StageListCache.push(r); this.StageMapCache.set(i.s5n, r)) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 64, "塔防副本协议数据与配置不匹配，协议ID：" + i.s5n)
+                }; this.StageListCache.push(r); this.StageMapCache.set(i.s5n, r)) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 65, "塔防副本协议数据与配置不匹配，协议ID：" + i.s5n)
             }
         }
         else
         {
             for (const a of e)
-                if (!this.StageMapCache.has(a.s5n)) return void(Log_1.Log.CheckInfo() && Log_1.Log.Info("TowerDefense", 64, "塔防关卡协议存量更新时，出现未缓存的数据，本条协议不更新", ["协议数据", e]));
+                if (!this.StageMapCache.has(a.s5n)) return void(Log_1.Log.CheckInfo() && Log_1.Log.Info("TowerDefense", 65, "塔防关卡协议存量更新时，出现未缓存的数据，本条协议不更新", ["协议数据", e]));
             for (const s of e)
             {
                 var n = TowerDefenceInstanceById_1.configTowerDefenceInstanceById.GetConfig(s.s5n);
@@ -606,7 +619,7 @@ class ParsedTowerDefenseMsg extends ActivityData_1.ActivityBaseData
     }
     ParseTowerDefenseOwnPhantomDataList(e)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 64, "解析塔防声骸数据", ["infoList", e]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 65, "解析塔防声骸数据", ["infoList", e]);
         for (const r of e)
         {
             var t = this.OwnPhantomInBattleDataCache.get(r.s5n);
@@ -643,21 +656,21 @@ class ParsedTowerDefenseMsg extends ActivityData_1.ActivityBaseData
     {
         var t = TimeUtil_1.TimeUtil.GetServerTimeStamp();
         r = this.StageMapCache.get(e);
-        return r ? r.UnlockTime < t : (Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 64, "塔防关卡协议数据丢失", ["TowerDefenseInstanceId", e], ["关卡协议缓存";
+        return r ? r.UnlockTime < t : (Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 65, "塔防关卡协议数据丢失", ["TowerDefenseInstanceId", e], ["关卡协议缓存";
 this.StageMapCache]), !1)
     }
     IsPassedInstance(e)
     {
         var e = TowerDefenceInstanceByInstanceId_1.configTowerDefenceInstanceByInstanceId.GetConfig(e);
         t = this.StageMapCache.get(e.Id);
-        return t ? t.Passed : (Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 64, "是否通关数据查询,塔防关卡协议数据丢失", ["TowerDefenseInstanceId", e.Id], ["关卡协议缓存";
+        return t ? t.Passed : (Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 65, "是否通关数据查询,塔防关卡协议数据丢失", ["TowerDefenseInstanceId", e.Id], ["关卡协议缓存";
 this.StageMapCache]), !1)
     }
     GetPassTimeByInstanceId(e)
     {
         var e = TowerDefenceInstanceByInstanceId_1.configTowerDefenceInstanceByInstanceId.GetConfig(e);
         t = this.StageMapCache.get(e.Id);
-        return t ? t.PassTime : (Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 64, "获取通关时间数据,塔防关卡协议数据丢失", ["TowerDefenseInstanceId", e.Id], ["关卡协议缓存";
+        return t ? t.PassTime : (Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 65, "获取通关时间数据,塔防关卡协议数据丢失", ["TowerDefenseInstanceId", e.Id], ["关卡协议缓存";
 this.StageMapCache]), 0)
     }
     GetSuitableInstanceId()
@@ -668,6 +681,20 @@ this.StageMapCache]), 0)
             {
                 var t = TowerDefenceInstanceById_1.configTowerDefenceInstanceById.GetConfig(r.Id);
                 if (e = t?.InstanceId ?? 0; 0 === r.Record)
+                {
+                    if (!t?.IsDifficult) break;
+                    if (!r.Passed) break
+                }
+            } return e
+    }
+    GetSuitableStageId()
+    {
+        let e = 0;
+        for (const r of this.StageListCache)
+            if (this.IsStageUnlockedByTowerDefenseInstanceId(r.Id))
+            {
+                var t = TowerDefenceInstanceById_1.configTowerDefenceInstanceById.GetConfig(r.Id);
+                if (e = t?.Id ?? 0; 0 === r.Record)
                 {
                     if (!t?.IsDifficult) break;
                     if (!r.Passed) break

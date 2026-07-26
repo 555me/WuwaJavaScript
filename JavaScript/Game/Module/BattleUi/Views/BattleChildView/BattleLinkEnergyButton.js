@@ -68,7 +68,7 @@ class BattleLinkEnergyButton extends FormationExtraButton_1.FormationExtraButton
         };
         this.oTn = (t, i) =>
         {
-            this.IsValidScore(t) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "新版Link评分变化", ["scoreId", t], ["score", i]), i < this.IBn.LowerUpperLimits[0] ? this.SBn = void 0 : i >= this.TBn.LowerUpperLimits[1] ? this.SBn = this.TBn : this.SBn = this.IBn; this.SIn(i; this.SBn))
+            this.IsValidScore(t) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "新版Link评分变化", ["scoreId", t], ["score", i]), i < this.IBn.LowerUpperLimits[0] ? this.SBn = void 0 : i >= this.TBn.LowerUpperLimits[1] ? this.SBn = this.TBn : this.SBn = this.IBn; this.SIn(i; this.SBn))
         };
         this.br1 = t =>
         {
@@ -168,7 +168,7 @@ class BattleLinkEnergyButton extends FormationExtraButton_1.FormationExtraButton
     }
     SIn(t, i)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "新版Link评分按钮更新", ["score", t], ["level", i?.Level]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "新版Link评分按钮更新", ["score", t], ["level", i?.Level]);
         this.AAe = t;
         this.nel = !!i;
         this.uel(t), t >= this.xte && !this.sel ? (this.sel = !0; this.SPe?.StopSequenceByKey("Restart"); this.SPe?.PlaySequencePurely("Full"); this.SetLinkButtonState(1)) : t !== this.xte && this.sel && (this.sel = !1; this.SPe?.StopSequenceByKey("Full"); this.SPe?.PlaySequencePurely("Restart"); this.SetLinkButtonState(0))
@@ -194,7 +194,7 @@ class BattleLinkEnergyButton extends FormationExtraButton_1.FormationExtraButton
                 t > s && (t = s; this.IBn = e), i < s && (i = s; this.TBn = e)
             }
             this.xte = this.TBn.LowerUpperLimits[0];
-            this.xte <= 0 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "新版Link评分最大值不合法", ["MaxScore";
+            this.xte <= 0 && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "新版Link评分最大值不合法", ["MaxScore";
 this.xte])
         }
     }

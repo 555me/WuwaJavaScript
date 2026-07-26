@@ -15,13 +15,13 @@ class FloroRanchSelfDefineValueActionData extends FloroRanchActionBase_1.FloroRa
     {
         super(e);
         this.Fre = void 0;
-        this.Fre = e.bc0
+        this.Fre = e.kc0
     }
     async OnExecute()
     {
         var e, o, t, a;
         r = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetEntity(this.Fre.Slu);
-        return r ? (e = r.CheckGetComponent(0); o = Number(MathUtils_1.MathUtils.LongToBigInt(this.Fre.Pc0)); t = Number(MathUtils_1.MathUtils.LongToBigInt(this.Fre.Ac0)); a = Number(MathUtils_1.MathUtils.LongToBigInt(this.Fre.Uc0)), e.TagData.SetDynamicParams(o, t, a), FloroRanchDebugLogUtil_1.FloroRanchDebugLogUtil.LogSelfDefineValueActionInfo(r, o, t, a)) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "FloroRanchSelfDefineValueActionData OnExecute 实体不存在", ["UnitIncId";
+        return r ? (e = r.CheckGetComponent(0); o = Number(MathUtils_1.MathUtils.LongToBigInt(this.Fre.qc0)); t = Number(MathUtils_1.MathUtils.LongToBigInt(this.Fre.Gc0)); a = Number(MathUtils_1.MathUtils.LongToBigInt(this.Fre.Oc0)), e.TagData.SetDynamicParams(o, t, a), FloroRanchDebugLogUtil_1.FloroRanchDebugLogUtil.LogSelfDefineValueActionInfo(r, o, t, a)) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "FloroRanchSelfDefineValueActionData OnExecute 实体不存在", ["UnitIncId";
 this.Fre.Slu]), Promise.resolve()
     }
 }

@@ -4,11 +4,12 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 const UE = require("ue");
+TsAnimNotifyStateBase_1 = require("../../../AnimNotifyState/TsAnimNotifyStateBase");
 TsBaseCharacter_1 = require("../../../Character/TsBaseCharacter");
 EffectRuntimeGhostEffectContext_1 = require("../../../Effect/EffectContext/EffectRuntimeGhostEffectContext");
 EffectSystem_1 = require("../../../Effect/EffectSystem");
 TsBaseVehicle_1 = require("../../../NewWorld/Vehicle/TsBaseVehicle");
-class AnimNotifyStateGhost extends UE.KuroAnimNotifyState
+class AnimNotifyStateGhost extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -23,6 +24,7 @@ class AnimNotifyStateGhost extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
+        super.Constructor();
         this.EffectHandleMap = void 0
     }
     GetNotifyName()
@@ -52,8 +54,9 @@ class AnimNotifyStateGhost extends UE.KuroAnimNotifyState
     }
     K2_NotifyEnd(t, e)
     {
-        var s;
-        return this.EffectHandleMap && ((s = this.EffectHandleMap.get(t)) && EffectSystem_1.EffectSystem.IsValid(s) && EffectSystem_1.EffectSystem.StopEffectById(s, "[AnimNotifyStateGhost.K2_NotifyEnd]", !1); this.EffectHandleMap.delete(t)), !0
+        var s = this.EffectHandleMap.get(t);
+        return s && EffectSystem_1.EffectSystem.IsValid(s) && EffectSystem_1.EffectSystem.StopEffectById(s, "[AnimNotifyStateGhost.K2_NotifyEnd]", !1);
+        this.EffectHandleMap.delete(t), !0
     }
 }
 exports.default = AnimNotifyStateGhost;

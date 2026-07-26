@@ -26,67 +26,67 @@ class LordGymChallengeRecordView extends UiViewBase_1.UiViewBase
         super(...arguments);
         this.lqe = void 0;
         this.IJl = 0;
-        this.LZ0 = 0;
-        this.HK0 = 0;
-        this.jK0 = 0;
-        this.$K0 = [];
+        this.fev = 0;
+        this.AQ0 = 0;
+        this.UQ0 = 0;
+        this.DQ0 = [];
         this.ruf = void 0;
         this.bSi = void 0;
-        this.WK0 = [];
+        this.xQ0 = [];
         this.Hea = void 0;
-        this.BCv = "switch";
+        this.JEv = "switch";
         this.AMo = () =>
         {
             this.CloseMe()
         };
-        this.KK0 = t =>
+        this.BQ0 = t =>
         {
-            this.HK0 === t ? this.QK0() : (this.HK0 = t; this.QK0(); this.XK0(); this.OSi(); this.sFe())
+            this.AQ0 === t ? this.kQ0() : (this.AQ0 = t; this.kQ0(); this.GQ0(); this.OSi(); this.sFe())
         };
-        this.YK0 = () =>
+        this.qQ0 = () =>
         {
-            var t = this.$K0.indexOf(this.jK0);
-            t <= 0 || (this.jK0 = this.$K0[t - 1]; this.zK0(); this.OSi(); this.sFe())
+            var t = this.DQ0.indexOf(this.UQ0);
+            t <= 0 || (this.UQ0 = this.DQ0[t - 1]; this.OQ0(); this.OSi(); this.sFe())
         };
-        this.JK0 = () =>
+        this.FQ0 = () =>
         {
-            var t = this.$K0.indexOf(this.jK0);
-            t < 0 || t >= this.$K0.length - 1 || (this.jK0 = this.$K0[t + 1]; this.zK0(); this.OSi(); this.sFe())
+            var t = this.DQ0.indexOf(this.UQ0);
+            t < 0 || t >= this.DQ0.length - 1 || (this.UQ0 = this.DQ0[t + 1]; this.OQ0(); this.OSi(); this.sFe())
         };
-        this.Hwn = () => new LordGymFilterTypeTabItem(this.KK0);
+        this.Hwn = () => new LordGymFilterTypeTabItem(this.BQ0);
         this.VSi = () => new LordGymRecordItem
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIScrollViewWithScrollbarComponent], [2, UE.UIItem], [3, UE.UIButtonComponent], [4, UE.UIButtonComponent], [5, UE.UIText], [6, UE.UIScrollViewWithScrollbarComponent], [7, UE.UIItem], [8, UE.UIItem]];
         this.BtnBindInfo = [[3;
-this.YK0], [4;
-this.JK0]]
+this.qQ0], [4;
+this.FQ0]]
     }
     async OnBeforeStartAsync()
     {
         var t = this.OpenParam;
-        "number" == typeof t ? this.IJl = t : t && "object" == typeof t && (this.IJl = (t = t).EntranceId ?? 0; this.LZ0 = t.Difficulty ?? 0);
-        this.WK0 = (ConfigManager_1.ConfigManager.LordGymConfig.GetAllLordGymFilterTypeConfig() ?? []).filter(t => t.Id in LordGymDefine_1.ELordGymFilter);
+        "number" == typeof t ? this.IJl = t : t && "object" == typeof t && (this.IJl = (t = t).EntranceId ?? 0; this.fev = t.Difficulty ?? 0);
+        this.xQ0 = (ConfigManager_1.ConfigManager.LordGymConfig.GetAllLordGymFilterTypeConfig() ?? []).filter(t => t.Id in LordGymDefine_1.ELordGymFilter);
         this.ruf = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1); this.Hwn);
         this.bSi = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(6); this.VSi);
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem;
-        this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), await Promise.all([this.ruf.RefreshByDataAsync(this.WK0);
+        this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), await Promise.all([this.ruf.RefreshByDataAsync(this.xQ0);
 this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())]);
         this.lqe.SetCloseCallBack(this.AMo);
         this.lqe.SetTitleByTextIdAndArgNew("LordRecordTitile_01")
     }
     OnStart()
     {
-        var t = this.ZK0();
-        this.HK0 = this.WK0[t]?.Id ?? 0, 0 < this.LZ0 && (this.jK0 = this.LZ0);
-        this.QK0();
-        this.XK0();
+        var t = this.NQ0();
+        this.AQ0 = this.xQ0[t]?.Id ?? 0, 0 < this.fev && (this.UQ0 = this.fev);
+        this.kQ0();
+        this.GQ0();
         this.OSi()
     }
-    QK0()
+    kQ0()
     {
-        for (const t of this.ruf?.GetScrollItemList() ?? []) t.SetToggleActive(t.GetFilterTypeId() === this.HK0)
+        for (const t of this.ruf?.GetScrollItemList() ?? []) t.SetToggleActive(t.GetFilterTypeId() === this.AQ0)
     }
     OnBeforeDestroy()
     {
@@ -97,12 +97,12 @@ this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())]);
     }
     sFe()
     {
-        this.Hea?.StopSequenceByKey(this.BCv);
-        this.Hea?.PlayLevelSequenceByName(this.BCv)
+        this.Hea?.StopSequenceByKey(this.JEv);
+        this.Hea?.PlayLevelSequenceByName(this.JEv)
     }
-    ZK0()
+    NQ0()
     {
-        if (0 !== this.WK0.length && 0 < this.IJl)
+        if (0 !== this.xQ0.length && 0 < this.IJl)
         {
             var t = ConfigManager_1.ConfigManager.LordGymConfig;
             for (const e of t.GetLordGymEntranceLordList(this.IJl) ?? [])
@@ -111,47 +111,47 @@ this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())]);
                 if (i)
                 {
                     const s = i.FilterType;
-                    i = this.WK0.findIndex(t => t.Id === s);
+                    i = this.xQ0.findIndex(t => t.Id === s);
                     if (0 <= i) return i
                 }
             }
         }
         return 0
     }
-    wZ0(t)
+    Cev(t)
     {
-        return t.FilterType === this.HK0
+        return t.FilterType === this.AQ0
     }
-    XK0()
+    GQ0()
     {
-        this.$K0 = this.eQ0(), 0 < this.$K0.length ? this.$K0.includes(this.jK0) || (this.jK0 = this.$K0[0]) : this.jK0 = 0;
-        this.zK0();
-        this.tQ0()
+        this.DQ0 = this.VQ0(), 0 < this.DQ0.length ? this.DQ0.includes(this.UQ0) || (this.UQ0 = this.DQ0[0]) : this.UQ0 = 0;
+        this.OQ0();
+        this.HQ0()
     }
-    eQ0()
+    VQ0()
     {
-        if (!this.HK0) return [];
+        if (!this.AQ0) return [];
         var t = ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymAllConfig() ?? [];
         i = new Set;
-        for (const e of t) e.IsDebug || this.wZ0(e) && ModelManager_1.ModelManager.LordGymModel.GetLordGymIsUnLock(e.Id) && i.add(e.Difficulty);
+        for (const e of t) e.IsDebug || this.Cev(e) && ModelManager_1.ModelManager.LordGymModel.GetLordGymIsUnLock(e.Id) && i.add(e.Difficulty);
         return Array.from(i).sort((t, i) => t - i)
     }
-    zK0()
+    OQ0()
     {
         var t = this.GetText(5);
-        t && (0 === this.jK0 ? t.SetUIActive(!1) : (t.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(t, "LordGymDifficulty"; this.jK0.toString())))
+        t && (0 === this.UQ0 ? t.SetUIActive(!1) : (t.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(t, "LordGymDifficulty"; this.UQ0.toString())))
     }
-    tQ0()
+    HQ0()
     {
-        var t = 1 < this.$K0.length;
+        var t = 1 < this.DQ0.length;
         this.GetButton(3)?.RootUIComp.SetUIActive(t);
         this.GetButton(4)?.RootUIComp.SetUIActive(t)
     }
     HSi()
     {
-        if (!this.HK0 || !this.jK0) return [];
+        if (!this.AQ0 || !this.UQ0) return [];
         var t = [];
-        for (const i of ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymAllConfig() ?? []) i.IsDebug || this.wZ0(i) && i.Difficulty === this.jK0 && ModelManager_1.ModelManager.LordGymModel.GetLordGymIsUnLock(i.Id) && t.push(i);
+        for (const i of ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymAllConfig() ?? []) i.IsDebug || this.Cev(i) && i.Difficulty === this.UQ0 && ModelManager_1.ModelManager.LordGymModel.GetLordGymIsUnLock(i.Id) && t.push(i);
         return t.sort((t, i) => t.Id - i.Id), t
     }
     OSi()
@@ -169,10 +169,10 @@ class LordGymFilterTypeTabItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         super();
         this.Bn = t;
-        this.rQ0 = 0;
+        this.$Q0 = 0;
         this.N8e = () =>
         {
-            this.Bn(this.rQ0)
+            this.Bn(this.$Q0)
         }
     }
     OnRegisterComponent()
@@ -183,11 +183,11 @@ this.N8e]]
     }
     Refresh(t, i, e)
     {
-        this.rQ0 = t.Id, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.Name)
+        this.$Q0 = t.Id, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.Name)
     }
     GetFilterTypeId()
     {
-        return this.rQ0
+        return this.$Q0
     }
     SetToggleActive(t)
     {
@@ -228,7 +228,7 @@ class LordGymRecordItem extends UiPanelBase_1.UiPanelBase
     {
         var s, r, h;
         o = t.MonsterList?.[0];
-        o && (h = this.oQ0(t.Id); this.SetTextureByPath(h; this.GetTexture(7)); h = ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterName(o); this.GetText(0).SetText(h), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Text_InstanceDungeonRecommendLevel_Text", t.MonsterLevel.toString()); o = ModelManager_1.ModelManager.LordGymModel.GetLordGymIsUnLock(t.Id); h = ModelManager_1.ModelManager.LordGymModel.GetLastGymFinish(t.Id); s = void 0 !== (t = ModelManager_1.ModelManager.LordGymModel.LordGymRecord.get(t.Id)); r = !o || !h; h = o && h && !s, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), "PrefabTextItem_LordLocked_Text"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "PrefabTextItem_LordNorecord_Text"); this.GetItem(5).SetUIActive(r); this.GetText(4).SetUIActive(h); this.GetText(2).SetUIActive(s && o); this.tFe.SetActive(s), o) && s && (this.GetText(2)?.SetText(TimeUtil_1.TimeUtil.GetTimeString(t.Qxs)); this.tFe.RefreshByData(this.cyi(t)))
+        o && (h = this.WQ0(t.Id); this.SetTextureByPath(h; this.GetTexture(7)); h = ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterName(o); this.GetText(0).SetText(h), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Text_InstanceDungeonRecommendLevel_Text", t.MonsterLevel.toString()); o = ModelManager_1.ModelManager.LordGymModel.GetLordGymIsUnLock(t.Id); h = ModelManager_1.ModelManager.LordGymModel.GetLastGymFinish(t.Id); s = void 0 !== (t = ModelManager_1.ModelManager.LordGymModel.LordGymRecord.get(t.Id)); r = !o || !h; h = o && h && !s, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), "PrefabTextItem_LordLocked_Text"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "PrefabTextItem_LordNorecord_Text"); this.GetItem(5).SetUIActive(r); this.GetText(4).SetUIActive(h); this.GetText(2).SetUIActive(s && o); this.tFe.SetActive(s), o) && s && (this.GetText(2)?.SetText(TimeUtil_1.TimeUtil.GetTimeString(t.Qxs)); this.tFe.RefreshByData(this.cyi(t)))
     }
     cyi(i)
     {
@@ -240,7 +240,7 @@ class LordGymRecordItem extends UiPanelBase_1.UiPanelBase
         };
         return e
     }
-    oQ0(t)
+    WQ0(t)
     {
         let i = 0;
         for (const e of ConfigManager_1.ConfigManager.LordGymConfig.GetLordGymEntranceAllConfig() ?? [])

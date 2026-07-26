@@ -56,7 +56,7 @@ class SettingGridLayout extends UiPanelBase_1.UiPanelBase
     }
     async RefreshAsync(t)
     {
-        await this.Tei.RefreshByDataAsync(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 75, "" + this.pDt)
+        await this.Tei.RefreshByDataAsync(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 76, "" + this.pDt)
     }
 }
 exports.SettingGridLayout = SettingGridLayout;

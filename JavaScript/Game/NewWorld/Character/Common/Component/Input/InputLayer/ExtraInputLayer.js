@@ -18,41 +18,34 @@ class ExtraInputLayer extends InputLayer_1.InputLayer
         super(...arguments);
         this.Aia = void 0;
         this.Vjd = !1;
-        this.aTm = !1;
         this.vq = !0
+    }
+    static GetBpInputClassPath(s)
+    {
+        s = s.Entity;
+        if (s)
+        {
+            var s = s.GetComponent(237);
+            t = s?.GetCharacterLoadTypeList();
+            e = s?.GetFightInfo()?.BpInputMap;
+            if (t && e)
+                for (const a of t)
+                {
+                    var n = e.Get(a)?.AssetPathName.toString() ?? "";
+                    if (n && "None" !== n) return n
+                }
+        }
     }
     Init(s, t)
     {
-        this.aTm = t;
-        var t = s.Entity;
-        s = t.GetComponent(237);
-        e = s?.GetCharacterLoadTypeList();
-        a = s?.GetFightInfo()?.BpInputMap;
-        let n = "";
-        if (e && a)
-            for (const r of e)
-            {
-                var u = a.Get(r);
-                if ((n = u?.AssetPathName.toString() ?? "") && "None" !== n)
-                {
-                    this.Vjd = !0;
-                    break
-                }
-            }
-        if (this.Vjd)
-            if (n)
-            {
-                {
-                    const i = t.GetComponent(3).Actor;
-                    ResourceSystem_1.ResourceSystem.LoadAsync(n, UE.Class; s =>
-                    {
-                        this.Aia = i.AddComponentByClass(s, !1, MathUtils_1.MathUtils.DefaultTransform, !1);
-                        this.Aia.OwnerActor = i
-                    })
-                }
-                t.GetComponent(318)?.IsMorphing() ? this.vq = !1 : this.vq = !0
-            }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 67, "[ExtraInputLayer]加载BpInput失败", ["EntityId", t.Id])
+        const e = s.Entity;
+        this.Vjd = !0;
+        const n = e.GetComponent(3).Actor;
+        ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.Class; s =>
+        {
+            s ? (this.Aia = n.AddComponentByClass(s, !1, MathUtils_1.MathUtils.DefaultTransform, !1); this.Aia.OwnerActor = n) : Log_1.Log.CheckError() && Log_1.Log.Error("Input", 68, "[ExtraInputLayer]加载BpInput失败", ["EntityId", e.Id])
+        });
+        e.GetComponent(318)?.IsMorphing() ? this.vq = !1 : this.vq = !0
     }
     Clear()
     {
@@ -112,7 +105,7 @@ class ExtraInputLayer extends InputLayer_1.InputLayer
                 case InputEnums_1.EInputAction.通用交互:
                     s = this.Aia.通用交互按下(e)
             }
-            return ExtraInputLayer.b0l.Stop(), !this.aTm || s && 0 !== s.CommandType ? s : ExtraInputLayer.GetSwallowCommand()
+            return ExtraInputLayer.b0l.Stop(), s
         }
     }
     HandleRelease(t, e)
@@ -162,7 +155,7 @@ class ExtraInputLayer extends InputLayer_1.InputLayer
                 case InputEnums_1.EInputAction.瞄准:
                     s = this.Aia.瞄准抬起(e)
             }
-            return ExtraInputLayer.q0l.Stop(), !this.aTm || s && 0 !== s.CommandType ? s : ExtraInputLayer.GetSwallowCommand()
+            return ExtraInputLayer.q0l.Stop(), s
         }
     }
     HandleHold(t, e)
@@ -214,7 +207,7 @@ class ExtraInputLayer extends InputLayer_1.InputLayer
                 case InputEnums_1.EInputAction.瞄准:
                     s = this.Aia.瞄准长按(e)
             }
-            return !this.aTm || s && 0 !== s.CommandType ? s : ExtraInputLayer.GetSwallowCommand()
+            return s
         }
     }
     DispatchPressEvent(s, t)
@@ -311,26 +304,6 @@ class ExtraInputLayer extends InputLayer_1.InputLayer
                 this.Aia.瞄准抬起事件(t)
         }
     }
-    HandlePressEx(s, t; e = 0)
-    {
-        if (this.Aia) return s === InputEnums_1.EInputAction.移动输入按键事件 ? (ExtraInputLayer.FVg.Start(); e = this.Aia.移动输入按下(t, e), ExtraInputLayer.FVg.Stop(), e) : this.HandlePress(s, t)
-    }
-    HandleReleaseEx(s, t; e = 0)
-    {
-        if (this.Aia) return s === InputEnums_1.EInputAction.移动输入按键事件 ? (ExtraInputLayer.NVg.Start(); e = this.Aia.移动输入抬起(t, e), ExtraInputLayer.NVg.Stop(), e) : this.HandleRelease(s, t)
-    }
-    HandleHoldEx(s, t; e = 0)
-    {
-        if (this.Aia) return s === InputEnums_1.EInputAction.移动输入按键事件 ? this.Aia.移动输入长按(t, e) : this.HandleHold(s, t)
-    }
-    DispatchPressEventEx(s, t; e = 0)
-    {
-        this.Aia && (s === InputEnums_1.EInputAction.移动输入按键事件 ? this.Aia.移动输入按下事件(t, e) : this.DispatchPressEvent(s, t))
-    }
-    DispatchReleaseEventEx(s, t; e = 0)
-    {
-        this.Aia && (s === InputEnums_1.EInputAction.移动输入按键事件 ? this.Aia.移动输入抬起事件(t, e) : this.DispatchReleaseEvent(s, t))
-    }
     IsValid()
     {
         return this.Vjd
@@ -341,6 +314,4 @@ class ExtraInputLayer extends InputLayer_1.InputLayer
     }
 }(exports.ExtraInputLayer = ExtraInputLayer).b0l = Stats_1.Stat.Create("ExtraInputLayer.HandlePress");
 ExtraInputLayer.q0l = Stats_1.Stat.Create("ExtraInputLayer.HandleRelease");
-ExtraInputLayer.FVg = Stats_1.Stat.Create("ExtraInputLayer.HandlePressEx");
-ExtraInputLayer.NVg = Stats_1.Stat.Create("ExtraInputLayer.HandleReleaseEx");
 //# sourceMappingURL=ExtraInputLayer.js.map

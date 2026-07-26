@@ -24,13 +24,13 @@ class GuessJokerPlotActionRunner
     {
         var i, s, o;
         e = t.Timing;
-        e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, "猜鬼牌剧情 - PlotActionRunner.PushPlotAction.PushPlotAction：push plot action " + t.PlotId); this.CurrentAction && this.CurrentAction.CanHardCut && t.CanHardCut ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 78, `猜鬼牌剧情 - PlotActionRunner.PushPlotAction.硬切：打断当前plot ${this.CurrentAction.PlotId}，执行新plot ` + t.PlotId); this.Xjg(); this.CurrentAction = t; this.CurrentAction.Start()) : (i = this.LMg(e, t.PlayerType); s = this.wMg(e, t.PlayerType); o = this.PMg(e, t.PlayerType), i || s || o ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, `猜鬼牌剧情 - PlotActionRunner.PushPlotAction.${e}失败，因为：队列中：${i}，执行中：${s}，CD中：` + o) : (this.Qjg.set(t, Date.now()); this.Queue.push(t))))
+        e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 79, "猜鬼牌剧情 - PlotActionRunner.PushPlotAction.PushPlotAction：push plot action " + t.PlotId); this.CurrentAction && this.CurrentAction.CanHardCut && t.CanHardCut ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 79, `猜鬼牌剧情 - PlotActionRunner.PushPlotAction.硬切：打断当前plot ${this.CurrentAction.PlotId}，执行新plot ` + t.PlotId); this.Xjg(); this.CurrentAction = t; this.CurrentAction.Start()) : (i = this.LMg(e, t.PlayerType); s = this.wMg(e, t.PlayerType); o = this.PMg(e, t.PlayerType), i || s || o ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 79, `猜鬼牌剧情 - PlotActionRunner.PushPlotAction.${e}失败，因为：队列中：${i}，执行中：${s}，CD中：` + o) : (this.Qjg.set(t, Date.now()); this.Queue.push(t))))
     }
     Xjg()
     {
         var t, i, s;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, "猜鬼牌剧情 - PlotActionRunner.InterruptCurrentAction：interrupt current action");
-        this.CurrentAction && (s = (t = this.CurrentAction).Timing; i = t.PlayerType; s = this.doC(s, i); this.TMg.delete(s); this.bMg = !1; this.Qjg.delete(t); this.OnActionDone(t), t.Finish(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, "猜鬼牌剧情 - PlotActionRunner.InterruptCurrentAction：finish current action"); this.CurrentAction = void 0)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 79, "猜鬼牌剧情 - PlotActionRunner.InterruptCurrentAction：interrupt current action");
+        this.CurrentAction && (s = (t = this.CurrentAction).Timing; i = t.PlayerType; s = this.doC(s, i); this.TMg.delete(s); this.bMg = !1; this.Qjg.delete(t); this.OnActionDone(t), t.Finish(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 79, "猜鬼牌剧情 - PlotActionRunner.InterruptCurrentAction：finish current action"); this.CurrentAction = void 0)
     }
     LMg(t, i)
     {
@@ -87,11 +87,11 @@ class GuessJokerPlotActionRunner
             s = Date.now() - s;
             if (s < o)
             {
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, `猜鬼牌剧情 - PlotActionRunner.Tick.执行plot ${i.PlotId}，等待时间：${s}ms，配置WaitDeleteTime：${o}ms`);
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 79, `猜鬼牌剧情 - PlotActionRunner.Tick.执行plot ${i.PlotId}，等待时间：${s}ms，配置WaitDeleteTime：${o}ms`);
                 t = i;
                 break
             }
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, `猜鬼牌剧情 - PlotActionRunner.Tick.丢弃plot ${i.PlotId}，等待时间：${s}ms，已超过配置WaitDeleteTime：${o}ms`)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 79, `猜鬼牌剧情 - PlotActionRunner.Tick.丢弃plot ${i.PlotId}，等待时间：${s}ms，已超过配置WaitDeleteTime：${o}ms`)
         }
         return t
     }

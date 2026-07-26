@@ -45,7 +45,7 @@ this.kVc]]
     }
     Es_()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69; this.constructor.name, ["BoardId";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70; this.constructor.name, ["BoardId";
 this.OpenParam?.BoardId], ["GridId";
 this.OpenParam?.GridData.Id])
     }
@@ -96,7 +96,7 @@ this.OpenParam?.GridData.Id])
     }
     OnBeforeDestroy()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "MoveDango=>关闭激活特性");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "MoveDango=>关闭激活特性");
         this.a3c();
         this.OpenParam?.Promise?.SetResult();
         this.ActivityData.UpdateBoardGridUiInfoShow(!0)
@@ -105,7 +105,7 @@ this.OpenParam?.GridData.Id])
     {}
     async UpdateData()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "MoveDango=>展示激活特性");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "MoveDango=>展示激活特性");
         this.ShowPanel?.SetActive(!0);
         this.GetPanel?.SetActive(!0), await Promise.all([this.PlaySequenceAsync("Start01");
 this.InitDangoActorList()]);

@@ -35,10 +35,10 @@ class NavigationGroup
     }
     get ListenerList()
     {
-        return this.keh && (this.keh = !1; this.fUv());
+        return this.keh && (this.keh = !1; this.mXv());
         this.Neh
     }
-    fUv()
+    mXv()
     {
         var r = UE.NewArray(UE.UIItem);
         i = new Map;
@@ -60,7 +60,7 @@ class NavigationGroup
         for (let t = 0; e = s.length; t < e;
             ++t) this.Neh.push(s[t])
     }
-    CUv(r)
+    gXv(r)
     {
         var i = new Map;
         for (let t = 0; e = r.length; t < e;
@@ -70,7 +70,7 @@ class NavigationGroup
     get LoopScrollSortListenerList()
     {
         var t = this.ListenerList;
-        const s = this.CUv(t);
+        const s = this.gXv(t);
         return t.slice().sort((t, e) =>
         {
             let r = 0;
@@ -81,7 +81,7 @@ class NavigationGroup
     get MultiTemplateScrollSortListenerList()
     {
         var t = this.ListenerList;
-        const s = this.CUv(t);
+        const s = this.gXv(t);
         return t.slice().sort((t, e) =>
         {
             let r = 0;

@@ -29,7 +29,7 @@ class BulletCasterBatch
             var a = m.BulletIndex - 1;
             a = new IBulletCaster_1.BulletCasterInitParam(t, m, l[a], o, r);
             u = BulletCasterFactory_1.BulletCasterClassFactory.GetInstance(h ?? IComponent_1.EBatchBulletMovementType.Sprint, a);
-            u ? this.BulletCasters.push(u) : Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 72, "构建批量发射子弹的时候工厂里面没拿出来", ["movementType", h], ["bulletCasterInitParam", a])
+            u ? this.BulletCasters.push(u) : Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 73, "构建批量发射子弹的时候工厂里面没拿出来", ["movementType", h], ["bulletCasterInitParam", a])
         }
     }
     Start()

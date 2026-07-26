@@ -94,7 +94,7 @@ class SeamlessTravelTreadmill
     Init(t, s)
     {
         this.ActorComp = Global_1.Global.BaseCharacter?.CharacterActorComponent;
-        this.ActorComp ? (this.IsActiveInternal = !1; this.Context = t; this.IsInit ? s(!0) : this.LoadFloor(s)) : Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 50, "[万向跑步机]初始化失败，无效的ActorComp", ["ActorName", Global_1.Global.BaseCharacter?.GetName()])
+        this.ActorComp ? (this.IsActiveInternal = !1; this.Context = t; this.IsInit ? s(!0) : this.LoadFloor(s)) : Log_1.Log.CheckError() && Log_1.Log.Error("Teleport", 51, "[万向跑步机]初始化失败，无效的ActorComp", ["ActorName", Global_1.Global.BaseCharacter?.GetName()])
     }
     Tick(t)
     {
@@ -154,7 +154,7 @@ class SeamlessTravelTreadmill
         ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.StaticMesh; t =>
         {
             var s, i;
-            t?.IsValid() && this.ActorComp?.Actor?.IsValid() && (this.GetInitFloorTransform(this.TmpTransform); this.Floor = ActorSystem_1.ActorSystem.Get(UE.StaticMeshActor.StaticClass(); this.TmpTransform.ToUeTransform(); this.ActorComp.Actor); this.Floor?.IsValid()) ? (GlobalData_1.GlobalData.IsPlayInEditor && this.Floor.SetActorLabel("SeamlessTravelTreadmillFloor"); s = this.TmpTransform.GetScale3D(); i = t.GetBounds(); this.FloorExtend.X = i.BoxExtent.X * s.X; this.FloorExtend.Y = i.BoxExtent.Y * s.Y; this.FloorExtend.Z = i.BoxExtent.Z, Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 50, "[万向跑步机]加载地板Mesh", ["Bound";
+            t?.IsValid() && this.ActorComp?.Actor?.IsValid() && (this.GetInitFloorTransform(this.TmpTransform); this.Floor = ActorSystem_1.ActorSystem.Get(UE.StaticMeshActor.StaticClass(); this.TmpTransform.ToUeTransform(); this.ActorComp.Actor); this.Floor?.IsValid()) ? (GlobalData_1.GlobalData.IsPlayInEditor && this.Floor.SetActorLabel("SeamlessTravelTreadmillFloor"); s = this.TmpTransform.GetScale3D(); i = t.GetBounds(); this.FloorExtend.X = i.BoxExtent.X * s.X; this.FloorExtend.Y = i.BoxExtent.Y * s.Y; this.FloorExtend.Z = i.BoxExtent.Z, Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 51, "[万向跑步机]加载地板Mesh", ["Bound";
 this.FloorExtend], ["Path", e]); this.Floor.StaticMeshComponent.SetMobility(2); this.Floor.StaticMeshComponent.SetStaticMesh(t); this.Floor.StaticMeshComponent.SetEnableGravity(!1); this.LoadFloorMaterial(h); this.Context.FloorParams || this.Floor.SetActorHiddenInGame(!0)) : this.HandleFalseInit(h)
         }, 100, "SeamlessTravel")
     }
@@ -166,10 +166,10 @@ this.FloorExtend], ["Path", e]); this.Floor.StaticMeshComponent.SetMobility(2); 
             const i = this.Context.FloorParams?.FloorMaterialPath;
             ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.MaterialInstance; t =>
             {
-                t?.IsValid() && this.Floor?.IsValid() && (this.Floor.StaticMeshComponent.SetMaterial(0, t), (t = this.Floor.StaticMeshComponent.CreateDynamicMaterialInstance(0, t))?.IsValid()) ? (s(!0); this.IsInitInternal = !0; this.FloorMatParams.Bind(t); this.Floor.StaticMeshComponent.SetMaterial(0, t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 50, "[万向跑步机]加载地板材质", ["Path", i])) : this.HandleFalseInit(s)
+                t?.IsValid() && this.Floor?.IsValid() && (this.Floor.StaticMeshComponent.SetMaterial(0, t), (t = this.Floor.StaticMeshComponent.CreateDynamicMaterialInstance(0, t))?.IsValid()) ? (s(!0); this.IsInitInternal = !0; this.FloorMatParams.Bind(t); this.Floor.StaticMeshComponent.SetMaterial(0, t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 51, "[万向跑步机]加载地板材质", ["Path", i])) : this.HandleFalseInit(s)
             }, 100, "SeamlessTravel.Treadmill")
         }
-        else this.HandleFalseInit(s), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 50, "[万向跑步机]没有配置材质，不加载")
+        else this.HandleFalseInit(s), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 51, "[万向跑步机]没有配置材质，不加载")
     }
     UpdateFloorMatUV(t)
     {
@@ -214,7 +214,7 @@ this.FloorExtend], ["Path", e]); this.Floor.StaticMeshComponent.SetMobility(2); 
     }
     ResetLockOnLocation(t, s)
     {
-        this.ActorComp && (t ? this.LockOnLocation.DeepCopy(t) : this.LockOnLocation.DeepCopy(this.ActorComp.ActorLocationProxy), s ? this.LockOnGravityDirect.DeepCopy(s) : this.LockOnGravityDirect.DeepCopy(this.ActorComp.ActorGravityDirectProxy); this.Floor?.IsValid() && (this.GetInitFloorTransform(this.TmpTransform); this.Floor.D_K2_SetActorTransform(this.TmpTransform.ToUeTransform(), !1, void 0, !0)), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Movement", 50, "[万向跑步机]重置Lock位置", ["LockLocation";
+        this.ActorComp && (t ? this.LockOnLocation.DeepCopy(t) : this.LockOnLocation.DeepCopy(this.ActorComp.ActorLocationProxy), s ? this.LockOnGravityDirect.DeepCopy(s) : this.LockOnGravityDirect.DeepCopy(this.ActorComp.ActorGravityDirectProxy); this.Floor?.IsValid() && (this.GetInitFloorTransform(this.TmpTransform); this.Floor.D_K2_SetActorTransform(this.TmpTransform.ToUeTransform(), !1, void 0, !0)), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Movement", 51, "[万向跑步机]重置Lock位置", ["LockLocation";
 this.LockOnLocation], ["FloorMeshLocation";
 this.Floor?.D_K2_GetActorLocation()])
     }

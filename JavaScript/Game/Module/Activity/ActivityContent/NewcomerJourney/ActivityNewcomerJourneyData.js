@@ -16,15 +16,15 @@ class ActivityNewcomerJourneyData extends ActivityData_1.ActivityBaseData
     {
         super(...arguments);
         this.QMd = new Map;
-        this.iF0 = void 0;
+        this.SO0 = void 0;
         this.ChooseRoleChapterId = -1
     }
     PhraseEx(t)
     {
-        if (t.IP0)
+        if (t.iA0)
         {
             this.QMd.clear();
-            for (const o of t.IP0.h8n)
+            for (const o of t.iA0.h8n)
             {
                 var e = new NewcomerJourneyDefine_1.NewcomerJourneyChapterData(o.s5n);
                 r = [];
@@ -69,40 +69,40 @@ class ActivityNewcomerJourneyData extends ActivityData_1.ActivityBaseData
     }
     GetPreviewCharacterList()
     {
-        if (!this.iF0 || this.iF0.length <= 0)
+        if (!this.SO0 || this.SO0.length <= 0)
         {
-            this.iF0 = [];
+            this.SO0 = [];
             var t = ConfigManager_1.ConfigManager.ActivityNewcomerJourneyConfig.GetChapterById(this.ChooseRoleChapterId);
             if (t && 0 < t.Roles.length)
                 for (const r of t.Roles)
                 {
                     var e = ConfigManager_1.ConfigManager.ActivityNewcomerJourneyConfig.GetRoleById(r);
-                    this.iF0.push(e.TrialRoleId)
+                    this.SO0.push(e.TrialRoleId)
                 }
         }
-        return this.iF0
+        return this.SO0
     }
     GetCanGetCharacter()
     {
         var t, e;
         r = this.QMd.get(this.ChooseRoleChapterId);
-        return !!r && (t = this.GetChapterCompleteNum(this.ChooseRoleChapterId), void 0 !== (e = ConfigManager_1.ConfigManager.ActivityNewcomerJourneyConfig.GetChapterById(this.ChooseRoleChapterId))) && e.RewardUnlockCount <= t && !r.Data.xP0
+        return !!r && (t = this.GetChapterCompleteNum(this.ChooseRoleChapterId), void 0 !== (e = ConfigManager_1.ConfigManager.ActivityNewcomerJourneyConfig.GetChapterById(this.ChooseRoleChapterId))) && e.RewardUnlockCount <= t && !r.Data.cA0
     }
     GetCharacterHasGet()
     {
         var t = this.QMd.get(this.ChooseRoleChapterId);
-        return !!t && t.Data.xP0
+        return !!t && t.Data.cA0
     }
     GetChapterCanGetReward(t)
     {
         var e, r;
         i = this.QMd.get(t);
-        return !!i && (e = this.GetChapterCompleteNum(t), void 0 !== (r = ConfigManager_1.ConfigManager.ActivityNewcomerJourneyConfig.GetChapterById(t))) && r.RewardUnlockCount <= e && !i.Data.BP0 && !this.GetChapterIsLock(t)
+        return !!i && (e = this.GetChapterCompleteNum(t), void 0 !== (r = ConfigManager_1.ConfigManager.ActivityNewcomerJourneyConfig.GetChapterById(t))) && r.RewardUnlockCount <= e && !i.Data.dA0 && !this.GetChapterIsLock(t)
     }
     GetChapterRewardHasGet(t)
     {
         t = this.QMd.get(t);
-        return !!t && t.Data.BP0
+        return !!t && t.Data.dA0
     }
     GetChapterHasReward(t)
     {

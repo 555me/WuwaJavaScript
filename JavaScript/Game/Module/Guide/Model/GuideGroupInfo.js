@@ -147,10 +147,10 @@ this.Id]);
                 else
                 {
                     if (e.Config.BreakCondition)
-                        if (ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(e.Config.BreakCondition.toString(), void 0, !1)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 74, "引导步骤中断条件达成，中断当前引导", ["组Id";
+                        if (ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(e.Config.BreakCondition.toString(), void 0, !1)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 75, "引导步骤中断条件达成，中断当前引导", ["组Id";
 this.Id], ["步骤Id", e.Id], ["中断条件", e.Config.BreakCondition]), void e.SwitchState(3);
                     if (e.Config.SkipCondition)
-                        if (ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(e.Config.SkipCondition.toString(), void 0, !1)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 74, "引导步骤跳过条件达成，跳过当前步骤", ["组Id";
+                        if (ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(e.Config.SkipCondition.toString(), void 0, !1)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 75, "引导步骤跳过条件达成，跳过当前步骤", ["组Id";
 this.Id], ["步骤Id", e.Id], ["跳过条件", e.Config.SkipCondition]), void e.SwitchState(4);
                     e.SwitchState(0), e.TryEnterExecuting()
                 }

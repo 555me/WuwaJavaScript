@@ -143,7 +143,7 @@ class GameplayCueMagnitude extends GameplayCueBase_1.GameplayCueBase
         if (!this.Ii(this.rne >= this.one, "Buff特效表Min>Max！有问题")) return !1;
         this.Value = t;
         t = this.Normalize();
-        return i && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 28, "Cue特效幅度", ["BuffId";
+        return i && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 29, "Cue特效幅度", ["BuffId";
 this.BuffId], ["CueId";
 this.CueConfig.Id], ["EntityId";
 this.EntityHandle.Id], ["Value", t]);
@@ -159,7 +159,7 @@ this.EntityHandle.Id], ["Value", t]);
     }
     Ii(t, i)
     {
-        return !!t || (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 28, i, ["CueId";
+        return !!t || (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 29, i, ["CueId";
 this.CueConfig.Id]), !1)
     }
     iYo()

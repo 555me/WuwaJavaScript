@@ -37,13 +37,13 @@ class EntityComponentSystem
     static ClearComponent(t)
     {
         var e = EntityComponentSystem.ComponentTemplates.get(t.constructor.name);
-        if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 29, "清理不存在的组件类型", ["Component", t.constructor.name]), !1;
+        if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 30, "清理不存在的组件类型", ["Component", t.constructor.name]), !1;
         for (const n in t)
             if ("UnResetPropertySet" !== n && !t.UnResetPropertySet?.has(n))
                 if (void 0 === e[n]) t[n] = void 0;
                 else if (t[n] instanceof Object)
         {
-            if (!EntityComponentSystem.HW(t[n])) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 29, "组件存在未定义清理方式的Object", ["Component", t.constructor.name], ["Object", n]), !1
+            if (!EntityComponentSystem.HW(t[n])) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 30, "组件存在未定义清理方式的Object", ["Component", t.constructor.name], ["Object", n]), !1
         }
         else t[n] = e[n];
         return !0

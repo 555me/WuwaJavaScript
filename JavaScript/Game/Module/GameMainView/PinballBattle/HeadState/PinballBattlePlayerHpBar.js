@@ -32,7 +32,7 @@ class PinballBattlePlayerHpBar extends PinballBattleHeadStateUiBase_1.PinballBat
         {
             this.fkp()
         };
-        this.i4p = (t, e) =>
+        this.t4p = (t, e) =>
         {
             this.dFe === t && this.SetUiActive(e)
         };
@@ -63,11 +63,11 @@ class PinballBattlePlayerHpBar extends PinballBattleHeadStateUiBase_1.PinballBat
         this.ZgC = this.GetSprite(3);
         this.QLp = this.zgC?.Width ?? 0;
         var t = new UE.Rotator(180, 0, 0);
-        this.RootItem?.SetUIRelativeRotation(t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballRoleChargeMax; this.t0p), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballRoleUseSkill; this.i0p), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballRoleStateChange; this.i4p), super.OnStart()
+        this.RootItem?.SetUIRelativeRotation(t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballRoleChargeMax; this.t0p), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballRoleUseSkill; this.i0p), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballRoleStateChange; this.t4p), super.OnStart()
     }
     OnBeforeDestroy()
     {
-        super.OnBeforeDestroy(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballRoleChargeMax; this.t0p), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballRoleUseSkill; this.i0p), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballRoleStateChange; this.i4p);
+        super.OnBeforeDestroy(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballRoleChargeMax; this.t0p), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballRoleUseSkill; this.i0p), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballRoleStateChange; this.t4p);
         this.EAp?.Destroy();
         this.dkp?.Destroy();
         this.UnBindShieldDelegate()

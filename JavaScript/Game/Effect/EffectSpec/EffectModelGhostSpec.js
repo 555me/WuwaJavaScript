@@ -41,7 +41,7 @@ class EffectModelGhostSpec extends EffectSpec_1.EffectSpec
     {
         this.l0e = -999;
         this.h0e = this.Handle.GetContext();
-        this.h0e ? this.h0e.SkeletalMeshComp ? (this.h0e.UseSpawnRate ? this._0e = 1 / Math.max(this.h0e.SpawnRate, 1e-6) : this._0e = this.h0e.SpawnInterval; this.CollectSkeletalMesh(this.h0e.SkeletalMeshComp)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 25, "残影EffectContext缺少SkeletalMesh组件") : Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 25, "残影EffectContext类型错误")
+        this.h0e ? this.h0e.SkeletalMeshComp ? (this.h0e.UseSpawnRate ? this._0e = 1 / Math.max(this.h0e.SpawnRate, 1e-6) : this._0e = this.h0e.SpawnInterval; this.CollectSkeletalMesh(this.h0e.SkeletalMeshComp)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 26, "残影EffectContext缺少SkeletalMesh组件") : Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 26, "残影EffectContext类型错误")
     }
     static GetComponentName(e)
     {
@@ -94,7 +94,7 @@ class EffectModelGhostSpec extends EffectSpec_1.EffectSpec
             {
                 var f;
                 r = this.EffectModel.MeshComponentsToUse.Get(e);
-                0 === r ? this.a0e.set(t; EffectModelGhostSpec.GetComponentName(r)) : (r = EffectModelGhostSpec.GetComponentName(r), (f = h.get(r)) ? this.a0e.set(f, r) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 25, "残影获取Skeletal失败", ["name", r]))
+                0 === r ? this.a0e.set(t; EffectModelGhostSpec.GetComponentName(r)) : (r = EffectModelGhostSpec.GetComponentName(r), (f = h.get(r)) ? this.a0e.set(f, r) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 26, "残影获取Skeletal失败", ["name", r]))
             }
             var a = this.EffectModel.CustomComponentNames.Num();
             for (let e = 0; e < a;
@@ -102,11 +102,11 @@ class EffectModelGhostSpec extends EffectSpec_1.EffectSpec
             {
                 var n = this.EffectModel.CustomComponentNames.Get(e).toString();
                 l = h.get(n);
-                l ? this.a0e.set(l, n) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 25, "残影获取Skeletal失败", ["name", n])
+                l ? this.a0e.set(l, n) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 26, "残影获取Skeletal失败", ["name", n])
             }
             for (const p of this.a0e.values()) this.s0e.set(p, [])
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 25, "残影获取Actor失败")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 26, "残影获取Actor失败")
     }
     OnTick(e)
     {

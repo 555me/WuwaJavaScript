@@ -33,23 +33,23 @@ class RoguelikeSettleView extends UiViewBase_1.UiViewBase
         this.RecordItemList = [];
         this.SkillPointRewardItem = void 0;
         this.OutSideRewardItem = void 0;
-        this._C0 = void 0;
-        this.K70 = !0;
-        this.uC0 = () =>
+        this.CC0 = void 0;
+        this.B90 = !0;
+        this.pC0 = () =>
         {
             var e = this.OpenParam;
-            e.z_0 === Protocol_1.Aki.Protocol.z_0.Proto_CanSave && this.cC0(e.J_0)
+            e.ou0 === Protocol_1.Aki.Protocol.ou0.Proto_CanSave && this.vC0(e.nu0)
         };
-        this.nf0 = () =>
+        this.cf0 = () =>
         {
-            this.OpenParam.z_0 = Protocol_1.Aki.Protocol.z_0.Proto_Saved;
-            this._C0?.SetLocalTextNew("Rogue_NormalResult_Saved");
-            this._C0?.SetEnableClick(!1)
+            this.OpenParam.ou0 = Protocol_1.Aki.Protocol.ou0.Proto_Saved;
+            this.CC0?.SetLocalTextNew("Rogue_NormalResult_Saved");
+            this.CC0?.SetEnableClick(!1)
         };
         this.plo = () =>
         {
             const e = this.OpenParam;
-            var t = e.z_0;
+            var t = e.ou0;
             const i = () =>
             {
                 ModelManager_1.ModelManager.RoguelikeModel?.CheckInRoguelike() ? InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.LeaveInstanceDungeon().finally(() =>
@@ -59,9 +59,9 @@ class RoguelikeSettleView extends UiViewBase_1.UiViewBase
             };
             var s = () =>
             {
-                this.cC0(e.J_0)
+                this.vC0(e.nu0)
             };
-            t === Protocol_1.Aki.Protocol.z_0.Proto_CanSave ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(516)).FunctionMap.set(1, () =>
+            t === Protocol_1.Aki.Protocol.ou0.Proto_CanSave ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(516)).FunctionMap.set(1, () =>
             {
                 ControllerHolder_1.ControllerHolder.RoguelikeController.RoguelikeAchieveGiveUpRequest(i)
             }), t.FunctionMap.set(2, s); t.IsEscViewTriggerCallBack = !1, ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : i()
@@ -77,20 +77,20 @@ this.plo]]
     {
         this.SkillPointRewardItem = new RoguelikeSettleCurrencyItem, await this.SkillPointRewardItem.CreateThenShowByActorAsync(this.GetItem(18).GetOwner());
         this.OutSideRewardItem = new RoguelikeSettleCurrencyItem, await this.OutSideRewardItem.CreateThenShowByActorAsync(this.GetItem(16).GetOwner());
-        this._C0 = new ButtonItem_1.ButtonItem(this.GetItem(23));
-        this._C0.SetFunction(this.uC0)
+        this.CC0 = new ButtonItem_1.ButtonItem(this.GetItem(23));
+        this.CC0.SetFunction(this.pC0)
     }
     OnAfterShow()
     {
-        this.K70 && (this.K70 = !1; this.SkillPointRewardItem.StartAnim(); this.OutSideRewardItem.StartAnim())
+        this.B90 && (this.B90 = !1; this.SkillPointRewardItem.StartAnim(); this.OutSideRewardItem.StartAnim())
     }
     OnStart()
     {
-        this.pie(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoguelikeArchiveSaved; this.nf0)
+        this.pie(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoguelikeArchiveSaved; this.cf0)
     }
     OnBeforeDestroy()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoguelikeArchiveSaved; this.nf0);
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoguelikeArchiveSaved; this.cf0);
         this.RecordItemList.forEach(e =>
         {
             e.Destroy()
@@ -135,11 +135,11 @@ this.plo]]
         this.RecordItemList = [o, s, t];
         this.SkillPointRewardItem.Refresh(l.SkillPoint, r, e.cqs);
         this.OutSideRewardItem.Refresh(l.TokenItem, n, e.cqs);
-        i = e.z_0;
-        o = i !== Protocol_1.Aki.Protocol.z_0.Proto_CantSave;
-        this._C0?.SetUiActive(o), o && (i === Protocol_1.Aki.Protocol.z_0.Proto_Saved ? (this._C0?.SetLocalTextNew("Rogue_NormalResult_Saved"); this._C0?.SetEnableClick(!1)) : (this._C0?.SetLocalTextNew("Rogue_NormalResult_CanSave"); this._C0?.SetEnableClick(!0)))
+        i = e.ou0;
+        o = i !== Protocol_1.Aki.Protocol.ou0.Proto_CantSave;
+        this.CC0?.SetUiActive(o), o && (i === Protocol_1.Aki.Protocol.ou0.Proto_Saved ? (this.CC0?.SetLocalTextNew("Rogue_NormalResult_Saved"); this.CC0?.SetEnableClick(!1)) : (this.CC0?.SetLocalTextNew("Rogue_NormalResult_CanSave"); this.CC0?.SetEnableClick(!0)))
     }
-    cC0(t)
+    vC0(t)
     {
         new UiAsyncTask_1.UiAsyncTask("RoguelikeSettleView.OpenRoguelikeAchieveView", async () =>
         {

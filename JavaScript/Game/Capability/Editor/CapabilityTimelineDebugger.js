@@ -80,79 +80,79 @@ class CapabilityTimelineDebugger
     constructor(t)
     {
         this.Debugger = t;
-        this.Ij0 = 1;
-        this.Tj0 = 30;
-        this.Rj0 = void 0;
-        this.Lj0 = void 0;
+        this.c$0 = 1;
+        this.d$0 = 30;
+        this.m$0 = void 0;
+        this.g$0 = void 0;
         this.fLt = void 0;
-        this.wj0 = void 0;
-        this.bj0 = void 0;
-        this.Pj0 = "";
-        this.Aj0 = void 0;
-        this.Uj0 = void 0;
-        this.Dj0 = "";
-        this.xj0 = [];
-        this.Bj0 = [];
-        this.kj0 = 0;
-        this.Gj0 = [];
-        this.qj0 = [];
-        this.Oj0 = [];
-        this.Fj0 = 0;
+        this.f$0 = void 0;
+        this.C$0 = void 0;
+        this.p$0 = "";
+        this.v$0 = void 0;
+        this.y$0 = void 0;
+        this.S$0 = "";
+        this.M$0 = [];
+        this.E$0 = [];
+        this.I$0 = 0;
+        this.T$0 = [];
+        this.R$0 = [];
+        this.L$0 = [];
+        this.w$0 = 0;
         this.Pwm = [];
-        this.Nj0 = [];
-        this.Vj0 = [];
-        this.Hj0 = new Map;
-        this.jj0 = [];
+        this.b$0 = [];
+        this.P$0 = [];
+        this.A$0 = new Map;
+        this.U$0 = [];
         this.LDe = void 0
     }
-    static $j0(t)
+    static D$0(t)
     {
-        let i = CapabilityTimelineDebugger.Wj0.get(t);
-        return void 0 === i && (i = new UE.SlateColor(t, 0), CapabilityTimelineDebugger.Wj0.set(t, i)), i
+        let i = CapabilityTimelineDebugger.x$0.get(t);
+        return void 0 === i && (i = new UE.SlateColor(t, 0), CapabilityTimelineDebugger.x$0.set(t, i)), i
     }
-    static Kj0(t, i)
+    static B$0(t, i)
     {
         t.Font.Size = i.Size, 0 < i.Typeface.length && (t.Font.TypefaceFontName = FNameUtil_1.FNameUtil.GetDynamicFName(i.Typeface));
         t.Font.LetterSpacing = i.LetterSpacing;
-        t.SetColorAndOpacity(CapabilityTimelineDebugger.$j0(i.Color))
+        t.SetColorAndOpacity(CapabilityTimelineDebugger.D$0(i.Color))
     }
     Show()
     {
         var t;
-        void 0 === this.Rj0 && (this.Rj0 = this.Qj0(), void 0 !== this.Rj0) && (void 0 !== (t = UE.GameplayStatics.GetPlayerController(GlobalData_1.GlobalData.World, 0)) && this.Rj0.SetOwningPlayer(t); this.Rj0.AddToViewport(1e3); this.LDe = TimerSystem_1.TimerSystem.Forever(() =>
+        void 0 === this.m$0 && (this.m$0 = this.k$0(), void 0 !== this.m$0) && (void 0 !== (t = UE.GameplayStatics.GetPlayerController(GlobalData_1.GlobalData.World, 0)) && this.m$0.SetOwningPlayer(t); this.m$0.AddToViewport(1e3); this.LDe = TimerSystem_1.TimerSystem.Forever(() =>
         {
-            this.Xj0()
+            this.G$0()
         }, REDRAW_INTERVAL_MS, 1, void 0, "CapabilityTimelineDebugger.Redraw"))
     }
     Hide()
     {
-        void 0 !== this.LDe && (this.LDe.Remove(); this.LDe = void 0), void 0 !== this.Rj0 && (this.Rj0.RemoveFromParent(); this.Rj0 = void 0; this.Lj0 = void 0; this.fLt = void 0; this.wj0 = void 0; this.bj0 = void 0; this.Pj0 = ""; this.Aj0 = void 0; this.Uj0 = void 0; this.Dj0 = "");
+        void 0 !== this.LDe && (this.LDe.Remove(); this.LDe = void 0), void 0 !== this.m$0 && (this.m$0.RemoveFromParent(); this.m$0 = void 0; this.g$0 = void 0; this.fLt = void 0; this.f$0 = void 0; this.C$0 = void 0; this.p$0 = ""; this.v$0 = void 0; this.y$0 = void 0; this.S$0 = "");
         this.Pwm.length = 0;
-        this.Nj0.length = 0;
-        this.Vj0.length = 0;
-        this.Hj0.clear();
-        this.jj0.length = 0;
-        this.xj0.length = 0;
-        this.Bj0.length = 0;
-        this.Gj0.length = 0;
-        this.qj0.length = 0;
-        this.Oj0.length = 0;
-        this.kj0 = 0;
-        this.Fj0 = 0
+        this.b$0.length = 0;
+        this.P$0.length = 0;
+        this.A$0.clear();
+        this.U$0.length = 0;
+        this.M$0.length = 0;
+        this.E$0.length = 0;
+        this.T$0.length = 0;
+        this.R$0.length = 0;
+        this.L$0.length = 0;
+        this.I$0 = 0;
+        this.w$0 = 0
     }
     IsVisible()
     {
-        return void 0 !== this.Rj0
+        return void 0 !== this.m$0
     }
     SetZoom(t)
     {
-        .05 < t && t < 50 && (this.Ij0 = t)
+        .05 < t && t < 50 && (this.c$0 = t)
     }
     SetWindowSeconds(t)
     {
-        1 <= t && t <= 600 && (this.Tj0 = t)
+        1 <= t && t <= 600 && (this.d$0 = t)
     }
-    Qj0()
+    k$0()
     {
         if (void 0 !== GlobalData_1.GlobalData.World)
         {
@@ -162,21 +162,21 @@ class CapabilityTimelineDebugger
             {
                 var i, e, o;
                 s = t.WidgetTree;
-                if (s) return this.Lj0 = s;
+                if (s) return this.g$0 = s;
                 i = UE.NewObject(UE.CanvasPanel.StaticClass(), s);
                 s.RootWidget = i;
-                this.fLt = i, (o = UE.NewObject(UE.TextBlock.StaticClass(), s)).SetText("Capability Timeline Debugger"), CapabilityTimelineDebugger.Kj0(o, headerFontConfig), void 0 !== (o = i.AddChildToCanvas(o)) && (o.SetPosition(new UE.Vector2D(8, 8)); o.SetSize(new UE.Vector2D(400, 18))), (o = UE.NewObject(UE.TextBlock.StaticClass(), s)).SetText("Now: ?"), CapabilityTimelineDebugger.Kj0(o, headerFontConfig), void 0 !== (e = i.AddChildToCanvas(o)) && (e.SetPosition(new UE.Vector2D(LABEL_COL_WIDTH + 8, 8)); e.SetSize(new UE.Vector2D(500, 18)));
-                this.bj0 = o;
-                this.Yj0(i), (e = UE.NewObject(UE.Image.StaticClass(), s)).SetColorAndOpacity(cursorColor), void 0 !== (o = i.AddChildToCanvas(e)) && (o.SetPosition(new UE.Vector2D(LABEL_COL_WIDTH, ROW_Y_OFFSET - TIME_AXIS_HEIGHT)); o.SetSize(new UE.Vector2D(1, CURSOR_MIN_HEIGHT)));
-                this.wj0 = o, (e = UE.NewObject(UE.TextBlock.StaticClass(), s)).SetText(""), CapabilityTimelineDebugger.Kj0(e, legendFontConfig), void 0 !== (o = i.AddChildToCanvas(e)) && (o.SetPosition(new UE.Vector2D(LABEL_COL_WIDTH + 2, ROW_Y_OFFSET - TIME_AXIS_HEIGHT)); o.SetSize(new UE.Vector2D(80, TIME_AXIS_HEIGHT)));
-                this.Aj0 = e;
-                this.Uj0 = o, t
+                this.fLt = i, (o = UE.NewObject(UE.TextBlock.StaticClass(), s)).SetText("Capability Timeline Debugger"), CapabilityTimelineDebugger.B$0(o, headerFontConfig), void 0 !== (o = i.AddChildToCanvas(o)) && (o.SetPosition(new UE.Vector2D(8, 8)); o.SetSize(new UE.Vector2D(400, 18))), (o = UE.NewObject(UE.TextBlock.StaticClass(), s)).SetText("Now: ?"), CapabilityTimelineDebugger.B$0(o, headerFontConfig), void 0 !== (e = i.AddChildToCanvas(o)) && (e.SetPosition(new UE.Vector2D(LABEL_COL_WIDTH + 8, 8)); e.SetSize(new UE.Vector2D(500, 18)));
+                this.C$0 = o;
+                this.q$0(i), (e = UE.NewObject(UE.Image.StaticClass(), s)).SetColorAndOpacity(cursorColor), void 0 !== (o = i.AddChildToCanvas(e)) && (o.SetPosition(new UE.Vector2D(LABEL_COL_WIDTH, ROW_Y_OFFSET - TIME_AXIS_HEIGHT)); o.SetSize(new UE.Vector2D(1, CURSOR_MIN_HEIGHT)));
+                this.f$0 = o, (e = UE.NewObject(UE.TextBlock.StaticClass(), s)).SetText(""), CapabilityTimelineDebugger.B$0(e, legendFontConfig), void 0 !== (o = i.AddChildToCanvas(e)) && (o.SetPosition(new UE.Vector2D(LABEL_COL_WIDTH + 2, ROW_Y_OFFSET - TIME_AXIS_HEIGHT)); o.SetSize(new UE.Vector2D(80, TIME_AXIS_HEIGHT)));
+                this.v$0 = e;
+                this.y$0 = o, t
             }
         }
     }
-    Yj0(i)
+    q$0(i)
     {
-        var e = this.Lj0;
+        var e = this.g$0;
         for (let t = 0; t < legendEntries.length;
             ++t)
         {
@@ -185,11 +185,11 @@ class CapabilityTimelineDebugger
             _ = UE.NewObject(UE.Image.StaticClass(), e);
             o = (_.SetColorAndOpacity(o), i.AddChildToCanvas(_));
             _ = (void 0 !== o && (o.SetPosition(new UE.Vector2D(E, 28 + (LEGEND_HEIGHT - LEGEND_SWATCH_H) / 2)); o.SetSize(new UE.Vector2D(LEGEND_SWATCH_W, LEGEND_SWATCH_H))), UE.NewObject(UE.TextBlock.StaticClass(), e));
-            o = (_.SetText(s), CapabilityTimelineDebugger.Kj0(_, legendFontConfig), i.AddChildToCanvas(_));
+            o = (_.SetText(s), CapabilityTimelineDebugger.B$0(_, legendFontConfig), i.AddChildToCanvas(_));
             void 0 !== o && (o.SetPosition(new UE.Vector2D(E + LEGEND_SWATCH_W + 4, 28)); o.SetSize(new UE.Vector2D(LEGEND_ITEM_WIDTH - LEGEND_SWATCH_W - 6, LEGEND_HEIGHT)))
         }
     }
-    Xj0()
+    G$0()
     {
         if (void 0 !== this.fLt)
         {
@@ -199,12 +199,12 @@ class CapabilityTimelineDebugger
                 var t, i, e;
                 o = this.Debugger;
                 s = Time_1.Time.NowSeconds;
-                E = Math.max(0, s - this.Tj0);
+                E = Math.max(0, s - this.d$0);
                 _ = s;
-                a = PIXELS_PER_SECOND_BASE * this.Ij0;
+                a = PIXELS_PER_SECOND_BASE * this.c$0;
                 r = o.CollectAllCapabilityIds();
                 n = Math.min(r.length, MAX_ROWS);
-                this.zj0(r, n, E, _, o);
+                this.O$0(r, n, E, _, o);
                 for (let t = 0; t < n;
                     ++t)
                 {
@@ -213,9 +213,9 @@ class CapabilityTimelineDebugger
                     statLayoutRow.Start();
                     try
                     {
-                        var T = this.Jj0(t);
-                        this.Zj0(T, h, 8, l);
-                        this.e$0(T; this.Nj0[t]; this.Vj0[t], E, a, l, s)
+                        var T = this.F$0(t);
+                        this.N$0(T, h, 8, l);
+                        this.V$0(T; this.b$0[t]; this.P$0[t], E, a, l, s)
                     }
                     finally
                     {
@@ -223,9 +223,9 @@ class CapabilityTimelineDebugger
                     }
                 }
                 for (let t = n; t < this.Pwm.length;
-                    ++t) this.t$0(this.Pwm[t]);
-                this.i$0(s);
-                this.r$0(E, _, a), void 0 !== this.wj0 && (t = LABEL_COL_WIDTH + (s - E) * a; i = Math.max(CURSOR_MIN_HEIGHT, TIME_AXIS_HEIGHT + n * ROW_HEIGHT); this.wj0.SetPosition(new UE.Vector2D(t, ROW_Y_OFFSET - TIME_AXIS_HEIGHT)); this.wj0.SetSize(new UE.Vector2D(1, i)), void 0 !== this.Uj0) && void 0 !== this.Aj0 && (this.Uj0.SetPosition(new UE.Vector2D(t + 2, ROW_Y_OFFSET - TIME_AXIS_HEIGHT)); e = s.toFixed(2) + "s"; this.Dj0 !== e) && (this.Aj0.SetText(e); this.Dj0 = e)
+                    ++t) this.H$0(this.Pwm[t]);
+                this.j$0(s);
+                this.$$0(E, _, a), void 0 !== this.f$0 && (t = LABEL_COL_WIDTH + (s - E) * a; i = Math.max(CURSOR_MIN_HEIGHT, TIME_AXIS_HEIGHT + n * ROW_HEIGHT); this.f$0.SetPosition(new UE.Vector2D(t, ROW_Y_OFFSET - TIME_AXIS_HEIGHT)); this.f$0.SetSize(new UE.Vector2D(1, i)), void 0 !== this.y$0) && void 0 !== this.v$0 && (this.y$0.SetPosition(new UE.Vector2D(t + 2, ROW_Y_OFFSET - TIME_AXIS_HEIGHT)); e = s.toFixed(2) + "s"; this.S$0 !== e) && (this.v$0.SetText(e); this.S$0 = e)
             }
             finally
             {
@@ -233,14 +233,14 @@ class CapabilityTimelineDebugger
             }
         }
     }
-    i$0(t)
+    j$0(t)
     {
-        void 0 !== this.bj0 && (t = `Now: ${t.toFixed(1)}s   Window: ${this.Tj0}s   Zoom: x` + this.Ij0.toFixed(2); this.Pj0 !== t) && (this.bj0.SetText(t); this.Pj0 = t)
+        void 0 !== this.C$0 && (t = `Now: ${t.toFixed(1)}s   Window: ${this.d$0}s   Zoom: x` + this.c$0.toFixed(2); this.p$0 !== t) && (this.C$0.SetText(t); this.p$0 = t)
     }
-    r$0(E, t, _)
+    $$0(E, t, _)
     {
         var a = this.fLt;
-        r = this.Lj0;
+        r = this.g$0;
         statTimeAxis.Start();
         try
         {
@@ -253,65 +253,65 @@ class CapabilityTimelineDebugger
                 var h = LABEL_COL_WIDTH + (e - E) * _;
                 l = Math.abs(e / TICK_MAJOR_INTERVAL_SEC - Math.round(e / TICK_MAJOR_INTERVAL_SEC)) < .001;
                 T = l ? TIME_AXIS_HEIGHT : Math.floor(TIME_AXIS_HEIGHT / 2);
-                let t = this.xj0[o];
-                i = this.Bj0[o];
-                if (void 0 === t && ((t = UE.NewObject(UE.Image.StaticClass(), r)).SetColorAndOpacity(tickColor); i = a.AddChildToCanvas(t); this.xj0[o] = t; this.Bj0[o] = i), void 0 !== i && (i.SetPosition(new UE.Vector2D(h, n + (TIME_AXIS_HEIGHT - T))); i.SetSize(new UE.Vector2D(1, T))); t.SetVisibility(3), o++, l)
+                let t = this.M$0[o];
+                i = this.E$0[o];
+                if (void 0 === t && ((t = UE.NewObject(UE.Image.StaticClass(), r)).SetColorAndOpacity(tickColor); i = a.AddChildToCanvas(t); this.M$0[o] = t; this.E$0[o] = i), void 0 !== i && (i.SetPosition(new UE.Vector2D(h, n + (TIME_AXIS_HEIGHT - T))); i.SetSize(new UE.Vector2D(1, T))); t.SetVisibility(3), o++, l)
                 {
-                    let t = this.Gj0[s];
-                    i = this.qj0[s];
-                    void 0 === t && (t = UE.NewObject(UE.TextBlock.StaticClass(), r), CapabilityTimelineDebugger.Kj0(t, tickLabelFontConfig); i = a.AddChildToCanvas(t); this.Gj0[s] = t; this.qj0[s] = i; this.Oj0[s] = "");
+                    let t = this.T$0[s];
+                    i = this.R$0[s];
+                    void 0 === t && (t = UE.NewObject(UE.TextBlock.StaticClass(), r), CapabilityTimelineDebugger.B$0(t, tickLabelFontConfig); i = a.AddChildToCanvas(t); this.T$0[s] = t; this.R$0[s] = i; this.L$0[s] = "");
                     var v = e.toFixed(0) + "s";
-                    this.Oj0[s] !== v && (t.SetText(v); this.Oj0[s] = v), void 0 !== i && (i.SetPosition(new UE.Vector2D(h + 2, n)); i.SetSize(new UE.Vector2D(40, TIME_AXIS_HEIGHT)));
+                    this.L$0[s] !== v && (t.SetText(v); this.L$0[s] = v), void 0 !== i && (i.SetPosition(new UE.Vector2D(h + 2, n)); i.SetSize(new UE.Vector2D(40, TIME_AXIS_HEIGHT)));
                     t.SetVisibility(3), s++
                 }
             }
-            for (let t = o; t < this.kj0;
-                ++t) this.xj0[t].SetVisibility(1);
-            this.kj0 = o;
-            for (let t = s; t < this.Fj0;
-                ++t) this.Gj0[t].SetVisibility(1);
-            this.Fj0 = s
+            for (let t = o; t < this.I$0;
+                ++t) this.M$0[t].SetVisibility(1);
+            this.I$0 = o;
+            for (let t = s; t < this.w$0;
+                ++t) this.T$0[t].SetVisibility(1);
+            this.w$0 = s
         }
         finally
         {
             statTimeAxis.Stop()
         }
     }
-    zj0(i, e, t, o, s)
+    O$0(i, e, t, o, s)
     {
         statBucketize.Start();
         try
         {
-            this.Hj0.clear();
-            for (let t = this.jj0.length = 0; t < e;
-                ++t) this.Hj0.set(i[t], t);
-            this.jj0.push(i[t]);
+            this.A$0.clear();
+            for (let t = this.U$0.length = 0; t < e;
+                ++t) this.A$0.set(i[t], t);
+            this.U$0.push(i[t]);
             for (let t = 0; t < e;
-                ++t) void 0 === this.Nj0[t] ? this.Nj0[t] = [] : this.Nj0[t].length = 0, void 0 === this.Vj0[t] ? this.Vj0[t] = [] : this.Vj0[t].length = 0;
+                ++t) void 0 === this.b$0[t] ? this.b$0[t] = [] : this.b$0[t].length = 0, void 0 === this.P$0[t] ? this.P$0[t] = [] : this.P$0[t].length = 0;
             var E, _, a, r, n, h;
-            for (const l of s.GetClosedSpans()) l.EndTime < t || l.StartTime > o || void 0 !== (E = this.Hj0.get(l.CapabilityId)) && (_ = this.Nj0[E]).length < MAX_SPANS_PER_ROW && _.push(l);
-            for (const T of s.GetOpenSpans()) T.StartTime > o || void 0 !== (a = this.Hj0.get(T.CapabilityId)) && (r = this.Nj0[a]).length < MAX_SPANS_PER_ROW && r.push(T);
-            for (const v of s.GetRecords()) v.Time < t || v.Time > o || CapabilityTimelineDebugger.o$0(v.Event) && void 0 !== (n = this.Hj0.get(v.CapabilityId)) && (h = this.Vj0[n]).length < MAX_EVENTS_PER_ROW && h.push(v)
+            for (const l of s.GetClosedSpans()) l.EndTime < t || l.StartTime > o || void 0 !== (E = this.A$0.get(l.CapabilityId)) && (_ = this.b$0[E]).length < MAX_SPANS_PER_ROW && _.push(l);
+            for (const T of s.GetOpenSpans()) T.StartTime > o || void 0 !== (a = this.A$0.get(T.CapabilityId)) && (r = this.b$0[a]).length < MAX_SPANS_PER_ROW && r.push(T);
+            for (const v of s.GetRecords()) v.Time < t || v.Time > o || CapabilityTimelineDebugger.W$0(v.Event) && void 0 !== (n = this.A$0.get(v.CapabilityId)) && (h = this.P$0[n]).length < MAX_EVENTS_PER_ROW && h.push(v)
         }
         finally
         {
             statBucketize.Stop()
         }
     }
-    static o$0(t)
+    static W$0(t)
     {
         return "OnActivated" === t || "OnDeactivated" === t || "Interrupted" === t || "Blocked" === t || "Unblocked" === t
     }
-    Jj0(t)
+    F$0(t)
     {
         if (void 0 !== (E = this.Pwm[t])) return E;
         statEnsureRow.Start();
         try
         {
             var i = this.fLt;
-            e = this.Lj0;
+            e = this.g$0;
             o = UE.NewObject(UE.TextBlock.StaticClass(), e);
-            s = (CapabilityTimelineDebugger.Kj0(o, labelFontConfig), i.AddChildToCanvas(o));
+            s = (CapabilityTimelineDebugger.B$0(o, labelFontConfig), i.AddChildToCanvas(o));
             E = {
                 Label: o,
                 LabelSlot: s,
@@ -330,16 +330,16 @@ class CapabilityTimelineDebugger
             statEnsureRow.Stop()
         }
     }
-    Zj0(t, i, e, o)
+    N$0(t, i, e, o)
     {
         t.LabelText !== i && (t.Label.SetText(i); t.LabelText = i);
         i = t.LabelSlot;
         void 0 !== i && (i.SetPosition(new UE.Vector2D(e, o + 4)); i.SetSize(new UE.Vector2D(LABEL_COL_WIDTH - 4, ROW_HEIGHT - 4))), t.Label.SetVisibility(3)
     }
-    e$0(o, s, E, _, a, r, n)
+    V$0(o, s, E, _, a, r, n)
     {
         var h = this.fLt;
-        l = this.Lj0;
+        l = this.g$0;
         i = s.length;
         for (let e = 0; e < i;
             ++e)
@@ -374,7 +374,7 @@ class CapabilityTimelineDebugger
             ++t) o.Events[t].SetVisibility(1);
         o.UsedEvents = I
     }
-    t$0(i)
+    H$0(i)
     {
         i.Label.SetVisibility(1);
         for (let t = 0; t < i.UsedSpans;
@@ -403,5 +403,5 @@ class CapabilityTimelineDebugger
         for (const n of t.GetRecords().slice(-30)) i.push(`  ${n.Time.toFixed(3)}s  ${n.Event}  ` + n.CapabilityId + (void 0 !== n.Detail ? ` (${n.Detail})` : "") + (void 0 !== n.DurationMs ? ` ${n.DurationMs.toFixed(2)}ms` : ""));
         return i.join("\n")
     }
-}(exports.CapabilityTimelineDebugger = CapabilityTimelineDebugger).Wj0 = new WeakMap;
+}(exports.CapabilityTimelineDebugger = CapabilityTimelineDebugger).x$0 = new WeakMap;
 //# sourceMappingURL=CapabilityTimelineDebugger.js.map

@@ -133,8 +133,8 @@ class SimpleNpcMultiplyLogic
             else
             {
                 let t = -1; -
-                1 === (t = 0 === this.yor.Pawn ? SimpleNpcFlowConditionChecker_1.SimpleNpcFlowConditionChecker.GetFlowActorIndex(e.WhoId) : this.yor.Pawn - 1) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Level", 29, "请选择指定的演出目标ID", ["Id", e.WhoId], ["Name";
-this.aor.GetOwner().GetName()]); this.wor(i + 1)) : s.Num() <= t ? (Log_1.Log.CheckError() && Log_1.Log.Error("Level", 29, "找不到演出目标", ["Index", t], ["Name";
+                1 === (t = 0 === this.yor.Pawn ? SimpleNpcFlowConditionChecker_1.SimpleNpcFlowConditionChecker.GetFlowActorIndex(e.WhoId) : this.yor.Pawn - 1) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Level", 30, "请选择指定的演出目标ID", ["Id", e.WhoId], ["Name";
+this.aor.GetOwner().GetName()]); this.wor(i + 1)) : s.Num() <= t ? (Log_1.Log.CheckError() && Log_1.Log.Error("Level", 30, "找不到演出目标", ["Index", t], ["Name";
 this.aor.GetOwner().GetName()]); this.wor(i + 1)) : (r = s.Get(t); this.bor(r, e) ? (this.Dor = !1; this.Lor = this.qor(e)) : this.wor(i + 1))
             }
         }

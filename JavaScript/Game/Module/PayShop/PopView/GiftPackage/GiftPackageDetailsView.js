@@ -52,7 +52,7 @@ class GiftPackageDetailsView extends UiViewBase_1.UiViewBase
     {
         super(...arguments);
         this._yl = void 0;
-        this.jJp = void 0;
+        this.QJp = void 0;
         this.Goods = void 0;
         this.GoodsData = void 0;
         this.ResellTimerId = void 0;
@@ -67,9 +67,9 @@ class GiftPackageDetailsView extends UiViewBase_1.UiViewBase
         this.qAt = () =>
         {
             var e;
-            8 === this.GoodsData.PayPackageType ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(521)).FunctionMap.set(2; this.$u0), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : this.$u0()
+            8 === this.GoodsData.PayPackageType ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(521)).FunctionMap.set(2; this.Ju0), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : this.Ju0()
         };
-        this.$u0 = () =>
+        this.Ju0 = () =>
         {
             var e;
             this.IsEnoughMoney() && this.GoodsData.IfPayGift() ? (ControllerHolder_1.ControllerHolder.PayGiftController.SdkPay(this.GoodsData.Id); this.CloseMe()) : this.IsEnoughMoney() && !this.GoodsData.IfPayGift() ? (ControllerHolder_1.ControllerHolder.PayShopController.SendRequestPayShopBuy(this.GoodsData.Id); this.CloseMe()) : this.GoodsData.Price.Id === ItemDefines_1.EItemId.PayGold ? (ControllerHolder_1.ControllerHolder.PayShopController.OpenPayShopViewToRecharge(); this.CloseMe()) : (e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(this.GoodsData.Price.Id); e = new LguiUtil_1.TableTextArgNew(e.Name), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("ShopResourceNotEnough", e))
@@ -108,7 +108,7 @@ this.bAt]]
                 break
             }
         }
-        this.xe || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 43, "检查道具ID的参数（Parameters）字段 是否 表示为正确的指向道具id的参数", ["道具ID";
+        this.xe || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 44, "检查道具ID的参数（Parameters）字段 是否 表示为正确的指向道具id的参数", ["道具ID";
 this.GoodsData.ItemId])
     }
     async OnCreateAsync()
@@ -121,8 +121,8 @@ this.GoodsData.ItemId])
         s = giftItemRegistry.find(e => e.Check(t));
         s ? LguiResourceManager_1.LguiResourceManager.LoadPrefabByResourceId(s.Resource, void 0; e =>
         {
-            this.jJp = s.Create();
-            this.jJp.CreateByActorAsync(e).finally(() =>
+            this.QJp = s.Create();
+            this.QJp.CreateByActorAsync(e).finally(() =>
             {
                 i.SetResult(!0)
             })
@@ -146,14 +146,14 @@ this.GoodsData.ItemId])
     OnStart()
     {
         var e;
-        this.xe && (this.ConfirmBtn = new ButtonItem_1.ButtonItem(this.GetItem(5)); this.ConfirmBtn.SetFunction(this.qAt); e = this.GetItem(1); this.l4i === ItemDefines_1.EItemFunctionType.AutoOpenMonthCard ? this._4i = new GiftPackageMonthlyCardItem_1.GiftPackageMonthlyCardItem(this.xe, e) : this.l4i !== ItemDefines_1.EItemFunctionType.AutoOpenGift && this.l4i !== ItemDefines_1.EItemFunctionType.ManualOpenGift || (this._4i = new GiftPackageSupplyPackItem_1.GiftPackageSupplyPackItem(this.xe, e; this.Goods)); this._yl?.GetOriginalItem()?.SetUIParent(this.GetItem(0), !1); this.jJp?.GetOriginalItem()?.SetUIParent(this.GetItem(0), !1); this._yl?.SetActive(!0); this.jJp?.SetActive(!0))
+        this.xe && (this.ConfirmBtn = new ButtonItem_1.ButtonItem(this.GetItem(5)); this.ConfirmBtn.SetFunction(this.qAt); e = this.GetItem(1); this.l4i === ItemDefines_1.EItemFunctionType.AutoOpenMonthCard ? this._4i = new GiftPackageMonthlyCardItem_1.GiftPackageMonthlyCardItem(this.xe, e) : this.l4i !== ItemDefines_1.EItemFunctionType.AutoOpenGift && this.l4i !== ItemDefines_1.EItemFunctionType.ManualOpenGift || (this._4i = new GiftPackageSupplyPackItem_1.GiftPackageSupplyPackItem(this.xe, e; this.Goods)); this._yl?.GetOriginalItem()?.SetUIParent(this.GetItem(0), !1); this.QJp?.GetOriginalItem()?.SetUIParent(this.GetItem(0), !1); this._yl?.SetActive(!0); this.QJp?.SetActive(!0))
     }
     OnBeforeShow()
     {
         this._yl?.HidePackageViewElement();
         this.myl();
         this._yl?.Refresh(this.Goods, !1, 0);
-        this.jJp?.Refresh(this.Goods, !1, 0);
+        this.QJp?.Refresh(this.Goods, !1, 0);
         this.SetInteractionGroup();
         this.P3i();
         this.ITt();

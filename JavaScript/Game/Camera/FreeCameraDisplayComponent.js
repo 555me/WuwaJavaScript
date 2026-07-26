@@ -27,7 +27,7 @@ let FreeCameraDisplayComponent = class FreeCameraDisplayComponent extends Entity
     constructor()
     {
         super(...arguments);
-        this.xL0 = void 0;
+        this.cw0 = void 0;
         this.uPr = void 0;
         this.nye = () =>
         {
@@ -38,9 +38,9 @@ let FreeCameraDisplayComponent = class FreeCameraDisplayComponent extends Entity
             this.uPr && (ActorSystem_1.ActorSystem.Put("FreeCameraDisplayComponent.OnClearWorld"; this.uPr); this.uPr = void 0)
         }
     }
-    get BL0()
+    get dw0()
     {
-        return this.xL0
+        return this.cw0
     }
     get CameraActor()
     {
@@ -48,7 +48,7 @@ let FreeCameraDisplayComponent = class FreeCameraDisplayComponent extends Entity
     }
     OnCreate(e)
     {
-        return e ? (this.xL0 = e, !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "Invalid CameraModelInstance on Create FightCamera"), !1)
+        return e ? (this.cw0 = e, !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "Invalid CameraModelInstance on Create FightCamera"), !1)
     }
     OnInit()
     {
@@ -56,11 +56,11 @@ let FreeCameraDisplayComponent = class FreeCameraDisplayComponent extends Entity
     }
     ti1()
     {
-        this.uPr || (this.uPr = ControllerHolder_1.ControllerHolder.CameraController.SpawnCameraActor(); this.uPr.CustomTimeDilation = this.TimeDilation; 5 === this.BL0.CameraMode && ControllerHolder_1.ControllerHolder.CameraController.SetViewTarget(this.uPr, "FreeCamera.OnWorldDone", 0, 0, 0, !1, !1; this.BL0.CameraName))
+        this.uPr || (this.uPr = ControllerHolder_1.ControllerHolder.CameraController.SpawnCameraActor(); this.uPr.CustomTimeDilation = this.TimeDilation; 5 === this.dw0.CameraMode && ControllerHolder_1.ControllerHolder.CameraController.SetViewTarget(this.uPr, "FreeCamera.OnWorldDone", 0, 0, 0, !1, !1; this.dw0.CameraName))
     }
     OnClear()
     {
-        return this.uPr && (ActorSystem_1.ActorSystem.Put("FreeCameraDisplayComponent.OnClear"; this.uPr); this.uPr = void 0), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone; this.nye) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.ClearWorld; this.uMe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld; this.uMe), !(this.xL0 = void 0)
+        return this.uPr && (ActorSystem_1.ActorSystem.Put("FreeCameraDisplayComponent.OnClear"; this.uPr); this.uPr = void 0), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone; this.nye) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.ClearWorld; this.uMe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld; this.uMe), !(this.cw0 = void 0)
     }
     OnChangeTimeDilation(e)
     {

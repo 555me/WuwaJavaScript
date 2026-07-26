@@ -64,7 +64,7 @@ let SceneItemResetSelfPositionComponent = SceneItemResetSelfPositionComponent_1 
     {
         return this.Hte = this.Entity.CheckGetComponent(219);
         this.tVr = this.Entity.CheckGetComponent(173);
-        this.Entity.CheckGetComponent(171) ? (this.DMn("[SceneItemResetSelfPositionComponent] 初始关闭检查距离Tick"), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnManipulatableItemStateModified; this.TMn), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemResetSelfPositionComponent] OnStart失败，实体不是可被控物", ["PbDataID";
+        this.Entity.CheckGetComponent(171) ? (this.DMn("[SceneItemResetSelfPositionComponent] 初始关闭检查距离Tick"), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnManipulatableItemStateModified; this.TMn), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemResetSelfPositionComponent] OnStart失败，实体不是可被控物", ["PbDataID";
 this.Hte.CreatureData.GetPbDataId()]), !1)
     }
     OnActivate()

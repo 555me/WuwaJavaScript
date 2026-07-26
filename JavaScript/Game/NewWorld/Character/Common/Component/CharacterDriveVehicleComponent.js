@@ -110,7 +110,7 @@ this.ActorComp?.Actor.GetName()], ["From Mode", t], ["Custom", s], ["To Mode", i
         this.OnMoveRide = e =>
         {
             var t;
-            this.MoveComp && this.ActorComp?.Actor.GetAttachRootParentActor()?.IsValid() && (t = this.ActorComp?.Actor.CharacterMovement?.RootMotionParams)?.bHasRootMotion && "Motorcycle" !== this.VehicleInfo?.VehicleType && (this.TmpVector1.FromUeVector(this.MoveComp.CharacterMovement.Velocity); this.TmpVector1.MultiplyEqual(e); this.TmpVector1.ContainsNaN() ? (this.TmpVector2.FromUeVector(t.RootMotionTransform.GetLocation()), Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[OnMoveRide] RootMotion计算存在NAN", ["WorldOffset";
+            this.MoveComp && this.ActorComp?.Actor.GetAttachRootParentActor()?.IsValid() && (t = this.ActorComp?.Actor.CharacterMovement?.RootMotionParams)?.bHasRootMotion && "Motorcycle" !== this.VehicleInfo?.VehicleType && (this.TmpVector1.FromUeVector(this.MoveComp.CharacterMovement.Velocity); this.TmpVector1.MultiplyEqual(e); this.TmpVector1.ContainsNaN() ? (this.TmpVector2.FromUeVector(t.RootMotionTransform.GetLocation()), Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 51, "[OnMoveRide] RootMotion计算存在NAN", ["WorldOffset";
 this.TmpVector1], ["RootMotionOffset";
 this.TmpVector2])) : (this.ActorComp.SetForbidSettingLocAndRot(!1, 0); this.ActorComp.AddActorWorldOffset(this.TmpVector1.ToUeVector(), "OnMoveRide"; this.ShouldMoveSweep()); this.ActorComp.SetForbidSettingLocAndRot(!0, 0); this.ActorComp.ResetAllCachedTime()))
         };
@@ -219,7 +219,7 @@ this.VehicleEntity?.GetComponent(252)?.Actor.GetName()]), (e = this.VehicleEntit
         this.LeavePerformEndPromise = new GameModePromise_1.GameModePromise;
         this.LeaveVehiclePerform(e);
         this.RemoveListenAutoLeave();
-        this.WasLeavePerformFinish || (e = this.ActorComp?.CreatureData.GetPbDataId(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "等待离开载具表现(开始)", ["PbDataId", e]), await this.LeavePerformEndPromise.Promise, Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "等待离开载具表现(完成)", ["PbDataId", e])), gongduolaTypes.has(this.VehicleType) && this.SetWaterEffect(!0);
+        this.WasLeavePerformFinish || (e = this.ActorComp?.CreatureData.GetPbDataId(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 51, "等待离开载具表现(开始)", ["PbDataId", e]), await this.LeavePerformEndPromise.Promise, Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 51, "等待离开载具表现(完成)", ["PbDataId", e])), gongduolaTypes.has(this.VehicleType) && this.SetWaterEffect(!0);
         this.WasLeavePerformFinish = !1;
         this.LeavePerformEndPromise = void 0;
         this.VehicleInfo = void 0;
@@ -277,6 +277,7 @@ this.VehicleEntity?.GetComponent(252)?.Actor.GetName()]), (e = this.VehicleEntit
                     break;
                 case "Thunderbird":
                 case "NpcVehicle":
+                case "WoodenOxenAndFlowingHorses":
                     t.GetComponent(3).Actor.IgnoreActorWhenMoving(this.ActorComp.Actor, e, !0);
                     break;
                 default:
@@ -344,6 +345,7 @@ this.VehicleEntity?.GetComponent(252)?.Actor.GetName()]), (e = this.VehicleEntit
             {
                 case "Thunderbird":
                 case "NpcVehicle":
+                case "WoodenOxenAndFlowingHorses":
                     e = this.VehicleInfo.VehicleEntity.GetComponent(3)?.Actor?.Mesh;
                     break;
                 case "SceneItemAutoMoveVehicle":
@@ -367,21 +369,19 @@ this.VehicleEntity?.GetComponent(252)?.Actor.GetName()]), (e = this.VehicleEntit
                 r = t ? i.ActorTransform.GetRelativeTransform(o) : e.D_GetRelativeTransform();
                 this.SeatReletiveTrans.FromUeTransform(r);
                 this.TmpVector1.FromUeVector(o.GetLocation());
-                this.TmpVector1.Equals(Vector_1.Vector.ZeroVectorProxy) && (this.TmpVector1.DeepCopy(i.ActorLocationProxy), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Vehicle", 50, "进入载具设置位置时找不到Socket", ["VehiclePbId", i?.CreatureData.GetPbDataId()], ["PassengerPbId";
-this.ActorComp?.CreatureData.GetPbDataId()], ["SocketName", h]);
-                this.ActorComp.Actor.K2_AttachToComponent(e, h, 0, 2, 1, !1);
-                this.ActorComp.SetForbidSettingLocAndRot(!1, 0);
-                this.SetRelativeTransform(e, h);
+                this.TmpVector1.Equals(Vector_1.Vector.ZeroVectorProxy) && (this.TmpVector1.DeepCopy(i.ActorLocationProxy), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Vehicle", 51, "进入载具设置位置时找不到Socket", ["VehiclePbId", i?.CreatureData.GetPbDataId()], ["PassengerPbId";
+this.ActorComp?.CreatureData.GetPbDataId()], ["SocketName", h]), "WoodenOxenAndFlowingHorses" === this.VehicleInfo.VehicleType ? this.ActorComp.Actor.K2_AttachToComponent(e, h, 1, 1, 1, !1) : this.ActorComp.Actor.K2_AttachToComponent(e, h, 0, 2, 1, !1);
+                this.ActorComp.SetForbidSettingLocAndRot(!1, 0), "WoodenOxenAndFlowingHorses" !== this.VehicleInfo.VehicleType && this.SetRelativeTransform(e, h);
                 this.ActorComp.ResetAllCachedTime();
                 this.Entity.GetComponent(33)?.MarkDebugRecord("Attach到载具", void 0, !0);
-                this.ActorComp.SetForbidSettingLocAndRot(!0, 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 50, "DriverTransformInfo", ["Actor";
+                this.ActorComp.SetForbidSettingLocAndRot(!0, 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 51, "DriverTransformInfo", ["Actor";
 this.ActorComp?.Actor.GetName()], ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["CreatureId";
 this.ActorComp?.CreatureData.GetCreatureDataId()], ["Transform";
 this.ActorComp?.ActorTransform], ["RelativeTrans";
 this.ActorComp?.Actor.RootComponent?.GetRelativeTransform()])
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "进入载具设置位置时找不到载具的ActorComp或Mesh", ["VehiclePbId", i?.CreatureData.GetPbDataId()], ["VehicleType";
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 51, "进入载具设置位置时找不到载具的ActorComp或Mesh", ["VehiclePbId", i?.CreatureData.GetPbDataId()], ["VehicleType";
 this.VehicleInfo.VehicleType])
         }
     }
@@ -400,12 +400,24 @@ this.TmpTrans2], ["Seat", t.toString()]); this.ActorComp.Actor.D_K2_SetActorRela
         for (; i?.GetAttachParentActor()?.IsValid();) i = i.GetAttachParentActor();
         var e = e.D_K2_GetComponentToWorld();
         s = i.D_GetTransform();
-        e = e.GetRelativeTransform(s).GetScale3D();
-        (MathUtils_1.MathUtils.IsNearlyZero(e.X) || MathUtils_1.MathUtils.IsNearlyZero(e.Y) || MathUtils_1.MathUtils.IsNearlyZero(e.Z)) && (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[CharacterDriveVehicleComponent.GetSitPoseRelativeTransform] 座位相对载具的缩放异常", ["Passenger";
-this.ActorComp?.Actor.GetName()], ["ErrorScale", e]); e.Set(1, 1, 1)), "Thunderbird" === this.VehicleType ? this.TmpVector1.Set(0, 0; this.ActorComp.HalfHeight / e.Z) : (this.TmpVector1.Set(0, 0, (this.ActorComp.HalfHeight - exports.DEFAULT_SITTING_HEIGHT) / e.Z); this.TmpVector1.AdditionEqual(this.AttachOffset));
-        t.SetLocation(this.TmpVector1);
-        t.SetRotation(Quat_1.Quat.IdentityProxy);
-        t.GetScale3D().Set(1 / e.X, 1 / e.Y, 1 / e.Z)
+        o = e.GetRelativeTransform(s).GetScale3D();
+        switch ((MathUtils_1.MathUtils.IsNearlyZero(o.X) || MathUtils_1.MathUtils.IsNearlyZero(o.Y) || MathUtils_1.MathUtils.IsNearlyZero(o.Z)) && (Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 51, "[CharacterDriveVehicleComponent.GetSitPoseRelativeTransform] 座位相对载具的缩放异常", ["Passenger";
+this.ActorComp?.Actor.GetName()], ["ErrorScale", o]); o.Set(1, 1, 1)); this.VehicleType)
+        {
+            case "Thunderbird":
+            case "WoodenOxenAndFlowingHorses":
+                this.TmpVector1.Set(0, 0; this.ActorComp.HalfHeight / o.Z);
+                t.SetLocation(this.TmpVector1);
+                t.SetRotation(Quat_1.Quat.IdentityProxy);
+                t.GetScale3D().Set(1 / o.X, 1 / o.Y, 1 / o.Z);
+                break;
+            default:
+                this.TmpVector1.Set(0, 0, (this.ActorComp.HalfHeight - exports.DEFAULT_SITTING_HEIGHT) / o.Z);
+                this.TmpVector1.AdditionEqual(this.AttachOffset);
+                t.SetLocation(this.TmpVector1);
+                t.SetRotation(Quat_1.Quat.IdentityProxy);
+                t.GetScale3D().Set(1 / o.X, 1 / o.Y, 1 / o.Z)
+        }
     }
     MotorCheckAndResetRelativeTransform()
     {
@@ -496,8 +508,8 @@ this.CacheHandIk[1].ToUeIkTarget()] : [void 0, void 0]
     }
     EnableUeMovementComp(e; t = "")
     {
-        this.UeMovementComp && (e && this.UeMovementCompDisableHandle ? (this.UeMovementComp.Enable(this.UeMovementCompDisableHandle, t); this.UeMovementCompDisableHandle = 0; this.Entity.GetComponent(192)?.ConsumeRootMotion(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "开启乘客移动组件", ["PbDataId";
-this.ActorComp?.CreatureData.GetPbDataId()], ["Reason", t])) : e || this.UeMovementCompDisableHandle || (this.UeMovementCompDisableHandle = this.UeMovementComp.Disable(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "关闭乘客移动组件", ["PbDataId";
+        this.UeMovementComp && (e && this.UeMovementCompDisableHandle ? (this.UeMovementComp.Enable(this.UeMovementCompDisableHandle, t); this.UeMovementCompDisableHandle = 0; this.Entity.GetComponent(192)?.ConsumeRootMotion(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 51, "开启乘客移动组件", ["PbDataId";
+this.ActorComp?.CreatureData.GetPbDataId()], ["Reason", t])) : e || this.UeMovementCompDisableHandle || (this.UeMovementCompDisableHandle = this.UeMovementComp.Disable(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 51, "关闭乘客移动组件", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["Reason", t])))
     }
     ShouldMoveSweep()
@@ -525,6 +537,8 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["Reason", t])))
                 return 1;
             case "Thunderbird":
                 return 3;
+            case "WoodenOxenAndFlowingHorses":
+                return 7;
             default:
                 return
         }

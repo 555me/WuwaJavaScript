@@ -137,7 +137,7 @@ class LevelPlayModel extends ModelBase_1.ModelBase
     ChangeLevelPlayTrackRange(e, i)
     {
         e = this.GetProcessingLevelPlayInfo(e);
-        e && e.SetCustomTrackRadius(i)
+        e && e.ChangeLevelPlayTrackRange(i)
     }
     CheckLevelPlayState(e, i, t)
     {

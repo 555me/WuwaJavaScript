@@ -70,8 +70,8 @@ class FunctionController extends UiControllerBase_1.UiControllerBase
         this.K9t.set(10131, FunctionController.gEf);
         this.K9t.set(10150, FunctionController.L7C);
         this.K9t.set(10133, FunctionController.KPf);
-        this.K9t.set(10156, FunctionController._I0);
-        this.K9t.set(10140, FunctionController.Pnv), !0
+        this.K9t.set(10156, FunctionController.CI0);
+        this.K9t.set(10140, FunctionController.Tsv), !0
     }
     static InitFunctionOpenViewLimit()
     {
@@ -110,8 +110,8 @@ class FunctionController extends UiControllerBase_1.UiControllerBase
     static async E7t(o)
     {
         var n = Protocol_1.Aki.Protocol.Krs.create();
-        n = (n.d6n = o, await Net_1.Net.CallAsync(24863, n));
-        return n.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(n.Q4n, 21988), !1) : (ModelManager_1.ModelManager.FunctionModel.RefreshInfoManualState(o); this.TryOpenFunctionOpenView())
+        n = (n.d6n = o, await Net_1.Net.CallAsync(19988, n));
+        return n.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(n.Q4n, 17870), !1) : (ModelManager_1.ModelManager.FunctionModel.RefreshInfoManualState(o); this.TryOpenFunctionOpenView())
     }
     static M7t()
     {
@@ -120,10 +120,10 @@ class FunctionController extends UiControllerBase_1.UiControllerBase
         var n = UiModel_1.UiModel.NormalStack.Peek();
         if (!n) return !1;
         if (!(o = !(o = n.Info.Name === UiModel_1.UiModel.MainViewName ? !0 : o) && this.S7t(n.Info.Name) ? !0 : o)) return !1;
-        if (!ModelManager_1.ModelManager.InputDistributeModel.IsAllowUiInput()) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Functional", 37, "功能开启界面打开时UI输入存在限制,不打开"), ModelManager_1.ModelManager.InputDistributeModel.AddInputDistributeTagChangedListener(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRootTag; this.xMe), !1;
+        if (!ModelManager_1.ModelManager.InputDistributeModel.IsAllowUiInput()) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Functional", 38, "功能开启界面打开时UI输入存在限制,不打开"), ModelManager_1.ModelManager.InputDistributeModel.AddInputDistributeTagChangedListener(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRootTag; this.xMe), !1;
         let r = !0;
         var e = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData();
-        for (const t of [1733479717, -1791250236]) e?.GameplayTagComponent?.HasTag(t) && (e?.GameplayTagComponent?.AddTagAddOrRemoveListener(t, FunctionController.Uzs), Log_1.Log.CheckInfo() && Log_1.Log.Info("Functional", 37, "功能开启界面打开时存在Tag限制", ["TagId", t]); r = !1);
+        for (const t of [1733479717, -1791250236]) e?.GameplayTagComponent?.HasTag(t) && (e?.GameplayTagComponent?.AddTagAddOrRemoveListener(t, FunctionController.Uzs), Log_1.Log.CheckInfo() && Log_1.Log.Info("Functional", 38, "功能开启界面打开时存在Tag限制", ["TagId", t]); r = !1);
         return !!r
     }
     static S7t(o)
@@ -133,21 +133,21 @@ class FunctionController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(21616; o =>
+        Net_1.Net.Register(25723; o =>
         {
             ModelManager_1.ModelManager.FunctionModel.SetFunctionOpenInfo(o)
-        }), Net_1.Net.Register(15014; o =>
+        }), Net_1.Net.Register(20905; o =>
         {
             ModelManager_1.ModelManager.FunctionModel.UpdateFunctionOpenInfo(o), FunctionController.TryOpenFunctionOpenView()
         })
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(21616), Net_1.Net.UnRegister(15014)
+        Net_1.Net.UnRegister(25723), Net_1.Net.UnRegister(20905)
     }
     static async mXa()
     {
-        1 === await ControllerHolder_1.ControllerHolder.KuroSdkController.GetCommunicationRestrictedAsync(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyAccountId()) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 27, "通信受限，拒绝申请"); this.O3a(2)) : UiManager_1.UiManager.OpenView("FriendView")
+        1 === await ControllerHolder_1.ControllerHolder.KuroSdkController.GetUserGeneratedContentRestricted(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyAccountId()) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 28, "通信受限，拒绝申请"); this.O3a(3)) : 1 === await ControllerHolder_1.ControllerHolder.KuroSdkController.GetCommunicationRestrictedAsync(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyAccountId()) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 28, "通信受限，拒绝申请"); this.O3a(2)) : UiManager_1.UiManager.OpenView("FriendView")
     }
     static async O3a(o)
     {
@@ -156,7 +156,7 @@ class FunctionController extends UiControllerBase_1.UiControllerBase
     static async dXa()
     {
         var o, n;
-        ControllerHolder_1.ControllerHolder.KuroSdkController.CheckPrivilege(1) ? 1 === await ControllerHolder_1.ControllerHolder.KuroSdkController.GetCommunicationRestrictedAsync(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyAccountId()) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 27, "通信受限，拒绝申请"); this.O3a(2)) : (o = ModelManager_1.ModelManager.GameModeModel.IsMulti; n = ModelManager_1.ModelManager.OnlineModel.IsOnlineDisabled(), !o && n ? ControllerHolder_1.ControllerHolder.OnlineController.ShowTipsWhenOnlineDisabled() : (Info_1.Info.IsXboxPlatform() && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Xbox_MultiPlatform_Tips"), UiManager_1.UiManager.OpenView("OnlineWorldHallView"))) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 27, "多人在线权限不足，拒绝申请"); this.O3a(1))
+        ControllerHolder_1.ControllerHolder.KuroSdkController.CheckPrivilege(1) ? 1 === await ControllerHolder_1.ControllerHolder.KuroSdkController.GetUserGeneratedContentRestricted(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyAccountId()) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 28, "通信受限，拒绝申请"); this.O3a(3)) : 1 === await ControllerHolder_1.ControllerHolder.KuroSdkController.GetCommunicationRestrictedAsync(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyAccountId()) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 28, "通信受限，拒绝申请"); this.O3a(2)) : (o = ModelManager_1.ModelManager.GameModeModel.IsMulti; n = ModelManager_1.ModelManager.OnlineModel.IsOnlineDisabled(), !o && n ? ControllerHolder_1.ControllerHolder.OnlineController.ShowTipsWhenOnlineDisabled() : (Info_1.Info.IsXboxPlatform() && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Xbox_MultiPlatform_Tips"), UiManager_1.UiManager.OpenView("OnlineWorldHallView"))) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 28, "多人在线权限不足，拒绝申请"); this.O3a(1))
     }
     static OpenFunctionRelateView(o)
     {
@@ -173,11 +173,11 @@ FunctionController.K9t = new Map;
 FunctionController.p7t = new Set;
 FunctionController.xMe = (o, n) =>
 {
-    n && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Functional", 37, "功能开启界面打开时InputTag限制解除"), ModelManager_1.ModelManager.InputDistributeModel.RemoveInputDistributeTagChangedListener(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRootTag, _a.xMe), _a.TryOpenFunctionOpenView())
+    n && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Functional", 38, "功能开启界面打开时InputTag限制解除"), ModelManager_1.ModelManager.InputDistributeModel.RemoveInputDistributeTagChangedListener(InputDistributeDefine_1.inputDistributeTagDefine.UiInputRootTag, _a.xMe), _a.TryOpenFunctionOpenView())
 };
 FunctionController.Uzs = (o, n) =>
 {
-    n || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Functional", 37, "功能开启界面打开时Tag限制解除", ["TagId", o]), ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData()?.GameplayTagComponent?.RemoveTagAddOrRemoveListener(o, FunctionController.Uzs), _a.TryOpenFunctionOpenView())
+    n || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Functional", 38, "功能开启界面打开时Tag限制解除", ["TagId", o]), ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData()?.GameplayTagComponent?.RemoveTagAddOrRemoveListener(o, FunctionController.Uzs), _a.TryOpenFunctionOpenView())
 };
 FunctionController.v7t = o =>
 {
@@ -331,11 +331,11 @@ FunctionController.KPf = () =>
 {
     ControllerHolder_1.ControllerHolder.WeatherController.TryOpenWeatherCentralMainView()
 };
-FunctionController._I0 = () =>
+FunctionController.CI0 = () =>
 {
     ActivityControllerHolder_1.ActivityControllerHolder.SheriffController?.OpenSheriffMap()
 };
-FunctionController.Pnv = () =>
+FunctionController.Tsv = () =>
 {
     UiManager_1.UiManager.OpenView("FeedbackRewardMainView")
 };

@@ -80,7 +80,7 @@ class CommonQteSingleClickView extends CommonQteViewBase_1.CommonQteViewBase
     {
         this.OOi?.SetUIActive(!0);
         this.SPe?.PlayLevelSequenceByName("Start");
-        this.IsShowBorder && (this.NUi?.SetUIActive(!0); this.lMc?.PlayLevelSequenceByName("Start"))
+        this.IsShowBorder && (this.NUi?.SetUIActive(!0); this.lMc?.PlayLevelSequenceByName("Start")), !this.IsMobile && this.IsQteInteractive && this.xfc?.SetUIActive(!0)
     }
     OnInputPress()
     {

@@ -89,7 +89,7 @@ let SceneItemResetPositionComponent = SceneItemResetPositionComponent_1 = class 
             if ("Volume" === e.Type) this.fMn.OnActorEndOverlap.Add(this.rtn);
             else
             {
-                if (!this.Sen) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[SceneItemResetPositionComponent] TriggerComponent创建失败", ["CreatureDataId";
+                if (!this.Sen) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 30, "[SceneItemResetPositionComponent] TriggerComponent创建失败", ["CreatureDataId";
 this.EIe.GetCreatureDataId()], ["ConfigId";
 this.EIe.GetPbDataId()]), !1;
                 this.Sen.OnComponentEndOverlap.Add(this.itn)
@@ -98,7 +98,7 @@ this.EIe.GetPbDataId()]), !1;
         }
         else
         {
-            if ("Volume" !== e.Type) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[SceneItemResetPositionComponent] TriggerItem创建失败", ["CreatureDataId";
+            if ("Volume" !== e.Type) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 30, "[SceneItemResetPositionComponent] TriggerItem创建失败", ["CreatureDataId";
 this.EIe.GetCreatureDataId()], ["ConfigId";
 this.EIe.GetPbDataId()]), !1;
             {

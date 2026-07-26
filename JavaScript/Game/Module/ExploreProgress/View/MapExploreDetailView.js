@@ -235,7 +235,7 @@ this.Hjd()]); this.zJa = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)
     CNl()
     {
         if (!this.YOl) return !1;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 69, "UpdateAreaData", ["AreaId";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 70, "UpdateAreaData", ["AreaId";
 this.YOl.AreaId], ["AreaName", ConfigManager_1.ConfigManager.TextConfig?.GetMultiTextByKey(this.YOl.GetNameId())]);
         this.GetButton(1)?.RootUIComp.SetUIActive(0 < this.JOl);
         this.GetButton(2)?.RootUIComp.SetUIActive(this.JOl < this.zOl.length - 1);

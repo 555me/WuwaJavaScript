@@ -14,13 +14,13 @@ class SheriffMainConclusionPanel extends UiTabViewBase_1.UiTabViewBase
     {
         super(...arguments);
         this.Proxy = void 0;
-        this.bT0 = void 0;
+        this.aR0 = void 0;
         this.qxt = () => new SheriffMainConclusionInfo_1.SheriffMainConclusionInfo(this.Proxy);
-        this.PT0 = () =>
+        this.hR0 = () =>
         {
             this.Proxy.RestartGameplay()
         };
-        this.AT0 = () =>
+        this.lR0 = () =>
         {
             this.Proxy.RequestConfirm().then(i =>
             {
@@ -32,16 +32,16 @@ class SheriffMainConclusionPanel extends UiTabViewBase_1.UiTabViewBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIScrollViewWithScrollbarComponent], [1, UE.UIItem], [2, UE.UIButtonComponent], [3, UE.UIButtonComponent]];
         this.BtnBindInfo = [[2;
-this.PT0], [3;
-this.AT0]]
+this.hR0], [3;
+this.lR0]]
     }
     OnStart()
     {
         this.Proxy = this.ExtraParams;
         this.GetButton(2)?.RootUIComp.SetUIActive(!1);
-        this.bT0 = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0); this.qxt);
+        this.aR0 = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0); this.qxt);
         var i = this.Proxy.GetQuestionList();
-        this.bT0.RefreshByData(i, void 0, !0)
+        this.aR0.RefreshByData(i, void 0, !0)
     }
     OnBeforeShow()
     {

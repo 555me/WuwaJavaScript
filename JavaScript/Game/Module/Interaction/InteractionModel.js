@@ -65,8 +65,8 @@ class InteractionModel extends ModelBase_1.ModelBase
         this.AutoInteractionGuideCount = 0;
         this.AutoInteractionGuideAppearCount = 0;
         this.x_i = 0;
-        this.Be0 = [];
-        this.ke0 = 0
+        this.Oe0 = [];
+        this.Fe0 = 0
     }
     OnInit()
     {
@@ -83,7 +83,7 @@ class InteractionModel extends ModelBase_1.ModelBase
         this.D_i.length = 0;
         this.R_i.length = 0;
         this.U_i?.clear(), TsInteractionUtils_1.TsInteractionUtils.Clear(), InteractConfirmController_1.InteractConfirmController.Clear();
-        this.qe0(), !0
+        this.Ne0(), !0
     }
     OnLeaveLevel()
     {
@@ -268,8 +268,8 @@ class InteractionModel extends ModelBase_1.ModelBase
     AddInteractOption(t, e, i, r, n)
     {
         var o = this.GetInteractController(t);
-        return o ? (e = this.GetDynamicConfig(e)) ? o.AddDynamicInteractOption(e, i, r, n) : (Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 18, "交互选项配置丢失，请确认前后端配置是否一致", ["PbDataId";
-t.GetComponent(0)?.GetPbDataId()]), -1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 36, "AddInteractOption failed.InteractController is undefined", ["PbDataId";
+        return o ? (e = this.GetDynamicConfig(e)) ? o.AddDynamicInteractOption(e, i, r, n) : (Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 19, "交互选项配置丢失，请确认前后端配置是否一致", ["PbDataId";
+t.GetComponent(0)?.GetPbDataId()]), -1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 37, "AddInteractOption failed.InteractController is undefined", ["PbDataId";
 t.GetComponent(0)?.GetPbDataId()]), -1)
     }
     RemoveInteractOption(t, e)
@@ -292,7 +292,7 @@ t.GetComponent(0)?.GetPbDataId()]), -1)
     }
     SetInteractTarget(t)
     {
-        this.A_i !== t && (this.A_i = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "切换交互目标", ["entityId", t]), InputDistributeController_1.InputDistributeController.RefreshInputTag())
+        this.A_i !== t && (this.A_i = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 37, "切换交互目标", ["entityId", t]), InputDistributeController_1.InputDistributeController.RefreshInputTag())
     }
     get CurrentInteractEntityId()
     {
@@ -333,7 +333,7 @@ t.GetComponent(0)?.GetPbDataId()]), -1)
                 this.E_i.set(i.Guid, i)
             }
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 36, "不存在InteractOption配置文件。", ["Path", e])
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 37, "不存在InteractOption配置文件。", ["Path", e])
     }
     GetDynamicConfig(t)
     {
@@ -381,7 +381,7 @@ t.GetComponent(0)?.GetPbDataId()]), -1)
     }
     LockInteract(t)
     {
-        ModelManager_1.ModelManager.InteractionModel.LockInteractionEntity ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 36, "交互锁定状态不支持多重锁定，请做到配置成对") : (this.LockInteractionEntity = t, (t = []).push(12), t.push(18), t.push(19), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(1, t))
+        ModelManager_1.ModelManager.InteractionModel.LockInteractionEntity ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 37, "交互锁定状态不支持多重锁定，请做到配置成对") : (this.LockInteractionEntity = t, (t = []).push(12), t.push(18), t.push(19), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(1, t))
     }
     RecoverInteractFromLock()
     {
@@ -390,39 +390,39 @@ t.GetComponent(0)?.GetPbDataId()]), -1)
     }
     RegisterExternalInteractInfo(t)
     {
-        var e = this.ke0++;
-        return this.Be0.push(
+        var e = this.Fe0++;
+        return this.Oe0.push(
         {
             Id: e,
             Info: t
-        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 104, "[InteractionModel] 注册外部交互信息", ["Id", e], ["Text", t.Text]), TsInteractionUtils_1.TsInteractionUtils.UpdateInteractHintView(), e
+        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 105, "[InteractionModel] 注册外部交互信息", ["Id", e], ["Text", t.Text]), TsInteractionUtils_1.TsInteractionUtils.UpdateInteractHintView(), e
     }
     UnregisterExternalInteractInfo(e)
     {
-        var t = this.Be0.findIndex(t => t.Id === e);
-        0 <= t && (this.Be0.splice(t, 1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 104, "[InteractionModel] 取消注册外部交互信息", ["Id", e]), TsInteractionUtils_1.TsInteractionUtils.UpdateInteractHintView())
+        var t = this.Oe0.findIndex(t => t.Id === e);
+        0 <= t && (this.Oe0.splice(t, 1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 105, "[InteractionModel] 取消注册外部交互信息", ["Id", e]), TsInteractionUtils_1.TsInteractionUtils.UpdateInteractHintView())
     }
     GetExternalInteractInfos()
     {
-        return this.Be0
+        return this.Oe0
     }
     HasExternalInteractInfos()
     {
-        return 0 < this.Be0.length
+        return 0 < this.Oe0.length
     }
     GetExternalInteractInfoById(e)
     {
-        return this.Be0.find(t => t.Id === e)
+        return this.Oe0.find(t => t.Id === e)
     }
     TriggerExternalInteractCallback(t)
     {
         var e = this.GetExternalInteractInfoById(t);
-        e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 104, "[InteractionModel] 触发外部交互回调", ["Id", t]), e.Info.Callback())
+        e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 105, "[InteractionModel] 触发外部交互回调", ["Id", t]), e.Info.Callback())
     }
-    qe0()
+    Ne0()
     {
-        this.Be0 = [];
-        this.ke0 = 0
+        this.Oe0 = [];
+        this.Fe0 = 0
     }
 }
 exports.InteractionModel = InteractionModel;

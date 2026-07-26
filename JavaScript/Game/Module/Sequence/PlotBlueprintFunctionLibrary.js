@@ -59,7 +59,7 @@ class PlotBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     static ExecuteEntitySequenceEvents(e, r)
     {
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(r);
-        t?.IsInit ? t.Entity?.GetComponent(179)?.ExecuteEvent(e) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 26, "场景引用Sequence帧事件找不到实体", ["key", e], ["id", r])
+        t?.IsInit ? t.Entity?.GetComponent(179)?.ExecuteEvent(e) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 27, "场景引用Sequence帧事件找不到实体", ["key", e], ["id", r])
     }
     static TriggerCutChange()
     {
@@ -144,7 +144,7 @@ class PlotBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static AdditionSeqPlay(e, r, t, a)
     {
-        e ? SequenceController_1.SequenceController.AdditionSeqPlay(e, r, t, a) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 45, "AdditionSeqPlay 没找到LevelSequence")
+        e ? SequenceController_1.SequenceController.AdditionSeqPlay(e, r, t, a) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 46, "AdditionSeqPlay 没找到LevelSequence")
     }
     static AdditionSeqEnd()
     {

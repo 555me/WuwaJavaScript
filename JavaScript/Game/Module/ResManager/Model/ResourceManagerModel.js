@@ -23,16 +23,16 @@ class ResourceManagerModel extends ModelBase_1.ModelBase
     OnInit()
     {
         var e = MapBlockInfoAll_1.configMapBlockInfoAll.GetConfigList(!1);
-        if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 70, "找不到地块配置"), !1;
+        if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 71, "找不到地块配置"), !1;
         for (const o of e) this.HBm.set(o.BlockId, o.PakName);
         e = QuestRefMapBlockConfigAll_1.configQuestRefMapBlockConfigAll.GetConfigList(!1);
-        if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 70, "找不到任务地块引用配置"), !1;
+        if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 71, "找不到任务地块引用配置"), !1;
         for (const t of e) this.QuestsRefBlocks.set(t.QuestId, t.MapBlockId);
         return !0
     }
     FillLoginInfo(e, o)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, "填充登录资源信息", ["quests", e], ["sceneInfos", o]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 71, "填充登录资源信息", ["quests", e], ["sceneInfos", o]);
         this.$Bm.clear(), e.forEach(e => this.$Bm.add(e));
         this.WBm.length = 0;
         this.WBm.push(...o)
@@ -51,12 +51,12 @@ class ResourceManagerModel extends ModelBase_1.ModelBase
     }
     SetBlockDownloadState(e, o)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, `设置地块下载状态: ${e} => ` + o);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 71, `设置地块下载状态: ${e} => ` + o);
         this.ANm.set(e, o)
     }
     GetBlockDownloadState(e)
     {
-        return this.ANm.has(e) ? this.ANm.get(e) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("QuestResource", 70, "未知或未分包的地块ID: " + e), !0)
+        return this.ANm.has(e) ? this.ANm.get(e) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("QuestResource", 71, "未知或未分包的地块ID: " + e), !0)
     }
     OnClear()
     {

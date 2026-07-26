@@ -54,7 +54,7 @@ class FollowShootVisionCarUnit extends HudUnitBase_1.HudUnitBase
         !this.kQ_ && this.Kti && (this.Yti === t ? t && s && this.SPe?.PlaySequencePurely("Start_Red") : ((this.Yti = t) ? (this.Kti.SetUIActive(!0); this.SPe?.StopSequenceByKey("CloseL"); this.SPe?.PlaySequencePurely("StartL")) : (this.SPe?.StopSequenceByKey("StartL"); this.SPe?.PlaySequenceAsync("CloseL", new CustomPromise_1.CustomPromise).then(() =>
         {
             this.Yti || this.Kti?.SetUIActive(!1)
-        })), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 67, "[FollowShootVisionCarAutoAimUnit]设置目标准心是否可见", ["isVisible", t])))
+        })), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 68, "[FollowShootVisionCarAutoAimUnit]设置目标准心是否可见", ["isVisible", t])))
     }
 }
 exports.FollowShootVisionCarUnit = FollowShootVisionCarUnit;

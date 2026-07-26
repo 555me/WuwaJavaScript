@@ -116,10 +116,10 @@ class CharDitherEffect extends CharRenderBase_1.CharRenderBase
     }
     Thr()
     {
-        if (3 === this.GetRenderingComponent().RenderType ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 25, "NpcEnableDither", ["CharName";
+        if (3 === this.GetRenderingComponent().RenderType ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 26, "NpcEnableDither", ["CharName";
 this.GetRenderingComponent()?.GetCachedOwnerName()], ["Entity";
 this.GetRenderingComponent()?.GetCachedOwnerEntity()?.Id], ["Type";
-this.fhr]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderCharacter", 25, "CharacterEnableDither", ["CharName";
+this.fhr]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderCharacter", 26, "CharacterEnableDither", ["CharName";
 this.GetRenderingComponent()?.GetCachedOwnerName()], ["Entity";
 this.GetRenderingComponent()?.GetCachedOwnerEntity()?.Id], ["Type";
 this.fhr]); this.MaterialContainer instanceof CharMaterialContainerV2_1.CharMaterialContainerV2)
@@ -134,7 +134,7 @@ this.fhr]); this.MaterialContainer instanceof CharMaterialContainerV2_1.CharMate
     }
     Ihr()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderCharacter", 25, "CharacterDisableDither", ["CharName";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderCharacter", 26, "CharacterDisableDither", ["CharName";
 this.GetRenderingComponent()?.GetCachedOwnerName()], ["Entity";
 this.GetRenderingComponent()?.GetCachedOwnerEntity()?.Id], ["Type";
 this.fhr]);

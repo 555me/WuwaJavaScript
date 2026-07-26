@@ -51,7 +51,7 @@ class PhantomArenaMapEntranceDetailPanel extends UiPanelBase_1.UiPanelBase
         this.g5m = () =>
         {
             var e = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallenge(this.hyc);
-            e ? 2 === ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeStateById(this.hyc) ? this.EPf(e.TeleporterId, e.ReChallengeQuestId) : this.kwf(e.TeleporterId, e.QuestId) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "PhantomArenaMapEntranceDetailPanel:获取挑战信息失败", ["ChallengeId";
+            e ? 2 === ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeStateById(this.hyc) ? this.EPf(e.TeleporterId, e.ReChallengeQuestId) : this.kwf(e.TeleporterId, e.QuestId) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 88, "PhantomArenaMapEntranceDetailPanel:获取挑战信息失败", ["ChallengeId";
 this.hyc])
         };
         this.YCu = () =>
@@ -87,14 +87,14 @@ this.hyc])
                                 t.push(o)
                             }
                         }
-                        else Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "获取条件配置失败", ["ConditionId", a])
+                        else Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 88, "获取条件配置失败", ["ConditionId", a])
                     }
                     const o = new ConditionGroupData_1.ConditionGroupData(e.OpenConditionGroupId, t);
                     UiManager_1.UiManager.OpenView("CommonConditionView", o)
                 }
-                else Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "获取条件组失败", ["OpenConditionGroupId", e?.OpenConditionGroupId])
+                else Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 88, "获取条件组失败", ["OpenConditionGroupId", e?.OpenConditionGroupId])
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "获取挑战信息失败", ["ChallengeId";
+            else Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 88, "获取挑战信息失败", ["ChallengeId";
 this.hyc])
         }
     }
@@ -157,19 +157,19 @@ this.g5m]]
         this.hyc = e;
         var t, i;
         n = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallenge(e);
-        n ? (LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), n.ChallengeName); this.GetText(2)?.SetText(n.NpcLevel.toString()); i = (t = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeData(e)?.lpf ?? !0) ? n.NpcName : "PhantomBattle_1164", LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(3), i), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(4), n.NpcTitle), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(7), n.FieldInfoDesc); i = t ? n.NpcDesc : "PhantomBattle_1165", LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(8), i); t = n.Elements; this.Mli?.RefreshByData(t); 2 === ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeStateById(e) ? LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(13), "PhantomBattle_1155") : LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(13), "PhantomBattle_1154"); i = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentRewardListByChallengeId(e); this.H3e?.RefreshByData(i); this.Kpm()) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "获取挑战信息失败", ["ChallengeId", e])
+        n ? (LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), n.ChallengeName); this.GetText(2)?.SetText(n.NpcLevel.toString()); i = (t = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeData(e)?.lpf ?? !0) ? n.NpcName : "PhantomBattle_1164", LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(3), i), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(4), n.NpcTitle), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(7), n.FieldInfoDesc); i = t ? n.NpcDesc : "PhantomBattle_1165", LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(8), i); t = n.Elements; this.Mli?.RefreshByData(t); 2 === ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeStateById(e) ? LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(13), "PhantomBattle_1155") : LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(13), "PhantomBattle_1154"); i = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentRewardListByChallengeId(e); this.H3e?.RefreshByData(i); this.Kpm()) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 88, "获取挑战信息失败", ["ChallengeId", e])
     }
     Kpm()
     {
         var e;
-        ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallenge(this.hyc) ? (e = 0 === ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeStateById(this.hyc); this.Wpm?.SetUiActive(!1); this.GetButton(11)?.RootUIComp.SetUIActive(!0), e && this.Dsf()) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "获取挑战配置失败", ["ChallengeId";
+        ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallenge(this.hyc) ? (e = 0 === ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentChallengeStateById(this.hyc); this.Wpm?.SetUiActive(!1); this.GetButton(11)?.RootUIComp.SetUIActive(!0), e && this.Dsf()) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 88, "获取挑战配置失败", ["ChallengeId";
 this.hyc])
     }
     Dsf()
     {
         var e;
         t = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallenge(this.hyc);
-        t ? (e = ConfigManager_1.ConfigManager.ConditionConfig?.GetGroupConditionIds(t.OpenConditionGroupId)) ? ((e = this.xsf(e)) && this.Wpm?.SetTextByTextId(e); this.Wpm?.SetUiActive(!0); this.Wpm?.SetButtonVisible(!0); this.GetButton(11)?.RootUIComp.SetUIActive(!1)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "获取条件组失败", ["OpenConditionGroupId", t.OpenConditionGroupId]) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "获取挑战配置失败", ["ChallengeId";
+        t ? (e = ConfigManager_1.ConfigManager.ConditionConfig?.GetGroupConditionIds(t.OpenConditionGroupId)) ? ((e = this.xsf(e)) && this.Wpm?.SetTextByTextId(e); this.Wpm?.SetUiActive(!0); this.Wpm?.SetButtonVisible(!0); this.GetButton(11)?.RootUIComp.SetUIActive(!1)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 88, "获取条件组失败", ["OpenConditionGroupId", t.OpenConditionGroupId]) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 88, "获取挑战配置失败", ["ChallengeId";
 this.hyc])
     }
     xsf(e)

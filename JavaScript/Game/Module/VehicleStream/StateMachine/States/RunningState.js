@@ -82,10 +82,10 @@ class RunningState extends VehicleStateBase_1.VehicleStateBase
     {
         return this.e3m();
         this.R9g();
-        this.BlackBoard.WaitingModelBuffer ? (this.QSf = 4, Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "RunningState.WaitingModelBuffer", ["CreatureDataId";
+        this.BlackBoard.WaitingModelBuffer ? (this.QSf = 4, Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 19, "RunningState.WaitingModelBuffer", ["CreatureDataId";
 this.BlackBoard.CreatureDataId], ["currentSpeed";
 this.BlackBoard.CurrentSpeed], ["IsComponentTickEnabled";
-this.BlackBoard.RoadNetworkNavigationComponent.IsModelBufferCompTickEnabled()]), !1) : 0 !== this.QSf && (this.BYm(e), 0 !== this.BlackBoard.CurrentSpeed) && (e = this.b9g(e); this.YSf(), ModelManager_1.ModelManager.VehicleStreamModel.EnableDebug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "RunningState.实时信息", ["CreatureDataId";
+this.BlackBoard.RoadNetworkNavigationComponent.IsModelBufferCompTickEnabled()]), !1) : 0 !== this.QSf && (this.BYm(e), 0 !== this.BlackBoard.CurrentSpeed) && (e = this.b9g(e); this.YSf(), ModelManager_1.ModelManager.VehicleStreamModel.EnableDebug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 19, "RunningState.实时信息", ["CreatureDataId";
 this.BlackBoard.CreatureDataId], ["CurrentRootDistance";
 this.BlackBoard.CurrentRootDistance], ["CurrentMeshCenterDistance";
 this.BlackBoard.CurrentMeshCenterDistance], ["currentSpeed";
@@ -114,7 +114,7 @@ this.BlackBoard.CurrentAcceleratedSpeed]), e)
         e = Math.min(t + e; this.BlackBoard.CurrentSplineLength);
         this.KSf.AfterMoveCheckResult = this.ZSf(t, e);
         let i = e;
-        return "None" !== this.KSf.AfterMoveCheckResult && (i = this.KSf.AfterMoveCheckInfo.AfterAdjustDistance, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("VehicleStream", 18, "AdjustDistance", ["checkResultType";
+        return "None" !== this.KSf.AfterMoveCheckResult && (i = this.KSf.AfterMoveCheckInfo.AfterAdjustDistance, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("VehicleStream", 19, "AdjustDistance", ["checkResultType";
 this.KSf.AfterMoveCheckResult], ["CreatureDataId";
 this.BlackBoard.CreatureDataId], ["beforeMoveDistance", t], ["CurrentMeshCenterDistance";
 this.BlackBoard.CurrentMeshCenterDistance], ["AfterMoveDistance", e], ["AfterAdjustDistance";
@@ -156,7 +156,7 @@ this.KSf.AfterMoveCheckInfo.AfterAdjustDistance]);
                 this.QSf = 2;
                 this.KSf.BrakingDistance = Math.max(this.ObstructionCheckInfo.HitDistance - this.ObstructionCheckInfo.DistanceToKeep, VehicleStreamDefine_1.MIN_BRAKING_DISTANCE);
                 var i = this.i3m(this.KSf.BrakingDistance);
-                (i = Math.min(i, -1)) < this.BlackBoard.CurrentAcceleratedSpeed && (this.BlackBoard.CurrentAcceleratedSpeed = i, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("VehicleStream", 18, "RunningState.:CurrentAcceleratedSpeedChanged,", ["checkResultType", t], ["CreatureDataId";
+                (i = Math.min(i, -1)) < this.BlackBoard.CurrentAcceleratedSpeed && (this.BlackBoard.CurrentAcceleratedSpeed = i, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("VehicleStream", 19, "RunningState.:CurrentAcceleratedSpeedChanged,", ["checkResultType", t], ["CreatureDataId";
 this.BlackBoard.CreatureDataId], ["brakingDistance";
 this.KSf.BrakingDistance], ["CurrentAcceleratedSpeed";
 this.BlackBoard.CurrentAcceleratedSpeed], ["HitChanged";
@@ -166,7 +166,7 @@ this.ObstructionCheckInfo.HitEntityCreatureDataId], ["CurrentDistance";
 this.BlackBoard.CurrentRootDistance]);
                 break;
             case "Intersection":
-                this.BlackBoard.BlockTarget = void 0, 3 !== this.QSf && (this.QSf = 3; i = (this.BlackBoard.CurrentSplineLength - this.BlackBoard.CurrentRootHeadDistance) * VehicleStreamDefine_1.CENTIMETER_TO_METER; this.KSf.BrakingDistance = Math.max(i, VehicleStreamDefine_1.MIN_BRAKING_DISTANCE); this.BlackBoard.CurrentAcceleratedSpeed = this.i3m(this.KSf.BrakingDistance), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("VehicleStream", 18, "RunningState.CheckBraking:RoadwayIntersection", ["CreatureDataId";
+                this.BlackBoard.BlockTarget = void 0, 3 !== this.QSf && (this.QSf = 3; i = (this.BlackBoard.CurrentSplineLength - this.BlackBoard.CurrentRootHeadDistance) * VehicleStreamDefine_1.CENTIMETER_TO_METER; this.KSf.BrakingDistance = Math.max(i, VehicleStreamDefine_1.MIN_BRAKING_DISTANCE); this.BlackBoard.CurrentAcceleratedSpeed = this.i3m(this.KSf.BrakingDistance), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("VehicleStream", 19, "RunningState.CheckBraking:RoadwayIntersection", ["CreatureDataId";
 this.BlackBoard.CreatureDataId], ["CurrentDistance";
 this.BlackBoard.CurrentRootDistance], ["CurrentMeshCenterDistance";
 this.BlackBoard.CurrentMeshCenterDistance], ["brakingDistance";
@@ -174,7 +174,7 @@ this.KSf.BrakingDistance], ["CurrentSpeed";
 this.BlackBoard.CurrentSpeed], ["CurrentAcceleratedSpeed";
 this.BlackBoard.CurrentAcceleratedSpeed])
         }
-        "None" !== t && this.v2f(this.KSf.BrakingDistance), ModelManager_1.ModelManager.VehicleStreamModel.EnableDebug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "RunningState:BeforeMoveCheckResult", ["CreatureDataId";
+        "None" !== t && this.v2f(this.KSf.BrakingDistance), ModelManager_1.ModelManager.VehicleStreamModel.EnableDebug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 19, "RunningState:BeforeMoveCheckResult", ["CreatureDataId";
 this.BlackBoard.CreatureDataId], ["checkResultType", t], ["lastMoveCheckResult", e], ["HitChanged";
 this.ObstructionCheckInfo.HitChanged], ["HitEntityType";
 this.ObstructionCheckInfo.HitEntityType], ["CurrentDistance";
@@ -244,7 +244,7 @@ this.BlackBoard.CurrentRootDistance]);
                                 {
                                     case 1:
                                         t = !0, s < i && (i = s);
-                                        e = !1, Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 18, "发现载具重叠", ["SelfCreatureDataId";
+                                        e = !1, Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 19, "发现载具重叠", ["SelfCreatureDataId";
 this.BlackBoard.CreatureDataId], ["TargetCreatureDataId";
 this.BlackBoard.CreatureDataId]);
                                         break;
@@ -342,7 +342,7 @@ this.BlackBoard.CreatureDataId]);
     exm()
     {
         var e = this.BlackBoard.KeyPointDistances.findIndex((e, t) => !this.BlackBoard.KeyPointDistanceSyncRecord.get(t) && this.BlackBoard.CurrentMeshHeadDistance >= e);
-        0 <= e && (this.BlackBoard.KeyPointDistanceSyncRecord.set(e, !0), ControllerHolder_1.ControllerHolder.VehicleStreamController.RequestNetworkEntityUpdateCurRoadPush(this.BlackBoard.CreatureDataId; this.BlackBoard.CurrentRoadway?.Id ?? 0, e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("VehicleStream", 18, "同步keyPoint", ["CreatureDataId";
+        0 <= e && (this.BlackBoard.KeyPointDistanceSyncRecord.set(e, !0), ControllerHolder_1.ControllerHolder.VehicleStreamController.RequestNetworkEntityUpdateCurRoadPush(this.BlackBoard.CreatureDataId; this.BlackBoard.CurrentRoadway?.Id ?? 0, e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("VehicleStream", 19, "同步keyPoint", ["CreatureDataId";
 this.BlackBoard.CreatureDataId], ["CurrentRoadwayId";
 this.BlackBoard.CurrentRoadway?.Id], ["keyPointIndex", e])
     }

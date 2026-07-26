@@ -57,7 +57,7 @@ let SequenceCameraPlayerComponent = SequenceCameraPlayerComponent_1 = class Sequ
     constructor()
     {
         super(...arguments);
-        this.xL0 = void 0;
+        this.cw0 = void 0;
         this.ZPr = void 0;
         this._sr = UE.NewArray(UE.Actor);
         this.nZo = void 0;
@@ -104,16 +104,16 @@ let SequenceCameraPlayerComponent = SequenceCameraPlayerComponent_1 = class Sequ
         this.MWg = !1;
         this.EWg = !1;
         this.xIm = new Set;
-        this.Pr0 = void 0;
-        this.Ar0 = void 0;
+        this.xr0 = void 0;
+        this.Br0 = void 0;
         this.$Tp = Rotator_1.Rotator.Create(0, -90, 0);
         this.Lz = Vector_1.Vector.Create();
         this.WTp = new UE.TransformDouble;
         this.Gue = Rotator_1.Rotator.Create();
         this.az = Quat_1.Quat.Create();
-        this.Ur0 = (t, i) =>
+        this.kr0 = (t, i) =>
         {
-            this.Pr0 && this.Pr0.Id === t && this.Ar0 === i && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 104, "绑定的技能被打断，停止Sequence相机"); this.StopSequence())
+            this.xr0 && this.xr0.Id === t && this.Br0 === i && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 105, "绑定的技能被打断，停止Sequence相机"); this.StopSequence())
         };
         this.Fse = void 0;
         this.jxr = void 0;
@@ -134,7 +134,7 @@ let SequenceCameraPlayerComponent = SequenceCameraPlayerComponent_1 = class Sequ
     }
     get CameraModel()
     {
-        return this.xL0
+        return this.cw0
     }
     SetPlayCameraSequenceEnabled(t)
     {
@@ -150,7 +150,7 @@ let SequenceCameraPlayerComponent = SequenceCameraPlayerComponent_1 = class Sequ
     }
     OnCreate(t)
     {
-        return this.xL0 = t, !0
+        return this.cw0 = t, !0
     }
     PlayCameraSequence(t, i, e, s, h, r, a, o, n; _ = !1; l = !0; m = !0; E = !1; C = !1; c = void 0; v = void 0; u = void 0)
     {
@@ -176,17 +176,17 @@ let SequenceCameraPlayerComponent = SequenceCameraPlayerComponent_1 = class Sequ
         this.zxr(t, l, m, c);
         n = this.S9e(C, _);
         return this.Bxr = i;
-        this.wxr = e, n && (this.Dr0(t.IsFinishBySkillInterrupt, v, u); this.GQe(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSequenceCameraStatus, !0; this.CameraModel.CameraName), ControllerHolder_1.ControllerHolder.CameraNearClipController.EnableSequenceCameraPlayerComponentNearClip(1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "进入Sequence相机，最小近裁面"), E) && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlur.Amount 0"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlayCameraLevelSequence, t.CameraSequence, s; this.exr, CameraUtility_1.CameraUtility.GetRootTransform(s), n, t.IsStopModify; this.CameraModel.CameraName), n
+        this.wxr = e, n && (this.qr0(t.IsFinishBySkillInterrupt, v, u); this.GQe(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSequenceCameraStatus, !0; this.CameraModel.CameraName), ControllerHolder_1.ControllerHolder.CameraNearClipController.EnableSequenceCameraPlayerComponentNearClip(1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "进入Sequence相机，最小近裁面"), E) && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlur.Amount 0"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlayCameraLevelSequence, t.CameraSequence, s; this.exr, CameraUtility_1.CameraUtility.GetRootTransform(s), n, t.IsStopModify; this.CameraModel.CameraName), n
     }
-    Dr0(t, i, e)
+    qr0(t, i, e)
     {
-        this.xr0(), void 0 !== i && void 0 !== e && (t = t && EntitySystem_1.EntitySystem.Get(i)) && (this.Pr0 = t; this.Ar0 = e, EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharInterruptSkill; this.Ur0))
+        this.Gr0(), void 0 !== i && void 0 !== e && (t = t && EntitySystem_1.EntitySystem.Get(i)) && (this.xr0 = t; this.Br0 = e, EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharInterruptSkill; this.kr0))
     }
-    xr0()
+    Gr0()
     {
-        this.Pr0 && EventSystem_1.EventSystem.HasWithTarget(this.Pr0, EventDefine_1.EEventName.CharInterruptSkill; this.Ur0) && EventSystem_1.EventSystem.RemoveWithTarget(this.Pr0, EventDefine_1.EEventName.CharInterruptSkill; this.Ur0);
-        this.Pr0 = void 0;
-        this.Ar0 = void 0
+        this.xr0 && EventSystem_1.EventSystem.HasWithTarget(this.xr0, EventDefine_1.EEventName.CharInterruptSkill; this.kr0) && EventSystem_1.EventSystem.RemoveWithTarget(this.xr0, EventDefine_1.EEventName.CharInterruptSkill; this.kr0);
+        this.xr0 = void 0;
+        this.Br0 = void 0
     }
     StopSequence()
     {
@@ -248,7 +248,7 @@ let SequenceCameraPlayerComponent = SequenceCameraPlayerComponent_1 = class Sequ
     }
     OnEnd()
     {
-        if (this.xr0(); this.ZPr = void 0; this.GPe.Empty(); this.exr)
+        if (this.Gr0(); this.ZPr = void 0; this.GPe.Empty(); this.exr)
         {
             this.exr.SequencePlayer?.OnStop.Clear();
             const t = this.exr;
@@ -333,7 +333,7 @@ let SequenceCameraPlayerComponent = SequenceCameraPlayerComponent_1 = class Sequ
         e = this.nwr();
         i = CameraUtility_1.CameraUtility.GetRootTransform(e).TransformPosition(i);
         t = (this.qxr.Radius = this.CameraModel.FightCamera.LogicComponent.CollisionProbeSize; this.qxr.ActorsToIgnore.Empty(), t && this.qxr.ActorsToIgnore.Add(ControllerHolder_1.ControllerHolder.CameraController.GetCharacter()), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.qxr, i), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.qxr, i), TraceElementCommon_1.TraceElementCommon.SphereTrace(this.qxr, PROFILE_KEY1));
-        if (t && this.qxr.HitResult?.Actors?.Get(0) === e) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 57, "Seq相机初始位置与角色碰撞，请检查Seq的相机初始位置"), !1;
+        if (t && this.qxr.HitResult?.Actors?.Get(0) === e) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 58, "Seq相机初始位置与角色碰撞，请检查Seq的相机初始位置"), !1;
         return t
     }
     hwr()
@@ -356,7 +356,7 @@ let SequenceCameraPlayerComponent = SequenceCameraPlayerComponent_1 = class Sequ
     }
     Zxr()
     {
-        this.xr0();
+        this.Gr0();
         this.CWg && this.gWg && (t = this.Tae?.CharacterActorComponent?.Entity.GetComponent(192))?.Valid && t.Actor.Mesh?.D_K2_SetRelativeTransform(this.gWg, !1, void 0, !0);
         this.Bxr ? (this.CameraModel.FightCamera.LogicComponent.ResetArmLengthAndRotation(this.wxr); this.Sth && (this.CameraModel.FightCamera.LogicComponent.SetRotation(this.Mth); this.Sth = !1)) : this.CameraModel.FightCamera.LogicComponent.SetRotation(this.CameraModel.SequenceCamera.DisplayComponent.CineCamera.K2_GetActorRotation());
         this.CameraModel.FightCamera?.LogicComponent?.CameraCollision && this.CameraModel.FightCamera.LogicComponent.UnlockCameraNpcDither(0);
@@ -382,7 +382,7 @@ let SequenceCameraPlayerComponent = SequenceCameraPlayerComponent_1 = class Sequ
         this.Txr = void 0;
         this.gWg = void 0;
         this.sor = void 0, FNameUtil_1.FNameUtil.IsEmpty(this.g1t) || this.Oxr?.IsValid() && this.Oxr.K2_DetachFromActor(1, 1, 1);
-        this.g1t = FNameUtil_1.FNameUtil.EMPTY, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSequenceCameraStatus, !1; this.CameraModel.CameraName), ControllerHolder_1.ControllerHolder.CameraNearClipController.ClearSequenceCameraPlayerComponentNearClip(), GameSettingsManager_1.GameSettingsManager.ReApply(GameSettingsDefine_1.EFunction.MOTIONBLUR), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "退出Sequence相机，正常近裁面，碰撞信息：", ["isHit";
+        this.g1t = FNameUtil_1.FNameUtil.EMPTY, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSequenceCameraStatus, !1; this.CameraModel.CameraName), ControllerHolder_1.ControllerHolder.CameraNearClipController.ClearSequenceCameraPlayerComponentNearClip(), GameSettingsManager_1.GameSettingsManager.ReApply(GameSettingsDefine_1.EFunction.MOTIONBLUR), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "退出Sequence相机，正常近裁面，碰撞信息：", ["isHit";
 this.Wxr], ["Actor";
 this.Wxr && 0 < (this.Fse?.HitResult?.Actors.Num() ?? 0) ? this.Fse?.HitResult?.Actors?.Get(0)?.GetName() ?? "NoActor" : "NoHitActor"], ["HitLocation";
 this.Wse])
@@ -459,7 +459,7 @@ this.Wse])
     }
     CheckCollision(t)
     {
-        this.Qxr?.IsValid() ? (this.Fse.WorldContextObject = GlobalData_1.GlobalData.World; this._sr.Empty(); this._sr.Add(ControllerHolder_1.ControllerHolder.CameraController.GetCharacter()); this.Fse.ActorsToIgnore = this._sr, TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.Fse; this.Qxr.GetLocation()); this.Kxr.DeepCopy(this.ZPr.CineCamera.D_K2_GetActorLocation()), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.Fse; this.Kxr); this.Fse.Radius = 10; this.Wxr = TraceElementCommon_1.TraceElementCommon.SphereTrace(this.Fse, PROFILE_KEY2); this.Wxr && (t || this.hQa) && (TraceElementCommon_1.TraceElementCommon.GetHitLocation(this.Fse.HitResult, 0; this.Wse); this.ZPr.CineCamera.D_K2_SetActorLocation(this.Wse.ToUeVector(), !1, void 0, !1))) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 22, "CheckCollision  SocketTransform 不存在")
+        this.Qxr?.IsValid() ? (this.Fse.WorldContextObject = GlobalData_1.GlobalData.World; this._sr.Empty(); this._sr.Add(ControllerHolder_1.ControllerHolder.CameraController.GetCharacter()); this.Fse.ActorsToIgnore = this._sr, TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.Fse; this.Qxr.GetLocation()); this.Kxr.DeepCopy(this.ZPr.CineCamera.D_K2_GetActorLocation()), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.Fse; this.Kxr); this.Fse.Radius = 10; this.Wxr = TraceElementCommon_1.TraceElementCommon.SphereTrace(this.Fse, PROFILE_KEY2); this.Wxr && (t || this.hQa) && (TraceElementCommon_1.TraceElementCommon.GetHitLocation(this.Fse.HitResult, 0; this.Wse); this.ZPr.CineCamera.D_K2_SetActorLocation(this.Wse.ToUeVector(), !1, void 0, !1))) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 23, "CheckCollision  SocketTransform 不存在")
     }
     CheckSphereCollision()
     {
@@ -505,7 +505,7 @@ this.Wse])
     }
     OnClear()
     {
-        return !(this.xL0 = void 0)
+        return !(this.cw0 = void 0)
     }
 };
 SequenceCameraPlayerComponent.TWg = Stats_1.Stat.Create("SequenceTransformStat");

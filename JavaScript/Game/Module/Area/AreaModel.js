@@ -128,18 +128,18 @@ this.UWe.AreaId])
         var t;
         a = this.UWe?.AreaId;
         this.SetAreaInfo(e);
-        this.UWe.Tips && (this.AWe = this.UWe.Title; t = this.wWe.get(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 31, "地区弹窗", ["Time", t], ["TimerIgnore", r], ["EnableAreaNamePrompt";
+        this.UWe.Tips && (this.AWe = this.UWe.Title; t = this.wWe.get(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 32, "地区弹窗", ["Time", t], ["TimerIgnore", r], ["EnableAreaNamePrompt";
 this.zVg]), void 0 === t || r || Time_1.Time.PlayerTime - t > this.BWe) && this.zVg && (UiManager_1.UiManager.IsViewOpen("AreaView") ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdateAreaView) : UiManager_1.UiManager.OpenView("AreaView"); this.wWe.set(e, Time_1.Time.PlayerTime)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ChangeArea, a, e)
     }
     AddArea(e, r)
     {
-        this.PWe.has(e) || (this.Dtc.has(e) && (Log_1.Log.CheckError() && Log_1.Log.Error("Area", 72, "传送时应该完成流送的Volume加载完成并触发BeginPlay", ["CurAreaId";
+        this.PWe.has(e) || (this.Dtc.has(e) && (Log_1.Log.CheckError() && Log_1.Log.Error("Area", 73, "传送时应该完成流送的Volume加载完成并触发BeginPlay", ["CurAreaId";
 this.UWe?.AreaId], ["BlockedAreaId", e], ["StreamingBlockedAreas";
 this.Dtc]); this.Dtc.delete(e)); this.PWe.set(e, r))
     }
     AddWatchArea(e)
     {
-        Log_1.Log.CheckError() && Log_1.Log.Error("Area", 72, "传送时应该完成流送的Volume实际上没有加载出来", ["CurAreaId";
+        Log_1.Log.CheckError() && Log_1.Log.Error("Area", 73, "传送时应该完成流送的Volume实际上没有加载出来", ["CurAreaId";
 this.UWe?.AreaId], ["BlockedAreaId", e], ["StreamingBlockedAreas";
 this.Dtc]);
         this.Dtc.add(e)
@@ -151,7 +151,7 @@ this.Dtc]);
     RemoveArea(e)
     {
         this.PWe.delete(e);
-        this.Dtc.has(e) && (Log_1.Log.CheckError() && Log_1.Log.Error("Area", 72, "传送时应该完成流送的Volume触发了EndPlay", ["CurAreaId";
+        this.Dtc.has(e) && (Log_1.Log.CheckError() && Log_1.Log.Error("Area", 73, "传送时应该完成流送的Volume触发了EndPlay", ["CurAreaId";
 this.UWe?.AreaId], ["BlockedAreaId", e], ["StreamingBlockedAreas";
 this.Dtc]); this.Dtc.delete(e))
     }

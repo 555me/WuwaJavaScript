@@ -189,7 +189,7 @@ class ShipTowerTeamData
     ProtoSetRole(e, t)
     {
         var i = this.RoleList[t];
-        i ? (this.SA_(i, e); this.pA_(i, e)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "ProtoSetRole", ["index", t])
+        i ? (this.SA_(i, e); this.pA_(i, e)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 70, "ProtoSetRole", ["index", t])
     }
     ProtoSetBuff(e = 0)
     {
@@ -200,7 +200,7 @@ class ShipTowerTeamData
     ProtoSetSkillBranch(e, t)
     {
         var i = this.RoleList[t];
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] ProtoSetSkillBranch", ["roleId", i.RoleId], ["skillBranchId", e], ["index", t]), i && (i.SkillBranchId = e; i.SkillBranchIdEdit = e)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 96, "[玩法技能分支] ProtoSetSkillBranch", ["roleId", i.RoleId], ["skillBranchId", e], ["index", t]), i && (i.SkillBranchId = e; i.SkillBranchIdEdit = e)
     }
     UpdateCurrentScore(e)
     {
@@ -271,7 +271,7 @@ class ShipTowerTeamData
         });
         this.UpdateBuffIdEdit(e?.AL_), e?.sjC.forEach((e, t) =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] ProtoTeamEditFromResult", ["roleId";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 96, "[玩法技能分支] ProtoTeamEditFromResult", ["roleId";
 this.RoleList[t].RoleId], ["skillBranchId", e], ["index", t]);
             this.RoleList[t].SkillBranchIdEdit = e
         })

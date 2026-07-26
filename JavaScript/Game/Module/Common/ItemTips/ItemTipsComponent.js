@@ -77,12 +77,12 @@ class ItemTipsComponentContentComponent extends UiPanelBase_1.UiPanelBase
         this.ItemType = void 0;
         this.axt = void 0;
         this.hxt = new Map;
-        this.fG0 = -1;
+        this.nF0 = -1;
         this.qTt = 0;
-        this.lxt = new Map([[0, ItemTipsMaterialComponent_1.TipsMaterialComponent], [1, ItemTipsWeaponComponent_1.TipsWeaponComponent], [2, ItemTipsVisionComponent_1.TipsVisionComponent], [3, ItemTipsCharacterComponent_1.ItemTipsCharacterComponent], [6, ItemTipsAbyssDangoComponent_1.ItemTipsAbyssDangoComponent], [9, ItemTipsMaterialComponent_1.TipsMaterialComponent]]);
-        this.CG0 = () =>
+        this.lxt = new Map([[0, ItemTipsMaterialComponent_1.TipsMaterialComponent], [1, ItemTipsWeaponComponent_1.TipsWeaponComponent], [2, ItemTipsVisionComponent_1.TipsVisionComponent], [3, ItemTipsCharacterComponent_1.ItemTipsCharacterComponent], [7, ItemTipsAbyssDangoComponent_1.ItemTipsAbyssDangoComponent], [10, ItemTipsMaterialComponent_1.TipsMaterialComponent]]);
+        this.sF0 = () =>
         {
-            SkipTaskManager_1.SkipTaskManager.Run(this.fG0; this.qTt)
+            SkipTaskManager_1.SkipTaskManager.Run(this.nF0; this.qTt)
         }
     }
     GetComponentByType(e)
@@ -90,7 +90,7 @@ class ItemTipsComponentContentComponent extends UiPanelBase_1.UiPanelBase
         if (!this.hxt.has(e))
         {
             var t = this.lxt.get(e);
-            if (!t) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Item", 37, "[ItemTips] 常规Tips组件未注册,请检查类型", ["Type", e]));
+            if (!t) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Item", 38, "[ItemTips] 常规Tips组件未注册,请检查类型", ["Type", e]));
             t = new t(this.GetItem(4));
             this.hxt.set(e, t)
         }
@@ -116,7 +116,7 @@ class ItemTipsComponentContentComponent extends UiPanelBase_1.UiPanelBase
     }
     GetTipsPreviewType()
     {
-        return this.fG0
+        return this.nF0
     }
     GetTipsItemConfigId()
     {
@@ -126,7 +126,7 @@ class ItemTipsComponentContentComponent extends UiPanelBase_1.UiPanelBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UITexture], [2, UE.UITexture], [3, UE.UINiagara], [4, UE.UIItem], [5, UE.UIText], [6, UE.UITexture], [7, UE.UIItem], [8, UE.UIButtonComponent]];
         this.BtnBindInfo = [[8;
-this.CG0]]
+this.sF0]]
     }
     OnStart()
     {
@@ -147,7 +147,7 @@ this.CG0]]
         void 0 !== this.ItemType && this.SetTipsComponentVisibleByType(this.ItemType, !1);
         this.ItemType = e.ItemType;
         this.qTt = e.ConfigId;
-        this.fG0 = e.PreviewType;
+        this.nF0 = e.PreviewType;
         this._xt(e);
         this.RefreshTipsComponentByType(e);
         this.SetActive(!0)
@@ -157,7 +157,7 @@ this.CG0]]
         this.ZC1(e);
         this.e01(e);
         this.t01(e);
-        this.pG0(e);
+        this.aF0(e);
         this.uxt(e.ConfigId)
     }
     ZC1(e)
@@ -178,7 +178,7 @@ this.CG0]]
         let t = this.GetTexture(2);
         e.IsShowIconBig() && (t = this.GetTexture(6)), e.IsIconByType ? t.SetUIActive(!1) : (t.SetUIActive(!0); this.SetItemIcon(t, e.ConfigId))
     }
-    pG0(e)
+    aF0(e)
     {
         this.GetButton(8).RootUIComp.SetUIActive(-1 !== e.PreviewType && e.ShowPreview)
     }
@@ -189,7 +189,7 @@ this.CG0]]
     }
     GetGuideUiItemAndUiItemForShowEx(e)
     {
-        return 0 !== e.length && "DangoPlugin" === e[0] ? this.hxt?.get(6)?.GetGuideUiItemAndUiItemForShowEx(e) : void 0
+        return 0 !== e.length && "DangoPlugin" === e[0] ? this.hxt?.get(7)?.GetGuideUiItemAndUiItemForShowEx(e) : void 0
     }
 }
 exports.ItemTipsComponentContentComponent = ItemTipsComponentContentComponent;

@@ -3,10 +3,10 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
+const TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 SkillUtils_1 = require("../NewWorld/Character/Common/Component/Skill/SkillUtils");
-class TsAnimNotifyStateAbsoluteTimeStop extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateAbsoluteTimeStop extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -17,7 +17,9 @@ class TsAnimNotifyStateAbsoluteTimeStop extends UE.KuroAnimNotifyState
         this.是否冻结移动效果 = !0
     }
     Constructor()
-    {}
+    {
+        super.Constructor()
+    }
     K2_NotifyBegin(t, e, s)
     {
         t = t.GetOwner();

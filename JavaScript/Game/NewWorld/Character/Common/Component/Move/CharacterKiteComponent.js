@@ -62,18 +62,18 @@ let CharacterKiteComponent = CharacterKiteComponent_1 = class CharacterKiteCompo
         this.G91 = 0;
         this.Nau = 0;
         this.S1l = (0, puerts_1.$ref)(void 0);
-        this.kL0 = !0;
-        this.qL0 = Vector_1.Vector.Create();
-        this.GL0 = 0;
-        this.OL0 = Vector_1.Vector.Create();
-        this.FL0 = !1;
-        this.RF0 = void 0;
+        this.mw0 = !0;
+        this.gw0 = Vector_1.Vector.Create();
+        this.fw0 = 0;
+        this.Cw0 = Vector_1.Vector.Create();
+        this.pw0 = !1;
+        this.jF0 = void 0;
         this.OnMoveStateChanged = (t, e) =>
         {
-            t === CharacterUnifiedStateTypes_1.ECharMoveState.Kite && (this.iV0 && this.rV0(this.Die); this.Die = void 0)
+            t === CharacterUnifiedStateTypes_1.ECharMoveState.Kite && (this.BV0 && this.kV0(this.Die); this.Die = void 0)
         };
-        this.iV0 = !1;
-        this.oV0 = 0
+        this.BV0 = !1;
+        this.qV0 = 0
     }
     static get Dependencies()
     {
@@ -99,7 +99,7 @@ let CharacterKiteComponent = CharacterKiteComponent_1 = class CharacterKiteCompo
                     Context: "[CharacterKiteComponent.KiteMove.Block]"
                 })); this.G91 += t) : (this.znr.DeepCopy(this.Gce.ActorComp.ActorLocationProxy); this.G91 = 0; this.Nau = 0)
             }
-            this.kL0 ? this.NL0(t) : this.VL0(t);
+            this.mw0 ? this.vw0(t) : this.yw0(t);
             this.M1l.DeepCopy(this.Die.HookLocation)
         }
         else this.Gce?.ActorComp?.Actor.KuroSetMovementMode(
@@ -108,37 +108,37 @@ let CharacterKiteComponent = CharacterKiteComponent_1 = class CharacterKiteCompo
             Context: "[CharacterKiteComponent.KiteMove.End]"
         })
     }
-    VL0(t)
+    yw0(t)
     {
         var e = UE.KismetMathLibrary.WD_WorldToLocal(GlobalData_1.GlobalData.World; this.M1l.ToUeVector());
         i = UE.KismetMathLibrary.WD_WorldToLocal(GlobalData_1.GlobalData.World; this.Die.HookLocation.ToUeVector());
         UE.KuroMovementBPLibrary.KuroKite(t; this.Gce.CharacterMovement, e, i, KITE_MIN_ACCEL_DIST, KITE_MAX_ACCEL_DIST, KITE_MIN_ACCEL, KITE_MAX_ACCEL, KITE_FRICTION; this.S1l, KITE_FACING_LERP_SPEED, KITE_FACING_LERP_RATE)
     }
-    NL0(t)
+    vw0(t)
     {
         var e = this.Gce.CharacterMovement;
         i = this.Gce.ActorComp;
-        o = CharacterKiteComponent_1.LF0;
-        r = (o.DeepCopy(this.Die.HookLocation), GravityUtils_1.GravityUtils.AddZnInGravityForActor(i, o, -i.ScaledHalfHeight), CharacterKiteComponent_1.HL0);
-        n = (this.Gce.GravityDirect.Multiply(this.RF0.Gravity * t, r), Math.pow(this.RF0.InertiaDecay, t));
-        n = (this.qL0.MultiplyEqual(n); this.qL0.AdditionEqual(r), CharacterKiteComponent_1.jL0);
-        r = (n.DeepCopy(i.ActorLocationProxy), CharacterKiteComponent_1.$L0);
-        s = (this.qL0.Multiply(t, r), n.AdditionEqual(r), CharacterKiteComponent_1.WL0);
+        o = CharacterKiteComponent_1.$F0;
+        r = (o.DeepCopy(this.Die.HookLocation), GravityUtils_1.GravityUtils.AddZnInGravityForActor(i, o, -i.ScaledHalfHeight), CharacterKiteComponent_1.Sw0);
+        n = (this.Gce.GravityDirect.Multiply(this.jF0.Gravity * t, r), Math.pow(this.jF0.InertiaDecay, t));
+        n = (this.gw0.MultiplyEqual(n); this.gw0.AdditionEqual(r), CharacterKiteComponent_1.Mw0);
+        r = (n.DeepCopy(i.ActorLocationProxy), CharacterKiteComponent_1.Ew0);
+        s = (this.gw0.Multiply(t, r), n.AdditionEqual(r), CharacterKiteComponent_1.Iw0);
         h = (o.Subtraction(n, s), s.Size());
-        let a = this.GL0 - this.RF0.ShrinkSpeed * t;
-        h > (a = a < this.RF0.MinDist ? this.RF0.MinDist : a) && (s.MultiplyEqual(a / h), o.Subtraction(s, n), n.Subtraction(i.ActorLocationProxy, r));
-        this.KL0(t, o, i), UE.KuroMovementBPLibrary.KuroMoveByOffset(t, e, r.ToUeVectorOld()), i.ResetLocationCachedTime(), o.Subtraction(i.ActorLocationProxy, CharacterKiteComponent_1.WL0), GravityUtils_1.GravityUtils.AddZnInGravityForActor(i, CharacterKiteComponent_1.WL0, -i.ScaledHalfHeight);
+        let a = this.fw0 - this.jF0.ShrinkSpeed * t;
+        h > (a = a < this.jF0.MinDist ? this.jF0.MinDist : a) && (s.MultiplyEqual(a / h), o.Subtraction(s, n), n.Subtraction(i.ActorLocationProxy, r));
+        this.Tw0(t, o, i), UE.KuroMovementBPLibrary.KuroMoveByOffset(t, e, r.ToUeVectorOld()), i.ResetLocationCachedTime(), o.Subtraction(i.ActorLocationProxy, CharacterKiteComponent_1.Iw0), GravityUtils_1.GravityUtils.AddZnInGravityForActor(i, CharacterKiteComponent_1.Iw0, -i.ScaledHalfHeight);
         h = Vector_1.Vector.Dist(o, i.ActorLocationProxy);
-        this.GL0 = h
+        this.fw0 = h
     }
-    KL0(t, e, i)
+    Tw0(t, e, i)
     {
-        var o = CharacterKiteComponent_1.QL0;
-        r = (o.DeepCopy(i.ActorForwardProxy); this.FL0 || (this.OL0.DeepCopy(o); this.FL0 = !0), CharacterKiteComponent_1.XL0);
+        var o = CharacterKiteComponent_1.Rw0;
+        r = (o.DeepCopy(i.ActorForwardProxy); this.pw0 || (this.Cw0.DeepCopy(o); this.pw0 = !0), CharacterKiteComponent_1.Lw0);
         n = this.Gce.ActorComp.ActorLocationProxy;
         e = (r.FromUeVector(e), r.SubtractionEqual(n), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.Gce.ActorComp, r), r.Size());
-        r = (e > MathUtils_1.MathUtils.SmallNumber && (r.MultiplyEqual(1 / e); n = Vector_1.Vector.DotProduct(r; this.OL0), (e = Math.abs(Math.acos(Math.min(Math.max(n, -1), 1)))) > MathUtils_1.MathUtils.SmallNumber) && (e <= (n = MathUtils_1.MathUtils.DegToRad * KITE_FACING_LERP_SPEED * t) ? this.OL0.DeepCopy(r) : (n = n / e; e = CharacterKiteComponent_1.az, Quat_1.Quat.FindBetween(this.OL0, r, e), Quat_1.Quat.Slerp(Quat_1.Quat.IdentityProxy, e, n, e), e.RotateVector(this.OL0; this.OL0))), Vector_1.Vector.DotProduct(o; this.OL0));
-        r = (r < 1 - MathUtils_1.MathUtils.KindaSmallNumber && (n = CharacterKiteComponent_1.KJ, Quat_1.Quat.FindBetween(o; this.OL0, n); e = 1 - Math.pow(1 - KITE_FACING_LERP_RATE, t), Quat_1.Quat.Slerp(Quat_1.Quat.IdentityProxy, n, e, n), n.RotateVector(o, o)); this.Gce.GravityUp);
+        r = (e > MathUtils_1.MathUtils.SmallNumber && (r.MultiplyEqual(1 / e); n = Vector_1.Vector.DotProduct(r; this.Cw0), (e = Math.abs(Math.acos(Math.min(Math.max(n, -1), 1)))) > MathUtils_1.MathUtils.SmallNumber) && (e <= (n = MathUtils_1.MathUtils.DegToRad * KITE_FACING_LERP_SPEED * t) ? this.Cw0.DeepCopy(r) : (n = n / e; e = CharacterKiteComponent_1.az, Quat_1.Quat.FindBetween(this.Cw0, r, e), Quat_1.Quat.Slerp(Quat_1.Quat.IdentityProxy, e, n, e), e.RotateVector(this.Cw0; this.Cw0))), Vector_1.Vector.DotProduct(o; this.Cw0));
+        r = (r < 1 - MathUtils_1.MathUtils.KindaSmallNumber && (n = CharacterKiteComponent_1.KJ, Quat_1.Quat.FindBetween(o; this.Cw0, n); e = 1 - Math.pow(1 - KITE_FACING_LERP_RATE, t), Quat_1.Quat.Slerp(Quat_1.Quat.IdentityProxy, n, e, n), n.RotateVector(o, o)); this.Gce.GravityUp);
         t = CharacterKiteComponent_1.Gue;
         MathUtils_1.MathUtils.LookRotationUpFirst(o, r, t);
         i.SetActorRotation(t.ToUeRotator(), "KiteMoveNew.Facing", !1)
@@ -153,65 +153,66 @@ let CharacterKiteComponent = CharacterKiteComponent_1 = class CharacterKiteCompo
     }
     OnEnd()
     {
-        return this.nV0(), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.OnMoveStateChanged), !0
+        return this.GV0(), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.OnMoveStateChanged), !0
     }
     EnterKite(t)
     {
         var e;
-        return !(!t || !this.Gce?.CharacterMovement || ((e = (this.Die = t).GetHookInteractConfig()?.HookDataAssetOverride) ? (e = ResourceSystem_1.ResourceSystem.Load(e, UE.BP_KiteConfig_C); this.RF0 = e ?
+        return !(!t || !this.Gce?.CharacterMovement || ((e = (this.Die = t).GetHookInteractConfig()?.HookDataAssetOverride) ? (e = ResourceSystem_1.ResourceSystem.Load(e, UE.BP_KiteConfig_C); this.jF0 = e ?
         {
             Gravity: e["重力强度"],
             InertiaDecay: e["速度衰减系数（每秒保留比例）"],
             MinDist: e["最短收缩距离"],
             ShrinkSpeed: e["收缩速度"]
-        } : void 0) : this.RF0 = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 6, "[CharacterKiteComponent.EnterKite]", ["EntityId";
-this.Entity.Id], ["KiteConfig", void 0 !== this.RF0]); this.Nul = t.SplineMoveEndCount; this.Cgl = t.SplineMoveBrokenCount; this.Gce?.ActorComp?.Actor.KuroSetMovementMode(
+        } : void 0) : this.jF0 = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 6, "[CharacterKiteComponent.EnterKite]", ["EntityId";
+this.Entity.Id], ["KiteConfig", void 0 !== this.jF0]); this.Nul = t.SplineMoveEndCount; this.Cgl = t.SplineMoveBrokenCount; this.Gce?.ActorComp?.Actor.KuroSetMovementMode(
         {
             Mode: 6,
             CustomMode: CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_KITE,
             Context: "[CharacterKiteComponent.EnterKite]"
-        }); this.M1l.DeepCopy(this.Die.HookLocation); this.G91 = 0; this.znr.DeepCopy(this.Gce.ActorComp.ActorLocationProxy); this.kL0 = void 0 !== this.RF0; this.kL0 && (this.qL0.Set(0, 0, 0), (e = CharacterKiteComponent_1.LF0).DeepCopy(this.Die.HookLocation); t = this.Gce.ActorComp, GravityUtils_1.GravityUtils.AddZnInGravityForActor(t, e, -t.ScaledHalfHeight); t = this.Gce.ActorComp.ActorLocationProxy; this.GL0 = Vector_1.Vector.Dist(e, t); this.FL0 = !1), 0))
+        }); this.M1l.DeepCopy(this.Die.HookLocation); this.G91 = 0; this.znr.DeepCopy(this.Gce.ActorComp.ActorLocationProxy); this.mw0 = void 0 !== this.jF0; this.mw0 && (this.gw0.Set(0, 0, 0), (e = CharacterKiteComponent_1.$F0).DeepCopy(this.Die.HookLocation); t = this.Gce.ActorComp, GravityUtils_1.GravityUtils.AddZnInGravityForActor(t, e, -t.ScaledHalfHeight); t = this.Gce.ActorComp.ActorLocationProxy; this.fw0 = Vector_1.Vector.Dist(e, t); this.pw0 = !1), 0))
     }
     EnterKiteOnlyMonster(t, e, i)
     {
         var o, r;
-        t ? ((o = this.Entity?.GetComponent(60)) && (o.InteractingTarget = t); o = this.Entity?.GetComponent(23); this.oV0 && o?.RemoveCueByHandle(this.oV0); this.oV0 = o?.AddCue(HOOK_BUFF_EFFECT_CUE) ?? 0, (o = t?.Entity?.GetComponent(0)?.GetCreatureDataId()) ? ((r = Protocol_1.Aki.Protocol.dms.create()).F4n = MathUtils_1.MathUtils.NumberToLong(o); this.EnterKite(t); this.iV0 = !0, FixHookClientLevelEventExecutor_1.FixHookClientLevelEventExecutor.ExecuteHookActions(0, t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 42, "[CharacterKiteComponent.EnterKiteOnlyMonster]", ["EntityId";
+        t ? ((o = this.Entity?.GetComponent(60)) && (o.InteractingTarget = t); o = this.Entity?.GetComponent(23); this.qV0 && o?.RemoveCueByHandle(this.qV0); this.qV0 = o?.AddCue(HOOK_BUFF_EFFECT_CUE) ?? 0, (o = t?.Entity?.GetComponent(0)?.GetCreatureDataId()) ? ((r = Protocol_1.Aki.Protocol.dms.create()).F4n = MathUtils_1.MathUtils.NumberToLong(o); this.EnterKite(t); this.BV0 = !0, FixHookClientLevelEventExecutor_1.FixHookClientLevelEventExecutor.ExecuteHookActions(0, t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 43, "[CharacterKiteComponent.EnterKiteOnlyMonster]", ["EntityId";
 this.Entity.Id], ["HookEntityId", t.Entity.Id], ["HookCreatureDataId", o], ["CueHandle";
-this.oV0]), Net_1.Net.Call(19182, r; t =>
+this.qV0]), Net_1.Net.Call(25400, r; t =>
         {
-            t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (i?.(), Log_1.Log.CheckError() && Log_1.Log.Error("Character", 42, "[CharacterKiteComponent.EnterKiteOnlyMonster] 执行失败", ["ErrorCode", t?.Q4n])) : e?.()
-        })) : (i?.(), Log_1.Log.CheckError() && Log_1.Log.Error("Character", 42, "[CharacterKiteComponent.EnterKiteOnlyMonster] 执行失败，没有creatureDataId"))) : (i?.(), Log_1.Log.CheckError() && Log_1.Log.Error("Character", 42, "[CharacterKiteComponent.EnterKiteOnlyMonster] 执行失败，没有HookPoint组件"))
+            t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (i?.(), Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "[CharacterKiteComponent.EnterKiteOnlyMonster] 执行失败", ["ErrorCode", t?.Q4n])) : e?.()
+        })) : (i?.(), Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "[CharacterKiteComponent.EnterKiteOnlyMonster] 执行失败，没有creatureDataId"))) : (i?.(), Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "[CharacterKiteComponent.EnterKiteOnlyMonster] 执行失败，没有HookPoint组件"))
     }
-    nV0()
+    GV0()
     {
-        this.oV0 && ((this.Entity?.GetComponent(23))?.RemoveCueByHandle(this.oV0); this.oV0 = 0)
+        this.qV0 && ((this.Entity?.GetComponent(23))?.RemoveCueByHandle(this.qV0); this.qV0 = 0)
     }
-    rV0(t)
+    kV0(t)
     {
         if (t?.Valid && this.Entity?.GetComponent(1)?.IsAutonomousProxy)
         {
-            this.iV0 = !1;
+            this.BV0 = !1;
             var e = t.Entity.GetComponent(0).GetCreatureDataId();
             const i = Protocol_1.Aki.Protocol.DC_.create();
-            if (i.F4n = MathUtils_1.MathUtils.NumberToLong(e); i.Zlh = Protocol_1.Aki.Protocol.Zlh.Proto_Endpoint, FixHookClientLevelEventExecutor_1.FixHookClientLevelEventExecutor.ExecuteHookActions(2, t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 42, "[CharacterKiteComponent.ExitKiteOnlyMonster]", ["EntityId";
+            if (i.F4n = MathUtils_1.MathUtils.NumberToLong(e); i.Zlh = Protocol_1.Aki.Protocol.Zlh.Proto_Endpoint, FixHookClientLevelEventExecutor_1.FixHookClientLevelEventExecutor.ExecuteHookActions(2, t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 43, "[CharacterKiteComponent.ExitKiteOnlyMonster]", ["EntityId";
 this.Entity.Id], ["HookEntityId", t.Entity.Id], ["HookCreatureDataId", e], ["CueHandle";
-this.oV0]); this.nV0(), Net_1.Net.Call(29303, i; t =>
+this.qV0]); this.GV0(), Net_1.Net.Call(21445, i; t =>
                 {}), t.WillBeDestroyedAfterHook)
             {
                 const i = Protocol_1.Aki.Protocol.Wgs.create();
-                i.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(20887, i; t =>
+                i.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(19137, i; t =>
                 {})
             }
             else t.WillBeHideAfterHook && ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(t.Entity, !1, "ExitKiteOnlyMonster.SendHookEndRequest", !0)
         }
     }
 };
-CharacterKiteComponent.LF0 = Vector_1.Vector.Create();
-CharacterKiteComponent.HL0 = Vector_1.Vector.Create();
-CharacterKiteComponent.jL0 = Vector_1.Vector.Create(), CharacterKiteComponent.$L0 = Vector_1.Vector.Create();
-CharacterKiteComponent.WL0 = Vector_1.Vector.Create();
-CharacterKiteComponent.XL0 = Vector_1.Vector.Create();
-CharacterKiteComponent.QL0 = Vector_1.Vector.Create();
+CharacterKiteComponent.$F0 = Vector_1.Vector.Create();
+CharacterKiteComponent.Sw0 = Vector_1.Vector.Create();
+CharacterKiteComponent.Mw0 = Vector_1.Vector.Create();
+CharacterKiteComponent.Ew0 = Vector_1.Vector.Create();
+CharacterKiteComponent.Iw0 = Vector_1.Vector.Create();
+CharacterKiteComponent.Lw0 = Vector_1.Vector.Create();
+CharacterKiteComponent.Rw0 = Vector_1.Vector.Create();
 CharacterKiteComponent.az = Quat_1.Quat.Create();
 CharacterKiteComponent.KJ = Quat_1.Quat.Create();
 CharacterKiteComponent.Gue = Rotator_1.Rotator.Create();

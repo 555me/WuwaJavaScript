@@ -142,7 +142,7 @@ class GamepadPsFeedbackListenTagModule
     o1d()
     {
         var e = this.CWm;
-        e ? this.pWm !== e && (this.pWm = e, ControllerHolder_1.ControllerHolder.GamepadController.TryAddFeedbackReason("ListenTag", e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("PsGamepadFeedback", 67, "监听Tag对应力反馈生效", ["FeedbackId", e]) : this.i1d()
+        e ? this.pWm !== e && (this.pWm = e, ControllerHolder_1.ControllerHolder.GamepadController.TryAddFeedbackReason("ListenTag", e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("PsGamepadFeedback", 68, "监听Tag对应力反馈生效", ["FeedbackId", e]) : this.i1d()
     }
     i1d()
     {

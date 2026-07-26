@@ -3,8 +3,7 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-Log_1 = require("../../Core/Common/Log");
+const Log_1 = require("../../Core/Common/Log");
 EntitySystem_1 = require("../../Core/Entity/EntitySystem");
 FNameUtil_1 = require("../../Core/Utils/FNameUtil");
 Quat_1 = require("../../Core/Utils/Math/Quat");
@@ -17,6 +16,7 @@ ControllerHolder_1 = require("../Manager/ControllerHolder");
 ModelManager_1 = require("../Manager/ModelManager");
 TsBaseVehicle_1 = require("../NewWorld/Vehicle/TsBaseVehicle");
 GravityUtils_1 = require("../Utils/GravityUtils");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
 INVALID_LAST_LOCATION_THRESHOLD_SQUARED = 4e6;
 class PositionBranchTargetParams
 {
@@ -81,7 +81,7 @@ class PositionBranchTargetParams
 }
 const paramPool = new Array;
 paramMap = new Map;
-class TsAnimNotifyStatePositionBranchTarget extends UE.KuroAnimNotifyState
+class TsAnimNotifyStatePositionBranchTarget extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -134,6 +134,7 @@ class TsAnimNotifyStatePositionBranchTarget extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
+        super.Constructor();
         this.IsInitialize = !1;
         this.TsMoveCurve = void 0;
         this.TsDistance = -0;

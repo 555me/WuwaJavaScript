@@ -163,7 +163,7 @@ class BulletLogicShieldController extends BulletLogicController_1.BulletLogicCon
                 t = BulletPool_1.BulletPool.CreateVector();
                 e = (this.a7o.GetActorForward(t), t.DotProduct(i));
                 r = (BulletPool_1.BulletPool.RecycleVector(i), BulletPool_1.BulletPool.RecycleVector(t), Math.cos(this.LogicController.DefenseAngle * MathUtils_1.MathUtils.DegToRad));
-                if (e < r) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "攻击角度超出盾牌防御范围", ["Bullet";
+                if (e < r) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 21, "攻击角度超出盾牌防御范围", ["Bullet";
 this.a7o?.BulletRowName], ["cosTwoBullet", e], ["ConfCos", r]), !1
             }
         }

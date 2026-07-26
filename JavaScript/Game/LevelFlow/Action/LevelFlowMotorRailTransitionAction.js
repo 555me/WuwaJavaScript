@@ -39,7 +39,7 @@ class LevelFlowMotorRailTransitionAction extends LevelFlowActionBase_1.LevelFlow
     {
         var i, o, e;
         t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.E0);
-        t?.IsInit && t.Entity ? (t = t.Entity; this.Hte = t.GetComponent(252); this.Hte ? t.GetComponent(254) ? (o = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(this.zun, t.Id, 1), (i = new SplineCurve_1.SplineCurve).Init(o.SplineCurves.Position, o.SplineCurves.ReparamTable.Points, o.SplineCurves.Rotation, o.SplineCurves.Scale); i.SetSplineTransform(Transform_1.Transform.Create(o.D_GetSocketTransform(void 0)), !0); o = new MotorcycleRailMoveConfigs_1.MotorcycleRailMoveConfig, (e = new MotorcycleJumpToRailMoveData_1.MotorcycleJumpToRailMoveData(t, void 0)).MoveConfig.DeepCopy(o); e.TargetSpline = i, e.GravityDir.DeepCopy(GravityUtils_1.GravityUtils.GetGravityDirectForActor(this.Hte)); e.MoveUpdater = this.WEf; e.MoveGetter = this.QEf, (this.VRf = e).Enter(void 0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "[MoveWithSpline]实体没有MoveComp", ["EntityId", t.Id]); this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "[MoveWithSpline]实体没有ActorComp", ["EntityId", t.Id]); this.FinishExecute(!1))) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "[MoveWithSpline]实体无效", ["EntityId";
+        t?.IsInit && t.Entity ? (t = t.Entity; this.Hte = t.GetComponent(252); this.Hte ? t.GetComponent(254) ? (o = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(this.zun, t.Id, 1), (i = new SplineCurve_1.SplineCurve).Init(o.SplineCurves.Position, o.SplineCurves.ReparamTable.Points, o.SplineCurves.Rotation, o.SplineCurves.Scale); i.SetSplineTransform(Transform_1.Transform.Create(o.D_GetSocketTransform(void 0)), !0); o = new MotorcycleRailMoveConfigs_1.MotorcycleRailMoveConfig, (e = new MotorcycleJumpToRailMoveData_1.MotorcycleJumpToRailMoveData(t, void 0)).MoveConfig.DeepCopy(o); e.TargetSpline = i, e.GravityDir.DeepCopy(GravityUtils_1.GravityUtils.GetGravityDirectForActor(this.Hte)); e.MoveUpdater = this.WEf; e.MoveGetter = this.QEf, (this.VRf = e).Enter(void 0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "[MoveWithSpline]实体没有MoveComp", ["EntityId", t.Id]); this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "[MoveWithSpline]实体没有ActorComp", ["EntityId", t.Id]); this.FinishExecute(!1))) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "[MoveWithSpline]实体无效", ["EntityId";
 this.E0]); this.FinishExecute(!1))
     }
     OnTick(i)
@@ -48,7 +48,7 @@ this.E0]); this.FinishExecute(!1))
     }
     LogExecuteInfo()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 58, "执行行为", ["ActionId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 59, "执行行为", ["ActionId";
 this.ActionId], ["ActionName";
 this.constructor.name], ["EntityId";
 this.E0], ["SplineEntityId";

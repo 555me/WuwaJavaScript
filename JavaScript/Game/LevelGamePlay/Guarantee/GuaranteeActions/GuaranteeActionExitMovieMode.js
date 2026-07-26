@@ -15,7 +15,7 @@ class GuaranteeActionExitMovieMode extends GuaranteeActionBase_1.GuaranteeAction
         ControllerHolder_1.ControllerHolder.MovieModeController.ExitMovieMode(
         {
             BlendTime: 1
-        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 87, "保底退出电影模式")
+        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 88, "保底退出电影模式")
     }
     OnClear(e, o)
     {

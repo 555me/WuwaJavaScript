@@ -32,27 +32,27 @@ class PhoneSystemChatPanel extends UiPanelBase_1.UiPanelBase
         this.HAf = void 0;
         this.jAf = [];
         this.Rqe = void 0;
-        this.W0v = !1;
+        this.iwv = !1;
         this.uUf = !1;
         this.cUf = !1;
-        this.K0v = -1;
+        this.rwv = -1;
         this.pWf = !1;
-        this.Q0v = !1;
+        this.owv = !1;
         this.sye = !1;
-        this.Qu0 = !1;
-        this.Xu0 = -1;
+        this.tc0 = !1;
+        this.ic0 = -1;
         this.dLc = void 0;
         this.nyf = void 0;
         this.OnAfterOneMsgShow = void 0;
         this.OnMsgReadFinished = void 0;
         this.J_ = t =>
         {
-            this.uUf && (this.mUf(this.K0v; this.cUf); this.uUf = !1)
+            this.uUf && (this.mUf(this.rwv; this.cUf); this.uUf = !1)
         };
         this.fUf = () =>
         {
-            this.Q0v && (this.GetScrollViewWithScrollbar(4).ScrollToEnd(); this.Q0v = !1; this.W0v = !1; this.uUf = !1);
-            this.W0v && (this.uUf = !0; this.W0v = !1);
+            this.owv && (this.GetScrollViewWithScrollbar(4).ScrollToEnd(); this.owv = !1; this.iwv = !1; this.uUf = !1);
+            this.iwv && (this.uUf = !0; this.iwv = !1);
             this.pWf && this.vWf() && (this.GetVerticalLayout(5)?.SetHeightFitToChildren(!0); this.pWf = !1)
         };
         this.nFf = () =>
@@ -77,14 +77,14 @@ class PhoneSystemChatPanel extends UiPanelBase_1.UiPanelBase
         };
         this.wVf = async i =>
         {
-            this.Qu0 = !0;
-            this.Xu0 = i;
+            this.tc0 = !0;
+            this.ic0 = i;
             var s = this.nyf.GetTemplateIndexByDisplayIndex(i);
             if (0 === s)
             {
                 s = this.nyf.GetProxyByDisplayIndex(i);
                 let t = s.GetScrollWaitTime();
-                t <= 0 && (t = 1e3), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhoneSystem", 43, `[PhoneSystem] 发言内容：${s.GetChatContent()}
+                t <= 0 && (t = 1e3), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhoneSystem", 44, `[PhoneSystem] 发言内容：${s.GetChatContent()}
 
             [PhoneSystem] 字符数：${s.GetChatContentNum()}
 
@@ -95,8 +95,8 @@ class PhoneSystemChatPanel extends UiPanelBase_1.UiPanelBase
             =========================
 `), await Promise.all([s.PlayInputtingAnimationAsyncNew(t);
 this.zAf()]);
-                this.Qu0 = !1;
-                this.Xu0 = -1
+                this.tc0 = !1;
+                this.ic0 = -1
             }
         };
         this.PVf = async t =>
@@ -196,39 +196,41 @@ this.zAf()]))
             var t, i;
             await ControllerHolder_1.ControllerHolder.PhoneMsgController.ShortMessageReceiveAsync(this.HAf.ShortMsgId) && (i = this.HAf?.ChatDataList) && (t = i[i.length - 1]) && 2 === t.ChatContentType && 6 === t.ContentType && (t.IsFinish = !0; i = this.nyf.GetProxyByDisplayIndex(i.length - 1)) && i.Refresh(t)
         };
-        this.Yu0 = void 0;
-        this.zu0 = void 0;
+        this.rc0 = void 0;
+        this.oc0 = void 0;
         this.RWf = (t, i) =>
         {
             this.sye || void 0 !== this.HAf.ChatDataList[t] && (this.$Af(); this.kkf(t, i); this.zVf(t))
         };
-        this.cdv = t =>
+        this.Wpv = t =>
         {
             var i = this.HAf.ChatDataList[t];
-            i && 10 === i.ContentType && this.ddv(t)
+            i && 10 === i.ContentType && this.Kpv(t)
         };
-        this.Ju0 = () =>
+        this.nc0 = () =>
         {
             var t;
-            this.sye && this.Qu0 && (this.Qu0 = !1; t = this.Xu0; this.Xu0 = -1, t < 0 || 0 === this.nyf.GetTemplateIndexByDisplayIndex(t) && (t = this.nyf.GetProxyByDisplayIndex(t)) && t.SkipInputtingAnimationTask())
+            this.sye && this.tc0 && (this.tc0 = !1; t = this.ic0; this.ic0 = -1, t < 0 || 0 === this.nyf.GetTemplateIndexByDisplayIndex(t) && (t = this.nyf.GetProxyByDisplayIndex(t)) && t.SkipInputtingAnimationTask())
         };
-        this.mdv = void 0;
-        this.gdv = -1;
+        this.Qpv = void 0;
+        this.Xpv = -1;
         this.f_o = 1;
-        this.X0v = !1;
-        this.fdv = () =>
+        this.nwv = !1;
+        this.Ypv = () =>
         {
             this.M_o(0)
         };
-        this.Cdv = () =>
+        this.zpv = () =>
         {
-            this.pdv() || this.OBv()
+            this.Jpv() || (this.M_o(1); this.Xpv = -1; this.o2v = void 0)
         };
-        this.vdv = () =>
+        this.Zpv = () =>
         {
-            this.OBv()
+            this.M_o(1);
+            this.Xpv = -1;
+            this.o2v = void 0
         };
-        this.XIv = void 0;
+        this.o2v = void 0;
         this.LogReport = (t, i) =>
         {
             var s = ConfigManager_1.ConfigManager.PhoneMsgConfig;
@@ -246,7 +248,7 @@ this.zAf()]))
         };
         this.du1 = t =>
         {
-            t && void 0 === t.dragComponent && 0 === this.f_o && (this.X0v = !0; this.pdv() || this.OBv())
+            t && void 0 === t.dragComponent && 0 === this.f_o && (this.nwv = !0; this.Jpv() || (this.M_o(1); this.Xpv = -1; this.o2v = void 0))
         }
     }
     get GetIsPlaying()
@@ -257,7 +259,7 @@ this.zAf()]))
     {
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIScrollViewWithScrollbarComponent], [5, UE.UIVerticalLayout], [6, UE.UITexture], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UIButtonComponent], [15, UE.UITexture], [16, UE.UIItem]];
         this.BtnBindInfo = [[14;
-this.Ju0]]
+this.nc0]]
     }
     OnStart()
     {
@@ -269,11 +271,11 @@ this.GetItem(10)], [4;
 this.GetItem(11)], [5;
 this.GetItem(12)], [6;
 this.GetItem(13)]]);
-        t = (this.nyf = new MultiTemplateComponent_1.MultiTemplateComponent(this.GetVerticalLayout(5).RootUIComp, t); this.GetButton(14).RootUIComp.SetUIActive(!0); this.mdv = new PhoneMsgAudioComponent_1.PhoneMsgAudioComponent; this.mdv.Init(
+        t = (this.nyf = new MultiTemplateComponent_1.MultiTemplateComponent(this.GetVerticalLayout(5).RootUIComp, t); this.GetButton(14).RootUIComp.SetUIActive(!0); this.Qpv = new PhoneMsgAudioComponent_1.PhoneMsgAudioComponent; this.Qpv.Init(
         {
-            OnAudioStartDelegate: this.fdv,
-            OnAudioEndDelegate: this.Cdv,
-            OnAudioLoadTimeoutDelegate: this.vdv
+            OnAudioStartDelegate: this.Ypv,
+            OnAudioEndDelegate: this.zpv,
+            OnAudioLoadTimeoutDelegate: this.Zpv
         }), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgChatShowChange; this.nFf); this.GetText(0));
         t.bGameRichText = !0;
         t.richText = !0;
@@ -291,7 +293,7 @@ this.GetItem(13)]]);
         this.Gkf();
         this.gUf();
         this.GetScrollViewWithScrollbar(4).OnLateUpdate.Unbind();
-        this.kQ0()
+        this.MX0()
     }
     OnBeforeDestroy()
     {
@@ -379,16 +381,16 @@ this.GetItem(13)]]);
     }
     Reset()
     {
-        this.kQ0();
+        this.MX0();
         this.CancelAllAsyncTask();
         this.GetScrollViewWithScrollbar(4)?.SetCanScroll(!0);
         this.GetScrollViewWithScrollbar(4)?.SetRayCastTargetForScrollView(!0);
         this.sye = !1;
-        this.W0v = !1;
+        this.iwv = !1;
         this.cUf = !1;
         this.uUf = !1;
         this.pWf = !1;
-        this.Q0v = !1
+        this.owv = !1
     }
     QAf()
     {
@@ -438,11 +440,11 @@ this.GetItem(13)]]);
         {
             case 0:
                 var i = new PhoneMsgOtherChatItem_1.OtherChatGridData(t);
-                return i.OnItemClickDelegate = this.cdv, i;
+                return i.OnItemClickDelegate = this.Wpv, i;
             case 1:
                 i = new PhoneMsgSelfChatItem_1.SelfChatGridData(t);
                 return i.OnOptionItemClickDelegate = this.RWf;
-                i.OnItemClickDelegate = this.cdv, i;
+                i.OnItemClickDelegate = this.Wpv, i;
             case 2:
                 switch (t.ContentType)
                 {
@@ -463,7 +465,7 @@ this.GetItem(13)]]);
     v1f()
     {
         this.nyf.RefreshByData(this.jAf);
-        this.Q0v = !0
+        this.owv = !0
     }
     mUf(t; i = !0)
     {
@@ -490,8 +492,8 @@ this.GetItem(13)]]);
     }
     n6f(t, i)
     {
-        this.Qu0 = !1;
-        this.Xu0 = -1;
+        this.tc0 = !1;
+        this.ic0 = -1;
         1 === t && 0 === this.nyf.GetTemplateIndexByDisplayIndex(i) && ((t = this.nyf.GetProxyByDisplayIndex(i)) && t.StopInputtingAnimation(); this.WVf())
     }
     e6f(i)
@@ -624,66 +626,62 @@ this.GetItem(13)]]);
     }
     async zAf()
     {
-        this.Yu0 && this.Zu0();
+        this.rc0 && this.sc0();
         this.cUf = !0;
-        this.W0v = !0;
-        this.K0v = this.jAf.length - 1;
+        this.iwv = !0;
+        this.rwv = this.jAf.length - 1;
         var t = 1e3 * this.GetScrollViewWithScrollbar(4).ScrollToDuration;
-        this.zu0 = new CustomPromise_1.CustomPromise;
-        this.Yu0 = TimerSystem_1.GameplayTimerSystem.Delay(() =>
+        this.oc0 = new CustomPromise_1.CustomPromise;
+        this.rc0 = TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
-            this.zu0.SetResult(!0);
-            this.Yu0 = void 0
-        }, t), await this.zu0.Promise
+            this.oc0.SetResult(!0);
+            this.rc0 = void 0
+        }, t), await this.oc0.Promise
     }
-    Zu0()
+    sc0()
     {
         this.WVf();
-        this.zu0 && this.zu0.SetResult(!0);
-        this.Yu0 && TimerSystem_1.GameplayTimerSystem.Remove(this.Yu0);
-        this.Yu0 = void 0;
-        this.zu0 = void 0;
+        this.oc0 && this.oc0.SetResult(!0);
+        this.rc0 && TimerSystem_1.GameplayTimerSystem.Remove(this.rc0);
+        this.rc0 = void 0;
+        this.oc0 = void 0;
         this.GetScrollViewWithScrollbar(4).ScrollToEnd()
     }
     WVf()
     {
         this.cUf = !1;
-        this.W0v = !1;
+        this.iwv = !1;
         this.GetScrollViewWithScrollbar(4).StopMovement()
     }
     Pcd(t)
     {
-        this.sye || (this.W0v = !0; this.K0v = t; this.cUf = !0);
+        this.sye || (this.iwv = !0; this.rwv = t; this.cUf = !0);
         var i = this.HAf.ChatDataList[t];
-        this.mdv?.StopAudio();
-        this.mdv?.TryPlayPhoneMessageVoice(i.TalkItem);
+        this.Qpv?.StopAudio();
+        this.Qpv?.TryPlayPhoneMessageVoice(i.TalkItem);
         this.M_o(0);
-        this.gdv = t
+        this.Xpv = t
     }
-    kQ0()
+    MX0()
     {
-        this.mdv?.StopAudio();
-        this.OBv()
-    }
-    OBv()
-    {
+        this.Qpv?.StopAudio();
         this.M_o(1);
-        this.gdv = -1;
-        this.XIv?.SkipVoicePlayingAnimation();
-        this.XIv = void 0
+        this.Xpv = -1;
+        this.o2v?.SkipVoicePlayingAnimation();
+        this.o2v = void 0
     }
     M_o(t)
     {
         this.f_o = t
     }
-    ydv(t)
+    e0v(t)
     {
-        return 0 === this.f_o && this.gdv === t ? 1 : 0
+        return 0 === this.f_o && this.Xpv === t ? 1 : 0
     }
-    ddv(t)
+    Kpv(t)
     {
         var i = this.HAf.ChatDataList[t];
-        s = (this.X0v = !i.IsVoicePlayed; this.nyf.GetProxyByDisplayIndex(t));
+        s = (this.nwv = !i.IsVoicePlayed; this.nyf.GetProxyByDisplayIndex(t));
         let h = void 0;
         switch (i.ChatContentType)
         {
@@ -694,32 +692,32 @@ this.GetItem(13)]]);
             default:
                 return
         }
-        switch (this.ydv(t))
+        switch (this.e0v(t))
         {
             case 0:
-                0 <= this.gdv && this.kQ0();
-                this.XIv = h;
-                this.XIv.ShowVoiceTextPanel(() =>
+                0 <= this.Xpv && this.MX0();
+                this.o2v = h;
+                this.o2v.ShowVoiceTextPanel(() =>
                 {
-                    this.sye || (this.W0v = !0; this.K0v = t; this.cUf = !0)
+                    this.sye || (this.iwv = !0; this.rwv = t; this.cUf = !0)
                 });
-                this.XIv.PlayVoicePlayingAnimationAsync(), ModelManager_1.ModelManager.PhoneMsgModel.AddVoiceRedDot(i.VoiceEventHash);
+                this.o2v.PlayVoicePlayingAnimationAsync(), ModelManager_1.ModelManager.PhoneMsgModel.AddVoiceRedDot(i.VoiceEventHash);
                 this.Pcd(t);
                 break;
             case 1:
-                this.kQ0()
+                this.MX0()
         }
     }
-    pdv()
+    Jpv()
     {
-        if (this.X0v && 0 <= this.gdv && this.HAf)
+        if (this.nwv && 0 <= this.Xpv && this.HAf)
         {
             var i = this.HAf.ChatDataList;
-            for (let t = this.gdv + 1; t < i.length; t++)
+            for (let t = this.Xpv + 1; t < i.length; t++)
             {
                 var s = i[t];
-                if (s && 10 === s.ContentType && !s.IsVoicePlayed) return this.X0v = !1;
-                this.ddv(t), !0
+                if (s && 10 === s.ContentType && !s.IsVoicePlayed) return this.nwv = !1;
+                this.Kpv(t), !0
             }
         }
         return !1

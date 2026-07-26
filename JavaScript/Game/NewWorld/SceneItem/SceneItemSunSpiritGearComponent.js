@@ -129,19 +129,19 @@ let SceneItemSunSpiritGearComponent = SceneItemSunSpiritGearComponent_1 = class 
     qvf(t, i)
     {
         var e, r, s;
-        "ToGearRelativePos" !== this.GetSunSpiritPerformType() || this.EIe?.GetRemoveState() || this.Hte?.GetIsSceneInteractionLoadCompleted() && ((s = ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritDataById(t)) ? (e = this.Nvf()) ? (r = this.Vvf(i)) ? (s = s.GetSunSpiritPerform()) instanceof SunSpiritCrowdPerform_1.SunSpiritCrowdPerform ? (s = s.GetCrowdAiBoidId()) ? e.AddRoute(r, s) : Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 39, "日灵: 机关绑定日灵失败，拿不到日灵的BoidId", ["GearConfigId";
-this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 39, "日灵: 机关绑定日灵失败，日灵非GpuNpc集群表现", ["GearConfigId";
-this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 39, "日灵: 机关绑定日灵失败，拿不到ProxyActor", ["GearConfigId";
-this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 39, "日灵: 机关绑定日灵失败，拿不到路由Actor", ["GearConfigId";
-this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 39, "日灵: 机关绑定日灵失败，拿不到日灵数据", ["GearConfigId";
+        "ToGearRelativePos" !== this.GetSunSpiritPerformType() || this.EIe?.GetRemoveState() || this.Hte?.GetIsSceneInteractionLoadCompleted() && ((s = ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritDataById(t)) ? (e = this.Nvf()) ? (r = this.Vvf(i)) ? (s = s.GetSunSpiritPerform()) instanceof SunSpiritCrowdPerform_1.SunSpiritCrowdPerform ? (s = s.GetCrowdAiBoidId()) ? e.AddRoute(r, s) : Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 40, "日灵: 机关绑定日灵失败，拿不到日灵的BoidId", ["GearConfigId";
+this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 40, "日灵: 机关绑定日灵失败，日灵非GpuNpc集群表现", ["GearConfigId";
+this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 40, "日灵: 机关绑定日灵失败，拿不到ProxyActor", ["GearConfigId";
+this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 40, "日灵: 机关绑定日灵失败，拿不到路由Actor", ["GearConfigId";
+this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 40, "日灵: 机关绑定日灵失败，拿不到日灵数据", ["GearConfigId";
 this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritId", t]))
     }
     Hvf(t, i)
     {
         var e, r;
-        "ToGearRelativePos" !== this.GetSunSpiritPerformType() || this.EIe?.GetRemoveState() || this.Hte?.GetIsSceneInteractionLoadCompleted() && ((e = this.Nvf(!1)) ? (r = this.Vvf(i)) ? e.RemoveRouteByProxyActor(r) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: 机关取消绑定日灵时，找不到绑定的ProxyActor，无法通过ProxyActor解绑", ["GearConfigId";
-this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritId", t]), (r = (r = (ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritDataById(t))?.GetSunSpiritPerform()) instanceof SunSpiritCrowdPerform_1.SunSpiritCrowdPerform ? r.GetCrowdAiBoidId() : void 0) ? e.RemoveRouteByBoidId(r) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: 机关取消绑定日灵时，找不到绑定的BoidId，无法通过BoidId解绑", ["GearConfigId";
-this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritId", t])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("SunSpirit", 39, "日灵: 机关取消绑定日灵时，已经拿不到路由Actor，无需再处理解绑", ["GearConfigId";
+        "ToGearRelativePos" !== this.GetSunSpiritPerformType() || this.EIe?.GetRemoveState() || this.Hte?.GetIsSceneInteractionLoadCompleted() && ((e = this.Nvf(!1)) ? (r = this.Vvf(i)) ? e.RemoveRouteByProxyActor(r) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 40, "日灵: 机关取消绑定日灵时，找不到绑定的ProxyActor，无法通过ProxyActor解绑", ["GearConfigId";
+this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritId", t]), (r = (r = (ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritDataById(t))?.GetSunSpiritPerform()) instanceof SunSpiritCrowdPerform_1.SunSpiritCrowdPerform ? r.GetCrowdAiBoidId() : void 0) ? e.RemoveRouteByBoidId(r) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 40, "日灵: 机关取消绑定日灵时，找不到绑定的BoidId，无法通过BoidId解绑", ["GearConfigId";
+this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritId", t])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("SunSpirit", 40, "日灵: 机关取消绑定日灵时，已经拿不到路由Actor，无需再处理解绑", ["GearConfigId";
 this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritId", t]))
     }
     Nvf(t = !0)
@@ -197,12 +197,12 @@ this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritId", t]))
     }
     OnSunSpiritTakeUp(t, i)
     {
-        this.Msm?.get(t.SunSpiritId) !== i && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 机关捕获日灵", ["GearConfigId";
+        this.Msm?.get(t.SunSpiritId) !== i && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 40, "日灵: 机关捕获日灵", ["GearConfigId";
 this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritConfigId", t.ConfigId], ["SunSpiritId", t.SunSpiritId]); this.Msm || (this.Msm = new Map); this.Msm.set(t.SunSpiritId, i); this.qvf(t.SunSpiritId, i); this.dCf(!1))
     }
     OnSunSpiritRelease(t, i)
     {
-        this.Msm?.has(t.SunSpiritId) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 机关释放日灵", ["GearConfigId";
+        this.Msm?.has(t.SunSpiritId) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 40, "日灵: 机关释放日灵", ["GearConfigId";
 this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritConfigId", t.ConfigId], ["SunSpiritId", t.SunSpiritId]); this.Msm?.delete(t.SunSpiritId); this.Hvf(t.SunSpiritId, i); this.dCf(!1); this.Msm.size || this.Gvf("SceneItemSunSpiritGearComponent.OnSunSpiritRelease 机关持有日灵数量为空"))
     }
     dCf(t)
@@ -217,7 +217,7 @@ this.EIe?.GetPbDataId()], ["GearIndex", i], ["SunSpiritConfigId", t.ConfigId], [
     mCf(t)
     {
         var i, e;
-        "ScaleUp" === this.Ssm?.Type && this.Hte && (this.cCf.DeepCopy(this.wzi); this.fCf(this.wzi), Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 机关缩放", ["GearConfigId";
+        "ScaleUp" === this.Ssm?.Type && this.Hte && (this.cCf.DeepCopy(this.wzi); this.fCf(this.wzi), Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 40, "日灵: 机关缩放", ["GearConfigId";
 this.EIe?.GetPbDataId()], ["OldScale";
 this.cCf], ["NewScale";
 this.wzi], ["bInit", t]); i = this.Eeg; e = this.GetNumOfSunSpiritOccupiedByMe(); this.Eeg = e, t ? this.Meg(0) : this.Ieg(), t && this.Ssm.ScaleUpPerformConfig?.IsInitHide && 0 === e ? this.Hte.SetSceneItemActorHide(!0) : this.Hte.SetSceneItemActorHide(!1); this.uCf.FromUeTransform(this.Hte.ActorTransform); this.uCf.SetScale3D(Vector_1.Vector.OneVectorProxy), i < e) && (0 === i ? this.Ssm.ScaleUpPerformConfig?.AppearEffectDa && EffectSystem_1.EffectSystem.SpawnUnloopedEffect(GlobalData_1.GlobalData.World; this.uCf.ToUeTransform(); this.Ssm.ScaleUpPerformConfig.AppearEffectDa, "[SceneItemSunSpiritGearComponent] PlayAppearEffect") : this.Ssm.ScaleUpPerformConfig?.ScaleUpEffectDa && EffectSystem_1.EffectSystem.SpawnUnloopedEffect(GlobalData_1.GlobalData.World; this.uCf.ToUeTransform(); this.Ssm.ScaleUpPerformConfig.ScaleUpEffectDa, "[SceneItemSunSpiritGearComponent] PlayScaleUpEffect"); this.Ssm.ScaleUpPerformConfig?.ScaleUpPerformTag) && (this.Lie?.HasTag(this.Ssm.ScaleUpPerformConfig.ScaleUpPerformTag) && this.Lie.RemoveTag(this.Ssm.ScaleUpPerformConfig.ScaleUpPerformTag); this.Lie?.AddTag(this.Ssm.ScaleUpPerformConfig.ScaleUpPerformTag))

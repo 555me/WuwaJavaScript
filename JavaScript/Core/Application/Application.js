@@ -16,7 +16,7 @@ class Application
     }
     static Destroy()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Core", 41, "Application.Destroy OnEditorPreEndPIE"), Application.gU && (Application.A6.clear(), Application.PLn.clear(), Application.Slm.clear(), (0, puerts_1.releaseManualReleaseDelegate)(Application.R6), (0, puerts_1.releaseManualReleaseDelegate)(Application.U6), (0, puerts_1.releaseManualReleaseDelegate)(Application.zam), UE.KuroApplicationLibrary.UnBind(); Application.gU = !1)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Core", 42, "Application.Destroy OnEditorPreEndPIE"), Application.gU && (Application.A6.clear(), Application.PLn.clear(), Application.Slm.clear(), (0, puerts_1.releaseManualReleaseDelegate)(Application.R6), (0, puerts_1.releaseManualReleaseDelegate)(Application.U6), (0, puerts_1.releaseManualReleaseDelegate)(Application.zam), UE.KuroApplicationLibrary.UnBind(); Application.gU = !1)
     }
     static AddApplicationHandler(i, t)
     {
@@ -61,21 +61,21 @@ Application.R6 = i =>
     Application.A6.has(t) && (Application.A6.get(t).forEach(i =>
     {
         i()
-    }), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Core", 30, "ApplicationLifeTime: " + i)
+    }), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Core", 31, "ApplicationLifeTime: " + i)
 };
 Application.U6 = i =>
 {
     Application.PLn.forEach(i =>
     {
         i()
-    }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Core", 41, "OnEditorPreEndPIE: " + i)
+    }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Core", 42, "OnEditorPreEndPIE: " + i)
 };
 Application.zam = t =>
 {
     t !== Application.Jam && (Application.Jam = t, Application.Slm.forEach(i =>
     {
         i(t)
-    }), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Core", 41, "WindowActivation: " + t)
+    }), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Core", 42, "WindowActivation: " + t)
 };
 Application.GmSimulatePublication = !1;
 //# sourceMappingURL=Application.js.map

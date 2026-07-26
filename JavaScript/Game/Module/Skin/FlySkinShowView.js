@@ -161,7 +161,7 @@ this.Lyl]]
                 {
                     var i, e;
                     t = this.Vkc?.Model;
-                    t && (UiModelUtil_1.UiModelUtil.SetVisible(t, !0), (i = h?.GetLoadedResource(a)) || Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 71, "[FlySkin] 商城飞行皮肤待机动画预加载失败"), t.CheckGetComponent(10).PlayAnimation(i, !0); i = t.CheckGetComponent(5), (e = h.GetLoadedResource(o)) && i?.AddRenderingMaterialByData(e), UiModelUtil_1.UiModelUtil.PlayEffectOnRoot(t, "GliderEffect"))
+                    t && (UiModelUtil_1.UiModelUtil.SetVisible(t, !0), (i = h?.GetLoadedResource(a)) || Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 72, "[FlySkin] 商城飞行皮肤待机动画预加载失败"), t.CheckGetComponent(10).PlayAnimation(i, !0); i = t.CheckGetComponent(5), (e = h.GetLoadedResource(o)) && i?.AddRenderingMaterialByData(e), UiModelUtil_1.UiModelUtil.PlayEffectOnRoot(t, "GliderEffect"))
                 }, s)
             }
             else

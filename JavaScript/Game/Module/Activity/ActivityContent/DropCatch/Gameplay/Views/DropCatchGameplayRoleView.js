@@ -94,7 +94,7 @@ class DropCatchGameplayRoleView extends UiPanelBase_1.UiPanelBase
         {
             Width: i.BowlSize[0],
             Height: i.BowlSize[1]
-        }); this.nkC = i.BowlSpineScaleX, await this.SetSpineAssetByPath(i.SpineAtlasPath, i.SpineSkeletonDataPath; this.GetSpine(0))) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "RoleConfig not found", ["RoleId", e.RoleId]))
+        }); this.nkC = i.BowlSpineScaleX, await this.SetSpineAssetByPath(i.SpineAtlasPath, i.SpineSkeletonDataPath; this.GetSpine(0))) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 88, "RoleConfig not found", ["RoleId", e.RoleId]))
     }
     UpdateFxOffset(e)
     {

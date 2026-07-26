@@ -28,7 +28,7 @@ class Spring25DialogueView extends UiViewBase_1.UiViewBase
         };
         this.eFl = e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Spring25", 64, "对话事件触发", ["passData", e]);
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Spring25", 65, "对话事件触发", ["passData", e]);
             var i = this.OpenParam;
             e = Spring25Define_1.spring25DialogIndex.get(e);
             void 0 === e || e >= i.ChatDataList.length || (0 === (i = i.ChatDataList[e]).Position ? (this.L8e.RefreshText(i.ContentTextId); this.L8e) : (this.YGl.RefreshText(i.ContentTextId); this.YGl)).RefreshAnim(i.SpineAnimName)

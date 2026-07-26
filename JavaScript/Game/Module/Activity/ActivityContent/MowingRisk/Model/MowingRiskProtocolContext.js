@@ -104,7 +104,7 @@ class MowingRiskProtocolContext extends ActivityData_1.ActivityBaseData
     }
     get ArtifactInfo()
     {
-        return void 0 === this.KVa && Log_1.Log.CheckError() && Log_1.Log.Error("MowingRisk", 64, "尚未获得割草局内buff数据");
+        return void 0 === this.KVa && Log_1.Log.CheckError() && Log_1.Log.Error("MowingRisk", 65, "尚未获得割草局内buff数据");
         this.KVa
     }
     get ArtifactId()
@@ -162,7 +162,7 @@ class MowingRiskProtocolContext extends ActivityData_1.ActivityBaseData
     }
     ResetCacheInBattle()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("MowingRisk", 64, "ResetCacheInBattle");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("MowingRisk", 65, "ResetCacheInBattle");
         this.KVa = void 0;
         this.$Va.clear();
         this.I6_.Clear()

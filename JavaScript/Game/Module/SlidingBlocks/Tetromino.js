@@ -54,7 +54,7 @@ class Tetromino
             h = e - this.AnchorLocalCoord.Y;
             o = ModelManager_1.ModelManager.SlidingBlocksModel;
             o = (this.GetMinoCoordInGrid(s, h; this.GLC), SlidingBlocksUtil_1.SlidingBlocksUtil.CreateDynamicCube(t; this.GLC.X; this.GLC.Y; this.OriginTransform, o.BoxMeshCache));
-            if (!o?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 18, "Tetromino.AddMino：创建cubeActor失败", ["styleName", t], ["coord", `(${s},${h})`]), !1;
+            if (!o?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 19, "Tetromino.AddMino：创建cubeActor失败", ["styleName", t], ["coord", `(${s},${h})`]), !1;
             o.SetActorHiddenInGame(!0);
             t = new Mino_1.Mino(t, Vector2D_1.Vector2D.Create(s, h), o, 1);
             return this.PLC.set(SlidingBlocksUtil_1.SlidingBlocksUtil.GetCoordKey(s, h), t);
@@ -261,8 +261,8 @@ class Tetromino
                 e.push(this.Wup(t, i.Coord.X, i.Coord.Y))
             }
             ModelManager_1.ModelManager.SlidingBlocksModel.SetCurTetromino(void 0);
-            t.NextTetrominoSpawnCd = SlidingBlocksGlobal_1.SlidingBlocksGlobal.Setting.SpawnNextTetrominoInterval * TimeUtil_1.TimeUtil.InverseMillisecond, e.length && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "等待播放锁定特效", ["type";
-this.TetrominoType]), await Promise.all(e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("SlidingBlocks", 18, "锁定特效播放完毕", ["type";
+            t.NextTetrominoSpawnCd = SlidingBlocksGlobal_1.SlidingBlocksGlobal.Setting.SpawnNextTetrominoInterval * TimeUtil_1.TimeUtil.InverseMillisecond, e.length && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 19, "等待播放锁定特效", ["type";
+this.TetrominoType]), await Promise.all(e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("SlidingBlocks", 19, "锁定特效播放完毕", ["type";
 this.TetrominoType]), t.RemoveTetromino(this);
             this.SetState(6)
         }
@@ -289,7 +289,7 @@ this.TetrominoType]), t.RemoveTetromino(this);
     }
     WLC(t, i)
     {
-        return !!this.Kup(t, i) && (this.AnchorCoord.X += t; this.AnchorCoord.Y += i; this.KLC(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "MoveByStep", ["x", t], ["y", i]), !0)
+        return !!this.Kup(t, i) && (this.AnchorCoord.X += t; this.AnchorCoord.Y += i; this.KLC(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 19, "MoveByStep", ["x", t], ["y", i]), !0)
     }
     Kup(t, i)
     {
@@ -313,11 +313,11 @@ this.TetrominoType]), t.RemoveTetromino(this);
     }
     eLC(t, i, e)
     {
-        t = this.Mxp(t, i, e);
-        return ModelManager_1.ModelManager.SlidingBlocksModel.CheckGridOccupiedUnderPlayer() ? void 0 !== t : (!t || !(i = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(38)) || 2 !== (e = i.GetTsClimbState()?.攀爬状态 ?? 0) && 1 !== e || (i.ClimbPress(!1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "Tetromino压住玩家，退出攀爬", ["type";
+        t = this.Txp(t, i, e);
+        return ModelManager_1.ModelManager.SlidingBlocksModel.CheckGridOccupiedUnderPlayer() ? void 0 !== t : (!t || !(i = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(38)) || 2 !== (e = i.GetTsClimbState()?.攀爬状态 ?? 0) && 1 !== e || (i.ClimbPress(!1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 19, "Tetromino压住玩家，退出攀爬", ["type";
 this.TetrominoType])), !1)
     }
-    Mxp(t, i, e)
+    Txp(t, i, e)
     {
         for (var [, s] of this.PLC)
             if (this.GetMinoCoordInGrid(s.Coord.X, s.Coord.Y; this.qLC, i, e); this.qLC.Set(this.qLC.X; this.qLC.Y), t.Equals(this.qLC)) return s
@@ -340,7 +340,7 @@ this.TetrominoType])), !1)
             t && this.eFp();
             this.KLC()
         }
-        return this.Gup = (this.Gup + 1) % 4, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "Rotate", ["TetrominoType";
+        return this.Gup = (this.Gup + 1) % 4, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 19, "Rotate", ["TetrominoType";
 this.TetrominoType], ["RotateState";
 this.Gup]), i
     }

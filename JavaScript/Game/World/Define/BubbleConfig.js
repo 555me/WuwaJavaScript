@@ -59,7 +59,7 @@ class BubbleConfig extends ConfigBase_1.ConfigBase
             t = (UE.KuroStaticLibrary.LoadFileToString(t, e); t = (0, puerts_1.$unref)(t), JSON.parse(t));
             for (const r of t) r.ActionGuid && (i = r.Params) && !this.uvr.has(r.ActionGuid) && this.uvr.set(r.ActionGuid, i)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 50, "[CharacterFlowDynamic] 不存在BubbleConfig.json文件。", ["Path", e])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 51, "[CharacterFlowDynamic] 不存在BubbleConfig.json文件。", ["Path", e])
     }
 }
 exports.BubbleConfig = BubbleConfig;

@@ -100,9 +100,9 @@ class NpcPerformBornState extends NpcPerformBaseState_1.NpcPerformBaseState
             MontageAsset: this.A21,
             AnimStateParam: this.Amu,
             IsLoop: !1
-        }), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("NPC", 50, "播放出生Montage", ["PbDataId";
+        }), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("NPC", 51, "播放出生Montage", ["PbDataId";
 this.ActorComp.CreatureData.GetPbDataId()], ["Montage";
-this.A21.GetName()], ["Time", t]); this.D21?.IsValid() && (t = this.D21; t = this.PerformComp?.MaterialController?.ApplyMaterialEffectByAsset(t); this.B21 = this.PerformComp?.MaterialController?.GetMaterialInfo(t); this.TryAddBornMaterialEffectEvents(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("NPC", 50, "播放出生材质表现", ["PbDataId";
+this.A21.GetName()], ["Time", t]); this.D21?.IsValid() && (t = this.D21; t = this.PerformComp?.MaterialController?.ApplyMaterialEffectByAsset(t); this.B21 = this.PerformComp?.MaterialController?.GetMaterialInfo(t); this.TryAddBornMaterialEffectEvents(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("NPC", 51, "播放出生材质表现", ["PbDataId";
 this.ActorComp.CreatureData.GetPbDataId()], ["Path";
 this.x21], ["Type";
 this.B21?.Type], ["Time";

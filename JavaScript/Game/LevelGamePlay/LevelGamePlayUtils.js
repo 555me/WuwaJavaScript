@@ -57,7 +57,7 @@ class LevelGamePlayUtils
     }
     static ReleaseOperationRestriction()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 39, "关卡事件-设置玩家操作限制: 全部解除"), OperationRestrictUtils_1.OperationRestrictUtils.SetOperationRestrictEnableAll()
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 40, "关卡事件-设置玩家操作限制: 全部解除"), OperationRestrictUtils_1.OperationRestrictUtils.SetOperationRestrictEnableAll()
     }
     static LevelOperationRestriction(e)
     {
@@ -242,7 +242,7 @@ class LevelGamePlayUtils
                     if (a = this.GetEntityHandle(e, r)) break;
                 break;
             default:
-                Log_1.Log.CheckError() && Log_1.Log.Error("Level", 72, "[LevelGamePlayUtils.GetEntityHandle] 对应的Context类型获取实体未实现", ["context.Type", t.Type])
+                Log_1.Log.CheckError() && Log_1.Log.Error("Level", 73, "[LevelGamePlayUtils.GetEntityHandle] 对应的Context类型获取实体未实现", ["context.Type", t.Type])
         }
         else e && (a = ActorUtils_1.ActorUtils.GetEntityByActor(e));
         return a
@@ -290,7 +290,7 @@ class LevelGamePlayUtils
         function i()
         {
             var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-            e?.Valid ? r.push(e) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 72, "[GetCheckTargetConditionEntityHandles] 玩家实体无效", ["PlayerId", ModelManager_1.ModelManager.CreatureModel.GetPlayerId()])
+            e?.Valid ? r.push(e) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 73, "[GetCheckTargetConditionEntityHandles] 玩家实体无效", ["PlayerId", ModelManager_1.ModelManager.CreatureModel.GetPlayerId()])
         }
         if (ModelManager_1.ModelManager.GameModeModel.IsMulti) switch (e.Type)
         {
@@ -316,12 +316,12 @@ class LevelGamePlayUtils
                 r = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i.EntityId);
                 break;
             case "Triggered":
-                Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 72, "[GetCheckTargetConditionEntityHandles] 指定实体为触发者未实现", ["TargetEntity.Type", "Triggered"]);
+                Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 73, "[GetCheckTargetConditionEntityHandles] 指定实体为触发者未实现", ["TargetEntity.Type", "Triggered"]);
                 break;
             case "Player":
-                Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 72, "[GetCheckTargetConditionEntityHandles] 指定实体为某个特定玩家未实现", ["TargetEntity.Type", "Player"])
+                Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 73, "[GetCheckTargetConditionEntityHandles] 指定实体为某个特定玩家未实现", ["TargetEntity.Type", "Player"])
         }
-        return r?.Valid || Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 72, "[GetCheckTargetConditionEntityHandles] 指定实体无效", ["TargetEntity.Type", e.Type]), r
+        return r?.Valid || Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 73, "[GetCheckTargetConditionEntityHandles] 指定实体无效", ["TargetEntity.Type", e.Type]), r
     }
     static TogglePlayerControl(e, t)
     {
@@ -358,7 +358,7 @@ class LevelGamePlayUtils
             a = new EffectParameterNiagara_1.EffectParameterNiagara;
             a.UserParameterArrayVector = [[vectorArrayName, r]], EffectSystem_1.EffectSystem.SetEffectParameterNiagara(e, a)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Level", 72, "[LevelGamePlayUtils.SetSplinePointEffectParam] 特效handle无效", ["effectHandle", e])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Level", 73, "[LevelGamePlayUtils.SetSplinePointEffectParam] 特效handle无效", ["effectHandle", e])
     }
     static GetValueInCurveFloatRange(e, t)
     {

@@ -81,6 +81,10 @@ class TrapDefenseMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy
             this.MachineSelectPanel.RefreshSlotState()
         }
     }
+    get BattleUiCommonChildVisibleReason()
+    {
+        return 2
+    }
     async OnBeforeStartAsync()
     {
         await Promise.all([this.V6u();
@@ -110,14 +114,6 @@ this.Xud()])
     OnBeforeShow(e)
     {
         e && (e = TowerDefenseEventController_1.TowerDefenseEventController.ProcessStatus; this.uQc(e); this.DesktopSkillPanel?.RefreshButtonByIsInBuild(!1); e = TowerDefenseEventController_1.TowerDefenseEventController.BuildTipsType; this.MobileSkillPanel?.RefreshButtonByTipsType(e))
-    }
-    OnAfterShow()
-    {
-        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.AddBattleUiCommonChildVisibleReason(2)
-    }
-    OnBeforeHide()
-    {
-        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveBattleUiCommonChildVisibleReason(2)
     }
     OnTick(e)
     {

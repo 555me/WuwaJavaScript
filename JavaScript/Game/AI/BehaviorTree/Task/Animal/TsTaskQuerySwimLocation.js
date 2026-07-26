@@ -91,7 +91,7 @@ class TsTaskQuerySwimLocation extends TsTaskAbortImmediatelyBase_1.default
             this.HaveRangeConfig ? (h = TsTaskQuerySwimLocation.RandomPointInBoxRange2D(this.Size.X; this.Size.Y; this.Rotator.Yaw); this.TargetVector.X = this.Center.X + h.X; this.TargetVector.Y = this.Center.Y + h.Y) : (h = TsTaskQuerySwimLocation.RandomPointInFanRing(this.TsInnerDiameter; this.TsOuterDiameter, (s.ActorRotationProxy.Yaw - this.TsAngle / 2) / 180 * Math.PI, (s.ActorRotationProxy.Yaw + this.TsAngle / 2) / 180 * Math.PI); this.TargetVector.X = s.ActorLocationProxy.X + h.X; this.TargetVector.Y = s.ActorLocationProxy.Y + h.Y);
             this.TargetVector.Z = this.InitZ, !this.CheckInWater(this.TargetVector) || !this.CheckReachable(s.ActorLocationProxy; this.TargetVector) || (this.DebugDrawRange(); this.HaveRangeConfig && !this.IsInBoxRange2D(this.TargetVector)) ? (this.DebugDraw(this.TargetVector, ColorUtils_1.ColorUtils.LinearRed); this.Finish(!1)) : (this.DebugDraw(this.TargetVector, ColorUtils_1.ColorUtils.LinearGreen), ControllerHolder_1.ControllerHolder.BlackboardController.SetVectorValueByEntity(s.Entity.Id, BLACKBOARD_KEY_SWIM_LOCATION; this.TargetVector.X; this.TargetVector.Y; this.TargetVector.Z); this.Finish(!0))
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "错误的Controller类型", ["Type";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 30, "错误的Controller类型", ["Type";
 t.GetClass().GetName()]);
         this.FinishExecute(!1)
     }
@@ -111,7 +111,7 @@ t.GetClass().GetName()]);
             this.InitCenter(i, s);
             this.InitSize(i, s);
             this.InitRotator(i, s);
-            0 === this.Rotator.Pitch && 0 === this.Rotator.Roll || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("BehaviorTree", 29, "池塘范围不支持Roll和Pitch", ["EntityConfigId";
+            0 === this.Rotator.Pitch && 0 === this.Rotator.Roll || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("BehaviorTree", 30, "池塘范围不支持Roll和Pitch", ["EntityConfigId";
 t.GetPbDataId()]); this.Rotator.Pitch = 0; this.Rotator.Roll = 0);
             this.RangeInited = !0
         }

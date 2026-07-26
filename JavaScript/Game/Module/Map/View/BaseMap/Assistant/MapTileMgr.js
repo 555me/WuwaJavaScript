@@ -130,7 +130,7 @@ class MapTileMgr
                     this.nzs(this.qUi[i], t, e)
                 }
         };
-        this.E70 = () =>
+        this.u90 = () =>
         {
             this.RPn = -1
         };
@@ -156,8 +156,8 @@ class MapTileMgr
                     0 <= t && t < this.qUi.length && (t = this.qUi[t]; 2 === this.Ata ? this.Cil(t, e.ChannelV2, i) : this.sAi(t, e.Channel, i))
                 }
         };
-        this.SO0 = void 0;
-        this.MO0 = void 0;
+        this.uF0 = void 0;
+        this.cF0 = void 0;
         this.Ata = i.MapVersion;
         2 === this.Ata && (this.yua = ResourceSystem_1.ResourceSystem.Load(DTPATH_AREA_ID_TO_MASK_CODE, UE.DataTable, "Ui.MapUi"); this.Iua = ResourceSystem_1.ResourceSystem.Load(DTPATH_FOG_AREA_ID, UE.DataTable, "Ui.MapUi"));
         this.kUi = i.MapRootItem;
@@ -214,7 +214,7 @@ class MapTileMgr
     }
     async OnChangeTilesAsync(i, t, e)
     {
-        return this.z3t !== t || this.Cfc !== e ? (this._Ui = i; this.z3t = t; this.Cfc = e; this.vfc(); this.yfc(); this.aAi(); this.OnMapSetUp(); this.LoadMapBorder()) : (MapLogger_1.MapLogger.Debug(63, "地图系统->切换地图地块失败， 地图参数没有发生变化", ["InstanceDungeonIdInner";
+        return this.z3t !== t || this.Cfc !== e ? (this._Ui = i; this.z3t = t; this.Cfc = e; this.vfc(); this.yfc(); this.aAi(); this.OnMapSetUp(); this.LoadMapBorder()) : (MapLogger_1.MapLogger.Debug(64, "地图系统->切换地图地块失败， 地图参数没有发生变化", ["InstanceDungeonIdInner";
 this.z3t], ["instanceId", t], ["MapId", i], ["MapGravity";
 this.Cfc], ["gravity", e]), new Promise(i =>
         {
@@ -286,7 +286,7 @@ this.Cfc], ["gravity", e]), new Promise(i =>
     dde()
     {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MapOpenFogChange; this.Vhl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MapOpenFogFullUpdate; this.Hhl);
-        1 === this.PUi && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MiniMapForceUpdate; this.bLc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MultiMapUnlockChanged; this.E70));
+        1 === this.PUi && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MiniMapForceUpdate; this.bLc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MultiMapUnlockChanged; this.u90));
         this.OUi = new LevelConditionRegistry_1.ConditionPassCallback(this.tAi);
         for (const t of ConfigManager_1.ConfigManager.MapConfig.GetMapBorderConfigList())
         {
@@ -297,7 +297,7 @@ this.Cfc], ["gravity", e]), new Promise(i =>
     Cde()
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MapOpenFogChange; this.Vhl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MapOpenFogFullUpdate; this.Hhl);
-        1 === this.PUi && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MiniMapForceUpdate; this.bLc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MultiMapUnlockChanged; this.E70));
+        1 === this.PUi && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MiniMapForceUpdate; this.bLc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MultiMapUnlockChanged; this.u90));
         for (const t of ConfigManager_1.ConfigManager.MapConfig.GetMapBorderConfigList())
         {
             var i = t.ConditionId;
@@ -446,7 +446,7 @@ this.Cfc], ["gravity", e]), new Promise(i =>
                     {
                         var t;
                         n.SetTexture(i);
-                        2 === this.Ata ? (t = `${e}_${o}_` + M, (t = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.Iua, t)) && (t.IsFogP1 && this.gil(n, l.FogTilePath, 1), t.IsFogP2) && this.gil(n, l.FogTilePath2, 2)) : StringUtils_1.StringUtils.IsEmpty(l.FogTilePath) ? n.SetColor(this.WUi) : (void 0 === i && Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63, "[地图系统]->loadCallback 切块贴图为空", ["MapId", e], ["TileX", o], ["TileY", M], ["assetData", l]); this.cAi(n, l.FogTilePath))
+                        2 === this.Ata ? (t = `${e}_${o}_` + M, (t = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.Iua, t)) && (t.IsFogP1 && this.gil(n, l.FogTilePath, 1), t.IsFogP2) && this.gil(n, l.FogTilePath2, 2)) : StringUtils_1.StringUtils.IsEmpty(l.FogTilePath) ? n.SetColor(this.WUi) : (void 0 === i && Log_1.Log.CheckError() && Log_1.Log.Error("Map", 64, "[地图系统]->loadCallback 切块贴图为空", ["MapId", e], ["TileX", o], ["TileY", M], ["assetData", l]); this.cAi(n, l.FogTilePath))
                     },
                     AssetData: l,
                     FogDefaultColor: this.WUi,
@@ -515,9 +515,7 @@ this.Cfc], ["gravity", e]), new Promise(i =>
                 i?.K2_DestroyActor()
             }) : i.forEach(i =>
             {
-                i = i.GetComponentByClass(UE.UIItem.StaticClass());
-                i.SetAnchorOffset(new UE.Vector2D(0, 0));
-                this.o1g.push(i)
+                i && ((i = i.GetComponentByClass(UE.UIItem.StaticClass())).SetAnchorOffset(new UE.Vector2D(0, 0)); this.o1g.push(i))
             })
         }))
     }
@@ -535,7 +533,7 @@ this.Cfc], ["gravity", e]), new Promise(i =>
             {
                 this.TLc = [e, t, e - 1, t, e, t - 1, e - 1, t - 1];
                 var _ = this.izs(i, e, t);
-                r = (this.rzs(this.qUi; this.TLc, _), 0 !== a && void 0 !== a && void 0 !== this.HUi && ModelManager_1.ModelManager.MapModel.CheckUnlockMultiMapIds(a));
+                r = (this.rzs(this.qUi; this.TLc, _), 0 !== a && void 0 !== this.HUi);
                 if (r)
                 {
                     this.rzs(this.GUi; this.TLc, _);
@@ -583,7 +581,7 @@ this.Cfc], ["gravity", e]), new Promise(i =>
                     if (_)
                     {
                         _ = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(_);
-                        if (StringUtils_1.StringUtils.IsEmpty(_)) Log_1.Log.CheckError() && Log_1.Log.Error("Map", 34, "UpdateMinimapTiles 多层地图小地图获取地图块资源为空", ["x", s], ["y", a], ["MultiMapId", i], ["AreaId", t]);
+                        if (StringUtils_1.StringUtils.IsEmpty(_)) Log_1.Log.CheckError() && Log_1.Log.Error("Map", 35, "UpdateMinimapTiles 多层地图小地图获取地图块资源为空", ["x", s], ["y", a], ["MultiMapId", i], ["AreaId", t]);
                         e.SetColor(this.ish);
                         else if (2 === this.Ata)
                         {
@@ -836,7 +834,7 @@ this.Cfc], ["gravity", e]), new Promise(i =>
         if (this.zUi = []; this.JUi || (this.JUi = (0, puerts_1.toManualReleaseDelegate)(this.nAi)); this.Rbc = e; 2 === this.Ata)
         {
             var i = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.yua, e.toString());
-            if (void 0 === i) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Map", 63, "fog data not found", ["fogId", e]));
+            if (void 0 === i) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Map", 64, "fog data not found", ["fogId", e]));
             var s, a;
             h = i.Mask;
             let t = !1;
@@ -937,14 +935,14 @@ this.Cfc], ["gravity", e]), new Promise(i =>
             {
                 var t, e, s;
                 a = h.MapTileIndex;
-                void 0 === i && (s = this.h8l.FogUnlockItem; e = UiLayer_1.UiLayer.UiRootItem.GetRenderCanvas(); t = s.GetAnchorOffset(); s = s.GetPositionInViewPort(!0); e = e.GetViewportSize(); i = new UE.Vector2D(s.X / e.X, s.Y / e.Y), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Map", 63, "Fog unlock center screen uv", ["anchorOffset", t], ["screenUv", i]), 0 <= a && a < this.qUi.length && ((s = this.qUi[a]).SetCustomMaterialScalarParameter(FOG_UNLOCK_CENTERX_NAME, i?.X ?? .5); s.SetCustomMaterialScalarParameter(FOG_UNLOCK_CENTERY_NAME, i?.Y ?? .5))
+                void 0 === i && (s = this.h8l.FogUnlockItem; e = UiLayer_1.UiLayer.UiRootItem.GetRenderCanvas(); t = s.GetAnchorOffset(); s = s.GetPositionInViewPort(!0); e = e.GetViewportSize(); i = new UE.Vector2D(s.X / e.X, s.Y / e.Y), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Map", 64, "Fog unlock center screen uv", ["anchorOffset", t], ["screenUv", i]), 0 <= a && a < this.qUi.length && ((s = this.qUi[a]).SetCustomMaterialScalarParameter(FOG_UNLOCK_CENTERX_NAME, i?.X ?? .5); s.SetCustomMaterialScalarParameter(FOG_UNLOCK_CENTERY_NAME, i?.Y ?? .5))
             }
         }
     }
     Mwl(i)
     {
         var t = ConfigManager_1.ConfigManager.WorldMapConfig.GetMapFogConfig(i);
-        return void 0 === t ? (MapLogger_1.MapLogger.Error(63, `FogId ${i} not found in config, can not unlock material effect`), new UE.VectorDouble(0, 0, 0)) : (i = t.FogUnlockPosition, new UE.VectorDouble(i[0], i[1], i[2]))
+        return void 0 === t ? (MapLogger_1.MapLogger.Error(64, `FogId ${i} not found in config, can not unlock material effect`), new UE.VectorDouble(0, 0, 0)) : (i = t.FogUnlockPosition, new UE.VectorDouble(i[0], i[1], i[2]))
     }
     HandleDelegate()
     {
@@ -1050,26 +1048,26 @@ this.Cfc], ["gravity", e]), new Promise(i =>
     }
     GetMapSizeOverride()
     {
-        return this.SO0
+        return this.uF0
     }
     GetContentCenterOffset()
     {
-        return this.MO0
+        return this.cF0
     }
     UpdateDraggableParams(i)
     {
         var t = i.MaxX - i.MinX + 1;
         e = i.MaxY - i.MinY + 1;
-        t = (this.SO0 = Vector2D_1.Vector2D.Create(t * MapDefine_1.DETAIL_TILE_REALSIZE, e * MapDefine_1.DETAIL_TILE_REALSIZE), ((i.MaxX + i.MinX) / 2 - .5) * MapDefine_1.DETAIL_TILE_REALSIZE);
+        t = (this.uF0 = Vector2D_1.Vector2D.Create(t * MapDefine_1.DETAIL_TILE_REALSIZE, e * MapDefine_1.DETAIL_TILE_REALSIZE), ((i.MaxX + i.MinX) / 2 - .5) * MapDefine_1.DETAIL_TILE_REALSIZE);
         e = ((i.MaxY + i.MinY) / 2 - .5) * MapDefine_1.DETAIL_TILE_REALSIZE;
-        this.MO0 = Vector2D_1.Vector2D.Create(-t, -e);
+        this.cF0 = Vector2D_1.Vector2D.Create(-t, -e);
         this.MapOffset.Set(0, 0, 0, 0);
         this.FakeOffset = MapDefine_1.DETAIL_TILE_REALSIZE * FAKE_TILE_COUNT
     }
     ResetDraggableParams()
     {
-        this.SO0 = void 0;
-        this.MO0 = void 0;
+        this.uF0 = void 0;
+        this.cF0 = void 0;
         this.Tfc(this.xUi)
     }
     OnCalTotalTileNum()

@@ -16,34 +16,34 @@ class EntitySpawnTracker
 {
     constructor()
     {
-        this.wo0 = new Set;
+        this.Po0 = new Set;
         this.SpawnedEntities = [];
-        this.bo0 = !1;
+        this.Ao0 = !1;
         this.OnAllSpawned = void 0
     }
     Add(t)
     {
-        this.bo0 || this.wo0.add(t)
+        this.Ao0 || this.Po0.add(t)
     }
     Complete(t, i)
     {
         i && this.SpawnedEntities.push(i);
-        this.wo0.delete(t);
-        this.Po0()
+        this.Po0.delete(t);
+        this.Uo0()
     }
     MarkServerDone()
     {
-        this.bo0 = !0;
-        this.Po0()
+        this.Ao0 = !0;
+        this.Uo0()
     }
-    Po0()
+    Uo0()
     {
-        this.bo0 && 0 === this.wo0.size && (this.OnAllSpawned?.(); this.Reset())
+        this.Ao0 && 0 === this.Po0.size && (this.OnAllSpawned?.(); this.Reset())
     }
     Reset()
     {
-        this.bo0 = !1;
-        this.wo0.clear();
+        this.Ao0 = !1;
+        this.Po0.clear();
         this.SpawnedEntities.length = 0
     }
 }
@@ -64,7 +64,7 @@ class PinballBattleSubModel extends KscSubModelBase_1.KscSubModelBase
         this.RoleBornBuffsMap = new Map;
         this.PinballMonsterAttrConfigs = new Map;
         this.BSp = new Map;
-        this.$5p = void 0;
+        this.Y5p = void 0;
         this.ComboEfficiency = 0;
         this.HNu = new Map;
         this.JgC = new Map;
@@ -106,7 +106,7 @@ class PinballBattleSubModel extends KscSubModelBase_1.KscSubModelBase
         this.ShapeWorldDa = void 0;
         this.ShapeWorldBoundsDa = void 0;
         this.ShapeMaterialDt = void 0;
-        this.$5p = void 0;
+        this.Y5p = void 0;
         this.PinballBattleHeadStateManager?.Clear();
         this.PinballPropertyConfigs.clear();
         this.LoadedBuffDaMap.clear();
@@ -321,7 +321,7 @@ class PinballBattleSubModel extends KscSubModelBase_1.KscSubModelBase
     }
     GetDefaultAttrs(i)
     {
-        if (this.$5p) return this.$5p;
+        if (this.Y5p) return this.Y5p;
         var e = new Map;
         for (let t = 0; t < i.Num(); t++)
         {
@@ -329,7 +329,7 @@ class PinballBattleSubModel extends KscSubModelBase_1.KscSubModelBase
             r = i.Get(s);
             void 0 !== r && e.set(s, r)
         }
-        return this.$5p = e
+        return this.Y5p = e
     }
     InitMonsterAttrConfigs()
     {

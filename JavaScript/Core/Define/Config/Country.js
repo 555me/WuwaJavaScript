@@ -40,6 +40,10 @@ class Country
     {
         return this.audioname()
     }
+    get WwiseStateName()
+    {
+        return this.wwisestatename()
+    }
     get Icon()
     {
         return this.icon()
@@ -110,15 +114,21 @@ class Country
         s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    icon(t)
+    wwisestatename(t)
     {
         var s = this.J7.__offset(this.z7, 18);
         s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
+    icon(t)
+    {
+        var s = this.J7.__offset(this.z7, 20);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
+    }
     sortindex()
     {
-        var t = this.J7.__offset(this.z7, 20);
+        var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }

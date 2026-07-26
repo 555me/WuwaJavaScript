@@ -3,9 +3,9 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
-class TsAnimNotifyStateCaughtTrigger extends UE.KuroAnimNotifyState
+const TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateCaughtTrigger extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -13,17 +13,19 @@ class TsAnimNotifyStateCaughtTrigger extends UE.KuroAnimNotifyState
         this.CaughtIds = void 0
     }
     Constructor()
-    {}
-    K2_NotifyBegin(e, t, r)
+    {
+        super.Constructor()
+    }
+    K2_NotifyBegin(t, e, r)
     {
         var s;
-        e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && !!(e = e.CharacterActorComponent.Entity) && (t = e.GetComponent(227)?.CreateAnimNotifyContent(t.GetName(); this.exportIndex); s = e.GetComponent(45), !!(e = e.GetComponent(58))) && (e.SetCaughtTriggerAnsInfo(t), e.BeginCaughtTrigger(this.CaughtIds, s?.CurrentSkill?.SkillId ?? 0), !0)
+        t = t.GetOwner();
+        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent.Entity) && (e = t.GetComponent(227)?.CreateAnimNotifyContent(e.GetName(); this.exportIndex); s = t.GetComponent(45), !!(t = t.GetComponent(58))) && (t.SetCaughtTriggerAnsInfo(e), t.BeginCaughtTrigger(this.CaughtIds, s?.CurrentSkill?.SkillId ?? 0), !0)
     }
-    K2_NotifyEnd(e, t)
+    K2_NotifyEnd(t, e)
     {
-        var e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && !!(e = e.CharacterActorComponent.Entity) && !!(e = e.GetComponent(58)) && (e.EndCaughtTrigger(), !0)
+        var t = t.GetOwner();
+        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent.Entity) && !!(t = t.GetComponent(58)) && (t.EndCaughtTrigger(), !0)
     }
     GetNotifyName()
     {

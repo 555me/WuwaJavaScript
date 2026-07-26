@@ -31,7 +31,7 @@ class LevelEventCheckBattleState extends LevelGeneralBase_1.LevelEventBase
     }
     ExecuteNew(e, t)
     {
-        this.nDe = !1, e ? (this.aDe = e.StateOption; this.aDe && this.aDe.TagOption ? (this.lDe = this.aDe.TagOption; this.CreateWaitEntityTask(this.aDe.EntityId)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 33, "StateOption不合法"); this.FinishExecute(!1))) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 33, "参数不合法"); this.FinishExecute(!1))
+        this.nDe = !1, e ? (this.aDe = e.StateOption; this.aDe && this.aDe.TagOption ? (this.lDe = this.aDe.TagOption; this.CreateWaitEntityTask(this.aDe.EntityId)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 34, "StateOption不合法"); this.FinishExecute(!1))) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 34, "参数不合法"); this.FinishExecute(!1))
     }
     ExecuteWhenEntitiesReady()
     {
@@ -49,7 +49,7 @@ class LevelEventCheckBattleState extends LevelGeneralBase_1.LevelEventBase
     cDe()
     {
         var e;
-        return this.sDe?.Valid ? (e = this.lDe.Type; this.sDe.Entity.GetComponent(222)?.HasTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e))) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 33, "目标实体不存在，action视为执行成功", ["EntityId";
+        return this.sDe?.Valid ? (e = this.lDe.Type; this.sDe.Entity.GetComponent(222)?.HasTag(GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e))) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 34, "目标实体不存在，action视为执行成功", ["EntityId";
 this.aDe.EntityId]), !0)
     }
     Release()

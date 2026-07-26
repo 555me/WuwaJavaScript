@@ -30,7 +30,7 @@ class KurotatoRoleOverviewTabView extends UiTabViewBase_1.UiTabViewBase
     {
         this.vOp = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(5), () => new SkillInfoItem);
         var e = this.ExtraParams;
-        e && this.G1c.SetSavePropertyMap(e.oNp), await Promise.all([this.MdC()]);
+        e && this.G1c.SetSavePropertyMap(e.lNp), await Promise.all([this.MdC()]);
         this.oEt(e);
         this.U5t(e)
     }
@@ -43,7 +43,7 @@ class KurotatoRoleOverviewTabView extends UiTabViewBase_1.UiTabViewBase
         this.GetTabBehavior(UiTabSequence_1.UiTabSequence)?.PlaySequence("Switch");
         var e = this.ExtraParams;
         this.oEt(e);
-        this.U5t(e), e ? this.G1c.SetSavePropertyMap(e.oNp) : this.G1c.SetSavePropertyMap(void 0)
+        this.U5t(e), e ? this.G1c.SetSavePropertyMap(e.lNp) : this.G1c.SetSavePropertyMap(void 0)
     }
     oEt(e)
     {
@@ -51,7 +51,7 @@ class KurotatoRoleOverviewTabView extends UiTabViewBase_1.UiTabViewBase
         r = e ? e.Q6n : ModelManager_1.ModelManager.KurotatoModel.GetRoleId();
         r = t.GetCharacterById(r);
         i = e ? e.Ebs : ModelManager_1.ModelManager.KurotatoModel.BattleData.GetRoleLevel();
-        a = e ? e.eXp : ModelManager_1.ModelManager.KurotatoModel.BattleData.GetRoleExp();
+        a = e ? e.nXp : ModelManager_1.ModelManager.KurotatoModel.BattleData.GetRoleExp();
         e = t.GetLevelConfig(e ? e.gG_ : ModelManager_1.ModelManager.KurotatoModel.GetCurLevelId());
         o = t.GetMaxLevel(e.ActivityId);
         n = this.GetSprite(0);

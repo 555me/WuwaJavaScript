@@ -276,7 +276,7 @@ let CharacterLockOnComponent = class CharacterLockOnComponent extends BaseLockOn
     g$r()
     {
         var t = this.IsHardLock;
-        this.l$r !== t && (CombatMessage_1.CombatNet.Send(t ? 18965 : 22051; this.Entity, (t ? Protocol_1.Aki.Protocol.Ue_ : Protocol_1.Aki.Protocol.De_).create()); this.l$r = t)
+        this.l$r !== t && (CombatMessage_1.CombatNet.Send(t ? 28335 : 18304; this.Entity, (t ? Protocol_1.Aki.Protocol.Ue_ : Protocol_1.Aki.Protocol.De_).create()); this.l$r = t)
     }
     RefreshCurrentLockState(t; i = "")
     {

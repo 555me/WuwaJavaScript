@@ -26,7 +26,7 @@ class PersonalOptionView extends UiViewBase_1.UiViewBase
         this.H8t = void 0;
         this.g8t = void 0;
         this.gLt = void 0;
-        this.PA0 = () =>
+        this.hU0 = () =>
         {
             var e = ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyUserId();
             e && ControllerHolder_1.ControllerHolder.KuroSdkController.OpenProfileCard(e)
@@ -69,7 +69,7 @@ class PersonalOptionView extends UiViewBase_1.UiViewBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UISprite], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIText], [6, UE.UIButtonComponent], [7, UE.UIText], [8, UE.UIItem], [9, UE.UIGridLayout], [10, UE.UIText], [11, UE.UIText], [12, UE.UIItem], [13, UE.UIText], [14, UE.UIItem], [15, UE.UITexture], [16, UE.UIItem], [17, UE.UITexture], [18, UE.UIButtonComponent], [19, UE.UIText]];
         this.BtnBindInfo = [[18;
-this.PA0]]
+this.hU0]]
     }
     OnAddEventListener()
     {

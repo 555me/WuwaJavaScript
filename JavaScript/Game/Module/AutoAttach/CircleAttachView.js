@@ -19,7 +19,7 @@ class CircleAttachView extends AutoAttachBaseView_1.AutoAttachBaseView
     }
     ReloadItems(t, i; e = 0)
     {
-        if (t < this.ShowItemNum) Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 27, "组件数据长度需要大于等于展示长度");
+        if (t < this.ShowItemNum) Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 28, "组件数据长度需要大于等于展示长度");
         else
         {
             var s;

@@ -141,7 +141,7 @@ class TsTaskFollowTarget extends TsTaskAbortImmediatelyBase_1.default
                 }
                 r <= this.TsRadius * this.TsRadius && e.Entity.CheckGetComponent(222).HasTag(248240472) && AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(e; this.Source.ActorForwardProxy; this.TsStandSpeed)
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 22, "没有召唤Source对象 或者没有setRole", ["Type";
+            else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 23, "没有召唤Source对象 或者没有setRole", ["Type";
 t.GetClass().GetName()]);
             this.FinishExecute(!1)
         }
@@ -151,7 +151,7 @@ t.GetClass().GetName()]);
     }
     DelayDie(t)
     {
-        if (!(t instanceof TsAiController_1.default)) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 22, "错误的Controller类型", ["Type";
+        if (!(t instanceof TsAiController_1.default)) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 23, "错误的Controller类型", ["Type";
 t.GetClass().GetName()]), !1;
         var i = t.AiController.CharActorComp;
         if (!i) return !1;

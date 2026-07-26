@@ -13,6 +13,7 @@ ConfigManager_1 = require("../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../Manager/ModelManager");
 RouletteMainViewProxy_1 = require("../ViewProxy/RouletteMainViewProxy");
+NormalExtraItemIdProxy_1 = require("./NormalExtraItemIdProxy");
 RouletteDefine_1 = require("./RouletteDefine");
 RouletteListDataBase_1 = require("./RouletteListDataBase");
 class RouletteListDataExplore extends RouletteListDataBase_1.RouletteListDataBase
@@ -31,6 +32,8 @@ class RouletteListDataExplore extends RouletteListDataBase_1.RouletteListDataBas
         this.qGm = [];
         this.OGm = 0;
         this.GGm = 0;
+        this.uzv = new NormalExtraItemIdProxy_1.NormalExtraItemIdProxy(this);
+        this.czv = this.uzv;
         this.xie = (e, t) =>
         {
             this.StopListenRelatedTags();
@@ -42,13 +45,21 @@ class RouletteListDataExplore extends RouletteListDataBase_1.RouletteListDataBas
             this.xGm?.Entity?.GetComponent(210) && (i = this.BGm, (r = this.kGm)[i.indexOf(e)] = t; this.L5_(i, r))
         }
     }
+    SetExtraItemIdProxy(e)
+    {
+        this.czv = e ?? this.uzv
+    }
+    GetExtraItemIdProxy()
+    {
+        return this.czv
+    }
     GetRouletteIdList()
     {
         return this.IsRouletteReplace() ? this.qGm : this.RouletteIdListServer
     }
     GetExtraItemId()
     {
-        return this.IsRouletteReplace() ? this.OGm : this.ExtraItemIdServer
+        return this.IsRouletteReplace() ? this.OGm : this.czv.GetExtraItemId()
     }
     GetEquipExploreSkillId()
     {
@@ -67,7 +78,7 @@ class RouletteListDataExplore extends RouletteListDataBase_1.RouletteListDataBas
     {
         this.RouletteIdListServer = e.KHn;
         var t = this.rfo();
-        i = (this.ExtraItemIdServer = e.QHn; this.rfo());
+        i = (this.ExtraItemIdServer = e.QHn; this.uzv.ApplyServerSnapshot(this.ExtraItemIdServer); this.rfo());
         i ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSpecialItemUpdate; this.GetExtraItemId()) : t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSpecialItemUpdate, void 0);
         this.EquipExploreSkillIdServer = e.$Ps;
         0 === this.ExtraItemIdServer && 3001 === this.EquipExploreSkillIdServer ? ((i = this.GetRouletteListSaveData()).EquipExploreSkillId = 3002, ControllerHolder_1.ControllerHolder.RouletteController.SaveRouletteDataRequest(i)) : 0 !== this.ExtraItemIdServer && 3002 === this.EquipExploreSkillIdServer && ((t = this.GetRouletteListSaveData()).EquipExploreSkillId = 3001, ControllerHolder_1.ControllerHolder.RouletteController.SaveRouletteDataRequest(t))
@@ -130,18 +141,18 @@ class RouletteListDataExplore extends RouletteListDataBase_1.RouletteListDataBas
         this.kGm.length = 0;
         var e = [];
         for (const r of ConfigManager_1.ConfigManager.RouletteConfig.GetAllReplaceConfig())
-            for (const o of r.TagsInForce)
+            for (const s of r.TagsInForce)
             {
                 var t;
-                i = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(o);
+                i = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(s);
                 i ? (t = {
                     TagId: i,
                     SortId: r.Priority,
                     ReplaceId: r.Id
-                }, e.push(t); this.cB_.set(i, r.Id)) : Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 37, "[ExploreRoulette] 探索工具轮盘替换配置Tag不存在,请检查配置", ["ReplaceId", r.Id], ["tagName", o])
+                }, e.push(t); this.cB_.set(i, r.Id)) : Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 38, "[ExploreRoulette] 探索工具轮盘替换配置Tag不存在,请检查配置", ["ReplaceId", r.Id], ["tagName", s])
             }
         e.sort((e, t) => e.SortId - t.SortId);
-        for (const s of e) this.BGm.push(s.TagId);
+        for (const o of e) this.BGm.push(o.TagId);
         this.kGm.push(!1)
     }
     FGm(e)
@@ -151,8 +162,8 @@ class RouletteListDataExplore extends RouletteListDataBase_1.RouletteListDataBas
         r = this.kGm;
         for (let e = 0; e < i.length; e++)
         {
-            var o = i[e];
-            t?.AddTagAddOrRemoveListener(o; this._B_), r[e] = t?.HasTag(o) ?? !1
+            var s = i[e];
+            t?.AddTagAddOrRemoveListener(s; this._B_), r[e] = t?.HasTag(s) ?? !1
         }
         this.xGm = e;
         this.L5_(i, r)
@@ -191,7 +202,7 @@ class RouletteListDataExplore extends RouletteListDataBase_1.RouletteListDataBas
             this.OGm = e;
             this.GGm = this.EquipExploreSkillIdServer;
             t = t.ReplaceSkillId;
-            t && this.IsFirstExplorePriority() && (ModelManager_1.ModelManager.ExploreModel.SetExploreSkillId(t, 0, "ActiveReplaceConfig"), ControllerHolder_1.ControllerHolder.RouletteController.ExploreSkillSetRequest(t, void 0, !0)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "[ExploreRoulette] 进入替换模式", ["ReplaceId";
+            t && this.IsFirstExplorePriority() && (ModelManager_1.ModelManager.ExploreModel.SetExploreSkillId(t, 0, "ActiveReplaceConfig"), ControllerHolder_1.ControllerHolder.RouletteController.ExploreSkillSetRequest(t, void 0, !0)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 38, "[ExploreRoulette] 进入替换模式", ["ReplaceId";
 this.uB_], ["ReplaceSkillId", t], ["ReplaceItemId", e], ["RestoreSkillId";
 this.GGm])
         }
@@ -199,7 +210,7 @@ this.GGm])
     VGm()
     {
         var e;
-        this.uB_ && (this.uB_ = void 0, (e = this.GGm) && this.IsFirstExplorePriority() && (ModelManager_1.ModelManager.ExploreModel.SetExploreSkillId(e, 0, "DisActiveReplaceConfig"), ControllerHolder_1.ControllerHolder.RouletteController.ExploreSkillSetRequest(e, void 0, !0)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "[ExploreRoulette] 退出替换模式", ["RestoreSkillId", e]); this.GGm = 0)
+        this.uB_ && (this.uB_ = void 0, (e = this.GGm) && this.IsFirstExplorePriority() && (ModelManager_1.ModelManager.ExploreModel.SetExploreSkillId(e, 0, "DisActiveReplaceConfig"), ControllerHolder_1.ControllerHolder.RouletteController.ExploreSkillSetRequest(e, void 0, !0)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 38, "[ExploreRoulette] 退出替换模式", ["RestoreSkillId", e]); this.GGm = 0)
     }
     rfo()
     {
@@ -215,16 +226,16 @@ this.GGm])
     sfo()
     {
         var e = [];
-        for (const o of ModelManager_1.ModelManager.InventoryModel.GetCommonItemByItemType(13))
+        for (const s of ModelManager_1.ModelManager.InventoryModel.GetCommonItemByItemType(13))
         {
-            var t = ConfigManager_1.ConfigManager.SpecialItemConfig.GetConfig(o.GetConfigId());
-            t && 0 === t.SpecialItemType && ((t = new RouletteDefine_1.AssemblyEquipItemGridData).Id = o.GetConfigId(); t.GridType = 2; t.Name = o.GetConfig().Name; t.ItemNum = o.GetCount(); t.ItemType = 13; t.SortId = o.GetSortIndex(); t.QualityId = o.GetQuality(), e.push(t))
+            var t = ConfigManager_1.ConfigManager.SpecialItemConfig.GetConfig(s.GetConfigId());
+            t && 0 === t.SpecialItemType && ((t = new RouletteDefine_1.AssemblyEquipItemGridData).Id = s.GetConfigId(); t.GridType = 2; t.Name = s.GetConfig().Name; t.ItemNum = s.GetCount(); t.ItemType = 13; t.SortId = s.GetSortIndex(); t.QualityId = s.GetQuality(), e.push(t))
         }
         var i = CommonParamById_1.configCommonParamById.GetIntArrayConfig("Roulette_EquipItem_ShowTypeList");
-        for (const s of ModelManager_1.ModelManager.InventoryModel.GetCommonItemByItemType(1))
+        for (const o of ModelManager_1.ModelManager.InventoryModel.GetCommonItemByItemType(1))
         {
-            var r = s.GetConfig().ItemBuffType;
-            i.includes(r) && ((r = new RouletteDefine_1.AssemblyEquipItemGridData).Id = s.GetConfigId(); r.GridType = 2; r.Name = s.GetConfig().Name; r.ItemNum = s.GetCount(); r.ItemType = 1; r.SortId = s.GetSortIndex(); r.QualityId = s.GetQuality(), e.push(r))
+            var r = o.GetConfig().ItemBuffType;
+            i.includes(r) && ((r = new RouletteDefine_1.AssemblyEquipItemGridData).Id = o.GetConfigId(); r.GridType = 2; r.Name = o.GetConfig().Name; r.ItemNum = o.GetCount(); r.ItemType = 1; r.SortId = o.GetSortIndex(); r.QualityId = o.GetQuality(), e.push(r))
         }
         return e
     }

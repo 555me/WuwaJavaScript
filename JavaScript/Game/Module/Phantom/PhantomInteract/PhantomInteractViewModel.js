@@ -106,7 +106,7 @@ class PhantomInteractEditViewModel
         this.cZf = void 0;
         this.swf = (t, ...i) =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 95, t, ...i)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 96, t, ...i)
         }
     }
     ConfirmEquipHandler()

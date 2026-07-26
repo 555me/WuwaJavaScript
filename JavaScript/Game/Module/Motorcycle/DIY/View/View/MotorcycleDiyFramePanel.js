@@ -39,7 +39,7 @@ this.Yyf]]
     {
         e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFrameConfig(e);
         this.SetTextureByPath(e.ModelIconPath; this.GetTexture(2));
-        this.GetItem(4).SetUIActive(ModelManager_1.ModelManager.MotorcycleDiyModel.RedDotHasNewFrameVisible())
+        this.GetItem(4).SetUIActive(ModelManager_1.ModelManager.MotorcycleDiyModel.RedDotHasNewFrame())
     }
     SetEditable(e)
     {

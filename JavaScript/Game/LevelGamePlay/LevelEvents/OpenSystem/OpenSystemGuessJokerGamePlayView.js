@@ -18,15 +18,15 @@ class OpenSystemGuessJokerGamePlayView extends OpenSystemBase_1.OpenSystemBase
         if (e.GuessJokerLevel) s = e.GuessJokerLevel;
         else
         {
-            if (void 0 === ModelManager_1.ModelManager.InteractionModel.CurrentInteractEntityId) return Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "[LevelEventOpenSystem] 打开猜鬼牌游戏界面时找不到交互对象，直接关闭界面");
+            if (void 0 === ModelManager_1.ModelManager.InteractionModel.CurrentInteractEntityId) return Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "[LevelEventOpenSystem] 打开猜鬼牌游戏界面时找不到交互对象，直接关闭界面");
             o.SetResult(!1), o.Promise;
             e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(ModelManager_1.ModelManager.InteractionModel.CurrentInteractEntityId);
-            if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "[LevelEventOpenSystem] 打开猜鬼牌游戏界面时找不到实体，直接关闭界面");
+            if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "[LevelEventOpenSystem] 打开猜鬼牌游戏界面时找不到实体，直接关闭界面");
             o.SetResult(!1), o.Promise;
             e = e.PbDataId;
             s = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetLevelIdByNpcId(e)
         }
-        return -1 === s ? (Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "[LevelEventOpenSystem] 打开猜鬼牌游戏界面时找不到关卡配置，直接关闭界面"); o.SetResult(!1)) : ControllerHolder_1.ControllerHolder.GuessJokerController.RequestJokerGuessStartNew(s, () =>
+        return -1 === s ? (Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "[LevelEventOpenSystem] 打开猜鬼牌游戏界面时找不到关卡配置，直接关闭界面"); o.SetResult(!1)) : ControllerHolder_1.ControllerHolder.GuessJokerController.RequestJokerGuessStartNew(s, () =>
         {
             o.SetResult(!0)
         }), o.Promise

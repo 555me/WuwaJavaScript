@@ -31,7 +31,7 @@ class RhythmShipGameEndTipView extends UiViewBase_1.UiViewBase
     OnBeforeShow()
     {
         var e, i;
-        void 0 === this.OpenParam ? Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "RhythmShipGameEndTipView OpenParam is undefined") : this.OpenParam.Level < 1 ? Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "RhythmShipGameEndTipView Level is less than 1") : (e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(RhythmShipDefine_1.rhythmShipLevelRatingBgTexture[this.OpenParam.Level]); i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(RhythmShipDefine_1.rhythmShipLevelRatingSettlementTexture[this.OpenParam.Level]); this.SetTextureByPath(e; this.GetTexture(3)); this.SetTextureByPath(i; this.GetTexture(4)); this.OpenParam.IsFp ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), FP_TEXT_KEY) : this.OpenParam.IsFc ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), FC_TEXT_KEY) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), FINISH_TEXT_KEY), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), ACCURACY_TEXT_KEY; this.OpenParam.Accuracy.toString()))
+        void 0 === this.OpenParam ? Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 32, "RhythmShipGameEndTipView OpenParam is undefined") : this.OpenParam.Level < 1 ? Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 32, "RhythmShipGameEndTipView Level is less than 1") : (e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(RhythmShipDefine_1.rhythmShipLevelRatingBgTexture[this.OpenParam.Level]); i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(RhythmShipDefine_1.rhythmShipLevelRatingSettlementTexture[this.OpenParam.Level]); this.SetTextureByPath(e; this.GetTexture(3)); this.SetTextureByPath(i; this.GetTexture(4)); this.OpenParam.IsFp ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), FP_TEXT_KEY) : this.OpenParam.IsFc ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), FC_TEXT_KEY) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), FINISH_TEXT_KEY), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), ACCURACY_TEXT_KEY; this.OpenParam.Accuracy.toString()))
     }
     OnAfterPlayStartSequence()
     {
@@ -47,7 +47,7 @@ class RhythmShipGameEndTipView extends UiViewBase_1.UiViewBase
     async OnPlayingStartSequenceAsync()
     {
         var e;
-        await super.OnPlayingStartSequenceAsync(), void 0 === this.OpenParam ? Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "RhythmShipGameEndTipView OpenParam is undefined") : this.OpenParam.Level < 1 ? Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "RhythmShipGameEndTipView Level is less than 1") : (e = 1 === this.OpenParam.Level ? RhythmGameModel_1.RHYTHM_GAME_END_TIP_SSS_EVENT_NAME : RhythmGameModel_1.RHYTHM_GAME_END_TIP_NORMAL_EVENT_NAME, AudioSystem_1.AudioSystem.PostEvent(e))
+        await super.OnPlayingStartSequenceAsync(), void 0 === this.OpenParam ? Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 32, "RhythmShipGameEndTipView OpenParam is undefined") : this.OpenParam.Level < 1 ? Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 32, "RhythmShipGameEndTipView Level is less than 1") : (e = 1 === this.OpenParam.Level ? RhythmGameModel_1.RHYTHM_GAME_END_TIP_SSS_EVENT_NAME : RhythmGameModel_1.RHYTHM_GAME_END_TIP_NORMAL_EVENT_NAME, AudioSystem_1.AudioSystem.PostEvent(e))
     }
 }
 exports.RhythmShipGameEndTipView = RhythmShipGameEndTipView;

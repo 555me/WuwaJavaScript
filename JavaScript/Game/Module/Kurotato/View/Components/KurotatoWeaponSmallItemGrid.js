@@ -44,7 +44,7 @@ class KurotatoWeaponSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSm
             Type: 4,
             Data: e,
             IsQualityHidden: !0
-        }) : (0 === e.Type ? this.NdC(e) : this.sbi(e), e.PlayComposeFx && this.uov())
+        }) : (0 === e.Type ? this.NdC(e) : this.sbi(e), e.PlayComposeFx && this.inv())
     }
     NdC(e)
     {
@@ -79,7 +79,7 @@ class KurotatoWeaponSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSm
     {
         this.q6e = e
     }
-    uov()
+    inv()
     {
         var e, t;
         this.Data && 0 === this.Data.Type && (t = ConfigManager_1.ConfigManager.KurotatoConfig.GetWeaponConfigByWeaponId(this.Data.Id)) && (t = ConfigManager_1.ConfigManager.KurotatoConfig.GetQualityByQuality(t.Quality)) && (e = this.GetUiNiagara(11)) && (e.SetUIActive(!1); t = UE.Color.FromHex(t.ItemGridNiagaraColor); e.SetColor(t); e.SetUIActive(!0))

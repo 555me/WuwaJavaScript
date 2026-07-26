@@ -87,15 +87,15 @@ class ImmersiveMouseModule
         this.eAC.clear();
         for (const e of [InputMappingsDefine_1.actionMappings.UI键盘F手柄A, InputMappingsDefine_1.actionMappings.Ui返回])
             for (const t of ModelManager_1.ModelManager.UiNavigationModel.GetGamepadKeyNameListByActionName(e)) this.eAC.add(t);
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 43, "[ImmersiveMouseModule] 初始化手柄忽略按键列表", ["IgnoreKeys", Array.from(this.eAC)])
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 44, "[ImmersiveMouseModule] 初始化手柄忽略按键列表", ["IgnoreKeys", Array.from(this.eAC)])
     }
     EnableImmersiveMode()
     {
-        !this.KLd && this.PLm && (this.KLd = !0; this.sKe = TickSystem_1.TickSystem.Add(this.Tick, "ImmersiveMouseModule", 0, !0, void 0, !0).Id, ControllerHolder_1.ControllerHolder.InputDistributeController.BindActions(this.LLm; this.Ndr); this.hJf = this.lJf(); this.jPC(), InputManager_1.InputManager.SetImmersiveInputWakeState(this.kPC, !0), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Input", 43, "[ImmersiveMouseModule] 开启鼠标沉浸模式 ")
+        !this.KLd && this.PLm && (this.KLd = !0; this.sKe = TickSystem_1.TickSystem.Add(this.Tick, "ImmersiveMouseModule", 0, !0, void 0, !0).Id, ControllerHolder_1.ControllerHolder.InputDistributeController.BindActions(this.LLm; this.Ndr); this.hJf = this.lJf(); this.jPC(), InputManager_1.InputManager.SetImmersiveInputWakeState(this.kPC, !0), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Input", 44, "[ImmersiveMouseModule] 开启鼠标沉浸模式 ")
     }
     DisableImmersiveMode()
     {
-        this.KLd && (this.KLd = !1; this.Reset(); this.sKe !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.sKe); this.sKe = TickSystem_1.TickSystem.InvalidId), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindActions(this.LLm; this.Ndr); this.$PC(), InputManager_1.InputManager.SetImmersiveInputWakeState(this.kPC, !1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Input", 43, "[ImmersiveMouseModule] 关闭鼠标沉浸模式 ")
+        this.KLd && (this.KLd = !1; this.Reset(); this.sKe !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.sKe); this.sKe = TickSystem_1.TickSystem.InvalidId), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindActions(this.LLm; this.Ndr); this.$PC(), InputManager_1.InputManager.SetImmersiveInputWakeState(this.kPC, !1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Input", 44, "[ImmersiveMouseModule] 关闭鼠标沉浸模式 ")
     }
     IsImmersiveModeEnabled()
     {
@@ -107,12 +107,12 @@ class ImmersiveMouseModule
     }
     PauseImmersiveMode(e; t = !0; i = !0)
     {
-        this.qua.add(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 43, "[ImmersiveMouseModule] 暂停鼠标沉浸模式 ", ["Reason", e], ["bReset", t], ["bShowCursor", i]);
-        this.KLd && (t && this.Reset(), i && this.q3C(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCursor))
+        this.qua.add(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 44, "[ImmersiveMouseModule] 暂停鼠标沉浸模式 ", ["Reason", e], ["bReset", t], ["bShowCursor", i]);
+        this.KLd && (t && this.Reset(), i) && this.q3C(!0)
     }
     ResumeImmersiveMode(e)
     {
-        this.qua.delete(e) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 43, "[ImmersiveMouseModule] 恢复鼠标沉浸模式 ", ["Reason", e]) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 43, "[ImmersiveMouseModule] 恢复鼠标沉浸模式失败 ", ["Reason", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCursor)
+        this.qua.delete(e) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 44, "[ImmersiveMouseModule] 恢复鼠标沉浸模式 ", ["Reason", e]) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 44, "[ImmersiveMouseModule] 恢复鼠标沉浸模式失败 ", ["Reason", e])
     }
     Reset()
     {
@@ -158,12 +158,12 @@ class ImmersiveMouseModule
     }
     jPC()
     {
-        2 === this.kPC ? (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInputAnyKey; this.NPC); this.qPC = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 43, "[ImmersiveMouseModule] 绑定手柄输入监听")) : 3 === this.kPC && (ControllerHolder_1.ControllerHolder.InputDistributeController.BindTouch(InputMappingsDefine_1.touchIdMappings.Touch1; this.HPC); this.OPC = !0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Input", 43, "[ImmersiveMouseModule] 绑定触屏输入监听")
+        2 === this.kPC ? (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInputAnyKey; this.NPC); this.qPC = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 44, "[ImmersiveMouseModule] 绑定手柄输入监听")) : 3 === this.kPC && (ControllerHolder_1.ControllerHolder.InputDistributeController.BindTouch(InputMappingsDefine_1.touchIdMappings.Touch1; this.HPC); this.OPC = !0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Input", 44, "[ImmersiveMouseModule] 绑定触屏输入监听")
     }
     $PC()
     {
-        this.qPC && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInputAnyKey; this.NPC); this.qPC = !1, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Input", 43, "[ImmersiveMouseModule] 解绑手柄输入监听");
-        this.OPC && (ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindTouch(InputMappingsDefine_1.touchIdMappings.Touch1; this.HPC); this.OPC = !1, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Input", 43, "[ImmersiveMouseModule] 解绑触屏输入监听")
+        this.qPC && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInputAnyKey; this.NPC); this.qPC = !1, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Input", 44, "[ImmersiveMouseModule] 解绑手柄输入监听");
+        this.OPC && (ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindTouch(InputMappingsDefine_1.touchIdMappings.Touch1; this.HPC); this.OPC = !1, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Input", 44, "[ImmersiveMouseModule] 解绑触屏输入监听")
     }
     VPC()
     {

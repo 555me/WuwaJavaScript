@@ -33,7 +33,6 @@ class InventoryModel extends ModelBase_1.ModelBase
     constructor()
     {
         super(...arguments);
-        this.Hci = 0;
         this.jci = void 0;
         this.Wci = 0;
         this.Kci = void 0;
@@ -50,11 +49,12 @@ class InventoryModel extends ModelBase_1.ModelBase
         this.emi = new Set;
         this.tmi = new Map;
         this.IsConfirmDestruction = !1;
-        this.Jov = new InventoryDataProxy_1.NormalInventoryDataProxy(this);
-        this.Zov = this.Jov;
+        this.Qnv = new InventoryDataProxy_1.NormalInventoryDataProxy(this);
+        this.Xnv = this.Qnv;
         this.Yfm = void 0;
         this.Uqu = new Map;
-        this.ySd = void 0
+        this.ySd = void 0;
+        this.Yey = !0
     }
     SetItemNeedCount(e)
     {
@@ -79,13 +79,13 @@ class InventoryModel extends ModelBase_1.ModelBase
         var r;
         a = ModelManager_1.ModelManager.NewFlagModel;
         n = a.GetNewFlagSet(LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryCommonItemRedDot);
-        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 37, "[InventoryRedDot]当前本地保存的常规道具红点", ["commonItemRedDotSet", n]), n && 0 < n.size)
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 38, "[InventoryRedDot]当前本地保存的常规道具红点", ["commonItemRedDotSet", n]), n && 0 < n.size)
         {
             let t = !1;
             for (const h of n)
             {
                 let e = !1;
-                (e = this.GetCommonItemCount(h) <= 0 || (r = this.GetCommonItemData(h, 0)) && (3 === (r = r.GetRedDotDisableRule()) || 0 === r) ? !0 : e) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 37, "[InventoryRedDot]消除常规道具红点", ["configId", h]), a.RemoveNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryCommonItemRedDot, h); t = !0)
+                (e = this.GetCommonItemCount(h) <= 0 || (r = this.GetCommonItemData(h, 0)) && (3 === (r = r.GetRedDotDisableRule()) || 0 === r) ? !0 : e) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 38, "[InventoryRedDot]消除常规道具红点", ["configId", h]), a.RemoveNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryCommonItemRedDot, h); t = !0)
             }
             t && this.SaveRedDotCommonItemConfigIdList()
         }
@@ -95,16 +95,16 @@ class InventoryModel extends ModelBase_1.ModelBase
         {
             let e = !1;
             var s = this.GetCommonItemData(t, 0);
-            1 === o && this.GetCommonItemCount(t) <= 0 && (e = !0), (e = s && 3 !== s.GetRedDotDisableRule() ? !0 : e) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 37, "[InventoryRedDot]消除服务器首次查看道具红点", ["configId", t]), i.Delete(t))
+            1 === o && this.GetCommonItemCount(t) <= 0 && (e = !0), (e = s && 3 !== s.GetRedDotDisableRule() ? !0 : e) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 38, "[InventoryRedDot]消除服务器首次查看道具红点", ["configId", t]), i.Delete(t))
         }
         n = a.GetNewFlagSet(LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryAttributeItemRedDot);
-        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 37, "[InventoryRedDot]当前本地保存的属性道具红点", ["attributeItemRedDotSet", n]), n)
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 38, "[InventoryRedDot]当前本地保存的属性道具红点", ["attributeItemRedDotSet", n]), n)
         {
             let e = !1;
             for (const _ of n)
             {
                 var m = this.GetAttributeItemData(_);
-                m ? m?.GetCount() <= 0 && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 37, "[InventoryRedDot]消除属性道具红点", ["uniqueId", _]), a.RemoveNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryAttributeItemRedDot, _); e = !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 37, "[InventoryRedDot]消除属性道具红点", ["uniqueId", _]), a.RemoveNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryAttributeItemRedDot, _); e = !0)
+                m ? m?.GetCount() <= 0 && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 38, "[InventoryRedDot]消除属性道具红点", ["uniqueId", _]), a.RemoveNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryAttributeItemRedDot, _); e = !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 38, "[InventoryRedDot]消除属性道具红点", ["uniqueId", _]), a.RemoveNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryAttributeItemRedDot, _); e = !0)
             }
             e && this.SaveRedDotAttributeItemUniqueIdList()
         }
@@ -115,7 +115,7 @@ class InventoryModel extends ModelBase_1.ModelBase
     }
     GetOpenIdMainTypeConfig()
     {
-        return this.Zov.GetOpenIdMainTypeConfig()
+        return this.Xnv.GetOpenIdMainTypeConfig()
     }
     GetCurrentMainTypeId()
     {
@@ -498,11 +498,11 @@ class InventoryModel extends ModelBase_1.ModelBase
     }
     GetItemDataBaseByMainType(e)
     {
-        return this.Zov.GetItemDataBaseByMainType(e)
+        return this.Xnv.GetItemDataBaseByMainType(e)
     }
     GetInventoryItemGridCountByMainType(e)
     {
-        return this.Zov.GetInventoryItemGridCountByMainType(e)
+        return this.Xnv.GetInventoryItemGridCountByMainType(e)
     }
     GetItemDataBaseByItemType(e)
     {
@@ -538,11 +538,11 @@ class InventoryModel extends ModelBase_1.ModelBase
     }
     SetSelectedTypeIndex(e)
     {
-        this.Hci = e
+        this.Xnv.SetSelectedTypeIndex(e)
     }
     GetSelectedTypeIndex()
     {
-        return this.Hci
+        return this.Xnv.GetSelectedTypeIndex()
     }
     SetOutsideUniqueId(e)
     {
@@ -558,6 +558,10 @@ class InventoryModel extends ModelBase_1.ModelBase
     }
     GetItemCountByConfigId(e; t = 0)
     {
+        return this.Xnv.GetItemCountByConfigId(e, t)
+    }
+    GetItemCountByConfigIdBase(e; t = 0)
+    {
         if (e in ItemDefines_1.EItemId) return ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerMoney(e);
         switch (ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(e))
         {
@@ -571,6 +575,8 @@ class InventoryModel extends ModelBase_1.ModelBase
                 return this.dmi(e);
             case 9:
                 return this.ee1(e);
+            case 31:
+                return this.USv(e);
             case 10:
                 return this.Qtl(e);
             case 11:
@@ -585,8 +591,6 @@ class InventoryModel extends ModelBase_1.ModelBase
                 return this.bBd(e);
             case 21:
                 return this.v3f(e);
-            case 27:
-                return this.$Bv(e);
             case 24:
                 return this.M1g(e);
             case 28:
@@ -639,6 +643,10 @@ class InventoryModel extends ModelBase_1.ModelBase
     {
         return ModelManager_1.ModelManager.ActivityPermanentRogueModel?.GetCurrency(e) ?? 0
     }
+    USv(e)
+    {
+        return ModelManager_1.ModelManager.RoverlikeModel?.GetCurrency(e) ?? 0
+    }
     Qtl(e)
     {
         return ModelManager_1.ModelManager.WeaponSkinModel?.GetSkinCountById(e) ?? 0
@@ -655,10 +663,6 @@ class InventoryModel extends ModelBase_1.ModelBase
     {
         e = ModelManager_1.ModelManager.MotorcycleDiyModel.GetStickerState(e);
         return 1 === e || 2 === e ? 1 : 0
-    }
-    $Bv(e)
-    {
-        return ModelManager_1.ModelManager.MotorcycleDiyModel.HasSkin(e) ? 1 : 0
     }
     cYu(e)
     {
@@ -828,13 +832,13 @@ class InventoryModel extends ModelBase_1.ModelBase
     }
     GetPhantomManageConfigByType(e)
     {
-        return 0 !== this.Uqu.size && this.Uqu.get(e) ? this.Uqu.get(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 75, "批量管理方案未初始化"), [])
+        return 0 !== this.Uqu.size && this.Uqu.get(e) ? this.Uqu.get(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 76, "批量管理方案未初始化"), [])
     }
     GetPhantomManageConfigByTypeAndIndex(e, t)
     {
         for (const r of this.GetPhantomManageConfigByType(e))
             if (r.GetIndex() === t) return r;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 75, "批量管理方案未初始化")
+        Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 76, "批量管理方案未初始化")
     }
     UpdatePhantomManageConfig(e, t)
     {
@@ -850,7 +854,7 @@ class InventoryModel extends ModelBase_1.ModelBase
                     break
                 }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 75, "批量管理方案更新失败")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 76, "批量管理方案更新失败")
     }
     CoverAllPhantomManageConfig(e)
     {
@@ -862,7 +866,7 @@ class InventoryModel extends ModelBase_1.ModelBase
             e || (e = []; this.Uqu.set(t, e));
             var r;
             a = s.Axu;
-            a ? ((r = new PhantomManageConfigData_1.PhantomManageConfigData(a.c5n)).SetType(t), r.Parse(a), e.push(r); this.Uqu.set(t, e)) : Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 43, "批量管理方案设置数据为空")
+            a ? ((r = new PhantomManageConfigData_1.PhantomManageConfigData(a.c5n)).SetType(t), r.Parse(a), e.push(r); this.Uqu.set(t, e)) : Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 44, "批量管理方案设置数据为空")
         }
         for (var [n, o] of this.Uqu.entries())
             for (; o.length < this.GetConfigMaxCountConst();)
@@ -932,11 +936,11 @@ class InventoryModel extends ModelBase_1.ModelBase
     }
     SetInventoryDataProxy(e)
     {
-        this.Zov = e
+        this.Xnv = e
     }
     ResetInventoryDataProxy()
     {
-        this.Zov = this.Jov
+        this.Xnv = this.Qnv
     }
     GetOpenIdMainTypeConfigBase()
     {
@@ -963,17 +967,18 @@ class InventoryModel extends ModelBase_1.ModelBase
         for (const a of this.GetItemDataBaseByMainTypeBase(e)) 0 !== a.GetType() && (a instanceof CommonItemData_1.CommonItemData ? (t = a.GetMaxStackCount()) <= 0 || (r += Math.ceil(a.GetCount() / t)) : r += 1);
         return r
     }
-    IsNewCommonItemBase(e; t = 0)
+    SupportInventoryViewShowCurrency()
     {
-        return 0 !== t ? ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryAttributeItemRedDot, t) : ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryCommonItemRedDot, e)
+        return this.Xnv.SupportShowCurrency()
     }
-    IsCommonItemHasRedDotBase(e; t = 0)
+    GetInteractiveItemsFunctionEnable()
     {
-        return 0 !== t ? ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_ItemBackpackFirstCheck).GetContainer().has(t) : !!(t = this.GetCommonItemData(e, 0)) && 0 !== (t = t.GetRedDotDisableRule()) && (3 === t ? ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_ItemBackpackFirstCheck).GetContainer().has(e) : ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.InventoryCommonItemRedDot, e))
+        return this.Yey
     }
-    GetItemCountByConfigIdBase(e; t = 0)
+    SetInteractiveItemsFunctionEnable(e)
     {
-        return this.GetItemCountByConfigId(e, t)
+        var t = this.Yey !== e;
+        this.Yey = e, t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnInteractiveItemsFunctionEnableChanged, e)
     }
 }
 exports.InventoryModel = InventoryModel;

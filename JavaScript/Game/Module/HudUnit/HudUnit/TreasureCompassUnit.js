@@ -87,7 +87,7 @@ class TreasureCompassUnit extends HudUnitBase_1.HudUnitBase
                 if ((n += 1) >= r) break;
                 if (t >= MAX_ARROW_COUNT)
                 {
-                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Track", 67, "[TreasureCompassUnit]箭头显示数量超过最大值, UI对象可能存在泄露");
+                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Track", 68, "[TreasureCompassUnit]箭头显示数量超过最大值, UI对象可能存在泄露");
                     break
                 }
                 var u;

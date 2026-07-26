@@ -51,7 +51,7 @@ class TargetEmitter
     {
         this.iqc(e);
         t = this.Emitters.get(t);
-        t && (t.IsEmitting(e) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Event", 85, "技能事件重复发送", ["name";
+        t && (t.IsEmitting(e) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Event", 86, "技能事件重复发送", ["name";
 this.Vx_[e]]) : t.Emit(e, ...s))
     }
     Remove(t, e, s)

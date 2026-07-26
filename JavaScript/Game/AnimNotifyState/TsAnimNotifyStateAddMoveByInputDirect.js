@@ -3,11 +3,11 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-FNameUtil_1 = require("../../Core/Utils/FNameUtil");
+const FNameUtil_1 = require("../../Core/Utils/FNameUtil");
 Vector_1 = require("../../Core/Utils/Math/Vector");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 CombatLog_1 = require("../Utils/CombatLog");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
 class AddMoveParams
 {
     constructor()
@@ -22,7 +22,7 @@ class AddMoveParams
     }
 }
 const paramMap = new Map;
-class TsAnimNotifyStateAddMoveByInputDirect extends UE.KuroAnimNotifyState
+class TsAnimNotifyStateAddMoveByInputDirect extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -39,6 +39,7 @@ class TsAnimNotifyStateAddMoveByInputDirect extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
+        super.Constructor();
         this.Acceleration = 0;
         this.Deceleration = 0;
         this.TotalTime = 0;
@@ -49,11 +50,11 @@ class TsAnimNotifyStateAddMoveByInputDirect extends UE.KuroAnimNotifyState
         t = t.GetOwner();
         if (!(t instanceof TsBaseCharacter_1.default)) return !1;
         this.TmpVector || (this.TmpVector = Vector_1.Vector.Create());
-        var h = new AddMoveParams;
-        e = t.CharacterActorComponent.Entity;
-        return h.CharSkillComp = e.GetComponent(45);
-        h.MoveComp = e.GetComponent(50);
-        h.CharActorComp = t.CharacterActorComponent, paramMap.set(t.EntityId, h);
+        var e = new AddMoveParams;
+        h = t.CharacterActorComponent.Entity;
+        return e.CharSkillComp = h.GetComponent(45);
+        e.MoveComp = h.GetComponent(50);
+        e.CharActorComp = t.CharacterActorComponent, paramMap.set(t.EntityId, e);
         this.TotalTime = s;
         this.AccelerationTime + this.DecelerationTime > s ? (CombatLog_1.CombatLog.Error("Skill", t.CharacterActorComponent.Entity, "加速时间+减速时间大于帧事件总时长", ["加速时间";
 this.AccelerationTime], ["减速时间";
@@ -63,9 +64,9 @@ i.GetName()]), !1) : (0 < this.AccelerationTime && (this.Acceleration = this.Max
     }
     K2_NotifyTick(t, i, s)
     {
-        var h, e;
+        var e, h;
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && ((h = paramMap.get(t.EntityId)) ? ((e = t.CharacterActorComponent.InputDirectProxy).IsNearlyZero() || h.InputDirectCache.DeepCopy(e); e = this.GetOffset(e, s, h), h.MoveComp?.MoveCharacter(e, s, "TsAnimNotifyStateAddMoveByInputDirect"), h.NowTime += s, !0) : (CombatLog_1.CombatLog.Error("Skill", t.CharacterActorComponent.Entity, "没有找到对应的AddMoveParams", ["EntityId", t.EntityId]), !1))
+        return t instanceof TsBaseCharacter_1.default && ((e = paramMap.get(t.EntityId)) ? ((h = t.CharacterActorComponent.InputDirectProxy).IsNearlyZero() || e.InputDirectCache.DeepCopy(h); h = this.GetOffset(h, s, e), e.MoveComp?.MoveCharacter(h, s, "TsAnimNotifyStateAddMoveByInputDirect"), e.NowTime += s, !0) : (CombatLog_1.CombatLog.Error("Skill", t.CharacterActorComponent.Entity, "没有找到对应的AddMoveParams", ["EntityId", t.EntityId]), !1))
     }
     K2_NotifyEnd(t, i)
     {
@@ -78,8 +79,8 @@ i.GetName()]), !1) : (0 < this.AccelerationTime && (this.Acceleration = this.Max
     }
     GetOffset(t, i, s)
     {
-        var h;
-        return this.SpeedCurve ? this.IsDecelerating(t, s) ? this.DecelerationTime <= 0 ? this.SetCurrentSpeedFromCurve(s, 0) : this.AccelerationTime <= 0 ? (s.AccumulativeSpeedUpTime -= i; s.AccumulativeSpeedUpTime = Math.max(s.AccumulativeSpeedUpTime, 0); h = this.SpeedCurve.GetFloatValue(s.AccumulativeSpeedUpTime / this.DecelerationTime); this.SetCurrentSpeedFromCurve(s, h)) : (s.AccumulativeSpeedUpTime -= i * (this.AccelerationTime / this.DecelerationTime); s.AccumulativeSpeedUpTime = Math.max(s.AccumulativeSpeedUpTime, 0); h = this.SpeedCurve.GetFloatValue(s.AccumulativeSpeedUpTime / this.AccelerationTime); this.SetCurrentSpeedFromCurve(s, h)) : this.AccelerationTime <= 0 ? (this.SetCurrentSpeedFromCurve(s, 1); s.AccumulativeSpeedUpTime = this.DecelerationTime) : (s.AccumulativeSpeedUpTime += i; s.AccumulativeSpeedUpTime = Math.min(s.AccumulativeSpeedUpTime; this.AccelerationTime); h = this.SpeedCurve.GetFloatValue(s.AccumulativeSpeedUpTime / this.AccelerationTime); this.SetCurrentSpeedFromCurve(s, h)) : this.IsDecelerating(t, s) ? this.Deceleration ? (s.CurrentSpeed -= this.Deceleration * i; s.CurrentSpeed = Math.max(s.CurrentSpeed, 0)) : s.CurrentSpeed = 0 : this.Acceleration ? (s.CurrentSpeed += this.Acceleration * i; s.CurrentSpeed = Math.min(s.CurrentSpeed; this.MaxSpeed)) : s.CurrentSpeed = this.MaxSpeed;
+        var e;
+        return this.SpeedCurve ? this.IsDecelerating(t, s) ? this.DecelerationTime <= 0 ? this.SetCurrentSpeedFromCurve(s, 0) : this.AccelerationTime <= 0 ? (s.AccumulativeSpeedUpTime -= i; s.AccumulativeSpeedUpTime = Math.max(s.AccumulativeSpeedUpTime, 0); e = this.SpeedCurve.GetFloatValue(s.AccumulativeSpeedUpTime / this.DecelerationTime); this.SetCurrentSpeedFromCurve(s, e)) : (s.AccumulativeSpeedUpTime -= i * (this.AccelerationTime / this.DecelerationTime); s.AccumulativeSpeedUpTime = Math.max(s.AccumulativeSpeedUpTime, 0); e = this.SpeedCurve.GetFloatValue(s.AccumulativeSpeedUpTime / this.AccelerationTime); this.SetCurrentSpeedFromCurve(s, e)) : this.AccelerationTime <= 0 ? (this.SetCurrentSpeedFromCurve(s, 1); s.AccumulativeSpeedUpTime = this.DecelerationTime) : (s.AccumulativeSpeedUpTime += i; s.AccumulativeSpeedUpTime = Math.min(s.AccumulativeSpeedUpTime; this.AccelerationTime); e = this.SpeedCurve.GetFloatValue(s.AccumulativeSpeedUpTime / this.AccelerationTime); this.SetCurrentSpeedFromCurve(s, e)) : this.IsDecelerating(t, s) ? this.Deceleration ? (s.CurrentSpeed -= this.Deceleration * i; s.CurrentSpeed = Math.max(s.CurrentSpeed, 0)) : s.CurrentSpeed = 0 : this.Acceleration ? (s.CurrentSpeed += this.Acceleration * i; s.CurrentSpeed = Math.min(s.CurrentSpeed; this.MaxSpeed)) : s.CurrentSpeed = this.MaxSpeed;
         this.TmpVector.DeepCopy(s.InputDirectCache);
         this.TmpVector.Normalize();
         this.TmpVector.MultiplyEqual(s.CurrentSpeed * i);
@@ -90,9 +91,9 @@ i.GetName()]), !1) : (0 < this.AccelerationTime && (this.Acceleration = this.Max
         var s = i.CharSkillComp?.GetSkillTargetForAns();
         if (0 < this.Distance && s)
         {
-            var h = i.CharActorComp.ActorLocationProxy;
+            var e = i.CharActorComp.ActorLocationProxy;
             s = this.GetTargetPosition(i, s);
-            if (Vector_1.Vector.Dist2D(h, s) < this.Distance) return !0
+            if (Vector_1.Vector.Dist2D(e, s) < this.Distance) return !0
         }
         return t.IsNearlyZero() || i.NowTime > this.TotalTime - this.DecelerationTime
     }

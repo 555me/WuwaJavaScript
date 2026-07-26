@@ -58,7 +58,7 @@ class ActivityRogueController extends ActivityControllerBase_1.ActivityControlle
     }
     OnInit()
     {
-        return ActivityRogueController.MFe(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 37, "初始化肉鸽活动"), !0
+        return ActivityRogueController.MFe(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 38, "初始化肉鸽活动"), !0
     }
     OnClear()
     {
@@ -102,7 +102,7 @@ class ActivityRogueController extends ActivityControllerBase_1.ActivityControlle
                 case 2:
                     i.length < 1 || (t = i[0]; r = i.slice(1); this.SFe(t, r))
             }
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 37, "肉鸽活动功能触发", ["Type", e.FunctionType], ["Params", i])
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 38, "肉鸽活动功能触发", ["Type", e.FunctionType], ["Params", i])
         }
     }
     static EFe(e)

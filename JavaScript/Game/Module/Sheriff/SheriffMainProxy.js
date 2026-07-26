@@ -69,17 +69,17 @@ class SheriffMainProxy
                 var e = this.QuestionConfigRecord.get(t);
                 if (!e)
                 {
-                    Log_1.Log.CheckError() && Log_1.Log.Error("Sheriff", 77, "SheriffQuestion questionConfig Error", ["id", t]);
+                    Log_1.Log.CheckError() && Log_1.Log.Error("Sheriff", 78, "SheriffQuestion questionConfig Error", ["id", t]);
                     break
                 }
                 if (this.QuestionCount++; 0 === e.ResultConfigs.length)
                 {
-                    Log_1.Log.CheckError() && Log_1.Log.Error("Sheriff", 77, "SheriffQuestion ResultConfigs Error", ["id", e.QuestionId]);
+                    Log_1.Log.CheckError() && Log_1.Log.Error("Sheriff", 78, "SheriffQuestion ResultConfigs Error", ["id", e.QuestionId]);
                     break
                 }
                 t = e.ResultConfigs[0].NextQuestionId ?? 0
             }
-            10 < this.QuestionCount && Log_1.Log.CheckError() && Log_1.Log.Error("Sheriff", 77, "SheriffQuestion Config Error, QuestionCount > 10")
+            10 < this.QuestionCount && Log_1.Log.CheckError() && Log_1.Log.Error("Sheriff", 78, "SheriffQuestion Config Error, QuestionCount > 10")
         }
     }
     GetCurQuestionIndex()

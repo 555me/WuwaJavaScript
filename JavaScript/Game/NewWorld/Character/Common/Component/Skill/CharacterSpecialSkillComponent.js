@@ -2,12 +2,12 @@
 var __decorate = this && this.__decorate || function (i, l, e, a)
 {
     var S;
-    t = arguments.length;
-    c = t < 3 ? l : null === a ? a = Object.getOwnPropertyDescriptor(l, e) : a;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) c = Reflect.decorate(i, l, e, a);
+    c = arguments.length;
+    t = c < 3 ? l : null === a ? a = Object.getOwnPropertyDescriptor(l, e) : a;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) t = Reflect.decorate(i, l, e, a);
     else
-        for (var r = i.length - 1; 0 <= r; r--)(S = i[r]) && (c = (t < 3 ? S(c) : 3 < t ? S(l, e, c) : S(l, e)) || c);
-    return 3 < t && c && Object.defineProperty(l, e, c), c
+        for (var r = i.length - 1; 0 <= r; r--)(S = i[r]) && (t = (c < 3 ? S(t) : 3 < c ? S(l, e, t) : S(l, e)) || t);
+    return 3 < c && t && Object.defineProperty(l, e, t), t
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -24,19 +24,20 @@ CombatLog_1 = require("../../../../../Utils/CombatLog");
 SpecialSkillAimisi_1 = require("./SpecialSkill/SpecialSkillAimisi");
 SpecialSkillAogusita_1 = require("./SpecialSkill/SpecialSkillAogusita");
 SpecialSkillBuling_1 = require("./SpecialSkill/SpecialSkillBuling");
+SpecialSkillFeiXue_1 = require("./SpecialSkill/SpecialSkillFeiXue");
 SpecialSkillFuLuoLuo_1 = require("./SpecialSkill/SpecialSkillFuLuoLuo");
 SpecialSkillJiabeilina_1 = require("./SpecialSkill/SpecialSkillJiabeilina");
 SpecialSkillKanteleila_1 = require("./SpecialSkill/SpecialSkillKanteleila");
 SpecialSkillKatixiya_1 = require("./SpecialSkill/SpecialSkillKatixiya");
 SpecialSkillLinnai_1 = require("./SpecialSkill/SpecialSkillLinnai");
 SpecialSkillLuPa_1 = require("./SpecialSkill/SpecialSkillLuPa");
+SpecialSkillQingXiao_1 = require("./SpecialSkill/SpecialSkillQingXiao");
 SpecialSkillRebecca_1 = require("./SpecialSkill/SpecialSkillRebecca");
 SpecialSkillShachong_1 = require("./SpecialSkill/SpecialSkillShachong");
 SpecialSkillXiaKong_1 = require("./SpecialSkill/SpecialSkillXiaKong");
 SpecialSkillXigelika_1 = require("./SpecialSkill/SpecialSkillXigelika");
 SpecialSkillZheZhi_1 = require("./SpecialSkill/SpecialSkillZheZhi");
-SpecialSkillFeiXue_1 = require("./SpecialSkill/SpecialSkillFeiXue");
-specialSkillTypes = new Map([[1412, SpecialSkillXigelika_1.SpecialSkillXigelika], [1105, SpecialSkillZheZhi_1.SpecialSkillZheZhi], [1607, SpecialSkillKanteleila_1.SpecialSkillKanteleila], [1407, SpecialSkillXiaKong_1.SpecialSkillXiaKong], [1207, SpecialSkillLuPa_1.SpecialSkillLuPa], [1409, SpecialSkillKatixiya_1.SpecialSkillKatixiya], [1608, SpecialSkillFuLuoLuo_1.SpecialSkillFuLuoLuo], [1306, SpecialSkillAogusita_1.SpecialSkillAogusita], [1208, SpecialSkillJiabeilina_1.SpecialSkillJiabeilina], [1509, SpecialSkillLinnai_1.SpecialSkillLinnai], [1307, SpecialSkillBuling_1.SpecialSkillBuling], [1210, SpecialSkillAimisi_1.SpecialSkillAimisi], [1108, SpecialSkillFeiXue_1.SpecialSkillFeiXue], [6717e5, SpecialSkillShachong_1.SpecialSkillShachong], [650000084, SpecialSkillShachong_1.SpecialSkillShachong], [1308, SpecialSkillRebecca_1.SpecialSkillRebecca]]);
+specialSkillTypes = new Map([[1412, SpecialSkillXigelika_1.SpecialSkillXigelika], [1105, SpecialSkillZheZhi_1.SpecialSkillZheZhi], [1607, SpecialSkillKanteleila_1.SpecialSkillKanteleila], [1407, SpecialSkillXiaKong_1.SpecialSkillXiaKong], [1207, SpecialSkillLuPa_1.SpecialSkillLuPa], [1409, SpecialSkillKatixiya_1.SpecialSkillKatixiya], [1608, SpecialSkillFuLuoLuo_1.SpecialSkillFuLuoLuo], [1306, SpecialSkillAogusita_1.SpecialSkillAogusita], [1208, SpecialSkillJiabeilina_1.SpecialSkillJiabeilina], [1509, SpecialSkillLinnai_1.SpecialSkillLinnai], [1307, SpecialSkillBuling_1.SpecialSkillBuling], [1210, SpecialSkillAimisi_1.SpecialSkillAimisi], [1108, SpecialSkillFeiXue_1.SpecialSkillFeiXue], [6717e5, SpecialSkillShachong_1.SpecialSkillShachong], [650000084, SpecialSkillShachong_1.SpecialSkillShachong], [1308, SpecialSkillRebecca_1.SpecialSkillRebecca], [1413, SpecialSkillQingXiao_1.SpecialSkillQingXiao]]);
 let CharacterSpecialSkillComponent = class CharacterSpecialSkillComponent extends EntityComponent_1.EntityComponent
 {
     constructor()

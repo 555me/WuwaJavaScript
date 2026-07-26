@@ -36,14 +36,14 @@ class WheelTowerMainView extends UiTickViewBase_1.UiTickViewBase
         this.uXg = void 0;
         this.cXg = void 0;
         this.dXg = void 0;
-        this.ywv = void 0;
-        this.Hsv = () =>
+        this.GNv = void 0;
+        this.uhv = () =>
         {
             var e = ModelManager_1.ModelManager.WheelTowerModel?.ActivityData.GetCurrentSeasonId() ?? 0;
             e = ConfigManager_1.ConfigManager.WheelTowerConfig?.GetSeasonConfig(e);
             e && ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(e.InfoDisplayId)
         };
-        this.jsv = () =>
+        this.chv = () =>
         {
             ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.OpenSeasonMedalView()
         };
@@ -75,15 +75,15 @@ class WheelTowerMainView extends UiTickViewBase_1.UiTickViewBase
         };
         this.ERf = e =>
         {
-            e === ModelManager_1.ModelManager.WheelTowerModel.ActivityData.Id && (this.w7C(); this.J0v())
+            e === ModelManager_1.ModelManager.WheelTowerModel.ActivityData.Id && (this.w7C(); this.hwv())
         }
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UITexture], [11, UE.UIText], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIText], [12, UE.UIButtonComponent], [13, UE.UIButtonComponent], [14, UE.UIItem], [15, UE.UIItem]];
         this.BtnBindInfo = [[12;
-this.Hsv], [13;
-this.jsv]]
+this.uhv], [13;
+this.chv]]
     }
     async OnBeforeStartAsync()
     {
@@ -94,7 +94,7 @@ this.jsv]]
         r = i.IsLevelUnlocked(!0);
         (t || r) && e.push(ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.RequestRoleEnergyUpdate()), e.push(ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.RequestMedalInfo()), await Promise.all(e);
         this._rm(), i.ReadRedDot();
-        this.ywv = new UiSequencePlayer_1.UiSequencePlayer(this.GetItem(15))
+        this.GNv = new UiSequencePlayer_1.UiSequencePlayer(this.GetItem(15))
     }
     OnAddEventListener()
     {
@@ -106,8 +106,8 @@ this.jsv]]
     }
     OnStart()
     {
-        this.ywv?.PlayOrReplaySequenceByName("SpineStart");
-        this.Nfv()
+        this.GNv?.PlayOrReplaySequenceByName("SpineStart");
+        this.kMv()
     }
     OnBeforeShow()
     {
@@ -119,9 +119,9 @@ this.jsv]]
         this.uXg?.SetRedDotVisible(!1);
         this.cXg?.Refresh();
         this.dXg?.Refresh();
-        this.J0v()
+        this.hwv()
     }
-    J0v()
+    hwv()
     {
         var e = ModelManager_1.ModelManager.WheelTowerModel.ActivityData.GetCurrentSeasonId();
         e = ModelManager_1.ModelManager.WheelTowerModel.HasUnreadSeasonMedalRedDot(e);
@@ -151,7 +151,7 @@ this.jsv]]
             ModelManager_1.ModelManager.WheelTowerModel.CheckInInstanceDungeon() && await ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeonRequest()
         })
     }
-    Nfv()
+    kMv()
     {
         var i = ModelManager_1.ModelManager.WheelTowerModel?.ActivityData.GetCurrentSeasonId() ?? 0;
         if (0 !== i)

@@ -48,7 +48,7 @@ class MotorParkourController extends ActivityControllerBase_1.ActivityController
         };
         this.obf = e =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("MotorParkour", 71, "摩托跑酷结算通知", ["isWin", e.Mws], ["levelId", e.$If], ["time", e.XIf]);
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("MotorParkour", 72, "摩托跑酷结算通知", ["isWin", e.Mws], ["levelId", e.$If], ["time", e.XIf]);
             this.JTf = 0, UiManager_1.UiManager.IsViewOpen("MotorParkourTimerView") && UiManager_1.UiManager.CloseView("MotorParkourTimerView");
             var r;
             t = this.CheckInMotorParkourDungeon();
@@ -62,16 +62,16 @@ class MotorParkourController extends ActivityControllerBase_1.ActivityController
         {
             var e, r;
             this.IsNeedShowMotorParkourMainView && this.tHu();
-            this.CheckInMotorParkourDungeon() && !UiManager_1.UiManager.IsViewOpen("MotorParkourBattleView") && (e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(); e = ConfigManager_1.ConfigManager.MotorParkourConfig.GetMotorParkourLevelByInstId(e), (r = this.wPu(e.ActivityId)) ? (r = r.GetLevelDataById(e.Id), UiManager_1.UiManager.OpenView("MotorParkourBattleView", r)) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorParkour", 71, "摩托跑酷活动数据不存在"))
+            this.CheckInMotorParkourDungeon() && !UiManager_1.UiManager.IsViewOpen("MotorParkourBattleView") && (e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(); e = ConfigManager_1.ConfigManager.MotorParkourConfig.GetMotorParkourLevelByInstId(e), (r = this.wPu(e.ActivityId)) ? (r = r.GetLevelDataById(e.Id), UiManager_1.UiManager.OpenView("MotorParkourBattleView", r)) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorParkour", 72, "摩托跑酷活动数据不存在"))
         }
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(22711; this.ebf), Net_1.Net.Register(24157; this.obf), Net_1.Net.Register(21777; this.tbf)
+        Net_1.Net.Register(24802; this.ebf), Net_1.Net.Register(28220; this.obf), Net_1.Net.Register(23515; this.tbf)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(22711), Net_1.Net.UnRegister(24157), Net_1.Net.UnRegister(21777)
+        Net_1.Net.UnRegister(24802), Net_1.Net.UnRegister(28220), Net_1.Net.UnRegister(23515)
     }
     OnAddEvents()
     {
@@ -114,7 +114,7 @@ class MotorParkourController extends ActivityControllerBase_1.ActivityController
     async OnOpenSubView(e)
     {
         var r = this.wja();
-        return 0 === r.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("MotorParkour", 71, "摩托跑酷活动数据不存在"), Promise.resolve(!1)) : (r = r[0]) && "MotorParkourMainView" === e ? !!await UiManager_1.UiManager.OpenViewAsync("MotorParkourMainView", r) : Promise.resolve(!1)
+        return 0 === r.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("MotorParkour", 72, "摩托跑酷活动数据不存在"), Promise.resolve(!1)) : (r = r[0]) && "MotorParkourMainView" === e ? !!await UiManager_1.UiManager.OpenViewAsync("MotorParkourMainView", r) : Promise.resolve(!1)
     }
     ibf(e)
     {
@@ -129,9 +129,9 @@ class MotorParkourController extends ActivityControllerBase_1.ActivityController
         r = this.wPu(r).GetLevelDataById(e).GetCanReceiveRewardIndex();
         t = new Protocol_1.Aki.Protocol.OIf;
         t.$If = e;
-        t.KIf = r, Net_1.Net.Call(26963, t; e =>
+        t.KIf = r, Net_1.Net.Call(17915, t; e =>
         {
-            e && e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 25716)
+            e && e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 28597)
         })
     }
     EnterMotorParkourDungeonDirectly(e)
@@ -153,7 +153,7 @@ class MotorParkourController extends ActivityControllerBase_1.ActivityController
     tHu()
     {
         var e = this.wja();
-        if (0 === e.length) Log_1.Log.CheckError() && Log_1.Log.Error("MotorParkour", 71, "摩托跑酷活动数据不存在");
+        if (0 === e.length) Log_1.Log.CheckError() && Log_1.Log.Error("MotorParkour", 72, "摩托跑酷活动数据不存在");
         else
         {
             const r = e[0];

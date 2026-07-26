@@ -29,7 +29,7 @@ class HierarchyLoadingController extends ControllerBase_1.ControllerBase
     }
     static ZRp()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 94, "触发datalayer切换");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "触发datalayer切换");
         var e = UE.GameUserSettings.GetGameUserSettings();
         if (e)
         {
@@ -37,7 +37,7 @@ class HierarchyLoadingController extends ControllerBase_1.ControllerBase
             r = this.XRp(e);
             for (const t of this.eLp) r.includes(t) ? RenderModuleController_1.RenderModuleController.SetWorldPartitionDataLayerState(t, !1) : RenderModuleController_1.RenderModuleController.SetWorldPartitionDataLayerState(t, !0)
         }
-        else Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 94, "GetGameUserSettings失败")
+        else Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "GetGameUserSettings失败")
     }
     static OnInit()
     {

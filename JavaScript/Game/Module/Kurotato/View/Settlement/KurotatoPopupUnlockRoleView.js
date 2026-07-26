@@ -21,18 +21,18 @@ class KurotatoPopupUnlockRoleView extends UiViewBase_1.UiViewBase
         this.Wke = [];
         this.nEf = 0;
         this.dFe = 0;
-        this.lyv = 0;
+        this.qbv = 0;
         this.I5t = () =>
         {
             this.CloseMe()
         };
-        this._yv = () =>
+        this.Obv = () =>
         {
-            this.uyv(-1)
+            this.Fbv(-1)
         };
-        this.cyv = () =>
+        this.Nbv = () =>
         {
-            this.uyv(1)
+            this.Fbv(1)
         }
     }
     OnRegisterComponent()
@@ -40,15 +40,15 @@ class KurotatoPopupUnlockRoleView extends UiViewBase_1.UiViewBase
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.SpineSkeletonAnimationComponent], [2, UE.UIText], [3, UE.UIScrollViewWithScrollbarComponent], [4, UE.UIItem], [5, UE.UIButtonComponent], [6, UE.UIButtonComponent]];
         this.BtnBindInfo = [[0;
 this.I5t], [5;
-this._yv], [6;
-this.cyv]]
+this.Obv], [6;
+this.Nbv]]
     }
     OnStart()
     {
-        var i = this.OpenParam;
+        var t = this.OpenParam;
         this.Wke.length = 0;
-        this.Wke.push(...i.RoleIds ?? []);
-        this.nEf = 0 <= i.Index && i.Index < this.Wke.length ? i.Index : 0;
+        this.Wke.push(...t.RoleIds ?? []);
+        this.nEf = 0 <= t.Index && t.Index < this.Wke.length ? t.Index : 0;
         this.dFe = this.Wke[this.nEf] ?? 0;
         this.qOp = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3), () => new SkillInfoItem);
         this.Esd();
@@ -59,34 +59,45 @@ this.cyv]]
     {
         if (0 !== this.dFe)
         {
-            const e = ++this.lyv;
-            var i = ConfigManager_1.ConfigManager.KurotatoConfig.GetCharacterById(this.dFe);
-            t = ModelManager_1.ModelManager.KurotatoModel.GetRoleDataByKurotatoRoleId(this.dFe);
-            t = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(t.GetRoleSkinId());
-            const s = this.GetSpine(1);
-            r = s.GetOwner().GetComponentByClass(UE.UIItem.StaticClass());
-            o = t.SpineParam;
-            this.SetSpineAssetByPath(t.FormationSpineAtlas, t.FormationSpineSkeletonData, s).then(() =>
+            const e = ++this.qbv;
+            var t = ConfigManager_1.ConfigManager.KurotatoConfig.GetCharacterById(this.dFe);
+            i = ModelManager_1.ModelManager.KurotatoModel.GetRoleDataByKurotatoRoleId(this.dFe);
+            i = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(i.GetRoleSkinId());
+            const r = this.GetSpine(1);
+            s = r.GetOwner().GetComponentByClass(UE.UIItem.StaticClass());
+            o = i.SpineParam;
+            this.SetSpineAssetByPath(i.FormationSpineAtlas, i.FormationSpineSkeletonData, r).then(() =>
             {
-                e === this.lyv && (s.SetAnimation(0, "idle", !0); r.SetAnchorOffsetX(o[0]); r.SetAnchorOffsetY(o[1]); r.SetUIItemScale(new UE.Vector(o[2], o[2], o[2])))
+                e === this.qbv && (r.SetAnimation(0, "idle", !0); s.SetAnchorOffsetX(o[0]); s.SetAnchorOffsetY(o[1]); s.SetUIItemScale(new UE.Vector(o[2], o[2], o[2])))
             });
-            this.GetText(2).ShowTextNew(i.Name)
+            this.GetText(2).ShowTextNew(t.Name)
         }
     }
     Jlo()
     {
-        var i;
-        0 !== this.dFe && (i = ConfigManager_1.ConfigManager.KurotatoConfig.GetCharacterById(this.dFe); i = [KurotatoUtil_1.KurotatoUtil.GetCardDesc(i.Desc, i.DescParams)]; this.qOp.RefreshByData(i))
+        if (0 !== this.dFe)
+        {
+            const e = ConfigManager_1.ConfigManager.KurotatoConfig;
+            var t = e.GetCharacterById(this.dFe);
+            i = KurotatoUtil_1.KurotatoUtil.GetItemAttrDisplayList(t.InitItemIds.flatMap(t => e.GetItemConfigByItemId(t)?.Effect ?? []));
+            t = t.InitItemIds.flatMap(t =>
+            {
+                t = e.GetItemConfigByItemId(t);
+                return t ? [KurotatoUtil_1.KurotatoUtil.GetCardDesc(t.Desc, t.DescParams)] : []
+            });
+            i = [...i.map(t => t.Text), ...t];
+            this.qOp.RefreshByData(i)
+        }
     }
     Esd()
     {
-        var i = 1 < this.Wke.length;
-        this.GetButton(5)?.RootUIComp.SetUIActive(i);
-        this.GetButton(6)?.RootUIComp.SetUIActive(i)
+        var t = 1 < this.Wke.length;
+        this.GetButton(5)?.RootUIComp.SetUIActive(t);
+        this.GetButton(6)?.RootUIComp.SetUIActive(t)
     }
-    uyv(i)
+    Fbv(t)
     {
-        this.Wke.length <= 1 || (this.nEf = (this.nEf + i + this.Wke.length) % this.Wke.length; this.dFe = this.Wke[this.nEf]; this.U5t(); this.Jlo())
+        this.Wke.length <= 1 || (this.nEf = (this.nEf + t + this.Wke.length) % this.Wke.length; this.dFe = this.Wke[this.nEf]; this.U5t(); this.Jlo())
     }
 }
 exports.KurotatoPopupUnlockRoleView = KurotatoPopupUnlockRoleView;
@@ -98,16 +109,16 @@ class SkillInfoItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnStart()
     {
-        var i = {
+        var t = {
             UiText: this.GetText(0),
             ViewType: 0,
             ReportType: 12
         };
-        ControllerHolder_1.ControllerHolder.TermExplanationController.RegisterTextHyperlinkByParam(i)
+        ControllerHolder_1.ControllerHolder.TermExplanationController.RegisterTextHyperlinkByParam(t)
     }
-    Refresh(i, t, e)
+    Refresh(t, i, e)
     {
-        this.GetText(0).SetText(i)
+        this.GetText(0).SetText(t)
     }
 }
 //# sourceMappingURL=KurotatoPopupUnlockRoleView.js.map

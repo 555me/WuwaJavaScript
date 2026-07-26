@@ -28,7 +28,7 @@ class AreaAudio
         };
         this.CWe = (e, t, i, n, r) =>
         {
-            0 === n.DamageData.CalculateType && this.gWe(t.Id) && ControllerHolder_1.ControllerHolder.GameAudioController.IsPlayingBattleMusic && (this.Jje || (this.Jje = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 55, "[BGM] 触发:战斗中首次造成伤害"), ControllerHolder_1.ControllerHolder.GameAudioController.CheckIgnoreByPlotKeep()) || ControllerHolder_1.ControllerHolder.GameAudioController.SetPlayerWwiseState(!0, !0))
+            0 === n.DamageData.CalculateType && this.gWe(t.Id) && ControllerHolder_1.ControllerHolder.GameAudioController.IsPlayingBattleMusic && (this.Jje || (this.Jje = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 56, "[BGM] 触发:战斗中首次造成伤害"), ControllerHolder_1.ControllerHolder.GameAudioController.CheckIgnoreByPlotKeep()) || ControllerHolder_1.ControllerHolder.GameAudioController.SetPlayerWwiseState(!0, !0))
         }
     }
     Init()

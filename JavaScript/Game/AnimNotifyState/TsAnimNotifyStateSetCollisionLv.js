@@ -3,9 +3,9 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
-class TsAnimNotifyStateSetCollisionLv extends UE.KuroAnimNotifyState
+const TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateSetCollisionLv extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -13,7 +13,9 @@ class TsAnimNotifyStateSetCollisionLv extends UE.KuroAnimNotifyState
         this.HitPriority = 0
     }
     Constructor()
-    {}
+    {
+        super.Constructor()
+    }
     K2_NotifyBegin(t, e, s)
     {
         t = t.GetOwner();

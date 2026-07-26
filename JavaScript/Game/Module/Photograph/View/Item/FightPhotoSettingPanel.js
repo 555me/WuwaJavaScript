@@ -5,7 +5,6 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.FightPhotoSettingPanel = void 0;
 const UE = require("ue");
-Info_1 = require("../../../../../Core/Common/Info");
 ConfigManager_1 = require("../../../../Manager/ConfigManager");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 FightPhotoDropDownItem_1 = require("./FightPhotoDropDownItem");
@@ -25,9 +24,9 @@ class FightPhotoSettingPanel extends FightPhotoTabPanelBase_1.FightPhotoTabPanel
     }
     async OnBeforeStartAsync()
     {
-        await this.$D0()
+        await this.Tx0()
     }
-    async $D0()
+    async Tx0()
     {
         var t = ConfigManager_1.ConfigManager.PhotographConfig.GetAllFightPhotoSetupConfig();
         if (t)
@@ -38,30 +37,29 @@ class FightPhotoSettingPanel extends FightPhotoTabPanelBase_1.FightPhotoTabPanel
             o = this.GetItem(2);
             r = this.GetItem(3);
             a = (i.SetUIActive(!0); o.SetUIActive(!0); r.SetUIActive(!0), []);
-            h = 8 === Info_1.Info.PlatformType;
-            for (const n of t) h && !n.IsShowInPS5 || a.push(this.WD0(n.Id, n.UiType, e, i, o, r));
+            for (const h of t) a.push(this.Rx0(h.Id, h.UiType, e, i, o, r));
             await Promise.all(a);
             i.SetUIActive(!1);
             o.SetUIActive(!1);
             r.SetUIActive(!1)
         }
     }
-    async WD0(t, e, i, o, r, a)
+    async Rx0(t, e, i, o, r, a)
     {
         let h = void 0;
         switch (e)
         {
             case 1:
-                var n = LguiUtil_1.LguiUtil.DuplicateActor(o.GetOwner(), i);
-                await (h = new FightPhotoDropDownItem_1.FightPhotoDropDownItem).CreateThenShowByActorAsync(n);
+                var s = LguiUtil_1.LguiUtil.DuplicateActor(o.GetOwner(), i);
+                await (h = new FightPhotoDropDownItem_1.FightPhotoDropDownItem).CreateThenShowByActorAsync(s);
                 break;
             case 0:
-                n = LguiUtil_1.LguiUtil.DuplicateActor(r.GetOwner(), i);
-                await (h = new FightPhotoSliderItem_1.FightPhotoSliderItem).CreateThenShowByActorAsync(n);
+                s = LguiUtil_1.LguiUtil.DuplicateActor(r.GetOwner(), i);
+                await (h = new FightPhotoSliderItem_1.FightPhotoSliderItem).CreateThenShowByActorAsync(s);
                 break;
             case 2:
-                n = LguiUtil_1.LguiUtil.DuplicateActor(a.GetOwner(), i);
-                await (h = new FightPhotoScrollItem_1.FightPhotoScrollItem).CreateThenShowByActorAsync(n)
+                s = LguiUtil_1.LguiUtil.DuplicateActor(a.GetOwner(), i);
+                await (h = new FightPhotoScrollItem_1.FightPhotoScrollItem).CreateThenShowByActorAsync(s)
         }
         h && (h.Initialize(t); this.kKi.set(t, h))
     }

@@ -38,7 +38,7 @@ class SceneItemManipulableDrawState extends SceneItemManipulableBaseState_1.Scen
     }
     OnEnter()
     {
-        this.SceneItem.NeedRemoveControllerId = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 31, "[CharacterManipulateComp] DrawState OnEnter", ["PbDataId";
+        this.SceneItem.NeedRemoveControllerId = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 32, "[CharacterManipulateComp] DrawState OnEnter", ["PbDataId";
 this.SceneItem?.ActorComp?.CreatureData.GetPbDataId()], ["ActivatedOutlet";
 this.SceneItem.ActivatedOutlet?.Valid]);
         this.SceneItem.ActivatedOutlet?.Valid && this.SceneItem.MatchSequence && (this.SceneItem.PlayingMatchSequence = !0; this.SceneItem.PlayMatchSequence(() =>
@@ -82,7 +82,7 @@ this.SceneItem.ActivatedOutlet?.Valid]);
         {
             Loc: s,
             Rot: a
-        } = this.e1v();
+        } = this.mdv();
         let o = s;
         h = a;
         var n;
@@ -104,32 +104,32 @@ this.SceneItem.ActivatedOutlet?.Valid]);
             Rot: h
         }
     }
-    e1v()
+    mdv()
     {
         var t;
-        e = this.t1v();
+        e = this.gdv();
         return e || (e = this.SceneItem.UsingAssistantHoldOffset ? this.SceneItem.ConfigAssistantHoldOffset : this.SceneItem.ConfigHoldOffset; e = (t = Global_1.Global.BaseCharacter.CharacterActorComponent.ActorTransform).TransformPositionNoScale(e); t = UE.KismetMathLibrary.ComposeRotators(this.SceneItem.ConfigHoldRotator, t.Rotator()),
         {
             Loc: e,
-            Rot: this.i1v(t)
+            Rot: this.fdv(t)
         })
     }
-    t1v()
+    gdv()
     {
         var t = Global_1.Global.BaseCharacter?.CharacterActorComponent;
         if (t?.Valid && t.Actor?.Mesh)
         {
             var e = t.Entity.GetComponent(0)?.GetRoleId() ?? 0;
-            if (ManipulateSkillConfig_1.ManipulateSkillConfig.IsMechascoutRole(e)) return e = t.Actor.Mesh.D_GetSocketTransform(SceneItemManipulableDrawState.r1v, 0).GetTranslation();
+            if (ManipulateSkillConfig_1.ManipulateSkillConfig.IsMechascoutRole(e)) return e = t.Actor.Mesh.D_GetSocketTransform(SceneItemManipulableDrawState.Cdv, 0).GetTranslation();
             t = t.ActorTransform;
             t = UE.KismetMathLibrary.ComposeRotators(this.SceneItem.ConfigHoldRotator, t.Rotator()),
             {
                 Loc: e,
-                Rot: this.i1v(t)
+                Rot: this.fdv(t)
             }
         }
     }
-    i1v(t)
+    fdv(t)
     {
         var e = this.SceneItem.Entity.GetComponent(153);
         return e?.Valid ? (e = new UE.Rotator(0, -e.Rotation, 0), UE.KismetMathLibrary.ComposeRotators(e, t)) : t
@@ -148,5 +148,5 @@ this.SceneItem.ActivatedOutlet?.Valid]);
         n = Vector_1.Vector.Create((r ? o?.PortalWorldTransform1 : o?.PortalWorldTransform2).GetLocation());
         l = Vector_1.Vector.Create((r ? o?.PortalWorldTransform1 : o?.PortalWorldTransform2).GetRotation().GetForwardVector()), MathUtils_1.MathUtils.LinePlaneIntersectionOriginNormal(a, Vector_1.Vector.Create(e), n, l, h), h.IsZero() || (i.push(h), i.push(Vector_1.Vector.Create(e))), i
     }
-}(exports.SceneItemManipulableDrawState = SceneItemManipulableDrawState).r1v = FNameUtil_1.FNameUtil.GetDynamicFName("WeaponProp05");
+}(exports.SceneItemManipulableDrawState = SceneItemManipulableDrawState).Cdv = FNameUtil_1.FNameUtil.GetDynamicFName("WeaponProp05");
 //# sourceMappingURL=SceneItemManipulableDrawState.js.map

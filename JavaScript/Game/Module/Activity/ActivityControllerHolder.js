@@ -45,7 +45,9 @@ class ActivityControllerHolder
         this.CyberPunkController = void 0;
         this.MultiMotorController = void 0;
         this.NewbieMainController = void 0;
-        this.SheriffController = void 0
+        this.SheriffController = void 0;
+        this.RoverlikeActivityController = void 0;
+        this.GuQinActivityController = void 0
     }
 }(exports.ActivityControllerHolder = ActivityControllerHolder).ActivitySolarSpeedController = void 0;
 ActivityControllerHolder.DangoAbyssActivityController = void 0;
@@ -89,4 +91,6 @@ ActivityControllerHolder.CyberPunkController = void 0;
 ActivityControllerHolder.MultiMotorController = void 0;
 ActivityControllerHolder.NewbieMainController = void 0;
 ActivityControllerHolder.SheriffController = void 0;
+ActivityControllerHolder.RoverlikeActivityController = void 0;
+ActivityControllerHolder.GuQinActivityController = void 0;
 //# sourceMappingURL=ActivityControllerHolder.js.map

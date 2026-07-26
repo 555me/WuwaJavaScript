@@ -60,7 +60,7 @@ class BossPilingTeamPanel extends UiPanelBase_1.UiPanelBase
             }
             this.RefreshRoleList()
         };
-        this.l$p = e =>
+        this.m$p = e =>
         {
             this.TagChangeRoleSet.add(e)
         }
@@ -87,11 +87,11 @@ this.yXu]]
         for (let e = this.RoleData.length; e < 3; e++) this.RoleData.push(0);
         this.TagData = [...e.SelectedTagBranchIds];
         for (let e = this.RoleData.length; e < 3; e++) this.TagData.push(0);
-        this.RefreshRoleList(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleChangeEnd; this.Ylo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged; this.l$p)
+        this.RefreshRoleList(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleChangeEnd; this.Ylo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged; this.m$p)
     }
     OnBeforeDestroy()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleChangeEnd; this.Ylo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged; this.l$p)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleChangeEnd; this.Ylo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchInGamePlayChanged; this.m$p)
     }
     GetTeamListResult()
     {

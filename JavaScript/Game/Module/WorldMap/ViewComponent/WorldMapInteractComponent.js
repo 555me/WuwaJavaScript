@@ -51,7 +51,7 @@ class WorldMapInteractComponent extends MapComponent_1.MapComponent
         this.GFo = t =>
         {
             var e = Time_1.Time.NowSeconds;
-            this.IsMultiFingerControl || e - this.IFo < MULTI_TOUCH_DELAY_TIME ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 18, "正在进行双指缩放") : this.bFo(t.pointerPosition) ? this.SFo ? (this.SFo = !1; this.NFo()) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapPointerUp, t) : this.SFo = !1
+            this.IsMultiFingerControl || e - this.IFo < MULTI_TOUCH_DELAY_TIME ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 19, "正在进行双指缩放") : this.bFo(t.pointerPosition) ? this.SFo ? (this.SFo = !1; this.NFo()) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapPointerUp, t) : this.SFo = !1
         };
         this.Eqt = (t, e) =>
         {
@@ -123,7 +123,7 @@ class WorldMapInteractComponent extends MapComponent_1.MapComponent
     {
         var t = this.Parent;
         if (void 0 !== t) return t;
-        this.LogError(63, "[地图系统]->二级界面组件没有附加到容器下！")
+        this.LogError(64, "[地图系统]->二级界面组件没有附加到容器下！")
     }
     get BFo()
     {

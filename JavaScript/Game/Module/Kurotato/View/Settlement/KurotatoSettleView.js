@@ -40,16 +40,17 @@ class KurotatoSettleView extends UiViewBase_1.UiViewBase
         this.V_p = void 0;
         this.H_p = !1;
         this.T_p = 0;
-        this.E$p = 0;
+        this.w$p = 0;
         this.f$a = "";
-        this.bB0 = !1;
+        this.Sai = 0;
+        this.uk0 = !1;
         this.OWe = () => new AttributeItem;
         this.t1o = () => new SkillItem;
         this.j_p = () =>
         {
             this.b_c()
         };
-        this.PB0 = () =>
+        this.ck0 = () =>
         {
             this.OWt()
         };
@@ -68,11 +69,11 @@ this.$_p]]
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFirstShare; this.PB0)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFirstShare; this.ck0)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFirstShare; this.PB0)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFirstShare; this.ck0)
     }
     async OnBeforeStartAsync()
     {
@@ -86,8 +87,9 @@ this.Y_p()])
         var t = ModelManager_1.ModelManager.KurotatoModel.GetSettlementData();
         t = 0 < (t?.UnlockRoles?.length ?? 0) || 0 < (t?.UnlockWeapons?.length ?? 0) || 0 < (t?.UnlockItems?.length ?? 0);
         t = (this.T_p = t ? 0 : 1, ModelManager_1.ModelManager.KurotatoModel.GetCurLevelId());
-        t = (this.E$p = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData()?.GetNextLevelId(t) ?? 0; this.f$a = TimeUtil_1.TimeUtil.DateFormat2(new Date(TimeUtil_1.TimeUtil.GetServerTimeStamp())), ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData()?.GetKurotatoLevelData(t));
-        this.bB0 = t?.IsEndless ?? !1
+        e = (this.w$p = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData()?.GetNextLevelId(t) ?? 0; this.f$a = TimeUtil_1.TimeUtil.DateFormat2(new Date(TimeUtil_1.TimeUtil.GetServerTimeStamp())), ModelManager_1.ModelManager.KurotatoModel.GetActivityConfig());
+        e = (this.Sai = e.ShareId, ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData()?.GetKurotatoLevelData(t));
+        this.uk0 = e?.IsEndless ?? !1
     }
     async K_p()
     {
@@ -119,7 +121,7 @@ this.Y_p()])
         this.N_p.SetFunction(() =>
         {
             var t, e;
-            ModelManager_1.ModelManager.KurotatoModel.GetSettlementData()?.IsPass && 0 !== this.E$p ? (t = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData()?.GetKurotatoLevelData(this.E$p)) && ((e = new KurotatoLevelSelectView_1.KurotatoLevelSelectViewData).LevelMode = t.LevelGroup; e.LevelId = this.E$p, UiManager_1.UiManager.OpenView("KurotatoLevelSelectView", e)) : ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoReChallenge(!1)
+            ModelManager_1.ModelManager.KurotatoModel.GetSettlementData()?.IsPass && 0 !== this.w$p ? (t = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData()?.GetKurotatoLevelData(this.w$p)) && ((e = new KurotatoLevelSelectView_1.KurotatoLevelSelectViewData).LevelMode = t.LevelGroup; e.LevelId = this.w$p, UiManager_1.UiManager.OpenView("KurotatoLevelSelectView", e)) : ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoReChallenge(!1)
         })
     }
     OnStart()
@@ -133,7 +135,7 @@ this.Y_p()])
         this.W_p();
         this.cGu();
         this.OWt();
-        this.$0v()
+        this.twv()
     }
     sdC()
     {
@@ -195,27 +197,31 @@ this.Y_p()])
     {
         this.O_p.GetRootItem().SetUIActive(0 === this.T_p);
         this.F_p.GetRootItem().SetUIActive(1 === this.T_p);
-        this.N_p.GetRootItem().SetUIActive(1 === this.T_p && 0 !== this.E$p), ModelManager_1.ModelManager.KurotatoModel.GetSettlementData()?.IsPass && 0 !== this.E$p ? this.N_p.SetLocalTextNew("PrefabTextItem_2819293743_Text") : this.N_p.SetLocalTextNew("Kurotato_finishbutton_back")
+        this.N_p.GetRootItem().SetUIActive(1 === this.T_p && 0 !== this.w$p), ModelManager_1.ModelManager.KurotatoModel.GetSettlementData()?.IsPass && 0 !== this.w$p ? this.N_p.SetLocalTextNew("PrefabTextItem_2819293743_Text") : this.N_p.SetLocalTextNew("Kurotato_finishbutton_back")
     }
     OWt()
     {
-        this.GetButton(1)?.RootUIComp.SetUIActive(this.bB0);
-        this.GetItem(20)?.SetUIActive(!1);
+        var t = ControllerHolder_1.ControllerHolder.ChannelController.CouldShare() && 0 < this.Sai;
+        t = this.uk0 && t;
+        e = t && ModelManager_1.ModelManager.ChannelModel.CouldGetShareReward(this.Sai);
+        this.GetButton(1)?.RootUIComp.SetUIActive(t);
+        this.GetItem(20)?.SetUIActive(e);
         this.GetItem(15).SetUIActive(!1);
         this.GetText(17)?.SetUIActive(!1);
         this.GetText(18)?.SetUIActive(!1);
         this.GetText(19)?.SetUIActive(!1)
     }
-    $0v()
+    twv()
     {
         var t;
-        this.bB0 ? AudioSystem_1.AudioSystem.PostEvent("play_ui_tudou_settlement_start") : (t = ModelManager_1.ModelManager.KurotatoModel.GetSettlementData()?.IsPass ?? !1, AudioSystem_1.AudioSystem.PostEvent(t ? "play_ui_tudou_settlement_success_start" : "play_ui_tudou_settlement_fail_start"))
+        this.uk0 ? AudioSystem_1.AudioSystem.PostEvent("play_ui_tudou_settlement_start") : (t = ModelManager_1.ModelManager.KurotatoModel.GetSettlementData()?.IsPass ?? !1, AudioSystem_1.AudioSystem.PostEvent(t ? "play_ui_tudou_settlement_success_start" : "play_ui_tudou_settlement_fail_start"))
     }
     TJu(t)
     {
+        var e = this.uk0 && 0 < this.Sai && ModelManager_1.ModelManager.ChannelModel.CouldGetShareReward(this.Sai);
         this.GetItem(15)?.SetUIActive(!t);
-        this.GetButton(1)?.RootUIComp.SetUIActive(t);
-        this.GetItem(20)?.SetUIActive(!1);
+        this.GetButton(1)?.RootUIComp.SetUIActive(t && 0 < this.Sai);
+        this.GetItem(20)?.SetUIActive(t && e);
         this.GetButton(4)?.RootUIComp.SetUIActive(t);
         this.GetItem(11)?.SetUIActive(t)
     }
@@ -243,13 +249,14 @@ this.Y_p()])
                 FragmentMemory: void 0,
                 RoleSkinData: void 0,
                 ExternalTexture: await ScreenShotManager_1.ScreenShotManager.TakeFullScreenShotToTextureAsync(),
-                DateText: this.f$a
+                DateText: this.f$a,
+                ShareId: this.Sai
             };
             await UiManager_1.UiManager.OpenViewAsync("PhotoSaveView", t)
         }
         catch (t)
         {
-            t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Kurotato", 71, "打开分享界面异常", t, ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Kurotato", 71, "打开分享界面异常", ["error", t])
+            t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Kurotato", 72, "打开分享界面异常", t, ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Kurotato", 72, "打开分享界面异常", ["error", t])
         }
         finally
         {

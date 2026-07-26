@@ -16,7 +16,7 @@ class CommonQteRingTapItem extends CommonQteItemBase_1.CommonQteItemBase
     {
         super(...arguments);
         this.SPe = void 0;
-        this.HE0 = void 0;
+        this.YE0 = void 0;
         this.Qtt = void 0;
         this.$xt = t =>
         {
@@ -36,10 +36,10 @@ class CommonQteRingTapItem extends CommonQteItemBase_1.CommonQteItemBase
     OnStart()
     {
         super.OnStart();
-        this.HE0 = this.GetButton(0);
+        this.YE0 = this.GetButton(0);
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         this.SPe.BindSequenceCloseEvent(this.$xt);
-        this.HE0?.OnPointDownCallBack.Bind(() =>
+        this.YE0?.OnPointDownCallBack.Bind(() =>
         {
             this.OnInputCallback(this.QteAction, 0)
         });
@@ -48,7 +48,7 @@ class CommonQteRingTapItem extends CommonQteItemBase_1.CommonQteItemBase
     OnBeforeDestroy()
     {
         super.OnBeforeDestroy();
-        this.HE0?.OnPointDownCallBack.Unbind();
+        this.YE0?.OnPointDownCallBack.Unbind();
         this.SPe?.Clear()
     }
     OnRefreshActionUi(t)
@@ -66,7 +66,7 @@ class CommonQteRingTapItem extends CommonQteItemBase_1.CommonQteItemBase
     OnPlayQteStart()
     {
         this.SetUiActive(!0);
-        this.SPe?.PlayLevelSequenceByName("Start")
+        this.SPe?.PlayLevelSequenceByName("Start"), !this.IsMobile && this.IsQteInteractive && this.Qtt?.Show()
     }
     OnInputPress()
     {

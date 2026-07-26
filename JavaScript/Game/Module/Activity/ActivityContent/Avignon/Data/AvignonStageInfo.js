@@ -83,7 +83,7 @@ class AvignonStageInfo
     {
         var t, r;
         n = this.TaskMap.get(e.s5n);
-        n ? (t = n.IsFinished; n.Current = e.lMs; n.Target = e.j6n; n.Status = ActivityCommonDefine_1.taskStateResolver[e.H6n]; r = n.IsFinished, !t && r && this.Fja(n.TaskId)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 71, "[AvignonActivity] 活动Task不存在", ["StageId";
+        n ? (t = n.IsFinished; n.Current = e.lMs; n.Target = e.j6n; n.Status = ActivityCommonDefine_1.taskStateResolver[e.H6n]; r = n.IsFinished, !t && r && this.Fja(n.TaskId)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 72, "[AvignonActivity] 活动Task不存在", ["StageId";
 this.StageId], ["TaskId", e.s5n])
     }
     SetTaskRewardGot(e)

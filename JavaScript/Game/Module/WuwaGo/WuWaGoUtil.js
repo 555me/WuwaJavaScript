@@ -69,11 +69,11 @@ class WuWaGoUtil
     }
     static ConvertWorldPositionToCoordinate(t, o, a)
     {
-        return t.InverseTransformPosition(o, WuWaGoUtil.uw0), WuWaGoUtil.ConvertLocalPositionToCoordinate(WuWaGoUtil.uw0, a)
+        return t.InverseTransformPosition(o, WuWaGoUtil.Hw0), WuWaGoUtil.ConvertLocalPositionToCoordinate(WuWaGoUtil.Hw0, a)
     }
     static ConvertWorldPositionToGridCoordinate(t, o, a)
     {
-        return t.InverseTransformPosition(o, WuWaGoUtil.uw0), WuWaGoUtil.ConvertLocalPositionToGridCoordinate(WuWaGoUtil.uw0, a)
+        return t.InverseTransformPosition(o, WuWaGoUtil.Hw0), WuWaGoUtil.ConvertLocalPositionToGridCoordinate(WuWaGoUtil.Hw0, a)
     }
     static RoundIfNotInteger(t)
     {
@@ -181,12 +181,12 @@ class WuWaGoUtil
     static ResetRoleRootMotionState(t, o)
     {
         var a;
-        t && (t.SetAnimRootMotionTranslationScale(1), (a = t.GetAnimInstance())?.IsValid() && a.SetRootMotionMode(1), (a = t.CharacterMovement)?.IsValid()) && (a.Velocity = Vector_1.Vector.ZeroVector; 5 === a.MovementMode) && (a.SetMovementMode(1, 0), Log_1.Log.CheckInfo()) && Log_1.Log.Info("WuWaGo", 18, o + ": 重置RootMotion移动模式", ["roleId", t.Id])
+        t && (t.SetAnimRootMotionTranslationScale(1), (a = t.GetAnimInstance())?.IsValid() && a.SetRootMotionMode(1), (a = t.CharacterMovement)?.IsValid()) && (a.Velocity = Vector_1.Vector.ZeroVector; 5 === a.MovementMode) && (a.SetMovementMode(1, 0), Log_1.Log.CheckInfo()) && Log_1.Log.Info("WuWaGo", 19, o + ": 重置RootMotion移动模式", ["roleId", t.Id])
     }
     static ComputeFaceTowardsRotations(t, o, a, e, i)
     {
         t = t.GetWorldLocation();
-        t && (WuWaGoUtil.Fx0.Set(o.X, o.Y, t.Z); o = UE.KismetMathLibrary.D_FindLookAtRotation(t, WuWaGoUtil.Fx0.ToUeVector()); e.Set(o.Pitch, o.Yaw, o.Roll), WuWaGoUtil.ConvertRotatorConfigToLocal(a,
+        t && (WuWaGoUtil.SB0.Set(o.X, o.Y, t.Z); o = UE.KismetMathLibrary.D_FindLookAtRotation(t, WuWaGoUtil.SB0.ToUeVector()); e.Set(o.Pitch, o.Yaw, o.Roll), WuWaGoUtil.ConvertRotatorConfigToLocal(a,
         {
             X: o.Roll,
             Y: o.Pitch,
@@ -199,26 +199,26 @@ class WuWaGoUtil
         {
             var a = t.GetAnimInstance();
             if (a) return a;
-            Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, o + ": AnimInstance 为空", ["actor";
+            Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, o + ": AnimInstance 为空", ["actor";
 t.GetActorName()])
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, o + ": role 为空")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, o + ": role 为空")
     }
-}(exports.WuWaGoUtil = WuWaGoUtil).Fx0 = Vector_1.Vector.Create();
-WuWaGoUtil.uw0 = Vector_1.Vector.Create();
+}(exports.WuWaGoUtil = WuWaGoUtil).SB0 = Vector_1.Vector.Create();
+WuWaGoUtil.Hw0 = Vector_1.Vector.Create();
 class WuWaGoMontagePlayer
 {
     constructor(t, o, a)
     {
         this.rRe = t;
         this.H4f = o;
-        this.Qd0 = a;
+        this.tm0 = a;
         this.PausedByTimeStop = !1;
         this.mCa = new CustomPromise_1.CustomPromise;
         this.TDe = void 0;
-        this.HDv = void 0;
-        this.od0 = !1;
-        this.Xd0 = (t, o) =>
+        this.SKv = void 0;
+        this.ud0 = !1;
+        this.im0 = (t, o) =>
         {
             t === this.H4f && this.$ne()
         };
@@ -226,18 +226,18 @@ class WuWaGoMontagePlayer
         {
             t === this.H4f && this.$ne()
         };
-        this.ad0 = () =>
+        this.md0 = () =>
         {
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 18, "Montage 超时兜底触发", ["montage";
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 19, "Montage 超时兜底触发", ["montage";
 this.H4f.GetName()]);
             this.$ne()
         }
     }
     async Play()
     {
-        var t = this.rRe.Montage_Play(this.H4f; this.vJ0());
-        t <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "Montage_Play 返回长度<=0，未播放", ["montage";
-this.H4f.GetName()]) : (1 === this.Qd0 && this.rRe.OnMontageBlendingOut.Add(this.Xd0); this.rRe.OnMontageEnded.Add(this.Kue); t = Math.max(0, 1e3 * t + ONE_SHOT_TIMEOUT_BUFFER_MS); this.TDe = TimerSystem_1.TimerSystem.Delay(this.ad0, t); this.HDv = WuWaGoTimeStop_1.WuWaGoTimeStop.Register(this), await this.mCa.Promise)
+        var t = this.rRe.Montage_Play(this.H4f; this.oZ0());
+        t <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "Montage_Play 返回长度<=0，未播放", ["montage";
+this.H4f.GetName()]) : (1 === this.tm0 && this.rRe.OnMontageBlendingOut.Add(this.im0); this.rRe.OnMontageEnded.Add(this.Kue); t = Math.max(0, 1e3 * t + ONE_SHOT_TIMEOUT_BUFFER_MS); this.TDe = TimerSystem_1.TimerSystem.Delay(this.md0, t); this.SKv = WuWaGoTimeStop_1.WuWaGoTimeStop.Register(this), await this.mCa.Promise)
     }
     PauseByTimeStop()
     {
@@ -251,13 +251,13 @@ this.H4f.GetName()]) : (1 === this.Qd0 && this.rRe.OnMontageBlendingOut.Add(this
     {
         this.$ne()
     }
-    vJ0()
+    oZ0()
     {
         return WuWaGoUtil.GetMontagePlayRate()
     }
     $ne()
     {
-        this.od0 || (this.od0 = !0; this.HDv?.(); this.HDv = void 0; this.rRe.OnMontageBlendingOut.Remove(this.Xd0); this.rRe.OnMontageEnded.Remove(this.Kue); this.TDe?.Valid() && TimerSystem_1.TimerSystem.Remove(this.TDe); this.mCa.SetResult())
+        this.ud0 || (this.ud0 = !0; this.SKv?.(); this.SKv = void 0; this.rRe.OnMontageBlendingOut.Remove(this.im0); this.rRe.OnMontageEnded.Remove(this.Kue); this.TDe?.Valid() && TimerSystem_1.TimerSystem.Remove(this.TDe); this.mCa.SetResult())
     }
 }
 //# sourceMappingURL=WuWaGoUtil.js.map

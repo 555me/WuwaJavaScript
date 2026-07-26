@@ -103,7 +103,7 @@ this.OnClickSwitch]]
     }
     async OnBeforeStartAsync()
     {
-        this.d1o = this.OpenParam, void 0 === this.d1o ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleViewAgent为空", ["界面名称", "RoleElementView"]) : (this.dVi = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor(); this.kGe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1); this.sGe), await this.RefreshAsync(), RoleController_1.RoleController.PlayRoleMontage(20))
+        this.d1o = this.OpenParam, void 0 === this.d1o ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 59, "RoleViewAgent为空", ["界面名称", "RoleElementView"]) : (this.dVi = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor(); this.kGe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1); this.sGe), await this.RefreshAsync(), RoleController_1.RoleController.PlayRoleMontage(20))
     }
     async RefreshAsync()
     {
@@ -219,7 +219,7 @@ this.OnClickSwitch]]
             }
             catch (e)
             {
-                Log_1.Log.CheckError() && Log_1.Log.Error("Role", 49, "给角色属性切换预览特效寻找坐标参考case点失败，中断后续流程")
+                Log_1.Log.CheckError() && Log_1.Log.Error("Role", 50, "给角色属性切换预览特效寻找坐标参考case点失败，中断后续流程")
             }
         }
     }

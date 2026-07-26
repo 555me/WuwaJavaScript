@@ -79,7 +79,7 @@ class TrapDefenseBuildingTypeData
     UpdateItemData(e; t = !0)
     {
         var i = ModelManager_1.ModelManager.TrapDefenseModel.DecomposeMachineId(e);
-        this.DataMap.has(i.DataType) ? (i = this.DataMap.get(i.DataType), t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TrapDefenseOnDevelopUpdate, i)) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 77, "机关养成更新无效", ["ID", e])
+        this.DataMap.has(i.DataType) ? (i = this.DataMap.get(i.DataType), t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TrapDefenseOnDevelopUpdate, i)) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 78, "机关养成更新无效", ["ID", e])
     }
     SortList()
     {
@@ -242,9 +242,9 @@ this.qJc.VideoPath]
                             };
                             this.fXu.push(n)
                         }
-                        else Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 77, "缺少属性字段配置", ["属性ID", _])
+                        else Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 78, "缺少属性字段配置", ["属性ID", _])
                     }
-                else Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 77, "无法获得Buff模板", ["机关ID";
+                else Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 78, "无法获得Buff模板", ["机关ID";
 this.Id], ["模板ID", u.TemplateId])
             }
         else
@@ -268,10 +268,10 @@ this.Id], ["模板ID", u.TemplateId])
                             };
                             this.fXu.push(l)
                         }
-                    else Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 77, "属性值Map未找到键", ["AttrID", g]);
-                    else Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 77, "数据库未找到属性键", ["AttrID", g])
+                    else Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 78, "属性值Map未找到键", ["AttrID", g]);
+                    else Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 78, "数据库未找到属性键", ["AttrID", g])
                 }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 77, "无法读取辅助机属性", ["AttrID";
+            else Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 78, "无法读取辅助机属性", ["AttrID";
 this.Id])
         }
         return this.fXu

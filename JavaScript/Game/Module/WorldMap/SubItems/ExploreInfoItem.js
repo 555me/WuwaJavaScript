@@ -119,7 +119,7 @@ class ExploreInfoItem extends UiPanelBase_1.UiPanelBase
                     }
             }
         };
-        this.Mgv = () =>
+        this.kvv = () =>
         {
             var t = MapNoteById_1.configMapNoteById.GetConfig(21);
             if (t && this.YYa(t) && this.nWC(t))
@@ -145,7 +145,7 @@ class ExploreInfoItem extends UiPanelBase_1.UiPanelBase
                 }
             }
         };
-        this.CD0 = () => this.t9f(22, MingSuDefine_1.MENGZHOU_POOL_CONFIG_ID);
+        this.zD0 = () => this.t9f(22, MingSuDefine_1.MENGZHOU_POOL_CONFIG_ID);
         this.t9f = (t, e) =>
         {
             var i = MapNoteById_1.configMapNoteById.GetConfig(t);
@@ -266,7 +266,7 @@ class ExploreInfoItem extends UiPanelBase_1.UiPanelBase
                         {
                             var t;
                             e = ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest().Id;
-                            e === i && void 0 !== (t = ModelManager_1.ModelManager.QuestNewModel.TryGetMapMarkIdByQuestId(e)) && (this.WorldMapUiEntity.QuickNavigateComponent.NavigateTo(t, 12, !0), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Quest", 37, "选中鸣域等阶升级任务", ["QuestId", e], ["MarkID", t])
+                            e === i && void 0 !== (t = ModelManager_1.ModelManager.QuestNewModel.TryGetMapMarkIdByQuestId(e)) && (this.WorldMapUiEntity.QuickNavigateComponent.NavigateTo(t, 12, !0), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Quest", 38, "选中鸣域等阶升级任务", ["QuestId", e], ["MarkID", t])
                         };
                         ModelManager_1.ModelManager.QuestNewModel.IsTrackingQuest(i) ? e() : QuestController_1.QuestNewController.RequestTrackQuest(i, !0, 2, 0, e)
                     },
@@ -274,7 +274,7 @@ class ExploreInfoItem extends UiPanelBase_1.UiPanelBase
                 } : void 0
             }
         };
-        this.FI0 = () =>
+        this.KI0 = () =>
         {
             var t = ModelManager_1.ModelManager.SheriffModel.GetTodoCount();
             if (void 0 !== t && 0 !== t)
@@ -400,9 +400,9 @@ this.i9f;
 this.r9f;
 this.oWC;
 this.sWC;
-this.FI0;
-this.Mgv;
-this.CD0]
+this.KI0;
+this.kvv;
+this.zD0]
     }
     D2l(t)
     {

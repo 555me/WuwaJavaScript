@@ -133,8 +133,8 @@ this.Vgt]]
     }
     GetEditProxyFromOpenParam(i)
     {
-        if (i) return i instanceof TouchUiEditProxy_1.TouchUiEditProxy ? i : ([i] = i, i ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("TouchUiEdit", 95, "通过Menu打开CommonTouchUiEditView", ["functionId", i.FunctionId]), TouchUiEditController_1.TouchUiEditController.CreateProxyForFunction(i.FunctionId)) : void 0);
-        Log_1.Log.CheckError() && Log_1.Log.Error("TouchUiEdit", 74, "打开CommonTouchUiEditView时未指定OpenParam")
+        if (i) return i instanceof TouchUiEditProxy_1.TouchUiEditProxy ? i : ([i] = i, i ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("TouchUiEdit", 96, "通过Menu打开CommonTouchUiEditView", ["functionId", i.FunctionId]), TouchUiEditController_1.TouchUiEditController.CreateProxyForFunction(i.FunctionId)) : void 0);
+        Log_1.Log.CheckError() && Log_1.Log.Error("TouchUiEdit", 75, "打开CommonTouchUiEditView时未指定OpenParam")
     }
     async OnBeforeStartAsync()
     {

@@ -49,7 +49,7 @@ class StepProgressBarController extends StepControllerBase_1.StepControllerBase
                             return
                     }
                     var o = LevelGamePlayUtils_1.LevelGamePlayUtils.GetVarValue(t.ProgressBar.ProgressCalculate.VarRight, s);
-                    "number" != typeof o || void 0 === e || 0 === o ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("BehaviorTree", 72, "任务节点标题进度条参数错误", ["left", e], ["right", o]) : (s = LevelGeneralController_1.LevelGeneralController.CheckConditionNew(r, void 0, s); this.Aku(i && s, e / o))
+                    "number" != typeof o || void 0 === e || 0 === o ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("BehaviorTree", 73, "任务节点标题进度条参数错误", ["left", e], ["right", o]) : (s = LevelGeneralController_1.LevelGeneralController.CheckConditionNew(r, void 0, s); this.Aku(i && s, e / o))
                 }
             }
             else this.Aku(!1, 0)

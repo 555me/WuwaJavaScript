@@ -103,7 +103,7 @@ class MultiSkillData
     }
     V5_(t)
     {
-        this.pjp(t), 0 < t.StartTime && (t.StartTimerHandle = TimerSystem_1.FlowTimeTimerSystem.Delay(() =>
+        this.Ejp(t), 0 < t.StartTime && (t.StartTimerHandle = TimerSystem_1.FlowTimeTimerSystem.Delay(() =>
         {
             t.MultiSkillStartStamp = 0;
             this.Lzo(t);
@@ -116,7 +116,7 @@ class MultiSkillData
             t.StopTimerHandle = void 0
         }, t.StopTime * TimeUtil_1.TimeUtil.InverseMillisecond))
     }
-    pjp(t)
+    Ejp(t)
     {
         var i = t.StartTimerHandle;
         i = (i && (TimerSystem_1.FlowTimeTimerSystem.Remove(i); t.StartTimerHandle = void 0), t.StopTimerHandle);
@@ -131,7 +131,7 @@ this.VisionEntityId]);
         t.MultiSkillStartStamp = 0;
         t.MultiSkillStopStamp = 0;
         this.Tzo(t);
-        this.pjp(t)
+        this.Ejp(t)
     }
     ResetMultiSkills(t; i = !1)
     {

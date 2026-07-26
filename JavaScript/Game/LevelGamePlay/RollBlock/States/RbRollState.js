@@ -34,7 +34,7 @@ class RbRollState extends RbBaseMoveState_1.RbBaseMoveState
     }
     Enter(t)
     {
-        (0, RollBlockDefind_1.isRbBlockRollState)(t) ? (this.StateName = 0; this.Info = t; this.Owner.AvailableInputDirs = [], void 0 !== (t = this.Info?.Nfu) && (this.fSm = this.Owner.PbDirToVector(t)); this.gSm = 0; this.vSm = this.Owner.Transform; this.GameplaySetting = ControllerHolder_1.ControllerHolder.RollBlockController.GameplaySetting; this.pSm = Vector_1.Vector.Create(this.fSm); this.pSm.CrossProductEqual(Vector_1.Vector.Create(0, 0, 1)); this.CSm = this.Owner.CalculateRotationCenter(RollBlockDefind_1.RB_HALF_HEIGHT; this.fSm); this.IsFinishedInternal = !1; this.OHg = this.Owner.IsMainController ? this.GameplaySetting.BlockRollTime : this.GameplaySetting.VisionBlockRollTime) : Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 31, "RbIdleState Enter without MovingState info")
+        (0, RollBlockDefind_1.isRbBlockRollState)(t) ? (this.StateName = 0; this.Info = t; this.Owner.AvailableInputDirs = [], void 0 !== (t = this.Info?.Nfu) && (this.fSm = this.Owner.PbDirToVector(t)); this.gSm = 0; this.vSm = this.Owner.Transform; this.GameplaySetting = ControllerHolder_1.ControllerHolder.RollBlockController.GameplaySetting; this.pSm = Vector_1.Vector.Create(this.fSm); this.pSm.CrossProductEqual(Vector_1.Vector.Create(0, 0, 1)); this.CSm = this.Owner.CalculateRotationCenter(RollBlockDefind_1.RB_HALF_HEIGHT; this.fSm); this.IsFinishedInternal = !1; this.OHg = this.Owner.IsMainController ? this.GameplaySetting.BlockRollTime : this.GameplaySetting.VisionBlockRollTime) : Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "RbIdleState Enter without MovingState info")
     }
     Update(t)
     {

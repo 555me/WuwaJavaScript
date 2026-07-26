@@ -10,6 +10,7 @@ UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 GenericLayout_1 = require("../../../Util/Layout/GenericLayout");
 LguiUtil_1 = require("../../../Util/LguiUtil");
+ActivityFunPlayDefine_1 = require("./ActivityFunPlayDefine");
 class ActivityFunPlayPages extends UiPanelBase_1.UiPanelBase
 {
     constructor()
@@ -33,12 +34,12 @@ class ActivityFunPlayPages extends UiPanelBase_1.UiPanelBase
         {
             var i;
             s = ModelManager_1.ModelManager.ActivityFunPlayModel.GetCurrentChallengeData();
-            s && (i = s.GetSharpComments(); this.Esd(t, i.length); i = i[t]; this.vsd = i.CommentId; this.SetTextureByPath(i.RoleHeadPath; this.GetTexture(7)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), i.RoleName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), i.Comment), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), i.TimeTxt; s.GetFinishTime()); this.SetTextureByPath(i.PhotoPath; this.GetTexture(12)))
+            s && (i = s.GetSharpComments(); this.Esd(t, i.length); i = i[t]; this.vsd = i.CommentId; this.SetTextureByPath(i.RoleHeadPath; this.GetTexture(7)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), i.RoleName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), i.Comment), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), i.TimeTxt; s.GetFinishTime()); this.SetTextureByPath(i.PhotoPath; this.GetTexture(12)); this.fYv(i))
         }
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[11, UE.UIHorizontalLayout], [0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIButtonComponent], [4, UE.UIButtonComponent], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UITexture], [8, UE.UIText], [9, UE.UIText], [10, UE.UIText], [12, UE.UITexture], [13, UE.UIItem]];
+        this.ComponentRegisterInfos = [[11, UE.UIHorizontalLayout], [0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIButtonComponent], [4, UE.UIButtonComponent], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UITexture], [8, UE.UIText], [9, UE.UIText], [10, UE.UIText], [12, UE.UITexture], [13, UE.UIItem], [14, UE.UIItem], [15, UE.UIItem]];
         this.BtnBindInfo = [[3;
 this.rHt], [4;
 this.nHt]]
@@ -58,7 +59,7 @@ this.nHt]]
         {
             const e = i.GetSharpComments();
             var s = e.length <= 0;
-            if (this.GetItem(1).SetUIActive(!s); this.GetItem(5).SetUIActive(s); this.GetItem(6).SetUIActive(!s); this.GetText(10).SetUIActive(!s); this.GetItem(13).SetUIActive(s), s) LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), "Activity_105900001_Lock");
+            if (this.GetItem(1).SetUIActive(!s); this.GetItem(5).SetUIActive(s); this.GetItem(6).SetUIActive(!s); this.GetText(10).SetUIActive(!s); this.GetItem(13).SetUIActive(s); this.fYv(void 0), s) LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), "Activity_105900001_Lock");
             else
             {
                 const e = i.GetSharpComments();
@@ -74,6 +75,13 @@ this.nHt]]
         {
             this.tPe?.SelectGridProxy(this.psd, !0)
         })
+    }
+    fYv(t)
+    {
+        var i = t?.VarState === ActivityFunPlayDefine_1.FUN_PLAY_VAR_STATE_ABNORMAL;
+        t = t?.VarState === ActivityFunPlayDefine_1.FUN_PLAY_VAR_STATE_NORMAL;
+        this.GetItem(14).SetUIActive(i);
+        this.GetItem(15).SetUIActive(t)
     }
     Esd(t, i)
     {

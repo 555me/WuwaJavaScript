@@ -36,7 +36,7 @@ class EntityHandleCallbackPair
             }
             catch (t)
             {
-                t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Preload", 60, "预加载实体:加载回调异常", t, ["result", s]) : Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 60, "预加载实体:加载回调异常", ["result", s])
+                t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Preload", 61, "预加载实体:加载回调异常", t, ["result", s]) : Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 61, "预加载实体:加载回调异常", ["result", s])
             }
         })
     }

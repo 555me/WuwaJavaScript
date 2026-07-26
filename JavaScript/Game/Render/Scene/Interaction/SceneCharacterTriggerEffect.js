@@ -66,17 +66,17 @@ class SceneCharacterTriggerEffect
     }
     Start(t)
     {
-        t && (this.Owner = t; this.IsReady = !0; this.VelocityHistory.Initialize(12), Log_1.Log.CheckInfo()) && Log_1.Log.Info("RenderEffect", 83, "TriggerEffect Start", ["Owner";
+        t && (this.Owner = t; this.IsReady = !0; this.VelocityHistory.Initialize(12), Log_1.Log.CheckInfo()) && Log_1.Log.Info("RenderEffect", 84, "TriggerEffect Start", ["Owner";
 t.GetName()])
     }
     Enable()
     {
-        this.IsReady && (this.OwnerStateComponent = this.Owner.CharacterActorComponent?.Entity?.GetComponent(190); this.IsEnabled = !0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("RenderEffect", 83, "TriggerEffect Enabled", ["Owner";
+        this.IsReady && (this.OwnerStateComponent = this.Owner.CharacterActorComponent?.Entity?.GetComponent(190); this.IsEnabled = !0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("RenderEffect", 84, "TriggerEffect Enabled", ["Owner";
 this.Owner.GetName()])
     }
     Disable()
     {
-        this.IsEnabled && (EffectSystem_1.EffectSystem.IsValid(this.BushEffectHandle) && (EffectSystem_1.EffectSystem.StopEffectById(this.BushEffectHandle, "[SceneCharacterTriggerEffect.Disable]", !0); this.BushEffectHandle = 0); this.IsEnabled = !1, Log_1.Log.CheckInfo()) && Log_1.Log.Info("RenderEffect", 83, "TriggerEffect Disabled", ["Owner";
+        this.IsEnabled && (EffectSystem_1.EffectSystem.IsValid(this.BushEffectHandle) && (EffectSystem_1.EffectSystem.StopEffectById(this.BushEffectHandle, "[SceneCharacterTriggerEffect.Disable]", !0); this.BushEffectHandle = 0); this.IsEnabled = !1, Log_1.Log.CheckInfo()) && Log_1.Log.Info("RenderEffect", 84, "TriggerEffect Disabled", ["Owner";
 this.Owner.GetName()])
     }
     Tick()
@@ -90,13 +90,13 @@ this.Owner.GetName()])
         var e = this.Owner.CharacterActorComponent?.Entity?.GetComponent(193);
         return e && (t = e.GravityDirect), 500 < this.VelocityHistory.GetMaxVelocityDirection(t)
     }
-    IXp()
+    bXp()
     {
         return 0 < UE.KismetSystemLibrary.GetConsoleVariableIntValue(CVAR_ENABLE_BUSH_INTERACTION_EFFECT)
     }
     wYc()
     {
-        if (this.IsReady && this.IXp() && this.Data && this.CacheData)
+        if (this.IsReady && this.bXp() && this.Data && this.CacheData)
         {
             if (this.Data.bHideOnBush)
             {
@@ -178,7 +178,7 @@ this.Data.BushIEParam.SpawnBoxOffset])), EffectSystem_1.EffectSystem.SetEffectPa
     }
     LYc()
     {
-        if (this.IsReady && this.IXp() && this.Data && this.CacheData && !this.Data.OverlapTriggerMesh && this.CacheData.OverlapTriggerMesh && 0 <= this.CacheData.BushIEParam.TreeEffectTypeIndex && 2 === this.CacheData.OverlapTriggerParam0.X)
+        if (this.IsReady && this.bXp() && this.Data && this.CacheData && !this.Data.OverlapTriggerMesh && this.CacheData.OverlapTriggerMesh && 0 <= this.CacheData.BushIEParam.TreeEffectTypeIndex && 2 === this.CacheData.OverlapTriggerParam0.X)
         {
             var h = new UE.VectorDouble(this.Owner.D_K2_GetActorLocation().X; this.Owner.D_K2_GetActorLocation().Y; this.Owner.D_K2_GetActorLocation().Z);
             h = (this.EmptyUeTransform.SetLocation(h); this.EmptyUeTransform.SetRotation(this.CurrentVelocity.ToOrientationQuat()); this.Owner.CharacterActorComponent?.Entity?.GetComponent(193));
@@ -202,7 +202,7 @@ this.CacheData.BushIEParam.SpawnSizeScale]), h.UserParameterFloat.push([FNameUti
 this.CacheData.BushIEParam.UVIndexBegin]), h.UserParameterFloat.push([FNameUtil_1.FNameUtil.GetDynamicFName("UVIndexEnd");
 this.CacheData.BushIEParam.UVIndexEnd]), h.UserParameterVector.push([FNameUtil_1.FNameUtil.GetDynamicFName("SpawnBoxExtent");
 this.CacheData.BushIEParam.SpawnBoxExtent]), h.UserParameterVector.push([FNameUtil_1.FNameUtil.GetDynamicFName("SpawnBoxOffset");
-this.CacheData.BushIEParam.SpawnBoxOffset]), EffectSystem_1.EffectSystem.SetEffectParameterNiagara(e, h), Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 83, "SoarEffect DebugMessage", ["UVIndexBegin";
+this.CacheData.BushIEParam.SpawnBoxOffset]), EffectSystem_1.EffectSystem.SetEffectParameterNiagara(e, h), Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 84, "SoarEffect DebugMessage", ["UVIndexBegin";
 this.CacheData.BushIEParam.UVIndexBegin], ["UVIndexEnd";
 this.CacheData.BushIEParam.UVIndexEnd], ["SoaringScale";
 this.CacheData.BushIEParam.SoaringSpawnSizeScale], ["SoaringCountScale";

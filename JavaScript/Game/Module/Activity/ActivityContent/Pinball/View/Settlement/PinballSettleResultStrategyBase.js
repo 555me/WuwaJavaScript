@@ -26,7 +26,7 @@ class PinballSettleResultStrategyBase
                 for (const r of this.Context.GetOpenParam().Roles.keys()) e.push(r);
             PinballBattleSubController_1.PinballBattleSubController.RequestEnterInst(t, e)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "星弹奇游关卡配置不存在", ["LevelId", t])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 88, "星弹奇游关卡配置不存在", ["LevelId", t])
     }
     OpenFormationView()
     {

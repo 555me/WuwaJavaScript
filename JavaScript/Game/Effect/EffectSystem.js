@@ -285,11 +285,11 @@ class EffectSystem
     }
     static EnableNiagaraDownSampling()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 36, "Enable Niagara Down Sampling"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Kuro.Niagara.SystemSimulation.TickOptimizeEnable 1")
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 37, "Enable Niagara Down Sampling"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Kuro.Niagara.SystemSimulation.TickOptimizeEnable 1")
     }
     static DisableNiagaraDownSampling()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 36, "Disable Niagara Down Sampling"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Kuro.Niagara.SystemSimulation.TickOptimizeEnable 0")
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 37, "Disable Niagara Down Sampling"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Kuro.Niagara.SystemSimulation.TickOptimizeEnable 0")
     }
     static SetEffectQualityLevel(t, i)
     {

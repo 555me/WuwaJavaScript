@@ -24,13 +24,13 @@ class WuWaGoRoleController extends ExecutableUnitBase_1.ExecutableUnitBase
         this.GameMode = e;
         this.Attack = void 0;
         this.Hurt = void 0;
-        this.Id0 = Vector_1.Vector.Create();
-        this.Td0 = Vector_1.Vector.Create();
-        this.HB0 = void 0;
-        this.ok0 = void 0;
-        this.nk0 = (t, i, e) =>
+        this.Ad0 = Vector_1.Vector.Create();
+        this.Ud0 = Vector_1.Vector.Create();
+        this.Ik0 = void 0;
+        this.Ok0 = void 0;
+        this.Fk0 = (t, i, e) =>
         {
-            this.sk0(e, i)
+            this.Nk0(e, i)
         };
         this.Attack = new AttackCapability_1.AttackCapability(t);
         this.Hurt = new HurtCapability_1.HurtCapability(t)
@@ -63,13 +63,13 @@ class WuWaGoRoleController extends ExecutableUnitBase_1.ExecutableUnitBase
     }
     OnCreate()
     {
-        return this.Role.AddStandGridChangedListener(this.nk0);
-        this.sk0(), !0
+        return this.Role.AddStandGridChangedListener(this.Fk0);
+        this.Nk0(), !0
     }
     OnDestroy()
     {
-        this.Role.RemoveStandGridChangedListener(this.nk0);
-        this.ak0()
+        this.Role.RemoveStandGridChangedListener(this.Fk0);
+        this.Vk0()
     }
     ShouldInterrupt()
     {
@@ -78,22 +78,22 @@ class WuWaGoRoleController extends ExecutableUnitBase_1.ExecutableUnitBase
     }
     async TryAttackForward()
     {
-        return this.Role.IsMonster ? this.TryAttackOnGrid(this.jDv(), !1) : this.TryAttackOnGrid(this.FindRoleFrontGrid(this.Role))
+        return this.Role.IsMonster ? this.TryAttackOnGrid(this.MKv(), !1) : this.TryAttackOnGrid(this.FindRoleFrontGrid(this.Role))
     }
     async TryAttackOnGrid(t; i = !0)
     {
         if (!t) return !1;
         var e = ModelManager_1.ModelManager.WuWaGoModel?.GetGridById(this.Role.StandGridId);
         if (!e) return !1;
-        if (i && !e.IsBidirectionalLinkedTo(t)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "TryAttackOnGrid：自身与目标未双向连通，攻击被拒绝", ["attackerId";
+        if (i && !e.IsBidirectionalLinkedTo(t)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "TryAttackOnGrid：自身与目标未双向连通，攻击被拒绝", ["attackerId";
 this.Role.Id], ["attackerCoordinate";
 this.Role.Coordinate.ToString()], ["targetCoordinate", t.Coordinate.ToString()]), !1;
         i = this.GetHostileRoleOnGrid(t);
         if (!i) return !1;
         e = this.GameMode.GetRoleController(i.Id);
-        if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "TryAttackOnGrid：目标 Controller 未注册", ["attackerId";
+        if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "TryAttackOnGrid：目标 Controller 未注册", ["attackerId";
 this.Role.Id], ["targetId", i.Id]), !1;
-        if (!this.CanAttackTarget(i)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "TryAttackOnGrid：从正面攻击怪物被拒绝", ["attackerId";
+        if (!this.CanAttackTarget(i)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "TryAttackOnGrid：从正面攻击怪物被拒绝", ["attackerId";
 this.Role.Id], ["targetId", i.Id]), !1;
         await this.OnBeforeAttack(t);
         i = this.Attack.Attack();
@@ -129,14 +129,14 @@ this.Role.Id], ["targetId", i.Id]), !1;
                 var a = r.GetGridById(t.StandGridId);
                 if (a && 0 !== a.LinkedDirections.length)
                 {
-                    t.Rotator.Quaternion().RotateVector(Vector_1.Vector.ForwardVectorProxy; this.Id0);
+                    t.Rotator.Quaternion().RotateVector(Vector_1.Vector.ForwardVectorProxy; this.Ad0);
                     let i = a;
                     for (let t = 0; t < e; t++)
                     {
-                        var o = this.wd0(i);
+                        var o = this.Bd0(i);
                         if (!o) return;
-                        i.Coordinate.Addition(o; this.Td0);
-                        o = r.GetGrid(this.Td0);
+                        i.Coordinate.Addition(o; this.Ud0);
+                        o = r.GetGrid(this.Ud0);
                         if (!o || !i.IsBidirectionalLinkedTo(o)) return;
                         i = o
                     }
@@ -145,21 +145,21 @@ this.Role.Id], ["targetId", i.Id]), !1;
             }
         }
     }
-    jDv()
+    MKv()
     {
-        var t = this.$Dv();
+        var t = this.EKv();
         return this.GetHostileRoleOnGrid(t) ? t : void 0
     }
-    $Dv()
+    EKv()
     {
         var t = ModelManager_1.ModelManager.WuWaGoModel;
         i = t?.GetGridById(this.Role.StandGridId);
-        if (t && i && (this.Role.Rotator.Quaternion().RotateVector(Vector_1.Vector.ForwardVectorProxy; this.Id0), WuWaGoUtil_1.WuWaGoUtil.RoundIfNotInteger(this.Id0), !this.Id0.IsNearlyZero())) return i.Coordinate.Addition(this.Id0; this.Td0);
-        t.GetGrid(this.Td0)
+        if (t && i && (this.Role.Rotator.Quaternion().RotateVector(Vector_1.Vector.ForwardVectorProxy; this.Ad0), WuWaGoUtil_1.WuWaGoUtil.RoundIfNotInteger(this.Ad0), !this.Ad0.IsNearlyZero())) return i.Coordinate.Addition(this.Ad0; this.Ud0);
+        t.GetGrid(this.Ud0)
     }
-    wd0(t)
+    Bd0(t)
     {
-        var i = this.Id0;
+        var i = this.Ad0;
         let e = void 0;
         r = FORWARD_ALIGN_THRESHOLD_SQUARED;
         for (const s of t.LinkedDirections)
@@ -170,55 +170,55 @@ this.Role.Id], ["targetId", i.Id]), !1;
         }
         return e
     }
-    hk0(t)
+    Hk0(t)
     {
         return this.Role.IsActorValid() ?
         {
             Unit: this.Role
         } : void 0
     }
-    lk0(t)
+    jk0(t)
     {
         this.HideAttackRangeEffect("WuWaGo.AttackRange.MovableFloor")
     }
-    _k0(t)
+    $k0(t)
     {
         this.Role.SetCoordinate(t.TargetCoordinate)
     }
-    async uk0(t)
+    async Wk0(t)
     {
         this.SyncRuntimePresentationAfterCoordinateChanged();
         this.ShowAttackRangeEffect("WuWaGo.AttackRange.MovableFloor"), await Promise.resolve()
     }
-    sk0(t, i)
+    Nk0(t, i)
     {
         var e;
         t = t ?? ModelManager_1.ModelManager.WuWaGoModel?.GetGridById(this.Role.StandGridId);
-        this.HB0 !== t && (e = this.ck0(), (i ?? this.HB0)?.UnregisterMoveParticipant(e); this.HB0 = t; this.HB0?.RegisterMoveParticipant(e))
+        this.Ik0 !== t && (e = this.Kk0(), (i ?? this.Ik0)?.UnregisterMoveParticipant(e); this.Ik0 = t; this.Ik0?.RegisterMoveParticipant(e))
     }
-    ak0()
+    Vk0()
     {
-        this.HB0?.UnregisterMoveParticipant(this.ck0());
-        this.HB0 = void 0
+        this.Ik0?.UnregisterMoveParticipant(this.Kk0());
+        this.Ik0 = void 0
     }
-    ck0()
+    Kk0()
     {
-        return this.ok0 ??=
+        return this.Ok0 ??=
         {
             ParticipantKey: "Role:" + this.Role.Id,
             MovedRoleId: this.Role.Id,
-            CreateWorldMoveTarget: t => this.hk0(t),
+            CreateWorldMoveTarget: t => this.Hk0(t),
             BeforeGridMove: t =>
             {
-                this.lk0(t)
+                this.jk0(t)
             },
             CommitGridMove: t =>
             {
-                this._k0(t)
+                this.$k0(t)
             },
-            AfterGridMove: async t => this.uk0(t)
+            AfterGridMove: async t => this.Wk0(t)
         };
-        this.ok0
+        this.Ok0
     }
 }
 exports.WuWaGoRoleController = WuWaGoRoleController;

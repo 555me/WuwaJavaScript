@@ -192,7 +192,7 @@ t.GetRootItem()];
                 }
             }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 53, "聚焦引导extraParam项配置有误", ["configParams", e])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 54, "聚焦引导extraParam项配置有误", ["configParams", e])
     }
 }
 exports.PhantomSelectView = PhantomSelectView;

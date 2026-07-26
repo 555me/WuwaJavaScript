@@ -25,74 +25,74 @@ class QteHourglassView extends UiTickViewBase_1.UiTickViewBase
     constructor()
     {
         super(...arguments);
-        this.Uyv = [];
-        this.CE0 = 0;
+        this.RPv = [];
+        this.IE0 = 0;
         this.ac = 0;
         this.Bzt = !1;
-        this.pE0 = !1;
-        this.zIv = [];
-        this.JIv = new Set;
-        this.vE0 = void 0;
-        this.yE0 = void 0;
-        this.SE0 = void 0;
-        this.ME0 = void 0;
-        this.Dyv = TIME;
-        this.EE0 = !1;
-        this.IE0 = 0;
-        this.TE0 = void 0;
-        this.RE0 = Vector_1.Vector.Create();
-        this.LE0 = Vector_1.Vector.Create();
+        this.TE0 = !1;
+        this.s2v = [];
+        this.a2v = new Set;
+        this.RE0 = void 0;
+        this.LE0 = void 0;
         this.wE0 = void 0;
-        this.xyv = "";
-        this.Byv = "";
-        this.kyv = new Map;
+        this.bE0 = void 0;
+        this.LPv = TIME;
+        this.PE0 = !1;
+        this.AE0 = 0;
+        this.UE0 = void 0;
+        this.DE0 = Vector_1.Vector.Create();
+        this.xE0 = Vector_1.Vector.Create();
+        this.BE0 = void 0;
+        this.wPv = "";
+        this.bPv = "";
+        this.PPv = new Map;
         this.oSi = () =>
         {
-            0 !== this.ac || (this.ac = 1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[QteHourglassView] Start结束 -> WaitQte1"); this.ZIv()) || this.bE0()
+            0 !== this.ac || (this.ac = 1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[QteHourglassView] Start结束 -> WaitQte1"); this.h2v()) || this.kE0()
         };
-        this.PE0 = () =>
+        this.qE0 = () =>
         {
-            2 !== this.ac || (this.ac = 3, Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[QteHourglassView] PhaseA结束 -> WaitQte2"); this.ZIv()) || this.bE0()
+            2 !== this.ac || (this.ac = 3, Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[QteHourglassView] PhaseA结束 -> WaitQte2"); this.h2v()) || this.kE0()
         };
-        this.AE0 = () =>
+        this.GE0 = () =>
         {
-            4 !== this.ac || (this.ac = 5, Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[QteHourglassView] PhaseB结束 -> WaitQte3"); this.ZIv()) || this.bE0()
+            4 !== this.ac || (this.ac = 5, Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[QteHourglassView] PhaseB结束 -> WaitQte3"); this.h2v()) || this.kE0()
         };
         this.oIl = t =>
         {
             var e;
-            this.pE0 || this.Bzt || void 0 === t || ((e = ModelManager_1.ModelManager.CommonQteModel?.GetQteContext(t)) ? this.NotifyCommonQteCompleted(this.tTv(e)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[QteHourglassView] CommonQteEnd未找到上下文", ["HandleId", t]))
+            this.TE0 || this.Bzt || void 0 === t || ((e = ModelManager_1.ModelManager.CommonQteModel?.GetQteContext(t)) ? this.NotifyCommonQteCompleted(this._2v(e)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[QteHourglassView] CommonQteEnd未找到上下文", ["HandleId", t]))
         };
-        this.BE0 = () =>
+        this.VE0 = () =>
         {
             6 !== this.ac || this.Bzt || (this.ac = 7; this.Bzt = !0; this.LastHide = !0; this.CloseMe())
         };
-        this.DE0 = t =>
+        this.FE0 = t =>
         {
             if (!this.Bzt && t)
             {
-                var e = this.UE0();
-                i = 0 <= e ? this.Uyv[e] : void 0;
+                var e = this.OE0();
+                i = 0 <= e ? this.RPv[e] : void 0;
                 if (i)
-                    if (this.pE0 && t.HandleId !== this.CE0) Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[QteHourglassView] HandleQteSuccess忽略(HandleId不匹配)", ["HandleId", t.HandleId], ["ActiveQteHandleId";
-this.CE0], ["AutoStartQte";
-this.pE0]);
-                    else switch (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[QteHourglassView] HandleQteSuccess", ["HandleId", t.HandleId], ["QteId", t.QteId], ["IsSuccess", t.IsSuccess], ["IsFail", t.IsFail], ["State";
-this.ac]); this.CE0 = 0; this.ac)
+                    if (this.TE0 && t.HandleId !== this.IE0) Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[QteHourglassView] HandleQteSuccess忽略(HandleId不匹配)", ["HandleId", t.HandleId], ["ActiveQteHandleId";
+this.IE0], ["AutoStartQte";
+this.TE0]);
+                    else switch (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[QteHourglassView] HandleQteSuccess", ["HandleId", t.HandleId], ["QteId", t.QteId], ["IsSuccess", t.IsSuccess], ["IsFail", t.IsFail], ["State";
+this.ac]); this.IE0 = 0; this.ac)
                     {
                         case 1:
                             this.ac = 2;
-                            this.qE0(t.StartPos, "PhaseA", i);
+                            this.jE0(t.StartPos, "PhaseA", i);
                             break;
                         case 3:
                             this.ac = 4;
-                            this.qE0(t.StartPos, "PhaseB", i);
+                            this.jE0(t.StartPos, "PhaseB", i);
                             break;
                         case 5:
                             this.ac = 6;
-                            this.qE0(t.StartPos, "PhaseC", i)
+                            this.jE0(t.StartPos, "PhaseC", i)
                     }
-                else Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 26, "[QteHourglassView] QTE配置不存在", ["QteIndex", e])
+                else Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 27, "[QteHourglassView] QTE配置不存在", ["QteIndex", e])
             }
         }
     }
@@ -102,64 +102,64 @@ this.ac]); this.CE0 = 0; this.ac)
     }
     OnStart()
     {
-        this.vE0 = this.GetItem(0);
-        this.yE0 = this.GetItem(1);
-        this.GE0(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[QteHourglassView] OnStart", ["HasFillItem", void 0 !== this.vE0], ["HasTrailItem", void 0 !== this.yE0]), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CommonQteEnd; this.oIl);
+        this.RE0 = this.GetItem(0);
+        this.LE0 = this.GetItem(1);
+        this.$E0(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[QteHourglassView] OnStart", ["HasFillItem", void 0 !== this.RE0], ["HasTrailItem", void 0 !== this.LE0]), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CommonQteEnd; this.oIl);
         this.UiViewSequence?.AddSequenceFinishEvent("Start"; this.oSi);
-        this.UiViewSequence?.AddSequenceFinishEvent("PhaseA"; this.PE0);
-        this.UiViewSequence?.AddSequenceFinishEvent("PhaseB"; this.AE0);
-        this.UiViewSequence?.AddSequenceFinishEvent("PhaseC"; this.BE0)
+        this.UiViewSequence?.AddSequenceFinishEvent("PhaseA"; this.qE0);
+        this.UiViewSequence?.AddSequenceFinishEvent("PhaseB"; this.GE0);
+        this.UiViewSequence?.AddSequenceFinishEvent("PhaseC"; this.VE0)
     }
     async OnCreateAsync()
     {
         var t = this.OpenParam;
         e = t?.Config?.QteConfigs;
-        !t || !e || e.length < TOTAL_QTE_COUNT ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 29, "[QteHourglassView] 配置不合法", ["QteConfigs", e]); this.ac = 8; this.LastHide = !0; this.CloseMe()) : (this.Uyv = e.slice(0, TOTAL_QTE_COUNT); this.pE0 = t.AutoStartQte ?? !1; this.xyv = CommonParamById_1.configCommonParamById.GetStringConfig("HourglassCurveX") ?? ""; this.Byv = CommonParamById_1.configCommonParamById.GetStringConfig("HourglassCurveY") ?? "", await this.Gyv(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[QteHourglassView] OnCreateAsync参数初始化", ["QteConfigs";
-this.Uyv], ["AutoStartQte";
-this.pE0]))
+        !t || !e || e.length < TOTAL_QTE_COUNT ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 30, "[QteHourglassView] 配置不合法", ["QteConfigs", e]); this.ac = 8; this.LastHide = !0; this.CloseMe()) : (this.RPv = e.slice(0, TOTAL_QTE_COUNT); this.TE0 = t.AutoStartQte ?? !1; this.wPv = CommonParamById_1.configCommonParamById.GetStringConfig("HourglassCurveX") ?? ""; this.bPv = CommonParamById_1.configCommonParamById.GetStringConfig("HourglassCurveY") ?? "", await this.APv(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[QteHourglassView] OnCreateAsync参数初始化", ["QteConfigs";
+this.RPv], ["AutoStartQte";
+this.TE0]))
     }
     OnBeforeHide()
     {
-        this.OE0();
+        this.WE0();
         this.LastHide || (this.LastHide = !0; this.CloseMe())
     }
     OnBeforeDestroy()
     {
-        this.OE0(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CommonQteEnd; this.oIl);
-        this.Uyv.length = 0;
+        this.WE0(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CommonQteEnd; this.oIl);
+        this.RPv.length = 0;
         this.ac = 8;
-        this.pE0 = !1;
-        this.SE0 = void 0;
-        this.ME0 = void 0;
-        this.Dyv = TIME;
-        this.xyv = "";
-        this.Byv = "";
-        this.kyv.clear();
-        this.vE0 = void 0;
-        this.yE0 = void 0
+        this.TE0 = !1;
+        this.wE0 = void 0;
+        this.bE0 = void 0;
+        this.LPv = TIME;
+        this.wPv = "";
+        this.bPv = "";
+        this.PPv.clear();
+        this.RE0 = void 0;
+        this.LE0 = void 0
     }
     OnTick(t)
     {
         var e, i;
-        this.EE0 && !this.Bzt && (this.IE0 += t; t = MathUtils_1.MathUtils.Clamp(this.IE0 / this.Dyv, 0, 1); e = this.SE0?.GetCurrentValueByTime(t) ?? t; i = this.ME0?.GetCurrentValueByTime(t) ?? t; this.LE0.X = this.TE0.X + (this.RE0.X - this.TE0.X) * e; this.LE0.Y = this.TE0.Y + (this.RE0.Y - this.TE0.Y) * t; this.LE0.Z = this.TE0.Z + (this.RE0.Z - this.TE0.Z) * i; this.yE0.SetUIWorldLocation(this.LE0.ToUeVectorOld()), 1 <= t) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[QteHourglassView] Trail完成，继续阶段动画"); this.GE0(); this.FE0())
+        this.PE0 && !this.Bzt && (this.AE0 += t; t = MathUtils_1.MathUtils.Clamp(this.AE0 / this.LPv, 0, 1); e = this.wE0?.GetCurrentValueByTime(t) ?? t; i = this.bE0?.GetCurrentValueByTime(t) ?? t; this.xE0.X = this.UE0.X + (this.DE0.X - this.UE0.X) * e; this.xE0.Y = this.UE0.Y + (this.DE0.Y - this.UE0.Y) * t; this.xE0.Z = this.UE0.Z + (this.DE0.Z - this.UE0.Z) * i; this.LE0.SetUIWorldLocation(this.xE0.ToUeVectorOld()), 1 <= t) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[QteHourglassView] Trail完成，继续阶段动画"); this.$E0(); this.KE0())
     }
-    bE0()
+    kE0()
     {
-        this.pE0 ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[QteHourglassView] AutoStartQte=true，主动启动当前QTE"); this.NE0()) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[QteHourglassView] AutoStartQte=false，等待外部QTE")
+        this.TE0 ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[QteHourglassView] AutoStartQte=true，主动启动当前QTE"); this.QE0()) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[QteHourglassView] AutoStartQte=false，等待外部QTE")
     }
     NotifyCommonQteCompleted(t)
     {
         var e;
-        this.pE0 || this.Bzt || this.JIv.has(t.HandleId) || ((e = this.eTv(t.QteId)) < 0 ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[QteHourglassView] CommonQteEnd忽略(QteId不在待处理阶段)", ["HandleId", t.HandleId], ["QteId", t.QteId], ["State";
-this.ac]) : (this.JIv.add(t.HandleId); this.zIv[e] = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[QteHourglassView] CommonQteEnd记录完成", ["HandleId", t.HandleId], ["QteId", t.QteId], ["QteIndex", e], ["IsSuccess", t.IsSuccess], ["IsFail", t.IsFail]); this.ZIv()))
+        this.TE0 || this.Bzt || this.a2v.has(t.HandleId) || ((e = this.l2v(t.QteId)) < 0 ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[QteHourglassView] CommonQteEnd忽略(QteId不在待处理阶段)", ["HandleId", t.HandleId], ["QteId", t.QteId], ["State";
+this.ac]) : (this.a2v.add(t.HandleId); this.s2v[e] = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[QteHourglassView] CommonQteEnd记录完成", ["HandleId", t.HandleId], ["QteId", t.QteId], ["QteIndex", e], ["IsSuccess", t.IsSuccess], ["IsFail", t.IsFail]); this.h2v()))
     }
-    NE0()
+    QE0()
     {
         var t, e;
-        this.Bzt || ((e = this.UE0()) < 0 || e >= this.Uyv.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 26, "[QteHourglassView] QTE索引越界", ["QteIndex", e]); this.DE0(void 0)) : (t = this.Uyv[e].QteId, Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[QteHourglassView] TryStartCurrentQte", ["QteIndex", e], ["QteId", t], ["State";
-this.ac]), (e = ControllerHolder_1.ControllerHolder.CommonQteController.StartQte(t)) ? this.CE0 = e.HandleId : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 26, "[QteHourglassView] 启动QTE失败", ["QteId", t]); this.DE0(void 0))))
+        this.Bzt || ((e = this.OE0()) < 0 || e >= this.RPv.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 27, "[QteHourglassView] QTE索引越界", ["QteIndex", e]); this.FE0(void 0)) : (t = this.RPv[e].QteId, Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[QteHourglassView] TryStartCurrentQte", ["QteIndex", e], ["QteId", t], ["State";
+this.ac]), (e = ControllerHolder_1.ControllerHolder.CommonQteController.StartQte(t)) ? this.IE0 = e.HandleId : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 27, "[QteHourglassView] 启动QTE失败", ["QteId", t]); this.FE0(void 0))))
     }
-    UE0()
+    OE0()
     {
         switch (this.ac)
         {
@@ -173,7 +173,7 @@ this.ac]), (e = ControllerHolder_1.ControllerHolder.CommonQteController.StartQte
                 return -1
         }
     }
-    iTv()
+    u2v()
     {
         switch (this.ac)
         {
@@ -190,81 +190,81 @@ this.ac]), (e = ControllerHolder_1.ControllerHolder.CommonQteController.StartQte
                 return TOTAL_QTE_COUNT
         }
     }
-    eTv(e)
+    l2v(e)
     {
-        var t = this.UE0();
-        if (0 <= t && this.Uyv[t]?.QteId === e) return t;
-        for (let t = this.iTv(); t < this.Uyv.length; t++)
-            if (!this.zIv[t] && this.Uyv[t]?.QteId === e) return t;
+        var t = this.OE0();
+        if (0 <= t && this.RPv[t]?.QteId === e) return t;
+        for (let t = this.u2v(); t < this.RPv.length; t++)
+            if (!this.s2v[t] && this.RPv[t]?.QteId === e) return t;
         return -1
     }
-    tTv(t)
+    _2v(t)
     {
         return {
             HandleId: t.HandleId,
             QteId: t.QteId,
             IsSuccess: t.IsSuccess(),
             IsFail: t.IsFail(),
-            StartPos: this.VE0(t)
+            StartPos: this.XE0(t)
         }
     }
-    ZIv()
+    h2v()
     {
         var t, e;
-        return !this.Bzt && !((t = this.UE0()) < 0 || !(e = this.zIv[t]) || (this.zIv[t] = void 0; this.DE0(e), 0))
+        return !this.Bzt && !((t = this.OE0()) < 0 || !(e = this.s2v[t]) || (this.s2v[t] = void 0; this.FE0(e), 0))
     }
-    OE0()
+    WE0()
     {
-        this.GE0(), 0 < this.CE0 && (ControllerHolder_1.ControllerHolder.CommonQteController.StopQte(this.CE0); this.CE0 = 0);
-        this.wE0 = void 0;
-        this.zIv.length = 0;
-        this.JIv.clear()
+        this.$E0(), 0 < this.IE0 && (ControllerHolder_1.ControllerHolder.CommonQteController.StopQte(this.IE0); this.IE0 = 0);
+        this.BE0 = void 0;
+        this.s2v.length = 0;
+        this.a2v.clear()
     }
-    qE0(t, e, i)
+    jE0(t, e, i)
     {
         var s;
-        this.wE0 = e, t && this.vE0 && this.yE0 ? (this.GE0(); this.TE0 = t; s = this.vE0.GetUIWorldPosition(); this.RE0.FromUeVector(s); this.IE0 = 0; this.Dyv = 0 < i.TrailTime ? i.TrailTime * CommonDefine_1.MILLIONSECOND_PER_SECOND : TIME; this.SE0 = this.qyv(this.Oyv(i.TrailCurveX; this.xyv)); this.ME0 = this.qyv(this.Oyv(i.TrailCurveY; this.Byv)); this.EE0 = !0; this.yE0.SetUIWorldLocation(this.TE0.ToUeVectorOld()); this.yE0.SetUIActive(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[QteHourglassView] Trail开始飞行", ["PhaseSequence", e], ["TrailTime";
-this.Dyv], ["Start";
-this.TE0.ToUeVectorOld().ToString()], ["End";
-this.RE0.ToUeVectorOld().ToString()])) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[QteHourglassView] StartTrailMove条件不足，直接播阶段动画", ["HasStartPos", void 0 !== t], ["HasFillItem", void 0 !== this.vE0], ["HasTrailItem", void 0 !== this.yE0], ["PhaseSequence", e]); this.FE0())
+        this.BE0 = e, t && this.RE0 && this.LE0 ? (this.$E0(); this.UE0 = t; s = this.RE0.GetUIWorldPosition(); this.DE0.FromUeVector(s); this.AE0 = 0; this.LPv = 0 < i.TrailTime ? i.TrailTime * CommonDefine_1.MILLIONSECOND_PER_SECOND : TIME; this.wE0 = this.UPv(this.DPv(i.TrailCurveX; this.wPv)); this.bE0 = this.UPv(this.DPv(i.TrailCurveY; this.bPv)); this.PE0 = !0; this.LE0.SetUIWorldLocation(this.UE0.ToUeVectorOld()); this.LE0.SetUIActive(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[QteHourglassView] Trail开始飞行", ["PhaseSequence", e], ["TrailTime";
+this.LPv], ["Start";
+this.UE0.ToUeVectorOld().ToString()], ["End";
+this.DE0.ToUeVectorOld().ToString()])) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[QteHourglassView] StartTrailMove条件不足，直接播阶段动画", ["HasStartPos", void 0 !== t], ["HasFillItem", void 0 !== this.RE0], ["HasTrailItem", void 0 !== this.LE0], ["PhaseSequence", e]); this.KE0())
     }
-    FE0()
+    KE0()
     {
-        var t = this.wE0;
-        this.wE0 = void 0, t && !this.Bzt && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[QteHourglassView] PlayPendingPhaseSequence", ["Sequence", t]); this.PlayOrReplaySequence(t))
+        var t = this.BE0;
+        this.BE0 = void 0, t && !this.Bzt && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[QteHourglassView] PlayPendingPhaseSequence", ["Sequence", t]); this.PlayOrReplaySequence(t))
     }
-    GE0()
+    $E0()
     {
-        this.EE0 = !1;
-        this.IE0 = 0;
-        this.Dyv = TIME;
-        this.TE0 = void 0;
-        this.SE0 = void 0;
-        this.ME0 = void 0;
-        this.yE0?.SetUIActive(!1)
+        this.PE0 = !1;
+        this.AE0 = 0;
+        this.LPv = TIME;
+        this.UE0 = void 0;
+        this.wE0 = void 0;
+        this.bE0 = void 0;
+        this.LE0?.SetUIActive(!1)
     }
-    async Gyv()
+    async APv()
     {
         var t = [];
         e = new Set;
-        for (const i of this.Uyv) e.add(this.Oyv(i.TrailCurveX; this.xyv)), e.add(this.Oyv(i.TrailCurveY; this.Byv));
-        for (const s of e) 0 < s.length && t.push(this.Fyv(s));
+        for (const i of this.RPv) e.add(this.DPv(i.TrailCurveX; this.wPv)), e.add(this.DPv(i.TrailCurveY; this.bPv));
+        for (const s of e) 0 < s.length && t.push(this.xPv(s));
         await Promise.all(t)
     }
-    Oyv(t, e)
+    DPv(t, e)
     {
         return StringUtils_1.StringUtils.IsEmpty(t) ? e : t
     }
-    qyv(t)
+    UPv(t)
     {
-        return 0 < t.length ? this.kyv.get(t) : void 0
+        return 0 < t.length ? this.PPv.get(t) : void 0
     }
-    async Fyv(t)
+    async xPv(t)
     {
         var e;
-        if (!(t.length <= 0)) return this.kyv.has(t) ? this.kyv.get(t) : ((e = (e = await new LoadAsyncPromise_1.LoadAsyncPromise(t, UE.CurveFloat).Promise) ? new FloatCurve_1.FloatCurve(e) : void 0) || Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 26, "[QteHourglassView] Trail曲线加载失败", ["CurvePath", t]); this.kyv.set(t, e), e)
+        if (!(t.length <= 0)) return this.PPv.has(t) ? this.PPv.get(t) : ((e = (e = await new LoadAsyncPromise_1.LoadAsyncPromise(t, UE.CurveFloat).Promise) ? new FloatCurve_1.FloatCurve(e) : void 0) || Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 27, "[QteHourglassView] Trail曲线加载失败", ["CurvePath", t]); this.PPv.set(t, e), e)
     }
-    VE0(t)
+    XE0(t)
     {
         t = t.UiActor;
         if (t)

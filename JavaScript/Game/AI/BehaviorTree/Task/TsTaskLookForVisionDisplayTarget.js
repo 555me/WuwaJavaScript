@@ -63,7 +63,7 @@ class TsTaskLookForVisionDisplayTarget extends TsTaskAbortImmediatelyBase_1.defa
                 t ? (ControllerHolder_1.ControllerHolder.BlackboardController.SetEntityIdByEntity(s; this.TsOutEntityIdBlackboardKey, t.Entity.Id), ControllerHolder_1.ControllerHolder.BlackboardController.SetVectorValueByEntity(s; this.TsOutLocationBlackboardKey, h.X, h.Y, h.Z); this.FinishExecute(!0)) : (ControllerHolder_1.ControllerHolder.BlackboardController.RemoveValueByEntity(s; this.TsOutLocationBlackboardKey), ControllerHolder_1.ControllerHolder.BlackboardController.RemoveValueByEntity(s; this.TsOutEntityIdBlackboardKey); this.FinishExecute(!1))
             }
         else this.FinishExecute(!1);
-        else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 31, "错误的Controller类型", ["Type";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 32, "错误的Controller类型", ["Type";
 e.GetClass().GetName()]);
         this.FinishExecute(!1)
     }

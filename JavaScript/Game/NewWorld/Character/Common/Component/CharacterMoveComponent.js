@@ -121,13 +121,13 @@ let CharacterMoveComponent = CharacterMoveComponent_1 = class CharacterMoveCompo
         this.OnStateInherit = (t, e) =>
         {
             var i, s, h, r;
-            t?.Valid && (i = t.GetComponent(193))?.Valid && (s = t.GetComponent(70); h = this.Entity.GetComponent(70), s && h && ((r = s.GetAutoMovingConfig()).GetAutoMovingState() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 42, "换人继承自动持续奔跑", ["Old", i.Entity.Id], ["Old", i.ActorComp.Actor.GetName()], ["New";
+            t?.Valid && (i = t.GetComponent(193))?.Valid && (s = t.GetComponent(70); h = this.Entity.GetComponent(70), s && h && ((r = s.GetAutoMovingConfig()).GetAutoMovingState() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 43, "换人继承自动持续奔跑", ["Old", i.Entity.Id], ["Old", i.ActorComp.Actor.GetName()], ["New";
 this.ActorComp.Entity.Id], ["New";
 this.ActorComp.Actor.GetName()]); h.SetAutoMovingConfig(r), r.ResetAutoMovingState("切人")); h.IsLocalInput = s.IsLocalInput); this.Entity.GetComponent(51)?.SetGravityByPriority(0, i.GravityDirect, !0, -1, !0); this.CharacterMovement.ConsumeInputVector(); this.CharacterMovement.AddInputVector(i.CharacterMovement.GetLastInputVector(), !0); this.ActorComp.SetInputDirect(i.ActorComp.InputDirectProxy); this.ActorComp.SetInputFacing(i.ActorComp.InputFacingProxy); this.ActorComp.SetOverrideTurnSpeed(i.ActorComp.OverrideTurnSpeed); this.HasMoveInput = i.HasMoveInput; this.CharacterMovement.LastUpdateVelocity = i.GetLastUpdateVelocity(); this.ActorComp.ResetCachedVelocityTime(), i.ActorComp?.ClearInput(!1, !1), s?.ResetMoveVectorCache(), e || (this.jCd(i); this.HCd(t, i)))
         };
         this.OnTeleportStart = () =>
         {
-            this.ActorComp?.CreatureData.IsRole() && this.IsMovingToLocation() && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 42, "因传送打断当前移动,设置移动结果失败", ["EntityId";
+            this.ActorComp?.CreatureData.IsRole() && this.IsMovingToLocation() && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 43, "因传送打断当前移动,设置移动结果失败", ["EntityId";
 this.Entity.Id], ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()]); this.StopMoveWithCallback(2, "CharacterMoveComponent.OnTeleportStart"))
         };
@@ -372,7 +372,7 @@ this.CharacterMovement?.Velocity.Z]), t.ActorComp.Actor.BasedMovement.MovementBa
         this.InitCreatureProperty();
         this.InitStepUpParams();
         this.wVu();
-        this.ActorComp.Actor.DtBaseMovementSetting && this.MovementData || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 57, "以下BP_{Character}没有在蓝图中配置Dt_BaseMovementSetting找对应的蓝图负责人处理", ["Character";
+        this.ActorComp.Actor.DtBaseMovementSetting && this.MovementData || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 58, "以下BP_{Character}没有在蓝图中配置Dt_BaseMovementSetting找对应的蓝图负责人处理", ["Character";
 this.ActorComp.Actor.GetName()]), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.OnMoveStateChange), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.OnPositionStateChange), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnDirectionStateChanged; this.OnDirectionStateChange), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnLand; this.OnLand), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.OnPositionStateChanged), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit; this.OnStateInherit), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart; this.OnTeleportStart);
         this.qWu && (EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.VisionMorphBegin; this.OnVisionMorphBegin), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.VisionMorphEnd; this.OnVisionMorphEnd), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoUp; this.OnRoleGoUp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete; this.OnTeleportComplete), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.OnWorldDone));
         this.IsStopInternal = !1;
@@ -691,13 +691,13 @@ this.Speed], ["max", h]), GravityUtils_1.GravityUtils.AddZnInGravityForActor(thi
     PlayerMotionRequest(t)
     {
         var e = Protocol_1.Aki.Protocol.Hls.create();
-        e.c8n = t, Net_1.Net.Call(20977, e, () =>
+        e.c8n = t, Net_1.Net.Call(23967, e, () =>
         {})
     }
     pHr()
     {
         var t, e;
-        return !(this.gHr.GetNeedTagId() && !this.TagComponent?.HasTag(this.gHr.GetNeedTagId()) || (t = MathUtils_1.MathUtils.Clamp(this.gHr.GetAlpha(), 0, 1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "吸附-角色更新", ["Entity";
+        return !(this.gHr.GetNeedTagId() && !this.TagComponent?.HasTag(this.gHr.GetNeedTagId()) || (t = MathUtils_1.MathUtils.Clamp(this.gHr.GetAlpha(), 0, 1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 21, "吸附-角色更新", ["Entity";
 this.Entity.Id], ["ToLocation";
 this.gHr.ToLocation], ["BeginLocation";
 this.ActorComp.ActorLocationProxy], ["Alpha", t]); e = CharacterMoveComponent_1.VelocityAdditionDestination, Vector_1.Vector.Lerp(this.gHr.BeginLocation; this.gHr.ToLocation, t, e); this.ActorComp.SetActorLocation(e.ToUeVector(), "移动.被吸引", !0), 0))
@@ -712,7 +712,7 @@ this.ActorComp.ActorLocationProxy], ["Alpha", t]); e = CharacterMoveComponent_1.
     }
     EndWhirlpool(t)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "吸附-角色结束了", ["Entity";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 21, "吸附-角色结束了", ["Entity";
 this.Entity.Id], ["Reason", t]);
         this.CharacterMovement.GravityScale = 2;
         this.gHr.OnEnd();
@@ -745,7 +745,7 @@ this.Entity.Id], ["Reason", t]);
     }
     SetStepUpParamsRecord(t)
     {
-        t ? (--this.VFa; 0 === this.VFa && this.ResetStepUpParams()) : (++this.VFa; 1 === this.VFa && this.SetStepUpParams()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "SetStepUpParamsRecord", ["reset", t], ["count";
+        t ? (--this.VFa; 0 === this.VFa && this.ResetStepUpParams()) : (++this.VFa; 1 === this.VFa && this.SetStepUpParams()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "SetStepUpParamsRecord", ["reset", t], ["count";
 this.VFa])
     }
     SetStepUpParams()
@@ -792,7 +792,7 @@ this.VFa])
     SetKuroAsyncRootMotion(t)
     {
         this.M71 = t;
-        this.CharacterMovement.SetKuroAsyncRootMotion(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 57, "设置Kuro异步RootMotion", ["enable", t])
+        this.CharacterMovement.SetKuroAsyncRootMotion(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 58, "设置Kuro异步RootMotion", ["enable", t])
     }
     a2u()
     {
@@ -814,7 +814,7 @@ this.VFa])
     }
     MU1()
     {
-        UE.KuroStaticLibrary.IsObjectClassByName(this.AnimComp?.MainAnimInstance, CharacterNameDefines_1.CharacterNameDefines.ABP_BASERUNANIMAL) && (this.MaxMoveDegree = this.MovementData.CustomSetting00.Standing.ControllerRotationSpeedSetting.最大角度差, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Character", 42, "InitInputMoveLimit", ["EntityId";
+        UE.KuroStaticLibrary.IsObjectClassByName(this.AnimComp?.MainAnimInstance, CharacterNameDefines_1.CharacterNameDefines.ABP_BASERUNANIMAL) && (this.MaxMoveDegree = this.MovementData.CustomSetting00.Standing.ControllerRotationSpeedSetting.最大角度差, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Character", 43, "InitInputMoveLimit", ["EntityId";
 this.Entity.Id], ["MaxMoveDegree";
 this.MaxMoveDegree])
     }

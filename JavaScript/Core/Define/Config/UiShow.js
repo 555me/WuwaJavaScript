@@ -125,6 +125,10 @@ class UiShow
     {
         return GameUtils_1.GameUtils.ConvertToArray(this.extrascenepathLength(); this.extrascenepath, this)
     }
+    get SceneId()
+    {
+        return this.sceneid()
+    }
     get IsPermanent()
     {
         return this.ispermanent()
@@ -168,6 +172,14 @@ class UiShow
     get AllowAutoMotor()
     {
         return this.allowautomotor()
+    }
+    get LockWorldRender()
+    {
+        return this.lockworldrender()
+    }
+    get LockFrameRate()
+    {
+        return this.lockframerate()
     }
     __init(t, i)
     {
@@ -351,60 +363,76 @@ class UiShow
         var t = this.J7.__offset(this.z7, 58);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
+    sceneid(t)
+    {
+        var i = this.J7.__offset(this.z7, 60);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
     ispermanent()
     {
-        var t = this.J7.__offset(this.z7, 60);
+        var t = this.J7.__offset(this.z7, 62);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     startblackscreen(t)
     {
-        var i = this.J7.__offset(this.z7, 62);
+        var i = this.J7.__offset(this.z7, 64);
         return i ? (t || new BlackScreen_1.BlackScreen).__init(this.J7.__indirect(this.z7 + i); this.J7) : null
     }
     closeblackscreen(t)
     {
-        var i = this.J7.__offset(this.z7, 64);
+        var i = this.J7.__offset(this.z7, 66);
         return i ? (t || new BlackScreen_1.BlackScreen).__init(this.J7.__indirect(this.z7 + i); this.J7) : null
     }
     skipanim()
     {
-        var t = this.J7.__offset(this.z7, 66);
+        var t = this.J7.__offset(this.z7, 68);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     partialblur()
     {
-        var t = this.J7.__offset(this.z7, 68);
+        var t = this.J7.__offset(this.z7, 70);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     audiofilter(t)
     {
-        var i = this.J7.__offset(this.z7, 70);
+        var i = this.J7.__offset(this.z7, 72);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     allowautomoving()
     {
-        var t = this.J7.__offset(this.z7, 72);
+        var t = this.J7.__offset(this.z7, 74);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     functioncondition()
     {
-        var t = this.J7.__offset(this.z7, 74);
+        var t = this.J7.__offset(this.z7, 76);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     homebtnshowtype()
     {
-        var t = this.J7.__offset(this.z7, 76);
+        var t = this.J7.__offset(this.z7, 78);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     homebtnstyle()
     {
-        var t = this.J7.__offset(this.z7, 78);
+        var t = this.J7.__offset(this.z7, 80);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
     allowautomotor()
     {
-        var t = this.J7.__offset(this.z7, 80);
+        var t = this.J7.__offset(this.z7, 82);
+        return !!t && !!this.J7.readInt8(this.z7 + t)
+    }
+    lockworldrender()
+    {
+        var t = this.J7.__offset(this.z7, 84);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    lockframerate()
+    {
+        var t = this.J7.__offset(this.z7, 86);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
 }

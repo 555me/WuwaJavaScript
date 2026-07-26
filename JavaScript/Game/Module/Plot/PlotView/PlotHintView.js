@@ -26,9 +26,8 @@ class PlotHintView extends UiViewBase_1.UiViewBase
     OnStart()
     {
         var t = this.OpenParam;
-        t = TransitionPopupById_1.configTransitionPopupById.GetConfig(t.BoardId);
         i = this.GetText(0);
-        t ? (t.Title ? i?.ShowTextNew(t.Title) : i?.SetUIActive(!1); this.Est(1)) : i?.SetUIActive(!1)
+        t.Style ? (t.Style.TitleText ? i?.ShowTextNew(t.Style.TitleText) : i?.SetUIActive(!1); this.Est(1)) : (t = void 0 !== t.BoardId ? TransitionPopupById_1.configTransitionPopupById.GetConfig(t.BoardId) : void 0) ? (t.Title ? i?.ShowTextNew(t.Title) : i?.SetUIActive(!1); this.Est(1)) : i?.SetUIActive(!1)
     }
     Est(t)
     {

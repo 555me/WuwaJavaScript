@@ -44,7 +44,7 @@ let CharacterMontageComponent = class CharacterMontageComponent extends BaseMont
             if (r)
             {
                 var n = r.GetMontagePathMorphType(o);
-                if (0 !== n) return r.AddMorphMontagePath(o, n), t ? (r.AddMontage(e, t, o), void UE.KuroStaticLibrary.SetMontageANIndex(t)) : void(Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 67, "添加的多形态蒙太奇不存在", ["Name", e]))
+                if (0 !== n) return r.AddMorphMontagePath(o, n), t ? (r.AddMontage(e, t, o), void UE.KuroStaticLibrary.SetMontageANIndex(t)) : void(Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 68, "添加的多形态蒙太奇不存在", ["Name", e]))
             }
         }
         super.AddMontage(e, t, o)

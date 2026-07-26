@@ -12,12 +12,12 @@ class SheriffAnomalyMarkItemView extends ConfigMarkItemView_1.ConfigMarkItemView
     constructor(e)
     {
         super(e);
-        this.gI0 = void 0
+        this.MI0 = void 0
     }
     async OnBeforeStartAsync()
     {
-        this.gI0 = new SheriffAnomalyMarkUi_1.SheriffAnomalyMarkUi, await this.gI0.CreateThenShowByResourceIdAsync("UiItem_SkyEyeMapNpc"; this.GetSprite(1)?.GetParentAsUIItem());
-        this.gI0?.GetRootItem().SetAnchorOffsetY(-20)
+        this.MI0 = new SheriffAnomalyMarkUi_1.SheriffAnomalyMarkUi, await this.MI0.CreateThenShowByResourceIdAsync("UiItem_SkyEyeMapNpc"; this.GetSprite(1)?.GetParentAsUIItem());
+        this.MI0?.GetRootItem().SetAnchorOffsetY(-20)
     }
     OnViewRefresh()
     {
@@ -25,11 +25,11 @@ class SheriffAnomalyMarkItemView extends ConfigMarkItemView_1.ConfigMarkItemView
     }
     OnSafeUpdate(e; i = 0)
     {
-        ModelManager_1.ModelManager.MapModel?.IsExtraUiMarkType(this.Holder.MapType; this.Holder.MarkType) ? (this.gI0?.SetData(this.Holder.MarkId); this.gI0?.SetUiActive(!0); this.GetSprite(1)?.SetUIActive(!1)) : (this.gI0?.SetUiActive(!1); this.GetSprite(1)?.SetUIActive(!0))
+        ModelManager_1.ModelManager.MapModel?.IsExtraUiMarkType(this.Holder.MapType; this.Holder.MarkType) ? (this.MI0?.SetData(this.Holder.MarkId); this.MI0?.SetUiActive(!0); this.GetSprite(1)?.SetUIActive(!1)) : (this.MI0?.SetUiActive(!1); this.GetSprite(1)?.SetUIActive(!0))
     }
     GetIconItem()
     {
-        return ModelManager_1.ModelManager.MapModel?.IsExtraUiMarkType(this.Holder.MapType; this.Holder.MarkType) ? this.gI0?.GetRootItem() : super.GetIconItem()
+        return ModelManager_1.ModelManager.MapModel?.IsExtraUiMarkType(this.Holder.MapType; this.Holder.MarkType) ? this.MI0?.GetRootItem() : super.GetIconItem()
     }
 }
 exports.SheriffAnomalyMarkItemView = SheriffAnomalyMarkItemView;

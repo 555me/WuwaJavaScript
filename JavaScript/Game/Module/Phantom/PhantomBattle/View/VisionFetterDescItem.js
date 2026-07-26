@@ -14,7 +14,8 @@ class VisionFetterDescData
     constructor()
     {
         this.Key = 0;
-        this.Value = 0
+        this.Value = 0;
+        this.GroupId = 0
     }
 }
 exports.VisionFetterDescData = VisionFetterDescData;

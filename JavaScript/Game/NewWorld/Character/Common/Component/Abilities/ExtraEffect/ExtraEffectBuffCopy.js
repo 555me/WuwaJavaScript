@@ -35,7 +35,7 @@ class ExtraEffectBuffCopy extends ExtraEffectBase_1.BuffEffect
     AddEvent()
     {
         var e = this.OwnerEntity;
-        e || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 85, "buff监听实体不存在", ["BuffId";
+        e || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 86, "buff监听实体不存在", ["BuffId";
 this.BuffId]), EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.CharHitLocal; this.OnHitLocal) || EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.CharHitLocal; this.OnHitLocal), EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.CharHitRemote; this.OnHitRemote) || EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.CharHitRemote; this.OnHitRemote)
     }
     OnCreated()

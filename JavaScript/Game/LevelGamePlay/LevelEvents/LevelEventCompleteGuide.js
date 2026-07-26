@@ -22,12 +22,12 @@ class LevelEventCompleteGuide extends LevelGeneralBase_1.LevelEventBase
     }
     ExecuteNew(e)
     {
-        e ? this.CDe(e.GuideId) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "行为缺少参数", ["actionIndex";
+        e ? this.CDe(e.GuideId) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 19, "行为缺少参数", ["actionIndex";
 this.ActionIndex]); this.FinishExecute(!1))
     }
     CDe(e)
     {
-        ControllerHolder_1.ControllerHolder.GuideController.TryFinishGuide(e) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Guide", 95, "行为完成的引导组执行完毕 [成功完成]", ["组Id", e]); this.mDe = e, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GuideGroupFinished; this.dDe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GuideGroupBreak; this.dDe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GuideGroupRest; this.dDe)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Guide", 16, "行为完成的引导组执行完毕 [执行前已经完成]", ["组Id", e]); this.FinishExecute(!0))
+        ControllerHolder_1.ControllerHolder.GuideController.TryFinishGuide(e) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Guide", 96, "行为完成的引导组执行完毕 [成功完成]", ["组Id", e]); this.mDe = e, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GuideGroupFinished; this.dDe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GuideGroupBreak; this.dDe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GuideGroupRest; this.dDe)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Guide", 16, "行为完成的引导组执行完毕 [执行前已经完成]", ["组Id", e]); this.FinishExecute(!0))
     }
 }
 exports.LevelEventCompleteGuide = LevelEventCompleteGuide;

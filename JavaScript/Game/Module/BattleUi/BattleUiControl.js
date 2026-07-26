@@ -58,16 +58,16 @@ class BattleUiControl extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(24045; this.Omc), Net_1.Net.Register(19418; this.qmc), Net_1.Net.Register(22930; this.k40)
+        Net_1.Net.Register(20831; this.Omc), Net_1.Net.Register(15584; this.qmc), Net_1.Net.Register(20515; this.gV0)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(24045), Net_1.Net.UnRegister(19418), Net_1.Net.UnRegister(22930)
+        Net_1.Net.UnRegister(20831), Net_1.Net.UnRegister(15584), Net_1.Net.UnRegister(20515)
     }
     static RefreshWorldFormationInputType()
     {
         var e = ModelManager_1.ModelManager.BattleUiModel.FormationPanelData;
-        e && (ModelManager_1.ModelManager.FishingModel?.GetShipData().IsShipDriving() ? e.SetInputType(1) : ModelManager_1.ModelManager.SpringManorModel?.CheckInInstance() ? e.SetInputType(2) : e.SetInputType(0))
+        e && (ModelManager_1.ModelManager.SpringManorModel?.CheckInInstance() ? e.SetInputType(2) : e.SetInputType(0))
     }
     static async PreloadBattleViewFromLoading(e)
     {
@@ -242,8 +242,8 @@ BattleUiControl.RQe = (e, t) =>
 };
 BattleUiControl.AQe = (e, t, n) =>
 {
-    var a = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-    a?.Valid && a.Id === e && (a = t.Id, n ? (e = BattleUiControl.AddFullScreenEffect(t.Path, BigInt(a))) && (n = UiLayer_1.UiLayer.UiRootItem; e.SetFloatParameter("Sprite_X", n.Width); e.SetFloatParameter("Sprite_Y", n.Height)) : BattleUiControl.RemoveFullScreenEffectByUniqueId(BigInt(a)))
+    var i = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
+    i?.Valid && i.Id === e && (i = t.Id, n ? (e = BattleUiControl.AddFullScreenEffect(t.Path, BigInt(i))) && (n = UiLayer_1.UiLayer.UiRootItem; e.SetFloatParameter("Sprite_X", n.Width); e.SetFloatParameter("Sprite_Y", n.Height)) : BattleUiControl.RemoveFullScreenEffectByUniqueId(BigInt(i)))
 };
 BattleUiControl.mWe = () =>
 {
@@ -312,7 +312,7 @@ BattleUiControl.qmc = e =>
 {
     ModelManager_1.ModelManager.BattleUiModel.RemoveGuest(e.hdc)
 };
-BattleUiControl.k40 = e =>
+BattleUiControl.gV0 = e =>
 {
     ModelManager_1.ModelManager.BattleUiModel.TowerMergeHeadStateData?.UpdateTowerMonsterHpInfo(e)
 };

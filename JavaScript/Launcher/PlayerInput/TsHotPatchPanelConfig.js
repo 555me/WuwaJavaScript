@@ -33,8 +33,7 @@ class TsHotPatchPanelConfig extends UE.LGUIBehaviour
     {
         this.InputAction = (t, i) =>
         {
-            var e;
-            for (const s of this.RegisterActionMap.get(i)) s.IsUIActiveInHierarchy() && ((e = s.GetOwner()?.GetComponentByClass(UE.UIButtonComponent.StaticClass())) && !e.GetSelfInteractive() || HotPatchEventSystem_1.HotPatchEventSystem.SimulationPointerDownUp(s, t))
+            for (const e of this.RegisterActionMap.get(i)) e.IsUIActiveInHierarchy() && HotPatchEventSystem_1.HotPatchEventSystem.SimulationPointerDownUp(e, t)
         };
         this.InputAxis = (t, i) =>
         {

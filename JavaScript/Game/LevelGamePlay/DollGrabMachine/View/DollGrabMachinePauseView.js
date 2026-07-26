@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.DollGrabMachinePauseItem = exports.DollGrabMachinePauseView = void 0;
 const UE = require("ue");
+ConfigManager_1 = require("../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ConfirmBoxDefine_1 = require("../../../Module/ConfirmBox/ConfirmBoxDefine");
 GenericLayout_1 = require("../../../Module/Util/Layout/GenericLayout");
@@ -16,15 +17,15 @@ class DollGrabMachinePauseView extends UiViewBase_1.UiViewBase
     constructor()
     {
         super(...arguments);
-        this.YN0 = void 0;
-        this.OU0 = void 0;
-        this.FU0 = void 0;
-        this.Rdv = void 0;
-        this.Ldv = void 0;
-        this.wdv = void 0;
-        this.bdv = void 0;
+        this.b30 = void 0;
+        this.CD0 = void 0;
+        this.pD0 = void 0;
+        this.s0v = void 0;
+        this.a0v = void 0;
+        this.h0v = void 0;
+        this.l0v = void 0;
         this.Sui = void 0;
-        this.JN0 = () =>
+        this.A30 = () =>
         {
             var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(528);
             e.FunctionMap.set(2, () =>
@@ -32,29 +33,29 @@ class DollGrabMachinePauseView extends UiViewBase_1.UiViewBase
                 this.CloseMe(), ControllerHolder_1.ControllerHolder.DollGrabMachineController.PreExitDollGrabMachine("Exit", !0)
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
         };
-        this.ZN0 = () =>
+        this.U30 = () =>
         {
             this.CloseMe(), ControllerHolder_1.ControllerHolder.DollGrabMachineController.ResumeDollGrabMachine()
         };
-        this.e30 = () => new DollGrabMachinePauseItem
+        this.D30 = () => new DollGrabMachinePauseItem
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIHorizontalLayout], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIButtonComponent], [5, UE.UIButtonComponent], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIText], [9, UE.UIText], [10, UE.UISprite], [11, UE.UIText]];
         this.BtnBindInfo = [[4;
-this.JN0], [5;
-this.ZN0]]
+this.A30], [5;
+this.U30]]
     }
     OnStart()
     {
-        this.Sui = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1); this.e30);
-        this.OU0 = this.GetItem(3);
-        this.YN0 = this.GetItem(6);
-        this.FU0 = this.GetItem(7);
-        this.Rdv = this.GetText(8);
-        this.Ldv = this.GetText(9);
-        this.wdv = this.GetSprite(10);
-        this.bdv = this.GetText(11)
+        this.Sui = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1); this.D30);
+        this.CD0 = this.GetItem(3);
+        this.b30 = this.GetItem(6);
+        this.pD0 = this.GetItem(7);
+        this.s0v = this.GetText(8);
+        this.a0v = this.GetText(9);
+        this.h0v = this.GetSprite(10);
+        this.l0v = this.GetText(11)
     }
     async OnBeforeShowAsyncImplementImplement()
     {
@@ -62,21 +63,42 @@ this.ZN0]]
     }
     async LGd()
     {
-        this.FU0?.SetUIActive(!1);
-        this.OU0?.SetUIActive(!0);
-        this.YN0?.SetUIActive(!1);
-        var e = ControllerHolder_1.ControllerHolder.DollGrabMachineController.CurrentDropItemList;
-        e && 0 !== e.length ? (this.OU0?.SetUIActive(!1); this.YN0?.SetUIActive(!0), await this.Sui?.RefreshByDataAsync(e)) : (this.OU0?.SetUIActive(!0); this.YN0?.SetUIActive(!1))
+        this.pD0?.SetUIActive(!1);
+        this.CD0?.SetUIActive(!0);
+        this.b30?.SetUIActive(!1);
+        var e = [];
+        i = ControllerHolder_1.ControllerHolder.DollGrabMachineController.CurrentDropItemList;
+        if (i && 0 !== i.length)
+        {
+            this.CD0?.SetUIActive(!1);
+            this.b30?.SetUIActive(!0);
+            var t, s;
+            r = new Map;
+            for (const a of i)
+            {
+                var o = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreview(a);
+                if (o && 0 < o.size)
+                    for (var [h, n] of o) r.has(h) ? r.set(h, r.get(h) + n) : r.set(h, n)
+            }
+            for ([t, s] of r) e.push(
+            {
+                ItemId: t,
+                Count: s
+            });
+            await this.Sui?.RefreshByDataAsync(e)
+        }
+        else this.CD0?.SetUIActive(!0);
+        this.b30?.SetUIActive(!1)
     }
     RGd()
     {
-        this.OU0?.SetUIActive(!1);
-        this.YN0?.SetUIActive(!1);
-        this.FU0?.SetUIActive(!0);
+        this.CD0?.SetUIActive(!1);
+        this.b30?.SetUIActive(!1);
+        this.pD0?.SetUIActive(!0);
         var e = ControllerHolder_1.ControllerHolder.DollGrabMachineController.EndlessRewardData;
-        this.Rdv?.SetText("" + e?.CurrentScore);
-        this.Ldv?.SetText("" + e?.CurrentAccumulatedScore);
-        this.wdv?.SetUIActive(e?.IsFinalReward ?? !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.bdv, "KClaw_Infinite_Requirement", e?.TargetAccumulatedScore ?? "0")
+        this.s0v?.SetText("" + e?.CurrentScore);
+        this.a0v?.SetText("" + e?.CurrentAccumulatedScore);
+        this.h0v?.SetUIActive(e?.IsFinalReward ?? !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.l0v, "KClaw_Infinite_Requirement", e?.TargetAccumulatedScore ?? "0")
     }
 }
 exports.DollGrabMachinePauseView = DollGrabMachinePauseView;

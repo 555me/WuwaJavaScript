@@ -27,9 +27,9 @@ class KurotatoPauseView extends UiViewBase_1.UiViewBase
         this.MOp = new PauseButtonItem;
         this.EOp = new PauseButtonItem;
         this.IOp = new PauseButtonItem;
-        this.sZp = () =>
+        this._Zp = () =>
         {
-            this.aZp()
+            this.uZp()
         };
         this.WP1 = () =>
         {
@@ -44,11 +44,11 @@ this.WP1]]
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnRoleSaveStateUpdate; this.sZp)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnRoleSaveStateUpdate; this._Zp)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnRoleSaveStateUpdate; this.sZp)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnRoleSaveStateUpdate; this._Zp)
     }
     async OnBeforeStartAsync()
     {
@@ -72,7 +72,7 @@ this.IOp.CreateThenShowByActorAsync(this.GetItem(11).GetOwner())])
         this.U5t();
         this.QUu();
         this.TOp();
-        this.aZp();
+        this.uZp();
         this.LOp()
     }
     U5t()
@@ -123,13 +123,13 @@ this.IOp.CreateThenShowByActorAsync(this.GetItem(11).GetOwner())])
             ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoSettlement()
         })
     }
-    aZp()
+    uZp()
     {
         var e = ModelManager_1.ModelManager.KurotatoModel.GetCurLevelId();
         e = 3 === ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(e)?.Difficulty;
         t = ModelManager_1.ModelManager.KurotatoModel.GetRoleSaveState();
-        i = t === Protocol_1.Aki.Protocol.tXp.Proto_NotSaved;
-        t = t === Protocol_1.Aki.Protocol.tXp.Proto_ClientSaved || t === Protocol_1.Aki.Protocol.tXp.Proto_ServerSaved;
+        i = t === Protocol_1.Aki.Protocol.sXp.Proto_NotSaved;
+        t = t === Protocol_1.Aki.Protocol.sXp.Proto_ClientSaved || t === Protocol_1.Aki.Protocol.sXp.Proto_ServerSaved;
         this.yOp.GetRootItem()?.SetUIActive(i && e);
         this.SOp.GetRootItem()?.SetUIActive(t && e)
     }

@@ -123,22 +123,22 @@ class CameraUtility
         {
             case 0:
                 var e = t.GetEntityNoBlueprint()?.GetComponent(0);
-                return e?.IsRole() ? !!e?.IsCharacterMonster() || Global_1.Global.BaseCharacter === t : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "SwitchSequenceCamera生效客户端类型`单客户端`只允许在角色身上调用"), !1);
+                return e?.IsRole() ? !!e?.IsCharacterMonster() || Global_1.Global.BaseCharacter === t : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "SwitchSequenceCamera生效客户端类型`单客户端`只允许在角色身上调用"), !1);
             case 1:
                 return !0;
             case 3:
-                return t.GetEntityNoBlueprint()?.GetComponent(0)?.IsMonster() ? (e = t.GetController()) instanceof TsAiController_1.default && !!(e = (e.AiController?.AiHateList?.GetCurrentTarget())?.Entity?.GetComponent(3))?.Valid && !!(e.Owner instanceof TsBaseCharacter_1.default && e.IsAutonomousProxy && e.Owner === Global_1.Global.BaseCharacter) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "SwitchSequenceCamera生效客户端类型`仇恨目标客户端`只允许在怪物身上调用"), !1);
+                return t.GetEntityNoBlueprint()?.GetComponent(0)?.IsMonster() ? (e = t.GetController()) instanceof TsAiController_1.default && !!(e = (e.AiController?.AiHateList?.GetCurrentTarget())?.Entity?.GetComponent(3))?.Valid && !!(e.Owner instanceof TsBaseCharacter_1.default && e.IsAutonomousProxy && e.Owner === Global_1.Global.BaseCharacter) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "SwitchSequenceCamera生效客户端类型`仇恨目标客户端`只允许在怪物身上调用"), !1);
             case 4:
-                return t.GetEntityNoBlueprint()?.GetComponent(0)?.IsMonster() ? !!(e = t.GetEntityNoBlueprint()?.GetComponent(45))?.Valid && e.SkillTarget === ModelManager_1.ModelManager.CharacterModel.GetHandle(Global_1.Global.BaseCharacter?.EntityId ?? 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "SwitchSequenceCamera生效客户端类型`技能目标客户端`只允许在怪物身上调用"), !1);
+                return t.GetEntityNoBlueprint()?.GetComponent(0)?.IsMonster() ? !!(e = t.GetEntityNoBlueprint()?.GetComponent(45))?.Valid && e.SkillTarget === ModelManager_1.ModelManager.CharacterModel.GetHandle(Global_1.Global.BaseCharacter?.EntityId ?? 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "SwitchSequenceCamera生效客户端类型`技能目标客户端`只允许在怪物身上调用"), !1);
             case 2:
-                return t.GetEntityNoBlueprint()?.GetComponent(0)?.IsMonster() ? !!(e = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(36))?.Valid && e.GetCurrentTarget() === ModelManager_1.ModelManager.CharacterModel.GetHandle(t.EntityId) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "SwitchSequenceCamera生效客户端类型`锁定目标客户端`只允许在怪物身上调用"), !1);
+                return t.GetEntityNoBlueprint()?.GetComponent(0)?.IsMonster() ? !!(e = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint()?.GetComponent(36))?.Valid && e.GetCurrentTarget() === ModelManager_1.ModelManager.CharacterModel.GetHandle(t.EntityId) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "SwitchSequenceCamera生效客户端类型`锁定目标客户端`只允许在怪物身上调用"), !1);
             default:
                 return !1
         }
     }
     static CheckApplyCameraModifyCondition(t, a; e = 0; r = void 0)
     {
-        return !!t?.Valid && !!this.CheckFormationControlState(t, !1, !a.IsSwitchModifier) && !(!this.Vhe(t, e) || r && !this.Hhe(r))
+        return !!t?.Valid && !!this.CheckFormationControlState(t, !1, !a.IsSwitchModifier) && !(!this.CheckCameraEffectiveClientType(t, e) || r && !this.Hhe(r))
     }
     static CheckFormationControlState(t; a = !1; e = !1)
     {
@@ -158,7 +158,7 @@ class CameraUtility
         }
         return !0
     }
-    static Vhe(t, a)
+    static CheckCameraEffectiveClientType(t, a)
     {
         if (!t?.Valid) return !1;
         var e = t.Entity.GetComponent(0);
@@ -245,7 +245,7 @@ class CameraUtility
                     if (this.Crp(r)) break;
                     return !1;
                 default:
-                    return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 57, "未支持的相机 Modify ConditionType", ["ConditionType", r.ConditionType]), !1
+                    return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 58, "未支持的相机 Modify ConditionType", ["ConditionType", r.ConditionType]), !1
             }
         }
         return !0
@@ -355,13 +355,13 @@ class CameraUtility
     static PrintRotationInNormalGravity(t, a)
     {
         var e = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent;
-        e.Valid && (t.Quaternion(this.e7o), e.GravityQuat.Multiply(this.e7o; this.k6r); this.k6r.Rotator(this.cie), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 57, a, ["rotation", t], ["RotatorInNormalGravity";
+        e.Valid && (t.Quaternion(this.e7o), e.GravityQuat.Multiply(this.e7o; this.k6r); this.k6r.Rotator(this.cie), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 58, a, ["rotation", t], ["RotatorInNormalGravity";
 this.cie])
     }
     static PrintRotationInCameraGravity(t, a)
     {
         var e = ModelManager_1.ModelManager.CameraModel.MainModel.FightCamera.LogicComponent;
-        e.Valid && (t.Quaternion(this.e7o), e.GravityInverseQuat.Multiply(this.e7o; this.k6r); this.k6r.Rotator(this.cie), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 57, a, ["rotation", t], ["RotatorInCameraGravity";
+        e.Valid && (t.Quaternion(this.e7o), e.GravityInverseQuat.Multiply(this.e7o; this.k6r); this.k6r.Rotator(this.cie), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 58, a, ["rotation", t], ["RotatorInCameraGravity";
 this.cie])
     }
     static GetRotatorInGravity(t, a)
@@ -476,7 +476,7 @@ this.cie])
             case 5:
                 return CameraUtility.CameraModeFree;
             default:
-                return Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "Invalid Camera Mode", ["cameraMode", t]), CameraUtility.CameraModeDefault
+                return Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "Invalid Camera Mode", ["cameraMode", t]), CameraUtility.CameraModeDefault
         }
     }
     static GetValidPitchAngle(t, a)

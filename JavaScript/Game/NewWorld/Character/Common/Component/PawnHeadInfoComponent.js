@@ -185,7 +185,7 @@ let PawnHeadInfoComponent = class PawnHeadInfoComponent extends EntityComponent_
     DestroyIconComponent()
     {
         var t;
-        this.jMl && (this.jMl.IsPending() && this.jMl.SetResult(); this.jMl = void 0; this.hor?.Destroy(); this.hor = void 0; t = this.Entity.GetComponent(0)?.GetPbDataId(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 50, "头顶组件销毁", ["PbDataId", t]), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DisActiveBattleView; this.jJr))
+        this.jMl && (this.jMl.IsPending() && this.jMl.SetResult(); this.jMl = void 0; this.hor?.Destroy(); this.hor = void 0; t = this.Entity.GetComponent(0)?.GetPbDataId(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 51, "头顶组件销毁", ["PbDataId", t]), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DisActiveBattleView; this.jJr))
     }
     async eSl()
     {
@@ -198,7 +198,7 @@ let PawnHeadInfoComponent = class PawnHeadInfoComponent extends EntityComponent_
         e.SetEntityPbDataId(t), e.RegisterNpcIconCreateCallback(() =>
         {
             this.hor = e
-        }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 50, "等待头顶组件创建(开始)", ["PbDataId", t]), await e.AddNpcIconAsync(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 50, "等待头顶组件创建(完成)", ["PbDataId", t]);
+        }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 51, "等待头顶组件创建(开始)", ["PbDataId", t]), await e.AddNpcIconAsync(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 51, "等待头顶组件创建(完成)", ["PbDataId", t]);
         this.jMl ? (this.KJr(); this.jMl.SetResult()) : (e.Destroy(); this.hor = void 0)
     }
     OnEnd()
@@ -321,7 +321,7 @@ let PawnHeadInfoComponent = class PawnHeadInfoComponent extends EntityComponent_
         var t;
         i = this.Hte;
         if (i instanceof BaseCharacterComponent_1.BaseCharacterComponent) t = i.SkeletalMesh.D_K2_GetComponentLocation();
-        e.Set(t.X, t.Y, t.Z + 2 * i.HalfHeight), Log_1.Log.CheckInfo() && Log_1.Log.Info("HudUnit", 50, "获取根头顶组件位置", ["PbDataId";
+        e.Set(t.X, t.Y, t.Z + 2 * i.HalfHeight), Log_1.Log.CheckInfo() && Log_1.Log.Info("HudUnit", 51, "获取根头顶组件位置", ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()], ["RootLocation", e], ["ActorLocation", i.ActorLocationProxy], ["MeshLocation", t]);
         else
         {

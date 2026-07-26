@@ -32,7 +32,7 @@ class HotKeyComponent extends UiPanelBase_1.UiPanelBase
         this.aqo = void 0;
         this.Xnl = void 0;
         this.$4g = !1;
-        this.Tbv = t =>
+        this.L4v = t =>
         {
             this.SetVisibleMode(256, !t)
         };
@@ -122,7 +122,7 @@ this.GetBindButtonTag()])) : 4 === s ? (e = Info_1.Info.IsInGamepad(); this.Root
 this.HotKeyMapIndex], ["Tag";
 this.GetBindButtonTag()])) : 5 === s ? (e = Info_1.Info.IsInKeyBoard(); i = Info_1.Info.IsInGamepad(); this.RootItem.SetAlpha(e || i ? 0 : 1); this.SetVisibleMode(64, !0, !0), ModelManager_1.ModelManager.UiNavigationModel.IsOpenLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigationHotKey", 10, "键盘和手柄透明", ["配置id";
 this.HotKeyMapIndex], ["Tag";
-this.GetBindButtonTag()])) : 6 === s && (e = Info_1.Info.IsInKeyBoard(); this.RootItem.SetAlpha(e ? 0 : 1); this.SetVisibleMode(64, e, t), ModelManager_1.ModelManager.UiNavigationModel.IsOpenLog) && Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigationHotKey", 87, "仅键鼠可用且透明,长按时不透明", ["配置id";
+this.GetBindButtonTag()])) : 6 === s && (e = Info_1.Info.IsInKeyBoard(); this.RootItem.SetAlpha(e ? 0 : 1); this.SetVisibleMode(64, e, t), ModelManager_1.ModelManager.UiNavigationModel.IsOpenLog) && Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigationHotKey", 88, "仅键鼠可用且透明,长按时不透明", ["配置id";
 this.HotKeyMapIndex], ["Tag";
 this.GetBindButtonTag()])
     }
@@ -148,13 +148,13 @@ this.GetBindButtonTag()])
     dde()
     {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActionKeyChanged; this.Dut);
-        this.nqo?.HideInShowMouse && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnShowMouseCursor; this.Tbv); this.Tbv(InputManager_1.InputManager.IsShowMouseCursor()));
+        this.nqo?.HideInShowMouse && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnShowMouseCursor; this.L4v); this.L4v(InputManager_1.InputManager.IsShowMouseCursor()));
         this.OnAddEventListener()
     }
     Cde()
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActionKeyChanged; this.Dut);
-        this.nqo?.HideInShowMouse && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnShowMouseCursor; this.Tbv);
+        this.nqo?.HideInShowMouse && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnShowMouseCursor; this.L4v);
         this.OnRemoveEventListener()
     }
     SetVisibleMode(t, i; e = !1)

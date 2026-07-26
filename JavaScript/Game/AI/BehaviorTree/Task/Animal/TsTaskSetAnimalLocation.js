@@ -45,7 +45,7 @@ class TsTaskSetAnimalLocation extends TsTaskAbortImmediatelyBase_1.default
                 if (this.TsBlackboardKey)
                 {
                     r = ControllerHolder_1.ControllerHolder.BlackboardController.GetVectorValueByEntity(r; this.TsBlackboardKey);
-                    if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 42, "不存在BlackboardKey", ["Key";
+                    if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 43, "不存在BlackboardKey", ["Key";
 this.TsBlackboardKey]), void this.FinishExecute(!1);
                     this.TmpVector.Set(r.X, r.Y, r.Z);
                     r = this.DetectFloor(i; this.TmpVector);

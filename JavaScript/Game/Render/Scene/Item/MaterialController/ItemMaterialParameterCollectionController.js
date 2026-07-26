@@ -19,7 +19,7 @@ class ItemMaterialParameterCollectionController
             var l = e.Scalar;
             for (let e = 0; e < l.Num(); e++) UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.GameInstance.GetWorld(), a, FNameUtil_1.FNameUtil.GetDynamicFName(l.GetKey(e)); l.Get(l.GetKey(e)))
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Render", 32, "缺失交互物着色器参数文件")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Render", 33, "缺失交互物着色器参数文件")
     }
 }
 exports.ItemMaterialParameterCollectionController = ItemMaterialParameterCollectionController;

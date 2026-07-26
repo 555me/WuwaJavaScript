@@ -206,8 +206,8 @@ class MoraleTempExpView extends BattleVisibleChildView_1.BattleVisibleChildView
     YH1(i = !1)
     {
         let s = this.BL1 ? this.WH1 + 1 : this.WH1 - 1;
-        if (i && !this.BL1 && (s += 1), s >= EXP_UNIT_COUNT) this.Wft !== this.iki ? (this.Wft += 1; this.HW1(this.Wft); this.XH1(0); this.FL1(); this.Wft === this.UQ ? this.Bgu() : this.YH1()) : this.Wft === this.UQ - 1 && 1 === this.DL1 ? this.Bgu() : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[MoraleTempExpView]进度动画播放有问题"); this.U0n = 0);
-        else if (s < 0) this.Wft !== this.iki ? (--this.Wft; this.HW1(this.Wft); this.XH1(1); this.YH1(!0)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[MoraleTempExpView]进度动画播放有问题"); this.U0n = 0);
+        if (i && !this.BL1 && (s += 1), s >= EXP_UNIT_COUNT) this.Wft !== this.iki ? (this.Wft += 1; this.HW1(this.Wft); this.XH1(0); this.FL1(); this.Wft === this.UQ ? this.Bgu() : this.YH1()) : this.Wft === this.UQ - 1 && 1 === this.DL1 ? this.Bgu() : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[MoraleTempExpView]进度动画播放有问题"); this.U0n = 0);
+        else if (s < 0) this.Wft !== this.iki ? (--this.Wft; this.HW1(this.Wft); this.XH1(1); this.YH1(!0)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[MoraleTempExpView]进度动画播放有问题"); this.U0n = 0);
         else
         {
             i = this.$H1[s];

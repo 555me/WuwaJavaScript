@@ -37,9 +37,9 @@ class MarkItem
         this.WorldPositionVector = void 0;
         this.X__ = Vector2D_1.Vector2D.Create(0, 0);
         this.GridId = 0;
-        this.WTv = 0;
-        this.KTv = void 0;
-        this.QTv = !1;
+        this.yGv = 0;
+        this.SGv = void 0;
+        this.MGv = !1;
         this.NeedPlayShowOrHideSeq = void 0;
         this.NeedPlayStartSequence = !1;
         this.h5l = void 0;
@@ -61,7 +61,7 @@ class MarkItem
     }
     get MarkItemEntity()
     {
-        return void 0 === this.wDl && MapLogger_1.MapLogger.ErrorOnce(this.MarkId ?? 0, 63, "没有初始化标记逻辑实体，请检查代码逻辑!", ["MarkId";
+        return void 0 === this.wDl && MapLogger_1.MapLogger.ErrorOnce(this.MarkId ?? 0, 64, "没有初始化标记逻辑实体，请检查代码逻辑!", ["MarkId";
 this.MarkId], ["MarkType";
 this.MarkType]);
         this.wDl
@@ -191,9 +191,9 @@ this.MarkType]);
         this.IsOutOfBound = !1;
         this.IsInAoiRange = !1;
         var t = this.InstanceDungeonOrMapConfigId;
-        this.WTv = ModelManager_1.ModelManager.MapModel.GetDungeonMapConfigId(t);
-        this.KTv = ModelManager_1.ModelManager.MapModel.GetDungeonLocateWorldMapId(t);
-        this.QTv = ConfigManager_1.ConfigManager.WorldMapConfig.IsMapInWorld(t);
+        this.yGv = ModelManager_1.ModelManager.MapModel.GetDungeonMapConfigId(t);
+        this.SGv = ModelManager_1.ModelManager.MapModel.GetDungeonLocateWorldMapId(t);
+        this.MGv = ConfigManager_1.ConfigManager.WorldMapConfig.IsMapInWorld(t);
         this.OnInitialize()
     }
     OnInitialize()
@@ -214,7 +214,7 @@ this.MarkType]);
     }
     Destroy(t = !0)
     {
-        MapLogger_1.MapLogger.Debug(63, "标记系统->MarkItem.Destroy", ["markType";
+        MapLogger_1.MapLogger.Debug(64, "标记系统->MarkItem.Destroy", ["markType";
 this.MarkType], ["MarkId";
 this.MarkId], ["InstanceDungeonId";
 this.InstanceDungeonId], ["MapId";
@@ -310,10 +310,10 @@ this.MapId]);
         M = (1 !== this.MarkItemType && (o &&= this.IsTempMapMarkShow()); this.IsCanShowView = o; this.IsTracked = r; this.MarkId && (this.IsAutoPilotTracked = ModelManager_1.ModelManager.AutoPilotModel?.GetIsTracking(this.MarkId) ?? !1), !0);
         M = !(!o || !e) && (1 === this.MapType && !r || (i.IsInAoiRange = !0), r || i.IsInAoiRange);
         i.SetChildViewVisibility(9, t.GamePlay.CanShowGravityChildIcon);
-        M = this.cI0(M);
+        M = this.vI0(M);
         i.SetChildViewVisibility(0, M)
     }
-    cI0(t)
+    vI0(t)
     {
         let i = t;
         return ModelManager_1.ModelManager.MapModel?.HasExtraUiMarkType(this.MapType) && (i = ModelManager_1.ModelManager.MapModel?.IsExtraUiMarkType(this.MapType; this.MarkType));
@@ -439,7 +439,7 @@ this.MapId]);
         let i = void 0;
         var e;
         s = ModelManager_1.ModelManager.WorldMapModel.CurrentWorldMapConfigId;
-        return (i = t || 1 === this.MapType ? this.WTv : this.KTv) !== s || (t = ModelManager_1.ModelManager.WorldMapModel.IsPlayerInActivityInstanceDungeon(); s = ModelManager_1.ModelManager.MapModel.CurrentMapConfigId; e = ModelManager_1.ModelManager.WorldMapModel.EnableInstanceDungeonFilterMark, t && e && s === i && 1 !== this.MarkType ? this.TUp() : ModelManager_1.ModelManager.WorldMapModel.IsPlayerInStoryInstanceDungeon() && 1 !== this.MarkType ? this.WMc() : (t = this.QTv; 1 === this.MapType ? t ? this.AW_() : void 0 !== this.InstanceDungeonId && this.PW_() : ModelManager_1.ModelManager.WorldMapModel.IsPlayerInWorldInstanceDungeon() ? this.Klc(t) : this.AW_()))
+        return (i = t || 1 === this.MapType ? this.yGv : this.SGv) !== s || (t = ModelManager_1.ModelManager.WorldMapModel.IsPlayerInActivityInstanceDungeon(); s = ModelManager_1.ModelManager.MapModel.CurrentMapConfigId; e = ModelManager_1.ModelManager.WorldMapModel.EnableInstanceDungeonFilterMark, t && e && s === i && 1 !== this.MarkType ? this.TUp() : ModelManager_1.ModelManager.WorldMapModel.IsPlayerInStoryInstanceDungeon() && 1 !== this.MarkType ? this.WMc() : (t = this.MGv; 1 === this.MapType ? t ? this.AW_() : void 0 !== this.InstanceDungeonId && this.PW_() : ModelManager_1.ModelManager.WorldMapModel.IsPlayerInWorldInstanceDungeon() ? this.Klc(t) : this.AW_()))
     }
     AW_()
     {

@@ -84,6 +84,30 @@ class BackgroundCard
     {
         return this.reddotdisablerule()
     }
+    get FunctionSpineAtlasPath()
+    {
+        return this.functionspineatlaspath()
+    }
+    get FunctionSpineDataPath()
+    {
+        return this.functionspinedatapath()
+    }
+    get LongSpineAtlasPath()
+    {
+        return this.longspineatlaspath()
+    }
+    get LongSpineDataPath()
+    {
+        return this.longspinedatapath()
+    }
+    get NormalSpineAtlasPath()
+    {
+        return this.normalspineatlaspath()
+    }
+    get NormalSpineDataPath()
+    {
+        return this.normalspinedatapath()
+    }
     __init(t, i)
     {
         return this.z7 = t;
@@ -208,6 +232,42 @@ class BackgroundCard
     {
         var t = this.J7.__offset(this.z7, 38);
         return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    functionspineatlaspath(t)
+    {
+        var i = this.J7.__offset(this.z7, 40);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    functionspinedatapath(t)
+    {
+        var i = this.J7.__offset(this.z7, 42);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    longspineatlaspath(t)
+    {
+        var i = this.J7.__offset(this.z7, 44);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    longspinedatapath(t)
+    {
+        var i = this.J7.__offset(this.z7, 46);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    normalspineatlaspath(t)
+    {
+        var i = this.J7.__offset(this.z7, 48);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    normalspinedatapath(t)
+    {
+        var i = this.J7.__offset(this.z7, 50);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
 }
 exports.BackgroundCard = BackgroundCard;

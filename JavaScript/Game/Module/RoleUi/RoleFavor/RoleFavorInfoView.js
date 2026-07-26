@@ -129,8 +129,8 @@ class RoleFavorInfoView extends UiViewBase_1.UiViewBase
         };
         this.t51 = (i, e) =>
         {
-            if (this.W_o = e.Voice, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 43, "播放当前点击的语音", ["this.VoicePath";
-this.W_o]), "" === this.W_o) Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "配置的语音路径为空", ["this.VoicePath";
+            if (this.W_o = e.Voice, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 44, "播放当前点击的语音", ["this.VoicePath";
+this.W_o]), "" === this.W_o) Log_1.Log.CheckError() && Log_1.Log.Error("Role", 44, "配置的语音路径为空", ["this.VoicePath";
 this.W_o]);
             else
             {
@@ -148,7 +148,7 @@ this.W_o]);
             ResourceSystem_1.ResourceSystem.LoadAsync(e.AniMontage, UE.AnimMontage; e =>
             {
                 var i, t;
-                e?.IsValid() && (t = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor()) && (t = t.Model, UiModelUtil_1.UiModelUtil.SetVisible(t, !0); i = (t = t.CheckGetComponent(1))?.MainMeshComponent) && (o.StartPlay(), (t = t.GetAnimInstanceFromSkeletalMesh(i)) && t.IsValid() ? (t.TryForceEnterLoop(), t.Montage_Play(e), t.OnMontageEnded.Add(o.OnMontageCompleted)) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "获取动画实例失败"))
+                e?.IsValid() && (t = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor()) && (t = t.Model, UiModelUtil_1.UiModelUtil.SetVisible(t, !0); i = (t = t.CheckGetComponent(1))?.MainMeshComponent) && (o.StartPlay(), (t = t.GetAnimInstanceFromSkeletalMesh(i)) && t.IsValid() ? (t.TryForceEnterLoop(), t.Montage_Play(e), t.OnMontageEnded.Add(o.OnMontageCompleted)) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 44, "获取动画实例失败"))
             }, 100; this.MemoryTag)
         };
         this.euo = () =>
@@ -254,7 +254,7 @@ this.I5t]]
         this.ClearVerticalLayout();
         this.k_o = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1); this.Icd);
         this.euo(), await this.k_o.RefreshByDataAsync(this.Ccd);
-        this.tuo(), 0 < this.Ccd.length ? this.pcd = this.Ccd[0].GetContentDataByIndex(0) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 78, "好感度分类数据列表为空!", ["角色Id";
+        this.tuo(), 0 < this.Ccd.length ? this.pcd = this.Ccd[0].GetContentDataByIndex(0) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 79, "好感度分类数据列表为空!", ["角色Id";
 this.dFe])
     }
     OnBeforeShow()
@@ -328,7 +328,7 @@ this.dFe])
                     t = Protocol_1.Aki.Protocol.l6s.Proto_Story;
                     break;
                 case 4:
-                    t = Protocol_1.Aki.Protocol.l6s.Proto_Goods;
+                    t = Protocol_1.Aki.Protocol.l6s.J1v;
                     break;
                 case 0:
                     t = Protocol_1.Aki.Protocol.l6s.m8n;
@@ -379,7 +379,7 @@ this.dFe])
     Pcd(e, i)
     {
         var t, o;
-        0 === i.GetCurVoiceState() ? (this.ClearAudio(i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 43, "关闭当前选项正在播放的语音")) : (this.j_o && 0 === this.j_o.GetCurVoiceState() && (this.ClearAudio(this.j_o), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Role", 43, "关闭上个选项播放的语音"); t = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.MASTERVOLUMEFUNCTION); o = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.VOICEVOLUMEFUNCTION), void 0 === t || 0 === t || void 0 === o || 0 === o ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("FavorVolume") : (t = e.ConfigData; o = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor(), RoleController_1.RoleController.SetRoleMorphType(o, t.Morph); this.t51(i, t)))
+        0 === i.GetCurVoiceState() ? (this.ClearAudio(i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 44, "关闭当前选项正在播放的语音")) : (this.j_o && 0 === this.j_o.GetCurVoiceState() && (this.ClearAudio(this.j_o), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Role", 44, "关闭上个选项播放的语音"); t = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.MASTERVOLUMEFUNCTION); o = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.VOICEVOLUMEFUNCTION), void 0 === t || 0 === t || void 0 === o || 0 === o ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("FavorVolume") : (t = e.ConfigData; o = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor(), RoleController_1.RoleController.SetRoleMorphType(o, t.Morph); this.t51(i, t)))
     }
     suo(e, i)
     {

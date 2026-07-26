@@ -4,6 +4,8 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.RecallFinishState = exports.RecallRequestRewardState = exports.RecallShowRewardState = void 0;
+const ModelManager_1 = require("../../../../../Manager/ModelManager");
+ActivityControllerHolder_1 = require("../../../ActivityControllerHolder");
 class RecallShowRewardState
 {
     constructor(t)
@@ -29,7 +31,9 @@ class RecallRequestRewardState
         this.EndCallBack = t
     }
     Transition(t)
-    {}
+    {
+        ModelManager_1.ModelManager.ActivityRegressModel.DisposableReward || ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.RegressDisposableRewardRequest()
+    }
     GetNextStatus()
     {
         return 2

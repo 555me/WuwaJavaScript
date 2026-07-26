@@ -41,9 +41,9 @@ class TowerDefensePlayerModel
         {
             var s = this.PossessedFollowerHandle.KscEntity;
             if (s) return s;
-            KscLog_1.KscLog.Warn("Common", 84, KscEnv_1.KscEnv.KscWorld, "塔防跟随物类型异常", ["possessed follower", s])
+            KscLog_1.KscLog.Warn("Common", 85, KscEnv_1.KscEnv.KscWorld, "塔防跟随物类型异常", ["possessed follower", s])
         }
-        else KscLog_1.KscLog.Warn("Common", 84, KscEnv_1.KscEnv.KscWorld, "塔防跟随物异常", ["possessed player";
+        else KscLog_1.KscLog.Warn("Common", 85, KscEnv_1.KscEnv.KscWorld, "塔防跟随物异常", ["possessed player";
 this.PossessedPlayerHandle?.KscEntity])
     }
     get PossessedFollowerEntity()
@@ -54,7 +54,7 @@ this.PossessedPlayerHandle?.KscEntity])
             var i = ModelManager_1.ModelManager.CreatureModel.GetEntity(s);
             if (i) return i.Entity
         }
-        KscLog_1.KscLog.Warn("Common", 84, KscEnv_1.KscEnv.KscWorld, "塔防跟随物实体异常", ["creature Id", s])
+        KscLog_1.KscLog.Warn("Common", 85, KscEnv_1.KscEnv.KscWorld, "塔防跟随物实体异常", ["creature Id", s])
     }
     get PossessedFollowerEnabled()
     {

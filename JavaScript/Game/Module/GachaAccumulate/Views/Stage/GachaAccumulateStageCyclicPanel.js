@@ -17,7 +17,7 @@ class GachaAccumulateStageCyclicPanel extends UiPanelBase_1.UiPanelBase
         this.sft = void 0;
         this.Oqp = 0;
         this.Jkt = 0;
-        this.tz0 = () =>
+        this.Hz0 = () =>
         {
             var e;
             t = ModelManager_1.ModelManager.GachaAccumulateModel.GetAccumulateData(this.Oqp);
@@ -33,13 +33,13 @@ class GachaAccumulateStageCyclicPanel extends UiPanelBase_1.UiPanelBase
         this.sft = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
         this.sft.Initialize(this.GetItem(1).GetOwner());
         this.sft.SetAllowClickBack(!1);
-        this.GetExtendToggle(0).OnStateChange.Add(this.tz0);
-        this.GetExtendToggle(0).OnUndeterminedClicked.Add(this.tz0)
+        this.GetExtendToggle(0).OnStateChange.Add(this.Hz0);
+        this.GetExtendToggle(0).OnUndeterminedClicked.Add(this.Hz0)
     }
     OnBeforeDestroy()
     {
-        this.GetExtendToggle(0)?.OnStateChange.Remove(this.tz0);
-        this.GetExtendToggle(0)?.OnUndeterminedClicked.Remove(this.tz0)
+        this.GetExtendToggle(0)?.OnStateChange.Remove(this.Hz0);
+        this.GetExtendToggle(0)?.OnUndeterminedClicked.Remove(this.Hz0)
     }
     Refresh(e, t, i)
     {

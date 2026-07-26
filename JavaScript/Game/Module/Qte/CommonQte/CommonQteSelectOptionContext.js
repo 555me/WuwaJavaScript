@@ -25,7 +25,7 @@ class CommonQteSelectOptionContext extends CommonQteContextBase_1.CommonQteConte
     }
     OnResponse()
     {
-        this.Config && (this.IsPending() || this.IsPendingSuccess() ? (this.IsPending() && (this.ResponseCount += 1); this.CheckQteConditionMatch() && (this.PassTime < this.LeastDuration ? this.QtePendingSuccess() : this.QteSuccess())) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "Qte无法接收响应", ["HandleId";
+        this.Config && (this.IsPending() || this.IsPendingSuccess() ? (this.IsPending() && (this.ResponseCount += 1); this.CheckQteConditionMatch() && (this.PassTime < this.LeastDuration ? this.QtePendingSuccess() : this.QteSuccess())) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "Qte无法接收响应", ["HandleId";
 this.HandleId], ["QteId";
 this.QteId], ["State";
 this.State]))
@@ -36,7 +36,7 @@ this.State]))
     }
     OnUpdateTime(t)
     {
-        this.Config ? (this.PassTime += t; this.CheckQteConditionMatch() ? this.PassTime < this.LeastDuration ? this.QtePendingSuccess() : this.QteSuccess() : !this.IsPermanent && this.PassTime > this.Duration && this.QteFail()) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 67, "Context中获取不到Config", ["QteId";
+        this.Config ? (this.PassTime += t; this.CheckQteConditionMatch() ? this.PassTime < this.LeastDuration ? this.QtePendingSuccess() : this.QteSuccess() : !this.IsPermanent && this.PassTime > this.Duration && this.QteFail()) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 68, "Context中获取不到Config", ["QteId";
 this.QteId]), ControllerHolder_1.ControllerHolder.CommonQteController.StopCurrentQte())
     }
     GetAction(t)

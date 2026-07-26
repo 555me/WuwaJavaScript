@@ -35,17 +35,17 @@ class TreasureHuntController extends ControllerBase_1.ControllerBase
     }
     static AddCompassTrack(e)
     {
-        ModelManager_1.ModelManager.TreasureHuntModel?.IsInTracking(e) || (ModelManager_1.ModelManager.TreasureHuntModel?.AddCompassTrack(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Track", 67, "[TreasureHuntModel]添加追踪信息", ["entityId", e]))
+        ModelManager_1.ModelManager.TreasureHuntModel?.IsInTracking(e) || (ModelManager_1.ModelManager.TreasureHuntModel?.AddCompassTrack(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Track", 68, "[TreasureHuntModel]添加追踪信息", ["entityId", e]))
     }
     static RemoveCompassTrack(e)
     {
-        ModelManager_1.ModelManager.TreasureHuntModel?.IsInTracking(e) && (ModelManager_1.ModelManager.TreasureHuntModel?.RemoveCompassTrack(e); this.fHl === e && this.ClearNearbyTrack(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Track", 67, "[TreasureHuntModel]移除追踪信息", ["entityId", e])
+        ModelManager_1.ModelManager.TreasureHuntModel?.IsInTracking(e) && (ModelManager_1.ModelManager.TreasureHuntModel?.RemoveCompassTrack(e); this.fHl === e && this.ClearNearbyTrack(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Track", 68, "[TreasureHuntModel]移除追踪信息", ["entityId", e])
     }
     static SetCompassActive(e, t; r = !0)
     {
         var n = this.gHl;
         a = VisibleStateUtil_1.VisibleStateUtil.SetVisible(this.gHl, e, t);
-        (this.gHl = a) !== n && (n = 0 === a, ModelManager_1.ModelManager.TreasureHuntModel?.SetCompassActive(n)), r && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Track", 67, "[TreasureHuntController]设置指南针显示", ["isVisible", e], ["reason", t], ["state", a])
+        (this.gHl = a) !== n && (n = 0 === a, ModelManager_1.ModelManager.TreasureHuntModel?.SetCompassActive(n)), r && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Track", 68, "[TreasureHuntController]设置指南针显示", ["isVisible", e], ["reason", t], ["state", a])
     }
     static SetNearbyTrack(e)
     {
@@ -60,11 +60,11 @@ class TreasureHuntController extends ControllerBase_1.ControllerBase
             TrackType: r.TrackType,
             Offset: r.IconOffset,
             IsSubTrack: !1
-        }, TrackController_1.TrackController.StartTrack(t); this.fHl = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Track", 67, "[TreasureHuntController]设置附近追踪", ["entityId", e]), ModelManager_1.ModelManager.TreasureHuntModel?.SetNearbyTrack(e))
+        }, TrackController_1.TrackController.StartTrack(t); this.fHl = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Track", 68, "[TreasureHuntController]设置附近追踪", ["entityId", e]), ModelManager_1.ModelManager.TreasureHuntModel?.SetNearbyTrack(e))
     }
     static ClearNearbyTrack()
     {
-        0 !== this.fHl && (TrackController_1.TrackController.EndTrack(3; this.fHl), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Track", 67, "[TreasureHuntController]清理附近追踪", ["entityId";
+        0 !== this.fHl && (TrackController_1.TrackController.EndTrack(3; this.fHl), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Track", 68, "[TreasureHuntController]清理附近追踪", ["entityId";
 this.fHl]); this.fHl = 0), ModelManager_1.ModelManager.TreasureHuntModel?.ClearNearbyTrack()
     }
 }

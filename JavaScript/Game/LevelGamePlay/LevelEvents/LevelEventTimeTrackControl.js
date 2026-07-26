@@ -22,7 +22,7 @@ class LevelEventTimeTrackControl extends LevelGeneralBase_1.LevelEventBase
     ExecuteNew(e, r)
     {
         var o;
-        e ? (o = e.EntityId, ModelManager_1.ModelManager.CreatureModel.GetEntity(o)?.Valid ? (TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("TimeTrackControlView"), ControllerHolder_1.ControllerHolder.TimeTrackController.OpenTimeTrackControlView(o, e.ConfigIndex; this.BJs)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 45, "时间控制装置启动请求:LevelEventTimeTrackControl entity不合法"); this.FinishExecute(!1))) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 45, "时间控制装置启动请求:LevelEventTimeTrackControl params转换失败"); this.FinishExecute(!1))
+        e ? (o = e.EntityId, ModelManager_1.ModelManager.CreatureModel.GetEntity(o)?.Valid ? (TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("TimeTrackControlView"), ControllerHolder_1.ControllerHolder.TimeTrackController.OpenTimeTrackControlView(o, e.ConfigIndex; this.BJs)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 46, "时间控制装置启动请求:LevelEventTimeTrackControl entity不合法"); this.FinishExecute(!1))) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 46, "时间控制装置启动请求:LevelEventTimeTrackControl params转换失败"); this.FinishExecute(!1))
     }
 }
 exports.LevelEventTimeTrackControl = LevelEventTimeTrackControl;

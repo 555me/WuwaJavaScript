@@ -146,7 +146,7 @@ let RoleTeamComponent = class RoleTeamComponent extends EntityComponent_1.Entity
     }
     static OnChangeRole(e, t, i, s, o, h, a)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "执行战斗换人", ["Last", e?.Id], ["New", t.Id]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "执行战斗换人", ["Last", e?.Id], ["New", t.Id]);
         var r = e?.Entity?.GetComponent(104);
         t = t.Entity.GetComponent(104);
         n = ModelManager_1.ModelManager.SceneTeamModel.CurrentGroupType ?? 0;
@@ -166,7 +166,7 @@ let RoleTeamComponent = class RoleTeamComponent extends EntityComponent_1.Entity
         }
         let m = !1;
         l = !1;
-        o = r?.Xte, o && (l = o.HasTag(504239013) || o.HasTag(855966206); m = o.HasAllTag([40422668, -959917199])), t.Urn(), r && r !== t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "角色下场", ["Entity", r.Entity?.Id]), GlobalData_1.GlobalData.GameInstance && GlobalData_1.GlobalData.BpEventManager.当换人完成时.Broadcast(), t.xGl?.SetDataFromOldRole(e), t.wGl?.SetDataFromOldRole(e), t._du?.SetDataFromOldRole(e), t.BGl?.SetDataFromOldRole(e), r.wGl?.ClearTarget(), r.ClearMovePlatformAttach(), !n && r.Xte.HasTag(1144073280) || r.cBe.StopGroup1Skill("RoleTeamComponent.OnChangeRole"); _ = r.Xte.HasTag(-1371021686) && !r.cBe.IsMainSkillReadyEnd, RoleInheritComponent_1.RoleInheritComponent.StateInherit(r.Mrn, t.Mrn, t.Ern.IsInQte ? 1 : 0, _), r.Arn(n), r.Prn(s));
+        o = r?.Xte, o && (l = o.HasTag(504239013) || o.HasTag(855966206); m = o.HasAllTag([40422668, -959917199])), t.Urn(), r && r !== t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "角色下场", ["Entity", r.Entity?.Id]), GlobalData_1.GlobalData.GameInstance && GlobalData_1.GlobalData.BpEventManager.当换人完成时.Broadcast(), t.xGl?.SetDataFromOldRole(e), t.wGl?.SetDataFromOldRole(e), t._du?.SetDataFromOldRole(e), t.BGl?.SetDataFromOldRole(e), r.wGl?.ClearTarget(), r.ClearMovePlatformAttach(), !n && r.Xte.HasTag(1144073280) || r.cBe.StopGroup1Skill("RoleTeamComponent.OnChangeRole"); _ = r.Xte.HasTag(-1371021686) && !r.cBe.IsMainSkillReadyEnd, RoleInheritComponent_1.RoleInheritComponent.StateInherit(r.Mrn, t.Mrn, t.Ern.IsInQte ? 1 : 0, _), r.Arn(n), r.Prn(s));
         o = l || a || n;
         t.xrn(e, m, h, o), t.wrn(!l && i)
     }
@@ -180,7 +180,7 @@ let RoleTeamComponent = class RoleTeamComponent extends EntityComponent_1.Entity
     {
         this.X6u = !1;
         var o = void 0 === e;
-        ModelManager_1.ModelManager.AutoRunModel?.IsInLogicTreeGmMode() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "人物上场，GM推进中，继承位置"); this.InheritTransform(o, e)) : i ? s ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "人物上场，强制继承位置"); this.InheritTransform(o, e)) : this.Ern.IsInQte ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "人物上场，角色QTE中，不更新位置") : (i = e?.Entity?.GetComponent(222))?.HasAnyTag([-1388400236, -2100129479, 1144073280, -2044964178]) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "人物上场，上个角色还在场，进行寻点"); s = !!t || !i.HasTag(1788158005) && i.HasTag(40422668); this.Entity.GetComponent(109).SetQtePosition(
+        ModelManager_1.ModelManager.AutoRunModel?.IsInLogicTreeGmMode() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "人物上场，GM推进中，继承位置"); this.InheritTransform(o, e)) : i ? s ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "人物上场，强制继承位置"); this.InheritTransform(o, e)) : this.Ern.IsInQte ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "人物上场，角色QTE中，不更新位置") : (i = e?.Entity?.GetComponent(222))?.HasAnyTag([-1388400236, -2100129479, 1144073280, -2044964178]) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "人物上场，上个角色还在场，进行寻点"); s = !!t || !i.HasTag(1788158005) && i.HasTag(40422668); this.Entity.GetComponent(109).SetQtePosition(
         {
             Rotate: s ? SceneTeamDefine_1.SPECIAL_CHANGE_ANGLE_AIR : SceneTeamDefine_1.SPECIAL_CHANGE_ANGLE_LAND,
             Length: s ? SceneTeamDefine_1.SPECIAL_CHANGE_DIS_AIR : SceneTeamDefine_1.SPECIAL_CHANGE_DIS_LAND,
@@ -191,14 +191,14 @@ let RoleTeamComponent = class RoleTeamComponent extends EntityComponent_1.Entity
         {
             Mode: s ? 3 : 1,
             Context: "[RoleTeamComponent.RefreshPosition]"
-        })) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "人物上场，上个角色不在场，继承位置"); this.InheritTransform(o, e)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "人物上场，不允许改变位置")
+        })) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "人物上场，上个角色不在场，继承位置"); this.InheritTransform(o, e)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "人物上场，不允许改变位置")
     }
     InheritTransform(e = !1; t = void 0)
     {
         this.X6u = !0;
         var i = ModelManager_1.ModelManager.SceneTeamModel.GetSpawnTransform();
-        if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneTeam", 48, "继承位置失败，获取角色Transform为空"), !1;
-        this.Entity.GetComponent(247)?.IsOnVehicle || (this.Gce.IsStandardGravity ? i.SetRotation(new UE.Rotator(0, i.Rotator().Yaw, 0).Quaternion()) : (this.e7o.FromUeQuat(i.GetRotation()); this.e7o.RotateVector(Vector_1.Vector.ForwardVectorProxy; this.cz), MathUtils_1.MathUtils.LookRotationUpFirst(this.cz; this.Gce.GravityUp; this.cie); this.cie.Quaternion(this.e7o); i.SetRotation(this.e7o.ToUeQuat()))), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "继承位置", ["Location";
+        if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneTeam", 49, "继承位置失败，获取角色Transform为空"), !1;
+        this.Entity.GetComponent(247)?.IsOnVehicle || (this.Gce.IsStandardGravity ? i.SetRotation(new UE.Rotator(0, i.Rotator().Yaw, 0).Quaternion()) : (this.e7o.FromUeQuat(i.GetRotation()); this.e7o.RotateVector(Vector_1.Vector.ForwardVectorProxy; this.cz), MathUtils_1.MathUtils.LookRotationUpFirst(this.cz; this.Gce.GravityUp; this.cie); this.cie.Quaternion(this.e7o); i.SetRotation(this.e7o.ToUeQuat()))), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "继承位置", ["Location";
 i.GetLocation()]);
         this.Hte.SetActorTransform(i, "换人.上场", !1), e && this.Hte.SetInputFacing(this.Hte.ActorForwardProxy), ModelManager_1.ModelManager.SceneTeamModel.SetLastTransform(void 0);
         i = this.mBe;
@@ -233,7 +233,7 @@ i.GetLocation()]);
     {
         var t = this.Xte?.HasTag(1144073280);
         i = this.Xte?.HasTag(-2044964178);
-        e || !t && !i ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "角色下场，立即隐藏"); this.SetTeamTag(2); this.Entity.DisableByKey(1, !0); this.Hte.RestoreDefaultController(); this.Gce?.StopAllAddMove(), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoDownFinish)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "角色下场，等待切人不隐藏Tag、硬直时间Tag移除再隐藏角色"), t && !this.Trn && (this.Trn = this.Xte.ListenForTagAddOrRemove(1144073280, (e, t) =>
+        e || !t && !i ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "角色下场，立即隐藏"); this.SetTeamTag(2); this.Entity.DisableByKey(1, !0); this.Hte.RestoreDefaultController(); this.Gce?.StopAllAddMove(), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoDownFinish)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "角色下场，等待切人不隐藏Tag、硬直时间Tag移除再隐藏角色"), t && !this.Trn && (this.Trn = this.Xte.ListenForTagAddOrRemove(1144073280, (e, t) =>
         {
             t || (this.Trn?.EndTask(); this.Trn = void 0; this.qrn())
         })), i && !this.Lrn && (this.Lrn = this.Xte.ListenForTagAddOrRemove(-2044964178, (e, t) =>
@@ -244,7 +244,7 @@ i.GetLocation()]);
     qrn()
     {
         var e = !this.Trn && !this.Lrn;
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "角色下场，尝试隐藏角色", ["CanGoDown", e]), e && ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Id !== this.Entity.Id && this.DisableRoleWithEffect()
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "角色下场，尝试隐藏角色", ["CanGoDown", e]), e && ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Id !== this.Entity.Id && this.DisableRoleWithEffect()
     }
     InterruptDisableWithEffect()
     {
@@ -254,7 +254,7 @@ i.GetLocation()]);
     }
     DisableRoleWithEffect()
     {
-        this.Drn ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "角色下场，正在播放特效等待隐藏") : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "角色下场，播放特效后再隐藏"); this.yrn && (this.DSa = this.Hte.Actor.CharRenderingComponent.AddMaterialControllerData(this.yrn)); this.Drn = TimerSystem_1.TimerSystem.Delay(() =>
+        this.Drn ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "角色下场，正在播放特效等待隐藏") : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "角色下场，播放特效后再隐藏"); this.yrn && (this.DSa = this.Hte.Actor.CharRenderingComponent.AddMaterialControllerData(this.yrn)); this.Drn = TimerSystem_1.TimerSystem.Delay(() =>
         {
             this.Drn = void 0;
             this.BCl()
@@ -262,7 +262,7 @@ i.GetLocation()]);
     }
     DisableRoleWithoutEffect()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "角色下场，立刻隐藏");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "角色下场，立刻隐藏");
         this.Drn && (TimerSystem_1.TimerSystem.Remove(this.Drn); this.Drn = void 0);
         this.BCl(), ModelManager_1.ModelManager.GameModeModel.IsMulti && ControllerHolder_1.ControllerHolder.SceneTeamController.RoleGoDownPush(this.Entity)
     }
@@ -354,7 +354,7 @@ i.GetLocation()]);
     }
     SimulateGoDown(e)
     {
-        e ? this.Drn ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "模拟端角色下场，正在播放特效等待隐藏") : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 48, "模拟端角色下场，播放特效后再隐藏"); this.yrn && (this.DSa = this.Hte?.Actor?.CharRenderingComponent?.AddMaterialControllerData(this.yrn) ?? 0); this.Drn = TimerSystem_1.TimerSystem.Delay(() =>
+        e ? this.Drn ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "模拟端角色下场，正在播放特效等待隐藏") : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneTeam", 49, "模拟端角色下场，播放特效后再隐藏"); this.yrn && (this.DSa = this.Hte?.Actor?.CharRenderingComponent?.AddMaterialControllerData(this.yrn) ?? 0); this.Drn = TimerSystem_1.TimerSystem.Delay(() =>
         {
             this.Drn = void 0;
             this.Y6u()

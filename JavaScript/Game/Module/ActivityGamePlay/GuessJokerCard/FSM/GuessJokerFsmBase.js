@@ -23,7 +23,7 @@ class GuessJokerFsmBase
     }
     RegisterState(t, s)
     {
-        this.StateMap.has(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJokerFsmBase 注册状态失败", ["stateType", t]) : this.StateMap.set(t, s)
+        this.StateMap.has(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "GuessJokerFsmBase 注册状态失败", ["stateType", t]) : this.StateMap.set(t, s)
     }
     ChangeState(t)
     {
@@ -33,7 +33,7 @@ class GuessJokerFsmBase
     Usu(t)
     {
         if (this.StateMap.has(t)) return this.StateMap.get(t);
-        Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJokerFsmBase 获取状态实例失败", ["stateType", t])
+        Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "GuessJokerFsmBase 获取状态实例失败", ["stateType", t])
     }
     GetCurrentStateType()
     {

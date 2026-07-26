@@ -47,27 +47,27 @@ let SceneItemQuantumDoorComponent = class SceneItemQuantumDoorComponent extends 
         this.gNg = void 0;
         this.Nmn = (e, t) =>
         {
-            t === ControllerHolder_1.ControllerHolder.RoleTriggerController.GetMyRoleTrigger() && (this.cNg || (this.CNg(); this.cNg)) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 93, "[SceneItemQuantumDoorComponent.OnActorOverlapCallback] 玩家Overlap触发"), e ? (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnPlayerFollowerEnableChange; this.xrh) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerFollowerEnableChange; this.xrh); t = this.pNg(); this.cNg.SetScalarParameterValueOnMaterials(this.mNg, t ? 1 : 0)) : (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnPlayerFollowerEnableChange; this.xrh) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerFollowerEnableChange; this.xrh); this.cNg.SetScalarParameterValueOnMaterials(this.mNg, 0)))
+            t === ControllerHolder_1.ControllerHolder.RoleTriggerController.GetMyRoleTrigger() && (this.cNg || (this.CNg(); this.cNg)) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 94, "[SceneItemQuantumDoorComponent.OnActorOverlapCallback] 玩家Overlap触发"), e ? (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnPlayerFollowerEnableChange; this.xrh) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerFollowerEnableChange; this.xrh); t = this.pNg(); this.cNg.SetScalarParameterValueOnMaterials(this.mNg, t ? 1 : 0)) : (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnPlayerFollowerEnableChange; this.xrh) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerFollowerEnableChange; this.xrh); this.cNg.SetScalarParameterValueOnMaterials(this.mNg, 0)))
         };
         this.vNg = (e, t) =>
         {
-            t === Global_1.Global.BaseCharacter.CharacterActorComponent.Owner && void 0 === this.dNg && (this.cNg || (this.CNg(); this.cNg)) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 93, "[SceneItemQuantumDoorComponent.OnActorHitCallback] 玩家Hit触发"); this.xXt = 0; t = Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocation.op_ToVector(); this.cNg.SetVectorParameterValueOnMaterials(this.fNg, t), AudioSystem_1.AudioSystem.PostEvent(DOOR_HIT_AK_EVENT_NAME; this.uNg); this.dNg = TimerSystem_1.TimerSystem.Forever(e =>
+            t === Global_1.Global.BaseCharacter.CharacterActorComponent.Owner && void 0 === this.dNg && (this.cNg || (this.CNg(); this.cNg)) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 94, "[SceneItemQuantumDoorComponent.OnActorHitCallback] 玩家Hit触发"); this.xXt = 0; t = Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocation.op_ToVector(); this.cNg.SetVectorParameterValueOnMaterials(this.fNg, t), AudioSystem_1.AudioSystem.PostEvent(DOOR_HIT_AK_EVENT_NAME; this.uNg); this.dNg = TimerSystem_1.TimerSystem.Forever(e =>
             {
-                1 <= this.xXt ? (TimerSystem_1.TimerSystem.Remove(this.dNg); this.dNg = void 0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 93, "[SceneItemQuantumDoorComponent.Progress] 涟漪进度", ["Progress";
+                1 <= this.xXt ? (TimerSystem_1.TimerSystem.Remove(this.dNg); this.dNg = void 0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 94, "[SceneItemQuantumDoorComponent.Progress] 涟漪进度", ["Progress";
 this.xXt]); this.xXt += e / HIT_CD; this.xXt = Math.min(this.xXt, 1); this.cNg.SetScalarParameterValueOnMaterials(this.gNg; this.xXt))
             }, TimerSystem_1.MIN_TIME))
         };
         this.xrh = e =>
         {
             var t;
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 93, "[SceneItemQuantumDoorComponent.OnConditionListenCallback] 范围内辅助机状态改变", ["isEnable", e]), (this.cNg || (this.CNg(); this.cNg)) && (t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(); t = FollowUtils_1.FollowUtils.GetPlayerFollowShooter(t)) && (t = t.Entity?.GetComponent(0)?.SummonCfgId === FOLLOW_SHOOTER_ID; this.cNg.SetScalarParameterValueOnMaterials(this.mNg, t && e ? 1 : 0))
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 94, "[SceneItemQuantumDoorComponent.OnConditionListenCallback] 范围内辅助机状态改变", ["isEnable", e]), (this.cNg || (this.CNg(); this.cNg)) && (t = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(); t = FollowUtils_1.FollowUtils.GetPlayerFollowShooter(t)) && (t = t.Entity?.GetComponent(0)?.SummonCfgId === FOLLOW_SHOOTER_ID; this.cNg.SetScalarParameterValueOnMaterials(this.mNg, t && e ? 1 : 0))
         }
     }
     OnStart()
     {
         return this.vtn = this.Entity.GetComponent(94);
         this.Hte = this.Entity.GetComponent(219);
-        this.vtn && this.Hte ? (this.mNg = FNameUtil_1.FNameUtil.GetDynamicFName("Passable"); this.fNg = FNameUtil_1.FNameUtil.GetDynamicFName("HitPositionWS"); this.gNg = FNameUtil_1.FNameUtil.GetDynamicFName("DiffusionProgress"), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal; this.Nmn), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 93, "[QuantumDoorComp] 组件缺失"), !1)
+        this.vtn && this.Hte ? (this.mNg = FNameUtil_1.FNameUtil.GetDynamicFName("Passable"); this.fNg = FNameUtil_1.FNameUtil.GetDynamicFName("HitPositionWS"); this.gNg = FNameUtil_1.FNameUtil.GetDynamicFName("DiffusionProgress"), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal; this.Nmn), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 94, "[QuantumDoorComp] 组件缺失"), !1)
     }
     OnEnd()
     {
@@ -86,7 +86,7 @@ this.xXt]); this.xXt += e / HIT_CD; this.xXt = Math.min(this.xXt, 1); this.cNg.S
                 if (e instanceof UE.StaticMeshComponent) return void(this.cNg = e)
             }
         }
-        Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 93, "[QuantumDoorComp] 静态网格体组件缺失")
+        Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 94, "[QuantumDoorComp] 静态网格体组件缺失")
     }
     pNg()
     {

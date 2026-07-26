@@ -55,6 +55,8 @@ RedDotActivityRegressRecommend_1 = require("./RedDots/Activity/Recall/RedDotActi
 RedDotActivityRegressRewardBtn_1 = require("./RedDots/Activity/Recall/RedDotActivityRegressRewardBtn");
 RedDotActivityRegressShopDiscount_1 = require("./RedDots/Activity/Recall/RedDotActivityRegressShopDiscount");
 RedDotActivityRegressTrialRole_1 = require("./RedDots/Activity/Recall/RedDotActivityRegressTrialRole");
+RedDotRoverlikeQuestRewardBtn_1 = require("./RedDots/Activity/Roverlike/RedDotRoverlikeQuestRewardBtn");
+RedDotRoverlikeShopRewardBtn_1 = require("./RedDots/Activity/Roverlike/RedDotRoverlikeShopRewardBtn");
 AdventurePeriodicityTab_1 = require("./RedDots/AdventureGuideSystem/AdventurePeriodicityTab");
 RedDotAdventureBattleButton_1 = require("./RedDots/AdventureGuideSystem/RedDotAdventureBattleButton");
 RedDotAdventureChallengeTab_1 = require("./RedDots/AdventureGuideSystem/RedDotAdventureChallengeTab");
@@ -300,6 +302,7 @@ VisionOneKeyEquipRedDot_1 = require("./RedDots/Vision/VisionOneKeyEquipRedDot");
 VisionTabRedDot_1 = require("./RedDots/Vision/VisionTabRedDot");
 RedDotWeaponResonanceTab_1 = require("./RedDots/Weapon/RedDotWeaponResonanceTab");
 RedDotWeatherCentral_1 = require("./RedDots/WeatherCentral/RedDotWeatherCentral");
+RedDotMotorcycleSceneButtonRedDot_1 = require("./RedDots/MotorcycleDevelop/RedDotMotorcycleSceneButtonRedDot");
 class RedDotModel extends ModelBase_1.ModelBase
 {
     constructor()
@@ -580,6 +583,7 @@ class RedDotModel extends ModelBase_1.ModelBase
         this.qp("MotorcycleDiyStickerPartTab", new RedDotMotorcycleDiyStickerPartTab_1.RedDotMotorcycleDiyStickerPartTab);
         this.qp("MotorcycleDiyDecorationTab", new RedDotMotorcycleDiyDecorationTab_1.RedDotMotorcycleDiyDecorationTab);
         this.qp("MotorcycleDiyDecorationPartTab", new RedDotMotorcycleDiyDecorationPartTab_1.RedDotMotorcycleDiyDecorationPartTab);
+        this.qp("MotorcycleSceneButtonRedDot", new RedDotMotorcycleSceneButtonRedDot_1.RedDotMotorcycleSceneButtonRedDot);
         this.qp("MotorcycleDiyFramePreTab", new RedDotMotorcycleDiyFramePreTab_1.RedDotMotorcycleDiyFramePreTab);
         this.qp("MotorcycleDiyStickerPreTab", new RedDotMotorcycleDiyStickerPreTab_1.RedDotMotorcycleDiyStickerPreTab);
         this.qp("MotorcycleDiyStickerPrePartTab", new RedDotMotorcycleDiyStickerPrePartTab_1.RedDotMotorcycleDiyStickerPrePartTab);
@@ -610,6 +614,8 @@ class RedDotModel extends ModelBase_1.ModelBase
         this.qp("RedDotKurotatoNormalRewardBtn", new RedDotKurotatoNormalRewardBtn_1.RedDotKurotatoNormalRewardBtn);
         this.qp("RedDotKurotatoLimitRewardBtn", new RedDotKurotatoLimitRewardBtn_1.RedDotKurotatoLimitRewardBtn);
         this.qp("RedDotKurotatoLimitRewardTabItem", new RedDotKurotatoLimitRewardTabItem_1.RedDotKurotatoLimitRewardTabItem);
+        this.qp("RedDotRoverlikeQuestRewardBtn", new RedDotRoverlikeQuestRewardBtn_1.RedDotRoverlikeQuestRewardBtn);
+        this.qp("RedDotRoverlikeShopRewardBtn", new RedDotRoverlikeShopRewardBtn_1.RedDotRoverlikeShopRewardBtn);
         this.War(), !0
     }
     qp(e, t)
@@ -623,8 +629,8 @@ class RedDotModel extends ModelBase_1.ModelBase
         o = ConfigManager_1.ConfigManager.RedDotConfig.GetRelativeNameMap();
         for ([e, t] of this.jar)
         {
-            var i = t.Element.GetParentName() ?? o.get(e);
-            void 0 === i || StringUtils_1.StringUtils.IsEmpty(i) || (i = this.jar.get(i)) && i.AddChild(t)
+            var r = t.Element.GetParentName() ?? o.get(e);
+            void 0 === r || StringUtils_1.StringUtils.IsEmpty(r) || (r = this.jar.get(r)) && r.AddChild(t)
         }
     }
     Kar(e, t)
@@ -657,7 +663,7 @@ class RedDotModel extends ModelBase_1.ModelBase
         {
             var t = new Set;
             o = (this.Qar(e, t), new StringBuilder_1.StringBuilder);
-            for (const i of t) o.Append(i.ToRedDotString());
+            for (const r of t) o.Append(r.ToRedDotString());
             Log_1.Log.CheckInfo() && Log_1.Log.Info("RedDot", 10, o.ToString())
         }
     }
@@ -667,21 +673,21 @@ class RedDotModel extends ModelBase_1.ModelBase
         if (t)
         {
             var o = new Set;
-            this.Qar(t, o), Log_1.Log.CheckInfo() && Log_1.Log.Info("RedDot", 69, "===========开始打印红点状态===========", ["Name", e]);
-            for (const i of o) i.PrintStateDebugString();
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("RedDot", 69, "===========结束打印红点状态===========", ["Name", e])
+            this.Qar(t, o), Log_1.Log.CheckInfo() && Log_1.Log.Info("RedDot", 70, "===========开始打印红点状态===========", ["Name", e]);
+            for (const r of o) r.PrintStateDebugString();
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("RedDot", 70, "===========结束打印红点状态===========", ["Name", e])
         }
     }
     SwitchAllRedDot(e)
     {
         RedDotBase_1.RedDotData.StateByGm = e;
         var t = new Set;
-        for (const i of this.jar.values())
+        for (const r of this.jar.values())
         {
-            var o = i.Element;
+            var o = r.Element;
             t.add(o)
         }
-        for (const r of t) r.SetRedDotActiveByGm(e)
+        for (const i of t) i.SetRedDotActiveByGm(e)
     }
 }
 exports.RedDotModel = RedDotModel;

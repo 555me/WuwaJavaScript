@@ -60,7 +60,7 @@ class AnimalStandbyMontageConfig extends ConfigBase_1.ConfigBase
             e = (UE.KuroStaticLibrary.LoadFileToString(e, t); e = (0, puerts_1.$unref)(e), JSON.parse(e));
             for (const i of e) i.Bp && "" !== i.Bp && (this.sPd.has(i.Bp) || this.sPd.set(i.Bp, []); this.sPd.get(i.Bp).push(i))
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 50, "不存在AnimalStandbyTag.json文件。", ["Path", t])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 51, "不存在AnimalStandbyTag.json文件。", ["Path", t])
     }
 }
 exports.AnimalStandbyMontageConfig = AnimalStandbyMontageConfig;

@@ -60,7 +60,7 @@ class CommonCurrencyItem extends UiPanelBase_1.UiPanelBase
     }
     set ButtonFunction(e)
     {
-        e !== this._Y_ && Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 34, "Test");
+        e !== this._Y_ && Log_1.Log.CheckDebug() && Log_1.Log.Debug("WeeklyRogue", 35, "Test");
         this._Y_ = e
     }
     OnRegisterComponent()

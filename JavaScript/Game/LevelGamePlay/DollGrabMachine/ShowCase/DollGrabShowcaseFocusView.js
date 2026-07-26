@@ -29,10 +29,10 @@ class DollGrabShowcaseFocusView extends UiViewBase_1.UiViewBase
         this.Data = void 0;
         this.lqe = void 0;
         this.UOt = !0;
-        this.lAv = !0;
+        this.a9v = !0;
         this.pKe = t =>
         {
-            t && (t = t.pointerPosition, LguiUtil_1.LguiUtil.ConvertPointerPositionToLguiPosition(t; this.LastPosition); this._Av(!1))
+            t && (t = t.pointerPosition, LguiUtil_1.LguiUtil.ConvertPointerPositionToLguiPosition(t; this.LastPosition); this.h9v(!1))
         };
         this.vKe = t =>
         {
@@ -40,7 +40,7 @@ class DollGrabShowcaseFocusView extends UiViewBase_1.UiViewBase
         };
         this.SKe = t =>
         {
-            t && this._Av(!0)
+            t && this.h9v(!0)
         };
         this.Rvt = () =>
         {
@@ -48,7 +48,7 @@ class DollGrabShowcaseFocusView extends UiViewBase_1.UiViewBase
         };
         this.G8i = t =>
         {
-            Info_1.Info.IsInGamepad() && (0 === t ? this._Av(!0) : (this._Av(!1); this.LastRotation.Yaw -= t * GAMEPAD_SPEED; this.Data?.DollShowCaseActor?.K2_SetActorRotation(this.LastRotation.ToUeRotator(), !1)))
+            Info_1.Info.IsInGamepad() && (0 === t ? this.h9v(!0) : (this.h9v(!1); this.LastRotation.Yaw -= t * GAMEPAD_SPEED; this.Data?.DollShowCaseActor?.K2_SetActorRotation(this.LastRotation.ToUeRotator(), !1)))
         }
     }
     OnRegisterComponent()
@@ -63,11 +63,11 @@ class DollGrabShowcaseFocusView extends UiViewBase_1.UiViewBase
     async OnBeforeStartAsync()
     {
         this.Data = this.OpenParam, await this.zDn();
-        this._Av(!0)
+        this.h9v(!0)
     }
-    _Av(t)
+    h9v(t)
     {
-        this.lAv !== t && (this.lAv = t; this.GetItem(2).SetUIActive(t); this.GetItem(3).SetUIActive(t))
+        this.a9v !== t && (this.a9v = t; this.GetItem(2).SetUIActive(t); this.GetItem(3).SetUIActive(t))
     }
     PlayDollIdleAnimation()
     {

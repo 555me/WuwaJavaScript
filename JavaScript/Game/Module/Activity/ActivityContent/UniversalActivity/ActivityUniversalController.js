@@ -44,7 +44,7 @@ class ActivityUniversalController extends ActivityControllerBase_1.ActivityContr
     }
     OnInit()
     {
-        return ActivityUniversalController.MFe(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 37, "初始化通用活动"), !0
+        return ActivityUniversalController.MFe(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 38, "初始化通用活动"), !0
     }
     OnClear()
     {
@@ -71,7 +71,7 @@ class ActivityUniversalController extends ActivityControllerBase_1.ActivityContr
                 case 2:
                     t.length < 1 || (r = t[0]; i = t.slice(1); this.SFe(r, i))
             }
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 37, "通用活动功能触发", ["Type", e.FunctionType], ["Params", t])
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 38, "通用活动功能触发", ["Type", e.FunctionType], ["Params", t])
         }
     }
     static EFe(e)

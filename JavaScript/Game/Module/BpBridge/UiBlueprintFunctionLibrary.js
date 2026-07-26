@@ -398,11 +398,11 @@ class UiBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     }
     static EnablePhotographTimeDilation(e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Photograph", 57, "EnablePhotographTimeDilation", ["timeDilation", e]), ModelManager_1.ModelManager.PhotographModel?.SetPhotographTimeDilation(e)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Photograph", 58, "EnablePhotographTimeDilation", ["timeDilation", e]), ModelManager_1.ModelManager.PhotographModel?.SetPhotographTimeDilation(e)
     }
     static DisablePhotographTimeDilation()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Photograph", 57, "DisablePhotographTimeDilation"), ModelManager_1.ModelManager.PhotographModel?.SetPhotographTimeDilation(1)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Photograph", 58, "DisablePhotographTimeDilation"), ModelManager_1.ModelManager.PhotographModel?.SetPhotographTimeDilation(1)
     }
     static GetTopViewName()
     {

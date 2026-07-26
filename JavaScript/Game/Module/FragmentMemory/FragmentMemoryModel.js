@@ -88,7 +88,7 @@ class FragmentMemoryModel extends ModelBase_1.ModelBase
     {
         var t = e.VBs.s5n;
         let o = this.awn.get(t);
-        o || (Log_1.Log.CheckInfo() && Log_1.Log.Info("FragmentMemory", 27, "记忆历程数据刷新时找不到数据", ["id", t]); o = new FragmentMemoryData_1.FragmentMemoryCollectData), o.Phrase(e.VBs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFragmentMemoryCollectUpdate)
+        o || (Log_1.Log.CheckInfo() && Log_1.Log.Info("FragmentMemory", 28, "记忆历程数据刷新时找不到数据", ["id", t]); o = new FragmentMemoryData_1.FragmentMemoryCollectData), o.Phrase(e.VBs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFragmentMemoryCollectUpdate)
     }
     _wn(e)
     {

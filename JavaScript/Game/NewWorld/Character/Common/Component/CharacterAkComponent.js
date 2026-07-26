@@ -125,7 +125,7 @@ let CharacterAkComponent = class CharacterAkComponent extends EntityComponent_1.
             i = this.Hte?.Actor;
             if (!e || !i)
             {
-                if (e) return void(i || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 55, "实体类型设置音量控制: 无法获取角色Actor"));
+                if (e) return void(i || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 56, "实体类型设置音量控制: 无法获取角色Actor"));
                 throw Error("实体类型设置音量控制: 无法获取实体类型")
             }
             AUDIO_ENTITY_TYPE_VOLUME_CONTROL.forEach((t, o) =>
@@ -137,7 +137,7 @@ let CharacterAkComponent = class CharacterAkComponent extends EntityComponent_1.
                 {
                     Actor: i
                 })
-            }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 55, "实体类型设置音量控制: SOLO此类型，静音其他类型", ["actor", i.ActorLabel], ["entityType", e], ["rtpc", AUDIO_ENTITY_TYPE_VOLUME_CONTROL.get(e)])
+            }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 56, "实体类型设置音量控制: SOLO此类型，静音其他类型", ["actor", i.ActorLabel], ["entityType", e], ["rtpc", AUDIO_ENTITY_TYPE_VOLUME_CONTROL.get(e)])
         }
         OnEnd()
         {
@@ -149,14 +149,14 @@ let CharacterAkComponent = class CharacterAkComponent extends EntityComponent_1.
         {
             var o = this.Entity.GetComponent(0).GetRoleId();
             e = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(o).GetAudioData().GetAudioPathByName(t);
-            e ? this.XZt.EventPath && !e.CanInterrupt || (e = e.AudioPath; this.XZt.EventPath !== e && (AudioController_1.AudioController.StopEvent(this.XZt), e ? (AudioController_1.AudioController.PostEvent(e; this.Hte.Actor; this.XZt), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 21, "事件播放指定音效", ["audioEventPath", e])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 21, "没有事件播放指定音效"))) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 21, "没有配置目标角色动作音效,到角色动画音效表中配置", ["角色Id", o.toString()], ["角色动作", t])
+            e ? this.XZt.EventPath && !e.CanInterrupt || (e = e.AudioPath; this.XZt.EventPath !== e && (AudioController_1.AudioController.StopEvent(this.XZt), e ? (AudioController_1.AudioController.PostEvent(e; this.Hte.Actor; this.XZt), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 22, "事件播放指定音效", ["audioEventPath", e])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 22, "没有事件播放指定音效"))) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCore", 22, "没有配置目标角色动作音效,到角色动画音效表中配置", ["角色Id", o.toString()], ["角色动作", t])
         }
         SetSwitchByData(t, o)
         {
             for (const i of o)
             {
                 var e = i.split(".");
-                2 === e.length ? t.SetSwitch(void 0, e[0], e[1]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 57, "[PostAkEvent] switchData配置无效", ["ActorName:";
+                2 === e.length ? t.SetSwitch(void 0, e[0], e[1]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 58, "[PostAkEvent] switchData配置无效", ["ActorName:";
 this.Hte.Actor.GetName()], ["switchArray:", e])
             }
         }
@@ -166,13 +166,13 @@ this.Hte.Actor.GetName()], ["switchArray:", e])
                 ++t)
             {
                 var i = e.Get(t).split(".");
-                2 === i.length ? o.SetSwitch(void 0, i[0], i[1]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 57, "[PostAkEvent] switchData配置无效", ["ActorName:";
+                2 === i.length ? o.SetSwitch(void 0, i[0], i[1]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 58, "[PostAkEvent] switchData配置无效", ["ActorName:";
 this.Hte.Actor.GetName()], ["switchArray:", i])
             }
         }
         PostAkEvent(t, o, e, i, r)
         {
-            return o ? (this.SetSwitchByUeData(t, i); this.DynamicConditionProxy.Do(this.Hte), r ? t.PostAkEvent(o, 0, void 0; o.GetName()) : UE.AkGameplayStatics.D_PostEventAtLocation(o; this.Hte.ActorLocation, Rotator_1.Rotator.ZeroRotator; o.GetName(); this.Hte.Actor)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 57, "[PostAkEvent] eventPtr无效", ["ActorName:";
+            return o ? (this.SetSwitchByUeData(t, i); this.DynamicConditionProxy.Do(this.Hte), r ? t.PostAkEvent(o, 0, void 0; o.GetName()) : UE.AkGameplayStatics.D_PostEventAtLocation(o; this.Hte.ActorLocation, Rotator_1.Rotator.ZeroRotator; o.GetName(); this.Hte.Actor)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 58, "[PostAkEvent] eventPtr无效", ["ActorName:";
 this.Hte.Actor?.GetName()]), -1)
         }
         SetDebug(t)
@@ -188,7 +188,7 @@ this.Hte.Actor?.GetName()]), -1)
             var o = this.Hte.Actor;
             t = o.GetName();
             e = o.K2_GetComponentsByClass(UE.AkComponent.StaticClass());
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 57, "---------------------------------------------"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 57, "CharacterAkComponent Tick Debug;
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 58, "---------------------------------------------"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 58, "CharacterAkComponent Tick Debug;
                 ",["
                 Actor: ",t]);
                 for (let t = 0; t < e.Num();
@@ -196,10 +196,10 @@ this.Hte.Actor?.GetName()]), -1)
                 {
                     var i;
                     r = e.Get(t);
-                    r instanceof UE.AkComponent && (i = r.D_K2_GetComponentLocation(), UE.KismetSystemLibrary.D_DrawDebugSphere(o, i, DEBUG_RADIUS, DEBUG_SEG, ColorUtils_1.ColorUtils.LinearRed, 0), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Audio", 57, "-----------AkComponent信息:", ["Comp:";
+                    r instanceof UE.AkComponent && (i = r.D_K2_GetComponentLocation(), UE.KismetSystemLibrary.D_DrawDebugSphere(o, i, DEBUG_RADIUS, DEBUG_SEG, ColorUtils_1.ColorUtils.LinearRed, 0), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Audio", 58, "-----------AkComponent信息:", ["Comp:";
 r.GetName()], ["AttachSocketName:", r.AttachSocketName])
                 }
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 57, "-----------AkStatic信息:", ["State:", AkComponentStatic.AkMoveState])
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 58, "-----------AkStatic信息:", ["State:", AkComponentStatic.AkMoveState])
             }
             GetAkComponentBySocketName(t)
             {

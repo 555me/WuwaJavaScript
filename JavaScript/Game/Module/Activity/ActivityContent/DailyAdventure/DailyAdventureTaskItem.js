@@ -74,7 +74,7 @@ this.pOe]]
                 }, a];
                 l.push(o)
             }
-            1 !== l.length ? Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "[日常探险活动] 任务奖励配置不正确", ["TaskId";
+            1 !== l.length ? Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 38, "[日常探险活动] 任务奖励配置不正确", ["TaskId";
 this.Pe.TaskId]) : (h = {
                 Item: l[0],
                 HasClaimed: 2 === this.Pe.TaskState

@@ -53,7 +53,7 @@ class Stat
         if (!t || 0 === t.length) return Log_1.Log.CheckError() && Log_1.Log.Error("Stat", 1, "统计创建失败，名字为空"), Stat.uth;
         Stat.m6?.Start();
         let S = t;
-        S.length > CycleCounter_1.STAT_MAX_NAME_LENGTH && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Stat", 30, "Stat名字过长", ["name", t]); S = t.substring(0, CycleCounter_1.STAT_MAX_NAME_LENGTH));
+        S.length > CycleCounter_1.STAT_MAX_NAME_LENGTH && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Stat", 31, "Stat名字过长", ["name", t]); S = t.substring(0, CycleCounter_1.STAT_MAX_NAME_LENGTH));
         t = Stat.Enable ? cpp_1.FKuroCycleCounter.CreateCycleCounter(S) : -1;
         t = new Stat(S, t, e);
         return Stat.Enable && (t.ac = 2), Stat.m6?.Stop(), t

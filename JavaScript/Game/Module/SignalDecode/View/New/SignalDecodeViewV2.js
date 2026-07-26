@@ -274,7 +274,7 @@ this.wMo.Init(this.GetItem(5), e)]);
                     this.GetItem(0).SetUIActive(!1);
                     this.GetItem(1).SetUIActive(!0), i && this.dEo();
                     let e = BG_NOISE_AUDIO_EVENTNAME;
-                    3 === ModelManager_1.ModelManager.SignalDecodeModel.CurrentGameplayType && (e = i ? BG_BGM_AUDIO_EVENTNAME : BG_BGM_AUDIO_RESUME_EVENTNAME, Log_1.Log.CheckError()) && Log_1.Log.Error("Audio", 18, "BGM事件", ["eventName", e]);
+                    3 === ModelManager_1.ModelManager.SignalDecodeModel.CurrentGameplayType && (e = i ? BG_BGM_AUDIO_EVENTNAME : BG_BGM_AUDIO_RESUME_EVENTNAME, Log_1.Log.CheckError()) && Log_1.Log.Error("Audio", 19, "BGM事件", ["eventName", e]);
                     this.XZi(e; this.HMo);
                     break
                 }
@@ -319,7 +319,7 @@ this.wMo.Init(this.GetItem(5), e)]);
     XZi(e, i)
     {
         var t = ConfigManager_1.ConfigManager.AudioConfig.GetAudioPath(e);
-        t && "" !== t.Path ? AudioController_1.AudioController.PostEventByUi(t.Path, i) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 18, "获取Audio配表信息错误！请检查Audio的配置是否存在！", ["name", e])
+        t && "" !== t.Path ? AudioController_1.AudioController.PostEventByUi(t.Path, i) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 19, "获取Audio配表信息错误！请检查Audio的配置是否存在！", ["name", e])
     }
     sEo()
     {

@@ -17,7 +17,7 @@ function tryCatchWrapper(t, e, r)
     }
     catch (t)
     {
-        t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("FilterWithState", 72, e, t, ["debugValue", r], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("FilterWithState", 72, e, ["debugValue", r], ["error", t])
+        t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("FilterWithState", 73, e, t, ["debugValue", r], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("FilterWithState", 73, e, ["debugValue", r], ["error", t])
     }
 }
 exports.filterTypePriority = [0, 1, 2];
@@ -62,7 +62,7 @@ class Filter
         }
         catch (t)
         {
-            t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("FilterWithState", 72, "业务层执行过滤器的判定标准的时候异常", t, ["target", e], ["error", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("FilterWithState", 72, "业务层执行过滤器的判定标准的时候异常, 并且捕获的不是Error", ["target", e])
+            t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("FilterWithState", 73, "业务层执行过滤器的判定标准的时候异常", t, ["target", e], ["error", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("FilterWithState", 73, "业务层执行过滤器的判定标准的时候异常, 并且捕获的不是Error", ["target", e])
         }
         return !1
     }

@@ -29,7 +29,7 @@ class EffectModelAudioSpec extends EffectSpec_1.EffectSpec
         }) : this.N2c = EffectAudioController_1.EffectAudioController.AddPlayEffectAudio(this.EffectModel; this.ege, t?.HitEffectType, void 0, () =>
         {
             this.N2c = 0
-        })) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[Game.EffectAudio] 无效的 EffectModel") : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 56, "[Game.Effect] 无效的 AudioEvent", ["EffectModel";
+        })) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 43, "[Game.EffectAudio] 无效的 EffectModel") : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 57, "[Game.Effect] 无效的 AudioEvent", ["EffectModel";
 this.EffectModel?.GetName()], ["EffectActor";
 this.ege?.GetName()])
     }

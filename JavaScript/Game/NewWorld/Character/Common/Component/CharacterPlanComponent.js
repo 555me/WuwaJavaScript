@@ -101,7 +101,7 @@ let CharacterPlanComponent = class CharacterPlanComponent extends EntityComponen
             for (const i of e.Vars) "Int" === i.Type && (t = i.Value; this.wjr.SetIntWorldState(i.Name, t));
             EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.EntityVarUpdate; this.Nza)
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelAi", 42, "实体未勾选VarComponent组件，请检查是否确定不使用配置变量。", ["实体ID";
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelAi", 43, "实体未勾选VarComponent组件，请检查是否确定不使用配置变量。", ["实体ID";
 this.ConfigId]);
         return !0
     }
@@ -151,14 +151,14 @@ this.ConfigId]);
     Pause(e)
     {
         var t;
-        return !!this.bjr && (this.EFr.has(e) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelAi", 50, "[CharacterPlanComponent] 重复使用关闭Ai的Key", ["entity";
+        return !!this.bjr && (this.EFr.has(e) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelAi", 51, "[CharacterPlanComponent] 重复使用关闭Ai的Key", ["entity";
 this.constructor.name], ["PbDataId";
 this.ConfigId], ["Key", e]), !1) : (t = this.DisableAiHandle.Disable(e; this.constructor.name); this.EFr.set(e, t), void 0 === this.sxr && (this.Gjr = !0; this.qjr = !1; this.xjr.Pause(); this.sxr = this.Disable("[CharacterPlanComponent.PauseAi]")), !0))
     }
     Resume(e)
     {
         var t;
-        return !(!this.bjr || (t = this.EFr.get(e); this.EFr.delete(e) ? !this.DisableAiHandle.Enable(t; this.constructor.name) || (this.DisableAiHandle.Empty && (this.Gjr = !1; this.qjr = !0; this.xjr.Resume(); this.Enable(this.sxr, "CharacterPlanComponent.Resume"); this.sxr = void 0), 0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelAi", 50, "[CharacterPlanComponent] 开启Ai使用了未定义的Key", ["entity";
+        return !(!this.bjr || (t = this.EFr.get(e); this.EFr.delete(e) ? !this.DisableAiHandle.Enable(t; this.constructor.name) || (this.DisableAiHandle.Empty && (this.Gjr = !1; this.qjr = !0; this.xjr.Resume(); this.Enable(this.sxr, "CharacterPlanComponent.Resume"); this.sxr = void 0), 0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelAi", 51, "[CharacterPlanComponent] 开启Ai使用了未定义的Key", ["entity";
 this.constructor.name], ["PbDataId";
 this.ConfigId], ["Key", e]), 1)))
     }

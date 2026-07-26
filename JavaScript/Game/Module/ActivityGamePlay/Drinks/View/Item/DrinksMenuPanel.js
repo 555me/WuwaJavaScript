@@ -64,12 +64,12 @@ class DrinksMenuPanel extends UiPanelBase_1.UiPanelBase
             {
                 if (s)
                 {
-                    if (2 <= this.CurrentSelectedBatching.size) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 77, "CurrentSelectedBatching Size Error"));
+                    if (2 <= this.CurrentSelectedBatching.size) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 78, "CurrentSelectedBatching Size Error"));
                     this.CurrentSelectedBatching.add(t)
                 }
                 else
                 {
-                    if (!this.CurrentSelectedBatching.has(t)) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 77, "CurrentSelectedBatching includes Error", ["id", t]));
+                    if (!this.CurrentSelectedBatching.has(t)) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 78, "CurrentSelectedBatching includes Error", ["id", t]));
                     this.CurrentSelectedBatching.delete(t)
                 }
                 LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0); this.BatchingKey; this.CurrentSelectedBatching.size);
@@ -84,7 +84,7 @@ class DrinksMenuPanel extends UiPanelBase_1.UiPanelBase
         this.iGu = () =>
         {
             var e = ModelManager_1.ModelManager.DrinksModel?.GetCurStep();
-            4 === e ? ModelManager_1.ModelManager.DrinksModel.UpdateOrnament(this.CurrentSelectedOrnament, !0) : 2 === e ? 2 < this.CurrentSelectedBatching.size ? Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 77, "Batching Select Size Error", ["set";
+            4 === e ? ModelManager_1.ModelManager.DrinksModel.UpdateOrnament(this.CurrentSelectedOrnament, !0) : 2 === e ? 2 < this.CurrentSelectedBatching.size ? Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 78, "Batching Select Size Error", ["set";
 this.CurrentSelectedBatching]) : (0 < this.CurrentSelectedBatching.size && UiLayer_1.UiLayer.SetShowMaskLayer("DrinksGameplayView", !0), ModelManager_1.ModelManager.DrinksModel.UpdateBatching(this.CurrentSelectedBatching, !0)) : 0 !== this.CurrentSelectedDrinks && (UiLayer_1.UiLayer.SetShowMaskLayer("DrinksGameplayView", !0), ModelManager_1.ModelManager.DrinksModel.UpdateDrinkBase(this.CurrentSelectedDrinks, !0))
         }
     }

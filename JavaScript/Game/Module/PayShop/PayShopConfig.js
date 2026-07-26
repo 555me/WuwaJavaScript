@@ -14,32 +14,32 @@ PayShopRecommendById_1 = require("../../../Core/Define/ConfigQuery/PayShopRecomm
 ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
 class PayShopConfig extends ConfigBase_1.ConfigBase
 {
-    GetPayShopGoodsLocalText(o)
+    GetPayShopGoodsLocalText(e)
     {
-        return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(o)
+        return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e)
     }
-    GetPayShopConfig(o)
+    GetPayShopConfig(e)
     {
-        var e = PayShopById_1.configPayShopById.GetConfig(o);
-        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 10, "查询商城数据失败,查看商业化商城表格PayShop", ["商城ID", o]), e
+        var o = PayShopById_1.configPayShopById.GetConfig(e);
+        return o || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 10, "查询商城数据失败,查看商业化商城表格PayShop", ["商城ID", e]), o
     }
-    GetPayShopDirectGoods(o)
+    GetPayShopDirectGoods(e)
     {
-        var e = PayShopDirectGoodsByGoodsId_1.configPayShopDirectGoodsByGoodsId.GetConfig(o);
-        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 10, "查询直购商品ID数据失败,查看商业化商城表格PayShopDirectGoods", ["直购商品ID", o]), e
+        var o = PayShopDirectGoodsByGoodsId_1.configPayShopDirectGoodsByGoodsId.GetConfig(e);
+        return o || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 10, "查询直购商品ID数据失败,查看商业化商城表格PayShopDirectGoods", ["直购商品ID", e]), o
     }
-    GetPayShopCondition(o)
+    GetPayShopCondition(e)
     {
-        var e = PayShopConditionById_1.configPayShopConditionById.GetConfig(o);
-        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 10, "查询商品条件ID数据失败,查看商业化商城表格PayShopCondition", ["商品条件ID", o]), e
+        var o = PayShopConditionById_1.configPayShopConditionById.GetConfig(e);
+        return o || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 10, "查询商品条件ID数据失败,查看商业化商城表格PayShopCondition", ["商品条件ID", e]), o
     }
-    GetPayShopConditionLocalText(o)
+    GetPayShopConditionLocalText(e)
     {
-        return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(o)
+        return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e)
     }
-    GetShopDiscountLabel(o)
+    GetShopDiscountLabel(e)
     {
-        return "ShopDiscountLabel_" + o
+        return "ShopDiscountLabel_" + e
     }
     GetMonthCardShopId()
     {
@@ -53,9 +53,9 @@ class PayShopConfig extends ConfigBase_1.ConfigBase
     {
         return CommonParamById_1.configCommonParamById.GetIntArrayConfig("RecommendRoleSkinId")
     }
-    GetRecommendDataById(o)
+    GetRecommendDataById(e)
     {
-        return PayShopRecommendById_1.configPayShopRecommendById.GetConfig(o)
+        return PayShopRecommendById_1.configPayShopRecommendById.GetConfig(e)
     }
     GetBuySkinDetailWeaponCameraId()
     {
@@ -72,6 +72,10 @@ class PayShopConfig extends ConfigBase_1.ConfigBase
     GetBuySkinDetailWeaponCameraConfigId()
     {
         return CommonParamById_1.configCommonParamById.GetStringConfig("BuySkinDetailWeaponCameraConfigId")
+    }
+    GetPreviewPayGiftItemTemplateId()
+    {
+        return CommonParamById_1.configCommonParamById.GetIntConfig("PayGiftTemplateId")
     }
 }
 exports.PayShopConfig = PayShopConfig;

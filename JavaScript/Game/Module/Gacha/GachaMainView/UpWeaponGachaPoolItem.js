@@ -79,6 +79,7 @@ class UpWeaponGachaPoolItem extends GachaPoolItem_1.GachaPoolItem
                 if (!e)
                 {
                     h = await LguiUtil_1.LguiUtil.LoadPrefabByAsync(s, t);
+                    if (!h) return;
                     e = h.GetComponentByClass(UE.UIItem.StaticClass());
                     let i = this.aGc.get(e);
                     i || (i = new LevelSequencePlayer_1.LevelSequencePlayer(e); this.aGc.set(e, i));

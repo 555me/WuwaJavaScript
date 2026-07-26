@@ -65,10 +65,10 @@ this.Syt]]
         this.RefreshPlayerTexture();
         this.K7e();
         this.RefreshMuteItem();
-        this.wA0();
+        this.sU0();
         this.sPa(), i ? this.SetToggleState(1) : this.SetToggleState(0)
     }
-    wA0()
+    sU0()
     {
         var t;
         ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId() ? (t = void 0 !== this.pSt && "" !== this.pSt?.GetSdkUserId(); this.GetTexture(8)?.SetUIActive(t); t = ConfigManager_1.ConfigManager.UiResourceConfig.GetThirdPartyLogoTexturePath("40"); this.SetTextureByPath(t; this.GetTexture(8))) : this.GetTexture(8)?.SetUIActive(!1)

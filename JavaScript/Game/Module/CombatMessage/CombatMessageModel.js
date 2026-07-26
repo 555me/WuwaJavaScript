@@ -51,7 +51,7 @@ class CombatMessageBuffer
         var r, o, a;
         t ? (r = t?.GetComponent(59)) ? e ? (o = i.J8n) ? (a = t?.GetComponent(0); this.RecordMessageTime(o; a.GetPbDataId()); a = o + this.TimelineOffset, r.AddToQueue(e, i, s, a)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("MultiplayerCombat", 14, "[CombatMessageModel.Push]失败, messageTime非法", ["CreatureDataId";
 this.CreatureDataId], ["id", e], ["messageTime", o]), CombatMessageController_1.CombatMessageController.Process(e, t, s, i)) : Log_1.Log.CheckError() && Log_1.Log.Error("MultiplayerCombat", 14, "[CombatMessageModel.Push]失败, id非法", ["CreatureDataId";
-this.CreatureDataId], ["id", e]) : CombatMessageController_1.CombatMessageController.Process(e, t, s, i) : Log_1.Log.CheckError() && Log_1.Log.Error("MultiplayerCombat", 19, "[CombatMessageModel.Push]失败, entity非法", ["CreatureDataId";
+this.CreatureDataId], ["id", e]) : CombatMessageController_1.CombatMessageController.Process(e, t, s, i) : Log_1.Log.CheckError() && Log_1.Log.Error("MultiplayerCombat", 20, "[CombatMessageModel.Push]失败, entity非法", ["CreatureDataId";
 this.CreatureDataId], ["id", e])
     }
     RecordMessageTime(e, t; i = !1)
@@ -166,7 +166,7 @@ class CombatMessageModel extends ModelBase_1.ModelBase
     GenMessageId()
     {
         var e = ++this.LIt | BigInt(this.zoh) << MESSAGE_ID_MASK;
-        return this.Gul && Log_1.Log.CheckError() && Log_1.Log.Error("CombatInfo", 35, "[GenMessageId]Debug", ["messageId", e]), e
+        return this.Gul && Log_1.Log.CheckError() && Log_1.Log.Error("CombatInfo", 36, "[GenMessageId]Debug", ["messageId", e]), e
     }
     SetLastPrefix(e)
     {

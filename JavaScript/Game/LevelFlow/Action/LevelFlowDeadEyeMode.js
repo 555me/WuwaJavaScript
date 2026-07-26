@@ -30,7 +30,7 @@ class LevelFlowDeadEyeMode extends LevelFlowActionBase_1.LevelFlowActionBase
     }
     OnExecute()
     {
-        this.OPt ? ControllerHolder_1.ControllerHolder.DeadEyeModeController.EnterDeadEyeModeWithoutEntity(this.OPt) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "执行行为LevelFlowDeadEyeMode失败，参数错误"); this.FinishExecute(!1))
+        this.OPt ? ControllerHolder_1.ControllerHolder.DeadEyeModeController.EnterDeadEyeModeWithoutEntity(this.OPt) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "执行行为LevelFlowDeadEyeMode失败，参数错误"); this.FinishExecute(!1))
     }
     OnRemoveEventListener()
     {

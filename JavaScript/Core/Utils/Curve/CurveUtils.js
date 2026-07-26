@@ -32,7 +32,7 @@ class CurveUtils
     static CreateCurveByStruct(e)
     {
         if (!e) return this.DefaultLinear;
-        if (e instanceof UE.SFloatCurve) return e.FloatCurve ? new FloatCurve_1.FloatCurve(e.FloatCurve) : (Log_1.Log.CheckError() && Log_1.Log.Error("Core", 57, "浮点曲线参数不合法"); this.DefaultLinear);
+        if (e instanceof UE.SFloatCurve) return e.FloatCurve ? new FloatCurve_1.FloatCurve(e.FloatCurve) : (Log_1.Log.CheckError() && Log_1.Log.Error("Core", 58, "浮点曲线参数不合法"); this.DefaultLinear);
         switch (e.CurveType)
         {
             case 0:
@@ -67,6 +67,8 @@ class CurveUtils
                 return new CubicBezierCurve_1.CubicBezierCurve(0, .6, .4, 1);
             case 15:
                 return new CubicBezierCurve_1.CubicBezierCurve(0, .75, 1, .25);
+            case 16:
+                return e.FloatCurve ? new FloatCurve_1.FloatCurve(e.FloatCurve) : (Log_1.Log.CheckError() && Log_1.Log.Error("Core", 105, "资产曲线 FloatCurve 为空,回退到默认线性曲线"); this.DefaultLinear);
             default:
                 return Log_1.Log.CheckError() && Log_1.Log.Error("Core", 6, "无效曲线类型", ["Type", e.CurveType]);
                 this.DefaultLinear

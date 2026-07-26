@@ -388,7 +388,7 @@ this.Acl]]
     {
         let i = !1;
         var t, e;
-        (i = !(!ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance() && 1 !== this.Pe?.ForFunction) || i) ? this.GetButton(9).RootUIComp.SetUIActive(!1): (t = this.CurSelectRole?.GetDataId(), (e = this.Pe?.GetDetailButtonVisible) ? this.GetButton(9).RootUIComp.SetUIActive(e(t)) : this.GetButton(9).RootUIComp.SetUIActive(!0))
+        (i = 1 === this.Pe?.ForFunction || i) ? this.GetButton(9).RootUIComp.SetUIActive(!1): (t = this.CurSelectRole?.GetDataId(), (e = this.Pe?.GetDetailButtonVisible) ? this.GetButton(9).RootUIComp.SetUIActive(e(t)) : this.GetButton(9).RootUIComp.SetUIActive(!0))
     }
     Kdf()
     {
@@ -513,7 +513,7 @@ this.Acl]]
             t = this.r1o(e);
             if (t) return [t, t]
         }
-        Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 53, "聚焦引导extraParam项配置有误", ["configParams", i])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 54, "聚焦引导extraParam项配置有误", ["configParams", i])
     }
     r1o(t)
     {

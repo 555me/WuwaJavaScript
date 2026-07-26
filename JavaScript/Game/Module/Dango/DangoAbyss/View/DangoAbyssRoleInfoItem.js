@@ -47,7 +47,7 @@ class DangoAbyssRoleInfoItem extends UiPanelBase_1.UiPanelBase
         };
         this.RGc = () =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 75, "点击升级按钮");
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 76, "点击升级按钮");
             var t = this.ViewModel.GetDangoId();
             UiManager_1.UiManager.OpenView("DangoAbyssLevelUpView", t)
         };

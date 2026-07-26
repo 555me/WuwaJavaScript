@@ -65,7 +65,7 @@ class WeatherCentralMainView extends UiViewBase_1.UiViewBase
         };
         this.p5t = () =>
         {
-            if (this.bdf < 0) Log_1.Log.CheckError() && Log_1.Log.Error("Weather", 90, "选择的天气非法或没有选择天气！");
+            if (this.bdf < 0) Log_1.Log.CheckError() && Log_1.Log.Error("Weather", 91, "选择的天气非法或没有选择天气！");
             else
             {
                 var e = ModelManager_1.ModelManager.AreaModel.GetCurrentAreaId();
@@ -186,7 +186,7 @@ this.Ddf?.RefreshByDataAsync(s, !0)])
     {
         UiManager_1.UiManager.ResetToBattleView(), ControllerHolder_1.ControllerHolder.AutoPilotController.ExitAutoPilot("WeatherSwitch");
         var t = ModelManager_1.ModelManager.WeatherModel.GetAccelerateWeatherTime(this.bdf);
-        t <= 0 ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Weather", 90, "无需时间加速"); this.c6f(), ModelManager_1.ModelManager.WeatherModel.ObservatoryModule.PlayWeatherControlSequence(this.d6f)) : ModelManager_1.ModelManager.WeatherModel.ObservatoryModule.AccelerateTime(e, t; this.d6f; this.c6f)
+        t <= 0 ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Weather", 91, "无需时间加速"); this.c6f(), ModelManager_1.ModelManager.WeatherModel.ObservatoryModule.PlayWeatherControlSequence(this.d6f)) : ModelManager_1.ModelManager.WeatherModel.ObservatoryModule.AccelerateTime(e, t; this.d6f; this.c6f)
     }
     N8e(e, t)
     {

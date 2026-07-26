@@ -36,9 +36,9 @@ class QuickHackCameraControlView extends UiTickViewBase_1.UiTickViewBase
         this.$pt = void 0;
         this.GMp = 1;
         this.OMp = void 0;
-        this.FM0 = !1;
-        this.NM0 = 0;
-        this.VM0 = 0;
+        this.KM0 = !1;
+        this.QM0 = 0;
+        this.XM0 = 0;
         this.Dmp = () =>
         {
             var e = new QuickHackCameraControlItem_1.QuickHackCameraControlItem;
@@ -47,23 +47,23 @@ class QuickHackCameraControlView extends UiTickViewBase_1.UiTickViewBase
         this.xmp = () =>
         {
             this.$pt.StopSequenceByKey("Switch", !1, !1);
-            this.FM0 = !0;
+            this.KM0 = !0;
             this.$pt.PlaySequencePurely("Switch");
             var e = ModelManager_1.ModelManager.QuickHackModel;
             t = e.CameraControlPbDataIdList;
             t && (this.Ump?.RefreshByData(t); this.Ump?.SelectGridProxy(e.CurrentCameraControlIndex));
-            this.Q90();
-            this.LY0(!0)
+            this.kH0();
+            this.gz0(!0)
         };
         this._cr = e =>
         {
-            "Switch" === e && this.FM0 && (this.FM0 = !1, ModelManager_1.ModelManager.QuickHackModel.CameraControlAutoOpenQuickHack) && this.jM0()
+            "Switch" === e && this.KM0 && (this.KM0 = !1, ModelManager_1.ModelManager.QuickHackModel.CameraControlAutoOpenQuickHack) && this.zM0()
         };
         this.OnShowMouseCursor = e =>
         {
-            this.HM0()
+            this.YM0()
         };
-        this.HM0 = () =>
+        this.YM0 = () =>
         {
             this.GetItem(12).SetUIActive(Info_1.Info.IsInKeyBoard() && !InputManager_1.InputManager.IsShowMouseCursor())
         };
@@ -94,7 +94,7 @@ class QuickHackCameraControlView extends UiTickViewBase_1.UiTickViewBase
         };
         this.Csp = () =>
         {
-            this.IsShow && this.jM0()
+            this.IsShow && this.zM0()
         };
         this.lPe = () =>
         {
@@ -161,33 +161,33 @@ this.Csp]]
         var e, t;
         i = ModelManager_1.ModelManager.QuickHackModel;
         this.Ump && (t = void 0 !== (e = i.CameraControlPbDataIdList) ? e.length : -1; i = i.CurrentCameraControlIndex, e && (this.Ump.RefreshByData(e); this.Ump.SelectGridProxy(i)), 2 <= t) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "QuickHack_MultiCamera");
-        this.HM0(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnShowMouseCursor; this.OnShowMouseCursor), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange; this.HM0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuickHackCameraControlChange; this.xmp), UiProhibitFightInputCenter_1.UiProhibitFightInputCenter.RegisterExtraRefreshData(this.Info.Name, this), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag();
+        this.YM0(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnShowMouseCursor; this.OnShowMouseCursor), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange; this.YM0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuickHackCameraControlChange; this.xmp), UiProhibitFightInputCenter_1.UiProhibitFightInputCenter.RegisterExtraRefreshData(this.Info.Name, this), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag();
         this.GetSlider(4).OnValueChangeCb.Bind(this.CHs);
-        this.Q90()
+        this.kH0()
     }
     async OnPlayingStartSequenceAsync()
     {
         QuickHackController_1.QuickHackController.ChangeCameraByCurrentPbDataId();
-        this.LY0(!0), await super.OnPlayingStartSequenceAsync()
+        this.gz0(!0), await super.OnPlayingStartSequenceAsync()
     }
     OnAfterShow()
     {
         var e = this.GetButton(3);
         e = (e.OnPointDownCallBack.Bind(this.FMp), e.OnPointUpCallBack.Bind(this.$Mp), e.OnPointCancelCallBack.Bind(this.$Mp); this.GetButton(5));
-        e.OnPointDownCallBack.Bind(this.jMp), e.OnPointUpCallBack.Bind(this.WMp), e.OnPointCancelCallBack.Bind(this.WMp), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.WheelAxis; this.cci), ModelManager_1.ModelManager.QuickHackModel.CameraControlAutoOpenQuickHack && this.jM0()
+        e.OnPointDownCallBack.Bind(this.jMp), e.OnPointUpCallBack.Bind(this.WMp), e.OnPointCancelCallBack.Bind(this.WMp), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.WheelAxis; this.cci), ModelManager_1.ModelManager.QuickHackModel.CameraControlAutoOpenQuickHack && this.zM0()
     }
     OnTick()
     {
-        this.LY0()
+        this.gz0()
     }
-    LY0(e = !1)
+    gz0(e = !1)
     {
         var t = ModelManager_1.ModelManager.CameraModel.MainModel.CameraRotator;
         i = t.Pitch;
-        i = (!e && i === this.NM0 || (this.$M0(i); this.NM0 = i), t.Yaw);
-        !e && i === this.VM0 || (this.WM0(i); this.VM0 = i)
+        i = (!e && i === this.QM0 || (this.JM0(i); this.QM0 = i), t.Yaw);
+        !e && i === this.XM0 || (this.ZM0(i); this.XM0 = i)
     }
-    $M0(e)
+    JM0(e)
     {
         var t = ModelManager_1.ModelManager.QuickHackModel;
         e = MathUtils_1.MathUtils.WrapAngle(e - t.CameraControlDefaultPitch);
@@ -198,7 +198,7 @@ this.Csp]]
         this.GetText(0).SetText(Math.round(e).toString());
         this.GetSlider(14).SetValue(i, !1)
     }
-    WM0(e)
+    ZM0(e)
     {
         var t = ModelManager_1.ModelManager.QuickHackModel;
         e = MathUtils_1.MathUtils.WrapAngle(e - t.CameraControlDefaultYaw);
@@ -216,10 +216,10 @@ this.Csp]]
     }
     OnAfterHide()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnShowMouseCursor; this.OnShowMouseCursor), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange; this.HM0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuickHackCameraControlChange; this.xmp), UiProhibitFightInputCenter_1.UiProhibitFightInputCenter.UnRegisterExtraRefreshData(this.Info.Name), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag();
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnShowMouseCursor; this.OnShowMouseCursor), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange; this.YM0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuickHackCameraControlChange; this.xmp), UiProhibitFightInputCenter_1.UiProhibitFightInputCenter.UnRegisterExtraRefreshData(this.Info.Name), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag();
         this.GetSlider(4).OnValueChangeCb.Unbind(), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.WheelAxis; this.cci)
     }
-    Q90()
+    kH0()
     {
         var e = this.GetSlider(4);
         t = ModelManager_1.ModelManager.QuickHackModel;
@@ -238,7 +238,7 @@ this.Csp]]
     {
         return [InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.AxisInput.CameraInput.CameraRotationTag, InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.MouseInputTag, InputDistributeDefine_1.inputDistributeTagDefine.UiInputRoot.NavigationTag]
     }
-    jM0()
+    zM0()
     {
         ModelManager_1.ModelManager.QuickHackModel.IsQuickHacking || (this.$Mp(); this.WMp(); this.$pt.PlaySequencePurely("Invade"), QuickHackController_1.QuickHackController.OpenQuickHackByCameraControl(() =>
         {

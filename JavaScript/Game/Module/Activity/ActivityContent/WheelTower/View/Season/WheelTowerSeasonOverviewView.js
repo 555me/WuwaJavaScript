@@ -17,21 +17,21 @@ class WheelTowerSeasonOverviewView extends UiViewBase_1.UiViewBase
     constructor()
     {
         super(...arguments);
-        this.Fsv = void 0;
+        this.hhv = void 0;
         this.lqe = void 0;
-        this.qfv = 0;
+        this.DMv = 0;
         this.Bqe = () =>
         {
             var e = new WheelTowerSeasonOverviewItem_1.WheelTowerSeasonOverviewItem;
-            return e.SetClickCallback(this.qsv), e
+            return e.SetClickCallback(this.shv), e
         };
-        this.qsv = e =>
+        this.shv = e =>
         {
             var i = ModelManager_1.ModelManager.WheelTowerModel?.ActivityData.GetCurrentSeasonId() ?? 0;
-            e !== i && this.Fsv?.GetScrollItemByKey(e)?.SetSelected(!1);
-            this.Fsv?.GetScrollItemByKey(i)?.SetSelected(!0), ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.OpenSeasonMedalView(e)
+            e !== i && this.hhv?.GetScrollItemByKey(e)?.SetSelected(!1);
+            this.hhv?.GetScrollItemByKey(i)?.SetSelected(!0), ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.OpenSeasonMedalView(e)
         };
-        this.Nsv = () =>
+        this.lhv = () =>
         {
             this.CloseMe()
         }
@@ -43,26 +43,26 @@ class WheelTowerSeasonOverviewView extends UiViewBase_1.UiViewBase
     async OnBeforeStartAsync()
     {
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
-        this.lqe.SetCloseCallBack(this.Nsv);
+        this.lqe.SetCloseCallBack(this.lhv);
         this.lqe.SetHelpBtnActive(!1);
-        this.Fsv = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1); this.Bqe), await this.Ffv();
+        this.hhv = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1); this.Bqe), await this.BMv();
         var e = ModelManager_1.ModelManager.WheelTowerModel?.ActivityData.GetCurrentSeasonId() ?? 0;
-        this.Ofv(e)
+        this.xMv(e)
     }
-    async Ffv()
+    async BMv()
     {
         var e = ConfigManager_1.ConfigManager.WheelTowerConfig.GetAllSeasonConfigs() ?? [];
         const i = ModelManager_1.ModelManager.WheelTowerModel?.ActivityData.GetCurrentSeasonId() ?? 0;
         var r = [];
         0 !== i && e.some(e => e.Id === i) && r.push(i);
         for (const t of e) t.Id < i && r.push(t.Id);
-        await this.Fsv?.RefreshByDataAsync(r, !0)
+        await this.hhv?.RefreshByDataAsync(r, !0)
     }
-    Ofv(e)
+    xMv(e)
     {
-        0 !== this.qfv && this.qfv !== e && this.Fsv?.GetScrollItemByKey(this.qfv)?.SetSelected(!1);
-        this.Fsv?.GetScrollItemByKey(e)?.SetSelected(!0);
-        this.qfv = e
+        0 !== this.DMv && this.DMv !== e && this.hhv?.GetScrollItemByKey(this.DMv)?.SetSelected(!1);
+        this.hhv?.GetScrollItemByKey(e)?.SetSelected(!0);
+        this.DMv = e
     }
 }
 exports.WheelTowerSeasonOverviewView = WheelTowerSeasonOverviewView;

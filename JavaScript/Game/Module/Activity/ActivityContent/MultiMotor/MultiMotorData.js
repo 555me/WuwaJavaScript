@@ -24,10 +24,10 @@ class MultiMotorData extends ActivityData_1.ActivityBaseData
     }
     PhraseEx(t)
     {
-        var e = t.YHp?.zHp ?? [];
-        e = (this.ncg(e), t.YHp?.ejp ?? []);
-        e = (this.ii0(e), t.YHp?.JHp ?? []);
-        t = t.YHp?.ZHp ?? [];
+        var e = t.tjp?.ijp ?? [];
+        e = (this.ncg(e), t.tjp?.njp ?? []);
+        e = (this.Fi0(e), t.tjp?.rjp ?? []);
+        t = t.tjp?.ojp ?? [];
         this.gPd(e, t), ActivityControllerHolder_1.ActivityControllerHolder.MultiMotorController?.OnMultiMotorDataInit()
     }
     ncg(t)
@@ -63,7 +63,7 @@ class MultiMotorData extends ActivityData_1.ActivityBaseData
         }
         for (var [, a] of this.TaskDataMap) a.IsGlobalTask || this.LevelDataMap.get(a.LevelId)?.TaskList.push(a)
     }
-    ii0(t)
+    Fi0(t)
     {
         for (const i of this.LevelDataMap)
         {
@@ -213,10 +213,10 @@ class MultiMotorTaskData
         this.TaskId = 0;
         this.RewardList = [];
         this.jGi = 0;
-        this.ri0 = 0;
-        this.oi0 = 0;
+        this.Ni0 = 0;
+        this.Vi0 = 0;
         this.P1a = 0;
-        this.ni0 = 0;
+        this.Hi0 = 0;
         this.Status = 1;
         this.TaskId = t
     }
@@ -233,10 +233,10 @@ class MultiMotorTaskData
             case Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish:
                 this.Status = 0
         }
-        this.ri0 = t.$Wp;
-        this.oi0 = t.KWp;
-        this.P1a = t.jWp;
-        this.ni0 = t.WWp;
+        this.Ni0 = t.YWp;
+        this.Vi0 = t.JWp;
+        this.P1a = t.XWp;
+        this.Hi0 = t.zWp;
         t = this.Config;
         t && (this.RewardList = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(t.DropId))
     }
@@ -277,7 +277,7 @@ class MultiMotorTaskData
         var t = this.Config;
         if (!t) return "";
         let e = "";
-        return t.PlayCount && (e += MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.PlayCountDes); e = StringUtils_1.StringUtils.Format(e; this.P1a.toString(), t.PlayCount.toString())), t.SpeedLap && (StringUtils_1.StringUtils.IsEmpty(e) || (e += MultiTextLang_1.configMultiTextLang.GetLocalTextNew("MultiMotorTaskDesMiddle")), e += MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.SpeedLapDes); e = StringUtils_1.StringUtils.Format(e; this.ni0.toString(), t.SpeedLap.toString())), t.Champion && (StringUtils_1.StringUtils.IsEmpty(e) || (e += MultiTextLang_1.configMultiTextLang.GetLocalTextNew("MultiMotorTaskDesMiddle")), e += MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.ChampionDes); e = StringUtils_1.StringUtils.Format(e; this.ri0.toString(), t.Champion.toString())), t.FirstRunner && (StringUtils_1.StringUtils.IsEmpty(e) || (e += MultiTextLang_1.configMultiTextLang.GetLocalTextNew("MultiMotorTaskDesMiddle")), e += MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.FirstRunnerDes); e = StringUtils_1.StringUtils.Format(e; this.oi0.toString(), t.FirstRunner.toString())), e
+        return t.PlayCount && (e += MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.PlayCountDes); e = StringUtils_1.StringUtils.Format(e; this.P1a.toString(), t.PlayCount.toString())), t.SpeedLap && (StringUtils_1.StringUtils.IsEmpty(e) || (e += MultiTextLang_1.configMultiTextLang.GetLocalTextNew("MultiMotorTaskDesMiddle")), e += MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.SpeedLapDes); e = StringUtils_1.StringUtils.Format(e; this.Hi0.toString(), t.SpeedLap.toString())), t.Champion && (StringUtils_1.StringUtils.IsEmpty(e) || (e += MultiTextLang_1.configMultiTextLang.GetLocalTextNew("MultiMotorTaskDesMiddle")), e += MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.ChampionDes); e = StringUtils_1.StringUtils.Format(e; this.Ni0.toString(), t.Champion.toString())), t.FirstRunner && (StringUtils_1.StringUtils.IsEmpty(e) || (e += MultiTextLang_1.configMultiTextLang.GetLocalTextNew("MultiMotorTaskDesMiddle")), e += MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.FirstRunnerDes); e = StringUtils_1.StringUtils.Format(e; this.Vi0.toString(), t.FirstRunner.toString())), e
     }
 }
 exports.MultiMotorTaskData = MultiMotorTaskData;

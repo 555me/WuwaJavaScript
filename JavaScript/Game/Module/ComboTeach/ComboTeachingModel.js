@@ -35,7 +35,7 @@ class ComboTeachingModel extends ModelBase_1.ModelBase
             this.OIt = !1;
             this.kIt = !1;
             this.FIt = 0;
-            this.cZ0 = !1
+            this.eev = !1
         }
         get BeforeJumpTime()
         {
@@ -128,12 +128,12 @@ class ComboTeachingModel extends ModelBase_1.ModelBase
         }
         get InitStart()
         {
-            var e = this.cZ0;
-            return this.cZ0 = !1, e
+            var e = this.eev;
+            return this.eev = !1, e
         }
         set InitStart(e)
         {
-            this.cZ0 = e
+            this.eev = e
         }
         RefreshComboList(e)
         {

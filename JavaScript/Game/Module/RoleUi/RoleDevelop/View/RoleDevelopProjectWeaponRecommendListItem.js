@@ -22,14 +22,14 @@ class RoleDevelopProjectWeaponRecommendListItem extends GridProxyAbstract_1.Grid
     {
         super(...arguments);
         this.Pe = void 0;
-        this.GVp = void 0;
+        this.HVp = void 0;
         this.fOe = void 0;
-        this.WVp = void 0;
-        this.ot0 = (e, t, i) => !1;
+        this.zVp = void 0;
+        this.ht0 = (e, t, i) => !1;
         this.y8i = () =>
         {
             var e;
-            this.Pe && 0 < (e = this.KVp(this.Pe.RecommendWeaponId)).length && UiManager_1.UiManager.OpenView("GachaMainView", e[0])
+            this.Pe && 0 < (e = this.JVp(this.Pe.RecommendWeaponId)).length && UiManager_1.UiManager.OpenView("GachaMainView", e[0])
         };
         this.TyC = () =>
         {
@@ -38,9 +38,9 @@ class RoleDevelopProjectWeaponRecommendListItem extends GridProxyAbstract_1.Grid
         this.IOe = () =>
         {
             var e;
-            this.Pe && (e = this.Pe, ModelManager_1.ModelManager.RoleModel.IsRoleOwned(this.Pe.DevelopRoleId) ? this.QVp() : this.XVp(), e.LogRoleId) && e.LogMainPage && e.LogSubPage && ControllerHolder_1.ControllerHolder.RoleController.LogRoleDevelopClick(e.LogRoleId, e.LogMainPage, e.LogSubPage)
+            this.Pe && (e = this.Pe, ModelManager_1.ModelManager.RoleModel.IsRoleOwned(this.Pe.DevelopRoleId) ? this.ZVp() : this.e5p(), e.LogRoleId) && e.LogMainPage && e.LogSubPage && ControllerHolder_1.ControllerHolder.RoleController.LogRoleDevelopClick(e.LogRoleId, e.LogMainPage, e.LogSubPage)
         };
-        this.YVp = () =>
+        this.t5p = () =>
         {
             var e;
             this.Pe && (e = ConfigManager_1.ConfigManager.RoleDevConfig?.GetWeaponJumpGroupConfigByWeaponId(this.Pe.RecommendWeaponId)) && 3 === e.JumpType && SkipTaskManager_1.SkipTaskManager.RunByConfigId(e.JumpPath)
@@ -54,17 +54,17 @@ this.y8i]]
     }
     async OnBeforeStartAsync()
     {
-        this.GVp = new SmallItemGrid_1.SmallItemGrid;
-        this.GVp.Initialize(this.GetItem(0).GetOwner());
-        this.GVp.BindOnCanExecuteChange(this.ot0);
-        this.GVp.BindOnExtendToggleClicked(this.TyC);
+        this.HVp = new SmallItemGrid_1.SmallItemGrid;
+        this.HVp.Initialize(this.GetItem(0).GetOwner());
+        this.HVp.BindOnCanExecuteChange(this.ht0);
+        this.HVp.BindOnExtendToggleClicked(this.TyC);
         this.fOe = new ButtonItem_1.ButtonItem, await this.fOe.CreateThenShowByActorAsync(this.GetItem(3).GetOwner());
         this.fOe.SetFunction(this.IOe);
         this.fOe.SetLocalTextNew("RoleProject_Tips02");
-        this.WVp = new ButtonItem_1.ButtonItem, await this.WVp.CreateThenShowByActorAsync(this.GetItem(6).GetOwner());
-        this.WVp.SetFunction(this.YVp);
-        this.WVp.SetLocalTextNew("RoleProject_Button04");
-        this.WVp.SetRedDotVisible(!1)
+        this.zVp = new ButtonItem_1.ButtonItem, await this.zVp.CreateThenShowByActorAsync(this.GetItem(6).GetOwner());
+        this.zVp.SetFunction(this.t5p);
+        this.zVp.SetLocalTextNew("RoleProject_Button04");
+        this.zVp.SetRedDotVisible(!1)
     }
     Refresh(e, t, i)
     {
@@ -74,7 +74,7 @@ this.y8i]]
         n = ModelManager_1.ModelManager.RoleModel.IsRoleOwned(o);
         o = ModelManager_1.ModelManager.WeaponModel.GetWeaponInstanceByRoleId(o);
         o = n && o?.GetItemId() === r;
-        s = this.KVp(r);
+        s = this.JVp(r);
         l = 0 < ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(r);
         a = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), a.WeaponName); this.GetItem(7).SetUIActive(o); this.GetButton(2).RootUIComp.SetUIActive(!o && 0 < s.length),
         {
@@ -82,15 +82,15 @@ this.y8i]]
             ItemConfigId: r,
             Data: e
         });
-        e = (this.GVp.Apply(a), l && !o ? (this.fOe.SetLocalTextNew(n ? "RoleProject_Button05" : "RoleProject_Button06"); this.fOe.SetUiActive(l)) : this.fOe.SetUiActive(!1); this.GetItem(4));
-        l ? (this.WVp.SetUiActive(!1); e.SetUIActive(!1)) : 0 !== (a = ConfigManager_1.ConfigManager.RoleDevConfig.GetWeaponJumpGroupConfigByWeaponId(r)).JumpPath ? (this.WVp.SetLocalTextNew(a.PathDescribe); this.WVp.SetUiActive(!0); e.SetUIActive(!1)) : (this.WVp.SetUiActive(!1); e.SetUIActive(!0), 0 < s.length ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), a.PathDescribe) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "RoleProject_Access_None"))
+        e = (this.HVp.Apply(a), l && !o ? (this.fOe.SetLocalTextNew(n ? "RoleProject_Button05" : "RoleProject_Button06"); this.fOe.SetUiActive(l)) : this.fOe.SetUiActive(!1); this.GetItem(4));
+        l ? (this.zVp.SetUiActive(!1); e.SetUIActive(!1)) : 0 !== (a = ConfigManager_1.ConfigManager.RoleDevConfig.GetWeaponJumpGroupConfigByWeaponId(r)).JumpPath ? (this.zVp.SetLocalTextNew(a.PathDescribe); this.zVp.SetUiActive(!0); e.SetUIActive(!1)) : (this.zVp.SetUiActive(!1); e.SetUIActive(!0), 0 < s.length ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), a.PathDescribe) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "RoleProject_Access_None"))
     }
-    KVp(e)
+    JVp(e)
     {
         var t = ConfigManager_1.ConfigManager.RoleDevConfig.GetWeaponJumpGroupConfigByWeaponId(e);
         return !t || 1 !== (t = t.JumpType) && 2 !== t ? [] : RoleDevelopUtil_1.RoleDevelopUtil.GetHotWeaponGachaIds(e, !0)
     }
-    QVp()
+    ZVp()
     {
         var e = this.Pe.DevelopRoleId;
         t = this.Pe.RecommendWeaponId;
@@ -119,7 +119,7 @@ this.y8i]]
                 }
             } l < 0 && (l = s), RoleDevelopUtil_1.RoleDevelopUtil.OpenWeaponReplaceView(e, l)
     }
-    XVp()
+    e5p()
     {
         var e = this.Pe.RecommendWeaponId;
         t = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(e);

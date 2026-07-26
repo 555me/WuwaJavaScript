@@ -26,18 +26,18 @@ class RoleLangCustomLangSelectItem extends GridProxyAbstract_1.GridProxyAbstract
         this.NeedTick = !1;
         this.AudioEventHandle = void 0;
         this.LevelSequencePlayer = void 0;
-        this.rl0 = () => !0;
+        this._l0 = () => !0;
         this.sui = e =>
         {
             this.OnToggleStateChangedCallback?.(this.ItemData)
         };
-        this.ol0 = () =>
+        this.ul0 = () =>
         {
             this.SetSelected(!0, !0);
             this.OnPlayAudioCallback?.(this.ItemData);
             this.RefreshButtonState()
         };
-        this.nl0 = () =>
+        this.cl0 = () =>
         {
             var e;
             ModelManager_1.ModelManager.RoleLangCustomModel.CheckPackageAudioDownloading(this.ItemData.LangIndex) ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("VoiceDIY_Tips_DownloadingEntireVoice") : (e = {
@@ -45,7 +45,7 @@ class RoleLangCustomLangSelectItem extends GridProxyAbstract_1.GridProxyAbstract
                 LangIndex: this.ItemData.LangIndex
             }, ModelManager_1.ModelManager.RoleLangCustomModel.CheckSpaceEnough(e) ? (ModelManager_1.ModelManager.RoleLangCustomModel.StartDownloading(e); this.NeedTick = !0) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("VoiceDIY_Tips_OutOfMemory"))
         };
-        this.sl0 = () =>
+        this.dl0 = () =>
         {
             this.NeedTick = !0;
             var e = {
@@ -59,13 +59,13 @@ class RoleLangCustomLangSelectItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIText], [2, UE.UIText], [3, UE.UIItem], [4, UE.UISprite], [5, UE.UIText], [6, UE.UIButtonComponent], [7, UE.UISprite], [8, UE.UISprite], [9, UE.UIButtonComponent], [10, UE.UIButtonComponent], [11, UE.UISprite], [12, UE.UISprite], [13, UE.UISprite], [14, UE.UISprite], [15, UE.UISprite], [16, UE.UISprite], [17, UE.UISprite]];
         this.BtnBindInfo = [[6;
-this.ol0], [9;
-this.nl0], [10;
-this.sl0]]
+this.ul0], [9;
+this.cl0], [10;
+this.dl0]]
     }
     OnStart()
     {
-        this.GetExtendToggle(0).CanExecuteChange.Bind(this.rl0);
+        this.GetExtendToggle(0).CanExecuteChange.Bind(this._l0);
         this.GetExtendToggle(0).OnStateChange.Add(this.sui);
         this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
@@ -102,7 +102,7 @@ this.sl0]]
             s && (i = ModelManager_1.ModelManager.RoleLangCustomModel.GetUpdateManager().IsDownloading(this.ItemData));
             this.GetSprite(15).SetUIActive(s && i);
             this.GetSprite(16).SetUIActive(s && !i);
-            this.GetSprite(17).SetUIActive(t), t ? this.GetSprite(4)?.SetColor(RoleLangCustomLangSelectItem.Zx0) : o ? this.GetSprite(4)?.SetColor(RoleLangCustomLangSelectItem.eB0) : s && this.GetSprite(4)?.SetColor(RoleLangCustomLangSelectItem.tB0)
+            this.GetSprite(17).SetUIActive(t), t ? this.GetSprite(4)?.SetColor(RoleLangCustomLangSelectItem.xB0) : o ? this.GetSprite(4)?.SetColor(RoleLangCustomLangSelectItem.BB0) : s && this.GetSprite(4)?.SetColor(RoleLangCustomLangSelectItem.kB0)
         }
     }
     RefreshButtonState()
@@ -123,7 +123,7 @@ this.sl0]]
     {
         this.NeedTick = e
     }
-}(exports.RoleLangCustomLangSelectItem = RoleLangCustomLangSelectItem).eB0 = UE.Color.FromHex("#99a4ad");
-RoleLangCustomLangSelectItem.tB0 = UE.Color.FromHex("#dae4e5");
-RoleLangCustomLangSelectItem.Zx0 = UE.Color.FromHex("#79e4b5");
+}(exports.RoleLangCustomLangSelectItem = RoleLangCustomLangSelectItem).BB0 = UE.Color.FromHex("#99a4ad");
+RoleLangCustomLangSelectItem.kB0 = UE.Color.FromHex("#dae4e5");
+RoleLangCustomLangSelectItem.xB0 = UE.Color.FromHex("#79e4b5");
 //# sourceMappingURL=RoleLangCustomLangSelectItem.js.map

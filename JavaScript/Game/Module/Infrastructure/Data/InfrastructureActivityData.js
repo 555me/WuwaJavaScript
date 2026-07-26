@@ -23,12 +23,12 @@ class InfrastructureActivityData extends ActivityData_1.ActivityBaseData
     OnInit(t)
     {
         t = t.G3m;
-        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("Infrastructure", 86, "InfrastructureActivityData初始化 无效activityInfo") : this.cig(t.L$s)
+        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("Infrastructure", 87, "InfrastructureActivityData初始化 无效activityInfo") : this.cig(t.L$s)
     }
     PhraseEx(t)
     {
         t = t.G3m;
-        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("Infrastructure", 86, "InfrastructureActivityDataPhrase 无效activityInfo") : this.cig(t.L$s)
+        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("Infrastructure", 87, "InfrastructureActivityDataPhrase 无效activityInfo") : this.cig(t.L$s)
     }
     GetExDataRedPointShowState()
     {

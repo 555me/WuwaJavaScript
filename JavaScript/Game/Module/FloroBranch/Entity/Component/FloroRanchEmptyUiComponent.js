@@ -21,7 +21,7 @@ let FloroRanchEmptyUiComponent = class FloroRanchEmptyUiComponent extends FloroR
 {
     GetUiItem()
     {
-        Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "FloroRanchEmptyUiComponent GetUiItem 实体不存在", ["entityId";
+        Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "FloroRanchEmptyUiComponent GetUiItem 实体不存在", ["entityId";
 this.OwnerEntity.EntityId])
     }
     async PlayShowAnim()

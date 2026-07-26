@@ -65,8 +65,8 @@ class TsTaskAnimalMoveTo extends TsTaskAbortImmediatelyBase_1.default
         TsTaskAnimalMoveTo.StaticVariablesInited || TsTaskAnimalMoveTo.InitStaticVariables();
         var e;
         s = i.AiController;
-        s ? (s = s.CharActorComp?.Entity)?.Valid ? (this.InitTsVariables(s), TsTaskAnimalMoveTo.AnimalValidMoveState.has(this.TsMoveState) ? (e = ControllerHolder_1.ControllerHolder.BlackboardController.GetVectorValueByEntity(s.Id; this.TsTargetLocation); this.TargetCache.DeepCopy(e); this.AnimalMoveToController = new AnimalMoveToController_1.AnimalMoveToController(s); this.AnimalMoveToController.Init(this.TsMoveState; this.TsRootMotion); this.AnimalMoveToController.Start(this.TargetCache; this.TsNavigationOn; this.TsTurnSpeed; this.TsDistanceErrorThreshold); this.EndTime = Number.MAX_VALUE, 0 < this.TsLimitTime && (this.EndTime = Time_1.Time.WorldTime + this.TsLimitTime)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "错误的移动状态", ["Type";
-i.GetClass().GetName()]); this.FinishExecute(!1))) : this.FinishExecute(!1) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "错误的Controller类型", ["Type";
+        s ? (s = s.CharActorComp?.Entity)?.Valid ? (this.InitTsVariables(s), TsTaskAnimalMoveTo.AnimalValidMoveState.has(this.TsMoveState) ? (e = ControllerHolder_1.ControllerHolder.BlackboardController.GetVectorValueByEntity(s.Id; this.TsTargetLocation); this.TargetCache.DeepCopy(e); this.AnimalMoveToController = new AnimalMoveToController_1.AnimalMoveToController(s); this.AnimalMoveToController.Init(this.TsMoveState; this.TsRootMotion); this.AnimalMoveToController.Start(this.TargetCache; this.TsNavigationOn; this.TsTurnSpeed; this.TsDistanceErrorThreshold); this.EndTime = Number.MAX_VALUE, 0 < this.TsLimitTime && (this.EndTime = Time_1.Time.WorldTime + this.TsLimitTime)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 30, "错误的移动状态", ["Type";
+i.GetClass().GetName()]); this.FinishExecute(!1))) : this.FinishExecute(!1) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 30, "错误的Controller类型", ["Type";
 i.GetClass().GetName()]); this.FinishExecute(!1))
     }
     ReceiveTickAI(i, t, e)

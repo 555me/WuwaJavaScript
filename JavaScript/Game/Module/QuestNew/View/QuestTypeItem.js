@@ -178,14 +178,14 @@ this.bno]]
         this.wno = [];
         this.Bno = [];
         var t = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuesTypesByMainType(this.QuestType);
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Quest", 18, "任务界面打开时，开始收集可显示的任务");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Quest", 19, "任务界面打开时，开始收集可显示的任务");
         for (const e of t)
         {
             var s = ModelManager_1.ModelManager.QuestNewModel.GetQuestsByType(e.Id);
             if (s)
             {
-                s.sort(ModelManager_1.ModelManager.QuestNewModel.SortQuestInView), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Quest", 18, "任务界面打开时，任务数量", ["type", e.Id], ["quests", s.length]);
-                for (const i of s) i.CanShowInUiPanel() ? (i.ChapterId ? this.Gno(i.ChapterId, i.Type, i.Id) : this.wno.push(new QuestItemData(i.Id, i.Type)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Quest", 18, "任务界面打开时，可显示的任务", ["questId", i.Id])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Quest", 18, "任务界面打开时，不可显示的任务", ["questId", i.Id])
+                s.sort(ModelManager_1.ModelManager.QuestNewModel.SortQuestInView), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Quest", 19, "任务界面打开时，任务数量", ["type", e.Id], ["quests", s.length]);
+                for (const i of s) i.CanShowInUiPanel() ? (i.ChapterId ? this.Gno(i.ChapterId, i.Type, i.Id) : this.wno.push(new QuestItemData(i.Id, i.Type)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Quest", 19, "任务界面打开时，可显示的任务", ["questId", i.Id])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Quest", 19, "任务界面打开时，不可显示的任务", ["questId", i.Id])
             }
         }
     }

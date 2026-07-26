@@ -203,11 +203,11 @@ this.Wgu]) || void 0 === n.HorizontalReal || n.IsHideByClick || n.IsOtherViewOpe
     static pmu(e, t, i, r, n)
     {
         var a = ModelManager_1.ModelManager.MenuModel.FilterSettingValuesCache.get(t);
-        a ? this.ANd(e, t, i, r, n, a[3], a[4], a[5], a[6], a[7], a[8], a[9], a[10], a[11], a[12]) : Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 71, "未找到当前滤镜id相关的参数值", ["filterId", t])
+        a ? this.ANd(e, t, i, r, n, a[3], a[4], a[5], a[6], a[7], a[8], a[9], a[10], a[11], a[12]) : Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 72, "未找到当前滤镜id相关的参数值", ["filterId", t])
     }
     static ANd(e, t, i, r, n, a, l, o, _, s, g, M, u, S, f)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 71, "设置全局滤镜值", ["filterId", t], ["horizontalNormalized", i], ["verticalNormalized", r], ["intensityNormalized", n], ["sharpenIntensity", a], ["brightness", l], ["contrast", o], ["colorTemperature", _], ["saturation", s], ["bloom", g], ["gamma", M], ["shadowIntensity", u], ["noiseIntensity", S], ["halation", f]), UE.KuroGISystem.SetKuroAdvancedModeScreenFilter(GlobalData_1.GlobalData.World, FilterSettingById_1.configFilterSettingById.GetConfig(t).LogicIndex, i, r, n, a, l, o, _, s, g, M, u, S, f)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 72, "设置全局滤镜值", ["filterId", t], ["horizontalNormalized", i], ["verticalNormalized", r], ["intensityNormalized", n], ["sharpenIntensity", a], ["brightness", l], ["contrast", o], ["colorTemperature", _], ["saturation", s], ["bloom", g], ["gamma", M], ["shadowIntensity", u], ["noiseIntensity", S], ["halation", f]), UE.KuroGISystem.SetKuroAdvancedModeScreenFilter(GlobalData_1.GlobalData.World, FilterSettingById_1.configFilterSettingById.GetConfig(t).LogicIndex, i, r, n, a, l, o, _, s, g, M, u, S, f)
     }
     static async CloseViewAndReturnWorld()
     {

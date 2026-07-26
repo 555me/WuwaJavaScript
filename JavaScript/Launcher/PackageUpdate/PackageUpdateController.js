@@ -95,7 +95,7 @@ this.ATn])
         p = () =>
         {
             var a;
-            e ? UE.TapUpdateStaticLibrary.UpdateGame(void 0) : t ? o = !0 : this.Nkn.has(this.UTn) ? (a = this.Nkn.get(this.UTn), LauncherLog_1.LauncherLog.Info("打开链接", ["finalUrl", a]), PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().OpenExternalUrl(a)) : Platform_1.Platform.IsWindowsPlatform() ? o = !1 : (a = BaseConfigController_1.BaseConfigController.GetCdnReturnConfigInfo().PackageUpdateUrl; this.bTn(a; this.ATn; this.PTn))
+            e ? UE.TapUpdateStaticLibrary.UpdateGame(void 0) : t ? o = !0 : this.Nkn.has(this.UTn) ? (a = this.Nkn.get(this.UTn), LauncherLog_1.LauncherLog.Info("打开链接", ["finalUrl", a]), PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().OpenExternalUrl(a)) : Platform_1.Platform.IsWindowsOnlyPlatform() ? o = !1 : (a = BaseConfigController_1.BaseConfigController.GetCdnReturnConfigInfo().PackageUpdateUrl; this.bTn(a; this.ATn; this.PTn))
         };
         for (e && !this.ayr && (i = BaseConfigController_1.BaseConfigController.GetPublicValue("TaptapClientId"); s = BaseConfigController_1.BaseConfigController.GetPublicValue("TaptapClientToken"), UE.TapUpdateStaticLibrary.Init(i, s); this.ayr = !0); o;) await this.hyr(a, r, l, p, p)
     }
@@ -113,7 +113,7 @@ PackageUpdateController.bxd = void 0;
 PackageUpdateController.ATn = "";
 PackageUpdateController.UTn = "";
 PackageUpdateController.Nkn = new Map([[CNIOS, "https://apps.apple.com/cn/app/%E9%B8%A3%E6%BD%AE/id6450693428"], [GLOBALIOS, "https://apps.apple.com/us/app/wuthering-waves/id6475033368"], [GLOBALANDROID, "https://play.google.com/store/apps/details?id=com.kurogame.wutheringwaves.global"], [CNMAC, "https://apps.apple.com/cn/app/%E9%B8%A3%E6%BD%AE/id6450693428"], [GLOBALMAC, "https://apps.apple.com/us/app/wuthering-waves/id6475033368"]]);
-PackageUpdateController.qxl = ["A1768", "A1788", "A1801", "A1865"];
+PackageUpdateController.qxl = ["A1768", "A1788", "A1801"];
 PackageUpdateController.BTn = (a, e, t) =>
 {
     _a.qTn(BaseConfigController_1.BaseConfigController.GetCdnReturnConfigInfo().PackageUpdateDescUrl, _a.ATn, a, e, t)

@@ -33,7 +33,7 @@ class AudioDelegate
         this.ExtraDuration = 0;
         this.sZi = (i, t) =>
         {
-            this.AudioDelegateEnable ? 3 === i && this.Callback(t.Duration + this.ExtraDuration; this.Entity; this.Config) : Log_1.Log.CheckError() && Log_1.Log.Error("Level", 26, "冒泡音频回调没移除成功")
+            this.AudioDelegateEnable ? 3 === i && this.Callback(t.Duration + this.ExtraDuration; this.Entity; this.Config) : Log_1.Log.CheckError() && Log_1.Log.Error("Level", 27, "冒泡音频回调没移除成功")
         }
     }
     Init(i, t, e; o = 0)
@@ -117,7 +117,7 @@ class NpcFlowLogic extends CharacterFlowLogic_1.CharacterFlowLogic
                     var s = InterjectionByTimberIdAndUniversalToneId_1.configInterjectionByTimberIdAndUniversalToneId.GetConfig(o, e);
                     if (s) return this.ber(s, t, i), !0
                 }
-                Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 26, "通用语气配置无法获取，策划检查配置捏", ["entity", i.Id], ["timberId", o], ["universalToneId", e])
+                Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 27, "通用语气配置无法获取，策划检查配置捏", ["entity", i.Id], ["timberId", o], ["universalToneId", e])
             }
             s = this.GetFlowText(t.TidTalk);
             o = (this.WaitSecondsRemain = this.GetWaitSeconds(t); this.WaitSecondsRemain + .05);
@@ -148,11 +148,11 @@ class NpcFlowLogic extends CharacterFlowLogic_1.CharacterFlowLogic
     MZi(i)
     {
         var t, e, o;
-        i && (i.Type === IAction_1.EPostAkEvent.Global ? (t = i.AkEvent, AudioController_1.AudioController.PostEvent(t, void 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Event", 26, "[NpcFlowLogic][FlowAudio][Global]", ["AkEvent", i?.AkEvent])) : i.Type === IAction_1.EPostAkEvent.Target && (t = i.AkEvent; e = i.EntityId, (o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e)) || Log_1.Log.CheckError() && Log_1.Log.Error("Event", 26, "实体不存在", ["entityId", e]), (o = o.Entity.GetComponent(1)?.Owner)?.IsValid() ? (AudioController_1.AudioController.PostEvent(t, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Event", 26, "[NpcFlowLogic][FlowAudio][Entity]", ["EntityID", e], ["AkEvent", i?.AkEvent])) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 26, "未能获取到该实体对应的有效Actor", ["entityId", e])))
+        i && (i.Type === IAction_1.EPostAkEvent.Global ? (t = i.AkEvent, AudioController_1.AudioController.PostEvent(t, void 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Event", 27, "[NpcFlowLogic][FlowAudio][Global]", ["AkEvent", i?.AkEvent])) : i.Type === IAction_1.EPostAkEvent.Target && (t = i.AkEvent; e = i.EntityId, (o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e)) || Log_1.Log.CheckError() && Log_1.Log.Error("Event", 27, "实体不存在", ["entityId", e]), (o = o.Entity.GetComponent(1)?.Owner)?.IsValid() ? (AudioController_1.AudioController.PostEvent(t, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Event", 27, "[NpcFlowLogic][FlowAudio][Entity]", ["EntityID", e], ["AkEvent", i?.AkEvent])) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 27, "未能获取到该实体对应的有效Actor", ["entityId", e])))
     }
     Tick(i)
     {
-        !this.EnableUpdate || this.IsWaitForDialogueUi || (this.WaitSecondsRemain -= i; this.WaitSecondsRemain <= 0 && (this.xer ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 26, "冒泡音频加载超时"); this.xer = !1; this.ClearAudio(); this.YZt.ManualExec(0)) : this.IsExecuteFlowEnd ? this.IsPause ? this.EnableUpdate = !1 : this.StartFlow() : this.PlayTalk(this.CurrentTalkId + 1)))
+        !this.EnableUpdate || this.IsWaitForDialogueUi || (this.WaitSecondsRemain -= i; this.WaitSecondsRemain <= 0 && (this.xer ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 27, "冒泡音频加载超时"); this.xer = !1; this.ClearAudio(); this.YZt.ManualExec(0)) : this.IsExecuteFlowEnd ? this.IsPause ? this.EnableUpdate = !1 : this.StartFlow() : this.PlayTalk(this.CurrentTalkId + 1)))
     }
     ClearAudio()
     {

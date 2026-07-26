@@ -72,7 +72,7 @@ class PhantomArenaMatchView extends UiViewBase_1.UiViewBase
         {
             var e, t;
             i = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleChallenge(this.r_u);
-            i ? (e = i.TeleporterId; i = i.QuestId, 1 !== (t = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(i)) && 2 !== t || (QuestController_1.QuestNewController.RequestTrackQuest(i, !0, 2); t = ModelManager_1.ModelManager.QuestNewModel.GetQuest(i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLogicTreeTrackUpdate, t.Tree.BtType, t.Tree.TreeIncId)), WorldMapController_1.WorldMapController.TryTeleport(e; this.YCu)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 75, "获取挑战信息失败", ["ChallengeId";
+            i ? (e = i.TeleporterId; i = i.QuestId, 1 !== (t = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(i)) && 2 !== t || (QuestController_1.QuestNewController.RequestTrackQuest(i, !0, 2); t = ModelManager_1.ModelManager.QuestNewModel.GetQuest(i), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLogicTreeTrackUpdate, t.Tree.BtType, t.Tree.TreeIncId)), WorldMapController_1.WorldMapController.TryTeleport(e; this.YCu)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 76, "获取挑战信息失败", ["ChallengeId";
 this.o71])
         };
         this.YCu = () =>
@@ -139,7 +139,7 @@ this.p5t]]
     nOe()
     {
         var e = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleChallenge(this.r_u);
-        e ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e.ChallengeName); this.GetText(6).SetText(e.NpcLevel.toString()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), e.NpcName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), e.NpcTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), e.NpcDesc); e = e.Elements; this._71.RefreshElementTabIcon(e[0]); this.u71.RefreshElementTabIcon(e[1]); e = ModelManager_1.ModelManager.PhantomArenaModel.GetFirstRewardListByChallengeId(this.r_u); this.a71.RefreshByData(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 75, "获取挑战信息失败", ["ChallengeId";
+        e ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e.ChallengeName); this.GetText(6).SetText(e.NpcLevel.toString()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), e.NpcName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), e.NpcTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), e.NpcDesc); e = e.Elements; this._71.RefreshElementTabIcon(e[0]); this.u71.RefreshElementTabIcon(e[1]); e = ModelManager_1.ModelManager.PhantomArenaModel.GetFirstRewardListByChallengeId(this.r_u); this.a71.RefreshByData(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 76, "获取挑战信息失败", ["ChallengeId";
 this.o71])
     }
     get r_u()

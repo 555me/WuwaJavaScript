@@ -74,12 +74,12 @@ class LevelLoadingController extends ControllerBase_1.ControllerBase
     static OnInit()
     {
         return LevelLoadingController.CameraFade = new CameraFadeLoading_1.CameraFadeLoading;
-        LevelLoadingController.UYt = [], Net_1.Net.Register(28500; this.fyu), !0
+        LevelLoadingController.UYt = [], Net_1.Net.Register(29331; this.fyu), !0
     }
     static OnClear()
     {
         return LevelLoadingController.CameraFade = void 0;
-        LevelLoadingController.UYt = void 0, Net_1.Net.UnRegister(28500), !0
+        LevelLoadingController.UYt = void 0, Net_1.Net.UnRegister(29331), !0
     }
     static OnTick(e)
     {
@@ -130,7 +130,7 @@ class LevelLoadingController extends ControllerBase_1.ControllerBase
         if (void 0 !== n.GetPerformByReason(e)) 3 === o && UE.KuroStaticLibrary.IsLowMemoryDevice() && (ControllerHolder_1.ControllerHolder.WorldController.ManuallyGarbageCollection(4), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 7, "LevelLoading:ForceGarbageCollection in LowMemoryDevice"), ControllerHolder_1.ControllerHolder.WorldController.ForceGarbageCollection(!0));
         else
         {
-            if (n.SetLoadingState(!0), n.AddLoadingReason(e, o); 15 === e && (this.Xpl = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RogueLevelLoadingLockTimeDilation)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:打开流程开始", ["perform", o]), GameAudioController_1.GameAudioController.UpdateLoadingType(o), LevelLoadingController.CheckIsOpen(o)) switch (o)
+            if (n.SetLoadingState(!0), n.AddLoadingReason(e, o); 15 === e && (this.Xpl = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RogueLevelLoadingLockTimeDilation)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 19, "LevelLoading:打开流程开始", ["perform", o]), GameAudioController_1.GameAudioController.UpdateLoadingType(o), LevelLoadingController.CheckIsOpen(o)) switch (o)
             {
                 case 3:
                     var i = a;
@@ -140,7 +140,7 @@ class LevelLoadingController extends ControllerBase_1.ControllerBase
                     i = a[0].FlowParams.KeepTime;
                     void 0 !== i && await TimerSystem_1.GameplayTimerSystem.Wait(i * TimeUtil_1.TimeUtil.InverseMillisecond)
             }
-            else switch (Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 45, "LevelLoading:打开流程准备开启黑幕", ["perform", o]), o)
+            else switch (Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 46, "LevelLoading:打开流程准备开启黑幕", ["perform", o]), o)
             {
                 case 1:
                     await this.upi();
@@ -161,7 +161,7 @@ class LevelLoadingController extends ControllerBase_1.ControllerBase
                 case 6:
                     await this.Y2d(...a)
             }
-            LevelLoadingController.AIp(!0, r), ControllerHolder_1.ControllerHolder.WorldController.ManuallyGarbageCollection(4), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:打开流程结束", ["perfrom", o])
+            LevelLoadingController.AIp(!0, r), ControllerHolder_1.ControllerHolder.WorldController.ManuallyGarbageCollection(4), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 19, "LevelLoading:打开流程结束", ["perfrom", o])
         }
         return !0
     }
@@ -246,7 +246,7 @@ class LevelLoadingController extends ControllerBase_1.ControllerBase
     {
         var a = ModelManager_1.ModelManager.LevelLoadingModel;
         n = a.GetPerformByReason(e);
-        a.RemoveLoadingReason(e), a.CheckLoadingPerformExist(n) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:关闭流程开始"), await LevelLoadingController.gpi(n, o, r), a.CheckLoadingPerformsEmpty() && (a.SetLoadingState(!1); this.Xpl && (this.Xpl = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RogueLevelLoadingUnlockTimeDilation)), GameAudioController_1.GameAudioController.UpdateLoadingType(void 0)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:关闭流程结束"))
+        a.RemoveLoadingReason(e), a.CheckLoadingPerformExist(n) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 19, "LevelLoading:关闭流程开始"), await LevelLoadingController.gpi(n, o, r), a.CheckLoadingPerformsEmpty() && (a.SetLoadingState(!1); this.Xpl && (this.Xpl = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RogueLevelLoadingUnlockTimeDilation)), GameAudioController_1.GameAudioController.UpdateLoadingType(void 0)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 19, "LevelLoading:关闭流程结束"))
     }
     static async gpi(e, o, r)
     {
@@ -255,22 +255,22 @@ class LevelLoadingController extends ControllerBase_1.ControllerBase
             switch (e)
             {
                 case 1:
-                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:关闭Loading界面(开始)"), await this.fpi(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:关闭Loading界面(完成)");
+                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 19, "LevelLoading:关闭Loading界面(开始)"), await this.fpi(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 19, "LevelLoading:关闭Loading界面(完成)");
                     break;
                 case 2:
-                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:关闭黑幕Loading(开始)"), await this.ppi(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:关闭黑幕Loading(完成)");
+                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 19, "LevelLoading:关闭黑幕Loading(开始)"), await this.ppi(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 19, "LevelLoading:关闭黑幕Loading(完成)");
                     break;
                 case 3:
-                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:相机淡出(开始)"), await this.vpi(o), ControllerHolder_1.ControllerHolder.QuestNewController.RequestSetFocusModeDeterCondition(!0), BlackScreenFadeController_1.BlackScreenFadeController.SetNowReason(26), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:相机淡出(完成)");
+                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 19, "LevelLoading:相机淡出(开始)"), await this.vpi(o), ControllerHolder_1.ControllerHolder.QuestNewController.RequestSetFocusModeDeterCondition(!0), BlackScreenFadeController_1.BlackScreenFadeController.SetNowReason(28), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 19, "LevelLoading:相机淡出(完成)");
                     break;
                 case 0:
-                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:关闭黑底白字Loading(开始)"), await this.Mpi(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:关闭黑底白字Loading(完成)");
+                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 19, "LevelLoading:关闭黑底白字Loading(开始)"), await this.Mpi(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 19, "LevelLoading:关闭黑底白字Loading(完成)");
                     break;
                 case 5:
-                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:关闭CG(开始)"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:关闭CG(完成)");
+                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 19, "LevelLoading:关闭CG(开始)"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 19, "LevelLoading:关闭CG(完成)");
                     break;
                 case 6:
-                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 87, "LevelLoading:关闭SpecialTransition(开始)"), await this.z2d(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 87, "LevelLoading:关闭SpecialTransition(完成)")
+                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 88, "LevelLoading:关闭SpecialTransition(开始)"), await this.z2d(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 88, "LevelLoading:关闭SpecialTransition(完成)")
             }
             LevelLoadingController.AIp(!1, r)
         }
@@ -323,7 +323,7 @@ class LevelLoadingController extends ControllerBase_1.ControllerBase
             Sps: e,
             IWn: Protocol_1.Aki.Protocol.cjg.Proto_ClientAuto,
             ujg: o
-        }), Net_1.Net.Send(18720, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 74, "推送客户端黑幕状态", ["isOpen", e], ["reason", o])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 74, "没有添加上下文信息的黑幕操作, 可能是服务端下发的黑幕, 或不为CameraFade类型", ["isOpen", e])
+        }), Net_1.Net.Send(24501, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 75, "推送客户端黑幕状态", ["isOpen", e], ["reason", o])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 75, "没有添加上下文信息的黑幕操作, 可能是服务端下发的黑幕, 或不为CameraFade类型", ["isOpen", e])
     }
 }(exports.LevelLoadingController = LevelLoadingController).IsTickEvenPausedInternal = !0;
 LevelLoadingController.CameraFade = void 0;
@@ -338,7 +338,7 @@ LevelLoadingController.fyu = e =>
     var n = e.C6n;
     e = e.cvs;
     i = LevelGeneralContextUtil_1.LevelGeneralContextUtil.CreateByServerContext(e);
-    Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 45, "[黑幕]Proto_ActionOperationScreenNotify 服务端下发黑幕操作", ["playerId:", o], ["incId:", r], ["type:", a], ["inParam:", n]);
+    Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 46, "[黑幕]Proto_ActionOperationScreenNotify 服务端下发黑幕操作", ["playerId:", o], ["incId:", r], ["type:", a], ["inParam:", n]);
 
     function t()
     {
@@ -348,9 +348,9 @@ LevelLoadingController.fyu = e =>
             w5n: r,
             h5n: a
         });
-        Net_1.Net.Call(21699, e; e =>
+        Net_1.Net.Call(16963, e; e =>
         {
-            e && e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 45, "[黑幕]Proto_ActionOperationScreenSuccessRequest 超时", ["playerId:", o], ["incId:", r], ["type:";
+            e && e.Cvs === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 46, "[黑幕]Proto_ActionOperationScreenSuccessRequest 超时", ["playerId:", o], ["incId:", r], ["type:";
 0 === a ? "关闭" : "开启"], ["response!.Proto_Code:", e.Cvs])
         })
     }
@@ -359,7 +359,7 @@ LevelLoadingController.fyu = e =>
     {
         case Protocol_1.Aki.Protocol.lyu.Proto_Close:
             var l = JSON.parse(n);
-            if (ModelManager_1.ModelManager.PlotModel.IsFadeIn = !1, !l) return Log_1.Log.CheckError() && Log_1.Log.Error("BlackScreen", 45, "[黑幕]Params 为空");
+            if (ModelManager_1.ModelManager.PlotModel.IsFadeIn = !1, !l) return Log_1.Log.CheckError() && Log_1.Log.Error("BlackScreen", 46, "[黑幕]Params 为空");
             Global_1.Global.CharacterCameraManager.FadeAmount = 0, void ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, void 0, () =>
             {
                 t();
@@ -384,12 +384,12 @@ LevelLoadingController.fyu = e =>
         {
             var d;
             l = JSON.parse(n);
-            if (ModelManager_1.ModelManager.LoadingModel.ScreenEffect = 1; ModelManager_1.ModelManager.PlotModel.IsFadeIn = !0, !l) return Log_1.Log.CheckError() && Log_1.Log.Error("BlackScreen", 45, "[黑幕]Params 为空"), void ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(0, 3, void 0, () =>
+            if (ModelManager_1.ModelManager.LoadingModel.ScreenEffect = 1; ModelManager_1.ModelManager.PlotModel.IsFadeIn = !0, !l) return Log_1.Log.CheckError() && Log_1.Log.Error("BlackScreen", 46, "[黑幕]Params 为空"), void ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(0, 3, void 0, () =>
             {
                 t()
             }, 1, IAction_1.EFadeInScreenShowType.Black, !0, !0);
             let e = void 0;
-            !l.KeepFadeAfterTreeEnd && i && 6 === i.Type && (d = i) && d.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay && (e = d.TreeConfigId, Log_1.Log.CheckInfo()) && Log_1.Log.Info("BlackScreen", 45, "玩法内开启黑幕：", ["treeId", d.TreeConfigId]), ModelManager_1.ModelManager.CameraModel?.MainModel.FightCamera?.LogicComponent?.ExitCameraHook(!1), l.TypeOverride ? (ModelManager_1.ModelManager.PlotModel.BlackScreenType = 1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewBgFadeBlackScreen, !0, () =>
+            !l.KeepFadeAfterTreeEnd && i && 6 === i.Type && (d = i) && d.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay && (e = d.TreeConfigId, Log_1.Log.CheckInfo()) && Log_1.Log.Info("BlackScreen", 46, "玩法内开启黑幕：", ["treeId", d.TreeConfigId]), ModelManager_1.ModelManager.CameraModel?.MainModel.FightCamera?.LogicComponent?.ExitCameraHook(!1), l.TypeOverride ? (ModelManager_1.ModelManager.PlotModel.BlackScreenType = 1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotViewBgFadeBlackScreen, !0, () =>
             {
                 t()
             })) : (ModelManager_1.ModelManager.PlotModel.BlackScreenType = 0; l.ScreenType === IAction_1.EFadeInScreenShowType.White ? ModelManager_1.ModelManager.LoadingModel.ScreenEffect = 2 : (IAction_1.EFadeInScreenShowType.Black; ModelManager_1.ModelManager.LoadingModel.ScreenEffect = 1), l.FadeBackground ? ControllerHolder_1.ControllerHolder.SpecialTransitionController.OpenSpecialTransitionLoadingByFadeScreen(l.FadeBackground, l.Ease?.Duration, t) : ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(0, 3, void 0, () =>

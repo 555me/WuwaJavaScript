@@ -41,7 +41,7 @@ class RacingBetsSeasonData extends ActivityData_1.ActivityBaseData
     PhraseEx(t)
     {
         t = t.Wz_;
-        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "RacingBetsSeasonData初始化 无效activityInfo") : this.gU ? this.bl(t) : (this.dTc = ConfigManager_1.ConfigManager.RacingBetsConfig.GetRacingBetsSeasonConfig(this.Id); this.pTc(t.dJ_); this.RefreshPlayerData(t.jRs); this.vTc(t.CJ_); this.kd1(t.ud1); this.BDC(t.mTC), ModelManager_1.ModelManager.RacingBetsModel.CheckMatchRedDot(), ModelManager_1.ModelManager.RacingBetsModel.CheckRankRedDot(); this.gU = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRacingBetsDataRefresh, this))
+        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 79, "RacingBetsSeasonData初始化 无效activityInfo") : this.gU ? this.bl(t) : (this.dTc = ConfigManager_1.ConfigManager.RacingBetsConfig.GetRacingBetsSeasonConfig(this.Id); this.pTc(t.dJ_); this.RefreshPlayerData(t.jRs); this.vTc(t.CJ_); this.kd1(t.ud1); this.BDC(t.mTC), ModelManager_1.ModelManager.RacingBetsModel.CheckMatchRedDot(), ModelManager_1.ModelManager.RacingBetsModel.CheckRankRedDot(); this.gU = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRacingBetsDataRefresh, this))
     }
     bl(t)
     {
@@ -68,7 +68,7 @@ class RacingBetsSeasonData extends ActivityData_1.ActivityBaseData
     }
     pTc(t)
     {
-        if (!t || t.length <= 0) Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "RacingBetsSeasonData初始化 无效matchInfos");
+        if (!t || t.length <= 0) Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 79, "RacingBetsSeasonData初始化 无效matchInfos");
         else
         {
             this.fTc.clear();
@@ -78,16 +78,16 @@ class RacingBetsSeasonData extends ActivityData_1.ActivityBaseData
             {
                 var e = new RacingBetsGroupMatchData_1.RacingBetsGroupMatchData;
                 a = (e.Init(i); e.GetLegMatchList());
-                if (this.fTc.set(e.Id, e), !a || a.length <= 0) Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "RacingBetsSeasonData初始化 无效legMatchList");
+                if (this.fTc.set(e.Id, e), !a || a.length <= 0) Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 79, "RacingBetsSeasonData初始化 无效legMatchList");
                 else
                     for (const r of a) this.gTc.set(r.Id, r);
                 this.$Ic.push(r)
             }
-            this.Z3p();
+            this.n4p();
             this.$Ic.sort((t, e) => t.BetsStartTime - e.BetsStartTime)
         }
     }
-    Z3p()
+    n4p()
     {
         for (const e of this.fTc.values())
         {
@@ -98,7 +98,7 @@ class RacingBetsSeasonData extends ActivityData_1.ActivityBaseData
     }
     GO1(t)
     {
-        if (!t || t.length <= 0) Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "RacingBetsSeasonData刷新 无效matchInfos");
+        if (!t || t.length <= 0) Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 79, "RacingBetsSeasonData刷新 无效matchInfos");
         else
             for (const e of t)
             {
@@ -114,7 +114,7 @@ class RacingBetsSeasonData extends ActivityData_1.ActivityBaseData
             IncId: 0
         }, t.rJ_];
         this.cTc = t.oJ_;
-        this.mTc = t.aJ_, Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 58, "RacingBetsSeasonData刷新玩家数据", ["AccumulateBetsCashCount";
+        this.mTc = t.aJ_, Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 59, "RacingBetsSeasonData刷新玩家数据", ["AccumulateBetsCashCount";
 this.cTc], ["HitNum";
 this.mTc]);
         this.yTc(t.eic)
@@ -168,12 +168,12 @@ this.mTc]);
     GetGroupMatchData(t)
     {
         var e = this.fTc.get(t);
-        return void 0 === e && Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 58, "RacingBetsSeasonData 无效matchId", ["matchId", t]), e
+        return void 0 === e && Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 59, "RacingBetsSeasonData 无效matchId", ["matchId", t]), e
     }
     GetLegMatchData(t)
     {
         var e = this.gTc.get(t);
-        return void 0 === e && Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 58, "RacingBetsSeasonData 无效legMatchId", ["legMatchId", t]), e
+        return void 0 === e && Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 59, "RacingBetsSeasonData 无效legMatchId", ["legMatchId", t]), e
     }
     GetCurLegMatchData()
     {
@@ -249,7 +249,7 @@ this.mTc]);
     GetRewardData(t)
     {
         var e = this.nJs.get(t);
-        return void 0 === e && Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 58, "RacingBetsSeasonData 无效rewardId", ["rewardId", t]), e
+        return void 0 === e && Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 59, "RacingBetsSeasonData 无效rewardId", ["rewardId", t]), e
     }
     GetGroupRewardData(t)
     {
@@ -310,7 +310,7 @@ this.mTc]);
     }
     static Ykp(t, e)
     {
-        return 1 === t ? "Dango_ActivityPage_StatusTime_Bet" : 2 === t ? "Dango_ActivityPage_StatusTime_Wait" : 3 === t ? "Dango_ActivityPage_StatusTime_Race" : 4 === t || 5 === t ? e ? "Dango_ActivityPage_StatusTime_FinalRaceEnd" : "Dango_ActivityPage_StatusTime_RaceEnd" : (Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "当前比赛处于notOpen|end状态", ["state", t]), "")
+        return 1 === t ? "Dango_ActivityPage_StatusTime_Bet" : 2 === t ? "Dango_ActivityPage_StatusTime_Wait" : 3 === t ? "Dango_ActivityPage_StatusTime_Race" : 4 === t || 5 === t ? e ? "Dango_ActivityPage_StatusTime_FinalRaceEnd" : "Dango_ActivityPage_StatusTime_RaceEnd" : (Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 79, "当前比赛处于notOpen|end状态", ["state", t]), "")
     }
 }
 exports.RacingBetsSeasonData = RacingBetsSeasonData;

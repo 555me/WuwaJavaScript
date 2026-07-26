@@ -70,7 +70,7 @@ this.D1c]]
             for (const r of o.RSg) this.qGe.push(ModelManager_1.ModelManager.InventoryModel.GetPhantomItemDataByPhantomItem(r));
             t = !0
         }
-        t ? (this.c3a = new GenericLayout_1.GenericLayout(this.GetGridLayout(2); this.m3a; this.GetItem(0).GetOwner()), await this.c3a.RefreshByDataAsync(this.qGe), void 0 !== i.PropIndexId ? (this.GetItem(8)?.SetUIActive(!0); e = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(i.PropIndexId); this.GetText(10).ShowTextNew(e.Name); this.SetTextureShowUntilLoaded(e.Icon; this.GetTexture(9))) : this.GetItem(8)?.SetUIActive(!1)) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 75, "Proto_UpdateInfo为空")
+        t ? (this.c3a = new GenericLayout_1.GenericLayout(this.GetGridLayout(2); this.m3a; this.GetItem(0).GetOwner()), await this.c3a.RefreshByDataAsync(this.qGe), void 0 !== i.PropIndexId ? (this.GetItem(8)?.SetUIActive(!0); e = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(i.PropIndexId); this.GetText(10).ShowTextNew(e.Name); this.SetTextureShowUntilLoaded(e.Icon; this.GetTexture(9))) : this.GetItem(8)?.SetUIActive(!1)) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 76, "Proto_UpdateInfo为空")
     }
     OnAfterShow()
     {
@@ -79,7 +79,7 @@ this.D1c]]
         {
             var e = t.GetUniqueId();
             o = ModelManager_1.ModelManager.InventoryModel.GetAttributeItemData(e);
-            void 0 === o ? Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 75, "Proto_PhantomPolishResponse.Proto_UpdateInfo为空") : o.CanLock() && !o.GetIsLock() && i.push(e)
+            void 0 === o ? Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 76, "Proto_PhantomPolishResponse.Proto_UpdateInfo为空") : o.CanLock() && !o.GetIsLock() && i.push(e)
         }
         0 < i.length && this._6g(i)
     }

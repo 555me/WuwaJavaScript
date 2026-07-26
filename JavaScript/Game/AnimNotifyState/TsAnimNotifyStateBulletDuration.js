@@ -11,7 +11,8 @@ TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 ControllerHolder_1 = require("../Manager/ControllerHolder");
 BulletUtil_1 = require("../NewWorld/Bullet/BulletUtil");
 TsBaseVehicle_1 = require("../NewWorld/Vehicle/TsBaseVehicle");
-class TsAnimNotifyStateBulletDuration extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateBulletDuration extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -27,6 +28,7 @@ class TsAnimNotifyStateBulletDuration extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
+        super.Constructor();
         this.BulletEntityIdsMap = void 0;
         this.UeTransform = void 0;
         this.ArrayPreviewActor = void 0;
@@ -41,9 +43,9 @@ class TsAnimNotifyStateBulletDuration extends UE.KuroAnimNotifyState
             var o = r.GetEntityNoBlueprint();
             if (o?.Valid)
             {
-                var h = o.GetComponent(227)?.CreateAnimNotifyContent(e.GetName(); this.exportIndex);
+                var a = o.GetComponent(227)?.CreateAnimNotifyContent(e.GetName(); this.exportIndex);
                 e = o.GetComponent(44);
-                a = e ? e.GetCurrentMontageCorrespondingSkillId() : 0;
+                h = e ? e.GetCurrentMontageCorrespondingSkillId() : 0;
                 l = this.BulletIds.Num();
                 n = this.LocationOffsets.Num();
                 u = [];
@@ -51,11 +53,11 @@ class TsAnimNotifyStateBulletDuration extends UE.KuroAnimNotifyState
                 {
                     let e = void 0;
                     t = (n > i && (e = this.LocationOffsets.Get(i)), void 0);
-                    n > i && (t = this.RotatorOffsets.Get(i)), u.push(BulletUtil_1.BulletUtil.CreateBulletFromAN(o; this.BulletIds.Get(i); this.UeTransform, a, !1, h, void 0, e, t))
+                    n > i && (t = this.RotatorOffsets.Get(i)), u.push(BulletUtil_1.BulletUtil.CreateBulletFromAN(o; this.BulletIds.Get(i); this.UeTransform, h, !1, a, void 0, e, t))
                 }
                 this.BulletEntityIdsMap.set(s, u)
             }
-            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Bullet", 57, "No Entity for TsBaseCharacter", ["Name";
+            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Bullet", 58, "No Entity for TsBaseCharacter", ["Name";
 r.GetName()], ["location", r.D_K2_GetActorLocation()])
         }
         const c = this.BulletIds;

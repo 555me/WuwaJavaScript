@@ -66,7 +66,7 @@ this.UJ1]]
         this.BuffDataList = ModelManager_1.ModelManager.MoraleModel.BuffList;
         var e = this.BuffDataList.find(e => e.Id === this.OpenParam?.BuffId);
         this.SelectBuff = e ?? ModelManager_1.ModelManager.MoraleModel.GetStageBuffData();
-        this.DJ1(this.SelectBuff), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69; this.constructor.name, ["DataParam";
+        this.DJ1(this.SelectBuff), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70; this.constructor.name, ["DataParam";
 this.OpenParam])
     }
     async OnBeforeStartAsync()
@@ -158,7 +158,7 @@ this.OpenParam])
         var i, s, a, r;
         h = this.GetSprite(2);
         o = h?.GetWidth() ?? 0;
-        o <= 0 || (e = e ?? ModelManager_1.ModelManager.MoraleBattleModel.GetMoraleLevel(); i = this.GetLvProgress(e), h?.SetFillAmount(i), h?.SetUIActive(!0); t = 0 < (h = t ?? ModelManager_1.ModelManager.MoraleBattleModel.GetTempMoraleLevel()) || i < 1, (r = this.GetSprite(3))?.SetUIActive(t), t && (r?.SetStretchLeft(t = o * i); a = this.GetLvProgress(s = e + h), r?.SetStretchRight(r = o * (1 - a)), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Morale", 69, "更新等级进度信息", ["总宽度", o], ["士气等级", e], ["士气等级进度", i], ["临时士气等级", h], ["临时士气等级左间距", t], ["临时士气等级右间距", r], ["总等级", s], ["总等级进度", a]))
+        o <= 0 || (e = e ?? ModelManager_1.ModelManager.MoraleBattleModel.GetMoraleLevel(); i = this.GetLvProgress(e), h?.SetFillAmount(i), h?.SetUIActive(!0); t = 0 < (h = t ?? ModelManager_1.ModelManager.MoraleBattleModel.GetTempMoraleLevel()) || i < 1, (r = this.GetSprite(3))?.SetUIActive(t), t && (r?.SetStretchLeft(t = o * i); a = this.GetLvProgress(s = e + h), r?.SetStretchRight(r = o * (1 - a)), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Morale", 70, "更新等级进度信息", ["总宽度", o], ["士气等级", e], ["士气等级进度", i], ["临时士气等级", h], ["临时士气等级左间距", t], ["临时士气等级右间距", r], ["总等级", s], ["总等级进度", a]))
     }
     GetLvProgress(e)
     {
@@ -169,7 +169,7 @@ this.OpenParam])
         s = (e - s) / (i.EndStageLv - s) * a;
         a = Math.max(2 * i.Index - 1, 0);
         t = (a + s) / t;
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "根据等级计算进度比", ["等级", e], ["进度", t], ["阶段Id", i.Id], ["阶段索引", i.Index], ["阶段开始等级", i.StartStageLv], ["阶段结束等级", i.EndStageLv], ["阶段进度", s], ["阶段前进度", a]), t
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70, "根据等级计算进度比", ["等级", e], ["进度", t], ["阶段Id", i.Id], ["阶段索引", i.Index], ["阶段开始等级", i.StartStageLv], ["阶段结束等级", i.EndStageLv], ["阶段进度", s], ["阶段前进度", a]), t
     }
     UpdateExpAddDesc()
     {
@@ -177,7 +177,7 @@ this.OpenParam])
         t = ModelManager_1.ModelManager.MoraleBattleModel.GetExpRatio();
         i = t / 100;
         s = 100 < i;
-        e?.SetUIActive(s), s && LguiUtil_1.LguiUtil.SetLocalTextNew(e, "Morale_title_37", i.toString()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "UpdateExpAddDesc", ["ratio", t])
+        e?.SetUIActive(s), s && LguiUtil_1.LguiUtil.SetLocalTextNew(e, "Morale_title_37", i.toString()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70, "UpdateExpAddDesc", ["ratio", t])
     }
     UpdateAreaBuffRedDot()
     {

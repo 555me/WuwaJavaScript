@@ -12,6 +12,7 @@ ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../Manager/ModelManager");
 UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
 PopupCaptionItem_1 = require("../../../Ui/Common/PopupCaptionItem");
+UiNavigationNewController_1 = require("../../UiNavigation/New/UiNavigationNewController");
 GenericLayout_1 = require("../../Util/Layout/GenericLayout");
 LoopScrollView_1 = require("../../Util/ScrollView/LoopScrollView");
 AchievementCategoryItem_1 = require("./AchievementCategoryItem");
@@ -26,6 +27,7 @@ class AchievementMainView extends UiViewBase_1.UiViewBase
         this.lqe = void 0;
         this.xqe = void 0;
         this.Qqe = void 0;
+        this.yHv = void 0;
         this.Xqe = () =>
         {
             return new AchievementCategoryItem_1.AchievementCategoryItem
@@ -55,10 +57,10 @@ class AchievementMainView extends UiViewBase_1.UiViewBase
                 n.add(e.Achievement)
             });
             var e = ModelManager_1.ModelManager.AchievementModel.GetAllAchievementData();
-            const s = ConfigManager_1.ConfigManager.AchievementConfig;
+            const o = ConfigManager_1.ConfigManager.AchievementConfig;
             e.forEach((e, t) =>
             {
-                var i = s.GetAchievementGroupCategory(s.GetAchievementConfig(t).GroupId);
+                var i = o.GetAchievementGroupCategory(o.GetAchievementConfig(t).GroupId);
                 1 !== e.GetFinishState() || n.has(i) || r.push(t)
             }), ModelManager_1.ModelManager.AchievementModel.GetAllAchievementGroupData().forEach((e, t) =>
             {
@@ -143,7 +145,19 @@ this.P8u]]
         });
         this.Qqe.RefreshByData(r);
         this.Qqe.SetTargetRootComponentActive(i);
-        this.GetItem(6).SetUIActive(!i)
+        this.GetItem(6).SetUIActive(!i);
+        e = e.slice();
+        i && this.SHv(e) && (i = this.Qqe.GetGridByDisplayIndex(0)) && UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(i, !0);
+        this.yHv = e
+    }
+    SHv(t)
+    {
+        var i = this.yHv;
+        if (void 0 === i) return !0;
+        if (i.length !== t.length) return !0;
+        for (let e = 0; e < i.length; e++)
+            if (i[e] !== t[e]) return !0;
+        return !1
     }
     zqe()
     {

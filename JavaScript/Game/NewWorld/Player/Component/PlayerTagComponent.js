@@ -45,7 +45,7 @@ let PlayerTagComponent = PlayerTagComponent_1 = class PlayerTagComponent extends
     }
     OnClear()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 19, "清理编队tag", ["PlayerId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 20, "清理编队tag", ["PlayerId";
 this.PlayerId]);
         for (const e of this.TagContainer.GetAllExactTags())
             for (const t of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItemsByPlayer(this.PlayerId)) t.EntityHandle?.Entity?.GetComponent(222)?.TagContainer.RemoveExactTag(5, e);

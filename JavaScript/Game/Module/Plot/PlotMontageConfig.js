@@ -15,22 +15,22 @@ class PlotMontageConfig extends ConfigBase_1.ConfigBase
     GetPlotMontageConfig(e)
     {
         var o = MontageDataById_1.configMontageDataById.GetConfig(e, !1);
-        return o || Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 42, "找不到剧情蒙太奇配置", ["Montage ID", e]), o
+        return o || Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 43, "找不到剧情蒙太奇配置", ["Montage ID", e]), o
     }
     GetPlotAbpMontageConfig(e)
     {
         var o = AbpMontageDataById_1.configAbpMontageDataById.GetConfig(e, !1);
-        return o || Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 38, "找不到剧情ABP蒙太奇配置", ["Montage ID", e]), o
+        return o || Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 39, "找不到剧情ABP蒙太奇配置", ["Montage ID", e]), o
     }
     GetOverlayAbpMontageConfig(e)
     {
         var o = OverlayAbpMontageDataById_1.configOverlayAbpMontageDataById.GetConfig(e, !1);
-        return o || Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 42, "找不到剧情叠加ABP蒙太奇配置", ["Montage ID", e]), o
+        return o || Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 43, "找不到剧情叠加ABP蒙太奇配置", ["Montage ID", e]), o
     }
     GetAbpStateConfig(e)
     {
         var o = AbpStateByAbp_1.configAbpStateByAbp.GetConfig(e);
-        return o || Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 50, "多状态ABP找不到状态定义", ["ABP Path", e]), o
+        return o || Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 51, "多状态ABP找不到状态定义", ["ABP Path", e]), o
     }
 }
 exports.PlotMontageConfig = PlotMontageConfig;

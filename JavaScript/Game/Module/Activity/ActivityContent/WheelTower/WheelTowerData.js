@@ -74,8 +74,8 @@ class WheelTowerData extends ActivityData_1.ActivityBaseData
         this.NfC = [];
         this.N_C = new Map;
         this.IsRequestedRecommendLineUp = !1;
-        this.Jsv = new Map;
-        this.Zsv = new Map
+        this.yhv = new Map;
+        this.Shv = new Map
     }
     PhraseEx(e)
     {
@@ -218,7 +218,7 @@ class WheelTowerData extends ActivityData_1.ActivityBaseData
                 0 !== e.Qtm && r.WeaponEnergyMap.set(e.Qtm, t), e.zif.forEach(e =>
                 {
                     0 !== e && r.PhantomEnergyMap.set(e, t)
-                }), r.SkillBranchMap.set(t, e.ajC), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] wheel tower energy", ["realRoleId", t], ["skillBranchId", e.ajC])
+                }), r.SkillBranchMap.set(t, e.ajC), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 96, "[玩法技能分支] wheel tower energy", ["realRoleId", t], ["skillBranchId", e.ajC])
             })
         }), r
     }
@@ -453,7 +453,7 @@ class WheelTowerData extends ActivityData_1.ActivityBaseData
         for (const r of e)
         {
             var t = this.QY.get(r.s5n);
-            t ? t.Refresh(r) : Log_1.Log.CheckError() && Log_1.Log.Error("WheelTower", 90, "服务器下发任务更新,但任务不存在! taskId:" + r.s5n)
+            t ? t.Refresh(r) : Log_1.Log.CheckError() && Log_1.Log.Error("WheelTower", 91, "服务器下发任务更新,但任务不存在! taskId:" + r.s5n)
         }
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id)
     }
@@ -542,14 +542,14 @@ class WheelTowerData extends ActivityData_1.ActivityBaseData
     {
         return this.N_C.get(e)?.get(t) ?? []
     }
-    eav(e)
+    Mhv(e)
     {
-        var t = this.Zsv.get(e);
-        return t || ((t = ConfigManager_1.ConfigManager.WheelTowerConfig.GetMedalConfigListByGroupId(e)) && 0 !== t.length ? (t = [...t].sort((e, t) => e.Target - t.Target); this.Zsv.set(e, t), t) : [])
+        var t = this.Shv.get(e);
+        return t || ((t = ConfigManager_1.ConfigManager.WheelTowerConfig.GetMedalConfigListByGroupId(e)) && 0 !== t.length ? (t = [...t].sort((e, t) => e.Target - t.Target); this.Shv.set(e, t), t) : [])
     }
-    tav(e, t, r, i, s)
+    Ehv(e, t, r, i, s)
     {
-        var n = this.eav(e);
+        var n = this.Mhv(e);
         let a = 0;
         o = 0;
         h = 0;
@@ -586,14 +586,14 @@ class WheelTowerData extends ActivityData_1.ActivityBaseData
     {
         var e, r;
         i = new Map;
-        for ([e, r] of this.Jsv) i.set(e, r.CurrentMedalId);
-        if (this.Jsv.clear(), t)
+        for ([e, r] of this.yhv) i.set(e, r.CurrentMedalId);
+        if (this.yhv.clear(), t)
         {
             let e = !1;
             for (const a of t)
             {
-                var s = this.tav(a.nrv, a.UHn, a.bN_, a.nvs, MathUtils_1.MathUtils.LongToNumber(a.i4m));
-                n = (this.Jsv.set(s.GroupId, s), i.get(s.GroupId) ?? 0);
+                var s = this.Ehv(a.cov, a.UHn, a.bN_, a.nvs, MathUtils_1.MathUtils.LongToNumber(a.i4m));
+                n = (this.yhv.set(s.GroupId, s), i.get(s.GroupId) ?? 0);
                 s.CurrentMedalId > n && (e = !0)
             }
             e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id)
@@ -601,12 +601,12 @@ class WheelTowerData extends ActivityData_1.ActivityBaseData
     }
     GetMedalGroupData(e)
     {
-        var t = this.Jsv.get(e);
-        return t || (0 !== (t = this.eav(e)).length ? (t = t[0]; this.tav(e, t.SeasonId, t.CycleId, 0, 0)) : void 0)
+        var t = this.yhv.get(e);
+        return t || (0 !== (t = this.Mhv(e)).length ? (t = t[0]; this.Ehv(e, t.SeasonId, t.CycleId, 0, 0)) : void 0)
     }
     GetAllMedalGroupData()
     {
-        return Array.from(this.Jsv.values())
+        return Array.from(this.yhv.values())
     }
 }
 exports.WheelTowerData = WheelTowerData;

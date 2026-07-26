@@ -64,7 +64,7 @@ class CommonQteItemBase extends UiPanelBase_1.UiPanelBase
         this.iXd = void 0;
         this.OnInputCallback = (t, i) =>
         {
-            this.IsValidInput() ? 0 === i ? this.OnInputPress() : 1 === i && this.OnInputRelease() : Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "通用Qte输入无效")
+            this.IsValidInput() ? 0 === i ? this.OnInputPress() : 1 === i && this.OnInputRelease() : Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "通用Qte输入无效")
         };
         this.jj_ = (t, i) =>
         {
@@ -77,7 +77,7 @@ class CommonQteItemBase extends UiPanelBase_1.UiPanelBase
         this.mFl = () =>
         {
             var t;
-            this.CommonQteContext && !this.IsAttaching && 0 === this.CommonQteContext.Source && (t = ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(20); this.GetActive() !== t) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "Qte界面跟随战斗界面显隐变化", ["visible", t]); this.SetActive(t))
+            this.CommonQteContext && !this.IsAttaching && 0 === this.CommonQteContext.Source && (t = ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(20); this.GetActive() !== t) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "Qte界面跟随战斗界面显隐变化", ["visible", t]); this.SetActive(t))
         };
         this.esh = () =>
         {
@@ -105,13 +105,13 @@ class CommonQteItemBase extends UiPanelBase_1.UiPanelBase
     }
     BindAction()
     {
-        this.HasBindAction || (this.HasBindAction = !0, !this.IsMobile && this.IsUseBaseAction() && (this.QteAction ? (InputDistributeController_1.InputDistributeController.BindActionIgnoreLimit(this.QteAction; this.OnInputCallback), Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "通用QTE绑定Action", ["Action";
-this.QteAction]); this.QteAction === InputMappingsDefine_1.actionMappings.幻象1 && InputDistributeController_1.InputDistributeController.BindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.通用交互; this.jj_)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "BindAction失败, QteAction为空")); this.OnBindAction())
+        this.HasBindAction || (this.HasBindAction = !0, !this.IsMobile && this.IsUseBaseAction() && (this.QteAction ? (InputDistributeController_1.InputDistributeController.BindActionIgnoreLimit(this.QteAction; this.OnInputCallback), Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "通用QTE绑定Action", ["Action";
+this.QteAction]); this.QteAction === InputMappingsDefine_1.actionMappings.幻象1 && InputDistributeController_1.InputDistributeController.BindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.通用交互; this.jj_)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "BindAction失败, QteAction为空")); this.OnBindAction())
     }
     UnbindAction()
     {
-        this.HasBindAction && (this.HasBindAction = !1, !this.IsMobile && this.IsUseBaseAction() && (this.QteAction ? (InputDistributeController_1.InputDistributeController.UnBindActionIgnoreLimit(this.QteAction; this.OnInputCallback), Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "通用QTE解绑Action", ["Action";
-this.QteAction]); this.QteAction === InputMappingsDefine_1.actionMappings.幻象1 && InputDistributeController_1.InputDistributeController.UnBindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.通用交互; this.jj_)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "UnbindAction失败, QteAction为空")); this.OnUnbindAction())
+        this.HasBindAction && (this.HasBindAction = !1, !this.IsMobile && this.IsUseBaseAction() && (this.QteAction ? (InputDistributeController_1.InputDistributeController.UnBindActionIgnoreLimit(this.QteAction; this.OnInputCallback), Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "通用QTE解绑Action", ["Action";
+this.QteAction]); this.QteAction === InputMappingsDefine_1.actionMappings.幻象1 && InputDistributeController_1.InputDistributeController.UnBindActionIgnoreLimit(InputMappingsDefine_1.actionMappings.通用交互; this.jj_)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "UnbindAction失败, QteAction为空")); this.OnUnbindAction())
     }
     OnBindAction()
     {}
@@ -155,22 +155,22 @@ this.QteAction]); this.QteAction === InputMappingsDefine_1.actionMappings.幻象
     }
     OnTick(t)
     {
-        this.GetOriginalItem()?.IsValid() ? !this.IsQteStart || this.IsQteEnd || this.IsQtePause || (!this.CommonQteContext || this.CommonQteContext.IsInvalid() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "Qte界面Context已无效, 强制关闭界面", ["State";
-this.CommonQteContext?.State]); this.HandleQteEnd()) : (this.CommonQteContext.UpdateTime(t); this.CommonQteContext && this.OnTickQteItem(t), ModelManager_1.ModelManager.CommonQteModel?.IsRefreshMode && this.RefreshUiOffset())) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "Item已销毁, 强制停止Qte"), !this.CommonQteContext || this.CommonQteContext.IsInvalid() ? this.HandleQteEnd() : ControllerHolder_1.ControllerHolder.CommonQteController.StopQte(this.CommonQteContext.HandleId))
+        this.GetOriginalItem()?.IsValid() ? !this.IsQteStart || this.IsQteEnd || this.IsQtePause || (!this.CommonQteContext || this.CommonQteContext.IsInvalid() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "Qte界面Context已无效, 强制关闭界面", ["State";
+this.CommonQteContext?.State]); this.HandleQteEnd()) : (this.CommonQteContext.UpdateTime(t); this.CommonQteContext && this.OnTickQteItem(t), ModelManager_1.ModelManager.CommonQteModel?.IsRefreshMode && this.RefreshUiOffset())) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "Item已销毁, 强制停止Qte"), !this.CommonQteContext || this.CommonQteContext.IsInvalid() ? this.HandleQteEnd() : ControllerHolder_1.ControllerHolder.CommonQteController.StopQte(this.CommonQteContext.HandleId))
     }
     OnTickQteItem(t)
     {}
     PauseQte()
     {
-        this.IsQtePause || this.IsQteEnd || (this.TickTimer?.Pause(); this.IsQtePause = !0; this.IsQteActive && this.OnQtePause(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "Qte界面进入暂停", ["IsQteActive";
+        this.IsQtePause || this.IsQteEnd || (this.TickTimer?.Pause(); this.IsQtePause = !0; this.IsQteActive && this.OnQtePause(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "Qte界面进入暂停", ["IsQteActive";
 this.IsQteActive]))
     }
     ResumeQte(t = !1)
     {
         this.IsQtePause && !this.IsQteEnd && (this.TickTimer?.Resume(); this.IsQtePause = !1; this.IsQteActive && (t ? TimerSystem_1.TimerSystem.Next(() =>
         {
-            this.GetOriginalItem()?.IsValid() ? this.OnQteResume() : Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "Qte界面暂停恢复失败, 界面已销毁")
-        }) : this.OnQteResume()), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("CommonQte", 67, "Qte界面暂停恢复", ["IsQteActive";
+            this.GetOriginalItem()?.IsValid() ? this.OnQteResume() : Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "Qte界面暂停恢复失败, 界面已销毁")
+        }) : this.OnQteResume()), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("CommonQte", 68, "Qte界面暂停恢复", ["IsQteActive";
 this.IsQteActive])
     }
     OnQtePause()
@@ -196,8 +196,8 @@ this.IsQteActive])
     }
     PlayQteStart()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 67, "[CommonQteItemBase] PlayQteStart");
-        this.IsQtePlayStart || !this.IsQteActive || this.IsQteEnd || this.IsQtePause || !this.CommonQteContext ? Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 67, "[CommonQteItemBase] PlayQteStart Failed", ["IsQtePlayStart";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 68, "[CommonQteItemBase] PlayQteStart");
+        this.IsQtePlayStart || !this.IsQteActive || this.IsQteEnd || this.IsQtePause || !this.CommonQteContext ? Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 68, "[CommonQteItemBase] PlayQteStart Failed", ["IsQtePlayStart";
 this.IsQtePlayStart], ["IsQteActive";
 this.IsQteActive], ["IsQteEnd";
 this.IsQteEnd], ["IsQtePause";
@@ -208,7 +208,7 @@ this.IsQtePause], ["CommonQteContext", !!this.CommonQteContext]) : (this.IsQtePl
     SetQteContext(t)
     {
         var i;
-        this.IsContextMatched(t) && (this.QteHandle = t.HandleId, (i = (this.CommonQteContext = t).GetAction()) && (this.QteAction = i; this.OnRefreshActionUi(i)); this.IsQteInteractive = !1, (i = t.GetUiConfig()) ? this.IsQteInteractive = 0 === i.InteractiveTiming : Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "获取Qte UI配置失败", ["QteId", t.QteId]); this.TryApplyQteUiConfig(i); this.TryApplyQteIcon(t); this.RefreshUiOffset(); this.SetQteActive(t); this.PlayQteStart())
+        this.IsContextMatched(t) && (this.QteHandle = t.HandleId, (i = (this.CommonQteContext = t).GetAction()) && (this.QteAction = i; this.OnRefreshActionUi(i)); this.IsQteInteractive = !1, (i = t.GetUiConfig()) ? this.IsQteInteractive = 0 === i.InteractiveTiming : Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "获取Qte UI配置失败", ["QteId", t.QteId]); this.TryApplyQteUiConfig(i); this.TryApplyQteIcon(t); this.RefreshUiOffset(); this.SetQteActive(t); this.PlayQteStart())
     }
     IsContextMatched(t)
     {
@@ -221,7 +221,7 @@ this.IsQtePause], ["CommonQteContext", !!this.CommonQteContext]) : (this.IsQtePl
     TryApplyQteIcon(t)
     {
         var i = t.Resource?.Icon;
-        i ? this.OnRefreshIcon(i) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "获取Qte图标失败", ["QteId", t.QteId])
+        i ? this.OnRefreshIcon(i) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "获取Qte图标失败", ["QteId", t.QteId])
     }
     OnRefreshIcon(t)
     {}
@@ -233,7 +233,7 @@ this.IsQtePause], ["CommonQteContext", !!this.CommonQteContext]) : (this.IsQtePl
         this.TickTimer = TimerSystem_1.TimerSystem.Forever(t =>
         {
             this.Tick(t)
-        }; this.TickInterval), t.IsAttachToActor() ? (t.GetAttachConfig()?.UseTargetScreenPos ? this.AttachToTargetScreenPos(t) : this.AttachToTarget(t); 0 === Time_1.Time.TimeDilation && this.PauseQte()) : 3 === t.Source ? (i = UiManager_1.UiManager.GetViewByName("VideoView")) && (i = i.GetRootItem()) && this.GetOriginalItem().SetUIParent(i) : 0 === t.Source ? (i = ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(20); this.GetActive() !== i && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "Qte界面跟随战斗界面显隐变化", ["visible", i]); this.SetActive(i)), i && 0 !== Time_1.Time.TimeDilation || this.PauseQte()) : 1 === t.Source && 0 === Time_1.Time.TimeDilation && this.PauseQte();
+        }; this.TickInterval), t.IsAttachToActor() ? (t.GetAttachConfig()?.UseTargetScreenPos ? this.AttachToTargetScreenPos(t) : this.AttachToTarget(t); 0 === Time_1.Time.TimeDilation && this.PauseQte()) : 3 === t.Source ? (i = UiManager_1.UiManager.GetViewByName("VideoView")) && (i = i.GetRootItem()) && this.GetOriginalItem().SetUIParent(i) : 0 === t.Source ? (i = ModelManager_1.ModelManager.BattleUiModel.ChildViewData.GetChildVisible(20); this.GetActive() !== i && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "Qte界面跟随战斗界面显隐变化", ["visible", i]); this.SetActive(i)), i && 0 !== Time_1.Time.TimeDilation || this.PauseQte()) : 1 === t.Source && 0 === Time_1.Time.TimeDilation && this.PauseQte();
         this.yWe();
         this.IsQtePause || this.BindAction()
     }
@@ -242,7 +242,7 @@ this.IsQtePause], ["CommonQteContext", !!this.CommonQteContext]) : (this.IsQtePl
         var i;
         e = t.GetAttachConfig();
         s = t.GetAttachTarget();
-        e && s ? (this.OffsetRotator = Rotator_1.Rotator.Create(e.Rotation.X, e.Rotation.Y, e.Rotation.Z); this.TempRotator = Rotator_1.Rotator.Create(); this.IsKeepRelativeToCamera = e.KeepRelativeToCamera; i = (this.AttachTarget = s).GetComponentByClass(UE.SceneComponent.StaticClass()); this.RootActor?.K2_AttachToComponent(i, void 0, 0; this.IsKeepRelativeToCamera ? 1 : 0, 0, !1); this.HXu(); i = Vector_1.Vector.Create(e.Location.X, e.Location.Y, e.Location.Z); this.RootActor?.D_K2_SetActorRelativeLocation(i.ToUeVector(), !1, void 0, !0); this.ScaleCurve = t.Resource?.ScaleCurve; this.ScaleCurve && (this.TargetLocation = Vector_1.Vector.Create(); this.ScaleVector = Vector_1.Vector.Create(1, 1, 1); this.UpdateScale()); this.IsAttaching = !0; this.SetUiActive(!0); 2 === t.Source && (i = UiLayer_1.UiLayer.UiRoot?.GetComponentByClass(UE.LGUIScreenSpaceInteraction.StaticClass()); t = UiLayer_1.UiLayer.WorldSpaceUiRoot?.GetComponentByClass(UE.LGUIWorldSpaceInteraction.StaticClass()), i) && t && (this.iXd = t.depth; t.depth = i.depth + 1)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "QteItem挂接失败", ["AttachConfig", e], ["AttachTarget", s])
+        e && s ? (this.OffsetRotator = Rotator_1.Rotator.Create(e.Rotation.X, e.Rotation.Y, e.Rotation.Z); this.TempRotator = Rotator_1.Rotator.Create(); this.IsKeepRelativeToCamera = e.KeepRelativeToCamera; i = (this.AttachTarget = s).GetComponentByClass(UE.SceneComponent.StaticClass()); this.RootActor?.K2_AttachToComponent(i, void 0, 0; this.IsKeepRelativeToCamera ? 1 : 0, 0, !1); this.HXu(); i = Vector_1.Vector.Create(e.Location.X, e.Location.Y, e.Location.Z); this.RootActor?.D_K2_SetActorRelativeLocation(i.ToUeVector(), !1, void 0, !0); this.ScaleCurve = t.Resource?.ScaleCurve; this.ScaleCurve && (this.TargetLocation = Vector_1.Vector.Create(); this.ScaleVector = Vector_1.Vector.Create(1, 1, 1); this.UpdateScale()); this.IsAttaching = !0; this.SetUiActive(!0); 2 === t.Source && (i = UiLayer_1.UiLayer.UiRoot?.GetComponentByClass(UE.LGUIScreenSpaceInteraction.StaticClass()); t = UiLayer_1.UiLayer.WorldSpaceUiRoot?.GetComponentByClass(UE.LGUIWorldSpaceInteraction.StaticClass()), i) && t && (this.iXd = t.depth; t.depth = i.depth + 1)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "QteItem挂接失败", ["AttachConfig", e], ["AttachTarget", s])
     }
     HXu()
     {
@@ -255,7 +255,7 @@ this.IsQtePause], ["CommonQteContext", !!this.CommonQteContext]) : (this.IsQtePl
         var i;
         e = t.GetAttachConfig();
         t = t.GetAttachTarget();
-        e && t ? (this.IsUseTargetScreenPos = e.UseTargetScreenPos; this.AttachTarget = t; this.IsInitPositionRef || (this.IsInitPositionRef = !0; this.ScreenPositionRef = (0, puerts_1.$ref)(void 0); this.ViewportSizeX = (0, puerts_1.$ref)(void 0); this.ViewportSizeY = (0, puerts_1.$ref)(void 0); i = UiLayer_1.UiLayer.UiRootItem; this.UiRootSize = Vector2D_1.Vector2D.Create(i?.GetWidth() ?? 0, i?.GetHeight() ?? 0); this.PointTransform = Vector2D_1.Vector2D.Create(1, -1); this.UiPositionOffset = Vector2D_1.Vector2D.Create(e.Location.X, e.Location.Y); this.OffsetRotator = Rotator_1.Rotator.Create(e.Rotation.X, e.Rotation.Y, e.Rotation.Z)); this.UpdateScreenPosition(); this.IsAttaching = !0; this.SetUiActive(!0)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "QteItem挂接失败", ["AttachConfig", e], ["AttachTarget", t])
+        e && t ? (this.IsUseTargetScreenPos = e.UseTargetScreenPos; this.AttachTarget = t; this.IsInitPositionRef || (this.IsInitPositionRef = !0; this.ScreenPositionRef = (0, puerts_1.$ref)(void 0); this.ViewportSizeX = (0, puerts_1.$ref)(void 0); this.ViewportSizeY = (0, puerts_1.$ref)(void 0); i = UiLayer_1.UiLayer.UiRootItem; this.UiRootSize = Vector2D_1.Vector2D.Create(i?.GetWidth() ?? 0, i?.GetHeight() ?? 0); this.PointTransform = Vector2D_1.Vector2D.Create(1, -1); this.UiPositionOffset = Vector2D_1.Vector2D.Create(e.Location.X, e.Location.Y); this.OffsetRotator = Rotator_1.Rotator.Create(e.Rotation.X, e.Rotation.Y, e.Rotation.Z)); this.UpdateScreenPosition(); this.IsAttaching = !0; this.SetUiActive(!0)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "QteItem挂接失败", ["AttachConfig", e], ["AttachTarget", t])
     }
     UpdateScreenPosition()
     {
@@ -271,7 +271,7 @@ this.IsQtePause], ["CommonQteContext", !!this.CommonQteContext]) : (this.IsQtePl
     UpdateScale()
     {
         var t, i;
-        this.AttachTarget && this.ScaleCurve && (i = ControllerHolder_1.ControllerHolder.CameraController.MainModel.CameraLocation; t = this.AttachTarget.D_K2_GetActorLocation(); this.TargetLocation.FromUeVector(t); t = Vector_1.Vector.DistSquared(i; this.TargetLocation), ModelManager_1.ModelManager.CommonQteModel?.IsRefreshMode && Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "Qte挂接调试", ["相机与挂接目标的距离平方值", t]), (i = this.ScaleCurve.GetFloatValue(t)) <= 0 || Math.abs(this.ScaleVector.Z - i) > SCALE_TOLERATION && (this.ScaleVector.X = i; this.ScaleVector.Y = i; this.ScaleVector.Z = i; this.GetAttachRootItem()?.SetUIRelativeScale3D(this.ScaleVector.ToUeVectorOld(!0))))
+        this.AttachTarget && this.ScaleCurve && (i = ControllerHolder_1.ControllerHolder.CameraController.MainModel.CameraLocation; t = this.AttachTarget.D_K2_GetActorLocation(); this.TargetLocation.FromUeVector(t); t = Vector_1.Vector.DistSquared(i; this.TargetLocation), ModelManager_1.ModelManager.CommonQteModel?.IsRefreshMode && Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "Qte挂接调试", ["相机与挂接目标的距离平方值", t]), (i = this.ScaleCurve.GetFloatValue(t)) <= 0 || Math.abs(this.ScaleVector.Z - i) > SCALE_TOLERATION && (this.ScaleVector.X = i; this.ScaleVector.Y = i; this.ScaleVector.Z = i; this.GetAttachRootItem()?.SetUIRelativeScale3D(this.ScaleVector.ToUeVectorOld(!0))))
     }
     ClearTickTimer()
     {

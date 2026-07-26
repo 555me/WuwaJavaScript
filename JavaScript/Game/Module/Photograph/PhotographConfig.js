@@ -71,7 +71,7 @@ class PhotographConfig extends ConfigBase_1.ConfigBase
     {
         var o = DataTableUtil_1.DataTableUtil.GetDataTableRowFromName(26, e);
         if (o) return o;
-        Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 71, "在UiCameraFightPhotographSettings表里未找到对应数据", ["handleName", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 72, "在UiCameraFightPhotographSettings表里未找到对应数据", ["handleName", e])
     }
     GetPhotoDropDownDataList(e)
     {

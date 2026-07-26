@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.AdjacentBuffStackToAttribute = exports.BuffMapper = exports.ModifyTeamMemberBuff = exports.RemoveBuffByFilter = exports.ModifySlotSpecialEnergy = exports.ModifyFuLuoLuoSpecialEnergy = exports.ChangeBuffStackCount = exports.StartBattleQte = exports.InvokePeriod = exports.ConvertBuffToAnother = exports.PeriodAddBuffToAdjacentEntity = exports.QteExecution = exports.ExecuteAddBulletByTagStackCount = exports.ExecuteAddBulletByStackCount = exports.ExecuteAddBuffByStackCount = exports.ExecuteBulletOrBuff = exports.PhantomAssistExecution = exports.AddBuffToAdjacentRoleExecution = exports.ExtendBuffDurationExecution = exports.CdReduceExecution = exports.DamageExecution = exports.AddEnergyExecution = exports.ModifyFormationAttributeExecution = exports.ReviveExecution = exports.InitExecution = exports.PeriodExecution = exports.BuffExecution = void 0;
+exports.AdjacentBuffStackToEffect = exports.BuffMapper = exports.ModifyTeamMemberBuff = exports.RemoveBuffByFilter = exports.ModifySlotSpecialEnergy = exports.ModifyFuLuoLuoSpecialEnergy = exports.ChangeBuffStackCount = exports.StartBattleQte = exports.InvokePeriod = exports.ConvertBuffToAnother = exports.PeriodAddBuffToAdjacentEntity = exports.QteExecution = exports.ExecuteAddBulletByTagStackCount = exports.ExecuteAddBulletByStackCount = exports.ExecuteAddBuffByStackCount = exports.ExecuteBulletOrBuff = exports.PhantomAssistExecution = exports.AddBuffToAdjacentRoleExecution = exports.ExtendBuffDurationExecution = exports.CdReduceExecution = exports.DamageExecution = exports.AddEnergyExecution = exports.ModifyFormationAttributeExecution = exports.ReviveExecution = exports.InitExecution = exports.PeriodExecution = exports.BuffExecution = void 0;
 const Log_1 = require("../../../../../../../Core/Common/Log");
 Time_1 = require("../../../../../../../Core/Common/Time");
 Protocol_1 = require("../../../../../../../Core/Define/Net/Protocol");
@@ -21,6 +21,7 @@ CombatLog_1 = require("../../../../../../Utils/CombatLog");
 CampUtils_1 = require("../../../Blueprint/Utils/CampUtils");
 AbilityUtils_1 = require("../AbilityUtils");
 ActiveBuffConfigs_1 = require("../Buff/ActiveBuffConfigs");
+BuffUtils_1 = require("../Buff/BuffUtils");
 CharacterAttributeTypes_1 = require("../CharacterAttributeTypes");
 CharacterDamageCalculations_1 = require("../CharacterDamageCalculations");
 ExtraEffectBase_1 = require("./ExtraEffectBase");
@@ -92,7 +93,7 @@ class BuffExecution extends ExtraEffectBase_1.BuffEffectBase
     {
         var t;
         e = this.ExactOwnerEntity;
-        e ? ((t = Protocol_1.Aki.Protocol.Vzd.create()).cVn = this.Buff.Handle; t.c5n = this.Index, CombatMessage_1.CombatNet.Send(15781, e, t)) : CombatLog_1.CombatLog.Warn("Buff", void 0, "[Buff]EffectExecutePush失败", ["buffId";
+        e ? ((t = Protocol_1.Aki.Protocol.Vzd.create()).cVn = this.Buff.Handle; t.c5n = this.Index, CombatMessage_1.CombatNet.Send(25695, e, t)) : CombatLog_1.CombatLog.Warn("Buff", void 0, "[Buff]EffectExecutePush失败", ["buffId";
 this.BuffId])
     }
     PostExecuted()
@@ -427,6 +428,8 @@ class ExecuteBulletOrBuff extends PeriodExecution
         this.GoalType = 0;
         this.Ids = [];
         this.Times = void 0;
+        this.UseCustomTimes = !1;
+        this.Xxv = void 0;
         this.BulletPosType = 0;
         this.ProcessBulletId = (e, i, t) =>
         {
@@ -441,7 +444,7 @@ class ExecuteBulletOrBuff extends PeriodExecution
                     CreateOnAuthority: !1
                 }, o)
             }
-            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 19, "尝试执行添加子弹的额外效果时找不到对应的buff施加者", ["buffId";
+            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 20, "尝试执行添加子弹的额外效果时找不到对应的buff施加者", ["buffId";
 this.BuffId], ["持有者";
 this.OwnerBuffComponent?.GetDebugName()])
         };
@@ -456,12 +459,14 @@ this.OwnerBuffComponent?.GetDebugName()])
     }
     InitParameters(t)
     {
-        t = t.ExtraEffectParameters;
+        var e = t.ExtraEffectParameters;
         this.TargetType = 0;
-        this.GoalType = Number(t[0]);
-        this.Ids = t[1].split("#").map(t => Number(t));
-        this.Times = t[2]?.split("#").map(t => Number(t)) ?? [];
-        this.BulletPosType = Number(t[3] ?? 0)
+        this.GoalType = Number(e[0]);
+        this.Ids = e[1].split("#").map(t => Number(t));
+        this.Times = e[2]?.split("#").map(t => Number(t)) ?? [];
+        this.UseCustomTimes = 1 === Number(e[3] ?? 0);
+        this.BulletPosType = Number(e[4] ?? 0);
+        this.UseCustomTimes && (this.Xxv = BuffUtils_1.CustomTimesConfigParser.ParseConfigs(t.ExtraEffectGrowParameters3; this.BuffId))
     }
     OnExecute()
     {
@@ -503,22 +508,51 @@ this.OwnerBuffComponent?.GetDebugName()])
         for (let e = 0; e < this.Ids.length; e++)
         {
             let t = this.GetEffectTarget();
-            (t = (0, RegisterComponent_1.isComponentInstance)(t, 216) ? t.GetCurrentBuffComponent() : t) && i(this.Ids[e]; this.n$o(e), t)
+            var s;
+            (t = (0, RegisterComponent_1.isComponentInstance)(t, 216) ? t.GetCurrentBuffComponent() : t) && (s = this.n$o(e); this.UseCustomTimes && 0 === s || i(this.Ids[e], s, t))
         }
     }
     n$o(t)
     {
-        var e = this.Times;
+        if (this.UseCustomTimes)
+        {
+            var e = this.Yxv();
+            if (void 0 !== e) return e
+        }
+        var i = this.Times;
         switch (this.GoalType)
         {
             case 0:
-                return AbilityUtils_1.AbilityUtils.GetArrayValue(e, t, DEFAULT_PASSIVE_BUFF_ADD_TIMES);
+                return AbilityUtils_1.AbilityUtils.GetArrayValue(i, t, DEFAULT_PASSIVE_BUFF_ADD_TIMES);
             case 1:
-                return AbilityUtils_1.AbilityUtils.GetArrayValue(e, t, DEFAULT_PASSIVE_BULLET_TIMES);
+                return AbilityUtils_1.AbilityUtils.GetArrayValue(i, t, DEFAULT_PASSIVE_BULLET_TIMES);
             case 2:
-                return AbilityUtils_1.AbilityUtils.GetArrayValue(e, t, DEFAULT_PASSIVE_BUFF_REMOVE_TIMES)
+                return AbilityUtils_1.AbilityUtils.GetArrayValue(i, t, DEFAULT_PASSIVE_BUFF_REMOVE_TIMES)
         }
         return 0
+    }
+    Yxv()
+    {
+        var t = this.Xxv?.find(t => 1 === t?.CalcType);
+        if (t)
+        {
+            var e = this.zxv(t.ValueTarget);
+            if (e) return BuffUtils_1.CustomTimesConfigParser.CalcCustomTimes(t, e)
+        }
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 103, "自定义Times已开启(UseCustomTimes)，但未找到有效的依赖属性(DependAttribute)配置，将回退到默认Times", ["buffId";
+this.BuffId])
+    }
+    zxv(t)
+    {
+        switch (t)
+        {
+            case 0:
+                return this.OwnerBuffComponent?.GetAttributeComponent();
+            case 1:
+                return this.InstigatorBuffComponent?.GetAttributeComponent();
+            default:
+                return
+        }
     }
 }
 exports.ExecuteBulletOrBuff = ExecuteBulletOrBuff;
@@ -543,7 +577,7 @@ class ExecuteAddBuffByStackCount extends PeriodExecution
         e = this.OwnerBuffComponent;
         if (e)
             for (const i of t) e.AddIterativeBuff(i; this.Buff, 1, !0, `因为其它瞬间型buff额外效果迭代添加（前置buff Id=${this.BuffId}）`);
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 19, "尝试执行添加buff的额外效果时找不到对应的buff接收者", ["buffId";
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 20, "尝试执行添加buff的额外效果时找不到对应的buff接收者", ["buffId";
 this.BuffId], ["持有者";
 this.Buff?.GetOwnerDebugName()], ["施加者";
 this.Buff.InstigatorId])
@@ -581,7 +615,7 @@ class ExecuteAddBulletByStackCount extends PeriodExecution
                 CreateOnAuthority: !1
             }, s)
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 19, "尝试执行添加子弹的额外效果时找不到对应的buff施加者或接收者", ["buffId";
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 20, "尝试执行添加子弹的额外效果时找不到对应的buff施加者或接收者", ["buffId";
 this.BuffId], ["持有者";
 this.Buff?.GetOwnerDebugName()], ["施加者";
 this.Buff.InstigatorId])
@@ -628,14 +662,14 @@ class ExecuteAddBulletByTagStackCount extends PeriodExecution
         for (let t = 2; t < e.length; t++)
         {
             var i = e[t].split("#").map(t => t.trim());
-            i.length < 3 ? Log_1.Log.CheckError() && Log_1.Log.Error("BuffItem", 20, "ExecuteAddBulletByTagStackCount的参数个数错误", ["BuffId";
+            i.length < 3 ? Log_1.Log.CheckError() && Log_1.Log.Error("BuffItem", 21, "ExecuteAddBulletByTagStackCount的参数个数错误", ["BuffId";
 this.BuffId], ["参数", e]) : this.BulletCreateInfos[t - 2] = i
         }
     }
     OnExecute()
     {
         var t = (this.OwnerEntity?.GetComponent(222))?.GetTagCount(this.TagIdGetStackCount);
-        if (!t || t < 0) Log_1.Log.CheckDebug() && Log_1.Log.Debug("BuffItem", 20, "ExecuteAddBulletByTagStackCount指定的Tag在持有者身上不存在", ["BuffId";
+        if (!t || t < 0) Log_1.Log.CheckDebug() && Log_1.Log.Debug("BuffItem", 21, "ExecuteAddBulletByTagStackCount指定的Tag在持有者身上不存在", ["BuffId";
 this.BuffId], ["持有者";
 this.Buff.GetOwnerDebugName()], ["Tag", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(this.TagIdGetStackCount)], ["StackCount", t]);
         else
@@ -660,7 +694,7 @@ this.Buff.GetOwnerDebugName()], ["Tag", GameplayTagUtils_1.GameplayTagUtils.GetN
                         }
                 }
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("BuffItem", 20, "ExecuteAddBulletByTagStackCount尝试执行添加子弹的额外效果时找不到对应的buff施加者或接收者", ["BuffId";
+            else Log_1.Log.CheckError() && Log_1.Log.Error("BuffItem", 21, "ExecuteAddBulletByTagStackCount尝试执行添加子弹的额外效果时找不到对应的buff施加者或接收者", ["BuffId";
 this.BuffId], ["持有者";
 this.Buff?.GetOwnerDebugName()], ["BulletCreateInfos";
 this.BulletCreateInfos])
@@ -683,7 +717,7 @@ this.BulletCreateInfos])
             case "!=":
                 return e !== i;
             default:
-                return Log_1.Log.CheckError() && Log_1.Log.Error("BuffItem", 20, "ExecuteAddBulletByTagStackCount的比较运算符错误", ["buffId";
+                return Log_1.Log.CheckError() && Log_1.Log.Error("BuffItem", 21, "ExecuteAddBulletByTagStackCount的比较运算符错误", ["buffId";
 this.BuffId], ["operator", t]), !1
         }
     }
@@ -753,24 +787,24 @@ class QteExecution extends InitExecution
                                 }
                                 catch (t)
                                 {
-                                    t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Battle", 48, "执行Qte额外效果出现异常", t, ["CreatureDataId";
-s.GetCreatureDataId()], ["Error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 48, "执行Qte额外效果出现异常", ["CreatureDataId";
+                                    t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Battle", 49, "执行Qte额外效果出现异常", t, ["CreatureDataId";
+s.GetCreatureDataId()], ["Error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 49, "执行Qte额外效果出现异常", ["CreatureDataId";
 s.GetCreatureDataId()], ["Error", t])
                                 }
                                 e || i.TagContainer.UpdateExactTag(2, 2014048239, -1)
                             }
                         }
-                        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 48, "执行Qte额外效果时，Buff持有者无Qte配置", ["buffId";
+                        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 49, "执行Qte额外效果时，Buff持有者无Qte配置", ["buffId";
 this.BuffId], ["持有者";
 this.OwnerBuffComponent?.GetDebugName()])
                     }
                 }
-                else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 48, "执行Qte额外效果时，编队当前角色不合法", ["buffId";
+                else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 49, "执行Qte额外效果时，编队当前角色不合法", ["buffId";
 this.BuffId], ["持有者";
 this.OwnerBuffComponent?.GetDebugName()])
             }
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 48, "执行Qte额外效果时，Buff持有者不合法", ["buffId";
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 49, "执行Qte额外效果时，Buff持有者不合法", ["buffId";
 this.BuffId], ["持有者";
 this.OwnerBuffComponent?.GetDebugName()])
     }
@@ -790,12 +824,12 @@ class PeriodAddBuffToAdjacentEntity extends PeriodExecution
         this.hxl = !1;
         this.ilg = !1;
         this.YMp = !1;
-        this._m0 = !1
+        this.Cm0 = !1
     }
     InitParameters(t)
     {
         t = t.ExtraEffectParameters;
-        !t || t.length < 2 || (this.nJo = Number(t[0]); this.jQo = t[1].split("#").map(t => Number(t.trim())); this.axl = t[2] ? t[2].split("#").map(t => Number(t.trim())) : [0, 2]; this.ilg = 1 === Number(t[3] ?? 0); this.YMp = 1 === Number(t[4] ?? 0); this._m0 = 1 === Number(t[5] ?? 0); this.hxl = this.axl.some(t => 0 === t || 3 === t || 2 === t); this.lxl = `Buff${this.BuffId}的光环额外效果导致的共享添加`)
+        !t || t.length < 2 || (this.nJo = Number(t[0]); this.jQo = t[1].split("#").map(t => Number(t.trim())); this.axl = t[2] ? t[2].split("#").map(t => Number(t.trim())) : [0, 2]; this.ilg = 1 === Number(t[3] ?? 0); this.YMp = 1 === Number(t[4] ?? 0); this.Cm0 = 1 === Number(t[5] ?? 0); this.hxl = this.axl.some(t => 0 === t || 3 === t || 2 === t); this.lxl = `Buff${this.BuffId}的光环额外效果导致的共享添加`)
     }
     CheckExecutable()
     {
@@ -817,78 +851,77 @@ this.BuffId]); this.otc = !0);
             {
                 var o = r?.GetEntityCamp();
                 h = (ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(e; this.nJo, 496; this.eue); i.GetEntityCamp());
-                u = this.Buff?.InstigatorId;
-                a = [];
-                for (const p of this.eue)
+                u = [];
+                for (const v of this.eue)
                 {
-                    var n = p.Entity;
-                    if (n && n.Valid && n.IsInit)
+                    var a = v.Entity;
+                    if (a && a.Valid && a.IsInit)
                     {
-                        var f = n?.GetComponent(0);
-                        c = n?.GetComponent(189);
-                        if (n && f && c)
+                        var f = a?.GetComponent(0);
+                        n = a?.GetComponent(189);
+                        if (a && f && n)
                         {
-                            var l = f.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player ? 0 : f.GetEntityCamp();
-                            for (const v of this.axl)
-                                if (this.CheckCamp(v, n.Id, l, s?.Id, o, t.Id, h))
+                            var c = f.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player ? 0 : f.GetEntityCamp();
+                            for (const p of this.axl)
+                                if (this.CheckCamp(p, a.Id, c, s?.Id, o, t.Id, h))
                                 {
-                                    a.push(c);
+                                    u.push(n);
                                     break
                                 }
                         }
                     }
                 }
-                if (this._m0)
+                if (this.Cm0)
                 {
-                    var d = this.Buff.GetOrCreateExecutionState(this.Index);
-                    b = new Set;
-                    for (const C of a)
+                    var l = this.Buff.GetOrCreateExecutionState(this.Index);
+                    d = new Set;
+                    for (const B of u)
                     {
-                        var x = C.GetEntity()?.Id;
-                        void 0 !== x && b.add(x)
+                        var b = B.GetEntity()?.Id;
+                        void 0 !== b && d.add(b)
                     }
-                    for (const B of d)
-                        if (!b.has(B))
+                    for (const C of l)
+                        if (!d.has(C))
                         {
-                            var m = ModelManager_1.ModelManager.CharacterModel?.GetHandle(B)?.Entity?.GetComponent(189);
+                            var m = ModelManager_1.ModelManager.CharacterModel?.GetHandle(C)?.Entity?.GetComponent(189);
                             if (m)
-                                for (const g of this.jQo) m.GetBuffApplyTarget(g, u)?.Valid && m.RemoveBuff(g, -1, `Buff${this.BuffId}光环效果：实体离开范围，移除buff`)
-                        } d.clear();
-                    for (const A of b) d.add(A)
+                                for (const g of this.jQo) m.RemoveBuff(g, -1, `Buff${this.BuffId}光环效果：实体离开范围，移除buff`)
+                        } l.clear();
+                    for (const A of d) l.add(A)
                 }
-                var _ = this.ilg ? this.Buff?.StackCount : void 0;
-                for (const y of a)
-                    for (const P of this.jQo)
+                var x = this.ilg ? this.Buff?.StackCount : void 0;
+                _ = this.Buff?.InstigatorId;
+                for (const y of u)
+                    for (const T of this.jQo)
                     {
-                        var E = y.GetBuffApplyTarget(P, u);
-                        !E || this.YMp && E.HasBuff(P) || y.AddIterativeBuff(P; this.Buff, _, !1; this.lxl)
+                        var E = y.GetBuffApplyTarget(T, _);
+                        !E || this.YMp && E.HasBuff(T) || y.AddIterativeBuff(T; this.Buff, x, !1; this.lxl)
                     }
             }
         }
     }
     OnBuffRemovedCallback(t)
     {
-        this.um0(t)
+        this.pm0(t)
     }
     OnBuffActiveChangedCallback(t, e)
     {
-        e || this.um0(t)
+        e || this.pm0(t)
     }
-    um0(t)
+    pm0(t)
     {
-        if (this._m0)
+        if (this.Cm0)
         {
-            var e = t.GetOrCreateExecutionState(this.Index);
-            if (0 !== e.size)
+            t = t.GetOrCreateExecutionState(this.Index);
+            if (0 !== t.size)
             {
-                var i = t.InstigatorId;
-                for (const r of e)
+                for (const i of t)
                 {
-                    var s = ModelManager_1.ModelManager.CharacterModel?.GetHandle(r)?.Entity?.GetComponent(189);
-                    if (s)
-                        for (const o of this.jQo) s.GetBuffApplyTarget(o, i)?.Valid && s.RemoveBuff(o, -1, `Buff${this.BuffId}光环效果：光环buff被移除或失活，清除所有受影响实体的buff`)
+                    var e = ModelManager_1.ModelManager.CharacterModel?.GetHandle(i)?.Entity?.GetComponent(189);
+                    if (e)
+                        for (const s of this.jQo) e.RemoveBuff(s, -1, `Buff${this.BuffId}光环效果：光环buff被移除或失活，清除所有受影响实体的buff`)
                 }
-                e.clear()
+                t.clear()
             }
         }
     }
@@ -935,7 +968,7 @@ this.BuffId]); this.otc = !0);
         });
         e = this.ilg ? "（传递层数）" : "";
         i = this.YMp ? "（不重复添加）" : "";
-        s = this._m0 ? "（离开移除）" : "";
+        s = this.Cm0 ? "（离开移除）" : "";
         return `为${(this.nJo/100).toFixed(1)}m内的${t.join("、")}附加Buff` + this.jQo.join(",") + e + i + s
     }
 }
@@ -1205,7 +1238,7 @@ class BuffMapper extends PeriodExecution
     }
 }
 exports.BuffMapper = BuffMapper;
-class AdjacentBuffStackToAttribute extends PeriodExecution
+class AdjacentBuffStackToEffect extends PeriodExecution
 {
     constructor()
     {
@@ -1215,14 +1248,18 @@ class AdjacentBuffStackToAttribute extends PeriodExecution
         this.jQo = [];
         this.ine = 0;
         this.rlg = 0;
+        this.hqv = [];
+        this.lqv = [];
+        this._qv = 0;
         this.otc = !1;
         this.eue = [];
         this.hxl = !1
     }
     InitParameters(t)
     {
+        var e;
         t = t.ExtraEffectParameters;
-        !t || t.length < 5 || (this.nJo = Number(t[0]); this.axl = t[1] ? t[1].split("#").map(t => Number(t.trim())) : [5]; this.jQo = t[2] ? t[2].split("#").map(t => Number(t.trim())) : []; this.ine = Number(t[3]); this.rlg = Number(t[4]); this.hxl = this.axl.some(t => 0 === t || 3 === t || 2 === t))
+        !t || t.length < 5 || (this.nJo = Number(t[0]); this.axl = t[1] ? t[1].split("#").map(t => Number(t.trim())) : [5]; this.jQo = t[2] ? t[2].split("#").map(t => Number(t.trim())) : []; this.ine = Number(t[3]); this.rlg = Number(t[4]); e = t[5]?.trim(); this.hqv = e && "0" !== e ? e.split("#").map(t => Number(t.trim())).filter(t => Number.isFinite(t) && 0 < t) : []; this.lqv = t[6] ? t[6].split("#").map(t => Number(t.trim())).filter(t => Number.isFinite(t)) : []; this._qv = Number(t[7] ?? 0); this.hxl = this.axl.some(t => 0 === t || 3 === t || 2 === t))
     }
     CheckExecutable()
     {
@@ -1234,11 +1271,11 @@ class AdjacentBuffStackToAttribute extends PeriodExecution
         t = i?.GetComponent(1)?.ActorLocationProxy;
         s = i?.GetComponent(0);
         r = this.OwnerBuffComponent?.GetAttributeComponent();
-        if (t && s && r)
+        if (t && s)
         {
             var o = this.InstigatorEntity?.Entity;
             h = o?.CheckGetComponent(0);
-            if (this.hxl && !h) this.otc || (CombatLog_1.CombatLog.Warn("Buff", i, "范围buff层数转属性效果指定了施加者阵营判断，但施加者不合法", ["handle";
+            if (this.hxl && !h) this.otc || (CombatLog_1.CombatLog.Warn("Buff", i, "范围buff层数转换效果指定了施加者阵营判断，但施加者不合法", ["handle";
 this.Buff?.Handle], ["buffId";
 this.BuffId]); this.otc = !0);
             else
@@ -1246,34 +1283,44 @@ this.BuffId]); this.otc = !0);
                 var u = h?.GetEntityCamp();
                 a = (ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(t; this.nJo, 496; this.eue); s.GetEntityCamp());
                 let e = 0;
-                for (const b of this.eue)
+                for (const x of this.eue)
                 {
                     let t = !1;
-                    var n = b.Entity;
-                    if (n && n.Valid && n.IsInit)
+                    var f = x.Entity;
+                    if (f && f.Valid && f.IsInit)
                     {
-                        var f = n?.GetComponent(0);
-                        c = n?.GetComponent(189);
-                        if (n && f && c)
+                        var n = f?.GetComponent(0);
+                        c = f?.GetComponent(189);
+                        if (f && n && c)
                         {
-                            var l = f.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player ? 0 : f.GetEntityCamp();
-                            for (const x of this.axl)
-                                if (this.CheckCamp(x, n.Id, l, o?.Id, u, i.Id, a))
+                            var l = n.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player ? 0 : n.GetEntityCamp();
+                            for (const _ of this.axl)
+                                if (this.CheckCamp(_, f.Id, l, o?.Id, u, i.Id, a))
                                 {
                                     t = !0;
                                     break
                                 } if (t)
-                                for (const m of this.jQo)
+                                for (const E of this.jQo)
                                 {
-                                    var d = c.GetBuffById(m);
-                                    d && (e += d.StackCount)
+                                    var d = c.GetBuffById(E);
+                                    d && (e = this.uqv(e, d.StackCount))
                                 }
                         }
                     }
                 }
-                0 < e && (h = this.rlg * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND * e, r.AddBaseValue(this.ine, h))
+                if (!(e <= 0))
+                    if (0 !== this.ine && r && (h = this.rlg * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND * e, r.AddBaseValue(this.ine, h)), 0 !== this.hqv.length && this.OwnerBuffComponent)
+                        for (var [b, m] of this.hqv.entries())
+                        {
+                            var b = this.lqv[b];
+                            !b || b <= 0 || (b = Math.floor(e * b * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND)) <= 0 || this.OwnerBuffComponent.AddIterativeBuff(m; this.Buff, b, !0, `Buff${this.BuffId}范围Buff层数转换添加Buff`)
+                        }
             }
         }
+    }
+    uqv(t, e)
+    {
+        return 1 !== this._qv ? t + e : Math.max(t, e)
     }
     CheckCamp(t, e, i, s, r, o, h)
     {
@@ -1316,8 +1363,23 @@ this.BuffId]); this.otc = !0);
                     return "Unknown"
             }
         });
-        return `根据${(this.nJo/100).toFixed(1)}m内的${t.join("、")}的Buff${this.jQo.join(",")}层数总和，以万分之${this.rlg}比例提升属性` + this.ine
+        e = this.cqv();
+        e = 0 < this.hqv.length ? `，按${e}层数以倍率${this.lqv.join(",")}转换添加Buff` + this.hqv.join(",") : "";
+        i = 0 !== this.ine ? `，以万分之${this.rlg}比例提升属性` + this.ine : "";
+        return `根据${(this.nJo/100).toFixed(1)}m内的${t.join("、")}的Buff${this.jQo.join(",")}层数总和` + i + e
+    }
+    cqv()
+    {
+        switch (this._qv)
+        {
+            case 1:
+                return "最大值";
+            case 0:
+                return "加法";
+            default:
+                return `未知(${this._qv})`
+        }
     }
 }
-exports.AdjacentBuffStackToAttribute = AdjacentBuffStackToAttribute;
+exports.AdjacentBuffStackToEffect = AdjacentBuffStackToEffect;
 //# sourceMappingURL=ExtraExecutionEffect.js.map

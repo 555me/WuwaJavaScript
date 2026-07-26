@@ -142,7 +142,7 @@ class FishingQteRingQteItem extends UiPanelBase_1.UiPanelBase
                     this.S7_(t, a, r)
                 }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 37, "[FishingQte]格子扩展配置有误：不可被等分", ["配置组数";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 38, "[FishingQte]格子扩展配置有误：不可被等分", ["配置组数";
 this.RingConfig.MultiBoxGroup])
     }
     Zt_()

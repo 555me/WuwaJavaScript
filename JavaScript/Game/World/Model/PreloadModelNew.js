@@ -46,7 +46,11 @@ class PreloadSkillSaveData extends PreloadSaveData
     constructor()
     {
         super(...arguments);
-        this.SkillId = void 0
+        this.SkillId = 0;
+        this.ActorBlueprint = "";
+        this.LoadType = 0;
+        this.IsCommon = !1;
+        this.HasMontagePath = !1
     }
 }
 exports.PreloadSkillSaveData = PreloadSkillSaveData;
@@ -158,6 +162,10 @@ class PreloadModelNew extends ModelBase_1.ModelBase
         {
             var e = this.AFl(t);
             e.SkillId = t.SkillId;
+            e.ActorBlueprint = t.ActorBlueprint;
+            e.LoadType = t.LoadType;
+            e.IsCommon = t.IsCommon;
+            e.HasMontagePath = t.HasMontagePath;
             this.SkillPreloadDataMap.has(t.ActorBlueprint) ? this.SkillPreloadDataMap.get(t.ActorBlueprint)?.push(e) : this.SkillPreloadDataMap.set(t.ActorBlueprint, [e])
         }
     }

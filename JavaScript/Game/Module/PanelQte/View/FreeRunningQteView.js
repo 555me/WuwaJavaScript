@@ -50,7 +50,7 @@ class FreeRunningQteView extends PanelQteView_1.PanelQteView
         };
         this.BOi = (e, t) =>
         {
-            this.del() ? 0 === t && this.bOi() : Log_1.Log.CheckDebug() && Log_1.Log.Debug("PanelQte", 67, "[FreeRunningQteView]Input is not valid")
+            this.del() ? 0 === t && this.bOi() : Log_1.Log.CheckDebug() && Log_1.Log.Debug("PanelQte", 68, "[FreeRunningQteView]Input is not valid")
         }
     }
     OnRegisterComponent()
@@ -87,7 +87,7 @@ class FreeRunningQteView extends PanelQteView_1.PanelQteView
     }
     OnBeforeShow()
     {
-        super.OnBeforeShow(), ModelManager_1.ModelManager.PanelQteModel.IsInQte || (Log_1.Log.CheckInfo() && Log_1.Log.Info("PanelQte", 67, "界面打开时qte已经结束了"), UiManager_1.UiManager.CloseView("FreeRunningQteView"))
+        super.OnBeforeShow(), ModelManager_1.ModelManager.PanelQteModel.IsInQte || (Log_1.Log.CheckInfo() && Log_1.Log.Info("PanelQte", 68, "界面打开时qte已经结束了"), UiManager_1.UiManager.CloseView("FreeRunningQteView"))
     }
     OnAfterShow()
     {
@@ -116,13 +116,13 @@ class FreeRunningQteView extends PanelQteView_1.PanelQteView
         i = e?.ToAssetPathName();
         return i ? ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.LGUITexturePackerSpriteData; e =>
         {
-            e ? (this.DOt?.SetSprite(e, !1); t.SetResult()) : Log_1.Log.CheckError() && Log_1.Log.Error("PanelQte", 67, `QTE加载图标失败, iconPath[${i}]`)
-        }, 100; this.MemoryTag) : (Log_1.Log.CheckError() && Log_1.Log.Error("PanelQte", 67, "QTE图标路径不存在"); t.SetResult()), t.Promise
+            e ? (this.DOt?.SetSprite(e, !1); t.SetResult()) : Log_1.Log.CheckError() && Log_1.Log.Error("PanelQte", 68, `QTE加载图标失败, iconPath[${i}]`)
+        }, 100; this.MemoryTag) : (Log_1.Log.CheckError() && Log_1.Log.Error("PanelQte", 68, "QTE图标路径不存在"); t.SetResult()), t.Promise
     }
     GOi()
     {
         var e = this.OpenParam;
-        ModelManager_1.ModelManager.PanelQteModel.IsInQte ? e !== (e = ModelManager_1.ModelManager.PanelQteModel.GetContext()).QteHandleId ? (Log_1.Log.CheckError() && Log_1.Log.Error("PanelQte", 67, "qte handleId 不匹配"), UiManager_1.UiManager.CloseView("FreeRunningQteView")) : (this.NTe = e.Config.Duration; this.FQa = e.Config.Action; this.TYa = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("PanelQte", 67, `触发跑酷Qte:[${e.Config.Action}]`), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FreeRunningQteStart; this.FQa)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("PanelQte", 67, "界面打开时qte已经结束了"), UiManager_1.UiManager.CloseView("FreeRunningQteView"))
+        ModelManager_1.ModelManager.PanelQteModel.IsInQte ? e !== (e = ModelManager_1.ModelManager.PanelQteModel.GetContext()).QteHandleId ? (Log_1.Log.CheckError() && Log_1.Log.Error("PanelQte", 68, "qte handleId 不匹配"), UiManager_1.UiManager.CloseView("FreeRunningQteView")) : (this.NTe = e.Config.Duration; this.FQa = e.Config.Action; this.TYa = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("PanelQte", 68, `触发跑酷Qte:[${e.Config.Action}]`), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FreeRunningQteStart; this.FQa)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("PanelQte", 68, "界面打开时qte已经结束了"), UiManager_1.UiManager.CloseView("FreeRunningQteView"))
     }
     OnAddEventListener()
     {
@@ -137,11 +137,11 @@ class FreeRunningQteView extends PanelQteView_1.PanelQteView
     HQa()
     {
         var e;
-        this.NQa || (this.NQa = !0; this.IsMobile) || (e = ModelManager_1.ModelManager.PanelQteModel.GetContext(); this.FQa = e.Config.Action; this.Qtt?.RefreshAction(this.FQa), InputDistributeController_1.InputDistributeController.BindAction(this.FQa; this.BOi), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PanelQte", 67, `跑酷QTE绑定Action: [${this.FQa}]`))
+        this.NQa || (this.NQa = !0; this.IsMobile) || (e = ModelManager_1.ModelManager.PanelQteModel.GetContext(); this.FQa = e.Config.Action; this.Qtt?.RefreshAction(this.FQa), InputDistributeController_1.InputDistributeController.BindAction(this.FQa; this.BOi), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PanelQte", 68, `跑酷QTE绑定Action: [${this.FQa}]`))
     }
     jQa()
     {
-        this.NQa && (this.NQa = !1; this.IsMobile || (InputDistributeController_1.InputDistributeController.UnBindAction(this.FQa; this.BOi), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PanelQte", 67, `跑酷QTE解绑Action: [${this.FQa}]`); this.FQa = ""))
+        this.NQa && (this.NQa = !1; this.IsMobile || (InputDistributeController_1.InputDistributeController.UnBindAction(this.FQa; this.BOi), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PanelQte", 68, `跑酷QTE解绑Action: [${this.FQa}]`); this.FQa = ""))
     }
     del()
     {
@@ -152,13 +152,13 @@ class FreeRunningQteView extends PanelQteView_1.PanelQteView
             if (!e?.IsValid()) return !1;
             e = e.CharacterActorComponent?.Entity;
             if (!e) return !1;
-            if (!e.GetComponent(111)?.CanActivateFixHook()) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("PanelQte", 67, "[FreeRunningQteView]Fix hook target not exist"), !1
+            if (!e.GetComponent(111)?.CanActivateFixHook()) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("PanelQte", 68, "[FreeRunningQteView]Fix hook target not exist"), !1
         }
         return !0
     }
     qOi()
     {
-        this.del() ? this.bOi() : Log_1.Log.CheckDebug() && Log_1.Log.Debug("PanelQte", 67, "[FreeRunningQteView]Input is not valid")
+        this.del() ? this.bOi() : Log_1.Log.CheckDebug() && Log_1.Log.Debug("PanelQte", 68, "[FreeRunningQteView]Input is not valid")
     }
     bOi()
     {

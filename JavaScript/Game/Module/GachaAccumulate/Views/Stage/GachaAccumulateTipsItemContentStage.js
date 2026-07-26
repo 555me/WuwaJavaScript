@@ -38,10 +38,10 @@ this.s8c]]
         this.Oqp = e;
         var i;
         a = ModelManager_1.ModelManager.GachaAccumulateModel.GetAccumulateData(e);
-        a && (i = a.GetIfTakeAllRewardIncludingCyclic(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 95, "[通用卡池累抽] 阶段Tips刷新", ["累抽组", e], ["当前抽数", a.CurGachaNum], ["未领数";
-a.GetUnTakeRewardNum()], ["全部已领", i]); this.GetItem(3).SetUIActive(i); this.iz0(a, i); this.Iwn(a, i); this.rz0(a), t) && this.rcr?.PlaySequencePurely("Start")
+        a && (i = a.GetIfTakeAllRewardIncludingCyclic(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 96, "[通用卡池累抽] 阶段Tips刷新", ["累抽组", e], ["当前抽数", a.CurGachaNum], ["未领数";
+a.GetUnTakeRewardNum()], ["全部已领", i]); this.GetItem(3).SetUIActive(i); this.jz0(a, i); this.Iwn(a, i); this.$z0(a), t) && this.rcr?.PlaySequencePurely("Start")
     }
-    iz0(e, t)
+    jz0(e, t)
     {
         var i;
         e = e.GetTipsShowReward();
@@ -54,7 +54,7 @@ a.GetUnTakeRewardNum()], ["全部已领", i]); this.GetItem(3).SetUIActive(i); t
         i = 0 < e ? "GachaAccumulateTipsProgressTipsText" : "GachaAccumulateTipsProgressFinishText";
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i, e.toString())
     }
-    rz0(e)
+    $z0(e)
     {
         e = e.GetUnTakeRewardNum();
         this.GetItem(6).SetUIActive(0 < e), 0 < e && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), "GachaAccumulateTipsUnTakeNumText", e.toString())

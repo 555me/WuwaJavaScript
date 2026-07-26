@@ -229,7 +229,7 @@ class InputDistributeModel extends ModelBase_1.ModelBase
     }
     PreventIgnoredActionRelease(t, i)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 96, "PreventIgnoredActionRelease", ["", t]), t ? this.dGC.add(i) : this.dGC.delete(i);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 97, "PreventIgnoredActionRelease", ["", t]), t ? this.dGC.add(i) : this.dGC.delete(i);
         this.cGC = 0 < this.dGC.size
     }
     IsPreventIgnoredAction(t)
@@ -502,7 +502,7 @@ class InputDistributeModel extends ModelBase_1.ModelBase
         }
         catch (t)
         {
-            t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Input", 37, "[InputDistribute]Tag事件回调执行异常", t, ["tag", i], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Input", 37, "[InputDistribute]Tag事件回调执行异常", ["tag", i], ["error", t])
+            t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Input", 38, "[InputDistribute]Tag事件回调执行异常", t, ["tag", i], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Input", 38, "[InputDistribute]Tag事件回调执行异常", ["tag", i], ["error", t])
         }
     }
     AddInputDistributeTagChangedListener(i, e)

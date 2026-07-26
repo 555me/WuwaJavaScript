@@ -158,7 +158,7 @@ class ActivityGamePlayPlotView extends UiTickViewBase_1.UiTickViewBase
                     if (!this.aeo || this.heo >= this.aeo.length) return
                 }
                 else if (!ControllerHolder_1.ControllerHolder.FlowController.IsInShowTalk()) return;
-                this.leo ? void 0 !== this.geo.SubtitleAnimationTimer ? this.geo.ForceSkipPlotContentAnim() : (this.Yeo(!1); this.Jeo(), AudioSystem_1.AudioSystem.PostEvent(CLICK_AUDIO_EVENT)) : void 0 !== this.qZi && void 0 === this.geo.SubtitleAnimationTimer && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "当前字幕已显示完全，但等待时间未结束，无法点到下一句", ["TalkId";
+                this.leo ? void 0 !== this.geo.SubtitleAnimationTimer ? this.geo.ForceSkipPlotContentAnim() : (this.Yeo(!1); this.Jeo(), AudioSystem_1.AudioSystem.PostEvent(CLICK_AUDIO_EVENT)) : void 0 !== this.qZi && void 0 === this.geo.SubtitleAnimationTimer && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "当前字幕已显示完全，但等待时间未结束，无法点到下一句", ["TalkId";
 this.geo.CurrentContent.Id], ["WaitTime";
 this.geo.CurrentContent.WaitTime], ["AnimationTime";
 this.geo.GetPlotContentAnimDuration()])
@@ -215,7 +215,7 @@ this.geo.GetPlotContentAnimDuration()])
         {};
         this.lto = () =>
         {
-            this.weo ? this.Aeo && this.Teo ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 45, "Plot图片FadeIn结束"); this.xeo && (this.veo.SetTexture(this.Meo.GetTexture()); this.Meo.SetAlpha(0)); this.Teo.SetResult(!0); this.Teo = void 0; this.xeo = !0) : !this.Aeo && this.Ieo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 45, "Plot图片FadeOut结束"); this.Ieo.SetResult(!0); this.Ieo = void 0; this.SetTextureByPath(DEFAULT_PATH; this.veo); this.xeo = !1, PlotController_1.PlotController.ResetViewControl()) : this.Aeo && this.Teo ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 45, "Plot Middle图片FadeIn结束"); this.xeo; this.Teo.SetResult(!0); this.Teo = void 0; this.xeo = !0) : !this.Aeo && this.Ieo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 45, "Plot Middle图片FadeOut结束"); this.Seo?.SetUIActive(!1); this.Ieo.SetResult(!0); this.Ieo = void 0; this.SetTextureByPath(DEFAULT_PATH; this.Eeo); this.xeo = !1, PlotController_1.PlotController.ResetViewControl());
+            this.weo ? this.Aeo && this.Teo ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 46, "Plot图片FadeIn结束"); this.xeo && (this.veo.SetTexture(this.Meo.GetTexture()); this.Meo.SetAlpha(0)); this.Teo.SetResult(!0); this.Teo = void 0; this.xeo = !0) : !this.Aeo && this.Ieo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 46, "Plot图片FadeOut结束"); this.Ieo.SetResult(!0); this.Ieo = void 0; this.SetTextureByPath(DEFAULT_PATH; this.veo); this.xeo = !1, PlotController_1.PlotController.ResetViewControl()) : this.Aeo && this.Teo ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 46, "Plot Middle图片FadeIn结束"); this.xeo; this.Teo.SetResult(!0); this.Teo = void 0; this.xeo = !0) : !this.Aeo && this.Ieo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 46, "Plot Middle图片FadeOut结束"); this.Seo?.SetUIActive(!1); this.Ieo.SetResult(!0); this.Ieo = void 0; this.SetTextureByPath(DEFAULT_PATH; this.Eeo); this.xeo = !1, PlotController_1.PlotController.ResetViewControl());
             this.Leo && this.Leo()
         };
         this.uto = t =>
@@ -226,7 +226,7 @@ this.geo.GetPlotContentAnimDuration()])
         };
         this.dto = () =>
         {
-            this.Peo && this.Teo ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 45, "Plot黑幕FadeIn结束"); this.Teo.SetResult(!0); this.Teo = void 0) : !this.Peo && this.Ieo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 45, "Plot黑幕FadeOut结束"); this.Ieo.SetResult(!0); this.Ieo = void 0);
+            this.Peo && this.Teo ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 46, "Plot黑幕FadeIn结束"); this.Teo.SetResult(!0); this.Teo = void 0) : !this.Peo && this.Ieo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 46, "Plot黑幕FadeOut结束"); this.Ieo.SetResult(!0); this.Ieo = void 0);
             this.Deo && this.Deo()
         };
         this.fUl = void 0;
@@ -460,11 +460,11 @@ this.geo.GetPlotContentAnimDuration()])
     {
         var t = (0, puerts_1.$ref)(void 0);
         i = ScreenEffectSystem_1.ScreenEffectSystem.GetInstance();
-        i?.IsValid() && (i.GetScreenEffectPlotRoot(t); this.ueo = (0, puerts_1.$unref)(t); i = this.GetItem(11); this.ueo?.IsValid()) && (this.ueo.K2_AttachRootComponentTo(i), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 45, "PlotView::AddScreenEffectPlotRoot")
+        i?.IsValid() && (i.GetScreenEffectPlotRoot(t); this.ueo = (0, puerts_1.$unref)(t); i = this.GetItem(11); this.ueo?.IsValid()) && (this.ueo.K2_AttachRootComponentTo(i), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 46, "PlotView::AddScreenEffectPlotRoot")
     }
     RemoveScreenEffectPlotRoot()
     {
-        this.ueo?.IsValid() && (this.ueo.K2_DetachFromActor(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 45, "PlotView::RemoveScreenEffectPlotRoot");
+        this.ueo?.IsValid() && (this.ueo.K2_DetachFromActor(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 46, "PlotView::RemoveScreenEffectPlotRoot");
         this.ueo = void 0
     }
     fto()
@@ -530,7 +530,7 @@ this.geo.GetPlotContentAnimDuration()])
             this.Seo?.SetUIActive(!0);
             this.Leo = i;
             this.fto()
-        }) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("BlackScreen", 45, "PlotView设置图片,但未找到Path"); this.SetTextureByPath(DEFAULT_PATH; this.Eeo, void 0, () =>
+        }) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("BlackScreen", 46, "PlotView设置图片,但未找到Path"); this.SetTextureByPath(DEFAULT_PATH; this.Eeo, void 0, () =>
         {
             this.Leo = i;
             this.fto()
@@ -558,13 +558,13 @@ this.geo.GetPlotContentAnimDuration()])
     }
     async FadeInBgBlackScreen(t)
     {
-        this.Teo = new CustomPromise_1.CustomPromise, Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 45, "FadeInBgBlackScreen黑幕进入");
+        this.Teo = new CustomPromise_1.CustomPromise, Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 46, "FadeInBgBlackScreen黑幕进入");
         this.Deo = t;
         this.pto(), await this.Teo.Promise
     }
     async FadeOutBgBlackScreen(t)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 45, "FadeInBgBlackScreen黑幕退出");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 46, "FadeInBgBlackScreen黑幕退出");
         this.Deo = t;
         this.Ieo = new CustomPromise_1.CustomPromise;
         this.pto(), await this.Ieo.Promise

@@ -400,7 +400,7 @@ this.HardnessModeId])) : this.CVr = void 0
     }
     vJl(t)
     {
-        this.Hte.CreatureData.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Monster || this.rJo.IsInFightState() || (this.tVr.CollectSampleAndSend(!0); i = this.Hte.CreatureData.GetPbDataId(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 50, "怪物受击，主动同步位置", ["PbDataId", i]));
+        this.Hte.CreatureData.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Monster || this.rJo.IsInFightState() || (this.tVr.CollectSampleAndSend(!0); i = this.Hte.CreatureData.GetPbDataId(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 51, "怪物受击，主动同步位置", ["PbDataId", i]));
         var i = this.iVr.GetComponent(0).GetCreatureDataId();
         e = void 0 !== this.rVr?.HitEffect;
         e = !this.VVr() && e && !this.EnterFk;
@@ -475,34 +475,34 @@ this.HardnessModeId])) : this.CVr = void 0
     zVr(t)
     {
         var i;
-        this.c6r(t) ? this.cVr = 2 : this.rVr.HitEffect ? (this.u6r(t) && (this.cVr = 1, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 20, "拼刀判断 初步判断成功", ["子弹ID", t?.GetBulletInfo().BulletRowName]); i = this.IsTriggerCounterAttack ? 7 : this.rVr.HitEffect.被击动作; i = this.y6r(i); this.oVr && !this.oVr.CheckSwitchHitState(i, !0) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "切到弹刀状态失败, 弹刀状态为4, 弹刀状态必须大于CurrentState", ["HitAnim", i], ["CurrentState";
+        this.c6r(t) ? this.cVr = 2 : this.rVr.HitEffect ? (this.u6r(t) && (this.cVr = 1, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 21, "拼刀判断 初步判断成功", ["子弹ID", t?.GetBulletInfo().BulletRowName]); i = this.IsTriggerCounterAttack ? 7 : this.rVr.HitEffect.被击动作; i = this.y6r(i); this.oVr && !this.oVr.CheckSwitchHitState(i, !0) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 21, "切到弹刀状态失败, 弹刀状态为4, 弹刀状态必须大于CurrentState", ["HitAnim", i], ["CurrentState";
 this.oVr.CurrentState], ["Bullet";
-this.rVr.BulletId]); this.cVr = 0)) : (this.cVr = 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "弹刀判断 无被击效果", ["子弹ID", t?.GetBulletInfo().BulletRowName]));
+this.rVr.BulletId]); this.cVr = 0)) : (this.cVr = 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 21, "弹刀判断 无被击效果", ["子弹ID", t?.GetBulletInfo().BulletRowName]));
         this.IsTriggerCounterAttack && (this.g7c = !0; this.ZVr())
     }
     u6r(t)
     {
         var i = t.Data.Logic;
         if (!i.CanCounterAttack) return !1;
-        if (!this.OVr(1124064628)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 20, "CheckNormalCounterAttack无Tag"), !1;
+        if (!this.OVr(1124064628)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 21, "CheckNormalCounterAttack无Tag"), !1;
         if (this.CounterAttackInfoInternal.QTE弹刀忽略角度距离检测)
         {
             t = t.GetBulletInfo();
             t = this.iVr.GetComponent(44).GetSkillInfo(t.BulletInitParams.SkillId);
             if (t && 4 === t.SkillGenre) return !0
         }
-        if (i.CounterAttackIgnoreAngle && i.CounterAttackIgnoreDist) return BulletConstant_1.BulletConstant.OpenHitActorLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 20, "检查弹反 不需要检查角度和距离", ["Actor";
+        if (i.CounterAttackIgnoreAngle && i.CounterAttackIgnoreDist) return BulletConstant_1.BulletConstant.OpenHitActorLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 21, "检查弹反 不需要检查角度和距离", ["Actor";
 this.Hte.Actor.GetName()]), !0;
         var e = this.rVr.HitPart;
         s = this.CounterAttackInfoInternal.弹反部位;
         h = s.Num();
         let r = !1;
-        if (e.op_Equality(FNameUtil_1.FNameUtil.NONE) && 0 < h) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 20, "检查弹反 击中部位"), !1;
-        BulletConstant_1.BulletConstant.OpenHitActorLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 20, "检查弹反 击中部位", ["部位", e.toString()]);
+        if (e.op_Equality(FNameUtil_1.FNameUtil.NONE) && 0 < h) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 21, "检查弹反 击中部位"), !1;
+        BulletConstant_1.BulletConstant.OpenHitActorLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 21, "检查弹反 击中部位", ["部位", e.toString()]);
         for (let t = 0; t < h; t++)
         {
             var o = s.Get(t);
-            if (BulletConstant_1.BulletConstant.OpenHitActorLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 20, "检查弹反 配置部位", ["部位", o.toString()]), o.op_Equality(e))
+            if (BulletConstant_1.BulletConstant.OpenHitActorLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 21, "检查弹反 配置部位", ["部位", o.toString()]), o.op_Equality(e))
             {
                 r = !0;
                 break
@@ -514,7 +514,7 @@ this.Hte.Actor.GetName()]), !0;
         t = (this.xVr.Normalize(MathCommon_1.MathCommon.KindaSmallNumber), Vector_1.Vector.DotProduct(this.Hte.ActorForwardProxy; this.xVr));
         a = Math.cos(this.CounterAttackInfoInternal.最大触发夹角 * MathUtils_1.MathUtils.DegToRad);
         n = this.CounterAttackInfoInternal.最大触发距离;
-        return BulletConstant_1.BulletConstant.OpenHitActorLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 20, "检查弹反 最大距离和最大触发夹角", ["当前距离", i], ["最大触发距离", n], ["夹角cos值", t], ["最大触发夹角cos值", a]), i < n && a < t
+        return BulletConstant_1.BulletConstant.OpenHitActorLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 21, "检查弹反 最大距离和最大触发夹角", ["当前距离", i], ["最大触发距离", n], ["夹角cos值", t], ["最大触发夹角cos值", a]), i < n && a < t
     }
     c6r(t)
     {
@@ -540,7 +540,7 @@ this.Hte.Actor.GetName()]), !0;
                     var r = s[t];
                     o = ModelManager_1.ModelManager.BulletModel.GetEntityIdByCustomKey(this.iVr.Id, r; this.rVr.BulletId.toString());
                     o = ModelManager_1.ModelManager.CharacterModel.GetHandle(o);
-                    o?.Valid ? o.Entity.GetComponent(137)?.SetTimeScale(i.优先级, i.时间膨胀值, i.时间膨胀变化曲线, n, 1, !1, !0) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 20, "", ["自定义连携顿帧单位key", r], ["子弹ID";
+                    o?.Valid ? o.Entity.GetComponent(137)?.SetTimeScale(i.优先级, i.时间膨胀值, i.时间膨胀变化曲线, n, 1, !1, !0) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 21, "", ["自定义连携顿帧单位key", r], ["子弹ID";
 this.rVr.BulletId])
                 }
             }
@@ -556,7 +556,7 @@ this.rVr.BulletId])
     gs1(t)
     {
         var i, e;
-        ModelManager_1.ModelManager.CharacterModel?.EnabledSelfCentered && (i = t.Attacker?.GetComponent(324)) && !MathUtils_1.MathUtils.IsNearlyEqual(i.SelfCenterTimeDilation, 1) && ((e = t.ReBulletData.TimeScale.TimeScaleEffectImmune * BattleUiDefine_1.SECOND_TO_MILLISECOND) > TimerSystem_1.MIN_TIME ? this.Entity.GetComponent(324)?.SetBeHitTimeDilation(i.SelfCenterTimeDilation, e) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "ProcessSelfCenter immuneTimeScaleDuration < MIN_TIME", ["Bullet", t.BulletRowName]))
+        ModelManager_1.ModelManager.CharacterModel?.EnabledSelfCentered && (i = t.Attacker?.GetComponent(324)) && !MathUtils_1.MathUtils.IsNearlyEqual(i.SelfCenterTimeDilation, 1) && ((e = t.ReBulletData.TimeScale.TimeScaleEffectImmune * BattleUiDefine_1.SECOND_TO_MILLISECOND) > TimerSystem_1.MIN_TIME ? this.Entity.GetComponent(324)?.SetBeHitTimeDilation(i.SelfCenterTimeDilation, e) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 21, "ProcessSelfCenter immuneTimeScaleDuration < MIN_TIME", ["Bullet", t.BulletRowName]))
     }
     iHo()
     {
@@ -947,7 +947,7 @@ this.rVr.BulletId])
         this.pVr && this.$zo?.RemoveBuffByHandle(this.pVr), SkillMessageController_1.SkillMessageController.CloseMonsterServerLogic && this.$zo?.RemoveBuff(Number(this.CounterAttackInfoInternal.ANS期间被弹反者生效的BuffID), -1, "结束弹反ANS附加的buff");
         this.ARe(1124064628);
         this.ARe(-1793427578);
-        this.CounterAttackInfoInternal = void 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 20, "CounterAttackEnd", ["CounterAttackType";
+        this.CounterAttackInfoInternal = void 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 21, "CounterAttackEnd", ["CounterAttackType";
 this.cVr]);
         this.cVr = 0;
         this.g7c = !1
@@ -1028,7 +1028,7 @@ this.cVr]);
     cMc()
     {
         var t, i;
-        this.IsTriggerCounterAttack && (i = this.iVr.GetComponent(0).GetCreatureDataId(), (t = Protocol_1.Aki.Protocol.Fpc.create()).s5n = i; this.gVr && (t.mVn = this.oVr?.GetFightState() ?? 0); t.qpc = this.cVr; t.Gpc = this.BFa, (i = Protocol_1.Aki.Protocol.Opc.create()).Fpc = t, CombatMessage_1.CombatNet.Send(15136; this.Entity, i))
+        this.IsTriggerCounterAttack && (i = this.iVr.GetComponent(0).GetCreatureDataId(), (t = Protocol_1.Aki.Protocol.Fpc.create()).s5n = i; this.gVr && (t.mVn = this.oVr?.GetFightState() ?? 0); t.qpc = this.cVr; t.Gpc = this.BFa, (i = Protocol_1.Aki.Protocol.Opc.create()).Fpc = t, CombatMessage_1.CombatNet.Send(15091; this.Entity, i))
     }
     I6r()
     {
@@ -1083,7 +1083,7 @@ this.cVr]);
                     this.hXs.Stop(!0);
                     let t = void 0;
                     var r = this.rVr.HitPart;
-                    r && !FNameUtil_1.FNameUtil.IsNothing(r) && (r = r.toString(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 20, "OnHitMaterialAction 命中部位", ["Part", r]); r = this.Hte.GetPartConf(r)?.MaterialEffect) && UE.KismetSystemLibrary.IsValidSoftObjectReference(r) && (t = r.ToAssetPathName());
+                    r && !FNameUtil_1.FNameUtil.IsNothing(r) && (r = r.toString(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 21, "OnHitMaterialAction 命中部位", ["Part", r]); r = this.Hte.GetPartConf(r)?.MaterialEffect) && UE.KismetSystemLibrary.IsValidSoftObjectReference(r) && (t = r.ToAssetPathName());
                     let i = void 0;
                     r = this.iVr?.GetComponent(1);
                     r && (i = r?.GetReplaceEffect(e));

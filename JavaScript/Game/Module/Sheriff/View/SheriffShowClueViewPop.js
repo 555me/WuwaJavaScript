@@ -52,17 +52,17 @@ class SheriffShowClueViewPanel extends UiPanelBase_1.UiPanelBase
         this.CloseCallBack = void 0;
         this.CurIndex = 0;
         this.LevelSequencePlayer = void 0;
-        this.Uf0 = void 0;
-        this.xf0 = () => new SheriffMainClueDetailPanel_1.SheriffMainCluePagePoint;
-        this.IT0 = () =>
+        this.Of0 = void 0;
+        this.Nf0 = () => new SheriffMainClueDetailPanel_1.SheriffMainCluePagePoint;
+        this.iR0 = () =>
         {
-            this.CurIndex >= this.DataList.length - 1 || (this.CurIndex++; this.Uf0.RefreshByData(this.DataList.map((e, i) => i === this.CurIndex)); this.RefreshClueDetail())
+            this.CurIndex >= this.DataList.length - 1 || (this.CurIndex++; this.Of0.RefreshByData(this.DataList.map((e, i) => i === this.CurIndex)); this.RefreshClueDetail())
         };
-        this.TT0 = () =>
+        this.rR0 = () =>
         {
-            this.CurIndex <= 0 || (this.CurIndex--; this.Uf0.RefreshByData(this.DataList.map((e, i) => i === this.CurIndex)); this.RefreshClueDetail())
+            this.CurIndex <= 0 || (this.CurIndex--; this.Of0.RefreshByData(this.DataList.map((e, i) => i === this.CurIndex)); this.RefreshClueDetail())
         };
-        this.RT0 = () =>
+        this.oR0 = () =>
         {
             this.CloseCallBack?.()
         }, i && 0 !== i && (this.CurIndex = this.DataList.indexOf(i))
@@ -71,14 +71,14 @@ class SheriffShowClueViewPanel extends UiPanelBase_1.UiPanelBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIButtonComponent], [2, UE.UITexture], [3, UE.UIText], [4, UE.UIHorizontalLayout], [5, UE.UIItem], [6, UE.UIText], [7, UE.UIText], [8, UE.UIButtonComponent]];
         this.BtnBindInfo = [[0;
-this.IT0], [1;
-this.TT0], [8;
-this.RT0]]
+this.iR0], [1;
+this.rR0], [8;
+this.oR0]]
     }
     OnStart()
     {
         this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem());
-        this.Uf0 = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4); this.xf0)
+        this.Of0 = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4); this.Nf0)
     }
     OnBeforeShow()
     {
@@ -89,7 +89,7 @@ this.RT0]]
                     this.CurIndex = e;
                     break
                 } var e = this.DataList.map((e, i) => i === this.CurIndex);
-        this.Uf0.RefreshByData(e);
+        this.Of0.RefreshByData(e);
         this.RefreshClueDetail()
     }
     RefreshClueDetail()

@@ -133,19 +133,19 @@ class ItemGridBase extends UiPanelBase_1.UiPanelBase
     }
     OnSetUnderTextAdditionItem()
     {
-        Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 75, "没有实现OnSetUnderTextAdditionItem")
+        Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 76, "没有实现OnSetUnderTextAdditionItem")
     }
     OnSetBottomAdditionItem()
     {
-        Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 37, "没有实现OnSetBottomAdditionItem")
+        Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 38, "没有实现OnSetBottomAdditionItem")
     }
     OnSetTopAdditionItem()
     {
-        Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 37, "没有实现OnSetBottomAdditionItem")
+        Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 38, "没有实现OnSetBottomAdditionItem")
     }
     GetItemGridExtendToggle()
     {
-        Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 37, "没有实现GetItemGridExtendToggle")
+        Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 38, "没有实现GetItemGridExtendToggle")
     }
     AddEvents()
     {

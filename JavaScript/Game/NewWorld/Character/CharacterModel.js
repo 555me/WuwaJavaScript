@@ -216,7 +216,7 @@ class CharacterModel extends ModelBase_1.ModelBase
     }
     EnableSelfCenteredMode(e, t; i = -1)
     {
-        t <= MathUtils_1.MathUtils.SmallNumber ? Log_1.Log.CheckError() && Log_1.Log.Error("Character", 57, "Error SelfCentered TimeDilation.", ["mode", e], ["TimeDilation", t]) : (this.Tuu[e] = !0; this.buu[e] = t; this.hRu[e] = i)
+        t <= MathUtils_1.MathUtils.SmallNumber ? Log_1.Log.CheckError() && Log_1.Log.Error("Character", 58, "Error SelfCentered TimeDilation.", ["mode", e], ["TimeDilation", t]) : (this.Tuu[e] = !0; this.buu[e] = t; this.hRu[e] = i)
     }
     DisableSelfCenteredMode(e)
     {
@@ -247,8 +247,8 @@ class CharacterModel extends ModelBase_1.ModelBase
             var e = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(222);
             e = e?.Valid && e.HasTag(1528726395);
             MathUtils_1.MathUtils.IsNearlyEqual(this.ZLc, 1) && !e ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlur.TargetFPS -1") : UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlur.TargetFPS 1200")
-        }), EffectSystem_1.EffectSystem.EnableNiagaraDownSampling(), RenderUtil_1.RenderUtil.UnsetNeedRenderKuroToonDepth()) : (AudioSystem_1.AudioSystem.SetState("level_2_5_time_slow", "enable"), AudioSystem_1.AudioSystem.PostEvent("enable_monster_effect_2_5_time_slow"); this.HTu(!0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlur.TargetFPS 1200"), EffectSystem_1.EffectSystem.DisableNiagaraDownSampling(), RenderUtil_1.RenderUtil.SetNeedRenderKuroToonDepth()); this.w2u(); this.rNf(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 57, "SelfCentered Change.", ["timeDilation", i], ["SelfCenteredMode";
-this.SEu]), 5 !== t && 5 === this.SEu ? this.yTu() : 5 === t && this.STu(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSwitchSelfCenteredMode; this.SEu, i), (t = Protocol_1.Aki.Protocol.kpu.create()).A6n = i; t.o5n = 1 !== i; t.n5n = this.lRu(e) * TimeUtil_1.TimeUtil.InverseMillisecond, Net_1.Net.Send(24043, t), 0))
+        }), EffectSystem_1.EffectSystem.EnableNiagaraDownSampling(), RenderUtil_1.RenderUtil.UnsetNeedRenderKuroToonDepth()) : (AudioSystem_1.AudioSystem.SetState("level_2_5_time_slow", "enable"), AudioSystem_1.AudioSystem.PostEvent("enable_monster_effect_2_5_time_slow"); this.HTu(!0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlur.TargetFPS 1200"), EffectSystem_1.EffectSystem.DisableNiagaraDownSampling(), RenderUtil_1.RenderUtil.SetNeedRenderKuroToonDepth()); this.w2u(); this.rNf(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 58, "SelfCentered Change.", ["timeDilation", i], ["SelfCenteredMode";
+this.SEu]), 5 !== t && 5 === this.SEu ? this.yTu() : 5 === t && this.STu(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSwitchSelfCenteredMode; this.SEu, i), (t = Protocol_1.Aki.Protocol.kpu.create()).A6n = i; t.o5n = 1 !== i; t.n5n = this.lRu(e) * TimeUtil_1.TimeUtil.InverseMillisecond, Net_1.Net.Send(27113, t), 0))
     }
     yTu()
     {

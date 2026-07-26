@@ -134,7 +134,7 @@ this.mcr.CreateThenShowByActorAsync(h.GetOwner())]);
         var e = this.OpenParam;
         if (e.CharacterInvitedMap.size !== this._kl.size)
         {
-            Log_1.Log.CheckError() && Log_1.Log.Error("Spring25", 64, "春节活动角色信息和UI节点不符，隐藏全部节点", ["data count", e.CharacterInvitedMap.size], ["item count";
+            Log_1.Log.CheckError() && Log_1.Log.Error("Spring25", 65, "春节活动角色信息和UI节点不符，隐藏全部节点", ["data count", e.CharacterInvitedMap.size], ["item count";
 this._kl.size]);
             for (var [, t] of this._kl) t.SetUiActive(!1)
         }

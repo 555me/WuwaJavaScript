@@ -60,7 +60,7 @@ class SceneItemSplineMoveTaskUtils
             Type: 0,
             StartIndex: t?.SAc ?? -1,
             EndIndex: t?.MAc ?? -1
-        }, !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemSplineMoveTaskUtils.ParseProtoSplineMoveConfigToGeneralConfig] 找不到样条配置", ["SplineEntityId", e]), !1)
+        }, !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemSplineMoveTaskUtils.ParseProtoSplineMoveConfigToGeneralConfig] 找不到样条配置", ["SplineEntityId", e]), !1)
     }
     static ParseProtoSplineMoveRuntimeDataToGeneralRuntimeData(e, t)
     {
@@ -95,7 +95,7 @@ class SceneItemSplineMoveTaskUtils
                         {
                             Type: 0,
                             Speed: o.KeepSpeed
-                        }) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[ParseSplineDataToSceneItemSplineMoveConfig] 样条中包含错误配置的点", ["PointIndex", e])
+                        }) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 40, "[ParseSplineDataToSceneItemSplineMoveConfig] 样条中包含错误配置的点", ["PointIndex", e])
                     }
                 }
                 void 0 !== t.CircleMode && (i.MoveCount = -1; i.IsClosedLoop = 0 === t.CircleMode);
@@ -282,7 +282,7 @@ class SceneItemSplineMoveTaskUtils
     {
         var i = ModelManager_1.ModelManager.CreatureModel?.GetCompleteEntityData(e.SplineEntityId);
         i = i ? (0, IComponent_1.getComponent)(i.ComponentsData, "SplineComponent") : void 0;
-        if (!i?.Option) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemSplineMoveTaskUtils.ParseNewMoveWithSplineActionToGeneralConfig] 找不到新样条配置", ["SplineEntityId", e.SplineEntityId]), !1;
+        if (!i?.Option) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemSplineMoveTaskUtils.ParseNewMoveWithSplineActionToGeneralConfig] 找不到新样条配置", ["SplineEntityId", e.SplineEntityId]), !1;
         this.ParseSplineDataToGeneralConfig(i.Option, t);
         i = e.MoveTarget;
         return void 0 !== i.IsLookDir && (t.IsLookDir = i.IsLookDir);

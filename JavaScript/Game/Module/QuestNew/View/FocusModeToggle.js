@@ -42,7 +42,7 @@ class FocusModeToggle extends UiPanelBase_1.UiPanelBase
     {
         this.RH1 = !0;
         var t = this.GetExtendToggle(0)?.SetToggleState(e ? 1 : 0, !0);
-        this.RH1 = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 18, "FocusModeToggle", ["ret", t], ["active", e])
+        this.RH1 = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 19, "FocusModeToggle", ["ret", t], ["active", e])
     }
     SetButtonText(e)
     {

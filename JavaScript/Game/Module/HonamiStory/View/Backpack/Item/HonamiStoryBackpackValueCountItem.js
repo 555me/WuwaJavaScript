@@ -61,7 +61,7 @@ this.ldf]]
     }
     SetValue(t)
     {
-        t < 0 && Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 77, "Controller value calculate Error");
+        t < 0 && Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "Controller value calculate Error");
         this.GetText(2)?.SetText(HonamiStoryUtil_1.HonamiStoryUtil.GetPriceNumFormat(t))
     }
     RefreshInGame()

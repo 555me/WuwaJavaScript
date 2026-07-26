@@ -28,7 +28,7 @@ class MechanismEventCenter
     }
     static DeleteEvent(e, t, n, s)
     {
-        return 3 === t && ((t = this.wNu.get(n)) ? t.delete(s) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "MechanismEventCenter.DeleteEvent,通过sequencePlayer获取EventStates失败", ["eventType", e], ["sequence", n.Sequence], ["sectionId", s]), !1))
+        return 3 === t && ((t = this.wNu.get(n)) ? t.delete(s) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 19, "MechanismEventCenter.DeleteEvent,通过sequencePlayer获取EventStates失败", ["eventType", e], ["sequence", n.Sequence], ["sectionId", s]), !1))
     }
 }(exports.MechanismEventCenter = MechanismEventCenter).RNu = new Map;
 MechanismEventCenter.SYc = new Map;

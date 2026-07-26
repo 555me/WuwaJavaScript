@@ -11,7 +11,7 @@ class BulletHitCountUtil
     static HitCountCondition(t, i)
     {
         if (t.CountByParent && t.ParentBulletInfo) return BulletHitCountUtil.HitCountCondition(t.ParentBulletInfo, i);
-        BulletConstant_1.BulletConstant.OpenHitActorLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "HitCountCondition", ["EntityHitSet", t.EntityHitSet.size], ["EntityHitSet", Array.from(t.EntityHitSet.values())]);
+        BulletConstant_1.BulletConstant.OpenHitActorLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 21, "HitCountCondition", ["EntityHitSet", t.EntityHitSet.size], ["EntityHitSet", Array.from(t.EntityHitSet.values())]);
         let e = i;
         if (!e) return !1;
         e = e.GetComponent(64)?.GetAttributeHolderExceptVisionSummon() ?? e;
@@ -35,7 +35,7 @@ class BulletHitCountUtil
     static CheckHitCountPerVictim(t, i)
     {
         var e, n;
-        return t.CountByParent && t.ParentBulletInfo ? BulletHitCountUtil.CheckHitCountPerVictim(t.ParentBulletInfo, i) : (n = t.EntityHitSet.size, BulletConstant_1.BulletConstant.OpenHitActorLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "CheckHitCountPerVictim", ["EntityHitSet.Size", n], ["EntityHitSet", Array.from(t.EntityHitSet.values())]), !(0 <= (e = t.BulletDataMain).Base.VictimCount && n >= e.Base.VictimCount && !t.EntityHitSet.has(i.Id) || (n = t.EntityHitCount.get(i.Id) ?? 0, 0 <= e.Base.HitCountPerVictim && n >= e.Base.HitCountPerVictim) || 0 < e.Base.HitCountMax && t.HitNumberAll >= e.Base.HitCountMax))
+        return t.CountByParent && t.ParentBulletInfo ? BulletHitCountUtil.CheckHitCountPerVictim(t.ParentBulletInfo, i) : (n = t.EntityHitSet.size, BulletConstant_1.BulletConstant.OpenHitActorLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 21, "CheckHitCountPerVictim", ["EntityHitSet.Size", n], ["EntityHitSet", Array.from(t.EntityHitSet.values())]), !(0 <= (e = t.BulletDataMain).Base.VictimCount && n >= e.Base.VictimCount && !t.EntityHitSet.has(i.Id) || (n = t.EntityHitCount.get(i.Id) ?? 0, 0 <= e.Base.HitCountPerVictim && n >= e.Base.HitCountPerVictim) || 0 < e.Base.HitCountMax && t.HitNumberAll >= e.Base.HitCountMax))
     }
     static CheckHitCountTotal(t)
     {

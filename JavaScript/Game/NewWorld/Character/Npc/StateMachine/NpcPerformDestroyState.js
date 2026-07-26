@@ -103,7 +103,7 @@ class NpcPerformDestroyState extends NpcPerformBaseState_1.NpcPerformBaseState
     WaitAssetLoadedComplete()
     {
         var t;
-        this?.ActorComp?.Actor?.IsValid() && this.DeathMontageReady && this.DeathMaterialEffectReady && (this.DeathMaterialEffectAsset?.IsValid() && (t = this.DeathMaterialEffectAsset; t = this.PerformComp?.MaterialController?.ApplyMaterialEffectByAsset(t); this.DeathMaterialEffectInfo = this.PerformComp?.MaterialController?.GetMaterialInfo(t); this.TryAddDeathMaterialEffectEvents(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("NPC", 50, "播放销毁材质表现", ["PbDataId";
+        this?.ActorComp?.Actor?.IsValid() && this.DeathMontageReady && this.DeathMaterialEffectReady && (this.DeathMaterialEffectAsset?.IsValid() && (t = this.DeathMaterialEffectAsset; t = this.PerformComp?.MaterialController?.ApplyMaterialEffectByAsset(t); this.DeathMaterialEffectInfo = this.PerformComp?.MaterialController?.GetMaterialInfo(t); this.TryAddDeathMaterialEffectEvents(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("NPC", 51, "播放销毁材质表现", ["PbDataId";
 this.ActorComp.CreatureData.GetPbDataId()], ["Path";
 this.DeathMaterialEffectPath], ["Type";
 this.DeathMaterialEffectInfo?.Type], ["Time";
@@ -112,7 +112,7 @@ this.DestroyTime]); this.DeathMontageAsset?.IsValid() && (t = this.DeathMontageA
             MontageAsset: this.DeathMontageAsset,
             AnimStateParam: this.DeathMontageState,
             IsLoop: !1
-        }), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("NPC", 50, "播放销毁Montage", ["PbDataId";
+        }), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("NPC", 51, "播放销毁Montage", ["PbDataId";
 this.ActorComp.CreatureData.GetPbDataId()], ["Montage";
 this.DeathMontageAsset.GetName()], ["Time", t]); this.NeedDisappearEffect && (0 === this.DestroyTime && (this.DestroyTime = NpcPerformComponent_1.DEFUALT_DITHER_TIME); this.ActorComp.Actor.DitherEffectController?.EnterDisappearEffect(MathUtils_1.MathUtils.SecondToMillisecond / this.DestroyTime, 1, !1)); this.HandleDelayRemove())
     }

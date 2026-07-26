@@ -60,7 +60,7 @@ class FollowShooterInputLayer extends InputLayer_1.InputLayer
     }
     GetLayerType()
     {
-        return 5
+        return 6
     }
     HandlePress(s, e)
     {

@@ -106,13 +106,13 @@ this.Hte?.Actor.GetName()], ["TimeDilation", t]), 0 < this.gdu && this.vHr?.Remo
     }
     SetSelfBeHitTimeDilation(t)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "SetSelfBeHitTimeDilation", ["Char";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "SetSelfBeHitTimeDilation", ["Char";
 this.Hte?.Actor.GetName()], ["TimeDilation", t]), 0 < this.Cdu && this.vHr?.RemoveForeverTimeScale(this.Cdu);
         this.Cdu = this.vHr?.SetForeverTimeScale(16, t) ?? 0
     }
     RemoveSelfBeHitTimeDilation()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "RemoveSelfBeHitTimeDilation", ["Char";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "RemoveSelfBeHitTimeDilation", ["Char";
 this.Hte?.Actor.GetName()]);
         this.vHr?.RemoveForeverTimeScale(this.Cdu);
         this.Cdu = 0

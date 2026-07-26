@@ -27,7 +27,7 @@ class InteractSystemViewItem extends CommonPopViewBehaviourBase_1.CommonPopViewB
         };
         this.Vgt = () =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 36, "[CloseCookRootView]当点击关闭按钮时", ["viewName";
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 37, "[CloseCookRootView]当点击关闭按钮时", ["viewName";
 this.ViewInfo.Name]), UiManager_1.UiManager.CloseView(this.ViewInfo.Name)
         }
     }
@@ -45,7 +45,7 @@ this.ViewInfo.Name]), UiManager_1.UiManager.CloseView(this.ViewInfo.Name)
         var t, i, e, s, o, r, n, h;
         a = this.ViewInfo.CommonPopBgKey;
         l = ConfigManager_1.ConfigManager.UiCommonConfig.GetInteractBackgroundByViewName(a);
-        l ? (t = (this.gcr = l).Title; i = l.TitleSpritePath; e = l.ContentSpritePath; s = l.CostItemList; o = !StringUtils_1.StringUtils.IsEmpty(t); r = !StringUtils_1.StringUtils.IsEmpty(i); n = !StringUtils_1.StringUtils.IsEmpty(e); h = 0 < s?.length; this.SetTitleVisible(o), o && this.SetTitleText(t); this.SetTitleSpriteVisible(r), r && this.SetTitleSprite(i); this.SetContentSpriteVisible(n), n && this.SetContentSprite(e); this.SetCurrencyItemVisible(h), h && this.SetCostItemList(s); this.SetHelpButtonVisible(l.IsHelpButtonVisible); this.n6t.SetHelpCallBack(this.dtt); this.n6t.SetCloseCallBack(this.Vgt); this.n6t.SetTitleTextActive(!1); this.n6t.SetTitleIconVisible(!1)) : Log_1.Log.CheckError() && Log_1.Log.Error("Test", 36, "u.Ui表现表中配置了通用背景面板(CommonPopBg)为5，但是t.通用背景-Npc系统界面通用背景中没有配置对应界面", ["ViewName", a])
+        l ? (t = (this.gcr = l).Title; i = l.TitleSpritePath; e = l.ContentSpritePath; s = l.CostItemList; o = !StringUtils_1.StringUtils.IsEmpty(t); r = !StringUtils_1.StringUtils.IsEmpty(i); n = !StringUtils_1.StringUtils.IsEmpty(e); h = 0 < s?.length; this.SetTitleVisible(o), o && this.SetTitleText(t); this.SetTitleSpriteVisible(r), r && this.SetTitleSprite(i); this.SetContentSpriteVisible(n), n && this.SetContentSprite(e); this.SetCurrencyItemVisible(h), h && this.SetCostItemList(s); this.SetHelpButtonVisible(l.IsHelpButtonVisible); this.n6t.SetHelpCallBack(this.dtt); this.n6t.SetCloseCallBack(this.Vgt); this.n6t.SetTitleTextActive(!1); this.n6t.SetTitleIconVisible(!1)) : Log_1.Log.CheckError() && Log_1.Log.Error("Test", 37, "u.Ui表现表中配置了通用背景面板(CommonPopBg)为5，但是t.通用背景-Npc系统界面通用背景中没有配置对应界面", ["ViewName", a])
     }
     OnBeforeDestroy()
     {

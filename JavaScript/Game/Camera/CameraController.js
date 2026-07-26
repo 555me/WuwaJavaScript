@@ -41,30 +41,30 @@ class CameraController extends ControllerBase_1.ControllerBase
         a = ModelManager_1.ModelManager.CameraModel.GetSeparateCameraModel(a);
         a && (a.FightCamera.LogicComponent.SetPawn(e), a.SequenceCamera.PlayerComponent.SetPawn(e))
     }
-    static LUv()
+    static YXv()
     {
-        if (!(0 < CameraController.wUv.size))
+        if (!(0 < CameraController.zXv.size))
         {
             for (const a of separateCameraDisabledVars)
             {
                 var e = UE.KismetSystemLibrary.GetConsoleVariableIntValue(a);
-                CameraController.wUv.set(a, e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[分屏相机]缓存帧生成CVar", [a, e]), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, a + " 0")
+                CameraController.zXv.set(a, e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[分屏相机]缓存帧生成CVar", [a, e]), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, a + " 0")
             }
             GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableDLSSG("Separate_Camera")
         }
     }
-    static bUv()
+    static JXv()
     {
-        if (!(CameraController.wUv.size <= 0))
+        if (!(CameraController.zXv.size <= 0))
         {
-            for (var [e, a] of CameraController.wUv) UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, e + " " + a);
-            CameraController.wUv.clear(), GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableDLSSG("Separate_Camera"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[分屏相机]还原帧生成CVar")
+            for (var [e, a] of CameraController.zXv) UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, e + " " + a);
+            CameraController.zXv.clear(), GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableDLSSG("Separate_Camera"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[分屏相机]还原帧生成CVar")
         }
     }
     static InitSeparateCamera(e; a = Vector2D_1.Vector2D.Create(); r = Vector2D_1.Vector2D.Create(); t = !1; o = !1)
     {
         var l = ModelManager_1.ModelManager.CameraModel.CreateSeparateCameraModel(e);
-        if (l) return e !== CameraModel_1.MAIN_CAMERA && CameraController.LUv(), o && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[分屏相机]初始化分屏");
+        if (l) return e !== CameraModel_1.MAIN_CAMERA && CameraController.YXv(), o && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[分屏相机]初始化分屏");
         l.SetViewInfo(a, r, t), l
     }
     static GetSeparateCameraModel(e)
@@ -75,96 +75,96 @@ class CameraController extends ControllerBase_1.ControllerBase
     {}; i = !1)
     {
         e = ModelManager_1.ModelManager.CameraModel.CreateSeparateCameraModel(e);
-        e && (i && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[分屏相机]开始调整分屏"); e.SetTargetViewInfo(a, r, t, o, l, () =>
+        e && (i && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[分屏相机]开始调整分屏"); e.SetTargetViewInfo(a, r, t, o, l, () =>
         {
-            i && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[分屏相机]副屏调整结束"), n?.()
+            i && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[分屏相机]副屏调整结束"), n?.()
         }))
     }
     static DestroySeparateCameraModel(e; a = 0; r = Vector2D_1.Vector2D.Create(); t = Vector2D_1.Vector2D.Create(); o = !1; l = void 0; n = () =>
     {})
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[分屏相机]开始离开分屏", ["cameraName", e]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[分屏相机]开始离开分屏", ["cameraName", e]);
         this.FadeSeparateCamera(e, a, r, t, o, l, () =>
         {
-            ModelManager_1.ModelManager.CameraModel.DestroySeparateCameraModel(e), ModelManager_1.ModelManager.CameraModel.HasSeparateCamera() || CameraController.bUv(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[分屏相机]结束离开分屏", ["cameraName", e]), n?.()
+            ModelManager_1.ModelManager.CameraModel.DestroySeparateCameraModel(e), ModelManager_1.ModelManager.CameraModel.HasSeparateCamera() || CameraController.JXv(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[分屏相机]结束离开分屏", ["cameraName", e]), n?.()
         })
     }
-    static SetViewTarget(e, a; r = 0; t = 0; o = 0, l, n; i = CameraModel_1.MAIN_CAMERA, C)
+    static SetViewTarget(e, a; r = 0; t = 0; o = 0, l, n; i = CameraModel_1.MAIN_CAMERA, C, m)
     {
         if (e?.IsValid())
         {
-            var m = this.GetPlayerController();
-            if (m)
+            var s = this.GetPlayerController();
+            if (s)
             {
-                m.bShouldPerformFullTickWhenPaused = !0;
-                m = this.GetPlayerCameraManager(i);
-                if (m?.IsValid())
+                s.bShouldPerformFullTickWhenPaused = !0;
+                s = this.GetPlayerCameraManager(i);
+                if (s?.IsValid())
                 {
-                    const s = ModelManager_1.ModelManager.CameraModel.GetSeparateCameraModel(i);
-                    s && (s.CurrentCameraActor = e; s.CurrentCameraComponent = e.GetComponentByClass(UE.CameraComponent.StaticClass()), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "绑定相机 SetViewTarget", ["name";
-e.GetName()], ["blendTime", r], ["reason", a]); CameraController.ViewTargetTransitionParams.BlendTime = CameraUtility_1.CameraUtility.CharacterMovementBaseIsMoving() ? 0 : r; CameraController.ViewTargetTransitionParams.BlendFunction = t; CameraController.ViewTargetTransitionParams.BlendExp = o; CameraController.ViewTargetTransitionParams.bLockOutgoing = l ?? !1; CameraController.ViewTargetTransitionParams.bKuroEnableBlend = n ?? !1, m.ResetViewTarget(e, CameraController.ViewTargetTransitionParams); s.CurrentCameraComponent.bEnableScissorOffCenter = s.IsEnableScissorOffsetCenter(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CameraViewTargetChanged, CameraUtility_1.CameraUtility.CharacterMovementBaseIsMoving() ? 0 : r, i), 0 < r ? (s.IsInCameraModeBlending = !0, TimerSystem_1.TimerSystem.Delay(() =>
+                    const _ = ModelManager_1.ModelManager.CameraModel.GetSeparateCameraModel(i);
+                    _ && (_.CurrentCameraActor = e; _.CurrentCameraComponent = e.GetComponentByClass(UE.CameraComponent.StaticClass()), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "绑定相机 SetViewTarget", ["name";
+e.GetName()], ["blendTime", r], ["reason", a]); CameraController.ViewTargetTransitionParams.BlendTime = CameraUtility_1.CameraUtility.CharacterMovementBaseIsMoving() ? 0 : r; CameraController.ViewTargetTransitionParams.BlendFunction = t; CameraController.ViewTargetTransitionParams.BlendExp = o; CameraController.ViewTargetTransitionParams.bLockOutgoing = l ?? !1; CameraController.ViewTargetTransitionParams.bKuroEnableBlend = n ?? !1; CameraController.ViewTargetTransitionParams.BlendCurve = m, s.ResetViewTarget(e, CameraController.ViewTargetTransitionParams); _.CurrentCameraComponent.bEnableScissorOffCenter = _.IsEnableScissorOffsetCenter(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CameraViewTargetChanged, CameraUtility_1.CameraUtility.CharacterMovementBaseIsMoving() ? 0 : r, i), 0 < r ? (_.IsInCameraModeBlending = !0, TimerSystem_1.TimerSystem.Delay(() =>
                     {
-                        s.IsInCameraModeBlending = !1, C && C()
-                    }, r * SECOND_TO_MILLISECOND)) : (s.IsInCameraModeBlending = !1, C && C()))
+                        _.IsInCameraModeBlending = !1, C && C()
+                    }, r * SECOND_TO_MILLISECOND)) : (_.IsInCameraModeBlending = !1, C && C()))
                 }
             }
         }
         else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 6, "Camera not valid")
     }
-    static ResetViewTarget(e = 0; a = 0; r = 0; t = CameraModel_1.MAIN_CAMERA)
+    static ResetViewTarget(e = 0; a = 0; r = 0; t = CameraModel_1.MAIN_CAMERA, o)
     {
-        var o = ModelManager_1.ModelManager.CameraModel.GetSeparateCameraModel(t);
-        o && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 57, "绑定相机 ResetViewTarget", ["name", o.CurrentCameraActor.GetName()], ["cameraName", t]); CameraController.ViewTargetTransitionParams.BlendTime = e; CameraController.ViewTargetTransitionParams.BlendFunction = a; CameraController.ViewTargetTransitionParams.BlendExp = r; CameraController.ViewTargetTransitionParams.bLockOutgoing = !0; CameraController.ViewTargetTransitionParams.bKuroEnableBlend = !0, o.PlayerCameraManager.ResetViewTarget(o.CurrentCameraActor, CameraController.ViewTargetTransitionParams); o.CurrentCameraComponent.bEnableScissorOffCenter = o.IsEnableScissorOffsetCenter())
+        var l = ModelManager_1.ModelManager.CameraModel.GetSeparateCameraModel(t);
+        l && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 58, "绑定相机 ResetViewTarget", ["name", l.CurrentCameraActor.GetName()], ["cameraName", t]); CameraController.ViewTargetTransitionParams.BlendTime = e; CameraController.ViewTargetTransitionParams.BlendFunction = a; CameraController.ViewTargetTransitionParams.BlendExp = r; CameraController.ViewTargetTransitionParams.bLockOutgoing = !0; CameraController.ViewTargetTransitionParams.bKuroEnableBlend = !0; CameraController.ViewTargetTransitionParams.BlendCurve = o, l.PlayerCameraManager.ResetViewTarget(l.CurrentCameraActor, CameraController.ViewTargetTransitionParams); l.CurrentCameraComponent.bEnableScissorOffCenter = l.IsEnableScissorOffsetCenter())
     }
     static OnTick(e)
     {
-        this.TL0(e);
+        this.rw0(e);
         this.UUo();
-        this.RL0()
+        this.ow0()
     }
     static EnterCameraMode(e; a = 0; r = 0; t = 0; o = () =>
-    {}; l = !1; n = CameraModel_1.MAIN_CAMERA)
+    {}; l = !1; n = CameraModel_1.MAIN_CAMERA; i = void 0)
     {
-        if (this.wbv && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraMode]EnterCameraMode", ["mode", e], ["blendTime", a], ["blendFunction", r], ["blendExp", t], ["bMustCallback", l], ["cameraName", n]); this.bbv) return this.Pbv(!0, e, a, r, t, o, l, n);
-        let i = !(this.bbv = !0);
+        if (this.j3v && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraMode]EnterCameraMode", ["mode", e], ["blendTime", a], ["blendFunction", r], ["blendExp", t], ["bMustCallback", l], ["cameraName", n]); this.$3v) return this.W3v(!0, e, a, r, t, o, l, n, i);
+        let C = !(this.$3v = !0);
         try
         {
-            i = this.Abv(e, a, r, t, o, l, n)
+            C = this.K3v(e, a, r, t, o, l, n, i)
         }
         finally
         {
-            this.bbv = !1
+            this.$3v = !1
         }
-        return this.Ubv(), i
+        return this.Q3v(), C
     }
-    static Abv(e, a, r, t, o, l, n)
+    static K3v(e, a, r, t, o, l, n, i)
     {
-        var i;
-        return 0 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[CameraMode]战斗镜头不应主动切换，应由其他镜头退出时被动切换", ["cameraName", n]), !1) : !!(i = ModelManager_1.ModelManager.CameraModel.GetSeparateCameraModel(n)) && (i.EnableMode(e), i.IsInHigherMode(e) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 57, "[CameraMode]意图进入较低优先级的镜头", ["CurrentMode", i.CameraMode], ["NewMode", e], ["Index", n]), l && o && o(), !1) : this.uhe(e, a, r, t, o, n))
+        var C;
+        return 0 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "[CameraMode]战斗镜头不应主动切换，应由其他镜头退出时被动切换", ["cameraName", n]), !1) : !!(C = ModelManager_1.ModelManager.CameraModel.GetSeparateCameraModel(n)) && (C.EnableMode(e), C.IsInHigherMode(e) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 58, "[CameraMode]意图进入较低优先级的镜头", ["CurrentMode", C.CameraMode], ["NewMode", e], ["Index", n]), l && o && o(), !1) : this.uhe(e, a, r, t, o, n, i))
     }
     static ExitCameraMode(e; a = 0; r = 0; t = 0; o = () =>
-    {}; l = CameraModel_1.MAIN_CAMERA)
+    {}; l = CameraModel_1.MAIN_CAMERA; n = void 0)
     {
-        if (this.wbv && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraMode]ExitCameraMode", ["mode", e], ["blendTime", a], ["blendFunction", r], ["blendExp", t], ["cameraName", l]); this.bbv) return this.Pbv(!1, e, a, r, t, o, !0, l);
-        let n = !(this.bbv = !0);
+        if (this.j3v && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraMode]ExitCameraMode", ["mode", e], ["blendTime", a], ["blendFunction", r], ["blendExp", t], ["cameraName", l]); this.$3v) return this.W3v(!1, e, a, r, t, o, !0, l, n);
+        let i = !(this.$3v = !0);
         try
         {
-            n = this.Dbv(e, a, r, t, o, l)
+            i = this.X3v(e, a, r, t, o, l, n)
         }
         finally
         {
-            this.bbv = !1
+            this.$3v = !1
         }
-        return this.Ubv(), n
+        return this.Q3v(), i
     }
-    static Dbv(e, a, r, t, o, l)
+    static X3v(e, a, r, t, o, l, n)
     {
-        var n = ModelManager_1.ModelManager.CameraModel.GetSeparateCameraModel(l);
-        return !!n && (0 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 14, "战斗镜头不应主动切换，应由其他镜头退出时被动切换"), !1) : (n.DisableMode(e); this.uhe(n.GetNextMode(), a, r, t, o, l)))
+        var i = ModelManager_1.ModelManager.CameraModel.GetSeparateCameraModel(l);
+        return !!i && (0 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 14, "战斗镜头不应主动切换，应由其他镜头退出时被动切换"), !1) : (i.DisableMode(e); this.uhe(i.GetNextMode(), a, r, t, o, l, n)))
     }
-    static Pbv(e, a, r, t, o, l, n, i)
+    static W3v(e, a, r, t, o, l, n, i, C)
     {
-        return this.xbv.length >= this.Bbv ? (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[CameraMode]镜头模式切换嵌套请求过多，疑似循环调用，丢弃本次请求", ["IsEnter", e], ["Mode", a], ["CameraName", i]), !1) : (this.wbv && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraMode]PushPendingCameraModeRequest 镜头模式切换产生嵌套，加入队列待当前切换完成后执行", ["IsEnter", e], ["mode", a], ["blendTime", r], ["blendFunction", t], ["blendExp", o], ["bMustCallback", n], ["cameraName", i]); this.xbv.push(
+        return this.Y3v.length >= this.z3v ? (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "[CameraMode]镜头模式切换嵌套请求过多，疑似循环调用，丢弃本次请求", ["IsEnter", e], ["Mode", a], ["CameraName", i]), !1) : (this.j3v && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraMode]PushPendingCameraModeRequest 镜头模式切换产生嵌套，加入队列待当前切换完成后执行", ["IsEnter", e], ["mode", a], ["blendTime", r], ["blendFunction", t], ["blendExp", o], ["bMustCallback", n], ["cameraName", i]); this.Y3v.push(
         {
             IsEnter: e,
             Mode: a,
@@ -173,30 +173,31 @@ e.GetName()], ["blendTime", r], ["reason", a]); CameraController.ViewTargetTrans
             BlendExp: o,
             Callback: l,
             MustCallback: n,
-            CameraName: i
+            CameraName: i,
+            BlendCurve: C
         }), !0)
     }
-    static Ubv()
+    static Q3v()
     {
-        if (!this.kbv)
+        if (!this.J3v)
         {
-            this.kbv = !0;
+            this.J3v = !0;
             try
             {
-                this.wbv && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraMode]PushPendingCameraModeRequest 开始处理等待");
+                this.j3v && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraMode]PushPendingCameraModeRequest 开始处理等待");
                 let e = 0;
-                for (; 0 < this.xbv.length;)
+                for (; 0 < this.Y3v.length;)
                 {
-                    if (++e > this.Bbv) return Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[CameraMode]DrainPendingCameraModeRequests 镜头模式切换产生循环调用，丢弃剩余请求", ["Remaining";
-this.xbv.length]), void(this.xbv.length = 0);
-                    var a = this.xbv.shift();
-                    this.wbv && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraMode]PushPendingCameraModeRequest 处理", ["index", e - 1], ["isEnter", a.IsEnter], ["Mode", a.Mode], ["isEnter", a.IsEnter], ["BlendTime", a.BlendTime], ["BlendFunction", a.BlendFunction], ["BlendExp", a.BlendExp], ["MustCallback", a.MustCallback], ["CameraName", a.CameraName]), a.IsEnter ? this.EnterCameraMode(a.Mode, a.BlendTime, a.BlendFunction, a.BlendExp, a.Callback, a.MustCallback, a.CameraName) : this.ExitCameraMode(a.Mode, a.BlendTime, a.BlendFunction, a.BlendExp, a.Callback, a.CameraName)
+                    if (++e > this.z3v) return Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "[CameraMode]DrainPendingCameraModeRequests 镜头模式切换产生循环调用，丢弃剩余请求", ["Remaining";
+this.Y3v.length]), void(this.Y3v.length = 0);
+                    var a = this.Y3v.shift();
+                    this.j3v && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraMode]PushPendingCameraModeRequest 处理", ["index", e - 1], ["isEnter", a.IsEnter], ["Mode", a.Mode], ["isEnter", a.IsEnter], ["BlendTime", a.BlendTime], ["BlendFunction", a.BlendFunction], ["BlendExp", a.BlendExp], ["MustCallback", a.MustCallback], ["CameraName", a.CameraName]), a.IsEnter ? this.EnterCameraMode(a.Mode, a.BlendTime, a.BlendFunction, a.BlendExp, a.Callback, a.MustCallback, a.CameraName, a.BlendCurve) : this.ExitCameraMode(a.Mode, a.BlendTime, a.BlendFunction, a.BlendExp, a.Callback, a.CameraName, a.BlendCurve)
                 }
             }
             finally
             {
-                this.wbv && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraMode]PushPendingCameraModeRequest 结束处理等待");
-                this.kbv = !1
+                this.j3v && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraMode]PushPendingCameraModeRequest 结束处理等待");
+                this.J3v = !1
             }
         }
     }
@@ -208,39 +209,39 @@ this.xbv.length]), void(this.xbv.length = 0);
         return a && (r = a.FightCamera?.LogicComponent; 0 === a.CameraMode && !a.IsInCameraModeBlending && r ? e.FromUeRotator(r.CameraRotation) : e.FromUeRotator(a.PlayerCameraManager.GetCameraRotation())), e
     }
     static uhe(e; a = 0; r = 0; t = 0; o = () =>
-    {}; l = CameraModel_1.MAIN_CAMERA)
+    {}; l = CameraModel_1.MAIN_CAMERA; n = void 0)
     {
-        var n = ModelManager_1.ModelManager.CameraModel.GetSeparateCameraModel(l);
-        if (!n) return !1;
-        if (n.CameraMode === e) return !1;
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraMode]CameraManager.SwitchCameraMode:切换镜头模式", ["mode", e]);
-        n.SetCameraMode(e);
-        let i = void 0;
+        var i = ModelManager_1.ModelManager.CameraModel.GetSeparateCameraModel(l);
+        if (!i) return !1;
+        if (i.CameraMode === e) return !1;
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraMode]CameraManager.SwitchCameraMode:切换镜头模式", ["mode", e]);
+        i.SetCameraMode(e);
+        let C = void 0;
         switch (1 !== e && 3 !== e || Global_1.Global.CharacterCameraManager.StopAllCameraShakes(), e)
         {
             case 0:
-                i = n.FightCamera.DisplayComponent.CameraActor;
+                C = i.FightCamera.DisplayComponent.CameraActor;
                 break;
             case 1:
-                i = n.SequenceCamera.DisplayComponent.CineCamera;
+                C = i.SequenceCamera.DisplayComponent.CineCamera;
                 break;
             case 2:
-                i = n.WidgetCamera.DisplayComponent.CineCamera;
+                C = i.WidgetCamera.DisplayComponent.CineCamera;
                 break;
             case 3:
-                i = n.SceneCamera.DisplayComponent.CineCamera;
+                C = i.SceneCamera.DisplayComponent.CineCamera;
                 break;
             case 4:
-                i = n.OrbitalCamera.DisplayComponent.CineCamera;
+                C = i.OrbitalCamera.DisplayComponent.CineCamera;
                 break;
             case 5:
-                i = n.FreeCamera.DisplayComponent.CameraActor;
+                C = i.FreeCamera.DisplayComponent.CameraActor;
                 break;
             default:
-                return Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "CameraManager.SwitchCameraMode: 错误的镜头模式 ", ["mode", e]), !1
+                return Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "CameraManager.SwitchCameraMode: 错误的镜头模式 ", ["mode", e]), !1
         }
         a *= ModelManager_1.ModelManager.CharacterModel.SelfCenteredTimeDilation;
-        return this.SetViewTarget(i, "SwitchMode", a, r, t, !0, !0, l, o), !0
+        return this.SetViewTarget(C, "SwitchMode", a, r, t, !0, !0, l, o, n), !0
     }
     static RefreshSequenceCamera(e = CameraModel_1.MAIN_CAMERA)
     {
@@ -357,17 +358,17 @@ this.xbv.length]), void(this.xbv.length = 0);
     static ReturnLockOnCameraMode(e = 0; a = 0; r = 0; t = () =>
     {}; o = CameraModel_1.MAIN_CAMERA)
     {
-        if (this.wbv && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraMode]ReturnLockOnCameraMode", ["blendTime", e], ["blendFunction", a], ["blendExp", r], ["cameraName", o]); this.bbv) return this.Pbv(!0, 0, e, a, r, t, !0, o);
-        let l = !(this.bbv = !0);
+        if (this.j3v && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraMode]ReturnLockOnCameraMode", ["blendTime", e], ["blendFunction", a], ["blendExp", r], ["cameraName", o]); this.$3v) return this.W3v(!0, 0, e, a, r, t, !0, o, void 0);
+        let l = !(this.$3v = !0);
         try
         {
             l = this.ReturnLockOnCameraModeInternal(e, a, r, t, o)
         }
         finally
         {
-            this.bbv = !1
+            this.$3v = !1
         }
-        return this.Ubv(), l
+        return this.Q3v(), l
     }
     static ReturnLockOnCameraModeInternal(e = 0; a = 0; r = 0; t = () =>
     {}; o = CameraModel_1.MAIN_CAMERA)
@@ -385,7 +386,7 @@ this.xbv.length]), void(this.xbv.length = 0);
         e = ModelManager_1.ModelManager.CameraModel.GetSeparateCameraModel(e)?.SequenceCamera?.GetComponent(10);
         return !!e?.Valid && e.GetIsInCinematic()
     }
-    static TL0(a)
+    static rw0(a)
     {
         ModelManager_1.ModelManager.CameraModel.HasSeparateCamera() && ModelManager_1.ModelManager.CameraModel.ModelIterator(e =>
         {
@@ -399,7 +400,7 @@ this.xbv.length]), void(this.xbv.length = 0);
             e.CurrentCameraActor?.IsValid() && (e.CameraLocation.FromUeVector(e.CurrentCameraActor.D_K2_GetActorLocation()), e.CameraRotator.DeepCopy(e.CurrentCameraActor.K2_GetActorRotation()); e.CameraTransform = e.CurrentCameraActor.D_GetTransform())
         })
     }
-    static RL0()
+    static ow0()
     {
         ModelManager_1.ModelManager.CameraModel.ModelIterator(e =>
         {
@@ -432,14 +433,15 @@ this.xbv.length]), void(this.xbv.length = 0);
         CameraController.ViewTargetTransitionParams.BlendFunction = 0;
         CameraController.ViewTargetTransitionParams.BlendExp = 0;
         CameraController.ViewTargetTransitionParams.bLockOutgoing = !1;
-        CameraController.ViewTargetTransitionParams.bKuroEnableBlend = !1, CameraController.ViewTargetTransitionParams
+        CameraController.ViewTargetTransitionParams.bKuroEnableBlend = !1;
+        CameraController.ViewTargetTransitionParams.BlendCurve = void 0, CameraController.ViewTargetTransitionParams
     }
     static RestoreSeparateCamera(e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[分屏相机]RestoreSeparateCamera", ["reason", e]), CameraController.InitSeparateCamera(CameraModel_1.MAIN_CAMERA, Vector2D_1.Vector2D.Create(0, 0), Vector2D_1.Vector2D.Create(1, 1), !1, !0), ModelManager_1.ModelManager.CameraModel.ModelIterator(e =>
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[分屏相机]RestoreSeparateCamera", ["reason", e]), CameraController.InitSeparateCamera(CameraModel_1.MAIN_CAMERA, Vector2D_1.Vector2D.Create(0, 0), Vector2D_1.Vector2D.Create(1, 1), !1, !0), ModelManager_1.ModelManager.CameraModel.ModelIterator(e =>
         {
             ModelManager_1.ModelManager.CameraModel.DestroySeparateCameraModel(e.CameraName)
-        }), CameraController.bUv()
+        }), CameraController.JXv()
     }
     static OnLeaveLevel()
     {
@@ -450,12 +452,11 @@ this.xbv.length]), void(this.xbv.length = 0);
         return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BeforeLoadMap, CameraController.SMe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AfterLoadMap, CameraController.yMe), super.OnClear()
     }
 }(exports.CameraController = CameraController).ViewTargetTransitionParams = new UE.ViewTargetTransitionParams;
-CameraController.wbv = !0;
-CameraController.wUv = new Map;
-CameraController.bbv = !1;
-CameraController.xbv = [];
-CameraController.Bbv = 5;
-CameraController.kbv = !1;
+CameraController.j3v = !0;
+CameraController.zXv = new Map, CameraController.$3v = !1;
+CameraController.Y3v = [];
+CameraController.z3v = 5;
+CameraController.J3v = !1;
 CameraController.xie = (e, a) =>
 {
     a?.Valid && (a = a.Entity.GetComponent(222))?.Valid && a.RemoveTagAddOrRemoveListener(constrainAspectRatioGameplayTag, CameraController.cml), e?.Valid && (a = e.Entity.GetComponent(222))?.Valid && (a.AddTagAddOrRemoveListener(constrainAspectRatioGameplayTag, CameraController.cml), CameraController.uml(a.HasTag(constrainAspectRatioGameplayTag)))

@@ -13,11 +13,11 @@ class UiSequenceOncePlayPanel extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.SPe = void 0;
-        this.Tz0 = "Start";
+        this.dJ0 = "Start";
         this.DestroyPromise = void 0;
         this.A4_ = e =>
         {
-            e === this.Tz0 && this.Destroy()
+            e === this.dJ0 && this.Destroy()
         }
     }
     OnStart()
@@ -27,7 +27,7 @@ class UiSequenceOncePlayPanel extends UiPanelBase_1.UiPanelBase
     }
     OnAfterShow()
     {
-        this.SPe?.PlaySequence(this.Tz0)
+        this.SPe?.PlaySequence(this.dJ0)
     }
     OnBeforeDestroy()
     {
@@ -36,7 +36,7 @@ class UiSequenceOncePlayPanel extends UiPanelBase_1.UiPanelBase
     static async PlayAsync(e, s, t)
     {
         var i = new UiSequenceOncePlayPanel;
-        i.Tz0 = t;
+        i.dJ0 = t;
         i.DestroyPromise = new CustomPromise_1.CustomPromise, i.CreateThenShowByResourceIdAsync(e, s), await i.DestroyPromise?.Promise
     }
 }

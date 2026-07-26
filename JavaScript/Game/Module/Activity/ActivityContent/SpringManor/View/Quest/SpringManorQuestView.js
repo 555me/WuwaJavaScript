@@ -195,10 +195,10 @@ class SpringManorQuestView extends UiTickViewBase_1.UiTickViewBase
         if (!t)
         {
             var i = ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(e)?.RewardId;
-            if (!i) return void(Log_1.Log.CheckError() && Log_1.Log.Error("SpringManor", 90, `任务${e}配置无效`));
+            if (!i) return void(Log_1.Log.CheckError() && Log_1.Log.Error("SpringManor", 91, `任务${e}配置无效`));
             t = ConfigManager_1.ConfigManager.RewardConfig?.GetDropPackagePreviewItemList(i)
         }
-        t ? this.Z0g?.RefreshByData(t) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SpringManor", 90, `任务${e}没有任何奖励信息`)
+        t ? this.Z0g?.RefreshByData(t) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SpringManor", 91, `任务${e}没有任何奖励信息`)
     }
 }
 exports.SpringManorQuestView = SpringManorQuestView;

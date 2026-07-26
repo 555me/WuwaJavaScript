@@ -72,7 +72,7 @@ class PinballBattleLevelInfoView extends UiPanelBase_1.UiPanelBase
             case 4:
                 this.GetItem(2).SetUIActive(!1)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Pinball", 87, "找不到关卡配置", ["LevelId";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Pinball", 88, "找不到关卡配置", ["LevelId";
 this.OpenParam.LevelId])
     }
 }

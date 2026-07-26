@@ -118,12 +118,12 @@ exports.SceneItemMoveController = SceneItemMoveController, (_a = SceneItemMoveCo
 SceneItemMoveController.CIn = e =>
 {
     var o = e.GetComponent(143);
-    o && (o?.RemoveStopMoveCallbackWithEntity(_a.CIn), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 31, "[LevelEventSceneItemMove] MoveToStartCallback"), SceneItemMoveController.mIn(e))
+    o && (o?.RemoveStopMoveCallbackWithEntity(_a.CIn), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 32, "[LevelEventSceneItemMove] MoveToStartCallback"), SceneItemMoveController.mIn(e))
 };
 SceneItemMoveController.dIn = e =>
 {
     var o = e.GetComponent(143);
-    o && (o?.RemoveStopMoveCallbackWithEntity(_a.dIn), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 31, "[LevelEventSceneItemMove] MoveToEndCallback"), SceneItemMoveController.cIn(e))
+    o && (o?.RemoveStopMoveCallbackWithEntity(_a.dIn), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 32, "[LevelEventSceneItemMove] MoveToEndCallback"), SceneItemMoveController.cIn(e))
 };
 SceneItemMoveController.OnStopCallback = e =>
 {

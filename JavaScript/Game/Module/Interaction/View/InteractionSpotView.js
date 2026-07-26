@@ -32,7 +32,7 @@ class InteractionSpotView extends UiPanelBase_1.UiPanelBase
         this.I21 = !1;
         this.T21 = !1;
         this.Tmu = !1;
-        this.dE0 = !1;
+        this.yE0 = !1;
         this.Hea = void 0;
         this.MF1 = void 0;
         this.EF1 = !1;
@@ -47,16 +47,16 @@ class InteractionSpotView extends UiPanelBase_1.UiPanelBase
         this.tHd = !1;
         this.vtp = t =>
         {
-            !this.dE0 && 0 < t ? (this.ptp.SetFillAmount(t); this.Ctp.SetUIActive(!0)) : this.Ctp.SetUIActive(!1)
+            !this.yE0 && 0 < t ? (this.ptp.SetFillAmount(t); this.Ctp.SetUIActive(!0)) : this.Ctp.SetUIActive(!1)
         };
         this.$xt = t =>
         {
             var i;
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "[InteractionSpot DEBUG] OnSequenceEndEvent: ", ["sequenceName", t], ["inDestroyAnim";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 32, "[InteractionSpot DEBUG] OnSequenceEndEvent: ", ["sequenceName", t], ["inDestroyAnim";
 this.IF1], ["destroyAnimName";
 this.TF1], ["lastShowInner";
 this.MF1]);
-            this.IF1 && this.TF1 === t ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "[InteractionSpot DEBUG] OnSequenceEndEvent: Calling Destroy with callback"); i = this.bF1; this.bF1 = void 0; this.Destroy(i)) : this.IF1 || this.EF1 && (this.EF1 = !1, "NorOut" === t ? this.Hea?.PlayLevelSequenceByName("Select") : "Start" !== t && "UnSelect" !== t || this.Hea?.PlayLevelSequenceByName("Loop"))
+            this.IF1 && this.TF1 === t ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 32, "[InteractionSpot DEBUG] OnSequenceEndEvent: Calling Destroy with callback"); i = this.bF1; this.bF1 = void 0; this.Destroy(i)) : this.IF1 || this.EF1 && (this.EF1 = !1, "NorOut" === t ? this.Hea?.PlayLevelSequenceByName("Select") : "Start" !== t && "UnSelect" !== t || this.Hea?.PlayLevelSequenceByName("Loop"))
         }
     }
     OnRegisterComponent()
@@ -101,7 +101,7 @@ this.MF1]);
     }
     DestroySelf(t)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "[InteractionSpot DEBUG] DestroySelf called: ", ["LastShowInner";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 32, "[InteractionSpot DEBUG] DestroySelf called: ", ["LastShowInner";
 this.MF1], ["callback", t ? "yes" : "no"]);
         this.tHd = !1;
         this.IF1 = !0;
@@ -144,13 +144,13 @@ this.MF1], ["callback", t ? "yes" : "no"]);
     }
     SetSuppressLongPressProgress(t)
     {
-        this.IF1 || (this.dE0 = t) && this.Ctp?.SetUIActive(!1)
+        this.IF1 || (this.yE0 = t) && this.Ctp?.SetUIActive(!1)
     }
     b21()
     {
         var t;
-        this.IF1 || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 31, "[InteractionSpot DEBUG] UpdateInteractionSpotPerform: BEFORE", ["LastShowInner";
-this.MF1]); t = this.Wai && this.I21; this.T21 ? (this.p21.SetUIActive(!1); this.v21.SetUIActive(!0)) : (this.p21.SetUIActive(!0); this.v21.SetUIActive(!1)); this.MF1 !== t && (this.RF1(t); this.MF1 = t, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("HudUnit", 31, "[InteractionSpot DEBUG] UpdateInteractionSpotPerform: AFTER", ["LastShowInner";
+        this.IF1 || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 32, "[InteractionSpot DEBUG] UpdateInteractionSpotPerform: BEFORE", ["LastShowInner";
+this.MF1]); t = this.Wai && this.I21; this.T21 ? (this.p21.SetUIActive(!1); this.v21.SetUIActive(!0)) : (this.p21.SetUIActive(!0); this.v21.SetUIActive(!1)); this.MF1 !== t && (this.RF1(t); this.MF1 = t, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("HudUnit", 32, "[InteractionSpot DEBUG] UpdateInteractionSpotPerform: AFTER", ["LastShowInner";
 this.MF1]); this.p21.SetAlpha(this.Tmu ? .3 : 1); this.v21.SetAlpha(this.Tmu ? .3 : 1); this.ptp.SetAlpha(this.Tmu ? .3 : 1))
     }
     RF1(t)

@@ -32,7 +32,7 @@ class GachaAccumulateStageBigRewardPanel extends UiPanelBase_1.UiPanelBase
         {
             ItemId: t.ConfigId,
             IncId: 0
-        }, t.Count]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 95, "[通用卡池累抽] 阶段大奖刷新", ["档位抽数", e.GachaNum], ["道具Id", t.ConfigId]); this.GetText(2).SetText(e.GachaNum.toString())) : this.SetUiActive(!1)
+        }, t.Count]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 96, "[通用卡池累抽] 阶段大奖刷新", ["档位抽数", e.GachaNum], ["道具Id", t.ConfigId]); this.GetText(2).SetText(e.GachaNum.toString())) : this.SetUiActive(!1)
     }
 }
 exports.GachaAccumulateStageBigRewardPanel = GachaAccumulateStageBigRewardPanel;

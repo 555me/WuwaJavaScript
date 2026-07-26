@@ -190,7 +190,7 @@ class MoraleExpView extends BattleVisibleChildView_1.BattleVisibleChildView
         let t = ModelManager_1.ModelManager.MoraleBattleModel.GetMoraleLevel();
         i = ModelManager_1.ModelManager.MoraleBattleModel.GetMoraleCurrentExpProgress();
         var s = this.h0u && 1 < ModelManager_1.ModelManager.MoraleBattleModel.GetMoraleIndomitableLevel();
-        s = (s && (t = 1; i = 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[MoraleExpView]士气值界面更新", ["level", t], ["expProgress", i], ["needPlayIndomitableLevelAnim", s]); this.Wft = t; this.iki = t; this.RL1?.SetText(t.toString()); this.xL1 = i, MathUtils_1.MathUtils.RangeClamp(i, 0, 1, UI_BAR_MIN_PERCENT, UI_BAR_MAX_PERCENT));
+        s = (s && (t = 1; i = 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[MoraleExpView]士气值界面更新", ["level", t], ["expProgress", i], ["needPlayIndomitableLevelAnim", s]); this.Wft = t; this.iki = t; this.RL1?.SetText(t.toString()); this.xL1 = i, MathUtils_1.MathUtils.RangeClamp(i, 0, 1, UI_BAR_MIN_PERCENT, UI_BAR_MAX_PERCENT));
         this.TL1?.SetFillAmount(s);
         this.XN1?.SetUIActive(!1);
         this.UQ = ModelManager_1.ModelManager.MoraleBattleModel.GetMoraleMaxLevel();

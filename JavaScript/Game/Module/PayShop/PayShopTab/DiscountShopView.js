@@ -36,7 +36,7 @@ class DiscountShopView extends UiTabViewBase_1.UiTabViewBase
         this.CurTabNum = 0;
         this.TDe = void 0;
         this.Uhh = !1;
-        this.z30 = !1;
+        this.D40 = !1;
         this.t3i = (e, t, i) =>
         {
             this.CurrentShopId === t && this.CurrentSelectTabId === i && (this.TryRefreshTabs(); this.LoopScrollView.RefreshAllGridProxies())
@@ -61,9 +61,9 @@ this.GetViewName()]);
             t = (this.CurrentSelectTabId = t[e]; this.RefreshLoopScroll(this.CurrentSelectTabId); this.B5t(), new LogReportDefine_1.OnClickPayShopTabLogEvent);
             t.i_shop_id = this.CurrentShopId;
             t.i_tab_id = this.CurrentSelectTabId, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t);
-            this.y9p()
+            this.T9p()
         };
-        this.y9p = () =>
+        this.T9p = () =>
         {
             var e = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabDataByPayShopIdAndTabId(this.CurrentShopId; this.CurrentSelectTabId);
             e && 0 < (e = e.MoneyList).length && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TryRefreshRootShopMoney, e)
@@ -82,7 +82,7 @@ this.GetViewName()]);
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UILoopScrollViewComponent], [3, UE.UIItem], [2, UE.UIHorizontalLayout], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIItem], [8, UE.UIItem], [9, UE.UIText], [10, UE.UIText], [11, UE.UIScrollViewWithScrollbarComponent]]
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UILoopScrollViewComponent], [3, UE.UIItem], [2, UE.UIHorizontalLayout], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIItem], [8, UE.UIItem], [9, UE.UIText], [10, UE.UIText]]
     }
     AddEventListener()
     {
@@ -106,13 +106,13 @@ this.GetViewName()])
     {
         return this.GetItem(0)
     }
-    J30()
+    x40()
     {
-        if (this.z30)
+        if (this.D40)
         {
             let e = !1;
             var t = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabIdList(this.CurrentShopId);
-            (e = t.length !== this.CurTabNum ? !0 : e) && (this.z30 = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshPayShop; this.CurrentShopId, !0))
+            (e = t.length !== this.CurTabNum ? !0 : e) && (this.D40 = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshPayShop; this.CurrentShopId, !0))
         }
     }
     B5t()
@@ -148,7 +148,7 @@ this.GetViewName()])
             e = MathUtils_1.MathUtils.Clamp(e, 0, t.length - 1)
         }
         this.GetText(5).SetUIActive(!1);
-        this.UpdateTabs(e, !0);
+        this.UpdateTabs(e);
         this.kot();
         this.OnDiscountShopAfterShow();
         this.Shh(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:TabView 界面AfterShow", ["ViewName";
@@ -173,29 +173,29 @@ this.GetViewName()])
         i = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabIdList(this.CurrentShopId);
         for ([e, t] of this.TabGroup.GetTabItemMap()) t.RefreshCountDown(this.CurrentShopId, i[e]);
         this.B5t();
-        this.J30(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DiscountShopTimerRefresh)
+        this.x40(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DiscountShopTimerRefresh)
     }
     TryRefreshTabs()
     {
         var e = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabIdList(this.CurrentShopId);
         this.CurTabNum !== e.length && (e = e.findIndex(e => e === this.CurrentSelectTabId); this.UpdateTabs(-1 === e ? 0 : e))
     }
-    UpdateTabs(i; s = !1)
+    UpdateTabs(i)
     {
-        const h = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabIdList(this.CurrentShopId);
+        const s = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabIdList(this.CurrentShopId);
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:TabView 页签数据", ["ViewName";
-this.GetViewName()], ["Data", h]);
-        var e = h.length;
+this.GetViewName()], ["Data", s]);
+        var e = s.length;
         this.CurTabNum = e;
         this.TabGroup.ResetLastSelectTab();
         this.TabGroup.RefreshTabItemByLength(e, () =>
         {
             var e, t;
-            for ([e, t] of this.TabGroup.GetTabItemMap()) t.UpdateView(this.CurrentShopId, h[e]), t.BindRedDot("PayShopTab", h[e]);
-            this.TabGroup.SelectToggleByIndex(i, !0), s && this.LateScrollToTab(i)
+            for ([e, t] of this.TabGroup.GetTabItemMap()) t.UpdateView(this.CurrentShopId, s[e]), t.BindRedDot("PayShopTab", s[e]);
+            this.TabGroup.SelectToggleByIndex(i, !0)
         }), Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:TabView 选择页签", ["ViewName";
 this.GetViewName()]);
-        this.z30 = !0
+        this.D40 = !0
     }
     RefreshView(e)
     {
@@ -231,18 +231,6 @@ this.GetViewName()]);
             await ControllerHolder_1.ControllerHolder.PayItemController.QueryProductInfoAsync(t);
             this.LoopScrollView.RefreshAllGridProxies()
         }
-    }
-    LateScrollToTab(e)
-    {
-        const t = this.TabGroup.GetTabItemByIndex(e);
-        i = this.GetScrollViewWithScrollbar(11);
-        i.OnLateUpdate.Bind(() =>
-        {
-            TimerSystem_1.GameplayTimerSystem.Next(() =>
-            {
-                i.IsValid() && i.ScrollTo(t.GetRootItem())
-            }), i.OnLateUpdate.Unbind()
-        })
     }
 }
 exports.DiscountShopView = DiscountShopView;

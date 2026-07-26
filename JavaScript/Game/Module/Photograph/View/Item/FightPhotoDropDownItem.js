@@ -29,11 +29,11 @@ class FightPhotoDropDownItem extends FightPhotoSetupBase_1.FightPhotoSetupBase
         this.ELt = (e, t) =>
         {
             this.OnSetupValueChange(t.Id);
-            this.ymv()
+            this.K0v()
         };
         this.xQe = () =>
         {
-            this.SetupConfig && this.ymv()
+            this.SetupConfig && this.K0v()
         };
         this.m8e = e => new OneTextDropDownItem_1.OneTextDropDownItem(e);
         this.c8e = e => new OneTextTitleItem_1.OneTextTitleItem(e)
@@ -53,9 +53,9 @@ class FightPhotoDropDownItem extends FightPhotoSetupBase_1.FightPhotoSetupBase
     }
     Refresh()
     {
-        this.SetupConfig && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1); this.SetupConfig.Name); this._bi(); this.ymv())
+        this.SetupConfig && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1); this.SetupConfig.Name); this._bi(); this.K0v())
     }
-    Smv()
+    Q0v()
     {
         return ModelManager_1.ModelManager.FightPhotoModel.GetFightPhotoSetupOption(this.SetupConfig.Id) ?? this.SetupConfig.DefaultDropDownIndex
     }
@@ -67,14 +67,14 @@ class FightPhotoDropDownItem extends FightPhotoSetupBase_1.FightPhotoSetupBase
             var t = PhotoDropDownById_1.configPhotoDropDownById.GetConfig(i);
             !t || !t.IsShowInLowDevice && Info_1.Info.IsLowMemoryDevice || e.push(t)
         }
-        const o = this.Smv();
+        const o = this.Q0v();
         this.hbi.InitScroll(e; this.g8e, e.findIndex(e => e.Id === o))
     }
-    ymv()
+    K0v()
     {
         var e, t, o;
         i = this.GetText(2);
-        i && (1 === this.SetupConfig.Id && (e = this.Smv(); e = PhotoDropDownById_1.configPhotoDropDownById.GetConfig(e)) ? (e = Number(e.Param[0]); o = UE.WidgetLayoutLibrary.GetViewportSize(GlobalData_1.GlobalData.World); t = Math.round(o.X * e); o = Math.round(o.Y * e); i.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(i, "FightPhoto_CurrentResolutionText", t + "×" + o)) : i.SetUIActive(!1))
+        i && (1 === this.SetupConfig.Id && (e = this.Q0v(); e = PhotoDropDownById_1.configPhotoDropDownById.GetConfig(e)) ? (e = Number(e.Param[0]); o = UE.WidgetLayoutLibrary.GetViewportSize(GlobalData_1.GlobalData.World); t = Math.round(o.X * e); o = Math.round(o.Y * e); i.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(i, "FightPhoto_CurrentResolutionText", t + "×" + o)) : i.SetUIActive(!1))
     }
 }
 exports.FightPhotoDropDownItem = FightPhotoDropDownItem;

@@ -50,7 +50,7 @@ class MotorcycleArrowCollectionSelectViewModel
         for (const o of t)
         {
             var e = ConfigManager_1.ConfigManager.MotorcycleArrowConfig.GetCollectionItemConfigById(o.UQf);
-            e ? (e = MotorcycleArrowCollectionItemData_1.MotorcycleArrowCollectionItemData.Create(e, o.l8n); this.CollectionList.push(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiModel", 85, "[摩托战斗]不存在的藏品配置", ["Id", o.UQf])
+            e ? (e = MotorcycleArrowCollectionItemData_1.MotorcycleArrowCollectionItemData.Create(e, o.l8n); this.CollectionList.push(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiModel", 86, "[摩托战斗]不存在的藏品配置", ["Id", o.UQf])
         }
     }
     SetSelectCollectionId(e)
@@ -109,7 +109,7 @@ class MotorcycleArrowCollectionSelectViewModel
                 t || (t = new MotorcycleArrowCollectionItemData_1.MotorcycleArrowCollectionTypeItemData(e); this.ecg.set(e, t)), t.AddItemData(o, !0)
             }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("UiModel", 85, "[摩托战斗]不存在的藏品配置", ["Id", t])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("UiModel", 86, "[摩托战斗]不存在的藏品配置", ["Id", t])
     }
     GetSortedMotorFightItemTypeList()
     {

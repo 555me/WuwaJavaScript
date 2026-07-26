@@ -20,7 +20,7 @@ class MapAreaShowItem extends GridProxyAbstract_1.GridProxyAbstract
         this.i4i = void 0;
         this.kOl = e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 69, "click area", ["id";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70, "click area", ["id";
 this.xOl.AreaId]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MapAreaShowClickArea; this.xOl.AreaId)
         }
     }
@@ -38,7 +38,7 @@ this.kOl]]
     {}
     Refresh(e, t, r)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 69; this.constructor.name, ["AreaId", e.AreaId], ["AreaName", ConfigManager_1.ConfigManager.TextConfig?.GetMultiTextByKey(e.GetNameId())], ["GIndex", r]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70; this.constructor.name, ["AreaId", e.AreaId], ["AreaName", ConfigManager_1.ConfigManager.TextConfig?.GetMultiTextByKey(e.GetNameId())], ["GIndex", r]);
         var i = this.GetText(2);
         this.xOl = e;
         this.GetText(3)?.ShowTextNew(e.GetNameId());

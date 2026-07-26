@@ -44,9 +44,9 @@ class QuestNewModel extends ModelBase_1.ModelBase
         this.TH1 = void 0;
         this.ono = void 0;
         this.rno = void 0;
-        this.rnv = new IQuestTrackSlot_1.DefaultQuestTrackSlot;
-        this.onv = void 0;
-        this.nnv = void 0;
+        this.Jnv = new IQuestTrackSlot_1.DefaultQuestTrackSlot;
+        this.Znv = void 0;
+        this.esv = void 0;
         this.CurShowUpdateTipsQuest = void 0;
         this.bH1 = 0;
         this.ano = void 0;
@@ -102,8 +102,8 @@ class QuestNewModel extends ModelBase_1.ModelBase
             this.eno.clear();
             this.eno = void 0
         }
-        return this.rnv.SetTrack(void 0);
-        this.onv = void 0;
+        return this.Jnv.SetTrack(void 0);
+        this.Znv = void 0;
         this.ono?.clear();
         this.ono = void 0;
         this.rno?.clear();
@@ -140,7 +140,7 @@ class QuestNewModel extends ModelBase_1.ModelBase
         var t;
         i = this.GetQuestConfig(e);
         if (i) return (t = this.eno.get(e)) || (t = (0, QuestTypeDefine_1.createQuestObj)(i); this.eno.set(e, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAddNewQuest, t)), t;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "添加任务时找不到任务配置", ["配置路径", QuestDefine_1.QUEST_CONFIGPATH], ["任务Id", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "添加任务时找不到任务配置", ["配置路径", QuestDefine_1.QUEST_CONFIGPATH], ["任务Id", e])
     }
     RemoveQuest(e)
     {
@@ -200,25 +200,25 @@ class QuestNewModel extends ModelBase_1.ModelBase
     }
     GetCurTrackedQuest()
     {
-        return this.snv().GetTrack()
+        return this.tsv().GetTrack()
     }
     AttachTrackSlot(e)
     {
-        this.onv ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Quest", 27, "[追踪槽] 重复 Attach，已忽略") : (this.onv = e, (e = this.rnv.GetTrack()) && (this.nnv = e).SetTrack(!1, 0))
+        this.Znv ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Quest", 28, "[追踪槽] 重复 Attach，已忽略") : (this.Znv = e, (e = this.Jnv.GetTrack()) && (this.esv = e).SetTrack(!1, 0))
     }
     DetachTrackSlot()
     {
         var e;
-        this.onv = void 0;
-        this.nnv && (e = this.nnv; this.nnv = void 0, e.IsProgressing) && this.rnv.GetTrack()?.Id === e.Id && e.SetTrack(!0, 0)
+        this.Znv = void 0;
+        this.esv && (e = this.esv; this.esv = void 0, e.IsProgressing) && this.Jnv.GetTrack()?.Id === e.Id && e.SetTrack(!0, 0)
     }
-    snv()
+    tsv()
     {
-        return this.onv ?? this.rnv
+        return this.Znv ?? this.Jnv
     }
     SetQuestTrackState(e, t; i = 0)
     {
-        var r = this.snv();
+        var r = this.tsv();
         if (t)
         {
             t = this.GetQuest(e);
@@ -236,7 +236,7 @@ class QuestNewModel extends ModelBase_1.ModelBase
                     t.SetTrack(!0, i)
                 }
             }
-            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Quest", 18, "更新任务追踪时,找不到进行中的任务", ["任务Id", e])
+            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Quest", 19, "更新任务追踪时,找不到进行中的任务", ["任务Id", e])
         }
         else
         {
@@ -530,7 +530,7 @@ class QuestNewModel extends ModelBase_1.ModelBase
     }
     SetQuestRedDot(e, t)
     {
-        t ? this.ano.set(e, !0) : this.ano.delete(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Quest", 18, "任务红点状态改变", ["questId", e], ["bAdd", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnQuestRedDotStateChange, e)
+        t ? this.ano.set(e, !0) : this.ano.delete(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Quest", 19, "任务红点状态改变", ["questId", e], ["bAdd", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnQuestRedDotStateChange, e)
     }
     CheckQuestRedDotDataState(e)
     {
@@ -643,7 +643,7 @@ class QuestNewModel extends ModelBase_1.ModelBase
     LockQuestSuspendByOnline(e, t)
     {
         var i = this.GetQuest(e);
-        i ? i.SuspendByOnline = t : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "QuestModel.锁接取的任务不存在", ["questId", e])
+        i ? i.SuspendByOnline = t : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "QuestModel.锁接取的任务不存在", ["questId", e])
     }
     AddQuestLockInfo(e)
     {

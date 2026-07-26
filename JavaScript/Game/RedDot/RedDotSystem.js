@@ -28,7 +28,7 @@ class RedDotSystem
     static PushToEventQueue(t, e, s)
     {
         var i = s + e;
-        this.gcm.has(i) || (this.zah?.RedDotName === s && this.zah?.Id === e ? Log_1.Log.CheckError() && Log_1.Log.Error("RedDot", 69, "红点处理存在循环调用, 详情见堆栈", ["红点名", s]) : (t = this.GetRedDotEventData(t, e, s); e = this.xrl.AddTail(t); this.gcm.set(i, e)))
+        this.gcm.has(i) || (this.zah?.RedDotName === s && this.zah?.Id === e ? Log_1.Log.CheckError() && Log_1.Log.Error("RedDot", 70, "红点处理存在循环调用, 详情见堆栈", ["红点名", s]) : (t = this.GetRedDotEventData(t, e, s); e = this.xrl.AddTail(t); this.gcm.set(i, e)))
     }
     static PopRedDotEventData(t, e)
     {

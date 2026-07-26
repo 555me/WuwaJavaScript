@@ -251,9 +251,9 @@ this.CaptionItem.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())]);
     async EquipCurSelectedWeaponAsync()
     {
         var i, t, e, s, n;
-        this.CurSelectedWeaponTipData && (e = this.Pe?.ActivityData) && (s = this.Pe?.RoleData) && (s = s.GetId(); t = this.CurSelectedWeaponTipData.WeaponData.IncId; i = this.K9C(), await ActivityControllerHolder_1.ActivityControllerHolder.PinballController.PinballWeaponWearRequestAsync(e.Id, s, t); t = e.GetRoleWeaponMaxQuality(s); this.Pe?.ActivityData.UpdateRoleWeaponRedDot(); e = e.GetRoleWeaponMaxQuality(s); s = this.K9C(), (n = this.F$p(i)) && this.UpdateWeaponGridDataIsCurRoleEquip(n), (n = this.F$p(s)) && this.UpdateWeaponGridDataIsCurRoleEquip(n); this.UpdateCurEquipWeaponTipData(); this.UpdateCurSelectedWeaponTipData(); this.RefreshCurEquipWeaponTip(); this.RefreshCurSelectedWeaponTip(); this.IXC(i); this.IXC(s), t !== e) && (this.Es0(t); this.Es0(e))
+        this.CurSelectedWeaponTipData && (e = this.Pe?.ActivityData) && (s = this.Pe?.RoleData) && (s = s.GetId(); t = this.CurSelectedWeaponTipData.WeaponData.IncId; i = this.K9C(), await ActivityControllerHolder_1.ActivityControllerHolder.PinballController.PinballWeaponWearRequestAsync(e.Id, s, t); t = e.GetRoleWeaponMaxQuality(s); this.Pe?.ActivityData.UpdateRoleWeaponRedDot(); e = e.GetRoleWeaponMaxQuality(s); s = this.K9C(), (n = this.$$p(i)) && this.UpdateWeaponGridDataIsCurRoleEquip(n), (n = this.$$p(s)) && this.UpdateWeaponGridDataIsCurRoleEquip(n); this.UpdateCurEquipWeaponTipData(); this.UpdateCurSelectedWeaponTipData(); this.RefreshCurEquipWeaponTip(); this.RefreshCurSelectedWeaponTip(); this.IXC(i); this.IXC(s), t !== e) && (this.bs0(t); this.bs0(e))
     }
-    Es0(t)
+    bs0(t)
     {
         if (!(t <= 0))
             for (let i = 0; i < this.GridDataList.length; i++) 1 === this.GridDataList[i].GetTemplateIndex() && this.GridDataList[i].Data.WeaponData.Quality === t && this.TXC(i)
@@ -271,7 +271,7 @@ this.CaptionItem.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())]);
         var i = this.Pe?.RoleData;
         return (i = i && i.GetWeaponData()) ? i.IncId : 0
     }
-    F$p(i)
+    $$p(i)
     {
         for (const e of this.GridDataList)
             if (1 === e.GetTemplateIndex())

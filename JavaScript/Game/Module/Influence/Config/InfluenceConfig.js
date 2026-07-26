@@ -9,22 +9,23 @@ CountryById_1 = require("../../../../Core/Define/ConfigQuery/CountryById");
 InfluenceAll_1 = require("../../../../Core/Define/ConfigQuery/InfluenceAll");
 InfluenceById_1 = require("../../../../Core/Define/ConfigQuery/InfluenceById");
 MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang");
+StateByStateId_1 = require("../../../../Core/Define/ConfigQuery/StateByStateId");
 ConfigBase_1 = require("../../../../Core/Framework/ConfigBase");
 InfluenceReputationDefine_1 = require("../InfluenceReputationDefine");
 class InfluenceConfig extends ConfigBase_1.ConfigBase
 {
-    GetCountriesByIds(r)
+    GetCountriesByIds(t)
     {
-        if (0 < r.length)
+        if (0 < t.length)
         {
-            var t = new Array;
-            for (let e = 0; n = r.length; e < n;
+            var r = new Array;
+            for (let e = 0; n = t.length; e < n;
                 ++e)
             {
-                var u = CountryById_1.configCountryById.GetConfig(r[e]);
-                t.push(u)
+                var u = CountryById_1.configCountryById.GetConfig(t[e]);
+                r.push(u)
             }
-            return t.sort((e, n) => e.Id - n.Id), t
+            return r.sort((e, n) => e.Id - n.Id), r
         }
         return []
     }
@@ -37,26 +38,31 @@ class InfluenceConfig extends ConfigBase_1.ConfigBase
         e = CountryById_1.configCountryById.GetConfig(e);
         if (e) return e
     }
+    GetStateConfig(e)
+    {
+        e = StateByStateId_1.configStateByStateId.GetConfig(e);
+        if (e) return e
+    }
     GetCountryInfluence(e)
     {
         var n = new Array;
         if (0 === e)
         {
-            var r = this.GetInfluenceConfig(0);
-            n.push(r)
+            var t = this.GetInfluenceConfig(0);
+            n.push(t)
         }
         else
         {
-            var t = this.GetCountryConfig(e);
-            if (0 === t.Influences.length)
+            var r = this.GetCountryConfig(e);
+            if (0 === r.Influences.length)
             {
                 var u = InfluenceAll_1.configInfluenceAll.GetConfigList();
                 for (let e = 0; e < u.length; e++) n.push(u[e])
             }
             else
-                for (let e = 0; e < t.Influences.length; e++)
+                for (let e = 0; e < r.Influences.length; e++)
                 {
-                    var i = this.GetInfluenceConfig(t.Influences[e]);
+                    var i = this.GetInfluenceConfig(r.Influences[e]);
                     n.push(i)
                 }
         }

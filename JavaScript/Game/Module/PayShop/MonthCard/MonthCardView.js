@@ -100,7 +100,7 @@ this.U3g(), e]), PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().
     }
     async O3a()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Shop", 27, "OpenThirdPartyMessageBox"), await PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().OpenMessageBox(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyUserId(), 3, 0)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Shop", 28, "OpenThirdPartyMessageBox"), await PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().OpenMessageBox(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyUserId(), 3, 0)
     }
     iFi()
     {

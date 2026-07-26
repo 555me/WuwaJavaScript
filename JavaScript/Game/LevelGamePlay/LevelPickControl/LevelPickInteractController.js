@@ -79,9 +79,9 @@ class LevelPickInteractController extends ControllerBase_1.ControllerBase
     {
         var t;
         UiManager_1.UiManager.CloseView("PickInteractionView");
-        this.zOa || 0 !== this.A6l || e instanceof SceneItemJigsawBaseComponent_1.SceneItemJigsawBaseComponent && (t = new Protocol_1.Aki.Protocol.Mv_; e = e.Entity?.GetComponent(0)?.GetCreatureDataId()) && (t.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(19620, t; e =>
+        this.zOa || 0 !== this.A6l || e instanceof SceneItemJigsawBaseComponent_1.SceneItemJigsawBaseComponent && (t = new Protocol_1.Aki.Protocol.Mv_; e = e.Entity?.GetComponent(0)?.GetCreatureDataId()) && (t.F4n = MathUtils_1.MathUtils.NumberToLong(e), Net_1.Net.Call(29329, t; e =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 36, "CloseInteractionView RenjuExitMatchedActionResponse", ["ErrorCode", e.G9n])
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 37, "CloseInteractionView RenjuExitMatchedActionResponse", ["ErrorCode", e.G9n])
         }))
     }
     static ExitPickInteractModel(e = !1)

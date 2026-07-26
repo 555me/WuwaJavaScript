@@ -56,7 +56,8 @@ class DiffUpdate
         this.Pgc = !1;
         this.b2f = [];
         this.R2f = [];
-        this.WXg = []
+        this.WXg = [];
+        this.HadDiskChange = !1
     }
     get NetworkListener()
     {
@@ -148,7 +149,7 @@ n.GetManifestSavePath()]);
                         if (!i) return !1;
                         e = o
                     }
-                    ResPackageInfo_1.ResPackageInfo.BuildAggregatedItems(a, e), n.ResourceVersionInfo.UpdateVersionRecord()
+                    ResPackageInfo_1.ResPackageInfo.BuildAggregatedItems(a, e)
                 }
         else
         {
@@ -396,7 +397,7 @@ this.T1a], ["updateType", EUpdateType[this.sOc]]);
         t = new HotPatchLogReport_1.HotPatchLog;
         t.s_step_id = e;
         this.Agc?.Start(t);
-        for (const i of this.Lgc) i.NeedProcessUpdate(this.T1a) && i.UpdateRecord();
+        for (const i of this.Lgc) i.NeedProcessUpdate(this.T1a) && (i.UpdateRecord(), i.HadDeletion) && (this.HadDiskChange = !0);
         t = new HotPatchLogReport_1.HotPatchLog;
         return t.s_step_id = e;
         this.Agc?.End(t), !0

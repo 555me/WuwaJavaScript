@@ -27,11 +27,11 @@ class LinkageRewardActivityTitle extends ActivityTitleTypeA_1.ActivityTitleTypeA
     constructor()
     {
         super(...arguments);
-        this.rzp = 3
+        this.azp = 3
     }
     ApplyLinkageSubTitleVisible(e)
     {
-        this.GetText(this.rzp)?.SetUIActive(e)
+        this.GetText(this.azp)?.SetUIActive(e)
     }
 }
 class LinkageRewardProgressPanel extends UiPanelBase_1.UiPanelBase
@@ -113,18 +113,18 @@ class LinkageRewardActivitySubView extends ActivitySubViewBase_1.ActivitySubView
         this.l2p = void 0;
         this._2p = void 0;
         this.u2p = void 0;
-        this.P9p = void 0;
-        this.U9p = void 0;
+        this.B9p = void 0;
+        this.k9p = void 0;
         this.S9a = void 0;
         this.m2p = !1;
-        this.A9p = 0;
-        this.Ql0 = !1;
-        this.uc0 = -1;
-        this.cc0 = 0;
-        this.dc0 = !0;
+        this.q9p = 0;
+        this.t10 = !1;
+        this.pc0 = -1;
+        this.vc0 = 0;
+        this.yc0 = !0;
         this.wNe = e =>
         {
-            this.ActivityBaseData.Id === e && this.Xl0()
+            this.ActivityBaseData.Id === e && this.i10()
         };
         this.f2p = () =>
         {
@@ -156,7 +156,7 @@ class LinkageRewardActivitySubView extends ActivitySubViewBase_1.ActivitySubView
         e = (this._2p = new LinkageRewardRewardItemA_1.LinkageRewardRewardItemA, await this._2p.CreateThenShowByActorAsync(e.GetOwner()); this.GetItem(3));
         e = (this.u2p = new LinkageRewardRewardItemA_1.LinkageRewardRewardItemA, await this.u2p.CreateThenShowByActorAsync(e.GetOwner()); this.GetItem(6));
         i = this.GetHorizontalLayout(5);
-        e = (i && e?.GetOwner() && (this.P9p = new GenericLayout_1.GenericLayout(i; this.f2p; e.GetOwner()); this.D9p(i)); this.GetItem(4));
+        e = (i && e?.GetOwner() && (this.B9p = new GenericLayout_1.GenericLayout(i; this.f2p; e.GetOwner()); this.G9p(i)); this.GetItem(4));
         this.S9a = new LinkageRewardProgressPanel, await this.S9a.CreateThenShowByActorAsync(e.GetOwner())
     }
     OnStart()
@@ -186,20 +186,20 @@ class LinkageRewardActivitySubView extends ActivitySubViewBase_1.ActivitySubView
     async OnBeforeShowSelfAsync()
     {
         this.m2p = !1;
-        this.uc0 = -1;
-        this.cc0 = 0;
-        this.dc0 = !0;
+        this.pc0 = -1;
+        this.vc0 = 0;
+        this.yc0 = !0;
         this.Z3e(!0), await Promise.resolve()
     }
     SetActive(e)
     {
-        e || this.cc0++;
+        e || this.vc0++;
         super.SetActive(e)
     }
     OnCommonViewStateChange(e)
     {
-        this.dc0 = !e;
-        this.dc0 && 0 <= this.uc0 && this.mc0(this.h2p.GetRewardDataList().length)
+        this.yc0 = !e;
+        this.yc0 && 0 <= this.pc0 && this.Sc0(this.h2p.GetRewardDataList().length)
     }
     OnTimer(e)
     {
@@ -210,11 +210,11 @@ class LinkageRewardActivitySubView extends ActivitySubViewBase_1.ActivitySubView
         var [e, i] = this.GetTimeVisibleAndRemainTime();
         this.LNe.SetTimeTextVisible(e), e && this.LNe.SetTimeTextByText(i)
     }
-    Xl0()
+    i10()
     {
-        this.Ql0 || (this.Ql0 = !0, TimerSystem_1.TimerSystem.Next(() =>
+        this.t10 || (this.t10 = !0, TimerSystem_1.TimerSystem.Next(() =>
         {
-            this.Ql0 = !1;
+            this.t10 = !1;
             this.Z3e()
         }))
     }
@@ -222,25 +222,25 @@ class LinkageRewardActivitySubView extends ActivitySubViewBase_1.ActivitySubView
     {
         var i = this.h2p.GetKeepRewardDataList();
         const t = this.h2p.GetRewardDataList();
-        r = (this.Z$p(this.l2p, i[0], 0); this.Z$p(this._2p, i[1], 1); this.Z$p(this.u2p, i[2], 2), ++this.A9p);
-        this.P9p?.RefreshByData(t, () =>
+        r = (this.oWp(this.l2p, i[0], 0); this.oWp(this._2p, i[1], 1); this.oWp(this.u2p, i[2], 2), ++this.q9p);
+        this.B9p?.RefreshByData(t, () =>
         {
             var e;
-            r === this.A9p && (e = this.gc0(t); this.uc0 = e; this.p2p(e); this.mc0(t.length))
+            r === this.q9p && (e = this.Mc0(t); this.pc0 = e; this.p2p(e); this.Sc0(t.length))
         }, e);
         this.S9a?.Refresh(i; this.h2p.GetCurrentCheckInDay())
     }
-    D9p(i)
+    G9p(i)
     {
         var e = i.GetOwner()?.GetComponentByClass(UE.UIScrollViewWithScrollbarComponent.StaticClass());
-        if (e) this.U9p = e;
+        if (e) this.k9p = e;
         else
         {
             let e = i.RootUIComp?.GetParentAsUIItem();
             for (; e;)
             {
                 var t = e.GetOwner()?.GetComponentByClass(UE.UIScrollViewWithScrollbarComponent.StaticClass());
-                if (t) return void(this.U9p = t);
+                if (t) return void(this.k9p = t);
                 e = e.GetParentAsUIItem()
             }
         }
@@ -248,9 +248,9 @@ class LinkageRewardActivitySubView extends ActivitySubViewBase_1.ActivitySubView
     p2p(e)
     {
         var i;
-        this.m2p || e < 0 || (this.m2p = !0, (i = this.U9p) && i.IsValid() && (e = this.P9p?.GetItemByIndex(e))?.IsValid() && i.ScrollToLeftLater(e, !1))
+        this.m2p || e < 0 || (this.m2p = !0, (i = this.k9p) && i.IsValid() && (e = this.B9p?.GetItemByIndex(e))?.IsValid() && i.ScrollToLeftLater(e, !1))
     }
-    gc0(i)
+    Mc0(i)
     {
         for (let e = 0; e < i.length; e++)
             if (1 === i[e].RewardState) return e;
@@ -260,31 +260,31 @@ class LinkageRewardActivitySubView extends ActivitySubViewBase_1.ActivitySubView
             if (2 === i[e].RewardState) return e;
         return 0
     }
-    fc0(e, i)
+    Ec0(e, i)
     {
         var t;
-        return !(!Info_1.Info.IsInGamepad() || i <= 0 || e < 0 || !this.dc0 || !(i = this.Cc0(e, i))?.IsValid() || !(t = i.GetOwner()?.GetComponentByClass(UE.TsUiNavigationBehaviorListener_C.StaticClass())) || ((e = this.P9p?.GetItemByIndex(e))?.IsValid() && this.U9p?.ScrollToLeftLater(e, !1), (e = ControllerHolder_1.ControllerHolder.UiNavigationNewController?.GetCurrentNavigationFocusListener()) && e.GroupName !== t.GroupName) || (ControllerHolder_1.ControllerHolder.UiNavigationNewController?.SetNavigationFocusForView(i, !0), 0))
+        return !(!Info_1.Info.IsInGamepad() || i <= 0 || e < 0 || !this.yc0 || !(i = this.Ic0(e, i))?.IsValid() || !(t = i.GetOwner()?.GetComponentByClass(UE.TsUiNavigationBehaviorListener_C.StaticClass())) || ((e = this.B9p?.GetItemByIndex(e))?.IsValid() && this.k9p?.ScrollToLeftLater(e, !1), (e = ControllerHolder_1.ControllerHolder.UiNavigationNewController?.GetCurrentNavigationFocusListener()) && e.GroupName !== t.GroupName) || (ControllerHolder_1.ControllerHolder.UiNavigationNewController?.SetNavigationFocusForView(i, !0), 0))
     }
-    mc0(e)
+    Sc0(e)
     {
         var i;
-        !Info_1.Info.IsInGamepad() || e <= 0 || this.dc0 && (i = ++this.cc0; this.pc0(i, e, LinkageRewardActivitySubView.vc0))
+        !Info_1.Info.IsInGamepad() || e <= 0 || this.yc0 && (i = ++this.vc0; this.Tc0(i, e, LinkageRewardActivitySubView.Rc0))
     }
-    pc0(e, i, t)
+    Tc0(e, i, t)
     {
         TimerSystem_1.TimerSystem.Next(() =>
         {
-            e !== this.cc0 || !this.IsUiActiveInHierarchy() || this.fc0(this.uc0, i) || t <= 0 || !this.IsUiActiveInHierarchy() || this.pc0(e, i, t - 1)
+            e !== this.vc0 || !this.IsUiActiveInHierarchy() || this.Ec0(this.pc0, i) || t <= 0 || !this.IsUiActiveInHierarchy() || this.Tc0(e, i, t - 1)
         })
     }
-    Cc0(e, i)
+    Ic0(e, i)
     {
-        e = (this.P9p?.GetLayoutItemByIndex(e))?.GetNavigationFocusItem();
+        e = (this.B9p?.GetLayoutItemByIndex(e))?.GetNavigationFocusItem();
         return e?.IsValid() ? e : void 0
     }
-    Z$p(e, i, t)
+    oWp(e, i, t)
     {
         e && (i ? (e.SetUiActive(!0), e.RefreshWithNextState(i, !1, t, 0 < t)) : e.SetUiActive(!1))
     }
-}(exports.LinkageRewardActivitySubView = LinkageRewardActivitySubView).vc0 = 600;
+}(exports.LinkageRewardActivitySubView = LinkageRewardActivitySubView).Rc0 = 600;
 //# sourceMappingURL=LinkageRewardActivitySubView.js.map

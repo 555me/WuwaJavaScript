@@ -39,7 +39,7 @@ class ActivityDirectTrainController extends ActivityControllerBase_1.ActivityCon
         this.nye = () =>
         {
             let e = void 0;
-            ModelManager_1.ModelManager.FunctionModel.IsOpen(10053) ? this.zca() : UiManager_1.UiManager.IsViewOpen("DirectTrainProView") || UiManager_1.UiManager.IsViewOpen("DirectTrainDetailView") || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "尝试开启直通车 (OnWorldDone)"); e = ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.TryOpenPro()), e ? e.finally(() =>
+            ModelManager_1.ModelManager.FunctionModel.IsOpen(10053) ? this.zca() : UiManager_1.UiManager.IsViewOpen("DirectTrainProView") || UiManager_1.UiManager.IsViewOpen("DirectTrainDetailView") || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "尝试开启直通车 (OnWorldDone)"); e = ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.TryOpenPro()), e ? e.finally(() =>
             {
                 this.dzf()
             }) : this.dzf()
@@ -47,24 +47,24 @@ class ActivityDirectTrainController extends ActivityControllerBase_1.ActivityCon
         this.itt = e =>
         {
             var i;
-            ModelManager_1.ModelManager.FunctionModel.IsOpen(10053) ? void 0 !== (i = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e)) && i.Type === Protocol_1.Aki.Protocol.uks.Proto_ThroughTrain && i.Id === e && (i = i?.IsUnLock(); this.hU_.set(ActivityDirectTrainDefine_1.EDirectTrainStartCondition.ActivityOpen, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 64, "OnActivityUpdate", ["activityId", e], ["ready", i], ["showing Activity", ModelManager_1.ModelManager.ActivityModel.HaveShowingActivity()]), i) && this.zca(!0) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 64, "直通车收到刷新活动协议时，活动功能还没有开启")
+            ModelManager_1.ModelManager.FunctionModel.IsOpen(10053) ? void 0 !== (i = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e)) && i.Type === Protocol_1.Aki.Protocol.uks.Proto_ThroughTrain && i.Id === e && (i = i?.IsUnLock(); this.hU_.set(ActivityDirectTrainDefine_1.EDirectTrainStartCondition.ActivityOpen, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 65, "OnActivityUpdate", ["activityId", e], ["ready", i], ["showing Activity", ModelManager_1.ModelManager.ActivityModel.HaveShowingActivity()]), i) && this.zca(!0) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 65, "直通车收到刷新活动协议时，活动功能还没有开启")
         };
         this.lU_ = e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 64, "OnThroughTrainForceRemindNotify", ["activityId", e.w6n]), ModelManager_1.ModelManager.ActivityDirectTrainModel.SetServerRemindActivityId(e.w6n)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 65, "OnThroughTrainForceRemindNotify", ["activityId", e.w6n]), ModelManager_1.ModelManager.ActivityDirectTrainModel.SetServerRemindActivityId(e.w6n)
         };
         this.KB1 = e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 64, "OnDirectTrainPreOpenCloseNotify", ["notify", e]), ControllerHolder_1.ControllerHolder.SplashScreenController.FinishCurTask(5), UiManager_1.UiManager.IsViewOpen("DirectTrainProView") && UiManager_1.UiManager.CloseView("DirectTrainProView"), UiManager_1.UiManager.IsViewOpen("DirectTrainDetailView") && UiManager_1.UiManager.CloseView("DirectTrainDetailView");
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 65, "OnDirectTrainPreOpenCloseNotify", ["notify", e]), ControllerHolder_1.ControllerHolder.SplashScreenController.FinishCurTask(5), UiManager_1.UiManager.IsViewOpen("DirectTrainProView") && UiManager_1.UiManager.CloseView("DirectTrainProView"), UiManager_1.UiManager.IsViewOpen("DirectTrainDetailView") && UiManager_1.UiManager.CloseView("DirectTrainDetailView");
             ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.IsProOpen = !1, ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.EmitEventsForOther(!1)
         };
-        this.nyv = e =>
+        this.xbv = e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "OnDirectTrainInfoUpdateNotify", ["notify", e]), ModelManager_1.ModelManager.ActivityDirectTrainModel.UpdateDataFromNotify(e)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "OnDirectTrainInfoUpdateNotify", ["notify", e]), ModelManager_1.ModelManager.ActivityDirectTrainModel.UpdateDataFromNotify(e)
         };
         this.XB1 = e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 64, "OnDirectTrainInfoNotify", ["notify", e]), e.XU1 && 0 !== e.XU1.s5n && (ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.IsProOpen = !0, ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.EmitEventsForOther(!0), !LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.IsDirectTrainProOpened)) && ModelManager_1.ModelManager.GameModeModel.WorldDoneAndLoadingClosed && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 64, "OnDirectTrainInfoNotify，游戏流程进行中尝试开启界面", ["notify", e]), ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.TryOpenPro())
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 65, "OnDirectTrainInfoNotify", ["notify", e]), e.XU1 && 0 !== e.XU1.s5n && (ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.IsProOpen = !0, ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.EmitEventsForOther(!0), !LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.IsDirectTrainProOpened)) && ModelManager_1.ModelManager.GameModeModel.WorldDoneAndLoadingClosed && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 65, "OnDirectTrainInfoNotify，游戏流程进行中尝试开启界面", ["notify", e]), ActivityDirectTrainHelper_1.ActivityDirectTrainHelper.TryOpenPro())
         }
     }
     OnGetIsOpeningActivityRelativeView()
@@ -73,7 +73,7 @@ class ActivityDirectTrainController extends ActivityControllerBase_1.ActivityCon
     }
     OnInit()
     {
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 63, "[剧情直通车]初始化剧情直通车活动"), !0
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 64, "[剧情直通车]初始化剧情直通车活动"), !0
     }
     OnClear()
     {
@@ -81,17 +81,17 @@ class ActivityDirectTrainController extends ActivityControllerBase_1.ActivityCon
     }
     OnAddEvents()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.itt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnReceiveActivityData; this.AFe), Net_1.Net.Register(17631; this.lU_), Net_1.Net.Register(28420; this.KB1), Net_1.Net.Register(24776; this.XB1), Net_1.Net.Register(16687; this.nyv)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.itt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnReceiveActivityData; this.AFe), Net_1.Net.Register(19058; this.lU_), Net_1.Net.Register(27587; this.KB1), Net_1.Net.Register(24387; this.XB1), Net_1.Net.Register(24614; this.xbv)
     }
     OnRemoveEvents()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.itt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnReceiveActivityData; this.AFe), Net_1.Net.UnRegister(17631), Net_1.Net.UnRegister(28420), Net_1.Net.UnRegister(24776), Net_1.Net.UnRegister(16687)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.itt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnReceiveActivityData; this.AFe), Net_1.Net.UnRegister(19058), Net_1.Net.UnRegister(27587), Net_1.Net.UnRegister(24387), Net_1.Net.UnRegister(24614)
     }
     OnOpenView(e)
     {}
     OnCreateActivityData(e)
     {
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[剧情直通车]创建活动数据->", ["id", e.s5n]), new ActivityDirectTrainData_1.ActivityDirectTrainData
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[剧情直通车]创建活动数据->", ["id", e.s5n]), new ActivityDirectTrainData_1.ActivityDirectTrainData
     }
     OnCreateSubPageComponent(e)
     {
@@ -114,13 +114,13 @@ class ActivityDirectTrainController extends ActivityControllerBase_1.ActivityCon
     }
     zca(t = !1)
     {
-        if (PublicUtil_1.PublicUtil.GetIsSilentLogin()) Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[直通车活动][SplashScreen]CheckIsStart->静默模式不展示");
+        if (PublicUtil_1.PublicUtil.GetIsSilentLogin()) Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[直通车活动][SplashScreen]CheckIsStart->静默模式不展示");
         else
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 63, "[直通车活动]CheckIsStart->");
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 64, "[直通车活动]CheckIsStart->");
             const a = ModelManager_1.ModelManager.ActivityDirectTrainModel.GetDirectTrainServerRemindId();
             var r;
-            0 !== a && (r = ConfigManager_1.ConfigManager.ActivityDirectTrainConfig.GetDirectTrainActivityConfById(a)) && r.IsForceRemind && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[直通车活动]CheckIsStart->服务器下发了需要强制提醒的活动Id", ["id", a]); this.hU_.set(ActivityDirectTrainDefine_1.EDirectTrainStartCondition.ServerConditionDone, !0));
+            0 !== a && (r = ConfigManager_1.ConfigManager.ActivityDirectTrainConfig.GetDirectTrainActivityConfById(a)) && r.IsForceRemind && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[直通车活动]CheckIsStart->服务器下发了需要强制提醒的活动Id", ["id", a]); this.hU_.set(ActivityDirectTrainDefine_1.EDirectTrainStartCondition.ServerConditionDone, !0));
             let e = !0;
             i = void 0;
             for (const o in ActivityDirectTrainDefine_1.EDirectTrainStartCondition)
@@ -134,11 +134,11 @@ class ActivityDirectTrainController extends ActivityControllerBase_1.ActivityCon
                         break
                     }
             }
-            e ? ModelManager_1.ModelManager.ActivityDirectTrainModel.AlreadyStartView ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[直通车活动][SplashScreen]CheckIsStart->已经展示过") : 0 !== a ? (r = new SplashScreenTask_1.SplashScreenTask(3, 0, () =>
+            e ? ModelManager_1.ModelManager.ActivityDirectTrainModel.AlreadyStartView ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[直通车活动][SplashScreen]CheckIsStart->已经展示过") : 0 !== a ? (r = new SplashScreenTask_1.SplashScreenTask(3, 0, () =>
             {
                 var e = ModelManager_1.ModelManager.DirectTrainModel?.BuildSubActivityViewModel(a);
-                e ? UiManager_1.UiManager.OpenView("DirectTrainDetailView", e) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[直通车活动][SplashScreen]未找到子活动VM，丢弃本次splash", ["severRemindId", a]), SplashScreenController_1.SplashScreenController.FinishCurTask(3))
-            }), SplashScreenController_1.SplashScreenController.PushSplashScreenTask(r, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 64, "[SplashScreen]CheckIsStart--PushSplashScreenTask", ["activityId", a])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[直通车活动][SplashScreen]CheckIsStart->没有remindId") : Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 63, "[直通车活动][SplashScreen]CheckIsStart->", ["未满足启动的条件", i])
+                e ? UiManager_1.UiManager.OpenView("DirectTrainDetailView", e) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[直通车活动][SplashScreen]未找到子活动VM，丢弃本次splash", ["severRemindId", a]), SplashScreenController_1.SplashScreenController.FinishCurTask(3))
+            }), SplashScreenController_1.SplashScreenController.PushSplashScreenTask(r, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 65, "[SplashScreen]CheckIsStart--PushSplashScreenTask", ["activityId", a])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[直通车活动][SplashScreen]CheckIsStart->没有remindId") : Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 64, "[直通车活动][SplashScreen]CheckIsStart->", ["未满足启动的条件", i])
         }
     }
 }

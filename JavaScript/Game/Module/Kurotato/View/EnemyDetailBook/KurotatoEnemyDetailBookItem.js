@@ -30,7 +30,7 @@ class KurotatoEnemyDetailBookBigItem extends GridProxyAbstract_1.GridProxyAbstra
         };
         this.ywf = t =>
         {
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoEnemyDetailBookGridItemClick, t)
+            this.Pe.CurSelectedGridItemData = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoEnemyDetailBookGridItemClick, t)
         }
     }
     OnRegisterComponent()
@@ -45,27 +45,25 @@ class KurotatoEnemyDetailBookBigItem extends GridProxyAbstract_1.GridProxyAbstra
     {
         return this._Fd
     }
-    Refresh(e, t, i)
+    Refresh(t, e, i)
     {
         this.Layout || (this.Layout = new GenericLayout_1.GenericLayout(this.GetGridLayout(8); this.W2e));
-        this.ypt = e.GetMonsterGridItemDataList();
+        this.ypt = t.GetMonsterGridItemDataList();
         this.Layout.RefreshByData(this.ypt, () =>
         {
-            var t;
             switch (this.Layout.GetLayoutItemList().forEach(t =>
                 {
                     t.GetRootItem()?.SetAlpha(KurotatoDefine_1.NOT_FINISH_ALPHA)
-                }), e.TabAllOrWave)
+                }), t.TabAllOrWave)
             {
                 case 0:
-                    this.SMp(e);
+                    this.SMp(t);
                     break;
                 case 1:
-                    this.MMp(e)
+                    this.MMp(t)
             }
-            this.Pe.CurSelectedGridItemData && (-1 !== (t = this.ypt.indexOf(this.Pe.CurSelectedGridItemData)) ? this.Layout.SelectGridProxy(t) : this.Layout.DeselectCurrentGridProxy())
         }, !0);
-        var s = 0 === e.TabAllOrWave;
+        var s = 0 === t.TabAllOrWave;
         this.GetItem(1).SetUIActive(s);
         this.GetText(3).SetUIActive(!s);
         this.GetItem(5).SetUIActive(!1);

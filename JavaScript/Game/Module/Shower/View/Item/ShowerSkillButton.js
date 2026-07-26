@@ -19,7 +19,7 @@ class ShowerSkillButton extends UiPanelBase_1.UiPanelBase
         super(...arguments);
         this.rTt = void 0;
         this.WI = !1;
-        this.To0 = void 0;
+        this.bo0 = void 0;
         this.lit = void 0;
         this._it = void 0;
         this.uit = void 0;
@@ -36,7 +36,7 @@ class ShowerSkillButton extends UiPanelBase_1.UiPanelBase
         };
         this.Fr = () =>
         {
-            this.WI && (this.To0 ? this.To0() : this.rTt?.())
+            this.WI && (this.bo0 ? this.bo0() : this.rTt?.())
         }
     }
     OnRegisterComponent()
@@ -110,7 +110,7 @@ this.Fr]]
     }
     SetDisabledHint(i)
     {
-        this.To0 = i
+        this.bo0 = i
     }
 }
 exports.ShowerSkillButton = ShowerSkillButton;

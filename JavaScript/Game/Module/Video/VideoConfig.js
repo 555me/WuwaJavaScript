@@ -48,12 +48,12 @@ class VideoConfig extends ConfigBase_1.ConfigBase
         let o = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
         2 === o && (o = 0);
         var i = VideoDataByCgNameAndGirlOrBoy_1.configVideoDataByCgNameAndGirlOrBoy.GetConfig(e, o);
-        return i || Log_1.Log.CheckError() && Log_1.Log.Error("Video", 38, "找不到cg视频配置！", ["名称", e]), i
+        return i || Log_1.Log.CheckError() && Log_1.Log.Error("Video", 39, "找不到cg视频配置！", ["名称", e]), i
     }
     GetVideoCaptions(e, o)
     {
         var i = VideoCaptionByCgName_1.configVideoCaptionByCgName.GetConfigList(e);
-        if (!i || 0 === i.length) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Video", 38, "找不到cg字幕配置！", ["名称", e]), [];
+        if (!i || 0 === i.length) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Video", 39, "找不到cg字幕配置！", ["名称", e]), [];
         const r = [];
         switch (o)
         {
@@ -118,7 +118,7 @@ class VideoConfig extends ConfigBase_1.ConfigBase
             2 === e && (e = 0);
             i = VideoSoundByCgNameAndGirlOrBoy_1.configVideoSoundByCgNameAndGirlOrBoy.GetConfigList(o, e)
         }
-        return i && 0 !== i.length ? i : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Video", 38, "找不到cg字幕配置！", ["名称", o]), [])
+        return i && 0 !== i.length ? i : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Video", 39, "找不到cg字幕配置！", ["名称", o]), [])
     }
 }
 exports.VideoConfig = VideoConfig;

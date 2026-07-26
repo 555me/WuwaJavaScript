@@ -31,7 +31,7 @@ this.pa_]]
     }
     Es_()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "ShipTowerResetView", ["DataParam";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 70, "ShipTowerResetView", ["DataParam";
 this.OpenParam])
     }
     async OnBeforeStartAsync()

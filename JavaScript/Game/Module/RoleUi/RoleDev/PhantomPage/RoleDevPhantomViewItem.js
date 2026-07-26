@@ -47,7 +47,7 @@ class RoleDevPhantomViewItem extends UiPanelBase_1.UiPanelBase
                 SuccessCallBack: this.iRm,
                 GetSelectedFetterGroupIdCallBack: this.rRm
             };
-            UiManager_1.UiManager.OpenView("VisionRecommendView", e)
+            UiManager_1.UiManager.OpenView("VisionNewRecommendView", e)
         };
         this.iRm = (e, t) =>
         {

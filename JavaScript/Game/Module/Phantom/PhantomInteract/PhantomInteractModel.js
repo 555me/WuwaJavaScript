@@ -59,7 +59,7 @@ class PhantomInteractModel extends ModelBase_1.ModelBase
         this.Xbf = e =>
         {
             var t;
-            e.SelectedGridData && (1 < (e.SelectedGridData?.SkinIds.length ?? 0) ? (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("PhantomDisplay_AppearanceChanged"), [e, t] = this.GridMoveToNextSkin(e.SelectedGridData.MonsterId), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 95, "声骸皮肤切换", ["MonsterId", e], ["NewSkinId", t]), e < 0 || t < 0 || PhantomInteractController_1.PhantomInteractController.UpdateEquippedPhantomSkin(e, t)) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("PhantomDisplay_AppearanceLocked"))
+            e.SelectedGridData && (1 < (e.SelectedGridData?.SkinIds.length ?? 0) ? (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("PhantomDisplay_AppearanceChanged"), [e, t] = this.GridMoveToNextSkin(e.SelectedGridData.MonsterId), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 96, "声骸皮肤切换", ["MonsterId", e], ["NewSkinId", t]), e < 0 || t < 0 || PhantomInteractController_1.PhantomInteractController.UpdateEquippedPhantomSkin(e, t)) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("PhantomDisplay_AppearanceLocked"))
         }
     }
     get SummonMonsterId()
@@ -118,7 +118,7 @@ this.CGf]
     SetEquippedPhantom(e, t)
     {
         var o = this.InteractInfoData.EquippedVisionData[e];
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 95, "声骸装配编辑", ["位置", e], ["原有怪物ID", o.MonsterId], ["新怪物ID", t]), o && t !== o.MonsterId && (0 <= (o = this.InteractInfoData.EquippedVisionData.findIndex(e => e.MonsterId === t)) && this.Ybf(o); this.Ybf(e), t <= 0 || this.zbf(e, t))
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 96, "声骸装配编辑", ["位置", e], ["原有怪物ID", o.MonsterId], ["新怪物ID", t]), o && t !== o.MonsterId && (0 <= (o = this.InteractInfoData.EquippedVisionData.findIndex(e => e.MonsterId === t)) && this.Ybf(o); this.Ybf(e), t <= 0 || this.zbf(e, t))
     }
     FullReplaceEquippedPhantoms(o)
     {
@@ -130,10 +130,10 @@ this.CGf]
             {
                 if (e = o[n]; this.InteractInfoData.GridItemDataMap.get(e))
                 {
-                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 95, "声骸装配推荐替换", ["input id", o[n]]);
+                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 96, "声骸装配推荐替换", ["input id", o[n]]);
                     break
                 }
-                Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhantomInteraction", 95, "声骸装配推荐替换-未解锁", ["input id", e]);
+                Log_1.Log.CheckWarn() && Log_1.Log.Warn("PhantomInteraction", 96, "声骸装配推荐替换-未解锁", ["input id", e]);
                 e = 0
             }
             this.SetEquippedPhantom(t, e), n++;
@@ -153,13 +153,13 @@ this.CGf]
     CheckAnyPhantomInteractUnlockRedDot()
     {
         for (const e of this.InteractInfoData.GridItemDataList)
-            if (PhantomInteractModel.CheckPhantomInteractUnlockRedDot(e.MonsterId)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 95, "存在声骸交互解锁红点", ["id", e.MonsterId]), !0;
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 95, "没有存在声骸交互解锁红点"), !1
+            if (PhantomInteractModel.CheckPhantomInteractUnlockRedDot(e.MonsterId)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 96, "存在声骸交互解锁红点", ["id", e.MonsterId]), !0;
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 96, "没有存在声骸交互解锁红点"), !1
     }
     static SetPhantomInteractUnlockRedDot(e, t)
     {
         var o;
-        e <= 0 || ((o = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PhantomInteractNewUnlock) ?? new Map).set(e, t), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PhantomInteractNewUnlock, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 95, "设置声骸交互解锁红点", ["id", e], ["value", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomInteractNewUnlock, e))
+        e <= 0 || ((o = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PhantomInteractNewUnlock) ?? new Map).set(e, t), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PhantomInteractNewUnlock, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 96, "设置声骸交互解锁红点", ["id", e], ["value", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomInteractNewUnlock, e))
     }
     static CheckIsPhantomInteractExploreTool(e)
     {
@@ -175,12 +175,12 @@ this.CGf]
     }
     AddVisionDisplayTargetPoint(e, t)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 93, "增加挂点记录", ["entityId", e], ["pointLocation", t]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 94, "增加挂点记录", ["entityId", e], ["pointLocation", t]);
         this.rLg.set(e, t)
     }
     RemoveVisionDisplayTargetPoint(e)
     {
-        this.rLg.has(e) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 93, "移除挂点记录", ["entityId", e]); this.rLg.delete(e))
+        this.rLg.has(e) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 94, "移除挂点记录", ["entityId", e]); this.rLg.delete(e))
     }
     GetClosetVisionDisplayTargetPoint()
     {
@@ -192,16 +192,16 @@ this.CGf]
             var n = MathUtils_1.MathUtils.VectorDistance(e, i);
             (void 0 === t || n < o) && (t = i; o = n)
         }
-        return t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 93, "获取最近挂点", ["playerLocation", e], ["point", t], ["distance", o]), t
+        return t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 94, "获取最近挂点", ["playerLocation", e], ["point", t], ["distance", o]), t
     }
     AddVisionDisplayHighlightExploreType(e)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 93, "记录高亮声骸显像类型", ["type", e]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 94, "记录高亮声骸显像类型", ["type", e]);
         this.mxg.add(e)
     }
     RemoveVisionDisplayHighlightExploreType(e)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 93, "移除高亮声骸显像类型", ["type", e]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomInteraction", 94, "移除高亮声骸显像类型", ["type", e]);
         this.mxg.delete(e)
     }
     GetVisionDisplayHighlightExploreTypes()

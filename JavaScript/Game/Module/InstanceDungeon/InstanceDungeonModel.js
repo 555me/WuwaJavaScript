@@ -369,7 +369,7 @@ class InstanceDungeonModel extends ModelBase_1.ModelBase
     ClearInstanceDungeonInfo()
     {
         var t;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 27, "尝试清除副本行为树");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("InstanceDungeon", 28, "尝试清除副本行为树");
         this.B1i && (t = this.B1i; this.B1i = void 0, t.Destroy())
     }
     GetInstanceDungeonInfo()

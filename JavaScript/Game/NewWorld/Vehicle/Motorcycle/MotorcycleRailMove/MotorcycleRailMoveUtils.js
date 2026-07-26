@@ -16,8 +16,8 @@ class MotorcycleRailMoveUtils
     static ExecCheckList(e, o; r = []; i = !1, a)
     {
         for (let t = 0; t < r.length; t++)
-            if (!(0, r[t])(e, o)) return i && Log_1.Log.CheckInfo() && Log_1.Log.Info("MotorRailMove", 39, "[MotorcycleRailMoveUtils] ExecCheckList not pass", ["Source", a], ["CheckerIndex", t]), !1;
-        return i && Log_1.Log.CheckInfo() && Log_1.Log.Info("MotorRailMove", 39, "[MotorcycleRailMoveUtils] ExecCheckList pass", ["Source", a]), !0
+            if (!(0, r[t])(e, o)) return i && Log_1.Log.CheckInfo() && Log_1.Log.Info("MotorRailMove", 40, "[MotorcycleRailMoveUtils] ExecCheckList not pass", ["Source", a], ["CheckerIndex", t]), !1;
+        return i && Log_1.Log.CheckInfo() && Log_1.Log.Info("MotorRailMove", 40, "[MotorcycleRailMoveUtils] ExecCheckList pass", ["Source", a]), !0
     }
     static CalcRailMoveTargetNotAdvanceBySpeed(t, e, o)
     {
@@ -75,7 +75,7 @@ class MotorcycleRailMoveUtils
     {
         var r = MotorcycleRailMoveDefine_1.DEFAULT_MOTOR_RAIL_MOVE_CONFIG_NAME;
         r = (t !== r && this.UpdateRailMoveConfig(r, e, o), o(t));
-        r ? e.UpdateFromUeData(r) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 39, "[MotorcycleRailMoveUtils] UpdateRailMoveConfig失败，找不到对应行的数据", ["targetRowName", t])
+        r ? e.UpdateFromUeData(r) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorRailMove", 40, "[MotorcycleRailMoveUtils] UpdateRailMoveConfig失败，找不到对应行的数据", ["targetRowName", t])
     }
 }
 exports.MotorcycleRailMoveUtils = MotorcycleRailMoveUtils, (_a = MotorcycleRailMoveUtils).dHo = Vector_1.Vector.Create();

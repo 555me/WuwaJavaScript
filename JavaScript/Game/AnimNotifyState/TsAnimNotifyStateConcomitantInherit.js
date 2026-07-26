@@ -3,11 +3,11 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
+const TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 ModelManager_1 = require("../Manager/ModelManager");
 CombatLog_1 = require("../Utils/CombatLog");
-class TsAnimNotifyStateConcomitantInherit extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateConcomitantInherit extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -24,7 +24,9 @@ class TsAnimNotifyStateConcomitantInherit extends UE.KuroAnimNotifyState
         this.BuffId = 0n
     }
     Constructor()
-    {}
+    {
+        super.Constructor()
+    }
     K2_NotifyBegin(t, e, i)
     {
         t = t.GetOwner();

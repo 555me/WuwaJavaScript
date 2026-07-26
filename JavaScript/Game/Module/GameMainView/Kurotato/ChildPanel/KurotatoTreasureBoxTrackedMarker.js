@@ -66,7 +66,7 @@ class KurotatoTreasureBoxTrackedMarker extends UiPanelBase_1.UiPanelBase
     OnAfterShow()
     {
         super.OnAfterShow();
-        this.HasHidden ? this.SetUiActive(!1) : (this.AnimSequencePlayer?.IsPlayingSequence("Close") && this.AnimSequencePlayer.StopSequenceByKey("Close"); this.AnimSequencePlayer?.PlayOrReplaySequenceByName("Start"))
+        this.HasHidden ? this.SetUiActive(!1) : (this.AnimSequencePlayer.IsPlayingSequence("Close") && this.AnimSequencePlayer.StopSequenceByKey("Close"); this.AnimSequencePlayer.PlayOrReplaySequenceByName("Start"))
     }
     OnBeforeShow()
     {
@@ -89,13 +89,13 @@ class KurotatoTreasureBoxTrackedMarker extends UiPanelBase_1.UiPanelBase
     }
     Recycle()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Kurotato", 86, "KurotatoTreasureBoxTrackedMarker.Recycle"), UiActorPool_1.UiActorPool.RecycleAsync(this.MarkerActor; this.ResourceId)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Kurotato", 87, "KurotatoTreasureBoxTrackedMarker.Recycle"), UiActorPool_1.UiActorPool.RecycleAsync(this.MarkerActor; this.ResourceId)
     }
     DelayRecycle()
     {
-        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Kurotato", 86, "KurotatoTreasureBoxTrackedMarker.DelayRecycle"); this.AnimSequencePlayer?.IsPlayingSequence("Start")) this.AnimSequencePlayer.StopSequenceByKey("Start");
-        else if (this.AnimSequencePlayer?.IsPlayingSequence("Close")) return;
-        this.AnimSequencePlayer?.PlayOrReplaySequenceByName("Close")
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Kurotato", 87, "KurotatoTreasureBoxTrackedMarker.DelayRecycle"); this.AnimSequencePlayer.IsPlayingSequence("Start")) this.AnimSequencePlayer.StopSequenceByKey("Start");
+        else if (this.AnimSequencePlayer.IsPlayingSequence("Close")) return;
+        this.AnimSequencePlayer.PlayOrReplaySequenceByName("Close")
     }
     OnTick(t)
     {

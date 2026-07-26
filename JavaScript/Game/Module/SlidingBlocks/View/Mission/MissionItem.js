@@ -41,7 +41,7 @@ class MissionItem extends UiPanelBase_1.UiPanelBase
                     var r = InputSettingsManager_1.InputSettingsManager.GetActionBinding(InputMappingsDefine_1.actionMappings.玩法放弃);
                     if (!r) return void e.SetUIActive(!1);
                     var r = r.GetPcKey();
-                    if (!r) return e.SetUIActive(!1), void(Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 18, "pcKey为空", ["actionMapping", InputMappingsDefine_1.actionMappings.玩法放弃]));
+                    if (!r) return e.SetUIActive(!1), void(Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 19, "pcKey为空", ["actionMapping", InputMappingsDefine_1.actionMappings.玩法放弃]));
                     var r = `<texture=${r.GetKeyIconPath()}/>` + i;
                     t.SetText(r)
                 }

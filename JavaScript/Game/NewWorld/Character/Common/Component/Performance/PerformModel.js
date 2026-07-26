@@ -19,7 +19,7 @@ class PerformModel extends ModelBase_1.ModelBase
     }
     set PlayerSightTarget(e)
     {
-        this.cXf = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("BasePerform", 26, "设置主角看向", ["target", e])
+        this.cXf = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("BasePerform", 27, "设置主角看向", ["target", e])
     }
     get PlayerSightTarget()
     {
@@ -59,7 +59,7 @@ class PerformModel extends ModelBase_1.ModelBase
             case 4:
                 this.iX_.delete(e.F4n)
         }
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("BasePerform", 26, "NPC行为设置看向", ["pbDataId", e.F4n], ["type", r])
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("BasePerform", 27, "NPC行为设置看向", ["pbDataId", e.F4n], ["type", r])
     }
     HasSightTarget(e)
     {

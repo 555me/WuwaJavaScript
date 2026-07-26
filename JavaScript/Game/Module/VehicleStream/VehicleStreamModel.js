@@ -64,11 +64,11 @@ class VehicleStreamModel extends ModelBase_1.ModelBase
     }
     OnAddVehicleTeamMember(e, t)
     {
-        this._xm.get(e) ? Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 18, "[VehicleStream]VehicleStreamModel.OnAddVehicleTeamMember:同一个载具重复添加", ["vehicleCreatureDataId", e]) : this._xm.set(e, t)
+        this._xm.get(e) ? Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 19, "[VehicleStream]VehicleStreamModel.OnAddVehicleTeamMember:同一个载具重复添加", ["vehicleCreatureDataId", e]) : this._xm.set(e, t)
     }
     OnRemoveVehicleTeamMember(e)
     {
-        this._xm.delete(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "[VehicleStream]载具移除", ["vehicleCreatureDataId", e])
+        this._xm.delete(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 19, "[VehicleStream]载具移除", ["vehicleCreatureDataId", e])
     }
     AddIntersection(t, r)
     {
@@ -98,18 +98,18 @@ class VehicleStreamModel extends ModelBase_1.ModelBase
         {
             var r = VehicleTeamById_1.configVehicleTeamById.GetConfig(e);
             if (r) return Vector_1.Vector.Create(r?.PositionList[t]);
-            Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 18, "[VehicleStream]VehicleStreamModel.GetRelativePosition:找不到车队配置", ["id", e])
+            Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 19, "[VehicleStream]VehicleStreamModel.GetRelativePosition:找不到车队配置", ["id", e])
         }
     }
     EnterRoadway(e, t)
     {
         let r = this.dxm.get(e);
-        r || (r = new Set; this.dxm.set(e, r)), r.add(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "EnterRoadway", ["CreatureDataId", t], ["roadwayId", e])
+        r || (r = new Set; this.dxm.set(e, r)), r.add(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 19, "EnterRoadway", ["CreatureDataId", t], ["roadwayId", e])
     }
     ExitRoadway(e, t)
     {
         var r = this.dxm.get(e);
-        r && 0 !== r.size && (r.delete(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("VehicleStream", 18, "ExitRoadway", ["CreatureDataId", t], ["roadwayId", e])
+        r && 0 !== r.size && (r.delete(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("VehicleStream", 19, "ExitRoadway", ["CreatureDataId", t], ["roadwayId", e])
     }
     GetAllVehicleInRoadway(e)
     {

@@ -22,7 +22,7 @@ class LevelEventEntityTurnTo extends LevelGeneralBase_1.LevelEventBase
         this.sDe = void 0;
         this.zpe = (e, t) =>
         {
-            this.sDe === t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 26, "实体被移除 LevelEventEntityTurnTo保底结束", ["PbDataId", t.PbDataId]); this.ej_())
+            this.sDe === t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 27, "实体被移除 LevelEventEntityTurnTo保底结束", ["PbDataId", t.PbDataId]); this.ej_())
         };
         this.ej_ = () =>
         {
@@ -72,7 +72,7 @@ class LevelEventEntityTurnTo extends LevelGeneralBase_1.LevelEventBase
                     s.F4n = t.CreatureDataId;
                     s.P5n = n.ActorLocationProxy;
                     s.g8n = i;
-                    r.iVn = [s], Net_1.Net.Send(27928, r);
+                    r.iVn = [s], Net_1.Net.Send(22126, r);
                     this.IsAsync ? (o.PerformTurn(2,
                     {
                         TargetLocation: e

@@ -13,7 +13,7 @@ class MailUnReadDropDownItem extends MailDropDownItem_1.MailDropDownItem
     GetFilteredMailList()
     {
         var e = ModelManager_1.ModelManager.MailModel.GetUnScanMails();
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 27, "邮件界面：获取未读邮件", ["length", e?.length]), e
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 28, "邮件界面：获取未读邮件", ["length", e?.length]), e
     }
     GetTitleText()
     {

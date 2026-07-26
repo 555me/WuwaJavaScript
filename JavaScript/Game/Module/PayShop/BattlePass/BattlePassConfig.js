@@ -33,7 +33,7 @@ class BattlePassConfig extends ConfigBase_1.ConfigBase
     {
         var a = BattlePassUnlockPopByBattlePassTypeId_1.configBattlePassUnlockPopByBattlePassTypeId.GetConfig(e);
         if (a) return a;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Temp", 53, "获取战令配置错误，BattlePassTask表格里没有这个id", ["taskId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Temp", 54, "获取战令配置错误，BattlePassTask表格里没有这个id", ["taskId", e])
     }
     GetBattlePassUnlockReward(e, a)
     {
@@ -49,7 +49,7 @@ class BattlePassConfig extends ConfigBase_1.ConfigBase
                 }, r];
                 a.push(t)
             }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Temp", 53, "BattlePassUnlockPop里没有该type", ["type", e])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Temp", 54, "BattlePassUnlockPop里没有该type", ["type", e])
     }
 }
 exports.BattlePassConfig = BattlePassConfig;

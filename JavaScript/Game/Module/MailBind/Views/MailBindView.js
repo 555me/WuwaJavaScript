@@ -68,7 +68,7 @@ this.Nwn]]
     }
     async OnBeforeStartAsync()
     {
-        void 0 === this.OpenParam && Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 43, "邮箱绑定界面必须传入参数");
+        void 0 === this.OpenParam && Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 44, "邮箱绑定界面必须传入参数");
         this.KZs = this.OpenParam;
         var i = this.GetItem(0);
         t = (this.LNe = new ActivityTitleTypeA_1.ActivityTitleTypeA; this.GetItem(1));

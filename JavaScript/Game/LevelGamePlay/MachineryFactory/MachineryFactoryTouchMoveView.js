@@ -15,12 +15,12 @@ class MachineryFactoryTouchMoveView extends UiViewBase_1.UiViewBase
     constructor()
     {
         super(...arguments);
-        this.Nyv = void 0;
-        this.Vyv = void 0;
-        this.Hyv = [];
+        this.BPv = void 0;
+        this.kPv = void 0;
+        this.GPv = [];
         this.Dw1 = 0;
-        this.SUv = void 0;
-        this.MUv = void 0;
+        this.wXv = void 0;
+        this.bXv = void 0;
         this.Fr = () =>
         {
             this.Dw1++;
@@ -35,27 +35,27 @@ this.Fr]]
     }
     OnBeforeShow()
     {
-        this.Nyv = this.GetItem(0);
-        this.Vyv = this.GetText(1);
-        this.SUv = this.GetButton(2);
+        this.BPv = this.GetItem(0);
+        this.kPv = this.GetText(1);
+        this.wXv = this.GetButton(2);
         var e = LanguageSystem_1.LanguageSystem.PackageLanguage === CommonDefine_1.CHS || LanguageSystem_1.LanguageSystem.PackageLanguage === CommonDefine_1.CHT;
-        this.Nyv?.SetUIActive(e);
-        this.Hyv = this.OpenParam;
+        this.BPv?.SetUIActive(e);
+        this.GPv = this.OpenParam;
         this.Dw1 = 0;
         this.mGe()
     }
     mGe()
     {
         var e;
-        this.Dw1 < this.Hyv.length ? (e = this.Hyv[this.Dw1], LguiUtil_1.LguiUtil.SetLocalTextNew(this.Vyv, e); this.SUv?.SetSelfInteractive(!1); this.MUv = TimerSystem_1.TimerSystem.Delay(() =>
+        this.Dw1 < this.GPv.length ? (e = this.GPv[this.Dw1], LguiUtil_1.LguiUtil.SetLocalTextNew(this.kPv, e); this.wXv?.SetSelfInteractive(!1); this.bXv = TimerSystem_1.TimerSystem.Delay(() =>
         {
-            this.SUv?.SetSelfInteractive(!0);
-            this.MUv = void 0
+            this.wXv?.SetSelfInteractive(!0);
+            this.bXv = void 0
         }, 1e3)) : this.CloseMe()
     }
     OnBeforeDestroy()
     {
-        this.MUv && (TimerSystem_1.TimerSystem.Remove(this.MUv); this.MUv = void 0)
+        this.bXv && (TimerSystem_1.TimerSystem.Remove(this.bXv); this.bXv = void 0)
     }
 }
 exports.MachineryFactoryTouchMoveView = MachineryFactoryTouchMoveView;

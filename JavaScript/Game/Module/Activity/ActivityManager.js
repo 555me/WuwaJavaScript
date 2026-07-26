@@ -55,6 +55,7 @@ FightPhotoController_1 = require("./ActivityContent/FightPhoto/FightPhotoControl
 ActivityFishingController_1 = require("./ActivityContent/Fishing/Activity/ActivityFishingController");
 ActivityFlagChallengeController_1 = require("./ActivityContent/FlagChallenge/ActivityFlagChallengeController");
 ActivityFunPlayController_1 = require("./ActivityContent/FunPlay/ActivityFunPlayController");
+GuQinActivityController_1 = require("./ActivityContent/GuQinActivity/GuQinActivityController");
 ActivityInviteNewbieController_1 = require("./ActivityContent/InviteNewbie/Controller/ActivityInviteNewbieController");
 LifePointDrawActivityController_1 = require("./ActivityContent/LifePoint/LifePointDrawActivityController");
 LineCrossActivityController_1 = require("./ActivityContent/LineCross/LineCrossActivityController");
@@ -97,6 +98,7 @@ ActivityRoleSkinRewardController_1 = require("./ActivityContent/RoleSkinReward/A
 RoleSkinTrialController_1 = require("./ActivityContent/RoleSkinTrail/RoleSkinTrialController");
 ActivityRoleTrialController_1 = require("./ActivityContent/RoleTrial/ActivityRoleTrialController");
 ActivityRogueController_1 = require("./ActivityContent/RougeActivity/ActivityRogueController");
+RoverlikeActivityController_1 = require("./ActivityContent/Roverlike/RoverlikeActivityController");
 ActivityRunController_1 = require("./ActivityContent/Run/ActivityRunController");
 ActivityScratchTicketController_1 = require("./ActivityContent/ScratchTicket/ActivityScratchTicketController");
 ActivitySevenDaySignController_1 = require("./ActivityContent/SevenDaySign/ActivitySevenDaySignController");
@@ -126,7 +128,7 @@ class ActivityManager
         for (const o in Protocol_1.Aki.Protocol.uks)
         {
             var t = Number(o);
-            isNaN(t) || (t = this.N4e.get(t)) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 27, "没有注册活动类型", ["type", t])
+            isNaN(t) || (t = this.N4e.get(t)) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 28, "没有注册活动类型", ["type", t])
         }
         this.O4e()
     }
@@ -200,10 +202,10 @@ class ActivityManager
         o = (this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_PinballActivity, t); ActivityControllerHolder_1.ActivityControllerHolder.PinballController = t, new MultiMotorController_1.MultiMotorController);
         t = (this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_MotorParkour, o); ActivityControllerHolder_1.ActivityControllerHolder.MultiMotorController = o, new KurotatoActivityController_1.KurotatoActivityController);
         o = (this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_Kurotato, t); ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController = t, new SheriffController_1.SheriffController);
-        this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_SheriffActivity, o);
-        ActivityControllerHolder_1.ActivityControllerHolder.SheriffController = o;
-        this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_NewbieAdventureV2, new ActivityNewcomerJourneyController_1.ActivityNewcomerJourneyController);
-        this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_NewbieMain, new NewbieMainController_1.NewbieMainController)
+        t = (this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_SheriffActivity, o); ActivityControllerHolder_1.ActivityControllerHolder.SheriffController = o; this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_NewbieAdventureV2, new ActivityNewcomerJourneyController_1.ActivityNewcomerJourneyController); this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_NewbieMain, new NewbieMainController_1.NewbieMainController), new RoverlikeActivityController_1.RoverlikeActivityController);
+        o = (this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_RoverRogue, t); ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController = t, new GuQinActivityController_1.GuQinActivityController);
+        this.N4e.set(Protocol_1.Aki.Protocol.uks.Proto_QingXiaoPlayThePiano, o);
+        ActivityControllerHolder_1.ActivityControllerHolder.GuQinActivityController = o
     }
     static O4e()
     {

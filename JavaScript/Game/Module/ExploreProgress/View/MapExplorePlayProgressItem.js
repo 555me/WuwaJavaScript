@@ -26,7 +26,7 @@ class MapExplorePlayProgressItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     Refresh(e)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 69; this.constructor.name, ["", e]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70; this.constructor.name, ["", e]);
         this.Pe = e;
         this.UpdatePlayPointType(), void 0 !== e.LastPlayPointState ? this.B7l(e.LastPlayPointState) : this.B7l(e.PlayPointState)
     }

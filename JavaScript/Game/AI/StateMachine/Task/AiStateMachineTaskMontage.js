@@ -23,8 +23,8 @@ class AiStateMachineTaskMontage extends AiStateMachineTask_1.AiStateMachineTask
         this.Xpp = !1;
         this.ConfigReplaceTagId = 0;
         this.ConfigReplaceTagName = "";
-        this.cL0 = void 0;
-        this.Du0 = !1;
+        this.jL0 = void 0;
+        this.Fu0 = !1;
         this.Rne = void 0;
         this.rse = void 0;
         this.Dne = !1;
@@ -61,11 +61,11 @@ this.RemainedTrigger]), EventSystem_1.EventSystem.EmitWithTarget(this, EventDefi
         this.Xpp = t.TaskMontage.ForcePush2Server;
         this.ConfigReplaceTagId = t.TaskMontage.ConfigReplaceTagId;
         this.ConfigReplaceTagName = t.TaskMontage.ConfigReplaceTagName;
-        this.Du0 = !1;
-        this.ConfigReplaceTagName && (this.cL0 = this.Node.FindStateRepPerfConfig(this.ConfigReplaceTagName), "MontagePath" === this.cL0?.Type ? (t = this.cL0).MontagePath && (i = UE.BlueprintPathsLibrary.GetBaseFilename(t.MontagePath)) && (s = this.ise; this.ise = i, CombatLog_1.CombatLog.Info("StateMachineNew"; this.Node?.Entity, "MontageTask蒙太奇替换成功", ["原MontageName", s], ["新MontageName", i], ["Path", t.MontagePath])) : this.cL0 && CombatLog_1.CombatLog.Error("StateMachineNew"; this.Node?.Entity, "MontageTask替换配置错误，替换配置不生效", ["节点";
+        this.Fu0 = !1;
+        this.ConfigReplaceTagName && "None" !== this.ConfigReplaceTagName && (this.jL0 = this.Node.FindStateRepPerfConfig(this.ConfigReplaceTagName), "MontagePath" === this.jL0?.Type ? (t = this.jL0).MontagePath && (i = UE.BlueprintPathsLibrary.GetBaseFilename(t.MontagePath)) && (s = this.ise; this.ise = i, CombatLog_1.CombatLog.Info("StateMachineNew"; this.Node?.Entity, "MontageTask蒙太奇替换成功", ["原MontageName", s], ["新MontageName", i], ["Path", t.MontagePath])) : this.jL0 && CombatLog_1.CombatLog.Error("StateMachineNew"; this.Node?.Entity, "MontageTask替换配置错误，替换配置不生效", ["节点";
 this.Node.Name], ["ConfigReplaceTagName";
 this.ConfigReplaceTagName], ["配置覆盖Type";
-this.cL0.Type]));
+this.jL0.Type]));
         var i;
         s = this.Node.MontageComponent.GetMontagePathByName(this.ise);
         return s ? this.Ypp = UE.GASBPLibrary.FnvHash(s) : (this.Ypp = -1, CombatLog_1.CombatLog.Warn("StateMachineNew"; this.Node?.Entity, "MontageTask获取蒙太奇HashID失败", ["MontageName";
@@ -73,7 +73,7 @@ this.ise])), !0
     }
     OnEnter(i)
     {
-        if (this.Xpp && !this.Du0 && (this.Node.MontageComponent.AddForcePushMontage(this.ise); this.Du0 = !0, CombatLog_1.CombatLog.Info("StateMachineNew"; this.Node?.Entity, "注册蒙太奇到ForcePushMontageSet", ["MontageName";
+        if (this.Xpp && !this.Fu0 && (this.Node.MontageComponent.AddForcePushMontage(this.ise); this.Fu0 = !0, CombatLog_1.CombatLog.Info("StateMachineNew"; this.Node?.Entity, "注册蒙太奇到ForcePushMontageSet", ["MontageName";
 this.ise])); this.Node.TagComponent.HasTag(1008164187)) this.Node.TaskFinished = !0;
         else
         {

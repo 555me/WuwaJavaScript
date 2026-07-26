@@ -28,7 +28,7 @@ class GuessJokerPlayerSkillTriggerTask extends GuessJokerTaskBase_1.GuessJokerTa
     }
     OnExecute()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, `玩家技能触发：${this.wmo} 剩余次数：` + this.aLf);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 79, `玩家技能触发：${this.wmo} 剩余次数：` + this.aLf);
         const s = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetGamePlayView();
         if (s)
         {
@@ -39,12 +39,12 @@ class GuessJokerPlayerSkillTriggerTask extends GuessJokerTaskBase_1.GuessJokerTa
             const r = ControllerHolder_1.ControllerHolder.GuessJokerController;
             s.SetPlayerSkillRequestCallback(e =>
             {
-                this.IsFinished() || this.Z7g ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 78, "任务已完成或正在自动放弃，忽略玩家点击") : this.CanSendRequest() ? (this.SetRequestFinished(!0), r.JokerGuessUseSkillRequest(this.wmo, e, () =>
+                this.IsFinished() || this.Z7g ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 79, "任务已完成或正在自动放弃，忽略玩家点击") : this.CanSendRequest() ? (this.SetRequestFinished(!0), r.JokerGuessUseSkillRequest(this.wmo, e, () =>
                 {
                     this.Q$f = !0;
                     s.ShowSkillInteractivePanel(!1);
                     this.FinishTask()
-                })) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 78, "技能请求进行中，忽略重复点击")
+                })) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 79, "技能请求进行中，忽略重复点击")
             }), ModelManager_1.ModelManager.GuessJokerGamePlayModel.PushPlotActions([new GuessJokerPlotAction_1.GuessJokerPlotAction(0, 8)])
         }
         else this.FinishTask()

@@ -85,11 +85,11 @@ class SheriffClueItem extends GridProxyAbstract_1.GridProxyAbstract
             var t = this.GetExtendToggle(0).GetToggleState();
             return this.CheckCanChangeCallback?.(this.CurId, t) ?? !0
         };
-        this.$I0 = () =>
+        this.JI0 = () =>
         {
             this.Proxy.ClickClueDetail(this.GridIndex)
         };
-        this.cDv = () =>
+        this.aWv = () =>
         {
             Info_1.Info.IsInGamepad() && this.Proxy.OnHoverClue(this.GridIndex)
         }
@@ -98,13 +98,13 @@ class SheriffClueItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIText], [2, UE.UITexture], [3, UE.UIItem], [4, UE.UIButtonComponent], [5, UE.UIItem]];
         this.BtnBindInfo = [[4;
-this.$I0]]
+this.JI0]]
     }
     OnStart()
     {
         this.GetExtendToggle(0).OnStateChange.Add(this.sui);
         this.GetExtendToggle(0).CanExecuteChange.Bind(this.gke);
-        this.GetExtendToggle(0).OnPointEnterCallBack.Bind(this.cDv)
+        this.GetExtendToggle(0).OnPointEnterCallBack.Bind(this.aWv)
     }
     OnBeforeDestroy()
     {

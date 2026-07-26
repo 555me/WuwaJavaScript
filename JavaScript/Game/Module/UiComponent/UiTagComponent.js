@@ -61,7 +61,7 @@ class UiTagComponent
             }
             catch (t)
             {
-                t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Event", 43, "tag事件回调执行异常", t, ["tag", o], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 43, "tag事件回调执行异常", ["tag", o], ["error", t])
+                t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Event", 44, "tag事件回调执行异常", t, ["tag", o], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 44, "tag事件回调执行异常", ["tag", o], ["error", t])
             }
         }
     }

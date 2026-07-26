@@ -30,7 +30,7 @@ class GameplayTagUtils
     {
         let t = this.qJ.get(a);
         if (t || (t = UE.GASBPLibrary.GetGameplayTagFromTagHash(a); this.qJ.set(a, t)), t) return t;
-        GameplayTagUtils.GJ.has(a) || (GameplayTagUtils.GJ.add(a), Log_1.Log.CheckError() && Log_1.Log.Error("Game", 36, "TagId对应的GameplayTag不存在，请检查GameplayTag设置", ["TagId", a]))
+        GameplayTagUtils.GJ.has(a) || (GameplayTagUtils.GJ.add(a), Log_1.Log.CheckError() && Log_1.Log.Error("Game", 37, "TagId对应的GameplayTag不存在，请检查GameplayTag设置", ["TagId", a]))
     }
     static GetParentTag(a)
     {

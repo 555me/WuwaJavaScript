@@ -139,11 +139,11 @@ this.ToggleClick]]
     y1a()
     {
         var t;
-        this.eZi && this.S1a ? (this.eZi.SetFontSize(this.$Js); this.eZi.GetRealSize(); t = this.eZi.GetRenderLineNum() < 2, Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 26, "[RefreshTextHeight] IsSingleRow", ["isSingleRow", t], ["text";
-this.Text]), t ? (this.Qoa?.SetControlHeight(!1); this.S1a?.SetHeight(this.DefaultToggleItemHeight), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 26, "[RefreshTextHeight] Single height set", ["text";
-this.Text])) : (this.eZi.SetFontSize(FONT_SIZE); this.Qoa?.SetControlHeight(!0); this.eZi.SetFontSize(FONT_SIZE); this.eZi.GetRealSize(); this.eZi.GetRenderLineNum() < 2 ? (this.Qoa?.SetControlHeight(!1); this.S1a?.SetHeight(this.DefaultToggleItemHeight), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 26, "[RefreshTextHeight] Single after reduce size", ["text";
-this.Text])) : (this.Qoa?.SetControlHeight(!0), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 26, "[RefreshTextHeight] Not single after reduce size", ["text";
-this.Text])))) : Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 26, "[RefreshTextHeight] Refresh Invalid", ["text";
+        this.eZi && this.S1a ? (this.eZi.SetFontSize(this.$Js); this.eZi.GetRealSize(); t = this.eZi.GetRenderLineNum() < 2, Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 27, "[RefreshTextHeight] IsSingleRow", ["isSingleRow", t], ["text";
+this.Text]), t ? (this.Qoa?.SetControlHeight(!1); this.S1a?.SetHeight(this.DefaultToggleItemHeight), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 27, "[RefreshTextHeight] Single height set", ["text";
+this.Text])) : (this.eZi.SetFontSize(FONT_SIZE); this.Qoa?.SetControlHeight(!0); this.eZi.SetFontSize(FONT_SIZE); this.eZi.GetRealSize(); this.eZi.GetRenderLineNum() < 2 ? (this.Qoa?.SetControlHeight(!1); this.S1a?.SetHeight(this.DefaultToggleItemHeight), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 27, "[RefreshTextHeight] Single after reduce size", ["text";
+this.Text])) : (this.Qoa?.SetControlHeight(!0), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 27, "[RefreshTextHeight] Not single after reduce size", ["text";
+this.Text])))) : Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 27, "[RefreshTextHeight] Refresh Invalid", ["text";
 this.Text])
     }
     SetToggleTexture(e; i = !1)

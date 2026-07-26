@@ -7,6 +7,7 @@ const UE = require("ue");
 Info_1 = require("../../../../../../Core/Common/Info");
 Log_1 = require("../../../../../../Core/Common/Log");
 Stats_1 = require("../../../../../../Core/Common/Stats");
+ConfigReloadHub_1 = require("../../../../../../Core/Config/ConfigReloadHub");
 BuffById_1 = require("../../../../../../Core/Define/ConfigQuery/BuffById");
 BuffGetAll_1 = require("../../../../../../Core/Define/ConfigQuery/BuffGetAll");
 BuffGroupById_1 = require("../../../../../../Core/Define/ConfigQuery/BuffGroupById");
@@ -27,17 +28,32 @@ class BuffController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
+        return BuffController.Ebv(), Info_1.Info.IsPlayInEditor && (BuffController.Ibv = () =>
+        {
+            BuffController.OnConfigReload()
+        }, ConfigReloadHub_1.ConfigReloadHub.RegisterReloadCallback(BuffController.Tbv, BuffController.Ibv)), super.OnInit()
+    }
+    static Ebv()
+    {
         if (BuffController.uoh && !UE.KuroStaticLibrary.IsLowMemoryDevice())
         {
             var e = BuffGetAll_1.configBuffGetAll.GetConfigList(!1);
             if (e)
-                for (const f of e) BuffController.AddBuffRef(f)
+            {
+                for (const f of e) BuffController.AddBuffRef(f);
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("CombatInfo", 103, `[热更][${BuffController.Tbv}] 全量预热完成`, ["预热条数", e.length])
+            }
+            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 103, "[Buff] 预热全表失败：GetConfigList 返回空，解析后缓存未重建，将依赖运行时懒加载")
         }
-        return super.OnInit()
+    }
+    static OnConfigReload()
+    {
+        var e = ModelManager_1.ModelManager.BuffModel;
+        e ? (e.ClearAllDefs(), BuffController.Ebv(), Log_1.Log.CheckInfo() && Log_1.Log.Info("CombatInfo", 103, `[热更][${BuffController.Tbv}] 配置热更回调：已清空并重建解析后缓存`)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("CombatInfo", 103, `[热更][${BuffController.Tbv}] 配置热更回调：BuffModel 不存在，已跳过重建`)
     }
     static OnClear()
     {
-        return this.C8g.clear(), super.OnClear()
+        return this.C8g.clear(), BuffController.Ibv && (ConfigReloadHub_1.ConfigReloadHub.UnregisterReloadCallback(BuffController.Tbv, BuffController.Ibv); BuffController.Ibv = void 0), super.OnClear()
     }
     static RegisterBuffComponent(e)
     {
@@ -56,7 +72,7 @@ class BuffController extends ControllerBase_1.ControllerBase
     static SetHandlePrefix(e, f)
     {
         var t = (1 << ActiveBuffConfigs_1.BUFF_HANDLE_PREFIX_BYTE) - 1;
-        t = ((e < 0 || t < e) && (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 19, "Invalid Buff Handle prefix.", ["prefix", e], ["handleStart", f]), e &= t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 19, "Set GameplayEffect Handle prefix.", ["prefix", e], ["handleStart", f]), ModelManager_1.ModelManager.BuffModel);
+        t = ((e < 0 || t < e) && (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 20, "Invalid Buff Handle prefix.", ["prefix", e], ["handleStart", f]), e &= t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 20, "Set GameplayEffect Handle prefix.", ["prefix", e], ["handleStart", f]), ModelManager_1.ModelManager.BuffModel);
         t.HandlePrefix = Math.floor(e) << ActiveBuffConfigs_1.BUFF_HANDLE_ID_BYTE;
         t.LastHandle = Math.max(f, t.LastHandle)
     }
@@ -78,11 +94,12 @@ class BuffController extends ControllerBase_1.ControllerBase
     }
     static ParseExtraEffect(e, f)
     {
-        var t, r, a;
+        var t, r, o;
         if (e && e.ExtraEffectID) return (t = new ExtraEffectBaseTypes_1.ExtraEffectParameters).ExtraEffectId = e.ExtraEffectID;
         t.ExtraEffectParameters = e.ExtraEffectParameters;
         t.ExtraEffectGrowParameters1 = e.ExtraEffectParametersGrow1;
         t.ExtraEffectGrowParameters2 = e.ExtraEffectParametersGrow2;
+        t.ExtraEffectGrowParameters3 = e.ExtraEffectParametersGrow3;
         t.ExtraEffectRequirement = e.ExtraEffectRequirements;
         t.ExtraEffectRequirementPara = e.ExtraEffectReqPara;
         t.ExtraEffectRequirementSetting = e.ExtraEffectReqSetting;
@@ -90,7 +107,7 @@ class BuffController extends ControllerBase_1.ControllerBase
         t.ExtraEffectCdForTarget = e.ExtraEffectCdForTarget;
         t.ExtraEffectRemoveStackNum = e.ExtraEffectRemoveStackNum;
         t.ExtraEffectProbability = e.ExtraEffectProbability;
-        r = ExtraEffectLibrary_1.BuffExtraEffectLibrary.ResolveRequireAndLimits(e.Id, t, 1), (a = (0, ExtraEffectDefine_1.getBuffExecutionClass)(e.ExtraEffectID)) && (a = a.Create(e.Id, f, r, t); t.ExecutionEffect = a), t
+        r = ExtraEffectLibrary_1.BuffExtraEffectLibrary.ResolveRequireAndLimits(e.Id, t, 1), (o = (0, ExtraEffectDefine_1.getBuffExecutionClass)(e.ExtraEffectID)) && (o = o.Create(e.Id, f, r, t); t.ExecutionEffect = o), t
     }
     static vQo(e)
     {
@@ -117,13 +134,13 @@ class BuffController extends ControllerBase_1.ControllerBase
         this.MQo.Start();
         var e, t;
         r = new BuffTypes_1.BuffDefinition;
-        a = (r.Id = f.Id, Info_1.Info.IsBuildShipping || (r.Desc = ""); r.StackLimitCount = f.StackLimitCount; r.FormationPolicy = f.FormationPolicy; r.StackingType = f.StackingType; r.DefaultStackCount = f.DefaultStackCount; r.StackAppendCount = f.StackAppendCount; r.Probability = f.Probability; r.DurationMagnitude = f.DurationMagnitude; r.DurationPolicy = f.DurationPolicy; r.DurationMagnitude2 = f.DurationMagnitude2; r.DurationCalculationPolicy = f.DurationCalculationPolicy; r.DurationAffectedByBulletTime = f.bDurationAffectedByBulletTime; r.Period = f.Period; r.PeriodicInhibitionPolicy = f.PeriodicInhibitionPolicy; r.ExecutePeriodicOnAdd = f.bExecutePeriodicEffectOnApplication; r.StackDurationRefreshPolicy = f.StackDurationRefreshPolicy; r.StackPeriodResetPolicy = f.StackPeriodResetPolicy; r.StackExpirationRemoveNumber = f.StackExpirationRemoveNumber; r.DenyOverflowAdd = f.bDenyOverflowApplication; r.ClearStackOnOverflow = f.bClearStackOnOverflow, f.bOnlyLocalAdd && (0 === f.GameAttributeID && 0 === f.RelatedAttributeBuffId.length && 0 === f.GrantedTags.length && 0 === f.OverflowEffects.length && 0 === f.RoutineExpirationEffects.length && 0 === f.PrematureExpirationEffects.length && 0 === f.RelatedExtraEffectBuffId.length && 0 === f.ExtraEffectID && 0 === f.BuffAction.length ? r.OnlyLocalAdd = f.bOnlyLocalAdd : CombatLog_1.CombatLog.Error("Buff", void 0, '非"纯特效"Buff，被标记为"仅本地添加"，请检查Buff配置', ["BuffId", f.Id], ["BuffDesc", f.GeDesc])); this.WCC(f));
-        for (const d of a) d && 0 < d.GameAttributeID && r.Modifiers.push(
+        o = (r.Id = f.Id, Info_1.Info.IsBuildShipping || (r.Desc = ""); r.StackLimitCount = f.StackLimitCount; r.FormationPolicy = f.FormationPolicy; r.StackingType = f.StackingType; r.DefaultStackCount = f.DefaultStackCount; r.StackAppendCount = f.StackAppendCount; r.Probability = f.Probability; r.DurationMagnitude = f.DurationMagnitude; r.DurationPolicy = f.DurationPolicy; r.DurationMagnitude2 = f.DurationMagnitude2; r.DurationCalculationPolicy = f.DurationCalculationPolicy; r.DurationAffectedByBulletTime = f.bDurationAffectedByBulletTime; r.Period = f.Period; r.PeriodicInhibitionPolicy = f.PeriodicInhibitionPolicy; r.ExecutePeriodicOnAdd = f.bExecutePeriodicEffectOnApplication; r.StackDurationRefreshPolicy = f.StackDurationRefreshPolicy; r.StackPeriodResetPolicy = f.StackPeriodResetPolicy; r.StackExpirationRemoveNumber = f.StackExpirationRemoveNumber; r.DenyOverflowAdd = f.bDenyOverflowApplication; r.ClearStackOnOverflow = f.bClearStackOnOverflow, f.bOnlyLocalAdd && (0 === f.GameAttributeID && 0 === f.RelatedAttributeBuffId.length && 0 === f.GrantedTags.length && 0 === f.OverflowEffects.length && 0 === f.RoutineExpirationEffects.length && 0 === f.PrematureExpirationEffects.length && 0 === f.RelatedExtraEffectBuffId.length && 0 === f.ExtraEffectID && 0 === f.BuffAction.length ? r.OnlyLocalAdd = f.bOnlyLocalAdd : CombatLog_1.CombatLog.Error("Buff", void 0, '非"纯特效"Buff，被标记为"仅本地添加"，请检查Buff配置', ["BuffId", f.Id], ["BuffDesc", f.GeDesc])); this.WCC(f));
+        for (const C of o) C && 0 < C.GameAttributeID && r.Modifiers.push(
         {
-            AttributeId: d.GameAttributeID,
-            Value1: d.ModifierMagnitude,
-            Value2: d.ModifierMagnitude2,
-            CalculationPolicy: d.CalculationPolicy
+            AttributeId: C.GameAttributeID,
+            Value1: C.ModifierMagnitude,
+            Value2: C.ModifierMagnitude2,
+            CalculationPolicy: C.CalculationPolicy
         });
         r.PrematureExpirationEffects = f.PrematureExpirationEffects;
         r.RoutineExpirationEffects = f.RoutineExpirationEffects;
@@ -137,27 +154,27 @@ class BuffController extends ControllerBase_1.ControllerBase
                 {
                     case 43:
                         r.RemoveTagExistAny = r.RemoveTagExistAny ?? [];
-                        for (const C of t.ExtraEffectParameters[0].split("#").map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e?.trim())).filter(e => void 0 !== e)) r.RemoveTagExistAny.push(C);
+                        for (const d of t.ExtraEffectParameters[0].split("#").map(e => GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e?.trim())).filter(e => void 0 !== e)) r.RemoveTagExistAny.push(d);
                         continue;
                     case 57:
                         r.BuffsAddedByStackCountOnRemoved = r.BuffsAddedByStackCountOnRemoved ?? [];
                         for (const g of t.ExtraEffectParameters[0].split("#").map(e => Number(e)) ?? []) r.BuffsAddedByStackCountOnRemoved.push(g);
                         continue
                 }
-                var i = this.ParseExtraEffect(t, e);
-                i && r.EffectInfos.push(i)
+                var a = this.ParseExtraEffect(t, e);
+                a && r.EffectInfos.push(a)
             } if (f.BuffAction)
         {
             r.BuffAction = [];
             for (const v of f.BuffAction ?? [])
             {
-                var o = v.split("#").map(e => e.trim());
+                var i = v.split("#").map(e => e.trim());
                 const m = [["BuffId", f.Id], ["Action", v]];
-                if (o.length < 2) CombatLog_1.CombatLog.Error("Buff", void 0, "BuffAction参数过少", ...m);
+                if (i.length < 2) CombatLog_1.CombatLog.Error("Buff", void 0, "BuffAction参数过少", ...m);
                 else
                 {
-                    var s = Number(o[0]);
-                    switch (s)
+                    var u = Number(i[0]);
+                    switch (u)
                     {
                         case 9:
                         case 10:
@@ -179,8 +196,8 @@ class BuffController extends ControllerBase_1.ControllerBase
                             {
                                 r.BuffAction.push(
                                 {
-                                    Type: s,
-                                    Buffs: o.slice(1).map(e => Number(e))
+                                    Type: u,
+                                    Buffs: i.slice(1).map(e => Number(e))
                                 })
                             }
                             catch (e)
@@ -206,8 +223,8 @@ class BuffController extends ControllerBase_1.ControllerBase
                         case 108:
                             r.BuffAction.push(
                             {
-                                Type: s,
-                                Tags: o.slice(1).map(e =>
+                                Type: u,
+                                Tags: i.slice(1).map(e =>
                                 {
                                     e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e);
                                     return void 0 === e && CombatLog_1.CombatLog.Error("Buff", void 0, "BuffAction找不到对应的Tag", ...m), e
@@ -219,8 +236,8 @@ class BuffController extends ControllerBase_1.ControllerBase
                             {
                                 r.BuffAction.push(
                                 {
-                                    Type: s,
-                                    CustomParams: o.slice(1).map(e => Number(e))
+                                    Type: u,
+                                    CustomParams: i.slice(1).map(e => Number(e))
                                 })
                             }
                             catch (e)
@@ -237,26 +254,26 @@ class BuffController extends ControllerBase_1.ControllerBase
         }
         r.HasBuffEffect = this.HasBuffEffects(r.EffectInfos);
         r.HasBuffPeriodExecution = this.HasBuffPeriodExecutions(r.EffectInfos);
-        var u = f.ReplaceBuffIds;
-        c = f.ReplaceConditions;
-        if (0 < u.length)
-            if (c.length !== u.length) CombatLog_1.CombatLog.Error("Buff", void 0, "ConfigOverride配置错误：ReplaceBuffIds和ReplaceConditions长度不一致", ["BuffId", f.Id], ["ReplaceBuffIds长度", u.length], ["ReplaceConditions长度", c.length]);
+        var s = f.ReplaceBuffIds;
+        n = f.ReplaceConditions;
+        if (0 < s.length)
+            if (n.length !== s.length) CombatLog_1.CombatLog.Error("Buff", void 0, "ConfigOverride配置错误：ReplaceBuffIds和ReplaceConditions长度不一致", ["BuffId", f.Id], ["ReplaceBuffIds长度", s.length], ["ReplaceConditions长度", n.length]);
             else
             {
-                var n = [];
-                for (let e = 0; e < u.length; e++)
+                var c = [];
+                for (let e = 0; e < s.length; e++)
                 {
-                    var B = u[e];
-                    l = c[e];
-                    _ = l.split("#");
-                    _.length < 1 ? CombatLog_1.CombatLog.Error("Buff", void 0, "ConfigOverride条件字符串格式错误", ["BuffId", f.Id], ["Condition", l]) : 0 !== (_ = Number(_[0])) && n.push(
+                    var l = s[e];
+                    B = n[e];
+                    _ = B.split("#");
+                    _.length < 1 ? CombatLog_1.CombatLog.Error("Buff", void 0, "ConfigOverride条件字符串格式错误", ["BuffId", f.Id], ["Condition", B]) : 0 !== (_ = Number(_[0])) && c.push(
                     {
-                        OverrideConfigId: B,
+                        OverrideConfigId: l,
                         ConditionType: _,
-                        ConditionString: l
+                        ConditionString: B
                     })
                 }
-                r.ConfigOverrides = n
+                r.ConfigOverrides = c
             } return ModelManager_1.ModelManager.BuffModel.Add(f.Id, r);
         this.MQo.Stop(), r
     }
@@ -271,19 +288,13 @@ class BuffController extends ControllerBase_1.ControllerBase
         switch (e.ExtraEffectID)
         {
             case 14:
-                if (2 <= e.ExtraEffectParameters.length)
-                {
-                    var f = Number(e.ExtraEffectParameters[0]);
-                    if (CharacterAttributeTypes_1.stateAttributeIds.has(f)) break;
-                    CombatLog_1.CombatLog.Error("Buff", void 0, "带有锁定属性额外效果14的Buff配置的属性Id不是状态属性（生命、能量等），此效果无效(如锁定生命，应该填生命属性的Id而不是上限属性的Id)", ["BuffId", e.Id], ["AttributeId", f])
-                }
-                else CombatLog_1.CombatLog.Error("Buff", void 0, "带有锁定属性额外效果14的Buff配置的效果参数过少 < 2，此效果无效", ["BuffId", e.Id]);
-                return !1;
+                if (e.ExtraEffectParameters.length < 2) return CombatLog_1.CombatLog.Error("Buff", void 0, "带有锁定属性额外效果14的Buff配置的效果参数过少 < 2，此效果无效", ["BuffId", e.Id]), !1;
+                break;
             case 15:
             case 16:
                 if (1 <= e.ExtraEffectParameters.length)
                 {
-                    f = Number(e.ExtraEffectParameters[0]);
+                    var f = Number(e.ExtraEffectParameters[0]);
                     if (CharacterAttributeTypes_1.stateAttributeIds.has(f)) break;
                     CombatLog_1.CombatLog.Error("Buff", void 0, "带有锁定属性上下限额外效果的Buff配置的属性Id不是状态属性（生命、能量等），此效果无效(如锁定生命，应该填生命属性的Id而不是上限属性的Id)", ["BuffId", e.Id], ["AttributeId", f])
                 }
@@ -313,6 +324,8 @@ class BuffController extends ControllerBase_1.ControllerBase
 BuffController.uoh = !0;
 BuffController.C8g = new Set;
 BuffController.CueTimeLimit = new TimeLimit_1.TimeLimit(TIME_LIMIT_MICRO_SECOND);
+BuffController.Tbv = "db_buff.db";
+BuffController.Ibv = void 0;
 BuffController.MQo = Stats_1.Stat.Create("BuffController.AddBuffRef");
 exports.default = BuffController;
 //# sourceMappingURL=CharacterBuffController.js.map

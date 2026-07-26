@@ -26,7 +26,7 @@ class Spring25UiContext
     }
     get CurrentLetterSignId()
     {
-        return void 0 === this.XGl && Log_1.Log.CheckError() && Log_1.Log.Error("Spring25", 64, "打开面板之前，未能获得TaskId，请确认Letter TaskId 是否已赋值");
+        return void 0 === this.XGl && Log_1.Log.CheckError() && Log_1.Log.Error("Spring25", 65, "打开面板之前，未能获得TaskId，请确认Letter TaskId 是否已赋值");
         this.XGl
     }
     set CurrentLetterSignId(e)

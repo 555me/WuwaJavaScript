@@ -27,7 +27,7 @@ class GridDelegate
     }
     Create()
     {
-        0 !== this.ac ? Log_1.Log.CheckError() && Log_1.Log.Error("MultiTemplateScrollView", 43, "[GridDelegate] [Create] 格子重复创建", ["State";
+        0 !== this.ac ? Log_1.Log.CheckError() && Log_1.Log.Error("MultiTemplateScrollView", 44, "[GridDelegate] [Create] 格子重复创建", ["State";
 this.ac], ["GridIndex";
 this.GridIndex]) : this.CreateInternalAsync()
     }

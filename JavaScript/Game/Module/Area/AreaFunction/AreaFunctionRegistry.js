@@ -10,7 +10,7 @@ handlerMap = new Map;
 
 function registerFunctionHandler(e)
 {
-    handlerMap.has(e.Type) ? Log_1.Log.CheckError() && Log_1.Log.Error("Area", 100, "AreaFunction Handler 重复注册 — 后注册被忽略", ["type", ICommon_1.EAreaFunctionType[e.Type]]) : handlerMap.set(e.Type, e)
+    handlerMap.has(e.Type) ? Log_1.Log.CheckError() && Log_1.Log.Error("Area", 101, "AreaFunction Handler 重复注册 — 后注册被忽略", ["type", ICommon_1.EAreaFunctionType[e.Type]]) : handlerMap.set(e.Type, e)
 }
 
 function getFunctionHandler(e)

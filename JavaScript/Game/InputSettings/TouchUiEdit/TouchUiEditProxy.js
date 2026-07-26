@@ -34,7 +34,7 @@ class TouchUiEditProxy
             for (const t of this.j$u.values()) i.push(t.Data);
             this.N$u.SaveData(i);
             var e = this.N$u?.GetGroupConfig()?.Id ?? 0;
-            0 === e ? Log_1.Log.CheckError() && Log_1.Log.Error("TouchUiEdit", 95, "保存改键数据出错，分组Id无效") : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("TouchUiEdit", 95, "保存改键数据", ["group", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTouchUiEditSave, e))
+            0 === e ? Log_1.Log.CheckError() && Log_1.Log.Error("TouchUiEdit", 96, "保存改键数据出错，分组Id无效") : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("TouchUiEdit", 96, "保存改键数据", ["group", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTouchUiEditSave, e))
         };
         this.Eqt = (i, e) =>
         {
@@ -79,7 +79,7 @@ class TouchUiEditProxy
             h = ConfigManager_1.ConfigManager.CommonTouchUiEditConfig.GetConfigListByPanelResId(u);
             if (h)
             {
-                for (const p of h) p.EditGroup === t && (n = p.ItemIndex; s = p.SubPanelIndex, (s = this.ERi.GetItem(u, n, s)) && (e.add(s); o = this.N$u.GetData(u, n), (s = this.V$u(s, o)).SetData(o), (o = this.N$u.GetStorageId(u, n)) && this.j$u.set(o, s); this.p5l.push(s), s.Data?.DefaultSelect && TouchUiEditViewModel_1.TouchUiEditViewModel.SetCurrentSelectedItem(s), Log_1.Log.CheckDebug())) && Log_1.Log.Debug("TouchUiEdit", 95, "创建初始改键数据", ["configId", o], ["resId", u], ["itemIndex", n]);
+                for (const p of h) p.EditGroup === t && (n = p.ItemIndex; s = p.SubPanelIndex, (s = this.ERi.GetItem(u, n, s)) && (e.add(s); o = this.N$u.GetData(u, n), (s = this.V$u(s, o)).SetData(o), (o = this.N$u.GetStorageId(u, n)) && this.j$u.set(o, s); this.p5l.push(s), s.Data?.DefaultSelect && TouchUiEditViewModel_1.TouchUiEditViewModel.SetCurrentSelectedItem(s), Log_1.Log.CheckDebug())) && Log_1.Log.Debug("TouchUiEdit", 96, "创建初始改键数据", ["configId", o], ["resId", u], ["itemIndex", n]);
                 for (const a of this.ERi.GetRegistryItemList(u)) e.has(a) || (r = this.V$u(a, void 0); this.p5l.push(r))
             }
         }
@@ -123,7 +123,7 @@ class TouchUiEditProxy
         {
             this.H$u();
             this.Yzt?.CloseMe()
-        }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("TouchUiEdit", 95, "EditProxy.Save.SaveImp"); this.H$u(); this.Yzt?.CloseMe())
+        }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("TouchUiEdit", 96, "EditProxy.Save.SaveImp"); this.H$u(); this.Yzt?.CloseMe())
     }
     Reset()
     {

@@ -59,7 +59,7 @@ class GameplayAbilityVisionMorph extends GameplayAbilityVisionBase_1.GameplayAbi
     OnTick(i)
     {
         var t, s, e;
-        this.zZo && (t = this.VisionActorComponent.ScaledHalfHeight - this.ActorComponent.ScaledHalfHeight, (s = GameplayAbilityVisionMisc_1.tempVector1).DeepCopy(this.VisionActorComponent.ActorLocationProxy); e = GameplayAbilityVisionMisc_1.tempVector2; this.MoveComponent.GravityUp.Multiply(t, e), s.SubtractionEqual(e); this.Wxr(this.ActorComponent.ActorLocationProxy, s) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 28, "变身OnTick过程穿墙，需打断幻象变身技能"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.VisionMorphInterrupt); this.SkillComponent.EndSkill(this.SkillComponent.CurrentSkill?.SkillId ?? 0, "GameplayAbilityVisionMorph.IsHit")) : (this.ActorComponent.SetActorLocationAndRotation(s.ToUeVector(); this.VisionActorComponent.ActorRotation, "GameplayAbilityVisionMorph.OnTick", !1); this.ZZo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 28, "GameplayAbilityVisionMorph.OnTick设置位置", ["人的位置";
+        this.zZo && (t = this.VisionActorComponent.ScaledHalfHeight - this.ActorComponent.ScaledHalfHeight, (s = GameplayAbilityVisionMisc_1.tempVector1).DeepCopy(this.VisionActorComponent.ActorLocationProxy); e = GameplayAbilityVisionMisc_1.tempVector2; this.MoveComponent.GravityUp.Multiply(t, e), s.SubtractionEqual(e); this.Wxr(this.ActorComponent.ActorLocationProxy, s) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 29, "变身OnTick过程穿墙，需打断幻象变身技能"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.VisionMorphInterrupt); this.SkillComponent.EndSkill(this.SkillComponent.CurrentSkill?.SkillId ?? 0, "GameplayAbilityVisionMorph.IsHit")) : (this.ActorComponent.SetActorLocationAndRotation(s.ToUeVector(); this.VisionActorComponent.ActorRotation, "GameplayAbilityVisionMorph.OnTick", !1); this.ZZo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 29, "GameplayAbilityVisionMorph.OnTick设置位置", ["人的位置";
 this.ActorComponent.ActorLocationProxy], ["幻象的位置";
 this.VisionActorComponent.ActorLocationProxy]); this.ZZo = !1)))
     }
@@ -97,7 +97,7 @@ this.VisionActorComponent.ActorLocationProxy]); this.ZZo = !1)))
         this.TSa.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy);
         this.SetVisionEnable(!0);
         var i = GameplayAbilityVisionMisc_1.tempVector1;
-        i = (this.MoveComponent.GravityUp.Multiply(this.VisionActorComponent.ScaledHalfHeight - this.ActorComponent.ScaledHalfHeight, i); this.VisionActorComponent.SetActorLocationAndRotation(this.ActorComponent.ActorLocation.op_Addition(i.ToUeVector()); this.ActorComponent.ActorRotation, "幻象变身出现位置", !1); this.ZZo = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 28, "GameplayAbilityVisionMorph.MorphBegin设置位置", ["人的位置";
+        i = (this.MoveComponent.GravityUp.Multiply(this.VisionActorComponent.ScaledHalfHeight - this.ActorComponent.ScaledHalfHeight, i); this.VisionActorComponent.SetActorLocationAndRotation(this.ActorComponent.ActorLocation.op_Addition(i.ToUeVector()); this.ActorComponent.ActorRotation, "幻象变身出现位置", !1); this.ZZo = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 29, "GameplayAbilityVisionMorph.MorphBegin设置位置", ["人的位置";
 this.ActorComponent.ActorLocationProxy], ["幻象的位置";
 this.VisionActorComponent.ActorLocationProxy]); this.zZo = !0; this.GameplayTagComponent.AddTag(GameplayAbilityVisionMisc_1.morphTag); this.XZo || (this.XZo = this.GameplayTagComponent.ListenForTagAddOrRemove(GameplayAbilityVisionMisc_1.morphTag, (i, t) =>
         {
@@ -168,7 +168,7 @@ this.VisionEntity.Entity], EventDefine_1.EEventName.VisionMorphEnd; this.EntityH
         });
         s = TimerSystem_1.TimerSystem.Delay(() =>
         {
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 28, "幻象消失材质没有正常结束，被保底");
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 29, "幻象消失材质没有正常结束，被保底");
             s = void 0;
             this.iba(e, i, t)
         }, GameplayAbilityVisionMisc_1.VISION_HIDDEN_DELAY * (ModelManager_1.ModelManager.CharacterModel?.SelfCenteredTimeDilation ?? 1))

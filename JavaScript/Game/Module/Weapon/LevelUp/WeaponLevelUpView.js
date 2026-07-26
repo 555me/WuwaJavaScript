@@ -208,13 +208,13 @@ class WeaponLevelUpView extends UiTabViewBase_1.UiTabViewBase
     }
     OnBeforeShow()
     {
-        this.p_0();
+        this.T_0();
         this.bOo();
         this.P5e();
         this.k1o();
         this.FOo()
     }
-    p_0()
+    T_0()
     {
         if (this.POo && 0 !== this.POo.length)
         {

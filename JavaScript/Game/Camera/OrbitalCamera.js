@@ -31,7 +31,7 @@ class OrbitalCamera extends Entity_1.Entity
     }
     OnCreate(e)
     {
-        return e ? !!this.AddComponent(SequenceCameraDisplayComponent_1.SequenceCameraDisplayComponent, 0, e) && !!this.AddComponent(OrbitalCameraPlayerComponent_1.OrbitalCameraPlayerComponent, 0, e) && (this.RegisterToGameBudgetController(void 0), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "Invalid CameraModelInstance on Create OrbitalCamera"), !1)
+        return e ? !!this.AddComponent(SequenceCameraDisplayComponent_1.SequenceCameraDisplayComponent, 0, e) && !!this.AddComponent(OrbitalCameraPlayerComponent_1.OrbitalCameraPlayerComponent, 0, e) && (this.RegisterToGameBudgetController(void 0), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "Invalid CameraModelInstance on Create OrbitalCamera"), !1)
     }
     OnStart()
     {

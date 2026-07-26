@@ -43,7 +43,7 @@ class DangoDungeonCommandQueue
         }
         catch (t)
         {
-            t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("RacingBetsDungeon", 58, "DangoDungeonCommandQueue Execute异常", t, ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("RacingBetsDungeon", 58, "DangoDungeonCommandQueue Execute异常", ["error", t])
+            t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("RacingBetsDungeon", 59, "DangoDungeonCommandQueue Execute异常", t, ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("RacingBetsDungeon", 59, "DangoDungeonCommandQueue Execute异常", ["error", t])
         }
         this.yR1();
         this.OnEnd(this.ckc)

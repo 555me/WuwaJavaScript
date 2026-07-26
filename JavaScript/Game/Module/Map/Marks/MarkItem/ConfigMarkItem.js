@@ -17,7 +17,7 @@ class ConfigMarkItem extends MarkItem_1.MarkItem
         this.MarkConfig = void 0;
         this.InnerMarkId = 0;
         this.IsServerSaveShowState = !1;
-        this.$Tv = !1;
+        this.vGv = !1;
         this.ConditionShouldShow = !0;
         this.InnerMarkId = t;
         this.ShowPriority = e.ShowPriority;
@@ -152,7 +152,7 @@ class ConfigMarkItem extends MarkItem_1.MarkItem
     InitShowCondition()
     {
         var t = this.MarkConfig.ShowCondition;
-        this.$Tv = 0 < t, t < 0 ? this.IsServerSaveShowState = !0 : 0 === t ? this.ConditionShouldShow = !0 : (this.IsServerSaveShowState = !1; this.ConditionShouldShow = ModelManager_1.ModelManager.MapModel.IsMarkUnlockedByServer(this.MarkId))
+        this.vGv = 0 < t, t < 0 ? this.IsServerSaveShowState = !0 : 0 === t ? this.ConditionShouldShow = !0 : (this.IsServerSaveShowState = !1; this.ConditionShouldShow = ModelManager_1.ModelManager.MapModel.IsMarkUnlockedByServer(this.MarkId))
     }
     CheckCanShowView()
     {
@@ -180,7 +180,7 @@ class ConfigMarkItem extends MarkItem_1.MarkItem
     CanConditionShowView()
     {
         var t = this.MapType;
-        return !(1 === this.MarkConfig.MapShow && 1 !== t || 2 === this.MarkConfig.MapShow && 1 === t || (!this.MarkItemEntity.IsTempMapMark || !this.IsTempMapMarkShow()) && (this.$Tv && (this.ConditionShouldShow = ModelManager_1.ModelManager.MapModel.IsMarkUnlockedByServer(this.MarkId)), !this.ConditionShouldShow || this.IsServerSaveShowState && ModelManager_1.ModelManager.MapModel.GetMarkExtraShowState(this.MarkId).ShowFlag === Protocol_1.Aki.Protocol.U5s.Proto_Hide || !this.IsFogUnlock || !this.R3l()))
+        return !(1 === this.MarkConfig.MapShow && 1 !== t || 2 === this.MarkConfig.MapShow && 1 === t || (!this.MarkItemEntity.IsTempMapMark || !this.IsTempMapMarkShow()) && (this.vGv && (this.ConditionShouldShow = ModelManager_1.ModelManager.MapModel.IsMarkUnlockedByServer(this.MarkId)), !this.ConditionShouldShow || this.IsServerSaveShowState && ModelManager_1.ModelManager.MapModel.GetMarkExtraShowState(this.MarkId).ShowFlag === Protocol_1.Aki.Protocol.U5s.Proto_Hide || !this.IsFogUnlock || !this.R3l()))
     }
     GetShowScale()
     {

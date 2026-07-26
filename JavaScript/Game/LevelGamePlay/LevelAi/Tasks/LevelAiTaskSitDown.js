@@ -100,9 +100,9 @@ class LevelAiTaskSitDown extends LevelAiTask_1.LevelAiTask
                 this.NextNodes.push(a);
                 this.gU = !0
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 50, `[LevelAiTaskSitDown] Item Entity ${i} has no PawnInteractNewComponent`)
+            else Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 51, `[LevelAiTaskSitDown] Item Entity ${i} has no PawnInteractNewComponent`)
         }
-        else Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelAi", 50, "[LevelAiTaskSitDown] Cannot Find Corresponding Item Entity for: " + i)
+        else Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelAi", 51, "[LevelAiTaskSitDown] Cannot Find Corresponding Item Entity for: " + i)
     }
 }
 exports.LevelAiTaskSitDown = LevelAiTaskSitDown;

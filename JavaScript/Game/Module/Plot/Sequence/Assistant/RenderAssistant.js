@@ -37,7 +37,7 @@ class RenderAssistant extends SeqBaseAssistant_1.SeqBaseAssistant
         this.Model.PreviousMotionBlur = UE.KismetSystemLibrary.GetConsoleVariableFloatValue("r.MotionBlur.Amount"), 0 !== this.Model.PreviousMotionBlur && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlur.Amount 0"), UE.KismetMaterialLibrary.SetScalarParameterValue(GlobalData_1.GlobalData.World, RenderDataManager_1.RenderDataManager.Get().GetEyesParameterMaterialParameterCollection(); this.mio, 0), GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableFrameGeneration("PrePlaySequence");
         var e = this.Model.GetCurrentSequence();
         t = (UE.KuroSequencePerformanceManager.OpenKuroPerformanceMode(e), UE.KuroStaticLibrary.GetEnableMobileLowStreaming(e));
-        e = (t && void 0 !== (t = e?.SequenceDataAsset?.MobileLowStreamingScale) && (ModelManager_1.ModelManager.GameModeModel.ScaleStreamingSource(1, t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 38, "成功打开手机低内存流送"), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(819, UE.KuroSequencePerformanceManager.GetPerformanceMode().toString()); this.cio = !0, GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.METALFX));
+        e = (t && void 0 !== (t = e?.SequenceDataAsset?.MobileLowStreamingScale) && (ModelManager_1.ModelManager.GameModeModel.ScaleStreamingSource(1, t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 39, "成功打开手机低内存流送"), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(819, UE.KuroSequencePerformanceManager.GetPerformanceMode().toString()); this.cio = !0, GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.METALFX));
         0 === this.Model.GetType() && GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsMetalFxDevice() && void 0 !== e && 0 < e && (this.LSl = !0, GameSettingsUtils_1.GameSettingsUtils.ApplyMetalFxEnable(0))
     }
     PreEachPlay()
@@ -75,7 +75,7 @@ class RenderAssistant extends SeqBaseAssistant_1.SeqBaseAssistant
                 n = a.CollectExtraTexture || i;
                 UE.KuroSequenceRuntimeFunctionLibrary.HandleSeqTexStreaming(r, !0, n) || (t = !1)
             }
-            this.Model.DoNotHandlePlayerForControlEntityMode || !this.Model.SequenceData.NeedSwitchMainCharacter || !this.Model.MainSeqCharacterMesh || UE.KuroMeshTextureFunctionLibrary.IsSkeletalMeshComponentStreamingComplete(this.Model.MainSeqCharacterMesh) || (t = !1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "检查手动流送", ["是否流送完成", t])
+            this.Model.DoNotHandlePlayerForControlEntityMode || !this.Model.SequenceData.NeedSwitchMainCharacter || !this.Model.MainSeqCharacterMesh || UE.KuroMeshTextureFunctionLibrary.IsSkeletalMeshComponentStreamingComplete(this.Model.MainSeqCharacterMesh) || (t = !1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 39, "检查手动流送", ["是否流送完成", t])
         }
         else Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "当前画质等级不开启纹理流送");
         return t
@@ -91,13 +91,13 @@ class RenderAssistant extends SeqBaseAssistant_1.SeqBaseAssistant
                 var i = t.剧情资源.Get(e);
                 r = t.CollectExtraTexture || a;
                 UE.KuroSequenceRuntimeFunctionLibrary.HandleSeqTexStreaming(i, !1, r)
-            }!this.Model.DoNotHandlePlayerForControlEntityMode && this.Model.SequenceData.NeedSwitchMainCharacter && this.Model.MainSeqCharacterMesh && UE.KuroMeshTextureFunctionLibrary.HandleSkeletalMeshComponentStreaming(this.Model.MainSeqCharacterMesh, !1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "关闭手动流送")
+            }!this.Model.DoNotHandlePlayerForControlEntityMode && this.Model.SequenceData.NeedSwitchMainCharacter && this.Model.MainSeqCharacterMesh && UE.KuroMeshTextureFunctionLibrary.HandleSkeletalMeshComponentStreaming(this.Model.MainSeqCharacterMesh, !1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 39, "关闭手动流送")
         }
         else Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "当前画质等级不开启纹理流送")
     }
     SetMotionBlurState(e)
     {
-        e ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "打开动态模糊"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlurQuality 4")) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "关闭动态模糊"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlurQuality 0"))
+        e ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 39, "打开动态模糊"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlurQuality 4")) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 39, "关闭动态模糊"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlurQuality 0"))
     }
     CmdShadowUpdate()
     {

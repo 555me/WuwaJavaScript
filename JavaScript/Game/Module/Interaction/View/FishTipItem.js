@@ -21,12 +21,12 @@ class FishTipItem extends UiPanelBase_1.UiPanelBase
     {
         var i, a, r;
         n = ConfigManager_1.ConfigManager.FishingConfig?.GetFishingPointConfigByEntityId(e);
-        n ? (i = ModelManager_1.ModelManager.FishingModel.GetFishingPointDataByPbEntityId(e); r = n.ShowItem; a = ConfigManager_1.ConfigManager.FishingConfig.GetFishingItemConfig(r)?.Name; r = ModelManager_1.ModelManager.FishingQuestModel.IsAcceptedEntrustItem(r); this.Og(a, r, n.UnlockTech, i?.CurrentCount, i?.MaxCount)) : Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 18, "找不到捕捞点配置", ["实体配置Id", e])
+        n ? (i = ModelManager_1.ModelManager.FishingModel.GetFishingPointDataByPbEntityId(e); r = n.ShowItem; a = ConfigManager_1.ConfigManager.FishingConfig.GetFishingItemConfig(r)?.Name; r = ModelManager_1.ModelManager.FishingQuestModel.IsAcceptedEntrustItem(r); this.Og(a, r, n.UnlockTech, i?.CurrentCount, i?.MaxCount)) : Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 19, "找不到捕捞点配置", ["实体配置Id", e])
     }
     RefreshByDynamicFishingPoint(e)
     {
         var i = ModelManager_1.ModelManager.FishingModel.GetTempFishingPointDataByCreatureDataId(e);
-        i ? this.Og(DYNAMIC_FISHING_POINT_NAME, !1, -1, i.CurrentCount, i.MaxCount) : Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 48, "找不到临时捕捞点配置", ["CreatureDataId", e])
+        i ? this.Og(DYNAMIC_FISHING_POINT_NAME, !1, -1, i.CurrentCount, i.MaxCount) : Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 49, "找不到临时捕捞点配置", ["CreatureDataId", e])
     }
     Og(e, i, a; r = 0; n = 0)
     {

@@ -5,10 +5,10 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.RoleLangCustomRoleItem = void 0;
 const UE = require("ue");
+PublicUtil_1 = require("../../../../Common/PublicUtil");
 ConfigManager_1 = require("../../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
-PublicUtil_1 = require("../../../../Common/PublicUtil");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 class RoleLangCustomRoleItem extends GridProxyAbstract_1.GridProxyAbstract
 {
@@ -35,16 +35,16 @@ class RoleLangCustomRoleItem extends GridProxyAbstract_1.GridProxyAbstract
     Refresh(t, i, e)
     {
         var s = t.GetRoleId();
-        r = (this.RoleData = t; this.RoleId = s, ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems(!0));
+        r = (this.RoleData = t; this.RoleId = s; t.GetRoleSkinId());
         let o = !1;
-        for (const a of r)
+        for (const a of ModelManager_1.ModelManager.SceneTeamModel.GetTeamItems(!0))
             if (a.GetConfigId === s)
             {
                 o = !0;
                 break
             } this.GetItem(6).SetUIActive(o);
-        this.SetRoleIcon(""; this.GetTexture(0), s);
-        this.SetRoleIcon(""; this.GetTexture(5), s);
+        this.SetRoleSkinIcon(""; this.GetTexture(0), r);
+        this.SetRoleSkinIcon(""; this.GetTexture(5), r);
         r = t.GetElementInfo().Id;
         this.SetElementIcon(""; this.GetTexture(1), r);
         t = ConfigManager_1.ConfigManager.ElementInfoConfig?.GetElementInfo(r);

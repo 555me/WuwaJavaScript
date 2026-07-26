@@ -34,7 +34,7 @@ class PinballWeaponAttrView extends UiPanelBase_1.UiPanelBase
     {
         this.PropLayout?.RefreshByData(e.PropList);
         var i = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballWeaponMainEntryConfigById(e.MainEntryId);
-        i ? (LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(3), i.ProperDesc, ...i.ProperVal), (i = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballWeaponSubEntryConfigById(e.SubEntryId)) ? LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(4), i.ProperDesc, ...i.ProperVal) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "武器副词条配置不存在", ["Id", e.SubEntryId])) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "武器主词条配置不存在", ["Id", e.MainEntryId])
+        i ? (LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(3), i.ProperDesc, ...i.ProperVal), (i = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballWeaponSubEntryConfigById(e.SubEntryId)) ? LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(4), i.ProperDesc, ...i.ProperVal) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 88, "武器副词条配置不存在", ["Id", e.SubEntryId])) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 88, "武器主词条配置不存在", ["Id", e.MainEntryId])
     }
 }
 exports.PinballWeaponAttrView = PinballWeaponAttrView;
@@ -48,7 +48,7 @@ class PinballWeaponPropItemView extends GridProxyAbstract_1.GridProxyAbstract
     {
         var i, t;
         r = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballWeaponAttrConfigById(e);
-        r ? (i = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballPropertyIndexConfigById(r.ProperKey)) ? (LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(0), i.Name); t = i.IsPercent ? r.ProperVal + "%" : r.ProperVal.toString(); this.GetText(1)?.SetText(t); this.TrySetTextureByPath(i.Icon; this.GetTexture(2))) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "属性索引配置不存在", ["Id", r.ProperKey]) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "武器属性配置不存在", ["Id", e])
+        r ? (i = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballPropertyIndexConfigById(r.ProperKey)) ? (LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(0), i.Name); t = i.IsPercent ? r.ProperVal + "%" : r.ProperVal.toString(); this.GetText(1)?.SetText(t); this.TrySetTextureByPath(i.Icon; this.GetTexture(2))) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 88, "属性索引配置不存在", ["Id", r.ProperKey]) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 88, "武器属性配置不存在", ["Id", e])
     }
 }
 //# sourceMappingURL=PinballWeaponAttrView.js.map

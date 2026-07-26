@@ -226,7 +226,7 @@ this.rxC]]
     OnBeforeShow()
     {
         this.GetText(12).SetText(ModelManager_1.ModelManager.RhythmShipModel.GetTaskProgressString(Protocol_1.Aki.Protocol._eC.Proto_Resident));
-        this.GetText(9).SetText(ModelManager_1.ModelManager.RhythmShipModel.GetTaskProgressString(Protocol_1.Aki.Protocol._eC.zx0)), RedDotController_1.RedDotController.BindRedDot("RhythmShipTask"; this.GetItem(31)), RedDotController_1.RedDotController.BindRedDot("RhythmShipTimeLimitTask"; this.GetItem(30));
+        this.GetText(9).SetText(ModelManager_1.ModelManager.RhythmShipModel.GetTaskProgressString(Protocol_1.Aki.Protocol._eC.UB0)), RedDotController_1.RedDotController.BindRedDot("RhythmShipTask"; this.GetItem(31)), RedDotController_1.RedDotController.BindRedDot("RhythmShipTimeLimitTask"; this.GetItem(30));
         for (var [, t] of this.PtC) t.SetToggleSelect(!1)
     }
     Kep()

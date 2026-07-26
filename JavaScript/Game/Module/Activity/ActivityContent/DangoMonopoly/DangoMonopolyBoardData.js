@@ -148,7 +148,7 @@ class DangoMonopolyBoardData
         r = Math.min(i + t; this.GridList.length - 1);
         e = r - i;
         const s = this.GridList[r];
-        return this.ActivityData?.UpdateTargetGrid(s?.Id), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "InitStartMoveDango=>初始化移动", ["骰子最终结果(包含特性之后)", t], ["实际移动步数", e], ["起点Index", i], ["目标格子Id", s.Id], ["目标格子Index", r], ["目标格子位置";
+        return this.ActivityData?.UpdateTargetGrid(s?.Id), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "InitStartMoveDango=>初始化移动", ["骰子最终结果(包含特性之后)", t], ["实际移动步数", e], ["起点Index", i], ["目标格子Id", s.Id], ["目标格子Index", r], ["目标格子位置";
 s.GetPosition()]), e
     }
     MoveDangoOneStep()
@@ -200,12 +200,12 @@ s.GetPosition()]), e
     AddRecordTriggerBuff(t)
     {
         var i;
-        t <= 0 || (i = this.RecordTriggerBuffMap.get(t) ?? 0; this.RecordTriggerBuffMap.set(t, i + 1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "添加触发的特性记录", ["棋盘id";
+        t <= 0 || (i = this.RecordTriggerBuffMap.get(t) ?? 0; this.RecordTriggerBuffMap.set(t, i + 1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "添加触发的特性记录", ["棋盘id";
 this.Id], ["特性id", t], ["次数", i + 1]))
     }
     ClearRecordTriggerBuff()
     {
-        this.RecordTriggerBuffMap.clear(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "清理触发的特性记录", ["棋盘id";
+        this.RecordTriggerBuffMap.clear(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "清理触发的特性记录", ["棋盘id";
 this.Id])
     }
     GetRecordTriggerBuffTotalTimes()

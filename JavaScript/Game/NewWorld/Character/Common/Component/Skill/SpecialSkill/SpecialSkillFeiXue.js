@@ -16,20 +16,20 @@ class SpecialSkillFeiXue extends SpecialSkillBase_1.SpecialSkillBase
         this.Xte = void 0;
         this.n$t = void 0;
         this.ldt = [];
-        this.LXp = !1;
-        this.wXp = !1;
+        this.AXp = !1;
+        this.DXp = !1;
         this.Qin = (t, i, s) =>
         {
             this.RefreshStarScarMaterial()
         };
         this.Ss1 = (t, i) =>
         {
-            this.LXp = i;
+            this.AXp = i;
             this.RefreshStarScarMaterial()
         };
-        this.bXp = (t, i) =>
+        this.xXp = (t, i) =>
         {
-            this.wXp = i;
+            this.DXp = i;
             this.RefreshStarScarMaterial()
         }
     }
@@ -40,13 +40,13 @@ class SpecialSkillFeiXue extends SpecialSkillBase_1.SpecialSkillBase
         this.Xte = this.Jh.GetComponent(210);
         this.n$t = this.Jh.CheckGetComponent(3);
         this.Jh.GetComponent(103)?.SetEnableRefreshStarScarByEnergy(!1);
-        this.LXp = this.Xte?.HasTag(2062253766) ?? !1;
-        this.wXp = this.Xte?.HasTag(1308453898) ?? !1;
+        this.AXp = this.Xte?.HasTag(2062253766) ?? !1;
+        this.DXp = this.Xte?.HasTag(1308453898) ?? !1;
         this.RefreshStarScarMaterial();
         this.$te?.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_Energy; this.Qin);
         this.$te?.AddListener(CharacterAttributeTypes_1.EAttributeId.Proto_EnergyMax; this.Qin);
         this.ListenForTagAddOrRemove(2062253766; this.Ss1);
-        this.ListenForTagAddOrRemove(1308453898; this.bXp)
+        this.ListenForTagAddOrRemove(1308453898; this.xXp)
     }
     OnEnd()
     {
@@ -69,11 +69,11 @@ class SpecialSkillFeiXue extends SpecialSkillBase_1.SpecialSkillBase
     }
     RefreshStarScarMaterial()
     {
-        this.$te && this.n$t?.Actor?.CharRenderingComponent.SetStarScarEnergy(this.PXp())
+        this.$te && this.n$t?.Actor?.CharRenderingComponent.SetStarScarEnergy(this.BXp())
     }
-    PXp()
+    BXp()
     {
-        return this.LXp ? this.$te.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Energy) / this.$te.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_EnergyMax) : this.wXp ? 1 : 0
+        return this.AXp ? this.$te.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_Energy) / this.$te.GetCurrentValue(CharacterAttributeTypes_1.EAttributeId.Proto_EnergyMax) : this.DXp ? 1 : 0
     }
 }
 exports.SpecialSkillFeiXue = SpecialSkillFeiXue;

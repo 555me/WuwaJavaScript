@@ -25,41 +25,41 @@ class SheriffMainView extends UiViewBase_1.UiViewBase
         this.Proxy = void 0;
         this.TabViewComponent = void 0;
         this.LevelSequencePlayer = void 0;
-        this.zT0 = () =>
+        this.bR0 = () =>
         {
             this.CaptionItem.SetUiActive(!1);
             this.TabViewComponent?.ToggleCallBack(this.yvt[1], "SheriffMainAnalysisCluePanel", void 0; this.Proxy)
         };
-        this.JT0 = i =>
+        this.PR0 = i =>
         {
             this.CaptionItem.SetUiActive(!0);
             this.RefreshHintButton(!0), i && this.RefreshDialogBeforeSelectClue();
             this.TabViewComponent?.ToggleCallBack(this.yvt[0], "SheriffMainSelectCluePanel", void 0; this.Proxy)
         };
-        this.ZT0 = () =>
+        this.AR0 = () =>
         {
             this.CaptionItem.SetUiActive(!0);
             this.TabViewComponent?.ToggleCallBack(this.yvt[0], "SheriffMainSelectCluePanel", void 0; this.Proxy)
         };
-        this.eR0 = () =>
+        this.UR0 = () =>
         {
             this.CaptionItem.SetUiActive(!1);
             this.TabViewComponent?.ToggleCallBack(this.yvt[2], "SheriffMainClueDetailPanel", void 0; this.Proxy)
         };
-        this.tR0 = () =>
+        this.DR0 = () =>
         {
             this.CaptionItem.SetUiActive(!1);
             this.TabViewComponent?.ToggleCallBack(this.yvt[3], "SheriffMainConclusionPanel", void 0; this.Proxy)
         };
-        this.iR0 = () =>
+        this.xR0 = () =>
         {
             this.CloseMe()
         };
-        this.VEv = () =>
+        this.CBv = () =>
         {
             this.RefreshDialogBeforeSelectClue()
         };
-        this.rR0 = () =>
+        this.BR0 = () =>
         {
             this.Proxy.SetNeedHintToggle(!0);
             this.Proxy.RefreshHintToggleState()
@@ -72,7 +72,7 @@ class SheriffMainView extends UiViewBase_1.UiViewBase
                 this.CloseMe()
             }), ConfirmBoxController_1.ConfirmBoxController.ShowConfirmBoxNew(i))
         };
-        this.HEv = i =>
+        this.pBv = i =>
         {
             this.RefreshHintButton(i)
         }
@@ -81,7 +81,7 @@ class SheriffMainView extends UiViewBase_1.UiViewBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIButtonComponent], [3, UE.UIItem]];
         this.BtnBindInfo = [[2;
-this.rR0]]
+this.BR0]]
     }
     async OnBeforeStartAsync()
     {
@@ -95,14 +95,14 @@ this.rR0]]
         this.Proxy = new SheriffMainProxy_1.SheriffMainProxy(i);
         this.Proxy.InitData();
         this.Proxy.InitGameDataOnBegin();
-        this.Proxy.OnClueRecordsCallback = this.zT0;
-        this.Proxy.OnAnalysisClueEndCallback = this.JT0;
-        this.Proxy.OnBackFromDetailClueCallback = this.ZT0;
-        this.Proxy.OnCheckClueDetailCallback = this.eR0;
-        this.Proxy.OnConclusionInfoCallback = this.tR0;
-        this.Proxy.OnGameplayAllEndCallback = this.iR0;
-        this.Proxy.OnClickedReplayDialog = this.VEv;
-        this.Proxy.OnRefreshHintButton = this.HEv;
+        this.Proxy.OnClueRecordsCallback = this.bR0;
+        this.Proxy.OnAnalysisClueEndCallback = this.PR0;
+        this.Proxy.OnBackFromDetailClueCallback = this.AR0;
+        this.Proxy.OnCheckClueDetailCallback = this.UR0;
+        this.Proxy.OnConclusionInfoCallback = this.DR0;
+        this.Proxy.OnGameplayAllEndCallback = this.xR0;
+        this.Proxy.OnClickedReplayDialog = this.CBv;
+        this.Proxy.OnRefreshHintButton = this.pBv;
         this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.CaptionItem.SetCloseCallBack(this.J2i);
         this.CaptionItem.SetHelpBtnActive(!1);

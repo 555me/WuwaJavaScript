@@ -90,7 +90,7 @@ class RoleSkillTreeView extends UiTabViewBase_1.UiTabViewBase
         {
             this.kWd?.SetSkillBranchVisible(1, !e)
         };
-        this.Lt0 = () =>
+        this.At0 = () =>
         {
             this.kWd?.RefreshAllShowTags()
         }
@@ -105,11 +105,11 @@ class RoleSkillTreeView extends UiTabViewBase_1.UiTabViewBase
     }
     AddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleSystemChangeRole; this.Kco), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillTreeNodeToggleClick; this.Ido), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleInternalViewQuit; this.Qco), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SelectRoleTabOutside; this.Pdo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SkillTreeNodeActive; this.Ldo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SkillTreeNodeLevelUp; this.Udo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddCommonItemList; this.TTt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchChanged; this.f9f), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillInputPanelVisible; this.p7g), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillShowTagToggleChanged; this.Lt0)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleSystemChangeRole; this.Kco), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillTreeNodeToggleClick; this.Ido), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleInternalViewQuit; this.Qco), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SelectRoleTabOutside; this.Pdo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SkillTreeNodeActive; this.Ldo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SkillTreeNodeLevelUp; this.Udo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddCommonItemList; this.TTt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchChanged; this.f9f), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillInputPanelVisible; this.p7g), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillShowTagToggleChanged; this.At0)
     }
     RemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleSystemChangeRole; this.Kco), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillTreeNodeToggleClick; this.Ido), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleInternalViewQuit; this.Qco), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SelectRoleTabOutside; this.Pdo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SkillTreeNodeActive; this.Ldo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SkillTreeNodeLevelUp; this.Udo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddCommonItemList; this.TTt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchChanged; this.f9f), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillInputPanelVisible; this.p7g), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillShowTagToggleChanged; this.Lt0)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleSystemChangeRole; this.Kco), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillTreeNodeToggleClick; this.Ido), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleInternalViewQuit; this.Qco), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SelectRoleTabOutside; this.Pdo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SkillTreeNodeActive; this.Ldo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SkillTreeNodeLevelUp; this.Udo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddCommonItemList; this.TTt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchChanged; this.f9f), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillInputPanelVisible; this.p7g), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillShowTagToggleChanged; this.At0)
     }
     OnBeforeShow()
     {

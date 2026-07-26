@@ -68,15 +68,15 @@ class InputLayerUnit
     Add(e)
     {
         var t = e.GetLayerType();
-        r = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 67, "[InputLayerUnit]添加InputLayer", ["LayerType", t]); this.LayerMap.get(t));
-        r && (r.Clear(), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Input", 67, "[InputLayerUnit]添加的InputLayer类型已存在", ["LayerType", t]);
+        r = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 68, "[InputLayerUnit]添加InputLayer", ["LayerType", t]); this.LayerMap.get(t));
+        r && (r.Clear(), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Input", 68, "[InputLayerUnit]添加的InputLayer类型已存在", ["LayerType", t]);
         this.LayerMap.set(t, e);
         this.Sort()
     }
     Remove(e)
     {
         e = e.GetLayerType();
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 67, "[InputLayerUnit]移除InputLayer", ["LayerType", e]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 68, "[InputLayerUnit]移除InputLayer", ["LayerType", e]);
         this.LayerMap.has(e) && (this.LayerMap.delete(e); this.Sort())
     }
     Sort()

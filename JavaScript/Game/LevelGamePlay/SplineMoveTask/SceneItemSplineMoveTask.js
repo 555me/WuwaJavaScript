@@ -33,8 +33,8 @@ class SceneItemSplineMoveTask extends SplineMoveTaskBase_1.SplineMoveTaskBase
         this.ui1 = void 0;
         this.di1 = !1;
         this.JHr = !1;
-        this.CF0 = !1;
-        this.pF0 = !1;
+        this.uO0 = !1;
+        this.cO0 = !1;
         this.nx = void 0;
         this.mi1 = !1;
         this.yk1 = !1;
@@ -58,10 +58,14 @@ class SceneItemSplineMoveTask extends SplineMoveTaskBase_1.SplineMoveTaskBase
         this.$d_ = e =>
         {
             var t;
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 42, "[SceneItemSplineMoveTask] OnArrivePointIndexCallback", ["EntityId";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 43, "[SceneItemSplineMoveTask] OnArrivePointIndexCallback", ["EntityId";
 this.EntityHandle.Entity?.Id], ["index", e]);
-            this.Kd_ || (this.Kd_ = !0; this.SplineData?.Type === IComponent_1.ESplineType.ContinuesVariableSpeedMovement && (t = this.SplineData.Points[e].ConditionActions) && (e = LevelGeneralContextDefine_1.SplinePointArrivalContext.Create(this.EntityHandle.Id; this.SplineId, e); e = this.nx ? LevelGeneralContextDefine_1.CombinationContext.Create(this.nx, e) : e; this.vF0(t, e)); this.Kd_ = !1)
+            this.Kd_ || (this.Kd_ = !0; this.SplineData?.Type === IComponent_1.ESplineType.ContinuesVariableSpeedMovement && (t = this.SplineData.Points[e].ConditionActions) && (e = LevelGeneralContextDefine_1.SplinePointArrivalContext.Create(this.EntityHandle.Id; this.SplineId, e); e = this.nx ? LevelGeneralContextDefine_1.CombinationContext.Create(this.nx, e) : e; this.dO0(t, e)); this.Kd_ = !1)
         }
+    }
+    get SplineEntityId()
+    {
+        return this.SplineId
     }
     get IsEnableSplineMoveSync()
     {
@@ -81,8 +85,8 @@ this.EntityHandle.Entity?.Id], ["index", e]);
         {};
         i.mi1 = t.NeedMoveToStartPoint;
         i.nx = t.Context ?? LevelGeneralContextDefine_1.EntityContext.Create(e.Id);
-        i.pF0 = t.UseSplineMoveSyncSwitchOnStart ?? !1;
-        i.B7 = t.Callback, i.di1 && i.JHr && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 39, "[SceneItemSplineMoveTask.Create] 同时开启样条移动协议同步和移动同步可能会发生冲突，关闭移动同步", ["EntityId", i.EntityHandle.Id], ["SplineId", i.SplineId]); i.JHr = !1), i.mi1 && i.di1 && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 39, "[SceneItemSplineMoveTask.Create] 开启缓动到样条起点后无法支持样条移动协议同步，关闭缓动到样条起点", ["EntityId", i.EntityHandle.Id], ["SplineId", i.SplineId]); i.mi1 = !1), i
+        i.cO0 = t.UseSplineMoveSyncSwitchOnStart ?? !1;
+        i.B7 = t.Callback, i.di1 && i.JHr && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 40, "[SceneItemSplineMoveTask.Create] 同时开启样条移动协议同步和移动同步可能会发生冲突，关闭移动同步", ["EntityId", i.EntityHandle.Id], ["SplineId", i.SplineId]); i.JHr = !1), i.mi1 && i.di1 && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 40, "[SceneItemSplineMoveTask.Create] 开启缓动到样条起点后无法支持样条移动协议同步，关闭缓动到样条起点", ["EntityId", i.EntityHandle.Id], ["SplineId", i.SplineId]); i.mi1 = !1), i
     }
     CheckSplineMoveConfigEqual(e)
     {
@@ -91,12 +95,12 @@ this.EntityHandle.Entity?.Id], ["index", e]);
     }
     MarkSuppressSplineMoveSyncOnEnd()
     {
-        this.CF0 = !0
+        this.uO0 = !0
     }
     OnStartTask()
     {
         var e;
-        1 <= this.aYu || (this.aYu = 1, (e = this.EntityHandle.Entity?.GetComponent(143))?.Valid ? this.Oih() && this.pi1() && this.vi1() ? (this.IsEnableSplineMoveSync && e.ActorComp?.IsMoveAutonomousProxy && (this.pF0 ? (e = SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.ParseGeneralConfigToProtoConfig(this.ci1), ControllerHolder_1.ControllerHolder.SyncSplineMoveController.SendSyncSceneItemSplineMoveSwitch(this.EntityHandle.CreatureDataId; this.SplineId, e; this.ui1.CurPos; this.ui1.CurRot)) : ControllerHolder_1.ControllerHolder.SyncSplineMoveController.SendSyncSceneItemSplineMoveRunning(this.EntityHandle.CreatureDataId; this.SplineId; this.ui1.DistanceAloneSpline; this.ui1.CurPos; this.ui1.CurRot)); this.yi1()) : this.EndTask(!1) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[SceneItemSplineMoveTask.OnStartTask] 实体SceneItemMoveComponent not valid", ["EntityId";
+        1 <= this.aYu || (this.aYu = 1, (e = this.EntityHandle.Entity?.GetComponent(143))?.Valid ? this.Oih() && this.pi1() && this.vi1() ? (this.IsEnableSplineMoveSync && e.ActorComp?.IsMoveAutonomousProxy && (this.cO0 ? (e = SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.ParseGeneralConfigToProtoConfig(this.ci1), ControllerHolder_1.ControllerHolder.SyncSplineMoveController.SendSyncSceneItemSplineMoveSwitch(this.EntityHandle.CreatureDataId; this.SplineId, e; this.ui1.CurPos; this.ui1.CurRot)) : ControllerHolder_1.ControllerHolder.SyncSplineMoveController.SendSyncSceneItemSplineMoveRunning(this.EntityHandle.CreatureDataId; this.SplineId; this.ui1.DistanceAloneSpline; this.ui1.CurPos; this.ui1.CurRot)); this.yi1()) : this.EndTask(!1) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 40, "[SceneItemSplineMoveTask.OnStartTask] 实体SceneItemMoveComponent not valid", ["EntityId";
 this.EntityHandle.Id]); this.EndTask(!1)))
     }
     OnEndTask(e)
@@ -107,7 +111,7 @@ this.EntityHandle.Id]); this.EndTask(!1)))
                 for (var [, t] of this.enh) t !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(t);
             this.enh?.clear(), EventSystem_1.EventSystem.RemoveAllTargetUseKey(this);
             const i = this.EntityHandle.Entity?.GetComponent(143);
-            if (i?.StopMove(); this.IsEnableSplineMoveSync && !this.CF0)
+            if (i?.StopMove(); this.IsEnableSplineMoveSync && !this.uO0)
             {
                 const i = this.EntityHandle.Entity?.GetComponent(143);
                 i?.ActorComp?.IsMoveAutonomousProxy && this.lYu()
@@ -129,9 +133,9 @@ this.EntityHandle.Id]); this.EndTask(!1)))
     _Yu()
     {
         var e = this.EntityHandle.Entity?.GetComponent(143);
-        (this.EntityHandle.Entity?.GetComponent(1))?.IsMoveAutonomousProxy && e?.IsSplineMoving() && this.yF0() && ControllerHolder_1.ControllerHolder.SyncSplineMoveController.SendSyncSceneItemSplineMoveRunning(this.EntityHandle.CreatureDataId; this.SplineId; this.ui1.DistanceAloneSpline; this.ui1.CurPos; this.ui1.CurRot)
+        (this.EntityHandle.Entity?.GetComponent(1))?.IsMoveAutonomousProxy && e?.IsSplineMoving() && this.mO0() && ControllerHolder_1.ControllerHolder.SyncSplineMoveController.SendSyncSceneItemSplineMoveRunning(this.EntityHandle.CreatureDataId; this.SplineId; this.ui1.DistanceAloneSpline; this.ui1.CurPos; this.ui1.CurRot)
     }
-    yF0()
+    mO0()
     {
         var e;
         t = this.EntityHandle.Entity?.GetComponent(143);
@@ -145,21 +149,21 @@ this.EntityHandle.Id]); this.EndTask(!1)))
     Oih()
     {
         var e = ModelManager_1.ModelManager.CreatureModel?.GetCompleteEntityData(this.SplineId);
-        if (!e) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 39, "[SceneItemSplineMoveTask.InitSplineData] 无法找到Spline EntityData", ["EntityId";
+        if (!e) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 40, "[SceneItemSplineMoveTask.InitSplineData] 无法找到Spline EntityData", ["EntityId";
 this.EntityHandle.Id], ["SplineId";
 this.SplineId]), !1;
         var t = (0, IComponent_1.getComponent)(e.ComponentsData, "SplineComponent");
-        if (!t) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 39, "[SceneItemSplineMoveTask.InitSplineData] 无法找到SplineComponent配置", ["EntityId";
+        if (!t) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 40, "[SceneItemSplineMoveTask.InitSplineData] 无法找到SplineComponent配置", ["EntityId";
 this.EntityHandle.Id], ["SplineId";
 this.SplineId]), !1;
         t = t.Option;
-        if (t.Type !== IComponent_1.ESplineType.Patrol && t.Type !== IComponent_1.ESplineType.ContinuesVariableSpeedMovement) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemSplineMoveTask.InitSplineData] SplineComp配置类型不是Patrol或ContinuesVariableSpeedMovement", ["EntityId";
+        if (t.Type !== IComponent_1.ESplineType.Patrol && t.Type !== IComponent_1.ESplineType.ContinuesVariableSpeedMovement) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemSplineMoveTask.InitSplineData] SplineComp配置类型不是Patrol或ContinuesVariableSpeedMovement", ["EntityId";
 this.EntityHandle.Id], ["SplineId";
 this.SplineId]), !1;
         this.SplineData = t;
         this.SplineComp = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(this.SplineId; this.EntityHandle.PbDataId);
         t = ModelManager_1.ModelManager.GameSplineModel.GetSplineActorBySplineId(this.SplineId);
-        return t?.IsValid() ? (e = Vector_1.Vector.Create(e.Transform?.Pos.X ?? 0, e.Transform?.Pos.Y ?? 0, e.Transform?.Pos.Z ?? 0), t.D_K2_SetActorLocation(e.ToUeVector(), !1, void 0, !1), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemSplineMoveTask.InitSplineData] 获取的spline actor非法", ["EntityId";
+        return t?.IsValid() ? (e = Vector_1.Vector.Create(e.Transform?.Pos.X ?? 0, e.Transform?.Pos.Y ?? 0, e.Transform?.Pos.Z ?? 0), t.D_K2_SetActorLocation(e.ToUeVector(), !1, void 0, !1), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemSplineMoveTask.InitSplineData] 获取的spline actor非法", ["EntityId";
 this.EntityHandle.Id], ["SplineId";
 this.SplineId]), !1)
     }
@@ -215,11 +219,11 @@ this.SplineId]), !1)
                     this.Sk1 = !0;
                     this.Mk1()
                 }
-                else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[SceneItemSplineMoveTask.LoadAssetAndStartMove] 实体SceneItemMoveComponent not valid", ["EntityId";
+                else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 40, "[SceneItemSplineMoveTask.LoadAssetAndStartMove] 实体SceneItemMoveComponent not valid", ["EntityId";
 this.EntityHandle.Id]);
                 this.EndTask(!1)
             }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Level", 39, "[SceneItemSplineMoveTask.LoadAssetAndStartMove 实体不存在");
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Level", 40, "[SceneItemSplineMoveTask.LoadAssetAndStartMove 实体不存在");
         this.EndTask(!1)
     }
     Mk1()
@@ -229,12 +233,12 @@ this.EntityHandle.Id]);
     Mi1()
     {
         var e, t;
-        4 <= this.aYu || (this.aYu = 4, (e = this.EntityHandle.Entity.GetComponent(143))?.Valid ? (t = this.Ei1(this.SplineComp; this.ci1; this.ui1)) ? (e.IsMoving && e.StopMove(), e.ClearOnArrivePointCallbacks(), e.AddOnArrivePointCallback(this.$d_), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[SceneItemSplineMoveTask.StartMoveWithSpline] 样条移动开始", ["EntityId";
+        4 <= this.aYu || (this.aYu = 4, (e = this.EntityHandle.Entity.GetComponent(143))?.Valid ? (t = this.Ei1(this.SplineComp; this.ci1; this.ui1)) ? (e.IsMoving && e.StopMove(), e.ClearOnArrivePointCallbacks(), e.AddOnArrivePointCallback(this.$d_), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 40, "[SceneItemSplineMoveTask.StartMoveWithSpline] 样条移动开始", ["EntityId";
 this.EntityHandle.Id], ["PbDataId]";
-this.EntityHandle.PbDataId], ["MoveParam", t]), e.StartSplineMoveAtConstantTimeImplement(t, void 0; this.JHr) ? this.Si1() : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemSplineMoveTask.StartMoveWithSpline] 样条移动开始失败", ["EntityId";
+this.EntityHandle.PbDataId], ["MoveParam", t]), e.StartSplineMoveAtConstantTimeImplement(t, void 0; this.JHr) ? this.Si1() : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemSplineMoveTask.StartMoveWithSpline] 样条移动开始失败", ["EntityId";
 this.EntityHandle.Id], ["PbDataId]";
-this.EntityHandle.PbDataId], ["MoveParam", t]); this.EndTask(!1))) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[SceneItemSplineMoveTask.StartMoveWithSpline] 创建SplineMoveParam失败", ["EntityId";
-this.EntityHandle.Id]); this.EndTask(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 31, "[SceneItemSplineMoveTask.StartMoveWithSpline] 实体SceneItemMoveComponent not valid", ["EntityId";
+this.EntityHandle.PbDataId], ["MoveParam", t]); this.EndTask(!1))) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 40, "[SceneItemSplineMoveTask.StartMoveWithSpline] 创建SplineMoveParam失败", ["EntityId";
+this.EntityHandle.Id]); this.EndTask(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 32, "[SceneItemSplineMoveTask.StartMoveWithSpline] 实体SceneItemMoveComponent not valid", ["EntityId";
 this.EntityHandle.Id]); this.EndTask(!1)))
     }
     Ei1(e, t, i)
@@ -249,9 +253,9 @@ this.EntityHandle.Id]); this.EndTask(!1)))
             for (const e of this.ci1.PointConfigs) 1 === e.Type && e.TimeDisCurve && this.ICl.add(e.TimeDisCurve);
         return !0
     }
-    vF0(e, t)
+    dO0(e, t)
     {
-        for (const i of e) i?.Action && ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(i.Condition, void 0, t) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[SceneItemSplineMoveTask.HandleSplinePointConditionActions] 满足条件，晚一帧执行样条点条件行为组", ["EntityId";
+        for (const i of e) i?.Action && ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(i.Condition, void 0, t) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 40, "[SceneItemSplineMoveTask.HandleSplinePointConditionActions] 满足条件，晚一帧执行样条点条件行为组", ["EntityId";
 this.EntityHandle.Id], ["SplineId";
 this.SplineId], ["Action", i.Action], ["Context", t]), TimerSystem_1.TimerSystem.Next(() =>
         {

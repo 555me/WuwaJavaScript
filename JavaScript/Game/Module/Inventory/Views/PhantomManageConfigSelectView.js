@@ -49,7 +49,7 @@ this.iGu]]
         var e = this.C0t.GridType;
         i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e);
         t = await this.LoadPrefabAsync(i, void 0);
-        t?.IsValid() ? this.sft = t.GetUIItem() : Log_1.Log.CheckError() && Log_1.Log.Error("Filter", 75, "动态加载筛选格子失败", ["GridType", e], ["路径", i])
+        t?.IsValid() ? this.sft = t.GetUIItem() : Log_1.Log.CheckError() && Log_1.Log.Error("Filter", 76, "动态加载筛选格子失败", ["GridType", e], ["路径", i])
     }
     OnStart()
     {

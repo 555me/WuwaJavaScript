@@ -28,11 +28,11 @@ class PinballBattleBossHpBar extends UiPanelBase_1.UiPanelBase
         this.EAp = void 0;
         this.ckp = 0;
         this.dkp = void 0;
-        this.xt0 = void 0;
+        this.Gt0 = void 0;
         this.mkp = void 0;
         this.Rup = (t, i) =>
         {
-            this.Bt0()
+            this.Ot0()
         };
         this.gkp = (t, i) =>
         {
@@ -83,7 +83,7 @@ class PinballBattleBossHpBar extends UiPanelBase_1.UiPanelBase
     AU(t)
     {
         var i = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.KscEntities.get(t)?.KscEntity;
-        i ? (this.E0 = t; this.oCC = i.SkillComp_?.AttrSet_; this.SetUiActive(!0); this.oCC && (this.BindHpDelegate(this.oCC); this.BindShieldDelegate(this.oCC))) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 90, "未根据ksc实体id找到指定Ksc实体，无法绑定Boss血条！")
+        i ? (this.E0 = t; this.oCC = i.SkillComp_?.AttrSet_; this.SetUiActive(!0); this.oCC && (this.BindHpDelegate(this.oCC); this.BindShieldDelegate(this.oCC))) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 91, "未根据ksc实体id找到指定Ksc实体，无法绑定Boss血条！")
     }
     eCC(t)
     {
@@ -97,14 +97,14 @@ class PinballBattleBossHpBar extends UiPanelBase_1.UiPanelBase
     BindHpDelegate(t)
     {
         this.UnBindHpDelegate();
-        this.xt0 = (0, puerts_1.toManualReleaseDelegate)(this.Rup), t.AssignAttrListen(curHpType; this.xt0), t.AssignAttrListen(maxHpType; this.xt0);
-        this.Bt0(!0)
+        this.Gt0 = (0, puerts_1.toManualReleaseDelegate)(this.Rup), t.AssignAttrListen(curHpType; this.Gt0), t.AssignAttrListen(maxHpType; this.Gt0);
+        this.Ot0(!0)
     }
     UnBindHpDelegate()
     {
-        void 0 !== this.oCC && (this.oCC.RemoveAttrListen(curHpType; this.xt0); this.oCC.RemoveAttrListen(maxHpType; this.xt0), (0, puerts_1.releaseManualReleaseDelegate)(this.Rup); this.xt0 = void 0)
+        void 0 !== this.oCC && (this.oCC.RemoveAttrListen(curHpType; this.Gt0); this.oCC.RemoveAttrListen(maxHpType; this.Gt0), (0, puerts_1.releaseManualReleaseDelegate)(this.Rup); this.Gt0 = void 0)
     }
-    Bt0(t)
+    Ot0(t)
     {
         var i, s;
         this.oCC && this.zgC && (s = this.oCC.Attrs_.Get(curHpType) ?? 0; i = this.oCC.Attrs_.Get(maxHpType) ?? 1; s = this.IAp(s / i), t ? this.zgC.SetAnchorOffsetX(s) : this.TAp(s))

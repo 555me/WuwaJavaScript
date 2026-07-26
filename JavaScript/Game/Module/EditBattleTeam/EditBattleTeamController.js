@@ -42,7 +42,7 @@ class EditBattleTeamController extends UiControllerBase_1.UiControllerBase
         InstanceDungeonById_1.configInstanceDungeonById.GetConfig(e) ? (o.SetInstanceDungeonId(e), ModelManager_1.ModelManager.EditBattleTeamModel.IsMultiInstanceDungeon && ModelManager_1.ModelManager.InstanceDungeonModel.MatchingPlayerCount() <= 0 ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 5, "打开战前编队时，数据已经被清理，操作中止"); o.SetInstanceDungeonId(void 0)) : (e = {
             IsHideTitle: n,
             CanUseSpecialTrailRole: a
-        }, UiManager_1.UiManager.OpenView("EditBattleTeamView", e))) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "[EditBattleTeam]找不到副本数据，不能打开战前编队")
+        }, UiManager_1.UiManager.OpenView("EditBattleTeamView", e))) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 49, "[EditBattleTeam]找不到副本数据，不能打开战前编队")
     }
     static CloseEditBattleTeamView()
     {
@@ -51,7 +51,7 @@ class EditBattleTeamController extends UiControllerBase_1.UiControllerBase
     static ExitEditBattleTeam(e = !0)
     {
         var t = ModelManager_1.ModelManager.EditBattleTeamModel;
-        t.IsMultiInstanceDungeon && e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "[EditBattleTeam]离开{DungeonId} 副本的战前编队", ["{DungeonId}";
+        t.IsMultiInstanceDungeon && e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 49, "[EditBattleTeam]离开{DungeonId} 副本的战前编队", ["{DungeonId}";
 t.GetInstanceDungeonId]), ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveMatchTeamRequest());
         t.SetInstanceDungeonId(void 0);
         t.SetLeaderPlayerId(void 0), UiManager_1.UiManager.IsViewShow("ChatView") ? UiManager_1.UiManager.CloseView("ChatView", () =>
@@ -105,7 +105,7 @@ t.GetInstanceDungeonId]), ControllerHolder_1.ControllerHolder.InstanceDungeonEnt
 };
 EditBattleTeamController.X3t = (e, t) =>
 {
-    Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "[EditBattleTeam]玩家{PlayerId} 返回准备游戏,是否准备:{IsReady}", ["{PlayerId}", e], ["{IsReady}", t]), ModelManager_1.ModelManager.EditBattleTeamModel.SetPlayerReady(e, t)
+    Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 49, "[EditBattleTeam]玩家{PlayerId} 返回准备游戏,是否准备:{IsReady}", ["{PlayerId}", e], ["{IsReady}", t]), ModelManager_1.ModelManager.EditBattleTeamModel.SetPlayerReady(e, t)
 }, EditBattleTeamController.$3t = () =>
 {
     EditBattleTeamController.CloseEditBattleTeamView()

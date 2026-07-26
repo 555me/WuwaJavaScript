@@ -18,12 +18,12 @@ class MapComponentContainer
         var o = MapBaseDefine_1.mapComponentRegisterInfo.get(e);
         if (void 0 !== o) return o = new o(t ?? this);
         this.YW(e, o), o;
-        MapLogger_1.MapLogger.ErrorOnce(e, 63, "[世界地图]MapComponentContainer.Add->构造组件失败, 请检查类型是否已经注册到MapBaseDefine.mapComponentRegisterInfo中", ["componentType", e])
+        MapLogger_1.MapLogger.ErrorOnce(e, 64, "[世界地图]MapComponentContainer.Add->构造组件失败, 请检查类型是否已经注册到MapBaseDefine.mapComponentRegisterInfo中", ["componentType", e])
     }
     YW(e, t)
     {
         var o = t.ComponentId;
-        return this.gYa.has(o) ? (MapLogger_1.MapLogger.WarnOnce(o, 63, "[世界地图]MapComponentContainer.AddInternal->添加组件失败，重复组件Id", ["componentId", o]), !1) : (this.gYa.set(o, t); this.fYa.has(e) || this.fYa.set(e, []); this.fYa.get(e).push(t), t.Add(); t.Enable = !0)
+        return this.gYa.has(o) ? (MapLogger_1.MapLogger.WarnOnce(o, 64, "[世界地图]MapComponentContainer.AddInternal->添加组件失败，重复组件Id", ["componentId", o]), !1) : (this.gYa.set(o, t); this.fYa.has(e) || this.fYa.set(e, []); this.fYa.get(e).push(t), t.Add(); t.Enable = !0)
     }
     GetComponent(e)
     {
@@ -33,7 +33,7 @@ class MapComponentContainer
     GetComponentById(e)
     {
         if (this.gYa.has(e)) return this.gYa.get(e);
-        MapLogger_1.MapLogger.WarnOnce(e, 63, "[世界地图]MapComponentContainer.GetById->获取组件失败，不存在该组件Id", ["componentId", e])
+        MapLogger_1.MapLogger.WarnOnce(e, 64, "[世界地图]MapComponentContainer.GetById->获取组件失败，不存在该组件Id", ["componentId", e])
     }
     GetComponentByFilter(e, t)
     {
@@ -54,7 +54,7 @@ class MapComponentContainer
             var t = this.fYa.get(e);
             if (!(t.length <= 0) || this.fYa.has(e)) return t
         }
-        MapLogger_1.MapLogger.WarnOnce(e, 63, "[世界地图]MapComponentContainer.Get->获取组件失败，不存在该类型组件", ["componentType", e])
+        MapLogger_1.MapLogger.WarnOnce(e, 64, "[世界地图]MapComponentContainer.Get->获取组件失败，不存在该类型组件", ["componentType", e])
     }
     RemoveComponent(e)
     {

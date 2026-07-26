@@ -144,7 +144,7 @@ class ChatContent extends UiPanelBase_1.UiPanelBase
         this.Dke();
         this.Oac();
         this.sSt();
-        this.wA0()
+        this.sU0()
     }
     nSt()
     {
@@ -164,7 +164,7 @@ class ChatContent extends UiPanelBase_1.UiPanelBase
             r.SetUIActive(e)
         }), s) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Chat", 5, "表情表找不到对应的Id", ["expressionId", t]); s.SetUIActive(!1), r)).SetUIActive(!1))
     }
-    wA0()
+    sU0()
     {
         if (ControllerHolder_1.ControllerHolder.KuroSdkController.NeedShowThirdPartyId())
         {

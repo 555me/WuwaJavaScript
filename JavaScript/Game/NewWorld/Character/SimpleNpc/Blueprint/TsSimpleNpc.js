@@ -162,7 +162,7 @@ class TsSimpleNpc extends UE.KuroEffectActor
         this.RegisterLoopTimerId = void 0;
         var i = Global_1.Global.BaseCharacter;
         i && (i = i.CharacterActorComponent.ActorLocationProxy; this.TempDistanceSquared = Vector_1.Vector.DistSquared(this.StartLocationProxy, i));
-        this.InstanceId = ++TsSimpleNpc.InstanceCount, GlobalData_1.GlobalData.IsPlayInEditor && Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 29, "创建SimpleNpc", ["Id";
+        this.InstanceId = ++TsSimpleNpc.InstanceCount, GlobalData_1.GlobalData.IsPlayInEditor && Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 30, "创建SimpleNpc", ["Id";
 this.InstanceId])
     }
     InitRenderInfo()
@@ -181,7 +181,7 @@ this.InstanceId])
         this.FlowLogic && (this.FlowLogic.Dispose(); this.FlowLogic = void 0);
         this.DA = void 0;
         this.DitherEffectControllerInternal = void 0;
-        this.CachedComponents = void 0, GlobalData_1.GlobalData.IsPlayInEditor && Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 29, "销毁SimpleNpc", ["Id";
+        this.CachedComponents = void 0, GlobalData_1.GlobalData.IsPlayInEditor && Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 30, "销毁SimpleNpc", ["Id";
 this.InstanceId], ["DeleteCount", ++TsSimpleNpc.DeleteCount])
     }
     FindComponents()
@@ -234,7 +234,7 @@ this.InstanceId], ["DeleteCount", ++TsSimpleNpc.DeleteCount])
     }
     HandleLoadedDaConfig(i; t = !1)
     {
-        i ? this.CapsuleCollision && this.Mesh && (CombineMeshTool_1.CombineMeshTool.LoadDaConfig(this; this.CapsuleCollision.GetRelativeTransform(); this.Mesh, i), t || (this.CharRenderingComponent.UpdateNpcDitherComponent(), SimpleNpcController_1.SimpleNpcController.CheckNpcShowState(this, !0)), GlobalData_1.GlobalData.IsPlayInEditor || (this.CacheComponents(); this.CloseSkeletalMeshShadow()); this.NeedResetCollision = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 29, "[TsSimpleNpc.HandleLoadedDaConfig] DA资源类型错误")
+        i ? this.CapsuleCollision && this.Mesh && (CombineMeshTool_1.CombineMeshTool.LoadDaConfig(this; this.CapsuleCollision.GetRelativeTransform(); this.Mesh, i), t || (this.CharRenderingComponent.UpdateNpcDitherComponent(), SimpleNpcController_1.SimpleNpcController.CheckNpcShowState(this, !0)), GlobalData_1.GlobalData.IsPlayInEditor || (this.CacheComponents(); this.CloseSkeletalMeshShadow()); this.NeedResetCollision = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 30, "[TsSimpleNpc.HandleLoadedDaConfig] DA资源类型错误")
     }
     StartFlowLogic()
     {
@@ -327,18 +327,18 @@ this.InstanceId], ["DeleteCount", ++TsSimpleNpc.DeleteCount])
                 var s = this.CachedComponents.Get(i);
                 s && s instanceof UE.SkeletalMeshComponent && s.SetCastShadow(!1)
             }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 24, "You must call CloseSkeletalMeshShadow after CacheComponents")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 25, "You must call CloseSkeletalMeshShadow after CacheComponents")
     }
     SetMainShadowEnabled(s)
     {
-        if (s === this.IsShowShadow) Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 24, "SetShadowEnabled;
+        if (s === this.IsShowShadow) Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 25, "SetShadowEnabled;
             value === this.IsShowShadow ",["
             Value ",s],["
             IsShowShadow ";
             this.IsShowShadow]);
     else
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 24, "SetShadowEnabled, value !== this.IsShowShadow", ["Value", s], ["IsShowShadow";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 25, "SetShadowEnabled, value !== this.IsShowShadow", ["Value", s], ["IsShowShadow";
 this.IsShowShadow]);
         this.IsShowShadow = s;
         var e = this.CachedComponents || this.K2_GetComponentsByClass(UE.ActorComponent.StaticClass());
@@ -346,7 +346,7 @@ this.IsShowShadow]);
             for (let i = 0; t = e.Num(); i < t; i++)
             {
                 var h = e.Get(i);
-                h && h instanceof UE.SkinnedMeshComponent && !(h instanceof UE.SkeletalMeshComponent) && (h.SetCastShadow(s), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Entity", 24, "SetShadowEnabled, SetCastShadow", ["Value", s])
+                h && h instanceof UE.SkinnedMeshComponent && !(h instanceof UE.SkeletalMeshComponent) && (h.SetCastShadow(s), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Entity", 25, "SetShadowEnabled, SetCastShadow", ["Value", s])
             }
     }
 }

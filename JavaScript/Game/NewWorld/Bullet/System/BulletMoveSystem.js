@@ -140,7 +140,7 @@ class BulletMoveSystem extends BulletSystemBase_1.BulletSystemBase
         {
             ParamType: 2,
             IsControl: !0
-        })) && e.EntityHandle?.Valid ? (t.SetTargetById(e.EntityHandle.Id), t.TargetActorComp) : void(Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, "找不到技能目标的主控角色", ["TeamItem", void 0 === e], ["TeamItemValid", e?.EntityHandle?.Valid])) : t.TargetActorComp
+        })) && e.EntityHandle?.Valid ? (t.SetTargetById(e.EntityHandle.Id), t.TargetActorComp) : void(Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 21, "找不到技能目标的主控角色", ["TeamItem", void 0 === e], ["TeamItemValid", e?.EntityHandle?.Valid])) : t.TargetActorComp
     }
     QWo(t)
     {
@@ -246,7 +246,7 @@ class BulletMoveSystem extends BulletSystemBase_1.BulletSystemBase
             if (u)
             {
                 var s = l.TrackParams[0];
-                n = (0 === l.TrackTarget || 10 === l.TrackTarget ? (n = BulletUtil_1.BulletUtil.GetCurrentRole(t))?.Valid ? BulletUtil_1.BulletUtil.AroundBulletAxisAndBeginVector(s, u, e.RoundOnceAxis, a, n, h ? void 0 : t.AttackerMoveComp.GravityUp) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, "围绕中心旋转子弹获取不到当前玩家控制的角色", ["Id", t.BulletRowName], ["Attacker", t.AttackerActorComp?.Owner?.GetName()]) : (n = this.KWo(t))?.Valid ? BulletUtil_1.BulletUtil.AroundBulletAxisAndBeginVector(s, u, e.RoundOnceAxis, a, n, h ? void 0 : t.AttackerMoveComp.GravityUp) : BulletUtil_1.BulletUtil.AroundBulletAxisAndBeginVector(s, u, e.RoundOnceAxis, a, void 0, h ? void 0 : t.AttackerMoveComp.GravityUp), e.AroundAngle += i, a.RotateAngleAxis(e.AroundAngle, e.RoundOnceAxis, _), _.MultiplyEqual(o), B.AdditionEqual(_), a.RotateAngleAxis(e.AroundAngle + 90, e.RoundOnceAxis, _), BulletPool_1.BulletPool.CreateRotator());
+                n = (0 === l.TrackTarget || 10 === l.TrackTarget ? (n = BulletUtil_1.BulletUtil.GetCurrentRole(t))?.Valid ? BulletUtil_1.BulletUtil.AroundBulletAxisAndBeginVector(s, u, e.RoundOnceAxis, a, n, h ? void 0 : t.AttackerMoveComp.GravityUp) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 21, "围绕中心旋转子弹获取不到当前玩家控制的角色", ["Id", t.BulletRowName], ["Attacker", t.AttackerActorComp?.Owner?.GetName()]) : (n = this.KWo(t))?.Valid ? BulletUtil_1.BulletUtil.AroundBulletAxisAndBeginVector(s, u, e.RoundOnceAxis, a, n, h ? void 0 : t.AttackerMoveComp.GravityUp) : BulletUtil_1.BulletUtil.AroundBulletAxisAndBeginVector(s, u, e.RoundOnceAxis, a, void 0, h ? void 0 : t.AttackerMoveComp.GravityUp), e.AroundAngle += i, a.RotateAngleAxis(e.AroundAngle, e.RoundOnceAxis, _), _.MultiplyEqual(o), B.AdditionEqual(_), a.RotateAngleAxis(e.AroundAngle + 90, e.RoundOnceAxis, _), BulletPool_1.BulletPool.CreateRotator());
                 MathUtils_1.MathUtils.LookRotationUpFirst(_, e.RoundOnceAxis, n);
                 t.SetActorRotation(n), BulletPool_1.BulletPool.RecycleRotator(n)
             }
@@ -309,7 +309,7 @@ class BulletMoveSystem extends BulletSystemBase_1.BulletSystemBase
                 e.BeginSpeedRotator.Vector(u), u.MultiplyEqual(o * this.mie)
         }
         u.MultiplyEqual(e.BulletSpeedRatio), e.BaseAdditiveAccelerate.IsZero() || (a = BulletPool_1.BulletPool.CreateVector(), e.V0.Multiply(this.mie, a); i = BulletPool_1.BulletPool.CreateVector(), e.AdditiveAccelerate.Multiply(.5 * this.mie * this.mie, i), a.AdditionEqual(i), u.AdditionEqual(a); _ = BulletPool_1.BulletPool.CreateVector(), e.AdditiveAccelerate.Multiply(this.mie, _), e.V0.AdditionEqual(_), BulletPool_1.BulletPool.RecycleVector(a), BulletPool_1.BulletPool.RecycleVector(i), BulletPool_1.BulletPool.RecycleVector(_)), e.BulletSpeedDir.FromUeVector(u);
-        this.JWo(t, u), BulletConstant_1.BulletConstant.OpenMoveLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Bullet", 20, "OnTickMove", ["Bullet", t.BulletRowName], ["finalDirMove", u], ["Location";
+        this.JWo(t, u), BulletConstant_1.BulletConstant.OpenMoveLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Bullet", 21, "OnTickMove", ["Bullet", t.BulletRowName], ["finalDirMove", u], ["Location";
 t.GetActorLocation()]), BulletPool_1.BulletPool.RecycleVector(u);
         this.zWo(t, e, l.TrackTarget)
     }
@@ -333,11 +333,11 @@ t.GetActorLocation()]), BulletPool_1.BulletPool.RecycleVector(u);
     OnChangeTargetRequest(t, e)
     {
         var l, o, r;
-        t.TargetIdLast !== e && (t.SetTargetById(e), ModelManager_1.ModelManager.GameModeModel.IsMulti) && !t.BulletInitParams.FromRemote && (1 !== t.BulletDataMain.Base.SyncType ? Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, "动态改变目标的子弹必须设置 基础设置.网络同步类型 为 网络同步子弹", ["BulletId", t.BulletRowName], ["Attacker", t.AttackerActorComp?.Owner?.GetName()]) : (l = ModelManager_1.ModelManager.BulletModel.GetBulletHandleById(t.BulletEntityId); o = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e), (r = Protocol_1.Aki.Protocol.Ce_.create()).Ajn = {
+        t.TargetIdLast !== e && (t.SetTargetById(e), ModelManager_1.ModelManager.GameModeModel.IsMulti) && !t.BulletInitParams.FromRemote && (1 !== t.BulletDataMain.Base.SyncType ? Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 21, "动态改变目标的子弹必须设置 基础设置.网络同步类型 为 网络同步子弹", ["BulletId", t.BulletRowName], ["Attacker", t.AttackerActorComp?.Owner?.GetName()]) : (l = ModelManager_1.ModelManager.BulletModel.GetBulletHandleById(t.BulletEntityId); o = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e), (r = Protocol_1.Aki.Protocol.Ce_.create()).Ajn = {
             K8n: void 0,
             uVn: l,
             CVn: MathUtils_1.MathUtils.NumberToLong(o)
-        }, CombatMessage_1.CombatNet.Send(29377, t.Attacker, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "修改子弹目标请求", ["新的目标id", e], ["CreatureId", o]); t.TargetIdLast = e))
+        }, CombatMessage_1.CombatNet.Send(20730, t.Attacker, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 21, "修改子弹目标请求", ["新的目标id", e], ["CreatureId", o]); t.TargetIdLast = e))
     }
 }(exports.BulletMoveSystem = BulletMoveSystem).gW = Stats_1.Stat.Create("BulletMoveTick");
 //# sourceMappingURL=BulletMoveSystem.js.map

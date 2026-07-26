@@ -48,14 +48,14 @@ class ScreenEffectModel extends ModelBase_1.ModelBase
         this.Wxu = void 0;
         this.Qxu = () =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 39, "ScreenEffectUiRoot被销毁");
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 40, "ScreenEffectUiRoot被销毁");
             this.Wxu?.K2_DetachFromActor();
             this.SetGeneralRootInited(!1)
         };
         this.Jjg = void 0;
         this.zjg = () =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 39, "CoverLoadingUiRoot被销毁");
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 40, "CoverLoadingUiRoot被销毁");
             this.Jjg?.K2_DetachFromActor();
             this.SetCoverLoadingRootInited(!1)
         }
@@ -79,12 +79,12 @@ class ScreenEffectModel extends ModelBase_1.ModelBase
         if (void 0 !== i?.EffectData)
         {
             i = ScreenEffectSystem_1.ScreenEffectSystem.GetInstance()?.Effects.Get(i.EffectData);
-            if (!(void 0 === i || !i.IsValid() || 3 === i.State)) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 100, "屏幕特效强制播放: 上次特效未结束", ["path", e], ["playerState", i.State]));
+            if (!(void 0 === i || !i.IsValid() || 3 === i.State)) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 101, "屏幕特效强制播放: 上次特效未结束", ["path", e], ["playerState", i.State]));
             this.EndScreenEffectByPath(e)
         }
         this.PlayScreenEffect(e, t)
     }
-    qrv(e)
+    vov(e)
     {
         if (0 !== e.PlayedPromises.length)
         {
@@ -114,7 +114,7 @@ class ScreenEffectModel extends ModelBase_1.ModelBase
                         return void(t.WaitingRootInit = !0)
                 }
                 Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 17, "开始播放镜头特效", ["path", i]), ScreenEffectSystem_1.ScreenEffectSystem.GetInstance().PlayScreenEffect(e);
-                this.qrv(t)
+                this.vov(t)
             }
         }, 102, e)
     }
@@ -151,7 +151,7 @@ class ScreenEffectModel extends ModelBase_1.ModelBase
     {
         for (const t of e.HandleIds) this.HandleMap.delete(t);
         e.HandleIds.clear();
-        this.qrv(e), e.EffectData && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 17, "停止镜头特效", ["path", e.Path]), ScreenEffectSystem_1.ScreenEffectSystem.GetInstance().EndScreenEffect(e.EffectData); e.EffectData = void 0), -1 !== e.LoadResId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(e.LoadResId); e.LoadResId = -1);
+        this.vov(e), e.EffectData && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 17, "停止镜头特效", ["path", e.Path]), ScreenEffectSystem_1.ScreenEffectSystem.GetInstance().EndScreenEffect(e.EffectData); e.EffectData = void 0), -1 !== e.LoadResId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(e.LoadResId); e.LoadResId = -1);
         e.Path = void 0;
         e.RootType = 0;
         e.WaitingRootInit = !1;
@@ -160,17 +160,17 @@ class ScreenEffectModel extends ModelBase_1.ModelBase
     SetFightRootInited(e)
     {
         if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 17, "设置战斗镜头特效根节点", ["isInit", e]); this.FightRootInited !== e && (this.FightRootInited = e))
-            for (const t of this.PathToHandleMap.values()) t.WaitingRootInit && 0 === t.RootType && (t.WaitingRootInit = !1, t.EffectData) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 17, "开始播放镜头特效", ["path", t.Path]), ScreenEffectSystem_1.ScreenEffectSystem.GetInstance().PlayScreenEffect(t.EffectData); this.qrv(t))
+            for (const t of this.PathToHandleMap.values()) t.WaitingRootInit && 0 === t.RootType && (t.WaitingRootInit = !1, t.EffectData) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 17, "开始播放镜头特效", ["path", t.Path]), ScreenEffectSystem_1.ScreenEffectSystem.GetInstance().PlayScreenEffect(t.EffectData); this.vov(t))
     }
     SetGeneralRootInited(e)
     {
-        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 39, "设置通用镜头特效根节点", ["isInit", e]); this.GeneralRootInited !== e && (this.GeneralRootInited = e))
-            for (const t of this.PathToHandleMap.values()) t.WaitingRootInit && 2 === t.RootType && (t.WaitingRootInit = !1, t.EffectData) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 17, "开始播放镜头特效", ["path", t.Path]), ScreenEffectSystem_1.ScreenEffectSystem.GetInstance().PlayScreenEffect(t.EffectData); this.qrv(t))
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 40, "设置通用镜头特效根节点", ["isInit", e]); this.GeneralRootInited !== e && (this.GeneralRootInited = e))
+            for (const t of this.PathToHandleMap.values()) t.WaitingRootInit && 2 === t.RootType && (t.WaitingRootInit = !1, t.EffectData) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 17, "开始播放镜头特效", ["path", t.Path]), ScreenEffectSystem_1.ScreenEffectSystem.GetInstance().PlayScreenEffect(t.EffectData); this.vov(t))
     }
     SetCoverLoadingRootInited(e)
     {
-        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 39, "设置通用镜头特效根节点", ["isInit", e]); this.CoverLoadingRootInited !== e && (this.CoverLoadingRootInited = e))
-            for (const t of this.PathToHandleMap.values()) t.WaitingRootInit && 3 === t.RootType && (t.WaitingRootInit = !1, t.EffectData) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 17, "开始播放镜头特效", ["path", t.Path]), ScreenEffectSystem_1.ScreenEffectSystem.GetInstance().PlayScreenEffect(t.EffectData); this.qrv(t))
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 40, "设置通用镜头特效根节点", ["isInit", e]); this.CoverLoadingRootInited !== e && (this.CoverLoadingRootInited = e))
+            for (const t of this.PathToHandleMap.values()) t.WaitingRootInit && 3 === t.RootType && (t.WaitingRootInit = !1, t.EffectData) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 17, "开始播放镜头特效", ["path", t.Path]), ScreenEffectSystem_1.ScreenEffectSystem.GetInstance().PlayScreenEffect(t.EffectData); this.vov(t))
     }
     GetHandle()
     {
@@ -186,7 +186,7 @@ class ScreenEffectModel extends ModelBase_1.ModelBase
         var e = (0, puerts_1.$ref)(void 0);
         t = ScreenEffectSystem_1.ScreenEffectSystem.GetInstance();
         i = UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.ScreenEffect);
-        t?.IsValid() && i && (t.GetScreenEffectGeneralRoot(e), (e = (0, puerts_1.$unref)(e)) ? e !== this.Wxu && (this.Wxu?.IsValid() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 39, "ScreenEffectUiRoot被替换"); this.Wxu.OnPreDestroyed.Remove(this.Qxu); this.Wxu?.K2_DetachFromActor(); this.SetGeneralRootInited(!1)); this.Wxu = e; this.Wxu.OnPreDestroyed.Add(this.Qxu); this.Wxu.K2_AttachRootComponentTo(i), UE.KuroStaticLibrary.SetActorPermanent(t, !0, !1), UE.KuroStaticLibrary.SetActorPermanent(e, !0, !1); this.SetGeneralRootInited(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 39, "ScreenEffectUiRoot获取失败"))
+        t?.IsValid() && i && (t.GetScreenEffectGeneralRoot(e), (e = (0, puerts_1.$unref)(e)) ? e !== this.Wxu && (this.Wxu?.IsValid() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 40, "ScreenEffectUiRoot被替换"); this.Wxu.OnPreDestroyed.Remove(this.Qxu); this.Wxu?.K2_DetachFromActor(); this.SetGeneralRootInited(!1)); this.Wxu = e; this.Wxu.OnPreDestroyed.Add(this.Qxu); this.Wxu.K2_AttachRootComponentTo(i), UE.KuroStaticLibrary.SetActorPermanent(t, !0, !1), UE.KuroStaticLibrary.SetActorPermanent(e, !0, !1); this.SetGeneralRootInited(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 40, "ScreenEffectUiRoot获取失败"))
     }
     GetIsGeneralScreenEffectActive()
     {
@@ -199,7 +199,7 @@ class ScreenEffectModel extends ModelBase_1.ModelBase
         var e = (0, puerts_1.$ref)(void 0);
         t = ScreenEffectSystem_1.ScreenEffectSystem.GetInstance();
         i = UiLayer_1.UiLayer.GetFloatUnit(UiLayerType_1.ELayerType.Loading, UiLayerType_1.SE_COVER_LOADING_VIEW_NODE_TYPE);
-        t?.IsValid() && i && (t.GetScreenEffectCoverLoadingRoot(e), (e = (0, puerts_1.$unref)(e)) ? e !== this.Jjg && (this.Jjg?.IsValid() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 39, "ScreenEffectUiRoot被替换"); this.Jjg.OnDestroyed.Remove(this.zjg); this.Jjg?.K2_DetachFromActor(); this.SetCoverLoadingRootInited(!1)); this.Jjg = e; this.Jjg.OnDestroyed.Add(this.zjg); this.Jjg.K2_AttachRootComponentTo(i), UE.KuroStaticLibrary.SetActorPermanent(t, !0, !1), UE.KuroStaticLibrary.SetActorPermanent(e, !0, !1); this.SetCoverLoadingRootInited(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 39, "CoverLoadingUiRoot获取失败"))
+        t?.IsValid() && i && (t.GetScreenEffectCoverLoadingRoot(e), (e = (0, puerts_1.$unref)(e)) ? e !== this.Jjg && (this.Jjg?.IsValid() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 40, "ScreenEffectUiRoot被替换"); this.Jjg.OnDestroyed.Remove(this.zjg); this.Jjg?.K2_DetachFromActor(); this.SetCoverLoadingRootInited(!1)); this.Jjg = e; this.Jjg.OnDestroyed.Add(this.zjg); this.Jjg.K2_AttachRootComponentTo(i), UE.KuroStaticLibrary.SetActorPermanent(t, !0, !1), UE.KuroStaticLibrary.SetActorPermanent(e, !0, !1); this.SetCoverLoadingRootInited(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 40, "CoverLoadingUiRoot获取失败"))
     }
 }
 exports.ScreenEffectModel = ScreenEffectModel;

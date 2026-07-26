@@ -120,8 +120,8 @@ let AnimalPerformComponent = AnimalPerformComponent_1 = class AnimalPerformCompo
     }
     OnStart()
     {
-        if (super.OnStart(); this.Hte = this.Entity.GetComponent(3), !this.Hte) return Log_1.Log.CheckError() && Log_1.Log.Error("Animal", 29, "[AnimalPerformComponent] 初始化失败 Actor Component Undefined"), !1;
-        if (this.AnimComp = this.Entity.GetComponent(192), !this.AnimComp) return Log_1.Log.CheckError() && Log_1.Log.Error("Animal", 29, "[AnimalPerformComponent] 初始化失败 Animation Component Undefined", ["CreatureDataId";
+        if (super.OnStart(); this.Hte = this.Entity.GetComponent(3), !this.Hte) return Log_1.Log.CheckError() && Log_1.Log.Error("Animal", 30, "[AnimalPerformComponent] 初始化失败 Actor Component Undefined"), !1;
+        if (this.AnimComp = this.Entity.GetComponent(192), !this.AnimComp) return Log_1.Log.CheckError() && Log_1.Log.Error("Animal", 30, "[AnimalPerformComponent] 初始化失败 Animation Component Undefined", ["CreatureDataId";
 this.Hte.CreatureData.GetCreatureDataId()], ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["PlayerId";
 this.Hte.CreatureData.GetPlayerId()]), !1;
@@ -136,17 +136,17 @@ this.Hte.CreatureData.GetPlayerId()]), !1;
             {
                 var s;
                 r = e.GetKey(t);
-                r.TagName.includes("动物.") ? (s = e.Get(r); this.tBr.set(r.TagId, s.ToAssetPathName())) : Log_1.Log.CheckError() && Log_1.Log.Error("Animal", 29, "[AnimalPerformComponent] 材质GameplayTag不符合规范", ["CreatureDataId";
+                r.TagName.includes("动物.") ? (s = e.Get(r); this.tBr.set(r.TagId, s.ToAssetPathName())) : Log_1.Log.CheckError() && Log_1.Log.Error("Animal", 30, "[AnimalPerformComponent] 材质GameplayTag不符合规范", ["CreatureDataId";
 this.Hte.CreatureData.GetCreatureDataId()], ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["PlayerId";
 this.Hte.CreatureData.GetPlayerId()])
             }
         }
-        if (this.jBr = this.Entity.GetComponent(134), !this.jBr) return Log_1.Log.CheckError() && Log_1.Log.Error("Animal", 29, "[AnimalPerformComponent] 初始化失败 Perception Component Undefined", ["CreatureDataId";
+        if (this.jBr = this.Entity.GetComponent(134), !this.jBr) return Log_1.Log.CheckError() && Log_1.Log.Error("Animal", 30, "[AnimalPerformComponent] 初始化失败 Perception Component Undefined", ["CreatureDataId";
 this.Hte.CreatureData.GetCreatureDataId()], ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["PlayerId";
 this.Hte.CreatureData.GetPlayerId()]), !1;
-        if (this.jBr.SetSightRange(DEFAULT_SIGHT_RANGE); this.WBr = this.Entity.GetComponent(222), !this.WBr) return Log_1.Log.CheckError() && Log_1.Log.Error("Animal", 29, "[AnimalPerformComponent] 初始化失败 GameplayTag Component Undefined", ["CreatureDataId";
+        if (this.jBr.SetSightRange(DEFAULT_SIGHT_RANGE); this.WBr = this.Entity.GetComponent(222), !this.WBr) return Log_1.Log.CheckError() && Log_1.Log.Error("Animal", 30, "[AnimalPerformComponent] 初始化失败 GameplayTag Component Undefined", ["CreatureDataId";
 this.Hte.CreatureData.GetCreatureDataId()], ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["PlayerId";
 this.Hte.CreatureData.GetPlayerId()]), !1;
@@ -205,7 +205,7 @@ this.Hte.CreatureData.GetPlayerId()]), !1;
     SetUiOpenPerformance(t, e)
     {
         var i = this.Entity.GetComponent(16);
-        6 === i.CurrentState() ? Log_1.Log.CheckError() && Log_1.Log.Error("Animal", 29, "开启系统UI失败，系统UI已开启", ["ConfigID";
+        6 === i.CurrentState() ? Log_1.Log.CheckError() && Log_1.Log.Error("Animal", 30, "开启系统UI失败，系统UI已开启", ["ConfigID";
 this.Hte.CreatureData.GetPbDataId()], ["已开启系统UI", t]) : (i.GetState(7).SystemUiViewName = t, i.SwitchState(7))
     }
     InitFeedingAnimalConfig(t, e)

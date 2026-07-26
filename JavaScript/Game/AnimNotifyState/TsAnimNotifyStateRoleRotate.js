@@ -3,13 +3,13 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-Rotator_1 = require("../../Core/Utils/Math/Rotator");
+const Rotator_1 = require("../../Core/Utils/Math/Rotator");
 MathUtils_1 = require("../../Core/Utils/MathUtils");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 CharacterUnifiedStateTypes_1 = require("../NewWorld/Character/Common/Component/Abilities/CharacterUnifiedStateTypes");
 GravityUtils_1 = require("../Utils/GravityUtils");
-class TsAnimNotifyStateRoleRotate extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateRoleRotate extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -23,6 +23,7 @@ class TsAnimNotifyStateRoleRotate extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
+        super.Constructor();
         this.TmpRotator = void 0
     }
     K2_NotifyBegin(t, i, e)

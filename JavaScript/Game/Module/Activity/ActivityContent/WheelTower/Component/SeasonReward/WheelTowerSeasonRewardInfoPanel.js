@@ -24,15 +24,15 @@ class WheelTowerSeasonRewardInfoPanel extends UiPanelBase_1.UiPanelBase
         this.jEC = void 0;
         this.qsi = void 0;
         this.Yep = 0;
-        this.Msv = 0;
+        this.jav = 0;
         this.Kei = 0;
         this.B5e = () =>
         {
             var e;
-            this.qsi && (0 < this.Yep ? (this.Kyv(0, 0; this.Yep), ControllerHolder_1.ControllerHolder.MotorcycleDiyController.OpenMotorGeneralPreviewView(this.Yep)) : 0 < this.Msv ? ((e = new WeaponTrialData_1.WeaponTrialData).SetTrialId(this.Msv); e = {
+            this.qsi && (0 < this.Yep ? (this.NPv(0, 0; this.Yep), ControllerHolder_1.ControllerHolder.MotorcycleDiyController.OpenMotorGeneralPreviewView(this.Yep)) : 0 < this.jav ? ((e = new WeaponTrialData_1.WeaponTrialData).SetTrialId(this.jav); e = {
                 WeaponDataList: [e],
                 SelectedIndex: 0
-            }; this.Kyv(0, 0; this.Msv), UiManager_1.UiManager.OpenView("WeaponPreviewView", e)) : (e = this.qsi[0].ItemId; this.Kyv(0, e, 0), ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e)))
+            }; this.NPv(0, 0; this.jav), UiManager_1.UiManager.OpenView("WeaponPreviewView", e)) : (e = this.qsi[0].ItemId; this.NPv(0, e, 0), ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(e)))
         };
         this.qLn = () =>
         {
@@ -73,12 +73,12 @@ this.GLn]]
     bl(e)
     {
         var i = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(e.DropId)[0];
-        i = (this.jEC.Refresh(i); this.qsi = i; this.Yep = e.MotorPreviewId; this.Msv = e.WeaponPreviewId, ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(i[0].ItemId));
+        i = (this.jEC.Refresh(i, e.PreviewIcon); this.qsi = i; this.Yep = e.MotorPreviewId; this.jav = e.WeaponPreviewId, ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(i[0].ItemId));
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "WheelTower_SeasonScore_TotalScoreGet", e.Score);
         this.GetButton(3).RootUIComp.SetUIActive(0 < this.Kei);
         this.GetButton(4).RootUIComp.SetUIActive(this.Kei < this.ypt.length - 1)
     }
-    Kyv(e = 0; i = 0; t = 0)
+    NPv(e = 0; i = 0; t = 0)
     {
         var s = new LogReportDefine_1.NewTowerRewardPreviewEvent;
         s.i_goods_id = e;

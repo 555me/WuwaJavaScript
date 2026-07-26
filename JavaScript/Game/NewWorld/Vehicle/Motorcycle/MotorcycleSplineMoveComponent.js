@@ -64,7 +64,7 @@ let MotorcycleSplineMoveComponent = class MotorcycleSplineMoveComponent extends 
     constructor()
     {
         super(...arguments);
-        this.lFp = Stats_1.Stat.Create("MotorcycleSplineMoveComponent Tick");
+        this.rFp = Stats_1.Stat.Create("MotorcycleSplineMoveComponent Tick");
         this.QuatDelta = Quat_1.Quat.Create();
         this.MoveDelta = Vector_1.Vector.Create();
         this.AutopilotBrakingInternal = !1;
@@ -195,16 +195,16 @@ this.TmpVector]); this.TmpVector.X = MathUtils_1.MathUtils.Clamp(this.TmpVector.
     }
     UpdateSplineLocationAndDirection()
     {
-        this.lFp.Start();
+        this.rFp.Start();
         this.Using3d = 5 === this.ActorComp.VehicleMoveComp.GetMotorSubState();
         var t = this.CurrentSplineMoveParams.Spline;
         i = this.CurrentSplineMoveParams.MaxOffsetDist;
         i = MathUtils_1.MathUtils.Clamp(2 * i, PARTITION_SEARCH_RADIUS_MIN, PARTITION_SEARCH_RADIUS_MAX);
         s = t.GetNumberOfSplinePoints() - 1;
         h = void 0 !== this.CurrentSplineMoveParams.AutopilotRoute && this.LastTimeKey !== BaseSplineMoveComponent_1.INVALID_TIME_KEY && 5 <= s;
-        let e = h ? this.UX0(t, s) : this._Fp(t, i);
-        e < 0 && (e = this._Fp(t, PARTITION_SEARCH_RADIUS_MAX));
-        this.IsDebug && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 104, "MotorSplineMove Update (Partition)", ["timeKey", e], ["UseRangeSearch", h]);
+        let e = h ? this.yY0(t, s) : this.oFp(t, i);
+        e < 0 && (e = this.oFp(t, PARTITION_SEARCH_RADIUS_MAX));
+        this.IsDebug && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 105, "MotorSplineMove Update (Partition)", ["timeKey", e], ["UseRangeSearch", h]);
         this.SplineTimeKey = e;
         this.SplineLocation.FromUeVector(t.D_GetLocationAtSplineInputKey(e, 1));
         this.SplineDirection.DeepCopy(t.GetDirectionAtSplineInputKey(e, 1));
@@ -215,9 +215,9 @@ this.TmpVector]); this.TmpVector.X = MathUtils_1.MathUtils.Clamp(this.TmpVector.
         this.IsPositiveMoving ? this.TmpVector1.DeepCopy(this.SplineDirection) : this.SplineDirection.UnaryNegation(this.TmpVector1);
         this.Using3d ? MathUtils_1.MathUtils.LookRotationForwardFirst(this.TmpVector1; this.TmpVector; this.SplineQuat) : MathUtils_1.MathUtils.LookRotationUpFirst(this.TmpVector1; this.TmpVector; this.SplineQuat);
         this.CurrentSplineMoveParams.UpdateParamsByTimeKey(this.SplineTimeKey);
-        this.lFp.Stop()
+        this.rFp.Stop()
     }
-    UX0(t, i)
+    yY0(t, i)
     {
         let s = 0;
         h = this.LastTimeKey;
@@ -226,7 +226,7 @@ this.TmpVector]); this.TmpVector.X = MathUtils_1.MathUtils.Clamp(this.TmpVector.
         return e = this.IsPositiveMoving ? (h = this.LastTimeKey - 1; this.LastTimeKey + 3) : (h = this.LastTimeKey - 3; this.LastTimeKey + 1);
         s = t.IsClosedLoop() ? h < 0 ? (o = t.D_FindInputKeyClosestToWorldLocationInRange(this.ActorComp.ActorLocation, h + i, i); _ = t.D_FindInputKeyClosestToWorldLocationInRange(this.ActorComp.ActorLocation, 0, e); this.TmpVector.FromUeVector(t.D_GetLocationAtSplineInputKey(o, 1)); this.TmpVector1.FromUeVector(t.D_GetLocationAtSplineInputKey(_, 1)), Vector_1.Vector.DistSquared(this.ActorComp.ActorLocationProxy; this.TmpVector) < Vector_1.Vector.DistSquared(this.ActorComp.ActorLocationProxy; this.TmpVector1) ? o : _) : e > i ? (o = t.D_FindInputKeyClosestToWorldLocationInRange(this.ActorComp.ActorLocation, 0, e - i); _ = t.D_FindInputKeyClosestToWorldLocationInRange(this.ActorComp.ActorLocation, h, i); this.TmpVector.FromUeVector(t.D_GetLocationAtSplineInputKey(o, 1)); this.TmpVector1.FromUeVector(t.D_GetLocationAtSplineInputKey(_, 1)), Vector_1.Vector.DistSquared(this.ActorComp.ActorLocationProxy; this.TmpVector) < Vector_1.Vector.DistSquared(this.ActorComp.ActorLocationProxy; this.TmpVector1) ? o : _) : t.D_FindInputKeyClosestToWorldLocationInRange(this.ActorComp.ActorLocation, h, e) : t.D_FindInputKeyClosestToWorldLocationInRange(this.ActorComp.ActorLocation, h, e)
     }
-    _Fp(t, i)
+    oFp(t, i)
     {
         return this.CurrentSplineMoveParams.UseSplineGravity || this.Using3d ? t.D_FindInputKeyClosestToWorldLocationByPartition(this.ActorComp.ActorLocationProxy.ToUeVector(), i) : t.D_FindInputKeyClosestToWorldLocationByPartitionInGravity(this.ActorComp.ActorLocationProxy.ToUeVector(); this.ActorComp.ActorGravityDirectProxy.ToUeVectorOld(), i; this.CurrentSplineMoveParams.LayerVerticalLimit)
     }

@@ -10,26 +10,26 @@ class BattleUiSpecialRoleDataLuoSeLa extends BattleUiSpecialRoleDataBase_1.Battl
     constructor()
     {
         super(...arguments);
-        this.Wgv = !1;
-        this.Kgv = !1;
-        this.Qgv = (t, e) =>
+        this.Nyv = !1;
+        this.Vyv = !1;
+        this.Hyv = (t, e) =>
         {
-            this.Wgv = e;
-            this.Xgv()
+            this.Nyv = e;
+            this.jyv()
         };
-        this.Ygv = (t, e) =>
+        this.$yv = (t, e) =>
         {
-            this.Kgv = e;
-            this.Xgv()
+            this.Vyv = e;
+            this.jyv()
         }
     }
     OnInit()
     {
-        this.RoleData && (this.RoleData.CheckEnergyTag = !0; this.RoleData.ListenForTagSignificantChanged(293327046; this.Qgv, !0); this.RoleData.ListenForTagSignificantChanged(293749884; this.Ygv, !0))
+        this.RoleData && (this.RoleData.CheckEnergyTag = !0; this.RoleData.ListenForTagSignificantChanged(293327046; this.Hyv, !0); this.RoleData.ListenForTagSignificantChanged(293749884; this.$yv, !0))
     }
-    Xgv()
+    jyv()
     {
-        this.RoleData.SetHasEnergyTag(this.Wgv && !this.Kgv)
+        this.RoleData.SetHasEnergyTag(this.Nyv && !this.Vyv)
     }
 }
 exports.BattleUiSpecialRoleDataLuoSeLa = BattleUiSpecialRoleDataLuoSeLa;

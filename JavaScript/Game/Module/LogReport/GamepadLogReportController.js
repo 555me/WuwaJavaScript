@@ -23,19 +23,19 @@ class GamepadLogReportController extends UiControllerBase_1.UiControllerBase
 {
     static OnAddEvents()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LocalStorageInitPlayerId, GamepadLogReportController.ztl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerMainTypeChange, GamepadLogReportController.Etl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange, GamepadLogReportController.IEv)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LocalStorageInitPlayerId, GamepadLogReportController.ztl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerMainTypeChange, GamepadLogReportController.Etl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange, GamepadLogReportController.eBv)
     }
     static OnRemoveEvents()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LocalStorageInitPlayerId, GamepadLogReportController.ztl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerMainTypeChange, GamepadLogReportController.Etl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, GamepadLogReportController.IEv)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LocalStorageInitPlayerId, GamepadLogReportController.ztl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerMainTypeChange, GamepadLogReportController.Etl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange, GamepadLogReportController.eBv)
     }
     static OnClear()
     {
-        return Info_1.Info.IsInGamepad() && GamepadLogReportController.Ijr && GamepadLogReportController.TEv(), GamepadLogReportController.REv();
+        return Info_1.Info.IsInGamepad() && GamepadLogReportController.Ijr && GamepadLogReportController.tBv(), GamepadLogReportController.iBv();
         GamepadLogReportController.Ijr = !1;
-        GamepadLogReportController.LEv = "";
+        GamepadLogReportController.rBv = "";
         GamepadLogReportController.Hvi = 0;
-        GamepadLogReportController.wEv = new Map, !0
+        GamepadLogReportController.oBv = new Map, !0
     }
     static til()
     {
@@ -49,70 +49,70 @@ class GamepadLogReportController extends UiControllerBase_1.UiControllerBase
     static iil()
     {
         GamepadLogReportController.Ijr = !0;
-        GamepadLogReportController.LEv = "";
-        GamepadLogReportController.wEv = new Map, GamepadLogReportController.bEv(), Info_1.Info.IsInGamepad() && GamepadLogReportController.ril()
+        GamepadLogReportController.rBv = "";
+        GamepadLogReportController.oBv = new Map, GamepadLogReportController.nBv(), Info_1.Info.IsInGamepad() && GamepadLogReportController.ril()
     }
     static ril()
     {
-        var e = GamepadLogReportController.PEv();
-        GamepadLogReportController.LEv = e;
-        GamepadLogReportController.Hvi = TimeUtil_1.TimeUtil.GetServerTimeStamp(), GamepadLogReportController.AEv(e).Count += 1, GamepadLogReportController.bEv(), GamepadLogReportController.UEv()
+        var e = GamepadLogReportController.sBv();
+        GamepadLogReportController.rBv = e;
+        GamepadLogReportController.Hvi = TimeUtil_1.TimeUtil.GetServerTimeStamp(), GamepadLogReportController.aBv(e).Count += 1, GamepadLogReportController.nBv(), GamepadLogReportController.hBv()
     }
     static Jtl()
     {
-        GamepadLogReportController.TEv();
-        GamepadLogReportController.LEv = "", GamepadLogReportController.REv()
+        GamepadLogReportController.tBv();
+        GamepadLogReportController.rBv = "", GamepadLogReportController.iBv()
     }
-    static TEv()
+    static tBv()
     {
         var e;
-        GamepadLogReportController.LEv && (e = TimeUtil_1.TimeUtil.GetServerTimeStamp(), GamepadLogReportController.AEv(GamepadLogReportController.LEv).Time += e - GamepadLogReportController.Hvi; GamepadLogReportController.Hvi = e, GamepadLogReportController.bEv())
+        GamepadLogReportController.rBv && (e = TimeUtil_1.TimeUtil.GetServerTimeStamp(), GamepadLogReportController.aBv(GamepadLogReportController.rBv).Time += e - GamepadLogReportController.Hvi; GamepadLogReportController.Hvi = e, GamepadLogReportController.nBv())
     }
-    static UEv()
+    static hBv()
     {
-        GamepadLogReportController.DEv || (GamepadLogReportController.DEv = TimerSystem_1.RealTimeTimerSystem.Forever(GamepadLogReportController.xEv, HEARTBEAT_INTERVAL, 1, void 0, "GamepadUsageHeartbeat"))
+        GamepadLogReportController.lBv || (GamepadLogReportController.lBv = TimerSystem_1.RealTimeTimerSystem.Forever(GamepadLogReportController._Bv, HEARTBEAT_INTERVAL, 1, void 0, "GamepadUsageHeartbeat"))
     }
-    static REv()
+    static iBv()
     {
-        GamepadLogReportController.DEv && (TimerSystem_1.RealTimeTimerSystem.Remove(GamepadLogReportController.DEv); GamepadLogReportController.DEv = void 0)
+        GamepadLogReportController.lBv && (TimerSystem_1.RealTimeTimerSystem.Remove(GamepadLogReportController.lBv); GamepadLogReportController.lBv = void 0)
     }
-    static AEv(e)
+    static aBv(e)
     {
-        let o = GamepadLogReportController.wEv.get(e);
+        let o = GamepadLogReportController.oBv.get(e);
         return o || (o = {
             Count: 0,
             Time: 0
-        }, GamepadLogReportController.wEv.set(e, o)), o
+        }, GamepadLogReportController.oBv.set(e, o)), o
     }
-    static bEv()
+    static nBv()
     {
-        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GamepadUsageRecord, GamepadLogReportController.wEv), Log_1.Log.CheckInfo() && Log_1.Log.Info("LogReport", 108, "手柄埋点记录", ["UsageMap", GamepadLogReportController.wEv])
+        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GamepadUsageRecord, GamepadLogReportController.oBv), Log_1.Log.CheckInfo() && Log_1.Log.Info("LogReport", 109, "手柄埋点记录", ["UsageMap", GamepadLogReportController.oBv])
     }
-    static PEv()
+    static sBv()
     {
         var e = UE.KismetSystemLibrary.GetCurrentActiveGamepadName();
         return e && "None" !== e ? e : "Unknown"
     }
 }
 exports.GamepadLogReportController = GamepadLogReportController, (_a = GamepadLogReportController).Ijr = !1;
-GamepadLogReportController.LEv = "";
+GamepadLogReportController.rBv = "";
 GamepadLogReportController.Hvi = 0;
-GamepadLogReportController.wEv = new Map;
-GamepadLogReportController.DEv = void 0;
+GamepadLogReportController.oBv = new Map;
+GamepadLogReportController.lBv = void 0;
 GamepadLogReportController.Etl = (e, o) =>
 {
     !GamepadLogReportController.Ijr || 2 !== e && 2 !== o || (2 === o ? GamepadLogReportController.ril() : 2 === e && GamepadLogReportController.Jtl())
 };
-GamepadLogReportController.IEv = (e, o) =>
+GamepadLogReportController.eBv = (e, o) =>
 {
-    GamepadLogReportController.Ijr && 2 === InfoDefine_1.inputControllerMainTypeMap[e] && 2 === InfoDefine_1.inputControllerMainTypeMap[o] && (GamepadLogReportController.TEv(), GamepadLogReportController.ril())
+    GamepadLogReportController.Ijr && 2 === InfoDefine_1.inputControllerMainTypeMap[e] && 2 === InfoDefine_1.inputControllerMainTypeMap[o] && (GamepadLogReportController.tBv(), GamepadLogReportController.ril())
 };
 GamepadLogReportController.ztl = () =>
 {
     GamepadLogReportController.til(), GamepadLogReportController.iil()
 };
-GamepadLogReportController.xEv = () =>
+GamepadLogReportController._Bv = () =>
 {
-    _a.TEv()
+    _a.tBv()
 };
 //# sourceMappingURL=GamepadLogReportController.js.map

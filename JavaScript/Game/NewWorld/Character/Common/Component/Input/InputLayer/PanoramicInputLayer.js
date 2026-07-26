@@ -14,11 +14,11 @@ class PanoramicInputLayer extends InputLayer_1.InputLayer
     {}
     GetLayerType()
     {
-        return 10
+        return 11
     }
     HandleRelease(e, n)
     {
-        if (e === InputEnums_1.EInputAction.锁定目标) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 45, "[环视] HandleRelease1 锁定目标 HandleRelease");
+        if (e === InputEnums_1.EInputAction.锁定目标) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 46, "[环视] HandleRelease1 锁定目标 HandleRelease");
         PanoramicInputLayer.GetSwallowCommand()
     }
     HandlePress(e, n)
@@ -33,7 +33,7 @@ class PanoramicInputLayer extends InputLayer_1.InputLayer
     CheckBlockDispatchEvent(e)
     {
         let n = !1;
-        return e === InputEnums_1.EInputAction.锁定目标 && (n = !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 45, "[环视] 忽略DispatchEvent事件", ["action", e]), n
+        return e === InputEnums_1.EInputAction.锁定目标 && (n = !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Panoramic", 46, "[环视] 忽略DispatchEvent事件", ["action", e]), n
     }
 }
 exports.PanoramicInputLayer = PanoramicInputLayer;

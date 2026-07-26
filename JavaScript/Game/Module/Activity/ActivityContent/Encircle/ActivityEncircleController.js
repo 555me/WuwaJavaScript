@@ -28,11 +28,11 @@ class ActivityEncircleController extends ActivityControllerBase_1.ActivityContro
     {}
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(19895; this.kTg)
+        Net_1.Net.Register(20759; this.kTg)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(19895)
+        Net_1.Net.UnRegister(20759)
     }
     OnGetActivityResource(e)
     {
@@ -81,16 +81,16 @@ class ActivityEncircleController extends ActivityControllerBase_1.ActivityContro
     }
     static SendCompleteRequest(e, r)
     {
-        Net_1.Net.Call(19393, e; e =>
+        Net_1.Net.Call(16089, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21250), r())
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15438), r())
         })
     }
     static SendEnterRequest(e, r)
     {
-        Net_1.Net.Call(18133, e; e =>
+        Net_1.Net.Call(23683, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21250), r())
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15438), r())
         })
     }
     OnGetIsOpeningActivityRelativeView()

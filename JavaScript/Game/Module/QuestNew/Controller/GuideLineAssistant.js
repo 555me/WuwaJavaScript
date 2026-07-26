@@ -54,8 +54,8 @@ class GuideLineAssistant extends ControllerAssistantBase_1.ControllerAssistantBa
     constructor(t)
     {
         super();
-        this.tnv = [];
-        this.inv = 0;
+        this.Ynv = [];
+        this.znv = 0;
         this._ro = void 0;
         this.uro = void 0;
         this.UYt = [];
@@ -77,7 +77,7 @@ class GuideLineAssistant extends ControllerAssistantBase_1.ControllerAssistantBa
         };
         this.$Ct = t =>
         {
-            this.tnv.includes(t) && (this.inv = t, ModelManager_1.ModelManager.GeneralLogicTreeModel.UpdateGuideLineStartShowTime(); this.CheckCanShowGuideLine()) && this.yro()
+            this.Ynv.includes(t) && (this.znv = t, ModelManager_1.ModelManager.GeneralLogicTreeModel.UpdateGuideLineStartShowTime(); this.CheckCanShowGuideLine()) && this.yro()
         };
         this.DQt = (t, e, i) =>
         {
@@ -104,8 +104,8 @@ class GuideLineAssistant extends ControllerAssistantBase_1.ControllerAssistantBa
             this.UYt.shift();
             this.QZe = void 0
         };
-        this.tnv = t;
-        this.inv = this.tnv[0] ?? 0
+        this.Ynv = t;
+        this.znv = this.Ynv[0] ?? 0
     }
     OnInit()
     {}
@@ -203,7 +203,7 @@ class GuideLineAssistant extends ControllerAssistantBase_1.ControllerAssistantBa
             }
             else this.Lro()
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "GuideLineAssistant:UE.BP_Fx_WayFinding_C还未加载")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "GuideLineAssistant:UE.BP_Fx_WayFinding_C还未加载")
     }
     xro(i, e, s)
     {
@@ -253,7 +253,7 @@ class GuideLineAssistant extends ControllerAssistantBase_1.ControllerAssistantBa
     {
         return this.Ero !== t && (this.Ero = t, !0)
     }
-    lzs(t = this.inv)
+    lzs(t = this.znv)
     {
         let e = void 0;
         switch (t)

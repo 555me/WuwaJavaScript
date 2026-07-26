@@ -473,7 +473,12 @@ exports.ELocalStorageDeviceKey = exports.ELocalStoragePlayerKey = exports.ELocal
         e[e.RoguelikeShopItemChecked = 267] = "RoguelikeShopItemChecked";
         e[e.SheriffHideCompletedMarkItem = 268] = "SheriffHideCompletedMarkItem";
         e[e.SubPackageRecommendConfirmShown = 269] = "SubPackageRecommendConfirmShown";
-        e[e.RoleLangCustomRecord = 270] = "RoleLangCustomRecord"
+        e[e.RoleLangCustomRecord = 270] = "RoleLangCustomRecord";
+        e[e.RoverRogueLastPassRoleType = 271] = "RoverRogueLastPassRoleType";
+        e[e.UseFormation3DView = 272] = "UseFormation3DView";
+        e[e.RoverRogueSeenUnlockedInsIds = 273] = "RoverRogueSeenUnlockedInsIds";
+        e[e.RoverRogueSeenUnlockedBlessIds = 274] = "RoverRogueSeenUnlockedBlessIds";
+        e[e.RoverRogueSeenUnlockedLootIds = 275] = "RoverRogueSeenUnlockedLootIds"
     }(ELocalStoragePlayerKey = exports.ELocalStoragePlayerKey || (exports.ELocalStoragePlayerKey = {})),
     function (e)
     {

@@ -16,20 +16,20 @@ class FlowActionAwakeEntity extends FlowActionServerAction_1.FlowActionServerAct
     {
         super(...arguments);
         this.Task = void 0;
-        this.Bu0 = void 0;
+        this.Vu0 = void 0;
         this.W$i = t =>
         {
-            if (this.Task = void 0, t || ControllerHolder_1.ControllerHolder.FlowController.LogError("加载实体失败"); this.Bu0)
+            if (this.Task = void 0, t || ControllerHolder_1.ControllerHolder.FlowController.LogError("加载实体失败"); this.Vu0)
             {
                 var o = new Array;
-                for (const e of this.Bu0)
+                for (const e of this.Vu0)
                 {
                     var i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
                     i ? ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(i.Entity, !0, "FlowActionAwakeEntity.OnEntityReady") : o.push(e)
                 }
                 0 < o.length && ControllerHolder_1.ControllerHolder.FlowController.LogError("AwakeEntity失败的实体列表", ["pbDataIds", o])
             }
-            this.Bu0 = void 0;
+            this.Vu0 = void 0;
             this.RecordAction();
             this.FinishExecute(!0)
         }
@@ -44,7 +44,7 @@ class FlowActionAwakeEntity extends FlowActionServerAction_1.FlowActionServerAct
             {
                 let t = !1;
                 var i = [];
-                for (const e of o.EntityIds) FlowActionUtils_1.FlowActionUtils.CheckEntityInAoi(e) ? i.push(e) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "剧情中唤醒实体过远，请检查配置", ["pbDataId", e], ["flow";
+                for (const e of o.EntityIds) FlowActionUtils_1.FlowActionUtils.CheckEntityInAoi(e) ? i.push(e) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "剧情中唤醒实体过远，请检查配置", ["pbDataId", e], ["flow";
 this.Context.FormatId], ["id";
 this.ActionInfo.ActionId]); t = !0);
                 if (t) return this.RequestServerAction(!1), i.length <= 0 ? void this.FinishExecute(!0) : void this.Frd(i);
@@ -59,7 +59,7 @@ this.ActionInfo.ActionId]); t = !0);
         if (t)
         {
             for (const o of t) ControllerHolder_1.ControllerHolder.CreatureController.RecoverDensityEntity(o, "Plot");
-            this.Bu0 = t;
+            this.Vu0 = t;
             this.Task = WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId("FlowActionAwakeEntity.OnExecute", t; this.W$i, FlowActionUtils_1.WAIT_ENTITY_TIME, !1)
         }
     }
@@ -71,7 +71,7 @@ this.ActionInfo.ActionId]); t = !0);
     {
         this.Task?.Cancel();
         this.Task = void 0;
-        this.Bu0 = void 0;
+        this.Vu0 = void 0;
         this.FinishExecute(!0)
     }
     OnRollback(t, o)

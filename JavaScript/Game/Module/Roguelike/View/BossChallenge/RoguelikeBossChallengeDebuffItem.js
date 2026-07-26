@@ -17,7 +17,7 @@ class RoguelikeBossChallengeDebuffItem extends GridProxyAbstract_1.GridProxyAbst
         super(...arguments);
         this.CurrentData = void 0;
         this.$pt = void 0;
-        this.Lg0 = () =>
+        this.xg0 = () =>
         {
             this.CurrentData && UiManager_1.UiManager.OpenView("RoguelikeBossChallengeBuffDetailView", [this.CurrentData.BossId;
 this.CurrentData.Id])
@@ -27,7 +27,7 @@ this.CurrentData.Id])
     {
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIText], [4, UE.UIItem], [5, UE.UIButtonComponent], [6, UE.UIItem]];
         this.BtnBindInfo = [[5;
-this.Lg0]]
+this.xg0]]
     }
     OnStart()
     {

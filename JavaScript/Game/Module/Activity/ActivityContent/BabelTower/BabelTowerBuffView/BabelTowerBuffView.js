@@ -60,7 +60,7 @@ this.AMo]]
     {
         this.Pe = this.OpenParam;
         this.Pe ? (this.GetButton(1)?.RootUIComp.SetUIActive(!1); this.lqe = new PopupCaptionItem_1.PopupCaptionItem; this.Ept = new BabelTowerBuffDetailItem_1.BabelTowerBuffDetailItem, await Promise.all([this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
-this.Ept.CreateThenShowByActorAsync(this.GetItem(8).GetOwner())]); this.lqe.SetCloseCallBack(this.AMo); this.e_c = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(4); this.GetItem(5).GetOwner(); this.gDo, !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 43, "Data为空")
+this.Ept.CreateThenShowByActorAsync(this.GetItem(8).GetOwner())]); this.lqe.SetCloseCallBack(this.AMo); this.e_c = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(4); this.GetItem(5).GetOwner(); this.gDo, !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 44, "Data为空")
     }
     OnBeforeShow()
     {

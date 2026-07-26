@@ -56,12 +56,12 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase
         for (const _ of e)
         {
             var s = t.MapBlockIdToPackName.get(_);
-            s ? a.add(s) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("QuestResource", 70, `地块${_}没有配置资源包`)
+            s ? a.add(s) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("QuestResource", 71, `地块${_}没有配置资源包`)
         }
         for (const i of a)
         {
             var n = r.get(i);
-            n ? o.push(n) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("QuestResource", 70, `资源包${i}不存在`)
+            n ? o.push(n) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("QuestResource", 71, `资源包${i}不存在`)
         }
         return o
     }
@@ -82,12 +82,12 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase
     }
     static PushCurBlock(e, t)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, `推送当前地块:${e} 原因:` + t);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 71, `推送当前地块:${e} 原因:` + t);
         t = Protocol_1.Aki.Protocol.nGf.create(
         {
             sGf: e
         });
-        Net_1.Net.Send(16548, t)
+        Net_1.Net.Send(29426, t)
     }
     static GetMapBlockFromPosition(e, t)
     {
@@ -97,7 +97,7 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase
     {
         var t, o;
         r = ResPackageInfo_1.ResPackageInfo.OptionalDownLoadInfo.get(e);
-        return r ? ([, , , , , , t, o] = r.AnalyzeRequireFiles(), [r.IsCompleteUpdate(), o, t]) : (Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 70, `资源包${e}不存在`), [!0, BigInt(0), BigInt(0)])
+        return r ? ([, , , , , , t, o] = r.AnalyzeRequireFiles(), [r.IsCompleteUpdate(), o, t]) : (Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 71, `资源包${e}不存在`), [!0, BigInt(0), BigInt(0)])
     }
     static GetUnneededResourceSize(e)
     {
@@ -107,7 +107,7 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase
     static DeleteUnneededResource(e)
     {
         var [e, t] = this.GetUnneededResourceSize(e);
-        0n < e && (ResourceUpdateManager_1.ResourceDiffUpdaterManager.VideoModule.DeleteByVideoIds(t), Log_1.Log.CheckInfo()) && Log_1.Log.Info("QuestResource", 70, "删除不需要的资源包,释放空间:" + e)
+        0n < e && (ResourceUpdateManager_1.ResourceDiffUpdaterManager.VideoModule.DeleteByVideoIds(t), Log_1.Log.CheckInfo()) && Log_1.Log.Info("QuestResource", 71, "删除不需要的资源包,释放空间:" + e)
     }
     static GetQuestRefRes(e)
     {
@@ -116,7 +116,7 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase
     static GetMp4ResourceDownloadStatus(e)
     {
         var t = VideoResUpdate_1.VideoResUpdate.GetVideoResPakByVideoIds([e]);
-        return t.length <= 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 70, `视频资源${e}没有配置资源包`), [!0, BigInt(0), BigInt(0)]) : ([, e, t] = VideoResUpdate_1.VideoResUpdate.AnalyzeRequireFilesByNames(t), [e === t, e, t])
+        return t.length <= 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("QuestResource", 71, `视频资源${e}没有配置资源包`), [!0, BigInt(0), BigInt(0)]) : ([, e, t] = VideoResUpdate_1.VideoResUpdate.AnalyzeRequireFilesByNames(t), [e === t, e, t])
     }
     static rhg()
     {
@@ -125,7 +125,7 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase
             var t = ControllerHolder_1.ControllerHolder.KuroSdkController.GetCurrentLoginInfo().Uid ?? "";
             o = ModelManager_1.ModelManager.QuestNewModel.GetFinishQuestList();
             let e = LauncherStorageLib_1.LauncherStorageLib.GetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.UserFinishedQuests);
-            (e = e || new Map).set(t, new Set(o)), Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 70, "保存已完成任务列表到本地存储", ["sdkId", t], ["finishedQuests", o]), LauncherStorageLib_1.LauncherStorageLib.SetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.UserFinishedQuests, e)
+            (e = e || new Map).set(t, new Set(o)), Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 71, "保存已完成任务列表到本地存储", ["sdkId", t], ["finishedQuests", o]), LauncherStorageLib_1.LauncherStorageLib.SetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.UserFinishedQuests, e)
         }
     }
     static UpdateToServerResState()
@@ -137,24 +137,24 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase
         r = VideoResUpdate_1.VideoResUpdate.GetVideoResSavedSize(3);
         a = ResourceUpdateManager_1.ResourceDiffUpdaterManager.BlockModule.IsAllBlockResourceDownloaded();
         let s = 2;
-        if (a && (1 == VideoResUpdate_1.VideoResUpdate.VideoDownloadState ? s = 1 : e === t ? s = 4 : o === r && (s = 3)), LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.UserSelectedVideoUpdate, s), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "登录后上报服务器本地资源状态", ["ResState", s]), 2 !== s)
+        if (a && (1 == VideoResUpdate_1.VideoResUpdate.VideoDownloadState ? s = 1 : e === t ? s = 4 : o === r && (s = 3)), LauncherStorageLib_1.LauncherStorageLib.SetDeviceSaved(LauncherStorageLib_1.ELauncherStorageDeviceKey.UserSelectedVideoUpdate, s), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "登录后上报服务器本地资源状态", ["ResState", s]), 2 !== s)
         {
             const _ = Protocol_1.Aki.Protocol.Y61.create(
             {
                 l31: s
             });
-            Net_1.Net.Call(28715, _; e =>
+            Net_1.Net.Call(18243, _; e =>
             {
-                e && Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "计算出新状态后通知服务器任务资源状态改变", ["新状态", s])
+                e && Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "计算出新状态后通知服务器任务资源状态改变", ["新状态", s])
             })
         }
         let n = Protocol_1.Aki.Protocol.ADm.Proto_BStateAll;
-        ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() && (n = a ? Protocol_1.Aki.Protocol.ADm.Proto_BStateComplete : Protocol_1.Aki.Protocol.ADm.Proto_BStateSimple), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "登录后上报服务器地块资源状态", ["BlockState", n]);
+        ResourceUpdateManager_1.ResourceDiffUpdaterManager.IsGrayBoxHit() && (n = a ? Protocol_1.Aki.Protocol.ADm.Proto_BStateComplete : Protocol_1.Aki.Protocol.ADm.Proto_BStateSimple), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "登录后上报服务器地块资源状态", ["BlockState", n]);
         const _ = Protocol_1.Aki.Protocol.EDm.create(
         {
             TDm: n
         });
-        Net_1.Net.Send(20170, _)
+        Net_1.Net.Send(19146, _)
     }
     static UpdateBlockDownloadState(e, t)
     {
@@ -184,9 +184,9 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase
             {
                 a2s: [...o]
             });
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 38, "通知服务器登录任务下载完成", ["LoginQuests", o]), Net_1.Net.Call(18651, t; e =>
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 39, "通知服务器登录任务下载完成", ["LoginQuests", o]), Net_1.Net.Call(28923, t; e =>
             {
-                e && e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 26131)
+                e && e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 21127)
             })
         }
     }
@@ -204,7 +204,7 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase
         for ([t] of a.QuestIdToCgIds) i.has(t) || n.add(t);
         for ([o] of s.QuestsRefBlocks) i.has(o) || n.add(o);
         for (const u of n) ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(u) && this.IsQuestResourceDownloaded(u, e) && r.push(u);
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, `登录前已完成资源下载的任务列表:${r}, 性别:` + e), r
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 71, `登录前已完成资源下载的任务列表:${r}, 性别:` + e), r
     }
     static IsQuestResourceDownloaded(e, t)
     {
@@ -217,13 +217,13 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase
                 if (a)
                 {
                     a = ResPackageInfo_1.ResPackageInfo.OptionalDownLoadInfo.get(a);
-                    if (a && !a.IsCompleteDownload()) return Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, `任务${e}依赖地块${s}资源未下载完成`), !1
+                    if (a && !a.IsCompleteDownload()) return Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 71, `任务${e}依赖地块${s}资源未下载完成`), !1
                 }
             }
         var r = ModelManager_1.ModelManager.QuestResourceModel.GetQuestRefPakNames(e, t),
             [, t, r] = VideoResUpdate_1.VideoResUpdate.AnalyzeRequireFilesByNames(r);
         t = t === r;
-        return t || Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, `任务${e}依赖视频资源未下载完成`), t
+        return t || Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 71, `任务${e}依赖视频资源未下载完成`), t
     }
     static InitBlockDownloadState()
     {
@@ -233,7 +233,7 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase
         {
             var r;
             a = ResPackageInfo_1.ResPackageInfo.OptionalDownLoadInfo.get(t);
-            a ? (a = a.IsCompleteDownload(); o.SetBlockDownloadState(e, a), (r = MapBlockInfoById_1.configMapBlockInfoById.GetConfig(e, !0)) && RenderModuleController_1.RenderModuleController.SetWorldPartitionDataLayerState(r.BlockDatalayer, !a)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("QuestResource", 70, `地块${e},packName:${t}对应的ResPackageInfo不存在`)
+            a ? (a = a.IsCompleteDownload(); o.SetBlockDownloadState(e, a), (r = MapBlockInfoById_1.configMapBlockInfoById.GetConfig(e, !0)) && RenderModuleController_1.RenderModuleController.SetWorldPartitionDataLayerState(r.BlockDatalayer, !a)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("QuestResource", 71, `地块${e},packName:${t}对应的ResPackageInfo不存在`)
         }
     }
     static async TestDownload()
@@ -244,18 +244,18 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase
         r = !1;
         var a = TimerSystem_1.GameplayTimerSystem.Forever(() =>
         {
-            500 <= (o += 200) && (o = 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, `地块资源下载进度:${e?.ViewInfo?.CurProgress}/` + e?.ViewInfo?.TotalProgress), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, `视频资源下载进度:${t?.ViewInfo?.CurProgress}/` + t?.ViewInfo?.TotalProgress), r ? (t?.UpdateResourceProcedure(), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, "继续下载"); r = !1) : (r = !0, t?.Stop(), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 70, "停止下载")))
+            500 <= (o += 200) && (o = 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 71, `地块资源下载进度:${e?.ViewInfo?.CurProgress}/` + e?.ViewInfo?.TotalProgress), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 71, `视频资源下载进度:${t?.ViewInfo?.CurProgress}/` + t?.ViewInfo?.TotalProgress), r ? (t?.UpdateResourceProcedure(), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 71, "继续下载"); r = !1) : (r = !0, t?.Stop(), Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestResource", 71, "停止下载")))
         }, 200);
         await t?.UpdateResourceProcedure(), await e?.UpdateResourceProcedure(), await new Promise(e => setTimeout(e, 1e5)), TimerSystem_1.GameplayTimerSystem.Remove(a);
         this.LoginPrepareResCheckPromise?.SetResult()
     }
     static ChangeHttpTickFrequency()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 70, "ChangeHttpTickFrequency: set http tick to max"), Http_1.Http.SetHttpThreadActiveMinimumSleepTimeInSeconds(0), Http_1.Http.SetHttpThreadIdleMinimumSleepTimeInSeconds(0)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 71, "ChangeHttpTickFrequency: set http tick to max"), Http_1.Http.SetHttpThreadActiveMinimumSleepTimeInSeconds(0), Http_1.Http.SetHttpThreadIdleMinimumSleepTimeInSeconds(0)
     }
     static RestoreHttpTickFrequency()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 70, "RestoreHttpTickFrequency: restore http tick to game default"), Http_1.Http.SetHttpThreadActiveMinimumSleepTimeInSeconds(.005), Http_1.Http.SetHttpThreadIdleMinimumSleepTimeInSeconds(.033)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 71, "RestoreHttpTickFrequency: restore http tick to game default"), Http_1.Http.SetHttpThreadActiveMinimumSleepTimeInSeconds(.005), Http_1.Http.SetHttpThreadIdleMinimumSleepTimeInSeconds(.033)
     }
 }
 exports.ResourceManagerController = ResourceManagerController, (_a = ResourceManagerController).LoginPrepareResCheckPromise = void 0;

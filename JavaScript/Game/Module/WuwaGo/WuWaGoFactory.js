@@ -19,20 +19,20 @@ class WuWaGoFactory
 {
     static RegisterAttackHitListener(t, e)
     {
-        t?.IsValid() && WuWaGoFactory.Ox0.set(t, e)
+        t?.IsValid() && WuWaGoFactory.yB0.set(t, e)
     }
     static UnregisterAttackHitListener(t)
     {
-        t?.IsValid() && WuWaGoFactory.Ox0.delete(t)
+        t?.IsValid() && WuWaGoFactory.yB0.delete(t)
     }
     static DispatchAttackHit(t)
     {
-        t?.IsValid() && WuWaGoFactory.Ox0.get(t)?.()
+        t?.IsValid() && WuWaGoFactory.yB0.get(t)?.()
     }
     static async CreateRole(t, e, r)
     {
         var o = WuWaGoGlobal_1.WuWaGoGlobal.GetRoleClassPath(t);
-        if (!o || StringUtils_1.StringUtils.IsBlank(o)) Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "创建角色失败，找不到RoleClass", ["type", t]);
+        if (!o || StringUtils_1.StringUtils.IsBlank(o)) Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "创建角色失败，找不到RoleClass", ["type", t]);
         else
         {
             const a = new CustomPromise_1.CustomPromise;
@@ -79,7 +79,7 @@ class WuWaGoFactory
         if (o?.IsValid())
         {
             t = WuWaGoGlobal_1.WuWaGoGlobal.GetAppliqueMaterialPath(t);
-            if (t) return WuWaGoFactory.XR0(t, e, r, o)
+            if (t) return WuWaGoFactory.LL0(t, e, r, o)
         }
     }
     static async CreateCanMoveTipsApplique(t, e, r)
@@ -87,10 +87,10 @@ class WuWaGoFactory
         if (r?.IsValid() && r?.IsValid())
         {
             var o = WuWaGoGlobal_1.WuWaGoGlobal.Setting.CanMoveGridTipsMaterial1.ToAssetPathName();
-            if (o) return WuWaGoFactory.XR0(o, t, e, r)
+            if (o) return WuWaGoFactory.LL0(o, t, e, r)
         }
     }
-    static async XR0(t, e, r, o)
+    static async LL0(t, e, r, o)
     {
         if (o?.IsValid())
         {
@@ -122,5 +122,5 @@ class WuWaGoFactory
     {
         return ActorSystem_1.ActorSystem.Put("WuWaGoFactory.DestroyApplique", t)
     }
-}(exports.WuWaGoFactory = WuWaGoFactory).Ox0 = new Map;
+}(exports.WuWaGoFactory = WuWaGoFactory).yB0 = new Map;
 //# sourceMappingURL=WuWaGoFactory.js.map

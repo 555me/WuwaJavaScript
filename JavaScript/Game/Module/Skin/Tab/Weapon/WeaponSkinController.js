@@ -27,26 +27,26 @@ class WeaponSkinController extends UiControllerBase_1.UiControllerBase
     static Wil()
     {
         var e = new Protocol_1.Aki.Protocol._ss;
-        Net_1.Net.Call(28027, Protocol_1.Aki.Protocol._ss.create(e); e =>
+        Net_1.Net.Call(23225, Protocol_1.Aki.Protocol._ss.create(e); e =>
         {
             e && ModelManager_1.ModelManager.WeaponSkinModel.NotifyWeaponSkinData(e.qxs)
         })
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(20482; e =>
+        Net_1.Net.Register(26126; e =>
         {
             e && (e.wVn ? ModelManager_1.ModelManager.WeaponSkinModel.NotifyAllUnlockSkinData(e.bBs) : ModelManager_1.ModelManager.WeaponSkinModel.SetUnlockSkinData(e.bBs))
-        }), Net_1.Net.Register(24994; e =>
+        }), Net_1.Net.Register(20828; e =>
         {
             e && (ModelManager_1.ModelManager.WeaponSkinModel.DeleteWeaponSkinData(e.Q6n), Log_1.Log.CheckInfo()) && Log_1.Log.Info("WeaponSkin,", 10, "武器皮肤卸载成功", ["roleId", e.Q6n])
-        }), Net_1.Net.Register(17627; e =>
+        }), Net_1.Net.Register(27386; e =>
         {
             var t = MathUtils_1.MathUtils.LongToNumber(e.F4n);
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 4, "服务器下发武器皮肤", ["WeaponSkinId", e.lI_?.yI_], ["ServerEntityId", t]);
             t = ModelManager_1.ModelManager.CreatureModel.GetEntity(t).Entity.GetComponent(89);
             t && t.OnEntityEquipSkinChangeNotify(e)
-        }), Net_1.Net.Register(29892; e =>
+        }), Net_1.Net.Register(23570; e =>
         {
             for (const o of e.zDc)
             {
@@ -56,28 +56,28 @@ class WeaponSkinController extends UiControllerBase_1.UiControllerBase
                 if (!t) return;
                 t.OnEntitySoarWingOrParaglidingSkinChangeNotify(o)
             }
-        }), Net_1.Net.Register(24613; this.TOd)
+        }), Net_1.Net.Register(28628; this.TOd)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(20482), Net_1.Net.UnRegister(24994), Net_1.Net.UnRegister(17627), Net_1.Net.UnRegister(29892), Net_1.Net.UnRegister(24613)
+        Net_1.Net.UnRegister(26126), Net_1.Net.UnRegister(20828), Net_1.Net.UnRegister(27386), Net_1.Net.UnRegister(23570), Net_1.Net.UnRegister(28628)
     }
     static Jsl(t, o)
     {
         var e = Protocol_1.Aki.Protocol.tg_.create();
         e.R5n = Protocol_1.Aki.Protocol.kR_.create();
         e.R5n.mjn = t;
-        e.R5n.Zsl = o, Net_1.Net.Call(22995, e; e =>
+        e.R5n.Zsl = o, Net_1.Net.Call(23583, e; e =>
         {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.WeaponSkinModel.EquipWeaponSkinData(e.Gxs), Log_1.Log.CheckInfo() && Log_1.Log.Info("WeaponSkin,", 10, "武器皮肤装备成功", ["roleId", t], ["skinId", o])) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26458))
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.WeaponSkinModel.EquipWeaponSkinData(e.Gxs), Log_1.Log.CheckInfo() && Log_1.Log.Info("WeaponSkin,", 10, "武器皮肤装备成功", ["roleId", t], ["skinId", o])) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21170))
         })
     }
     static eal(e)
     {
         var t;
-        !e || e <= 0 || ((t = Protocol_1.Aki.Protocol.rg_.create()).mjn = e, Net_1.Net.Call(24828, t; e =>
+        !e || e <= 0 || ((t = Protocol_1.Aki.Protocol.rg_.create()).mjn = e, Net_1.Net.Call(15297, t; e =>
         {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15216)
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29003)
         }))
     }
     static SendEquipSkinRequest(e, t)

@@ -96,7 +96,7 @@ class DeadEyeTargetItem extends CommonMarkItem_1.CommonMarkItem
     }
     m7c()
     {
-        this.IsLocked || (ModelManager_1.ModelManager.DeadEyeModeModel.CheckEnergyEnoughLockTarget() ? (this.IsLocked = !0; this.TargetEntity && ModelManager_1.ModelManager.DeadEyeModeModel.RecordLockedTarget(this.TargetEntity), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 18, "死眼跳台目标被锁定"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DeadEyeModeTargetPointLocked); this.EQf?.PlayLevelSequenceByName("Start")) : Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 18, "当前能量不足以再射一发子弹"))
+        this.IsLocked || (ModelManager_1.ModelManager.DeadEyeModeModel.CheckEnergyEnoughLockTarget() ? (this.IsLocked = !0; this.TargetEntity && ModelManager_1.ModelManager.DeadEyeModeModel.RecordLockedTarget(this.TargetEntity), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 19, "死眼跳台目标被锁定"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DeadEyeModeTargetPointLocked); this.EQf?.PlayLevelSequenceByName("Start")) : Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCommon", 19, "当前能量不足以再射一发子弹"))
     }
     ulf(e)
     {

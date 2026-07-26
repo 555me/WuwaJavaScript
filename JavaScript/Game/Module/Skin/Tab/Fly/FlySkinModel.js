@@ -124,7 +124,7 @@ class FlySkinModel extends ModelBase_1.ModelBase
     GetFlySkinData(e)
     {
         var n = this.b31.get(e);
-        return n || (14 === ConfigManager_1.ConfigManager.InventoryConfig?.GetItemDataTypeByConfigId(e) ? (n = new FlySkinData_1.FlySkinData(e); this.b31.set(e, n), n) : void(Log_1.Log.CheckError() && Log_1.Log.Error("FlySkin,", 71, "无效的飞行皮肤道具id", ["itemId", e])))
+        return n || (14 === ConfigManager_1.ConfigManager.InventoryConfig?.GetItemDataTypeByConfigId(e) ? (n = new FlySkinData_1.FlySkinData(e); this.b31.set(e, n), n) : void(Log_1.Log.CheckError() && Log_1.Log.Error("FlySkin,", 72, "无效的飞行皮肤道具id", ["itemId", e])))
     }
 }
 exports.FlySkinModel = FlySkinModel;

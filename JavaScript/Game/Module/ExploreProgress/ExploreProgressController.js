@@ -18,14 +18,14 @@ class ExploreProgressController extends UiControllerBase_1.UiControllerBase
 {
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(18139; e =>
+        Net_1.Net.Register(21703; e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 69, "服务端推送所有已经获取的区域探索度奖励ExploreProgressRewardIdsNotify", ["list", e.cOl]), ModelManager_1.ModelManager.ExploreProgressModel.UpdateAreaStageRewardDataList(e.cOl)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 70, "服务端推送所有已经获取的区域探索度奖励ExploreProgressRewardIdsNotify", ["list", e.cOl]), ModelManager_1.ModelManager.ExploreProgressModel.UpdateAreaStageRewardDataList(e.cOl)
         })
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(18139)
+        Net_1.Net.UnRegister(21703)
     }
     static OnAddEvents()
     {
@@ -39,28 +39,28 @@ class ExploreProgressController extends UiControllerBase_1.UiControllerBase
     {
         var r = ModelManager_1.ModelManager.ExploreProgressModel;
         o = (r.InitializeExploreAreaData(), r.InitializeCurrentCountryIdAndAreaId(), new Protocol_1.Aki.Protocol.nts);
-        r = (o.WVn = r.GetAllAreaIdList(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 63, "客户端请求区域探索度ExploreProgressRequest", ["request", o]), await Net_1.Net.CallAsync(19239, o, e));
+        r = (o.WVn = r.GetAllAreaIdList(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 64, "客户端请求区域探索度ExploreProgressRequest", ["request", o]), await Net_1.Net.CallAsync(20987, o, e));
         return !!r && (this.$Vt(r), !0)
     }
     static async ReceiveAreaStageRewardAsyncRequest(e)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 69, "客户端请求领取区域探索进度奖励ReceiveAreaStageRewardRequest", ["rewardIds", e]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 70, "客户端请求领取区域探索进度奖励ReceiveAreaStageRewardRequest", ["rewardIds", e]);
         var r = new Protocol_1.Aki.Protocol.jp_;
-        e = (r.cOl = e, await Net_1.Net.CallAsync(22014, r));
+        e = (r.cOl = e, await Net_1.Net.CallAsync(17449, r));
         this.LOl(e)
     }
     static async QueryOnlinePlayersAreaAsyncRequest()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 69, "ExploreProgressController.QueryOnlinePlayersAreaAsyncRequest Proto_QueryOnlinePlayersAreaRequest");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70, "ExploreProgressController.QueryOnlinePlayersAreaAsyncRequest Proto_QueryOnlinePlayersAreaRequest");
         var e = new Protocol_1.Aki.Protocol.R0_;
-        e = await Net_1.Net.CallAsync(21685, e);
+        e = await Net_1.Net.CallAsync(22255, e);
         this.UOl(e)
     }
     static async ExploreEntityTraceRequest(e, r)
     {
         var o = Protocol_1.Aki.Protocol.nXu.create();
-        o = (o.aXu = e; o.p6n = r, await Net_1.Net.CallAsync(28714, o));
-        o && (o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 24078) : 0 === o.PSs.length ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Explore_EntityNull_Text") : ModelManager_1.ModelManager.ExploreProgressModel.UpdateTraceEntities(r, e, o.PSs))
+        o = (o.aXu = e; o.p6n = r, await Net_1.Net.CallAsync(29804, o));
+        o && (o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 29706) : 0 === o.PSs.length ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Explore_EntityNull_Text") : ModelManager_1.ModelManager.ExploreProgressModel.UpdateTraceEntities(r, e, o.PSs))
     }
 }
 exports.ExploreProgressController = ExploreProgressController, (_a = ExploreProgressController).nye = () =>
@@ -68,18 +68,18 @@ exports.ExploreProgressController = ExploreProgressController, (_a = ExploreProg
     _a.AllExploreProgressAsyncRequest()
 }, ExploreProgressController.$Vt = e =>
 {
-    Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 63, "服务端返回区域探索度ExploreProgressResponse", ["response", e]);
+    Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 64, "服务端返回区域探索度ExploreProgressResponse", ["response", e]);
     var r = ModelManager_1.ModelManager.ExploreProgressModel;
     for (const o of e.GPs) r.RefreshExploreAreaData(o);
     EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnExploreProgressResponse)
 };
 ExploreProgressController.LOl = e =>
 {
-    Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 69, "服务端返回领取区域探索进度奖励ReceiveAreaStageRewardResponse", ["response", e]), e?.cOl?.length && (ModelManager_1.ModelManager.ExploreProgressModel.UpdateAreaStageRewardDataList(e.cOl), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnReceiveAreaStageRewardResponse, e.cOl))
+    Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 70, "服务端返回领取区域探索进度奖励ReceiveAreaStageRewardResponse", ["response", e]), e?.cOl?.length && (ModelManager_1.ModelManager.ExploreProgressModel.UpdateAreaStageRewardDataList(e.cOl), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnReceiveAreaStageRewardResponse, e.cOl))
 };
 ExploreProgressController.UOl = e =>
 {
     var r;
-    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 69, "ExploreProgressController.QueryOnlinePlayersAreaResponse", ["A0_", e]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (r = ConfigManager_1.ConfigManager.ErrorCodeConfig.GetTextByErrorId(e.Q4n), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 69, "Q4n", ["", r])) : ModelManager_1.ModelManager.ExploreProgressModel.UpdateOnlinePlayersArea(e.zL_)
+    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70, "ExploreProgressController.QueryOnlinePlayersAreaResponse", ["A0_", e]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (r = ConfigManager_1.ConfigManager.ErrorCodeConfig.GetTextByErrorId(e.Q4n), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70, "Q4n", ["", r])) : ModelManager_1.ModelManager.ExploreProgressModel.UpdateOnlinePlayersArea(e.zL_)
 };
 //# sourceMappingURL=ExploreProgressController.js.map

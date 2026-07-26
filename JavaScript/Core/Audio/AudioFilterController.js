@@ -33,8 +33,8 @@ class AudioFilterController
         {
             if (this.I$_.State !== t.State)
             {
-                if (!t.State) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[FilterState] [SetCurrent] 传入异常的State", ["State", t.State]));
-                AudioSystem_1.AudioSystem.SetState("filter", t.State), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[FilterState] [SetCurrent]", ["State", t.State])
+                if (!t.State) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 43, "[FilterState] [SetCurrent] 传入异常的State", ["State", t.State]));
+                AudioSystem_1.AudioSystem.SetState("filter", t.State), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[FilterState] [SetCurrent]", ["State", t.State])
             }
             this.I$_ = t
         }
@@ -51,14 +51,14 @@ class AudioFilterController
     {
         var o = ++this._A;
         t = AudioFilterController.CreateFilterState(o, t, r);
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[FilterState] [Push]", ["uid", o], ["State", t], ["Context", i]), e.Push(t);
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[FilterState] [Push]", ["uid", o], ["State", t], ["Context", i]), e.Push(t);
         this.w$_.set(o, t);
         this.T$_(), o
     }
     static RemoveFilterState(t, e, i)
     {
         var r;
-        t <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 42, "[FilterState] [Remove] uid不大于零,跳过", ["Context", i]) : (r = this.w$_.get(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[FilterState] [Remove]", ["uid", t], ["State", r], ["Context", i]), r ? (e.Remove(r); this.w$_.delete(t); this.T$_()) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[FilterState] [Remove] 传入异常的uid", ["uid", t]))
+        t <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 43, "[FilterState] [Remove] uid不大于零,跳过", ["Context", i]) : (r = this.w$_.get(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[FilterState] [Remove]", ["uid", t], ["State", r], ["Context", i]), r ? (e.Remove(r); this.w$_.delete(t); this.T$_()) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 43, "[FilterState] [Remove] 传入异常的uid", ["uid", t]))
     }
     static PushUiFilterState(t, e)
     {
@@ -78,7 +78,7 @@ class AudioFilterController
     }
     static CreateFilterState(t, e, i)
     {
-        return e ? new AudioFilterState(t, e, i) : (Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[FilterState] [Create] 传入异常的State", ["State", e], ["priority", i]); this.E$_)
+        return e ? new AudioFilterState(t, e, i) : (Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 43, "[FilterState] [Create] 传入异常的State", ["State", e], ["priority", i]); this.E$_)
     }
 }(exports.AudioFilterController = AudioFilterController)._A = 0, AudioFilterController.w$_ = new Map, AudioFilterController.b$_ = new PriorityQueue_1.PriorityQueue(AudioFilterState.Compare), AudioFilterController.L$_ = new PriorityQueue_1.PriorityQueue(AudioFilterState.Compare), AudioFilterController.E$_ = new AudioFilterState(0, NONE_STATE), AudioFilterController.I$_ = AudioFilterController.E$_;
 //# sourceMappingURL=AudioFilterController.js.map

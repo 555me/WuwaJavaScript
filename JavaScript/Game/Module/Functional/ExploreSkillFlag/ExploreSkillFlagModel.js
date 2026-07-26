@@ -29,7 +29,7 @@ class ExploreSkillFlagModel extends ModelBase_1.ModelBase
     }
     SetExploreSkillFlagEnable(e, l)
     {
-        this.Cd_.get(e) !== l && (this.Cd_.set(e, l), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Functional", 31, "探索技能标记更新", ["skillType", e], ["enable", l])
+        this.Cd_.get(e) !== l && (this.Cd_.set(e, l), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Functional", 32, "探索技能标记更新", ["skillType", e], ["enable", l])
     }
     DisableAllExploreSkillFlag()
     {

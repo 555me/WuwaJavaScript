@@ -264,14 +264,14 @@ class SpringManorData extends ActivityData_1.ActivityBaseData
         {
             var t;
             r = this.iTg.get(e.gG_);
-            r ? (!r.Unlock && e.MT_ && (a = !0), r.FirstPass || !e.nA_ || e.B4g || (i = !0, (t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GuessJokerFirstFinishAnim) ?? new Set).add(e.gG_), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GuessJokerFirstFinishAnim, t)); r.Unlock = e.MT_; r.RewardGet = e.B4g; r.FirstPass = e.nA_; r.PlayerWin = e.J9g) : Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, `UpdateGuessJokerGameData.${e.gG_}失败，因为：数据不存在`)
+            r ? (!r.Unlock && e.MT_ && (a = !0), r.FirstPass || !e.nA_ || e.B4g || (i = !0, (t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GuessJokerFirstFinishAnim) ?? new Set).add(e.gG_), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.GuessJokerFirstFinishAnim, t)); r.Unlock = e.MT_; r.RewardGet = e.B4g; r.FirstPass = e.nA_; r.PlayerWin = e.J9g) : Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, `UpdateGuessJokerGameData.${e.gG_}失败，因为：数据不存在`)
         }), (a || i) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuessJokerRedDotNotify)
     }
     GetGuessJokerGameData(e)
     {
         var t = this.iTg.get(e);
         if (t) return t;
-        Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, `GetGuessJokerGameData.${e}失败，因为：数据不存在`)
+        Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, `GetGuessJokerGameData.${e}失败，因为：数据不存在`)
     }
     GetGuessJokerCurrentProgress()
     {

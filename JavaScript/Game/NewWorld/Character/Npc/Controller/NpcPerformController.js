@@ -18,15 +18,15 @@ class NpcPerformController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return Net_1.Net.Register(28861; this.SetPerformStateNotify), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TrackMark; this.OnTrackMark), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UnTrackMark; this.OnUnTrackMark), Net_1.Net.Register(28095; this.OnShopBuyNotify), !0
+        return Net_1.Net.Register(17620; this.SetPerformStateNotify), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TrackMark; this.OnTrackMark), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UnTrackMark; this.OnUnTrackMark), Net_1.Net.Register(20945; this.OnShopBuyNotify), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(28861), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TrackMark; this.OnTrackMark), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UnTrackMark; this.OnUnTrackMark), Net_1.Net.UnRegister(28095), !0
+        return Net_1.Net.UnRegister(17620), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TrackMark; this.OnTrackMark), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UnTrackMark; this.OnUnTrackMark), Net_1.Net.UnRegister(20945), !0
     }
     static ForceSetNpcDitherVisible(e, r, t)
     {
-        e ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 26, "[ForceNpcDither] 强制设置NPC在显示范围内", ["PbDataId", r], ["reason", t]); this.ForceNpcDitherVisibleMap.has(r) ? this.ForceNpcDitherVisibleMap.get(r).add(t) : (this.ForceNpcDitherVisibleMap.set(r, new Set([t])), (e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(r))?.IsInit && e.Entity.GetComponent(203)?.SetForceInShowRange(!0))) : this.ForceNpcDitherVisibleMap.has(r) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 26, "[ForceNpcDither] 取消强制设置NPC在显示范围内", ["PbDataId", r], ["reason", t]), (e = this.ForceNpcDitherVisibleMap.get(r)).delete(t), 0 < e.size || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 26, "[ForceNpcDither] NPC恢复显示范围处理", ["PbDataId", r]); this.ForceNpcDitherVisibleMap.delete(r), (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(r))?.IsInit && t.Entity.GetComponent(203)?.SetForceInShowRange(!1)))
+        e ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 27, "[ForceNpcDither] 强制设置NPC在显示范围内", ["PbDataId", r], ["reason", t]); this.ForceNpcDitherVisibleMap.has(r) ? this.ForceNpcDitherVisibleMap.get(r).add(t) : (this.ForceNpcDitherVisibleMap.set(r, new Set([t])), (e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(r))?.IsInit && e.Entity.GetComponent(203)?.SetForceInShowRange(!0))) : this.ForceNpcDitherVisibleMap.has(r) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 27, "[ForceNpcDither] 取消强制设置NPC在显示范围内", ["PbDataId", r], ["reason", t]), (e = this.ForceNpcDitherVisibleMap.get(r)).delete(t), 0 < e.size || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 27, "[ForceNpcDither] NPC恢复显示范围处理", ["PbDataId", r]); this.ForceNpcDitherVisibleMap.delete(r), (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(r))?.IsInit && t.Entity.GetComponent(203)?.SetForceInShowRange(!1)))
     }
     static AddNpcLookAtParams(r)
     {

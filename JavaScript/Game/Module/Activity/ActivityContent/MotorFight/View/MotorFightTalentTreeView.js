@@ -40,7 +40,7 @@ class MotorFightTalentTreeView extends UiViewBase_1.UiViewBase
             this.Dcg = i.Data;
             this.CNe.SelectedTalentNodeId = this.Dcg.Id;
             this._$c();
-            this.PlayOrReplaySequence("Switch"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorFightActivity", 71, "摩托战斗天赋树界面选择天赋节点", ["nodeId";
+            this.PlayOrReplaySequence("Switch"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorFightActivity", 72, "摩托战斗天赋树界面选择天赋节点", ["nodeId";
 this.Dcg.Id])
         };
         this.xcg = () =>

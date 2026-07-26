@@ -126,7 +126,7 @@ class ActivityFishingData extends ActivityData_1.ActivityBaseData
         {
             i = new ActivityCommonDefine_1.ActivityTaskData;
             var r = ConfigManager_1.ConfigManager.FishingConfig.GetFishingActivityLimitTask(e.s5n);
-            if (!r) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Fishing", 37, "[FishingActivity] 限时奖励无配置", ["TaskId", e.s5n]));
+            if (!r) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Fishing", 38, "[FishingActivity] 限时奖励无配置", ["TaskId", e.s5n]));
             let t = this.rx_.get(r.GroupId);
             t || (t = new Set; this.rx_.set(r.GroupId, t)), t.add(e.s5n);
             this.ix_.set(e.s5n, i)
@@ -182,7 +182,7 @@ class ActivityFishingData extends ActivityData_1.ActivityBaseData
             var i = Number.parseInt(a);
             r = t[a];
             n = this.ox_.get(i);
-            n ? n.State = r : Log_1.Log.CheckError() && Log_1.Log.Error("Fishing", 37, "[FishingActivity] 里程碑奖励无配置", ["Id", i])
+            n ? n.State = r : Log_1.Log.CheckError() && Log_1.Log.Error("Fishing", 38, "[FishingActivity] 里程碑奖励无配置", ["Id", i])
         }
         e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FishingTimeLimitRewardProgressRefresh)
     }

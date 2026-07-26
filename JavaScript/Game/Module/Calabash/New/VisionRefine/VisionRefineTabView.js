@@ -51,7 +51,7 @@ class VisionRefineTabView extends UiTabViewBase_1.UiTabViewBase
         this.IRg = 0;
         this.TRg = void 0;
         this.bRg = void 0;
-        this.U4p = void 0;
+        this.k4p = void 0;
         this.RRg = void 0;
         this.LRg = void 0;
         this.H1c = () =>
@@ -132,7 +132,7 @@ class VisionRefineTabView extends UiTabViewBase_1.UiTabViewBase
         this.J1c = () =>
         {
             this.k1c?.ShowTipsComponent(void 0);
-            0 === this.IRg ? this.A4p() : 1 === this.IRg && this.D4p()
+            0 === this.IRg ? this.q4p() : 1 === this.IRg && this.G4p()
         };
         this.FRg = () =>
         {
@@ -318,15 +318,15 @@ this.z1c], [2;
 this.J1c], [19;
 this.FRg]]
     }
-    async Ojp()
+    async jjp()
     {
         this.uAg = new VisionRefineSlotItem_1.VisionRefineSlotItem(this.VRg), await this.uAg.CreateThenShowByActorAsync(this.GetItem(22).GetOwner())
     }
-    async Fjp()
+    async $jp()
     {
         this.cAg = new VisionRefineSlotItem_1.VisionRefineSlotItem(this.NRg), await this.cAg.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())
     }
-    async Njp()
+    async Wjp()
     {
         this.k1c = new VisionRefineChoosePanel_1.VisionRefineChoosePanel;
         this.k1c.CurrentRefineType = this.IRg;
@@ -336,59 +336,59 @@ this.FRg]]
         this.k1c.OnCostTabChangeCallback = this.ORg;
         this.k1c.OnGetMainPropItemIdCallback = this.kRg, await this.k1c.CreateByResourceIdAsync("UiItem_VisionRefineListCost"; this.GetItem(0))
     }
-    async Vjp()
+    async Kjp()
     {
         this.yRg = new VisionRefineAttributePanelLite_1.VisionRefineAttributePanelLite;
         this.yRg.BindClickCallBack(this.suc), await this.yRg.CreateThenShowByActorAsync(this.GetItem(23).GetOwner());
         this.yRg.RefreshTitle(CalabashDefine_1.VISION_REFINE_ATTRIBUTE_PANEL_TITLE_TEXT_ID)
     }
-    async Hjp()
+    async Qjp()
     {
         this.SRg = new VisionRefineAttributePanelLite_1.VisionRefineAttributePanelLite;
         this.SRg.BindClickCallBack(this.suc), await this.SRg.CreateThenShowByActorAsync(this.GetItem(4).GetOwner());
         this.SRg.RefreshTitle(CalabashDefine_1.VISION_REFINE_ATTRIBUTE_PANEL_TITLE_TEXT_ID)
     }
-    async jjp()
+    async Xjp()
     {
         this.U1a = new VisionRefineCostItem_1.VisionRefineCostItem, await this.U1a.CreateThenShowByActorAsync(this.GetItem(8).GetOwner())
     }
-    async $jp()
+    async Yjp()
     {
         this.TRg = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(9); this.PRg), await this.TRg.RefreshByDataAsync(this.KRg())
     }
-    async Wjp()
+    async zjp()
     {
         this.bRg = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(13); this.ARg), await this.bRg.RefreshByDataAsync(this.XRg())
     }
-    async Kjp()
+    async Jjp()
     {
         var i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("UiItem_RefiningAttribute");
         t = this.GetLayoutBase(24);
         i = await this.LoadPrefabAsync(i, t.RootUIComp);
-        this.U4p = new GenericLayout_1.GenericLayout(t, () => new VisionRefineMainAttributeItem_1.VisionRefineMainAttributeItem, i)
+        this.k4p = new GenericLayout_1.GenericLayout(t, () => new VisionRefineMainAttributeItem_1.VisionRefineMainAttributeItem, i)
     }
-    async Qjp()
+    async Zjp()
     {
         this.RRg = new GenericLayout_1.GenericLayout(this.GetGridLayout(16); this.xRg), await this.RRg.RefreshByDataAsync(this.YRg())
     }
-    async Xjp()
+    async e$p()
     {
         this.LRg = new VisionRefineInvalidTips_1.VisionRefineInvalidTips, await this.LRg.CreateByActorAsync(this.GetItem(20).GetOwner())
     }
     async OnBeforeStartAsync()
     {
         this.GetButton(5)?.RootUIComp.SetUIActive(!1);
-        this.F1c = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(6); this.H1c), await Promise.all([this.Ojp();
-this.Fjp();
-this.Njp();
-this.Vjp();
-this.Hjp();
-this.jjp();
+        this.F1c = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(6); this.H1c), await Promise.all([this.jjp();
 this.$jp();
 this.Wjp();
 this.Kjp();
 this.Qjp();
-this.Xjp()])
+this.Xjp();
+this.Yjp();
+this.zjp();
+this.Jjp();
+this.Zjp();
+this.e$p()])
     }
     OnStart()
     {
@@ -410,7 +410,7 @@ this.Xjp()])
             if (i.UniqueId)
             {
                 var t = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(i.UniqueId);
-                if (void 0 === t) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 64, "当前声骸没有对应背包数据", ["uid", i.UniqueId]));
+                if (void 0 === t) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 65, "当前声骸没有对应背包数据", ["uid", i.UniqueId]));
                 this.k1c?.SetSelectionDummy(t);
                 this.k1c?.SetSelection(t)
             }
@@ -423,7 +423,7 @@ this.Xjp()])
         this.j1c = !1, 1 !== this.IRg && this.k1c?.RemoveInvalidSelections();
         this.Y1c();
         this.iuc();
-        this.x4p()
+        this.O4p()
     }
     OnAfterShow()
     {
@@ -514,9 +514,9 @@ this.Xjp()])
     }
     fAg()
     {
-        0 === this.IRg ? this.B4p() : 1 === this.IRg && this.k4p()
+        0 === this.IRg ? this.F4p() : 1 === this.IRg && this.N4p()
     }
-    B4p()
+    F4p()
     {
         var t = this.k1c?.CurrentSelectedList;
         if (void 0 === t || 0 === t.length) this.LRg?.SetUiActive(!1);
@@ -536,7 +536,7 @@ this.Xjp()])
             }); this.GetButton(2)?.RootUIComp.SetUIActive(!1)) : (this.LRg?.SetUiActive(!1); this.GetButton(2)?.RootUIComp.SetUIActive(!0))
         }
     }
-    k4p()
+    N4p()
     {
         var i;
         void 0 === this.q1c ? (this.LRg?.SetUiActive(!1); this.GetButton(2)?.RootUIComp.SetUIActive(!0)) : (i = !(i = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(this.q1c.GetUniqueId())) || !i.GetVisionIfCanRefine(this.IRg); this.LRg?.SetUiActive(i); this.GetButton(2)?.RootUIComp.SetUIActive(!i), i && this.LRg?.RefreshExternalByData(
@@ -547,22 +547,22 @@ this.Xjp()])
     }
     JRg()
     {
-        0 !== this.IRg ? (this.GetItem(21)?.SetUIActive(!1); this.GetItem(15)?.SetUIActive(!1); this.yRg?.SetActive(!1)) : (this.q4p(); this.G4p(); this.O4p(); this.F4p(); this.N4p())
+        0 !== this.IRg ? (this.GetItem(21)?.SetUIActive(!1); this.GetItem(15)?.SetUIActive(!1); this.yRg?.SetActive(!1)) : (this.V4p(); this.H4p(); this.j4p(); this.$4p(); this.W4p())
     }
-    q4p()
+    V4p()
     {
         this.GetItem(21)?.SetUIActive(1 !== this.sBc);
         this.GetItem(15)?.SetUIActive(1 === this.sBc);
         this.SRg?.SetActive(1 === this.sBc);
         1 === this.sBc && this.SRg?.RefreshItemSwitch(this.MRg)
     }
-    G4p()
+    H4p()
     {
         var i = 2 === this.sBc && void 0 !== this.dAg;
         this.yRg?.SetActive(i);
         this.yRg?.RefreshInteractive(!0), i && (this.yRg?.RefreshItemSwitch(this.MRg), void 0 === (i = this.dAg?.UniqueId) || (i = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(i)) && i.GetVisionIfCanRefine(this.IRg) || this.yRg?.RefreshInteractive(!1))
     }
-    O4p()
+    j4p()
     {
         if (this.RRg?.SetActive(1 === this.sBc); 1 === this.sBc)
         {
@@ -576,13 +576,13 @@ this.Xjp()])
             LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(18), CalabashDefine_1.VISION_REFINE_SELECTED_TEXT_ID; this.k1c?.CurrentSelectedList?.length ?? 0, 10)
         }
     }
-    F4p()
+    $4p()
     {
         var i;
         this.mAg();
         2 === this.sBc && void 0 !== this.dAg ? (i = this.dAg.UniqueId; this.gAg(i, !0)) : this.gAg(void 0, !0)
     }
-    N4p()
+    W4p()
     {
         this.GetItem(3)?.SetUIActive(0 === this.sBc);
         this.GetItem(8)?.SetUIActive(0 !== this.sBc);
@@ -610,9 +610,9 @@ this.Xjp()])
     }
     zRg()
     {
-        1 !== this.IRg ? this.GetItem(11)?.SetUIActive(!1) : (this.GetItem(11)?.SetUIActive(!0); this.mAg(); this.V4p(); this.H4p(); this.j4p())
+        1 !== this.IRg ? this.GetItem(11)?.SetUIActive(!1) : (this.GetItem(11)?.SetUIActive(!0); this.mAg(); this.K4p(); this.Q4p(); this.X4p())
     }
-    V4p()
+    K4p()
     {
         var i = 0 === this.sBc && !this.q1c;
         this.GetItem(3)?.SetUIActive(i);
@@ -635,17 +635,17 @@ this.Xjp()])
         }
         else t ? this.RGt(t) : this.GetItem(8)?.SetUIActive(!1)
     }
-    H4p()
+    Q4p()
     {
         var i = 1 === this.sBc || void 0 !== this.q1c;
-        this.GetItem(12)?.SetUIActive(i), void 0 === this.q1c && this.ERg.clear(), i && (this.bRg?.RefreshByData(this.XRg()); this.U4p?.RefreshByData(this.$4p()));
-        this.U4p?.GetRootUiItem()?.SetUIActive(i && 2 !== this.sBc)
+        this.GetItem(12)?.SetUIActive(i), void 0 === this.q1c && this.ERg.clear(), i && (this.bRg?.RefreshByData(this.XRg()); this.k4p?.RefreshByData(this.Y4p()));
+        this.k4p?.GetRootUiItem()?.SetUIActive(i && 2 !== this.sBc)
     }
-    j4p()
+    X4p()
     {
         var i;
         this.q1c ? (i = this.q1c.GetUniqueId(); this.gAg(i; 2 === this.sBc)) : this.cAg.RefreshEmpty();
-        this.x4p()
+        this.O4p()
     }
     gAg(i, t)
     {
@@ -658,13 +658,13 @@ this.Xjp()])
         1 === i.size ? i.forEach((i, t) =>
         {
             this.U1a?.SetCost(t, i)
-        }) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 87, "检查数据重构的材料消耗配置，目前只展示一个材料消耗")
+        }) : Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 88, "检查数据重构的材料消耗配置，目前只展示一个材料消耗")
     }
     OnClickCloseRoot()
     {
         return 2 === this.sBc && (this.z3e(1), !0)
     }
-    A4p()
+    q4p()
     {
         if (void 0 !== this.dAg && this.dAg.IsSingleMode)
         {
@@ -686,7 +686,7 @@ this.Xjp()])
             else ControllerHolder_1.ControllerHolder.CalabashController.RequestPhantomBatchPolishRequest(t.map(i => i.GetUniqueId()); this.MRg.PropItemId)
         }
     }
-    D4p()
+    G4p()
     {
         if (this.q1c)
         {
@@ -751,7 +751,7 @@ this.Xjp()])
             t.TabTextId = s;
             t.OnClick = () =>
             {
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Calabash", 64, "点击主音辅音tab", ["type", e]);
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Calabash", 65, "点击主音辅音tab", ["type", e]);
                 this.ZRg(e);
                 this.IRg = e;
                 this.k1c.CurrentRefineType = e;
@@ -762,7 +762,7 @@ this.Xjp()])
         }
         return i
     }
-    x4p()
+    O4p()
     {
         var i;
         t = UiManager_1.UiManager.GetViewByName("CalabashRootView");
@@ -823,7 +823,7 @@ this.Xjp()])
         for (let i = 0; i < 10; i++) t.push(new VisionRefineSlotItem_1.VisionRefineSlotItemData);
         return t
     }
-    $4p()
+    Y4p()
     {
         var i = [];
         if (void 0 !== this.q1c)

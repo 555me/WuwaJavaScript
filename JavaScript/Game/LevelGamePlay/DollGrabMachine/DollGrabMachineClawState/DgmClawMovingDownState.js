@@ -16,45 +16,45 @@ class DgmClawMovingDownState extends DgmClawBaseMoveState_1.DgmClawBaseMoveState
         super(t, i, s, h);
         this.Ahp = 0;
         this.jnr = 0;
-        this.SM0 = 0;
-        this.MM0 = 0;
-        this.EM0 = void 0;
-        this.vDv = -1;
-        this.EM0 = e;
+        this.JS0 = 0;
+        this.ZS0 = 0;
+        this.eM0 = void 0;
+        this.QWv = -1;
+        this.eM0 = e;
         this.StateInternal = 1;
         this.NextStateMap.set(3, void 0)
     }
     Enter()
     {
         var t;
-        !this.IsFirstEnter && ModelManager_1.ModelManager.DollGrabModel.DollGrabMachineGlobalConfig && (this.IsFirstEnter = !0; t = ModelManager_1.ModelManager.DollGrabModel.DollGrabMachineGlobalConfig; this.jnr = t.钩爪下探速度; this.MM0 = t.钩爪锁链缩放比例; this.Ahp = 100 * t.钩爪下探距离限制);
+        !this.IsFirstEnter && ModelManager_1.ModelManager.DollGrabModel.DollGrabMachineGlobalConfig && (this.IsFirstEnter = !0; t = ModelManager_1.ModelManager.DollGrabModel.DollGrabMachineGlobalConfig; this.jnr = t.钩爪下探速度; this.ZS0 = t.钩爪锁链缩放比例; this.Ahp = 100 * t.钩爪下探距离限制);
         this.Owner.StartClawTriggerOverlap();
-        this.SM0 = 0
+        this.JS0 = 0
     }
     Update(t)
     {
-        this.vDv < 0 && (this.vDv = AudioSystem_1.AudioSystem.PostEvent(DollGrabDefine_1.CLAW_MOVE_VERTICAL_EVENT_NAME; this.ClawRootActor));
+        this.QWv < 0 && (this.QWv = AudioSystem_1.AudioSystem.PostEvent(DollGrabDefine_1.CLAW_MOVE_VERTICAL_EVENT_NAME; this.ClawRootActor));
         let i = this.jnr * t / 10;
-        this.SM0 += i;
-        this.SM0 >= this.Ahp && (i -= this.SM0 - this.Ahp), MathUtils_1.MathUtils.CommonTempVector.Set(0, 0, -i);
-        var t = i / this.MM0;
-        s = this.EM0.D_GetActorScale3D();
+        this.JS0 += i;
+        this.JS0 >= this.Ahp && (i -= this.JS0 - this.Ahp), MathUtils_1.MathUtils.CommonTempVector.Set(0, 0, -i);
+        var t = i / this.ZS0;
+        s = this.eM0.D_GetActorScale3D();
         s.Z += t;
-        this.EM0.D_SetActorScale3D(s);
+        this.eM0.D_SetActorScale3D(s);
         this.ClawActor.K2_AddActorWorldOffset(MathUtils_1.MathUtils.CommonTempVector.ToUeVectorOld(), !1, void 0, !1);
-        this.SM0 >= this.Ahp && this.End()
+        this.JS0 >= this.Ahp && this.End()
     }
     Pause()
     {
-        0 < this.vDv && (AudioSystem_1.AudioSystem.ExecuteAction(this.vDv, 0); this.vDv = -1)
+        0 < this.QWv && (AudioSystem_1.AudioSystem.ExecuteAction(this.QWv, 0); this.QWv = -1)
     }
     Resume()
     {
-        this.vDv < 0 && (this.vDv = AudioSystem_1.AudioSystem.PostEvent(DollGrabDefine_1.CLAW_MOVE_VERTICAL_EVENT_NAME; this.ClawRootActor))
+        this.QWv < 0 && (this.QWv = AudioSystem_1.AudioSystem.PostEvent(DollGrabDefine_1.CLAW_MOVE_VERTICAL_EVENT_NAME; this.ClawRootActor))
     }
     Exit()
     {
-        0 < this.vDv && (AudioSystem_1.AudioSystem.ExecuteAction(this.vDv, 0); this.vDv = -1)
+        0 < this.QWv && (AudioSystem_1.AudioSystem.ExecuteAction(this.QWv, 0); this.QWv = -1)
     }
 }
 exports.DgmClawMovingDownState = DgmClawMovingDownState;

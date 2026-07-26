@@ -126,7 +126,7 @@ let SceneItemEventListenerComponent = SceneItemEventListenerComponent_1 = class 
                         SeqGuid: i
                     }; s = new MechanismDefine_1.MechanismEventLevelPrefabContext(this.wDe, t), (o = this.o9c(e, o, 0, s)) && (o.Trigger(), n.push(a.EventName)))
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "SceneItemEventListenerComponent.ExecuteMissingEventOnSeqOver:找不到Sequence的Guid", ["PbDataId";
+            else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 19, "SceneItemEventListenerComponent.ExecuteMissingEventOnSeqOver:找不到Sequence的Guid", ["PbDataId";
 this.wDe])
         }
     }
@@ -141,7 +141,7 @@ this.wDe])
     ExecuteEvent(e, t, n, i, s)
     {
         var o = UE.KismetSystemLibrary.GetPathName(e.Sequence);
-        if (StringUtils_1.StringUtils.IsBlank(o) || "None" === o) Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 18, "SceneItemEventListenerComponent.ExecuteEvent:找不到SequencePath", ["pbDataId";
+        if (StringUtils_1.StringUtils.IsBlank(o) || "None" === o) Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 19, "SceneItemEventListenerComponent.ExecuteEvent:找不到SequencePath", ["pbDataId";
 this.wDe], ["eventType", t], ["eventName", n]);
         else
         {
@@ -149,11 +149,11 @@ this.wDe], ["eventType", t], ["eventName", n]);
             if (r)
             {
                 var a = r.Info;
-                if (t !== a.Action.Name) Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 18, "SceneItemEventListenerComponent.ExecuteEvent:事件类型不相同，配置有误", ["pbDataId";
+                if (t !== a.Action.Name) Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 19, "SceneItemEventListenerComponent.ExecuteEvent:事件类型不相同，配置有误", ["pbDataId";
 this.wDe], ["sequencePath", o], ["eventType", t], ["eventName", n]);
-                else if ("AN" === a.Type && 0 !== i) Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 18, "SceneItemEventListenerComponent.ExecuteEvent:执行事件错误，事件配置中不为ANS", ["pbDataId";
+                else if ("AN" === a.Type && 0 !== i) Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 19, "SceneItemEventListenerComponent.ExecuteEvent:执行事件错误，事件配置中不为ANS", ["pbDataId";
 this.wDe], ["sequencePath", o], ["eventType", t], ["eventName", n], ["executeType", i]);
-                else if ("ANS" === a.Type && 0 === i) Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 18, "SceneItemEventListenerComponent.ExecuteEvent:执行事件错误，事件配置中不为AN", ["pbDataId";
+                else if ("ANS" === a.Type && 0 === i) Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 19, "SceneItemEventListenerComponent.ExecuteEvent:执行事件错误，事件配置中不为AN", ["pbDataId";
 this.wDe], ["sequencePath", o], ["eventType", t], ["eventName", n], ["executeType", i]);
                 else
                 {
@@ -161,7 +161,7 @@ this.wDe], ["sequencePath", o], ["eventType", t], ["eventName", n], ["executeTyp
                     h = (this.zjc.set(v, r.SeqGuid); this.o9c(v, r, i, s));
                     if (h)
                     {
-                        switch (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 18, "SceneItemEventListenerComponent.ExecuteEvent:执行事件开始", ["pbDataId";
+                        switch (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 19, "SceneItemEventListenerComponent.ExecuteEvent:执行事件开始", ["pbDataId";
 this.wDe], ["sequencePath", o], ["eventType", t], ["eventName", n], ["executeType", i]), i)
                         {
                             case 0:
@@ -178,12 +178,12 @@ this.wDe], ["sequencePath", o], ["eventType", t], ["eventName", n], ["executeTyp
                                 h.End();
                                 this.n9c(v, r, i)
                         }
-                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 18, "SceneItemEventListenerComponent.ExecuteEvent:执行事件结束", ["pbDataId";
+                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 19, "SceneItemEventListenerComponent.ExecuteEvent:执行事件结束", ["pbDataId";
 this.wDe], ["sequencePath", o], ["eventType", t], ["eventName", n], ["executeType", i])
                     }
                 }
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 18, "SceneItemEventListenerComponent.ExecuteEvent:找不到事件配置", ["pbDataId";
+            else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 19, "SceneItemEventListenerComponent.ExecuteEvent:找不到事件配置", ["pbDataId";
 this.wDe], ["sequencePath", o], ["eventType", t], ["eventName", n])
         }
     }
@@ -215,18 +215,18 @@ this.wDe], ["sequencePath", o], ["eventType", t], ["eventName", n])
                 case 2:
                 case 3:
                     var v = this.wNu.get(n);
-                    v ? t = v.get(i.Info.EventName) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "SceneItemEventListenerComponent.GetEventObj,通过sequencePlayer获取EventStates失败", ["PbDataId";
+                    v ? t = v.get(i.Info.EventName) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 19, "SceneItemEventListenerComponent.GetEventObj,通过sequencePlayer获取EventStates失败", ["PbDataId";
 this.wDe], ["sequence", i.SeqGuid])
             }
             return t
         }
-        Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "SceneItemEventListenerComponent.GetEventObj,机关时间轴事件未定义", ["PbDataId";
+        Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 19, "SceneItemEventListenerComponent.GetEventObj,机关时间轴事件未定义", ["PbDataId";
 this.wDe], ["sequence", i.SeqGuid], ["eventType", o], ["eventName", i.Info.EventName])
     }
     n9c(e, t, n)
     {
-        return 3 === n && ((n = this.wNu.get(e)) ? (e = n.get(t.Info.EventName)) ? (e.Dispose(), n.delete(t.Info.EventName)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "SceneItemEventListenerComponent.DestroyEventObj,通过sequencePlayer获取EventObj失败", ["PbDataId";
-this.wDe], ["sequence", t.SeqGuid], ["eventType", t.Info.Action.Name], ["eventName", t.Info.EventName]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "SceneItemEventListenerComponent.DestroyEventObj,通过sequencePlayer获取EventStates失败", ["PbDataId";
+        return 3 === n && ((n = this.wNu.get(e)) ? (e = n.get(t.Info.EventName)) ? (e.Dispose(), n.delete(t.Info.EventName)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 19, "SceneItemEventListenerComponent.DestroyEventObj,通过sequencePlayer获取EventObj失败", ["PbDataId";
+this.wDe], ["sequence", t.SeqGuid], ["eventType", t.Info.Action.Name], ["eventName", t.Info.EventName]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 19, "SceneItemEventListenerComponent.DestroyEventObj,通过sequencePlayer获取EventStates失败", ["PbDataId";
 this.wDe], ["sequence", t.SeqGuid], ["eventType", t.Info.Action.Name], ["eventName", t.Info.EventName]), !1))
     }
     AddTags(e)

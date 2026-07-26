@@ -46,7 +46,7 @@ class RegionalTerminalModel extends ModelBase_1.ModelBase
     }
     set CurrentAreaMapGroupId(e)
     {
-        this.F1g !== (this.F1g = e) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 37, "[RegionalTerminal] CurrentAreaMapGroupIdChanged", ["CurrentAreaMapGroupId", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AreaMapGroupIdChanged))
+        this.F1g !== (this.F1g = e) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 38, "[RegionalTerminal] CurrentAreaMapGroupIdChanged", ["CurrentAreaMapGroupId", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AreaMapGroupIdChanged))
     }
     get CurrentUnlockAreaMapGroupId()
     {
@@ -122,7 +122,7 @@ class RegionalTerminalModel extends ModelBase_1.ModelBase
     }
     InitGameplayPin(e)
     {
-        this.tJm = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 37, "[RegionalTerminal] 初始化终端信息", ["PinnedIdList", e])
+        this.tJm = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 38, "[RegionalTerminal] 初始化终端信息", ["PinnedIdList", e])
     }
     UpdateGameplayPin(e, t)
     {

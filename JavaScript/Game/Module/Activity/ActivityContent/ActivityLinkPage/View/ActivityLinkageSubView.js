@@ -96,13 +96,13 @@ class ActivityLinkageSubView extends ActivitySubViewBase_1.ActivitySubViewBase
                 this.Rw1.IsNeedToken && (i = i + "&" + PublicUtil_1.PublicUtil.GetPublicInfo());
                 var e = this.Rw1.IsNational;
                 t = (e || (i = i + "&language=" + LanguageSystem_1.LanguageSystem.PackageLanguage); i = PublicUtil_1.PublicUtil.GetExtendExternalUrl(i; this.Rw1.IsInternalLink), ModelManager_1.ModelManager.KuroSdkModel.GetPlatformStr());
-                t = (i = i + "&platform=" + t; this.Rw1.IsInternalLink ? ControllerHolder_1.ControllerHolder.KuroSdkController.SdkOpenUrlWnd("", i) : ControllerHolder_1.ControllerHolder.KuroSdkController.OpenExternalUrl(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 71, "联动页打开链接", ["url", i], ["是否为国内包体", e]), new LogReportDefine_1.LinkageClickGoEvent);
+                t = (i = i + "&platform=" + t; this.Rw1.IsInternalLink ? ControllerHolder_1.ControllerHolder.KuroSdkController.SdkOpenUrlWnd("", i) : ControllerHolder_1.ControllerHolder.KuroSdkController.OpenExternalUrl(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 72, "联动页打开链接", ["url", i], ["是否为国内包体", e]), new LogReportDefine_1.LinkageClickGoEvent);
                 t.i_activity_id = this.ActivityBaseData.Id;
                 t.i_activity_type = this.ActivityBaseData.Type;
                 t.i_id = this.bD, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t);
                 this.ActivityBaseData?.IsReceiveReward(this.bD) || ActivityLinkageController_1.ActivityLinkageController.RequestReward(this.bD)
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 71, "联动页链接为空", ["tabId";
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 72, "联动页链接为空", ["tabId";
 this.bD])
         }
     }

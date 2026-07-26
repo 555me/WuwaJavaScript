@@ -8,7 +8,8 @@ ResourceSystem_1 = require("../../Core/Resource/ResourceSystem");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 BulletUtil_1 = require("../NewWorld/Bullet/BulletUtil");
 BaseSkillComponent_1 = require("../NewWorld/Character/Common/Component/Skill/BaseSkillComponent");
-class TsAnimNotifyStateBulletPattern extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateBulletPattern extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -18,6 +19,7 @@ class TsAnimNotifyStateBulletPattern extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
+        super.Constructor();
         this.PatternId = 0
     }
     K2_NotifyBegin(e, t, r)
@@ -32,10 +34,10 @@ class TsAnimNotifyStateBulletPattern extends UE.KuroAnimNotifyState
         if (!e?.Valid) return !1;
         t = e.GetCurrentMontageCorrespondingSkillId();
         const o = 0 !== t ? t : e.GetSkillIdWithGroupId(BaseSkillComponent_1.SKILL_GROUP_MAIN);
-        l = this.弹幕数据.ToAssetPathName();
-        return ResourceSystem_1.ResourceSystem.LoadAsync(l, UE.KuroBulletPatternDataAsset; e =>
+        n = this.弹幕数据.ToAssetPathName();
+        return ResourceSystem_1.ResourceSystem.LoadAsync(n, UE.KuroBulletPatternDataAsset; e =>
         {
-            e?.IsValid() && (this.PatternId = BulletUtil_1.BulletUtil.SpawnPatternFromAN(s, e, o, i, l))
+            e?.IsValid() && (this.PatternId = BulletUtil_1.BulletUtil.SpawnPatternFromAN(s, e, o, i, n))
         }), !0
     }
     K2_NotifyEnd(e, t)

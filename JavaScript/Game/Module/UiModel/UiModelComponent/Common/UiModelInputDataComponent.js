@@ -21,7 +21,7 @@ let UiModelInputDataComponent = class UiModelInputDataComponent extends UiModelC
     constructor()
     {
         super(...arguments);
-        this.cb0 = {
+        this.jb0 = {
             [0]: 0,
             1: 0,
             2: 0
@@ -29,11 +29,11 @@ let UiModelInputDataComponent = class UiModelInputDataComponent extends UiModelC
     }
     GetAxisInput(e)
     {
-        return this.cb0[e]
+        return this.jb0[e]
     }
     UpdateAxisInput(e, t)
     {
-        this.cb0[e] = t
+        this.jb0[e] = t
     }
 };
 UiModelInputDataComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(44)], UiModelInputDataComponent);

@@ -49,12 +49,12 @@ class FishingQteModel extends ModelBase_1.ModelBase
         t.IsValid() || await ControllerHolder_1.ControllerHolder.FishingController.RequestFishingPointInfo(t.SceneId, t.Id);
         var i;
         r = ConfigManager_1.ConfigManager.FishingConfig.GetFishingPointConfigById(t.Id);
-        return ModelManager_1.ModelManager.FishingModel.GetFishingTechUnlock(r.UnlockTech) ? 0 === t.CurrentCount ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 37, "[FishingQte] 交互点可捕捞次数不足", ["捕捞点配置Id", t.Id]), !1) : (i = r.ShowItem; i = ConfigManager_1.ConfigManager.FishingConfig.GetFishingItemConfig(i); this.CurrentFishingPointCreatureDataId = e; this.CurrentFishingPointConfigId = t.Id; this.CurrentGameplayId = t.GamePlayId; this.CurrentInteractType = 0; this.CurrentFishingIconType = 1 === i.Type ? 0 : 1; this.Fn_(t.CurrentCount)) : (e = ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechById(r.UnlockTech); i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Fishing_TechUnlockTip2"); t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.Name); r = StringUtils_1.StringUtils.Format(i, t), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByText(r), !1)
+        return ModelManager_1.ModelManager.FishingModel.GetFishingTechUnlock(r.UnlockTech) ? 0 === t.CurrentCount ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 38, "[FishingQte] 交互点可捕捞次数不足", ["捕捞点配置Id", t.Id]), !1) : (i = r.ShowItem; i = ConfigManager_1.ConfigManager.FishingConfig.GetFishingItemConfig(i); this.CurrentFishingPointCreatureDataId = e; this.CurrentFishingPointConfigId = t.Id; this.CurrentGameplayId = t.GamePlayId; this.CurrentInteractType = 0; this.CurrentFishingIconType = 1 === i.Type ? 0 : 1; this.Fn_(t.CurrentCount)) : (e = ConfigManager_1.ConfigManager.FishingConfig.GetFishingTechById(r.UnlockTech); i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Fishing_TechUnlockTip2"); t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.Name); r = StringUtils_1.StringUtils.Format(i, t), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByText(r), !1)
     }
     GameplayStartByTempFishPoint(t)
     {
         var e = ModelManager_1.ModelManager.FishingModel.GetTempFishingPointDataByCreatureDataId(t);
-        return e ? 0 === e.CurrentCount ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 37, "[FishingQte] 交互点可捕捞次数不足", ["临时捕捞点实体Id", e.CreatureDataId]), !1) : (this.CurrentFishingPointCreatureDataId = t; this.CurrentFishingPointConfigId = 0; this.CurrentGameplayId = e.GamePlayId; this.CurrentInteractType = 1; this.CurrentFishingIconType = 0; this.Fn_(e.CurrentCount)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 37, "[FishingQte] 无法查到对应临时捕捞点信息", ["CreatureDataId", t]), !1)
+        return e ? 0 === e.CurrentCount ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 38, "[FishingQte] 交互点可捕捞次数不足", ["临时捕捞点实体Id", e.CreatureDataId]), !1) : (this.CurrentFishingPointCreatureDataId = t; this.CurrentFishingPointConfigId = 0; this.CurrentGameplayId = e.GamePlayId; this.CurrentInteractType = 1; this.CurrentFishingIconType = 0; this.Fn_(e.CurrentCount)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 38, "[FishingQte] 无法查到对应临时捕捞点信息", ["CreatureDataId", t]), !1)
     }
     Fn_(t)
     {
@@ -68,7 +68,7 @@ class FishingQteModel extends ModelBase_1.ModelBase
         this.AccumulatePerfectCombo = 0;
         this.vt_.clear();
         this._O_.clear();
-        this.Xi_.length = 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 37, "[FishingQte] 捕鱼玩法开始", ["LevelGameplayId";
+        this.Xi_.length = 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 38, "[FishingQte] 捕鱼玩法开始", ["LevelGameplayId";
 this.CurrentGameplayId], ["FishingPointId";
 this.CurrentFishingPointConfigId], ["cIncId";
 this.CurrentFishingPointCreatureDataId]), !0
@@ -90,7 +90,7 @@ this.CurrentFishingPointCreatureDataId]), !0
     NSl()
     {
         var t, e, i;
-        PublicUtil_1.PublicUtil.UseDbConfig() ? this.GSl = ConfigManager_1.ConfigManager.FishingConfig.GetFishingQteConfig(this.CurrentGameplayId) : (e = IGlobal_1.globalConfig.FishingRouletteConfig) ? (e = (0, PublicUtil_1.getConfigPath)(e); i = (t = "", puerts_1.$ref)(""), ue_1.KuroStaticLibrary.LoadFileToString(i, e); t = (0, puerts_1.$unref)(i), (e = JSON.parse(t)) && (i = e.find(t => t.Id === this.CurrentGameplayId); this.kSl = i; this.kSl.CursorSpeed = this.g7_(i.CursorSpeed); this.kSl.RouletteRotateSpeed = this.g7_(i.RouletteRotateSpeed); this.kSl.PerfectAppearRate = this.g7_(i.PerfectAppearRate))) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 37, "[FishingQte] 捕鱼转盘玩法找不到Json数据配置")
+        PublicUtil_1.PublicUtil.UseDbConfig() ? this.GSl = ConfigManager_1.ConfigManager.FishingConfig.GetFishingQteConfig(this.CurrentGameplayId) : (e = IGlobal_1.globalConfig.FishingRouletteConfig) ? (e = (0, PublicUtil_1.getConfigPath)(e); i = (t = "", puerts_1.$ref)(""), ue_1.KuroStaticLibrary.LoadFileToString(i, e); t = (0, puerts_1.$unref)(i), (e = JSON.parse(t)) && (i = e.find(t => t.Id === this.CurrentGameplayId); this.kSl = i; this.kSl.CursorSpeed = this.g7_(i.CursorSpeed); this.kSl.RouletteRotateSpeed = this.g7_(i.RouletteRotateSpeed); this.kSl.PerfectAppearRate = this.g7_(i.PerfectAppearRate))) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 38, "[FishingQte] 捕鱼转盘玩法找不到Json数据配置")
     }
     g7_(t)
     {
@@ -149,7 +149,7 @@ this.CurrentFishingPointCreatureDataId]), !0
         var t = this.AccumulatePerfectCombo;
         this.GameInfo.CursorSpeed = this.p7_(t; this.GameConfig.CursorSpeed);
         this.GameInfo.RingSpeed = this.p7_(t; this.GameConfig.RouletteRotateSpeed);
-        this.GameInfo.PerfectAppearRate = this.p7_(t; this.GameConfig.PerfectAppearRate), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 37, "[FishingQte] ComboInfoChange", ["Combo";
+        this.GameInfo.PerfectAppearRate = this.p7_(t; this.GameConfig.PerfectAppearRate), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 38, "[FishingQte] ComboInfoChange", ["Combo";
 this.AccumulatePerfectCombo], ["CursorSpeed";
 this.GameInfo.CursorSpeed], ["RingSpeed";
 this.GameInfo.RingSpeed], ["PerfectAppearRate";

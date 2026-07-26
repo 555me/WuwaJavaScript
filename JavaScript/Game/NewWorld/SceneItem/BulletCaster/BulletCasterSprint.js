@@ -33,7 +33,7 @@ let BulletCasterSprint = class BulletCasterSprint extends BulletCasterCommon_1.B
     {}
     StartImmediately()
     {
-        if (this.CasterConfig.FlyTime < TimerSystem_1.MIN_TIME) Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "Bullet飞行时间<=0", ["OwnerEntityId";
+        if (this.CasterConfig.FlyTime < TimerSystem_1.MIN_TIME) Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "Bullet飞行时间<=0", ["OwnerEntityId";
 this.OwnerEntity.Id]);
         else
         {
@@ -45,7 +45,7 @@ this.OwnerEntity.Id]);
             if (r?.IsInit)
             {
                 e = t.GetLocation().op_Addition(e);
-                r = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "Bullet生成", ["InitLoc";
+                r = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 40, "Bullet生成", ["InitLoc";
 t.GetLocation()], ["TargetLoc", e]), ControllerHolder_1.ControllerHolder.BulletController.CreateBulletCustomTarget(r.Entity; this.CasterConfig.BulletType.toString(), t,
                 {
                     InitTargetLocation: e
@@ -53,10 +53,10 @@ t.GetLocation()], ["TargetLoc", e]), ControllerHolder_1.ControllerHolder.BulletC
                 if (r?.Valid)
                 {
                     const o = r.Id;
-                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 39, "创建子弹", ["BulletId", o]);
+                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 40, "创建子弹", ["BulletId", o]);
                     t = TimerSystem_1.TimerSystem.Delay(() =>
                     {
-                        this.DestroyBulletTimers.delete(o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 39, "Timer销毁子弹", ["BulletId", o]), ControllerHolder_1.ControllerHolder.BulletController.DestroyBullet(o, !1)
+                        this.DestroyBulletTimers.delete(o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 40, "Timer销毁子弹", ["BulletId", o]), ControllerHolder_1.ControllerHolder.BulletController.DestroyBullet(o, !1)
                     }; this.CasterConfig.WarningTime + this.CasterConfig.FlyTime);
                     t && this.DestroyBulletTimers.set(o, t);
                     const i = this.CasterConfig.FlyDistance / (this.CasterConfig.FlyTime * CommonDefine_1.SECOND_PER_MILLIONSECOND);
@@ -75,7 +75,7 @@ t.GetLocation()], ["TargetLoc", e]), ControllerHolder_1.ControllerHolder.BulletC
                     this.SetTimeDilationRespectOwnerEntity()
                 }
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "Bullet生成错误, 找不到场景子弹owner", ["OwnerEntityId";
+            else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "Bullet生成错误, 找不到场景子弹owner", ["OwnerEntityId";
 this.OwnerEntity.Id])
         }
     }

@@ -24,8 +24,8 @@ class LevelGamePlayModel extends ModelBase_1.ModelBase
         this.FlowerPollutionManager = void 0;
         this.PreservedCollisionProfileMap = void 0;
         this.EndPlayHookedActors = void 0;
-        this.yev = void 0;
-        this.Sev = void 0;
+        this.htv = void 0;
+        this.ltv = void 0;
         this.EUe = () =>
         {
             this.SetWorldLoad(!0)
@@ -46,8 +46,8 @@ class LevelGamePlayModel extends ModelBase_1.ModelBase
         this.MUe = new Queue_1.Queue;
         this.PreservedCollisionProfileMap = new WeakMap;
         this.EndPlayHookedActors = new WeakSet;
-        this.yev = new Map;
-        this.Sev = new Map, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.EUe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DisActiveBattleView; this.ZDe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActiveBattleView; this.JDe), !0
+        this.htv = new Map;
+        this.ltv = new Map, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.EUe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DisActiveBattleView; this.ZDe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActiveBattleView; this.JDe), !0
     }
     AddLoadNotify(t)
     {
@@ -79,13 +79,13 @@ class LevelGamePlayModel extends ModelBase_1.ModelBase
     }
     RegisterGuidePathHost(t, e)
     {
-        if (!(t <= 0 || e <= 0) && this.yev && this.Sev)
+        if (!(t <= 0 || e <= 0) && this.htv && this.ltv)
         {
-            this.yev.set(t, e);
-            var i = this.Sev.get(t);
+            this.htv.set(t, e);
+            var i = this.ltv.get(t);
             if (i && 0 !== i.length)
             {
-                this.Sev.delete(t);
+                this.ltv.delete(t);
                 var s = EntitySystem_1.EntitySystem.GetComponent(e, 168);
                 if (s)
                     for (const r of i) r(s)
@@ -94,29 +94,29 @@ class LevelGamePlayModel extends ModelBase_1.ModelBase
     }
     UnregisterGuidePathHost(t, e)
     {
-        t <= 0 || e <= 0 || this.yev && this.yev.get(t) === e && this.yev.delete(t)
+        t <= 0 || e <= 0 || this.htv && this.htv.get(t) === e && this.htv.delete(t)
     }
     GetGuidePathHost(t)
     {
         if (!(t <= 0))
         {
-            t = this.yev?.get(t);
+            t = this.htv?.get(t);
             if (!(void 0 === t || t <= 0)) return EntitySystem_1.EntitySystem.GetComponent(t, 168)
         }
     }
     RegisterPendingGuidePathHandler(i, s)
     {
-        if (!(i <= 0) && this.yev && this.Sev)
+        if (!(i <= 0) && this.htv && this.ltv)
         {
             var t = this.GetGuidePathHost(i);
             if (!t)
             {
-                let t = this.Sev.get(i);
-                return t || (t = []; this.Sev.set(i, t)), t.push(s), () =>
+                let t = this.ltv.get(i);
+                return t || (t = []; this.ltv.set(i, t)), t.push(s), () =>
                 {
                     var t;
-                    e = this.Sev?.get(i);
-                    e && (0 <= (t = e.indexOf(s)) && e.splice(t, 1); 0 === e.length) && this.Sev?.delete(i)
+                    e = this.ltv?.get(i);
+                    e && (0 <= (t = e.indexOf(s)) && e.splice(t, 1); 0 === e.length) && this.ltv?.delete(i)
                 }
             }
             s(t)
@@ -129,10 +129,10 @@ class LevelGamePlayModel extends ModelBase_1.ModelBase
         this.MUe = void 0;
         this.PreservedCollisionProfileMap = void 0;
         this.EndPlayHookedActors = void 0;
-        this.yev?.clear();
-        this.yev = void 0;
-        this.Sev?.clear();
-        this.Sev = void 0, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.EUe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DisActiveBattleView; this.ZDe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActiveBattleView; this.JDe), LevelEventLockMaskModule_1.LevelEventLockMaskModule.Clear(), !0
+        this.htv?.clear();
+        this.htv = void 0;
+        this.ltv?.clear();
+        this.ltv = void 0, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.EUe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DisActiveBattleView; this.ZDe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActiveBattleView; this.JDe), LevelEventLockMaskModule_1.LevelEventLockMaskModule.Clear(), !0
     }
 }
 exports.LevelGamePlayModel = LevelGamePlayModel;

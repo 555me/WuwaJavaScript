@@ -22,7 +22,7 @@ class GuessJokerPlotAction extends GuessJokerActionBase_1.GuessJokerActionBase
         this.SMg = !1;
         this.MMg = 0;
         this.sZh = t;
-        this.j2f = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, "GuessJokerPlotAction constructor", ["timing", t], ["playerType", e]);
+        this.j2f = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 79, "GuessJokerPlotAction constructor", ["timing", t], ["playerType", e]);
         var s = GuessJokerUtils_1.GuessJokerUtils.GetPlotConfig(e, t, i);
         if (s)
         {
@@ -33,10 +33,10 @@ class GuessJokerPlotAction extends GuessJokerActionBase_1.GuessJokerActionBase
                 var r = ConfigManager_1.ConfigManager.FlowConfig.GetFlowStateActions(s.FlowListName, s.FlowId, s.StateId);
                 (e = r && (r = r.find(e => "ShowTalk" === e.Name)) && "Talk" === (r = r.Params.TalkItems[0]).Type ? r : e) ? (this.vZ1 = e; this.MDg = s; this.yMg = o) : this.Done = !0
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJokerPlotAction Fail：AiPlotConfig is undefined", ["playerType", e], ["timing", t]);
+            else Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "GuessJokerPlotAction Fail：AiPlotConfig is undefined", ["playerType", e], ["timing", t]);
             this.Done = !0
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJokerPlotAction Fail：PlotConfig is undefined", ["playerType", e], ["timing", t], ["extraParam", i]);
+        else Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "GuessJokerPlotAction Fail：PlotConfig is undefined", ["playerType", e], ["timing", t], ["extraParam", i]);
         this.Done = !0
     }
     OnStart()
@@ -50,12 +50,12 @@ class GuessJokerPlotAction extends GuessJokerActionBase_1.GuessJokerActionBase
     EMg()
     {
         var e;
-        this.vZ1 ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, "猜鬼牌剧情 - GuessJokerPlotAction：开始播放对话", ["AiPlotConfig.Id";
+        this.vZ1 ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 79, "猜鬼牌剧情 - GuessJokerPlotAction：开始播放对话", ["AiPlotConfig.Id";
 this.AiPlotId], ["PlotConfig.Id";
 this.PlotId]), (e = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetActiveDialogLogic()) ? e.PlayDialog(this.vZ1, () =>
         {
             this.Done = !0
-        }) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 78, "GuessJokerPlotAction：未找到活跃的对话逻辑"); this.Done = !0)) : this.Done = !0
+        }) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 79, "GuessJokerPlotAction：未找到活跃的对话逻辑"); this.Done = !0)) : this.Done = !0
     }
     get Timing()
     {

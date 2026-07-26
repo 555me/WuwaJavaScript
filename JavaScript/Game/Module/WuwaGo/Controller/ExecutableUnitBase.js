@@ -8,11 +8,11 @@ class ExecutableUnitBase
 {
     constructor()
     {
-        this.Np0 = !1
+        this.Qp0 = !1
     }
     get IsExecute()
     {
-        return this.Np0
+        return this.Qp0
     }
     Create()
     {
@@ -24,7 +24,7 @@ class ExecutableUnitBase
     }
     async ExecuteAction()
     {
-        this.Np0 = !0;
+        this.Qp0 = !0;
         this.OnBeforeExecuteAction();
         try
         {
@@ -32,7 +32,7 @@ class ExecutableUnitBase
         }
         finally
         {
-            this.Np0 = !1;
+            this.Qp0 = !1;
             this.OnAfterExecuteAction()
         }
     }

@@ -89,13 +89,13 @@ class ActivityRegressHelper
     }
     static ReportRecallLog1023New(e)
     {
-        ActivityRegressHelper.qjp("1023", e)
+        ActivityRegressHelper.Vjp("1023", e)
     }
     static ReportRecallLog1024New(e; r = 0; t = 0)
     {
-        ActivityRegressHelper.qjp("1024", e, r, t)
+        ActivityRegressHelper.Vjp("1024", e, r, t)
     }
-    static qjp(e, r; t = 0; o = 0)
+    static Vjp(e, r; t = 0; o = 0)
     {
         var i = ModelManager_1.ModelManager.ActivityRegressModel.ActivityData;
         a = new LogReportDefine_1.ActivityRecallLogData;

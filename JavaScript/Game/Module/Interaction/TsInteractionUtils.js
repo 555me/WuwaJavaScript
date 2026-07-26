@@ -45,7 +45,7 @@ class TsInteractionUtils
     }
     static HandleInteractionOptionNew(t, n)
     {
-        if (this.q_i) n.OnInteractActionEnd && n.OnInteractActionEnd(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "当前正在等待交互协议返回，无法继续发送交互请求");
+        if (this.q_i) n.OnInteractActionEnd && n.OnInteractActionEnd(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 37, "当前正在等待交互协议返回，无法继续发送交互请求");
         else switch (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DynamicInteractServerResponse, t.Guid), 3 !== t.OptionType && Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity?.GetComponent(76)?.CollectSampleAndSend(!0), t.DelayRemove ? 3 : t.OptionType)
         {
             case 0:
@@ -86,7 +86,7 @@ class TsInteractionUtils
                 }
                 break;
             default:
-                Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 18, "未定义的交互选项类型", ["optionType", t.OptionType])
+                Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 19, "未定义的交互选项类型", ["optionType", t.OptionType])
         }
     }
     static IsInteractHintViewOpened()
@@ -99,30 +99,30 @@ class TsInteractionUtils
     }
     static async OpenInteractHintView()
     {
-        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "[InteractionDebug]尝试打开交互界面"); this.IsInteractHintViewOpened()) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "[InteractionDebug]尝试打开交互界面时，交互界面已经打开，直接做刷新");
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 37, "[InteractionDebug]尝试打开交互界面"); this.IsInteractHintViewOpened()) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 37, "[InteractionDebug]尝试打开交互界面时，交互界面已经打开，直接做刷新");
         this.UpdateInteractHintView(), !0;
         if (UiManager_1.UiManager.IsViewOpen("InteractionHintView") || UiManager_1.UiManager.IsViewCreating("InteractionHintView")) return !0;
-        if (this.WaitOpenViewName) return UiManager_1.UiManager.IsViewShow(this.WaitOpenViewName) && this.N_i(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "[InteractionDebug]尝试打开交互界面时，交互在等待打开其他界面，直接返回", ["WaitOpenViewName";
+        if (this.WaitOpenViewName) return UiManager_1.UiManager.IsViewShow(this.WaitOpenViewName) && this.N_i(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 37, "[InteractionDebug]尝试打开交互界面时，交互在等待打开其他界面，直接返回", ["WaitOpenViewName";
 this.WaitOpenViewName]), !1;
-        TsInteractionUtils.G_i = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "[InteractionDebug]尝试打开交互界面，开始打开交互界面");
+        TsInteractionUtils.G_i = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 37, "[InteractionDebug]尝试打开交互界面，开始打开交互界面");
         var e = await UiManager_1.UiManager.OpenViewAsync("InteractionHintView");
-        return TsInteractionUtils.G_i = void 0 !== e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "[InteractionDebug]尝试打开交互界面，完成打开交互界面", ["bSuccess", TsInteractionUtils.G_i]), TsInteractionUtils.G_i
+        return TsInteractionUtils.G_i = void 0 !== e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 37, "[InteractionDebug]尝试打开交互界面，完成打开交互界面", ["bSuccess", TsInteractionUtils.G_i]), TsInteractionUtils.G_i
     }
     static CloseInteractHintView(e = "Unknown")
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "[InteractionDebug]尝试关闭交互界面");
-        this.IsInteractHintViewOpened() ? UiManager_1.UiManager.IsViewDestroying("InteractionHintView") ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "[InteractionDebug]尝试关闭交互界面时，交互界面已经在关闭中") : ("Unknown" !== e && Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 93, "[InteractionDebug]尝试关闭交互界面", ["reason", e]), UiManager_1.UiManager.CloseViewAsync("InteractionHintView").then(() =>
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 37, "[InteractionDebug]尝试关闭交互界面");
+        this.IsInteractHintViewOpened() ? UiManager_1.UiManager.IsViewDestroying("InteractionHintView") ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 37, "[InteractionDebug]尝试关闭交互界面时，交互界面已经在关闭中") : ("Unknown" !== e && Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 94, "[InteractionDebug]尝试关闭交互界面", ["reason", e]), UiManager_1.UiManager.CloseViewAsync("InteractionHintView").then(() =>
         {
-            TsInteractionUtils.G_i = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "[InteractionDebug]尝试关闭交互界面完成")
+            TsInteractionUtils.G_i = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 37, "[InteractionDebug]尝试关闭交互界面完成")
         }, () =>
-        {})) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "[InteractionDebug]尝试关闭交互界面时，检测到交互界面没有打开")
+        {})) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 37, "[InteractionDebug]尝试关闭交互界面时，检测到交互界面没有打开")
     }
     static RegisterWaitOpenViewName(e)
     {
         e ? this.WaitOpenViewName !== e && UiConfig_1.UiConfig.TryGetViewInfo(e)?.Type === UiLayerType_1.ELayerType.Normal && (this.WaitOpenViewName || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnViewDone; this.O_i); this.WaitOpenViewName = e, InputDistributeController_1.InputDistributeController.RefreshInputTag(), TimerSystem_1.TimerSystem.Delay(() =>
         {
-            this.WaitOpenViewName === e && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 36, "等待界面打开超时"); this.N_i())
-        }, 1e4)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 36, "等待打开的界面为 Undefined")
+            this.WaitOpenViewName === e && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 37, "等待界面打开超时"); this.N_i())
+        }, 1e4)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 37, "等待打开的界面为 Undefined")
     }
     static Init()
     {
@@ -176,7 +176,7 @@ this.WaitOpenViewName]), !1;
                         {
                             var n = t.GetOptionByIndex(e);
                             if (n)
-                                if ("Actions" !== n.Type.Type) Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 36, "[基础交互选项继续执行]实体当前交互不是行为");
+                                if ("Actions" !== n.Type.Type) Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 37, "[基础交互选项继续执行]实体当前交互不是行为");
                                 else
                                 {
                                     var i = n.Type;
@@ -191,31 +191,31 @@ this.WaitOpenViewName]), !1;
                                     }
                                     ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(i.Actions, e, r.W5n, r.w5n, r.K5n, r.mvs, r.sS_)
                                 }
-                            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 36, "[基础交互选项继续执行]实体当前交互选项为空")
+                            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 37, "[基础交互选项继续执行]实体当前交互选项为空")
                         }
-                        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 36, "[基础交互选项继续执行]实体交互控制器为空")
+                        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 37, "[基础交互选项继续执行]实体交互控制器为空")
                     }
-                    else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 36, "[基础交互选项继续执行]实体交互组件为空")
+                    else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 37, "[基础交互选项继续执行]实体交互组件为空")
                 }
-                else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 36, "[基础交互选项继续执行]查找不到对应实体")
+                else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 37, "[基础交互选项继续执行]查找不到对应实体")
             }
-            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 36, "[基础交互选项继续执行]等待实体超时")
+            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 37, "[基础交互选项继续执行]等待实体超时")
         }, LevelGeneralNetworks_1.WAIT_ENTITY_ERROR_TIME, !0, !0)
     }
     static HandleEntityDynamicInteractByServerNotify(e, t)
     {
         var n, i, r;
         o = LevelGeneralContextUtil_1.LevelGeneralContextUtil.CreateByServerContext(e?.cvs);
-        o ? (t = (n = ModelManager_1.ModelManager.InteractionModel).GetDynamicConfig(t)) ? "Actions" !== t.Type.Type ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 36, "[动态交互选项继续执行]动态交互选项不是行为") : (o instanceof LevelGeneralContextDefine_1.EntityContext && (i = o.EntityId; r = ModelManager_1.ModelManager.CreatureModel?.GetCreatureDataId(i); n.SetInteractTarget(i); n.SetInterctCreatureDataId(r)), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(t.Type.Actions, o, e.W5n, e.w5n, e.K5n, e.mvs, e.sS_)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 36, "[动态交互选项继续执行]动态交互选项为空") : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 36, "[动态交互选项继续执行]上下文缺失")
+        o ? (t = (n = ModelManager_1.ModelManager.InteractionModel).GetDynamicConfig(t)) ? "Actions" !== t.Type.Type ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 37, "[动态交互选项继续执行]动态交互选项不是行为") : (o instanceof LevelGeneralContextDefine_1.EntityContext && (i = o.EntityId; r = ModelManager_1.ModelManager.CreatureModel?.GetCreatureDataId(i); n.SetInteractTarget(i); n.SetInterctCreatureDataId(r)), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(t.Type.Actions, o, e.W5n, e.w5n, e.K5n, e.mvs, e.sS_)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 37, "[动态交互选项继续执行]动态交互选项为空") : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 37, "[动态交互选项继续执行]上下文缺失")
     }
     static HandleInteractionSecondConfirm(e, t, n)
     {
         if (e)
         {
-            if (e.ConfirmBox) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 93, "[执行交互] 二次确认交互", ["EntityId", t.InteractEntity.EntityId], ["二次确认类型", e.ConfirmBox.Type]), InteractConfirmController_1.InteractConfirmController.HandleAction(e, n) || (t.OnInteractActionEnd && t.OnInteractActionEnd(), 0);
+            if (e.ConfirmBox) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 94, "[执行交互] 二次确认交互", ["EntityId", t.InteractEntity.EntityId], ["二次确认类型", e.ConfirmBox.Type]), InteractConfirmController_1.InteractConfirmController.HandleAction(e, n) || (t.OnInteractActionEnd && t.OnInteractActionEnd(), 0);
             TsInteractionUtils.HandleInteractionOptionNew(e, t)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 93, "[执行交互] 未提供交互选项信息", ["EntityId", t.InteractEntity.EntityId]);
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 94, "[执行交互] 未提供交互选项信息", ["EntityId", t.InteractEntity.EntityId]);
         return 0
     }
     static CheckTeleportInterceptByOption(e, t)
@@ -234,7 +234,7 @@ this.WaitOpenViewName]), !1;
                     {
                         var a = Vector_1.Vector.Create(_.TargetPosition[0], _.TargetPosition[1], _.TargetPosition[2]),
                             [s, l] = ResourceManagerController_1.ResourceManagerController.IsBlockResourceDownloaded(_.TargetMapConfigId, a);
-                        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 93, "交互实体确认需要进行拦截检测", ["EntityId", n?.Id], ["PdDataId";
+                        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 94, "交互实体确认需要进行拦截检测", ["EntityId", n?.Id], ["PdDataId";
 i.GetPbDataId()], ["OptionIndex", r], ["CurDungeonId", o], ["TargetDungeonId", _.TargetMapConfigId], ["TargetPosition", a], ["Result", s], ["needReLogin", l]), !s) return (a = new ConfirmBoxDefine_1.ConfirmBoxDataNew(405)).FunctionMap.set(1, () =>
                         {
                             ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView(), ControllerHolder_1.ControllerHolder.ReConnectController.Logout(ReconnectDefine_1.ELogoutReason.InvalidTeleportPosition)
@@ -253,7 +253,7 @@ i.GetPbDataId()], ["OptionIndex", r], ["CurDungeonId", o], ["TargetDungeonId", _
             {
                 var r;
                 if ("OnMotor" === o)
-                    if (n?.HasExactTag(1325052483)) return r = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("InteractProhibitTips_Motor"), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(9, void 0, void 0, [r]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 93, "选项被锁定，不允许交互", ["OptionLockType", o], ["optionInstanceId", e]), !0
+                    if (n?.HasExactTag(1325052483)) return r = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("InteractProhibitTips_Motor"), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(9, void 0, void 0, [r]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 94, "选项被锁定，不允许交互", ["OptionLockType", o], ["optionInstanceId", e]), !0
             }
         return !1
     }

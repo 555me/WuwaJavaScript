@@ -10,8 +10,8 @@ class Capability
     {
         this.OwnerGameObject = t;
         this.ac = 0;
-        this.hj0 = [];
-        this._j0 = void 0
+        this.Yj0 = [];
+        this.Jj0 = void 0
     }
     GetDefaultConfig()
     {
@@ -24,8 +24,8 @@ class Capability
     }
     GetConfig()
     {
-        return void 0 === this._j0 && (this._j0 = this.GetDefaultConfig());
-        this._j0
+        return void 0 === this.Jj0 && (this.Jj0 = this.GetDefaultConfig());
+        this.Jj0
     }
     Activate()
     {}
@@ -37,7 +37,7 @@ class Capability
     }
     IsBlocked()
     {
-        return 0 < this.hj0.length
+        return 0 < this.Yj0.length
     }
     GetState()
     {
@@ -61,15 +61,15 @@ class Capability
     }
     InternalAddBlock(t)
     {
-        this.hj0.push(t)
+        this.Yj0.push(t)
     }
     InternalRemoveBlock(i, e)
     {
-        for (let t = this.hj0.length - 1; 0 <= t;
+        for (let t = this.Yj0.length - 1; 0 <= t;
             --t)
         {
-            var s = this.hj0[t];
-            if (s.Tag === i && s.Instigator === e) return void this.hj0.splice(t, 1)
+            var s = this.Yj0[t];
+            if (s.Tag === i && s.Instigator === e) return void this.Yj0.splice(t, 1)
         }
     }
 }

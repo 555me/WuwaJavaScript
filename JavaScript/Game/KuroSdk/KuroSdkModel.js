@@ -66,7 +66,7 @@ class KuroSdkModel extends ModelBase_1.ModelBase
         this.GmIntroductionLink = "";
         this.IntroductionNoticeState = !1;
         this.a0d = [];
-        this.fB0 = new Map
+        this.zB0 = new Map
     }
     OnInit()
     {
@@ -76,7 +76,7 @@ class KuroSdkModel extends ModelBase_1.ModelBase
     }
     OnGetSdkBlockUserMap(e)
     {
-        this.SdkBlockUserMap = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "SDK屏蔽好友列表", ["blockUserMap", e]);
+        this.SdkBlockUserMap = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "SDK屏蔽好友列表", ["blockUserMap", e]);
         this.kxa = !0
     }
     async GetSdkBlockUserMap()
@@ -263,7 +263,7 @@ class KuroSdkModel extends ModelBase_1.ModelBase
     }
     OnSdkFocusChange(e)
     {
-        this.SdkGetFocusState = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "OnSdkFocusChange", ["state", e]);
+        this.SdkGetFocusState = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "OnSdkFocusChange", ["state", e]);
         this.SdkGetFocusState ? UiNavigationGlobalData_1.UiNavigationGlobalData.AddBlockListenerFocusTag("SdkFocus") : UiNavigationGlobalData_1.UiNavigationGlobalData.DeleteBlockListenerFocusTag("SdkFocus"), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSdkFocusStateChange; this.SdkGetFocusState)
     }
     GetSdkFocusState()
@@ -272,11 +272,11 @@ class KuroSdkModel extends ModelBase_1.ModelBase
     }
     SetPlayStationPlayOnlyState(e)
     {
-        this.PlayStationPlayOnlyState = e, ControllerHolder_1.ControllerHolder.KuroSdkController.SetPlayOnly(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "SetPlayStationPlayOnlyState", ["state", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshMenuSetting, GameSettingsDefine_1.EFunction.PlayStationOnly)
+        this.PlayStationPlayOnlyState = e, ControllerHolder_1.ControllerHolder.KuroSdkController.SetPlayOnly(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "SetPlayStationPlayOnlyState", ["state", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshMenuSetting, GameSettingsDefine_1.EFunction.PlayStationOnly)
     }
     SetXboxPlayOnlyState(e)
     {
-        this.XboxPlayOnlyState = e, ControllerHolder_1.ControllerHolder.KuroSdkController.SetPlayOnly(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "SetXboxPlayOnlyState", ["state", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshMenuSetting, GameSettingsDefine_1.EFunction.XboxOnly)
+        this.XboxPlayOnlyState = e, ControllerHolder_1.ControllerHolder.KuroSdkController.SetPlayOnly(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "SetXboxPlayOnlyState", ["state", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshMenuSetting, GameSettingsDefine_1.EFunction.XboxOnly)
     }
     GetSdkPackageId()
     {
@@ -292,7 +292,7 @@ class KuroSdkModel extends ModelBase_1.ModelBase
     }
     SetIntroductionData(e)
     {
-        this.jrd = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "SetIntroductionData", ["data", e]);
+        this.jrd = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "SetIntroductionData", ["data", e]);
         this.Hrd()
     }
     GetIntroductionData()
@@ -437,12 +437,12 @@ class KuroSdkModel extends ModelBase_1.ModelBase
     {
         ControllerHolder_1.ControllerHolder.KuroSdkController.CheckPermission(e, 0; e =>
         {
-            this.fB0.set(t, e)
+            this.zB0.set(t, e)
         })
     }
     GetPlayerChatPermission(e)
     {
-        return this.fB0.get(e) ?? !0
+        return this.zB0.get(e) ?? !0
     }
     GetRoomRestriction()
     {

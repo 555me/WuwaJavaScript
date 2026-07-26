@@ -21,11 +21,11 @@ class GuideController extends UiControllerBase_1.UiControllerBase
 {
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(26419; this.vJt)
+        Net_1.Net.Register(21414; this.vJt)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(26419)
+        Net_1.Net.UnRegister(21414)
     }
     static MJt()
     {
@@ -47,11 +47,11 @@ class GuideController extends UiControllerBase_1.UiControllerBase
     }
     static OnAddEvents()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GuideGroupOpening; this.IJt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnterGameSuccess; this.TJt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange; this.XBo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading; this.FWe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActiveBattleView; this.LJt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBlackFadeScreenFinish; this.LJt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleSettlementStateChanged; this.LJt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCameraSequenceSetUiVisible; this.ndd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NotifyGuideBreakFocus; this.lWg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGuideTriggerEvent; this.r4p)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GuideGroupOpening; this.IJt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnterGameSuccess; this.TJt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange; this.XBo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading; this.FWe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActiveBattleView; this.LJt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBlackFadeScreenFinish; this.LJt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleSettlementStateChanged; this.LJt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCameraSequenceSetUiVisible; this.ndd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NotifyGuideBreakFocus; this.lWg), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGuideTriggerEvent; this.i4p)
     }
     static OnRemoveEvents()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GuideGroupOpening; this.IJt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnterGameSuccess; this.TJt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange; this.XBo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading; this.FWe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActiveBattleView; this.LJt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBlackFadeScreenFinish; this.LJt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleSettlementStateChanged; this.LJt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCameraSequenceSetUiVisible; this.ndd), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NotifyGuideBreakFocus; this.lWg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGuideTriggerEvent; this.r4p);
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GuideGroupOpening; this.IJt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.EnterGameSuccess; this.TJt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange; this.XBo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading; this.FWe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActiveBattleView; this.LJt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBlackFadeScreenFinish; this.LJt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleSettlementStateChanged; this.LJt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCameraSequenceSetUiVisible; this.ndd), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NotifyGuideBreakFocus; this.lWg), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGuideTriggerEvent; this.i4p);
         this.yJt()
     }
     static OnAddOpenViewCheckFunction()
@@ -67,7 +67,7 @@ class GuideController extends UiControllerBase_1.UiControllerBase
     }
     static FinishGuide(o, e)
     {
-        e ? GuideController.RJt(o) : ((e = Protocol_1.Aki.Protocol.uos.create()).S9n = o, Net_1.Net.Call(19952, e; e =>
+        e ? GuideController.RJt(o) : ((e = Protocol_1.Aki.Protocol.uos.create()).S9n = o, Net_1.Net.Call(29779, e; e =>
         {
             var t;
             e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (t = e?.Q4n; e = void 0 === e, Log_1.Log.CheckError()) && Log_1.Log.Error("Guide", 16, "引导请求服务端完成失败", ["组Id", o], ["errorCode", t], ["responseNull", e]), GuideController.RJt(o)
@@ -93,7 +93,7 @@ class GuideController extends UiControllerBase_1.UiControllerBase
     }
     static TryFinishRunningGuides()
     {
-        for (const e of ModelManager_1.ModelManager.GuideModel.GetRunningGroupIdList()) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 64, "停止当前引导: " + e), GuideController.TryFinishGuide(e)
+        for (const e of ModelManager_1.ModelManager.GuideModel.GetRunningGroupIdList()) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 65, "停止当前引导: " + e), GuideController.TryFinishGuide(e)
     }
     static FinishGuideGm(e)
     {
@@ -105,7 +105,7 @@ class GuideController extends UiControllerBase_1.UiControllerBase
     }
     static ResetFinishedGuide(e)
     {
-        ModelManager_1.ModelManager.GuideModel.IsGroupFinished(e) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 53, "重置已完成引导", ["groupId", e]), ModelManager_1.ModelManager.GuideModel.ResetFinishedGuide(e), GuideController.AJt(e))
+        ModelManager_1.ModelManager.GuideModel.IsGroupFinished(e) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 54, "重置已完成引导", ["groupId", e]), ModelManager_1.ModelManager.GuideModel.ResetFinishedGuide(e), GuideController.AJt(e))
     }
     static AJt(e)
     {
@@ -159,17 +159,17 @@ GuideController.SJt = e =>
 {
     GuideController.TryStartGuide(e[0]) || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerResetEvent)
 };
-GuideController.r4p = e =>
+GuideController.i4p = e =>
 {
-    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[GuideTriggerEvent]: " + e)
+    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "[GuideTriggerEvent]: " + e)
 };
 GuideController.DJt = () => !ModelManager_1.ModelManager.BattleUiModel.IsInBattleSettlement;
 GuideController.IJt = (t, o) =>
 {
     var e = Protocol_1.Aki.Protocol.los.create();
-    e.S9n = t, Net_1.Net.Call(24061, e; e =>
+    e.S9n = t, Net_1.Net.Call(18262, e; e =>
     {
-        e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.GuideModel.SwitchGroupState(t, 0), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20047, e.lvs)) : o || ModelManager_1.ModelManager.GuideModel.SwitchGroupState(t, 2)
+        e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.GuideModel.SwitchGroupState(t, 0), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29786, e.lvs)) : o || ModelManager_1.ModelManager.GuideModel.SwitchGroupState(t, 2)
     })
 };
 GuideController.LJt = () =>
@@ -194,7 +194,7 @@ GuideController.FWe = () =>
 GuideController.TJt = () =>
 {
     var e = Protocol_1.Aki.Protocol.aos.create();
-    Net_1.Net.Call(26708, e; e =>
+    Net_1.Net.Call(23491, e; e =>
     {
         if (e)
         {
@@ -215,7 +215,7 @@ GuideController.ndd = (e, t) =>
 };
 GuideController.lWg = () =>
 {
-    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "外部Notify中断当前引导的聚焦引导"), ModelManager_1.ModelManager.GuideModel.BreakTypeViewStep(4)
+    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "外部Notify中断当前引导的聚焦引导"), ModelManager_1.ModelManager.GuideModel.BreakTypeViewStep(4)
 };
 GuideController.Asu = !0;
 //# sourceMappingURL=GuideController.js.map

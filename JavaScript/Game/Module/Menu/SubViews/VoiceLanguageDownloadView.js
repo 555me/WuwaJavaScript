@@ -87,15 +87,15 @@ class VoiceLanguageDownloadView extends LanguageSettingViewBase_1.LanguageSettin
                             t.FunctionMap.set(2, () =>
                             {
                                 var e;
-                                a ? (e = this.SelectedToggle.GetIndex(), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.VoiceLanguage, e), GameSettingsManager_1.GameSettingsManager.OverrideLoginCacheValue(GameSettingsDefine_1.EFunction.VOICELANGUAGE, e), UiManager_1.UiManager.GetViewByName("LoginView") ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "登录界面态下载语音确认", ["languageCode";
-this.SelectedToggle.Updater.LanguageCode], ["index", e]), ControllerHolder_1.ControllerHolder.ReConnectController.Logout(ReconnectDefine_1.ELogoutReason.LoginViewQuit)) : Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 95, "登录界面态下载语音确认时未找到 LoginView 实例，已写入设置但未触发 LogOut", ["languageCode";
+                                a ? (e = this.SelectedToggle.GetIndex(), LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.VoiceLanguage, e), GameSettingsManager_1.GameSettingsManager.OverrideLoginCacheValue(GameSettingsDefine_1.EFunction.VOICELANGUAGE, e), UiManager_1.UiManager.GetViewByName("LoginView") ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 96, "登录界面态下载语音确认", ["languageCode";
+this.SelectedToggle.Updater.LanguageCode], ["index", e]), ControllerHolder_1.ControllerHolder.ReConnectController.Logout(ReconnectDefine_1.ELogoutReason.LoginViewQuit)) : Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 96, "登录界面态下载语音确认时未找到 LoginView 实例，已写入设置但未触发 LogOut", ["languageCode";
 this.SelectedToggle.Updater.LanguageCode])) : (this.SelectedToggle.Updater.Update(this.SelectedToggle, GlobalData_1.GlobalData.World).then(() =>
                                 {
-                                    Log_1.Log.CheckInfo() && Log_1.Log.Info("HotPatch", 30, `Language ${this.SelectedToggle.Updater.LanguageCode} download success`);
+                                    Log_1.Log.CheckInfo() && Log_1.Log.Info("HotPatch", 31, `Language ${this.SelectedToggle.Updater.LanguageCode} download success`);
                                     this.RefreshUiBySelect(this.SelectedToggle)
                                 }, () =>
                                 {
-                                    Log_1.Log.CheckInfo() && Log_1.Log.Info("HotPatch", 30, `Language ${this.SelectedToggle.Updater.LanguageCode} download fail`);
+                                    Log_1.Log.CheckInfo() && Log_1.Log.Info("HotPatch", 31, `Language ${this.SelectedToggle.Updater.LanguageCode} download fail`);
                                     this.RefreshUiBySelect(this.SelectedToggle)
                                 }); this.RefreshUiBySelect(this.SelectedToggle))
                             })
@@ -149,7 +149,7 @@ this.SelectedToggle.Updater.LanguageCode])) : (this.SelectedToggle.Updater.Updat
     {
         var t, i;
         a = e.GetUpdater();
-        void 0 !== a && (a.IsDownloading ? this.ConfirmButton.SetLocalText("PauseDownload") : 2 !== a.Status && this.ConfirmButton.SetLocalText("DownloadLanguage"); 2 === a.Status && this.ConfirmButton.SetLocalText("DeleteLanguage"); t = MenuController_1.MenuController.GetTargetConfig(GameSettingsDefine_1.EFunction.VOICELANGUAGE); i = 2 === a.Status && e.GetIndex() === t, Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "[语音下载] ChangeButtonByToggleState", ["toggleIndex";
+        void 0 !== a && (a.IsDownloading ? this.ConfirmButton.SetLocalText("PauseDownload") : 2 !== a.Status && this.ConfirmButton.SetLocalText("DownloadLanguage"); 2 === a.Status && this.ConfirmButton.SetLocalText("DeleteLanguage"); t = MenuController_1.MenuController.GetTargetConfig(GameSettingsDefine_1.EFunction.VOICELANGUAGE); i = 2 === a.Status && e.GetIndex() === t, Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 96, "[语音下载] ChangeButtonByToggleState", ["toggleIndex";
 e.GetIndex()], ["targetIndex", t], ["updaterStatus", a.Status], ["isDownloading", a.IsDownloading], ["isInUse", i]), i ? this.ConfirmButton.SetFunction(this.qBi) : this.ConfirmButton.SetFunction(this.GBi))
     }
     OnSelected(e, t)
@@ -159,7 +159,7 @@ e.GetIndex()], ["targetIndex", t], ["updaterStatus", a.Status], ["isDownloading"
     }
     CheckRoleLangCustom()
     {
-        return !CloudGameManager_1.CloudGameManager.IsCloudGame && 2 === (this.SelectedToggle?.Updater.Status ?? 0) && !!CommonParamById_1.configCommonParamById.GetBoolConfig("NeedShowRoleLangCustom") && (!GameSettingsManager_1.GameSettingsManager.IsGameSettingsAppliedOnOpenLoading || 0 < (LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleLangCustomRecord) ?? new Set).size)
+        return 2 === (this.SelectedToggle?.Updater.Status ?? 0) && !!CommonParamById_1.configCommonParamById.GetBoolConfig("NeedShowRoleLangCustom") && (!GameSettingsManager_1.GameSettingsManager.IsGameSettingsAppliedOnOpenLoading || 0 < (LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleLangCustomRecord) ?? new Set).size)
     }
     RefreshRoleHint(e)
     {
@@ -200,7 +200,7 @@ class LanguageDownloadTips extends ResourceUpdateView_1.ResourceUpdateViewBase
     }
     UpdatePatchProgress(e, t, i, a)
     {
-        this.OBi ? t === i && (this.OBi.CalculateDownloadStatus("LanguageDownloadTips UpdatePatchProgress"); 2 === this.OBi.Status) && ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("LanguageDownloadFinished"; this.kBi) : Log_1.Log.CheckError() && Log_1.Log.Error("HotPatch", 64, "UpdatePatchProgress时，找不到对应的LanguageUpdater")
+        this.OBi ? t === i && (this.OBi.CalculateDownloadStatus("LanguageDownloadTips UpdatePatchProgress"); 2 === this.OBi.Status) && ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("LanguageDownloadFinished"; this.kBi) : Log_1.Log.CheckError() && Log_1.Log.Error("HotPatch", 65, "UpdatePatchProgress时，找不到对应的LanguageUpdater")
     }
 }
 class VoiceLanguageToggle extends LanguageSettingViewBase_1.LanguageToggleBase
@@ -210,7 +210,7 @@ class VoiceLanguageToggle extends LanguageSettingViewBase_1.LanguageToggleBase
         super(...arguments);
         this.IRn = void 0;
         this.Updater = void 0;
-        this.pDv = StringUtils_1.EMPTY_STRING;
+        this.KWv = StringUtils_1.EMPTY_STRING;
         this.FBi = void 0
     }
     async ShowNotEnoughSpaceConfirmation(a)
@@ -230,7 +230,7 @@ class VoiceLanguageToggle extends LanguageSettingViewBase_1.LanguageToggleBase
     }
     UpdatePatchProgress(e, t, i, a)
     {
-        this.Updater ? (this.VBi(t, i, a); t === i && (this.Updater.CalculateDownloadStatus("VoiceLanguageToggle UpdatePatchProgress"); this.FBi?.())) : Log_1.Log.CheckError() && Log_1.Log.Error("HotPatch", 64, "UpdatePatchProgress时，找不到对应的LanguageUpdater", ["languageCode";
+        this.Updater ? (this.VBi(t, i, a); t === i && (this.Updater.CalculateDownloadStatus("VoiceLanguageToggle UpdatePatchProgress"); this.FBi?.())) : Log_1.Log.CheckError() && Log_1.Log.Error("HotPatch", 65, "UpdatePatchProgress时，找不到对应的LanguageUpdater", ["languageCode";
 this.IRn])
     }
     SetDownloadStatusCallback(e)
@@ -241,14 +241,14 @@ this.IRn])
     {
         var i = this.GetText(2);
         if (this.Updater)
-            if (i.SetUIActive(!0); this.Updater.IsDownloading) this.pDv === StringUtils_1.EMPTY_STRING ? this.VBi(this.Updater.LocalDiskSize; this.Updater.TotalDiskSize, 0n) : i.SetText(this.pDv);
+            if (i.SetUIActive(!0); this.Updater.IsDownloading) i.SetText(this.KWv);
             else
             {
                 let e = StringUtils_1.EMPTY_STRING;
                 t = LauncherTextLib_1.LauncherTextLib.SpaceSizeFormat(this.Updater.TotalDiskSize);
                 var a = MenuController_1.MenuController.GetTargetConfig(GameSettingsDefine_1.EFunction.VOICELANGUAGE);
                 o = this.Index === a;
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 95, "[语音下载] VoiceLanguageToggle.RefreshUi", ["index";
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 96, "[语音下载] VoiceLanguageToggle.RefreshUi", ["index";
 this.Index], ["targetIndex", a], ["languageCode";
 this.IRn], ["updaterStatus";
 this.Updater.Status], ["isInUse", o]), o ? e = ConfigManager_1.ConfigManager.TextConfig.GetTextById("InUse") : 1 === this.Updater.Status ? (e = ConfigManager_1.ConfigManager.TextConfig.GetTextById("Pausing"); a = LauncherTextLib_1.LauncherTextLib.SpaceSizeFormat(this.Updater.LocalDiskSize); o = t; this.ProgressBuilder.Clear(); this.ProgressBuilder.Append(a, StringUtils_1.SLASH_STRING, o); t = this.ProgressBuilder.ToString()) : 0 === this.Updater.Status && (e = ConfigManager_1.ConfigManager.TextConfig.GetTextById("NotDownloaded"); t = StringUtils_1.EMPTY_STRING);
@@ -256,7 +256,7 @@ this.Updater.Status], ["isInUse", o]), o ? e = ConfigManager_1.ConfigManager.Tex
                 this.ProgressBuilder.Append(e, StringUtils_1.TAB_STRING, t);
                 i.SetText(this.ProgressBuilder.ToString())
             }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("HotPatch", 64, "RefreshUi时，找不到对应的LanguageUpdater", ["languageCode";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("HotPatch", 65, "RefreshUi时，找不到对应的LanguageUpdater", ["languageCode";
 this.IRn]);
         i.SetUIActive(!1)
     }
@@ -268,8 +268,8 @@ this.IRn]);
     {
         super.OnStart();
         this.IRn = GameSettingsManager_1.GameSettingsManager.GetAudioCodeById(this.Index);
-        this.IRn ? (this.Updater = LanguageUpdateManager_1.LanguageUpdateManager.GetUpdater(this.IRn); this.Updater ? (this.Updater.UpdateView.SetImplement(this); this.RefreshUi()) : Log_1.Log.CheckError() && Log_1.Log.Error("HotPatch", 64, "创建VoiceLanguageToggle时，找不到对应的LanguageUpdater", ["languageCode";
-this.IRn])) : Log_1.Log.CheckError() && Log_1.Log.Error("HotPatch", 64, "创建VoiceLanguageToggle时，找不到对应的语言配置", ["Index";
+        this.IRn ? (this.Updater = LanguageUpdateManager_1.LanguageUpdateManager.GetUpdater(this.IRn); this.Updater ? (this.Updater.UpdateView.SetImplement(this); this.Updater.CalculateDownloadStatus("VoiceLanguageToggle OnStart"); this.RefreshUi()) : Log_1.Log.CheckError() && Log_1.Log.Error("HotPatch", 65, "创建VoiceLanguageToggle时，找不到对应的LanguageUpdater", ["languageCode";
+this.IRn])) : Log_1.Log.CheckError() && Log_1.Log.Error("HotPatch", 65, "创建VoiceLanguageToggle时，找不到对应的语言配置", ["Index";
 this.Index])
     }
     GetUpdater()
@@ -283,12 +283,12 @@ this.Index])
         t = LauncherTextLib_1.LauncherTextLib.SpaceSizeFormat(t);
         this.ProgressBuilder.Clear();
         this.ProgressBuilder.Append(e, StringUtils_1.SLASH_STRING, t);
-        this.pDv = this.ProgressBuilder.ToString();
-        this.GetText(2).SetText(this.pDv)
+        this.KWv = this.ProgressBuilder.ToString();
+        this.GetText(2).SetText(this.KWv)
     }
     OnBeforeDestroy()
     {
-        this.Updater ? (this.Updater.UpdateView.SetImplement(void 0); this.Updater.UpdateView.SetImplement(new LanguageDownloadTips(this.Updater; this.GetMainText()))) : Log_1.Log.CheckError() && Log_1.Log.Error("HotPatch", 64, "销毁VoiceLanguageToggle时，找不到对应的LanguageUpdater", ["languageCode";
+        this.Updater ? (this.Updater.UpdateView.SetImplement(void 0); this.Updater.UpdateView.SetImplement(new LanguageDownloadTips(this.Updater; this.GetMainText()))) : Log_1.Log.CheckError() && Log_1.Log.Error("HotPatch", 65, "销毁VoiceLanguageToggle时，找不到对应的LanguageUpdater", ["languageCode";
 this.IRn])
     }
 }

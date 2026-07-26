@@ -332,7 +332,7 @@ this.GetItem(4)];
     }
     Rzu(t, i)
     {
-        if (t.length <= 0 || this.$_d) Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "物品检视，对话框效果无对话或重复执行"), i();
+        if (t.length <= 0 || this.$_d) Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 49, "物品检视，对话框效果无对话或重复执行"), i();
         else
         {
             this.$_d = !0;

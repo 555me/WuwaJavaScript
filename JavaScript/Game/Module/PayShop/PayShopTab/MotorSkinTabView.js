@@ -76,7 +76,7 @@ class SkinItemContent extends GridProxyAbstract_1.GridProxyAbstract
         this.x7f = void 0;
         this.D3g = void 0;
         this.NOe = 0;
-        this.uYp = void 0;
+        this.gYp = void 0;
         this.d2t = () => new RewardItemGrid;
         this.zSl = () =>
         {
@@ -109,7 +109,7 @@ this.zSl]]
         this.D3g = new TotalTopUpPayAdditiveTagItem_1.TotalTopUpPayAdditiveTagItem;
         this.D3g.CreateByResourceIdAsync("UiItem_CumulativeRechargeScoreTag"; this.GetItem(17)).then(() =>
         {
-            void 0 !== this.uYp && this.D3g?.RefreshByGoodsId(this.uYp)
+            void 0 !== this.gYp && this.D3g?.RefreshByGoodsId(this.gYp)
         })
     }
     Refresh(t, i, e)
@@ -138,8 +138,8 @@ this.zSl]]
                     })
                 });
                 this.H3e?.RefreshByData(s);
-                this.uYp = t?.ShopMotorSkinData?.GetPayShopGoods()?.GetGoodsId() ?? 0;
-                this.D3g?.InAsyncLoading() || this.D3g?.RefreshByGoodsId(this.uYp)
+                this.gYp = t?.ShopMotorSkinData?.GetPayShopGoods()?.GetGoodsId() ?? 0;
+                this.D3g?.InAsyncLoading() || this.D3g?.RefreshByGoodsId(this.gYp)
             }
         }
     }

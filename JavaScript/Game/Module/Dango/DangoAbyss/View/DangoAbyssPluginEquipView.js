@@ -143,7 +143,7 @@ this.fh1]]
         this.CB1 = [];
         this.Lk1 = this.yil.GetSlotIndex();
         var t = this.yil.GetDangoId();
-        i = (Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 75, "打开装备页", ["dangoId", t]), ModelManager_1.ModelManager.DangoAbyssModel.GetRecoveryAvailable());
+        i = (Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 76, "打开装备页", ["dangoId", t]), ModelManager_1.ModelManager.DangoAbyssModel.GetRecoveryAvailable());
         i = (this.GetButton(2).RootUIComp.SetUIActive(i); this.SetButtonUiActive(13, !1); this.pO(), ModelManager_1.ModelManager.DangoAbyssModel.GetDangoAbyssRoleData(t));
         this.ahu = i?.GetEquipItems() ?? []
     }
@@ -215,7 +215,7 @@ this.fh1]]
     {
         var t, i;
         e = this.yil.GetSlotIndex();
-        s = (Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 75, "EquipView OnSlotIndexUpdate", ["index", e]); this.aSc(); this.yil.GetDangoId());
+        s = (Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 76, "EquipView OnSlotIndexUpdate", ["index", e]); this.aSc(); this.yil.GetDangoId());
         s = ModelManager_1.ModelManager.DangoAbyssModel.GetPluginItemIncIdBySlotIndex(s, e);
         0 < s && (t = ModelManager_1.ModelManager.DangoAbyssModel.GetPluginItemInfoById(s), (i = this.yil.GetPluginItem()) && i.GetUniqueId() !== t.GetUniqueId() && this.A1c.DeselectCurrentGridProxy(!1); this.yil.SetPluginItem(t, !0)), ModelManager_1.ModelManager.DangoAbyssModel.GetIfSlotTypeChange(this.Lk1, e) ? this.d4e() : (this.q91(s <= 0); this.O91(s <= 0));
         this.Lk1 = e;

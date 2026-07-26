@@ -33,7 +33,7 @@ class SurvivorsRogueSettleView extends SurvivorsRogueSettleBaseView_1.SurvivorsR
     {
         var e;
         this.CommandIncId = this.OpenParam.CommandIncId;
-        this.CommandIncId ? (e = ModelManager_1.ModelManager.SurvivorsRogueModel.CommandQueue.GetCommandByIncId(this.CommandIncId)) && (this.Command = e, await super.OnBeforeStartAsync(); this.Command.BindView(this)) : Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 37, "[SurvivorsRogue] 界面打开时缺少CommandIncId")
+        this.CommandIncId ? (e = ModelManager_1.ModelManager.SurvivorsRogueModel.CommandQueue.GetCommandByIncId(this.CommandIncId)) && (this.Command = e, await super.OnBeforeStartAsync(); this.Command.BindView(this)) : Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 38, "[SurvivorsRogue] 界面打开时缺少CommandIncId")
     }
     GetViewInfo()
     {

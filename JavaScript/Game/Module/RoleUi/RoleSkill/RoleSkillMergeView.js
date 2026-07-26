@@ -59,7 +59,7 @@ class RoleSkillMergeView extends UiViewBase_1.UiViewBase
         {
             this.kWd?.SetSkillBranchVisible(1, !e)
         };
-        this.Lt0 = () =>
+        this.At0 = () =>
         {
             this.kWd?.RefreshAllShowTags()
         }
@@ -70,11 +70,11 @@ class RoleSkillMergeView extends UiViewBase_1.UiViewBase
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillTreeNodeToggleClick; this.Ido), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SkillTreeNodeActive; this.Udo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SkillTreeNodeLevelUp; this.Udo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddCommonItemList; this.TTt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange; this.qdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchChanged; this.f9f), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillInputPanelVisible; this.p7g), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillShowTagToggleChanged; this.Lt0)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillTreeNodeToggleClick; this.Ido), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SkillTreeNodeActive; this.Udo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SkillTreeNodeLevelUp; this.Udo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnAddCommonItemList; this.TTt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCommonItemCountAnyChange; this.qdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillBranchChanged; this.f9f), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRoleSkillInputPanelVisible; this.p7g), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSkillShowTagToggleChanged; this.At0)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillTreeNodeToggleClick; this.Ido), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SkillTreeNodeActive; this.Udo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SkillTreeNodeLevelUp; this.Udo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddCommonItemList; this.TTt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange; this.qdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchChanged; this.f9f), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillInputPanelVisible; this.p7g), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillShowTagToggleChanged; this.Lt0)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillTreeNodeToggleClick; this.Ido), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SkillTreeNodeActive; this.Udo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SkillTreeNodeLevelUp; this.Udo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAddCommonItemList; this.TTt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange; this.qdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillBranchChanged; this.f9f), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRoleSkillInputPanelVisible; this.p7g), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSkillShowTagToggleChanged; this.At0)
     }
     async OnBeforeStartAsync()
     {

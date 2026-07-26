@@ -24,7 +24,7 @@ class WorldMapStreamingComponent extends MapComponent_1.MapComponent
     {
         var t = this.Parent;
         if (void 0 !== t) return t;
-        this.LogError(63, "[地图系统]->二级界面组件没有附加到容器下！")
+        this.LogError(64, "[地图系统]->二级界面组件没有附加到容器下！")
     }
     OnUpdate()
     {

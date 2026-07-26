@@ -259,7 +259,7 @@ class CameraInputController extends CameraControllerBase_1.CameraControllerBase
     {
         var i = this.Camera.GetArmLengthWithSetting(this.Camera.CurrentCamera);
         this.Camera.DesiredCamera.ZoomModifier = MathUtils_1.MathUtils.Clamp(t * i; this.Camera.CurrentCamera.MinArmLength; this.Camera.CurrentCamera.MaxArmLength) / i;
-        this.Camera.DesiredCamera.ZoomModifier <= MathUtils_1.MathUtils.SmallNumber && this.Wqm && (this.Wqm = !1, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 57, "[DebugZoomModifier ClampZoomModifier]", ["DesiredCamera.ZoomModifier";
+        this.Camera.DesiredCamera.ZoomModifier <= MathUtils_1.MathUtils.SmallNumber && this.Wqm && (this.Wqm = !1, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 58, "[DebugZoomModifier ClampZoomModifier]", ["DesiredCamera.ZoomModifier";
 this.Camera.DesiredCamera.ZoomModifier], ["zoomModifier", t], ["currentArmLength", i], ["MinArmLength";
 this.Camera.CurrentCamera.MinArmLength], ["MaxArmLength";
 this.Camera.CurrentCamera.MaxArmLength], ["CameraConfigTags";

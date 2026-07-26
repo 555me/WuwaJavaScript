@@ -35,7 +35,7 @@ class PlotTextAudioComponent
         this.yRC = void 0;
         this.OnAudioLoadTimeout = () =>
         {
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 43, "[PlotAudioComponent] 音频加载超时");
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 44, "[PlotAudioComponent] 音频加载超时");
             this.StopAudio();
             this.yRC?.()
         }
@@ -48,7 +48,7 @@ class PlotTextAudioComponent
     }
     PlayTalkAudio(t)
     {
-        if (this.sye || this.v$e) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 43, "正在播放音频，无法同时播放"), !1;
+        if (this.sye || this.v$e) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 44, "正在播放音频，无法同时播放"), !1;
         this.v$e = !0;
         var i = t.PlotAudioConfig;
         o = ExternalSourceSettingById_1.configExternalSourceSettingById.GetConfig(i.ExternalSourceSetting);
@@ -77,9 +77,9 @@ class PlotTextAudioComponent
     }
     PlayTone(t)
     {
-        if (this.sye || this.v$e) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 43, "正在播放音频，无法同时播放"), !1;
+        if (this.sye || this.v$e) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 44, "正在播放音频，无法同时播放"), !1;
         var i = InterjectionByTimberIdAndUniversalToneId_1.configInterjectionByTimberIdAndUniversalToneId.GetConfig(t.TimberId, t.UniversalToneId);
-        if (!i) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 43, "通用语气配置无法获取，策划检查配置"), !1;
+        if (!i) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 44, "通用语气配置无法获取，策划检查配置"), !1;
         const o = (0, AudioSystem_1.parseAudioEventPath)(i.AkEvent);
         e = this.wTt;
         return this.dRC = o;
@@ -105,14 +105,14 @@ class PlotTextAudioComponent
     }
     PauseAudio()
     {
-        this.Gjr || (this.v$e ? (this.CRC?.Pause(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 43, "[PlotAudioComponent] 暂停音频加载超时定时器")) : this.lZi !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 43, "[PlotAudioComponent] 暂停音频播放"), AudioSystem_1.AudioSystem.ExecuteAction(this.lZi, 1,
+        this.Gjr || (this.v$e ? (this.CRC?.Pause(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 44, "[PlotAudioComponent] 暂停音频加载超时定时器")) : this.lZi !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 44, "[PlotAudioComponent] 暂停音频播放"), AudioSystem_1.AudioSystem.ExecuteAction(this.lZi, 1,
         {
             TransitionDuration: BREAK_TIME
         }); this.Gjr = !0))
     }
     ResumeAudio()
     {
-        this.Gjr && (this.v$e ? (this.CRC?.Resume(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 43, "[PlotAudioComponent] 恢复音频加载超时定时器")) : this.lZi !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (this.$bn !== LanguageSystem_1.LanguageSystem.PackageAudio ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 43, "[PlotTextLogic] 恢复时：音频切换了语言，重播"); this.$bn = LanguageSystem_1.LanguageSystem.PackageAudio; this.StopAudio(); this.Replay()) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 43, "[PlotAudioComponent] 恢复时音频播放"), AudioSystem_1.AudioSystem.ExecuteAction(this.lZi, 2,
+        this.Gjr && (this.v$e ? (this.CRC?.Resume(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 44, "[PlotAudioComponent] 恢复音频加载超时定时器")) : this.lZi !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (this.$bn !== LanguageSystem_1.LanguageSystem.PackageAudio ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 44, "[PlotTextLogic] 恢复时：音频切换了语言，重播"); this.$bn = LanguageSystem_1.LanguageSystem.PackageAudio; this.StopAudio(); this.Replay()) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 44, "[PlotAudioComponent] 恢复时音频播放"), AudioSystem_1.AudioSystem.ExecuteAction(this.lZi, 2,
         {
             TransitionDuration: BREAK_TIME
         }); this.Gjr = !1)))
@@ -143,11 +143,11 @@ class PlotTextAudioComponent
     }
     OnAudioPlayCallback(t, i, o, e)
     {
-        t !== this.wTt ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 43, "[PlotViewHud] 废弃的音频回调", ["id", t], ["eventName", i], ["type", o]) : 0 === o ? this.OnAudioEnd() : 3 === o && (this.Drc = e.Duration; this.OnAudioStart())
+        t !== this.wTt ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 44, "[PlotViewHud] 废弃的音频回调", ["id", t], ["eventName", i], ["type", o]) : 0 === o ? this.OnAudioEnd() : 3 === o && (this.Drc = e.Duration; this.OnAudioStart())
     }
     AddAudioLoadTimeoutTimer()
     {
-        this.CRC ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 43, "[PlotAudioComponent] 音频加载超时定时器已存在") : this.v$e ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 43, "[PlotAudioComponent] 正在加载音频，无法添加音频加载超时定时器") : this.sye ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 43, "[PlotAudioComponent] 正在播放音频，无法添加音频加载超时定时器") : this.CRC = TimerSystem_1.GameplayTimerSystem.Delay(this.OnAudioLoadTimeout, MAX_LOAD_AUDIO_TIME)
+        this.CRC ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 44, "[PlotAudioComponent] 音频加载超时定时器已存在") : this.v$e ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 44, "[PlotAudioComponent] 正在加载音频，无法添加音频加载超时定时器") : this.sye ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 44, "[PlotAudioComponent] 正在播放音频，无法添加音频加载超时定时器") : this.CRC = TimerSystem_1.GameplayTimerSystem.Delay(this.OnAudioLoadTimeout, MAX_LOAD_AUDIO_TIME)
     }
     RemoveAudioLoadTimeoutTimer()
     {
@@ -155,7 +155,7 @@ class PlotTextAudioComponent
     }
     OnAudioStart()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 43, "[PlotViewHud] 音频播放开始");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 44, "[PlotViewHud] 音频播放开始");
         this.v$e = !1;
         this.sye = !0;
         this.RemoveAudioLoadTimeoutTimer();
@@ -163,7 +163,7 @@ class PlotTextAudioComponent
     }
     OnAudioEnd()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 43, "[PlotViewHud] 音频播放完毕");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 44, "[PlotViewHud] 音频播放完毕");
         this.sye = !1;
         this.lZi = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE;
         this.wTt++;

@@ -33,7 +33,7 @@ class MotorcycleDiyEditFrameTabView extends UiTabViewBase_1.UiTabViewBase
         this.kyf = void 0;
         this.VEg = [];
         this.ebl = void 0;
-        this.MDp = void 0;
+        this.IDp = void 0;
         this.qyf = () =>
         {
             var e = new MotorcycleDiyEditFrameItem_1.MotorcycleDiyEditFrameItem;
@@ -66,14 +66,14 @@ class MotorcycleDiyEditFrameTabView extends UiTabViewBase_1.UiTabViewBase
     }
     async OnBeforeStartAsync()
     {
-        this.MDp = new MotorcycleDiyEditPresetPanel_1.MotorcycleDiyEditPresetPanel, await this.MDp.CreateThenShowByActorAsync(this.GetItem(13).GetOwner())
+        this.IDp = new MotorcycleDiyEditPresetPanel_1.MotorcycleDiyEditPresetPanel, await this.IDp.CreateThenShowByActorAsync(this.GetItem(13).GetOwner())
     }
     OnStart()
     {
         this.kyf = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0); this.GetItem(2).GetOwner(); this.qyf, !0);
         this.GetButton(3).RootUIComp.SetUIActive(!1);
         this.GetItem(12).SetUIActive(!0);
-        this.MDp.SetUiActive(!1)
+        this.IDp.SetUiActive(!1)
     }
     OnBeforeShow()
     {

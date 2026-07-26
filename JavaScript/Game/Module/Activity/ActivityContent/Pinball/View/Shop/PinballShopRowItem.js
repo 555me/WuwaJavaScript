@@ -14,7 +14,7 @@ class PinballShopRowItem extends GridProxyAbstract_1.GridProxyAbstract
     constructor()
     {
         super(...arguments);
-        this.FHp = void 0;
+        this.$Hp = void 0;
         this.SAu = void 0;
         this.KCp = [];
         this.QCp = []
@@ -26,9 +26,9 @@ class PinballShopRowItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnStart()
     {
-        this.FHp = this.GetItem(0);
+        this.$Hp = this.GetItem(0);
         this.SAu = this.GetItem(1);
-        this.FHp?.IsValid() && this.SAu?.IsValid() && (this.SAu.SetUIParent(this.FHp, !1); this.SAu.SetUIActive(!1))
+        this.$Hp?.IsValid() && this.SAu?.IsValid() && (this.SAu.SetUIParent(this.$Hp, !1); this.SAu.SetUIActive(!1))
     }
     Refresh(i, t, s)
     {
@@ -58,7 +58,7 @@ class PinballShopRowItem extends GridProxyAbstract_1.GridProxyAbstract
     XCp(t)
     {
         t = Math.min(t, MAX_ITEMS_PER_ROW);
-        if (this.FHp?.IsValid() && this.SAu?.IsValid())
+        if (this.$Hp?.IsValid() && this.SAu?.IsValid())
             if (t <= 0) this.SAu.SetUIActive(!1);
             else
             {
@@ -66,7 +66,7 @@ class PinballShopRowItem extends GridProxyAbstract_1.GridProxyAbstract
                 var i = t - this.KCp.length;
                 for (let t = 0; t < i; t++)
                 {
-                    var s = LguiUtil_1.LguiUtil.CopyItem(this.SAu; this.FHp);
+                    var s = LguiUtil_1.LguiUtil.CopyItem(this.SAu; this.$Hp);
                     s.SetUIActive(!1);
                     this.KCp.push(s)
                 }

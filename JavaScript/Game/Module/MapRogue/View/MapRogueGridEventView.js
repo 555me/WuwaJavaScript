@@ -103,7 +103,7 @@ class MapRogueGridEventView extends UiViewBase_1.UiViewBase
         };
         this.Vo1 = (t, i) =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("RogueBattle", 37, "[MapRogue] 步骤执行", ["StepId", t], ["OptionId", i]);
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("RogueBattle", 38, "[MapRogue] 步骤执行", ["StepId", t], ["OptionId", i]);
             this.OpData?.ExecuteStep(t, i)
         };
         this.Ho1 = t =>
@@ -269,13 +269,13 @@ this.XT1]]
                         this.AutoState = !1, await this.CreateComponentEnding(t);
                         break;
                     default:
-                        this.AutoState = !1, Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 37, "[MapRogue] 步骤类型生成错误", ["StepId", t])
+                        this.AutoState = !1, Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 38, "[MapRogue] 步骤类型生成错误", ["StepId", t])
                 }
                 const e = this.Kn1()?.GetOriginalItem?.();
                 e && this.fze(e);
                 this.ViewState = 2
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 37, "[MapRogue] 无法查询到对应步骤,结束执行", ["StepId", t])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 38, "[MapRogue] 无法查询到对应步骤,结束执行", ["StepId", t])
         }
     }
 }

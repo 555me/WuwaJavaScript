@@ -33,7 +33,7 @@ class ActivityRegress30MainView extends ActivitySubViewBase_1.ActivitySubViewBas
         this.GJf = void 0;
         this.S2t = void 0;
         this.y$f = void 0;
-        this.lI0 = () =>
+        this.fI0 = () =>
         {
             this.GetItem(21).SetUIActive(ModelManager_1.ModelManager.ActivityRegressModel.DisposableReward)
         };
@@ -140,11 +140,11 @@ this.YDo]]
         this.GetText(10).SetText("Lv." + t.Level);
         this.GetText(11).SetText("/" + t.MaxLevel);
         this.GJf?.RefreshSignItem(2 === ModelManager_1.ModelManager.ActivityRegressModel.Grade, ModelManager_1.ModelManager.ActivityRegressModel.HasSignRewardCanClaimed());
-        this.lI0()
+        this.fI0()
     }
     OnStart()
     {
-        RedDotController_1.RedDotController.BindRedDot("ActivityRegressQuestionnaire"; this.GetItem(16)), RedDotController_1.RedDotController.BindRedDot("ActivityRegressShopDiscount"; this.GetItem(17)), RedDotController_1.RedDotController.BindRedDot("ActivityRecallSignEntry"; this.GetItem(12)), RedDotController_1.RedDotController.BindRedDot("ActivityRegressDisposableReward"; this.GetItem(15)), RedDotController_1.RedDotController.BindRedDot("ActivityRegressTrialRole"; this.GetItem(14)), RedDotController_1.RedDotController.BindRedDot("ActivityRegressBp"; this.GetItem(13)), RedDotController_1.RedDotController.BindRedDot("ActivityRegressRewardBtn"; this.GetItem(19)), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RecallActivityInfoUpdate; this.lI0)
+        RedDotController_1.RedDotController.BindRedDot("ActivityRegressQuestionnaire"; this.GetItem(16)), RedDotController_1.RedDotController.BindRedDot("ActivityRegressShopDiscount"; this.GetItem(17)), RedDotController_1.RedDotController.BindRedDot("ActivityRecallSignEntry"; this.GetItem(12)), RedDotController_1.RedDotController.BindRedDot("ActivityRegressDisposableReward"; this.GetItem(15)), RedDotController_1.RedDotController.BindRedDot("ActivityRegressTrialRole"; this.GetItem(14)), RedDotController_1.RedDotController.BindRedDot("ActivityRegressBp"; this.GetItem(13)), RedDotController_1.RedDotController.BindRedDot("ActivityRegressRewardBtn"; this.GetItem(19)), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RecallActivityInfoUpdate; this.fI0)
     }
     OnBeforeShow()
     {
@@ -152,7 +152,7 @@ this.YDo]]
     }
     OnBeforeDestroy()
     {
-        RedDotController_1.RedDotController.UnBindGivenUi("ActivityRegressQuestionnaire"; this.GetItem(16)), RedDotController_1.RedDotController.UnBindGivenUi("ActivityRegressShopDiscount"; this.GetItem(17)), RedDotController_1.RedDotController.UnBindGivenUi("ActivityRecallSignEntry"; this.GetItem(12)), RedDotController_1.RedDotController.UnBindGivenUi("ActivityRegressDisposableReward"; this.GetItem(15)), RedDotController_1.RedDotController.UnBindGivenUi("ActivityRegressTrialRole"; this.GetItem(14)), RedDotController_1.RedDotController.UnBindGivenUi("ActivityRegressBp"; this.GetItem(13)), RedDotController_1.RedDotController.UnBindGivenUi("ActivityRegressRewardBtn"; this.GetItem(19)), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RecallActivityInfoUpdate; this.lI0)
+        RedDotController_1.RedDotController.UnBindGivenUi("ActivityRegressQuestionnaire"; this.GetItem(16)), RedDotController_1.RedDotController.UnBindGivenUi("ActivityRegressShopDiscount"; this.GetItem(17)), RedDotController_1.RedDotController.UnBindGivenUi("ActivityRecallSignEntry"; this.GetItem(12)), RedDotController_1.RedDotController.UnBindGivenUi("ActivityRegressDisposableReward"; this.GetItem(15)), RedDotController_1.RedDotController.UnBindGivenUi("ActivityRegressTrialRole"; this.GetItem(14)), RedDotController_1.RedDotController.UnBindGivenUi("ActivityRegressBp"; this.GetItem(13)), RedDotController_1.RedDotController.UnBindGivenUi("ActivityRegressRewardBtn"; this.GetItem(19)), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RecallActivityInfoUpdate; this.fI0)
     }
     GetRegressRewardList(e)
     {

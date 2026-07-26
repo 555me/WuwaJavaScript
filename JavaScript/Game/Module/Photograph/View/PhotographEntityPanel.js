@@ -63,7 +63,7 @@ class PhotographEntityPanel extends UiPanelBase_1.UiPanelBase
     {
         var e, s;
         h = new Set(t.map(t => t.Id));
-        for (const a of t) this.yKi.has(a.Id) ? (e = this.yKi.get(a.Id); this.Move(e, a.Vector, a.NotShow, a.IsOptional, a.IsOptionalFinished, i)) : ((e = new EntityIconItem(LguiUtil_1.LguiUtil.CopyItem(this.EKi; this.GetItem(0)))).CreateByActorAsync(e.GetItsItem().GetOwner()), e ? (e.SetUiActive(!0), e.InitSpr(); this.yKi.set(a.Id, e); this.Uh1.has(i) ? (s = this.Uh1.get(i)) && !s.includes(e) && (s.push(e); this.Uh1.set(i, s)) : ((s = new Array).push(e); this.Uh1.set(i, s)); this.Move(e, a.Vector, !0, a.IsOptional, a.IsOptionalFinished, i)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 45, "tempUiItem为空", ["名称：", a.Id]));
+        for (const a of t) this.yKi.has(a.Id) ? (e = this.yKi.get(a.Id); this.Move(e, a.Vector, a.NotShow, a.IsOptional, a.IsOptionalFinished, i)) : ((e = new EntityIconItem(LguiUtil_1.LguiUtil.CopyItem(this.EKi; this.GetItem(0)))).CreateByActorAsync(e.GetItsItem().GetOwner()), e ? (e.SetUiActive(!0), e.InitSpr(); this.yKi.set(a.Id, e); this.Uh1.has(i) ? (s = this.Uh1.get(i)) && !s.includes(e) && (s.push(e); this.Uh1.set(i, s)) : ((s = new Array).push(e); this.Uh1.set(i, s)); this.Move(e, a.Vector, !0, a.IsOptional, a.IsOptionalFinished, i)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 46, "tempUiItem为空", ["名称：", a.Id]));
         if (i)
         {
             var o = this.Uh1.get(i);

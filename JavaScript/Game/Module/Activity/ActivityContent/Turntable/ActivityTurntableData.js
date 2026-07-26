@@ -92,7 +92,7 @@ class ActivityTurntableData extends ActivityData_1.ActivityBaseData
                         }, _];
                         l.push(v)
                     }
-                    if (1 !== l.length) Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 37, "[转盘活动] 转盘奖项配置物品数量错误", ["Id", g.Id]);
+                    if (1 !== l.length) Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 38, "[转盘活动] 转盘奖项配置物品数量错误", ["Id", g.Id]);
                     else
                     {
                         let t = !1;
@@ -120,7 +120,7 @@ class ActivityTurntableData extends ActivityData_1.ActivityBaseData
                 this.RoundIdList.sort((t, e) => t - e)
             }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "[转盘活动] 未找到对应TurntableInfo", ["ActivityId";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 38, "[转盘活动] 未找到对应TurntableInfo", ["ActivityId";
 this.Id])
     }
     GetExDataRedPointShowState()

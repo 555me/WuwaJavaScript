@@ -16,11 +16,11 @@ class FloroRanchStageTributeChange extends FloroRanchActionBase_1.FloroRanchActi
     {
         super(e);
         this.Fre = void 0;
-        this.Fre = e.rr0
+        this.Fre = e.wi0
     }
     async OnExecute()
     {
-        var e = Number(MathUtils_1.MathUtils.LongToBigInt(this.Fre.ir0));
+        var e = Number(MathUtils_1.MathUtils.LongToBigInt(this.Fre.Li0));
         return ModelManager_1.ModelManager.FloroRanchGamePlayModel.SetStageTarget(e), FloroRanchDebugLogUtil_1.FloroRanchDebugLogUtil.LogStageTributeChangeActionInfo(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFloroRanchStageInfoRefresh), Promise.resolve()
     }
 }

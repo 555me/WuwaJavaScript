@@ -92,7 +92,7 @@ class PlayerInputHandle
     InputAction(t, e, n)
     {
         var o;
-        this.mq1.IsActionEnable(t) && (o = n.KeyName.toString(); this.c$a(o)) && this.iCe(o) && (this.IsRecording && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharInputAction, t, e, n), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Test", 89, "Record:" + t + e); this.m$a(t) ? ControllerHolder_1.ControllerHolder.InputDistributeController.InputAction(t, e) : this.yF_(t, e))
+        this.mq1.IsActionEnable(t) && (o = n.KeyName.toString(); this.c$a(o)) && this.iCe(o) && (this.IsRecording && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharInputAction, t, e, n), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Test", 90, "Record:" + t + e); this.m$a(t) ? ControllerHolder_1.ControllerHolder.InputDistributeController.InputAction(t, e) : this.yF_(t, e))
     }
     InputAxis(t, e; n = !1)
     {

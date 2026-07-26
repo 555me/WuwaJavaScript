@@ -66,7 +66,7 @@ class VolumeView extends UiViewBase_1.UiViewBase
         {
             this.dOo("/Game/Aki/WwiseAudio/Events");
             this.uOo = 0;
-            this.cOo = 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 21, "开始进行音频播放检测!!!");
+            this.cOo = 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 22, "开始进行音频播放检测!!!");
             this.COo()
         };
         this.gOo = void 0
@@ -105,7 +105,7 @@ this.mOo]]
     COo()
     {
         var i;
-        this.uOo < this.gOo.Num() ? (i = this.gOo.Get(this.uOo); i = this.pOo(i); this.uOo++; this.XZi(i)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 21, "音频播放检测完毕!!!", ["总数";
+        this.uOo < this.gOo.Num() ? (i = this.gOo.Get(this.uOo); i = this.pOo(i); this.uOo++; this.XZi(i)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 22, "音频播放检测完毕!!!", ["总数";
 this.gOo.Num().toString()], ["实际检测总数";
 this.uOo.toString()], ["失败总数";
 this.cOo.toString()])
@@ -113,9 +113,9 @@ this.cOo.toString()])
     XZi(i)
     {
         const t = Global_1.Global.BaseCharacter;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 21, "当前播放音频路径", ["name", i]), AudioController_1.AudioController.GetAudioEvent(i, !1) ? (0 === AudioController_1.AudioController.PlayAudioByEventPath(i, t) && (Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 21, "音频播放失败!!!", ["name", i]); this.cOo++), AudioController_1.AudioController.StopAudio(t); this.COo()) : AudioController_1.AudioController.LoadAndAddCallback(i, () =>
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 22, "当前播放音频路径", ["name", i]), AudioController_1.AudioController.GetAudioEvent(i, !1) ? (0 === AudioController_1.AudioController.PlayAudioByEventPath(i, t) && (Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 22, "音频播放失败!!!", ["name", i]); this.cOo++), AudioController_1.AudioController.StopAudio(t); this.COo()) : AudioController_1.AudioController.LoadAndAddCallback(i, () =>
         {
-            0 === AudioController_1.AudioController.PlayAudioByEventPath(i, t) && (Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 21, "音频播放失败!!!", ["name", i]); this.cOo++), AudioController_1.AudioController.StopAudio(t);
+            0 === AudioController_1.AudioController.PlayAudioByEventPath(i, t) && (Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 22, "音频播放失败!!!", ["name", i]); this.cOo++), AudioController_1.AudioController.StopAudio(t);
             this.COo()
         })
     }

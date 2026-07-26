@@ -59,7 +59,7 @@ class OnHitMaterialAction
         this.FFe = 0;
         this.kC = t =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "OnHitMaterialAction Loop", ["Delta", t], ["Path";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 21, "OnHitMaterialAction Loop", ["Delta", t], ["Path";
 this.eXs], ["ElapsedMs";
 this.tXs]);
             this.tXs += t * (this.vHr?.CurrentTimeScale ?? 1), !this.oXs && this.IsDelayFinish() ? this.S9e(this.dSa; this.CSa) : this.oXs && this.r$t() && (this.Stop(); this.End(), TimerSystem_1.TimerSystem.Remove(this.TDe); this.TDe = void 0)
@@ -87,7 +87,7 @@ this.tXs]);
     }
     ComparePriority(t, e)
     {
-        return this.aXs ? this.PHo === e ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "同一个角色新的更优先"), !0) : ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Id !== this.PHo || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "不同角色，前台角色更优先，如果都不在前台，新的更优先"), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "当前没有播放就直接播放"), !0)
+        return this.aXs ? this.PHo === e ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 21, "同一个角色新的更优先"), !0) : ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Id !== this.PHo || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 21, "不同角色，前台角色更优先，如果都不在前台，新的更优先"), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 21, "当前没有播放就直接播放"), !0)
     }
     Start(t, e, i, o; s = void 0)
     {
@@ -101,15 +101,15 @@ this.tXs]);
         this.dSa = void 0;
         this.CSa = void 0;
         this.tXs = 0;
-        this.FFe++, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "OnHitMaterialAction 行为开始");
+        this.FFe++, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 21, "OnHitMaterialAction 行为开始");
         this.gSa(this.FFe, t, s), TimerSystem_1.TimerSystem.Has(this.TDe) || (this.TDe = TimerSystem_1.TimerSystem.Forever(this.kC, TimerSystem_1.MIN_TIME, 1, void 0, "[OnHitMaterial.Loop]"))
     }
     async gSa(t, e, i)
     {
         var o = new Array(2);
         s = [];
-        s.push(this.fSa(e, o, 0)), i && s.push(this.fSa(i, o, 1)), await Promise.all(s), o[0] ? t !== this.FFe ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "有优先级更高的资源替代了正要播放的材质", ["oldPath", e], ["newPath";
-this.eXs]) : (s = (i = o[0]).LoopTime; this.iXs = BattleUiDefine_1.SECOND_TO_MILLISECOND * (s.Start + s.Loop + s.End) + this.tXs - this.rXs; t = o[1]; this.IsDelayFinish() ? this.S9e(i, t, "OnHitMaterialAction 加载完已经Delay完成, 直接播放") : (this.dSa = i; this.CSa = t)) : (this.oXs = !1, Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "无法找到材质效果", ["materialDataPath";
+        s.push(this.fSa(e, o, 0)), i && s.push(this.fSa(i, o, 1)), await Promise.all(s), o[0] ? t !== this.FFe ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 21, "有优先级更高的资源替代了正要播放的材质", ["oldPath", e], ["newPath";
+this.eXs]) : (s = (i = o[0]).LoopTime; this.iXs = BattleUiDefine_1.SECOND_TO_MILLISECOND * (s.Start + s.Loop + s.End) + this.tXs - this.rXs; t = o[1]; this.IsDelayFinish() ? this.S9e(i, t, "OnHitMaterialAction 加载完已经Delay完成, 直接播放") : (this.dSa = i; this.CSa = t)) : (this.oXs = !1, Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 21, "无法找到材质效果", ["materialDataPath";
 this.eXs]))
     }
     async fSa(t, i, o)
@@ -123,14 +123,14 @@ this.eXs]))
     }
     S9e(t, e; i = "OnHitMaterialAction 开始播放")
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, i, ["Path";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 21, i, ["Path";
 this.eXs], ["Duration";
 this.iXs], ["Asset is null", void 0 === t], ["Asset Part is null", void 0 === e]);
         this.oXs = !0, t && (this.vJ = this.Z$s.AddMaterialControllerData(t)), e && (this.mSa = this.Z$s.AddMaterialControllerData(e))
     }
     Stop(t = !1)
     {
-        this.vJ && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "OnHitMaterialAction 停止播放", ["Path";
+        this.vJ && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 21, "OnHitMaterialAction 停止播放", ["Path";
 this.eXs], ["Force", t], ["Elapsed";
 this.tXs]); this.Z$s.RemoveMaterialControllerData(this.vJ));
         this.mSa && this.Z$s.RemoveMaterialControllerData(this.mSa);
@@ -142,7 +142,7 @@ this.tXs]); this.Z$s.RemoveMaterialControllerData(this.vJ));
     }
     End()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "OnHitMaterialAction 行为结束", ["Path";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 21, "OnHitMaterialAction 行为结束", ["Path";
 this.eXs], ["Elapsed";
 this.tXs]);
         this.aXs = !1
@@ -172,7 +172,7 @@ let BaseHitComponent = class BaseHitComponent extends EntityComponent_1.EntityCo
         e = (u.SWn = m; u.EWn = i.HitPart?.toString() ?? ""; u.yWn = n; t.GetBulletInfo());
         o = (u.r5n = e.BulletInitParams.SkillId; u.IWn = e.BulletInitParams.Source; u.iVf = e.BulletInitParams.BattleContext?.VisionId ?? 0, void 0 !== h && (u.mVn = h), Protocol_1.Aki.Protocol.P3n.create());
         o.TWn = u, e.BulletInitParams.SkillContextId && (o.ptc = MathUtils_1.MathUtils.BigIntToLong(e.BulletInitParams.SkillContextId));
-        this.lra(o), CombatMessage_1.CombatNet.Call(17149; this.Entity, o; t =>
+        this.lra(o), CombatMessage_1.CombatNet.Call(17801; this.Entity, o; t =>
         {
             _?.(t)
         }, t?.GetBulletInfo().ContextId)
@@ -184,7 +184,7 @@ let BaseHitComponent = class BaseHitComponent extends EntityComponent_1.EntityCo
     static HitEndRequest(t)
     {
         var e = Protocol_1.Aki.Protocol.oe_.create();
-        CombatMessage_1.CombatNet.Send(23508, t, e)
+        CombatMessage_1.CombatNet.Send(19045, t, e)
     }
     static PreHitNotify(t, e)
     {

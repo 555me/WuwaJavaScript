@@ -14,32 +14,32 @@ class RoguelikeBossChallengeDebuffListItem extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.Sf0 = void 0;
+        this.wf0 = void 0;
         this.Dwn = [];
-        this.Tf0 = e =>
+        this.Uf0 = e =>
         {
             ModelManager_1.ModelManager.RoguelikeModel.UpdateDescModel(1 === e)
         };
-        this.Rf0 = () => new RoguelikeBossChallengeDebuffItem_1.RoguelikeBossChallengeDebuffItem
+        this.Df0 = () => new RoguelikeBossChallengeDebuffItem_1.RoguelikeBossChallengeDebuffItem
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIScrollViewWithScrollbarComponent], [2, UE.UIItem], [3, UE.UIExtendToggle]];
         this.BtnBindInfo = [[3;
-this.Tf0]]
+this.Uf0]]
     }
     OnStart()
     {
-        this.Sf0 = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1); this.Rf0; this.GetItem(2).GetOwner());
+        this.wf0 = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(1); this.Df0; this.GetItem(2).GetOwner());
         this.RefreshToggleState()
     }
     RefreshDebuffList(e, s)
     {
         this.Dwn = e;
-        this.Lf0();
-        this.Sf0?.RefreshByData(e, () =>
+        this.xf0();
+        this.wf0?.RefreshByData(e, () =>
         {
-            this.wf0(s)
+            this.Bf0(s)
         })
     }
     RefreshToggleState()
@@ -50,34 +50,34 @@ this.Tf0]]
     OnDescModelChange()
     {
         this.RefreshToggleState();
-        this.Lf0();
-        this.Sf0?.RefreshByData(this.Dwn)
+        this.xf0();
+        this.wf0?.RefreshByData(this.Dwn)
     }
     OnBeforeDestroy()
     {
-        this.Sf0 = void 0;
+        this.wf0 = void 0;
         this.Dwn = []
     }
-    Lf0()
+    xf0()
     {
         var e = ModelManager_1.ModelManager.RoguelikeModel.GetDescModel();
         for (const s of this.Dwn) s.DescMode = e
     }
-    wf0(e)
+    Bf0(e)
     {
-        this.Sf0 && (this.Sf0.ScrollToTop(0); this.bf0(this.Sf0.GetScrollItemList(), e))
+        this.wf0 && (this.wf0.ScrollToTop(0); this.kf0(this.wf0.GetScrollItemList(), e))
     }
-    bf0(e, s)
+    kf0(e, s)
     {
         if (0 !== s)
             for (const t of e) t.IsCurrentBossBuff(s) && t.PlayStartSequence()
     }
     GetUiItemByIndex(e)
     {
-        if (this.Sf0)
+        if (this.wf0)
         {
-            var s = !0 === this.Sf0.GetGenericLayout()?.IsLock;
-            if (!s) return this.Sf0.GetScrollItemByIndex(e)
+            var s = !0 === this.wf0.GetGenericLayout()?.IsLock;
+            if (!s) return this.wf0.GetScrollItemByIndex(e)
         }
     }
 }

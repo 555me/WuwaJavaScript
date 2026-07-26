@@ -726,7 +726,7 @@ t.GetPbDataId()]), r.Stop()
                                     ++e)
                                 {
                                     var i = a[e];
-                                    this.vpr(o, i) || Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 36, "[CollectEntityAssetByBulletDataMain]Collect Entity Bullet Failed", ["EntityId", o?.Entity?.Id], ["BulletDataMain";
+                                    this.vpr(o, i) || Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 37, "[CollectEntityAssetByBulletDataMain]Collect Entity Bullet Failed", ["EntityId", o?.Entity?.Id], ["BulletDataMain";
 t.GetName()], ["RowStructName", t.RowStructName], ["BulletCount", r], ["ErrorIndex", e])
                                 }
                             }
@@ -786,7 +786,7 @@ t.GetName()], ["RowStructName", t.RowStructName], ["BulletCount", r], ["ErrorInd
                             r = e.逻辑设置;
                             i = e.表现效果设置;
                             l = e.执行逻辑;
-                            if (!a) return n = t, Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 36, "[CollectEntityAssetByBulletDataMain]BaseSetting Is Undefiend", ["EntityId", n?.Entity?.Id], ["BulletDataMain", e.子弹名称]), o.Stop(), !1;
+                            if (!a) return n = t, Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 37, "[CollectEntityAssetByBulletDataMain]BaseSetting Is Undefiend", ["EntityId", n?.Entity?.Id], ["BulletDataMain", e.子弹名称]), o.Stop(), !1;
                             var n = a.命中判定类型预设;
                             e = (UE.KismetSystemLibrary.IsValidSoftObjectReference(n) && t.AddOtherAsset(n.ToAssetPathName()), r.预设);
                             a = (UE.KismetSystemLibrary.IsValidSoftObjectReference(e) && t.AddOtherAsset(e.ToAssetPathName()), i.子弹特效DA);
