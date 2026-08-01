@@ -38,6 +38,10 @@ class RoverlikeGameShopView extends RoverlikeActionViewBase_1.RoverlikeActionVie
         {
             e === this.lLv && this.uLv && this.dLv(this.uLv)
         };
+        this.wny = e =>
+        {
+            this.dLv(e)
+        };
         this.mLv = () =>
         {
             ControllerHolder_1.ControllerHolder.RoverlikeController.OpenGameInfoView()
@@ -123,7 +127,7 @@ this.zao.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())]);
     OnStart()
     {
         var e = this.OpenParam;
-        e && this.dLv(e)
+        e && (this.dLv(e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeShopInfoUpdate; this.wny))
     }
     OnAddEventListener()
     {
@@ -135,6 +139,7 @@ this.zao.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())]);
     }
     OnBeforeDestroy()
     {
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeShopInfoUpdate; this.wny);
         this.uLv = void 0;
         this.xSf = 0;
         this.cLv = void 0

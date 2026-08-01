@@ -33,6 +33,10 @@ class RoverRogueActivity
     {
         return this.shopid()
     }
+    get ShopTokenMax()
+    {
+        return this.shoptokenmax()
+    }
     get ShopRedDotPrice()
     {
         return this.shopreddotprice()
@@ -183,34 +187,39 @@ class RoverRogueActivity
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    shopreddotprice()
+    shoptokenmax()
     {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    blessrepeatsortid()
+    shopreddotprice()
     {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    baserefreshbless()
+    blessrepeatsortid()
     {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    baserefreshblessgroup()
+    baserefreshbless()
     {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    baserefreshroleenhance()
+    baserefreshblessgroup()
     {
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    baserefreshshop()
+    baserefreshroleenhance()
     {
         var t = this.J7.__offset(this.z7, 24);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    baserefreshshop()
+    {
+        var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     GetSettlelevelAt(t)
@@ -219,17 +228,17 @@ class RoverRogueActivity
     }
     settlelevel(t)
     {
-        var s = this.J7.__offset(this.z7, 26);
+        var s = this.J7.__offset(this.z7, 28);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     settlelevelLength()
     {
-        var t = this.J7.__offset(this.z7, 26);
+        var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     settlelevelArray()
     {
-        var t = this.J7.__offset(this.z7, 26);
+        var t = this.J7.__offset(this.z7, 28);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetRoomtypemonsterAt(t)
@@ -238,13 +247,13 @@ class RoverRogueActivity
     }
     roomtypemonster(t, s)
     {
-        var e = this.J7.__offset(this.z7, 28);
+        var e = this.J7.__offset(this.z7, 30);
         e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, s) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
     roomtypemonsterLength()
     {
-        var t = this.J7.__offset(this.z7, 28);
+        var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetRoomtypeessenceAt(t)
@@ -253,13 +262,13 @@ class RoverRogueActivity
     }
     roomtypeessence(t, s)
     {
-        var e = this.J7.__offset(this.z7, 30);
+        var e = this.J7.__offset(this.z7, 32);
         e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, s) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
     roomtypeessenceLength()
     {
-        var t = this.J7.__offset(this.z7, 30);
+        var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetRoomtypebossAt(t)
@@ -268,13 +277,13 @@ class RoverRogueActivity
     }
     roomtypeboss(t, s)
     {
-        var e = this.J7.__offset(this.z7, 32);
+        var e = this.J7.__offset(this.z7, 34);
         e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, s) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
     roomtypebossLength()
     {
-        var t = this.J7.__offset(this.z7, 32);
+        var t = this.J7.__offset(this.z7, 34);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetSettleleveliconAt(t, s)
@@ -283,17 +292,17 @@ class RoverRogueActivity
     }
     settlelevelicon(t, s)
     {
-        var e = this.J7.__offset(this.z7, 34);
+        var e = this.J7.__offset(this.z7, 36);
         return e ? (s || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t); this.J7) : null
     }
     settleleveliconLength()
     {
-        var t = this.J7.__offset(this.z7, 34);
+        var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     safeguardroomreward()
     {
-        var t = this.J7.__offset(this.z7, 36);
+        var t = this.J7.__offset(this.z7, 38);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     GetSlotlistAt(t)
@@ -302,17 +311,17 @@ class RoverRogueActivity
     }
     slotlist(t)
     {
-        var s = this.J7.__offset(this.z7, 38);
+        var s = this.J7.__offset(this.z7, 40);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     slotlistLength()
     {
-        var t = this.J7.__offset(this.z7, 38);
+        var t = this.J7.__offset(this.z7, 40);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     slotlistArray()
     {
-        var t = this.J7.__offset(this.z7, 38);
+        var t = this.J7.__offset(this.z7, 40);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetSlotemptyiconAt(t, s)
@@ -321,12 +330,12 @@ class RoverRogueActivity
     }
     slotemptyicon(t, s)
     {
-        var e = this.J7.__offset(this.z7, 40);
+        var e = this.J7.__offset(this.z7, 42);
         return e ? (s || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t); this.J7) : null
     }
     slotemptyiconLength()
     {
-        var t = this.J7.__offset(this.z7, 40);
+        var t = this.J7.__offset(this.z7, 42);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetSlotnameAt(t, s)
@@ -335,12 +344,12 @@ class RoverRogueActivity
     }
     slotname(t, s)
     {
-        var e = this.J7.__offset(this.z7, 42);
+        var e = this.J7.__offset(this.z7, 44);
         return e ? (s || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t); this.J7) : null
     }
     slotnameLength()
     {
-        var t = this.J7.__offset(this.z7, 42);
+        var t = this.J7.__offset(this.z7, 44);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetAttributelistAt(t)
@@ -349,22 +358,22 @@ class RoverRogueActivity
     }
     attributelist(t)
     {
-        var s = this.J7.__offset(this.z7, 44);
+        var s = this.J7.__offset(this.z7, 46);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     attributelistLength()
     {
-        var t = this.J7.__offset(this.z7, 44);
+        var t = this.J7.__offset(this.z7, 46);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     attributelistArray()
     {
-        var t = this.J7.__offset(this.z7, 44);
+        var t = this.J7.__offset(this.z7, 46);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     blessroleinfoshowtime()
     {
-        var t = this.J7.__offset(this.z7, 46);
+        var t = this.J7.__offset(this.z7, 48);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     GetAttributenameAt(t, s)
@@ -373,12 +382,12 @@ class RoverRogueActivity
     }
     attributename(t, s)
     {
-        var e = this.J7.__offset(this.z7, 48);
+        var e = this.J7.__offset(this.z7, 50);
         return e ? (s || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t); this.J7) : null
     }
     attributenameLength()
     {
-        var t = this.J7.__offset(this.z7, 48);
+        var t = this.J7.__offset(this.z7, 50);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetIgnoreloseeffecttypeAt(t)
@@ -387,18 +396,18 @@ class RoverRogueActivity
     }
     ignoreloseeffecttype(t, s)
     {
-        var e = this.J7.__offset(this.z7, 50);
+        var e = this.J7.__offset(this.z7, 52);
         e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, s) : null;
         return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
     ignoreloseeffecttypeLength()
     {
-        var t = this.J7.__offset(this.z7, 50);
+        var t = this.J7.__offset(this.z7, 52);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     taskcorereward()
     {
-        var t = this.J7.__offset(this.z7, 52);
+        var t = this.J7.__offset(this.z7, 54);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     GetRevivebuffidsAt(t)
@@ -407,17 +416,17 @@ class RoverRogueActivity
     }
     revivebuffids(t)
     {
-        var s = this.J7.__offset(this.z7, 54);
+        var s = this.J7.__offset(this.z7, 56);
         return s ? this.J7.readFloat64(this.J7.__vector(this.z7 + s) + 8 * t) : 0
     }
     revivebuffidsLength()
     {
-        var t = this.J7.__offset(this.z7, 54);
+        var t = this.J7.__offset(this.z7, 56);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     revivebuffidsArray()
     {
-        var t = this.J7.__offset(this.z7, 54);
+        var t = this.J7.__offset(this.z7, 56);
         return t ? new Float64Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
 }

@@ -35,6 +35,10 @@ class RoverlikeMainView extends UiViewBase_1.UiViewBase
         {
             this.uIv?.Refresh()
         };
+        this.bny = () =>
+        {
+            this.uIv?.Refresh()
+        };
         this.wNe = e =>
         {
             e === this.CNe?.Id && (this.Iry(); this.UU0(); this.Try(); this.uIv?.Refresh())
@@ -78,7 +82,7 @@ class RoverlikeMainView extends UiViewBase_1.UiViewBase
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeEquippedLootChange; this.wty), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.wNe)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeEquippedLootChange; this.wty), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeLootInfoUpdate; this.bny), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.wNe)
     }
     async OnBeforeStartAsync()
     {
@@ -124,7 +128,7 @@ this.uIv.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())])
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeEquippedLootChange; this.wty), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.wNe)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeEquippedLootChange; this.wty), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeLootInfoUpdate; this.bny), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.wNe)
     }
     Iry()
     {

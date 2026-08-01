@@ -11,7 +11,7 @@ class RoverlikeTopHudHook
     constructor()
     {
         this.DSv = void 0;
-        this.xSv = [4, 3, 2, 1, 7, 8]
+        this.xSv = [4, 3, 2, 1, 7, 8, 6]
     }
     async OnInitAsync(e)
     {

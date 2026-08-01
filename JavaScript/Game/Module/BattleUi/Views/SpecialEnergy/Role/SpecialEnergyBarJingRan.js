@@ -13,6 +13,7 @@ SpecialEnergyBarBase_1 = require("../SpecialEnergyBarBase");
 SpecialEnergyBarJingRanSlot_1 = require("./SpecialEnergyBarJingRanSlot");
 StateYinTagId = 1663071424;
 StateYangTagId = -1276431219;
+StateStrengthTagId = 1431656346;
 FISH_ENERGY_ATTR_ID = CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy1;
 FISH_ENERGY_MAX_ATTR_ID = CharacterAttributeTypes_1.EAttributeId.Proto_SpecialEnergy1Max;
 YANG_CONFIG_ID = 121201;
@@ -53,13 +54,21 @@ class SpecialEnergyBarJingRan extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
         this.toy = !1;
         this.poy = !1;
         this.voy = !1;
-        this.pJv = (t, i) =>
+        this.bst = void 0;
+        this.p2a = 0;
+        this.Nml = !1;
+        this.gny = !1;
+        this.fny = (t, i) =>
         {
-            this.voy = !0
+            this.voy = !0;
+            this.dJv?.MarkStateChange();
+            this.mJv?.MarkStateChange()
         };
-        this.vJv = (t, i) =>
+        this.Cny = (t, i) =>
         {
-            this.voy = !0
+            this.gny = i;
+            this.dJv?.SetStrengthState(i);
+            this.mJv?.SetStrengthState(i)
         };
         this.yJv = (t, i, s) =>
         {
@@ -68,7 +77,7 @@ class SpecialEnergyBarJingRan extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UINiagara], [8, UE.UINiagara], [9, UE.UINiagara], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UINiagara], [14, UE.UINiagara], [15, UE.UINiagara], [16, UE.UIItem], [17, UE.UIItem], [18, UE.UIItem], [19, UE.UIItem], [20, UE.UIItem], [21, UE.UIItem]]
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UINiagara], [8, UE.UINiagara], [9, UE.UINiagara], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UINiagara], [14, UE.UINiagara], [15, UE.UINiagara], [16, UE.UIItem], [17, UE.UIItem], [18, UE.UIItem], [19, UE.UIItem], [20, UE.UIItem], [21, UE.UIItem], [21, UE.UIItem], [22, UE.UIItem]]
     }
     OnInitData()
     {
@@ -78,10 +87,11 @@ class SpecialEnergyBarJingRan extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
     AddEvents()
     {
         super.AddEvents();
-        this.ListenForTagAddOrRemoveChanged(StateYinTagId; this.pJv);
-        this.ListenForTagAddOrRemoveChanged(StateYangTagId; this.vJv);
+        this.ListenForTagAddOrRemoveChanged(StateYinTagId; this.fny);
+        this.ListenForTagAddOrRemoveChanged(StateYangTagId; this.fny);
         this.ListenForAttributeChanged(FISH_ENERGY_ATTR_ID; this.yJv);
-        this.ListenForAttributeChanged(FISH_ENERGY_MAX_ATTR_ID; this.yJv)
+        this.ListenForAttributeChanged(FISH_ENERGY_MAX_ATTR_ID; this.yJv);
+        this.ListenForTagAddOrRemoveChanged(StateStrengthTagId; this.Cny)
     }
     async OnBeforeStartAsync()
     {
@@ -105,19 +115,23 @@ class SpecialEnergyBarJingRan extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
     }
     OnStart()
     {
+        this.InitTweenAnim(22);
         this._Oe();
         this.OnBarPercentChanged();
         this.GetItem(16)?.SetUIActive(!0);
         this.GetItem(18)?.SetUIActive(!0);
         this.ioy();
-        this.roy(!0)
+        this.roy(!0);
+        var t = this.TagComponent?.HasTag(StateStrengthTagId) ?? !1;
+        this.Cny(StateStrengthTagId, t)
     }
     Tick(t)
     {
         super.Tick(t), (this.poy || this.voy) && this._Oe();
         this.dJv?.Tick(t);
         this.mJv?.Tick(t);
-        this.MJv(t)
+        this.MJv(t);
+        this.gny && (this.tst(); this.bst) ? this.bMc(this.bst.GetRemainDuration() < this.Config.ExtraFloatParams[2]) : this.bMc(!1)
     }
     OnAttributeChanged()
     {
@@ -208,6 +222,18 @@ class SpecialEnergyBarJingRan extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
             this.CJv = this.CJv - t;
             this.GetItem(10).SetUIRelativeRotation(this.ufC)
         }
+    }
+    tst()
+    {
+        this.bst && this.BuffComponent?.GetBuffByHandle(this.p2a) || (this.Config?.BuffId ? (this.bst = this.BuffComponent?.GetBuffById(this.Config.BuffId); this.p2a = this.bst?.Handle ?? 0) : (this.bst = void 0; this.p2a = 0))
+    }
+    bMc(t)
+    {
+        this.Nml !== t && ((this.Nml = t) ? this.PlayTweenAnim(22) : (this.StopTweenAnim(22); this.GetItem(0).SetAlpha(1); this.GetItem(2).SetAlpha(1); this.GetItem(1).SetAlpha(1); this.GetItem(3).SetAlpha(1)))
+    }
+    ClearAllTweenAnim()
+    {
+        this.StopTweenAnim(22), super.ClearAllTweenAnim()
     }
 }
 exports.SpecialEnergyBarJingRan = SpecialEnergyBarJingRan;

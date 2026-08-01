@@ -24,7 +24,7 @@ class RoverlikeEquipmentPanel extends UiPanelBase_1.UiPanelBase
         this.$be = void 0;
         this.tw1 = () =>
         {
-            this.qYv() ? !0 === this.CNe?.HasSaveProgress() ? ControllerHolder_1.ControllerHolder.RoverlikeController.OpenRoverRogueLootViewRequestAsync() : ControllerHolder_1.ControllerHolder.RoverlikeController.OpenRoverRogueLootSelectViewAsync(this.Qqv(); this.Nqv) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("RoverRogue_LootUnlockHint")
+            this.qYv() ? !0 === this.CNe?.HasSaveProgress() ? ControllerHolder_1.ControllerHolder.RoverlikeController.OpenRoverRogueLootViewRequest() : ControllerHolder_1.ControllerHolder.RoverlikeController.OpenRoverRogueLootSelectView(this.Qqv(); this.Nqv) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("RoverRogue_LootUnlockHint")
         };
         this.Nqv = (t, e) =>
         {
@@ -87,12 +87,9 @@ this.$be.CreateThenShowByResourceIdAsync(ROVERLIKE_LOOT_STAR_LAYOUT_RESOURCE_ID;
         e && (i ? LguiUtil_1.LguiUtil.TrySetLocalTextNew(e, i.Name) : LguiUtil_1.LguiUtil.TrySetLocalTextNew(e, "RoverRogue_LootSystemUnlock"));
         this.SetRedDotShow(!0 === this.CNe?.HasNewLootUnlockRedDot())
     }
-    UNv(e, i)
+    UNv(t, e)
     {
-        e <= 0 || i <= 0 ? (this.$be?.SetVisible(!1); this.$be?.SetStars(0, 0)) : (this.$be?.SetVisible(!0), ControllerHolder_1.ControllerHolder.RoverlikeController.GetEquippedLootLevelAsync().then(t =>
-        {
-            this.IsDestroyOrDestroying || this.Qqv() !== e || this.$be?.SetStars(t, i)
-        }))
+        t <= 0 || e <= 0 ? (this.$be?.SetVisible(!1); this.$be?.SetStars(0, 0)) : (this.$be?.SetVisible(!0); this.$be?.SetStars(ControllerHolder_1.ControllerHolder.RoverlikeController.GetEquippedLootLevel(), e))
     }
     SetRedDotShow(t)
     {

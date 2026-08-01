@@ -7,6 +7,7 @@ exports.ActivitySubViewRoverlike = void 0;
 const UE = require("ue");
 EventDefine_1 = require("../../../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../../../Common/Event/EventSystem");
+ControllerHolder_1 = require("../../../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../../../Manager/ModelManager");
 UiManager_1 = require("../../../../../../Ui/UiManager");
 ActivitySubViewBase_1 = require("../../../../View/SubView/ActivitySubViewBase");
@@ -42,9 +43,10 @@ class ActivitySubViewRoverlike extends ActivitySubViewBase_1.ActivitySubViewBase
         this.CommonInfoPanel.SetClickFunc(this.aqp);
         this.ShopRewardBtn = new RoverlikeRewardButton_1.RoverlikeShopRewardButton;
         this.QuestRewardBtn = new RoverlikeRewardButton_1.RoverlikeQuestRewardButton;
-        var e = [this.CommonInfoPanel.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
+        var e = this.ActivityBaseData?.GetParamConfig().ShopId ?? 0;
+        e = [this.CommonInfoPanel.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
 this.ShopRewardBtn.CreateThenShowByActorAsync(this.GetItem(2).GetOwner());
-this.QuestRewardBtn.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())];
+this.QuestRewardBtn.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), 0 < e ? ControllerHolder_1.ControllerHolder.PayShopController.SendRequestPayShopUpdateAsync(e, !1) : Promise.resolve(void 0)];
         await Promise.all(e);
         this.CommonInfoPanel.SetBtnText("RoverRogue_StartGame")
     }

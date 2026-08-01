@@ -45,6 +45,10 @@ class RoverlikeLevelSelectView extends UiViewBase_1.UiViewBase
         {
             this.iAv()
         };
+        this.bny = () =>
+        {
+            this.iAv()
+        };
         this.EPd = () =>
         {
             this.Byv()
@@ -79,7 +83,7 @@ class RoverlikeLevelSelectView extends UiViewBase_1.UiViewBase
         this.Dyv = e =>
         {
             var t = this.Uyv();
-            t && t.Unlocked && (this.qYv() ? ControllerHolder_1.ControllerHolder.RoverlikeController.OpenRoverRogueLootSelectViewAsync(this.m_i?.SelectedLootId ?? 0; this.Nqv) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("RoverRogue_LootUnlockHint"))
+            t && t.Unlocked && (this.qYv() ? ControllerHolder_1.ControllerHolder.RoverlikeController.OpenRoverRogueLootSelectView(this.m_i?.SelectedLootId ?? 0; this.Nqv) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("RoverRogue_LootUnlockHint"))
         };
         this.Nqv = (e, t) =>
         {
@@ -114,7 +118,7 @@ this.Lty.CreateThenShowByActorAsync(this.GetItem(15).GetOwner())]);
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeEquippedLootChange; this.wty), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeLevelInfoUpdate; this.EPd)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeEquippedLootChange; this.wty), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeLootInfoUpdate; this.bny), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoverlikeLevelInfoUpdate; this.EPd)
     }
     OnStart()
     {
@@ -138,11 +142,11 @@ this.Lty.CreateThenShowByActorAsync(this.GetItem(15).GetOwner())]);
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeEquippedLootChange; this.wty), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeLevelInfoUpdate; this.EPd)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeEquippedLootChange; this.wty), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeLootInfoUpdate; this.bny), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoverlikeLevelInfoUpdate; this.EPd)
     }
     OnBeforeDestroy()
     {
-        this.m_i && (this.m_i.LastSelectedInstId = this.Pyv; this.m_i.Reset());
+        this.m_i && (this.m_i.LastSelectedInstId = this.Pyv);
         this.GLl = void 0;
         this.GYv = void 0;
         this.KPv = void 0;
@@ -244,17 +248,13 @@ this.Lty.CreateThenShowByActorAsync(this.GetItem(15).GetOwner())]);
     }
     iAv()
     {
-        var e;
-        t = !this.qYv();
-        this.KPv?.SetLock(t, !0), t ? (this.KPv?.SetLocalTextNew("RoverRogue_LootUnlockHint"); this.KPv?.SetImage(""); this.KPv?.SetStars(0, 0)) : (e = 0 < (t = this.m_i?.SelectedLootId ?? 0) ? ConfigManager_1.ConfigManager.RoverlikeConfig?.GetLootConfig(t) : void 0) ? (this.KPv?.SetLocalTextNew(e.Name); this.KPv?.SetImage(e.Icon); this.gry(t, e.MaxLevel)) : (this.KPv?.SetLocalTextNew("RoverRogue_DefaultLoot"); this.KPv?.SetImage(""); this.KPv?.SetStars(0, 0));
+        var e = !this.qYv();
+        this.KPv?.SetLock(e, !0), e ? (this.KPv?.SetLocalTextNew("RoverRogue_LootUnlockHint"); this.KPv?.SetImage(""); this.KPv?.SetStars(0, 0)) : (e = 0 < (e = this.m_i?.SelectedLootId ?? 0) ? ConfigManager_1.ConfigManager.RoverlikeConfig?.GetLootConfig(e) : void 0) ? (this.KPv?.SetLocalTextNew(e.Name); this.KPv?.SetImage(e.Icon); this.gry(e.MaxLevel)) : (this.KPv?.SetLocalTextNew("RoverRogue_DefaultLoot"); this.KPv?.SetImage(""); this.KPv?.SetStars(0, 0));
         this.Fqv()
     }
-    gry(t, i)
+    gry(e)
     {
-        ControllerHolder_1.ControllerHolder.RoverlikeController.GetEquippedLootLevelAsync().then(e =>
-        {
-            this.IsDestroyOrDestroying || (this.m_i?.SelectedLootId ?? 0) !== t || this.KPv?.SetStars(e, i)
-        })
+        this.KPv?.SetStars(ControllerHolder_1.ControllerHolder.RoverlikeController.GetEquippedLootLevel(), e)
     }
     qYv()
     {
