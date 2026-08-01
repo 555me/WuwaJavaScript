@@ -219,6 +219,11 @@ class BaseConfigController
             var e = BaseConfigController.GetCdnReturnConfigInfo();
             if (e) return e.PriceRatio
         }
+        static GetCdnEvalCfg()
+        {
+            var e = BaseConfigController.GetCdnReturnConfigInfo();
+            if (e) return e.CdnEvalCfg
+        }
         static GetNoticeUrl()
         {
             var e = BaseConfigController.GetCdnReturnConfigInfo();

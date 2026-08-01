@@ -14,10 +14,11 @@ HudUnitBase_1 = require("../HudUnitBase");
 HudUnitUtils_1 = require("../Utils/HudUnitUtils");
 FlyStrengthItem_1 = require("./Strength/FlyStrengthItem");
 FlyStrengthItemForMotorcycle_1 = require("./Strength/FlyStrengthItemForMotorcycle");
+FlyStrengthItemForQingXiao_1 = require("./Strength/FlyStrengthItemForQingXiao");
 MotorcycleStrengthItem_1 = require("./Strength/MotorcycleStrengthItem");
 StrengthItem_1 = require("./Strength/StrengthItem");
 StrengthItemForAimisi_1 = require("./Strength/StrengthItemForAimisi");
-strengthItemConfigMap = new Map([[1, StrengthItem_1.StrengthItem], [2, FlyStrengthItem_1.FlyStrengthItem], [3, FlyStrengthItemForMotorcycle_1.FlyStrengthItemForMotorcycle], [4, MotorcycleStrengthItem_1.MotorcycleStrengthItem], [5, StrengthItemForAimisi_1.StrengthItemForAimisi]]);
+strengthItemConfigMap = new Map([[1, StrengthItem_1.StrengthItem], [2, FlyStrengthItem_1.FlyStrengthItem], [3, FlyStrengthItemForMotorcycle_1.FlyStrengthItemForMotorcycle], [4, MotorcycleStrengthItem_1.MotorcycleStrengthItem], [5, StrengthItemForAimisi_1.StrengthItemForAimisi], [6, FlyStrengthItemForQingXiao_1.FlyStrengthItemForQingXiao]]);
 MAX_DELTA_TIME = 200;
 MIN_DELTA_OFFSET = .5;
 MAX_POS_OFFSET = 500;
@@ -78,7 +79,9 @@ class StrengthUnit extends HudUnitBase_1.HudUnitBase
     OnBeforeDestroy()
     {
         this.Wst = void 0;
-        this.n$t = void 0, super.OnBeforeDestroy()
+        this.n$t = void 0;
+        for (const t of this.NRl.values()) this.AddChild(t);
+        super.OnBeforeDestroy()
     }
     RefreshRoleData(t)
     {

@@ -560,10 +560,10 @@ this.T1a], ["updateType", EUpdateType[this.sOc]]);
         this.Agc?.Start(i);
         const o = new Array;
         let n = 0n;
-        for (const y of e)
+        for (const x of e)
         {
             var a = new UrlPrefixDownload_1.RequestFileInfo;
-            a = (a.FileName = y.LocalPath; a.SavePath = y.LocalPath; a.Url = y.RemoteRoute; a.Size = y.Size; a.HashString = y.Hash; a.bUseDownloadCache = !0, n += y.Size, o.push(a), a.SavePath.substring(0, a.SavePath.lastIndexOf("/")));
+            a = (a.FileName = x.LocalPath; a.SavePath = x.LocalPath; a.Url = x.RemoteRoute; a.Size = x.Size; a.HashString = x.Hash; a.bUseDownloadCache = !0, n += x.Size, o.push(a), a.SavePath.substring(0, a.SavePath.lastIndexOf("/")));
             UE.BlueprintPathsLibrary.DirectoryExists(a) || UE.KuroLauncherLibrary.MakeDirectory(a)
         }
         let h = 0n;
@@ -593,6 +593,7 @@ this.T1a], ["updateType", EUpdateType[this.sOc]]);
         let r = !1;
         w = !1;
         L = 0;
+        g = !1;
         if (this.tyr = e =>
             {
                 LauncherLog_1.LauncherLog.Info("原始等待(promise2)被调用！")
@@ -601,7 +602,8 @@ this.T1a], ["updateType", EUpdateType[this.sOc]]);
                 this.wgc = new UrlPrefixDownload_1.UrlPrefixDownload;
                 var e = await this.wgc.StartEvaluatePrefix(o, !0, s);
                 return r = e.Complete;
-                L = e.FileIndex, LauncherLog_1.LauncherLog.Info("评估结束", ["completeEvaluate", r], ["startIndex", L], ["fileCount", o.length]), L >= o.length ?
+                L = e.FileIndex;
+                g = e.Skipped ?? !1, LauncherLog_1.LauncherLog.Info("评估结束", ["completeEvaluate", r], ["startIndex", L], ["fileCount", o.length]), L >= o.length ?
                 {
                     Success: w = !0,
                     DownloadState: DownloadDefine_1.EDownloadState.Success,
@@ -615,19 +617,19 @@ this.T1a], ["updateType", EUpdateType[this.sOc]]);
             }, async (e = "") => (this.wgc = void 0) !== this.Rgc && this.Rgc.ShowDialog(!0, "HotFixTipsTitle", "EvaluateDownloadResourcePatchFailed", "HotFixQuit", "HotFixRetry", void 0, e)); this.wgc = void 0, !i) return this.NetworkListener.NetworkChangeDelegate.Remove(this.iyr), !1;
         e = new HotPatchLogReport_1.HotPatchLog;
         if (e.s_step_id = t; this.Agc?.End(e), w) return this.NetworkListener.NetworkChangeDelegate.Remove(this.iyr), !0;
-        var g;
+        var U;
         t = "hotpatch_mobile_procedure_bg_download";
         e = new HotPatchLogReport_1.HotPatchLog;
         e.s_step_id = t;
         this.Agc?.Start(e);
-        const U = UE.NewArray(UE.BuiltinString);
-        for (const x of UrlPrefixDownload_1.UrlPrefixSelector.GetAllPrefixList(!0)) U.Add(x);
-        const v = UE.NewArray(UE.KuroRequestDownloadInfo);
-        let T = 0;
+        const v = UE.NewArray(UE.BuiltinString);
+        for (const E of UrlPrefixDownload_1.UrlPrefixSelector.GetAllPrefixList(!g)) v.Add(E);
+        const T = UE.NewArray(UE.KuroRequestDownloadInfo);
+        let D = 0;
         h = 0n;
-        for (const E of o) ++T < L ? h += E.Size : T === L && c - h === E.Size ? h += E.Size : ((g = new UE.KuroRequestDownloadInfo).FileName = E.FileName; g.HashString = E.HashString; g.SavePath = E.SavePath; g.Size = E.Size; g.Url = E.Url, v.Add(g));
+        for (const P of o) ++D < L ? h += P.Size : D === L && c - h === P.Size ? h += P.Size : ((U = new UE.KuroRequestDownloadInfo).FileName = P.FileName; U.HashString = P.HashString; U.SavePath = P.SavePath; U.Size = P.Size; U.Url = P.Url, T.Add(U));
         this.JSr = void 0;
-        const D = (e, t) =>
+        const y = (e, t) =>
         {
             var i;
             a = o[e]?.FileName;
@@ -643,7 +645,7 @@ this.T1a], ["updateType", EUpdateType[this.sOc]]);
         i = await this.ryr(async e =>
         {
             this.JSr = e ? this.JSr : new UE.KuroBgPrefixDownload;
-            var [e, t] = await this.nyr(this.JSr, U, v, D, e);
+            var [e, t] = await this.nyr(this.JSr, v, T, y, e);
             return LauncherLog_1.LauncherLog.Info("后台下载结束", ["state", DownloadDefine_1.EDownloadState[e]], ["httpCode", t]),
             {
                 Success: 7 === e,

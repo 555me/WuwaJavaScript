@@ -556,8 +556,7 @@ this.MaxAttributeId]);
     }
     RefreshSkillIdByTag(t)
     {
-        var i;
-        0 !== this.E9_ ? this.RefreshSkillId() : (i = this.SkillIdTagMap.get(t)) !== this.wmo && (this.wmo = i; this.E9_ = t; this.Jlo())
+        0 !== this.E9_ ? this.RefreshSkillId() : this.SkillIdTagMap.has(t) && (this.E9_ = t, (t = this.SkillIdTagMap.get(t)) !== this.wmo) && (this.wmo = t; this.Jlo())
     }
     HSo(i)
     {

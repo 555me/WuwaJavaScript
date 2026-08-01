@@ -4,18 +4,24 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.HudUnitManager = void 0;
+const EventDefine_1 = require("../../Common/Event/EventDefine");
+EventSystem_1 = require("../../Common/Event/EventSystem");
 class HudUnitManager
 {
+    static GetIsInitHud()
+    {
+        return this.QGa
+    }
     static New(t)
     {
-        var s = new t;
-        t = (s.Initialize(), t.name);
-        return this.Hni.set(t, s), s
+        var e = new t;
+        t = (e.Initialize(), t.name);
+        return this.Hni.set(t, e), e
     }
     static TryNew(t)
     {
-        var s = this.Get(t);
-        s || (s = this.New(t)).OnShowHud()
+        var e = this.Get(t);
+        e || (e = this.New(t)).OnShowHud()
     }
     static Destroy(t)
     {
@@ -28,9 +34,9 @@ class HudUnitManager
         if (!this.QGa)
         {
             for (const t of this.HudUnitHandleClassArray) this.New(t);
-            this.QGa = !0
+            this.QGa = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.HudInited)
         }
-        for (const s of this.Hni.values()) s.OnShowHud()
+        for (const e of this.Hni.values()) e.OnShowHud()
     }
     static HideHud()
     {
@@ -47,18 +53,18 @@ class HudUnitManager
         this.Hni.clear();
         this.QGa = !1
     }
-    static RefreshHudOnInputControllerChanged(t, s)
+    static RefreshHudOnInputControllerChanged(t, e)
     {
-        for (const i of this.Hni.values()) i.OnInputControllerChanged(t, s)
+        for (const s of this.Hni.values()) s.OnInputControllerChanged(t, e)
     }
     static Tick(t)
     {
-        for (const s of this.Hni.values()) s.Tick(t);
+        for (const e of this.Hni.values()) e.Tick(t);
         this.TickCount++
     }
     static AfterTick(t)
     {
-        for (const s of this.Hni.values()) s.AfterTick(t)
+        for (const e of this.Hni.values()) e.AfterTick(t)
     }
 }(exports.HudUnitManager = HudUnitManager).HudUnitHandleClassArray = new Array;
 HudUnitManager.HudUnitHandleClassMap = new Map;

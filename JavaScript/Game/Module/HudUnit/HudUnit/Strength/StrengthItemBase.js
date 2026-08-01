@@ -17,6 +17,7 @@ class StrengthItemBase extends UiPanelBase_1.UiPanelBase
         this.RoleData = void 0;
         this.UiVisibleChanged = void 0;
         this.TagTaskList = [];
+        this.AttributeChangedCallbackMap = new Map;
         this.TargetActive = !1;
         this.IsEnableStrengthItem = !0;
         this.TweenAnimPlayer = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer
@@ -66,7 +67,7 @@ class StrengthItemBase extends UiPanelBase_1.UiPanelBase
     }
     RefreshRoleData(t)
     {
-        this.RoleData !== t && (this.ClearTagTask(); this.OnRemoveEntityEvents(); this.RoleData = t; this.IsAfterStart) && (this.OnAddEntityEvents(); this.OnRefreshRoleData())
+        this.RoleData !== t && (this.ClearTagTask(); this.kYe(); this.OnRemoveEntityEvents(); this.RoleData = t; this.IsAfterStart) && (this.OnAddEntityEvents(); this.OnRefreshRoleData())
     }
     Tick(t)
     {}
@@ -100,6 +101,25 @@ this.constructor.name], ["", t]); this.IsEnableStrengthItem = t; this.IsAfterSta
     {
         for (const t of this.TagTaskList) t.EndTask();
         this.TagTaskList.length = 0
+    }
+    ListenForAttributeChanged(t, e)
+    {
+        var i;
+        t <= 0 || (i = this.RoleData?.AttributeComponent) && (i.AddListener(t, e); this.AttributeChangedCallbackMap.set(t, e))
+    }
+    RemoveListenAttributeChanged(t, e)
+    {
+        var i;
+        t <= 0 || (i = this.RoleData?.AttributeComponent) && (i.RemoveListener(t, e); this.AttributeChangedCallbackMap.delete(t))
+    }
+    kYe()
+    {
+        var t = this.RoleData?.AttributeComponent;
+        if (t)
+        {
+            for (var [e, i] of this.AttributeChangedCallbackMap) t.RemoveListener(e, i);
+            this.AttributeChangedCallbackMap.clear()
+        }
     }
     InitTweenAnim(t)
     {
