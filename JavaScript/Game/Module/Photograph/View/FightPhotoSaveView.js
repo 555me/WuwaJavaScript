@@ -59,6 +59,11 @@ class FightPhotoSaveView extends UiViewBase_1.UiViewBase
                     if (!UE.KuroGameScreenshotBPLibrary.IsPhotoLibraryAuthorized()) return Log_1.Log.CheckInfo() && Log_1.Log.Info("FightPhotograph", 71, "没有获得IOS相册权限，请求权限，请求完成后再次尝试截图"), void ScreenShotManager_1.ScreenShotManager.RequestIOSPhotoLibraryAuthorization();
                     Log_1.Log.CheckInfo() && Log_1.Log.Info("FightPhotograph", 71, "截图保存IOS相册", ["colors", t?.Num()]), UE.KuroGameScreenshotBPLibrary.SaveColorArrayToIosAlbum(e, o, t), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("SaveGalleryPathTips");
                     break;
+                case 10:
+                    r = (0, puerts_1.$ref)(void 0);
+                    r = (UE.KuroGameScreenshotBPLibrary.CompressConvertColorsToBitmap(this.IAr; this.TAr; this.LAr, r), (0, puerts_1.$unref)(r));
+                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 71, "截图保存至鸿蒙相册", ["bitmapSize", r?.Num()]), UE.KuroGameScreenshotBPLibrary.SaveColorArrayToOpenHarmonyAlbum(this.IAr; this.TAr, r), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("SaveGalleryPathTips");
+                    break;
                 case 8:
                     break;
                 default:
@@ -164,16 +169,16 @@ this.nKi]]
         this.KWi = this.fKi(e);
         const a = UE.BlueprintPathsLibrary.ProjectUserDir() + this.KWi;
         h = UE.WidgetLayoutLibrary.GetViewportSize(GlobalData_1.GlobalData.World);
-        n = Info_1.Info.IsPs5Platform();
-        s = n ? 1 : this.vmv(h);
+        s = Info_1.Info.IsPs5Platform();
+        n = s ? 1 : this.vmv(h);
         PhotographController_1.PhotographController.PrepareFightPhotoCapture();
         this.Cmv(this.p5_), TimerSystem_1.GameplayTimerSystem.Next(() =>
         {
-            var e = ScreenShotManager_1.ScreenShotManager.PrepareTakeScreenshot(a, 0, 0, h.X, h.Y, o, h.X, h.Y, s);
+            var e = ScreenShotManager_1.ScreenShotManager.PrepareTakeScreenshot(a, 0, 0, h.X, h.Y, o, h.X, h.Y, n);
             e ? (e.OnTakeScreenshotCapturedDelegate.Add((e, o, t) =>
             {
                 this.pmv(), PhotographController_1.PhotographController.OnFightPhotoCaptured(), r(e, o, t)
-            }), t && e.OnIOSPhotoLibraryAuthorizationCompletedDelegate.Add(t), i && e.OnTakeScreenshotCompressedDelegate.Add(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("FightPhotograph", 71, "开始战斗拍照保存截图", ["isSaveFile", o], ["multiplier", s]), n ? e.TakeScreenshot() : e.TakeScreenshotHighRes(s)) : (Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 71, "战斗拍照保存：PrepareTakeScreenshot 返回 undefined"); this.pmv(), PhotographController_1.PhotographController.OnFightPhotoCaptured())
+            }), t && e.OnIOSPhotoLibraryAuthorizationCompletedDelegate.Add(t), i && e.OnTakeScreenshotCompressedDelegate.Add(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("FightPhotograph", 71, "开始战斗拍照保存截图", ["isSaveFile", o], ["multiplier", n]), s ? e.TakeScreenshot() : e.TakeScreenshotHighRes(n)) : (Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 71, "战斗拍照保存：PrepareTakeScreenshot 返回 undefined"); this.pmv(), PhotographController_1.PhotographController.OnFightPhotoCaptured())
         })
     }
     vmv(e)

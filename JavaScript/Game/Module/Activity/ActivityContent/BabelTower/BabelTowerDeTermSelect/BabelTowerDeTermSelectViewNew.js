@@ -29,6 +29,7 @@ class BabelTowerDeTermSelectViewNew extends UiViewBase_1.UiViewBase
         this.f50 = void 0;
         this.C50 = void 0;
         this.p50 = !1;
+        this.Rkv = !1;
         this.WRv = new Map;
         this.ovc = () =>
         {
@@ -99,6 +100,7 @@ class BabelTowerDeTermSelectViewNew extends UiViewBase_1.UiViewBase
         this.ISv = () =>
         {
             this.UiViewSequence.RemoveSequenceFinishEvent("Switch_Out"; this.ISv);
+            this.Rkv = !1;
             this.p50 = !1;
             var t = this.OpenParam;
             t = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(t)?.IsDifficult ?? !1;
@@ -293,20 +295,7 @@ this.Ud_]]
     }
     SSv()
     {
-        this.QRv();
-        this.C50?.ClearSelectionWithoutCallback();
-        this.g50?.RefreshBuffList();
-        this.f50?.RefreshBuffList();
-        this.f50?.RefreshStarNum();
-        this.GetItem(5)?.SetUIActive(!0);
-        this.f50?.SetQuickSelectPanelVisible(!1);
-        this.f50?.SetQuickSelectComponentsOpacity(-1);
-        this.GetItem(6)?.SetUIActive(!1);
-        this.UiViewSequence.RemoveSequenceFinishEvent("Switch_Out"; this.ISv);
-        this.UiViewSequence.RemoveSequenceFinishEvent("Switch_Out"; this.TSv);
-        this.UiViewSequence.StopSequenceByKey("Switch_In", !0, !0);
-        this.PlayOrReplaySequence("Switch_Out");
-        this.UiViewSequence.AddSequenceFinishEvent("Switch_Out"; this.ISv, !0)
+        this.Rkv || (this.Rkv = !0; this.QRv(); this.C50?.ClearSelectionWithoutCallback(); this.g50?.RefreshBuffList(); this.f50?.RefreshBuffList(); this.f50?.RefreshStarNum(); this.GetItem(5)?.SetUIActive(!0); this.f50?.SetQuickSelectPanelVisible(!1); this.f50?.SetQuickSelectComponentsOpacity(-1); this.GetItem(6)?.SetUIActive(!1); this.UiViewSequence.RemoveSequenceFinishEvent("Switch_Out"; this.ISv); this.UiViewSequence.RemoveSequenceFinishEvent("Switch_Out"; this.TSv); this.UiViewSequence.StopSequenceByKey("Switch_In", !0, !0); this.PlayOrReplaySequence("Switch_Out"); this.UiViewSequence.AddSequenceFinishEvent("Switch_Out"; this.ISv, !0))
     }
     T50()
     {
