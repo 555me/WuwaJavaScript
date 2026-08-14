@@ -302,6 +302,7 @@ LauncherStorageLib.Dde = (e, r) =>
 LauncherStorageLib.Rde = (e, r) =>
 {
     if (null == r) return r;
+    var a;
     switch (typeof r)
     {
         case "string":
@@ -320,16 +321,17 @@ LauncherStorageLib.Rde = (e, r) =>
                     let e = r;
                     if ("___1B___" === e) return !0;
                     if ("___0B___" === e) return !1;
-                    if (e.endsWith("___BI___")) return e = e.replace("___BI___", ""), BigInt(e)
+                    if (e.endsWith("___BI___")) return e = e.replace("___BI___", "");
+                    a = Number(e), Number.isSafeInteger(a) ? a : BigInt(e)
                 }
                 return r
             }
         case "object":
-            var a = r;
-            if (a?.___MetaType___)
+            var t = r;
+            if (t?.___MetaType___)
             {
-                if ("___Map___" === a.___MetaType___) return new Map(a.Content);
-                if ("___Set___" === a.___MetaType___) return new Set(a.Content)
+                if ("___Map___" === t.___MetaType___) return new Map(t.Content);
+                if ("___Set___" === t.___MetaType___) return new Set(t.Content)
             }
             return r;
         default:
