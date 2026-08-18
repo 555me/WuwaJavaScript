@@ -4,8 +4,7 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.AreaAudio = void 0;
-const Log_1 = require("../../../Core/Common/Log");
-EntitySystem_1 = require("../../../Core/Entity/EntitySystem");
+const EntitySystem_1 = require("../../../Core/Entity/EntitySystem");
 EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
 Global_1 = require("../../Global");
@@ -16,7 +15,6 @@ class AreaAudio
 {
     constructor()
     {
-        this.Jje = !1;
         this.iWe = new Set;
         this.mWe = () =>
         {
@@ -26,9 +24,9 @@ class AreaAudio
         {
             this.iWe.has(t.Id) && (this.iWe.delete(t.Id), EventSystem_1.EventSystem.RemoveWithTargetUseKey(this, t, EventDefine_1.EEventName.RemoveEntity; this.OnRemoveEntity), EventSystem_1.EventSystem.RemoveWithTarget(t.Entity, EventDefine_1.EEventName.CharDamage; this.CWe))
         };
-        this.CWe = (e, t, i, n, r) =>
+        this.CWe = (e, t, i, n, s) =>
         {
-            0 === n.DamageData.CalculateType && this.gWe(t.Id) && ControllerHolder_1.ControllerHolder.GameAudioController.IsPlayingBattleMusic && (this.Jje || (this.Jje = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 55, "[BGM] 触发:战斗中首次造成伤害"), ControllerHolder_1.ControllerHolder.GameAudioController.CheckIgnoreByPlotKeep()) || ControllerHolder_1.ControllerHolder.GameAudioController.SetPlayerWwiseState(!0, !0))
+            0 === n.DamageData.CalculateType && this.gWe(t.Id) && ControllerHolder_1.ControllerHolder.GameAudioController.IsPlayingBattleMusic && ControllerHolder_1.ControllerHolder.GameAudioController.TrySetPlayerHurtEnemy()
         }
     }
     Init()

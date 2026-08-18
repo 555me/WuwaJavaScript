@@ -54,7 +54,7 @@ class RoleSkillInputPanel extends UiPanelBase_1.UiPanelBase
                         };
                         ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.Hah = e, InstanceDungeonController_1.InstanceDungeonController.PrewarTeamFightRequest(t, i, 0, 0)
                     }
-                    else Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "未配置出战人物")
+                    else Log_1.Log.CheckError() && Log_1.Log.Error("Role", 44, "未配置出战人物")
                 }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
             }
         }

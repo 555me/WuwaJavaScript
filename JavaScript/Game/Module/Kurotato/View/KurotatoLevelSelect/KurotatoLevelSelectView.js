@@ -50,7 +50,7 @@ class KurotatoLevelSelectView extends UiTickViewBase_1.UiTickViewBase
         this.cNo = void 0;
         this.T8e = void 0;
         this.DTp = void 0;
-        this.sR0 = void 0;
+        this.GR0 = void 0;
         this.I8a = void 0;
         this.Bco = (t, e) =>
         {
@@ -60,14 +60,14 @@ class KurotatoLevelSelectView extends UiTickViewBase_1.UiTickViewBase
             this.hLt = e;
             this.UTp.RefreshProxyDirectly(e);
             this.Og();
-            this.ws0();
+            this.Bs0();
             this.PlayOrReplaySequence("Switch")
         };
         this.aui = t => this.ITp.LevelId === t;
         this.kTp = e =>
         {
             var t = ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(this.ITp.LevelId);
-            t = this.TRv(t);
+            t = this.ZGv(t);
             i = t.map(t => (
             {
                 CardType: t.Type,
@@ -108,7 +108,7 @@ class KurotatoLevelSelectView extends UiTickViewBase_1.UiTickViewBase
             };
             UiManager_1.UiManager.OpenView("KurotatoEnemyDetailBookMainView", t)
         };
-        this.bs0 = () =>
+        this.ks0 = () =>
         {
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(KurotatoDefine_1.KUROTATO_ARCHIVE_HELPID)
         };
@@ -149,7 +149,7 @@ this.OTp]]
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.lqe.SetCloseCallBack(this.AMo);
         this.lqe.SetHelpBtnActive(!0);
-        this.lqe.SetHelpCallBack(this.dpt), await this.lqe.CreateCaptionStateItem(this.bs0);
+        this.lqe.SetHelpCallBack(this.dpt), await this.lqe.CreateCaptionStateItem(this.ks0);
         this.UTp = new MultiTemplateScrollView_1.MultiTemplateScrollView(this.GetMultiTemplateScrollViewComponent(1));
         this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(13); this.rOe);
         this.cNo = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(11); this.qTp);
@@ -158,7 +158,7 @@ this.OTp]]
         this.DTp.OnRoleBtnClick = this.GTp, t.push(this.DTp.CreateThenShowByActorAsync(this.GetItem(12).GetOwner()));
         this.I8a = new ButtonItem_1.ButtonItem(this.GetItem(15));
         this.I8a.SetFunction(this.dxl);
-        this.sR0 = new KurotatoEndlessHistoryPanel_1.KurotatoEndlessHistoryPanel, t.push(this.sR0.CreateThenShowByActorAsync(this.GetItem(23).GetOwner())), await Promise.all(t)
+        this.GR0 = new KurotatoEndlessHistoryPanel_1.KurotatoEndlessHistoryPanel, t.push(this.GR0.CreateThenShowByActorAsync(this.GetItem(23).GetOwner())), await Promise.all(t)
     }
     OnBeforeShow()
     {
@@ -167,7 +167,7 @@ this.OTp]]
         this.hLt = this.FTp();
         var t = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.Scg);
         t = (t.ScrollToGridIndex = this.hLt; t.GridAnimName = "Start"; t.PlayGridAnim = !0; this.UTp.RefreshByData(t); this.UTp.GetProxyByGridIndex(this.hLt));
-        t = (t && this.Bco(t.Id; this.hLt); this.ws0(), ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelGroupConfig(this.ITp.LevelMode));
+        t = (t && this.Bco(t.Id; this.hLt); this.Bs0(), ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelGroupConfig(this.ITp.LevelMode));
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(22), t.Name)
     }
     OnTick(t)
@@ -213,22 +213,22 @@ this.OTp]]
     }
     Og()
     {
-        this.v10();
-        this.y10();
+        this.R10();
+        this.L10();
         this.d0g();
-        this.S10();
-        this.Vgv();
-        this.M10();
+        this.w10();
+        this.CSv();
+        this.b10();
         this.NTp()
     }
-    v10()
+    R10()
     {
         var t = ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(this.ATp.Id);
         this.GetText(4)?.SetText(this.ATp.Number), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5); this.ATp.Name);
         this.SetTextureByPath(t.Picture; this.GetTexture(6));
         this.GetItem(8)?.SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), t.DetailDesc, t.DetailDescParams)
     }
-    y10()
+    L10()
     {
         var t = [];
         for (const i of ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(this.ATp.Id).TargetDesc)
@@ -248,17 +248,17 @@ this.OTp]]
     d0g()
     {
         var t = ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(this.ATp.Id);
-        t = this.TRv(t);
+        t = this.ZGv(t);
         this.GetItem(21)?.SetUIActive(0 < t.length), 0 < t.length && this.T8e?.RefreshByData(t, () =>
         {
             this.T8e?.ScrollToLeft(0)
         }, !0)
     }
-    TRv(t)
+    ZGv(t)
     {
-        return [...this.RRv(t.UnLockedWeapons, 0), ...this.RRv(t.UnLockedItems, 1)]
+        return [...this.eqv(t.UnLockedWeapons, 0), ...this.eqv(t.UnLockedItems, 1)]
     }
-    RRv(t, e)
+    eqv(t, e)
     {
         const i = ConfigManager_1.ConfigManager.KurotatoConfig;
         o = t => 0 === e ? i.GetWeaponConfigByWeaponId(t)?.Quality ?? 0 : i.GetItemConfigByItemId(t)?.Quality ?? 0;
@@ -276,29 +276,29 @@ this.OTp]]
             IsReceived: this.ATp.IsFinished
         }))
     }
-    S10()
+    w10()
     {
         var t = ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(this.ATp.Id).UnlockCharacters;
         e = 0 < t.length;
         this.DTp?.SetUiActive(e && !this.ATp.IsEndless), e && this.DTp?.Refresh(t[0])
     }
-    Vgv()
+    CSv()
     {
         var t;
         e = ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(this.ATp.Id);
-        e = this.Hgv(e.Characters);
+        e = this.pSv(e.Characters);
         this.GetItem(24)?.SetUIActive(0 !== e), 0 !== e && (e = this.CNe.GetKurotatoRoleData(e); t = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(e.RealRoleSkinId); this.SetTextureByPath(t.RoleHeadIconLarge; this.GetTexture(25)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(26), e.Name))
     }
-    Hgv(t)
+    pSv(t)
     {
         if (0 === t.length) return 0;
         if (1 === t.length) return t[0];
         const i = this.CNe.GetKurotatoRoleList();
         return t.find(e => i.some(t => t.Id === e)) ?? t[0]
     }
-    M10()
+    b10()
     {
-        this.ATp.IsEndless && this.sR0?.Refresh(this.ATp)
+        this.ATp.IsEndless && this.GR0?.Refresh(this.ATp)
     }
     NTp()
     {
@@ -311,7 +311,7 @@ this.OTp]]
         var t;
         this.ATp && !this.ATp.IsUnLock && (this.ATp.IsReachUnlockTime() ? (t = ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(this.ATp.PreId); t = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(t.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(20), "Kurotato_Level_Select_UnlockTip", t)) : (t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Kurotato_Level_Select_UnlockTip2"); t = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.ATp.UnlockTime, t); this.GetText(20)?.SetText(t)))
     }
-    ws0()
+    Bs0()
     {
         var t = this.ATp?.HasArchivedData ?? !1;
         this.lqe?.SetCaptionStateActive(!0);

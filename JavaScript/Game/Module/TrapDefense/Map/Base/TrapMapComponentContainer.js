@@ -21,7 +21,7 @@ class TrapMapComponentContainer
     YW(e, t)
     {
         var o = t.ComponentId;
-        return this.gYa.has(o) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("TowerDefense", 86, "[塔防地图]TrapMapComponentContainer.AddInternal->添加组件失败，重复组件Id", ["componentId", o]), !1) : (this.gYa.set(o, t); this.fYa.has(e) || this.fYa.set(e, []); this.fYa.get(e).push(t), t.Add(); t.Enable = !0)
+        return this.gYa.has(o) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("TowerDefense", 87, "[塔防地图]TrapMapComponentContainer.AddInternal->添加组件失败，重复组件Id", ["componentId", o]), !1) : (this.gYa.set(o, t); this.fYa.has(e) || this.fYa.set(e, []); this.fYa.get(e).push(t), t.Add(); t.Enable = !0)
     }
     GetComponent(e)
     {
@@ -31,7 +31,7 @@ class TrapMapComponentContainer
     GetComponentById(e)
     {
         if (this.gYa.has(e)) return this.gYa.get(e);
-        Log_1.Log.CheckWarn() && Log_1.Log.Warn("TowerDefense", 86, "[塔防地图]TrapMapComponentContainer.GetById->获取组件失败，不存在该组件Id", ["componentId", e])
+        Log_1.Log.CheckWarn() && Log_1.Log.Warn("TowerDefense", 87, "[塔防地图]TrapMapComponentContainer.GetById->获取组件失败，不存在该组件Id", ["componentId", e])
     }
     GetComponentByFilter(e, t)
     {
@@ -52,7 +52,7 @@ class TrapMapComponentContainer
             var t = this.fYa.get(e);
             if (!(t.length <= 0) || this.fYa.has(e)) return t
         }
-        Log_1.Log.CheckWarn() && Log_1.Log.Warn("TowerDefense", 86, "[塔防地图]MapComponentContainer.Get->获取组件失败，不存在该类型组件", ["componentType", e])
+        Log_1.Log.CheckWarn() && Log_1.Log.Warn("TowerDefense", 87, "[塔防地图]MapComponentContainer.Get->获取组件失败，不存在该类型组件", ["componentType", e])
     }
     RemoveComponent(e)
     {

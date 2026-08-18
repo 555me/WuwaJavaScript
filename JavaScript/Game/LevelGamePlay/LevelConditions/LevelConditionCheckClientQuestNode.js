@@ -21,7 +21,7 @@ class LevelConditionCheckClientQuestNode extends LevelGeneralBase_1.LevelConditi
         {
             case 0:
                 var t = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(o);
-                return 3 === t ? !1 : t <= 2 || ((t = ModelManager_1.ModelManager.QuestNewModel.GetQuest(o)) ? !(t = t.GetNode(a)) || t.Status < Protocol_1.Aki.Protocol.BNs._5n : (Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "任务步骤条件检测：找不到进行中的任务"), !1));
+                return 3 === t ? !1 : t <= 2 || ((t = ModelManager_1.ModelManager.QuestNewModel.GetQuest(o)) ? !(t = t.GetNode(a)) || t.Status < Protocol_1.Aki.Protocol.BNs._5n : (Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "任务步骤条件检测：找不到进行中的任务"), !1));
             case 1:
                 var t = ModelManager_1.ModelManager.QuestNewModel.GetQuest(o);
                 return t?.IsProgressing ? !!(t = t.GetNode(a)) && t.IsProcessing : !1;

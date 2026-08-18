@@ -39,7 +39,7 @@ class KurotatoResidentWaveTipsPanel extends UiPanelBase_1.UiPanelBase
             e = (e ? MathUtils_1.MathUtils.LongToNumber(e.oTs) : t) < t;
             this.bl(e), e && this.$pt.PlayOrReplaySequenceByName("Move")
         };
-        this._av = () =>
+        this.Ghv = () =>
         {
             this.bl(!1)
         }
@@ -68,7 +68,7 @@ class KurotatoResidentWaveTipsPanel extends UiPanelBase_1.UiPanelBase
     OnBeforeShow()
     {
         var e = ModelManager_1.ModelManager.KurotatoModel.BattleData.BehaviorDelegate;
-        e.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.Batch; this.YNd), e.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.MaxBatch; this._av), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivitySequenceEmitEvent; this.$An);
+        e.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.Batch; this.YNd), e.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.MaxBatch; this.Ghv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivitySequenceEmitEvent; this.$An);
         this.tHd = !0;
         this.bl(!1);
         this.GetItem(4).SetUIActive(!1)
@@ -76,7 +76,7 @@ class KurotatoResidentWaveTipsPanel extends UiPanelBase_1.UiPanelBase
     OnBeforeHide()
     {
         var e = ModelManager_1.ModelManager.KurotatoModel.BattleData.BehaviorDelegate;
-        e.RemoveTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.Batch; this.YNd), e.RemoveTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.MaxBatch; this._av), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivitySequenceEmitEvent; this.$An);
+        e.RemoveTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.Batch; this.YNd), e.RemoveTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.MaxBatch; this.Ghv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivitySequenceEmitEvent; this.$An);
         this.tHd = !1;
         this._fe = !1
     }
@@ -115,10 +115,10 @@ class KurotatoResidentWaveTipsPanel extends UiPanelBase_1.UiPanelBase
             t = 1 === (ConfigManager_1.ConfigManager.KurotatoConfig.GetWaveByLevelId(t) ?? []).find(e => e.Wave === s)?.WaveType;
             this.GetItem(4).SetUIActive(t);
             this.GetText(0).SetUIActive(!t);
-            this.uav(s, i, e)
+            this.qhv(s, i, e)
         }
     }
-    uav(e, t, i)
+    qhv(e, t, i)
     {
         var s = e - 1;
         r = Math.max(0, WAVE_POINT_CENTER_INDEX - s);

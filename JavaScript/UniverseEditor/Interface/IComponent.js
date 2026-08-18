@@ -10,14 +10,14 @@ function getOriginalComponent(o, e)
 {
     return o[e]
 }
-var EInteractPlayerDiractionType, EInteractTurnAround, EAiWanderType, EStateRepPerfType, EWorldLevelBonus, EFightMusicsSwitchType, ERewardDropType, EAudioRangeType, EAkEventType, EAudioType, ETrampleTipType, EEntityGroupFailureCondition, EPilotThrowPointVisualType, EPilotThrowAutoThrowType, EMotorAutoEjectType, EMotorInteractConstraintType, EHookLockScreenDetectType, EHookFetchMoveMode, EBulletCreateCondition, EScanMode, EAimPointType, ETeleControlDestroyCondition, EThrowMotion, EDirection, ETeleCtrlTriggerType, EItemFoundation, EPullingFoundation, ESpawnMonsterStartCondition, ESpawnMonsterCompleteCondition, ESpawnMonsterPreCondition, ESpawnMonsterConstraint, EHitLogicType, EHitBulletType, ETargetGearGroupSuccessCondition, ETargetGearGroupFailureCondition, EGearHitAffectType, EGroupFinishConfig, ENpcStandbyShowMode, ENpcStandbyShowFinitelyPlayMode, ENpcUiInteractType, ESpecialNpcType, ESpecialNpcMarkType, ELiftBuffType, EConveyorBeltFieldType, EConveyorBeltMoveType, ETriggerMode, EReviveType, EColorChangeStrategyOfSplineEffect, EMonsterShowOnDeathType, ESplineLine, ESplineType, EPointGroupGenerateType, EEffectSplineCreateMode, EPatrolMoveState, EPatrolCycleMode, ELevelAiCycleMode, EMotorSlideOffDirection, EControllerType, EReboundOptionType, EFillType, EJigsawCompleteCondition, EExploreSkillInteractType, EMechascoutDragType, EExploreSkillSearchTargetCfg, EFanInteractType, EFanGearType, EBeamLayoutType, EAiGearStrategy, EPickInteraction, EDetectionFrequency, EBatchBulletMovementType, EGroupAiMode, EInhalationPerformanceType, EInhaledPerResultType, ERenderSpecifiedRangeType, EWindSourceType, EMonsterChooseType, EPointChooseType, ERangeConstraint, EProceduralVisualType, ELookAtTargetType, ELookAtInvalidProcess, EQuickHackAutoCloseType, EDollGrabShowcaseBelongType, EWuWaGoEntityType, EWuWaGoGridLinkType, EWuWaGoGridRotationType, EWuWaGoHintStepType, EDragHintType, EPathDrivenActorMoveType, EPathDrivenActorSpawnType;
+var EInteractPlayerDiractionType, EInteractTurnAround, EAiWanderType, EStateRepPerfType, EWorldLevelBonus, EFightMusicsSwitchType, ERewardDropType, EAudioRangeType, EAkEventType, EAudioType, ETrampleTipType, EEntityGroupFailureCondition, EPilotThrowPointVisualType, EPilotThrowAutoThrowType, EMotorAutoEjectType, EMotorInteractConstraintType, EHookLockScreenDetectType, EHookFetchMoveMode, EBulletCreateCondition, EScanMode, EAimPointType, ETeleControlDestroyCondition, EThrowMotion, EDirection, ETeleCtrlTriggerType, EItemFoundation, EPullingFoundation, ESpawnMonsterStartCondition, ESpawnMonsterCompleteCondition, ESpawnMonsterPreCondition, ESpawnMonsterConstraint, EHitLogicType, EHitBulletType, ETargetGearGroupSuccessCondition, ETargetGearGroupFailureCondition, EGearHitAffectType, EGroupFinishConfig, ENpcStandbyShowMode, ENpcStandbyShowFinitelyPlayMode, ENpcUiInteractType, ESpecialNpcType, ESpecialNpcMarkType, ELiftBuffType, EConveyorBeltFieldType, EConveyorBeltMoveType, ETriggerMode, EReviveType, EColorChangeStrategyOfSplineEffect, EMonsterShowOnDeathType, ESplineLine, ESplineType, EPointGroupGenerateType, EEffectSplineCreateMode, EPatrolMoveState, EPatrolCycleMode, ELevelAiCycleMode, EMotorSlideOffDirection, EControllerType, EReboundOptionType, EFillType, EJigsawCompleteCondition, EExploreSkillInteractType, EMechascoutDragType, EExploreSkillSearchTargetCfg, EFanInteractType, EFanGearType, EBeamLayoutType, EAiGearStrategy, EPickInteraction, EDetectionFrequency, EBatchBulletMovementType, EGroupAiMode, EInhalationPerformanceType, EInhaledPerResultType, ERenderSpecifiedRangeType, EWindSourceType, EMonsterChooseType, EPointChooseType, ERangeConstraint, EProceduralVisualType, ELookAtTargetType, ELookAtInvalidProcess, ESearchlightRotateAxis, EQuickHackAutoCloseType, EDollGrabShowcaseBelongType, EWuWaGoEntityType, EWuWaGoGridLinkType, EWuWaGoGridRotationType, EWuWaGoHintStepType, EDragHintType, EPathDrivenActorMoveType, EPathDrivenActorSpawnType, EPathDrivenActorInitialSpawnHandleType, EGraph3dType, EGraph3dEffectType;
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
 exports.ETargetGearGroupFailureCondition = exports.ETargetGearGroupSuccessCondition = exports.EHitBulletType = exports.EHitLogicType = exports.ESpawnMonsterConstraint = exports.ESpawnMonsterPreCondition = exports.ESpawnMonsterCompleteCondition = exports.ESpawnMonsterStartCondition = exports.EPullingFoundation = exports.EItemFoundation = exports.ETeleCtrlTriggerType = exports.EDirection = exports.EThrowMotion = exports.ETeleControlDestroyCondition = exports.EAimPointType = exports.EScanMode = exports.EBulletCreateCondition = exports.EHookFetchMoveMode = exports.EHookLockScreenDetectType = exports.EMotorInteractConstraintType = exports.EMotorAutoEjectType = exports.EPilotThrowAutoThrowType = exports.EPilotThrowPointVisualType = exports.EEntityGroupFailureCondition = exports.ETrampleTipType = exports.EAudioType = exports.EAkEventType = exports.EAudioRangeType = exports.ERewardDropType = exports.rewardTypeCollectConfig = exports.rewardTypeCommonConfig = exports.rewardTypeCnMap = exports.aoizLayerValues = exports.aoiXyLayerValues = exports.aoiLayersValidInGroup = exports.AOI_EXITRANGE_INCREMENT = exports.entityCategoryConfig = exports.EFightMusicsSwitchType = exports.EWorldLevelBonus = exports.stateRepPerfType2TagLastPart = exports.EStateRepPerfType = exports.EAiWanderType = exports.EInteractTurnAround = exports.EInteractPlayerDiractionType = exports.DEFAULT_INIT_SPEED = exports.getOriginalComponent = exports.getComponent = exports.componentList = exports.componentInterfaceMap = exports.componentMap = void 0;
 exports.ELookAtInvalidProcess = exports.ELookAtTargetType = exports.EProceduralVisualType = exports.ERangeConstraint = exports.EPointChooseType = exports.EMonsterChooseType = exports.EWindSourceType = exports.ERenderSpecifiedRangeType = exports.EInhaledPerResultType = exports.EInhalationPerformanceType = exports.EGroupAiMode = exports.EBatchBulletMovementType = exports.EDetectionFrequency = exports.EPickInteraction = exports.EAiGearStrategy = exports.EBeamLayoutType = exports.levelPrefabBpPathConfig = exports.EFanGearType = exports.EFanInteractType = exports.EExploreSkillSearchTargetCfg = exports.EMechascoutDragType = exports.EExploreSkillInteractType = exports.EJigsawCompleteCondition = exports.EFillType = exports.EReboundOptionType = exports.EControllerType = exports.EMotorSlideOffDirection = exports.ELevelAiCycleMode = exports.EPatrolCycleMode = exports.patrolMoveStateNameByValue = exports.EPatrolMoveState = exports.EEffectSplineCreateMode = exports.EPointGroupGenerateType = exports.ESplineType = exports.ESplineLine = exports.EMonsterShowOnDeathType = exports.EColorChangeStrategyOfSplineEffect = exports.EReviveType = exports.runtimePlatformCnMap = exports.ETriggerMode = exports.EConveyorBeltMoveType = exports.EConveyorBeltFieldType = exports.ELiftBuffType = exports.ESpecialNpcMarkType = exports.ESpecialNpcType = exports.ENpcUiInteractType = exports.ENpcStandbyShowFinitelyPlayMode = exports.ENpcStandbyShowMode = exports.EGroupFinishConfig = exports.EGearHitAffectType = void 0;
-exports.EPathDrivenActorSpawnType = exports.EPathDrivenActorMoveType = exports.EDragHintType = exports.EWuWaGoHintStepType = exports.EWuWaGoGridRotationType = exports.EWuWaGoGridLinkType = exports.EWuWaGoEntityType = exports.dollGrabShowcaseBelongTypeCnMapper = exports.EDollGrabShowcaseBelongType = exports.EQuickHackAutoCloseType = void 0;
+exports.EGraph3dEffectType = exports.EGraph3dType = exports.EPathDrivenActorInitialSpawnHandleType = exports.EPathDrivenActorSpawnType = exports.EPathDrivenActorMoveType = exports.EDragHintType = exports.EWuWaGoHintStepType = exports.EWuWaGoGridRotationType = exports.EWuWaGoGridLinkType = exports.EWuWaGoEntityType = exports.dollGrabShowcaseBelongTypeCnMapper = exports.EDollGrabShowcaseBelongType = exports.EQuickHackAutoCloseType = exports.ESearchlightRotateAxis = void 0;
 exports.componentMap = {
     AirWallSpawnerComponent: void 0,
     ActorStateComponent: void 0,
@@ -131,6 +131,7 @@ exports.componentMap = {
     ConveyorBeltComponent: void 0,
     DynamicTeleportComponent: void 0,
     ExploreSkillInteractComponent: void 0,
+    ExploreSkillInteractGroupComponent: void 0,
     FanComponent: void 0,
     ResetSelfPosComponent: void 0,
     PasserbyNpcSpawnComponent: void 0,
@@ -208,7 +209,13 @@ exports.componentMap = {
     DollGrabShowcaseComponent: void 0,
     WuWaGoComponent: void 0,
     DragActorPlayComponent: void 0,
-    PathDrivenActorSpawnerComponent: void 0
+    PathDrivenActorSpawnerComponent: void 0,
+    ElementalHolderComponent: void 0,
+    ElementalEffectComponent: void 0,
+    IndependentSystemRewardComponent: void 0,
+    Graph3dComponent: void 0,
+    Graph3dEffectComponent: void 0,
+    ElementalBoxFoundationComponent: void 0
 };
 exports.componentInterfaceMap = exports.componentMap;
 exports.componentList = Object.keys(exports.componentInterfaceMap).sort();
@@ -571,7 +578,8 @@ exports.patrolMoveStateNameByValue = {
         o.QuantumDiffusion = "QuantumDiffusion";
         o.Custom = "Custom";
         o.MechascoutDrag = "MechascoutDrag";
-        o.ArrowInteractPoint = "ArrowInteractPoint"
+        o.ArrowInteractPoint = "ArrowInteractPoint";
+        o.FollowShooterInteractPoint = "FollowShooterInteractPoint"
     }(EExploreSkillInteractType = exports.EExploreSkillInteractType || (exports.EExploreSkillInteractType = {})),
     function (o)
     {
@@ -641,7 +649,12 @@ exports.levelPrefabBpPathConfig = {
     function (o)
     {
         o[o.Directional = 0] = "Directional"
-    }(EWindSourceType = exports.EWindSourceType || (exports.EWindSourceType = {})), (EMonsterChooseType = exports.EMonsterChooseType || (exports.EMonsterChooseType = {})).RandomPoolChoose = "RandomPoolChoose", (EPointChooseType = exports.EPointChooseType || (exports.EPointChooseType = {})).SpawnMonsterPoint = "SpawnMonsterPoint", (ERangeConstraint = exports.ERangeConstraint || (exports.ERangeConstraint = {})).SearchSpawnMonsterPoint = "SearchSpawnMonsterPoint", (EProceduralVisualType = exports.EProceduralVisualType || (exports.EProceduralVisualType = {})).LookAt = "LookAt",
+    }(EWindSourceType = exports.EWindSourceType || (exports.EWindSourceType = {})), (EMonsterChooseType = exports.EMonsterChooseType || (exports.EMonsterChooseType = {})).RandomPoolChoose = "RandomPoolChoose", (EPointChooseType = exports.EPointChooseType || (exports.EPointChooseType = {})).SpawnMonsterPoint = "SpawnMonsterPoint", (ERangeConstraint = exports.ERangeConstraint || (exports.ERangeConstraint = {})).SearchSpawnMonsterPoint = "SearchSpawnMonsterPoint",
+    function (o)
+    {
+        o.LookAt = "LookAt";
+        o.SearchlightRotate = "SearchlightRotate"
+    }(EProceduralVisualType = exports.EProceduralVisualType || (exports.EProceduralVisualType = {})),
     function (o)
     {
         o.Entity = "Entity";
@@ -652,6 +665,11 @@ exports.levelPrefabBpPathConfig = {
         o.Reset = "Reset";
         o.DoNothing = "DoNothing"
     }(ELookAtInvalidProcess = exports.ELookAtInvalidProcess || (exports.ELookAtInvalidProcess = {})),
+    function (o)
+    {
+        o.Yaw = "Yaw";
+        o.Pitch = "Pitch"
+    }(ESearchlightRotateAxis = exports.ESearchlightRotateAxis || (exports.ESearchlightRotateAxis = {})),
     function (o)
     {
         o.OnSkillSelected = "OnSkillSelected";
@@ -699,5 +717,5 @@ exports.dollGrabShowcaseBelongTypeCnMapper = {
         o.Horizontal = "Horizontal";
         o.Vertical = "Vertical";
         o.FourWay = "FourWay"
-    }(EDragHintType = exports.EDragHintType || (exports.EDragHintType = {})), (EPathDrivenActorMoveType = exports.EPathDrivenActorMoveType || (exports.EPathDrivenActorMoveType = {})).Spline = "Spline", (EPathDrivenActorSpawnType = exports.EPathDrivenActorSpawnType || (exports.EPathDrivenActorSpawnType = {})).IntervalSplineSpawn = "IntervalSplineSpawn";
+    }(EDragHintType = exports.EDragHintType || (exports.EDragHintType = {})), (EPathDrivenActorMoveType = exports.EPathDrivenActorMoveType || (exports.EPathDrivenActorMoveType = {})).Spline = "Spline", (EPathDrivenActorSpawnType = exports.EPathDrivenActorSpawnType || (exports.EPathDrivenActorSpawnType = {})).IntervalSplineSpawn = "IntervalSplineSpawn", (EPathDrivenActorInitialSpawnHandleType = exports.EPathDrivenActorInitialSpawnHandleType || (exports.EPathDrivenActorInitialSpawnHandleType = {})).WaterBoxStagnation = "WaterBoxStagnation", (EGraph3dType = exports.EGraph3dType || (exports.EGraph3dType = {})).Normal = "Normal", (EGraph3dEffectType = exports.EGraph3dEffectType || (exports.EGraph3dEffectType = {})).FireBoxFish = "FireBoxFish";
 //# sourceMappingURL=IComponent.js.map

@@ -27,10 +27,10 @@ class MultiMotorSettlementView extends UiTickViewBase_1.UiTickViewBase
     constructor()
     {
         super(...arguments);
-        this.Ii0 = void 0;
-        this.Ti0 = void 0;
-        this.Ri0 = void 0;
-        this.Li0 = void 0;
+        this.hr0 = void 0;
+        this.lr0 = void 0;
+        this._r0 = void 0;
+        this.ur0 = void 0;
         this.dWs = void 0;
         this.$Fe = void 0;
         this.wwe = () =>
@@ -51,19 +51,19 @@ this.Pwe]]
     }
     async OnBeforeStartAsync()
     {
-        this.Ii0 = new Map;
+        this.hr0 = new Map;
         const e = this.OpenParam;
         var t = [];
-        for (const n of e) this.Ii0.set(n.W5n, n);
+        for (const n of e) this.hr0.set(n.W5n, n);
         var i = t => e.find(e => e.r3_ === t);
         r = i(1);
         s = i(2);
         i = i(3);
-        o = (this.Ti0 = new MultiMotorSettlementPlayerChampionItem, r && (this.Ti0.PlayerId = r.W5n), t.push(this.Ti0.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())); this.Ri0 = new MultiMotorSettlementPlayerItem, s && (this.Ri0.PlayerId = s.W5n), t.push(this.Ri0.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())); this.Li0 = new MultiMotorSettlementPlayerItem, i && (this.Li0.PlayerId = i.W5n), t.push(this.Li0.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())); this.GetItem(7));
+        o = (this.lr0 = new MultiMotorSettlementPlayerChampionItem, r && (this.lr0.PlayerId = r.W5n), t.push(this.lr0.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())); this._r0 = new MultiMotorSettlementPlayerItem, s && (this._r0.PlayerId = s.W5n), t.push(this._r0.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())); this.ur0 = new MultiMotorSettlementPlayerItem, i && (this.ur0.PlayerId = i.W5n), t.push(this.ur0.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())); this.GetItem(7));
         this.dWs = new RewardExploreOnlineChallengePlayer_1.RewardExploreOnlineChallengePlayer, t.push(this.dWs.CreateByResourceIdAsync("UiItem_ChallengeAgain", o)), await Promise.all(t);
-        this.Ti0.RefreshItemByData(r);
-        this.Ri0.RefreshItemByData(s);
-        this.Li0.RefreshItemByData(i);
+        this.lr0.RefreshItemByData(r);
+        this._r0.RefreshItemByData(s);
+        this.ur0.RefreshItemByData(i);
         this.dWs.SetUiActive(!1)
     }
     OnStart()
@@ -132,7 +132,7 @@ this.OnClickAddFriendBtn]]
         var t;
         i = e.r3_;
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), `MultiMotor_Rank_${i}_Tag`);
-        1 === i && (e.QWp?.XWp || e.QWp?.YWp) ? (t = e.QWp?.XWp ? ABSOLUTE_RULE : DESTROYER, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t)) : e.dMs ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), `MultiMotor_Rank_${i}_Finish_Tag`) : this.GetText(2).SetUIActive(!1)
+        1 === i && (e.ZWp?.eKp || e.ZWp?.tKp) ? (t = e.ZWp?.eKp ? ABSOLUTE_RULE : DESTROYER, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t)) : e.dMs ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), `MultiMotor_Rank_${i}_Finish_Tag`) : this.GetText(2).SetUIActive(!1)
     }
     RefreshRoleTexture(e)
     {
@@ -184,9 +184,9 @@ this.OnClickAddFriendBtn]]
     }
     RefreshChampionInfo(e)
     {
-        this.wi0(e.QWp.tjp)
+        this.cr0(e.ZWp.sjp)
     }
-    wi0(e)
+    cr0(e)
     {
         this.GetText(9).SetText(e.toString())
     }

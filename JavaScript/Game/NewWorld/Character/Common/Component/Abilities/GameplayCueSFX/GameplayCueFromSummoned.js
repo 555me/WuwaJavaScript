@@ -33,11 +33,11 @@ class GameplayCueFromSummoned extends GameplayCueBase_1.GameplayCueBase
     {
         var t;
         e = this.Instigator?.Entity;
-        e ? (this.Vi(); this.H$o = Transform_1.Transform.Create(); this.H$o.SetScale3D(Vector_1.Vector.OneVectorProxy); this.j$o = Transform_1.Transform.Create(); t = BlackboardController_1.BlackboardController.GetIntValueByEntity(e.Id; this.CueConfig.CompName); this.k$o = EntitySystem_1.EntitySystem.Get(t)?.CheckGetComponent(3)?.Actor; this.F$o = e.Id) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 48, "无法获取Buff施放者")
+        e ? (this.Vi(); this.H$o = Transform_1.Transform.Create(); this.H$o.SetScale3D(Vector_1.Vector.OneVectorProxy); this.j$o = Transform_1.Transform.Create(); t = BlackboardController_1.BlackboardController.GetIntValueByEntity(e.Id; this.CueConfig.CompName); this.k$o = EntitySystem_1.EntitySystem.Get(t)?.CheckGetComponent(3)?.Actor; this.F$o = e.Id) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 49, "无法获取Buff施放者")
     }
     OnCreate()
     {
-        this.k$o ? (this.m$o = EffectSystem_1.EffectSystem.SpawnEffect(this.k$o, new UE.TransformDouble; this.CueConfig.Path, "[GameplayCueFromSummoned.OnCreate]", new EffectContext_1.EffectContext(this.F$o), 0); this.K$o(); 1 === this.CueConfig.Comp && (this.W$o = !0)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 48, "无法获取召唤物")
+        this.k$o ? (this.m$o = EffectSystem_1.EffectSystem.SpawnEffect(this.k$o, new UE.TransformDouble; this.CueConfig.Path, "[GameplayCueFromSummoned.OnCreate]", new EffectContext_1.EffectContext(this.F$o), 0); this.K$o(); 1 === this.CueConfig.Comp && (this.W$o = !0)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 49, "无法获取召唤物")
     }
     OnTick(t)
     {

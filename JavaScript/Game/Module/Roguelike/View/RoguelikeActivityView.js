@@ -34,10 +34,10 @@ class RoguelikeActivityView extends UiTickViewBase_1.UiTickViewBase
         this.CaptionItem = void 0;
         this.Fho = void 0;
         this.Sgl = void 0;
-        this.tC0 = void 0;
-        this.iC0 = void 0;
-        this.rC0 = void 0;
-        this.oC0 = void 0;
+        this.hC0 = void 0;
+        this.lC0 = void 0;
+        this._C0 = void 0;
+        this.uC0 = void 0;
         this._4C = [];
         this.OnBtnShop = () =>
         {
@@ -56,23 +56,23 @@ class RoguelikeActivityView extends UiTickViewBase_1.UiTickViewBase
         };
         this.OnBtnConfirmClick = () =>
         {
-            ControllerHolder_1.ControllerHolder.RoleController.IsInRoleTrial() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleDungeonsLimit") : 2 === this.Fho.GetRogueActivityState() ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Rogue_Function_End_Tip") : this.nC0() || this.sC0() || ControllerHolder_1.ControllerHolder.RoguelikeController.EnterCurrentRogueEntrance()
+            ControllerHolder_1.ControllerHolder.RoleController.IsInRoleTrial() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleDungeonsLimit") : 2 === this.Fho.GetRogueActivityState() ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Rogue_Function_End_Tip") : this.cC0() || this.dC0() || ControllerHolder_1.ControllerHolder.RoguelikeController.EnterCurrentRogueEntrance()
         };
         this.OnBtnBossChallengeClick = () =>
         {
-            ControllerHolder_1.ControllerHolder.RoleController.IsInRoleTrial() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleDungeonsLimit") : 2 === this.Fho.GetRogueActivityState() ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Rogue_Function_End_Tip") : this.nC0() || this.sC0() || ControllerHolder_1.ControllerHolder.RoguelikeController.OpenRoguelikeAchieveView(
+            ControllerHolder_1.ControllerHolder.RoleController.IsInRoleTrial() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleDungeonsLimit") : 2 === this.Fho.GetRogueActivityState() ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("Rogue_Function_End_Tip") : this.cC0() || this.dC0() || ControllerHolder_1.ControllerHolder.RoguelikeController.OpenRoguelikeAchieveView(
             {
                 Mode: 1
             })
         };
-        this.aC0 = () =>
+        this.mC0 = () =>
         {
-            this.oC0 = void 0
+            this.uC0 = void 0
         };
-        this.hC0 = () =>
+        this.gC0 = () =>
         {
-            this.rC0 = void 0;
-            this.lC0()
+            this._C0 = void 0;
+            this.fC0()
         };
         this.RefreshUi = () =>
         {
@@ -92,7 +92,7 @@ this.OnBtnShop]]
     }
     async OnBeforeStartAsync()
     {
-        this.Fho = ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData(), void 0 === this.Fho ? Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "RoguelikeActivityView没有活动数据") : (await this.u4C(), ModelManager_1.ModelManager.RoguelikeModel.HasBlackFlowerDrop() ? (this.Sgl = new RoguelikeBlackFlowerItem_1.RoguelikeBlackFlowerItem, await this.Sgl.CreateByActorAsync(this.GetItem(14).GetOwner()); this.AddChild(this.Sgl)) : this.GetItem(14).SetUIActive(!1), ModelManager_1.ModelManager.RoguelikeModel.HasBossChallengeMode() ? (this.tC0 = new RoguelikeBossChallengeButtonItem_1.RoguelikeChallengeButtonItem, await this.tC0.CreateThenShowByActorAsync(this.GetItem(15).GetOwner()); this.tC0.SetButtonCallback(this.OnBtnBossChallengeClick); this.pT0()) : this.GetItem(15).SetUIActive(!1); this.iC0 = new RoguelikeActivityNormalInstButton_1.RoguelikeActivityNormalInstButton, await this.iC0.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()); this.iC0.SetButtonCallback(this.OnBtnConfirmClick); this.lC0())
+        this.Fho = ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData(), void 0 === this.Fho ? Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 38, "RoguelikeActivityView没有活动数据") : (await this.u4C(), ModelManager_1.ModelManager.RoguelikeModel.HasBlackFlowerDrop() ? (this.Sgl = new RoguelikeBlackFlowerItem_1.RoguelikeBlackFlowerItem, await this.Sgl.CreateByActorAsync(this.GetItem(14).GetOwner()); this.AddChild(this.Sgl)) : this.GetItem(14).SetUIActive(!1), ModelManager_1.ModelManager.RoguelikeModel.HasBossChallengeMode() ? (this.hC0 = new RoguelikeBossChallengeButtonItem_1.RoguelikeChallengeButtonItem, await this.hC0.CreateThenShowByActorAsync(this.GetItem(15).GetOwner()); this.hC0.SetButtonCallback(this.OnBtnBossChallengeClick); this.XT0()) : this.GetItem(15).SetUIActive(!1); this.lC0 = new RoguelikeActivityNormalInstButton_1.RoguelikeActivityNormalInstButton, await this.lC0.CreateThenShowByActorAsync(this.GetItem(4).GetOwner()); this.lC0.SetButtonCallback(this.OnBtnConfirmClick); this.fC0())
     }
     OnStart()
     {
@@ -102,7 +102,7 @@ this.OnBtnShop]]
             UiManager_1.UiManager.CloseView(this.Info.Name)
         });
         var e = this.Fho.LocalConfig;
-        e && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), e.DescTheme); this.RefreshUi(), 0 < this._4C.length && UiManager_1.UiManager.OpenView("RoguelikePhantomNewUnlockView"; this._4C), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoguelikeArchiveSaved; this.aC0))
+        e && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), e.DescTheme); this.RefreshUi(), 0 < this._4C.length && UiManager_1.UiManager.OpenView("RoguelikePhantomNewUnlockView"; this._4C), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoguelikeArchiveSaved; this.mC0))
     }
     OnBeforeShow()
     {
@@ -125,31 +125,31 @@ this.OnBtnShop]]
     }
     OnBeforeDestroy()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoguelikeArchiveSaved; this.aC0)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoguelikeArchiveSaved; this.mC0)
     }
     OnTick(e)
     {
         this.RefreshRemainTime()
     }
-    lC0()
+    fC0()
     {
-        var e = this.rC0?.X_0 === Protocol_1.Aki.Protocol.ou0.Proto_NormalInst;
-        i = this.rC0?.X_0 === Protocol_1.Aki.Protocol.ou0.Proto_TowerTrial;
-        this.tC0?.SetProcessingState(i);
-        this.iC0?.SetProcessingState(e)
+        var e = this._C0?.iu0 === Protocol_1.Aki.Protocol.uu0.Proto_NormalInst;
+        i = this._C0?.iu0 === Protocol_1.Aki.Protocol.uu0.Proto_TowerTrial;
+        this.hC0?.SetProcessingState(i);
+        this.lC0?.SetProcessingState(e)
     }
-    pT0()
+    XT0()
     {
-        this.tC0?.SetTxtScore(this.Fho.SeasonData.K_0)
+        this.hC0?.SetTxtScore(this.Fho.SeasonData.eu0)
     }
-    nC0()
+    cC0()
     {
-        if (void 0 === this.oC0) return !1;
+        if (void 0 === this.uC0) return !1;
         var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(517);
         e.IsEscViewTriggerCallBack = !1;
         const i = e =>
         {
-            e && this.aC0()
+            e && this.mC0()
         };
         return e.FunctionMap.set(1, () =>
         {
@@ -157,7 +157,7 @@ this.OnBtnShop]]
         }), e.FunctionMap.set(2, () =>
         {
             var e = new RogueArchiveInfoData_1.RogueArchiveInfoData;
-            e = (e.Update(this.oC0),
+            e = (e.Update(this.uC0),
             {
                 Mode: 0,
                 TempRecordInfo: e
@@ -166,24 +166,24 @@ this.OnBtnShop]]
         });
         e.IsEscViewTriggerCallBack = !1, ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e), !0
     }
-    sC0()
+    dC0()
     {
-        if (!this.rC0 || 0 === this.rC0.r6n) return !1;
-        var e = this.rC0.X_0 === Protocol_1.Aki.Protocol.ou0.Proto_TowerTrial ? 518 : 530;
+        if (!this._C0 || 0 === this._C0.r6n) return !1;
+        var e = this._C0.iu0 === Protocol_1.Aki.Protocol.uu0.Proto_TowerTrial ? 518 : 530;
         e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(e);
         e.IsEscViewTriggerCallBack = !1;
-        this.rC0.X_0 === Protocol_1.Aki.Protocol.ou0.Proto_NormalInst && e.SetTextArgs(this.rC0.iqs.toString(); this.rC0.rqs.toString());
+        this._C0.iu0 === Protocol_1.Aki.Protocol.uu0.Proto_NormalInst && e.SetTextArgs(this._C0.iqs.toString(); this._C0.rqs.toString());
         const i = e =>
         {
-            e && (this.hC0(); this.pT0())
+            e && (this.gC0(); this.XT0())
         };
         return e.FunctionMap.set(1, () =>
         {
-            this.rC0?.X_0 === Protocol_1.Aki.Protocol.ou0.Proto_NormalInst && ControllerHolder_1.ControllerHolder.RoguelikeController.RoguelikeResultRequest(this.rC0.r6n, i);
-            this.rC0?.X_0 === Protocol_1.Aki.Protocol.ou0.Proto_TowerTrial && ControllerHolder_1.ControllerHolder.RoguelikeController.RoguelikeBossChallengeResultRequest(this.rC0.r6n, i)
+            this._C0?.iu0 === Protocol_1.Aki.Protocol.uu0.Proto_NormalInst && ControllerHolder_1.ControllerHolder.RoguelikeController.RoguelikeResultRequest(this._C0.r6n, i);
+            this._C0?.iu0 === Protocol_1.Aki.Protocol.uu0.Proto_TowerTrial && ControllerHolder_1.ControllerHolder.RoguelikeController.RoguelikeBossChallengeResultRequest(this._C0.r6n, i)
         }), e.FunctionMap.set(2, () =>
         {
-            ControllerHolder_1.ControllerHolder.RoleController.IsInRoleTrial() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleDungeonsLimit") : (this.rC0?.X_0 === Protocol_1.Aki.Protocol.ou0.Proto_NormalInst && ControllerHolder_1.ControllerHolder.RoguelikeController.RoguelikeStartRequest(!0; this.rC0.r6n, [], 0); this.rC0?.X_0 === Protocol_1.Aki.Protocol.ou0.Proto_TowerTrial && ControllerHolder_1.ControllerHolder.RoguelikeController.RoguelikeBossChallengeStartRequest(this.rC0.r6n, 0))
+            ControllerHolder_1.ControllerHolder.RoleController.IsInRoleTrial() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleDungeonsLimit") : (this._C0?.iu0 === Protocol_1.Aki.Protocol.uu0.Proto_NormalInst && ControllerHolder_1.ControllerHolder.RoguelikeController.RoguelikeStartRequest(!0; this._C0.r6n, [], 0); this._C0?.iu0 === Protocol_1.Aki.Protocol.uu0.Proto_TowerTrial && ControllerHolder_1.ControllerHolder.RoguelikeController.RoguelikeBossChallengeStartRequest(this._C0.r6n, 0))
         });
         e.IsEscViewTriggerCallBack = !1, ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e), !0
     }
@@ -192,13 +192,13 @@ this.OnBtnShop]]
         var e = this.GetItem(13);
         i = this.GetText(12);
         t = this.Fho.GetRogueActivityState();
-        0 === t ? (this.iC0?.SetActive(!0); this.tC0?.SetActive(!0); e.SetUIActive(!1); t = this.Fho.EndOpenTime - TimeUtil_1.TimeUtil.GetServerTime(); t = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(t); i.SetText(t.CountDownText)) : (this.iC0?.SetActive(!1); this.tC0?.SetActive(!1); e.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalText(i, "Rogue_Function_End_Tip"))
+        0 === t ? (this.lC0?.SetActive(!0); this.hC0?.SetActive(!0); e.SetUIActive(!1); t = this.Fho.EndOpenTime - TimeUtil_1.TimeUtil.GetServerTime(); t = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(t); i.SetText(t.CountDownText)) : (this.lC0?.SetActive(!1); this.hC0?.SetActive(!1); e.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalText(i, "Rogue_Function_End_Tip"))
     }
     async u4C()
     {
         var e;
         i = ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData()?.SeasonData;
-        void 0 === i ? Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 37, "肉鸽赛季数据不存在") : ([, i, e] = await Promise.all([ControllerHolder_1.ControllerHolder.RoguelikeController.RoguelikeTalentInfoRequest(i.UHn), ControllerHolder_1.ControllerHolder.RoguelikeController.RoguelikeLastInfoRequestAsync(), ControllerHolder_1.ControllerHolder.RoguelikeController.RoguelikeInstExtraInfoRequest()]), e ? (e = e.GxC.NxC; this._4C = this.c4C(e), i?.oqs && (this.rC0 = i.nqs[0]), i?.Y_0?.oqs && (this.oC0 = i?.Y_0)) : Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 37, "RoguelikeInstExtraInfoRequest失败,RoguelikeActivityView界面初始化失败"))
+        void 0 === i ? Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 38, "肉鸽赛季数据不存在") : ([, i, e] = await Promise.all([ControllerHolder_1.ControllerHolder.RoguelikeController.RoguelikeTalentInfoRequest(i.UHn), ControllerHolder_1.ControllerHolder.RoguelikeController.RoguelikeLastInfoRequestAsync(), ControllerHolder_1.ControllerHolder.RoguelikeController.RoguelikeInstExtraInfoRequest()]), e ? (e = e.GxC.NxC; this._4C = this.c4C(e), i?.oqs && (this._C0 = i.nqs[0]), i?.ru0?.oqs && (this.uC0 = i?.ru0)) : Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 38, "RoguelikeInstExtraInfoRequest失败,RoguelikeActivityView界面初始化失败"))
     }
     c4C(e)
     {

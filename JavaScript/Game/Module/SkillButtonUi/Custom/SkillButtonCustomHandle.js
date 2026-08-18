@@ -3,8 +3,9 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.SkillButtonCustomHandleHoldRingFxSimulateRestore = exports.SkillButtonCustomHandleSharedHoldRingFx = exports.SkillButtonCustomHandleDotIndicator = exports.SkillButtonCustomHandleAimisiMobileUpDown = exports.SkillButtonCustomHandleZanNiUltimate = exports.SkillButtonCustomHandleHackFollowAttach = exports.SkillButtonCustomHandleKeLaiTaUltimate = exports.SkillButtonCustomHandleBase = void 0;
-const Info_1 = require("../../../../Core/Common/Info");
+exports.SkillButtonCustomHandleOverrideAttributeColorByTag = exports.SkillButtonCustomHandleHoldRingFxSimulateRestore = exports.SkillButtonCustomHandleSharedHoldRingFx = exports.SkillButtonCustomHandleDotIndicator = exports.SkillButtonCustomHandleAimisiMobileUpDown = exports.SkillButtonCustomHandleZanNiUltimate = exports.SkillButtonCustomHandleHackFollowAttach = exports.SkillButtonCustomHandleKeLaiTaUltimate = exports.SkillButtonCustomHandleBase = void 0;
+const UE = require("ue");
+Info_1 = require("../../../../Core/Common/Info");
 class SkillButtonCustomHandleBase
 {
     constructor()
@@ -203,4 +204,26 @@ class SkillButtonCustomHandleHoldRingFxSimulateRestore extends SkillButtonCustom
     }
 }
 exports.SkillButtonCustomHandleHoldRingFxSimulateRestore = SkillButtonCustomHandleHoldRingFxSimulateRestore;
+class SkillButtonCustomHandleOverrideAttributeColorByTag extends SkillButtonCustomHandleBase
+{
+    Refresh()
+    {
+        if (this.SkillButtonData && 0 !== this.TagIds.length && this.TagIds.length === this.Params.length)
+        {
+            var s, i;
+            h = this.SkillButtonData.GameplayTagComponent;
+            e = this.SkillButtonData.GetCustomOverrideFrameSpriteColor();
+            o = this.SkillButtonData.GetCustomOverrideMaxAttributeColor();
+            for (let t = 0; t < this.TagIds.length; t++)
+                if (h?.HasTag(this.TagIds[t])) return s = UE.Color.FromHex(this.Params[t]);
+            i = new UE.LinearColor(s), e && o && s.op_Equality(e) && i.op_Equality(o) ? void 0 : (this.SkillButtonData.SetCustomOverrideFrameSpriteColor(s); this.SkillButtonData.SetCustomOverrideMaxAttributeColor(i); this.CustomHdModifyMark = !0, void(this.CustomHdMarkFrom = 8));
+            (e || o) && (this.SkillButtonData.SetCustomOverrideFrameSpriteColor(void 0); this.SkillButtonData.SetCustomOverrideMaxAttributeColor(void 0); this.CustomHdModifyMark = !0; this.CustomHdMarkFrom = 8)
+        }
+    }
+    RefreshByTagChanged()
+    {
+        this.Refresh()
+    }
+}
+exports.SkillButtonCustomHandleOverrideAttributeColorByTag = SkillButtonCustomHandleOverrideAttributeColorByTag;
 //# sourceMappingURL=SkillButtonCustomHandle.js.map

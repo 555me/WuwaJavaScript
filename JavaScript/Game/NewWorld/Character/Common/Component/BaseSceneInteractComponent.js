@@ -189,12 +189,12 @@ let BaseSceneInteractComponent = BaseSceneInteractComponent_1 = class BaseSceneI
     CheckNextTargetCanInteract()
     {
         var t = this.ExploreComponent.FocusTarget;
-        return !(!t?.Valid || !this.NextLegal) && t.OnlineTypeCanInteract
+        return !(!t || !this.NextLegal) && t.OnlineTypeCanInteract
     }
     GetNextTargetIsIgnorePlayerCollision()
     {
         var t = this.ExploreComponent.FocusTarget;
-        return !!t?.Valid && t.IsIgnorePlayerCollision
+        return !!t && t.IsIgnorePlayerCollision
     }
     GetCurrentTargetEntity()
     {

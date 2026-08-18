@@ -31,21 +31,12 @@ class RoleDevelopProjectPhantomVisionSuitListItem extends LoopScrollSmallItemGri
     $hd(o)
     {
         var r = void 0 !== ModelManager_1.ModelManager.HandBookModel.GetHandBookInfo(1, o.MonsterId);
-        e = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(o.RoleId);
-        t = e?.GetPhantomData()?.GetDataMap();
-        let a = 0;
-        if (t)
-            for (var [, i] of t)
-                if (i?.GetConfig().MonsterId === o.MonsterId)
-                {
-                    a = e?.GetRoleId();
-                    break
-                } t = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashDevelopRewardByMonsterId(o.MonsterId);
+        t = ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashDevelopRewardByMonsterId(o.MonsterId);
         if (t)
         {
             let e = void 0;
-            0 < o.QualityId && (l = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomItemIdArrayByMonsterId(o.MonsterId); e = l[o.QualityId - 1]);
-            var l = {
+            0 < o.QualityId && (a = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomItemIdArrayByMonsterId(o.MonsterId); e = a[o.QualityId - 1]);
+            var a = {
                 Data: o,
                 Type: 3,
                 ItemConfigId: e,
@@ -54,8 +45,7 @@ class RoleDevelopProjectPhantomVisionSuitListItem extends LoopScrollSmallItemGri
                 MonsterId: t.MonsterInfoId,
                 IconHidden: !r
             };
-            l.VisionRoleHeadInfo = a;
-            this.Apply(l)
+            this.Apply(a)
         }
     }
     OnExtendToggleClicked()

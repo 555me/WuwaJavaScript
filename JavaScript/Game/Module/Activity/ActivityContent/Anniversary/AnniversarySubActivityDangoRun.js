@@ -45,8 +45,8 @@ class AnniversarySubActivityDangoRun extends AnniversarySubActivityDataBase_1.An
                 if (1 === u.RewardType || 3 === u.RewardType)
                     for (var [e, a] of u.TargetReward) e === AnniversaryActivityData_1.PERSONAL_ITEM_CONFIG_ID && (t += a);
         i = this.ActivityData;
-        if (!i || i.CheckIfClose()) c = this.mL0();
-        r = Math.max(0, Math.min(c, t)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[团子活动分数] 走兜底分支", ["hasActivityData", !!i], ["rawCount", c], ["curCount", r], ["totalCount", t]);
+        if (!i || i.CheckIfClose()) c = this.WL0();
+        r = Math.max(0, Math.min(c, t)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 96, "[团子活动分数] 走兜底分支", ["hasActivityData", !!i], ["rawCount", c], ["curCount", r], ["totalCount", t]);
         else
         {
             var n, o, s, v;
@@ -59,10 +59,10 @@ class AnniversarySubActivityDangoRun extends AnniversarySubActivityDataBase_1.An
         }
         return [r, t]
     }
-    mL0()
+    WL0()
     {
         var t = ModelManager_1.ModelManager.ActivityModel?.GetActivitiesByType(Protocol_1.Aki.Protocol.uks.Proto_AnniversaryTheme);
-        if (!t || 0 === t.length) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[团子活动分数] 找不到周年庆活动数据"), 0;
+        if (!t || 0 === t.length) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 96, "[团子活动分数] 找不到周年庆活动数据"), 0;
         var r = t[0];
         t = r.GetPersonalCurProgress();
         let i = 0;
@@ -72,7 +72,7 @@ class AnniversarySubActivityDangoRun extends AnniversarySubActivityDataBase_1.An
             e && ([e] = e.GetCurrentProgress(), i += e)
         }
         var a = t - i;
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[团子活动分数] 周年总分扣除其他子活动", ["totalScore", t], ["othersCount", i], ["remainder", a]), a
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 96, "[团子活动分数] 周年总分扣除其他子活动", ["totalScore", t], ["othersCount", i], ["remainder", a]), a
     }
 }
 exports.AnniversarySubActivityDangoRun = AnniversarySubActivityDangoRun;
@@ -81,7 +81,7 @@ class AnniversarySubActivityDangoRunUiItem extends AnniversaryActivityEnterItem_
     constructor()
     {
         super(...arguments);
-        this.vXp = void 0
+        this.IXp = void 0
     }
     ChildUpdateStateInfo()
     {
@@ -97,7 +97,7 @@ class AnniversarySubActivityDangoRunUiItem extends AnniversaryActivityEnterItem_
     MQC()
     {
         var t, r;
-        this.Data && (t = this.Data) && (r = void 0 !== (t = t.GetCurrentDangoIconStr()) && 0 < t.length; this.GetItem(4)?.SetUIActive(r); this.GetTexture(5)?.SetUIActive(r); this.vXp !== t) && (this.vXp = t; this.TrySetTextureByPath(t; this.GetTexture(5)))
+        this.Data && (t = this.Data) && (r = void 0 !== (t = t.GetCurrentDangoIconStr()) && 0 < t.length; this.GetItem(4)?.SetUIActive(r); this.GetTexture(5)?.SetUIActive(r); this.IXp !== t) && (this.IXp = t; this.TrySetTextureByPath(t; this.GetTexture(5)))
     }
 }
 exports.AnniversarySubActivityDangoRunUiItem = AnniversarySubActivityDangoRunUiItem;

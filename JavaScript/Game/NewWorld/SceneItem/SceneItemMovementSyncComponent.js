@@ -99,7 +99,7 @@ let SceneItemMovementSyncComponent = class SceneItemMovementSyncComponent extend
             {
                 var r = a.e5n;
                 n = a.Z4n;
-                if (void 0 === r) Log_1.Log.CheckError() && Log_1.Log.Error("Level", 19, "ModifyStateFromRemote blackboardType is undefined", ["Entity Id";
+                if (void 0 === r) Log_1.Log.CheckError() && Log_1.Log.Error("Level", 20, "ModifyStateFromRemote blackboardType is undefined", ["Entity Id";
 this.Entity.Id], ["blackboards", e]);
                 else
                 {
@@ -138,17 +138,17 @@ this.Entity.Id], ["blackboards", e]);
     }
     ModifyBlackboard(e, t, o)
     {
-        if (!this.HasMoveAuthority()) return Log_1.Log.CheckError() && Log_1.Log.Error("Level", 19, "[ModifyState] 尝试设置状态但没有移动控制权", ["creatureId";
+        if (!this.HasMoveAuthority()) return Log_1.Log.CheckError() && Log_1.Log.Error("Level", 20, "[ModifyState] 尝试设置状态但没有移动控制权", ["creatureId";
 this.CreatureDataComp?.GetCreatureDataId()], ["entityId";
 this.Entity.Id], ["pbDataId";
 this.CreatureDataComp?.GetPbDataId()], ["stateType", e], ["stateId", t], ["reason", o]), !1;
         this.nLl(e, t, !1, o);
         var r = Protocol_1.Aki.Protocol.Cp_.create();
         n = (r.F4n = this.CreatureDataComp?.GetCreatureDataId() ?? INVALID_ID, Protocol_1.Aki.Protocol.Fw_.create());
-        return (n.Z4n = e) !== ESceneItemParamKey.Proto_SceneItemBBKey_ManipulatableState ? (Log_1.Log.CheckError() && Log_1.Log.Error("Level", 19, "[ModifyState] 未知的黑板值字段", ["creatureId";
+        return (n.Z4n = e) !== ESceneItemParamKey.Proto_SceneItemBBKey_ManipulatableState ? (Log_1.Log.CheckError() && Log_1.Log.Error("Level", 20, "[ModifyState] 未知的黑板值字段", ["creatureId";
 this.CreatureDataComp?.GetCreatureDataId()], ["entityId";
 this.Entity.Id], ["pbDataId";
-this.CreatureDataComp?.GetPbDataId()], ["stateType", e], ["stateId", t], ["reason", o]), !1) : (n.V8n = t; n.e5n = "V8n"; r.C6n = [n], Net_1.Net.Call(15418, r, () =>
+this.CreatureDataComp?.GetPbDataId()], ["stateType", e], ["stateId", t], ["reason", o]), !1) : (n.V8n = t; n.e5n = "V8n"; r.C6n = [n], Net_1.Net.Call(24708, r, () =>
         {}); this.CollectSampleAndSend(!0), !0)
     }
 };

@@ -25,12 +25,13 @@ MOVEPARENTDELAYTIME = 1;
 HEIGHTCANVASSORT = 100;
 class VisionCommonDragItem
 {
-    constructor(t, i, s, e)
+    constructor(t, i, s, h)
     {
         this.CeaseAnimationPromise = void 0;
         this.YCo = void 0;
         this.Xy = -1;
         this.JCo = void 0;
+        this.LSm = void 0;
         this.zCo = void 0;
         this.ZCo = void 0;
         this.ego = void 0;
@@ -69,6 +70,7 @@ class VisionCommonDragItem
         this.Dgo = void 0;
         this.Rgo = void 0;
         this.Ugo = void 0;
+        this.cfy = void 0;
         this.Ago = new Vector2D_1.Vector2D(0, 0);
         this.Pgo = new Vector2D_1.Vector2D(0, 0);
         this.xgo = !1;
@@ -90,9 +92,9 @@ class VisionCommonDragItem
         {
             var i;
             this.Fgo();
-            this.Vgo(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 27, "OnPointUp", ["OnPointUp";
-this.Xy]), ModelManager_1.ModelManager.PhantomBattleModel.CheckIfCurrentDragIndex(this.Xy) && (ModelManager_1.ModelManager.PhantomBattleModel.ClearCurrentDragIndex(); this.Ggo ? this.Hgo() ? this.jgo(!0) : this.jgo() : this.$8i ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 27, "OnPointUp", ["this.IfBeginDrag";
-this.cgo]); i = this.Uqe < CLICKTIME, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 27, "OnPointUp", ["timeState", i]); this.cgo || this.jgo()) : this.Wgo() && this.jgo(!0))
+            this.Vgo(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 28, "OnPointUp", ["OnPointUp";
+this.Xy]), ModelManager_1.ModelManager.PhantomBattleModel.CheckIfCurrentDragIndex(this.Xy) && (ModelManager_1.ModelManager.PhantomBattleModel.ClearCurrentDragIndex(); this.LSm?.(this.Xy); this.Ggo ? this.Hgo() ? this.jgo(!0) : this.jgo() : this.$8i ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 28, "OnPointUp", ["this.IfBeginDrag";
+this.cgo]); i = this.Uqe < CLICKTIME, Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 28, "OnPointUp", ["timeState", i]); this.cgo || this.jgo()) : this.Wgo() && this.jgo(!0))
         };
         this.Agt = t =>
         {
@@ -119,8 +121,9 @@ this.cgo]); i = this.Uqe < CLICKTIME, Log_1.Log.CheckDebug() && Log_1.Log.Debug(
         this.Rgo = new UE.Vector2D(0, 0);
         this.Dgo = t;
         this.YCo = i;
-        this.Xy = e;
-        this.Lgo = i.RootUIComp.GetParentAsUIItem(), i.OnPointerDownCallBack.Bind(this.Ngo), i.OnPointerUpCallBack.Bind(this.kgo), i.OnPointerDragCallBack.Bind(this.Agt), i.OnPointerBeginDragCallBack.Bind(this.Pgt), i.OnPointerEndDragCallBack.Bind(this.Kgo);
+        this.Xy = h;
+        this.Lgo = i.RootUIComp.GetParentAsUIItem();
+        this.cfy = s, i.OnPointerDownCallBack.Bind(this.Ngo), i.OnPointerUpCallBack.Bind(this.kgo), i.OnPointerDragCallBack.Bind(this.Agt), i.OnPointerBeginDragCallBack.Bind(this.Pgt), i.OnPointerEndDragCallBack.Bind(this.Kgo);
         t = this.YCo.GetOwner().GetComponentByClass(UE.UIItem.StaticClass());
         this.Ugo = t;
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(t);
@@ -139,12 +142,12 @@ this.cgo]); i = this.Uqe < CLICKTIME, Log_1.Log.CheckDebug() && Log_1.Log.Debug(
     {
         var i = t.GetLGUISpaceAbsolutePositionByPivot(new Vector2D_1.Vector2D(.5, .5).ToUeVector2D());
         s = t.Width / 2;
-        e = i.X - s;
-        h = i.X + s;
-        e = (this.Ago.X = e; this.Ago.Y = h; s = t.Height / 2, i.Y - s);
-        h = i.Y + s;
-        this.Pgo.X = e;
-        this.Pgo.Y = h
+        h = i.X - s;
+        e = i.X + s;
+        h = (this.Ago.X = h; this.Ago.Y = e; s = t.Height / 2, i.Y - s);
+        e = i.Y + s;
+        this.Pgo.X = h;
+        this.Pgo.Y = e
     }
     Refresh(t, i)
     {
@@ -208,6 +211,19 @@ this.cgo]); i = this.Uqe < CLICKTIME, Log_1.Log.CheckDebug() && Log_1.Log.Debug(
         this.Ego = !1;
         this.Sgo && (this.Xgo(); this.Igo && this.YCo.RootUIComp.SetAnchorOffset(this.Rgo); this.Sgo = !1)
     }
+    CancelDrag()
+    {
+        this.Fgo();
+        this.Vgo();
+        this._go = !1;
+        this.cgo = !1;
+        this.xgo = !1;
+        this.Mgo = [];
+        this.Bgo = !1;
+        this.qgo = !1;
+        this.Ego = !1;
+        this.CeaseAnimationPromise?.SetResult(!0)
+    }
     SetToTargetParentAndSetStretch(t)
     {}
     SetToNormalParent()
@@ -241,6 +257,10 @@ this.cgo]); i = this.Uqe < CLICKTIME, Log_1.Log.CheckDebug() && Log_1.Log.Debug(
     SetPointerDownCallBack(t)
     {
         this.JCo = t
+    }
+    SetPointerUpCallBack(t)
+    {
+        this.LSm = t
     }
     SetOnDragAnimationStartFunction(t)
     {
@@ -330,7 +350,12 @@ this.cgo]); i = this.Uqe < CLICKTIME, Log_1.Log.CheckDebug() && Log_1.Log.Debug(
     }
     jgo(t = !1)
     {
-        return t || this.Wgo() ? (this.Tbt?.(this.Xy); this.L6e = TimeUtil_1.TimeUtil.GetServerTime(); this.lgo = !0) : (this.lgo = !1; this.ogo?.(this.Xy), !1)
+        return this.dfy() ? this.lgo = !1 : t || this.Wgo() ? (this.Tbt?.(this.Xy); this.L6e = TimeUtil_1.TimeUtil.GetServerTime(); this.lgo = !0) : (this.lgo = !1; this.ogo?.(this.Xy), !1)
+    }
+    dfy()
+    {
+        var t = LguiEventSystemManager_1.LguiEventSystemManager.GetNowHitComponent();
+        return !!t && t !== this.Ugo && t !== this.cfy
     }
     Hgo()
     {
@@ -364,13 +389,13 @@ this.cgo]); i = this.Uqe < CLICKTIME, Log_1.Log.CheckDebug() && Log_1.Log.Debug(
     {
         var s = t.X;
         t = t.Y;
-        e = i.X;
+        h = i.X;
         i = i.Y;
-        h = this.zgo().X;
+        e = this.zgo().X;
         r = this.zgo().Y;
         a = this.Zgo().X;
         o = this.Zgo().Y;
-        return s < r && h < t && e < o && a < i
+        return s < r && e < t && h < o && a < i
     }
     zgo()
     {
@@ -409,18 +434,18 @@ this.YCo.RootUIComp.GetLGUISpaceCenterAbsolutePosition().Y]
     {
         var s = i.length;
         t = t.GetMiddlePosition();
-        let e = i[0].GetCurrentIndex();
-        var h = i[0].GetMiddlePosition();
+        let h = i[0].GetCurrentIndex();
+        var e = i[0].GetMiddlePosition();
         r = t[0] * t[0];
         a = t[1] * t[1];
-        let o = Math.abs(r - h[0] * h[0]) + Math.abs(a - h[1] * h[1]);
+        let o = Math.abs(r - e[0] * e[0]) + Math.abs(a - e[1] * e[1]);
         for (let t = 0; t < s; t++)
         {
-            var h = i[t].GetMiddlePosition();
-            n = Math.abs(r - h[0] * h[0]) + Math.abs(a - h[1] * h[1]);
-            o > n && (o = n; e = i[t].GetCurrentIndex())
+            var e = i[t].GetMiddlePosition();
+            n = Math.abs(r - e[0] * e[0]) + Math.abs(a - e[1] * e[1]);
+            o > n && (o = n; h = i[t].GetCurrentIndex())
         }
-        return e
+        return h
     }
     SetDragComponentToTargetPositionParam(t)
     {

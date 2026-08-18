@@ -110,7 +110,7 @@ class ScratchTicketData extends ActivityData_1.ActivityBaseData
     {
         for (const i of this.Pol)
             if (i.Id === t) return i;
-        Log_1.Log.CheckError() && Log_1.Log.Error("ScratchTicket", 58, "ScratchTicketData无法获取条件id", ["id", t])
+        Log_1.Log.CheckError() && Log_1.Log.Error("ScratchTicket", 59, "ScratchTicketData无法获取条件id", ["id", t])
     }
     GetScratchCardActivityConfig()
     {

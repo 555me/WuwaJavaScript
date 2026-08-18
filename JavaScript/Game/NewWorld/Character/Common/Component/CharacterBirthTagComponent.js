@@ -35,13 +35,13 @@ let CharacterBirthTagComponent = class CharacterBirthTagComponent extends Entity
         this.cKa = [];
         this.dIe = () =>
         {
-            this.cKa && 0 !== this.cKa.length && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "天气变更，检查待机状态Tag条件", ["PbDataId";
+            this.cKa && 0 !== this.cKa.length && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "天气变更，检查待机状态Tag条件", ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()], ["EntityId";
 this.Hte?.Entity.Id]); this.mKa())
         };
         this.J5l = () =>
         {
-            this.cKa && 0 !== this.cKa.length && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "时间状态变更，检查待机状态Tag条件", ["PbDataId";
+            this.cKa && 0 !== this.cKa.length && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "时间状态变更，检查待机状态Tag条件", ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()], ["EntityId";
 this.Hte?.Entity.Id]); this.mKa())
         }
@@ -77,19 +77,19 @@ this.Hte?.Entity.Id]); this.mKa())
                 case 5:
                     this.Lie.AddTag(1694559440)
             }
-            this.HN0(this._Ka)
+            this.c30(this._Ka)
         }
         return !0
     }
-    HN0(t)
+    c30(t)
     {
         if (this.Lie && t.StateRepPerfList && 0 !== t.StateRepPerfList.length)
             for (const i of t.StateRepPerfList)
             {
                 var e;
-                i.StateTag && ((e = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagByName(i.StateTag)) ? this.Lie.HasTag(e.TagId) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("StateMachine", 102, "AddStateRepPerfTags: 添加状态机配置替换Tag", ["EntityId";
+                i.StateTag && ((e = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagByName(i.StateTag)) ? this.Lie.HasTag(e.TagId) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("StateMachine", 103, "AddStateRepPerfTags: 添加状态机配置替换Tag", ["EntityId";
 this.Hte?.Entity.Id], ["Tag", i.StateTag], ["PbDataId";
-this.Hte?.CreatureData.GetPbDataId()]); this.Lie.AddTag(e.TagId)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("StateMachine", 102, "AddStateRepPerfTags: 无法找到状态机配置替换Tag", ["EntityId";
+this.Hte?.CreatureData.GetPbDataId()]); this.Lie.AddTag(e.TagId)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("StateMachine", 103, "AddStateRepPerfTags: 无法找到状态机配置替换Tag", ["EntityId";
 this.Hte?.Entity.Id], ["StateTag", i.StateTag], ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()]))
             }
@@ -130,9 +130,9 @@ this.Hte?.CreatureData.GetPbDataId()]))
             {
                 var t = LevelGeneralController_1.LevelGeneralController.CheckConditionNew(i.Conditions, void 0);
                 e = i.Tag.TagId;
-                t && !this.Lie.HasTag(e) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "待机状态Tag条件发生变化，添加Tag", ["Tag", i.Tag.TagName], ["PbDataId";
+                t && !this.Lie.HasTag(e) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "待机状态Tag条件发生变化，添加Tag", ["Tag", i.Tag.TagName], ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()], ["EntityId";
-this.Hte?.Entity.Id]); this.Lie.AddTag(e)), !t && this.Lie.HasTag(e) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "待机状态Tag条件发生变化，移除Tag", ["Tag", i.Tag.TagName], ["PbDataId";
+this.Hte?.Entity.Id]); this.Lie.AddTag(e)), !t && this.Lie.HasTag(e) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "待机状态Tag条件发生变化，移除Tag", ["Tag", i.Tag.TagName], ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()], ["EntityId";
 this.Hte?.Entity.Id]); this.Lie.RemoveTag(e))
             }

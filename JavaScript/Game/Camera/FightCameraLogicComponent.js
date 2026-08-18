@@ -123,6 +123,8 @@ class VirtualCamera
         this.ZoomModifier = 1;
         this.WorldYawMin = 0;
         this.WorldYawMax = 0;
+        this.WorldRollMin = 0;
+        this.WorldRollMax = 0;
         this.CameraOffsetFloatUpMin = 0;
         this.CameraOffsetFloatUpMax = 0;
         this.CharAddArmLength = 0;
@@ -139,7 +141,7 @@ let FightCameraLogicComponent = FightCameraLogicComponent_1 = class FightCameraL
     constructor()
     {
         super(...arguments);
-        this.xL0 = void 0;
+        this.cw0 = void 0;
         this.ArmLength = 0;
         this.ArmOffsetX = 0;
         this.ArmOffsetY = 0;
@@ -222,6 +224,8 @@ let FightCameraLogicComponent = FightCameraLogicComponent_1 = class FightCameraL
         this.AdditionPitchCurve = void 0;
         this.WorldYawMin = 0;
         this.WorldYawMax = 0;
+        this.WorldRollMin = 0;
+        this.WorldRollMax = 0;
         this.CameraZoneMode = 0;
         this.YawZoneSpeedMin = 0;
         this.YawZoneSpeedMax = 0;
@@ -385,6 +389,7 @@ this.CameraSpecialGameplayController];
         this.IsModifiedArmRotationRoll = !1;
         this.IsModifiedCameraOffset = !1;
         this.IsModifiedFov = !1;
+        this.fav = 0;
         this.SPr = 0;
         this.ele = void 0;
         this.yPr = Vector_1.Vector.Create();
@@ -504,7 +509,7 @@ this.CameraSpecialGameplayController];
         };
         this.xJd = (t; i = void 0; s = !0) =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "Adjust相机恢复", ["cameraName";
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "Adjust相机恢复", ["cameraName";
 this.CameraModel.CameraName]);
             this.CameraConfigController.DisableHookConfig(t), RenderUtil_1.RenderUtil.EnableVelocityScreenSizeCull();
             this.ExitCameraSpline();
@@ -551,7 +556,7 @@ this.CameraModel.CameraName]);
     }
     get CameraModel()
     {
-        return this.xL0
+        return this.cw0
     }
     get StartHideDistance()
     {
@@ -569,6 +574,18 @@ this.CameraModel.CameraName]);
     get IsTargetLocationValid()
     {
         return !this.TargetLocation.ContainsNaN()
+    }
+    SetSuppressClearRoll(t)
+    {
+        this.fav |= t
+    }
+    ClearSuppressClearRoll(t)
+    {
+        this.fav &= ~t
+    }
+    get ShouldClearRoll()
+    {
+        return 0 === this.fav
     }
     get CameraActor()
     {
@@ -675,7 +692,7 @@ this.CameraModel.CameraName]);
             this.zYC.set(t, i);
             this.zYC.set(i, t), s && this.NeedValueCheckPairKeySet.add(t)
         };
-        t(2, 3), t(24, 25), t(88, 89), t(90, 91), t(41, 40), t(42, 43), t(33, 34), t(45, 46), t(60, 61), t(20, 21), t(22, 23), t(26, 27), t(28, 29), t(47, 48), t(49, 50), t(53, 54), t(57, 58), t(66, 67), t(68, 69), t(71, 72), t(81, 82), t(83, 84), t(86, 87), t(103, 104), t(105, 106)
+        t(2, 3), t(24, 25), t(88, 89), t(90, 91), t(41, 40), t(42, 43), t(33, 34), t(45, 46), t(60, 61), t(118, 119), t(20, 21), t(22, 23), t(26, 27), t(28, 29), t(47, 48), t(49, 50), t(53, 54), t(57, 58), t(66, 67), t(68, 69), t(71, 72), t(81, 82), t(83, 84), t(86, 87), t(103, 104), t(105, 106)
     }
     f1e(t, i)
     {
@@ -695,8 +712,8 @@ this.CameraModel.CameraName]);
                 this.f1e(n, l)
             }
             this.ezC(t, e);
-            for (var [_, C] of this.$) void 0 === this[C] && (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "CameraDefault缺少配置", ["tagName", e], ["key", _], ["value", C]); this.f1e(C, 1));
-            (0 <= this.ArmCenterForwardEdgeMin || 0 <= this.ArmCenterRightEdgeMin || 0 <= this.ArmCenterUpEdgeMin || this.ArmCenterForwardEdgeMax <= 0 || this.ArmCenterRightEdgeMax <= 0 || this.ArmCenterUpEdgeMax <= 0) && Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "CameraDefault配置上下界有误", ["tagName", e], ["ForwardMin";
+            for (var [_, C] of this.$) void 0 === this[C] && (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "CameraDefault缺少配置", ["tagName", e], ["key", _], ["value", C]); this.f1e(C, 1));
+            (0 <= this.ArmCenterForwardEdgeMin || 0 <= this.ArmCenterRightEdgeMin || 0 <= this.ArmCenterUpEdgeMin || this.ArmCenterForwardEdgeMax <= 0 || this.ArmCenterRightEdgeMax <= 0 || this.ArmCenterUpEdgeMax <= 0) && Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "CameraDefault配置上下界有误", ["tagName", e], ["ForwardMin";
 this.ArmCenterForwardEdgeMin], ["RightMin";
 this.ArmCenterRightEdgeMin], ["UpMin";
 this.ArmCenterUpEdgeMin], ["ForwardMax";
@@ -711,13 +728,13 @@ this.ArmCenterUpEdgeMax])
                 m = this.C1e.get(m);
                 this.p1e(m, v)
             }
-            for (var [d, c] of this.C1e) void 0 === this[c] && (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "CameraDefault缺少曲线配置", ["tagName", e], ["key", d], ["value", c]); this.p1e(c, CurveUtils_1.CurveUtils.CreateCurve(0)))
+            for (var [d, M] of this.C1e) void 0 === this[M] && (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "CameraDefault缺少曲线配置", ["tagName", e], ["key", d], ["value", M]); this.p1e(M, CurveUtils_1.CurveUtils.CreateCurve(0)))
         }
         if (s)
-            for (var [M, u] of s)
+            for (var [c, u] of s)
             {
-                M = this.thm.get(M);
-                this.f1e(M, u)
+                c = this.thm.get(c);
+                this.f1e(c, u)
             }
         if (h)
             for (var [p, g] of h)
@@ -756,6 +773,8 @@ this.ArmCenterUpEdgeMax])
         this.DesiredCamera.DynamicFovLerpSpeed = this.DynamicFovLerpSpeed;
         this.DesiredCamera.WorldYawMin = this.WorldYawMin;
         this.DesiredCamera.WorldYawMax = this.WorldYawMax;
+        this.DesiredCamera.WorldRollMin = this.WorldRollMin;
+        this.DesiredCamera.WorldRollMax = this.WorldRollMax;
         this.DesiredCamera.CameraOffsetFloatUpMin = this.CameraOffsetFloatUpMin;
         this.DesiredCamera.CameraOffsetFloatUpMax = this.CameraOffsetFloatUpMax;
         this.DesiredCamera.CharAddArmLength = this.CharAddArmLength;
@@ -764,7 +783,7 @@ this.ArmCenterUpEdgeMax])
     }
     OnCreate(t)
     {
-        return t ? (this.xL0 = t, !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "Invalid CameraModelInstance on Create FightCameraLogicComponent"), !1)
+        return t ? (this.cw0 = t, !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "Invalid CameraModelInstance on Create FightCameraLogicComponent"), !1)
     }
     OnInit()
     {
@@ -850,6 +869,8 @@ this.ArmCenterUpEdgeMax])
         this.SetCurveConfigMap(59, "AdditionPitchCurve");
         this.SetConfigMap(60, "WorldYawMin");
         this.SetConfigMap(61, "WorldYawMax");
+        this.SetConfigMap(118, "WorldRollMin");
+        this.SetConfigMap(119, "WorldRollMax");
         this.SetConfigMap(70, "CameraZoneMode");
         this.SetConfigMap(66, "YawSoftZoneMin");
         this.SetConfigMap(67, "YawSoftZoneMax");
@@ -985,9 +1006,9 @@ this.ArmCenterUpEdgeMax])
         var t = this.CameraActor?.CameraComponent?.PostProcessSettings;
         t && (t.bOverride_KuroRadialBlurIntensity = !1; t.bOverride_KuroRadialBlurCenter = !1; t.bOverride_KuroRadialBlurRadius = !1; t.bOverride_KuroRadialBlurHardness = !1; t.bOverride_KuroRadialBlurPassNumber = !1; t.bOverride_KuroRadialBlurSampleNumber = !1)
     }
-    ApplyCameraSpline(t, i, s, h)
+    ApplyCameraSpline(t, i, s, h; e = !1; a = 0)
     {
-        this.CameraSplineMoveController.ApplyCameraSpline(t, i, s, h)
+        this.CameraSplineMoveController.ApplyCameraSpline(t, i, s, h, e, a)
     }
     ExitCameraSpline()
     {
@@ -1015,7 +1036,7 @@ this.ArmCenterUpEdgeMax])
     }
     SetRotation(t)
     {
-        !t || t.ContainsNaN() ? Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "rotation is invalid: ", ["rotation", t]) : (this.DesiredCamera.ArmRotation.DeepCopy(t); this.CurrentCamera.ArmRotation.DeepCopy(t); this.SetRotationInternal(t); this.CurrentCamera.ArmRotation.Quaternion().RotateVector(Vector_1.Vector.ForwardVectorProxy; this.CameraForward))
+        !t || t.ContainsNaN() ? Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "rotation is invalid: ", ["rotation", t]) : (this.DesiredCamera.ArmRotation.DeepCopy(t); this.CurrentCamera.ArmRotation.DeepCopy(t); this.SetRotationInternal(t); this.CurrentCamera.ArmRotation.Quaternion().RotateVector(Vector_1.Vector.ForwardVectorProxy; this.CameraForward))
     }
     SetPawn(t)
     {
@@ -1062,6 +1083,8 @@ this.ArmCenterUpEdgeMax])
         t.LookUpOffsetZ = i.LookUpOffsetZ;
         t.WorldYawMin = i.WorldYawMin;
         t.WorldYawMax = i.WorldYawMax;
+        t.WorldRollMin = i.WorldRollMin;
+        t.WorldRollMax = i.WorldRollMax;
         t.CameraOffsetFloatUpMin = i.CameraOffsetFloatUpMin;
         t.CameraOffsetFloatUpMax = i.CameraOffsetFloatUpMax;
         t.CharAddArmLength = i.CharAddArmLength;
@@ -1117,7 +1140,8 @@ this.ArmCenterUpEdgeMax])
         this.CameraTransformBuffer.Clear();
         this.CameraConfig = void 0;
         this.ele = void 0;
-        this.zQu = 1, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete; this.Ilt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSequenceCameraStatus; this.BPr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharPossessed; this.PPr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharUnpossessed; this.xPr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerFollowerPossessed; this.Wzm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerFollowerUnPossessed; this.Qzm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSwitchSelfCenteredMode; this.MEu);
+        this.zQu = 1;
+        this.fav = 0, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete; this.Ilt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSequenceCameraStatus; this.BPr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharPossessed; this.PPr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharUnpossessed; this.xPr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerFollowerPossessed; this.Wzm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerFollowerUnPossessed; this.Qzm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSwitchSelfCenteredMode; this.MEu);
         for (const t of this.EPr) t.OnEnd();
         return !0
     }
@@ -1130,7 +1154,7 @@ this.ArmCenterUpEdgeMax])
         this.yeu();
         this.Seu();
         this.cPr = this.Character?.IsValid() ?? !1;
-        this.CameraActor?.IsValid() && this.cPr && (0 !== this.CameraModel.CameraMode ? (ControllerHolder_1.ControllerHolder.PhotographController.IsOpenPhotograph() || this.CameraModel?.ViewHideHeadEnabled || 1 === this.CameraModel.CameraMode && this.CameraModel.SequenceCamera?.PlayerComponent?.IsDitherEffectEnabled || this.Character.SetDitherEffect(1, 1); this.CameraCollision?.ResetAllNpcDither()) : (t = t * MathUtils_1.MathUtils.MillisecondToSecond * this.zQu; this.TUo(t); this.qPr(), FightCameraLogicComponent_1.Uza.Start(); this.GPr(); this.jl1(t); this.Hl1(t); this.Bdc(); this.RefreshPlayerLocation(t); this.AGf(t); this.kdc(); this.nvm(); this.$l1(t), FightCameraLogicComponent_1.Uza.Stop(); this.OPr() && (this.DesiredCamera.ArmLength = MathUtils_1.MathUtils.Clamp(this.DesiredCamera.ArmLength; this.DesiredCamera.MinArmLength; this.DesiredCamera.MaxArmLength)); this.kPr(t); this.DUo(); this.LUo(t); this.FPr(t); this.RUo(t); this.VPr(t), FightCameraLogicComponent_1.Oza.Start(); this.ZQi(t); this.HPr(); this.jPr(); this.MTn(), FightCameraLogicComponent_1.Oza.Stop(); this.CharacterController?.SetControlRotation(this.CurrentCamera.ArmRotation.ToUeRotator()); this.LastFramePlayerLocation.DeepCopy(this.PlayerLocation); this.LastFrameAttachToVehicle = this.AttachToVehicle; this.LastFrameCameraArmLocationSocketName = this.CameraArmLocationSocketName; this.$Zh(); this.eJc(); this.Meu()))
+        this.CameraActor?.IsValid() && this.cPr && (0 !== this.CameraModel.CameraMode ? (ControllerHolder_1.ControllerHolder.PhotographController.IsOpenPhotograph() || this.CameraModel?.ViewHideHeadEnabled || 1 === this.CameraModel.CameraMode && this.CameraModel.SequenceCamera?.PlayerComponent?.IsDitherEffectEnabled || this.Character.SetDitherEffect(1, 1); this.CameraCollision?.ResetAllNpcDither()) : (t = t * MathUtils_1.MathUtils.MillisecondToSecond * this.zQu; this.TUo(t); this.qPr(), FightCameraLogicComponent_1.Uza.Start(); this.GPr(); this.jl1(t); this.Hl1(t); this.Bdc(); this.RefreshPlayerLocation(t); this.AGf(t); this.kdc(); this.nvm(); this.$l1(t), FightCameraLogicComponent_1.Uza.Stop(); this.OPr() && (this.DesiredCamera.ArmLength = MathUtils_1.MathUtils.Clamp(this.DesiredCamera.ArmLength; this.DesiredCamera.MinArmLength; this.DesiredCamera.MaxArmLength)); this.kPr(t); this.DUo(); this.LUo(t); this.FPr(t); this.pav(t); this.RUo(t); this.VPr(t), FightCameraLogicComponent_1.Oza.Start(); this.ZQi(t); this.HPr(); this.jPr(); this.MTn(), FightCameraLogicComponent_1.Oza.Stop(); this.CharacterController?.SetControlRotation(this.CurrentCamera.ArmRotation.ToUeRotator()); this.LastFramePlayerLocation.DeepCopy(this.PlayerLocation); this.LastFrameAttachToVehicle = this.AttachToVehicle; this.LastFrameCameraArmLocationSocketName = this.CameraArmLocationSocketName; this.$Zh(); this.eJc(); this.Meu()))
     }
     jl1(t)
     {
@@ -1301,8 +1325,8 @@ this.ArmCenterUpEdgeMax])
     }
     RUo(t)
     {
-        var i, s;
-        this.Fading ? this.vUo >= this.FadeDuration ? (this.Fading = !1; this.vUo = 0; this.IsUniqueFade = !1; this.yP_ = this.SP_; this.CopyVirtualCamera(this.CurrentCamera; this.DesiredCamera), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AdjustCameraSync; this.CameraModel.CameraName)) : (this.CurrentCamera.ArmLocation.DeepCopy(this.DesiredCamera.ArmLocation); this.CurrentCamera.ZoomModifier = this.DesiredCamera.ZoomModifier; i = this.MUo.GetCurrentValue(this.vUo / this.FadeDuration); this.CurrentCamera.YawLimitMin = MathUtils_1.MathUtils.Lerp(this.LastCamera.YawLimitMin; this.DesiredCamera.YawLimitMin, i); this.CurrentCamera.YawLimitMax = MathUtils_1.MathUtils.Lerp(this.LastCamera.YawLimitMax; this.DesiredCamera.YawLimitMax, i); this.CurrentCamera.PitchLimitMin = CameraUtility_1.CameraUtility.GetValidPitchAngle(MathUtils_1.MathUtils.Lerp(this.LastCamera.PitchLimitMin; this.DesiredCamera.PitchLimitMin, i), !0); this.CurrentCamera.PitchLimitMax = CameraUtility_1.CameraUtility.GetValidPitchAngle(MathUtils_1.MathUtils.Lerp(this.LastCamera.PitchLimitMax; this.DesiredCamera.PitchLimitMax, i), !1); this.CurrentCamera.LookDownOffsetZ = MathUtils_1.MathUtils.Lerp(this.LastCamera.LookDownOffsetZ; this.DesiredCamera.LookDownOffsetZ, i); this.CurrentCamera.LookUpOffsetZ = MathUtils_1.MathUtils.Lerp(this.LastCamera.LookUpOffsetZ; this.DesiredCamera.LookUpOffsetZ, i); this.CurrentCamera.WorldYawMin = MathUtils_1.MathUtils.Lerp(this.LastCamera.WorldYawMin; this.DesiredCamera.WorldYawMin, i); this.CurrentCamera.WorldYawMax = MathUtils_1.MathUtils.Lerp(this.LastCamera.WorldYawMax; this.DesiredCamera.WorldYawMax, i); this.CurrentCamera.CameraOffsetFloatUpMin = MathUtils_1.MathUtils.Lerp(this.LastCamera.CameraOffsetFloatUpMin; this.DesiredCamera.CameraOffsetFloatUpMin, i); this.CurrentCamera.CameraOffsetFloatUpMax = MathUtils_1.MathUtils.Lerp(this.LastCamera.CameraOffsetFloatUpMax; this.DesiredCamera.CameraOffsetFloatUpMax, i); s = MathUtils_1.MathUtils.RangeClamp(this.TempArmLength; this.CameraOffsetFloatUpArmLengthMin; this.CameraOffsetFloatUpArmLengthMax, 0, 1); this.SP_ = MathUtils_1.MathUtils.Lerp(this.yP_, s, i); this.pPr ? Vector_1.Vector.Lerp(this.LastCamera.ArmOffset; this.DesiredCamera.ArmOffset, i; this.CurrentCamera.ArmOffset) : (this.pPr = !1; this.CurrentCamera.ArmOffset.DeepCopy(this.DesiredCamera.ArmOffset)); this.vPr ? Vector_1.Vector.Lerp(this.LastCamera.CameraOffset; this.DesiredCamera.CameraOffset, i; this.CurrentCamera.CameraOffset) : (this.vPr = !1; this.CurrentCamera.CameraOffset.DeepCopy(this.DesiredCamera.CameraOffset)); this.CurrentCamera.ArmRotation.DeepCopy(this.DesiredCamera.ArmRotation); this.CurrentCamera.EnableDynamicFov = this.DesiredCamera.EnableDynamicFov; this.CurrentCamera.DynamicFovMin = MathUtils_1.MathUtils.Lerp(this.LastCamera.DynamicFovMin; this.DesiredCamera.DynamicFovMin, i); this.CurrentCamera.DynamicFovMax = MathUtils_1.MathUtils.Lerp(this.LastCamera.DynamicFovMax; this.DesiredCamera.DynamicFovMax, i); this.CurrentCamera.DynamicFovParamMax = MathUtils_1.MathUtils.Lerp(this.LastCamera.DynamicFovParamMin; this.DesiredCamera.DynamicFovParamMax, i); this.CurrentCamera.DynamicFovLerpSpeed = MathUtils_1.MathUtils.Lerp(this.LastCamera.DynamicFovLerpSpeed; this.DesiredCamera.DynamicFovLerpSpeed, i); this.CurrentCamera.CharAddArmLength = MathUtils_1.MathUtils.Lerp(this.LastCamera.CharAddArmLength; this.DesiredCamera.CharAddArmLength, i); this.CurrentCamera.CharAddZ = MathUtils_1.MathUtils.Lerp(this.LastCamera.CharAddZ; this.DesiredCamera.CharAddZ, i); this.MPr && !this.IsModifiedFov ? this.CurrentCamera.Fov = MathUtils_1.MathUtils.Lerp(this.LastCamera.EnableDynamicFov ? this.LastCamera.DynamicFov : this.LastCamera.Fov; this.DesiredCamera.Fov, i) : (this.MPr = !1; this.CurrentCamera.Fov = this.DesiredCamera.Fov)) : this.CopyVirtualCamera(this.CurrentCamera; this.DesiredCamera)
+        var i, s, h, e, a;
+        this.Fading ? this.vUo >= this.FadeDuration ? (this.Fading = !1; this.vUo = 0; this.IsUniqueFade = !1; this.yP_ = this.SP_; this.CopyVirtualCamera(this.CurrentCamera; this.DesiredCamera), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AdjustCameraSync; this.CameraModel.CameraName)) : (this.CurrentCamera.ArmLocation.DeepCopy(this.DesiredCamera.ArmLocation); this.CurrentCamera.ZoomModifier = this.DesiredCamera.ZoomModifier; i = this.MUo.GetCurrentValue(this.vUo / this.FadeDuration); this.CurrentCamera.YawLimitMin = MathUtils_1.MathUtils.Lerp(this.LastCamera.YawLimitMin; this.DesiredCamera.YawLimitMin, i); this.CurrentCamera.YawLimitMax = MathUtils_1.MathUtils.Lerp(this.LastCamera.YawLimitMax; this.DesiredCamera.YawLimitMax, i); this.CurrentCamera.PitchLimitMin = CameraUtility_1.CameraUtility.GetValidPitchAngle(MathUtils_1.MathUtils.Lerp(this.LastCamera.PitchLimitMin; this.DesiredCamera.PitchLimitMin, i), !0); this.CurrentCamera.PitchLimitMax = CameraUtility_1.CameraUtility.GetValidPitchAngle(MathUtils_1.MathUtils.Lerp(this.LastCamera.PitchLimitMax; this.DesiredCamera.PitchLimitMax, i), !1); this.CurrentCamera.LookDownOffsetZ = MathUtils_1.MathUtils.Lerp(this.LastCamera.LookDownOffsetZ; this.DesiredCamera.LookDownOffsetZ, i); this.CurrentCamera.LookUpOffsetZ = MathUtils_1.MathUtils.Lerp(this.LastCamera.LookUpOffsetZ; this.DesiredCamera.LookUpOffsetZ, i); this.CurrentCamera.WorldYawMin = MathUtils_1.MathUtils.Lerp(this.LastCamera.WorldYawMin; this.DesiredCamera.WorldYawMin, i); this.CurrentCamera.WorldYawMax = MathUtils_1.MathUtils.Lerp(this.LastCamera.WorldYawMax; this.DesiredCamera.WorldYawMax, i); e = .5 * (this.LastCamera.WorldRollMin + this.LastCamera.WorldRollMax); a = .5 * (this.LastCamera.WorldRollMax - this.LastCamera.WorldRollMin); h = .5 * (this.DesiredCamera.WorldRollMin + this.DesiredCamera.WorldRollMax); s = .5 * (this.DesiredCamera.WorldRollMax - this.DesiredCamera.WorldRollMin); h = e + MathUtils_1.MathUtils.WrapAngle(h - e) * i; e = MathUtils_1.MathUtils.Lerp(a, s, i); this.CurrentCamera.WorldRollMin = h - e; this.CurrentCamera.WorldRollMax = h + e; this.CurrentCamera.CameraOffsetFloatUpMin = MathUtils_1.MathUtils.Lerp(this.LastCamera.CameraOffsetFloatUpMin; this.DesiredCamera.CameraOffsetFloatUpMin, i); this.CurrentCamera.CameraOffsetFloatUpMax = MathUtils_1.MathUtils.Lerp(this.LastCamera.CameraOffsetFloatUpMax; this.DesiredCamera.CameraOffsetFloatUpMax, i); a = MathUtils_1.MathUtils.RangeClamp(this.TempArmLength; this.CameraOffsetFloatUpArmLengthMin; this.CameraOffsetFloatUpArmLengthMax, 0, 1); this.SP_ = MathUtils_1.MathUtils.Lerp(this.yP_, a, i); this.pPr ? Vector_1.Vector.Lerp(this.LastCamera.ArmOffset; this.DesiredCamera.ArmOffset, i; this.CurrentCamera.ArmOffset) : (this.pPr = !1; this.CurrentCamera.ArmOffset.DeepCopy(this.DesiredCamera.ArmOffset)); this.vPr ? Vector_1.Vector.Lerp(this.LastCamera.CameraOffset; this.DesiredCamera.CameraOffset, i; this.CurrentCamera.CameraOffset) : (this.vPr = !1; this.CurrentCamera.CameraOffset.DeepCopy(this.DesiredCamera.CameraOffset)); this.CurrentCamera.ArmRotation.DeepCopy(this.DesiredCamera.ArmRotation); this.CurrentCamera.EnableDynamicFov = this.DesiredCamera.EnableDynamicFov; this.CurrentCamera.DynamicFovMin = MathUtils_1.MathUtils.Lerp(this.LastCamera.DynamicFovMin; this.DesiredCamera.DynamicFovMin, i); this.CurrentCamera.DynamicFovMax = MathUtils_1.MathUtils.Lerp(this.LastCamera.DynamicFovMax; this.DesiredCamera.DynamicFovMax, i); this.CurrentCamera.DynamicFovParamMax = MathUtils_1.MathUtils.Lerp(this.LastCamera.DynamicFovParamMin; this.DesiredCamera.DynamicFovParamMax, i); this.CurrentCamera.DynamicFovLerpSpeed = MathUtils_1.MathUtils.Lerp(this.LastCamera.DynamicFovLerpSpeed; this.DesiredCamera.DynamicFovLerpSpeed, i); this.CurrentCamera.CharAddArmLength = MathUtils_1.MathUtils.Lerp(this.LastCamera.CharAddArmLength; this.DesiredCamera.CharAddArmLength, i); this.CurrentCamera.CharAddZ = MathUtils_1.MathUtils.Lerp(this.LastCamera.CharAddZ; this.DesiredCamera.CharAddZ, i); this.MPr && !this.IsModifiedFov ? this.CurrentCamera.Fov = MathUtils_1.MathUtils.Lerp(this.LastCamera.EnableDynamicFov ? this.LastCamera.DynamicFov : this.LastCamera.Fov; this.DesiredCamera.Fov, i) : (this.MPr = !1; this.CurrentCamera.Fov = this.DesiredCamera.Fov)) : this.CopyVirtualCamera(this.CurrentCamera; this.DesiredCamera)
     }
     VPr(i)
     {
@@ -1310,10 +1334,10 @@ this.ArmCenterUpEdgeMax])
         {
             var t = this.YPr() + this.CurrentCamera.CharAddZ;
             s = this.CurrentCamera.ArmRotation;
-            h = (this.CameraModifyController.IsModified || this.CameraModifyController.IsModifyFadeOut || this.ClearRollInGravity(s); this.CameraGuideController.ForceUsingCameraGuideParameters ? this.cae.DeepCopy(this.PlayerLocation) : this.cae.DeepCopy(this.CurrentCamera.ArmLocation); this.cae);
+            h = (this.CameraGuideController.ForceUsingCameraGuideParameters ? this.cae.DeepCopy(this.PlayerLocation) : this.cae.DeepCopy(this.CurrentCamera.ArmLocation); this.cae);
             if (this.TempVector.DeepCopy(UE.KismetMathLibrary.Conv_VectorDoubleToVector(this.Character.CharacterActorComponent.ActorTransform.TransformVectorNoScale(this.CurrentCamera.ArmOffset.ToUeVector(!0)))), h.AdditionEqual(this.TempVector), h.AdditionEqual(this.CameraAutoController.CurrentAutoCameraArmOffset), h.AdditionEqual(this.CameraGuideController.CurrentCameraArmOffset), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Character?.CharacterActorComponent, h, t), s.Quaternion(this.TempQuat); this.TempQuat.RotateVector(Vector_1.Vector.ForwardVectorProxy; this.CameraForward); this.CurrentCamera.ArmRotation.Vector(this.yPr); this.CameraForward.Multiply(-this.TempArmLength; this.yPr), h.Addition(this.yPr; this.TempDesireLocation); this.TempVector.DeepCopy(this.CurrentCamera.CameraOffset), void 0 !== this.CameraFocusController.AddCameraOffsetY && (this.TempVector.Y += this.CameraFocusController.AddCameraOffsetY); this.TempQuat.RotateVector(this.TempVector; this.yPr); this.TempDesireLocation.AdditionEqual(this.yPr); this.CameraLocation.DeepCopy(this.CameraCollision.CheckCollision(this.PlayerLocation; this.TempDesireLocation, i)); this.SetRotationInternal(s); this.CameraLocation.ContainsNaN())
             {
-                if (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "CameraLocation Contains NaN: " + this.CameraLocation.ToString()), 0 < this.dW1)
+                if (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "CameraLocation Contains NaN: " + this.CameraLocation.ToString()), 0 < this.dW1)
                 {
                     t = MathUtils_1.MathUtils.CheckNanObject(this);
                     h = t[0];
@@ -1323,7 +1347,7 @@ this.ArmCenterUpEdgeMax])
                         --this.dW1;
                         let t = "";
                         for (const e of i) t += e + "->";
-                        Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "CameraLocation Contains NaN Detail:", ["path", t])
+                        Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "CameraLocation Contains NaN Detail:", ["path", t])
                     }
                 }
             }
@@ -1331,7 +1355,7 @@ this.ArmCenterUpEdgeMax])
             this.CameraLocation.Subtraction(this.PlayerLocation; this.TempVector);
             this.TPr = this.TempVector.Size()
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 22, "Character 不存在")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 23, "Character 不存在")
     }
     DUo()
     {
@@ -1379,6 +1403,15 @@ this.ArmCenterUpEdgeMax])
     TPn(t, i)
     {
         return !MathUtils_1.MathUtils.IsNearlyEqual(t, -MathUtils_1.PI_DEG) || !MathUtils_1.MathUtils.IsNearlyEqual(i, MathUtils_1.PI_DEG)
+    }
+    pav(t)
+    {
+        this.ShouldClearRoll && CameraUtility_1.CameraUtility.SetRollInGravity(this.DesiredCamera.ArmRotation, 0; this.DesiredCamera.ArmRotation);
+        let i = CameraUtility_1.CameraUtility.GetRollInGravity(this.DesiredCamera.ArmRotation);
+        var s = .5 * (this.CurrentCamera.WorldRollMin + this.CurrentCamera.WorldRollMax);
+        h = .5 * (this.CurrentCamera.WorldRollMax - this.CurrentCamera.WorldRollMin);
+        e = h >= MathCommon_1.MathCommon.FlatAngle - MathCommon_1.MathCommon.SmallNumber;
+        i = e ? MathUtils_1.MathUtils.WrapAngle(i) : (e = MathUtils_1.MathUtils.WrapAngle(i - s); e = MathUtils_1.MathUtils.Clamp(e, -h, h), MathUtils_1.MathUtils.WrapAngle(s + e)), CameraUtility_1.CameraUtility.SetRollInGravity(this.DesiredCamera.ArmRotation, i; this.DesiredCamera.ArmRotation)
     }
     TUo(t)
     {
@@ -1681,7 +1714,7 @@ this.ArmCenterUpEdgeMax])
     }
     RestoreCameraFromAdjust(t; i = void 0; s = !0)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 45, "Adjust相机恢复");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 46, "Adjust相机恢复");
         this.CameraModel.SceneCamera.PlayerComponent.IsCameraAberrationEnable() ? this.CameraModel.SceneCamera.PlayerComponent.EnableOrthographicToPerspectiveView(() =>
         {
             this.xJd(t, i, s)
@@ -1727,7 +1760,7 @@ this.ArmCenterUpEdgeMax])
     Seu()
     {
         var t, i, s, h, e, a;
-        this.Ceu && (t = this.CameraLocation; i = this.PlayerLocation; s = this.Character?.CharacterActorComponent?.ActorLocationProxy; h = ModelManager_1.ModelManager.GameModeModel.LoadingPhase; e = GlobalData_1.GlobalData.World?.GetName(); a = this.peu; this.geu.has(a) ? this.geu.set(a; this.geu.get(a) + 1) : this.geu.set(a, 1), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 57, "[DiagnosticCameraDistanceBeforeTick]", ["exp", a], ["count";
+        this.Ceu && (t = this.CameraLocation; i = this.PlayerLocation; s = this.Character?.CharacterActorComponent?.ActorLocationProxy; h = ModelManager_1.ModelManager.GameModeModel.LoadingPhase; e = GlobalData_1.GlobalData.World?.GetName(); a = this.peu; this.geu.has(a) ? this.geu.set(a; this.geu.get(a) + 1) : this.geu.set(a, 1), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 58, "[DiagnosticCameraDistanceBeforeTick]", ["exp", a], ["count";
 this.geu.get(a)], ["isValidDistance", !1], ["distanceSquared(m)";
 this.veu.toFixed(2)], ["realPlayerLocation", s?.ToString() ?? ""], ["playerLocation", i.ToString()], ["cameraLocation", t.ToString()], ["gravityDirect";
 this.GravityDirect.ToString()], ["loadingPhase", h], ["worldName", e], ["cameraMode";
@@ -1738,7 +1771,7 @@ this.CameraModifyController.ModifyMontage?.GetName()])
     Meu()
     {
         var t, i, s, h, e, a, r;
-        this.Ceu && (t = this.CameraLocation; i = this.PlayerLocation; s = this.Character?.CharacterActorComponent?.ActorLocationProxy; h = ModelManager_1.ModelManager.GameModeModel.LoadingPhase; e = GlobalData_1.GlobalData.World?.GetName(); a = this.peu; r = Vector_1.Vector.DistSquared(t, i) * MathUtils_1.MathUtils.KindaSmallNumber, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 57, "[DiagnosticCameraDistanceAfterTick]", ["exp", a], ["count";
+        this.Ceu && (t = this.CameraLocation; i = this.PlayerLocation; s = this.Character?.CharacterActorComponent?.ActorLocationProxy; h = ModelManager_1.ModelManager.GameModeModel.LoadingPhase; e = GlobalData_1.GlobalData.World?.GetName(); a = this.peu; r = Vector_1.Vector.DistSquared(t, i) * MathUtils_1.MathUtils.KindaSmallNumber, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 58, "[DiagnosticCameraDistanceAfterTick]", ["exp", a], ["count";
 this.geu.get(a)], ["isValidDistance ", r <= VALID_DISGNOSTIC_DISTANCE_SQR], ["distanceSquared(m)";
 this.veu.toFixed(2)], ["realPlayerLocation", s?.ToString() ?? ""], ["playerLocation", i.ToString()], ["cameraLocation", t.ToString()], ["gravityDirect";
 this.GravityDirect.ToString()], ["loadingPhase", h], ["worldName", e], ["cameraMode";
@@ -1812,7 +1845,7 @@ this.CameraModifyController.ModifyMontage?.GetName()])
     {
         return this.zQu = 1, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterVehicle; this.M6l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveVehicle; this.E6l), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnAfterAttachVehicle; this.sa1);
         this.CharacterEntityHandle?.Valid && EventSystem_1.EventSystem.RemoveWithTarget(this.CharacterEntityHandle.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.hUe);
-        this.mPr?.Valid && this.mPr.RemoveTagAddOrRemoveListener(vehicleWaterFall; this.UWi), !(this.xL0 = void 0)
+        this.mPr?.Valid && this.mPr.RemoveTagAddOrRemoveListener(vehicleWaterFall; this.UWi), !(this.cw0 = void 0)
     }
     tzC(t)
     {
@@ -1826,12 +1859,12 @@ this.CameraModifyController.ModifyMontage?.GetName()])
             var s, h;
             e = r.has(t);
             a = r.has(i);
-            e && !a ? (this.tzC(i), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 104, "相机上下限缺少配对项，已使用默认值自动补齐", ["tagName", o], ["missingKey";
+            e && !a ? (this.tzC(i), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 105, "相机上下限缺少配对项，已使用默认值自动补齐", ["tagName", o], ["missingKey";
 this.GetConfigMapValue(i)], ["defaultValue";
-this.GetConfigValue(this.GetConfigMapValue(i))])) : !e && a && (this.tzC(t), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Camera", 104, "相机上下限缺少配对项，已使用默认值自动补齐", ["tagName", o], ["missingKey";
+this.GetConfigValue(this.GetConfigMapValue(i))])) : !e && a && (this.tzC(t), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Camera", 105, "相机上下限缺少配对项，已使用默认值自动补齐", ["tagName", o], ["missingKey";
 this.GetConfigMapValue(t)], ["defaultValue";
 this.GetConfigValue(this.GetConfigMapValue(t))]);
-            this.NeedValueCheckPairKeySet.has(t) && (s = this.GetConfigValue(this.GetConfigMapValue(t)), (h = this.GetConfigValue(this.GetConfigMapValue(i))) < s) && (e || a) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 104, "相机配置值下限大于上限，检查配置是否有误", ["Tag", o], ["key1";
+            this.NeedValueCheckPairKeySet.has(t) && (s = this.GetConfigValue(this.GetConfigMapValue(t)), (h = this.GetConfigValue(this.GetConfigMapValue(i))) < s) && (e || a) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 105, "相机配置值下限大于上限，检查配置是否有误", ["Tag", o], ["key1";
 this.GetConfigMapValue(t)], ["key2";
 this.GetConfigMapValue(i)], ["value1", s], ["value2", h])
         })
@@ -1852,6 +1885,7 @@ FightCameraLogicComponent.Pza = Stats_1.Stat.Create("UpdateArmLocationStat");
 FightCameraLogicComponent.MP_ = Stats_1.Stat.Create("UpdateArmLengthStat");
 FightCameraLogicComponent.wza = Stats_1.Stat.Create("UpdatePitchStat");
 FightCameraLogicComponent.Bza = Stats_1.Stat.Create("UpdateYawStat");
+FightCameraLogicComponent.Cav = Stats_1.Stat.Create("UpdateRollStat");
 FightCameraLogicComponent.bza = Stats_1.Stat.Create("UpdateFadingStat");
 FightCameraLogicComponent.qza = Stats_1.Stat.Create("UpdateActorTransStat");
 FightCameraLogicComponent.Oza = Stats_1.Stat.Create("CameraPostStat");

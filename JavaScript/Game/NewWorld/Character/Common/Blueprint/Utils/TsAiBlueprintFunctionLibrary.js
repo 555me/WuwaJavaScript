@@ -90,10 +90,12 @@ class TsAiBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
         t = EntitySystem_1.EntitySystem.GetComponent(t, 203);
         t && t.OnPlayerImpactEnd()
     }
-    static UpdateNpcPerformData(t, e, a, r, i)
+    static UpdateNpcPerformData(t, e, a, r, i, n, l, s)
     {
-        t = EntitySystem_1.EntitySystem.GetComponent(t, 203);
-        t && ((0, puerts_1.$set)(e, t.IsBeingAttacked), (0, puerts_1.$set)(a, t.IsBeingImpacted), (0, puerts_1.$set)(r, t.CollisionDirection), (0, puerts_1.$set)(i, t.CollisionStrength))
+        var y = EntitySystem_1.EntitySystem.GetComponent(t, 203);
+        e = (y && ((0, puerts_1.$set)(e, y.IsBeingAttacked), (0, puerts_1.$set)(a, y.IsBeingImpacted), (0, puerts_1.$set)(r, y.CollisionDirection), (0, puerts_1.$set)(i, y.CollisionStrength)), EntitySystem_1.EntitySystem.GetComponent(t, 50));
+        a = (e?.Valid && (0, puerts_1.$set)(n, e.IsRegionMoveMode), EntitySystem_1.EntitySystem.GetComponent(t, 250));
+        a?.Valid && ((0, puerts_1.$set)(l, a.EnableAdditiveTurn), (0, puerts_1.$set)(s, a.TurnYawRate))
     }
     static UpdateNpcStateData(t, e)
     {

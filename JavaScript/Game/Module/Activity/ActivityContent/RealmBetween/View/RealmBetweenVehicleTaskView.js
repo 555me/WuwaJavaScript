@@ -29,11 +29,11 @@ class RealmBetweenVehicleTaskView extends UiViewBase_1.UiViewBase
         this.OOe = void 0;
         this.fVl = -1;
         this.QHm = void 0;
-        this.xAv = void 0;
-        this.wl0 = () =>
+        this.Gjv = void 0;
+        this.Bl0 = () =>
         {
             var t = this.b4c.GetAllMotorTabData()[this.fVl];
-            this.U30(), void 0 !== t && this.Dke(t)
+            this.u40(), void 0 !== t && this.Dke(t)
         };
         this.KHm = () =>
         {
@@ -83,26 +83,26 @@ class RealmBetweenVehicleTaskView extends UiViewBase_1.UiViewBase
         {
             this.CloseMe()
         });
-        this.xAv = new ActivityButtonItem_1.ActivityButtonItem;
-        this.xAv.SetFunction(this.syd), t.push(this.xAv.CreateThenShowByActorAsync(this.GetItem(8).GetOwner())), await Promise.all(t);
-        this.xAv.SetRedDotVisible(!1)
+        this.Gjv = new ActivityButtonItem_1.ActivityButtonItem;
+        this.Gjv.SetFunction(this.syd), t.push(this.Gjv.CreateThenShowByActorAsync(this.GetItem(8).GetOwner())), await Promise.all(t);
+        this.Gjv.SetRedDotVisible(!1)
     }
     OnStart()
     {
-        this.U30(() =>
+        this.u40(() =>
         {
             this.WHm.GetScrollItemByIndex(0)?.SetIsSelect(!0, !0)
         })
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RealmBetweenMotorRefresh; this.wl0)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RealmBetweenMotorRefresh; this.Bl0)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RealmBetweenMotorRefresh; this.wl0)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RealmBetweenMotorRefresh; this.Bl0)
     }
-    U30(t)
+    u40(t)
     {
         var i = [...this.b4c.GetAllMotorTabData()];
         i.sort((t, i) => t.IsFinished !== i.IsFinished ? t.IsFinished ? 1 : -1 : t.TabIndex - i.TabIndex);
@@ -167,11 +167,11 @@ class MissionToggleItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         super(...arguments);
         this.bOe = void 0;
-        this.m70 = void 0;
+        this.i90 = void 0;
         this.uuf = void 0;
         this.sOn = void 0;
         this.GKc = void 0;
-        this.g70 = () =>
+        this.r90 = () =>
         {
             this.GKc?.()
         }
@@ -182,16 +182,16 @@ class MissionToggleItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     async OnBeforeStartAsync()
     {
-        this.m70 = new ActivityButtonItem_1.ActivityButtonItem, await this.m70.CreateByActorAsync(this.GetItem(6).GetOwner());
-        this.m70.SetFunction(() =>
+        this.i90 = new ActivityButtonItem_1.ActivityButtonItem, await this.i90.CreateByActorAsync(this.GetItem(6).GetOwner());
+        this.i90.SetFunction(() =>
         {});
         this.uuf = new ActivityButtonItem_1.ActivityButtonItem, await this.uuf.CreateByActorAsync(this.GetItem(5).GetOwner());
-        this.uuf.SetFunction(this.g70)
+        this.uuf.SetFunction(this.r90)
     }
     OnStart()
     {
         this.bOe = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2), () => new ActivitySmallItemGrid_1.ActivitySmallItemGrid);
-        this.m70.SetLocalTextNew("RealmBetweenJump_Text");
+        this.i90.SetLocalTextNew("RealmBetweenJump_Text");
         this.uuf.SetLocalTextNew("RealmBetweenGetReward_Text")
     }
     Refresh(t)

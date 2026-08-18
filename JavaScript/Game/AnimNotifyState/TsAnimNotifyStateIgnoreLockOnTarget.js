@@ -3,12 +3,12 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
+const TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 ModelManager_1 = require("../Manager/ModelManager");
 BaseLockOnComponent_1 = require("../NewWorld/Character/Common/Component/LockOn/BaseLockOnComponent");
 ActorUtils_1 = require("../Utils/ActorUtils");
-class TsAnimNotifyStateIgnoreLockOnTarget extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateIgnoreLockOnTarget extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -16,13 +16,15 @@ class TsAnimNotifyStateIgnoreLockOnTarget extends UE.KuroAnimNotifyState
         this.IgnoreSocket = ""
     }
     Constructor()
-    {}
-    K2_NotifyBegin(e, r, t)
+    {
+        super.Constructor()
+    }
+    K2_NotifyBegin(e, t, r)
     {
         e = e?.GetOwner();
         return e instanceof TsBaseCharacter_1.default && this.ForceIgnore(e, !0)
     }
-    K2_NotifyEnd(e, r)
+    K2_NotifyEnd(e, t)
     {
         e = e?.GetOwner();
         return e instanceof TsBaseCharacter_1.default && this.ForceIgnore(e, !1)
@@ -31,10 +33,10 @@ class TsAnimNotifyStateIgnoreLockOnTarget extends UE.KuroAnimNotifyState
     {
         return "强制忽略目标"
     }
-    ForceIgnore(e, r)
+    ForceIgnore(e, t)
     {
-        var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        return !!t && (e = ActorUtils_1.ActorUtils.GetEntityByActor(e), !!(t = t?.Entity?.GetComponent(36))) && (t.ForceIgnore(new BaseLockOnComponent_1.LockOnInfo(e; this.IgnoreSocket), r), !0)
+        var r = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
+        return !!r && (e = ActorUtils_1.ActorUtils.GetEntityByActor(e), !!(r = r?.Entity?.GetComponent(36))) && (r.ForceIgnore(new BaseLockOnComponent_1.LockOnInfo(e; this.IgnoreSocket), t), !0)
     }
 }
 exports.default = TsAnimNotifyStateIgnoreLockOnTarget;

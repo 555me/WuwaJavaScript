@@ -27,7 +27,7 @@ class NpcSystemViewItem extends CommonPopViewBehaviourBase_1.CommonPopViewBase
         };
         this.Vgt = () =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 36, "[CloseCookRootView]当点击关闭按钮时", ["viewName";
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 37, "[CloseCookRootView]当点击关闭按钮时", ["viewName";
 this.ViewInfo.Name]), UiManager_1.UiManager.CloseView(this.ViewInfo.Name)
         }
     }
@@ -47,7 +47,7 @@ this.OnClickMaskButton]]
         var t, i, e, s, o, r, h, l, n, a, u, g, p;
         S = this.ViewInfo.CommonPopBgKey;
         U = ConfigManager_1.ConfigManager.UiCommonConfig.GetNpcSystemBackgroundByViewName(S);
-        U ? (h = (this.fcr = U).Title; t = U.TitleTexturePath; i = U.TitleBgTexturePath; e = U.TitleSymbolColor; s = U.CaptionTitle; o = U.CaptionTitleSpritePath; r = U.CostItemList; h = !StringUtils_1.StringUtils.IsEmpty(h); l = !StringUtils_1.StringUtils.IsEmpty(t); n = !StringUtils_1.StringUtils.IsEmpty(i); a = !StringUtils_1.StringUtils.IsEmpty(e); u = !StringUtils_1.StringUtils.IsEmpty(s); g = !StringUtils_1.StringUtils.IsEmpty(o); p = 0 < r?.length; this.SetTitleVisible(h), h && this.SetTitleText(U.Title); this.SetTitleTextureVisible(l), l && this.SetTitleTexture(t); this.SetTitleBackgroundTextureVisible(n), n && this.SetTitleBackgroundTexture(i); this.SetTitleSymbolVisible(a), a && this.SetTitleSymbolColor(e); this.SetCaptionTitleVisible(u), u && this.SetCaptionTitleText(s); this.SetCaptionTitleIconVisible(g), g && this.SetCaptionTitleSprite(o); this.SetCurrencyItemVisible(p), p && this.SetCostItemList(r); this.SetHelpButtonVisible(U.IsHelpButtonVisible); this.n6t.SetHelpCallBack(this.dtt); this.n6t.SetCloseCallBack(this.Vgt)) : Log_1.Log.CheckError() && Log_1.Log.Error("Test", 36, "u.Ui表现表中配置了通用背景面板(CommonPopBg)为5，但是t.通用背景-Npc系统界面通用背景中没有配置对应界面", ["ViewName", S])
+        U ? (h = (this.fcr = U).Title; t = U.TitleTexturePath; i = U.TitleBgTexturePath; e = U.TitleSymbolColor; s = U.CaptionTitle; o = U.CaptionTitleSpritePath; r = U.CostItemList; h = !StringUtils_1.StringUtils.IsEmpty(h); l = !StringUtils_1.StringUtils.IsEmpty(t); n = !StringUtils_1.StringUtils.IsEmpty(i); a = !StringUtils_1.StringUtils.IsEmpty(e); u = !StringUtils_1.StringUtils.IsEmpty(s); g = !StringUtils_1.StringUtils.IsEmpty(o); p = 0 < r?.length; this.SetTitleVisible(h), h && this.SetTitleText(U.Title); this.SetTitleTextureVisible(l), l && this.SetTitleTexture(t); this.SetTitleBackgroundTextureVisible(n), n && this.SetTitleBackgroundTexture(i); this.SetTitleSymbolVisible(a), a && this.SetTitleSymbolColor(e); this.SetCaptionTitleVisible(u), u && this.SetCaptionTitleText(s); this.SetCaptionTitleIconVisible(g), g && this.SetCaptionTitleSprite(o); this.SetCurrencyItemVisible(p), p && this.SetCostItemList(r); this.SetHelpButtonVisible(U.IsHelpButtonVisible); this.n6t.SetHelpCallBack(this.dtt); this.n6t.SetCloseCallBack(this.Vgt)) : Log_1.Log.CheckError() && Log_1.Log.Error("Test", 37, "u.Ui表现表中配置了通用背景面板(CommonPopBg)为5，但是t.通用背景-Npc系统界面通用背景中没有配置对应界面", ["ViewName", S])
     }
     OnBeforeDestroy()
     {

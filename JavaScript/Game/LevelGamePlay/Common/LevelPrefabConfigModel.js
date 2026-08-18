@@ -29,7 +29,7 @@ class LevelPrefabConfigModel extends ModelBase_1.ModelBase
         var e = (0, puerts_1.$ref)("");
         r = this.Reh();
         return UE.KuroStaticLibrary.LoadFileToString(e, r);
-        e = (0, puerts_1.$unref)(e), StringUtils_1.StringUtils.IsNothing(e) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Config", 31, "LoadFileToString returned empty content", ["Path", r]), !1) : ((e = JSON.parse(e)) ? this.Lo = e : Log_1.Log.CheckError() && Log_1.Log.Error("Config", 31, "Failed to parse LevelPrefabConfig.json", ["Path", r]), !0)
+        e = (0, puerts_1.$unref)(e), StringUtils_1.StringUtils.IsNothing(e) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Config", 32, "LoadFileToString returned empty content", ["Path", r]), !1) : ((e = JSON.parse(e)) ? this.Lo = e : Log_1.Log.CheckError() && Log_1.Log.Error("Config", 32, "Failed to parse LevelPrefabConfig.json", ["Path", r]), !0)
     }
     Reh()
     {

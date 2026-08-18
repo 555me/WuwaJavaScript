@@ -14,12 +14,12 @@ class DangoAbyssActorManager
     static InitIndexDangoSkeletalObserverHandle(e)
     {
         var r;
-        DangoAbyssActorManager.hs1.get(e) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 27, "初始化 DangoActorObserver", ["index", e]); r = SkeletalObserverManager_1.SkeletalObserverManager.NewSkeletalObserver(this.ls1); this.hs1.set(e, r))
+        DangoAbyssActorManager.hs1.get(e) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 28, "初始化 DangoActorObserver", ["index", e]); r = SkeletalObserverManager_1.SkeletalObserverManager.NewSkeletalObserver(this.ls1); this.hs1.set(e, r))
     }
     static RefreshDangoSkeletalObserverHandle(e, a, s)
     {
         let r = DangoAbyssActorManager.hs1.get(e);
-        if (r && void 0 !== r.Model || (this.DestroyDangoSkeletalObserverHandle(e); this.InitIndexDangoSkeletalObserverHandle(e), Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 27, "RefreshDangoSkeletalObserverHandle使用错误", ["index", e], ["handleExist", void 0 !== r], ["modelExist", void 0 !== r?.Model]); r = DangoAbyssActorManager.hs1.get(e)), r)
+        if (r && void 0 !== r.Model || (this.DestroyDangoSkeletalObserverHandle(e); this.InitIndexDangoSkeletalObserverHandle(e), Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 28, "RefreshDangoSkeletalObserverHandle使用错误", ["index", e], ["handleExist", void 0 !== r], ["modelExist", void 0 !== r?.Model]); r = DangoAbyssActorManager.hs1.get(e)), r)
         {
             var o = r.Model;
             const n = a.MeshId;
@@ -45,7 +45,7 @@ class DangoAbyssActorManager
                 }, 100, "Ui.DangoUi")
             }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 27, "没有初始化index observer", ["index", e])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 28, "没有初始化index observer", ["index", e])
     }
     static RefreshSkeletalObserverAnimation(e, r, a)
     {
@@ -58,7 +58,7 @@ class DangoAbyssActorManager
                 e && o.PlayAnimation(e, a)
             }, 100, "Ui.DangoUi")
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 27, "没有初始化index observer", ["index", e])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 28, "没有初始化index observer", ["index", e])
     }
     static ClearAllDangoSkeletalObserverHandle()
     {
@@ -68,7 +68,7 @@ class DangoAbyssActorManager
     static DestroyDangoSkeletalObserverHandle(e)
     {
         var r = this.hs1.get(e);
-        r && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 27, "销毁 DangoActorObserver", ["index", e]), SkeletalObserverManager_1.SkeletalObserverManager.DestroySkeletalObserver(r); this.hs1.delete(e))
+        r && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 28, "销毁 DangoActorObserver", ["index", e]), SkeletalObserverManager_1.SkeletalObserverManager.DestroySkeletalObserver(r); this.hs1.delete(e))
     }
 }(exports.DangoAbyssActorManager = DangoAbyssActorManager).ls1 = 16;
 DangoAbyssActorManager.hs1 = new Map;

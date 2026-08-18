@@ -4,11 +4,11 @@ __decorate = this && this.__decorate || function (t, i, e, s)
 {
     var h;
     a = arguments.length;
-    o = a < 3 ? i : null === s ? s = Object.getOwnPropertyDescriptor(i, e) : s;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) o = Reflect.decorate(t, i, e, s);
+    r = a < 3 ? i : null === s ? s = Object.getOwnPropertyDescriptor(i, e) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, i, e, s);
     else
-        for (var r = t.length - 1; 0 <= r; r--)(h = t[r]) && (o = (a < 3 ? h(o) : 3 < a ? h(i, e, o) : h(i, e)) || o);
-    return 3 < a && o && Object.defineProperty(i, e, o), o
+        for (var o = t.length - 1; 0 <= o; o--)(h = t[o]) && (r = (a < 3 ? h(r) : 3 < a ? h(i, e, r) : h(i, e)) || r);
+    return 3 < a && r && Object.defineProperty(i, e, r), r
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -16,10 +16,13 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.CharacterRailSlideComponent = void 0;
 const UE = require("ue");
+ActorSystem_1 = require("../../../../../../Core/Actor/ActorSystem");
 Log_1 = require("../../../../../../Core/Common/Log");
 Time_1 = require("../../../../../../Core/Common/Time");
+Protocol_1 = require("../../../../../../Core/Define/Net/Protocol");
 EntityComponent_1 = require("../../../../../../Core/Entity/EntityComponent");
 RegisterComponent_1 = require("../../../../../../Core/Entity/RegisterComponent");
+Net_1 = require("../../../../../../Core/Net/Net");
 ResourceSystem_1 = require("../../../../../../Core/Resource/ResourceSystem");
 TimerSystem_1 = require("../../../../../../Core/Timer/TimerSystem");
 SplineCurve_1 = require("../../../../../../Core/Utils/Curve/SplineCurve");
@@ -33,12 +36,15 @@ TraceElementCommon_1 = require("../../../../../../Core/Utils/TraceElementCommon"
 IComponent_1 = require("../../../../../../UniverseEditor/Interface/IComponent");
 EventDefine_1 = require("../../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../../Common/Event/EventSystem");
+EffectSystem_1 = require("../../../../../Effect/EffectSystem");
 GlobalData_1 = require("../../../../../GlobalData");
 InputEnums_1 = require("../../../../../Input/InputEnums");
+GameSplineUtils_1 = require("../../../../../LevelGamePlay/Common/GameSplineUtils");
 ConfigManager_1 = require("../../../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../../../Manager/ModelManager");
 ColorUtils_1 = require("../../../../../Utils/ColorUtils");
 GravityUtils_1 = require("../../../../../Utils/GravityUtils");
+CharacterRailSlideController_1 = require("../../Controller/CharacterRailSlideController");
 CharacterUnifiedStateTypes_1 = require("../Abilities/CharacterUnifiedStateTypes");
 CharacterRailSlideDefine_1 = require("./CharacterRailSlideDefine");
 CustomMovementDefine_1 = require("./CustomMovementDefine");
@@ -46,14 +52,10 @@ keepRailSlideCue = [640018015, 640018016];
 leaveRailSlideCue = [640018019, 640018020];
 landRailSlideCue = [640018017, 640018018];
 PROFILE_KEY = "RailSlide";
-DEBUG_RADIUS = 20;
-DEBUG_DURATION = 15;
-DEBUG_SEGMENTS = 10;
 TEN_MS = 166;
 MS_TO_SECOUND = .001;
 SECOUND_TO_MS = 1e3;
-CENTIMETER_TO_METER = .01;
-GRAVITY_ACCELERATION_RECIPROCAL = 1 / 980;
+MIN_EFFECTIVE_RADIUS = 1;
 HEIGHT_LIMIT = 800;
 CHECK_RAIL_INTERNAL_TIME = 100;
 KATIXIYA_ROLE_ID = 1409;
@@ -74,11 +76,16 @@ let CharacterRailSlideComponent = CharacterRailSlideComponent_1 = class Characte
         this.hYu = !1;
         this.bb1 = !1;
         this.Rb1 = !1;
-        this.RPg = !1;
+        this.XFp = 0;
+        this.YFp = 0;
+        this.zFp = !1;
         this.Uj1 = void 0;
         this.Ab1 = void 0;
+        this.bdv = void 0;
         this.Pb1 = new Map;
         this.Shf = [];
+        this.fxv = void 0;
+        this.wDe = 0;
         this.Wnr = Vector_1.Vector.Create();
         this.Lz = Vector_1.Vector.Create();
         this.Tz = Vector_1.Vector.Create();
@@ -89,10 +96,16 @@ let CharacterRailSlideComponent = CharacterRailSlideComponent_1 = class Characte
         this.az = Quat_1.Quat.Create();
         this.Gue = Rotator_1.Rotator.Create();
         this.EPn = Rotator_1.Rotator.Create();
+        this.sey = !1;
+        this.Cxv = (t, i, e) =>
+        {
+            this.RestartRailSlide(t, i, e)
+        };
         this.tUg = void 0;
         this.LPg = (t, i) =>
         {
-            this.Ab1 && (t ? (t = this.wPg(); this.Bb1(t, "定点抛物线跳跃")) : (t = this._z1(i, !0); this.Bb1(t, "轨道自由抛物线跳跃")), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Movement", 42, "[RailSlide] 轨道自由/定点起跳", ["railId", i], ["JumpBlendTime";
+            this.Ab1 && (t ? (t = this.wPg(); this.Bb1(t, "定点抛物线跳跃")) : (t = this._z1(i, !0); this.Bb1(t, "轨道自由抛物线跳跃")), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Movement", 43, "[RailSlide] 轨道自由/定点起跳", ["Id";
+this.wDe], ["railId", i], ["JumpBlendTime";
 this.Uj1.JumpBlendTime])
         };
         this.xb1 = 0;
@@ -102,15 +115,24 @@ this.Uj1.JumpBlendTime])
         this.ero = (t, i, e) =>
         {
             var s = this.Uj1?.InterruptSkillList.includes(i);
-            t === this.Entity.Id && s ? this.SetExitSplineRailSlide("使用了技能" + i) : s || Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[RailSlide] 使用了技能，但不在打断列表中，不打断滑轨，如有需要请手动添加到BP_RailSlideConfig", ["SkillId", i])
+            t === this.Entity.Id && s ? this.SetExitSplineRailSlide("使用了技能" + i) : s || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] 使用了技能，但不在打断列表中，不打断滑轨，如有需要请手动添加到BP_RailSlideConfig", ["Id";
+this.wDe], ["SkillId", i])
         };
         this.OnTeleportStart = () =>
         {
-            this.SetExitSplineRailSlide("触发传送")
+            this.hYu = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] 退出轨道滑行", ["Id";
+this.wDe], ["Context", "触发传送"]);
+            this.Ob1()
         };
         this.hJl = () =>
         {
             this.SetExitSplineRailSlide("角色死亡")
+        };
+        this.q2t = () =>
+        {
+            this.hYu = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] 退出轨道滑行", ["Id";
+this.wDe], ["Context", "切人下场"]);
+            this.Ob1()
         };
         this.heu = !1;
         this.leu = 0
@@ -121,90 +143,219 @@ this.Uj1.JumpBlendTime])
     }
     OnStart()
     {
+        var t;
         return this.Hte = this.Entity.GetComponent(3);
         this.Lie = this.Entity.GetComponent(222);
         this.mBe = this.Entity.GetComponent(190);
         this.oRe = this.Entity.GetComponent(192);
-        this.aeu = this.Entity.GetComponent(243), !0
+        this.aeu = this.Entity.GetComponent(243);
+        this.wDe = this.Hte?.CreatureData.GetPbDataId() ?? 0;
+        this.heu = !1;
+        this.wDe && this.Hte?.IsRoleAndCtrlByMe && (t = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(this.wDe); this.heu = t === KATIXIYA_ROLE_ID), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.RequestRestartRailSlide; this.Cxv), !0
     }
     OnEnd()
     {
-        return this.Ob1(), !0
+        return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RequestRestartRailSlide; this.Cxv);
+        this.Ob1(), !0
     }
     OnTick(t)
     {
-        0 !== t && this.Tb1 && (this.jsu || (t = Math.min(t * ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation, TEN_MS); this.sRc(t); this.Db1(t); this.Wnr.DeepCopy(this.Hte.ActorLocationProxy)); this.jsu ? (Vector_1.Vector.VectorPlaneProject(this.Hte.ActorForwardProxy; this.Hte.ActorGravityDirectProxy; this.Lz); this.Hte?.SetInputDirect(this.Lz); this.Hte?.SetInputFacing(this.Lz); this.Ob1()) : this.Hte?.ClearInput(!0, !1))
+        0 !== t && this.Tb1 && (this.jsu || (t = Math.min(t * ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation, TEN_MS); this.Hte?.IsRoleAndCtrlByMe && this.sRc(t); this.Db1(t); this.Wnr.DeepCopy(this.Hte.ActorLocationProxy)); this.jsu ? (Vector_1.Vector.VectorPlaneProject(this.Hte.ActorForwardProxy; this.Hte.ActorGravityDirectProxy; this.Lz); this.Hte?.SetInputDirect(this.Lz); this.Hte?.SetInputFacing(this.Lz); this.Ob1()) : this.Hte?.ClearInput(!0, !1))
+    }
+    IsRailSlideState()
+    {
+        return this.Tb1
+    }
+    IsRailSlideAirState()
+    {
+        return this.Rb1
+    }
+    GetRailSlideAirType()
+    {
+        return this.XFp
+    }
+    GetRailSlideAnimType()
+    {
+        return this.YFp
+    }
+    GetCurrentRailDistance()
+    {
+        return this.Ab1?.LastDistance ?? 0
+    }
+    GetCurrentRad()
+    {
+        return this.Uj1?.ControlData?.Rad ?? 0
+    }
+    GetCurrentSplineLength()
+    {
+        return this.Ab1?.Spline?.GetSplineLength() ?? 0
+    }
+    IsRailSlideLandAnim()
+    {
+        return this.zFp
     }
     StartRailSlide(t, i, e)
     {
-        if (this.Tb1) Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 42, "[RailSlide] 重复触发进入轨道滑行");
-        else if (this.Uj1 = this.Bj1(i); this.Uj1 && (this.Bb1(this.lz1(t), "进入轨道滑行"); this.Ab1))
+        this.Tb1 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 43, "[RailSlide] 重复触发进入轨道滑行", ["Id";
+this.wDe]) : (this.sey = !1; this.Lie.AddTag(-1697149502), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput, "CharacterRailSlideComponent.StartRailSlide"); this.Hte?.IsRoleAndCtrlByMe && this.Nfy(); this.hey(t, i, e))
+    }
+    StartFollowerRailSlide(t, i, e, s)
+    {
+        if (this.Tb1)
         {
-            this.Hte?.Actor.KuroSetMovementMode(
+            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] 在轨道滑行中重新更新轨道滑行", ["Id";
+this.wDe]), !e) return;
+            this.ley()
+        }
+        this.sey = !0;
+        this.hey(t, i, s) && (this.Uj1?.ControlData && (this.Uj1.ControlData.IgnoreMaxAngle = !0); this._ey(!0); this.Hte?.IsRoleAndCtrlByMe || this.Hte?.MoveComp?.MoveController.EnableAutoSync())
+    }
+    hey(t, i, e)
+    {
+        return this.Uj1 = this.Bj1(i), !!this.Uj1 && (this.uey(t, e), !0)
+    }
+    uey(t, i)
+    {
+        if (this.Bb1(this.lz1(t), "进入轨道滑行"); this.Ab1)
+        {
+            this.Pdv(t);
+            this.Tb1 || this.Hte?.Actor.KuroSetMovementMode(
             {
                 Mode: 3,
                 Context: "[CharacterRailSlideComponent.StartRailSlide] Reset MovementMode"
-            }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput, "CharacterRailSlideComponent.StartRailSlide");
+            });
             this.jsu = !1;
             this.hYu = !1;
             this.Tb1 = !0;
             this.xb1 = 0;
             this.mCu();
-            this.Lie.AddTag(-1697149502);
             this.Entity.GetComponent(50)?.SetLockedRotation(!0);
-            this.Wnr.DeepCopy(this.Hte.ActorLocationProxy), Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 42, "[RailSlide] 开始轨道滑行");
-            i = this.Entity?.GetComponent(44);
-            i && 4 === this.Ab1?.Params?.RailType && i.StopAllSkills("开始轨道移动"), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharUseSkill; this.ero), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart; this.OnTeleportStart), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.hJl);
-            for (const s of this.Uj1.TagList) this.Lie?.AddTag(s);
-            e && this.Shf.push(e)
+            this.Wnr.DeepCopy(this.Hte.ActorLocationProxy), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] 开始轨道滑行", ["Id";
+this.wDe]);
+            t = this.Entity?.GetComponent(44);
+            t && 4 === this.Ab1?.Params?.RailType && t.StopAllSkills("开始轨道移动");
+            this.Hte?.IsRoleAndCtrlByMe && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharUseSkill; this.ero), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart; this.OnTeleportStart)), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.hJl), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoDownFinish; this.q2t);
+            for (const e of this.Uj1.TagList) this.Lie?.AddTag(e);
+            this.qb1(), i && this.Shf.push(i)
         }
+    }
+    RestartRailSlide(t, i; e = "重启轨道滑行")
+    {
+        this.Tb1 ? (this.fxv = {
+            RailId: t,
+            DaPath: i
+        }; this.jsu ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 106, "[RailSlide] 等待退出后重启轨道滑行", ["Id";
+this.wDe], ["Context", e]) : this.SetExitSplineRailSlide(e)) : this.StartRailSlide(t, i)
+    }
+    _ey(t)
+    {
+        var i = this.Entity?.GetComponent(114);
+        if (i)
+            if (t) switch (this.YFp)
+            {
+                case 1:
+                    i.SyncLinkGameplayAnimBlueprint(4);
+                    break;
+                case 2:
+                    i.SyncLinkGameplayAnimBlueprint(5)
+            }
+        else i.SyncLinkGameplayAnimBlueprint(0)
     }
     SetExitSplineRailSlide(t; i = !0)
     {
         this.jsu = !0;
-        this.hYu = i, Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 42, "[RailSlide] 退出轨道滑行", ["Context", t])
+        this.hYu = i, Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 43, "[RailSlide] 退出轨道滑行", ["Id";
+this.wDe], ["Context", t])
+    }
+    Nfy()
+    {
+        var t = Protocol_1.Aki.Protocol.Lm_.create();
+        t.H8a = Protocol_1.Aki.Protocol.PR_.Proto_None;
+        t.j8a = Protocol_1.Aki.Protocol.PR_.Proto_RailSlide, Net_1.Net.Call(19076, t; t =>
+        {
+            t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 43, "[RailSlide] 请求切换滑轨模式失败"); this.SetExitSplineRailSlide("EnterRailSlideModeRequest failed"))
+        })
+    }
+    Vfy()
+    {
+        var t = Protocol_1.Aki.Protocol.Lm_.create();
+        t.H8a = Protocol_1.Aki.Protocol.PR_.Proto_RailSlide;
+        t.j8a = Protocol_1.Aki.Protocol.PR_.Proto_None, Net_1.Net.Call(19076, t, () =>
+        {})
     }
     Ob1()
     {
         if (this.Tb1)
         {
-            if (this._eu(!0); this.Uj1?.TagList)
-                for (const t of this.Uj1.TagList) this.Lie?.RemoveTag(t);
-            this.Uj1 = void 0;
-            this.Ab1 = void 0;
-            this.bb1 = !1;
+            this.Hte?.IsRoleAndCtrlByMe || this.Hte?.MoveComp?.MoveController.DisableAutoSync();
+            this.sey ? (this._ey(!1), CharacterRailSlideController_1.CharacterRailSlideController.RemoveActiveFollower(this.wDe)) : (CharacterRailSlideController_1.CharacterRailSlideController.RemoveEntityRail(this.Entity.Id); this.Hte?.IsRoleAndCtrlByMe && this.Vfy());
+            this.cey();
             this.Tb1 = !1;
             this.xb1 = 0;
             this.mCu();
-            this.iUg();
             this.Entity?.GetComponent(50)?.SetLockedRotation(!1);
-            this.Hte && this.mBe?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.RailSlide && (this.IJr() ? (this.Hte?.Actor.KuroSetMovementMode(
-            {
-                Mode: 1,
-                Context: "[CharacterRailSlideComponent.ExitSplineRailSlide] Walking"
-            }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] 退出轨道滑行，Walking")) : (this.Hte?.Actor.KuroSetMovementMode(
-            {
-                Mode: 3,
-                Context: "[CharacterRailSlideComponent.ExitSplineRailSlide] Falling"
-            }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] 退出轨道滑行，Falling")));
-            this.Sgn(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharUseSkill; this.ero), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart; this.OnTeleportStart), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.hJl);
-            for (const i of this.Shf) i?.(this.hYu);
+            this.dey();
+            this.Sgn();
+            this.Hte?.IsRoleAndCtrlByMe && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharUseSkill; this.ero), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart; this.OnTeleportStart)), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.hJl), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoDownFinish; this.q2t);
+            this.iUg();
+            var t = this.Shf;
+            i = this.hYu;
+            e = this.fxv;
             this.Shf = [];
+            this.fxv = void 0;
             this.jsu = !1;
-            this.hYu = !1
+            this.hYu = !1;
+            for (const s of t) s?.(i);
+            e && !this.Tb1 && this.StartRailSlide(e.RailId, e.DaPath)
         }
+    }
+    cey()
+    {
+        if (this.Adv("[RailSlide] ReleaseCurrentRail", !0); this._eu(!0); this.Uj1?.TagList)
+            for (const t of this.Uj1.TagList) this.Lie?.RemoveTag(t);
+        this.Uj1 = void 0;
+        this.Ab1 = void 0;
+        this.bb1 = !1
+    }
+    ley()
+    {
+        if (this.Tb1)
+        {
+            this.sey ? CharacterRailSlideController_1.CharacterRailSlideController.RemoveActiveFollower(this.wDe) : CharacterRailSlideController_1.CharacterRailSlideController.RemoveEntityRail(this.Entity.Id);
+            this.cey();
+            this.Hte?.IsRoleAndCtrlByMe && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharUseSkill; this.ero), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart; this.OnTeleportStart)), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.hJl), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGoDownFinish; this.q2t);
+            this.fxv = void 0;
+            var t = this.Shf;
+            this.Shf = [];
+            for (const i of t) i?.(!0)
+        }
+    }
+    dey()
+    {
+        this.Hte && this.mBe?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.RailSlide && (this.IJr() ? (this.Hte?.Actor.KuroSetMovementMode(
+        {
+            Mode: 1,
+            Context: "[CharacterRailSlideComponent.ExitSplineRailSlide] Walking"
+        }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] 退出轨道滑行，Walking", ["Id";
+this.wDe])) : (this.Hte?.Actor.KuroSetMovementMode(
+        {
+            Mode: 3,
+            Context: "[CharacterRailSlideComponent.ExitSplineRailSlide] Falling"
+        }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] 退出轨道滑行，Falling", ["Id";
+this.wDe])))
     }
     iUg()
     {
         this.Lie?.RemoveTag(-1697149502);
         this.Lie?.RemoveTag(-1254507003);
         this.Lie?.RemoveTag(-814414577);
-        this.Lie?.RemoveTag(-148867349)
+        this.Lie?.RemoveTag(-148867349);
+        this.w4p(!1)
     }
     Sgn()
     {
         var t, i;
-        this.Hte?.MoveComp && (t = this.Hte?.MoveComp.GravityUp; this.Lz.DeepCopy(this.Hte.ActorForwardProxy); i = this.Hte.ActorRightProxy, Vector_1.Vector.VectorPlaneProject(this.Lz, t; this.Tz); this.Tz.IsNearlyZero() && i.CrossProduct(t; this.Tz), MathUtils_1.MathUtils.LookRotationForwardFirst(this.Tz, t; this.Gue); i = this.oRe?.GetMeshTransform(); this.Hte.SetActorRotation(this.Gue.ToUeRotator(), "ExitRailSlide.SetActorRotation", !1); this.oRe) && i && this.oRe?.SetModelBuffer(i, 100)
+        this.Hte?.MoveComp && (t = this.Hte?.MoveComp.GravityUp; this.Lz.DeepCopy(this.Hte.ActorForwardProxy); i = this.Hte.ActorRightProxy, Vector_1.Vector.VectorPlaneProject(this.Lz, t; this.Tz); this.Tz.IsNearlyZero() && i.CrossProduct(t; this.Tz), MathUtils_1.MathUtils.LookRotationForwardFirst(this.Tz, t; this.Gue); i = this.oRe?.GetMeshTransform(); this.Hte.SetActorRotation(this.Gue.ToUeRotator(), "ExitRailSlide.SetActorRotation", !1); this.oRe && i && this.oRe?.SetModelBuffer(i, 100); this.Hte.ClearInput())
     }
     qb1()
     {
@@ -214,13 +365,17 @@ this.Uj1.JumpBlendTime])
             Mode: 6,
             CustomMode: CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_RAIL_SLIDE,
             Context: "[CharacterRailSlideComponent.EnterSplineRailSlide]"
-        }); this.bb1 = !0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Movement", 42, "[RailSlide] 进入轨道");
-        this.Ab1 && (!this.Rb1 && this.Ab1.InAir ? (t = this.tUg ?? this.Ab1.GetDefaultTriggerKey(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] 滑轨跳跃", ["Key", t]); this.Rb1 = !0; this.u_g(-814414577, !1, "滑轨跳跃"), "Jump" === t ? this.u_g(1442654313, !1, "滑轨跳跃.前向") : "Right" === t ? this.u_g(-1810035083, !1, "滑轨跳跃.右侧") : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] 左侧滑轨跳跃 [没有tag]")) : this.Rb1 && !this.Ab1.InAir && (this.Rb1 = !1; this.tUg = void 0; this.u_g(-814414577, !0, "滑轨跳跃"); this.u_g(1442654313, !0, "滑轨跳跃.前向"); this.u_g(-1810035083, !0, "滑轨跳跃.右侧")))
+        }); this.bb1 = !0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Movement", 43, "[RailSlide] 进入轨道", ["Id";
+this.wDe]);
+        this.Ab1 && (!this.Rb1 && this.Ab1.InAir ? (t = this.tUg ?? this.Ab1.GetDefaultTriggerKey(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] 滑轨跳跃", ["Id";
+this.wDe], ["Key", t]); this.Rb1 = !0; this.u_g(-814414577, !1, "滑轨跳跃"), "Jump" === t ? (this.XFp = 1; this.u_g(1442654313, !1, "滑轨跳跃.前向")) : "Right" === t ? (this.XFp = 2; this.u_g(-1810035083, !1, "滑轨跳跃.右侧")) : (this.XFp = 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] 左侧滑轨跳跃 [没有tag]", ["Id";
+this.wDe]))) : this.Rb1 && !this.Ab1.InAir && (this.Rb1 = !1; this.tUg = void 0; this.u_g(-814414577, !0, "滑轨跳跃"); this.u_g(1442654313, !0, "滑轨跳跃.前向"); this.u_g(-1810035083, !0, "滑轨跳跃.右侧")))
     }
     lz1(t)
     {
         var i = this.Gb1(t);
-        if (0 === (i?.RailSplineEntityId ?? t)) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] 没有样条配置");
+        if (0 === (i?.RailSplineEntityId ?? t)) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] 没有样条配置", ["Id";
+this.wDe]);
         else
         {
             var e = this.Fb1(i?.RailSplineEntityId ?? t);
@@ -241,7 +396,8 @@ this.Uj1.JumpBlendTime])
                     RotatorFixedDirection: a
                 }, (a = new CharacterRailSlideDefine_1.RailData(this.Uj1, s, 0; s.GetSplineLength(), h)).SetRailInfo(i, e; this.Ab1), a
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 42, "[RailSlide] 没有样条配置", ["splineId", i?.RailSplineEntityId ?? t])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 43, "[RailSlide] 没有样条配置", ["Id";
+this.wDe], ["splineId", i?.RailSplineEntityId ?? t])
         }
     }
     _z1(t, i; e = !1)
@@ -273,9 +429,11 @@ this.Uj1.JumpBlendTime])
                     LastRate: 0
                 }, (a = new CharacterRailSlideDefine_1.RailData(this.Uj1, e, 0; e.GetSplineLength(), i)).SetRailInfo(s, h; this.Ab1), a
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 42, "[RailSlide] 没有样条配置", ["splineId", s.RailSplineEntityId])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 43, "[RailSlide] 没有样条配置", ["Id";
+this.wDe], ["splineId", s.RailSplineEntityId])
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 42, "[RailSlide] 没有轨道配置", ["railId", t])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 43, "[RailSlide] 没有轨道配置", ["Id";
+this.wDe], ["railId", t])
     }
     wPg()
     {
@@ -312,22 +470,23 @@ this.Uj1.JumpBlendTime])
     jb1(i, e)
     {
         var s = this.Gb1(i);
-        if (0 === (s?.RailSplineEntityId ?? i)) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] 没有样条配置");
+        if (0 === (s?.RailSplineEntityId ?? i)) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] 没有样条配置", ["Id";
+this.wDe]);
         else
         {
             var h = this.Fb1(s?.RailSplineEntityId ?? i);
             if (h)
             {
-                s?.RailSplineEntityId && this.Tmv(s.RailSplineEntityId);
+                s?.RailSplineEntityId && this.J0v(s.RailSplineEntityId);
                 var a = MathUtils_1.MathUtils.Clamp(this.Ab1?.Speed ?? s?.SlideSpeed ?? this.Uj1.InitSpeed; this.Uj1.MinLandSpeed; this.Uj1.MaxLandSpeed);
-                o = h[0];
-                r = new SplineCurve_1.SplineCurve;
-                r.Init(o.SplineCurves.Position, o.SplineCurves.ReparamTable.Points, o.SplineCurves.Rotation, o.SplineCurves.Scale), h[1] && r.SetSplineTransform(h[1], !1);
+                r = h[0];
+                o = new SplineCurve_1.SplineCurve;
+                o.Init(r.SplineCurves.Position, r.SplineCurves.ReparamTable.Points, r.SplineCurves.Rotation, r.SplineCurves.Scale), h[1] && o.SetSplineTransform(h[1], !1);
                 let t = void 0;
                 t = s ? this.Uj1?.IsControlState ?
                 {
                     RailType: 0,
-                    JumpType: 4,
+                    JumpType: this.sey ? 5 : 4,
                     DefaultNextRailId: 0,
                     DefaultTriggerKey: "Left",
                     RailId: i
@@ -343,12 +502,14 @@ this.Uj1.JumpBlendTime])
                     RailType: 4,
                     JumpType: 1
                 };
-                o = new CharacterRailSlideDefine_1.RailData(this.Uj1, r, e; r.GetSplineLength(), t);
-                return o.SetRailInfo(s, a; this.Ab1);
-                o.AllowInputChangeRail = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] 进入样条轨道", ["railId", i], ["Speed", a], ["startDist", e]);
-                this.apu(s?.RailSplineEntityId ?? i), o
+                r = new CharacterRailSlideDefine_1.RailData(this.Uj1, o, e; o.GetSplineLength(), t);
+                return r.SetRailInfo(s, a; this.Ab1);
+                r.AllowInputChangeRail = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] 进入样条轨道", ["Id";
+this.wDe], ["railId", i], ["Speed", a], ["startDist", e]);
+                this.apu(s?.RailSplineEntityId ?? i), r
             }
-            Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 42, "[RailSlide] 没有样条配置", ["splineId", s?.RailSplineEntityId ?? i])
+            Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 43, "[RailSlide] 没有样条配置", ["Id";
+this.wDe], ["splineId", s?.RailSplineEntityId ?? i])
         }
     }
     OnJump()
@@ -371,7 +532,9 @@ this.Uj1.JumpBlendTime])
         if ((this.Ab1.Spline?.GetSplineLength() ?? 0) <= 0 || !t) return !1;
         let i = !1;
         e = !1;
-        return this.DPg() ? (e = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[RailSlide] 准备定点起跳")) : this.zDu(t) && (i = !0) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[RailSlide] 准备同轨道起跳"), !(!i && !e || (this.Ab1.SetChangeJumpState(); this.mCu(); this.xb1 = this.Uj1.JumpBlendTime; this.Uj1.JumpBlendTime > TimerSystem_1.MIN_TIME ? TimerSystem_1.TimerSystem.Delay(() =>
+        return this.DPg() ? (e = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] 准备定点起跳", ["Id";
+this.wDe])) : this.zDu(t) && (i = !0) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] 准备同轨道起跳", ["Id";
+this.wDe]), !(!i && !e || (this.Ab1.SetChangeJumpState(); this.mCu(); this.xb1 = this.Uj1.JumpBlendTime; this.Uj1.JumpBlendTime > TimerSystem_1.MIN_TIME ? TimerSystem_1.TimerSystem.Delay(() =>
         {
             this.LPg(e, t)
         }; this.Uj1.JumpBlendTime) : this.LPg(e, t), 0))
@@ -383,15 +546,16 @@ this.Uj1.JumpBlendTime])
     zDu(t)
     {
         var i, e;
-        return 0 === this.Ab1?.Params?.RailType && !((i = this.Ab1.Spline?.GetSplineLength() ?? 0) <= 0 || !t || !(t = this._z1(t, !0, !0)) || !t.Params || 2 !== t.Params.RailType && 3 !== t.Params.RailType || (e = t.Params.ConnectionStartDistance; t = MIN_ENTER_RAIL_DISTANCE + this.Uj1.LandBlendTime * t.Speed * MS_TO_SECOUND, i <= e) || i - e < t)
+        return !(0 !== this.Ab1?.Params?.RailType || !this.Ab1?.RailInfo?.SlidePerformConfig?.IsAllowJump || (i = this.Ab1.Spline?.GetSplineLength() ?? 0) <= 0 || !t || !(t = this._z1(t, !0, !0)) || !t.Params || 2 !== t.Params.RailType && 3 !== t.Params.RailType || (e = t.Params.ConnectionStartDistance; t = MIN_ENTER_RAIL_DISTANCE + this.Uj1.LandBlendTime * t.Speed * MS_TO_SECOUND, i <= e) || i - e < t)
     }
     Bb1(t, i)
     {
-        0 === t?.Params?.RailType ? (this.ueu(); this._eu()) : 0 === this.Ab1?.Params?.RailType && (this.ceu(); this._eu(!0));
+        0 === t?.Params?.RailType ? (this.ueu(); this._eu(); this.sey || CharacterRailSlideController_1.CharacterRailSlideController.SetEntityRail(this.Entity.Id, t.Params.RailId)) : 0 === this.Ab1?.Params?.RailType && (this.ceu(); this._eu(!0));
         this.Ab1 = t;
         this.mCu();
         t = t?.RailInfo?.RailSplineEntityId;
-        t && this.Tmv(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] " + i)
+        t && this.J0v(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] " + i, ["Id";
+this.wDe])
     }
     Hb1(t)
     {
@@ -420,7 +584,8 @@ this.Uj1.JumpBlendTime])
             }
             var e;
             i = (ModelManager_1.ModelManager.InputModel?.GetAxisValues())?.get(InputEnums_1.EInputAxis.MoveRight);
-            i && 0 !== i && this.Pb1.has(i = 0 < i ? "Right" : "Left") && ((e = this.Ab1.LastDistance + this.Uj1.JumpBlendTime * this.Ab1.Speed * MS_TO_SECOUND) < this.Ab1.Spline.GetSplineLength() && (this.Ab1.EndDistance = e); t.DefaultNextRailId = this.Pb1.get(i)[0]; t.DefaultTriggerKey = i; this.tUg = i)
+            i && 0 !== i && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 43, "[RailSlide] CheckInput", ["Id";
+this.wDe], ["right", i]); this.Pb1.has(i = 0 < i ? "Right" : "Left")) && ((e = this.Ab1.LastDistance + this.Uj1.JumpBlendTime * this.Ab1.Speed * MS_TO_SECOUND) < this.Ab1.Spline.GetSplineLength() && (this.Ab1.EndDistance = e); t.DefaultNextRailId = this.Pb1.get(i)[0]; t.DefaultTriggerKey = i; this.tUg = i)
         }
     }
     zou(t)
@@ -435,19 +600,22 @@ this.Uj1.JumpBlendTime])
                 var s = d.TargetRailEntityId;
                 h = this.Pb1.get(d.TriggerKey);
                 a = void 0 !== h && h[0] === s;
-                o = this.Gb1(s);
-                if (o && (a || void 0 === h))
+                r = this.Gb1(s);
+                if (r && (a || void 0 === h))
                 {
-                    h = this.Fb1(o.RailSplineEntityId)?.[0];
+                    h = this.Fb1(r.RailSplineEntityId)?.[0];
                     if (h)
                     {
                         this.Tz.DeepCopy(this.Hte.ActorLocationProxy), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte; this.Tz, -this.Hte.ScaledHalfHeight);
-                        var r = h.D_FindInputKeyClosestToWorldLocationInGravity(this.Hte.ActorLocation; this.Hte.ActorGravityDirectProxy.ToUeVectorOld(), HEIGHT_LIMIT);
-                        l = (this.Lz.FromUeVector(h.D_GetLocationAtSplineInputKey(r, 1)), GravityUtils_1.GravityUtils.GetDistSquared2dForActor(this.Hte; this.Lz; this.Tz));
+                        var o = h.D_FindInputKeyClosestToWorldLocationInGravity(this.Hte.ActorLocation; this.Hte.ActorGravityDirectProxy.ToUeVectorOld(), HEIGHT_LIMIT);
+                        l = (this.Lz.FromUeVector(h.D_GetLocationAtSplineInputKey(o, 1)), GravityUtils_1.GravityUtils.GetDistSquared2dForActor(this.Hte; this.Lz; this.Tz));
                         n = GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.Tz) - GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.Lz);
                         _ = l < i && Math.abs(n) < e || this.DPg();
                         let t = _;
-                        !_ || (this.fHo.FromUeVector(h.D_GetDirectionAtSplineInputKey(r, 1)); r = h.GetDistanceAlongSplineAtSplineInputKey(r); r = this.Zou(r; this.Ab1.Speed; this.Tz; this.Lz; this.fHo, !0); t = this.Jou(r[0], r[1], h)) || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] 轨道切入点在身后", ["NextRailId", s], ["SplineId", o.RailSplineEntityId]), !a && _ && t && (this.fCu(s, d.TriggerKey, !1, o.RailSplineEntityId), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Movement", 42, "[RailSlide] 进入切换轨道范围内", ["NextRailId", s], ["SplineId", o.RailSplineEntityId], ["在范围内", _], ["目标点在前方", t], ["DistSquared", l], ["height", n], ["ExchangeDistanceSquared", i], ["ExchangeHeight", e]), !a || _ && t || (this.fCu(s, d.TriggerKey, !0, o.RailSplineEntityId), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] 离开切换轨道范围", ["NextRailId", s], ["SplineId", o.RailSplineEntityId], ["在范围内", _], ["目标点在前方", t], ["DistSquared", l], ["height", n], ["ExchangeDistanceSquared", i], ["ExchangeHeight", e]))
+                        !_ || (this.fHo.FromUeVector(h.D_GetDirectionAtSplineInputKey(o, 1)); o = h.GetDistanceAlongSplineAtSplineInputKey(o); o = CharacterRailSlideController_1.CharacterRailSlideController.CalcJumpOffsetWithCorrection(o; this.Ab1.Speed; this.Uj1; this.Tz; this.Lz; this.fHo, !0; h.GetSplineLength()); t = this.Jou(o[0], o[1], h)) || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] 轨道切入点在身后", ["Id";
+this.wDe], ["NextRailId", s], ["SplineId", r.RailSplineEntityId]), !a && _ && t && (this.fCu(s, d.TriggerKey, !1, r.RailSplineEntityId), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Movement", 43, "[RailSlide] 进入切换轨道范围内", ["Id";
+this.wDe], ["NextRailId", s], ["SplineId", r.RailSplineEntityId], ["在范围内", _], ["目标点在前方", t], ["DistSquared", l], ["height", n], ["ExchangeDistanceSquared", i], ["ExchangeHeight", e]), !a || _ && t || (this.fCu(s, d.TriggerKey, !0, r.RailSplineEntityId), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] 离开切换轨道范围", ["Id";
+this.wDe], ["NextRailId", s], ["SplineId", r.RailSplineEntityId], ["在范围内", _], ["目标点在前方", t], ["DistSquared", l], ["height", n], ["ExchangeDistanceSquared", i], ["ExchangeHeight", e]))
                     }
                 }
             }
@@ -466,114 +634,63 @@ this.Uj1.JumpBlendTime])
     }
     UPg(t, i)
     {
-        if (i) switch (t)
+        switch (t)
         {
             case "Left":
-                this.Lie?.RemoveTag(1819726244), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] 移除Tag能够左跳");
+                this.u_g(1819726244, i, "Trigger 滑轨.能够左跳");
                 break;
             case "Right":
-                this.Lie?.RemoveTag(-1158672660), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] 移除Tag能够右跳");
+                this.u_g(-1158672660, i, "Trigger 滑轨.能够右跳");
                 break;
             case "Jump":
-                this.Lie?.RemoveTag(11899082), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] 移除Tag能够前跳")
-        }
-        else switch (t)
-        {
-            case "Left":
-                this.Lie?.AddTag(1819726244), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] 添加Tag能够左跳");
-                break;
-            case "Right":
-                this.Lie?.AddTag(-1158672660), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] 添加Tag能够右跳");
-                break;
-            case "Jump":
-                this.Lie?.AddTag(11899082), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] 添加Tag能够前跳")
+                this.u_g(11899082, i, "Trigger 滑轨.能够前跳")
         }
     }
     Jou(t, i, e)
     {
         var s = e.GetSplineLength();
-        if (s < t + i) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] 切换轨道目标点离终点小于一个起跳距离", ["speed";
+        if (s < t + i) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] 切换轨道目标点离终点小于一个起跳距离", ["Id";
+this.wDe], ["speed";
 this.Ab1.Speed], ["offsetDist", t], ["splineLength", s]), !1;
         this.Tz.FromUeVector(e.D_GetLocationAtDistanceAlongSpline(t, 1));
         this.fHo.FromUeVector(e.D_GetDirectionAtDistanceAlongSpline(t, 1));
         s = Math.min(this.Ab1.Spline.GetSplineLength(), i + this.Ab1.LastDistance);
-        return this.Ab1.Spline.GetLocationAtDistanceAlongSpline(s, 1; this.pHo), GlobalData_1.GlobalData.IsPlayInEditor && this.Uj1.DebugDraw && (this.Fih(this.pHo.ToUeVector(), ColorUtils_1.ColorUtils.LinearYellow); this.Fih(this.Tz.ToUeVector(), ColorUtils_1.ColorUtils.LinearCyan));
+        return this.Ab1.Spline.GetLocationAtDistanceAlongSpline(s, 1; this.pHo), CharacterRailSlideController_1.CharacterRailSlideController.DebugDrawSphere(this.Uj1.DebugDraw; this.pHo, ColorUtils_1.ColorUtils.LinearYellow), CharacterRailSlideController_1.CharacterRailSlideController.DebugDrawSphere(this.Uj1.DebugDraw; this.Tz, ColorUtils_1.ColorUtils.LinearCyan);
         this.Tz.SubtractionEqual(this.pHo), 0 < this.Tz.DotProduct(this.fHo)
-    }
-    enu(t, i, e, s, h, a, o)
-    {
-        var r = Vector_1.Vector.PointPlaneDist(a, h; this.Hte.ActorGravityDirectProxy);
-        l = Math.max(r; this.Hte.ScaledHalfHeight);
-        n = i * GRAVITY_ACCELERATION_RECIPROCAL;
-        n = (Math.sqrt(n * n + 2 * l * GRAVITY_ACCELERATION_RECIPROCAL) - n) * t;
-        let _ = Math.max(MIN_ENTER_RAIL_DISTANCE, n) + e;
-        return (_ = 0 === e && (o = Vector_1.Vector.PointPlaneDist(h, a, o)) < 0 ? Math.max(_ + o, 1) : _) >= s && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 42, "[RailSlide] 进入轨道的点是最末尾的点", ["ActorLocation", h], ["ClosestPoint", a], ["HEIGHT_LIMIT", HEIGHT_LIMIT]); _ = s - 1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] 进入轨道平抛参数", ["height", l], ["planeDist", r], ["startDist", e], ["enterDist", _], ["horizontalDist", n], ["Velocity";
-this.Hte.ActorVelocityProxy.Size()], ["EnterSpeed", t], ["VerticalSpeed", i]), [_, n]
     }
     Nb1(t, i)
     {
         this.Lz.DeepCopy(this.Hte.ActorLocationProxy), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte; this.Lz, -this.Hte.ScaledHalfHeight);
         var e = new SplineCurve_1.InterpCurvePointVector(5);
-        s = (e.InVal = 0, e.OutVal.DeepCopy(this.Lz), t.D_FindInputKeyClosestToWorldLocationInGravity(this.Lz.ToUeVector(); this.Hte.ActorGravityDirectProxy.ToUeVectorOld(), HEIGHT_LIMIT));
-        this.pHo.FromUeVector(t.D_GetLocationAtSplineInputKey(s, 1));
-        this.Tz.FromUeVector(t.D_GetDirectionAtSplineInputKey(s, 1));
-        this.Tz.Normalize();
-        let h = this.Uj1.StartJumpSpeed;
-        var a = this.Hte.ActorVelocityProxy.IsNearlyZero();
-        o = (this.fHo.DeepCopy(this.Hte.ActorVelocityProxy); this.fHo.DotProduct(this.Tz));
-        o = (0 < o && !a && (h = o); this.fHo.DotProduct(this.Hte.ActorGravityDirectProxy));
-        let r = 0;
-        0 < o && !a && (r = o);
-        var a = Math.sqrt(h * h + r * r);
-        o = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] 进入平抛轨道", ["EnterSpeed", h], ["VerticalSpeed", r], ["nearestInput", s], ["ActorLocation";
+        s = (e.InVal = 0, e.OutVal.DeepCopy(this.Lz), t.D_FindInputKeyClosestToWorldLocationInGravity(this.Lz.ToUeVector(); this.Hte.ActorGravityDirectProxy.ToUeVectorOld(), HEIGHT_LIMIT)), [h, a, r] = (this.pHo.FromUeVector(t.D_GetLocationAtSplineInputKey(s, 1)); this.Tz.FromUeVector(t.D_GetDirectionAtSplineInputKey(s, 1)); this.Tz.Normalize(), CharacterRailSlideController_1.CharacterRailSlideController.DecomposeVelocity(this.Hte.ActorVelocityProxy; this.Tz; this.Hte.ActorGravityDirectProxy; this.Uj1.StartJumpSpeed));
+        s = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] 进入平抛轨道", ["Id";
+this.wDe], ["EnterSpeed", h], ["VerticalSpeed", a], ["nearestInput", s], ["ActorLocation";
 this.Hte.ActorLocation], ["ClosestPoint";
-this.pHo], ["HEIGHT_LIMIT", HEIGHT_LIMIT]); t.GetDistanceAlongSplineAtSplineInputKey(s)), [s, o] = this.enu(h, r, o; t.GetSplineLength(); this.Lz; this.pHo; this.Tz);
-        l = (this.Lz.FromUeVector(t.D_GetLocationAtDistanceAlongSpline(s, 1)), new SplineCurve_1.InterpCurvePointVector(5));
-        t = (l.InVal = 1, l.OutVal.DeepCopy(this.Lz); this.Lz.FromUeVector(t.D_GetDirectionAtDistanceAlongSpline(s, 1)); this.Lz.Normalize(), i.DeepCopy(this.Lz); this.Lz.DeepCopy(this.Hte.ActorForwardProxy); this.Lz.Normalize(); this.Lz.MultiplyEqual(Math.max(1, o)), e.ArriveTangent.DeepCopy(this.Lz), e.LeaveTangent.DeepCopy(this.Lz), new SplineCurve_1.SplineCurve);
-        return t.InitPoints([e, l]), GlobalData_1.GlobalData.IsPlayInEditor && this.Uj1.DebugDraw && this.$b1(t), [t, s, a]
-    }
-    Zou(t, i, e, s, h, a; o = !1)
-    {
-        var r = this.Uj1.JumpAcceleration;
-        l = this.Uj1.TargetSpeedForJump;
-        n = Math.abs((l - i) / r);
-        _ = this.Uj1.JumpBlendTime * MS_TO_SECOUND;
-        let d = 0;
-        S = t;
-        return _ < n ? a && (d = i * _ + r * _ * _ * .5, S += d) : a && (d = i * n + r * n * n * .5 + l * (_ - n), S += d), S += l * this.Uj1.AllTimeForJump * MS_TO_SECOUND * this.Uj1.BaseJumpDistanceRate;
-        0 === t && (a = Vector_1.Vector.PointPlaneDist(e, s, h), o || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] GetOffsetRailDistance", ["horizontal", a], ["offsetDist", S], ["loc", e], ["nearest", s]), a < 0) && (S += a), o || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] GetOffsetRailDistance", ["s", d], ["v0", i], ["v1", l], ["t0", _], ["t1", n], ["a0", r]), [Math.max(MIN_ENTER_RAIL_DISTANCE, S), d]
+this.pHo], ["HEIGHT_LIMIT", HEIGHT_LIMIT]); t.GetDistanceAlongSplineAtSplineInputKey(s)), [h, a] = CharacterRailSlideController_1.CharacterRailSlideController.CalcEnterRailDistance(h, a, s; t.GetSplineLength(); this.Lz; this.pHo; this.Tz; this.Hte.ActorGravityDirectProxy; this.Hte.ScaledHalfHeight);
+        s = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] 进入轨道平抛参数", ["Id";
+this.wDe], ["startDist", s], ["enterDist", h], ["horizontalDist", a]); this.Lz.FromUeVector(t.D_GetLocationAtDistanceAlongSpline(h, 1)), new SplineCurve_1.InterpCurvePointVector(5));
+        t = (s.InVal = 1, s.OutVal.DeepCopy(this.Lz); this.Lz.FromUeVector(t.D_GetDirectionAtDistanceAlongSpline(h, 1)); this.Lz.Normalize(), i.DeepCopy(this.Lz); this.Lz.DeepCopy(this.Hte.ActorForwardProxy); this.Lz.Normalize(); this.Lz.MultiplyEqual(Math.max(1, a)), CharacterRailSlideController_1.CharacterRailSlideController.BuildTwoPointSplineCurve(e.OutVal, s.OutVal; this.Lz));
+        return CharacterRailSlideController_1.CharacterRailSlideController.DebugDrawCurve(this.Uj1.DebugDraw, t; this.Lz, ColorUtils_1.ColorUtils.LinearYellow), [t, h, r]
     }
     Vb1(t, i, e; s = !1)
     {
         this.Tz.DeepCopy(this.Hte.ActorLocationProxy), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte; this.Tz, -this.Hte.ScaledHalfHeight);
         var h = new SplineCurve_1.InterpCurvePointVector(0);
         a = (h.InVal = 0, h.OutVal.DeepCopy(this.Tz), t.D_FindInputKeyClosestToWorldLocationInGravity(this.Tz.ToUeVector(); this.Hte.ActorGravityDirectProxy.ToUeVectorOld(), HEIGHT_LIMIT));
-        o = t.GetDistanceAlongSplineAtSplineInputKey(a);
+        r = t.GetDistanceAlongSplineAtSplineInputKey(a);
         a = (this.Lz.FromUeVector(t.D_GetLocationAtSplineInputKey(a, 1)); this.fHo.FromUeVector(t.D_GetDirectionAtSplineInputKey(a, 1)), Vector_1.Vector.Dist(this.Lz; this.Tz));
-        r = t.GetSplineLength();
-        let l = this.Zou(o, i; this.Tz; this.Lz; this.fHo, !1, s)[0];
-        l >= r && (s || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 42, "[RailSlide] 进入轨道的点是最末尾的点", ["ActorLocation";
+        o = t.GetSplineLength(), [l] = CharacterRailSlideController_1.CharacterRailSlideController.CalcJumpOffsetWithCorrection(r, i; this.Uj1; this.Tz; this.Lz; this.fHo, !1, o);
+        o = (!s && o - 1 <= l && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 43, "[RailSlide] 进入轨道的点是最末尾的点", ["Id";
+this.wDe], ["ActorLocation";
 this.Hte.ActorLocation], ["ClosestPoint";
-this.Lz], ["HEIGHT_LIMIT", HEIGHT_LIMIT]); l = r - 1);
-        var r = Vector_1.Vector.PointPlaneDist(this.Tz; this.Lz; this.Hte.ActorGravityDirectProxy);
+this.Lz], ["HEIGHT_LIMIT", HEIGHT_LIMIT]), Vector_1.Vector.PointPlaneDist(this.Tz; this.Lz; this.Hte.ActorGravityDirectProxy));
         n = (this.Lz.FromUeVector(t.D_GetLocationAtDistanceAlongSpline(l, 1)), new SplineCurve_1.InterpCurvePointVector(5));
-        t = (n.InVal = 1, GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte; this.Lz, -r), n.OutVal.DeepCopy(this.Lz); this.Tz.FromUeVector(t.D_GetDirectionAtDistanceAlongSpline(l, 1)); this.Tz.Normalize(), e.DeepCopy(this.Tz), s || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] 进入轨道抛物线参数", ["Speed", i], ["startDist", o], ["dist", a], ["offsetDist", l], ["height", r]), new SplineCurve_1.SplineCurve);
-        e = (t.InitPoints([h, n]), GlobalData_1.GlobalData.IsPlayInEditor && this.Uj1.DebugDraw && this.$b1(t), r);
-        i = Math.log10(Math.max(1, Math.min(this.Uj1.MaxJumpDistance, a) * CENTIMETER_TO_METER)) * this.Uj1.MaxJumpHeight + this.Uj1.BaseJumpHeight + (0 < r ? r : 0);
-        o = t.GetSplineLength();
-        h = o;
-        n = Math.sqrt(i * (i - e));
-        a = 2 * (i + n) / h;
-        r = -1 * (2 * i + 2 * n - e) / h / h;
-        n = this.Uj1.AllTimeForJump * MS_TO_SECOUND;
-        return s || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] 进入抛物线轨道", ["h0", e], ["h1", i], ["d", h], ["a", r], ["b", a], ["splineLen", o], ["AllTime", n]), [t, l,
-        {
-            Length: o,
-            Height0: e,
-            AllTime: n,
-            ProjectileA: r,
-            ProjectileB: a
-        }]
+        t = (n.InVal = 1, GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte; this.Lz, -o), n.OutVal.DeepCopy(this.Lz); this.Tz.FromUeVector(t.D_GetDirectionAtDistanceAlongSpline(l, 1)); this.Tz.Normalize(), e.DeepCopy(this.Tz), s || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] 进入轨道抛物线参数", ["Id";
+this.wDe], ["Speed", i], ["startDist", r], ["dist", a], ["offsetDist", l], ["height", o]), CharacterRailSlideController_1.CharacterRailSlideController.BuildTwoPointSplineCurve(h.OutVal, n.OutVal));
+        e = t.GetSplineLength();
+        i = CharacterRailSlideController_1.CharacterRailSlideController.CalcParabolicCoefficients(o, a, e; this.Uj1);
+        return s || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] 进入抛物线轨道", ["Id";
+this.wDe], ["h0", o], ["splineLen", e], ["a", i.ProjectileA], ["b", i.ProjectileB], ["AllTime", i.AllTime]), CharacterRailSlideController_1.CharacterRailSlideController.DebugDrawCurve(this.Uj1.DebugDraw, t; this.Lz, ColorUtils_1.ColorUtils.LinearYellow), [t, l, i]
     }
     PPg(t)
     {
@@ -582,30 +699,32 @@ this.Lz], ["HEIGHT_LIMIT", HEIGHT_LIMIT]); l = r - 1);
         i = (GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte; this.Lz, t); this.Tz.DeepCopy(this.Hte.ActorLocationProxy), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte; this.Tz, -t), new SplineCurve_1.InterpCurvePointVector(0));
         e = (i.InVal = 0, i.OutVal.DeepCopy(this.Tz), Vector_1.Vector.PointPlaneDist(this.Tz; this.Lz; this.Hte.ActorGravityDirectProxy));
         s = new SplineCurve_1.InterpCurvePointVector(5);
-        h = (s.InVal = 1, GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte; this.Lz, -e), s.OutVal.DeepCopy(this.Lz), new SplineCurve_1.SplineCurve);
-        i = (h.InitPoints([i, s]), GlobalData_1.GlobalData.IsPlayInEditor && this.Uj1.DebugDraw && this.$b1(h), Vector_1.Vector.Dist(this.Lz; this.Tz));
-        s = e;
-        i = Math.log10(Math.max(1, Math.min(this.Uj1.MaxJumpDistance, i) * CENTIMETER_TO_METER)) * this.Uj1.MaxJumpHeight + this.Uj1.BaseJumpHeight + (0 < e ? e : 0) - t;
-        e = h.GetSplineLength();
-        t = e;
-        a = Math.sqrt(i * (i - s));
-        o = 2 * (i + a) / t;
-        a = -1 * (2 * i + 2 * a - s) / t / t;
-        r = this.Uj1.AllTimeForJump * MS_TO_SECOUND;
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] 进入抛物线轨道", ["h0", s], ["h1", i], ["d", t], ["a", a], ["b", o], ["splineLen", e], ["AllTime", r]), [h, 0,
-        {
-            Length: e,
-            Height0: s,
-            AllTime: r,
-            ProjectileA: a,
-            ProjectileB: o
-        }]
+        i = (s.InVal = 1, GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte; this.Lz, -e), s.OutVal.DeepCopy(this.Lz), CharacterRailSlideController_1.CharacterRailSlideController.BuildTwoPointSplineCurve(i.OutVal, s.OutVal));
+        s = Vector_1.Vector.Dist(this.Lz; this.Tz);
+        h = i.GetSplineLength();
+        s = CharacterRailSlideController_1.CharacterRailSlideController.CalcParabolicCoefficients(e, s, h; this.Uj1, t);
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] 进入抛物线轨道", ["Id";
+this.wDe], ["h0", e], ["splineLen", h], ["a", s.ProjectileA], ["b", s.ProjectileB], ["AllTime", s.AllTime]), CharacterRailSlideController_1.CharacterRailSlideController.DebugDrawCurve(this.Uj1.DebugDraw, i; this.Lz, ColorUtils_1.ColorUtils.LinearYellow), [i, 0, s]
     }
-    Db1(t)
+    Db1(i)
     {
-        var i, e, s, h;
-        this.Hb1(this.Ab1);
-        this.Ab1 ? (this.qb1(); e = (i = this.Ab1).GetRate(t); s = i.Spline.GetSplineLength() * e, i.Spline.GetTransformAtDistanceAlongSpline(s, 1; this.Z_e); this.kj1(s); h = this.Z_e.GetLocation(); this.Lz.DeepCopy(h); this.Lz.SubtractionEqual(this.Hte.ActorLocationProxy); this.Lz.SizeSquared() < 1 || (GlobalData_1.GlobalData.IsPlayInEditor && this.Uj1.DebugDraw && !this.Uj1.DebugDraw && this.Fih(h.ToUeVector(), ColorUtils_1.ColorUtils.LinearWhite); this.az.FromUeQuat(this.Z_e.GetRotation()); this.Gue.DeepCopy(this.az.Rotator()); this.A91(this.az); this.P91(t; this.Lz; this.az, s), i.Spline.GetDirectionAtDistanceAlongSpline(s, 1; this.Tz); this.Tz.IsNearlyZero() || this.Oj1(t; this.Tz; this.Lz.Size()); this.Hte.AddActorWorldOffset(this.Lz.ToUeVector(), "MoveToTargetAlongSpline沿样条移动.AddActorWorldOffset", !0), e < 1 && !this.Tz.IsNearlyZero() && !this.Gue.IsNearlyZero() && this.x91(this.Gue); this.Hte.ResetAllCachedTime(), GlobalData_1.GlobalData.IsPlayInEditor && this.Uj1.DebugDraw && !this.Uj1.DebugDraw && (this.Lz.AdditionEqual(this.Hte.ActorLocationProxy); this.Fih(this.Lz.ToUeVector(), ColorUtils_1.ColorUtils.LinearWhite)))) : this.SetExitSplineRailSlide("MoveToTargetAlongSpline 结束轨道滑行", !1)
+        if (this.Hb1(this.Ab1); this.Ab1)
+        {
+            if (this.qb1(), !this.Lie?.HasTag(2012796229))
+            {
+                var e = this.Ab1;
+                s = e.Spline.GetSplineLength();
+                let t = 0;
+                this.sey && 0 === e.Params?.RailType && (a = e.LastDistance + e.Speed * i * MS_TO_SECOUND; h = CharacterRailSlideController_1.CharacterRailSlideController.GetRailSlideFollowerDist(this.wDe, e.Params.RailId, a, s, i); t = h - a);
+                var h = e.GetRate(i, !0, t);
+                a = s * h;
+                s = (e.Spline.GetTransformAtDistanceAlongSpline(a, 1; this.Z_e); this.kj1(a); this.Z_e.GetLocation());
+                this.Lz.DeepCopy(s);
+                this.Lz.SubtractionEqual(this.Hte.ActorLocationProxy);
+                this.Lz.SizeSquared() < 1 || (this.az.FromUeQuat(this.Z_e.GetRotation()); this.Gue.DeepCopy(this.az.Rotator()); this.A91(this.az); this.P91(i; this.Lz; this.az, a), e.Spline.GetDirectionAtDistanceAlongSpline(a, 1; this.Tz); this.Tz.IsNearlyZero() || this.Oj1(i; this.Tz; this.Lz.Size()); this.Hte.AddActorWorldOffset(this.Lz.ToUeVector(), "MoveToTargetAlongSpline沿样条移动.AddActorWorldOffset", !0), h < 1 && !this.Tz.IsNearlyZero() && !this.Gue.IsNearlyZero() && this.x91(this.Gue); this.Hte.ResetAllCachedTime())
+            }
+        }
+        else this.SetExitSplineRailSlide("MoveToTargetAlongSpline 结束轨道滑行", !1)
     }
     P91(t, i, e, s)
     {
@@ -614,6 +733,9 @@ this.Lz], ["HEIGHT_LIMIT", HEIGHT_LIMIT]); l = r - 1);
         {
             case 4:
                 this.JPp(t, s);
+                break;
+            case 5:
+                this.mey(t, s);
                 break;
             case 1:
                 h.UpdateRotatorSpeed(this.Hte.ActorRotationProxy; this.Gue);
@@ -630,10 +752,54 @@ this.Lz], ["HEIGHT_LIMIT", HEIGHT_LIMIT]); l = r - 1);
     }
     x91(t)
     {
+        this.Uj1.DisableGravityLean ? this.Hfy(t) : this.Uj1.DisablePitchLean ? this.jfy(t) : this.$fy(t)
+    }
+    Hfy(t)
+    {
         var i = this.Ab1;
         switch (i.Params.JumpType)
         {
             case 4:
+            case 5:
+            case 0:
+            case 1:
+            case 3:
+                t.Quaternion(this.az);
+                this.az.RotateVector(Vector_1.Vector.ForwardVectorProxy; this.fHo), Vector_1.Vector.VectorPlaneProject(this.fHo; this.Hte.ActorGravityDirectProxy; this.pHo);
+                this.pHo.IsNearlyZero() || (this.pHo.Normalize(); this.fHo.DeepCopy(this.Hte.ActorGravityDirectProxy); this.fHo.UnaryNegation(this.fHo), MathUtils_1.MathUtils.LookRotationForwardFirst(this.pHo; this.fHo; this.EPn); this.Hte.SetActorRotation(this.EPn.ToUeRotator(), "RailSlide.DisableGravityLean", !1));
+                break;
+            case 2:
+                var e = i.Params;
+                e.RotatorFixedDirection && !e.RotatorFixedDirection.IsNearlyZero() && (Vector_1.Vector.VectorPlaneProject(e.RotatorFixedDirection; this.Hte.ActorGravityDirectProxy; this.pHo); this.pHo.IsNearlyZero() || (this.pHo.Normalize(); this.fHo.DeepCopy(this.Hte.ActorGravityDirectProxy); this.fHo.UnaryNegation(this.fHo), MathUtils_1.MathUtils.LookRotationForwardFirst(this.pHo; this.fHo; this.EPn); this.Hte.SetActorRotation(this.EPn.ToUeRotator(), "RailSlide.RotatorFixedDirection.NoGravLean", !1)))
+        }
+    }
+    jfy(t)
+    {
+        var i = this.Ab1;
+        switch (i.Params.JumpType)
+        {
+            case 4:
+            case 5:
+            case 0:
+            case 1:
+            case 3:
+                t.Quaternion(this.az);
+                this.az.RotateVector(Vector_1.Vector.ForwardVectorProxy; this.fHo);
+                this.az.RotateVector(Vector_1.Vector.UpVectorProxy; this.vHo), Vector_1.Vector.VectorPlaneProject(this.fHo; this.Hte.ActorGravityDirectProxy; this.pHo);
+                this.pHo.IsNearlyZero() || (this.pHo.Normalize(), MathUtils_1.MathUtils.LookRotationForwardFirst(this.pHo; this.vHo; this.EPn); this.Hte.SetActorRotation(this.EPn.ToUeRotator(), "RailSlide.DisablePitchLean", !1));
+                break;
+            case 2:
+                var e = i.Params;
+                e.RotatorFixedDirection && !e.RotatorFixedDirection.IsNearlyZero() && (t.Quaternion(this.az); this.az.RotateVector(Vector_1.Vector.UpVectorProxy; this.vHo), Vector_1.Vector.VectorPlaneProject(e.RotatorFixedDirection; this.Hte.ActorGravityDirectProxy; this.pHo); this.pHo.IsNearlyZero() || (this.pHo.Normalize(), MathUtils_1.MathUtils.LookRotationForwardFirst(this.pHo; this.vHo; this.EPn); this.Hte.SetActorRotation(this.EPn.ToUeRotator(), "RailSlide.RotatorFixedDirection.NoPitchLean", !1)))
+        }
+    }
+    $fy(t)
+    {
+        var i = this.Ab1;
+        switch (i.Params.JumpType)
+        {
+            case 4:
+            case 5:
             case 0:
             case 1:
             case 3:
@@ -648,7 +814,8 @@ this.Lz], ["HEIGHT_LIMIT", HEIGHT_LIMIT]); l = r - 1);
     {
         var e = this.Ab1;
         this.Tz.DeepCopy(Vector_1.Vector.UpVectorProxy);
-        this.Tz.MultiplyEqual(this.Hte.ScaledHalfHeight), e.UpdateRotatorSpeed(this.Hte.ActorRotationProxy; this.Gue), i.RotateVector(this.Tz; this.Tz);
+        this.Tz.MultiplyEqual(this.Hte.ScaledHalfHeight), e.UpdateRotatorSpeed(this.Hte.ActorRotationProxy; this.Gue);
+        this.Uj1.DisableGravityLean || this.Uj1.DisablePitchLean || i.RotateVector(this.Tz; this.Tz);
         this.zPp.RotateVector(this.Tz; this.Tz), t.AdditionEqual(this.Tz)
     }
     eAp(t, i, e)
@@ -659,25 +826,24 @@ this.Lz], ["HEIGHT_LIMIT", HEIGHT_LIMIT]); l = r - 1);
         this.Tz.UnaryNegation(this.Tz), Vector_1.Vector.CrossProduct(this.Tz; this.vHo; this.fHo), Vector_1.Vector.VectorPlaneProject(this.vHo; this.fHo; this.pHo), MathUtils_1.MathUtils.LookRotationForwardFirst(this.pHo; this.Tz; this.EPn), s.UpdateRotatorSpeed(this.Hte.ActorRotationProxy; this.EPn), MathUtils_1.MathUtils.RotatorInterpConstantTo(this.Hte.ActorRotationProxy; this.EPn, t; this.Ab1.RotatorSpeed; this.Gue);
         this.Tz.DeepCopy(Vector_1.Vector.UpVectorProxy);
         this.Tz.MultiplyEqual(this.Hte.ScaledHalfHeight);
-        this.Gue.Quaternion(this.az);
-        this.az.RotateVector(this.Tz; this.Tz);
+        this.Uj1.DisableGravityLean || this.Uj1.DisablePitchLean || (this.Gue.Quaternion(this.az); this.az.RotateVector(this.Tz; this.Tz));
         this.zPp.RotateVector(this.Tz; this.Tz), i.AdditionEqual(this.Tz)
     }
     tAp(t, i)
     {
         var e = this.Ab1;
         s = e.Params;
-        s.RotatorFixedDirection && !s.RotatorFixedDirection.IsNearlyZero() && (this.Tz.DeepCopy(this.Hte.ActorGravityDirectProxy); this.Tz.UnaryNegation(this.Tz), MathUtils_1.MathUtils.LookRotationForwardFirst(s.RotatorFixedDirection; this.Tz; this.EPn), e.UpdateRotatorSpeed(this.Hte.ActorRotationProxy; this.EPn), MathUtils_1.MathUtils.RotatorInterpConstantTo(this.Hte.ActorRotationProxy; this.EPn, t; this.Ab1.RotatorSpeed; this.Gue); this.Tz.DeepCopy(Vector_1.Vector.UpVectorProxy); this.Tz.MultiplyEqual(this.Hte.ScaledHalfHeight); this.Gue.Quaternion(this.az); this.az.RotateVector(this.Tz; this.Tz); this.zPp.RotateVector(this.Tz; this.Tz), (s = this.Ab1.GetHeightOffset()) && GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte; this.Tz, s), i.AdditionEqual(this.Tz))
+        s.RotatorFixedDirection && !s.RotatorFixedDirection.IsNearlyZero() && (this.Tz.DeepCopy(this.Hte.ActorGravityDirectProxy); this.Tz.UnaryNegation(this.Tz), MathUtils_1.MathUtils.LookRotationForwardFirst(s.RotatorFixedDirection; this.Tz; this.EPn), e.UpdateRotatorSpeed(this.Hte.ActorRotationProxy; this.EPn), MathUtils_1.MathUtils.RotatorInterpConstantTo(this.Hte.ActorRotationProxy; this.EPn, t; this.Ab1.RotatorSpeed; this.Gue); this.Tz.DeepCopy(Vector_1.Vector.UpVectorProxy); this.Tz.MultiplyEqual(this.Hte.ScaledHalfHeight); this.Uj1.DisableGravityLean || this.Uj1.DisablePitchLean || (this.Gue.Quaternion(this.az); this.az.RotateVector(this.Tz; this.Tz)); this.zPp.RotateVector(this.Tz; this.Tz), (s = this.Ab1.GetHeightOffset()) && GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte; this.Tz, s), i.AdditionEqual(this.Tz))
     }
     JPp(t, i)
     {
-        0 === this.Ab1.Params?.RailType && this.Uj1?.IsControlState && this.Uj1.ControlData && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] AddSwordOffset", ["OffsetLoc";
-this.Lz], ["Rot";
-this.Gue], ["ActorTransform";
-this.Hte?.ActorTransform]); this.Uj1.ControlData.UpdateRadiusAndAngle(this.Ab1.Spline, i); this.Uj1.ControlData.UpdateSplineLocation(this.Z_e; this.zPp); i = ModelManager_1.ModelManager.InputModel?.GetAxisValues()?.get(InputEnums_1.EInputAxis.MoveRight) ?? 0; this.Uj1.ControlData.CalculateLocation(t, i; this.fHo; this.EPn); this.fHo.IsZero() || this.Lz.AdditionEqual(this.fHo); this.Gue.DeepCopy(this.EPn), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Movement", 42, "[RailSlide] AddSwordOffset", ["ResultOffsetLoc";
-this.Lz], ["ResultRot";
-this.Gue], ["ActorTransform";
-this.Hte?.ActorTransform])
+        0 === this.Ab1.Params?.RailType && this.Uj1?.IsControlState && this.Uj1.ControlData && (this.Uj1.ControlData.UpdateRadiusAndAngle(this.Ab1.Spline, i); this.Uj1.ControlData.UpdateSplineLocation(this.Z_e; this.zPp); i = (ModelManager_1.ModelManager.InputModel?.GetAxisValues())?.get(InputEnums_1.EInputAxis.MoveRight); this.Uj1.ControlData.CalculateLocation(t, i ?? 0; this.fHo; this.EPn); this.fHo.IsZero() || this.Lz.AdditionEqual(this.fHo); this.Gue.DeepCopy(this.EPn))
+    }
+    mey(t, i)
+    {
+        var e, s;
+        0 === this.Ab1.Params?.RailType && this.Uj1?.IsControlState && this.Uj1.ControlData && ((e = this.Uj1.ControlData).UpdateRadiusAndAngle(this.Ab1.Spline, i), e.UpdateSplineLocation(this.Z_e; this.zPp), e.Radius < MIN_EFFECTIVE_RADIUS || (i = e.Rad; s = this.Ab1.Params.RailId; e.Rad = CharacterRailSlideController_1.CharacterRailSlideController.GetFollowerTargetRad(this.wDe, s, i, e.Radius, t; e.GetLimitLinearVelocity()); s = t * MS_TO_SECOUND; e.AngularVelocity = 0 < s ? (e.Rad - i) / s : 0, GlobalData_1.GlobalData.IsPlayInEditor && this.Uj1?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] FollowerOffset", ["Id";
+this.wDe], ["delta", t], ["Rad", e.Rad], ["Radius", e.Radius]), CharacterRailSlideController_1.CharacterRailSlideController.CalcCircularArcOffset(e; this.fHo; this.EPn; this.pHo); this.fHo.IsZero() || this.Lz.AdditionEqual(this.fHo); this.Gue.DeepCopy(this.EPn)))
     }
     A91(t)
     {
@@ -697,13 +863,15 @@ this.Hte?.ActorTransform])
                 s = e ? this.Uj1.FreeJumpParams : this.Uj1.SideJumpParams;
                 i = i || this.Ab1.Params.DefaultNextRailId;
                 h = (this.Ab1.EndDistance - t) / this.Ab1.Speed * SECOUND_TO_MS;
-                !this.Ab1.InAir && h < s.JumpBlendTime && i && (this.Ab1.SetChangeJumpState(); this.Uj1.SetCurrentFreeJump(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[RailSlide] 提前切换起跳状态", ["remainingTime", h], ["JumpBlendTime", s.JumpBlendTime], ["cd";
+                !this.Ab1.InAir && h < s.JumpBlendTime && i && (this.Ab1.SetChangeJumpState(); this.Uj1.SetCurrentFreeJump(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] 提前切换起跳状态", ["Id";
+this.wDe], ["remainingTime", h], ["JumpBlendTime", s.JumpBlendTime], ["cd";
 this.Uj1.ChangeRailCooldownTime]); this.mCu(); this.xb1 = this.Uj1.ChangeRailCooldownTime);
                 break;
             case 2:
                 i = this.Ab1.Params;
                 e = (i.AllTime - i.JumpTime) * SECOUND_TO_MS;
-                this.Uj1.LandBlendTime && this.Ab1.InAir && e < this.Uj1.LandBlendTime && (this.Ab1.InAir = !1, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("AI", 42, "[RailSlide] 提前切换抛物线落地状态", ["remainingTime", e], ["JumpBlendTime";
+                this.Uj1.LandBlendTime && this.Ab1.InAir && e < this.Uj1.LandBlendTime && (this.Ab1.InAir = !1, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Movement", 43, "[RailSlide] 提前切换抛物线落地状态", ["Id";
+this.wDe], ["remainingTime", e], ["JumpBlendTime";
 this.Uj1.LandBlendTime]);
                 break;
             case 3:
@@ -711,20 +879,40 @@ this.Uj1.LandBlendTime]);
                 break;
             case 1:
                 h = (this.Ab1.EndDistance - t) / this.Ab1.Speed * SECOUND_TO_MS;
-                this.Uj1.LandBlendTime && this.Ab1.InAir && h < this.Uj1.LandBlendTime && (this.Ab1.InAir = !1, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("AI", 42, "[RailSlide] 提前切换落地状态", ["remainingTime", h], ["JumpBlendTime";
+                this.Uj1.LandBlendTime && this.Ab1.InAir && h < this.Uj1.LandBlendTime && (this.Ab1.InAir = !1, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Movement", 43, "[RailSlide] 提前切换落地状态", ["Id";
+this.wDe], ["remainingTime", h], ["JumpBlendTime";
 this.Uj1.LandBlendTime])
         }
     }
     Oj1(t, i, e)
     {
-        var s, h, a, o;
-        2 === this.Ab1.Params.RailType || 3 === this.Ab1.Params.RailType ? this.Ab1.Speed = e / (t * MS_TO_SECOUND) : (e = this.Hte.MoveComp.GravityUp; e = Vector_1.Vector.DotProduct(i, e); s = Math.acos(MathUtils_1.MathUtils.Clamp(e, -1, 1)) * MathUtils_1.MathUtils.RadToDeg; h = Math.abs(s - 90); a = Math.min(h; this.Uj1.AccelerationAngle) / this.Uj1.AccelerationAngle; o = this.Ab1.GetAccelerationSpeed(h, e); e = this.Ab1.GetTargetSpeed(h, e); t = t * Math.min(Math.abs(o), Math.abs(e)) * MS_TO_SECOUND * (1 < h ? a : 1), Math.abs(this.Ab1.Speed - e) > t ? 0 < this.Ab1.Speed - e ? this.Ab1.Speed += -t : this.Ab1.Speed += t : this.Ab1.Speed = e, GlobalData_1.GlobalData.IsPlayInEditor && this.Uj1?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[RailSlide] DeltaSpeed", ["Speed";
-this.Ab1.Speed], ["factor", s], ["accSpeed", o], ["targetSpeed", e], ["deltaSpeed", t], ["moveVec", i]))
+        var s, h;
+        2 === this.Ab1.Params.RailType || 3 === this.Ab1.Params.RailType ? this.Ab1.Speed = e / (t * MS_TO_SECOUND) : (e = this.Hte.MoveComp.GravityUp, [e, h] = CharacterRailSlideController_1.CharacterRailSlideController.CalcSlopeAngle(i, e); s = this.Ab1.GetAccelerationSpeed(e, h); h = this.Ab1.GetTargetSpeed(e, h); this.Ab1.Speed = CharacterRailSlideController_1.CharacterRailSlideController.CalcSpeedStep(this.Ab1.Speed, h, s, t, e; this.Uj1.AccelerationAngle), GlobalData_1.GlobalData.IsPlayInEditor && this.Uj1?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] DeltaSpeed", ["Id";
+this.wDe], ["Speed";
+this.Ab1.Speed], ["angle", e], ["accSpeed", s], ["targetSpeed", h], ["moveVec", i]))
     }
     Gb1(t)
     {
         var t = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(t);
         if (t) return (0, IComponent_1.getComponent)(t.ComponentsData, "SlideRailComponent") || ((t = (0, IComponent_1.getComponent)(t.ComponentsData, "SlidePerformComponent")) && "SlopeSlide" === t.SlidePerformConfig.Type ? t : void 0)
+    }
+    Pdv(t)
+    {
+        this.Adv("[RailSlide] StartRailPathEffect reset", !0);
+        var i;
+        t = this.Gb1(t)?.RailSplineEntityId ?? t;
+        e = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(t);
+        e && (e = (0, IComponent_1.getComponent)(e.ComponentsData, "SplineComponent")) && e.Option.Type === IComponent_1.ESplineType.SwordRiderRail && (e = e.Option).PathEffect && (i = this.Udv(t)) && (this.bdv = GameSplineUtils_1.GameSplineUtils.GenerateGuideEffectWithSplineData(i, e.Points, e.PathEffect); this.bdv || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 106, "[RailSlide] 生成轨迹特效失败", ["Id";
+this.wDe], ["SplineEntityId", t]))
+    }
+    Adv(t, i)
+    {
+        this.bdv && (EffectSystem_1.EffectSystem.IsValid(this.bdv.EffectHandle) && EffectSystem_1.EffectSystem.StopEffectById(this.bdv.EffectHandle, t, i); this.bdv.SplineActor?.IsValid() && ActorSystem_1.ActorSystem.Put("CharacterRailSlideComponent.StopRailPathEffect"; this.bdv.SplineActor); this.bdv = void 0)
+    }
+    Udv(t)
+    {
+        t = ModelManager_1.ModelManager.GameSplineModel?.GetSplineActorBySplineId(t);
+        if (t?.IsValid()) return t.D_GetTransform()
     }
     Fb1(t)
     {
@@ -735,19 +923,24 @@ this.Ab1.Speed], ["factor", s], ["accSpeed", o], ["targetSpeed", e], ["deltaSpee
             var e = (0, IComponent_1.getComponent)(i.ComponentsData, "SplineComponent");
             if (e && e.Option.Points)
             {
-                if (!(e.Option.Points.length < 2)) return this.spu.set(t, [ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(t; this.Entity.Id, 1), i.Transform]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[RailSlide] LoadAndGetSplineAsset", ["SplineEntityId", t]);
+                if (!(e.Option.Points.length < 2)) return this.spu.set(t, [ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(t; this.Entity.Id, 1), i.Transform]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] LoadAndGetSplineAsset", ["Id";
+this.wDe], ["SplineEntityId", t]);
                 this.spu.get(t);
-                Log_1.Log.CheckError() && Log_1.Log.Error("AI", 42, "[RailSlide] 群组巡逻样条点数量小于2", ["SplineEntityId", t])
+                Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 43, "[RailSlide] 群组巡逻样条点数量小于2", ["Id";
+this.wDe], ["SplineEntityId", t])
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("AI", 42, "[RailSlide] 无法找到样条组件配置", ["SplineEntityId", t])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 43, "[RailSlide] 无法找到样条组件配置", ["Id";
+this.wDe], ["SplineEntityId", t])
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("AI", 42, "[RailSlide] 无法找到SplineEntityData", ["SplineEntityId", t])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 43, "[RailSlide] 无法找到SplineEntityData", ["Id";
+this.wDe], ["SplineEntityId", t])
     }
     apu(t)
     {
-        this.spu.has(t) && (this.spu.delete(t), ModelManager_1.ModelManager.GameSplineModel.ReleaseSpline(t; this.Entity.Id, 1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("AI", 42, "[RailSlide] ReleaseSplineAsset", ["SplineEntityId", t])
+        this.spu.has(t) && (this.spu.delete(t), ModelManager_1.ModelManager.GameSplineModel.ReleaseSpline(t; this.Entity.Id, 1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Movement", 43, "[RailSlide] ReleaseSplineAsset", ["Id";
+this.wDe], ["SplineEntityId", t])
     }
-    Tmv(t)
+    J0v(t)
     {
         var t = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(t);
         !t || !(t = (0, IComponent_1.getComponent)(t.ComponentsData, "SplineComponent")) || !t.Option.Points || t.Option.Points.length < 2 || t.Option.Type === IComponent_1.ESplineType.SwordRiderRail && this.Uj1?.SetControlState("Inner" === t.Option.WallType, t.Option.Points; this.Hte.ScaledHalfHeight)
@@ -762,56 +955,60 @@ this.Ab1.Speed], ["factor", s], ["accSpeed", o], ["targetSpeed", e], ["deltaSpee
         for (const i of ModelManager_1.ModelManager.WorldModel.ActorsToIgnoreSet) t.ActorsToIgnore.Add(i);
         return TraceElementCommon_1.TraceElementCommon.ShapeTrace(this.Hte.Actor.CapsuleComponent, t, PROFILE_KEY, PROFILE_KEY) ? t.HitResult : void 0
     }
-    $b1(t)
-    {
-        return
-    }
-    Fih(t, i; e = DEBUG_RADIUS; s = DEBUG_DURATION)
-    {
-        UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, t, e, DEBUG_SEGMENTS, i, s)
-    }
     Bj1(t)
     {
-        var i;
-        e = ResourceSystem_1.ResourceSystem.Load(t, UE.BP_RailSlideConfig_C);
-        if (e?.IsValid()) return i = this.Hte.CreatureData.GetPbDataId();
-        i = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(i);
-        this.heu = i === KATIXIYA_ROLE_ID;
-        i = new CharacterRailSlideDefine_1.RailSlideParams(e; this.heu);
-        this.RPg = i.SpecialAnimation;
-        this.c_g(i.LandAnimation, i.SpecialAnimation);
-        CharacterRailSlideComponent_1.DebugLog = i.DebugDraw, i;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 42, "获取滑轨参数DA失败", ["DaPath", t], ["PbDataId";
+        var i = ResourceSystem_1.ResourceSystem.Load(t, UE.BP_RailSlideConfig_C);
+        if (i?.IsValid()) return i = new CharacterRailSlideDefine_1.RailSlideParams(i; this.heu; this.wDe);
+        this.Cey(i), i;
+        Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 43, "[RailSlide] 获取滑轨参数DA失败", ["Id";
+this.wDe], ["DaPath", t], ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()])
     }
-    c_g(t, i)
+    Cey(t)
     {
-        this.u_g(-130985693, !t, "启用落地动画");
-        this.u_g(1166542113, !i, "启用定制动作")
+        t && (this.YFp = t.AnimationType; this.zFp = t.LandAnimation; this.w4p(!0); CharacterRailSlideComponent_1.DebugLog = t.DebugDraw)
+    }
+    w4p(t)
+    {
+        switch (t ? this.u_g(-130985693, !this.zFp, "启用落地动画") : this.u_g(-130985693, !t, "落地动画Tag移除"); this.YFp)
+        {
+            case 1:
+                this.u_g(1243964190, !t, "定制滑坡动画");
+                this.u_g(1166542113, !t, "启用定制动作");
+                break;
+            case 2:
+                this.u_g(-1208622587, !t, "御剑飞行动画")
+        }
     }
     _eu(t = !1)
     {
-        this.aeu && !this.RPg && (t ? this.leu && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] 移除滑轨移动特效Buff", ["Handle";
-this.leu], ["ID", keepRailSlideCue[this.heu ? 1 : 0]]); this.aeu.RemoveCueByHandle(this.leu); this.leu = 0) : (this.leu = this.aeu.AddCue(keepRailSlideCue[this.heu ? 1 : 0]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] 添加滑轨移动特效Buff", ["Handle";
-this.leu], ["ID", keepRailSlideCue[this.heu ? 1 : 0]])))
+        this.aeu && 0 === this.YFp && (t ? this.leu && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] 移除滑轨移动特效Buff", ["Id";
+this.wDe], ["Handle";
+this.leu], ["Id", keepRailSlideCue[this.heu ? 1 : 0]]); this.aeu.RemoveCueByHandle(this.leu); this.leu = 0) : (this.leu = this.aeu.AddCue(keepRailSlideCue[this.heu ? 1 : 0]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] 添加滑轨移动特效Buff", ["Id";
+this.wDe], ["Handle";
+this.leu], ["Id", keepRailSlideCue[this.heu ? 1 : 0]])))
     }
     ueu()
     {
-        this.aeu && !this.RPg && (this.aeu.AddCue(landRailSlideCue[this.heu ? 1 : 0],
+        this.aeu && 0 === this.YFp && (this.aeu.AddCue(landRailSlideCue[this.heu ? 1 : 0],
         {
             Instant: !0
-        }), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Movement", 42, "[RailSlide] 触发滑轨落地特效Buff", ["ID", landRailSlideCue[this.heu ? 1 : 0]])
+        }), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Movement", 43, "[RailSlide] 触发滑轨落地特效Buff", ["Id";
+this.wDe], ["Id", landRailSlideCue[this.heu ? 1 : 0]])
     }
     ceu()
     {
-        this.aeu && !this.RPg && (this.aeu.AddCue(leaveRailSlideCue[this.heu ? 1 : 0],
+        this.aeu && 0 === this.YFp && (this.aeu.AddCue(leaveRailSlideCue[this.heu ? 1 : 0],
         {
             Instant: !0
-        }), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Movement", 42, "[RailSlide] 触发离开滑轨特效Buff", ["ID", leaveRailSlideCue[this.heu ? 1 : 0]])
+        }), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Movement", 43, "[RailSlide] 触发离开滑轨特效Buff", ["Id";
+this.wDe], ["Id", leaveRailSlideCue[this.heu ? 1 : 0]])
     }
     u_g(t, i, e)
     {
-        i || this.Lie?.HasTag(t) ? i && this.Lie?.HasTag(t) && (this.Lie.RemoveTag(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Movement", 42, "[RailSlide] RemoveTag", ["context", e]) : (this.Lie.AddTag(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "[RailSlide] AddTag", ["context", e]))
+        i || this.Lie?.HasTag(t) ? i && this.Lie?.HasTag(t) && (this.Lie.RemoveTag(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Movement", 43, "[RailSlide] RemoveTag", ["Id";
+this.wDe], ["context", e]) : (this.Lie.AddTag(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] AddTag", ["Id";
+this.wDe], ["context", e]))
     }
 };
 CharacterRailSlideComponent.DebugLog = !1;

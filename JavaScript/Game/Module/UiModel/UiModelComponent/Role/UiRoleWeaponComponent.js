@@ -1,12 +1,12 @@
 "use strict";
-var __decorate = this && this.__decorate || function (e, t, i, o)
+var __decorate = this && this.__decorate || function (e, t, i, s)
 {
-    var s;
+    var o;
     n = arguments.length;
-    h = n < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, i) : o;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(e, t, i, o);
+    h = n < 3 ? t : null === s ? s = Object.getOwnPropertyDescriptor(t, i) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(e, t, i, s);
     else
-        for (var a = e.length - 1; 0 <= a; a--)(s = e[a]) && (h = (n < 3 ? s(h) : 3 < n ? s(t, i, h) : s(t, i)) || h);
+        for (var a = e.length - 1; 0 <= a; a--)(o = e[a]) && (h = (n < 3 ? o(h) : 3 < n ? o(t, i, h) : o(t, i)) || h);
     return 3 < n && h && Object.defineProperty(t, i, h), h
 };
 Object.defineProperty(exports, "__esModule",
@@ -61,14 +61,12 @@ let UiRoleWeaponComponent = class UiRoleWeaponComponent extends UiModelComponent
         this.OnAnsBegin = e =>
         {
             var t = e.Index;
-            0 <= t && t < this.s3m.length ? this.s3m[t] = !0 : Log_1.Log.CheckError() && Log_1.Log.Error("Weapon", 43, "武器Ans索引错误", ["index", t]);
-            this.ShowWeaponByIndex(t; e.ShowMaterialController), FNameUtil_1.FNameUtil.IsEmpty(e.HangSocketName) || this.fMl(t, e.HangSocketName), e.Transform && this.SetWeaponTransformByIndex(t, e.Transform)
+            t < 0 || t >= this.s3m.length || (this.s3m[t] = !0; this.ShowWeaponByIndex(t; e.ShowMaterialController), FNameUtil_1.FNameUtil.IsEmpty(e.HangSocketName) || this.fMl(t, e.HangSocketName), e.Transform && this.SetWeaponTransformByIndex(t, e.Transform))
         };
         this.OnAnsEnd = e =>
         {
             var t = e.Index;
-            0 <= t && t < this.s3m.length ? this.s3m[t] = !1 : Log_1.Log.CheckError() && Log_1.Log.Error("Weapon", 43, "武器Ans索引错误", ["index", t]);
-            this.HideWeaponByIndex(e.Index, e.HideEffect), FNameUtil_1.FNameUtil.IsEmpty(e.HangSocketName) || this.fMl(e.Index, void 0)
+            t < 0 || t >= this.s3m.length || (this.s3m[t] = !1; this.HideWeaponByIndex(e.Index, e.HideEffect), FNameUtil_1.FNameUtil.IsEmpty(e.HangSocketName)) || this.fMl(e.Index, void 0)
         }
     }
     OnInit()
@@ -96,10 +94,18 @@ let UiRoleWeaponComponent = class UiRoleWeaponComponent extends UiModelComponent
     {
         for (let e = 0; e < this.s3m.length; e++) this.s3m[e] && t ? this.ShowWeaponByIndex(e) : this.HideWeaponByIndex(e)
     }
+    Toy(t)
+    {
+        for (let e = this.IBr.length - 1; e >= t; e--) SkeletalObserverManager_1.SkeletalObserverManager.DestroySkeletalObserver(this.IBr[e]);
+        this.IBr.length = e;
+        this.DBr.length = e;
+        this.s3m.length = e
+    }
     Refresh()
     {
         var t = this.yBr.GetModels(this.nxl);
         this.TBr = t.length;
+        this.Toy(this.TBr);
         for (let e = this.IBr.length; e < this.TBr; e++)
         {
             var i = SkeletalObserverManager_1.SkeletalObserverManager.NewSkeletalObserver(2);
@@ -110,8 +116,8 @@ let UiRoleWeaponComponent = class UiRoleWeaponComponent extends UiModelComponent
         }
         for (let e = 0; e < this.TBr; e++)
         {
-            var o = this.IBr[e].Model;
-            o.CheckGetComponent(26)?.SetWeaponData(this.yBr), UiModelUtil_1.UiModelUtil.SetWeaponLevelMaterialBreachLevel(o; this.yBr.GetBreachLevel()), o.CheckGetComponent(2)?.LoadModelByModelId(t[e], !1, () =>
+            var s = this.IBr[e].Model;
+            s.CheckGetComponent(26)?.SetWeaponData(this.yBr), UiModelUtil_1.UiModelUtil.SetWeaponLevelMaterialBreachLevel(s; this.yBr.GetBreachLevel()), s.CheckGetComponent(2)?.LoadModelByModelId(t[e], !1, () =>
             {
                 this.Apm(e)
             })
@@ -120,7 +126,7 @@ let UiRoleWeaponComponent = class UiRoleWeaponComponent extends UiModelComponent
     Apm(e)
     {
         var t;
-        e < 0 || e >= this.IBr.length ? Log_1.Log.CheckError() && Log_1.Log.Error("Weapon", 43, "显示武器索引错误", ["weaponIndex", e]) : (t = this.DBr[e]; e = this.IBr[e].Model, UiModelUtil_1.UiModelUtil.SetVisible(e; 2 === t))
+        e < 0 || e >= this.IBr.length ? Log_1.Log.CheckError() && Log_1.Log.Error("Weapon", 44, "显示武器索引错误", ["weaponIndex", e]) : (t = this.DBr[e]; e = this.IBr[e].Model, UiModelUtil_1.UiModelUtil.SetVisible(e; 2 === t))
     }
     ShowAllWeapon(t = !1)
     {
@@ -136,13 +142,13 @@ let UiRoleWeaponComponent = class UiRoleWeaponComponent extends UiModelComponent
     }
     ShowWeaponByIndex(e; t = !1)
     {
-        var i, o;
-        e < 0 || e >= this.IBr.length ? Log_1.Log.CheckError() && Log_1.Log.Error("Weapon", 43, "显示武器索引错误", ["index", e]) : (o = (i = this.IBr[e].Model).CheckGetComponent(0); this.DBr[e] = 2, o?.GetVisible() || (o?.SetVisible(!0), t && UiModelUtil_1.UiModelUtil.SetRenderingMaterial(i, "ChangeWeaponMaterialController")))
+        var i, s;
+        e < 0 || e >= this.IBr.length ? Log_1.Log.CheckError() && Log_1.Log.Error("Weapon", 44, "显示武器索引错误", ["index", e]) : (s = (i = this.IBr[e].Model).CheckGetComponent(0); this.DBr[e] = 2, s?.GetVisible() || (s?.SetVisible(!0), t && UiModelUtil_1.UiModelUtil.SetRenderingMaterial(i, "ChangeWeaponMaterialController")))
     }
     HideWeaponByIndex(e; t = !1)
     {
-        var i, o;
-        e < 0 || e >= this.IBr.length ? Log_1.Log.CheckError() && Log_1.Log.Error("Weapon", 43, "隐藏武器索引错误", ["index", e]) : (o = (i = this.IBr[e].Model).CheckGetComponent(0); this.DBr[e] = 1, o?.GetVisible() && (o?.SetVisible(!1), t) && UiModelUtil_1.UiModelUtil.PlayEffectOnRoot(i, "ShowHideWeaponEffect"))
+        var i, s;
+        e < 0 || e >= this.IBr.length ? Log_1.Log.CheckError() && Log_1.Log.Error("Weapon", 44, "隐藏武器索引错误", ["index", e]) : (s = (i = this.IBr[e].Model).CheckGetComponent(0); this.DBr[e] = 1, s?.GetVisible() && (s?.SetVisible(!1), t) && UiModelUtil_1.UiModelUtil.PlayEffectOnRoot(i, "ShowHideWeaponEffect"))
     }
     RefreshWeaponCase()
     {
@@ -172,15 +178,15 @@ let UiRoleWeaponComponent = class UiRoleWeaponComponent extends UiModelComponent
             for (let e = 0; e < this.TBr; e++)
             {
                 var i = this.IBr[e];
-                o = FNameUtil_1.FNameUtil.GetDynamicFName(this.LBr[e]);
+                s = FNameUtil_1.FNameUtil.GetDynamicFName(this.LBr[e]);
                 i = i.Model?.CheckGetComponent(1);
-                i?.Actor?.K2_AttachToComponent(t, o, 0, 0, 0, !1), i?.Actor?.D_K2_SetActorRelativeTransform(MathUtils_1.MathUtils.DefaultTransformDouble, !1, void 0, !1)
+                i?.Actor?.K2_AttachToComponent(t, s, 0, 0, 0, !1), i?.Actor?.D_K2_SetActorRelativeTransform(MathUtils_1.MathUtils.DefaultTransformDouble, !1, void 0, !1)
             }
         }
     }
     fMl(e, t)
     {
-        (this.IBr[e].Model?.CheckGetComponent(1))?.Actor?.K2_AttachToComponent(this.n$t.MainMeshComponent, t ?? FNameUtil_1.FNameUtil.GetDynamicFName(this.LBr[e]), 0, 0, 0, !1)
+        e < 0 || e >= this.IBr.length ? Log_1.Log.CheckError() && Log_1.Log.Error("Weapon", 44, "挂载武器索引错误", ["index", e]) : (this.IBr[e].Model?.CheckGetComponent(1))?.Actor?.K2_AttachToComponent(this.n$t.MainMeshComponent, t ?? FNameUtil_1.FNameUtil.GetDynamicFName(this.LBr[e]), 0, 0, 0, !1)
     }
     SetWeaponByWeaponData(e, t)
     {
@@ -189,6 +195,7 @@ let UiRoleWeaponComponent = class UiRoleWeaponComponent extends UiModelComponent
     ReplaceWeaponModel(t, e)
     {
         this.TBr = t.length;
+        this.Toy(this.TBr);
         for (let e = this.IBr.length; e < this.TBr; e++)
         {
             var i = SkeletalObserverManager_1.SkeletalObserverManager.NewSkeletalObserver(2);
@@ -197,16 +204,16 @@ let UiRoleWeaponComponent = class UiRoleWeaponComponent extends UiModelComponent
             this.s3m.push(!1);
             this.HideWeaponByIndex(e)
         }
-        let o = 0;
-        var s = () =>
+        let s = 0;
+        var o = () =>
         {
-            ++o >= this.TBr && e?.()
+            ++s >= this.TBr && e?.()
         };
         n = this.yBr?.GetBreachLevel() ?? 0;
         for (let e = 0; e < this.TBr; e++)
         {
             var h = this.IBr[e].Model;
-            h.CheckGetComponent(0)?.ModelConfigId !== t[e] && (UiModelUtil_1.UiModelUtil.SetWeaponLevelMaterialBreachLevel(h, n), h.CheckGetComponent(2)?.LoadModelByModelId(t[e], !1, s))
+            h.CheckGetComponent(0)?.ModelConfigId !== t[e] && (UiModelUtil_1.UiModelUtil.SetWeaponLevelMaterialBreachLevel(h, n), h.CheckGetComponent(2)?.LoadModelByModelId(t[e], !1, o))
         }
     }
     HasWeapon()
@@ -215,7 +222,7 @@ let UiRoleWeaponComponent = class UiRoleWeaponComponent extends UiModelComponent
     }
     SetWeaponTransformByIndex(e, t)
     {
-        e < 0 || e >= this.IBr.length ? Log_1.Log.CheckError() && Log_1.Log.Error("Weapon", 43, "设置武器偏移索引错误", ["index", e]) : (this.IBr[e].Model?.CheckGetComponent(1))?.MainMeshComponent?.K2_SetRelativeTransform(t, !1, void 0, !1)
+        e < 0 || e >= this.IBr.length ? Log_1.Log.CheckError() && Log_1.Log.Error("Weapon", 44, "设置武器偏移索引错误", ["index", e]) : (this.IBr[e].Model?.CheckGetComponent(1))?.MainMeshComponent?.K2_SetRelativeTransform(t, !1, void 0, !1)
     }
     SetDitherEffect(e)
     {

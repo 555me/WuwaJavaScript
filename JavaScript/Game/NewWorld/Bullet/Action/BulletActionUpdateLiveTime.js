@@ -22,7 +22,7 @@ class BulletActionUpdateLiveTime extends BulletActionBase_1.BulletActionBase
         var e;
         0 === this.BulletInfo.CreateFrame && (this.BulletInfo.CreateFrame = Time_1.Time.Frame);
         this.BulletInfo.LiveTime = this.BulletInfo.LiveTimeAddDelta;
-        this.BulletInfo.NeedDestroy ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "子弹UpdateLive已销毁", ["子弹ID";
+        this.BulletInfo.NeedDestroy ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 21, "子弹UpdateLive已销毁", ["子弹ID";
 this.BulletInfo.BulletRowName]) : (e = this.BulletInfo.Actor)?.IsValid() ? e.IsActorBeingDestroyed() ? (this.HVo(), Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "子弹Actor.IsActorBeingDestroyed为true", ["子弹Id";
 this.BulletInfo.BulletRowName])) : (e = this.BulletInfo.Duration) < 0 || (this.BulletInfo.LiveTime >= e * TimeUtil_1.TimeUtil.InverseMillisecond ? (this.BulletInfo.IsTimeNotEnough = !0; this.HVo()) : this.BulletInfo.AttackerHandle || this.HVo()) : (this.HVo(), Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "子弹Actor被意外销毁", ["子弹Id";
 this.BulletInfo.BulletRowName]))

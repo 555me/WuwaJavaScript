@@ -28,9 +28,9 @@ class BowTrapController extends GameplayEntityControllerBase_1.GameplayEntityCon
     {
         super(...arguments);
         this.wBi = !1;
-        this.y$0 = 0
+        this.hW0 = 0
     }
-    get Ap0()
+    get Gp0()
     {
         return this.Entity
     }
@@ -43,24 +43,24 @@ class BowTrapController extends GameplayEntityControllerBase_1.GameplayEntityCon
         super.OnDestroy();
         this.UnregisterAttachedGridMoveParticipant();
         this.wBi = !0;
-        this.lA0()
+        this.NA0()
     }
     OnRollbackRestore()
     {
-        this.y$0++;
-        this.lA0()
+        this.hW0++;
+        this.NA0()
     }
     async OnExecuteAction()
     {
         var t = this.GameData.Round;
-        this.Ap0.CanShootInRound(t) && (this.Ap0.MarkShotInRound(t), await this.Up0())
+        this.Gp0.CanShootInRound(t) && (this.Gp0.MarkShotInRound(t), await this.Op0())
     }
-    async Up0()
+    async Op0()
     {
-        this.Ap0.SetState("关卡.Common.状态.常态");
-        this.Ap0.SetState("关卡.Common.状态.激活");
+        this.Gp0.SetState("关卡.Common.状态.常态");
+        this.Gp0.SetState("关卡.Common.状态.激活");
         var t;
-        e = this.Ap0.Direction;
+        e = this.Gp0.Direction;
         r = Vector_1.Vector.Create();
         a = Vector_1.Vector.Create();
         i = (r.DeepCopy(this.Entity.Coordinate), a.DeepCopy(this.Entity.Coordinate), WuWaGoUtil_1.WuWaGoUtil.RoundIfNotInteger(a), r.Z -= .5, --a.Z, Vector_1.Vector.Create());
@@ -68,103 +68,103 @@ class BowTrapController extends GameplayEntityControllerBase_1.GameplayEntityCon
             HitWall: !1,
             TargetDistanceMeter: ARROW_SEQUENCE_TOTAL_DISTANCE_METER
         };
-        _ = this._A0();
-        s = (Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 18, "弓箭陷阱射击", ["trapId";
+        _ = this.VA0();
+        s = (Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 19, "弓箭陷阱射击", ["trapId";
 this.Entity.Id], ["direction", e]), Vector_1.Vector.Create());
         for (let t = 0; t < MAX_SHOOT_DISTANCE; t++)
         {
             s.DeepCopy(a), s.SubtractionEqual(r);
             var l = s.GetAbsMax() * _;
             if (l > ARROW_SEQUENCE_TOTAL_DISTANCE_METER) break;
-            if (this.aUv(a, l, o)) break;
-            if (this.vcv(a, e, i))
+            if (this.YKv(a, l, o)) break;
+            if (this.OCv(a, e, i))
             {
                 o.HitWall = !0;
-                o.TargetDistanceMeter = l + _ / 2, Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 18, "弓箭命中墙面", ["trapId";
+                o.TargetDistanceMeter = l + _ / 2, Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 19, "弓箭命中墙面", ["trapId";
 this.Entity.Id], ["wallPosition", i], ["targetDistanceMeter", o.TargetDistanceMeter]);
                 break
             }
             a.AdditionEqual(e)
         }
-        o.HitRole ? (await this.cA0(o.TargetDistanceMeter, !0), await this.BB0(o.HitRole)) : (t = this.Yz0(o.TargetDistanceMeter); this.cA0(o.TargetDistanceMeter, o.HitWall), await this.$V0(t))
+        o.HitRole ? (await this.jA0(o.TargetDistanceMeter, !0), await this.fk0(o.HitRole)) : (t = this.BJ0(o.TargetDistanceMeter); this.jA0(o.TargetDistanceMeter, o.HitWall), await this.A50(t))
     }
-    vcv(t, e, r)
+    OCv(t, e, r)
     {
         return t.Addition(e, r), r.Z += 1, void 0 !== this.GameData.GetGrid(r)
     }
-    aUv(t, e, r)
+    YKv(t, e, r)
     {
         var a = this.GameData.GetGrid(t);
-        return a ? !!a.IsOccupied && (a = this.GameData.AllUnits.get(a.OccupiedUnitId)) instanceof WuWaGoRole_1.WuWaGoRole && (r.HitRole = a; r.TargetDistanceMeter = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 18, "弓箭命中目标", ["trapId";
-this.Entity.Id], ["targetId", a.Id], ["position", t], ["targetDistanceMeter", r.TargetDistanceMeter]), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "弓箭路径中存在断格，继续向后探测", ["trapId";
+        return a ? !!a.IsOccupied && (a = this.GameData.AllUnits.get(a.OccupiedUnitId)) instanceof WuWaGoRole_1.WuWaGoRole && (r.HitRole = a; r.TargetDistanceMeter = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 19, "弓箭命中目标", ["trapId";
+this.Entity.Id], ["targetId", a.Id], ["position", t], ["targetDistanceMeter", r.TargetDistanceMeter]), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "弓箭路径中存在断格，继续向后探测", ["trapId";
 this.Entity.Id], ["position", t], ["travelDistanceMeter", e]), !1)
     }
-    async BB0(t)
+    async fk0(t)
     {
         await this.GameMode.GetRoleController(t.Id)?.TakeAttack(!1)
     }
-    async $V0(t)
+    async A50(t)
     {
         await TimerSystem_1.TimerSystem.Wait(t)
     }
-    async cA0(t, e)
+    async jA0(t, e)
     {
         var r, a;
-        i = this.y$0;
-        o = this.dA0();
-        o && (r = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(arrowSequenceTagName), (r = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(r)) ? (o.PlayExtraEffect(r, !1); this.mA0(o, r, !1), o.PauseActiveTagSequence(r); o.SetActiveTagSequencePlaybackProgress(r, 0); a = this.ycv(t), 0 < (t = this.Wav(t)) && (this.zz0(o, r), o.PlayActiveTagSequenceTo(r, a, !1), await TimerSystem_1.TimerSystem.Wait(t)); this.wBi || i !== this.y$0 ? this.lA0() : (e && this.Scv(o, r), o.StopExtraEffect(r); this.mA0(o, r, !0))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 18, "弓箭陷阱射击Tag未配置", ["tagName", arrowSequenceTagName]))
+        i = this.hW0;
+        o = this.$A0();
+        o && (r = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(arrowSequenceTagName), (r = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(r)) ? (o.PlayExtraEffect(r, !1); this.WA0(o, r, !1), o.PauseActiveTagSequence(r); o.SetActiveTagSequencePlaybackProgress(r, 0); a = this.FCv(t), 0 < (t = this.vlv(t)) && (this.kJ0(o, r), o.PlayActiveTagSequenceTo(r, a, !1), await TimerSystem_1.TimerSystem.Wait(t)); this.wBi || i !== this.hW0 ? this.NA0() : (e && this.NCv(o, r), o.StopExtraEffect(r); this.WA0(o, r, !0))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 19, "弓箭陷阱射击Tag未配置", ["tagName", arrowSequenceTagName]))
     }
-    _A0()
+    VA0()
     {
         var t = WuWaGoGlobal_1.WuWaGoGlobal.Setting?.SingleGridSize;
         return !t || t <= 0 ? DEFAULT_GRID_SIZE_METER : t / 100
     }
-    Yz0(t)
+    BJ0(t)
     {
         var e = WuWaGoGlobal_1.WuWaGoGlobal.Setting?.ArrowNoHitWaitMs;
-        return void 0 !== e && 0 < e ? e : this.Wav(t)
+        return void 0 !== e && 0 < e ? e : this.vlv(t)
     }
-    Wav(t)
+    vlv(t)
     {
-        return this.Kav() + this.Qav(t)
+        return this.ylv() + this.Slv(t)
     }
-    Kav()
+    ylv()
     {
         var t = WuWaGoGlobal_1.WuWaGoGlobal.Setting?.BowDelayMs;
         return void 0 !== t && isFinite(t) && 0 <= t ? t / WuWaGoUtil_1.WuWaGoUtil.GetMontagePlayRate() : DEFAULT_BOW_DELAY_MS
     }
-    Qav(t)
+    Slv(t)
     {
         t = Math.max(t, 0);
         if (!(t <= 0))
         {
             var e = WuWaGoGlobal_1.WuWaGoGlobal.Setting?.BowFlySpeed;
             if (void 0 !== e && isFinite(e) && 0 < e) return t * CENTIMETER_TO_METER / (e * WuWaGoUtil_1.WuWaGoUtil.GetMontagePlayRate()) * SECOND_TO_MILLISECOND;
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 18, "弓箭陷阱飞行速度未配置，飞行时长使用0兜底", ["trapId";
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 19, "弓箭陷阱飞行速度未配置，飞行时长使用0兜底", ["trapId";
 this.Entity.Id], ["targetDistanceMeter", t], ["flySpeed", e])
         }
         return 0
     }
-    dA0()
+    $A0()
     {
-        return this.Ap0.EntityHandle?.Entity?.GetComponent(219)
+        return this.Gp0.EntityHandle?.Entity?.GetComponent(219)
     }
-    ycv(t)
+    FCv(t)
     {
         return Math.min(Math.max(t / ARROW_SEQUENCE_TOTAL_DISTANCE_METER, 0), 1)
     }
-    zz0(t, e)
+    kJ0(t, e)
     {
         var r = t.GetActiveTagSequenceDurationTime(e);
-        void 0 === r || r <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 18, "弓箭陷阱无法获取Sequence时长，使用默认播放速率兜底", ["trapId";
+        void 0 === r || r <= 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 19, "弓箭陷阱无法获取Sequence时长，使用默认播放速率兜底", ["trapId";
 this.Entity.Id], ["tagName", arrowSequenceTagName]) : t.SetActiveTagSequenceDurationTime(e, r / WuWaGoUtil_1.WuWaGoUtil.GetMontagePlayRate())
     }
-    Scv(t, e)
+    NCv(t, e)
     {
         var r = WuWaGoGlobal_1.WuWaGoGlobal.Setting?.BowHitFx.ToAssetPathName();
-        r && (t = this.Mcv(t, e)) && EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, t.D_GetTransform(), r, "WuWaGo.BowTrap.ArrowEnd", new EffectContext_1.EffectContext(void 0, t), 3)
+        r && (t = this.VCv(t, e)) && EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, t.D_GetTransform(), r, "WuWaGo.BowTrap.ArrowEnd", new EffectContext_1.EffectContext(void 0, t), 3)
     }
-    Mcv(t, e)
+    VCv(t, e)
     {
         var r = t.GetRefActorsInSceneInteractionByTag(e);
         if (r)
@@ -174,13 +174,13 @@ this.Entity.Id], ["tagName", arrowSequenceTagName]) : t.SetActiveTagSequenceDura
                 if (a?.IsValid()) return a
             }
     }
-    lA0()
+    NA0()
     {
         var t;
-        e = this.dA0();
-        e && (t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(arrowSequenceTagName); t = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(t)) && (e.StopExtraEffect(t); this.mA0(e, t, !0))
+        e = this.$A0();
+        e && (t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(arrowSequenceTagName); t = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(t)) && (e.StopExtraEffect(t); this.WA0(e, t, !0))
     }
-    mA0(r, t, a)
+    WA0(r, t, a)
     {
         var i = r.GetRefActorsInSceneInteractionByTag(t);
         if (i)

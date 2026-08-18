@@ -27,7 +27,7 @@ class PinballShopView extends UiViewBase_1.UiViewBase
         this.mMo = 0;
         this.PopupCaption = void 0;
         this.xqe = void 0;
-        this.S3p = (e, i) =>
+        this.T3p = (e, i) =>
         {
             e === this.mMo && this.k6m()
         };
@@ -90,11 +90,11 @@ this.PopupCaption.SetCurrencyItemList(e.Money), ControllerHolder_1.ControllerHol
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityPayShopGoodsBuy; this.k6m), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshPayShop; this.S3p)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityPayShopGoodsBuy; this.k6m), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshPayShop; this.T3p)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityPayShopGoodsBuy; this.k6m), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshPayShop; this.S3p)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityPayShopGoodsBuy; this.k6m), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshPayShop; this.T3p)
     }
     PauseTimeDilation()
     {

@@ -63,7 +63,7 @@ let SceneItemConveyorBeltComponent = SceneItemConveyorBeltComponent_1 = class Sc
                 this.cz.MultiplyEqual(h);
                 this.kRe.DeepCopy(r.ActorLocationProxy);
                 this.kRe.AdditionEqual(this.cz);
-                r.SetActorLocation(this.kRe.ToUeVector()) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 35, "传送带设置位置失败", ["loc", r.ActorLocationProxy]);
+                r.SetActorLocation(this.kRe.ToUeVector()) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 36, "传送带设置位置失败", ["loc", r.ActorLocationProxy]);
                 for ([e, i] of this.Odn) e.Valid && (s && (e.Entity.GetComponent(1).ActorLocationProxy.Subtraction(n; this.iun); this.iun.Normalize(NORMALIZE); this.iun.MultiplyEqual(this.jnr); e.DeltaConveyBeltSpeed = this.iun.ToUeVector()); o = e.SetAddMoveWorld(this.iun.ToUeVector(), h, void 0, i, void 0, void 0, void 0); this.Odn.set(e, o));
                 this.kdn && this.qdn && this.qdn.Valid && this.Gdn.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && (s && (this.qdn.Entity.GetComponent(1).ActorLocationProxy.Subtraction(n; this.iun); this.iun.Normalize(NORMALIZE); this.iun.MultiplyEqual(this.jnr); this.qdn.DeltaConveyBeltSpeed = this.iun.ToUeVector()); this.yVr = this.qdn.SetAddMoveWorld(this.iun.ToUeVector(), h, void 0; this.yVr, void 0, void 0, void 0))
             }
@@ -96,12 +96,12 @@ let SceneItemConveyorBeltComponent = SceneItemConveyorBeltComponent_1 = class Sc
     {
         var e = t.GetParam(SceneItemConveyorBeltComponent_1)[0];
         i = e.StateGroups.length;
-        if (2 < i || i < 1) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 35, "状态组配置数量不对", ["num", i]), !1;
+        if (2 < i || i < 1) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 36, "状态组配置数量不对", ["num", i]), !1;
         this.bdn = e.StateGroups;
         for (let t = 0; t < i; t++)
         {
             var o = e.StateGroups[t];
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 35, "s", ["configGroup.EntityState", o.EntityState])
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 36, "s", ["configGroup.EntityState", o.EntityState])
         }
         return !0
     }
@@ -147,7 +147,7 @@ let SceneItemConveyorBeltComponent = SceneItemConveyorBeltComponent_1 = class Sc
         let e = "";
         1 === t ? e = "常态" : 2 === t && (e = "激活");
         for (const i of this.bdn) i.EntityState.includes(e) && (this.Bdn = i);
-        this.Bdn || Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 35, "传送带静止")
+        this.Bdn || Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 36, "传送带静止")
     }
     Wdn()
     {

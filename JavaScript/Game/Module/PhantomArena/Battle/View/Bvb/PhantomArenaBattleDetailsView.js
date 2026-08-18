@@ -130,7 +130,7 @@ class PhantomArenaBattleDetailsView extends UiTickViewBase_1.UiTickViewBase
         this.Bcu = () =>
         {
             var t, i;
-            this.IsWin && this.IsFinishSettle ? (t = ModelManager_1.ModelManager.PhantomArenaBattleModel.InstId, (i = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetSeqConfig(t)) ? (this.FlowListName = i.FlowListName, FlowController_1.FlowController.StartFlow(i.FlowListName, i.FlowId, i.StateId)) : (ModelManager_1.ModelManager.PhantomArenaBattleModel.TryPhantomBattleDealCardNotify(), Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 77, "声骸竞技场3D BvB缺少胜利Seq配置", ["instId", t]))) : (this.MeBeforeDamaged && this.kcu(); this.NpcBeforeDamaged && this.kJm())
+            this.IsWin && this.IsFinishSettle ? (t = ModelManager_1.ModelManager.PhantomArenaBattleModel.InstId, (i = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetSeqConfig(t)) ? (this.FlowListName = i.FlowListName, FlowController_1.FlowController.StartFlow(i.FlowListName, i.FlowId, i.StateId)) : (ModelManager_1.ModelManager.PhantomArenaBattleModel.TryPhantomBattleDealCardNotify(), Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 78, "声骸竞技场3D BvB缺少胜利Seq配置", ["instId", t]))) : (this.MeBeforeDamaged && this.kcu(); this.NpcBeforeDamaged && this.kJm())
         };
         this.Ocu = t =>
         {
@@ -392,7 +392,7 @@ this.G4m()]);
     }
     KTm()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 77, "声骸竞技场BvB结算表现开始", ["isWin";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 78, "声骸竞技场BvB结算表现开始", ["isWin";
 this.IsWin], ["MeDamaged";
 this.MeDamaged], ["NpcDamaged";
 this.NpcDamaged]);

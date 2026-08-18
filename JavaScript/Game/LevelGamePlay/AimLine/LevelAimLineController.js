@@ -138,7 +138,7 @@ LevelAimLineController.Cye = [];
 LevelAimLineController.gye = [];
 LevelAimLineController.oye = (e, t) =>
 {
-    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 31, "111", ["otherActor", t.ActorLabel]), t.Tags.Contains(sightingTag) ? _a.mye.includes(t) || _a.mye.push(t) : (t = ModelManager_1.ModelManager.SceneInteractionModel.GetEntityByActor(t)) && t.Entity.GetComponent(169)?.Valid && !_a.gye.includes(t) && _a.gye.push(t)
+    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 32, "111", ["otherActor", t.ActorLabel]), t.Tags.Contains(sightingTag) ? _a.mye.includes(t) || _a.mye.push(t) : (t = ModelManager_1.ModelManager.SceneInteractionModel.GetEntityByActor(t)) && t.Entity.GetComponent(169)?.Valid && !_a.gye.includes(t) && _a.gye.push(t)
 };
 LevelAimLineController.nye = () =>
 {

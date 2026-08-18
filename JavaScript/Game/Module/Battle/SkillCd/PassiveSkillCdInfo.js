@@ -37,7 +37,7 @@ class PassiveSkillCdInfo
             this.SkillCdFinishStampMap.delete(t)
         }
         var i;
-        this.SkillCdFinishStampMap.size >= MAX_CD_COUNT && (i = this.EntityIds.keys().next().value, Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 85, "被动技能CD数量超上限,移除最先的entityCD", ["skillId";
+        this.SkillCdFinishStampMap.size >= MAX_CD_COUNT && (i = this.EntityIds.keys().next().value, Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 86, "被动技能CD数量超上限,移除最先的entityCD", ["skillId";
 this.SkillId], ["firstEntityId", i]), i) && this.SkillCdFinishStampMap.delete(i)
     }
     StartCd(t, i; e = -1)

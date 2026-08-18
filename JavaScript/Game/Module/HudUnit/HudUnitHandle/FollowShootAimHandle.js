@@ -86,7 +86,7 @@ class FollowShootAimHandle extends HudUnitHandleBase_1.HudUnitHandleBase
             }
             catch (t)
             {
-                t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Role", 20, "AimTraceHitResultHandle异常", t, ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 20, "AimTraceHitResultHandle异常", ["error", t])
+                t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Role", 21, "AimTraceHitResultHandle异常", t, ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 21, "AimTraceHitResultHandle异常", ["error", t])
             }
         }
     }

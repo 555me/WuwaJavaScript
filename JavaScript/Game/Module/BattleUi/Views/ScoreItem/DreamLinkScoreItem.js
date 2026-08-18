@@ -89,7 +89,7 @@ this.GetSprite(0)];
     }
     OnBattleScoreChanged(t, i)
     {
-        if (this.IsHideOrHiding && this.ShowScore(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "DreamLink评分变化", ["scoreId", t], ["score", i]), i < this.IBn.LowerUpperLimits[0]) this.SBn = void 0;
+        if (this.IsHideOrHiding && this.ShowScore(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "DreamLink评分变化", ["scoreId", t], ["score", i]), i < this.IBn.LowerUpperLimits[0]) this.SBn = void 0;
         else if (i >= this.TBn.LowerUpperLimits[1]) this.SBn = this.TBn;
         else if (this.SBn = void 0; this.yBn)
             for (const s of this.yBn)
@@ -101,7 +101,7 @@ this.GetSprite(0)];
     }
     SIn(t, i)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "DreamLink评分UI更新", ["score", t], ["level", i?.Level]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "DreamLink评分UI更新", ["score", t], ["level", i?.Level]);
         this.nel = !!i;
         this.uel(t), 0 < this.xte && (i = Math.floor(t / this.xte * 100); this.xvi?.SetText(i + "%"))
     }
@@ -151,10 +151,10 @@ this.GetSprite(0)];
             }
             if (this.x1l = this.D1l.length - 1; this.xte = this.TBn.LowerUpperLimits[1], 0 < this.xte)
                 for (const h of this.D1l) this.A1l.push(h / this.xte);
-            else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "DreamLink评分最大值不合法", ["MaxScore";
+            else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "DreamLink评分最大值不合法", ["MaxScore";
 this.xte])
         }
-        else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "DreamLink评分配置缺失")
+        else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "DreamLink评分配置缺失")
     }
     IsValidScore(t)
     {

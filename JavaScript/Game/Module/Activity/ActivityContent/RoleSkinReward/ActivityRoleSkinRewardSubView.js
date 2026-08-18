@@ -57,9 +57,9 @@ class ActivityRoleSkinRewardSubView extends ActivitySubViewBase_1.ActivitySubVie
         {
             var i = this.GetRoleSkinConfig();
             t = Protocol_1.Aki.Protocol.jag.create();
-            t.N6n = i.Id, Net_1.Net.Call(16770, t; i =>
+            t.N6n = i.Id, Net_1.Net.Call(20809, t; i =>
             {
-                i && i.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(i.Q4n, 21250)
+                i && i.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(i.Q4n, 15438)
             })
         };
         this.A1g = i =>

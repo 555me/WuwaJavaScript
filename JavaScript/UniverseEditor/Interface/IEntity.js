@@ -310,7 +310,8 @@ exports.entityDetailsAki = {
         Description: "有模型有销毁表现的掉落物。",
         EntityType: "有模型的掉落物(DropItem)",
         EntityLogic: "Item",
-        Components: ["BaseInfoComponent", "ModelComponent", "DropComponent", "InteractComponent", "SceneItemLifeCycleComponent"]
+        Components: ["BaseInfoComponent", "ModelComponent", "DropComponent", "InteractComponent", "NearbyTrackingComponent", "SceneItemLifeCycleComponent"],
+        DefaultDisabledComponents: ["NearbyTrackingComponent"]
     },
     VisionItem:
     {
@@ -518,13 +519,14 @@ exports.entityDetailsAki = {
 该类型的实体是怪物。`,
         EntityLogic: "Monster",
         EntityType: "怪物(Monster)",
-        Components: monsterComponents
+        Components: [...monsterComponents, "IndependentSystemRewardComponent"],
+        DefaultDisabledComponents: ["IndependentSystemRewardComponent"]
     },
     MonsterWithInhalation:
     {
         Category: "带吸入能力怪物",
         Owner: 2,
-        Status: "开法中",
+        Status: "开发中",
         Description: "带吸入能力的怪物，比怪物多了一个组件",
         EntityLogic: "Monster",
         EntityType: "怪物带吸入能力(MonsterWithInhalation)",
@@ -708,7 +710,8 @@ exports.entityDetailsAki = {
 - 通过[RewardComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-VWxHd2cFXouLIoxYYY6cVk0Ynmb)组件设置交互开启宝箱后生成的道具组ID。`,
         EntityLogic: "Item",
         EntityType: "物资箱(TreasureBox)",
-        Components: ["BaseInfoComponent", "ModelComponent", "RewardComponent", "TreasureBoxComponent", "InteractComponent", "EntityStateComponent", "NearbyTrackingComponent", "SceneItemLifeCycleComponent", "AttachTargetComponent"]
+        Components: ["BaseInfoComponent", "ModelComponent", "RewardComponent", "IndependentSystemRewardComponent", "TreasureBoxComponent", "InteractComponent", "EntityStateComponent", "NearbyTrackingComponent", "SceneItemLifeCycleComponent", "AttachTargetComponent"],
+        DefaultDisabledComponents: ["IndependentSystemRewardComponent"]
     },
     HookTreasureBox:
     {
@@ -729,7 +732,8 @@ exports.entityDetailsAki = {
         Description: "该类型为幻象宝箱专用，靠近后触发器触发自动展开为常态，再由玩家交互领取奖励",
         EntityType: "幻象宝箱(VisionTreasureBox)",
         EntityLogic: "Item",
-        Components: ["BaseInfoComponent", "ModelComponent", "RewardComponent", "TreasureBoxComponent", "InteractComponent", "RangeComponent", "TriggerComponent", "EntityStateComponent", "NearbyTrackingComponent", "SceneItemLifeCycleComponent", "AttachTargetComponent"]
+        Components: ["BaseInfoComponent", "ModelComponent", "RewardComponent", "IndependentSystemRewardComponent", "TreasureBoxComponent", "InteractComponent", "RangeComponent", "TriggerComponent", "EntityStateComponent", "NearbyTrackingComponent", "SceneItemLifeCycleComponent", "AttachTargetComponent"],
+        DefaultDisabledComponents: ["IndependentSystemRewardComponent"]
     },
     Trigger:
     {
@@ -2164,6 +2168,17 @@ exports.entityDetailsAki = {
         EntityLogic: "Item",
         Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "RangeComponent", "ExploreSkillInteractComponent", "AttachTargetComponent"]
     },
+    ExploreSkillGroupInteractor:
+    {
+        Category: "场景交互物类",
+        Owner: 11,
+        Status: "开发中",
+        Description: `
+该类型的实体可使用探索技能进行交互，详情点击跳转👉https://kurogame.feishu.cn/wiki/FqEKwqThziWMtrkidXcclEqMnbh。`,
+        EntityType: "探索技能组交互物(ExploreSkillGroupInteractor)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "RangeComponent", "ExploreSkillInteractGroupComponent", "AttachTargetComponent"]
+    },
     PullingObject:
     {
         Category: "场景交互物类",
@@ -2544,7 +2559,8 @@ exports.entityDetailsAki = {
         Description: "",
         EntityLogic: "Item",
         EntityType: "监控摄像头(Monitor)",
-        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "TargetGearComponent", "FightInteractComponent", "SceneItemLifeCycleComponent", "SceneItemMovementComponent", "AttachTargetComponent", "RotatorComponent2", "MonitorComponent", "SceneItemAttributeComponent"]
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "TargetGearComponent", "FightInteractComponent", "SceneItemLifeCycleComponent", "SceneItemMovementComponent", "AttachTargetComponent", "RotatorComponent2", "MonitorComponent", "SceneItemAttributeComponent", "ProceduralVisualComponent"],
+        DefaultDisabledComponents: ["ProceduralVisualComponent"]
     },
     WaterCollection:
     {
@@ -3194,7 +3210,138 @@ exports.entityDetailsAki = {
         Description: "",
         EntityType: "活字陨石(LivingCharMeteor)",
         EntityLogic: "Item",
-        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "TargetGearComponent", "TriggerComponent", "RangeComponent", "SceneBulletComponent", "SceneItemMovementComponent", "SceneItemLifeCycleComponent", "FightInteractComponent", "RotatorComponent2", "AttachTargetComponent"]
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "TargetGearComponent", "TriggerComponent", "RangeComponent", "SceneBulletComponent", "SceneItemMovementComponent", "SceneItemLifeCycleComponent", "FightInteractComponent", "RotatorComponent2", "AttachTargetComponent", "SceneItemAttributeComponent"]
+    },
+    ElementalHolder:
+    {
+        Category: "机关玩法类",
+        Owner: 4,
+        Status: "可使用",
+        Description: "",
+        EntityType: "匣子能力持有机关(ElementalHolder)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "ElementalHolderComponent"]
+    },
+    ElementalResponse:
+    {
+        Category: "机关玩法类",
+        Owner: 4,
+        Status: "可使用",
+        Description: "",
+        EntityType: "匣子能力响应机关(ElementalResponse)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "TargetGearComponent", "ElementalEffectComponent", "AttachTargetComponent", "SceneActorRefComponent"],
+        DefaultDisabledComponents: ["AttachTargetComponent", "SceneActorRefComponent", "TargetGearComponent"]
+    },
+    ElementalResponseComposite:
+    {
+        Category: "机关玩法类",
+        Owner: 15,
+        Status: "可使用",
+        Description: "",
+        EntityType: "匣子能力响应复合机关(ElementalResponseComposite)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "ElementalEffectComponent", "RangeComponent", "TriggerComponent", "TargetGearComponent", "HitComponent", "DestructibleItem", "SceneItemMovementComponent", "SceneItemAttributeComponent", "SceneItemLifeCycleComponent"]
+    },
+    ElementalResponseActorEntity:
+    {
+        Category: "机关玩法类",
+        Owner: 15,
+        Status: "可使用",
+        Description: "",
+        EntityType: "匣子能力响应Actor机关(ElementalResponseActorEntity)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "SceneActorRefComponent", "ElementalEffectComponent", "PathDrivenActorSpawnerComponent", "TargetGearComponent", "HitComponent", "AttachTargetComponent"]
+    },
+    FireBoxLamp:
+    {
+        Category: "机关玩法类",
+        Owner: 16,
+        Status: "可使用",
+        Description: "",
+        EntityType: "火匣灯笼(FireBoxLamp)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "ElementalHolderComponent", "ElementalEffectComponent", "TargetGearComponent", "FightInteractComponent", "LevelPrefabPerformComponent", "SceneItemMovementComponent"]
+    },
+    FireBoxSearchlight:
+    {
+        Category: "机关玩法类",
+        Owner: 16,
+        Status: "可使用",
+        Description: "",
+        EntityType: "火匣探照灯(FireBoxSearchlight)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "ElementalHolderComponent", "ElementalEffectComponent", "RangeComponent", "TriggerComponent", "InteractComponent", "ProceduralVisualComponent", "TargetGearComponent", "FightInteractComponent", "SceneItemAttributeComponent"]
+    },
+    WoodenBoxJadeTree:
+    {
+        Category: "机关玩法类",
+        Owner: 17,
+        Status: "开发中",
+        Description: "",
+        EntityType: "木匣玉石树(WoodenBoxJadeTree)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "ElementalHolderComponent", "ElementalEffectComponent", "RangeComponent", "TriggerComponent", "InteractComponent", "ProceduralVisualComponent"]
+    },
+    WoodenBoxVase:
+    {
+        Category: "机关玩法类",
+        Owner: 17,
+        Status: "可使用",
+        Description: "",
+        EntityType: "木匣花瓶(WoodenBoxVase)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "ElementalEffectComponent", "ConnectorComponent", "RangeComponent", "TargetGearComponent", "AttachTargetComponent", "SceneItemMovementComponent", "SceneItemAttributeComponent", "SceneItemLifeCycleComponent"]
+    },
+    WoodenBoxRegenerativeJade:
+    {
+        Category: "机关玩法类",
+        Owner: 17,
+        Status: "开发中",
+        Description: "",
+        EntityType: "木匣增生玉石块(WoodenBoxRegenerativeJade)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "ElementalEffectComponent", "TargetGearComponent", "FightInteractComponent", "SceneItemLifeCycleComponent", "SceneItemMovementComponent", "ConditionListenerComponent", "VarComponent"]
+    },
+    ElementalResponseExploreInteractor:
+    {
+        Category: "机关玩法类",
+        Owner: 22,
+        Status: "开发中",
+        Description: "",
+        EntityType: "匣子能力响应探索交互物(ElementalResponseExploreInteractor)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "ElementalEffectComponent", "ExploreSkillInteractComponent", "RangeComponent", "AttachTargetComponent", "SceneItemAttributeComponent", "SceneItemMovementComponent", "SceneItemLifeCycleComponent"]
+    },
+    Graph3d:
+    {
+        Category: "机关玩法类",
+        Owner: 16,
+        Status: "开发中",
+        Description: "用于定义一个3d空间的3D图结构，用于各种玩法",
+        EntityType: "3D图实体(Graph3d)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "Graph3dComponent", "Graph3dEffectComponent"]
+    },
+    ElementalBoxFoundation:
+    {
+        Category: "机关玩法类",
+        Owner: 4,
+        Status: "开发中",
+        Description: "",
+        EntityType: "匣子核心底座(ElementalBoxFoundation)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "RangeComponent", "ElementalBoxFoundationComponent", "ExploreSkillInteractComponent", "SceneItemLifeCycleComponent"]
+    },
+    AttributeConditionListenerTrigger:
+    {
+        Category: "机关玩法类",
+        Owner: 4,
+        Status: "开发中",
+        Description: "带表现属性条件监听触发器",
+        EntityType: "带表现属性条件监听触发器(AttributeConditionListenerTrigger)",
+        EntityLogic: "Item",
+        Components: ["BaseInfoComponent", "ModelComponent", "EntityStateComponent", "RangeComponent", "TriggerComponent", "ConditionListenerComponent", "SceneItemAttributeComponent", "SceneItemLifeCycleComponent"]
     }
 };
 exports.entityDetails = {

@@ -30,7 +30,7 @@ class KuroPushController extends ControllerBase_1.ControllerBase
     {
         return UE.KuroLauncherLibrary.IsFirstIntoLauncher() && (this.oSe(); this.BindCurrentLanguageTag(); this.Ojs());
         this.BindCurrentLanguageTag();
-        this.nSe(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Push", 27, "current push clientId", ["clientId";
+        this.nSe(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Push", 28, "current push clientId", ["clientId";
 this.GetClientId()]), !0
     }
     static async Ojs()
@@ -40,7 +40,7 @@ this.GetClientId()]), !0
     static async Njs()
     {
         var t;
-        LauncherStorageLib_1.LauncherStorageLib.GetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.AndroidNotFirstTimeOpenPush, !1) || (LauncherStorageLib_1.LauncherStorageLib.SetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.AndroidNotFirstTimeOpenPush, !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Push", 27, "KuroPush:检查安卓初次权限"), UE.AndroidPermissionFunctionLibrary.CheckPermission("android.permission.POST_NOTIFICATIONS")) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Push", 27, "KuroPush:安卓没有推送权限，尝试获取"), (t = UE.NewArray(UE.BuiltinString)).Add("android.permission.POST_NOTIFICATIONS"), 0 < (await this.HSr(t)).length ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Push", 27, "KuroPush:安卓推送权限获取失败"); this.TurnOffPush()) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Push", 27, "KuroPush:安卓推送权限获取成功"), await this.TurnOnPush(!1)))
+        LauncherStorageLib_1.LauncherStorageLib.GetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.AndroidNotFirstTimeOpenPush, !1) || (LauncherStorageLib_1.LauncherStorageLib.SetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.AndroidNotFirstTimeOpenPush, !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Push", 28, "KuroPush:检查安卓初次权限"), UE.AndroidPermissionFunctionLibrary.CheckPermission("android.permission.POST_NOTIFICATIONS")) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Push", 28, "KuroPush:安卓没有推送权限，尝试获取"), (t = UE.NewArray(UE.BuiltinString)).Add("android.permission.POST_NOTIFICATIONS"), 0 < (await this.HSr(t)).length ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Push", 28, "KuroPush:安卓推送权限获取失败"); this.TurnOffPush()) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Push", 28, "KuroPush:安卓推送权限获取成功"), await this.TurnOnPush(!1)))
     }
     static async HSr(e)
     {
@@ -65,12 +65,12 @@ this.GetClientId()]), !0
     static BindCurrentLanguageTag()
     {
         var t = LanguageSystem_1.LanguageSystem.PackageLanguage;
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Push", 27, "current push Language Tag", ["Tag", t]), UE.KuroPushSdkStaticLibrary.SetTag(t, SELFDEFINESN)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Push", 28, "current push Language Tag", ["Tag", t]), UE.KuroPushSdkStaticLibrary.SetTag(t, SELFDEFINESN)
     }
     static nSe()
     {
         var t = this.GetPushState() ? 1 : 0;
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "刷新推送状态", ["result", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshMenuSetting, GameSettingsDefine_1.EFunction.PushMode)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "刷新推送状态", ["result", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshMenuSetting, GameSettingsDefine_1.EFunction.PushMode)
     }
     static async rSe()
     {
@@ -95,7 +95,7 @@ this.GetClientId()]), !0
     }
     static OpenNotification()
     {
-        this.IfCanUsePush() ? UE.KuroPushSdkStaticLibrary.OpenNotification() : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Push", 27, " Not OpenNotification")
+        this.IfCanUsePush() ? UE.KuroPushSdkStaticLibrary.OpenNotification() : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Push", 28, " Not OpenNotification")
     }
     static async GetPushNotiPermissionEnableState()
     {
@@ -103,7 +103,7 @@ this.GetClientId()]), !0
         {
             const r = t =>
             {
-                UE.KuroPushSdkStaticLibrary.GetPushObject()?.AllowedNotificationsDelegate.Remove(r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Push", 27, "当前推送权限状态", ["state", t]), e(t)
+                UE.KuroPushSdkStaticLibrary.GetPushObject()?.AllowedNotificationsDelegate.Remove(r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Push", 28, "当前推送权限状态", ["state", t]), e(t)
             };
             UE.KuroPushSdkStaticLibrary.GetPushObject()?.AllowedNotificationsDelegate.Add(r), UE.KuroPushSdkStaticLibrary.AreNotificationEnable()
         })
@@ -140,6 +140,6 @@ KuroPushController.lSe = void 0;
 KuroPushController.PushFunctionDelegate = void 0;
 KuroPushController.aSe = (t, e) =>
 {
-    _a.lSe?.(t, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Push", 27, "接收到push回调信息", ["functionName", t], ["result", e])
+    _a.lSe?.(t, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Push", 28, "接收到push回调信息", ["functionName", t], ["result", e])
 };
 //# sourceMappingURL=KuroPushController.js.map

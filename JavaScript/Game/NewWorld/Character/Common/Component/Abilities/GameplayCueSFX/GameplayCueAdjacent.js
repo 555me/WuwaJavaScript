@@ -31,7 +31,7 @@ class GameplayCueAdjacent extends GameplayCueBase_1.GameplayCueBase
         var e = this.CueConfig.Parameters;
         t = e[0] ?? "";
         0 < t.length && (this.Vre = t.split("#").map(e => Number(e)).filter(e => !isNaN(e) && 0 < e));
-        0 === this.Vre.length && Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 28, "GameplayCueAdjacent配置错误: CueId列表为空", ["CueId";
+        0 === this.Vre.length && Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 29, "GameplayCueAdjacent配置错误: CueId列表为空", ["CueId";
 this.CueConfig.Id], ["Parameters[0]", e[0]]);
         this.nJo = Number(e[1] ?? 2e4);
         this.psp = Number(e[2] ?? 0);

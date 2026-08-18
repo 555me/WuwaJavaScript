@@ -50,15 +50,15 @@ class KscActionBase
     }
     Info(s, t, ...i)
     {
-        KscLog_1.KscLog.Info(s, 69, KscEnv_1.KscEnv.KscWorld, t, ...i)
+        KscLog_1.KscLog.Info(s, 70, KscEnv_1.KscEnv.KscWorld, t, ...i)
     }
     Warn(s, t, ...i)
     {
-        KscLog_1.KscLog.Warn(s, 69, KscEnv_1.KscEnv.KscWorld, t, ...i)
+        KscLog_1.KscLog.Warn(s, 70, KscEnv_1.KscEnv.KscWorld, t, ...i)
     }
     Error(s, t, ...i)
     {
-        KscLog_1.KscLog.Error(s, 69, KscEnv_1.KscEnv.KscWorld, t, ...i)
+        KscLog_1.KscLog.Error(s, 70, KscEnv_1.KscEnv.KscWorld, t, ...i)
     }
     CancelContent()
     {}

@@ -125,7 +125,7 @@ class LauncherNetworkDetectionController
             Success: !1,
             Results: []
         };
-        r = this.Xic.ip + "/api/ping";
+        r = this.Xic.ip.startsWith("http") ? this.Xic.ip + "/api/ping" : `http://${this.Xic.ip}:5500/api/ping`;
         for (let t = 0; t < 3;
             ++t)
         {

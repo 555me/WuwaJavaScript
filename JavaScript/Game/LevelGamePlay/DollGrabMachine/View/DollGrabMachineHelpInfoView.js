@@ -33,7 +33,7 @@ class DollGrabMachineHelpInfoView extends UiViewBase_1.UiViewBase
         };
         this.l6c = e =>
         {
-            this.fVl !== e && (this.fVl = e; this.B7t?.SelectGridProxy(e); this.$z0(); this.$pt?.PlayLevelSequenceByName("Switch"))
+            this.fVl !== e && (this.fVl = e; this.B7t?.SelectGridProxy(e); this.PJ0(); this.$pt?.PlayLevelSequenceByName("Switch"))
         }
     }
     OnRegisterComponent()
@@ -58,7 +58,7 @@ class DollGrabMachineHelpInfoView extends UiViewBase_1.UiViewBase
         this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         this.GetItem(0)?.SetUIActive(!0)
     }
-    $z0()
+    PJ0()
     {
         this.Ecg();
         var e = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.Scg);
@@ -135,7 +135,7 @@ class DollGrabMachineHelpInfoCaptionPanel extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.Wz0 = void 0;
+        this.AJ0 = void 0;
         this.xpt = () =>
         {
             UiManager_1.UiManager.IsViewOpen("DollGrabMachineHelpInfoView") && UiManager_1.UiManager.CloseView("DollGrabMachineHelpInfoView")
@@ -149,8 +149,8 @@ this.xpt]]
     }
     OnBeforeCreate()
     {
-        this.Wz0 = this.GetButton(2)?.GetOwner()?.GetComponentByClass(UE.UIItem.StaticClass());
-        this.Wz0?.SetUIActive(!1)
+        this.AJ0 = this.GetButton(2)?.GetOwner()?.GetComponentByClass(UE.UIItem.StaticClass());
+        this.AJ0?.SetUIActive(!1)
     }
 }
 class DollPlayDescriptionItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
@@ -170,7 +170,7 @@ class DollDescriptionItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
     constructor()
     {
         super(...arguments);
-        this.Kz0 = void 0
+        this.UJ0 = void 0
     }
     OnRegisterComponent()
     {
@@ -178,12 +178,12 @@ class DollDescriptionItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
     }
     OnStart()
     {
-        this.Kz0 = new DollDescriptionIconItemPanel;
-        this.Kz0.CreateThenShowByActor(this.GetItem(0).GetOwner())
+        this.UJ0 = new DollDescriptionIconItemPanel;
+        this.UJ0.CreateThenShowByActor(this.GetItem(0).GetOwner())
     }
     Refresh(e)
     {
-        this.Kz0?.SetIconTexture(e.IconPath), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.TextTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.TextContent)
+        this.UJ0?.SetIconTexture(e.IconPath), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.TextTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.TextContent)
     }
 }
 exports.DollDescriptionItem = DollDescriptionItem;

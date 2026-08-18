@@ -115,9 +115,9 @@ class CombineMeshTool
     }
     static dJl(t, i, e; s = 0; o = 1, r)
     {
-        e && e.IsValid() && (t.SetBaseMaterialByIndex(e, i, s); e = UE.KismetSystemLibrary.GetPathName(e); e = this.kUv(e); this.TBv(t, i, s + o, e, r))
+        e && e.IsValid() && (t.SetBaseMaterialByIndex(e, i, s); e = UE.KismetSystemLibrary.GetPathName(e); e = this.Tzv(e); this.gpy(t, i, s + o, e, r))
     }
-    static kUv(t)
+    static Tzv(t)
     {
         var t = t.split(".");
         i = t[0];
@@ -128,15 +128,19 @@ class CombineMeshTool
         s = [];
         return s.push(i(t)), t.includes("_Seq") && s.push(i(t.split("_Seq").join(""))), /_\d\d$/.test(t) && s.push(i(t.replace(/_\d\d$/, "").split("_Seq").join(""))), /_\d\dHair/.test(t) && s.push(i(t.replace(/_\d\d(?=Hair)/, ""))), s
     }
-    static TBv(e, s, o, t, r)
+    static gpy(e, s, o, t, r)
     {
-        if (0 !== t.length && r && 0 !== r.Num())
+        if (r && 0 !== r.Num())
+        {
             for (const a of t)
                 for (let t = 0; i = r.Num(); t < i; t++)
                 {
                     var h = r.Get(t);
                     if (h && h.IsValid() && UE.KismetSystemLibrary.GetPathName(h) === a) return void e.SetBaseMaterialByIndex(h, s, o)
                 }
+            t = r.Get(0);
+            t && t.IsValid() && e.SetBaseMaterialByIndex(t, s, o)
+        }
     }
     static qKm(e, s)
     {
@@ -171,7 +175,7 @@ class CombineMeshTool
                             f && f.IsValid() && a.SetBaseMaterialByIndex(f, r, U)
                         }
                 }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Level", 29, "目标不存在挂点", ["Actor";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Level", 30, "目标不存在挂点", ["Actor";
 e.GetName()], ["Socket", r])
     }
     static uvC(e, s, o, r, h, a)

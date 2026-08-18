@@ -36,19 +36,19 @@ class GuaranteeController extends ControllerBase_1.ControllerBase
             {
                 var t = r.Name;
                 o = GuaranteeActionCenter_1.GuaranteeActionCenter.GetGuaranteeAction(t);
-                o && (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 39, "执行保底行为：", ["actionName", t], ["ActionInfo", r]), o.Execute(r, n))
+                o && (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 40, "执行保底行为：", ["actionName", t], ["ActionInfo", r]), o.Execute(r, n))
             }
     }
 }
 exports.GuaranteeController = GuaranteeController, (_a = GuaranteeController).ExecSceneGuaranteeActions = () =>
 {
     var e = ModelManager_1.ModelManager.LevelGeneralModel?.RemoveSceneGuaranteeActionInfos();
-    e && 0 < e.length && (e = e.reverse(), _a.ExecuteActions(e, LevelGeneralContextDefine_1.GuaranteeContext.Create()), Log_1.Log.CheckInfo()) && Log_1.Log.Info("LevelEvent", 39, "场景保底行为已全部完成", ["保底行为列表", e])
+    e && 0 < e.length && (e = e.reverse(), _a.ExecuteActions(e, LevelGeneralContextDefine_1.GuaranteeContext.Create()), Log_1.Log.CheckInfo()) && Log_1.Log.Info("LevelEvent", 40, "场景保底行为已全部完成", ["保底行为列表", e])
 };
 GuaranteeController.ExecEntityGuaranteeActions = (e, n) =>
 {
     var t = ModelManager_1.ModelManager.LevelGeneralModel?.RemoveEntityGuaranteeActionInfos(n);
-    n?.Valid && EventSystem_1.EventSystem.HasWithTarget(n, EventDefine_1.EEventName.RemoveEntity, _a.ExecEntityGuaranteeActions) && EventSystem_1.EventSystem.RemoveWithTarget(n, EventDefine_1.EEventName.RemoveEntity, _a.ExecEntityGuaranteeActions), t && 0 < t.length && (t = t.reverse(), _a.ExecuteActions(t, LevelGeneralContextDefine_1.GuaranteeContext.Create()), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("LevelEvent", 93, "实体保底行为已全部完成", ["保底行为列表", t], ["触发保底实体", n.Id])
+    n?.Valid && EventSystem_1.EventSystem.HasWithTarget(n, EventDefine_1.EEventName.RemoveEntity, _a.ExecEntityGuaranteeActions) && EventSystem_1.EventSystem.RemoveWithTarget(n, EventDefine_1.EEventName.RemoveEntity, _a.ExecEntityGuaranteeActions), t && 0 < t.length && (t = t.reverse(), _a.ExecuteActions(t, LevelGeneralContextDefine_1.GuaranteeContext.Create()), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("LevelEvent", 94, "实体保底行为已全部完成", ["保底行为列表", t], ["触发保底实体", n.Id])
 };
 GuaranteeController.rIe = (e, n, t; o = !1) =>
 {
@@ -66,13 +66,13 @@ GuaranteeController.aIe = (e, n, t, o, r) =>
             if (!n.EntityId) return;
             const v = GuaranteeActionCenter_1.GuaranteeActionCenter.GetActionFilterMode(o.Name);
             var a = ModelManager_1.ModelManager.LevelGeneralModel;
-            void(t ? a.HasEntityGuaranteeActionInfo(n.EntityId, o, v) || (a.AddEntityGuaranteeActionInfo(n.EntityId, o), (_ = ModelManager_1.ModelManager.CharacterModel.GetHandle(n.EntityId))?.Valid && !EventSystem_1.EventSystem.HasWithTarget(_, EventDefine_1.EEventName.RemoveEntity, _a.ExecEntityGuaranteeActions) && EventSystem_1.EventSystem.AddWithTarget(_, EventDefine_1.EEventName.RemoveEntity, _a.ExecEntityGuaranteeActions), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 93, "添加实体保底行为：" + o.Name, ["触发行为", e], ["ActionInfo", o], ["实体", n.EntityId])) : ((_ = ModelManager_1.ModelManager.CharacterModel.GetHandle(n.EntityId))?.Valid && EventSystem_1.EventSystem.HasWithTarget(_, EventDefine_1.EEventName.RemoveEntity, _a.ExecEntityGuaranteeActions) && EventSystem_1.EventSystem.RemoveWithTarget(_, EventDefine_1.EEventName.RemoveEntity, _a.ExecEntityGuaranteeActions), a.PopEntityGuaranteeActionInfo(n.EntityId, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 93, "移除实体保底行为：" + o.Name, ["触发行为", e], ["ActionInfo", o], ["实体", n.EntityId])))
+            void(t ? a.HasEntityGuaranteeActionInfo(n.EntityId, o, v) || (a.AddEntityGuaranteeActionInfo(n.EntityId, o), (_ = ModelManager_1.ModelManager.CharacterModel.GetHandle(n.EntityId))?.Valid && !EventSystem_1.EventSystem.HasWithTarget(_, EventDefine_1.EEventName.RemoveEntity, _a.ExecEntityGuaranteeActions) && EventSystem_1.EventSystem.AddWithTarget(_, EventDefine_1.EEventName.RemoveEntity, _a.ExecEntityGuaranteeActions), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 94, "添加实体保底行为：" + o.Name, ["触发行为", e], ["ActionInfo", o], ["实体", n.EntityId])) : ((_ = ModelManager_1.ModelManager.CharacterModel.GetHandle(n.EntityId))?.Valid && EventSystem_1.EventSystem.HasWithTarget(_, EventDefine_1.EEventName.RemoveEntity, _a.ExecEntityGuaranteeActions) && EventSystem_1.EventSystem.RemoveWithTarget(_, EventDefine_1.EEventName.RemoveEntity, _a.ExecEntityGuaranteeActions), a.PopEntityGuaranteeActionInfo(n.EntityId, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 94, "移除实体保底行为：" + o.Name, ["触发行为", e], ["ActionInfo", o], ["实体", n.EntityId])))
         }
     else
     {
         const v = GuaranteeActionCenter_1.GuaranteeActionCenter.GetActionFilterMode(o.Name);
         var _ = ModelManager_1.ModelManager.LevelGeneralModel;
-        t ? _.HasSceneGuaranteeActionInfo(o, v) || (_.AddSceneGuaranteeActionInfo(o), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 39, "添加场景保底行为：" + o.Name, ["触发行为", e], ["ActionInfo", o])) : (_.PopSceneGuaranteeActionInfo(o), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 39, "移除场景保底行为：" + o.Name, ["触发行为", e], ["ActionInfo", o]))
+        t ? _.HasSceneGuaranteeActionInfo(o, v) || (_.AddSceneGuaranteeActionInfo(o), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 40, "添加场景保底行为：" + o.Name, ["触发行为", e], ["ActionInfo", o])) : (_.PopSceneGuaranteeActionInfo(o), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 40, "移除场景保底行为：" + o.Name, ["触发行为", e], ["ActionInfo", o]))
     }
 };
 //# sourceMappingURL=GuaranteeController.js.map

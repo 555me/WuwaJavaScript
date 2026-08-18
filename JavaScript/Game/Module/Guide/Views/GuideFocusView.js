@@ -47,7 +47,7 @@ this.GuideStepInfo.Id]); this.uZt())
         };
         this.mZt = (t, e) =>
         {
-            this.RootItem && !this.RootItem.bIsUIActive || t && (this.CombineInputMap.set(t, e), !this.IsAllCombineInputPass()) || (e = this.Config.InputEnums; this.UnbindInput(this.Config.InputEnums, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 53, "聚焦监听按键完成引导", ["最后按键", t]); this.DoCloseByFinished())
+            this.RootItem && !this.RootItem.bIsUIActive || t && (this.CombineInputMap.set(t, e), !this.IsAllCombineInputPass()) || (e = this.Config.InputEnums; this.UnbindInput(this.Config.InputEnums, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 54, "聚焦监听按键完成引导", ["最后按键", t]); this.DoCloseByFinished())
         };
         this.JJc = (t, e) =>
         {
@@ -121,7 +121,7 @@ this.GuideStepInfo.Id]); this.uZt())
         this.IsShow && this.Config.ShowMouse && InputManager_1.InputManager.SetShowCursor(!0);
         this.nZt?.OnTick(t);
         this.dZt();
-        this.oZt && !this.IsAttachItemsReady && (this.rZt -= t; this.rZt < 0) && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 53, "[Guide][引导界面打开后5秒后目标没有显示出来,触发保底]", ["步骤Id";
+        this.oZt && !this.IsAttachItemsReady && (this.rZt -= t; this.rZt < 0) && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 54, "[Guide][引导界面打开后5秒后目标没有显示出来,触发保底]", ["步骤Id";
 this.GuideStepInfo.Id]); this.CloseMe())
     }
     OnDurationChange(t)
@@ -137,7 +137,7 @@ this.GuideStepInfo.Id]); this.CloseMe())
         if (!t.IsUiActiveInHierarchy()) return !1;
         if (!(!0 === this.Config?.CheckShowByIsShowOrShowing ? t.IsShowOrShowing : t.IsShow)) return !1;
         if (this.HasConflictView()) return !1;
-        if (this.Tp0()) return !1;
+        if (this.kp0()) return !1;
         if (!this.CheckTickCondition()) return !1;
         if (void 0 !== this.zJc) return !1;
         if (this.oZt = !0; this.GuideStepInfo.ViewData.IsMultiAttach)
@@ -151,7 +151,7 @@ this.GuideStepInfo.Id]); this.CloseMe())
         const e = this.GuideStepInfo.ViewData.GetAttachedUiItemForShow();
         return !(!ObjectUtils_1.ObjectUtils.IsValid(e) || !e.IsUIActiveInHierarchy())
     }
-    Tp0()
+    kp0()
     {
         var t;
         return !this.Config || !(!(t = UiModel_1.UiModel.GetTopView(UiLayerType_1.ELayerType.Pop)) || !t.Info || t.Info.Name === this.Config.ViewName || guidePopupIgnoreView.has(t.Info.Name))

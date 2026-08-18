@@ -88,8 +88,8 @@ class RoleRootView extends UiViewBase_1.UiViewBase
         this.hmo = new Queue_1.Queue;
         this.pjt = !1;
         this.RDn = !0;
-        this.B5p = void 0;
-        this.St0 = void 0;
+        this.F5p = void 0;
+        this.Tt0 = void 0;
         this.OnRoleSelect = () =>
         {
             var e;
@@ -143,7 +143,7 @@ class RoleRootView extends UiViewBase_1.UiViewBase
             this.nn_(i);
             this.RefreshRoleBackgroundMusicSwitchItem();
             this.hTd();
-            this.Mt0()
+            this.Rt0()
         };
         this.q8i = e =>
         {
@@ -244,22 +244,22 @@ class RoleRootView extends UiViewBase_1.UiViewBase
         {
             this.hTd()
         };
-        this.Et0 = e =>
+        this.Lt0 = e =>
         {
             ModelManager_1.ModelManager.RoleModel.IsShowSkillShowTag = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillShowTagToggleChanged, e), ControllerHolder_1.ControllerHolder.RoleController.LogRoleDevelopSkillRecommendClick(this.d1o.GetCurSelectRoleData().GetDataId(), e)
         };
-        this.It0 = () =>
+        this.wt0 = () =>
         {
-            this.GetItem(15).bIsUIActive ? this.Tt0() : this.Rt0()
+            this.GetItem(15).bIsUIActive ? this.bt0() : this.Pt0()
         };
-        this.Tt0 = () =>
+        this.bt0 = () =>
         {
             this.GetItem(15).SetUIActive(!1);
-            this.St0 && (this.St0.ResetItemParent(); this.St0.SetActive(!1))
+            this.Tt0 && (this.Tt0.ResetItemParent(); this.Tt0.SetActive(!1))
         };
         this.lqt = () =>
         {
-            Info_1.Info.IsInGamepad() && this.GetItem(15).bIsUIActive && this.Tt0()
+            Info_1.Info.IsInGamepad() && this.GetItem(15).bIsUIActive && this.bt0()
         }
     }
     get Rjt()
@@ -293,18 +293,18 @@ class RoleRootView extends UiViewBase_1.UiViewBase
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIButtonComponent], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [6, UE.UIDraggableComponent], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem], [12, UE.UIItem], [13, UE.UIExtendToggle], [14, UE.UIButtonComponent], [15, UE.UIItem]];
         this.BtnBindInfo = [[1;
 this.RoleListClick], [13;
-this.Et0], [14;
-this.It0]]
+this.Lt0], [14;
+this.wt0]]
     }
     async OnBeforeStartAsync()
     {
-        this.d1o = this.OpenParam, void 0 === this.d1o ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleViewAgent为空", ["界面名称", "RoleRootView"]) : (this.RoleBackgroundMusicSwitchItem = new RoleBackgroundMusicSwitchItem_1.RoleBackgroundMusicSwitchItem; this.RoleListComponent = new RoleListComponent_1.RoleListComponent, await Promise.all([this.RoleListComponent.CreateThenShowByActorAsync(this.GetItem(3).GetOwner(); this.d1o);
+        this.d1o = this.OpenParam, void 0 === this.d1o ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 59, "RoleViewAgent为空", ["界面名称", "RoleRootView"]) : (this.RoleBackgroundMusicSwitchItem = new RoleBackgroundMusicSwitchItem_1.RoleBackgroundMusicSwitchItem; this.RoleListComponent = new RoleListComponent_1.RoleListComponent, await Promise.all([this.RoleListComponent.CreateThenShowByActorAsync(this.GetItem(3).GetOwner(); this.d1o);
 this.RoleBackgroundMusicSwitchItem.CreateByActorAsync(this.GetItem(9).GetOwner());
-this.zug()]); this.InitTabComponent(); this.jUv(), await this.k5p(); this.d1o.RoleViewState = 0; this.dmo = UiSceneManager_1.UiSceneManager.InitRoleSystemRoleActor(1), AudioController_1.AudioController.SetSwitch("actor_ui_switch", "sys_ui"; this.dmo); this.rmo = this.d1o.GetCurSelectTabName(); this.RefreshRoleSystemModeUiParam())
+this.zug()]); this.InitTabComponent(); this.jzv(), await this.N5p(); this.d1o.RoleViewState = 0; this.dmo = UiSceneManager_1.UiSceneManager.InitRoleSystemRoleActor(1), AudioController_1.AudioController.SetSwitch("actor_ui_switch", "sys_ui"; this.dmo); this.rmo = this.d1o.GetCurSelectTabName(); this.RefreshRoleSystemModeUiParam())
     }
-    async k5p()
+    async N5p()
     {
-        this.B5p = new RoleDevelopEntranceItem_1.RoleDevelopEntranceItem(this.d1o), await this.B5p.CreateByActorAsync(this.GetItem(10).GetOwner())
+        this.F5p = new RoleDevelopEntranceItem_1.RoleDevelopEntranceItem(this.d1o), await this.F5p.CreateByActorAsync(this.GetItem(10).GetOwner())
     }
     async zug()
     {
@@ -319,7 +319,7 @@ this.zug()]); this.InitTabComponent(); this.jUv(), await this.k5p(); this.d1o.Ro
         {
             var t;
             i = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(s);
-            i ? (t = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(s).ParentId; t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t); i.GetResonanceData().CopyFrom(t.GetResonanceData())) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 71, "角色数据不存在", ["角色Id", s])
+            i ? (t = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(s).ParentId; t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t); i.GetResonanceData().CopyFrom(t.GetResonanceData())) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 72, "角色数据不存在", ["角色Id", s])
         }
     }
     m$C()
@@ -329,7 +329,7 @@ this.zug()]); this.InitTabComponent(); this.jUv(), await this.k5p(); this.d1o.Ro
         for (const s of e)
         {
             var t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(s);
-            t ? t.GetResonanceData().Clear() : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 71, "角色数据不存在", ["角色Id", s])
+            t ? t.GetResonanceData().Clear() : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 72, "角色数据不存在", ["角色Id", s])
         }
     }
     ADn()
@@ -345,12 +345,13 @@ this.zug()]); this.InitTabComponent(); this.jUv(), await this.k5p(); this.d1o.Ro
     {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SelectRoleTabOutside; this.OnSelectRoleTabOutside), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleDevTargetRoleIdChange; this.S9d);
         this.hTd();
-        this.Mt0()
+        this.Rt0()
     }
     OnBeforeShow()
     {
         this.ADn();
-        this.RefreshRoleList()
+        this.RefreshRoleList();
+        this.TabViewComponent?.SetCurrentTabViewState(!0)
     }
     RefreshRoleList()
     {
@@ -457,7 +458,7 @@ this.TabComponent.ShowItemAsync()]); this.d1o.RoleViewState = 0; this.TabDataLis
     }
     hTd()
     {
-        this.B5p.RefreshView()
+        this.F5p.RefreshView()
     }
     nn_(e)
     {
@@ -466,7 +467,7 @@ this.TabComponent.ShowItemAsync()]); this.d1o.RoleViewState = 0; this.TabDataLis
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomEquipHelpGroupId())
         }); this.TabComponent?.SetHelpButtonShowState(!0))
     }
-    jUv()
+    jzv()
     {
         var e = RoleDefine_1.roleViewSourceHideHomeInInstance[this.d1o.Source];
         this.TabComponent?.SetHomeBtnShowState(!e || !ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance())
@@ -478,7 +479,7 @@ this.TabComponent.ShowItemAsync()]); this.d1o.RoleViewState = 0; this.TabDataLis
         t ? (this.RHt && (this.RHt.Stop(); this.smo = !1; this.RHt = void 0), (t = t.SequencePlayer).Play(); this.smo = !0; this.RHt = t) : 1 !== this.amo.get(s) && (this.amo.set(s, 1), ResourceSystem_1.ResourceSystem.LoadAsync(n, UE.LevelSequence; e =>
         {
             var t, i;
-            ObjectUtils_1.ObjectUtils.IsValid(e) ? (e = e, (i = new UE.MovieSceneSequencePlaybackSettings).bRestoreState = !0; t = (0, puerts_1.$ref)(void 0), UE.LevelSequencePlayer.CreateLevelSequencePlayer(GlobalData_1.GlobalData.World, e, new UE.MovieSceneSequencePlaybackSettings, t), (t = (0, puerts_1.$unref)(t)).PlaybackSettings = i; t.SetSequence(e); this.cVi.set(s, t); this.RHt && (this.RHt.Stop(); this.smo = !1; this.RHt = void 0); this.I6e === s && (this.RHt = t.SequencePlayer; t.bOverrideInstanceData = !0; i = t.DefaultInstanceData; e = UE.KismetMathLibrary.Conv_TransformDoubleToTransform(RenderModuleController_1.RenderModuleController.GetKuroCurrentUiSceneTransform()); i.TransformOrigin = e; this.RHt.Play(); this.smo = !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "加载level sequence失败:", ["sequencePath", n]);
+            ObjectUtils_1.ObjectUtils.IsValid(e) ? (e = e, (i = new UE.MovieSceneSequencePlaybackSettings).bRestoreState = !0; t = (0, puerts_1.$ref)(void 0), UE.LevelSequencePlayer.CreateLevelSequencePlayer(GlobalData_1.GlobalData.World, e, new UE.MovieSceneSequencePlaybackSettings, t), (t = (0, puerts_1.$unref)(t)).PlaybackSettings = i; t.SetSequence(e); this.cVi.set(s, t); this.RHt && (this.RHt.Stop(); this.smo = !1; this.RHt = void 0); this.I6e === s && (this.RHt = t.SequencePlayer; t.bOverrideInstanceData = !0; i = t.DefaultInstanceData; e = UE.KismetMathLibrary.Conv_TransformDoubleToTransform(RenderModuleController_1.RenderModuleController.GetKuroCurrentUiSceneTransform()); i.TransformOrigin = e; this.RHt.Play(); this.smo = !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 44, "加载level sequence失败:", ["sequencePath", n]);
             this.amo.set(s, 0)
         }, 100; this.MemoryTag))
     }
@@ -489,7 +490,7 @@ this.TabComponent.ShowItemAsync()]); this.d1o.RoleViewState = 0; this.TabDataLis
     }
     GetGuideUiItemAndUiItemForShowEx(e)
     {
-        if (this.Rjt) Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 43, "异步操作执行过程中不能触发引导");
+        if (this.Rjt) Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 44, "异步操作执行过程中不能触发引导");
         else
         {
             if ("Rover" === e[0])
@@ -508,13 +509,13 @@ this.TabComponent.ShowItemAsync()]); this.d1o.RoleViewState = 0; this.TabDataLis
             }
             if (2 === e.length && e[0] === GuideConfig_1.GuideConfig.TabTag)
             {
-                this.TabComponent || (t = new CommonTabComponentData_1.CommonTabComponentData(this.R6e; this.pqe; this.yqe); this.TabComponent = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(2), t; this.CloseClick); this.jUv());
+                this.TabComponent || (t = new CommonTabComponentData_1.CommonTabComponentData(this.R6e; this.pqe; this.yqe); this.TabComponent = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(2), t; this.CloseClick); this.jzv());
                 var t = this.TabComponent.GetTabComponent().GetLayout();
                 if (!t) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "角色界面聚焦引导的额外参数配置有误, 找不到Layout", ["configParams", e]));
                 const n = Number(e[1]);
                 t = t.GetLayoutItemByIndex(n);
                 return t ? [t.GetRootItem();
-t.GetIconSprite()] : void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 43, "Layout加载未完成"))
+t.GetIconSprite()] : void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 44, "Layout加载未完成"))
             }
             if (2 === e.length && e[0] === GuideConfig_1.GuideConfig.SlotTag)
             {
@@ -539,7 +540,7 @@ t.GetIconSprite()] : void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 43,
                     const r = o.RoleIconItem?.GetRootItem();
                     if (r) return [r, r]
                 }
-                Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 43, "角色界面聚焦引导的额外参数配置有误, 找不到角色Id", ["roleId", i])
+                Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 44, "角色界面聚焦引导的额外参数配置有误, 找不到角色Id", ["roleId", i])
             }
         }
     }
@@ -646,7 +647,7 @@ t.GetIconSprite()] : void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 43,
     OnBeforeDestroy()
     {
         this.UnBindRedDot(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SelectRoleTabOutside; this.OnSelectRoleTabOutside), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleDevTargetRoleIdChange; this.S9d);
-        this.St0?.Destroy(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 43, "角色界面关闭")
+        this.Tt0?.Destroy(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 44, "角色界面关闭")
     }
     UDn()
     {
@@ -655,7 +656,7 @@ t.GetIconSprite()] : void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 43,
     OnBeforeDestroyImplement()
     {
         this.UDn();
-        this.ClearData(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 43, "角色界面销毁")
+        this.ClearData(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 44, "角色界面销毁")
     }
     ClearData()
     {
@@ -669,19 +670,19 @@ t.GetIconSprite()] : void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 43,
             ModelManager_1.ModelManager.SortModel.ClearSortConfigData(3, 10, e.toString()), ModelManager_1.ModelManager.FilterModel.ClearFilterConfigData(3, 10, e.toString())
         })
     }
-    Mt0()
+    Rt0()
     {
         var e = "RoleSkillTabView" === this.rmo;
         t = ModelManager_1.ModelManager.RoleModel;
         this.GetItem(12).SetUIActive(e), e && (e = t.IsShowSkillShowTag ? 1 : 0; this.GetExtendToggle(13).SetToggleState(e));
         this.GetItem(15).SetUIActive(!1)
     }
-    async Rt0()
+    async Pt0()
     {
         this.GetItem(15).SetUIActive(!0);
-        this.St0 || (this.St0 = new DynamicMaskButton_1.DynamicMaskButton; this.St0.SetButtonFunction(this.Tt0), await this.St0.Init());
-        this.St0.SetAttachChildItem(this.GetButton(14).RootUIComp);
-        this.St0.SetActive(!0)
+        this.Tt0 || (this.Tt0 = new DynamicMaskButton_1.DynamicMaskButton; this.Tt0.SetButtonFunction(this.bt0), await this.Tt0.Init());
+        this.Tt0.SetAttachChildItem(this.GetButton(14).RootUIComp);
+        this.Tt0.SetActive(!0)
     }
 }
 exports.RoleRootView = RoleRootView;

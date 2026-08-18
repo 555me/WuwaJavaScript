@@ -27,16 +27,16 @@ class CyberPunkTaskView extends UiViewBase_1.UiViewBase
         this.Icc = void 0;
         this.B7t = void 0;
         this.OOe = void 0;
-        this.A40 = void 0;
+        this.P40 = void 0;
         this.Vtu = void 0;
         this.fVl = 0;
-        this.yKp = void 0;
+        this.TKp = void 0;
         this.yvt = [];
         this.kOe = () =>
         {
             this.FNe()
         };
-        this.f_0 = () =>
+        this.E_0 = () =>
         {
             if (0 === this.yvt.length)
             {
@@ -53,14 +53,14 @@ class CyberPunkTaskView extends UiViewBase_1.UiViewBase
         };
         this.etc = (t, e) =>
         {
-            this.yKp && this.yKp.SetSelected(!1);
-            this.yKp = e;
-            this.yKp.SetSelected(!0);
+            this.TKp && this.TKp.SetSelected(!1);
+            this.TKp = e;
+            this.TKp.SetSelected(!0);
             var i;
             e = this.yvt.find(e => e.TabId === t);
             e && (i = this.yvt.indexOf(e); this.fVl !== i) && (this.fVl = i; this._Xa(e, !0))
         };
-        this.MKp = e =>
+        this.LKp = e =>
         {
             ActivityControllerHolder_1.ActivityControllerHolder.CyberPunkController?.RequestScoreReward(e)
         };
@@ -79,9 +79,9 @@ class CyberPunkTaskView extends UiViewBase_1.UiViewBase
             return e.OnTabClickCallback = this.etc, e
         };
         this.kou = () => new CyberPunkTaskScrollItem_1.CyberPunkTaskScrollItem;
-        this.U40 = () =>
+        this.A40 = () =>
         {
-            this.A40?.Play()
+            this.P40?.Play()
         }
     }
     OnRegisterComponent()
@@ -92,24 +92,24 @@ this.B5e]]
     }
     async OnBeforeStartAsync()
     {
-        await this.EKp();
+        await this.wKp();
         this.wsc();
-        this.IKp(), await this.TKp();
+        this.bKp(), await this.PKp();
         this.QPn()
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCyberPunkTaskRefresh; this.f_0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.PWa), ControllerHolder_1.ControllerHolder.ActivityController.RegisterRefreshTimerDelegate(this.kOe)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCyberPunkTaskRefresh; this.E_0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.PWa), ControllerHolder_1.ControllerHolder.ActivityController.RegisterRefreshTimerDelegate(this.kOe)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCyberPunkTaskRefresh; this.f_0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.PWa), ControllerHolder_1.ControllerHolder.ActivityController.UnregisterRefreshTimerDelegate(this.kOe)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCyberPunkTaskRefresh; this.E_0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.PWa), ControllerHolder_1.ControllerHolder.ActivityController.UnregisterRefreshTimerDelegate(this.kOe)
     }
     OnBeforeShow()
     {
         0 < this.yvt.length && this.Og()
     }
-    async EKp()
+    async wKp()
     {
         this.Icc = new CyberPunkTaskTopItem_1.CyberPunkTaskTopItem;
         this.Icc.SetOnClose(this._5e), await this.Icc.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())
@@ -119,17 +119,17 @@ this.B5e]]
         var e = this.GetVerticalLayout(1);
         this.B7t = new GenericLayout_1.GenericLayout(e; this.u6t, void 0, !1)
     }
-    IKp()
+    bKp()
     {
         var e = this.GetScrollViewWithScrollbar(5);
         e = (this.OOe = new GenericScrollViewNew_1.GenericScrollViewNew(e; this.kou); e.GetContent());
-        this.A40 = e?.GetComponentByClass(UE.UIInturnAnimController.StaticClass())
+        this.P40 = e?.GetComponentByClass(UE.UIInturnAnimController.StaticClass())
     }
-    async TKp()
+    async PKp()
     {
         var e = this.GetItem(7);
         return this.Vtu = new CyberPunkTaskSliderItem_1.CyberPunkTaskSliderItem;
-        this.Vtu.SetOnClaim(this.MKp);
+        this.Vtu.SetOnClaim(this.LKp);
         this.Vtu.CreateThenShowByActorAsync(e.GetOwner()).then(() =>
         {
             this.zXC()
@@ -144,10 +144,10 @@ this.B5e]]
     {
         0 !== this.yvt.length && (this.B7t?.RefreshByData(this.yvt, () =>
         {
-            this.C_0()
+            this.I_0()
         }); this.FNe())
     }
-    C_0()
+    I_0()
     {
         if (0 !== this.yvt.length)
         {
@@ -163,8 +163,8 @@ this.B5e]]
                     s = this.B7t?.GetLayoutItemByIndex(e);
                     s?.SetTabIconByTabId(r.TabId), s?.SetSelected(e === t)
                 }
-                this.yKp = i;
-                this.yKp.SetSelected(!0);
+                this.TKp = i;
+                this.TKp.SetSelected(!0);
                 this.fVl = t;
                 this._Xa(e)
             }
@@ -175,11 +175,11 @@ this.B5e]]
         var i = ActivityControllerHolder_1.ActivityControllerHolder.CyberPunkController?.GetCurrentActivityData();
         i ? (i = i.GetCyberPunkTaskListByTabId(e.TabId); this.OOe?.RefreshByData(i, () =>
         {
-            t && this.D40();
-            this.U40()
+            t && this.U40();
+            this.A40()
         })) : this.OOe?.RefreshByData([])
     }
-    D40()
+    U40()
     {
         this.GetScrollViewWithScrollbar(5)?.SetScrollProgress(0);
         this.OOe?.GetScrollItemList().forEach(e =>

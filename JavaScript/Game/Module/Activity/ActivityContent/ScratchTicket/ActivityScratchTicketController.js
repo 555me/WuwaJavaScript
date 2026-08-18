@@ -41,15 +41,15 @@ class ActivityScratchTicketController extends ActivityControllerBase_1.ActivityC
     static async OpenScratchTicketMainView()
     {
         var e = ModelManager_1.ModelManager.ActivityScratchTicketModel.GetScratchTicketData();
-        return void 0 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("ScratchTicket", 58, "scratchTicketData为空，无法打开"), !1) : void 0 !== await UiManager_1.UiManager.OpenViewAsync("ScratchTicketMainView", e)
+        return void 0 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("ScratchTicket", 59, "scratchTicketData为空，无法打开"), !1) : void 0 !== await UiManager_1.UiManager.OpenViewAsync("ScratchTicketMainView", e)
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(19596, ActivityScratchTicketController.Iol)
+        Net_1.Net.Register(26700, ActivityScratchTicketController.Iol)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(19596)
+        Net_1.Net.UnRegister(26700)
     }
     OnAddEvents()
     {
@@ -63,16 +63,16 @@ class ActivityScratchTicketController extends ActivityControllerBase_1.ActivityC
     {
         var e = Protocol_1.Aki.Protocol.tC_.create();
         e.Tol = t;
-        e.c5n = r, Net_1.Net.Call(17135, e; e =>
+        e.c5n = r, Net_1.Net.Call(18190, e; e =>
         {
-            e && (e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 20092) : ModelManager_1.ModelManager.ActivityScratchTicketModel.OnScratchCardRewardResponse(r, t, e, i))
+            e && (e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 22669) : ModelManager_1.ModelManager.ActivityScratchTicketModel.OnScratchCardRewardResponse(r, t, e, i))
         })
     }
     static async SendScratchCardActivityInfoRequest()
     {
         var e;
         t = ModelManager_1.ModelManager.ActivityScratchTicketModel.GetScratchTicketData();
-        return void 0 !== t && ((e = Protocol_1.Aki.Protocol.mg_.create()).w6n = t.Id, !!(e = await Net_1.Net.CallAsync(21851, e))) && (e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 20092), !1) : void 0 !== e.YVn && (t.InitData(e.YVn), !0))
+        return void 0 !== t && ((e = Protocol_1.Aki.Protocol.mg_.create()).w6n = t.Id, !!(e = await Net_1.Net.CallAsync(27016, e))) && (e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 22669), !1) : void 0 !== e.YVn && (t.InitData(e.YVn), !0))
     }
     static ShowScratchTicketRewardTip(e)
     {

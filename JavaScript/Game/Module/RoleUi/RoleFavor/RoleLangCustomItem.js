@@ -33,11 +33,11 @@ class RoleLangCustomItem extends UiPanelBase_1.UiPanelBase
         this.lLt = void 0;
         this.k8g = void 0;
         this.OnSetPlayerVoice = void 0;
-        this.Sl0 = () =>
+        this.wl0 = () =>
         {
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(HELP_ID)
         };
-        this.Ml0 = () =>
+        this.bl0 = () =>
         {
             this.sO1();
             ModelManager_1.ModelManager.RoleLangCustomModel.RoleViewRoleId = this.RoleId, UiManager_1.UiManager.OpenView("RoleLangCustomView"; this.RoleId)
@@ -45,10 +45,10 @@ class RoleLangCustomItem extends UiPanelBase_1.UiPanelBase
         this.Bqe = () =>
         {
             var e = new RoleLangCustomTabItem;
-            return e.OnClickedCallback = this.El0;
-            e.CheckScrollActiveCallback = this.sEv, e
+            return e.OnClickedCallback = this.Pl0;
+            e.CheckScrollActiveCallback = this.vxv, e
         };
-        this.rl0 = () =>
+        this._l0 = () =>
         {
             var e = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_RoleLangCustomFuncClicked);
             e = ((e.Get() ?? !1) || (e.Set(!0); this.GetItem(6)?.SetUIActive(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoleLangCustomFuncClicked; this.RoleId)), !ModelManager_1.ModelManager.RoleLangCustomModel.CheckServerVoiceDataSame(!1));
@@ -59,7 +59,7 @@ class RoleLangCustomItem extends UiPanelBase_1.UiPanelBase
             this.ScrollView.SetActive(1 === e);
             1 === e ? this.MLt() : this.TLt()
         };
-        this.El0 = e =>
+        this.Pl0 = e =>
         {
             this.GetExtendToggle(0).SetToggleState(0, !0), ModelManager_1.ModelManager.RoleLangCustomModel.GetRoleLangType(this.RoleId) === e.LangIndex ? this.Refresh(this.RoleId) : (e = {
                 RoleId: this.RoleId,
@@ -69,7 +69,7 @@ class RoleLangCustomItem extends UiPanelBase_1.UiPanelBase
                 IsCover: !1
             }, ModelManager_1.ModelManager.RoleLangCustomModel.SetPlayerVoice(e); this.Refresh(this.RoleId); this.OnSetPlayerVoice?.(), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Notice_VoiceDIY_Setting_Success"))
         };
-        this.sEv = () => this.GetScrollViewWithScrollbar(4).RootUIComp.IsUIActiveSelf();
+        this.vxv = () => this.GetScrollViewWithScrollbar(4).RootUIComp.IsUIActiveSelf();
         this.J_ = () =>
         {
             for (const e of this.ScrollView.GetScrollItemList()) e.OnTick()
@@ -78,7 +78,7 @@ class RoleLangCustomItem extends UiPanelBase_1.UiPanelBase
         {
             this.GetExtendToggle(0).SetToggleState(0, !0)
         };
-        this.iLv = e =>
+        this.bOv = e =>
         {
             this.Refresh(this.RoleId)
         }
@@ -87,24 +87,24 @@ class RoleLangCustomItem extends UiPanelBase_1.UiPanelBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIText], [2, UE.UIButtonComponent], [3, UE.UIButtonComponent], [4, UE.UIScrollViewWithScrollbarComponent], [5, UE.UIItem], [6, UE.UIItem]];
         this.BtnBindInfo = [[2;
-this.Sl0], [3;
-this.Ml0]]
+this.wl0], [3;
+this.bl0]]
     }
     OnStart()
     {
         ControllerHolder_1.ControllerHolder.ResourceManagerController.ChangeHttpTickFrequency();
         this.ScrollView = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(4); this.Bqe);
         this.GetButton(2)?.RootUIComp.SetUIActive(!1);
-        this.GetExtendToggle(0).CanExecuteChange.Bind(this.rl0);
+        this.GetExtendToggle(0).CanExecuteChange.Bind(this._l0);
         this.GetExtendToggle(0).OnStateChange.Add(this.sui);
-        this.k8g = TimerSystem_1.TimerSystem.Forever(this.J_, 500), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleLangCustomRefresh; this.iLv)
+        this.k8g = TimerSystem_1.TimerSystem.Forever(this.J_, 500), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleLangCustomRefresh; this.bOv)
     }
     OnBeforeDestroy()
     {
         ControllerHolder_1.ControllerHolder.ResourceManagerController.RestoreHttpTickFrequency();
         this.lLt?.Destroy();
         this.GetExtendToggle(0).CanExecuteChange.Unbind();
-        this.GetExtendToggle(0).OnStateChange.Remove(this.sui), void 0 !== this.k8g && (TimerSystem_1.TimerSystem.Remove(this.k8g); this.k8g = void 0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleLangCustomRefresh; this.iLv)
+        this.GetExtendToggle(0).OnStateChange.Remove(this.sui), void 0 !== this.k8g && (TimerSystem_1.TimerSystem.Remove(this.k8g); this.k8g = void 0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleLangCustomRefresh; this.bOv)
     }
     Refresh(e)
     {
@@ -160,7 +160,7 @@ class RoleLangCustomTabItem extends GridProxyAbstract_1.GridProxyAbstract
         this.CheckScrollActiveCallback = void 0;
         this.NeedTick = !1;
         this.ItemData = void 0;
-        this.rl0 = () =>
+        this._l0 = () =>
         {
             return !(!this.CheckScrollActiveCallback || this.CheckScrollActiveCallback()) || 2 === ModelManager_1.ModelManager.RoleLangCustomModel.GetDownloadStatus(this.ItemData)
         };
@@ -168,7 +168,7 @@ class RoleLangCustomTabItem extends GridProxyAbstract_1.GridProxyAbstract
         {
             this.OnClickedCallback?.(this.ItemData)
         };
-        this.nl0 = () =>
+        this.cl0 = () =>
         {
             var e;
             ModelManager_1.ModelManager.RoleLangCustomModel.CheckPackageAudioDownloading(this.ItemData.LangIndex) ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("VoiceDIY_Tips_DownloadingEntireVoice") : (e = {
@@ -176,7 +176,7 @@ class RoleLangCustomTabItem extends GridProxyAbstract_1.GridProxyAbstract
                 LangIndex: this.ItemData.LangIndex
             }, ModelManager_1.ModelManager.RoleLangCustomModel.StartDownloading(e); this.NeedTick = !0)
         };
-        this.sl0 = () =>
+        this.dl0 = () =>
         {
             var e = {
                 RoleId: this.ItemData.RoleId,
@@ -189,12 +189,12 @@ class RoleLangCustomTabItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIButtonComponent], [4, UE.UISprite], [5, UE.UISprite], [6, UE.UISprite], [7, UE.UIButtonComponent]];
         this.BtnBindInfo = [[7;
-this.nl0], [3;
-this.sl0]]
+this.cl0], [3;
+this.dl0]]
     }
     OnStart()
     {
-        this.GetExtendToggle(0).CanExecuteChange.Bind(this.rl0);
+        this.GetExtendToggle(0).CanExecuteChange.Bind(this._l0);
         this.GetExtendToggle(0).OnStateChange.Add(this.sui)
     }
     Refresh(e, t, i)

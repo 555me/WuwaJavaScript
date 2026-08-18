@@ -3,11 +3,11 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-MathUtils_1 = require("../../Core/Utils/MathUtils");
+const MathUtils_1 = require("../../Core/Utils/MathUtils");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 CharacterAnimationComponent_1 = require("../NewWorld/Character/Common/Component/CharacterAnimationComponent");
-class TsAnimNotifyStateSight extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateSight extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -19,6 +19,7 @@ class TsAnimNotifyStateSight extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
+        super.Constructor();
         this.EnableSight = !1
     }
     K2_NotifyBegin(t, i, e)

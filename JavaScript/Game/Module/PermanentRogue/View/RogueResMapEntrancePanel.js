@@ -82,7 +82,7 @@ class RogueResMapEntrancePanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSeco
         this.u2o = e;
         this.LayoutContext.MarkItem = e;
         this.tli = this.u2o.MarkConfigId;
-        this.tli ? (this.SHe(); this.x2o(), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateConfirmButtonTextWithFastMoveStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateTrackButtonTextWithTrackStyle(this.LayoutContext), (i = this.P2o.UnLockCondition) && !ModelManager_1.ModelManager.FunctionModel.IsOpen(i) && (i = ConfigManager_1.ConfigManager.FunctionConfig.GetFunctionCondition(i); i = ConfigManager_1.ConfigManager.ConditionConfig.GetConditionGroupConfig(i.OpenConditionId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), i.HintText))) : Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 77, "副本入口弹窗打开错误，副本入口表中找不到对应的地图标记Id！", ["MarkId", e.MarkConfigId])
+        this.tli ? (this.SHe(); this.x2o(), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateConfirmButtonTextWithFastMoveStyle(this.LayoutContext), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateTrackButtonTextWithTrackStyle(this.LayoutContext), (i = this.P2o.UnLockCondition) && !ModelManager_1.ModelManager.FunctionModel.IsOpen(i) && (i = ConfigManager_1.ConfigManager.FunctionConfig.GetFunctionCondition(i); i = ConfigManager_1.ConfigManager.ConditionConfig.GetConditionGroupConfig(i.OpenConditionId), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), i.HintText))) : Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 78, "副本入口弹窗打开错误，副本入口表中找不到对应的地图标记Id！", ["MarkId", e.MarkConfigId])
     }
     OnCloseWorldMapSecondaryUi()
     {

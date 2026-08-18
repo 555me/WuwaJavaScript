@@ -100,7 +100,7 @@ class CameraTransformBuffer
         this.Hh = t;
         var i = new MotorCycleTransformBuffer;
         i.Init(t);
-        this._Xf.set(1, i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraTransformBuffer] Init")
+        this._Xf.set(1, i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraTransformBuffer] Init")
     }
     BufferPlayerLocation(t, i)
     {
@@ -114,7 +114,7 @@ class CameraTransformBuffer
     }
     Clear()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraTransformBuffer] Clear");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraTransformBuffer] Clear");
         this.Hh = void 0
     }
 }

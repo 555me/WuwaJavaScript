@@ -93,7 +93,7 @@ class PhantomArenaDeckBuilderTabView extends PhantomArenaChildViewBase_1.Phantom
             {
                 CardId: t,
                 RemoveCount: e
-            }) ? (PhantomArenaController_1.PhantomArenaController.RequestCheckCardSkillUnlock(this.DeckInfo; this.EYm); e = this.LibraryCardDataMap.get(t); t = this.DeckInfo.GetCardCount(t); e.LeftCount = e.MaxCount - t; this.CardLayout?.GetLayoutItemByKey(e.CardId)?.RefreshLeftCount(); e.Cost === ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomArenaCardCoreCost() ? this.DeckSlotsPanel.RefreshCoreCardSlot() : 3 === e.CardType ? this.DeckSlotsPanel.RefreshFieldCardSlot() : this.DeckSlotsPanel.RefreshNormalCardSlot(void 0, !0); this.DeckSlotsPanel.RefreshCardSlotElements(); this.RefreshElementTab(); this.Fau(); this.RefreshFullTip()) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 43, "移除卡牌异常"))
+            }) ? (PhantomArenaController_1.PhantomArenaController.RequestCheckCardSkillUnlock(this.DeckInfo; this.EYm); e = this.LibraryCardDataMap.get(t); t = this.DeckInfo.GetCardCount(t); e.LeftCount = e.MaxCount - t; this.CardLayout?.GetLayoutItemByKey(e.CardId)?.RefreshLeftCount(); e.Cost === ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomArenaCardCoreCost() ? this.DeckSlotsPanel.RefreshCoreCardSlot() : 3 === e.CardType ? this.DeckSlotsPanel.RefreshFieldCardSlot() : this.DeckSlotsPanel.RefreshNormalCardSlot(void 0, !0); this.DeckSlotsPanel.RefreshCardSlotElements(); this.RefreshElementTab(); this.Fau(); this.RefreshFullTip()) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 44, "移除卡牌异常"))
         };
         this.QV1 = t =>
         {
@@ -325,7 +325,7 @@ this.kgf.CreateByResourceIdAsync("NewPnlCardTips"; this.GetItem(19))]);
         this.ViewModel.SetViewHelpBtnActive?.(!0);
         this.ViewModel.SetViewIcon?.("SP_IconSoundRemnantArena3");
         this.DeckInfo = this.ViewModel?.GetCurEditDeck();
-        this.DeckInfo ? (this.Pj1(); this.ShowLockedSwitchItem = this.ViewModel?.GetSwitchItem(); this.ShowLockedSwitchItem?.SetActive(!0); this.ShowLockedSwitchItem?.SetToggleState(!1); this.ShowLockedSwitchItem?.SetOnStateChangedCallback(this.l61); this.DeckSlotsPanel?.SetMaskAreaEnabled(1, !1); this.DeckSlotsPanel?.SetMaskAreaEnabled(2, !1); this.d61(); this.KV1(0); this.XV1(); this.YV1(); this.zV1(), await this.ABu(!1); this.LK1(); this.RefreshElementTab(); this.RefreshFullTip(); this.f61(); this.g61()) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 43, "当前编辑卡组不存在")
+        this.DeckInfo ? (this.Pj1(); this.ShowLockedSwitchItem = this.ViewModel?.GetSwitchItem(); this.ShowLockedSwitchItem?.SetActive(!0); this.ShowLockedSwitchItem?.SetToggleState(!1); this.ShowLockedSwitchItem?.SetOnStateChangedCallback(this.l61); this.DeckSlotsPanel?.SetMaskAreaEnabled(1, !1); this.DeckSlotsPanel?.SetMaskAreaEnabled(2, !1); this.d61(); this.KV1(0); this.XV1(); this.YV1(); this.zV1(), await this.ABu(!1); this.LK1(); this.RefreshElementTab(); this.RefreshFullTip(); this.f61(); this.g61()) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 44, "当前编辑卡组不存在")
     }
     async OnPlayingShowSequenceAsync()
     {
@@ -511,11 +511,11 @@ this.kgf.CreateByResourceIdAsync("NewPnlCardTips"; this.GetItem(19))]);
     }
     RemoveCardSlotByElements(t)
     {
-        this.DeckInfo && (this.DeckInfo.RemoveCardByElements(t) ? (this.p61(); this.Fau(); this.DeckSlotsPanel.RefreshCardSlot(); this.DeckSlotsPanel.RefreshCardSlotElements(); this.RefreshElementTab(); this.RefreshFullTip()) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 43, "移除卡牌异常"))
+        this.DeckInfo && (this.DeckInfo.RemoveCardByElements(t) ? (this.p61(); this.Fau(); this.DeckSlotsPanel.RefreshCardSlot(); this.DeckSlotsPanel.RefreshCardSlotElements(); this.RefreshElementTab(); this.RefreshFullTip()) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 44, "移除卡牌异常"))
     }
     RemoveAllCardSlot()
     {
-        this.DeckInfo && (this.DeckInfo.RemoveAllCard() ? (this.p61(); this.Fau(); this.DeckSlotsPanel.RefreshCardSlot(); this.DeckSlotsPanel.RefreshCardSlotElements(); this.RefreshElementTab(); this.RefreshFullTip()) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 43, "移除卡牌异常"))
+        this.DeckInfo && (this.DeckInfo.RemoveAllCard() ? (this.p61(); this.Fau(); this.DeckSlotsPanel.RefreshCardSlot(); this.DeckSlotsPanel.RefreshCardSlotElements(); this.RefreshElementTab(); this.RefreshFullTip()) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 44, "移除卡牌异常"))
     }
     KV1(t)
     {

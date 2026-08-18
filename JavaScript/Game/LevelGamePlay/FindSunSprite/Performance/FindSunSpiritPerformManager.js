@@ -57,7 +57,7 @@ class FindSunSpiritPerformManager
         {
             t.SetResult()
         };
-        i ? ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(23, 3, "FindSunSpirit", e) : ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(23, "FindSunSpirit", e), await t.Promise
+        i ? ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(24, 3, "FindSunSpirit", e) : ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(24, "FindSunSpirit", e), await t.Promise
     }
     fMg()
     {
@@ -89,11 +89,11 @@ class FindSunSpiritPerformManager
             s = r.SunSpiritEntityIds;
             WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId("虚影找日灵", s; i =>
             {
-                i || Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "虚影找日灵，等待日灵实体失败", ["pbDataIdList", s]);
+                i || Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 49, "虚影找日灵，等待日灵实体失败", ["pbDataIdList", s]);
                 for (const e of r.SunSpiritEntityIds)
                 {
                     var t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
-                    if (!t) return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "虚影找日灵，找不到日灵实体", ["pbDataId", e]));
+                    if (!t) return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 49, "虚影找日灵，找不到日灵实体", ["pbDataId", e]));
                     this.SunSpiritEntityHandleList.push(t)
                 }
                 o.SetResult()
@@ -115,7 +115,7 @@ class FindSunSpiritPerformManager
         for (const d of t.SunSpiritStartGridIndices)
         {
             var h = r[n];
-            if (!h.IsInit) return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "虚影找日灵初始化获取实体失败"));
+            if (!h.IsInit) return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 49, "虚影找日灵初始化获取实体失败"));
             var _;
             f = h.Entity;
             l = f.GetComponent(1);

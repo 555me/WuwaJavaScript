@@ -351,10 +351,10 @@ class TsMoveBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     {
         return EntitySystem_1.EntitySystem.GetComponent(t, 122)?.LastRightSpeed ?? 0
     }
-    static SetPendulumData(t, e, i, n, r, o, a, s, m, y, c, _)
+    static SetPendulumData(t, e, i, n, r, o, s, a, m, y, c, _)
     {
         t = EntitySystem_1.EntitySystem.GetComponent(t, 79);
-        t?.Valid && t.SetPendulumData(e, i, n, r, o, a, s, m, y, c, _)
+        t?.Valid && t.SetPendulumData(e, i, n, r, o, s, a, m, y, c, _)
     }
     static Reset(t)
     {
@@ -494,15 +494,15 @@ class TsMoveBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
         }
         i = t.Entity.GetComponent(50), tmpVector.FromUeVector(n);
         r = GravityUtils_1.GravityUtils.GetZnInGravityForActor(t, tmpVector);
-        let a = r;
-        i?.Valid ? a += i.CharacterMovement.GetGravityZ() * e * (1 - o * CharacterSwimComponent_1.SWIMMING_BUOYANCY) : a += 1960 * e * (1 - o * CharacterSwimComponent_1.SWIMMING_BUOYANCY);
-        n = (r + (a *= Math.pow(CharacterSwimComponent_1.SWIMMING_DECELERATION, e))) / 2 * e;
+        let s = r;
+        i?.Valid ? s += i.CharacterMovement.GetGravityZ() * e * (1 - o * CharacterSwimComponent_1.SWIMMING_BUOYANCY) : s += 1960 * e * (1 - o * CharacterSwimComponent_1.SWIMMING_BUOYANCY);
+        n = (r + (s *= Math.pow(CharacterSwimComponent_1.SWIMMING_DECELERATION, e))) / 2 * e;
         n = MathUtils_1.MathUtils.Clamp(n, 2 * (o - 1) * t.ScaledHalfHeight, 2 * o * t.ScaledHalfHeight);
-        return tmpVector.Reset(), GravityUtils_1.GravityUtils.AddZnInGravityForActor(t, tmpVector, n), i?.Valid ? i.MoveCharacter(tmpVector, e, "SimpleSwim") : t.AddActorWorldOffset(tmpVector.ToUeVector(), "SimpleSwim", !0), tmpVector2.Reset(), GravityUtils_1.GravityUtils.AddZnInGravityForActor(t, tmpVector2, a), tmpVector2.ToUeVector()
+        return tmpVector.Reset(), GravityUtils_1.GravityUtils.AddZnInGravityForActor(t, tmpVector, n), i?.Valid ? i.MoveCharacter(tmpVector, e, "SimpleSwim") : t.AddActorWorldOffset(tmpVector.ToUeVector(), "SimpleSwim", !0), tmpVector2.Reset(), GravityUtils_1.GravityUtils.AddZnInGravityForActor(t, tmpVector2, s), tmpVector2.ToUeVector()
     }
-    static EnterRoll(t, e, i, n, r, o, a)
+    static EnterRoll(t, e, i, n, r, o, s)
     {
-        EntitySystem_1.EntitySystem.GetComponent(t, 42)?.EnterRoll(e, i, n, r, o, a)
+        EntitySystem_1.EntitySystem.GetComponent(t, 42)?.EnterRoll(e, i, n, r, o, s)
     }
     static LeaveRoll(t)
     {
@@ -545,6 +545,22 @@ class TsMoveBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
             0 < i && (MathUtils_1.MathUtils.CommonTempVector.MultiplyEqual(i), TsMoveBlueprintFunctionLibrary.MoveCharacterDetectFloor(t.ActorComp, MathUtils_1.MathUtils.CommonTempVector), t?.MoveCharacter(MathUtils_1.MathUtils.CommonTempVector, Time_1.Time.DeltaTimeSeconds, "TsMoveBlueprintFunctionLibrary.MoveCharacter"))
         }
         return !0
+    }
+    static StartAssistedWalk(t)
+    {
+        EntitySystem_1.EntitySystem.GetComponent(t, 50)?.MoveController.StartAssistedWalk()
+    }
+    static EnterAssistedWalkIdle(t)
+    {
+        EntitySystem_1.EntitySystem.GetComponent(t, 50)?.MoveController.EnterAssistedWalkIdle()
+    }
+    static EnterAssistedWalking(t)
+    {
+        EntitySystem_1.EntitySystem.GetComponent(t, 50)?.MoveController.EnterAssistedWalking()
+    }
+    static LeftAssistedWalking(t)
+    {
+        EntitySystem_1.EntitySystem.GetComponent(t, 50)?.MoveController.LeftAssistedWalking()
     }
     static LeftStartSwing(t)
     {

@@ -138,7 +138,7 @@ class NpcIgnoreCollisionTask extends NpcWaitEntityTask
         var i;
         t = t.GetComponent(219);
         s = this.NpcEntity?.GetComponent(2);
-        t && s && (i = t.GetInteractCollisionActor())?.IsValid() ? (s.Actor.IgnoreActorWhenMoving(i, e, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "忽视场景物体碰撞", ["NpcPbDataId", s.CreatureData.GetPbDataId()], ["SceneItemPbDataId", t.CreatureData.GetPbDataId()], ["Ignore", e])) : this.Phase = 3
+        t && s && (i = t.GetInteractCollisionActor())?.IsValid() ? (s.Actor.IgnoreActorWhenMoving(i, e, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "忽视场景物体碰撞", ["NpcPbDataId", s.CreatureData.GetPbDataId()], ["SceneItemPbDataId", t.CreatureData.GetPbDataId()], ["Ignore", e])) : this.Phase = 3
     }
 }
 //# sourceMappingURL=NpcWaitEntityTaskController.js.map

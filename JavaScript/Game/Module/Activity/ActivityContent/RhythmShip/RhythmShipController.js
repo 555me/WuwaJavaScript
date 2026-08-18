@@ -41,7 +41,7 @@ class RhythmShipController extends ActivityControllerBase_1.ActivityControllerBa
                 {
                     if (o.clu === Protocol_1.Aki.Protocol._eC.Proto_Resident)
                         for (const r of o.vlu) t.TaskInfoMap.set(r.s5n, r);
-                    if (o.clu === Protocol_1.Aki.Protocol._eC.zx0)
+                    if (o.clu === Protocol_1.Aki.Protocol._eC.UB0)
                         for (const n of o.vlu) t.LimitTaskInfoMap.set(n.s5n, n);
                     EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRhythmShipTaskRefresh);
                     for (const i of t.TaskTabList) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRhythmShipTaskTabRefresh, i);
@@ -85,11 +85,11 @@ class RhythmShipController extends ActivityControllerBase_1.ActivityControllerBa
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(19047; this.utC), Net_1.Net.Register(22623; this.ctC), Net_1.Net.Register(19741; this.dtC), Net_1.Net.Register(21012; this.mtC)
+        Net_1.Net.Register(27851; this.utC), Net_1.Net.Register(20564; this.ctC), Net_1.Net.Register(21129; this.dtC), Net_1.Net.Register(21420; this.mtC)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(19047), Net_1.Net.UnRegister(22623), Net_1.Net.UnRegister(19741), Net_1.Net.UnRegister(21012)
+        Net_1.Net.UnRegister(27851), Net_1.Net.UnRegister(20564), Net_1.Net.UnRegister(21129), Net_1.Net.UnRegister(21420)
     }
     static RhythmSetRedDotRequest(t, o, r)
     {
@@ -101,7 +101,7 @@ class RhythmShipController extends ActivityControllerBase_1.ActivityControllerBa
             teC: t || [],
             ieC: o || [],
             reC: r || []
-        }, Net_1.Net.Call(17283, n; e =>
+        }, Net_1.Net.Call(19679, n; e =>
         {
             e?.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (e = ModelManager_1.ModelManager.RhythmShipModel.ActivityData) && (t && e.RedDotInfo?.teC.push(...t), o && e.RedDotInfo?.ieC.push(...o), r && e.RedDotInfo?.reC.push(...r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRhythmShipRedDotRefresh, t, o, r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.RhythmShipModel.ActivityId))
         })
@@ -109,7 +109,7 @@ class RhythmShipController extends ActivityControllerBase_1.ActivityControllerBa
     static RhythmChangePartnerRoleRequest(t)
     {
         var e = new Protocol_1.Aki.Protocol.MZg;
-        e.GZg = t, Net_1.Net.Call(25824, e; e =>
+        e.GZg = t, Net_1.Net.Call(21240, e; e =>
         {
             e?.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && ((e = ModelManager_1.ModelManager.RhythmShipModel.ActivityData) && (e.CurrentRole = t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRhythmShipSelectRoleRefresh))
         })
@@ -119,19 +119,19 @@ class RhythmShipController extends ActivityControllerBase_1.ActivityControllerBa
         var t = new Protocol_1.Aki.Protocol.xZg;
         e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipTaskById(e);
         t.gps = ModelManager_1.ModelManager.RhythmShipModel.GetAllCanGetRewardTaskByType(e.TaskType, e.TaskTab);
-        t.clu = e.TaskType, Net_1.Net.Call(17373, t; e =>
+        t.clu = e.TaskType, Net_1.Net.Call(23557, t; e =>
         {})
     }
     static async RhythmRankListRequest()
     {
         var e, t;
-        TimeUtil_1.TimeUtil.GetServerTime() <= this.r0C || (this.r0C = TimeUtil_1.TimeUtil.GetServerTime() + RhythmShipDefine_1.RHYTHMSHIP_RHYTHM_RANK_REQUEST_TIME, (e = new Protocol_1.Aki.Protocol.IZg).w6n = ModelManager_1.ModelManager.RhythmShipModel.ActivityId, (e = await Net_1.Net.CallAsync(21023, e))?.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (t = ModelManager_1.ModelManager.RhythmShipModel.ActivityData) && (t.FriendLevelRatingInfoList = e.mxf; t.SelfLevelRatingInfoList = e.f91?.YZg))
+        TimeUtil_1.TimeUtil.GetServerTime() <= this.r0C || (this.r0C = TimeUtil_1.TimeUtil.GetServerTime() + RhythmShipDefine_1.RHYTHMSHIP_RHYTHM_RANK_REQUEST_TIME, (e = new Protocol_1.Aki.Protocol.IZg).w6n = ModelManager_1.ModelManager.RhythmShipModel.ActivityId, (e = await Net_1.Net.CallAsync(16928, e))?.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (t = ModelManager_1.ModelManager.RhythmShipModel.ActivityData) && (t.FriendLevelRatingInfoList = e.mxf; t.SelfLevelRatingInfoList = e.f91?.YZg))
     }
     static async RhythmRankListSelfDataRequest()
     {
         var e;
         t = new Protocol_1.Aki.Protocol.RZg;
-        t = (t.w6n = ModelManager_1.ModelManager.RhythmShipModel.ActivityId, await Net_1.Net.CallAsync(22053, t));
+        t = (t.w6n = ModelManager_1.ModelManager.RhythmShipModel.ActivityId, await Net_1.Net.CallAsync(18659, t));
         t?.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (e = ModelManager_1.ModelManager.RhythmShipModel.ActivityData) && (e.SelfLevelRatingInfoList = t.f91?.YZg)
     }
     static RhythmSettleRequest(t, o, r, n, e; i = !1)
@@ -142,7 +142,7 @@ class RhythmShipController extends ActivityControllerBase_1.ActivityControllerBa
         e = new Protocol_1.Aki.Protocol.LZg;
         e.dPf = t;
         e.FZg = o;
-        e.YBs = r, Net_1.Net.Call(27891, e; e =>
+        e.YBs = r, Net_1.Net.Call(28289, e; e =>
         {
             e?.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs || i || (r.SMs = a; r.cJ_ = _; e = {
                 SubLevelId: t,
@@ -164,7 +164,7 @@ class RhythmShipController extends ActivityControllerBase_1.ActivityControllerBa
     static async RhythmMainLineInfoRequest()
     {
         var e = new Protocol_1.Aki.Protocol.aqC;
-        e = await Net_1.Net.CallAsync(28983, e);
+        e = await Net_1.Net.CallAsync(17876, e);
         if (e?.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs)
         {
             e = e.lqC;

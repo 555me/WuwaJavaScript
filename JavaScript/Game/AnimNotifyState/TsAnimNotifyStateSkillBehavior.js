@@ -3,12 +3,12 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
+const TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 SkillBehaviorAction_1 = require("../NewWorld/Character/Common/Component/Skill/SkillBehavior/SkillBehaviorAction");
 SkillBehaviorCondition_1 = require("../NewWorld/Character/Common/Component/Skill/SkillBehavior/SkillBehaviorCondition");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
 skillBehaviorMap = new Map;
-class TsAnimNotifyStateSkillBehavior extends UE.KuroAnimNotifyState
+class TsAnimNotifyStateSkillBehavior extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -16,7 +16,9 @@ class TsAnimNotifyStateSkillBehavior extends UE.KuroAnimNotifyState
         this.技能行为 = void 0
     }
     Constructor()
-    {}
+    {
+        super.Constructor()
+    }
     K2_NotifyTick(i, e, r)
     {
         var t = i.GetOwner();
@@ -26,9 +28,9 @@ class TsAnimNotifyStateSkillBehavior extends UE.KuroAnimNotifyState
         o = t.GetComponent(227);
         l = t.GetComponent(45)?.CurrentSkill;
         if (!a || !l || a.IsSkillMontageInvalid(e.GetName())) return !1;
-        let n = skillBehaviorMap.get(i);
-        if (n || skillBehaviorMap.set(i; n = new Map), n.get(this)) return !1;
-        var s = {
+        let s = skillBehaviorMap.get(i);
+        if (s || skillBehaviorMap.set(i; s = new Map), s.get(this)) return !1;
+        var n = {
             Entity: t,
             SkillComponent: a,
             Skill: l
@@ -36,11 +38,11 @@ class TsAnimNotifyStateSkillBehavior extends UE.KuroAnimNotifyState
         for (let i = 0; i < this.技能行为.Num(); i++)
         {
             var h = this.技能行为.Get(i);
-            if (SkillBehaviorCondition_1.SkillBehaviorCondition.SatisfyGroup(h.SkillBehaviorConditionGroup, h.SkillBehaviorConditionFormula, s))
+            if (SkillBehaviorCondition_1.SkillBehaviorCondition.SatisfyGroup(h.SkillBehaviorConditionGroup, h.SkillBehaviorConditionFormula, n))
             {
-                n.set(this, !0);
+                s.set(this, !0);
                 var v = o?.CreateAnimNotifyContent(e.GetName(); this.exportIndex);
-                if (l.SkillBehaviorAnimNotifyMessageId = v, SkillBehaviorAction_1.SkillBehaviorAction.BeginGroup(h.SkillBehaviorActionGroup, s), !h.SkillBehaviorContinue) break
+                if (l.SkillBehaviorAnimNotifyMessageId = v, SkillBehaviorAction_1.SkillBehaviorAction.BeginGroup(h.SkillBehaviorActionGroup, n), !h.SkillBehaviorContinue) break
             }
         }
         return !0

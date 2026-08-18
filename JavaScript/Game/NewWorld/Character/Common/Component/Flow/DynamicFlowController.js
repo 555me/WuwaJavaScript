@@ -105,11 +105,11 @@ class DynamicFlowController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return this.jYo(), Net_1.Net.Register(19915, DynamicFlowController.WYo), Net_1.Net.Register(19899, DynamicFlowController.KYo), !0
+        return this.jYo(), Net_1.Net.Register(22444, DynamicFlowController.WYo), Net_1.Net.Register(18967, DynamicFlowController.KYo), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(19915), Net_1.Net.UnRegister(19899), !0
+        return Net_1.Net.UnRegister(22444), Net_1.Net.UnRegister(18967), !0
     }
     static jYo()
     {
@@ -161,7 +161,7 @@ class DynamicFlowController extends ControllerBase_1.ControllerBase
         {
             e.PbDataId && (this.PbDataIdFlowDataMap.set(e.PbDataId, t); this.PbDataIdFlowActors.set(e.PbDataId, e)), e.CreatureId && (this.CreatureIdFlowDataMap.set(e.CreatureId, t); this.CreatureIdFlowActors.set(e.CreatureId, e));
             for (const o of t.BubbleData.EntityIds) this.PbDataIdFlowActors.set(o, e);
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "添加动态冒泡", ["PbDataId", e.PbDataId], ["CreatureId", e.CreatureId], ["Type", t.Type], ["FlowName", t.BubbleData.Flow.FlowListName])
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "添加动态冒泡", ["PbDataId", e.PbDataId], ["CreatureId", e.CreatureId], ["Type", t.Type], ["FlowName", t.BubbleData.Flow.FlowListName])
         }
         else
         {
@@ -169,7 +169,7 @@ class DynamicFlowController extends ControllerBase_1.ControllerBase
             this.PbDataIdFlowDataMap.delete(e.PbDataId);
             this.PbDataIdFlowActors.delete(e.PbDataId);
             this.CreatureIdFlowDataMap.delete(e.CreatureId);
-            this.CreatureIdFlowActors.delete(e.CreatureId), Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "移除动态冒泡", ["PbDataId", e.PbDataId], ["CreatureId", e.CreatureId], ["Type", t.Type], ["FlowName", t.BubbleData.Flow.FlowListName])
+            this.CreatureIdFlowActors.delete(e.CreatureId), Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "移除动态冒泡", ["PbDataId", e.PbDataId], ["CreatureId", e.CreatureId], ["Type", t.Type], ["FlowName", t.BubbleData.Flow.FlowListName])
         }
     }
     static GetFlowActorEntityHandle(r)

@@ -13,7 +13,7 @@ class LordGymSecondBossSelectView extends LordGymLordEntranceSelectView_1.LordGy
 {
     OnStart()
     {
-        this.Ucv()
+        this.JCv()
     }
     OpenSelectView()
     {
@@ -32,7 +32,7 @@ class LordGymSecondBossSelectView extends LordGymLordEntranceSelectView_1.LordGy
         o = (0 < r && this.LordEntranceList && 0 <= (r = this.LordEntranceList.indexOf(r)) && (e = r); this.SelectLordEntranceByIndex(e); this.ScrollEntranceIntoView(e); this.RefreshLordGymCurrency(), ModelManager_1.ModelManager.LordGymModel);
         for (const t of this.LordEntranceList) o.RecordNewLordGymEntrance(t)
     }
-    Ucv()
+    JCv()
     {
         this.UiBehaviourHomeBtn?.AddExtraAsyncCallback(async () =>
         {

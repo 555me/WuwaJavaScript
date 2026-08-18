@@ -115,7 +115,7 @@ this.SetSpriteAsync(t.Icon; this.GetSprite(2), !1)]))
         const t = new CustomPromise_1.CustomPromise;
         this.X3i();
         var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("M_VideoTextureMat_RectClip");
-        UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRHIName().includes("Vulkan") ? Log_1.Log.CheckInfo() && Log_1.Log.Info("TextLanguageSearch", 47, "[not] switch material to M_VideoTextureMat_RectClip_InvY", ["GetRHIName()", UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRHIName()], ["SupportVulkan()", UE.KuroRenderingRuntimeBPPluginBPLibrary.SupportVulkan()]) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("TextLanguageSearch", 47, "switch material to M_VideoTextureMat_RectClip", ["GetRHIName()", UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRHIName()], ["SupportVulkan()", UE.KuroRenderingRuntimeBPPluginBPLibrary.SupportVulkan()]); this.hJ = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.MaterialInterface; e =>
+        UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRHIName().includes("Vulkan") ? Log_1.Log.CheckInfo() && Log_1.Log.Info("TextLanguageSearch", 48, "[not] switch material to M_VideoTextureMat_RectClip_InvY", ["GetRHIName()", UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRHIName()], ["SupportVulkan()", UE.KuroRenderingRuntimeBPPluginBPLibrary.SupportVulkan()]) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("TextLanguageSearch", 48, "switch material to M_VideoTextureMat_RectClip", ["GetRHIName()", UE.KuroRenderingRuntimeBPPluginBPLibrary.GetRHIName()], ["SupportVulkan()", UE.KuroRenderingRuntimeBPPluginBPLibrary.SupportVulkan()]); this.hJ = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.MaterialInterface; e =>
         {
             this.GetTexture(10).SetCustomUIMaterial(e);
             t.SetResult()

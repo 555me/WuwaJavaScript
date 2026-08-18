@@ -44,9 +44,9 @@ let PlayerFollowableComponent = PlayerFollowableComponent_1 = class PlayerFollow
         {
             o = new IFollow_1.EntityHandleParameterContext(o);
             if (getHandlerTypeChain.Handle(o), void 0 !== o.OutPlayerFollowerHandlerType) return this.GetOrCreateHandler(o.OutPlayerFollowerHandlerType);
-            Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 72, "[PlayerFollowableComponent] UpdatePlayerFollowers 无handler类型", ["CreatureDataId", e])
+            Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 73, "[PlayerFollowableComponent] UpdatePlayerFollowers 无handler类型", ["CreatureDataId", e])
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 72, "[PlayerFollowableComponent] UpdatePlayerFollowers 无实体Handle", ["CreatureDataId", e])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 73, "[PlayerFollowableComponent] UpdatePlayerFollowers 无实体Handle", ["CreatureDataId", e])
     }
     GetOrCreateHandler(e)
     {
@@ -57,7 +57,7 @@ let PlayerFollowableComponent = PlayerFollowableComponent_1 = class PlayerFollow
             o = o.Create(this.j8);
             if (o) return this.tzf?.set(e, o), o
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 72, "[PlayerFollowableComponent] UpdatePlayerFollowers handler工厂旷工", ["HandlerType", e])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 73, "[PlayerFollowableComponent] UpdatePlayerFollowers handler工厂旷工", ["HandlerType", e])
     }
     OnInitData()
     {

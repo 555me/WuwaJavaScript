@@ -8,7 +8,8 @@ Log_1 = require("../../../../Core/Common/Log");
 TsBaseCharacter_1 = require("../../../Character/TsBaseCharacter");
 SkeletalMeshEffectContext_1 = require("../../../Effect/EffectContext/SkeletalMeshEffectContext");
 EffectSystem_1 = require("../../../Effect/EffectSystem");
-class AnimNotifyStateTrail extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("../../../AnimNotifyState/TsAnimNotifyStateBase");
+class AnimNotifyStateTrail extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -20,6 +21,7 @@ class AnimNotifyStateTrail extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
+        super.Constructor();
         this.Handle = 0
     }
     K2_ValidateAssets()
@@ -28,28 +30,28 @@ class AnimNotifyStateTrail extends UE.KuroAnimNotifyState
     }
     K2_NotifyBegin(t, e, i)
     {
-        if (this.Handle = 0, !t) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 25, "拖尾特效传入空参数", ["动画", e]), !1;
-        if (!this.TrailingConfigData) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 25, "拖尾特效缺失配置", ["动画";
+        if (this.Handle = 0, !t) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 26, "拖尾特效传入空参数", ["动画", e]), !1;
+        if (!this.TrailingConfigData) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 26, "拖尾特效缺失配置", ["动画";
 e.GetName()]), !1;
-        let r = t;
+        let s = t;
         if (this.UseWeapon)
         {
-            var s = "WeaponCase" + this.WeaponCaseIndex;
+            var r = "WeaponCase" + this.WeaponCaseIndex;
             f = t.GetOwner().K2_GetComponentsByClass(UE.SkeletalMeshComponent.StaticClass());
             let e = !1;
             for (let t = 0; t < f.Num(); t++)
-                if (f.Get(t).GetName() === s)
+                if (f.Get(t).GetName() === r)
                 {
-                    r = f.Get(t);
+                    s = f.Get(t);
                     e = !0;
                     break
-                } if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("Render", 25, "AnimNotifyStateTrail未找到武器"), !1
+                } if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("Render", 26, "AnimNotifyStateTrail未找到武器"), !1
         }
-        var e = r.GetOwner();
+        var e = s.GetOwner();
         o = new SkeletalMeshEffectContext_1.SkeletalMeshEffectContext(void 0);
         return e instanceof TsBaseCharacter_1.default && e.CharacterActorComponent?.Entity && (o.EntityId = e.CharacterActorComponent?.Entity.Id);
-        o.SourceObject = r.GetOwner();
-        o.SkeletalMeshComp = r;
+        o.SourceObject = s.GetOwner();
+        o.SkeletalMeshComp = s;
         this.Handle = EffectSystem_1.EffectSystem.SpawnEffect(e, t.D_K2_GetComponentToWorld(); this.TrailingConfigData.ToAssetPathName(), "[AnimNotifyStateTrail.K2_NotifyBegin]", o, 3, void 0), !!EffectSystem_1.EffectSystem.IsValid(this.Handle) && (EffectSystem_1.EffectSystem.SetEffectNotRecord(this.Handle, !0), !0)
     }
     K2_NotifyEnd(t, e)

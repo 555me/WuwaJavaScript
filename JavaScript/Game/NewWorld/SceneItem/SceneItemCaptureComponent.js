@@ -151,7 +151,7 @@ let SceneItemCaptureComponent = class SceneItemCaptureComponent extends EntityCo
         this.MeshHalfHeight = 0;
         this.OBu = () =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "停止声骸掉落物材质控制器的Tick ");
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 21, "停止声骸掉落物材质控制器的Tick ");
             this.qBu = void 0;
             this.l9e.SetEffectGroupProgress(this.GOu; this._9e);
             this.l9e.UpdateMaterialEffectsOnly();
@@ -159,7 +159,7 @@ let SceneItemCaptureComponent = class SceneItemCaptureComponent extends EntityCo
         };
         this.qBu = void 0;
         this.GOu = 0;
-        this.La0 = void 0;
+        this.xa0 = void 0;
         this.GBu = void 0;
         this.Udn = () =>
         {
@@ -187,7 +187,7 @@ this.Entity.Id]); this.Cmn())
     OnClear()
     {
         return this.qBu && (TimerSystem_1.TimerSystem.Remove(this.qBu); this.qBu = void 0);
-        this.La0 && (TimerSystem_1.TimerSystem.Remove(this.La0); this.La0 = void 0);
+        this.xa0 && (TimerSystem_1.TimerSystem.Remove(this.xa0); this.xa0 = void 0);
         this.GBu && (TimerSystem_1.TimerSystem.Remove(this.GBu); this.GBu = void 0);
         this.FBu && (TimerSystem_1.TimerSystem.Remove(this.FBu); this.FBu = void 0), !0
     }
@@ -251,7 +251,7 @@ this.Entity.Id]); this.Cmn())
                 })
             }
         else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 4, "渲染组件添加失败");
-        else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 36, "模型设置为空", ["modelId", e])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 37, "模型设置为空", ["modelId", e])
     }
     Ifr()
     {
@@ -312,10 +312,10 @@ this.Entity.Id]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnScen
                 e.SetPosition(0);
                 e.SetPlayRate(0);
                 e.SetHiddenInGame(!1);
-                this.La0 = TimerSystem_1.TimerSystem.Delay(() =>
+                this.xa0 = TimerSystem_1.TimerSystem.Delay(() =>
                 {
-                    this.La0 = void 0;
-                    this.Entity.Valid && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 101, "延迟停止Tick，SceneItem动画已就绪", ["EntityId";
+                    this.xa0 = void 0;
+                    this.Entity.Valid && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 102, "延迟停止Tick，SceneItem动画已就绪", ["EntityId";
 this.Entity.Id]); e.SetComponentTickEnabled(!1))
                 }, 300, void 0, "SceneItemCapture DisableAnimTick"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "生成抓取幻象Item结束", ["EntityId";
 this.Entity.Id]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSceneItemVisionCaptureAddFinish; this.Ldn; this.Entity.Id)

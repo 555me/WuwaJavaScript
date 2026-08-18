@@ -1,13 +1,13 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, o, r)
 {
-    var n;
-    i = arguments.length;
-    s = i < 3 ? t : null === r ? r = Object.getOwnPropertyDescriptor(t, o) : r;
+    var i;
+    n = arguments.length;
+    s = n < 3 ? t : null === r ? r = Object.getOwnPropertyDescriptor(t, o) : r;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) s = Reflect.decorate(e, t, o, r);
     else
-        for (var l = e.length - 1; 0 <= l; l--)(n = e[l]) && (s = (i < 3 ? n(s) : 3 < i ? n(t, o, s) : n(t, o)) || s);
-    return 3 < i && s && Object.defineProperty(t, o, s), s
+        for (var l = e.length - 1; 0 <= l; l--)(i = e[l]) && (s = (n < 3 ? i(s) : 3 < n ? i(t, o, s) : i(t, o)) || s);
+    return 3 < n && s && Object.defineProperty(t, o, s), s
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -38,9 +38,10 @@ let MonsterDebugComponent = class MonsterDebugComponent extends EntityComponent_
         this.j3 = void 0;
         this.uqf = !1;
         this.wK = !1;
+        this.Tsy = void 0;
         this.tGf = e =>
         {
-            !this.Entity.Active || ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.Id !== e || this.lqf || (FormationDataController_1.FormationDataController.GlobalIsInFight && (this.wK = !0); this.tWr(); this.lqf = !0)
+            this.lqf || !this.Entity.Active || ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.Id !== e || this.Rsy() || (FormationDataController_1.FormationDataController.GlobalIsInFight && (this.wK = !0); this.tWr(); this.lqf = !0)
         };
         this.Dca = () =>
         {
@@ -63,6 +64,22 @@ let MonsterDebugComponent = class MonsterDebugComponent extends EntityComponent_
     {
         return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.MonsterDebug; this.tGf), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharBeDamage; this.Dca), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe);
         this.BCe(), !0
+    }
+    Rsy()
+    {
+        if (void 0 === this.Tsy)
+        {
+            var e = this.Entity.GetComponent(0);
+            if (!e) return !1;
+            if (e.IsConcomitantEntity)
+            {
+                var t = ModelManager_1.ModelManager.CreatureModel?.GetPlayerId();
+                if (void 0 === t) return !1;
+                this.Tsy = e.GetSummonerPlayerId() === t
+            }
+            else this.Tsy = !1
+        }
+        return this.Tsy
     }
     tWr()
     {

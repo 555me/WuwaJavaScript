@@ -71,14 +71,14 @@ class GolemHackingController extends ActivityControllerBase_1.ActivityController
     }
     async RequestGolemCrackUpdate(e)
     {
-        if (this.GetActivityData().GetLevelInfo(e).State === Protocol_1.Aki.Protocol.bRp.Proto_GolemCrackFinished) Log_1.Log.CheckDebug() && Log_1.Log.Debug("GolemHacking", 77, "已完成骇入活动玩法 - 重复挑战", ["LevelId", e]);
+        if (this.GetActivityData().GetLevelInfo(e).State === Protocol_1.Aki.Protocol.bRp.Proto_GolemCrackFinished) Log_1.Log.CheckDebug() && Log_1.Log.Debug("GolemHacking", 78, "已完成骇入活动玩法 - 重复挑战", ["LevelId", e]);
         else
         {
             var i = new Protocol_1.Aki.Protocol.ERp;
-            i = (i.w6n = this.ActivityId; i.LRp = new Protocol_1.Aki.Protocol.LRp; i.LRp.s5n = e, await Net_1.Net.CallAsync(22436, i));
+            i = (i.w6n = this.ActivityId; i.LRp = new Protocol_1.Aki.Protocol.LRp; i.LRp.s5n = e, await Net_1.Net.CallAsync(26173, i));
             if (!i) return !1;
-            if (i.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs) return ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(i.G9n, 16579), !1;
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("GolemHacking", 77, "已完成骇入活动玩法 - 首次挑战", ["LevelId", e]);
+            if (i.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs) return ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(i.G9n, 19287), !1;
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("GolemHacking", 78, "已完成骇入活动玩法 - 首次挑战", ["LevelId", e]);
             this.GetActivityData().OnLevelClear(e)
         }
         return !0

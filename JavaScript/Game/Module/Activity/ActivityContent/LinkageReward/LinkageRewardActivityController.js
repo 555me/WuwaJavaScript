@@ -42,8 +42,8 @@ class LinkageRewardActivityController extends ActivityControllerBase_1.ActivityC
             const l = Protocol_1.Aki.Protocol.QZC.Proto_NormalCheckIn;
             var n = i.GetUnlockUnclaimedRewardIds(o);
             const s = i.GetUnlockUnclaimedRewardIds(l);
-            c = this.z$p(n, o);
-            _ = this.z$p(s, l);
+            c = this.iWp(n, o);
+            _ = this.iWp(s, l);
             if (0 < n.length && 0 < s.length)
             {
                 const v = [];
@@ -52,16 +52,16 @@ class LinkageRewardActivityController extends ActivityControllerBase_1.ActivityC
                     e ? (v.push(...c); this.GetRewardById(t, s[0], l, s; e =>
                     {
                         e && v.push(..._);
-                        this.J$p(this.Kl0(v)), a?.()
+                        this.rWp(this.e10(v)), a?.()
                     })) : a?.()
                 })
             }
             else 0 < n.length ? this.GetRewardById(t, n[0], o, n; e =>
             {
-                e && this.J$p(c), a?.()
+                e && this.rWp(c), a?.()
             }) : 0 < s.length ? this.GetRewardById(t, s[0], l, s; e =>
             {
-                e && this.J$p(_), a?.()
+                e && this.rWp(_), a?.()
             }) : this.GetRewardById(t, e, r, [e], () =>
             {
                 a?.()
@@ -77,17 +77,17 @@ class LinkageRewardActivityController extends ActivityControllerBase_1.ActivityC
         var o = Protocol_1.Aki.Protocol.VZC.create();
         const n = a?.length ? [...a] : [t];
         l = (o.B6n = n; o.h5n = r, ModelManager_1.ModelManager.ActivityModel.GetActivityById(e));
-        l && l.SetRewardsToGotState(n, r), Net_1.Net.Call(28423, o; e =>
+        l && l.SetRewardsToGotState(n, r), Net_1.Net.Call(20839, o; e =>
         {
             var t = e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs;
-            t || (l?.RevertOptimisticClaimReward(n, r), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25674)), i?.(t)
+            t || (l?.RevertOptimisticClaimReward(n, r), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16648)), i?.(t)
         })
     }
     static RSc(e)
     {
         return ModelManager_1.ModelManager.ActivityModel.GetActivityById(e)
     }
-    static z$p(e, t)
+    static iWp(e, t)
     {
         var r = new Map;
         for (const _ of e)
@@ -110,11 +110,11 @@ class LinkageRewardActivityController extends ActivityControllerBase_1.ActivityC
         }
         return Array.from(r.values())
     }
-    static J$p(e)
+    static rWp(e)
     {
         e.length <= 0 || ControllerHolder_1.ControllerHolder.ItemRewardController.OpenCommonRewardView(1009, e)
     }
-    static Kl0(e)
+    static e10(e)
     {
         var t = new Map;
         for (const i of e)

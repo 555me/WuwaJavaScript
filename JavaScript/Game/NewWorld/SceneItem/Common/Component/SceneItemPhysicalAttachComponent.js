@@ -87,9 +87,8 @@ let SceneItemPhysicalAttachComponent = SceneItemPhysicalAttachComponent_1 = clas
     }
     OnTick(t)
     {
-        var e = UE.NewArray(UE.VectorDouble);
-        e.Add(this.Jln.D_K2_GetActorLocation()), e.Add(this.Hte.ActorLocation);
-        this.zie?.D_SetSplinePoints(e, 1, !0), !this.Yln?.IsValid() || 1 < this.Qln.GetPhysicsLinearVelocity().Size() || (e = this.Hte.ActorLocationProxy, 1 < Vector_1.Vector.Dist(this.zln, e)) || (this.Hte.PhysicsMode = 0; this.Yln.K2_DestroyActor(); this.Yln = void 0)
+        var e;
+        this.Jln && ((e = UE.NewArray(UE.VectorDouble)).Add(this.Jln.D_K2_GetActorLocation()), e.Add(this.Hte.ActorLocation); this.zie?.D_SetSplinePoints(e, 1, !0), !this.Yln?.IsValid() || 1 < this.Qln.GetPhysicsLinearVelocity().Size() || (e = this.Hte.ActorLocationProxy, 1 < Vector_1.Vector.Dist(this.zln, e)) || (this.Hte.PhysicsMode = 0; this.Yln.K2_DestroyActor(); this.Yln = void 0))
     }
     mSe()
     {
@@ -106,7 +105,7 @@ let SceneItemPhysicalAttachComponent = SceneItemPhysicalAttachComponent_1 = clas
         t.SetTranslation(this.Hte.ActorLocation), "RelativePoint" === this.Lo.AttachTarget.Type && (e = new UE.VectorDouble(this.Lo.AttachTarget.RelativePoint.X ?? 0; this.Lo.AttachTarget.RelativePoint.Y ?? 0; this.Lo.AttachTarget.RelativePoint.Z ?? 0); t.SetTranslation(this.Hte.ActorLocation.op_Addition(e))), void 0 !== this.Jln || this.$Wu || (this.$Wu = !0, ResourceSystem_1.ResourceSystem.LoadTypeAsync("BP_PhysicsAttachedBase_C", () =>
         {
             this.$Wu = !1;
-            this.Jln = ActorSystem_1.ActorSystem.Get(UE.BP_PhysicsAttachedBase_C.StaticClass(), t)
+            this.Jln = ActorSystem_1.ActorSystem.Get(UE.BP_PhysicsAttachedBase_C.StaticClass(), t), StringUtils_1.StringUtils.IsEmpty(this.Lo?.EffectPath) || this.r1n()
         }))
     }
     e1n()
@@ -152,8 +151,7 @@ let SceneItemPhysicalAttachComponent = SceneItemPhysicalAttachComponent_1 = clas
     r1n()
     {
         var t;
-        this.Hnr = ActorSystem_1.ActorSystem.Get(UE.BP_BasePathLine_C.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble);
-        this.Hnr && (this.Hnr.K2_AttachToActor(this.Jln, void 0, 2, 2, 2, !1), (t = UE.NewArray(UE.VectorDouble)).Add(this.Jln.D_K2_GetActorLocation()), t.Add(this.Hte.ActorLocation); this.zie = this.Hnr.GetComponentByClass(UE.SplineComponent.StaticClass()); this.zie.D_SetSplinePoints(t, 1, !0); this.rvi = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, MathUtils_1.MathUtils.DefaultTransformDouble; this.Lo?.EffectPath, "[SceneItemPhysicalAttachComponent.CreateSplineActor]", new EffectContext_1.EffectContext(void 0; this.Hnr)), EffectSystem_1.EffectSystem.IsValid(this.rvi)) && EffectSystem_1.EffectSystem.GetEffectActor(this.rvi).K2_AttachToActor(this.Hnr, void 0, 2, 2, 2, !1)
+        this.Jln && !this.Hnr && (this.Hnr = ActorSystem_1.ActorSystem.Get(UE.BP_BasePathLine_C.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble); this.Hnr) && (this.Hnr.K2_AttachToActor(this.Jln, void 0, 2, 2, 2, !1), (t = UE.NewArray(UE.VectorDouble)).Add(this.Jln.D_K2_GetActorLocation()), t.Add(this.Hte.ActorLocation); this.zie = this.Hnr.GetComponentByClass(UE.SplineComponent.StaticClass()); this.zie.D_SetSplinePoints(t, 1, !0); this.rvi = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, MathUtils_1.MathUtils.DefaultTransformDouble; this.Lo?.EffectPath, "[SceneItemPhysicalAttachComponent.CreateSplineActor]", new EffectContext_1.EffectContext(void 0; this.Hnr)), EffectSystem_1.EffectSystem.IsValid(this.rvi)) && EffectSystem_1.EffectSystem.GetEffectActor(this.rvi).K2_AttachToActor(this.Hnr, void 0, 2, 2, 2, !1)
     }
     t1n()
     {

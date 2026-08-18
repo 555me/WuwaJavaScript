@@ -39,7 +39,7 @@ class LevelEventEnableSplineMoveModel extends LevelGeneralBase_1.LevelEventBase
             this.jwu = i;
             var s;
             o = this.jwu.Config;
-            n instanceof LevelGeneralContextDefine_1.TriggerContext && (r = n.TriggerEntityId ? EntitySystem_1.EntitySystem.Get(n.TriggerEntityId) : void 0; s = n.OtherEntityId ? EntitySystem_1.EntitySystem.Get(n.OtherEntityId) : void 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("LevelEvent", 39, "EnableSplineMoveModel: Trigger触发", ["TargetType", o.Target.Type], ["SplineMoveType", o.Type], ["SplineEntityId", o.SplineEntityId], ["TriggerEntity", r?.GetComponent(0)?.GetPbDataId()], ["OtherEntity", s?.GetComponent(0)?.GetPbDataId()]);
+            n instanceof LevelGeneralContextDefine_1.TriggerContext && (r = n.TriggerEntityId ? EntitySystem_1.EntitySystem.Get(n.TriggerEntityId) : void 0; s = n.OtherEntityId ? EntitySystem_1.EntitySystem.Get(n.OtherEntityId) : void 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("LevelEvent", 40, "EnableSplineMoveModel: Trigger触发", ["TargetType", o.Target.Type], ["SplineMoveType", o.Type], ["SplineEntityId", o.SplineEntityId], ["TriggerEntity", r?.GetComponent(0)?.GetPbDataId()], ["OtherEntity", s?.GetComponent(0)?.GetPbDataId()]);
             let e = void 0;
             t = !1;
             switch (o.Target.Type)

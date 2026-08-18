@@ -20,9 +20,9 @@ class RoleLangCustomUpdateManager
     constructor()
     {
         this.CIr = new Map;
-        this.qSv = new Map;
-        this.NEv = new Set;
-        this.RBv = new Set;
+        this.sUv = new Map;
+        this.uBv = new Set;
+        this.boy = new Set;
         this.NoSpaceTime = 0;
         this.CheckAllDownloadComplete = t =>
         {
@@ -36,49 +36,49 @@ class RoleLangCustomUpdateManager
                 ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Notice_VoiceDIY_Download_Success")
             }
         };
-        this.zbv = void 0;
-        this.Jbv = void 0;
-        this.Zbv = !1
+        this.w6v = void 0;
+        this.b6v = void 0;
+        this.P6v = !1
     }
     Init()
     {}
     Clear()
     {
         this.CIr.clear();
-        this.qSv.clear();
-        this.NEv.clear();
-        this.RBv.clear()
+        this.sUv.clear();
+        this.uBv.clear();
+        this.boy.clear()
     }
     GetPackageName(t)
     {
         var e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleLangStateGroup(t.RoleId);
-        return StringUtils_1.StringUtils.IsBlank(e) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Role", 77, "GetPackageName StateGroup 为空", ["roleId", t.RoleId]), "") : (t = LanguageSystem_1.LanguageSystem.GetLanguageDefineByType(t.LangIndex).AudioCode, StringUtils_1.StringUtils.Format(PACKAGE_NAME, e, t))
+        return StringUtils_1.StringUtils.IsBlank(e) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Role", 78, "GetPackageName StateGroup 为空", ["roleId", t.RoleId]), "") : (t = LanguageSystem_1.LanguageSystem.GetLanguageDefineByType(t.LangIndex).AudioCode, StringUtils_1.StringUtils.Format(PACKAGE_NAME, e, t))
     }
     async StartDownload(e)
     {
         var i = this.GetPackageName(e);
-        if (this.NEv.has(i)) return this.NEv.delete(i), !1;
+        if (this.uBv.has(i)) return this.uBv.delete(i), !1;
         let r = this.CIr.get(i);
         s = !1;
         if (!r)
         {
-            let t = this.qSv.get(i);
-            t || (t = ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateRoleVoiceUpdater(i, [i], 0); this.qSv.set(i, t));
+            let t = this.sUv.get(i);
+            t || (t = ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateRoleVoiceUpdater(i, [i], 0); this.sUv.set(i, t));
             try
             {
                 r = await t
             }
             finally
             {
-                this.qSv.delete(i), r && this.NEv.has(i) && (r.Stop(); this.NEv.delete(i); s = !0)
+                this.sUv.delete(i), r && this.uBv.has(i) && (r.Stop(); this.uBv.delete(i); s = !0)
             }
-            if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("Role", 77, "StartDownload CreateRoleVoiceUpdater 返回空", ["roleId", e.RoleId], ["langType", e.LangIndex], ["name", i]), !1;
+            if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("Role", 78, "StartDownload CreateRoleVoiceUpdater 返回空", ["roleId", e.RoleId], ["langType", e.LangIndex], ["name", i]), !1;
             this.CIr.has(i) || (this.CIr.set(i, r), r.AddOnDownloadFinish(this.CheckAllDownloadComplete))
         }
         if (s) return !1;
-        if (this.RBv.has(i)) return !1;
+        if (this.boy.has(i)) return !1;
         if (1 === r.UpdateStatus) return !1;
-        this.RBv.add(i);
+        this.boy.add(i);
         try
         {
             await r.UpdateResourceProcedure().catch(() =>
@@ -86,20 +86,20 @@ class RoleLangCustomUpdateManager
         }
         finally
         {
-            this.RBv.delete(i)
+            this.boy.delete(i)
         }
         return 4 === r.UpdateStatus
     }
     IsDownloading(t)
     {
         t = this.GetPackageName(t);
-        return this.qSv.has(t) ? !this.NEv.has(t) : 1 === this.CIr.get(t)?.UpdateStatus
+        return this.sUv.has(t) ? !this.uBv.has(t) : 1 === this.CIr.get(t)?.UpdateStatus
     }
     PauseDownload(t)
     {
         var e;
         i = this.GetPackageName(t);
-        this.qSv.has(i) ? this.NEv.add(i) : (e = this.CIr.get(i)) ? e.Stop() : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 77, "PauseDownload 未找到 Updater", ["roleId", t.RoleId], ["langType", t.LangIndex], ["name", i])
+        this.sUv.has(i) ? this.uBv.add(i) : (e = this.CIr.get(i)) ? e.Stop() : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 78, "PauseDownload 未找到 Updater", ["roleId", t.RoleId], ["langType", t.LangIndex], ["name", i])
     }
     GetDownloadProgress(t)
     {
@@ -122,7 +122,7 @@ class RoleLangCustomUpdateManager
         var t = this.GetPackageName(t);
         e = ResPackageInfo_1.ResPackageInfo.GetRoleVoiceInfo(t);
         if (e && e.IsCompleteDownload()) return 2;
-        if (this.qSv.has(t)) return 1;
+        if (this.sUv.has(t)) return 1;
         e = this.CIr.get(t);
         if (!e) return 0;
         switch (e.UpdateStatus)
@@ -149,9 +149,9 @@ class RoleLangCustomUpdateManager
     }
     IsListDownloading()
     {
-        return this.Jbv ? !this.Zbv : 1 === this.zbv?.UpdateStatus
+        return this.b6v ? !this.P6v : 1 === this.w6v?.UpdateStatus
     }
-    ePv(t)
+    A6v(t)
     {
         var e = [];
         for (const r of t)
@@ -163,35 +163,35 @@ class RoleLangCustomUpdateManager
     }
     async StartDownloadList(t)
     {
-        t = this.ePv(t);
+        t = this.A6v(t);
         if (0 === t.length) return !1;
         let e = !1;
-        if (!this.zbv)
+        if (!this.w6v)
         {
-            this.Jbv || (this.Jbv = ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateRoleVoiceUpdater("RoleVoiceList", t, 0));
+            this.b6v || (this.b6v = ResUpdateFactory_1.ResourceDiffUpdaterFactory.CreateRoleVoiceUpdater("RoleVoiceList", t, 0));
             try
             {
-                this.zbv = await this.Jbv
+                this.w6v = await this.b6v
             }
             finally
             {
-                this.Jbv = void 0;
-                this.zbv && this.Zbv && (this.zbv.Stop(); this.Zbv = !1; e = !0)
+                this.b6v = void 0;
+                this.w6v && this.P6v && (this.w6v.Stop(); this.P6v = !1; e = !0)
             }
-            if (!this.zbv) return Log_1.Log.CheckError() && Log_1.Log.Error("Role", 77, "StartDownloadList CreateRoleVoiceUpdater 返回空"), !1
+            if (!this.w6v) return Log_1.Log.CheckError() && Log_1.Log.Error("Role", 78, "StartDownloadList CreateRoleVoiceUpdater 返回空"), !1
         }
-        return !e && 1 !== this.zbv.UpdateStatus && (await this.zbv.UpdateResourceProcedure().catch(() =>
-        {}); 4 === this.zbv.UpdateStatus)
+        return !e && 1 !== this.w6v.UpdateStatus && (await this.w6v.UpdateResourceProcedure().catch(() =>
+        {}); 4 === this.w6v.UpdateStatus)
     }
     PauseDownloadList()
     {
-        this.Jbv ? this.Zbv = !0 : this.zbv ? this.zbv.Stop() : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 77, "PauseDownloadList 未找到 ListUpdater")
+        this.b6v ? this.P6v = !0 : this.w6v ? this.w6v.Stop() : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 78, "PauseDownloadList 未找到 ListUpdater")
     }
     DeletePackageList(t)
     {
-        t = this.ePv(t);
-        this.zbv && (1 === this.zbv.UpdateStatus && this.zbv.Stop(); this.zbv = void 0);
-        this.Zbv = !1, 0 !== t.length && ResourceUpdateManager_1.ResourceDiffUpdaterManager.VoiceModule.Delete(t)
+        t = this.A6v(t);
+        this.w6v && (1 === this.w6v.UpdateStatus && this.w6v.Stop(); this.w6v = void 0);
+        this.P6v = !1, 0 !== t.length && ResourceUpdateManager_1.ResourceDiffUpdaterManager.VoiceModule.Delete(t)
     }
 }
 exports.RoleLangCustomUpdateManager = RoleLangCustomUpdateManager;

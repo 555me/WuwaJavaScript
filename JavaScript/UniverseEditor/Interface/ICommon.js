@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.EOutAreaBorderType = exports.EOutAreaBorderEffectType = exports.EOutAreaBorderTipType = exports.EAreaFunctionType = exports.EUnlockAtlasSystemTypeV2 = exports.EEntityLogic = exports.ENightmareSettlementSystemVarType = exports.EMotorParkourSystemVarType = exports.vehicleTypeCnMap = exports.getNpcPerformStatesByType = exports.getNpcPerformStateTypes = exports.npcPerformStateConfig = void 0;
+exports.EGiantResponseType = exports.EGiantStableValueBoundary = exports.EGiantEcoType = exports.EGiantStableValueType = exports.EGiantRoleState = exports.EGiantTriggerType = exports.EGiantIdleType = exports.EGiantAnimationType = exports.countNameMap = exports.elementalTypeNameByValue = exports.EOutAreaBorderType = exports.EOutAreaBorderEffectType = exports.EOutAreaBorderTipType = exports.EAreaFunctionType = exports.EUnlockAtlasSystemTypeV2 = exports.EEntityLogic = exports.ENightmareSettlementSystemVarType = exports.EMotorParkourSystemVarType = exports.vehicleTypeCnMap = exports.getNpcPerformStatesByType = exports.getNpcPerformStateTypes = exports.npcPerformStateConfig = void 0;
 exports.npcPerformStateConfig = {
     "幽灵态": ["常态", "幽灵"],
     "禁锢态": ["常态", "禁锢"],
@@ -20,7 +20,7 @@ function getNpcPerformStateMap()
         {
             var e = new Set;
             npcPerformStatesMap.set(t[0], e);
-            for (const r of t[1]) e.add(r)
+            for (const o of t[1]) e.add(o)
         }
     }
     return npcPerformStatesMap
@@ -36,7 +36,7 @@ function getNpcPerformStatesByType(e)
     e = getNpcPerformStateMap().get(e);
     return e ? Array.from(e.keys()) : []
 }
-var EMotorParkourSystemVarType, ENightmareSettlementSystemVarType, EEntityLogic, EUnlockAtlasSystemTypeV2, EAreaFunctionType, EOutAreaBorderTipType, EOutAreaBorderEffectType, EOutAreaBorderType;
+var EMotorParkourSystemVarType, ENightmareSettlementSystemVarType, EEntityLogic, EUnlockAtlasSystemTypeV2, EAreaFunctionType, EOutAreaBorderTipType, EOutAreaBorderEffectType, EOutAreaBorderType, EGiantAnimationType, EGiantIdleType, EGiantTriggerType, EGiantRoleState, EGiantStableValueType, EGiantEcoType, EGiantStableValueBoundary, EGiantResponseType;
 exports.getNpcPerformStateTypes = getNpcPerformStateTypes;
 exports.getNpcPerformStatesByType = getNpcPerformStatesByType;
 exports.vehicleTypeCnMap = {
@@ -48,7 +48,8 @@ exports.vehicleTypeCnMap = {
         CoBathingEmptyVehicle: "共浴用不可控空场景物件载具(2.4)",
         Motorcycle: "摩托(3.0)",
         Thunderbird: "雷鸟(3.3)",
-        CyberpunkShareEmptyVehicle: "赛博朋克联动共乘空场景物件载具(3.4)"
+        CyberpunkShareEmptyVehicle: "赛博朋克联动共乘空场景物件载具(3.4)",
+        WoodenOxenAndFlowingHorses: "木牛流马"
     },
     function (e)
     {
@@ -87,4 +88,52 @@ exports.vehicleTypeCnMap = {
     {
         e[e.AirCurrent = 0] = "AirCurrent"
     }(EAreaFunctionType = exports.EAreaFunctionType || (exports.EAreaFunctionType = {})), (EOutAreaBorderTipType = exports.EOutAreaBorderTipType || (exports.EOutAreaBorderTipType = {})).DownTimeTextTip = "DownTimeTextTip", (EOutAreaBorderEffectType = exports.EOutAreaBorderEffectType || (exports.EOutAreaBorderEffectType = {})).BuffId = "BuffId", (EOutAreaBorderType = exports.EOutAreaBorderType || (exports.EOutAreaBorderType = {})).TeleportTimer = "TeleportTimer";
+exports.elementalTypeNameByValue = {
+    "关卡.Common.匣子元素.火": "火",
+    "关卡.Common.匣子元素.水": "水",
+    "关卡.Common.匣子元素.木": "木"
+};
+exports.countNameMap = {
+        [0]: "全部满足",
+        1: "任意满足"
+    },
+    function (e)
+    {
+        e.Idle = "Idle";
+        e.Special = "Special"
+    }(EGiantAnimationType = exports.EGiantAnimationType || (exports.EGiantAnimationType = {})),
+    function (e)
+    {
+        e.Common = "Common";
+        e.Watch = "Watch";
+        e.Akimbo = "Akimbo";
+        e.Rest = "Rest"
+    }(EGiantIdleType = exports.EGiantIdleType || (exports.EGiantIdleType = {})),
+    function (e)
+    {
+        e.RoleState = "RoleState";
+        e.StableValue = "StableValue";
+        e.EnterArea = "EnterArea"
+    }(EGiantTriggerType = exports.EGiantTriggerType || (exports.EGiantTriggerType = {})), (EGiantRoleState = exports.EGiantRoleState || (exports.EGiantRoleState = {})).Death = "Death",
+    function (e)
+    {
+        e.Region = "Region";
+        e.Total = "Total"
+    }(EGiantStableValueType = exports.EGiantStableValueType || (exports.EGiantStableValueType = {})),
+    function (e)
+    {
+        e.Fire = "Fire";
+        e.Water = "Water";
+        e.Wood = "Wood"
+    }(EGiantEcoType = exports.EGiantEcoType || (exports.EGiantEcoType = {})),
+    function (e)
+    {
+        e.Open = "Open";
+        e.Closed = "Closed"
+    }(EGiantStableValueBoundary = exports.EGiantStableValueBoundary || (exports.EGiantStableValueBoundary = {})),
+    function (e)
+    {
+        e.PlayAnimation = "PlayAnimation";
+        e.PlayFlow = "PlayFlow"
+    }(EGiantResponseType = exports.EGiantResponseType || (exports.EGiantResponseType = {}));
 //# sourceMappingURL=ICommon.js.map

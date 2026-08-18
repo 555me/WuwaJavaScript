@@ -3,10 +3,10 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-Log_1 = require("../../Core/Common/Log");
+const Log_1 = require("../../Core/Common/Log");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
-class TsAnimNotifyStateReplaceHitEffect extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateReplaceHitEffect extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -14,7 +14,9 @@ class TsAnimNotifyStateReplaceHitEffect extends UE.KuroAnimNotifyState
         this.Setting = void 0
     }
     Constructor()
-    {}
+    {
+        super.Constructor()
+    }
     K2_NotifyBegin(e, t, r)
     {
         var s;

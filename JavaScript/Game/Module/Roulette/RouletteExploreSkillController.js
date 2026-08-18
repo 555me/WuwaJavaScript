@@ -67,9 +67,9 @@ RouletteExploreSkillController.oPg = () =>
 {
     ControllerHolder_1.ControllerHolder.MotorcycleDevelopController.OpenMotorTechTreeSwitchView()
 };
-RouletteExploreSkillController.jXp = () =>
+RouletteExploreSkillController.JFp = () =>
 {
     ControllerHolder_1.ControllerHolder.QuestMultiLineController.OpenQuestMultiLineView()
 };
-RouletteExploreSkillController.XGm = new Map([[210013, _a.YGm], [210018, _a.zGm], [210015, _a.JGm], [210016, _a.JGm], [210017, _a.JGm], [210011, _a.ZGm], [210012, _a.eFm], [700103, _a.tFm], [10001007, _a.Z7m], [10001008, _a.oWm], [800003, _a.cBf], [2100081, _a.IGf], [10001012, _a.IGf], [10001100, _a.oPg], [10001101, _a.jXp]]);
+RouletteExploreSkillController.XGm = new Map([[210013, _a.YGm], [210018, _a.zGm], [210015, _a.JGm], [210016, _a.JGm], [210017, _a.JGm], [210011, _a.ZGm], [210012, _a.eFm], [700103, _a.tFm], [10001007, _a.Z7m], [10001008, _a.oWm], [800003, _a.cBf], [2100081, _a.IGf], [10001012, _a.IGf], [10001100, _a.oPg], [10001101, _a.JFp]]);
 //# sourceMappingURL=RouletteExploreSkillController.js.map

@@ -44,7 +44,7 @@ class QuestUpdateTipsController extends MissionPanelControllerBase_1.MissionPane
         };
         this.fqn = () =>
         {
-            switch (Log_1.Log.CheckInfo() && Log_1.Log.Info("Log", 18, "MissionPanel:Press Track"); this.oxn)
+            switch (Log_1.Log.CheckInfo() && Log_1.Log.Info("Log", 19, "MissionPanel:Press Track"); this.oxn)
             {
                 case 1:
                     this.$pt.StopCurrentSequence(!0, !0);
@@ -86,10 +86,10 @@ class QuestUpdateTipsController extends MissionPanelControllerBase_1.MissionPane
         {
             var i = e.QuestId;
             let s = ModelManager_1.ModelManager.QuestNewModel.GetQuest(i);
-            s && (s.IsNewQuest = !1, e.IsSkipAnim ? (QuestController_1.QuestNewController.RequestTrackQuest(i, !0, 0); this.axn(t)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Log", 18, "MissionPanel: 开始执行任务更新提示流程", ["questId", i]); this.oxn = 1; this.DU_() || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Log", 18, "MissionPanel:QuestUpdateStart - MissionOut开始播放", ["questId", i]); this.ZG_(!1); this.QG_ = new CustomPromise_1.CustomPromise; this.$pt.PlayLevelSequenceByName("MissionOut"), await this.QG_.Promise), (s = ModelManager_1.ModelManager.QuestNewModel.GetQuest(i)) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Log", 18, "MissionPanel:QuestUpdateStart - MISSION_IN开始播放", ["questId", i]); this.jZe.OnBeforePlayShowSequence(e); this.ZG_(!0); this.KG_ = new CustomPromise_1.CustomPromise; this.$pt.PlayLevelSequenceByName("MissionIn"), await this.KG_.Promise; this.JG_ || (this.oxn = 2, Log_1.Log.CheckInfo() && Log_1.Log.Info("Log", 18, "MissionPanel:QuestUpdateStay", ["questId", i]); e = this.e2_(e.QuestId); this.XG_ = new CustomPromise_1.CustomPromise; this.rct = TimerSystem_1.TimerSystem.Delay(() =>
+            s && (s.IsNewQuest = !1, e.IsSkipAnim ? (QuestController_1.QuestNewController.RequestTrackQuest(i, !0, 0); this.axn(t)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Log", 19, "MissionPanel: 开始执行任务更新提示流程", ["questId", i]); this.oxn = 1; this.DU_() || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Log", 19, "MissionPanel:QuestUpdateStart - MissionOut开始播放", ["questId", i]); this.ZG_(!1); this.QG_ = new CustomPromise_1.CustomPromise; this.$pt.PlayLevelSequenceByName("MissionOut"), await this.QG_.Promise), (s = ModelManager_1.ModelManager.QuestNewModel.GetQuest(i)) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Log", 19, "MissionPanel:QuestUpdateStart - MISSION_IN开始播放", ["questId", i]); this.jZe.OnBeforePlayShowSequence(e); this.ZG_(!0); this.KG_ = new CustomPromise_1.CustomPromise; this.$pt.PlayLevelSequenceByName("MissionIn"), await this.KG_.Promise; this.JG_ || (this.oxn = 2, Log_1.Log.CheckInfo() && Log_1.Log.Info("Log", 19, "MissionPanel:QuestUpdateStay", ["questId", i]); e = this.e2_(e.QuestId); this.XG_ = new CustomPromise_1.CustomPromise; this.rct = TimerSystem_1.TimerSystem.Delay(() =>
             {
                 this.XG_?.SetResult(!0)
-            }, e), await this.XG_.Promise), Log_1.Log.CheckInfo() && Log_1.Log.Info("Log", 18, "MissionPanel:QuestUpdateEnd - MISSION_OUT开始播放", ["questId", i]); this.oxn = 3; this.ZG_(!0); this.jZe.OnBeforePlayHideSequence(); this.YG_ = new CustomPromise_1.CustomPromise; this.$pt.PlayLevelSequenceByName("MissionOut"), await this.YG_.Promise) : this.oxn = 3, Log_1.Log.CheckInfo() && Log_1.Log.Info("Log", 18, "MissionPanel:QuestUpdateEnd - MISSION_IN开始播放", ["questId", i]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.QuestUpdateTipsEndSequenceStart); this.ZG_(!1); e = this.DU_(); this.$pt.PlayLevelSequenceByName("MissionIn"), e ? this.$pt.EndSequenceLastFrame("MissionIn") : (this.zG_ = new CustomPromise_1.CustomPromise, await this.zG_.Promise); this.axn(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Log", 18, "MissionPanel: 任务更新提示流程执行结束", ["questId", i])))
+            }, e), await this.XG_.Promise), Log_1.Log.CheckInfo() && Log_1.Log.Info("Log", 19, "MissionPanel:QuestUpdateEnd - MISSION_OUT开始播放", ["questId", i]); this.oxn = 3; this.ZG_(!0); this.jZe.OnBeforePlayHideSequence(); this.YG_ = new CustomPromise_1.CustomPromise; this.$pt.PlayLevelSequenceByName("MissionOut"), await this.YG_.Promise) : this.oxn = 3, Log_1.Log.CheckInfo() && Log_1.Log.Info("Log", 19, "MissionPanel:QuestUpdateEnd - MISSION_IN开始播放", ["questId", i]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.QuestUpdateTipsEndSequenceStart); this.ZG_(!1); e = this.DU_(); this.$pt.PlayLevelSequenceByName("MissionIn"), e ? this.$pt.EndSequenceLastFrame("MissionIn") : (this.zG_ = new CustomPromise_1.CustomPromise, await this.zG_.Promise); this.axn(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Log", 19, "MissionPanel: 任务更新提示流程执行结束", ["questId", i])))
         }
         return !0
     }
@@ -105,7 +105,7 @@ class QuestUpdateTipsController extends MissionPanelControllerBase_1.MissionPane
     }
     axn(s)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Log", 18, "MissionPanel:QuestUpdateTipsEnd - AllOver", ["processId", s.Info.QuestId]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Log", 19, "MissionPanel:QuestUpdateTipsEnd - AllOver", ["processId", s.Info.QuestId]);
         this.jZe.OnAfterPlayHideSequence();
         this.oxn = 0;
         this.JG_ = !1

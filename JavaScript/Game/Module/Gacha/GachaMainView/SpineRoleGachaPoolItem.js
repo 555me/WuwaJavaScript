@@ -25,7 +25,7 @@ class SpineRoleGachaPoolItem extends GachaPoolItem_1.GachaPoolItem
         this.rZi = () =>
         {
             var e;
-            0 < this.GachaViewInfo.JumpId ? SkipTaskManager_1.SkipTaskManager.RunByConfigId(this.GachaViewInfo.JumpId) : ModelManager_1.ModelManager.ActivityModel.IsActivityOpen(this.GachaViewInfo.TrialActivityId) ? (ActivityController_1.ActivityController.CloseAndOpenActivityById("GachaMainView"; this.GachaViewInfo.TrialActivityId, 4; this.GachaViewInfo.TrialRoleId), (e = new LogReportDefine_1.OnClickGachaTryRoleLogEvent).i_gacha_id = this.GachaViewInfo.Id; e.i_role_id = this.GachaViewInfo.ShowIdList[0], ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e)) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("ErrorCode_1100253_Text")
+            0 < this.GachaViewInfo.JumpId ? SkipTaskManager_1.SkipTaskManager.RunByConfigId(this.GachaViewInfo.JumpId) : ModelManager_1.ModelManager.ActivityModel.IsActivityOpen(this.GachaViewInfo.TrialActivityId) ? (ActivityController_1.ActivityController.OpenActivityById(this.GachaViewInfo.TrialActivityId, 4; this.GachaViewInfo.TrialRoleId), (e = new LogReportDefine_1.OnClickGachaTryRoleLogEvent).i_gacha_id = this.GachaViewInfo.Id; e.i_role_id = this.GachaViewInfo.ShowIdList[0], ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e)) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("ErrorCode_1100253_Text")
         }
     }
     OnRegisterComponent()

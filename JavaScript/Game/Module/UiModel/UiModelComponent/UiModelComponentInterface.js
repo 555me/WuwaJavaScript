@@ -10,7 +10,7 @@ function RegisterUiModelComponentImplements(...o)
 {
     return function (e)
     {
-        return e.Id < 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 97, "组件未注册, 请检查装饰器RegisterUiModelComponent注册顺序", ["componentName", e.name]) : e.InterfacesMap.set(e.Id, o), e
+        return e.Id < 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 98, "组件未注册, 请检查装饰器RegisterUiModelComponent注册顺序", ["componentName", e.name]) : e.InterfacesMap.set(e.Id, o), e
     }
 }
 

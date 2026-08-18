@@ -3,11 +3,11 @@ var __decorate = this && this.__decorate || function (e, a, r, t)
 {
     var u;
     l = arguments.length;
-    C = l < 3 ? a : null === t ? t = Object.getOwnPropertyDescriptor(a, r) : t;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) C = Reflect.decorate(e, a, r, t);
+    o = l < 3 ? a : null === t ? t = Object.getOwnPropertyDescriptor(a, r) : t;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) o = Reflect.decorate(e, a, r, t);
     else
-        for (var o = e.length - 1; 0 <= o; o--)(u = e[o]) && (C = (l < 3 ? u(C) : 3 < l ? u(a, r, C) : u(a, r)) || C);
-    return 3 < l && C && Object.defineProperty(a, r, C), C
+        for (var C = e.length - 1; 0 <= C; C--)(u = e[C]) && (o = (l < 3 ? u(o) : 3 < l ? u(a, r, o) : u(a, r)) || o);
+    return 3 < l && o && Object.defineProperty(a, r, o), o
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -71,6 +71,7 @@ function getGameplayCueClass(e, a)
         case 24:
         case 37:
         case 38:
+        case 39:
             return a ? void 0 : GameplayCueUIEffect_1.GameplayCueUIEffect;
         case 5:
             return GameplayCueUIEffect_1.GameplayCueUIEffect;
@@ -201,7 +202,7 @@ let BaseGameplayCueComponent = class BaseGameplayCueComponent extends EntityComp
     xJs(e)
     {
         var a = Protocol_1.Aki.Protocol.he_.create();
-        a.TJs = MathUtils_1.MathUtils.NumberToLong(e), CombatMessage_1.CombatNet.Send(16635; this.GetEntityHandle().Entity, a)
+        a.TJs = MathUtils_1.MathUtils.NumberToLong(e), CombatMessage_1.CombatNet.Send(21482; this.GetEntityHandle().Entity, a)
     }
     static GameplayCueNotify(e, a)
     {
@@ -228,11 +229,11 @@ let BaseGameplayCueComponent = class BaseGameplayCueComponent extends EntityComp
             {
                 var u = r.Buff;
                 l = r.Instant ?? !1;
-                C = getGameplayCueClass(t, l);
-                if (C)
+                o = getGameplayCueClass(t, l);
+                if (o)
                 {
                     let e = this.GetCueByCueId(a);
-                    return e && C.IsSingleInstance() || (e = C.Spawn(
+                    return e && o.IsSingleInstance() || (e = o.Spawn(
                     {
                         CueConfig: t,
                         EntityHandle: this.GetEntityHandle(),
@@ -242,7 +243,10 @@ let BaseGameplayCueComponent = class BaseGameplayCueComponent extends EntityComp
                         BeginCallback: r.BeginCallback,
                         EndCallback: r.EndCallback,
                         Instigator: r.Instigator,
-                        SocketNameOverride: r.SocketNameOverride
+                        SocketNameOverride: r.SocketNameOverride,
+                        RelativePositionOverride: r.RelativePositionOverride,
+                        RelativeRotationOverride: r.RelativeRotationOverride,
+                        ScaleOverride: r.ScaleOverride
                     }); this.bau(t)), r.Sync && this.xJs(a), e
                 }
                 CombatLog_1.CombatLog.Error("Cue"; this.Entity, "不存在这种Cue特效类型", ["CueId", a], ["Cue类型", t.CueType])

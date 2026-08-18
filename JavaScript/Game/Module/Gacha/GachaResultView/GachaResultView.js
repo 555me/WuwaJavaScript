@@ -50,13 +50,13 @@ class GachaResultView extends GachaSceneView_1.GachaSceneView
                 this.GetButton(6).RootUIComp.SetUIActive(!0);
                 var a = ShareRewardById_1.configShareRewardById.GetConfig(e);
                 t = ModelManager_1.ModelManager.ChannelModel.CouldGetShareReward(e);
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("Gacha", 27, "刷新分享按钮", ["showShareReward", t]);
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Gacha", 28, "刷新分享按钮", ["showShareReward", t]);
                 this.GetItem(7).SetUIActive(t), t && (t = [...a.Reward][0]; this.NWt?.SetItemInfo(t[0], t[1]))
             }
         };
         this.kWt = () =>
         {
-            UiManager_1.UiManager.IsViewHide("GachaScanView") || UiManager_1.UiManager.IsViewHide("DrawMainView") ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Gacha", 34, "点击过快，之前界面仍未关闭") : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CloseGachaSceneView)
+            UiManager_1.UiManager.IsViewHide("GachaScanView") || UiManager_1.UiManager.IsViewHide("DrawMainView") ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Gacha", 35, "点击过快，之前界面仍未关闭") : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CloseGachaSceneView)
         };
         this.FWt = () =>
         {
@@ -158,13 +158,9 @@ this.FWt]]
     }
     async WWt(e)
     {
-        var a = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_SingleGacha"; this.GetItem(5));
-        a = (this.BWt = new GachaResultItemNew_1.GachaResultItemNew, await this.BWt.CreateThenShowByActorAsync(a); this.BWt.Update(e), new Map);
-        t = new Map;
-        e = (e.a9n && this.XWt(e.a9n, a), e.l9n);
-        e = (e && 0 < e.L8n && 0 < e.n9n && this.$Wt(e, t); this.YWt(a));
-        a = (this.KWt(e); this.YWt(t));
-        this.QWt(a)
+        var a;
+        t = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_SingleGacha"; this.GetItem(5));
+        t && (this.BWt = new GachaResultItemNew_1.GachaResultItemNew, await this.BWt.CreateThenShowByActorAsync(t); this.BWt.Update(e); t = new Map; a = new Map, e.a9n && this.XWt(e.a9n, t), (e = e.l9n) && 0 < e.L8n && 0 < e.n9n && this.$Wt(e, a); e = this.YWt(t); this.KWt(e); t = this.YWt(a); this.QWt(t))
     }
     XWt(e, a)
     {

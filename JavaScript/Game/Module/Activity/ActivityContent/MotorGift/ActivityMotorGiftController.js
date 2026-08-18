@@ -16,7 +16,7 @@ class ActivityMotorGiftController extends ActivityControllerBase_1.ActivityContr
     constructor()
     {
         super(...arguments);
-        this.GMv = () =>
+        this.qDv = () =>
         {
             var e = ModelManager_1.ModelManager.ActivityModel?.GetCurrentActivitiesByType(Protocol_1.Aki.Protocol.uks.Proto_PurePreviewActivity);
             if (e?.length)
@@ -25,11 +25,11 @@ class ActivityMotorGiftController extends ActivityControllerBase_1.ActivityContr
     }
     OnAddEvents()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorDiyFullOutlookUpdate; this.GMv)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MotorDiyFullOutlookUpdate; this.qDv)
     }
     OnRemoveEvents()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MotorDiyFullOutlookUpdate; this.GMv)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MotorDiyFullOutlookUpdate; this.qDv)
     }
     OnOpenView(e)
     {}

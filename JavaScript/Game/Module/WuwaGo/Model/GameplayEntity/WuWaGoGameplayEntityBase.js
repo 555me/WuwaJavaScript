@@ -14,9 +14,9 @@ class GameplayEntityRollbackCapture extends WuWaGoBaseUnit_1.ActorWorldRollbackC
     {
         super(t);
         this.ac = "关卡.Common.状态.封锁";
-        this.J$0 = 0;
+        this.FW0 = 0;
         this.ac = t.State;
-        this.J$0 = t.StandGridId
+        this.FW0 = t.StandGridId
     }
     get Entity()
     {
@@ -25,7 +25,7 @@ class GameplayEntityRollbackCapture extends WuWaGoBaseUnit_1.ActorWorldRollbackC
     Restore()
     {
         this.Entity.SetStateSilently(this.ac);
-        this.Entity.SetStandGridId(this.J$0);
+        this.Entity.SetStandGridId(this.FW0);
         this.RestoreActorWorldTransform()
     }
 }
@@ -38,29 +38,29 @@ class WuWaGoGameplayEntityBase extends WuWaGoBaseUnit_1.WuWaGoBaseUnit
         this.EntityType = t;
         this.Actionable = !1;
         this.MoveAbility = !1;
-        this.tv0 = "关卡.Common.状态.封锁";
-        this.ts0 = WuWaGoDefine_1.INVALID_UNIT_ID;
-        this.NN0 = void 0;
+        this.hv0 = "关卡.Common.状态.封锁";
+        this.hs0 = WuWaGoDefine_1.INVALID_UNIT_ID;
+        this._30 = void 0;
         this.EntityPbDataId = 0;
-        this.iv0 = "关卡.Common.状态.常态";
-        this.Quv = void 0;
+        this.lv0 = "关卡.Common.状态.常态";
+        this.tCv = void 0;
         this.EntityPbDataId = e
     }
     get State()
     {
-        return this.tv0
+        return this.hv0
     }
     get OpenAddClientTags()
     {
-        return this.Quv
+        return this.tCv
     }
     SetOpenAddClientTags(t)
     {
-        this.Quv = t
+        this.tCv = t
     }
     get StandGridId()
     {
-        return this.ts0
+        return this.hs0
     }
     GetActorRaw()
     {
@@ -77,23 +77,23 @@ class WuWaGoGameplayEntityBase extends WuWaGoBaseUnit_1.WuWaGoBaseUnit
     SetStandGridId(t)
     {
         var e, i;
-        this.ts0 !== t && (this.MarkRollbackDirty(); e = this.NN0; i = t === WuWaGoDefine_1.INVALID_UNIT_ID ? void 0 : e?.Id === t ? e : ModelManager_1.ModelManager.WuWaGoModel?.GetGridById(t); this.OnBeforeStandGridChanged(e, i); this.ts0 = t; this.NN0 = i; this.OnAfterStandGridChanged(e, i))
+        this.hs0 !== t && (this.MarkRollbackDirty(); e = this._30; i = t === WuWaGoDefine_1.INVALID_UNIT_ID ? void 0 : e?.Id === t ? e : ModelManager_1.ModelManager.WuWaGoModel?.GetGridById(t); this.OnBeforeStandGridChanged(e, i); this.hs0 = t; this._30 = i; this.OnAfterStandGridChanged(e, i))
     }
     SetInitialState(t)
     {
-        this.iv0 = t
+        this.lv0 = t
     }
     SetState(t)
     {
-        return this.tv0 !== t && (this.MarkRollbackDirty(); this.tv0 = t; this.OnStateChanged(t), !0)
+        return this.hv0 !== t && (this.MarkRollbackDirty(); this.hv0 = t; this.OnStateChanged(t), !0)
     }
     Unlock()
     {
-        this.tv0 = this.iv0
+        this.hv0 = this.lv0
     }
     RestoreInitialStateForGameOver()
     {
-        this.tv0 = this.iv0
+        this.hv0 = this.lv0
     }
     CaptureRollback()
     {
@@ -101,14 +101,14 @@ class WuWaGoGameplayEntityBase extends WuWaGoBaseUnit_1.WuWaGoBaseUnit
     }
     SetStateSilently(t)
     {
-        this.tv0 !== t && (this.MarkRollbackDirty(); this.tv0 = t)
+        this.hv0 !== t && (this.MarkRollbackDirty(); this.hv0 = t)
     }
     OnStateChanged(t)
     {}
     RestoreInitialStateWithStateChanged()
     {
-        this.tv0 = this.iv0;
-        this.OnStateChanged(this.iv0)
+        this.hv0 = this.lv0;
+        this.OnStateChanged(this.lv0)
     }
     OnBeforeStandGridChanged(t, e)
     {}
@@ -124,9 +124,9 @@ class WuWaGoGameplayEntityBase extends WuWaGoBaseUnit_1.WuWaGoBaseUnit
     Destroy()
     {
         this.SetStandGridId(WuWaGoDefine_1.INVALID_UNIT_ID);
-        this.tv0 = "关卡.Common.状态.封锁";
-        this.ts0 = WuWaGoDefine_1.INVALID_UNIT_ID;
-        this.NN0 = void 0
+        this.hv0 = "关卡.Common.状态.封锁";
+        this.hs0 = WuWaGoDefine_1.INVALID_UNIT_ID;
+        this._30 = void 0
     }
 }
 exports.WuWaGoGameplayEntityBase = WuWaGoGameplayEntityBase;

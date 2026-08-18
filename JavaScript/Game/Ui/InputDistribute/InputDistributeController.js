@@ -99,6 +99,10 @@ class InputDistributeController extends ControllerBase_1.ControllerBase
     {
         return ModelManager_1.ModelManager.InputDistributeModel?.HasActionBind(e) ?? !1
     }
+    static IsAxisRespondable(e)
+    {
+        return ModelManager_1.ModelManager.InputDistributeModel?.IsAxisRespondable(e) ?? !1
+    }
     static BindTouch(e, t)
     {
         ModelManager_1.ModelManager.InputDistributeModel?.BindTouch(e, t)

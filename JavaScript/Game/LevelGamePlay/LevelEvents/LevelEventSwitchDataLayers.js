@@ -28,10 +28,10 @@ class LevelEventSwitchDataLayers extends LevelGeneralBase_1.LevelEventBase
             }
             ControllerHolder_1.ControllerHolder.GameModeController.SwitchDataLayer(t, l; e =>
             {
-                e || Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 18, "切换DataLayer失败", ["unloads", t.join()], ["newLoads", l.join()])
+                e || Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 19, "切换DataLayer失败", ["unloads", t.join()], ["newLoads", l.join()])
             }, e.TransitionOption?.SequencePath, e.TransitionOption?.SeqMarkBeforeModifyMat, e.MaterialDataForLoadedLayers, e.MaterialDataForUnloadLayers)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "执行行为LevelEventSwitchDataLayers失败，参数错误")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 19, "执行行为LevelEventSwitchDataLayers失败，参数错误")
     }
 }
 exports.LevelEventSwitchDataLayers = LevelEventSwitchDataLayers;

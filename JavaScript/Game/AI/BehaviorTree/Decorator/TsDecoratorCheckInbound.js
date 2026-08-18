@@ -40,7 +40,7 @@ class TsDecoratorCheckInbound extends UE.BTDecorator_BlueprintBase
     }
     PerformConditionCheckAI(e, t)
     {
-        if (!(e instanceof TsAiController_1.default)) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "错误的Controller类型", ["Type";
+        if (!(e instanceof TsAiController_1.default)) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 30, "错误的Controller类型", ["Type";
 e.GetClass().GetName()]), !1;
         if (this.InitTsVariables(); this.InitTraceElement(), Time_1.Time.WorldTime < this.LastCheckTimeStamp + MIN_CEHCK_TIME_INTERVAL) return this.LastCheckResult;
         this.LastCheckTimeStamp = Time_1.Time.WorldTime;

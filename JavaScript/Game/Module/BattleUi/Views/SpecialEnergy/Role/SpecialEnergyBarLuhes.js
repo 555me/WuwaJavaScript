@@ -80,13 +80,13 @@ class SpecialEnergyBarLuhes extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
     }
     _Oe()
     {
-        this._ii = this.TagComponent.HasTag(2130310167) ? 1 : 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "陆赫斯能量条改变状态", ["new";
+        this._ii = this.TagComponent.HasTag(2130310167) ? 1 : 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "陆赫斯能量条改变状态", ["new";
 this._ii]);
         this.sZf()
     }
     TOg(t; e = !1)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "陆赫斯能量条豆变更", ["", t]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "陆赫斯能量条豆变更", ["", t]);
         0 === t ? (this.bOg = !1; this.TweenAnimPlayer?.PlayTweenAnim(e ? 5 : 6)) : 1 === t ? (this.bOg = !1; this.TweenAnimPlayer?.PlayTweenAnim(7)) : this.bOg || (this.bOg = !0; this.TweenAnimPlayer?.PlayTweenAnim(8))
     }
     Tick(t)

@@ -51,7 +51,7 @@ class InteractionHint extends UiPanelBase_1.UiPanelBase
         this.Fhc = !1;
         this.wDe = 0;
         this.Mfu = void 0;
-        this.Yrv = void 0;
+        this.Oov = void 0;
         this.VT1 = void 0;
         this.XBo = () =>
         {
@@ -68,10 +68,10 @@ class InteractionHint extends UiPanelBase_1.UiPanelBase
         this.P5e = () =>
         {
             if (this.Z_i)
-                if (this.Yrv)
+                if (this.Oov)
                 {
-                    const e = this.Ge0(this.Yrv.Info.IconType);
-                    var t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.Yrv.Info.Text) ?? this.Yrv.Info.Text;
+                    const e = this.Ve0(this.Oov.Info.IconType);
+                    var t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.Oov.Info.Text) ?? this.Oov.Info.Text;
                     this.$_i.SetToggleTexture(e, !1), void this.$_i.SetToggleText(t)
                 }
             else
@@ -79,7 +79,7 @@ class InteractionHint extends UiPanelBase_1.UiPanelBase
                 t = !!ModelManager_1.ModelManager.TrackModel.IsTargetTracking(this.wDe) && this.Mfu?.IsSpotViewShow();
                 const e = this.fui();
                 var i = this.pui();
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 36, "[InteractionHint]刷新交互列表项名称", ["interactText", i], ["iconPath", e]);
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 37, "[InteractionHint]刷新交互列表项名称", ["interactText", i], ["iconPath", e]);
                 this.$_i.SetToggleTexture(e, t);
                 this.$_i.SetToggleText(i)
             }
@@ -157,7 +157,7 @@ this.rui.CreateThenShowByActorAsync(i.GetOwner())])
         this.tui = void 0;
         this.Y_i = -1;
         this.z_i = void 0;
-        this.Yrv = void 0;
+        this.Oov = void 0;
         this.XJs = void 0;
         this.oui = void 0;
         this.rui = void 0
@@ -165,7 +165,7 @@ this.rui.CreateThenShowByActorAsync(i.GetOwner())])
     Refresh(t, i, e)
     {
         this.Y_i = this.GridIndex;
-        this.Yrv = void 0, t && (this.J_i = t.GetComponent(133); this.z_i = t.GetComponent(132); this.wDe = t.GetComponent(0)?.GetPbDataId() ?? 0; this.Mfu = t.GetComponent(332); this.z_i && (this.ETt = this.z_i.DropItemId; this.ETt && (this.apt = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.ETt)); this.VT1 && (EventSystem_1.EventSystem.RemoveWithTarget(this.VT1, EventDefine_1.EEventName.OnEntityNameChanged; this.P5e), EventSystem_1.EventSystem.RemoveWithTarget(this.VT1, EventDefine_1.EEventName.OnInteractionSpotStateChange; this.P5e)); this.VT1 = this.z_i.Entity, EventSystem_1.EventSystem.AddWithTarget(this.z_i.Entity, EventDefine_1.EEventName.OnEntityNameChanged; this.P5e), EventSystem_1.EventSystem.AddWithTarget(this.z_i.Entity, EventDefine_1.EEventName.OnInteractionSpotStateChange; this.P5e)); t = this.KSl(this.apt); this.nui = UE.Color.FromHex(t); this.Fhc = ModelManager_1.ModelManager.InteractionModel.GetToggleGray(this.ActorIndex); t = this.$_i.GetToggleItem(); this.Fhc ? t.SetToggleState(2) : t.SetToggleState(0, !1); this.P5e(); this.dui(); this.rIn(); this.rui?.ResetLongPress())
+        this.Oov = void 0, t && (this.J_i = t.GetComponent(133); this.z_i = t.GetComponent(132); this.wDe = t.GetComponent(0)?.GetPbDataId() ?? 0; this.Mfu = t.GetComponent(332); this.z_i && (this.ETt = this.z_i.DropItemId; this.ETt && (this.apt = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.ETt)); this.VT1 && (EventSystem_1.EventSystem.RemoveWithTarget(this.VT1, EventDefine_1.EEventName.OnEntityNameChanged; this.P5e), EventSystem_1.EventSystem.RemoveWithTarget(this.VT1, EventDefine_1.EEventName.OnInteractionSpotStateChange; this.P5e)); this.VT1 = this.z_i.Entity, EventSystem_1.EventSystem.AddWithTarget(this.z_i.Entity, EventDefine_1.EEventName.OnEntityNameChanged; this.P5e), EventSystem_1.EventSystem.AddWithTarget(this.z_i.Entity, EventDefine_1.EEventName.OnInteractionSpotStateChange; this.P5e)); t = this.KSl(this.apt); this.nui = UE.Color.FromHex(t); this.Fhc = ModelManager_1.ModelManager.InteractionModel.GetToggleGray(this.ActorIndex); t = this.$_i.GetToggleItem(); this.Fhc ? t.SetToggleState(2) : t.SetToggleState(0, !1); this.P5e(); this.dui(); this.rIn(); this.rui?.ResetLongPress())
     }
     RefreshByExternalInfo(t, i)
     {
@@ -176,10 +176,10 @@ this.rui.CreateThenShowByActorAsync(i.GetOwner())])
         this.Mfu = void 0;
         this.ETt = 0;
         this.apt = void 0;
-        this.Yrv = t;
+        this.Oov = t;
         this.Fhc = !1;
         this.$_i.GetToggleItem().SetToggleState(0, !1);
-        i = this.Ge0(t.Info.IconType);
+        i = this.Ve0(t.Info.IconType);
         this.$_i.SetToggleTexture(i, !1);
         i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Info.Text) ?? t.Info.Text;
         this.$_i.SetToggleText(i);
@@ -187,7 +187,7 @@ this.rui.CreateThenShowByActorAsync(i.GetOwner())])
         this.rIn();
         this.rui?.ResetLongPress()
     }
-    Ge0(t)
+    Ve0(t)
     {
         return this.vui(t)
     }
@@ -196,7 +196,7 @@ this.rui.CreateThenShowByActorAsync(i.GetOwner())])
         this.Y_i = -1;
         this.J_i = void 0;
         this.z_i = void 0;
-        this.Yrv = void 0
+        this.Oov = void 0
     }
     OnSelected(t)
     {
@@ -255,17 +255,17 @@ this.rui.CreateThenShowByActorAsync(i.GetOwner())])
     pui()
     {
         var t = ModelManager_1.ModelManager.InteractionModel.GetOptionNameByIndex(this.ActorIndex);
-        if (t) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 36, "[InteractionHint]GetInteractText", ["optionName", t]), t;
+        if (t) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 37, "[InteractionHint]GetInteractText", ["optionName", t]), t;
         if ((0, RegisterComponent_1.isComponentInstance)(this.J_i, 214))
         {
             t = this.J_i.GetInteractController().DefaultShowOption;
-            if (t) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 36, "[InteractionHint]GetInteractText", ["showOption", t]), t
+            if (t) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 37, "[InteractionHint]GetInteractText", ["showOption", t]), t
         }
         if (this.z_i)
         {
             var t = this.z_i.DropItemCount;
             i = this.z_i.PawnName;
-            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 36, "[InteractionHint]GetInteractText", ["PawnName", i], ["count", t]), !StringUtils_1.StringUtils.IsEmpty(i)) return this.gui() && 1 < t ? i + "x" + t : i
+            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 37, "[InteractionHint]GetInteractText", ["PawnName", i], ["count", t]), !StringUtils_1.StringUtils.IsEmpty(i)) return this.gui() && 1 < t ? i + "x" + t : i
         }
         return ""
     }
@@ -276,7 +276,7 @@ this.rui.CreateThenShowByActorAsync(i.GetOwner())])
         if (0 !== this.wDe && this.Mfu?.IsSpotViewShow())
         {
             var i = ModelManager_1.ModelManager.TrackModel.IsTargetTracking(this.wDe);
-            if (i) return i = (t = i.IconPath).split(".")[1], void 0 === (t = GlobalConfigFromCsvByName_1.configGlobalConfigFromCsvByName.GetConfig(i)?.Value) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 31, "没有找到对应的交互图标", ["name", i]), "") : t
+            if (i) return i = (t = i.IconPath).split(".")[1], void 0 === (t = GlobalConfigFromCsvByName_1.configGlobalConfigFromCsvByName.GetConfig(i)?.Value) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 32, "没有找到对应的交互图标", ["name", i]), "") : t
         }
         if (this.gui()) return i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.ETt), (t = i?.IconMiddle) ?? "";
         if (t = ModelManager_1.ModelManager.InteractionModel.GetConditionIconPath(this.ActorIndex)) return t;
@@ -300,11 +300,11 @@ this.rui.CreateThenShowByActorAsync(i.GetOwner())])
                             break
                         }
                 }
-                else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 36, "[InteractionHint]采集物组件不齐全", ["collectComponent", !!s], ["rewardComponent", !!e])
+                else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 37, "[InteractionHint]采集物组件不齐全", ["collectComponent", !!s], ["rewardComponent", !!e])
             }
             else t = "BigTeleporter" === i || "SmallTeleporter" === i || "TreasureBox" === i || "UnknownCollect" === i ? this.Mui(i) : this.vui(i)
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 36, "InteractionHit.SetIconAndEffect 旧版交互已经废除");
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 37, "InteractionHit.SetIconAndEffect 旧版交互已经废除");
         return t ?? ""
     }
     uOc()

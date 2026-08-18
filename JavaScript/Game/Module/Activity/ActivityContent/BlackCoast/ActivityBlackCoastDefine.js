@@ -104,7 +104,7 @@ class BlackCoastStageInfo
         {
             var e, s;
             r = this.TaskMap.get(a.s5n);
-            r ? (e = r.IsFinished; s = (r.Current = a.lMs; r.Target = a.j6n; r.Status = ActivityCommonDefine_1.taskStateResolver[a.H6n], r.IsFinished), !e && s && this.Fja(r.TaskId)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 37, "[BlackCoastActivity] 活动Task不存在", ["StageId";
+            r ? (e = r.IsFinished; s = (r.Current = a.lMs; r.Target = a.j6n; r.Status = ActivityCommonDefine_1.taskStateResolver[a.H6n], r.IsFinished), !e && s && this.Fja(r.TaskId)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 38, "[BlackCoastActivity] 活动Task不存在", ["StageId";
 this.StageId], ["TaskId", a.s5n])
         }
         this.kja = !0

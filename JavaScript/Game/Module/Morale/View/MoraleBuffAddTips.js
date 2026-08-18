@@ -31,7 +31,7 @@ this.Qll]]
     }
     Es_()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69; this.constructor.name, ["TitleKey";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70; this.constructor.name, ["TitleKey";
 this.OpenParam?.TitleKey], ["DataList";
 this.OpenParam?.DataList])
     }

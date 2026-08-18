@@ -206,7 +206,7 @@ let CharacterPartComponent = class CharacterPartComponent extends EntityComponen
                 this.TagComponent.RemoveTag(s.部位标签?.TagId);
                 this.PartMapByTag.has(s.部位标签.TagName) && CombatLog_1.CombatLog.Error("Part"; this.Entity, "部位标签重复注册", ["v", s.部位标签.TagName]);
                 this.PartMapByTag.set(s.部位标签.TagName, h);
-                this.njr.push(this.hjr(h, s.部位激活标签)), FNameUtil_1.FNameUtil.IsNothing(s.合体骨骼名) || (this.PartMapByCombineBone || (this.PartMapByCombineBone = new Map); this.PartMapByCombineBone.set(s.合体骨骼名.toString(), h)), e ? (n = e.PTs.find(t => t.jjn === i)) && h.UpdatePartInfo(n) : (s.是否出生激活 && (this.TagComponent.HasTag(s.部位激活标签.TagId) && Log_1.Log.CheckError() && Log_1.Log.Error("Character", 20, "部位勾选了[是否出生激活]，但是在蓝图中提前加了标签，会导致标签添加时无法触发从无到有事件，引起功能失效", ["角色";
+                this.njr.push(this.hjr(h, s.部位激活标签)), FNameUtil_1.FNameUtil.IsNothing(s.合体骨骼名) || (this.PartMapByCombineBone || (this.PartMapByCombineBone = new Map); this.PartMapByCombineBone.set(s.合体骨骼名.toString(), h)), e ? (n = e.PTs.find(t => t.jjn === i)) && h.UpdatePartInfo(n) : (s.是否出生激活 && (this.TagComponent.HasTag(s.部位激活标签.TagId) && Log_1.Log.CheckError() && Log_1.Log.Error("Character", 21, "部位勾选了[是否出生激活]，但是在蓝图中提前加了标签，会导致标签添加时无法触发从无到有事件，引起功能失效", ["角色";
 this.BaseChar.GetName()], ["部位", s.部位名]); this.TagComponent.AddTag(s.部位激活标签?.TagId)), (n = Protocol_1.Aki.Protocol.lFs.create()).eWn = h.Life; n.l5n = h.LifeMax; n.jjn = h.Index; n._5n = s.是否出生激活; n.WWn = h.PartTag.TagId)
             }
         }

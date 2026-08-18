@@ -9,10 +9,10 @@ ModelManager_1 = require("../../../../../Manager/ModelManager");
 RoleDevPhantomVisionSuitItemData_1 = require("./RoleDevPhantomVisionSuitItemData");
 class RoleDevPhantomFetterGroupData extends RoleDevPhantomVisionSuitItemData_1.RoleDevPhantomVisionSuitItemData
 {
-    InitByFetterGroup(e, t)
+    InitByFetterGroup(e, t; a = [])
     {
-        var a = ModelManager_1.ModelManager.PhantomBattleModel?.GetFetterGroupMonsterIdArray(e);
-        a && 0 < a.length && 0 < (a = a.filter(e => this.U7d(e, 4)).map(e => this.x7d(e))).length && (this.InitByBaseData(1, 0, "Cost4", 4, "RoleProject_Button02", ""); this.SetMonsterDataList(a); this.SetFetterGroupInfo(e, t))
+        var o = ModelManager_1.ModelManager.PhantomBattleModel?.GetFetterGroupMonsterIdArray(e);
+        o && 0 < o.length && 0 < (o = o.filter(e => this.U7d(e, 4)).map(e => this.x7d(e))).length && (this.InitByBaseData(1, 0, "Cost4", 4, "RoleProject_Button02", ""); this.SetMonsterDataList(o); this.SetFetterGroupInfo(e, t, a))
     }
     U7d(e, t)
     {

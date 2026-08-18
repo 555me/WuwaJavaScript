@@ -146,7 +146,7 @@ this.Entity.Id]), !1)
     }
     OnDisable(t)
     {
-        0 <= this.HiddenCount && (this.ActorComp.EnableActor(this.TemporaryHiddenHandle), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Vehicle", 57, "Actor上场隐藏一帧 【组件Disable 隐藏结束】", ["Entity:";
+        0 <= this.HiddenCount && (this.ActorComp.EnableActor(this.TemporaryHiddenHandle), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Vehicle", 58, "Actor上场隐藏一帧 【组件Disable 隐藏结束】", ["Entity:";
 this.Entity.Id]);
         this.HiddenCount = -1;
         this.MainAnimInstanceInternal?.IsValid() && (this.StopMontage(); this.Handle.AddHoldEntity("VehicleAnimationComponent.OnDisable"), TimerSystem_1.TimerSystem.Next(() =>
@@ -183,7 +183,7 @@ this.Entity.Id]);
     }
     Vwr()
     {
-        this.Actor.Mesh.GetLinkedAnimGraphInstanceByTag(FNameUtil_1.FNameUtil.NONE) && Log_1.Log.CheckError() && Log_1.Log.Error("Character", 57, "检测出该Actor有空的动画LinkGraph节点,将会影响同步,GAS等功能,请找对应策划修复", ["Actor";
+        this.Actor.Mesh.GetLinkedAnimGraphInstanceByTag(FNameUtil_1.FNameUtil.NONE) && Log_1.Log.CheckError() && Log_1.Log.Error("Character", 58, "检测出该Actor有空的动画LinkGraph节点,将会影响同步,GAS等功能,请找对应策划修复", ["Actor";
 this.ActorComp.Owner.GetName()], ["AnimInstance";
 this.Actor.Mesh.GetAnimInstance()?.GetName()])
     }
@@ -265,18 +265,18 @@ this.Actor.Mesh.GetAnimInstance()?.GetName()])
     }
     StartForceDisableAnimOptimization(t; i = !0)
     {
-        return this.ForceDisableAnimOptimizationSet.has(t) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 35, "动画优化强制关闭-重复", ["reason", t]), !1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 35, "动画优化强制关闭-开始", ["reason", t]); this.ForceDisableAnimOptimizationSet.add(t); this.RefreshAnimOptimization(), i && TimerSystem_1.TimerSystem.Delay(() =>
+        return this.ForceDisableAnimOptimizationSet.has(t) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 36, "动画优化强制关闭-重复", ["reason", t]), !1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 36, "动画优化强制关闭-开始", ["reason", t]); this.ForceDisableAnimOptimizationSet.add(t); this.RefreshAnimOptimization(), i && TimerSystem_1.TimerSystem.Delay(() =>
         {
             this.CancelForceDisableAnimOptimization(t)
         }, FORCE_DISABLE_ANIM_OPTIMIZATION_TIME), !0)
     }
     StartForceDisableAnimOptimization2(t)
     {
-        return !this.ForceDisableAnimOptimizationSet.has(t) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 35, "动画优化强制关闭-开始", ["reason", t]); this.ForceDisableAnimOptimizationSet.add(t); this.RefreshAnimOptimization(), !0)
+        return !this.ForceDisableAnimOptimizationSet.has(t) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 36, "动画优化强制关闭-开始", ["reason", t]); this.ForceDisableAnimOptimizationSet.add(t); this.RefreshAnimOptimization(), !0)
     }
     CancelForceDisableAnimOptimization(t)
     {
-        this.ForceDisableAnimOptimizationSet.delete(t) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 35, "动画优化强制关闭-结束", ["reason", t]); this.RefreshAnimOptimization())
+        this.ForceDisableAnimOptimizationSet.delete(t) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 36, "动画优化强制关闭-结束", ["reason", t]); this.RefreshAnimOptimization())
     }
     RefreshAnimOptimization()
     {
@@ -326,7 +326,7 @@ this.Actor.Mesh.GetAnimInstance()?.GetName()])
     }
     ResetTemporaryHidden()
     {
-        0 < this.HiddenCount ? this.HiddenCount-- : 0 === this.HiddenCount && (this.ActorComp.EnableActor(this.TemporaryHiddenHandle), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 57, "Actor上场隐藏一帧 【隐藏结束】", ["Entity:";
+        0 < this.HiddenCount ? this.HiddenCount-- : 0 === this.HiddenCount && (this.ActorComp.EnableActor(this.TemporaryHiddenHandle), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 58, "Actor上场隐藏一帧 【隐藏结束】", ["Entity:";
 this.Entity.Id]); this.TemporaryHiddenHandle = void 0; this.ActorComp.Actor.Mesh.VisibilityBasedAnimTickOption = this.DefaultVisibilityBasedAnimTickOption; this.HiddenCount = -1)
     }
     AddModelQuat(t, i)

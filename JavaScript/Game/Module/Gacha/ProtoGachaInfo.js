@@ -70,10 +70,10 @@ class ProtoGachaInfo
         this.GachaConsumes = t.WUs;
         this.UsePoolId = t.KUs;
         this.GachaAccumulateId = t.iIp;
-        this.GachaDiscountInfos = t.DN0 ?? [];
-        this.OnlyViewDiscount = !!t.xN0;
-        this.IsShowProgress = !!t.bQ0;
-        var i = t.PQ0 ??
+        this.GachaDiscountInfos = t.C30 ?? [];
+        this.OnlyViewDiscount = !!t.p30;
+        this.IsShowProgress = !!t.TX0;
+        var i = t.RX0 ??
         {};
         for (const o of Object.keys(i)) this.DiscountTagDetails.set(Number(o), i[o]);
         var s = t.QUs;
@@ -101,7 +101,7 @@ class ProtoGachaInfo
     GetCurrentPoolInfo()
     {
         if (0 !== this.UsePoolId) return this.GetPoolInfo(this.UsePoolId);
-        Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 34, "ProtoGachaInfo.GetCurrentPoolInfo UsePoolId is 0!")
+        Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 35, "ProtoGachaInfo.GetCurrentPoolInfo UsePoolId is 0!")
     }
     GetPoolEndTimeByPoolId(t)
     {

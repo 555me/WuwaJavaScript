@@ -47,7 +47,7 @@ class NewcomerJourneyTaskItem extends GridProxyAbstract_1.GridProxyAbstract
         {
             return new ActivitySmallItemGrid_1.ActivitySmallItemGrid
         };
-        this.BX0 = new Map([[1, "NewPlayer_Adventure_009"], [9, "NewPlayer_Adventure_010"], [3, "NewPlayer_Adventure_011"]])
+        this.EY0 = new Map([[1, "NewPlayer_Adventure_009"], [9, "NewPlayer_Adventure_010"], [3, "NewPlayer_Adventure_011"]])
     }
     OnRegisterComponent()
     {
@@ -73,8 +73,8 @@ this.qOe]]
         a = t === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish;
         t = t === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken;
         l = this.Pe.TaskData;
-        l = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.TaskText, l?.lMs, l?.j6n); this.jqe(e.DropId, t); this.GetButton(3).RootUIComp.SetUIActive(o); this.GetButton(4).RootUIComp.SetUIActive(a); this.GetItem(5).SetUIActive(t); this.GetItem(9).SetUIActive(2 === e.TaskType); this.a90(e.TaskType));
-        this.h90(l)
+        l = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.TaskText, l?.lMs, l?.j6n); this.jqe(e.DropId, t); this.GetButton(3).RootUIComp.SetUIActive(o); this.GetButton(4).RootUIComp.SetUIActive(a); this.GetItem(5).SetUIActive(t); this.GetItem(9).SetUIActive(2 === e.TaskType); this.W90(e.TaskType));
+        this.K90(l)
     }
     jqe(e, r)
     {
@@ -105,7 +105,7 @@ this.qOe]]
                     UiManager_1.UiManager.OpenView("QuestView", Number(t));
                     break;
                 case 1:
-                    this.kX0(Number(t));
+                    this.IY0(Number(t));
                     break;
                 case 2:
                     "RoleRootView" === t ? RoleController_1.RoleController.OpenRoleMainView(0) : UiManager_1.UiManager.OpenView(t);
@@ -125,20 +125,20 @@ this.qOe]]
                     this.l7c(Number(t));
                     break;
                 case 9:
-                    this.GX0(Number(t));
+                    this.TY0(Number(t));
                     break;
                 case 10:
-                    this.qX0(Number(t));
+                    this.RY0(Number(t));
                     break;
                 case 11:
-                    this.OX0(Number(t));
+                    this.LY0(Number(t));
                     break;
                 case 12:
                     SkipTaskManager_1.SkipTaskManager.RunByConfigId(Number(t))
             }
         }
     }
-    GX0(r)
+    TY0(r)
     {
         var i = MapUtil_1.MapUtil.GetWorldMapLevelOneAreaId();
         t = ModelManager_1.ModelManager.ExploreProgressModel.GetExploreAreaData(i);
@@ -150,16 +150,16 @@ this.qOe]]
         }
         else WorldMapController_1.WorldMapController.OpenView(1, !1)
     }
-    qX0(e)
+    RY0(e)
     {
         for (const i of ConfigManager_1.ConfigManager.QuestNewConfig.GetQuesTypesByMainType(e))
         {
             var r = ModelManager_1.ModelManager.QuestNewModel.GetQuestsByType(i.Id);
             if (0 < r.length) return r.sort(ModelManager_1.ModelManager.QuestNewModel.SortQuestInView), void UiManager_1.UiManager.OpenView("QuestView", r[0].Id)
         }
-        this.BX0.has(e) && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(this.BX0.get(e))
+        this.EY0.has(e) && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(this.EY0.get(e))
     }
-    kX0(e)
+    IY0(e)
     {
         var e = ConfigManager_1.ConfigManager.MapConfig?.GetConfigMark(e);
         e && (e = {
@@ -168,7 +168,7 @@ this.qOe]]
             OpenFogId: 0
         }, WorldMapController_1.WorldMapController.OpenView(1, !1, e))
     }
-    OX0(i)
+    LY0(i)
     {
         if (5 === i || 6 === i)
         {
@@ -180,7 +180,7 @@ this.qOe]]
                 let e = Number.MAX_VALUE;
                 r = -1;
                 for (const l of a.values()) l.ObjectType === i && ModelManager_1.ModelManager.MapModel.IsTeleportLocked(l.MarkId) && (o = Vector_1.Vector.Create(), MapUtil_1.MapUtil.GetConfigPosition(l.EntityConfigId, o, l.RelativeDungeonId); o = Vector_1.Vector.DistSquared(t, o), e > o) && (e = o; r = l.MarkId); -
-                1 !== r && this.kX0(r)
+                1 !== r && this.IY0(r)
             }
         }
     }
@@ -189,12 +189,12 @@ this.qOe]]
         var r = e;
         ModelManager_1.ModelManager.AdventureGuideModel.CheckTargetDungeonTypeCanShow(r) ? ControllerHolder_1.ControllerHolder.AdventureGuideController.OpenGuideView("DisposableChallengeView", Number(e)) : 0 < (e = ConfigManager_1.ConfigManager.AdventureModuleConfig?.GetSecondaryGuideDataConf(r)?.ConditionGroupId ?? 0) && (r = ConditionGroupById_1.configConditionGroupById.GetConfig(e)?.HintText) && !StringUtils_1.StringUtils.IsEmpty(r) ? (e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(r) ?? "", ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("UnlockCondition", e)) : ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("NotOpen")
     }
-    a90(e)
+    W90(e)
     {
         e = 2 === e ? NEWCOMER_JOURNEY_TASK_BG_B : NEWCOMER_JOURNEY_TASK_BG;
         return ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(e) ?? ""
     }
-    h90(e)
+    K90(e)
     {
         var r = this.GetTexture(8);
         r && this.SetTextureByPath(e, r)

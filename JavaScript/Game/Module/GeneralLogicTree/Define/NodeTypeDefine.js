@@ -140,7 +140,8 @@ exports.childQuestNodeType = {
     [IQuest_1.EChildQuest.NewHandInItems]: new NodeTypeData(ServerAchieveChildQuestNode_1.ServerAchieveChildQuestNode),
     [IQuest_1.EChildQuest.ListenToEvent]: new NodeTypeData(ServerAchieveChildQuestNode_1.ServerAchieveChildQuestNode),
     [IQuest_1.EChildQuest.FinishKuroSimpleCombatKillMonster]: new NodeTypeData(KuroSimpleCombatKillMonsterNode_1.KuroSimpleCombatKillMonsterNode),
-    [IQuest_1.EChildQuest.CrossSceneSyncKillMonster]: new NodeTypeData(ServerAchieveChildQuestNode_1.ServerAchieveChildQuestNode)
+    [IQuest_1.EChildQuest.CrossSceneSyncKillMonster]: new NodeTypeData(ServerAchieveChildQuestNode_1.ServerAchieveChildQuestNode),
+    [IQuest_1.EChildQuest.PlaybackShowTimeline]: new NodeTypeData(ServerAchieveChildQuestNode_1.ServerAchieveChildQuestNode)
 };
 exports.newNodeObj = newNodeObj;
 //# sourceMappingURL=NodeTypeDefine.js.map

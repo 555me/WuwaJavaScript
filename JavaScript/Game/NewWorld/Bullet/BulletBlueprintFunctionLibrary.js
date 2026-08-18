@@ -34,7 +34,7 @@ class BulletBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
     {
         var i;
         l = BulletBlueprintFunctionLibrary.GetSpecialBulletToSkillId(e, l);
-        return "" === l ? (Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 35, "CreateBulletFromGA的SkillId为空", ["bullet", e]), -1) : (i = BulletUtil_1.BulletUtil.GetSkillContextId(t.GetEntityNoBlueprint(), Number(l)), (e = BulletController_1.BulletController.CreateBulletCustomTarget(t, e, r,
+        return "" === l ? (Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 36, "CreateBulletFromGA的SkillId为空", ["bullet", e]), -1) : (i = BulletUtil_1.BulletUtil.GetSkillContextId(t.GetEntityNoBlueprint(), Number(l)), (e = BulletController_1.BulletController.CreateBulletCustomTarget(t, e, r,
         {
             SkillId: Number(l),
             SkillContextId: i,
@@ -294,7 +294,7 @@ class BulletBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
             case 4:
                 o.FromUeRotator(e.K2_GetActorRotation())
         }
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "CalcBulletInitRotator", ["ret", o]), o.ToUeRotator()
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 21, "CalcBulletInitRotator", ["ret", o]), o.ToUeRotator()
     }
     static CalcBulletRotator(e, r, l, a, o)
     {

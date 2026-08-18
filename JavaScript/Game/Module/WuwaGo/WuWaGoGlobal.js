@@ -17,7 +17,7 @@ class WuWaGoGlobal
     static get Setting()
     {
         if (WuWaGoGlobal.kKm) return WuWaGoGlobal.kKm;
-        Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "SettingDataAsset is undefined")
+        Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "SettingDataAsset is undefined")
     }
     static async LoadSettingData()
     {
@@ -32,23 +32,23 @@ class WuWaGoGlobal
                 })
             });
             this.kKm = await e.Promise;
-            this.kKm?.IsValid() ? (await this.Od0(); this.Icv(this.kKm)) : Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "Load Setting Failed", ["Path", SETTING_DA_PATH])
+            this.kKm?.IsValid() ? (await this.Wd0(); this.jCv(this.kKm)) : Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "Load Setting Failed", ["Path", SETTING_DA_PATH])
         }
         return this.kKm
     }
     static ClearSettingData()
     {
-        this.Tcv();
+        this.$Cv();
         this.kKm = void 0;
-        this.Fd0.clear();
-        this.Nd0.clear();
-        this.Vd0.clear();
-        this.Hd0.clear();
-        this.D90 = void 0;
-        this.x90 = void 0;
-        this.Rcv = void 0;
-        this.Yov = void 0;
-        this.rhv = void 0
+        this.Kd0.clear();
+        this.Qd0.clear();
+        this.Xd0.clear();
+        this.Yd0.clear();
+        this.SH0 = void 0;
+        this.MH0 = void 0;
+        this.WCv = void 0;
+        this.Fnv = void 0;
+        this.Plv = void 0
     }
     static GetRoleClassPath(t)
     {
@@ -123,115 +123,115 @@ class WuWaGoGlobal
     }
     static GetRoleAttackAnimations(t)
     {
-        return WuWaGoGlobal.Fd0.get(t) ?? []
+        return WuWaGoGlobal.Kd0.get(t) ?? []
     }
     static GetRoleDeathAnimations(t)
     {
-        return WuWaGoGlobal.Nd0.get(t) ?? []
+        return WuWaGoGlobal.Qd0.get(t) ?? []
     }
     static GetRoleBeHitAnimations(t)
     {
-        return WuWaGoGlobal.Vd0.get(t) ?? []
+        return WuWaGoGlobal.Xd0.get(t) ?? []
     }
     static GetRoleClimbMontage(t, e)
     {
-        return WuWaGoGlobal.Hd0.get(t)?.get(e)
+        return WuWaGoGlobal.Yd0.get(t)?.get(e)
     }
     static GetMainControlPullRodMontageByState(t)
     {
         switch (t)
         {
             case "关卡.Common.状态.常态":
-                return WuWaGoGlobal.D90;
+                return WuWaGoGlobal.SH0;
             case "关卡.Common.状态.激活":
-                return WuWaGoGlobal.x90;
+                return WuWaGoGlobal.MH0;
             default:
                 return
         }
     }
     static GetSpikeFallMontage()
     {
-        return WuWaGoGlobal.Rcv
+        return WuWaGoGlobal.WCv
     }
     static GetAlertMontage()
     {
-        return WuWaGoGlobal.Yov
+        return WuWaGoGlobal.Fnv
     }
     static GetIdleMontage()
     {
-        return WuWaGoGlobal.rhv
+        return WuWaGoGlobal.Plv
     }
     static GetAudioEvent(t)
     {
         var e = this.Setting?.AudioEvents;
-        if (!(!e || t < 0 || t >= e.Num())) return this.Lcv(e.Get(t))
+        if (!(!e || t < 0 || t >= e.Num())) return this.KCv(e.Get(t))
     }
-    static async Od0()
+    static async Wd0()
     {
         var t = this.kKm;
-        t?.IsValid() && await Promise.all([this.jd0("AircraftSoldiers", t.MainControlAnim);
-this.jd0("DiffractionEnemy", t.MoveMonsterAnim);
-this.jd0("HeatFusionEnemy", t.StaticMonsterAnim);
-this.B90(t);
-this.wcv(t);
-this.zov(t);
-this.ohv(t)])
+        t?.IsValid() && await Promise.all([this.zd0("AircraftSoldiers", t.MainControlAnim);
+this.zd0("DiffractionEnemy", t.MoveMonsterAnim);
+this.zd0("HeatFusionEnemy", t.StaticMonsterAnim);
+this.EH0(t);
+this.QCv(t);
+this.Nnv(t);
+this.Alv(t)])
     }
-    static Icv(t)
+    static jCv(t)
     {
         var e = t?.AudioEvents;
         if (e)
             for (let t = 0; t < e.Num(); t++)
             {
-                var a = this.Lcv(e.Get(t));
-                a && !this.bcv.has(a) && (AudioSystem_1.AudioSystem.PreloadAudioEvent(a); this.bcv.add(a))
+                var a = this.KCv(e.Get(t));
+                a && !this.XCv.has(a) && (AudioSystem_1.AudioSystem.PreloadAudioEvent(a); this.XCv.add(a))
             }
     }
-    static Tcv()
+    static $Cv()
     {
-        for (const t of this.bcv) AudioSystem_1.AudioSystem.ReleaseAudioEvent(t);
-        this.bcv.clear()
+        for (const t of this.XCv) AudioSystem_1.AudioSystem.ReleaseAudioEvent(t);
+        this.XCv.clear()
     }
-    static Lcv(t)
+    static KCv(t)
     {
         return !t || StringUtils_1.StringUtils.IsBlank(t) || "none" === (t = (0, AudioSystem_1.parseAudioEventPath)(t)) ? void 0 : t
     }
-    static async B90(t)
+    static async EH0(t)
     {
         var [t, e] = await Promise.all([this.Jzo(t.MainControlPullRodOpenMontage?.ToAssetPathName());
 this.Jzo(t.MainControlPullRodCloseMontage?.ToAssetPathName())]);
-        this.D90 = t;
-        this.x90 = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "主控拉杆动画预加载完成", ["openMontage";
-this.D90?.GetName() ?? "None"], ["closeMontage";
-this.x90?.GetName() ?? "None"])
+        this.SH0 = t;
+        this.MH0 = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "主控拉杆动画预加载完成", ["openMontage";
+this.SH0?.GetName() ?? "None"], ["closeMontage";
+this.MH0?.GetName() ?? "None"])
     }
-    static async wcv(t)
+    static async QCv(t)
     {
-        this.Rcv = await this.Jzo(t.SpikeFallMontage?.ToAssetPathName()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "地刺掉落动画预加载完成", ["spikeFallMontage";
-this.Rcv?.GetName() ?? "None"])
+        this.WCv = await this.Jzo(t.SpikeFallMontage?.ToAssetPathName()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "地刺掉落动画预加载完成", ["spikeFallMontage";
+this.WCv?.GetName() ?? "None"])
     }
-    static async zov(t)
+    static async Nnv(t)
     {
-        this.Yov = await this.Jzo(t.AlertMontage?.ToAssetPathName()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "警戒动画预加载完成", ["alertMontage";
-this.Yov?.GetName() ?? "None"])
+        this.Fnv = await this.Jzo(t.AlertMontage?.ToAssetPathName()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "警戒动画预加载完成", ["alertMontage";
+this.Fnv?.GetName() ?? "None"])
     }
-    static async ohv(t)
+    static async Alv(t)
     {
-        this.rhv = await this.Jzo(t.IdleMontage?.ToAssetPathName()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "跟踪怪待机动画预加载完成", ["idleMontage";
-this.rhv?.GetName() ?? "None"])
+        this.Plv = await this.Jzo(t.IdleMontage?.ToAssetPathName()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "跟踪怪待机动画预加载完成", ["idleMontage";
+this.Plv?.GetName() ?? "None"])
     }
-    static async jd0(t, e)
+    static async zd0(t, e)
     {
-        var [e, a, i, o] = await Promise.all([this.$d0(e.Attack);
-this.$d0(e.Death);
-this.$d0(e.BeHit);
-this.Wd0(e.Climb)]);
-        this.Fd0.set(t, e);
-        this.Nd0.set(t, a);
-        this.Vd0.set(t, i);
-        this.Hd0.set(t, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "角色动画预加载完成", ["type", t], ["attackNum", e.length], ["deathNum", a.length], ["beHitNum", i.length], ["climbNum", o.size])
+        var [e, a, i, o] = await Promise.all([this.Jd0(e.Attack);
+this.Jd0(e.Death);
+this.Jd0(e.BeHit);
+this.Zd0(e.Climb)]);
+        this.Kd0.set(t, e);
+        this.Qd0.set(t, a);
+        this.Xd0.set(t, i);
+        this.Yd0.set(t, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "角色动画预加载完成", ["type", t], ["attackNum", e.length], ["deathNum", a.length], ["beHitNum", i.length], ["climbNum", o.size])
     }
-    static async $d0(e)
+    static async Jd0(e)
     {
         if (!e) return [];
         var a = e.Num();
@@ -249,7 +249,7 @@ this.Wd0(e.Climb)]);
         }
         return (await Promise.all(i)).filter(t => !!t && t.IsValid())
     }
-    static async Wd0(e)
+    static async Zd0(e)
     {
         var t = new Map;
         if (e)
@@ -288,14 +288,14 @@ this.Wd0(e.Climb)]);
         }))?.IsValid() ? e : void 0
     }
 }(exports.WuWaGoGlobal = WuWaGoGlobal).kKm = void 0;
-WuWaGoGlobal.Fd0 = new Map;
-WuWaGoGlobal.Nd0 = new Map;
-WuWaGoGlobal.Vd0 = new Map;
-WuWaGoGlobal.Hd0 = new Map;
-WuWaGoGlobal.D90 = void 0;
-WuWaGoGlobal.x90 = void 0;
-WuWaGoGlobal.Rcv = void 0;
-WuWaGoGlobal.Yov = void 0;
-WuWaGoGlobal.rhv = void 0;
-WuWaGoGlobal.bcv = new Set;
+WuWaGoGlobal.Kd0 = new Map;
+WuWaGoGlobal.Qd0 = new Map;
+WuWaGoGlobal.Xd0 = new Map;
+WuWaGoGlobal.Yd0 = new Map;
+WuWaGoGlobal.SH0 = void 0;
+WuWaGoGlobal.MH0 = void 0;
+WuWaGoGlobal.WCv = void 0;
+WuWaGoGlobal.Fnv = void 0;
+WuWaGoGlobal.Plv = void 0;
+WuWaGoGlobal.XCv = new Set;
 //# sourceMappingURL=WuWaGoGlobal.js.map

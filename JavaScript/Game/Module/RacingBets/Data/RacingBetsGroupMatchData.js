@@ -18,9 +18,9 @@ class RacingBetsGroupMatchData
         this.kxh = 1;
         this.ADC = [];
         this.Dxc = [];
-        this.Zxp = [];
-        this.z3p = [];
-        this.J3p = []
+        this.tBp = [];
+        this.r4p = [];
+        this.o4p = []
     }
     Init(t)
     {
@@ -43,7 +43,7 @@ class RacingBetsGroupMatchData
         if (0 < this.Dxc.length)
         {
             const s = new Set(this.Dxc);
-            this.Zxp = this.ADC.filter(t => !s.has(t))
+            this.tBp = this.ADC.filter(t => !s.has(t))
         }
     }
     QIc(t)
@@ -70,7 +70,7 @@ class RacingBetsGroupMatchData
     }
     GetLossDangoList()
     {
-        return this.Zxp
+        return this.tBp
     }
     get MatchType()
     {
@@ -108,12 +108,12 @@ class RacingBetsGroupMatchData
         if (0 < this.HIc.DangoList.length) return this.HIc.DangoList;
         if (0 !== this.HIc.DangoSourceMatchScheduleId) return this.GetMatchDangoListByLastScheduleAdvanced();
         var t = [];
-        for (const r of this.z3p)
+        for (const r of this.r4p)
         {
             var e = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsGroupMatchData(r);
             t.push(...e.GetPromoteDangoList())
         }
-        for (const i of this.J3p)
+        for (const i of this.o4p)
         {
             var s = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsGroupMatchData(i);
             t.push(...s.GetLossDangoList())
@@ -124,7 +124,7 @@ class RacingBetsGroupMatchData
     {
         var t = ConfigManager_1.ConfigManager.RacingBetsConfig.GetMatchTableConfigById(this.HIc.DangoSourceMatchScheduleId);
         e = t.AdvancedDangoIdTargetGroupMatchList.find(t => t !== this.Id);
-        if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 71, "上一赛程晋级的团子去向配置错误", ["groupMatchId";
+        if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 72, "上一赛程晋级的团子去向配置错误", ["groupMatchId";
 this.Id], ["scheduleId", t.Id]), [];
         const s = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsGroupMatchData(e).GetInGameDangoList();
         return 0 === s.length ? [] : ModelManager_1.ModelManager.RacingBetsModel.GetAdvanceMatchDangoList(this.HIc.DangoSourceMatchScheduleId).filter(t => !s.includes(t))
@@ -142,11 +142,11 @@ this.Id], ["scheduleId", t.Id]), [];
     }
     PushSourceAdvancedGroupMatchId(t)
     {
-        this.z3p.push(t)
+        this.r4p.push(t)
     }
     PushSourceLossGroupMatchId(t)
     {
-        this.J3p.push(t)
+        this.o4p.push(t)
     }
 }
 exports.RacingBetsGroupMatchData = RacingBetsGroupMatchData;

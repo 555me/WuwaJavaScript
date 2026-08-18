@@ -110,7 +110,7 @@ class Spring25Model extends ModelBase_1.ModelBase
     }
     SyncSpringSignDrawRoleResponse(t)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Spring25", 64, "同步邀请角色数据", ["response", t]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Spring25", 65, "同步邀请角色数据", ["response", t]);
         var e, i;
         t = t.WL_;
         r = (this.PVa.CurrentSignId = t; this.xVa);

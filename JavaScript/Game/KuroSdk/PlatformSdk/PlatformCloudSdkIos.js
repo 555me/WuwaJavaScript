@@ -35,20 +35,20 @@ class PlatformCloudSdkIos extends PlatformCloudSdkBase_1.PlatformCloudSdkBase
         r = ModelManager_1.ModelManager.PlayerInfoModel;
         a = new KuroSdkData_1.OpenCustomerServiceParamIos;
         e = (a.islogin = o.IsSdkLoggedIn() ? 1 : 0; a.from = e; a.RoleId = this.GetCustomServerRoleId(); a.RoleName = r.GetAccountName(); a.ServerId = o.GetServerId(); a.ServerName = o.GetServerName(); a.RoleLevel = r.GetPlayerLevel(); a.ExtendsInfo = this.GetCustomServerExtendsInfo(), Json_1.Json.Stringify(a));
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("CloudGame", 58, "IosCustomerService", ["json", e]), CloudGameManager_1.CloudGameManager.SendDataByKey("OpenCustomerService", e ?? "")
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("CloudGame", 59, "IosCustomerService", ["json", e]), CloudGameManager_1.CloudGameManager.SendDataByKey("OpenCustomerService", e ?? "")
     }
     SdkPay(e)
     {
         var o = KuroSdkData_1.KuroSdkControllerTool.GetSdkPayRoleInfo();
         e = KuroSdkData_1.KuroSdkControllerTool.GetPaymentInfo(e, o);
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 58, "IOSPayment", ["json", e]), CloudGameManager_1.CloudGameManager.SendDataByKey("SDKPay", e)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 59, "IOSPayment", ["json", e]), CloudGameManager_1.CloudGameManager.SendDataByKey("SDKPay", e)
     }
     InitializePostWebView()
     {
         var e = this.GetCurrentSelectServerId();
         o = new KuroSdkData_1.InitializePostWebViewParam;
         e = (o.language = LanguageSystem_1.LanguageSystem.PackageLanguage; o.serverId = e; o.cdn = [`${PublicUtil_1.PublicUtil.GetNoticeBaseUrl()}/gamenotice/${PublicUtil_1.PublicUtil.GetGameId()}/`], Json_1.Json.Stringify(o));
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 58, "初始化公告", ["json", e]), CloudGameManager_1.CloudGameManager.SendDataByKey("InitPostWebView", e)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 59, "初始化公告", ["json", e]), CloudGameManager_1.CloudGameManager.SendDataByKey("InitPostWebView", e)
     }
 }
 exports.PlatformCloudSdkIos = PlatformCloudSdkIos;

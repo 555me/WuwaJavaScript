@@ -16,16 +16,16 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 BattleNetController_1 = require("../../../World/Controller/BattleNetController");
 class PhotoCollectionCheck
 {
-    static sO0(e, t)
+    static WF0(e, t)
     {
         e = e?.GetPbEntityInitData();
         if (e) return (0, IComponent_1.getComponent)(e.ComponentsData, t)
     }
     static IsValidTdCollect(e)
     {
-        if (this.sO0(e, "CollectComponent"))
+        if (this.WF0(e, "CollectComponent"))
         {
-            e = this.sO0(e, "InteractComponent");
+            e = this.WF0(e, "InteractComponent");
             if (e)
                 for (const o of e.Options)
                 {
@@ -41,17 +41,17 @@ class PhotoCollectionCheck
     }
     static IsValidTdSoundBox(e)
     {
-        return !!PhotoCollectionCheck.IsTemplateIdAllowed(e, 2) && !!this.sO0(e, "CollectComponent") && !!this.sO0(e, "InteractComponent")
+        return !!PhotoCollectionCheck.IsTemplateIdAllowed(e, 2) && !!this.WF0(e, "CollectComponent") && !!this.WF0(e, "InteractComponent")
     }
     static IsValidTdDestructible(e)
     {
-        return !!this.sO0(e, "DestructibleItem") && !!this.IsTemplateIdAllowed(e, 3)
+        return !!this.WF0(e, "DestructibleItem") && !!this.IsTemplateIdAllowed(e, 3)
     }
     static GetTemplateIdFilterStatus(e, t)
     {
-        if (0 === this.Sn0.size)
-            for (const o of PhotoCollectionAll_1.configPhotoCollectionAll.GetConfigList()) this.Sn0.set(o.Id, [o.WhiteList, o.BlackList]);
-        t = this.Sn0.get(t);
+        if (0 === this.cn0.size)
+            for (const o of PhotoCollectionAll_1.configPhotoCollectionAll.GetConfigList()) this.cn0.set(o.Id, [o.WhiteList, o.BlackList]);
+        t = this.cn0.get(t);
         return t ? (e = e.GetTemplateId(), t[0] && t[0].includes(e) ? 1 : t[1] && t[1].includes(e) ? 0 : -1) : -1
     }
     static IsTemplateIdAllowed(e, t)
@@ -59,7 +59,7 @@ class PhotoCollectionCheck
         return 1 === PhotoCollectionCheck.GetTemplateIdFilterStatus(e, t)
     }
 }
-PhotoCollectionCheck.Sn0 = new Map;
+PhotoCollectionCheck.cn0 = new Map;
 class SceneItemCaptureController extends ControllerBase_1.ControllerBase
 {
     static CanQuickCollect(e)
@@ -111,15 +111,15 @@ class SceneItemCaptureController extends ControllerBase_1.ControllerBase
             r = [];
             l = (0, puerts_1.$ref)(new UE.Vector2D(0, 0));
             for (const i of ModelManager_1.ModelManager.CreatureModel.GetAllEntities()) this.CanQuickCollect(i?.Entity) && this.IsVisible(i?.Entity) && (t = i.Entity.GetComponent(0); o = i.Entity.GetComponent(1), UE.GameplayStatics.D_ProjectWorldToScreen(e, o.ActorLocation, l, !1)) && r.push(t.GetCreatureDataId());
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "批量收集视口中的所有采集物", ["num", r.length]);
-            this.IYp(r)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "批量收集视口中的所有采集物", ["num", r.length]);
+            this.wYp(r)
         }
     }
-    static IYp(e)
+    static wYp(e)
     {
         0 !== e.length && BattleNetController_1.BattleNetController.RequestBatchCollect(e).then(e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "批量收集采集物 成功", ["", e.length])
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "批量收集采集物 成功", ["", e.length])
         })
     }
 }

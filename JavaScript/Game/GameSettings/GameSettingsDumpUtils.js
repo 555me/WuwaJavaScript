@@ -183,7 +183,7 @@ GameSettingsDumpUtils.DumpAutoSprint = () => "AutoSprintSettingEnable: " + Model
 GameSettingsDumpUtils.DumpVulkan = () =>
 {
     var e = "";
-    return (e += _a.JMc("r.Android.DisableVulkanSupport")) + _a.JMc("r.Mobile.FlushSceneColorRendering")
+    return (e += _a.JMc("r.Android.VulkanSetting")) + _a.JMc("r.Android.DefaultVulkanSetting") + _a.JMc("r.Android.DisableVulkanSupport") + _a.JMc("r.Mobile.FlushSceneColorRendering")
 };
 GameSettingsDumpUtils.DumpWaterInteract = () => "SceneBattleInteractModel.Open: " + ModelManager_1.ModelManager.SceneBattleInteractModel.Open;
 GameSettingsDumpUtils.DumpVegetationDither = () => "";

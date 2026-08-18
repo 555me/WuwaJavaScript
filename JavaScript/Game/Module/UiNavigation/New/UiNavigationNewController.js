@@ -256,7 +256,7 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase
         }
         Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10, "[GetActiveListenerInGroup]找不到导航组")
     }
-    static afv(i)
+    static FSv(i)
     {
         if (i)
         {
@@ -722,7 +722,7 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase
     static HandleCommonConsumeNavigationToLast(i)
     {
         var t, a;
-        StringUtils_1.StringUtils.IsBlank(i) || (t = this.QBo()) && (i = i ? t.GroupNameMap.Get(i) : t.NextGroupName, StringUtils_1.StringUtils.IsEmpty(i) || (i = UiNavigationViewManager_1.UiNavigationViewManager.GetCurrentViewHandle().GetActiveNavigationGroupByNameCheckAll(i)) && (a = this.afv(i)) && (this.ebo(a); this.SwitchNavigationFocus(a); i.PrevGroupName = t.GroupName))
+        StringUtils_1.StringUtils.IsBlank(i) || (t = this.QBo()) && (i = i ? t.GroupNameMap.Get(i) : t.NextGroupName, StringUtils_1.StringUtils.IsEmpty(i) || (i = UiNavigationViewManager_1.UiNavigationViewManager.GetCurrentViewHandle().GetActiveNavigationGroupByNameCheckAll(i)) && (a = this.FSv(i)) && (this.ebo(a); this.SwitchNavigationFocus(a); i.PrevGroupName = t.GroupName))
     }
     static HandleCommonConsumeNavigationInside()
     {

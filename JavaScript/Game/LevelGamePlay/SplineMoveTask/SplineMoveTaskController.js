@@ -40,11 +40,11 @@ class SplineMoveTaskController extends ControllerBase_1.ControllerBase
     }
     static RegisterTask(e)
     {
-        if (!e.EntityHandle.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 39, "[SplineMoveTaskController] Task所属实体非valid，不允许注册", ["EntityId", e.EntityHandle.Id]), !1;
+        if (!e.EntityHandle.Valid) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 40, "[SplineMoveTaskController] Task所属实体非valid，不允许注册", ["EntityId", e.EntityHandle.Id]), !1;
         let t = this.Ti1.get(e.EntityHandle.Id);
         if (t)
         {
-            if (t.includes(e)) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 39, "[SplineMoveTaskController] Task已注册过，可能存在错误导致重复注册", ["EntityId", e.EntityHandle.Id]), !0
+            if (t.includes(e)) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 40, "[SplineMoveTaskController] Task已注册过，可能存在错误导致重复注册", ["EntityId", e.EntityHandle.Id]), !0
         }
         else t = [];
         this.Ti1.set(e.EntityHandle.Id, t);
@@ -60,14 +60,14 @@ class SplineMoveTaskController extends ControllerBase_1.ControllerBase
 exports.SplineMoveTaskController = SplineMoveTaskController, (_a = SplineMoveTaskController).Ti1 = new Map;
 SplineMoveTaskController.OnRemoveEntity = (e, t) =>
 {
-    Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 39, "[SplineMoveTaskController] 检测到移动实体被销毁，直接结束Task", ["EntityId", t.Id]);
+    Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 40, "[SplineMoveTaskController] 检测到移动实体被销毁，直接结束Task", ["EntityId", t.Id]);
     t = _a.GetEntitySplineMoveTasks(t.Id);
     if (t && 0 !== t.length)
         for (const n of Array.from(t)) n.EndTask(!1)
 };
 SplineMoveTaskController.OnClearWorld = () =>
 {
-    Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 39, "[SplineMoveTaskController]检测到世界清理，结束所有Task");
+    Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 40, "[SplineMoveTaskController]检测到世界清理，结束所有Task");
     var e;
     t = [];
     for ([, e] of _a.Ti1) e && 0 !== e.length && t.push(...e);

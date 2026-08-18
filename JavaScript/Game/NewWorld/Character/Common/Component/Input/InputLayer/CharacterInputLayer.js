@@ -32,7 +32,7 @@ class CharacterInputLayer extends InputLayer_1.InputLayer
             this.Aia.OwnerActor = t;
             this.xBu = this.Aia;
             this.L$g()
-        }) : Log_1.Log.CheckError() && Log_1.Log.Error("Input", 67, "[CharacterInputLayer]加载BpInput失败", ["Role";
+        }) : Log_1.Log.CheckError() && Log_1.Log.Error("Input", 68, "[CharacterInputLayer]加载BpInput失败", ["Role";
 t.GetName()])
     }
     Clear()

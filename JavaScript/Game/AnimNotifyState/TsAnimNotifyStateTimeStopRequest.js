@@ -3,17 +3,19 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
+const TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 SkillUtils_1 = require("../NewWorld/Character/Common/Component/Skill/SkillUtils");
-class TsAnimNotifyStateTimeStopRequest extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateTimeStopRequest extends TsAnimNotifyStateBase_1.default
 {
     Constructor()
-    {}
-    K2_NotifyBegin(e, t, r)
+    {
+        super.Constructor()
+    }
+    K2_NotifyBegin(e, t, s)
     {
         e = e?.GetOwner();
-        return this.bRestartWithReplay = !0, e instanceof TsBaseCharacter_1.default && (SkillUtils_1.SkillUtils.BeginTimeStopRequest(e.EntityId, r), !0)
+        return this.bRestartWithReplay = !0, e instanceof TsBaseCharacter_1.default && (SkillUtils_1.SkillUtils.BeginTimeStopRequest(e.EntityId, s), !0)
     }
     K2_NotifyEnd(e, t)
     {

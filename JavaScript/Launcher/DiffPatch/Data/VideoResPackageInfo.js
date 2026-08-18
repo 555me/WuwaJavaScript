@@ -13,8 +13,8 @@ class VideoResPackageInfo extends ResPackageInfo_1.ResPackageInfo
     constructor(e)
     {
         super(BaseConfigController_1.BaseConfigController.GetResUri(), new ResVersionInfo_1.VideoVersionInfo(0 < e.length));
-        this.Gnv = e;
-        this.qnv = 2 * e.length
+        this.Usv = e;
+        this.Dsv = 2 * e.length
     }
     IsVideoPackage()
     {
@@ -22,17 +22,21 @@ class VideoResPackageInfo extends ResPackageInfo_1.ResPackageInfo
     }
     AnalyzeRequireFiles(e = 0)
     {
-        var o = [];
-        let r = 0n;
-        t = 0n;
-        for (const d of this.Gnv)
+        var t = [];
+        let o = 0n;
+        s = 0n;
+        for (const d of this.Usv)
         {
-            var [, s, n, a] = VideoResUpdate_1.VideoResUpdate.AnalyzeSingle(d);
-            o.push(...s), r += n, t += a
+            var [, r, n, a] = VideoResUpdate_1.VideoResUpdate.AnalyzeSingle(d);
+            t.push(...r), o += n, s += a
         }
-        var i = r - t;
-        return [o, t, i, i, r, r, r, t;
-this.qnv]
+        var i = o - s;
+        return this.SpaceModel.DownloadSize = o;
+        this.SpaceModel.SavedSize = s;
+        this.SpaceModel.PatchPeak = 0n;
+        this.SpaceModel.PatchNetDelta = 0n;
+        this.SpaceModel.CopySize = 0n, [t, s, i, i, o, o, o, s;
+this.Dsv]
     }
     UpdateRecord()
     {}
@@ -48,22 +52,22 @@ this.qnv]
     {}
     IsCompleteUpdate()
     {
-        return this.Gnv.every(e =>
+        return this.Usv.every(e =>
         {
-            var [, , e, o] = VideoResUpdate_1.VideoResUpdate.AnalyzeSingle(e);
-            return e === o
+            var [, , e, t] = VideoResUpdate_1.VideoResUpdate.AnalyzeSingle(e);
+            return e === t
         })
     }
     CalculateSavedSizeAndTotalSize()
     {
         let e = 0n;
-        o = 0n;
-        for (const s of this.Gnv)
+        t = 0n;
+        for (const r of this.Usv)
         {
-            var [, , r, t] = VideoResUpdate_1.VideoResUpdate.AnalyzeSingle(s);
-            o += r, e += t
+            var [, , o, s] = VideoResUpdate_1.VideoResUpdate.AnalyzeSingle(r);
+            t += o, e += s
         }
-        return [e, o]
+        return [e, t]
     }
     IsCompleteDownload()
     {

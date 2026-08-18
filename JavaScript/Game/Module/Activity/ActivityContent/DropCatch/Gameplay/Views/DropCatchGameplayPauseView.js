@@ -66,7 +66,7 @@ this.oQg]]
             });
             this.rQg.RefreshByData(e)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "获取关卡配置失败")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 88, "获取关卡配置失败")
     }
     sQg()
     {

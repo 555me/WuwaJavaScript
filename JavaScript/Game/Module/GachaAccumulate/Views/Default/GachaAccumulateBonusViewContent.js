@@ -56,7 +56,7 @@ this.xpt]]
     RefreshView(e)
     {
         var t = ModelManager_1.ModelManager.GachaAccumulateModel.GetAccumulateData(e);
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 95, "[通用卡池累抽] 默认奖励刷新", ["累抽组", e], ["当前抽数", t?.CurGachaNum ?? 0], ["奖励档位数", t?.GroupData?.RewardInfos.length ?? 0]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 96, "[通用卡池累抽] 默认奖励刷新", ["累抽组", e], ["当前抽数", t?.CurGachaNum ?? 0], ["奖励档位数", t?.GroupData?.RewardInfos.length ?? 0]);
         this.abn(e);
         this.v4e(e)
     }

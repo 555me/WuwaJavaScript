@@ -20,22 +20,22 @@ class WheelTowerSeasonMedalItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         super(...arguments);
         this.fGt = void 0;
-        this.oRv = 0;
-        this.nRv = 0;
-        this.sRv = 0;
-        this.aRv = new LguiFloatTween_1.LguiFloatTween;
-        this.hRv = void 0;
+        this.UGv = 0;
+        this.DGv = 0;
+        this.xGv = 0;
+        this.BGv = new LguiFloatTween_1.LguiFloatTween;
+        this.kGv = void 0;
         this.Hea = void 0;
-        this.lRv = i =>
+        this.GGv = i =>
         {
             this.GetSprite(8)?.SetFillAmount(i)
         };
-        this._Rv = () =>
+        this.qGv = () =>
         {
-            var i = this.hRv;
-            this.hRv = void 0, i?.SetResult(!0)
+            var i = this.kGv;
+            this.kGv = void 0, i?.SetResult(!0)
         };
-        this.bsv = () =>
+        this.zav = () =>
         {
             var i;
             this.fGt && (i = {
@@ -48,52 +48,52 @@ class WheelTowerSeasonMedalItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UITexture], [4, UE.UITexture], [5, UE.UIItem], [6, UE.UIText], [7, UE.UIText], [8, UE.UISprite], [9, UE.UIItem]];
         this.BtnBindInfo = [[0;
-this.bsv]]
+this.zav]]
     }
     OnStart()
     {
-        this.aRv.SetCurrentEase(11);
-        this.aRv.BindUpdateTween(this.lRv);
-        this.aRv.BindCompleteTween(this._Rv);
+        this.BGv.SetCurrentEase(11);
+        this.BGv.BindUpdateTween(this.GGv);
+        this.BGv.BindCompleteTween(this.qGv);
         this.Hea = new UiSequencePlayer_1.UiSequencePlayer(this.RootItem)
     }
     OnBeforeDestroy()
     {
-        this.hRv?.SetResult(!0);
-        this.hRv = void 0;
-        this.aRv.Destroy()
+        this.kGv?.SetResult(!0);
+        this.kGv = void 0;
+        this.BGv.Destroy()
     }
     SetPreviewMedalId(i)
     {
-        this.sRv = i;
-        i = this.uRv();
-        i && this.Asv(i)
+        this.xGv = i;
+        i = this.OGv();
+        i && this.Zav(i)
     }
     Refresh(i, e, t)
     {
         this.fGt = i;
-        this.Psv(i);
+        this.Jav(i);
         var s;
         i = ModelManager_1.ModelManager.WheelTowerModel?.GetMedalGroupData(i.GroupId);
-        i && (s = 0 === i.CurrentMedalId; this.GetItem(1)?.SetUIActive(s); this.GetItem(2)?.SetUIActive(!0); this.Nqe(i); this.Asv(i))
+        i && (s = 0 === i.CurrentMedalId; this.GetItem(1)?.SetUIActive(s); this.GetItem(2)?.SetUIActive(!0); this.Nqe(i); this.Zav(i))
     }
     async PlayProgressTweenAsync()
     {
-        this.aRv.KillTween();
-        this.hRv?.SetResult(!0);
-        var i = this.oRv;
-        i <= 0 ? this.GetSprite(8)?.SetFillAmount(0) : (this.GetSprite(8)?.SetFillAmount(0); this.hRv = new CustomPromise_1.CustomPromise; this.aRv.PlayTween(0, i, PROGRESS_TWEEN_DURATION); this.aRv.SetCurrentEase(11), await this.hRv.Promise)
+        this.BGv.KillTween();
+        this.kGv?.SetResult(!0);
+        var i = this.UGv;
+        i <= 0 ? this.GetSprite(8)?.SetFillAmount(0) : (this.GetSprite(8)?.SetFillAmount(0); this.kGv = new CustomPromise_1.CustomPromise; this.BGv.PlayTween(0, i, PROGRESS_TWEEN_DURATION); this.BGv.SetCurrentEase(11), await this.kGv.Promise)
     }
     async PlayUnlockAsync()
     {
         var i;
-        0 !== this.sRv && this.sRv !== this.nRv && (this.sRv = 0, (i = this.uRv()) && this.Asv(i); this.Hea) && await this.Hea.PlaySequenceAsync("Unlock", new CustomPromise_1.CustomPromise)
+        0 !== this.xGv && this.xGv !== this.DGv && (this.xGv = 0, (i = this.OGv()) && this.Zav(i); this.Hea) && await this.Hea.PlaySequenceAsync("Unlock", new CustomPromise_1.CustomPromise)
     }
-    uRv()
+    OGv()
     {
         if (this.fGt) return ModelManager_1.ModelManager.WheelTowerModel?.GetMedalGroupData(this.fGt.GroupId)
     }
-    Psv(i)
+    Jav(i)
     {
         this.GetButton(0)?.SetSelfInteractive(!i.DisableInteract);
         this.GetItem(5)?.SetUIActive(!i.HideDetails);
@@ -104,14 +104,14 @@ this.bsv]]
         var e = i.CurrentTarget;
         i = 0 < e ? Math.min(i.Progress, e) : i.Progress;
         i = (this.GetText(7)?.SetText(`<color=#ffffff>${i}</color>/<color=#b3b3b3>${e}</color>`), 0 < e ? i / e : 0);
-        this.oRv = i;
+        this.UGv = i;
         this.GetSprite(8)?.SetFillAmount(i)
     }
-    Asv(i)
+    Zav(i)
     {
-        this.nRv = i.CurrentMedalId;
+        this.DGv = i.CurrentMedalId;
         var e = 0 !== i.CurrentMedalId ? i.CurrentMedalId : i.NextMedalId;
-        e = 0 !== this.sRv ? this.sRv : e;
+        e = 0 !== this.xGv ? this.xGv : e;
         e = ConfigManager_1.ConfigManager.WheelTowerConfig.GetMedalConfigById(e);
         e && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e.Name, "S" + i.SeasonId); this.SetTextureByPath(e.Icon; this.GetTexture(4)); this.SetTextureByPath(e.Background; this.GetTexture(3)))
     }

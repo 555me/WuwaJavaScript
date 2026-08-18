@@ -52,7 +52,7 @@ class ExecutionQueue
             }
             catch (e)
             {
-                e instanceof Error ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 56, "[Core.ExecutionQueue] 任务执行异常", ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 56, "[Core.ExecutionQueue] 任务执行异常")
+                e instanceof Error ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 57, "[Core.ExecutionQueue] 任务执行异常", ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 57, "[Core.ExecutionQueue] 任务执行异常")
             }
         }
     }

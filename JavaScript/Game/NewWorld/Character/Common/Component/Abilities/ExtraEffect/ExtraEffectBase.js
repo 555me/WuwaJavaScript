@@ -117,6 +117,8 @@ class BuffEffectBase
                 return Number.isInteger(e.SmashType) && t.SmashTypes.includes(e.SmashType ?? -1);
             case 5:
                 return void 0 !== e.BulletId && t.BulletIds.includes(e.BulletId);
+            case 22:
+                return void 0 !== e.DamageId && t.DamageIds.includes(e.DamageId);
             case 6:
                 return t.IsCritical === e.IsCritical;
             case 7:

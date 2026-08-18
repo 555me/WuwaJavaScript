@@ -106,7 +106,7 @@ class MotorParkourActivityData extends ActivityData_1.ActivityBaseData
     {
         var e = this.KTf.get(t);
         if (e) return e;
-        Log_1.Log.CheckError() && Log_1.Log.Error("MotorParkour", 71, "获取摩托跑酷关卡数据失败，关卡不存在", ["levelId", t])
+        Log_1.Log.CheckError() && Log_1.Log.Error("MotorParkour", 72, "获取摩托跑酷关卡数据失败，关卡不存在", ["levelId", t])
     }
     GetAllTaskNum()
     {

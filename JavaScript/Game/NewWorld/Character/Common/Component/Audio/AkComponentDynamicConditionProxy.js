@@ -20,7 +20,7 @@ class BoneHiddenSwitch
     Init(t, i)
     {
         var o = i.BoneHiddenSwitch;
-        o.length !== BONE_HIDDEN_SWITCH && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 57, "[BoneHiddenSwitch] BoneHiddenSwitch配置无效", ["ConfigId:", i.Id]);
+        o.length !== BONE_HIDDEN_SWITCH && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 58, "[BoneHiddenSwitch] BoneHiddenSwitch配置无效", ["ConfigId:", i.Id]);
         this.BoneName = o[0];
         this.SwitchGroup = o[1];
         this.HiddenSwitch = o[2];

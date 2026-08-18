@@ -19,23 +19,23 @@ class MediaPlayer
         this.Jja = void 0;
         this.UVu = () =>
         {
-            this.MediaPlayer?.Play(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 37, "[MediaPlayer] 视频打开完成,开始播放", ["视频名称";
+            this.MediaPlayer?.Play(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 38, "[MediaPlayer] 视频打开完成,开始播放", ["视频名称";
 this.VideoName])
         };
         this.KNo = () =>
         {
-            this.Jja?.(this.VideoName), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 37, "[MediaPlayer] 视频播放结束", ["视频名称";
+            this.Jja?.(this.VideoName), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 38, "[MediaPlayer] 视频播放结束", ["视频名称";
 this.VideoName])
         };
         this.QNo = () =>
         {
-            Log_1.Log.CheckError() && Log_1.Log.Error("Video", 37, "[MediaPlayer] 视频文件打开失败", ["视频名称";
+            Log_1.Log.CheckError() && Log_1.Log.Error("Video", 38, "[MediaPlayer] 视频文件打开失败", ["视频名称";
 this.VideoName])
         };
         this.CgTexture = i;
         i = this.CgTexture.GetTexture();
         this.MediaPlayer = i?.GetMediaPlayer();
-        this.MediaPlayer ? (this.MediaPlayer.OnMediaOpened.Add(this.UVu); this.MediaPlayer.OnEndReached.Add(this.KNo); this.MediaPlayer.OnMediaOpenFailed.Add(this.QNo)) : Log_1.Log.CheckError() && Log_1.Log.Error("Video", 37, "[MediaPlayer] 获取MediaPlayer异常")
+        this.MediaPlayer ? (this.MediaPlayer.OnMediaOpened.Add(this.UVu); this.MediaPlayer.OnEndReached.Add(this.KNo); this.MediaPlayer.OnMediaOpenFailed.Add(this.QNo)) : Log_1.Log.CheckError() && Log_1.Log.Error("Video", 38, "[MediaPlayer] 获取MediaPlayer异常")
     }
     Clear()
     {
@@ -55,8 +55,8 @@ this.VideoName])
     {
         s && (this.VideoName && this.bra(); this.MUe = ResourceSystem_1.ResourceSystem.LoadAsync(s, UE.MediaSource; i =>
         {
-            i ? (this.MUe = ResourceSystem_1.ResourceSystem.InvalidId; this.MediaPlayer.OpenSource(i) ? (this.MediaPlayer.SetLooping(t); this.VideoName = e) : Log_1.Log.CheckError() && Log_1.Log.Error("Video", 37, "[MediaPlayer] 打开视频失败", ["配置名称", e], ["视频路径", s])) : Log_1.Log.CheckError() && Log_1.Log.Error("Video", 37, "[MediaPlayer] mediaSource加载失败", ["配置名称", e], ["视频路径", s])
-        }, 100, "Ui.UiVideo"); this.MUe < 0) && Log_1.Log.CheckError() && Log_1.Log.Error("Video", 37, "[MediaPlayer] mediaSource加载失败", ["配置名称", e], ["视频路径", s])
+            i ? (this.MUe = ResourceSystem_1.ResourceSystem.InvalidId; this.MediaPlayer.OpenSource(i) ? (this.MediaPlayer.SetLooping(t); this.VideoName = e) : Log_1.Log.CheckError() && Log_1.Log.Error("Video", 38, "[MediaPlayer] 打开视频失败", ["配置名称", e], ["视频路径", s])) : Log_1.Log.CheckError() && Log_1.Log.Error("Video", 38, "[MediaPlayer] mediaSource加载失败", ["配置名称", e], ["视频路径", s])
+        }, 100, "Ui.UiVideo"); this.MUe < 0) && Log_1.Log.CheckError() && Log_1.Log.Error("Video", 38, "[MediaPlayer] mediaSource加载失败", ["配置名称", e], ["视频路径", s])
     }
     async LoadVideoAndPlay(e, s; t = !1)
     {
@@ -66,7 +66,7 @@ this.VideoName])
             const o = new CustomPromise_1.CustomPromise;
             this.MUe = ResourceSystem_1.ResourceSystem.LoadAsync(s, UE.MediaSource; i =>
             {
-                i ? (this.MUe = ResourceSystem_1.ResourceSystem.InvalidId; this.MediaPlayer.OpenSource(i) ? (this.MediaPlayer.SetLooping(t); this.VideoName = e) : Log_1.Log.CheckError() && Log_1.Log.Error("Video", 37, "[MediaPlayer] 打开视频失败", ["配置名称", e], ["视频路径", s])) : Log_1.Log.CheckError() && Log_1.Log.Error("Video", 37, "[MediaPlayer] mediaSource加载失败", ["配置名称", e], ["视频路径", s]);
+                i ? (this.MUe = ResourceSystem_1.ResourceSystem.InvalidId; this.MediaPlayer.OpenSource(i) ? (this.MediaPlayer.SetLooping(t); this.VideoName = e) : Log_1.Log.CheckError() && Log_1.Log.Error("Video", 38, "[MediaPlayer] 打开视频失败", ["配置名称", e], ["视频路径", s])) : Log_1.Log.CheckError() && Log_1.Log.Error("Video", 38, "[MediaPlayer] mediaSource加载失败", ["配置名称", e], ["视频路径", s]);
                 o.SetResult()
             }, 100, "Ui.UiVideo"), await o.Promise
         }

@@ -21,7 +21,7 @@ class PhantomSelectItem extends GridProxyAbstract_1.GridProxyAbstract
         super();
         this.RogueGainEntry = void 0;
         this.PhantomAttrLayout = void 0;
-        this.Jf0 = void 0;
+        this.nC0 = void 0;
         this.IsRaycastTarget = !0;
         this.NewUnlockAttrSet = new Set;
         this.CanToggleStateChange = void 0;
@@ -49,7 +49,7 @@ class PhantomSelectItem extends GridProxyAbstract_1.GridProxyAbstract
     Update(t)
     {
         var e = t.RogueGainEntry;
-        e.RoguelikeGainDataType === Protocol_1.Aki.Protocol.a8s.hxs && (this.RogueGainEntry = e; this.Jf0 = t.RoguelikeInfo; this.RefreshPanel())
+        e.RoguelikeGainDataType === Protocol_1.Aki.Protocol.a8s.hxs && (this.RogueGainEntry = e; this.nC0 = t.RoguelikeInfo; this.RefreshPanel())
     }
     SetToggleStateChangeCallback(t)
     {
@@ -108,7 +108,7 @@ this.Mho]]
     {
         var t = new UiAsyncTask_1.UiAsyncTask("PhantomSelectItem.RefreshAffixEntryList", async () =>
         {
-            if (await this.PhantomAttrLayout.RefreshByDataAsync(this.Zf0()), !(this.NewUnlockAttrSet.size <= 0))
+            if (await this.PhantomAttrLayout.RefreshByDataAsync(this.sC0()), !(this.NewUnlockAttrSet.size <= 0))
             {
                 let e = 0;
                 this.PhantomAttrLayout.BindLateUpdate(() =>
@@ -136,9 +136,9 @@ this.Mho]]
         });
         this.RunAsyncTask(t)
     }
-    Zf0()
+    sC0()
     {
-        const e = this.Jf0;
+        const e = this.nC0;
         return (this.RogueGainEntry.AffixEntryList ?? []).map(t =>
         {
             return {

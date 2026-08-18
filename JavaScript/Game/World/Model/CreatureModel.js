@@ -807,14 +807,14 @@ this.EnableEntityLog]), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.A
                 {
                     if (t[0] !== r)
                     {
-                        Log_1.Log.CheckError() && Log_1.Log.Error("World", 50, "子实体具有与记录不同的父实体", ["CreatureId", e], ["ChildPbDataId", n], ["OwnerPbDataId", t[0]], ["RefCount", t[1]]);
+                        Log_1.Log.CheckError() && Log_1.Log.Error("World", 51, "子实体具有与记录不同的父实体", ["CreatureId", e], ["ChildPbDataId", n], ["OwnerPbDataId", t[0]], ["RefCount", t[1]]);
                         continue
                     }
                     t[1]++
                 }
                 else t = [r, 1];
                 this.mMr.set(n, t);
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 50, "添加实体Owner信息", ["CreatureId", e], ["ChildPbDataId", n], ["OwnerPbDataId", t[0]], ["RefCount", t[1]])
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 51, "添加实体Owner信息", ["CreatureId", e], ["ChildPbDataId", n], ["OwnerPbDataId", t[0]], ["RefCount", t[1]])
             }
         }
     }
@@ -825,7 +825,7 @@ this.EnableEntityLog]), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.A
             for (const r of e)
             {
                 var i = this.mMr.get(r);
-                i && (0 == --i[1] && this.mMr.delete(r), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("World", 50, "移除实体Owner信息", ["CreatureId", t], ["ChildPbDataId", r], ["OwnerPbDataId", i[0]], ["RefCount", i[1]])
+                i && (0 == --i[1] && this.mMr.delete(r), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("World", 51, "移除实体Owner信息", ["CreatureId", t], ["ChildPbDataId", r], ["OwnerPbDataId", i[0]], ["RefCount", i[1]])
             }
     }
     GetDensityItemByPbDataId(t)

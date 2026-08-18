@@ -106,7 +106,7 @@ class DangoAbyssInsSelectView extends UiViewBase_1.UiViewBase
             }), e.FunctionMap.set(1, () =>
             {
                 InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.TeamChallengeRequest(t, !1)
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))) : Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 27, "非联机下无法进行组队挑战，请联系程序查BUG")
+            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))) : Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 28, "非联机下无法进行组队挑战，请联系程序查BUG")
         };
         this.sGe = () =>
         {

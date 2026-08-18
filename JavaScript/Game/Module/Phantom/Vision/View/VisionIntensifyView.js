@@ -270,7 +270,7 @@ class VisionIntensifyView extends UiViewBase_1.UiViewBase
         const i = Number(e[0]);
         var t = this.TabComponent.GetTabItemByIndex(this.yvt.findIndex(e => e.Id === i)).GetRootItem();
         if (t) return [t, t];
-        Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 53, "聚焦引导extraParam项配置有误", ["configParams", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 54, "聚焦引导extraParam项配置有误", ["configParams", e])
     }
     GetCurrentUniqueId()
     {

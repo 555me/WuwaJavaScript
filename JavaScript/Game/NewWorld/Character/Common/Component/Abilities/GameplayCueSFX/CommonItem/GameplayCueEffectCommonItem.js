@@ -25,7 +25,7 @@ class GameplayCueEffectCommonItem
         e = t.$Kl();
         if (EffectSystem_1.EffectSystem.IsValid(e)) return t.m$o = e;
         t.SetVisible(!1), t;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[GameplayCueEffectCommonItem]特效播放失败, 请检查资源路径", ["path", s])
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[GameplayCueEffectCommonItem]特效播放失败, 请检查资源路径", ["path", s])
     }
     Destroy()
     {

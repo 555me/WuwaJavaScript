@@ -24,7 +24,7 @@ class QuickHackMarksIconItem extends UiPanelBase_1.UiPanelBase
         this.MCt = 0;
         this.Uxe = void 0;
         this.j3 = void 0;
-        this.gL0 = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE;
+        this.KL0 = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE;
         this.cEo = i =>
         {
             this.GetSprite(1).SetFillAmount(i);
@@ -34,7 +34,7 @@ class QuickHackMarksIconItem extends UiPanelBase_1.UiPanelBase
         {
             this.Usi(i, e)
         };
-        this.I6p = () =>
+        this.b6p = () =>
         {
             this.j3 = void 0;
             this.$pt?.StopSequenceByKey("Start", !1, !1);
@@ -42,9 +42,9 @@ class QuickHackMarksIconItem extends UiPanelBase_1.UiPanelBase
             this.Uxe = void 0;
             this.$Pe = void 0
         };
-        this.zr0 = () =>
+        this.to0 = () =>
         {
-            this.fL0()
+            this.QL0()
         }
     }
     OnRegisterComponent()
@@ -57,7 +57,7 @@ class QuickHackMarksIconItem extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeDestroy()
     {
-        this.fL0();
+        this.QL0();
         this.j3?.Remove();
         this.j3 = void 0;
         this.Uxe = void 0;
@@ -79,7 +79,7 @@ class QuickHackMarksIconItem extends UiPanelBase_1.UiPanelBase
         const r = this.GetTexture(2);
         h = this.GetTexture(3);
         this.$pt.PlaySequencePurely("Start");
-        this.uD0(!0);
+        this.$D0(!0);
         r.SetUIActive(!1);
         h.SetUIActive(!1), s && (this.SetTextureByPath(t, r, void 0; i =>
         {
@@ -94,18 +94,18 @@ class QuickHackMarksIconItem extends UiPanelBase_1.UiPanelBase
     }
     Usi(i, e)
     {
-        1 === e ? this.CL0() : (1 === i && (this.fL0(), AudioSystem_1.AudioSystem.PostEvent(QuickHackDefine_1.QUICK_HACK_AUDIO_COMMON_MARKS_FINISH)); 2 === e && void 0 !== this.$Pe?.GetOwner()?.Entity?.GetComponent(372) && this.uD0(!1); 0 === e && (this.$Pe?.UnRegisterOnProgressChange(); this.$Pe?.UnRegisterOnStateChange(); this.j3 = TimerSystem_1.GameplayTimerSystem.Delay(this.I6p, 100)))
+        1 === e ? this.XL0() : (1 === i && (this.QL0(), AudioSystem_1.AudioSystem.PostEvent(QuickHackDefine_1.QUICK_HACK_AUDIO_COMMON_MARKS_FINISH)); 2 === e && void 0 !== this.$Pe?.GetOwner()?.Entity?.GetComponent(372) && this.$D0(!1); 0 === e && (this.$Pe?.UnRegisterOnProgressChange(); this.$Pe?.UnRegisterOnStateChange(); this.j3 = TimerSystem_1.GameplayTimerSystem.Delay(this.b6p, 100)))
     }
-    CL0()
+    XL0()
     {
         var i;
-        this.gL0 === AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (i = AudioSystem_1.AudioSystem.PostEvent(QuickHackDefine_1.QUICK_HACK_AUDIO_COMMON_MARKS_LOOP)) !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (this.gL0 = i, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuickHackClose; this.zr0))
+        this.KL0 === AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (i = AudioSystem_1.AudioSystem.PostEvent(QuickHackDefine_1.QUICK_HACK_AUDIO_COMMON_MARKS_LOOP)) !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (this.KL0 = i, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuickHackClose; this.to0))
     }
-    fL0()
+    QL0()
     {
-        this.gL0 !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (AudioSystem_1.AudioSystem.ExecuteAction(this.gL0, 0); this.gL0 = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuickHackClose; this.zr0))
+        this.KL0 !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (AudioSystem_1.AudioSystem.ExecuteAction(this.KL0, 0); this.KL0 = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuickHackClose; this.to0))
     }
-    uD0(i)
+    $D0(i)
     {
         var e = i ? QuickHackDefine_1.QUICK_HACK_MARK_RED_COLOR : QuickHackDefine_1.QUICK_HACK_MARK_BLUE_COLOR;
         this.GetTexture(2).SetColor(UE.Color.FromHex(e));

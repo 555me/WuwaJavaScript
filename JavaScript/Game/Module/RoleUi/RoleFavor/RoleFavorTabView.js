@@ -26,8 +26,8 @@ class RoleFavorTabView extends UiTabViewBase_1.UiTabViewBase
     {
         super(...arguments);
         this.d1o = void 0;
-        this.yl0 = void 0;
-        this.Unv = void 0;
+        this.Ll0 = void 0;
+        this.Lsv = void 0;
         this.bl = () =>
         {
             var e = this.d1o.GetCurSelectRoleId();
@@ -43,7 +43,7 @@ class RoleFavorTabView extends UiTabViewBase_1.UiTabViewBase
             n = (LguiUtil_1.LguiUtil.SetLocalText(r, "FavorLevel", t), ConfigManager_1.ConfigManager.RoleFavorConfig.GetFavorLevelConfig(t));
             i = o.GetFavorExp();
             o = (n ? LguiUtil_1.LguiUtil.SetLocalText(a, "RoleExp", i, n.LevelUpExp) : (r = ConfigManager_1.ConfigManager.RoleFavorConfig.GetFavorLevelConfig(t - 1).LevelUpExp, LguiUtil_1.LguiUtil.SetLocalText(a, "RoleExp", r, r)); this.BNe(), CommonParamById_1.configCommonParamById.GetBoolConfig("NeedShowRoleLangCustom"));
-            o ? this.yl0.Refresh(e) : this.yl0.SetUiActive(!1)
+            o ? this.Ll0.Refresh(e) : this.Ll0.SetUiActive(!1)
         };
         this.BNe = () =>
         {
@@ -53,11 +53,11 @@ class RoleFavorTabView extends UiTabViewBase_1.UiTabViewBase
             this.GetItem(9).SetUIActive(e.IsFavorItemCanUnlock(3));
             this.GetItem(10).SetUIActive(e.IsFavorItemCanUnlock(4))
         };
-        this.Dnv = () =>
+        this.wsv = () =>
         {
-            this.Unv && AudioSystem_1.AudioSystem.ExecuteAction(this.Unv, 0);
+            this.Lsv && AudioSystem_1.AudioSystem.ExecuteAction(this.Lsv, 0);
             var e = this.d1o.GetCurSelectRoleId();
-            this.Unv = ModelManager_1.ModelManager.RoleLangCustomModel.PlayVoiceOnSetVoice(e)
+            this.Lsv = ModelManager_1.ModelManager.RoleLangCustomModel.PlayVoiceOnSetVoice(e)
         };
         this.OnClickExperienceButton = () =>
         {
@@ -66,7 +66,7 @@ class RoleFavorTabView extends UiTabViewBase_1.UiTabViewBase
             {
                 RoleId: e,
                 FavorTabType: 1
-            }) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "该角色的好感度配置FavorRoleInfo找不到!!!", ["角色Id", e])
+            }) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 44, "该角色的好感度配置FavorRoleInfo找不到!!!", ["角色Id", e])
         };
         this.OnClickVoiceButton = () =>
         {
@@ -79,7 +79,7 @@ class RoleFavorTabView extends UiTabViewBase_1.UiTabViewBase
             else
             {
                 const e = this.d1o.GetCurSelectRoleId();
-                void(Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "该角色的好感度配置FavorWord找不到!!!", ["角色Id", e]))
+                void(Log_1.Log.CheckError() && Log_1.Log.Error("Role", 44, "该角色的好感度配置FavorWord找不到!!!", ["角色Id", e]))
             }
         };
         this.OnClickActionButton = () =>
@@ -93,7 +93,7 @@ class RoleFavorTabView extends UiTabViewBase_1.UiTabViewBase
             else
             {
                 const e = this.d1o.GetCurSelectRoleId();
-                void(Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "该角色的好感度配置Motion找不到!!!", ["角色Id", e]))
+                void(Log_1.Log.CheckError() && Log_1.Log.Error("Role", 44, "该角色的好感度配置Motion找不到!!!", ["角色Id", e]))
             }
         };
         this.OnClickPreciousItemButton = () =>
@@ -107,7 +107,7 @@ class RoleFavorTabView extends UiTabViewBase_1.UiTabViewBase
             else
             {
                 const e = this.d1o.GetCurSelectRoleId();
-                void(Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "该角色的好感度配置FavorGoods找不到!!!", ["角色Id", e]))
+                void(Log_1.Log.CheckError() && Log_1.Log.Error("Role", 44, "该角色的好感度配置FavorGoods找不到!!!", ["角色Id", e]))
             }
         }
     }
@@ -130,12 +130,12 @@ this.OnClickPreciousItemButton]]
     }
     async OnBeforeStartAsync()
     {
-        this.yl0 = new RoleLangCustomItem_1.RoleLangCustomItem, await this.yl0.CreateThenShowByActorAsync(this.GetItem(11).GetOwner());
-        this.yl0.OnSetPlayerVoice = this.Dnv, await ModelManager_1.ModelManager.RoleLangCustomModel.RequestServerVoiceData(), await ControllerHolder_1.ControllerHolder.RoleController.SendRoleFavorListRequestAsync()
+        this.Ll0 = new RoleLangCustomItem_1.RoleLangCustomItem, await this.Ll0.CreateThenShowByActorAsync(this.GetItem(11).GetOwner());
+        this.Ll0.OnSetPlayerVoice = this.wsv, await ModelManager_1.ModelManager.RoleLangCustomModel.RequestServerVoiceData(), await ControllerHolder_1.ControllerHolder.RoleController.SendRoleFavorListRequestAsync()
     }
     OnStart()
     {
-        this.d1o = this.ExtraParams, void 0 === this.d1o && Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleViewAgent为空", ["界面名称", "RoleFavorTabView"])
+        this.d1o = this.ExtraParams, void 0 === this.d1o && Log_1.Log.CheckError() && Log_1.Log.Error("Role", 59, "RoleViewAgent为空", ["界面名称", "RoleFavorTabView"])
     }
     OnBeforeShow()
     {
@@ -147,8 +147,8 @@ this.OnClickPreciousItemButton]]
     }
     OnHideUiTabViewBase(e)
     {
-        this.Unv && (AudioSystem_1.AudioSystem.ExecuteAction(this.Unv, 0); this.Unv = void 0);
-        this.yl0?.OnTabViewHide()
+        this.Lsv && (AudioSystem_1.AudioSystem.ExecuteAction(this.Lsv, 0); this.Lsv = void 0);
+        this.Ll0?.OnTabViewHide()
     }
     PlayMontageStart()
     {

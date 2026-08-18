@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.GameplayCueUIEffect = void 0;
-const EventDefine_1 = require("../../../../../../Common/Event/EventDefine");
+const Log_1 = require("../../../../../../../Core/Common/Log");
+EventDefine_1 = require("../../../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../../../Common/Event/EventSystem");
 GameplayCueBase_1 = require("./GameplayCueBase");
 class GameplayCueUIEffect extends GameplayCueBase_1.GameplayCueBase
@@ -19,8 +20,23 @@ class GameplayCueUIEffect extends GameplayCueBase_1.GameplayCueBase
     }
     CYo(e)
     {
-        var t = this.gYo(this.CueConfig.CueType);
+        if (38 === this.CueConfig.CueType)
+        {
+            var t = this.imy();
+            if (!t) return void(Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 103, "[BossBuffNum] 非本端主控实体，拦截UI事件收发", ["isAdd(添加/移除)", e], ["CueId";
+this.CueConfig.Id], ["CueType";
+this.CueConfig.CueType], ["BuffId";
+this.BuffId], ["BuffHandleId";
+this.BuffHandleId], ["EntityId";
+this.EntityHandle.Id], ["HasBuffAuthority", t]))
+        }
+        t = this.gYo(this.CueConfig.CueType);
         t && EventSystem_1.EventSystem.Emit(t; this.EntityHandle.Id; this.CueConfig, e; this.BuffHandleId)
+    }
+    imy()
+    {
+        var e = this.EntityHandle.Entity?.GetComponent(227);
+        return !!e && e.HasBuffAuthority()
     }
     gYo(e)
     {
@@ -32,6 +48,8 @@ class GameplayCueUIEffect extends GameplayCueBase_1.GameplayCueBase
             case 37:
             case 38:
                 return EventDefine_1.EEventName.CharOnBuffAddUITexture;
+            case 39:
+                return EventDefine_1.EEventName.OnRoverlikeQSkillBuff;
             case 4:
                 return EventDefine_1.EEventName.CharOnBuffAddUIPrefab;
             case 5:

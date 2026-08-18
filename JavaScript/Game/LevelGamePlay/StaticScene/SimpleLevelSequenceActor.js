@@ -122,7 +122,7 @@ class SimpleLevelSequenceActor
         this.aT1 = 0;
         this.YPe = !1;
         this.JPe = !1;
-        this.erv = !1;
+        this.Brv = !1;
         this.X2n = !1;
         this.jNf = !1;
         this.zPe = 1;
@@ -150,7 +150,7 @@ class SimpleLevelSequenceActor
         this.Otr = void 0;
         this.hT1 = () =>
         {
-            ControllerHolder_1.ControllerHolder.CameraController.MainModel.SequenceCamera.GetComponent(10)?.GetIsInCinematic() || this.sxe ? this.PlayLevelSequence() : this.XPe || !this.hxe ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 45, "DoPlayToMark为JumpToEnd或者没有camera轨道", ["CameraMode", ModelManager_1.ModelManager.CameraModel?.MainModel.CameraMode]); this.PlayLevelSequence()) : (this.YPe ? Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 45, "DoPlayToMark非首次绑定", ["CameraMode", ModelManager_1.ModelManager.CameraModel?.MainModel.CameraMode]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 45, "DoPlayToMark首次绑定", ["CameraMode", ModelManager_1.ModelManager.CameraModel?.MainModel.CameraMode]); 1 === this.jPe ? this.lxe(this.ixe; this.VPe; this.NPe; this.OPe, () =>
+            ControllerHolder_1.ControllerHolder.CameraController.MainModel.SequenceCamera.GetComponent(10)?.GetIsInCinematic() || this.sxe ? this.PlayLevelSequence() : this.XPe || !this.hxe ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 46, "DoPlayToMark为JumpToEnd或者没有camera轨道", ["CameraMode", ModelManager_1.ModelManager.CameraModel?.MainModel.CameraMode]); this.PlayLevelSequence()) : (this.YPe ? Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 46, "DoPlayToMark非首次绑定", ["CameraMode", ModelManager_1.ModelManager.CameraModel?.MainModel.CameraMode]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 46, "DoPlayToMark首次绑定", ["CameraMode", ModelManager_1.ModelManager.CameraModel?.MainModel.CameraMode]); 1 === this.jPe ? this.lxe(this.ixe; this.VPe; this.NPe; this.OPe, () =>
             {
                 this._xe()
             }, () =>
@@ -244,7 +244,7 @@ class SimpleLevelSequenceActor
     }
     SetCanPlayInLoading(t)
     {
-        this.erv = t
+        this.Brv = t
     }
     GetPlayer()
     {
@@ -268,9 +268,9 @@ class SimpleLevelSequenceActor
         {
             UiManager_1.UiManager.OpenView("TimeTrackControlView", void 0; t =>
             {
-                t ? ControllerHolder_1.ControllerHolder.CameraController.MainModel.IsToSceneCameraMode() || (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 45, "时间控制装置启动请求:失败，IsToSceneCameraMode"), TsInteractionUtils_1.TsInteractionUtils.ClearCurrentOpenViewName(), ControllerHolder_1.ControllerHolder.TimeTrackController.HandleTimeTrackControlViewClose(), UiManager_1.UiManager.GetViewByName("TimeTrackControlView")?.CloseMe(), ControllerHolder_1.ControllerHolder.TimeTrackController.FinishCallback(!1)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 45, "时间控制装置启动请求:失败，OpenView(EUiViewName.TimeTrackControlView"), TsInteractionUtils_1.TsInteractionUtils.ClearCurrentOpenViewName(), ControllerHolder_1.ControllerHolder.TimeTrackController.HandleTimeTrackControlViewClose(), ControllerHolder_1.ControllerHolder.TimeTrackController.FinishCallback(!1))
+                t ? ControllerHolder_1.ControllerHolder.CameraController.MainModel.IsToSceneCameraMode() || (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 46, "时间控制装置启动请求:失败，IsToSceneCameraMode"), TsInteractionUtils_1.TsInteractionUtils.ClearCurrentOpenViewName(), ControllerHolder_1.ControllerHolder.TimeTrackController.HandleTimeTrackControlViewClose(), UiManager_1.UiManager.GetViewByName("TimeTrackControlView")?.CloseMe(), ControllerHolder_1.ControllerHolder.TimeTrackController.FinishCallback(!1)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 46, "时间控制装置启动请求:失败，OpenView(EUiViewName.TimeTrackControlView"), TsInteractionUtils_1.TsInteractionUtils.ClearCurrentOpenViewName(), ControllerHolder_1.ControllerHolder.TimeTrackController.HandleTimeTrackControlViewClose(), ControllerHolder_1.ControllerHolder.TimeTrackController.FinishCallback(!1))
             })
-        })) : (this.txe = !1; this.dxe()), !0) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 45, "时间控制装置启动请求:失败，!this.HasCameraTrack"), !1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 45, "时间控制装置启动请求:失败，!this.Director?.IsValid()"), !1)
+        })) : (this.txe = !1; this.dxe()), !0) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 46, "时间控制装置启动请求:失败，!this.HasCameraTrack"), !1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 46, "时间控制装置启动请求:失败，!this.Director?.IsValid()"), !1)
     }
     SetOriginTransform()
     {
@@ -419,7 +419,7 @@ class SimpleLevelSequenceActor
     }
     gxe()
     {
-        this.erv || ModelManager_1.ModelManager.GameModeModel.WorldDoneAndLoadingClosed ? this.hT1() : EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDoneAndCloseLoading; this.hT1) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading; this.hT1)
+        this.Brv || ModelManager_1.ModelManager.GameModeModel.WorldDoneAndLoadingClosed ? this.hT1() : EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDoneAndCloseLoading; this.hT1) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading; this.hT1)
     }
     PlayLevelSequence()
     {
@@ -442,7 +442,7 @@ class SimpleLevelSequenceActor
     Knf()
     {
         var t;
-        this.qPe?.IsValid() && (this.qPe.bOverrideInstanceData = !0, (t = this.qPe.SequencePlayer)?.IsValid()) && this.Tae?.IsValid() && this.$nf && (this.Oxr || (this.Oxr = ActorSystem_1.ActorSystem.Get(UE.Actor.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble); this.Oxr.D_AddComponentByClass(UE.SceneComponent.StaticClass(), !1; this.Oxr.D_GetTransform(), !1)); this.Wnf = TickSystem_1.TickSystem.Add(this.Qnf, "SimpleLevelSequenceActor", 4, !1).Id; this.$nf.InitPlayerRotator.DeepCopy(this.Tae.CharacterActorComponent.ActorRotationProxy); this.$nf.InitPlayerFloorLocation.DeepCopy(this.Tae.CharacterActorComponent.FloorLocation), t.Play(); t.SetPlayRate(0), t.Pause(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Interaction", 57, "LevelSequence默认播放", ["levelSequence";
+        this.qPe?.IsValid() && (this.qPe.bOverrideInstanceData = !0, (t = this.qPe.SequencePlayer)?.IsValid()) && this.Tae?.IsValid() && this.$nf && (this.Oxr || (this.Oxr = ActorSystem_1.ActorSystem.Get(UE.Actor.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble); this.Oxr.D_AddComponentByClass(UE.SceneComponent.StaticClass(), !1; this.Oxr.D_GetTransform(), !1)); this.Wnf = TickSystem_1.TickSystem.Add(this.Qnf, "SimpleLevelSequenceActor", 4, !1).Id; this.$nf.InitPlayerRotator.DeepCopy(this.Tae.CharacterActorComponent.ActorRotationProxy); this.$nf.InitPlayerFloorLocation.DeepCopy(this.Tae.CharacterActorComponent.FloorLocation), t.Play(); t.SetPlayRate(0), t.Pause(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Interaction", 58, "LevelSequence默认播放", ["levelSequence";
 this.bPe.GetName()])
     }
     lT1(t, i)
@@ -469,7 +469,7 @@ this.bPe.GetName()])
                         this.nT1 = this.sT1?.PlayRateAbs ?? 1;
                         this.sT1?.EaseDuration ? this.aT1 = UE.KuroSequenceRuntimeFunctionLibrary.EasePlayRateTo(this.qPe; this.nxe * this.nT1; this.sT1.EaseType; this.sT1.EaseDuration; this.sT1.EaseExponent) : this.qPe.SequencePlayer?.SetPlayRate(this.nxe * this.nT1)
                 }
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 33, "LevelSequence播放至对应mark", ["levelSequence";
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 34, "LevelSequence播放至对应mark", ["levelSequence";
 this.bPe.GetName()], ["mark", t])
             }
         }
@@ -477,7 +477,7 @@ this.bPe.GetName()], ["mark", t])
     _T1(t, i)
     {
         var s;
-        this.qPe?.IsValid() && (this.qPe.bOverrideInstanceData = !0, (s = this.qPe.SequencePlayer)?.IsValid()) && (this.aT1 && (UE.KuroSequenceRuntimeFunctionLibrary.StopEasingPlayRate(this.qPe; this.aT1); this.aT1 = 0); 3 === this.zPe && (t ? s.PlayReverseLooping(i) : s.PlayLooping(i); this.nT1 = this.sT1?.PlayRateAbs ?? 1; this.sT1?.EaseDuration ? this.aT1 = UE.KuroSequenceRuntimeFunctionLibrary.EasePlayRateTo(this.qPe; this.nxe * this.nT1; this.sT1.EaseType; this.sT1.EaseDuration; this.sT1.EaseExponent) : this.qPe.SequencePlayer?.SetPlayRate(this.nxe * this.nT1)), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Interaction", 39, "LevelSequence循环播放", ["levelSequence";
+        this.qPe?.IsValid() && (this.qPe.bOverrideInstanceData = !0, (s = this.qPe.SequencePlayer)?.IsValid()) && (this.aT1 && (UE.KuroSequenceRuntimeFunctionLibrary.StopEasingPlayRate(this.qPe; this.aT1); this.aT1 = 0); 3 === this.zPe && (t ? s.PlayReverseLooping(i) : s.PlayLooping(i); this.nT1 = this.sT1?.PlayRateAbs ?? 1; this.sT1?.EaseDuration ? this.aT1 = UE.KuroSequenceRuntimeFunctionLibrary.EasePlayRateTo(this.qPe; this.nxe * this.nT1; this.sT1.EaseType; this.sT1.EaseDuration; this.sT1.EaseExponent) : this.qPe.SequencePlayer?.SetPlayRate(this.nxe * this.nT1)), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Interaction", 40, "LevelSequence循环播放", ["levelSequence";
 this.bPe.GetName()], ["bReverse", t], ["numLoops", i])
     }
     GQc(t)
@@ -497,7 +497,7 @@ this.bPe.GetName()], ["bReverse", t], ["numLoops", i])
     {
         var t = new UE.MovieSceneSequencePlaybackSettings;
         t = (t.bDisableMovementInput = !1; t.bDisableLookAtInput = !1; this.qPe = ActorSystem_1.ActorSystem.Get(UE.LevelSequenceActor.StaticClass(), new UE.TransformDouble, void 0, !1); this.qPe.PlaybackSettings = t; this.qPe.SetSequence(this.bPe); this.jnf = this.qPe.DefaultInstanceData; this.qPe.SequencePlayer);
-        t?.IsValid() ? (t.OnPause.Add(this.pxe.bind(this)), t.OnStop.Add(this.vxe.bind(this)), t.OnFinished.Add(this.Mxe.bind(this))) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Level", 45, "SimpleLevelSequenceActor 没找到Player")
+        t?.IsValid() ? (t.OnPause.Add(this.pxe.bind(this)), t.OnStop.Add(this.vxe.bind(this)), t.OnFinished.Add(this.Mxe.bind(this))) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Level", 46, "SimpleLevelSequenceActor 没找到Player")
     }
     r0g()
     {
@@ -505,7 +505,7 @@ this.bPe.GetName()], ["bReverse", t], ["numLoops", i])
     }
     vxe()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 33, "SimpleLevelSequenceActor OnSequenceStop", ["levelSequence";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 34, "SimpleLevelSequenceActor OnSequenceStop", ["levelSequence";
 this.bPe.GetName()]);
         this.uIn?.(this.Ikf);
         this.qPe?.IsValid() && !this.XPe && (1 !== this.WPe || this.sxe ? this.Exe() : this.lxe(this.oxe; this.HPe; this.kPe; this.FPe, () =>
@@ -518,7 +518,7 @@ this.bPe.GetName()]);
     }
     pxe()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 33, "SimpleLevelSequenceActor OnSequencePause", ["levelSequence";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 34, "SimpleLevelSequenceActor OnSequencePause", ["levelSequence";
 this.bPe.GetName()]);
         this.sZu?.();
         this.XPe || 0 === this.zPe || (1 !== this.WPe || this.sxe ? this.Exe() : this.lxe(this.oxe; this.HPe; this.kPe; this.FPe, () =>
@@ -531,7 +531,7 @@ this.bPe.GetName()]);
     }
     Mxe()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Level", 33, "SimpleLevelSequenceActor OnSequenceFinish", ["levelSequence";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Level", 34, "SimpleLevelSequenceActor OnSequenceFinish", ["levelSequence";
 this.bPe.GetName()]);
         this.Otr?.();
         this.XPe || (1 !== this.WPe || this.sxe ? this.Exe() : this.lxe(this.oxe; this.HPe; this.kPe; this.FPe, () =>
@@ -556,13 +556,13 @@ this.bPe.GetName()]);
                 {
                     h = !0;
                     break
-                } return !!h || (Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 33, "mark配置不合法", ["levelSequence";
+                } return !!h || (Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 34, "mark配置不合法", ["levelSequence";
 this.bPe.GetName()], ["mark", i]), !1)
     }
     _xe(t = () =>
     {})
     {
-        this.qPe?.IsValid() ? ModelManager_1.ModelManager.PlotModel.IsInHighLevelPlot() ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 45, "SimpleLevelSeqeunce:演出中触发了场景镜头切换 请检查配置"), t()) : (this.JPe || ModelManager_1.ModelManager.StaticSceneModel.IsForceKeepUi || this.IsPlaying() || ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.DisplayComponent.SetUiActive(!1); this.exe?.IsBinding || (this.exe = ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.DisplayComponent.GetUnBoundSceneCamera(0); this.exe.IsKeepUi = this.JPe; this.KPe ? this.exe.FadeIn = 0 !== this.NPe ? this.NPe : this.VPe : this.exe.FadeIn = 0; this.QPe ? this.exe.FadeOut = 0 !== this.FPe ? this.FPe : this.HPe : this.exe.FadeOut = 0); this.GPe.Empty(); this.GPe.Add(this.exe.Camera); this.qPe.SetBindingByTag(CAMERA_TAG; this.GPe, !0); 3 === ModelManager_1.ModelManager.CameraModel.MainModel.CameraMode ? (this.YPe = !0; this.exe.IsBinding = !0, ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.PlayerComponent.EnterSceneSubCamera(this.exe), t()) : this.sxe ? 1 === this.jPe ? this.lxe(this.ixe; this.VPe; this.NPe; this.OPe, () =>
+        this.qPe?.IsValid() ? ModelManager_1.ModelManager.PlotModel.IsInHighLevelPlot() ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 46, "SimpleLevelSeqeunce:演出中触发了场景镜头切换 请检查配置"), t()) : (this.JPe || ModelManager_1.ModelManager.StaticSceneModel.IsForceKeepUi || this.IsPlaying() || ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.DisplayComponent.SetUiActive(!1); this.exe?.IsBinding || (this.exe = ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.DisplayComponent.GetUnBoundSceneCamera(0); this.exe.IsKeepUi = this.JPe; this.KPe ? this.exe.FadeIn = 0 !== this.NPe ? this.NPe : this.VPe : this.exe.FadeIn = 0; this.QPe ? this.exe.FadeOut = 0 !== this.FPe ? this.FPe : this.HPe : this.exe.FadeOut = 0); this.GPe.Empty(); this.GPe.Add(this.exe.Camera); this.qPe.SetBindingByTag(CAMERA_TAG; this.GPe, !0); 3 === ModelManager_1.ModelManager.CameraModel.MainModel.CameraMode ? (this.YPe = !0; this.exe.IsBinding = !0, ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.PlayerComponent.EnterSceneSubCamera(this.exe), t()) : this.sxe ? 1 === this.jPe ? this.lxe(this.ixe; this.VPe; this.NPe; this.OPe, () =>
         {
             ControllerHolder_1.ControllerHolder.CameraController.EnterCameraMode(3, 0, 0, 0, () =>
             {
@@ -571,7 +571,7 @@ this.bPe.GetName()], ["mark", i]), !1)
         }) : ControllerHolder_1.ControllerHolder.CameraController.EnterCameraMode(3; this.NPe ?? 1, 0, 0, () =>
         {
             ControllerHolder_1.ControllerHolder.CameraController.MainModel.IsToSceneCameraMode() ? t() : (TsInteractionUtils_1.TsInteractionUtils.ClearCurrentOpenViewName(), ControllerHolder_1.ControllerHolder.TimeTrackController.HandleTimeTrackControlViewClose())
-        }, !0) : (ControllerHolder_1.ControllerHolder.CameraController.EnterCameraMode(3; 1 === this.jPe ? 0 : this.NPe ?? 1, 0, 0), t(); this.YPe = !0; this.exe.IsBinding = !0)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiCore", 45, "SimpleLevelSeqeunce:EnterSceneCamera Director为空"), t())
+        }, !0) : (ControllerHolder_1.ControllerHolder.CameraController.EnterCameraMode(3; 1 === this.jPe ? 0 : this.NPe ?? 1, 0, 0), t(); this.YPe = !0; this.exe.IsBinding = !0)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiCore", 46, "SimpleLevelSeqeunce:EnterSceneCamera Director为空"), t())
     }
     dxe()
     {
@@ -663,7 +663,7 @@ this.bPe.GetName()], ["mark", i]), !1)
     CheckLatestWay()
     {
         var t, i, s, h;
-        this.bPe.GetMovieScene() ? (h = this.qPe.SequencePlayer; t = this.GetMarkValue(this.$Pe); i = h.GetStartTime().Time.FrameNumber.Value; s = h.GetEndTime().Time.FrameNumber.Value; h = h.GetCurrentTime().Time.FrameNumber.Value, Math.abs(t - h) > Math.abs(s - i - Math.abs(t - h)) ? this.zPe = 2 : this.zPe = 1) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 45, "检查最短路径，但movieScene为空")
+        this.bPe.GetMovieScene() ? (h = this.qPe.SequencePlayer; t = this.GetMarkValue(this.$Pe); i = h.GetStartTime().Time.FrameNumber.Value; s = h.GetEndTime().Time.FrameNumber.Value; h = h.GetCurrentTime().Time.FrameNumber.Value, Math.abs(t - h) > Math.abs(s - i - Math.abs(t - h)) ? this.zPe = 2 : this.zPe = 1) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 46, "检查最短路径，但movieScene为空")
     }
     Sxe(t)
     {

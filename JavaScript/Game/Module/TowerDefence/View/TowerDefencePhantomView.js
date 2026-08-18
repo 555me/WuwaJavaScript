@@ -5,12 +5,12 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.TowerDefensePhantomLockItem = exports.TowerDefensePhantomView = void 0;
 const UE = require("ue");
+StringUtils_1 = require("../../../../Core/Utils/StringUtils");
 EventDefine_1 = require("../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../Common/Event/EventSystem");
 UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
 ButtonItem_1 = require("../../Common/Button/ButtonItem");
-GenericLayout_1 = require("../../Util/Layout/GenericLayout");
 LguiUtil_1 = require("../../Util/LguiUtil");
 LoopScrollView_1 = require("../../Util/ScrollView/LoopScrollView");
 TowerDefenceController_1 = require("../TowerDefenceController");
@@ -21,7 +21,6 @@ class TowerDefensePhantomView extends UiViewBase_1.UiViewBase
     {
         super(...arguments);
         this.PZs = void 0;
-        this.wZs = void 0;
         this.p9t = void 0;
         this.hca = void 0;
         this.BZs = void 0;
@@ -33,7 +32,7 @@ class TowerDefensePhantomView extends UiViewBase_1.UiViewBase
         {
             TowerDefenceController_1.TowerDefenseController.SetCurrentTowerDefensePhantomIdInUiTemp(e);
             this.qZs(!1);
-            this.GZs();
+            this.HQv();
             this.OZs()
         };
         this.NZs = () =>
@@ -60,7 +59,7 @@ class TowerDefensePhantomView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UILoopScrollViewComponent], [2, UE.UIItem], [3, UE.UIText], [4, UE.UISprite], [5, UE.UIText], [6, UE.UIVerticalLayout], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem]];
+        this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UILoopScrollViewComponent], [2, UE.UIItem], [3, UE.UIText], [4, UE.UISprite], [5, UE.UIText], [6, UE.UIVerticalLayout], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIText], [12, UE.UIText], [13, UE.UIItem], [14, UE.UIText], [15, UE.UIText]];
         this.BtnBindInfo = [[0;
 this.I5t]]
     }
@@ -75,8 +74,8 @@ this.I5t]]
     async B1h()
     {
         var e = new TowerDefensePhantomLockItem;
-        await e.CreateByActorAsync(this.GetItem(10).GetOwner());
-        e.SetText("TowerDefence_lock");
+        await e.CreateByActorAsync(this.GetItem(9).GetOwner());
+        e.SetText("PrefabTextItem_4211465716_Text");
         this.hca = e
     }
     async b1h()
@@ -87,10 +86,10 @@ this.I5t]]
     {
         this.BZs = this.OpenParam, TowerDefenceController_1.TowerDefenseController.ResetCurrentTowerDefensePhantomIdInUiTemp(), await Promise.all([this.B1h();
 this.b1h()]);
-        this.GetItem(9).SetUIActive(!0);
-        this.wZs = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(6), TowerDefenceController_1.TowerDefenseController.BuildPhantomSkillItem);
-        this.GZs();
-        this.p9t = new ButtonItem_1.ButtonItem(this.GetItem(8));
+        this.GetItem(8).SetUIActive(!0);
+        this.GetVerticalLayout(6)?.RootUIComp.SetUIActive(!0);
+        this.HQv();
+        this.p9t = new ButtonItem_1.ButtonItem(this.GetItem(7));
         this.OZs(), TowerDefenceController_1.TowerDefenseController.SetPhantomViewOpened(!0)
     }
     OnBeforeDestroy()
@@ -102,10 +101,18 @@ this.b1h()]);
         var t = TowerDefenceController_1.TowerDefenseController.BuildPhantomIconScrollData();
         TowerDefenceController_1.TowerDefenseController.MarkPhantomIconScrollDataChosen(t, e; this.BZs.RoleCfgId), await this.PZs.RefreshByDataAsync(t)
     }
-    GZs()
+    HQv()
     {
         var e = TowerDefenceController_1.TowerDefenseController.BuildPhantomSkillLayoutData();
-        this.wZs.RefreshByData(e)
+        t = 0 < e.length ? e[0] : void 0;
+        e = 1 < e.length ? e[e.length - 1] : void 0;
+        this.jQv(10, 11, 12, t);
+        this.jQv(13, 14, 15, e)
+    }
+    jQv(e, t, i, s)
+    {
+        e = this.GetItem(e);
+        s ? (e?.SetUIActive(!0); t = this.GetText(t), StringUtils_1.StringUtils.IsEmpty(s.SkillTextId) ? t?.SetUIActive(!1) : (t?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(t, s.SkillTextId)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(i), s.DescriptionTextId, ...s.DescriptionArgs ?? [])) : e?.SetUIActive(!1)
     }
     M3e(e)
     {
@@ -132,6 +139,10 @@ class TowerDefensePhantomLockItem extends UiPanelBase_1.UiPanelBase
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIText], [2, UE.UIButtonComponent]]
+    }
+    OnStart()
+    {
+        this.GetButton(2)?.RootUIComp?.SetUIActive(!1)
     }
     SetText(e)
     {

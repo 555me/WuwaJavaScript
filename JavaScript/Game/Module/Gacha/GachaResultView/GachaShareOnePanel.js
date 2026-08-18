@@ -24,20 +24,12 @@ class GachaShareOnePanel extends UiPanelBase_1.UiPanelBase
     OnStart()
     {
         this.$be = new SimpleGenericLayout_1.SimpleGenericLayout(this.GetHorizontalLayout(1));
-        this.PKt()
+        this.Refresh(this.OpenParam)
     }
-    PKt()
+    Refresh(e)
     {
-        var e = this.OpenParam.e9n.L8n;
-        i = GaChaShareById_1.configGaChaShareById.GetConfig(e);
-        i = (this.SetTextureByPath(i.SharePic; this.GetTexture(0)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), i.Desc), ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e));
-        i = (this.$be.RebuildLayout(i.QualityId); this.GetText(3).ShowTextNew(i.Name); this.GetTexture(5));
-        a = this.GetSprite(7);
-        r = ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(e);
-        this.GetItem(4).SetUIActive(2 === r);
-        i.SetUIActive(1 === r);
-        a.SetUIActive(1 !== r);
-        1 === r ? (r = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e).ElementId; r = ConfigManager_1.ConfigManager.CommonConfig.GetElementConfig(r); this.SetTextureByPath(r.Icon, i); i.SetColor(UE.Color.FromHex(r.ElementColor))) : (i = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(e); r = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponIconPath(i.WeaponType); this.SetSpriteByPath(r, a, !1))
+        var i, a, r;
+        e && (e = e.e9n.L8n; a = GaChaShareById_1.configGaChaShareById.GetConfig(e); this.SetTextureByPath(a.SharePic; this.GetTexture(0)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), a.Desc); a = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e); this.$be.RebuildLayout(a.QualityId); this.GetText(3).ShowTextNew(a.Name); a = this.GetTexture(5); i = this.GetSprite(7); r = ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(e); this.GetItem(4).SetUIActive(2 === r); a.SetUIActive(1 === r); i.SetUIActive(1 !== r); 1 === r ? (r = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e).ElementId; r = ConfigManager_1.ConfigManager.CommonConfig.GetElementConfig(r); this.SetTextureByPath(r.Icon, a); a.SetColor(UE.Color.FromHex(r.ElementColor))) : (a = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(e); r = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponIconPath(a.WeaponType); this.SetSpriteByPath(r, i, !1)))
     }
 }
 exports.GachaShareOnePanel = GachaShareOnePanel;

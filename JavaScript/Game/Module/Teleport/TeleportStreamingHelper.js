@@ -36,7 +36,7 @@ class TeleportStreamingHelper extends TeleportContextHolder_1.TeleportContextHol
     FlushWorldPartitionUnloadingStreamingCells()
     {
         var e;
-        UE.KuroStaticLibrary.IsLowMemoryDevice() && (e = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.WorldPartitionSubsystem.StaticClass())) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 60, "清理卸载流送单元(开始)", ["PhysicalMemory", GameSettingsDeviceRender_1.GameSettingsDeviceRender.PhysicalGBRam]), e.FlushUnloadingStreamingCells(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Teleport", 60, "清理卸载流送单元(结束)")
+        UE.KuroStaticLibrary.IsLowMemoryDevice() && (e = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.WorldPartitionSubsystem.StaticClass())) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 61, "清理卸载流送单元(开始)", ["PhysicalMemory", GameSettingsDeviceRender_1.GameSettingsDeviceRender.PhysicalGBRam]), e.FlushUnloadingStreamingCells(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Teleport", 61, "清理卸载流送单元(结束)")
     }
     async CheckLiveLocationStreamingCompleted(e = !1)
     {
@@ -77,7 +77,7 @@ class TeleportStreamingHelper extends TeleportContextHolder_1.TeleportContextHol
     ZQs(r, t, o; i = !1)
     {
         var e = r.TargetGrids;
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 60, "传送:检测参数", ["dataLayers", void 0 !== o && 0 < o.Num() ? o.Get(0).toString() : void 0], ["targetGrids", void 0 !== e && 0 < e.Num() ? e.Get(0).toString() : void 0]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 61, "传送:检测参数", ["dataLayers", void 0 !== o && 0 < o.Num() ? o.Get(0).toString() : void 0], ["targetGrids", void 0 !== e && 0 < e.Num() ? e.Get(0).toString() : void 0]);
         const l = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.WorldPartitionSubsystem.StaticClass());
         l.SetStreamingEnable(!0);
         let a = !1;
@@ -94,13 +94,13 @@ class TeleportStreamingHelper extends TeleportContextHolder_1.TeleportContextHol
                 {
                     const t = r.IsStreamingCompletedForLayers2(o, !1, ResourceSystem_1.STREAMING_SOURCE_RADIUS, !1, void 0, !1);
                     if (!t) return void e();
-                    (a = i) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 60, "传送:检测场景物理体(开始)")
+                    (a = i) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 61, "传送:检测场景物理体(开始)")
                 }
                 if (a)
                 {
                     const t = r.IsStreamingCompletedForLayers2(o, !1, ResourceSystem_1.STREAMING_SOURCE_RADIUS, !1, void 0, !0);
                     if (!t) return void e();
-                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 60, "传送:检测场景物理体(完成)")
+                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 61, "传送:检测场景物理体(完成)")
                 }
                 TimerSystem_1.GameplayTimerSystem.Remove(s);
                 t.SetResult(!0)
@@ -115,6 +115,6 @@ class TeleportStreamingHelper extends TeleportContextHolder_1.TeleportContextHol
         this.$ml > GameModeController_1.LOG_STREAMING_STUCK_INTERVAL && (ControllerHolder_1.ControllerHolder.GameModeController.PrintWorldPartitionDebugInfo(e, void 0, !1, ResourceSystem_1.STREAMING_SOURCE_RADIUS, t); this.$ml = 0)
     }
 }
-__decorate([(0, Log_1.asyncWithLogDecorator)("Teleport", 79, "传送: 检测场景/体素流送")], TeleportStreamingHelper.prototype, "CheckLiveLocationStreamingCompleted", null), __decorate([(0, Log_1.asyncWithLogDecorator)("Teleport", 79, "传送: 检测场景/体素流送")], TeleportStreamingHelper.prototype, "CheckStreamingCompleted", null);
+__decorate([(0, Log_1.asyncWithLogDecorator)("Teleport", 80, "传送: 检测场景/体素流送")], TeleportStreamingHelper.prototype, "CheckLiveLocationStreamingCompleted", null), __decorate([(0, Log_1.asyncWithLogDecorator)("Teleport", 80, "传送: 检测场景/体素流送")], TeleportStreamingHelper.prototype, "CheckStreamingCompleted", null);
 exports.TeleportStreamingHelper = TeleportStreamingHelper;
 //# sourceMappingURL=TeleportStreamingHelper.js.map

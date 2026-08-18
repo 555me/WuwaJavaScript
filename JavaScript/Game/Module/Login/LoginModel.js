@@ -480,7 +480,7 @@ class LoginModel extends ModelBase_1.ModelBase
     }
     SetServerName(t)
     {
-        this.rFn = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 27, "当前选择服务器Name", ["serverId", t])
+        this.rFn = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 28, "当前选择服务器Name", ["serverId", t])
     }
     GetServerId()
     {
@@ -488,7 +488,7 @@ class LoginModel extends ModelBase_1.ModelBase
     }
     SetServerId(t)
     {
-        this.oFn = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSetLoginServerId), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 27, "当前选择服务器Id", ["serverId", t]), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsSyncSetServerId, t)
+        this.oFn = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSetLoginServerId), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 28, "当前选择服务器Id", ["serverId", t]), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsSyncSetServerId, t)
     }
     GetSingleMapId()
     {
@@ -547,7 +547,7 @@ class LoginModel extends ModelBase_1.ModelBase
     }
     SetLoginStatus(t; e = 0)
     {
-        t !== this.XK && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 8, "LoginProcedure-登录状态变化", ["Before", LoginDefine_1.ELoginStatus[this.XK]], ["After", LoginDefine_1.ELoginStatus[t]]); this.XK !== LoginDefine_1.ELoginStatus.Init && t === LoginDefine_1.ELoginStatus.Init ? (Log_1.Log.CheckError() && Log_1.Log.Error("Login", 21, "LoginProcedure-登录失败"), Heartbeat_1.Heartbeat.StopHeartBeat(HeartbeatDefine_1.EStopHeartbeat.LoginStatusInit); this.JMi = this.XK) : this.JMi = void 0; this.XK = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LoginStatusChange))
+        t !== this.XK && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 8, "LoginProcedure-登录状态变化", ["Before", LoginDefine_1.ELoginStatus[this.XK]], ["After", LoginDefine_1.ELoginStatus[t]]); this.XK !== LoginDefine_1.ELoginStatus.Init && t === LoginDefine_1.ELoginStatus.Init ? (Log_1.Log.CheckError() && Log_1.Log.Error("Login", 22, "LoginProcedure-登录失败"), Heartbeat_1.Heartbeat.StopHeartBeat(HeartbeatDefine_1.EStopHeartbeat.LoginStatusInit); this.JMi = this.XK) : this.JMi = void 0; this.XK = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LoginStatusChange))
     }
     IsLoginStatus(t)
     {
@@ -725,7 +725,7 @@ this.pEi])
     }
     SetSdkLoginConfig(t, e, i)
     {
-        this.rEi = new SdkLoginConfig(t, e, i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 27, "设置SDK登录配置", ["uId", t], ["userName", e])
+        this.rEi = new SdkLoginConfig(t, e, i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 28, "设置SDK登录配置", ["uId", t], ["userName", e])
     }
     CheckLoginToGameServerSdkConfigIfSame()
     {
@@ -734,7 +734,7 @@ this.pEi])
     }
     CacheCurrentSdkLoginConfig()
     {
-        this.rEi ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 27, "缓存当前登录服务器SDK登录配置", ["uId";
+        this.rEi ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 28, "缓存当前登录服务器SDK登录配置", ["uId";
 this.rEi.Uid], ["userName";
 this.rEi.UserName]); this.pSd = new SdkLoginConfig(this.rEi.Uid; this.rEi.UserName; this.rEi.Token)) : this.pSd = void 0
     }
@@ -892,11 +892,11 @@ this.rEi.UserName]); this.pSd = new SdkLoginConfig(this.rEi.Uid; this.rEi.UserNa
     }
     SaveKuroVariableStringValue(t, e)
     {
-        return !!UE.KuroVariableFunctionLibrary.SetStringValue(t, e) || (Log_1.Log.CheckError() && Log_1.Log.Error("Login", 27, "[BackToGame] SetStringValue失败", ["key", t], ["jsonData", e]), !1)
+        return !!UE.KuroVariableFunctionLibrary.SetStringValue(t, e) || (Log_1.Log.CheckError() && Log_1.Log.Error("Login", 28, "[BackToGame] SetStringValue失败", ["key", t], ["jsonData", e]), !1)
     }
     SaveKuroVariableObject(t, e)
     {
-        return e?.IsValid() ? !!UE.KuroVariableFunctionLibrary.SetObject(t, e) || (Log_1.Log.CheckError() && Log_1.Log.Error("Login", 27, "[BackToGame] SetObject失败", ["key", t]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Login", 27, "[BackToGame] SaveKuroVariableObject Object无效", ["key", t]), !1)
+        return e?.IsValid() ? !!UE.KuroVariableFunctionLibrary.SetObject(t, e) || (Log_1.Log.CheckError() && Log_1.Log.Error("Login", 28, "[BackToGame] SetObject失败", ["key", t]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Login", 28, "[BackToGame] SaveKuroVariableObject Object无效", ["key", t]), !1)
     }
     SaveBackToGameData(t; e = !1)
     {
@@ -904,7 +904,7 @@ this.rEi.UserName]); this.pSd = new SdkLoginConfig(this.rEi.Uid; this.rEi.UserNa
         {
             if ("LoadingWidget" !== t) return e
         });
-        return e && (UE.KuroVariableFunctionLibrary.HasStringValue(BACK_TO_GAME_KEY) && UE.KuroVariableFunctionLibrary.RemoveStringValue(BACK_TO_GAME_KEY), UE.KuroVariableFunctionLibrary.HasObject(LOADING_WIDGET_KEY)) && UE.KuroVariableFunctionLibrary.RemoveObject(LOADING_WIDGET_KEY), t.LoadingWidget?.IsValid() && !this.SaveKuroVariableObject(LOADING_WIDGET_KEY, t.LoadingWidget) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Login", 3, "[BackToGame] SetObject重复设置参数", ["backToGame", i], ["key", LOADING_WIDGET_KEY]), !1) : this.SaveKuroVariableStringValue(BACK_TO_GAME_KEY, i) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 27, "[BackToGame] 保存BackToGameData", ["backToGame", i]); this.Mla = t, !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Login", 3, "[BackToGame] SetStringValue重复设置参数", ["backToGame", i], ["key", BACK_TO_GAME_KEY]), !1)
+        return e && (UE.KuroVariableFunctionLibrary.HasStringValue(BACK_TO_GAME_KEY) && UE.KuroVariableFunctionLibrary.RemoveStringValue(BACK_TO_GAME_KEY), UE.KuroVariableFunctionLibrary.HasObject(LOADING_WIDGET_KEY)) && UE.KuroVariableFunctionLibrary.RemoveObject(LOADING_WIDGET_KEY), t.LoadingWidget?.IsValid() && !this.SaveKuroVariableObject(LOADING_WIDGET_KEY, t.LoadingWidget) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Login", 3, "[BackToGame] SetObject重复设置参数", ["backToGame", i], ["key", LOADING_WIDGET_KEY]), !1) : this.SaveKuroVariableStringValue(BACK_TO_GAME_KEY, i) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 28, "[BackToGame] 保存BackToGameData", ["backToGame", i]); this.Mla = t, !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Login", 3, "[BackToGame] SetStringValue重复设置参数", ["backToGame", i], ["key", BACK_TO_GAME_KEY]), !1)
     }
     RemoveBackToGameData()
     {

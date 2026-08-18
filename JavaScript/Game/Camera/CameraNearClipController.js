@@ -55,7 +55,7 @@ class CameraRelativeNearClipAction
     }
     Start()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraNearClip][CameraRelativeNearClipAction]Start", ["Id";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraNearClip][CameraRelativeNearClipAction]Start", ["Id";
 this.Id], ["Type";
 this.NearClipConfig.NearClipType], ["Distance";
 this.NearClipConfig.Distance.toFixed(2)]);
@@ -63,7 +63,7 @@ this.NearClipConfig.Distance.toFixed(2)]);
     }
     G6C(e)
     {
-        MathUtils_1.MathUtils.IsNearlyEqual(this.q6C, e, 1) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[CameraNearClip][CameraRelativeNearClipAction]AfterTick", ["Id";
+        MathUtils_1.MathUtils.IsNearlyEqual(this.q6C, e, 1) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "[CameraNearClip][CameraRelativeNearClipAction]AfterTick", ["Id";
 this.Id], ["Type";
 this.NearClipConfig.NearClipType], ["Distance";
 this.NearClipConfig.Distance.toFixed(2)], ["this.CurrentClipDistance";
@@ -75,7 +75,7 @@ this.q6C], ["targetNearClipDistance", e]); this.q6C = e, UE.KuroCameraFunctionLi
     }
     Pause()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraNearClip][CameraRelativeNearClipAction]Pause", ["Id";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraNearClip][CameraRelativeNearClipAction]Pause", ["Id";
 this.Id], ["Type";
 this.NearClipConfig.NearClipType], ["Distance";
 this.NearClipConfig.Distance.toFixed(2)], ["this.CurrentClipDistance";
@@ -85,7 +85,7 @@ this.q6C]);
     }
     Resume()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraNearClip][CameraRelativeNearClipAction]Resume", ["Id";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraNearClip][CameraRelativeNearClipAction]Resume", ["Id";
 this.Id], ["Type";
 this.NearClipConfig.NearClipType], ["Distance";
 this.NearClipConfig.Distance.toFixed(2)], ["this.CurrentClipDistance";
@@ -95,7 +95,7 @@ this.q6C]);
     }
     End()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraNearClip][CameraRelativeNearClipAction]End", ["Id";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraNearClip][CameraRelativeNearClipAction]End", ["Id";
 this.Id], ["Type";
 this.NearClipConfig.NearClipType], ["Distance";
 this.NearClipConfig.Distance.toFixed(2)]);
@@ -112,7 +112,7 @@ class CameraAbsoluteNearClipAction
     }
     Start()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraNearClip][CameraAbsoluteNearClipAction]Start", ["Id";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraNearClip][CameraAbsoluteNearClipAction]Start", ["Id";
 this.Id], ["Type";
 this.NearClipConfig.NearClipType], ["Distance";
 this.NearClipConfig.Distance.toFixed(2)]), UE.KuroCameraFunctionLibrary.DelaySetNearClipPlane(this.NearClipConfig.Distance)
@@ -123,7 +123,7 @@ this.NearClipConfig.Distance.toFixed(2)]), UE.KuroCameraFunctionLibrary.DelaySet
     }
     Pause()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraNearClip][CameraAbsoluteNearClipAction]Pause", ["Id";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraNearClip][CameraAbsoluteNearClipAction]Pause", ["Id";
 this.Id], ["Type";
 this.NearClipConfig.NearClipType], ["Distance";
 this.NearClipConfig.Distance.toFixed(2)]);
@@ -131,7 +131,7 @@ this.NearClipConfig.Distance.toFixed(2)]);
     }
     Resume()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraNearClip][CameraAbsoluteNearClipAction]Resume", ["Id";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraNearClip][CameraAbsoluteNearClipAction]Resume", ["Id";
 this.Id], ["Type";
 this.NearClipConfig.NearClipType], ["Distance";
 this.NearClipConfig.Distance.toFixed(2)]);
@@ -139,7 +139,7 @@ this.NearClipConfig.Distance.toFixed(2)]);
     }
     End()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraNearClip][CameraAbsoluteNearClipAction]End", ["Id";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraNearClip][CameraAbsoluteNearClipAction]End", ["Id";
 this.Id], ["Type";
 this.NearClipConfig.NearClipType], ["Distance";
 this.NearClipConfig.Distance.toFixed(2)])
@@ -216,7 +216,7 @@ class CameraNearClipController extends ControllerBase_1.ControllerBase
     }
     static EnableLevelEventAdjustPlayerCameraNearClip(e)
     {
-        CameraNearClipController.ClearLevelEventAdjustPlayerCameraNearClip(), void 0 !== e && (e <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[CameraNearClip][Invalid Near Clip Distance", ["distance", e]) : CameraNearClipController.LevelEventAdjustPlayerCameraNearClipId = CameraNearClipController.EnableRelativeNearClip(1e3, e))
+        CameraNearClipController.ClearLevelEventAdjustPlayerCameraNearClip(), void 0 !== e && (e <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "[CameraNearClip][Invalid Near Clip Distance", ["distance", e]) : CameraNearClipController.LevelEventAdjustPlayerCameraNearClipId = CameraNearClipController.EnableRelativeNearClip(1e3, e))
     }
     static ClearSequenceCameraPlayerComponentNearClip()
     {
@@ -224,7 +224,7 @@ class CameraNearClipController extends ControllerBase_1.ControllerBase
     }
     static EnableSequenceCameraPlayerComponentNearClip(e)
     {
-        CameraNearClipController.ClearSequenceCameraPlayerComponentNearClip(), e <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[CameraNearClip][Invalid Sequence Near Clip Distance", ["distance", e]) : CameraNearClipController.SequenceCameraPlayerComponentNearClipId = CameraNearClipController.EnableAbsoluteNearClip(2e3, e)
+        CameraNearClipController.ClearSequenceCameraPlayerComponentNearClip(), e <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "[CameraNearClip][Invalid Sequence Near Clip Distance", ["distance", e]) : CameraNearClipController.SequenceCameraPlayerComponentNearClipId = CameraNearClipController.EnableAbsoluteNearClip(2e3, e)
     }
     static ClearTsAnimNotifyStateNearClip()
     {
@@ -232,7 +232,7 @@ class CameraNearClipController extends ControllerBase_1.ControllerBase
     }
     static EnableTsAnimNotifyStateNearClip(e)
     {
-        CameraNearClipController.ClearTsAnimNotifyStateNearClip(), e <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[CameraNearClip][Invalid ANS Near Clip Distance", ["distance", e]) : CameraNearClipController.TsAnimNotifyStateNearClipId = CameraNearClipController.EnableAbsoluteNearClip(500, e)
+        CameraNearClipController.ClearTsAnimNotifyStateNearClip(), e <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "[CameraNearClip][Invalid ANS Near Clip Distance", ["distance", e]) : CameraNearClipController.TsAnimNotifyStateNearClipId = CameraNearClipController.EnableAbsoluteNearClip(500, e)
     }
     static H6C()
     {
@@ -247,12 +247,12 @@ class CameraNearClipController extends ControllerBase_1.ControllerBase
                 if (CameraNearClipController.j6C.has(a))
                 {
                     const e = CameraNearClipController.j6C.get(a);
-                    if (!e) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[CameraNearClip][不应该出现此情况][错误的缓存对象]"));
+                    if (!e) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "[CameraNearClip][不应该出现此情况][错误的缓存对象]"));
                     e.Resume()
                 }
                 else
                 {
-                    if (0 === a.Type ? (r = a.CameraBaseNearClip; e = new exports.ECameraNearClipConstructorMap[a.Type](a.Id, r)) : 1 === a.Type && (r = a.CameraBaseNearClip; e = new exports.ECameraNearClipConstructorMap[a.Type](a.Id, r)), !e) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[CameraNearClip][请补充对应类型实现]", ["Type", a.Type]));
+                    if (0 === a.Type ? (r = a.CameraBaseNearClip; e = new exports.ECameraNearClipConstructorMap[a.Type](a.Id, r)) : 1 === a.Type && (r = a.CameraBaseNearClip; e = new exports.ECameraNearClipConstructorMap[a.Type](a.Id, r)), !e) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "[CameraNearClip][请补充对应类型实现]", ["Type", a.Type]));
                     CameraNearClipController.j6C.set(a, e), e.Start()
                 }
                 CameraNearClipController.$6C = a.Id;
@@ -267,7 +267,7 @@ class CameraNearClipController extends ControllerBase_1.ControllerBase
     }
     static W6C(e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraNearClip][还原近裁剪面]", ["reason", e]), CameraNearClipController.$6C = 0;
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraNearClip][还原近裁剪面]", ["reason", e]), CameraNearClipController.$6C = 0;
         CameraNearClipController.K6C = void 0, UE.KuroCameraFunctionLibrary.DelaySetNearClipPlane(CameraModel_1.CAMER_DEFAULT_NEAR_CLIP)
     }
     static ClearAll(e)

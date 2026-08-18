@@ -25,10 +25,9 @@ BattleUiDefine_1 = require("../../../../../Module/BattleUi/BattleUiDefine");
 ColorUtils_1 = require("../../../../../Utils/ColorUtils");
 GravityUtils_1 = require("../../../../../Utils/GravityUtils");
 CharacterUnifiedStateTypes_1 = require("../Abilities/CharacterUnifiedStateTypes");
+FreeFollowingUtils_1 = require("./Utils/FreeFollowingUtils");
 DEBUG_RADIUS = 20;
 DEBUG_SEGMENTS = 10;
-ASYNC_INTERVAL = 5;
-ASYNC_RATIO = .01;
 DETECT_HEIGHT = 2;
 PROFILE_KEY = "KeepFollowing";
 CHECK_DIRECTION_ANGLE = 40;
@@ -86,7 +85,7 @@ class FollowingMoveParams
             }; this.FollowingSpeedRange = {
                 X: 50,
                 Y: 600
-            }; this.MinFollowingSpeed = 50 * MIN_MOVE_SPEED_RATE; this.HeightDifference = 30; this.ObstacleTime = 2e3; this.TeleportEffectBuffId = []; this.StandardWalkSpeed = 100; this.StandardRunSpeed = 400; this.StandardSprintSpeed = 700; this.UseStandardSpeed = !1; this.NotKeepSync = !1; this.StartMoveDelayTime = 0; this.ChangeRunDelayTime = 0; this.KeepStandDistanceWithTarget = 0; this.WalkOffsetList = []; this.RunOffsetList = [], i)
+            }; this.MinFollowingSpeed = 50 * MIN_MOVE_SPEED_RATE; this.HeightDifference = 30; this.ObstacleTime = 2e3; this.TeleportEffectBuffId = []; this.StandardWalkSpeed = 100; this.StandardRunSpeed = 400; this.StandardSprintSpeed = 700; this.UseStandardSpeed = !1; this.NotKeepSync = !1; this.AutoTurnToTarget = !1; this.StartMoveDelayTime = 0; this.ChangeRunDelayTime = 0; this.KeepStandDistanceWithTarget = 0; this.FreeFollowing = new FreeFollowingUtils_1.FreeFollowingParams; this.FollowSitEnable = !1; this.FollowSitFindChairRadius = 0; this.FollowSitExitDistance = 0; this.FollowSitExitDistanceSquared = 0; this.WalkOffsetList = []; this.RunOffsetList = [], i)
         {
             this.KeepStandDistance = i.保持站立距离;
             this.ChangeSpeedAcceleration = i.变速加速度;
@@ -114,6 +113,10 @@ class FollowingMoveParams
             this.StartMoveDelayTime = i.移动延迟时间;
             this.ChangeRunDelayTime = i.加速延迟时间;
             this.NotKeepSync = i.非近距离同步跟随;
+            this.AutoTurnToTarget = i.自动转向目标;
+            this.FreeFollowing = new FreeFollowingUtils_1.FreeFollowingParams(i.自动跟随信息);
+            var t = i.跟随坐下信息;
+            t && (this.FollowSitEnable = t.Enable; this.FollowSitFindChairRadius = t.FindChairRadius; this.FollowSitExitDistance = t.ExitSitDownDistance; this.FollowSitExitDistanceSquared = this.FollowSitExitDistance * this.FollowSitExitDistance);
             for (let t = 0; t < i.传送特效buffID.Num(); t++)
             {
                 var s = i.传送特效buffID.Get(t);
@@ -186,6 +189,8 @@ class KeepFollowingMoveLogic
         this.hPd = Vector_1.Vector.Create();
         this.jye = Vector_1.Vector.Create();
         this.RTe = Vector_1.Vector.Create();
+        this.vvy = new FreeFollowingUtils_1.FreeFollowingRuntime;
+        this.yvy = new FreeFollowingUtils_1.FreeFollowingDebug;
         this.Jh = void 0;
         this.Hte = void 0;
         this.Gce = void 0;
@@ -195,8 +200,10 @@ class KeepFollowingMoveLogic
         this.H5u = void 0;
         this.$5u = !1;
         this.aO1 = !1;
-        this.fKu = ASYNC_INTERVAL;
         this.CapsuleHeight = 0;
+        this.A_y = !1;
+        this.U_y = 0;
+        this.D_y = [];
         this.W5u = !1;
         this.lJo = 0;
         this.K5u = 0;
@@ -243,9 +250,9 @@ class KeepFollowingMoveLogic
     }
     UpdateMove(t)
     {
-        this.j5u && (this.$5u && !this.W5u ? this.MoveEnd(1) : this.E_0() ? (this.aO1 && (this.fKu < 0 ? (this.Gce?.MoveController.PushMoveInfo(); this.fKu = ASYNC_INTERVAL) : this.fKu -= t * Math.max(1; this.J5u * ASYNC_RATIO)); this.W5u && this.i6u(t); this.s9g?.SplineId && this.h9g(t); this.Gad(t)) : this.o6u())
+        this.j5u && (this.$5u && !this.W5u ? this.MoveEnd(1) : this.P_0() ? this.x_y() || (this.W5u && this.i6u(t); this.s9g?.SplineId && this.h9g(t); this.Gad(t)) : this.o6u())
     }
-    E_0()
+    P_0()
     {
         return !!this.H5u && (!!this.H5u.Leader?.Active || (this.H5u.Leader = Global_1.Global.BaseCharacter?.CharacterActorComponent; this.H5u.Leader?.Active ?? !1))
     }
@@ -256,36 +263,46 @@ class KeepFollowingMoveLogic
     MoveEnd(t)
     {
         var i = this.H5u?.Callback;
+        this.B_y();
         this.StopMove(), i?.(t)
     }
     StopMove()
     {
-        this.$5u = !1;
-        this.j5u = !1;
-        this.H5u = void 0;
-        this.o6u();
-        this.n6u();
-        this.l9g();
-        this._9g(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[KeepFollowing] 退出跟随", ["PbDataId";
-this.Hte?.CreatureData.GetPbDataId()])
+        this.A_y ? this.o6u() : (!this.Hte?.IsRoleAndCtrlByMe && this.aO1 && this.Gce?.MoveController.DisableAutoSync(); this.$5u = !1; this.j5u = !1; this.H5u = void 0; this.vvy.Clear(); this.B_y(); this.o6u(); this.n6u(); this.l9g(); this._9g(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[KeepFollowing] 退出跟随", ["PbDataId";
+this.Hte?.CreatureData.GetPbDataId()]))
     }
     Dispose()
     {
+        this.B_y();
         this.StopMove()
     }
     StartKeepFollowing(t)
     {
-        this.Gce?.MoveController.StopMove("KeepFollowingMoveLogic.StartKeepFollowing"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[KeepFollowing] 开始跟随", ["PbDataId";
+        this.B_y();
+        this.Gce?.MoveController.StopMove("KeepFollowingMoveLogic.StartKeepFollowing"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[KeepFollowing] 开始跟随", ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()]);
         this.j5u = !0;
         this.H5u = t;
         this.n9g = !1;
-        this.TEC()
+        this.t6u = 0;
+        this.qad = 0;
+        this.JQd = 0;
+        this.ZQd = !1;
+        this.A_y = !1;
+        this.U_y = 0;
+        this.xgd.Reset();
+        this.TEC();
+        var i;
+        s = t.MoveParams.FreeFollowing;
+        s.InvalidReason ? Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 43, "[KeepFollowing][FreeFollowing] 参数非法，回退旧跟随", ["PbDataId";
+this.Hte?.CreatureData.GetPbDataId()], ["Reason", s.InvalidReason]) : s.Enable && this.Hte && t.Leader && (this.W5u && this.n6u(); i = s.FollowOnRight; this.vvy.Reset(t.Leader, i); this.yvy.Reset(this.vvy); this.pEC = 0; this.yEC = 0, s.ClampedStartFollowingRadius && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 43, "[KeepFollowing][FreeFollowing] StartFollowingRadius小于FollowRadius，已钳制为内圈半径", ["PbDataId";
+this.Hte.CreatureData.GetPbDataId()], ["FollowRadius", s.FollowRadius], ["StartFollowingRadius", s.StartFollowingRadius]), s.ClampedWalkStartFollowingRadius) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 43, "[KeepFollowing][FreeFollowing] WalkStartFollowingRadius小于WalkFollowRadius，已钳制为内圈半径", ["PbDataId";
+this.Hte.CreatureData.GetPbDataId()], ["WalkFollowRadius", s.WalkFollowRadius], ["WalkStartFollowingRadius", s.WalkStartFollowingRadius]), !this.Hte?.IsRoleAndCtrlByMe && this.aO1 && this.Gce?.MoveController.EnableAutoSync()
     }
     StartKeepFollowingWithDataAssetPath(t, i, s; e = !1, h; o = void 0)
     {
-        var a = ResourceSystem_1.ResourceSystem.Load(i, UE.BP_KeepFollowingConfig_C);
-        a?.IsValid() ? this.StartKeepFollowingWithDataAsset(t, a, s, e, h, o) : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 42, "[KeepFollowing] 获取跟随参数DA失败，取消跟随", ["DaPath", i], ["PbDataId";
+        var r = ResourceSystem_1.ResourceSystem.Load(i, UE.BP_KeepFollowingConfig_C);
+        r?.IsValid() ? this.StartKeepFollowingWithDataAsset(t, r, s, e, h, o) : Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 43, "[KeepFollowing] 获取跟随参数DA失败，取消跟随", ["DaPath", i], ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()])
     }
     StartKeepFollowingWithDataAsset(t, i, s; e = !1, h; o = void 0)
@@ -300,11 +317,11 @@ this.Hte?.CreatureData.GetPbDataId()])
         this.W5u && this.n6u();
         this.X5u.DeepCopy(t);
         this.X5u.Normalize();
-        var a;
+        var r;
         t = GravityUtils_1.GravityUtils.GetAngleOffsetInGravityForActor(this.Hte; this.Hte.ActorForwardProxy; this.X5u);
-        Math.abs(t) < Math.max(MIN_ANGLE; this.H5u.RotatorParams.ToleranceRotatorAngle) || h && Math.abs(t) < 90 || (this.jye.DeepCopy(i); this.jye.SubtractionEqual(this.Hte.ActorLocationProxy); i = GravityUtils_1.GravityUtils.GetAngleOffsetInGravityForActor(this.Hte; this.Hte.ActorForwardProxy; this.jye), Math.abs(i) > ANGLE_DIRECTION_TOLERANCE && !h ? (h = this.jye.DotProduct(this.X5u); this.jye.CrossProduct(this.Hte.ActorForwardProxy; this.RTe); a = this.RTe.DotProduct(this.Hte.ActorUpProxy); this.K5u = a < 0 ? 1 : -1; this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[KeepFollowing] 移动转向findRotator", ["Clockwise";
-this.K5u], ["cross", a], ["dot", h])) : this.K5u = 0; a = 0 < this.K5u * t ? 360 - t * this.K5u : t, Math.abs(a) < 90 && (this.K5u = 0); this.lJo = Math.max(s, Math.abs(a) / (.001 * this.H5u.RotatorParams.MaxRotatorDuration)); this.W5u = !0; this.gKu = o; this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[KeepFollowing] 设置移动转向", ["Context", e], ["rotSpeed";
-this.lJo], ["angle", t], ["faceAngle", i], ["resultAngle", a]))
+        Math.abs(t) < Math.max(MIN_ANGLE; this.H5u.RotatorParams.ToleranceRotatorAngle) || h && Math.abs(t) < 90 || (this.jye.DeepCopy(i); this.jye.SubtractionEqual(this.Hte.ActorLocationProxy); i = GravityUtils_1.GravityUtils.GetAngleOffsetInGravityForActor(this.Hte; this.Hte.ActorForwardProxy; this.jye), Math.abs(i) > ANGLE_DIRECTION_TOLERANCE && !h ? (h = this.jye.DotProduct(this.X5u); this.jye.CrossProduct(this.Hte.ActorForwardProxy; this.RTe); r = this.RTe.DotProduct(this.Hte.ActorUpProxy); this.K5u = r < 0 ? 1 : -1; this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[KeepFollowing] 移动转向findRotator", ["Clockwise";
+this.K5u], ["cross", r], ["dot", h])) : this.K5u = 0; r = 0 < this.K5u * t ? 360 - t * this.K5u : t, Math.abs(r) < 90 && (this.K5u = 0); this.lJo = Math.max(s, Math.abs(r) / (.001 * this.H5u.RotatorParams.MaxRotatorDuration)); this.W5u = !0; this.gKu = o; this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[KeepFollowing] 设置移动转向", ["Context", e], ["rotSpeed";
+this.lJo], ["angle", t], ["faceAngle", i], ["resultAngle", r]))
     }
     i6u(i)
     {
@@ -313,12 +330,13 @@ this.lJo], ["angle", t], ["faceAngle", i], ["resultAngle", a]))
             var s = GravityUtils_1.GravityUtils.GetAngleOffsetInGravityForActor(this.Hte; this.Hte.ActorForwardProxy; this.X5u);
             !(this.X5u.IsNearlyZero() || Math.abs(s) < Math.max(MIN_ANGLE; this.H5u.RotatorParams.ToleranceRotatorAngle) || this.gKu?.()) || this.CKu && TimerSystem_1.TimerSystem.Has(this.CKu) || (this.CKu = TimerSystem_1.TimerSystem.Delay(() =>
             {
+                this.CKu = void 0;
                 this.n6u();
                 this.rJo?.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Stand)
             }, ROTATION_STOP_DELAY_STAND));
             let t = s;
             Math.abs(s) < ANGLE_DIRECTION_TOLERANCE || 0 === this.K5u ? this.RTe.DeepCopy(this.X5u) : (t = this.lJo * i * this.K5u; t = MathUtils_1.MathUtils.Clamp(t, -ANGLE_DIRECTION_TOLERANCE, ANGLE_DIRECTION_TOLERANCE); this.Hte.ActorForwardProxy.RotateAngleAxis(t; this.Hte.ActorUpProxy; this.RTe));
-            this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[KeepFollowing] KeepTurningToTarget", ["angle", s], ["changeAngle", t], ["face";
+            this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[KeepFollowing] KeepTurningToTarget", ["angle", s], ["changeAngle", t], ["face";
 this.RTe], ["Clockwise";
 this.K5u]);
             this.Hte.SetInputFacing(this.RTe, !0);
@@ -330,8 +348,10 @@ this.K5u]);
         this.fEC = Time_1.Time.Now;
         this.W5u = !1;
         this.gKu = void 0;
+        this.CKu && TimerSystem_1.TimerSystem.Has(this.CKu) && TimerSystem_1.TimerSystem.Remove(this.CKu);
+        this.CKu = void 0;
         this.Hte && t && (this.Hte.SetOverrideTurnSpeed(0); this.Hte.SetInputFacing(this.Hte.ActorForwardProxy));
-        this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[KeepFollowing] 停止移动转向")
+        this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[KeepFollowing] 停止移动转向")
     }
     get Y5u()
     {
@@ -341,6 +361,16 @@ this.K5u]);
     {
         this.CEC !== t && (t ? (this.pEC = 0; this.REC(++this.MEC); this.LEC(++this.IEC)) : this.pEC = this.H5u?.MoveParams.StartMoveDelayTime ?? 0; this.CEC = t)
     }
+    Svy(t)
+    {
+        switch (t)
+        {
+            case CharacterUnifiedStateTypes_1.ECharMoveState.Walk:
+            case CharacterUnifiedStateTypes_1.ECharMoveState.Run:
+            case CharacterUnifiedStateTypes_1.ECharMoveState.Sprint:
+                this.e6u = t
+        }
+    }
     Gad(t)
     {
         var i = this.H5u;
@@ -348,97 +378,149 @@ this.K5u]);
         if (i && s && this.Hte && this.Gce)
         {
             var e = i.RotatorParams.RotatorSpeed;
-            if (this.GetTargetFollowingPosition(this.cz, s))
+            h = this.Mvy();
+            o = s.Entity.GetComponent(115)?.MoveState;
+            if (h) this.Svy(o);
+            this.Evy(t, s, o, e);
+            else if (this.GetTargetFollowingPosition(this.cz, s))
             {
                 this.fz.DeepCopy(s.ActorLocationProxy), GravityUtils_1.GravityUtils.AddZnInGravityForActor(s; this.fz, -s.ScaledHalfHeight);
                 this.pz.DeepCopy(this.Hte.ActorLocationProxy), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte; this.pz, -this.Hte.ScaledHalfHeight);
                 this.tdc.DeepCopy(this.cz);
                 this.tdc.SubtractionEqual(this.pz);
                 var h = GravityUtils_1.GravityUtils.GetDistSquared2dForActor(this.Hte; this.cz; this.pz);
-                o = Math.sqrt(h);
-                if (i.MoveParams.NotKeepSync && o < i.MoveParams.KeepStandDistanceWithTarget) this.Bgd(s, e, "距离目标一定范围内不跟随", !1);
+                r = Math.sqrt(h);
+                if (i.MoveParams.NotKeepSync && r < i.MoveParams.KeepStandDistanceWithTarget) this.Bgd(s, e, "距离目标一定范围内不跟随", !1);
                 else
                 {
-                    var a = Math.min(o, i.MoveParams.CompensateDistance);
-                    if (this.h6u(t, o; this.cz, s.ActorRotationProxy)) this.Bgd(s, e, "超时传送");
+                    var a = Math.min(r, i.MoveParams.CompensateDistance);
+                    if (this.h6u(t, r; this.cz, s.ActorRotationProxy)) this.Bgd(s, e, "超时传送");
                     else
                     {
-                        var r = this.Hte.ActorForwardProxy.DotProduct(this.tdc),
-                            [_, l, n] = this.Ugd(o);
+                        var l = this.Hte.ActorForwardProxy.DotProduct(this.tdc),
+                            [_, n, p] = this.Ugd(r);
                         c = Math.sqrt(GravityUtils_1.GravityUtils.GetDistSquared2dForActor(this.Hte; this.Hte.ActorLocationProxy; this.Hte.LastActorLocation)) / t;
-                        p = Math.sqrt(GravityUtils_1.GravityUtils.GetDistSquared2dForActor(s, s.ActorLocationProxy, s.LastActorLocation)) / t;
-                        E = i.MoveParams.FollowingSpeedRange.X * MIN_MOVE_SPEED_RATE;
+                        g = Math.sqrt(GravityUtils_1.GravityUtils.GetDistSquared2dForActor(s, s.ActorLocationProxy, s.LastActorLocation)) / t;
+                        v = i.MoveParams.FollowingSpeedRange.X * MIN_MOVE_SPEED_RATE;
                         if (h > i.MoveParams.CompensateDistanceSquared)
                         {
-                            if (this.Tzd(); this.Fad(t; this.cz, s.ActorRotationProxy, c, E)) return void this.Bgd(s, e, "障碍传送")
+                            if (this.Tzd(); this.Fad(t; this.cz, s.ActorRotationProxy, c, v)) return void this.Bgd(s, e, "障碍传送")
                         }
                         else
                         {
-                            if (this.qad = 0, !this.ZQd && this.eKd(t, c, p, E)) return void this.Bgd(s, e, "检测到在范围内位移很小，保持跟随目标面向");
+                            if (this.qad = 0, !this.ZQd && this.eKd(t, c, g, v)) return void this.Bgd(s, e, "检测到在范围内位移很小，保持跟随目标面向");
                             if (this.ZQd) return void this.Bgd(s, e, "站立下检测到在范围内位移很小，保持跟随目标面向")
                         }
-                        var h = s.Entity.GetComponent(115)?.MoveState;
-                        c = this.rJo?.MoveState;
-                        T = h === CharacterUnifiedStateTypes_1.ECharMoveState.Stand || p < E;
-                        g = Vector_1.Vector.Dist(this.pz; this.fz);
-                        E = p < E ? this.WalkOffsetDistance : this.RunOffsetDistance;
-                        if (o < n && g < E - COMPENSATE_TOLERANCE_DISTANCE && !T) this.Bgd(s, e, "在跟随臂长半径内，保持跟随目标面向");
-                        else if (o < _) this.Y5u && o > COMPENSATE_TOLERANCE_DISTANCE && this.Hte.AddActorWorldOffset(this.tdc.ToUeVector(), "KeepFollowingState.R0站立位置修正", !0);
-                        this.Bgd(s, e, "近距离进入保持站立姿态，保持跟随目标面向", !T), i.FollowingOnce && (this.$5u = !0);
+                        var h = this.rJo?.MoveState;
+                        c = o === CharacterUnifiedStateTypes_1.ECharMoveState.Stand || g < v;
+                        E = Vector_1.Vector.Dist(this.pz; this.fz);
+                        v = g < v ? this.WalkOffsetDistance : this.RunOffsetDistance;
+                        if (r < p && E < v - COMPENSATE_TOLERANCE_DISTANCE && !c) this.Bgd(s, e, "在跟随臂长半径内，保持跟随目标面向");
+                        else if (r < _) this.Y5u && r > COMPENSATE_TOLERANCE_DISTANCE && this.Hte.AddActorWorldOffset(this.tdc.ToUeVector(), "KeepFollowingState.R0站立位置修正", !0);
+                        this.Bgd(s, e, "近距离进入保持站立姿态，保持跟随目标面向", !c), i.FollowingOnce && (this.$5u = !0);
                         else
                         {
-                            if (o < l)
+                            if (r < n)
                             {
-                                if (T) return this.Y5u && r < 0 && this.l6u(this.tdc, a, o, i.MoveParams.KeepStandDistance, "站立位置修正", !0);
+                                if (c) return this.Y5u && l < 0 && this.l6u(this.tdc, a, r, i.MoveParams.KeepStandDistance, "站立位置修正", !0);
                                 this.Bgd(s, e, "跟随容差范围内，保持跟随目标面向"), void(i.FollowingOnce && (this.$5u = !0))
                             }
-                            else n < o && i.MoveParams.EnableCompensate && c !== CharacterUnifiedStateTypes_1.ECharMoveState.Walk && h !== CharacterUnifiedStateTypes_1.ECharMoveState.Stand && (g = i.MoveParams.CompensateSpeed * t; this.l6u(this.tdc, g, o, i.MoveParams.CompensateDistance, "跑步移动状态修正"));
-                            this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[KeepFollowing] 跟随参数", ["Dist", a], ["allDist", o], ["rangeType";
-this.kud], ["dot", r], ["followerMoveState", c], ["LeaderSpeed", p]);
-                            this._6u(t, p, a, o, h), AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(this.Hte; this.tdc, e)
+                            else p < r && i.MoveParams.EnableCompensate && h !== CharacterUnifiedStateTypes_1.ECharMoveState.Walk && o !== CharacterUnifiedStateTypes_1.ECharMoveState.Stand && (E = i.MoveParams.CompensateSpeed * t; this.l6u(this.tdc, E, r, i.MoveParams.CompensateDistance, "跑步移动状态修正"));
+                            this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[KeepFollowing] 跟随参数", ["Dist", a], ["allDist", r], ["rangeType";
+this.kud], ["dot", l], ["followerMoveState", h], ["LeaderSpeed", g]);
+                            this._6u(t, g, a, r, o), AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(this.Hte; this.tdc, e)
                         }
                     }
                 }
             }
-            else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[KeepFollowing] 计算目标点时，未检测到地面或遇到障碍物");
+            else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[KeepFollowing] 计算目标点时，未检测到地面或遇到障碍物");
             this.o6u()
         }
+    }
+    Evy(t, i, s, e)
+    {
+        var h = this.H5u;
+        o = h.MoveParams.FreeFollowing;
+        if (this.vvy.Update(t, i; this.Hte, s; this.e6u === CharacterUnifiedStateTypes_1.ECharMoveState.Walk, h.MoveParams.CompensateDistance, h.MoveParams.ToleranceDistance, h.MoveParams.IllegalDistance, o); this.vvy.ShouldHoldPosition()) o.DebugDraw && this.Ivy(i, s, o);
+        this.o6u(), h.FollowingOnce && !this.vvy.IsWalkTemporaryPauseActive() && (this.$5u = !0);
+        else if (this.GetTargetFollowingPosition(this.cz, i))
+        {
+            var r = this.vvy.TryStopAtTarget(i; this.Hte; this.cz, h.MoveParams.ToleranceDistance, o);
+            if (o.DebugDraw && (this.Ivy(i, s, o; this.cz), r) && this.vvy.IsWalkTemporaryPauseActive() && this.yvy.LogWalkTemporaryPause(this.vvy), r) this.o6u(), h.FollowingOnce && !this.vvy.IsWalkTemporaryPauseActive() && (this.$5u = !0);
+            else
+            {
+                this.pz.DeepCopy(this.Hte.ActorLocationProxy), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte; this.pz, -this.Hte.ScaledHalfHeight);
+                this.tdc.DeepCopy(this.cz);
+                this.tdc.SubtractionEqual(this.pz);
+                var r = GravityUtils_1.GravityUtils.GetDistSquared2dForActor(this.Hte; this.cz; this.pz);
+                a = Math.sqrt(r);
+                l = Math.min(a, h.MoveParams.CompensateDistance);
+                if (this.h6u(t, a; this.cz, i.ActorRotationProxy)) this.o6u();
+                else
+                {
+                    if (r > h.MoveParams.CompensateDistanceSquared)
+                    {
+                        r = Math.sqrt(GravityUtils_1.GravityUtils.GetDistSquared2dForActor(this.Hte; this.Hte.ActorLocationProxy; this.Hte.LastActorLocation));
+                        h = h.MoveParams.FollowingSpeedRange.X * MIN_MOVE_SPEED_RATE;
+                        if (this.Fad(t; this.cz, i.ActorRotationProxy, r / t, h)) return void this.o6u()
+                    }
+                    else this.qad = 0;
+                    r = this.vvy.LeaderIsMoving ? this.vvy.FilteredLeaderSpeed : 0;
+                    this._6u(t, r, l, a, s), AiContollerLibrary_1.AiControllerLibrary.TurnToDirect(this.Hte; this.tdc, e)
+                }
+            }
+        }
+        else o.DebugDraw && this.Ivy(i, s, o);
+        this.o6u()
     }
     Tzd()
     {
         this.ZQd && (this.JQd = 0; this.ZQd = !1)
     }
-    _6u(t, i, s, e, h)
+    _6u(s, e, h, o, r)
     {
-        var o = this.H5u;
-        a = o?.Leader;
-        if (this.j5u && o && a && this.Hte && this.Gce)
+        var a = this.H5u;
+        l = a?.Leader;
+        if (this.j5u && a && l && this.Hte && this.Gce)
         {
-            a = t * BattleUiDefine_1.SECOND_TO_MILLISECOND;
-            if (0 < this.pEC) this.pEC -= a;
-            else
-            {
-                this.Y5u = !0;
-                o = e > o.MoveParams.KeepStandDistanceWithTarget ? o.MoveParams.KeepStandDistanceWithTarget : 0;
-                t = this.u9g(t, i, s, e - o);
-                i = this.c9g(t; this.Z5u);
-                switch (this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[KeepFollowing] Modify前", ["Speed", t], ["state", i]), [t, i] = this.bEC(a, t, i); this.rJo?.SetMoveState(i); this.Z5u = i; this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[KeepFollowing] 最终速度变化", ["Speed", t], ["state", i]); this.Gce.SetMaxSpeed(t); this.tdc.Normalize(); this.Hte.SetInputDirect(this.tdc); this.J5u = t, h)
-                {
-                    case CharacterUnifiedStateTypes_1.ECharMoveState.Walk:
-                    case CharacterUnifiedStateTypes_1.ECharMoveState.Run:
-                    case CharacterUnifiedStateTypes_1.ECharMoveState.Sprint:
-                        this.e6u = h
-                }
-            }
+            var l = s * BattleUiDefine_1.SECOND_TO_MILLISECOND;
+            _ = this.Tvy(r);
+            if (_) this.pEC = 0;
+            else if (0 < this.pEC) return void(this.pEC -= l);
+            this.Y5u = !0;
+            var n = this.Mvy();
+            p = !n && o > a.MoveParams.KeepStandDistanceWithTarget ? a.MoveParams.KeepStandDistanceWithTarget : 0;
+            c = n && a.MoveParams.UseStandardSpeed;
+            let t = this.u9g(s, e, h, o - p, c);
+            i = this.c9g(t; this.Z5u);
+            this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[KeepFollowing] Modify前", ["Speed", t], ["state", i]), [t, i] = this.bEC(l, t, i, _), n && this.vvy.UseWalkFollowingRules && (e = (s = this.vvy).IsStopRadiusAccepted || s.FollowerRadius <= s.ActiveStartFollowingRadius && this.Z5u === CharacterUnifiedStateTypes_1.ECharMoveState.Walk; i = e ? CharacterUnifiedStateTypes_1.ECharMoveState.Walk : CharacterUnifiedStateTypes_1.ECharMoveState.Run; this.vEC = i; this.yEC = 0, a.MoveParams.UseStandardSpeed || i !== CharacterUnifiedStateTypes_1.ECharMoveState.Walk || (t = this.wEC(i, t, !0))), c && (t = this.wEC(i, t, !0));
+            this.rJo?.SetMoveState(i);
+            this.Z5u = i;
+            this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[KeepFollowing] 最终速度变化", ["Speed", t], ["state", i]);
+            this.Gce.SetMaxSpeed(t);
+            this.tdc.Normalize();
+            this.Hte.SetInputDirect(this.tdc);
+            this.J5u = t;
+            this.Svy(r)
         }
     }
     o6u(t = !0)
     {
-        this.Y5u && (this.Y5u = !1; this.J5u = 0; this.vEC = CharacterUnifiedStateTypes_1.ECharMoveState.Walk; this.Z5u = CharacterUnifiedStateTypes_1.ECharMoveState.Walk, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[KeepFollowing] StopFollowingMove"); this.Hte.ClearInput(), t) && this.rJo?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && this.rJo?.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Stand)
+        var i = this.Mvy();
+        i && this.W5u && this.n6u();
+        this.Y5u && (this.Y5u = !1; this.J5u = 0; this.vEC = CharacterUnifiedStateTypes_1.ECharMoveState.Walk; this.Z5u = CharacterUnifiedStateTypes_1.ECharMoveState.Walk, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[KeepFollowing] StopFollowingMove"); this.Hte.ClearInput(), !i) && t && this.rJo?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && this.rJo?.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Stand)
+    }
+    Mvy()
+    {
+        return (this.H5u?.MoveParams.FreeFollowing.Enable ?? !1) && !(this.s9g?.SplineId && 0 < this.s9g.SplineId)
+    }
+    Tvy(t)
+    {
+        return this.Mvy() && (t === CharacterUnifiedStateTypes_1.ECharMoveState.Sprint || 0 !== this.vvy.State)
     }
     Bgd(t, i, s, e)
     {
-        this.W5u || (this.o6u(e); this.H5u?.MoveParams?.NotKeepSync && Time_1.Time.Now - this.fEC < STAND_ROTATION_INTERVAL) || ((e = this.n9g || this.H5u?.MoveParams.NotKeepSync) ? (this.cz.DeepCopy(t.ActorLocationProxy); this.cz.SubtractionEqual(this.Hte.ActorLocationProxy); this.cz.Normalize(); this.s6u(this.cz, t.ActorLocationProxy, i, s, e)) : this.s6u(t.ActorForwardProxy, t.ActorLocationProxy, i, s, e))
+        this.Mvy() ? this.o6u(e) : this.W5u || (this.o6u(e); this.H5u?.MoveParams.NotKeepSync && !this.H5u.MoveParams.AutoTurnToTarget) || this.H5u?.MoveParams?.NotKeepSync && Time_1.Time.Now - this.fEC < STAND_ROTATION_INTERVAL || ((e = this.n9g || this.H5u?.MoveParams.NotKeepSync) ? (this.cz.DeepCopy(t.ActorLocationProxy); this.cz.SubtractionEqual(this.Hte.ActorLocationProxy); this.cz.Normalize(); this.s6u(this.cz, t.ActorLocationProxy, i, s, e)) : this.s6u(t.ActorForwardProxy, t.ActorLocationProxy, i, s, e))
     }
     Ugd(t)
     {
@@ -482,41 +564,42 @@ this.kud], ["dot", r], ["followerMoveState", c], ["LeaderSpeed", p]);
         }
         return t < e ? CharacterUnifiedStateTypes_1.ECharMoveState.Walk : t < h ? CharacterUnifiedStateTypes_1.ECharMoveState.Run : CharacterUnifiedStateTypes_1.ECharMoveState.Sprint
     }
-    u9g(t, i, s, e)
+    u9g(t, i, s, e; h = !1)
     {
-        var h = this.H5u;
-        o = s - h.MoveParams.ToleranceDistance;
-        s = s < h.MoveParams.ToleranceDistance ? DECELERATION_SPEED_RATE : 1;
-        o = Math.pow(Math.abs(o), 1.5) * s;
-        let a = i < h.MoveParams.MinFollowingSpeed && !h.MoveParams.NotKeepSync ? e > h.MoveParams.StandardWalkSpeed ? h.MoveParams.StandardRunSpeed : h.MoveParams.StandardWalkSpeed : o + e + (h.MoveParams.NotKeepSync ? 0 : i);
-        s = h.MoveParams.ChangeSpeedAcceleration * t;
-        return this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[KeepFollowing] 速度变化", ["Speed", a], ["change", o], ["leaderSpeed", i], ["changeSpeed", h.MoveParams.ChangeSpeedAcceleration], ["LastRecordSpeed";
-this.J5u]), h.MoveParams.UseStandardSpeed ? (e = this.c9g(a; this.Z5u); a = this.wEC(e, a), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[KeepFollowing] 最终速度标准化", ["Speed", a])) : a = MathUtils_1.MathUtils.Clamp(a, Math.max(h.MoveParams.FollowingSpeedRange.X; this.J5u - s), Math.min(h.MoveParams.FollowingSpeedRange.Y; this.J5u + s));
-        a = Math.min(a, h.MoveParams.StandardSprintSpeed)
+        var o = this.H5u;
+        r = s - o.MoveParams.ToleranceDistance;
+        s = s < o.MoveParams.ToleranceDistance ? DECELERATION_SPEED_RATE : 1;
+        r = Math.pow(Math.abs(r), 1.5) * s;
+        let a = i < o.MoveParams.MinFollowingSpeed && !o.MoveParams.NotKeepSync ? e > o.MoveParams.StandardWalkSpeed ? o.MoveParams.StandardRunSpeed : o.MoveParams.StandardWalkSpeed : r + e + (o.MoveParams.NotKeepSync ? 0 : i);
+        s = o.MoveParams.ChangeSpeedAcceleration * t;
+        this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[KeepFollowing] 速度变化", ["Speed", a], ["change", r], ["leaderSpeed", i], ["changeSpeed", o.MoveParams.ChangeSpeedAcceleration], ["LastRecordSpeed";
+this.J5u]), o.MoveParams.UseStandardSpeed ? h || (e = this.c9g(a; this.Z5u); a = this.wEC(e, a)) : a = MathUtils_1.MathUtils.Clamp(a, Math.max(o.MoveParams.FollowingSpeedRange.X; this.J5u - s), Math.min(o.MoveParams.FollowingSpeedRange.Y; this.J5u + s));
+        t = h ? o.MoveParams.StandardSprintSpeed + o.MoveParams.RunSprintDivideFloat : o.MoveParams.StandardSprintSpeed;
+        return a = Math.min(a, t)
     }
-    wEC(t, i)
+    wEC(t, i; s = !1)
     {
-        var s = this.H5u.MoveParams;
+        var e = this.H5u.MoveParams;
         switch (t)
         {
             case CharacterUnifiedStateTypes_1.ECharMoveState.Walk:
-                return s.StandardWalkSpeed;
+                return s ? MathUtils_1.MathUtils.Clamp(i, e.StandardWalkSpeed - e.WalkRunDivideFloat, e.StandardWalkSpeed + e.WalkRunDivideFloat) : e.StandardWalkSpeed;
             case CharacterUnifiedStateTypes_1.ECharMoveState.Run:
-                return s.StandardRunSpeed;
+                return s ? MathUtils_1.MathUtils.Clamp(i, e.StandardRunSpeed - e.WalkRunDivideFloat, e.StandardRunSpeed + e.RunSprintDivideFloat) : e.StandardRunSpeed;
             case CharacterUnifiedStateTypes_1.ECharMoveState.Sprint:
-                return s.StandardSprintSpeed;
+                return s ? MathUtils_1.MathUtils.Clamp(i, e.StandardSprintSpeed - e.RunSprintDivideFloat, e.StandardSprintSpeed + e.RunSprintDivideFloat) : e.StandardSprintSpeed;
             default:
                 return i
         }
         return i
     }
-    bEC(t, i, s)
+    bEC(t, i, s; e = !1)
     {
-        var e = this.H5u.MoveParams;
-        let h = i;
-        o = s;
-        a = o = this.Z5u === CharacterUnifiedStateTypes_1.ECharMoveState.Walk && s === CharacterUnifiedStateTypes_1.ECharMoveState.Sprint ? CharacterUnifiedStateTypes_1.ECharMoveState.Run : o;
-        return s > this.Z5u && this.vEC !== o && (this.vEC = o; this.yEC = e.ChangeRunDelayTime), 0 < this.yEC && (this.Z5u === CharacterUnifiedStateTypes_1.ECharMoveState.Walk && (a = CharacterUnifiedStateTypes_1.ECharMoveState.Walk; h = e.StandardWalkSpeed + e.WalkRunDivideFloat); this.Z5u === CharacterUnifiedStateTypes_1.ECharMoveState.Run && (a = CharacterUnifiedStateTypes_1.ECharMoveState.Run; h = e.StandardRunSpeed + e.RunSprintDivideFloat); this.yEC -= t), [h, a]
+        var h = this.H5u.MoveParams;
+        let o = i;
+        r = s;
+        a = r = this.Z5u === CharacterUnifiedStateTypes_1.ECharMoveState.Walk && s === CharacterUnifiedStateTypes_1.ECharMoveState.Sprint ? CharacterUnifiedStateTypes_1.ECharMoveState.Run : r;
+        return e ? (this.vEC = r; this.yEC = 0) : s > this.Z5u && this.vEC !== r && (this.vEC = r; this.yEC = h.ChangeRunDelayTime), !e && 0 < this.yEC && (this.Z5u === CharacterUnifiedStateTypes_1.ECharMoveState.Walk && (a = CharacterUnifiedStateTypes_1.ECharMoveState.Walk; o = h.StandardWalkSpeed + h.WalkRunDivideFloat); this.Z5u === CharacterUnifiedStateTypes_1.ECharMoveState.Run && (a = CharacterUnifiedStateTypes_1.ECharMoveState.Run; o = h.StandardRunSpeed + h.RunSprintDivideFloat); this.yEC -= t), [o, a]
     }
     h6u(t, i, s, e)
     {
@@ -531,11 +614,11 @@ this.J5u]), h.MoveParams.UseStandardSpeed ? (e = this.c9g(a; this.Z5u); a = this
     eKd(t, i, s, e)
     {
         return i < e || s < e ? this.JQd += t * BattleUiDefine_1.SECOND_TO_MILLISECOND : (this.JQd = 0; this.ZQd = !1);
-        this.JQd > STAND_CHECK_TIME && (this.JQd = 0; this.ZQd = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[KeepFollowing] 检测到在范围内位移很小保持站立"), !0)
+        this.JQd > STAND_CHECK_TIME && (this.JQd = 0; this.ZQd = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[KeepFollowing] 检测到在范围内位移很小保持站立"), !0)
     }
     Nad(t, i, s)
     {
-        if (this.xgd.Equals(t)) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[KeepFollowing] 触发传送位置和上一次传送位置相同，不传送", ["context", s], ["target", t]);
+        if (this.xgd.Equals(t)) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[KeepFollowing] 触发传送位置和上一次传送位置相同，不传送", ["context", s], ["target", t]);
         else
         {
             this.xgd.DeepCopy(t);
@@ -551,23 +634,111 @@ this.J5u]), h.MoveParams.UseStandardSpeed ? (e = this.c9g(a; this.Z5u); a = this
             GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte; this.xgd; this.Hte.ScaledHalfHeight);
             this.ZQd = !0;
             this.Hte?.TeleportTo(this.xgd.ToUeVector(), i.ToUeRotator(), s);
-            this.Gce?.MoveController.PushMoveInfo(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[KeepFollowing] 触发保底传送", ["context", s], ["target";
+            this.Gce?.MoveController.PushMoveInfo(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[KeepFollowing] 触发保底传送", ["context", s], ["target";
 this.xgd])
         }
     }
-    l6u(i, s, e, h, o; a = !1)
+    l6u(i, s, e, h, o; r = !1)
     {
-        let r = h < e ? e - h : e;
-        if (!((r = Math.min(s, r)) < 1))
+        let a = h < e ? e - h : e;
+        if (!((a = Math.min(s, a)) < 1))
         {
             this.fz.DeepCopy(i);
             this.fz.Normalize();
-            this.fz.MultiplyEqual(r);
+            this.fz.MultiplyEqual(a);
             let t = void 0;
-            a && (t = this.oRe?.GetMeshTransform());
-            this.Hte.AddActorWorldOffset(this.fz.ToUeVector(), "KeepFollowingState." + o, !0), t && a && this.oRe?.SetModelBuffer(t, MODEL_BUFFER_TIME);
-            this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[KeepFollowing] 跟随位移补偿", ["context", o], ["dist", r], ["maxCompensate", s], ["allDist", e], ["range", h])
+            r && (t = this.oRe?.GetMeshTransform());
+            this.Hte.AddActorWorldOffset(this.fz.ToUeVector(), "KeepFollowingState." + o, !0), t && r && this.oRe?.SetModelBuffer(t, MODEL_BUFFER_TIME);
+            this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[KeepFollowing] 跟随位移补偿", ["context", o], ["dist", a], ["maxCompensate", s], ["allDist", e], ["range", h])
         }
+    }
+    x_y()
+    {
+        var t, i;
+        s = this.H5u;
+        return !!s?.MoveParams.FollowSitEnable && !!(i = s.Leader)?.Active && (this.A_y ? (this.k_y() && this.B_y(); this.A_y) : !!(t = i.Entity.GetComponent(31))?.IsSitDown && (i = ((t = t.Chair)?.GetComponent(214))?.GetInteractPoint() ?? i.ActorLocationProxy, 0 < (i = this.G_y(i, s.MoveParams.FollowSitFindChairRadius, t))) && (this.q_y(i), !0))
+    }
+    G_y(t, i, s)
+    {
+        if (s)
+        {
+            var e = this.O_y(s, t);
+            if (0 < e) return e
+        }
+        ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(t, i, 15; this.D_y);
+        let h = 0;
+        o = Number.MAX_VALUE;
+        for (const a of this.D_y)
+        {
+            var r;
+            !a.Valid || s && a.Entity === s || (r = a.Entity.GetComponent(214))?.HasSitDownAction() && !r.GetSubEntityInteractLogicController()?.IsPossessed() && (r = r.GetInteractPoint()) && (r = Vector_1.Vector.DistSquared(r, t)) < o && (o = r; h = a.Entity.GetComponent(0)?.GetPbDataId() ?? 0)
+        }
+        return h
+    }
+    O_y(t, i)
+    {
+        var s = t.GetComponent(0);
+        if (!s) return 0;
+        var e = s.GetPbDataId();
+        h = [];
+        o = ModelManager_1.ModelManager.GameModeModel.MapConfig.MapId;
+        o = ModelManager_1.ModelManager.CreatureModel.GetEntityOwner(o, e, !0);
+        e = (o && "Entity" === o.Type && (e = o.EntityId; o = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(e)) && (o = (0, IComponent_1.getComponent)(o.ComponentsData, "BaseInfoComponent"))?.ChildEntityIds && (h.push(e), h.push(...o.ChildEntityIds)); s.GetPbEntityInitData()?.ComponentsData);
+        e && (o = (0, IComponent_1.getComponent)(e, "BaseInfoComponent"))?.ChildEntityIds && h.push(...o.ChildEntityIds);
+        let r = 0;
+        a = Number.MAX_VALUE;
+        for (const _ of h)
+        {
+            ModelManager_1.ModelManager.CreatureModel.GetEntitiesWithPbDataId(_; this.D_y);
+            var l = this.D_y[0];
+            l?.Valid && l.Entity !== t && (l = l.Entity.GetComponent(214))?.HasSitDownAction() && !l.GetSubEntityInteractLogicController()?.IsPossessed() && (l = l.GetInteractPoint()) && (l = Vector_1.Vector.DistSquared(l, i)) < a && (a = l; r = _)
+        }
+        return r
+    }
+    q_y(t)
+    {
+        var i = this.Jh?.GetComponent(101);
+        i && (this.o6u(); this.A_y = !0; this.U_y = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[KeepFollowing] 跟随坐下", ["ChairPbDataId", t]), i.StartNpcSitOnChair(
+        {
+            ChairEntityId: t,
+            TeleportEffect: this.H5u?.MoveParams.TeleportEffectBuffId ?? [],
+            InterruptCondition: () => this.k_y(),
+            Finish: () =>
+            {
+                this.F_y()
+            },
+            Abort: () =>
+            {
+                this.F_y()
+            }
+        }))
+    }
+    k_y()
+    {
+        var t = this.H5u?.Leader;
+        if (!t?.Active) return !0;
+        if (0 < this.U_y)
+        {
+            var i = (ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.U_y)?.Entity?.GetComponent(214))?.GetInteractPoint();
+            if (i)
+            {
+                const s = GravityUtils_1.GravityUtils.GetDistSquared2dForActor(this.Hte, i, t.ActorLocationProxy);
+                return s > this.H5u.MoveParams.FollowSitExitDistanceSquared
+            }
+        }
+        const s = GravityUtils_1.GravityUtils.GetDistSquared2dForActor(this.Hte; this.Hte.ActorLocationProxy, t.ActorLocationProxy);
+        return s > this.H5u.MoveParams.FollowSitExitDistanceSquared
+    }
+    F_y()
+    {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[KeepFollowing] 跟随坐下结束", ["ChairPbDataId";
+this.U_y]);
+        this.A_y = !1;
+        this.U_y = 0
+    }
+    B_y()
+    {
+        this.A_y && (this.Jh?.GetComponent(101))?.RequestExit()
     }
     PEC(t, i)
     {
@@ -590,7 +761,7 @@ this.xgd])
         this.MEC = t % this.SEC.length;
         t = this.SEC[this.MEC];
         this.WalkOffsetDistance = Math.sqrt(t.X * t.X + t.Y * t.Y);
-        this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[KeepFollowing] 切换跟随目标点", ["walk", t], ["dist";
+        this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[KeepFollowing] 切换跟随目标点", ["walk", t], ["dist";
 this.WalkOffsetDistance], ["index";
 this.MEC])
     }
@@ -599,60 +770,88 @@ this.MEC])
         this.IEC = t % this.SEC.length;
         t = this.EEC[this.IEC];
         this.RunOffsetDistance = Math.sqrt(t.X * t.X + t.Y * t.Y);
-        this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[KeepFollowing] 切换跟随目标点", ["run", t], ["dist";
+        this.H5u?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[KeepFollowing] 切换跟随目标点", ["run", t], ["dist";
 this.RunOffsetDistance], ["index";
 this.IEC])
     }
     GetTargetFollowingPosition(t, i)
     {
-        var s = this.H5u;
-        e = .6 * this.Hte.ScaledRadius;
-        h = this.CapsuleHeight + 2 * e;
-        e = this.Hte.ScaledRadius - e;
-        o = ModelManager_1.ModelManager.TraceElementModel.GetActorTrace();
-        o.WorldContextObject = this.Hte.Actor;
-        o.Radius = e, s.DebugDraw && o.SetDrawDebugTrace(1), o.ActorsToIgnore.Empty(), o.ActorsToIgnore.Add(i.Actor);
-        for (const a of ModelManager_1.ModelManager.WorldModel.ActorsToIgnoreSet) o.ActorsToIgnore.Add(a);
-        return this.PEC(this.e6u === CharacterUnifiedStateTypes_1.ECharMoveState.Walk; this.hPd);
-        1 === s.HandType && 0 < this.hPd.Y && (this.hPd.Y *= -1), KeepFollowingMoveLogic.CalculateFollowingPosition(this.tdc; this.hPd, i), s.DebugDraw && KeepFollowingMoveLogic.cKr(this.tdc, ColorUtils_1.ColorUtils.LinearWhite);
-        this.n9g ? !!this.d9g(t, o; this.tdc, e, h) || (t.DeepCopy(this.tdc), !1) : this.m9g(t, i, o; this.hPd, e, h)
+        var s;
+        e = this.H5u;
+        h = .6 * this.Hte.ScaledRadius;
+        o = this.CapsuleHeight + 2 * h;
+        h = this.Hte.ScaledRadius - h;
+        r = ModelManager_1.ModelManager.TraceElementModel.GetActorTrace();
+        r.WorldContextObject = this.Hte.Actor;
+        r.Radius = h, e.DebugDraw && r.SetDrawDebugTrace(1), r.ActorsToIgnore.Empty(), r.ActorsToIgnore.Add(i.Actor), r.ActorsToIgnore.Add(this.Hte.Actor);
+        for (const a of ModelManager_1.ModelManager.WorldModel.ActorsToIgnoreSet) r.ActorsToIgnore.Add(a);
+        return this.Mvy() ? (s = e.MoveParams.FreeFollowing; s = this.Rvy(t, i, r, h, o, s); this.yvy.RecordTargetResult(s; this.vvy), s) : (this.PEC(this.e6u === CharacterUnifiedStateTypes_1.ECharMoveState.Walk; this.hPd); 1 === e.HandType && 0 < this.hPd.Y && (this.hPd.Y *= -1), KeepFollowingMoveLogic.CalculateFollowingPosition(this.tdc; this.hPd, i), e.DebugDraw && KeepFollowingMoveLogic.cKr(this.tdc, ColorUtils_1.ColorUtils.LinearWhite); this.n9g ? !!this.d9g(t, r; this.tdc, h, o) || (t.DeepCopy(this.tdc), !1) : this.m9g(t, i, r; this.hPd, h, o))
     }
     f9g(t, i, s, e, h)
     {
         var o = this.H5u;
-        a = KeepFollowingMoveLogic.IJr(this.Hte, s, i, o.MoveParams.HeightDifference, e);
-        return o.DebugDraw && KeepFollowingMoveLogic.cKr(i, ColorUtils_1.ColorUtils.LinearWhite), !!a && (o = KeepFollowingMoveLogic.Vad(this.Hte, s, i, h); this.Hte.ActorUpProxy.Multiply(e; this.fz), i.SubtractionEqual(this.fz), !o) && (t.DeepCopy(i), !0)
+        r = KeepFollowingMoveLogic.IJr(this.Hte, s, i, o.MoveParams.HeightDifference, e);
+        return o.DebugDraw && KeepFollowingMoveLogic.cKr(i, ColorUtils_1.ColorUtils.LinearWhite), !!r && (o = KeepFollowingMoveLogic.Vad(this.Hte, s, i, h); this.Hte.ActorUpProxy.Multiply(e; this.fz), i.SubtractionEqual(this.fz), !o) && (t.DeepCopy(i), !0)
+    }
+    Rvy(t, i, s, e, h, o)
+    {
+        var r = o.DebugDraw;
+        if (this.Lvy(t, i, s, e, h, o)) return !0;
+        if (o.AutoChangeSide)
+        {
+            var a = this.vvy.CurrentSide;
+            i = (this.vvy.CurrentSide = 1 === a ? -1 : 1; this.Lvy(t, i, s, e, h, o));
+            if (this.vvy.CurrentSide = a, i) return !(this.vvy.StopConfirmTime = 0)
+        }
+        return t.DeepCopy(this.tdc), r && s.SetDrawDebugTrace(0), !1
+    }
+    Lvy(t, i, s, e, h, o)
+    {
+        var r = o.DebugDraw;
+        for (const l of FreeFollowingUtils_1.freeFollowingCandidateAngles)
+        {
+            this.vvy.CalculateTarget(this.tdc, i; this.Hte, l, o);
+            var a = this.vvy.GetCandidateSideScore(this.tdc, i);
+            if (!(a <= 1))
+            {
+                r && this.yvy.DrawCandidate(this.tdc, !0);
+                a = this.f9g(t; this.tdc, s, e, h);
+                if (a && !KeepFollowingMoveLogic.lPd(this.Hte, s; this.tdc, h, i)) return r && s.SetDrawDebugTrace(0), !0;
+                r && this.yvy.DrawCandidate(this.tdc, !1)
+            }
+        }
+        return !1
     }
     m9g(t, i, s, e, h, o)
     {
-        var a = this.H5u;
-        for (const _ of checkDirectionList)
+        var r = this.H5u;
+        for (const l of checkDirectionList)
         {
-            var r = CHECK_DIRECTION_ANGLE * _ * (e.Y < 0 ? 1 : -1);
-            r = (e.RotateAngleAxis(r; this.Hte.ActorGravityDirectProxy; this.pz), KeepFollowingMoveLogic.CalculateFollowingPosition(this.tdc; this.pz, i); this.f9g(t; this.tdc, s, h, o) && !KeepFollowingMoveLogic.lPd(this.Hte, s; this.tdc, o, i));
-            if (r) return a.DebugDraw && s.SetDrawDebugTrace(0), !0;
-            a.DebugDraw && KeepFollowingMoveLogic.cKr(this.tdc, ColorUtils_1.ColorUtils.LinearRed)
+            var a = CHECK_DIRECTION_ANGLE * l * (e.Y < 0 ? 1 : -1);
+            a = (e.RotateAngleAxis(a; this.Hte.ActorGravityDirectProxy; this.pz), KeepFollowingMoveLogic.CalculateFollowingPosition(this.tdc; this.pz, i); this.f9g(t; this.tdc, s, h, o) && !KeepFollowingMoveLogic.lPd(this.Hte, s; this.tdc, o, i));
+            if (a) return r.DebugDraw && s.SetDrawDebugTrace(0), !0;
+            r.DebugDraw && KeepFollowingMoveLogic.cKr(this.tdc, ColorUtils_1.ColorUtils.LinearRed)
         }
-        return t.DeepCopy(this.tdc), a.DebugDraw && s.SetDrawDebugTrace(0), !1
+        return t.DeepCopy(this.tdc), r.DebugDraw && s.SetDrawDebugTrace(0), !1
     }
     d9g(t, i, s, e, h)
     {
         var o = this.s9g.MaxSplineDistanceRange;
-        a = this.H5u;
-        r = this.a9g;
-        _ = (this.cz.DeepCopy(s); this.cz.SubtractionEqual(r), Math.min(o; this.cz.Size()));
-        if (_ < 1) t.DeepCopy(r);
+        r = this.H5u;
+        a = this.a9g;
+        l = (this.cz.DeepCopy(s); this.cz.SubtractionEqual(a), Math.min(o; this.cz.Size()));
+        if (l < 1) t.DeepCopy(a);
         else
         {
             this.cz.Normalize();
             for (const n of checkDistanceList)
             {
-                var l = _ - n;
-                if (l < 0) return t.DeepCopy(s), a.DebugDraw && i.SetDrawDebugTrace(0), !0;
-                if (this.pz.DeepCopy(this.cz); this.pz.MultiplyEqual(l); this.pz.AdditionEqual(r), a.DebugDraw && KeepFollowingMoveLogic.cKr(this.pz, ColorUtils_1.ColorUtils.LinearYellow); this.f9g(t; this.pz, i, e, h) && !KeepFollowingMoveLogic.g9g(this.Hte, i; this.pz, h, r)) return a.DebugDraw && i.SetDrawDebugTrace(0), !0;
-                a.DebugDraw && KeepFollowingMoveLogic.cKr(t, ColorUtils_1.ColorUtils.LinearRed)
+                var _ = l - n;
+                if (_ < 0) return t.DeepCopy(s), r.DebugDraw && i.SetDrawDebugTrace(0), !0;
+                if (this.pz.DeepCopy(this.cz); this.pz.MultiplyEqual(_); this.pz.AdditionEqual(a), r.DebugDraw && KeepFollowingMoveLogic.cKr(this.pz, ColorUtils_1.ColorUtils.LinearYellow); this.f9g(t; this.pz, i, e, h) && !KeepFollowingMoveLogic.g9g(this.Hte, i; this.pz, h, a)) return r.DebugDraw && i.SetDrawDebugTrace(0), !0;
+                r.DebugDraw && KeepFollowingMoveLogic.cKr(t, ColorUtils_1.ColorUtils.LinearRed)
             }
-            t.DeepCopy(r), a.DebugDraw && i.SetDrawDebugTrace(0)
+            t.DeepCopy(a), r.DebugDraw && i.SetDrawDebugTrace(0)
         }
         return !0
     }
@@ -691,6 +890,10 @@ this.IEC])
     {
         UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, t.ToUeVector(), DEBUG_RADIUS, DEBUG_SEGMENTS, i, s)
     }
+    Ivy(t, i, s, e)
+    {
+        this.yvy.Draw(this.vvy, t; this.Hte, i; this.Z5u; this.J5u, s, e)
+    }
     LoadSplineAsset(t)
     {
         if (this.spu.has(t)) return this.spu.get(t);
@@ -700,17 +903,17 @@ this.IEC])
             i = (0, IComponent_1.getComponent)(i.ComponentsData, "SplineComponent");
             if (i && i.Option.Points)
             {
-                if (!(i.Option.Points.length < 2)) return this.spu.set(t, ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(t; this.Jh.Id, 1)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[RailSlide] LoadAndGetSplineAsset", ["SplineEntityId", t]);
+                if (!(i.Option.Points.length < 2)) return this.spu.set(t, ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(t; this.Jh.Id, 1)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[RailSlide] LoadAndGetSplineAsset", ["SplineEntityId", t]);
                 this.spu.get(t);
-                Log_1.Log.CheckError() && Log_1.Log.Error("AI", 42, "[RailSlide] 样条点数量小于2", ["SplineEntityId", t])
+                Log_1.Log.CheckError() && Log_1.Log.Error("AI", 43, "[RailSlide] 样条点数量小于2", ["SplineEntityId", t])
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("AI", 42, "[RailSlide] 无法找到样条组件配置", ["SplineEntityId", t])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("AI", 43, "[RailSlide] 无法找到样条组件配置", ["SplineEntityId", t])
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("AI", 42, "[RailSlide] 无法找到SplineEntityData", ["SplineEntityId", t])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("AI", 43, "[RailSlide] 无法找到SplineEntityData", ["SplineEntityId", t])
     }
     _9g()
     {
-        for (const t of this.spu) ModelManager_1.ModelManager.GameSplineModel.ReleaseSpline(t[0]; this.Jh.Id, 1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[RailSlide] ReleaseSplineAsset", ["SplineEntityId", t[0]]);
+        for (const t of this.spu) ModelManager_1.ModelManager.GameSplineModel.ReleaseSpline(t[0]; this.Jh.Id, 1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[RailSlide] ReleaseSplineAsset", ["SplineEntityId", t[0]]);
         this.spu.clear()
     }
     C9g(t, i, s, e)

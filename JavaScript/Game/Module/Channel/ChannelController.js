@@ -22,11 +22,11 @@ class ChannelController extends UiControllerBase_1.UiControllerBase
 {
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(24800; this.dEt)
+        Net_1.Net.Register(25561; this.dEt)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(24800)
+        Net_1.Net.UnRegister(25561)
     }
     static OnAddEvents()
     {
@@ -79,7 +79,7 @@ class ChannelController extends UiControllerBase_1.UiControllerBase
     static RequestFirstShareReward(r)
     {
         var e = new Protocol_1.Aki.Protocol.BCs;
-        e.x8n = r, Net_1.Net.Call(28082, e; e =>
+        e.x8n = r, Net_1.Net.Call(25493, e; e =>
         {
             e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (ModelManager_1.ModelManager.ChannelModel.MarkActionShared(r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFirstShare))
         })
@@ -92,26 +92,30 @@ class ChannelController extends UiControllerBase_1.UiControllerBase
     {
         return 0 < ModelManager_1.ModelManager.ChannelModel.GetOpenedShareIds().length
     }
-    static ShareChannel(e, r, o, t)
+    static ShareChannel(e, r, o, t, n)
     {
-        r ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 53, "分享图片", ["channel", e], ["shareConfigId", t], ["arraySize", r.Num()]); ModelManager_1.ModelManager.ChannelModel.SharingActionId = o; ModelManager_1.ModelManager.ChannelModel.SharingConfigId = t, (o = new KuroSdkData_1.ShareData).platform = String(e), ControllerHolder_1.ControllerHolder.KuroSdkController.ShareByteData(o, r)) : Log_1.Log.CheckError() && Log_1.Log.Error("KuroSdk", 53, "分享图片数据为空")
+        r ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 54, "分享图片", ["channel", e], ["shareConfigId", t], ["arraySize", r.Num()]); ModelManager_1.ModelManager.ChannelModel.SharingActionId = o; ModelManager_1.ModelManager.ChannelModel.SharingConfigId = t; ModelManager_1.ModelManager.ChannelModel.ShareReportExtraType = n, (o = new KuroSdkData_1.ShareData).platform = String(e), ControllerHolder_1.ControllerHolder.KuroSdkController.ShareByteData(o, r)) : Log_1.Log.CheckError() && Log_1.Log.Error("KuroSdk", 54, "分享图片数据为空")
     }
-    static CL1(e, r, o)
+    static CL1(e, r, o, t)
     {
-        var t = new LogReportDefine_1.ShareEvent;
-        t.i_share_channel = r;
-        t.i_share_result = o ? 1 : 0;
-        t.i_share_scene = e, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t)
+        var n = new LogReportDefine_1.ShareEvent;
+        n.i_share_channel = r;
+        n.i_share_result = t ? 1 : 0;
+        n.i_share_scene = e;
+        n.i_extra_choose = o, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(n)
     }
     static ShareGacha(e)
     {
-        e = {
+        let r = 5;
+        1 === e.length && (o = ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(e[0].e9n.L8n); r = 2 === o ? 4 : 3);
+        var o = {
             ScreenShot: !1,
             IsHiddenBattleView: !1,
             HandBookPhotoData: void 0,
-            GachaData: e
+            GachaData: e,
+            ShareId: r
         };
-        UiManager_1.UiManager.OpenView("PhotoSaveView", e)
+        UiManager_1.UiManager.OpenView("PhotoSaveView", o)
     }
 }
 exports.ChannelController = ChannelController, (_a = ChannelController).dEt = e =>
@@ -122,6 +126,7 @@ ChannelController.CEt = e =>
 {
     var r = ModelManager_1.ModelManager.ChannelModel.SharingActionId;
     o = ModelManager_1.ModelManager.ChannelModel.SharingConfigId;
-    e && ModelManager_1.ModelManager.ChannelModel.CouldGetShareReward(r) && _a.RequestFirstShareReward(r), _a.CL1(r, o, e)
+    t = ModelManager_1.ModelManager.ChannelModel.ShareReportExtraType;
+    e && ModelManager_1.ModelManager.ChannelModel.CouldGetShareReward(r) && _a.RequestFirstShareReward(r), _a.CL1(r, o, t, e)
 };
 //# sourceMappingURL=ChannelController.js.map

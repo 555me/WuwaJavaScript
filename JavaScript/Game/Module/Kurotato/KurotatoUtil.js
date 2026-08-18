@@ -51,8 +51,8 @@ class KurotatoUtil
             {
                 var n = String(u.Param1 ?? "");
                 u = String(u.Param2 ?? "");
-                n = KurotatoUtil.xxp(n, "Prop");
-                u = KurotatoUtil.xxp(u, "Amount");
+                n = KurotatoUtil.kxp(n, "Prop");
+                u = KurotatoUtil.kxp(u, "Amount");
                 if (n)
                 {
                     n = i.GetPropertyByName(n);
@@ -61,7 +61,7 @@ class KurotatoUtil
                         var u = Number(u) || 0;
                         l = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(n.ShowName) ?? n.ShowName;
                         c = KurotatoUtil.GetPropertyShowValue(n.Id, Math.abs(u));
-                        let t = KurotatoUtil.sD0(u, c, e);
+                        let t = KurotatoUtil.GD0(u, c, e);
                         !e && r && (t = KurotatoUtil.WrapAttrValueColor(t, u, n.BasicValue));
                         c = o ? l + " " + t : t;
                         a.push(
@@ -76,7 +76,7 @@ class KurotatoUtil
         }
         return a
     }
-    static sD0(t, r, o)
+    static GD0(t, r, o)
     {
         return o ? 0 < t ? `<color=${KurotatoDefine_1.KUROTATO_COLOR_UP}>${r}</color>` : t < 0 ? `<color=${KurotatoDefine_1.KUROTATO_COLOR_DOWN}>-${r}</color>` : r : (0 <= t ? "+" : "-") + r
     }
@@ -85,10 +85,10 @@ class KurotatoUtil
         return KurotatoUtil.GetItemAttrDisplayList(t, !1, !1, !1).map(t => (
         {
             ...t,
-            Text: KurotatoUtil.xgv(t.Text)
+            Text: KurotatoUtil.lSv(t.Text)
         }))
     }
-    static xgv(t)
+    static lSv(t)
     {
         return `<color=${t.startsWith("-")?KurotatoDefine_1.KUROTATO_COLOR_DOWN:KurotatoDefine_1.KUROTATO_COLOR_UP}>${t}</color>`
     }
@@ -100,7 +100,7 @@ class KurotatoUtil
         {
             var e;
             a = o.GetEffectById(i);
-            a && 1 !== a.DisableShow && "LockProp" === a.Type && (e = KurotatoUtil.xxp(String(a.Param1 ?? ""), "Prop"); a = KurotatoUtil.xxp(String(a.Param2 ?? ""), "Value"), e) && (e = o.GetPropertyByName(e)) && r.push(
+            a && 1 !== a.DisableShow && "LockProp" === a.Type && (e = KurotatoUtil.kxp(String(a.Param1 ?? ""), "Prop"); a = KurotatoUtil.kxp(String(a.Param2 ?? ""), "Value"), e) && (e = o.GetPropertyByName(e)) && r.push(
             {
                 PropertyId: e.Id,
                 LockValue: Number(a) || 0
@@ -127,10 +127,10 @@ class KurotatoUtil
             if (u)
             {
                 var n = u.WeaponPropertyDesc;
-                if (n && !KurotatoUtil.mR0(u.Id, u.WeaponPropertyDescParam, r, o))
+                if (n && !KurotatoUtil.WR0(u.Id, u.WeaponPropertyDescParam, r, o))
                 {
                     let t = KurotatoUtil.GetCardDesc(n, u.WeaponPropertyDescParam, r, o, !0);
-                    136 === u.Id && i && (n = KurotatoUtil.gR0(i.Type)) && (t += " " + n), e.push(
+                    136 === u.Id && i && (n = KurotatoUtil.KR0(i.Type)) && (t += " " + n), e.push(
                     {
                         Icon: u.Icon,
                         Text: t,
@@ -141,7 +141,7 @@ class KurotatoUtil
         }
         return e
     }
-    static mR0(t, r, o, e)
+    static WR0(t, r, o, e)
     {
         switch (t)
         {
@@ -155,7 +155,7 @@ class KurotatoUtil
         t = r[0];
         return !(1 !== r.length || !t?.startsWith("GS")) && (r = Number(t.slice(2)); 0 === KurotatoFormulaUtil_1.KurotatoFormulaUtil.GetFormulaResult(r, o, e))
     }
-    static gR0(t)
+    static KR0(t)
     {
         switch (t)
         {
@@ -167,7 +167,7 @@ class KurotatoUtil
                 return ""
         }
     }
-    static xxp(t, r)
+    static kxp(t, r)
     {
         return t && t.startsWith(r = r + ":") ? t.slice(r.length) : ""
     }

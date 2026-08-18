@@ -12,7 +12,7 @@ class LevelConditionCheckDropCatchGameplayId extends LevelGeneralBase_1.LevelCon
     Check(e, o)
     {
         var r;
-        return 0 !== e.LimitParams.size && ((r = Number(e.LimitParams.get("Id"))) ? DropCatchGameplayController_1.DropCatchGameplayController.GetCurrentGameplayId() === r : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 95, "LevelConditionCheckDropCatchGameplayId配置错误！条件的参数不应该为空", ["inConditionInfo.Id", e.Id]), !1))
+        return 0 !== e.LimitParams.size && ((r = Number(e.LimitParams.get("Id"))) ? DropCatchGameplayController_1.DropCatchGameplayController.GetCurrentGameplayId() === r : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 96, "LevelConditionCheckDropCatchGameplayId配置错误！条件的参数不应该为空", ["inConditionInfo.Id", e.Id]), !1))
     }
 }
 exports.LevelConditionCheckDropCatchGameplayId = LevelConditionCheckDropCatchGameplayId;

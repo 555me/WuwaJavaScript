@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule",
 exports.GuestItem = void 0;
 const UE = require("ue");
 PlotGuestByGuestID_1 = require("../../../../Core/Define/ConfigQuery/PlotGuestByGuestID");
+StringUtils_1 = require("../../../../Core/Utils/StringUtils");
 EventDefine_1 = require("../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../Common/Event/EventSystem");
 ModelManager_1 = require("../../../Manager/ModelManager");
@@ -48,7 +49,7 @@ class GuestItem extends BattleChildView_1.BattleChildView
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem]]
+        this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UINiagara]]
     }
     OnShowBattleChildView()
     {
@@ -71,7 +72,7 @@ class GuestItem extends BattleChildView_1.BattleChildView
     {
         var e = PlotGuestByGuestID_1.configPlotGuestByGuestID.GetConfig(e);
         t = e.HeadIconPath;
-        this.Qmc = new Set(e.SpeakerID), await this.SetTextureAsync(t; this.GetTexture(0))
+        this.Qmc = new Set(e.SpeakerID), await this.SetTextureAsync(t; this.GetTexture(0)), StringUtils_1.StringUtils.IsEmpty(e.FxColor) || this.GetUiNiagara(5).SetColor(UE.Color.FromHex(e.FxColor))
     }
 }
 exports.GuestItem = GuestItem;

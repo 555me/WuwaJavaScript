@@ -30,28 +30,28 @@ class RoleDevelopSelectTargetView extends UiViewBase_1.UiViewBase
         super(...arguments);
         this.OpenParam = void 0;
         this.lqe = void 0;
-        this.JVp = void 0;
+        this.r5p = void 0;
         this.tFe = void 0;
         this.adi = void 0;
-        this.t5p = void 0;
+        this.s5p = void 0;
         this.m0o = [];
-        this.o5p = [];
-        this.ZVp = void 0;
-        this.e5p = !1;
-        this.ht0 = void 0;
-        this.lt0 = void 0;
-        this._t0 = void 0;
-        this.ut0 = void 0;
+        this.l5p = [];
+        this.o5p = void 0;
+        this.n5p = !1;
+        this.ct0 = void 0;
+        this.dt0 = void 0;
+        this.mt0 = void 0;
+        this.gt0 = void 0;
         this.ZAt = void 0;
         this.o8a = void 0;
-        this.p5p = (e, t, i) =>
+        this.E5p = (e, t, i) =>
         {
             var o = e;
             this.m0o = o;
             const s = new Map;
             for (let e = 0; e < o.length; e++) s.set(o[e].GetRoleId(), e);
             const r = ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId;
-            this.o5p.sort((e, t) =>
+            this.l5p.sort((e, t) =>
             {
                 e = e.GetId();
                 t = t.GetId();
@@ -63,11 +63,11 @@ class RoleDevelopSelectTargetView extends UiViewBase_1.UiViewBase
                 return (s.get(e) ?? Number.MAX_SAFE_INTEGER) - (s.get(t) ?? Number.MAX_SAFE_INTEGER)
             });
             this.GetScrollViewWithScrollbar(14).SetScrollProgress(0);
-            this.tFe.RefreshByData(this.o5p; this.v5p, !0)
+            this.tFe.RefreshByData(this.l5p; this.I5p, !0)
         };
         this.sOt = () =>
         {
-            var e = this.ZVp.GetId();
+            var e = this.o5p.GetId();
             e = ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId === e ? 0 : e;
             ControllerHolder_1.ControllerHolder.RoleController.RequestUpdateDevelopTarget(e; this.OpenParam?.Source ?? 1), 0 !== e && this.CloseMe()
         };
@@ -75,48 +75,46 @@ class RoleDevelopSelectTargetView extends UiViewBase_1.UiViewBase
         {
             this.CloseMe()
         };
-        this.h5p = () =>
+        this.d5p = () =>
         {
             var e = new RoleDevelopHotRoleGridItem_1.RoleDevelopHotRoleGridItem;
-            return e.BindOnExtendToggleStateChanged(this.l5p), e.BindOnCanExecuteChange(this._5p), e
+            return e.BindOnExtendToggleStateChanged(this.m5p), e.BindOnCanExecuteChange(this.g5p), e
         };
-        this.u5p = () =>
+        this.f5p = () =>
         {
             var e = new RoleDevelopGridItem_1.RoleDevelopGridItem;
-            return e.BindOnExtendToggleStateChanged(this.c5p), e.BindOnCanExecuteChange(this.d5p), e
+            return e.BindOnExtendToggleStateChanged(this.C5p), e.BindOnCanExecuteChange(this.p5p), e
         };
         this.n8a = () =>
         {
             return new RoleDevelopSelectTargetHintItem_1.RoleDevelopSelectTargetHintItem
         };
-        this.v5p = () =>
+        this.I5p = () =>
         {
-            void 0 === this.ZVp && (this.ZVp = this.o5p[0]);
-            var e = this.ZVp.GetId();
-            this.Vl0(e) && (this.tFe.SelectGridProxyByKey(e); this.st0(this.ZVp))
+            void 0 === this.o5p && (this.o5p = this.l5p[0]);
+            var e = this.o5p.GetId();
+            this.Xl0(e) && (this.tFe.SelectGridProxyByKey(e); this._t0(this.o5p))
         };
-        this.y5p = () =>
+        this.T5p = () =>
         {
-            var e = this.ZVp.GetId();
-            this.Vl0(e) || (this.JVp.SelectGridProxyByKey(e); this.at0(this.ZVp))
+            var e = this.o5p.GetId();
+            this.Xl0(e) || (this.r5p.SelectGridProxyByKey(e); this.ut0(this.o5p))
         };
-        this.l5p = e =>
+        this.m5p = e =>
         {
-            this.at0(e.Data);
+            this.ut0(e.Data);
             this.PlayOrReplaySequence("Switch")
         };
-        this._5p = (e, t, i) => !this.e5p || e.GetId() !== this.ZVp?.GetId();
-        this.c5p = e =>
+        this.g5p = (e, t, i) => !this.n5p || e.GetId() !== this.o5p?.GetId();
+        this.C5p = e =>
         {
-            this.st0(e.Data);
+            this._t0(e.Data);
             this.PlayOrReplaySequence("Switch")
         };
-        this.d5p = (e, t, i) => !!this.e5p || e.GetId() !== this.ZVp?.GetId();
+        this.p5p = (e, t, i) => !!this.n5p || e.GetId() !== this.o5p?.GetId();
         this.S9d = () =>
         {
-            this.JVp.RefreshWithoutDataSync();
-            this.tFe.RefreshWithoutDataSync();
-            this.t5t()
+            0 === ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId && (this.r5p.RefreshWithoutDataSync(); this.tFe.RefreshWithoutDataSync(); this.t5t())
         }
     }
     OnRegisterComponent()
@@ -129,22 +127,22 @@ class RoleDevelopSelectTargetView extends UiViewBase_1.UiViewBase
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
         this.lqe.SetHelpBtnActive(!1);
         this.lqe.SetCloseCallBack(this.dV1);
-        this.JVp = new GenericLayout_1.GenericLayout(this.GetGridLayout(1); this.h5p);
-        this.tFe = new GenericLayout_1.GenericLayout(this.GetGridLayout(3); this.u5p);
-        this.t5p = new RoleDevelopTagItem_1.RoleDevelopTagItem, await this.t5p.CreateByActorAsync(this.GetItem(9).GetOwner());
+        this.r5p = new GenericLayout_1.GenericLayout(this.GetGridLayout(1); this.d5p);
+        this.tFe = new GenericLayout_1.GenericLayout(this.GetGridLayout(3); this.f5p);
+        this.s5p = new RoleDevelopTagItem_1.RoleDevelopTagItem, await this.s5p.CreateByActorAsync(this.GetItem(9).GetOwner());
         this.ZAt = new ButtonItem_1.ButtonItem, await this.ZAt.CreateThenShowByActorAsync(this.GetItem(13).GetOwner());
         this.ZAt.SetFunction(this.sOt);
-        this.adi = new FilterSortEntrance_1.FilterSortEntrance(this.GetItem(4); this.p5p);
+        this.adi = new FilterSortEntrance_1.FilterSortEntrance(this.GetItem(4); this.E5p);
         this.o8a = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(11); this.n8a)
     }
     OnStart()
     {
-        this.ht0 = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevStaticConfig().WeaponQualityThreshold;
-        this.lt0 = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevStaticConfig().PhantomNumThreshold;
-        this._t0 = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevStaticConfig().PhantomQualityThreshold;
-        this.ut0 = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevStaticConfig().PhantomLevelThreshold;
-        this.b5p();
-        this.P5p(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleDevTargetRoleIdChange; this.S9d)
+        this.ct0 = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevStaticConfig().WeaponQualityThreshold;
+        this.dt0 = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevStaticConfig().PhantomNumThreshold;
+        this.mt0 = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevStaticConfig().PhantomQualityThreshold;
+        this.gt0 = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevStaticConfig().PhantomLevelThreshold;
+        this.x5p();
+        this.B5p(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoleDevTargetRoleIdChange; this.S9d)
     }
     OnBeforeDestroy()
     {
@@ -152,14 +150,14 @@ class RoleDevelopSelectTargetView extends UiViewBase_1.UiViewBase
     }
     Fq()
     {
-        this.o5p = ModelManager_1.ModelManager.RoleDevelopModel.GetNormalRoleDevelopData();
+        this.l5p = ModelManager_1.ModelManager.RoleDevelopModel.GetNormalRoleDevelopData();
         var e = ModelManager_1.ModelManager.RoleDevelopModel.GetAllHotRoleDevelopData();
         const t = this.OpenParam?.RoleId;
-        t && (this.ZVp = this.o5p.find(e => e.GetId() === t) ?? e.find(e => e.GetId() === t))
+        t && (this.o5p = this.l5p.find(e => e.GetId() === t) ?? e.find(e => e.GetId() === t))
     }
-    b5p()
+    x5p()
     {
-        var e = this.o5p;
+        var e = this.l5p;
         if (this.m0o.length <= 0)
         {
             for (const i of e)
@@ -171,28 +169,28 @@ class RoleDevelopSelectTargetView extends UiViewBase_1.UiViewBase
             }
             this.adi.UpdateData(47; this.m0o)
         }
-        else this.tFe.RefreshByData(this.o5p; this.v5p, !0)
+        else this.tFe.RefreshByData(this.l5p; this.I5p, !0)
     }
-    P5p()
+    B5p()
     {
         var e = ModelManager_1.ModelManager.RoleDevelopModel.GetAllHotRoleDevelopData(!0);
-        e.length <= 0 ? this.JVp.SetActive(!1) : (this.JVp.SetActive(!0); this.JVp.RefreshByData(e; this.y5p, !0))
+        e.length <= 0 ? this.r5p.SetActive(!1) : (this.r5p.SetActive(!0); this.r5p.RefreshByData(e; this.T5p, !0))
     }
     t5t()
     {
-        var e = this.ZVp.GetDevelopRoleData();
-        t = (this.SetTextureShowUntilLoaded(e.GetRoleIllustrationPath(); this.GetTexture(5)); this.GetText(8).SetText(e.GetName()); this.ZVp.GetHotRoleTag());
-        t = (this.t5p.RefreshByData(t); e.GetElementId());
+        var e = this.o5p.GetDevelopRoleData();
+        t = (this.SetTextureShowUntilLoaded(e.GetRoleIllustrationPath(); this.GetTexture(5)); this.GetText(8).SetText(e.GetName()); this.o5p.GetHotRoleTag());
+        t = (this.s5p.RefreshByData(t); e.GetElementId());
         e = ConfigManager_1.ConfigManager.CommonConfig.GetElementConfig(t);
         i = this.GetTexture(7);
         o = this.GetTexture(6);
         s = this.GetText(10);
-        t = (e ? (this.SetElementIcon(e.Icon2, i, t); this.SetElementIcon(e.Icon2, o, t); i.SetColor(UE.Color.FromHex(e.ElementColor)); i.SetUIActive(!0); o.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(s, e.Name); s.SetUIActive(!0)) : (i.SetUIActive(!1); o.SetUIActive(!1); s.SetUIActive(!1)); this.o8a.RefreshByData(this.ct0()); ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId === this.ZVp.GetId() ? "RoleProject_CancelRoleButton" : "RoleProject_ConfirmRoleButton");
+        t = (e ? (this.SetElementIcon(e.Icon2, i, t); this.SetElementIcon(e.Icon2, o, t); i.SetColor(UE.Color.FromHex(e.ElementColor)); i.SetUIActive(!0); o.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(s, e.Name); s.SetUIActive(!0)) : (i.SetUIActive(!1); o.SetUIActive(!1); s.SetUIActive(!1)); this.o8a.RefreshByData(this.ft0()); ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId === this.o5p.GetId() ? "RoleProject_CancelRoleButton" : "RoleProject_ConfirmRoleButton");
         this.ZAt.SetLocalTextNew(t)
     }
-    ct0()
+    ft0()
     {
-        var e = this.ZVp;
+        var e = this.o5p;
         if (!e) return [];
         var t = e.GetId();
         i = ModelManager_1.ModelManager.RoleModel.IsRoleOwned(t);
@@ -201,21 +199,21 @@ class RoleDevelopSelectTargetView extends UiViewBase_1.UiViewBase
         if (!i || o)
         {
             const r = [];
-            return this.dt0(s, o, r), r
+            return this.Ct0(s, o, r), r
         }
         i = e.GetDevelopRoleData();
         const r = [];
-        o = this.mt0(i, r);
-        e = this.gt0(i, r);
-        i = this.ft0(t, r);
-        t = this.Ct0(t, s, r);
+        o = this.pt0(i, r);
+        e = this.vt0(i, r);
+        i = this.yt0(t, r);
+        t = this.St0(t, s, r);
         return o && e && i && t ? [
         {
             IconKey: "T_RoleDevelopTag1",
             DescKey: "RoleProject_ChoseRole_FinishTips"
-        }] : (this.dt0(s, !1, r), r)
+        }] : (this.Ct0(s, !1, r), r)
     }
-    mt0(e, t)
+    pt0(e, t)
     {
         return !(e.GetRoleLevel() < e.GetRoleTargetLevel() && (t.push(
         {
@@ -223,10 +221,10 @@ class RoleDevelopSelectTargetView extends UiViewBase_1.UiViewBase
             DescKey: "RoleProject_ChoseRole_RoleTips01"
         }), 1))
     }
-    gt0(e, t)
+    vt0(e, t)
     {
         var i = e.GetWeaponInstance();
-        return !i || i.GetItemConfig().QualityId < this.ht0 ? (t.push(
+        return !i || i.GetItemConfig().QualityId < this.ct0 ? (t.push(
         {
             IconKey: "T_RoleDevelopTag2",
             DescKey: "RoleProject_ChoseRole_WeaponTips01"
@@ -236,11 +234,11 @@ class RoleDevelopSelectTargetView extends UiViewBase_1.UiViewBase
             DescKey: "RoleProject_ChoseRole_WeaponTips02"
         }), 1))
     }
-    ft0(e, t)
+    yt0(e, t)
     {
         var i;
         e = ModelManager_1.ModelManager.PhantomBattleModel.GetBattleDataById(e).GetIncrIdList();
-        o = 0 < this.lt0 ? this.lt0 : e.length;
+        o = 0 < this.dt0 ? this.dt0 : e.length;
         s = [];
         for (const h of e) 0 < h && (i = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(h)) && s.push(i);
         if (s.length < o) return t.push(
@@ -248,20 +246,20 @@ class RoleDevelopSelectTargetView extends UiViewBase_1.UiViewBase
             IconKey: "T_RoleDevelopTag2",
             DescKey: "RoleProject_ChoseRole_PhantomTips01"
         }), !1;
-        if (this.pt0(s) < 5) return t.push(
+        if (this.Mt0(s) < 5) return t.push(
         {
             IconKey: "T_RoleDevelopTag2",
             DescKey: "RoleProject_ChoseRole_PhantomTips01"
         }), !1;
         for (const n of s)
-            if (n.GetQuality() < this._t0) return t.push(
+            if (n.GetQuality() < this.mt0) return t.push(
             {
                 IconKey: "T_RoleDevelopTag2",
                 DescKey: "RoleProject_ChoseRole_PhantomTips02"
             }), !1;
         for (const a of s)
         {
-            var r = 0 < this.ut0 ? this.ut0 : a.GetLevelLimit();
+            var r = 0 < this.gt0 ? this.gt0 : a.GetLevelLimit();
             if (a.GetPhantomLevel() < r) return t.push(
             {
                 IconKey: "T_RoleDevelopTag2",
@@ -276,7 +274,7 @@ class RoleDevelopSelectTargetView extends UiViewBase_1.UiViewBase
             }), !1;
         return !0
     }
-    pt0(e)
+    Mt0(e)
     {
         e = PhantomDataBase_1.PhantomDataBase.CalculateFetterByPhantomBattleData(e);
         if (!e) return 0;
@@ -295,7 +293,7 @@ class RoleDevelopSelectTargetView extends UiViewBase_1.UiViewBase
         }
         return s
     }
-    Ct0(e, t, i)
+    St0(e, t, i)
     {
         return !!t.IsSkillPlanFinished() || (i.push(
         {
@@ -303,7 +301,7 @@ class RoleDevelopSelectTargetView extends UiViewBase_1.UiViewBase
             DescKey: "RoleProject_ChoseRole_SkillTips01"
         }), !1)
     }
-    dt0(e, t, i)
+    Ct0(e, t, i)
     {
         var e = [...e.GetRoleUpgradeNeedItems(), ...e.GetRoleBreachNeedItems(), ...e.GetWeaponUpgradeNeedItems(), ...e.GetWeaponBreachNeedItems(), ...e.GetSkillPlanNeedItems()];
         o = new Map;
@@ -331,25 +329,25 @@ class RoleDevelopSelectTargetView extends UiViewBase_1.UiViewBase
             DescKey: "RoleProject_ChoseRole_ItemTips01"
         })
     }
-    at0(e)
+    ut0(e)
     {
         this.tFe.DeselectCurrentGridProxy();
-        this.JVp.DeselectCurrentGridProxy();
-        this.JVp.SelectGridProxyByKey(e.GetId());
-        this.ZVp = e;
-        this.e5p = !0;
+        this.r5p.DeselectCurrentGridProxy();
+        this.r5p.SelectGridProxyByKey(e.GetId());
+        this.o5p = e;
+        this.n5p = !0;
         this.t5t()
     }
-    st0(e)
+    _t0(e)
     {
         this.tFe.DeselectCurrentGridProxy();
-        this.JVp.DeselectCurrentGridProxy();
+        this.r5p.DeselectCurrentGridProxy();
         this.tFe.SelectGridProxyByKey(e.GetId());
-        this.ZVp = e;
-        this.e5p = !1;
+        this.o5p = e;
+        this.n5p = !1;
         this.t5t()
     }
-    Vl0(e)
+    Xl0(e)
     {
         return !RoleDevelopUtil_1.RoleDevelopUtil.IsAnyProspectRole(e)
     }

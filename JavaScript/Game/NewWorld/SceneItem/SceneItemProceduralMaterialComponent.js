@@ -1,14 +1,14 @@
 "use strict";
 var SceneItemProceduralMaterialComponent_1;
-__decorate = this && this.__decorate || function (e, t, o, i)
+__decorate = this && this.__decorate || function (t, e, i, o)
 {
-    var r;
-    n = arguments.length;
-    a = n < 3 ? t : null === i ? i = Object.getOwnPropertyDescriptor(t, o) : i;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) a = Reflect.decorate(e, t, o, i);
+    var n;
+    r = arguments.length;
+    s = r < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, i) : o;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) s = Reflect.decorate(t, e, i, o);
     else
-        for (var s = e.length - 1; 0 <= s; s--)(r = e[s]) && (a = (n < 3 ? r(a) : 3 < n ? r(t, o, a) : r(t, o)) || a);
-    return 3 < n && a && Object.defineProperty(t, o, a), a
+        for (var a = t.length - 1; 0 <= a; a--)(n = t[a]) && (s = (r < 3 ? n(s) : 3 < r ? n(e, i, s) : n(e, i)) || s);
+    return 3 < r && s && Object.defineProperty(e, i, s), s
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -21,14 +21,16 @@ EntityComponent_1 = require("../../../Core/Entity/EntityComponent");
 RegisterComponent_1 = require("../../../Core/Entity/RegisterComponent");
 EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
+ModelManager_1 = require("../../Manager/ModelManager");
+WaitEntityTask_1 = require("../../World/Define/WaitEntityTask");
 class CustomPrimitiveDataConfig
 {
-    constructor(e)
+    constructor(t)
     {
         this.Type = "Chair";
         this.IndexList = [];
         this.ReferenceActors = [];
-        this.Type = e
+        this.Type = t
     }
 }
 let SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent_1 = class SceneItemProceduralMaterialComponent extends EntityComponent_1.EntityComponent
@@ -39,23 +41,33 @@ let SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent_
         this.EIe = void 0;
         this.Hte = void 0;
         this.Lo = void 0;
+        this.rmy = void 0;
+        this.omy = void 0;
         this.wyC = new Map;
         this.Rnn = () =>
         {
-            var e = this.Hte.GetInteractionMainActor();
-            if (e)
+            var t = this.Hte.GetInteractionMainActor();
+            if (t)
             {
-                var t = e.GetAllActor();
-                if (t && 0 !== t.Num())
-                    for (const o of this.Lo.ProceduralMaterialConfigs) "CustomPrimitiveData" === o.Type && this.PyC(o, t)
+                var e = t.GetAllActor();
+                if (e && 0 !== e.Num())
+                    for (const i of this.Lo.ProceduralMaterialConfigs) "CustomPrimitiveData" === i.Type && this.PyC(i, e)
             }
+        };
+        this.nmy = (t, e) =>
+        {
+            e === this.omy && (this.omy = void 0; this.wyC.clear(), EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.nmy))
         }
     }
-    OnInitData(e)
+    HasCustomType(t)
+    {
+        return this.wyC.has(t)
+    }
+    OnInitData(t)
     {
         this.EIe = this.Entity.GetComponent(0);
-        e = e.GetParam(SceneItemProceduralMaterialComponent_1)[0];
-        return e ? (this.Lo = e, !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 93, "[ProceduralMaterialComp] 组件配置缺失", ["PbDataId";
+        t = t.GetParam(SceneItemProceduralMaterialComponent_1)[0];
+        return t ? (this.Lo = t, !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 94, "[ProceduralMaterialComp] 组件配置缺失", ["PbDataId";
 this.EIe?.GetPbDataId()]), !1)
     }
     OnStart()
@@ -63,45 +75,94 @@ this.EIe?.GetPbDataId()]), !1)
         return this.Hte = this.Entity.GetComponent(219);
         this.Hte.GetIsSceneInteractionLoadCompleted() ? this.Rnn() : EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted; this.Rnn), !0
     }
-    PyC(e, t)
+    OnEnd()
     {
-        for (const r of e.PrimitiveConfigs)
+        return this.rmy && this.rmy.Cancel();
+        this.rmy = void 0;
+        this.omy && EventSystem_1.EventSystem.HasWithTarget(this.omy, EventDefine_1.EEventName.RemoveEntity; this.nmy) && EventSystem_1.EventSystem.RemoveWithTarget(this.omy, EventDefine_1.EEventName.RemoveEntity; this.nmy);
+        this.omy = void 0;
+        this.wyC.clear(), !0
+    }
+    PyC(t, e; i = !1)
+    {
+        for (const r of t.PrimitiveConfigs)
         {
-            let e = void 0;
-            if (e = "Chair" === r.KeyPrefix ? r.KeyPrefix : e)
+            let t = void 0;
+            if (t = "Chair" === r.KeyPrefix ? r.KeyPrefix : t)
             {
-                this.wyC.has(e) || this.wyC.set(e, new CustomPrimitiveDataConfig(e));
-                var o = this.wyC.get(e);
+                this.wyC.has(t) || this.wyC.set(t, new CustomPrimitiveDataConfig(t));
+                var o = this.wyC.get(t);
                 o.IndexList.includes(r.Index) || o.IndexList.push(r.Index);
-                for (let e = 0; e < t.Num(); e++)
+                for (let t = 0; t < e.Num(); t++)
                 {
-                    var i = t.GetKey(e);
-                    i.startsWith(r.KeyPrefix) && (i = t.Get(i)) && !o.ReferenceActors.includes(i) && o.ReferenceActors.push(i)
+                    var n = e.GetKey(t);
+                    n.startsWith(r.KeyPrefix) && (n = e.Get(n)) && !o.ReferenceActors.includes(n) && o.ReferenceActors.push(n)
                 }
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 93, "[ProceduralMaterialComp] 不存在的交互物类型，请检查配置", ["PbDataId";
+            else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 94, "[ProceduralMaterialComp] 不存在的交互物类型，请检查配置", ["PbDataId";
 this.EIe?.GetPbDataId()], ["KeyPrefix", r.KeyPrefix])
         }
+        t.IsChildEffective && !i && this.smy()
     }
-    SetCustomPrimitiveData(e, t)
+    smy()
     {
-        var o = this.wyC.get(e);
-        if (o)
+        const o = this.EIe?.GetBaseInfo()?.ChildEntityIds;
+        o && (this.rmy && (this.rmy.Cancel(); this.rmy = void 0); this.rmy = WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId("LevelConditionListenerCheckEntityHasSceneItemAttributeTag", o; t =>
         {
-            for (const n of o.ReferenceActors)
-                if (n && n.IsValid())
+            if (t)
+            {
+                this.rmy = void 0;
+                for (const i of o)
                 {
-                    var i = n.K2_GetComponentsByClass(UE.StaticMeshComponent.StaticClass());
-                    if (0 !== i.Num())
-                        for (let e = 0; e < i.Num(); e++)
+                    var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i);
+                    if (!e || !e.Entity) return;
+                    e = e.Entity.GetComponent(365);
+                    if (!e) return;
+                    e.ConstructCustomPrimitiveDataConfigByMainEntity(this.EIe.GetPbDataId())
+                }
+            }
+        }))
+    }
+    SetCustomPrimitiveData(t, e)
+    {
+        var i = this.wyC.get(t);
+        if (i)
+        {
+            for (const r of i.ReferenceActors)
+                if (r && r.IsValid())
+                {
+                    var o = r.K2_GetComponentsByClass(UE.StaticMeshComponent.StaticClass());
+                    if (0 !== o.Num())
+                        for (let t = 0; t < o.Num(); t++)
                         {
-                            var r = i.Get(e);
-                            if (r)
-                                for (const a of o.IndexList) r.SetDefaultCustomPrimitiveDataFloat(a, t)
+                            var n = o.Get(t);
+                            if (n)
+                                for (const s of i.IndexList) n.SetDefaultCustomPrimitiveDataFloat(s, e)
                         }
                 }
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 93, "[ProceduralMaterialComp] 没有记录该类型交互物的数据，请检查配置", ["type", e])
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 94, "[ProceduralMaterialComp] 没有记录该类型交互物的数据，请检查配置", ["type", t])
+    }
+    ConstructCustomPrimitiveDataConfigByMainEntity(t)
+    {
+        t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t);
+        if (t && t.Entity)
+        {
+            var e = (this.omy = t).Entity.GetComponent(219);
+            if (e)
+            {
+                e = e.GetInteractionMainActor();
+                if (e)
+                {
+                    var i = e.GetAllActor();
+                    if (i)
+                    {
+                        for (const o of this.Lo.ProceduralMaterialConfigs) "CustomPrimitiveData" === o.Type && this.PyC(o, i);
+                        EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.RemoveEntity; this.nmy) || EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.RemoveEntity; this.nmy)
+                    }
+                }
+            }
+        }
     }
 };
 SceneItemProceduralMaterialComponent = SceneItemProceduralMaterialComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(365)], SceneItemProceduralMaterialComponent);

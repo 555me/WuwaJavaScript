@@ -46,8 +46,8 @@ class BasePlatform
     RequestEnterOrLeave(t)
     {
         var e, r;
-        this.EntityHandle?.Valid ? (e = Protocol_1.Aki.Protocol.sRu.create(); r = this.EntityHandle.CreatureDataId; e.F4n = MathUtils_1.MathUtils.NumberToLong(r); e.phl = t, Net_1.Net.Call(15139, e; t =>
-        {})) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 31, "[BasePlatform.RequestEnterOrLeave] EntityHandle无效")
+        this.EntityHandle?.Valid ? (e = Protocol_1.Aki.Protocol.sRu.create(); r = this.EntityHandle.CreatureDataId; e.F4n = MathUtils_1.MathUtils.NumberToLong(r); e.phl = t, Net_1.Net.Call(17528, e; t =>
+        {})) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 32, "[BasePlatform.RequestEnterOrLeave] EntityHandle无效")
     }
 }
 class CharacterBasePlatform extends(exports.BasePlatform = BasePlatform)

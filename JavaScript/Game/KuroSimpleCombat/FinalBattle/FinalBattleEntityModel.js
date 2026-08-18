@@ -46,8 +46,8 @@ class FinalBattleEntityModel
     InitFromProto(t, i)
     {
         var s = i.get("sEu").sEu;
-        i = i.get("O90")?.O90;
-        i = (this.EntityType = 1; this.Uid = MathUtils_1.MathUtils.LongToNumber(t.s5n); this.OwnerId = MathUtils_1.MathUtils.LongToNumber(t.JE_); this.TemplateId = t.v9n; this.CombatId = 0; this.SubTypeId = s.aEu; this.PrefabPath = void 0; this.AssetPath = void 0; this.PropertyId = 0; this.SplineId = s.eKn; this.BuffIdLayers = s.JHu; this.AttributeMap = s.vGd; this.ConfigId = i?.v9n ?? 0, void 0 !== i?.F90 ? (this.EntityType = 1; s = GPUMonsterById_1.configGPUMonsterById.GetConfig(this.ConfigId); this.PropertyId = s?.Prop ?? 0) : void 0 !== i?.N90 && (this.EntityType = 2; s = GPURoleById_1.configGPURoleById.GetConfig(this.ConfigId); this.PropertyId = s?.Prop ?? 0), t.l8n);
+        i = i.get("wH0")?.wH0;
+        i = (this.EntityType = 1; this.Uid = MathUtils_1.MathUtils.LongToNumber(t.s5n); this.OwnerId = MathUtils_1.MathUtils.LongToNumber(t.JE_); this.TemplateId = t.v9n; this.CombatId = 0; this.SubTypeId = s.aEu; this.PrefabPath = void 0; this.AssetPath = void 0; this.PropertyId = 0; this.SplineId = s.eKn; this.BuffIdLayers = s.JHu; this.AttributeMap = s.vGd; this.ConfigId = i?.v9n ?? 0, void 0 !== i?.bH0 ? (this.EntityType = 1; s = GPUMonsterById_1.configGPUMonsterById.GetConfig(this.ConfigId); this.PropertyId = s?.Prop ?? 0) : void 0 !== i?.PH0 && (this.EntityType = 2; s = GPURoleById_1.configGPURoleById.GetConfig(this.ConfigId); this.PropertyId = s?.Prop ?? 0), t.l8n);
         s = (i && this.Position.Set(i.X, i.Y, i.Z), t._8n);
         s && this.Rotation.Set(s.Pitch, s.Yaw, s.Roll)
     }

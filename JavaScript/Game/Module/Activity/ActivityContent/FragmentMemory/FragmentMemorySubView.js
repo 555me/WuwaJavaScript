@@ -49,7 +49,7 @@ class FragmentMemorySubView extends ActivitySubViewBase_1.ActivitySubViewBase
                     ModelManager_1.ModelManager.FragmentMemoryModel.MemoryFragmentMainViewTryPlayAnimation = "Start02";
                     var e = new FragmentMemoryData_1.FragmentMemoryMainViewOpenData;
                     e.FragmentMemoryTopicData = i, UiManager_1.UiManager.OpenView("MemoryFragmentMainView", e), UiLayer_1.UiLayer.SetShowMaskLayer(FRAGMENTMEMORYMASK, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ActivityBaseData.Id)
-                }, HIDEVIEW01DELAY)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("FragmentMemory", 27, "FragmentMemorySubView.OnFragmentMemoryButtonClick", ["topicData is null", t.TopicId])
+                }, HIDEVIEW01DELAY)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("FragmentMemory", 28, "FragmentMemorySubView.OnFragmentMemoryButtonClick", ["topicData is null", t.TopicId])
             }
             else e = this.ActivityBaseData.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", e)
         };

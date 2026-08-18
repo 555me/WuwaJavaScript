@@ -130,7 +130,7 @@ class GameplayCueTraceRay extends GameplayCueEffect_1.GameplayCueEffect
         t.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Visible);
         for (const s of i) t.AddObjectTypeQuery(s);
         this.mWi = t;
-        this.c$l = (0, puerts_1.toManualReleaseDelegate)(this.u$l), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[GameplayCueTraceRay]射线特效参数初始化", ["TraceType";
+        this.c$l = (0, puerts_1.toManualReleaseDelegate)(this.u$l), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[GameplayCueTraceRay]射线特效参数初始化", ["TraceType";
 this.XKl], ["Parameters";
 this.CueConfig.Parameters])
     }

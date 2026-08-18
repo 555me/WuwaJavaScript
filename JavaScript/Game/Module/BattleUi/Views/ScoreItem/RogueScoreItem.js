@@ -135,7 +135,7 @@ class RogueScoreItem extends BaseScoreItem_1.BaseScoreItem
     }
     OnStart()
     {
-        super.OnStart(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[RogueScoreItem]OnStart");
+        super.OnStart(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[RogueScoreItem]OnStart");
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         this.UIn = this.GetTexture(0);
         this.AIn = this.UIn.GetOwner().GetComponentByClass(UE.UITextureTransitionComponent.StaticClass());
@@ -165,7 +165,7 @@ class RogueScoreItem extends BaseScoreItem_1.BaseScoreItem
     }
     OnBattleScoreChanged(e, t)
     {
-        this.IsHideOrHiding && this.ShowScore(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "肉鸽评分变化", ["scoreId", e], ["score", t]);
+        this.IsHideOrHiding && this.ShowScore(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "肉鸽评分变化", ["scoreId", e], ["score", t]);
         this.iUl(e, t);
         this.UpdateScore(t; this.SBn);
         this.SBn && this.SetUiActive(!0)
@@ -311,7 +311,7 @@ class RogueScoreItem extends BaseScoreItem_1.BaseScoreItem
         if (this.tUl)
         {
             let e = ModelManager_1.ModelManager.BattleScoreModel?.GetScoreConfig(t)?.Type;
-            (e = e || ConfigManager_1.ConfigManager.BattleScoreConfig.GetBattleScoreConfig(t)?.Type) && (this.tUl.Set(0, 0); 6 === e && ((t = CommonParamById_1.configCommonParamById.GetIntArrayConfig("ScoreOffsetLevelPlayReport")) && 4 <= t.length ? this.eUl ? this.tUl.Set(t[2], t[3]) : this.tUl.Set(t[0], t[1]) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[RogueScoreItem]参数表中ScoreOffsetLevelPlayReport配置有误, 请检查", ["offsetList", t])); this.RootItem?.SetAnchorOffset(this.tUl))
+            (e = e || ConfigManager_1.ConfigManager.BattleScoreConfig.GetBattleScoreConfig(t)?.Type) && (this.tUl.Set(0, 0); 6 === e && ((t = CommonParamById_1.configCommonParamById.GetIntArrayConfig("ScoreOffsetLevelPlayReport")) && 4 <= t.length ? this.eUl ? this.tUl.Set(t[2], t[3]) : this.tUl.Set(t[0], t[1]) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[RogueScoreItem]参数表中ScoreOffsetLevelPlayReport配置有误, 请检查", ["offsetList", t])); this.RootItem?.SetAnchorOffset(this.tUl))
         }
     }
     Txl()

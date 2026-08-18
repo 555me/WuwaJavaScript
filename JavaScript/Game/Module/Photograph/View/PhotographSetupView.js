@@ -129,7 +129,7 @@ this.Vgt]]
     async OnBeforeStartAsync()
     {
         var t = this.OpenParam;
-        t ? (this.Ifm = t.PhotoSetupMode; this.BIl = t.SkinId; this.Tfm = t.RoleAnimType; this.tQi(), await this.iQi(), await this.oQi(), await this.rQi(), await this.R1_()) : Log_1.Log.CheckError() && Log_1.Log.Error("Photograph", 58, "Invalid OpenParam")
+        t ? (this.Ifm = t.PhotoSetupMode; this.BIl = t.SkinId; this.Tfm = t.RoleAnimType; this.tQi(), await this.iQi(), await this.oQi(), await this.rQi(), await this.R1_()) : Log_1.Log.CheckError() && Log_1.Log.Error("Photograph", 59, "Invalid OpenParam")
     }
     OnStart()
     {

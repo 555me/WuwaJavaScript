@@ -18,23 +18,23 @@ class FightPhotoScrollItem extends FightPhotoSetupBase_1.FightPhotoSetupBase
     constructor()
     {
         super(...arguments);
-        this.GD0 = void 0;
-        this.OD0 = 0;
-        this.FD0 = 0;
-        this.ND0 = (t, e, i) =>
+        this.px0 = void 0;
+        this.vx0 = 0;
+        this.yx0 = 0;
+        this.Sx0 = (t, e, i) =>
         {
             var h = new FightPhotoAngleItem_1.FightPhotoAngleItem;
             return h.CreateByActorAsync(t);
-            h.OnSelectCallback = this.VD0, h
+            h.OnSelectCallback = this.Mx0, h
         };
-        this.VD0 = t =>
+        this.Mx0 = t =>
         {
-            this.HD0(t);
+            this.Ex0(t);
             this.OnSetupValueChange(t)
         };
-        this.jD0 = t =>
+        this.Ix0 = t =>
         {
-            3 === this.SetupConfig?.Id && this.GD0 && (t = Math.min(this.FD0, Math.max(this.OD0, Math.round(t))); this.HD0(t); this.GD0.AttachToIndex(t - this.OD0, !0))
+            3 === this.SetupConfig?.Id && this.px0 && (t = Math.min(this.yx0, Math.max(this.vx0, Math.round(t))); this.Ex0(t); this.px0.AttachToIndex(t - this.vx0, !0))
         }
     }
     OnRegisterComponent()
@@ -46,13 +46,13 @@ class FightPhotoScrollItem extends FightPhotoSetupBase_1.FightPhotoSetupBase
         var t = this.GetItem(0);
         e = this.GetItem(1);
         i = this.GetItem(2);
-        this.GD0 = new NoCircleAttachView_1.NoCircleAttachView(t.GetOwner());
-        this.GD0.SetIfNeedFakeItem(!1);
-        this.GD0.SetMoveMultiFactor(0);
-        this.GD0.CreateItems(i.GetOwner(), 0; this.ND0, 0);
-        this.GD0.SetControllerItem(e);
-        this.GD0.SetItemSelectMode(2);
-        i.SetUIActive(!1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSyncFightPhotoTiltAngle; this.jD0)
+        this.px0 = new NoCircleAttachView_1.NoCircleAttachView(t.GetOwner());
+        this.px0.SetIfNeedFakeItem(!1);
+        this.px0.SetMoveMultiFactor(0);
+        this.px0.CreateItems(i.GetOwner(), 0; this.Sx0, 0);
+        this.px0.SetControllerItem(e);
+        this.px0.SetItemSelectMode(2);
+        i.SetUIActive(!1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSyncFightPhotoTiltAngle; this.Ix0)
     }
     Refresh()
     {
@@ -61,21 +61,21 @@ class FightPhotoScrollItem extends FightPhotoSetupBase_1.FightPhotoSetupBase
             LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4); this.SetupConfig.Name);
             var e = Math.round(this.SetupConfig.ValueRange[0]);
             i = Math.round(this.SetupConfig.ValueRange[1]);
-            h = (this.OD0 = e; this.FD0 = i, []);
+            h = (this.vx0 = e; this.yx0 = i, []);
             for (let t = e; t <= i; t++) h.push(t);
             var t = ModelManager_1.ModelManager.FightPhotoModel.GetFightPhotoSetupOption(this.SetupConfig.Id) ?? this.SetupConfig.ValueRange[2];
             t = Math.min(i, Math.max(e, Math.round(t)));
             e = t - e;
-            this.HD0(t);
-            this.GD0?.ReloadView(h.length, h, e)
+            this.Ex0(t);
+            this.px0?.ReloadView(h.length, h, e)
         }
     }
     OnBeforeDestroy()
     {
-        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSyncFightPhotoTiltAngle; this.jD0) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSyncFightPhotoTiltAngle; this.jD0);
-        this.GD0 = void 0
+        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSyncFightPhotoTiltAngle; this.Ix0) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSyncFightPhotoTiltAngle; this.Ix0);
+        this.px0 = void 0
     }
-    HD0(t)
+    Ex0(t)
     {
         t = "" + MathUtils_1.MathUtils.GetFloatPointFloorString(t; this.SetupConfig.Digits) + this.SetupConfig.Unit;
         this.GetText(3)?.SetText(t)

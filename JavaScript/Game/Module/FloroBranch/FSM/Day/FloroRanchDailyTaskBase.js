@@ -57,12 +57,12 @@ class FloroRanchDailyTaskBase
     }
     Pause()
     {
-        this.c_u ? (this.c_u = !1; this.at_ = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "Pause 任务未执行 只能暂停正在执行的任务！", ["taskId";
+        this.c_u ? (this.c_u = !1; this.at_ = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "Pause 任务未执行 只能暂停正在执行的任务！", ["taskId";
 this.TaskId])
     }
     Resume()
     {
-        this.at_ ? (this.c_u = !0; this.at_ = !1; this.bSd() && this.Complete()) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "Resume 任务未暂停 不能恢复！", ["taskId";
+        this.at_ ? (this.c_u = !0; this.at_ = !1; this.bSd() && this.Complete()) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "Resume 任务未暂停 不能恢复！", ["taskId";
 this.TaskId])
     }
     OnExecute()

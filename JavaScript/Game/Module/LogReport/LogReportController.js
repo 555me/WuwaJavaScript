@@ -32,7 +32,7 @@ class LogReportController extends UiControllerBase_1.UiControllerBase
     }
     static LogReport(e)
     {
-        "" === e.event_id && Log_1.Log.CheckError() && Log_1.Log.Error("LogReport", 30, "event_id 不能为空", ["logData", e]), LogReportController.zba(e), ThinkingAnalyticsReporter_1.ThinkingAnalyticsReporter.Report("c" + e.event_id, Json_1.Json.Stringify(e) ?? "")
+        "" === e.event_id && Log_1.Log.CheckError() && Log_1.Log.Error("LogReport", 31, "event_id 不能为空", ["logData", e]), LogReportController.zba(e), ThinkingAnalyticsReporter_1.ThinkingAnalyticsReporter.Report("c" + e.event_id, Json_1.Json.Stringify(e) ?? "")
     }
     static UnitLogReport(e)
     {
@@ -51,6 +51,6 @@ LogReportController.Yba = e =>
     var o;
     r = [];
     for (const t of ModelManager_1.ModelManager.LogReportModel.GetAllTimerAssemblyLogData()) 0 === t.SendTimePeriod || (t.SendTimeAccumulate += e, t.SendTimeAccumulate < t.SendTimePeriod) || (t.SendTimeAccumulate = 0, t.CheckIsSend() && (r.push(t.AssemblyId); o = t.AssemblyLogData, LogReportController.zba(o), ThinkingAnalyticsReporter_1.ThinkingAnalyticsReporter.Report("c" + o.event_id, Json_1.Json.Stringify(o) ?? ""), t.AfterSend()));
-    Log_1.Log.CheckInfo() && Log_1.Log.Info("LogReport", 37, "已发送集合日志Id", ["AssemblyIdList", r])
+    Log_1.Log.CheckInfo() && Log_1.Log.Info("LogReport", 38, "已发送集合日志Id", ["AssemblyIdList", r])
 };
 //# sourceMappingURL=LogReportController.js.map

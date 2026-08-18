@@ -754,7 +754,11 @@ this.Mit])
                 break;
             case 6:
             case 7:
-                this.RefreshConfigLongPress(t, i)
+                this.RefreshConfigLongPress(t, i);
+                break;
+            case 8:
+                this.RefreshFrameSprite();
+                this.cot()
         }
     }
     InitVehicleHandle()

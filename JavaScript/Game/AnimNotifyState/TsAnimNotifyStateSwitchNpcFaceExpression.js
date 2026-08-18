@@ -3,9 +3,9 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
-class TsAnimNotifyStateSwitchNpcFaceExpression extends UE.KuroAnimNotifyState
+const TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateSwitchNpcFaceExpression extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -15,6 +15,7 @@ class TsAnimNotifyStateSwitchNpcFaceExpression extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
+        super.Constructor();
         this.PlayExpressionHandle = 0
     }
     K2_NotifyBegin(t, e, s)

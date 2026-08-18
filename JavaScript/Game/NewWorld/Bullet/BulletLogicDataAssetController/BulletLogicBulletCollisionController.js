@@ -64,7 +64,6 @@ class BulletLogicBulletCollisionController extends BulletLogicController_1.Bulle
                     SkillId: this.a7o.BulletInitParams.SkillId,
                     SkillContextId: this.a7o.BulletInitParams.SkillContextId,
                     Source: Protocol_1.Aki.Protocol.E4s.Proto_CollisionSpawnSource,
-                    DtType: this.a7o.BulletInitParams.DtType,
                     BattleContext: this.a7o.BulletInitParams.BattleContext,
                     ParentIds: void 0
                 }, u);

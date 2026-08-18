@@ -18,7 +18,7 @@ class ComposeMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumI
     {
         this.SetSelected(!1)
     }
-    sov(e)
+    zov(e)
     {
         var o = e.ConfigId;
         let r = 0;
@@ -61,7 +61,7 @@ class ComposeMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScrollMediumI
         {
             ItemConfigId: n,
             IsEnable: s
-        } = this.sov(e);
+        } = this.zov(e);
         l = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(n);
         l && (t = e.IsLimitForever; a = {
             IsLimitTimeItem: (a = 0 < e.TotalMakeCountInLimitTime) && t,

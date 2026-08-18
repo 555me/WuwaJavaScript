@@ -16,15 +16,15 @@ class WeekCardViewModel
 {
     constructor(e)
     {
-        this.w60 = e
+        this._80 = e
     }
-    Oov()
+    Pnv()
     {
         return ActivityManager_1.ActivityManager.GetActivityController(Protocol_1.Aki.Protocol.uks.Proto_NewPlayerSupportActivityV2)
     }
-    b60()
+    u80()
     {
-        var e = ConfigManager_1.ConfigManager.WeekCardConfig.GetConfigListByKind(this.w60);
+        var e = ConfigManager_1.ConfigManager.WeekCardConfig.GetConfigListByKind(this._80);
         if (0 === e.length) return 0;
         if (1 === e.length) return e[0].Id;
         const r = TimeUtil_1.TimeUtil.GetServerTime();
@@ -37,26 +37,26 @@ class WeekCardViewModel
     }
     GetTargetWeekCardId()
     {
-        return this.b60()
+        return this.u80()
     }
     GetTargetCard()
     {
-        var e = this.b60();
+        var e = this.u80();
         if (0 !== e) return ModelManager_1.ModelManager.WeekCardModel.GetById(e)
     }
-    P60()
+    c80()
     {
-        var e = this.b60();
+        var e = this.u80();
         if (0 !== e)
         {
             e = ConfigManager_1.ConfigManager.WeekCardConfig.GetConfig(e);
             if (e) return ModelManager_1.ModelManager.PayGiftModel.GetPayGiftDataById(e.PayGiftId)
         }
     }
-    A60()
+    d80()
     {
         var e;
-        r = this.P60();
+        r = this.c80();
         return !!r && (e = TimeUtil_1.TimeUtil.GetServerTime()) >= r.BeginTime && r.EndTime > e
     }
     IsBuy()
@@ -65,7 +65,7 @@ class WeekCardViewModel
     }
     IsBuyOpen()
     {
-        return this.A60()
+        return this.d80()
     }
     IsInRewardStage()
     {
@@ -73,12 +73,12 @@ class WeekCardViewModel
     }
     IsKindOpen()
     {
-        return this.IsBuy() ? this.IsInRewardStage() : this.A60()
+        return this.IsBuy() ? this.IsInRewardStage() : this.d80()
     }
     GetCountDownLeftSec()
     {
         var e = this.GetTargetCard();
-        return e?.GetHasBuyWeekCard() ? TimeUtil_1.TimeUtil.SetTimeSecond(e.EndTimeStamp) - TimeUtil_1.TimeUtil.GetServerTime() : 1 === this.w60 ? (e = this.Oov()?.ActivityData) ? e.GetDisplayRemainEndTime() - TimeUtil_1.TimeUtil.GetServerTime() : 0 : (e = this.P60()) ? e.EndTime - TimeUtil_1.TimeUtil.GetServerTime() : 0
+        return e?.GetHasBuyWeekCard() ? TimeUtil_1.TimeUtil.SetTimeSecond(e.EndTimeStamp) - TimeUtil_1.TimeUtil.GetServerTime() : 1 === this._80 ? (e = this.Pnv()?.ActivityData) ? e.GetDisplayRemainEndTime() - TimeUtil_1.TimeUtil.GetServerTime() : 0 : (e = this.c80()) ? e.EndTime - TimeUtil_1.TimeUtil.GetServerTime() : 0
     }
     GetCountDownTextKey()
     {
@@ -113,7 +113,7 @@ class WeekCardViewModel
     }
     GetSendCostItemData()
     {
-        var e = this.P60();
+        var e = this.c80();
         if (e)
         {
             var r = ActivityControllerHolder_1.ActivityControllerHolder.TotalTopUpController;
@@ -138,7 +138,7 @@ class WeekCardViewModel
     }
     GetPrice()
     {
-        return (this.P60()?.GetPayShopGoods())?.GetDirectPriceText() ?? ""
+        return (this.c80()?.GetPayShopGoods())?.GetDirectPriceText() ?? ""
     }
     GetBuyButtonText()
     {
@@ -146,7 +146,7 @@ class WeekCardViewModel
     }
     GetTitleTextKey()
     {
-        var e = this.b60();
+        var e = this.u80();
         if (0 !== e)
         {
             e = ConfigManager_1.ConfigManager.WeekCardConfig.GetConfig(e)?.Title;
@@ -155,7 +155,7 @@ class WeekCardViewModel
     }
     GetDiscountTexturePath()
     {
-        var e = this.b60();
+        var e = this.u80();
         if (0 !== e)
         {
             e = ConfigManager_1.ConfigManager.WeekCardConfig.GetConfig(e)?.DiscountTexture;
@@ -164,7 +164,7 @@ class WeekCardViewModel
     }
     GetHelpGroupId()
     {
-        var e = this.b60();
+        var e = this.u80();
         if (0 !== e) return ConfigManager_1.ConfigManager.WeekCardConfig.GetConfig(e)?.HelpGroupId
     }
     GetRedDotState()
@@ -173,24 +173,24 @@ class WeekCardViewModel
     }
     GetPayGiftId()
     {
-        return this.P60()?.Id
+        return this.c80()?.Id
     }
     GetPayShopGoodsId()
     {
-        return this.P60()?.GetPayShopGoods()?.GetGoodsId()
+        return this.c80()?.GetPayShopGoods()?.GetGoodsId()
     }
     async RequestInfo()
     {
-        var e = this.b60();
+        var e = this.u80();
         return 0 !== e && ControllerHolder_1.ControllerHolder.WeekCardController.RequestWeekCardInfo(e)
     }
     OnBuy()
     {
-        var e = this.b60();
+        var e = this.u80();
         r = 0 === e ? void 0 : ConfigManager_1.ConfigManager.WeekCardConfig.GetConfig(e);
         t = this.GetPayGiftId();
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[周卡] VM.OnBuy", ["Kind";
-this.w60], ["TargetWeekCardId", e], ["ConfigPayGiftId", r?.PayGiftId ?? -1], ["ResolvedGiftId", t ?? -1]), void 0 !== t && ControllerHolder_1.ControllerHolder.PayGiftController.SdkPay(t)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 96, "[周卡] VM.OnBuy", ["Kind";
+this._80], ["TargetWeekCardId", e], ["ConfigPayGiftId", r?.PayGiftId ?? -1], ["ResolvedGiftId", t ?? -1]), void 0 !== t && ControllerHolder_1.ControllerHolder.PayGiftController.SdkPay(t)
     }
     async OnReceiveReward(e)
     {
@@ -198,7 +198,7 @@ this.w60], ["TargetWeekCardId", e], ["ConfigPayGiftId", r?.PayGiftId ?? -1], ["R
     }
     OnAfterShow()
     {
-        (this.P60()?.GetPayShopGoods())?.SaveRemindState(TimeUtil_1.TimeUtil.GetServerTime())
+        (this.c80()?.GetPayShopGoods())?.SaveRemindState(TimeUtil_1.TimeUtil.GetServerTime())
     }
 }
 exports.WeekCardViewModel = WeekCardViewModel;

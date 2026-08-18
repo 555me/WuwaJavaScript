@@ -24,7 +24,7 @@ LguiEventSystemManager_1 = require("../../../../Ui/LguiEventSystem/LguiEventSyst
 UiLayer_1 = require("../../../../Ui/UiLayer");
 UiManager_1 = require("../../../../Ui/UiManager");
 CalabashController_1 = require("../../../Calabash/CalabashController");
-CommonDropDown_1 = require("../../../Common/DropDown/CommonDropDown");
+MultiSelectDropDown_1 = require("../../../Common/DropDown/MultiSelectDropDown");
 FilterEntrance_1 = require("../../../Common/FilterSort/Filter/View/FilterEntrance");
 SortEntrance_1 = require("../../../Common/FilterSort/Sort/View/SortEntrance");
 LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
@@ -41,7 +41,8 @@ CostTabItem_1 = require("./CostTabItem");
 VisionDetailComponent_1 = require("./VisionDetailComponent");
 VisionEquipmentDragItem_1 = require("./VisionEquipmentDragItem");
 VisionEquipmentDropDownItem_1 = require("./VisionEquipmentDropDownItem");
-VisionEquipmentDropDownTitleItem_1 = require("./VisionEquipmentDropDownTitleItem");
+VisionEquipmentMultiSelectDropDownTitleItem_1 = require("./VisionEquipmentMultiSelectDropDownTitleItem");
+VisionEquipmentRecommendFetterGroupView_1 = require("./VisionEquipmentRecommendFetterGroupView");
 VisionEquipmentRecommendItem_1 = require("./VisionEquipmentRecommendItem");
 VisionIntensifyView_1 = require("./VisionIntensifyView");
 VisionMediumItemGrid_1 = require("./VisionMediumItemGrid");
@@ -91,13 +92,13 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase
         this.Y9i = 0;
         this.J9i = 0;
         this.z9i = 0;
-        this.Z9i = 0;
         this.e7i = void 0;
         this.O5t = 0;
         this.t7i = new Array;
-        this.h8e = void 0;
+        this.L5v = void 0;
         this.i7i = new Array;
         this.uZf = new Map;
+        this.w5v = !1;
         this.Ife = !1;
         this.H8i = !1;
         this.o7i = !1;
@@ -108,26 +109,42 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase
         this.Ko_ = void 0;
         this.cGd = 0;
         this.xQu = void 0;
+        this.b5v = void 0;
         this.JTt = i =>
         {
             "ContrastSwitch" === i && this.GetItem(11).SetUIActive(this.o7i)
         };
         this.Vcm = () =>
         {
-            this.Z9i = 0;
             this.vpt?.TryClearData();
-            this.h8e.GetSelectedIndex() !== this.Z9i && this.h8e.SetSelectedIndex(this.Z9i)
+            this.L5v.SetSelectedIndices([0]);
+            this.P5v()
+        };
+        this.A5v = (i, t) =>
+        {
+            this.vpt?.TryClearData(), t ? (t = i.map(i => this.i7i.indexOf(i)).filter(i => 0 < i); this.L5v.SetSelectedIndices(0 < t.length ? t : [0])) : this.L5v.SetSelectedIndices([0]);
+            this.a7i();
+            this.P5v()
         };
         this.$o_ = () =>
         {
-            var i;
-            this.Ife && ((i = ModelManager_1.ModelManager.VisionRecommendModel.CurrentMainPhantom) && (this.Z9i = this.i7i.indexOf(i.FetterGroupId), -1 === this.Z9i && (this.Z9i = 0); this.OnClickVisionAndRefreshVisionView(0); this.vpt.SelectSingleById(i.MonsterId); this.h8e.GetSelectedIndex() !== this.Z9i) ? this.h8e.SetSelectedIndex(this.Z9i) : this.a7i())
+            var i, t;
+            this.Ife && ((i = ModelManager_1.ModelManager.VisionRecommendModel.CurrentMainPhantom) && (0 < (t = this.i7i.indexOf(i.FetterGroupId)) ? this.L5v.SetSelectedIndices([t]) : this.L5v.SetSelectedIndices([0]); this.OnClickVisionAndRefreshVisionView(0); this.vpt.SelectSingleById(i.MonsterId)); this.a7i());
+            this.b5v?.Refresh(this.Ko_.CurrentPlanInfo.BuildFetterList());
+            this.P5v()
         };
-        this.C8e = i =>
+        this.U5v = (i, t) =>
         {
-            var t;
-            this.Z9i = i;
-            this.Ife && (this.a7i(); i = ModelManager_1.ModelManager.VisionRecommendModel.CurrentMainPhantom) && (t = this.i7i[this.Z9i], i.FetterGroupId !== t) && this.Ko_.ClearSelectMainPhantom(!1)
+            if (this.w5v = !0; 0 === i && t)
+                for (const s of this.L5v.GetSelectedIndices()) 0 !== s && this.L5v.ToggleItem(s, !1);
+            else 0 !== i && t && this.L5v.GetSelectedIndices().has(0) && this.L5v.ToggleItem(0, !1);
+            0 === this.L5v.GetSelectedIndices().size && this.L5v.ToggleItem(0, !0)
+        };
+        this.D5v = i =>
+        {
+            var t, s;
+            this.Ife && this.w5v && (this.w5v = !1; this.a7i(); t = ModelManager_1.ModelManager.VisionRecommendModel.CurrentMainPhantom) && 0 < (s = this.x5v()).length && !s.includes(t.FetterGroupId) && this.Ko_.ClearSelectMainPhantom(!1);
+            this.P5v()
         };
         this.g8e = i =>
         {
@@ -138,7 +155,7 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase
             i = new VisionEquipmentDropDownItem_1.VisionEquipmentDropDownItem(i);
             return i.SetRoleId(this.dFe), i
         };
-        this.c8e = i => new VisionEquipmentDropDownTitleItem_1.VisionEquipmentDropDownTitleItem(i);
+        this.c8e = i => new VisionEquipmentMultiSelectDropDownTitleItem_1.VisionEquipmentMultiSelectDropDownTitleItem(i);
         this.fqe = (i, t) =>
         {
             i = new CostTabItem_1.CostTabItem(i);
@@ -435,7 +452,7 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIText], [6, UE.UILoopScrollViewComponent], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UIItem], [16, UE.UIItem], [15, UE.UIItem], [17, UE.UIVerticalLayout], [18, UE.UIItem], [19, UE.UISprite], [20, UE.UIItem], [21, UE.UIExtendToggle], [22, UE.UIItem], [23, UE.UIItem], [24, UE.UIItem], [25, UE.UIItem], [26, UE.UIItem], [27, UE.UIButtonComponent], [28, UE.UIItem], [29, UE.UIButtonComponent], [30, UE.UIText], [31, UE.UIItem], [32, UE.UIButtonComponent], [33, UE.UIItem], [34, UE.UIExtendToggle], [35, UE.UIItem]];
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIText], [6, UE.UILoopScrollViewComponent], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UIItem], [16, UE.UIItem], [15, UE.UIItem], [17, UE.UIVerticalLayout], [18, UE.UIItem], [19, UE.UISprite], [20, UE.UIItem], [21, UE.UIExtendToggle], [22, UE.UIItem], [23, UE.UIItem], [24, UE.UIItem], [25, UE.UIItem], [26, UE.UIItem], [27, UE.UIButtonComponent], [28, UE.UIItem], [29, UE.UIButtonComponent], [30, UE.UIText], [31, UE.UIItem], [32, UE.UIButtonComponent], [33, UE.UIItem], [34, UE.UIExtendToggle], [35, UE.UIItem], [37, UE.UIItem]];
         this.BtnBindInfo = [[21;
 this.h7i], [27;
 this.Cpt], [29;
@@ -498,14 +515,29 @@ this.Hl_]]
     {
         this.Gsa <= 0 || (ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(this.Gsa) ? ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(this.Gsa) && (this._7i(this.Gsa); this.tHi?.Model) && PhantomBattleController_1.PhantomBattleController.SetMeshTransform(this.tHi) : this.B9i = void 0)
     }
+    P5v()
+    {
+        var i;
+        this.Ko_ && (i = this.x5v(); this.Ko_.RefreshSelectAllToggleState(i))
+    }
     async OnBeforeStartAsync()
     {
         var i = this.OpenParam;
-        i = (this.dFe = i.RoleId; this.cGd = i.SelectIndex, i.Source && (this.D_C = i.Source); this.q9i = new VisionDetailComponent_1.VisionDetailComponent(this.GetItem(10)), await this.q9i.Init(); this.G9i = new VisionDetailComponent_1.VisionDetailComponent(this.GetItem(11)), await this.G9i.Init(), await this.hHi(); this.Ko_ = new VisionEquipmentRecommendItem_1.VisionEquipmentRecommendItem; this.GetItem(33));
-        await this.Ko_.CreateByActorAsync(i.GetOwner());
+        this.dFe = i.RoleId;
+        this.cGd = i.SelectIndex, i.Source && (this.D_C = i.Source);
+        this.q9i = new VisionDetailComponent_1.VisionDetailComponent(this.GetItem(10));
+        this.G9i = new VisionDetailComponent_1.VisionDetailComponent(this.GetItem(11));
+        this.Ko_ = new VisionEquipmentRecommendItem_1.VisionEquipmentRecommendItem;
         this.Ko_.BindOnChangeAttrCallBack(this.$o_);
         this.Ko_.OnDeselectMainPhantomCallback = this.Vcm;
-        this.h8e = new CommonDropDown_1.CommonDropDown(this.GetItem(22); this.m8e; this.c8e), await this.h8e.Init()
+        this.Ko_.OnSelectAllCallback = this.A5v;
+        this.L5v = new MultiSelectDropDown_1.MultiSelectDropDown(this.GetItem(22); this.m8e; this.c8e);
+        this.b5v = new VisionEquipmentRecommendFetterGroupView_1.VisionEquipmentRecommendFetterGroupView, await Promise.all([this.q9i.Init();
+this.G9i.Init();
+this.hHi();
+this.Ko_.CreateByActorAsync(this.GetItem(33).GetOwner());
+this.L5v.Init();
+this.b5v.CreateThenShowByActorAsync(this.GetItem(37).GetOwner())])
     }
     oHi()
     {
@@ -567,9 +599,22 @@ this.Hl_]]
             return i && !e ? -1 : !i && e ? 1 : i && e ? (i = i.GetUsage(); e.GetUsage() - i) : this.uZf.get(s) - this.uZf.get(t)
         });
         this.i7i.unshift(0);
-        this.h8e.SetOnSelectCall(this.C8e);
-        this.h8e.SetShowType(0);
-        this.h8e.InitScroll(this.i7i; this.g8e; this.Z9i)
+        this.L5v.SetOnCloseCall(this.D5v);
+        this.L5v.SetOnItemToggleCall(this.U5v);
+        this.L5v.SetShowType(0);
+        this.L5v.InitScroll(this.i7i; this.g8e, [0])
+    }
+    x5v()
+    {
+        var i = this.L5v?.GetSelectedIndices();
+        if (!i || i.has(0) || 0 === i.size) return [];
+        var t = [];
+        for (const e of i)
+        {
+            var s = this.i7i[e];
+            0 < s && t.push(s)
+        }
+        return t
     }
     sHi()
     {
@@ -814,7 +859,7 @@ this.Hl_]]
         var i;
         ModelManager_1.ModelManager.PhantomBattleModel?.AddNeedCameraFocusMethodDisableViewCount(), UiSceneUtils_1.UiSceneUtils.SetSceneFloorReflection(!0, !0), 0 < this.N9i && !UiSceneManager_1.UiSceneManager.HasVisionSkeletalHandle() && (i = this.N9i; this.N9i = 0; this._7i(i, !1)), ModelManager_1.ModelManager.PhantomBattleModel.ClearCurrentDragIndex();
         this.U7i(this.B9i);
-        this.C7i(), ModelManager_1.ModelManager.PhantomBattleModel.GetVisionLevelUpTag() ? (this.a7i(), ModelManager_1.ModelManager.PhantomBattleModel.ClearVisionLevelUp()) : 0 < ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectFetterGroupId ? (this.Z9i = this.i7i.indexOf(ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectFetterGroupId); ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectFetterGroupId = 0; this.h8e.SetSelectedIndex(this.Z9i)) : this.a7i();
+        this.C7i(), ModelManager_1.ModelManager.PhantomBattleModel.GetVisionLevelUpTag() ? (this.a7i(), ModelManager_1.ModelManager.PhantomBattleModel.ClearVisionLevelUp()) : (0 < ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectFetterGroupId && (i = this.i7i.indexOf(ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectFetterGroupId), (ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectFetterGroupId = 0) < i ? this.L5v.SetSelectedIndices([i]) : this.L5v.SetSelectedIndices([0])); this.a7i());
         this.K7i();
         this.MHi();
         this.uHi();
@@ -827,18 +872,29 @@ this.Hl_]]
     }
     a7i()
     {
-        var i = this.i7i[this.Z9i];
-        i = ModelManager_1.ModelManager.PhantomBattleModel.GetVisionSortUseDataList(i; this.O5t);
-        t = (this.vpt.UpdateDataWithConfig(this.Z6i, 3, i; this.dFe.toString(); this.dFe); this.vpt.GetUniqueIdByGroupId(this.Z6i));
-        t = (this.Mpt.SetFilterUniqueId(t); this.Mpt.UpdateDataWithConfig(this.Z6i, 3, i; this.dFe.toString(); this.dFe); this.Mpt.GetUniqueIdByGroupId(this.Z6i));
-        this.vpt.SetSortUniqueId(t)
+        var i = this.L5v?.GetSelectedIndices();
+        let t = void 0;
+        if (!i || i.has(0) || 0 === i.size) t = ModelManager_1.ModelManager.PhantomBattleModel.GetVisionSortUseDataList(0; this.O5t);
+        else
+        {
+            var s = new Set;
+            for (const e of i) s.add(this.i7i[e]);
+            t = ModelManager_1.ModelManager.PhantomBattleModel.GetVisionSortUseDataListByMultiGroup(s; this.O5t)
+        }
+        this.vpt.UpdateDataWithConfig(this.Z6i, 3, t; this.dFe.toString(); this.dFe);
+        i = this.vpt.GetUniqueIdByGroupId(this.Z6i);
+        this.Mpt.SetFilterUniqueId(i);
+        this.Mpt.UpdateDataWithConfig(this.Z6i, 3, t; this.dFe.toString(); this.dFe);
+        i = this.Mpt.GetUniqueIdByGroupId(this.Z6i);
+        this.vpt.SetSortUniqueId(i)
     }
     OnAfterShow()
     {
         this.X9i.forEach(i =>
         {
             i.SetScrollViewItem(this.GetLoopScrollViewComponent(6).RootUIComp)
-        })
+        });
+        this.n7i || (this.n7i = !0; this._7i(this.B9i?.GetUniqueId() ?? 0))
     }
     OnAfterHide()
     {
@@ -917,7 +973,7 @@ this.Hl_]]
         {
             i.ResetPosition()
         });
-        this.GetItem(15).SetRaycastTarget(!1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 27, "this.GetItem(EComponent.DragPanel)!.SetRaycastTar")
+        this.GetItem(15).SetRaycastTarget(!1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 28, "this.GetItem(EComponent.DragPanel)!.SetRaycastTar")
     }
     X7i(i, t)
     {
@@ -956,7 +1012,8 @@ this.Hl_]]
         this.C7i();
         this.q7i();
         this.gHi();
-        this.I7i()
+        this.I7i();
+        this.P5v()
     }
     J7i()
     {
@@ -999,7 +1056,7 @@ this.Hl_]]
         this.J7i();
         this.W7i();
         this.e7i.Destroy();
-        this.h8e?.Destroy();
+        this.L5v?.Destroy();
         this.XUC(!1)
     }
     C_m()

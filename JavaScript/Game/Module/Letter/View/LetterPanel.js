@@ -16,34 +16,34 @@ class LetterPanel extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.BC0 = [];
-        this.kC0 = new Set;
-        this.qC0 = [];
-        this.GC0 = new Set;
-        this.OC0 = void 0;
-        this.FC0 = void 0;
-        this.NC0 = void 0;
-        this.VC0 = void 0;
-        this.HC0 = void 0;
-        this.jC0 = !1;
-        this.$C0 = void 0;
-        this.gIv = void 0;
-        this.fIv = !1;
-        this.WC0 = () => new LetterContentItem_1.LetterContentItem;
+        this.VC0 = [];
+        this.HC0 = new Set;
+        this.jC0 = [];
+        this.$C0 = new Set;
+        this.WC0 = void 0;
+        this.KC0 = void 0;
+        this.QC0 = void 0;
+        this.XC0 = void 0;
+        this.YC0 = void 0;
+        this.zC0 = !1;
+        this.JC0 = void 0;
+        this.ukv = void 0;
+        this.ckv = !1;
+        this.ZC0 = () => new LetterContentItem_1.LetterContentItem;
         this.QOe = () =>
         {
             var t;
-            this.jC0 ? this.jC0 = !1 : this.NC0?.IsInProtectTime() ? this.KC0() : 0 < (this.FC0?.Options?.length ?? 0) ? (this.QC0(this.FC0); this.KC0()) : (t = this.$x0(this.FC0)) ? (this.NC0?.ForceComplete(); this.YC0(t)) : (this.NC0?.ForceComplete(); this.CIv(); this.KC0())
+            this.zC0 ? this.zC0 = !1 : this.QC0?.IsInProtectTime() ? this.ep0() : 0 < (this.KC0?.Options?.length ?? 0) ? (this.tp0(this.KC0); this.ep0()) : (t = this.RB0(this.KC0)) ? (this.QC0?.ForceComplete(); this.rp0(t)) : (this.QC0?.ForceComplete(); this.dkv(); this.ep0())
         };
-        this.zC0 = t =>
+        this.op0 = t =>
         {
-            this.jC0 = !1
+            this.zC0 = !1
         };
-        this.JC0 = t =>
+        this.np0 = t =>
         {
-            this.jC0 = !0
+            this.zC0 = !0
         };
-        this.ZC0 = t =>
+        this.sp0 = t =>
         {}
     }
     OnRegisterComponent()
@@ -56,25 +56,25 @@ this.QOe]]
     {
         var t = this.GetScrollViewWithScrollbar(0);
         i = this.GetItem(1);
-        t && i ? (this.OC0 = new GenericScrollViewNew_1.GenericScrollViewNew(t; this.WC0; i.GetOwner(), !1); this.ep0(); this.KC0()) : Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 7, "[LetterPanel] 信件文本滚动区组件缺失")
+        t && i ? (this.WC0 = new GenericScrollViewNew_1.GenericScrollViewNew(t; this.ZC0; i.GetOwner(), !1); this.ap0(); this.ep0()) : Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 7, "[LetterPanel] 信件文本滚动区组件缺失")
     }
     OnBeforeDestroy()
     {
-        this.tp0();
-        this.ip0();
-        this.kC0.clear();
-        this.GC0.clear();
-        this.qC0.length = 0;
-        this.NC0 = void 0;
-        this.FC0 = void 0
+        this.hp0();
+        this.lp0();
+        this.HC0.clear();
+        this.$C0.clear();
+        this.jC0.length = 0;
+        this.QC0 = void 0;
+        this.KC0 = void 0
     }
     SetOnCurrentTalkChanged(t)
     {
-        this.$C0 = t
+        this.JC0 = t
     }
     SetOnLastShowTalkFinished(t)
     {
-        this.gIv = t
+        this.ukv = t
     }
     SetNextButtonVisible(t)
     {
@@ -86,52 +86,52 @@ this.QOe]]
     }
     Initialize(t)
     {
-        this.rp0(t.LetterStyle);
-        this.BC0 = this.op0(t);
-        this.qC0.length = 0;
-        this.GC0.clear();
-        this.FC0 = void 0;
-        this.NC0 = void 0;
-        this.fIv = !1;
-        this.OC0?.RefreshByData(this.qC0), 0 < this.BC0.length ? this.YC0(this.BC0[0]) : this.QC0(void 0)
+        this._p0(t.LetterStyle);
+        this.VC0 = this.up0(t);
+        this.jC0.length = 0;
+        this.$C0.clear();
+        this.KC0 = void 0;
+        this.QC0 = void 0;
+        this.ckv = !1;
+        this.WC0?.RefreshByData(this.jC0), 0 < this.VC0.length ? this.rp0(this.VC0[0]) : this.tp0(void 0)
     }
     RevealTalkById(i)
     {
-        var t = this.BC0.find(t => t.Id === i);
-        return t ? (this.YC0(t), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[LetterPanel] JumpTalk目标不存在", ["TalkId", i]), !1)
+        var t = this.VC0.find(t => t.Id === i);
+        return t ? (this.rp0(t), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[LetterPanel] JumpTalk目标不存在", ["TalkId", i]), !1)
     }
     ShowReadOnly(t, i)
     {
-        this.ip0();
+        this.lp0();
         this.GetItem(5)?.SetUIActive(!1);
         this.GetItem(6)?.SetUIActive(!1);
-        this.GetButton(4)?.RootUIComp.SetUIActive(!1), void 0 !== i && this.rp0(i);
-        this.BC0 = t.slice();
-        this.qC0.length = 0;
-        this.GC0.clear();
-        this.kC0.clear();
-        for (const s of t) this.qC0.push(s);
-        this.GC0.add(s.Id);
-        this.FC0 = void 0;
-        this.NC0 = void 0;
-        this.OC0?.RefreshByData(this.qC0, () =>
+        this.GetButton(4)?.RootUIComp.SetUIActive(!1), void 0 !== i && this._p0(i);
+        this.VC0 = t.slice();
+        this.jC0.length = 0;
+        this.$C0.clear();
+        this.HC0.clear();
+        for (const s of t) this.jC0.push(s);
+        this.$C0.add(s.Id);
+        this.KC0 = void 0;
+        this.QC0 = void 0;
+        this.WC0?.RefreshByData(this.jC0, () =>
         {
-            this.Vmv()
+            this.jSv()
         })
     }
-    Vmv()
+    jSv()
     {
-        var t = this.OC0?.GetScrollItemList();
+        var t = this.WC0?.GetScrollItemList();
         if (t)
             for (const i of t) i.ForceComplete()
     }
     GetCurrentTalkItem()
     {
-        return this.FC0
+        return this.KC0
     }
     IsLastShowTalkCompleted()
     {
-        return !!this.FC0 && !(0 < (this.FC0.Options?.length ?? 0) || !this.Wx0(this.FC0) && this.$x0(this.FC0))
+        return !!this.KC0 && !(0 < (this.KC0.Options?.length ?? 0) || !this.LB0(this.KC0) && this.RB0(this.KC0))
     }
     IsAllShowTalkExhausted()
     {
@@ -139,13 +139,13 @@ this.QOe]]
     }
     SkipToFinish()
     {
-        var t = 2 * this.BC0.length + 4;
+        var t = 2 * this.VC0.length + 4;
         let i = 0;
         for (; i++ < t;)
         {
-            var s = this.FC0;
+            var s = this.KC0;
             if (!s) break;
-            if (this.NC0?.ForceComplete(); this.Wx0(s)) break;
+            if (this.QC0?.ForceComplete(); this.LB0(s)) break;
             var e = s.Options ?? [];
             if (0 < e.length)
             {
@@ -155,105 +155,105 @@ this.QOe]]
                 if (this.RevealTalkById(e.TalkId)) continue;
                 break
             }
-            e = this.$x0(s);
+            e = this.RB0(s);
             if (!e) break;
-            this.YC0(e)
+            this.rp0(e)
         }
-        this.NC0?.ForceComplete()
+        this.QC0?.ForceComplete()
     }
-    rp0(t)
+    _p0(t)
     {
         this.GetItem(2)?.SetUIActive(0 === t);
         this.GetItem(3)?.SetUIActive(1 === t)
     }
-    op0(t)
+    up0(t)
     {
         t = ConfigManager_1.ConfigManager.FlowConfig.GetFlowStateActions(t.FlowListName, t.FlowId, t.StateId);
-        if (this.kC0.clear(), !t) return [];
+        if (this.HC0.clear(), !t) return [];
         let i = void 0;
         for (const s of t) "ShowTalk" === s.Name && (i = s.Params);
         if (!i) return [];
         t = i.TalkItems ?? [];
-        for (const e of t) this.kC0.add(e.Id);
+        for (const e of t) this.HC0.add(e.Id);
         return t
     }
-    YC0(t)
+    rp0(t)
     {
-        this.OC0 && (this.FC0 = t; this.NC0 = void 0; this.QC0(t); this.KC0(); this.GC0.has(t.Id) ? this.np0(t.Id) : (this.qC0.push(t); this.GC0.add(t.Id); this.OC0.RefreshByData(this.qC0, () =>
+        this.WC0 && (this.KC0 = t; this.QC0 = void 0; this.tp0(t); this.ep0(); this.$C0.has(t.Id) ? this.cp0(t.Id) : (this.jC0.push(t); this.$C0.add(t.Id); this.WC0.RefreshByData(this.jC0, () =>
         {
-            this.np0(t.Id)
+            this.cp0(t.Id)
         })))
     }
-    np0(t)
+    cp0(t)
     {
-        this.OC0 && this.FC0?.Id === t && (this.NC0 = this.OC0.GetScrollItemByKey(t); this.pIv(); this.KC0(); t = this.OC0.GetItemByKey(t)) && this.OC0.LateScrollTo(t)
+        this.WC0 && this.KC0?.Id === t && (this.QC0 = this.WC0.GetScrollItemByKey(t); this.mkv(); this.ep0(); t = this.WC0.GetItemByKey(t)) && this.WC0.LateScrollTo(t)
     }
-    pIv()
+    mkv()
     {
-        if (!this.fIv && this.IsLastShowTalkCompleted())
+        if (!this.ckv && this.IsLastShowTalkCompleted())
         {
-            const t = this.NC0;
+            const t = this.QC0;
             t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[WL-Finish] Panel.BindLastFinishedIfNeeded 末句注册", ["TalkId";
-this.FC0?.Id]); t.SetOnFinished(() =>
+this.KC0?.Id]); t.SetOnFinished(() =>
             {
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[WL-Finish] Panel SetOnFinished callback fired", ["AlreadyFired";
-this.fIv], ["ContentItemMatch";
-this.NC0 === t]);
-                this.fIv || this.NC0 === t && (this.fIv = !0; this.gIv?.())
+this.ckv], ["ContentItemMatch";
+this.QC0 === t]);
+                this.ckv || this.QC0 === t && (this.ckv = !0; this.ukv?.())
             }))
         }
     }
-    CIv()
+    dkv()
     {
-        this.fIv || this.IsLastShowTalkCompleted() && this.NC0?.IsFinished() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[WL-Finish] Panel.TryFireLastFinished 末句兜底触发"); this.fIv = !0; this.gIv?.())
+        this.ckv || this.IsLastShowTalkCompleted() && this.QC0?.IsFinished() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 7, "[WL-Finish] Panel.TryFireLastFinished 末句兜底触发"); this.ckv = !0; this.ukv?.())
     }
-    QC0(t)
+    tp0(t)
     {
-        this.$C0?.(t)
+        this.JC0?.(t)
+    }
+    ap0()
+    {
+        var t = (this.GetButton(4)?.RootUIComp)?.GetOwner();
+        this.YC0 = t?.GetComponentByClass(UE.UIDraggableComponent.StaticClass());
+        this.YC0 && (this.YC0.OnPointerBeginDragCallBack.Bind(this.op0); this.YC0.OnPointerDragCallBack.Bind(this.np0); this.YC0.OnPointerEndDragCallBack.Bind(this.sp0))
+    }
+    hp0()
+    {
+        this.YC0 && (this.YC0.OnPointerBeginDragCallBack.Unbind(); this.YC0.OnPointerDragCallBack.Unbind(); this.YC0.OnPointerEndDragCallBack.Unbind(); this.YC0 = void 0)
     }
     ep0()
     {
-        var t = (this.GetButton(4)?.RootUIComp)?.GetOwner();
-        this.HC0 = t?.GetComponentByClass(UE.UIDraggableComponent.StaticClass());
-        this.HC0 && (this.HC0.OnPointerBeginDragCallBack.Bind(this.zC0); this.HC0.OnPointerDragCallBack.Bind(this.JC0); this.HC0.OnPointerEndDragCallBack.Bind(this.ZC0))
-    }
-    tp0()
-    {
-        this.HC0 && (this.HC0.OnPointerBeginDragCallBack.Unbind(); this.HC0.OnPointerDragCallBack.Unbind(); this.HC0.OnPointerEndDragCallBack.Unbind(); this.HC0 = void 0)
-    }
-    KC0()
-    {
         var t;
-        this.ip0(), 0 < (this.FC0?.Options?.length ?? 0) || this.IsLastShowTalkCompleted() ? (this.GetItem(6)?.SetUIActive(!1); this.GetItem(5)?.SetUIActive(!1)) : (t = this.NC0?.IsInProtectTime() ?? !1; this.GetItem(6)?.SetUIActive(!t); this.GetItem(5)?.SetUIActive(t), t && 0 < (t = this.NC0?.GetProtectRemainingMs() ?? 0) && (t = Math.min(TimerSystem_1.MAX_TIME, Math.max(TimerSystem_1.MIN_TIME, t)); this.VC0 = TimerSystem_1.GameplayTimerSystem.Delay(() =>
+        this.lp0(), 0 < (this.KC0?.Options?.length ?? 0) || this.IsLastShowTalkCompleted() ? (this.GetItem(6)?.SetUIActive(!1); this.GetItem(5)?.SetUIActive(!1)) : (t = this.QC0?.IsInProtectTime() ?? !1; this.GetItem(6)?.SetUIActive(!t); this.GetItem(5)?.SetUIActive(t), t && 0 < (t = this.QC0?.GetProtectRemainingMs() ?? 0) && (t = Math.min(TimerSystem_1.MAX_TIME, Math.max(TimerSystem_1.MIN_TIME, t)); this.XC0 = TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
-            this.VC0 = void 0;
-            this.KC0()
+            this.XC0 = void 0;
+            this.ep0()
         }, t)))
     }
-    ip0()
+    lp0()
     {
-        this.VC0 && (TimerSystem_1.GameplayTimerSystem.Remove(this.VC0); this.VC0 = void 0)
+        this.XC0 && (TimerSystem_1.GameplayTimerSystem.Remove(this.XC0); this.XC0 = void 0)
     }
-    XC0(i)
+    ip0(i)
     {
         var t;
-        return i ? (t = this.BC0.findIndex(t => t.Id === i.Id)) < 0 || t >= this.BC0.length - 1 ? void 0 : this.BC0[t + 1] : this.BC0[0]
+        return i ? (t = this.VC0.findIndex(t => t.Id === i.Id)) < 0 || t >= this.VC0.length - 1 ? void 0 : this.VC0[t + 1] : this.VC0[0]
     }
-    $x0(t)
+    RB0(t)
     {
-        if (t && !this.Wx0(t))
+        if (t && !this.LB0(t))
         {
             var i = t.Actions?.find(t => "JumpTalk" === t.Name);
             if (i)
             {
                 const s = i.Params;
-                i = this.BC0.find(t => t.Id === s.TalkId);
+                i = this.VC0.find(t => t.Id === s.TalkId);
                 return i ? i : void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 7, "[LetterPanel] JumpTalk目标不存在", ["TalkId", s.TalkId]))
             }
-            return this.XC0(t)
+            return this.ip0(t)
         }
     }
-    Wx0(t)
+    LB0(t)
     {
         return t?.Actions?.some(t => "FinishTalk" === t.Name) ?? !1
     }

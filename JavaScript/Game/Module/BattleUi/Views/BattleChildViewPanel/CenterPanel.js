@@ -50,7 +50,7 @@ class CenterPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         this.$vf = void 0;
         this.X9e = void 0;
         this.H7m = void 0;
-        this.x9p = void 0;
+        this.O9p = void 0;
         this.Ttg = () =>
         {
             this.klg()
@@ -68,7 +68,7 @@ class CenterPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         this.FJe = t =>
         {
             this.GetItem(2).SetUIActive(t);
-            this.GetItem(2).SetRaycastTarget(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("BattleUiSet", 37, "轮盘界面显隐，设置CenterPanel遮罩", ["bVisible", t])
+            this.GetItem(2).SetRaycastTarget(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("BattleUiSet", 38, "轮盘界面显隐，设置CenterPanel遮罩", ["bVisible", t])
         };
         this.VJe = (t, e, i) =>
         {
@@ -129,7 +129,7 @@ class CenterPanel extends BattleChildViewPanel_1.BattleChildViewPanel
 this.KJe();
 this.QJe();
 this.$7m();
-this.B9p();
+this.F9p();
 this.XJe()]);
         this.GetItem(2).SetUIActive(!1), Info_1.Info.IsInTouch() && this.GetItem(4).SetUIActive(!1);
         this.klg();
@@ -142,7 +142,7 @@ this.XJe()]);
         this.MJe?.OnShowBattleChildViewPanel();
         this.H7m?.OnShowBattleChildViewPanel();
         this.$ef?.OnShowBattleChildViewPanel();
-        this.x9p?.OnShowBattleChildViewPanel()
+        this.O9p?.OnShowBattleChildViewPanel()
     }
     OnHideBattleChildViewPanel()
     {
@@ -200,22 +200,22 @@ this.XJe()]);
         this.MJe?.Update(t), CenterPanel.JJe.Stop(), CenterPanel.zJe.Start();
         this.EJe.Update(), CenterPanel.zJe.Stop(), CenterPanel.ZJe.Start();
         this.eze(), CenterPanel.ZJe.Stop(), CenterPanel.W7m.Start();
-        this.H7m?.Update(t), CenterPanel.W7m.Stop(), CenterPanel.k9p.Start();
-        this.x9p?.Update(), CenterPanel.k9p.Stop()
+        this.H7m?.Update(t), CenterPanel.W7m.Stop(), CenterPanel.N9p.Start();
+        this.O9p?.Update(), CenterPanel.N9p.Stop()
     }
     Olg(t)
     {
         var e;
-        this.Blg ? (this.Blg.UpdateHookPointLocation(t.ToUeVector()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 79, "已创建钩锁点交互提示, 更新位置")) : (e = UiLayer_1.UiLayer.GetBattleViewUnit(1); this.Blg = new GrapplingHookPoint_1.GrapplingHookPoint(t, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 79, "创建钩锁点交互提示"))
+        this.Blg ? (this.Blg.UpdateHookPointLocation(t.ToUeVector()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 80, "已创建钩锁点交互提示, 更新位置")) : (e = UiLayer_1.UiLayer.GetBattleViewUnit(1); this.Blg = new GrapplingHookPoint_1.GrapplingHookPoint(t, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 80, "创建钩锁点交互提示"))
     }
     Glg()
     {
-        this.Blg && (this.Blg.Destroy(); this.Blg = void 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 79, "移除钩锁点交互提示")
+        this.Blg && (this.Blg.Destroy(); this.Blg = void 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 80, "移除钩锁点交互提示")
     }
     qlg()
     {
         var t, e;
-        this.Blg && (t = ModelManager_1.ModelManager.ExploreModel.GetActiveExploreComponent())?.Valid && (e = t.FocusTarget, t.FocusTargetLegal) && e?.Valid && e.IsMovable() && this.Blg.UpdateHookPointLocation(e.HookLocation.ToUeVector())
+        this.Blg && (t = ModelManager_1.ModelManager.ExploreModel.GetActiveExploreComponent())?.Valid && (e = t.FocusTarget, t.FocusTargetLegal) && e && e.IsMovable() && this.Blg.UpdateHookPointLocation(e.HookLocation.ToUeVector())
     }
     klg()
     {
@@ -230,7 +230,7 @@ this.XJe()]);
     eze()
     {
         var t;
-        this.Blg && ((t = ModelManager_1.ModelManager.ExploreModel.GetActiveExploreComponent())?.Valid && t.FocusTarget?.Valid ? t.FocusTargetLegal ? (this.Blg.EnableMarker(); this.Blg.AfterTick()) : this.Blg.DisableMarker() : this.Glg())
+        this.Blg && ((t = ModelManager_1.ModelManager.ExploreModel.GetActiveExploreComponent())?.Valid && t.FocusTarget ? t.FocusTargetLegal ? (this.Blg.EnableMarker(); this.Blg.AfterTick()) : this.Blg.DisableMarker() : this.Glg())
     }
     async WJe()
     {
@@ -252,9 +252,9 @@ this.XJe()]);
         var t = this.GetItem(0);
         this.H7m = await this.NewStaticChildViewAsync(t.GetOwner(), AutoPilotTrackedMarksView_1.AutoPilotTrackedMarksView)
     }
-    async B9p()
+    async F9p()
     {
-        this.x9p = await this.NewStaticChildViewAsync(this.RootItem.GetOwner(), QuickHackMarksView_1.QuickHackMarksView)
+        this.O9p = await this.NewStaticChildViewAsync(this.RootItem.GetOwner(), QuickHackMarksView_1.QuickHackMarksView)
     }
     async XJe()
     {
@@ -325,5 +325,5 @@ CenterPanel.zJe = Stats_1.Stat.Create("[BattleView]CenterPanelTick2"), CenterPan
 CenterPanel.ZJe = Stats_1.Stat.Create("[BattleView]CenterPanelTick6");
 CenterPanel.YJe = Stats_1.Stat.Create("[BattleView]CenterPanelTick9");
 CenterPanel.W7m = Stats_1.Stat.Create("[BattleView]CenterPanelTick7");
-CenterPanel.k9p = Stats_1.Stat.Create("[BattleView]CenterPanelTick8");
+CenterPanel.N9p = Stats_1.Stat.Create("[BattleView]CenterPanelTick8");
 //# sourceMappingURL=CenterPanel.js.map

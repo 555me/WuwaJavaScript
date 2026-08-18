@@ -31,7 +31,7 @@ class LevelFlowSetMotorSpeed extends LevelFlowActionBase_1.LevelFlowActionBase
                 if (t && t.VehicleEntity?.Valid)
                 {
                     var r = this.OPt;
-                    if ("Motorcycle" !== t.VehicleType) Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 72, `[SetMotorSpeed] EVehicleType${t.VehicleType}不是Motorcycle`, ["param", r]);
+                    if ("Motorcycle" !== t.VehicleType) Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 73, `[SetMotorSpeed] EVehicleType${t.VehicleType}不是Motorcycle`, ["param", r]);
                     else
                     {
                         t = t.VehicleEntity.CheckGetComponent(252);
@@ -55,7 +55,7 @@ class LevelFlowSetMotorSpeed extends LevelFlowActionBase_1.LevelFlowActionBase
                                             o = r.SpeedConfig.ChangeSpeedCurve.CustomCurve
                                     }
                                     s = UE.KuroMovementBPLibrary.KuroEaseSpeedTo(t.Actor.VehicleMovementComponent, r.SpeedConfig.TargetSpeed * CommonDefine_1.MTOCM, e, r.SpeedConfig.TransitionTime, 1, o);
-                                    0 === s && Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 72, "[SetMotorSpeed] KuroEaseSpeedTo 失败", ["param", r]);
+                                    0 === s && Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 73, "[SetMotorSpeed] KuroEaseSpeedTo 失败", ["param", r]);
                                     this.FinishExecute(0 !== s)
                                 }
                             }

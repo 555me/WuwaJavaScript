@@ -16,7 +16,7 @@ class FloroRanchCardItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         super(...arguments);
         this.nY1 = 0;
-        this.hDp = void 0;
+        this.nDp = void 0;
         this.CardType = 0;
         this.CardData = void 0;
         this.UnlockConditionText = "";
@@ -48,11 +48,11 @@ this.kqe]]
     }
     SetActivityDataType(t)
     {
-        this.hDp = t
+        this.nDp = t
     }
-    _Dp()
+    aDp()
     {
-        return ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(this.hDp ?? 0)
+        return ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(this.nDp ?? 0)
     }
     Refresh(t, i, s)
     {
@@ -64,13 +64,13 @@ this.kqe]]
         var t = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchRarity(this.CardData.GetRarity());
         e = (this.GetTexture(5)?.SetUIActive(!0); this.SetTextureShowUntilLoaded(this.CardData.GetIcon(); this.GetTexture(5)); this.SetTextureShowUntilLoaded(this.CardData.GetIcon(); this.GetTexture(18)); this.SetTextureShowUntilLoaded(t.GetRarityDetailCardBigBg(); this.GetTexture(1)); this.SetTextureShowUntilLoaded(t.GetRarityDetailCardSmallBg(); this.GetTexture(2)); this.SetTextureShowUntilLoaded(t.GetSelectTexture(); this.GetTexture(16)), t.IsGoldRarity());
         e = (this.GetTexture(20)?.SetUIActive(!1); this.GetTexture(21)?.SetUIActive(e || t.IsSpecialRarity()); this.GetTexture(1)?.SetIsGray(!1); this.GetTexture(2)?.SetIsGray(!1), ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchCurrencyConfig(3));
-        t = (this.SetTextureShowUntilLoaded(e.GetIcon(); this.GetTexture(11)); this.GetItem(17)?.SetUIActive(!1); this._Dp());
+        t = (this.SetTextureShowUntilLoaded(e.GetIcon(); this.GetTexture(11)); this.GetItem(17)?.SetUIActive(!1); this.aDp());
         this.UnlockConditionText = 0 === this.CardType ? t.GetCardConditionText(this.nY1) : t.GetToyConditionText(this.nY1);
-        this.W4p()
+        this.z4p()
     }
     RefreshPhantomCardData()
     {
-        var t = this._Dp();
+        var t = this.aDp();
         i = (this.GetItem(7)?.SetUIActive(!0); this.GetItem(10)?.SetUIActive(!0); this.CardData = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchCardData(this.nY1); this.GetText(12)?.SetText(this.CardData.GetBasicSalary().toString()), ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchRaceData(this.CardData.GetRace()));
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9); i.GetRaceName());
         this.SetTextureShowUntilLoaded(i.SmallIcon; this.GetTexture(8));
@@ -102,11 +102,11 @@ this.kqe]]
         this.GetText(13).bBestFit = !1;
         this.GetItem(17)?.SetUIActive(!0);
         this.GetTexture(5)?.SetUIActive(!1);
-        this.W4p()
+        this.z4p()
     }
-    W4p()
+    z4p()
     {
-        var t = this._Dp();
+        var t = this.aDp();
         i = ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId;
         t = t.IsSubDungeonRecommendItem(i; this.nY1; this.CardType);
         i = this.GetSprite(24);

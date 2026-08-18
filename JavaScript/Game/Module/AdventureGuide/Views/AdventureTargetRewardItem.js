@@ -14,6 +14,10 @@ class AdventureTargetRewardItem extends LoopScrollMediumItemGrid_1.LoopScrollMed
         this.GetRolePositionFunc = void 0;
         this.IsHighlightIndex = void 0
     }
+    OnStart()
+    {
+        this.SetUseFixedAsync(!0)
+    }
     OnRefresh(e, t, r)
     {
         this.SetSelected(t);

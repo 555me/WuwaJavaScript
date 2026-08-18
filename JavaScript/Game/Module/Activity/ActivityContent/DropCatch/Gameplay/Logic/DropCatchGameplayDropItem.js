@@ -39,7 +39,7 @@ class DropCatchGameplayDropItem
         this.NUe = t.InstanceId;
         this.ETt = t.ItemId;
         var i = ConfigManager_1.ConfigManager.DropCatchConfig?.GetDropCatchDropItemById(this.ETt);
-        i ? (this.ZWg = i.EffectType; this.Ist = i.MoveSpeed; this.eKg.Set(i.Size[0], i.Size[1]); this.WU.Set(t.PosX, t.PosY); this.AAe = i.Score; this.iKg = i.Energy; this.BEC = i.NiagaraType; this.sIC = i.ItemTemplate; this.Yzt || await this.SHe(), (t = this.nx.GetProxy().GetGameplayView()?.GetDropItemLayer(i.Priority)) ? (this.Yzt?.GetRootItem().SetUIParent(t); this.Yzt.OpenParam = this.ETt; this.Yzt?.Show(); this.rKg(0); this.oKg()) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "GetDropItemLayer is null", ["Priority", i.Priority])) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "ItemConfig is null", ["ItemId";
+        i ? (this.ZWg = i.EffectType; this.Ist = i.MoveSpeed; this.eKg.Set(i.Size[0], i.Size[1]); this.WU.Set(t.PosX, t.PosY); this.AAe = i.Score; this.iKg = i.Energy; this.BEC = i.NiagaraType; this.sIC = i.ItemTemplate; this.Yzt || await this.SHe(), (t = this.nx.GetProxy().GetGameplayView()?.GetDropItemLayer(i.Priority)) ? (this.Yzt?.GetRootItem().SetUIParent(t); this.Yzt.OpenParam = this.ETt; this.Yzt?.Show(); this.rKg(0); this.oKg()) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 88, "GetDropItemLayer is null", ["Priority", i.Priority])) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 88, "ItemConfig is null", ["ItemId";
 this.ETt])
     }
     async SHe()
@@ -67,7 +67,7 @@ this.ETt])
     sKg()
     {
         var t = this.nx.GetGameplayRoleMgr().GetRole();
-        t ? this.tKg.Bottom <= t.GetBowlBounds().Top ? this.nx.GetGameplayCollisionMgr().AddCheckCollisionDropItemInstanceId(this.NUe) : this.tKg.Top < t.GetBowlBounds().Bottom && this.nx.GetGameplayCollisionMgr().RemoveCheckCollisionDropItemInstanceId(this.NUe) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "Role is null")
+        t ? this.tKg.Bottom <= t.GetBowlBounds().Top ? this.nx.GetGameplayCollisionMgr().AddCheckCollisionDropItemInstanceId(this.NUe) : this.tKg.Top < t.GetBowlBounds().Bottom && this.nx.GetGameplayCollisionMgr().RemoveCheckCollisionDropItemInstanceId(this.NUe) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 88, "Role is null")
     }
     GetItemBounds()
     {
@@ -83,7 +83,7 @@ this.ETt])
     }
     OnCollision(t)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("DropCatch", 87, "道具与角色碰撞", ["ItemId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("DropCatch", 88, "道具与角色碰撞", ["ItemId";
 this.ETt], ["InstanceId";
 this.NUe], ["RoleId";
 t.GetRoleId()]);

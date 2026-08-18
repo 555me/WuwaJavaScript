@@ -26,11 +26,11 @@ class SurvivorsRogueController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(20216; this.Jwd), Net_1.Net.Register(21834; this.Zwd), Net_1.Net.Register(20573; this.eLd), Net_1.Net.Register(15893; this.tLd), Net_1.Net.Register(17462; this.iLd), Net_1.Net.Register(24751; this.vxd), Net_1.Net.Register(21964; this.tim)
+        Net_1.Net.Register(21322; this.Jwd), Net_1.Net.Register(23996; this.Zwd), Net_1.Net.Register(27168; this.eLd), Net_1.Net.Register(16112; this.tLd), Net_1.Net.Register(16609; this.iLd), Net_1.Net.Register(26711; this.vxd), Net_1.Net.Register(26422; this.tim)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(20216), Net_1.Net.UnRegister(21834), Net_1.Net.UnRegister(20573), Net_1.Net.UnRegister(15893), Net_1.Net.UnRegister(17462), Net_1.Net.UnRegister(24751), Net_1.Net.UnRegister(21964)
+        Net_1.Net.UnRegister(21322), Net_1.Net.UnRegister(23996), Net_1.Net.UnRegister(27168), Net_1.Net.UnRegister(16112), Net_1.Net.UnRegister(16609), Net_1.Net.UnRegister(26711), Net_1.Net.UnRegister(26422)
     }
     static OnAddEvents()
     {
@@ -58,20 +58,20 @@ class SurvivorsRogueController extends UiControllerBase_1.UiControllerBase
     }
     static RequestEnterStep(e)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 79, "RequestEnterStep", ["StepType", e]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 80, "RequestEnterStep", ["StepType", e]);
         var r = new Protocol_1.Aki.Protocol.AAd;
-        "Prepare" === e ? r.xAd = new Protocol_1.Aki.Protocol.kAd : "End" === e && (r.UAd = new Protocol_1.Aki.Protocol.BAd), Net_1.Net.Call(21153, r; e =>
+        "Prepare" === e ? r.xAd = new Protocol_1.Aki.Protocol.kAd : "End" === e && (r.UAd = new Protocol_1.Aki.Protocol.BAd), Net_1.Net.Call(19770, r; e =>
         {
-            e && e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 29599)
+            e && e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 18797)
         })
     }
     static RequestCommandOperation(e, r, o)
     {
         var t = new Protocol_1.Aki.Protocol.bTd;
         t.w5n = e;
-        t.iZu = r, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 37, "[SurvivorsRogue] RequestCommandOperation", ["CommandId", e], ["IncId", r]), Net_1.Net.Call(27779, t; e =>
+        t.iZu = r, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 38, "[SurvivorsRogue] RequestCommandOperation", ["CommandId", e], ["IncId", r]), Net_1.Net.Call(27462, t; e =>
         {
-            e ? e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 24222), o?.(!1)) : o?.(!0) : o?.(!1)
+            e ? e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 25842), o?.(!1)) : o?.(!0) : o?.(!1)
         })
     }
     static RequestDataLock(e, r, o, t)
@@ -79,9 +79,9 @@ class SurvivorsRogueController extends UiControllerBase_1.UiControllerBase
         var n = new Protocol_1.Aki.Protocol.wTd;
         n.w5n = e;
         n.Y5n = o;
-        n.VB1 = r, Net_1.Net.Call(17967, n; e =>
+        n.VB1 = r, Net_1.Net.Call(27284, n; e =>
         {
-            e ? e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 28192), t?.(!1)) : t?.(!0) : t?.(!1)
+            e ? e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 15234), t?.(!1)) : t?.(!0) : t?.(!1)
         })
     }
     static RequestEnterInst(e, r, o, t, n)
@@ -99,15 +99,15 @@ class SurvivorsRogueController extends UiControllerBase_1.UiControllerBase
     static RequestInstSettle(r)
     {
         var e = new Protocol_1.Aki.Protocol._bd;
-        Net_1.Net.Call(23111, e; e =>
+        Net_1.Net.Call(19275, e; e =>
         {
-            e ? e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 17805), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SurvivorsInstSettle, !1)) : (r && e.KTd && (UiManager_1.UiManager.OpenView("SurvivorsRogueSettleExternalView", e.KTd); ModelManager_1.ModelManager.SurvivorsRogueModel.SelectLevelInfo = void 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SurvivorsInstSettle, !0)) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SurvivorsInstSettle, !1)
+            e ? e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 21090), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SurvivorsInstSettle, !1)) : (r && e.KTd && (UiManager_1.UiManager.OpenView("SurvivorsRogueSettleExternalView", e.KTd); ModelManager_1.ModelManager.SurvivorsRogueModel.SelectLevelInfo = void 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SurvivorsInstSettle, !0)) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SurvivorsInstSettle, !1)
         })
     }
     static async RequestWeaponInfoUpdate()
     {
         var e = new Protocol_1.Aki.Protocol.hDd;
-        r = await Net_1.Net.CallAsync(15968, e);
+        r = await Net_1.Net.CallAsync(22133, e);
         if (r)
         {
             e = r.IDd;
@@ -123,7 +123,7 @@ class SurvivorsRogueController extends UiControllerBase_1.UiControllerBase
     {
         var e = new SurvivorsActivityDefine_1.SurvivorsLevelInfo;
         r = new Protocol_1.Aki.Protocol.QBd;
-        r = await Net_1.Net.CallAsync(24980, r);
+        r = await Net_1.Net.CallAsync(15916, r);
         return r && (r = r.ekd) && (e.LevelId = r.gG_; e.RoleId = r.Q6n; e.IsEndless = r.VId; e.IsSaveFile = 0 !== r.gG_; e.Batch = r.AEs; e.MaxBatch = r.QNd), e
     }
     static RequestEnterInstByLevelInfo()
@@ -183,13 +183,13 @@ exports.SurvivorsRogueController = SurvivorsRogueController, (_a = SurvivorsRogu
 };
 SurvivorsRogueController.Jwd = e =>
 {
-    ModelManager_1.ModelManager.SurvivorsRogueModel.CurLevelId = e.gG_, ModelManager_1.ModelManager.SurvivorsRogueModel.InitComboEnhanceCfg(e.Ktm), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 79, "OnSurvivorsInstGlobalDataNotify", ["CurLevelId", ModelManager_1.ModelManager.SurvivorsRogueModel.CurLevelId], ["CurWaveNum", ModelManager_1.ModelManager.SurvivorsRogueModel.CurWaveNum]), ModelManager_1.ModelManager.SurvivorsRogueModel.GainData.InitGain(e.YTd, e.yDd, e.EDd), ModelManager_1.ModelManager.SurvivorsRogueModel.InitCommandQueue();
+    ModelManager_1.ModelManager.SurvivorsRogueModel.CurLevelId = e.gG_, ModelManager_1.ModelManager.SurvivorsRogueModel.InitComboEnhanceCfg(e.Ktm), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 80, "OnSurvivorsInstGlobalDataNotify", ["CurLevelId", ModelManager_1.ModelManager.SurvivorsRogueModel.CurLevelId], ["CurWaveNum", ModelManager_1.ModelManager.SurvivorsRogueModel.CurWaveNum]), ModelManager_1.ModelManager.SurvivorsRogueModel.GainData.InitGain(e.YTd, e.yDd, e.EDd), ModelManager_1.ModelManager.SurvivorsRogueModel.InitCommandQueue();
     var r = ModelManager_1.ModelManager.SurvivorsRogueModel.CommandQueue;
     r.SetForegroundIncId(e.JTd), r.InitCommands(e.ZTd)
 };
 SurvivorsRogueController.vxd = e =>
 {
-    Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 79, "OnSurvivorsVarRecordNotify", ["CurLevelId", ModelManager_1.ModelManager.SurvivorsRogueModel.CurLevelId], ["CurWaveNum", ModelManager_1.ModelManager.SurvivorsRogueModel.CurWaveNum]), ModelManager_1.ModelManager.SurvivorsRogueModel.BattleData.SetBehaviorTreeVar(e.i9u)
+    Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 80, "OnSurvivorsVarRecordNotify", ["CurLevelId", ModelManager_1.ModelManager.SurvivorsRogueModel.CurLevelId], ["CurWaveNum", ModelManager_1.ModelManager.SurvivorsRogueModel.CurWaveNum]), ModelManager_1.ModelManager.SurvivorsRogueModel.BattleData.SetBehaviorTreeVar(e.i9u)
 };
 SurvivorsRogueController.Zwd = e =>
 {
@@ -217,7 +217,7 @@ SurvivorsRogueController.tLd = e =>
 };
 SurvivorsRogueController.iLd = e =>
 {
-    Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 79, "OnSurvivorsStepUpdateNotify", ["kAd", e.xAd], ["_wd", e._wd], ["sJu", e.sJu], ["CurWaveNum", ModelManager_1.ModelManager.SurvivorsRogueModel.CurWaveNum]), e.xAd ? ModelManager_1.ModelManager.SurvivorsRogueModel.WaveTipsState = 1 : e._wd ? ModelManager_1.ModelManager.SurvivorsRogueModel.WaveTipsState = 2 : e.UAd && (ModelManager_1.ModelManager.SurvivorsRogueModel.WaveTipsState = 3)
+    Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 80, "OnSurvivorsStepUpdateNotify", ["kAd", e.xAd], ["_wd", e._wd], ["sJu", e.sJu], ["CurWaveNum", ModelManager_1.ModelManager.SurvivorsRogueModel.CurWaveNum]), e.xAd ? ModelManager_1.ModelManager.SurvivorsRogueModel.WaveTipsState = 1 : e._wd ? ModelManager_1.ModelManager.SurvivorsRogueModel.WaveTipsState = 2 : e.UAd && (ModelManager_1.ModelManager.SurvivorsRogueModel.WaveTipsState = 3)
 };
 SurvivorsRogueController.tim = e =>
 {

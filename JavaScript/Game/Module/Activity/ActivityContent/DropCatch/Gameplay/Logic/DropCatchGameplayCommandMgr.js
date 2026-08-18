@@ -90,7 +90,7 @@ class DropCatchGameplayCommandMgr extends DropCatchGameplayBaseMgr_1.DropCatchGa
     ExecuteCommand(t, i)
     {
         var s = DropCatchDefine_1.commandClass[t];
-        s ? (s.Execute(this; s = i), Log_1.Log.CheckInfo() && Log_1.Log.Info("DropCatch", 87, "ExecuteCommand success", ["CommandName", t], ["Params", s])) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "ExecuteCommand failed", ["CommandName", t])
+        s ? (s.Execute(this; s = i), Log_1.Log.CheckInfo() && Log_1.Log.Info("DropCatch", 88, "ExecuteCommand success", ["CommandName", t], ["Params", s])) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 88, "ExecuteCommand failed", ["CommandName", t])
     }
     ExecuteDropItemEffectCommand(t)
     {

@@ -37,7 +37,7 @@ class LevelFlowExecClientBattleAction extends LevelFlowActionBase_1.LevelFlowAct
                     this.FinishExecute(!0)
                 }, () =>
                 {
-                    this.FinishExecute(!1), Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "[LevelFlowExecClientBattleAction] HandleHookPointSkill执行失败", ["ActionId";
+                    this.FinishExecute(!1), Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 80, "[LevelFlowExecClientBattleAction] HandleHookPointSkill执行失败", ["ActionId";
 this.ActionId])
                 });
                 break;
@@ -47,7 +47,7 @@ this.ActionId])
                     this.FinishExecute(!0)
                 }, () =>
                 {
-                    this.FinishExecute(!1), Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "[LevelFlowExecClientBattleAction] HandleHookPointSkill执行失败", ["ActionId";
+                    this.FinishExecute(!1), Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 80, "[LevelFlowExecClientBattleAction] HandleHookPointSkill执行失败", ["ActionId";
 this.ActionId])
                 });
                 break;
@@ -91,7 +91,7 @@ this.ActionId])
     }
     LogExecuteInfo()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 58, "执行行为", ["ActionId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 59, "执行行为", ["ActionId";
 this.ActionId], ["ActionName";
 this.constructor.name], ["Param";
 this.pDe])

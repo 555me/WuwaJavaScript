@@ -18,9 +18,9 @@ class MovableFloorController extends GameplayEntityControllerBase_1.GameplayEnti
     constructor()
     {
         super(...arguments);
-        this.Efv = new Set
+        this.pMv = new Set
     }
-    get _00()
+    get C00()
     {
         return this.Entity
     }
@@ -32,7 +32,7 @@ class MovableFloorController extends GameplayEntityControllerBase_1.GameplayEnti
     {
         super.OnDestroy();
         this.StopMoveSmokeEffect(!0);
-        this.Qp0();
+        this.t00();
         this.UnregisterAttachedGridMoveParticipant()
     }
     async OnExecuteAction()
@@ -41,43 +41,43 @@ class MovableFloorController extends GameplayEntityControllerBase_1.GameplayEnti
     }
     CreateMoveRequest()
     {
-        if (this._00.NeedMove)
+        if (this.C00.NeedMove)
         {
             var e = this.GameMode.GetGridControllerById(this.Entity.StandGridId);
             if (e)
             {
-                var t = this._00.GetTargetCoordinate();
+                var t = this.C00.GetTargetCoordinate();
                 if (t) return {
                     Controller: this,
                     RelocationRequest: e.CreateRelocationRequest(t)
                 };
-                Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "移动板目标坐标不存在", ["entityId";
+                Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "移动板目标坐标不存在", ["entityId";
 this.Entity.Id])
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "移动板关联GridController不存在", ["entityId";
+            else Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "移动板关联GridController不存在", ["entityId";
 this.Entity.Id]);
-            this._00.CancelPendingMove()
+            this.C00.CancelPendingMove()
         }
     }
     FinishMoveRequest()
     {
-        this._00.FinishMove()
+        this.C00.FinishMove()
     }
     CancelPendingMove()
     {
-        this._00.CancelPendingMove()
+        this.C00.CancelPendingMove()
     }
     PlayMoveAudio()
     {
         this.PostAudioEventOnEntity(0);
-        this.Ifv()
+        this.vMv()
     }
     StopMoveSmokeEffect(e)
     {
-        for (const t of [...this.Efv]) this.Tfv(t, "WuWaGo.MovableFloor.MoveSmoke.Stop", e);
-        this.Efv.clear()
+        for (const t of [...this.pMv]) this.yMv(t, "WuWaGo.MovableFloor.MoveSmoke.Stop", e);
+        this.pMv.clear()
     }
-    Ifv()
+    vMv()
     {
         var e = WuWaGoGlobal_1.WuWaGoGlobal.Setting?.MoveFloorFx.ToAssetPathName();
         if (e && !StringUtils_1.StringUtils.IsBlank(e))
@@ -86,24 +86,24 @@ this.Entity.Id]);
             if (t instanceof UE.Actor && t.IsValid())
             {
                 const o = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, t.D_GetTransform(), e, "WuWaGo.MovableFloor.MoveSmoke", new EffectContext_1.EffectContext(void 0, t), 3);
-                EffectSystem_1.EffectSystem.IsValid(o) && (this.Efv.add(o), EffectSystem_1.EffectSystem.GetEffectActor(o).K2_AttachToActor(t, void 0, 2, 2, 1, !1), EffectSystem_1.EffectSystem.AddFinishCallback(o, () =>
+                EffectSystem_1.EffectSystem.IsValid(o) && (this.pMv.add(o), EffectSystem_1.EffectSystem.GetEffectActor(o).K2_AttachToActor(t, void 0, 2, 2, 1, !1), EffectSystem_1.EffectSystem.AddFinishCallback(o, () =>
                 {
-                    this.Rfv(o)
+                    this.SMv(o)
                 }))
             }
         }
     }
-    Tfv(e, t, o)
+    yMv(e, t, o)
     {
-        this.Efv.delete(e), EffectSystem_1.EffectSystem.IsValid(e) && EffectSystem_1.EffectSystem.StopEffectById(e, t, o)
+        this.pMv.delete(e), EffectSystem_1.EffectSystem.IsValid(e) && EffectSystem_1.EffectSystem.StopEffectById(e, t, o)
     }
-    Rfv(e)
+    SMv(e)
     {
-        this.Efv.delete(e)
+        this.pMv.delete(e)
     }
-    Qp0()
+    t00()
     {
-        var e = this._00.GetInitialCoordinate();
+        var e = this.C00.GetInitialCoordinate();
         if (e)
         {
             var t = this.GameData;
@@ -120,7 +120,7 @@ this.Entity.Id]);
                     t.RebuildAllGridLinks()
                 }
             }
-            this._00.ResetToInitialState()
+            this.C00.ResetToInitialState()
         }
     }
 }

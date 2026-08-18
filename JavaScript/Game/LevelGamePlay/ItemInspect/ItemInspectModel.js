@@ -52,11 +52,29 @@ class ItemInspectModel extends ModelBase_1.ModelBase
         this.TempVector = Vector_1.Vector.Create();
         this.VisiblePoints = [];
         this.VisiblePointsPool = [];
+        this.IsDragging = !1;
+        this.IsDragSucceed = !1;
+        this.IsDragSnapping = !1;
+        this.DragSnapElapsedSecond = 0;
+        this.DragSnapStartLocation = Vector_1.Vector.Create();
+        this.DragItemActor = void 0;
+        this.DragTargetActor = void 0;
+        this.DragTargetTagId = 0;
+        this.DragCheckDistance = 0;
+        this.DragPlaneDepth = 0;
+        this.DragStartLocation = Vector_1.Vector.Create();
+        this.DragScreenPos = Vector2D_1.Vector2D.Create();
+        this.DragTargetScreenPos = Vector2D_1.Vector2D.Create();
+        this.DragGamepadInput = Vector2D_1.Vector2D.Create();
+        this.OnDragInteractSuccess = void 0;
         this._Qu = !1;
         this.uQu = !1;
         this.cQu = void 0;
         this.dQu = void 0;
         this.mQu = void 0;
+        this.fCy = !0;
+        this.CCy = !1;
+        this.pCy = void 0;
         this.lmd = 0;
         this._md = 0;
         this.FMd = void 0;
@@ -121,13 +139,16 @@ class ItemInspectModel extends ModelBase_1.ModelBase
     {
         return this.S0d
     }
-    InitData(t, i, e, s, h, r, o)
+    InitData(t, i, s, e, h, r, o)
     {
         this.dQu = this.hQu.get(t);
         this.lmd = i;
         this._md = i * GAME_PAD_SENSITIVITY;
-        this.cQu = e;
-        this.mQu = s;
+        this.cQu = s;
+        this.mQu = e;
+        this.fCy = !0;
+        this.CCy = !1;
+        this.pCy = void 0;
         this.FMd = h;
         this.Mon = r;
         this.lzu = o
@@ -136,6 +157,8 @@ class ItemInspectModel extends ModelBase_1.ModelBase
     {
         this.CurItemId = 0;
         this.InputDirect.Reset();
+        this.ResetDragRuntime();
+        this.OnDragInteractSuccess = void 0;
         this.lQu.ClearEffects();
         this.VisiblePoints.length = 0;
         this.VisiblePointsPool.length = 0;
@@ -144,6 +167,9 @@ class ItemInspectModel extends ModelBase_1.ModelBase
         this.cQu = void 0;
         this.dQu = void 0;
         this.mQu = void 0;
+        this.fCy = !0;
+        this.CCy = !1;
+        this.pCy = void 0;
         this.FMd = void 0;
         this.Mon = void 0;
         this.lmd = 0;
@@ -186,6 +212,29 @@ class ItemInspectModel extends ModelBase_1.ModelBase
     {
         return this.mQu
     }
+    IsStageLifecycleLocked()
+    {
+        return this.fCy
+    }
+    SetStageLifecycleLocked(t)
+    {
+        this.fCy = t
+    }
+    IsPendingEnterInitialStage()
+    {
+        return this.CCy
+    }
+    RequestEnterInitialStage(t)
+    {
+        this.CCy = !0;
+        this.pCy = t
+    }
+    ConsumeEnterInitialStageRequest()
+    {
+        this.CCy = !1;
+        var t = this.pCy;
+        return this.pCy = void 0, t
+    }
     GetEffectCenter()
     {
         return this.lQu
@@ -217,6 +266,22 @@ class ItemInspectModel extends ModelBase_1.ModelBase
     GetFinishCallback()
     {
         return this.lzu
+    }
+    ResetDragRuntime()
+    {
+        this.IsDragging = !1;
+        this.IsDragSucceed = !1;
+        this.IsDragSnapping = !1;
+        this.DragSnapElapsedSecond = 0;
+        this.DragSnapStartLocation.Reset();
+        this.DragItemActor = void 0;
+        this.DragTargetActor = void 0;
+        this.DragTargetTagId = 0;
+        this.DragCheckDistance = 0;
+        this.DragPlaneDepth = 0;
+        this.DragScreenPos.Reset();
+        this.DragTargetScreenPos.Reset();
+        this.DragGamepadInput.Reset()
     }
 }
 exports.ItemInspectModel = ItemInspectModel;

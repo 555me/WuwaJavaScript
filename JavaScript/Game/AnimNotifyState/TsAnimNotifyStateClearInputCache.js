@@ -3,9 +3,9 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
-class TsAnimNotifyStateClearInputCache extends UE.KuroAnimNotifyState
+const TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateClearInputCache extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -14,11 +14,13 @@ class TsAnimNotifyStateClearInputCache extends UE.KuroAnimNotifyState
         this.InputState = 0
     }
     Constructor()
-    {}
-    K2_NotifyEnd(e, t)
     {
-        var e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && (e = e.CharacterActorComponent.Entity.GetComponent(70)) && e.ClearInputCache(this.InputAction; this.InputState), !0
+        super.Constructor()
+    }
+    K2_NotifyEnd(t, e)
+    {
+        var t = t.GetOwner();
+        return t instanceof TsBaseCharacter_1.default && (t = t.CharacterActorComponent.Entity.GetComponent(70)) && t.ClearInputCache(this.InputAction; this.InputState), !0
     }
 }
 exports.default = TsAnimNotifyStateClearInputCache;

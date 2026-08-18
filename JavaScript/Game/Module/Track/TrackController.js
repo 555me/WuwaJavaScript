@@ -27,12 +27,12 @@ class TrackController extends ControllerBase_1.ControllerBase
     }
     static StartTrack(e; r = !0)
     {
-        return !!e && (ModelManager_1.ModelManager.WorldMapModel.EnableDebug ? MapDebugger_1.MapDebugger.PrintTrackDataInfo("追踪控制器.开始追踪:", e) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Track", 63, "开始追踪:", ["追踪类型:", e.TrackSource], ["追踪Id:", e.Id], ["追踪目标:", e.TrackTarget], ["追踪数据:", e]); e.IsSubTrack = r, ModelManager_1.ModelManager.TrackModel.AddTrackData(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TrackMark, e), !0)
+        return !!e && (ModelManager_1.ModelManager.WorldMapModel.EnableDebug ? MapDebugger_1.MapDebugger.PrintTrackDataInfo("追踪控制器.开始追踪:", e) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Track", 64, "开始追踪:", ["追踪类型:", e.TrackSource], ["追踪Id:", e.Id], ["追踪目标:", e.TrackTarget], ["追踪数据:", e]); e.IsSubTrack = r, ModelManager_1.ModelManager.TrackModel.AddTrackData(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TrackMark, e), !0)
     }
     static EndTrack(e, r)
     {
         var t = ModelManager_1.ModelManager.TrackModel.GetTrackData(e, r);
-        return !!t && (ModelManager_1.ModelManager.WorldMapModel.EnableDebug ? MapDebugger_1.MapDebugger.PrintTrackDataInfo("追踪控制器.取消追踪:", t) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Track", 63, "取消追踪:", ["追踪类型:", t.TrackSource], ["追踪Id:", t.Id], ["追踪目标:", t.TrackTarget], ["追踪数据:", t]), ModelManager_1.ModelManager.TrackModel.RemoveTrackData(e, r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UnTrackMark, t), !0)
+        return !!t && (ModelManager_1.ModelManager.WorldMapModel.EnableDebug ? MapDebugger_1.MapDebugger.PrintTrackDataInfo("追踪控制器.取消追踪:", t) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Track", 64, "取消追踪:", ["追踪类型:", t.TrackSource], ["追踪Id:", t.Id], ["追踪目标:", t.TrackTarget], ["追踪数据:", t]), ModelManager_1.ModelManager.TrackModel.RemoveTrackData(e, r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UnTrackMark, t), !0)
     }
     static SetTrackMarkOccupied(e, r, t)
     {

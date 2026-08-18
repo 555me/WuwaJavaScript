@@ -13,7 +13,7 @@ function getRoadZoneData(o)
     t = RoadZoneConfigByMapId_1.configRoadZoneConfigByMapId.GetConfig(o);
     if (t)
         for (const r of t.PbDataId) e.push(Number(r));
-    return 0 === e.length && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 61, "读取RoadZone文件为空", ["MapId", o]), e
+    return 0 === e.length && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 62, "读取RoadZone文件为空", ["MapId", o]), e
 }
 
 function getRoadwayAutopilotSprintConfig(o)

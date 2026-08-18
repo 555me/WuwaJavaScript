@@ -28,14 +28,18 @@ class QuestRefVideoConfig
     {
         return this.pakname()
     }
-    __init(t, e)
+    get OnlineBranch()
+    {
+        return this.onlinebranch()
+    }
+    __init(t, i)
     {
         return this.z7 = t;
-        this.J7 = e, this
+        this.J7 = i, this
     }
-    static getRootAsQuestRefVideoConfig(t, e)
+    static getRootAsQuestRefVideoConfig(t, i)
     {
-        return (e || new QuestRefVideoConfig).__init(t.readInt32(t.position()) + t.position(), t)
+        return (i || new QuestRefVideoConfig).__init(t.readInt32(t.position()) + t.position(), t)
     }
     id()
     {
@@ -54,9 +58,15 @@ class QuestRefVideoConfig
     }
     pakname(t)
     {
-        var e = this.J7.__offset(this.z7, 10);
-        e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+        var i = this.J7.__offset(this.z7, 10);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    onlinebranch(t)
+    {
+        var i = this.J7.__offset(this.z7, 12);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
 }
 exports.QuestRefVideoConfig = QuestRefVideoConfig;

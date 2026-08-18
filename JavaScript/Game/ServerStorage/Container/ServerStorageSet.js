@@ -21,7 +21,7 @@ class ServerStorageSet extends ServerStorageContainerEntry_1.ServerStorageContai
             r.clear();
             for (const t of e.Ajg.R5n) r.add(t)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("ServerStorage", 58, "ServerStorageSet Serialize error, Proto_SetData is null", ["key";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("ServerStorage", 59, "ServerStorageSet Serialize error, Proto_SetData is null", ["key";
 this.Key], ["info", e])
     }
     Deserialize()

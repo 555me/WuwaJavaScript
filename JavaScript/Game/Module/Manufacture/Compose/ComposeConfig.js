@@ -24,7 +24,7 @@ class ComposeConfig extends ConfigBase_1.ConfigBase
     GetSynthesisFormulaByFormulaItemId(e)
     {
         var r = SynthesisFormulaByFormulaItemId_1.configSynthesisFormulaByFormulaItemId.GetConfig(e);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Compose", 49, "合成配方获取失败，请检查合成配方配置表是否正确", ["FormulaItemId=", e]), r
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Compose", 50, "合成配方获取失败，请检查合成配方配置表是否正确", ["FormulaItemId=", e]), r
     }
     GetSynthesisFormulaByItemId(e)
     {
@@ -33,12 +33,12 @@ class ComposeConfig extends ConfigBase_1.ConfigBase
     GetSynthesisFormulaById(e)
     {
         var r = SynthesisFormulaById_1.configSynthesisFormulaById.GetConfig(e);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Compose", 49, "合成配方获取失败，请检查合成配方配置表是否正确", ["Id=", e]), r
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Compose", 50, "合成配方获取失败，请检查合成配方配置表是否正确", ["Id=", e]), r
     }
     GetComposeListByType(e)
     {
         var r = SynthesisFormulaByFormulaType_1.configSynthesisFormulaByFormulaType.GetConfigList(e);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Compose", 49, "获取对应类型合成数据失败，请检查合成配方配置表是否正确", ["FormulaType=", e]), r
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Compose", 50, "获取对应类型合成数据失败，请检查合成配方配置表是否正确", ["FormulaType=", e]), r
     }
     GetExchangeList()
     {
@@ -48,7 +48,7 @@ class ComposeConfig extends ConfigBase_1.ConfigBase
     GetComposeLevel()
     {
         var e = SynthesisLevelAll_1.configSynthesisLevelAll.GetConfigList();
-        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Compose", 49, "获取制药证书相关配置失败"), e
+        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Compose", 50, "获取制药证书相关配置失败"), e
     }
     GetConditionInfo(e)
     {

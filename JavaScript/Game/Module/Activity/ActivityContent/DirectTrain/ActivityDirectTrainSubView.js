@@ -83,8 +83,8 @@ class ActivityDirectTrainSubView extends ActivitySubViewBase_1.ActivitySubViewBa
         i = (this.DNe = new ActivityDescriptionTypeA_1.ActivityDescriptionTypeA, await this.DNe.CreateThenShowByActorAsync(i.GetOwner()); this.GetItem(2));
         i = (this.UNe = new ActivityRewardList_1.ActivityRewardList, await this.UNe.CreateThenShowByActorAsync(i.GetOwner()); this.UNe.InitGridLayout(this.UNe.InitCommonGridItem); this.ActivityDirectTrainData);
         t = this.GetItem(3);
-        t = (this.uxl = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(i), await this.uxl.CreateThenShowByActorAsync(t.GetOwner()); this.uxl.FunctionButton.SetFunction(this.dxl), ModelManager_1.ModelManager.FunctionModel.IsOpen(10053) ? this.uxl.FunctionButton.BindRedDot("ActivityDirectTrain", i.Id) : this.uxl.FunctionButton.BindRedDot("ActivityDirectTrainPro", i.Id); this.GetItem(4));
-        this.cxl = new RecommendQuestTipsSubPanel_1.RecommendQuestTipsSubPanel, await this.cxl.CreateThenShowByActorAsync(t.GetOwner());
+        i = (this.uxl = new ActivityFunctionalTypeA_1.ActivityFunctionalTypeA(i), await this.uxl.CreateThenShowByActorAsync(t.GetOwner()); this.uxl.FunctionButton.SetFunction(this.dxl); this.GetItem(4));
+        this.cxl = new RecommendQuestTipsSubPanel_1.RecommendQuestTipsSubPanel, await this.cxl.CreateThenShowByActorAsync(i.GetOwner());
         this.cxl.BindClickBtnTipsCallBack(this.mxl)
     }
     OnStart()

@@ -24,7 +24,7 @@ class MoraleBuffAddItem extends GridProxyAbstract_1.GridProxyAbstract
         var t = this.GetTexture(0);
         this.SetTextureByPath(r.IconPath, t);
         this.GetText(1)?.ShowTextNew(r.NameKey);
-        this.GetText(2)?.SetText(r.Value), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69; this.constructor.name, ["";
+        this.GetText(2)?.SetText(r.Value), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70; this.constructor.name, ["";
 this.ItemData])
     }
 }

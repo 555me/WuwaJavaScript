@@ -54,8 +54,8 @@ class RacingBetsMainView extends UiTickViewBase_1.UiTickViewBase
         this.$r1 = void 0;
         this.KDC = !1;
         this.QDC = void 0;
-        this.dzp = !1;
-        this.mzp = void 0;
+        this.pzp = !1;
+        this.vzp = void 0;
         this.RTc = void 0;
         this.ATc = void 0;
         this.A3o = void 0;
@@ -78,9 +78,9 @@ class RacingBetsMainView extends UiTickViewBase_1.UiTickViewBase
         this.XDC = void 0;
         this.xTc = () => new RacingBetsLegMatchResultItem_1.RacingBetsLegMatchResultItem;
         this.lM1 = void 0;
-        this.gzp = () =>
+        this.yzp = () =>
         {
-            this.mzp = void 0;
+            this.vzp = void 0;
             this.ht1()
         };
         this.st1 = () =>
@@ -166,7 +166,7 @@ class RacingBetsMainView extends UiTickViewBase_1.UiTickViewBase
         };
         this.YDC = () =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 78, "[OnClickViewPreviousResult]", ["IsViewingPrev";
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 79, "[OnClickViewPreviousResult]", ["IsViewingPrev";
 this.KDC], ["ShowLegId";
 this.WDC?.Id ?? -1]);
             this.KDC || this.zDC()
@@ -174,12 +174,12 @@ this.WDC?.Id ?? -1]);
         this.JDC = () =>
         {
             var t, i, e;
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 78, "[OnClickToBet] enter", ["IsViewingPrev";
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 79, "[OnClickToBet] enter", ["IsViewingPrev";
 this.KDC], ["ShowLegId";
 this.WDC?.Id ?? -1], ["ActualLegId";
 this.QDC?.Id ?? -1], ["ActualLegState";
 this.QDC?.GetLegMatchState() ?? -1]);
-            this.KDC && (i = (t = this.QDC)?.GetLegMatchState() ?? -1; e = t?.GetAllDangoActorDataList().length ?? 0, void 0 !== t && 1 === i && 0 < e ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 78, "[OnClickToBet] proceed switch back"); this.JOp(); this.ZDC()) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 78, "[OnClickToBet] block: data not ready", ["ActualLegState", i], ["DangoCount", e]), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Dango_MainPage_MatchNotOpen")))
+            this.KDC && (i = (t = this.QDC)?.GetLegMatchState() ?? -1; e = t?.GetAllDangoActorDataList().length ?? 0, void 0 !== t && 1 === i && 0 < e ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 79, "[OnClickToBet] proceed switch back"); this.JOp(); this.ZDC()) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 79, "[OnClickToBet] block: data not ready", ["ActualLegState", i], ["DangoCount", e]), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Dango_MainPage_MatchNotOpen")))
         }
     }
     OnRegisterComponent()
@@ -373,7 +373,7 @@ this.YDC]]
     }
     OnBeforeDestroy()
     {
-        this.mzp && (TimerSystem_1.RealTimeTimerSystem.Remove(this.mzp); this.mzp = void 0);
+        this.vzp && (TimerSystem_1.RealTimeTimerSystem.Remove(this.vzp); this.vzp = void 0);
         this.a3c()
     }
     async gDc()
@@ -432,8 +432,8 @@ this.YDC]]
         var i;
         this.jTc(this.WDC);
         this.ly1.OnTick(t);
-        this._M1(), ModelManager_1.ModelManager.RacingBetsModel.UseGmState || (this.KDC ? (t = this.ETc.GetEndOfMatchLegMatchData()) && t.Id === this.WDC.Id || (Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 78, "[OnTick] AutoSwitchBack triggered", ["endOfMatchLegId", t?.Id ?? -1], ["ShowLegId";
-this.WDC.Id]); this.ZDC()) : !(t = this.ETc.GetCurLegMatchData()) || t.GetLegMatchState() === this.rt1 && t.Id === this.WDC.Id || this.dzp || (this.dzp = !0; t = t.Id !== this.WDC.Id; i = void 0 !== this.ETc.GetEndOfMatchLegMatchData(), t && !i ? this.mzp = TimerSystem_1.RealTimeTimerSystem.Delay(this.gzp, 1e4) : this.ht1()))
+        this._M1(), ModelManager_1.ModelManager.RacingBetsModel.UseGmState || (this.KDC ? (t = this.ETc.GetEndOfMatchLegMatchData()) && t.Id === this.WDC.Id || (Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 79, "[OnTick] AutoSwitchBack triggered", ["endOfMatchLegId", t?.Id ?? -1], ["ShowLegId";
+this.WDC.Id]); this.ZDC()) : !(t = this.ETc.GetCurLegMatchData()) || t.GetLegMatchState() === this.rt1 && t.Id === this.WDC.Id || this.pzp || (this.pzp = !0; t = t.Id !== this.WDC.Id; i = void 0 !== this.ETc.GetEndOfMatchLegMatchData(), t && !i ? this.vzp = TimerSystem_1.RealTimeTimerSystem.Delay(this.yzp, 1e4) : this.ht1()))
     }
     _M1()
     {
@@ -448,7 +448,7 @@ this.WDC.Id]); this.ZDC()) : !(t = this.ETc.GetCurLegMatchData()) || t.GetLegMat
         }
         finally
         {
-            this.dzp = !1
+            this.pzp = !1
         }
     }
     async zOp()
@@ -464,20 +464,20 @@ this.WDC.Id]); this.ZDC()) : !(t = this.ETc.GetCurLegMatchData()) || t.GetLegMat
     async zDC()
     {
         var t = this.ETc.GetEndOfMatchLegMatchData();
-        t ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 78, "[SwitchToViewPrev] begin", ["PrevShowLegId";
-this.WDC.Id], ["endOfMatchLegId", t.Id]), UiLayer_1.UiLayer.SetShowMaskLayer("RacingBetsMainView", !0); this.QDC = this.WDC; this.KDC = !0; this.WDC = t; this.$r1 = this.ETc.GetNextLegMatchData(this.WDC.Id); this.rt1 = t.GetLegMatchState(); this.fDc = this.WDC.GetRacingBetsMainViewActorShowType(this.rt1), await this.gDc(); this.Hqe(); this.hn1(); this.mDc = this.WDC.GetMainViewCameraHandleName(this.fDc), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(this.mDc, !0, !0, "1001"), UiLayer_1.UiLayer.SetShowMaskLayer("RacingBetsMainView", !1), Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 78, "[SwitchToViewPrev] end", ["ShowLegId";
+        t ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 79, "[SwitchToViewPrev] begin", ["PrevShowLegId";
+this.WDC.Id], ["endOfMatchLegId", t.Id]), UiLayer_1.UiLayer.SetShowMaskLayer("RacingBetsMainView", !0); this.QDC = this.WDC; this.KDC = !0; this.WDC = t; this.$r1 = this.ETc.GetNextLegMatchData(this.WDC.Id); this.rt1 = t.GetLegMatchState(); this.fDc = this.WDC.GetRacingBetsMainViewActorShowType(this.rt1), await this.gDc(); this.Hqe(); this.hn1(); this.mDc = this.WDC.GetMainViewCameraHandleName(this.fDc), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(this.mDc, !0, !0, "1001"), UiLayer_1.UiLayer.SetShowMaskLayer("RacingBetsMainView", !1), Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 79, "[SwitchToViewPrev] end", ["ShowLegId";
 this.WDC.Id], ["ActualLegId";
 this.QDC.Id], ["ActualLegState";
-this.QDC.GetLegMatchState()])) : Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 78, "[SwitchToViewPrev] abort: no endOfMatchLeg")
+this.QDC.GetLegMatchState()])) : Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 79, "[SwitchToViewPrev] abort: no endOfMatchLeg")
     }
     async ZDC()
     {
-        this.KDC ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 78, "[SwitchBack] begin", ["PrevShowLegId";
+        this.KDC ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 79, "[SwitchBack] begin", ["PrevShowLegId";
 this.WDC.Id], ["ActualLegId";
 this.QDC?.Id ?? -1], ["ActualLegState";
-this.QDC?.GetLegMatchState() ?? -1]), UiLayer_1.UiLayer.SetShowMaskLayer("RacingBetsMainView", !0); this.ETc.CheckLegMatchIsCloseSettle(this.WDC.Id) || RacingBetsController_1.RacingBetsController.RacingBetsCloseSettleMenuRequest(this.WDC.Id); this.WDC = this.QDC; this.$r1 = this.ETc.GetNextLegMatchData(this.WDC.Id); this.KDC = !1; this.rt1 = this.WDC.GetLegMatchState(); this.fDc = this.WDC.GetRacingBetsMainViewActorShowType(this.rt1), await this.gDc(); this.Hqe(); this.hn1(); this.mDc = this.WDC.GetMainViewCameraHandleName(this.fDc), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(this.mDc, !0, !0, "1001"), UiLayer_1.UiLayer.SetShowMaskLayer("RacingBetsMainView", !1), Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 78, "[SwitchBack] end", ["ShowLegId";
+this.QDC?.GetLegMatchState() ?? -1]), UiLayer_1.UiLayer.SetShowMaskLayer("RacingBetsMainView", !0); this.ETc.CheckLegMatchIsCloseSettle(this.WDC.Id) || RacingBetsController_1.RacingBetsController.RacingBetsCloseSettleMenuRequest(this.WDC.Id); this.WDC = this.QDC; this.$r1 = this.ETc.GetNextLegMatchData(this.WDC.Id); this.KDC = !1; this.rt1 = this.WDC.GetLegMatchState(); this.fDc = this.WDC.GetRacingBetsMainViewActorShowType(this.rt1), await this.gDc(); this.Hqe(); this.hn1(); this.mDc = this.WDC.GetMainViewCameraHandleName(this.fDc), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(this.mDc, !0, !0, "1001"), UiLayer_1.UiLayer.SetShowMaskLayer("RacingBetsMainView", !1), Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 79, "[SwitchBack] end", ["ShowLegId";
 this.WDC.Id], ["ShowLegState";
-this.rt1])) : Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 78, "[SwitchBack] abort: not viewing prev")
+this.rt1])) : Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 79, "[SwitchBack] abort: not viewing prev")
     }
     JOp()
     {

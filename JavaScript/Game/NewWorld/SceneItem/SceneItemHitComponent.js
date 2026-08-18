@@ -270,7 +270,7 @@ let SceneItemHitComponent = SceneItemHitComponent_1 = class SceneItemHitComponen
     }
     RegisterComponent(t, e)
     {
-        if (this.Ucd.has(t)) Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 39, "[SceneItemHitComponent] RegisterComponent Failed: Already registered", ["EntityId";
+        if (this.Ucd.has(t)) Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 40, "[SceneItemHitComponent] RegisterComponent Failed: Already registered", ["EntityId";
 this.Entity.Id]);
         else
         {

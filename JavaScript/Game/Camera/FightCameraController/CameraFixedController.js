@@ -92,7 +92,7 @@ class CameraFixedController extends CameraControllerBase_1.CameraControllerBase
     FixedCameraResetViewTarget()
     {
         var t, e, i;
-        return this.$1e !== this.X1e && !!(t = this.CameraModel.FightCamera.LogicComponent.DesiredCamera) && (e = t.ArmRotation; i = this.X1e?.K2_GetActorRotation(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 45, "fightCameraRotation:Before", ["Pitch", e.Pitch], ["Yaw", e.Yaw], ["Roll", e.Roll]); t.ArmRotation = new Rotator_1.Rotator(i.Pitch, i.Yaw, e.Roll), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 45, "fightCameraRotation:After", ["Pitch", t.ArmRotation.Pitch], ["Yaw", t.ArmRotation.Yaw], ["Roll", t.ArmRotation.Roll]), ControllerHolder_1.ControllerHolder.CameraController.SetViewTarget(this.CameraModel.FightCamera.GetComponent(4)?.CameraActor, "FixedCameraResetViewTarget"; this.W1e, 0, 0, !1, !1; this.CameraModel.CameraName); this.CameraModel.FightCamera.LogicComponent.CameraInputController.Lock(this); this.IsChangingCamera = !0; this.n_e(), !0)
+        return this.$1e !== this.X1e && !!(t = this.CameraModel.FightCamera.LogicComponent.DesiredCamera) && (e = t.ArmRotation; i = this.X1e?.K2_GetActorRotation(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 46, "fightCameraRotation:Before", ["Pitch", e.Pitch], ["Yaw", e.Yaw], ["Roll", e.Roll]); t.ArmRotation = new Rotator_1.Rotator(i.Pitch, i.Yaw, e.Roll), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 46, "fightCameraRotation:After", ["Pitch", t.ArmRotation.Pitch], ["Yaw", t.ArmRotation.Yaw], ["Roll", t.ArmRotation.Roll]), ControllerHolder_1.ControllerHolder.CameraController.SetViewTarget(this.CameraModel.FightCamera.GetComponent(4)?.CameraActor, "FixedCameraResetViewTarget"; this.W1e, 0, 0, !1, !1; this.CameraModel.CameraName); this.CameraModel.FightCamera.LogicComponent.CameraInputController.Lock(this); this.IsChangingCamera = !0; this.n_e(), !0)
     }
     i_e()
     {
@@ -105,7 +105,7 @@ class CameraFixedController extends CameraControllerBase_1.CameraControllerBase
     t_e(t)
     {
         var e = this.X1e?.D_K2_GetActorLocation();
-        return e.X === t.ToUeVector().X && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 45, "X==X"); e.Y === t.ToUeVector().Y) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 45, "Y==Y"); e.Z === t.ToUeVector().Z) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 45, "Z==Z"), !0)
+        return e.X === t.ToUeVector().X && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 46, "X==X"); e.Y === t.ToUeVector().Y) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 46, "Y==Y"); e.Z === t.ToUeVector().Z) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 46, "Z==Z"), !0)
     }
 }
 exports.CameraFixedController = CameraFixedController;

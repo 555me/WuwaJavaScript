@@ -120,12 +120,12 @@ class FilterSettingView extends UiTickViewBase_1.UiTickViewBase
         };
         this.vWi = (i, t) =>
         {
-            0 < t && Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 64, "OnInputUiMoveForward", ["axisName", i], ["value", t]);
+            0 < t && Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 65, "OnInputUiMoveForward", ["axisName", i], ["value", t]);
             this.IsColorPalette && this.VmCache?.OnInputUiMoveForward?.(i, t)
         };
         this.MWi = (i, t) =>
         {
-            0 < t && Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 64, "OnInputUiMoveRight", ["axisName", i], ["value", t]);
+            0 < t && Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 65, "OnInputUiMoveRight", ["axisName", i], ["value", t]);
             this.IsColorPalette && this.VmCache?.OnInputUiMoveRight?.(i, t)
         };
         this.q8i = (i, t) =>
@@ -221,12 +221,12 @@ this.BNd]]
                             case 5:
                             case 6:
                                 this.VmCache.HorizontalReal = e.X;
-                                this.VmCache.VerticalReal = e.Z, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 64, "EPointerEventType.Drag");
+                                this.VmCache.VerticalReal = e.Z, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 65, "EPointerEventType.Drag");
                                 this.VmCache.OnPadChanged?.();
                                 break;
                             case 3:
                                 this.VmCache.HorizontalReal = e.X;
-                                this.VmCache.VerticalReal = e.Z, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 64, "EPointerEventType.Down");
+                                this.VmCache.VerticalReal = e.Z, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 65, "EPointerEventType.Down");
                                 this.VmCache.OnPadChanged?.()
                         }
                     }

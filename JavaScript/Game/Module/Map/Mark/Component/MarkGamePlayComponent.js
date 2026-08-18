@@ -19,7 +19,9 @@ class MarkGamePlayComponent extends MapComponent_1.MapComponent
         this.MarkId = 0;
         this.MarkType = 0;
         this.MapId = 0;
-        this.Gravity = 0
+        this.Gravity = 0;
+        this.byy = 0;
+        this.Pyy = void 0
     }
     get ComponentType()
     {
@@ -35,7 +37,9 @@ class MarkGamePlayComponent extends MapComponent_1.MapComponent
     }
     get IsFinish()
     {
-        return 0 === this.GameplayCompleteRewardIds.length && 0 !== this.GameplayRewardIdList.length ? this.IsAllRewardReceived : 2 === this.GamePlayState
+        var e;
+        t = this.Ayy();
+        return 0 === t || !(e = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(t)) || 0 < (e.RewardConfig?.CompleteRewardIds?.length ?? 0) || 0 === this.Dyy(t, e).length ? 2 === this.GamePlayState : this.IsAllRewardReceived
     }
     get IsHide()
     {
@@ -72,12 +76,27 @@ class MarkGamePlayComponent extends MapComponent_1.MapComponent
         var e = this.ParentEntity.GetComponent(15)?.Config;
         if (e && (e instanceof MapMark_1.MapMark || e instanceof DynamicMapMark_1.DynamicMapMark)) return e.RelativeType
     }
+    Ayy()
+    {
+        var e = this.ParentEntity.GetComponent(15)?.Config;
+        return !e || !(e instanceof MapMark_1.MapMark || e instanceof DynamicMapMark_1.DynamicMapMark) || 1 !== e.RelativeType ? 0 : e.RelativeId
+    }
+    Dyy(e, t)
+    {
+        return void 0 !== this.Pyy && this.byy === e || (this.Pyy = this.Uyy(e, t); this.byy = e);
+        this.Pyy
+    }
+    Uyy(t, e)
+    {
+        var r = e.RewardConfig?.TreasureBoxIds?.flatMap(e => this.GetTreasureBoxRewardId(e) ?? []) ?? [];
+        a = e.RewardConfig?.RewardNodeIds?.flatMap(e => this.GetNodeRewardId(t, e) ?? []) ?? [];
+        return r.concat(a, e.RewardConfig?.CompleteRewardIds ?? [])
+    }
     get GameplayRewardIdList()
     {
-        var e, t;
-        if (1 !== this.Vgg()) return [];
-        const r = this.UQu();
-        return void 0 !== r && (t = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(r)) ? (e = t.RewardConfig?.TreasureBoxIds?.flatMap(e => this.GetTreasureBoxRewardId(e) ?? []) ?? []; t = t.RewardConfig?.RewardNodeIds?.flatMap(e => this.GetNodeRewardId(r, e) ?? []) ?? [], e.concat(t; this.GameplayCompleteRewardIds)) : []
+        var e;
+        t = this.Ayy();
+        return 0 !== t && (e = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayConfig(t)) ? this.Dyy(t, e) : []
     }
     GetNodeRewardId(e, t)
     {

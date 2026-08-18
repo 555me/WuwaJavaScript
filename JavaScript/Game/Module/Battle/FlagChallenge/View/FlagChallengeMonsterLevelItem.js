@@ -97,7 +97,7 @@ class FlagChallengeMonsterLevelItem extends StateExtraItemBase_1.StateExtraItemB
         const s = new CustomPromise_1.CustomPromise;
         return ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.Texture; e =>
         {
-            e ? (void 0 === this.Leu && (this.Leu = new Map); this.Leu.set(i, e)) : Log_1.Log.CheckError() && Log_1.Log.Error("FlagChallenge", 97, "怪物士气等级差图标加载失败", ["path", t]);
+            e ? (void 0 === this.Leu && (this.Leu = new Map); this.Leu.set(i, e)) : Log_1.Log.CheckError() && Log_1.Log.Error("FlagChallenge", 98, "怪物士气等级差图标加载失败", ["path", t]);
             s.SetResult()
         }, 100), s.Promise
     }

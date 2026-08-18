@@ -23,7 +23,7 @@ class ChapterBattleDeclarationTips extends GenericPromptFloatTipsBase_1.GenericP
     _Jt(e)
     {
         this.aJt = QuestChapterById_1.configQuestChapterById.GetConfig(e);
-        this.aJt || Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 65, "策划的章节Id配错了！！", ["错误的章节Id", e])
+        this.aJt || Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 66, "策划的章节Id配错了！！", ["错误的章节Id", e])
     }
     SetExtraText(...e)
     {

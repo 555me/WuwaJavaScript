@@ -181,11 +181,11 @@ this.GetName()]), Info_1.Info.UseFastInputCallback ? cpp_1.FKuroInputInterface.C
     {}
     BindKeyHandle()
     {
-        Info_1.Info.UseFastInputCallback ? this.TsKeyHandle ? this.TsKeyHandle.BindKey() : Log_1.Log.CheckError() && Log_1.Log.Error("Input", 36, "BindKeyHandle Failed, TsKeyHandle is undefined") : (this.AddKeyBinding(new UE.InputChord(new UE.Key(FNameUtil_1.FNameUtil.GetDynamicFName(HotKeyViewDefine_1.ANY_KEY)), !1, !1, !1, !1), 0, this, new UE.FName(this.OnPressAnyKey.name)); this.AddKeyBinding(new UE.InputChord(new UE.Key(FNameUtil_1.FNameUtil.GetDynamicFName(HotKeyViewDefine_1.ANY_KEY)), !1, !1, !1, !1), 1, this, new UE.FName(this.OnReleaseAnyKey.name)))
+        Info_1.Info.UseFastInputCallback ? this.TsKeyHandle ? this.TsKeyHandle.BindKey() : Log_1.Log.CheckError() && Log_1.Log.Error("Input", 37, "BindKeyHandle Failed, TsKeyHandle is undefined") : (this.AddKeyBinding(new UE.InputChord(new UE.Key(FNameUtil_1.FNameUtil.GetDynamicFName(HotKeyViewDefine_1.ANY_KEY)), !1, !1, !1, !1), 0, this, new UE.FName(this.OnPressAnyKey.name)); this.AddKeyBinding(new UE.InputChord(new UE.Key(FNameUtil_1.FNameUtil.GetDynamicFName(HotKeyViewDefine_1.ANY_KEY)), !1, !1, !1, !1), 1, this, new UE.FName(this.OnReleaseAnyKey.name)))
     }
     BindTouchHandle()
     {
-        Info_1.Info.UseFastInputCallback ? this.TsTouchHandle ? this.TsTouchHandle.BindTouch() : Log_1.Log.CheckError() && Log_1.Log.Error("Input", 36, "BindKeyHandle Failed, TsTouchHandle is undefined") : (this.AddTouchBinding(0, this, new UE.FName(this.OnTouchBegin.name)); this.AddTouchBinding(1, this, new UE.FName(this.OnTouchEnd.name)); this.AddTouchBinding(2, this, new UE.FName(this.OnTouchMove.name)))
+        Info_1.Info.UseFastInputCallback ? this.TsTouchHandle ? this.TsTouchHandle.BindTouch() : Log_1.Log.CheckError() && Log_1.Log.Error("Input", 37, "BindKeyHandle Failed, TsTouchHandle is undefined") : (this.AddTouchBinding(0, this, new UE.FName(this.OnTouchBegin.name)); this.AddTouchBinding(1, this, new UE.FName(this.OnTouchEnd.name)); this.AddTouchBinding(2, this, new UE.FName(this.OnTouchMove.name)))
     }
     OnInputAction(t, i, e)
     {

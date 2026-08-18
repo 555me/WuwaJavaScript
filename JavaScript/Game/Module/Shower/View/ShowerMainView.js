@@ -46,7 +46,8 @@ class ShowerMainView extends UiTickViewBase_1.UiTickViewBase
                 HandBookPhotoData: void 0,
                 GachaData: void 0,
                 FragmentMemory: void 0,
-                RoleSkinData: void 0
+                RoleSkinData: void 0,
+                ShareId: 1
             })
         };
         this.dV1 = async () =>

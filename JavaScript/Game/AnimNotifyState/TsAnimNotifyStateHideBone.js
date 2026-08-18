@@ -3,11 +3,11 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-FNameUtil_1 = require("../../Core/Utils/FNameUtil");
+const FNameUtil_1 = require("../../Core/Utils/FNameUtil");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 MeshComponentUtils_1 = require("../NewWorld/Character/Common/Component/MeshHelper/MeshComponentUtils");
-class TsAnimNotifyStateHideBone extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateHideBone extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -16,7 +16,9 @@ class TsAnimNotifyStateHideBone extends UE.KuroAnimNotifyState
         this.IgnoreTsBaseCharacter = ""
     }
     Constructor()
-    {}
+    {
+        super.Constructor()
+    }
     K2_NotifyBegin(e, t, s)
     {
         return this.IgnoreTsBaseCharacter ? MeshComponentUtils_1.MeshComponentUtils.HideBone(e; this.BoneName, !0) : (e = e.GetOwner()) instanceof TsBaseCharacter_1.default && e.CharacterActorComponent.Entity.GetComponent(192)?.HideBone(FNameUtil_1.FNameUtil.GetDynamicFName(this.BoneName), !0, !1), !0

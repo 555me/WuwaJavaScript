@@ -64,15 +64,15 @@ class PinballMainView extends PinballMainChildViewBase_1.PinballMainChildViewBas
         this.Plp = !1;
         this.Alp = !1;
         this.Ulp = 0;
-        this.FFp = -1;
+        this.uFp = -1;
         this.xlp = TickSystem_1.TickSystem.InvalidId;
-        this.Gxp = 0;
-        this.hYp = 0;
+        this.Fxp = 0;
+        this.cYp = 0;
         this.ump = "";
         this.Blp = i =>
         {
-            this.hYp += i;
-            this.hYp >= AUTO_REFRESH_CHAPTER_ITEMS_INTERVAL && (this.hYp = 0; this.lYp()), !this.Plp || this.ONC.length <= 0 || this.Oxp(i)
+            this.cYp += i;
+            this.cYp >= AUTO_REFRESH_CHAPTER_ITEMS_INTERVAL && (this.cYp = 0; this.dYp()), !this.Plp || this.ONC.length <= 0 || this.Nxp(i)
         };
         this.klp = () =>
         {
@@ -125,8 +125,8 @@ class PinballMainView extends PinballMainChildViewBase_1.PinballMainChildViewBas
         };
         this.Psp = () => this.CNe.GetPermanentTaskList().some(i => i.IsUnclaimed);
         this.Asp = () => !!this.CNe.CheckIfInRewardTime() && this.CNe.GetTimeLimitTaskList().some(i => i.IsUnclaimed);
-        this._Yp = () => this.CNe?.CheckIfInRewardTime() ?? !1;
-        this.p3p = () => this.CNe?.IsShopEntranceHasRedDot() ?? !1;
+        this.mYp = () => this.CNe?.CheckIfInRewardTime() ?? !1;
+        this.M3p = () => this.CNe?.IsShopEntranceHasRedDot() ?? !1;
         this.e3C = (i, t) =>
         {
             this.CNe?.CheckToSetChapterRedDotAsRead(i.ChapterId);
@@ -143,7 +143,7 @@ class PinballMainView extends PinballMainChildViewBase_1.PinballMainChildViewBas
         };
         this.Flp = (i, t, s) =>
         {
-            Info_1.Info.IsInGamepad() && this.VFp(s);
+            Info_1.Info.IsInGamepad() && this.dFp(s);
             this.ump !== i && (this.ViewModel.ChangePlanetTexture?.(i); this.ViewModel.ChangePlanetMaskTexture?.(t); this.ViewModel.ChangePlanetSwitchTexture?.(i); this.PlayRootSequence("Switch"); this.ump = i)
         };
         this.i3C = () =>
@@ -190,7 +190,7 @@ this.r3C()]); this.EZC(); this.Nlp(); this.$NC(0), i.OnScrollValueChange.Bind(th
     }
     OnBeforeShow()
     {
-        this.FFp = -1;
+        this.uFp = -1;
         this.P6C();
         this.o3C();
         this.fFm();
@@ -226,13 +226,13 @@ this.r3C()]); this.EZC(); this.Nlp(); this.$NC(0), i.OnScrollValueChange.Bind(th
             OnClickCallback: this.KNC,
             SetTextCallback: this.ZNC,
             ShowRedDot: this.Asp,
-            ShowCallback: this._Yp
+            ShowCallback: this.mYp
         }; s = {
             FunctionId: 10153,
             Type: 1,
             UiRegisterId: 5,
             OnClickCallback: this.X5d,
-            ShowRedDot: this.p3p
+            ShowRedDot: this.M3p
         }; e = {
             FunctionId: 10152,
             Type: 2,
@@ -300,7 +300,7 @@ this.r3C()]); this.EZC(); this.Nlp(); this.$NC(0), i.OnScrollValueChange.Bind(th
     {
         this.ViewModel && (this.ViewModel.SetViewTitle?.("Pinball_Main_Ttile"); this.ViewModel.SetViewHelpId?.(PinballDefine_1.PINBALL_MAIN_LEVEL_HELP); this.ViewModel.SetOverrideCloseFunc(this.plo))
     }
-    lYp()
+    dYp()
     {
         var i = this.$5d.get(4);
         i?.SetButtonState(), i?.SetProgressText(), i?.SetRedDot()
@@ -364,11 +364,11 @@ this.r3C()]); this.EZC(); this.Nlp(); this.$NC(0), i.OnScrollValueChange.Bind(th
             {
                 var i;
                 Info_1.Info.IsInGamepad() && (i = (s === this.ONC.length - 1 ? this.GNC : this.YMd[s]).GetChapterButtonUiItem()) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(i);
-                this.Fxp()
+                this.Vxp()
             })
         }
     }
-    Fxp()
+    Vxp()
     {
         if (!(this.hmp.size <= 0))
         {
@@ -395,10 +395,10 @@ this.r3C()]); this.EZC(); this.Nlp(); this.$NC(0), i.OnScrollValueChange.Bind(th
     {
         this.xlp !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.xlp); this.xlp = TickSystem_1.TickSystem.InvalidId)
     }
-    Oxp(i)
+    Nxp(i)
     {
-        this.Gxp += i;
-        this.Gxp >= AUTO_REFRESH_CHAPTER_ITEMS_INTERVAL && (this.Gxp = 0; this.o3C(); this.Fxp())
+        this.Fxp += i;
+        this.Fxp >= AUTO_REFRESH_CHAPTER_ITEMS_INTERVAL && (this.Fxp = 0; this.o3C(); this.Vxp())
     }
     Klp()
     {
@@ -467,11 +467,11 @@ this.r3C()]); this.EZC(); this.Nlp(); this.$NC(0), i.OnScrollValueChange.Bind(th
             this.s3C(h, i; this.ONC.length, s, e)
         }
     }
-    VFp(i)
+    dFp(i)
     {
-        this.Plp && this.CNe && ((i = this.HFp(i)) < 0 || i === this.FFp || (this.FFp = i; i = this.Qlp(i); this.Ylp(this.Ulp, i, CHAPTER_GAMEPAD_SCROLL_TWEEN_DURATION)))
+        this.Plp && this.CNe && ((i = this.mFp(i)) < 0 || i === this.uFp || (this.uFp = i; i = this.Qlp(i); this.Ylp(this.Ulp, i, CHAPTER_GAMEPAD_SCROLL_TWEEN_DURATION)))
     }
-    HFp(t)
+    mFp(t)
     {
         var s = this.CNe.GetMainChapterList();
         for (let i = 0; i < s.length; i++)

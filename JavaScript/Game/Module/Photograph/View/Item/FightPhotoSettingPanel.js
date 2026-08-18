@@ -25,9 +25,9 @@ class FightPhotoSettingPanel extends FightPhotoTabPanelBase_1.FightPhotoTabPanel
     }
     async OnBeforeStartAsync()
     {
-        await this.$D0()
+        await this.Tx0()
     }
-    async $D0()
+    async Tx0()
     {
         var t = ConfigManager_1.ConfigManager.PhotographConfig.GetAllFightPhotoSetupConfig();
         if (t)
@@ -39,14 +39,14 @@ class FightPhotoSettingPanel extends FightPhotoTabPanelBase_1.FightPhotoTabPanel
             r = this.GetItem(3);
             a = (i.SetUIActive(!0); o.SetUIActive(!0); r.SetUIActive(!0), []);
             h = 8 === Info_1.Info.PlatformType;
-            for (const n of t) h && !n.IsShowInPS5 || a.push(this.WD0(n.Id, n.UiType, e, i, o, r));
+            for (const n of t) h && !n.IsShowInPS5 || a.push(this.Rx0(n.Id, n.UiType, e, i, o, r));
             await Promise.all(a);
             i.SetUIActive(!1);
             o.SetUIActive(!1);
             r.SetUIActive(!1)
         }
     }
-    async WD0(t, e, i, o, r, a)
+    async Rx0(t, e, i, o, r, a)
     {
         let h = void 0;
         switch (e)

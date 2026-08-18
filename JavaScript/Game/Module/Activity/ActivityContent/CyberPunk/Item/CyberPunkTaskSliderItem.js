@@ -16,12 +16,12 @@ class CyberPunkTaskSliderItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         super(...arguments);
         this.sOn = void 0;
-        this.PKp = void 0;
+        this.BKp = void 0;
         this.gOe = void 0;
         this.Xji = 0;
         this.Fy1 = () =>
         {
-            this.sOn && this.PKp && this.PKp(this.sOn.Id)
+            this.sOn && this.BKp && this.BKp(this.sOn.Id)
         }
     }
     GetCurrentItemId()
@@ -30,7 +30,7 @@ class CyberPunkTaskSliderItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     SetOnClaim(t)
     {
-        this.PKp = t
+        this.BKp = t
     }
     Refresh(t, e, r)
     {

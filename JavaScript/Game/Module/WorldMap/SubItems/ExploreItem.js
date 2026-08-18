@@ -30,7 +30,7 @@ class ExploreItem extends UiPanelBase_1.UiPanelBase
             }, (e, r) =>
             {
                 e && UiModel_1.UiModel.NormalStack.Peek().AddChildViewById(r)
-            }) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 69, "ExploreItem Click, ExploreData is null")
+            }) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 70, "ExploreItem Click, ExploreData is null")
         }
     }
     async Init(e)

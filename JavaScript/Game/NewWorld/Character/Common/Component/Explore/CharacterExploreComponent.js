@@ -64,7 +64,7 @@ let CharacterExploreComponent = class CharacterExploreComponent extends BaseExpl
             var t;
             this.N4r = !1;
             this.G4r = !1;
-            ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId === GrapplingHookPointDefine_1.HOOK_VISION_ID ? this.rrn && (this.UpdateHookIconTag(!0; this.FocusTarget?.GetTagId(), "切换到钩锁技能且NeedAddTag为真时, 添加定点钩索可用标签"); this.UpdateHookIconHighlightTag(!0; this.FocusTarget?.GetHighlightTagId())) : (t = ModelManager_1.ModelManager.RouletteModel.OnSettingExploreSkillIdList)[t.length - 1] === GrapplingHookPointDefine_1.HOOK_VISION_ID ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 48, "请求切换钩锁中忽略目标清除") : (this.UpdateHookIconTag(!1, void 0, "切换到非钩锁技能时，删除定点钩索可用标签"); this.UpdateHookIconHighlightTag(!1, void 0); this.FocusTarget && (this.FocusTarget.ChangeHookPointState(0); this.FocusTarget = void 0))
+            ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId === GrapplingHookPointDefine_1.HOOK_VISION_ID ? this.rrn && (this.UpdateHookIconTag(!0; this.FocusTarget?.GetTagId(), "切换到钩锁技能且NeedAddTag为真时, 添加定点钩索可用标签"); this.UpdateHookIconHighlightTag(!0; this.FocusTarget?.GetHighlightTagId())) : (t = ModelManager_1.ModelManager.RouletteModel.OnSettingExploreSkillIdList)[t.length - 1] === GrapplingHookPointDefine_1.HOOK_VISION_ID ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 49, "请求切换钩锁中忽略目标清除") : (this.UpdateHookIconTag(!1, void 0, "切换到非钩锁技能时，删除定点钩索可用标签"); this.UpdateHookIconHighlightTag(!1, void 0); this.FocusTarget && (this.FocusTarget.ChangeHookPointState(0); this.FocusTarget = void 0))
         };
         this.itg = () =>
         {
@@ -82,7 +82,7 @@ let CharacterExploreComponent = class CharacterExploreComponent extends BaseExpl
             {
                 i.AutoResetSkillFinished = !0;
                 this.FocusTarget && this.FocusTargetLegalExceptSkill || this.UpdateHookIconTag(!1, void 0, "(角色)钩锁技能结束且当前选中钩锁点无效, 删除定点钩索可用标签")
-            }, !0)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[CharacterExploreComponent] OnCharSkillEnd", ["EndSkillId", e], ["FocusTarget";
+            }, !0)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80, "[CharacterExploreComponent] OnCharSkillEnd", ["EndSkillId", e], ["FocusTarget";
 this.FocusTarget], ["FocusTargetLegalExceptSkill";
 this.FocusTargetLegalExceptSkill], ["ManipulateFound";
 this.G4r], ["OldSkill", ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId], ["TopLayerSkillId";
@@ -174,7 +174,7 @@ i.GetTopLayerExplodeSkillId()]); this.NeedChangeTargetState = !0, EventSystem_1.
                 e = MANIPULATE_VISION_ID;
                 this.Vlg = this.Hlg
         }
-        this.d5r(e) && ((t = ModelManager_1.ModelManager.ExploreModel).CheckNeedChangeSkill(e, 3) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[CharacterExploreComponent] TryChangeSkill", ["OldSkill", ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId], ["NewSkill", e], ["Id";
+        this.d5r(e) && ((t = ModelManager_1.ModelManager.ExploreModel).CheckNeedChangeSkill(e, 3) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80, "[CharacterExploreComponent] TryChangeSkill", ["OldSkill", ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId], ["NewSkill", e], ["Id";
 this.Entity.Id]), RouletteController_1.RouletteController.ExploreSkillSetRequest(e, void 0, !0); t.AutoResetSkillFinished = !1); t.SetExploreSkillId(e, 3, "角色探索组件自动切换技能"))
     }
     n5r(t)
@@ -204,7 +204,7 @@ this.Entity.Id]), RouletteController_1.RouletteController.ExploreSkillSetRequest
             {
                 e.ResetExplodeSkillId(3, "CheckExit");
                 t = e.GetTopLayerExplodeSkillId();
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[CharacterExploreComponent] CheckExit", ["OldSkill", ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId], ["NewSkill", t], ["Id";
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80, "[CharacterExploreComponent] CheckExit", ["OldSkill", ModelManager_1.ModelManager.RouletteModel.CurrentExploreSkillId], ["NewSkill", t], ["Id";
 this.Entity.Id]), RouletteController_1.RouletteController.ExploreSkillSetRequest(t; t =>
                 {
                     e.AutoResetSkillFinished = !0
@@ -227,7 +227,7 @@ this.Entity.Id]), RouletteController_1.RouletteController.ExploreSkillSetRequest
     {
         var t;
         e = this.InteractingTarget;
-        return e?.Valid ? (t = e.GetHookEffectBuffId() ?? DEFAULT_FIX_HOOK_BUFF_ID, Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[CharacterExploreComponent] GetFixHookBuffIdByTarget", ["EntityConfigId", e.EntityConfigId], ["BuffId", t]), t) : DEFAULT_FIX_HOOK_BUFF_ID
+        return e?.Valid ? (t = e.GetHookEffectBuffId() ?? DEFAULT_FIX_HOOK_BUFF_ID, Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80, "[CharacterExploreComponent] GetFixHookBuffIdByTarget", ["EntityConfigId", e.EntityConfigId], ["BuffId", t]), t) : DEFAULT_FIX_HOOK_BUFF_ID
     }
 };
 CharacterExploreComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(61)], CharacterExploreComponent);

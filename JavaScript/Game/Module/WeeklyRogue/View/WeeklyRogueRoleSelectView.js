@@ -156,7 +156,7 @@ class WeeklyRogueRoleSelectView extends UiViewBase_1.UiViewBase
     }
     OnBeforeDestroy()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.$Ge);
+        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CloseView; this.$Ge) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.$Ge);
         ModelManager_1.ModelManager.WeeklyRogueModel.SelectRoleIdList.length = 0;
         this.adi?.Destroy();
         this.adi = void 0

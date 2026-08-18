@@ -30,11 +30,14 @@ SolarSpeedDefine_1 = require("../Activity/ActivityContent/SolarisSpeed/SolarSpee
 TowerDefenseRolePanel_1 = require("../Activity/ActivityContent/SolarisSpeed/View/TowerDefenseRolePanel");
 ActivityControllerBase_1 = require("../Activity/ActivityControllerBase");
 EditFormationDefine_1 = require("../EditFormation/EditFormationDefine");
+SplashScreenTask_1 = require("../SplashScreen/SplashScreenTask");
+WorldMapController_1 = require("../WorldMap/WorldMapController");
 TowerDefenceDefine_1 = require("./TowerDefenceDefine");
 TowerDefenceInBattleView_1 = require("./View/TowerDefenceInBattleView");
 TowerDefencePhantomIconItem_1 = require("./View/TowerDefencePhantomIconItem");
 TowerDefencePhantomSkillItem_1 = require("./View/TowerDefencePhantomSkillItem");
 TowerDefenceSubView_1 = require("./View/TowerDefenceSubView");
+TowerDefenseTopHudHook_1 = require("./View/TowerDefenseTopHudHook");
 class TowerDefenseController extends ActivityControllerBase_1.ActivityControllerBase
 {
     constructor()
@@ -42,16 +45,16 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
         super(...arguments);
         this.tZs = e =>
         {
-            var n;
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 64, "塔防活动状态变化时刷新的数据", ["notify", e]), e.Izs && ((n = ModelManager_1.ModelManager.TowerDefenseModel).PhantomMessageCache.ParseTowerDefenseActivityData(e.Izs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, n.PhantomMessageCache.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TowerDefenseOnActivityInfoUpdateNotify))
+            var r;
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 65, "塔防活动状态变化时刷新的数据", ["notify", e]), e.Izs && ((r = ModelManager_1.ModelManager.TowerDefenseModel).PhantomMessageCache.ParseTowerDefenseActivityData(e.Izs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, r.PhantomMessageCache.Id), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TowerDefenseOnActivityInfoUpdateNotify))
         };
         this.iZs = e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 64, "副本数据发生变化时的变化，包括是否副本解锁，副本分数等", ["notify", e]), ModelManager_1.ModelManager.TowerDefenseModel.PhantomMessageCache.ParseTowerDefenseInstanceDataList(e.Mzs, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TowerDefenseOnInstanceInfoUpdateNotify)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 65, "副本数据发生变化时的变化，包括是否副本解锁，副本分数等", ["notify", e]), ModelManager_1.ModelManager.TowerDefenseModel.PhantomMessageCache.ParseTowerDefenseInstanceDataList(e.Mzs, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TowerDefenseOnInstanceInfoUpdateNotify)
         };
         this.rZs = e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 64, "战斗声骸升级/获得经验时刷新的数据", ["notify", e]), ModelManager_1.ModelManager.TowerDefenseModel.PhantomMessageCache.ParseTowerDefenseOwnPhantomDataList(e.Dps), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TowerDefenseOnPhantomInfoUpdateNotify), TowerDefenseController.zra()
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 65, "战斗声骸升级/获得经验时刷新的数据", ["notify", e]), ModelManager_1.ModelManager.TowerDefenseModel.PhantomMessageCache.ParseTowerDefenseOwnPhantomDataList(e.Dps), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TowerDefenseOnPhantomInfoUpdateNotify), TowerDefenseController.zra()
         };
         this.ECa = e =>
         {
@@ -59,53 +62,54 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
         };
         this.Zra = e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 64, "进入战斗副本时刷新的数据", ["notify", e]);
-            var n, t;
-            r = ModelManager_1.ModelManager.TowerDefenseModel;
-            r.ResetPhantomOwnerDataList();
-            for ([n, t] of e.Y7n.entries())
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 65, "进入战斗副本时刷新的数据", ["notify", e]);
+            var r, n;
+            t = ModelManager_1.ModelManager.TowerDefenseModel;
+            t.ResetPhantomOwnerDataList();
+            for ([r, n] of e.Y7n.entries())
             {
-                var o = r.PhantomOwnerDataList[n];
-                a = t.hxs;
-                i = a.s5n;
-                o.RoleCfgId = t.Q6n;
-                o.PhantomId = i, r.PhantomMessageCache.OwnPhantomInBattleDataCache.set(i, a)
+                var o = t.PhantomOwnerDataList[r];
+                a = n.hxs;
+                l = a.s5n;
+                o.RoleCfgId = n.Q6n;
+                o.PhantomId = l, t.PhantomMessageCache.OwnPhantomInBattleDataCache.set(l, a)
             }
+            ModelManager_1.ModelManager.BattleUiModel.RegisterTopPanelHook(new TowerDefenseTopHudHook_1.TowerDefenseTopHudHook)
         };
-        this.tQa = n =>
+        this.tQa = r =>
         {
-            const t = MathUtils_1.MathUtils.LongToNumber(n.ZM_);
+            const n = MathUtils_1.MathUtils.LongToNumber(r.ZM_);
             var e = TimeUtil_1.TimeUtil.GetServerStopTimeStamp();
-            const r = TimeUtil_1.TimeUtil.SetTimeSecond(t - e);
-            var o = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(r + .5);
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 64, "局内角色角色角色复活通知", ["notify", n], ["time", t], ["local time with stop", e], ["local time", TimeUtil_1.TimeUtil.GetServerTimeStamp()], ["count down", o]), void 0 !== o.CountDownText && (TowerDefenseController.CheckIsSelf(n.W5n) ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TowerDefenceRoleDie", o.CountDownText) : ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TowerDefencePlayerDie", o.CountDownText));
+            const t = TimeUtil_1.TimeUtil.SetTimeSecond(n - e);
+            var o = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(t + .5);
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 65, "局内角色角色角色复活通知", ["notify", r], ["time", n], ["local time with stop", e], ["local time", TimeUtil_1.TimeUtil.GetServerTimeStamp()], ["count down", o]), void 0 !== o.CountDownText && (TowerDefenseController.CheckIsSelf(r.W5n) ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TowerDefenceRoleDie", o.CountDownText) : ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TowerDefencePlayerDie", o.CountDownText));
             const a = ModelManager_1.ModelManager.TowerDefenseModel;
             e = TimerSystem_1.GameplayTimerSystem.Forever(() =>
             {
                 var e = TimeUtil_1.TimeUtil.GetServerStopTimeStamp();
-                e >= t ? (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshFormationCooldownExternalInBattleView, n.W5n, n.Q6n), a.TryRemoveTimerInBattle(n.W5n, n.Q6n)) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshFormationCooldownExternalInBattleView, n.W5n, n.Q6n, TimeUtil_1.TimeUtil.SetTimeSecond(t - e), r)
+                e >= n ? (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshFormationCooldownExternalInBattleView, r.W5n, r.Q6n), a.TryRemoveTimerInBattle(r.W5n, r.Q6n)) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshFormationCooldownExternalInBattleView, r.W5n, r.Q6n, TimeUtil_1.TimeUtil.SetTimeSecond(n - e), t)
             }, 100);
-            a.TryAddTimerInBattle(e, n.W5n, n.Q6n)
+            a.TryAddTimerInBattle(e, r.W5n, r.Q6n)
         };
-        this.iQa = n =>
+        this.iQa = r =>
         {
-            const t = MathUtils_1.MathUtils.LongToNumber(n.ZM_);
+            const n = MathUtils_1.MathUtils.LongToNumber(r.ZM_);
             var e = TimeUtil_1.TimeUtil.GetServerStopTimeStamp();
-            const r = TimeUtil_1.TimeUtil.SetTimeSecond(t - e);
-            e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(.5 + TimeUtil_1.TimeUtil.SetTimeSecond(t - e));
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 64, "局内玩家玩家玩家复活通知", ["notify", n], ["time", MathUtils_1.MathUtils.LongToNumber(n.ZM_)], ["local time with stop", TimeUtil_1.TimeUtil.GetServerStopTimeStamp()], ["local time", TimeUtil_1.TimeUtil.GetServerTimeStamp()], ["count down", e]), TowerDefenseController.CheckIsSelf(n.W5n) ? ModelManager_1.ModelManager.TowerDefenseModel.SelfReviveTargetTimestampForUi = MathUtils_1.MathUtils.LongToNumber(n.ZM_) : void 0 !== e.CountDownText && (i = ModelManager_1.ModelManager.OnlineModel?.GetCurrentTeamListById(n.W5n)?.PlayerNumber ?? 0, ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TowerDefencePlayerRoleDie", i, e.CountDownText));
+            const t = TimeUtil_1.TimeUtil.SetTimeSecond(n - e);
+            e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(.5 + TimeUtil_1.TimeUtil.SetTimeSecond(n - e));
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 65, "局内玩家玩家玩家复活通知", ["notify", r], ["time", MathUtils_1.MathUtils.LongToNumber(r.ZM_)], ["local time with stop", TimeUtil_1.TimeUtil.GetServerStopTimeStamp()], ["local time", TimeUtil_1.TimeUtil.GetServerTimeStamp()], ["count down", e]), TowerDefenseController.CheckIsSelf(r.W5n) ? ModelManager_1.ModelManager.TowerDefenseModel.SelfReviveTargetTimestampForUi = MathUtils_1.MathUtils.LongToNumber(r.ZM_) : void 0 !== e.CountDownText && (l = ModelManager_1.ModelManager.OnlineModel?.GetCurrentTeamListById(r.W5n)?.PlayerNumber ?? 0, ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TowerDefencePlayerRoleDie", l, e.CountDownText));
             const o = ModelManager_1.ModelManager.TowerDefenseModel;
-            o.TryRemoveTimerInBattle(n.W5n);
+            o.TryRemoveTimerInBattle(r.W5n);
             var a;
-            i = ModelManager_1.ModelManager.BattleUiModel.FormationPanelData?.PositionItemMap;
-            if (i)
+            l = ModelManager_1.ModelManager.BattleUiModel.FormationPanelData?.PositionItemMap;
+            if (l)
             {
                 const o = ModelManager_1.ModelManager.TowerDefenseModel;
-                for (const [, l] of i) l.PlayerId === n.W5n && (a = TimerSystem_1.GameplayTimerSystem.Forever(() =>
+                for (const [, i] of l) i.PlayerId === r.W5n && (a = TimerSystem_1.GameplayTimerSystem.Forever(() =>
                 {
                     var e = TimeUtil_1.TimeUtil.GetServerStopTimeStamp();
-                    e >= t ? (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshFormationCooldownExternalInBattleView, n.W5n, 0), o.TryRemoveTimerInBattle(n.W5n, l.RoleId)) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshFormationCooldownExternalInBattleView, n.W5n, 0, TimeUtil_1.TimeUtil.SetTimeSecond(t - e), r)
-                }, 100), o.TryAddTimerInBattle(a, n.W5n, l.RoleId))
+                    e >= n ? (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshFormationCooldownExternalInBattleView, r.W5n, 0), o.TryRemoveTimerInBattle(r.W5n, i.RoleId)) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshFormationCooldownExternalInBattleView, r.W5n, 0, TimeUtil_1.TimeUtil.SetTimeSecond(n - e), t)
+                }, 100), o.TryAddTimerInBattle(a, r.W5n, i.RoleId))
             }
         }
     }
@@ -123,10 +127,21 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
     }
     OnGetIsOpeningActivityRelativeView()
     {
-        return !1
+        return UiManager_1.UiManager.IsViewOpen("TowerDefenseLevelView")
     }
     OnOpenView(e)
-    {}
+    {
+        var r;
+        e.GetPreGuideQuestFinishState() ? 0 !== (r = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseConfigByActivityId(e.Id)).EntranceId ? ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(r.EntranceId) : (r = {
+            MarkId: TowerDefenseController.GetMarkIdByActivityId(e.Id),
+            MarkType: 0,
+            OpenFogId: 0
+        }, WorldMapController_1.WorldMapController.OpenView(2, !1, r)) : (r = e.GetUnFinishPreGuideQuestId(), UiManager_1.UiManager.OpenView("QuestView", r))
+    }
+    async OnOpenSubView(e; r = 0)
+    {
+        return "TowerDefenseLevelView" === e && !ModelManager_1.ModelManager.TowerDefenseModel.GetOrCreateParsedTowerDefenseMsg().CheckIfClose() && !(!(e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseConfigByActivityId(ModelManager_1.ModelManager.TowerDefenseModel.PhantomMessageCache.Id)) || 0 === e.EntranceId) && ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(e.EntranceId)
+    }
     OnAddEvents()
     {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshEditBattleRoleSlotData, TowerDefenseController.sZs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TowerDefenseBeforeConfirmQuickRoleSelect, TowerDefenseController.aZs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole, TowerDefenseController.hZs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.EnterInstanceDungeon, TowerDefenseController.lZs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LeaveInstanceDungeon, TowerDefenseController._Zs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LeaveInstanceExternalConfirm, TowerDefenseController.Fil), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleScoreChanged, TowerDefenseController.mZs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBeforeDestroyInstanceDungeonEntranceView, TowerDefenseController.WZs), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TowerDefenseSelfPhantomConfirm, TowerDefenseController.yCa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, TowerDefenseController.yRa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, TowerDefenseController.IRa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSelectInstanceIdChallenge, TowerDefenseController.y1l)
@@ -137,49 +152,66 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(18539; this.tZs), Net_1.Net.Register(22299; this.iZs), Net_1.Net.Register(23341; this.rZs), Net_1.Net.Register(22880; this.ECa), Net_1.Net.Register(27614; this.Zra), Net_1.Net.Register(16498; this.tQa), Net_1.Net.Register(28597; this.iQa)
+        Net_1.Net.Register(25955; this.tZs), Net_1.Net.Register(27445; this.iZs), Net_1.Net.Register(23818; this.rZs), Net_1.Net.Register(16218; this.ECa), Net_1.Net.Register(24532; this.Zra), Net_1.Net.Register(17452; this.tQa), Net_1.Net.Register(22496; this.iQa)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(18539), Net_1.Net.UnRegister(22299), Net_1.Net.UnRegister(23341), Net_1.Net.UnRegister(22880), Net_1.Net.UnRegister(27614), Net_1.Net.UnRegister(16498), Net_1.Net.UnRegister(28597)
+        Net_1.Net.UnRegister(25955), Net_1.Net.UnRegister(27445), Net_1.Net.UnRegister(23818), Net_1.Net.UnRegister(16218), Net_1.Net.UnRegister(24532), Net_1.Net.UnRegister(17452), Net_1.Net.UnRegister(22496)
     }
     GetActivityLevelUnlockState(e)
     {
         return TowerDefenseController.CheckIsInstanceUnlock(e)
     }
-    static MarkPhantomIconScrollDataChosen(e, n, t)
+    static MarkPhantomIconScrollDataChosen(e, r, n)
     {
-        var r = ModelManager_1.ModelManager.TowerDefenseModel;
+        var t = ModelManager_1.ModelManager.TowerDefenseModel;
         o = ModelManager_1.ModelManager.PlayerInfoModel.GetId();
-        o = r.GetOwnerData(o, t);
-        if (n)
-            if (o && o.PhantomId !== TowerDefenceDefine_1.DEFAULT_ID) r.CurrentSelfPhantomIdInUiTemp = o.PhantomId;
+        o = t.GetOwnerData(o, n);
+        if (r)
+            if (o && o.PhantomId !== TowerDefenceDefine_1.DEFAULT_ID) t.CurrentSelfPhantomIdInUiTemp = o.PhantomId;
             else
-                for (const l of e)
+                for (const i of e)
                 {
-                    var a = l.Data;
+                    var a = i.Data;
                     if (!a.IsOccupied && !a.IsLocked)
                     {
-                        r.CurrentSelfPhantomIdInUiTemp = a.ConfigId;
+                        t.CurrentSelfPhantomIdInUiTemp = a.ConfigId;
                         break
                     }
                 }
         for (const s of e)
         {
-            var i = s.Data;
-            i.IsChosen = r.CurrentSelfPhantomIdInUiTemp === i.ConfigId
+            var l = s.Data;
+            l.IsChosen = t.CurrentSelfPhantomIdInUiTemp === l.ConfigId
         }
     }
     static CheckSelfPhantomCancelAble(e)
     {
-        var n = ModelManager_1.ModelManager.TowerDefenseModel;
-        t = ModelManager_1.ModelManager.PlayerInfoModel.GetId();
-        t = n.GetOwnerData(t, e);
-        return !(!t || t.PhantomId === TowerDefenceDefine_1.DEFAULT_ID) && n.CurrentSelfPhantomIdInUiTemp === t.PhantomId
+        var r = ModelManager_1.ModelManager.TowerDefenseModel;
+        n = ModelManager_1.ModelManager.PlayerInfoModel.GetId();
+        n = r.GetOwnerData(n, e);
+        return !(!n || n.PhantomId === TowerDefenceDefine_1.DEFAULT_ID) && r.CurrentSelfPhantomIdInUiTemp === n.PhantomId
+    }
+    static GetCurrentPhantomItemIdInBattle()
+    {
+        var e = ModelManager_1.ModelManager.TowerDefenseModel.GetCurrentPhantomIdInBattle();
+        return TowerDefencePhantomById_1.configTowerDefencePhantomById.GetConfig(e)?.PhantomItemId ?? 0
+    }
+    static GetCurrentPhantomQualitySpritePathInBattle()
+    {
+        var e = TowerDefenseController.GetCurrentPhantomItemIdInBattle();
+        e = PhantomItemByItemId_1.configPhantomItemByItemId.GetConfig(e)?.QualityId ?? 0;
+        e = TowerDefenceDefine_1.inBattleQualitySpriteKey[e];
+        return e ? ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(e) ?? "" : ""
     }
     static BuildCurrentPhantomNameTextIdInBattle()
     {
         return ModelManager_1.ModelManager.TowerDefenseModel.GetCurrentPhantomNameTextId()
+    }
+    static GetNextLevelUnlockDescriptionInBattle()
+    {
+        var e = ModelManager_1.ModelManager.TowerDefenseModel;
+        return e.GetCurrentPhantomSkillCfgListInBattle()[e.GetCurrentPhantomLevelInBattle()]?.UnlockDescription
     }
     static BuildPreviewRewardData()
     {
@@ -187,16 +219,16 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
     }
     static BuildPhantomForInstanceDungeonEntranceData(e)
     {
-        var n = [];
-        for (const r of TowerDefenceInstanceByInstanceId_1.configTowerDefenceInstanceByInstanceId.GetConfig(e).OptionalBuff)
+        var r = [];
+        for (const t of TowerDefenceInstanceByInstanceId_1.configTowerDefenceInstanceByInstanceId.GetConfig(e).OptionalBuff)
         {
-            var t = {
-                ItemId: TowerDefencePhantomById_1.configTowerDefencePhantomById.GetConfig(r).PhantomItemId,
+            var n = {
+                ItemId: TowerDefencePhantomById_1.configTowerDefencePhantomById.GetConfig(t).PhantomItemId,
                 IncId: 0
             };
-            n.push([t, 0])
+            r.push([n, 0])
         }
-        return n
+        return r
     }
     static BuildRecommendLevelForInstanceDungeonEntranceData(e)
     {
@@ -209,29 +241,35 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
     {
         return ModelManager_1.ModelManager.TowerDefenseModel.PhantomMessageCache.TotalScore.toString()
     }
+    static GetTotalScoreProgress()
+    {
+        var e = ModelManager_1.ModelManager.TowerDefenseModel;
+        r = e.GetMaxScoreRewardThreshold();
+        return r <= 0 ? 0 : (e = e.PhantomMessageCache.TotalScore / r, Math.min(1, Math.max(0, e)))
+    }
     static BuildPhantomTipsInBattleData()
     {
         var e = ModelManager_1.ModelManager.TowerDefenseModel;
-        n = e.GetCurrentPhantomSkillCfgListInBattle();
-        t = e.GetCurrentPhantomLevelInBattle();
-        n = n[t - 1];
+        r = e.GetCurrentPhantomSkillCfgListInBattle();
+        n = e.GetCurrentPhantomLevelInBattle();
+        r = r[n - 1];
         return {
-            TitleTextId: n.Name,
-            PhantomTextId: n.Name,
-            Level: t,
-            DescTextId: n.Description,
+            TitleTextId: r.Name,
+            PhantomTextId: r.Name,
+            Level: n,
+            DescTextId: r.Description,
             DescArgs: e.GetCurrentPhantomSkillDescriptionArgsInBattle()
         }
     }
-    static BuildTeamPhantomIconData(e, n)
+    static BuildTeamPhantomIconData(e, r)
     {
-        e = ModelManager_1.ModelManager.TowerDefenseModel.GetOwnerData(e, n);
+        e = ModelManager_1.ModelManager.TowerDefenseModel.GetOwnerData(e, r);
         if (e)
         {
-            n = e.PhantomId;
-            if (n && !(n <= 0))
+            r = e.PhantomId;
+            if (r && !(r <= 0))
             {
-                e = TowerDefencePhantomById_1.configTowerDefencePhantomById.GetConfig(n);
+                e = TowerDefencePhantomById_1.configTowerDefencePhantomById.GetConfig(r);
                 if (e) return PhantomItemByItemId_1.configPhantomItemByItemId.GetConfig(e.PhantomItemId)?.IconMiddle
             }
         }
@@ -257,39 +295,39 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
     }
     static BuildPhantomIdListByOwnRoleCfgIdList(e)
     {
-        var n = [];
+        var r = [];
         if (TowerDefenseController.CheckInUiFlow())
         {
-            var t = ModelManager_1.ModelManager.TowerDefenseModel;
-            r = ModelManager_1.ModelManager.PlayerInfoModel.GetId();
+            var n = ModelManager_1.ModelManager.TowerDefenseModel;
+            t = ModelManager_1.ModelManager.PlayerInfoModel.GetId();
             for (const a of e)
             {
-                var o = t.GetOwnerData(r, a);
+                var o = n.GetOwnerData(t, a);
                 let e = TowerDefenceDefine_1.DEFAULT_ID;
-                o && (e = o.PhantomId), n.push(e)
+                o && (e = o.PhantomId), r.push(e)
             }
         }
-        return n
+        return r
     }
     static BuildInstanceCountDownTextParam(e)
     {
-        var t = ModelManager_1.ModelManager.TowerDefenseModel;
-        n = TowerDefenceInstanceByInstanceId_1.configTowerDefenceInstanceByInstanceId.GetConfig(e);
-        if (n)
+        var n = ModelManager_1.ModelManager.TowerDefenseModel;
+        r = TowerDefenceInstanceByInstanceId_1.configTowerDefenceInstanceByInstanceId.GetConfig(e);
+        if (r)
         {
-            t = t.PhantomMessageCache.StageMapCache.get(n.Id);
-            if (t)
+            n = n.PhantomMessageCache.StageMapCache.get(r.Id);
+            if (n)
             {
-                t = t.UnlockTime * TimeUtil_1.TimeUtil.Millisecond - TimeUtil_1.TimeUtil.GetServerTime();
-                if (t <= 0) return "";
-                var r = Math.max(t, TimeUtil_1.TimeUtil.Minute);
+                n = n.UnlockTime * TimeUtil_1.TimeUtil.Millisecond - TimeUtil_1.TimeUtil.GetServerTime();
+                if (n <= 0) return "";
+                var t = Math.max(n, TimeUtil_1.TimeUtil.Minute);
                 let e = 1;
-                n = 1;
-                return r > CommonDefine_1.SECOND_PER_DAY ? (e = 3; n = 3) : t > CommonDefine_1.SECOND_PER_HOUR && (e = 2; n = 2), TimeUtil_1.TimeUtil.GetCountDownDataFormat2(r, e, n).CountDownText ?? ""
+                r = 1;
+                return t > CommonDefine_1.SECOND_PER_DAY ? (e = 3; r = 3) : n > CommonDefine_1.SECOND_PER_HOUR && (e = 2; r = 2), TimeUtil_1.TimeUtil.GetCountDownDataFormat2(t, e, r).CountDownText ?? ""
             }
-            Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 64, "指定塔防副本协议数据不存在", ["InstanceId", e], ["TowerDefenseInstanceId", n.Id])
+            Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 65, "指定塔防副本协议数据不存在", ["InstanceId", e], ["TowerDefenseInstanceId", r.Id])
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 64, "副本ID与塔防副本表不对应", ["InstanceId", e])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 65, "副本ID与塔防副本表不对应", ["InstanceId", e])
     }
     static BuildInstanceCountDownText(e)
     {
@@ -300,109 +338,152 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
     {
         if (TowerDefenseController.CheckInUiFlow() && TowerDefenseController.toa())
         {
-            var t = ModelManager_1.ModelManager.TowerDefenseModel;
+            var n = ModelManager_1.ModelManager.TowerDefenseModel;
             e = ModelManager_1.ModelManager.InstanceDungeonModel.GetMatchTeamInfo();
             if (e)
             {
-                let n = 0;
+                let r = 0;
                 for (const s of e.TRs)
                 {
-                    var r = s.W5n;
+                    var t = s.W5n;
                     for (const _ of s.J6n)
                     {
                         var o = _.Q6n;
                         a = _.Tzs;
-                        i = TowerDefenseController.CheckIsSelf(r);
-                        l = t.PhantomOwnerDataList[n++];
-                        l.PlayerId = r;
-                        l.IsSelf = i;
-                        l.RoleCfgId = o;
-                        l.RoleSkinId = _.eI_;
-                        l.PhantomId = a, i && t.RoleCfgId2PhantomIdMapCache.set(o, a)
+                        l = TowerDefenseController.CheckIsSelf(t);
+                        i = n.PhantomOwnerDataList[r++];
+                        i.PlayerId = t;
+                        i.IsSelf = l;
+                        i.RoleCfgId = o;
+                        i.RoleSkinId = _.eI_;
+                        i.PhantomId = a, l && n.RoleCfgId2PhantomIdMapCache.set(o, a)
                     }
                 }
-                for (let e = n; e < EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++) t.ResetPhantomOwnerDataByIndex(e), Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 64, "同步匹配数据时，队伍不足3人，所以将不足的数据重置", ["第几个角色是空缺", e])
+                for (let e = r; e < EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++) n.ResetPhantomOwnerDataByIndex(e), Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 65, "同步匹配数据时，队伍不足3人，所以将不足的数据重置", ["第几个角色是空缺", e])
             }
         }
     }
     static Fea()
     {
-        var n = ModelManager_1.ModelManager.TowerDefenseModel;
-        t = ModelManager_1.ModelManager.EditBattleTeamModel;
+        var r = ModelManager_1.ModelManager.TowerDefenseModel;
+        n = ModelManager_1.ModelManager.EditBattleTeamModel;
         for (let e = 0; e < EditFormationDefine_1.EDITE_FORAMTION_MAX_NUM; e++)
         {
-            var r = t.GetRoleSlotData(e + 1);
-            if (r)
+            var t = n.GetRoleSlotData(e + 1);
+            if (t)
             {
-                var r = r.GetRoleData;
-                o = n.PhantomOwnerDataList[e];
-                if (r)
+                var t = t.GetRoleData;
+                o = r.PhantomOwnerDataList[e];
+                if (t)
                 {
-                    o.PlayerId = r.PlayerId;
-                    o.IsSelf = r.IsSelf;
-                    o.RoleCfgId = r.ConfigId;
-                    o.RoleSkinId = r.SkinId;
-                    o.PhantomId = n.RoleCfgId2PhantomIdMapCache.get(r.ConfigId) ?? TowerDefenceDefine_1.DEFAULT_ID;
+                    o.PlayerId = t.PlayerId;
+                    o.IsSelf = t.IsSelf;
+                    o.RoleCfgId = t.ConfigId;
+                    o.RoleSkinId = t.SkinId;
+                    o.PhantomId = r.RoleCfgId2PhantomIdMapCache.get(t.ConfigId) ?? TowerDefenceDefine_1.DEFAULT_ID;
                     continue
                 }
             }
-            n.ResetPhantomOwnerDataByIndex(e)
+            r.ResetPhantomOwnerDataByIndex(e)
         }
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 64, "单机战队编辑界面同步后的Owner数据", ["OwnerData", n.PhantomOwnerDataList])
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 65, "单机战队编辑界面同步后的Owner数据", ["OwnerData", r.PhantomOwnerDataList])
     }
     static zra()
     {
         var e = ModelManager_1.ModelManager.TowerDefenseModel;
-        n = e.GetCurrentPhantomIdInBattle();
-        e = e.PhantomMessageCache.OwnPhantomInBattleNewLevelUpFlagCache.get(n) ?? !1;
+        r = e.GetCurrentPhantomIdInBattle();
+        e = e.PhantomMessageCache.OwnPhantomInBattleNewLevelUpFlagCache.get(r) ?? !1;
         !UiManager_1.UiManager.IsViewOpen("TowerDefenceInBattleTips") && e && UiManager_1.UiManager.OpenView("TowerDefenceInBattleTips")
     }
     static async EnterTowerDefense()
     {
         var e = ModelManager_1.ModelManager.InstanceDungeonEntranceModel;
-        n = ModelManager_1.ModelManager.EditBattleTeamModel;
-        t = e.InstanceId;
-        return t ? (n = n.GetOwnRoleConfigIdList[0], Log_1.Log.CheckInfo() && Log_1.Log.Info("TowerDefense", 10, "进入塔防副本", ["instanceId", t], ["RoleIdList", n]), await ControllerHolder_1.ControllerHolder.InstanceDungeonController.PrewarTeamFightRequest(t, n, e.EntranceId, 0, void 0, ModelManager_1.ModelManager.TowerDefenseModel.GetProtocolPhantomIdList(n))) : (Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 64, "进入副本失败，副本Id不存在", ["instanceId", t]), !1)
+        r = ModelManager_1.ModelManager.EditBattleTeamModel;
+        n = e.InstanceId;
+        return n ? (r = r.GetOwnRoleConfigIdList[0], Log_1.Log.CheckInfo() && Log_1.Log.Info("TowerDefense", 10, "进入塔防副本", ["instanceId", n], ["RoleIdList", r]), await ControllerHolder_1.ControllerHolder.InstanceDungeonController.PrewarTeamFightRequest(n, r, e.EntranceId, 0, void 0, ModelManager_1.ModelManager.TowerDefenseModel.GetProtocolPhantomIdList(r))) : (Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 65, "进入副本失败，副本Id不存在", ["instanceId", n]), !1)
     }
     static RequestScoreReward(n)
     {
-        var e = Protocol_1.Aki.Protocol.gzs.create();
-        const t = ModelManager_1.ModelManager.TowerDefenseModel;
-        e.BVn = [n], Net_1.Net.CallAsync(18055, e).then(e =>
+        if (0 !== n.length)
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 64, "塔防积分奖励的response", ["response", e], ["rewardId", n]), e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (t.PhantomMessageCache.UpdateByScoreRewardRequest(n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView; t.GetPreviewRewardData()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t.PhantomMessageCache.Id))
-        }, () =>
-        {})
+            var e = Protocol_1.Aki.Protocol.gzs.create();
+            const t = ModelManager_1.ModelManager.TowerDefenseModel;
+            e.BVn = n, Net_1.Net.CallAsync(17143, e).then(e =>
+            {
+                if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 65, "塔防积分奖励的response", ["response", e], ["rewardIds", n]), e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs)
+                {
+                    for (const r of n) t.PhantomMessageCache.UpdateByScoreRewardRequest(r);
+                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView; t.GetPreviewRewardData()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t.PhantomMessageCache.Id)
+                }
+            }, () =>
+            {})
+        }
     }
     static RequestInstanceReward(n)
     {
-        var e = Protocol_1.Aki.Protocol.mzs.create();
-        const t = ModelManager_1.ModelManager.TowerDefenseModel;
-        e.BVn = [n], Net_1.Net.CallAsync(20322, e).then(e =>
+        if (0 !== n.length)
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 64, "塔防关卡奖励的response", ["response", e], ["instanceId", n]), e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (t.PhantomMessageCache.UpdateByInstanceRewardRequest(n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView; t.GetPreviewRewardData()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t.PhantomMessageCache.Id))
-        }, () =>
-        {})
+            var e = Protocol_1.Aki.Protocol.mzs.create();
+            const t = ModelManager_1.ModelManager.TowerDefenseModel;
+            e.BVn = n, Net_1.Net.CallAsync(22201, e).then(e =>
+            {
+                if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 65, "塔防关卡奖励的response", ["response", e], ["instanceIds", n]), e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs)
+                {
+                    for (const r of n) t.PhantomMessageCache.UpdateByInstanceRewardRequest(r);
+                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRewardPopUpView; t.GetPreviewRewardData()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t.PhantomMessageCache.Id)
+                }
+            }, () =>
+            {})
+        }
     }
     static async RequestSelfRankData(e)
     {
-        var n = Protocol_1.Aki.Protocol.Nhc.create();
-        e = (n.s5n = e, await Net_1.Net.CallAsync(20720, n));
+        var r = Protocol_1.Aki.Protocol.Nhc.create();
+        e = (r.s5n = e, await Net_1.Net.CallAsync(16481, r));
         e && ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetSelfServerData(e.mnc)
     }
     static async RequestRankList(e)
     {
-        var n = Protocol_1.Aki.Protocol.nnc.create();
-        e = (n.s5n = e, await Net_1.Net.CallAsync(19270, n));
-        e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTowerDefenceRankCd ? (ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetSelfServerData(e.mnc), ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetIsOpenAnonymousName(!e.lnc)) : e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23020) : (ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetFriendServerData(e.dnc), ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetSelfServerData(e.mnc), ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetIsOpenAnonymousName(!e.lnc)))
+        var r = Protocol_1.Aki.Protocol.nnc.create();
+        e = (r.s5n = e, await Net_1.Net.CallAsync(17793, r));
+        e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTowerDefenceRankCd ? (ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetSelfServerData(e.mnc), ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetIsOpenAnonymousName(!e.lnc)) : e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24645) : (ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetFriendServerData(e.dnc), ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetSelfServerData(e.mnc), ModelManager_1.ModelManager.TowerDefenseModel.RankData.SetIsOpenAnonymousName(!e.lnc)))
     }
-    static RequestRankShowName(e, n)
+    static RequestRankShowName(e, r)
     {
-        var t = Protocol_1.Aki.Protocol.anc.create();
-        t.lnc = e, Net_1.Net.Call(20282, t; e =>
+        var n = Protocol_1.Aki.Protocol.anc.create();
+        n.lnc = e, Net_1.Net.Call(29727, n; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23020) : n?.())
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24645) : r?.())
         })
+    }
+    static HandleSettleViewExit()
+    {
+        ModelManager_1.ModelManager.TowerDefenseModel.IsNeedShowMainView = !0;
+        ModelManager_1.ModelManager.InstanceDungeonModel.LastEnterRoleList = void 0, UiManager_1.UiManager.IsViewShow("ExploreRewardView") && UiManager_1.UiManager.CloseView("ExploreRewardView"), UiManager_1.UiManager.IsViewShow("TowerDefenseSettleView") && UiManager_1.UiManager.CloseView("TowerDefenseSettleView"), ModelManager_1.ModelManager.TowerDefenseModel.ResetAllCache()
+    }
+    static RequestChallengeQuit()
+    {
+        var e = Protocol_1.Aki.Protocol.D4v.create();
+        Net_1.Net.CallAsync(16729, e).then(e =>
+        {
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25202) : TowerDefenseController.HandleSettleViewExit())
+        }, () =>
+        {})
+    }
+    static HandleSettleViewRestart(e = 0)
+    {
+        ModelManager_1.ModelManager.TowerDefenseModel.GetOrCreateParsedTowerDefenseMsg().CheckIfClose() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TowerDefenceActivityEnd") : ModelManager_1.ModelManager.GameModeModel.IsMulti ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 65, "奖励结算时，申请多人投票"), ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.SettleViewButtonSuccessOnMultiCallBack(e)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 65, "奖励结算时，申请单人重进副本"), ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.RestartInstanceDungeon().finally(() =>
+        {
+            UiManager_1.UiManager.IsViewShow("ExploreRewardView") && UiManager_1.UiManager.CloseView("ExploreRewardView")
+        }))
+    }
+    static hsy()
+    {
+        var e = ModelManager_1.ModelManager.TowerDefenseModel;
+        e.IsNeedShowMainView && (e.IsNeedShowMainView = !1; e.GetOrCreateParsedTowerDefenseMsg().CheckIfClose() || (e = new SplashScreenTask_1.SplashScreenTask(0, 1, () =>
+        {
+            ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceId)
+        }), ControllerHolder_1.ControllerHolder.SplashScreenController.PushSplashScreenTask(e)))
     }
     static SetCurrentTowerDefensePhantomIdInUiTemp(e)
     {
@@ -418,87 +499,91 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
     }
     static ResetCurrentPhantomLevelUpFlag(e)
     {
-        var n = ModelManager_1.ModelManager.TowerDefenseModel;
-        t = n.GetCurrentPhantomIdInBattle();
-        r = n.GetCurrentPhantomLevelInBattle();
-        n.PhantomMessageCache.OwnPhantomInBattleNewLevelUpFlagCache.set(t, e < r)
+        var r = ModelManager_1.ModelManager.TowerDefenseModel;
+        n = r.GetCurrentPhantomIdInBattle();
+        t = r.GetCurrentPhantomLevelInBattle();
+        r.PhantomMessageCache.OwnPhantomInBattleNewLevelUpFlagCache.set(n, e < t)
     }
     static TryReopenInBattleTip()
     {
         TowerDefenseController.zra()
     }
-    static TryOpenPhantomViewByPlayerIdAndRoleId(e, n)
+    static TryOpenPhantomViewByPlayerIdAndRoleId(e, r)
     {
         TowerDefenseController.CheckIsSelf(e) && (ModelManager_1.ModelManager.InstanceDungeonModel.GetPrewarPlayerReadyState(e) ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("TowerDefence_PhantasmTips") : (e = {
-            RoleCfgId: n
+            RoleCfgId: r
         }, UiManager_1.UiManager.OpenView("TowerDefencePhantomView", e)))
     }
     static SyncSelfTowerDefensePhantomId(e)
     {
-        var n = ModelManager_1.ModelManager.TowerDefenseModel;
-        t = ModelManager_1.ModelManager.PlayerInfoModel.GetId();
-        t = n.GetOwnerData(t, e);
-        t ? (t.PhantomId = n.CurrentSelfPhantomIdInUiTemp, n.RoleCfgId2PhantomIdMapCache.set(e, n.CurrentSelfPhantomIdInUiTemp), TowerDefenseController.toa() ? (t = ModelManager_1.ModelManager.EditBattleTeamModel, ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.MatchChangeRoleRequest(t.GetOwnRoleConfigIdList[0]).then(e =>
+        var r = ModelManager_1.ModelManager.TowerDefenseModel;
+        n = ModelManager_1.ModelManager.PlayerInfoModel.GetId();
+        n = r.GetOwnerData(n, e);
+        n ? (n.PhantomId = r.CurrentSelfPhantomIdInUiTemp, r.RoleCfgId2PhantomIdMapCache.set(e, r.CurrentSelfPhantomIdInUiTemp), TowerDefenseController.toa() ? (n = ModelManager_1.ModelManager.EditBattleTeamModel, ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.MatchChangeRoleRequest(n.GetOwnRoleConfigIdList[0]).then(e =>
         {
             e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TowerDefensePhantomChanged)
         }, () =>
-        {})) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 64, "单机同步自己的声骸数据，id：" + n.CurrentSelfPhantomIdInUiTemp), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TowerDefensePhantomChanged))) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 64, "自己选择声骸后，找不到自己的OwnerData，声骸ID不进行同步", ["roleCfgId", e])
+        {})) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 65, "单机同步自己的声骸数据，id：" + r.CurrentSelfPhantomIdInUiTemp), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TowerDefensePhantomChanged))) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 65, "自己选择声骸后，找不到自己的OwnerData，声骸ID不进行同步", ["roleCfgId", e])
     }
     static ERa(e)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 64, "战斗结束时刷新的数据，然后根据是否在副本中决定是否打开奖励面板", ["notify", e]), ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() && (e.KRs && ModelManager_1.ModelManager.GameModeModel.IsMulti ? this.Usc(e) : this.OpenTowerDefenseResultView(e), UiManager_1.UiManager.IsViewOpen("TowerDefenceInBattleTips") && UiManager_1.UiManager.CloseView("TowerDefenceInBattleTips"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TowerDefenseOnTowerDefenseBattleEndNotify))
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 65, "战斗结束时刷新的数据，然后根据是否在副本中决定是否打开奖励面板", ["notify", e]), ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() && (e.KRs && ModelManager_1.ModelManager.GameModeModel.IsMulti ? this.Usc(e) : this.OpenTowerDefenseSettleView(e), UiManager_1.UiManager.IsViewOpen("TowerDefenceInBattleTips") && UiManager_1.UiManager.CloseView("TowerDefenceInBattleTips"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TowerDefenseOnTowerDefenseBattleEndNotify))
     }
-    static OpenTowerDefenseResultView(r)
+    static OpenTowerDefenseResultView(t)
     {
-        var o = r.r6n;
+        var o = t.r6n;
         o = TowerDefenceInstanceById_1.configTowerDefenceInstanceById.GetConfig(o);
         if (void 0 !== o)
         {
             o = o.IsDifficult;
             let e = "";
-            n = "";
-            t = void 0;
-            var a = TowerDefenseController.nZs(r.tBs);
-            o = (o ? (n = r.KRs ? (e = "TowerDefenceWinTime", TimeUtil_1.TimeUtil.GetTimeString(r.Qxs)) : (e = "TowerDefencelose", ""), a[1].DescriptionTextId = "TowerDefenceBestTime", a[1].DescriptionArgs = [TimeUtil_1.TimeUtil.GetTimeString(r.JM_)]) : r.KRs ? (e = "MowingCurrentPoint"; n = ""; t = r.SMs) : (e = "TowerDefencelose"; n = ""),
+            r = "";
+            n = void 0;
+            var a = TowerDefenseController.nZs(t.tBs);
+            o = (o ? (r = t.KRs ? (e = "TowerDefenceWinTime", TimeUtil_1.TimeUtil.GetTimeString(t.Qxs)) : (e = "TowerDefencelose", ""), a[1].DescriptionTextId = "TowerDefenceBestTime", a[1].DescriptionArgs = [TimeUtil_1.TimeUtil.GetTimeString(t.JM_)]) : t.KRs ? (e = "MowingCurrentPoint"; r = ""; n = t.SMs) : (e = "TowerDefencelose"; r = ""),
             {
-                ConfigId: r.KRs ? TowerDefenceDefine_1.INSTANCE_SUCCESS : TowerDefenceDefine_1.INSTANCE_FAIL,
-                IsSuccess: r.KRs,
+                ConfigId: t.KRs ? TowerDefenceDefine_1.INSTANCE_SUCCESS : TowerDefenceDefine_1.INSTANCE_FAIL,
+                IsSuccess: t.KRs,
                 ExploreRecordInfo:
                 {
                     TitleTextId: e,
-                    Record: n,
-                    RecordRollingTo: t,
-                    IsNewRecord: o ? 0 !== r.Qxs && r.JM_ >= r.Qxs : r.SMs >= r.tBs && 0 !== r.SMs
+                    Record: r,
+                    RecordRollingTo: n,
+                    IsNewRecord: o ? 0 !== t.Qxs && t.JM_ >= t.Qxs : t.SMs >= t.tBs && 0 !== t.SMs
                 },
                 ButtonInfoList: a
             });
             ControllerHolder_1.ControllerHolder.ItemRewardController.OpenExploreRewardViewNew(o)
         }
     }
+    static OpenTowerDefenseSettleView(e)
+    {
+        UiManager_1.UiManager.OpenView("TowerDefenseSettleView", e)
+    }
     static Usc(e)
     {
-        var n = [];
-        t = [];
+        var r = [];
+        n = [];
         for (const s of e._nc)
         {
-            var r = s.W5n;
+            var t = s.W5n;
             let e = 0;
-            var o = t.indexOf(r);
-            o = (-1 !== o ? e = o : (e = t.length, t.push(r)), ModelManager_1.ModelManager.OnlineModel?.GetCurrentTeamListById(r));
+            var o = n.indexOf(t);
+            o = (-1 !== o ? e = o : (e = n.length, n.push(t)), ModelManager_1.ModelManager.OnlineModel?.GetCurrentTeamListById(t));
             a = o?.IsSelf ?? !1;
-            i = [];
+            l = [];
             for (const _ of s.cnc)
             {
-                var l = {
+                var i = {
                     Title: _.s5n,
                     Count: _.SMs
                 };
-                i.push(l)
+                l.push(i)
             }
-            r = {
+            t = {
                 Rank: 0,
-                PlayerId: r,
-                IsAddButtonAvailable: !a && !ModelManager_1.ModelManager.FriendModel.IsMyFriend(r),
+                PlayerId: t,
+                IsAddButtonAvailable: !a && !ModelManager_1.ModelManager.FriendModel.IsMyFriend(t),
                 IsSelf: a,
                 BgPath: SolarSpeedDefine_1.rankBgPathMap[0],
                 MedalColorHex: SolarSpeedDefine_1.medalColorHex[0],
@@ -510,17 +595,17 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
                     IconPath: void 0 === o ? "" : ModelManager_1.ModelManager.PersonalModel.GetPlayerHeadData(o.HeadId, !1).GetRoleHeadIconCircle()
                 },
                 BestTitle: s.tbs,
-                DescDataList: i
+                DescDataList: l
             };
-            n.push(r)
+            r.push(t)
         }
         const s = {
             TitleId: "TowerDefenceSettlement01",
-            RoleDataList: n,
+            RoleDataList: r,
             PanelType: TowerDefenseRolePanel_1.TowerDefenseRolePanel,
             ConfirmClick: () =>
             {
-                TowerDefenseController.OpenTowerDefenseResultView(e)
+                TowerDefenseController.OpenTowerDefenseSettleView(e)
             }
         };
         UiManager_1.UiManager.OpenView("SolarSpeedResultView", s)
@@ -574,16 +659,16 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
     }
     static GetRecordByInstanceId(e)
     {
-        var n = ModelManager_1.ModelManager.TowerDefenseModel;
+        var r = ModelManager_1.ModelManager.TowerDefenseModel;
         e = TowerDefenceInstanceByInstanceId_1.configTowerDefenceInstanceByInstanceId.GetConfig(e);
-        return e ? n.PhantomMessageCache.StageMapCache.get(e.Id)?.Record ?? 0 : 0
+        return e ? r.PhantomMessageCache.StageMapCache.get(e.Id)?.Record ?? 0 : 0
     }
     static GetPassTimeContentByInstanceId(e)
     {
-        var n = ModelManager_1.ModelManager.TowerDefenseModel;
+        var r = ModelManager_1.ModelManager.TowerDefenseModel;
         e = TowerDefenceInstanceByInstanceId_1.configTowerDefenceInstanceByInstanceId.GetConfig(e);
-        let t = 0;
-        return e && (n = n.PhantomMessageCache.StageMapCache.get(e.Id); t = n && n.Passed ? n.PassTime : 0), TimeUtil_1.TimeUtil.GetTimeString(t)
+        let n = 0;
+        return e && (r = r.PhantomMessageCache.StageMapCache.get(e.Id); n = r && r.Passed ? r.PassTime : 0), TimeUtil_1.TimeUtil.GetTimeString(n)
     }
     static GetTotalScoreLimitByInstanceId(e)
     {
@@ -593,14 +678,14 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
     static GetCurrentScoreLimit()
     {
         var e;
-        n = ModelManager_1.ModelManager.TowerDefenseModel;
-        let t = 0;
-        for ([e] of n.PhantomMessageCache.StageMapCache)
+        r = ModelManager_1.ModelManager.TowerDefenseModel;
+        let n = 0;
+        for ([e] of r.PhantomMessageCache.StageMapCache)
         {
-            var r = TowerDefenceInstanceById_1.configTowerDefenceInstanceById.GetConfig(e);
-            void 0 !== r && n.PhantomMessageCache.IsStageUnlockedByTowerDefenseInstanceId(e) && (t = r.UnlockScoreLimit > t ? r.UnlockScoreLimit : t)
+            var t = TowerDefenceInstanceById_1.configTowerDefenceInstanceById.GetConfig(e);
+            void 0 !== t && r.PhantomMessageCache.IsStageUnlockedByTowerDefenseInstanceId(e) && (n = t.UnlockScoreLimit > n ? t.UnlockScoreLimit : n)
         }
-        return t
+        return n
     }
     static GetMarkIdByActivityId(e)
     {
@@ -611,17 +696,122 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
     {
         return ModelManager_1.ModelManager.TowerDefenseModel.PhantomMessageCache.GetSuitableInstanceId()
     }
+    static GetSuitableStageId()
+    {
+        return ModelManager_1.ModelManager.TowerDefenseModel.PhantomMessageCache.GetSuitableStageId()
+    }
+    static CheckStageUnlockById(e)
+    {
+        var r = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseConfigById(e);
+        return !!r && (r.BossRush ? TowerDefenseController.CheckAllPrerequisiteStagesPassed() : !!TowerDefenseController.IsStageTimeReachedById(e) && (1 === r.Difficulty || (e = TowerDefenseController.GetSameGroupNormalStageId(r.GroupId)) <= 0 || TowerDefenseController.CheckStagePassedById(e)))
+    }
+    static IsStageTimeReachedById(e)
+    {
+        return ModelManager_1.ModelManager.TowerDefenseModel.PhantomMessageCache.IsStageUnlockedByTowerDefenseInstanceId(e)
+    }
+    static CheckStageSelectableById(e)
+    {
+        var r = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseConfigById(e);
+        return !!r && (r.BossRush ? TowerDefenseController.CheckStageUnlockById(e) : (r = TowerDefenseController.GetSameGroupNormalStageId(r.GroupId)) <= 0 ? TowerDefenseController.IsStageTimeReachedById(e) : TowerDefenseController.IsStageTimeReachedById(r))
+    }
+    static GetSameGroupNormalStageId(e)
+    {
+        var r = ModelManager_1.ModelManager.TowerDefenseModel.PhantomMessageCache.StageListCache;
+        if (r)
+            for (const t of r)
+            {
+                var n = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseConfigById(t.Id);
+                if (n && !n.BossRush && n.GroupId === e && 1 === n.Difficulty) return t.Id
+            }
+        return 0
+    }
+    static CheckAllPrerequisiteStagesPassed()
+    {
+        var e = ModelManager_1.ModelManager.TowerDefenseModel.PhantomMessageCache.StageListCache;
+        if (!e) return !1;
+        for (const n of e)
+        {
+            var r = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseConfigById(n.Id);
+            if (r && !r.BossRush && 1 === r.Difficulty && !TowerDefenseController.CheckStagePassedById(n.Id)) return !1
+        }
+        return !0
+    }
+    static GetSameGroupHardStageId(e)
+    {
+        var r = ModelManager_1.ModelManager.TowerDefenseModel.PhantomMessageCache.StageListCache;
+        if (r)
+            for (const t of r)
+            {
+                var n = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseConfigById(t.Id);
+                if (n && !n.BossRush && n.GroupId === e && 1 !== n.Difficulty) return t.Id
+            }
+        return 0
+    }
+    static GetLatestUnlockedGroupId()
+    {
+        var e = ModelManager_1.ModelManager.TowerDefenseModel.PhantomMessageCache.StageListCache;
+        if (!e) return 0;
+        let r = 0;
+        for (const t of e)
+        {
+            var n = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseConfigById(t.Id);
+            n && !n.BossRush && 1 === n.Difficulty && TowerDefenseController.IsStageTimeReachedById(t.Id) && (r = n.GroupId)
+        }
+        return r
+    }
+    static GetLastBossRushStageId()
+    {
+        var e = ModelManager_1.ModelManager.TowerDefenseModel.PhantomMessageCache.StageListCache;
+        if (!e) return 0;
+        let r = 0;
+        for (const t of e)
+        {
+            var n = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseConfigById(t.Id);
+            n && n.BossRush && (r = t.Id)
+        }
+        return r
+    }
+    static GetDefaultSelectStageId()
+    {
+        var e = ModelManager_1.ModelManager.TowerDefenseModel.PhantomMessageCache.StageListCache;
+        if (!e) return 0;
+        for (const t of e)
+        {
+            var r = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseConfigById(t.Id);
+            if (r && !r.BossRush && (TowerDefenseController.CheckStageUnlockById(t.Id) && !TowerDefenseController.CheckStagePassedById(t.Id))) return t.Id
+        }
+        var n;
+        e = TowerDefenseController.GetLastBossRushStageId();
+        return 0 < e && TowerDefenseController.CheckStageUnlockById(e) ? e : (e = TowerDefenseController.GetLatestUnlockedGroupId()) <= 0 ? 0 : 0 < (n = TowerDefenseController.GetSameGroupHardStageId(e)) ? n : TowerDefenseController.GetSameGroupNormalStageId(e)
+    }
+    static BuildStageLockedHintById(e)
+    {
+        var r = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseConfigById(e);
+        if (r) return r.BossRush ?
+        {
+            TextId: TowerDefenceDefine_1.LEVEL_TEXT_BOSS_RUSH_LOCKED
+        } : TowerDefenseController.IsStageTimeReachedById(e) ?
+        {
+            TextId: TowerDefenceDefine_1.LEVEL_TEXT_PRE_NORMAL_UNPASSED
+        } : (e = TowerDefenseController.BuildInstanceCountDownTextParam(r.InstanceId)) ?
+        {
+            TextId: TowerDefenceDefine_1.LEVEL_TEXT_COUNT_DOWN_WRAP,
+            Args: [e]
+        } : void 0
+    }
+    static CheckStagePassedById(e)
+    {
+        return ModelManager_1.ModelManager.TowerDefenseModel.PhantomMessageCache.StageMapCache.get(e)?.Passed ?? !1
+    }
+    static GetRecordByStageId(e)
+    {
+        return ModelManager_1.ModelManager.TowerDefenseModel.PhantomMessageCache.StageMapCache.get(e)?.Record ?? 0
+    }
     static GetPhantomSkillDescriptionArgsByPhantomId(e)
     {
-        var n = ModelManager_1.ModelManager.TowerDefenseModel;
-        if (n.CheckCurrentActivityShowDifferent()) return n = n.PhantomConfigCache.get(e);
-        e = PhantomItemByItemId_1.configPhantomItemByItemId.GetConfig(n.PhantomItemId).SkillId, ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSkillDescExByPhantomSkillIdAndQuality(e, 5)
-    }
-    static GetPhantomSkillDescriptionByPhantomId(e)
-    {
-        var n = ModelManager_1.ModelManager.TowerDefenseModel;
-        if (n.CheckCurrentActivityShowDifferent()) return n = n.PhantomConfigCache.get(e);
-        e = PhantomItemByItemId_1.configPhantomItemByItemId.GetConfig(n.PhantomItemId).SkillId, ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSkillBySkillId(e).DescriptionEx
+        var r = ModelManager_1.ModelManager.TowerDefenseModel;
+        if (r.CheckCurrentActivityShowDifferent()) return r = r.PhantomConfigCache.get(e);
+        e = PhantomItemByItemId_1.configPhantomItemByItemId.GetConfig(r.PhantomItemId).SkillId, ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSkillDescExByPhantomSkillIdAndQuality(e, 5)
     }
     static CheckActivityUnlockByCondition()
     {
@@ -631,6 +821,11 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
     {
         var e;
         return !!ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() && (e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(); 21 === ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e)?.InstSubType)
+    }
+    static CheckInBossRushInstance()
+    {
+        var e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
+        return TowerDefenceInstanceByInstanceId_1.configTowerDefenceInstanceByInstanceId.GetConfig(e)?.BossRush ?? !1
     }
     static CheckIsInstanceUnlock(e)
     {
@@ -672,15 +867,29 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
     static CheckAllPhantomsReady()
     {
         var e = ModelManager_1.ModelManager.TowerDefenseModel;
-        n = ModelManager_1.ModelManager.PlayerInfoModel.GetId();
-        for (const t of e.PhantomOwnerDataList)
-            if (n === t.PlayerId && 0 < t.RoleCfgId && t.PhantomId <= 0) return !1;
+        r = ModelManager_1.ModelManager.PlayerInfoModel.GetId();
+        for (const n of e.PhantomOwnerDataList)
+            if (r === n.PlayerId && 0 < n.RoleCfgId && n.PhantomId <= 0) return !1;
         return !0
+    }
+    static CheckHasSurvivalPhantom()
+    {
+        return ModelManager_1.ModelManager.TowerDefenseModel.CheckHasSurvivalPhantom()
+    }
+    static CheckSelectStageIsBossRush()
+    {
+        var e = ModelManager_1.ModelManager.InstanceDungeonEntranceModel;
+        e = TowerDefenseController.toa() ? e.GetMatchingId() : e.SelectInstanceId;
+        return TowerDefenceInstanceByInstanceId_1.configTowerDefenceInstanceByInstanceId.GetConfig(e)?.BossRush ?? !1
+    }
+    static CheckNeedSurvivalWarning()
+    {
+        return TowerDefenseController.CheckSelectStageIsBossRush() && !TowerDefenseController.CheckHasSurvivalPhantom()
     }
     static CheckIsTowerEntity(e)
     {
-        var n;
-        return !!TowerDefenseController.CheckInInstanceDungeon() && (n = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(), !!(n = TowerDefenceInstanceByInstanceId_1.configTowerDefenceInstanceByInstanceId.GetConfig(n))) && n.BaseEntityId === e.TrackTarget
+        var r;
+        return !!TowerDefenseController.CheckInInstanceDungeon() && (r = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(), !!(r = TowerDefenceInstanceByInstanceId_1.configTowerDefenceInstanceByInstanceId.GetConfig(r))) && r.BaseEntityId === e.TrackTarget
     }
     static toa()
     {
@@ -693,9 +902,9 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
     }
     static CheckInstancePassedByInstanceId(e)
     {
-        var n = ModelManager_1.ModelManager.TowerDefenseModel;
+        var r = ModelManager_1.ModelManager.TowerDefenseModel;
         e = TowerDefenceInstanceByInstanceId_1.configTowerDefenceInstanceByInstanceId.GetConfig(e);
-        return !!e && (n.PhantomMessageCache.StageMapCache.get(e.Id)?.Passed ?? !1)
+        return !!e && (r.PhantomMessageCache.StageMapCache.get(e.Id)?.Passed ?? !1)
     }
     static CheckCurrentPhantomIsOccupiedInUi()
     {
@@ -704,9 +913,9 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
     }
     static SetIsUiFlowOpen(e)
     {
-        var n = ModelManager_1.ModelManager.TowerDefenseModel;
-        n.IsUiFlowOpen = e;
-        n.IsPhantomViewOpened = !1
+        var r = ModelManager_1.ModelManager.TowerDefenseModel;
+        r.IsUiFlowOpen = e;
+        r.IsPhantomViewOpened = !1
     }
     static SetPhantomViewOpened(e)
     {
@@ -714,64 +923,93 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
     }
 }(exports.TowerDefenseController = TowerDefenseController).BuildPhantomIconItem = () => new TowerDefencePhantomIconItem_1.TowerDefensePhantomIconItem;
 TowerDefenseController.BuildPhantomSkillItem = () => new TowerDefencePhantomSkillItem_1.TowerDefensePhantomSkillItem;
-TowerDefenseController.BuildPhantomSkillInBattleItem = () => new TowerDefenceInBattleView_1.TowerDefensePhantomSkillInBattleItem;
+TowerDefenseController.BuildPhantomSkillInBattleItem = () => new TowerDefenceInBattleView_1.TowerDefenseInBattleInfoItem;
 TowerDefenseController.BuildPhantomIconScrollData = () =>
 {
-    var e, n, t;
-    r = [];
-    o = ModelManager_1.ModelManager.TowerDefenseModel;
-    a = o.SortedPhantomConfigCache;
-    i = ModelManager_1.ModelManager.InstanceDungeonEntranceModel;
-    for (const l of a) o.CheckPhantomAvailableInActivityByActivityId(l.ActivityId) && (e = PhantomItemByItemId_1.configPhantomItemByItemId.GetConfig(l.PhantomItemId); n = TowerDefenseController.toa() ? i.GetMatchingId() : i.SelectInstanceId, (t = TowerDefenceInstanceByInstanceId_1.configTowerDefenceInstanceByInstanceId.GetConfig(n)) || Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 64, "副本ID配置错误，无法在塔防副本配置中找到，请检查联机塔防表和副本表", ["选中的副本ID", n]); n = !t?.OptionalBuff.includes(l.Id) ?? !0; t = {
-        Type: 3,
-        Data:
+    var r = [];
+    n = ModelManager_1.ModelManager.TowerDefenseModel;
+    e = n.SortedPhantomConfigCache;
+    t = ModelManager_1.ModelManager.InstanceDungeonEntranceModel;
+    let o = void 0;
+    if (TowerDefenseController.toa())
+    {
+        o = new Map;
+        for (const D of ModelManager_1.ModelManager.InstanceDungeonModel.GetPrewarFormationDataList()) o.set(D.GetPlayerId(); D.GetOnlineNumber())
+    }
+    for (const M of e)
+        if (n.CheckPhantomAvailableInActivityByActivityId(M.ActivityId))
         {
-            ConfigId: l.Id,
-            HexColorPath: ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(l.MarkResourceId) ?? "",
-            IsLocked: n,
-            IsChosen: !1,
-            IsOccupied: o.CheckPhantomIsOccupied(l.Id)
-        },
-        PhantomId: l.PhantomItemId,
-        QualityId: e.QualityId,
-        IsLockVisibleBlack: n || !o.IsPhantomViewOpened
-    }, r.push(t));
-    return r.sort(TowerDefenseController.Bua), r
+            var a = PhantomItemByItemId_1.configPhantomItemByItemId.GetConfig(M.PhantomItemId);
+            l = TowerDefenseController.toa() ? t.GetMatchingId() : t.SelectInstanceId;
+            i = TowerDefenceInstanceByInstanceId_1.configTowerDefenceInstanceByInstanceId.GetConfig(l);
+            l = (i || Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 65, "副本ID配置错误，无法在塔防副本配置中找到，请检查联机塔防表和副本表", ["选中的副本ID", l]), !i?.OptionalBuff.includes(M.Id) ?? !0);
+            i = {
+                ConfigId: M.Id,
+                HexColorPath: ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(M.MarkResourceId) ?? "",
+                IsLocked: l,
+                IsChosen: !1,
+                IsOccupied: n.CheckPhantomIsOccupied(M.Id)
+            };
+            let e = void 0;
+            if (o)
+            {
+                var s;
+                _ = new Map;
+                for (const T of n.PhantomOwnerDataList) T.PhantomId !== TowerDefenceDefine_1.DEFAULT_ID && T.PhantomId === M.Id && void 0 !== (s = o.get(T.PlayerId)) && _.set(s, T.IsSelf || (_.get(s) ?? !1));
+                if (0 < _.size)
+                {
+                    var f, c;
+                    d = [];
+                    for ([f, c] of _) d.push(
+                    {
+                        Seat: f,
+                        IsSelf: c
+                    });
+                    d.sort((e, r) => e.Seat - r.Seat);
+                    e = {
+                        Players: d
+                    }
+                }
+            }
+            i = {
+                Type: 3,
+                Data: i,
+                PhantomId: M.PhantomItemId,
+                QualityId: a.QualityId,
+                IsLockVisibleBlack: l || !n.IsPhantomViewOpened,
+                MultiPlayer: e
+            };
+            r.push(i)
+        } return r.sort(TowerDefenseController.Bua), r
 };
 TowerDefenseController.BuildPhantomSkillLayoutData = () =>
 {
-    var e, n;
-    t = [];
-    r = ModelManager_1.ModelManager.TowerDefenseModel;
-    o = r.PhantomConfigCache.get(r.CurrentSelfPhantomIdInUiTemp);
-    a = TowerDefenseController.GetPhantomSkillDescriptionArgsByPhantomId(r.CurrentSelfPhantomIdInUiTemp);
-    for ([e, n] of o.SkillDataList.entries())
+    var e, r;
+    n = [];
+    t = ModelManager_1.ModelManager.TowerDefenseModel;
+    for ([e, r] of t.PhantomConfigCache.get(t.CurrentSelfPhantomIdInUiTemp).SkillDataList.entries()) n.push(
     {
-        var i = TowerDefenseController.GetPhantomSkillDescriptionByPhantomId(r.CurrentSelfPhantomIdInUiTemp) ?? n.Description;
-        t.push(
-        {
-            SkillTextId: n.Name,
-            DescriptionTextId: i,
-            DescriptionArgs: a,
-            Level: (e + 1).toString()
-        })
-    }
-    return t
+        SkillTextId: r.Name,
+        DescriptionTextId: r.Description,
+        DescriptionArgs: ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSkillDescExByPhantomSkillIdAndQuality(r.PhantomSkill, 5),
+        Level: (e + 1).toString()
+    });
+    return n
 };
 TowerDefenseController.BuildPhantomOtherData = () =>
 {
     var e;
-    n = ModelManager_1.ModelManager.TowerDefenseModel;
-    t = ModelManager_1.ModelManager.InstanceDungeonEntranceModel;
-    r = n.PhantomConfigCache.get(n.CurrentSelfPhantomIdInUiTemp);
-    if (r) return t = TowerDefenseController.toa() ? t.GetMatchingId() : t.SelectInstanceId;
-    e = TowerDefenceInstanceByInstanceId_1.configTowerDefenceInstanceByInstanceId.GetConfig(t);
-    r = {
-        NameTextId: r.PhantomNameTextId,
-        TypeIconPath: r.TypeIconPath,
-        TypeTextId: r.PhantomTypeTextId,
-        IsLocked: !e?.OptionalBuff.includes(n.CurrentSelfPhantomIdInUiTemp) ?? !0
-    }, Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 64, "塔防声骸选择界面杂项数据", ["ITowerDefensePhantomOtherData", r], ["instanceId", t]), r
+    r = ModelManager_1.ModelManager.TowerDefenseModel;
+    n = ModelManager_1.ModelManager.InstanceDungeonEntranceModel;
+    t = r.PhantomConfigCache.get(r.CurrentSelfPhantomIdInUiTemp);
+    if (t) return n = TowerDefenseController.toa() ? n.GetMatchingId() : n.SelectInstanceId;
+    e = TowerDefenceInstanceByInstanceId_1.configTowerDefenceInstanceByInstanceId.GetConfig(n);
+    t = {
+        NameTextId: t.PhantomNameTextId,
+        TypeIconPath: t.TypeIconPath,
+        TypeTextId: t.PhantomTypeTextId,
+        IsLocked: !e?.OptionalBuff.includes(r.CurrentSelfPhantomIdInUiTemp) ?? !0
+    }, Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 65, "塔防声骸选择界面杂项数据", ["ITowerDefensePhantomOtherData", t], ["instanceId", n]), t
 };
 TowerDefenseController.BuildPhantomIconInBattleData = () =>
 {
@@ -785,41 +1023,41 @@ TowerDefenseController.BuildPhantomIconInBattleData = () =>
 };
 TowerDefenseController.BuildPhantomSkillInBattleLayoutData = () =>
 {
-    var e, n;
-    t = [];
-    r = ModelManager_1.ModelManager.TowerDefenseModel;
-    o = r.GetCurrentPhantomSkillCfgListInBattle();
-    a = r.GetCurrentPhantomLevelInBattle();
-    i = r.GetCurrentPhantomIdInBattle();
-    for ([e, n] of o.entries())
+    var e, r;
+    n = [];
+    t = ModelManager_1.ModelManager.TowerDefenseModel;
+    o = t.GetCurrentPhantomSkillCfgListInBattle();
+    a = t.GetCurrentPhantomLevelInBattle();
+    l = a - 1;
+    i = TowerDefenseController.CheckInBossRushInstance();
+    s = a >= o.length;
+    for ([e, r] of o.entries())(i && !s || e === l) && n.push(
     {
-        var l = TowerDefenseController.GetPhantomSkillDescriptionByPhantomId(i) ?? n.Description;
-        t.push(
-        {
-            Skill: n.Name,
-            Description: l,
-            DescriptionArgs: r.GetCurrentPhantomSkillDescriptionArgsInBattle(),
-            IsUnlock: a > e
-        })
-    }
-    return t
+        Skill: r.Name,
+        Description: r.Description,
+        DescriptionArgs: ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSkillDescExByPhantomSkillIdAndQuality(r.PhantomSkill, 5),
+        IsUnlock: a > e,
+        IsCurrent: e === l
+    });
+    return n
 };
-TowerDefenseController.Bua = (e, n) =>
+TowerDefenseController.Bua = (e, r) =>
 {
     e = e.Data;
-    n = n.Data;
-    return e.IsLocked === n.IsLocked ? e.ConfigId - n.ConfigId : e.IsLocked ? 1 : -1
+    r = r.Data;
+    return e.IsLocked === r.IsLocked ? e.ConfigId - r.ConfigId : e.IsLocked ? 1 : -1
 };
 TowerDefenseController.HandleOnClickReward = () =>
 {
-    UiManager_1.UiManager.OpenView("ActivityRewardPopUpView", ModelManager_1.ModelManager.TowerDefenseModel.GetPreviewRewardData(), (e, n) =>
+    UiManager_1.UiManager.OpenView("TowerDefenseRewardView", ModelManager_1.ModelManager.TowerDefenseModel.GetPreviewRewardData(), (e, r) =>
     {
-        UiManager_1.UiManager.IsViewOpen("CommonActivityView") && UiManager_1.UiManager.GetViewByName("CommonActivityView")?.AddChildViewById(n)
+        var n = UiManager_1.UiManager.IsViewOpen("TowerDefenseLevelView") ? "TowerDefenseLevelView" : "CommonActivityView";
+        UiManager_1.UiManager.IsViewOpen(n) && UiManager_1.UiManager.GetViewByName(n)?.AddChildViewById(r)
     })
 };
 TowerDefenseController.aZs = () =>
 {
-    Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 64, "当塔防快速选人确定时"), TowerDefenseController.CheckInUiFlow() && (TowerDefenseController.Fea(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TowerDefensePhantomChanged))
+    Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 65, "当塔防快速选人确定时"), TowerDefenseController.CheckInUiFlow() && (TowerDefenseController.Fea(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TowerDefensePhantomChanged))
 };
 TowerDefenseController.hZs = () =>
 {};
@@ -837,35 +1075,31 @@ TowerDefenseController.Fil = () =>
 {
     TowerDefenseController.CheckInInstanceDungeon() && ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon().finally(() =>
     {
-        UiManager_1.UiManager.IsViewShow("ExploreRewardView") && UiManager_1.UiManager.CloseView("ExploreRewardView"), ModelManager_1.ModelManager.TowerDefenseModel.ResetAllCache()
+        UiManager_1.UiManager.IsViewShow("ExploreRewardView") && UiManager_1.UiManager.CloseView("ExploreRewardView");
+        var e = ModelManager_1.ModelManager.TowerDefenseModel;
+        e.IsNeedShowMainView = !0, e.ResetAllCache()
     })
 };
 TowerDefenseController.CZs = e =>
 {
-    ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.LeaveInstanceDungeon().finally(() =>
-    {
-        UiManager_1.UiManager.IsViewShow("ExploreRewardView") && UiManager_1.UiManager.CloseView("ExploreRewardView"), ModelManager_1.ModelManager.TowerDefenseModel.ResetAllCache()
-    })
+    TowerDefenseController.RequestChallengeQuit()
 };
 TowerDefenseController.gZs = e =>
 {
-    ModelManager_1.ModelManager.TowerDefenseModel.GetOrCreateParsedTowerDefenseMsg().CheckIfClose() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TowerDefenceActivityEnd") : ModelManager_1.ModelManager.GameModeModel.IsMulti ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 64, "奖励结算时，申请多人投票"), ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.SettleViewButtonSuccessOnMultiCallBack(e)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 64, "奖励结算时，申请单人重进副本"), ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.RestartInstanceDungeon().finally(() =>
-    {
-        UiManager_1.UiManager.IsViewShow("ExploreRewardView") && UiManager_1.UiManager.CloseView("ExploreRewardView")
-    }))
+    TowerDefenseController.HandleSettleViewRestart(e)
 };
-TowerDefenseController.mZs = (e, n) =>
+TowerDefenseController.mZs = (e, r) =>
 {
-    TowerDefenseController.CheckInInstanceDungeon() && Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 64, "战斗分数", ["scoreId", e], ["scoreValue", n])
+    TowerDefenseController.CheckInInstanceDungeon() && Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 65, "战斗分数", ["scoreId", e], ["scoreValue", r])
 };
 TowerDefenseController.WZs = () =>
 {
-    TowerDefenseController.CheckInUiFlow() || Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 64, "当前关闭的是副本入口面板，但是该面板不是因为由塔防活动拉起的");
+    TowerDefenseController.CheckInUiFlow() || Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 65, "当前关闭的是副本入口面板，但是该面板不是因为由塔防活动拉起的");
     TowerDefenseController.SetIsUiFlowOpen(!1)
 };
 TowerDefenseController.sZs = e =>
 {
-    Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 64, "当队伍选人变化时", ["Reason", e]), TowerDefenseController.CheckInUiFlow() && (TowerDefenseController.toa() ? TowerDefenseController.dZs() : ("单机切换队伍时" === e && ModelManager_1.ModelManager.TowerDefenseModel.RoleCfgId2PhantomIdMapCache.clear(), TowerDefenseController.Fea()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TowerDefensePhantomChanged))
+    Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 65, "当队伍选人变化时", ["Reason", e]), TowerDefenseController.CheckInUiFlow() && (TowerDefenseController.toa() ? TowerDefenseController.dZs() : ("单机切换队伍时" === e && ModelManager_1.ModelManager.TowerDefenseModel.RoleCfgId2PhantomIdMapCache.clear(), TowerDefenseController.Fea()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TowerDefensePhantomChanged))
 };
 TowerDefenseController.yCa = e =>
 {
@@ -874,7 +1108,7 @@ TowerDefenseController.yCa = e =>
 TowerDefenseController.yRa = () =>
 {
     var e;
-    TowerDefenseController.CheckInInstanceDungeon() && (e = ModelManager_1.ModelManager.TowerDefenseModel).DelayedEndNotify && (TowerDefenseController.ERa(e.DelayedEndNotify); e.DelayedEndNotify = void 0)
+    TowerDefenseController.hsy(), TowerDefenseController.CheckInInstanceDungeon() && (e = ModelManager_1.ModelManager.TowerDefenseModel).DelayedEndNotify && (TowerDefenseController.ERa(e.DelayedEndNotify); e.DelayedEndNotify = void 0)
 };
 TowerDefenseController.IRa = e =>
 {

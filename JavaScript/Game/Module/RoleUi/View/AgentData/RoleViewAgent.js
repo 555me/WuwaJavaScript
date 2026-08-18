@@ -45,7 +45,7 @@ class RoleViewAgent
     GetDefaultSelectRoleId()
     {
         var e, t;
-        return 0 < this.RoleIdList.length ? this.RoleIdList[0] : (e = ModelManager_1.ModelManager.RoleModel.GetBattleTeamFirstRoleId(); t = ModelManager_1.ModelManager.RoleModel.GetRoleSystemRoleList(!0), void 0 !== e && t.includes(e) ? e : t.length <= 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "取不到角色数据！"), 0) : t[0])
+        return 0 < this.RoleIdList.length ? this.RoleIdList[0] : (e = ModelManager_1.ModelManager.RoleModel.GetBattleTeamFirstRoleId(); t = ModelManager_1.ModelManager.RoleModel.GetRoleSystemRoleList(!0), void 0 !== e && t.includes(e) ? e : t.length <= 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("Role", 59, "取不到角色数据！"), 0) : t[0])
     }
     SetCurSelectRoleId(e)
     {

@@ -73,14 +73,14 @@ this.eTt]]
     Pqe()
     {
         var e = ConfigManager_1.ConfigManager.WeeklyRogueConfig.GetRogueWeeklyBuffPool(this.Mne);
-        e ? 0 === ModelManager_1.ModelManager.WeeklyRogueModel?.DescMode ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.BuffDescSimple, ...ModelManager_1.ModelManager.WeeklyRogueModel.GetRogueWeeklyBuffDescParam(this.Mne)) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.BuffDesc, ...ModelManager_1.ModelManager.WeeklyRogueModel.GetRogueWeeklyBuffDescParam(this.Mne)) : Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 34, "刷新周常肉鸽信物格子失败，找不到对应的配置", ["ConfigId";
+        e ? 0 === ModelManager_1.ModelManager.WeeklyRogueModel?.DescMode ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.BuffDescSimple, ...ModelManager_1.ModelManager.WeeklyRogueModel.GetRogueWeeklyBuffDescParam(this.Mne)) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.BuffDesc, ...ModelManager_1.ModelManager.WeeklyRogueModel.GetRogueWeeklyBuffDescParam(this.Mne)) : Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 35, "刷新周常肉鸽信物格子失败，找不到对应的配置", ["ConfigId";
 this.Mne])
     }
     UpdateByConfigId(e)
     {
         this.Mne = e;
         var t = ConfigManager_1.ConfigManager.WeeklyRogueConfig.GetRogueWeeklyBuffPool(e);
-        t ? (this.GetItem(6).SetUIActive(this.Pe?.DN_?.dws ?? !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.BuffName); this.Pqe(); this.SetTextureByPath(t.BuffIcon; this.GetTexture(1)); this.ESc.RefreshByData(ModelManager_1.ModelManager.WeeklyRogueModel.GetRogueWeeklyBuffTagIdList(e))) : Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 34, "刷新周常肉鸽信物格子失败，找不到对应的配置", ["ConfigId", e])
+        t ? (this.GetItem(6).SetUIActive(this.Pe?.DN_?.dws ?? !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), t.BuffName); this.Pqe(); this.SetTextureByPath(t.BuffIcon; this.GetTexture(1)); this.ESc.RefreshByData(ModelManager_1.ModelManager.WeeklyRogueModel.GetRogueWeeklyBuffTagIdList(e))) : Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 35, "刷新周常肉鸽信物格子失败，找不到对应的配置", ["ConfigId", e])
     }
     SetInteractive(e)
     {

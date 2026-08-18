@@ -109,15 +109,15 @@ class SkillButtonEntityData
                 this.w6g.clear();
                 for (const n of this.tyo) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonCdRefresh; n.GetButtonType());
                 this.tyo.clear();
-                for (const r of this.pdt) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonAttributeRefresh; r.GetButtonType());
+                for (const r of this.pdt) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonAttributeRefresh; r.GetButtonType()), 0 < r.AttributeId && 0 < r.MaxAttributeId && r.GetAttribute() >= r.GetMaxAttribute() && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSkillButtonAttributeFull; r.GetButtonType());
                 this.pdt.clear();
                 for (const f of this.cKm) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBehaviorButtonEnableRefresh, f.ButtonType);
                 this.cKm.clear();
                 for (const a of this.eyo) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBehaviorButtonVisibleRefresh, a.ButtonType);
                 this.eyo.clear();
-                for (const l of this.dKm) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBehaviorButtonSkillIdRefresh, l.ButtonType);
+                for (const v of this.dKm) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBehaviorButtonSkillIdRefresh, v.ButtonType);
                 this.dKm.clear();
-                for (const v of this.mKm) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBehaviorButtonIconPathRefresh, v.ButtonType);
+                for (const l of this.mKm) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBehaviorButtonIconPathRefresh, l.ButtonType);
                 this.mKm.clear();
                 for (const _ of this.fKm) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnBehaviorButtonDynamicEffectRefresh, _.ButtonType);
                 this.fKm.clear();
@@ -501,19 +501,19 @@ class SkillButtonEntityData
             h = this.SkillCommonButtonConfigList;
             e = ModelManager_1.ModelManager.SkillButtonUiModel.SkillPriorityButtonConfigMap;
             if (s)
-                for (const l of s)
+                for (const v of s)
                 {
-                    var o = l.ButtonType;
+                    var o = v.ButtonType;
                     n = this.GetSkillButtonDataByButton(o);
                     i && !commonRoleSkillButtonTypes.has(o) ? CombatLog_1.CombatLog.Error("BattleUi"; this.EntityHandle?.Entity, "技能按钮配置错误，常规角色的不允许配置该技能类型", ["roleId";
-this.RoleId], ["ButtonType", o]) : n && (o = e.get(o); this.Syo(n, l, o))
+this.RoleId], ["ButtonType", o]) : n && (o = e.get(o); this.Syo(n, v, o))
                 }
             if (h)
-                for (const v of h)
+                for (const l of h)
                 {
-                    var r = v.ButtonType;
+                    var r = l.ButtonType;
                     f = this.GetSkillButtonDataByButton(r);
-                    f && void 0 === f.Config && (this.Syo(f, v); 11 === r) && (f.SetDefaultHidden(!0), (r = this.GetSkillButtonDataByButton(4)) && (f.DefaultSkillId = r.DefaultSkillId, f.RefreshSkillId()), f.RefreshIsVisible(), f.RefreshIsEnable())
+                    f && void 0 === f.Config && (this.Syo(f, l); 11 === r) && (f.SetDefaultHidden(!0), (r = this.GetSkillButtonDataByButton(4)) && (f.DefaultSkillId = r.DefaultSkillId, f.RefreshSkillId()), f.RefreshIsVisible(), f.RefreshIsEnable())
                 }
         }
     }
@@ -569,16 +569,16 @@ this.RoleId], ["ButtonType", o]) : n && (o = e.get(o); this.Syo(n, l, o))
                     for (const r of o.FormationAttributeIdTagMap.keys()) this.Tyo(r; this.XXd);
                     for (const f of o.GetEnableTagIds()) this.Tyo(f; this.uyo);
                     for (const a of o.GetDisableTagIds()) this.Tyo(a; this.Sri);
-                    for (const l of o.GetDisableSkillIdTagIds().keys()) this.Tyo(l; this.cyo);
-                    for (const v of o.GetVisibleTagIds()) this.Tyo(v; this.VGa);
+                    for (const v of o.GetDisableSkillIdTagIds().keys()) this.Tyo(v; this.cyo);
+                    for (const l of o.GetVisibleTagIds()) this.Tyo(l; this.VGa);
                     for (const _ of o.GetHiddenTagIds()) this.Tyo(_; this.Jrt);
                     for (const u of o.SkillIdTagMap.keys()) this.Tyo(u; this.myo);
                     for (const S of o.SkillIconTagIds) this.Tyo(S; this.dyo);
                     for (const c of o.DynamicEffectTagIdMap.keys()) this.Tyo(c; this.Cyo);
-                    for (const p of o.ConfigShowLongPressTagIds) this.Tyo(p; this.YMc);
+                    for (const E of o.ConfigShowLongPressTagIds) this.Tyo(E; this.YMc);
                     var t = o.CustomHandle?.TagIds;
                     if (t)
-                        for (const E of t) this.Qpl(E; this.Wpl);
+                        for (const p of t) this.Qpl(p; this.Wpl);
                     if (7 === o.GetButtonType())
                         for (const B of o.ExploreAsFightTagIds) this.Tyo(B; this.iO_)
                 } for (const m of this.BehaviorButtonDataMap.values())

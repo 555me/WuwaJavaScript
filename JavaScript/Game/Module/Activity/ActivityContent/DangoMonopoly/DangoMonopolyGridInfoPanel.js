@@ -107,13 +107,13 @@ class DangoMonopolyGridInfoPanel extends UiPanelBase_1.UiPanelBase
     }
     async EnterStartGridUpdate()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "格子UI => 团子进入格子起步 - 开始起跳 - Burst", ["Id";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "格子UI => 团子进入格子起步 - 开始起跳 - Burst", ["Id";
 this.GridData.Id], ["Position";
 this.GridData.GetPosition()]), await this.PlaySequence("Burst")
     }
     async EnterEndGirdUpdate()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "格子UI => 团子进入到格子里之后 - 落地 - ShiftIn", ["Id";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "格子UI => 团子进入到格子里之后 - 落地 - ShiftIn", ["Id";
 this.GridData.Id], ["Position";
 this.GridData.GetPosition()]), await this.Promise?.Promise;
         this.UpdateHeight(), await this.PlaySequence("ShiftIn");
@@ -121,13 +121,13 @@ this.GridData.GetPosition()]), await this.Promise?.Promise;
     }
     async OutBeforeGridUpdate()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "格子UI => 团子从格子出来之前 - 未起跳 - Hide", ["Id";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "格子UI => 团子从格子出来之前 - 未起跳 - Hide", ["Id";
 this.GridData.Id], ["Position";
 this.GridData.GetPosition()]), await this.PlaySequence("Hide")
     }
     async OutStartGridUpdate()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "格子UI => 团子从格子出来起步 - 开始起跳 - ShiftOut", ["Id";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "格子UI => 团子从格子出来起步 - 开始起跳 - ShiftOut", ["Id";
 this.GridData.Id], ["Position";
 this.GridData.GetPosition()]);
         this.UpdateHeight(), await this.PlaySequence("ShiftOut");

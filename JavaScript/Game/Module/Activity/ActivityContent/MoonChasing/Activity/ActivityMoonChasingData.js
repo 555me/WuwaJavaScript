@@ -51,7 +51,7 @@ class ActivityMoonChasingData extends ActivityData_1.ActivityBaseData
                 this.LimitTimeRewardOn && this.eQs()
             }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "[ActivityMoonChasing] 活动配置不存在", ["Id";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 38, "[ActivityMoonChasing] 活动配置不存在", ["Id";
 this.Id])
     }
     NeedSelfControlFirstRedPoint()
@@ -132,7 +132,7 @@ this.Id])
                 ClickFunctionAndCloseSelf: r
             }
         }
-        Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "[ActivityMoonChasing] 活动限时奖励配置无配置", ["RewardId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 38, "[ActivityMoonChasing] 活动限时奖励配置无配置", ["RewardId", e])
     }
     SetRewardState(e, t)
     {

@@ -50,7 +50,7 @@ class PinballBattleRoleSkillItem extends UiPanelBase_1.UiPanelBase
         this.LAp = FNameUtil_1.FNameUtil.GetDynamicFName("percent");
         this.OnSkillClickCallback = void 0;
         this.W2p = 0;
-        this.i4p = (e, t) =>
+        this.t4p = (e, t) =>
         {
             this.dFe === e && this.RefreshPerformance()
         };
@@ -101,17 +101,17 @@ this.GjC]]
         this.RAp = this.GetTexture(15);
         this.rCC = this.GetSprite(12);
         this.OVc = new GenericLayout_1.GenericLayout(this.GetLayoutBase(8), () => new PinballBattleBuffItem);
-        this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballRoleStateChange; this.i4p)
+        this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballRoleStateChange; this.t4p)
     }
     OnBeforeDestroy()
     {
         this.ClearDelegate();
-        this.Hea?.Clear(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballRoleStateChange; this.i4p)
+        this.Hea?.Clear(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballRoleStateChange; this.t4p)
     }
     Refresh(e)
     {
         var t, i;
-        (this.dFe = e) === CommonDefine_1.INVALID_VALUE ? (this.ClearDelegate(); this.vJa = void 0; this.RefreshPerformanceByState(0)) : (t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleConfigById(e); this.SetTextureShowUntilLoaded(t.Icon; this.GetTexture(0)); this.SetSpriteByPath(t.RoleSkillIcon; this.GetSprite(16), !1); this.SetSpriteByPath(t.RoleSkillIcon; this.GetSprite(17), !1), (t = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.GetKscEntityByRoleId(e)?.KscEntity) ? (t = (this.vJa = t).GetSkillComp()) ? (i = t.AttrSet_) ? (this.BindAttrDelegate(i); this.qnp(); this.hCC(); this.RefreshPerformance(); this.pup(t); this.RefreshBuff()) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("PinballBattle", 90, "找不到角色id对应的属性集！RoleId：" + e) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("PinballBattle", 90, "找不到角色id对应的技能组件！RoleId：" + e) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("PinballBattle", 90, "找不到角色id对应的实体！RoleId：" + e))
+        (this.dFe = e) === CommonDefine_1.INVALID_VALUE ? (this.ClearDelegate(); this.vJa = void 0; this.RefreshPerformanceByState(0)) : (t = ConfigManager_1.ConfigManager.PinballConfig.GetPinballRoleConfigById(e); this.SetTextureShowUntilLoaded(t.Icon; this.GetTexture(0)); this.SetSpriteByPath(t.RoleSkillIcon; this.GetSprite(16), !1); this.SetSpriteByPath(t.RoleSkillIcon; this.GetSprite(17), !1), (t = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.GetKscEntityByRoleId(e)?.KscEntity) ? (t = (this.vJa = t).GetSkillComp()) ? (i = t.AttrSet_) ? (this.BindAttrDelegate(i); this.qnp(); this.hCC(); this.RefreshPerformance(); this.pup(t); this.RefreshBuff()) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("PinballBattle", 91, "找不到角色id对应的属性集！RoleId：" + e) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("PinballBattle", 91, "找不到角色id对应的技能组件！RoleId：" + e) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("PinballBattle", 91, "找不到角色id对应的实体！RoleId：" + e))
     }
     StartClickCooldown()
     {
@@ -141,7 +141,7 @@ this.GjC]]
     {
         var e = this.oCC?.Attrs_.Get(curChargeType) ?? 0;
         t = this.oCC?.Attrs_.Get(maxChargeType) ?? 0;
-        this.rCC?.SetFillAmount(MathUtils_1.MathUtils.Lerp(chargeBarRange[0], chargeBarRange[1], e / t)), e < t ? this.N$C = !1 : this.N$C || (this.N$C = !0, ActivityControllerHolder_1.ActivityControllerHolder.PinballController?.ShowRoleSkillMaxTips(this.dFe), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPinballRoleChargeMax; this.dFe), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "PinballRoleChargeMax"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[Pinball] 角色充能满提示"))
+        this.rCC?.SetFillAmount(MathUtils_1.MathUtils.Lerp(chargeBarRange[0], chargeBarRange[1], e / t)), e < t ? this.N$C = !1 : this.N$C || (this.N$C = !0, ActivityControllerHolder_1.ActivityControllerHolder.PinballController?.ShowRoleSkillMaxTips(this.dFe), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPinballRoleChargeMax; this.dFe), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "PinballRoleChargeMax"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 96, "[Pinball] 角色充能满提示"))
     }
     qnp()
     {

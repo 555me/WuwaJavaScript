@@ -23,7 +23,9 @@ class GuideTutorialView extends UiViewBase_1.UiViewBase
         this.TutorialInfo = void 0;
         this.IsPopView = !0;
         this.ZAe = void 0;
+        this._8v = !1;
         this.ePe = 0;
+        this.u8v = !1;
         this.tPe = void 0;
         this.SPe = void 0;
         this.iPe = void 0;
@@ -31,27 +33,27 @@ class GuideTutorialView extends UiViewBase_1.UiViewBase
         this.rPe = void 0;
         this.nPe = () =>
         {
-            var i, t, e;
-            !this.rPe && 0 < this.ePe && (t = (i = this.iPe.GetRootItem()).RelativeLocation, (e = this.GetItem(12)).SetUIRelativeLocation(new UE.Vector(-e.Width, e.RelativeLocation.Y, e.RelativeLocation.Z)); this.sPe(); this.oPe.GetRootItem().SetUIRelativeLocation(new UE.Vector(i.Width, t.Y, t.Z)); this.Og(this.ePe - 1); this.rPe = UE.LTweenBPLibrary.LocalPositionXTo(e, 0, TWEEN_TIME, 0, 6); this.rPe.OnCompleteCallBack.Bind(() =>
+            var i, t, s;
+            !this.rPe && 0 < this.ePe && (t = (i = this.iPe.GetRootItem()).RelativeLocation, (s = this.GetItem(12)).SetUIRelativeLocation(new UE.Vector(-s.Width, s.RelativeLocation.Y, s.RelativeLocation.Z)); this.sPe(); this.oPe.GetRootItem().SetUIRelativeLocation(new UE.Vector(i.Width, t.Y, t.Z)); this.Og(this.ePe - 1); this.rPe = UE.LTweenBPLibrary.LocalPositionXTo(s, 0, TWEEN_TIME, 0, 6); this.rPe.OnCompleteCallBack.Bind(() =>
             {
                 this.rPe = void 0
             }))
         };
         this.aPe = () =>
         {
-            var i, t, e;
-            !this.rPe && this.ePe < this.ZAe.length - 1 && (t = (i = this.iPe.GetRootItem()).RelativeLocation, (e = this.GetItem(12)).SetUIRelativeLocation(new UE.Vector(e.Width, e.RelativeLocation.Y, e.RelativeLocation.Z)); this.sPe(); this.oPe.GetRootItem().SetUIRelativeLocation(new UE.Vector(-i.Width, t.Y, t.Z)); this.Og(this.ePe + 1); this.rPe = UE.LTweenBPLibrary.LocalPositionXTo(e, 0, TWEEN_TIME, 0, 6); this.rPe.OnCompleteCallBack.Bind(() =>
+            var i, t, s;
+            !this.rPe && this.ePe < this.ZAe.length - 1 && (t = (i = this.iPe.GetRootItem()).RelativeLocation, (s = this.GetItem(12)).SetUIRelativeLocation(new UE.Vector(s.Width, s.RelativeLocation.Y, s.RelativeLocation.Z)); this.sPe(); this.oPe.GetRootItem().SetUIRelativeLocation(new UE.Vector(-i.Width, t.Y, t.Z)); this.Og(this.ePe + 1); this.rPe = UE.LTweenBPLibrary.LocalPositionXTo(s, 0, TWEEN_TIME, 0, 6); this.rPe.OnCompleteCallBack.Bind(() =>
             {
                 this.rPe = void 0
             }))
         };
-        this.hPe = (i, t, e) =>
+        this.hPe = (i, t, s) =>
         {
-            var s = void 0;
-            return (s = new TutorialPageItem_1.TutorialPageItem(t)).Init(), s.UpdateShow(!1),
+            var e = void 0;
+            return (e = new TutorialPageItem_1.TutorialPageItem(t)).Init(), e.UpdateShow(!1),
             {
-                Key: e,
-                Value: s
+                Key: s,
+                Value: e
             }
         };
         this.K3t = i =>
@@ -124,10 +126,10 @@ this.aPe]]
         this.ZAe = ConfigManager_1.ConfigManager.GuideConfig.GetGuideTutorialPageIds(this.TutorialInfo.GuideId);
         this.DZt();
         this.ZAe.length <= 1 ? (this.GetButton(7).RootUIComp.SetUIActive(!1); this.GetButton(8).RootUIComp.SetUIActive(!1); this.GetItem(4).SetUIActive(!1)) : (this.GetButton(7).RootUIComp.SetUIActive(!0); this.GetButton(8).RootUIComp.SetUIActive(!0); this.GetItem(4).SetUIActive(!0); this.tPe.RebuildLayoutByDataNew(this.ZAe));
-        var i = ConfigManager_1.ConfigManager.GuideConfig.GetGuideTutorial(this.TutorialInfo.GuideId).RequireReadAll;
-        this.GetButton(2).RootUIComp.SetUIActive(!i);
-        this.GetButton(13).RootUIComp.SetUIActive(!i);
-        this.GetItem(14).SetUIActive(i);
+        this._8v = !0;
+        this.GetButton(2).RootUIComp.SetUIActive(!1);
+        this.GetButton(13).RootUIComp.SetUIActive(!1);
+        this.GetItem(14).SetUIActive(!0);
         this.Og(0)
     }
     OnBeforeShow()
@@ -138,7 +140,8 @@ this.aPe]]
     {
         1 < this.ZAe.length && (this.tPe.GetLayoutItemByIndex(this.ePe).UpdateShow(!1); this.tPe.GetLayoutItemByIndex(i).UpdateShow(!0); this.GetButton(7).SetSelfInteractive(0 < i); this.GetButton(8).SetSelfInteractive(i < this.ZAe.length - 1); this.oPe) && (t = ConfigManager_1.ConfigManager.GuideConfig.GetGuideTutorialPage(this.ZAe[this.ePe]); this.oPe.RefreshPage(t));
         this.ePe = i;
-        this.ePe === this.ZAe.length - 1 && (this.GetButton(2).RootUIComp.SetUIActive(!0); this.GetButton(13).RootUIComp.SetUIActive(!0));
+        this.ePe === this.ZAe.length - 1 && (this.GetButton(2).RootUIComp.SetUIActive(!0); this.GetButton(13).RootUIComp.SetUIActive(!0); this.u8v = !0);
+        this.GetItem(14).SetUIActive(!this.u8v && this._8v);
         var t = ConfigManager_1.ConfigManager.GuideConfig.GetGuideTutorialPage(this.ZAe[this.ePe]);
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.Title);
         this.iPe.RefreshPage(t)

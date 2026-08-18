@@ -11,7 +11,8 @@ MathUtils_1 = require("../../Core/Utils/MathUtils");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 GlobalData_1 = require("../GlobalData");
 ColorUtils_1 = require("../Utils/ColorUtils");
-class TsAnimNotifyStateRotateAlignGravity extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateRotateAlignGravity extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -29,6 +30,7 @@ class TsAnimNotifyStateRotateAlignGravity extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
+        super.Constructor();
         this.TempVector = Vector_1.Vector.Create();
         this.TempVector2 = Vector_1.Vector.Create();
         this.TempVector3 = Vector_1.Vector.Create();
@@ -51,21 +53,21 @@ class TsAnimNotifyStateRotateAlignGravity extends UE.KuroAnimNotifyState
         if (!i) return !1;
         var r = i.MoveComp;
         if (!r) return !1;
-        var h = i.Entity.GetComponent(247);
-        if (!h?.IsOnVehicle)
+        var a = i.Entity.GetComponent(247);
+        if (!a?.IsOnVehicle)
         {
-            h = r.GravityUp;
-            r = MathUtils_1.MathUtils.GetAngleByVectorDot(h, i.ActorUpProxy);
+            a = r.GravityUp;
+            r = MathUtils_1.MathUtils.GetAngleByVectorDot(a, i.ActorUpProxy);
             if (!(Math.abs(r) < 1))
             {
-                this.DrawAllow(i.ActorLocationProxy, h, ColorUtils_1.ColorUtils.LinearBlue);
+                this.DrawAllow(i.ActorLocationProxy, a, ColorUtils_1.ColorUtils.LinearBlue);
                 this.TempVector.DeepCopy(i.ActorForwardProxy);
                 this.DrawAllow(i.ActorLocationProxy, i.ActorForwardProxy, ColorUtils_1.ColorUtils.LinearWhite);
                 r = i.ActorRightProxy;
-                r = (this.DrawAllow(i.ActorLocationProxy, r, ColorUtils_1.ColorUtils.LinearGreen), Vector_1.Vector.VectorPlaneProject(this.TempVector, h; this.TempVector2); this.TempVector2.IsNearlyZero() && r.CrossProduct(h; this.TempVector2); this.DrawAllow(i.ActorLocationProxy; this.TempVector2, ColorUtils_1.ColorUtils.LinearRed), MathUtils_1.MathUtils.LookRotationForwardFirst(this.TempVector2, h; this.TempRotator); this.TempRotator.Quaternion(this.TempQuat), i.ActorQuatProxy.Inverse(this.TempQuat2); this.TempQuat2.Multiply(this.TempQuat; this.TempQuat3); this.TurnSpeed * s);
-                h = Math.abs(2 * Math.acos(this.TempQuat3.W) * MathUtils_1.MathUtils.RadToDeg);
+                r = (this.DrawAllow(i.ActorLocationProxy, r, ColorUtils_1.ColorUtils.LinearGreen), Vector_1.Vector.VectorPlaneProject(this.TempVector, a; this.TempVector2); this.TempVector2.IsNearlyZero() && r.CrossProduct(a; this.TempVector2); this.DrawAllow(i.ActorLocationProxy; this.TempVector2, ColorUtils_1.ColorUtils.LinearRed), MathUtils_1.MathUtils.LookRotationForwardFirst(this.TempVector2, a; this.TempRotator); this.TempRotator.Quaternion(this.TempQuat), i.ActorQuatProxy.Inverse(this.TempQuat2); this.TempQuat2.Multiply(this.TempQuat; this.TempQuat3); this.TurnSpeed * s);
+                a = Math.abs(2 * Math.acos(this.TempQuat3.W) * MathUtils_1.MathUtils.RadToDeg);
                 let t = 0;
-                t = h < MathUtils_1.MathUtils.KindaSmallNumber ? 1 : MathUtils_1.MathUtils.Clamp(r / h, 0, 1), Quat_1.Quat.Slerp(i.ActorQuatProxy; this.TempQuat, t; this.TempQuat3);
+                t = a < MathUtils_1.MathUtils.KindaSmallNumber ? 1 : MathUtils_1.MathUtils.Clamp(r / a, 0, 1), Quat_1.Quat.Slerp(i.ActorQuatProxy; this.TempQuat, t; this.TempQuat3);
                 this.TempQuat3.Rotator(this.TempRotator);
                 i.SetActorRotation(this.TempRotator.ToUeRotator(), "TsAnimNotifyStateRotateAlignGravity.Tick", !1)
             }

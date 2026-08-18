@@ -24,13 +24,13 @@ class GuessJokerUtils
     {
         var a = [];
         for (const t of e) a.push(t.GetGlobalIndex());
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, r + ": cards index", ["globalIndexList", a.join(",")])
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 79, r + ": cards index", ["globalIndexList", a.join(",")])
     }
     static LogCardsIdList(e; r = "")
     {
         var a = [];
         for (const t of e) a.push(t.Data.Id);
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, r + ": cards ids", ["idList", a.join(",")])
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 79, r + ": cards ids", ["idList", a.join(",")])
     }
     static CalculateCardLayoutInfo(r, e)
     {

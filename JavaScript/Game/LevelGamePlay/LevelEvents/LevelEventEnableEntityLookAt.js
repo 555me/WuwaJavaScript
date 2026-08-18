@@ -11,7 +11,7 @@ class LevelEventEnableEntityLookAt extends LevelGeneralBase_1.LevelEventBase
 {
     ExecuteNew(e, o)
     {
-        e ? ModelManager_1.ModelManager.AiModel?.EnableEntityLookAt(e) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 42, "LevelEventEnableEntityLookAt 参数配置错误")
+        e ? ModelManager_1.ModelManager.AiModel?.EnableEntityLookAt(e) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 43, "LevelEventEnableEntityLookAt 参数配置错误")
     }
 }
 exports.LevelEventEnableEntityLookAt = LevelEventEnableEntityLookAt;

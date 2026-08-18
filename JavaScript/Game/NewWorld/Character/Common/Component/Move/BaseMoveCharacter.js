@@ -4,11 +4,8 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.BaseMoveCharacter = void 0;
-const cpp_1 = require("cpp");
-UE = require("ue");
-Info_1 = require("../../../../../../Core/Common/Info");
+const UE = require("ue");
 Log_1 = require("../../../../../../Core/Common/Log");
-LogAnalyzer_1 = require("../../../../../../Core/Common/LogAnalyzer");
 Protocol_1 = require("../../../../../../Core/Define/Net/Protocol");
 EntitySystem_1 = require("../../../../../../Core/Entity/EntitySystem");
 RegisterComponent_1 = require("../../../../../../Core/Entity/RegisterComponent");
@@ -23,8 +20,6 @@ EventSystem_1 = require("../../../../../Common/Event/EventSystem");
 GlobalData_1 = require("../../../../../GlobalData");
 ModelManager_1 = require("../../../../../Manager/ModelManager");
 ColorUtils_1 = require("../../../../../Utils/ColorUtils");
-CombatDebugController_1 = require("../../../../../Utils/CombatDebugController");
-WorldFunctionLibrary_1 = require("../../../../../World/Bridge/WorldFunctionLibrary");
 CharacterUnifiedStateTypes_1 = require("../Abilities/CharacterUnifiedStateTypes");
 MoveToLocationController_1 = require("./MoveToLocationController");
 PatrolMoveLogic_1 = require("./PatrolMoveLogic");
@@ -36,7 +31,6 @@ NO_RESET_ANGLE = 20;
 NO_RESET_DISTANCE = 50;
 PER_TICK_MIN_MOVE_SPEED = 30;
 WHILE_UPDATE_MOVE_POINT_COUNT = 2;
-IS_WITH_EDITOR = cpp_1.KuroApplication.IsWithEditor() ? 1 : void 0;
 class BaseMoveCharacter
 {
     constructor()
@@ -80,14 +74,14 @@ class BaseMoveCharacter
             i.F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId());
             i.P5n = this.Hte.ActorLocationProxy;
             i.g8n = void 0;
-            t.iVn = [i], Net_1.Net.Send(27928, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "向服务器同步NPC位置", ["EntityId";
+            t.iVn = [i], Net_1.Net.Send(22126, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "向服务器同步NPC位置", ["EntityId";
 this.Jh.Id], ["PbDataId";
 this.wDe], ["X", i.P5n.X], ["Y", i.P5n.Y], ["Z", i.P5n.Z])
         };
         this.xsa = (t, i) =>
         {
-            var e;
-            this.MJo.TargetPoint && (e = this.bJo(this.MJo.TargetPoint.MoveState)) && CharacterUnifiedStateTypes_1.legalMoveStates.get(i).has(e) && this.rJo.SetMoveState(e)
+            var s;
+            this.MJo.TargetPoint && (s = this.bJo(this.MJo.TargetPoint.MoveState)) && CharacterUnifiedStateTypes_1.legalMoveStates.get(i).has(s) && this.rJo.SetMoveState(s)
         };
         this.Eac = !1
     }
@@ -123,25 +117,25 @@ this.wDe], ["X", i.P5n.X], ["Y", i.P5n.Y], ["Z", i.P5n.Z])
     Dlh(t)
     {
         let i = !1;
-        e = !1;
-        var s = this.sJo || this.rJo?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb;
+        s = !1;
+        var e = this.sJo || this.rJo?.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Climb;
         let h = this.EJo.UpdateMove(t);
         r = 0;
         for (; !h && this.IsRunning && r < WHILE_UPDATE_MOVE_POINT_COUNT;)
         {
-            if (r++; e = e || 0 <= this.MJo.TargetPoint.Index; this.TJo(); this.QRp(s, t)) return;
-            if (i = !0, !this.LJo()) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 42, "未能正常获取下个移动点，巡逻失败结束", ["EntityId";
+            if (r++; s = s || 0 <= this.MJo.TargetPoint.Index; this.TJo(); this.QRp(e, t)) return;
+            if (i = !0, !this.LJo()) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "未能正常获取下个移动点，巡逻失败结束", ["EntityId";
 this.Jh.Id], ["PbDataId";
 this.wDe]), void this.MoveEnd(2);
             if (this.JLe?.ResetAllPoints) break;
             h = this.EJo.UpdateMove(t)
-        }!s && this.EJo.ResetLastPointCondition() && this.DJo() && this.mqn(t), i && e && this.RJo();
+        }!e && this.EJo.ResetLastPointCondition() && this.DJo() && this.mqn(t), i && s && this.Tty();
         this.cJo && t > MathCommon_1.MathCommon.KindaSmallNumber && this.UJo(t, i)
     }
     QRp(t, i)
     {
-        var e;
-        return !!this.MJo.CheckMoveLastPoint() && (e = this.EJo.ResetLastPointCondition(), !t && e && this.mqn(i); this.JLe?.EnablePlayerAccurateMoveToTarget && (this.Hte?.ClearInput(); this.EJo.ForceSetToLastPatrolPoint(this.CurrentToLocation, i); this.rJo?.Valid) && CharacterUnifiedStateTypes_1.legalMoveStates.get(this.rJo.PositionState)?.has(CharacterUnifiedStateTypes_1.ECharMoveState.Stand) && this.rJo.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Stand); this.RJo(); this.MoveEnd(1), !0)
+        var s;
+        return !!this.MJo.CheckMoveLastPoint() && (s = this.EJo.ResetLastPointCondition(), !t && s && this.mqn(i); this.JLe?.EnablePlayerAccurateMoveToTarget && (this.Hte?.ClearInput(); this.EJo.ForceSetToLastPatrolPoint(this.CurrentToLocation, i); this.rJo?.Valid) && CharacterUnifiedStateTypes_1.legalMoveStates.get(this.rJo.PositionState)?.has(CharacterUnifiedStateTypes_1.ECharMoveState.Stand) && this.rJo.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Stand); this.JLe?.NoAsyncPoint || this.Tty(); this.MoveEnd(1), !0)
     }
     mqn(t)
     {
@@ -159,13 +153,13 @@ this.wDe]), void this.MoveEnd(2);
     }
     UJo(t, i)
     {
-        var e = Vector_1.Vector.Dist(this.Hte.ActorLocationProxy; this.CurrentToLocation);
-        if (Math.abs(this.CJo - e) / t > PER_TICK_MIN_MOVE_SPEED || 0 === this.CJo || i) this.dJo = this.mJo;
-        else if (this.dJo -= t; this.dJo <= 0) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 42, "检测到移动行为不符合预期,持续卡住超时,返回移动失败", ["EntityId";
+        var s = Vector_1.Vector.Dist(this.Hte.ActorLocationProxy; this.CurrentToLocation);
+        if (Math.abs(this.CJo - s) / t > PER_TICK_MIN_MOVE_SPEED || 0 === this.CJo || i) this.dJo = this.mJo;
+        else if (this.dJo -= t; this.dJo <= 0) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "检测到移动行为不符合预期,持续卡住超时,返回移动失败", ["EntityId";
 this.Jh.Id], ["PbDataId";
 this.wDe], ["超时时限";
 this.mJo]), void this.MoveEnd(2);
-        this.CJo = e
+        this.CJo = s
     }
     LJo()
     {
@@ -187,7 +181,7 @@ this.mJo]), void this.MoveEnd(2);
     StopMove()
     {
         var t;
-        this.IsRunning && (this.Hte.ClearInput(); t = this.MJo.UpdatePreIndex(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "中断巡逻", ["EntityId";
+        this.IsRunning && (this.Hte.ClearInput(); t = this.MJo.UpdatePreIndex(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "中断巡逻", ["EntityId";
 this.Jh.Id], ["PbDataId";
 this.wDe], ["Index";
 this.MJo.TargetIndex], ["PreIndex", t], ["CurrentLoc";
@@ -218,29 +212,29 @@ this.Hte.ActorLocationProxy]); this.PJo())
             this.vJo = i.Callback, i.ReturnTimeoutFailed && 0 !== i.ReturnTimeoutFailed ? (this.cJo = !0; this.mJo = i.ReturnTimeoutFailed; this.dJo = i.ReturnTimeoutFailed) : this.cJo = !1;
             this.MJo.UpdateMovePoints(i);
             this.bre?.InitPathMovePoints(i);
-            var e = ModelManager_1.ModelManager.MonsterGroupPatrolModel?.GetMonsterInfoByEntityId(this.Jh.Id);
-            if (this.LGp.length = 0, e?.Group?.GroupInfo.size)
-                for (var [, s] of e.Group.GroupInfo) s.IsCaptain || (s = EntitySystem_1.EntitySystem.GetComponent(s.EntityId, 53)) && (s.InitPathMovePoints(i); this.LGp.push(s));
+            var s = ModelManager_1.ModelManager.MonsterGroupPatrolModel?.GetMonsterInfoByEntityId(this.Jh.Id);
+            if (this.LGp.length = 0, s?.Group?.GroupInfo.size)
+                for (var [, e] of s.Group.GroupInfo) e.IsCaptain || (e = EntitySystem_1.EntitySystem.GetComponent(e.EntityId, 53)) && (e.InitPathMovePoints(i); this.LGp.push(e));
             this.sJo = this.MJo.TargetPoint?.PosState === CharacterUnifiedStateTypes_1.ECharPositionState.Air || i.IsFly;
-            this.yJo(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "开始巡逻", ["EntityId";
+            this.yJo(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "开始巡逻", ["EntityId";
 this.Jh.Id], ["PbDataId";
 this.wDe], ["循环巡逻", i.Loop], ["环形巡逻", i.CircleMove ?? !1], ["飞行模式";
 this.sJo], ["寻路";
 this.aJo], ["容差";
 this.nJo], ["碰撞启用";
 this.Hte?.DisableCollisionHandle?.Empty]);
-            var e = Vector_1.Vector.Dist2D(this.uJo; this.Hte.ActorLocationProxy);
+            var s = Vector_1.Vector.Dist2D(this.uJo; this.Hte.ActorLocationProxy);
             let t = !1;
-            i.UsePreviousIndex && this._Jo && e > this.nJo ? (t = this.AJo(this.uJo; this.MJo.TargetPoint.Position, e > NAV_DISTANCE || this.aJo, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "恢复中断巡逻", ["EntityId";
+            i.UsePreviousIndex && this._Jo && s > this.nJo ? (t = this.AJo(this.uJo; this.MJo.TargetPoint.Position, s > NAV_DISTANCE || this.aJo, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "恢复中断巡逻", ["EntityId";
 this.Jh.Id], ["PbDataId";
 this.wDe], ["当前目标点Index";
 this.MJo.TargetIndex], ["PreLocation";
 this.uJo], ["Current";
-this.Hte.ActorLocationProxy])) : (this._Jo = !1; t = this.AJo(void 0; this.MJo.TargetPoint.Position; this.aJo || !!i.NavigateToStartPos, !0)), t || (this.MoveEnd(2), Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 42, "未正常生成寻路路径，巡逻失败结束", ["EntityId";
+this.Hte.ActorLocationProxy])) : (this._Jo = !1; t = this.AJo(void 0; this.MJo.TargetPoint.Position; this.aJo || !!i.NavigateToStartPos, !0)), t || (this.MoveEnd(2), Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "未正常生成寻路路径，巡逻失败结束", ["EntityId";
 this.Jh.Id], ["PbDataId";
 this.wDe]))
         }
-        else e = this.Jh?.GetComponent(0), Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 50, "[BaseMoveCharacter.MoveAlongPath]获取ActorComp失败", ["PbDataId", e?.GetPbDataId()])
+        else s = this.Jh?.GetComponent(0), Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 51, "[BaseMoveCharacter.MoveAlongPath]获取ActorComp失败", ["PbDataId", s?.GetPbDataId()])
     }
     MoveEnd(t)
     {
@@ -248,13 +242,13 @@ this.wDe]))
         this.StopMove();
         this.MJo.Reset();
         this.SJo(t);
-        this.Eac && (this.Iac(CharacterUnifiedStateTypes_1.ECharMoveState.Run); this.Eac = !1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "结束巡逻", ["EntityId";
+        this.Eac && (this.Iac(CharacterUnifiedStateTypes_1.ECharMoveState.Run); this.Eac = !1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "结束巡逻", ["EntityId";
 this.Jh.Id], ["PbDataId";
 this.wDe], ["EndState", t])
     }
-    AJo(t, i, e, s)
+    AJo(t, i, s, e)
     {
-        if (this.tKo = [], !s && t || (this.gJo.DeepCopy(this.Hte.LastActorLocation); this.sJo || (this.gJo.Z -= this.Hte.HalfHeight); this.tKo.push(this.gJo)), t && this.tKo.push(t); this.tKo.push(i), e)
+        if (this.tKo = [], !e && t || (this.gJo.DeepCopy(this.Hte.LastActorLocation); this.sJo || (this.gJo.Z -= this.Hte.HalfHeight); this.tKo.push(this.gJo)), t && this.tKo.push(t); this.tKo.push(i), s)
         {
             this.hse = [];
             this.hse.push(this.tKo[0]);
@@ -272,13 +266,13 @@ this.wDe], ["EndState", t])
         else this.EJo.UpdateMovePath(this.tKo; this.sJo; this.lJo; this.nJo);
         return !0
     }
-    xJo(t, i, e)
+    xJo(t, i, s)
     {
-        return AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(this.Hte.Owner.GetWorld(), t.ToUeVector(), i.ToUeVector(), e, !1; this.JLe?.StrictNavigation) && 0 < e.length
+        return AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(this.Hte.Owner.GetWorld(), t.ToUeVector(), i.ToUeVector(), s, !1; this.JLe?.StrictNavigation) && 0 < s.length
     }
     TJo()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "到达点", ["EntityId";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "到达点", ["EntityId";
 this.Jh.Id], ["PbDataId";
 this.wDe], ["TargetIndex";
 this.MJo.TargetIndex], ["MovePoint.length";
@@ -289,36 +283,9 @@ this.aJo]);
         this.MJo.OnArriveMovePoint();
         this.MJo.TargetPoint?.PosState && (this.sJo = this.MJo.TargetPoint?.PosState === CharacterUnifiedStateTypes_1.ECharPositionState.Air)
     }
-    RJo()
+    Tty()
     {
-        var t;
-        this.JLe?.NoAsyncPoint || ((t = WorldFunctionLibrary_1.default.GetEntityTypeByEntity(this.Hte.Entity.Id)) === Protocol_1.Aki.Protocol.kks.Proto_Npc && this.wJo(); t === Protocol_1.Aki.Protocol.kks.Proto_Monster && this.BJo())
-    }
-    BJo()
-    {
-        var t = this.Hte.Entity.GetComponent(76);
-        i = t.GetCurrentMoveSample();
-        e = (i.P5n = this.Hte.ActorLocationProxy, t.PendingMoveInfos.push(i), Protocol_1.Aki.Protocol.Yus.create());
-        e.uhh = ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.OwnerId : ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), e.WRs.push(t.CollectPendingMoveInfos()), Net_1.Net.Send(18891, e), Info_1.Info.IsBuildDevelopmentOrDebug && (t = {
-            scene_id: ModelManager_1.ModelManager.CreatureModel.GetSceneId(),
-            instance_id: ModelManager_1.ModelManager.CreatureModel.GetInstanceId(),
-            msg_id: 18891,
-            immediately: !0,
-            sub_count: e.WRs.length,
-            is_multi: ModelManager_1.ModelManager.GameModeModel.IsMulti,
-            ed: IS_WITH_EDITOR,
-            br: LogAnalyzer_1.LogAnalyzer.GetBranch()
-        }; e = JSON.stringify(t), CombatDebugController_1.CombatDebugController.DataReport("COMBAT_MESSAGE_COUNT", e)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "向服务器同步怪物位置", ["EntityId";
-this.Jh.Id], ["PbDataId";
-this.wDe], ["X", i.P5n.X], ["Y", i.P5n.Y], ["Z", i.P5n.Z])
-    }
-    wJo()
-    {
-        var t = Protocol_1.Aki.Protocol.Zks.create();
-        i = (t.F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()); t.P5n = this.Hte.ActorLocationProxy; t.g8n = this.Hte.ActorRotationProxy, Protocol_1.Aki.Protocol.ecs.create());
-        i.iVn = [t], Net_1.Net.Send(27928, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "向服务器同步NPC位置", ["EntityId";
-this.Jh.Id], ["PbDataId";
-this.wDe], ["X", t.P5n.X], ["Y", t.P5n.Y], ["Z", t.P5n.Z])
+        this.JLe?.NoAsyncPoint || this.Jh.GetComponent(50)?.MoveController.PushMoveInfo()
     }
     yJo()
     {

@@ -42,11 +42,11 @@ class FloroRanchEntityActionSystem
     static async ExecuteWageSettleAction(a)
     {
         var t;
-        this.o3u() && ((t = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetGamePlayView()).SetMaskPanelActive(!0); this.vxu = new FloroRanchWageSettleAction_1.FloroRanchWageSettleAction(a), await this.vxu.ExecuteAction(); this.vxu = void 0; a = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetWageSettleWaitTime() + ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetBezierCurveTime() + ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetPopupRewardStayTime(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("FloroRanchGamePlay", 78, "ExecuteWageSettleAction 等待时间", ["speed", ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetTimeDilation()], ["waitTime", a]), await ModelManager_1.ModelManager.FloroRanchGamePlayModel.FloroRanchTimerSystem.Wait(a); t.SetMaskPanelActive(!1))
+        this.o3u() && ((t = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetGamePlayView()).SetMaskPanelActive(!0); this.vxu = new FloroRanchWageSettleAction_1.FloroRanchWageSettleAction(a), await this.vxu.ExecuteAction(); this.vxu = void 0; a = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetWageSettleWaitTime() + ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetBezierCurveTime() + ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetPopupRewardStayTime(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("FloroRanchGamePlay", 79, "ExecuteWageSettleAction 等待时间", ["speed", ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetTimeDilation()], ["waitTime", a]), await ModelManager_1.ModelManager.FloroRanchGamePlayModel.FloroRanchTimerSystem.Wait(a); t.SetMaskPanelActive(!1))
     }
     static o3u()
     {
-        return !this.vxu || (Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanchEntityActionSystem ExecuteActionList 正在执行"), !1)
+        return !this.vxu || (Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 59, "FloroRanchEntityActionSystem ExecuteActionList 正在执行"), !1)
     }
     static Pause()
     {
@@ -90,10 +90,10 @@ class FloroRanchEntityActionSystem
                 return new FloroRanchToyLevelUpActionData_1.FloroRanchToyLevelUpActionData(a);
             case Protocol_1.Aki.Protocol.kSu.Proto_StageTributeChange:
                 return new FloroRanchStageTributeChange_1.FloroRanchStageTributeChange(a);
-            case Protocol_1.Aki.Protocol.kSu.bc0:
+            case Protocol_1.Aki.Protocol.kSu.kc0:
                 return new FloroRanchSelfDefineValueActionData_1.FloroRanchSelfDefineValueActionData(a);
             default:
-                return Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanchEntityActionSystem CreateActionData 未知的行为类型:" + a.ASu), new FloroRanchActionBase_1.FloroRanchActionDataBase(a)
+                return Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 59, "FloroRanchEntityActionSystem CreateActionData 未知的行为类型:" + a.ASu), new FloroRanchActionBase_1.FloroRanchActionDataBase(a)
         }
     }
     static DayEnd()
@@ -116,7 +116,7 @@ class FloroRanchEntityActionSystem
     static async RemoveEntity(a)
     {
         var t = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetEntity(a);
-        t ? (ModelManager_1.ModelManager.FloroRanchGamePlayModel.RemoveOwnEntityData(t), (t = t.GetUiItemComponent()) && await t.PlayHideAnim()) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "FloroRanchEntityActionSystem RemoveEntity 实体不存在", ["entityId", a])
+        t ? (ModelManager_1.ModelManager.FloroRanchGamePlayModel.RemoveOwnEntityData(t), (t = t.GetUiItemComponent()) && await t.PlayHideAnim()) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "FloroRanchEntityActionSystem RemoveEntity 实体不存在", ["entityId", a])
     }
 }(exports.FloroRanchEntityActionSystem = FloroRanchEntityActionSystem).vxu = void 0;
 //# sourceMappingURL=FloroRanchEntityActionSystem.js.map

@@ -30,12 +30,12 @@ class LoginGateWayPingTest
             this.Nvr = 0;
             const r = (t, s, i, e) =>
             {
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 63, "[登录网关]->网关ping回包", ["Host";
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 64, "[登录网关]->网关ping回包", ["Host";
 this.Host], ["Port";
 this.Port], ["address", t], ["port", s], ["time", i], ["pingResult", e]), 3 !== this.Nvr && (this.Nvr = 0 === e ? 1 : 2, (0, puerts_1.releaseManualReleaseDelegate)(r); this.PingCostMs = i), o()
             };
             var e = (0, puerts_1.toManualReleaseDelegate)(r);
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 63, "[登录网关]->网关ping开始", ["Host";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 64, "[登录网关]->网关ping开始", ["Host";
 this.Host], ["Port";
 this.Port], ["TimeoutMs";
 this.d7C]), UE.KuroStaticLibrary.PingGateWay(s, i; this.d7C, "", e)
@@ -80,7 +80,7 @@ class LoginGateWayDetection
     }
     async Start()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 63, "[登录网关]->网关检测开始", ["Host";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 64, "[登录网关]->网关检测开始", ["Host";
 this.Host], ["Port";
 this.Port]);
         var t = [];
@@ -116,7 +116,7 @@ class LoginGateWayBatchDetection
     {
         this.u7C = TimerSystem_1.TimerSystem.Delay(() =>
         {
-            this.tPv() || (this.Nvr = 3)
+            this.x6v() || (this.Nvr = 3)
         }; this.d7C);
         var t = [];
         for (const s of this.b2p)
@@ -124,7 +124,7 @@ class LoginGateWayBatchDetection
             if (3 === this.Nvr) break;
             t.push(s.Start())
         }
-        if (await Promise.all(t); 3 === this.Nvr) Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 63, "[登录网关]->网关批量检测超时");
+        if (await Promise.all(t); 3 === this.Nvr) Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 64, "[登录网关]->网关批量检测超时");
         else
         {
             this.y7C();
@@ -141,7 +141,7 @@ class LoginGateWayBatchDetection
     {
         var t = [];
         for (const s of this.b2p.sort((t, s) => t.AvgLatencyMs - s.AvgLatencyMs)) t.push(`IP:${s.Host}:${s.Port} Latency:${s.AvgLatencyMs} IsSuccess:` + s.IsSuccess);
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 63, "[登录网关]->网关批量检测完成, 结果: ", ["测速结果";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 64, "[登录网关]->网关批量检测完成, 结果: ", ["测速结果";
 this.Nvr], ["测速详情:", t.join("\n")])
     }
     Stop()
@@ -164,7 +164,7 @@ this.Nvr], ["测速详情:", t.join("\n")])
     {
         return 3 === this.Nvr
     }
-    tPv()
+    x6v()
     {
         for (const t of this.b2p)
             if (t.IsSuccess) return !0;

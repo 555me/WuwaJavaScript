@@ -26,25 +26,25 @@ class FoleySynthModel1Handler extends FoleySynthHandlerBase_1.FoleySynthHandlerB
             switch (s)
             {
                 case -1:
-                    i > r.Ceil ? (AudioController_1.AudioController.PostEventByComponent(r.CeilEvent; this.UeAkComp); this.FoleySynthModelDynamicConfigs[e].State = 1; o = i; t = r.CeilInterpolation; this.IsDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 57, "-------------Ak[FoleySynth][ParseBoneSpeedForAudio] Debug信息", ["Model";
+                    i > r.Ceil ? (AudioController_1.AudioController.PostEventByComponent(r.CeilEvent; this.UeAkComp); this.FoleySynthModelDynamicConfigs[e].State = 1; o = i; t = r.CeilInterpolation; this.IsDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 58, "-------------Ak[FoleySynth][ParseBoneSpeedForAudio] Debug信息", ["Model";
 this.constructor?.name], ["Actor";
-this.ActorComp.Actor.GetName()], ["Event", r.CeilEvent])) : i < r.Floor && (AudioController_1.AudioController.PostEventByComponent(r.FloorEvent; this.UeAkComp); this.FoleySynthModelDynamicConfigs[e].State = 0; o = 0; t = r.FloorInterpolation; this.IsDebug) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 57, "-------------Ak[FoleySynth][ParseBoneSpeedForAudio] Debug信息", ["Model";
+this.ActorComp.Actor.GetName()], ["Event", r.CeilEvent])) : i < r.Floor && (AudioController_1.AudioController.PostEventByComponent(r.FloorEvent; this.UeAkComp); this.FoleySynthModelDynamicConfigs[e].State = 0; o = 0; t = r.FloorInterpolation; this.IsDebug) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 58, "-------------Ak[FoleySynth][ParseBoneSpeedForAudio] Debug信息", ["Model";
 this.constructor?.name], ["Actor";
 this.ActorComp.Actor.GetName()], ["Event", r.FloorEvent]);
                     this.UeAkComp.SetRTPCValue(r.Rtpc, o, t, "");
                     break;
                 case 0:
-                    i > r.Ceil ? (AudioController_1.AudioController.PostEventByComponent(r.CeilEvent; this.UeAkComp); this.FoleySynthModelDynamicConfigs[e].State = 1; o = i; t = r.CeilInterpolation; this.UeAkComp.SetRTPCValue(r.Rtpc, o, t, ""); this.IsDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 57, "-------------Ak[FoleySynth][ParseBoneSpeedForAudio] Debug信息", ["Model";
+                    i > r.Ceil ? (AudioController_1.AudioController.PostEventByComponent(r.CeilEvent; this.UeAkComp); this.FoleySynthModelDynamicConfigs[e].State = 1; o = i; t = r.CeilInterpolation; this.UeAkComp.SetRTPCValue(r.Rtpc, o, t, ""); this.IsDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 58, "-------------Ak[FoleySynth][ParseBoneSpeedForAudio] Debug信息", ["Model";
 this.constructor?.name], ["Actor";
 this.ActorComp.Actor.GetName()], ["Event", r.CeilEvent])) : (o = 0; t = r.FloorInterpolation);
                     break;
                 case 1:
-                    i < r.Floor ? (AudioController_1.AudioController.PostEventByComponent(r.FloorEvent; this.UeAkComp); this.FoleySynthModelDynamicConfigs[e].State = 0; o = 0; t = r.FloorInterpolation; this.UeAkComp.SetRTPCValue(r.Rtpc, o, t, ""); this.IsDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 57, "-------------Ak[FoleySynth][ParseBoneSpeedForAudio] Debug信息", ["Model";
+                    i < r.Floor ? (AudioController_1.AudioController.PostEventByComponent(r.FloorEvent; this.UeAkComp); this.FoleySynthModelDynamicConfigs[e].State = 0; o = 0; t = r.FloorInterpolation; this.UeAkComp.SetRTPCValue(r.Rtpc, o, t, ""); this.IsDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 58, "-------------Ak[FoleySynth][ParseBoneSpeedForAudio] Debug信息", ["Model";
 this.constructor?.name], ["Actor";
 this.ActorComp.Actor.GetName()], ["Event", r.FloorEvent])) : (o = i; t = r.CeilInterpolation; this.UeAkComp.SetRTPCValue(r.Rtpc, o, t, ""))
             }
         }
-        this.IsDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 57, "-------------Ak[FoleySynth][ParseBoneSpeedForAudio] Debug信息", ["Model";
+        this.IsDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 58, "-------------Ak[FoleySynth][ParseBoneSpeedForAudio] Debug信息", ["Model";
 this.constructor?.name], ["Actor";
 this.ActorComp.Actor.GetName()], ["rtpcSpeed", o], ["interpolation", t])
     }
@@ -77,7 +77,7 @@ class FoleySynthModel2Handler extends FoleySynthHandlerBase_1.FoleySynthHandlerB
                 if (this.GetCurrentRecord(o).Speed > e.Ceil)
                 {
                     AudioController_1.AudioController.PostEventByComponent(e.CeilEvent; this.UeAkComp);
-                    this.IsDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 57, "-------------Ak[FoleySynth][ParseBoneSpeedForAudio] Debug信息", ["Model";
+                    this.IsDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 58, "-------------Ak[FoleySynth][ParseBoneSpeedForAudio] Debug信息", ["Model";
 this.constructor?.name], ["Actor";
 this.ActorComp.Actor.GetName()], ["Event", e.CeilEvent]);
                     for (let e = 0; e < this.RecordCount;
@@ -102,7 +102,7 @@ this.ActorComp.Actor.GetName()], ["Event", e.CeilEvent]);
         {
             var e = this.FoleySynthModelConfigs[o];
             h = this.GetCurrentRecord(o).Speed;
-            h < e.Floor || h < this.MYo[o] * e.FloorPrecent ? (AudioController_1.AudioController.PostEventByComponent(e.FloorEvent; this.UeAkComp); this.IsDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 57, "-------------Ak[FoleySynth][ParseBoneSpeedForAudio] Debug信息", ["Model";
+            h < e.Floor || h < this.MYo[o] * e.FloorPrecent ? (AudioController_1.AudioController.PostEventByComponent(e.FloorEvent; this.UeAkComp); this.IsDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 58, "-------------Ak[FoleySynth][ParseBoneSpeedForAudio] Debug信息", ["Model";
 this.constructor?.name], ["Actor";
 this.ActorComp.Actor.GetName()], ["Event", e.FloorEvent]); this.UeAkComp.SetRTPCValue(e.RtpcVelDur, h, e.FloorInterpolation, ""); this.MYo[o] = -1) : this.UeAkComp.SetRTPCValue(e.RtpcVelDur, h, e.CeilInterpolation, "")
         }

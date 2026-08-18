@@ -31,7 +31,7 @@ class RefCompModifyActorMaterial extends RefCompControllerBase_1.RefCompControll
                     for (const a of t)
                     {
                         var r;
-                        a.TargetMaterialInstanceDynamic?.IsValid() && a.SplineComp?.IsValid() && (r = RefCompModifyActorMaterial.GetSplineProgressValue(a.SplineComp, a.SplineProgressType), 0 < ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel("RefCompModifyActorMaterial") && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 72, "[RefCompModifyActorMaterial:OnTick] 设置材质参数", ["TargetMaterialInstanceDynamic", a.TargetMaterialInstanceDynamic.GetName()], ["SplineComponent", a.SplineComp.GetName()], ["MaterialParamName", a.MaterialParamName], ["CustomTime", r], ["Delta", e]), a.TargetMaterialInstanceDynamic.SetScalarParameterValue(a.MaterialParamName, r))
+                        a.TargetMaterialInstanceDynamic?.IsValid() && a.SplineComp?.IsValid() && (r = RefCompModifyActorMaterial.GetSplineProgressValue(a.SplineComp, a.SplineProgressType), 0 < ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel("RefCompModifyActorMaterial") && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 73, "[RefCompModifyActorMaterial:OnTick] 设置材质参数", ["TargetMaterialInstanceDynamic", a.TargetMaterialInstanceDynamic.GetName()], ["SplineComponent", a.SplineComp.GetName()], ["MaterialParamName", a.MaterialParamName], ["CustomTime", r], ["Delta", e]), a.TargetMaterialInstanceDynamic.SetScalarParameterValue(a.MaterialParamName, r))
                     }
         }
     }
@@ -87,7 +87,7 @@ class RefCompModifyActorMaterial extends RefCompControllerBase_1.RefCompControll
         if (!e) return !1;
         var o = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(t.SplineEntityId, e, 1);
         for (const c of t.ActorRefs)
-            if (StringUtils_1.StringUtils.IsBlank(c.MaterialParam)) Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 72, "[EnterModifyActorMaterialParamBySplineProgress] 材质参数为空", ["ActorRef", c.ActorRef], ["MaterialParam", c.MaterialParam]);
+            if (StringUtils_1.StringUtils.IsBlank(c.MaterialParam)) Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 73, "[EnterModifyActorMaterialParamBySplineProgress] 材质参数为空", ["ActorRef", c.ActorRef], ["MaterialParam", c.MaterialParam]);
             else
             {
                 var i = this.GetActorByActorRef(c.ActorRef, "[EnterModifyActorMaterialParamBySplineProgress]");
@@ -106,12 +106,12 @@ class RefCompModifyActorMaterial extends RefCompControllerBase_1.RefCompControll
                                 SplineComp: o,
                                 TargetMaterialInstanceDynamic: l,
                                 MaterialParamName: FNameUtil_1.FNameUtil.GetDynamicFName(c.MaterialParam)
-                            }); this.r3g || (this.r3g = TimerSystem_1.TimerSystem.Forever(this.o3g, TimerSystem_1.MIN_TIME))) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 72, "[EnterModifyActorMaterialParamBySplineProgress]创建DynamicMaterialInstance失败", ["ActorRef", c.ActorRef], ["MaterialIndex", e]) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 72, "[EnterModifyActorMaterialParamBySplineProgress]无效Material", ["ActorRef", c.ActorRef], ["MaterialIndex", e])
+                            }); this.r3g || (this.r3g = TimerSystem_1.TimerSystem.Forever(this.o3g, TimerSystem_1.MIN_TIME))) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 73, "[EnterModifyActorMaterialParamBySplineProgress]创建DynamicMaterialInstance失败", ["ActorRef", c.ActorRef], ["MaterialIndex", e]) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 73, "[EnterModifyActorMaterialParamBySplineProgress]无效Material", ["ActorRef", c.ActorRef], ["MaterialIndex", e])
                         }
                     }
-                    else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 72, "[EnterModifyActorMaterialParamBySplineProgress]无效MeshComponent", ["ActorRef", c.ActorRef])
+                    else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 73, "[EnterModifyActorMaterialParamBySplineProgress]无效MeshComponent", ["ActorRef", c.ActorRef])
                 }
-                else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 72, "[EnterModifyActorMaterialParamBySplineProgress]无效Actor", ["ActorRef", c.ActorRef])
+                else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 73, "[EnterModifyActorMaterialParamBySplineProgress]无效Actor", ["ActorRef", c.ActorRef])
             } return !0
     }
     a3g(e)

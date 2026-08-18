@@ -167,7 +167,7 @@ class UiCameraAnimationManager
                 if (i)
                 {
                     var n = this.mPo(i);
-                    if (n) return void(Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "此界面已经入栈,直接返回", ["PushHandleData", n.ToString()]))
+                    if (n) return void(Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "此界面已经入栈,直接返回", ["PushHandleData", n.ToString()]))
                 }
                 n = UiCameraHandleData_1.UiCameraHandleData.NewByView(e, i);
                 let a = void 0;
@@ -175,31 +175,31 @@ class UiCameraAnimationManager
                 o && (a = this.GetBlendName(o, e));
                 this.PushCameraHandle(n, t, !0, a, !0)
             }
-            else Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "此界面已经在栈顶", ["PushHandleData", r?.ToString()], ["viewId", i])
+            else Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "此界面已经在栈顶", ["PushHandleData", r?.ToString()], ["viewId", i])
         }
     }
     static PushCameraHandleByHandleName(a; e = !0; i = !0; t = UiCameraAnimationDefine_1.DEFAULT_BLEND_NAME; r = !1; n = void 0, o)
     {
         var s, m;
-        if (!StringUtils_1.StringUtils.IsBlank(a)) return o = UiCameraHandleData_1.UiCameraHandleData.NewByHandleName(a, o), (s = this.GetLastHandleData()) ? (m = s.ViewName, Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "手动播放镜头动画，将镜头数据的ViewName设置为栈顶的数据", ["HandleName", a], ["ViewName", m]); o.ViewName = m; o.OwnerViewName = s.OwnerViewName) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("CameraAnimation", 58, "手动播放镜头动画时，当前没有播放任何Ui镜头状态", ["HandleName", a]);
+        if (!StringUtils_1.StringUtils.IsBlank(a)) return o = UiCameraHandleData_1.UiCameraHandleData.NewByHandleName(a, o), (s = this.GetLastHandleData()) ? (m = s.ViewName, Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "手动播放镜头动画，将镜头数据的ViewName设置为栈顶的数据", ["HandleName", a], ["ViewName", m]); o.ViewName = m; o.OwnerViewName = s.OwnerViewName) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("CameraAnimation", 59, "手动播放镜头动画时，当前没有播放任何Ui镜头状态", ["HandleName", a]);
         this.PushCameraHandle(o, e, i, t, r, n), o;
-        Log_1.Log.CheckError() && Log_1.Log.Error("CameraAnimation", 58, "镜头动画的HandleName为空，镜头动画异常")
+        Log_1.Log.CheckError() && Log_1.Log.Error("CameraAnimation", 59, "镜头动画的HandleName为空，镜头动画异常")
     }
     static PushCameraHandle(a; e = !0; i = !0, t; r = !1; n = void 0)
     {
         var o = UiCameraAnimationManager.GetLastHandleData();
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "镜头状态数据------入栈", ["PushHandleData", a.ToString()], ["LastTopHandleData", o?.ToString()]), r && this.vPo(a) ? Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "镜头状态数据------新的镜头状态和旧的镜头状态一致，不会再次播放推入镜头状态表现", ["CurrentHandleData";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "镜头状态数据------入栈", ["PushHandleData", a.ToString()], ["LastTopHandleData", o?.ToString()]), r && this.vPo(a) ? Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "镜头状态数据------新的镜头状态和旧的镜头状态一致，不会再次播放推入镜头状态表现", ["CurrentHandleData";
 this.CurrentCameraHandle?.GetHandleData().ToString()], ["NewHandleData", a.ToString()]) : (this.hPo(a); this.StopUiCameraAnimation(); this.MPo(a, o, e, i, t, n))
     }
     static PopCameraHandleByCloseView(a, e, i; t = !0)
     {
         var r;
-        UiCameraAnimationManager.CanPushCameraHandle(a) && (r = this.mPo(i), t || r && this.lPo.Size <= 1 ? (t = this.GetBlendName(a, e); this.PopCameraHandle(r, t)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "仅删除镜头状态，不做任何表现", ["closeViewName", a], ["closeViewId", i]); this.cPo(i)))
+        UiCameraAnimationManager.CanPushCameraHandle(a) && (r = this.mPo(i), t || r && this.lPo.Size <= 1 ? (t = this.GetBlendName(a, e); this.PopCameraHandle(r, t)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "仅删除镜头状态，不做任何表现", ["closeViewName", a], ["closeViewId", i]); this.cPo(i)))
     }
     static PopCameraHandle(a, e)
     {
         var i, t;
-        a ? (i = this.GetLastHandleData(); t = this._Po(a), Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "镜头状态数据------出栈", ["popHandleData", a.ToString()], ["TopHandleData", t?.ToString()], ["blendName", e]); this.n__(t); this.StopUiCameraAnimation(); this.MPo(t, i, void 0 !== e, !0, e)) : this.ClearDisplay()
+        a ? (i = this.GetLastHandleData(); t = this._Po(a), Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "镜头状态数据------出栈", ["popHandleData", a.ToString()], ["TopHandleData", t?.ToString()], ["blendName", e]); this.n__(t); this.StopUiCameraAnimation(); this.MPo(t, i, void 0 !== e, !0, e)) : this.ClearDisplay()
     }
     static n__(a)
     {
@@ -217,11 +217,11 @@ this.CurrentCameraHandle?.GetHandleData().ToString()], ["NewHandleData", a.ToStr
         return this.UiCamera = UiCameraManager_1.UiCameraManager.Get();
         this.UiCameraPostEffectComponent = this.UiCamera.GetUiCameraComponent(UiCameraPostEffectComponent_1.UiCameraPostEffectComponent);
         this.UiCameraSequenceComponent = this.UiCamera.GetUiCameraComponent(UiCameraSequenceComponent_1.UiCameraSequenceComponent);
-        this.EPo && (this.EPo.StopSequence(); this.EPo = void 0; this.UiCamera.Exit()), a ? (a.Refresh(); this.SPo(a), StringUtils_1.StringUtils.IsEmpty(r) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "镜头状态数据------入栈是BlendName为空，直接激活镜头状态", ["PushHandleData", a.ToString()], ["blendName", r]); this.fPo(a, i, t), 3) : e ? i ? !(o = ConfigManager_1.ConfigManager.UiCameraAnimationConfig.GetUiCameraAnimationBlendData(r)) || o.Time <= 0 ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "没有混合配置或播放界面摄像机动画时间<=0，直接激活镜头", ["blendName", r]); this.ActivateCameraHandle(a, !1, !1), 3) : (UiCameraAnimationManager.AsyncPlayCameraAnimation(e, a, r).then(a =>
+        this.EPo && (this.EPo.StopSequence(); this.EPo = void 0; this.UiCamera.Exit()), a ? (a.Refresh(); this.SPo(a), StringUtils_1.StringUtils.IsEmpty(r) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "镜头状态数据------入栈是BlendName为空，直接激活镜头状态", ["PushHandleData", a.ToString()], ["blendName", r]); this.fPo(a, i, t), 3) : e ? i ? !(o = ConfigManager_1.ConfigManager.UiCameraAnimationConfig.GetUiCameraAnimationBlendData(r)) || o.Time <= 0 ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "没有混合配置或播放界面摄像机动画时间<=0，直接激活镜头", ["blendName", r]); this.ActivateCameraHandle(a, !1, !1), 3) : (UiCameraAnimationManager.AsyncPlayCameraAnimation(e, a, r).then(a =>
         {
             this.j3t(a, n)
         }, () =>
-        {}), 1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "镜头状态数据------不需要播放镜头动画，直接激活镜头状态", ["LastHandleData", e.ToString()], ["PushHandleData", a.ToString()]); this.ActivateCameraHandle(a, !1, !1), 3) : (this.fPo(a, i, t), 3)) : ((o = this.GetCurrentCameraHandle()) ? (this.EPo = o).Revert(!0, () =>
+        {}), 1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "镜头状态数据------不需要播放镜头动画，直接激活镜头状态", ["LastHandleData", e.ToString()], ["PushHandleData", a.ToString()]); this.ActivateCameraHandle(a, !1, !1), 3) : (this.fPo(a, i, t), 3)) : ((o = this.GetCurrentCameraHandle()) ? (this.EPo = o).Revert(!0, () =>
         {
             this.ClearDisplay()
         }) : this.ClearDisplay(), 2)
@@ -234,7 +234,7 @@ this.CurrentCameraHandle?.GetHandleData().ToString()], ["NewHandleData", a.ToStr
     {
         var i = a.FromHandleData;
         t = a.ToHandleData;
-        0 === a.FinishType ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "镜头状态数据------入栈动画结束", ["LastHandleData", i.ToString()], ["PushHandleData", t.ToString()], ["FinishType", a.FinishType]); this.ActivateCameraHandle(t, !1, !1)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "镜头状态数据------入栈动画被停止", ["LastHandleData", i.ToString()], ["PushHandleData", t.ToString()], ["FinishType", a.FinishType]), e && e(a), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPlayCameraAnimationFinish, a)
+        0 === a.FinishType ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "镜头状态数据------入栈动画结束", ["LastHandleData", i.ToString()], ["PushHandleData", t.ToString()], ["FinishType", a.FinishType]); this.ActivateCameraHandle(t, !1, !1)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "镜头状态数据------入栈动画被停止", ["LastHandleData", i.ToString()], ["PushHandleData", t.ToString()], ["FinishType", a.FinishType]), e && e(a), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPlayCameraAnimationFinish, a)
     }
     static CanPushCameraHandle(a)
     {
@@ -244,7 +244,7 @@ this.CurrentCameraHandle?.GetHandleData().ToString()], ["NewHandleData", a.ToStr
     static ReactivateCameraHandle(a = !1; e = !1)
     {
         var i, t;
-        this.CurrentCameraHandle && !this.CurrentCameraHandle.GetIsPendingRevert() && (i = this.CurrentCameraHandle.GetHandleData()) && (t = i.ViewName, StringUtils_1.StringUtils.IsEmpty(t) || (t = UiCameraAnimationManager.GetCameraMappingData(t)) && (t.GetTargetBodyKey() && (i.HandleName = t.GetSourceHandleName()), i.Refresh()), Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "重新激活镜头状态", ["handleData", i.ToString()]); this.CurrentCameraHandle.Activate(i, a, e))
+        this.CurrentCameraHandle && !this.CurrentCameraHandle.GetIsPendingRevert() && (i = this.CurrentCameraHandle.GetHandleData()) && (t = i.ViewName, StringUtils_1.StringUtils.IsEmpty(t) || (t = UiCameraAnimationManager.GetCameraMappingData(t)) && (t.GetTargetBodyKey() && (i.HandleName = t.GetSourceHandleName()), i.Refresh()), Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "重新激活镜头状态", ["handleData", i.ToString()]); this.CurrentCameraHandle.Activate(i, a, e))
     }
     static DeactivateCurrentCameraHandle()
     {
@@ -300,7 +300,7 @@ this.CurrentCameraHandle?.GetHandleData().ToString()], ["NewHandleData", a.ToStr
     {
         const e = this.CurrentCameraHandle?.GetHandleData();
         var i;
-        e && (!(i = ConfigManager_1.ConfigManager.UiCameraAnimationConfig.GetUiCameraAnimationBlendData(a)) || i.Time <= 0 ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "没有混合配置或播放界面摄像机动画时间<=0，直接激活镜头", ["blendName", a]); this.ActivateCameraHandle(e, !1, !1)) : this.AsyncPlayCameraAnimation(e, e, a).then(a =>
+        e && (!(i = ConfigManager_1.ConfigManager.UiCameraAnimationConfig.GetUiCameraAnimationBlendData(a)) || i.Time <= 0 ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "没有混合配置或播放界面摄像机动画时间<=0，直接激活镜头", ["blendName", a]); this.ActivateCameraHandle(e, !1, !1)) : this.AsyncPlayCameraAnimation(e, e, a).then(a =>
         {
             0 === a.FinishType && this.ActivateCameraHandle(e)
         }, () =>
@@ -352,8 +352,8 @@ this.CurrentCameraHandle?.GetHandleData().ToString()], ["NewHandleData", a.ToStr
     {
         var a, e;
         i = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        i?.Valid ? (i = i.Entity)?.Valid ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "Ui镜头隐藏玩家Actor"), (a = i.GetComponent(1)) && (e = i.Id; this.IPo.has(e) ? Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "已经隐藏过对应的玩家Actor", ["entityId", e], ["PlayerActorDisableHandleIdMap";
-this.IPo]) : (e = a.DisableActor("Ui镜头Sequence中隐藏角色"); this.IPo.set(i.Id, e)))) : Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "Ui镜头隐藏玩家Actor-失败，因为找不到当前玩家Entity") : Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "Ui镜头隐藏玩家Actor-失败，因为找不到当前玩家EntityHandle")
+        i?.Valid ? (i = i.Entity)?.Valid ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "Ui镜头隐藏玩家Actor"), (a = i.GetComponent(1)) && (e = i.Id; this.IPo.has(e) ? Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "已经隐藏过对应的玩家Actor", ["entityId", e], ["PlayerActorDisableHandleIdMap";
+this.IPo]) : (e = a.DisableActor("Ui镜头Sequence中隐藏角色"); this.IPo.set(i.Id, e)))) : Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "Ui镜头隐藏玩家Actor-失败，因为找不到当前玩家Entity") : Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "Ui镜头隐藏玩家Actor-失败，因为找不到当前玩家EntityHandle")
     }
     static IsDisablePlayer()
     {
@@ -361,14 +361,14 @@ this.IPo]) : (e = a.DisableActor("Ui镜头Sequence中隐藏角色"); this.IPo.se
     }
     static EnablePlayerActor()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "Ui镜头在清理表现时显示玩家Actor", ["DisableHandleId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "Ui镜头在清理表现时显示玩家Actor", ["DisableHandleId";
 this.IPo]);
         for (var [a, e] of this.IPo)
         {
             var i = EntitySystem_1.EntitySystem.Get(a);
-            if (!i?.Valid) return void(Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "Ui镜头在清理表现时显示玩家Actor-失败，因为找不到当前玩家Entity", ["EntityId", a]));
+            if (!i?.Valid) return void(Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "Ui镜头在清理表现时显示玩家Actor-失败，因为找不到当前玩家Entity", ["EntityId", a]));
             i = i.GetComponent(1);
-            i ? i.EnableActor(e) : Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 58, "Ui镜头在清理表现时显示玩家Actor-失败，因为当前玩家实体找不到BaseActorComponent", ["EntityId", a])
+            i ? i.EnableActor(e) : Log_1.Log.CheckInfo() && Log_1.Log.Info("CameraAnimation", 59, "Ui镜头在清理表现时显示玩家Actor-失败，因为当前玩家实体找不到BaseActorComponent", ["EntityId", a])
         }
         this.IPo.clear()
     }

@@ -60,9 +60,9 @@ class AttributeEventEffects extends ExtraEffectBase_1.BuffEffect
     OnCreated()
     {
         var t = this.JQo();
-        t ? (this.QQo = t.GetComponent(187); this.KQo.IsPerTenThousand && void 0 === this.KQo.MaxAttributeId ? Log_1.Log.CheckError() && Log_1.Log.Error("Character", 19, "Buff额外效果6 监听属性变化到特定区间，基于相对最大值的万分比，但是监听的属性没有对应的最大值属性，该效果无效", ["buff Id";
+        t ? (this.QQo = t.GetComponent(187); this.KQo.IsPerTenThousand && void 0 === this.KQo.MaxAttributeId ? Log_1.Log.CheckError() && Log_1.Log.Error("Character", 20, "Buff额外效果6 监听属性变化到特定区间，基于相对最大值的万分比，但是监听的属性没有对应的最大值属性，该效果无效", ["buff Id";
 this.BuffId], ["属性Id";
-this.KQo.ListenAttributeId]) : (t = this.QQo.GetCurrentValue(this.KQo.ListenAttributeId); this._yo(this.KQo.ListenAttributeId, t, t); this.QQo.AddListener(this.KQo.ListenAttributeId; this._yo, "ExtraEffectAttributeEvent"))) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 19, "Invalid listen target when add extra effect attribute event", ["handle";
+this.KQo.ListenAttributeId]) : (t = this.QQo.GetCurrentValue(this.KQo.ListenAttributeId); this._yo(this.KQo.ListenAttributeId, t, t); this.QQo.AddListener(this.KQo.ListenAttributeId; this._yo, "ExtraEffectAttributeEvent"))) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 20, "Invalid listen target when add extra effect attribute event", ["handle";
 this.ActiveHandleId], ["instigator id";
 this.InstigatorEntityId], ["instigator name";
 this.InstigatorBuffComponent?.ActorComponent?.Owner?.GetName()], ["owner id";

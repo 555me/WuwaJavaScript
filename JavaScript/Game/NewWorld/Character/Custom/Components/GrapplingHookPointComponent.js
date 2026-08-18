@@ -269,13 +269,13 @@ let GrapplingHookPointComponent = GrapplingHookPointComponent_1 = class Grapplin
             i = GrapplingHookPointDefine_1.motorcycleDetectableHookCondition.get(t);
             if ((e || i) && (!i || i(this.Lo))) return this.Rtg = !0
         }
-        return this.Rtg || void 0 === this.Lo?.MotorHookConfig ? this.Rtg = !1 : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 79, "钩锁类型不在MotorcycleDetectableHookType里, 但是又包含了MotorHookConfig配置", ["EHookInteractType", t]); this.Rtg = !0)
+        return this.Rtg || void 0 === this.Lo?.MotorHookConfig ? this.Rtg = !1 : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "钩锁类型不在MotorcycleDetectableHookType里, 但是又包含了MotorHookConfig配置", ["EHookInteractType", t]); this.Rtg = !0)
     }
     OnInitData(t)
     {
         var e = this.Entity.GetComponent(0);
         i = e.GetPbEntityInitData();
-        if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "GrapplingHookPointComponent.OnInitData Failed, GetPbEntityInitData is undefined."), !1;
+        if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 80, "GrapplingHookPointComponent.OnInitData Failed, GetPbEntityInitData is undefined."), !1;
         var i = (0, IComponent_1.getComponent)(i.ComponentsData, "HookLockPoint");
         if (this.Lo = i; this.Lz = Vector_1.Vector.Create(0, 0, 0); this.ActorComp = this.Entity.GetComponent(219); this.Lie = this.Entity.GetComponent(213); this.EIe = this.Entity.GetComponent(0); this.i4o = this.Entity.GetComponent(214); this.Lo?.NonInteractiveInnerRadius && (this.NormalHookMinRadiusSquared = MathUtils_1.MathUtils.Square(this.Lo.NonInteractiveInnerRadius)); this.MotorcycleHookMinRadiusSquared = MathUtils_1.MathUtils.Square(this.Lo?.MotorHookConfig?.NonInteractiveInnerRadius ?? 0); this.NormalHookMaxRadiusSquared = MathUtils_1.MathUtils.Square(this.Lo?.Range.Radius ?? 0); this.MotorcycleHookMaxRadiusSquared = MathUtils_1.MathUtils.Square(this.Lo?.MotorHookConfig?.Radius ?? 0), "MotorPullInteract" === this.Lo?.HookInteractConfig?.Type && (this.vgf = this.Lo.HookInteractConfig.PullMoveSpeed ?? PULL_COLLECTION_MOVE_SPEED; this.yDg = this.vgf); this.pgf = e.GetPbModelConfig()?.EntityType; this.mjl = e.PbHookLockPointDisabled; this.Hfn = e.GetBaseInfo()?.OnlineInteractType; this.N1_.length = 0; this.Lo.PlayerStateRestritionId && (i = {
                 Type: "CheckPlayerStateRestriction",
@@ -326,7 +326,7 @@ let GrapplingHookPointComponent = GrapplingHookPointComponent_1 = class Grapplin
     Egf(t)
     {
         var e;
-        this.ygf && (this.PullCollectionWithProgress ? (e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity.GetComponent(3)) && this.ActorComp && (this.Lz.DeepCopy(e.ActorLocationProxy), (e = this.Lz.SubtractionEqual(this.ActorComp.ActorLocationProxy).SizeSquared()) < exports.CAPTURE_LENGTH_SQUARE || e > CAPTURE_LENGTH_LIMIT_SQUARE ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 79, "摩托车拉取采集物被捕获", ["LengthSquared", e], ["超出最大距离被捕获", e > CAPTURE_LENGTH_LIMIT_SQUARE]); this.ygf = !1; this.Mgf = !0; this.B5g?.(); this.B5g = void 0, LevelGeneralCommons_1.LevelGeneralCommons.ChangeToDestroyState(this.EntityConfigId)) : (this.Lz.Normalize(NORMALIZE); this.yDg = Math.min(this.yDg + exports.PULL_COLLECTION_ACCELERATION, exports.PULL_COLLECTION_MOVE_MAX_SPEED); this.Lz.MultiplyEqual(this.yDg * t * MathUtils_1.MathUtils.MillisecondToSecond).AdditionEqual(this.ActorComp.ActorLocationProxy); this.ActorComp.SetActorLocation(this.Lz.ToUeVector()))) : (this.Sgf += t; this.Sgf > PULL_COLLECTION_MOVE_DURATION && (this.ygf = !1; this.Mgf = !0; this.Sgf = 0)))
+        this.ygf && (this.PullCollectionWithProgress ? (e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity.GetComponent(3)) && this.ActorComp && (this.Lz.DeepCopy(e.ActorLocationProxy), (e = this.Lz.SubtractionEqual(this.ActorComp.ActorLocationProxy).SizeSquared()) < exports.CAPTURE_LENGTH_SQUARE || e > CAPTURE_LENGTH_LIMIT_SQUARE ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "摩托车拉取采集物被捕获", ["LengthSquared", e], ["超出最大距离被捕获", e > CAPTURE_LENGTH_LIMIT_SQUARE]); this.ygf = !1; this.Mgf = !0; this.B5g?.(); this.B5g = void 0, LevelGeneralCommons_1.LevelGeneralCommons.ChangeToDestroyState(this.EntityConfigId)) : (this.Lz.Normalize(NORMALIZE); this.yDg = Math.min(this.yDg + exports.PULL_COLLECTION_ACCELERATION, exports.PULL_COLLECTION_MOVE_MAX_SPEED); this.Lz.MultiplyEqual(this.yDg * t * MathUtils_1.MathUtils.MillisecondToSecond).AdditionEqual(this.ActorComp.ActorLocationProxy); this.ActorComp.SetActorLocation(this.Lz.ToUeVector()))) : (this.Sgf += t; this.Sgf > PULL_COLLECTION_MOVE_DURATION && (this.ygf = !1; this.Mgf = !0; this.Sgf = 0)))
     }
     UpdateHookPointInfoByNotify(t)
     {
@@ -501,7 +501,7 @@ let GrapplingHookPointComponent = GrapplingHookPointComponent_1 = class Grapplin
             e = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(t);
             if (e) return this.Ihu = e;
             this.Ihu;
-            Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[GetSafePointEntityData] entityData is null", ["safePointId", t])
+            Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[GetSafePointEntityData] entityData is null", ["safePointId", t])
         }
     }
     GetSlashHitType()
@@ -562,13 +562,13 @@ let GrapplingHookPointComponent = GrapplingHookPointComponent_1 = class Grapplin
     StartPullMove(t)
     {
         return this.Mgf = !1;
-        this.ygf || this.Mgf ? (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "钩锁点已经在拉取中或已拉取完成", ["MoveFinishInternal";
+        this.ygf || this.Mgf ? (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 80, "钩锁点已经在拉取中或已拉取完成", ["MoveFinishInternal";
 this.Mgf]); this.ygf = !1) : (this.ygf = !0; this.i4o?.SetInteractionState(!1, "摩托车采集物移动时关闭交互组件"); this.B5g = t, !0)
     }
     StopPullMove()
     {
         this.ygf = !1;
-        this.i4o?.SetInteractionState(!0, "摩托车采集物停止移动打开交互组件"), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 79, "停止拉取采集物并还原位置", ["EntityConfigId";
+        this.i4o?.SetInteractionState(!0, "摩托车采集物停止移动打开交互组件"), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "停止拉取采集物并还原位置", ["EntityConfigId";
 this.EIe?.GetPbDataId()], ["Location";
 this.EIe.GetPbLocation()]);
         this.ActorComp.SetActorLocation(this.EIe.GetPbLocation());

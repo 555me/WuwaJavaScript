@@ -22,20 +22,20 @@ class MotorcycleDiyEditPresetPanel extends UiPanelBase_1.UiPanelBase
         this.a2f = () =>
         {
             var e = new MotorcycleDiyPresetStickerItem_1.MotorcycleDiyPresetStickerItem;
-            return e.OnClickToggleBack = this.NQp, e
+            return e.OnClickToggleBack = this.WQp, e
         };
         this.JEg = () =>
         {
             var e = new MotorcycleDiyPresetDecorationItem_1.MotorcycleDiyPresetDecorationItem;
-            return e.OnClickToggleBack = this.VQp, e
+            return e.OnClickToggleBack = this.KQp, e
         };
-        this.NQp = e =>
+        this.WQp = e =>
         {
-            this.HQp("MotorcycleDiyEditStickerTabView", e.Part)
+            this.QQp("MotorcycleDiyEditStickerTabView", e.Part)
         };
-        this.VQp = e =>
+        this.KQp = e =>
         {
-            this.HQp("MotorcycleDiyEditDecorationTabView", e.Part)
+            this.QQp("MotorcycleDiyEditDecorationTabView", e.Part)
         }
     }
     OnRegisterComponent()
@@ -59,11 +59,11 @@ class MotorcycleDiyEditPresetPanel extends UiPanelBase_1.UiPanelBase
         {
             e !== r[i] && c.push(i + 1)
         }));
-        this.gDp(e, o);
+        this.CDp(e, o);
         this._2f(t, s);
-        this.fDp(r, c)
+        this.pDp(r, c)
     }
-    gDp(e, i)
+    CDp(e, i)
     {
         var t;
         0 < e && (e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFrameConfig(e); t = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFramePartConfig(); this.SetTextureByPath(t.Icon; this.GetTexture(1)); this.SetTextureByPath(e.ModelIconPath; this.GetTexture(3)));
@@ -92,7 +92,7 @@ class MotorcycleDiyEditPresetPanel extends UiPanelBase_1.UiPanelBase
             })
         })
     }
-    fDp(i, t)
+    pDp(i, t)
     {
         var r = [];
         let o = void 0;
@@ -115,7 +115,7 @@ class MotorcycleDiyEditPresetPanel extends UiPanelBase_1.UiPanelBase
             })
         })
     }
-    HQp(e, i)
+    QQp(e, i)
     {
         UiManager_1.UiManager.GetViewByName("MotorcycleDiyEditRootView")?.SwitchToTabPart(e, i)
     }

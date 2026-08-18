@@ -27,9 +27,9 @@ class SheriffCriminalPanel extends WorldMapSecondaryUi_1.WorldMapSecondaryUi
         this.V2e = () =>
         {
             var e = new SheriffCriminalListItem_1.SheriffCriminalListItem;
-            return e.ClickCallBack = this.WI0, e
+            return e.ClickCallBack = this.ZI0, e
         };
-        this.WI0 = e =>
+        this.ZI0 = e =>
         {
             const i = ModelManager_1.ModelManager.SheriffModel.GetAnomalyInfo(e.AnomalyId);
             i && (0 === i.State ? ActivityControllerHolder_1.ActivityControllerHolder.SheriffController?.OpenAnomalyConditionView(e.AnomalyId) : this.Close(() =>
@@ -69,18 +69,18 @@ class SheriffCriminalPanel extends WorldMapSecondaryUi_1.WorldMapSecondaryUi
     {
         AudioSystem_1.AudioSystem.PostEvent("play_ui_skyeye_pop_up_right");
         e = ModelManager_1.ModelManager.SheriffModel.GetCriminalList(e);
-        e.sort((e, i) => this.KI0(e, i));
+        e.sort((e, i) => this.eT0(e, i));
         this.Spt?.RefreshByData(e)
     }
-    KI0(e, i)
+    eT0(e, i)
     {
         var r = ModelManager_1.ModelManager.SheriffModel.GetAnomalyInfo(e.AnomalyId);
         t = ModelManager_1.ModelManager.SheriffModel.GetAnomalyInfo(i.AnomalyId);
-        n = this.QI0(r?.State);
-        o = this.QI0(t?.State);
+        n = this.tT0(r?.State);
+        o = this.tT0(t?.State);
         return n !== o ? n - o : 0 === n && r && t && r.Progress !== t.Progress ? t.Progress - r.Progress : (o = ConfigManager_1.ConfigManager.SheriffConfig?.GetCriminalConfigById(e.CriminalId)?.Priority ?? 0, (ConfigManager_1.ConfigManager.SheriffConfig?.GetCriminalConfigById(i.CriminalId)?.Priority ?? 0) - o)
     }
-    QI0(e)
+    tT0(e)
     {
         switch (e)
         {

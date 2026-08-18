@@ -45,7 +45,7 @@ class TagContainer
                 var a = GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(r);
                 a && t.UpdateTagMap(a; this.xQo.get(r) ?? 0)
             }
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 19, "绑定UE Actor并复制Tag", ["tags";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 20, "绑定UE Actor并复制Tag", ["tags";
 this.xQo])
         }
     }
@@ -96,7 +96,7 @@ this.xQo])
                     }
                 catch (t)
                 {
-                    t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Character", 19, "执行Tag监听回调时出错", t, ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 19, "执行Tag监听回调时出错", ["error", t])
+                    t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Character", 20, "执行Tag监听回调时出错", t, ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 20, "执行Tag监听回调时出错", ["error", t])
                 }
                 for (const o of this.BQo) try
                 {
@@ -104,7 +104,7 @@ this.xQo])
                 }
                 catch (t)
                 {
-                    t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Character", 19, "执行Tag监听回调时出错", t, ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 19, "执行Tag监听回调时出错", ["error", t])
+                    t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Character", 20, "执行Tag监听回调时出错", t, ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 20, "执行Tag监听回调时出错", ["error", t])
                 }
             }
             TagContainer.D__.Stop()

@@ -56,6 +56,9 @@ WAIT_TURING_TIME = 1500;
 MONTAGE_BLEND_OUT_TIME = (exports.BEGIN_WAIT_TIME = 800, .5);
 DEFAULT_CAMERA_BASE = 140.19;
 DEFAULT_CAMERA_BASE_HEAD = 135.96;
+BLUR_TRANSITION_FOCUS_DISTANCE = 10;
+BLUR_TRANSITION_FOCAL_REGION = 0;
+BLUR_TRANSITION_FOCUS_PHASE_RATIO = .3;
 MAX_POS_DIST_SQ = 1e6;
 class ActorData
 {
@@ -287,15 +290,17 @@ class PlotTemplate
         this.xJt = void 0;
         this.a9s = 0;
         this.Y2_ = void 0;
-        this.a30 = void 0;
-        this.h30 = void 0;
+        this.F30 = void 0;
+        this.N30 = void 0;
+        this.apy = void 0;
+        this.hpy = void 0;
         this.LJi = new MovingShotManager_1.MovingShotManager;
         this.yia = new DelayActionManager;
         this.m8a = new DelayActionManager;
         this.z2_ = new DelayActionManager;
         this.Z2d = new DelayActionManager;
-        this.uwv = new DelayActionManager;
-        this.Kwv = 0;
+        this.aNv = new DelayActionManager;
+        this.D3v = 0;
         this.Uld = !1;
         this.NP1 = new Map
     }
@@ -336,7 +341,7 @@ class PlotTemplate
         for (const s of i.Actors) e.push(s.EntityId);
         this.RJi(e, () =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "等待模板演出实体完成");
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "等待模板演出实体完成");
             const t = this.VP1();
             var e;
             this.EJi ? ControllerHolder_1.ControllerHolder.PlotController.EnableViewControl(!0) : ((e = ModelManager_1.ModelManager.CameraModel.MainModel.SequenceCamera.DisplayComponent.CineCamera).ResetSeqCineCamSetting(), e.D_K2_SetActorTransform(ModelManager_1.ModelManager.CameraModel.MainModel.CameraTransform, !1, void 0, !0), ControllerHolder_1.ControllerHolder.PlotController.EnableViewControl(!1); this.yJi = UE.KismetSystemLibrary.GetConsoleVariableFloatValue("r.MotionBlur.Amount"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlur.Amount 0"), ModelManager_1.ModelManager.PlotModel.SwitchCameraMode(3));
@@ -387,13 +392,41 @@ class PlotTemplate
         this.aJi.clear();
         for (let t = 0; t < ACTOR_NUM_MAX; t++)
         {
-            var i, o, s, r;
-            a = this.DJi[t];
-            a.Reset(), t >= e.length || (i = t === this.dJi ? ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity : ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e[t].EntityId); this._Ws(i) ? (o = i.Entity.GetComponent(3)) ? (ModelManager_1.ModelManager.WorldModel.AddIgnore(o.Actor), o.ClearInput(), (s = i.Entity.GetComponent(45))?.Valid && s.StopAllSkills("PlotTemplate.ControlActor"); o.SetActorVelocity(Vector_1.Vector.ZeroVectorProxy), (s = i.Entity.GetComponent(192))?.Valid && this.Dwm(a, void 0), (r = i.Entity.GetComponent(76))?.Valid && (a.OriginMoveSync = r.GetEnableMovementSync(), a.OriginMoveSync) && r.SetEnableMovementSync(!1, "PlotTemplate"), HoldingHandsController_1.HoldingHandsController.ForceNoLerpNextUpdate(i); a.Valid = !0; a.EntityId = i.Id; a.PbDataId = e[t].EntityId; a.TalkerId = e[t].TalkerId; r = i.Entity.GetComponent(0); a.EntityType = r?.GetEntityType() ?? Protocol_1.Aki.Protocol.kks.Proto_Npc; a.OriginPos.X = o.ActorLocationProxy.X; a.OriginPos.Y = o.ActorLocationProxy.Y; a.OriginPos.Z = o.ActorLocationProxy.Z; a.OriginPos.A = o.ActorRotationProxy.Yaw; a.OriginPos.Roll = o.ActorRotationProxy.Roll; a.OriginPos.Pitch = o.ActorRotationProxy.Pitch, Object.assign(a.Pos, a.OriginPos); a.IsPosReset = e[t].IsResetPosition; a.OriginEnableLookAt = !1; a.Visible = !0; a.OriginMoveMode = o.Actor.CharacterMovement.MovementMode, a.IsPlayer() || (r = i?.Entity?.GetComponent(204); a.FaceChangeManager = r?.ExpressionController), -1 !== a.TalkerId ? (this.aJi.has(a.TalkerId) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "重复的对话人，请策划检查配置"); this.aJi.set(a.TalkerId, a)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "未配置说话人，口型和自动看向功能不生效", ["演员位", t]); t === this.dJi ? (o.Entity.GetComponent(89).HideWeapon(-1, !0, !1, !1, 0, "PlotTemplate.ControlActor"); this.EJi || o.Actor.CharRenderingComponent?.SetDisableFightDither(!0); a.PositionLocked = this.nx.KeepMainRolePose) : (NpcPerformController_1.NpcPerformController.ForceSetNpcDitherVisible(!0, a.PbDataId, 1), (r = i.Entity?.GetComponent(53))?.Valid && (a.OriginEnableAi = r.IsAiDriver && r.IsEnabled(), a.OriginEnableAi) && r.DisableAi("Plot Control Ai"), a.IsMonster() ? a.PositionLocked = !1 : (r = i.Entity.GetComponent(204))?.Valid && (a.OriginEnableLookAt = r.OpenLookAt; r.SetLookAtPlayerEnabled(!1), r.OnNpcInPlot(!0); a.PositionLocked = r.GetIsUseFixLocation()), a.PositionLocked || (i?.Entity?.GetComponent(247))?.IsOnVehicle || o.Actor.KuroSetMovementMode(
+            var i = this.DJi[t];
+            if (i.Reset(), !(t >= e.length))
             {
-                Mode: 1,
-                Context: "[PlotTemplate.ControlActor]"
-            }); s.SetBlendSpaceLookAt(!0), (r = i?.Entity?.GetComponent(334)) && r.GetIfHanding() && (r.OnlyStopAiMove(); a.HoldingHands = !0)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "演员信息", ["index", t], ["actor", o.Actor.GetName()], ["entityId", a.EntityId], ["pbDataId", -1 === a.PbDataId ? o.CreatureData.GetPbDataId() : a.PbDataId])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "实体类型错误", ["PbDataId", e[t].EntityId]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "模板演出拿不到演员", ["PbDataId", e[t].EntityId]))
+                var o = t === this.dJi ? ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity : ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e[t].EntityId);
+                if (this._Ws(o))
+                {
+                    var s = o.Entity.GetComponent(3);
+                    if (s)
+                    {
+                        ModelManager_1.ModelManager.WorldModel.AddIgnore(s.Actor), s.ClearInput();
+                        var r = o.Entity.GetComponent(45);
+                        r = (r?.Valid && r.StopAllSkills("PlotTemplate.ControlActor"); s.SetActorVelocity(Vector_1.Vector.ZeroVectorProxy), o.Entity.GetComponent(192));
+                        a = o.Entity.GetComponent(76);
+                        a = (a?.Valid && (i.OriginMoveSync = a.GetEnableMovementSync(), i.OriginMoveSync) && a.SetEnableMovementSync(!1, "PlotTemplate"), HoldingHandsController_1.HoldingHandsController.ForceNoLerpNextUpdate(o); i.Valid = !0; i.EntityId = o.Id; i.PbDataId = e[t].EntityId; i.TalkerId = e[t].TalkerId, o.Entity.GetComponent(0));
+                        if (i.EntityType = a?.GetEntityType() ?? Protocol_1.Aki.Protocol.kks.Proto_Npc; i.OriginPos.X = s.ActorLocationProxy.X; i.OriginPos.Y = s.ActorLocationProxy.Y; i.OriginPos.Z = s.ActorLocationProxy.Z; i.OriginPos.A = s.ActorRotationProxy.Yaw; i.OriginPos.Roll = s.ActorRotationProxy.Roll; i.OriginPos.Pitch = s.ActorRotationProxy.Pitch, Object.assign(i.Pos, i.OriginPos); i.IsPosReset = e[t].IsResetPosition; i.OriginEnableLookAt = !1; i.Visible = !0; i.OriginMoveMode = s.Actor.CharacterMovement.MovementMode, i.IsPlayer() || (a = o?.Entity?.GetComponent(204); i.FaceChangeManager = a?.ExpressionController), -1 !== i.TalkerId ? (this.aJi.has(i.TalkerId) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "重复的对话人，请策划检查配置"); this.aJi.set(i.TalkerId, i)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "未配置说话人，口型和自动看向功能不生效", ["演员位", t]); t === this.dJi) s.Entity.GetComponent(89).HideWeapon(-1, !0, !1, !1, 0, "PlotTemplate.ControlActor");
+                        this.EJi || s.Actor.CharRenderingComponent?.SetDisableFightDither(!0);
+                        i.PositionLocked = this.nx.KeepMainRolePose;
+                        else
+                        {
+                            let t = !1;
+                            NpcPerformController_1.NpcPerformController.ForceSetNpcDitherVisible(!0, i.PbDataId, 1);
+                            a = o.Entity?.GetComponent(53);
+                            a = (a?.Valid && (i.OriginEnableAi = a.IsAiDriver && a.IsEnabled(), i.OriginEnableAi) && a.DisableAi("Plot Control Ai"), i.IsMonster() ? i.PositionLocked = !1 : (a = o.Entity.GetComponent(204))?.Valid && (i.OriginEnableLookAt = a.OpenLookAt, a.SightController && (a.SightController.DelaySetBlendSpaceLookAt(!0); t = !0), a.OnNpcInPlot(!0); i.PositionLocked = a.GetIsUseFixLocation()), i.PositionLocked || (o?.Entity?.GetComponent(247))?.IsOnVehicle || s.Actor.KuroSetMovementMode(
+                            {
+                                Mode: 1,
+                                Context: "[PlotTemplate.ControlActor]"
+                            }), t || r.SetBlendSpaceLookAt(!0), o?.Entity?.GetComponent(334));
+                            a && a.GetIfHanding() && (a.OnlyStopAiMove(); i.HoldingHands = !0)
+                        }
+                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "演员信息", ["index", t], ["actor", s.Actor.GetName()], ["entityId", i.EntityId], ["pbDataId", -1 === i.PbDataId ? s.CreatureData.GetPbDataId() : i.PbDataId])
+                    }
+                    else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "实体类型错误", ["PbDataId", e[t].EntityId])
+                }
+                else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "模板演出拿不到演员", ["PbDataId", e[t].EntityId])
+            }
         }
     }
     _Ws(t)
@@ -427,7 +460,7 @@ class PlotTemplate
                     }
                     this.Uld && o.SeqFacePath && t !== this.dJi && i.push(this.Bld(s, o.SeqFacePath))
                 }
-                else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "初始化演员失败", ["EntityId", o.EntityId])
+                else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "初始化演员失败", ["EntityId", o.EntityId])
             }
             if (this.nx.SeamlessPlot) t();
             else
@@ -446,12 +479,12 @@ class PlotTemplate
         {
             var i, o;
             s = e.TransitionEffect;
-            if (!s || (await this.l30(s); this.IsInTemplate))
+            if (!s || (await this.V30(s); this.IsInTemplate))
             {
                 this.bJi(e.TemplateMode.CameraId), e.TargetPos && (this.qJi(e.TargetPos); i = Vector_1.Vector.Create(e.TargetPos.X, e.TargetPos.Y, e.TargetPos.Z); o = Rotator_1.Rotator.Create(e.TargetPos.Pitch ?? 0, e.TargetPos.A ?? 0, e.TargetPos.Roll ?? 0); this.rJi.SetRotation(o.Quaternion()); this.rJi.SetLocation(i); this.rJi.SetScale3D(Vector_1.Vector.OneVectorProxy); this.nJi = e.TargetPos.A; 0 === o.Pitch && 0 === o.Roll ? this.fuc = !0 : this.fuc = !1);
                 let t = !1;
                 e.ActorIndexArray && (t = !0; this.mJi = e.ActorIndexArray);
-                this.mJi ? (i = e.CameraPosAndRot ? Transform_1.Transform.Create(Rotator_1.Rotator.Create(e.CameraPosAndRot.CameraRotate.Y, e.CameraPosAndRot.CameraRotate.Z, e.CameraPosAndRot.CameraRotate.X).Quaternion(), Vector_1.Vector.Create(e.CameraPosAndRot.CameraOffset.X, e.CameraPosAndRot.CameraOffset.Y, e.CameraPosAndRot.CameraOffset.Z), Vector_1.Vector.OneVectorProxy) : void 0; o = this.GJi(t); this.NJi(); this.OJi(i, e.CameraSetting), s && this._30(s), e.CameraMotion ? this.nx?.IsBackground || this.LJi.Play(e.CameraMotion) : e.CameraAnim && this.PlayCameraAnimCompatible(e.CameraAnim), await o) : ControllerHolder_1.ControllerHolder.FlowController.LogError("没有演员列表啊，前面也没有")
+                this.mJi ? (i = e.CameraPosAndRot ? Transform_1.Transform.Create(Rotator_1.Rotator.Create(e.CameraPosAndRot.CameraRotate.Y, e.CameraPosAndRot.CameraRotate.Z, e.CameraPosAndRot.CameraRotate.X).Quaternion(), Vector_1.Vector.Create(e.CameraPosAndRot.CameraOffset.X, e.CameraPosAndRot.CameraOffset.Y, e.CameraPosAndRot.CameraOffset.Z), Vector_1.Vector.OneVectorProxy) : void 0; o = this.GJi(t); this.NJi(); this.OJi(i, e.CameraSetting), s && this.H30(s), e.CameraMotion ? this.nx?.IsBackground || this.LJi.Play(e.CameraMotion) : e.CameraAnim && this.PlayCameraAnimCompatible(e.CameraAnim), await o) : ControllerHolder_1.ControllerHolder.FlowController.LogError("没有演员列表啊，前面也没有")
             }
         }
     }
@@ -459,7 +492,7 @@ class PlotTemplate
     {
         var e;
         this.iJi = ModelManager_1.ModelManager.PlotModel.GetPlotTemplateConfig(t);
-        this.iJi ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "演出模板", ["TemplateName";
+        this.iJi ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "演出模板", ["TemplateName";
 this.iJi.Name]); e = this.vJi.exec(this.iJi.Name); this.uJi = null !== e && 0 < e.length ? parseInt(e[0]) - 1 : ACTOR_EMPTY_INDEX; e = this.MJi.exec(this.iJi.Name); this.cJi = null !== e && 0 < e.length ? e[0] : "UNDEFINED") : ControllerHolder_1.ControllerHolder.FlowController.LogError("C级演出模板配置读取失败", ["Id", t])
     }
     async GJi(e)
@@ -471,7 +504,7 @@ this.iJi.Name]); e = this.vJi.exec(this.iJi.Name); this.uJi = null !== e && 0 < 
         a = Rotator_1.Rotator.Create(0, 0, 0);
         _ = Vector_1.Vector.Create(0, 0, 0);
         t = (this.fJi.X = 0; this.fJi.Y = 0; this.fJi.Z = 0, Time_1.Time.Frame);
-        this.nx.IsBackground || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "剧情切镜飘带处理 -关闭", ["frame", t]), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.DisableKawaiiSimulate 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.InvalidSeveralFrameOcculusion 5"));
+        this.nx.IsBackground || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "剧情切镜飘带处理 -关闭", ["frame", t]), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.DisableKawaiiSimulate 1"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.InvalidSeveralFrameOcculusion 5"));
         for (let t = 0; t < o.length && !(t >= this.mJi.length || t >= this.DJi.length); t++)
         {
             var h = this.mJi[t];
@@ -490,8 +523,8 @@ this.iJi.Name]); e = this.vJi.exec(this.iJi.Name); this.uJi = null !== e && 0 < 
                             m = ModelManager_1.ModelManager.CreatureModel.GetEntityById(n.EntityId);
                             m = (m && HoldingHandsController_1.HoldingHandsController.ForceNoLerpNextUpdate(m); this.fuc ? (e && h.Offset ? (this.qJi(h.Offset); r.X = h.Offset.X; r.Y = h.Offset.Y; r.Z = h.Offset.Z; a.Yaw = (h.Offset.A + 180) % 360 - 180) : (m = o[t]; s.Set(m.X, m.Y, 0); this.rJi.TransformPosition(s, r); a.Yaw = (m.A + this.nJi + 180) % 360 - 180); a.Roll = 0; a.Pitch = 0; m = r.Z, n.NoFixLocation || this.kJi(r, l); _.X = 0; _.Y = 0; _.Z = r.Z - m, r.Z += l.Actor.CapsuleComponent.GetScaledCapsuleHalfHeight()) : (e && h.Offset ? (this.qJi(h.Offset); r.X = h.Offset.X; r.Y = h.Offset.Y; r.Z = h.Offset.Z; a.Roll = (h.Offset.Roll + 180) % 360 - 180; a.Pitch = (h.Offset.Pitch + 180) % 360 - 180; a.Yaw = (h.Offset.A + 180) % 360 - 180) : (m = o[t]; s.Set(m.X, m.Y, 0); this.rJi.TransformPosition(s, r); r.Set(r.X, r.Y, r.Z); m = Rotator_1.Rotator.Create(0, m.A, 0); c = Rotator_1.Rotator.Create(0, 0, 0); this.rJi.TransformRotation(m, c); a.Roll = (c.Roll + 180) % 360 - 180; a.Pitch = (c.Pitch + 180) % 360 - 180; a.Yaw = (c.Yaw + 180) % 360 - 180); m = Vector_1.Vector.Create(r), n.NoFixLocation || this.kJi(r, l), r.Subtraction(m, _); c = Vector_1.Vector.Create(0, 0, 0), a.Quaternion().RotateVector(Vector_1.Vector.Create(0, 0, l.Actor.CapsuleComponent.GetScaledCapsuleHalfHeight()), c), r.AdditionEqual(c)); this.FJi(n.Pos, r.X, r.Y, r.Z, a.Yaw));
                             if (n.Pos.X = r.X; n.Pos.Y = r.Y; n.Pos.Z = r.Z; n.Pos.A = a.Yaw; n.Pos.Roll = a.Roll; n.Pos.Pitch = a.Pitch, !this.nx.IsBackground)
-                                if (t === this.uJi && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "演员位", ["station";
-this.uJi]); this.fJi = _), m) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "位置相同，略了", ["id", n.PbDataId]);
+                                if (t === this.uJi && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "演员位", ["station";
+this.uJi]); this.fJi = _), m) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "位置相同，略了", ["id", n.PbDataId]);
                                 else
                                 {
                                     if (n.IsPlayer())
@@ -513,10 +546,10 @@ this.uJi]); this.fJi = _), m) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 
                                 }
                         }
                     }
-                    else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "无法获取实体CharacterActorComponent", ["PbDataId", n.PbDataId]);
+                    else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "无法获取实体CharacterActorComponent", ["PbDataId", n.PbDataId]);
                     n.Valid = !1
                 }
-                else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "演员无效", ["演员位置", h.Index])
+                else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "演员无效", ["演员位置", h.Index])
             }
         }
         return void 0 !== i && await i;
@@ -525,7 +558,7 @@ this.uJi]); this.fJi = _), m) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 
     rNn()
     {
         var t;
-        !this.iNn || (t = Time_1.Time.Frame) < this.tNn || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "剧情切镜飘带处理 -开启", ["curFrame", t]), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.DisableKawaiiSimulate 0"); t = this.iNn; this.tNn = -1; this.iNn = void 0; t.SetResult())
+        !this.iNn || (t = Time_1.Time.Frame) < this.tNn || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "剧情切镜飘带处理 -开启", ["curFrame", t]), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.DisableKawaiiSimulate 0"); t = this.iNn; this.tNn = -1; this.iNn = void 0; t.SetResult())
     }
     FJi(t, e, i, o, s)
     {
@@ -561,7 +594,7 @@ this.uJi]); this.fJi = _), m) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 
                         this.fuc || (a = Vector_1.Vector.Create(0, 0, 0); this.rJi.TransformVector(r, a), r.DeepCopy(a));
                         this.fJi.X += r.X;
                         this.fJi.Y += r.Y;
-                        this.fJi.Z += r.Z, i.X += this.fJi.X, i.Y += this.fJi.Y, i.Z += this.fJi.Z, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "CU、MS相机自动调整", ["Offset";
+                        this.fJi.Z += r.Z, i.X += this.fJi.X, i.Y += this.fJi.Y, i.Z += this.fJi.Z, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "CU、MS相机自动调整", ["Offset";
 this.fJi])
                     }
                 }
@@ -577,7 +610,7 @@ this.fJi])
     {
         for (const t of this.DJi) t.Valid && t.Visible && (EntitySystem_1.EntitySystem.Get(t.EntityId)?.GetComponent(192))?.StartForceDisableAnimOptimization(8)
     }
-    u30()
+    j30()
     {
         var t = ModelManager_1.ModelManager.CameraModel?.MainModel.SequenceCamera?.DisplayComponent?.CineCamera;
         if (t && ObjectUtils_1.ObjectUtils.IsValid(t))
@@ -586,47 +619,69 @@ this.fJi])
             if (t && ObjectUtils_1.ObjectUtils.IsValid(t)) return t
         }
     }
-    c30()
+    $30()
     {
         var t;
-        this.a30 && (TimerSystem_1.TimerSystem.Remove(this.a30); this.a30 = void 0);
-        this.h30 && (t = this.h30; this.h30 = void 0; t.SetResult())
+        this.F30 && (TimerSystem_1.TimerSystem.Remove(this.F30); this.F30 = void 0);
+        this.N30 && (t = this.N30; this.N30 = void 0; t.SetResult())
     }
-    async d30(e, i, o, s)
+    lpy(t, e)
     {
-        if (this.c30(), s < TimerSystem_1.MIN_TIME) return ObjectUtils_1.ObjectUtils.IsValid(e) && (e.CurrentAperture = o), Promise.resolve();
+        t.CurrentAperture = e.Aperture;
+        t.FocusSettings.ManualFocusDistance = e.FocusDistance;
+        t.CurrentFocalRegion = e.FocalRegion
+    }
+    async _py(i, o, s, r, a)
+    {
+        if (this.$30(), r < TimerSystem_1.MIN_TIME) return ObjectUtils_1.ObjectUtils.IsValid(i) && this.lpy(i, s), Promise.resolve();
         var t = new CustomPromise_1.CustomPromise;
-        this.h30 = t;
-        const r = TimerSystem_1.TimerSystem.Now;
-        var a = TimerSystem_1.TimerSystem.Forever(() =>
+        this.N30 = t;
+        const _ = TimerSystem_1.TimerSystem.Now;
+        var e = TimerSystem_1.TimerSystem.Forever(() =>
         {
-            var t;
-            (!ObjectUtils_1.ObjectUtils.IsValid(e) || (t = TimerSystem_1.TimerSystem.Now - r; t = s <= t ? 1 : t / s; e.CurrentAperture = MathUtils_1.MathUtils.Lerp(i, o, t), 1 <= t)) && this.c30()
+            var t, e;
+            (!ObjectUtils_1.ObjectUtils.IsValid(i) || (t = TimerSystem_1.TimerSystem.Now - _; t = r <= t ? 1 : t / r; e = a ? Math.min(1, t / BLUR_TRANSITION_FOCUS_PHASE_RATIO) : Math.max(0, (t - (1 - BLUR_TRANSITION_FOCUS_PHASE_RATIO)) / BLUR_TRANSITION_FOCUS_PHASE_RATIO); i.CurrentAperture = MathUtils_1.MathUtils.Lerp(o.Aperture, s.Aperture, t); i.FocusSettings.ManualFocusDistance = MathUtils_1.MathUtils.Lerp(o.FocusDistance, s.FocusDistance, e); i.CurrentFocalRegion = MathUtils_1.MathUtils.Lerp(o.FocalRegion, s.FocalRegion, e), 1 <= t)) && this.$30()
         }, TimerSystem_1.MIN_TIME);
-        return a ? (this.a30 = a, t.Promise) : (ObjectUtils_1.ObjectUtils.IsValid(e) && (e.CurrentAperture = o); this.h30 = void 0, Promise.resolve())
+        return e ? (this.F30 = e, t.Promise) : (ObjectUtils_1.ObjectUtils.IsValid(i) && this.lpy(i, s); this.N30 = void 0, Promise.resolve())
     }
-    async l30(t)
+    async V30(t)
     {
         var e, i, o;
-        this.nx?.IsBackground || t.Type === IAction_1.EFlowTemplateTransitionEffectType.Blur && (t = t; e = this.u30()) && (i = Math.max(0, (t.FadeInTime ?? 0) * CommonDefine_1.MILLIONSECOND_PER_SECOND); t = t.Aperture; o = e.CurrentAperture, await this.d30(e, o, t, i), ObjectUtils_1.ObjectUtils.IsValid(e)) && (e.CurrentAperture = t)
+        this.nx?.IsBackground || t.Type === IAction_1.EFlowTemplateTransitionEffectType.Blur && (t = t; e = this.j30()) && (i = Math.max(0, (t.FadeInTime ?? 0) * CommonDefine_1.MILLIONSECOND_PER_SECOND); o = {
+            Aperture: e.CurrentAperture,
+            FocusDistance: e.FocusSettings.ManualFocusDistance,
+            FocalRegion: e.CurrentFocalRegion
+        }; t = {
+            Aperture: t.Aperture,
+            FocusDistance: BLUR_TRANSITION_FOCUS_DISTANCE,
+            FocalRegion: BLUR_TRANSITION_FOCAL_REGION
+        }; this.apy = o.FocusDistance; this.hpy = o.FocalRegion, await this._py(e, o, t, i, !0), ObjectUtils_1.ObjectUtils.IsValid(e)) && (this.lpy(e, t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 27, "模糊转场淡入完成", ["Aperture", e.CurrentAperture], ["FocusDistance", e.FocusSettings.ManualFocusDistance], ["FocalRegion", e.CurrentFocalRegion], ["FocusMethod", e.FocusSettings.FocusMethod])
     }
-    _30(t)
+    H30(t)
     {
         var e, i, o;
-        this.nx?.IsBackground || t.Type === IAction_1.EFlowTemplateTransitionEffectType.Blur && (t = t; e = this.u30()) && (i = Math.max(0, (t.FadeOutTime ?? 0) * CommonDefine_1.MILLIONSECOND_PER_SECOND); o = e.CurrentAperture; t = t.Aperture; e.CurrentAperture = t; this.d30(e, t, o, i))
+        this.nx?.IsBackground || t.Type === IAction_1.EFlowTemplateTransitionEffectType.Blur && (t = t; e = this.j30()) && (i = Math.max(0, (t.FadeOutTime ?? 0) * CommonDefine_1.MILLIONSECOND_PER_SECOND), (o = {
+            Aperture: e.CurrentAperture,
+            FocusDistance: e.FocusSettings.ManualFocusDistance,
+            FocalRegion: e.CurrentFocalRegion
+        }).FocusDistance <= BLUR_TRANSITION_FOCUS_DISTANCE && (o.FocusDistance = this.apy ?? o.FocusDistance), o.FocalRegion <= BLUR_TRANSITION_FOCAL_REGION && (o.FocalRegion = this.hpy ?? o.FocalRegion); this.apy = void 0; this.hpy = void 0; t = {
+            Aperture: t.Aperture,
+            FocusDistance: BLUR_TRANSITION_FOCUS_DISTANCE,
+            FocalRegion: BLUR_TRANSITION_FOCAL_REGION
+        }; this.lpy(e, t); this._py(e, t, o, i, !1))
     }
     async EndTemplateNew(t)
     {
-        this.IsInTemplate && (GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFFXFISupported() && GameSettingsDeviceRender_1.GameSettingsDeviceRender.ToggleFFXFIStateTemporarily(GameSettingsUtils_1.EFFXFIApplyMode.SeqC, !0); this.LJi.Stop(); this.yia.CleanAction(!1); this.m8a.CleanAction(!1); this.uwv.CleanAction(!1); this.c30(); this.EJi || (ControllerHolder_1.ControllerHolder.FlowController.CollectSeamlessFinalize(16) || (ModelManager_1.ModelManager.PlotModel.SwitchCameraMode(1), CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.ResetArmLengthAndRotation(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.PlotTemplateCameraExitRotation.ToUeRotator())), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlur.Amount " + this.yJi)); this.AWl && ControllerHolder_1.ControllerHolder.PlotController.RestoreChangeRole(), t?.ExitFilmAspectRatio && ModelManager_1.ModelManager.PlotModel.HasEnterMovieMode && (ModelManager_1.ModelManager.PlotModel.HasEnterMovieMode = !1, ControllerHolder_1.ControllerHolder.MovieModeController.ExitMovieMode(
-        {
-            BlendTime: 0
-        })); t = this.Lc(t); this.nx.IsBackground || await t; this.hJi.forEach(t =>
+        this.IsInTemplate && (GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsFFXFISupported() && GameSettingsDeviceRender_1.GameSettingsDeviceRender.ToggleFFXFIStateTemporarily(GameSettingsUtils_1.EFFXFIApplyMode.SeqC, !0); this.LJi.Stop(); this.yia.CleanAction(!1); this.m8a.CleanAction(!1); this.aNv.CleanAction(!1); this.$30(); this.apy = void 0; this.hpy = void 0; this.hJi.forEach(t =>
         {
             TimerSystem_1.TimerSystem.Remove(t)
         }); this.hJi.clear(); this.lJi.forEach(t =>
         {
             TimerSystem_1.TimerSystem.Remove(t)
-        }); this.lJi.clear(); this.ZYi.clear(); this.fJi.X = 0; this.fJi.Y = 0; this.fJi.Z = 0; this.iJi = void 0; this.rJi.Reset(); this.nJi = 0; this.fuc = !0; this.dJi = PLAYER_UNUSED_INDEX; this.oJi = !1; this.SJi = 0; this.NP1.clear(), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.DisableKawaiiSimulate 0"))
+        }); this.lJi.clear(); this.EJi || (ControllerHolder_1.ControllerHolder.FlowController.CollectSeamlessFinalize(16) || (ModelManager_1.ModelManager.PlotModel.SwitchCameraMode(1), CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.ResetArmLengthAndRotation(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.PlotTemplateCameraExitRotation.ToUeRotator())), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.MotionBlur.Amount " + this.yJi)); this.AWl && ControllerHolder_1.ControllerHolder.PlotController.RestoreChangeRole(), t?.ExitFilmAspectRatio && ModelManager_1.ModelManager.PlotModel.HasEnterMovieMode && (ModelManager_1.ModelManager.PlotModel.HasEnterMovieMode = !1, ControllerHolder_1.ControllerHolder.MovieModeController.ExitMovieMode(
+        {
+            BlendTime: 0
+        })); t = this.Lc(t); this.nx.IsBackground || await t; this.ZYi.clear(); this.fJi.X = 0; this.fJi.Y = 0; this.fJi.Z = 0; this.iJi = void 0; this.rJi.Reset(); this.nJi = 0; this.fuc = !0; this.dJi = PLAYER_UNUSED_INDEX; this.oJi = !1; this.SJi = 0; this.NP1.clear(), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Kuro.DisableKawaiiSimulate 0"))
     }
     async Lc(e)
     {
@@ -646,19 +701,20 @@ this.fJi])
                 {
                     r.ClearInput(), ModelManager_1.ModelManager.WorldModel.RemoveIgnore(r.Actor), o.Visible || ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(s, !0, "[PlotTemplate.ReleaseActor] 恢复模板演出实体显隐"), o.MouseMontageLoadingId !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(o.MouseMontageLoadingId); o.MouseMontageLoadingId = ResourceSystem_1.ResourceSystem.InvalidId);
                     var a = s.GetComponent(192);
-                    _ = a?.MainAnimInstance;
-                    _ = (ObjectUtils_1.ObjectUtils.IsValid(_) && (this.Dwm(o, void 0), a.ResetSightSpeedRate()); s.GetComponent(76));
-                    _?.Valid && o.OriginMoveSync && _.SetEnableMovementSync(!0, "PlotTemplate");
-                    const h = s?.GetComponent(243);
-                    h && (o.QueHandleIds.forEach(t =>
+                    _ = o.IsPlayer() || o.IsMonster() ? void 0 : s.GetComponent(204);
+                    h = a?.MainAnimInstance;
+                    h = (ObjectUtils_1.ObjectUtils.IsValid(h) && (this.Dwm(o, void 0), a.ResetSightSpeedRate()); s.GetComponent(76));
+                    h?.Valid && o.OriginMoveSync && h.SetEnableMovementSync(!0, "PlotTemplate");
+                    const n = s?.GetComponent(243);
+                    n && (o.QueHandleIds.forEach(t =>
                     {
-                        t !== GameplayCueController_1.INVALID_CUE_HANDLE && h.RemoveCueByHandle(t)
-                    }); this.cwv(o, h));
+                        t !== GameplayCueController_1.INVALID_CUE_HANDLE && n.RemoveCueByHandle(t)
+                    }); this.hNv(o, n));
                     t === this.dJi ? (this.EJi || r.Actor.CharRenderingComponent?.SetDisableFightDither(!1), o.IsMontageKeep || a.MontageManager.StopMontage(
                     {
                         Method: 0,
                         BlendOutTime: MONTAGE_BLEND_OUT_TIME
-                    }); this.eOd(o)) : (NpcPerformController_1.NpcPerformController.ForceSetNpcDitherVisible(!1, o.PbDataId, 1), (_ = s?.GetComponent(53))?.Valid && o.OriginEnableAi && _.EnableAi("Plot Control Ai"), o.IsMonster() || (_ = s.GetComponent(204))?.Valid && (o.OriginEnableLookAt && _.SetLookAtPlayerEnabled(!0), o.IsMontageKeep || _.StopPerformMontage(1,
+                    }); this.eOd(o)) : (NpcPerformController_1.NpcPerformController.ForceSetNpcDitherVisible(!1, o.PbDataId, 1), (h = s?.GetComponent(53))?.Valid && o.OriginEnableAi && h.EnableAi("Plot Control Ai"), o.IsMonster() || _?.Valid && (o.OriginEnableLookAt && _.SetLookAtPlayerEnabled(!0), o.IsMontageKeep || _.StopPerformMontage(1,
                     {
                         Method: 0,
                         BlendOutTime: MONTAGE_BLEND_OUT_TIME
@@ -666,27 +722,29 @@ this.fJi])
                     {
                         Mode: o.OriginMoveMode,
                         Context: "[PlotTemplate.ReleaseActor]"
-                    }); a.SetBlendSpaceLookAt(!1); _ = s.GetComponent(0).GetModelConfig(), ObjectUtils_1.ObjectUtils.SoftObjectPathIsValid(_.DA) && !StringUtils_1.StringUtils.IsEmpty(_.DA.AssetPathName?.toString()) && "None" !== _.DA.AssetPathName?.toString() || (a = r.SkeletalMesh.SkeletalMesh, UE.KuroMeshTextureFunctionLibrary.HandleSkeletalMeshComponentStreaming(a, !1)), (_ = s?.GetComponent(334)) && _.GetIsBeHoldingHands() && _.OnlyStartAiMove(), o.FaceChangeManager?.ResetFacialExpressionOuter(); this.Uld && this.kld(o.EntityId)), i.push(this.KJi(o, e?.IsResetPosition)), o.Reset()
+                    }), _?.Valid && void 0 !== _.SightController ? _.SightController.DelaySetBlendSpaceLookAt(!1) : a.SetBlendSpaceLookAt(!1); h = s.GetComponent(0).GetModelConfig(), ObjectUtils_1.ObjectUtils.SoftObjectPathIsValid(h.DA) && !StringUtils_1.StringUtils.IsEmpty(h.DA.AssetPathName?.toString()) && "None" !== h.DA.AssetPathName?.toString() || (_ = r.SkeletalMesh.SkeletalMesh, UE.KuroMeshTextureFunctionLibrary.HandleSkeletalMeshComponentStreaming(_, !1)), (a = s?.GetComponent(334)) && a.GetIsBeHoldingHands() && a.OnlyStartAiMove(), o.FaceChangeManager?.ResetFacialExpressionOuter(); this.Uld && this.kld(o.EntityId)), i.push(this.KJi(o, e?.IsResetPosition)), o.Reset()
                 }
-                else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "模板结束时无法获取实体CharacterActorComponent", ["EntityId", o.EntityId], ["PbDataId", o.PbDataId])
+                else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "模板结束时无法获取实体CharacterActorComponent", ["EntityId", o.EntityId], ["PbDataId", o.PbDataId])
             }
         }
         await Promise.all(i)
     }
     async KJi(e; i = !1)
     {
-        if (!ModelManager_1.ModelManager.AutoRunModel.IsInLogicTreeGmMode() && (e.IsPlayer() || !e.PositionLocked))
+        if (e.IsPlayer() || !e.PositionLocked)
         {
             var o, s, r;
             a = Vector_1.Vector.Create();
             _ = new UE.Rotator(0, 0, 0);
             h = e.NoFixLocation;
-            this.Nip(e, !1);
-            let t = !1;
-            i && e.IsPosReset ? (_.Yaw = e.OriginPos.A; _.Roll = e.OriginPos.Roll; _.Pitch = e.OriginPos.Pitch; a.Set(e.OriginPos.X, e.OriginPos.Y, e.OriginPos.Z); t = !0) : (this.nx.IsBackground || h) && (_.Yaw = e.Pos.A; _.Roll = e.Pos.Roll; _.Pitch = e.Pos.Pitch; a.Set(e.Pos.X, e.Pos.Y, e.Pos.Z); t = !0), t && (h = (i = EntitySystem_1.EntitySystem.Get(e.EntityId)).GetComponent(3); this.EJi ? e.IsPlayer() ? h.SetInputRotator(_) : (o = i.GetComponent(52); s = Rotator_1.Rotator.Create(_); r = Vector_1.Vector.Create(), s.Vector(r), o.PerformTurn(1,
+            if (this.Nip(e, !1), !ModelManager_1.ModelManager.AutoRunModel.IsInLogicTreeGmMode())
             {
-                Direction: r
-            })) : e.IsPlayer() ? await TeleportController_1.TeleportController.TeleportToPositionNoLoading(a.ToUeVector(), _, "模板演出结束设置位置", !1) : (h.SetActorRotation(_, "模板演出结束设置位置", !1); h.SetInputRotator(_), h.FixBornLocation("模板演出结束设置位置", !0, a, !1), (i?.GetComponent(334))?.GetIfHanding() && h.MoveComp?.MoveController.PushMoveInfo()))
+                let t = !1;
+                i && e.IsPosReset ? (_.Yaw = e.OriginPos.A; _.Roll = e.OriginPos.Roll; _.Pitch = e.OriginPos.Pitch; a.Set(e.OriginPos.X, e.OriginPos.Y, e.OriginPos.Z); t = !0) : (this.nx.IsBackground || h) && (_.Yaw = e.Pos.A; _.Roll = e.Pos.Roll; _.Pitch = e.Pos.Pitch; a.Set(e.Pos.X, e.Pos.Y, e.Pos.Z); t = !0), t && (h = (i = EntitySystem_1.EntitySystem.Get(e.EntityId)).GetComponent(3); this.EJi ? e.IsPlayer() ? h.SetInputRotator(_) : (o = i.GetComponent(52); s = Rotator_1.Rotator.Create(_); r = Vector_1.Vector.Create(), s.Vector(r), o.PerformTurn(1,
+                {
+                    Direction: r
+                })) : e.IsPlayer() ? await TeleportController_1.TeleportController.TeleportToPositionNoLoading(a.ToUeVector(), _, "模板演出结束设置位置", !1) : (h.SetActorRotation(_, "模板演出结束设置位置", !1); h.SetInputRotator(_), h.FixBornLocation("模板演出结束设置位置", !0, a, !1), (i?.GetComponent(334))?.GetIfHanding() && h.MoveComp?.MoveController.PushMoveInfo()))
+            }
         }
     }
     RJi(t, e)
@@ -724,12 +782,12 @@ this.fJi])
                     }
                 }
             }
-            0 === s.size ? o() : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "剧情加载等待 npc纹理流送 开始", ["size", s.size]); this.a9s = 0; this.xJt = TimerSystem_1.TimerSystem.Forever(() =>
+            0 === s.size ? o() : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "剧情加载等待 npc纹理流送 开始", ["size", s.size]); this.a9s = 0; this.xJt = TimerSystem_1.TimerSystem.Forever(() =>
             {
                 this.a9s++;
                 let t = !0;
                 for (var [e, i] of s) i || (UE.KuroMeshTextureFunctionLibrary.IsSkeletalMeshComponentStreamingComplete(e) ? s.set(e, !0) : t = !1);
-                (t || 15 < this.a9s) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "剧情加载等待 npc纹理流送 完成", ["checkTimes";
+                (t || 15 < this.a9s) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "剧情加载等待 npc纹理流送 完成", ["checkTimes";
 this.a9s]); this.a9s = 0; this.xJt?.Remove(); this.xJt = void 0, o())
             }, 200))
         }
@@ -752,7 +810,7 @@ this.a9s]); this.a9s = 0; this.xJt?.Remove(); this.xJt = void 0, o())
     async HandleTemplateShowTalk(t)
     {
         var e, i;
-        this.IsInTemplate && (t.CameraData && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "旧演出模板已废弃"), (t.FlowTemplateList || t.FlowTemplate) && (e = [], t.FlowTemplateList && e.push(...t.FlowTemplateList), t.FlowTemplate && e.push(t.FlowTemplate), 0 < e.length) ? (e.sort((t, e) => (t.DelayTime ?? 0) - (e.DelayTime ?? 0)); i = !!e[0].DelayTime && e[0].DelayTime > TimerSystem_1.MIN_TIME && e[0].DelayTime < TimerSystem_1.MAX_TIME; this.z2_.CleanAction(i); this.J2_(e)) : this.z2_.CleanAction(!0); this.Y2_ && await this.Y2_; this.JJi(t); this.QJi(t.WhoId, t.ActorTurnToArray); this.nx.IsBackground || (this.XJi(t.WhoId, t.ActorLookAtArray, "Option" === t.Type); this.Qwv(); this.$Ji(t.ActorMontageArray); this.tOd(t.ActorFaceExpressionArray); this.dwv(t.ActorFxEmoteArray)))
+        this.IsInTemplate && (t.CameraData && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "旧演出模板已废弃"), (t.FlowTemplateList || t.FlowTemplate) && (e = [], t.FlowTemplateList && e.push(...t.FlowTemplateList), t.FlowTemplate && e.push(t.FlowTemplate), 0 < e.length) ? (e.sort((t, e) => (t.DelayTime ?? 0) - (e.DelayTime ?? 0)); i = !!e[0].DelayTime && e[0].DelayTime > TimerSystem_1.MIN_TIME && e[0].DelayTime < TimerSystem_1.MAX_TIME; this.z2_.CleanAction(i); this.J2_(e)) : this.z2_.CleanAction(!0); this.Y2_ && await this.Y2_; this.JJi(t); this.QJi(t.WhoId, t.ActorTurnToArray); this.nx.IsBackground || (this.XJi(t.WhoId, t.ActorLookAtArray, "Option" === t.Type); this.x3v(); this.$Ji(t.ActorMontageArray); this.tOd(t.ActorFaceExpressionArray); this.lNv(t.ActorFxEmoteArray)))
     }
     J2_(e)
     {
@@ -802,7 +860,7 @@ this.a9s]); this.a9s = 0; this.xJt?.Remove(); this.xJt = void 0, o())
         this.yia.CleanAction();
         let o = void 0;
         s = void 0;
-        i ? this.dJi !== PLAYER_UNUSED_INDEX && (o = this.DJi[this.dJi]; s = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(3)) : (o = this.aJi.get(t); s = o?.Valid ? EntitySystem_1.EntitySystem.Get(o.EntityId)?.GetComponent(3) : void 0), s?.Valid || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "说话人未在模板内，可能会导致演员看向错误");
+        i ? this.dJi !== PLAYER_UNUSED_INDEX && (o = this.DJi[this.dJi]; s = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity.Entity.GetComponent(3)) : (o = this.aJi.get(t); s = o?.Valid ? EntitySystem_1.EntitySystem.Get(o.EntityId)?.GetComponent(3) : void 0), s?.Valid || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "说话人未在模板内，可能会导致演员看向错误");
         const r = new Map;
         e?.forEach(t =>
         {
@@ -861,7 +919,7 @@ this.a9s]); this.a9s = 0; this.xJt?.Remove(); this.xJt = void 0, o())
                         this.Dwm(i, m, a)
                     }
                 }
-                else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "看向的实体不存在", ["pbdataid", n.EntityId]);
+                else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "看向的实体不存在", ["pbdataid", n.EntityId]);
                 break;
             case 1:
                 h = e.Lock ?? !1;
@@ -991,9 +1049,9 @@ this.a9s]); this.a9s = 0; this.xJt?.Remove(); this.xJt = void 0, o())
                             {
                                 var a, _;
                                 h = r + (v.DelayTime ? TimeUtil_1.TimeUtil.SetTimeMillisecond(v.DelayTime) : 0);
-                                h <= TimerSystem_1.MIN_TIME ? this.mwv(m, v) : (_ = (a = !0 === v.KeepPlay) ? this.Kwv++ : m.PbDataId; this.uwv.DelayAction(_, h, () =>
+                                h <= TimerSystem_1.MIN_TIME ? this._Nv(m, v) : (_ = (a = !0 === v.KeepPlay) ? this.D3v++ : m.PbDataId; this.aNv.DelayAction(_, h, () =>
                                 {
-                                    m.Valid && m.Visible && this.mwv(m, v)
+                                    m.Valid && m.Visible && this._Nv(m, v)
                                 }, a))
                             }
                         if (c.OverlayMontage)
@@ -1013,18 +1071,18 @@ this.a9s]); this.a9s = 0; this.xJt?.Remove(); this.xJt = void 0, o())
                     }
                 }
         }
-        for (const f of this.DJi) f.Valid && f.Visible && (e.has(f) || this.tzi(f); this.izi(f); this.BJi(f.OverlayMontagePath; t =>
+        for (const T of this.DJi) T.Valid && T.Visible && (e.has(T) || this.tzi(T); this.izi(T); this.BJi(T.OverlayMontagePath; t =>
         {
-            this.rzi(f, t)
+            this.rzi(T, t)
         }))
     }
     ezi(e, t, i)
     {
         var o;
-        void 0 !== t.OverlayMontage?.MontageId.MontageId && ((o = ModelManager_1.ModelManager.PlotModel.GetOverlayAbpMontageConfig(t.OverlayMontage.MontageId.MontageId, e.IsPlayer())) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "模板演出蒙太奇播放", ["演员", e.PbDataId], ["蒙太奇", o]); e.OverlayMontagePath = o.ActionMontage; e.OverlayMontageLooping = t.OverlayMontage.IsLoop ?? !1; e.OverlayMontageKeeping = t.OverlayMontage.KeepPose ?? !1, i && (this.izi(e); this.BJi(e.OverlayMontagePath; t =>
+        void 0 !== t.OverlayMontage?.MontageId.MontageId && ((o = ModelManager_1.ModelManager.PlotModel.GetOverlayAbpMontageConfig(t.OverlayMontage.MontageId.MontageId, e.IsPlayer())) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "模板演出蒙太奇播放", ["演员", e.PbDataId], ["蒙太奇", o]); e.OverlayMontagePath = o.ActionMontage; e.OverlayMontageLooping = t.OverlayMontage.IsLoop ?? !1; e.OverlayMontageKeeping = t.OverlayMontage.KeepPose ?? !1, i && (this.izi(e); this.BJi(e.OverlayMontagePath; t =>
         {
             this.rzi(e, t)
-        }))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "叠加蒙太奇库中没有该资源", ["Id", t.OverlayMontage.MontageId.MontageId]))
+        }))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "叠加蒙太奇库中没有该资源", ["Id", t.OverlayMontage.MontageId.MontageId]))
     }
     wup(t, e, i)
     {
@@ -1037,21 +1095,21 @@ this.a9s]); this.a9s = 0; this.xJt?.Remove(); this.xJt = void 0, o())
             }
         else ControllerHolder_1.ControllerHolder.FlowController.LogError("模板蒙太奇库中没有该资源", ["isAbp", e], ["Id", t])
     }
-    ZJi(e, t)
+    ZJi(e, i)
     {
-        var i;
-        void 0 !== t.MontageId && (i = this.wup(t.MontageId, t.IsAbpMontage; t.ActorIndex === this.dJi)) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "模板演出蒙太奇播放", ["演员", e.PbDataId], ["蒙太奇", i]); e.BodyMontagePath = i.ActionMontage; e.MontageLooping = t.IsLoop ?? !1; e.MontageKeeping = t.KeepPose ?? !1; e.FaceExpressionId = t.FaceExpressionId; this.ij_(e,
+        var t;
+        void 0 !== i.MontageId && (t = this.wup(i.MontageId, i.IsAbpMontage; i.ActorIndex === this.dJi)) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "模板演出蒙太奇播放", ["演员", e.PbDataId], ["蒙太奇", t]); e.BodyMontagePath = t.ActionMontage; e.MontageLooping = i.IsLoop ?? !1; e.MontageKeeping = i.KeepPose ?? !1; e.FaceExpressionId = i.FaceExpressionId; this.ij_(e,
         {
             MontagePath: e.BodyMontagePath,
             MontageAsset: this.NP1.get(e.BodyMontagePath),
             IsLoop: e.MontageLooping,
-            InSectionToStartMontageAt: t.StartFromLoop ? CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION : void 0,
+            InSectionToStartMontageAt: i.StartFromLoop ? CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION : void 0,
             OnPlayCallback: t =>
             {
-                e.BodyMontage = t, e.IsPlayer() || e.IsMonster() ? e.IsPlayer() && this.iOd(e, e.FaceExpressionId) : (e.FaceChangeManager?.ResetFacialExpressionOuter(), e.FaceChangeManager?.ChangeFaceForExpression(t, e.FaceExpressionId))
+                e.BodyMontage = t, e.IsPlayer() || e.IsMonster() ? e.IsPlayer() && this.iOd(e, e.FaceExpressionId) : i.KeepFaceExpression && void 0 === i.FaceExpressionId || (e.FaceChangeManager?.ResetFacialExpressionOuter(), e.FaceChangeManager?.ChangeFaceForExpression(t, e.FaceExpressionId))
             },
             KeepOtherMontage: !0,
-            DisableBlinkCurve: i.DisableBlinkCurve ?? !1
+            DisableBlinkCurve: t.DisableBlinkCurve ?? !1
         }))
     }
     async xJi(e, i)
@@ -1120,7 +1178,7 @@ this.a9s]); this.a9s = 0; this.xJt?.Remove(); this.xJt = void 0, o())
     rzi(t, e; i = 1)
     {
         var o;
-        ObjectUtils_1.ObjectUtils.IsValid(e) && this.IsInTemplate && (o = (EntitySystem_1.EntitySystem.Get(t.EntityId)?.GetComponent(192))?.MainAnimInstance, ObjectUtils_1.ObjectUtils.IsValid(o)) && (this.ZYi.get(t.OverlayMontagePath) !== e ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "异步加载完的蒙太奇过期了") : (t.OverlayMontagePath = void 0, o.Montage_IsPlaying(e) && !o.Montage_GetCurrentSection(e).op_Equality(CharacterNameDefines_1.CharacterNameDefines.END_SECTION) || o.Montage_Play(e, i, 0, 0, !1); t.OverlayMontage = e, t.OverlayMontageLooping ? o.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION, CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION, e) : o.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION, CharacterNameDefines_1.CharacterNameDefines.END_SECTION, e)))
+        ObjectUtils_1.ObjectUtils.IsValid(e) && this.IsInTemplate && (o = (EntitySystem_1.EntitySystem.Get(t.EntityId)?.GetComponent(192))?.MainAnimInstance, ObjectUtils_1.ObjectUtils.IsValid(o)) && (this.ZYi.get(t.OverlayMontagePath) !== e ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "异步加载完的蒙太奇过期了") : (t.OverlayMontagePath = void 0, o.Montage_IsPlaying(e) && !o.Montage_GetCurrentSection(e).op_Equality(CharacterNameDefines_1.CharacterNameDefines.END_SECTION) || o.Montage_Play(e, i, 0, 0, !1); t.OverlayMontage = e, t.OverlayMontageLooping ? o.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION, CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION, e) : o.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION, CharacterNameDefines_1.CharacterNameDefines.END_SECTION, e)))
     }
     koe()
     {
@@ -1151,7 +1209,7 @@ this.a9s]); this.a9s = 0; this.xJt?.Remove(); this.xJt = void 0, o())
                     break
                 } t.X = a.LocationX_Array.Get(e);
             t.Y = a.LocationY_Array.Get(e);
-            t.Z = a.LocationZ_Array.Get(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "实体剧情内修正地面", ["FixedActor", o.CreatureData.GetPbDataId()], ["Location", t], ["HitActor";
+            t.Z = a.LocationZ_Array.Get(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "实体剧情内修正地面", ["FixedActor", o.CreatureData.GetPbDataId()], ["Location", t], ["HitActor";
 i.GetName()])
         }
         this.uoe.WorldContextObject = void 0
@@ -1175,7 +1233,7 @@ i.GetName()])
     {
         var t = EntitySystem_1.EntitySystem.Get(t.EntityId);
         i = t?.GetComponent(3);
-        i?.Valid && e ? e.Visible ? (ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(t, !0, "[PlotTemplate.ShowActor] 显示模板剧情实体"), e.UseEffect && i.Actor.DitherEffectController.EnterAppearEffect(DITHER_RATE_PER_SECOND, 1, !0)) : (ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(t, !1, "[PlotTemplate.ShowActor] 隐藏演出的实体"), (t = t.GetComponent(192))?.Valid && t.MainAnimInstance.Montage_Stop(0), e.UseEffect && i.Actor.DitherEffectController.EnterDisappearEffect(DITHER_RATE_PER_SECOND, 1)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "显隐实体出错")
+        i?.Valid && e ? e.Visible ? (ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(t, !0, "[PlotTemplate.ShowActor] 显示模板剧情实体"), e.UseEffect && i.Actor.DitherEffectController.EnterAppearEffect(DITHER_RATE_PER_SECOND, 1, !0)) : (ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(t, !1, "[PlotTemplate.ShowActor] 隐藏演出的实体"), (t = t.GetComponent(192))?.Valid && t.MainAnimInstance.Montage_Stop(0), e.UseEffect && i.Actor.DitherEffectController.EnterDisappearEffect(DITHER_RATE_PER_SECOND, 1)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "显隐实体出错")
     }
     SetActorName(t)
     {
@@ -1196,9 +1254,9 @@ i.GetName()])
                     {
                         o.MouseMontageLoadingId = ResourceSystem_1.ResourceSystem.InvalidId;
                         var e = s.PlaySlotAnimationAsDynamicMontage(t, SequenceDefine_1.ABP_Mouth_Slot_Name, 0, 0, 1, 1, -1, 0, !1);
-                        o.FaceChangeManager?.ChangeFaceForMouthMontage(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "MouthAnim 播放口型", ["Key", i.TidTalk], ["Asset", t?.GetName()], ["ABP";
+                        o.FaceChangeManager?.ChangeFaceForMouthMontage(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 39, "MouthAnim 播放口型", ["Key", i.TidTalk], ["Asset", t?.GetName()], ["ABP";
 s.GetName()])
-                    })) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "播放嘴型时拿不到AnimInst", ["EntityId", o.EntityId])
+                    })) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "播放嘴型时拿不到AnimInst", ["EntityId", o.EntityId])
                 }
             }
         }
@@ -1231,7 +1289,7 @@ s.GetName()])
                                 var o = this.aJi.get(e);
                                 if (!o?.Valid)
                                 {
-                                    Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "说话人未在模板内，转向失败");
+                                    Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "说话人未在模板内，转向失败");
                                     continue
                                 }
                                 o = EntitySystem_1.EntitySystem.Get(o.EntityId)?.GetComponent(3);
@@ -1346,9 +1404,9 @@ s.GetName()])
         e = t?.MainAnimInstance;
         e?.IsValid() && (e.StopSlotAnimation(.5, CharacterNameDefines_1.CharacterNameDefines.FACE_SLOT); t.DisableBlink = !1)
     }
-    Qwv()
+    x3v()
     {
-        this.uwv.CleanAction();
+        this.aNv.CleanAction();
         for (const o of this.DJi)
         {
             var t, e;
@@ -1362,7 +1420,7 @@ s.GetName()])
             o.PersistFxEmoteHandles.clear()
         }
     }
-    dwv(t)
+    lNv(t)
     {
         var e, i, o;
         if (t && 0 !== t.length)
@@ -1370,38 +1428,39 @@ s.GetName()])
                 if (!(s.ActorIndex < 0 || s.ActorIndex >= ACTOR_NUM_MAX))
                 {
                     const r = this.DJi[s.ActorIndex];
-                    r.Valid && r.Visible && ((e = s.FxEmote.DelayTime ? TimeUtil_1.TimeUtil.SetTimeMillisecond(s.FxEmote.DelayTime) : 0) <= TimerSystem_1.MIN_TIME ? this.gwv(r, s.FxEmote) : (o = (i = s.FxEmote.Type === IAction_1.EActorFxEmoteType.Play && !0 === s.FxEmote.KeepPlay) ? this.Kwv++ : r.PbDataId; this.uwv.DelayAction(o, e, () =>
+                    r.Valid && r.Visible && ((e = s.FxEmote.DelayTime ? TimeUtil_1.TimeUtil.SetTimeMillisecond(s.FxEmote.DelayTime) : 0) <= TimerSystem_1.MIN_TIME ? this.uNv(r, s.FxEmote) : (o = (i = s.FxEmote.Type === IAction_1.EActorFxEmoteType.Play && !0 === s.FxEmote.KeepPlay) ? this.D3v++ : r.PbDataId; this.aNv.DelayAction(o, e, () =>
                     {
-                        r.Valid && r.Visible && this.gwv(r, s.FxEmote)
+                        r.Valid && r.Visible && this.uNv(r, s.FxEmote)
                     }, i)))
                 }
     }
-    gwv(t, e)
+    uNv(t, e)
     {
         var i;
-        e.Type === IAction_1.EActorFxEmoteType.Play ? this.mwv(t, e) : e.Type === IAction_1.EActorFxEmoteType.Stop && (i = EntitySystem_1.EntitySystem.Get(t.EntityId)?.GetComponent(243)) && this.fwv(t, i, e.StopType)
+        e.Type === IAction_1.EActorFxEmoteType.Play ? this._Nv(t, e) : e.Type === IAction_1.EActorFxEmoteType.Stop && (i = EntitySystem_1.EntitySystem.Get(t.EntityId)?.GetComponent(243)) && this.cNv(t, i, e.StopType)
     }
-    mwv(t, e)
+    _Nv(t, e)
     {
-        var i, o, s;
-        r = EntitySystem_1.EntitySystem.Get(t.EntityId)?.GetComponent(243);
-        r && (i = e.OverrideConfig?.SocketName ?? "__default_" + t.FxEmoteDefaultKeySeq++, void 0 !== (o = t.FxEmoteHandles.get(i) ?? t.PersistFxEmoteHandles.get(i)) && o !== GameplayCueController_1.INVALID_CUE_HANDLE && (r.RemoveCueByHandle(o), t.FxEmoteHandles.delete(i), t.PersistFxEmoteHandles.delete(i)); o = e.OverrideConfig?.SocketName ?
-        {
-            SocketNameOverride: e.OverrideConfig.SocketName
-        } :
-        {}, !1 !== e.LoopPlay || e.KeepPlay || (o.Instant = !0), (o = r.AddCue(e.FxEmoteId, o)) !== GameplayCueController_1.INVALID_CUE_HANDLE) && o !== GameplayCueController_1.INSTANT_CUE_HANDLE && ((s = e.OverrideConfig) && (s.SocketName ?? s.RelativePosition ?? s.RelativeRotation ?? s.Scale) && (r = r.GetCueByHandle(o)) && (s = {
-            SocketName: s.SocketName,
-            RelativePosition: s.RelativePosition,
-            RelativeRotation: s.RelativeRotation,
-            Scale: s.Scale
-        }, r.OnGameplayCueEffectOverride(s)), (e.KeepPlay ? t.PersistFxEmoteHandles : t.FxEmoteHandles).set(i, o))
+        var i, o, s, r;
+        a = EntitySystem_1.EntitySystem.Get(t.EntityId)?.GetComponent(243);
+        a && (i = e.OverrideConfig?.SocketName ?? "__default_" + t.FxEmoteDefaultKeySeq++, void 0 !== (o = t.FxEmoteHandles.get(i) ?? t.PersistFxEmoteHandles.get(i)) && o !== GameplayCueController_1.INVALID_CUE_HANDLE && (a.RemoveCueByHandle(o), t.FxEmoteHandles.delete(i), t.PersistFxEmoteHandles.delete(i)); o = e.OverrideConfig; a.GetCueByCueId(e.FxEmoteId) && this.m0y(t, a, e.FxEmoteId); r = a.GetCueByCueId(e.FxEmoteId); s = {}, o?.SocketName && (s.SocketNameOverride = o.SocketName), o?.RelativePosition && (s.RelativePositionOverride = o.RelativePosition), o?.RelativeRotation && (s.RelativeRotationOverride = o.RelativeRotation), o?.Scale && (s.ScaleOverride = o.Scale), !1 !== e.LoopPlay || e.KeepPlay || (s.Instant = !0), (s = a.AddCue(e.FxEmoteId, s)) !== GameplayCueController_1.INVALID_CUE_HANDLE) && s !== GameplayCueController_1.INSTANT_CUE_HANDLE && (r && o && (o.SocketName ?? o.RelativePosition ?? o.RelativeRotation ?? o.Scale) && (r = a.GetCueByHandle(s)) && (a = {
+            SocketName: o.SocketName,
+            RelativePosition: o.RelativePosition,
+            RelativeRotation: o.RelativeRotation,
+            Scale: o.Scale
+        }, r.OnGameplayCueEffectOverride(a)), (e.KeepPlay ? t.PersistFxEmoteHandles : t.FxEmoteHandles).set(i, s))
     }
-    fwv(t, e, i)
+    cNv(t, e, i)
     {
-        this.Cwv(t.FxEmoteHandles, e, i);
-        this.Cwv(t.PersistFxEmoteHandles, e, i)
+        this.dNv(t.FxEmoteHandles, e, i);
+        this.dNv(t.PersistFxEmoteHandles, e, i)
     }
-    Cwv(t, e, i)
+    m0y(t, e, i)
+    {
+        for (const r of [t.FxEmoteHandles, t.PersistFxEmoteHandles])
+            for (var [o, s] of Array.from(r.entries())) e.GetCueByHandle(s)?.CueConfig.Id === i && (e.RemoveCueByHandle(s), r.delete(o))
+    }
+    dNv(t, e, i)
     {
         if (i.Type === IAction_1.EActorFxEmoteStopSubType.StopAll)
             for (var [o, s] of t) e.RemoveCueByHandle(s), t.delete(o);
@@ -1412,7 +1471,7 @@ s.GetName()])
                 void 0 !== r && (e.RemoveCueByHandle(r), t.delete(a))
             }
     }
-    cwv(t, e)
+    hNv(t, e)
     {
         for (const i of t.FxEmoteHandles.values()) e.RemoveCueByHandle(i);
         t.FxEmoteHandles.clear();
@@ -1434,22 +1493,22 @@ s.GetName()])
                         this.Z2d.AddActionProxy(i.PbDataId, e.FaceExpression.DelayTime, () =>
                         {
                             i.IsPlayer() ? this.iOd(i, o) : (i.FaceChangeManager?.ResetFacialExpressionOuter(), i.FaceChangeManager?.ChangeFaceForExpressionFromAnimNotify(o))
-                        }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "模板演出播放表情", ["演员", i.PbDataId], ["Id", e.FaceExpression.FaceExpressionId])
+                        }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "模板演出播放表情", ["演员", i.PbDataId], ["Id", e.FaceExpression.FaceExpressionId])
                     }
                 else e.FaceExpression.Type === IAction_1.EActorFaceExpressionType.Stop && (this.Z2d.AddActionProxy(i.PbDataId, e.FaceExpression.DelayTime, () =>
                 {
                     i.IsPlayer() ? this.eOd(i) : i.FaceChangeManager?.ResetFacialExpressionOuter()
-                }), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 26, "模板演出停止表情", ["演员", i.PbDataId])
+                }), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Plot", 27, "模板演出停止表情", ["演员", i.PbDataId])
             }
             this.Z2d.HandleActionProxy()
         }
     }
     Dwm(t, e; i = 1)
     {
-        var t = EntitySystem_1.EntitySystem.Get(t.EntityId);
-        o = t?.GetComponent(192);
-        t = t?.GetComponent(204);
-        o && (o.SetSightSpeedRate(i), t ? (t.SightTarget(e, 5), e instanceof Vector_1.Vector ? o.SetSightLimit([-90, 90], [-90, 90]) : o.ResetSightLimit()) : e instanceof Vector_1.Vector ? (o.SetSightLimit([-90, 90], [-90, 90]); o.SetSightTargetPoint(e)) : (o.ResetSightLimit(); o.SetSightTargetItem(e)))
+        var o = EntitySystem_1.EntitySystem.Get(t.EntityId);
+        s = o?.GetComponent(192);
+        o = o?.GetComponent(204);
+        s && (s.SetSightSpeedRate(i), o ? (o.SightTarget(e, 5), t.OriginEnableLookAt && o.SetLookAtPlayerEnabled(!1, !1), e instanceof Vector_1.Vector ? s.SetSightLimit([-90, 90], [-90, 90]) : s.ResetSightLimit()) : e instanceof Vector_1.Vector ? (s.SetSightLimit([-90, 90], [-90, 90]); s.SetSightTargetPoint(e)) : (s.ResetSightLimit(); s.SetSightTargetItem(e)))
     }
     Nip(t; e = !1)
     {

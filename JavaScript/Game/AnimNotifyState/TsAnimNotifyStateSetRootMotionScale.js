@@ -3,14 +3,14 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-Protocol_1 = require("../../Core/Define/Net/Protocol");
+const Protocol_1 = require("../../Core/Define/Net/Protocol");
 MathUtils_1 = require("../../Core/Utils/MathUtils");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 CharacterAttributeTypes_1 = require("../NewWorld/Character/Common/Component/Abilities/CharacterAttributeTypes");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
 MIN_JUMP_UP_RATE = .3;
 MAX_JUMP_UP_RATE = 1;
-class TsAnimNotifyStateSetRootMotionScale extends UE.KuroAnimNotifyState
+class TsAnimNotifyStateSetRootMotionScale extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -18,7 +18,9 @@ class TsAnimNotifyStateSetRootMotionScale extends UE.KuroAnimNotifyState
         this.Tag = void 0
     }
     Constructor()
-    {}
+    {
+        super.Constructor()
+    }
     K2_NotifyBegin(t, e, r)
     {
         var o, a;

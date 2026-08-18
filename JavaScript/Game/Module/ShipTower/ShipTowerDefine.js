@@ -8,36 +8,43 @@ exports.shipTowerScoreGradeMap = {
     D:
     {
         ResId: "T_ScoreD",
+        BigResId: "T_ScoreBigD",
         Index: 1
     },
     C:
     {
         ResId: "T_ScoreC",
+        BigResId: "T_ScoreBigC",
         Index: 2
     },
     B:
     {
         ResId: "T_ScoreB",
+        BigResId: "T_ScoreBigB",
         Index: 3
     },
     A:
     {
         ResId: "T_ScoreA",
+        BigResId: "T_ScoreBigA",
         Index: 4
     },
     S:
     {
         ResId: "T_ScoreS",
+        BigResId: "T_ScoreBigS",
         Index: 5
     },
     SS:
     {
         ResId: "T_ScoreSS",
+        BigResId: "T_ScoreBigSS",
         Index: 6
     },
     SSS:
     {
         ResId: "T_ScoreSSS",
+        BigResId: "T_ScoreBigSSS",
         Index: 7
     }
 };

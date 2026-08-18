@@ -40,7 +40,7 @@ this.eY1]]
         this.RefreshCountText();
         this.GetExtendToggle(0).SetToggleState(e ? 1 : 0, !1);
         var r = t.GetElementList();
-        if (r.length > this.CardTextureList.length) Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 43, "元素数量超过上限");
+        if (r.length > this.CardTextureList.length) Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 44, "元素数量超过上限");
         else
         {
             for (let t = 0; t < r.length; t++)

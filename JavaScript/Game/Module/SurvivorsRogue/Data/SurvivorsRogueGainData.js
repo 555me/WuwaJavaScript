@@ -122,20 +122,20 @@ class SurvivorsRogueGainData
             case "DTd":
                 var o = new SurvivorsRoleGainData(t.w5n, t.v9n, e.DTd);
                 this.EAd.set(t.w5n, o);
-                this.MAd.set(t.w5n, o), o && Log_1.Log.CheckInfo() && Log_1.Log.Info("SurvivorsRogue", 37, "[SurvivorsRogue] 新增角色增益", ["Type", o.Type], ["Id", o.ConfigId], ["IncId", o.IncId]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SurvivorsRogueRoleGainUpdate, e.v9n);
+                this.MAd.set(t.w5n, o), o && Log_1.Log.CheckInfo() && Log_1.Log.Info("SurvivorsRogue", 38, "[SurvivorsRogue] 新增角色增益", ["Type", o.Type], ["Id", o.ConfigId], ["IncId", o.IncId]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SurvivorsRogueRoleGainUpdate, e.v9n);
                 break;
             case "xTd":
                 o = new SurvivorsWeaponGainData(t.w5n, t.v9n, e.xTd);
                 this.WeaponGainMap.set(t.w5n, o);
-                this.MAd.set(t.w5n, o), o && Log_1.Log.CheckInfo() && Log_1.Log.Info("SurvivorsRogue", 37, "[SurvivorsRogue] 新增武器增益", ["Type", o.Type], ["Id", o.ConfigId], ["IncId", o.IncId]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SurvivorsRogueWeaponGainUpdate, e.v9n, !0);
+                this.MAd.set(t.w5n, o), o && Log_1.Log.CheckInfo() && Log_1.Log.Info("SurvivorsRogue", 38, "[SurvivorsRogue] 新增武器增益", ["Type", o.Type], ["Id", o.ConfigId], ["IncId", o.IncId]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SurvivorsRogueWeaponGainUpdate, e.v9n, !0);
                 break;
             case "UTd":
                 o = new SurvivorsItemGainData(t.w5n, t.v9n, e.UTd);
                 this.TAd.set(t.w5n, o);
-                this.MAd.set(t.w5n, o), o && Log_1.Log.CheckInfo() && Log_1.Log.Info("SurvivorsRogue", 37, "[SurvivorsRogue] 新增道具增益", ["Type", o.Type], ["Id", o.ConfigId], ["IncId", o.IncId]);
+                this.MAd.set(t.w5n, o), o && Log_1.Log.CheckInfo() && Log_1.Log.Info("SurvivorsRogue", 38, "[SurvivorsRogue] 新增道具增益", ["Type", o.Type], ["Id", o.ConfigId], ["IncId", o.IncId]);
                 break;
             default:
-                Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 37, "[SurvivorsRogue] 增益信息类型未实现", ["Type", e.R5n])
+                Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 38, "[SurvivorsRogue] 增益信息类型未实现", ["Type", e.R5n])
         }
     }
     UpdateGain(t)
@@ -157,13 +157,13 @@ class SurvivorsRogueGainData
                     this.TAd.get(t.w5n).Data = e.UTd;
                     break;
                 default:
-                    Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 37, "[SurvivorsRogue] 增益信息更新类型未实现", ["Type", e.R5n])
+                    Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 38, "[SurvivorsRogue] 增益信息更新类型未实现", ["Type", e.R5n])
             }
         }
     }
     RemoveGain(t)
     {
-        this.MAd.get(t) && (this.EAd.delete(t); this.WeaponGainMap.delete(t); this.TAd.delete(t); this.MAd.delete(t), Log_1.Log.CheckInfo()) && Log_1.Log.Info("SurvivorsRogue", 37, "[SurvivorsRogue] 删除增益", ["IncId", t])
+        this.MAd.get(t) && (this.EAd.delete(t); this.WeaponGainMap.delete(t); this.TAd.delete(t); this.MAd.delete(t), Log_1.Log.CheckInfo()) && Log_1.Log.Info("SurvivorsRogue", 38, "[SurvivorsRogue] 删除增益", ["IncId", t])
     }
     GetRoleGainData()
     {

@@ -71,7 +71,7 @@ class RoleDevConfig extends ConfigBase_1.ConfigBase
                 PrefectSkillLevel: e.BIg,
                 RoleHeadIcon: e.kIg,
                 RoleHeadIconSmall: e.qIg,
-                FormationRoleCard: e.Ajp
+                FormationRoleCard: e.qjp
             };
             this.yTg.set(e.s5n, o)
         })
@@ -80,53 +80,53 @@ class RoleDevConfig extends ConfigBase_1.ConfigBase
     {
         var o = RoleDevProjectByRoleId_1.configRoleDevProjectByRoleId.GetConfig(e);
         if (void 0 !== o) return o;
-        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "RoleDevProject表无效roleId", ["roleId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 89, "RoleDevProject表无效roleId", ["roleId", e])
     }
     GetCultivateProjectConfig(e)
     {
         var o = RoleDevCultivateProjectByProjectProjectId_1.configRoleDevCultivateProjectByProjectProjectId.GetConfig(e);
         if (void 0 !== o) return o;
-        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "RoleDevCultivateProject表无效cultivateProjectId", ["cultivateProjectId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 89, "RoleDevCultivateProject表无效cultivateProjectId", ["cultivateProjectId", e])
     }
     GetLevelLimitConfigList()
     {
         var e = RoleDevLevelLimitAll_1.configRoleDevLevelLimitAll.GetConfigList();
-        return e || (Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "RoleDevLevelLimit表获取失败"), [])
+        return e || (Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 89, "RoleDevLevelLimit表获取失败"), [])
     }
     GetItemJumpGroupConfig(e)
     {
         var o = RoleDevItemJumpGroupByItemId_1.configRoleDevItemJumpGroupByItemId.GetConfig(e);
         if (void 0 !== o) return o;
-        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "RoleDevItemJumpGroup表无效itemId", ["itemId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 89, "RoleDevItemJumpGroup表无效itemId", ["itemId", e])
     }
     GetTypeManageConfig(e)
     {
         var o = RoleDevTypeManageByItemType_1.configRoleDevTypeManageByItemType.GetConfig(e);
         if (void 0 !== o) return o;
-        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "RoleDevTypeManage表无效type", ["type", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 89, "RoleDevTypeManage表无效type", ["type", e])
     }
     GetPhantomJumpGroupConfig(e)
     {
         var o = RoleDevPhantomJumpGroupByPhantomId_1.configRoleDevPhantomJumpGroupByPhantomId.GetConfig(e);
         if (void 0 !== o) return o;
-        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "RoleDevPhantomJumpGroup表无效fetterGroupId", ["fetterGroupId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 89, "RoleDevPhantomJumpGroup表无效fetterGroupId", ["fetterGroupId", e])
     }
     GetPropertyIndexConfigByIndex(e)
     {
         var o = PropertyIndexById_1.configPropertyIndexById.GetConfig(e);
         if (void 0 !== o) return o;
-        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "PropertyIndex表无效index", ["index", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 89, "PropertyIndex表无效index", ["index", e])
     }
     GetWeaponRecommendListConfig(e)
     {
         var o = RoleDevProjectByRoleId_1.configRoleDevProjectByRoleId.GetConfig(e);
-        return void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "RoleDevProject表无效roleId", ["roleId", e]), []) : o.RecommandWeapon
+        return void 0 === o ? (Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 89, "RoleDevProject表无效roleId", ["roleId", e]), []) : o.RecommandWeapon
     }
     GetWeaponJumpGroupConfigByWeaponId(e)
     {
         var o = RoleDevWeaponJumpGroupByWeaponId_1.configRoleDevWeaponJumpGroupByWeaponId.GetConfig(e);
         if (void 0 !== o) return o;
-        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "RoleDevWeaponJumpGroup表无效weaponId", ["weaponId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 89, "RoleDevWeaponJumpGroup表无效weaponId", ["weaponId", e])
     }
     HasRoleDevProsListConfig(e)
     {
@@ -136,7 +136,7 @@ class RoleDevConfig extends ConfigBase_1.ConfigBase
     {
         var o = this.Lwg.get(e);
         if (void 0 !== o) return o;
-        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 97, "服务器Proto_DevPropsList无效roleId", ["roleId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 98, "服务器Proto_DevPropsList无效roleId", ["roleId", e])
     }
     GetAllRoleDevProsListConfig()
     {
@@ -146,25 +146,25 @@ class RoleDevConfig extends ConfigBase_1.ConfigBase
     {
         var o = this.yTg.get(e);
         if (void 0 !== o) return o;
-        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 97, "服务器Proto_DevPropsProjectList无效roleId", ["roleId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 98, "服务器Proto_DevPropsProjectList无效roleId", ["roleId", e])
     }
     GetRoleDevProsRoleItemConfig(e)
     {
         var o = RoleDevProsRoleItemByItemGroupId_1.configRoleDevProsRoleItemByItemGroupId.GetConfig(e);
         if (void 0 !== o) return o;
-        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "RoleDevProsRoleItem表无效itemGroupId", ["itemGroupId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 89, "RoleDevProsRoleItem表无效itemGroupId", ["itemGroupId", e])
     }
     GetRoleDevWeaponItemConfig(e)
     {
         var o = RoleDevWeaponItemByWeaponType_1.configRoleDevWeaponItemByWeaponType.GetConfig(e);
         if (void 0 !== o) return o;
-        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "RoleDevWeaponItem表无效weaponType", ["weaponType", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 89, "RoleDevWeaponItem表无效weaponType", ["weaponType", e])
     }
     GetRoleDevStaticConfig()
     {
         var e = RoleDevCulProjectConfigById_1.configRoleDevCulProjectConfigById.GetConfig(1);
         if (void 0 !== e) return e;
-        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "RoleDevStatic表无效configId", ["configId", 1])
+        Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 89, "RoleDevStatic表无效configId", ["configId", 1])
     }
     GetCanLevelUpSkillNodeIndexList()
     {

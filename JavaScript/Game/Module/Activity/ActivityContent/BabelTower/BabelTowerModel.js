@@ -20,10 +20,10 @@ class BabelTowerPresetTeamData
     constructor(e, t, r)
     {
         this.Nrf = 0;
-        this.XQ0 = 0;
+        this.BX0 = 0;
         this.Wke = [];
         this.Nrf = e;
-        this.XQ0 = t;
+        this.BX0 = t;
         this.Wke = r
     }
     GetTeamId()
@@ -32,7 +32,7 @@ class BabelTowerPresetTeamData
     }
     GetTeamIndex()
     {
-        return this.XQ0
+        return this.BX0
     }
     GetRoleIdList()
     {

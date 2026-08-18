@@ -40,7 +40,7 @@ class MotorcycleDiyEditStickerTabView extends UiTabViewBase_1.UiTabViewBase
         this.uVf = [];
         this.ebl = void 0;
         this.Nyf = 0;
-        this.MDp = void 0;
+        this.IDp = void 0;
         this.Hyf = (e, t) =>
         {
             return new MotorcycleDiyPartTabItem_1.MotorcycleDiyEditPartTabItem
@@ -71,20 +71,20 @@ class MotorcycleDiyEditStickerTabView extends UiTabViewBase_1.UiTabViewBase
         {
             var r, o, s, a;
             n = ModelManager_1.ModelManager.MotorcycleDiyModel;
-            4 === n.GetStickerState(e) ? (t.SetToggleState(0), (a = n.GetBanTips(2, e)) && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MotorDIYWarning01", a[0], a[1])) : (this.ebl && this.ebl.SetToggleState(0); this.ebl = t; this.ebl.SetToggleState(1); 0 === e ? MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.SetEmptySticker(this.Nyf) : MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.AddMaterialByStickerId(e); n.SetSelectStickerInfo(this.Nyf, e); this.$Qp(); this.OnSelectItemClick?.(2; this.Nyf, e); this.kfo(this.Nyf, !1); a = this.GetItem(7); t = this.GetItem(10); n = this.GetItem(12); r = this.GetButton(9); o = this.GetText(6); s = this.GetText(8); a.SetUIActive(!1); t.SetUIActive(!1); n.SetUIActive(!1), r.RootUIComp.SetUIActive(!1), e <= 0 ? (a = CommonParamById_1.configCommonParamById.GetStringConfig("MotorEmptyStickerName"); t = CommonParamById_1.configCommonParamById.GetStringConfig("MotorEmptyStickerType"); s.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(s, t), LguiUtil_1.LguiUtil.SetLocalTextNew(o, a)) : (n = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(e), LguiUtil_1.LguiUtil.SetLocalTextNew(s, n.SubTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(o, n.Title)))
+            4 === n.GetStickerState(e) ? (t.SetToggleState(0), (a = n.GetBanTips(2, e)) && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("MotorDIYWarning01", a[0], a[1])) : (this.ebl && this.ebl.SetToggleState(0); this.ebl = t; this.ebl.SetToggleState(1); 0 === e ? MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.SetEmptySticker(this.Nyf) : MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.AddMaterialByStickerId(e); n.SetSelectStickerInfo(this.Nyf, e); this.YQp(); this.OnSelectItemClick?.(2; this.Nyf, e); this.kfo(this.Nyf, !1); a = this.GetItem(7); t = this.GetItem(10); n = this.GetItem(12); r = this.GetButton(9); o = this.GetText(6); s = this.GetText(8); a.SetUIActive(!1); t.SetUIActive(!1); n.SetUIActive(!1), r.RootUIComp.SetUIActive(!1), e <= 0 ? (a = CommonParamById_1.configCommonParamById.GetStringConfig("MotorEmptyStickerName"); t = CommonParamById_1.configCommonParamById.GetStringConfig("MotorEmptyStickerType"); s.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(s, t), LguiUtil_1.LguiUtil.SetLocalTextNew(o, a)) : (n = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorStickerConfig(e), LguiUtil_1.LguiUtil.SetLocalTextNew(s, n.SubTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(o, n.Title)))
         };
         this.QEg = () =>
         {
             var e = {
                 PartId: this.Nyf,
                 LocalPresetData: this.GetLocalPresetData(),
-                OnEditPresetChanged: this.UB0
+                OnEditPresetChanged: this.dk0
             };
             UiManager_1.UiManager.OpenView("MotorcycleDiyEditOverviewView", e)
         };
-        this.UB0 = (e, t) =>
+        this.dk0 = (e, t) =>
         {
-            this.$Qp();
+            this.YQp();
             this.OnEditPresetChanged?.(e, t)
         }
     }
@@ -98,18 +98,18 @@ this.QEg]]
     {
         this.Oyf = new TabComponent_1.TabComponent(this.GetHorizontalLayout(0).RootUIComp; this.Hyf; this.pqe, void 0);
         this.Gyf = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2); this.GetItem(4).GetOwner(); this.jyf, !0);
-        this.MDp = new MotorcycleDiyEditPresetPanel_1.MotorcycleDiyEditPresetPanel, MotorcycleDiyDefine_1.MOTORCYCLE_DIY_STICKER_PART.forEach((e, t) =>
+        this.IDp = new MotorcycleDiyEditPresetPanel_1.MotorcycleDiyEditPresetPanel, MotorcycleDiyDefine_1.MOTORCYCLE_DIY_STICKER_PART.forEach((e, t) =>
         {
             var i = new MotorcycleDiyPartTabItem_1.MotorcycleDiyPartTabItemData;
             i.OutlookType = 2;
             i.PartId = e;
             i.IsShowLine = t !== MotorcycleDiyDefine_1.MOTORCYCLE_DIY_STICKER_PART.length - 1;
             this.Fyf.push(i)
-        }), await Promise.all([this.MDp.CreateThenShowByActorAsync(this.GetItem(18).GetOwner());
+        }), await Promise.all([this.IDp.CreateThenShowByActorAsync(this.GetItem(18).GetOwner());
 this.Oyf.RefreshTabItemAsync(this.Fyf)]);
         this.GetButton(14).RootUIComp.SetUIActive(!0);
         this.GetItem(17).SetUIActive(!0);
-        this.MDp.SetUiActive(!1)
+        this.IDp.SetUiActive(!1)
     }
     OnBeforeShow()
     {
@@ -129,7 +129,7 @@ this.Oyf.RefreshTabItemAsync(this.Fyf)]);
     {
         void 0 !== this.Gyf && this.kfo(this.Nyf, !0)
     }
-    $Qp()
+    YQp()
     {
         var e, t;
         i = this.GetLocalPresetData();

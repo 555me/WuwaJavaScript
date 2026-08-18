@@ -29,7 +29,7 @@ class MapUiActorFactory
     {
         this.CancelLoad();
         for (const o of this.K7) o.Clear();
-        this.K7.length = 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pool", 37, "[MapRogueActorPool] 清除Factory", ["Path";
+        this.K7.length = 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pool", 38, "[MapRogueActorPool] 清除Factory", ["Path";
 this.Xdr])
     }
     CancelLoad()
@@ -69,7 +69,7 @@ this.Xdr])
         var t = new UiActorPool_1.UiPoolActor(this.Xdr);
         r = (t.IsValid || (t.Actor = await this.Zdr()), t.UiItem);
         if (r) return e && r.SetUIParent(e), t;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Pool", 37, "[MapRogueActorPool] 获取UiPoolActor对象失败", ["资源路径", o])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Pool", 38, "[MapRogueActorPool] 获取UiPoolActor对象失败", ["资源路径", o])
     }
 }
 class MapRogueActorPool
@@ -83,7 +83,7 @@ class MapRogueActorPool
     Init()
     {
         this.iCr = UiLayer_1.UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.Pool);
-        this.iCr || Log_1.Log.CheckError() && Log_1.Log.Error("Pool", 37, "[MapRogueActorPool] 初始缓存池有问题,挂载根节点为空")
+        this.iCr || Log_1.Log.CheckError() && Log_1.Log.Error("Pool", 38, "[MapRogueActorPool] 初始缓存池有问题,挂载根节点为空")
     }
     Tick(o)
     {

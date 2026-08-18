@@ -21,7 +21,7 @@ class DropCatchGameplayRoleMgr extends DropCatchGameplayBaseMgr_1.DropCatchGamep
         {
             RoleId: e.RoleId,
             Context: this.Context
-        })) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "GameplayConfig is null")
+        })) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 88, "GameplayConfig is null")
     }
     OnReadyTick(e)
     {

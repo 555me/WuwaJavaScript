@@ -9,67 +9,67 @@ class WuWaGoRollbackPreStates
     constructor()
     {
         this.nYa = !1;
-        this.fz0 = !1;
-        this.oW0 = new Map;
-        this.Cz0 = void 0
+        this.oJ0 = !1;
+        this.WW0 = new Map;
+        this.nJ0 = void 0
     }
     static Activate(t)
     {
-        WuWaGoRollbackPreStates.pz0 = t
+        WuWaGoRollbackPreStates.sJ0 = t
     }
     static MarkDirty(t)
     {
-        WuWaGoRollbackPreStates.pz0?.vz0(t)
+        WuWaGoRollbackPreStates.sJ0?.aJ0(t)
     }
     static IsSuppressed()
     {
-        return WuWaGoRollbackPreStates.pz0?.fz0 ?? !1
+        return WuWaGoRollbackPreStates.sJ0?.oJ0 ?? !1
     }
     RegisterCommitHandler(t)
     {
-        this.Cz0 = t
+        this.nJ0 = t
     }
     Begin()
     {
         this.FlushPendingCommit();
-        this.oW0.clear();
+        this.WW0.clear();
         this.nYa = !0
     }
     FlushPendingCommit()
     {
         var t, s;
-        0 !== this.oW0.size && (t = this.Cz0) && (s = new Map(this.oW0); this.oW0.clear(), t(s))
+        0 !== this.WW0.size && (t = this.nJ0) && (s = new Map(this.WW0); this.WW0.clear(), t(s))
     }
     ResetCaptures()
     {
-        this.oW0.clear()
+        this.WW0.clear()
     }
     Discard()
     {
         this.nYa = !1;
-        this.oW0.clear()
+        this.WW0.clear()
     }
     WithSuppressed(t)
     {
-        var s = this.fz0;
-        this.fz0 = !0;
+        var s = this.oJ0;
+        this.oJ0 = !0;
         try
         {
             return t()
         }
         finally
         {
-            this.fz0 = s
+            this.oJ0 = s
         }
     }
     SetSuppressed(t)
     {
-        this.fz0 = t
+        this.oJ0 = t
     }
-    vz0(t)
+    aJ0(t)
     {
         var s;
-        !this.nYa || this.fz0 || this.oW0.has(t.Id) || void 0 !== (s = t.CaptureRollback()) && this.oW0.set(t.Id, s)
+        !this.nYa || this.oJ0 || this.WW0.has(t.Id) || void 0 !== (s = t.CaptureRollback()) && this.WW0.set(t.Id, s)
     }
-}(exports.WuWaGoRollbackPreStates = WuWaGoRollbackPreStates).pz0 = void 0;
+}(exports.WuWaGoRollbackPreStates = WuWaGoRollbackPreStates).sJ0 = void 0;
 //# sourceMappingURL=WuWaGoRollbackPreStates.js.map

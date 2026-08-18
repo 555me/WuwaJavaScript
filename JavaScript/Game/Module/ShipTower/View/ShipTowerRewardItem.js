@@ -45,7 +45,7 @@ class ShipTowerRewardItem extends GridProxyAbstract_1.GridProxyAbstract
         this.GetSprite(5)?.SetUIActive(this.fGt.IsCompleted);
         this.GetSprite(6)?.SetUIActive(this.fGt.IsCompleted);
         this.BtnReceive?.SetRedDotVisible(this.fGt.IsReceive);
-        this.H3e?.RefreshByData(this.fGt.RewardList), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "ShipTowerRewardItem", ["Refresh";
+        this.H3e?.RefreshByData(this.fGt.RewardList), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 70, "ShipTowerRewardItem", ["Refresh";
 this.fGt])
     }
 }

@@ -59,7 +59,8 @@ class SkinObtainView extends UiViewBase_1.UiViewBase
                 ScreenShot: !1,
                 IsHiddenBattleView: !1,
                 HandBookPhotoData: void 0,
-                RoleSkinData: this.Vyl
+                RoleSkinData: this.Vyl,
+                ShareId: 16
             };
             UiManager_1.UiManager.OpenView("PhotoSaveView", e)
         }

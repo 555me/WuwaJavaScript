@@ -26,15 +26,11 @@ class RecallInventoryDataProxy extends InventoryDataProxy_1.InventoryDataProxy
     {
         return 0
     }
-    IsNewCommonItem(e; t = 0)
+    SupportShowCurrency()
     {
         return !1
     }
-    IsCommonItemHasRedDot(e; t = 0)
-    {
-        return !1
-    }
-    GetItemCountByConfigId(e; t = 0)
+    GetItemCountByConfigId(e, t)
     {
         return this.Pe.GetCount(e)
     }

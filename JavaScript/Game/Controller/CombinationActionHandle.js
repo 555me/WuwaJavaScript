@@ -15,11 +15,17 @@ class CombinationActionHandle
         this.Hde = void 0;
         this.jde = void 0;
         this.Wde = 0;
-        this.Kde = void 0
+        this.Kde = void 0;
+        this.kpy = new Set
     }
     Clear()
     {
-        this.Kde = void 0
+        this.Kde = void 0;
+        this.kpy.clear()
+    }
+    GetBlockInputKeySet()
+    {
+        return this.kpy
     }
     PressAnyKey(t)
     {
@@ -54,7 +60,8 @@ this.Hde]);
         this.Kde = void 0;
         this.Hde = void 0;
         this.Wde = 0;
-        this.jde = void 0
+        this.jde = void 0;
+        this.kpy.clear()
     }
     Qde(t)
     {
@@ -71,12 +78,16 @@ this.jde], ["ActionName", i], ["secondaryKeyValidTime", e]);
                     continue
                 } Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "[Input]按下组合Action", ["MainKeyName";
 this.Hde], ["SecondaryKeyName";
-this.jde], ["ActionName", i]), ControllerHolder_1.ControllerHolder.InputDistributeController.InputAction(i, !0)
+this.jde], ["ActionName", i]);
+            for (const o of n.GetBlockInputKeySet()) this.kpy.add(o);
+            ControllerHolder_1.ControllerHolder.InputDistributeController.InputAction(i, !0)
         }
     }
     $de()
     {
         if (this.Kde)
+        {
+            this.kpy.clear();
             for (const i of this.Kde)
             {
                 var t = i.GetActionName();
@@ -92,6 +103,7 @@ this.jde], ["ActionName", t]);
                     Log_1.Log.CheckError() && Log_1.Log.Error("InputSettings", 10, "抬起组合Action时出现异常")
                 }
             }
+        }
     }
     CheckCombinationAction(t)
     {
@@ -109,7 +121,7 @@ this.jde], ["ActionName", t]);
         }
         return !0
     }
-    tEv(t, i)
+    kDv(t, i)
     {
         t = InputSettingsManager_1.InputSettingsManager.GetCombinationActionBindingByKeyName(t, i);
         if (t)
@@ -130,7 +142,7 @@ this.jde], ["ActionName", t]);
                 var e = [];
                 i.GetKeyNameList(e);
                 for (const n of e)
-                    if (InputSettingsManager_1.InputSettingsManager.IsCombinationAction(this.Hde, n) && this.tEv(this.Hde, n)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "[Input]当前已经按下组合键主键，现在按下了任意组合键副键，不会执行副键自己的Action输入", ["axisName", t], ["keyName", n]), !1
+                    if (InputSettingsManager_1.InputSettingsManager.IsCombinationAction(this.Hde, n) && this.kDv(this.Hde, n)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "[Input]当前已经按下组合键主键，现在按下了任意组合键副键，不会执行副键自己的Action输入", ["axisName", t], ["keyName", n]), !1
             }
         }
         return !0

@@ -43,7 +43,7 @@ class FreezeWaterRenderCapability
     }
     OnWaterDetectedTick(t, e, r)
     {
-        this.OuC ? this.OCe?.D_K2_SetActorLocation(e.ToUeVector(), !1, void 0, !1) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 72, "FreezeWaterRenderCapability 检查BroadcastWaterDetectedTick逻辑, 未调用Start就开始Tick")
+        this.OuC ? this.OCe?.D_K2_SetActorLocation(e.ToUeVector(), !1, void 0, !1) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 73, "FreezeWaterRenderCapability 检查BroadcastWaterDetectedTick逻辑, 未调用Start就开始Tick")
     }
     Zcg()
     {
@@ -53,7 +53,7 @@ class FreezeWaterRenderCapability
             if (t?.IsValid()) return t.Invoker = this.Vip;
             this.OCe.FinishAddComponent(t, !1, void 0);
             t.SetRelativeScale3D(new UE.Vector(ICE_MESH_SCALE)), t;
-            Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 72, "MotorcycleFreezeWaterComponent.AddWaterInteractionComponent: materialComp is invalid")
+            Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 73, "MotorcycleFreezeWaterComponent.AddWaterInteractionComponent: materialComp is invalid")
         }
     }
     static CheckKuroWaterDetectedInterface(t)

@@ -143,7 +143,7 @@ let SubActorPerformanceComponent = SubActorPerformanceComponent_1 = class SubAct
             ++t)
         {
             var r = i.Get(t);
-            r instanceof UE.StaticMeshActor ? r.SetActorHiddenInGame(!1) : r instanceof UE.BP_EffectActor_C ? r.Play("[SubActorPerformanceComp]ShowOrientActor") : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[SubActorPerformanceComp] RefActor的子Actor非StaticMesh及EffectActor", ["PbDataId";
+            r instanceof UE.StaticMeshActor ? r.SetActorHiddenInGame(!1) : r instanceof UE.BP_EffectActor_C ? r.Play("[SubActorPerformanceComp]ShowOrientActor") : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[SubActorPerformanceComp] RefActor的子Actor非StaticMesh及EffectActor", ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()], ["refActor";
 e.GetName()], ["subActor";
 r.GetName()])
@@ -157,7 +157,7 @@ r.GetName()])
             ++t)
         {
             var r = i.Get(t);
-            r instanceof UE.StaticMeshActor ? r.SetActorHiddenInGame(!0) : r instanceof UE.BP_EffectActor_C ? r.Stop("[SubActorPerformanceComp]ShowOrientActor", !1) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[SubActorPerformanceComp] RefActor的子Actor非StaticMesh及EffectActor", ["PbDataId";
+            r instanceof UE.StaticMeshActor ? r.SetActorHiddenInGame(!0) : r instanceof UE.BP_EffectActor_C ? r.Stop("[SubActorPerformanceComp]ShowOrientActor", !1) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[SubActorPerformanceComp] RefActor的子Actor非StaticMesh及EffectActor", ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()], ["refActor";
 e.GetName()], ["subActor";
 r.GetName()])
@@ -205,7 +205,7 @@ r.GetName()])
         if (t)
         {
             var e = this.Lo.PrefabParams.Params;
-            if (this.I4C = t, e.RayCastingDetectDis && (t.RayCastingDetectDis = e.RayCastingDetectDis), void 0 !== e.DoNotNeedRayCasting && (t.DoNotNeedRayCasting = e.DoNotNeedRayCasting), void 0 !== e.MultiPlateMode && (t["多个光片模式(玩家离开立刻停止跷跷板)"] = e.MultiPlateMode, e.MultiPlateMode) && t["SeveralLightPlane?"](), void 0 !== e.LockCollisionMode && (t["锁定碰撞体模式(跷跷板直接关闭)"] = e.LockCollisionMode); t["Max Degree Angle"] = e.MaxDegreeAngle; t["Return Speed Degrees/Second"] = e.ReturnSpeedDegreePerSecond; t["Follow Speed Degrees/Second"] = e.FollowSpeedDegreePerSecond; t["Min Active Radius"] = e.MinActiveRadius; t["Max Active Radius"] = e.MaxActiveRadius; t["Enable跷跷板"] = e.EnableLightPlate, e.IgnoreEntities)
+            if (this.I4C = t, e.RayCastingDetectDis && (t.RayCastingDetectDis = e.RayCastingDetectDis), void 0 !== e.DoNotNeedRayCasting && (t.DoNotNeedRayCasting = e.DoNotNeedRayCasting), void 0 !== e.MultiPlateMode && (t["多个光片模式(玩家离开立刻停止跷跷板)"] = e.MultiPlateMode, e.MultiPlateMode) && t.SeveralLightPlane(), void 0 !== e.LockCollisionMode && (t["锁定碰撞体模式(跷跷板直接关闭)"] = e.LockCollisionMode); t["Max Degree Angle"] = e.MaxDegreeAngle; t["Return Speed Degrees/Second"] = e.ReturnSpeedDegreePerSecond; t["Follow Speed Degrees/Second"] = e.FollowSpeedDegreePerSecond; t["Min Active Radius"] = e.MinActiveRadius; t["Max Active Radius"] = e.MaxActiveRadius; t["Enable跷跷板"] = e.EnableLightPlate, e.IgnoreEntities)
                 for (const i of e.IgnoreEntities)
                 {
                     if (!ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i)) return void this.R0l(i);

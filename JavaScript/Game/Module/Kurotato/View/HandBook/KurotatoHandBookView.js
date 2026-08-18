@@ -68,7 +68,7 @@ class KurotatoHandBookView extends UiViewBase_1.UiViewBase
     }
     OnBeforeHide()
     {
-        this.jN0();
+        this.E30();
         this.Ovt()
     }
     K8e()
@@ -81,7 +81,7 @@ class KurotatoHandBookView extends UiViewBase_1.UiViewBase
         this.p1c("KurotatoHandBookRoleTabView", "RedDotKurotatoRole", !1);
         this.p1c("KurotatoHandBookWeaponTabView", "RedDotKurotatoWeaponAndProp", !1)
     }
-    jN0()
+    E30()
     {
         var o;
         t = this.Ivt.GetSelectedIndex();

@@ -49,7 +49,7 @@ class QuestNewConfig extends ConfigBase_1.ConfigBase
                 r = (UE.KuroStaticLibrary.LoadFileToString(r, e); r = (0, puerts_1.$unref)(r), JSON.parse(r));
                 for (const t of r) this.W1_.set(t.QuestId + "_" + t.NodeId, t.AreaIds)
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Editor", 18, "globalConfigTemp文件不存在", ["Path", e])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Editor", 19, "globalConfigTemp文件不存在", ["Path", e])
         }
     }
     GetTrackEffectPath(e)
@@ -59,7 +59,7 @@ class QuestNewConfig extends ConfigBase_1.ConfigBase
             var r = `Name = 'ETrackEffect.${e}'`;
             e = GlobalConfigFromCsvByName_1.configGlobalConfigFromCsvByName.GetConfig("ETrackEffect." + e);
             if (e) return e.Value;
-            Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "找不到全局配置表的配置", ["全局表路径", "Source/Config/Raw/Tables/q.全局配置"], ["查询条件", r])
+            Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "找不到全局配置表的配置", ["全局表路径", "Source/Config/Raw/Tables/q.全局配置"], ["查询条件", r])
         }
     }
     GetGlobalConfig(e)
@@ -69,18 +69,18 @@ class QuestNewConfig extends ConfigBase_1.ConfigBase
             var r = `Name = '${e}'`;
             e = GlobalConfigFromCsvByName_1.configGlobalConfigFromCsvByName.GetConfig(e);
             if (e) return e.Value;
-            Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "找不到全局配置表的配置", ["全局表路径", "Source/Config/Raw/Tables/q.全局配置"], ["查询条件", r])
+            Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "找不到全局配置表的配置", ["全局表路径", "Source/Config/Raw/Tables/q.全局配置"], ["查询条件", r])
         }
     }
     GetDropConfig(e)
     {
         var r;
-        if (e) return (r = DropPackageById_1.configDropPackageById.GetConfig(e)) || Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "DropPackage表配置没找到", ["rewardId", e]), r
+        if (e) return (r = DropPackageById_1.configDropPackageById.GetConfig(e)) || Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "DropPackage表配置没找到", ["rewardId", e]), r
     }
     GetItemInfoConfig(e)
     {
         var r = ItemInfoById_1.configItemInfoById.GetConfig(e);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "ItemInfo表配置没找到", ["Id", e]), r
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "ItemInfo表配置没找到", ["Id", e]), r
     }
     GetQuestTypeConfigs()
     {
@@ -89,12 +89,12 @@ class QuestNewConfig extends ConfigBase_1.ConfigBase
     GetQuestTypeConfig(e)
     {
         var r = QuestTypeById_1.configQuestTypeById.GetConfig(e);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "QuestType表配置没找到", ["Id", e]), r
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "QuestType表配置没找到", ["Id", e]), r
     }
     GetQuestMainTypeConfig(e)
     {
         var r = QuestMainTypeById_1.configQuestMainTypeById.GetConfig(e);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "QuestMainType表配置没找到", ["Id", e]), r
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "QuestMainType表配置没找到", ["Id", e]), r
     }
     GetQuesTypesByMainType(e)
     {
@@ -113,13 +113,13 @@ class QuestNewConfig extends ConfigBase_1.ConfigBase
     GetQuestTypeMark(e)
     {
         var r = TaskMarkByMarkId_1.configTaskMarkByMarkId.GetConfig(e);
-        return r ? (StringUtils_1.StringUtils.IsBlank(r.MarkPic) && Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 65, "地图标记表MarkPic为空", ["markId", e]), r.MarkPic) : (Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "地图标记表TaskMark：MarkId = 的配置找不到", ["markId", e]), "")
+        return r ? (StringUtils_1.StringUtils.IsBlank(r.MarkPic) && Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 66, "地图标记表MarkPic为空", ["markId", e]), r.MarkPic) : (Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "地图标记表TaskMark：MarkId = 的配置找不到", ["markId", e]), "")
     }
     GetQuestMarkConfig(e)
     {
         var r = TaskMarkByMarkId_1.configTaskMarkByMarkId.GetConfig(e);
         if (r) return r;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "地图标记表TaskMark：MarkId = 的配置找不到", ["markId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "地图标记表TaskMark：MarkId = 的配置找不到", ["markId", e])
     }
     GetQuestTypeMarkId(e)
     {
@@ -130,17 +130,17 @@ class QuestNewConfig extends ConfigBase_1.ConfigBase
     {
         var r = QuestChapterById_1.configQuestChapterById.GetConfig(e);
         if (r) return r;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "任务章节表：id = 的配置找不到", ["chapterId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "任务章节表：id = 的配置找不到", ["chapterId", e])
     }
     GetOccupationConfig(e)
     {
         var r = OccupationConfigById_1.configOccupationConfigById.GetConfig(e);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "找不到占用配置表的配置", ["全局表路径", "Source/Config/Raw/Tables/k.可视化编辑/z.占用组配置"], ["Id", e]), r
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "找不到占用配置表的配置", ["全局表路径", "Source/Config/Raw/Tables/k.可视化编辑/z.占用组配置"], ["Id", e]), r
     }
     GetNewOccupationConfig(e)
     {
         var r = NewOccupationConfigById_1.configNewOccupationConfigById.GetConfig(e);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "找不到占用配置表的配置", ["全局表路径", "Source/Config/Raw/Tables/k.可视化编辑/z.占用组配置"], ["Id", e]), r
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "找不到占用配置表的配置", ["全局表路径", "Source/Config/Raw/Tables/k.可视化编辑/z.占用组配置"], ["Id", e]), r
     }
     GetOccupationResourceName(e)
     {
@@ -155,36 +155,36 @@ class QuestNewConfig extends ConfigBase_1.ConfigBase
     GetQuestConfig(e)
     {
         var r = QuestDataById_1.configQuestDataById.GetConfig(e, !1);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "找不到任务配置", ["questId", e]), r
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "找不到任务配置", ["questId", e]), r
     }
     GetQuestNodeConfig(e, r)
     {
         var t = QuestNodeDataByKey_1.configQuestNodeDataByKey.GetConfig(e + "_" + r, !1);
-        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "找不到任务节点配置", ["questId", e], ["nodeId", r]), t
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "找不到任务节点配置", ["questId", e], ["nodeId", r]), t
     }
     GetQuestTypeColor(e)
     {
         var r = this.GetQuestTypeConfig(e);
         if (r) return r.TypeColor;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "任务类型表：id = 的配置找不到", ["questType", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "任务类型表：id = 的配置找不到", ["questType", e])
     }
     GetQuestMainTypeCircleColor(e)
     {
         var r = this.GetQuestTypeConfig(e);
         if (r) return this.GetQuestMainTypeConfig(r.MainId).CircleColor;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "任务类型表：id = 的配置找不到", ["questType", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "任务类型表：id = 的配置找不到", ["questType", e])
     }
     GetQuestMainTypeTrackBgColor(e)
     {
         var r = this.GetQuestTypeConfig(e);
         if (r) return this.GetQuestMainTypeConfig(r.MainId).TrackBgColor;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "任务类型表：id = 的配置找不到", ["questType", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "任务类型表：id = 的配置找不到", ["questType", e])
     }
     GetQuestTypeTextColor(e)
     {
         var r = this.GetQuestTypeConfig(e);
         if (r) return r.TextColor;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "任务类型表：id = 的配置找不到", ["questType", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "任务类型表：id = 的配置找不到", ["questType", e])
     }
     GetNewTipsShowTime(e)
     {
@@ -200,7 +200,7 @@ class QuestNewConfig extends ConfigBase_1.ConfigBase
     {
         var t;
         i = e + "_" + r;
-        return PublicUtil_1.PublicUtil.UseDbConfig() ? (t = AreaQuestTrackingById_1.configAreaQuestTrackingById.GetConfig(i)) ? t.AreaList : void(Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "找不到任务节点所在的区域信息", ["questId", e], ["nodeId", r])) : this.W1_.get(i)
+        return PublicUtil_1.PublicUtil.UseDbConfig() ? (t = AreaQuestTrackingById_1.configAreaQuestTrackingById.GetConfig(i)) ? t.AreaList : void(Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "找不到任务节点所在的区域信息", ["questId", e], ["nodeId", r])) : this.W1_.get(i)
     }
 }
 exports.QuestNewConfig = QuestNewConfig;

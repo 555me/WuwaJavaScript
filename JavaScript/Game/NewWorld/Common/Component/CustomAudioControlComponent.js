@@ -49,7 +49,7 @@ let CustomAudioControlComponent = CustomAudioControlComponent_1 = class CustomAu
         switch (this.G1n)
         {
             case IComponent_1.EAudioRangeType.RangeComp:
-                if (!this.Entity.GetComponent(94)) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 39, "RangeComponent不存在", ["ConfigId";
+                if (!this.Entity.GetComponent(94)) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 40, "RangeComponent不存在", ["ConfigId";
 this.EIe?.GetPbDataId()]), !1;
                 EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.Q1n) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this; this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.Q1n);
                 break;
@@ -57,7 +57,7 @@ this.EIe?.GetPbDataId()]), !1;
                 this.Q1n(!0);
                 break;
             case IComponent_1.EAudioRangeType.SceneActorRefComp:
-                if (this.Hi_ = this.Entity.GetComponent(178), !this.Hi_) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 39, "SceneItemReferenceComponent不存在", ["ConfigId";
+                if (this.Hi_ = this.Entity.GetComponent(178), !this.Hi_) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 40, "SceneItemReferenceComponent不存在", ["ConfigId";
 this.EIe?.GetPbDataId()]), !1;
                 this.Hi_.AddOnPlayerOverlapCallback(this.Q1n)
         }

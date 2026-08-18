@@ -38,7 +38,7 @@ class GolemHackingGameView extends UiTickViewBase_1.UiTickViewBase
             {
                 this.Proxy.Reset();
                 this.Proxy.LogReport(2, !1);
-                this.Pz0();
+                this.CJ0();
                 this.Proxy.FailCount = 0;
                 this.Proxy.ResetCount = 0
             })), e.FunctionMap.set(2, () =>
@@ -82,7 +82,7 @@ class GolemHackingGameView extends UiTickViewBase_1.UiTickViewBase
     {
         this.MatrixPanel.OnTick(e)
     }
-    Pz0()
+    CJ0()
     {
         var e, i, t, o;
         r = ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController;

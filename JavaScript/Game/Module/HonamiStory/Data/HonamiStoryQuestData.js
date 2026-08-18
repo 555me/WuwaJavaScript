@@ -83,7 +83,7 @@ class HonamiStoryMainQuestData extends HonamiStoryQuestDataBase
     }
     MapTrack(t)
     {
-        return Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "主线任务不能追踪"), !1
+        return Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 79, "主线任务不能追踪"), !1
     }
     GetTreeShowData()
     {
@@ -108,7 +108,7 @@ class HonamiStorySubQuestData extends HonamiStoryQuestDataBase
     {
         this.h0i = ActivityCommonDefine_1.taskStateResolver[t.H6n];
         this.le = t.lMs;
-        this.sor = t.j6n, Log_1.Log.CheckInfo() && Log_1.Log.Info("HonamiStory", 78, "HonamiStoryLimitTaskData UpdateData", ["taskId";
+        this.sor = t.j6n, Log_1.Log.CheckInfo() && Log_1.Log.Info("HonamiStory", 79, "HonamiStoryLimitTaskData UpdateData", ["taskId";
 this.vAm.toString()], ["status";
 this.h0i], ["current";
 this.le], ["target";
@@ -154,7 +154,7 @@ this.sor])
             var e = this.GetLevelPlayInfo();
             if (e)
             {
-                if (e.CanTrack) Log_1.Log.CheckInfo() && Log_1.Log.Info("HonamiStory", 78, "支线任务追踪 - " + e.Name, ["isTrack", t]), t ? e.SetTrackPriorityOverride(0) : e.ResetTrackPriorityOverride();
+                if (e.CanTrack) Log_1.Log.CheckInfo() && Log_1.Log.Info("HonamiStory", 79, "支线任务追踪 - " + e.Name, ["isTrack", t]), t ? e.SetTrackPriorityOverride(0) : e.ResetTrackPriorityOverride();
                 e.SetTrack(t);
                 else
                 {

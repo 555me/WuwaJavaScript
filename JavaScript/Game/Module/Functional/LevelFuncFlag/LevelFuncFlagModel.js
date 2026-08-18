@@ -36,7 +36,7 @@ class LevelFuncFlagModel extends ModelBase_1.ModelBase
     }
     SetFuncFlagEnable(e, n)
     {
-        this.BRe.get(e) !== n && (this.BRe.set(e, n), Log_1.Log.CheckInfo() && Log_1.Log.Info("Functional", 39, "关卡功能标记更新", ["funcFlagId", e], ["enable", n]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLevelFuncFlagChanged, e, n))
+        this.BRe.get(e) !== n && (this.BRe.set(e, n), Log_1.Log.CheckInfo() && Log_1.Log.Info("Functional", 40, "关卡功能标记更新", ["funcFlagId", e], ["enable", n]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLevelFuncFlagChanged, e, n))
     }
     ResetFuncFlagToDefault(e)
     {

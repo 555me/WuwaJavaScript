@@ -67,11 +67,11 @@ this.kqe]]
     SetTimeTextByText(t)
     {
         var i = this.GetText(1);
-        i ? i.SetText(t) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "[活动][DEBUG] SetTimeTextByText.Text不存在")
+        i ? i.SetText(t) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 38, "[活动][DEBUG] SetTimeTextByText.Text不存在")
     }
     SetTimeTextVisible(t)
     {
-        this.GetText(1) ? this.GetItem(12).SetUIActive(t) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "[活动][DEBUG] SetTimeTextVisible.Text不存在")
+        this.GetText(1) ? this.GetItem(12).SetUIActive(t) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 38, "[活动][DEBUG] SetTimeTextVisible.Text不存在")
     }
     SetTimeTextByTextId(t, ...i)
     {

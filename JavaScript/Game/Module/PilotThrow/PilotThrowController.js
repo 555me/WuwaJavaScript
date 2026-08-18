@@ -39,7 +39,7 @@ class PilotThrowController extends ControllerBase_1.ControllerBase
             {
                 var t = o.AutoThrowType;
                 r = o.TargetList;
-                if (Log_1.Log.CheckInfo() && Log_1.Log.Info("PilotThrow", 31, "[PilotThrowController] EnterInteractHookPoint ", ["autoLaunchType", t], ["targetList.length", r.length]), t && 1 === r.length)
+                if (Log_1.Log.CheckInfo() && Log_1.Log.Info("PilotThrow", 32, "[PilotThrowController] EnterInteractHookPoint ", ["autoLaunchType", t], ["targetList.length", r.length]), t && 1 === r.length)
                 {
                     var r = Vector_1.Vector.Create(r[0].Position.X ?? 0, r[0].Position.Y ?? 0, r[0].Position.Z ?? 0);
                     e = Vector_1.Vector.Create(e.GetComponent(1)?.ActorLocationProxy);
@@ -55,18 +55,18 @@ class PilotThrowController extends ControllerBase_1.ControllerBase
                         ModelManager_1.ModelManager.PilotThrowModel.DisableInterrupt = o.DisableInterrupt ?? !1;
                         t = Vector_1.Vector.Create();
                         i = (t.DeepCopy(r), t.SubtractionEqual(e), t.Normalize(); ModelManager_1.ModelManager.PilotThrowModel.ForceLookDir = t, ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity);
-                        if (!i || !i.Entity) return void(Log_1.Log.CheckError() && Log_1.Log.Error("PilotThrow", 31, "PilotThrowController.EnterInteractHookPoint:当前编队实体为空"));
+                        if (!i || !i.Entity) return void(Log_1.Log.CheckError() && Log_1.Log.Error("PilotThrow", 32, "PilotThrowController.EnterInteractHookPoint:当前编队实体为空"));
                         i.Entity.GetComponent(45).BeginSkillAsync(PILOT_AUTO_THROW_SKILL_ID), TimerSystem_1.TimerSystem.Delay(() =>
                         {
                             this.RequestChangePilotState(!0)
                         }, ModelManager_1.ModelManager.PilotThrowModel.Setting.自动投掷转状态延迟 * TimeUtil_1.TimeUtil.InverseMillisecond);
                         this.NeedKeepCameraAndUi = !1
                     }
-                    else Log_1.Log.CheckError() && Log_1.Log.Error("PilotThrow", 31, "[PilotThrowController] EnterInteractHookPoint CalculateLaunchAngle result is null")
+                    else Log_1.Log.CheckError() && Log_1.Log.Error("PilotThrow", 32, "[PilotThrowController] EnterInteractHookPoint CalculateLaunchAngle result is null")
                 }
             }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("PilotThrow", 31, "[PilotThrowController] EnterInteractHookPoint hookPointConfig is null");
+        else Log_1.Log.CheckError() && Log_1.Log.Error("PilotThrow", 32, "[PilotThrowController] EnterInteractHookPoint hookPointConfig is null");
         ModelManager_1.ModelManager.PilotThrowModel.CurrentInRangePoint = void 0;
         this.NeedKeepCameraAndUi && TimerSystem_1.TimerSystem.Delay(() =>
         {
@@ -82,7 +82,7 @@ class PilotThrowController extends ControllerBase_1.ControllerBase
         this.hsr || (this.hsr = UE.NewArray(UE.VectorDouble));
         var t, e;
         o = ModelManager_1.ModelManager.PilotThrowModel.Setting;
-        o ? (e = GameSplineUtils_1.GameSplineUtils.GenerateGuideEffect(ControllerHolder_1.ControllerHolder.CameraController.MainModel.CameraLocation; this.hsr, o.样条特效.ToAssetPathName())) ? (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity) && t.Entity ? (this.usr = e.EffectHandle; this.csr = e.SplineActor; this.msr = e.SplineComp; this.dsr = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, MathUtils_1.MathUtils.DefaultTransformDouble, o.终点特效.ToAssetPathName(), "[PilotThrowController] FinalDestinationEffectHandle", new EffectContext_1.EffectContext(t.Entity.Id)); e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(ModelManager_1.ModelManager.PilotThrowModel.GetCurrentInteractHookPoint())?.Entity?.GetComponent(93)?.GetHookInteractConfig(); ModelManager_1.ModelManager.PilotThrowModel.LaunchSpeed = e?.FlySpeed ?? o.初速度; ModelManager_1.ModelManager.PilotThrowModel.LaunchGravity = e?.Gravity ?? o.重力加速度; ModelManager_1.ModelManager.PilotThrowModel.NeedMotorRide = e?.IsAutoRide ?? !1; ModelManager_1.ModelManager.PilotThrowModel.DisableInterrupt = e?.DisableInterrupt ?? !1; this.ResumeTick()) : Log_1.Log.CheckError() && Log_1.Log.Error("PilotThrow", 31, "[PilotThrowController] GenerateProjectilePoints currentEntity is null") : Log_1.Log.CheckError() && Log_1.Log.Error("PilotThrow", 31, "[PilotThrowController] GenerateProjectilePoints projectileSpine is null") : Log_1.Log.CheckError() && Log_1.Log.Error("PilotThrow", 31, "[PilotThrowController] GenerateProjectilePoints setting is null")
+        o ? (e = GameSplineUtils_1.GameSplineUtils.GenerateGuideEffect(ControllerHolder_1.ControllerHolder.CameraController.MainModel.CameraLocation; this.hsr, o.样条特效.ToAssetPathName())) ? (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity) && t.Entity ? (this.usr = e.EffectHandle; this.csr = e.SplineActor; this.msr = e.SplineComp; this.dsr = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, MathUtils_1.MathUtils.DefaultTransformDouble, o.终点特效.ToAssetPathName(), "[PilotThrowController] FinalDestinationEffectHandle", new EffectContext_1.EffectContext(t.Entity.Id)); e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(ModelManager_1.ModelManager.PilotThrowModel.GetCurrentInteractHookPoint())?.Entity?.GetComponent(93)?.GetHookInteractConfig(); ModelManager_1.ModelManager.PilotThrowModel.LaunchSpeed = e?.FlySpeed ?? o.初速度; ModelManager_1.ModelManager.PilotThrowModel.LaunchGravity = e?.Gravity ?? o.重力加速度; ModelManager_1.ModelManager.PilotThrowModel.NeedMotorRide = e?.IsAutoRide ?? !1; ModelManager_1.ModelManager.PilotThrowModel.DisableInterrupt = e?.DisableInterrupt ?? !1; this.ResumeTick()) : Log_1.Log.CheckError() && Log_1.Log.Error("PilotThrow", 32, "[PilotThrowController] GenerateProjectilePoints currentEntity is null") : Log_1.Log.CheckError() && Log_1.Log.Error("PilotThrow", 32, "[PilotThrowController] GenerateProjectilePoints projectileSpine is null") : Log_1.Log.CheckError() && Log_1.Log.Error("PilotThrow", 32, "[PilotThrowController] GenerateProjectilePoints setting is null")
     }
     static ClearProjectilePoints()
     {
@@ -128,13 +128,13 @@ class PilotThrowController extends ControllerBase_1.ControllerBase
                             this.msr.D_SetSplinePoints(this.hsr, 0, !0);
                             this.csr.D_K2_SetActorLocation(i.ToUeVector(), !1, void 0, !0), MathUtils_1.MathUtils.CommonTempVector.FromUeVector(this.hsr.Get(this.hsr.Num() - 1)), MathUtils_1.MathUtils.CommonTempVector.AdditionEqual(i), ModelManager_1.ModelManager.PilotThrowModel.ProjectileSplineLastPoint.DeepCopy(MathUtils_1.MathUtils.CommonTempVector), l ? this.dsr && EffectSystem_1.EffectSystem.IsValid(this.dsr) ? EffectSystem_1.EffectSystem.GetEffectActor(this.dsr)?.D_K2_SetActorLocation(MathUtils_1.MathUtils.CommonTempVector.ToUeVector(), !1, void 0, !0) : (o = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity; this.dsr = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, MathUtils_1.MathUtils.DefaultTransformDouble, t.终点特效.ToAssetPathName(), "[PilotThrowController] FinalDestinationEffectHandle", new EffectContext_1.EffectContext(o.Entity.Id))) : this.dsr && EffectSystem_1.EffectSystem.IsValid(this.dsr) && (EffectSystem_1.EffectSystem.StopEffectById(this.dsr, "[PortalController] ClearProjectilePoints", !0); this.dsr = void 0)
                         }
-                        else Log_1.Log.CheckError() && Log_1.Log.Error("PilotThrow", 31, "[PilotThrowController] UpdateProjectileSpline hookPointConfig is null")
+                        else Log_1.Log.CheckError() && Log_1.Log.Error("PilotThrow", 32, "[PilotThrowController] UpdateProjectileSpline hookPointConfig is null")
                     }
-                    else Log_1.Log.CheckError() && Log_1.Log.Error("PilotThrow", 31, "[PilotThrowController] UpdateProjectileSpline actorComp is null")
+                    else Log_1.Log.CheckError() && Log_1.Log.Error("PilotThrow", 32, "[PilotThrowController] UpdateProjectileSpline actorComp is null")
                 }
-                else Log_1.Log.CheckError() && Log_1.Log.Error("PilotThrow", 31, "[PilotThrowController] UpdateProjectileSpline curEntity is null")
+                else Log_1.Log.CheckError() && Log_1.Log.Error("PilotThrow", 32, "[PilotThrowController] UpdateProjectileSpline curEntity is null")
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("PilotThrow", 31, "[PilotThrowController] UpdateProjectileSpline setting is null")
+            else Log_1.Log.CheckError() && Log_1.Log.Error("PilotThrow", 32, "[PilotThrowController] UpdateProjectileSpline setting is null")
         }
     }
     static OnTick(t)
@@ -151,15 +151,15 @@ class PilotThrowController extends ControllerBase_1.ControllerBase
         n = Vector_1.Vector.Create();
         e = (n.DeepCopy(e), n.SubtractionEqual(t), Math.sqrt(n.X * n.X + n.Y * n.Y));
         t = n.Z;
-        return e < .001 ? 0 < t && r * r >= 2 * Math.abs(o) * t ? Vector_1.Vector.Create(0, 0, 1) : void 0 : (e = e; t = t; l = (a = r * r) * a - (o = Math.abs(o)) * (o * e * e + 2 * a * t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PilotThrow", 31, `[PilotThrowController] CalculateLaunchAngle Debug - v0=${r};
+        return e < .001 ? 0 < t && r * r >= 2 * Math.abs(o) * t ? Vector_1.Vector.Create(0, 0, 1) : void 0 : (e = e; t = t; l = (a = r * r) * a - (o = Math.abs(o)) * (o * e * e + 2 * a * t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PilotThrow", 32, `[PilotThrowController] CalculateLaunchAngle Debug - v0=${r};
  g=${o};
  d=${e};
- h=` + t, ["v0Sq", a], ["g*d²", o * e * e], ["2*v0²*h", 2 * a * t], ["discriminant", l]), l < 0 ? void(Log_1.Log.CheckError() && Log_1.Log.Error("PilotThrow", 31, "[PilotThrowController] CalculateLaunchAngle 初速度不足或参数设置错误", ["距离", e], ["高度差", t], ["初速度", r], ["重力", o])) : (r = (a + (t = Math.sqrt(l))) / (o * e); l = (a - t) / (o * e); a = (i === IComponent_1.EPilotThrowAutoThrowType.HighAngle ? Math.max : Math.min)(Math.abs(r), Math.abs(l)) === Math.abs(r) ? r : l; t = Math.atan(a); o = Math.atan2(n.Y, n.X); e = Rotator_1.Rotator.Create(t, o, 0); i = Vector_1.Vector.Create(), e.Vector(i), (r = Vector_1.Vector.Create()).X = Math.cos(t) * Math.cos(o); r.Y = Math.cos(t) * Math.sin(o); r.Z = Math.sin(t), r.Normalize(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PilotThrow", 31, "[PilotThrowController] CalculateLaunchAngle Debug", ["direction", r], ["dir", i]), r))
+ h=` + t, ["v0Sq", a], ["g*d²", o * e * e], ["2*v0²*h", 2 * a * t], ["discriminant", l]), l < 0 ? void(Log_1.Log.CheckError() && Log_1.Log.Error("PilotThrow", 32, "[PilotThrowController] CalculateLaunchAngle 初速度不足或参数设置错误", ["距离", e], ["高度差", t], ["初速度", r], ["重力", o])) : (r = (a + (t = Math.sqrt(l))) / (o * e); l = (a - t) / (o * e); a = (i === IComponent_1.EPilotThrowAutoThrowType.HighAngle ? Math.max : Math.min)(Math.abs(r), Math.abs(l)) === Math.abs(r) ? r : l; t = Math.atan(a); o = Math.atan2(n.Y, n.X); e = Rotator_1.Rotator.Create(t, o, 0); i = Vector_1.Vector.Create(), e.Vector(i), (r = Vector_1.Vector.Create()).X = Math.cos(t) * Math.cos(o); r.Y = Math.cos(t) * Math.sin(o); r.Z = Math.sin(t), r.Normalize(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PilotThrow", 32, "[PilotThrowController] CalculateLaunchAngle Debug", ["direction", r], ["dir", i]), r))
     }
     static RequestChangePilotState(t)
     {
         var e = Protocol_1.Aki.Protocol.cif.create();
-        e.nKn = t ? Protocol_1.Aki.Protocol.mif.Proto_PTOThrow : Protocol_1.Aki.Protocol.mif.Proto_PTOCancel, Net_1.Net.Call(28549, e, () =>
+        e.nKn = t ? Protocol_1.Aki.Protocol.mif.Proto_PTOThrow : Protocol_1.Aki.Protocol.mif.Proto_PTOCancel, Net_1.Net.Call(20524, e, () =>
         {})
     }
 }(exports.PilotThrowController = PilotThrowController).NeedKeepCameraAndUi = !0;

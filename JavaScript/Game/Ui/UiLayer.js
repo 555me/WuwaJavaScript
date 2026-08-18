@@ -57,10 +57,9 @@ class UiLayer
     }
     static async t$g(i, e, t, a)
     {
-        var r = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_BattleViewUnitNode_Prefab", e, void 0, 100, "Ui");
-        o = (LguiUtil_1.LguiUtil.SetActorIsPermanent(r, !0, !1), r.RootComponent);
-        o = (t.push(o), Info_1.Info.IsPlayInEditor && (r.SetActorLabel(r = "Unit_" + i); o.SetDisplayName(r)), i + 1);
-        o !== a && await this.t$g(o, e, t, a)
+        var r;
+        o = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_BattleViewUnitNode_Prefab", e, void 0, 100, "Ui");
+        o && (LguiUtil_1.LguiUtil.SetActorIsPermanent(o, !0, !1); r = o.RootComponent, t.push(r), Info_1.Info.IsPlayInEditor && (o.SetActorLabel(o = "Unit_" + i); r.SetDisplayName(o)), (r = i + 1) !== a) && await this.t$g(r, e, t, a)
     }
     static GetFloatUnit(i, e)
     {
@@ -72,11 +71,7 @@ class UiLayer
     {
         var e = UiLayer.GetLayerRootUiItem(i);
         t = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_BattleViewUnitNode_Prefab", e, void 0, 100, "Ui");
-        t = LguiUtil_1.LguiUtil.DuplicateActor(t, e);
-        e = (LguiUtil_1.LguiUtil.SetActorIsPermanent(t, !0, !1), t.RootComponent);
-        Info_1.Info.IsPlayInEditor && (t.SetActorLabel(t = "Unit_PureMode"); e.SetDisplayName(t));
-        e.SetUIActive(!1);
-        this.fGl.set(i, e)
+        t && (t = LguiUtil_1.LguiUtil.DuplicateActor(t, e), LguiUtil_1.LguiUtil.SetActorIsPermanent(t, !0, !1); e = t.RootComponent, Info_1.Info.IsPlayInEditor && (t.SetActorLabel(t = "Unit_PureMode"); e.SetDisplayName(t)); e.SetUIActive(!1); this.fGl.set(i, e))
     }
     static GetPureModeFloatUnit(i)
     {
@@ -165,9 +160,7 @@ this.pGl(UiLayerType_1.ELayerType.BattleFloat)]); this.Iym())
                     i = "UiItem_LayerMask_Prefab"
             }
             var t = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync(i; this.gCr, void 0, 100, "Ui");
-            LguiUtil_1.LguiUtil.SetActorIsPermanent(t, !0, !1);
-            this.SCr.set(e, t.RootComponent);
-            e === UiLayerType_1.ELayerType.Pool && t.RootComponent.SetUIActive(!1)
+            t && (LguiUtil_1.LguiUtil.SetActorIsPermanent(t, !0, !1); this.SCr.set(e, t.RootComponent); e === UiLayerType_1.ELayerType.Pool) && t.RootComponent.SetUIActive(!1)
         }
     }
     static async DCr()
@@ -177,20 +170,26 @@ this.pGl(UiLayerType_1.ELayerType.BattleFloat)]); this.Iym())
             var t;
             a = UiLayer.GetLayerRootUiItem(UiLayerType_1.ELayerType.HUD);
             r = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_BattleViewUnitNode_Prefab", a, void 0, 100, "Ui");
-            let e = r;
-            this.yCr = [];
-            for (let i = 0; i < UiLayerType_1.BATTLE_VIEW_UNIT_COUNT; i++)
+            if (r)
             {
-                e = e || LguiUtil_1.LguiUtil.DuplicateActor(r, a), LguiUtil_1.LguiUtil.SetActorIsPermanent(e, !0, !1);
-                const o = e.RootComponent;
-                Info_1.Info.IsPlayInEditor && (t = "Unit_" + i; e.SetActorLabel(t); o.SetDisplayName(t));
-                this.yCr.push(o);
-                e = void 0
+                let e = r;
+                this.yCr = [];
+                for (let i = 0; i < UiLayerType_1.BATTLE_VIEW_UNIT_COUNT; i++)
+                {
+                    e = e || LguiUtil_1.LguiUtil.DuplicateActor(r, a), LguiUtil_1.LguiUtil.SetActorIsPermanent(e, !0, !1);
+                    const o = e.RootComponent;
+                    Info_1.Info.IsPlayInEditor && (t = "Unit_" + i; e.SetActorLabel(t); o.SetDisplayName(t));
+                    this.yCr.push(o);
+                    e = void 0
+                }
+                var i = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_SafeZoneUnitNode_Prefab", a, GlobalData_1.GlobalData.World, 100, "Ui");
+                if (i)
+                {
+                    LguiUtil_1.LguiUtil.SetActorIsPermanent(i, !0, !1);
+                    const o = i.RootComponent;
+                    this.yCr.push(o)
+                }
             }
-            var i = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_SafeZoneUnitNode_Prefab", a, GlobalData_1.GlobalData.World, 100, "Ui");
-            LguiUtil_1.LguiUtil.SetActorIsPermanent(i, !0, !1);
-            const o = i.RootComponent;
-            this.yCr.push(o)
         }
     }
     static async TCr()

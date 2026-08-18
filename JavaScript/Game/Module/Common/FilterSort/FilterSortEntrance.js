@@ -28,19 +28,19 @@ class FilterSortEntrance extends UiPanelBase_1.UiPanelBase
         this.vpt = new FilterEntrance_1.FilterEntrance(this.GetItem(0); this.UpdateList);
         this.Mpt = new SortEntrance_1.SortEntrance(this.GetItem(1); this.UpdateList)
     }
-    UpdateData(t, e, ...i)
+    UpdateData(t, e, ...r)
     {
-        this.vpt.UpdateData(t, e, ...i);
-        var r = this.vpt.GetUniqueIdByGroupId(t);
-        r = (this.Mpt.SetFilterUniqueId(r); this.Mpt.UpdateData(t, e, ...i); this.Mpt.GetUniqueIdByGroupId(t));
-        this.vpt.SetSortUniqueId(r)
+        this.vpt.UpdateData(t, e, ...r);
+        var i = this.vpt.GetUniqueIdByGroupId(t);
+        i = (this.Mpt.SetFilterUniqueId(i); this.Mpt.UpdateData(t, e, ...r); this.Mpt.GetUniqueIdByGroupId(t));
+        this.vpt.SetSortUniqueId(i)
     }
-    UpdateDataWithConfig(t, e, i)
+    UpdateDataWithConfig(t, e, r)
     {
-        this.vpt.UpdateDataWithConfig(t, e, i);
-        var r = this.vpt.GetUniqueIdByGroupId(t);
-        r = (this.Mpt.SetFilterUniqueId(r); this.Mpt.UpdateDataWithConfig(t, e, i); this.Mpt.GetUniqueIdByGroupId(t));
-        this.vpt.SetSortUniqueId(r)
+        this.vpt.UpdateDataWithConfig(t, e, r);
+        var i = this.vpt.GetUniqueIdByGroupId(t);
+        i = (this.Mpt.SetFilterUniqueId(i); this.Mpt.UpdateDataWithConfig(t, e, r); this.Mpt.GetUniqueIdByGroupId(t));
+        this.vpt.SetSortUniqueId(i)
     }
     ClearData(t)
     {
@@ -51,6 +51,10 @@ class FilterSortEntrance extends UiPanelBase_1.UiPanelBase
     GetFilterToggleItem()
     {
         return this.vpt.GetFilterToggleItem()
+    }
+    OnBeforeDestroy()
+    {
+        this.Mpt?.Destroy(), super.OnBeforeDestroy()
     }
 }
 exports.FilterSortEntrance = FilterSortEntrance;

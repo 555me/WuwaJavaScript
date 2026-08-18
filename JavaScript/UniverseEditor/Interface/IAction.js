@@ -1,17 +1,22 @@
 "use strict";
-var EActionTargetEntity, ELogicProgramSpecialProcess, EEntityVarMatchType, EFlowListAction, EActorFaceExpressionType, EActorFxEmoteStopSubType, EActorFxEmoteType, EShowTalkCameraMotionType, EOverrideAudioLevel, EPromptStyle, ESubtitleStyle, EPlayMovieProgramSpecialConfigType, EInteractUniqueness, EInteractionConfirmBoxType, EGuideTriggerType, EChangeEntityState, EWuYinQuState, EFadeInScreenShowType, EFadeBackgroundFadeInEffectType, EFadeBackgroundFadeOutEffectType, ETeleportTransitionType, EMp4BackgroundColor, EAfterTeleportScreenColor, ESpecialCustomLoadingType, ECustomScreenType, ECustomScreenLoading, EFireBulletType, ETeleportType, ETeammateTeleportType, EClientTeleportType, EEnableSubLevelTransitionType, ERogueSelectRoomType, ERogueRewardReceiveType, ECenterTextShowAnim, ETextAlign, ETextHorizontal, EFontSize, ESetBattleStateType, ESetBattleTagType, EBattleStatePerceptionBehavior, ESetEntityTagType, EExecBattleActionType, EMoveEvent, EDetectBattleConditionType, EDetectBattleTagType, EUnlockSystemItemType, EUnlockCookSystemType, ESplineMoveDriveMode, ECharacterMoveToPointType, EMoveToPointType, ETraceSplineOptionType, ECommonTipType, ECommonTip2Type, EControlTrackingType, EAiEventType, EPlayerType, EEaseType, EMovieBackgroundType, EFadeUiOverride, EFadeBackgroundType, EFlowTemplateTransitionEffectType, EHideType, EToggleDragActorPlayType, ELimitPlayOperation, ESystem, ELeisureInteract, EMotorEnterSlideMode, ENpcLeisureInteract, EPostAkEvent, EAkEventMap, EMoveSceneItemType, EMoveMotion, EStopSceneItemMoveType, EPieceColorType, ETuningStandGridType, ETuningStandBubbleTriggerType, ETuningStandVisualType, ETraceTracingGridType, ETraceTracingImageType, ESwitchSubLevelsType, ESwitchDataLayersTransitionType, ETeleportToLatestResetPointType, EAdjustPlayerCamera, EEnterOrbitalCameraType, EAirWallCollisionPreset, EToggleAirWall, EPlayerOperationType, EDisplayModeInPlayerOp, EEnableFunctionType, EMotorRadioOperationType, EEnableClientFunctionType, EMoveOperationType, ESkillOperationType, EDisplayModeInSkillOp, EExploreSkillType, ECameraOperationType, ESceneInteractionOperationType, EUiOperationType, EUiElement, EChangeEntityPrefabPerformanceType, EMapMarkState, EMapMarkType, ERegionConfigType, EJigsawPieceState, EJigsawShape, ESetJigsawItemType, ESetJigsawFoundationType, EInfrastructureItemDeliveryType, ESpecificVehicleRoleType, EGondolaVoiceTriggeredType, ERoverRogueActivateType, ENpcGroupPerformInitiatorType, EPhoneBoardType, EResetPresentationType, EResetPosType, ETetrisRotation, ESheriffCriminalState;
+var EActionTargetEntity, ELogicProgramSpecialProcess, EEntityVarMatchType, EFlowListAction, EActorFaceExpressionType, EActorFxEmoteStopSubType, EActorFxEmoteType, EShowTalkCameraMotionType, EOverrideAudioLevel, EPromptStyle, ESubtitleStyle, EPlayMovieProgramSpecialConfigType, EInteractUniqueness, EInteractionConfirmBoxType, EGuideTriggerType, EChangeEntityState, EWuYinQuState, EFadeInScreenShowType, EFadeBackgroundFadeInEffectType, EFadeBackgroundFadeOutEffectType, ETeleportTransitionType, EMp4BackgroundColor, EAfterTeleportScreenColor, ESpecialCustomLoadingType, ECustomScreenType, ECustomScreenLoading, EFireBulletType, ETeleportType, ETeammateTeleportType, EClientTeleportType, EEnableSubLevelTransitionType, ERogueSelectRoomType, ERogueRewardReceiveType, ECenterTextShowAnim, ETextAlign, ETextHorizontal, EFontSize, ESetBattleStateType, ESetBattleTagType, EBattleStatePerceptionBehavior, ESetEntityTagType, EExecBattleActionType, EMoveEvent, EDetectBattleConditionType, EDetectBattleTagType, EUnlockSystemItemType, EUnlockCookSystemType, ESplineMoveDriveMode, ECharacterMoveToPointType, EMoveToPointType, ETraceSplineOptionType, ECommonTipType, ECommonTip2Type, EControlTrackingType, EAiEventType, EPlayerType, EEaseType, EMovieBackgroundType, EFadeUiOverride, EFadeBackgroundType, EFadeBackgroundUiPrefabType, EBlackScreenWhiteTextStartAnimName, EFlowTemplateTransitionEffectType, EHideType, EToggleDragActorPlayType, ELimitPlayOperation, ESystem, ELeisureInteract, EMotorEnterSlideMode, ENpcLeisureInteract, EPostAkEvent, EAkEventMap, EMoveSceneItemType, EMoveMotion, EStopSceneItemMoveType, EPieceColorType, ETuningStandGridType, ETuningStandBubbleTriggerType, ETuningStandVisualType, ETraceTracingGridType, ETraceTracingImageType, ESwitchSubLevelsType, ESwitchDataLayersTransitionType, ETeleportToLatestResetPointType, EAdjustPlayerCamera, EEnterOrbitalCameraType, EAirWallCollisionPreset, EToggleAirWall, EPlayerOperationType, EDisplayModeInPlayerOp, EEnableFunctionType, EMotorRadioOperationType, EEnableClientFunctionType, EMoveOperationType, ESkillOperationType, EDisplayModeInSkillOp, EExploreSkillType, ECameraOperationType, ESceneInteractionOperationType, EUiOperationType, EUiElement, EChangeEntityPrefabPerformanceType, EMapMarkState, EMapMarkType, ERegionConfigType, EJigsawPieceState, EJigsawShape, ESetJigsawItemType, ESetJigsawFoundationType, EInfrastructureItemDeliveryType, ESpecificVehicleRoleType, EGondolaVoiceTriggeredType, ERoverRogueActivateType, ENpcGroupPerformInitiatorType, EPhoneBoardType, EResetPresentationType, EResetPosType, ETetrisRotation, ESheriffCriminalState;
 
 function isOptionItem(e)
 {
-    return "Option" === e || "SystemOption" === e
+    return "Option" === e || "SystemOption" === e || "VisualNovelOption" === e
+}
+
+function isVisualNovelTalkItem(e)
+{
+    return "VisualNovelTalk" === e || "VisualNovelNoTextItem" === e || "VisualNovelNarration" === e || "VisualNovelOption" === e || "VisualNovelCenterText" === e
 }
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.ESpecialCustomLoadingType = exports.EAfterTeleportScreenColor = exports.EMp4BackgroundColor = exports.ETeleportTransitionType = exports.EFadeBackgroundFadeOutEffectType = exports.EFadeBackgroundFadeInEffectType = exports.EFadeInScreenShowType = exports.EWuYinQuState = exports.EChangeEntityState = exports.isPerformanceTypeContainTag = exports.getEntityPrefabPerformanceTag = exports.getEntityPrefabPerformanceKeyByTag = exports.getPerformanceListByType = exports.entityPrefabPerformanceTypes = exports.entityPrefabPerformanceConfig = exports.getEntityStateTag = exports.isStateTypeContainsState = exports.getEntityStateKeyByTag = exports.getStateValuesByType = exports.getStatesByType = exports.getEntityStateTypes = exports.entityStateConfig = exports.EGuideTriggerType = exports.EInteractionConfirmBoxType = exports.EInteractUniqueness = exports.logicOpTypeConfig = exports.compareTypeConfig = exports.calOpTypeConfig = exports.defaultTransform = exports.cameraTypeConfig = exports.cameraBindModeConfig = exports.EPlayMovieProgramSpecialConfigType = exports.ESubtitleStyle = exports.EPromptStyle = exports.EOverrideAudioLevel = exports.plotModeConfig = exports.cameraModeConfig = exports.actorStateConfig = exports.EShowTalkCameraMotionType = exports.EActorFxEmoteType = exports.EActorFxEmoteStopSubType = exports.EActorFaceExpressionType = exports.isOptionItem = exports.logLevelConfig = exports.EFlowListAction = exports.EEntityVarMatchType = exports.ELogicProgramSpecialProcess = exports.EActionTargetEntity = exports.actionInterfaceRecordMap = exports.actionInterfaceMap = void 0;
-exports.instrumentTypeCnMap = exports.EStopSceneItemMoveType = exports.EMoveMotion = exports.EMoveSceneItemType = exports.EAkEventMap = exports.EPostAkEvent = exports.ENpcLeisureInteract = exports.EMotorEnterSlideMode = exports.ELeisureInteract = exports.ESystem = exports.ELimitPlayOperation = exports.EToggleDragActorPlayType = exports.EHideType = exports.EFlowTemplateTransitionEffectType = exports.EFadeBackgroundType = exports.EFadeUiOverride = exports.EMovieBackgroundType = exports.EEaseType = exports.EPlayerType = exports.EAiEventType = exports.EControlTrackingType = exports.ECommonTip2Type = exports.ECommonTipType = exports.ETraceSplineOptionType = exports.EMoveToPointType = exports.ECharacterMoveToPointType = exports.ESplineMoveDriveMode = exports.EUnlockCookSystemType = exports.EUnlockSystemItemType = exports.EDetectBattleTagType = exports.EDetectBattleConditionType = exports.EMoveEvent = exports.EExecBattleActionType = exports.ESetEntityTagType = exports.EBattleStatePerceptionBehavior = exports.ESetBattleTagType = exports.ESetBattleStateType = exports.EFontSize = exports.ETextHorizontal = exports.ETextAlign = exports.ECenterTextShowAnim = exports.ERogueRewardReceiveType = exports.ERogueSelectRoomType = exports.EEnableSubLevelTransitionType = exports.EClientTeleportType = exports.ETeammateTeleportType = exports.ETeleportType = exports.EFireBulletType = exports.ECustomScreenLoading = exports.ECustomScreenType = void 0;
-exports.ESheriffCriminalState = exports.ETetrisRotation = exports.EResetPosType = exports.EResetPresentationType = exports.EPhoneBoardType = exports.ENpcGroupPerformInitiatorType = exports.ERoverRogueActivateType = exports.EGondolaVoiceTriggeredType = exports.ESpecificVehicleRoleType = exports.EInfrastructureItemDeliveryType = exports.ESetJigsawFoundationType = exports.ESetJigsawItemType = exports.EJigsawShape = exports.EJigsawPieceState = exports.ERegionConfigType = exports.EMapMarkType = exports.EMapMarkState = exports.EChangeEntityPrefabPerformanceType = exports.EUiElement = exports.EUiOperationType = exports.ESceneInteractionOperationType = exports.ECameraOperationType = exports.exploreSkillTypeMapper = exports.EExploreSkillType = exports.EDisplayModeInSkillOp = exports.ESkillOperationType = exports.EMoveOperationType = exports.EEnableClientFunctionType = exports.EMotorRadioOperationType = exports.EEnableFunctionType = exports.EDisplayModeInPlayerOp = exports.EPlayerOperationType = exports.EToggleAirWall = exports.EAirWallCollisionPreset = exports.EEnterOrbitalCameraType = exports.EAdjustPlayerCamera = exports.ETeleportToLatestResetPointType = exports.ESwitchDataLayersTransitionType = exports.ESwitchSubLevelsType = exports.ETraceTracingImageType = exports.ETraceTracingGridType = exports.ETuningStandVisualType = exports.ETuningStandBubbleTriggerType = exports.ETuningStandGridType = exports.EPieceColorType = void 0;
+exports.EAfterTeleportScreenColor = exports.EMp4BackgroundColor = exports.ETeleportTransitionType = exports.EFadeBackgroundFadeOutEffectType = exports.EFadeBackgroundFadeInEffectType = exports.EFadeInScreenShowType = exports.EWuYinQuState = exports.EChangeEntityState = exports.isPerformanceTypeContainTag = exports.getEntityPrefabPerformanceTag = exports.getEntityPrefabPerformanceKeyByTag = exports.getPerformanceListByType = exports.entityPrefabPerformanceTypes = exports.entityPrefabPerformanceConfig = exports.getEntityStateTag = exports.isStateTypeContainsState = exports.getEntityStateKeyByTag = exports.getStateValuesByType = exports.getStatesByType = exports.getEntityStateTypes = exports.entityStateConfig = exports.EGuideTriggerType = exports.EInteractionConfirmBoxType = exports.EInteractUniqueness = exports.logicOpTypeConfig = exports.compareTypeConfig = exports.calOpTypeConfig = exports.defaultTransform = exports.cameraTypeConfig = exports.cameraBindModeConfig = exports.EPlayMovieProgramSpecialConfigType = exports.ESubtitleStyle = exports.EPromptStyle = exports.EOverrideAudioLevel = exports.plotModeConfig = exports.cameraModeConfig = exports.actorStateConfig = exports.EShowTalkCameraMotionType = exports.EActorFxEmoteType = exports.EActorFxEmoteStopSubType = exports.EActorFaceExpressionType = exports.isVisualNovelTalkItem = exports.isOptionItem = exports.logLevelConfig = exports.EFlowListAction = exports.EEntityVarMatchType = exports.ELogicProgramSpecialProcess = exports.EActionTargetEntity = exports.actionInterfaceRecordMap = exports.actionInterfaceMap = void 0;
+exports.EMoveSceneItemType = exports.EAkEventMap = exports.EPostAkEvent = exports.ENpcLeisureInteract = exports.EMotorEnterSlideMode = exports.ELeisureInteract = exports.ESystem = exports.ELimitPlayOperation = exports.EToggleDragActorPlayType = exports.EHideType = exports.EFlowTemplateTransitionEffectType = exports.EBlackScreenWhiteTextStartAnimName = exports.EFadeBackgroundUiPrefabType = exports.EFadeBackgroundType = exports.EFadeUiOverride = exports.EMovieBackgroundType = exports.EEaseType = exports.EPlayerType = exports.EAiEventType = exports.EControlTrackingType = exports.ECommonTip2Type = exports.ECommonTipType = exports.ETraceSplineOptionType = exports.EMoveToPointType = exports.ECharacterMoveToPointType = exports.ESplineMoveDriveMode = exports.EUnlockCookSystemType = exports.EUnlockSystemItemType = exports.EDetectBattleTagType = exports.EDetectBattleConditionType = exports.EMoveEvent = exports.EExecBattleActionType = exports.ESetEntityTagType = exports.EBattleStatePerceptionBehavior = exports.ESetBattleTagType = exports.ESetBattleStateType = exports.EFontSize = exports.ETextHorizontal = exports.ETextAlign = exports.ECenterTextShowAnim = exports.ERogueRewardReceiveType = exports.ERogueSelectRoomType = exports.EEnableSubLevelTransitionType = exports.EClientTeleportType = exports.ETeammateTeleportType = exports.ETeleportType = exports.EFireBulletType = exports.ECustomScreenLoading = exports.ECustomScreenType = exports.ESpecialCustomLoadingType = void 0;
+exports.ESheriffCriminalState = exports.ETetrisRotation = exports.EResetPosType = exports.EResetPresentationType = exports.EPhoneBoardType = exports.ENpcGroupPerformInitiatorType = exports.ERoverRogueActivateType = exports.EGondolaVoiceTriggeredType = exports.ESpecificVehicleRoleType = exports.EInfrastructureItemDeliveryType = exports.ESetJigsawFoundationType = exports.ESetJigsawItemType = exports.EJigsawShape = exports.EJigsawPieceState = exports.ERegionConfigType = exports.EMapMarkType = exports.EMapMarkState = exports.EChangeEntityPrefabPerformanceType = exports.EUiElement = exports.EUiOperationType = exports.ESceneInteractionOperationType = exports.ECameraOperationType = exports.exploreSkillTypeMapper = exports.EExploreSkillType = exports.EDisplayModeInSkillOp = exports.ESkillOperationType = exports.EMoveOperationType = exports.EEnableClientFunctionType = exports.EMotorRadioOperationType = exports.EEnableFunctionType = exports.EDisplayModeInPlayerOp = exports.EPlayerOperationType = exports.EToggleAirWall = exports.EAirWallCollisionPreset = exports.EEnterOrbitalCameraType = exports.EAdjustPlayerCamera = exports.ETeleportToLatestResetPointType = exports.ESwitchDataLayersTransitionType = exports.ESwitchSubLevelsType = exports.ETraceTracingImageType = exports.ETraceTracingGridType = exports.ETuningStandVisualType = exports.ETuningStandBubbleTriggerType = exports.ETuningStandGridType = exports.EPieceColorType = exports.instrumentTypeCnMap = exports.EStopSceneItemMoveType = exports.EMoveMotion = void 0;
 exports.actionInterfaceMap = {
     Activate: void 0,
     AccpetCurrentQuest: void 0,
@@ -146,6 +151,7 @@ exports.actionInterfaceMap = {
     UnLimitPlayerOperation: void 0,
     LimitPlayerOperation: void 0,
     SetPlayerOperationRestriction: void 0,
+    ClientSetPlayerOperationRestriction: void 0,
     LeisureInteract: void 0,
     NpcLeisureInteract: void 0,
     ChangePhantom: void 0,
@@ -180,6 +186,7 @@ exports.actionInterfaceMap = {
     SetAreaTimeState: void 0,
     VehicleSetSpeedImmediately: void 0,
     SlideRailStart: void 0,
+    SlideRailEnd: void 0,
     SlidePerformStart: void 0,
     BvbSendSystemEvent: void 0,
     BvbPlayDialog: void 0,
@@ -212,6 +219,7 @@ exports.actionInterfaceMap = {
     RemoveGuestCharacter: void 0,
     AddTrialFollowShooter: void 0,
     RemoveTrialFollowShooter: void 0,
+    EnableFollowShooterAbility: void 0,
     DestroyQuest: void 0,
     SetCameraAnim: void 0,
     RotatorEntity: void 0,
@@ -361,6 +369,8 @@ exports.actionInterfaceMap = {
     SummonEntity: void 0,
     DestroySummonedEntities: void 0,
     SetupMoraleSystem: void 0,
+    GiantToggleModel: void 0,
+    GiantTriggerResponse: void 0,
     RunActorCustomEvent: void 0,
     RequestSystemFunction: void 0,
     PlayWalkingOverlayMontage: void 0,
@@ -392,6 +402,7 @@ exports.actionInterfaceMap = {
     AvgMoveRole: void 0,
     AvgFocusRole: void 0,
     AvgShakeUi: void 0,
+    VisualNovelModifyGrowthVar: void 0,
     DestroyDynamicEntities: void 0,
     SheriffUnlockClue: void 0,
     SheriffUnlockProgress: void 0,
@@ -402,8 +413,10 @@ exports.actionInterfaceMap = {
     ClientSetSeasonState: void 0,
     ToggleDragActorPlay: void 0,
     SetTargetElementalAbility: void 0,
-    DarkTideExecutePoisonCircle: void 0,
-    DarkTideSetMapMarkState: void 0
+    ToggleEntityElementalAbility: void 0,
+    CaptureElementalBox: void 0,
+    ChangeElementalBoxState: void 0,
+    SetElementalBoxToTarget: void 0
 };
 exports.actionInterfaceRecordMap = exports.actionInterfaceMap,
     function (e)
@@ -425,7 +438,8 @@ exports.logLevelConfig = {
     Warn: "警告",
     Error: "错误"
 };
-exports.isOptionItem = isOptionItem,
+exports.isOptionItem = isOptionItem;
+exports.isVisualNovelTalkItem = isVisualNovelTalkItem,
     function (e)
     {
         e.Play = "Play";
@@ -461,11 +475,13 @@ exports.plotModeConfig = {
         LevelB: "B级演出",
         LevelC: "C级演出",
         LevelD: "D级演出",
+        SystemViewText: "界面文本",
         Prompt: "头像浮框",
         Reigns: "王权玩法",
         PhoneMessage: "手机短信",
-        Avg: "AVG演出",
-        ControlEntity: "实体控制"
+        Avg: "弹珠AVG",
+        ControlEntity: "实体控制",
+        VisualNovel: "AVG视觉小说"
     },
     function (e)
     {
@@ -1220,7 +1236,8 @@ exports.isPerformanceTypeContainTag = isPerformanceTypeContainTag,
         e[e.MissionCompleteNew = 30] = "MissionCompleteNew";
         e[e.SheriffStartTrack = 31] = "SheriffStartTrack";
         e[e.SheriffCriminalArrested = 32] = "SheriffCriminalArrested";
-        e[e.SheriffCashSettlement = 33] = "SheriffCashSettlement"
+        e[e.SheriffCashSettlement = 33] = "SheriffCashSettlement";
+        e[e.SwordIntentTip = 34] = "SwordIntentTip"
     }(ECommonTipType = exports.ECommonTipType || (exports.ECommonTipType = {})),
     function (e)
     {
@@ -1264,8 +1281,15 @@ exports.isPerformanceTypeContainTag = isPerformanceTypeContainTag,
     function (e)
     {
         e.Spine = "Spine";
-        e.BackgroundImage = "BackgroundImage"
-    }(EFadeBackgroundType = exports.EFadeBackgroundType || (exports.EFadeBackgroundType = {})), (EFlowTemplateTransitionEffectType = exports.EFlowTemplateTransitionEffectType || (exports.EFlowTemplateTransitionEffectType = {})).Blur = "Blur",
+        e.BackgroundImage = "BackgroundImage";
+        e.UiPrefab = "UiPrefab"
+    }(EFadeBackgroundType = exports.EFadeBackgroundType || (exports.EFadeBackgroundType = {})), (EFadeBackgroundUiPrefabType = exports.EFadeBackgroundUiPrefabType || (exports.EFadeBackgroundUiPrefabType = {})).BlackScreenWhiteText = "BlackScreenWhiteText",
+    function (e)
+    {
+        e.Start01 = "Start01";
+        e.Start02 = "Start02";
+        e.Start03 = "Start03"
+    }(EBlackScreenWhiteTextStartAnimName = exports.EBlackScreenWhiteTextStartAnimName || (exports.EBlackScreenWhiteTextStartAnimName = {})), (EFlowTemplateTransitionEffectType = exports.EFlowTemplateTransitionEffectType || (exports.EFlowTemplateTransitionEffectType = {})).Blur = "Blur",
     function (e)
     {
         e.WorldMonsterAndMonsterTreasure = "WorldMonsterAndMonsterTreasure";
@@ -1341,7 +1365,12 @@ exports.isPerformanceTypeContainTag = isPerformanceTypeContainTag,
         e.RideMotorcycle = "RideMotorcycle";
         e.GetOffMotorcycle = "GetOffMotorcycle";
         e.MoneHackingDoor = "MoneHackingDoor";
-        e.MotorSoar = "MotorSoar"
+        e.MotorSoar = "MotorSoar";
+        e.ParticipateGroupPatrol = "ParticipateGroupPatrol";
+        e.FoxPickUp = "FoxPickUp";
+        e.FoxPutDown = "FoxPutDown";
+        e.FoxPushBox = "FoxPushBox";
+        e.FoxReversePush = "FoxReversePush"
     }(ELeisureInteract = exports.ELeisureInteract || (exports.ELeisureInteract = {})),
     function (e)
     {
@@ -1480,7 +1509,8 @@ exports.instrumentTypeCnMap = {
     function (e)
     {
         e.TeleportDungeon = "TeleportDungeon";
-        e.MotorRadioUI = "MotorRadioUI"
+        e.MotorRadioUI = "MotorRadioUI";
+        e.InteractiveItems = "InteractiveItems"
     }(EEnableFunctionType = exports.EEnableFunctionType || (exports.EEnableFunctionType = {})),
     function (e)
     {
@@ -1522,7 +1552,8 @@ exports.instrumentTypeCnMap = {
         e[e.Soaring = 210030] = "Soaring";
         e[e.SummonMotorcycle = 800001] = "SummonMotorcycle";
         e[e.MotorcycleCruise = 10001007] = "MotorcycleCruise";
-        e[e.MotorcycleHook = 10001027] = "MotorcycleHook"
+        e[e.MotorcycleHook = 10001027] = "MotorcycleHook";
+        e[e.MotorcycleCollect = 10001006] = "MotorcycleCollect"
     }(EExploreSkillType = exports.EExploreSkillType || (exports.EExploreSkillType = {}));
 exports.exploreSkillTypeMapper = {
         [EExploreSkillType.Hook]: "自由钩锁",
@@ -1530,7 +1561,7 @@ exports.exploreSkillTypeMapper = {
         [EExploreSkillType.Control]: "拉起控物",
         [EExploreSkillType.Scan]: "扫描",
         [EExploreSkillType.ShowVision]: "幻象展示",
-        [EExploreSkillType.ShowVision2]: "幻象展示2",
+        [EExploreSkillType.ShowVision2]: "声骸显像列表",
         [EExploreSkillType.Photo]: "拍照",
         [EExploreSkillType.PlaceTemporaryTeleport]: "放置临时传送点",
         [EExploreSkillType.DetectSoundBox]: "声匣探测",
@@ -1538,9 +1569,10 @@ exports.exploreSkillTypeMapper = {
         [EExploreSkillType.FollowShooterEnter]: "辅助机进入",
         [EExploreSkillType.FollowShooterExit]: "辅助机退出",
         [EExploreSkillType.Soaring]: "翱翔",
-        [EExploreSkillType.SummonMotorcycle]: "摩托召唤（暂未实现）",
+        [EExploreSkillType.SummonMotorcycle]: "摩托召唤",
         [EExploreSkillType.MotorcycleCruise]: "摩托巡航",
-        [EExploreSkillType.MotorcycleHook]: "摩托钩锁（暂未实现）"
+        [EExploreSkillType.MotorcycleHook]: "摩托钩锁-定点无人机",
+        [EExploreSkillType.MotorcycleCollect]: "摩托钩锁-采集（开发中）"
     },
     function (e)
     {

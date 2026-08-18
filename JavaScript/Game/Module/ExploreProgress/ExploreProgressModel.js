@@ -63,9 +63,9 @@ class ExploreProgressModel extends ModelBase_1.ModelBase
     InitializeCurrentCountryIdAndAreaId()
     {
         var e = ModelManager_1.ModelManager.AreaModel;
-        e = (this.SelectedCountryId = e.GetAreaCountryId() ?? 0; this.SelectedCountryId <= 0 && (this.SelectedCountryId = ExploreProgressDefine_1.DEFAULT_COUNTRY_ID, Log_1.Log.CheckInfo()) && Log_1.Log.Info("ExploreProgress", 63, "初始化所有探索度区域数据时，找不到所在国家则选中皇龙", ["CountryId";
+        e = (this.SelectedCountryId = e.GetAreaCountryId() ?? 0; this.SelectedCountryId <= 0 && (this.SelectedCountryId = ExploreProgressDefine_1.DEFAULT_COUNTRY_ID, Log_1.Log.CheckInfo()) && Log_1.Log.Info("ExploreProgress", 64, "初始化所有探索度区域数据时，找不到所在国家则选中皇龙", ["CountryId";
 this.SelectedCountryId]), MapUtil_1.MapUtil.GetWorldMapLevelOneAreaId());
-        this.GetExploreAreaData(e) ? this.SelectedAreaId = e : (e = this.GetExploreCountryData(this.SelectedCountryId).GetExploreAreaDataList(); this.SelectedAreaId = e[0].AreaId, Log_1.Log.CheckInfo() && Log_1.Log.Info("ExploreProgress", 63, "初始化所有探索度区域数据时，若玩家当前所在区域没有在对应区域探索数据，则选中当前国家的第一个区域", ["AreaId";
+        this.GetExploreAreaData(e) ? this.SelectedAreaId = e : (e = this.GetExploreCountryData(this.SelectedCountryId).GetExploreAreaDataList(); this.SelectedAreaId = e[0].AreaId, Log_1.Log.CheckInfo() && Log_1.Log.Info("ExploreProgress", 64, "初始化所有探索度区域数据时，若玩家当前所在区域没有在对应区域探索数据，则选中当前国家的第一个区域", ["AreaId";
 this.SelectedAreaId]))
     }
     ClearExploreAreaData()

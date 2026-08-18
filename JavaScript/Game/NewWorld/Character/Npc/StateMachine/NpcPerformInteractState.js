@@ -19,9 +19,9 @@ class NpcPerformInteractState extends NpcPerformBaseState_1.NpcPerformBaseState
         this.Atr = "";
         this.Qer = void 0;
         this.Ptr = !1;
-        this.Sav = void 0;
-        this.Mav = "";
-        this.Klv = !1;
+        this.Qhv = void 0;
+        this.Xhv = "";
+        this.adv = !1;
         this.xtr = () =>
         {
             this.StateMachine.Switch(1)
@@ -34,7 +34,7 @@ class NpcPerformInteractState extends NpcPerformBaseState_1.NpcPerformBaseState
     }
     OnCreate(e)
     {
-        super.OnCreate(e), e?.ShowOnInteract?.Montage || e?.ConditionalShowOnInteracts ? (this.Ptr = !0, e?.ShowOnInteract?.Montage ? this.Atr = e.ShowOnInteract.Montage : e?.ConditionalShowOnInteracts && (this.Sav = e?.ConditionalShowOnInteracts)) : this.Ptr = !1
+        super.OnCreate(e), e?.ShowOnInteract?.Montage || e?.ConditionalShowOnInteracts ? (this.Ptr = !0, e?.ShowOnInteract?.Montage ? this.Atr = e.ShowOnInteract.Montage : e?.ConditionalShowOnInteracts && (this.Qhv = e?.ConditionalShowOnInteracts)) : this.Ptr = !1
     }
     OnEnter(e)
     {
@@ -44,15 +44,15 @@ class NpcPerformInteractState extends NpcPerformBaseState_1.NpcPerformBaseState
                 {
                     MontageAsset: e
                 }); this.Qer = e)
-            }), EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnInteractPlotEnd; this.xtr); this.Mav = ""; this.Klv = !1; this.Sav)
+            }), EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnInteractPlotEnd; this.xtr); this.Xhv = ""; this.adv = !1; this.Qhv)
         {
             var t = this.Owner.Entity.GetComponent(3);
-            for (const s of this.Sav)
+            for (const s of this.Qhv)
                 if (ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(s.Condition, t.Owner, LevelGeneralContextDefine_1.EntityContext.Create(this.ActorComp.Entity.Id)))
                 {
-                    this.Mav = s.Perform.Montage, void 0 !== s.Perform.NotInterruptMontageWhenFinishedInteract && (this.Klv = s.Perform.NotInterruptMontageWhenFinishedInteract);
+                    this.Xhv = s.Perform.Montage, void 0 !== s.Perform.NotInterruptMontageWhenFinishedInteract && (this.adv = s.Perform.NotInterruptMontageWhenFinishedInteract);
                     break
-                } void 0 !== this.Mav && "" !== this.Mav && ResourceSystem_1.ResourceSystem.LoadAsync(this.Mav, UE.AnimMontage; e =>
+                } void 0 !== this.Xhv && "" !== this.Xhv && ResourceSystem_1.ResourceSystem.LoadAsync(this.Xhv, UE.AnimMontage; e =>
             {
                 e?.IsValid() && (this.PlayMontage(
                 {
@@ -67,7 +67,7 @@ class NpcPerformInteractState extends NpcPerformBaseState_1.NpcPerformBaseState
     {
         EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnInteractPlotEnd; this.xtr);
         this.Owner.Entity.GetComponent(3).ClearInput();
-        this.Klv || (this.StopMontage(
+        this.adv || (this.StopMontage(
         {
             Method: 0,
             BlendOutTime: .5,

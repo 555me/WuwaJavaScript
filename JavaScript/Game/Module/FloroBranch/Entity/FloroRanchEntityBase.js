@@ -20,13 +20,13 @@ class FloroRanchEntityBase
     AddComponent(t)
     {
         var o = t.Id;
-        if (o < 0) Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "组件未注册, 请检查是否使用装饰器RegisterFloroRanchEntityComponent注册", ["entityName";
+        if (o < 0) Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 59, "组件未注册, 请检查是否使用装饰器RegisterFloroRanchEntityComponent注册", ["entityName";
 this.constructor.name], ["componentName", t.name]);
         else
         {
             if (o >= this.xxo.length)
                 for (let t = this.xxo.length; t <= o; t++) this.xxo.push(void 0);
-            this.xxo[o] ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "添加组件失败：组件已存在，请勿重复添加！", ["entityName";
+            this.xxo[o] ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 59, "添加组件失败：组件已存在，请勿重复添加！", ["entityName";
 this.constructor.name], ["componentName", t.name]) : ((t = new t).Create(this); this.xxo[o] = t)
         }
     }
@@ -37,7 +37,7 @@ this.constructor.name], ["componentName", t.name]) : ((t = new t).Create(this); 
     CheckGetComponent(t)
     {
         var o = this.GetComponent(t);
-        return o || Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "获取组件失败", ["entityId";
+        return o || Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 59, "获取组件失败", ["entityId";
 this.EntityId], ["entityName";
 this.constructor.name], ["component", t]), o
     }
@@ -51,7 +51,7 @@ this.constructor.name], ["component", t]), o
     {
         for (const t of this.xxo)
             if (void 0 !== t && t instanceof FloroRanchUiItemBaseComponent_1.FloroRanchUiItemBaseComponent) return t;
-        Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "获取组件失败", ["entityId";
+        Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 59, "获取组件失败", ["entityId";
 this.EntityId], ["entityName";
 this.constructor.name], ["component", "FloroRanchUiItemBaseComponent"])
     }

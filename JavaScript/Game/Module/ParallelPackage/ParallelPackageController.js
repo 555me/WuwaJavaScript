@@ -39,12 +39,12 @@ class ParallelPackageController extends ControllerBase_1.ControllerBase
     static zUd()
     {
         var e = UE.KuroLauncherLibrary.GetAppParallel();
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "InitParallelPackageConfig", ["parallelName", e]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "InitParallelPackageConfig", ["parallelName", e]);
         this.JUd(!1; this.ZUd)
     }
     static Nrd(e, o; a = 0)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "InitParallelPackageConfig", ["url", e]), Http_1.Http.Get(e, void 0, (e, a, r) =>
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "InitParallelPackageConfig", ["url", e]), Http_1.Http.Get(e, void 0, (e, a, r) =>
         {
             o(!(!e || 200 !== a), a, r)
         })
@@ -55,7 +55,7 @@ class ParallelPackageController extends ControllerBase_1.ControllerBase
         l = BaseConfigController_1.BaseConfigController.GetCdnReturnConfigInfo().ParallelPackageDescUrl ? o ? BaseConfigController_1.BaseConfigController.GetCdnReturnConfigInfo().ParallelPackageDescUrl.MainUrl : BaseConfigController_1.BaseConfigController.GetCdnReturnConfigInfo().ParallelPackageDescUrl.SubUrl : "";
         this.Nrd(l, (e, a, r) =>
         {
-            e ? t(e, r) : o ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "InitParallelPackageConfig", ["Failed to get parallel package config", l]), t(e, r)) : this.JUd(!0, t)
+            e ? t(e, r) : o ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "InitParallelPackageConfig", ["Failed to get parallel package config", l]), t(e, r)) : this.JUd(!0, t)
         })
     }
     static oxd()
@@ -141,6 +141,6 @@ ParallelPackageController.Lo = void 0;
 ParallelPackageController.nxd = !1;
 ParallelPackageController.ZUd = (e, a) =>
 {
-    e ? _a.Lo = Json_1.Json.Parse(a) : Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "InitParallelPackageConfig fail", [a, BaseConfigController_1.BaseConfigController.GetCdnReturnConfigInfo().ParallelPackageDescUrl])
+    e ? _a.Lo = Json_1.Json.Parse(a) : Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "InitParallelPackageConfig fail", [a, BaseConfigController_1.BaseConfigController.GetCdnReturnConfigInfo().ParallelPackageDescUrl])
 };
 //# sourceMappingURL=ParallelPackageController.js.map

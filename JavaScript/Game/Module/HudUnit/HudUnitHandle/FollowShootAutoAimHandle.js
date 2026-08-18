@@ -98,7 +98,7 @@ class FollowShootAutoAimHandle extends HudUnitHandleBase_1.HudUnitHandleBase
     Soi()
     {
         var t = ModelManager_1.ModelManager.BattleUiModel.FormationData.GetSightResId();
-        switch (t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 96, "[FollowShootAutoAimHandle]创建AimUnit使用配置的ResId", ["", t]); this.doh)
+        switch (t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 97, "[FollowShootAutoAimHandle]创建AimUnit使用配置的ResId", ["", t]); this.doh)
         {
             case 3:
                 this.noi = this.NewHudUnitWithReturn(FollowShootAutoAimUnit_1.FollowShootAutoAimUnit, t || "UiView_SightB", !0, () =>
@@ -128,7 +128,7 @@ class FollowShootAutoAimHandle extends HudUnitHandleBase_1.HudUnitHandleBase
                 });
                 break;
             default:
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 67, "[FollowShootAutoAimHandle]创建AimUnit失败, followType不合法", ["followType";
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 68, "[FollowShootAutoAimHandle]创建AimUnit失败, followType不合法", ["followType";
 this.doh])
         }
         this.noi?.SetVisible(!0)

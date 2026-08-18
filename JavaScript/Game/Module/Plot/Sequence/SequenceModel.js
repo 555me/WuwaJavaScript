@@ -71,6 +71,7 @@ class SequenceModel extends ModelBase_1.ModelBase
         this.CurSubtitle = new SequenceDefine_1.PlotSubtitleConfig;
         this.NeedJumpWhenResume = !1;
         this.QteKeyFrames = [];
+        this.PauseFrame = void 0;
         this.IsSubtitleConfigInit = !1;
         this.DefaultGuardTime = 0;
         this.DefaultAudioDelay = 0;
@@ -155,7 +156,8 @@ class SequenceModel extends ModelBase_1.ModelBase
         this.StartTransformBlendDuration = 0;
         this.StartTransformBlendCallback = void 0;
         this.IsControlEntity = !1;
-        this.ForceStreamHandle && (this.ForceStreamHandle.Cancel(); this.ForceStreamHandle = void 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 38, "清理引用数据-SequenceModel")
+        this.PauseFrame = void 0;
+        this.ForceStreamHandle && (this.ForceStreamHandle.Cancel(); this.ForceStreamHandle = void 0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 39, "清理引用数据-SequenceModel")
     }
     GetCurrentSequence()
     {
@@ -239,6 +241,11 @@ class SequenceModel extends ModelBase_1.ModelBase
         let i = 0;
         var t = this.CurLevelSeqActor?.SequencePlayer?.GetCurrentTime().Time.FrameNumber.Value;
         return void 0 !== t && (i += (t - this.CurStartFrame) / this.CurFrameRate), i += this.DurationOffset
+    }
+    GetCurKeyFrames()
+    {
+        var i;
+        return this.SequenceData?.GeneratedData?.KeyFrames && this.SequenceData.GeneratedData.KeyFrames.IsValidIndex(this.SubSeqIndex) ? (i = this.SequenceData.GeneratedData.KeyFrames.Get(this.SubSeqIndex), (0, ObjectUtils_1.ueArrayToArray)(i.KeyFrames)) : []
     }
 }
 exports.SequenceModel = SequenceModel;

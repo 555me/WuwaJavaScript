@@ -25,23 +25,23 @@ class RoguelikeBossChallengeView extends UiViewBase_1.UiViewBase
     {
         super(...arguments);
         this.lqe = void 0;
-        this.Of0 = void 0;
-        this.Ff0 = void 0;
-        this.yf0 = void 0;
+        this.Wf0 = void 0;
+        this.Kf0 = void 0;
+        this.Lf0 = void 0;
         this.p9t = void 0;
-        this.Nf0 = [];
-        this.Vf0 = [];
-        this.Hf0 = 0;
-        this.H60 = void 0;
-        this.j60 = void 0;
-        this.$60 = (e, i) =>
+        this.Qf0 = [];
+        this.Xf0 = [];
+        this.Yf0 = 0;
+        this.T80 = void 0;
+        this.R80 = void 0;
+        this.L80 = (e, i) =>
         {
-            this.Yf0(this.H60)
+            this.rC0(this.T80)
         };
-        this.jf0 = e =>
+        this.zf0 = e =>
         {
-            this.$f0();
-            this.W60(e)
+            this.Jf0();
+            this.w80(e)
         };
         this.lPe = () =>
         {
@@ -49,15 +49,15 @@ class RoguelikeBossChallengeView extends UiViewBase_1.UiViewBase
         };
         this.Htu = () =>
         {
-            var e = this.Of0?.GetCurrentBossId() ?? 0;
+            var e = this.Wf0?.GetCurrentBossId() ?? 0;
             0 !== e && ControllerHolder_1.ControllerHolder.RoguelikeController.RoguelikeBossChallengeSelectBossRequest(e; e =>
             {
                 e && this.CloseMe()
             })
         };
-        this.Kf0 = () =>
+        this.eC0 = () =>
         {
-            this.yf0?.OnDescModelChange()
+            this.Lf0?.OnDescModelChange()
         }
     }
     OnRegisterComponent()
@@ -68,33 +68,33 @@ class RoguelikeBossChallengeView extends UiViewBase_1.UiViewBase
     {
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(1));
         this.lqe.SetCloseCallBack(this.lPe);
-        this.Of0 = new RoguelikeBossChallengeSwitchItem_1.RoguelikeBossChallengeSwitchItem, await this.Of0.CreateThenShowByActorAsync(this.GetItem(2).GetOwner());
-        this.Ff0 = new RoguelikeBossChallengeListItem_1.RoguelikeBossChallengeListItem, await this.Ff0.CreateThenShowByActorAsync(this.GetItem(3).GetOwner());
-        this.yf0 = new RoguelikeBossChallengeDebuffListItem_1.RoguelikeBossChallengeDebuffListItem, await this.yf0.CreateThenShowByActorAsync(this.GetItem(4).GetOwner());
+        this.Wf0 = new RoguelikeBossChallengeSwitchItem_1.RoguelikeBossChallengeSwitchItem, await this.Wf0.CreateThenShowByActorAsync(this.GetItem(2).GetOwner());
+        this.Kf0 = new RoguelikeBossChallengeListItem_1.RoguelikeBossChallengeListItem, await this.Kf0.CreateThenShowByActorAsync(this.GetItem(3).GetOwner());
+        this.Lf0 = new RoguelikeBossChallengeDebuffListItem_1.RoguelikeBossChallengeDebuffListItem, await this.Lf0.CreateThenShowByActorAsync(this.GetItem(4).GetOwner());
         this.p9t = new ButtonItem_1.ButtonItem(this.GetItem(5));
         this.p9t.SetFunction(this.Htu)
     }
     OnStart()
     {
-        this.Of0.SetOnBossChangedCallback(this.jf0);
-        this.j60 = this.GetTexture(0).GetOwner();
-        this.j60.OnSequencePlayEvent.Bind(this.$60);
-        this.Qf0()
+        this.Wf0.SetOnBossChangedCallback(this.zf0);
+        this.R80 = this.GetTexture(0).GetOwner();
+        this.R80.OnSequencePlayEvent.Bind(this.L80);
+        this.tC0()
     }
     OnBeforeDestroy()
     {
-        this.j60?.OnSequencePlayEvent.Unbind();
-        this.j60 = void 0
+        this.R80?.OnSequencePlayEvent.Unbind();
+        this.R80 = void 0
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoguelikeDataUpdate; this.Kf0)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RoguelikeDataUpdate; this.eC0)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoguelikeDataUpdate; this.Kf0)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoguelikeDataUpdate; this.eC0)
     }
-    Qf0()
+    tC0()
     {
         var e = this.OpenParam;
         if (e && 0 !== e.length)
@@ -109,74 +109,74 @@ class RoguelikeBossChallengeView extends UiViewBase_1.UiViewBase
                 t.State = (0, RoguelikeBossChallengeDefine_1.convertProtoToBossState)(e.Y4n);
                 t.IsSpecial = i === s, t
             });
-            this.Nf0 = (0, RoguelikeBossChallengeDefine_1.sortBossDataListStable)(i);
-            this.Vf0 = this.Nf0.filter(e => 1 === e.State).map(e => e.Id);
-            this.Hf0 = this.Nf0.filter(e => 0 === e.State).length;
-            this.Of0.RefreshBossList(this.Vf0);
-            this.$f0();
-            this.K60()
+            this.Qf0 = (0, RoguelikeBossChallengeDefine_1.sortBossDataListStable)(i);
+            this.Xf0 = this.Qf0.filter(e => 1 === e.State).map(e => e.Id);
+            this.Yf0 = this.Qf0.filter(e => 0 === e.State).length;
+            this.Wf0.RefreshBossList(this.Xf0);
+            this.Jf0();
+            this.b80()
         }
     }
-    Xf0(e)
+    iC0(e)
     {
         var i;
         t = [];
-        for (const s of this.Nf0) 0 === s.State && t.push(s);
-        for (const h of this.Nf0)
+        for (const s of this.Qf0) 0 === s.State && t.push(s);
+        for (const h of this.Qf0)
             if (1 === h.State && h.Id === e)
             {
                 t.push(h);
                 break
-            } for (const o of this.Nf0) 0 === o.State || 1 === o.State && o.Id === e || ((i = new RoguelikeBossChallengeDefine_1.RoguelikeBossChallengeBossData).Id = o.Id; i.State = 2; i.IsSpecial = o.IsSpecial, t.push(i));
+            } for (const o of this.Qf0) 0 === o.State || 1 === o.State && o.Id === e || ((i = new RoguelikeBossChallengeDefine_1.RoguelikeBossChallengeBossData).Id = o.Id; i.State = 2; i.IsSpecial = o.IsSpecial, t.push(i));
         return t
     }
-    $f0()
+    Jf0()
     {
-        var e = this.Of0?.GetCurrentBossId() ?? 0;
-        i = this.Xf0(e);
-        this.Ff0.RefreshBossList(i, e)
+        var e = this.Wf0?.GetCurrentBossId() ?? 0;
+        i = this.iC0(e);
+        this.Kf0.RefreshBossList(i, e)
     }
-    K60()
+    b80()
     {
-        var e = this.Of0?.GetCurrentBossId() ?? 0;
-        0 !== e && (this.Yf0(e); this.zf0(e))
+        var e = this.Wf0?.GetCurrentBossId() ?? 0;
+        0 !== e && (this.rC0(e); this.oC0(e))
     }
-    W60(e)
+    w80(e)
     {
-        var i = this.Of0?.GetCurrentBossId() ?? 0;
-        0 !== i && (this.Q60() && (this.X60(); this.Yf0(this.H60)); this.Y60(e, i); this.zf0(i))
+        var i = this.Wf0?.GetCurrentBossId() ?? 0;
+        0 !== i && (this.P80() && (this.A80(); this.rC0(this.T80)); this.U80(e, i); this.oC0(i))
     }
-    Y60(e, i)
+    U80(e, i)
     {
-        e = this.z60(e);
-        this.H60 = i;
+        e = this.D80(e);
+        this.T80 = i;
         this.UiViewSequence?.PlayOrReplaySequenceByName(e, !0)
     }
-    Yf0(e)
+    rC0(e)
     {
-        void 0 !== e && (this.H60 = void 0; e = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueTowerConfig(e)) && e.Stand && this.SetTextureByPath(e.Stand; this.GetTexture(0))
+        void 0 !== e && (this.T80 = void 0; e = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueTowerConfig(e)) && e.Stand && this.SetTextureByPath(e.Stand; this.GetTexture(0))
     }
-    zf0(i)
+    oC0(i)
     {
         var t = [];
-        let s = this.Nf0.filter(e => 0 === e.State).length - 1;
-        for (let e = this.Nf0.length - 1; 0 <= e; e--)
+        let s = this.Qf0.filter(e => 0 === e.State).length - 1;
+        for (let e = this.Qf0.length - 1; 0 <= e; e--)
         {
             var h, o, n;
-            r = this.Nf0[e];
-            2 !== r.State && (0 === r.State && (void 0 !== (n = (ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueTowerConfig(r.Id))?.Buffs.at(s)) && 0 !== n && ((h = new RoguelikeBossChallengeDefine_1.RoguelikeBossChallengeBuffData).BossId = r.Id; h.Id = n; h.IsNew = !1, t.push(h)), s--); 1 === r.State && r.Id === i && void 0 !== (o = (ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueTowerConfig(r.Id))?.Buffs.at(this.Hf0)) && 0 !== o) && ((n = new RoguelikeBossChallengeDefine_1.RoguelikeBossChallengeBuffData).BossId = r.Id; n.Id = o; n.IsNew = !0, t.push(n))
+            r = this.Qf0[e];
+            2 !== r.State && (0 === r.State && (void 0 !== (n = (ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueTowerConfig(r.Id))?.Buffs.at(s)) && 0 !== n && ((h = new RoguelikeBossChallengeDefine_1.RoguelikeBossChallengeBuffData).BossId = r.Id; h.Id = n; h.IsNew = !1, t.push(h)), s--); 1 === r.State && r.Id === i && void 0 !== (o = (ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueTowerConfig(r.Id))?.Buffs.at(this.Yf0)) && 0 !== o) && ((n = new RoguelikeBossChallengeDefine_1.RoguelikeBossChallengeBuffData).BossId = r.Id; n.Id = o; n.IsNew = !0, t.push(n))
         }
-        this.yf0?.RefreshDebuffList(t, i)
+        this.Lf0?.RefreshDebuffList(t, i)
     }
-    z60(e)
+    D80(e)
     {
         return 0 === e ? SWITCH_LEFT_SEQUENCE_NAME : SWITCH_RIGHT_SEQUENCE_NAME
     }
-    Q60()
+    P80()
     {
         return this.UiViewSequence?.HasSequenceNameInPlaying(SWITCH_LEFT_SEQUENCE_NAME) || (this.UiViewSequence?.HasSequenceNameInPlaying(SWITCH_RIGHT_SEQUENCE_NAME) ?? !1)
     }
-    X60()
+    A80()
     {
         let e = !1;
         return this.UiViewSequence?.HasSequenceNameInPlaying(SWITCH_LEFT_SEQUENCE_NAME) && (this.UiViewSequence?.StopSequenceByKey(SWITCH_LEFT_SEQUENCE_NAME, !1, !0); e = !0);
@@ -185,7 +185,7 @@ class RoguelikeBossChallengeView extends UiViewBase_1.UiViewBase
     GetGuideUiItemAndUiItemForShowEx(e)
     {
         var i = String(e[0]);
-        if ("RogueLikeBossChallengeDebuffDetail" === i) return i = Number(e[1]), (e = this.yf0) && (e = e.GetUiItemByIndex(i)) && (i = e.GetDetailBtn()?.GetRootComponent()) ? [i, i] : void 0
+        if ("RogueLikeBossChallengeDebuffDetail" === i) return i = Number(e[1]), (e = this.Lf0) && (e = e.GetUiItemByIndex(i)) && (i = e.GetDetailBtn()?.GetRootComponent()) ? [i, i] : void 0
     }
 }
 exports.RoguelikeBossChallengeView = RoguelikeBossChallengeView;

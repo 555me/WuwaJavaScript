@@ -119,7 +119,7 @@ class AutoAttachBaseView
             this.cKe = !0;
             var t = (this.CKe = t).GetWorldPointInPlane();
             i = this.MKe(t) - this.MKe(this.WWe);
-            0 != i && (this.SetMoveTypeOffset(1, i); i = this.RecalculateMoveOffset(i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 27, "OnpointerDrag", ["result", i]); this.EKe(i); this.WWe = t)
+            0 != i && (this.SetMoveTypeOffset(1, i); i = this.RecalculateMoveOffset(i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 28, "OnpointerDrag", ["result", i]); this.EKe(i); this.WWe = t)
         };
         this.SKe = i =>
         {
@@ -334,7 +334,7 @@ class AutoAttachBaseView
             }
             return s
         }
-        Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 27, "列表没有数据，找不到中间物体")
+        Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 28, "列表没有数据，找不到中间物体")
     }
     GetItems()
     {

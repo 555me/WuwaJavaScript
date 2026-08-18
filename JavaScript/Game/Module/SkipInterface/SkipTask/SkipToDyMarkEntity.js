@@ -35,7 +35,7 @@ class SkipToDyMarkEntity extends SkipTask_1.SkipTask
         }); o = {
             MarkId: o,
             MarkType: 7
-        }, WorldMapController_1.WorldMapController.OpenView(2, !1, o)) : Log_1.Log.CheckError() && Log_1.Log.Error("SkipInterface", 43, "实体或实体位置为空", ["entityId", e], ["mapId", r]));
+        }, WorldMapController_1.WorldMapController.OpenView(2, !1, o)) : Log_1.Log.CheckError() && Log_1.Log.Error("SkipInterface", 44, "实体或实体位置为空", ["entityId", e], ["mapId", r]));
         this.Finish()
     }
 }

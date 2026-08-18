@@ -25,120 +25,120 @@ class BabelTowerDeTermSelectViewNew extends UiViewBase_1.UiViewBase
     {
         super(...arguments);
         this.lqe = void 0;
-        this.g50 = void 0;
-        this.f50 = void 0;
-        this.C50 = void 0;
-        this.p50 = !1;
-        this.Rkv = !1;
-        this.WRv = new Map;
+        this.t60 = void 0;
+        this.i60 = void 0;
+        this.r60 = void 0;
+        this.o60 = !1;
+        this.Cvy = !1;
+        this.Rqv = new Map;
         this.ovc = () =>
         {
-            this.f50 && (this.f50.RefreshBuffList(); this.f50.RefreshStarNum());
-            this.C50 && this.C50.SetLevelId(this.OpenParam)
+            this.i60 && (this.i60.RefreshBuffList(); this.i60.RefreshStarNum());
+            this.r60 && this.r60.SetLevelId(this.OpenParam)
         };
-        this.v50 = t =>
+        this.n60 = t =>
         {
-            this.g50?.SetStarNum(t);
-            this.y50(t)
+            this.t60?.SetStarNum(t);
+            this.s60(t)
         };
-        this.S50 = t =>
+        this.a60 = t =>
         {
-            this.g50?.RefreshBuffList(t)
+            this.t60?.RefreshBuffList(t)
         };
-        this.I70 = t =>
+        this.c90 = t =>
         {
-            this.g50?.RefreshBuffList(t)
+            this.t60?.RefreshBuffList(t)
         };
-        this.M50 = t =>
+        this.h60 = t =>
         {
-            this.f50?.ApplyQuickSelectDeTerms(t.BuffGroup);
-            this.f50?.SetQuickSelectComponentsOpacity(this.C50?.GetSelectedQuickIndex() ?? -1);
-            this.g50?.RefreshBuffList();
-            this.C50?.RefreshQuickListWithSelection()
+            this.i60?.ApplyQuickSelectDeTerms(t.BuffGroup);
+            this.i60?.SetQuickSelectComponentsOpacity(this.r60?.GetSelectedQuickIndex() ?? -1);
+            this.t60?.RefreshBuffList();
+            this.r60?.RefreshQuickListWithSelection()
         };
-        this.edv = () =>
+        this.Apv = () =>
         {
-            this.f50?.ClearAllSelect();
-            this.f50?.SetQuickSelectComponentsOpacity(this.C50?.GetSelectedQuickIndex() ?? -1);
-            this.g50?.RefreshBuffList()
+            this.i60?.ClearAllSelect();
+            this.i60?.SetQuickSelectComponentsOpacity(this.r60?.GetSelectedQuickIndex() ?? -1);
+            this.t60?.RefreshBuffList()
         };
         this.aa_ = (t, i) =>
         {
             var e;
-            i <= 0 || ((e = this.f50?.FindMutexGroupItemByDeTermId(i)) && e.HandleToggle(i, void 0); e = {
+            i <= 0 || ((e = this.i60?.FindMutexGroupItemByDeTermId(i)) && e.HandleToggle(i, void 0); e = {
                 IsDeTerm: !0,
                 ConfigId: i,
                 ShowWays: !0
             }, UiManager_1.UiManager.OpenView("BabelTowerItemInfoView", e))
         };
-        this.E50 = t =>
+        this.l60 = t =>
         {
-            this.f50?.ScrollToDeTerm(t)
+            this.i60?.ScrollToDeTerm(t)
         };
         this.Ud_ = () =>
         {
             BabelTowerController_1.BabelTowerController.GetBabelTowerData().CheckIfInOpenTime() ? UiManager_1.UiManager.OpenView("BabelTowerQuestView") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("BabelTowerIsNotOpen")
         };
-        this.I50 = () =>
+        this._60 = () =>
         {
-            this.p50 ? this.SSv() : this.MSv()
+            this.o60 ? this.TAv() : this.RAv()
         };
-        this.Ylv = () =>
+        this._dv = () =>
         {
-            this.p50 ? this.SSv() : (this.xPv(!1); this.CloseMe())
+            this.o60 ? this.TAv() : (this.m8v(!1); this.CloseMe())
         };
-        this.ESv = () =>
+        this.LAv = () =>
         {
-            this.UiViewSequence.RemoveSequenceFinishEvent("Switch_In"; this.ESv);
-            this.p50 = !0;
-            this.KRv();
+            this.UiViewSequence.RemoveSequenceFinishEvent("Switch_In"; this.LAv);
+            this.o60 = !0;
+            this.Lqv();
             this.GetItem(5)?.SetUIActive(!1);
             this.GetItem(6)?.SetUIActive(!0);
-            this.f50?.SetActionButtonsVisible(!1, !1);
-            this.f50?.SetQuickSelectPanelVisible(!0)
+            this.i60?.SetActionButtonsVisible(!1, !1);
+            this.i60?.SetQuickSelectPanelVisible(!0)
         };
-        this.ISv = () =>
+        this.wAv = () =>
         {
-            this.UiViewSequence.RemoveSequenceFinishEvent("Switch_Out"; this.ISv);
-            this.Rkv = !1;
-            this.p50 = !1;
+            this.UiViewSequence.RemoveSequenceFinishEvent("Switch_Out"; this.wAv);
+            this.Cvy = !1;
+            this.o60 = !1;
             var t = this.OpenParam;
             t = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(t)?.IsDifficult ?? !1;
-            this.f50?.SetActionButtonsVisible(t, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "BabelTowerDeTermSelectViewShow")
+            this.i60?.SetActionButtonsVisible(t, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "BabelTowerDeTermSelectViewShow")
         };
-        this.TSv = () =>
+        this.bAv = () =>
         {
-            this.UiViewSequence.RemoveSequenceFinishEvent("Switch_Out"; this.TSv);
-            this.p50 = !1;
-            this.WRv.clear();
-            this.f50?.SetActionButtonsVisible(!0, !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "BabelTowerDeTermSelectViewShow")
+            this.UiViewSequence.RemoveSequenceFinishEvent("Switch_Out"; this.bAv);
+            this.o60 = !1;
+            this.Rqv.clear();
+            this.i60?.SetActionButtonsVisible(!0, !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "BabelTowerDeTermSelectViewShow")
         };
         this.KAt = () =>
         {
             var t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(271);
             t.FunctionMap.set(2, () =>
             {
-                this.C50?.ClearSelection();
-                this.f50?.ClearAllSelect();
-                this.f50?.SetQuickSelectComponentsOpacity(this.C50?.GetSelectedQuickIndex() ?? -1);
-                this.g50?.RefreshBuffList()
+                this.r60?.ClearSelection();
+                this.i60?.ClearAllSelect();
+                this.i60?.SetQuickSelectComponentsOpacity(this.r60?.GetSelectedQuickIndex() ?? -1);
+                this.t60?.RefreshBuffList()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)
         };
-        this.xPv = t =>
+        this.m8v = t =>
         {
             var i = ModelManager_1.ModelManager.BabelTowerModel.GetSelectedDeTermList();
             e = ModelManager_1.ModelManager.BabelTowerModel.GetCurrentDeTermStar();
             s = this.OpenParam;
-            h = this.C50?.GetSelectedQuickIndex() ?? -1;
+            h = this.r60?.GetSelectedQuickIndex() ?? -1;
             BabelTowerController_1.BabelTowerController.SubmitDeTermSelectionAndJump(s, i, e, t, h)
         };
         this.L3e = () =>
         {
             var t;
-            0 <= (this.C50?.GetSelectedQuickIndex() ?? -1) ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(539)).FunctionMap.set(2, () =>
+            0 <= (this.r60?.GetSelectedQuickIndex() ?? -1) ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(539)).FunctionMap.set(2, () =>
             {
-                this.bY0()
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : this.bY0()
+                this.Cz0()
+            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : this.Cz0()
         };
         this.O2m = () =>
         {
@@ -146,8 +146,8 @@ class BabelTowerDeTermSelectViewNew extends UiViewBase_1.UiViewBase
             i = this.OpenParam;
             t < ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(i).PassStar ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(277)).FunctionMap.set(2, () =>
             {
-                this.xPv(!0)
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : this.xPv(!0)
+                this.m8v(!0)
+            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : this.m8v(!0)
         }
     }
     OnRegisterComponent()
@@ -162,23 +162,23 @@ this.Ud_]]
         this.lqe.SetHomeBtnShowState(!ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance());
         this.lqe.SetCloseCallBack(() =>
         {
-            this.Ylv()
+            this._dv()
         });
-        this.g50 = new BabelTowerDesRightItem_1.BabelTowerDesRightItem, await this.g50.CreateThenShowByActorAsync(this.GetItem(5).GetOwner());
-        this.g50.OnClickGoBtn = this.O2m;
-        this.g50.OnBuffClick = this.E50;
-        this.f50 = new BabelTowerSvBuffItem_1.BabelTowerSvBuffItem, await this.f50.CreateThenShowByActorAsync(this.GetItem(4).GetOwner());
-        this.f50.OnBuffClick = this.aa_;
-        this.f50.OnDeTermToggle = this.S50;
-        this.f50.OnDesRightRefresh = this.I70;
-        this.f50.OnQuickSelectClick = this.I50;
-        this.f50.OnClearClick = this.KAt;
-        this.f50.OnConfirmClick = this.L3e;
-        this.f50.OnRefreshStarNum = this.v50;
-        this.C50 = new BabelTowerQuickItem_1.BabelTowerQuickItem, await this.C50.CreateThenShowByActorAsync(this.GetItem(6).GetOwner());
-        this.C50.OnQuickSelectApplied = this.M50;
-        this.C50.OnQuickSelectCleared = this.edv;
-        this.T50()
+        this.t60 = new BabelTowerDesRightItem_1.BabelTowerDesRightItem, await this.t60.CreateThenShowByActorAsync(this.GetItem(5).GetOwner());
+        this.t60.OnClickGoBtn = this.O2m;
+        this.t60.OnBuffClick = this.l60;
+        this.i60 = new BabelTowerSvBuffItem_1.BabelTowerSvBuffItem, await this.i60.CreateThenShowByActorAsync(this.GetItem(4).GetOwner());
+        this.i60.OnBuffClick = this.aa_;
+        this.i60.OnDeTermToggle = this.a60;
+        this.i60.OnDesRightRefresh = this.c90;
+        this.i60.OnQuickSelectClick = this._60;
+        this.i60.OnClearClick = this.KAt;
+        this.i60.OnConfirmClick = this.L3e;
+        this.i60.OnRefreshStarNum = this.n60;
+        this.r60 = new BabelTowerQuickItem_1.BabelTowerQuickItem, await this.r60.CreateThenShowByActorAsync(this.GetItem(6).GetOwner());
+        this.r60.OnQuickSelectApplied = this.h60;
+        this.r60.OnQuickSelectCleared = this.Apv;
+        this.u60()
     }
     OnAddEventListener()
     {
@@ -193,14 +193,14 @@ this.Ud_]]
         var t = this.OpenParam;
         ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo.clear();
         ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectIndex = 0;
-        this.L50(t);
-        this.f50?.SetLevelId(t);
-        this.g50?.SetLevelId(t);
-        this.g50?.RefreshBuffList();
-        this.C50?.SetLevelId(t);
+        this.d60(t);
+        this.i60?.SetLevelId(t);
+        this.t60?.SetLevelId(t);
+        this.t60?.RefreshBuffList();
+        this.r60?.SetLevelId(t);
         this.Og()
     }
-    L50(t)
+    d60(t)
     {
         var i = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(t);
         if (i)
@@ -231,10 +231,10 @@ this.Ud_]]
     {
         var t, i;
         this.Og();
-        this.w50();
-        this.f50 && (0 <= (t = this.C50?.GetSelectedQuickIndex() ?? -1) && (i = this.OpenParam; i = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(i)?.InstId ?? 0; i = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerQuickByInstId(i)?.[t]) && this.f50.ApplyQuickSelectDeTerms(i.BuffGroup); this.f50.RefreshBuffList(); this.f50.RefreshStarNum());
-        this.g50 && (this.g50.SetLevelId(this.OpenParam); this.g50.RefreshBuffList());
-        this.C50 && (this.C50.SetLevelId(this.OpenParam); this.C50.RefreshQuickListWithSelection())
+        this.m60();
+        this.i60 && (0 <= (t = this.r60?.GetSelectedQuickIndex() ?? -1) && (i = this.OpenParam; i = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(i)?.InstId ?? 0; i = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerQuickByInstId(i)?.[t]) && this.i60.ApplyQuickSelectDeTerms(i.BuffGroup); this.i60.RefreshBuffList(); this.i60.RefreshStarNum());
+        this.t60 && (this.t60.SetLevelId(this.OpenParam); this.t60.RefreshBuffList());
+        this.r60 && (this.r60.SetLevelId(this.OpenParam); this.r60.RefreshQuickListWithSelection())
     }
     Og()
     {
@@ -242,86 +242,86 @@ this.Ud_]]
         i = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(t);
         let e = 0;
         e = i.IsDifficult ? BabelTowerController_1.BabelTowerController.GetBabelTowerData().HardLevelDataMap.get(t)?.rAu ?? 0 : BabelTowerController_1.BabelTowerController.GetBabelTowerData().NormalLevelDataMap.get(t)?.rAu ?? 0;
-        this.g50?.SetMaxRecordText(e)
+        this.t60?.SetMaxRecordText(e)
     }
-    w50()
+    m60()
     {
         var t = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(this.OpenParam);
         i = t?.IsDifficult ?? !1;
         this.GetTexture(2)?.SetUIActive(i);
         this.GetTexture(3)?.SetUIActive(i), i && t?.BossTexture && this.SetTextureByPath(t.BossTexture; this.GetTexture(3))
     }
-    y50(t)
+    s60(t)
     {
         var i = this.OpenParam;
         i = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(i);
         i = ModelManager_1.ModelManager.BabelTowerModel.CalculateDifficultyConfigByStarNum(i.ActivityId, t);
-        i && (t = UE.Color.FromHex(i.TextBgColor); this.g50?.SetColorBg(t); this.g50?.SetDifficultyText(i.DifficultyTextKey))
+        i && (t = UE.Color.FromHex(i.TextBgColor); this.t60?.SetColorBg(t); this.t60?.SetDifficultyText(i.DifficultyTextKey))
     }
-    MSv()
+    RAv()
     {
-        this.f50?.SetQuickSelectPanelVisible(!0);
-        this.f50?.SetQuickSelectComponentsOpacity(this.C50?.GetSelectedQuickIndex() ?? -1);
-        const t = this.C50?.GetFirstQuickItem();
-        this.UiViewSequence.RemoveSequenceFinishEvent("Switch_In"; this.ESv);
+        this.i60?.SetQuickSelectPanelVisible(!0);
+        this.i60?.SetQuickSelectComponentsOpacity(this.r60?.GetSelectedQuickIndex() ?? -1);
+        const t = this.r60?.GetFirstQuickItem();
+        this.UiViewSequence.RemoveSequenceFinishEvent("Switch_In"; this.LAv);
         this.UiViewSequence.StopSequenceByKey("Switch_Out", !0, !0);
         this.PlayOrReplaySequence("Switch_In");
-        this.UiViewSequence.AddSequenceFinishEvent("Switch_In"; this.ESv, !0);
-        this.C50?.PlayContentAnimController(), t && this.C50?.BindLateUpdate(() =>
+        this.UiViewSequence.AddSequenceFinishEvent("Switch_In"; this.LAv, !0);
+        this.r60?.PlayContentAnimController(), t && this.r60?.BindLateUpdate(() =>
         {
             ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(t, !0);
-            this.C50?.UnBindLateUpdate()
+            this.r60?.UnBindLateUpdate()
         })
     }
-    KRv()
+    Lqv()
     {
         var t, i;
-        this.WRv.clear();
-        for ([t, i] of ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo) this.WRv.set(t,
+        this.Rqv.clear();
+        for ([t, i] of ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo) this.Rqv.set(t,
         {
             ...i
         })
     }
-    QRv()
+    wqv()
     {
         var t, i;
         e = ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo;
         e.clear();
-        for ([t, i] of this.WRv) e.set(t,
+        for ([t, i] of this.Rqv) e.set(t,
         {
             ...i
         });
-        this.WRv.clear()
+        this.Rqv.clear()
     }
-    SSv()
+    TAv()
     {
-        this.Rkv || (this.Rkv = !0; this.QRv(); this.C50?.ClearSelectionWithoutCallback(); this.g50?.RefreshBuffList(); this.f50?.RefreshBuffList(); this.f50?.RefreshStarNum(); this.GetItem(5)?.SetUIActive(!0); this.f50?.SetQuickSelectPanelVisible(!1); this.f50?.SetQuickSelectComponentsOpacity(-1); this.GetItem(6)?.SetUIActive(!1); this.UiViewSequence.RemoveSequenceFinishEvent("Switch_Out"; this.ISv); this.UiViewSequence.RemoveSequenceFinishEvent("Switch_Out"; this.TSv); this.UiViewSequence.StopSequenceByKey("Switch_In", !0, !0); this.PlayOrReplaySequence("Switch_Out"); this.UiViewSequence.AddSequenceFinishEvent("Switch_Out"; this.ISv, !0))
+        this.Cvy || (this.Cvy = !0; this.wqv(); this.r60?.ClearSelectionWithoutCallback(); this.t60?.RefreshBuffList(); this.i60?.RefreshBuffList(); this.i60?.RefreshStarNum(); this.GetItem(5)?.SetUIActive(!0); this.i60?.SetQuickSelectPanelVisible(!1); this.i60?.SetQuickSelectComponentsOpacity(-1); this.GetItem(6)?.SetUIActive(!1); this.UiViewSequence.RemoveSequenceFinishEvent("Switch_Out"; this.wAv); this.UiViewSequence.RemoveSequenceFinishEvent("Switch_Out"; this.bAv); this.UiViewSequence.StopSequenceByKey("Switch_In", !0, !0); this.PlayOrReplaySequence("Switch_Out"); this.UiViewSequence.AddSequenceFinishEvent("Switch_Out"; this.wAv, !0))
     }
-    T50()
+    u60()
     {
-        this.p50 = !1;
+        this.o60 = !1;
         this.GetItem(5)?.SetUIActive(!0);
         this.GetItem(6)?.SetUIActive(!1);
         var t = this.OpenParam;
         t = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(t)?.IsDifficult ?? !1;
-        this.f50?.SetActionButtonsVisible(t, t);
-        this.f50?.SetQuickSelectPanelVisible(!1);
-        this.f50?.SetQuickSelectComponentsOpacity(this.C50?.GetSelectedQuickIndex() ?? -1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "BabelTowerDeTermSelectViewShow")
+        this.i60?.SetActionButtonsVisible(t, t);
+        this.i60?.SetQuickSelectPanelVisible(!1);
+        this.i60?.SetQuickSelectComponentsOpacity(this.r60?.GetSelectedQuickIndex() ?? -1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "BabelTowerDeTermSelectViewShow")
     }
-    bY0()
+    Cz0()
     {
-        this.g50?.RefreshBuffList();
-        this.f50?.RefreshBuffList();
-        this.f50?.RefreshStarNum();
+        this.t60?.RefreshBuffList();
+        this.i60?.RefreshBuffList();
+        this.i60?.RefreshStarNum();
         this.GetItem(5)?.SetUIActive(!0);
-        this.f50?.SetQuickSelectPanelVisible(!1);
-        this.f50?.SetQuickSelectComponentsOpacity(-1);
+        this.i60?.SetQuickSelectPanelVisible(!1);
+        this.i60?.SetQuickSelectComponentsOpacity(-1);
         this.GetItem(6)?.SetUIActive(!1);
-        this.UiViewSequence.RemoveSequenceFinishEvent("Switch_Out"; this.ISv);
-        this.UiViewSequence.RemoveSequenceFinishEvent("Switch_Out"; this.TSv);
+        this.UiViewSequence.RemoveSequenceFinishEvent("Switch_Out"; this.wAv);
+        this.UiViewSequence.RemoveSequenceFinishEvent("Switch_Out"; this.bAv);
         this.UiViewSequence.StopSequenceByKey("Switch_In", !0, !0);
         this.PlayOrReplaySequence("Switch_Out");
-        this.UiViewSequence.AddSequenceFinishEvent("Switch_Out"; this.TSv, !0)
+        this.UiViewSequence.AddSequenceFinishEvent("Switch_Out"; this.bAv, !0)
     }
 }
 exports.BabelTowerDeTermSelectViewNew = BabelTowerDeTermSelectViewNew;

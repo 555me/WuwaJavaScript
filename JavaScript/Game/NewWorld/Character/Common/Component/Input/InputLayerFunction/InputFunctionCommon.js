@@ -62,7 +62,7 @@ function createInputCommandFromDataTable(e, t, r)
                                 Entity: n,
                                 SkillComponent: i,
                                 Skill: tempSkill
-                            }) ? !0 : e) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[通用输入转换]指令转换成功", ["Desc", a.Desc], ["Action", a.Action], ["State", a.State], ["Tag", a.Tag.TagName], ["CommandType", a.Command.CommandType], ["CommandValue", a.Command.IntValue]);
+                            }) ? !0 : e) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[通用输入转换]指令转换成功", ["Desc", a.Desc], ["Action", a.Action], ["State", a.State], ["Tag", a.Tag.TagName], ["CommandType", a.Command.CommandType], ["CommandValue", a.Command.IntValue]);
                         1 === a.Command.CommandType ? createSkillCommand(n, a.Command.IntValue) : new UE.SInputCommand(a.Command.CommandType, a.Command.IntValue, a.Command.TagValue)
                     }
         }

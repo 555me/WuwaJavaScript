@@ -36,7 +36,7 @@ class NewMissionTips extends UiTickViewBase_1.UiTickViewBase
         super.OnBeforeCreate();
         var i = this.OpenParam;
         e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(i);
-        e ? (this._no = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeMark(e.QuestMarkId) ?? ""; this.uno = e.NameKey; this.mNe = ConfigManager_1.ConfigManager.QuestNewConfig.GetNewTipsShowTime(e.Type) ?? 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "Quest:NewMissionTips.OnBeforeCreate 找不到任务", ["questId", i]); this.CloseMe())
+        e ? (this._no = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeMark(e.QuestMarkId) ?? ""; this.uno = e.NameKey; this.mNe = ConfigManager_1.ConfigManager.QuestNewConfig.GetNewTipsShowTime(e.Type) ?? 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "Quest:NewMissionTips.OnBeforeCreate 找不到任务", ["questId", i]); this.CloseMe())
     }
     OnStart()
     {

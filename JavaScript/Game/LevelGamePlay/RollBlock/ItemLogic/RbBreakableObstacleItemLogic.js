@@ -41,7 +41,7 @@ class RbBreakableObstacleItemLogic extends RbItemLogicBase_1.RbItemLogicBase
                     r.UpdateSpline()
                 }
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 31, "[RbBreakableObstacleItemLogic] GenerateGuideEffect failed", ["CreatureDataId";
+            else Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[RbBreakableObstacleItemLogic] GenerateGuideEffect failed", ["CreatureDataId";
 this.Owner.CreatureDataId], ["EffectPath", e])
         }
     }
@@ -75,7 +75,7 @@ this.Owner.CreatureDataId], ["EffectPath", e])
                             this.rvi && (EffectSystem_1.EffectSystem.StopEffectById(this.rvi, "RbBreakableObstacleItemLogic OnStateChange", !1); this.rvi = void 0)
                         }, ControllerHolder_1.ControllerHolder.RollBlockController.GameplaySetting?.DestroyTime ?? 1e3)
                     }
-                    else Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 31, "[RbBreakableObstacleItemLogic] GenerateGuideEffect failed", ["CreatureDataId";
+                    else Log_1.Log.CheckError() && Log_1.Log.Error("RollBlock", 32, "[RbBreakableObstacleItemLogic] GenerateGuideEffect failed", ["CreatureDataId";
 this.Owner.CreatureDataId], ["EffectPath", e])
                 }
             }

@@ -129,7 +129,7 @@ class MenuModel extends ModelBase_1.ModelBase
             for (const _ of s.DisableFunction)
             {
                 var o = this.zNa.get(_);
-                void 0 === o ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Menu", 64, "目标设置项并未在UI中开启", ["target functionId", _]) : o.CacheDisableState(r, s.DisableValue)
+                void 0 === o ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Menu", 65, "目标设置项并未在UI中开启", ["target functionId", _]) : o.CacheDisableState(r, s.DisableValue)
             }
         for (const f of this.YNa.keys()) this.Rwi(f)
     }
@@ -168,7 +168,7 @@ class MenuModel extends ModelBase_1.ModelBase
         this.ywi = ConfigManager_1.ConfigManager.MenuBaseConfig.GetMainConfig();
         var t, i;
         n = new Array;
-        for ([t, i] of this.YNa)(e ? i.filter(e) : i).length <= 0 || (void 0 === this.ywi?.get(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("Menu", 64, "未能获得主类型配置（MainType）", ["main type id", t], ["MainConfigs";
+        for ([t, i] of this.YNa)(e ? i.filter(e) : i).length <= 0 || (void 0 === this.ywi?.get(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("Menu", 65, "未能获得主类型配置（MainType）", ["main type id", t], ["MainConfigs";
 this.ywi]) : n.push(t));
         return n.sort((e, t) =>
         {
@@ -402,14 +402,14 @@ this.ywi]) : n.push(t));
             i = (void 0 !== i && (e = i), MenuDefine_1.pcQualityLevelWeights[MathUtils_1.MathUtils.Clamp(e, 0, MenuDefine_1.pcQualityLevelWeights.length - 1)]);
             n = .25 * i;
             a = 60 + t * n;
-            return Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 92, "负载条评估", ["deviceWeight", i], ["deltaScore", t], ["scaleFactor", n], ["finalLoad", a]), a
+            return Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 93, "负载条评估", ["deviceWeight", i], ["deltaScore", t], ["scaleFactor", n], ["finalLoad", a]), a
         }
         return 0
     }
     GetGameQualityLoadInfo()
     {
         var e = this.GetLoadPercentage();
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 40, "图像配置负载信息", ["DeviceScore", GameSettingsDeviceRender_1.GameSettingsDeviceRender.DeviceScore], ["LoadPercentage", e]), 80 < (e = MathUtils_1.MathUtils.Clamp(e, 0, 100)) ?
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 41, "图像配置负载信息", ["DeviceScore", GameSettingsDeviceRender_1.GameSettingsDeviceRender.DeviceScore], ["LoadPercentage", e]), 80 < (e = MathUtils_1.MathUtils.Clamp(e, 0, 100)) ?
         {
             Desc: MenuDefine_1.SEETING_LOAD_OVER,
             Percentage: e,

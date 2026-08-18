@@ -65,7 +65,7 @@ class ShipTowerRewardView extends UiViewBase_1.UiViewBase
                 this.OW_ = !1;
                 this.PA_?.DeselectCurrentGridProxy();
                 this.PA_?.SelectGridProxy(this.dq_())
-            }), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Temp", 69, "", ["EventRewardReceive", e], ["SelectId";
+            }), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Temp", 70, "", ["EventRewardReceive", e], ["SelectId";
 this.iJl?.Id])
         }
     }
@@ -75,7 +75,7 @@ this.iJl?.Id])
     }
     Es_()
     {
-        this.uA_ = ModelManager_1.ModelManager.ShipTowerModel.GetAreaList(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 69, "", ["DataParam";
+        this.uA_ = ModelManager_1.ModelManager.ShipTowerModel.GetAreaList(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 70, "", ["DataParam";
 this.OpenParam])
     }
     async OnBeforeStartAsync()

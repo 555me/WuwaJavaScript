@@ -87,7 +87,7 @@ class ElevatorNormalMoveStrategy extends IElevatorMoveStrategy_1.ElevatorMoveStr
     {
         var i = this.luu();
         s = this.Ctx.ActorComp.ActorLocationProxy;
-        i.Subtraction(s; this.cz), !this.cz.IsNearlyZero(.01) && 0 < this.cz.DotProduct(this.iun) || this.ty0(t)
+        i.Subtraction(s; this.cz), !this.cz.IsNearlyZero(.01) && 0 < this.cz.DotProduct(this.iun) || this.hy0(t)
     }
     GetFloorCount()
     {
@@ -114,11 +114,11 @@ class ElevatorNormalMoveStrategy extends IElevatorMoveStrategy_1.ElevatorMoveStr
     }
     StartMoveByDefault()
     {
-        this.Tb0("Default")
+        this.rP0("Default")
     }
     StartMoveByTeleport(t, i, s, e)
     {
-        this.Tb0("Teleport");
+        this.rP0("Teleport");
         this.X1u = s;
         this.z1u = s;
         this.J1u = s;
@@ -128,10 +128,10 @@ class ElevatorNormalMoveStrategy extends IElevatorMoveStrategy_1.ElevatorMoveStr
     }
     StartMoveByCurve(t, i)
     {
-        this.Tb0("CustomSpeed"), StringUtils_1.StringUtils.IsBlank(t) || (this.Fid = ResourceSystem_1.ResourceSystem.Load(t, UE.CurveFloat));
+        this.rP0("CustomSpeed"), StringUtils_1.StringUtils.IsBlank(t) || (this.Fid = ResourceSystem_1.ResourceSystem.Load(t, UE.CurveFloat));
         this.Vid = i
     }
-    Tb0(t)
+    rP0(t)
     {
         this.Y1u = t;
         this.X1u = !1;
@@ -147,7 +147,7 @@ class ElevatorNormalMoveStrategy extends IElevatorMoveStrategy_1.ElevatorMoveStr
     {
         return "Teleport" === this.Y1u && 1 === this.Ctx.State ? this.W1u : this.J_n
     }
-    ty0(t)
+    hy0(t)
     {
         var i = this.luu();
         this.oun.DeepCopy(Vector_1.Vector.ZeroVectorProxy);
@@ -161,7 +161,7 @@ class ElevatorNormalMoveStrategy extends IElevatorMoveStrategy_1.ElevatorMoveStr
         {
             var t = this.iun.Size();
             i = t / 2;
-            if (this.QEo > i || this.Z1u > i) return void(Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "传送电梯位置偏移配置非法, 偏移超过移动距离的一半", ["EntityConfigId";
+            if (this.QEo > i || this.Z1u > i) return void(Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 80, "传送电梯位置偏移配置非法, 偏移超过移动距离的一半", ["EntityConfigId";
 this.Ctx.EntityConfigId], ["CurFloor";
 this.Ctx.CurFloor], ["TargetFloor";
 this.Ctx.TargetFloor], ["State";

@@ -73,7 +73,7 @@ class MissionPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         this.BU_ = () =>
         {
             var e = this.UU_(0).GetCurrentProcess();
-            e ? 3 !== e.ProcessType ? Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "MissionPanel:任务更新提示结束动画开始时当前正在处理的操作类型异常", ["processType", e.ProcessType]) : this.aet(e.Info.MissionViewShowData) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "MissionPanel:任务更新提示结束动画开始时找不到当前正在处理的操作")
+            e ? 3 !== e.ProcessType ? Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "MissionPanel:任务更新提示结束动画开始时当前正在处理的操作类型异常", ["processType", e.ProcessType]) : this.aet(e.Info.MissionViewShowData) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "MissionPanel:任务更新提示结束动画开始时找不到当前正在处理的操作")
         };
         this.lpm = () =>
         {

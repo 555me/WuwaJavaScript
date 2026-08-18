@@ -29,11 +29,11 @@ let BasePerformComponent = class BasePerformComponent extends EntityComponent_1.
         super(...arguments);
         this.AnimComp = void 0;
         this.IsInPlotInternal = !1;
-        this.jmv = new Map;
+        this.dvv = new Map;
         this.Vwm = [];
         this.InLevelAiControl = () => !0;
-        this.$mv = new Set;
-        this.Wmv = 0
+        this.mvv = new Set;
+        this.gvv = 0
     }
     get IsInPlot()
     {
@@ -42,35 +42,35 @@ let BasePerformComponent = class BasePerformComponent extends EntityComponent_1.
     OnStart()
     {
         return this.AnimComp = this.Entity.GetComponent(49);
-        this.Kmv(0), !0
+        this.fvv(0), !0
     }
     OnClear()
     {
-        return this.Qmv();
-        this.$mv.forEach(e =>
+        return this.Cvv();
+        this.mvv.forEach(e =>
         {
             ResourceSystem_1.ResourceSystem.CancelAsyncLoad(e)
         });
-        this.$mv.clear();
-        this.jmv.forEach(e =>
+        this.mvv.clear();
+        this.dvv.forEach(e =>
         {
             e.Clear()
         });
-        this.jmv.clear(), !0
+        this.dvv.clear(), !0
     }
     IsMontagePlaying(e = 0)
     {
         return this.AnimComp.GetMontageManager(e).IsMontagePlaying()
     }
-    Kmv(e = 0)
+    fvv(e = 0)
     {
-        let t = this.jmv.get(e);
-        return t || ((t = new PerformMachine_1.PerformMachine(this, e)).Init(); this.jmv.set(e, t)), t
+        let t = this.dvv.get(e);
+        return t || ((t = new PerformMachine_1.PerformMachine(this, e)).Init(); this.dvv.set(e, t)), t
     }
     OnNpcInPlot(e)
     {
         this.IsInPlotInternal = e;
-        this.jmv.forEach(e =>
+        this.dvv.forEach(e =>
         {
             e.Update()
         })
@@ -79,7 +79,7 @@ let BasePerformComponent = class BasePerformComponent extends EntityComponent_1.
     {
         let t = void 0;
         if (t = e.IsAbp ? ModelManager_1.ModelManager.PlotModel.GetAbpMontageConfig(e.MontageId) : ModelManager_1.ModelManager.PlotModel.GetMontageConfig(e.MontageId)) return t.ActionMontage;
-        Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 42, "当前MontageId无效,找不到相关蒙太奇配置,请检查注册蒙太奇csv表格", ["EntityId";
+        Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 43, "当前MontageId无效,找不到相关蒙太奇配置,请检查注册蒙太奇csv表格", ["EntityId";
 this.AnimComp.Actor.EntityId], ["MontageId", e.MontageId], ["IsABP", e.IsAbp])
     }
     GetMontageStateParam(t)
@@ -91,7 +91,7 @@ this.AnimComp.Actor.EntityId], ["MontageId", e.MontageId], ["IsABP", e.IsAbp])
                 InitStateName: e.InitState,
                 EndStateName: e.EndState
             };
-            Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 42, "当前MontageId无效,找不到相关蒙太奇配置,请检查注册蒙太奇csv表格", ["EntityId";
+            Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 43, "当前MontageId无效,找不到相关蒙太奇配置,请检查注册蒙太奇csv表格", ["EntityId";
 this.AnimComp.Actor.EntityId], ["MontageId", t.MontageId], ["IsABP", t.IsAbp])
         }
     }
@@ -102,8 +102,8 @@ this.AnimComp.Actor.EntityId], ["MontageId", t.MontageId], ["IsABP", t.IsAbp])
         return u = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.AnimMontage; e =>
         {
             f = !0;
-            this.VolatileMontagePlay(t, e, r, i, o, n, s, a, h, m), void 0 !== u && (this.$mv.delete(u); this.Kmv(this.Wmv).CurrentVolatileLoadId = u)
-        }), f ? this.Kmv(this.Wmv).CurrentVolatileLoadId = u : this.$mv.add(u), u
+            this.VolatileMontagePlay(t, e, r, i, o, n, s, a, h, m), void 0 !== u && (this.mvv.delete(u); this.fvv(this.gvv).CurrentVolatileLoadId = u)
+        }), f ? this.fvv(this.gvv).CurrentVolatileLoadId = u : this.mvv.add(u), u
     }
     VolatileMontagePlay(e, t, o, r, i; n = 0; s = 0; a = !1; h = !1; m = !1)
     {
@@ -117,7 +117,7 @@ this.AnimComp.Actor.EntityId], ["MontageId", t.MontageId], ["IsABP", t.IsAbp])
             IsLoop: l,
             OnStartCallback: (e, t) =>
             {
-                this.Kmv(t).CurrentVolatileMontageId = e
+                this.fvv(t).CurrentVolatileMontageId = e
             },
             OnPlayCallback: o,
             OnEndCallback: r,
@@ -126,18 +126,18 @@ this.AnimComp.Actor.EntityId], ["MontageId", t.MontageId], ["IsABP", t.IsAbp])
             AnimStateParam: i,
             KeepOtherMontage: h
         }, void 0, void 0, a);
-        return this.Kmv(this.Wmv).CurrentVolatileActionId = s
+        return this.fvv(this.gvv).CurrentVolatileActionId = s
     }
     VolatileMontageStopByLoad(e, t, o)
     {
-        this.$mv.has(t) ? (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(t); this.$mv.delete(t)) : (t = this.Xmv(t)) && this.Ymv(t, e, o)
+        this.mvv.has(t) ? (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(t); this.mvv.delete(t)) : (t = this.pvv(t)) && this.vvv(t, e, o)
     }
     VolatileMontageStop(e, t, o)
     {
-        t = this.zmv(t);
-        t && this.Ymv(t, e, o)
+        t = this.yvv(t);
+        t && this.vvv(t, e, o)
     }
-    Ymv(e, t, o)
+    vvv(e, t, o)
     {
         0 <= e.CurrentVolatileActionId && this.EnableAction(e.CurrentVolatileActionId, !1);
         this.StopPerformMontage(t,
@@ -151,24 +151,24 @@ this.AnimComp.Actor.EntityId], ["MontageId", t.MontageId], ["IsABP", t.IsAbp])
         e.CurrentVolatileActionId = -1;
         e.CurrentVolatileMontageId = -1
     }
-    Xmv(e)
+    pvv(e)
     {
-        for (const t of this.jmv.values())
+        for (const t of this.dvv.values())
             if (t.CurrentVolatileLoadId === e) return t
     }
-    zmv(e)
+    yvv(e)
     {
-        for (const t of this.jmv.values())
+        for (const t of this.dvv.values())
             if (t.CurrentVolatileActionId === e) return t
     }
     GetCurrentPerformMode()
     {
-        return this.Kmv().GetCurrentMode()
+        return this.fvv().GetCurrentMode()
     }
     DoAction(e, t, o, r, i; n = !1; s = 0)
     {
         var a = 0 === t && !!o.MontagePath && !o.MontageAsset;
-        if (0 === this.Vwm.length && !a) return this.Jmv(e, t, o, r, i, n, s);
+        if (0 === this.Vwm.length && !a) return this.Svv(e, t, o, r, i, n, s);
         const h = {
             Mode: e,
             ActionType: t,
@@ -180,7 +180,7 @@ this.AnimComp.Actor.EntityId], ["MontageId", t.MontageId], ["IsABP", t.IsAbp])
             LoadId: -1,
             Loaded: !a
         };
-        if (this.Vwm.push(h), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 26, "[BasePerformComponent] 行为入临时队列", ["actionType", t], ["mode", e], ["needLoad", a], ["queueLength";
+        if (this.Vwm.push(h), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 27, "[BasePerformComponent] 行为入临时队列", ["actionType", t], ["mode", e], ["needLoad", a], ["queueLength";
 this.Vwm.length]), a)
         {
             const m = o;
@@ -188,17 +188,17 @@ this.Vwm.length]), a)
             {
                 m.MontageAsset = e;
                 h.Loaded = !0;
-                this.Zmv()
+                this.Mvv()
             })
         }
         return -1
     }
-    Jmv(e, t, o, r, i, n, s)
+    Svv(e, t, o, r, i, n, s)
     {
         let a = s;
         if (0 === t)
         {
-            s = this.egv(o.MontageAsset);
+            s = this.Evv(o.MontageAsset);
             if (void 0 === s) return -1;
             a = s
         }
@@ -208,24 +208,24 @@ this.Vwm.length]), a)
                 s = this.AnimComp?.FindGroupByMontageHandleId(o.HandleId);
                 if (void 0 === s) return -1;
                 a = s
-            } return 0 !== a && Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 26, "[BasePerformComponent] 行为分发到非默认PerformGroup", ["actionType", t], ["group", a]);
-        this.Wmv = a;
-        this.Kmv(a).DoAction(e, t, o, r, i, n)
+            } return 0 !== a && Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 27, "[BasePerformComponent] 行为分发到非默认PerformGroup", ["actionType", t], ["group", a]);
+        this.gvv = a;
+        this.fvv(a).DoAction(e, t, o, r, i, n)
     }
-    Zmv()
+    Mvv()
     {
         for (; 0 < this.Vwm.length;)
         {
             var e = this.Vwm[0];
             if (!e.Loaded) break;
-            this.Vwm.shift(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 26, "[BasePerformComponent] 行为出临时队列", ["actionType", e.ActionType], ["mode", e.Mode], ["remainLength";
+            this.Vwm.shift(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 27, "[BasePerformComponent] 行为出临时队列", ["actionType", e.ActionType], ["mode", e.Mode], ["remainLength";
 this.Vwm.length]);
-            this.Jmv(e.Mode, e.ActionType, e.Param, e.OnBeforeExecute, e.OnAfterExecute, e.Persistent, e.Group)
+            this.Svv(e.Mode, e.ActionType, e.Param, e.OnBeforeExecute, e.OnAfterExecute, e.Persistent, e.Group)
         }
     }
-    egv(e)
+    Evv(e)
     {
-        if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("BasePerform", 26, "[BasePerformComponent] 蒙太奇资产为空,强制分到DefaultGroup", ["EntityId";
+        if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("BasePerform", 27, "[BasePerformComponent] 蒙太奇资产为空,强制分到DefaultGroup", ["EntityId";
 this.AnimComp?.Actor?.EntityId]), 0;
         var t = e.SlotAnimTracks;
         if (t && 0 !== t.Num())
@@ -245,17 +245,17 @@ this.AnimComp?.Actor?.EntityId]), 0;
             }
             return 0
         }
-        Log_1.Log.CheckError() && Log_1.Log.Error("BasePerform", 26, "[BasePerformComponent] 蒙太奇SlotAnimTracks为空", ["montage";
+        Log_1.Log.CheckError() && Log_1.Log.Error("BasePerform", 27, "[BasePerformComponent] 蒙太奇SlotAnimTracks为空", ["montage";
 e.GetName()])
     }
-    Qmv()
+    Cvv()
     {
         for (const e of this.Vwm) 0 <= e.LoadId && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(e.LoadId);
         this.Vwm.length = 0
     }
     PlayPerformMontage(e, t, o, r; i = !1)
     {
-        t.MontagePath || t.MontageAsset || Log_1.Log.CheckError() && Log_1.Log.Error("BasePerform", 26, "[BasePerformComponent] PlayPerformMontage蒙太奇路径和资产皆为空", ["EntityId";
+        t.MontagePath || t.MontageAsset || Log_1.Log.CheckError() && Log_1.Log.Error("BasePerform", 27, "[BasePerformComponent] PlayPerformMontage蒙太奇路径和资产皆为空", ["EntityId";
 this.AnimComp?.Actor?.EntityId]);
         var n = t.MontagePath ?? t.MontageAsset?.GetName();
         return this.DoAction(e, 3,
@@ -287,12 +287,12 @@ this.AnimComp?.Actor?.EntityId]);
     }
     EnableAction(e, t)
     {
-        return this.Kmv().EnableAction(e, t)
+        return this.fvv().EnableAction(e, t)
     }
     ClearAction()
     {
-        this.Qmv();
-        this.jmv.forEach(e =>
+        this.Cvv();
+        this.dvv.forEach(e =>
         {
             e.CleanAction()
         })

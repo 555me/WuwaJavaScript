@@ -85,7 +85,7 @@ class SpringManorMainHudPanel extends BattleChildViewPanel_1.BattleChildViewPane
             t ? (e = MathUtils_1.MathUtils.Clamp((e - t.AtmosphereNeed) / t.AtmosphereNext, 0, 1); this.kOg = UE.LTweenBPLibrary.FloatTo(this.RootActor, (0, puerts_1.toManualReleaseDelegate)(this.qOg), 0, e); this.kOg.OnCompleteCallBack.Bind(() =>
             {
                 this.GOg()
-            })) : Log_1.Log.CheckError() && Log_1.Log.Error("SpringManor", 90, "获取不到等级配置！" + i)
+            })) : Log_1.Log.CheckError() && Log_1.Log.Error("SpringManor", 91, "获取不到等级配置！" + i)
         };
         this.ppg = () =>
         {
@@ -267,7 +267,7 @@ this.N4g]]
     NOg()
     {
         var e, i, t;
-        this.wOg && (i = (t = ModelManager_1.ModelManager.SpringManorModel).ActivityData.GetAtmosphere(); e = t.GetNextLevel(); t = t.GetLevelNeedExp(e); this.RefreshAtmosphereProgressText(this.wOg.OldLevel, i, t); e = this.wOg.OldLevel, (i = ConfigManager_1.ConfigManager.SpringManorConfig.GetLevelConfigById(e)) ? (t = MathUtils_1.MathUtils.Clamp((this.wOg.OldAtmosphere - i.AtmosphereNeed) / i.AtmosphereNext, 0, 1); this.kOg = UE.LTweenBPLibrary.FloatTo(this.RootActor, (0, puerts_1.toManualReleaseDelegate)(this.qOg), t, 1); this.kOg.OnCompleteCallBack.Bind(this.OOg)) : Log_1.Log.CheckError() && Log_1.Log.Error("SpringManor", 90, "获取不到等级配置！" + e))
+        this.wOg && (i = (t = ModelManager_1.ModelManager.SpringManorModel).ActivityData.GetAtmosphere(); e = t.GetNextLevel(); t = t.GetLevelNeedExp(e); this.RefreshAtmosphereProgressText(this.wOg.OldLevel, i, t); e = this.wOg.OldLevel, (i = ConfigManager_1.ConfigManager.SpringManorConfig.GetLevelConfigById(e)) ? (t = MathUtils_1.MathUtils.Clamp((this.wOg.OldAtmosphere - i.AtmosphereNeed) / i.AtmosphereNext, 0, 1); this.kOg = UE.LTweenBPLibrary.FloatTo(this.RootActor, (0, puerts_1.toManualReleaseDelegate)(this.qOg), t, 1); this.kOg.OnCompleteCallBack.Bind(this.OOg)) : Log_1.Log.CheckError() && Log_1.Log.Error("SpringManor", 91, "获取不到等级配置！" + e))
     }
     FOg(e)
     {
@@ -285,7 +285,7 @@ this.N4g]]
         this.kOg && this.GOg();
         var e, i, t;
         s = ModelManager_1.ModelManager.SpringManorModel.GetAtmosphereStageUpParam();
-        s ? (this.wOg = s; this.NOg()) : (e = (s = ModelManager_1.ModelManager.SpringManorModel).GetAtmosphereLevel(); i = s.ActivityData.GetAtmosphere(); t = s.GetNextLevel(); t = s.GetLevelNeedExp(t); s = s.GetAtmosphereLevelStage(e); this.RefreshPassBg(s); this.RefreshAtmosphereProgressText(e, i, t), (s = ConfigManager_1.ConfigManager.SpringManorConfig?.GetLevelConfigById(e)) ? (t = MathUtils_1.MathUtils.Clamp((i - s.AtmosphereNeed) / s.AtmosphereNext, 0, 1); this.BOg?.SetValue(t)) : Log_1.Log.CheckError() && Log_1.Log.Error("SpringManor", 90, "获取不到等级配置！" + e))
+        s ? (this.wOg = s; this.NOg()) : (e = (s = ModelManager_1.ModelManager.SpringManorModel).GetAtmosphereLevel(); i = s.ActivityData.GetAtmosphere(); t = s.GetNextLevel(); t = s.GetLevelNeedExp(t); s = s.GetAtmosphereLevelStage(e); this.RefreshPassBg(s); this.RefreshAtmosphereProgressText(e, i, t), (s = ConfigManager_1.ConfigManager.SpringManorConfig?.GetLevelConfigById(e)) ? (t = MathUtils_1.MathUtils.Clamp((i - s.AtmosphereNeed) / s.AtmosphereNext, 0, 1); this.BOg?.SetValue(t)) : Log_1.Log.CheckError() && Log_1.Log.Error("SpringManor", 91, "获取不到等级配置！" + e))
     }
     RefreshPassBg(e)
     {

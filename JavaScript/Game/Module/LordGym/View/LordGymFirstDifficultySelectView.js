@@ -21,7 +21,7 @@ class LordGymFirstDifficultySelectView extends LordGymDifficultySelectView_1.Lor
     }
     OnStart()
     {
-        this.Ucv()
+        this.JCv()
     }
     async OnHandlePostLoadSceneAsync(e)
     {
@@ -31,7 +31,7 @@ class LordGymFirstDifficultySelectView extends LordGymDifficultySelectView_1.Lor
     {
         return e && ModelManager_1.ModelManager.LordGymModel.ExitLordGymFirstBossScene(), Promise.resolve()
     }
-    Ucv()
+    JCv()
     {
         this.UiBehaviourHomeBtn?.AddExtraAsyncCallback(async () =>
         {

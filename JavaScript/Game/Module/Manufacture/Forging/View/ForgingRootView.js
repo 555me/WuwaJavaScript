@@ -217,7 +217,7 @@ this.sOt]]
         this.vNt.SetActive(!1);
         this.ILi = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(1); this.GetLoopScrollViewComponent(1).TemplateGrid; this.cHe), ForgingController_1.ForgingController.RegisterCurrentInteractionEntity(), CommonManager_1.CommonManager.SetCurrentSystem(2);
         ModelManager_1.ModelManager.ForgingModel.CurrentForgingViewType = 0;
-        ModelManager_1.ModelManager.ForgingModel.CurrentInteractCreatureDataLongId = ModelManager_1.ModelManager.InteractionModel.InteractCreatureDataLongId, void 0 === ModelManager_1.ModelManager.InteractionModel.CurrentInteractEntityId && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Forging", 64, "[LevelEventOpenSystem] 打开合成界面时找不到交互对象，直接关闭界面"); this.CloseMe())
+        ModelManager_1.ModelManager.ForgingModel.CurrentInteractCreatureDataLongId = ModelManager_1.ModelManager.InteractionModel.InteractCreatureDataLongId, void 0 === ModelManager_1.ModelManager.InteractionModel.CurrentInteractEntityId && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Forging", 65, "[LevelEventOpenSystem] 打开合成界面时找不到交互对象，直接关闭界面"); this.CloseMe())
     }
     OnBeforeShow()
     {
@@ -367,7 +367,7 @@ this.yGt, t] = this.xGt(t); this.EGt.RefreshByData(t, () =>
     GetGuideUiItemAndUiItemForShowEx(e)
     {
         var t;
-        if (this.ILi?.DataInited) return t = Number(e[0]), (t = this.ILi.GetGridByDisplayIndex(t)) ? [t, t] : void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 53, "印造界面聚焦引导的额外参数配置错误", ["configParams", e]))
+        if (this.ILi?.DataInited) return t = Number(e[0]), (t = this.ILi.GetGridByDisplayIndex(t)) ? [t, t] : void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 54, "印造界面聚焦引导的额外参数配置错误", ["configParams", e]))
     }
     pLi()
     {

@@ -62,13 +62,13 @@ class WorldController extends ControllerBase_1.ControllerBase
     {
         var e;
         return ModelManager_1.ModelManager.WorldModel.CurrentSchedulerDelta = MAX_DELTA, GameBudgetInterfaceController_1.GameBudgetInterfaceController.IsOpen && (e = GameSettingsDeviceRender_1.GameSettingsDeviceRender.FrameRate, GameBudgetInterfaceController_1.GameBudgetInterfaceController.SetMaximumFrameRate(e));
-        PerformanceController_1.PerformanceController.IsOpenCatchWorldEntity = !Info_1.Info.IsBuildShipping, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SettingFrameRateChanged; this.zfi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam; this.Bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveOnlineWorld; this.Mze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangePerformanceLimitMode; this.Zfi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart; this.bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete; this.Ilt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye), Net_1.Net.Register(17058, WorldController.RBn), TickSystem_1.TickSystem.Add(this.k1r.bind(this), "WorldController", 2), TickSystem_1.TickSystem.Add(this.Bbl.bind(this), "WorldController", 5, !0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wo.ParallelOffset 1");
+        PerformanceController_1.PerformanceController.IsOpenCatchWorldEntity = !Info_1.Info.IsBuildShipping, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SettingFrameRateChanged; this.zfi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateSceneTeam; this.Bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLeaveOnlineWorld; this.Mze), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangePerformanceLimitMode; this.Zfi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart; this.bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportComplete; this.Ilt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye), Net_1.Net.Register(17307, WorldController.RBn), TickSystem_1.TickSystem.Add(this.k1r.bind(this), "WorldController", 2), TickSystem_1.TickSystem.Add(this.Bbl.bind(this), "WorldController", 5, !0), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wo.ParallelOffset 1");
         this.qpr = TimerSystem_1.GameplayTimerSystem.Forever(this.Gpr, 18e5, 1, void 0, "WorldController.OnInit.MemoryGcCheck", !1);
         this.LTl = TimerSystem_1.GameplayTimerSystem.Forever(this.RTl, 5e3), !0
     }
     static OnClear()
     {
-        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SettingFrameRateChanged; this.zfi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam; this.Bpr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveOnlineWorld; this.Mze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangePerformanceLimitMode; this.Zfi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart; this.bpr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete; this.Ilt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), Net_1.Net.UnRegister(17058);
+        return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SettingFrameRateChanged; this.zfi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam; this.Bpr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLeaveOnlineWorld; this.Mze), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangePerformanceLimitMode; this.Zfi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart; this.bpr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete; this.Ilt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), Net_1.Net.UnRegister(17307);
         ModelManager_1.ModelManager.WorldModel.ControlPlayerLastLocation = void 0;
         this.LTl && (TimerSystem_1.GameplayTimerSystem.Remove(this.LTl); this.LTl = void 0), !0
     }
@@ -85,16 +85,16 @@ class WorldController extends ControllerBase_1.ControllerBase
     static ManuallyGarbageCollection(e)
     {
         var t;
-        0 === this.mea && (this.mea = 1, Platform_1.Platform.IsAndroidPlatform()) && (t = UE.KuroStaticLibrary.GetDeviceCPU()).includes("SDM660") && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 30, "Disable ManuallyGarbageCollection", ["cpu", t]); this.mea = 2);
-        1 === this.mea && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 24, "ManuallyGarbageCollection", ["Reason: ", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TestManuallyGarbageCollection); t = cpp_1.KuroTime.GetMilliseconds64(), global.memoryPressureNotification(0 === e ? 1 : 2); e = cpp_1.KuroTime.GetMilliseconds64() - t, PerfSight_1.PerfSight.IsEnable) && cpp_1.FKuroPerfSightHelper.PostValueFloat1("CustomPerformance", "ManuallyGarbageCollection", e)
+        0 === this.mea && (this.mea = 1, Platform_1.Platform.IsAndroidPlatform()) && (t = UE.KuroStaticLibrary.GetDeviceCPU()).includes("SDM660") && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 31, "Disable ManuallyGarbageCollection", ["cpu", t]); this.mea = 2);
+        1 === this.mea && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 25, "ManuallyGarbageCollection", ["Reason: ", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TestManuallyGarbageCollection); t = cpp_1.KuroTime.GetMilliseconds64(), global.memoryPressureNotification(0 === e ? 1 : 2); e = cpp_1.KuroTime.GetMilliseconds64() - t, PerfSight_1.PerfSight.IsEnable) && cpp_1.FKuroPerfSightHelper.PostValueFloat1("CustomPerformance", "ManuallyGarbageCollection", e)
     }
     static ManuallyClearStreamingPool()
     {
-        1 === Info_1.Info.PlatformType && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 36, "ManuallyClearStreamingPool In IOS"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streaming.PoolSize " + IOS_STREAMING_POOL_SIZE_IN_LOADING), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streaming.PoolSizeForMeshes " + IOS_STREAMING_POOL_SIZE_FOR_MESHES_IN_LOADING)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnManuallyClearStreamingPool)
+        1 === Info_1.Info.PlatformType && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 37, "ManuallyClearStreamingPool In IOS"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streaming.PoolSize " + IOS_STREAMING_POOL_SIZE_IN_LOADING), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streaming.PoolSizeForMeshes " + IOS_STREAMING_POOL_SIZE_FOR_MESHES_IN_LOADING)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnManuallyClearStreamingPool)
     }
     static ManuallyResetStreamingPool()
     {
-        1 === Info_1.Info.PlatformType && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 36, "ManuallyResetStreamingPool In IOS"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streaming.PoolSize " + IOS_STREAMING_POOL_SIZE), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streaming.PoolSizeForMeshes " + IOS_STREAMING_POOL_SIZE_FOR_MESHES)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnManuallyResetStreamingPool)
+        1 === Info_1.Info.PlatformType && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 37, "ManuallyResetStreamingPool In IOS"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streaming.PoolSize " + IOS_STREAMING_POOL_SIZE), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Streaming.PoolSizeForMeshes " + IOS_STREAMING_POOL_SIZE_FOR_MESHES)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnManuallyResetStreamingPool)
     }
     static k1r()
     {
@@ -286,7 +286,7 @@ n.GetName()]))
         {
             var i = FNameUtil_1.FNameUtil.GetDynamicFName(ModelManager_1.ModelManager.WorldModel.CurEnvironmentInfo.DataLayerType);
             l = FNameUtil_1.FNameUtil.GetDynamicFName(ModelManager_1.ModelManager.WorldModel.CurEnvironmentInfo.SubDataLayerType);
-            switch (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEncloseSpaceTypeChange, o), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 60, "[WorldController]Streaming:体素参数", ["DataLayer", i], ["SubDatalayer", l]), o)
+            switch (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEncloseSpaceTypeChange, o), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 61, "[WorldController]Streaming:体素参数", ["DataLayer", i], ["SubDatalayer", l]), o)
             {
                 case 5:
                     return this.ChangeCaveOrRoomDatalayer(e, i, l, !0), UE.KuroRenderingRuntimeBPPluginBPLibrary.SetIsUsingInCaveOrIndoorShadow(e, !0, WorldModel_1.MOBILE_CSM_DISTANCE_INCAVE, WorldModel_1.MOBILE_CSM_DISTANCE_OUTCAVE), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnOverlapEncloseSpace, !0), cpp_1.FKuroGameBudgetAllocatorInterface.SetGlobalCavernMode(2), r ? Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 7, "[WorldController]Streaming:进入封闭空间[传送]") : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 7, "[WorldController]Streaming:非传送下,无过渡区域进入封闭空间", ["Location", t]); this.RequestToNearestTeleport()), i;
@@ -335,9 +335,9 @@ n.GetName()]))
     }
     static RequestToNearestTeleport()
     {
-        Net_1.Net.Call(16437, Protocol_1.Aki.Protocol.ECs.create(); e =>
+        Net_1.Net.Call(15466, Protocol_1.Aki.Protocol.ECs.create(); e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26433)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21402)
         })
     }
     static GetEntitiesInRangeWithLocation(t, r, o, i, e)
@@ -394,18 +394,18 @@ n.GetName()]))
     static async StartWorldOriginInUiMode()
     {
         const e = new CustomPromise_1.CustomPromise;
-        this.C8l ? (Log_1.Log.CheckError() && Log_1.Log.Error("World", 38, "IsWorldOriginInUiMode 开关不成对"); e.SetResult()) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 38, "StartWorldOriginInUiMode"); this.qbl.DeepCopy(this.Gbl); this.kbl("UI Disable", Vector_1.Vector.ZeroVector); this.C8l = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWorldOriginInUiMode, !0); this.X5_ = 0; this.Y5_ = TimerSystem_1.GameplayTimerSystem.Forever(() =>
+        this.C8l ? (Log_1.Log.CheckError() && Log_1.Log.Error("World", 39, "IsWorldOriginInUiMode 开关不成对"); e.SetResult()) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 39, "StartWorldOriginInUiMode"); this.qbl.DeepCopy(this.Gbl); this.kbl("UI Disable", Vector_1.Vector.ZeroVector); this.C8l = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWorldOriginInUiMode, !0); this.X5_ = 0; this.Y5_ = TimerSystem_1.GameplayTimerSystem.Forever(() =>
         {
-            this.z5_() ? this.Y5_ && (TimerSystem_1.GameplayTimerSystem.Remove(this.Y5_); this.Y5_ = void 0; e.SetResult()) : (this.X5_++; this.X5_ > this.J5_ && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 38, "StartWorldOriginInUiMode 超过循环次数"); this.Y5_) && (TimerSystem_1.GameplayTimerSystem.Remove(this.Y5_); this.Y5_ = void 0; e.SetResult()))
+            this.z5_() ? this.Y5_ && (TimerSystem_1.GameplayTimerSystem.Remove(this.Y5_); this.Y5_ = void 0; e.SetResult()) : (this.X5_++; this.X5_ > this.J5_ && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 39, "StartWorldOriginInUiMode 超过循环次数"); this.Y5_) && (TimerSystem_1.GameplayTimerSystem.Remove(this.Y5_); this.Y5_ = void 0; e.SetResult()))
         }, 50)), await e.Promise
     }
     static async EndWorldOriginInUiMode()
     {
         const e = new CustomPromise_1.CustomPromise;
-        this.C8l ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 38, "EnableWorldOriginByUi"); this.kbl("UI Enable"; this.qbl); this.X5_ = 0; this.Y5_ = TimerSystem_1.GameplayTimerSystem.Forever(() =>
+        this.C8l ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 39, "EnableWorldOriginByUi"); this.kbl("UI Enable"; this.qbl); this.X5_ = 0; this.Y5_ = TimerSystem_1.GameplayTimerSystem.Forever(() =>
         {
-            this.z5_() ? (this.C8l = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWorldOriginInUiMode, !1); this.Y5_ && (TimerSystem_1.GameplayTimerSystem.Remove(this.Y5_); this.Y5_ = void 0; e.SetResult())) : (this.X5_++; this.X5_ > this.J5_ && (this.C8l = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWorldOriginInUiMode, !1), Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 38, "StartWorldOriginInUiMode 超过循环次数"); this.Y5_) && (TimerSystem_1.GameplayTimerSystem.Remove(this.Y5_); this.Y5_ = void 0; e.SetResult()))
-        }, 50)) : (Log_1.Log.CheckError() && Log_1.Log.Error("World", 38, "EnableWorldOriginByUi 开关不成对"); e.SetResult()), await e.Promise
+            this.z5_() ? (this.C8l = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWorldOriginInUiMode, !1); this.Y5_ && (TimerSystem_1.GameplayTimerSystem.Remove(this.Y5_); this.Y5_ = void 0; e.SetResult())) : (this.X5_++; this.X5_ > this.J5_ && (this.C8l = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWorldOriginInUiMode, !1), Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 39, "StartWorldOriginInUiMode 超过循环次数"); this.Y5_) && (TimerSystem_1.GameplayTimerSystem.Remove(this.Y5_); this.Y5_ = void 0; e.SetResult()))
+        }, 50)) : (Log_1.Log.CheckError() && Log_1.Log.Error("World", 39, "EnableWorldOriginByUi 开关不成对"); e.SetResult()), await e.Promise
     }
     static GetIsWorldOriginInUiMode()
     {
@@ -413,19 +413,19 @@ n.GetName()]))
     }
     static StartWorldOriginInLoadingMode(e)
     {
-        this.g8l ? Log_1.Log.CheckError() && Log_1.Log.Error("World", 38, "IsWorldOriginInLoadingMode 开关不成对") : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 38, "StartWorldOriginInLoadingMode", ["reason", e]); this.g8l = !0)
+        this.g8l ? Log_1.Log.CheckError() && Log_1.Log.Error("World", 39, "IsWorldOriginInLoadingMode 开关不成对") : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 39, "StartWorldOriginInLoadingMode", ["reason", e]); this.g8l = !0)
     }
     static EndWorldOriginInLoadingMode(e, t)
     {
-        this.g8l ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 38, "EndWorldOriginInLoadingMode", ["reason", e]); this.C8l ? (this.qbl.DeepCopy(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 38, "EndWorldOriginInLoadingMode,UI模式优先级更高，忽略本次偏移行为,延迟到UI模式结束后执行", ["reason", e])) : this.kbl(e, t); this.g8l = !1) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 38, "IsWorldOriginInLoadingMode 开关不成对")
+        this.g8l ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 39, "EndWorldOriginInLoadingMode", ["reason", e]); this.C8l ? (this.qbl.DeepCopy(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 39, "EndWorldOriginInLoadingMode,UI模式优先级更高，忽略本次偏移行为,延迟到UI模式结束后执行", ["reason", e])) : this.kbl(e, t); this.g8l = !1) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 39, "IsWorldOriginInLoadingMode 开关不成对")
     }
     static SetEnableWorldOriginTickCheck(e, t)
     {
-        this.EnableWorldOriginTickCheck === t ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 38, "SetEnableWorldOriginTickCheck 调用不成对") : (this.EnableWorldOriginTickCheck = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 38, "SetEnableWorldOriginTickCheck", ["reason", e]))
+        this.EnableWorldOriginTickCheck === t ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 39, "SetEnableWorldOriginTickCheck 调用不成对") : (this.EnableWorldOriginTickCheck = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 39, "SetEnableWorldOriginTickCheck", ["reason", e]))
     }
     static SetEnableWorldOrigin(e)
     {
-        this.EnableWorldOrigin = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 38, "EnableWorldOrigin", ["EnableWorldOrigin", e])
+        this.EnableWorldOrigin = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 39, "EnableWorldOrigin", ["EnableWorldOrigin", e])
     }
     static FixWorldOriginTickCheck(e)
     {
@@ -440,9 +440,9 @@ n.GetName()]))
         if (GlobalData_1.GlobalData.World)
         {
             if (UE.KuroRenderingRuntimeBPPluginBPLibrary.IsWorldOriginFinish(GlobalData_1.GlobalData.World)) return !0;
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 38, "IsWorldOriginFinish false")
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 39, "IsWorldOriginFinish false")
         }
-        else Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 38, "IsWorldOriginFinish false No World");
+        else Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 39, "IsWorldOriginFinish false No World");
         return !1
     }
     static f8l()
@@ -456,7 +456,7 @@ n.GetName()]))
     static SetEnableZAxisOffset(e, t)
     {
         var r;
-        this.kHg !== e && (r = Global_1.Global.BaseCharacter?.D_K2_GetActorLocation()) && (this.kHg = e; this.kbl(t, r), Log_1.Log.CheckInfo()) && Log_1.Log.Info("World", 61, "SetEnableZAxisOffset", ["enable", e], ["reason", t])
+        this.kHg !== e && (r = Global_1.Global.BaseCharacter?.D_K2_GetActorLocation()) && (this.kHg = e; this.kbl(t, r), Log_1.Log.CheckInfo()) && Log_1.Log.Info("World", 62, "SetEnableZAxisOffset", ["enable", e], ["reason", t])
     }
     static kbl(e, t)
     {
@@ -468,10 +468,10 @@ n.GetName()]))
         this.Gbl.X = r.X;
         this.Gbl.Y = r.Y;
         this.Gbl.Z = r.Z;
-        this.EnableWorldOrigin ? (UE.KuroRenderingRuntimeBPPluginBPLibrary.SetWorldOrigin(GlobalData_1.GlobalData.World, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 38, "SetWorldOrigin", ["Origin", r], ["reason", e]), TimerSystem_1.GameplayTimerSystem.Next(() =>
+        this.EnableWorldOrigin ? (UE.KuroRenderingRuntimeBPPluginBPLibrary.SetWorldOrigin(GlobalData_1.GlobalData.World, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 39, "SetWorldOrigin", ["Origin", r], ["reason", e]), TimerSystem_1.GameplayTimerSystem.Next(() =>
         {
             UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Shadow.ForceUpdateCSMOnce 1")
-        })) : Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 38, "SetWorldOriginIgnore")
+        })) : Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 39, "SetWorldOriginIgnore")
     }
     static ToWorldRelativeLocation(e, t)
     {

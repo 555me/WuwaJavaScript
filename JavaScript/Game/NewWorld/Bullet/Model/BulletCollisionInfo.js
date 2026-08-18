@@ -82,12 +82,27 @@ class BulletCollisionInfo
         this.IgnoreChannels = new Set;
         this.IgnoreQueries = new Set;
         this.DamageId = 0;
+        this.yNv = new Map;
+        this.SNv = !1;
         this.BeHitEffect = FNameUtil_1.FNameUtil.NONE;
         this.WeaknessBeHitEffect = FNameUtil_1.FNameUtil.NONE
     }
     get CollisionTransform()
     {
         return this.CollisionComponent ? this.CollisionComponent.D_K2_GetComponentToWorld() : MathUtils_1.MathUtils.DefaultTransformDouble
+    }
+    RecordPreResolvedDamageId(t, i)
+    {
+        this.yNv.set(t, i)
+    }
+    SetDamageIdByOriginal(t)
+    {
+        var i = this.yNv.get(t);
+        void 0 !== i ? (this.DamageId = i; this.SNv = !0) : (this.DamageId = t; this.SNv = !1)
+    }
+    get IsCurrentDamageIdPreResolved()
+    {
+        return this.SNv
     }
     AddHitActorData(t, i)
     {
@@ -172,7 +187,10 @@ class BulletCollisionInfo
         this.UpdateTraceLine = void 0, BulletTraceElementPool_1.BulletTraceElementPool.RecycleTraceSphereElement(this.ObstaclesTraceElement);
         this.ObstaclesTraceElement = void 0;
         this.IgnoreChannels.clear();
-        this.IgnoreQueries.clear()
+        this.IgnoreQueries.clear();
+        this.DamageId = 0;
+        this.yNv.clear();
+        this.SNv = !1
     }
 }
 exports.BulletCollisionInfo = BulletCollisionInfo;

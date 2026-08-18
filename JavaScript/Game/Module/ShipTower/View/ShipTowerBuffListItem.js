@@ -39,14 +39,14 @@ class ShipTowerBuffListItem extends GridProxyAbstract_1.GridProxyAbstract
     async RefreshAsync(t)
     {
         this.fGt = t, await this.s4e?.RefreshByDataAsync(this.fGt?.BuffList, !0);
-        this.GetText(0).ShowTextNew(this.fGt.Title), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 69; this.constructor.name, ["RefreshAsync";
+        this.GetText(0).ShowTextNew(this.fGt.Title), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70; this.constructor.name, ["RefreshAsync";
 this.fGt])
     }
     Refresh(t)
     {
         this.fGt = t;
         this.s4e?.RefreshByData(this.fGt?.BuffList, void 0, !0);
-        this.GetText(0).ShowTextNew(this.fGt.Title), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 69; this.constructor.name, ["Refresh";
+        this.GetText(0).ShowTextNew(this.fGt.Title), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70; this.constructor.name, ["Refresh";
 this.fGt])
     }
     UpdateBuffInfo()

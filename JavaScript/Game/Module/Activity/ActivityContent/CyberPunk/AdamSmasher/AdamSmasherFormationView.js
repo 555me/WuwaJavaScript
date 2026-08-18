@@ -35,18 +35,18 @@ class AdamSmasherFormationView extends UiViewBase_1.UiViewBase
     {
         super(...arguments);
         this.lqe = void 0;
-        this.eHp = void 0;
-        this.tHp = void 0;
-        this.iHp = void 0;
+        this.nHp = void 0;
+        this.sHp = void 0;
+        this.aHp = void 0;
         this.DynamicRoleGroupLayout = void 0;
-        this.rHp = void 0;
-        this.oHp = [];
-        this.nHp = [];
-        this.sHp = [];
-        this.g_0 = new Set;
+        this.hHp = void 0;
+        this.lHp = [];
+        this._Hp = [];
+        this.uHp = [];
+        this.M_0 = new Set;
         this.xOe = 0;
         this.NLu = void 0;
-        this.aHp = e =>
+        this.cHp = e =>
         {
             var t = ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap;
             i = new Array;
@@ -58,7 +58,7 @@ class AdamSmasherFormationView extends UiViewBase_1.UiViewBase
         {
             var e = new AdamFormationRoleContainer;
             return e.RefreshRole = this.iFu;
-            e.RecommendedRoleIdSet = this.g_0, e
+            e.RecommendedRoleIdSet = this.M_0, e
         };
         this.iFu = e =>
         {
@@ -66,7 +66,7 @@ class AdamSmasherFormationView extends UiViewBase_1.UiViewBase
             this.rFu();
             this.Svt()
         };
-        this.hHp = () =>
+        this.dHp = () =>
         {
             var e = new WeeklyRogueRolePosItem_1.WeeklyRogueRolePosItem;
             return e.OnBtnClickFunc = this.nFu, e
@@ -93,7 +93,7 @@ class AdamSmasherFormationView extends UiViewBase_1.UiViewBase
         this.xJu = () =>
         {
             var e = this.VLu();
-            0 === e.length ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("NoRole") : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 99, "[AdamSmasherFormation] 提交编队开始挑战"), UiLayer_1.UiLayer.SetShowMaskLayer("AdamSmasherFormationView.StartChallenge", !0), AdamSmasherController_1.AdamSmasherController.RequestStartChallenge(this.xOe, e).finally(() =>
+            0 === e.length ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("NoRole") : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 100, "[AdamSmasherFormation] 提交编队开始挑战"), UiLayer_1.UiLayer.SetShowMaskLayer("AdamSmasherFormationView.StartChallenge", !0), AdamSmasherController_1.AdamSmasherController.RequestStartChallenge(this.xOe, e).finally(() =>
             {
                 UiLayer_1.UiLayer.SetShowMaskLayer("AdamSmasherFormationView.StartChallenge", !1)
             }))
@@ -104,7 +104,7 @@ class AdamSmasherFormationView extends UiViewBase_1.UiViewBase
             {
                 var e = this.NLu.GetDataId();
                 t = this.VLu();
-                const i = this.sHp.map(e => e.GetDataId());
+                const i = this.uHp.map(e => e.GetDataId());
                 r = t.filter(e => i.includes(e));
                 t = {
                     AgentType: 0,
@@ -118,7 +118,7 @@ class AdamSmasherFormationView extends UiViewBase_1.UiViewBase
         };
         this.fFo = () =>
         {
-            ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(this.lHp())
+            ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(this.mHp())
         };
         this.I5t = () =>
         {
@@ -140,19 +140,19 @@ class AdamSmasherFormationView extends UiViewBase_1.UiViewBase
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem;
         this.lqe.SetCloseCallBack(this.I5t);
         this.lqe.SetHelpCallBack(this.fFo), e.push(this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()));
-        this.eHp = new ButtonItem_1.ButtonItem, e.push(this.eHp.CreateThenShowByActorAsync(this.GetItem(9).GetOwner()));
-        this.eHp.SetFunction(this.jLu);
-        this.tHp = new ButtonItem_1.ButtonItem, e.push(this.tHp.CreateThenShowByActorAsync(this.GetItem(10).GetOwner()));
-        this.tHp.SetFunction(this.xJu);
-        this.iHp = new FilterSortEntrance_1.FilterSortEntrance(this.GetItem(3); this.aHp), e.push(this.sFu());
-        this.rHp = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(7); this.hHp);
+        this.nHp = new ButtonItem_1.ButtonItem, e.push(this.nHp.CreateThenShowByActorAsync(this.GetItem(9).GetOwner()));
+        this.nHp.SetFunction(this.jLu);
+        this.sHp = new ButtonItem_1.ButtonItem, e.push(this.sHp.CreateThenShowByActorAsync(this.GetItem(10).GetOwner()));
+        this.sHp.SetFunction(this.xJu);
+        this.aHp = new FilterSortEntrance_1.FilterSortEntrance(this.GetItem(3); this.cHp), e.push(this.sFu());
+        this.hHp = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(7); this.dHp);
         this.rFu(), await Promise.all(e);
         this.lqe.SetHelpBtnActive(!0)
     }
     OnStart()
     {
-        this.iHp.UpdateData(4; this.oHp);
-        this.aHp(this.oHp);
+        this.aHp.UpdateData(4; this.lHp);
+        this.cHp(this.lHp);
         this.DynamicRoleGroupLayout.LateScrollTo(0);
         this.IG_();
         this.Svt()
@@ -168,25 +168,25 @@ class AdamSmasherFormationView extends UiViewBase_1.UiViewBase
     OnBeforeDestroy()
     {
         ModelManager_1.ModelManager.RoleSelectModel.ClearData();
-        this.iHp?.Destroy();
-        this.iHp = void 0
+        this.aHp?.Destroy();
+        this.aHp = void 0
     }
     async sFu()
     {
         ModelManager_1.ModelManager.RoleSelectModel.ClearData();
-        this.g_0 = new Set(AdamSmasherController_1.AdamSmasherController.GetUpRoleIds(this.xOe));
-        this.sHp = [...ModelManager_1.ModelManager.RoleModel.GetRoleList()];
-        this.nHp.length = 0;
+        this.M_0 = new Set(AdamSmasherController_1.AdamSmasherController.GetUpRoleIds(this.xOe));
+        this.uHp = [...ModelManager_1.ModelManager.RoleModel.GetRoleList()];
+        this._Hp.length = 0;
         for (const t of AdamSmasherController_1.AdamSmasherController.GetTrialRoleIds(this.xOe))
         {
             var e = ConfigManager_1.ConfigManager.TrialRoleConfig?.GetTrialRoleConfig(t);
-            e && (e = new(RoleUtils_1.RoleUtils.IsSpecialTrialRole(e.Id) ? RoleSpecialRobotData_1.RoleSpecialRobotData : RoleRobotData_1.RoleRobotData)(e.Id); this.nHp.push(e))
+            e && (e = new(RoleUtils_1.RoleUtils.IsSpecialTrialRole(e.Id) ? RoleSpecialRobotData_1.RoleSpecialRobotData : RoleRobotData_1.RoleRobotData)(e.Id); this._Hp.push(e))
         }
-        this.oHp = [...this.nHp, ...this.sHp];
+        this.lHp = [...this._Hp, ...this.uHp];
         this.DynamicRoleGroupLayout = new DynScrollView_1.DynamicScrollView(this.GetUIDynScrollViewComponent(1); this.GetItem(2), new AdamFormationRoleSizeItem; this.tFu), await this.DynamicRoleGroupLayout.Init();
         this.GetUIDynScrollViewComponent(1).IsNavigateScrollFixedValue = !0
     }
-    eFu(e = this.oHp)
+    eFu(e = this.lHp)
     {
         var t = [];
         i = this.aFu(e, !0);
@@ -229,8 +229,8 @@ class AdamSmasherFormationView extends UiViewBase_1.UiViewBase
         {
             if (e.GetLevelData().GetLevel() === t.GetLevelData().GetLevel())
             {
-                var i = this.g_0.has(e.GetDataId()) ? 1 : 0;
-                r = this.g_0.has(t.GetDataId()) ? 1 : 0;
+                var i = this.M_0.has(e.GetDataId()) ? 1 : 0;
+                r = this.M_0.has(t.GetDataId()) ? 1 : 0;
                 if (i != r) return r - i
             }
             return (o.get(e) ?? 0) - (o.get(t) ?? 0)
@@ -256,19 +256,19 @@ class AdamSmasherFormationView extends UiViewBase_1.UiViewBase
             var r = {};
             t.has(e) && (r.Data = t.get(e); r.IsRecommend = !1), i.push(r)
         }
-        this.rHp.RefreshByData(i)
+        this.hHp.RefreshByData(i)
     }
     Svt()
     {
         var e = 0 < ModelManager_1.ModelManager.RoleSelectModel.RoleIndexMap.size;
-        this.tHp?.SetEnableClick(e)
+        this.sHp?.SetEnableClick(e)
     }
     IG_()
     {
         var e = ConfigManager_1.ConfigManager.CyberPunkConfig?.GetStageConfig(this.xOe);
         e && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "AdamChallenge_Level", e.Level), 0 < e.BuffNum.length ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e.BuffDesc, ...e.BuffNum) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e.BuffDesc))
     }
-    lHp()
+    mHp()
     {
         return 0
     }

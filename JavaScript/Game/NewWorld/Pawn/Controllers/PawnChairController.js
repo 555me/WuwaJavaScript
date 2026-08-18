@@ -86,7 +86,7 @@ class PawnChairController extends SubEntityInteractLogicController
             t = (0, puerts_1.$ref)(void 0);
             e = (this.mrr.Owner.GetAttachedActors(t), (0, puerts_1.$unref)(t));
             o = e.Num();
-            0 === o && Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 50, "[PawnChairController.IgnoreChairActorsCollision] 场景交互物体未加载完全", ["itemPbDataId";
+            0 === o && Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 51, "[PawnChairController.IgnoreChairActorsCollision] 场景交互物体未加载完全", ["itemPbDataId";
 this.CreatureDataComp.GetPbDataId()], ["OwnerPbDataId";
 this.mrr.CreatureData.GetPbDataId()]);
             for (let t = 0; t < o;

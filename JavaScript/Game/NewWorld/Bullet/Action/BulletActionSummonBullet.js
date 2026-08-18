@@ -41,22 +41,21 @@ class BulletActionSummonBullet extends BulletActionBase_1.BulletActionBase
                 var r = i[t];
                 if ((!(0 < r.Num) || this.ChildInfo.HaveSummonedBulletNumber[t] < r.Num) && 0 !== Number(r.RowName))
                 {
-                    !s && e.ParentImpactPoint && e.ParentLastPosition && (o = BulletPool_1.BulletPool.CreateVector(); h = BulletPool_1.BulletPool.CreateVector(), o.FromUeVector(e.ParentImpactPoint), o.SubtractionEqual(e.ParentLastPosition), h.FromUeVector(this.BulletInfo.MoveInfo.BulletSpeedDir), h.Normalize(); u = o.DotProduct(h), h.Multiply(u, o), e.ParentLastPosition.Addition(o, h), (s = this.BulletInfo.ActorComponent.ActorTransform).SetLocation(h.ToUeVector()), BulletPool_1.BulletPool.RecycleVector(h), BulletPool_1.BulletPool.RecycleVector(o));
+                    !s && e.ParentImpactPoint && e.ParentLastPosition && (o = BulletPool_1.BulletPool.CreateVector(); u = BulletPool_1.BulletPool.CreateVector(), o.FromUeVector(e.ParentImpactPoint), o.SubtractionEqual(e.ParentLastPosition), u.FromUeVector(this.BulletInfo.MoveInfo.BulletSpeedDir), u.Normalize(); h = o.DotProduct(u), u.Multiply(h, o), e.ParentLastPosition.Addition(o, u), (s = this.BulletInfo.ActorComponent.ActorTransform).SetLocation(u.ToUeVector()), BulletPool_1.BulletPool.RecycleVector(u), BulletPool_1.BulletPool.RecycleVector(o));
                     this.ChildInfo.HaveSummonedBulletNumber[t]++;
-                    var o, h;
-                    u = BulletController_1.BulletController.CreateBulletCustomTarget(this.BulletInfo.Attacker, r.RowName.toString(), s ?? this.BulletInfo.ActorComponent.ActorTransform,
+                    var o, u;
+                    h = BulletController_1.BulletController.CreateBulletCustomTarget(this.BulletInfo.Attacker, r.RowName.toString(), s ?? this.BulletInfo.ActorComponent.ActorTransform,
                     {
                         SkillId: this.BulletInfo.BulletInitParams.SkillId,
                         SkillContextId: this.BulletInfo.BulletInitParams.SkillContextId,
                         ParentVictimId: e.Victim?.Id,
                         ParentTargetId: this.BulletInfo.Target?.Id,
                         ParentId: this.BulletInfo.Entity.Id,
-                        DtType: this.BulletInfo.BulletInitParams.DtType,
                         CreateOnAuthority: e.CreateOnAuthority,
                         BattleContext: this.BulletInfo.BulletInitParams.BattleContext,
                         ParentIds: void 0
                     }; this.BulletInfo.ContextId);
-                    if (u) BulletUtil_1.BulletUtil.ProcessHandOverEffectToSon(this.BulletInfo, u);
+                    if (h) BulletUtil_1.BulletUtil.ProcessHandOverEffectToSon(this.BulletInfo, h);
                     else if (r.BreakOnFail) return
                 }
             }
@@ -79,7 +78,6 @@ class BulletActionSummonBullet extends BulletActionBase_1.BulletActionBase
                     ParentVictimId: e.Victim?.Id,
                     ParentTargetId: this.BulletInfo.Target?.Id,
                     ParentId: this.BulletInfo.Entity.Id,
-                    DtType: this.BulletInfo.BulletInitParams.DtType,
                     CreateOnAuthority: e.CreateOnAuthority,
                     BattleContext: this.BulletInfo.BulletInitParams.BattleContext,
                     ParentIds: void 0

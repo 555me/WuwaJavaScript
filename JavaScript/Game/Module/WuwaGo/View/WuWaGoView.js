@@ -27,115 +27,115 @@ class WuWaGoView extends UiTickViewBase_1.UiTickViewBase
     {
         super(...arguments);
         this.lqe = void 0;
-        this.aW0 = [];
-        this.hW0 = 0;
-        this.lW0 = void 0;
-        this._W0 = Vector_1.Vector.Create();
-        this.zvv = !1;
-        this.Jvv = Vector2D_1.Vector2D.Create(0, 0);
-        this.uW0 = !1;
-        this.cW0 = 0;
-        this.dW0 = 0;
-        this.mW0 = 0;
-        this.gW0 = 0;
-        this.yCv = 0;
-        this.SCv = 0;
-        this.MCv = !1;
-        this.urv = !1;
-        this.Lrv = !1;
-        this.wrv = !1;
-        this.ECv = !1;
+        this.XW0 = [];
+        this.YW0 = 0;
+        this.zW0 = void 0;
+        this.JW0 = Vector_1.Vector.Create();
+        this.vbv = !1;
+        this.ybv = Vector2D_1.Vector2D.Create(0, 0);
+        this.ZW0 = !1;
+        this.eK0 = 0;
+        this.tK0 = 0;
+        this.iK0 = 0;
+        this.rK0 = 0;
+        this.kEv = 0;
+        this.GEv = 0;
+        this.qEv = !1;
+        this.Frv = !1;
+        this.iov = !1;
+        this.rov = !1;
+        this.OEv = !1;
         this.lqt = () =>
         {
-            this.CW0()
+            this.nK0()
         };
-        this.vW0 = t =>
+        this.aK0 = t =>
         {
-            this.ICv(t);
+            this.FEv(t);
             this.UiViewSequence?.PlaySequence(t ? "Icon_In_1" : "Icon_Out_1", !0)
         };
-        this.SW0 = t =>
+        this.lK0 = t =>
         {
-            this.Lrv = t;
-            this.brv();
-            this.Prv()
+            this.iov = t;
+            this.oov();
+            this.nov()
         };
-        this.rBv = t =>
+        this.Biy = t =>
         {
-            this.brv()
+            this.oov()
         };
-        this.EW0 = t =>
+        this.uK0 = t =>
         {
-            this.wrv = t;
-            this.Arv()
+            this.rov = t;
+            this.sov()
         };
-        this.Urv = t =>
+        this.aov = t =>
         {
-            this.urv = t;
-            this.brv();
-            this.Arv();
-            this.gDv();
-            this.oBv();
-            this.Prv()
+            this.Frv = t;
+            this.oov();
+            this.sov();
+            this.OWv();
+            this.kiy();
+            this.nov()
         };
-        this.tBv = (t, e) =>
+        this.Diy = (t, e) =>
         {
-            this.Arv();
-            this.oBv();
-            this.brv()
+            this.sov();
+            this.kiy();
+            this.oov()
         };
-        this.fDv = () =>
+        this.FWv = () =>
         {
             ControllerHolder_1.ControllerHolder.WuWaGoController.RequestInterruptPlayTipCinematic()
         };
         this.Hmp = (t, e) =>
         {
-            this.TW0(t, e)
+            this.dK0(t, e)
         };
         this.XOa = (t, e) =>
         {
             var i = Global_1.Global.CharacterController;
-            i && (i = i.GetCursorPosition()) && (0 === e ? (this.zvv = !0; this.Jvv.Set(i.X, i.Y)) : this.zvv && (this.zvv = !1; this.Zvv(i)))
+            i && (i = i.GetCursorPosition()) && (0 === e ? (this.vbv = !0; this.ybv.Set(i.X, i.Y)) : this.vbv && (this.vbv = !1; this.Sbv(i)))
         };
         this.Eqt = (t, e) =>
         {
             switch (e.TouchType)
             {
                 case 0:
-                    this.lW0 = e.TouchId;
-                    this._W0.Set(e.TouchPosition.X, e.TouchPosition.Y, 0);
+                    this.zW0 = e.TouchId;
+                    this.JW0.Set(e.TouchPosition.X, e.TouchPosition.Y, 0);
                     break;
                 case 1:
-                    this.lW0 === e.TouchId && (this.RW0(e.TouchPosition); this.lW0 = void 0)
+                    this.zW0 === e.TouchId && (this.mK0(e.TouchPosition); this.zW0 = void 0)
             }
         };
-        this.TCv = (t, e) =>
+        this.NEv = (t, e) =>
         {
-            if (t === InputMappingsDefine_1.axisMappings.UiMoveForward) this.yCv = e;
+            if (t === InputMappingsDefine_1.axisMappings.UiMoveForward) this.kEv = e;
             else
             {
                 if (t !== InputMappingsDefine_1.axisMappings.UiMoveRight) return;
-                this.SCv = e
+                this.GEv = e
             }
-            this.RCv()
+            this.VEv()
         };
-        this.UW0 = () =>
+        this.yK0 = () =>
         {
-            this.LCv()
+            this.HEv()
         };
         this.$jm = () =>
         {
             this.GetItem(13)?.SetUIActive(!0)
         };
-        this.xW0 = () =>
+        this.MK0 = () =>
         {
-            this.wCv(async () => ControllerHolder_1.ControllerHolder.WuWaGoController.RollbackToLastStepAsync())
+            this.jEv(async () => ControllerHolder_1.ControllerHolder.WuWaGoController.RollbackToLastStepAsync())
         };
-        this.bCv = () =>
+        this.$Ev = () =>
         {
-            this.wCv(async () => ControllerHolder_1.ControllerHolder.WuWaGoController.RollbackToSavePointAsync())
+            this.jEv(async () => ControllerHolder_1.ControllerHolder.WuWaGoController.RollbackToSavePointAsync())
         };
-        this.BW0 = () =>
+        this.EK0 = () =>
         {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWuWaGoUserUseInteraction)
         }
@@ -144,30 +144,30 @@ class WuWaGoView extends UiTickViewBase_1.UiTickViewBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIHorizontalLayout], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIButtonComponent], [7, UE.UISprite], [8, UE.UIText], [9, UE.UIText], [10, UE.UIButtonComponent], [11, UE.UIText], [12, UE.UIButtonComponent], [13, UE.UIItem], [14, UE.UIItem], [15, UE.UIButtonComponent]];
         this.BtnBindInfo = [[6;
-this.UW0], [10;
-this.xW0], [12;
-this.BW0], [15;
-this.fDv]]
+this.yK0], [10;
+this.MK0], [12;
+this.EK0], [15;
+this.FWv]]
     }
     async OnBeforeStartAsync()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoUserRequestRollbackToSavePoint; this.bCv), await this.U3e();
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoUserRequestRollbackToSavePoint; this.$Ev), await this.U3e();
         this.GetItem(4)?.SetUIActive(!1);
         this.GetItem(13)?.SetUIActive(!1);
         var t = WuWaGoGlobal_1.WuWaGoGlobal.Setting;
-        t && (this.mW0 = t.HoverMinPixel; this.gW0 = t.SwipeMinPixelDistance);
-        this.ICv(!1);
-        this.Drv();
-        this.brv();
-        this.Prv();
-        this.Arv();
-        this.gDv();
-        this.GW0();
+        t && (this.iK0 = t.HoverMinPixel; this.rK0 = t.SwipeMinPixelDistance);
+        this.FEv(!1);
+        this.hov();
+        this.oov();
+        this.nov();
+        this.sov();
+        this.OWv();
+        this.TK0();
         this.UiViewSequence?.AddSequenceStartEvent("Talk_In"; this.$jm)
     }
     OnBeforeDestroy()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoUserRequestRollbackToSavePoint; this.bCv), super.OnBeforeDestroy()
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoUserRequestRollbackToSavePoint; this.$Ev), super.OnBeforeDestroy()
     }
     async U3e()
     {
@@ -175,169 +175,169 @@ this.fDv]]
     }
     OnAfterShow()
     {
-        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.AddBattleUiCommonChildVisibleReason(3), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(8, 19, !1, !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActiveBattleView)
+        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.AddBattleUiCommonChildVisibleReason(3), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(8, 19, !1, !0, WuWaGoView.mpy), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActiveBattleView)
     }
     OnAfterHide()
     {
-        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveBattleUiCommonChildVisibleReason(3), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(8, 19, !0, !0)
+        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveBattleUiCommonChildVisibleReason(3), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(8, 19, !0, !0, WuWaGoView.mpy)
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange; this.lqt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoInteractionAvailable; this.vW0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoPlayTipAvailable; this.SW0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoMainControlInputAcceptingChanged; this.rBv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoProgressUpdate; this.Hmp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoRollbackAvailable; this.EW0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoCinematicPlayingChanged; this.Urv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoDamageBatchStateChanged; this.tBv);
-        this.CW0();
-        this.Arv();
-        this.oBv()
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange; this.lqt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoInteractionAvailable; this.aK0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoPlayTipAvailable; this.lK0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoMainControlInputAcceptingChanged; this.Biy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoProgressUpdate; this.Hmp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoRollbackAvailable; this.uK0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoCinematicPlayingChanged; this.aov), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoDamageBatchStateChanged; this.Diy);
+        this.nK0();
+        this.sov();
+        this.kiy()
     }
     OnRemoveEventListener()
     {
-        this.qW0(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange; this.lqt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoInteractionAvailable; this.vW0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoPlayTipAvailable; this.SW0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoMainControlInputAcceptingChanged; this.rBv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoProgressUpdate; this.Hmp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoRollbackAvailable; this.EW0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoCinematicPlayingChanged; this.Urv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoDamageBatchStateChanged; this.tBv)
+        this.RK0(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange; this.lqt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoInteractionAvailable; this.aK0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoPlayTipAvailable; this.lK0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoMainControlInputAcceptingChanged; this.Biy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoProgressUpdate; this.Hmp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoRollbackAvailable; this.uK0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoCinematicPlayingChanged; this.aov), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoDamageBatchStateChanged; this.Diy)
     }
-    ICv(t)
+    FEv(t)
     {
         this.GetButton(12)?.RootUIComp.SetUIActive(t)
     }
-    brv()
+    oov()
     {
-        this.GetButton(6)?.SetSelfInteractive(this.Lrv && ControllerHolder_1.ControllerHolder.WuWaGoController.CanUsePlayTip())
+        this.GetButton(6)?.SetSelfInteractive(this.iov && ControllerHolder_1.ControllerHolder.WuWaGoController.CanUsePlayTip())
     }
-    Arv()
+    sov()
     {
-        this.GetButton(10)?.SetSelfInteractive(!this.urv && !this.nBv() && this.wrv)
+        this.GetButton(10)?.SetSelfInteractive(!this.Frv && !this.Giy() && this.rov)
     }
-    nBv()
+    Giy()
     {
         return ControllerHolder_1.ControllerHolder.WuWaGoController.IsDamageBatchActive()
     }
-    oBv()
+    kiy()
     {
-        this.lqe?.SetCloseButtonInteractive(!this.urv && !this.nBv());
-        this.lqe?.SetRightTopButtonsVisible(!this.urv)
+        this.lqe?.SetCloseButtonInteractive(!this.Frv && !this.Giy());
+        this.lqe?.SetRightTopButtonsVisible(!this.Frv)
     }
-    gDv()
+    OWv()
     {
-        this.GetButton(15)?.RootUIComp.SetUIActive(this.urv)
+        this.GetButton(15)?.RootUIComp.SetUIActive(this.Frv)
     }
-    GW0()
+    TK0()
     {
         var t = ModelManager_1.ModelManager.WuWaGoModel?.GameData;
         t && (t = t.ProgressTotalGridCount; this.Hmp(0, t))
     }
-    async TW0(e, t)
+    async dK0(e, t)
     {
-        await this.OW0(t);
+        await this.LK0(t);
         this.GetText(2)?.SetText(e + "/" + t);
-        for (let t = 0; t < this.aW0.length; t++) this.aW0[t].SetActive(t < e)
+        for (let t = 0; t < this.XW0.length; t++) this.XW0[t].SetActive(t < e)
     }
-    async OW0(e)
+    async LK0(e)
     {
-        if (!(this.aW0.length >= e))
+        if (!(this.XW0.length >= e))
         {
             var i = this.GetItem(4);
             s = this.GetHorizontalLayout(3)?.RootUIComp;
             if (i && s)
             {
                 var n = [];
-                for (let t = this.aW0.length; t < e; t++)
+                for (let t = this.XW0.length; t < e; t++)
                 {
                     var h;
                     r = LguiUtil_1.LguiUtil.CopyItem(i, s);
-                    r && (h = new ProgressItem_1.ProgressItem; r.SetUIActive(!0), n.push(h.CreateThenShowByActorAsync(r.GetOwner())); this.aW0.push(h))
+                    r && (h = new ProgressItem_1.ProgressItem; r.SetUIActive(!0), n.push(h.CreateThenShowByActorAsync(r.GetOwner())); this.XW0.push(h))
                 }
                 await Promise.all(n)
             }
         }
     }
-    CW0()
+    nK0()
     {
         let t = 0;
-        if (Info_1.Info.IsInTouch() ? t = 2 : Info_1.Info.IsInGamepad() ? t = 3 : Info_1.Info.IsInKeyBoard() && (t = 1), t !== this.hW0) switch (this.qW0(); this.hW0 = t)
+        if (Info_1.Info.IsInTouch() ? t = 2 : Info_1.Info.IsInGamepad() ? t = 3 : Info_1.Info.IsInKeyBoard() && (t = 1), t !== this.YW0) switch (this.RK0(); this.YW0 = t)
         {
             case 1:
-                this.FW0();
+                this.wK0();
                 break;
             case 2:
-                this.NW0();
+                this.bK0();
                 break;
             case 3:
                 this.HHc()
         }
     }
-    qW0()
+    RK0()
     {
-        switch (this.hW0)
+        switch (this.YW0)
         {
             case 1:
-                this.VW0();
+                this.PK0();
                 break;
             case 2:
-                this.HW0();
+                this.AK0();
                 break;
             case 3:
                 this.$Hc()
         }
-        this.hW0 = 0;
-        this.lW0 = void 0;
-        this.zvv = !1;
-        this.uW0 = !1;
-        this.cW0 = 0;
-        this.dW0 = 0
+        this.YW0 = 0;
+        this.zW0 = void 0;
+        this.vbv = !1;
+        this.ZW0 = !1;
+        this.eK0 = 0;
+        this.tK0 = 0
     }
-    FW0()
+    wK0()
     {
         ControllerHolder_1.ControllerHolder.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.Ui左键点击; this.XOa)
     }
-    VW0()
+    PK0()
     {
         ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.Ui左键点击; this.XOa)
     }
-    NW0()
+    bK0()
     {
         ControllerHolder_1.ControllerHolder.InputDistributeController.BindTouches([InputMappingsDefine_1.touchIdMappings.Touch1]; this.Eqt)
     }
-    HW0()
+    AK0()
     {
         ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindTouches([InputMappingsDefine_1.touchIdMappings.Touch1]; this.Eqt)
     }
     HHc()
     {
-        ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiMoveForward; this.TCv), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiMoveRight; this.TCv)
+        ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiMoveForward; this.NEv), ControllerHolder_1.ControllerHolder.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiMoveRight; this.NEv)
     }
     $Hc()
     {
-        ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiMoveForward; this.TCv), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiMoveRight; this.TCv);
-        this.yCv = 0;
-        this.SCv = 0;
-        this.MCv = !1
+        ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiMoveForward; this.NEv), ControllerHolder_1.ControllerHolder.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiMoveRight; this.NEv);
+        this.kEv = 0;
+        this.GEv = 0;
+        this.qEv = !1
     }
     OnTick(t)
     {
         var e;
-        1 !== this.hW0 || !ModelManager_1.ModelManager.WuWaGoModel?.GameData?.MainControlRole?.IsAcceptingInput || !(e = (e = Global_1.Global.CharacterController) && e.GetCursorPosition()) || this.uW0 && Math.abs(e.X - this.cW0) + Math.abs(e.Y - this.dW0) < this.mW0 || (this.uW0 = !0; this.cW0 = e.X; this.dW0 = e.Y, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWuWaGoUserPreviewScreen, e.X, e.Y))
+        1 !== this.YW0 || !ModelManager_1.ModelManager.WuWaGoModel?.GameData?.MainControlRole?.IsAcceptingInput || !(e = (e = Global_1.Global.CharacterController) && e.GetCursorPosition()) || this.ZW0 && Math.abs(e.X - this.eK0) + Math.abs(e.Y - this.tK0) < this.iK0 || (this.ZW0 = !0; this.eK0 = e.X; this.tK0 = e.Y, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWuWaGoUserPreviewScreen, e.X, e.Y))
     }
-    Zvv(t)
+    Sbv(t)
     {
-        var e = t.X - this.Jvv.X;
-        i = t.Y - this.Jvv.Y;
-        Math.sqrt(e * e + i * i) >= this.gW0 ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWuWaGoUserPickDirection, e, i) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWuWaGoUserPickScreen, t.X, t.Y)
+        var e = t.X - this.ybv.X;
+        i = t.Y - this.ybv.Y;
+        Math.sqrt(e * e + i * i) >= this.rK0 ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWuWaGoUserPickDirection, e, i) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWuWaGoUserPickScreen, t.X, t.Y)
     }
-    RW0(t)
+    mK0(t)
     {
-        var e = t.X - this._W0.X;
-        i = t.Y - this._W0.Y;
-        Math.sqrt(e * e + i * i) >= this.gW0 ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWuWaGoUserPickDirection, e, i) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWuWaGoUserPickScreen, t.X, t.Y)
+        var e = t.X - this.JW0.X;
+        i = t.Y - this.JW0.Y;
+        Math.sqrt(e * e + i * i) >= this.rK0 ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWuWaGoUserPickDirection, e, i) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWuWaGoUserPickScreen, t.X, t.Y)
     }
-    RCv()
+    VEv()
     {
-        var t = this.yCv;
-        e = this.SCv;
+        var t = this.kEv;
+        e = this.GEv;
         i = Math.sqrt(t * t + e * e);
-        this.MCv ? i < WuWaGoView.PCv && (this.MCv = !1) : i < WuWaGoView.ACv || (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWuWaGoUserPickDirection, e, -t); this.MCv = !0)
+        this.qEv ? i < WuWaGoView.WEv && (this.qEv = !1) : i < WuWaGoView.KEv || (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWuWaGoUserPickDirection, e, -t); this.qEv = !0)
     }
-    async LCv()
+    async HEv()
     {
-        if (!this.ECv && ControllerHolder_1.ControllerHolder.WuWaGoController.CanUsePlayTip())
+        if (!this.OEv && ControllerHolder_1.ControllerHolder.WuWaGoController.CanUsePlayTip())
         {
-            this.ECv = !0;
+            this.OEv = !0;
             try
             {
                 await Promise.all([this.PlaySequenceAsync("Icon_Out_3", !0);
@@ -346,22 +346,22 @@ this.PlaySequenceAsync("Talk_Out", !0)])
             }
             finally
             {
-                this.ECv = !1
+                this.OEv = !1
             }
         }
     }
-    Prv()
+    nov()
     {
-        var t = this.urv || this.Lrv;
+        var t = this.Frv || this.iov;
         this.GetItem(5)?.SetUIActive(t)
     }
-    Drv()
+    hov()
     {
         var t;
         e = this.GetSprite(7);
         e && (t = 0 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? "SP_LaHaiLuoCubeMoveTipIconF" : "SP_LaHaiLuoCubeMoveTipIconM"; t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t); this.SetSpriteByPath(t, e, !1))
     }
-    async wCv(t)
+    async jEv(t)
     {
         var e = this.GetItem(14);
         e?.SetUIActive(!0);
@@ -372,7 +372,7 @@ this.PlaySequenceAsync("Talk_Out", !0)])
                 TimerSystem_1.GameplayTimerSystem.Delay(() =>
                 {
                     t()
-                }, WuWaGoView.UCv)
+                }, WuWaGoView.QEv)
             });
             await Promise.all([t(), i])
         }
@@ -381,7 +381,8 @@ this.PlaySequenceAsync("Talk_Out", !0)])
             e?.SetUIActive(!1)
         }
     }
-}(exports.WuWaGoView = WuWaGoView).UCv = 500;
-WuWaGoView.ACv = .3;
-WuWaGoView.PCv = .15;
+}(exports.WuWaGoView = WuWaGoView).QEv = 500;
+WuWaGoView.mpy = 1;
+WuWaGoView.KEv = .3;
+WuWaGoView.WEv = .15;
 //# sourceMappingURL=WuWaGoView.js.map

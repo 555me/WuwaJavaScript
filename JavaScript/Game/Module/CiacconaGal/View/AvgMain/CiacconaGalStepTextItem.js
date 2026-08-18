@@ -55,7 +55,7 @@ class CiacconaGalTextAnimHandler
     }
     pxc()
     {
-        Log_1.Log.CheckError() && Log_1.Log.Error("CiacconaGal", 74, "剧情步骤没有语音配置，使用默认速率播放", ["StepId";
+        Log_1.Log.CheckError() && Log_1.Log.Error("CiacconaGal", 75, "剧情步骤没有语音配置，使用默认速率播放", ["StepId";
 this.Pe.Id]);
         var i = this.Pe.TextAnimDefaultDuration;
         this.r1t = i;

@@ -140,7 +140,7 @@ this.UZc]]
         e ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e.Name), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), e.Desc, ...e.DescArgs ?? []); t = {
             MaxNumber: e.CanPurchaseNum,
             ValueChangeFunction: this.DZc
-        }; this.LZc.Init(t); this.LZc.SetUiActive(1 < e.CanPurchaseNum); this.GetItem(11).SetUIActive(!e.Disable); this.AZc.SetUiActive(!e.Disable); this.GetItem(9).SetUIActive(e.Disable); 2 === e.DisableReason ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(17), "TrapDefenseShopGoodsInventoryCountReachLimit") : 1 === e.DisableReason && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(17), "TrapDefenseShopGoodsSoldOut")) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 74, "刷新塔防商店时，商品信息不存在")
+        }; this.LZc.Init(t); this.LZc.SetUiActive(1 < e.CanPurchaseNum); this.GetItem(11).SetUIActive(!e.Disable); this.AZc.SetUiActive(!e.Disable); this.GetItem(9).SetUIActive(e.Disable); 2 === e.DisableReason ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(17), "TrapDefenseShopGoodsInventoryCountReachLimit") : 1 === e.DisableReason && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(17), "TrapDefenseShopGoodsSoldOut")) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefense", 75, "刷新塔防商店时，商品信息不存在")
     }
 }
 exports.TrapDefenseShopView = TrapDefenseShopView;

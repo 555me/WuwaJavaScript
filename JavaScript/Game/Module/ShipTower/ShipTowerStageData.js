@@ -180,6 +180,10 @@ class ShipTowerStageData
     {
         return ModelManager_1.ModelManager.ShipTowerModel.GetStageGradeResIdByScore(e; this.TargetScoreList; this.ScoreStageList)
     }
+    GetShareStageGradeResIdByScore(e)
+    {
+        return ModelManager_1.ModelManager.ShipTowerModel.GetShareStageGradeResIdByScore(e; this.TargetScoreList; this.ScoreStageList)
+    }
     GetPassUnlockBuffList()
     {
         return 0 < this.PassReward && 0 === this.cs_.length && ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(this.PassReward)?.DropPreview.forEach((e, t) =>
@@ -194,7 +198,7 @@ class ShipTowerStageData
     }
     UpdateCurSelectTeamIndex(e)
     {
-        this.CurSelectTeamIndex === e ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 78, "UpdateCurSelectTeamIndex", ["index", e]) : this.CurSelectTeamIndex = e
+        this.CurSelectTeamIndex === e ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 79, "UpdateCurSelectTeamIndex", ["index", e]) : this.CurSelectTeamIndex = e
     }
     UpdateOtherTeamRoleToModel(t)
     {

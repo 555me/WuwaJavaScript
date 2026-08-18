@@ -22,19 +22,19 @@ class InteractConfirmController
     {
         if (!t || !t.ConfirmBox) return 0;
         var o = this.GetAction(t.ConfirmBox.Type.Type);
-        if (!o) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 93, "[交互二次确认] 未注册的二次确认类型", ["二次确认类型", t.ConfirmBox.Type]), 0;
+        if (!o) return Log_1.Log.CheckError() && Log_1.Log.Error("Interaction", 94, "[交互二次确认] 未注册的二次确认类型", ["二次确认类型", t.ConfirmBox.Type]), 0;
         this.Mom && this.Mom[1].Cancel();
         var n = this.hJ++;
         t = LevelGeneralContextDefine_1.InteractSecondConfirmContext.Create(n, t);
         t = (t.ConfirmCallback = (t, o, n) =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 93, "[交互二次确认] 交互二次确认结束", ["Handle", t], ["结果", o]), InteractConfirmController.CheckHandleValid(t) && (e(t, o, n); this.Mom = void 0)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 94, "[交互二次确认] 交互二次确认结束", ["Handle", t], ["结果", o]), InteractConfirmController.CheckHandleValid(t) && (e(t, o, n); this.Mom = void 0)
         }, o.Execute(t));
         return t ? (this.Mom = [n, o], n) : 0
     }
     static CancelAction(t)
     {
-        this.Mom?.[0] === t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 93, "取消交互二次确认", ["Handle", t]); this.Mom[1].Cancel(); this.Mom = void 0)
+        this.Mom?.[0] === t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 94, "取消交互二次确认", ["Handle", t]); this.Mom[1].Cancel(); this.Mom = void 0)
     }
     static GetAction(t)
     {

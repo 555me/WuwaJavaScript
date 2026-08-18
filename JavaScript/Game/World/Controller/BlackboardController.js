@@ -20,16 +20,16 @@ class BlackboardController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return Net_1.Net.Register(18589, BlackboardController.g0r), Net_1.Net.Register(16649, BlackboardController.f0r), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveCreatureDataComponentCache; this.p0r), !0
+        return Net_1.Net.Register(20513, BlackboardController.g0r), Net_1.Net.Register(24453, BlackboardController.f0r), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveCreatureDataComponentCache; this.p0r), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(18589), Net_1.Net.UnRegister(16649), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveCreatureDataComponentCache; this.p0r), !0
+        return Net_1.Net.UnRegister(20513), Net_1.Net.UnRegister(24453), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveCreatureDataComponentCache; this.p0r), !0
     }
     static v0r(t)
     {
         var o = Protocol_1.Aki.Protocol.OJn.create();
-        o.C6n = t, Net_1.Net.Call(19849, o; t =>
+        o.C6n = t, Net_1.Net.Call(16313, o; t =>
         {})
     }
     static M0r(t, o)

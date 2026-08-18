@@ -17,6 +17,7 @@ class AchievementSmallItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         super(...arguments);
         this.iqe = void 0;
+        this.OnClickButtonCallback = void 0;
         this.rqe = e =>
         {
             e === this.iqe?.GetId() && this.Hqe(this.iqe)
@@ -24,7 +25,7 @@ class AchievementSmallItem extends GridProxyAbstract_1.GridProxyAbstract
         this.nqe = () =>
         {
             var e;
-            this.iqe && (e = ModelManager_1.ModelManager.AchievementModel.GetAchievementGroupData(this.iqe.GetGroupId()); e = ModelManager_1.ModelManager.AchievementModel.GetCategory(e.GetCategory()), AchievementController_1.AchievementController.OpenAchievementDetailView(e.GetId(); this.iqe.GetGroupId(); this.iqe.GetId()))
+            this.iqe && (e = ModelManager_1.ModelManager.AchievementModel.GetAchievementGroupData(this.iqe.GetGroupId()); e = ModelManager_1.ModelManager.AchievementModel.GetCategory(e.GetCategory()); this.OnClickButtonCallback?.(this.GridIndex), AchievementController_1.AchievementController.OpenAchievementDetailView(e.GetId(); this.iqe.GetGroupId(); this.iqe.GetId()))
         }
     }
     OnRegisterComponent()

@@ -56,14 +56,14 @@ class BindBuffToTeam extends ExtraEffectBase_1.BuffEffect
     {
         super(...arguments);
         this.jQo = [];
-        this.Jq0 = [];
+        this.tG0 = [];
         this.aFl = "BindBuffToTeam";
         this.qie = "BindBuffToTeam";
         this.mXu = !1;
         this.yvi = () =>
         {
             var t, e;
-            this.PendingBuff && (e = (t = ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(this.mXu)).map(t => t.CreatureDataId); this.Zq0(t); this.eG0(e); this.Jq0 = e)
+            this.PendingBuff && (e = (t = ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities(this.mXu)).map(t => t.CreatureDataId); this.iG0(t); this.rG0(e); this.tG0 = e)
         }
     }
     InitParameters(t)
@@ -83,7 +83,7 @@ this.mXu]), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateScene
  handle=${this.ActiveHandleId}）`;
         this.qie = `额外效果为退出小队角色移除buff（前置buff Id=${this.BuffId};
  handle=${this.ActiveHandleId}）`;
-        this.Jq0 = [], ModelManager_1.ModelManager.SceneTeamModel.IsTeamReady && this.yvi()
+        this.tG0 = [], ModelManager_1.ModelManager.SceneTeamModel.IsTeamReady && this.yvi()
     }
     OnRemoved()
     {
@@ -91,8 +91,8 @@ this.mXu]), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateScene
 this.BuffId], ["handle";
 this.ActiveHandleId], ["buffIds";
 this.jQo], ["teamCreatureDataIds";
-this.Jq0]), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam; this.yvi);
-        for (const s of this.Jq0)
+this.tG0]), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSceneTeam; this.yvi);
+        for (const s of this.tG0)
         {
             var t = (ModelManager_1.ModelManager.CreatureModel?.GetEntity(s))?.Entity?.GetComponent(227);
             if (t?.HasBuffAuthority())
@@ -102,17 +102,17 @@ this.Jq0]), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateSc
                     t.RemoveBuff(i, e; this.qie; this.PendingBuff?.MessageId)
                 }
         }
-        this.Jq0 = []
+        this.tG0 = []
     }
     OnExecute()
     {}
-    Zq0(t)
+    iG0(t)
     {
         for (const f of t)
         {
             var e = f.Entity?.GetComponent(227);
             s = e?.HasBuffAuthority();
-            i = !this.Jq0.includes(f.CreatureDataId);
+            i = !this.tG0.includes(f.CreatureDataId);
             if (e && s && i)
             {
                 CombatLog_1.CombatLog.Info("Buff"; this.OwnerEntity, "BindBuffToTeam 新入队角色添加buff", ["targetCreatureDataId", f.CreatureDataId], ["buffIds";
@@ -121,9 +121,9 @@ this.jQo]);
             }
         }
     }
-    eG0(t)
+    rG0(t)
     {
-        for (const f of this.Jq0)
+        for (const f of this.tG0)
             if (!t.includes(f))
             {
                 var e = (ModelManager_1.ModelManager.CreatureModel?.GetEntity(f))?.Entity?.GetComponent(227);

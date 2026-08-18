@@ -250,7 +250,7 @@ class SpringManorModel extends ModelBase_1.ModelBase
     CheckPositionIsInAutoEndRange(e)
     {
         var t = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation();
-        return !!t && (t = this.pW1(t, e), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 90, "" + t), t < SpringManorDefine_1.AUTO_END_TRACK_DISTANCE)
+        return !!t && (t = this.pW1(t, e), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 91, "" + t), t < SpringManorDefine_1.AUTO_END_TRACK_DISTANCE)
     }
     pW1(e, t)
     {

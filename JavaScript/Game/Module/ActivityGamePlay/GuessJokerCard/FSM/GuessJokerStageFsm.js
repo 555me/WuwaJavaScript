@@ -28,7 +28,7 @@ class GuessJokerStageFsm extends GuessJokerFsmBase_1.GuessJokerFsmBase
     CheckCanChangeState(e, s)
     {
         var t = GuessJokerDefine_1.guessJokerCardStageTransitionMap[e];
-        return !(!t || !t.includes(s)) || (Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJokerStageFsm 检查状态转换失败", ["curStateType", e], ["nextStateType", s]), !1)
+        return !(!t || !t.includes(s)) || (Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "GuessJokerStageFsm 检查状态转换失败", ["curStateType", e], ["nextStateType", s]), !1)
     }
 }
 exports.GuessJokerStageFsm = GuessJokerStageFsm;

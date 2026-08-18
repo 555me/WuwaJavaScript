@@ -72,7 +72,7 @@ class TowerReviewView extends UiViewBase_1.UiViewBase
                 }
             }
             this.GetText(3).SetUIActive(this.rZc);
-            this.rZc && (i = ModelManager_1.ModelManager.TowerModel.QuickPassId, (e = TowerQuickPassById_1.configTowerQuickPassById.GetConfig(i)) ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.TipText) : Log_1.Log.CheckError() && Log_1.Log.Error("CycleTower", 43, "TowerReviewView: QuickPass config not found", ["QuickPassId", i]));
+            this.rZc && (i = ModelManager_1.ModelManager.TowerModel.QuickPassId, (e = TowerQuickPassById_1.configTowerQuickPassById.GetConfig(i)) ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.TipText) : Log_1.Log.CheckError() && Log_1.Log.Error("CycleTower", 44, "TowerReviewView: QuickPass config not found", ["QuickPassId", i]));
             e = this.rZc ? "CycleTowerReward" : "CycleTowerConfirm";
             this.ucc.SetLocalTextNew(e)
         }

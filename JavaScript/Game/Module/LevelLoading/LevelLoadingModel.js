@@ -42,35 +42,42 @@ class LevelLoadingModel extends ModelBase_1.ModelBase
     AddLoadingReason(e, o)
     {
         this.Epi.set(e, o);
-        this.AddLoadingPerform(o), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:AddLoadingReason", ["reason", e])
+        this.AddLoadingPerform(o), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 19, "LevelLoading:AddLoadingReason", ["reason", e])
     }
     RemoveLoadingReason(e)
     {
         var o = this.GetPerformByReason(e);
         this.Epi.delete(e);
-        this.RemoveLoadingPerform(o), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:RemoveLoadingReason", ["reason", e])
+        this.RemoveLoadingPerform(o), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 19, "LevelLoading:RemoveLoadingReason", ["reason", e])
     }
     AddLoadingPerform(e)
     {
         var o = this.Spi.get(e) ?? 0;
-        this.Spi.set(e, ++o), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:AddLoadingPerform", ["perform", e], ["count", o])
+        this.Spi.set(e, ++o), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 19, "LevelLoading:AddLoadingPerform", ["perform", e], ["count", o])
     }
     RemoveLoadingPerform(e)
     {
         var o = this.Spi.get(e);
-        o && (this.Spi.set(e, --o), o <= 0) && (this.Spi.delete(e), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Loading", 18, "LevelLoading:RemoveLoadingPerform", ["perform", e])
+        o && (this.Spi.set(e, --o), o <= 0) && (this.Spi.delete(e), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Loading", 19, "LevelLoading:RemoveLoadingPerform", ["perform", e])
     }
     GetPerformByReason(e)
     {
         return this.Epi.get(e)
     }
+    GetReasonsByPerform(e)
+    {
+        var o = [];
+        if (this.Epi)
+            for (var [i, a] of this.Epi) e === a && o.push(i);
+        return o
+    }
     Ipi()
     {
-        this.Epi.clear(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:ClearLoadingReason")
+        this.Epi.clear(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 19, "LevelLoading:ClearLoadingReason")
     }
     ClearLoadingPerforms()
     {
-        this.Spi.clear(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 18, "LevelLoading:ClearLoadingPerforms")
+        this.Spi.clear(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 19, "LevelLoading:ClearLoadingPerforms")
     }
     CheckLoadingPerformsEmpty()
     {

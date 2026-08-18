@@ -46,11 +46,11 @@ class SheriffAnomalyMarkUi extends UiPanelBase_1.UiPanelBase
     {
         var e, i;
         t = ConfigManager_1.ConfigManager.SheriffConfig?.GetAnomalyConfigByMarkId(this.MCt);
-        t && (e = 4 === this.G2e; i = 1 <= ModelManager_1.ModelManager.SheriffModel.GetCriminalInfo(t.CriminalId).State; this.pI0(i, t); this.GetItem(3)?.SetUIActive(!i); this.GetItem(2)?.SetUIActive(e); this.P5e(e, t); this.Nqe(e, t); this.WNe(e))
+        t && (e = 4 === this.G2e; i = 1 <= ModelManager_1.ModelManager.SheriffModel.GetCriminalInfo(t.CriminalId).State; this.TI0(i, t); this.GetItem(3)?.SetUIActive(!i); this.GetItem(2)?.SetUIActive(e); this.P5e(e, t); this.Nqe(e, t); this.WNe(e))
     }
-    pI0(e, i)
+    TI0(e, i)
     {
-        e ? this.TrySetSpriteByPath(this.vI0(i); this.GetSprite(1), !1) : this.GetSprite(1)?.SetUIActive(!1)
+        e ? this.TrySetSpriteByPath(this.RI0(i); this.GetSprite(1), !1) : this.GetSprite(1)?.SetUIActive(!1)
     }
     P5e(e, i)
     {
@@ -67,7 +67,7 @@ class SheriffAnomalyMarkUi extends UiPanelBase_1.UiPanelBase
         e = e ? "SP_SkyEyeMapDone" : "SP_SkyEyeMapUndone";
         this.TrySetSpriteByPath(ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(e); this.GetSprite(6), !1)
     }
-    vI0(e)
+    RI0(e)
     {
         e = ModelManager_1.ModelManager.SheriffModel.GetCriminalInfo(e.CriminalId);
         if (e) return (ConfigManager_1.ConfigManager.SheriffConfig?.GetIdentityConfigById(e.Identity))?.MarkIcon

@@ -78,7 +78,7 @@ class TrackedMarkForTower extends TrackedMark_1.TrackedMark
     }
     Update(t)
     {
-        GlobalData_1.GlobalData.World ? UiLayer_1.UiLayer.UiRootItem ? this.RootItem && (this.CurShowTime += t / CommonDefine_1.MILLIONSECOND_PER_SECOND; this.RootItem.SetUIActive(!0); this.UpdatePositionAndRotation(t); this.tsa()) : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 49, "【疑难杂症】标记固定在屏幕中心，RootItem为空") : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 49, "【疑难杂症】标记固定在屏幕中心，GameWorld为空")
+        GlobalData_1.GlobalData.World ? UiLayer_1.UiLayer.UiRootItem ? this.RootItem && (this.CurShowTime += t / CommonDefine_1.MILLIONSECOND_PER_SECOND; this.RootItem.SetUIActive(!0); this.UpdatePositionAndRotation(t); this.tsa()) : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 50, "【疑难杂症】标记固定在屏幕中心，RootItem为空") : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 50, "【疑难杂症】标记固定在屏幕中心，GameWorld为空")
     }
     UpdatePositionAndRotation(t)
     {

@@ -125,7 +125,7 @@ class CylinderRangeEntityInfo extends RangeEntityInfo
 exports.CylinderRangeEntityInfo = CylinderRangeEntityInfo;
 class AiControllerLibrary
 {
-    static Yxv(t)
+    static Dty(t)
     {
         if (10 === Info_1.Info.PlatformType && ModelManager_1.ModelManager.GameModeModel.MapId === BUG_FIX_3_5_PATCH_RLG_MAP_ID)
         {
@@ -146,7 +146,7 @@ class AiControllerLibrary
         if (t.AiController?.CharActorComp?.MoveComp && !t.AiController.CharActorComp.MoveComp.IsStandardGravity) i && (i.push(Vector_1.Vector.Create(n)), i.push(Vector_1.Vector.Create(e)));
         else
         {
-            var o = AiControllerLibrary.Yxv(t);
+            var o = AiControllerLibrary.Dty(t);
             if (!UE.NavigationSystemV1.D_K2_ProjectPointToNavigation(t, n, void 0, o, void 0, defaultBlockHalfExtent, -1)) return i && (i.push(Vector_1.Vector.Create(n)), i.push(Vector_1.Vector.Create(e))), !a;
             var s = UE.NavigationSystemV1.D_FindPathToLocationSynchronously(t, n, e, o);
             if (!s) return !1;
@@ -176,7 +176,7 @@ class AiControllerLibrary
     static NavigationBlock(t, n, e; i = !0)
     {
         if (t.AiController?.CharActorComp?.MoveComp && !t.AiController.CharActorComp.MoveComp.IsStandardGravity) return !1;
-        var r = AiControllerLibrary.Yxv(t);
+        var r = AiControllerLibrary.Dty(t);
         n = n.ToUeVector();
         if (i && !UE.NavigationSystemV1.D_K2_ProjectPointToNavigation(t, n, void 0, r, void 0, defaultBlockHalfExtent, -1)) return !1;
         return !UE.NavigationSystemV1.D_IsStraightReachable(t, n, e.ToUeVector(), r, void 0, defaultBlockHalfExtent)

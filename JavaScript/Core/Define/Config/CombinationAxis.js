@@ -103,6 +103,10 @@ class CombinationAxis
     {
         return this.gamepadversionmap(t)?.value()
     }
+    get BlockInput()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.blockinputLength(); this.blockinput, this)
+    }
     __init(t, i)
     {
         return this.z7 = t;
@@ -219,6 +223,21 @@ class CombinationAxis
     gamepadversionmapLength()
     {
         var t = this.J7.__offset(this.z7, 26);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    GetBlockinputAt(t)
+    {
+        return this.blockinput(t)
+    }
+    blockinput(t, i)
+    {
+        var e = this.J7.__offset(this.z7, 28);
+        e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, i) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
+    }
+    blockinputLength()
+    {
+        var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
 }

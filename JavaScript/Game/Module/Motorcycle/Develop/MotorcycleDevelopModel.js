@@ -286,7 +286,7 @@ class MotorcycleDevelopModel extends ModelBase_1.ModelBase
     UpdateMotorLevelEffect()
     {
         var e = ConfigManager_1.ConfigManager.MotorConfig.GetMotorLevelConfig(this.zVl);
-        e ? FormationAttributeController_1.FormationAttributeController.AddSpeedModifier(this.OQo, 14, 0, e.NitrogenRecoverRate, 0) : Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 85, "无效的等级", ["Level";
+        e ? FormationAttributeController_1.FormationAttributeController.AddSpeedModifier(this.OQo, 14, 0, e.NitrogenRecoverRate, 0) : Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 86, "无效的等级", ["Level";
 this.zVl])
     }
     RedDotHasLevelUpReward()
@@ -325,7 +325,7 @@ this.zVl])
             {
                 var i = this.GetnodeEffectConfig(e, r);
                 if (i)
-                    for (const a of i.DamageIdList) this.DamgeIdToSkillLevel.has(a) ? Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 85, "重复的结算ID", ["ID", a]) : this.DamgeIdToSkillLevel.set(a, i.SkillLevel)
+                    for (const a of i.DamageIdList) this.DamgeIdToSkillLevel.has(a) ? Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 86, "重复的结算ID", ["ID", a]) : this.DamgeIdToSkillLevel.set(a, i.SkillLevel)
             }
         }
     }

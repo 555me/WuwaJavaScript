@@ -53,7 +53,7 @@ class OnlineController extends UiControllerBase_1.UiControllerBase
     }
     static async O5l(e)
     {
-        1 === await ControllerHolder_1.ControllerHolder.KuroSdkController.GetCommunicationRestrictedAsync(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyAccountId()) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 27, "通信受限，拒绝申请"); this.O3a(2)) : ControllerHolder_1.ControllerHolder.KuroSdkController.CheckPrivilege(1) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 27, "通信检查，可以申请"); e = this.GetPlayerIdByPlayerSessionId(e), StringUtils_1.StringUtils.IsEmpty(e) || "-1" === e || !(e = Number(e)) || e <= 0 || this.ApplyJoinWorldRequest(e, Protocol_1.Aki.Protocol.J8s.Proto_QueryJoin)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 27, "多人在线权限不足，拒绝申请"); this.O3a(1))
+        1 === await ControllerHolder_1.ControllerHolder.KuroSdkController.GetCommunicationRestrictedAsync(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyAccountId()) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 28, "通信受限，拒绝申请"); this.O3a(2)) : ControllerHolder_1.ControllerHolder.KuroSdkController.CheckPrivilege(1) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 28, "通信检查，可以申请"); e = this.GetPlayerIdByPlayerSessionId(e), StringUtils_1.StringUtils.IsEmpty(e) || "-1" === e || !(e = Number(e)) || e <= 0 || this.ApplyJoinWorldRequest(e, Protocol_1.Aki.Protocol.J8s.Proto_QueryJoin)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 28, "多人在线权限不足，拒绝申请"); this.O3a(1))
     }
     static async O3a(e)
     {
@@ -69,18 +69,18 @@ class OnlineController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(26238, OnlineController.ApplyJoinWorldNotify), Net_1.Net.Register(27294, OnlineController.AgreeJoinResultNotify), Net_1.Net.Register(26574, OnlineController.AllApplyJoinNotify), Net_1.Net.Register(19305, OnlineController.JoinWorldTeamNotify), Net_1.Net.Register(22434, OnlineController.PlayerLeaveWorldTeamNotify), Net_1.Net.Register(19932, OnlineController.PlayerEnterWorldTeamNotify), Net_1.Net.Register(25733, OnlineController.WorldTeamPlayerInfoChangeNotify), Net_1.Net.Register(15987, OnlineController.ReceiveRechallengeNotify), Net_1.Net.Register(22625, OnlineController.InviteRechallengeNotify), Net_1.Net.Register(23056, OnlineController.ReceiveRechallengePlayerIdsNotify), Net_1.Net.Register(18413, OnlineController.PlayerNetStateNotify), Net_1.Net.Register(24992, OnlineController.MatchChangePlayerUiStateNotify), Net_1.Net.Register(23773, OnlineController.PlayerTeleportStateNotify), Net_1.Net.Register(29144, OnlineController.ApplyerEnterSceneNotify), Net_1.Net.Register(25224, OnlineController.PlayerPsnSessionNotify), Net_1.Net.Register(25543, OnlineController.SyncPlayerLocationNotify), Net_1.Net.Register(29341, OnlineController.ClientVersionNoMatchNotify), Net_1.Net.Register(15016, OnlineController.PlayerGravityUpdateNotify), Net_1.Net.Register(16889, OnlineController.S3l)
+        Net_1.Net.Register(28843, OnlineController.ApplyJoinWorldNotify), Net_1.Net.Register(23056, OnlineController.AgreeJoinResultNotify), Net_1.Net.Register(28694, OnlineController.AllApplyJoinNotify), Net_1.Net.Register(29747, OnlineController.JoinWorldTeamNotify), Net_1.Net.Register(24862, OnlineController.PlayerLeaveWorldTeamNotify), Net_1.Net.Register(25088, OnlineController.PlayerEnterWorldTeamNotify), Net_1.Net.Register(15367, OnlineController.WorldTeamPlayerInfoChangeNotify), Net_1.Net.Register(21297, OnlineController.ReceiveRechallengeNotify), Net_1.Net.Register(16553, OnlineController.InviteRechallengeNotify), Net_1.Net.Register(21955, OnlineController.ReceiveRechallengePlayerIdsNotify), Net_1.Net.Register(27332, OnlineController.PlayerNetStateNotify), Net_1.Net.Register(29891, OnlineController.MatchChangePlayerUiStateNotify), Net_1.Net.Register(24961, OnlineController.PlayerTeleportStateNotify), Net_1.Net.Register(17174, OnlineController.ApplyerEnterSceneNotify), Net_1.Net.Register(20088, OnlineController.PlayerPsnSessionNotify), Net_1.Net.Register(19555, OnlineController.SyncPlayerLocationNotify), Net_1.Net.Register(15684, OnlineController.ClientVersionNoMatchNotify), Net_1.Net.Register(27079, OnlineController.PlayerGravityUpdateNotify), Net_1.Net.Register(21347, OnlineController.S3l)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(26238), Net_1.Net.UnRegister(27294), Net_1.Net.UnRegister(22434), Net_1.Net.UnRegister(19305), Net_1.Net.UnRegister(26574), Net_1.Net.UnRegister(19932), Net_1.Net.UnRegister(25733), Net_1.Net.UnRegister(15987), Net_1.Net.UnRegister(22625), Net_1.Net.UnRegister(23056), Net_1.Net.UnRegister(18413), Net_1.Net.UnRegister(24992), Net_1.Net.UnRegister(23773), Net_1.Net.UnRegister(29144), Net_1.Net.UnRegister(25543), Net_1.Net.UnRegister(29341), Net_1.Net.UnRegister(15016), Net_1.Net.UnRegister(16889)
+        Net_1.Net.UnRegister(28843), Net_1.Net.UnRegister(23056), Net_1.Net.UnRegister(24862), Net_1.Net.UnRegister(29747), Net_1.Net.UnRegister(28694), Net_1.Net.UnRegister(25088), Net_1.Net.UnRegister(15367), Net_1.Net.UnRegister(21297), Net_1.Net.UnRegister(16553), Net_1.Net.UnRegister(21955), Net_1.Net.UnRegister(27332), Net_1.Net.UnRegister(29891), Net_1.Net.UnRegister(24961), Net_1.Net.UnRegister(17174), Net_1.Net.UnRegister(19555), Net_1.Net.UnRegister(15684), Net_1.Net.UnRegister(27079), Net_1.Net.UnRegister(21347)
     }
     static CXa()
     {
         ControllerHolder_1.ControllerHolder.KuroSdkController.CheckPrivilege(1) ? ControllerHolder_1.ControllerHolder.KuroSdkController.CheckPrivilege(3) ? ControllerHolder_1.ControllerHolder.KuroSdkController.GetCommunicationRestricted(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyAccountId(); e =>
         {
-            1 === e && (ControllerHolder_1.ControllerHolder.OnlineController.WorldEnterPermissionsRequest(Protocol_1.Aki.Protocol.Y8s.Proto_ForbidJoin), Log_1.Log.CheckInfo()) && Log_1.Log.Info("InstanceDungeon", 27, "通信受限，禁止加入联机")
-        }) : (ControllerHolder_1.ControllerHolder.OnlineController.WorldEnterPermissionsRequest(Protocol_1.Aki.Protocol.Y8s.Proto_ForbidJoin), Log_1.Log.CheckInfo() && Log_1.Log.Info("InstanceDungeon", 27, "ugcPrivilege受限，禁止加入联机")) : (ControllerHolder_1.ControllerHolder.OnlineController.WorldEnterPermissionsRequest(Protocol_1.Aki.Protocol.Y8s.Proto_ForbidJoin), Log_1.Log.CheckInfo() && Log_1.Log.Info("InstanceDungeon", 27, "通信受限，禁止加入联机"))
+            1 === e && (ControllerHolder_1.ControllerHolder.OnlineController.WorldEnterPermissionsRequest(Protocol_1.Aki.Protocol.Y8s.Proto_ForbidJoin), Log_1.Log.CheckInfo()) && Log_1.Log.Info("InstanceDungeon", 28, "通信受限，禁止加入联机")
+        }) : (ControllerHolder_1.ControllerHolder.OnlineController.WorldEnterPermissionsRequest(Protocol_1.Aki.Protocol.Y8s.Proto_ForbidJoin), Log_1.Log.CheckInfo() && Log_1.Log.Info("InstanceDungeon", 28, "ugcPrivilege受限，禁止加入联机")) : (ControllerHolder_1.ControllerHolder.OnlineController.WorldEnterPermissionsRequest(Protocol_1.Aki.Protocol.Y8s.Proto_ForbidJoin), Log_1.Log.CheckInfo() && Log_1.Log.Info("InstanceDungeon", 28, "通信受限，禁止加入联机"))
     }
     static MLc()
     {
@@ -99,13 +99,13 @@ class OnlineController extends UiControllerBase_1.UiControllerBase
     static async LobbyListRequest(e)
     {
         var o = new Protocol_1.Aki.Protocol.Y0s;
-        o = (o.V7n = e, await Net_1.Net.CallAsync(18996, o));
-        return !!o && (o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 26822), !1) : (await OnlineController.NFa(o, e), !0))
+        o = (o.V7n = e, await Net_1.Net.CallAsync(17638, o));
+        return !!o && (o.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Q4n, 20257), !1) : (await OnlineController.NFa(o, e), !0))
     }
     static async NFa(e, o)
     {
         var n = await ModelManager_1.ModelManager.KuroSdkModel.GetSdkBlockUserMap();
-        if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26822);
+        if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20257);
         else
             for (const r of e.O9n)
             {
@@ -117,17 +117,17 @@ class OnlineController extends UiControllerBase_1.UiControllerBase
     static WorldEnterPermissionsRequest(e)
     {
         var o = new Protocol_1.Aki.Protocol.N0s;
-        o.h5n = e, Net_1.Net.Call(16212, o; e =>
+        o.h5n = e, Net_1.Net.Call(18782, o; e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "协议接收", ["协议id", "9671" + Protocol_1.Aki.Protocol.F0s.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25572) : (ModelManager_1.ModelManager.OnlineModel.SetPermissionsSetting(e.h5n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshPermissionsSetting))
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "协议接收", ["协议id", "9671" + Protocol_1.Aki.Protocol.F0s.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24761) : (ModelManager_1.ModelManager.OnlineModel.SetPermissionsSetting(e.h5n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshPermissionsSetting))
         })
     }
     static ApplyJoinWorldRequest(e, o)
     {
         var n;
-        ModelManager_1.ModelManager.GameModeModel.IsMulti || OnlineController.CheckPlatformCanopen() ? ModelManager_1.ModelManager.SubPackageDownLoadModel.CheckOnlineHaveSubPackage() ? ((n = new Protocol_1.Aki.Protocol.V0s).W5n = e; n.H7n = o, Net_1.Net.Call(27962, n; e =>
+        ModelManager_1.ModelManager.GameModeModel.IsMulti || OnlineController.CheckPlatformCanopen() ? ModelManager_1.ModelManager.SubPackageDownLoadModel.CheckOnlineHaveSubPackage() ? ((n = new Protocol_1.Aki.Protocol.V0s).W5n = e; n.H7n = o, Net_1.Net.Call(25376, n; e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "协议接收", ["协议id", "9669" + Protocol_1.Aki.Protocol.$0s.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29839, e.lvs)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "协议接收", ["协议id", "9669" + Protocol_1.Aki.Protocol.$0s.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28357, e.lvs)
         })) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "ApplyJoinWorldRequest资源未下载") : Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "ApplyJoinWorldRequest未通过PS5平台会员检测")
     }
     static bGi()
@@ -139,17 +139,17 @@ class OnlineController extends UiControllerBase_1.UiControllerBase
         var e = ControllerHolder_1.ControllerHolder.KuroSdkController.CheckPrivilege(1);
         if (e)
         {
-            if (1 === await ControllerHolder_1.ControllerHolder.KuroSdkController.GetCommunicationRestrictedAsync(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyAccountId())) Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 27, "通信受限，拒绝申请");
+            if (1 === await ControllerHolder_1.ControllerHolder.KuroSdkController.GetCommunicationRestrictedAsync(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyAccountId())) Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 28, "通信受限，拒绝申请");
             else if (!ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() && !OnlineController.bGi())
             {
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 27, "好友申请进入联机", ["accountId", o.ywa?.toString()], ["onlineId", o.Qxa?.toString()], ["accountId", o._TC?.toString()], ["onlineId", o.oTC?.toString()]);
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 28, "好友申请进入联机", ["accountId", o.ywa?.toString()], ["onlineId", o.Qxa?.toString()], ["accountId", o._TC?.toString()], ["onlineId", o.oTC?.toString()]);
                 e = Info_1.Info.IsPs5Platform() ? o.Jxa : o.lTC;
                 if (ControllerHolder_1.ControllerHolder.KuroSdkController.NeedCheckPlayOnly())
                     if (ControllerHolder_1.ControllerHolder.KuroSdkController.PlayOnly() && "" === e) return;
                 e && [].push(e);
                 var n = await ModelManager_1.ModelManager.KuroSdkModel.GetSdkBlockUserMap();
                 l = Info_1.Info.IsPs5Platform() ? o.ywa : o._TC;
-                if (n.get(l)) Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 27, "SDK屏蔽好友列表", ["key", e.toString()]);
+                if (n.get(l)) Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 28, "SDK屏蔽好友列表", ["key", e.toString()]);
                 else
                 {
                     n = Info_1.Info.IsPs5Platform() ? o.Qxa : o.oTC;
@@ -162,18 +162,18 @@ class OnlineController extends UiControllerBase_1.UiControllerBase
                 }
             }
         }
-        else ControllerHolder_1.ControllerHolder.OnlineController.WorldEnterPermissionsRequest(Protocol_1.Aki.Protocol.Y8s.Proto_ForbidJoin), Log_1.Log.CheckInfo() && Log_1.Log.Info("InstanceDungeon", 27, "通信受限，禁止加入联机")
+        else ControllerHolder_1.ControllerHolder.OnlineController.WorldEnterPermissionsRequest(Protocol_1.Aki.Protocol.Y8s.Proto_ForbidJoin), Log_1.Log.CheckInfo() && Log_1.Log.Info("InstanceDungeon", 28, "通信受限，禁止加入联机")
     }
     static async OnAllApplyJoinNotify(e)
     {
-        if (1 === await ControllerHolder_1.ControllerHolder.KuroSdkController.GetCommunicationRestrictedAsync(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyAccountId())) Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 27, "通信受限，拒绝申请");
+        if (1 === await ControllerHolder_1.ControllerHolder.KuroSdkController.GetCommunicationRestrictedAsync(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyAccountId())) Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 28, "通信受限，拒绝申请");
         else
         {
             var o = await ModelManager_1.ModelManager.KuroSdkModel.GetSdkBlockUserMap();
             for (const r of e.dOs)
             {
                 var n = Info_1.Info.IsPs5Platform() ? r.ywa : r._TC;
-                if (o.get(n)) return void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 27, "SDK屏蔽好友列表", ["key", n.toString()]));
+                if (o.get(n)) return void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 28, "SDK屏蔽好友列表", ["key", n.toString()]));
                 if (ControllerHolder_1.ControllerHolder.KuroSdkController.NeedCheckPlayOnly())
                 {
                     var n = ControllerHolder_1.ControllerHolder.KuroSdkController.PlayOnly();
@@ -193,7 +193,7 @@ class OnlineController extends UiControllerBase_1.UiControllerBase
     static LobbyQueryPlayersRequest(o)
     {
         var e = new Protocol_1.Aki.Protocol.z0s;
-        e.W5n = o, Net_1.Net.Call(24864, e; e =>
+        e.W5n = o, Net_1.Net.Call(17851, e; e =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "协议接收", ["协议id", "9661" + Protocol_1.Aki.Protocol.Z0s.name]), OnlineController.FFa(e, o)
         })
@@ -201,22 +201,22 @@ class OnlineController extends UiControllerBase_1.UiControllerBase
     static async FFa(e, o)
     {
         var n, l;
-        e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrLobbyTryQuerySelf ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("CanNotSearchSelf") : e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrHostOffline ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("OnlineInvalidUserId") : e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerAccountDeactivation ? (n = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("PlayerDeleteSelf"), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(9, void 0, void 0, [n])) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21731) : (n = e.mOs) && 0 !== n.W5n ? (e = await ModelManager_1.ModelManager.KuroSdkModel.GetSdkBlockUserMap(); l = Info_1.Info.IsPs5Platform() ? n.ywa : n.XboxAccountId, e.get(l) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 27, "SDK屏蔽好友列表", ["key", l.toString()]) : (ModelManager_1.ModelManager.OnlineModel.CleanSearchResultList(); e = new OnlineHallData_1.OnlineHallData(n), ModelManager_1.ModelManager.OnlineModel.PushSearchResultList(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSearchWorld, o))) : ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("OnlineInvalidUserId")
+        e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrLobbyTryQuerySelf ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("CanNotSearchSelf") : e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrHostOffline ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("OnlineInvalidUserId") : e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerAccountDeactivation ? (n = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("PlayerDeleteSelf"), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(9, void 0, void 0, [n])) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20211) : (n = e.mOs) && 0 !== n.W5n ? (e = await ModelManager_1.ModelManager.KuroSdkModel.GetSdkBlockUserMap(); l = Info_1.Info.IsPs5Platform() ? n.ywa : n.XboxAccountId, e.get(l) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 28, "SDK屏蔽好友列表", ["key", l.toString()]) : (ModelManager_1.ModelManager.OnlineModel.CleanSearchResultList(); e = new OnlineHallData_1.OnlineHallData(n), ModelManager_1.ModelManager.OnlineModel.PushSearchResultList(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSearchWorld, o))) : ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("OnlineInvalidUserId")
     }
     static AgreeJoinResultRequest(o, e)
     {
         var n;
-        !e || ModelManager_1.ModelManager.GameModeModel.IsMulti || OnlineController.CheckPlatformCanopen() ? ModelManager_1.ModelManager.SubPackageDownLoadModel.CheckOnlineHaveSubPackage() ? ((n = new Protocol_1.Aki.Protocol.j0s).W5n = o; n.j7n = e, Net_1.Net.Call(20570, n; e =>
+        !e || ModelManager_1.ModelManager.GameModeModel.IsMulti || OnlineController.CheckPlatformCanopen() ? ModelManager_1.ModelManager.SubPackageDownLoadModel.CheckOnlineHaveSubPackage() ? ((n = new Protocol_1.Aki.Protocol.j0s).W5n = o; n.j7n = e, Net_1.Net.Call(23244, n; e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "协议接收", ["协议id", "9666" + Protocol_1.Aki.Protocol.W0s.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28102) : (ModelManager_1.ModelManager.OnlineModel.DeleteCurrentApplyListById(o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshApply))
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "协议接收", ["协议id", "9666" + Protocol_1.Aki.Protocol.W0s.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27568) : (ModelManager_1.ModelManager.OnlineModel.DeleteCurrentApplyListById(o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshApply))
         })) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "AgreeJoinResultRequest资源未下载") : Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "AgreeJoinResultRequest未通过PS5平台会员检测")
     }
     static MatchChangePlayerUiStateRequest(o)
     {
         var e = new Protocol_1.Aki.Protocol.ahs;
-        e.w9n = o, Net_1.Net.Call(21424, e; e =>
+        e.w9n = o, Net_1.Net.Call(18734, e; e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "协议接收", ["协议id", "9666" + Protocol_1.Aki.Protocol.hhs.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28102) : (e = ModelManager_1.ModelManager.PlayerInfoModel.GetId(), ModelManager_1.ModelManager.InstanceDungeonModel.SetPlayerUiState(e, o))
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "协议接收", ["协议id", "9666" + Protocol_1.Aki.Protocol.hhs.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27568) : (e = ModelManager_1.ModelManager.PlayerInfoModel.GetId(), ModelManager_1.ModelManager.InstanceDungeonModel.SetPlayerUiState(e, o))
         })
     }
     static async wSl(o)
@@ -277,49 +277,49 @@ class OnlineController extends UiControllerBase_1.UiControllerBase
     {
         ModelManager_1.ModelManager.OnlineModel.RefreshInitiateTime();
         var o = new Protocol_1.Aki.Protocol.F1s;
-        o.x9n = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshOnlineChallengePlayer), Net_1.Net.Call(24373, o; e =>
+        o.x9n = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshOnlineChallengePlayer), Net_1.Net.Call(25052, o; e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "协议接收", ["协议id", "9624" + Protocol_1.Aki.Protocol.V1s.name], ["response", e]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15834), ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam() ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("HaveInvite") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("HaveSuggest")
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "协议接收", ["协议id", "9624" + Protocol_1.Aki.Protocol.V1s.name], ["response", e]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19903), ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam() ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("HaveInvite") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("HaveSuggest")
         })
     }
     static ReceiveRechallengeRequest(e, o)
     {
         var n = new Protocol_1.Aki.Protocol.H1s;
-        n.j7n = e ? Protocol_1.Aki.Protocol.KR_.jc_ : o ? Protocol_1.Aki.Protocol.KR_.Proto_ActiveRefuse : Protocol_1.Aki.Protocol.KR_.Proto_TimeOutRefuse, Net_1.Net.Call(22579, n; e =>
+        n.j7n = e ? Protocol_1.Aki.Protocol.KR_.jc_ : o ? Protocol_1.Aki.Protocol.KR_.Proto_ActiveRefuse : Protocol_1.Aki.Protocol.KR_.Proto_TimeOutRefuse, Net_1.Net.Call(21962, n; e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "协议接收", ["协议id", "9624" + Protocol_1.Aki.Protocol.j1s.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23767)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "协议接收", ["协议id", "9624" + Protocol_1.Aki.Protocol.j1s.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26619)
         })
     }
     static InviteRechallengeRequest()
     {
         ModelManager_1.ModelManager.OnlineModel.RefreshInitiateTime();
         var e = new Protocol_1.Aki.Protocol.W1s;
-        Net_1.Net.Call(26636, e; e =>
+        Net_1.Net.Call(22137, e; e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "协议接收", ["协议id", "9624" + Protocol_1.Aki.Protocol.W1s.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19441) : (UiManager_1.UiManager.OpenView("OnlineChallengeStateView"), UiManager_1.UiManager.IsViewOpen("OnlineChallengeApplyView") && UiManager_1.UiManager.CloseView("OnlineChallengeApplyView"))
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "协议接收", ["协议id", "9624" + Protocol_1.Aki.Protocol.W1s.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20735) : (UiManager_1.UiManager.OpenView("OnlineChallengeStateView"), UiManager_1.UiManager.IsViewOpen("OnlineChallengeApplyView") && UiManager_1.UiManager.CloseView("OnlineChallengeApplyView"))
         })
     }
     static LeaveWorldTeamRequest(e, o)
     {
         var n = new Protocol_1.Aki.Protocol.ogs;
         n.W5n = e;
-        n.x9n = o, Net_1.Net.Call(20946, n; e =>
+        n.x9n = o, Net_1.Net.Call(17141, n; e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "协议接收", ["协议id", "9624" + Protocol_1.Aki.Protocol.ngs.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16681) : ModelManager_1.ModelManager.OnlineModel.ClearOnlineTeamMap()
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "协议接收", ["协议id", "9624" + Protocol_1.Aki.Protocol.ngs.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28377) : ModelManager_1.ModelManager.OnlineModel.ClearOnlineTeamMap()
         })
     }
     static KickWorldTeamRequest(e)
     {
         var o = new Protocol_1.Aki.Protocol.sgs;
-        o.W5n = e, Net_1.Net.Call(18154, o; e =>
+        o.W5n = e, Net_1.Net.Call(28185, o; e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "协议接收", ["协议id", "9626" + Protocol_1.Aki.Protocol.ags.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18340)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "协议接收", ["协议id", "9626" + Protocol_1.Aki.Protocol.ags.name]), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16243)
         })
     }
     static PlayerCreatePsnSessionRequest(e)
     {
         var o = new Protocol_1.Aki.Protocol._f_;
-        o.f5a = e, Net_1.Net.Call(17470, o; e =>
+        o.f5a = e, Net_1.Net.Call(18101, o; e =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 5, "协议接收", ["协议id", "9626" + Protocol_1.Aki.Protocol.cf_.name])
         })
@@ -328,7 +328,7 @@ class OnlineController extends UiControllerBase_1.UiControllerBase
     {
         var e = new Protocol_1.Aki.Protocol.ugs;
         o = Net_1.Net.RttMs;
-        e = (e.W7n = o, Net_1.Net.Send(20954, e), ModelManager_1.ModelManager.PlayerInfoModel.GetId());
+        e = (e.W7n = o, Net_1.Net.Send(26965, e), ModelManager_1.ModelManager.PlayerInfoModel.GetId());
         o = this.GetNetPingState(o);
         n = ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamListById(e);
         n && n.PingState !== o && (n.PingState = o, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshPlayerPing, e, o))
@@ -348,7 +348,7 @@ class OnlineController extends UiControllerBase_1.UiControllerBase
     static CheckPlatformCanopen()
     {
         var e;
-        return ControllerHolder_1.ControllerHolder.KuroSdkController.CheckPrivilege(1) ? (-1 === (e = PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.CheckUserPremium()) && this.CheckoutCommerceDialogPremiumMode(), 0 <= e) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 27, "多人在线权限不足，拒绝申请"); this.O3a(1), !1)
+        return ControllerHolder_1.ControllerHolder.KuroSdkController.CheckPrivilege(1) ? (-1 === (e = PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.CheckUserPremium()) && this.CheckoutCommerceDialogPremiumMode(), 0 <= e) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 28, "多人在线权限不足，拒绝申请"); this.O3a(1), !1)
     }
     static ShowTipsWhenOnlineDisabled(e = [])
     {
@@ -363,18 +363,18 @@ class OnlineController extends UiControllerBase_1.UiControllerBase
         {
             case 0:
                 var i = ModelManager_1.ModelManager.QuestNewModel.GetQuest(r.TreeId).Name;
-                this.p$p(i) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_OnlineDisabledByNonOnlineQuest_Fallback_Text") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(OnlineModel_1.onlineDisabledSourceTipsId[t], i);
+                this.M$p(i) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_OnlineDisabledByNonOnlineQuest_Fallback_Text") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(OnlineModel_1.onlineDisabledSourceTipsId[t], i);
                 break;
             case 1:
                 i = ModelManager_1.ModelManager.LevelPlayModel.GetProcessingLevelPlayInfo(r.TreeId).Name;
-                this.p$p(i) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_OnlineDisabledByNonOnlinePlay_Fallback_Text") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(OnlineModel_1.onlineDisabledSourceTipsId[t], i);
+                this.M$p(i) ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Text_OnlineDisabledByNonOnlinePlay_Fallback_Text") : ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(OnlineModel_1.onlineDisabledSourceTipsId[t], i);
                 break;
             default:
                 ScrollingTipsController_1.ScrollingTipsController.ShowTipsById(OnlineModel_1.onlineDisabledSourceTipsId[t])
         }
         return !1
     }
-    static p$p(e)
+    static M$p(e)
     {
         return !!StringUtils_1.StringUtils.IsEmpty(e) || !!e.startsWith("dnt/")
     }
@@ -537,7 +537,7 @@ OnlineController.JoinWorldTeamNotify = e =>
 };
 OnlineController.PlayerLeaveWorldTeamNotify = e =>
 {
-    Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 69, "igs", ["", e]);
+    Log_1.Log.CheckDebug() && Log_1.Log.Debug("MultiPlayerTeam", 70, "igs", ["", e]);
     var o = e.W5n;
     n = ModelManager_1.ModelManager.OnlineModel.GetCurrentTeamListById(o);
     if (n.IsSelf)
@@ -636,7 +636,7 @@ OnlineController.SyncPlayerLocationNotify = e =>
 };
 OnlineController.ClientVersionNoMatchNotify = e =>
 {
-    _a.ELc !== Protocol_1.Aki.Protocol.az_.Proto_WorldTeam && (_a.ELc = e.az_), Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 69, "客户端版本不匹配", ["sz_", e])
+    _a.ELc !== Protocol_1.Aki.Protocol.az_.Proto_WorldTeam && (_a.ELc = e.az_), Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 70, "客户端版本不匹配", ["sz_", e])
 };
 OnlineController.PlayerGravityUpdateNotify = e =>
 {
@@ -648,7 +648,7 @@ OnlineController.S3l = e =>
 };
 OnlineController.iVe = e =>
 {
-    return ControllerHolder_1.ControllerHolder.KuroSdkController.CheckPrivilege(1) ? ControllerHolder_1.ControllerHolder.KuroSdkController.CheckPrivilege(2) ? ModelManager_1.ModelManager.SceneTeamModel.IsPhantomTeam || ModelManager_1.ModelManager.SceneTeamModel.HasPhantomRole() ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("PhantomFormationEnterOnlineTip"), !1) : !(!ModelManager_1.ModelManager.GameModeModel.IsMulti && !ModelManager_1.ModelManager.FunctionModel.IsOpen(10021) || (!ModelManager_1.ModelManager.GameModeModel.IsMulti && ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("OnlineDisabledByInstance"), 1) : !OnlineController.ShowTipsWhenOnlineDisabled())) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 27, "通信受限，拒绝申请"), _a.O3a(2), !1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 27, "多人在线权限不足，拒绝申请"), _a.O3a(1), !1)
+    return ControllerHolder_1.ControllerHolder.KuroSdkController.CheckPrivilege(1) ? ControllerHolder_1.ControllerHolder.KuroSdkController.CheckPrivilege(2) ? ModelManager_1.ModelManager.SceneTeamModel.IsPhantomTeam || ModelManager_1.ModelManager.SceneTeamModel.HasPhantomRole() ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("PhantomFormationEnterOnlineTip"), !1) : !(!ModelManager_1.ModelManager.GameModeModel.IsMulti && !ModelManager_1.ModelManager.FunctionModel.IsOpen(10021) || (!ModelManager_1.ModelManager.GameModeModel.IsMulti && ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("OnlineDisabledByInstance"), 1) : !OnlineController.ShowTipsWhenOnlineDisabled())) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 28, "通信受限，拒绝申请"), _a.O3a(2), !1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("MultiPlayerTeam", 28, "多人在线权限不足，拒绝申请"), _a.O3a(1), !1)
 };
 OnlineController.uFa = void 0;
 OnlineController.cTd = void 0;

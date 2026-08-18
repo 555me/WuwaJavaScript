@@ -114,7 +114,7 @@ class ShortcutKeyController
                     i = i.GetPcKey();
                     if (!i)
                     {
-                        this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "pcKey为空", ["actionMapping", InputMappingsDefine_1.actionMappings.玩法放弃]);
+                        this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "pcKey为空", ["actionMapping", InputMappingsDefine_1.actionMappings.玩法放弃]);
                         break
                     }
                     i = `<texture=${i.GetKeyIconPath()}/>` + t;
@@ -141,7 +141,7 @@ class ShortcutKeyController
                     i = i.GetPcKey();
                     if (!i)
                     {
-                        this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "pcKey为空", ["actionMapping", InputMappingsDefine_1.actionMappings.重新挑战]);
+                        this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "pcKey为空", ["actionMapping", InputMappingsDefine_1.actionMappings.重新挑战]);
                         break
                     }
                     i = `<texture=${i.GetKeyIconPath()}/>` + t;
@@ -159,7 +159,7 @@ class ShortcutKeyController
                 i = InputSettingsManager_1.InputSettingsManager.GetActionBinding(InputMappingsDefine_1.actionMappings.任务追踪);
                 if (!i)
                 {
-                    this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "找不到actionBinding配置", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
+                    this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "找不到actionBinding配置", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
                     break
                 }
                 InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.任务追踪; this.bMe), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.任务追踪; this.bMe);
@@ -170,7 +170,7 @@ class ShortcutKeyController
                     i = i.GetPcKey();
                     if (!i)
                     {
-                        this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "pcKey为空", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
+                        this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "pcKey为空", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
                         break
                     }
                     i = i.GetKeyIconPath();
@@ -192,7 +192,7 @@ class ShortcutKeyController
                 i = InputSettingsManager_1.InputSettingsManager.GetActionBinding(InputMappingsDefine_1.actionMappings.任务追踪);
                 if (!i)
                 {
-                    this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "找不到actionBinding配置", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
+                    this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "找不到actionBinding配置", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
                     break
                 }
                 InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.任务追踪; this.bMe), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.任务追踪; this.bMe);
@@ -203,7 +203,7 @@ class ShortcutKeyController
                     i = i.GetPcKey();
                     if (!i)
                     {
-                        this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "pcKey为空", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
+                        this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "pcKey为空", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
                         break
                     }
                     i = i.GetKeyIconPath();
@@ -222,7 +222,7 @@ class ShortcutKeyController
                 i = InputSettingsManager_1.InputSettingsManager.GetActionBinding(InputMappingsDefine_1.actionMappings.任务追踪);
                 if (!i)
                 {
-                    this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 74, "找不到actionBinding配置", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
+                    this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 75, "找不到actionBinding配置", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
                     break
                 }
                 InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.任务追踪; this.bMe), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.任务追踪; this.bMe);
@@ -236,7 +236,7 @@ class ShortcutKeyController
                     n = i.GetPcKey();
                     if (!n)
                     {
-                        this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 74, "pcKey为空", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
+                        this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 75, "pcKey为空", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
                         break
                     }
                     i = n.GetKeyIconPath();
@@ -255,7 +255,7 @@ class ShortcutKeyController
                 n = InputSettingsManager_1.InputSettingsManager.GetActionBinding(InputMappingsDefine_1.actionMappings.任务追踪);
                 if (!n)
                 {
-                    this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "找不到actionBinding配置", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
+                    this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "找不到actionBinding配置", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
                     break
                 }
                 InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.任务追踪; this.bMe), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.任务追踪; this.bMe);
@@ -266,7 +266,7 @@ class ShortcutKeyController
                     s = n.GetPcKey();
                     if (!s)
                     {
-                        this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "pcKey为空", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
+                        this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "pcKey为空", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
                         break
                     }
                     n = s.GetKeyIconPath();
@@ -285,7 +285,7 @@ class ShortcutKeyController
                 s = InputSettingsManager_1.InputSettingsManager.GetActionBinding(InputMappingsDefine_1.actionMappings.任务追踪);
                 if (!s)
                 {
-                    this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 108, "找不到actionBinding配置", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
+                    this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 109, "找不到actionBinding配置", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
                     break
                 }
                 InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.任务追踪; this.bMe), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.任务追踪; this.bMe);
@@ -296,7 +296,7 @@ class ShortcutKeyController
                     i = s.GetPcKey();
                     if (!i)
                     {
-                        this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 108, "pcKey为空", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
+                        this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 109, "pcKey为空", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
                         break
                     }
                     s = i.GetKeyIconPath();
@@ -315,7 +315,7 @@ class ShortcutKeyController
                 i = InputSettingsManager_1.InputSettingsManager.GetActionBinding(InputMappingsDefine_1.actionMappings.任务追踪);
                 if (!i)
                 {
-                    this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 77, "找不到actionBinding配置", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
+                    this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 78, "找不到actionBinding配置", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
                     break
                 }
                 InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.任务追踪; this.bMe), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.任务追踪; this.bMe);
@@ -326,7 +326,7 @@ class ShortcutKeyController
                     n = i.GetPcKey();
                     if (!n)
                     {
-                        this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 77, "pcKey为空", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
+                        this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 78, "pcKey为空", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
                         break
                     }
                     i = n.GetKeyIconPath();
@@ -345,7 +345,7 @@ class ShortcutKeyController
                 n = InputSettingsManager_1.InputSettingsManager.GetActionBinding(InputMappingsDefine_1.actionMappings.任务追踪);
                 if (!n)
                 {
-                    this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 87, "找不到actionBinding配置", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
+                    this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 88, "找不到actionBinding配置", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
                     break
                 }
                 InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.任务追踪; this.bMe), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.任务追踪; this.bMe);
@@ -356,7 +356,7 @@ class ShortcutKeyController
                     s = n.GetPcKey();
                     if (!s)
                     {
-                        this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 87, "pcKey为空", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
+                        this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 88, "pcKey为空", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
                         break
                     }
                     n = s.GetKeyIconPath();
@@ -375,7 +375,7 @@ class ShortcutKeyController
                 s = InputSettingsManager_1.InputSettingsManager.GetActionBinding(InputMappingsDefine_1.actionMappings.任务追踪);
                 if (!s)
                 {
-                    this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 77, "找不到actionBinding配置", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
+                    this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 78, "找不到actionBinding配置", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
                     break
                 }
                 InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.任务追踪; this.bMe), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.任务追踪; this.bMe);
@@ -386,7 +386,7 @@ class ShortcutKeyController
                     i = s.GetPcKey();
                     if (!i)
                     {
-                        this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 87, "pcKey为空", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
+                        this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 88, "pcKey为空", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]);
                         break
                     }
                     s = i.GetKeyIconPath();
@@ -415,7 +415,7 @@ class ShortcutKeyController
     {
         if (4 !== this.vct) return !1;
         var t = InputSettingsManager_1.InputSettingsManager.GetActionBinding(InputMappingsDefine_1.actionMappings.任务追踪);
-        if (!t) return this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "找不到actionBinding配置", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]), !1;
+        if (!t) return this.ShortcutKeyRoot.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "找不到actionBinding配置", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]), !1;
         if (!this.ShowData || 0 !== this.ShowData.DataSource) return !1;
         var e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.ShowData.Id);
         if (!e) return !1;
@@ -430,7 +430,7 @@ class ShortcutKeyController
         {
             case 1:
                 var a = t.GetPcKey();
-                if (!a) return this.ShortcutTextComp.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "pcKey为空", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]), !1;
+                if (!a) return this.ShortcutTextComp.SetUIActive(!1), Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "pcKey为空", ["actionMapping", InputMappingsDefine_1.actionMappings.任务追踪]), !1;
                 var a = a.GetKeyIconPath();
                 r = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(s ? "FastTravel_CurrentLocationIsCloser" : "FastTravel_ClickToFastTravel");
                 n = `<texture=${a}/>` + r;
@@ -503,7 +503,7 @@ class ShortcutKeyController
                     this.pct = !1;
                     break;
                 case 4:
-                    this.mW1 && (this.mW1.Info ? (ControllerHolder_1.ControllerHolder.WorldMapController.FocusNearestTargetOnWorldMap(this.mW1); this.pct = !1) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel.OnShortcutKeyClick,没找到最近的传送点", ["TreeConfigId", e.TreeConfigId], ["FailedReason";
+                    this.mW1 && (this.mW1.Info ? (ControllerHolder_1.ControllerHolder.WorldMapController.FocusNearestTargetOnWorldMap(this.mW1); this.pct = !1) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 19, "MissionPanel.OnShortcutKeyClick,没找到最近的传送点", ["TreeConfigId", e.TreeConfigId], ["FailedReason";
 this.mW1.FailedReason]));
                     break;
                 case 5:
@@ -549,8 +549,13 @@ this.mW1.FailedReason]));
                     break
                 }
                 case 10:
-                    ActivityControllerHolder_1.ActivityControllerHolder.SheriffController.OpenSheriffMap();
-                    this.pct = !1;
+                    ActivityControllerHolder_1.ActivityControllerHolder.SheriffController.OpenSheriffMap(
+                    {
+                        OnPanelOpened: () =>
+                        {
+                            this.pct = !1
+                        }
+                    });
                     break;
                 case 11:
                 {
@@ -771,7 +776,7 @@ this.wct]]
     }
     async StartShow(t, e, i)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionViewItem.StartShow流程开始", ["showDataId", e.Id]), ModelManager_1.ModelManager.BattleUiModel.IsShowingMissionViewItems?.get(this.ViewType) && await this.fct?.OnReset(), ModelManager_1.ModelManager.BattleUiModel.IsShowingMissionViewItems?.set(this.ViewType, !0);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 19, "MissionPanel:MissionViewItem.StartShow流程开始", ["showDataId", e.Id]), ModelManager_1.ModelManager.BattleUiModel.IsShowingMissionViewItems?.get(this.ViewType) && await this.fct?.OnReset(), ModelManager_1.ModelManager.BattleUiModel.IsShowingMissionViewItems?.set(this.ViewType, !0);
         this.Zut = t;
         this.OU_.OnProcessStart();
         this.ZOn(e);
@@ -779,12 +784,12 @@ this.wct]]
         this.CheckVisible() || (s = !0);
         var t = this.fxn();
         i = e.DataSource;
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionViewItem.StartShow数据更新完毕", ["是否在totalSequence之后播步骤开始动画", t], ["DataSource", i]);
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 19, "MissionPanel:MissionViewItem.StartShow数据更新完毕", ["是否在totalSequence之后播步骤开始动画", t], ["DataSource", i]);
         1 === i ? await this.GU_.ShowAsync() : await this.GU_.HideAsync(), s || TimerSystem_1.GameplayTimerSystem.Next(this.Sct), await this.ShowAsync();
         this.mct?.SetUIActive(!0);
-        this.TotalTitleSequencePlayer.PlayLevelSequenceByName("Start"), t ? (await this.fct.HideAsync(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionViewItem.StartShow TotalSequence播放开始"); this.JF_ = new CustomPromise_1.CustomPromise, s && this.TotalTitleSequencePlayer.EndSequenceLastFrame("Start"), await this.JF_.Promise, Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionViewItem.StartShow TotalSequence播放结束"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionViewItem.StartShow StepSequence播放开始"), await this.fct.StartShow(e, s), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionViewItem.StartShow StepSequence播放结束")) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionViewItem.StartShow TotalSequence以及StepSequence播放开始"); i = []; this.JF_ = new CustomPromise_1.CustomPromise, s && this.TotalTitleSequencePlayer.EndSequenceLastFrame("Start"), i.push(this.JF_.Promise), i.push(this.fct.StartShow(e, s)), await Promise.all(i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionViewItem.StartShow TotalSequence以及StepSequence播放结束"));
+        this.TotalTitleSequencePlayer.PlayLevelSequenceByName("Start"), t ? (await this.fct.HideAsync(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 19, "MissionPanel:MissionViewItem.StartShow TotalSequence播放开始"); this.JF_ = new CustomPromise_1.CustomPromise, s && this.TotalTitleSequencePlayer.EndSequenceLastFrame("Start"), await this.JF_.Promise, Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 19, "MissionPanel:MissionViewItem.StartShow TotalSequence播放结束"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 19, "MissionPanel:MissionViewItem.StartShow StepSequence播放开始"), await this.fct.StartShow(e, s), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 19, "MissionPanel:MissionViewItem.StartShow StepSequence播放结束")) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 19, "MissionPanel:MissionViewItem.StartShow TotalSequence以及StepSequence播放开始"); i = []; this.JF_ = new CustomPromise_1.CustomPromise, s && this.TotalTitleSequencePlayer.EndSequenceLastFrame("Start"), i.push(this.JF_.Promise), i.push(this.fct.StartShow(e, s)), await Promise.all(i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 19, "MissionPanel:MissionViewItem.StartShow TotalSequence以及StepSequence播放结束"));
         this.Zut = 0;
-        this.OU_.OnProcessEnd(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 18, "MissionPanel:MissionViewItem.StartShow流程结束", ["showDataId", e.Id]), !0
+        this.OU_.OnProcessEnd(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BattleUiSet", 19, "MissionPanel:MissionViewItem.StartShow流程结束", ["showDataId", e.Id]), !0
     }
     async OnLogicTreeUpdateShow(t, e, i)
     {

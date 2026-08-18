@@ -16,12 +16,14 @@ class ItemInspectPointManager
     CreatePoint(t)
     {
         var e = new ItemInspectPoint_1.ItemInspectPoint;
-        n = (e.EffectConfigs = t.InteractEffects, t.Tag);
-        n = (e.TagId = n; e.CancelTrace = t.CancelRaycast ?? !1; e.ProtectTime = t.ProtectTime ?? 0; this.fQu.set(n, e), t.IsValidPoint);
-        return (e.IsValid = n) && this.gQu++, e
+        r = (e.EffectConfigs = t.InteractEffects, t.Tag);
+        r = (e.TagId = r; e.CancelTrace = t.CancelRaycast ?? !1; e.ProtectTime = t.ProtectTime ?? 0; e.InteractionConfig = t.InteractionConfig; this.fQu.set(r, e), t.IsValidPoint);
+        return (e.IsValid = r) && this.gQu++, e
     }
-    OnCheckPoint()
-    {}
+    IsCurrentStageComplete()
+    {
+        return !1
+    }
     GetMaxValidCount()
     {
         return this.gQu
@@ -37,8 +39,28 @@ class ItemInspectPointManager
     CheckPoint(t)
     {
         t = this.fQu.get(t);
-        t && !t.IsChecked && (t.IsChecked = !0; this.CQu++; this.OnCheckPoint())
+        return !!t && !t.IsChecked && (t.IsChecked = !0; this.CQu++; this.IsCurrentStageComplete())
     }
+    GetCurrentStageInteractionType()
+    {}
+    GetCurrentStageDragPoint()
+    {}
+    GetCurrentStageEnterEffects()
+    {}
+    ShouldResetAfterCurrentStageEnd()
+    {
+        return !1
+    }
+    HasNextStage()
+    {
+        return !1
+    }
+    AdvanceToNextStage()
+    {
+        return !1
+    }
+    ActivateCurrentStage()
+    {}
 }
 exports.ItemInspectPointManager = ItemInspectPointManager;
 //# sourceMappingURL=ItemInspectPointManager.js.map

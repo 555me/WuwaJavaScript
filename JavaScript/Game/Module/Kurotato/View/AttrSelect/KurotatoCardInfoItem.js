@@ -24,30 +24,30 @@ class KurotatoCardInfoItem extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.Pe = void 0;
-        this.Bxp = void 0;
-        this.kxp = [];
-        this.mw0 = new KurotatoWeaponTagItem_1.KurotatoWeaponTagItem;
+        this.qxp = void 0;
+        this.Gxp = [];
+        this.Ww0 = new KurotatoWeaponTagItem_1.KurotatoWeaponTagItem;
         this.XcC = void 0;
         this.YcC = void 0;
         this.zcC = void 0;
-        this.bM0 = void 0;
-        this.Bgv = void 0;
-        this.Ggv = t =>
+        this.kM0 = void 0;
+        this._Sv = void 0;
+        this.cSv = t =>
         {
-            Info_1.Info.IsInTouch() && (1 === t ? this.Bgv?.(!0; this.qgv()) : this.Bgv?.(!1, []))
+            Info_1.Info.IsInTouch() && (1 === t ? this._Sv?.(!0; this.dSv()) : this._Sv?.(!1, []))
         };
-        this.Ogv = () =>
+        this.mSv = () =>
         {
-            Info_1.Info.IsInTouch() || this.Bgv?.(!0; this.qgv())
+            Info_1.Info.IsInTouch() || this._Sv?.(!0; this.dSv())
         };
-        this.Fgv = () =>
+        this.gSv = () =>
         {
-            Info_1.Info.IsInTouch() || this.Bgv?.(!1, [])
+            Info_1.Info.IsInTouch() || this._Sv?.(!1, [])
         };
-        this.PM0 = (t, i) =>
+        this.qM0 = (t, i) =>
         {
             this.RefreshBuildInfoByCheckedTags();
-            this.bM0?.(i)
+            this.kM0?.(i)
         };
         this.ZcC = t =>
         {
@@ -59,26 +59,26 @@ class KurotatoCardInfoItem extends UiPanelBase_1.UiPanelBase
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIText], [4, UE.UIMultiTemplateScrollViewComponent], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIExtendToggle], [8, UE.UIItem], [9, UE.UIExtendToggle], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIText], [13, UE.UIVerticalLayout], [14, UE.UIVerticalLayout], [15, UE.UIItem], [16, UE.UIItem], [17, UE.UIItem], [18, UE.UIItem], [19, UE.UIItem], [20, UE.UISprite], [21, UE.UIText], [22, UE.UIItem], [23, UE.UISprite], [24, UE.UINiagara], [25, UE.UISprite], [26, UE.UIItem], [27, UE.UISprite], [28, UE.UISprite], [29, UE.UIExtendToggle], [30, UE.UIItem]];
         this.BtnBindInfo = [[7;
 this.ZcC], [29;
-this.Ggv]]
+this.cSv]]
     }
     OnStart()
     {
-        this.qxp();
+        this.Oxp();
         this.idC();
-        this.UM0();
+        this.OM0();
         this.CloseBuildInfo();
         var t = this.GetExtendToggle(29);
-        t?.OnPointEnterCallBack.Bind(this.Ogv), t?.OnPointExitCallBack.Bind(this.Fgv)
+        t?.OnPointEnterCallBack.Bind(this.mSv), t?.OnPointExitCallBack.Bind(this.gSv)
     }
     async OnBeforeStartAsync()
     {
-        await this.gw0()
+        await this.Kw0()
     }
     OnBeforeDestroy()
     {
-        this.Bgv?.(!1, [])
+        this._Sv?.(!1, [])
     }
-    UM0()
+    OM0()
     {
         var t = {
             UiText: this.GetText(3),
@@ -87,14 +87,14 @@ this.Ggv]]
         };
         ControllerHolder_1.ControllerHolder.TermExplanationController.RegisterTextHyperlinkByParam(t)
     }
-    async gw0()
+    async Kw0()
     {
-        await this.mw0.CreateThenShowByActorAsync(this.GetItem(8).GetOwner());
-        this.mw0.SetClickCb(this.PM0)
+        await this.Ww0.CreateThenShowByActorAsync(this.GetItem(8).GetOwner());
+        this.Ww0.SetClickCb(this.qM0)
     }
-    qxp()
+    Oxp()
     {
-        this.Bxp = new MultiTemplateScrollView_1.MultiTemplateScrollView(this.GetMultiTemplateScrollViewComponent(4))
+        this.qxp = new MultiTemplateScrollView_1.MultiTemplateScrollView(this.GetMultiTemplateScrollViewComponent(4))
     }
     idC()
     {
@@ -111,17 +111,17 @@ this.Ggv]]
     }
     SetBuildTagClickCb(t)
     {
-        this.bM0 = t
+        this.kM0 = t
     }
     SetAttrPreviewCb(t)
     {
-        this.Bgv = t
+        this._Sv = t
     }
     ClearAttrPreviewSelection()
     {
         this.GetExtendToggle(29)?.SetToggleStateForce(0, !1)
     }
-    qgv()
+    dSv()
     {
         var t, i;
         return this.Pe && 0 !== this.Pe.CardType && (i = ConfigManager_1.ConfigManager.KurotatoConfig.GetItemConfigByItemId(this.Pe.Id)) ? (t = KurotatoUtil_1.KurotatoUtil.GetItemAttrPreviewList(i.Effect).map(t => (
@@ -141,12 +141,12 @@ this.Ggv]]
         i = t.GetItemConfigByItemId(this.Pe.Id);
         e = KurotatoUtil_1.KurotatoUtil.GetItemAttrDisplayList(i.Effect, !0);
         s = KurotatoUtil_1.KurotatoUtil.GetCardDesc(i.Desc, i.DescParams);
-        this.kxp.length = 0;
-        for (const r of e) this.kxp.push(new AttrInfoItemData(r));
-        this.kxp.push(new DesItemData(s));
-        s = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.kxp);
-        this.Bxp.RefreshByData(s);
-        this.mw0.SetUiActive(!1);
+        this.Gxp.length = 0;
+        for (const r of e) this.Gxp.push(new AttrInfoItemData(r));
+        this.Gxp.push(new DesItemData(s));
+        s = new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.Gxp);
+        this.qxp.RefreshByData(s);
+        this.Ww0.SetUiActive(!1);
         s = !StringUtils_1.StringUtils.IsEmpty(i.Tag);
         this.GetItem(10).SetUIActive(s);
         this.GetItem(11).SetUIActive(this.Pe.HasBuy);
@@ -180,7 +180,7 @@ this.Ggv]]
         i = t.GetWeaponConfigByWeaponId(this.Pe.Id);
         e = t.GetWeaponGroupConfigByWeaponId(this.Pe.Id);
         s = 0 < e.WeaponBuildIds.length;
-        r = (this.mw0.SetUiActive(s); this.GetItem(10).SetUIActive(!1); this.GetItem(11).SetUIActive(this.Pe.HasBuy); this.GetSprite(23).SetUIActive(this.Pe.HasBuy); this.GetText(3).SetUIActive(!0); this.GetItem(17).SetUIActive(!1); this.GetMultiTemplateScrollViewComponent(4).RootUIComp.SetUIActive(!0); t.GetQualityByQuality(i.Quality));
+        r = (this.Ww0.SetUiActive(s); this.GetItem(10).SetUIActive(!1); this.GetItem(11).SetUIActive(this.Pe.HasBuy); this.GetSprite(23).SetUIActive(this.Pe.HasBuy); this.GetText(3).SetUIActive(!0); this.GetItem(17).SetUIActive(!1); this.GetMultiTemplateScrollViewComponent(4).RootUIComp.SetUIActive(!0); t.GetQualityByQuality(i.Quality));
         r = (this.SetTextureByPath(r.CardQualityTexture; this.GetTexture(0)); this.SetTextureByPath(e.Icon; this.GetTexture(1)); this.GetSprite(20).SetColor(UE.Color.FromHex(r.QualityBoxColor)); this.GetUiNiagara(24).SetColor(UE.Color.FromHex(r.ItemGridNiagaraColor)); this.GetText(2).ShowTextNew(i.Name); this.GetText(2).SetColor(UE.Color.FromHex(r.QualityColor)); this.GetText(3).SetText(KurotatoUtil_1.KurotatoUtil.GetCardDesc(i.Desc, i.DescParams)); this.GetItem(6).SetUIActive(this.Pe.IsRecommend); this.GetExtendToggle(7).GetRootComponent().SetUIActive(this.Pe.ShowLock && !this.Pe.HasBuy); this.GetExtendToggle(7).SetToggleState(this.Pe.HasLock ? 0 : 1); this.GetItem(22).SetUIActive(!1); this.Pe.Id);
         h = KurotatoUtil_1.KurotatoUtil.GetWeaponPropertyDisplayList(i.ShowProperty, r);
         o = (i.AttackDes && (o = KurotatoUtil_1.KurotatoUtil.GetCardDesc(i.AttackDes, i.AttackDesParam, r, 0, !0); t = t.GetPropertyById(7), h.unshift(
@@ -188,17 +188,17 @@ this.Ggv]]
             Icon: t?.Icon ?? "",
             Text: o,
             PropertyId: t?.Id ?? 0
-        })); this.kxp.length = 0, h.forEach(t =>
+        })); this.Gxp.length = 0, h.forEach(t =>
         {
-            this.kxp.push(new WeaponAttrInfoItemData(t))
+            this.Gxp.push(new WeaponAttrInfoItemData(t))
         }), KurotatoUtil_1.KurotatoUtil.GetCardDesc(i.Desc, i.DescParams, r));
-        t = (this.kxp.push(new DesItemData(o)), new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.kxp));
-        h = (this.Bxp.RefreshByData(t); this.CloseBuildInfo(), e.WeaponBuildIds.map(t => (
+        t = (this.Gxp.push(new DesItemData(o)), new MultiTemplateScrollView_1.MultiTemplateScrollViewRefreshContext(this.Gxp));
+        h = (this.qxp.RefreshByData(t); this.CloseBuildInfo(), e.WeaponBuildIds.map(t => (
         {
             BuildId: t,
             WeaponId: this.Pe.Id
         })));
-        i = (this.mw0.SetChecked(!1), s && this.mw0.Refresh(h); this.SetComposeUpgradeVisible(!1); this.GetItem(26).SetUIActive(!0); this.GetSprite(27));
+        i = (this.Ww0.SetChecked(!1), s && this.Ww0.Refresh(h); this.SetComposeUpgradeVisible(!1); this.GetItem(26).SetUIActive(!0); this.GetSprite(27));
         r = this.GetSprite(28);
         i.SetChangeColor(this.Pe.HasBuy, i.changeColor);
         r.SetChangeColor(this.Pe.HasBuy, r.changeColor)
@@ -210,7 +210,7 @@ this.Ggv]]
     RefreshBuildTagLevel()
     {
         var t;
-        this.Pe && 0 === this.Pe.CardType && (t = ConfigManager_1.ConfigManager.KurotatoConfig.GetWeaponGroupConfigByWeaponId(this.Pe.Id)) && 0 !== t.WeaponBuildIds.length && (this.mw0.Refresh(t.WeaponBuildIds.map(t => (
+        this.Pe && 0 === this.Pe.CardType && (t = ConfigManager_1.ConfigManager.KurotatoConfig.GetWeaponGroupConfigByWeaponId(this.Pe.Id)) && 0 !== t.WeaponBuildIds.length && (this.Ww0.Refresh(t.WeaponBuildIds.map(t => (
         {
             BuildId: t,
             WeaponId: this.Pe.Id
@@ -219,9 +219,9 @@ this.Ggv]]
     RefreshBuildInfoByCheckedTags()
     {
         if (0 === this.Pe.CardType)
-            if (this.mw0.IsChecked())
+            if (this.Ww0.IsChecked())
             {
-                var t = this.mw0.GetDataList();
+                var t = this.Ww0.GetDataList();
                 if (t && 0 !== t.length)
                 {
                     const i = ModelManager_1.ModelManager.KurotatoModel;
@@ -238,7 +238,7 @@ this.Ggv]]
     }
     ClearBuildTagSelection()
     {
-        this.mw0.SetChecked(!1);
+        this.Ww0.SetChecked(!1);
         this.CloseBuildInfo()
     }
     ShowBuildInfoLeft(t)

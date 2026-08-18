@@ -15,7 +15,7 @@ class SheriffQuestMarkItemView extends ConfigMarkItemView_1.ConfigMarkItemView
     constructor(e)
     {
         super(e);
-        this.fI0 = Vector2D_1.Vector2D.Create(0, -60)
+        this.EI0 = Vector2D_1.Vector2D.Create(0, -60)
     }
     OnViewRefresh()
     {
@@ -25,7 +25,7 @@ class SheriffQuestMarkItemView extends ConfigMarkItemView_1.ConfigMarkItemView
         {
             Txt: PublicUtil_1.PublicUtil.GetConfigTextByKey(ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(e.QuestId).TidName),
             FontSize: FONT_SIZE,
-            AnchorOffset: this.fI0.ToUeVector2D(),
+            AnchorOffset: this.EI0.ToUeVector2D(),
             OutlineSize: 2,
             OutlineColor: UE.Color.FromHex("#292929")
         });

@@ -14,7 +14,7 @@ class BattleSetting
     {
         var o = Protocol_1.Aki.Protocol.pis.create();
         o.zjn = t;
-        o.Jjn = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 19, "[BattleModule] Request module network mode", ["ModuleName", Protocol_1.Aki.Protocol.B4s[t]], ["ClientControl", e]), Net_1.Net.Call(23803, o; e =>
+        o.Jjn = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[BattleModule] Request module network mode", ["ModuleName", Protocol_1.Aki.Protocol.B4s[t]], ["ClientControl", e]), Net_1.Net.Call(24147, o; e =>
         {
             BattleSetting.ReceiveSetModuleNetworkState(t, e.Jjn)
         })
@@ -25,7 +25,7 @@ class BattleSetting
     }
     static ReceiveSetModuleNetworkState(e, t)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 19, "[BattleModule] Receive module network mode notify", ["ModuleName", Protocol_1.Aki.Protocol.B4s[e]], ["ClientControl", t]), moduleNetworkState[e] = t
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "[BattleModule] Receive module network mode notify", ["ModuleName", Protocol_1.Aki.Protocol.B4s[e]], ["ClientControl", t]), moduleNetworkState[e] = t
     }
 }
 exports.BattleSetting = BattleSetting;

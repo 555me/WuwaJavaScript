@@ -22,7 +22,7 @@ class LevelConditionQuestStepState extends LevelGeneralBase_1.LevelConditionBase
         {
             case 0:
                 var s = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(t);
-                return 3 === s ? !1 : s <= 2 || ((s = ModelManager_1.ModelManager.QuestNewModel.GetQuest(t)) ? !(s = s.GetNode(o)) || s.Status < Protocol_1.Aki.Protocol.BNs._5n : (Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "任务步骤条件检测：找不到进行中的任务"), !1));
+                return 3 === s ? !1 : s <= 2 || ((s = ModelManager_1.ModelManager.QuestNewModel.GetQuest(t)) ? !(s = s.GetNode(o)) || s.Status < Protocol_1.Aki.Protocol.BNs._5n : (Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "任务步骤条件检测：找不到进行中的任务"), !1));
             case 1:
                 return !1;
             case 2:

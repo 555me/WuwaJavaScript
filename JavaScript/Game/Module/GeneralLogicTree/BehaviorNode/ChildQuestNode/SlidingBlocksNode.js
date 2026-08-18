@@ -22,7 +22,7 @@ class SlidingBlocksNode extends ChildQuestNodeBase_1.ChildQuestNodeBase
     }
     OnNodeActive()
     {
-        super.OnNodeActive(), ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(24, 3)
+        super.OnNodeActive(), ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(25, 3)
     }
     OnStart(e)
     {

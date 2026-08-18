@@ -120,7 +120,7 @@ class InstanceDungeonEntranceConfig extends ConfigBase_1.ConfigBase
     GetEntranceIdByInstanceId(n)
     {
         var e = this.SXa.get(n);
-        return void 0 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 64, "未找到副本入口，请检查副本表配置，instanceId: " + n), 0) : e.Id
+        return void 0 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 65, "未找到副本入口，请检查副本表配置，instanceId: " + n), 0) : e.Id
     }
     GetEntranceMarkIdMap()
     {

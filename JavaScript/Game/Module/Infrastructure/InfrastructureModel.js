@@ -284,7 +284,7 @@ class InfrastructureModel extends ModelBase_1.ModelBase
     GetActivityData()
     {
         if (this.CNe) return this.CNe;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Infrastructure", 86, "InfrastructureActivityData is undefined")
+        Log_1.Log.CheckError() && Log_1.Log.Error("Infrastructure", 87, "InfrastructureActivityData is undefined")
     }
     GetOpenShopId()
     {
@@ -397,7 +397,7 @@ this.d5m()],
     }
     CreateLoadingPanel()
     {
-        return this.byf && (this.DestroyLoadingPanel(), Log_1.Log.CheckError()) && Log_1.Log.Error("Infrastructure", 86, "LoadingPanel is not undefined");
+        return this.byf && (this.DestroyLoadingPanel(), Log_1.Log.CheckError()) && Log_1.Log.Error("Infrastructure", 87, "LoadingPanel is not undefined");
         this.byf = new InfrastructureLoadingPanel_1.InfrastructureLoadingPanel;
         this.byf
     }

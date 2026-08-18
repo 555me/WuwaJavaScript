@@ -46,11 +46,11 @@ class LanguageSystem
     }
     static SetPackageAudio(a, e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 64, "开始设置音频语种，对应【SetCurrentAudioCultureAsync】", ["Code", a]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 65, "开始设置音频语种，对应【SetCurrentAudioCultureAsync】", ["Code", a]);
         LanguageSystem.L8 = a;
         const n = e =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Config", 30, "SetCurrentAudioCultureAsync", ["Success", e], ["Code", a]), (0, puerts_1.releaseManualReleaseDelegate)(n), e && AudioSystem_1.AudioSystem.SetState("language", a)
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Config", 31, "SetCurrentAudioCultureAsync", ["Success", e], ["Code", a]), (0, puerts_1.releaseManualReleaseDelegate)(n), e && AudioSystem_1.AudioSystem.SetState("language", a)
         };
         UE.AkGameplayStatics.SetCurrentAudioCultureAsync(a, (0, puerts_1.toManualReleaseDelegate)(n))
     }
@@ -68,8 +68,8 @@ class LanguageSystem
         u = LanguageDefineByLanguageCode_1.configLanguageDefineByLanguageCode.GetConfig(t);
         u = !!u?.IsShow && u.IsShow;
         t = u ? t : this.D8(t);
-        u = (u || Log_1.Log.CheckInfo() && Log_1.Log.Info("Config", 10, "当前语种表格配置不允许生效", ["targetLanguage", t], ["currentCulture", a]), Log_1.Log.CheckInfo() && Log_1.Log.Info("Config", 30, "第一次设置语言", ["设备默认语言", a], ["查找不到时匹配默认语言", g], ["最合适语言", t]), languageCodeMap.get(t));
-        u ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Config", 30, "FirstTimeSetLanguage", ["Text", u.LanguageCode], ["Audio", u.AudioCode]); LanguageSystem.PackageLanguage = u.LanguageCode) : (Log_1.Log.CheckError() && Log_1.Log.Error("Config", 30, "设置系统找不到配置", ["语种识别码", t]); LanguageSystem.PackageLanguage = CommonDefine_1.ENGLISH_ISO639_1)
+        u = (u || Log_1.Log.CheckInfo() && Log_1.Log.Info("Config", 10, "当前语种表格配置不允许生效", ["targetLanguage", t], ["currentCulture", a]), Log_1.Log.CheckInfo() && Log_1.Log.Info("Config", 31, "第一次设置语言", ["设备默认语言", a], ["查找不到时匹配默认语言", g], ["最合适语言", t]), languageCodeMap.get(t));
+        u ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Config", 31, "FirstTimeSetLanguage", ["Text", u.LanguageCode], ["Audio", u.AudioCode]); LanguageSystem.PackageLanguage = u.LanguageCode) : (Log_1.Log.CheckError() && Log_1.Log.Error("Config", 31, "设置系统找不到配置", ["语种识别码", t]); LanguageSystem.PackageLanguage = CommonDefine_1.ENGLISH_ISO639_1)
     }
     static GetAllLanguageDefines()
     {

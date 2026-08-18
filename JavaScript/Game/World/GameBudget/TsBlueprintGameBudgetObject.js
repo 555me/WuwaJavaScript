@@ -35,7 +35,7 @@ class TsBlueprintGameBudgetObject
     }
     ScheduledTick(e, t, r)
     {
-        this.Actor?.IsValid() ? this.Actor.ScheduledTick(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Game", 36, "TsBlueprintGameBudgetObject Tick Invalid Actor"); this.UnregisterTick())
+        this.Actor?.IsValid() ? this.Actor.ScheduledTick(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Game", 37, "TsBlueprintGameBudgetObject Tick Invalid Actor"); this.UnregisterTick())
     }
 }
 exports.TsBlueprintGameBudgetObject = TsBlueprintGameBudgetObject;

@@ -215,7 +215,8 @@ this.kSd]]
                 GachaData: void 0,
                 FragmentMemory: void 0,
                 RoleSkinData: void 0,
-                ExternalTexture: await ScreenShotManager_1.ScreenShotManager.TakeFullScreenShotToTextureAsync()
+                ExternalTexture: await ScreenShotManager_1.ScreenShotManager.TakeFullScreenShotToTextureAsync(),
+                ShareId: 1
             };
             await UiManager_1.UiManager.OpenViewAsync("PhotoSaveView", t)
         }

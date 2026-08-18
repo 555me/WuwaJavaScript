@@ -1006,25 +1006,25 @@ class BuffStackInstigatorTrigger extends Trigger
     OnInitParams(t)
     {
         var e = Number(t[0] ?? 0);
-        if (0 !== e && 1 !== e && 2 !== e) this.Sz0(t);
+        if (0 !== e && 1 !== e && 2 !== e) this.lJ0(t);
         else
         {
             this.TargetType = e;
             e = t[1]?.split("#");
-            if (!e || e.length <= 0) this.Sz0(t);
+            if (!e || e.length <= 0) this.lJ0(t);
             else
             {
                 for (const s of e)
                 {
                     var i = Number(s);
-                    if (!Number.isInteger(i) || i <= 0) return void this.Sz0(t);
+                    if (!Number.isInteger(i) || i <= 0) return void this.lJ0(t);
                     this.ListenBuffIds.add(i)
                 }
-                this.ListenBuffIds.size <= 0 && this.Sz0(t)
+                this.ListenBuffIds.size <= 0 && this.lJ0(t)
             }
         }
     }
-    Sz0(t)
+    lJ0(t)
     {
         this.HasValidConfig = !1;
         this.ListenBuffIds.clear(), CombatLog_1.CombatLog.Error("PassiveSkill"; this.OwnerTriggerComp?.Entity, "BuffStackInstigatorTrigger参数错误", ["triggerName", ""], ["params", t])

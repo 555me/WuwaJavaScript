@@ -37,7 +37,7 @@ class ActivityLinkageData extends ActivityData_1.ActivityBaseData
     ReceiveReward(e)
     {
         var t = this.TabDataMap.get(e);
-        t ? (t.IsReceive = !0; this.TabDataMap.set(e, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id)) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 71, "活动联合页领取奖励，页签数据错误", ["tabId", e])
+        t ? (t.IsReceive = !0; this.TabDataMap.set(e, t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id)) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 72, "活动联合页领取奖励，页签数据错误", ["tabId", e])
     }
     ReadRedDot()
     {
@@ -53,7 +53,7 @@ class ActivityLinkageData extends ActivityData_1.ActivityBaseData
     IsReceiveReward(e)
     {
         var t = this.TabDataMap.get(e);
-        return t ? t.IsReceive : (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 71, "活动联动页页签id未找到", ["tabId", e]), !1)
+        return t ? t.IsReceive : (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 72, "活动联动页页签id未找到", ["tabId", e]), !1)
     }
     IsNeedShowTabsChange()
     {

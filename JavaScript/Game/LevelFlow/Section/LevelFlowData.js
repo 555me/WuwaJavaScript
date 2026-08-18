@@ -23,7 +23,7 @@ class LevelFlowData
     {
         var t = this.LTf.get(e);
         if (t) return t();
-        Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, `LevelFlowSection index=${e} not registered.`)
+        Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, `LevelFlowSection index=${e} not registered.`)
     }
     GetCapacity()
     {

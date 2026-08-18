@@ -119,7 +119,7 @@ class AnimNotifyStateEffect extends UE.KuroEffectMakerANS
                     (t = f.Model.CheckGetComponent(6)).AddAns("UiEffectAnsContext", r);
                     this.ParamsMap.set(e, new AnimNotifyStateEffectParams(void 0, r, !1, !1, h))
                 }
-                else this.IsUiModelTagChecked = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 97, "AnimNotifyStateEffect：UI模型特效Tag检查失败", ["meshComp", e?.GetName()], ["outer";
+                else this.IsUiModelTagChecked = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 98, "AnimNotifyStateEffect：UI模型特效Tag检查失败", ["meshComp", e?.GetName()], ["outer";
 e.GetOwner()?.GetName()], ["animation", i?.GetName()])
             }
         }
@@ -129,7 +129,7 @@ e.GetOwner()?.GetName()], ["animation", i?.GetName()])
             if (this.DisableOnVehicle && f instanceof TsBaseCharacter_1.default)
             {
                 s = f.GetEntityNoBlueprint()?.GetComponent(247);
-                if (s?.IsOnVehicle && "Motorcycle" === s.VehicleType) return Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 50, "AnimNotifyEffect: 特效不在骑乘摩托情况下播放", ["meshComp", e?.GetName()], ["outer", f?.GetName()], ["animation", i?.GetName()]), !1
+                if (s?.IsOnVehicle && "Motorcycle" === s.VehicleType) return Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 51, "AnimNotifyEffect: 特效不在骑乘摩托情况下播放", ["meshComp", e?.GetName()], ["outer", f?.GetName()], ["animation", i?.GetName()]), !1
             }
             r = this.SpawnEffectInternal(e, i);
             if (!r) return !1;
@@ -142,7 +142,7 @@ e.GetOwner()?.GetName()], ["animation", i?.GetName()])
     SpawnEffectInternal(t, e; i = !1)
     {
         var s = t.GetOwner();
-        if ((s instanceof TsBaseCharacter_1.default || s instanceof TsBaseVehicle_1.default) && !this.GameplayTagsCheck(s)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 50, "AnimNotifyStateEffect：特效GameplayTag检查失败", ["meshComp", t?.GetName()], ["outer";
+        if ((s instanceof TsBaseCharacter_1.default || s instanceof TsBaseVehicle_1.default) && !this.GameplayTagsCheck(s)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 51, "AnimNotifyStateEffect：特效GameplayTag检查失败", ["meshComp", t?.GetName()], ["outer";
 t.GetOwner()?.GetName()], ["animation", e?.GetName()]), 0;
         s = t.GetOwner();
         let f = void 0;
@@ -214,9 +214,9 @@ t.GetOwner()?.GetName()], ["animation", e?.GetName()]), 0;
                 var f = i.Model;
                 if (f) return f.CheckGetComponent(6).ReduceAns("UiEffectAnsContext", s.UiEffectAnsContext);
                 this.ParamsMap.delete(t), !0;
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 25, "AnimNotifyStateEffect未成对，model为空")
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 26, "AnimNotifyStateEffect未成对，model为空")
             }
-            else this.IsUiModelTagChecked || Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 43, "AnimNotifyStateEffect未成对，UiEffectAnsContext为空");
+            else this.IsUiModelTagChecked || Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 44, "AnimNotifyStateEffect未成对，UiEffectAnsContext为空");
             return !1
         }
         if (this.PlayOnEnd)

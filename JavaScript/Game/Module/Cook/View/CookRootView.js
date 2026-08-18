@@ -184,7 +184,7 @@ this.CNt.RefreshByDataAsync([0, 1]), CookController_1.CookController.SendCooking
         this.vNt = new FilterEntrance_1.FilterEntrance(this.GetItem(3); this.Qvt);
         this.MNt = new SortEntrance_1.SortEntrance(this.GetItem(10); this.VNt);
         this.MNt.SetSortToggleState(!0), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(9), "CookLevelButtonText");
-        this.SNt = new StarLevelComponent_1.StarLevelComponent(this.GetHorizontalLayout(11)), void 0 === ModelManager_1.ModelManager.InteractionModel.CurrentInteractEntityId && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Cook", 64, "[LevelEventOpenSystem] 打开烹饪界面时找不到交互对象，直接关闭界面"); this.CloseMe());
+        this.SNt = new StarLevelComponent_1.StarLevelComponent(this.GetHorizontalLayout(11)), void 0 === ModelManager_1.ModelManager.InteractionModel.CurrentInteractEntityId && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Cook", 65, "[LevelEventOpenSystem] 打开烹饪界面时找不到交互对象，直接关闭界面"); this.CloseMe());
         this.oWs = new CustomPromise_1.CustomPromise;
         var e = ModelManager_1.ModelManager.CookModel;
         e.CurrentInteractCreatureDataLongId = ModelManager_1.ModelManager.InteractionModel.InteractCreatureDataLongId;

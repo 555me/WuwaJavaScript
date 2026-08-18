@@ -28,17 +28,17 @@ class MailBindController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(24048, MailBindController.oil)
+        Net_1.Net.Register(23302, MailBindController.oil)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(24048)
+        Net_1.Net.UnRegister(23302)
     }
     static MainBindInfoRequest()
     {
         MailBindController.MailBindInfoRequestAsync().then(void 0).catch(e =>
         {
-            Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 43, "请求邮箱绑定信息出错")
+            Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 44, "请求邮箱绑定信息出错")
         })
     }
     static async MailBindInfoRequestAsync()
@@ -46,7 +46,7 @@ class MailBindController extends UiControllerBase_1.UiControllerBase
         return new Promise(t =>
         {
             var e = new Protocol_1.Aki.Protocol.bC_;
-            Net_1.Net.Call(21551, e; e =>
+            Net_1.Net.Call(25484, e; e =>
             {
                 (e = e && e.Hb_) ? (ModelManager_1.ModelManager.MailBindModel.UpdateByProtoMailBindInfo(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMailBindInfoResponse), t(!0)) : t(!1)
             })
@@ -55,7 +55,7 @@ class MailBindController extends UiControllerBase_1.UiControllerBase
     static MailBindRequest()
     {
         var e = new Protocol_1.Aki.Protocol.AC_;
-        Net_1.Net.Call(18932, e; e =>
+        Net_1.Net.Call(25659, e; e =>
         {
             e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMailBindResponse)
         })
@@ -63,9 +63,9 @@ class MailBindController extends UiControllerBase_1.UiControllerBase
     static MailBindRewardRequest()
     {
         var e = new Protocol_1.Aki.Protocol.LC_;
-        Net_1.Net.Call(29607, e; e =>
+        Net_1.Net.Call(15201, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27660) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMailBindRewardResponse))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16966) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMailBindRewardResponse))
         })
     }
     static RecordMailBindNextShowRedDotTime()

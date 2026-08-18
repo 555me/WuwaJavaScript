@@ -118,7 +118,7 @@ class SurvivorsRogueSubController extends KscSubControllerBase_1.KscSubControlle
                     s.Ykd = a;
                     break;
                 default:
-                    return void(Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "移除幸存者实体失败: 未处理移除原因", ["creatureDataId", e.CreatureDataId], ["reasonName", e.ReasonName]))
+                    return void(Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 61, "移除幸存者实体失败: 未处理移除原因", ["creatureDataId", e.CreatureDataId], ["reasonName", e.ReasonName]))
             }
             r[e.CreatureDataId] = s
         }
@@ -143,17 +143,17 @@ class SurvivorsRogueSubController extends KscSubControllerBase_1.KscSubControlle
     AddInputLayer()
     {
         var e, r;
-        return this.BMd() && this.RemoveInputLayer(), (e = InputController_1.InputController.CreateInputLayer(8)) ? ((r = this.GetPossessedPlayerEntity()) ? InputController_1.InputController.AddInputLayer(r.Id, e) : KscLog_1.KscLog.Error("Input", 28, KscEnv_1.KscEnv.KscWorld, "幸存者肉鸽输入层加入异常,无法绑定实体"), !0) : (KscLog_1.KscLog.Error("Input", 28, KscEnv_1.KscEnv.KscWorld, "幸存者肉鸽输入层加入异常"), !1)
+        return this.BMd() && this.RemoveInputLayer(), (e = InputController_1.InputController.CreateInputLayer(9)) ? ((r = this.GetPossessedPlayerEntity()) ? InputController_1.InputController.AddInputLayer(r.Id, e) : KscLog_1.KscLog.Error("Input", 29, KscEnv_1.KscEnv.KscWorld, "幸存者肉鸽输入层加入异常,无法绑定实体"), !0) : (KscLog_1.KscLog.Error("Input", 29, KscEnv_1.KscEnv.KscWorld, "幸存者肉鸽输入层加入异常"), !1)
     }
     RemoveInputLayer()
     {
         var e = this.BMd();
-        return e ? (InputController_1.InputController.RemoveInputLayer(e), e.Clear(), !0) : (KscLog_1.KscLog.Error("Input", 28, KscEnv_1.KscEnv.KscWorld, "幸存者肉鸽输入层移除异常"), !1)
+        return e ? (InputController_1.InputController.RemoveInputLayer(e), e.Clear(), !0) : (KscLog_1.KscLog.Error("Input", 29, KscEnv_1.KscEnv.KscWorld, "幸存者肉鸽输入层移除异常"), !1)
     }
     BMd()
     {
         var e = this.GetPossessedPlayerEntity();
-        if (e) return InputController_1.InputController.GetInputLayer(e.Id, 8)
+        if (e) return InputController_1.InputController.GetInputLayer(e.Id, 9)
     }
     AddKscPlayerEntity()
     {

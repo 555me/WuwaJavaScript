@@ -34,7 +34,7 @@ let OrbitalCameraPlayerComponent = class OrbitalCameraPlayerComponent extends En
     constructor()
     {
         super(...arguments);
-        this.xL0 = void 0;
+        this.cw0 = void 0;
         this.ZPr = void 0;
         this.nZo = void 0;
         this.exr = void 0;
@@ -63,11 +63,11 @@ let OrbitalCameraPlayerComponent = class OrbitalCameraPlayerComponent extends En
     }
     get CameraModel()
     {
-        return this.xL0
+        return this.cw0
     }
     OnCreate(t)
     {
-        return this.xL0 = t, !0
+        return this.cw0 = t, !0
     }
     OnStart()
     {
@@ -178,7 +178,7 @@ let OrbitalCameraPlayerComponent = class OrbitalCameraPlayerComponent extends En
     }
     OnClear()
     {
-        return !(this.xL0 = void 0)
+        return !(this.cw0 = void 0)
     }
 };
 OrbitalCameraPlayerComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(6)], OrbitalCameraPlayerComponent);

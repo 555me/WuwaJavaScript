@@ -39,9 +39,10 @@ class PhantomBattleFettersViewItem extends UiPanelBase_1.UiPanelBase
         this.SPe = void 0;
         this.i8i = 0;
         this.dFe = 0;
+        this.qny = [];
         this.o8i = 0;
         this.r8i = !1;
-        this.Thv = !1;
+        this.ruv = !1;
         this.OnFastFilter = void 0;
         this.n8i = () =>
         {
@@ -70,8 +71,10 @@ class PhantomBattleFettersViewItem extends UiPanelBase_1.UiPanelBase
                 var s = new PhantomBattleItemView_1.PhantomFetterItemData;
                 s.PhantomFetterGroup = t[e];
                 s.RoleId = this.dFe;
+                s.RecommendGroupIds = this.qny;
                 this.t8i.push(s)
             }
+            this.FVv();
             this.Esi();
             this.s8i(e)
         };
@@ -94,7 +97,7 @@ class PhantomBattleFettersViewItem extends UiPanelBase_1.UiPanelBase
                 this.e8i.SelectGridProxy(t);
                 this.e8i.RefreshGridProxy(t)
             }
-            else Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 27, "没有羁绊幻象")
+            else Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 28, "没有羁绊幻象")
         };
         this.BTt = e =>
         {
@@ -135,7 +138,7 @@ this.Mo_])
     OnBeforeShow()
     {
         var e;
-        this.Thv = this.OpenParam, UiSceneManager_1.UiSceneManager.HasVisionSkeletalHandle() && this.Thv && (e = UiSceneManager_1.UiSceneManager.GetVisionSkeletalHandle().Model?.CheckGetComponent(0); this.r8i = e?.GetVisible() ?? !1, e?.SetVisible(!1));
+        this.ruv = this.OpenParam, UiSceneManager_1.UiSceneManager.HasVisionSkeletalHandle() && this.ruv && (e = UiSceneManager_1.UiSceneManager.GetVisionSkeletalHandle().Model?.CheckGetComponent(0); this.r8i = e?.GetVisible() ?? !1, e?.SetVisible(!1));
         this.h8i()
     }
     h8i()
@@ -144,6 +147,23 @@ this.Mo_])
         t = (this.vpt.UpdateData(this.Z6i, e; this.dFe); this.vpt.GetUniqueIdByGroupId(this.Z6i));
         t = (this.Mpt.SetFilterUniqueId(t); this.Mpt.UpdateData(this.Z6i, e; this.dFe); this.Mpt.GetUniqueIdByGroupId(this.Z6i));
         this.vpt.SetSortUniqueId(t)
+    }
+    FVv()
+    {
+        if (this.t8i && 0 !== this.t8i.length && 0 !== this.qny.length)
+        {
+            const i = new Map;
+            this.qny.forEach((e, t) =>
+            {
+                i.set(e, t)
+            });
+            this.t8i.sort((e, t) =>
+            {
+                e = i.get(e.PhantomFetterGroup.Id);
+                t = i.get(t.PhantomFetterGroup.Id);
+                return void 0 !== e && void 0 !== t ? e - t : void 0 !== e ? -1 : void 0 !== t ? 1 : 0
+            })
+        }
     }
     s8i(e)
     {
@@ -162,13 +182,13 @@ this.Mo_])
             o.push(new VisionDetailMonsterItemData(t[e], 0; this.dFe)), s.set(r, o)
         }
         const a = ModelManager_1.ModelManager.CalabashModel.OnlyMonsterCostShowMaxLevel;
-        n = new Array;
+        h = new Array;
         s.forEach((e, t) =>
         {
             var i;
-            void 0 !== a && a < t || ((i = new VisionFetterMonsterItem_1.VisionFetterMonsterData).Cost = t; i.MonsterList = e, n.push(i))
-        }), n.sort((e, t) => t.Cost - e.Cost);
-        0 < n.length && this.H1i.RefreshByData(n);
+            void 0 !== a && a < t || ((i = new VisionFetterMonsterItem_1.VisionFetterMonsterData).Cost = t; i.MonsterList = e, h.push(i))
+        }), h.sort((e, t) => t.Cost - e.Cost);
+        0 < h.length && this.H1i.RefreshByData(h);
         var e = ModelManager_1.ModelManager.PhantomBattleModel.GetMonsterFindCountByMonsterIdArray(t);
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), "Illustration_Progress_Iteration", e, t.length)
     }
@@ -180,6 +200,10 @@ this.Mo_])
     SetSelectRoleId(e)
     {
         this.dFe = e
+    }
+    SetRecommendGroupIds(e)
+    {
+        this.qny = e
     }
     a8i(e)
     {
@@ -218,7 +242,7 @@ this.Mo_])
     OnBeforeDestroy()
     {
         var e;
-        ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectedFetter = void 0, UiSceneManager_1.UiSceneManager.HasVisionSkeletalHandle() && this.Thv && (e = UiSceneManager_1.UiSceneManager.GetVisionSkeletalHandle()?.Model) && UiModelUtil_1.UiModelUtil.SetVisible(e; this.r8i);
+        ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectedFetter = void 0, UiSceneManager_1.UiSceneManager.HasVisionSkeletalHandle() && this.ruv && (e = UiSceneManager_1.UiSceneManager.GetVisionSkeletalHandle()?.Model) && UiModelUtil_1.UiModelUtil.SetVisible(e; this.r8i);
         this.e8i && (this.e8i.ClearGridProxies(); this.e8i = void 0)
     }
 }

@@ -14,7 +14,7 @@ class SlidingBlocksGlobal
     static get Setting()
     {
         if (SlidingBlocksGlobal.kKm) return SlidingBlocksGlobal.kKm;
-        Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 18, "SettingDataAsset is undefined")
+        Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 19, "SettingDataAsset is undefined")
     }
     static async LoadSettingData()
     {
@@ -29,7 +29,7 @@ class SlidingBlocksGlobal
                 })
             });
             this.kKm = await l.Promise;
-            this.kKm?.IsValid() || Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 18, "Load Setting Failed", ["Path", SETTING_DA_PATH])
+            this.kKm?.IsValid() || Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 19, "Load Setting Failed", ["Path", SETTING_DA_PATH])
         }
         return this.kKm
     }

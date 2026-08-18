@@ -142,22 +142,22 @@ class CoopActivityData extends ActivityData_1.ActivityBaseData
     GetRoleData(t)
     {
         if (this.CoopRoleDataDict.has(t)) return this.CoopRoleDataDict.get(t);
-        Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 43, "[Coop] 获取Coop角色数据失败，roleId: " + t)
+        Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 44, "[Coop] 获取Coop角色数据失败，roleId: " + t)
     }
     GetRoleIndexByRoleId(t)
     {
         var o = [...this.CoopRoleDataDict.keys()].indexOf(t);
-        return -1 === o && Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 43, "[Coop] 获取Coop角色索引失败，roleId: " + t), o
+        return -1 === o && Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 44, "[Coop] 获取Coop角色索引失败，roleId: " + t), o
     }
     GetRoleIdByIndex(t)
     {
-        return t < 0 || t >= this.CoopRoleDataList.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 43, "[Coop] 获取Coop角色Id失败，index: " + t), -1) : this.CoopRoleDataList[t].RoleId
+        return t < 0 || t >= this.CoopRoleDataList.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 44, "[Coop] 获取Coop角色Id失败，index: " + t), -1) : this.CoopRoleDataList[t].RoleId
     }
     GetCoopLevelDataListByRoleId(t)
     {
         var o = this.CoopRoleDataDict.get(t);
         if (o) return o.GetCoopLevelDataList();
-        Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 43, "[Coop] 获取角色Coop等级数据列表失败，roleId: " + t)
+        Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 44, "[Coop] 获取角色Coop等级数据列表失败，roleId: " + t)
     }
     GetRoleMaxLevelTimeStamp(t)
     {
@@ -166,24 +166,24 @@ class CoopActivityData extends ActivityData_1.ActivityBaseData
     GetCoopLevelData(t)
     {
         if (this.CoopLevelDataDict.has(t)) return this.CoopLevelDataDict.get(t);
-        Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 43, "[Coop] 获取Coop等级数据失败，levelId: " + t)
+        Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 44, "[Coop] 获取Coop等级数据失败，levelId: " + t)
     }
     GetRoleCurCoopLevel(t)
     {
         var o = this.CoopRoleDataDict.get(t);
-        return o ? o.CurRoleLevel : (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 43, `[Coop] 获取角色Coop等级失败，roleId: ${t}，返回0`), 0)
+        return o ? o.CurRoleLevel : (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 44, `[Coop] 获取角色Coop等级失败，roleId: ${t}，返回0`), 0)
     }
     GetRoleCurCoopLevelId(t)
     {
         const o = this.CoopRoleDataDict.get(t);
         var e = ConfigManager_1.ConfigManager.CoopConfig?.GetCoopConfigAllLevel(this.Id, t);
-        return o && e ? e.find(t => t.CoopLevel === o.CurRoleLevel)?.Id ?? e[0].Id : (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 43, "[Coop] 获取角色Coop等级Id失败，roleData or allLevelConfig is null，roleId: " + t), 0)
+        return o && e ? e.find(t => t.CoopLevel === o.CurRoleLevel)?.Id ?? e[0].Id : (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 44, "[Coop] 获取角色Coop等级Id失败，roleData or allLevelConfig is null，roleId: " + t), 0)
     }
     GetRoleCurCoopLevelIdFinalZero(t)
     {
         const o = this.CoopRoleDataDict.get(t);
         var e = ConfigManager_1.ConfigManager.CoopConfig?.GetCoopConfigAllLevel(this.Id, t);
-        return o && e ? e.find(t => t.CoopLevel === o.CurRoleLevel)?.Id ?? 0 : (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 43, "[Coop] 获取角色Coop等级Id失败，roleData or allLevelConfig is null，roleId: " + t), 0)
+        return o && e ? e.find(t => t.CoopLevel === o.CurRoleLevel)?.Id ?? 0 : (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 44, "[Coop] 获取角色Coop等级Id失败，roleData or allLevelConfig is null，roleId: " + t), 0)
     }
     GetClaimedRewardCount()
     {

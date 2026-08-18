@@ -37,10 +37,6 @@ class Ornament
     {
         return this.name()
     }
-    get TypeDescription()
-    {
-        return this.typedescription()
-    }
     get BgDescription()
     {
         return this.bgdescription()
@@ -49,13 +45,17 @@ class Ornament
     {
         return this.obtainedshowdescription()
     }
+    get AttributesDescription()
+    {
+        return this.attributesdescription()
+    }
     get ShopPreviewSubTitle()
     {
         return this.shoppreviewsubtitle()
     }
-    get AttributesDescription()
+    get TypeDescription()
     {
-        return this.attributesdescription()
+        return this.typedescription()
     }
     get ItemAccess()
     {
@@ -231,19 +231,19 @@ class Ornament
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    typedescription(t)
+    bgdescription(t)
     {
         var i = this.J7.__offset(this.z7, 16);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    bgdescription(t)
+    obtainedshowdescription(t)
     {
         var i = this.J7.__offset(this.z7, 18);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    obtainedshowdescription(t)
+    attributesdescription(t)
     {
         var i = this.J7.__offset(this.z7, 20);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
@@ -255,7 +255,7 @@ class Ornament
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    attributesdescription(t)
+    typedescription(t)
     {
         var i = this.J7.__offset(this.z7, 24);
         i = i ? this.J7.__string(this.z7 + i, t) : null;

@@ -2,26 +2,28 @@
 var CommonNpcPerformComponent_1;
 __decorate = this && this.__decorate || function (t, e, i, s)
 {
-    var h;
-    r = arguments.length;
-    o = r < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
+    var r;
+    h = arguments.length;
+    o = h < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) o = Reflect.decorate(t, e, i, s);
     else
-        for (var n = t.length - 1; 0 <= n; n--)(h = t[n]) && (o = (r < 3 ? h(o) : 3 < r ? h(e, i, o) : h(e, i)) || o);
-    return 3 < r && o && Object.defineProperty(e, i, o), o
+        for (var n = t.length - 1; 0 <= n; n--)(r = t[n]) && (o = (h < 3 ? r(o) : 3 < h ? r(e, i, o) : r(e, i)) || o);
+    return 3 < h && o && Object.defineProperty(e, i, o), o
 };
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.CommonNpcPerformComponent = exports.DITHER_RATE_PER_SECOND = void 0;
+exports.CommonNpcPerformComponent = exports.LeaveVehiclePerformMontage = exports.EnterVehiclePerformMontage = exports.DITHER_RATE_PER_SECOND = void 0;
 const UE = require("ue");
 Log_1 = require("../../../../../Core/Common/Log");
 RegisterComponent_1 = require("../../../../../Core/Entity/RegisterComponent");
 MathCommon_1 = require("../../../../../Core/Utils/Math/MathCommon");
+Rotator_1 = require("../../../../../Core/Utils/Math/Rotator");
 Vector_1 = require("../../../../../Core/Utils/Math/Vector");
 MathUtils_1 = require("../../../../../Core/Utils/MathUtils");
 StateMachine_1 = require("../../../../../Core/Utils/StateMachine/StateMachine");
+StringUtils_1 = require("../../../../../Core/Utils/StringUtils");
 IComponent_1 = require("../../../../../UniverseEditor/Interface/IComponent");
 EventDefine_1 = require("../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../Common/Event/EventSystem");
@@ -51,6 +53,26 @@ MIN_IMPACT_STRENGTH = 500;
 DEFAULT_SIGHT_RANGE = 300;
 SIGHT_OPEN_DEGREE = 80;
 exports.DITHER_RATE_PER_SECOND = .33;
+class EnterVehiclePerformMontage
+{
+    constructor()
+    {
+        this.EnterVehicleDirection = 0;
+        this.Offset = Vector_1.Vector.Create();
+        this.IdealRotationOffset = Rotator_1.Rotator.Create();
+        this.Montage = ""
+    }
+}
+exports.EnterVehiclePerformMontage = EnterVehiclePerformMontage;
+class LeaveVehiclePerformMontage
+{
+    constructor()
+    {
+        this.LeaveVehicleDirection = 0;
+        this.Montage = ""
+    }
+}
+exports.LeaveVehiclePerformMontage = LeaveVehiclePerformMontage;
 let CommonNpcPerformComponent = CommonNpcPerformComponent_1 = class CommonNpcPerformComponent extends NpcPerformComponent_1.NpcPerformComponent
 {
     constructor()
@@ -85,6 +107,8 @@ let CommonNpcPerformComponent = CommonNpcPerformComponent_1 = class CommonNpcPer
         this.InterestEventController = void 0;
         this.AnyIdleLoopMontagePlaying = !1;
         this.CachedStareTargetMap = new Map;
+        this.EnterVehiclePerformMap = new Map;
+        this.LeaveVehiclePerformMap = new Map;
         this.ATl = !1;
         this.xTl = !1;
         this.PTl = !1;
@@ -100,7 +124,7 @@ let CommonNpcPerformComponent = CommonNpcPerformComponent_1 = class CommonNpcPer
         };
         this.Pz = (t, e) =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 29, "NPC切换状态", ["ConfigId";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 30, "NPC切换状态", ["ConfigId";
 this.Mne], ["旧状态";
 CommonNpcPerformComponent_1.GetStateName(t)], ["新状态";
 CommonNpcPerformComponent_1.GetStateName(e)])
@@ -110,10 +134,10 @@ CommonNpcPerformComponent_1.GetStateName(e)])
         this.cin = !1;
         this.OnNpcInAiControl = () =>
         {
-            2 === this._in ? Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 29, "关卡Ai控制中，与行为树不兼容", ["ConfigID";
+            2 === this._in ? Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 30, "关卡Ai控制中，与行为树不兼容", ["ConfigID";
 this.Entity.GetComponent(0).GetPbDataId()]) : this.IsInPlot && (this.uin = 1)
         };
-        this.InLevelAiControl = () => 1 === this._in ? (Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 29, "行为树控制中，与关卡Ai不兼容", ["ConfigID";
+        this.InLevelAiControl = () => 1 === this._in ? (Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 30, "行为树控制中，与关卡Ai不兼容", ["ConfigID";
 this.Entity.GetComponent(0).GetPbDataId()]), !1) : !this.IsInPlot && !this.cin || !(this.uin = 2);
         this.OnStartMoveWithSpline = (t, e, i) =>
         {
@@ -182,7 +206,7 @@ this.Entity.GetComponent(0).GetPbDataId()]), !1) : !this.IsInPlot && !this.cin |
         this.SightController = new NpcSightController_1.NpcSightController(this.Entity);
         this.InterestEventController = new NpcInterestEventController_1.NpcInterestEventController(this.Entity);
         this.ExpressionController = new NpcFacialExpressionController_1.NpcFacialExpressionController(this.Entity.Id);
-        this.oin && (this.InitStateMachine(); this.Owner.IsA(UE.BP_BaseNPC_C.StaticClass()) && ((t = this.Owner).CanPlayerImpact = this.Lo.IsShowStrike; t.CanLookAtPlayer = this.Lo.IsStare; this.KBr = t.CanLookAtPlayer; this.Lo.NpcHitShow ? t.CanPlayerAttack = !0 : t.CanPlayerAttack = !1; this.oin) && (this.Lo.IsShowStrike || this.Lo.NpcHitShow) && t.HitCollision.OnComponentBeginOverlap.Add(this.rin); this.jBr = this.Entity.GetComponent(134); this.jBr && this.jBr.SetSightRange(DEFAULT_SIGHT_RANGE); this.Ore(); this.zLn = this.Entity.GetComponent(54); this.rzr = this.Entity.GetComponent(136)), !0
+        this.oin && (this.InitStateMachine(); this.Iiy(); this.Owner.IsA(UE.BP_BaseNPC_C.StaticClass()) && ((t = this.Owner).CanPlayerImpact = this.Lo.IsShowStrike; t.CanLookAtPlayer = this.Lo.IsStare; this.KBr = t.CanLookAtPlayer; this.Lo.NpcHitShow ? t.CanPlayerAttack = !0 : t.CanPlayerAttack = !1; this.oin) && (this.Lo.IsShowStrike || this.Lo.NpcHitShow) && t.HitCollision.OnComponentBeginOverlap.Add(this.rin); this.jBr = this.Entity.GetComponent(134); this.jBr && this.jBr.SetSightRange(DEFAULT_SIGHT_RANGE); this.Ore(); this.zLn = this.Entity.GetComponent(54); this.rzr = this.Entity.GetComponent(136)), !0
     }
     OnActivate()
     {
@@ -264,15 +288,15 @@ this.Entity.GetComponent(0).GetPbDataId()]), !1) : !this.IsInPlot && !this.cin |
     }
     OnPlayerAttackBegin()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 42, "NPC进入受到攻击ABP动画状态 [OnPlayerAttackBegin]", ["ConfigId";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 43, "NPC进入受到攻击ABP动画状态 [OnPlayerAttackBegin]", ["ConfigId";
 this.Mne]);
         this.IsBeingAttacked = !1
     }
     OnPlayerAttackEnd()
     {
-        this.vin(!1), 3 !== this.StateMachine.CurrentState ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("NPC", 42, "NPC退出Attack状态失败 [OnPlayerAttackEnd]", ["ConfigId";
+        this.vin(!1), 3 !== this.StateMachine.CurrentState ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("NPC", 43, "NPC退出Attack状态失败 [OnPlayerAttackEnd]", ["ConfigId";
 this.Mne], ["CurrentState";
-this.StateMachine.CurrentState]) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 42, "NPC退出受到攻击ABP动画状态 [OnPlayerAttackEnd]", ["ConfigId";
+this.StateMachine.CurrentState]) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 43, "NPC退出受到攻击ABP动画状态 [OnPlayerAttackEnd]", ["ConfigId";
 this.Mne]); this.StateMachine.Switch(1))
     }
     OnPlayerImpact()
@@ -281,15 +305,15 @@ this.Mne]); this.StateMachine.Switch(1))
     }
     OnPlayerImpactBegin()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 42, "NPC进入受到冲撞ABP动画状态 [OnPlayerImpactBegin]", ["ConfigId";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 43, "NPC进入受到冲撞ABP动画状态 [OnPlayerImpactBegin]", ["ConfigId";
 this.Mne]);
         this.IsBeingImpacted = !1
     }
     OnPlayerImpactEnd()
     {
-        this.vin(!1), 4 !== this.StateMachine.CurrentState ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("NPC", 42, "NPC退出Impact状态失败 [OnPlayerImpactEnd]", ["ConfigId";
+        this.vin(!1), 4 !== this.StateMachine.CurrentState ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("NPC", 43, "NPC退出Impact状态失败 [OnPlayerImpactEnd]", ["ConfigId";
 this.Mne], ["CurrentState";
-this.StateMachine.CurrentState]) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 42, "NPC退出受到冲撞ABP动画状态 [OnPlayerImpactEnd]", ["ConfigId";
+this.StateMachine.CurrentState]) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 43, "NPC退出受到冲撞ABP动画状态 [OnPlayerImpactEnd]", ["ConfigId";
 this.Mne]); this.StateMachine.Switch(1))
     }
     OnEnterVehicle()
@@ -298,14 +322,14 @@ this.Mne]); this.StateMachine.Switch(1))
     }
     OnLeaveVehicle()
     {
-        !this.StateMachine?.Owner?.Entity || this.IsPendingDestroy || (8 !== this.StateMachine.CurrentState ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("NPC", 50, "NPC退出RideVehicle状态失败 [OnLeaveVehicle]", ["ConfigId";
+        !this.StateMachine?.Owner?.Entity || this.IsPendingDestroy || (8 !== this.StateMachine.CurrentState ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("NPC", 51, "NPC退出RideVehicle状态失败 [OnLeaveVehicle]", ["ConfigId";
 this.Mne], ["CurrentState";
 this.StateMachine.CurrentState]) : this.StateMachine.Switch(1))
     }
     OnPlayerInteractStart(t, e, i; s = void 0)
     {
-        return !(!this.TurnActionController || this.IsInPlot || (this.StateMachine ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "[NpcPerformComp.OnPlayerInteractStart] 开始执行交互转身", ["PbDataID";
-this.ActorComp?.CreatureData.GetPbDataId()]); this.TurnActionController.NeedTurn = t; this.TurnActionController.WaitTurnEnd = e; this.TurnActionController.OnTurnToInteractTargetEndHandle = i, s ? this.TurnActionController.PlayerOffset.DeepCopy(s) : this.TurnActionController.PlayerOffset.DeepCopy(Vector_1.Vector.ZeroVectorProxy), (8 === this.StateMachine.CurrentState ? this.RideVehicleState : (1 !== this.StateMachine.CurrentState && this.StateMachine.Switch(1); this.IdleState)).OnPlayerInteractTurnActionStart(), 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 50, "没有勾选NpcPerformComp, 无法交互转身", ["PbDataId";
+        return !(!this.TurnActionController || this.IsInPlot || (this.StateMachine ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 51, "[NpcPerformComp.OnPlayerInteractStart] 开始执行交互转身", ["PbDataID";
+this.ActorComp?.CreatureData.GetPbDataId()]); this.TurnActionController.NeedTurn = t; this.TurnActionController.WaitTurnEnd = e; this.TurnActionController.OnTurnToInteractTargetEndHandle = i, s ? this.TurnActionController.PlayerOffset.DeepCopy(s) : this.TurnActionController.PlayerOffset.DeepCopy(Vector_1.Vector.ZeroVectorProxy), (8 === this.StateMachine.CurrentState ? this.RideVehicleState : (1 !== this.StateMachine.CurrentState && this.StateMachine.Switch(1); this.IdleState)).OnPlayerInteractTurnActionStart(), 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 51, "没有勾选NpcPerformComp, 无法交互转身", ["PbDataId";
 this.Mne]), 1)))
     }
     OnPlayerInteractEnd()
@@ -339,16 +363,16 @@ this.Mne]), 1)))
     {
         return this.KBr
     }
-    SetLookAtPlayerEnabled(t)
+    SetLookAtPlayerEnabled(t; e = !0)
     {
-        this.KBr === t || (this.KBr = t; this.SightController?.LockSightChange(5, !t), t) || this.EnableLookAtPlayer(!1)
+        this.KBr === t || (this.KBr = t; this.SightController?.LockSightChange(5, !t), t) || this.EnableLookAtPlayer(!1, e)
     }
     SetUiOpenPerformance(t, e)
     {
-        if (this.IsInPlot) Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 29, "开启系统UI失败，剧情中开启系统UI", ["ConfigID";
+        if (this.IsInPlot) Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 30, "开启系统UI失败，剧情中开启系统UI", ["ConfigID";
 this.Entity.GetComponent(0).GetPbDataId()], ["已开启系统UI", t], ["正在开启系统UI";
 this.SystemUiState.SystemUiViewName]);
-        else if (5 === this.StateMachine.CurrentState) Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 29, "开启系统UI失败，系统UI已开启", ["ConfigID";
+        else if (5 === this.StateMachine.CurrentState) Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 30, "开启系统UI失败，系统UI已开启", ["ConfigID";
 this.Entity.GetComponent(0).GetPbDataId()], ["已开启系统UI", t], ["正在开启系统UI";
 this.SystemUiState.SystemUiViewName]);
         else
@@ -363,10 +387,10 @@ this.SystemUiState.SystemUiViewName]);
                 if (i && !(i.length < 1))
                 {
                     var s = ModelManager_1.ModelManager.CreatureModel;
-                    for (const r of i)
+                    for (const h of i)
                     {
-                        var h = s.GetEntityByPbDataId(r);
-                        h?.Valid && (h = h.Entity.GetComponent(204))?.Valid && h.SetUiOpenPerformance(t, e)
+                        var r = s.GetEntityByPbDataId(h);
+                        r?.Valid && (r = r.Entity.GetComponent(204))?.Valid && r.SetUiOpenPerformance(t, e)
                     }
                 }
             }
@@ -404,7 +428,7 @@ this.SystemUiState.SystemUiViewName]);
         i = this.ActorComp.ActorForward;
         t = t.CosineAngle2D(i);
         i = MathCommon_1.MathCommon.RadianToDegree(Math.acos(t));
-        e > MathCommon_1.MathCommon.RightAngle ? this.CollisionDirection = -1 * i : this.CollisionDirection = i, Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 42, "NPC受到冲撞", ["ConfigId";
+        e > MathCommon_1.MathCommon.RightAngle ? this.CollisionDirection = -1 * i : this.CollisionDirection = i, Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 43, "NPC受到冲撞", ["ConfigId";
 this.Mne], ["碰撞角度";
 this.CollisionDirection])
     }
@@ -478,6 +502,15 @@ this.CollisionDirection])
         var t = this.Entity.GetComponent(0)?.GetPbEntityInitData();
         t && (t = (0, IComponent_1.getComponent)(t.ComponentsData, "EntityVisibleComponent")) && t.UseHolographicEffect && this.MaterialController.LoadAndSetHolographicEffect()
     }
+    Iiy()
+    {
+        if (this.EnterVehiclePerformMap.clear(); this.LeaveVehiclePerformMap.clear(); this.Lo?.ShowOnRideInVehicle && 0 < this.Lo.ShowOnRideInVehicle.length)
+            for (const i of this.Lo.ShowOnRideInVehicle)
+            {
+                var t, e;
+                "WoodenOxenAndFlowingHorses" === i.Type && (i.MountPerformLeft && !StringUtils_1.StringUtils.IsNothing(i.MountPerformLeft.Montage) && ((t = new EnterVehiclePerformMontage).EnterVehicleDirection = 0; t.Offset.X = i.MountPerformLeft.Offset?.X ?? 0; t.Offset.Y = i.MountPerformLeft.Offset?.Y ?? 0; t.Offset.Z = i.MountPerformLeft.Offset?.Z ?? 0, t.IdealRotationOffset.Set(i.MountPerformLeft.RelativeRot?.Y ?? 0, i.MountPerformLeft.RelativeRot?.Z ?? 90, i.MountPerformLeft.RelativeRot?.X ?? 0); t.Montage = i.MountPerformLeft.Montage; this.EnterVehiclePerformMap.set(0, t)), i.MountPerformRight && !StringUtils_1.StringUtils.IsNothing(i.MountPerformRight.Montage) && ((t = new EnterVehiclePerformMontage).EnterVehicleDirection = 1; t.Offset.X = i.MountPerformRight.Offset?.X ?? 0; t.Offset.Y = i.MountPerformRight.Offset?.Y ?? 0; t.Offset.Z = i.MountPerformRight.Offset?.Z ?? 0, t.IdealRotationOffset.Set(i.MountPerformRight.RelativeRot?.Y ?? 0, i.MountPerformRight.RelativeRot?.Z ?? -90, i.MountPerformRight.RelativeRot?.X ?? 0); t.Montage = i.MountPerformRight.Montage; this.EnterVehiclePerformMap.set(1, t)), i.DismountPerformLeft && !StringUtils_1.StringUtils.IsNothing(i.DismountPerformLeft.Montage) && ((e = new LeaveVehiclePerformMontage).LeaveVehicleDirection = 0; e.Montage = i.DismountPerformLeft.Montage; this.LeaveVehiclePerformMap.set(0, e)), i.DismountPerformRight && !StringUtils_1.StringUtils.IsNothing(i.DismountPerformRight.Montage)) && ((e = new LeaveVehiclePerformMontage).LeaveVehicleDirection = 1; e.Montage = i.DismountPerformRight.Montage; this.LeaveVehiclePerformMap.set(1, e))
+            }
+    }
     HandlePendingDestroy()
     {
         this.StateMachine ? (this.IsPendingDestroy = !0; this.StateMachine.Switch(9)) : ControllerHolder_1.ControllerHolder.CreatureController.DelayRemoveEntityFinished(this.Entity)
@@ -492,9 +525,9 @@ this.CollisionDirection])
             this.ATl && (this.PTl = !0; this.wTl || this.GTl(this.PTl))
         }, void 0, void 0, t.NpcFollow.PerformerWhenExit.Range)
     }
-    EnableLookAtPlayer(t)
+    EnableLookAtPlayer(t; e = !0)
     {
-        this.xwm !== t && ((this.xwm = t) ? (this.SightTarget(Global_1.Global.BaseCharacter.CharacterActorComponent, 1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.OnChangeRole)) : (this.SightTarget(void 0, 1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.OnChangeRole)))
+        this.xwm !== t && ((this.xwm = t) ? (this.SightTarget(Global_1.Global.BaseCharacter.CharacterActorComponent, 1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.OnChangeRole)) : (e && this.SightTarget(void 0, 1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.OnChangeRole)))
     }
 };
 CommonNpcPerformComponent = CommonNpcPerformComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(204)], CommonNpcPerformComponent);

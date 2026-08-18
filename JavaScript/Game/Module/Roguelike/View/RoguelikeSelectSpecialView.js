@@ -80,7 +80,7 @@ this.sOt]]
     }
     OnStart()
     {
-        this.ulo = this.OpenParam, void 0 === this.ulo ? Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 58, "RoguelikeSelectSpecialView无效输入") : (this.Aho = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2); this.Pho); ModelManager_1.ModelManager.RoguelikeModel.CurrentRogueGainEntry = void 0; this.clo.CloseCallback = this.CloseMySelf; this.Hqe())
+        this.ulo = this.OpenParam, void 0 === this.ulo ? Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 59, "RoguelikeSelectSpecialView无效输入") : (this.Aho = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2); this.Pho); ModelManager_1.ModelManager.RoguelikeModel.CurrentRogueGainEntry = void 0; this.clo.CloseCallback = this.CloseMySelf; this.Hqe())
     }
     Hqe()
     {

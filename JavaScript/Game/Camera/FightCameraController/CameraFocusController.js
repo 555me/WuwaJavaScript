@@ -283,10 +283,10 @@ class CameraFocusController extends CameraControllerBase_1.CameraControllerBase
     }
     PostProcessConfig(t, i)
     {
-        super.PostProcessConfig(t, i), (this.RelativeYawHardMin < 0 || 180 < this.RelativeYawHardMin) && Log_1.Log.CheckError() && Log_1.Log.Error("Controller", 57, `锁定镜头配置错误，强锁定-镜头偏角最小值${this.RelativeYawHardMin}不在0-180之间`, ["Tag";
-this.Camera.CameraConfigController.GetCameraConfigTagsContent()]), (this.RelativeYawHardMax < 0 || 180 < this.RelativeYawHardMax) && Log_1.Log.CheckError() && Log_1.Log.Error("Controller", 57, `锁定镜头配置错误，强锁定-镜头偏角最大值${this.RelativeYawHardMax}不在0-180之间`, ["Tag";
-this.Camera.CameraConfigController.GetCameraConfigTagsContent()]), (this.RelativePitchHardMin < 0 || 180 < this.RelativePitchHardMin) && Log_1.Log.CheckError() && Log_1.Log.Error("Controller", 57, `锁定镜头配置错误，强锁定-镜头俯仰角最小值${this.RelativePitchHardMin}不在0-180之间`, ["Tag";
-this.Camera.CameraConfigController.GetCameraConfigTagsContent()]), (this.RelativePitchHardMax < 0 || 180 < this.RelativePitchHardMax) && Log_1.Log.CheckError() && Log_1.Log.Error("Controller", 57, `锁定镜头配置错误，强锁定-镜头俯仰角最大值${this.RelativePitchHardMax}不在0-180之间`, ["Tag";
+        super.PostProcessConfig(t, i), (this.RelativeYawHardMin < 0 || 180 < this.RelativeYawHardMin) && Log_1.Log.CheckError() && Log_1.Log.Error("Controller", 58, `锁定镜头配置错误，强锁定-镜头偏角最小值${this.RelativeYawHardMin}不在0-180之间`, ["Tag";
+this.Camera.CameraConfigController.GetCameraConfigTagsContent()]), (this.RelativeYawHardMax < 0 || 180 < this.RelativeYawHardMax) && Log_1.Log.CheckError() && Log_1.Log.Error("Controller", 58, `锁定镜头配置错误，强锁定-镜头偏角最大值${this.RelativeYawHardMax}不在0-180之间`, ["Tag";
+this.Camera.CameraConfigController.GetCameraConfigTagsContent()]), (this.RelativePitchHardMin < 0 || 180 < this.RelativePitchHardMin) && Log_1.Log.CheckError() && Log_1.Log.Error("Controller", 58, `锁定镜头配置错误，强锁定-镜头俯仰角最小值${this.RelativePitchHardMin}不在0-180之间`, ["Tag";
+this.Camera.CameraConfigController.GetCameraConfigTagsContent()]), (this.RelativePitchHardMax < 0 || 180 < this.RelativePitchHardMax) && Log_1.Log.CheckError() && Log_1.Log.Error("Controller", 58, `锁定镜头配置错误，强锁定-镜头俯仰角最大值${this.RelativePitchHardMax}不在0-180之间`, ["Tag";
 this.Camera.CameraConfigController.GetCameraConfigTagsContent()])
     }
 }

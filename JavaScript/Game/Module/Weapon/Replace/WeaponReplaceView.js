@@ -117,7 +117,7 @@ this.hko]]
     async OnBeforeStartAsync()
     {
         var e = this.OpenParam;
-        void 0 === e ? Log_1.Log.CheckError() && Log_1.Log.Error("Character", 58, "WeaponReplaceView界面输入为空") : (this.yil = e; this.SelectedIncId = e.WeaponIncId; this.RoleDataId = e.RoleId; this.Source = e.Source; this.nko = new WeaponDetailTipsComponent_1.WeaponDetailTipsComponent, await this.nko.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()); this.sko = new WeaponDetailTipsComponent_1.WeaponDetailTipsComponent, await this.sko.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), await this.yil?.InitRoleActor())
+        void 0 === e ? Log_1.Log.CheckError() && Log_1.Log.Error("Character", 59, "WeaponReplaceView界面输入为空") : (this.yil = e; this.SelectedIncId = e.WeaponIncId; this.RoleDataId = e.RoleId; this.Source = e.Source; this.nko = new WeaponDetailTipsComponent_1.WeaponDetailTipsComponent, await this.nko.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()); this.sko = new WeaponDetailTipsComponent_1.WeaponDetailTipsComponent, await this.sko.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()), await this.yil?.InitRoleActor())
     }
     OnStart()
     {
@@ -182,7 +182,7 @@ this.hko]]
         }
         catch (e)
         {
-            e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Character", 88, "还原角色武器失败", e, ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 88, "还原角色武器失败", ["error", e])
+            e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Character", 89, "还原角色武器失败", e, ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 89, "还原角色武器失败", ["error", e])
         }
     }
     OnAfterHide()
@@ -210,7 +210,7 @@ this.hko]]
     SelectedWeaponHandle(t; i = !1)
     {
         if (this.SelectedIncId !== t)
-            if (void 0 === ModelManager_1.ModelManager.InventoryModel.GetWeaponItemData(t)) Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "选中武器失败，背包不存在该武器", ["incId", t]);
+            if (void 0 === ModelManager_1.ModelManager.InventoryModel.GetWeaponItemData(t)) Log_1.Log.CheckError() && Log_1.Log.Error("Role", 59, "选中武器失败，背包不存在该武器", ["incId", t]);
             else
             {
                 this.UpdateSelectedTips(t);

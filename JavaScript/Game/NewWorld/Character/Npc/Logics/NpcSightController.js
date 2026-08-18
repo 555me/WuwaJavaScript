@@ -59,6 +59,7 @@ class NpcSightController
         this.Entity = void 0;
         this.ActorComp = void 0;
         this.AnimComp = void 0;
+        this.CharacterAnimComp = void 0;
         this.PerformComp = void 0;
         this.StareActionStackMap = new Map;
         this.TarActionType = -1;
@@ -66,9 +67,12 @@ class NpcSightController
         this.LockedStareActionTypeSet = new Set;
         this.LockActionType = -1;
         this.DisableSightTarget = !1;
+        this.mfy = 2;
+        this.gfy = void 0;
         this.Entity = t;
         this.ActorComp = this.Entity.GetComponent(2);
         this.AnimComp = this.Entity.GetComponent(49);
+        this.CharacterAnimComp = this.Entity.GetComponent(192);
         this.PerformComp = this.Entity.GetComponent(204)
     }
     Init()
@@ -80,7 +84,7 @@ class NpcSightController
         if (void 0 === t)
         {
             const e = this.StareActionStackMap.get(i);
-            return e?.IsValid() ? (e.ClearInfo(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "[NpcSightController] 移除注视目标", ["PbDataId";
+            return e?.IsValid() ? (e.ClearInfo(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "[NpcSightController] 移除注视目标", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["Target", void 0], ["Context", getActionTypeName(i)]); this.RefreshTargetType(), void this.RefreshSight()) : void 0
         }
         let e = this.StareActionStackMap.get(i);
@@ -89,7 +93,7 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["Target", void 0], ["Context", get
             if (e.TargetItem === t) return;
             e.TargetItem = t;
             e.TargetActor = void 0, e.TargetLocation.Reset();
-            e.IsDirty = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "[NpcSightController] 添加注视目标", ["PbDataId";
+            e.IsDirty = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "[NpcSightController] 添加注视目标", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["Target", t.CreatureData.GetPbDataId()], ["Context", getActionTypeName(i)])
         }
         else if (t instanceof Vector_1.Vector)
@@ -98,7 +102,7 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["Target", t.CreatureData.GetPbData
             e.TargetLocation = t;
             e.TargetItem = void 0;
             e.TargetActor = void 0;
-            e.IsDirty = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "[NpcSightController] 添加注视目标", ["PbDataId";
+            e.IsDirty = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "[NpcSightController] 添加注视目标", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["Target", t], ["Context", getActionTypeName(i)])
         }
         else if (t instanceof UE.Actor)
@@ -106,7 +110,7 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["Target", t], ["Context", getActio
             if (e.TargetActor === t) return;
             e.TargetActor = t, e.TargetLocation.Reset();
             e.TargetItem = void 0;
-            e.IsDirty = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "[NpcSightController] 添加注视目标", ["PbDataId";
+            e.IsDirty = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "[NpcSightController] 添加注视目标", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["Target";
 t.GetName()], ["Context", getActionTypeName(i)])
         }
@@ -115,10 +119,14 @@ t.GetName()], ["Context", getActionTypeName(i)])
         this.RefreshSight();
         e.IsDirty = !1
     }
+    DelaySetBlendSpaceLookAt(t)
+    {
+        this.CharacterAnimComp && this.CharacterAnimComp.EnableBlendSpaceLookAt !== t ? (this.mfy = t ? 0 : 1; this.gfy = this.ffy()) : this.Cfy()
+    }
     EnableSightChange(t, i)
     {
-        t === this.DisableSightTarget && (this.DisableSightTarget = !t, Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "[NpcSightController] 设置启用视线目标", ["PbDataId";
-this.ActorComp?.CreatureData.GetPbDataId()], ["Enable", t], ["Reason", i]), t ? (this.RefreshTargetType(); this.RefreshSight(!0)) : this.AnimComp?.SetSightTargetItem(void 0))
+        t === this.DisableSightTarget && (this.DisableSightTarget = !t, Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 51, "[NpcSightController] 设置启用视线目标", ["PbDataId";
+this.ActorComp?.CreatureData.GetPbDataId()], ["Enable", t], ["Reason", i]), t ? (this.RefreshTargetType(); this.RefreshSight(!0)) : (this.pfy(void 0); this.AnimComp?.SetSightTargetItem(void 0)))
     }
     LockSightChange(t, i)
     {
@@ -133,7 +141,7 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["Enable", t], ["Reason", i]), t ? 
             if (!this.LockedStareActionTypeSet.has(t)) return;
             this.LockedStareActionTypeSet.delete(t)
         }
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "[NpcSightController] 锁定注视级别", ["PbDataId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 51, "[NpcSightController] 锁定注视级别", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["LockType", getActionTypeName(t)], ["Lock", i]);
         this.RefreshTargetLockType();
         this.RefreshSight(!0)
@@ -141,8 +149,26 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["LockType", getActionTypeName(t)],
     RefreshSight(t = !1)
     {
         var i;
-        this.AnimComp && !this.DisableSightTarget && (i = this.StareActionStackMap.get(this.CurActionType), t || this.CurActionType !== this.TarActionType || i?.IsDirty) && (this.CurActionType = this.TarActionType, Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "[NpcSightController] 改变注视目标", ["PbDataId";
-this.ActorComp?.CreatureData.GetPbDataId()], ["ActionType", getActionTypeName(this.CurActionType)], ["LockType", getActionTypeName(this.LockActionType)]), -1 === this.TarActionType || this.TarActionType < this.LockActionType ? this.AnimComp.SetSightTargetItem(void 0) : (t = this.StareActionStackMap.get(this.TarActionType)).TargetItem ? this.AnimComp.SetSightTargetItem(t.TargetItem) : t.TargetActor ? this.AnimComp.SetSightTargetActor(t.TargetActor) : this.AnimComp.SetSightTargetPoint(t.TargetLocation))
+        this.AnimComp && !this.DisableSightTarget && (i = this.StareActionStackMap.get(this.CurActionType), t || this.CurActionType !== this.TarActionType || i?.IsDirty) && (this.CurActionType = this.TarActionType, Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "[NpcSightController] 改变注视目标", ["PbDataId";
+this.ActorComp?.CreatureData.GetPbDataId()], ["ActionType", getActionTypeName(this.CurActionType)], ["LockType", getActionTypeName(this.LockActionType)]), -1 === this.TarActionType || this.TarActionType < this.LockActionType ? (this.pfy(void 0); this.AnimComp.SetSightTargetItem(void 0)) : (t = this.StareActionStackMap.get(this.TarActionType)).TargetItem ? (this.pfy(t.TargetItem); this.AnimComp.SetSightTargetItem(t.TargetItem)) : t.TargetActor ? (this.pfy(t.TargetActor); this.AnimComp.SetSightTargetActor(t.TargetActor)) : (this.pfy(t.TargetLocation); this.AnimComp.SetSightTargetPoint(t.TargetLocation)))
+    }
+    ffy()
+    {
+        var t = this.AnimComp?.GetSightTargetItem() ?? this.AnimComp?.GetSightTargetPoint() ?? this.AnimComp?.GetSightTargetActor();
+        return t instanceof Vector_1.Vector ? Vector_1.Vector.Create(t) : t
+    }
+    vfy(t, i)
+    {
+        return void 0 === t || void 0 === i ? t === i : (0, RegisterComponent_1.isComponentInstance)(t, 1) && (0, RegisterComponent_1.isComponentInstance)(i, 1) ? t.Entity.Id === i.Entity.Id : t instanceof Vector_1.Vector && i instanceof Vector_1.Vector ? t.Equals(i) : t === i
+    }
+    pfy(t)
+    {
+        2 !== this.mfy && this.CharacterAnimComp && !this.vfy(this.gfy, t) && (t = 0 === this.mfy; this.Cfy(); this.CharacterAnimComp.EnableBlendSpaceLookAt !== t) && this.CharacterAnimComp.SetBlendSpaceLookAt(t)
+    }
+    Cfy()
+    {
+        this.mfy = 2;
+        this.gfy = void 0
     }
     RefreshTargetType()
     {

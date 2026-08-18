@@ -74,7 +74,7 @@ this.x_p()])
     Ecg()
     {
         this.Scg.length = 0;
-        1 === this.T_p ? (this.Scg.push(...this.k_p()); this.Scg.push(...this.q_p())) : (this.Scg.push(...this.B_p()); this.Scg.push(...this.lZp()); this.Scg.push(...this._Zp()))
+        1 === this.T_p ? (this.Scg.push(...this.k_p()); this.Scg.push(...this.q_p())) : (this.Scg.push(...this.B_p()); this.Scg.push(...this.dZp()); this.Scg.push(...this.mZp()))
     }
     B_p()
     {
@@ -104,7 +104,7 @@ this.x_p()])
         };
         UiManager_1.UiManager.OpenView("KurotatoPopupUnlockRoleView", e)
     }
-    lZp()
+    dZp()
     {
         const a = ModelManager_1.ModelManager.KurotatoModel.GetSettlementData()?.UnlockWeapons ?? [];
         if (0 === a.length) return [];
@@ -137,7 +137,7 @@ this.x_p()])
             }, r.push(i)
         }), r
     }
-    _Zp()
+    mZp()
     {
         var t = ModelManager_1.ModelManager.KurotatoModel.GetSettlementData();
         const r = ConfigManager_1.ConfigManager.KurotatoConfig;
@@ -315,7 +315,7 @@ this.x_p()])
         t = ConfigManager_1.ConfigManager.KurotatoConfig.GetLevelConfig(t);
         e = t?.Difficulty ?? 0;
         this.GetText(5).ShowTextNew(t?.Name ?? "");
-        this.GetTexture(4).SetColor(UE.Color.FromHex(KurotatoSettleRightPanel.M$p[e] ?? "#6a6a6a"));
+        this.GetTexture(4).SetColor(UE.Color.FromHex(KurotatoSettleRightPanel.L$p[e] ?? "#6a6a6a"));
         this.GetItem(0).SetUIActive(this.$It || this.ouf);
         this.GetItem(1).SetUIActive(!this.$It && !this.ouf);
         this.GetTexture(2).SetUIActive(!this.ouf);
@@ -330,7 +330,7 @@ this.x_p()])
         t.ScrollToGridIndex = 0;
         this.Mcg.RefreshByData(t)
     }
-}(exports.KurotatoSettleRightPanel = KurotatoSettleRightPanel).M$p = {
+}(exports.KurotatoSettleRightPanel = KurotatoSettleRightPanel).L$p = {
     [0]: "#6a6a6a",
     1: "#6639d1",
     2: "#4153db",

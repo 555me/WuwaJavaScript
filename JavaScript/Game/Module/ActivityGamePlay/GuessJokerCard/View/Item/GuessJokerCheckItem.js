@@ -59,7 +59,7 @@ class GuessJokerCheckItem extends UiPanelBase_1.UiPanelBase
         0 === e.length ? s?.() : (this.StopMove(); this.qag(), (t = e[0]) ? (t = t.GetCurrentPosition(); t = new Vector2D_1.Vector2D(t.X, t.Y + GuessJokerDefine_1.GUESS_JOKER_CARD_CHECK_ITEM_UP_OFFSET); this.RootItem.SetAnchorOffset(t.ToUeVector2D()); this.SetUiActive(!0); 1 === e.length ? this.Oag(e[0], s) : this.Gag(e, 1, () =>
         {
             s?.()
-        })) : (Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "第一张卡牌不存在"), s?.()))
+        })) : (Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "第一张卡牌不存在"), s?.()))
     }
     Gag(e, s, t)
     {
@@ -75,7 +75,7 @@ class GuessJokerCheckItem extends UiPanelBase_1.UiPanelBase
         s >= e.length ? this.Oag(e[e.length - 1], t) : (i = e[s]) ? (i = i.GetCurrentPosition(); i = new Vector2D_1.Vector2D(i.X, i.Y + GuessJokerDefine_1.GUESS_JOKER_CARD_CHECK_ITEM_UP_OFFSET); this.Nag(i, () =>
         {
             this.Gag(e, s + 1, t)
-        }, GuessJokerUtils_1.GuessJokerUtils.GetJokerParamConfig("GuessJokerCheckItemMoveTime"))) : (Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, `卡牌索引${s}不存在`); this.Oag(e[e.length - 1], t))
+        }, GuessJokerUtils_1.GuessJokerUtils.GetJokerParamConfig("GuessJokerCheckItemMoveTime"))) : (Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, `卡牌索引${s}不存在`); this.Oag(e[e.length - 1], t))
     }
     Nag(e, s; t = GuessJokerUtils_1.GuessJokerUtils.GetJokerParamConfig("GuessJokerCheckItemMoveTime"))
     {

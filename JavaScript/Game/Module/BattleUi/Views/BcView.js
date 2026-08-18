@@ -273,7 +273,7 @@ class BcView extends UiViewBase_1.UiViewBase
         1 < e ? (s = Math.floor(a / (_ * ITEM_WIDTH_MIN)); M = 1 < s ? (i = Math.floor(a / (_ * s)); C = Math.max(ITEM_WIDTH_MIN, i), s) : (C = ITEM_WIDTH_MAX, e)) : C = Math.floor(a / _);
         0 === o ? r?.SetWidth(C) : r?.SetHeight(C);
         var h = M * _;
-        p = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 30, "" + h, ["repeatCount", M]), []);
+        p = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 31, "" + h, ["repeatCount", M]), []);
         p.push(r);
         for (let e = 1; e < h; e++)
         {

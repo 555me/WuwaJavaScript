@@ -75,7 +75,7 @@ class FormationAttributeModel extends ModelBase_1.ModelBase
     {
         var t = this.zBe.get(e);
         if (t) return t;
-        Log_1.Log.CheckError() && Log_1.Log.Error("CombatInfo", 19, "尝试读取不存在的队伍属性。", ["typeId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("CombatInfo", 20, "尝试读取不存在的队伍属性。", ["typeId", e])
     }
     SetData(e, t, r, i, o, a)
     {
@@ -113,7 +113,7 @@ class FormationAttributeModel extends ModelBase_1.ModelBase
     {
         this.SetValue(e; this.GetValue(e));
         let i = this.BoundsLockerMap.get(e);
-        return i || this.BoundsLockerMap.set(e; i = new Map), i.has(r) && Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 19, "重复添加队伍属性锁", ["attrId", e], ["handle", r]), i.set(r, t);
+        return i || this.BoundsLockerMap.set(e; i = new Map), i.has(r) && Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "重复添加队伍属性锁", ["attrId", e], ["handle", r]), i.set(r, t);
         this.SetValue(e; this.GetValue(e)), r
     }
     RemoveBoundsLocker(e, t)

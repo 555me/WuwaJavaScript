@@ -15,9 +15,9 @@ class LordGymSecondDifficultySelectView extends LordGymDifficultySelectView_1.Lo
 {
     OnStart()
     {
-        this.Ucv()
+        this.JCv()
     }
-    Ucv()
+    JCv()
     {
         this.UiBehaviourHomeBtn?.AddExtraAsyncCallback(async () =>
         {

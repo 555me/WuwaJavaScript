@@ -28,28 +28,43 @@ class TableReader
     {
         var t = `SELECT BinData FROM \`${this.GetTableName()}\` WHERE ${this.GetIdString()}=` + e;
         r = new UE.KuroSqliteResultSet;
-        if (UE.KuroSqliteLibrary.Query(this.I2f(), t, r) && r.HasValue())
+        try
         {
-            var t = (0, puerts_1.$ref)(void 0);
-            if (r.GetBytes("BinData", t)) return t = new DataView((0, puerts_1.$unref)(t).slice(0)), (t = this.Parse(new byte_buffer_1.ByteBuffer(new Uint8Array(t.buffer)))) && this.RowMap.set(e, t), r.Release(), t;
-            LauncherLog_1.LauncherLog.Error(`获取${this.GetTableName()}数据字段失败，没有BinData字段`)
+            if (UE.KuroSqliteLibrary.Query(this.I2f(), t, r) && r.HasValue())
+            {
+                var a, i;
+                s = (0, puerts_1.$ref)(void 0);
+                if (r.GetBytes("BinData", s)) return a = new DataView((0, puerts_1.$unref)(s).slice(0)), (i = this.Parse(new byte_buffer_1.ByteBuffer(new Uint8Array(a.buffer)))) && this.RowMap.set(e, i), i;
+                LauncherLog_1.LauncherLog.Error(`获取${this.GetTableName()}数据字段失败，没有BinData字段`)
+            }
+            else LauncherLog_1.LauncherLog.Warn(`查询${this.GetTableName()}失败`, ["id", e])
         }
-        else LauncherLog_1.LauncherLog.Warn(`查询${this.GetTableName()}失败`, ["id", e])
+        finally
+        {
+            r.Release()
+        }
     }
     LoadFromDb()
     {
         var e = `SELECT BinData FROM \`${this.GetTableName()}\``;
         t = new UE.KuroSqliteResultSet;
-        if (!UE.KuroSqliteLibrary.Query(this.I2f(), e, t) || !t.HasValue()) return LauncherLog_1.LauncherLog.Error(`查询${this.GetTableName()}失败`), [];
-        var r = [];
-        do {
-            var i = (0, puerts_1.$ref)(void 0);
-            if (!t.GetBytes("BinData", i)) return LauncherLog_1.LauncherLog.Error(`获取${this.GetTableName()}数据字段失败，没有BinData字段`), [];
-            i = new DataView((0, puerts_1.$unref)(i).slice(0));
-            i = this.Parse(new byte_buffer_1.ByteBuffer(new Uint8Array(i.buffer)));
-            i && (r.push(i); this.RowMap.set(i.GetId(), i))
-        } while (t.MoveToNext());
-        return t.Release(), r
+        try
+        {
+            if (!UE.KuroSqliteLibrary.Query(this.I2f(), e, t) || !t.HasValue()) return LauncherLog_1.LauncherLog.Error(`查询${this.GetTableName()}失败`), [];
+            var r = [];
+            do {
+                var a = (0, puerts_1.$ref)(void 0);
+                if (!t.GetBytes("BinData", a)) return LauncherLog_1.LauncherLog.Error(`获取${this.GetTableName()}数据字段失败，没有BinData字段`), [];
+                var i = new DataView((0, puerts_1.$unref)(a).slice(0));
+                s = this.Parse(new byte_buffer_1.ByteBuffer(new Uint8Array(i.buffer)));
+                s && (r.push(s); this.RowMap.set(s.GetId(), s))
+            } while (t.MoveToNext());
+            return r
+        }
+        finally
+        {
+            t.Release()
+        }
     }
     GetAll()
     {
@@ -70,34 +85,30 @@ class TableRegistry
 }(exports.TableRegistry = TableRegistry).T2f = new Map;
 class TableReaderUtil
 {
-    static ReadArray(e, t, r, i)
+    static ReadArray(e, t, r, a)
     {
-        var a = t.__offset(r, e);
-        s = a ? t.__vector_len(r + a) : 0;
+        var i = t.__offset(r, e);
+        s = i ? t.__vector_len(r + i) : 0;
         if (0 === s) return [];
         this.xpl.length = s;
         var n = Array.from(this.xpl; this.Ppl);
-        for (let e = 0; e < s; e++) n[e] = i(t, t.__vector(r + a) + 4 * e);
+        for (let e = 0; e < s; e++) n[e] = a(t, t.__vector(r + i) + 4 * e);
         return n
     }
     static GetIntFromCommonConfig(e, t)
     {
-        var r = cpp_1.KuroApplication.ProjectContentDir() + "Aki/ConfigDB/" + this.m7f;
-        i = new UE.KuroSqliteResultSet;
-        a = `select BinData from \`${this.f7f}\` where KeyName = '${e}'`;
-        if (UE.KuroSqliteLibrary.Query(r, a, i) && i.HasValue())
+        var r, a;
+        i = cpp_1.KuroApplication.ProjectContentDir() + "Aki/ConfigDB/" + this.m7f;
+        s = new UE.KuroSqliteResultSet;
+        n = `select BinData from \`${this.f7f}\` where KeyName = '${e}'`;
+        try
         {
-            r = (0, puerts_1.$ref)(void 0);
-            if (i.GetBytes("BinData", r))
-            {
-                a = new DataView((0, puerts_1.$unref)(r).slice(0));
-                if (4 <= a.byteLength) return r = a.getInt32(0, !0), i.Release(), r;
-                i.Release()
-            }
-            else LauncherLog_1.LauncherLog.Error(`获取${this.f7f}数据字段失败，没有BinData字段`)
+            return UE.KuroSqliteLibrary.Query(i, n, s) && s.HasValue() ? (r = (0, puerts_1.$ref)(void 0); s.GetBytes("BinData", r) ? 4 <= (a = new DataView((0, puerts_1.$unref)(r).slice(0))).byteLength ? a.getInt32(0, !0) : t : (LauncherLog_1.LauncherLog.Error(`获取${this.f7f}数据字段失败，没有BinData字段`), t)) : (LauncherLog_1.LauncherLog.Error(`查询${this.f7f}失败`, ["key", e]), t)
         }
-        else LauncherLog_1.LauncherLog.Error(`查询${this.f7f}失败`, ["key", e]);
-        return t
+        finally
+        {
+            s.Release()
+        }
     }
 }(exports.TableReaderUtil = TableReaderUtil).xpl = {
     length: 0

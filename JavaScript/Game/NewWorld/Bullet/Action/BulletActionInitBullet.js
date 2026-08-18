@@ -25,7 +25,8 @@ class BulletActionInitBullet extends BulletActionBase_1.BulletActionBase
         var e = this.BulletInfo;
         l = e.BulletInitParams;
         t = e.BulletDataMain;
-        o = (e.GenerateTime = Time_1.Time.WorldTime; e.PreContextId = l.FromRemote ? 0n : l.ContextId; e.ContextId = l.FromRemote ? l.ContextId : ModelManager_1.ModelManager.CombatMessageModel.GenMessageId(), ModelManager_1.ModelManager.CombatMessageModel?.OnBulletAdded(l.SkillContextId, e.ContextId, e.BulletRowName), l.TargetId);
+        o = (e.GenerateTime = Time_1.Time.WorldTime, l.FromRemote ? l.ContextId : ModelManager_1.ModelManager.CombatMessageModel.GenMessageId());
+        o = (e.PreContextId = l.FromRemote ? 0n : l.ContextId; e.ContextId = o, ModelManager_1.ModelManager.CombatMessageModel?.OnBulletAdded(l.SkillContextId, o, e.BulletRowName), l.TargetId);
         o = (e.SetTargetById(o), e.AttackerCreatureDataComp);
         if (o)
         {

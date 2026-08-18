@@ -9,6 +9,8 @@ EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
 ModelManager_1 = require("../../Manager/ModelManager");
 UiViewBase_1 = require("../../Ui/Base/UiViewBase");
+UiManager_1 = require("../../Ui/UiManager");
+ShareBtnItem_1 = require("../Photograph/View/ShareBtnItem");
 LguiUtil_1 = require("../Util/LguiUtil");
 HandBookController_1 = require("./HandBookController");
 class HandBookPhotoView extends UiViewBase_1.UiViewBase
@@ -18,6 +20,7 @@ class HandBookPhotoView extends UiViewBase_1.UiViewBase
         super(...arguments);
         this.Wei = void 0;
         this.Kei = 0;
+        this.s3v = void 0;
         this.tNe = () =>
         {
             this.Wei && 0 !== this.Kei && (this.Kei = this.Kei - 1; this.bl())
@@ -33,17 +36,39 @@ class HandBookPhotoView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIButtonComponent], [3, UE.UITexture], [4, UE.UIText], [5, UE.UIText], [6, UE.UIText], [7, UE.UIText], [8, UE.UIText], [9, UE.UIButtonComponent], [10, UE.UIButtonComponent], [11, UE.UIButtonComponent]];
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIButtonComponent], [3, UE.UITexture], [4, UE.UIText], [5, UE.UIText], [6, UE.UIText], [7, UE.UIText], [8, UE.UIText], [9, UE.UIButtonComponent], [10, UE.UIButtonComponent], [11, UE.UIButtonComponent], [12, UE.UIItem]];
         this.BtnBindInfo = [[9;
 this.tNe], [10;
 this.iNe], [2;
 this.lyt], [11;
 this.lyt]]
     }
+    async OnBeforeStartAsync()
+    {
+        this.s3v = new ShareBtnItem_1.ShareBtnItem, await this.s3v.CreateThenShowByActorAsync(this.GetItem(12).GetOwner())
+    }
     OnStart()
     {
         this.Wei = this.OpenParam;
-        this.Wei && (this.Kei = this.Wei.Index; this.Qei(this.Kei))
+        this.Wei && (this.Kei = this.Wei.Index; this.Qei(this.Kei); this.a3v())
+    }
+    a3v()
+    {
+        this.s3v && (this.s3v.SetShareActionId(15); this.s3v.SetClickCallBack(() =>
+        {
+            var t = this.Wei.HandBookType;
+            let i = 0;
+            2 === t ? i = 5 : 7 === t && (i = 6);
+            this.Wei.Index = this.Kei;
+            t = {
+                ScreenShot: !1,
+                IsHiddenBattleView: !1,
+                ShareId: 15,
+                HandBookPhotoData: this.Wei,
+                ReportExtraType: i
+            };
+            UiManager_1.UiManager.OpenView("PhotoSaveView", t)
+        }))
     }
     Qei(t)
     {

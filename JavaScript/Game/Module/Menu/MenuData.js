@@ -216,14 +216,14 @@ class MenuData
         if (!this.GetEnable())
             for (var [e, t] of this.gac)
             {
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 95, "检查禁用覆写文本", ["sourceFunctionId", e]);
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 96, "检查禁用覆写文本", ["sourceFunctionId", e]);
                 var i = ModelManager_1.ModelManager.MenuModel?.GetDataCacheOrCurValue(e);
                 if (void 0 !== i && t.includes(i))
                 {
                     t = ModelManager_1.ModelManager.MenuModel?.GetMenuDataByFunctionId(e);
                     if (void 0 !== t)
                     {
-                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 95, "检查禁用覆写文本-找到源菜单数据", ["sourceMenuData", t.FunctionId]);
+                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 96, "检查禁用覆写文本-找到源菜单数据", ["sourceMenuData", t.FunctionId]);
                         i = t.DisableOverrideText?.get(this.FunctionId);
                         if (void 0 !== i) return i
                     }

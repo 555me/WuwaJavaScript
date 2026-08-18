@@ -31,7 +31,7 @@ class LoginGatewayController extends UiControllerBase_1.UiControllerBase
     static async ConnectGateWay(e, r, t)
     {
         var o = 1 < r.length && (t?.enabled ?? !1) && 0 < (t?.count ?? 0);
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 63, "LoginProcedure-登录网关", ["是否开启网关延时检测", o], ["HostCount", r.length], ["GatewayLatencyConfig", t], ["网络环境是否支持IPv6地址";
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 64, "LoginProcedure-登录网关", ["是否开启网关延时检测", o], ["HostCount", r.length], ["GatewayLatencyConfig", t], ["网络环境是否支持IPv6地址";
 this.SupportIpv6Address()]), o ? this.ConnectGateWayWithDetection(e, r, t) : await this.ConnectGatewayWithoutDetection(e, r)
     }
     static async ConnectGatewayWithoutDetection(t, o)
@@ -43,7 +43,7 @@ this.SupportIpv6Address()]), o ? this.ConnectGateWayWithDetection(e, r, t) : awa
                 ++e)
             {
                 var n;
-                a = (n = o[e]).host, [_, s] = this.xO0(a);
+                a = (n = o[e]).host, [_, s] = this._F0(a);
                 _ = (a = _; 2 === r && e === o.length - 1);
                 if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 16, "LoginProcedure-连接网关(不开启测速)", ["index", e], ["retryIndex", r], ["host", a], ["port", n.port], ["hasHttp", s], ["showConfirmBox", _]); i = await this.P2p(t, a, n.port, _, !1)) break e
             }
@@ -56,7 +56,7 @@ this.SupportIpv6Address()]), o ? this.ConnectGateWayWithDetection(e, r, t) : awa
         n = [];
         for (const d of e)
         {
-            var [a] = this.xO0(d.host);
+            var [a] = this._F0(d.host);
             n.push(new LoginGateWayDetection_1.LoginGateWayDetection(a, d.port, o, i))
         }
         let _ = !1;
@@ -64,7 +64,7 @@ this.SupportIpv6Address()]), o ? this.ConnectGateWayWithDetection(e, r, t) : awa
             ++r)
         {
             var s = new LoginGateWayDetection_1.LoginGateWayBatchDetection(n, i);
-            if (await s.Start(), s.IsTimeOut()) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 63, "LoginProcedure-登录网关,延时检测超时,将进行无检测登录");
+            if (await s.Start(), s.IsTimeOut()) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 64, "LoginProcedure-登录网关,延时检测超时,将进行无检测登录");
             _ = await this.ConnectGatewayWithoutDetection(t, e);
             var l = s.PickSuccessAndSortByLatency();
             if (void 0 !== l && 0 < l.length)
@@ -73,29 +73,29 @@ this.SupportIpv6Address()]), o ? this.ConnectGateWayWithDetection(e, r, t) : awa
                 {
                     var g = l[e];
                     u = g.Host;
-                    g = g.Port, [L, c] = this.xO0(u);
+                    g = g.Port, [L, c] = this._F0(u);
                     u = L;
                     L = 2 === r && e === l.length - 1;
-                    if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 63, "LoginProcedure-连接网关(开启测速)", ["index", e], ["retryIndex", r], ["TimeoutMs", i], ["host", u], ["port", g], ["hasHttp", c], ["showConfirmBox", L]); _ = await this.P2p(t, u, g, L, !0, n)) return _
+                    if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 64, "LoginProcedure-连接网关(开启测速)", ["index", e], ["retryIndex", r], ["TimeoutMs", i], ["host", u], ["port", g], ["hasHttp", c], ["showConfirmBox", L]); _ = await this.P2p(t, u, g, L, !0, n)) return _
                 }
         }
         return _
     }
-    static xO0(e)
+    static _F0(e)
     {
         return e.startsWith(HTTP_PREFIX_STRING) ? [e.substring(HTTP_PREFIX_STRING.length), !0] : e.startsWith(HTTPS_PREFIX_STRING) ? [e.substring(HTTPS_PREFIX_STRING.length), !0] : [e, !1]
     }
-    static rLv(e)
+    static POv(e)
     {
         return /^(\d{1,3}\.){3}\d{1,3}$/.test(e)
     }
-    static oLv(e)
+    static AOv(e)
     {
         return e.includes(":") && !e.includes("://")
     }
-    static async nLv(e)
+    static async UOv(e)
     {
-        if (this.rLv(e) || this.oLv(e)) return e;
+        if (this.POv(e) || this.AOv(e)) return e;
         var r = new Promise(o =>
         {
             const i = (e, r) =>
@@ -117,12 +117,12 @@ this.SupportIpv6Address()]), o ? this.ConnectGateWayWithDetection(e, r, t) : awa
     {
         ModelManager_1.ModelManager.LoginModel.SetLoginStatus(LoginDefine_1.ELoginStatus.ConvGate), ControllerHolder_1.ControllerHolder.LoginController.LogLoginProcessLink(LoginDefine_1.ELoginStatus.ConvGate), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 8, "LoginProcedure-登录网关", ["host", r], ["port", t], ["LoginTraceId", ModelManager_1.ModelManager.LoginModel.LoginTraceId]);
         var a = await Net_1.Net.ConnectAsync(r, t, 3e3, 1);
-        if (0 !== a) return o && (ModelManager_1.ModelManager.LoginModel.AddLoginFailCount(), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenConfirmBoxByTextId("ConnectGateWayFail")), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 30, "LoginProcedure-登录网关失败！", ["result", a], ["token", e], ["host", r], ["port", t]), LoginController_1.LoginController.LogLoginProcessLink(LoginDefine_1.ELoginStatus.ConvRet, Protocol_1.Aki.Protocol.Q4n.Proto_ConvGateTimeout), !1;
+        if (0 !== a) return o && (ModelManager_1.ModelManager.LoginModel.AddLoginFailCount(), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenConfirmBoxByTextId("ConnectGateWayFail")), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 31, "LoginProcedure-登录网关失败！", ["result", a], ["token", e], ["host", r], ["port", t]), LoginController_1.LoginController.LogLoginProcessLink(LoginDefine_1.ELoginStatus.ConvRet, Protocol_1.Aki.Protocol.Q4n.Proto_ConvGateTimeout), !1;
         ModelManager_1.ModelManager.LoginModel.SetReconnectInfo(e, r, t), ModelManager_1.ModelManager.LoginModel.SetLoginStatus(LoginDefine_1.ELoginStatus.ConvRet);
         ModelManager_1.ModelManager.LoginModel.SelectedUdpHost = r;
         ModelManager_1.ModelManager.LoginModel.UdpHostPickByDetection = i;
-        o = await this.nLv(r);
-        if (ModelManager_1.ModelManager.LoginModel.ResolvedIp = o; ModelManager_1.ModelManager.LoginModel.ConnectFamily = this.oLv(o) ? 6 : 4; ModelManager_1.ModelManager.LoginModel.UdpPort = t, n)
+        o = await this.UOv(r);
+        if (ModelManager_1.ModelManager.LoginModel.ResolvedIp = o; ModelManager_1.ModelManager.LoginModel.ConnectFamily = this.AOv(o) ? 6 : 4; ModelManager_1.ModelManager.LoginModel.UdpPort = t, n)
         {
             var _ = {};
             for (const s of n) _[s.Host + ":" + s.Port] = s.GetPingCosts();

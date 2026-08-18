@@ -14,7 +14,8 @@ class ItemInspectPoint
         this.TagId = 0;
         this.CancelTrace = !1;
         this.EffectConfigs = void 0;
-        this.ProtectTime = 0
+        this.ProtectTime = 0;
+        this.InteractionConfig = void 0
     }
 }
 exports.ItemInspectPoint = ItemInspectPoint;

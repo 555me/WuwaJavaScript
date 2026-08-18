@@ -73,7 +73,7 @@ let CharacterInteractivePerformComponent = class CharacterInteractivePerformComp
         };
         this.OnResponseMontageEnd = (t, e) =>
         {
-            t === this.CurResponseMontage && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 50, "[InteractivePerform] 响应Montage播放完成", ["PbDataId";
+            t === this.CurResponseMontage && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 51, "[InteractivePerform] 响应Montage播放完成", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["Signal";
 this.CurHandleRequest?.Signal], ["Montage", t?.GetName()]); this.TagComp?.RemoveTag(241043321); this.TagComp?.RemoveTag(-275469498); this.AnimComp?.MainAnimInstance?.OnMontageEnded.Remove(this.OnResponseMontageEnd); this.CurResponseMontage = void 0; this.FinishRequest())
         }
@@ -157,9 +157,9 @@ this.CurHandleRequest?.Signal], ["Montage", t?.GetName()]); this.TagComp?.Remove
         const i = this.GetRoleMontagePathFromName(e.Action);
         return "" !== i && (ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.AnimMontage; t =>
         {
-            t?.IsValid() ? (this.PlayResponseMontage(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 50, "[InteractivePerform] 播放响应Montage", ["PbDataId";
+            t?.IsValid() ? (this.PlayResponseMontage(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 51, "[InteractivePerform] 播放响应Montage", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["Signal", e.Id], ["Montage";
-t.GetName()])) : (Log_1.Log.CheckError() && Log_1.Log.Error("BasePerform", 50, "[InteractivePerform] 加载响应Montage失败", ["PbDataId";
+t.GetName()])) : (Log_1.Log.CheckError() && Log_1.Log.Error("BasePerform", 51, "[InteractivePerform] 加载响应Montage失败", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["Signal", e.Id], ["Path", i]); this.FinishRequest())
         }), !0)
     }
@@ -169,7 +169,7 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["Signal", e.Id], ["Path", i]); thi
     }
     TryInterruptResponse(t)
     {
-        return !!this.CurHandleRequest && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 50, "[InteractivePerform] 打断响应表演", ["PbDataId";
+        return !!this.CurHandleRequest && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BasePerform", 51, "[InteractivePerform] 打断响应表演", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["Reason", t]); this.ResponseActionAbort(); this.FinishRequest(), !0)
     }
     FinishRequest()

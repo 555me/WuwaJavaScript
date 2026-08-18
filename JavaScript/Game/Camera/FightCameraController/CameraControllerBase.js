@@ -124,14 +124,14 @@ this.constructor.name], ["key", n], ["value", l]); this.p1e(l, CurveUtils_1.Curv
             var a, s;
             i = o.has(e);
             r = o.has(t);
-            i && !r ? (this.SetValueFromDefaultConfig(t), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 104, "相机上下限缺少配对项，已使用默认值自动补齐", ["CameraType";
+            i && !r ? (this.SetValueFromDefaultConfig(t), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 105, "相机上下限缺少配对项，已使用默认值自动补齐", ["CameraType";
 this.constructor.name], ["missingKey";
 this.GetConfigMapValue(t)], ["defaultValue";
-this.GetConfigValue(this.GetConfigMapValue(t))])) : !i && r && (this.SetValueFromDefaultConfig(e), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Camera", 104, "相机上下限缺少配对项，已使用默认值自动补齐", ["CameraType";
+this.GetConfigValue(this.GetConfigMapValue(t))])) : !i && r && (this.SetValueFromDefaultConfig(e), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Camera", 105, "相机上下限缺少配对项，已使用默认值自动补齐", ["CameraType";
 this.constructor.name], ["missingKey";
 this.GetConfigMapValue(e)], ["defaultValue";
 this.GetConfigValue(this.GetConfigMapValue(e))]);
-            this.NeedValueCheckPairKeySet.has(e) && (a = this.GetConfigValue(this.GetConfigMapValue(e)), (s = this.GetConfigValue(this.GetConfigMapValue(t))) < a) && (i || r) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 104, "相机配置值下限大于上限，检查配置是否有误", ["CameraType";
+            this.NeedValueCheckPairKeySet.has(e) && (a = this.GetConfigValue(this.GetConfigMapValue(e)), (s = this.GetConfigValue(this.GetConfigMapValue(t))) < a) && (i || r) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 105, "相机配置值下限大于上限，检查配置是否有误", ["CameraType";
 this.constructor.name], ["key1";
 this.GetConfigMapValue(e)], ["key2";
 this.GetConfigMapValue(t)], ["value1", a], ["value2", s])
@@ -161,10 +161,10 @@ this.GetConfigMapValue(t)], ["value1", a], ["value2", s])
     }
     ShowBlockSetInfo(t)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[ShowCameraBlockSet]", ["controllerName", t]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[ShowCameraBlockSet]", ["controllerName", t]);
         this.c1e.forEach(e =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[ShowCameraBlockSet]", ["elementName", e?.constructor?.name ?? ""], ["controllerName", t])
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[ShowCameraBlockSet]", ["elementName", e?.constructor?.name ?? ""], ["controllerName", t])
         })
     }
     GetConfigMapValue(e)

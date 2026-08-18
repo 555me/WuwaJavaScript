@@ -26,12 +26,12 @@ class FlowActionUtils
                     if (Global_1.Global.BaseCharacter?.CharacterActorComponent?.Valid) return t = IComponent_1.aoiXyLayerValues[n.AoiLayer];
                     n = IComponent_1.aoizLayerValues[n.AoiZRadius], (r = Vector_1.Vector.Create()).FromConfigVector(o.Transform.Pos);
                     o = Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy, Vector_1.Vector.Dist2D(r, o) < t && (n < 0 || Math.abs(r.Z - o.Z) < n);
-                    Log_1.Log.CheckWarn() && Log_1.Log.Warn("Entity", 26, "当前角色未准备好")
+                    Log_1.Log.CheckWarn() && Log_1.Log.Warn("Entity", 27, "当前角色未准备好")
                 }
-                else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 26, "找不到BaseInfoComp，检查实体模板", ["pbDataId", e])
+                else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 27, "找不到BaseInfoComp，检查实体模板", ["pbDataId", e])
             }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 26, "Entity坐标未配置", ["pbDataId", e]);
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 26, "找不到EntityData，实体不存在", ["pbDataId", e])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 27, "Entity坐标未配置", ["pbDataId", e]);
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 27, "找不到EntityData，实体不存在", ["pbDataId", e])
     }
 }
 exports.FlowActionUtils = FlowActionUtils;

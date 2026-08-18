@@ -115,14 +115,14 @@ class AdviceCreateActor
         ResourceSystem_1.ResourceSystem.LoadAsync(s.网格体.ToAssetPathName(), UE.SkeletalMesh, (t, i) =>
         {
             e.SetSkeletalMesh(t);
-            this.d9e = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 27, "modelConfig.网格体.ToAssetPathName()读取", ["mesh", s.网格体.ToAssetPathName()]);
+            this.d9e = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 28, "modelConfig.网格体.ToAssetPathName()读取", ["mesh", s.网格体.ToAssetPathName()]);
             this.I9e()
         }, 100, i);
         const o = ConfigManager_1.ConfigManager.MotionConfig.GetMotionAnimation(t);
         if (ResourceSystem_1.ResourceSystem.LoadAsync(o, UE.AnimationAsset, (t, i) =>
             {
                 this.m9e = !0;
-                this.y9e = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 27, "动画读取", ["animation", o]);
+                this.y9e = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 28, "动画读取", ["animation", o]);
                 this.I9e()
             }, 100, i); e.SetPlayRate(1); e.SetPosition(1); this.l9e)
         {
@@ -130,7 +130,7 @@ class AdviceCreateActor
             const r = ConfigManager_1.ConfigManager.AdviceConfig.GetAdviceModelMat();
             ResourceSystem_1.ResourceSystem.LoadAsync(r, UE.PD_CharacterControllerData_C, (t, i) =>
             {
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 27, "溯言特效读取", ["effectPath", r]);
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 28, "溯言特效读取", ["effectPath", r]);
                 this.C9e = !0;
                 this.Td && (this._9e = this.l9e.AddMaterialControllerData(t));
                 this.I9e()
@@ -140,7 +140,7 @@ class AdviceCreateActor
     }
     I9e()
     {
-        this.C9e && this.d9e && this.m9e && this.Td && this.SkeletalMeshInternal && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 27, "显示Mesh"); this.SkeletalMeshInternal.SetHiddenInGame(!1); this.SkeletalMeshInternal.Play(!0); this.y9e) && this.SkeletalMeshInternal.PlayAnimation(this.y9e, !1)
+        this.C9e && this.d9e && this.m9e && this.Td && this.SkeletalMeshInternal && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Advice", 28, "显示Mesh"); this.SkeletalMeshInternal.SetHiddenInGame(!1); this.SkeletalMeshInternal.Play(!0); this.y9e) && this.SkeletalMeshInternal.PlayAnimation(this.y9e, !1)
     }
     f9e()
     {

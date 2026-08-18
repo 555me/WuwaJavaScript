@@ -12,10 +12,10 @@ class BabelTowerHardLevelStarItem extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.i60 = void 0;
+        this.V60 = void 0;
         this.ISC = () =>
         {
-            this.i60?.()
+            this.V60?.()
         }
     }
     OnRegisterComponent()
@@ -26,7 +26,7 @@ this.ISC]]
     }
     SetLookBtnClickCallback(e)
     {
-        this.i60 = e
+        this.V60 = e
     }
     RefreshStar(e)
     {

@@ -51,7 +51,7 @@ class TicTacToeAiController extends TicTacToeController_1.TicTacToeController
     {
         var i = this.SelectIndex;
         s = super.MovePiece(t);
-        return s || Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 36, "[TicTacToe]AI Move Failed", ["oldIndex", i], ["newIndex", t]), s
+        return s || Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 37, "[TicTacToe]AI Move Failed", ["oldIndex", i], ["newIndex", t]), s
     }
     OnStartRound()
     {

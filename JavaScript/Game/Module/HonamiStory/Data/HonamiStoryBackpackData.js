@@ -112,7 +112,7 @@ class HonamiStoryBackpackData
     {
         var i = this.AQ.get(t);
         if (i) return i;
-        e && Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 58, "ItemDataMap not found instanceId: " + t)
+        e && Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 59, "ItemDataMap not found instanceId: " + t)
     }
     GetItemDataByPosition(t)
     {

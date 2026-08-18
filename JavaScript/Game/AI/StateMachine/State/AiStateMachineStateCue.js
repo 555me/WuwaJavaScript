@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.AiStateMachineStateCue = void 0;
-const AiStateMachine_1 = require("../AiStateMachine");
+const CombatLog_1 = require("../../../Utils/CombatLog");
+AiStateMachine_1 = require("../AiStateMachine");
 AiStateMachineState_1 = require("./AiStateMachineState");
 class AiStateMachineStateCue extends AiStateMachineState_1.AiStateMachineState
 {
@@ -13,6 +14,9 @@ class AiStateMachineStateCue extends AiStateMachineState_1.AiStateMachineState
         super(...arguments);
         this.Vre = void 0;
         this.Ine = !1;
+        this.ConfigReplaceTagId = 0;
+        this.ConfigReplaceTagName = "";
+        this.jL0 = void 0;
         this.Tne = void 0;
         this.Lne = 0;
         this.Dne = !1;
@@ -22,8 +26,15 @@ class AiStateMachineStateCue extends AiStateMachineState_1.AiStateMachineState
     {
         this.Ine = t.BindCue.HideOnLoading;
         this.Vre = [];
-        for (const i of t.BindCue.CueIds) this.Vre.push(i);
-        return !0
+        for (const s of t.BindCue.CueIds) this.Vre.push(s);
+        var i;
+        return this.ConfigReplaceTagId = t.BindCue.ConfigReplaceTagId;
+        this.ConfigReplaceTagName = t.BindCue.ConfigReplaceTagName;
+        this.ConfigReplaceTagName && "None" !== this.ConfigReplaceTagName && (this.jL0 = this.Node.FindStateRepPerfConfig(this.ConfigReplaceTagName), "Effects" === this.jL0?.Type ? (t = this.jL0).GamePlayCues && (i = this.Vre; this.Vre = [...t.GamePlayCues], CombatLog_1.CombatLog.Info("StateMachineNew"; this.Node?.Entity, "StateCue特效替换成功", ["原CueIds", i], ["新CueIds";
+this.Vre])) : this.jL0 && CombatLog_1.CombatLog.Error("StateMachineNew"; this.Node?.Entity, "StateCue替换配置错误，替换配置不生效", ["节点";
+this.Node.Name], ["ConfigReplaceTagName";
+this.ConfigReplaceTagName], ["配置覆盖Type";
+this.jL0.Type])), !0
     }
     OnActivate()
     {

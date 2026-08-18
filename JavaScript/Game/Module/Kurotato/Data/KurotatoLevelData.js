@@ -20,7 +20,7 @@ class KurotatoLevelData
         this.dTp = 0;
         this.mTp = 0;
         this.gTp = 0;
-        this.Ls0 = void 0;
+        this.xs0 = void 0;
         this.Lo = t;
         this.LOe = e
     }
@@ -79,23 +79,23 @@ class KurotatoLevelData
     }
     get ArchiveWave()
     {
-        return this.Ls0?.PEp ?? -1
+        return this.xs0?.PEp ?? -1
     }
     get IsArchiveSpecialWave()
     {
-        return 1 === this.Ls0?.UUv
+        return 1 === this.xs0?.NYv
     }
     set ArchivedData(t)
     {
-        this.Ls0 = t
+        this.xs0 = t
     }
     get ArchivedData()
     {
-        return this.Ls0
+        return this.xs0
     }
     get HasArchivedData()
     {
-        return void 0 !== this.Ls0
+        return void 0 !== this.xs0
     }
     get HasHistory()
     {

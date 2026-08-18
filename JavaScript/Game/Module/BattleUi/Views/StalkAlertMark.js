@@ -119,7 +119,7 @@ class StalkAlertMark extends EntityHeadIconItem_1.EntityHeadIconItem
     CheckShowUiCondition()
     {
         var t;
-        return this.AiComponent ? ((t = this.E$e.WasRecentlyRenderedOnScreen() || this.AiComponent.AiController.AiAlert.CheckInAlertRange() || 0 < this.AiComponent.AiController.AiAlert.AlertValue) && !this.GetActive() && (this.SetActive(!0); this.SPe?.PlaySequencePurely("Start")), !t && this.GetActive() && this.SetActive(!1), t) : (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 42, "警戒NPC不能正常获取AiComponent"), !1)
+        return this.AiComponent ? ((t = this.E$e.WasRecentlyRenderedOnScreen() || this.AiComponent.AiController.AiAlert.CheckInAlertRange() || 0 < this.AiComponent.AiController.AiAlert.AlertValue) && !this.GetActive() && (this.SetActive(!0); this.SPe?.PlaySequencePurely("Start")), !t && this.GetActive() && this.SetActive(!1), t) : (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 43, "警戒NPC不能正常获取AiComponent"), !1)
     }
     get AiComponent()
     {

@@ -113,7 +113,7 @@ class ResourceSystem
             var t = ResourceSystem.iJ(s);
             if (t)
             {
-                1 === t[2] && Log_1.Log.CheckError() && Log_1.Log.Error("Resource", 62, "异步加载的类型不允许走同步加载，请先异步加载", ["type", s]);
+                1 === t[2] && Log_1.Log.CheckError() && Log_1.Log.Error("Resource", 63, "异步加载的类型不允许走同步加载，请先异步加载", ["type", s]);
                 var r = ResourceSystem.oJ(s, t);
                 if (r)
                 {
@@ -267,7 +267,7 @@ e.GetClass().GetName()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Reso
             {
                 const R = TimerSystem_1.GameplayTimerSystem.Delay(() =>
                 {
-                    Log_1.Log.CheckError() && Log_1.Log.Error("Resource", 30, "资源加载超时", ["path", e])
+                    Log_1.Log.CheckError() && Log_1.Log.Error("Resource", 31, "资源加载超时", ["path", e])
                 }, exports.ASYNC_LOAD_TIMEOUT_MS);
                 ResourceSystem.Bxa.set(a, new LoadCallbackTask(a, r, R, () =>
                 {
@@ -303,7 +303,7 @@ e.GetClass().GetName()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Reso
     {
         ResourceSystem.WY.Release(e);
         var s = ResourceSystem.Bxa.get(e);
-        void 0 !== s ? (s.TimeoutTimer?.Valid() && TimerSystem_1.GameplayTimerSystem.Remove(s.TimeoutTimer), ResourceSystem.Bxa.delete(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Resource", 30, "取消Loading中的异步加载", ["id", e])) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Resource", 30, "取消等待回调的异步加载", ["id", e]), ResourceSystem.ZY.add(e))
+        void 0 !== s ? (s.TimeoutTimer?.Valid() && TimerSystem_1.GameplayTimerSystem.Remove(s.TimeoutTimer), ResourceSystem.Bxa.delete(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Resource", 31, "取消Loading中的异步加载", ["id", e])) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Resource", 31, "取消等待回调的异步加载", ["id", e]), ResourceSystem.ZY.add(e))
     }
     static IsAsyncLoadingThreadEnabled()
     {

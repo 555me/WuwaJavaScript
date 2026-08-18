@@ -69,7 +69,7 @@ class LordGymThirdBossSelectView extends LordGymLordEntranceSelectView_1.LordGym
         this.LordEntranceList && 7 < this.LordEntranceList.length && (this.GetVerticalLayout(8).SetAlign(0); this.GetVerticalLayout(8).SetHeightFitToChildren(!0));
         this.CaptionItem?.SetHomeBtnShowState(!0);
         this.CaptionItem?.SetCloseCallBack(this.I5t);
-        this.Ucv();
+        this.JCv();
         this.OpenParam?.IsPlaySpecialSequence ? this.UiViewSequence.StartSequenceName = "StartZ" : this.UiViewSequence.StartSequenceName = "Start01"
     }
     GetBlackScreenTypeOnOpenViewLoadScene()
@@ -144,7 +144,7 @@ class LordGymThirdBossSelectView extends LordGymLordEntranceSelectView_1.LordGym
     {
         EffectSystem_1.EffectSystem.IsValid(this.EBf) && (EffectSystem_1.EffectSystem.StopEffectById(this.EBf, "[LordGymThirdBossSelectView.OnBeforeDestroy]", !0); this.EBf = 0), InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.RestoreDungeonEntranceEntity()
     }
-    Ucv()
+    JCv()
     {
         this.UiBehaviourHomeBtn?.AddExtraAsyncCallback(async () =>
         {

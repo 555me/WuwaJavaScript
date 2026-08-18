@@ -11,16 +11,16 @@ class InteractReleaseComponent extends HotKeyComponent_1.HotKeyComponent
     constructor()
     {
         super(...arguments);
-        this.GUp = void 0
+        this.FUp = void 0
     }
     OnPress(e)
     {
-        this.GUp = ControllerHolder_1.ControllerHolder.UiNavigationNewController.GetCurrentNavigationFocusListener(), ControllerHolder_1.ControllerHolder.UiNavigationNewController.Interact(!0, e.Id)
+        this.FUp = ControllerHolder_1.ControllerHolder.UiNavigationNewController.GetCurrentNavigationFocusListener(), ControllerHolder_1.ControllerHolder.UiNavigationNewController.Interact(!0, e.Id)
     }
     OnRelease(e)
     {
-        ControllerHolder_1.ControllerHolder.UiNavigationNewController.InteractRelease(e.Id; this.GUp);
-        this.GUp = void 0
+        ControllerHolder_1.ControllerHolder.UiNavigationNewController.InteractRelease(e.Id; this.FUp);
+        this.FUp = void 0
     }
     OnRefreshSelfHotKeyState(e)
     {
@@ -30,7 +30,7 @@ class InteractReleaseComponent extends HotKeyComponent_1.HotKeyComponent
     HandleLogicAfterRefresh(e)
     {
         e = e.GetFocusListener();
-        this.GUp && this.GUp !== e && this.OnRelease(this.GetHotKeyConfig())
+        this.FUp && this.FUp !== e && this.OnRelease(this.GetHotKeyConfig())
     }
     OnRefreshHotKeyText(e)
     {

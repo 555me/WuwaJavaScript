@@ -46,11 +46,11 @@ class HelpGuideView extends UiViewBase_1.UiViewBase
         };
         this.hPe = (i, t, s) =>
         {
-            var e = void 0;
-            return (e = new TutorialPageItem_1.TutorialPageItem(t)).Init(), e.UpdateShow(!1),
+            var h = void 0;
+            return (h = new TutorialPageItem_1.TutorialPageItem(t)).Init(), h.UpdateShow(!1),
             {
                 Key: s,
-                Value: e
+                Value: h
             }
         }
     }
@@ -90,7 +90,8 @@ this.aPe]]
     OnStart()
     {
         this.Og(0);
-        this.GetItem(14).SetUIActive(!1)
+        this.GetItem(14).SetUIActive(!1);
+        this.GetButton(13).RootUIComp.SetUIActive(!1)
     }
     OnBeforeShow()
     {

@@ -162,7 +162,7 @@ class BindingExpressionComponentHolder
         let i = 0;
         1 === e && (i = 2);
         e = this.Yre.ContainTag(16) || "Disabled" !== ModelManager_1.ModelManager.AutoRunModel.GetAutoRunMode();
-        t ? ((t = this.Ohg()).MainStepInfo || t.SubStepInfos && 0 !== t.SubStepInfos.length) && (this.Rhg ? (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GeneralLogicTreeUpdateShowTrackText, t, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GeneralLogicTree", 74, "更新追踪文本显示", ["showData", t])) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GeneralLogicTreeStartShowTrackText, t, i, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GeneralLogicTree", 74, "开始追踪文本显示", ["showData", t]); this.Rhg = !0)) : this.Rhg && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GeneralLogicTreeEndShowTrackText; this.Yre.TreeIncId, i, e); this.Rhg = !1, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("GeneralLogicTree", 74, "结束追踪文本显示")
+        t ? ((t = this.Ohg()).MainStepInfo || t.SubStepInfos && 0 !== t.SubStepInfos.length) && (this.Rhg ? (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GeneralLogicTreeUpdateShowTrackText, t, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GeneralLogicTree", 75, "更新追踪文本显示", ["showData", t])) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GeneralLogicTreeStartShowTrackText, t, i, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GeneralLogicTree", 75, "开始追踪文本显示", ["showData", t]); this.Rhg = !0)) : this.Rhg && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GeneralLogicTreeEndShowTrackText; this.Yre.TreeIncId, i, e); this.Rhg = !1, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("GeneralLogicTree", 75, "结束追踪文本显示")
     }
     qhg(t, e)
     {

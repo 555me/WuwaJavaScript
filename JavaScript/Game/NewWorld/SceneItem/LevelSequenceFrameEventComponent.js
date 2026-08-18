@@ -42,7 +42,7 @@ let LevelSequenceFrameEventComponent = LevelSequenceFrameEventComponent_1 = clas
             for (; 0 < this.aZu.length;)
             {
                 var e = this.aZu[this.aZu.length - 1];
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 26, "[SceneItemReference][EventComp] 补做遗漏的帧事件", ["key", e.Key], ["id";
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 27, "[SceneItemReference][EventComp] 补做遗漏的帧事件", ["key", e.Key], ["id";
 this.wDe]);
                 this.iRl.has(e.Key) ? this.ExecuteEvent(e.Key) : this.aZu.pop()
             }
@@ -58,7 +58,7 @@ this.wDe]);
         for ([t, n] of [[o;
 this.oRl], [e;
 this.nRl]])
-            for (const i of t) "EventMark" === i.Type ? this.iRl.has(i.Key) ? Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 26, "[SceneItemReference][EventComp] 场景引用实体帧事件组件key重复") : this.iRl.set(i.Key, i) : "Mark" === i.Type && (n.has(i.Key) ? Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 26, "[SceneItemReference][EventComp] 场景引用实体帧事件组件key重复") : n.set(i.Key, t.indexOf(i)));
+            for (const i of t) "EventMark" === i.Type ? this.iRl.has(i.Key) ? Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 27, "[SceneItemReference][EventComp] 场景引用实体帧事件组件key重复") : this.iRl.set(i.Key, i) : "Mark" === i.Type && (n.has(i.Key) ? Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 27, "[SceneItemReference][EventComp] 场景引用实体帧事件组件key重复") : n.set(i.Key, t.indexOf(i)));
         return !0
     }
     OnClear()
@@ -70,9 +70,9 @@ this.nRl]])
     {
         var t;
         n = this.iRl.get(e);
-        n ? ((t = this.aZu.pop()) && t.Key === e || Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 26, "[SceneItemReference][EventComp] 帧事件执行顺序有错误", ["key", e], ["id";
-this.wDe]), n.ActionList && ((t = LevelGeneralContextDefine_1.EntityContext.Create(this.Entity.Id)).ClientExecuteActions = !0; t.SequencePath = this.pJC, Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[SceneItemReference][EventComp] 执行帧事件", ["key", e], ["id";
-this.wDe]), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(n.ActionList, t); this.sRl(e))) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 26, "[SceneItemReference][EventComp] 找不到key", ["key", e], ["id";
+        n ? ((t = this.aZu.pop()) && t.Key === e || Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 27, "[SceneItemReference][EventComp] 帧事件执行顺序有错误", ["key", e], ["id";
+this.wDe]), n.ActionList && ((t = LevelGeneralContextDefine_1.EntityContext.Create(this.Entity.Id)).ClientExecuteActions = !0; t.SequencePath = this.pJC, Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[SceneItemReference][EventComp] 执行帧事件", ["key", e], ["id";
+this.wDe]), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(n.ActionList, t); this.sRl(e))) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 27, "[SceneItemReference][EventComp] 找不到key", ["key", e], ["id";
 this.wDe])
     }
     OnSequencePlayToMark(e, n, t, o)
@@ -95,8 +95,8 @@ this.wDe])
                         break
                     }
                     this.aZu.push(a[e])
-                } t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[SceneItemReference][EventComp] 补帧", ["id";
-this.wDe], ["mark", e], ["frame", n], ["isForwards", r], ["request key", t?.Key]); this.sRl(t.Key)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[SceneItemReference][EventComp] 切换状态，准备执行帧事件：", ["id";
+                } t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[SceneItemReference][EventComp] 补帧", ["id";
+this.wDe], ["mark", e], ["frame", n], ["isForwards", r], ["request key", t?.Key]); this.sRl(t.Key)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[SceneItemReference][EventComp] 切换状态，准备执行帧事件：", ["id";
 this.wDe], ["list";
 this.aZu])
         }
@@ -106,7 +106,7 @@ this.aZu])
         var t = Protocol_1.Aki.Protocol.Tp_.create();
         t.ORs = ModelManager_1.ModelManager.CreatureModel.GetWorldOwner();
         t.F4n = this.Wpo;
-        t.Z4n = e, Net_1.Net.Call(24624, t; e =>
+        t.Z4n = e, Net_1.Net.Call(26683, t; e =>
         {})
     }
 };

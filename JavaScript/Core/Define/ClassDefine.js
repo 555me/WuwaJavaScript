@@ -179,6 +179,7 @@ classDefined = {
     TsUiBlur_C: ["/Game/Aki/TypeScript/Game/Module/UiComponent/Effect/TsUiBlur.TsUiBlur_C", 0],
     TsAnimNotifyStateAddBuff_C: ["/Game/Aki/TypeScript/Game/AnimNotifyState/TsAnimNotifyStateAddBuff.TsAnimNotifyStateAddBuff_C", 0],
     TsAnimNotifyAddBuff_C: ["/Game/Aki/TypeScript/Game/AnimNotify/TsAnimNotifyAddBuff.TsAnimNotifyAddBuff_C", 0],
+    TsAnimNotifyRemoveBuff_C: ["/Game/Aki/TypeScript/Game/AnimNotify/TsAnimNotifyRemoveBuff.TsAnimNotifyRemoveBuff_C", 0],
     TsAnimNotifyChangeWeather_C: ["/Game/Aki/TypeScript/Game/AnimNotify/TsAnimNotifyChangeWeather.TsAnimNotifyChangeWeather_C", 0],
     TsAnimNotifyStateHideMesh_C: ["/Game/Aki/TypeScript/Game/AnimNotifyState/TsAnimNotifyStateHideMesh.TsAnimNotifyStateHideMesh_C", 0],
     BP_MoraleEffectConfig_C: ["/Game/Aki/Data/UI/View/Morale/BP_MoraleEffectConfig.BP_MoraleEffectConfig_C", 1],
@@ -203,7 +204,10 @@ classDefined = {
     BP_PhysicsAttachedBase_C: ["/Game/Aki/GamePlay/InteractiveObject/BP_PhysicsAttachedBase.BP_PhysicsAttachedBase_C", 1],
     BP_SkiConfig_C: ["/Game/Aki/Data/Level/Ski/BP_SkiConfig.BP_SkiConfig_C", 0],
     BP_RailSlideConfig_C: ["/Game/Aki/Data/Level/RailSlide/BP_RailSlideConfig.BP_RailSlideConfig_C", 0],
+    BP_RailSlideFollowerConfig_C: ["/Game/Aki/Data/Level/RailSlideFollower/BP_RailSlideFollowerConfig.BP_RailSlideFollowerConfig_C", 0],
     BP_KeepFollowingConfig_C: ["/Game/Aki/Data/Level/KeepFollowing/BP_KeepFollowingConfig.BP_KeepFollowingConfig_C", 0],
+    BP_AttachMoveConfig_C: ["/Game/Aki/Data/Level/AttachMove/BP_AttachMoveConfig.BP_AttachMoveConfig_C", 0],
+    BP_AssistedWalkConfig_C: ["/Game/Aki/Data/Level/AssistedWalk/BP_AssistedWalkConfig.BP_AssistedWalkConfig_C", 0],
     PD_HolographicEffect_C: ["/Game/Aki/TypeScript/Game/NewWorld/Character/SimpleNpc/Blueprint/PD_HolographicEffect.PD_HolographicEffect_C", 0],
     BP_NPCMaterialController_C: ["/Game/Aki/TypeScript/Game/NewWorld/Character/SimpleNpc/Blueprint/BP_NPCMaterialController.BP_NPCMaterialController_C", 0],
     BP_FollowShooterConfig_C: ["/Game/Aki/Data/Fight/FollowShooter/BP_FollowShooterConfig.BP_FollowShooterConfig_C", 0],
@@ -268,7 +272,7 @@ classDefined = {
     BP_OverShoulderModeConfig_C: ["/Game/Aki/Character/Role/Common/Data/Structure/BP_OverShoulderModeConfig.BP_OverShoulderModeConfig_C", 1],
     BP_Fx_Scanning_C: ["/Game/Aki/Effect/BluePrint/BP_FX_Common/BP_Fx_Scanning.BP_Fx_Scanning_C", 0],
     BP_Plane_C: ["/Game/Aki/Data/Level/PlaneYinyou/BP/BP_Plane.BP_Plane_C", 1],
-    Bp_Tetris_C: ["/Game/Aki/Data/GamePlay/Tetris/Bp_Tetris.Bp_Tetris_C", 1],
+    Bp_Tetris_C: ["/Game/Aki/Data/Gameplay/Tetris/Bp_Tetris.Bp_Tetris_C", 1],
     BP_RhythmGameConfig_C: ["/Game/Aki/Data/Gameplay/RhythmGame/BP_RhythmGameConfig.BP_RhythmGameConfig_C", 0],
     BP_BulletHitWorldEntityBridge_C: ["/Game/Aki/Data/Fight/BP_BulletHitWorldEntityBridge.BP_BulletHitWorldEntityBridge_C", 0],
     BP_Fever_Bar_C: ["/Game/Aki/Data/SimpleCombat/3_3Pinball/GameBase/SpawnObj/BP_Fever_Bar.BP_Fever_Bar_C", 1],
@@ -289,6 +293,7 @@ classDefined = {
     BP_PhysicsActor_Parent_C: ["/Game/Aki/Render/RuntimeBP/PCG/Physics_Actor/BP_PhysicsActor_Parent.BP_PhysicsActor_Parent_C", 2],
     BPI_BridgeModels_BrokenMobile_C: ["/Game/Aki/Render/RuntimeBP/PCG/PBD_PhysicBridge/BP/BPI_BridgeModels_BrokenMobile.BPI_BridgeModels_BrokenMobile_C", 0],
     BP_DollGrabMahcineConveyorBelt_C: ["/Game/Aki/Render/RuntimeBP/Scene/Common/DollMachine/BP_DollGrabMahcineConveyorBelt.BP_DollGrabMahcineConveyorBelt_C", 2],
+    UniverseRpcBlueprintFunctionLibrary_C: ["/Game/Aki/TypeScript/Test/GM/UniverseRpc/UniverseRpcBlueprintFunctionLibrary.UniverseRpcBlueprintFunctionLibrary_C", 0],
     BPI_CarPaintChange_C: ["/Game/Aki/Render/RuntimeBP/PCG/CarPaint/BluePrints/BPI_CarPaintChange.BPI_CarPaintChange_C", 0]
 };
 structDefined = {

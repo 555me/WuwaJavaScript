@@ -79,7 +79,7 @@ let GodKingFrequencyControllerComponent = class GodKingFrequencyControllerCompon
     gld(e)
     {
         var t;
-        ModelManager_1.ModelManager.AvoidanceModel.UseRVOAvoidance && (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity)?.Valid && t.Entity?.Valid && (t = t.Entity.CheckGetComponent(193)) && t.CharacterMovement && (t.CharacterMovement.SetAvoidanceGroupMask(ModelManager_1.ModelManager.AvoidanceModel.PlayerAvoidanceGroupMask), t.CharacterMovement.GetCharacterOwner() ? t.CharacterMovement.SetAvoidanceEnabled(e) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 72, "[GodKingFrequencyControllerComponent.SetAvoidanceEnabled] OnStart调用的时机太早了"))
+        ModelManager_1.ModelManager.AvoidanceModel.UseRVOAvoidance && (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity)?.Valid && t.Entity?.Valid && (t = t.Entity.CheckGetComponent(193)) && t.CharacterMovement && (t.CharacterMovement.SetAvoidanceGroupMask(ModelManager_1.ModelManager.AvoidanceModel.PlayerAvoidanceGroupMask), t.CharacterMovement.GetCharacterOwner() ? t.CharacterMovement.SetAvoidanceEnabled(e) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[GodKingFrequencyControllerComponent.SetAvoidanceEnabled] OnStart调用的时机太早了"))
     }
     Sld(e)
     {
@@ -100,7 +100,7 @@ let GodKingFrequencyControllerComponent = class GodKingFrequencyControllerCompon
             o.ClearStopMoveCallback();
             var e;
             t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(n);
-            t?.Valid && this.Eld(n, IAction_1.entityStateConfig.呓语雕像状态.破坏阶段4) ? (e = (this.fld = t).Entity?.CheckGetComponent(94)) && e.IsOverlappingPlayer() && this.Ild(t, !0) : Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 72, "[GodKingFrequencyControllerComponent.TryMoveToStatue] 目标雕塑实体已经无了")
+            t?.Valid && this.Eld(n, IAction_1.entityStateConfig.呓语雕像状态.破坏阶段4) ? (e = (this.fld = t).Entity?.CheckGetComponent(94)) && e.IsOverlappingPlayer() && this.Ild(t, !0) : Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 73, "[GodKingFrequencyControllerComponent.TryMoveToStatue] 目标雕塑实体已经无了")
         }); this.fld = void 0, o.AddMoveTarget(e), !0)
     }
     Eld(e, t)
@@ -114,7 +114,7 @@ let GodKingFrequencyControllerComponent = class GodKingFrequencyControllerCompon
         {
             var n = [];
             for (const o of this.Lo.StatueEntityIdList) o !== this.fld.PbDataId && this.Eld(o, IAction_1.entityStateConfig.呓语雕像状态.破坏阶段4) && n.push(o);
-            0 === n.length ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 72, "[GodKingFrequencyControllerComponent.StatueOnMyPlayerInOutRangeLocal] 没找到可去的其他雕塑"); this.$ne()) : (t = MathUtils_1.MathUtils.GetRandomItem(n); this.Mld(t))
+            0 === n.length ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 73, "[GodKingFrequencyControllerComponent.StatueOnMyPlayerInOutRangeLocal] 没找到可去的其他雕塑"); this.$ne()) : (t = MathUtils_1.MathUtils.GetRandomItem(n); this.Mld(t))
         }
     }
     vld()
@@ -127,7 +127,7 @@ let GodKingFrequencyControllerComponent = class GodKingFrequencyControllerCompon
                     var t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(n);
                     t && t.Entity?.Valid && EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, t.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.Ild.bind(this, t))
                 }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 72, "[GodKingFrequencyControllerComponent.InitStatues] 等待雕像实体创建超时")
+            else Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[GodKingFrequencyControllerComponent.InitStatues] 等待雕像实体创建超时")
         }, EACH_WAIT_ENTITY_OVER_TIME * this.Lo.StatueEntityIdList.length, !1)
     }
     pld()
@@ -151,14 +151,14 @@ this.Lo.InitialAttachStatue];
                                 t = i;
                                 e = !0;
                                 break
-                            } if (!e) return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 72, "[GodKingFrequencyControllerComponent.InitAttachStatue] 无法找到初始附着的有效雕像"))
+                            } if (!e) return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[GodKingFrequencyControllerComponent.InitAttachStatue] 无法找到初始附着的有效雕像"))
                     }
                     var n = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t);
                     o = n?.Entity?.CheckGetComponent(1);
                     o && (e?.SetActorLocation(o.ActorLocation, "[GodKingFrequencyControllerComponent] 初始附着雕像"); this.fld = n)
                 }
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 72, "[GodKingFrequencyControllerComponent.InitAttachStatue] 实体们创建超时或者已经被销毁", ["EntityId";
+            else Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[GodKingFrequencyControllerComponent.InitAttachStatue] 实体们创建超时或者已经被销毁", ["EntityId";
 this.Entity.Id], ["PbDataIds", t])
         }, EACH_WAIT_ENTITY_OVER_TIME * t.length, !1)
     }

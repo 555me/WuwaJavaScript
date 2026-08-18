@@ -15,6 +15,8 @@ Global_1 = require("../../Global");
 ConfigManager_1 = require("../../Manager/ConfigManager");
 ModelManager_1 = require("../../Manager/ModelManager");
 HoldingHandsController_1 = require("../../Module/HoldHands/HoldingHandsController");
+AssistedWalkDefine_1 = require("../../NewWorld/Character/Common/Component/Move/AssistedWalk/AssistedWalkDefine");
+AssistedWalkUtils_1 = require("../../NewWorld/Character/Common/Component/Move/AssistedWalk/AssistedWalkUtils");
 LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelEventSetNpcGroupPerform extends LevelGeneralBase_1.LevelEventBase
 {
@@ -40,7 +42,10 @@ class LevelEventSetNpcGroupPerform extends LevelGeneralBase_1.LevelEventBase
                 this.FinishExecute(this.e6g(t));
                 break;
             case 5:
-                this.t6g(t)
+                this.t6g(t);
+                break;
+            case 6:
+                this.FinishExecute(this.sVv(t))
         }
     }
     ExecuteWhenEntitiesReady()
@@ -57,7 +62,11 @@ class LevelEventSetNpcGroupPerform extends LevelGeneralBase_1.LevelEventBase
                     this.FinishExecute(o);
                     break;
                 case 5:
-                    this.f7u(t, t.GroupPerformMark) || this.FinishExecute(!1)
+                    this.f7u(t, t.GroupPerformMark) || this.FinishExecute(!1);
+                    break;
+                case 6:
+                    o = this.aVv(e, r);
+                    this.FinishExecute(o)
             }
         }
         else this.FinishExecute(!1)
@@ -69,17 +78,17 @@ class LevelEventSetNpcGroupPerform extends LevelGeneralBase_1.LevelEventBase
     i6g(t, o)
     {
         var e = Global_1.Global.BaseCharacter?.CharacterActorComponent;
-        i = e?.CreatureData.GetPbDataId();
-        if (e && i)
+        a = e?.CreatureData.GetPbDataId();
+        if (e && a)
         {
-            var n = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(i);
-            let r = NpcGroupPerformConfigByRoleIdAndNpcPerformMark_1.configNpcGroupPerformConfigByRoleIdAndNpcPerformMark.GetConfigList(o, n, t.NpcType);
-            e = ModelManager_1.ModelManager.RoleModel.IsMainRole(n);
+            var i = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(a);
+            let r = NpcGroupPerformConfigByRoleIdAndNpcPerformMark_1.configNpcGroupPerformConfigByRoleIdAndNpcPerformMark.GetConfigList(o, i, t.NpcType);
+            e = ModelManager_1.ModelManager.RoleModel.IsMainRole(i);
             if (e && (!r || 0 === r.length))
-                for (const a of ConfigManager_1.ConfigManager.RoleConfig.GetAllMainRoleConfig())
-                    if (a.Id !== n && (r = NpcGroupPerformConfigByRoleIdAndNpcPerformMark_1.configNpcGroupPerformConfigByRoleIdAndNpcPerformMark.GetConfigList(o, a.Id, t.NpcType)) && 0 < r.length)
+                for (const n of ConfigManager_1.ConfigManager.RoleConfig.GetAllMainRoleConfig())
+                    if (n.Id !== i && (r = NpcGroupPerformConfigByRoleIdAndNpcPerformMark_1.configNpcGroupPerformConfigByRoleIdAndNpcPerformMark.GetConfigList(o, n.Id, t.NpcType)) && 0 < r.length)
                     {
-                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[LevelEventSetNpcGroupPerform] NPC组合表演时，当前主角无配置，使用其他搜索到的主角配置", ["configId", r[0].Id], ["PerformType", o], ["curRoleId", n], ["useRoleId", a.Id], ["GroupPerformMark", t.GroupPerformMark]);
+                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[LevelEventSetNpcGroupPerform] NPC组合表演时，当前主角无配置，使用其他搜索到的主角配置", ["configId", r[0].Id], ["PerformType", o], ["curRoleId", i], ["useRoleId", n.Id], ["GroupPerformMark", t.GroupPerformMark]);
                         break
                     } if (r && 0 !== r.length)
             {
@@ -87,11 +96,11 @@ class LevelEventSetNpcGroupPerform extends LevelGeneralBase_1.LevelEventBase
                 {
                     let e = "";
                     for (const s of r) e += "[Id: " + s.Id + "]";
-                    Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 42, "[LevelEventSetNpcGroupPerform] 进行NPC组合表演时无法唯一确定一条选项，默认选择第一条匹配项", ["PerformType", o], ["RoleId", n], ["NpcType", t.NpcType], ["configList", e])
+                    Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 43, "[LevelEventSetNpcGroupPerform] 进行NPC组合表演时无法唯一确定一条选项，默认选择第一条匹配项", ["PerformType", o], ["RoleId", i], ["NpcType", t.NpcType], ["configList", e])
                 }
-                i = r[0];
-                if (!(i.RelativeOffset.length < 3)) return i;
-                Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 42, "[LevelEventSetNpcGroupPerform] NPC组合表演配置项RelativeOffset异常", ["configId", i.Id], ["PerformType", o], ["RoleId", n], ["GroupPerformMark", t.GroupPerformMark], ["RelativeOffset", i.RelativeOffset])
+                a = r[0];
+                if (!(a.RelativeOffset.length < 3)) return a;
+                Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 43, "[LevelEventSetNpcGroupPerform] NPC组合表演配置项RelativeOffset异常", ["configId", a.Id], ["PerformType", o], ["RoleId", i], ["GroupPerformMark", t.GroupPerformMark], ["RelativeOffset", a.RelativeOffset])
             }
         }
     }
@@ -103,42 +112,42 @@ class LevelEventSetNpcGroupPerform extends LevelGeneralBase_1.LevelEventBase
         if (!t) return !1;
         this.jye.Set(t.RelativeOffset[0], t.RelativeOffset[1], t.RelativeOffset[2]);
         const o = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(e.Target);
-        i = o?.Entity?.GetComponent(1);
-        var n = o?.Entity?.GetComponent(214);
-        return !!(o && i && n) && (EventSystem_1.EventSystem.HasWithTarget(o, EventDefine_1.EEventName.RemoveEntity; this.zpe) || EventSystem_1.EventSystem.AddWithTarget(o, EventDefine_1.EEventName.RemoveEntity; this.zpe), (Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(32))?.AddCustomSetCollision(i, !0), n.AddWaitNpcTurnCompleteCallback(() =>
+        a = o?.Entity?.GetComponent(1);
+        var i = o?.Entity?.GetComponent(214);
+        return !!(o && a && i) && (EventSystem_1.EventSystem.HasWithTarget(o, EventDefine_1.EEventName.RemoveEntity; this.zpe) || EventSystem_1.EventSystem.AddWithTarget(o, EventDefine_1.EEventName.RemoveEntity; this.zpe), (Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(32))?.AddCustomSetCollision(a, !0), i.AddWaitNpcTurnCompleteCallback(() =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[LevelEventSetNpcGroupPerform] 进行NPC组合表演", ["configId", t.Id], ["PerformType", r], ["RoleId", t.RoleId], ["GroupPerformMark", e.GroupPerformMark], ["RelativeOffset", t.RelativeOffset]);
-            this.r6g(o, i, t, e.WaitInteractNpcType)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[LevelEventSetNpcGroupPerform] 进行NPC组合表演", ["configId", t.Id], ["PerformType", r], ["RoleId", t.RoleId], ["GroupPerformMark", e.GroupPerformMark], ["RelativeOffset", t.RelativeOffset]);
+            this.r6g(o, a, t, e.WaitInteractNpcType)
         }), !0)
     }
-    r6g(r, t, o, i)
+    r6g(r, t, o, a)
     {
-        const n = Global_1.Global.BaseCharacter?.CharacterActorComponent;
-        if (n?.Valid && t.Valid)
+        const i = Global_1.Global.BaseCharacter?.CharacterActorComponent;
+        if (i?.Valid && t.Valid)
         {
-            var e = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(n.CreatureData.GetPbDataId());
-            const s = n.Entity.GetComponent(32);
-            f = t.Entity.GetComponent(32);
+            var e = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(i.CreatureData.GetPbDataId());
+            const s = i.Entity.GetComponent(32);
+            l = t.Entity.GetComponent(32);
             if (s)
             {
-                var a = t.ActorTransform.TransformVector(this.jye.ToUeVector());
-                a = (this.jye.DeepCopy(a); this.jye.AdditionEqual(t.ActorLocationProxy), ModelManager_1.ModelManager.RoleModel.IsMainRole(e));
-                if (a || e === o.RoleId)
+                var n = t.ActorTransform.TransformVector(this.jye.ToUeVector());
+                n = (this.jye.DeepCopy(n); this.jye.AdditionEqual(t.ActorLocationProxy), ModelManager_1.ModelManager.RoleModel.IsMainRole(e));
+                if (n || e === o.RoleId)
                 {
-                    const l = a && 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? o.MaleVariantMontage : o.RoleMontage;
-                    l ? (s?.AddCustomSetPlayerControl(!0), s?.AddCustomMoveToLocation(this.jye, () =>
+                    const f = n && 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? o.MaleVariantMontage : o.RoleMontage;
+                    f ? (s?.AddCustomSetPlayerControl(!0), s?.AddCustomMoveToLocation(this.jye, () =>
                     {
-                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[LevelEventSetNpcGroupPerform] 移动到了目标位置");
+                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[LevelEventSetNpcGroupPerform] 移动到了目标位置");
                         var e = Math.atan2(-o.RelativeOffset[1], 1 + o.RelativeOffset[0]) * MathUtils_1.MathUtils.RadToDeg;
-                        f?.AddCustomSetTurnToTarget(n, e, 0, () =>
+                        l?.AddCustomSetTurnToTarget(i, e, 0, () =>
                         {
                             s?.AddCustomSetTurnToTarget(t, o.RelativeZRotation, 1, () =>
                             {
-                                f?.AddCustomWaitMontageEnd("WaitForMontage" === i, "WaitForMontageLoop" === i, () =>
+                                l?.AddCustomWaitMontageEnd("WaitForMontage" === a, "WaitForMontageLoop" === a, () =>
                                 {
-                                    f?.AddCustomPlayMontage(o.NpcMontage, o.NpcAbpMontageId, () =>
+                                    l?.AddCustomPlayMontage(o.NpcMontage, o.NpcAbpMontageId, () =>
                                     {
-                                        s?.AddCustomPlayMontage(l)
+                                        s?.AddCustomPlayMontage(f)
                                     }, () =>
                                     {
                                         this.z9g(r)
@@ -148,7 +157,7 @@ class LevelEventSetNpcGroupPerform extends LevelGeneralBase_1.LevelEventBase
                         })
                     })) : this.FinishExecute(!1)
                 }
-                else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 42, "[LevelEventSetNpcGroupPerform] 当前角色ID与配置表ID不符", ["currentId", e], ["configId", o.RoleId]);
+                else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "[LevelEventSetNpcGroupPerform] 当前角色ID与配置表ID不符", ["currentId", e], ["configId", o.RoleId]);
                 this.FinishExecute(!1)
             }
             else this.FinishExecute(!1)
@@ -183,9 +192,9 @@ class LevelEventSetNpcGroupPerform extends LevelGeneralBase_1.LevelEventBase
     {
         var t;
         o = e.PerformType;
-        i = this.g7u(o.Initiator.Initiator);
-        n = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(o.Follower);
-        return i ? n ? (o = o.Initiator.HandType; t = e.IsWaitActionFinish, HoldingHandsController_1.HoldingHandsController.RequestHoldHands(e.Key, i, n, o, t, !0, "关卡行为"), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 82, "[LevelEventSetNpcGroupPerform] 无法获取牵手目标"), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 82, "[LevelEventSetNpcGroupPerform] 无法获取牵手发起者"), !1)
+        a = this.g7u(o.Initiator.Initiator);
+        i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(o.Follower);
+        return a ? i ? (o = o.Initiator.HandType; t = e.IsWaitActionFinish, HoldingHandsController_1.HoldingHandsController.RequestHoldHands(e.Key, a, i, o, t, !0, "关卡行为"), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 83, "[LevelEventSetNpcGroupPerform] 无法获取牵手目标"), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 83, "[LevelEventSetNpcGroupPerform] 无法获取牵手发起者"), !1)
     }
     g7u(e)
     {
@@ -198,6 +207,32 @@ class LevelEventSetNpcGroupPerform extends LevelGeneralBase_1.LevelEventBase
             default:
                 return
         }
+    }
+    sVv(e)
+    {
+        return !(!e || !e.Target || (this.CreateWaitEntityTask(e.Target), 0))
+    }
+    aVv(e, r)
+    {
+        var t = e.PerformType;
+        if (t.Initiator.Type === IAction_1.ENpcGroupPerformInitiatorType.Player)
+        {
+            var o = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
+            t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t.Target);
+            if (o)
+                if (t)
+                {
+                    var a = e.IsWaitActionFinish;
+                    o = o.Entity?.GetComponent(3);
+                    i = t.Entity?.GetComponent(1);
+                    t = t.Entity?.GetComponent(50);
+                    if (o && o.Valid && i?.Valid && t) return AssistedWalkUtils_1.AssistedWalkUtils.RequestStartAssistedWalk(e.Key, o, i, t, AssistedWalkDefine_1.DEFAULT_ASSISTED_WALK_DA_PATH, a ?? !1, "关卡行为"), !0;
+                    Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "[LevelEventSetNpcGroupPerform] 搀扶前置编排失败：Leader / Follower 组件无效", ["LeaderValid", o?.Valid], ["FollowerValid", i?.Valid], ["FollowerMoveComp", !!t])
+                }
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "[LevelEventSetNpcGroupPerform] 无法获取搀扶目标");
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "[LevelEventSetNpcGroupPerform] 无法获取搀扶发起者")
+        }
+        return !1
     }
 }
 exports.LevelEventSetNpcGroupPerform = LevelEventSetNpcGroupPerform;

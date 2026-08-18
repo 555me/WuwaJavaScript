@@ -80,7 +80,7 @@ class PlotOptionItem extends GridProxyAbstract_1.GridProxyAbstract
                         ModelManager_1.ModelManager.PlotModel.MarkGrayOption(this.Ezi; this.OptionIndex), ModelManager_1.ModelManager.SequenceModel?.IsPlaying ? ControllerHolder_1.ControllerHolder.SequenceController.SelectOption(this.OptionIndex; this.Ezi) : ControllerHolder_1.ControllerHolder.FlowController.FlowShowTalk.SelectOption(this.OptionIndex; this.Option.Config.Actions)
                 }
             }, () =>
-            {})) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "剧情选项点击失效", ["index";
+            {})) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "剧情选项点击失效", ["index";
 this.OptionIndex], ["id";
 this.Ezi]) : (i = this.Mzi?.LockTips?.TidHintText ?? this.Option?.Config.OptionLockTip?.TidHintText) && (i = new StringBuilder_1.StringBuilder(InteractionModel_1.LOCK_TEXTURE_PREFIX, PublicUtil_1.PublicUtil.GetConfigTextByKey(i)), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByText(i.ToString()))
         };

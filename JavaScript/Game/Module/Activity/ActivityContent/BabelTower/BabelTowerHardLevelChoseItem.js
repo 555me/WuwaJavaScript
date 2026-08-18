@@ -69,7 +69,7 @@ this.ifc]]
         this.GetItem(5).SetUIActive(i);
         this.GetItem(19).SetUIActive(i);
         this.GetItem(6).SetUIActive(!i);
-        this.GetButton(11).RootUIComp.SetUIActive(i), i ? (this.GetText(7).SetText(e.jX_ + ""); this.tFe?.RefreshByData(e.xt1); this.GetText(4).SetText(TimeUtil_1.TimeUtil.GetTimeDataFormatWithHour(e.eRv))) : this.GetText(4).SetText("");
+        this.GetButton(11).RootUIComp.SetUIActive(i), i ? (this.GetText(7).SetText(e.jX_ + ""); this.tFe?.RefreshByData(e.xt1); this.GetText(4).SetText(TimeUtil_1.TimeUtil.GetTimeDataFormatWithHour(e.AGv))) : this.GetText(4).SetText("");
         i = MathUtils_1.MathUtils.LongToNumber(e.yzs);
         this.gQl = i <= TimeUtil_1.TimeUtil.GetServerTimeStamp();
         this.GetItem(12).SetUIActive(this.gQl);

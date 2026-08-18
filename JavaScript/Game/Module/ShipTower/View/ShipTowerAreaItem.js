@@ -40,7 +40,7 @@ this.ya_]]
         this.GetText(2)?.SetText(t.Desc);
         this.GetText(3)?.SetText(t.TimeContent ?? "");
         this.GetSprite(4)?.SetUIActive(!!t.IsFinish);
-        this.GetItem(5)?.SetUIActive(!!t.IsRedPoint), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "ShipTowerAreaItem", ["Refresh";
+        this.GetItem(5)?.SetUIActive(!!t.IsRedPoint), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 70, "ShipTowerAreaItem", ["Refresh";
 this.fGt])
     }
     OnSelected()

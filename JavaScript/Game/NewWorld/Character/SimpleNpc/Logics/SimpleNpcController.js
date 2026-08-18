@@ -29,7 +29,7 @@ class SimpleNpcController extends ControllerBase_1.ControllerBase
     }
     static OnInit()
     {
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 27, "初始化SimpleNpcController");
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 28, "初始化SimpleNpcController");
         this.OnAddEvents(), !0
     }
     static OnClear()

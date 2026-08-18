@@ -188,7 +188,7 @@ this.dV1]]
                 this.IOu.ChangeTipInfo(2, e, void 0);
                 break;
             default:
-                Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "SetTipType Invalid entity type:", ["entityType", i])
+                Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "SetTipType Invalid entity type:", ["entityType", i])
         }
     }
     jt_(i)

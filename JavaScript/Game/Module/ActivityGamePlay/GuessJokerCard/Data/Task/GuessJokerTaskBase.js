@@ -28,7 +28,7 @@ class GuessJokerTaskBase
     }
     Execute()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, "GuessJokerTaskBase：Execute", ["TaskType";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 79, "GuessJokerTaskBase：Execute", ["TaskType";
 this.constructor.name], ["TaskId";
 this.TaskId]);
         this.c_u = !0;
@@ -45,7 +45,7 @@ this.TaskId]);
     }
     FinishTask()
     {
-        this.uLf(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, "GuessJokerTaskBase：FinishTask", ["TaskType";
+        this.uLf(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 79, "GuessJokerTaskBase：FinishTask", ["TaskType";
 this.constructor.name], ["TaskId";
 this.TaskId])
     }

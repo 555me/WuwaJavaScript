@@ -55,9 +55,9 @@ let CharacterTrailEffectComponent = class CharacterTrailEffectComponent extends 
     }
     EnableTrailEffect(t, e)
     {
-        t ? (this.TryInitTrailComponent(); this.TrailComp?.IsValid() ? (this.DisableKey && (this.Enable(this.DisableKey, e); this.DisableKey = void 0; this.ActorComp?.Actor.Mesh?.SetRenderKuroTrail(!0)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 50, "启用足迹效果", ["PbDataId";
+        t ? (this.TryInitTrailComponent(); this.TrailComp?.IsValid() ? (this.DisableKey && (this.Enable(this.DisableKey, e); this.DisableKey = void 0; this.ActorComp?.Actor.Mesh?.SetRenderKuroTrail(!0)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 51, "启用足迹效果", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["CreatureId";
-this.ActorComp?.CreatureData.GetCreatureDataId()])) : this.DisableKey || (this.DisableKey = this.Disable(e); this.ActorComp?.Actor.Mesh?.SetRenderKuroTrail(!1))) : this.DisableKey || (this.DisableKey = this.Disable(e); this.ActorComp?.Actor.Mesh?.SetRenderKuroTrail(!1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 50, "关闭足迹效果", ["PbDataId";
+this.ActorComp?.CreatureData.GetCreatureDataId()])) : this.DisableKey || (this.DisableKey = this.Disable(e); this.ActorComp?.Actor.Mesh?.SetRenderKuroTrail(!1))) : this.DisableKey || (this.DisableKey = this.Disable(e); this.ActorComp?.Actor.Mesh?.SetRenderKuroTrail(!1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 51, "关闭足迹效果", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["CreatureId";
 this.ActorComp?.CreatureData.GetCreatureDataId()]))
     }

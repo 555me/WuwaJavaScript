@@ -136,7 +136,7 @@ class HonamiStoryModel extends ModelBase_1.ModelBase
     GetActivityData(t = !0)
     {
         if (this.CNe) return this.CNe;
-        t && Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 58, "HonamiStoryActivityData is undefined")
+        t && Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 59, "HonamiStoryActivityData is undefined")
     }
     GetPlayerData()
     {
@@ -164,7 +164,7 @@ class HonamiStoryModel extends ModelBase_1.ModelBase
     }
     Uan(t, o)
     {
-        if (void 0 === o) Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 58, "InitPlayerBagInfo 无效playerInfo");
+        if (void 0 === o) Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 59, "InitPlayerBagInfo 无效playerInfo");
         else
         {
             this.gfd = new HonamiStoryPlayerBackpackData_1.HonamiStoryPlayerBackpackData;
@@ -179,7 +179,7 @@ class HonamiStoryModel extends ModelBase_1.ModelBase
     }
     Fff(t, o)
     {
-        if (void 0 === o) Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 58, "InitPlayerBagInfo 无效playerInfo");
+        if (void 0 === o) Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 59, "InitPlayerBagInfo 无效playerInfo");
         else
         {
             this.gfd.RefreshEquipInfo(o.O$d), o.Wmd && this.gfd.RefreshGridItemInfo(o.Wmd.k$d);
@@ -276,7 +276,7 @@ class HonamiStoryModel extends ModelBase_1.ModelBase
     }
     SetTotalRevenueInternal(t)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("HonamiStory", 78, "SetTotalRevenueInternal", ["value", t]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("HonamiStory", 79, "SetTotalRevenueInternal", ["value", t]);
         this.aLm = t
     }
     get TotalRevenue()
@@ -332,13 +332,13 @@ class HonamiStoryModel extends ModelBase_1.ModelBase
     {
         var o = this._5d.get(t);
         if (void 0 !== o) return o;
-        Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryTechNodeData 无效Id", ["Id", t])
+        Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 79, "HonamiStoryTechNodeData 无效Id", ["Id", t])
     }
     GetTechAreaData(t)
     {
         var o = this.gzd.get(t);
         if (void 0 !== o) return o;
-        Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryTechAreaData 无效Id", ["Id", t])
+        Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 79, "HonamiStoryTechAreaData 无效Id", ["Id", t])
     }
     get GetTechAreaDataList()
     {
@@ -449,11 +449,11 @@ class HonamiStoryModel extends ModelBase_1.ModelBase
     {
         var o = this.ItemDataMap.get(t);
         if (o) return o;
-        Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 58, "ItemDataMap not found instanceId: " + t)
+        Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 59, "ItemDataMap not found instanceId: " + t)
     }
     RemoveItemData(t)
     {
-        this.GetItemData(t) || Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 58, "ItemDataMap not found instanceId: " + t)
+        this.GetItemData(t) || Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 59, "ItemDataMap not found instanceId: " + t)
     }
     GetQuestDataListByQuestType(t)
     {
@@ -463,7 +463,7 @@ class HonamiStoryModel extends ModelBase_1.ModelBase
     SetSubQuestTrack(t)
     {
         var o, i;
-        2 !== t.TaskType ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("HonamiStory", 78, "SetSubQuestTrack 任务类型错误: " + t.Id) : t.IsFinished() ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("HonamiStory", 78, "SetSubQuestTrack 任务已结束: " + t.Id) : (o = this.CurTrackTaskData?.Id === t.Id; i = this.CurTrackTaskData?.DoMapTrack(!1); this.CurTrackTaskData && Log_1.Log.CheckInfo() && Log_1.Log.Info("HonamiStory", 78, `SetSubQuestTrack 取消追踪任务${i?"成功":"失败"}: ` + MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.CurTrackTaskData.GetNameKey())), i && (this.CurTrackTaskData = void 0), o || (i = t.DoMapTrack(!0), Log_1.Log.CheckInfo() && Log_1.Log.Info("HonamiStory", 78, `SetSubQuestTrack 设置追踪任务${i?"成功":"失败"}: ` + MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.GetNameKey())), i && (this.CurTrackTaskData = t)))
+        2 !== t.TaskType ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("HonamiStory", 79, "SetSubQuestTrack 任务类型错误: " + t.Id) : t.IsFinished() ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("HonamiStory", 79, "SetSubQuestTrack 任务已结束: " + t.Id) : (o = this.CurTrackTaskData?.Id === t.Id; i = this.CurTrackTaskData?.DoMapTrack(!1); this.CurTrackTaskData && Log_1.Log.CheckInfo() && Log_1.Log.Info("HonamiStory", 79, `SetSubQuestTrack 取消追踪任务${i?"成功":"失败"}: ` + MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.CurTrackTaskData.GetNameKey())), i && (this.CurTrackTaskData = void 0), o || (i = t.DoMapTrack(!0), Log_1.Log.CheckInfo() && Log_1.Log.Info("HonamiStory", 79, `SetSubQuestTrack 设置追踪任务${i?"成功":"失败"}: ` + MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.GetNameKey())), i && (this.CurTrackTaskData = t)))
     }
     InitSubQuestTrack()
     {
@@ -481,7 +481,7 @@ class HonamiStoryModel extends ModelBase_1.ModelBase
     }
     InitBackPackInfo(o)
     {
-        if (void 0 === o) Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 58, "InitBackPackInfo 无效bagInfo");
+        if (void 0 === o) Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 59, "InitBackPackInfo 无效bagInfo");
         else if (1 === o.Vmd)
         {
             const t = new HonamiStoryBackpackData_1.HonamiStoryBackpackData;
@@ -495,7 +495,7 @@ class HonamiStoryModel extends ModelBase_1.ModelBase
     }
     UpdateBackPackInfo(o)
     {
-        if (void 0 === o) Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 58, "InitBackPackInfo 无效bagInfo");
+        if (void 0 === o) Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 59, "InitBackPackInfo 无效bagInfo");
         else if (1 === o.Vmd)
             if (void 0 === this.Ccm)
             {
@@ -520,7 +520,7 @@ class HonamiStoryModel extends ModelBase_1.ModelBase
     RemoveBackPack(t)
     {
         var o = this.GetBackPackData(t);
-        void 0 === o ? Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 58, "RemoveBackPack 无效backpackId: " + t) : (o.ClearBackpack(); this.Cfd.delete(t))
+        void 0 === o ? Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 59, "RemoveBackPack 无效backpackId: " + t) : (o.ClearBackpack(); this.Cfd.delete(t))
     }
     UpdateBackpackInfo(t)
     {
@@ -550,7 +550,7 @@ class HonamiStoryModel extends ModelBase_1.ModelBase
     GetBackPackData(t; o = !1)
     {
         var i;
-        return 1 === t ? (i = this.GetInventory(), o || i || Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 58, "GetBackPackData 无效backpackId: " + t), i) : void 0 !== (i = this.Cfd.get(t)) ? i : void(o || Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 58, "GetBackPackData 无效backpackId: " + t))
+        return 1 === t ? (i = this.GetInventory(), o || i || Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 59, "GetBackPackData 无效backpackId: " + t), i) : void 0 !== (i = this.Cfd.get(t)) ? i : void(o || Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 59, "GetBackPackData 无效backpackId: " + t))
     }
     IsPickUpViewOpened()
     {
@@ -570,7 +570,7 @@ class HonamiStoryModel extends ModelBase_1.ModelBase
             {
                 ItemData: t,
                 EntitySelf: o
-            }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HonamiStory", 77, "WHJ Get Queue " + this.PickUpItemDataQueue.length)
+            }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HonamiStory", 78, "WHJ Get Queue " + this.PickUpItemDataQueue.length)
         }
         else this.PickedEntityId.clear();
         this.IsPickingUp = !0;
@@ -627,7 +627,7 @@ class HonamiStoryModel extends ModelBase_1.ModelBase
             let t = -1;
             t = HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryMainDungeon() ? HonamiStoryUtil_1.HonamiStoryUtil.GetDropQualityInMainQuest() : ConfigManager_1.ConfigManager.HonamiStoryConfig.GetDangerLevelConfig(this.DangerLevel).HightQuality, e.QualityId >= t ? UiManager_1.UiManager.OpenView("HonamiStoryNewTipsView", o) : ModelManager_1.ModelManager.ItemHintModel.AddItemToPriorInterfaceData(i, 1, e.QualityId)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 58, "AddHonamiStoryItemNewGetTipsList 无效itemId: " + i)
+        else Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 59, "AddHonamiStoryItemNewGetTipsList 无效itemId: " + i)
     }
     GetBackpackLogic()
     {
@@ -688,7 +688,7 @@ class HonamiStoryModel extends ModelBase_1.ModelBase
     {
         if (2 === t.GetItemType()) return -1;
         var o = t;
-        if (!o) return Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 77, "获取道具类型出现错误"), -1;
+        if (!o) return Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "获取道具类型出现错误"), -1;
         let i = void 0;
         e = 0;
         for (const a of this.GetPlayerBackpackData().GetRoleEquipDataList())
@@ -708,7 +708,7 @@ class HonamiStoryModel extends ModelBase_1.ModelBase
     {
         if (2 === t.GetItemType()) return [-1, void 0];
         var o = t;
-        if (!o) return Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 77, "获取道具类型出现错误"), [-1, void 0];
+        if (!o) return Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "获取道具类型出现错误"), [-1, void 0];
         let i = 0;
         e = -1;
         r = void 0;

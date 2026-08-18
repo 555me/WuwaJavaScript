@@ -26,7 +26,7 @@ class LevelAiTaskEntityTurnTo extends LevelAiTask_1.LevelAiTask
         var e = this.Params;
         if (!e) return 1;
         var r = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.EntityId);
-        if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 29, "执行转向动作时实体不存在:", ["PbDataId", e.EntityId]), 1;
+        if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 30, "执行转向动作时实体不存在:", ["PbDataId", e.EntityId]), 1;
         this.Tae = r.Entity.GetComponent(3);
         r = r.Entity.GetComponent(50)?.CharacterMovement;
         return r?.IsValid() && this.qJa(this.zLe, e) ? (this.WTe = r.MovementMode; r.MovementMode = 1, AiContollerLibrary_1.AiControllerLibrary.TurnToTarget(this.Tae; this.zLe, TURN_SPEED); this.NotifyTick = !0, 3) : 1

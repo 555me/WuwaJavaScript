@@ -35,7 +35,9 @@ class VehicleInfoDefines
             case "Thunderbird":
                 return 8;
             case "CyberpunkShareEmptyVehicle":
-                return 9
+                return 9;
+            case "WoodenOxenAndFlowingHorses":
+                return 10
         }
         return 0
     }

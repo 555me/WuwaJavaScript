@@ -77,9 +77,9 @@ this.Koc]]
     {
         var e;
         r = BabelTowerController_1.BabelTowerController.GetBabelTowerData();
-        r && ((e = r.GetNextLevelOpenTimeText()) ? (this.GetItem(8).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), "BabelUiTimeNew", e)) : (e = 0 === r.EndOpenTime ? 0 : r.EndOpenTime - TimeUtil_1.TimeUtil.GetServerTime(); e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat(e).CountDownText, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), "BabelTowerCloseTime", e)); e = r.GetNormalLevelPassText(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "BabelTowerNormalLevelTips", e); e = r.GetHardLevelStarText(); this.GetArtText(12).SetText(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), "Babeleasy_pass"); this.r60())
+        r && ((e = r.GetNextLevelOpenTimeText()) ? (this.GetItem(8).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), "BabelUiTimeNew", e)) : (e = 0 === r.EndOpenTime ? 0 : r.EndOpenTime - TimeUtil_1.TimeUtil.GetServerTime(); e = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat(e).CountDownText, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), "BabelTowerCloseTime", e)); e = r.GetNormalLevelPassText(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "BabelTowerNormalLevelTips", e); e = r.GetHardLevelStarText(); this.GetArtText(12).SetText(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), "Babeleasy_pass"); this.H60())
     }
-    r60()
+    H60()
     {
         var [e, r] = BabelTowerController_1.BabelTowerController.GetBabelTowerData().GetNormalQuestCount();
         this.GetText(5).SetText("/" + r);

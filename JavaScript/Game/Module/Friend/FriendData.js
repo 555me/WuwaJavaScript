@@ -122,7 +122,7 @@ class FriendData
         this.Xxa = "";
         this.Yxa = !1;
         this.zxa = "";
-        this.bA0 = ""
+        this.aU0 = ""
     }
     async SetFriendDataAttribute(t)
     {
@@ -146,7 +146,7 @@ class FriendData
         this.WorldLevel = e.cSs;
         this.TeamMemberCount = e.vSs;
         var t = PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.NeedLimitUserInfoWhenSocialLimit();
-        i = (t ? (t = e.$4l, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Friend", 27, "FriendSdkData", ["limitState", t], ["id", e.Jxa]); this.Signature = 1 === t ? "" : e.zVn) : this.Signature = e.zVn; this.CurCard = e.ESs; 0 === this.CurCard && (this.CurCard = ConfigManager_1.ConfigManager.FriendConfig.GetDefaultBackgroundCardId()); this.RoleShowList = [], e.MSs.length);
+        i = (t ? (t = e.$4l, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Friend", 28, "FriendSdkData", ["limitState", t], ["id", e.Jxa]); this.Signature = 1 === t ? "" : e.zVn) : this.Signature = e.zVn; this.CurCard = e.ESs; 0 === this.CurCard && (this.CurCard = ConfigManager_1.ConfigManager.FriendConfig.GetDefaultBackgroundCardId()); this.RoleShowList = [], e.MSs.length);
         for (let t = 0; t < i; t++)
         {
             var s = e.MSs[t];
@@ -159,10 +159,10 @@ class FriendData
         });
         this.Birthday = e.ZVn;
         this.IsBirthdayDisplay = e.ySs;
-        this.Deactivation = e.cId, e.Jxa && (this.$xa = e.Jxa; this.Xxa = e.Qxa; this.zxa = e.ywa; this.bA0 = this.zxa, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Friend", 27, "FriendSdkData", ["SdkUserId";
+        this.Deactivation = e.cId, e.Jxa && (this.$xa = e.Jxa; this.Xxa = e.Qxa; this.zxa = e.ywa; this.aU0 = this.zxa, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Friend", 28, "FriendSdkData", ["SdkUserId";
 this.$xa], ["SdkOnlineId";
 this.Xxa], ["this.SdkAccountId";
-this.zxa]), StringUtils_1.StringUtils.IsEmpty(this.$xa) || await this.RefreshSdkBlockState()), e.XboxUserId && (this.$xa = e.XboxUserId; this.Xxa = e.XboxOnlineId; this.zxa = e.XboxAccountId; this.bA0 = this.$xa, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Friend", 27, "FriendSdkData", ["SdkUserId";
+this.zxa]), StringUtils_1.StringUtils.IsEmpty(this.$xa) || await this.RefreshSdkBlockState()), e.XboxUserId && (this.$xa = e.XboxUserId; this.Xxa = e.XboxOnlineId; this.zxa = e.XboxAccountId; this.aU0 = this.$xa, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Friend", 28, "FriendSdkData", ["SdkUserId";
 this.$xa], ["SdkOnlineId";
 this.Xxa], ["this.SdkAccountId";
 this.zxa]), StringUtils_1.StringUtils.IsEmpty(this.$xa) || await this.RefreshSdkBlockState(), ModelManager_1.ModelManager.KuroSdkModel.RefreshPlayerChatPermission(this.PlayerId; this.$xa))
@@ -170,7 +170,7 @@ this.zxa]), StringUtils_1.StringUtils.IsEmpty(this.$xa) || await this.RefreshSdk
     async RefreshSdkBlockState()
     {
         var t = await ModelManager_1.ModelManager.KuroSdkModel.GetSdkBlockUserMap();
-        t && (t = t.get(this.zxa)) && (this.Yxa = t, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Friend", 27, "BlockBySdk", ["state";
+        t && (t = t.get(this.zxa)) && (this.Yxa = t, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Friend", 28, "BlockBySdk", ["state";
 this.Yxa])
     }
     get PlayerId()
@@ -260,7 +260,7 @@ this.Yxa])
     }
     GetAvoidId()
     {
-        return this.bA0
+        return this.aU0
     }
     IfSdkCanShowFriend()
     {

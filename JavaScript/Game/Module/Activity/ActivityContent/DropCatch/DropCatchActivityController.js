@@ -28,11 +28,11 @@ class DropCatchActivityController extends ActivityControllerBase_1.ActivityContr
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(28159; this.EiC)
+        Net_1.Net.Register(20300; this.EiC)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(28159)
+        Net_1.Net.UnRegister(20300)
     }
     OnOpenView(e)
     {}
@@ -63,9 +63,9 @@ class DropCatchActivityController extends ActivityControllerBase_1.ActivityContr
             {
                 var i = [];
                 for (let e = 0; e < o.RewardStates.length; e++) 1 === o.RewardStates[e] && i.push(e);
-                r.KIf = i, Net_1.Net.Call(25447, r; e =>
+                r.KIf = i, Net_1.Net.Call(21050, r; e =>
                 {
-                    e && e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 29007)
+                    e && e.fMs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.fMs, 29817)
                 })
             }
         }
@@ -86,12 +86,12 @@ class DropCatchActivityController extends ActivityControllerBase_1.ActivityContr
     CheckLevelCompleted(e)
     {
         var t = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(DropCatchActivityController.ActivityId);
-        return t ? t.CheckLevelCompleted(e) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("DropCatch", 87, "找不到对应活动信息", ["ActivityId", DropCatchActivityController.ActivityId]), !1)
+        return t ? t.CheckLevelCompleted(e) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("DropCatch", 88, "找不到对应活动信息", ["ActivityId", DropCatchActivityController.ActivityId]), !1)
     }
     CheckLevelUnlock(e)
     {
         var t = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(DropCatchActivityController.ActivityId);
-        return t ? t.GetLevelData(e)?.IsUnlock ?? !1 : (Log_1.Log.CheckInfo() && Log_1.Log.Info("DropCatch", 87, "找不到对应活动信息", ["ActivityId", DropCatchActivityController.ActivityId]), !1)
+        return t ? t.GetLevelData(e)?.IsUnlock ?? !1 : (Log_1.Log.CheckInfo() && Log_1.Log.Info("DropCatch", 88, "找不到对应活动信息", ["ActivityId", DropCatchActivityController.ActivityId]), !1)
     }
     SetPreferredOpenLevel(e)
     {

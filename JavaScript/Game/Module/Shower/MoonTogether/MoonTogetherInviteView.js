@@ -36,7 +36,7 @@ class MoonTogetherInviteView extends UiViewBase_1.UiViewBase
         {
             "MoonTogetherInviteView" === e.ViewName && TimerSystem_1.TimerSystem.Next(() =>
             {
-                this.DXp()
+                this.GXp()
             })
         };
         this.I2i = () =>
@@ -92,7 +92,7 @@ this.lLp]]
         this.fA_();
         this.x3_.SetUiActive(!1)
     }
-    DXp()
+    GXp()
     {
         let e = 0;
         this.OpenParam ? (e = this.OpenParam[0]; ModelManager_1.ModelManager.MoonTogetherModel.HandleEntityId = e) : e = ModelManager_1.ModelManager.MoonTogetherModel.HandleEntityId;

@@ -43,7 +43,7 @@ class WorldMapConfig extends ConfigBase_1.ConfigBase
         e = (e ? e.forEach(e =>
         {
             this.KYa.set(e.MapId, e)
-        }) : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63, "[地图系统]->不存在地图配置，请联系策划检查akiMap配置!"), InstanceDungeonAll_1.configInstanceDungeonAll.GetConfigList());
+        }) : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 64, "[地图系统]->不存在地图配置，请联系策划检查akiMap配置!"), InstanceDungeonAll_1.configInstanceDungeonAll.GetConfigList());
         return e && e.forEach(e =>
         {
             this.z0l.set(e.Id, e)
@@ -83,32 +83,32 @@ class WorldMapConfig extends ConfigBase_1.ConfigBase
     GetTeleportEntityConfigId(e)
     {
         var r = TeleporterById_1.configTeleporterById.GetConfig(e);
-        return r ? r.TeleportEntityConfigId : (Log_1.Log.CheckError() && Log_1.Log.Error("Map", 18, "传送表找不到配置", ["Id", e]), 0)
+        return r ? r.TeleportEntityConfigId : (Log_1.Log.CheckError() && Log_1.Log.Error("Map", 19, "传送表找不到配置", ["Id", e]), 0)
     }
     GetAkiMapConfig(e; r = !0)
     {
         var o = this.KYa.get(e);
-        return !o && r && Log_1.Log.CheckError() && Log_1.Log.Error("Map", 18, "AkiMap表找不到配置", ["MapId", e]), o
+        return !o && r && Log_1.Log.CheckError() && Log_1.Log.Error("Map", 19, "AkiMap表找不到配置", ["MapId", e]), o
     }
     GetAkiMapSourceConfig(e)
     {
         var r = AkiMapSourceByMapId_1.configAkiMapSourceByMapId.GetConfig(e);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 39, "AkiMapSource表找不到配置", ["MapId", e]), r
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 40, "AkiMapSource表找不到配置", ["MapId", e]), r
     }
     GetAudioConfig(e)
     {
         var r = AudioById_1.configAudioById.GetConfig(e);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 18, "Audio表找不到配置", ["Id", e]), r
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 19, "Audio表找不到配置", ["Id", e]), r
     }
     GetDailyTaskMarkItem(e)
     {
         var r = MapNoteById_1.configMapNoteById.GetConfig(1).MarkIdMap.get(e);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 49, "d.地图便签表DailyMarkId列找不到对应配置", ["国家Id:", e]), r
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 50, "d.地图便签表DailyMarkId列找不到对应配置", ["国家Id:", e]), r
     }
     GetExploreProgressInfoById(e)
     {
         var r = ExploreProgressById_1.configExploreProgressById.GetConfig(e);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 49, `t.探索度配置表
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Map", 50, `t.探索度配置表
             找不到对应配置`, ["Id", e]), r
     }
     GetPunishReportConfig(e)
@@ -164,7 +164,7 @@ class WorldMapConfig extends ConfigBase_1.ConfigBase
                         this.Bu1.set(n.LevelId, i), i.set(a.EntityId, a)
                     }
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Editor", 63, "文件不存在", ["Path", e])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Editor", 64, "文件不存在", ["Path", e])
         }
     }
     GetEntityGravityConfig(e, r)

@@ -54,6 +54,10 @@ class TowerDefenseRankItemData
     {
         return this.IsDifficult ? this.ServerData.Qxs : this.ServerData.SMs
     }
+    get PassTime()
+    {
+        return this.ServerData.Qxs
+    }
     ysc()
     {
         if (this.IsOnline)

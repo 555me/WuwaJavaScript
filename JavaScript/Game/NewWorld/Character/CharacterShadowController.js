@@ -48,13 +48,13 @@ class CharacterShadowController extends ControllerBase_1.ControllerBase
     {
         var e;
         t = new Date;
-        3 <= (t.getTime() - this.Uqn.getTime()) / 1e3 / 60 && (this.Uqn = t; t = UE.Guid.NewGuid(), cpp_1.KuroCharacterShadowLibrary.Set(t), (e = new Protocol_1.Aki.Protocol.CombatMessage.Vfs).s5n = t.ToString(); t = await Net_1.Net.CallAsync(26459, e)) && cpp_1.KuroCharacterShadowLibrary.SetR(t.YLs)
+        3 <= (t.getTime() - this.Uqn.getTime()) / 1e3 / 60 && (this.Uqn = t; t = UE.Guid.NewGuid(), cpp_1.KuroCharacterShadowLibrary.Set(t), (e = new Protocol_1.Aki.Protocol.CombatMessage.Vfs).s5n = t.ToString(); t = await Net_1.Net.CallAsync(16570, e)) && cpp_1.KuroCharacterShadowLibrary.SetR(t.YLs)
     }
     static OnTick(e)
     {
         if (Net_1.Net.IsFinishLogin() && this.xqn(), !(TickSystem_1.TickSystem.IsPaused || Time_1.Time.Frame - this.IDa < 15))
         {
-            if (this.RKo && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 54, "[CharacterShadowController]UpdateFrame", ["Time.Frame", Time_1.Time.Frame], ["this.LastUpdateFrame";
+            if (this.RKo && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 55, "[CharacterShadowController]UpdateFrame", ["Time.Frame", Time_1.Time.Frame], ["this.LastUpdateFrame";
 this.IDa]); this.IDa = Time_1.Time.Frame, !ModelManager_1.ModelManager.PlotModel.IsInHighLevelPlot() && 0 < this.TKo)
             {
                 ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRange(this.TKo, 496; this.DKo);
@@ -64,9 +64,9 @@ this.IDa]); this.IDa = Time_1.Time.Frame, !ModelManager_1.ModelManager.PlotModel
                 for (const o of this.DKo)
                 {
                     var t;
-                    o.Valid && (t = o.Entity.GetComponent(2)) && t.Actor.IsValid() && t.Owner?.WasRecentlyRenderedOnScreen() && (0 < this.IKo && e < this.IKo && o.Entity.DistanceWithCamera < this.yKo ? (t.Actor.CharRenderingComponent?.SetDecalShadowEnabled(!1), t.Actor.CharRenderingComponent?.SetRealTimeShadowEnabled(!0); this.gya.add(o), e++; this.RKo && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 24, "[CharacterShadowController] Enable Character Real Shadow", ["EnableRealShadowDistance:";
+                    o.Valid && (t = o.Entity.GetComponent(2)) && t.Actor.IsValid() && t.Owner?.WasRecentlyRenderedOnScreen() && (0 < this.IKo && e < this.IKo && o.Entity.DistanceWithCamera < this.yKo ? (t.Actor.CharRenderingComponent?.SetDecalShadowEnabled(!1), t.Actor.CharRenderingComponent?.SetRealTimeShadowEnabled(!0); this.gya.add(o), e++; this.RKo && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 25, "[CharacterShadowController] Enable Character Real Shadow", ["EnableRealShadowDistance:";
 this.yKo], ["EnableRealShadowNum:";
-this.IKo], ["Distance:", o.Entity.DistanceWithCamera], ["ActorLabel", t.Actor.ActorLabel], ["i", e])) : (e >= this.IKo && (t.Actor.CharRenderingComponent?.SetDecalShadowEnabled(!0), t.Actor.CharRenderingComponent?.SetRealTimeShadowEnabled(!1); this.fya.add(o)); this.RKo && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 24, "[CharacterShadowController] Enable Decal Shadow", ["MaxDecalShadowDistance:";
+this.IKo], ["Distance:", o.Entity.DistanceWithCamera], ["ActorLabel", t.Actor.ActorLabel], ["i", e])) : (e >= this.IKo && (t.Actor.CharRenderingComponent?.SetDecalShadowEnabled(!0), t.Actor.CharRenderingComponent?.SetRealTimeShadowEnabled(!1); this.fya.add(o)); this.RKo && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 25, "[CharacterShadowController] Enable Decal Shadow", ["MaxDecalShadowDistance:";
 this.TKo], ["Distance:", o.Entity.DistanceWithCamera], ["ActorLabel", t.Actor.ActorLabel], ["i", e])))
                 }
                 for (const i of this.pya)
@@ -79,7 +79,7 @@ this.TKo], ["Distance:", o.Entity.DistanceWithCamera], ["ActorLabel", t.Actor.Ac
             for (const n of this.AKo)
             {
                 var r;
-                n.Valid && (r = n.Entity.GetComponent(2)) && r.Actor.IsValid() && (n.Entity?.Active ? this.LKo ? (r.Actor.CharRenderingComponent?.SetDecalShadowEnabled(!1), r.Actor.CharRenderingComponent?.SetRealTimeShadowEnabled(!0)) : (r.Actor.CharRenderingComponent?.SetDecalShadowEnabled(!0), r.Actor.CharRenderingComponent?.SetRealTimeShadowEnabled(!1)) : r.Actor.CharRenderingComponent?.DisableAllShadowByDecalShadowComponent(); this.RKo) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 24, "[CharacterShadowController] Set Role Shadow", ["Active", n.Entity?.Active], ["IsMainPlayerUseRealRoleShadow";
+                n.Valid && (r = n.Entity.GetComponent(2)) && r.Actor.IsValid() && (n.Entity?.Active ? this.LKo ? (r.Actor.CharRenderingComponent?.SetDecalShadowEnabled(!1), r.Actor.CharRenderingComponent?.SetRealTimeShadowEnabled(!0)) : (r.Actor.CharRenderingComponent?.SetDecalShadowEnabled(!0), r.Actor.CharRenderingComponent?.SetRealTimeShadowEnabled(!1)) : r.Actor.CharRenderingComponent?.DisableAllShadowByDecalShadowComponent(); this.RKo) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 25, "[CharacterShadowController] Set Role Shadow", ["Active", n.Entity?.Active], ["IsMainPlayerUseRealRoleShadow";
 this.LKo], ["ActorLabel", r.Actor.ActorLabel], ["type", r.Actor.CharRenderingComponent?.RenderType])
             }
         }
@@ -100,7 +100,7 @@ CharacterShadowController.RKo = !1;
 CharacterShadowController.Uqn = void 0;
 CharacterShadowController.SKo = () =>
 {
-    _a.EKo(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameSettings", 64, "OnSetImageQuality", ["GameSettingsDeviceRender.GameQualitySettingLevel", GameSettingsDeviceRender_1.GameSettingsDeviceRender.GameQualitySettingLevel], ["this.EnableRealShadowDistance", _a.yKo], ["this.EnableRealShadowNum", _a.IKo], ["this.MaxDecalShadowDistance", _a.TKo], ["this.IsMainPlayerUseRealRoleShadow", _a.LKo])
+    _a.EKo(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GameSettings", 65, "OnSetImageQuality", ["GameSettingsDeviceRender.GameQualitySettingLevel", GameSettingsDeviceRender_1.GameSettingsDeviceRender.GameQualitySettingLevel], ["this.EnableRealShadowDistance", _a.yKo], ["this.EnableRealShadowNum", _a.IKo], ["this.MaxDecalShadowDistance", _a.TKo], ["this.IsMainPlayerUseRealRoleShadow", _a.LKo])
 };
 CharacterShadowController.GUe = (e, t, a) =>
 {

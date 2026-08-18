@@ -37,7 +37,7 @@ class FreeCamera extends Entity_1.Entity
     }
     OnCreate(e)
     {
-        return e ? !(!this.AddComponent(FreeCameraLogicComponent_1.FreeCameraLogicComponent, 0, e) || !this.AddComponent(FreeCameraDisplayComponent_1.FreeCameraDisplayComponent, 0, e) || !this.AddComponent(FreeCameraInputComponent_1.FreeCameraInputComponent, 0, e) || (this.RegisterToGameBudgetController(void 0), 0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "Invalid CameraModelInstance on Create FreeCamera"), !1)
+        return e ? !(!this.AddComponent(FreeCameraLogicComponent_1.FreeCameraLogicComponent, 0, e) || !this.AddComponent(FreeCameraDisplayComponent_1.FreeCameraDisplayComponent, 0, e) || !this.AddComponent(FreeCameraInputComponent_1.FreeCameraInputComponent, 0, e) || (this.RegisterToGameBudgetController(void 0), 0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "Invalid CameraModelInstance on Create FreeCamera"), !1)
     }
     OnStart()
     {

@@ -9,19 +9,19 @@ class RecallQuestTrackProxy
 {
     constructor()
     {
-        this._nv = void 0
+        this.nsv = void 0
     }
     GetTrack()
     {
-        return this._nv
+        return this.nsv
     }
     SetTrack(e)
     {
-        this._nv = e
+        this.nsv = e
     }
     Accept(e)
     {
-        return 15 === e.Type || (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestRecall", 27, "[Recall] 拒收非 Recall 任务的追踪请求", ["任务Id", e.Id], ["Type", e.Type]), !1)
+        return 15 === e.Type || (Log_1.Log.CheckInfo() && Log_1.Log.Info("QuestRecall", 28, "[Recall] 拒收非 Recall 任务的追踪请求", ["任务Id", e.Id], ["Type", e.Type]), !1)
     }
 }
 exports.RecallQuestTrackProxy = RecallQuestTrackProxy;

@@ -51,7 +51,8 @@ class VisionAssembleAttrData
         this.AttrId = 0;
         this.IfPercentage = !1;
         this.CurrentValue = 0;
-        this.CompareValue = 0
+        this.CompareValue = 0;
+        this.IsHighLight = !1
     }
     GetPriority()
     {
@@ -190,33 +191,33 @@ class VisionEquipGroupModel extends ModelBase_1.ModelBase
             var i = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(r[e]);
             if (i)
             {
-                for (const p of i.GetPhantomMainProp())
+                for (const h of i.GetPhantomMainProp())
                 {
                     var n;
-                    s = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomMainPropertyItemId(p.Yws);
+                    s = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomMainPropertyItemId(h.Yws);
                     l = s.AddType === CommonComponentDefine_1.RATIO;
                     let e = !1;
-                    for (const c of o)
-                        if (c.AttrId === s.PropId && c.IfPercentage === l)
+                    for (const p of o)
+                        if (p.AttrId === s.PropId && p.IfPercentage === l)
                         {
-                            c.CurrentValue += p.e5n;
+                            p.CurrentValue += h.e5n;
                             e = !0;
                             break
-                        } e || ((n = new VisionAssembleAttrData).AttrId = s.PropId; n.IfPercentage = l, n.CurrentValue += p.e5n; n.CompareMode = t, o.push(n))
+                        } e || ((n = new VisionAssembleAttrData).AttrId = s.PropId; n.IfPercentage = l, n.CurrentValue += h.e5n; n.CompareMode = t, o.push(n))
                 }
-                for (const g of i.GetPhantomSubProp())
+                for (const c of i.GetPhantomSubProp())
                 {
                     var u;
-                    f = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSubPropertyById(g.Yws);
+                    f = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomSubPropertyById(c.Yws);
                     _ = f.AddType === CommonComponentDefine_1.RATIO;
                     let e = !1;
-                    for (const h of o)
-                        if (h.AttrId === f.PropId && h.IfPercentage === _)
+                    for (const g of o)
+                        if (g.AttrId === f.PropId && g.IfPercentage === _)
                         {
-                            h.CurrentValue += g.e5n;
+                            g.CurrentValue += c.e5n;
                             e = !0;
                             break
-                        } e || ((u = new VisionAssembleAttrData).AttrId = f.PropId; u.IfPercentage = _, u.CurrentValue += g.e5n; u.CompareMode = t, o.push(u))
+                        } e || ((u = new VisionAssembleAttrData).AttrId = f.PropId; u.IfPercentage = _, u.CurrentValue += c.e5n; u.CompareMode = t, o.push(u))
                 }
             }
         }

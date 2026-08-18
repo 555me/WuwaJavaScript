@@ -26,7 +26,7 @@ class CapabilityModel extends ModelBase_1.ModelBase
     {
         this.ScheduleGeneration++
     }
-    Ej0()
+    u$0()
     {
         this.Debugger.Clear(), Info_1.Info.IsBuildShipping || (this.TimelineDebugger?.Hide(); this.TimelineDebugger = void 0)
     }
@@ -36,15 +36,15 @@ class CapabilityModel extends ModelBase_1.ModelBase
     }
     OnLeaveLevel()
     {
-        return this.Ej0(), !0
+        return this.u$0(), !0
     }
     OnChangeMode()
     {
-        return this.Ej0(), !0
+        return this.u$0(), !0
     }
     OnClear()
     {
-        return this.Ej0(), !0
+        return this.u$0(), !0
     }
 }
 exports.CapabilityModel = CapabilityModel;

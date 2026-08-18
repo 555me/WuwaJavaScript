@@ -21,7 +21,7 @@ class BuffItemContainer
         this.gkn = new Map;
         this.fkn = [];
         this._nt = [];
-        this.so0 = new BuffItemPool_1.BuffItemPool;
+        this._o0 = new BuffItemPool_1.BuffItemPool;
         this.pkn = void 0;
         this.aa = 0;
         this.rJl = !1;
@@ -57,7 +57,7 @@ class BuffItemContainer
             for (let t = this._nt.length - 1; 0 <= t; t--)
             {
                 var h = this._nt[t];
-                h.TickHiding(i) || (this._nt.splice(t, 1); h.GetRootItem().SetHierarchyIndex(this.dkn.length + this._nt.length); this.so0.RecycleBuffItem(h))
+                h.TickHiding(i) || (this._nt.splice(t, 1); h.GetRootItem().SetHierarchyIndex(this.dkn.length + this._nt.length); this._o0.RecycleBuffItem(h))
             }
         }
     }
@@ -142,7 +142,7 @@ class BuffItemContainer
     }
     cst(t)
     {
-        return this.so0.GetBuffItem(this.pkn, t)
+        return this._o0.GetBuffItem(this.pkn, t)
     }
     mst(t, i; s = !1)
     {
@@ -152,7 +152,7 @@ class BuffItemContainer
     DeactivateBuffItem(t; i = !1)
     {
         var s = t.BuffItem;
-        s && (t.BuffItem = void 0, i ? (s.DeactivateWithCloseAnim(); this._nt.push(s)) : (s.Deactivate(); s.GetRootItem().SetHierarchyIndex(this.dkn.length + this._nt.length); this.so0.RecycleBuffItem(s)))
+        s && (t.BuffItem = void 0, i ? (s.DeactivateWithCloseAnim(); this._nt.push(s)) : (s.Deactivate(); s.GetRootItem().SetHierarchyIndex(this.dkn.length + this._nt.length); this._o0.RecycleBuffItem(s)))
     }
     M4u()
     {
@@ -167,7 +167,7 @@ class BuffItemContainer
         this.fkn.length = 0;
         for (const i of this._nt) i.Deactivate(), i.DestroyCompatible();
         this._nt.length = 0;
-        this.so0.Clear();
+        this._o0.Clear();
         this.PGl = 0
     }
 }

@@ -3,11 +3,11 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-Log_1 = require("../../Core/Common/Log");
+const Log_1 = require("../../Core/Common/Log");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
 saveId = new Map;
-class TsAnimNotifyStateSetCollisionSize extends UE.KuroAnimNotifyState
+class TsAnimNotifyStateSetCollisionSize extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -17,25 +17,27 @@ class TsAnimNotifyStateSetCollisionSize extends UE.KuroAnimNotifyState
         this.HalfHeight = 100
     }
     Constructor()
-    {}
-    K2_NotifyBegin(e, t)
     {
-        e = e.GetOwner();
-        if (!(e instanceof TsBaseCharacter_1.default)) return !1;
+        super.Constructor()
+    }
+    K2_NotifyBegin(t, e)
+    {
+        t = t.GetOwner();
+        if (!(t instanceof TsBaseCharacter_1.default)) return !1;
         (this.HalfHeight <= 0 || this.Radius <= 0) && Log_1.Log.CheckError() && Log_1.Log.Error("Character", 6, "TsAnimNotifyStateSetCollisionSize配置了错误的大小。为避免穿墙，必须大于0", ["Actor";
-e.GetName()], ["HalfHeight";
+t.GetName()], ["HalfHeight";
 this.HalfHeight], ["Radius";
 this.Radius]);
-        var e = e.CharacterActorComponent;
-        s = e.Entity.Id;
+        var t = t.CharacterActorComponent;
+        s = t.Entity.Id;
         return saveId.set(s; this.Id);
-        e.SetRadiusAndHalfHeight(this.Radius; this.HalfHeight, !1), !0
+        t.SetRadiusAndHalfHeight(this.Radius; this.HalfHeight, !1), !0
     }
-    K2_NotifyEnd(e, t)
+    K2_NotifyEnd(t, e)
     {
         var s;
-        e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && (s = (e = e.CharacterActorComponent).Entity.Id, saveId.get(s) === this.Id && (e.ResetCapsuleRadiusAndHeight(), saveId.delete(s)), !0)
+        t = t.GetOwner();
+        return t instanceof TsBaseCharacter_1.default && (s = (t = t.CharacterActorComponent).Entity.Id, saveId.get(s) === this.Id && (t.ResetCapsuleRadiusAndHeight(), saveId.delete(s)), !0)
     }
     GetNotifyName()
     {

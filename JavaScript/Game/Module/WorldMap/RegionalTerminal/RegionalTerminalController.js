@@ -24,19 +24,19 @@ class RegionalTerminalController extends ControllerBase_1.ControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(27105, RegionalTerminalController.G$f)
+        Net_1.Net.Register(23043, RegionalTerminalController.G$f)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(27105)
+        Net_1.Net.UnRegister(23043)
     }
     static RequestTerminalPinOperation(r, o, n)
     {
         var e = new Protocol_1.Aki.Protocol.oXm;
         e.s5n = r;
-        e.nKn = o, Net_1.Net.Call(29002, e; e =>
+        e.nKn = o, Net_1.Net.Call(15511, e; e =>
         {
-            e ? e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 20701), n?.(!1)) : (ModelManager_1.ModelManager.RegionalTerminalModel.UpdateGameplayPin(r, o), n?.(!0)) : n?.(!1)
+            e ? e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 29195), n?.(!1)) : (ModelManager_1.ModelManager.RegionalTerminalModel.UpdateGameplayPin(r, o), n?.(!0)) : n?.(!1)
         })
     }
     static OpenTerminalOverviewView(e)
@@ -51,7 +51,7 @@ class RegionalTerminalController extends ControllerBase_1.ControllerBase
     if (0 < e.xvg.length)
     {
         for (const o of e.xvg) ModelManager_1.ModelManager.RegionalTerminalModel.SetUnlockAreaMapGroupId(o);
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 37, "[RegionalTerminal] UnlockAreaMapGroup", ["Ids", e.xvg])
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 38, "[RegionalTerminal] UnlockAreaMapGroup", ["Ids", e.xvg])
     }
 };
 //# sourceMappingURL=RegionalTerminalController.js.map

@@ -30,7 +30,7 @@ class LevelFlowActionBase
     }
     FinishExecute(t)
     {
-        this.c_u && (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 58, "行为完成", ["ActionId";
+        this.c_u && (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 59, "行为完成", ["ActionId";
 this.ActionId], ["ActionName";
 this.constructor.name], ["IsSuccess", t]); this.c_u = !1; this.OnRemoveEventListener(); this.OnComplete(t); this.d_u(this, t); this.d_u = void 0)
     }
@@ -45,7 +45,7 @@ this.constructor.name], ["IsSuccess", t]); this.c_u = !1; this.OnRemoveEventList
     }
     CreateWaitEntityTask(e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 58, "等待实体创建", ["行为Id";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 59, "等待实体创建", ["行为Id";
 this.ActionId], ["EntityIds", e.toString()]);
         let i = 1;
         Array.isArray(e) && (i = e.length), WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId("LevelEventBase.CreateWaitEntityTask", e; t =>
@@ -79,7 +79,7 @@ this.ActionId], ["EntityIds", t.toString()]);
     {}
     LogExecuteInfo()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 58, "执行行为", ["ActionId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 59, "执行行为", ["ActionId";
 this.ActionId], ["ActionName";
 this.constructor.name])
     }

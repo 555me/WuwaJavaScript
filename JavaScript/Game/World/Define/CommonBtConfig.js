@@ -26,7 +26,7 @@ class CommonBtConfig extends ConfigBase_1.ConfigBase
     {
         return !(this.sPd = void 0)
     }
-    PPv(t)
+    l8v(t)
     {
         t = CommonBtDataById_1.configCommonBtDataById.GetConfig(t, !1);
         if (t) return t
@@ -37,7 +37,7 @@ class CommonBtConfig extends ConfigBase_1.ConfigBase
         {
             if (!this.sPd.get(t))
             {
-                const o = this.PPv(t);
+                const o = this.l8v(t);
                 if (!o) return;
                 var e = JSON.parse(o.RawData);
                 this.sPd.set(t, e)
@@ -54,7 +54,7 @@ class CommonBtConfig extends ConfigBase_1.ConfigBase
         let t = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfig.CommonBtDir);
         PublicUtil_1.PublicUtil.IsUseTempData() || (t = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfigTemp.CommonBtDir));
         var e = UE.KuroStaticLibrary.GetFilesRecursive(t, "*.json", !0, !1);
-        if (0 === e.Num()) Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 50, "[CommonBtDataConfig] 不存在通用行为树Json文件。", ["Path", t]);
+        if (0 === e.Num()) Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 51, "[CommonBtDataConfig] 不存在通用行为树Json文件。", ["Path", t]);
         else
             for (let t = 0; t < e.Num(); t++)
             {

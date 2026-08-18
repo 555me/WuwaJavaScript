@@ -65,7 +65,7 @@ this.Fr]]
         {
             var t, e;
             i = SHIP_TOWER_SCORE_GROUP_ID;
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 78, "ShipTower评分组ID", ["scoreGroupId", i]);
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 79, "ShipTower评分组ID", ["scoreGroupId", i]);
             this.yBn = ConfigManager_1.ConfigManager.BattleScoreConfig.GetBattleScoreActionConfigByGroupId(i);
             this.rTn();
             for ([t, e] of ModelManager_1.ModelManager.BattleScoreModel.GetScoreMap()) 0 < e && this.OnBattleScoreChanged(t, e)
@@ -79,7 +79,7 @@ this.Fr]]
     }
     OnBattleScoreChanged(t, e)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 78, "---ShipTower评分变化", ["scoreId", t], ["score", e], ["maxScore";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 79, "---ShipTower评分变化", ["scoreId", t], ["score", e], ["maxScore";
 this.xte]);
         this.IsHideOrHiding && this.ShowScore(), e < this.IBn.LowerUpperLimits[0] ? this.SBn = void 0 : e >= this.TBn.LowerUpperLimits[1] ? this.SBn = this.TBn : this.SBn = this.IBn;
         this.SIn(e; this.SBn)
@@ -102,7 +102,7 @@ this.xte]);
                 t > i && (t = i; this.IBn = s), e < i && (e = i; this.TBn = s)
             }
             this.xte = this.TBn.LowerUpperLimits[0];
-            this.xte <= 0 && Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 78, "ShipTower评分最大值不合法", ["MaxScore";
+            this.xte <= 0 && Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 79, "ShipTower评分最大值不合法", ["MaxScore";
 this.xte])
         }
     }
@@ -137,30 +137,30 @@ this.xte])
     uel(t)
     {
         var e;
-        0 < t ? (this.ael = this.hel; this.lel = t; this._el = 0, t >= this.xte ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 78, "焚潮开始", ["score", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerBattleTip, "ShipTower_BurningTide_Start"), 0 < (e = this.UQd()) ? (this.jpu("Start"); this.PQd = e; this.lel = 0; this.xQd()) : (this.jpu("Immortal"); this.PQd = MAX_SMOOTH_TIME)) : this.PQd = MAX_SMOOTH_TIME) : (this.DQd(); this.ael = this.hel; this.lel = 0; this._el = MAX_SMOOTH_TIME; this.PQd = MAX_SMOOTH_TIME; this.jpu("Start2"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 78, "焚潮结束", ["score", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerBattleTip, "ShipTower_BurningTide_End"))
+        0 < t ? (this.ael = this.hel; this.lel = t; this._el = 0, t >= this.xte ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 79, "焚潮开始", ["score", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerBattleTip, "ShipTower_BurningTide_Start"), 0 < (e = this.UQd()) ? (this.jpu("Start"); this.PQd = e; this.lel = 0; this.xQd()) : (this.jpu("Immortal"); this.PQd = MAX_SMOOTH_TIME)) : this.PQd = MAX_SMOOTH_TIME) : (this.DQd(); this.ael = this.hel; this.lel = 0; this._el = MAX_SMOOTH_TIME; this.PQd = MAX_SMOOTH_TIME; this.jpu("Start2"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 79, "焚潮结束", ["score", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerBattleTip, "ShipTower_BurningTide_End"))
     }
     IsValidScore(t)
     {
         var e = ModelManager_1.ModelManager.BattleScoreModel?.GetScoreConfig(t, !0);
         e = !e || 9 !== e.Type;
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 78, "ShipTower评分是否有效", ["scoreId", t], ["notValid", e]), !e
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 79, "ShipTower评分是否有效", ["scoreId", t], ["notValid", e]), !e
     }
     jpu(t)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 78, "播放序列", ["sequenceName", t]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 79, "播放序列", ["sequenceName", t]);
         this.SPe?.StopCurrentSequence();
         this.SPe?.PlaySequencePurely(t)
     }
     ShowScore()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 78, "ShipTower评分UI显示");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 79, "ShipTower评分UI显示");
         super.ShowScore();
         this.Show();
         this.jpu("Start2")
     }
     HideScore()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 78, "ShipTower评分UI隐藏"), super.HideScore();
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 79, "ShipTower评分UI隐藏"), super.HideScore();
         this.Hide()
     }
 }(exports.ShipTowerScoreItem = ShipTowerScoreItem).Ult = Stats_1.Stat.Create("[BattleView]ShipTowerScoreItemTick");

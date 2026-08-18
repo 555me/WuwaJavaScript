@@ -149,7 +149,7 @@ class PotatoActivityEntityModel extends PotatoEntityModel
     {
         super.InitFromProto(t, i);
         t = i.get("hwd").hwd;
-        this.ConfigId = t.v9n, t.ncC ? (this.EntityType = 1; this.DeathType = 0; this.BuffRadius = 0; this.BuffIds = void 0; this.SpawnIds = void 0; this.PolluteRadius = 0; this.SpawnConfigId = t.ncC.Hl0 ?? 0; this.SpawnConfigGroupIndex = t.ncC.Iv0 ?? 0) : t.icC ? this.EntityType = 2 : t.ocC ? (this.EntityType = 3; this.IncId = t.ocC.w5n) : t.rcC ? this.EntityType = 4 : t.HvC && (this.EntityType = 5), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 17, "[Potato]InitFromProto", ["creatureId";
+        this.ConfigId = t.v9n, t.ncC ? (this.EntityType = 1; this.DeathType = 0; this.BuffRadius = 0; this.BuffIds = void 0; this.SpawnIds = void 0; this.PolluteRadius = 0; this.SpawnConfigId = t.ncC.Yl0 ?? 0; this.SpawnConfigGroupIndex = t.ncC.Av0 ?? 0) : t.icC ? this.EntityType = 2 : t.ocC ? (this.EntityType = 3; this.IncId = t.ocC.w5n) : t.rcC ? this.EntityType = 4 : t.HvC && (this.EntityType = 5), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 17, "[Potato]InitFromProto", ["creatureId";
 this.Uid], ["EntityType";
 this.EntityType])
     }

@@ -73,8 +73,8 @@ class BattleHeadStatePanel
         this.ylt = (t, e, a) =>
         {
             var i = t.GetComponent(0)?.GetPbDataId();
-            if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 39, "[HeadState] 当任何进度控制机关启用状态改变时", ["EntityId", t.Id], ["PbDataId", i], ["IsEnable", e], ["ProgressData", a]), !e) return this.olt.get(t.Id) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 39, "[HeadState] 进度控制机关停用时，删除进度条", ["EntityId", t.Id], ["PbDataId", i], ["ProgressData", a]), void this.Slt(t, !0)) : void(Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 39, "[HeadState] 进度控制机关停用时，找不到对应的进度条", ["EntityId", t.Id], ["PbDataId", i], ["ProgressData", a]));
-            if (this.vlt(t)) switch (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 39, "[HeadState] 进度控制机关启用时，尝试添加进度条", ["EntityId", t.Id], ["PbDataId", i], ["ProgressData", a]), a.ProgressCtrlType)
+            if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 40, "[HeadState] 当任何进度控制机关启用状态改变时", ["EntityId", t.Id], ["PbDataId", i], ["IsEnable", e], ["ProgressData", a]), !e) return this.olt.get(t.Id) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 40, "[HeadState] 进度控制机关停用时，删除进度条", ["EntityId", t.Id], ["PbDataId", i], ["ProgressData", a]), void this.Slt(t, !0)) : void(Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 40, "[HeadState] 进度控制机关停用时，找不到对应的进度条", ["EntityId", t.Id], ["PbDataId", i], ["ProgressData", a]));
+            if (this.vlt(t)) switch (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 40, "[HeadState] 进度控制机关启用时，尝试添加进度条", ["EntityId", t.Id], ["PbDataId", i], ["ProgressData", a]), a.ProgressCtrlType)
             {
                 case "CaptureStrategicPoint":
                 case "CaptureStrategicPoint2":
@@ -82,7 +82,7 @@ class BattleHeadStatePanel
                     this.Mlt(t, a.CurrentValue / a.MaxValue, !1);
                     break;
                 default:
-                    Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 39, "[HeadState] 进度控制机关启用时，尚未支持所用的进度数据类型", ["EntityId", t.Id], ["PbDataId", i], ["ProgressData", a])
+                    Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 40, "[HeadState] 进度控制机关启用时，尚未支持所用的进度数据类型", ["EntityId", t.Id], ["PbDataId", i], ["ProgressData", a])
             }
         };
         this.hMe = () =>

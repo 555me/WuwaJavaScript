@@ -50,17 +50,17 @@ class TowerController extends ControllerBase_1.ControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(25584; this.wLo), Net_1.Net.Register(25700; this.BLo), Net_1.Net.Register(28885; this.bLo), Net_1.Net.Register(18365; this.qLo)
+        Net_1.Net.Register(24664; this.wLo), Net_1.Net.Register(27952; this.BLo), Net_1.Net.Register(15062; this.bLo), Net_1.Net.Register(17007; this.qLo)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(25584), Net_1.Net.UnRegister(25700), Net_1.Net.UnRegister(28885), Net_1.Net.UnRegister(18365)
+        Net_1.Net.UnRegister(24664), Net_1.Net.UnRegister(27952), Net_1.Net.UnRegister(15062), Net_1.Net.UnRegister(17007)
     }
     static async RefreshTower(e = 0)
     {
         var o = Protocol_1.Aki.Protocol.JCs.create(
         {});
-        o = await Net_1.Net.CallAsync(20446, o, e);
+        o = await Net_1.Net.CallAsync(19054, o, e);
         return !!o && (o?.wGs && (ModelManager_1.ModelManager.TowerModel.MaxUnlockDifficulty = o.wGs; o.wGs === TowerData_1.OVERLOCK_RISK_DIFFICULTY ? UiManager_1.UiManager.OpenView("TowerOverLockUnlockView", o.wGs) : UiManager_1.UiManager.OpenView("TowerUnlockView", o.wGs)), o.UGs?.EGs && 0 < o.UGs.EGs && (ModelManager_1.ModelManager.TowerModel.SaveHandleData(); ModelManager_1.ModelManager.TowerModel.NeedOpenReviveView = !0, ModelManager_1.ModelManager.TowerModel.DeleteVariationTowerInfo(), ModelManager_1.ModelManager.TowerModel.RefreshTowerInfo(o.UGs), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTowerRefreshStars)), !0)
     }
     static async TowerStartRequest(e, o; r = !0)
@@ -75,16 +75,16 @@ class TowerController extends ControllerBase_1.ControllerBase
                 sjn: 0,
                 ajC: ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIdInCurrentGamePlay(i)
             };
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 爬塔开始挑战-RoleId", ["RoleId", i], ["SkillBranchId", a.ajC]), n.push(a)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 96, "[玩法技能分支] 爬塔开始挑战-RoleId", ["RoleId", i], ["SkillBranchId", a.ajC]), n.push(a)
         }
         BlackScreenController_1.BlackScreenController.AddBlackScreen("None", "TowerStartRequest");
         t.ajn = n;
         t.hjn = e;
-        t = await Net_1.Net.CallAsync(19420, t).finally(() =>
+        t = await Net_1.Net.CallAsync(17200, t).finally(() =>
         {
             BlackScreenController_1.BlackScreenController.RemoveBlackScreen("None", "TowerStartRequest")
         });
-        if (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return t.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTowerSeasonUpdate ? void this.OpenSeasonUpdateConfirm() : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 15853);
+        if (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return t.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTowerSeasonUpdate ? void this.OpenSeasonUpdateConfirm() : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 15476);
         ModelManager_1.ModelManager.TowerModel.CurrentTowerId = e;
         ModelManager_1.ModelManager.TowerModel.CurrentTowerFormation = o;
         ModelManager_1.ModelManager.TowerModel.CurrentSelectFloor = -1, InstanceDungeonEntranceController_1.InstanceDungeonEntranceController.RestoreDungeonEntranceEntity()
@@ -92,9 +92,9 @@ class TowerController extends ControllerBase_1.ControllerBase
     static TowerResetRequest(e)
     {
         var o = new Protocol_1.Aki.Protocol.n0s;
-        o.hjn = e, Net_1.Net.Call(21328, o; e =>
+        o.hjn = e, Net_1.Net.Call(27429, o; e =>
         {
-            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTowerSeasonUpdate ? void this.OpenSeasonUpdateConfirm() : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15628);
+            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTowerSeasonUpdate ? void this.OpenSeasonUpdateConfirm() : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27635);
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTowerRefresh), ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("ResetConfirm")
         })
     }
@@ -103,25 +103,25 @@ class TowerController extends ControllerBase_1.ControllerBase
         var t = new Protocol_1.Aki.Protocol.t0s;
         t.ljn = o;
         t.I9n = e;
-        t.Xhc = r, Net_1.Net.Call(24214, t; e =>
+        t.Xhc = r, Net_1.Net.Call(19620, t; e =>
         {
-            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTowerSeasonUpdate ? void this.OpenSeasonUpdateConfirm() : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26635);
+            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTowerSeasonUpdate ? void this.OpenSeasonUpdateConfirm() : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17270);
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTowerRewardReceived), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotTowerReward), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotTowerRewardByDifficulties, o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotTowerRewardByDifficulties, 5)
         })
     }
     static async TowerFormationRecommendRequest(e)
     {
         var o = new Protocol_1.Aki.Protocol.ZCs;
-        e = (o.hjn = e, await Net_1.Net.CallAsync(16204, o));
-        if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTowerSeasonUpdate ? void this.OpenSeasonUpdateConfirm() : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27348);
+        e = (o.hjn = e, await Net_1.Net.CallAsync(15126, o));
+        if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTowerSeasonUpdate ? void this.OpenSeasonUpdateConfirm() : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23659);
         0 < e.kVn?.length ? ModelManager_1.ModelManager.TowerModel.RecommendFormation = e.kVn : ModelManager_1.ModelManager.TowerModel.RecommendFormation = void 0
     }
     static TowerApplyFloorDataRequest(e)
     {
         var o = new Protocol_1.Aki.Protocol.a0s;
-        o._jn = e, Net_1.Net.Call(16117, o; e =>
+        o._jn = e, Net_1.Net.Call(27962, o; e =>
         {
-            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTowerSeasonUpdate ? void this.OpenSeasonUpdateConfirm() : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21993);
+            if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) return e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTowerSeasonUpdate ? void this.OpenSeasonUpdateConfirm() : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25038);
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTowerRefresh)
         })
     }
@@ -129,7 +129,7 @@ class TowerController extends ControllerBase_1.ControllerBase
     {
         var e = Protocol_1.Aki.Protocol.XCs.create(
         {});
-        Net_1.Net.Call(17099, e; e =>
+        Net_1.Net.Call(25227, e; e =>
         {
             ModelManager_1.ModelManager.TowerModel.RefreshTowerInfo(e.UGs), ModelManager_1.ModelManager.WorldMapModel.UpdateActivityListItemData()
         })

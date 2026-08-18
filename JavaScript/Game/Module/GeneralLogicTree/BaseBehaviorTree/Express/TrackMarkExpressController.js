@@ -32,7 +32,7 @@ function sanitizeOverrideChild(t, e, i, r)
     {
         t = e.GetNodeConfig(i);
         if (t && isLogicBtNodeType(t.Type)) return !0;
-        Log_1.Log.CheckWarn() && Log_1.Log.Warn("GeneralLogicTree", 74, "OverrideChildNodeTrackTarget 仅可配置在逻辑节点上，将被忽略", ["行为树Id", r], ["节点Id", i], ["节点类型", t?.Type])
+        Log_1.Log.CheckWarn() && Log_1.Log.Warn("GeneralLogicTree", 75, "OverrideChildNodeTrackTarget 仅可配置在逻辑节点上，将被忽略", ["行为树Id", r], ["节点Id", i], ["节点类型", t?.Type])
     }
     return !1
 }
@@ -110,9 +110,9 @@ class TrackMarkExpressController
     }
     NotifyDescendantsRefreshSuppression(t)
     {
-        for (var [e, i] of this.JQt) e !== t && this.Pvv(e, t) && (e = this.IsSuppressedByAncestor(e), i.ApplyRangeState(e))
+        for (var [e, i] of this.JQt) e !== t && this.Jwv(e, t) && (e = this.IsSuppressedByAncestor(e), i.ApplyRangeState(e))
     }
-    Pvv(t, e)
+    Jwv(t, e)
     {
         let i = this.Yre.GetNodeConfig(t)?.ParentNodeId;
         for (; void 0 !== i && 0 !== i;)
@@ -199,11 +199,11 @@ class NodeTrackMark
 {
     constructor(t, e, i, r, s, a, o)
     {
-        switch (this.OQt = t; this.eXt = e; this.$mt = i; this.Yut = r; this.Jut = s; this.pig = a; this.Lo = o; this.MarkRange = 0; this.RangeMarkShowDis = 0; this.Avv = () =>
+        switch (this.OQt = t; this.eXt = e; this.$mt = i; this.Yut = r; this.Jut = s; this.pig = a; this.Lo = o; this.MarkRange = 0; this.RangeMarkShowDis = 0; this.Zwv = () =>
             {
                 var t = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetPlayerLocation();
                 t && (this.ComputeRangeState(t); t = this.OQt.IsSuppressedByAncestor(this.Jut); this.ApplyRangeState(t))
-            }; this.zQt = []; this.Uvv = []; this.Dvv = []; this.xvv = void 0; this.Bvv = !1; this.kvv = !1; this.Gvv = !1; this.qvv = void 0; this.RDc = void 0; this.ZQt = new Map; this.tXt = new Map; this.iXt = new Map; this.Ovv = new Set; this.oXt = new Map; this.rXt = !1; this.nXt = !1; this.Fvv = !1; this.sXt = (t, e) =>
+            }; this.zQt = []; this.ebv = []; this.tbv = []; this.ibv = void 0; this.rbv = !1; this.obv = !1; this.nbv = !1; this.sbv = void 0; this.RDc = void 0; this.ZQt = new Map; this.tXt = new Map; this.iXt = new Map; this.abv = new Set; this.oXt = new Map; this.rXt = !1; this.nXt = !1; this.hbv = !1; this.sXt = (t, e) =>
             {
                 this.ZQt.size && (t = this.ZQt.get(t)) && (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSceneItemVisionCaptureRemove; this.aXt) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSceneItemVisionCaptureRemove; this.aXt); this.eXt?.IsOccupied || this.eXt?.IsTracking && (t.EntityId = e; e = this.hXt(t.DungeonId, t, "CaptureVisions", t.ConfigIndex), ModelManager_1.ModelManager.MapModel.SetTrackMark(this.MarkType, e, !0)))
             }; this.aXt = t =>
@@ -216,19 +216,19 @@ class NodeTrackMark
             }, o.TrackType.Type)
         {
             case "Locations":
-                for (const l of o.TrackType.Locations) this.Uvv.push(Vector_1.Vector.Create(l.X ?? 0, l.Y ?? 0, l.Z ?? 0));
-                this.RDc = o.TrackType.GravityDirection, o.TrackType.OutOfRangeTrackTarget ? (this.xvv = buildOutOfRangeRuntimeFromLocations(o.TrackType.OutOfRangeTrackTarget, e, s, r); this.Dvv = this.xvv.Targets) : o.TrackType.OutOfRangeTrackTargetEntity && (this.xvv = buildOutOfRangeRuntimeFromEntities(o.TrackType.OutOfRangeTrackTargetEntity, e, s, r); this.Dvv = this.xvv.Targets);
+                for (const l of o.TrackType.Locations) this.ebv.push(Vector_1.Vector.Create(l.X ?? 0, l.Y ?? 0, l.Z ?? 0));
+                this.RDc = o.TrackType.GravityDirection, o.TrackType.OutOfRangeTrackTarget ? (this.ibv = buildOutOfRangeRuntimeFromLocations(o.TrackType.OutOfRangeTrackTarget, e, s, r); this.tbv = this.ibv.Targets) : o.TrackType.OutOfRangeTrackTargetEntity && (this.ibv = buildOutOfRangeRuntimeFromEntities(o.TrackType.OutOfRangeTrackTargetEntity, e, s, r); this.tbv = this.ibv.Targets);
                 break;
             case "Entities":
-                for (const c of o.TrackType.EntityIds) this.Uvv.push(c);
-                o.TrackType.OutOfRangeTrackTarget ? (this.xvv = buildOutOfRangeRuntimeFromEntities(o.TrackType.OutOfRangeTrackTarget, e, s, r); this.Dvv = this.xvv.Targets) : o.TrackType.OutOfRangeTrackTargetLocation && (this.xvv = buildOutOfRangeRuntimeFromLocations(o.TrackType.OutOfRangeTrackTargetLocation, e, s, r); this.Dvv = this.xvv.Targets);
+                for (const c of o.TrackType.EntityIds) this.ebv.push(c);
+                o.TrackType.OutOfRangeTrackTarget ? (this.ibv = buildOutOfRangeRuntimeFromEntities(o.TrackType.OutOfRangeTrackTarget, e, s, r); this.tbv = this.ibv.Targets) : o.TrackType.OutOfRangeTrackTargetLocation && (this.ibv = buildOutOfRangeRuntimeFromLocations(o.TrackType.OutOfRangeTrackTargetLocation, e, s, r); this.tbv = this.ibv.Targets);
                 break;
             case "CaptureVisions":
                 for (const d of o.TrackType.VisionDropEntities)
                 {
                     var h = new TrackVision;
                     h.VisionOwnerId = d;
-                    this.Uvv.push(h)
+                    this.ebv.push(h)
                 }
                 break;
             case "LevelPlay":
@@ -241,13 +241,13 @@ class NodeTrackMark
                     {
                         _ = f.TrackPos;
                         _ = Vector_1.Vector.Create(_.X ?? 0, _.Y ?? 0, _.Z ?? 0);
-                        this.Uvv.push(_);
+                        this.ebv.push(_);
                         break
                     }
                 }
-                0 === this.Uvv.length && this.Uvv.push(n)
+                0 === this.ebv.length && this.ebv.push(n)
         }
-        for (const v of this.Uvv) this.zQt.push(v);
+        for (const v of this.ebv) this.zQt.push(v);
         this.MarkRange = o.Range ?? 0;
         this.RangeMarkShowDis = o.ViewRange || 1.3 * o.Range, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TaskRangeTrackStateChange; this.egt)
     }
@@ -269,65 +269,65 @@ class NodeTrackMark
     }
     HasOutOfRangeConfig()
     {
-        return void 0 !== this.xvv
+        return void 0 !== this.ibv
     }
     HasOverrideChildNode()
     {
-        return !0 === this.xvv?.OverrideChildNodeTrackTarget
+        return !0 === this.ibv?.OverrideChildNodeTrackTarget
     }
     IsCurrentlyOutOfRange()
     {
-        return this.Bvv
+        return this.rbv
     }
-    Nvv()
+    lbv()
     {
-        !this.xvv || this.qvv || (this.qvv = TickSystem_1.TickSystem.Add(this.Avv, "NodeTrackMarkRangeTrack"))
+        !this.ibv || this.sbv || (this.sbv = TickSystem_1.TickSystem.Add(this.Zwv, "NodeTrackMarkRangeTrack"))
     }
-    Vvv()
+    _bv()
     {
-        this.qvv && (TickSystem_1.TickSystem.Remove(this.qvv.Id); this.qvv = void 0)
+        this.sbv && (TickSystem_1.TickSystem.Remove(this.sbv.Id); this.sbv = void 0)
     }
     ComputeRangeState(t)
     {
-        this.xvv ? (t = Vector_1.Vector.DistSquared(t; this.xvv.Center) > this.xvv.RadiusSq) !== this.Bvv && (this.Bvv = t; this.HasOverrideChildNode()) && this.OQt.NotifyDescendantsRefreshSuppression(this.Jut) : this.Bvv = !1
+        this.ibv ? (t = Vector_1.Vector.DistSquared(t; this.ibv.Center) > this.ibv.RadiusSq) !== this.rbv && (this.rbv = t; this.HasOverrideChildNode()) && this.OQt.NotifyDescendantsRefreshSuppression(this.Jut) : this.rbv = !1
     }
     ApplyRangeState(t)
     {
-        var e = this.Gvv;
-        i = this.kvv;
-        if (this.Gvv = t, !this.xvv) return e === t ? void 0 : void this.Hvv();
-        e === t && i === this.Bvv || (this.kvv = this.Bvv; this.Hvv())
+        var e = this.nbv;
+        i = this.obv;
+        if (this.nbv = t, !this.ibv) return e === t ? void 0 : void this.ubv();
+        e === t && i === this.rbv || (this.obv = this.rbv; this.ubv())
     }
-    Hvv()
+    ubv()
     {
         let t = [];
-        t = this.Gvv ? [] : this.xvv && this.kvv ? this.Dvv : this.Uvv;
+        t = this.nbv ? [] : this.ibv && this.obv ? this.tbv : this.ebv;
         var e = this.nXt;
         this._Xt();
         this.zQt.length = 0;
         for (const i of t) this.zQt.push(i);
-        this.jvv();
-        this.rXt && ((e || this.eXt.MapMarkResident) && this.CreateMapMarks(); this.Fvv) && (this.CXt(!0); this.eXt?.IsOccupied && this.OnExpressOccupied(); this.eXt.IsTrackBoundToParent) && void 0 !== (e = this.eXt.BoundParentTreeId) && ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(e)?.BindingExpressionHolder?.OnBindingNodeTrackMarkUpdate()
+        this.cbv();
+        this.rXt && ((e || this.eXt.MapMarkResident) && this.CreateMapMarks(); this.hbv) && (this.CXt(!0); this.eXt?.IsOccupied && this.OnExpressOccupied(); this.eXt.IsTrackBoundToParent) && void 0 !== (e = this.eXt.BoundParentTreeId) && ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(e)?.BindingExpressionHolder?.OnBindingNodeTrackMarkUpdate()
     }
     Destroy()
     {
-        this.Vvv(), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.TaskRangeTrackStateChange; this.egt) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TaskRangeTrackStateChange; this.egt), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSceneItemVisionCaptureRemove; this.aXt) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneItemVisionCaptureRemove; this.aXt), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSceneItemVisionCaptureAdd; this.sXt) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneItemVisionCaptureAdd; this.sXt);
+        this._bv(), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.TaskRangeTrackStateChange; this.egt) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TaskRangeTrackStateChange; this.egt), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSceneItemVisionCaptureRemove; this.aXt) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneItemVisionCaptureRemove; this.aXt), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnSceneItemVisionCaptureAdd; this.sXt) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSceneItemVisionCaptureAdd; this.sXt);
         this._Xt();
         this.ZQt.clear();
         this.zQt.length = 0;
-        this.Uvv.length = 0;
-        this.Dvv = [];
-        this.xvv = void 0;
-        this.Ovv.clear();
+        this.ebv.length = 0;
+        this.tbv = [];
+        this.ibv = void 0;
+        this.abv.clear();
         this.iXt.clear()
     }
     OnNodeStart(t)
     {
-        t || (this.rXt = !0; this.eXt.MapMarkResident && this.CreateMapMarks(); this.eXt.IsTracking && this.EnableTrack(!0); this.Nvv())
+        t || (this.rXt = !0; this.eXt.MapMarkResident && this.CreateMapMarks(); this.eXt.IsTracking && this.EnableTrack(!0); this.lbv())
     }
     OnNodeEnd()
     {
-        this.Vvv();
+        this._bv();
         this._Xt(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TaskRangeTrackStateChange; this.egt);
         this.rXt = !1
     }
@@ -335,7 +335,7 @@ class NodeTrackMark
     {
         if (0 !== this.zQt.length && i)
         {
-            for (const t of i) this.Ovv.add(t);
+            for (const t of i) this.abv.add(t);
             for (let e = 0; e < this.zQt.length; e++)
             {
                 const s = this.zQt[e];
@@ -345,13 +345,13 @@ class NodeTrackMark
             }
         }
     }
-    jvv()
+    cbv()
     {
-        if (this.iXt.clear(), 0 !== this.Ovv.size)
+        if (this.iXt.clear(), 0 !== this.abv.size)
             for (let t = 0; t < this.zQt.length; t++)
             {
                 var e = this.zQt[t];
-                "number" == typeof e && this.Ovv.has(e) && this.iXt.set(t, !0)
+                "number" == typeof e && this.abv.has(e) && this.iXt.set(t, !0)
             }
     }
     CreateMapMarks()
@@ -364,7 +364,7 @@ class NodeTrackMark
     }
     EnableTrack(t)
     {
-        this.rXt && ((this.Fvv = t) ? (this.CreateMapMarks(); this.CXt(!0); this.eXt?.IsOccupied && this.OnExpressOccupied()) : this.eXt.MapMarkResident ? this.CXt(!1) : this._Xt())
+        this.rXt && ((this.hbv = t) ? (this.CreateMapMarks(); this.CXt(!0); this.eXt?.IsOccupied && this.OnExpressOccupied()) : this.eXt.MapMarkResident ? this.CXt(!1) : this._Xt())
     }
     ForceSetAllMarksVisible(t)
     {
@@ -474,11 +474,11 @@ class NodeTrackMark
                 {
                     s = ModelManager_1.ModelManager.WorldMapModel.GetEntityPosition(t, r.MapConfigId);
                     if (s && !s.IsZero()) return this.hXt(i, t, "Entities", e);
-                    Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "追踪实体数据为空，请检查本地配置", ["行为树Id";
+                    Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "追踪实体数据为空，请检查本地配置", ["行为树Id";
 this.Yut], ["节点Id";
 this.Jut], ["实体Id", t], ["副本Id", i])
                 }
-                else Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "GeneralLogicTree：找不到副本的配置", ["行为树Id";
+                else Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "GeneralLogicTree：找不到副本的配置", ["行为树Id";
 this.Yut], ["节点Id";
 this.Jut], ["副本Id", i])
             }
@@ -486,7 +486,7 @@ this.Jut], ["副本Id", i])
     }
     hXt(t, e, i, r)
     {
-        if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "添加追踪标记时，追踪坐标为空，请检查配置", ["行为树Id";
+        if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "添加追踪标记时，追踪坐标为空，请检查配置", ["行为树Id";
 this.Yut], ["节点Id";
 this.Jut]), INVALID_MARKID;
         var i = this.ynh(i, t, r, e);
@@ -514,7 +514,7 @@ this.Jut]), INVALID_MARKID;
             IsBoundToParentQuest: this.eXt.IsTrackBoundToParent
         });
         o = ModelManager_1.ModelManager.MapModel.CreateMapMark(s);
-        return this.oXt.set(r, o), Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 18, "行为树添加追踪标记", ["行为树Id";
+        return this.oXt.set(r, o), Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 19, "行为树添加追踪标记", ["行为树Id";
 this.Yut], ["节点Id";
 this.Jut], ["追踪目标副本Id", t], ["追踪目标", e], ["标记Id", o]), o
     }
@@ -539,7 +539,7 @@ this.Jut], ["追踪目标副本Id", t], ["追踪目标", e], ["标记Id", o]), o
     lXt(t, e)
     {
         ModelManager_1.ModelManager.MapModel.RemoveMapMark(this.MarkType, t), TrackController_1.TrackController.EndTrack(this.TrackSource, t);
-        this.oXt.delete(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 18, "行为树删除追踪标记", ["行为树Id";
+        this.oXt.delete(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 19, "行为树删除追踪标记", ["行为树Id";
 this.Yut], ["节点Id";
 this.Jut], ["markId", t])
     }
@@ -583,7 +583,7 @@ this.Jut], ["markId", t])
                     }
                 }
             else TrackController_1.TrackController.EndTrack(this.TrackSource, r);
-            else Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "BehaviorTree:创建追踪标记时找不到地图标记数据", ["行为树Id";
+            else Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "BehaviorTree:创建追踪标记时找不到地图标记数据", ["行为树Id";
 this.Yut], ["节点Id";
 this.Jut], ["markId", r])
         }
@@ -643,11 +643,11 @@ this.Jut], ["markId", r])
                 }
                 return t && e ? [e, t] : void 0
             }
-            Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "GeneralLogicTree：找不到追踪目标副本的配置", ["行为树Id";
+            Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "GeneralLogicTree：找不到追踪目标副本的配置", ["行为树Id";
 this.Yut], ["副本Id";
 this.DungeonId])
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "GeneralLogicTree：找不到当前副本的配置", ["行为树Id";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "GeneralLogicTree：找不到当前副本的配置", ["行为树Id";
 this.Yut], ["副本Id", s])
     }
     vW1(e, i)
@@ -658,7 +658,7 @@ this.Yut], ["副本Id", s])
             let t = void 0;
             var r;
             if (i instanceof TrackVision) t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(i.EntityId);
-            else if (!(t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i))) return ModelManager_1.ModelManager.CreatureModel.CheckEntityVisible(i) ? (r = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e)) ? GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetEntityConfigPosition(i, r.MapConfigId) : void(Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "GeneralLogicTree：找不到副本的配置", ["行为树Id";
+            else if (!(t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(i))) return ModelManager_1.ModelManager.CreatureModel.CheckEntityVisible(i) ? (r = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e)) ? GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetEntityConfigPosition(i, r.MapConfigId) : void(Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "GeneralLogicTree：找不到副本的配置", ["行为树Id";
 this.Yut], ["副本Id", e])) : void 0;
             return t ? ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.GetEntityPos(t, !0) : void 0
         }

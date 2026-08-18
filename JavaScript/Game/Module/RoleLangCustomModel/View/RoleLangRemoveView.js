@@ -28,11 +28,11 @@ class RoleLangRemoveView extends UiViewBase_1.UiViewBase
         this.OldAudioCode = void 0;
         this.OldCodeRoleId = void 0;
         this.IsNormalEnd = !0;
-        this.vl0 = () =>
+        this.Rl0 = () =>
         {
             this.CloseMe()
         };
-        this.hl0 = () =>
+        this.gl0 = () =>
         {
             if (0 !== this.CurSelectedSet.size)
             {
@@ -48,34 +48,34 @@ class RoleLangRemoveView extends UiViewBase_1.UiViewBase
                 this.ClickedDeleteCallback?.()
             }
         };
-        this.gl0 = () =>
+        this.Ml0 = () =>
         {
             var e = new RoleLangCustomLangDeleteItem_1.RoleLangCustomLangDeleteItem;
-            return e.OnToggleStateChangedCallback = this.fl0;
-            e.OnToggleSelectedCheck = this.Cl0, e
+            return e.OnToggleStateChangedCallback = this.El0;
+            e.OnToggleSelectedCheck = this.Il0, e
         };
-        this.fl0 = (e, i) =>
+        this.El0 = (e, i) =>
         {
             i ? this.CurSelectedSet.add(e.LangIndex) : this.CurSelectedSet.delete(e.LangIndex);
-            for (const t of this.VoiceScroll.GetScrollItemList()) t.SetSelected(this.Cl0(t.ItemData));
+            for (const t of this.VoiceScroll.GetScrollItemList()) t.SetSelected(this.Il0(t.ItemData));
             this.RefreshButton()
         };
-        this.Cl0 = e => this.CurSelectedSet.has(e.LangIndex)
+        this.Il0 = e => this.CurSelectedSet.has(e.LangIndex)
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIText], [2, UE.UIScrollViewWithScrollbarComponent], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIButtonComponent], [6, UE.UIButtonComponent]];
         this.BtnBindInfo = [[0;
-this.vl0], [5;
-this.hl0], [6;
-this.vl0]]
+this.Rl0], [5;
+this.gl0], [6;
+this.Rl0]]
     }
     OnStart()
     {
         var e = this.OpenParam;
         e = (this.RoleId = e.RoleId; this.CloseCallback = e.CloseCallback; this.ClickedDeleteCallback = e.RefreshCallback, ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.RoleId));
         ModelManager_1.ModelManager.RoleModel.IsMainRole(this.RoleId) ? this.GetText(1)?.SetText(ModelManager_1.ModelManager.FunctionModel.GetPlayerName() ?? "") : this.GetText(1)?.ShowTextNew(e.Name);
-        this.VoiceScroll = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2); this.gl0);
+        this.VoiceScroll = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2); this.Ml0);
         this.RefreshVoiceList()
     }
     OnBeforeHide()

@@ -60,40 +60,40 @@ class VehicleModel extends ModelBase_1.ModelBase
     {
         this.PlayerVehicleInfo.clear();
         this.VehiclePlayerInfo.clear();
-        this.PostUpdateAllVehicleEntityData(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "[VehicleModel.UpdateAllPlayerVehicleData] 开始刷新全量载具数据", ["PlayerNum", e.length]);
+        this.PostUpdateAllVehicleEntityData(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 51, "[VehicleModel.UpdateAllPlayerVehicleData] 开始刷新全量载具数据", ["PlayerNum", e.length]);
         for (const s of e)
         {
             var t;
             i = new VehicleInfoDefines_1.ScenePlayerVehicleInfo;
             i.PlayerId = s.W5n;
-            this.PlayerVehicleInfo.set(s.W5n, i), s.JI_ && ((t = ModelManager_1.ModelManager.SceneTeamModel.GetTeamPlayerData(i.PlayerId)?.GetCurrentGroup()?.GetCurrentRole()?.CreatureDataId) ? (i.EntityCreatureId = t; i.VehicleCreatureId = MathUtils_1.MathUtils.LongToNumber(s.JI_.F4n); i.Seat = s.JI_.fhl; this.UpdatePlayerVehicleData(i)) : Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[VehicleModel.UpdateAllPlayerVehicleData] 刷新载具全量数据时无法获取对应PlayerId的CreatureId", ["PlayerId", s.W5n], ["VehicleId", MathUtils_1.MathUtils.LongToNumber(s.JI_.F4n)], ["Seat", s.JI_.fhl]))
+            this.PlayerVehicleInfo.set(s.W5n, i), s.JI_ && ((t = ModelManager_1.ModelManager.SceneTeamModel.GetTeamPlayerData(i.PlayerId)?.GetCurrentGroup()?.GetCurrentRole()?.CreatureDataId) ? (i.EntityCreatureId = t; i.VehicleCreatureId = MathUtils_1.MathUtils.LongToNumber(s.JI_.F4n); i.Seat = s.JI_.fhl; this.UpdatePlayerVehicleData(i)) : Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 51, "[VehicleModel.UpdateAllPlayerVehicleData] 刷新载具全量数据时无法获取对应PlayerId的CreatureId", ["PlayerId", s.W5n], ["VehicleId", MathUtils_1.MathUtils.LongToNumber(s.JI_.F4n)], ["Seat", s.JI_.fhl]))
         }
     }
     AddOtherPlayerVehicleData(e)
     {
         var t = new VehicleInfoDefines_1.ScenePlayerVehicleInfo;
         t.PlayerId = e;
-        this.PlayerVehicleInfo.set(e, t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "[VehicleModel.AddOtherPlayerVehicleData] 添加玩家载具信息", ["PlayerId", e])
+        this.PlayerVehicleInfo.set(e, t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 51, "[VehicleModel.AddOtherPlayerVehicleData] 添加玩家载具信息", ["PlayerId", e])
     }
     RemoveOtherPlayerVehicleData(e)
     {
         var t;
         i = this.PlayerVehicleInfo.get(e);
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "[VehicleModel.RemoveOtherPlayerVehicleData] 移除玩家载具信息", ["PlayerId", i?.PlayerId], ["PlayerCreatureId", i?.EntityCreatureId], ["VehicleCreatureId", i?.VehicleCreatureId], ["Seat", i?.Seat]), i && 0 !== i.VehicleCreatureId && ((t = new VehicleInfoDefines_1.ScenePlayerVehicleInfo).PlayerId = i.PlayerId; t.EntityCreatureId = i.EntityCreatureId; t.VehicleCreatureId = 0; t.Seat = i.Seat; this.UpdatePlayerVehicleData(i));
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 51, "[VehicleModel.RemoveOtherPlayerVehicleData] 移除玩家载具信息", ["PlayerId", i?.PlayerId], ["PlayerCreatureId", i?.EntityCreatureId], ["VehicleCreatureId", i?.VehicleCreatureId], ["Seat", i?.Seat]), i && 0 !== i.VehicleCreatureId && ((t = new VehicleInfoDefines_1.ScenePlayerVehicleInfo).PlayerId = i.PlayerId; t.EntityCreatureId = i.EntityCreatureId; t.VehicleCreatureId = 0; t.Seat = i.Seat; this.UpdatePlayerVehicleData(i));
         this.PlayerVehicleInfo.delete(e)
     }
     UpdatePlayerVehicleData(e)
     {
         let t = this.PlayerVehicleInfo.get(e.PlayerId);
-        t || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "[VehicleModel] 没有数据默认不在船上", ["PlayerId", e.PlayerId], ["Seat", e.Seat]), (t = new VehicleInfoDefines_1.ScenePlayerVehicleInfo).PlayerId = e.PlayerId; t.EntityCreatureId = e.EntityCreatureId; t.VehicleCreatureId = 0; t.Seat = e.Seat; this.PlayerVehicleInfo.set(e.PlayerId, t));
+        t || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 51, "[VehicleModel] 没有数据默认不在船上", ["PlayerId", e.PlayerId], ["Seat", e.Seat]), (t = new VehicleInfoDefines_1.ScenePlayerVehicleInfo).PlayerId = e.PlayerId; t.EntityCreatureId = e.EntityCreatureId; t.VehicleCreatureId = 0; t.Seat = e.Seat; this.PlayerVehicleInfo.set(e.PlayerId, t));
         var i = 0 !== e.VehicleCreatureId;
-        i || (e.VehicleCreatureId = t.VehicleCreatureId; e.Seat = -1), !i && 0 === t.VehicleCreatureId || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "[VehicleModel.UpdateVehicleData] 更新载具数据", ["PlayerId", e.PlayerId], ["PlayerCreatureId", e.EntityCreatureId], ["VehicleCreatureId", e.VehicleCreatureId], ["Seat", e.Seat]); this.Mhl(e); this.vhl(e); this.UpdateEntityVehicleData(e))
+        i || (e.VehicleCreatureId = t.VehicleCreatureId; e.Seat = -1), !i && 0 === t.VehicleCreatureId || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 51, "[VehicleModel.UpdateVehicleData] 更新载具数据", ["PlayerId", e.PlayerId], ["PlayerCreatureId", e.EntityCreatureId], ["VehicleCreatureId", e.VehicleCreatureId], ["Seat", e.Seat]); this.Mhl(e); this.vhl(e); this.UpdateEntityVehicleData(e))
     }
     Mhl(e)
     {
         var t = -1 !== e.Seat;
         let i = this.VehiclePlayerInfo.get(e.VehicleCreatureId);
-        t ? (i || (i = new Set; this.VehiclePlayerInfo.set(e.VehicleCreatureId, i)), i.add(e.PlayerId)) : i ? (i.delete(e.PlayerId), i.size || this.VehiclePlayerInfo.delete(e.VehicleCreatureId)) : Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[VehicleModel.UpdateVehiclePlayerInfo] 更新载具数据失败，重复退出载具", ["PlayerId", e.PlayerId], ["PlayerCreatureId", e.EntityCreatureId], ["VehicleCreatureId", e.VehicleCreatureId])
+        t ? (i || (i = new Set; this.VehiclePlayerInfo.set(e.VehicleCreatureId, i)), i.add(e.PlayerId)) : i ? (i.delete(e.PlayerId), i.size || this.VehiclePlayerInfo.delete(e.VehicleCreatureId)) : Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 51, "[VehicleModel.UpdateVehiclePlayerInfo] 更新载具数据失败，重复退出载具", ["PlayerId", e.PlayerId], ["PlayerCreatureId", e.EntityCreatureId], ["VehicleCreatureId", e.VehicleCreatureId])
     }
     vhl(e)
     {
@@ -134,7 +134,7 @@ class VehicleModel extends ModelBase_1.ModelBase
     {
         var t = -1 !== e.Seat;
         let i = this.VehiclePassengerMap.get(e.VehicleCreatureId);
-        t ? (i || (i = new Map; this.VehiclePassengerMap.set(e.VehicleCreatureId, i)), i.set(e.EntityCreatureId, e)) : i ? (i.delete(e.EntityCreatureId), i.size || this.VehiclePlayerInfo.delete(e.VehicleCreatureId)) : Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[VehicleModel.UpdateVehicleEntityInfo] 更新载具数据失败，重复退出载具", ["EntityCreatureId", e.EntityCreatureId], ["VehicleCreatureId", e.VehicleCreatureId])
+        t ? (i || (i = new Map; this.VehiclePassengerMap.set(e.VehicleCreatureId, i)), i.set(e.EntityCreatureId, e)) : i ? (i.delete(e.EntityCreatureId), i.size || this.VehiclePlayerInfo.delete(e.VehicleCreatureId)) : Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 51, "[VehicleModel.UpdateVehicleEntityInfo] 更新载具数据失败，重复退出载具", ["EntityCreatureId", e.EntityCreatureId], ["VehicleCreatureId", e.VehicleCreatureId])
     }
     PostUpdateAllVehicleEntityData()
     {
@@ -172,19 +172,19 @@ class VehicleModel extends ModelBase_1.ModelBase
     UpdateKeepDrivingInfo(e, t)
     {
         if (this.Jbl)
-            for (const i of this.Jbl) i[1].CheckCondition && !i[1].CheckCondition() || !i[1].UpdateDrivingInfo(e, t) || i[1].RunAction && (i[1].RunAction(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Vehicle", 42, "[VehicleModel] 达成持续驾驶事件", ["UID", i[0]], ["info", i[1].ToString()])
+            for (const i of this.Jbl) i[1].CheckCondition && !i[1].CheckCondition() || !i[1].UpdateDrivingInfo(e, t) || i[1].RunAction && (i[1].RunAction(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Vehicle", 43, "[VehicleModel] 达成持续驾驶事件", ["UID", i[0]], ["info", i[1].ToString()])
     }
     AddKeepDrivingInfo(e)
     {
         return this.Jbl || (this.Jbl = new Map);
         this._A++;
-        this.Jbl.set(this._A, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 42, "[VehicleModel] 新增持续驾驶事件", ["UID";
+        this.Jbl.set(this._A, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 43, "[VehicleModel] 新增持续驾驶事件", ["UID";
 this._A], ["info", e.ToString()]);
         this._A
     }
     RemoveKeepDrivingInfo(e)
     {
-        this.Jbl?.has(e) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 42, "[VehicleModel] 移除持续驾驶事件", ["UID", e], ["info";
+        this.Jbl?.has(e) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 43, "[VehicleModel] 移除持续驾驶事件", ["UID", e], ["info";
 this.Jbl.get(e)?.ToString()]); this.Jbl.delete(e))
     }
 }
@@ -236,7 +236,7 @@ class KeepDrivingAtSpeedCondition extends(exports.KeepDrivingInfo = KeepDrivingI
                         var t = r.Duration;
                         i = r.Weather;
                         s = r.Time;
-                        if (this.CurrentDuration > t && (0 === i.length || i.includes(e.CurrentWeatherId)) && (0 === s.length || this.wZm(s))) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 42, "[VehicleModel] 达成持续驾驶条件", ["configId", r.Id], ["duration", t], ["weather", r.Weather], ["dayTime", s]), r.Id
+                        if (this.CurrentDuration > t && (0 === i.length || i.includes(e.CurrentWeatherId)) && (0 === s.length || this.wZm(s))) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 43, "[VehicleModel] 达成持续驾驶条件", ["configId", r.Id], ["duration", t], ["weather", r.Weather], ["dayTime", s]), r.Id
                     }
         }
         return 0

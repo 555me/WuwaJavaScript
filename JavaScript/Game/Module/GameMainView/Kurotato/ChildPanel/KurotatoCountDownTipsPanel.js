@@ -21,7 +21,7 @@ class KurotatoCountDownTipsPanel extends UiPanelBase_1.UiPanelBase
         this.mNe = 0;
         this._fe = !1;
         this.tHd = !1;
-        this.lav = !1;
+        this.khv = !1;
         this.Hea = void 0
     }
     OnRegisterComponent()
@@ -58,12 +58,12 @@ class KurotatoCountDownTipsPanel extends UiPanelBase_1.UiPanelBase
         this.oUe = e;
         this.mNe = e;
         this._fe = !0;
-        this.lav = !1;
+        this.khv = !1;
         this.GetText(3).SetText(Math.ceil(this.mNe).toString())
     }
     OnTick(e)
     {
-        this.tHd && this._fe && (TickSystem_1.TickSystem.IsPaused || (e = Math.max(this.mNe - e * TimeUtil_1.TimeUtil.Millisecond, 0); this.mNe = e; this.GetText(3).SetText(Math.ceil(this.mNe).toString()), !this.lav && e <= this.oUe * LOW_TIME_RATIO && (this.lav = !0; this.Hea.PlayOrReplaySequenceByName("Switch")), e <= 0 && (this._fe = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnWaveCountDownFinish))))
+        this.tHd && this._fe && (TickSystem_1.TickSystem.IsPaused || (e = Math.max(this.mNe - e * TimeUtil_1.TimeUtil.Millisecond, 0); this.mNe = e; this.GetText(3).SetText(Math.ceil(this.mNe).toString()), !this.khv && e <= this.oUe * LOW_TIME_RATIO && (this.khv = !0; this.Hea.PlayOrReplaySequenceByName("Switch")), e <= 0 && (this._fe = !1, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnWaveCountDownFinish))))
     }
 }
 exports.KurotatoCountDownTipsPanel = KurotatoCountDownTipsPanel;

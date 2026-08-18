@@ -30,7 +30,7 @@ class GuessJokerPlayerPlayCardTask extends GuessJokerTaskBase_1.GuessJokerTaskBa
         const s = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetGamePlayView();
         if (s)
         {
-            ModelManager_1.ModelManager.GuessJokerGamePlayModel.SetNpcEnterInteractiveStage(!0), Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, "【task】玩家出牌");
+            ModelManager_1.ModelManager.GuessJokerGamePlayModel.SetNpcEnterInteractiveStage(!0), Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 79, "【task】玩家出牌");
             var o = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetPlayerPlayCardIdList();
             const r = [];
             let e = 0;
@@ -68,7 +68,7 @@ class GuessJokerPlayerPlayCardTask extends GuessJokerTaskBase_1.GuessJokerTaskBa
                             s.SetPlayerCardClickCallback(void 0);
                             this.aGg()
                         }))), ModelManager_1.ModelManager.GuessJokerGamePlayModel.PushActions(o)
-                    })) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 78, "出牌请求进行中，忽略重复点击")
+                    })) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 79, "出牌请求进行中，忽略重复点击")
                 });
                 const n = ModelManager_1.ModelManager.GuessJokerGamePlayModel.RoundNumber;
                 o = [];

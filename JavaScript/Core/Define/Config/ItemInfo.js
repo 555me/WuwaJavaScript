@@ -181,6 +181,10 @@ class ItemInfo
     {
         return this.isbuffitem()
     }
+    get RestrictConditionGroupId()
+    {
+        return this.restrictconditiongroupid()
+    }
     __init(t, i)
     {
         return this.z7 = t;
@@ -446,6 +450,11 @@ class ItemInfo
     {
         var t = this.J7.__offset(this.z7, 74);
         return !!t && !!this.J7.readInt8(this.z7 + t)
+    }
+    restrictconditiongroupid()
+    {
+        var t = this.J7.__offset(this.z7, 76);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }
 exports.ItemInfo = ItemInfo;

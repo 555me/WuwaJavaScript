@@ -17,7 +17,7 @@ class FloroRanchHandBookSmallSlotItem extends GridProxyAbstract_1.GridProxyAbstr
     {
         super(...arguments);
         this.Data = void 0;
-        this.hDp = 0;
+        this.nDp = 0;
         this.Ueg = void 0;
         this.Zqe = t =>
         {};
@@ -47,7 +47,7 @@ this.N8e]]
     }
     SetActivityDataType(t)
     {
-        this.hDp = t
+        this.nDp = t
     }
     async RefreshAsync(t, a, i)
     {
@@ -55,7 +55,7 @@ this.N8e]]
         let o = 0;
         e = "";
         var h;
-        r = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(this.hDp);
+        r = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(this.nDp);
         t = (t instanceof FloroRanchUnlockCardData_1.FloroRanchUnlockCardData ? (h = t.GetCardData(); o = h.GetRarity(); e = h.GetIcon(); this.GetItem(12)?.SetUIActive(h.IsSpecialPhantom); this.GetItem(13)?.SetUIActive(r?.IsUnlockDataHasNewTag(t) ?? !1); this.GetItem(14)?.SetUIActive(!1); this.Ueg.SetActive(!1)) : t instanceof FloroRanchUnlockToyData_1.FloroRanchUnlockToyData && (h = t.GetToyData(); o = h.GetRarity(); e = h.GetIcon(); this.GetItem(12)?.SetUIActive(!1); this.GetItem(13)?.SetUIActive(r?.IsUnlockDataHasNewTag(t) ?? !1), (r = h.GetToyRaceData()) ? (this.GetItem(14)?.SetUIActive(!0); this.SetTextureShowUntilLoaded(r.SmallIcon; this.GetTexture(15))) : this.GetItem(14)?.SetUIActive(!1); this.Ueg.SetActive(!1)), ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchRarity(o));
         this.GetTexture(2)?.SetUIActive(s);
         this.GetItem(11)?.SetUIActive(!s);
@@ -69,7 +69,7 @@ this.N8e]]
     {
         this.GetItem(13)?.SetUIActive(!1);
         this.GetExtendToggle(0).SetToggleStateForce(1);
-        this.Data.IsUnLock && ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(this.hDp)?.MarkUnlockDataAsViewed(this.Data)
+        this.Data.IsUnLock && ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(this.nDp)?.MarkUnlockDataAsViewed(this.Data)
     }
     OnDeselected()
     {

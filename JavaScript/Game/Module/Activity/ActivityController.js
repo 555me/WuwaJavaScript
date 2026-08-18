@@ -91,11 +91,11 @@ class ActivityController extends ControllerBase_1.ControllerBase
     {}
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(24139, ActivityController.T4e), Net_1.Net.Register(18882, ActivityController.L4e)
+        Net_1.Net.Register(17346, ActivityController.T4e), Net_1.Net.Register(16658, ActivityController.L4e)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(24139), Net_1.Net.UnRegister(18882)
+        Net_1.Net.UnRegister(17346), Net_1.Net.UnRegister(16658)
     }
     static R6t()
     {
@@ -110,10 +110,6 @@ class ActivityController extends ControllerBase_1.ControllerBase
     {
         return ModelManager_1.ModelManager.FunctionModel.IsOpen(10053) ? 0 === ModelManager_1.ModelManager.ActivityModel.GetCurrentShowingActivities().length ? (ControllerHolder_1.ControllerHolder.ActivityController.rYa(), !1) : (UiManager_1.UiManager.IsViewOpen("CommonActivityView") ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewChange, t) : UiManager_1.UiManager.OpenView("CommonActivityView", [e, t, i], r), !0) : (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("FunctionDisable"), !1)
     }
-    static CloseAndOpenActivityById(t; e = 0; i = 4; r = void 0, o)
-    {
-        return ModelManager_1.ModelManager.FunctionModel.IsOpen(10053) ? 0 === ModelManager_1.ModelManager.ActivityModel.GetCurrentShowingActivities().length ? (ControllerHolder_1.ControllerHolder.ActivityController.rYa(), !1) : (UiManager_1.UiManager.IsViewOpen("CommonActivityView") ? (UiManager_1.UiManager.CloseView(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewChange, e)) : UiManager_1.UiManager.CloseAndOpenView(t, "CommonActivityView", [i, e, r], o), !0) : (ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("FunctionDisable"), !1)
-    }
     static OpenActivityContentView(t)
     {
         ActivityManager_1.ActivityManager.GetActivityController(t.Type).OpenView(t)
@@ -121,17 +117,17 @@ class ActivityController extends ControllerBase_1.ControllerBase
     static RequestReadActivity(e)
     {
         var t;
-        e?.GetIfFirstOpen() && ((t = new Protocol_1.Aki.Protocol.M$n).w6n = e.Id, Net_1.Net.Call(23791, t; t =>
+        e?.GetIfFirstOpen() && ((t = new Protocol_1.Aki.Protocol.M$n).w6n = e.Id, Net_1.Net.Call(20050, t; t =>
         {
-            t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 19522), ModelManager_1.ModelManager.ActivityModel.OnReceiveActivityRead(e.Id)
+            t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 28950), ModelManager_1.ModelManager.ActivityModel.OnReceiveActivityRead(e.Id)
         })), ModelManager_1.ModelManager.ActivityModel.OnReceiveActivityRead(e.Id)
     }
     static RequestPreOpenActivity(e, i)
     {
         var t;
-        e?.CanPreOpen() && ((t = new Protocol_1.Aki.Protocol.ak_).w6n = e.Id, Net_1.Net.Call(25220, t; t =>
+        e?.CanPreOpen() && ((t = new Protocol_1.Aki.Protocol.ak_).w6n = e.Id, Net_1.Net.Call(22196, t; t =>
         {
-            t ? t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 18546), i?.(!1)) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivityPreOpen, e.Id), i?.(!0)) : i?.(!1)
+            t ? t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 22589), i?.(!1)) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnActivityPreOpen, e.Id), i?.(!0)) : i?.(!1)
         }))
     }
     static CreateActivityData(t)
@@ -190,7 +186,10 @@ ActivityController.Q5e = () =>
 };
 ActivityController.nye = () =>
 {
-    ActivityController.A1h || (ActivityController.A1h = !0, _a.RequestActivityData())
+    ActivityController.A1h || (ActivityController.A1h = !0, _a.RequestActivityData().then(t =>
+    {
+        t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityDataInitComplete)
+    }))
 };
 ActivityController.g3e = t =>
 {
@@ -204,7 +203,7 @@ ActivityController._Mo = () =>
 {
     _a.RequestActivityData().then(t =>
     {
-        t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 37, "[CrossDay][Activity] 跨天活动数据刷新完成"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityCrossDayRefresh))
+        t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 38, "[CrossDay][Activity] 跨天活动数据刷新完成"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityCrossDayRefresh))
     })
 };
 ActivityController.Zaa = () =>
@@ -216,9 +215,9 @@ ActivityController.RequestActivityData = async () =>
     return !!ModelManager_1.ModelManager.FunctionModel.IsOpen(10053) && new Promise(e =>
     {
         var t = new Protocol_1.Aki.Protocol.v$n;
-        Net_1.Net.Call(23005, t; t =>
+        Net_1.Net.Call(28374, t; t =>
         {
-            t ? t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 18119), e(!1)) : (ModelManager_1.ModelManager.ActivityModel.OnReceiveMessageData(t.Yps), ModelManager_1.ModelManager.ActivityModel.InitCache(), e(!0)) : e(!1)
+            t ? t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 17580), e(!1)) : (ModelManager_1.ModelManager.ActivityModel.OnReceiveMessageData(t.Yps), ModelManager_1.ModelManager.ActivityModel.InitCache(), e(!0)) : e(!1)
         })
     })
 };

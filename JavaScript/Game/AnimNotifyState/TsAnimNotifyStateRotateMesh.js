@@ -8,7 +8,8 @@ Transform_1 = require("../../Core/Utils/Math/Transform");
 Vector_1 = require("../../Core/Utils/Math/Vector");
 MathUtils_1 = require("../../Core/Utils/MathUtils");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
-class TsAnimNotifyStateRotateMesh extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateRotateMesh extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -23,6 +24,7 @@ class TsAnimNotifyStateRotateMesh extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
+        super.Constructor();
         this.BaseChar = void 0;
         this.TmpVector = void 0;
         this.ActorTransform = void 0

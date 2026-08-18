@@ -148,7 +148,7 @@ class MarkUiUtils
                 }), i.FunctionMap.set(2, t), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)) : t()
             }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63, "[地图系统]MarkUiUtils->没有玩家坐标，快速前往失败", ["markId", a.MarkId])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Map", 64, "[地图系统]MarkUiUtils->没有玩家坐标，快速前往失败", ["markId", a.MarkId])
     }
     static IsDungeonBelongDiffMap(e, r)
     {

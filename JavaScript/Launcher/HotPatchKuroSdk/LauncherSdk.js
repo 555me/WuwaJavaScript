@@ -56,7 +56,7 @@ class LauncherSdkBase
     Init()
     {
         LauncherLog_1.LauncherLog.Info("LauncherSdkBase Init"), (0, exports.canUseSdk)() && (this.Eff(); this.tAf(); this.g7f(); this.k_g(); this.$pg());
-        this.OmC = LauncherSdk.IsGlobalSdk(), Platform_1.Platform.IsXboxPlatform() && UE.KuroStaticLibrary.SetHangDuration(9999999)
+        this.OmC = LauncherSdk.IsGlobalSdk()
     }
     umr()
     {
@@ -71,11 +71,11 @@ class LauncherSdkBase
     {
         ue_1.KuroSDKManager.Get().GameStateChangeCallBack.Clear(), ue_1.KuroSDKManager.Get().GameStateChangeCallBack.Add(e =>
         {
-            let r = "0" === this.CDv(e) ? !0 : !1;
+            let r = "0" === this.pWv(e) ? !0 : !1;
             this.eAf = r, LauncherLog_1.LauncherLog.Info("LauncherSdkBase BindSdkFocusCallback", ["sdkGetFocus", r])
         })
     }
-    CDv(e)
+    pWv(e)
     {
         if (e)
         {

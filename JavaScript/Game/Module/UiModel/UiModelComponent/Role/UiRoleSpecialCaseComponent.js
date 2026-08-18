@@ -28,7 +28,7 @@ let UiRoleSpecialCaseComponent = class UiRoleSpecialCaseComponent extends UiMode
         super(...arguments);
         this.mBr = void 0;
         this.Xte = void 0;
-        this.xrv = void 0;
+        this.mov = void 0;
         this.CBr = () =>
         {
             this.bl()
@@ -47,39 +47,39 @@ let UiRoleSpecialCaseComponent = class UiRoleSpecialCaseComponent extends UiMode
     OnEnd()
     {
         EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelRoleConfigIdChange; this.CBr);
-        this.xrv = void 0
+        this.mov = void 0
     }
     bl()
     {
         var e = this.mBr?.RoleConfigId ?? 0;
         e = UiModelDefine_1.roleSpecialCaseMap.get(e);
-        e !== this.xrv && (this.Brv(this.xrv); this.rNi(e); this.xrv = e)
+        e !== this.mov && (this.gov(this.mov); this.rNi(e); this.mov = e)
     }
     rNi(e)
     {
         if (e && this.Xte && e.Tags)
             for (const i of e.Tags)
             {
-                var t = this.krv(i);
-                void 0 !== t && (this.Xte.AddTagById(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("UiComponent", 97, "UiRoleSpecialCaseComponent: 添加Tag", ["tagName", i], ["roleConfigId";
+                var t = this.Cov(i);
+                void 0 !== t && (this.Xte.AddTagById(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("UiComponent", 98, "UiRoleSpecialCaseComponent: 添加Tag", ["tagName", i], ["roleConfigId";
 this.mBr?.RoleConfigId])
             }
     }
-    Brv(e)
+    gov(e)
     {
         if (e && this.Xte && e.Tags)
             for (const i of e.Tags)
             {
-                var t = this.krv(i);
-                void 0 !== t && (this.Xte.ReduceTagById(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("UiComponent", 97, "UiRoleSpecialCaseComponent: 移除Tag", ["tagName", i], ["roleConfigId";
+                var t = this.Cov(i);
+                void 0 !== t && (this.Xte.ReduceTagById(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("UiComponent", 98, "UiRoleSpecialCaseComponent: 移除Tag", ["tagName", i], ["roleConfigId";
 this.mBr?.RoleConfigId])
             }
     }
-    krv(e)
+    Cov(e)
     {
         var t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(e);
         if (GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(t)) return t;
-        Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 97, "UiRoleSpecialCaseComponent: GameplayTag 不存在", ["tagName", e], ["roleConfigId";
+        Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 98, "UiRoleSpecialCaseComponent: GameplayTag 不存在", ["tagName", e], ["roleConfigId";
 this.mBr?.RoleConfigId])
     }
 };

@@ -23,9 +23,9 @@ class OpenSystemConfirmBox extends OpenSystemBase_1.OpenSystemBase
                 o.SetResult(e)
             }; 312 === e.BoardId)
         {
-            if (ModelManager_1.ModelManager.QuestNewModel.IsInFocusMode()) return e = ModelManager_1.ModelManager.QuestNewModel.GetCurFocusQuestId(), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Quest", 18, "OpenSystemConfirmBox.已经在专注模式中了", ["focusQuestId", e]), !1;
+            if (ModelManager_1.ModelManager.QuestNewModel.IsInFocusMode()) return e = ModelManager_1.ModelManager.QuestNewModel.GetCurFocusQuestId(), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Quest", 19, "OpenSystemConfirmBox.已经在专注模式中了", ["focusQuestId", e]), !1;
             const n = this.fH1(r);
-            if (!n) return Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "OpenSystemConfirmBox.上下文中拿不到任务Id,不是从任务中调用的", ["context", r.Type]), !1;
+            if (!n) return Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "OpenSystemConfirmBox.上下文中拿不到任务Id,不是从任务中调用的", ["context", r.Type]), !1;
             t.FunctionMap.set(2, () =>
             {
                 QuestController_1.QuestNewController.RequestSetQuestFocusMode(n)

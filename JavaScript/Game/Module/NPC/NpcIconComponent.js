@@ -40,14 +40,18 @@ class NpcIconComponent
         this.Lqi = void 0;
         this.Dqi = void 0;
         this.Rqi = 0;
-        this.pL0 = !1;
+        this.YL0 = !1;
+        this.zpy = () =>
+        {
+            this.YL0 && (this.YL0 = !1; this.SetHeadInfoNameState(!0))
+        };
         this.Kr = !1;
         this.yW = void 0;
         this.Uqi = 0;
         this.Aqi = !1;
         this.tF1 = !1;
         this.Lz = Vector_1.Vector.Create();
-        this.pUv = void 0;
+        this.dXv = void 0;
         this.G1l = !1;
         this.k1l = !0;
         this.R21 = !1;
@@ -57,7 +61,7 @@ class NpcIconComponent
     }
     RegisterTick()
     {
-        this.yW && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("HudUnit", 36, "NpcIconComponent RegisterTick: 重复注册Tick", ["NpcIconComponent";
+        this.yW && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("HudUnit", 37, "NpcIconComponent RegisterTick: 重复注册Tick", ["NpcIconComponent";
 this.constructor.name], ["Path";
 this.n8]); this.UnregisterTick());
         var t = GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsHUDTickConfig;
@@ -126,11 +130,11 @@ this.n8]); this.UnregisterTick());
         var t;
         return this.n8 = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("UiItem_NPCIcon_Prefab");
         this.Eqi = await UiActorPool_1.UiActorPool.GetAsync(this.n8, UiLayer_1.UiLayer.WorldSpaceUiRootItem);
-        this.Kr ? (UiActorPool_1.UiActorPool.RecycleAsync(this.Eqi; this.n8), !1) : (t = this.Pe.GetAttachToMeshComponent(); this.Eqi.Actor.K2_AttachToComponent(t, void 0, 2, 0, 1, !1); this.Eqi.Actor.SetActorHiddenInGame(!1); this.HeadView = new NpcIconComponentView_1.NpcIconComponentView, UiModel_1.UiModel.AddNpcIconViewUnit(this.HeadView), await this.HeadView.CreateByActorAsync(this.Eqi.Actor), !this.Kr && (this.HeadView.SetHeadInfoNameState(!1); this.HeadView.SetDialogueActive(!1); this.HeadView.SetDialogWorldScale3D(this.Pe.GetDialogWorldScale3D()); this.RegisterTick(); this.pUv?.(); this.Tick(Time_1.Time.DeltaTime * CommonDefine_1.MILLIONSECOND_PER_SECOND, !0), !0))
+        this.Kr ? (UiActorPool_1.UiActorPool.RecycleAsync(this.Eqi; this.n8), !1) : (t = this.Pe.GetAttachToMeshComponent(); this.Eqi.Actor.K2_AttachToComponent(t, void 0, 2, 0, 1, !1); this.Eqi.Actor.SetActorHiddenInGame(!1); this.HeadView = new NpcIconComponentView_1.NpcIconComponentView, UiModel_1.UiModel.AddNpcIconViewUnit(this.HeadView), await this.HeadView.CreateByActorAsync(this.Eqi.Actor), !this.Kr && (this.HeadView.SetHeadInfoNameState(!1); this.HeadView.SetDialogueActive(!1); this.HeadView.SetDialogWorldScale3D(this.Pe.GetDialogWorldScale3D()); this.RegisterTick(); this.dXv?.(); this.Tick(Time_1.Time.DeltaTime * CommonDefine_1.MILLIONSECOND_PER_SECOND, !0), !0))
     }
     RegisterNpcIconCreateCallback(t)
     {
-        this.pUv = t
+        this.dXv = t
     }
     SetCharacterIconLocation()
     {
@@ -271,10 +275,7 @@ this.n8]); this.UnregisterTick());
     kqi(t)
     {
         var e, i;
-        this.Pe.IsShowPlayerInfo() ? (i = this.mGg(t); e = this.fGg(t); this.SetNameTextState(i); this.SetPlayerInfoIconState(e); this.SetHeadInfoNameState(!0)) : this.Pe.IsShowNameInfo() && (i = this.Oqi(t)) !== this.GetHeadInfoNameState() && (i ? this.pL0 || (this.pL0 = !0, TickProcessSystem_1.TickProcessSystem.RegisterOnceTickProcess(0, !1; t =>
-        {
-            this.pL0 && (this.pL0 = !1; this.SetHeadInfoNameState(!0))
-        })) : this.SetHeadInfoNameState(i))
+        this.Pe.IsShowPlayerInfo() ? (i = this.mGg(t); e = this.fGg(t); this.SetNameTextState(i); this.SetPlayerInfoIconState(e); this.SetHeadInfoNameState(!0)) : this.Pe.IsShowNameInfo() && (i = this.Oqi(t)) !== this.GetHeadInfoNameState() && (i ? this.YL0 || (this.YL0 = !0, TickProcessSystem_1.TickProcessSystem.RegisterOnceTickProcess(0, !1; this.zpy)) : (this.YL0 = !1; this.SetHeadInfoNameState(i)))
     }
     Fqi(t)
     {
@@ -317,8 +318,9 @@ this.n8]); this.UnregisterTick());
     Destroy()
     {
         this.Kr = !0;
-        this.HeadView && (UiModel_1.UiModel.RemoveNpcIconViewUnit(this.HeadView); this.HeadView.Destroy(); this.HeadView = void 0);
-        this.Eqi && (this.Eqi.Actor?.DetachRootComponentFromParent(), UiActorPool_1.UiActorPool.RecycleAsync(this.Eqi; this.n8); this.Eqi = void 0; this.Pe = void 0);
+        let t = this.YL0 = !1;
+        this.HeadView && (t = !0, UiModel_1.UiModel.RemoveNpcIconViewUnit(this.HeadView); this.HeadView.Destroy(); this.HeadView = void 0);
+        this.Eqi && (this.Eqi.Actor?.DetachRootComponentFromParent(), t || UiActorPool_1.UiActorPool.RecycleAsync(this.Eqi; this.n8); this.Eqi = void 0; this.Pe = void 0);
         this.UnregisterTick()
     }
 }

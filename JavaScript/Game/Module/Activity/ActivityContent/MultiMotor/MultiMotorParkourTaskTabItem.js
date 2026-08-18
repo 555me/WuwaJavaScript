@@ -34,9 +34,9 @@ this.N8e]]
     }
     Refresh(t, i, s)
     {
-        0 === (this.Pe = t) ? this.Dl0() : this.xl0(t)
+        0 === (this.Pe = t) ? this.Fl0() : this.Nl0(t)
     }
-    Dl0()
+    Fl0()
     {
         this.GetSprite(1)?.SetUIActive(!0);
         var t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_ComRomeText_05");
@@ -46,7 +46,7 @@ this.N8e]]
         }), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "MultiMotorGlobalTask"); this.ActivityData?.HasGlobalRewardRedDot ?? !1);
         this.GetItem(4)?.SetUIActive(t)
     }
-    xl0(t)
+    Nl0(t)
     {
         this.GetSprite(1)?.SetUIActive(!0);
         var t = this.ActivityData?.LevelDataMap.get(t);

@@ -10,15 +10,15 @@ class FloroRanchUnlockToyData extends FloroRanchUnlockDataBase_1.FloroRanchUnloc
     constructor(o, a, t)
     {
         super(o, a, t, 1);
-        this.ZUp = void 0
+        this.YUp = void 0
     }
     SetToyData(o)
     {
-        this.ZUp = o
+        this.YUp = o
     }
     GetToyData()
     {
-        return this.ZUp
+        return this.YUp
     }
 }
 exports.FloroRanchUnlockToyData = FloroRanchUnlockToyData;

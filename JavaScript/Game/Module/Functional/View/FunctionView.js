@@ -25,6 +25,7 @@ NoCircleAttachView_1 = require("../../AutoAttach/NoCircleAttachView");
 CommonInputViewController_1 = require("../../Common/InputView/Controller/CommonInputViewController");
 PlayerTitleItem_1 = require("../../Common/PlayerTitleItem");
 ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine");
+LogReportDefine_1 = require("../../LogReport/LogReportDefine");
 PreDownloadButton_1 = require("../../MobilePredownload/PreDownloadButton");
 LguiUtil_1 = require("../../Util/LguiUtil");
 WorldLevelController_1 = require("../../WorldLevel/WorldLevelController");
@@ -66,13 +67,19 @@ class FunctionView extends UiViewBase_1.UiViewBase
         {
             ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowReturnLoginConfirmBox()
         };
+        this.amy = e =>
+        {
+            var t = new LogReportDefine_1.OnClickFunctionItemLogEvent;
+            t.i_id = e;
+            t.i_type = 2, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t)
+        };
         this.Q7t = () =>
         {
-            ControllerHolder_1.ControllerHolder.KuroSdkController.OpenNotice()
+            this.amy(2), ControllerHolder_1.ControllerHolder.KuroSdkController.OpenNotice()
         };
         this.X7t = () =>
         {
-            FunctionController_1.FunctionController.OpenFunctionRelateView(10020)
+            this.amy(1), FunctionController_1.FunctionController.OpenFunctionRelateView(10020)
         };
         this.$7t = () =>
         {
@@ -80,11 +87,11 @@ class FunctionView extends UiViewBase_1.UiViewBase
         };
         this.Y7t = () =>
         {
-            UiManager_1.UiManager.OpenView("TimeOfDaySecondView")
+            this.amy(5), UiManager_1.UiManager.OpenView("TimeOfDaySecondView")
         };
         this.J7t = () =>
         {
-            FunctionController_1.FunctionController.OpenFunctionRelateView(10019)
+            this.amy(4), FunctionController_1.FunctionController.OpenFunctionRelateView(10019)
         };
         this.z7t = () =>
         {
@@ -92,7 +99,7 @@ class FunctionView extends UiViewBase_1.UiViewBase
         };
         this.Z7t = () =>
         {
-            FunctionController_1.FunctionController.OpenFunctionRelateView(10049)
+            this.amy(3), FunctionController_1.FunctionController.OpenFunctionRelateView(10049)
         };
         this.eHt = () =>
         {
@@ -139,7 +146,7 @@ class FunctionView extends UiViewBase_1.UiViewBase
         };
         this.bCc = () =>
         {
-            ControllerHolder_1.ControllerHolder.PreDownloadController.OnPreDownloadBtnClick(!1)
+            this.amy(6), ControllerHolder_1.ControllerHolder.PreDownloadController.OnPreDownloadBtnClick(!1)
         };
         this.sHt = () =>
         {
@@ -263,7 +270,7 @@ this.bCc]]
     $Vu()
     {
         let e = !0;
-        (CloudGameManager_1.CloudGameManager.IsCloudGame || Info_1.Info.IsPs5Platform() || Info_1.Info.IsXboxPlatform()) && (e = !1);
+        (CloudGameManager_1.CloudGameManager.IsCloudGame || Info_1.Info.IsPs5Platform() || Info_1.Info.IsXboxPlatform() && !Info_1.Info.IsWinGDKPlatform()) && (e = !1);
         this.GetButton(7).RootUIComp.SetUIActive(e)
     }
     fHt(i)

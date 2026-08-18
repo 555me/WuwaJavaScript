@@ -18,7 +18,7 @@ class FloroRanchHandBookView extends UiViewBase_1.UiViewBase
     constructor()
     {
         super(...arguments);
-        this.hDp = 0;
+        this.nDp = 0;
         this.a8e = 0;
         this.UVi = void 0;
         this.c4u = void 0;
@@ -59,7 +59,7 @@ class FloroRanchHandBookView extends UiViewBase_1.UiViewBase
         this._Pu = () =>
         {
             var i = new FloroRanchHandBookItem_1.FloroRanchHandBookItem;
-            return i.ActivityDataType = this.hDp;
+            return i.ActivityDataType = this.nDp;
             i.OnClickCallback = this.Bco;
             i.IsSelectedItem = this.aPu, i
         }
@@ -75,25 +75,25 @@ this.lPu]]
     async OnBeforeStartAsync()
     {
         var i = this.OpenParam?.ActivityDataType ?? 0;
-        this.hDp = i;
+        this.nDp = i;
         this.GetExtendToggle(2)?.CanExecuteChange.Bind(this.VOu);
         this.GetExtendToggle(3)?.CanExecuteChange.Bind(this.jOu);
         this.eVi = new FloroRanchCardItem_1.FloroRanchCardItem;
-        this.eVi.SetActivityDataType(this.hDp);
+        this.eVi.SetActivityDataType(this.nDp);
         this.eVi.OverrideTermViewType = 1, await this.eVi.CreateThenShowByActorAsync(this.GetItem(7).GetOwner());
         this.eVi.SetInteractive(!1);
         this.c4u = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(4); this._Pu, void 0, !0), await this.Og();
         this.NOu()
     }
-    lDp()
+    sDp()
     {
-        return ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(this.hDp)
+        return ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(this.nDp)
     }
     async Og()
     {
         this.UVi?.OnDeselected();
         this.UVi = void 0;
-        var i = this.lDp();
+        var i = this.sDp();
         t = i.GetUnlockNum(this.a8e);
         i = i.GetTotalNum(this.a8e);
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), "FloroRanchHandBookProgress", t, i);
@@ -103,7 +103,7 @@ this.lPu]]
     }
     NOu()
     {
-        var i = this.lDp();
+        var i = this.sDp();
         this.GetItem(9)?.SetUIActive(i.IsCardHasRedDot());
         this.GetItem(10)?.SetUIActive(i.IsToyHasRedDot())
     }

@@ -30,7 +30,7 @@ class SolarSpeedResultView extends UiViewBase_1.UiViewBase
         };
         this.eFl = e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("SolarSpeed", 64, "结果界面《start》动画触发", ["passData", e]);
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("SolarSpeed", 65, "结果界面《start》动画触发", ["passData", e]);
             this.lH_()
         };
         this.Hlc = e =>

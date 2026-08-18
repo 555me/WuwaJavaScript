@@ -69,12 +69,12 @@ class MapMarkContainer
                     MarkType: r.MarkType,
                     MarkId: r.MarkId,
                     Track: !0
-                }, ModelManager_1.ModelManager.MapModel.IsEqualToCurTrack(e) || ModelManager_1.ModelManager.MapModel.SetCurTrackMark(e); this.sUi.add(r)), r.IsInConsistentDistrict()) MapLogger_1.MapLogger.Debug(63, "标记系统->MapMarkContainer.AddMarkItem, 被添加到跨地图列表，将不会显示在地图上", ["markType", t], ["markId", r.MarkId], ["MapType", r.MapType], ["InstanceDungeonId", r.InstanceDungeonId], ["MapId", r.MapId]);
+                }, ModelManager_1.ModelManager.MapModel.IsEqualToCurTrack(e) || ModelManager_1.ModelManager.MapModel.SetCurTrackMark(e); this.sUi.add(r)), r.IsInConsistentDistrict()) MapLogger_1.MapLogger.Debug(64, "标记系统->MapMarkContainer.AddMarkItem, 被添加到跨地图列表，将不会显示在地图上", ["markType", t], ["markId", r.MarkId], ["MapType", r.MapType], ["InstanceDungeonId", r.InstanceDungeonId], ["MapId", r.MapId]);
         this.Slh(t, r);
         else
         {
             let e = this.GetMarkItemsByType(t, !1);
-            e || (e = new Map; this.rUi.set(t, e)), e.has(r.MarkId) ? ModelManager_1.ModelManager.WorldMapModel.EnableDebug && MapLogger_1.MapLogger.ErrorOnce(r.MarkId, 63, "重复添加标记_MarkMgr", ["MarkId", r.MarkId]) : (e.set(r.MarkId, r); this.TUi(r), MapLogger_1.MapLogger.Debug(63, "标记系统->MapMarkContainer.AddMarkItem", ["markType", t], ["markId", r.MarkId], ["MapType", r.MapType]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddMapMark, r))
+            e || (e = new Map; this.rUi.set(t, e)), e.has(r.MarkId) ? ModelManager_1.ModelManager.WorldMapModel.EnableDebug && MapLogger_1.MapLogger.ErrorOnce(r.MarkId, 64, "重复添加标记_MarkMgr", ["MarkId", r.MarkId]) : (e.set(r.MarkId, r); this.TUi(r), MapLogger_1.MapLogger.Debug(64, "标记系统->MapMarkContainer.AddMarkItem", ["markType", t], ["markId", r.MarkId], ["MapType", r.MapType]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddMapMark, r))
         }
     }
     Slh(t, r)
@@ -92,7 +92,7 @@ class MapMarkContainer
         if (r && 0 !== r.size)
         {
             var a = r.get(t);
-            if (r.delete(t); this.hUi.delete(t), a) return this.LUi(a), MapLogger_1.MapLogger.Debug(63, "标记系统->MapMarkContainer.RemoveMarkItem", ["markType", e], ["markId", t]), a
+            if (r.delete(t); this.hUi.delete(t), a) return this.LUi(a), MapLogger_1.MapLogger.Debug(64, "标记系统->MapMarkContainer.RemoveMarkItem", ["markType", e], ["markId", t]), a
         }
     }
     nIl(e, t)
@@ -108,7 +108,7 @@ class MapMarkContainer
     }
     DO_(e, t)
     {
-        e.has(t) ? MapLogger_1.MapLogger.ErrorOnce(t.MarkId, 63, "重复添加标记到格子集合中_MarkMarkContainer", ["MarkId", t.MarkId]) : e.add(t)
+        e.has(t) ? MapLogger_1.MapLogger.ErrorOnce(t.MarkId, 64, "重复添加标记到格子集合中_MarkMarkContainer", ["MarkId", t.MarkId]) : e.add(t)
     }
     LUi(e)
     {

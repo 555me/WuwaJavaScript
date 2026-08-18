@@ -21,12 +21,12 @@ class QuestMultiLineComponentItem extends UiPanelBase_1.UiPanelBase
         super(...arguments);
         this.Gbp = void 0;
         this.Si_ = void 0;
-        this.Gh0 = void 0;
-        this.Oh0 = void 0;
+        this.$h0 = void 0;
+        this.Wh0 = void 0;
         this.$pt = void 0;
-        this.ntv = void 0;
-        this.stv = "";
-        this.vov = "";
+        this.Ktv = void 0;
+        this.Qtv = "";
+        this.lnv = "";
         this.Obp = () =>
         {
             QuestMultiLineUtils_1.QuestMultiLineUtils.IsComponentClickable(this.Si_) && this.Gbp?.(this.Si_)
@@ -64,13 +64,13 @@ this.Obp]]
         this.RefreshRoleState(this.Si_.StatusType);
         this.Fbp(this.Si_);
         this.ZBe(this.Si_);
-        this.yov(this.Si_)
+        this._nv(this.Si_)
     }
     async OnBeforeStartAsync()
     {
-        this.Gh0 = new QuestMultiLineDialogueItem_1.QuestMultiLineDialogueItem;
-        this.Oh0 = new QuestMultiLineDialogueItem_1.QuestMultiLineDialogueItem, await Promise.all([this.Gh0.CreateByActorAsync(this.GetItem(4).GetOwner());
-this.Oh0.CreateByActorAsync(this.GetItem(3).GetOwner())])
+        this.$h0 = new QuestMultiLineDialogueItem_1.QuestMultiLineDialogueItem;
+        this.Wh0 = new QuestMultiLineDialogueItem_1.QuestMultiLineDialogueItem, await Promise.all([this.$h0.CreateByActorAsync(this.GetItem(4).GetOwner());
+this.Wh0.CreateByActorAsync(this.GetItem(3).GetOwner())])
     }
     OnStart()
     {
@@ -80,7 +80,7 @@ this.Oh0.CreateByActorAsync(this.GetItem(3).GetOwner())])
     {
         this.$pt?.Clear();
         this.$pt = void 0;
-        this.ntv && (this.ntv.DestroyAsync(); this.ntv = void 0)
+        this.Ktv && (this.Ktv.DestroyAsync(); this.Ktv = void 0)
     }
     RefreshSelected(t)
     {
@@ -104,11 +104,11 @@ this.Oh0.CreateByActorAsync(this.GetItem(3).GetOwner())])
     {
         var i, e;
         t = QuestMultiLineConfig_1.QuestMultiLineConfig.GetComponentStatusConfigById(t.StatusType)?.StatusPrefab ?? "";
-        t ? (this.GetSprite(2).SetUIActive(!1); this.ntv && t === this.stv ? (this.ntv.SetUiActive(!0); this.ntv.PlayStartAsync()) : (this.ntv && (await this.ntv.DestroyAsync(); this.ntv = void 0), (i = this.GetItem(7)) && (await (e = new QuestMultiLineFightStateItem_1.QuestMultiLineFightStateItem).CreateByPathAsync(t, i); this.ntv = e; this.stv = t; e.SetUiActive(!0), e.PlayStartAsync()))) : this.ntv?.SetUiActive(!1)
+        t ? (this.GetSprite(2).SetUIActive(!1); this.Ktv && t === this.Qtv ? (this.Ktv.SetUiActive(!0); this.Ktv.PlayStartAsync()) : (this.Ktv && (await this.Ktv.DestroyAsync(); this.Ktv = void 0), (i = this.GetItem(7)) && (await (e = new QuestMultiLineFightStateItem_1.QuestMultiLineFightStateItem).CreateByPathAsync(t, i); this.Ktv = e; this.Qtv = t; e.SetUiActive(!0), e.PlayStartAsync()))) : this.Ktv?.SetUiActive(!1)
     }
-    yov(t)
+    _nv(t)
     {
-        this.$pt && ((t = t.HeadLoopEffect ?? "") === this.vov ? t && !this.$pt.IsPlayingSequence(t) && this.$pt.PlayLevelSequenceByName(t) : (this.vov && this.$pt.StopSequenceByKey(this.vov), (this.vov = t) && this.$pt.PlayLevelSequenceByName(t)))
+        this.$pt && ((t = t.HeadLoopEffect ?? "") === this.lnv ? t && !this.$pt.IsPlayingSequence(t) && this.$pt.PlayLevelSequenceByName(t) : (this.lnv && this.$pt.StopSequenceByKey(this.lnv), (this.lnv = t) && this.$pt.PlayLevelSequenceByName(t)))
     }
     RefreshDialogueSide()
     {
@@ -117,9 +117,9 @@ this.Oh0.CreateByActorAsync(this.GetItem(3).GetOwner())])
     Fbp(t)
     {
         var i;
-        QuestMultiLineUtils_1.QuestMultiLineUtils.IsComponentFinish(t) ? (this.Gh0?.SetDialogueActive(!1); this.Oh0?.SetDialogueActive(!1)) : (i = this.Fh0(); this.Gh0?.SetDialogueActive(i); this.Oh0?.SetDialogueActive(!i), (i ? this.Gh0 : this.Oh0)?.RefreshDialogue(t))
+        QuestMultiLineUtils_1.QuestMultiLineUtils.IsComponentFinish(t) ? (this.$h0?.SetDialogueActive(!1); this.Wh0?.SetDialogueActive(!1)) : (i = this.Kh0(); this.$h0?.SetDialogueActive(i); this.Wh0?.SetDialogueActive(!i), (i ? this.$h0 : this.Wh0)?.RefreshDialogue(t))
     }
-    Fh0()
+    Kh0()
     {
         var t = this.GetItem(3);
         i = this.GetItem(4);

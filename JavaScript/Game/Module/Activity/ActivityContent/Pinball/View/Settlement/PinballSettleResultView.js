@@ -184,7 +184,7 @@ this.RefreshRole()])
     async RefreshRole()
     {
         var t = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballRoleConfigById(this.OpenParam.MostValuablePlayerRoleId);
-        t ? (await this.SetSpineAssetByPath(t.SpineAtlasPath, t.SpineSkeletonDataPath; this.GetSpine(0)), await this.SetSpineAssetByPath(t.SpineAtlasPath, t.SpineSkeletonDataPath; this.GetSpine(1)); this.GetSpine(0)?.SetAnimation(0, "Idle_Fight", !0); this.GetSpine(1)?.SetAnimation(0, "Idle_Fight", !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "星弹奇游角色配置不存在", ["RoleId";
+        t ? (await this.SetSpineAssetByPath(t.SpineAtlasPath, t.SpineSkeletonDataPath; this.GetSpine(0)), await this.SetSpineAssetByPath(t.SpineAtlasPath, t.SpineSkeletonDataPath; this.GetSpine(1)); this.GetSpine(0)?.SetAnimation(0, "Idle_Fight", !0); this.GetSpine(1)?.SetAnimation(0, "Idle_Fight", !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 88, "星弹奇游角色配置不存在", ["RoleId";
 this.OpenParam.MostValuablePlayerRoleId])
     }
     Saf()
@@ -214,7 +214,7 @@ this.OpenParam.MostValuablePlayerRoleId])
     oSp(t)
     {
         var i;
-        return !!ModelManager_1.ModelManager.FunctionModel.IsOpen(t) && !(!(t = ConfigManager_1.ConfigManager.FunctionConfig.GetFunctionCondition(t)) || (!(i = ConfigManager_1.ConfigManager.ConditionConfig.GetConditionGroupConfig(t.OpenConditionId)) || 0 === i.GroupId.length || 1 < i.GroupId.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "检查弹射物语功能解锁条件组配置", ["ConditionGroupId", t.OpenConditionId]), 1) : (t = i.GroupId[0], (i = ConfigManager_1.ConfigManager.ConditionConfig.GetConditionConfig(t)) ? (i = Number(i.LimitParams.get("SubInsId") ?? 0)) <= 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "弹射物语功能解锁条件配置解锁关卡ID不存在", ["conditionId", t]), 0) : this.OpenParam.LevelId === i && this.OpenParam.IsFirstPass : (Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "弹射物语功能解锁条件配置不存在", ["conditionId", t]), 1))))
+        return !!ModelManager_1.ModelManager.FunctionModel.IsOpen(t) && !(!(t = ConfigManager_1.ConfigManager.FunctionConfig.GetFunctionCondition(t)) || (!(i = ConfigManager_1.ConfigManager.ConditionConfig.GetConditionGroupConfig(t.OpenConditionId)) || 0 === i.GroupId.length || 1 < i.GroupId.length ? (Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 88, "检查弹射物语功能解锁条件组配置", ["ConditionGroupId", t.OpenConditionId]), 1) : (t = i.GroupId[0], (i = ConfigManager_1.ConfigManager.ConditionConfig.GetConditionConfig(t)) ? (i = Number(i.LimitParams.get("SubInsId") ?? 0)) <= 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 88, "弹射物语功能解锁条件配置解锁关卡ID不存在", ["conditionId", t]), 0) : this.OpenParam.LevelId === i && this.OpenParam.IsFirstPass : (Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 88, "弹射物语功能解锁条件配置不存在", ["conditionId", t]), 1))))
     }
     RefreshRewards()
     {
@@ -227,14 +227,14 @@ this.OpenParam.MostValuablePlayerRoleId])
     RefreshFailTips()
     {
         var t;
-        this.Strategy?.GetIsNeedFailTipsView?.() && (this.Strategy?.RefreshFailTips ? this.Strategy.RefreshFailTips() : (t = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballLevelConfigById(this.OpenParam.LevelId)) ? (this.FailTipsView?.ShowTxt(t.FailTipsTxt); this.FailTipsView?.SetUiActive(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "星弹奇游关卡配置不存在", ["RoleId";
+        this.Strategy?.GetIsNeedFailTipsView?.() && (this.Strategy?.RefreshFailTips ? this.Strategy.RefreshFailTips() : (t = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballLevelConfigById(this.OpenParam.LevelId)) ? (this.FailTipsView?.ShowTxt(t.FailTipsTxt); this.FailTipsView?.SetUiActive(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 88, "星弹奇游关卡配置不存在", ["RoleId";
 this.OpenParam.LevelId]))
     }
     RefreshDialog()
     {
         var t;
-        this.Strategy?.GetIsNeedDialogView?.() && (this.Strategy?.RefreshDialog ? this.Strategy.RefreshDialog() : (t = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballRoleConfigById(this.OpenParam.MostValuablePlayerRoleId)) ? (t = MathUtils_1.MathUtils.GetRandomItem(t.FailBubbleTxts)) ? (this.DialogView?.ShowTxt(t); this.DialogView?.SetUiActive(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "星弹奇游角色配置失败气泡文本不存在", ["RoleId";
-this.OpenParam.MostValuablePlayerRoleId]) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "星弹奇游角色配置不存在", ["RoleId";
+        this.Strategy?.GetIsNeedDialogView?.() && (this.Strategy?.RefreshDialog ? this.Strategy.RefreshDialog() : (t = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballRoleConfigById(this.OpenParam.MostValuablePlayerRoleId)) ? (t = MathUtils_1.MathUtils.GetRandomItem(t.FailBubbleTxts)) ? (this.DialogView?.ShowTxt(t); this.DialogView?.SetUiActive(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 88, "星弹奇游角色配置失败气泡文本不存在", ["RoleId";
+this.OpenParam.MostValuablePlayerRoleId]) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 88, "星弹奇游角色配置不存在", ["RoleId";
 this.OpenParam.MostValuablePlayerRoleId]))
     }
     RefreshUnlockTips()
@@ -310,7 +310,7 @@ class DamageLayoutItemView extends GridProxyAbstract_1.GridProxyAbstract
     {
         var s;
         a = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballRoleConfigById(t.RoleId);
-        a ? (s = ConfigManager_1.ConfigManager.RoleConfig?.GetRoleConfig(a.RoleId)) ? (this.TrySetTextureByPath(a.MiddleIcon; this.GetTexture(1)), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(2), s.Name); this.GetText(7)?.SetText(Math.round(100 * t.Damage).toString()), (t.IsWin ? this.GetSprite(4) : this.GetSprite(5))?.SetFillAmount(t.Damage); this.GetSprite(4)?.SetUIActive(t.IsWin); this.GetSprite(5)?.SetUIActive(!t.IsWin); this.GetSprite(0)?.SetChangeColor(!t.IsWin; this.GetSprite(0).changeColor); this.GetText(2)?.SetChangeColor(!t.IsWin; this.GetText(2).changeColor); this.GetSprite(3)?.SetChangeColor(!t.IsWin; this.GetSprite(3).changeColor); this.GetText(6)?.SetChangeColor(!t.IsWin; this.GetText(6).changeColor); this.GetText(7)?.SetChangeColor(!t.IsWin; this.GetText(7).changeColor)) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "角色表角色配置不存在", ["RoleId", t.RoleId]) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "星弹奇游角色配置不存在", ["RoleId", t.RoleId])
+        a ? (s = ConfigManager_1.ConfigManager.RoleConfig?.GetRoleConfig(a.RoleId)) ? (this.TrySetTextureByPath(a.MiddleIcon; this.GetTexture(1)), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(2), s.Name); this.GetText(7)?.SetText(Math.round(100 * t.Damage).toString()), (t.IsWin ? this.GetSprite(4) : this.GetSprite(5))?.SetFillAmount(t.Damage); this.GetSprite(4)?.SetUIActive(t.IsWin); this.GetSprite(5)?.SetUIActive(!t.IsWin); this.GetSprite(0)?.SetChangeColor(!t.IsWin; this.GetSprite(0).changeColor); this.GetText(2)?.SetChangeColor(!t.IsWin; this.GetText(2).changeColor); this.GetSprite(3)?.SetChangeColor(!t.IsWin; this.GetSprite(3).changeColor); this.GetText(6)?.SetChangeColor(!t.IsWin; this.GetText(6).changeColor); this.GetText(7)?.SetChangeColor(!t.IsWin; this.GetText(7).changeColor)) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 88, "角色表角色配置不存在", ["RoleId", t.RoleId]) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 88, "星弹奇游角色配置不存在", ["RoleId", t.RoleId])
     }
 }
 //# sourceMappingURL=PinballSettleResultView.js.map

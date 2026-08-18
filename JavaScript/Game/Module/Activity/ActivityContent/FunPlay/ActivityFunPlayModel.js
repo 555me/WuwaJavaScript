@@ -31,7 +31,7 @@ class ActivityFunPlayModel extends ModelBase_1.ModelBase
         {
             var t = this.GetChallengeData(e.e8n);
             if (t) return t.Phrase(e), t;
-            Log_1.Log.CheckError() && Log_1.Log.Error("ActivityFunPlay", 87, "服务器下发的更新关卡信息的id不存在", ["ChallengeId", e.e8n])
+            Log_1.Log.CheckError() && Log_1.Log.Error("ActivityFunPlay", 88, "服务器下发的更新关卡信息的id不存在", ["ChallengeId", e.e8n])
         }
     }
     Csd()

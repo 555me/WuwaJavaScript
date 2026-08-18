@@ -51,7 +51,7 @@ class TuningStandBubbleTypeBase
                     }
             0 === this.TalkList.length && (this.PlayFlow = void 0)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 77, "找不到对应的剧本配置", ["FlowListName", t.FlowListName], ["FlowId", t.FlowId], ["StateId", t.StateId])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 78, "找不到对应的剧本配置", ["FlowListName", t.FlowListName], ["FlowId", t.FlowId], ["StateId", t.StateId])
     }
     Interrupted()
     {

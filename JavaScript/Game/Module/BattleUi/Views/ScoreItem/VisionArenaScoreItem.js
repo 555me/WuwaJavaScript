@@ -68,7 +68,7 @@ class VisionArenaScoreItem extends BaseScoreItem_1.BaseScoreItem
         if (this.IsHideOrHiding && this.ShowScore(), !this.SX1)
         {
             var t = ModelManager_1.ModelManager.BattleScoreModel?.GetScoreConfig(e, !0);
-            if (!t) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 34, "VisionArenaScoreItem 没有找到分数配置", ["scoreId", e]));
+            if (!t) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 35, "VisionArenaScoreItem 没有找到分数配置", ["scoreId", e]));
             this.SX1 = ConfigManager_1.ConfigManager.BattleScoreConfig.GetBattleScoreActionConfigByGroupId(t.LevelGroupId)
         }
         this.MX1(i);
@@ -193,7 +193,7 @@ class VisionArenaScoreItem extends BaseScoreItem_1.BaseScoreItem
         }
         catch (e)
         {
-            e instanceof Error && Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 34, "VisionArenaScoreItem 解析配置失败", ["config", s], ["error", e])
+            e instanceof Error && Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 35, "VisionArenaScoreItem 解析配置失败", ["config", s], ["error", e])
         }
     }
 }

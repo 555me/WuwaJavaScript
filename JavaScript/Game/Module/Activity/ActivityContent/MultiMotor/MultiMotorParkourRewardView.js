@@ -21,7 +21,7 @@ class MultiMotorParkourRewardView extends UiTickViewBase_1.UiTickViewBase
         super(...arguments);
         this.CNe = void 0;
         this.mFi = [];
-        this.Ul0 = 0;
+        this.Ol0 = 0;
         this.Ny1 = void 0;
         this.ubf = void 0;
         this.wNe = () =>
@@ -29,14 +29,14 @@ class MultiMotorParkourRewardView extends UiTickViewBase_1.UiTickViewBase
             this.Ny1.RefreshAllGridProxies();
             this.Ooh()
         };
-        this.L70 = () =>
+        this.g90 = () =>
         {
             this.Ny1.RefreshAllGridProxies();
             this.Ooh()
         };
         this.HEu = t =>
         {
-            this.Ul0 = t;
+            this.Ol0 = t;
             t = this.mFi.indexOf(t);
             this.Ny1.SelectGridProxy(t);
             this.Ooh()
@@ -62,11 +62,11 @@ class MultiMotorParkourRewardView extends UiTickViewBase_1.UiTickViewBase
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.wNe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MultiMotorRefresh; this.L70)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.wNe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MultiMotorRefresh; this.g90)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.wNe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MultiMotorRefresh; this.L70)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.wNe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MultiMotorRefresh; this.g90)
     }
     async OnBeforeStartAsync()
     {
@@ -77,8 +77,8 @@ class MultiMotorParkourRewardView extends UiTickViewBase_1.UiTickViewBase
         this.ubf = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(4); this.GetItem(6).GetOwner(); this.kou);
         var e = this.CNe.GetLevelDataList().map(t => t.LevelId);
         this.mFi = [...e, 0], await this.Ny1.RefreshByDataAsync(this.mFi);
-        this.Ul0 = t.SelectLevelData.LevelId;
-        this.HEu(this.Ul0)
+        this.Ol0 = t.SelectLevelData.LevelId;
+        this.HEu(this.Ol0)
     }
     OnTick(t)
     {
@@ -88,7 +88,7 @@ class MultiMotorParkourRewardView extends UiTickViewBase_1.UiTickViewBase
     }
     Ooh()
     {
-        var t = 0 === this.Ul0 ? this.CNe.GetGlobalTaskList() : this.CNe.LevelDataMap.get(this.Ul0)?.TaskList ?? [];
+        var t = 0 === this.Ol0 ? this.CNe.GetGlobalTaskList() : this.CNe.LevelDataMap.get(this.Ol0)?.TaskList ?? [];
         this.ubf.RefreshByData(this.aoc(t), !1, () =>
         {
             this.ubf.ScrollToGridIndex(0)

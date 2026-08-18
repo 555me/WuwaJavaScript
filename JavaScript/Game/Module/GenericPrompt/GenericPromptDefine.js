@@ -44,6 +44,7 @@ exports.genericPromptView = {
     36: "FightPhotoEventTipView",
     37: "VisionSettlementFloatTips",
     38: "FlagChallengePrompt",
-    39: "ChallengeWantedAchieveFloatTips"
+    39: "ChallengeWantedAchieveFloatTips",
+    40: "TowerDefenseStrengthenTipsView"
 };
 //# sourceMappingURL=GenericPromptDefine.js.map

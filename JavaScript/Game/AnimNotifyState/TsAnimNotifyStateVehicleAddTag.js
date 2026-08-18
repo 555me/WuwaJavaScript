@@ -3,9 +3,9 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-TsBaseVehicle_1 = require("../NewWorld/Vehicle/TsBaseVehicle");
-class TsAnimNotifyStateVehicleAddTag extends UE.KuroAnimNotifyState
+const TsBaseVehicle_1 = require("../NewWorld/Vehicle/TsBaseVehicle");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateVehicleAddTag extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -16,7 +16,9 @@ class TsAnimNotifyStateVehicleAddTag extends UE.KuroAnimNotifyState
         this.AddToPassengerExceptDriver = !1
     }
     Constructor()
-    {}
+    {
+        super.Constructor()
+    }
     K2_NotifyBegin(e, t, i)
     {
         var e = e.GetOwner();

@@ -48,12 +48,12 @@ class FloroRanchPopupRewardItem extends UiPanelBase_1.UiPanelBase
         i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("TextData_NumH2");
         i = (e.push(ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.LGUIArtTextData, (e, i) =>
         {
-            e && e.IsValid() || Log_1.Log.CheckError() && Log_1.Log.Error("UiImageSetting", 78, "FloroRanchPopupRewardItem 找不到artTextData：TextData_NumH2");
+            e && e.IsValid() || Log_1.Log.CheckError() && Log_1.Log.Error("UiImageSetting", 79, "FloroRanchPopupRewardItem 找不到artTextData：TextData_NumH2");
             this.Nqa = e
         }, 100; this.MemoryTag)), ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("TextData_NumH3"));
         e.push(ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.LGUIArtTextData, (e, i) =>
         {
-            e && e.IsValid() || Log_1.Log.CheckError() && Log_1.Log.Error("UiImageSetting", 78, "FloroRanchPopupRewardItem 找不到artTextData：TextData_NumH3");
+            e && e.IsValid() || Log_1.Log.CheckError() && Log_1.Log.Error("UiImageSetting", 79, "FloroRanchPopupRewardItem 找不到artTextData：TextData_NumH3");
             this.Fqa = e
         }, 100; this.MemoryTag)), await Promise.all(e)
     }

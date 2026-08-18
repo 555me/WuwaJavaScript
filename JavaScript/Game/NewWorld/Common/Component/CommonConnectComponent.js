@@ -546,7 +546,7 @@ let CommonConnectComponent = CommonConnectComponent_1 = class CommonConnectCompo
             h.zQa = n.PortalsId, r.YQa.push(h);
             this.ServerProcessingEntities.add(n.Target.Id)
         }
-        r.C$s = i, s.g$s = r, Net_1.Net.Call(24657, s; t =>
+        r.C$s = i, s.g$s = r, Net_1.Net.Call(27651, s; t =>
         {
             switch (e.forEach(t =>
                 {
@@ -557,7 +557,7 @@ let CommonConnectComponent = CommonConnectComponent_1 = class CommonConnectCompo
                 case Protocol_1.Aki.Protocol.Q4n.Proto_ErrConnectorEntityNoExist:
                     break;
                 default:
-                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 25874)
+                    ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 23850)
             }
         })
     }
@@ -647,9 +647,9 @@ let CommonConnectComponent = CommonConnectComponent_1 = class CommonConnectCompo
         var e = Protocol_1.Aki.Protocol.Zf_.create();
         i = MathUtils_1.MathUtils.NumberToLong(this.ActorComp.CreatureData.GetCreatureDataId());
         e.F4n = i;
-        e.SDs = t, Net_1.Net.Call(20902, e; t =>
+        e.SDs = t, Net_1.Net.Call(17186, e; t =>
         {
-            t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 21037)
+            t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 25977)
         })
     }
     oXa()
@@ -731,13 +731,12 @@ let CommonConnectComponent = CommonConnectComponent_1 = class CommonConnectCompo
     Bna()
     {
         return this.ActorComp = this.Entity.GetComponent(219);
-        this.mBe = this.Entity.GetComponent(148);
-        this.Rna?.LogicType.MatchConditions && EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.g_n);
+        this.mBe = this.Entity.GetComponent(148), "Range" === this.Rna?.LogicType.Type && this.Rna.LogicType.MatchConditions && EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.g_n);
         this.mBe = this.Entity.GetComponent(148), "Range" === this.Rna.LogicType.Type && (this.EQs = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(this.Rna.LogicType.ActiveState); this.cQs = this.Rna.LogicType.EnterRange; this.mQs = this.Rna.LogicType.LeaveRange; this.ConnectedEffectPath = this.Rna.LogicType.EffectConfig.EffectPath; this.ConnectedEffectStartPoint = FNameUtil_1.FNameUtil.GetDynamicFName(this.Rna.LogicType.EffectConfig.StartPoint); this.ConnectedEffectEndPoint = FNameUtil_1.FNameUtil.GetDynamicFName(this.Rna.LogicType.EffectConfig.EndPoint)), !0
     }
     qna()
     {
-        this.Kko() && this.Rna?.LogicType.MatchConditions && (this.pQs = TimerSystem_1.TimerSystem.Forever(() =>
+        this.Kko() && "Range" === this.Rna?.LogicType.Type && this.Rna.LogicType.MatchConditions && (this.pQs = TimerSystem_1.TimerSystem.Forever(() =>
         {
             this.xna()
         }, ModelManager_1.ModelManager.ConnectGamePlayModel.TryConnectInterval))
@@ -764,7 +763,7 @@ let CommonConnectComponent = CommonConnectComponent_1 = class CommonConnectCompo
         if (this.ActorComp)
         {
             var t = this.Rna?.LogicType;
-            if (t)
+            if (t && "Range" === t.Type)
             {
                 this.NeedBeProcessingEntity.clear(), ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(this.ActorComp.ActorLocationProxy; this.cQs, 15; this.DKo);
                 var e = [];

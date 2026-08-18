@@ -110,7 +110,7 @@ class KeySettingPanel extends UiPanelBase_1.UiPanelBase
         }));
         1 === this.qfa ? void 0 : (this.qfa = 0, i.AddListenerOnItemClear(e, () =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 64, "当item拖出view之后，停止引导@[KeySettingPanel]"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FinishGuideStepByEvent, MenuDefine_1.STOP_GUIDE_TAG)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 65, "当item拖出view之后，停止引导@[KeySettingPanel]"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FinishGuideStepByEvent, MenuDefine_1.STOP_GUIDE_TAG)
         }); i.GetScrollItemFromIndex(e))
     }
     StopScroll()

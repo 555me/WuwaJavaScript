@@ -63,7 +63,7 @@ class CyberPunkConfig extends ConfigBase_1.ConfigBase
     {
         var r = EdgeRunnerLordGymById_1.configEdgeRunnerLordGymById.GetConfig(e);
         if (r) return r;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 99, "[AdamSmasherConfig] 找不到关卡配置", ["stageId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 100, "[AdamSmasherConfig] 找不到关卡配置", ["stageId", e])
     }
     GetStageConfigList(e)
     {

@@ -79,7 +79,7 @@ class GachaScanView extends GachaSceneView_1.GachaSceneView
         this.mKt = 190;
         this.dKt = 190;
         this.CKt = !1;
-        this.r90 = !1;
+        this.$90 = !1;
         this.gKt = void 0;
         this.C4_ = !1;
         this.NHu = 0;
@@ -134,9 +134,9 @@ class GachaScanView extends GachaSceneView_1.GachaSceneView
         {
             this.$be && "GachaStart" === e && this.GetHorizontalLayout(6).GetOwner().GetComponentByClass(UE.UIInturnAnimController.StaticClass()).Play(""; this.$be.GetDisplayCount())
         };
-        this.Rz0 = e =>
+        this.mJ0 = e =>
         {
-            "Show" === e && this.r90 && (this.CKt = !0)
+            "Show" === e && this.$90 && (this.CKt = !0)
         }
     }
     fKt()
@@ -167,19 +167,22 @@ this.pKt]]
             for (const t of ModelManager_1.ModelManager.GachaModel.CurGachaResult) i.push(t.e9n.L8n);
             await ModelManager_1.ModelManager.GachaModel.PreloadGachaSequence(i)
         }
-        this.NWt = new ShareRewardInfo_1.ShareRewardInfo, await this.NWt.OnlyCreateByActorAsync(this.GetItem(21).GetOwner());
-        this.AddChild(this.NWt);
-        this.GachaResult = ModelManager_1.ModelManager.GachaModel.CurGachaResult;
-        this.GachaResult || (this.GachaResult = []);
-        this.GetItem(12).SetUIActive(!1), void 0 !== this.GachaResult.find(e =>
+        if (this.NWt = new ShareRewardInfo_1.ShareRewardInfo, await this.NWt.OnlyCreateByActorAsync(this.GetItem(21).GetOwner()); this.AddChild(this.NWt); this.GachaResult = ModelManager_1.ModelManager.GachaModel.CurGachaResult; this.GachaResult || (this.GachaResult = []); this.GetItem(12).SetUIActive(!1), void 0 !== this.GachaResult.find(e =>
+            {
+                e = e.e9n?.L8n ?? 0;
+                return 5 === ModelManager_1.ModelManager.GachaModel.GetGachaQuality(e)
+            }))
         {
-            e = e.e9n?.L8n ?? 0;
-            return 5 === ModelManager_1.ModelManager.GachaModel.GetGachaQuality(e)
-        }) && (e = (await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_FiveStar"; this.GetItem(12))).GetComponentByClass(UE.UIItem.StaticClass()); this.zWt = new LevelSequencePlayer_1.LevelSequencePlayer(e); this.zWt.BindSequenceCloseEvent(() =>
-        {
-            this.GetItem(12).SetUIActive(!1);
-            this.AfterFiveStarAnimation()
-        }));
+            e = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_FiveStar"; this.GetItem(12));
+            if (!e) return;
+            e = e.GetComponentByClass(UE.UIItem.StaticClass());
+            this.zWt = new LevelSequencePlayer_1.LevelSequencePlayer(e);
+            this.zWt.BindSequenceCloseEvent(() =>
+            {
+                this.GetItem(12).SetUIActive(!1);
+                this.AfterFiveStarAnimation()
+            })
+        }
         this.gKt = CameraController_1.CameraController.MainModel.CurrentCameraActor
     }
     OnAfterOpenUiScene()
@@ -235,7 +238,7 @@ this.pKt]]
     {
         this.yKt();
         var e = this.fKt().e9n?.L8n ?? 0;
-        e <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 43, "抽卡获得物品为空") : (3 === (e = ModelManager_1.ModelManager.GachaModel.GetGachaQuality(e)) ? AudioSystem_1.AudioSystem.SetState("ui_gacha_quality", "normal") : 4 === e ? AudioSystem_1.AudioSystem.SetState("ui_gacha_quality", "purple") : 5 === e && AudioSystem_1.AudioSystem.SetState("ui_gacha_quality", "golden"), AudioSystem_1.AudioSystem.PostEvent("ui_gacha_scan_next"); 5 === e ? (this.GetItem(12).SetUIActive(!0); this.zWt?.PlayLevelSequenceByName("Start", !0)) : this.AfterFiveStarAnimation())
+        e <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 44, "抽卡获得物品为空") : (3 === (e = ModelManager_1.ModelManager.GachaModel.GetGachaQuality(e)) ? AudioSystem_1.AudioSystem.SetState("ui_gacha_quality", "normal") : 4 === e ? AudioSystem_1.AudioSystem.SetState("ui_gacha_quality", "purple") : 5 === e && AudioSystem_1.AudioSystem.SetState("ui_gacha_quality", "golden"), AudioSystem_1.AudioSystem.PostEvent("ui_gacha_scan_next"); 5 === e ? (this.GetItem(12).SetUIActive(!0); this.zWt?.PlayLevelSequenceByName("Start", !0)) : this.AfterFiveStarAnimation())
     }
     AfterFiveStarAnimation()
     {
@@ -346,8 +349,8 @@ this.pKt]]
                 this.CKt = !0
             }); a = this.SPe.GetStartTime().Time; this.SPe.PlayTo(new UE.MovieSceneSequencePlaybackParams(a, 0, "A", 2, 0))) : (this.SPe.OnPause.Add(() =>
             {
-                this.r90 || (this.r90 = !0; this.SPe?.Play())
-            }); this.r90 = !1; r = this.SPe.GetStartTime().Time; this.SPe.PlayTo(new UE.MovieSceneSequencePlaybackParams(r, 0, "A", 2, 0)));
+                this.$90 || (this.$90 = !0; this.SPe?.Play())
+            }); this.$90 = !1; r = this.SPe.GetStartTime().Time; this.SPe.PlayTo(new UE.MovieSceneSequencePlaybackParams(r, 0, "A", 2, 0)));
             this.cKt && (TimerSystem_1.GameplayTimerSystem.Remove(this.cKt); this.cKt = void 0);
             let i = 120;
             switch (s)
@@ -482,7 +485,7 @@ this.pKt]]
         this._Kt ? (this.CurIndex = -1; e = this.AKt(); this.CurIndex = 0 < e ? e : 0) : this.CurIndex = 0;
         this.$be = new SimpleGenericLayout_1.SimpleGenericLayout(this.GetHorizontalLayout(6));
         this.ZWt = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
-        this.ZWt.BindSequenceCloseEvent(this.Rz0);
+        this.ZWt.BindSequenceCloseEvent(this.mJ0);
         this.mKt = CommonParamById_1.configCommonParamById.GetIntConfig("GachaRoleBeforeEndFrame") ?? this.mKt;
         this.dKt = CommonParamById_1.configCommonParamById.GetIntConfig("GachaWeaponBeforeEndFrame") ?? this.dKt;
         this.Refresh()

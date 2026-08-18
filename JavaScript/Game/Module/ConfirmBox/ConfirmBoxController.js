@@ -10,6 +10,7 @@ Log_1 = require("../../../Core/Common/Log");
 GlobalData_1 = require("../../GlobalData");
 ConfigManager_1 = require("../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../Manager/ControllerHolder");
+ModelManager_1 = require("../../Manager/ModelManager");
 UiControllerBase_1 = require("../../Ui/Base/UiControllerBase");
 UiManager_1 = require("../../Ui/UiManager");
 ReconnectDefine_1 = require("../ReConnect/ReconnectDefine");
@@ -18,8 +19,8 @@ class ConfirmBoxController extends UiControllerBase_1.UiControllerBase
 {
     static ShowConfirmBoxNew(o)
     {
-        var e = ConfirmBoxController.GetUiViewName(o.ConfigId);
-        return 0 < o.FunctionMap.size && (o.IsMultipleView = !0), !!e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("ConfirmBox", 10, "打开确认弹窗", ["ConfigId", o.ConfigId], ["UiViewName", e]), UiManager_1.UiManager.OpenView(e, o, o.FinishOpenFunction), !0)
+        var e = ConfigManager_1.ConfigManager.ConfirmBoxConfig.GetConfirmBoxConfig(o.ConfigId);
+        return e && 1 === e.ToggleType && ModelManager_1.ModelManager.ConfirmBoxModel?.NotShowAgainSet.has(o.ConfigId) ? (o.FunctionMap.get(2)?.(), !1) : (e = ConfirmBoxController.GetUiViewName(o.ConfigId), 0 < o.FunctionMap.size && (o.IsMultipleView = !0), !!e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("ConfirmBox", 10, "打开确认弹窗", ["ConfigId", o.ConfigId], ["UiViewName", e]), UiManager_1.UiManager.OpenView(e, o, o.FinishOpenFunction), !0))
     }
     static CheckIsConfirmBoxOpen()
     {

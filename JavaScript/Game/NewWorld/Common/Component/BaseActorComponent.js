@@ -1,5 +1,6 @@
 "use strict";
-var __decorate = this && this.__decorate || function (t, i, e, s)
+var BaseActorComponent_1;
+__decorate = this && this.__decorate || function (t, i, e, s)
 {
     var o;
     h = arguments.length;
@@ -15,12 +16,14 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.BaseActorComponent = exports.DisableEntityHandle = void 0;
 const UE = require("ue");
+ActorSystem_1 = require("../../../../Core/Actor/ActorSystem");
 Log_1 = require("../../../../Core/Common/Log");
 Time_1 = require("../../../../Core/Common/Time");
 Entity_1 = require("../../../../Core/Entity/Entity");
 EntityComponent_1 = require("../../../../Core/Entity/EntityComponent");
 RegisterComponent_1 = require("../../../../Core/Entity/RegisterComponent");
 Macro_1 = require("../../../../Core/Preprocessor/Macro");
+ResourceSystem_1 = require("../../../../Core/Resource/ResourceSystem");
 TimerSystem_1 = require("../../../../Core/Timer/TimerSystem");
 Quat_1 = require("../../../../Core/Utils/Math/Quat");
 Rotator_1 = require("../../../../Core/Utils/Math/Rotator");
@@ -70,7 +73,7 @@ this.E9], ["ConstructorName", i], ["handle", t]), !1)
     }
 }
 exports.DisableEntityHandle = DisableEntityHandle;
-let BaseActorComponent = class BaseActorComponent extends EntityComponent_1.EntityComponent
+let BaseActorComponent = BaseActorComponent_1 = class BaseActorComponent extends EntityComponent_1.EntityComponent
 {
     constructor()
     {
@@ -127,7 +130,10 @@ let BaseActorComponent = class BaseActorComponent extends EntityComponent_1.Enti
         this.DefaultRadiusInternal = 0;
         this.DefaultHalfHeightInternal = 0;
         this.ReplaceEffectMap = new Map;
-        this.ReplaceMontageMap = new Map
+        this.ReplaceMontageMap = new Map;
+        this.nty = void 0;
+        this.sty = void 0;
+        this.aty = void 0
     }
     get IsAutonomousProxy()
     {
@@ -191,7 +197,7 @@ let BaseActorComponent = class BaseActorComponent extends EntityComponent_1.Enti
     }
     OnEnd()
     {
-        return !0
+        return this.ClearDebugLocationCube(), !0
     }
     SetAutonomous(t; i = void 0)
     {
@@ -382,7 +388,7 @@ this.CreatureData?.GetCreatureDataId()]), !1;
         return this.ActorInternal?.IsValid() && (this.CachedDesiredActorLocation.FromUeVector(t); this.IsChangingLocation = !0; s = this.ActorInternal.D_K2_SetActorLocation(t, e, void 0, !0); this.IsChangingLocation = !1; this.CheckIsForbidSettingLocAndRot(!0); this.DebugMovementComp) && this.DebugMovementComp.MarkDebugRecord(i + ".SetActorLocation", 1);
         this.ResetLocationCachedTime();
         this.OnTeleport();
-        this.ActorInternal?.IsValid() && ModelManager_1.ModelManager.SundryModel.SceneCheckOn && Log_1.Log.CheckError() && Log_1.Log.Error("Test", 57, "[SetActorLocation]", ["location:", t], ["owner", this?.Owner.GetName()]), s
+        this.ActorInternal?.IsValid() && ModelManager_1.ModelManager.SundryModel.SceneCheckOn && Log_1.Log.CheckError() && Log_1.Log.Error("Test", 58, "[SetActorLocation]", ["location:", t], ["owner", this?.Owner.GetName()]), s
     }
     SetActorLocationNoTeleport(t; i = "unknown"; e = !0)
     {
@@ -391,7 +397,7 @@ this.CreatureData?.GetCreatureDataId()]), !1;
         let s = !1;
         return this.ActorInternal?.IsValid() && (this.CachedDesiredActorLocation.FromUeVector(t); this.IsChangingLocation = !0; s = this.ActorInternal.D_K2_SetActorLocation(t, e, void 0, !0); this.IsChangingLocation = !1; this.CheckIsForbidSettingLocAndRot(!0); this.DebugMovementComp) && this.DebugMovementComp.MarkDebugRecord(i + ".SetActorLocation", 1);
         this.ResetLocationCachedTime();
-        this.ActorInternal?.IsValid() && ModelManager_1.ModelManager.SundryModel.SceneCheckOn && Log_1.Log.CheckError() && Log_1.Log.Error("Test", 57, "[SetActorLocation]", ["location:", t], ["owner", this?.Owner.GetName()]), s
+        this.ActorInternal?.IsValid() && ModelManager_1.ModelManager.SundryModel.SceneCheckOn && Log_1.Log.CheckError() && Log_1.Log.Error("Test", 58, "[SetActorLocation]", ["location:", t], ["owner", this?.Owner.GetName()]), s
     }
     TeleportTo(t, i; e = "unknown")
     {
@@ -401,7 +407,7 @@ this.CreatureData?.GetCreatureDataId()]), !1;
         return this.ActorInternal?.IsValid() && (this.CachedDesiredActorLocation.FromUeVector(t); this.IsChangingLocation = !0; s = this.ActorInternal.D_K2_KuroTeleportTo(t, i); this.IsChangingLocation = !1; this.CheckIsForbidSettingLocAndRot(!0, !0); this.DebugMovementComp) && this.DebugMovementComp.MarkDebugRecord(e + ".TeleportTo", 1, !0);
         this.ResetLocationCachedTime();
         this.OnTeleport();
-        this.ActorInternal?.IsValid() && ModelManager_1.ModelManager.SundryModel.SceneCheckOn && Log_1.Log.CheckError() && Log_1.Log.Error("Test", 57, "[TeleportTo]", ["location:", t], ["owner", this?.Owner]), s
+        this.ActorInternal?.IsValid() && ModelManager_1.ModelManager.SundryModel.SceneCheckOn && Log_1.Log.CheckError() && Log_1.Log.Error("Test", 58, "[TeleportTo]", ["location:", t], ["owner", this?.Owner]), s
     }
     ResetLocationCachedTime()
     {
@@ -425,7 +431,7 @@ this.CreatureData?.GetCreatureDataId()]), !1;
     SetActorLocationAndRotation(t, i; e = "unknown"; s = !1)
     {
         var o;
-        return MathUtils_1.MathUtils.IsValidVector(t) ? (o = !1; this.CachedDesiredActorLocation.FromUeVector(t); this.IsChangingLocation = !0; o = this.ActorInternal.D_K2_SetActorLocationAndRotation(t, i, s, void 0, !0); this.IsChangingLocation = !1; this.ResetTransformCachedTime(); this.OnTeleport(); this.CheckIsForbidSettingLocAndRot(!0, !0); this.DebugMovementComp && this.DebugMovementComp.MarkDebugRecord(e + ".SetActorLocationAndRotation", 1), ModelManager_1.ModelManager.SundryModel.SceneCheckOn && Log_1.Log.CheckError() && Log_1.Log.Error("Test", 57, "[SetActorLocationAndRotation]", ["location:", t], ["rotation:", i], ["owner", this?.Owner]), o) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "SetActorLocationAndRotation的location无效", ["location", t], ["CreatureDataId";
+        return MathUtils_1.MathUtils.IsValidVector(t) ? (o = !1; this.CachedDesiredActorLocation.FromUeVector(t); this.IsChangingLocation = !0; o = this.ActorInternal.D_K2_SetActorLocationAndRotation(t, i, s, void 0, !0); this.IsChangingLocation = !1; this.ResetTransformCachedTime(); this.OnTeleport(); this.CheckIsForbidSettingLocAndRot(!0, !0); this.DebugMovementComp && this.DebugMovementComp.MarkDebugRecord(e + ".SetActorLocationAndRotation", 1), ModelManager_1.ModelManager.SundryModel.SceneCheckOn && Log_1.Log.CheckError() && Log_1.Log.Error("Test", 58, "[SetActorLocationAndRotation]", ["location:", t], ["rotation:", i], ["owner", this?.Owner]), o) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "SetActorLocationAndRotation的location无效", ["location", t], ["CreatureDataId";
 this.CreatureData?.GetCreatureDataId()]), !1)
     }
     SetActorTransform(t; i = "unknown"; e = !0)
@@ -509,7 +515,7 @@ this.CreatureData?.GetCreatureDataId()]), !1)
     {
         i = !!this.B3c.size && i;
         t = !!this.D3c.size && t;
-        return !(!i && !t || (e && Log_1.Log.CheckError() && Log_1.Log.Error("Test", 50, "[BaseActorComp] 检测到异常的设置位置或旋转行为", ["PbDataId";
+        return !(!i && !t || (e && Log_1.Log.CheckError() && Log_1.Log.Error("Test", 51, "[BaseActorComp] 检测到异常的设置位置或旋转行为", ["PbDataId";
 this.CreatureData.GetPbDataId()], ["CreatureId";
 this.CreatureData.GetCreatureDataId()], ["TargetLoc";
 this.ActorLocationProxy], ["TargetRot";
@@ -631,7 +637,49 @@ this.CreatureData?.GetPbDataId()], ["Handle", t]);
         var e;
         t?.特效替换表 && 0 < (e = t.特效替换表.ToAssetPathName()).length && (this.ReplaceEffectMap = i.MainAsset.SetupReplaceEffect(e)), t?.蒙太奇替换表 && 0 < (e = t.蒙太奇替换表.ToAssetPathName()).length && (this.ReplaceMontageMap = i.MainAsset.SetupReplaceMontage(e))
     }
+    static RegisterDebugCube(t)
+    {
+        BaseActorComponent_1.hty.add(t);
+        t.SetActorHiddenInGame(!BaseActorComponent_1.lty)
+    }
+    static UnregisterDebugCube(t)
+    {
+        BaseActorComponent_1.hty.delete(t)
+    }
+    static SetAllDebugCubesVisible(t)
+    {
+        BaseActorComponent_1.lty = t;
+        for (const i of BaseActorComponent_1.hty) i?.IsValid() ? i.SetActorHiddenInGame(!t) : BaseActorComponent_1.hty.delete(i)
+    }
+    static ApplyDebugCubeMaterial(t)
+    {
+        BaseActorComponent_1._ty || (BaseActorComponent_1._ty = ResourceSystem_1.ResourceSystem.Load("/Game/Aki/UniverseEditor/Res/M_Sphere.M_Sphere", UE.MaterialInterface)), BaseActorComponent_1._ty && t.SetMaterial(0, BaseActorComponent_1._ty)
+    }
+    ShowDebugLocationCube(t)
+    {
+        t ? GlobalData_1.GlobalData.IsPlayInEditor && this.ActorInternal?.IsValid() && (this.nty?.IsValid() || (this.nty = this.uty(new UE.VectorDouble(.6, .6, .6), new UE.VectorDouble(0, 0, 0), !1)); this.sty?.IsValid() || (this.sty = this.uty(new UE.VectorDouble(.3, .3, .3), new UE.VectorDouble(0, 0, -this.ScaledHalfHeight), !1)); this.aty?.IsValid() || (this.aty = this.uty(new UE.VectorDouble(1.2, .2, .2), new UE.VectorDouble(80, 0, 0), !0))) : this.ClearDebugLocationCube()
+    }
+    ClearDebugLocationCube()
+    {
+        this.nty?.IsValid() && (BaseActorComponent_1.UnregisterDebugCube(this.nty); this.nty.K2_DestroyActor());
+        this.nty = void 0;
+        this.sty?.IsValid() && (BaseActorComponent_1.UnregisterDebugCube(this.sty); this.sty.K2_DestroyActor());
+        this.sty = void 0;
+        this.aty?.IsValid() && (BaseActorComponent_1.UnregisterDebugCube(this.aty); this.aty.K2_DestroyActor());
+        this.aty = void 0
+    }
+    uty(t, i, e)
+    {
+        var s;
+        o = ActorSystem_1.ActorSystem.Spawn(UE.StaticMeshActor.StaticClass(); this.ActorTransform, void 0);
+        if (o) return (s = o.StaticMeshComponent) && (s.SetMobility(2); s.SetStaticMesh(ResourceSystem_1.ResourceSystem.Load("/Engine/BasicShapes/Cube.Cube", UE.StaticMesh)); s.SetHiddenInGame(!1), BaseActorComponent_1.ApplyDebugCubeMaterial(s));
+        o.SetActorEnableCollision(!1);
+        o.SetActorHiddenInGame(!1), o.D_SetActorScale3D(t), o.K2_AttachToActor(this.ActorInternal, void 0, 2, e ? 2 : 1, 1, !0), o.D_K2_SetActorRelativeLocation(i, !1, void 0, !0), BaseActorComponent_1.RegisterDebugCube(o), o
+    }
 };
-BaseActorComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(1)], BaseActorComponent);
+BaseActorComponent.hty = new Set;
+BaseActorComponent.lty = !1;
+BaseActorComponent._ty = void 0;
+BaseActorComponent = BaseActorComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(1)], BaseActorComponent);
 exports.BaseActorComponent = BaseActorComponent;
 //# sourceMappingURL=BaseActorComponent.js.map

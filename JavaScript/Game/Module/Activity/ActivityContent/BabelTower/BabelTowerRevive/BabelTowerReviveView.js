@@ -43,7 +43,7 @@ class BabelTowerReviveView extends UiViewBase_1.UiViewBase
         this.Pe = this.OpenParam;
         this.Pe ? (this.v9t = new ButtonItem_1.ButtonItem; this.p9t = new ButtonItem_1.ButtonItem; this.fDo = new BabelTowerBuffItem_1.BabelTowerBuffItem, await Promise.all([this.v9t.CreateThenShowByActorAsync(this.GetItem(7).GetOwner());
 this.p9t.CreateThenShowByActorAsync(this.GetItem(8).GetOwner());
-this.fDo.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())]); this.v9t.SetFunction(this.p1l); this.p9t.SetFunction(this.xco); this.Refresh()) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 43, "Data为空")
+this.fDo.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())]); this.v9t.SetFunction(this.p1l); this.p9t.SetFunction(this.xco); this.Refresh()) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 44, "Data为空")
     }
     Refresh()
     {

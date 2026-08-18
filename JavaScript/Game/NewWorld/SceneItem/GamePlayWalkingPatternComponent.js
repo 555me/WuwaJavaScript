@@ -107,15 +107,15 @@ let GamePlayWalkingPatternComponent = GamePlayWalkingPatternComponent_1 = class 
         this.Hnr = ActorSystem_1.ActorSystem.Get(TsGameSplineActor_1.default.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble);
         this.zie = GameSplineUtils_1.GameSplineUtils.InitGameSplineBySplineEntity(this.Lo.SplineEntityId; this.Hnr);
         var t = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(this.Lo.SplineEntityId);
-        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[GamePlayWalkingPatternComponent]找不到entityData", ["SplineEntityId";
-this.Lo.SplineEntityId]) : void 0 === (t = (0, IComponent_1.getComponent)(t.ComponentsData, "SplineComponent")) ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[GamePlayWalkingPatternComponent]找不到SplineComponent", ["SplineEntityId";
-this.Lo.SplineEntityId]) : t.Option.Type !== IComponent_1.ESplineType.Effect ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[GamePlayWalkingPatternComponent]引用的样条不是Effect类型", ["SplineEntityId";
+        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[GamePlayWalkingPatternComponent]找不到entityData", ["SplineEntityId";
+this.Lo.SplineEntityId]) : void 0 === (t = (0, IComponent_1.getComponent)(t.ComponentsData, "SplineComponent")) ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[GamePlayWalkingPatternComponent]找不到SplineComponent", ["SplineEntityId";
+this.Lo.SplineEntityId]) : t.Option.Type !== IComponent_1.ESplineType.Effect ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[GamePlayWalkingPatternComponent]引用的样条不是Effect类型", ["SplineEntityId";
 this.Lo.SplineEntityId]) : (this.WFl = t.Option.Effect; this.QFl = this.Lo.SpineEffectExistDuration; this.ZFl = this.Lo.ReplaySpineEffect)
     }
     o3l()
     {
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.Lo.EndEntityId);
-        t?.Valid && t.Entity?.Valid ? (this.qsh = t.Entity, EventSystem_1.EventSystem.AddWithTarget(this.qsh, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.Etn)) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 31, "[WalkingPatternBehaviorNode]找不到EndEntity", ["EndEntityId";
+        t?.Valid && t.Entity?.Valid ? (this.qsh = t.Entity, EventSystem_1.EventSystem.AddWithTarget(this.qsh, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.Etn)) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 32, "[WalkingPatternBehaviorNode]找不到EndEntity", ["EndEntityId";
 this.Lo.EndEntityId])
     }
     r3l()
@@ -231,9 +231,9 @@ this.Lo.EndEntityId])
         var i = Protocol_1.Aki.Protocol.L0_.create();
         i.ORs = ModelManager_1.ModelManager.CreatureModel.GetWorldOwner();
         i.F4n = this.Hte.CreatureData.GetCreatureDataId();
-        i.Eps = t ?? this.Vsh, Net_1.Net.Call(25234, i; t =>
+        i.Eps = t ?? this.Vsh, Net_1.Net.Call(15377, i; t =>
         {
-            t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 28949)
+            t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 27333)
         }), void 0 === this.HFl && (this.HFl = this.Disable("GamePlayWalkingPatternComponent 请求完成后关闭Tick"))
     }
 };

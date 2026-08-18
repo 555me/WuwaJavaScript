@@ -100,9 +100,12 @@ this.CreatureData.GetPbDataId()]), !1)
     {
         var t;
         return EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharOnEndPlay; this.Entity), Info_1.Info.IsBuildShipping || ((t = GlobalData_1.GlobalData.BpFightManager).删除Debug的对象(this.Actor), t.RemoveDebugEntity(this.Entity.Id, UE.KismetSystemLibrary.GetObjectName(this.Actor)));
-        this.ActorInternal?.IsValid() && (this.ActorInternal.OnDestroyed.Remove(this.v9e); this.ActorInternal instanceof TsBaseCharacter_1.default) && (this.ActorInternal.DitherEffectController?.Clear(); this.ActorInternal.DitherEffectController = void 0; this.ActorInternal.CharacterActorComponent = void 0; this.ActorInternal.SimpleNpcActorComponent = void 0);
         this.IsInSequenceBinding = !1, CameraController_1.CameraController.UnloadCharacterCameraConfig(this.Actor.DtCameraConfig);
         this.Actor.CharRenderingComponent?.Destroy(), super.OnEnd()
+    }
+    OnClear()
+    {
+        return this.ActorInternal?.IsValid() && (this.ActorInternal.OnDestroyed.Remove(this.v9e); this.ActorInternal instanceof TsBaseCharacter_1.default) && (this.ActorInternal.DitherEffectController?.Clear(); this.ActorInternal.DitherEffectController = void 0; this.ActorInternal.CharacterActorComponent = void 0; this.ActorInternal.SimpleNpcActorComponent = void 0), super.OnClear()
     }
     OnEnable()
     {

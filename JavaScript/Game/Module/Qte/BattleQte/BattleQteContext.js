@@ -24,14 +24,14 @@ class BattleQteContext
     }
     QteSuccess()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "战斗Qte触发成功", ["BattleQteHandleId";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "战斗Qte触发成功", ["BattleQteHandleId";
 this.BattleQteHandleId], ["BattleQteId";
 this.BattleQteId]);
         this.kUe(!0)
     }
     QteFail()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "战斗Qte触发失败", ["BattleQteHandleId";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "战斗Qte触发失败", ["BattleQteHandleId";
 this.BattleQteHandleId], ["BattleQteId";
 this.BattleQteId]);
         this.kUe(!1)
@@ -50,7 +50,7 @@ this.BattleQteId]);
         for (let t = 0; t < e.Num(); t++)
         {
             var l = e.Get(t);
-            (s = l.Target === TARGET_QTE_SOURCER ? r : l.Target === TARGET_PLAYER_SELF ? i : void 0) ? this.jUe(s, l, o, a): Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "战斗Qte行为执行失败, 目标配置错误", ["ActionIndex", t], ["Target", l.Target], ["", a])
+            (s = l.Target === TARGET_QTE_SOURCER ? r : l.Target === TARGET_PLAYER_SELF ? i : void 0) ? this.jUe(s, l, o, a): Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "战斗Qte行为执行失败, 目标配置错误", ["ActionIndex", t], ["Target", l.Target], ["", a])
         }
     }
     static jUe(a, t, r, i)
@@ -77,7 +77,7 @@ this.BattleQteId]);
             }
             if (s && e)
             {
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "战斗Qte行为开始执行", ["", i], ["MessageId", r]);
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "战斗Qte行为开始执行", ["", i], ["MessageId", r]);
                 var _ = t.AddTags;
                 Q = _.Num();
                 for (let t = 0; t < Q; t++) s.AddTag(_.Get(t).TagId);
@@ -130,9 +130,9 @@ this.BattleQteId]);
                         E && (0, BattleQteCustomAction_1.battleQteChangeRole)(E)
                 }
             }
-            else Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "战斗Qte行为执行失败, tag条件不满足", ["", i], ["TagName", o?.TagName])
+            else Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "战斗Qte行为执行失败, tag条件不满足", ["", i], ["TagName", o?.TagName])
         }
-        else Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "战斗Qte执行行为失败, 上下文Id不合法", ["MessageId", r], ["", i])
+        else Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "战斗Qte执行行为失败, 上下文Id不合法", ["MessageId", r], ["", i])
     }
 }
 exports.BattleQteContext = BattleQteContext;

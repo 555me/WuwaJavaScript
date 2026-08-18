@@ -30,11 +30,11 @@ class ModelManagerBase
         let r = !0;
         for (const e of this.MK) try
         {
-            e.Clear() || (Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 63, "模块清理失败，请往上查看具体出错模块日志解决问题", ["model", e.constructor.name]); r = !1)
+            e.Clear() || (Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 64, "模块清理失败，请往上查看具体出错模块日志解决问题", ["model", e.constructor.name]); r = !1)
         }
         catch (o)
         {
-            o instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("UiCore", 63, "模块清理执行异常", o, ["error", o.message], ["model", e.constructor.name]) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 63, "模块清理执行异常", ["error", o], ["model", e.constructor.name]);
+            o instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("UiCore", 64, "模块清理执行异常", o, ["error", o.message], ["model", e.constructor.name]) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 64, "模块清理执行异常", ["error", o], ["model", e.constructor.name]);
             r = !1
         }
         return this.MK.length = 0, r

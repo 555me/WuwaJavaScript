@@ -17,7 +17,8 @@ class CumulativeShopData extends ActivityData_1.ActivityBaseData
         this.TaskTabMap = new Map;
         this.ShopId = 0;
         this.CurrencyId = 0;
-        this.TotalScore = 0
+        this.TotalScore = 0;
+        this.ScoreRequesting = !1
     }
     PhraseEx(t)
     {

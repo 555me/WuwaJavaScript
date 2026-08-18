@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule",
 });
 const UE = require("ue");
 Log_1 = require("../../../../Core/Common/Log");
+TsAnimNotifyStateBase_1 = require("../../../AnimNotifyState/TsAnimNotifyStateBase");
 TsEffectActor_1 = require("../../../Effect/TsEffectActor");
 GlobalData_1 = require("../../../GlobalData");
 class MaterialControllerData
@@ -17,7 +18,7 @@ class MaterialControllerData
     }
 }
 const materialControllerStateHandleMap = new Map;
-class AnimNotifyAddMeshMaterialControllerData extends UE.KuroAnimNotifyState
+class AnimNotifyAddMeshMaterialControllerData extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -26,7 +27,9 @@ class AnimNotifyAddMeshMaterialControllerData extends UE.KuroAnimNotifyState
         this.HideMeshAfterPlay = !1
     }
     Constructor()
-    {}
+    {
+        super.Constructor()
+    }
     K2_NotifyBegin(e, r, t)
     {
         if (GlobalData_1.GlobalData.World)
@@ -35,7 +38,7 @@ class AnimNotifyAddMeshMaterialControllerData extends UE.KuroAnimNotifyState
                 if (e.SetHiddenInGame(!1); this.IsAllValid(e, r))
                 {
                     var a = e.GetOwner();
-                    o = (a instanceof UE.TsBaseCharacter_C && Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderCharacter", 25, "材质控制器不应该在角色蓝图上使用此动画通知，请检查动画", ["Actor", e?.GetOwner()?.GetName()], ["动画", r?.GetName()], ["材质控制器";
+                    o = (a instanceof UE.TsBaseCharacter_C && Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderCharacter", 26, "材质控制器不应该在角色蓝图上使用此动画通知，请检查动画", ["Actor", e?.GetOwner()?.GetName()], ["动画", r?.GetName()], ["材质控制器";
 this.MaterialAssetData?.GetName()]), new MaterialControllerData);
                     (a instanceof TsEffectActor_1.default || a?.IsA(UE.EffectSystemActor.StaticClass())) && (o.CharRenderingComponent = a.GetComponentByClass(UE.CharRenderingComponent_C.StaticClass()), o.CharRenderingComponent || (o.CharRenderingComponent = a.AddComponentByClass(UE.CharRenderingComponent_C.StaticClass(), !1, new UE.Transform, !1), o.CharRenderingComponent.Init(8))), o.CharRenderingComponent || (o.RenderActor = UE.KuroRenderingRuntimeBPPluginBPLibrary.D_SpawnActorFromClass(e, UE.BP_MaterialControllerRenderActor_C.StaticClass(), a.D_GetTransform()); o.RenderActor.RefActor = a; o.CharRenderingComponent = o.RenderActor.CharRenderingComponent, o.CharRenderingComponent.Init(7), o.CharRenderingComponent.AddComponentByCase(0, e)), o.CharRenderingComponent.SetLogicOwner(a);
                     o.HandleId = o.CharRenderingComponent.AddMaterialControllerData(this.MaterialAssetData);

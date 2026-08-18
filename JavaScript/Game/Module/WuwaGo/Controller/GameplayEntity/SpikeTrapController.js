@@ -20,9 +20,9 @@ class SpikeTrapController extends GameplayEntityControllerBase_1.GameplayEntityC
     {
         super(...arguments);
         this.wBi = !1;
-        this.ptv = 0
+        this.siv = 0
     }
-    get f00()
+    get E00()
     {
         return this.Entity
     }
@@ -31,70 +31,70 @@ class SpikeTrapController extends GameplayEntityControllerBase_1.GameplayEntityC
         if (!super.OnCreate()) return !1;
         this.wBi = !1;
         var e = this.GameData.GetGridById(this.Entity.StandGridId)?.OccupiedUnitId;
-        return this.f00.ResetOccupantTrackingBaseline(e ?? WuWaGoDefine_1.INVALID_UNIT_ID);
+        return this.E00.ResetOccupantTrackingBaseline(e ?? WuWaGoDefine_1.INVALID_UNIT_ID);
         this.RegisterAttachedGridMoveParticipant(), !0
     }
     OnDestroy()
     {
         super.OnDestroy();
         this.wBi = !0;
-        this.ptv++;
+        this.siv++;
         this.UnregisterAttachedGridMoveParticipant()
     }
     OnRollbackRestore()
     {
-        this.ptv++
+        this.siv++
     }
     async OnExecuteAction()
     {
         await Promise.resolve();
-        var e = this.f00.ConsumeEnterOccupantId();
-        void 0 !== e && (e = this.GameData.AllUnits.get(e)) instanceof WuWaGoRole_1.WuWaGoRole && (this.f00.OnStepped() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 18, "地刺陷阱击杀", ["trapId";
-this.Entity.Id], ["targetId", e.Id]), await Promise.all([this.aJ0(e, SpikeTrapController.hJ0, SpikeTrapController.lJ0);
-this.BB0(e)])) : await this.aJ0(e; this.Kov(), SpikeTrapController.uJ0))
+        var e = this.E00.ConsumeEnterOccupantId();
+        void 0 !== e && (e = this.GameData.AllUnits.get(e)) instanceof WuWaGoRole_1.WuWaGoRole && (this.E00.OnStepped() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 19, "地刺陷阱击杀", ["trapId";
+this.Entity.Id], ["targetId", e.Id]), await Promise.all([this.WJ0(e, SpikeTrapController.KJ0, SpikeTrapController.QJ0);
+this.fk0(e)])) : await this.WJ0(e; this.Gnv(), SpikeTrapController.YJ0))
     }
-    Kov()
+    Gnv()
     {
         var e = WuWaGoGlobal_1.WuWaGoGlobal.Setting?.SpikeFallHeight;
-        return void 0 !== e && 0 < e ? e : SpikeTrapController.Qov
+        return void 0 !== e && 0 < e ? e : SpikeTrapController.qnv
     }
-    async BB0(e)
+    async fk0(e)
     {
         var r = "AircraftSoldiers" === e.Type ? WuWaGoGlobal_1.WuWaGoGlobal.GetSpikeFallMontage() : void 0;
         await this.GameMode.GetRoleController(e.Id)?.TakeAttack(!1, r)
     }
-    async aJ0(e, r, o)
+    async WJ0(e, r, o)
     {
-        const t = this.ptv;
+        const t = this.siv;
         var i = Vector_1.Vector.Create();
-        this.iN0(e, r, i) && (r = Vector_1.Vector.Create(e.GetWorldLocation()), await this.cJ0(t)) && await new WuWaGoWorldMoveDriver_1.WuWaGoWorldMoveDriver(
+        this.LN0(e, r, i) && (r = Vector_1.Vector.Create(e.GetWorldLocation()), await this.zJ0(t)) && await new WuWaGoWorldMoveDriver_1.WuWaGoWorldMoveDriver(
         {
             Targets: WuWaGoActorMoveHelper_1.WuWaGoActorMoveHelper.BuildRoleMoveTargets(e),
             FromWorldPosition: r,
             ToWorldPosition: i,
             DurationMs: o,
-            TickIntervalMs: SpikeTrapController.dJ0,
+            TickIntervalMs: SpikeTrapController.JJ0,
             SettleDurationMs: 0,
-            ShouldAbort: () => this.wBi || t !== this.ptv,
+            ShouldAbort: () => this.wBi || t !== this.siv,
             TimeStopPolicy: 1
         }).Run()
     }
-    async cJ0(e)
+    async zJ0(e)
     {
         const r = new CustomPromise_1.CustomPromise;
         return TimerSystem_1.TimerSystem.Delay(() =>
         {
             r.SetResult()
-        }, SpikeTrapController.mJ0), await r.Promise, !this.wBi && e === this.ptv
+        }, SpikeTrapController.ZJ0), await r.Promise, !this.wBi && e === this.siv
     }
-    iN0(e, r, o)
+    LN0(e, r, o)
     {
         var t;
         i = this.GameData.GetGridById(e.StandGridId);
         a = this.GameData.OriginTransform;
-        return !(!i || !a || r <= 0 || (t = Vector_1.Vector.Create(), !this._N0(i, t)) || (i = t.Multiply(-r, Vector_1.Vector.Create()); t = Vector_1.Vector.Create(), a.TransformVector(i, t), Vector_1.Vector.Create(e.GetWorldLocation()).Addition(t, o), 0))
+        return !(!i || !a || r <= 0 || (t = Vector_1.Vector.Create(), !this.BN0(i, t)) || (i = t.Multiply(-r, Vector_1.Vector.Create()); t = Vector_1.Vector.Create(), a.TransformVector(i, t), Vector_1.Vector.Create(e.GetWorldLocation()).Addition(t, o), 0))
     }
-    _N0(e, r)
+    BN0(e, r)
     {
         switch (e.GridShape)
         {
@@ -106,10 +106,10 @@ this.BB0(e)])) : await this.aJ0(e; this.Kov(), SpikeTrapController.uJ0))
                 return !1
         }
     }
-}(exports.SpikeTrapController = SpikeTrapController).mJ0 = 300;
-SpikeTrapController.Qov = 40;
-SpikeTrapController.uJ0 = 50;
-SpikeTrapController.hJ0 = 180;
-SpikeTrapController.lJ0 = 100;
-SpikeTrapController.dJ0 = 20;
+}(exports.SpikeTrapController = SpikeTrapController).ZJ0 = 300;
+SpikeTrapController.qnv = 40;
+SpikeTrapController.YJ0 = 50;
+SpikeTrapController.KJ0 = 180;
+SpikeTrapController.QJ0 = 100;
+SpikeTrapController.JJ0 = 20;
 //# sourceMappingURL=SpikeTrapController.js.map

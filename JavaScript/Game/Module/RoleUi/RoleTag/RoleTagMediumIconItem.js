@@ -18,7 +18,7 @@ class RoleTagMediumIconItem extends GridProxyAbstract_1.GridProxyAbstract
     Refresh(e, i, r)
     {
         var o = ConfigManager_1.ConfigManager.RoleConfig.GetRoleTagConfig(e);
-        if (void 0 === o) Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleTagMediumIconItem无效tagId", ["TagId", e]);
+        if (void 0 === o) Log_1.Log.CheckError() && Log_1.Log.Error("Role", 59, "RoleTagMediumIconItem无效tagId", ["TagId", e]);
         else
         {
             const t = this.GetSprite(2);

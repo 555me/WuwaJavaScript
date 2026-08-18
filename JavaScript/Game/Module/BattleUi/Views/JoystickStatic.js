@@ -21,11 +21,11 @@ class JoystickStatic extends Joystick_1.Joystick
         this.pH1 = void 0;
         this.p71 = (t, e) =>
         {
-            e && ((e = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData()) ? e.MorphShowSpecialEnergyBar = !0 : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "OnTagAddOrRemove roleData 为空"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiEnergyBarVisible, !0); this.RootItem?.SetUIActive(!1))
+            e && ((e = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData()) ? e.MorphShowSpecialEnergyBar = !0 : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 21, "OnTagAddOrRemove roleData 为空"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiEnergyBarVisible, !0); this.RootItem?.SetUIActive(!1))
         };
         this.OnDynamicChanged = t =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "Override OnDynamicChanged")
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 21, "Override OnDynamicChanged")
         }
     }
     OnRegisterComponent()
@@ -51,10 +51,10 @@ class JoystickStatic extends Joystick_1.Joystick
                     t.MorphShowSpecialEnergyBar = !1;
                     for (const i of this.pH1) e.AddTagAddOrRemoveListener(i; this.p71)
                 }
-                else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "Initialize gamePlayTag 为空")
+                else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 21, "Initialize gamePlayTag 为空")
             }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "Initialize roleData 为空")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 21, "Initialize roleData 为空")
     }
     Initialize(t)
     {
@@ -83,10 +83,10 @@ class JoystickStatic extends Joystick_1.Joystick
                 var e = t.GameplayTagComponent;
                 if (e)
                     for (const i of this.pH1) e.RemoveTagAddOrRemoveListener(i; this.p71);
-                else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "OnHideBattleChildView gamePlayTag 为空")
+                else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 21, "OnHideBattleChildView gamePlayTag 为空")
             }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "OnHideBattleChildView roleData 为空")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 21, "OnHideBattleChildView roleData 为空")
     }
     OnWalk()
     {
@@ -110,13 +110,13 @@ class JoystickStatic extends Joystick_1.Joystick
         {
             for (const e of this.AnimNormalItem) e.Stop();
             for (const i of this.AnimHoverItem) i.Play();
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "JoyStick SetUiOnDrag True")
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 21, "JoyStick SetUiOnDrag True")
         }
         else
         {
             for (const o of this.AnimHoverItem) o.Stop();
             for (const s of this.AnimNormalItem) s.Play();
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "JoyStick SetUiOnDrag False")
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 21, "JoyStick SetUiOnDrag False")
         }
     }
     SetHandleOffset(t)
@@ -126,12 +126,12 @@ class JoystickStatic extends Joystick_1.Joystick
     }
     SetVisible(t, e)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "Override SetVisible");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 21, "Override SetVisible");
         this.JoystickVisible = e
     }
     UpdateJoystickVisible()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 20, "Override UpdateJoystickVisible")
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 21, "Override UpdateJoystickVisible")
     }
 }
 exports.JoystickStatic = JoystickStatic;

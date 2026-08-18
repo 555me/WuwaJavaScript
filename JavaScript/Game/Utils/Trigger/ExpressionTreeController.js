@@ -16,21 +16,21 @@ class ExpressionTreeController extends ControllerBase_1.ControllerBase
         var r = ModelManager_1.ModelManager.ExpressionModel?.Get(e.Id);
         return r || ((r = new ExpressionTree_1.ExpressionTree).Parse("结算" + e.Id, e.Condition, e.ConstVariables), ModelManager_1.ModelManager.ExpressionModel?.Add(e.Id, r), r)
     }
-    static DoDamageExpression(e, r, o)
+    static DoDamageExpression(e, r, t)
     {
         this.GMm.Start();
         r = this.GetDamageExpression(r);
         this.GMm.Stop();
         this.FMm.Start(), r.Evaluate(e,
         {
-            Attacker: o
+            Attacker: t
         });
         this.FMm.Stop()
     }
-    static GetEffectDamageId(e, o)
+    static GetEffectDamageId(e, t)
     {
-        var t = ModelManager_1.ModelManager.DamageModel?.GetDamageConfigById(e);
-        if (t?.Condition)
+        var a = ModelManager_1.ModelManager.DamageModel?.GetDamageConfigById(e);
+        if (a?.Condition)
         {
             let r = 0;
             return ExpressionTreeController.DoDamageExpression(
@@ -40,9 +40,19 @@ class ExpressionTreeController extends ControllerBase_1.ControllerBase
                 {
                     r = e
                 }
-            }, t, o), r
+            }, a, t), r
         }
         return e
+    }
+    static ShouldPreResolveDamageIdByExecutionTiming(e)
+    {
+        e = ModelManager_1.ModelManager.DamageModel?.GetDamageConfigById(e);
+        return 1 === e?.ExecutionTiming && !!e?.Condition
+    }
+    static CheckReplaceDamageWhenHit(e)
+    {
+        e = ModelManager_1.ModelManager.DamageModel?.GetDamageConfigById(e);
+        return 0 !== e?.ExecutionTiming && !!e?.Condition
     }
 }(exports.ExpressionTreeController = ExpressionTreeController).GMm = Stats_1.Stat.Create("GetDamageExpression");
 ExpressionTreeController.FMm = Stats_1.Stat.Create("DoDamageExpression");

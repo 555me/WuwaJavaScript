@@ -52,7 +52,7 @@ class ChatOption extends UiViewBase_1.UiViewBase
         };
         this.uYa = () =>
         {
-            this.RB0()
+            this.ak0()
         }
     }
     OnRegisterComponent()
@@ -90,7 +90,7 @@ this.uYa]]
         var e;
         ModelManager_1.ModelManager.ChatModel.IsInMute(this.j8) ? (e = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("CancelMuteText"); e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e); this.vSt.RefreshButtonText(e)) : (e = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("MuteText"); e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e); this.vSt.RefreshButtonText(e))
     }
-    async RB0()
+    async ak0()
     {
         var e;
         1 === await ControllerHolder_1.ControllerHolder.KuroSdkController.GetUserGeneratedContentRestricted(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyAccountId()) ? ControllerHolder_1.ControllerHolder.KuroSdkController.OpenMessageBox(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyUserId(), 3, 6, 3) : (UiManager_1.UiManager.CloseView("ChatOption"), UiManager_1.UiManager.CloseView("ChatView"), (e = ModelManager_1.ModelManager.FriendModel).SelectedPlayerId = this.j8; e.ShowingView = "OnlineWorldHallView"; e = PersonalOptionController_1.PersonalOptionController.GetPersonalData(), UiManager_1.UiManager.OpenView("PersonalRootView", e))

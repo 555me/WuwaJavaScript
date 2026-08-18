@@ -31,7 +31,7 @@ class RogueBattleTokenItem extends GridProxyAbstract_1.GridProxyAbstract
         this.RefreshDescText = () =>
         {
             var e, t;
-            this.GainData && (e = this.GainData.lIc, (t = ConfigManager_1.ConfigManager.RogueBattleConfig?.GetRogueResBuffPoolById(e.v9n)) ? 0 === ModelManager_1.ModelManager.RogueBattleModel.DescMode ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), t.BuffDescSimple) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), t.BuffDesc, ...t.BuffDescParam) : Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 34, "RogueBattleTokenItem.RefreshDescText tokenConfig is null", ["ConfigId", e?.v9n]))
+            this.GainData && (e = this.GainData.lIc, (t = ConfigManager_1.ConfigManager.RogueBattleConfig?.GetRogueResBuffPoolById(e.v9n)) ? 0 === ModelManager_1.ModelManager.RogueBattleModel.DescMode ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), t.BuffDescSimple) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), t.BuffDesc, ...t.BuffDescParam) : Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 35, "RogueBattleTokenItem.RefreshDescText tokenConfig is null", ["ConfigId", e?.v9n]))
         }
     }
     OnRegisterComponent()
@@ -60,7 +60,7 @@ this.cFe]]
         {
             var e = RogueBattleUtils_1.RogueBattleUtils.GetTokenSortElementInfoByCount(t);
             await this.Mli.RefreshByDataAsync(e)
-        }); this.RunAsyncTask(n)) : Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 34, "RogueBattleTokenItem.Refresh tokenConfig is null", ["ConfigId", o.v9n])) : Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 34, "RogueBattleTokenItem.Refresh data.Proto_RogueResToken is null")
+        }); this.RunAsyncTask(n)) : Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 35, "RogueBattleTokenItem.Refresh tokenConfig is null", ["ConfigId", o.v9n])) : Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 35, "RogueBattleTokenItem.Refresh data.Proto_RogueResToken is null")
     }
     OnSelected(e)
     {

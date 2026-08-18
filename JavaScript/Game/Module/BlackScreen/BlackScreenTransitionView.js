@@ -70,7 +70,7 @@ this.U0t.toString()]);
         BlackScreenGlobalData_1.BlackScreenGlobalData.ResetGlobalData();
         this.SPe?.Clear()
     }
-    Mz0(e)
+    _J0(e)
     {
         e = "White" === e ? ColorUtils_1.ColorUtils.ColorWhile : ColorUtils_1.ColorUtils.ColorBlack;
         this.GetTexture(0).SetColor(e)
@@ -79,7 +79,7 @@ this.U0t.toString()]);
     {
         BlackScreenGlobalData_1.BlackScreenGlobalData.CreateShowPromise();
         var t = this.R0t;
-        i = (this.R0t = e; this.Mz0(i), "None" !== e);
+        i = (this.R0t = e; this._J0(i), "None" !== e);
         this.C0t.SwitchState(i ? 2 : 1) || (this.R0t = t)
     }
     HideTemp(e)

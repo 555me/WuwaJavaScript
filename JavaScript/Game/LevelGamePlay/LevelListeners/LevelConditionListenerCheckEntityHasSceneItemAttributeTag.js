@@ -37,9 +37,9 @@ class LevelConditionListenerCheckEntityHasSceneItemAttributeTag extends LevelLis
             var e = this.fMm.GetComponent(222);
             if (e)
                 for (const t of this.ListeningInfo.Tags) e.AddTagAddOrRemoveListener(t; this.gMm);
-            else Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 39, "实体状态条件监听失败: 实体无Tag组件")
+            else Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 40, "实体状态条件监听失败: 实体无Tag组件")
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 39, "实体状态条件监听失败: 实体无效")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 40, "实体状态条件监听失败: 实体无效")
     }
     OnUnListen()
     {

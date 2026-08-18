@@ -42,7 +42,7 @@ class FinalBattleSubController extends KscSubControllerBase_1.KscSubControllerBa
     OnMapLoaded()
     {
         this.InitBulletWorld();
-        this.w20()
+        this.lq0()
     }
     OnWorldDone()
     {
@@ -55,7 +55,7 @@ class FinalBattleSubController extends KscSubControllerBase_1.KscSubControllerBa
     }
     AddKscPlayerEntity()
     {}
-    w20()
+    lq0()
     {
         var e, t;
         r = this.GetModel();
@@ -66,7 +66,7 @@ class FinalBattleSubController extends KscSubControllerBase_1.KscSubControllerBa
     {
         var r, o;
         l = this.GetModel().GetEntity(e.CreatureDataId);
-        l && (r = Protocol_1.Aki.Protocol.RWc.create(), (o = Protocol_1.Aki.Protocol.Gks.create()).X = e.Location.X; o.Y = e.Location.Y; o.Z = e.Location.Z; r.DJc = o; 1 === l.EntityType ? ((o = Protocol_1.Aki.Protocol.$90.create()).F4n = e.CreatureDataId; r.V90 = o) : 2 === l.EntityType && ((o = Protocol_1.Aki.Protocol.W90.create()).F4n = e.CreatureDataId; r.H90 = o), t[e.CreatureDataId] = r)
+        l && (r = Protocol_1.Aki.Protocol.RWc.create(), (o = Protocol_1.Aki.Protocol.Gks.create()).X = e.Location.X; o.Y = e.Location.Y; o.Z = e.Location.Z; r.DJc = o; 1 === l.EntityType ? ((o = Protocol_1.Aki.Protocol.xH0.create()).F4n = e.CreatureDataId; r.AH0 = o) : 2 === l.EntityType && ((o = Protocol_1.Aki.Protocol.BH0.create()).F4n = e.CreatureDataId; r.UH0 = o), t[e.CreatureDataId] = r)
     }
     SyncPlayerTransform()
     {

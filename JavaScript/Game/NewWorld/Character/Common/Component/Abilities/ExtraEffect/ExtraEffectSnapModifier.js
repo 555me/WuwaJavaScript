@@ -74,7 +74,7 @@ class SnapModifyBuffEffect extends ExtraEffectBase_1.BuffEffect
     GetAttrValue(t, s, i, e)
     {
         t = this.WXo(t, e);
-        return t ? 0 === i ? t.GetBaseValue(s) : t.GetCurrentValue(s) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 61, "[SnapModifier] Get attributeSet failed."), 0)
+        return t ? 0 === i ? t.GetBaseValue(s) : t.GetCurrentValue(s) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 62, "[SnapModifier] Get attributeSet failed."), 0)
     }
     WXo(t, s)
     {
@@ -164,7 +164,7 @@ class CommonSnapshotModify extends(exports.ModifierCalculator = ModifierCalculat
     OnExecute(t, s)
     {
         var i, e;
-        void 0 === t ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 19, "[SnapModifier] Modify without resultMap.") : (i = this.AttrId; e = t.get(i) ?? 0; s = this.CalculateValue(s), t.set(i, e + s))
+        void 0 === t ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 20, "[SnapModifier] Modify without resultMap.") : (i = this.AttrId; e = t.get(i) ?? 0; s = this.CalculateValue(s), t.set(i, e + s))
     }
 }
 exports.CommonSnapshotModify = CommonSnapshotModify;

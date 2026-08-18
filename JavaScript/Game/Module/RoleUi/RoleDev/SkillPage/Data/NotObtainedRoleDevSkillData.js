@@ -31,7 +31,7 @@ class NotObtainedRoleDevSkillData extends RoleDevSkillViewItemDataBase_1.RoleDev
         r = e.NormalSkillLevel || [];
         i = e.PrefectSkillLevel || [];
         l = ConfigManager_1.ConfigManager.RoleDevConfig.GetCanLevelUpSkillNodeIndexList();
-        if (l.length !== r.length || l.length !== i.length) Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "LevelUpSkillNodeIndexList长度与NormalSkillLevel或PrefectSkillLevel长度不一致");
+        if (l.length !== r.length || l.length !== i.length) Log_1.Log.CheckError() && Log_1.Log.Error("Role", 44, "LevelUpSkillNodeIndexList长度与NormalSkillLevel或PrefectSkillLevel长度不一致");
         else
         {
             var a = [];

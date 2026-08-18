@@ -53,7 +53,7 @@ class DropCatchGameplayDropItemMgr extends DropCatchGameplayBaseMgr_1.DropCatchG
                 }, 1 < r.TimeRange.length && e.TimeRange.push(e.TimeRange[0] + r.TimeRange[1] * TimeUtil_1.TimeUtil.InverseMillisecond); this.hKg.set(a, e))
             }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "DropCatchGameplayDropItemMgr init failed, gameplayConfig is null")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 88, "DropCatchGameplayDropItemMgr init failed, gameplayConfig is null")
     }
     OnTick(t)
     {
@@ -73,7 +73,7 @@ class DropCatchGameplayDropItemMgr extends DropCatchGameplayBaseMgr_1.DropCatchG
     {
         var r;
         i = DropCatchGameplayHelper_1.DropCatchGameplayHelper.SampleFromAliasTable(t.AliasTable); -
-        1 === i ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("DropCatch", 87, "随机到了空Item") : (i = this.xWt(i), (r = ConfigManager_1.ConfigManager.DropCatchConfig?.GetDropCatchDropItemById(i)) ? (r = r.Size[0] / 2; e = e ? this.WiC(t, r) : this.vKg(t.SpawnPosInterval, t.LastSpawnPosX, r); this.SpawnDropItem(i, e); t.LastSpawnPosX = e) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, `SpawnFromPool failed, itemId ${i} not found in config`))
+        1 === i ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("DropCatch", 88, "随机到了空Item") : (i = this.xWt(i), (r = ConfigManager_1.ConfigManager.DropCatchConfig?.GetDropCatchDropItemById(i)) ? (r = r.Size[0] / 2; e = e ? this.WiC(t, r) : this.vKg(t.SpawnPosInterval, t.LastSpawnPosX, r); this.SpawnDropItem(i, e); t.LastSpawnPosX = e) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 88, `SpawnFromPool failed, itemId ${i} not found in config`))
     }
     WiC(t, e)
     {
@@ -98,7 +98,7 @@ class DropCatchGameplayDropItemMgr extends DropCatchGameplayBaseMgr_1.DropCatchG
             PosX: e,
             PosY: r ?? this.Context.GetGameplayArea().MaxY + o.Size[1] / 2,
             Context: this.Context
-        }); this._Kg.set(i, a)) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "DropCatchGameplayDropItemMgr spawnDropItem failed, itemId is not found")
+        }); this._Kg.set(i, a)) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 88, "DropCatchGameplayDropItemMgr spawnDropItem failed, itemId is not found")
     }
     CKg(t)
     {

@@ -166,11 +166,11 @@ let CharacterHoldingHandsComponent = CharacterHoldingHandsComponent_1 = class Ch
         this.e6d = void 0;
         this.bJe = (t, i) =>
         {
-            listenSkillIds.has(i) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 82, "[CharacterHoldingHandsComponent.OnSkillEnd]", ["entityId", t], ["skillId", i]); i === SKILL_ID_INVITATION_END) && this.OnInvitationAnimEnd()
+            listenSkillIds.has(i) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 83, "[CharacterHoldingHandsComponent.OnSkillEnd]", ["entityId", t], ["skillId", i]); i === SKILL_ID_INVITATION_END) && this.OnInvitationAnimEnd()
         };
         this.S7u = (t, i) =>
         {
-            t === this.Entity.Id && listenSkillIds.has(i) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 82, "[CharacterHoldingHandsComponent.OnSillEndByInterrupt]", ["entityId", t], ["skillId", i]); this.CanSkillInterrupt) && this.ReleaseAllHands("邀请技能被打断")
+            t === this.Entity.Id && listenSkillIds.has(i) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 83, "[CharacterHoldingHandsComponent.OnSillEndByInterrupt]", ["entityId", t], ["skillId", i]); this.CanSkillInterrupt) && this.ReleaseAllHands("邀请技能被打断")
         };
         this.OnStateInherit = (t, i) =>
         {
@@ -235,7 +235,7 @@ let CharacterHoldingHandsComponent = CharacterHoldingHandsComponent_1 = class Ch
             var i = this.GetRoleState();
             if (0 === i)
                 for (const s of this.IX1.values()) s.LerpAlphas(this.Params.IkAlphaDamping, t);
-            else this.KXu(i) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 82, "[CharacterHoldingHandsComponent] 因DisableTags断开牵手", ["entityId";
+            else this.KXu(i) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 83, "[CharacterHoldingHandsComponent] 因DisableTags断开牵手", ["entityId";
 this.Entity.Id]); this.ReleaseAllHands("DisableTags")) : (this.Wpd(); this.TTu(i, t))
         }
     }
@@ -355,7 +355,7 @@ this.Entity.Id]); this.ReleaseAllHands("DisableTags")) : (this.Wpd(); this.TTu(i
         for (const i of this.zKu.values())
         {
             var t = this.Model?.GetRelation(i);
-            t && t instanceof HoldingHandsUtils_1.Binding && (t.NoLerpNextUpdate = !0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 82, "[CharacterHoldingHandsComponent.SetAllBindingsNoLerp]", ["key", t.Key], ["leader", t.Leader?.Entity.Id], ["follower", t.Follower?.Entity.Id])
+            t && t instanceof HoldingHandsUtils_1.Binding && (t.NoLerpNextUpdate = !0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 83, "[CharacterHoldingHandsComponent.SetAllBindingsNoLerp]", ["key", t.Key], ["leader", t.Leader?.Entity.Id], ["follower", t.Follower?.Entity.Id])
         }
     }
     static StartInvitation(t, i)
@@ -389,7 +389,7 @@ this.Entity.Id]); this.ReleaseAllHands("DisableTags")) : (this.Wpd(); this.TTu(i
                     {
                         Reason: "开始牵手邀约"
                     })
-                })) : (e.MoveComp.StopMoveNew("CharacterHoldingHandsComponent.StartInvitation"), e.ReleaseAllHands("邀请时Leader移动失败"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 82, "[CharacterHoldingHandsComponent] Leader无法走到邀请点，退出牵手", ["leader", e.Entity.Id]))
+                })) : (e.MoveComp.StopMoveNew("CharacterHoldingHandsComponent.StartInvitation"), e.ReleaseAllHands("邀请时Leader移动失败"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 83, "[CharacterHoldingHandsComponent] Leader无法走到邀请点，退出牵手", ["leader", e.Entity.Id]))
             },
             TurnSpeed: e.Params.InvitationTurnSpeed,
             ReturnTimeoutFailed: 2,
@@ -409,7 +409,7 @@ this.Entity.Id]); this.ReleaseAllHands("DisableTags")) : (this.Wpd(); this.TTu(i
                 s.E_d = !0, s.I_d && s.I_d.Remove();
                 s.I_d = TimerSystem_1.FlowTimeTimerSystem.Delay(() =>
                 {
-                    s && (s.I_d && (s.I_d.Remove(); s.I_d = void 0), s.ReleaseAllHands("邀请时未触发AN"); s.E_d = !1, Log_1.Log.CheckError()) && Log_1.Log.Error("Character", 82, "[CharacterHoldingHandsComponent] Follower邀请接受AN未触发，退出牵手", ["follower", s.Entity.Id])
+                    s && (s.I_d && (s.I_d.Remove(); s.I_d = void 0), s.ReleaseAllHands("邀请时未触发AN"); s.E_d = !1, Log_1.Log.CheckError()) && Log_1.Log.Error("Character", 83, "[CharacterHoldingHandsComponent] Follower邀请接受AN未触发，退出牵手", ["follower", s.Entity.Id])
                 }, 3e3);
                 break
             }
@@ -445,7 +445,7 @@ this.Entity.Id]); this.ReleaseAllHands("DisableTags")) : (this.Wpd(); this.TTu(i
                     Loop: !1,
                     Callback: t =>
                     {
-                        1 !== t && (h.MoveComp.StopMoveNew("CharacterHoldingHandsComponent.FollowerAccept"), h.ReleaseAllHands("邀请时Follower移动失败"), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 82, "[CharacterHoldingHandsComponent] Follower无法走到结束邀请点，退出牵手", ["follower", h.Entity.Id])
+                        1 !== t && (h.MoveComp.StopMoveNew("CharacterHoldingHandsComponent.FollowerAccept"), h.ReleaseAllHands("邀请时Follower移动失败"), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 83, "[CharacterHoldingHandsComponent] Follower无法走到结束邀请点，退出牵手", ["follower", h.Entity.Id])
                     },
                     ReturnTimeoutFailed: 2,
                     ReturnFalseWhenNavigationFailed: !1,
@@ -508,7 +508,7 @@ this.Entity.Id]); this.ReleaseAllHands("DisableTags")) : (this.Wpd(); this.TTu(i
     OnEnterHoldingHands(t)
     {
         var i = this.GetRoleState();
-        0 !== i && (this.SetDisableInputTags(!1); this.Qpd(!1, i); this.Kpd(!0, i); 2 === i ? (this.MoveComp.CharacterMovement.HitPriority = this.Params.LeaderHitPriority; this.MoveComp.CharacterMovement.Mass = this.Params.LeaderMass) : 1 === i && (this.MoveComp.CharacterMovement.HitPriority = this.Params.FollowerHitPriority; this.MoveComp.CharacterMovement.Mass = this.Params.FollowerMass), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharHoldingHandsChanged; this.Entity.Id, !0, i, t), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharHoldingHandsChanged; this.Entity.Id, !0, i, t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 42, "[CharacterHoldingHandsComponent] 进入牵手状态", ["entityId";
+        0 !== i && (this.SetDisableInputTags(!1); this.Qpd(!1, i); this.Kpd(!0, i); 2 === i ? (this.MoveComp.CharacterMovement.HitPriority = this.Params.LeaderHitPriority; this.MoveComp.CharacterMovement.Mass = this.Params.LeaderMass) : 1 === i && (this.MoveComp.CharacterMovement.HitPriority = this.Params.FollowerHitPriority; this.MoveComp.CharacterMovement.Mass = this.Params.FollowerMass), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharHoldingHandsChanged; this.Entity.Id, !0, i, t), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharHoldingHandsChanged; this.Entity.Id, !0, i, t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 43, "[CharacterHoldingHandsComponent] 进入牵手状态", ["entityId";
 this.Entity.Id], ["roleState", i], ["handType", t]); this.aO1 && this.yWu(); this.TryAddEvents())
     }
     ReleaseAllHands(t = ""; i = !1; s = !0)
@@ -533,7 +533,7 @@ this.Entity.Id], ["roleState", i], ["handType", t]); this.aO1 && this.yWu(); thi
         this.Qpd(!1, e);
         this.I_d && (this.I_d.Remove(); this.I_d = void 0);
         this.Hpd?.Valid() && (this.Hpd.Remove(); this.Hpd = void 0);
-        this.E_d = !1, t ? this.cBe?.EndSkill(SKILL_ID_INVITATION_START, "退出牵手") : this.MoveComp?.MoveController.StopKeepHoldingHands(), s && (this.OnReachable(!1, i); this.MoveComp.SetInputMaxDegree(0); this.MoveComp.SetInputScale(1); this.MoveComp.ResetHitPriorityAndGoThrough(); this.MoveComp.ResetMass(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharHoldingHandsChanged; this.Entity.Id, !1, e, i), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharHoldingHandsChanged; this.Entity.Id, !1, e, i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 42, "[CharacterHoldingHandsComponent] 退出牵手状态", ["entityId";
+        this.E_d = !1, t ? this.cBe?.EndSkill(SKILL_ID_INVITATION_START, "退出牵手") : this.MoveComp?.MoveController.StopKeepHoldingHands(), s && (this.OnReachable(!1, i); this.MoveComp.SetInputMaxDegree(0); this.MoveComp.SetInputScale(1); this.MoveComp.ResetHitPriorityAndGoThrough(); this.MoveComp.ResetMass(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CharHoldingHandsChanged; this.Entity.Id, !1, e, i), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharHoldingHandsChanged; this.Entity.Id, !1, e, i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 43, "[CharacterHoldingHandsComponent] 退出牵手状态", ["entityId";
 this.Entity.Id], ["roleState", e], ["handType", i]); this.aO1) && this.Eol();
         this.TryRemoveEvents()
     }
@@ -572,7 +572,7 @@ this.Entity.Id], ["roleState", e], ["handType", i]); this.aO1) && this.Eol();
     OnlyStartAiMove()
     {
         var t = this.GetLeaderInfo();
-        t && !(t.length < 2) && t[1] && t[1].ActorComp && this.KeepFollowingConfig && (this.MoveComp?.MoveController.StartKeepFollowingWithDataAsset(t[1].ActorComp; this.KeepFollowingConfig, t[0]), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 45, "[CharacterHoldingHandsComponent]OnlyStartAiMove成功", ["entityId";
+        t && !(t.length < 2) && t[1] && t[1].ActorComp && this.KeepFollowingConfig && (this.MoveComp?.MoveController.StartKeepFollowingWithDataAsset(t[1].ActorComp; this.KeepFollowingConfig, t[0]), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 46, "[CharacterHoldingHandsComponent]OnlyStartAiMove成功", ["entityId";
 this.Entity.Id])
     }
     TryAddEvents()
@@ -601,12 +601,12 @@ this.Entity.Id])
     {
         var t = "/Game/Aki/Character/Role/Common/Data/DA/DA_HoldingHandsCommon.DA_HoldingHandsCommon";
         i = ResourceSystem_1.ResourceSystem.Load(t, UE.BP_HoldingHandsConfig_C);
-        return i?.IsValid() ? (i = new HoldingHandsParams(i); CharacterHoldingHandsComponent_1.k2u = i) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 82, "[CharacterHoldingHandsComponent.LoadCommonParams] 获取牵手参数DA失败", ["DaPath", t]), new HoldingHandsParams)
+        return i?.IsValid() ? (i = new HoldingHandsParams(i); CharacterHoldingHandsComponent_1.k2u = i) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 83, "[CharacterHoldingHandsComponent.LoadCommonParams] 获取牵手参数DA失败", ["DaPath", t]), new HoldingHandsParams)
     }
     yWu()
     {
         this.Bhh && this.Eol();
-        this.Bhh = InputController_1.InputController.CreateInputLayer(9);
+        this.Bhh = InputController_1.InputController.CreateInputLayer(10);
         this.Bhh.Init(this), InputController_1.InputController.AddInputLayer(this.Entity.Id; this.Bhh)
     }
     Eol()

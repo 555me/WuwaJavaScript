@@ -167,6 +167,10 @@ class CommonConfig extends ConfigBase_1.ConfigBase
     {
         return CommonParamById_1.configCommonParamById.GetIntConfig("GachaJumpShopTabId") ?? 0
     }
+    GetPanoramicUiDeferWhiteList()
+    {
+        return CommonParamById_1.configCommonParamById.GetStringArrayConfig("PanoramicUiDeferWhiteList") ?? []
+    }
 }
 exports.CommonConfig = CommonConfig;
 //# sourceMappingURL=CommonConfig.js.map

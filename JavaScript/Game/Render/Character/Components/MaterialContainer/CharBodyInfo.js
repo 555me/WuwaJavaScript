@@ -65,12 +65,12 @@ class CharBodyInfo
                 var o = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSkeletalMaterialInterface(i.SkeletalMesh, e);
                 if (!o?.IsValid())
                 {
-                    Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderCharacter", 40, "CharBodyInfo.Init: originalMat is not valid");
+                    Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderCharacter", 41, "CharBodyInfo.Init: originalMat is not valid");
                     continue
                 }
                 if (!(t = i.CreateDynamicMaterialInstance(e, o))?.IsValid())
                 {
-                    Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderCharacter", 40, "CharBodyInfo.Init: dynamicMaterial is not valid");
+                    Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderCharacter", 41, "CharBodyInfo.Init: dynamicMaterial is not valid");
                     continue
                 }
             }

@@ -116,29 +116,29 @@ let RoleSceneInteractComponent = RoleSceneInteractComponent_1 = class RoleSceneI
                     this.iKs = e;
                     this.CurrentPathwayIndex = 0;
                     this.Lul = !!i?.Point.GazeNextPointAfterInteract, i.Point.BeHooked(t);
-                    this.ExploreComponent.SendHookMovePushProxy(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 79, "SendHookTargetRequest", ["SyncEnabled";
-this.SyncEnabled], ["SkillId", t]), !notSendHookLockPointSkillIds.has(t) && this.SyncEnabled && (ModelManager_1.ModelManager.ExploreModel.TryCleanStaleCompositeSession(t, "Character", "(角色)技能开始时检测到残留会话"), (e = ModelManager_1.ModelManager.ExploreModel.ActiveCompositeSession) && e.Config.ExitSkillId === t && e.EnterSent ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "(角色)复合探索技能: 跳过SendHookTargetRequest, Enter已由入口技能发送", ["SkillId", t], ["CompositeName", e.Config.Name]) : this.ExploreComponent?.SendHookTargetRequestProxy(i.Point, () =>
+                    this.ExploreComponent.SendHookMovePushProxy(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 80, "SendHookTargetRequest", ["SyncEnabled";
+this.SyncEnabled], ["SkillId", t]), !notSendHookLockPointSkillIds.has(t) && this.SyncEnabled && (ModelManager_1.ModelManager.ExploreModel.CompositeExploreSkillSession.TryCleanStaleCompositeSession(t, "Character", "(角色)技能开始时检测到残留会话"), (e = ModelManager_1.ModelManager.ExploreModel.CompositeExploreSkillSession.ActiveCompositeSession) && e.Config.ExitSkillId === t && e.EnterSent ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80, "(角色)复合探索技能: 跳过SendHookTargetRequest, Enter已由入口技能发送", ["SkillId", t], ["CompositeName", e.Config.Name]) : this.ExploreComponent?.SendHookTargetRequestProxy(i.Point, () =>
                     {
                         var t = this.Entity.GetComponent(45);
                         this.SetIsHookEndByInterrupt(!0);
                         for (const e of GrapplingHookPointDefine_1.updateTargetSkillIds) t.EndSkill(e, "(角色)探索组件请求服务器返回错误码");
-                        Log_1.Log.CheckError() && Log_1.Log.Error("Character", 79, "(角色)探索组件请求服务器返回错误码", ["EntityConfigId", i.Point.EntityConfigId])
+                        Log_1.Log.CheckError() && Log_1.Log.Error("Character", 80, "(角色)探索组件请求服务器返回错误码", ["EntityConfigId", i.Point.EntityConfigId])
                     })), CameraController_1.CameraController.MainModel.FightCamera.LogicComponent.ExitCameraHook();
                     this.IsHooking = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity; this.Fm)
                 }
-            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 79, "使用探索技能时(角色)探索组件当前目标为空, 请检查技能Id配置", ["SkillId", t])
+            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 80, "使用探索技能时(角色)探索组件当前目标为空, 请检查技能Id配置", ["SkillId", t])
         };
         this.OnFixHookSkillEnd = (t, e) =>
         {
             var i;
-            this.ActorComp?.IsAutonomousProxy && GrapplingHookPointDefine_1.updateTargetSkillIds.has(e) && (void 0 === (i = this.CurrentInteractingTarget) || void 0 === i.Point ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 79, "使用探索技能时(角色)探索组件当前目标为空, 请检查技能Id配置", ["SkillId", e]) : (BaseSceneInteractComponent_1.HookPointUtils.HookPointSetForEach(this.oKs, (t, e, i) =>
+            this.ActorComp?.IsAutonomousProxy && GrapplingHookPointDefine_1.updateTargetSkillIds.has(e) && (void 0 === (i = this.CurrentInteractingTarget) || void 0 === i.Point ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 80, "使用探索技能时(角色)探索组件当前目标为空, 请检查技能Id配置", ["SkillId", e]) : (BaseSceneInteractComponent_1.HookPointUtils.HookPointSetForEach(this.oKs, (t, e, i) =>
             {
                 BaseSceneInteractComponent_1.HookPointUtils.HookPointSetAdd(this.eKs, t, e, i)
             }), BaseSceneInteractComponent_1.HookPointUtils.HookPointSetForEach(this.$on, (t, e, i) =>
             {
                 BaseSceneInteractComponent_1.HookPointUtils.HookPointSetAdd(this.eKs, t, e, i)
-            }), i?.Point?.Valid && (BaseSceneInteractComponent_1.HookPointUtils.HookPointSetAdd(this.eKs, i.Point, i.PortalPairId, i.PortalA2B), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 79, "SendHookEndRequest", ["SyncEnabled";
-this.SyncEnabled], ["SkillId", e]), i.Point.ChangeHookPointState(0); this.SyncEnabled && this.ExploreComponent.SendHookEndRequestProxy(i.Point, ModelManager_1.ModelManager.ExploreModel.ActiveCompositeSession?.Config.Name); this.SyncEnabled = !0), (i = ModelManager_1.ModelManager.ExploreModel.ActiveCompositeSession) && i.Config.ExitSkillId === e && (ModelManager_1.ModelManager.ExploreModel.ActiveCompositeSession = void 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 79, "(角色)复合探索技能会话已清除", ["SkillId", e], ["CompositeName", i.Config.Name]), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.RemoveEntity; this.Fm) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity; this.Fm); this.CurrentInteractingTarget = void 0; this.CurrentPathways.length = 0; this.CurrentPathwayIndex = -1; this.Jon = void 0; this.SimulateHookTargetEntity = void 0; this.SimulateHookTargetLocation = void 0; this.zon.clear(); this.IsHooking = !1; this.Lul = !1; this.ExploreComponent.CancelLockTarget("OnFixHookSkillEnd", !1)))
+            }), i?.Point?.Valid && (BaseSceneInteractComponent_1.HookPointUtils.HookPointSetAdd(this.eKs, i.Point, i.PortalPairId, i.PortalA2B), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 80, "SendHookEndRequest", ["SyncEnabled";
+this.SyncEnabled], ["SkillId", e]), i.Point.ChangeHookPointState(0); this.SyncEnabled && this.ExploreComponent.SendHookEndRequestProxy(i.Point, ModelManager_1.ModelManager.ExploreModel.CompositeExploreSkillSession.ActiveCompositeSession?.Config.Name); this.SyncEnabled = !0), (i = ModelManager_1.ModelManager.ExploreModel.CompositeExploreSkillSession.ActiveCompositeSession) && i.Config.ExitSkillId === e && (ModelManager_1.ModelManager.ExploreModel.CompositeExploreSkillSession.ActiveCompositeSession = void 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 80, "(角色)复合探索技能会话已清除", ["SkillId", e], ["CompositeName", i.Config.Name]), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.RemoveEntity; this.Fm) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity; this.Fm); this.CurrentInteractingTarget = void 0; this.CurrentPathways.length = 0; this.CurrentPathwayIndex = -1; this.Jon = void 0; this.SimulateHookTargetEntity = void 0; this.SimulateHookTargetLocation = void 0; this.zon.clear(); this.IsHooking = !1; this.Lul = !1; this.ExploreComponent.CancelLockTarget("OnFixHookSkillEnd", !1)))
         };
         this.vgl = (t, e) =>
         {
@@ -151,7 +151,7 @@ this.SyncEnabled], ["SkillId", e]), i.Point.ChangeHookPointState(0); this.SyncEn
                 var i = this.Entity.GetComponent(45);
                 this.SetIsHookEndByInterrupt(!0);
                 for (const n of GrapplingHookPointDefine_1.updateTargetSkillIds) i.EndSkill(n, "CurrentTarget is Remove");
-                Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 31, "钩锁点在勾的时候被删除，请检查配置", ["PbDataId", e.Entity.GetComponent(0)?.GetPbDataId()])
+                Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 32, "钩锁点在勾的时候被删除，请检查配置", ["PbDataId", e.Entity.GetComponent(0)?.GetPbDataId()])
             }
         };
         this.a7r = () =>
@@ -169,12 +169,11 @@ this.SyncEnabled], ["SkillId", e]), i.Point.ChangeHookPointState(0); this.SyncEn
         this.ActorComp = this.Entity.GetComponent(3);
         this.ExploreComponent = this.Entity.GetComponent(61);
         this.Lie = this.Entity.GetComponent(222);
-        this.Lie.ListenForTagAddOrRemove(283451623, (t, e) =>
+        this.Mkg = this.ActorComp.IsRoleAndCtrlByMe;
+        this.Mkg ? (this.Lie.ListenForTagAddOrRemove(283451623, (t, e) =>
         {
             e && (this.NextTarget = void 0; this.hKs.length = 0)
-        });
-        this.Mkg = this.ActorComp.IsRoleAndCtrlByMe;
-        this.Mkg ? (this.koe(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.fHe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEnterVehicle; this.M6l), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnLeaveVehicle; this.E6l)) : this.Disable("[RoleSceneInteractComponent.OnStart] 模拟端"), !0
+        }); this.koe(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.fHe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEnterVehicle; this.M6l), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnLeaveVehicle; this.E6l)) : this.Disable("[RoleSceneInteractComponent.OnStart] 模拟端"), !0
     }
     OnEnd()
     {
@@ -182,14 +181,14 @@ this.SyncEnabled], ["SkillId", e]), i.Point.ChangeHookPointState(0); this.SyncEn
     }
     OnExploreComponentEnable(t)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "RoleSceneInteractComponent.OnExploreComponentEnable", ["EntityId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80, "RoleSceneInteractComponent.OnExploreComponentEnable", ["EntityId";
 this.Entity.Id], ["ExploreComponentEnabled";
 this.Gfg], ["Reason", t]);
         this.Gfg || (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeSelectedExploreId; this.a7r), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharInterruptSkill; this.vgl), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeSkillWithTarget; this.OnFixHookSkill), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd; this.OnFixHookSkillEnd); this.Gfg = !0)
     }
     OnExploreComponentDisable(t)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "RoleSceneInteractComponent.OnExploreComponentDisable", ["EntityId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80, "RoleSceneInteractComponent.OnExploreComponentDisable", ["EntityId";
 this.Entity.Id], ["ExploreComponentEnabled";
 this.Gfg], ["Reason", t]);
         this.Gfg && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeSelectedExploreId; this.a7r), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharInterruptSkill; this.vgl), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeSkillWithTarget; this.OnFixHookSkill), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd; this.OnFixHookSkillEnd); this.Gfg = !1)
@@ -211,7 +210,7 @@ this.Gfg], ["Reason", t]);
     {
         this.hKs.length = 0;
         var t = this.NextTarget?.Point;
-        t = (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "RoleSceneInteractComponent.OnDetectedTargetChanged", ["EntityConfigId", t?.EntityConfigId]), t?.Valid && this.hKs.push([this.ActorComp.ActorLocationProxy, t.HookLocation]); this.iKs.length = 0; this.iKs);
+        t = (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 80, "RoleSceneInteractComponent.OnDetectedTargetChanged", ["EntityConfigId", t?.EntityConfigId]), t?.Valid && this.hKs.push([this.ActorComp.ActorLocationProxy, t.HookLocation]); this.iKs.length = 0; this.iKs);
         this.iKs = this.hKs;
         this.hKs = t
     }
@@ -484,7 +483,7 @@ this.Gfg], ["Reason", t]);
         {
             var t = this.Entity.GetComponent(45);
             for (const e of GrapplingHookPointDefine_1.updateTargetSkillIds) t.EndSkill(e, "Portal Stop skill (fix hook without portal)");
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 39, "没有透过传送门勾取钩锁点，但勾的过程中穿过传送门，请检查钩锁点是否离传送门过近", ["PbDataId";
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 40, "没有透过传送门勾取钩锁点，但勾的过程中穿过传送门，请检查钩锁点是否离传送门过近", ["PbDataId";
 this.CurrentInteractingTarget?.Point.Entity.GetComponent(0)?.GetPbDataId()])
         }
     }

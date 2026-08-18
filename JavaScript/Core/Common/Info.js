@@ -130,7 +130,7 @@ class Info
             default:
                 this.sXi = 0
         }
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Platform", 24, "初始化平台类型", ["PlatformType";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Platform", 25, "初始化平台类型", ["PlatformType";
 this.sXi]);
         var t = InfoDefine_1.defaultPlatformAndInputControllerMap.get(this.sXi);
         void 0 !== t ? this.SwitchInputControllerType(t, "InitializePlatformType") : Log_1.Log.CheckError() && Log_1.Log.Error("Platform", 10, "找不到平台默认对应的输入类型", ["PlatformType";

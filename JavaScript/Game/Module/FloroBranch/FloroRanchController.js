@@ -50,11 +50,11 @@ class FloroRanchController extends ActivityControllerBase_1.ActivityControllerBa
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(17779, FloroRanchController.bnu), Net_1.Net.Register(23967, FloroRanchController.MVu), Net_1.Net.Register(18581, FloroRanchController.CK0)
+        Net_1.Net.Register(20952, FloroRanchController.bnu), Net_1.Net.Register(24419, FloroRanchController.MVu), Net_1.Net.Register(16566, FloroRanchController.nQ0)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(17779), Net_1.Net.UnRegister(23967), Net_1.Net.UnRegister(18581)
+        Net_1.Net.UnRegister(20952), Net_1.Net.UnRegister(24419), Net_1.Net.UnRegister(16566)
     }
     OnAddEvents()
     {
@@ -68,19 +68,19 @@ class FloroRanchController extends ActivityControllerBase_1.ActivityControllerBa
     {
         var n = Protocol_1.Aki.Protocol.$iu.create();
         n.w6n = t;
-        n.vru = r, e && o && (n.Jru = e; n.r5n = o), Net_1.Net.Call(23970, n; e =>
+        n.vru = r, e && o && (n.Jru = e; n.r5n = o), Net_1.Net.Call(15744, n; e =>
         {
             var o;
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17083), l?.(void 0)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("FloroRanchGamePlay", 78, "弗洛洛牧场 游戏开始", ["SubInsId", e.Zru.vru], ["SkillId", e.Zru.RUs.Y2u.r5n], ["Races", e.Zru.Jru.join(",")], ["Stage", e.Zru.Gru], ["Day", e.Zru.Fru]), ModelManager_1.ModelManager.FloroRanchGamePlayModel.InitGame(t, e.Zru.Jru, e.Zru.RUs.Y2u.r5n, e.Zru.AEd); o = ModelManager_1.ModelManager.FloroRanchModel.GetActivityDataType(t); o = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(o), ModelManager_1.ModelManager.FloroRanchGamePlayModel.SetCurrentActivityData(o), ModelManager_1.ModelManager.FloroRanchGamePlayModel.EnterGame(e), l?.(e); o.SetUnFinishedSubDungeonId(r)) : l?.(void 0)
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20499), l?.(void 0)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("FloroRanchGamePlay", 79, "弗洛洛牧场 游戏开始", ["SubInsId", e.Zru.vru], ["SkillId", e.Zru.RUs.Y2u.r5n], ["Races", e.Zru.Jru.join(",")], ["Stage", e.Zru.Gru], ["Day", e.Zru.Fru]), ModelManager_1.ModelManager.FloroRanchGamePlayModel.InitGame(t, e.Zru.Jru, e.Zru.RUs.Y2u.r5n, e.Zru.AEd); o = ModelManager_1.ModelManager.FloroRanchModel.GetActivityDataType(t); o = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(o), ModelManager_1.ModelManager.FloroRanchGamePlayModel.SetCurrentActivityData(o), ModelManager_1.ModelManager.FloroRanchGamePlayModel.EnterGame(e), l?.(e); o.SetUnFinishedSubDungeonId(r)) : l?.(void 0)
         })
     }
     static SendFloroRanchPlayNextDayRequest(e, o, t)
     {
         var r = Protocol_1.Aki.Protocol.Yiu.create();
         r.w6n = e;
-        r.vru = o, Net_1.Net.Call(27486, r; e =>
+        r.vru = o, Net_1.Net.Call(26919, r; e =>
         {
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18691), t(void 0)) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFloroRanchNextDayTaskRefresh, e.vlu), t(e)) : t(void 0)
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29245), t(void 0)) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFloroRanchNextDayTaskRefresh, e.vlu), t(e)) : t(void 0)
         })
     }
     static FloroRanchPlayGachaRequest(e, o, t, r, l)
@@ -89,9 +89,9 @@ class FloroRanchController extends ActivityControllerBase_1.ActivityControllerBa
         n.w6n = e;
         n.vru = o;
         n.J7n = t;
-        n.w5n = r, Net_1.Net.Call(27615, n; e =>
+        n.w5n = r, Net_1.Net.Call(17429, n; e =>
         {
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27397), l(void 0)) : FloroRanchEntityActionSystem_1.FloroRanchEntityActionSystem.AddEntities(e.b6s).then(() =>
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18362), l(void 0)) : FloroRanchEntityActionSystem_1.FloroRanchEntityActionSystem.AddEntities(e.b6s).then(() =>
             {
                 l(e)
             }) : l(void 0)
@@ -102,9 +102,9 @@ class FloroRanchController extends ActivityControllerBase_1.ActivityControllerBa
         var l = Protocol_1.Aki.Protocol.H2u.create();
         l.w6n = e;
         l.vru = o;
-        l.w5n = t, Net_1.Net.Call(18039, l; e =>
+        l.w5n = t, Net_1.Net.Call(22673, l; e =>
         {
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25817), r(void 0)) : (ModelManager_1.ModelManager.FloroRanchGamePlayModel.OnCurrencyChange(Number(MathUtils_1.MathUtils.LongToBigInt(e.nlu)), Number(MathUtils_1.MathUtils.LongToBigInt(e.slu))), r(e)) : r(void 0)
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28626), r(void 0)) : (ModelManager_1.ModelManager.FloroRanchGamePlayModel.OnCurrencyChange(Number(MathUtils_1.MathUtils.LongToBigInt(e.nlu)), Number(MathUtils_1.MathUtils.LongToBigInt(e.slu))), r(e)) : r(void 0)
         })
     }
     static SendFloroRanchPlayShopBuyRequest(e, o, t, r, l, n, a)
@@ -115,9 +115,9 @@ class FloroRanchController extends ActivityControllerBase_1.ActivityControllerBa
         _.rou = r;
         _.h5n = l;
         _.w5n = t;
-        _.Xxs = n, Net_1.Net.Call(15767, _; e =>
+        _.Xxs = n, Net_1.Net.Call(29543, _; e =>
         {
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27623), a(void 0)) : (ModelManager_1.ModelManager.FloroRanchGamePlayModel.OnShopItemPurchased(e), a(e)) : a(void 0)
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16304), a(void 0)) : (ModelManager_1.ModelManager.FloroRanchGamePlayModel.OnShopItemPurchased(e), a(e)) : a(void 0)
         })
     }
     static SendFloroRanchPlayRefreshShopRequest(e, o, t, r)
@@ -125,9 +125,9 @@ class FloroRanchController extends ActivityControllerBase_1.ActivityControllerBa
         var l = Protocol_1.Aki.Protocol.A1u.create();
         l.w6n = e;
         l.vru = o;
-        l.w5n = t, Net_1.Net.Call(25423, l; e =>
+        l.w5n = t, Net_1.Net.Call(22546, l; e =>
         {
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22413), r(void 0)) : (ModelManager_1.ModelManager.FloroRanchGamePlayModel.OnCurrencyChange(Number(MathUtils_1.MathUtils.LongToBigInt(e.nlu)), Number(MathUtils_1.MathUtils.LongToBigInt(e.slu))), r(e)) : r(void 0)
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17209), r(void 0)) : (ModelManager_1.ModelManager.FloroRanchGamePlayModel.OnCurrencyChange(Number(MathUtils_1.MathUtils.LongToBigInt(e.nlu)), Number(MathUtils_1.MathUtils.LongToBigInt(e.slu))), r(e)) : r(void 0)
         })
     }
     static SendFloroRanchPlaySelectCardGroupRequest(e, o, t, r)
@@ -135,9 +135,9 @@ class FloroRanchController extends ActivityControllerBase_1.ActivityControllerBa
         var l = Protocol_1.Aki.Protocol.CRu.create();
         l.w6n = e;
         l.vru = o;
-        l.J7n = t, Net_1.Net.Call(18574, l; e =>
+        l.J7n = t, Net_1.Net.Call(23900, l; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27135), r(void 0)) : FloroRanchEntityActionSystem_1.FloroRanchEntityActionSystem.AddEntities(e.vdu).then(() =>
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22034), r(void 0)) : FloroRanchEntityActionSystem_1.FloroRanchEntityActionSystem.AddEntities(e.vdu).then(() =>
             {
                 r(e)
             }))
@@ -147,38 +147,38 @@ class FloroRanchController extends ActivityControllerBase_1.ActivityControllerBa
     {
         var r = Protocol_1.Aki.Protocol.W2u.create();
         r.w6n = e;
-        r.vru = o, Net_1.Net.Call(22564, r; e =>
+        r.vru = o, Net_1.Net.Call(26148, r; e =>
         {
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26012), t(!1)) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFloroRanchNextDayTaskRefresh, e.vlu), t(!0)) : t(!1)
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22564), t(!1)) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFloroRanchNextDayTaskRefresh, e.vlu), t(!0)) : t(!1)
         })
     }
     static SendFloroRanchEventChoiceRequest(e, o, t, r, l)
     {
-        var n = Protocol_1.Aki.Protocol.t9p.create();
+        var n = Protocol_1.Aki.Protocol.s9p.create();
         n.w6n = e;
         n.vru = o;
         n.w5n = t;
-        n.zru = r, Net_1.Net.Call(29420, n; e =>
+        n.zru = r, Net_1.Net.Call(18502, n; e =>
         {
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17721), l(void 0)) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFloroRanchNextDayTaskRefresh, e.vlu), l(e)) : l(void 0)
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27265), l(void 0)) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFloroRanchNextDayTaskRefresh, e.vlu), l(e)) : l(void 0)
         })
     }
     static SendFloroRanchPlayTributeRequest(e, o, t)
     {
         var r = Protocol_1.Aki.Protocol.oru.create();
         r.w6n = e;
-        r.vru = o, Net_1.Net.Call(20822, r; e =>
+        r.vru = o, Net_1.Net.Call(27659, r; e =>
         {
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17215), t(void 0)) : (ModelManager_1.ModelManager.FloroRanchGamePlayModel.OnTributeResult(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFloroRanchNextDayTaskRefresh, e.vlu), t(e)) : t(void 0)
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15114), t(void 0)) : (ModelManager_1.ModelManager.FloroRanchGamePlayModel.OnTributeResult(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFloroRanchNextDayTaskRefresh, e.vlu), t(e)) : t(void 0)
         })
     }
     static SendFloroRanchPlayUnlimitedModeRequest(e, o, t)
     {
         var r = Protocol_1.Aki.Protocol.sru.create();
         r.w6n = e;
-        r.vru = o, Net_1.Net.Call(18665, r; e =>
+        r.vru = o, Net_1.Net.Call(25302, r; e =>
         {
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25129), t?.(void 0)) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFloroRanchInsertTask, e.vlu); ModelManager_1.ModelManager.FloroRanchGamePlayModel.IsEndlessMode = !0; ModelManager_1.ModelManager.FloroRanchGamePlayModel.CurStage = e.tDu, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFloroRanchStageInfoRefresh), t?.(e)) : t?.(void 0)
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20820), t?.(void 0)) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFloroRanchInsertTask, e.vlu); ModelManager_1.ModelManager.FloroRanchGamePlayModel.IsEndlessMode = !0; ModelManager_1.ModelManager.FloroRanchGamePlayModel.CurStage = e.tDu, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFloroRanchStageInfoRefresh), t?.(e)) : t?.(void 0)
         })
     }
     static SendFloroRanchPlayRemoveUnitRequest(e, o, t, r)
@@ -186,9 +186,9 @@ class FloroRanchController extends ActivityControllerBase_1.ActivityControllerBa
         var l = Protocol_1.Aki.Protocol.rlu.create();
         l.w6n = e;
         l.vru = o;
-        l.Slu = t, Net_1.Net.Call(28935, l; e =>
+        l.Slu = t, Net_1.Net.Call(16850, l; e =>
         {
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17335), r(void 0)) : FloroRanchEntityActionSystem_1.FloroRanchEntityActionSystem.RemoveEntity(t).then(() =>
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26709), r(void 0)) : FloroRanchEntityActionSystem_1.FloroRanchEntityActionSystem.RemoveEntity(t).then(() =>
             {
                 ModelManager_1.ModelManager.FloroRanchGamePlayModel.OnCurrencyChange(Number(MathUtils_1.MathUtils.LongToBigInt(e.nlu)), Number(MathUtils_1.MathUtils.LongToBigInt(e.slu))), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFloroRanchInsertTask, e.vlu), r(e)
             }) : r(void 0)
@@ -198,9 +198,9 @@ class FloroRanchController extends ActivityControllerBase_1.ActivityControllerBa
     {
         var r = Protocol_1.Aki.Protocol.N4u.create();
         r.w6n = e;
-        r.vru = o, Net_1.Net.Call(24906, r; e =>
+        r.vru = o, Net_1.Net.Call(25071, r; e =>
         {
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21838), t(void 0)) : t(e) : t(void 0)
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18074), t(void 0)) : t(e) : t(void 0)
         })
     }
     static SendFloroRanchSettleRequest(e, t, o, r)
@@ -208,10 +208,10 @@ class FloroRanchController extends ActivityControllerBase_1.ActivityControllerBa
         var l = Protocol_1.Aki.Protocol.Qiu.create();
         l.w6n = e;
         l.vru = t;
-        l.eou = o, Net_1.Net.Call(20329, l; e =>
+        l.eou = o, Net_1.Net.Call(18385, l; e =>
         {
             var o;
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28583), r(void 0)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("FloroRanch", 71, "副本结算", ["isWin", e.ulu], ["subInstanceId", t]), r(e); o = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetCurrentActivityData(), e.ulu && o?.UpdateFloroRanchSubDungeonPass(t), o?.ClearUnFinishedSubDungeonId(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FloroRanchSettlement), ModelManager_1.ModelManager.FloroRanchGamePlayModel.GameEnd()) : r(void 0)
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25e3), r(void 0)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("FloroRanch", 72, "副本结算", ["isWin", e.ulu], ["subInstanceId", t]), r(e); o = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetCurrentActivityData(), e.ulu && o?.UpdateFloroRanchSubDungeonPass(t), o?.ClearUnFinishedSubDungeonId(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FloroRanchSettlement), ModelManager_1.ModelManager.FloroRanchGamePlayModel.GameEnd()) : r(void 0)
         })
     }
     static SendFloroRanchAbandonArchiveRequest(t, e, r)
@@ -219,36 +219,36 @@ class FloroRanchController extends ActivityControllerBase_1.ActivityControllerBa
         var o = Protocol_1.Aki.Protocol.Qiu.create();
         o.w6n = t;
         o.vru = e;
-        o.eou = !0, Net_1.Net.Call(20329, o; e =>
+        o.eou = !0, Net_1.Net.Call(18385, o; e =>
         {
             var o;
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28583), r(void 0)) : (o = ModelManager_1.ModelManager.FloroRanchModel.GetActivityDataType(t), ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(o)?.ClearUnFinishedSubDungeonId(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FloroRanchSettlement), r(e)) : r(void 0)
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25e3), r(void 0)) : (o = ModelManager_1.ModelManager.FloroRanchModel.GetActivityDataType(t), ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(o)?.ClearUnFinishedSubDungeonId(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FloroRanchSettlement), r(e)) : r(void 0)
         })
     }
     static async SendFloroRanchReStartRequest(e, o, t, r)
     {
         var l;
         n = Protocol_1.Aki.Protocol.Qiu.create();
-        n = (n.w6n = e; n.vru = o; n.eou = !0, await Net_1.Net.CallAsync(20329, n));
-        n ? n.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(n.Q4n, 28583) : (l = ModelManager_1.ModelManager.FloroRanchModel.GetActivityDataType(e); l = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(l), n.ulu && l.UpdateFloroRanchSubDungeonPass(o), l.ClearUnFinishedSubDungeonId(); this.SendFloroRanchStartPlayRequest(e, o, t, r), await TimerSystem_1.GameplayTimerSystem.Wait(1e3)) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "SendFloroRanchReStartRequest 失败")
+        n = (n.w6n = e; n.vru = o; n.eou = !0, await Net_1.Net.CallAsync(18385, n));
+        n ? n.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(n.Q4n, 25e3) : (l = ModelManager_1.ModelManager.FloroRanchModel.GetActivityDataType(e); l = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(l), n.ulu && l.UpdateFloroRanchSubDungeonPass(o), l.ClearUnFinishedSubDungeonId(); this.SendFloroRanchStartPlayRequest(e, o, t, r), await TimerSystem_1.GameplayTimerSystem.Wait(1e3)) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 59, "SendFloroRanchReStartRequest 失败")
     }
     static SendFloroRanchCloseTaskRequest(e, o, t, r)
     {
         var l = Protocol_1.Aki.Protocol.wCd.create();
         l.w6n = e;
         l.vru = o;
-        l.PCd = t, Net_1.Net.Call(27765, l; e =>
+        l.PCd = t, Net_1.Net.Call(26032, l; e =>
         {
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20186), r?.(void 0)) : r?.(e) : r?.(void 0)
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22264), r?.(void 0)) : r?.(e) : r?.(void 0)
         })
     }
     static SendFloroRanchOutRequest(e, o)
     {
-        var t = Protocol_1.Aki.Protocol.cw0.create();
+        var t = Protocol_1.Aki.Protocol.jw0.create();
         t.w6n = e;
-        t.vru = o, Net_1.Net.Call(25454, t; e =>
+        t.vru = o, Net_1.Net.Call(21813, t; e =>
         {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26793)
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15009)
         })
     }
     static RequestTaskReward(o)
@@ -256,9 +256,9 @@ class FloroRanchController extends ActivityControllerBase_1.ActivityControllerBa
         const t = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData();
         var e = new Protocol_1.Aki.Protocol.Niu;
         e.B6n = o;
-        e.w6n = t.Id, Net_1.Net.Call(19622, e; e =>
+        e.w6n = t.Id, Net_1.Net.Call(25173, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16205) : t.UpdateTaskRewardStatus(o))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17649) : t.UpdateTaskRewardStatus(o))
         })
     }
     static RequestMilestoneReward(o)
@@ -266,9 +266,9 @@ class FloroRanchController extends ActivityControllerBase_1.ActivityControllerBa
         const t = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData();
         var e = Protocol_1.Aki.Protocol.jiu.create();
         e.w6n = t.Id;
-        e.Iru = o, Net_1.Net.Call(17459, e; e =>
+        e.Iru = o, Net_1.Net.Call(21745, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22043), t.UpdateFloroRanchMilestoneDataList(o))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18496), t.UpdateFloroRanchMilestoneDataList(o))
         })
     }
     static RequestUnlockTechPoint(o, t)
@@ -276,18 +276,18 @@ class FloroRanchController extends ActivityControllerBase_1.ActivityControllerBa
         const r = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData();
         var e = Protocol_1.Aki.Protocol.Giu.create();
         e.w6n = r.Id;
-        e.Eru = o, Net_1.Net.Call(28814, e; e =>
+        e.Eru = o, Net_1.Net.Call(26608, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20620) : (r.UpdateFloroRanchTechnologyData(o), t(e)))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17845) : (r.UpdateFloroRanchTechnologyData(o), t(e)))
         })
     }
     static RequestComicRead()
     {
         const o = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData();
         var e;
-        o.GetIsReadComic() || ((e = new Protocol_1.Aki.Protocol.jZu).w6n = o.Id, Net_1.Net.Call(17848, e; e =>
+        o.GetIsReadComic() || ((e = new Protocol_1.Aki.Protocol.jZu).w6n = o.Id, Net_1.Net.Call(18830, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15937) : o.ReadComic())
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17037) : o.ReadComic())
         }))
     }
     static RequestSubDungeonRead(o)
@@ -295,9 +295,9 @@ class FloroRanchController extends ActivityControllerBase_1.ActivityControllerBa
         const t = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData();
         var e = new Protocol_1.Aki.Protocol.NZu;
         e.w6n = t.Id;
-        e.vru = o, Net_1.Net.Call(15055, e; e =>
+        e.vru = o, Net_1.Net.Call(20580, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23382) : (t.UpdateFloroRanchSubDungeonRedDot([o]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t.Id)))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29430) : (t.UpdateFloroRanchSubDungeonRedDot([o]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, t.Id)))
         })
     }
 }(exports.FloroRanchController = FloroRanchController).bnu = e =>
@@ -333,7 +333,7 @@ class FloroRanchController extends ActivityControllerBase_1.ActivityControllerBa
 };
 FloroRanchController.MVu = e =>
 {};
-FloroRanchController.CK0 = e =>
+FloroRanchController.nQ0 = e =>
 {
     var o;
     ModelManager_1.ModelManager.FloroRanchGamePlayModel.IsInGamePlay ? ((o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(537)).FunctionMap.set(1, () =>

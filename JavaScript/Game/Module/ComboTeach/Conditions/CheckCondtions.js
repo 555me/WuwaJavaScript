@@ -332,7 +332,7 @@ class CheckKeyInputCondition extends BaseCheckCondition
     CheckFail(t, e)
     {
         var i;
-        return !(!this.ParamsArray || !e || 2 === e.ActionType || ((i = ComboTeachingDefine_1.inputActionMap.get(e.ActionKey)) ? this.ParamsArray[0] !== i : (Log_1.Log.CheckError() && Log_1.Log.Error("ComboTeaching", 77, "未找到按键条件", ["ActionKey", e.ActionKey]), 1)))
+        return !(!this.ParamsArray || !e || 2 === e.ActionType || ((i = ComboTeachingDefine_1.inputActionMap.get(e.ActionKey)) ? this.ParamsArray[0] !== i : (Log_1.Log.CheckError() && Log_1.Log.Error("ComboTeaching", 78, "未找到按键条件", ["ActionKey", e.ActionKey]), 1)))
     }
     CheckSuccess(t, e)
     {
@@ -343,7 +343,7 @@ class CheckKeyInputCondition extends BaseCheckCondition
         }
         else if (0 !== e.ActionType) return !1;
         var i = ComboTeachingDefine_1.inputActionMap.get(e.ActionKey);
-        return i ? i === t.ActionInfo : (Log_1.Log.CheckError() && Log_1.Log.Error("ComboTeaching", 77, "未找到按键条件", ["ActionKey", e.ActionKey]), !1)
+        return i ? i === t.ActionInfo : (Log_1.Log.CheckError() && Log_1.Log.Error("ComboTeaching", 78, "未找到按键条件", ["ActionKey", e.ActionKey]), !1)
     }
 }
 exports.CheckKeyInputCondition = CheckKeyInputCondition;
@@ -359,12 +359,12 @@ class CheckKeyHoldingCondition extends BaseCheckCondition
     CheckFail(t, e)
     {
         var i;
-        return !(!this.ParamsArray || !e) && ((i = ComboTeachingDefine_1.inputActionMap.get(e.ActionKey)) ? 2 === Number(this.ParamsArray[1]) && this.ParamsArray[0] === i && Number(this.ParamsArray[2]) <= e.HoldTime : (Log_1.Log.CheckError() && Log_1.Log.Error("ComboTeaching", 77, "未找到按键条件", ["ActionKey", e.ActionKey]), !1))
+        return !(!this.ParamsArray || !e) && ((i = ComboTeachingDefine_1.inputActionMap.get(e.ActionKey)) ? 2 === Number(this.ParamsArray[1]) && this.ParamsArray[0] === i && Number(this.ParamsArray[2]) <= e.HoldTime : (Log_1.Log.CheckError() && Log_1.Log.Error("ComboTeaching", 78, "未找到按键条件", ["ActionKey", e.ActionKey]), !1))
     }
     CheckSuccess(t, e)
     {
         var i;
-        return !!e && ((i = ComboTeachingDefine_1.inputActionMap.get(e.ActionKey)) ? i === t.ActionInfo && t.HoldTotalTime <= e.HoldTime : (Log_1.Log.CheckError() && Log_1.Log.Error("ComboTeaching", 77, "未找到按键条件", ["ActionKey", e.ActionKey]), !1))
+        return !!e && ((i = ComboTeachingDefine_1.inputActionMap.get(e.ActionKey)) ? i === t.ActionInfo && t.HoldTotalTime <= e.HoldTime : (Log_1.Log.CheckError() && Log_1.Log.Error("ComboTeaching", 78, "未找到按键条件", ["ActionKey", e.ActionKey]), !1))
     }
 }
 exports.CheckKeyHoldingCondition = CheckKeyHoldingCondition;

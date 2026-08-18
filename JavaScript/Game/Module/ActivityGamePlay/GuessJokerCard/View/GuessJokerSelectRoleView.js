@@ -167,7 +167,7 @@ this.j5c]]
     }
     f3f()
     {
-        this.z$f && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, "【action】Push Camera：" + this.z$f), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(this.z$f, !0, !0, "1001"))
+        this.z$f && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 79, "【action】Push Camera：" + this.z$f), UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByHandleName(this.z$f, !0, !0, "1001"))
     }
     Q8i(e)
     {

@@ -24,9 +24,9 @@ let BaseGravityComponent = class BaseGravityComponent extends EntityComponent_1.
     constructor()
     {
         super(...arguments);
-        this.Cav = new Map;
-        this.pav = Vector_1.Vector.Create(0, 0, -1);
-        this.vav = void 0;
+        this.jhv = new Map;
+        this.$hv = Vector_1.Vector.Create(0, 0, -1);
+        this.Whv = void 0;
         this.MoveComp = void 0
     }
     OnStart()
@@ -37,7 +37,7 @@ let BaseGravityComponent = class BaseGravityComponent extends EntityComponent_1.
     }
     OnEnd()
     {
-        return this.Cav.clear(), !(this.vav = void 0)
+        return this.jhv.clear(), !(this.Whv = void 0)
     }
     InitGravityDirect()
     {
@@ -46,56 +46,56 @@ let BaseGravityComponent = class BaseGravityComponent extends EntityComponent_1.
     }
     SetDefaultGravityDirect(t)
     {
-        this.pav.Set(t.X, t.Y, t.Z), void 0 === this.vav && this.ApplyGravityToMoveComp(this.pav)
+        this.$hv.Set(t.X, t.Y, t.Z), void 0 === this.Whv && this.ApplyGravityToMoveComp(this.$hv, !0, -1, !0)
     }
     SetGravityByPriority(t, e; i = !0; r = -1; o = !1)
     {
-        let s = this.Cav.get(t);
+        let s = this.jhv.get(t);
         s || (s = {
             Active: !1,
             Direction: Vector_1.Vector.Create()
-        }; this.Cav.set(t, s)), s.Direction.Set(e.X, e.Y, e.Z);
+        }; this.jhv.set(t, s)), s.Direction.Set(e.X, e.Y, e.Z);
         s.Active = !0;
-        this.yav(i, r, o)
+        this.Khv(i, r, o)
     }
     StopGravityByPriority(t; e = !0; i = -1; r = !1)
     {
-        t = this.Cav.get(t);
-        t && t.Active && (t.Active = !1; this.yav(e, i, r))
+        t = this.jhv.get(t);
+        t && t.Active && (t.Active = !1; this.Khv(e, i, r))
     }
     GetDefaultGravityDirect()
     {
-        return this.pav
+        return this.$hv
     }
     GetActiveGravityDirect()
     {
-        if (void 0 !== this.vav)
+        if (void 0 !== this.Whv)
         {
-            var t = this.Cav.get(this.vav);
+            var t = this.jhv.get(this.Whv);
             if (t?.Active) return t.Direction
         }
-        return this.pav
+        return this.$hv
     }
     GetActivePriority()
     {
-        return this.vav
+        return this.Whv
     }
     IsPriorityActive(t)
     {
-        return this.Cav.get(t)?.Active ?? !1
+        return this.jhv.get(t)?.Active ?? !1
     }
-    yav(t, e, i)
+    Khv(t, e, i)
     {
         let r = void 0;
-        for (var [o, s] of this.Cav) s.Active && (void 0 === r || o > r) && (r = o);
+        for (var [o, s] of this.jhv) s.Active && (void 0 === r || o > r) && (r = o);
         var n;
-        void 0 !== (this.vav = r) ? (n = this.Cav.get(r); this.ApplyGravityToMoveComp(n.Direction, t, e, i)) : this.ApplyGravityToMoveComp(this.pav, t, e, i)
+        void 0 !== (this.Whv = r) ? (n = this.jhv.get(r); this.ApplyGravityToMoveComp(n.Direction, t, e, i)) : this.ApplyGravityToMoveComp(this.$hv, t, e, i)
     }
     ApplyGravityToMoveComp(t; e = !0; i = -1; r = !1)
     {
-        this.MoveComp && (r || this.Rgv() ? this.MoveComp.SetGravityDirectWithoutRotateByNumber(t.X, t.Y, t.Z) : this.MoveComp.SetGravityDirectByNumber(t.X, t.Y, t.Z, e, i))
+        this.MoveComp && (r || this.eyv() ? this.MoveComp.SetGravityDirectWithoutRotateByNumber(t.X, t.Y, t.Z) : this.MoveComp.SetGravityDirectByNumber(t.X, t.Y, t.Z, e, i))
     }
-    Rgv()
+    eyv()
     {
         var t = this.Entity.GetComponent(222);
         if (t)

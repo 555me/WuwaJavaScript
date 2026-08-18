@@ -93,7 +93,7 @@ class DangoMonopolyMainView extends DangoMonopolyViewBase_1.DangoMonopolyViewBas
         };
         this.xVc = () =>
         {
-            this.CheckActivityClose() || (this.ActivityData?.IsExistGridReward() ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "OnClickBtnUseDice - 格子奖励未领取") : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "RollDice=>点击掷骰子", ["棋盘初始化状态";
+            this.CheckActivityClose() || (this.ActivityData?.IsExistGridReward() ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "OnClickBtnUseDice - 格子奖励未领取") : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "RollDice=>点击掷骰子", ["棋盘初始化状态";
 this.ActivityData.IsBoardEntityInit]); this.ActivityData.RequestUseDice() || (this.ActivityData.IsRunningBoardLock() ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(DangoMonopolyDefine_1.dangoMonopolyTextKey.DangoMonopolyBoardLock) : this.PVc())))
         };
         this.gDo = () =>
@@ -111,7 +111,7 @@ this.ActivityData.IsBoardEntityInit]); this.ActivityData.RequestUseDice() || (th
         };
         this.ut1 = () =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "MoveDango=>团子移动开始");
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "MoveDango=>团子移动开始");
             this.UpdateSpeed();
             this.UpdateDiceUseState();
             this.ResetAngleOfView();
@@ -151,7 +151,7 @@ this.WR1]]
     }
     Es_()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69; this.constructor.name, ["DataParam";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70; this.constructor.name, ["DataParam";
 this.OpenParam])
     }
     async OnBeforeStartAsync()
@@ -344,7 +344,7 @@ this.OpenParam])
     async MoveDangoOneStepAsync(t = !1)
     {
         if (this.ActivityData.CurrentBoardData?.IsMoveToTarget()) return this.CheckActivityClose() ? void 0 : (await this.ActivityData.MoveDangoEnd(), await this.DangoMonopolyMoveEnd(), void await this.UpdateDangoPosition());
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "MoveDango=>团子移动一步");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "MoveDango=>团子移动一步");
         this.DangoPosition?.SetActive(!1);
         const i = this.ActivityData.GetMoveDangoId();
         var e = this.ActivityData.RunningGridData?.Id ?? 0;
@@ -363,7 +363,7 @@ this.OpenParam])
     {
         var t;
         i = this.ActivityData.RunningGridData;
-        i && (i.IsExistDango() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "MoveDango=>团子移动触发特性"); t = new CustomPromise_1.CustomPromise, UiManager_1.UiManager.OpenView("DangoMonopolyBuffActiveView",
+        i && (i.IsExistDango() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "MoveDango=>团子移动触发特性"); t = new CustomPromise_1.CustomPromise, UiManager_1.UiManager.OpenView("DangoMonopolyBuffActiveView",
         {
             BoardId: this.ShowBoardData?.Id ?? 0,
             GridData: i,
@@ -389,7 +389,7 @@ this.OpenParam])
     }
     async DangoMonopolyMoveEnd()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "MoveDango=>团子移动结束");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "MoveDango=>团子移动结束");
         this.SetMoveDangoUiState(!0);
         this.ActivityData.ResetSpeed();
         this.UpdateData(), await this.AwaitRewardShowClose();
@@ -404,7 +404,7 @@ this.OpenParam])
     }
     async CheckEnterNextRound()
     {
-        await this.ActivityData.CheckEnterNextRound() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "Board=>进入下一轮"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DangoMonopolyViewShowProcessStartOrEnd, !0); this.UpdateShowBoardData(this.ActivityData.CurrentBoardData); this.UpdateData(), await this.ResultClosePromise?.Promise, await this.CheckWelcome(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DangoMonopolyViewShowProcessStartOrEnd, !1))
+        await this.ActivityData.CheckEnterNextRound() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "Board=>进入下一轮"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DangoMonopolyViewShowProcessStartOrEnd, !0); this.UpdateShowBoardData(this.ActivityData.CurrentBoardData); this.UpdateData(), await this.ResultClosePromise?.Promise, await this.CheckWelcome(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DangoMonopolyViewShowProcessStartOrEnd, !1))
     }
     async AwaitRewardShowClose()
     {

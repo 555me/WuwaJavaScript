@@ -31,7 +31,7 @@ class Spring25ProtocolContext extends ActivityData_1.ActivityBaseData
     }
     PhraseEx(t)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Spring25", 64, "解析春节活动数据", ["ActivityData", t]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Spring25", 65, "解析春节活动数据", ["ActivityData", t]);
         t = t.QS_;
         t && (this.ZVa(t), UiManager_1.UiManager.IsViewShow("Spring25DialogueView") || UiManager_1.UiManager.IsViewShow("Spring25EnvelopeView") || this.i5l.ResetCurrentSignId(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.Spring25ActivityParseDone), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id))
     }
@@ -113,7 +113,7 @@ class Spring25ProtocolContext extends ActivityData_1.ActivityBaseData
         for (const e of t.LM_) this.QGl.set(e.s5n, e);
         this.KGl.clear();
         for (const i of t.RM_) this.KGl.add(i);
-        this.IsSkinRewarded = t.AM_, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Spring25", 64, "解析春节活动数据的结果", ["TaskCacheInternal";
+        this.IsSkinRewarded = t.AM_, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Spring25", 65, "解析春节活动数据的结果", ["TaskCacheInternal";
 this.QGl], ["InvitedRoleSetInternal";
 this.KGl], ["IsSkinRewarded";
 this.IsSkinRewarded], ["CanInvite";
@@ -121,7 +121,7 @@ this.CanInvite])
     }
     SyncTaskStateByTaskId(t)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Spring25", 64, "同步邀请角色奖励", ["rewarded id", t]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Spring25", 65, "同步邀请角色奖励", ["rewarded id", t]);
         t = this.TaskCache.get(t);
         void 0 !== t && (t.lMs++; t.H6n = Proto_ActivityTaskState.Proto_ActivityTaskTaken)
     }

@@ -50,7 +50,7 @@ class RoleDevPhantomSuitItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         var e = [];
         i = new RoleDevPhantomFetterGroupData_1.RoleDevPhantomFetterGroupData;
-        i.InitByFetterGroup(t.SuitId; this.ko_), e.push(i);
+        i.InitByFetterGroup(t.SuitId; this.ko_, t.RecommendGroupIds), e.push(i);
         for (const r of t.DungeonIdList)
         {
             var o = new RoleDevPhantomDungeonData_1.RoleDevPhantomDungeonData;

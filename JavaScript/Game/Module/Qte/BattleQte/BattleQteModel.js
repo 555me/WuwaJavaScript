@@ -55,7 +55,7 @@ class BattleQteModel extends ModelBase_1.ModelBase
     {
         this.ilc || (this.ilc = ResourceSystem_1.ResourceSystem.GetLoadedAsset(DT_BATTLE_QTE_PATH, UE.DataTable));
         var t = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.ilc, e.toString());
-        return t || Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 67, "找不到战斗QTE配置", ["BattleQteId", e]), t
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("CommonQte", 68, "找不到战斗QTE配置", ["BattleQteId", e]), t
     }
     SetCurrentBattleQte(e)
     {

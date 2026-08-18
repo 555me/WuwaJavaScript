@@ -45,11 +45,11 @@ class SubLevelController extends ControllerWithAssistantBase_1.ControllerWithAss
     }
     static OnRegisterNetEvent()
     {
-        super.OnRegisterNetEvent(), Net_1.Net.Register(17238, SubLevelController.b0r), Net_1.Net.Register(15180, SubLevelController.q0r)
+        super.OnRegisterNetEvent(), Net_1.Net.Register(22134, SubLevelController.b0r), Net_1.Net.Register(28678, SubLevelController.q0r)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(17238), Net_1.Net.UnRegister(15180), super.OnUnRegisterNetEvent()
+        Net_1.Net.UnRegister(22134), Net_1.Net.UnRegister(28678), super.OnUnRegisterNetEvent()
     }
     static RegisterAssistant()
     {
@@ -127,7 +127,7 @@ class SubLevelController extends ControllerWithAssistantBase_1.ControllerWithAss
             {
                 Mode: 0,
                 Context: "[SubLevelController.ChangeSubLevelInternal]"
-            }), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 29, "SubLevelController.切换子关卡:等待之前的子关卡列表卸载(开始)"), await ControllerHolder_1.ControllerHolder.SubLevelController.WaitSubLevelsUnLoad(), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 29, "SubLevelController.切换子关卡:等待之前的子关卡列表卸载(结束)"), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 29, "SubLevelController.切换子关卡:等待之前的子关卡列表加载(开始)"), await ControllerHolder_1.ControllerHolder.SubLevelController.WaitSubLevelsLoad(), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 29, "SubLevelController.切换子关卡:等待之前的子关卡列表加载(结束)"), e?.length)
+            }), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 30, "SubLevelController.切换子关卡:等待之前的子关卡列表卸载(开始)"), await ControllerHolder_1.ControllerHolder.SubLevelController.WaitSubLevelsUnLoad(), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 30, "SubLevelController.切换子关卡:等待之前的子关卡列表卸载(结束)"), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 30, "SubLevelController.切换子关卡:等待之前的子关卡列表加载(开始)"), await ControllerHolder_1.ControllerHolder.SubLevelController.WaitSubLevelsLoad(), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 30, "SubLevelController.切换子关卡:等待之前的子关卡列表加载(结束)"), e?.length)
         {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 3, "SubLevelController.切换子关卡:卸载子关卡列表(开始)");
             for (const v of e) ModelManager_1.ModelManager.SubLevelModel.RemoveSubLevel(v);
@@ -143,11 +143,11 @@ class SubLevelController extends ControllerWithAssistantBase_1.ControllerWithAss
     static async PreloadSubLevel(e)
     {
         var o = ModelManager_1.ModelManager.SubLevelModel;
-        if (!ModelManager_1.ModelManager.GameModeModel.WorldDone) return Log_1.Log.CheckError() && Log_1.Log.Error("GameMode", 29, "SubLevelController.预加载子关卡:WorldDone为false,预加载子关卡失败"), !1;
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 29, "SubLevelController.预加载子关卡:(开始)", ["加载的子关卡", e?.join()]);
+        if (!ModelManager_1.ModelManager.GameModeModel.WorldDone) return Log_1.Log.CheckError() && Log_1.Log.Error("GameMode", 30, "SubLevelController.预加载子关卡:WorldDone为false,预加载子关卡失败"), !1;
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 30, "SubLevelController.预加载子关卡:(开始)", ["加载的子关卡", e?.join()]);
         var r = new Array;
         for (const l of e) o.GetPreloadOrLoadedSubLevel(l) || r.push(l);
-        return r?.length && await SubLevelController.yW_(r), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 29, "SubLevelController.预加载子关卡:(完成)"), !0
+        return r?.length && await SubLevelController.yW_(r), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 30, "SubLevelController.预加载子关卡:(完成)"), !0
     }
     static async yW_(e)
     {
@@ -210,8 +210,8 @@ class SubLevelController extends ControllerWithAssistantBase_1.ControllerWithAss
         {
             var r, l;
             a = new Array;
-            for ([, r] of e) 1 === r.LoadState && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 18, "SubLevelController.切换子关卡:等待之前的预加载的关卡", ["path", r.Path]), a.push(r.LoadPromise.Promise));
-            for ([, l] of o) 1 === l.LoadState && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 18, "SubLevelController.切换子关卡:等待之前的加载的关卡", ["path", l.Path]), a.push(l.LoadPromise.Promise));
+            for ([, r] of e) 1 === r.LoadState && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 19, "SubLevelController.切换子关卡:等待之前的预加载的关卡", ["path", r.Path]), a.push(r.LoadPromise.Promise));
+            for ([, l] of o) 1 === l.LoadState && (Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 19, "SubLevelController.切换子关卡:等待之前的加载的关卡", ["path", l.Path]), a.push(l.LoadPromise.Promise));
             a.length && await Promise.all(a)
         }
         return !0
@@ -248,7 +248,7 @@ class SubLevelController extends ControllerWithAssistantBase_1.ControllerWithAss
         a = FNameUtil_1.FNameUtil.GetDynamicFName(t.Path), void(t.UnLoadLinkId = GlobalData_1.GlobalData.GameInstance.场景加载通知器.UnloadStreamLevel(a, !0));
         t ? t.OnLevelLoad(r).then(() =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 18, "SubLevelController:子关卡加载完成", ["Level", o], ["LinkId", e], ["LevelStreaming", r?.IsValid()])
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("GameMode", 19, "SubLevelController:子关卡加载完成", ["Level", o], ["LinkId", e], ["LevelStreaming", r?.IsValid()])
         }) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("GameMode", 3, "SubLevelController:加载的子关卡不存在", ["LinkId", e], ["Level", o], ["LevelStreaming", r?.IsValid()])
     }
     static OnUnLoadSubLevel(e, o)
@@ -308,7 +308,7 @@ SubLevelController.b0r = e =>
     for (const s of e.FDs) i.includes(s) || L.push(s);
     SubLevelController.ChangeSubLevel(n, L, 0, o, r; e =>
     {
-        e || Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 39, "SubLevelController 加载子关卡失败", ["unloads", n], ["newLoads", L]), ModelManager_1.ModelManager.AutoRunModel?.IsInAfterRunningState() && ModelManager_1.ModelManager.AutoRunModel.StopAutoRunAndClearInfo()
+        e || Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 40, "SubLevelController 加载子关卡失败", ["unloads", n], ["newLoads", L]), ModelManager_1.ModelManager.AutoRunModel?.IsInAfterRunningState() && ModelManager_1.ModelManager.AutoRunModel.StopAutoRunAndClearInfo()
     })
 };
 SubLevelController.q0r = e =>

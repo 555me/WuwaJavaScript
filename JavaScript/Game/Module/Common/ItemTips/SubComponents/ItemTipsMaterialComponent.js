@@ -38,34 +38,34 @@ class TipsMaterialComponent extends ItemTipsBaseSubComponent_1.TipsBaseSubCompon
         var t = () =>
         {
             var i = this.Pe;
-            t = (this.aQp(i), ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(i.ConfigId));
-            e = this.hQp(t?.ItemType);
-            this.lQp(i, t?.ItemType, e);
-            this._Qp(i)
+            t = (this.fQp(i), ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(i.ConfigId));
+            e = this.CQp(t?.ItemType);
+            this.pQp(i, t?.ItemType, e);
+            this.vQp(i)
         };
         this.Pe = i, ModelManager_1.ModelManager.ItemTipsModel.SetCurrentItemTipsData(i);
         this.InAsyncLoading() ? this.OperationMap.set("Refresh", t) : t()
     }
-    aQp(i)
+    fQp(i)
     {
         var t = !StringUtils_1.StringUtils.IsEmpty(i.MaterialType);
         t = (t && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.MaterialType); this.GetText(0).SetUIActive(t); this.GetSprite(1).SetUIActive(void 0 !== i.FunctionSpritePath), i.FunctionSpritePath && this.SetSpriteByPath(i.FunctionSpritePath; this.GetSprite(1), !1), !StringUtils_1.StringUtils.IsEmpty(i.TxtEffect));
-        t = (t && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), i.TxtEffect, ...i.TxtEffectArgs); this.GetText(4).SetUIActive(t), !StringUtils_1.StringUtils.IsEmpty(i.TxtDescription));
+        t = (t && (i.EffectAutoLocalText ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), i.TxtEffect, ...i.TxtEffectArgs) : this.GetText(4)?.SetText(i.TxtEffect)); this.GetText(4).SetUIActive(t), !StringUtils_1.StringUtils.IsEmpty(i.TxtDescription));
         t && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), i.TxtDescription), i.ExTxtDescription ? (this.GetText(13)?.SetText(i.ExTxtDescription); this.GetText(13)?.SetUIActive(!0)) : this.GetText(13)?.SetUIActive(!1);
         this.GetText(5).SetUIActive(t);
         this.xxt(i.LimitTimeTxt)
     }
-    hQp(i)
+    CQp(i)
     {
         let t = !1;
         return t = void 0 !== i && !1 === ConfigManager_1.ConfigManager.InventoryConfig.GetItemTypeConfig(i)?.ShowStock ? !0 : t
     }
-    lQp(i, t, e)
+    pQp(i, t, e)
     {
         this.SetPanelNumVisible(!e);
         this.Pxt(this.GetWayDataList(i, t)), e || (t = i.Num; this.GetText(3).SetText(t.toString()); this.GetText(3).useChangeColor = 0 === t)
     }
-    _Qp(i)
+    vQp(i)
     {
         var t = ModelManager_1.ModelManager.RoleDevelopModel;
         e = void 0 !== t && 0 !== t.DevTargetRoleId && t.IsDevelopRoleNeedItem(i.ConfigId);
@@ -81,10 +81,10 @@ class TipsMaterialComponent extends ItemTipsBaseSubComponent_1.TipsBaseSubCompon
     }
     Pxt(i)
     {
-        var t = this.n1v(i);
+        var t = this.Ldv(i);
         this.GetItem(6).SetUIActive(t), i && this.Axt.Refresh(i)
     }
-    n1v(i)
+    Ldv(i)
     {
         return 0 < i.length && !ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance()
     }

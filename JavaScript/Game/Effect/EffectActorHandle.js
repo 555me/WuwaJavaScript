@@ -109,7 +109,7 @@ class EffectActorHandle
     }
     get $Ce()
     {
-        if (this.VCe) return this.VCe.Parent?.IsValid() || (this.VCe = void 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 36, "AttachAction parent is inValid", ["path";
+        if (this.VCe) return this.VCe.Parent?.IsValid() || (this.VCe = void 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 37, "AttachAction parent is inValid", ["path";
 this.n8]));
         this.VCe
     }
@@ -148,12 +148,12 @@ this.n8]));
     K2_AttachToActor(t, i, s, h, o, e)
     {
         var r, n, c;
-        this.ege?.IsValid() ? this.ege.K2_AttachToActor(t, i, s, h, o, e) : t ? (r = UE.KuroEffectLibrary.GetActorDefaultAttachComponent(t))?.IsValid() ? (n = new EffectActor_K2_AttachToActor; c = this.VCe; n.ParentActor = t; n.Parent = r; n.SocketName = i; n.LocationRule = s; n.RotationRule = h; n.ScaleRule = o; n.WeldSimulatedBodies = e; this.VCe = n; this.VCe.InitRelativeTransform(c; this.Transform); this.JCe()) : Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 36, "EffectActor_K2_AttachToActor attachComponent is null") : Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 36, "EffectActor_K2_AttachToActor parent is null")
+        this.ege?.IsValid() ? this.ege.K2_AttachToActor(t, i, s, h, o, e) : t ? (r = UE.KuroEffectLibrary.GetActorDefaultAttachComponent(t))?.IsValid() ? (n = new EffectActor_K2_AttachToActor; c = this.VCe; n.ParentActor = t; n.Parent = r; n.SocketName = i; n.LocationRule = s; n.RotationRule = h; n.ScaleRule = o; n.WeldSimulatedBodies = e; this.VCe = n; this.VCe.InitRelativeTransform(c; this.Transform); this.JCe()) : Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 37, "EffectActor_K2_AttachToActor attachComponent is null") : Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 37, "EffectActor_K2_AttachToActor parent is null")
     }
     K2_AttachToComponent(t, i, s, h, o, e)
     {
         var r, n;
-        this.ege?.IsValid() ? this.ege.K2_AttachToComponent(t, i, s, h, o, e) : t?.IsValid ? (r = new EffectActor_K2_AttachToComponent; n = this.VCe; r.Parent = t; r.SocketName = i; r.LocationRule = s; r.RotationRule = h; r.ScaleRule = o; r.WeldSimulatedBodies = e; this.VCe = r; this.VCe.InitRelativeTransform(n; this.Transform); this.JCe()) : Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 36, "EffectActor_K2_AttachToComponent parent is null")
+        this.ege?.IsValid() ? this.ege.K2_AttachToComponent(t, i, s, h, o, e) : t?.IsValid ? (r = new EffectActor_K2_AttachToComponent; n = this.VCe; r.Parent = t; r.SocketName = i; r.LocationRule = s; r.RotationRule = h; r.ScaleRule = o; r.WeldSimulatedBodies = e; this.VCe = r; this.VCe.InitRelativeTransform(n; this.Transform); this.JCe()) : Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 37, "EffectActor_K2_AttachToComponent parent is null")
     }
     YCe()
     {
@@ -193,7 +193,7 @@ this.n8]));
     }
     K2_SetActorLocation(t, i, s, h)
     {
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 38, "函数不允许再被调用!,请使用 D_ 版本。"), !1
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 39, "函数不允许再被调用!,请使用 D_ 版本。"), !1
     }
     D_K2_SetActorLocation(t, i, s, h)
     {
@@ -213,7 +213,7 @@ this.n8]));
     }
     K2_SetActorLocationAndRotation(t, i, s, h, o)
     {
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 38, "函数不允许再被调用!,请使用 D_ 版本。"), !1
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 39, "函数不允许再被调用!,请使用 D_ 版本。"), !1
     }
     D_K2_SetActorLocationAndRotation(t, i, s, h, o)
     {
@@ -221,7 +221,7 @@ this.n8]));
     }
     K2_AddActorWorldOffset(t, i, s, h)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 38, "函数不允许再被调用!,请使用 D_ 版本。")
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 39, "函数不允许再被调用!,请使用 D_ 版本。")
     }
     D_K2_AddActorWorldOffset(t, i, s, h)
     {
@@ -229,7 +229,7 @@ this.n8]));
     }
     K2_SetActorTransform(t, i, s, h)
     {
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 38, "函数不允许再被调用!,请使用 D_ 版本。"), !1
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 39, "函数不允许再被调用!,请使用 D_ 版本。"), !1
     }
     D_K2_SetActorTransform(t, i, s, h)
     {

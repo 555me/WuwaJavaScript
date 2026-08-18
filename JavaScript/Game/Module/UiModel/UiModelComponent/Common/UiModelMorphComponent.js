@@ -55,8 +55,8 @@ let UiModelMorphComponent = class UiModelMorphComponent extends UiModelComponent
     SetMorphType(e)
     {
         var o;
-        return this.IsEnableMorphInternal ? this.MorphType === e ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiModelMorph", 78, "当前形态与目标形态相同", ["morphType", e], ["this.MorphType";
-this.MorphType]), !1) : (this.MorphType = e, !!this.MorphDataMap && ((o = this.MorphDataMap?.get(e)) ? (this.UiModelActorComponent?.ChangeMesh(o.MainSkeletalMesh, o.AnimClass, o.ChildSkeletalMesh, o.DecorationParamList), EventSystem_1.EventSystem.EmitWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelSetMorphTypeComplete), !0) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiModelMorph", 78, "[UiModelMorphComponent]初始化获取morphData有误", ["MorphType", e]), !1))) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiModelMorph", 78, "该角色不支持多形态", ["roleId";
+        return this.IsEnableMorphInternal ? this.MorphType === e ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiModelMorph", 79, "当前形态与目标形态相同", ["morphType", e], ["this.MorphType";
+this.MorphType]), !1) : (this.MorphType = e, !!this.MorphDataMap && ((o = this.MorphDataMap?.get(e)) ? (this.UiModelActorComponent?.ChangeMesh(o.MainSkeletalMesh, o.AnimClass, o.ChildSkeletalMesh, o.DecorationParamList), EventSystem_1.EventSystem.EmitWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelSetMorphTypeComplete), !0) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiModelMorph", 79, "[UiModelMorphComponent]初始化获取morphData有误", ["MorphType", e]), !1))) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiModelMorph", 79, "该角色不支持多形态", ["roleId";
 this.UiModelDataComponent.ModelConfigId]), !1)
     }
     GetCurrentMorphData()
@@ -83,8 +83,8 @@ this.UiModelDataComponent.ModelConfigId]), !1)
                     h = t.ChildMeshPathList;
                     n = t.DecorationMeshConfigArray;
                     l = ResourceSystem_1.ResourceSystem.GetLoadedAsset(s, UE.SkeletalMesh);
-                    s = (l || Log_1.Log.CheckError() && Log_1.Log.Error("UiModelMorph", 78, "[UiRoleMorphComponent]获取mainMesh失败", ["MainMeshPath", s]), ResourceSystem_1.ResourceSystem.GetLoadedAsset(r, UE.Class));
-                    s || Log_1.Log.CheckError() && Log_1.Log.Error("UiModelMorph", 78, "[UiRoleMorphComponent]获取animClass失败", ["AnimClassPath", r]);
+                    s = (l || Log_1.Log.CheckError() && Log_1.Log.Error("UiModelMorph", 79, "[UiRoleMorphComponent]获取mainMesh失败", ["MainMeshPath", s]), ResourceSystem_1.ResourceSystem.GetLoadedAsset(r, UE.Class));
+                    s || Log_1.Log.CheckError() && Log_1.Log.Error("UiModelMorph", 79, "[UiRoleMorphComponent]获取animClass失败", ["AnimClassPath", r]);
                     let e = void 0;
                     if (h)
                     {
@@ -92,7 +92,7 @@ this.UiModelDataComponent.ModelConfigId]), !1)
                         for (const p of h)
                         {
                             var M = ResourceSystem_1.ResourceSystem.GetLoadedAsset(p, UE.SkeletalMesh);
-                            M ? e.push(M) : Log_1.Log.CheckError() && Log_1.Log.Error("UiModelMorph", 78, "[UiRoleMorphComponent]获取childMesh失败", ["ChildMeshPath", p])
+                            M ? e.push(M) : Log_1.Log.CheckError() && Log_1.Log.Error("UiModelMorph", 79, "[UiRoleMorphComponent]获取childMesh失败", ["ChildMeshPath", p])
                         }
                     }
                     r = {
@@ -132,7 +132,7 @@ this.UiModelDataComponent.ModelConfigId]), !1)
                     SocketName: s.SocketName,
                     Transform: s.Transform,
                     SkeletalMesh: h
-                }, i.push(s)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiModelMorph", 58, "[UiRoleMorphComponent]获取decorationMesh失败", ["DecorationMeshPath", r])
+                }, i.push(s)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiModelMorph", 59, "[UiRoleMorphComponent]获取decorationMesh失败", ["DecorationMeshPath", r])
             }
         return i
     }

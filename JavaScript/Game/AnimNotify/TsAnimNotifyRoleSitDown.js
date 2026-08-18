@@ -3,18 +3,25 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const TsAnimNotifyBase_1 = require("./TsAnimNotifyBase");
-TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
+const TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
+TsAnimNotifyBase_1 = require("./TsAnimNotifyBase");
 class TsAnimNotifyRoleSitDown extends TsAnimNotifyBase_1.default
 {
     Constructor()
     {
         super.Constructor()
     }
-    K2_Notify(e, s)
+    K2_Notify(e, t)
     {
-        var e = e.GetOwner();
-        return e instanceof TsBaseCharacter_1.default && (e = e.CharacterActorComponent.Entity.GetComponent(31)) && e.DoSitDownAction(), !0
+        e = e.GetOwner();
+        if (e instanceof TsBaseCharacter_1.default)
+        {
+            var s = e.CharacterActorComponent.Entity.GetComponent(31);
+            if (s) return s.DoSitDownAction(), !0;
+            s = e.CharacterActorComponent.Entity.GetComponent(101);
+            s?.CurrentChairEntity && s.DoSitDownAction(s.CurrentChairEntity)
+        }
+        return !0
     }
     GetNotifyName()
     {

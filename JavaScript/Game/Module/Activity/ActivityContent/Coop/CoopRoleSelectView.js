@@ -298,9 +298,9 @@ this.KyC];
             {
                 var i = ConditionById_1.configConditionById.GetConfig(t.GroupId[0]);
                 i && i.AccessId && SkipTaskManager_1.SkipTaskManager.RunByConfigId(i.AccessId)
-            }) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 43, "[Coop] 获取Coop角色未解锁数据失败，条件表查询出错: " + i.PreUnLockCondition)
+            }) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 44, "[Coop] 获取Coop角色未解锁数据失败，条件表查询出错: " + i.PreUnLockCondition)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 43, "[Coop] 获取Coop角色未解锁数据失败，当前选中角色错误 this.CurSelectRoleId: " + this.nVi)
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 44, "[Coop] 获取Coop角色未解锁数据失败，当前选中角色错误 this.CurSelectRoleId: " + this.nVi)
     }
     lSC()
     {
@@ -353,7 +353,7 @@ this.KyC];
                 case 0:
                     this.GetItem(33).SetUIActive(!0);
                     var s = ConditionGroupById_1.configConditionGroupById.GetConfig(e.PreUnLockCondition);
-                    return s && s.HintText ? void this.FyC?.SetTextByTextId(s.HintText) : void(Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 43, "[Coop] 获取Coop角色未解锁数据失败，条件表查询出错: " + e.PreUnLockCondition));
+                    return s && s.HintText ? void this.FyC?.SetTextByTextId(s.HintText) : void(Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 44, "[Coop] 获取Coop角色未解锁数据失败，条件表查询出错: " + e.PreUnLockCondition));
                 case 1:
                     return this.GetItem(27).SetUIActive(!0);
                     this.VyC.SetRedDotVisible(!1);

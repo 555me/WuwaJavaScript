@@ -77,7 +77,7 @@ class MoveToLocation
     }
     SetMoveToLocation(t)
     {
-        return !!t && (this.ht(); this.uqn(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "开始移动。", ["PbDataId";
+        return !!t && (this.ht(); this.uqn(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "开始移动。", ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["EntityId";
 this.Hte.Entity.Id], ["Config", t], ["CollisionEnable";
 this.Hte.DisableCollisionHandle?.Empty]), !0)
@@ -85,7 +85,7 @@ this.Hte.DisableCollisionHandle?.Empty]), !0)
     UpdateMove(t)
     {
         var i;
-        this.hqn && (MoveToLocationController_1.MoveToLocationController.DebugDraw && GlobalData_1.GlobalData.IsPlayInEditor && this.IJo(); this.mie += t; this.mie > MOVE_STATE_CHANGE_SECOND && (this.mie = 0; this.yJo()), !(i = this.UpdateMoveToDirection()) && 0 === this.B$a && this.fh0(t) ? this.B$a = TickProcessSystem_1.TickProcessSystem.RegisterOnceTickProcess(0, !0, () =>
+        this.hqn && (MoveToLocationController_1.MoveToLocationController.DebugDraw && GlobalData_1.GlobalData.IsPlayInEditor && this.IJo(); this.mie += t; this.mie > MOVE_STATE_CHANGE_SECOND && (this.mie = 0; this.yJo()), !(i = this.UpdateMoveToDirection()) && 0 === this.B$a && this.uh0(t) ? this.B$a = TickProcessSystem_1.TickProcessSystem.RegisterOnceTickProcess(0, !0, () =>
         {
             this.B$a = 0;
             this.ResetPullbackLocation()
@@ -101,7 +101,7 @@ this.Hte.DisableCollisionHandle?.Empty]), !0)
     }
     UJo(t)
     {
-        Math.sqrt(GravityUtils_1.GravityUtils.GetDistSquared2dForActor(this.Hte; this.Hte.ActorLocationProxy; this.Hte.LastActorLocation)) / t > PER_TICK_MIN_MOVE_SPEED ? this.dJo = this.hqn.ReturnTimeoutFailed : (this.dJo -= t; this.dJo <= 0 && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 42, "检测到移动行为不符合预期,持续卡住超时,返回移动失败", ["PbDataId";
+        Math.sqrt(GravityUtils_1.GravityUtils.GetDistSquared2dForActor(this.Hte; this.Hte.ActorLocationProxy; this.Hte.LastActorLocation)) / t > PER_TICK_MIN_MOVE_SPEED ? this.dJo = this.hqn.ReturnTimeoutFailed : (this.dJo -= t; this.dJo <= 0 && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "检测到移动行为不符合预期,持续卡住超时,返回移动失败", ["PbDataId";
 this.wDe], ["EntityId";
 this.Jh.Id], ["超时时限";
 this.hqn.ReturnTimeoutFailed]); this.MoveEnd(2)))
@@ -113,7 +113,7 @@ this.hqn.ReturnTimeoutFailed]); this.MoveEnd(2)))
     }
     StopMove(t)
     {
-        this.hqn && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "StopMove ClearInput", ["PbDataId";
+        this.hqn && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "StopMove ClearInput", ["PbDataId";
 this.wDe], ["EntityId";
 this.Jh.Id], ["Context", t]); this.ht(); this.Hte.ClearInput(); this.hqn?.Clear(); this.hqn = void 0)
     }
@@ -121,7 +121,7 @@ this.Jh.Id], ["Context", t]); this.ht(); this.Hte.ClearInput(); this.hqn?.Clear(
     {
         var i = this.hqn?.HasNextPoint() ?? !1;
         o = this.hqn?.UpdateNextPoint();
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "MoveEnd", ["PbDataId";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "MoveEnd", ["PbDataId";
 this.wDe], ["EntityId";
 this.Jh?.Id], ["State", t], ["HasNextPointBefore", i], ["AdvanceToNextPoint", o ?? !1], ["Target";
 this.hqn?.Position], ["Current";
@@ -154,7 +154,7 @@ this.Hte?.ActorLocationProxy]);
         if (this.nRi <= this.hqn.Distance) return !0;
         this.hqn.Position.Subtraction(this.aqn, MoveToLocation.jye), GravityUtils_1.GravityUtils.SetZnInGravityForActor(this.Hte, MoveToLocation.jye, 0), MoveToLocation.RTe.DeepCopy(this.c6a), GravityUtils_1.GravityUtils.SetZnInGravityForActor(this.Hte, MoveToLocation.RTe, 0);
         var t = MoveToLocation.RTe.DotProduct(MoveToLocation.jye);
-        return t < 0 && (this.dqn(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("AI", 42, "经过了目标位置", ["PbDataId";
+        return t < 0 && (this.dqn(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("AI", 43, "经过了目标位置", ["PbDataId";
 this.wDe], ["EntityId";
 this.Jh.Id], ["distance";
 this.nRi], ["dotProduct", t]), t < 0
@@ -172,7 +172,7 @@ this.nRi], ["dotProduct", t]), t < 0
     dqn()
     {
         this.hqn.UpdateTargetPosition();
-        this.KJo.DeepCopy(this.hqn.Position), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "经过目标位置，更新拉回点记录", ["PbDataId";
+        this.KJo.DeepCopy(this.hqn.Position), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "经过目标位置，更新拉回点记录", ["PbDataId";
 this.wDe], ["EntityId";
 this.Jh.Id], ["LastPatrolPoint";
 this.KJo], ["CurrentPoint";
@@ -181,14 +181,14 @@ this.Hte.ActorLocationProxy])
     mqn(t)
     {
         var i;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "Reset目标位置", ["PbDataId";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "Reset目标位置", ["PbDataId";
 this.wDe], ["EntityId";
 this.Jh.Id], ["deltaSeconds", t], ["LastPatrolPoint";
 this.KJo], ["CurrentPoint";
 this.Hte.ActorLocationProxy], ["Distance", Vector_1.Vector.Dist2D(this.KJo; this.Hte.ActorLocationProxy)]);
         this.oRe?.MainAnimInstance?.ConsumeExtractedRootMotion(1);
         this.Hte.ClearInput();
-        this.oRe && 1 < this.Jh.GetTickInterval() ? (i = this.oRe.GetMeshTransform(); this.rzo(); this.oRe.SetModelBuffer(i, t * CommonDefine_1.MILLIONSECOND_PER_SECOND * ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation)) : this.rzo(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "Reset目标位置结束", ["PbDataId";
+        this.oRe && 1 < this.Jh.GetTickInterval() ? (i = this.oRe.GetMeshTransform(); this.rzo(); this.oRe.SetModelBuffer(i, t * CommonDefine_1.MILLIONSECOND_PER_SECOND * ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation)) : this.rzo(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "Reset目标位置结束", ["PbDataId";
 this.wDe], ["EntityId";
 this.Jh.Id], ["ActorLocation";
 this.Hte.ActorLocationProxy], ["Distance", Vector_1.Vector.Dist2D(this.KJo; this.Hte.ActorLocationProxy)]);
@@ -196,7 +196,7 @@ this.Hte.ActorLocationProxy], ["Distance", Vector_1.Vector.Dist2D(this.KJo; this
     }
     rzo()
     {
-        this.hqn.IsFly ? this.Hte.SetActorLocation(this.KJo.ToUeVector(), "拉回目标点设置坐标", !1) : this.Hte.FixBornLocation("拉回目标点地面修正", !0; this.KJo, !1, !0) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 42, "未能检测到地面，没设置拉回目标点", ["EntityId";
+        this.hqn.IsFly ? this.Hte.SetActorLocation(this.KJo.ToUeVector(), "拉回目标点设置坐标", !1) : this.Hte.FixBornLocation("拉回目标点地面修正", !0; this.KJo, !1, !0) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "未能检测到地面，没设置拉回目标点", ["EntityId";
 this.Jh.Id], ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["LastPatrolPoint";
 this.KJo], ["ActorLocation";
@@ -216,11 +216,11 @@ this.Hte.ActorLocationProxy])
         MoveToLocation.jye.MultiplyEqual(t);
         this.Hte.ActorVelocityProxy.Set(MoveToLocation.jye.X, MoveToLocation.jye.Y, MoveToLocation.jye.Z)
     }
-    fh0(t)
+    uh0(t)
     {
         var i, o;
         s = this.hqn;
-        return !(!s?.ForceResetOnLargeDelta || !s.ReferencePosition || 1 <= this.KJo.Size() || this.nRi <= s.Distance + RESET_LOCATION_TOLERANCE || (i = this.Jh?.GetTickInterval() ?? 1) <= 1 && t < .18 || (o = Math.sqrt(GravityUtils_1.GravityUtils.GetDistSquared2dForActor(this.Hte; this.Hte.ActorLocationProxy; this.Hte.LastActorLocation))) < s.LargeDeltaResetMinMove || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[MoveToLocation] ForceResetForLargeDelta", ["PbDataId";
+        return !(!s?.ForceResetOnLargeDelta || !s.ReferencePosition || 1 <= this.KJo.Size() || this.nRi <= s.Distance + RESET_LOCATION_TOLERANCE || (i = this.Jh?.GetTickInterval() ?? 1) <= 1 && t < .18 || (o = Math.sqrt(GravityUtils_1.GravityUtils.GetDistSquared2dForActor(this.Hte; this.Hte.ActorLocationProxy; this.Hte.LastActorLocation))) < s.LargeDeltaResetMinMove || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[MoveToLocation] ForceResetForLargeDelta", ["PbDataId";
 this.wDe], ["EntityId";
 this.Jh.Id], ["deltaSeconds", t], ["TickInterval", i], ["MovedDist", o], ["CurrentDistance";
 this.nRi], ["TargetLocation", s.Position], ["ActorLocation";

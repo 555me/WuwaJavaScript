@@ -133,7 +133,7 @@ class TrackedMark extends UiPanelBase_1.UiPanelBase
         };
         this.zCt = t =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 39, "[TrackedMark] [疑难杂症] 播放点声源特效", ["MarkId";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 40, "[TrackedMark] [疑难杂症] 播放点声源特效", ["MarkId";
 this.MCt], ["EffectDuration", t], ["TrackType";
 this.WCt], ["UIActiveSelf";
 this.RootItem?.IsUIActiveSelf()]), 1 !== this.WCt || t <= 0 || this.RootItem.IsUIActiveSelf() && (this.ZCt(); this.GCt = t / CommonDefine_1.MILLIONSECOND_PER_SECOND; this.NCt = 0; this.NiagaraNeedActivateNextTick = !0)
@@ -293,9 +293,9 @@ this.ilt]]
         }, (t, i) =>
         {
             0 === t && ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("MapTrackingCanceled_Text")
-        }); this.rhl = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63, "[追踪标记]->自动取消标记追踪失败，请检查配置或是否逻辑漏传参数", ["MarkType";
+        }); this.rhl = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 64, "[追踪标记]->自动取消标记追踪失败，请检查配置或是否逻辑漏传参数", ["MarkType";
 this.ohl], ["MarkId";
-this.MCt])); this.CurShowTime += t / CommonDefine_1.MILLIONSECOND_PER_SECOND; s = (e = this.tgt()) !== this._Fl; this._Fl = e; this._Fl ? (s && this.ehi(), i < this.MarkHideDis && !this.PCt ? (this.RootItem.SetUIActive(!1); 1 === this.WCt && this.ZCt()) : (this.hj1(!0); this.UpdatePositionAndRotation(t); e = this.GetItem(4), !this.InRange || this.IsInTrackRange || this.FCt ? (e?.SetUIActive(!1); this.GetSprite(12)?.SetUIActive(!1)) : (s = Math.round(i); this.DCt !== s && (this.DCt = s, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Text_Meter_Text"; this.DCt.toString())), e?.SetUIActive(!0); this.GetSprite(12)?.SetUIActive(ModelManager_1.ModelManager.AutoPilotModel?.GetIsTracking(this.MCt) ?? !1)); 1 === this.WCt && this.ogt(t); this.GetItem(6)?.SetUIActive(!this.IsInTrackRange && !this.HCt))) : this.hj1(!1)) : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63, "【疑难杂症】标记固定在屏幕中心，RootItem为空") : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 63, "【疑难杂症】标记固定在屏幕中心，GameWorld为空")
+this.MCt])); this.CurShowTime += t / CommonDefine_1.MILLIONSECOND_PER_SECOND; s = (e = this.tgt()) !== this._Fl; this._Fl = e; this._Fl ? (s && this.ehi(), i < this.MarkHideDis && !this.PCt ? (this.RootItem.SetUIActive(!1); 1 === this.WCt && this.ZCt()) : (this.hj1(!0); this.UpdatePositionAndRotation(t); e = this.GetItem(4), !this.InRange || this.IsInTrackRange || this.FCt ? (e?.SetUIActive(!1); this.GetSprite(12)?.SetUIActive(!1)) : (s = Math.round(i); this.DCt !== s && (this.DCt = s, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "Text_Meter_Text"; this.DCt.toString())), e?.SetUIActive(!0); this.GetSprite(12)?.SetUIActive(ModelManager_1.ModelManager.AutoPilotModel?.GetIsTracking(this.MCt) ?? !1)); 1 === this.WCt && this.ogt(t); this.GetItem(6)?.SetUIActive(!this.IsInTrackRange && !this.HCt))) : this.hj1(!1)) : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 64, "【疑难杂症】标记固定在屏幕中心，RootItem为空") : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 64, "【疑难杂症】标记固定在屏幕中心，GameWorld为空")
     }
     UpdatePositionAndRotation(t)
     {

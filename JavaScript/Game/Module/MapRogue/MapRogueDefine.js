@@ -327,7 +327,7 @@ class MapRogueGameInfo
                     this.Yzt?.MapModule?.RolePanel.SetRoleAnim("Run");
                     this.Yzt?.MapModule?.RolePanel.SetRolePosItemVisible(!1)
             }
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("RogueBattle", 37, "[MapRogue] GameStageChange", ["CurStage";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("RogueBattle", 38, "[MapRogue] GameStageChange", ["CurStage";
 this.QGc], ["LastStage", i]);
             this.Yzt?.ChangeGameStagePerformance(i; this.QGc)
         }
@@ -338,7 +338,7 @@ this.QGc], ["LastStage", i]);
     }
     SetInteractAvailable(t, i)
     {
-        i ? this.ACr.delete(t) : this.ACr.add(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RogueBattle", 37, "[MapRogue] SetInteractAvailable", ["Tag", t], ["TagAvailable", i], ["Available";
+        i ? this.ACr.delete(t) : this.ACr.add(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RogueBattle", 38, "[MapRogue] SetInteractAvailable", ["Tag", t], ["TagAvailable", i], ["Available";
 0 === this.ACr.size]);
         this.Yzt?.SetInteractAvailable(0 === this.ACr.size)
     }

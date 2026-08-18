@@ -1,38 +1,38 @@
 "use strict";
 
-function checkInBox(p, o, e, r)
+function checkInBox(p, e, o, T)
 {
-    const T = (o.X ?? 0) + (p.X ?? 0);
-    t = (o.Y ?? 0) + (p.Y ?? 0);
-    s = (o.Z ?? 0) + (p.Z ?? 0);
-    var o = r.X ?? 0;
-    p = r.Y ?? 0;
-    r = r.Z ?? 0;
-    i = e.X ?? 0;
-    y = e.Y ?? 0;
-    e = e.Z ?? 0;
-    return !(T - o > i || T + o < i || t - p > y || t + p < y || s - r > e || s + r < e)
+    const r = (e.X ?? 0) + (p.X ?? 0);
+    t = (e.Y ?? 0) + (p.Y ?? 0);
+    i = (e.Z ?? 0) + (p.Z ?? 0);
+    var e = T.X ?? 0;
+    p = T.Y ?? 0;
+    T = T.Z ?? 0;
+    s = o.X ?? 0;
+    y = o.Y ?? 0;
+    o = o.Z ?? 0;
+    return !(r - e > s || r + e < s || t - p > y || t + p < y || i - T > o || i + T < o)
 }
 
-function checkInSphere(p, o, e, r)
+function checkInSphere(p, e, o, T)
 {
-    const T = (o.X ?? 0) + (p.X ?? 0);
-    t = (o.Y ?? 0) + (p.Y ?? 0);
-    s = (o.Z ?? 0) + (p.Z ?? 0);
-    o = (e.X ?? 0) - T;
-    p = (e.Y ?? 0) - t;
-    e = (e.Z ?? 0) - s;
-    return !(r * r < o * o + p * p + e * e)
+    const r = (e.X ?? 0) + (p.X ?? 0);
+    t = (e.Y ?? 0) + (p.Y ?? 0);
+    i = (e.Z ?? 0) + (p.Z ?? 0);
+    e = (o.X ?? 0) - r;
+    p = (o.Y ?? 0) - t;
+    o = (o.Z ?? 0) - i;
+    return !(T * T < e * e + p * p + o * o)
 }
 var ETipsActorType, ETipsActorColorType, ETipsActorTransformType;
 
 function pickShapeParam(p)
 {
-    var o = p.Type;
-    o = exports.shapeStructTemplates[o];
-    e = {};
-    for (const r of Object.keys(o)) e[r] = p[r];
-    return e
+    var e = p.Type;
+    e = exports.shapeStructTemplates[e];
+    o = {};
+    for (const T of Object.keys(e)) o[T] = p[T];
+    return o
 }
 Object.defineProperty(exports, "__esModule",
 {
@@ -56,7 +56,10 @@ exports.checkInSphere = checkInSphere,
         p[p.Spline = 10] = "Spline";
         p[p.SplineEffect = 11] = "SplineEffect";
         p[p.Track = 12] = "Track";
-        p[p.BottomAlignSemiBox = 13] = "BottomAlignSemiBox"
+        p[p.BottomAlignSemiBox = 13] = "BottomAlignSemiBox";
+        p[p.GraphPoint = 14] = "GraphPoint";
+        p[p.GraphLine = 15] = "GraphLine";
+        p[p.Spotlight = 16] = "Spotlight"
     }(ETipsActorType = exports.ETipsActorType || (exports.ETipsActorType = {})),
     function (p)
     {
@@ -128,6 +131,13 @@ exports.shapeStructTemplates = {
         ColorType: ETipsActorColorType.Inner,
         Type: ETipsActorType.Cone
     },
+    [ETipsActorType.Spotlight]:
+    {
+        Radius: 0,
+        Height: 0,
+        ColorType: ETipsActorColorType.Inner,
+        Type: ETipsActorType.Spotlight
+    },
     [ETipsActorType.Sector]:
     {
         Radius: 0,
@@ -164,6 +174,28 @@ exports.shapeStructTemplates = {
         Type: ETipsActorType.Track,
         EntityId: 0,
         Width: 250
+    },
+    [ETipsActorType.GraphPoint]:
+    {
+        Size: .5,
+        Type: ETipsActorType.GraphPoint
+    },
+    [ETipsActorType.GraphLine]:
+    {
+        Start:
+        {
+            X: 0,
+            Y: 0,
+            Z: 0
+        },
+        End:
+        {
+            X: 0,
+            Y: 0,
+            Z: 0
+        },
+        Thickness: .1,
+        Type: ETipsActorType.GraphLine
     }
 };
 exports.pickShapeParam = pickShapeParam;

@@ -65,6 +65,10 @@ class PhantomInteractDetailPanel extends UiPanelBase_1.UiPanelBase
         this.Hea?.StopCurrentSequence(!1, !0);
         this.Hea?.PlayLevelSequenceByName("Switch")
     }
+    SetScrollListenerActive(t)
+    {
+        this.aQf?.SetScrollListenerActive(t)
+    }
 }
 exports.PhantomInteractDetailPanel = PhantomInteractDetailPanel;
 class GetWayPanel extends UiPanelBase_1.UiPanelBase
@@ -111,7 +115,7 @@ this.lQf.CreateByResourceIdAsync("UiItem_VisionEditTip", t)])
     }
     RefreshDetailPanel(t, i)
     {
-        t ? i && this._Qf(i) : (this.hQf?.SetUiActive(!1); this.lQf?.SetUiActive(!1); this.V1i = 0)
+        t ? i && this._Qf(i) : (this.hQf?.SetScrollListenerActive(!1); this.lQf?.SetScrollListenerActive(!1); this.hQf?.SetUiActive(!1); this.lQf?.SetUiActive(!1); this.V1i = 0)
     }
     async _Qf(t)
     {
@@ -122,7 +126,9 @@ this.lQf.CreateByResourceIdAsync("UiItem_VisionEditTip", t)])
         this.kig = i;
         this.V1i !== t.MonsterId ? (this.V1i = t.MonsterId, e?.PlaySwitchAnimation(), await e?.Refresh(t)) : e?.Refresh(t);
         this.hQf?.SetUiActive(this.kig);
-        this.lQf?.SetUiActive(!this.kig)
+        this.lQf?.SetUiActive(!this.kig);
+        this.hQf?.SetScrollListenerActive(this.kig);
+        this.lQf?.SetScrollListenerActive(!this.kig)
     }
 }
 exports.PhantomInteractDetailPanelGroup = PhantomInteractDetailPanelGroup;

@@ -74,12 +74,12 @@ let PawnPerceptionComponent = class PawnPerceptionComponent extends EntityCompon
         this.rzr.SetLogicRange(Math.max(t + INTERACT_LOGIC_OFFSET, e) + (i ? i.Size() : 0));
         this.Ihn ? this.Ihn.UpdateDistance(t; 0 === e ? t : e) : this.Ihn = this.rzr.CreatePerceptionEvent(t; this.Entity?.GameBudgetManagedToken, () =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "进入交互范围", ["EntityId";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 37, "进入交互范围", ["EntityId";
 this.Entity.Id]);
             this.vhn = !0, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnInEntityInteractRangeChange, !0)
         }, () =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "离开交互范围", ["EntityId";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 37, "离开交互范围", ["EntityId";
 this.Entity.Id]);
             this.vhn = !1, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnInEntityInteractRangeChange, !1)
         }, void 0, void 0, e, i)
@@ -95,11 +95,11 @@ this.Entity.Id]);
         {
             const o = this.rzr.CreatePerceptionEvent(e; this.Entity?.GameBudgetManagedToken, () =>
             {
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 93, "进入Tag交互范围", ["EntityId";
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 94, "进入Tag交互范围", ["EntityId";
 this.Entity.Id], ["TagId", t]), s && s()
             }, () =>
             {
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 93, "离开Tag交互范围", ["EntityId";
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 94, "离开Tag交互范围", ["EntityId";
 this.Entity.Id], ["TagId", t]), h && h()
             }, void 0, void 0, i, n);
             this.j3f.set(t, o)
@@ -114,12 +114,12 @@ this.Entity.Id], ["TagId", t]), h && h()
         }
         const o = this.rzr.CreatePerceptionEvent(e; this.Entity?.GameBudgetManagedToken, () =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 31, "进入交互范围", ["EntityId";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 32, "进入交互范围", ["EntityId";
 this.Entity.Id], ["OptionId", t]), s && s();
             this.rOu.add(t), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnInEntityInteractRangeChange, !0)
         }, () =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 31, "离开交互范围", ["EntityId";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 32, "离开交互范围", ["EntityId";
 this.Entity.Id], ["OptionId", t]), h && h();
             this.rOu.delete(t), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnInEntityInteractRangeChange, !1)
         }, void 0, void 0, i, n);

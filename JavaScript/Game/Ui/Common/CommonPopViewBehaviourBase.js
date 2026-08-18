@@ -38,7 +38,7 @@ class CommonPopViewBase extends UiPanelBase_1.UiPanelBase
     }
     GetAttachParent()
     {
-        Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 27, "子类没有重写获取父物体方法")
+        Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 28, "子类没有重写获取父物体方法")
     }
     GetCostParent()
     {}
@@ -90,7 +90,7 @@ class CommonPopViewBase extends UiPanelBase_1.UiPanelBase
     async SetCurrencyItemList(t)
     {
         var e = this.GetCostParent();
-        e ? (this.ucr || (this.ucr = new CommonCurrencyItemListComponent_1.CommonCurrencyItemListComponent(e)), await this.ucr.SetCurrencyItemList(t)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 27, "找不到CostParent")
+        e ? (this.ucr || (this.ucr = new CommonCurrencyItemListComponent_1.CommonCurrencyItemListComponent(e)), await this.ucr.SetCurrencyItemList(t)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 28, "找不到CostParent")
     }
     GetCurrencyComponent()
     {

@@ -25,7 +25,7 @@ class SheriffReportPop extends UiViewBase_1.UiViewBase
         {
             this.CloseMe()
         };
-        this.oR0 = () =>
+        this.kR0 = () =>
         {
             this.GetExtendToggle(3)?.SetToggleState(0, !1);
             var i = {
@@ -34,12 +34,12 @@ class SheriffReportPop extends UiViewBase_1.UiViewBase
             };
             this.TabViewComponent?.ToggleCallBack(this.yvt[0], "SheriffReportDetailItem", void 0, i)
         };
-        this.nR0 = () =>
+        this.qR0 = () =>
         {
             this.GetExtendToggle(2)?.SetToggleState(0, !1);
             this.TabViewComponent?.ToggleCallBack(this.yvt[1], "SheriffReportRecordItem", void 0; this.CriminalId)
         };
-        this.Imv = (i, t) =>
+        this.z0v = (i, t) =>
         {
             "Start" === i && "Start" === t && (this.GetExtendToggle(2)?.SetSelfInteractive(!0); this.GetExtendToggle(3)?.SetSelfInteractive(!0), (this.BothPage && 0 === this.AnomalyInfo.EndingTime ? this.GetExtendToggle(2) : this.GetExtendToggle(3))?.SetToggleState(1, !0))
         }
@@ -49,12 +49,12 @@ class SheriffReportPop extends UiViewBase_1.UiViewBase
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIItem], [2, UE.UIExtendToggle], [3, UE.UIExtendToggle], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIText]];
         this.BtnBindInfo = [[0;
 this.Awe], [2;
-this.oR0], [3;
-this.nR0]]
+this.kR0], [3;
+this.qR0]]
     }
     OnStart()
     {
-        this.GetRootActor().OnSequencePlayEvent.Bind(this.Imv);
+        this.GetRootActor().OnSequencePlayEvent.Bind(this.z0v);
         this.Fq();
         var i = this.BothPage && 0 !== this.AnomalyInfo.EndingTime;
         this.GetExtendToggle(2)?.RootUIComp.SetUIActive(i);

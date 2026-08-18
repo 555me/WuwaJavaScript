@@ -5,12 +5,14 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.AnimNotifyStateScreenEffect = void 0;
 const UE = require("ue");
-ue_1 = require("ue");
 Log_1 = require("../../../../Core/Common/Log");
 ResourceSystem_1 = require("../../../../Core/Resource/ResourceSystem");
+TsAnimNotifyStateBase_1 = require("../../../AnimNotifyState/TsAnimNotifyStateBase");
+TsBaseCharacter_1 = require("../../../Character/TsBaseCharacter");
 ModelManager_1 = require("../../../Manager/ModelManager");
+CharacterUtils_1 = require("../../../NewWorld/Character/CharacterUtils");
 ScreenEffectSystem_1 = require("../ScreenEffectSystem/ScreenEffectSystem");
-class AnimNotifyStateScreenEffect extends ue_1.KuroAnimNotifyState
+class AnimNotifyStateScreenEffect extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -20,16 +22,26 @@ class AnimNotifyStateScreenEffect extends ue_1.KuroAnimNotifyState
         this.EffectData = void 0
     }
     Constructor()
-    {}
+    {
+        super.Constructor()
+    }
     K2_NotifyBegin(e, t, r)
     {
-        var s;
-        return !!this.EffectDataAssetRef && (s = (e = e.GetOwner())?.IsA(UE.TsUiSceneRoleActor_C.StaticClass()); e = e?.IsA(UE.TsSkeletalObserver_C.StaticClass()); this.HandleId = s || e ? ResourceSystem_1.ResourceSystem.LoadAsync(this.EffectDataAssetRef.ToAssetPathName(), UE.EffectScreenPlayData_C; e =>
+        if (!this.EffectDataAssetRef) return !1;
+        e = e.GetOwner();
+        if (e instanceof TsBaseCharacter_1.default)
+        {
+            var s = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e.EntityId);
+            if (s?.Valid && !CharacterUtils_1.CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(s)) return !1
+        }
+        s = e?.IsA(UE.TsUiSceneRoleActor_C.StaticClass());
+        e = e?.IsA(UE.TsSkeletalObserver_C.StaticClass());
+        return s || e ? this.HandleId = ResourceSystem_1.ResourceSystem.LoadAsync(this.EffectDataAssetRef.ToAssetPathName(), UE.EffectScreenPlayData_C; e =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 17, "开始播放镜头特效", ["path";
 this.EffectDataAssetRef?.ToAssetPathName()]);
             this.EffectData = e, ScreenEffectSystem_1.ScreenEffectSystem.GetInstance().PlayScreenEffectNoPaused(e)
-        }, 102, void 0) : ModelManager_1.ModelManager.ScreenEffectModel.PlayScreenEffect(this.EffectDataAssetRef.ToAssetPathName()), !0)
+        }, 102, void 0) : this.HandleId = ModelManager_1.ModelManager.ScreenEffectModel.PlayScreenEffect(this.EffectDataAssetRef.ToAssetPathName()), !0
     }
     K2_NotifyEnd(e, t)
     {

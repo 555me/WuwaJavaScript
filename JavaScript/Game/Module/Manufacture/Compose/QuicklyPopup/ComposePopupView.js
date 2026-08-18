@@ -28,7 +28,7 @@ class ComposePopupView extends UiViewBase_1.UiViewBase
         this.ggm = void 0;
         this.Cgm = !1;
         this.pgm = void 0;
-        this.yY0 = void 0;
+        this.hz0 = void 0;
         this.vgm = void 0;
         this.s2m = !1;
         this.N8e = e =>
@@ -95,7 +95,7 @@ this.N8e]]
         this.ZAt?.SetFunction(this.p5t);
         var e;
         t = this.OpenParam;
-        t && (e = ModelManager_1.ModelManager.ComposePopupModel.MergeDuplicateSelectedData(t.SelectedItemList); this.fgm = this.pLm(e); this.pgm = t.ClickConfirm; this.yY0 = t.BeforeCompose; this.vgm = t.BelongView; e = this.Mgm(this.fgm); this.Cgm = 0 !== e.Result; this.GetText(0)?.ShowTextNew(0 === e.Result ? "AutoSynthesis_MaterialEnough_Title" : "AutoSynthesis_MaterialMissing_Title"); this.GetExtendToggle(5).SetToggleStateForce(this.Cgm ? 1 : 0, !1))
+        t && (e = ModelManager_1.ModelManager.ComposePopupModel.MergeDuplicateSelectedData(t.SelectedItemList); this.fgm = this.pLm(e); this.pgm = t.ClickConfirm; this.hz0 = t.BeforeCompose; this.vgm = t.BelongView; e = this.Mgm(this.fgm); this.Cgm = 0 !== e.Result; this.GetText(0)?.ShowTextNew(0 === e.Result ? "AutoSynthesis_MaterialEnough_Title" : "AutoSynthesis_MaterialMissing_Title"); this.GetExtendToggle(5).SetToggleStateForce(this.Cgm ? 1 : 0, !1))
     }
     OnBeforeShow()
     {
@@ -126,7 +126,7 @@ this.N8e]]
     }
     Esi(e)
     {
-        e = this.HHp(e);
+        e = this.QHp(e);
         this.ggm = e;
         this.JPt?.RefreshByData(e)
     }
@@ -142,7 +142,7 @@ this.N8e]]
     Sgm()
     {
         this.ZAt?.SetEnableClick(!1);
-        this.yY0?.(), ControllerHolder_1.ControllerHolder.ComposeController.SendSynthesisItemRequestBatchNew(this.ggm, () =>
+        this.hz0?.(), ControllerHolder_1.ControllerHolder.ComposeController.SendSynthesisItemRequestBatchNew(this.ggm, () =>
         {
             this.s2m = !0;
             this.pgm?.()
@@ -168,7 +168,7 @@ this.N8e]]
             GridDataList: t.GridDataList
         }
     }
-    HHp(e)
+    QHp(e)
     {
         var t = [];
         i = [];

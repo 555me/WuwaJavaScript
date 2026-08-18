@@ -187,7 +187,7 @@ let VehicleInputComponent = VehicleInputComponent_1 = class VehicleInputComponen
     }
     HandleHoldEvent(t, e)
     {
-        ModelManager_1.ModelManager.BattleInputModel?.GetInputEnable(t) ? (this.InputEvents.push(new CharacterInputComponent_1.InputEvent(t, 3, e)), VehicleInputComponent_1.HoldActionMap.set(t, !0)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 72, "该战斗输入被禁用，不执行长按操作", ["action", t])
+        ModelManager_1.ModelManager.BattleInputModel?.GetInputEnable(t) ? (this.InputEvents.push(new CharacterInputComponent_1.InputEvent(t, 3, e)), VehicleInputComponent_1.HoldActionMap.set(t, !0)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 73, "该战斗输入被禁用，不执行长按操作", ["action", t])
     }
     HandleInputAxis(t, e)
     {
@@ -289,7 +289,7 @@ this.QueryInputAxis(InputEnums_1.EInputAxis.LookUp) ?? 0]
         {
             var e = this.InputCaches[t];
             i = this.GetCacheTime(e.Action, e.State);
-            e.AccumulateTime > i && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 67, "[VehicleInputComponent.ValidateInputCaches]输入缓存已过期，移除输入缓存", ["action", e.Action], ["state", e.State], ["time", e.Time], ["worldTime", e.WorldTime], ["eventId", e.Id]); this.InputCaches.splice(t, 1))
+            e.AccumulateTime > i && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 68, "[VehicleInputComponent.ValidateInputCaches]输入缓存已过期，移除输入缓存", ["action", e.Action], ["state", e.State], ["time", e.Time], ["worldTime", e.WorldTime], ["eventId", e.Id]); this.InputCaches.splice(t, 1))
         }
     }
     GetCacheTime(e, i)
@@ -367,7 +367,7 @@ this.QueryInputAxis(InputEnums_1.EInputAxis.LookUp) ?? 0]
             var i = InputController_1.InputController.GetInputLayers(this.Entity.Id);
             if (i)
                 for (const n of i) n.DispatchPressEvent(t, e);
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 72, "[VehicleInputComponent.DispatchPressEvent]", ["EntityId";
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 73, "[VehicleInputComponent.DispatchPressEvent]", ["EntityId";
 this.Entity.Id], ["InputLayers", i])
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 6, "Entity Is End")
@@ -381,10 +381,10 @@ this.Entity.Id], ["InputLayers", i])
                 for (const h of n)
                 {
                     var s = h.HandlePress(t, e);
-                    if (s && 0 !== s.CommandType) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 72, "[VehicleInputComponent.HandlePress]输入层级处理指令", ["layerType";
+                    if (s && 0 !== s.CommandType) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 73, "[VehicleInputComponent.HandlePress]输入层级处理指令", ["layerType";
 h.GetLayerType()], ["action", t], ["commandType", s.CommandType], ["commandValue", s.IntValue], ["eventId", i]), s
                 }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 72, "[VehicleInputComponent.HandlePress]输入层级为空", ["entityId";
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 73, "[VehicleInputComponent.HandlePress]输入层级为空", ["entityId";
 this.Entity.Id])
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 6, "Entity Is End")
@@ -396,7 +396,7 @@ this.Entity.Id])
             var i = InputController_1.InputController.GetInputLayers(this.Entity.Id);
             if (i)
                 for (const n of i) n.DispatchReleaseEvent(t, e);
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 72, "[VehicleInputComponent.DispatchReleaseEvent]", ["EntityId";
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 73, "[VehicleInputComponent.DispatchReleaseEvent]", ["EntityId";
 this.Entity.Id], ["InputLayers", i])
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 6, "Entity Is End")
@@ -410,10 +410,10 @@ this.Entity.Id], ["InputLayers", i])
                 for (const h of n)
                 {
                     var s = h.HandleRelease(t, e);
-                    if (s && 0 !== s.CommandType) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 72, "[VehicleInputComponent.HandleRelease]输入层级处理指令", ["layerType";
+                    if (s && 0 !== s.CommandType) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 73, "[VehicleInputComponent.HandleRelease]输入层级处理指令", ["layerType";
 h.GetLayerType()], ["action", t], ["commandType", s.CommandType], ["commandValue", s.IntValue], ["eventId", i]), s
                 }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 72, "[VehicleInputComponent.HandleRelease]输入层级为空", ["entityId";
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 73, "[VehicleInputComponent.HandleRelease]输入层级为空", ["entityId";
 this.Entity.Id])
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 6, "Entity Is End")
@@ -442,10 +442,10 @@ this.Entity.Id])
                 for (const s of i)
                 {
                     var n = s.HandleHold(t, e);
-                    if (n && 0 !== n.CommandType) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 72, "[VehicleInputComponent.HandleHold]输入层级处理指令", ["layerType";
+                    if (n && 0 !== n.CommandType) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 73, "[VehicleInputComponent.HandleHold]输入层级处理指令", ["layerType";
 s.GetLayerType()], ["action", t], ["commandType", n.CommandType], ["commandValue", n.IntValue]), n
                 }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 72, "[VehicleInputComponent.HandleHold]输入层级为空", ["entityId";
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 73, "[VehicleInputComponent.HandleHold]输入层级为空", ["entityId";
 this.Entity.Id])
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("Input", 6, "Entity Is End")
@@ -642,7 +642,7 @@ this.Entity.Id])
         for (let t = this.InputCaches.length - 1; 0 <= t; t--)
         {
             var n = this.InputCaches[t];
-            n.Action === e && n.State === i && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 67, "[VehicleInputComponent.RemoveInputCache]移除输入缓存", ["action", n.Action], ["state", n.State], ["time", n.Time], ["worldTime", n.WorldTime], ["eventId", n.Id]); this.InputCaches.splice(t, 1))
+            n.Action === e && n.State === i && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 68, "[VehicleInputComponent.RemoveInputCache]移除输入缓存", ["action", n.Action], ["state", n.State], ["time", n.Time], ["worldTime", n.WorldTime], ["eventId", n.Id]); this.InputCaches.splice(t, 1))
         }
     }
     IsEnableExecuteCommandImmediately()

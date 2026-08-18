@@ -36,7 +36,7 @@ class ScratchTicketConditionData
     {
         var t;
         i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.Lo.TaskName);
-        return 1 === this.Aol ? i : (t = this.Lo.TaskParams).length <= 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("ScratchTicket", 58, "刮刮乐ScratchCardTimesRe参数TaskParams配置错误", ["Id";
+        return 1 === this.Aol ? i : (t = this.Lo.TaskParams).length <= 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("ScratchTicket", 59, "刮刮乐ScratchCardTimesRe参数TaskParams配置错误", ["Id";
 this.Id]), StringUtils_1.EMPTY_STRING) : StringUtils_1.StringUtils.Format(i, t[0].toString(); this.xXt.toString(); this.Rol.toString(); this.Lo.RefreshTimesLimit.toString())
     }
     GetConditionTypeName()

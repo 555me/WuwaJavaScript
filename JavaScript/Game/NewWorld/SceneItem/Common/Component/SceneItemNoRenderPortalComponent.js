@@ -66,6 +66,7 @@ PORTAL_TEMP_VECTOR_COUNT = 6;
 PORTAL_MOVE_FORWARD_INPUT_SCALE = 1;
 INVALID_VEHICLE_SERVER_ENTITY_ID = 0;
 BLACK_HOLE_SHIELD_RETRACT_DURATION_MS = 3e3;
+WP_STREAMING_PORTAL_COLLISION_RADIUS = 5e3;
 JGZD_PORTAL_CONFIG_IDS = new Set([688751185, 688751186, 688751220, 688751221, 688751222, 688751223, 688751224, 688751225, 688751226, 688751227, 688751233, 688751234]);
 class NoRenderPortalTeleportParam
 {
@@ -204,7 +205,7 @@ let SceneItemNoRenderPortalComponent = SceneItemNoRenderPortalComponent_1 = clas
     }
     xka()
     {
-        !this.U6a() || this.IsPortalPrepared || (ModelManager_1.ModelManager.GameModeModel?.UseWorldPartition && this.GetOrCreateWpStreamingPortal(); this.fbm(1, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "无画面传送门: PreparePortal Success", ["CreatureDataId";
+        !this.U6a() || this.IsPortalPrepared || (ModelManager_1.ModelManager.GameModeModel?.UseWorldPartition && this.GetOrCreateWpStreamingPortal(); this.fbm(1, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 40, "无画面传送门: PreparePortal Success", ["CreatureDataId";
 this.Wpo], ["PbDataId";
 this.wDe], ["PlaneTransform";
 this.ActorComp?.ActorTransform], ["PortalStateFlags";
@@ -212,7 +213,7 @@ this.cbm]))
     }
     R6a()
     {
-        this.IsPortalPrepared && (ModelManager_1.ModelManager.GameModeModel?.UseWorldPartition && this.gbm(); this.fbm(1, !1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("SceneItem", 39, "无画面传送门: UnPreparePortal Success", ["CreatureDataId";
+        this.IsPortalPrepared && (ModelManager_1.ModelManager.GameModeModel?.UseWorldPartition && this.gbm(); this.fbm(1, !1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("SceneItem", 40, "无画面传送门: UnPreparePortal Success", ["CreatureDataId";
 this.Wpo], ["PbDataId";
 this.wDe], ["PortalStateFlags";
 this.cbm])
@@ -234,7 +235,7 @@ this.cbm])
     }
     AfterConnectPair()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "无画面传送门: AfterConnectPair", ["CreatureDataId";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 40, "无画面传送门: AfterConnectPair", ["CreatureDataId";
 this.Wpo], ["PbDataId";
 this.wDe]);
         this.fbm(2, !0);
@@ -242,7 +243,7 @@ this.wDe]);
     }
     AfterDisconnectPair()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "无画面传送门: AfterDisconnectPair", ["CreatureDataId";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 40, "无画面传送门: AfterDisconnectPair", ["CreatureDataId";
 this.Wpo], ["PbDataId";
 this.wDe]);
         this.fbm(2, !1);
@@ -256,7 +257,7 @@ this.wDe]);
             {
                 let e = this.GetTeleportToSelfTransformProxy();
                 e = e || Transform_1.Transform.Create(this.ActorComp?.ActorTransform);
-                this.dbm = ActorSystem_1.ActorSystem.Get(UE.WorldPartitionStreamingPortal.StaticClass(), e.ToUeTransform(); this.ActorComp?.Owner)
+                this.dbm = ActorSystem_1.ActorSystem.Get(UE.WorldPartitionStreamingPortal.StaticClass(), e.ToUeTransform(); this.ActorComp?.Owner), (this.dbm?.CollisionComponent)?.SetSphereRadius(this.GetTeleportStreamRadius())
             }
             return this.dbm
         }
@@ -303,6 +304,11 @@ this.wDe]);
     {
         return this.R0n?.Config.AfterTeleportConfig?.BuffEffectIds
     }
+    GetTeleportStreamRadius()
+    {
+        var e = this.R0n?.Config.TeleportStreamRadius ?? 0;
+        return 0 < e ? e : WP_STREAMING_PORTAL_COLLISION_RADIUS
+    }
     GetAllowTeleportEntityConfigIds()
     {
         return this.R0n?.Config.NpcMonsterEntityIds
@@ -316,7 +322,7 @@ this.wDe]);
             this.Fla(t)
         }), e.OnActorEndOverlap.Add((e, t) =>
         {
-            this.uZp(t)
+            this.gZp(t)
         }))
     }
     tTa()
@@ -324,11 +330,11 @@ this.wDe]);
         var e = this.GetTriggerActor();
         t = this.GetTriggerComp();
         e?.OnActorBeginOverlap.Clear(), e?.OnActorEndOverlap.Clear(), t?.SetUseCCD(!1);
-        this.cZp()
+        this.fZp()
     }
-    uZp(e)
+    gZp(e)
     {
-        e && this.dZp(e)
+        e && this.CZp(e)
     }
     Fla(o)
     {
@@ -340,9 +346,9 @@ this.wDe]);
             if (i?.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Npc || i?.EntityType === Protocol_1.Aki.Protocol.kks.Proto_Monster)
             {
                 var a = this.GetAllowTeleportEntityConfigIds();
-                if (!a) return void(Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 79, "无画面传送门: 该传送门不支持非玩家实体传送", ["EntityConfigId";
+                if (!a) return void(Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "无画面传送门: 该传送门不支持非玩家实体传送", ["EntityConfigId";
 this.wDe]));
-                if (!a.includes(i.PbDataId)) return void(Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 79, "无画面传送门: 非玩家实体不在允许传送的列表中", ["AllowTeleportEntityConfigIds", a], ["EntityConfigId", i.PbDataId]))
+                if (!a.includes(i.PbDataId)) return void(Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 80, "无画面传送门: 非玩家实体不在允许传送的列表中", ["AllowTeleportEntityConfigIds", a], ["EntityConfigId", i.PbDataId]))
             }
             else
             {
@@ -352,7 +358,7 @@ this.wDe]));
                 let e = void 0;
                 if (!(e = (n?.IsDriver ? n?.VehicleEntity?.GetComponent(252) : a.GetComponent(3))?.Actor)) return;
                 if (o !== e && !(o instanceof UE.BP_BaseItem_C)) return;
-                if (SceneItemNoRenderPortalComponent_1.P6a.has(o)) return void(Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "无画面传送门: actor正在传送中，不允许重复触发", ["CreatureDataId";
+                if (SceneItemNoRenderPortalComponent_1.P6a.has(o)) return void(Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "无画面传送门: actor正在传送中，不允许重复触发", ["CreatureDataId";
 this.Wpo], ["PbDataId";
 this.wDe]));
                 a = a.GetComponent(73);
@@ -362,11 +368,11 @@ this.wDe]));
                 if (!s)
                 {
                     var s = a ? this.Ull(a) : this.dIa(o);
-                    if (!n?.IsDriver && !s) return (a = i?.Entity?.GetComponent(171)) && a.CurrentState instanceof SceneItemManipulableCastState_1.SceneItemManipulableCastState && (s = a.CurrentState).HasHitCallback() && s.CallHitCallback(o; this.ActorComp?.Owner), void(Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "无画面传送门: 不是从正面进入传送门，忽略", ["CreatureDataId";
+                    if (!n?.IsDriver && !s) return (a = i?.Entity?.GetComponent(171)) && a.CurrentState instanceof SceneItemManipulableCastState_1.SceneItemManipulableCastState && (s = a.CurrentState).HasHitCallback() && s.CallHitCallback(o; this.ActorComp?.Owner), void(Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "无画面传送门: 不是从正面进入传送门，忽略", ["CreatureDataId";
 this.Wpo], ["PbDataId";
 this.wDe]))
                 }
-                if (r = o === e; t = n?.IsDriver ? n?.VehicleEntity : void 0, r && !this.mZp(o, t)) return void(Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 105, "无画面传送门: 出口门防抖拦截本次触发", ["CreatureDataId";
+                if (r = o === e; t = n?.IsDriver ? n?.VehicleEntity : void 0, r && !this.pZp(o, t)) return void(Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 106, "无画面传送门: 出口门防抖拦截本次触发", ["CreatureDataId";
 this.Wpo], ["PbDataId";
 this.wDe]))
             }
@@ -381,10 +387,10 @@ this.wDe]))
                     }
                     o !== this.ActorComp?.Owner && this.g4a(o, r, i?.Entity, t)
                 }
-            else Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "无画面传送门: 无法安全通过传送门，忽略", ["CreatureDataId";
+            else Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "无画面传送门: 无法安全通过传送门，忽略", ["CreatureDataId";
 this.Wpo], ["PbDataId";
 this.wDe]);
-            else Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "无画面传送门: 不满足过门条件组，忽略", ["CreatureDataId";
+            else Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "无画面传送门: 不满足过门条件组，忽略", ["CreatureDataId";
 this.Wpo], ["PbDataId";
 this.wDe])
         }
@@ -393,7 +399,7 @@ this.wDe])
     {
         if (!SceneItemNoRenderPortalComponent_1.P6a.has(r))
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "无画面传送门: BeforeTeleport", ["CreatureDataId";
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "无画面传送门: BeforeTeleport", ["CreatureDataId";
 this.Wpo], ["PbDataId";
 this.wDe], ["ActorPos", Vector_1.Vector.Create(r?.D_GetTransform().GetLocation())], ["ActorRot", Rotator_1.Rotator.Create(r?.D_GetTransform().Rotator())]);
             var a = (ModelManager_1.ModelManager.CreatureModel?.GetEntity(this.Tln)?.Entity)?.GetComponent(234);
@@ -447,7 +453,7 @@ this.wDe], ["ActorPos", Vector_1.Vector.Create(r?.D_GetTransform().GetLocation()
                             this.rRg(r);
                             this.p4a(T)
                         }
-                        else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "无画面传送门: 失败,计算传送后Transform失败")
+                        else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "无画面传送门: 失败,计算传送后Transform失败")
                     }
                     else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 7, "无画面传送门: 失败,找不到当前玩家角色")
                 }
@@ -460,7 +466,7 @@ this.wDe], ["ActorPos", Vector_1.Vector.Create(r?.D_GetTransform().GetLocation()
                     void this.p4a(T)
                 }
             }
-            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 39, "无画面传送门: 失败,传送门Transform不合法")
+            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 40, "无画面传送门: 失败,传送门Transform不合法")
         }
     }
     XeC(e)
@@ -475,7 +481,7 @@ this.wDe], ["ActorPos", Vector_1.Vector.Create(r?.D_GetTransform().GetLocation()
         r = e.AfterTeleportTransform.GetLocation();
         o = e.AfterTeleportTransform.Rotator();
         i = e.AfterTeleportGravityDirect;
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "无画面传送门: ExecTeleport", ["CreatureDataId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "无画面传送门: ExecTeleport", ["CreatureDataId";
 this.Wpo], ["PbDataId";
 this.wDe], ["ActorPos", e.OtherActor?.D_GetTransform().GetLocation()], ["ActorRot", e.OtherActor?.D_GetTransform().Rotator()], ["TargetPos", r], ["TargetRot", o], ["TargetGravityDirect", i]), e.IsRole ? (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(247)?.IsDriver; this.v4a(e); t = (t ? ControllerHolder_1.ControllerHolder.TeleportController.TeleportPlayerInVehicle : ControllerHolder_1.ControllerHolder.TeleportController.TeleportPlayer).bind(ControllerHolder_1.ControllerHolder.TeleportController), (ControllerHolder_1.ControllerHolder.TeleportController.QueryCanTeleportNoLoading(r) ? (SceneItemNoRenderPortalComponent_1.PlayNoLoadingPassPortalEffects(this.R0n?.Config.TeleportSceneEffect?.ScreenEffectPath; this.R0n?.Config.TeleportSceneEffect?.WorldEffectPath, NO_LOADING_SCREEN_EFFECT_MAX_INTERVAL), t(
         {
@@ -504,7 +510,7 @@ this.wDe], ["ActorPos", e.OtherActor?.D_GetTransform().GetLocation()], ["ActorRo
     }
     f4a(e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "无画面传送门: AfterTeleport", ["CreatureDataId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "无画面传送门: AfterTeleport", ["CreatureDataId";
 this.Wpo], ["PbDataId";
 this.wDe], ["ActorPos", Vector_1.Vector.Create(e.OtherActor?.D_GetTransform().GetLocation())], ["ActorRot", Rotator_1.Rotator.Create(e.OtherActor?.D_GetTransform().Rotator())]);
         var t = (ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.TIl)?.Entity)?.GetComponent(234);
@@ -518,7 +524,7 @@ this.wDe], ["ActorPos", Vector_1.Vector.Create(e.OtherActor?.D_GetTransform().Ge
                     Instant: !0
                 })
         }
-        e.IsRole && (t?.gZp(e.OtherActor), (r = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity)?.Valid ? (e.OriginEnableMovementSync && (e.VehicleEntity?.GetComponent(75) ?? r.Entity?.GetComponent(75))?.SetEnableMovementSync(!0, "无画面传送门: 传送完成"); this.oRg()) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Teleport", 7, "无画面传送门:失败,找不到当前玩家角色")), TimerSystem_1.TimerSystem.Next(() =>
+        e.IsRole && (t?.vZp(e.OtherActor), (r = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity)?.Valid ? (e.OriginEnableMovementSync && (e.VehicleEntity?.GetComponent(75) ?? r.Entity?.GetComponent(75))?.SetEnableMovementSync(!0, "无画面传送门: 传送完成"); this.oRg(e)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Teleport", 7, "无画面传送门:失败,找不到当前玩家角色")), TimerSystem_1.TimerSystem.Next(() =>
         {
             SceneItemNoRenderPortalComponent_1.P6a.delete(e.OtherActor)
         })
@@ -554,10 +560,33 @@ this.wDe], ["ActorPos", Vector_1.Vector.Create(e.OtherActor?.D_GetTransform().Ge
         var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.TIl)?.Entity;
         e && EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.OnActorInOutRangeLocal; this.qrg) && EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.OnActorInOutRangeLocal; this.qrg)
     }
-    oRg()
+    oRg(e)
     {
-        var e = this.R0n?.Config.ActionAfterTeleport;
-        e && "Dodge" === e && (ControllerHolder_1.ControllerHolder.InputController.InputAxis(InputEnums_1.EInputAxis.MoveForward, PORTAL_MOVE_FORWARD_INPUT_SCALE), ControllerHolder_1.ControllerHolder.InputController.InputAction(InputEnums_1.EInputAction.闪避, 1))
+        var t = this.R0n?.Config.ActionAfterTeleport;
+        if (t) switch (t)
+        {
+            case "Dodge":
+                ControllerHolder_1.ControllerHolder.InputController.InputAxis(InputEnums_1.EInputAxis.MoveForward, PORTAL_MOVE_FORWARD_INPUT_SCALE), ControllerHolder_1.ControllerHolder.InputController.InputAction(InputEnums_1.EInputAction.闪避, 1);
+                break;
+            case "SlideRailStart":
+                this.pxv(e)
+        }
+    }
+    pxv(e)
+    {
+        var t, r, o;
+        e.VehicleEntity ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 106, "无画面传送门: 传送后滑轨启动跳过, 当前正在驾驶载具", ["CreatureDataId";
+this.Wpo], ["PbDataId";
+this.wDe]) : e.OtherEntity ? (o = ((ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.TIl)?.Entity)?.GetComponent(234))?.R0n?.Config.AfterTeleportConfig; t = this.R0n?.Config.AfterTeleportConfig; r = o?.RailEntityId ?? t?.RailEntityId; o = o?.SlidePerformDaPath ?? t?.SlidePerformDaPath, r && o ? ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(r) ? (EventSystem_1.EventSystem.EmitWithTarget(e.OtherEntity, EventDefine_1.EEventName.RequestRestartRailSlide, r, o, "无画面传送门传送后启动滑轨"), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 106, "无画面传送门: 通知传送后启动滑轨", ["CreatureDataId";
+this.Wpo], ["PbDataId";
+this.wDe], ["TargetPbDataId";
+this.TIl], ["RailEntityId", r], ["SlidePerformDaPath", o])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 106, "无画面传送门: 传送后滑轨启动失败, 找不到滑轨实体配置", ["CreatureDataId";
+this.Wpo], ["PbDataId";
+this.wDe], ["RailEntityId", r]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 106, "无画面传送门: 传送后滑轨启动失败, 缺少滑轨实体或滑行表现DA配置", ["CreatureDataId";
+this.Wpo], ["PbDataId";
+this.wDe], ["TargetPbDataId";
+this.TIl], ["RailEntityId", r ?? 0], ["SlidePerformDaPath", o ?? ""])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 106, "无画面传送门: 传送后滑轨启动失败, 找不到过门实体", ["PbDataId";
+this.wDe])
     }
     v4a(e)
     {
@@ -569,18 +598,18 @@ this.wDe], ["ActorPos", Vector_1.Vector.Create(e.OtherActor?.D_GetTransform().Ge
             e = e.VehicleEntity?.GetComponent(0)?.GetCreatureDataId() ?? INVALID_VEHICLE_SERVER_ENTITY_ID;
             LevelGeneralNetworks_1.LevelGeneralNetworks.RequestClientTeleportByNoRenderPortal(t, e, r, o; e =>
             {
-                e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "无画面传送门: RequestRolePassPortal请求失败", ["ConfigId", t], ["Location", r], ["Rotation", o], ["Code", e?.Q4n])
+                e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "无画面传送门: RequestRolePassPortal请求失败", ["ConfigId", t], ["Location", r], ["Rotation", o], ["Code", e?.Q4n])
             })
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "无画面传送门: RequestRolePassPortal获取Transform出错", ["ConfigId";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "无画面传送门: RequestRolePassPortal获取Transform出错", ["ConfigId";
 this.wDe])
     }
-    gZp(t)
+    vZp(t)
     {
         if (t?.IsValid())
         {
-            let e = SceneItemNoRenderPortalComponent_1.fZp.get(t);
-            e || (e = new PortalRecentTeleportRecord, SceneItemNoRenderPortalComponent_1.fZp.set(t, e));
+            let e = SceneItemNoRenderPortalComponent_1.yZp.get(t);
+            e || (e = new PortalRecentTeleportRecord, SceneItemNoRenderPortalComponent_1.yZp.set(t, e));
             e.PortalPbDataId = this.wDe;
             e.LastTeleportTimeMs = TimeUtil_1.TimeUtil.GetServerTimeStamp();
             var r = this.GetTriggerComp();
@@ -589,68 +618,68 @@ this.wDe])
             e.HasLeftTrigger = !r
         }
     }
-    dZp(e)
-    {
-        e?.IsValid() && (e = SceneItemNoRenderPortalComponent_1.fZp.get(e)) && e.PortalPbDataId === this.wDe && (e.HasLeftTrigger = !0)
-    }
     CZp(e)
     {
-        var t = SceneItemNoRenderPortalComponent_1.fZp.get(e);
-        t && t.PortalPbDataId === this.wDe && SceneItemNoRenderPortalComponent_1.fZp.delete(e)
+        e?.IsValid() && (e = SceneItemNoRenderPortalComponent_1.yZp.get(e)) && e.PortalPbDataId === this.wDe && (e.HasLeftTrigger = !0)
     }
-    pZp(e)
+    SZp(e)
     {
-        var t = SceneItemNoRenderPortalComponent_1.fZp.get(e);
+        var t = SceneItemNoRenderPortalComponent_1.yZp.get(e);
+        t && t.PortalPbDataId === this.wDe && SceneItemNoRenderPortalComponent_1.yZp.delete(e)
+    }
+    MZp(e)
+    {
+        var t = SceneItemNoRenderPortalComponent_1.yZp.get(e);
         if (t)
         {
             if (e.IsValid() && t.PortalPbDataId === this.wDe) return t;
-            SceneItemNoRenderPortalComponent_1.fZp.delete(e)
+            SceneItemNoRenderPortalComponent_1.yZp.delete(e)
         }
     }
-    static vZp()
+    static EZp()
     {
         for (; this.oWa.length < PORTAL_TEMP_VECTOR_COUNT;) this.oWa.push(Vector_1.Vector.Create())
     }
-    mZp(e, t)
+    pZp(e, t)
     {
-        var r = this.pZp(e);
+        var r = this.MZp(e);
         if (r)
         {
             var o = TimeUtil_1.TimeUtil.GetServerTimeStamp();
-            if (!r.HasLeftTrigger) return this.yZp("未离开出口Trigger，不允许再次触发", e, r, ["NowTimeMs", o]), !1;
-            SceneItemNoRenderPortalComponent_1.vZp();
+            if (!r.HasLeftTrigger) return this.IZp("未离开出口Trigger，不允许再次触发", e, r, ["NowTimeMs", o]), !1;
+            SceneItemNoRenderPortalComponent_1.EZp();
             var i = SceneItemNoRenderPortalComponent_1.oWa[0];
             a = SceneItemNoRenderPortalComponent_1.oWa[1];
-            if (!this.SZp(e, t, i, a)) return this.yZp("无法获取有效的速度方向或重力方向，保守拦截", e, r, ["NowTimeMs", o], ["HasVehicleEntity", !!t]), !1;
+            if (!this.TZp(e, t, i, a)) return this.IZp("无法获取有效的速度方向或重力方向，保守拦截", e, r, ["NowTimeMs", o], ["HasVehicleEntity", !!t]), !1;
             t = SceneItemNoRenderPortalComponent_1.oWa[2];
-            if (t.FromUeVector(this.GetTriggerActor()?.D_GetActorForwardVector() ?? Vector_1.Vector.ZeroVectorDouble), t.IsNearlyZero() || a.IsNearlyZero()) return this.yZp("门Forward或重力方向非法，保守拦截", e, r, ["NowTimeMs", o], ["PortalForwardDir", t], ["GravityDir", a]), !1;
+            if (t.FromUeVector(this.GetTriggerActor()?.D_GetActorForwardVector() ?? Vector_1.Vector.ZeroVectorDouble), t.IsNearlyZero() || a.IsNearlyZero()) return this.IZp("门Forward或重力方向非法，保守拦截", e, r, ["NowTimeMs", o], ["PortalForwardDir", t], ["GravityDir", a]), !1;
             t.Normalize(), a.Normalize();
             var n = SceneItemNoRenderPortalComponent_1.oWa[3];
             s = (n.DeepCopy(i), SceneItemNoRenderPortalComponent_1.oWa[4]);
-            if (s.DeepCopy(t); this.MZp(n, a); this.MZp(s, a), !n.IsNearlyZero() && !s.IsNearlyZero())
+            if (s.DeepCopy(t); this.RZp(n, a); this.RZp(s, a), !n.IsNearlyZero() && !s.IsNearlyZero())
             {
                 n.Normalize(), s.Normalize();
                 var _ = n.DotProduct(s);
                 if (_ >= PORTAL_ENTER_DIRECTION_DOT_THRESHOLD)
                 {
                     var l = this.GetTriggerActor();
-                    if (!l) return this.yZp("速度在门平面投影后仍指向远离门方向，且TriggerActor无效，拦截传送", e, r, ["NowTimeMs", o], ["VelocityDir", i], ["GravityDir", a], ["PortalForwardDir", t], ["VelocityProject", n], ["PortalForwardProject", s], ["ProjectedDot", _]), !1;
+                    if (!l) return this.IZp("速度在门平面投影后仍指向远离门方向，且TriggerActor无效，拦截传送", e, r, ["NowTimeMs", o], ["VelocityDir", i], ["GravityDir", a], ["PortalForwardDir", t], ["VelocityProject", n], ["PortalForwardProject", s], ["ProjectedDot", _]), !1;
                     var h = SceneItemNoRenderPortalComponent_1.oWa[5];
                     l = (h.FromUeVector(e.D_K2_GetActorLocation()), MathUtils_1.MathUtils.CommonTempVector.FromUeVector(l.D_K2_GetActorLocation()), h.SubtractionEqual(MathUtils_1.MathUtils.CommonTempVector), h.DotProduct(t));
-                    if (l >= -MathUtils_1.MathUtils.SmallNumber) return this.yZp("速度在门平面投影后仍指向远离门方向，且角色仍在门前侧，拦截传送", e, r, ["NowTimeMs", o], ["VelocityDir", i], ["GravityDir", a], ["PortalForwardDir", t], ["VelocityProject", n], ["PortalForwardProject", s], ["ProjectedDot", _], ["PortalToActor", h], ["PortalSideDot", l]), !1
+                    if (l >= -MathUtils_1.MathUtils.SmallNumber) return this.IZp("速度在门平面投影后仍指向远离门方向，且角色仍在门前侧，拦截传送", e, r, ["NowTimeMs", o], ["VelocityDir", i], ["GravityDir", a], ["PortalForwardDir", t], ["VelocityProject", n], ["PortalForwardProject", s], ["ProjectedDot", _], ["PortalToActor", h], ["PortalSideDot", l]), !1
                 }
             }
             t = Math.abs(i.DotProduct(a));
             if (t >= PORTAL_REENTER_GRAVITY_ONLY_DOT_THRESHOLD)
             {
                 _ = o - r.LastTeleportTimeMs;
-                if (_ < PORTAL_REENTER_COOLDOWN_MS) return this.yZp("近似纯重力回落，且距离上次出门时间过近，拦截传送", e, r, ["NowTimeMs", o], ["DeltaTimeMs", _], ["CooldownMs", PORTAL_REENTER_COOLDOWN_MS], ["GravityDot", t], ["GravityOnlyDotThreshold", PORTAL_REENTER_GRAVITY_ONLY_DOT_THRESHOLD], ["VelocityDir", i], ["GravityDir", a], ["VelocityProject", n], ["PortalForwardProject", s]), !1
+                if (_ < PORTAL_REENTER_COOLDOWN_MS) return this.IZp("近似纯重力回落，且距离上次出门时间过近，拦截传送", e, r, ["NowTimeMs", o], ["DeltaTimeMs", _], ["CooldownMs", PORTAL_REENTER_COOLDOWN_MS], ["GravityDot", t], ["GravityOnlyDotThreshold", PORTAL_REENTER_GRAVITY_ONLY_DOT_THRESHOLD], ["VelocityDir", i], ["GravityDir", a], ["VelocityProject", n], ["PortalForwardProject", s]), !1
             }
-            this.CZp(e)
+            this.SZp(e)
         }
         return !0
     }
-    SZp(e, t, r, o)
+    TZp(e, t, r, o)
     {
         if (t)
         {
@@ -666,28 +695,28 @@ this.wDe])
         }
         return !r.IsNearlyZero() && !o.IsNearlyZero() && (r.Normalize(), o.Normalize(), !0)
     }
-    MZp(e, t)
+    RZp(e, t)
     {
         var r = Vector_1.Vector.Create(t);
         r.Multiply(e.DotProduct(t), r), e.SubtractionEqual(r)
     }
-    cZp()
+    fZp()
     {
         var e, t;
         r = [];
-        for ([e, t] of SceneItemNoRenderPortalComponent_1.fZp) t.PortalPbDataId === this.wDe && r.push(e);
+        for ([e, t] of SceneItemNoRenderPortalComponent_1.yZp) t.PortalPbDataId === this.wDe && r.push(e);
         let o = 0;
-        for (const i of r) SceneItemNoRenderPortalComponent_1.fZp.delete(i) && o++;
-        0 < o && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 105, "无画面传送门: 清理当前门实例关联的出口防抖记录", ["CreatureDataId";
+        for (const i of r) SceneItemNoRenderPortalComponent_1.yZp.delete(i) && o++;
+        0 < o && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 106, "无画面传送门: 清理当前门实例关联的出口防抖记录", ["CreatureDataId";
 this.Wpo], ["PbDataId";
-this.wDe], ["RemovedCount", o], ["RecentRecordCount", SceneItemNoRenderPortalComponent_1.fZp.size])
+this.wDe], ["RemovedCount", o], ["RecentRecordCount", SceneItemNoRenderPortalComponent_1.yZp.size])
     }
-    yZp(e, t, r, ...o)
+    IZp(e, t, r, ...o)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 105, "无画面传送门: 出口门防抖拦截", ["Reason", e], ["CreatureDataId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 106, "无画面传送门: 出口门防抖拦截", ["Reason", e], ["CreatureDataId";
 this.Wpo], ["PbDataId";
 this.wDe], ["ActorName";
-t.GetName()], ["RecordPortalPbDataId", r.PortalPbDataId], ["RecordLastTeleportTimeMs", r.LastTeleportTimeMs], ["RecordHasLeftTrigger", r.HasLeftTrigger], ["RecentRecordCount", SceneItemNoRenderPortalComponent_1.fZp.size], ...o)
+t.GetName()], ["RecordPortalPbDataId", r.PortalPbDataId], ["RecordLastTeleportTimeMs", r.LastTeleportTimeMs], ["RecordHasLeftTrigger", r.HasLeftTrigger], ["RecentRecordCount", SceneItemNoRenderPortalComponent_1.yZp.size], ...o)
     }
     dIa(e)
     {
@@ -720,7 +749,7 @@ t.GetName()], ["RecordPortalPbDataId", r.PortalPbDataId], ["RecordLastTeleportTi
                 e = PortalUtils_1.PortalUtils.GetMappingOffsetTransformByPortalTransform(t.D_GetTransform(), a, o, i, r.Velocity, PORTAL_TELEPORT_OFFSET, !0)
             }
             if (!e) return !1;
-            this.Rll(e.GetLocation(); e.GetLocation(), void 0, t.CharacterActorComponent) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "无画面传送门: 检查到玩家出门位置有碰撞，有穿地风险", ["CreatureDataId";
+            this.Rll(e.GetLocation(); e.GetLocation(), void 0, t.CharacterActorComponent) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "无画面传送门: 检查到玩家出门位置有碰撞，有穿地风险", ["CreatureDataId";
 this.Wpo], ["PbDataId";
 this.wDe]), ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(PORTAL_DEBUG_KEY)) && ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText("无画面传送门: 检查到玩家出门位置有碰撞，有穿地风险")
         }
@@ -764,7 +793,7 @@ SceneItemNoRenderPortalComponent.DIl = void 0;
 SceneItemNoRenderPortalComponent.AIl = void 0;
 SceneItemNoRenderPortalComponent.xIl = void 0;
 SceneItemNoRenderPortalComponent.P6a = new Set;
-SceneItemNoRenderPortalComponent.fZp = new Map;
+SceneItemNoRenderPortalComponent.yZp = new Map;
 SceneItemNoRenderPortalComponent = SceneItemNoRenderPortalComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(234)], SceneItemNoRenderPortalComponent);
 exports.SceneItemNoRenderPortalComponent = SceneItemNoRenderPortalComponent;
 //# sourceMappingURL=SceneItemNoRenderPortalComponent.js.map

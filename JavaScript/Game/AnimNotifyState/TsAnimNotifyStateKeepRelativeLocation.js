@@ -13,10 +13,11 @@ TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 GlobalData_1 = require("../GlobalData");
 ModelManager_1 = require("../Manager/ModelManager");
 ColorUtils_1 = require("../Utils/ColorUtils");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
 DEBUG_SPHERE_RADIUS = 30;
 DEBUG_SPHERE_SEGMENTS = 10;
 MODEL_BUFFER_INTERVAL = .1;
-class TsAnimNotifyStateKeepRelativeLocation extends UE.KuroAnimNotifyState
+class TsAnimNotifyStateKeepRelativeLocation extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -30,7 +31,9 @@ class TsAnimNotifyStateKeepRelativeLocation extends UE.KuroAnimNotifyState
         this.DebugDraw = !1
     }
     Constructor()
-    {}
+    {
+        super.Constructor()
+    }
     K2_NotifyBegin(t, e, i)
     {
         t = t.GetOwner();
@@ -48,9 +51,9 @@ class TsAnimNotifyStateKeepRelativeLocation extends UE.KuroAnimNotifyState
     }
     K2_NotifyTick(t, e, i)
     {
-        var a, o, r;
+        var a, o, s;
         t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !(!(a = t.CharacterActorComponent)?.Valid || !a.IsAutonomousProxy || void 0 === (t = TsAnimNotifyStateKeepRelativeLocation.CacheMap?.get(t)) || (o = (r = a.Entity.GetComponent(346)?.GetEcologyAttachTarget())?.Entity, !r?.Valid) || !o?.Valid || !(r = o.GetComponent(3))?.Valid || (this.KeepRelativeLocation(a, r, t, i), 0))
+        return t instanceof TsBaseCharacter_1.default && !(!(a = t.CharacterActorComponent)?.Valid || !a.IsAutonomousProxy || void 0 === (t = TsAnimNotifyStateKeepRelativeLocation.CacheMap?.get(t)) || (o = (s = a.Entity.GetComponent(346)?.GetEcologyAttachTarget())?.Entity, !s?.Valid) || !o?.Valid || !(s = o.GetComponent(3))?.Valid || (this.KeepRelativeLocation(a, s, t, i), 0))
     }
     K2_NotifyEnd(t, e)
     {
@@ -67,18 +70,18 @@ class TsAnimNotifyStateKeepRelativeLocation extends UE.KuroAnimNotifyState
         e = this.ComputeSmoothLocation(t, e, i, a);
         i = t.Entity.GetComponent(192);
         o = i?.Valid && a > MODEL_BUFFER_INTERVAL;
-        r = o ? i.GetMeshTransform() : void 0;
-        t.SetActorLocation(e.ToUeVector(), "TsAnimNotifyStateKeepRelativeLocation", !1), o && r && i.SetModelBuffer(r, a * CommonDefine_1.MILLIONSECOND_PER_SECOND * ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation)
+        s = o ? i.GetMeshTransform() : void 0;
+        t.SetActorLocation(e.ToUeVector(), "TsAnimNotifyStateKeepRelativeLocation", !1), o && s && i.SetModelBuffer(s, a * CommonDefine_1.MILLIONSECOND_PER_SECOND * ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation)
     }
     ComputeSmoothLocation(t, e, i, a)
     {
         var o = TsAnimNotifyStateKeepRelativeLocation.TmpVector3;
-        r = (e.Subtraction(t.ActorLocationProxy, o), o.Size());
-        if (r < MathUtils_1.MathUtils.KindaSmallNumber) return e;
+        s = (e.Subtraction(t.ActorLocationProxy, o), o.Size());
+        if (s < MathUtils_1.MathUtils.KindaSmallNumber) return e;
         var i = i - this.GetCurrentTimeLength();
-        s = a < i && i > MathUtils_1.MathUtils.KindaSmallNumber;
+        r = a < i && i > MathUtils_1.MathUtils.KindaSmallNumber;
         let n = 0;
-        return n = s ? r * (a / i) : this.ChaseTimeConstant > MathUtils_1.MathUtils.KindaSmallNumber ? r * (1 - Math.exp(-a / this.ChaseTimeConstant)) : 0 < this.MaxSpeed ? this.MaxSpeed * a : r, (n = 0 < this.MaxSpeed && (s = this.MaxSpeed * a, n > s) ? s : n) >= r ? e : (o.MultiplyEqual(n / r), o.AdditionEqual(t.ActorLocationProxy), o)
+        return n = r ? s * (a / i) : this.ChaseTimeConstant > MathUtils_1.MathUtils.KindaSmallNumber ? s * (1 - Math.exp(-a / this.ChaseTimeConstant)) : 0 < this.MaxSpeed ? this.MaxSpeed * a : s, (n = 0 < this.MaxSpeed && (r = this.MaxSpeed * a, n > r) ? r : n) >= s ? e : (o.MultiplyEqual(n / s), o.AdditionEqual(t.ActorLocationProxy), o)
     }
     GetTargetLocation(t)
     {

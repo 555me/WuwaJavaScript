@@ -87,7 +87,7 @@ class EditSceneFormationView extends UiViewBase_1.UiViewBase
             t = ModelManager_1.ModelManager.EditFormationModel;
             o = t.GetEditingRolePosition(this._5t, e);
             a = this.u5t;
-            UiSceneManager_1.UiSceneManager.SelectFormationPosition = -1, UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByOpenView(this.Info.Name, void 0, !0), t.IsInEditingFormation(this._5t, e) ? t.GetEditingRoleId(this._5t, a) ? o === a ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "编队角色位置相同，换下", ["位置", a]); t.SetEditingRoleId(this._5t, a)) : (i = t.GetEditingRoleId(this._5t, a), Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "编队角色更换"); t.SetEditingRoleId(this._5t, a, e); t.SetEditingRoleId(this._5t, o, i)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "编队角色换下", ["位置", o]); t.SetEditingRoleId(this._5t, o)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 48, "编队角色加入", ["位置", a], ["roleId", e]); t.SetEditingRoleId(this._5t; this.u5t, e); this.T5t(e))
+            UiSceneManager_1.UiSceneManager.SelectFormationPosition = -1, UiCameraAnimationManager_1.UiCameraAnimationManager.PushCameraHandleByOpenView(this.Info.Name, void 0, !0), t.IsInEditingFormation(this._5t, e) ? t.GetEditingRoleId(this._5t, a) ? o === a ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 49, "编队角色位置相同，换下", ["位置", a]); t.SetEditingRoleId(this._5t, a)) : (i = t.GetEditingRoleId(this._5t, a), Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 49, "编队角色更换"); t.SetEditingRoleId(this._5t, a, e); t.SetEditingRoleId(this._5t, o, i)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 49, "编队角色换下", ["位置", o]); t.SetEditingRoleId(this._5t, o)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Formation", 49, "编队角色加入", ["位置", a], ["roleId", e]); t.SetEditingRoleId(this._5t; this.u5t, e); this.T5t(e))
         };
         this.g5t = e =>
         {
@@ -204,7 +204,7 @@ this.G4t]]
         var i = 0 !== ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingState();
         i = (this.aPg = ModelManager_1.ModelManager.RoleModel.CanUseSpecialTrialRole(); this.DOf = this.aPg && !i, ModelManager_1.ModelManager.EditFormationModel);
         t = i.GetCurrentFormationId;
-        if (void 0 === t) Log_1.Log.CheckError() && Log_1.Log.Error("Formation", 48, "打开大世界编队界面时，当前编队为空");
+        if (void 0 === t) Log_1.Log.CheckError() && Log_1.Log.Error("Formation", 49, "打开大世界编队界面时，当前编队为空");
         else
         {
             this._5t = t;
@@ -327,13 +327,13 @@ this.G4t]]
             i = this.l5t[i - 1]?.GetRootItem();
             if (i) return [i, i]
         }
-        Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 53, "聚焦引导extraParam项配置有误", ["configParams", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 54, "聚焦引导extraParam项配置有误", ["configParams", e])
     }
     T5t(e)
     {
         var i;
         t = (ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(e))?.GetRoleSkinId();
-        t ? (i = ConfigManager_1.ConfigManager.AudioConfig?.GetRoleConfig(t)?.JoinTeamEvent) && (AudioSystem_1.AudioSystem.PostEvent("play_ui_fx_spl_team_role_choose"), AudioSystem_1.AudioSystem.PostEvent(i), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[Game.EditFormationView] PostEvent", ["Event", i], ["skinId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[Game.EditFormationView] 没有皮肤ID", ["roleId", e])
+        t ? (i = ConfigManager_1.ConfigManager.AudioConfig?.GetRoleConfig(t)?.JoinTeamEvent) && (AudioSystem_1.AudioSystem.PostEvent("play_ui_fx_spl_team_role_choose"), AudioSystem_1.AudioSystem.PostEvent(i), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 43, "[Game.EditFormationView] PostEvent", ["Event", i], ["skinId", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 43, "[Game.EditFormationView] 没有皮肤ID", ["roleId", e])
     }
     v5t()
     {

@@ -34,7 +34,7 @@ class ExtraMeshInfo
     }
     RemoveUsage()
     {
-        this.UsageCount <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 25, "ExtraMeshInfo UsageCount计数错误", ["Name";
+        this.UsageCount <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 26, "ExtraMeshInfo UsageCount计数错误", ["Name";
 this.Name], ["UsageCount";
 this.UsageCount]) : (--this.UsageCount; 0 === this.UsageCount && (this.Component.SetVisibility(!1); this.Component.SetComponentTickEnabled(!1); this.Component.SetMasterPoseComponent(void 0)))
     }
@@ -53,15 +53,15 @@ class CharExtraMesh extends CharRenderBase_1.CharRenderBase
     EnsureExtraMesh(e)
     {
         var t, r, s;
-        this.ExtraMeshes.has(e) || ((s = this.RenderComponent.GetSkeletalMeshComponent(RenderConfig_1.RenderConfig.MaterialControlBodyCaseArray[0])) ? (t = RenderConfig_1.RenderConfig.GenerateExtraMeshName(e); r = this.GetRenderingComponent().GetCachedOwner().AddComponentByClass(UE.SkeletalMeshComponent.StaticClass(), !1, void 0, !1, new UE.FName(t)); s = new ExtraMeshInfo(s, r, t); this.ExtraMeshes.set(e, s); this.RenderComponent?.AddComponentWithEmptyMaterial(s.Name, r)) : Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 25, "EnsureExtraMesh未找到源骨骼网格体组件", ["SourceSkeletalName", e]))
+        this.ExtraMeshes.has(e) || ((s = this.RenderComponent.GetSkeletalMeshComponent(RenderConfig_1.RenderConfig.MaterialControlBodyCaseArray[0])) ? (t = RenderConfig_1.RenderConfig.GenerateExtraMeshName(e); r = this.GetRenderingComponent().GetCachedOwner().AddComponentByClass(UE.SkeletalMeshComponent.StaticClass(), !1, void 0, !1, new UE.FName(t)); s = new ExtraMeshInfo(s, r, t); this.ExtraMeshes.set(e, s); this.RenderComponent?.AddComponentWithEmptyMaterial(s.Name, r)) : Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 26, "EnsureExtraMesh未找到源骨骼网格体组件", ["SourceSkeletalName", e]))
     }
     AddExtraSkeletalMeshUsage(e)
     {
-        this.ExtraMeshes.has(e) ? this.ExtraMeshes.get(e).AddUsage() : Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 25, "找不到ExtraMesh", ["SourceSkeletalName", e])
+        this.ExtraMeshes.has(e) ? this.ExtraMeshes.get(e).AddUsage() : Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 26, "找不到ExtraMesh", ["SourceSkeletalName", e])
     }
     RemoveExtraSkeletalMeshUsage(e)
     {
-        this.ExtraMeshes.has(e) ? this.ExtraMeshes.get(e).RemoveUsage() : Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 25, "找不到ExtraMesh", ["SourceSkeletalName", e])
+        this.ExtraMeshes.has(e) ? this.ExtraMeshes.get(e).RemoveUsage() : Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 26, "找不到ExtraMesh", ["SourceSkeletalName", e])
     }
     GetComponentId()
     {

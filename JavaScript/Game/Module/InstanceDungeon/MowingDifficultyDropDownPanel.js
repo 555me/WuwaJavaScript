@@ -64,7 +64,7 @@ class MowingDifficultyDropDownPanel extends UiPanelBase_1.UiPanelBase
         {
             var i;
             o = ActivityMowingController_1.ActivityMowingController.GetMowingActivityData();
-            o ? this.m_i ? (i = TakeWeedsDifficultyById_1.configTakeWeedsDifficultyById.GetConfig(e.Id).RecommendedLevel.toString(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "RecommendLevel", i), ActivityMowingController_1.ActivityMowingController.RequestSetDifficultyAll(o.Id, e.Id)) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "当前没有割草活动副本数据") : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "当前没有割草活动数据")
+            o ? this.m_i ? (i = TakeWeedsDifficultyById_1.configTakeWeedsDifficultyById.GetConfig(e.Id).RecommendedLevel.toString(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), "RecommendLevel", i), ActivityMowingController_1.ActivityMowingController.RequestSetDifficultyAll(o.Id, e.Id)) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 38, "当前没有割草活动副本数据") : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 38, "当前没有割草活动数据")
         }
     }
     OnRegisterComponent()
@@ -98,7 +98,7 @@ class MowingDifficultyDropDownPanel extends UiPanelBase_1.UiPanelBase
         this.NUe = t;
         this.m_i = KillMonstersScoresByInstanceID_1.configKillMonstersScoresByInstanceID.GetConfig(this.NUe);
         t = ActivityMowingController_1.ActivityMowingController.GetMowingActivityData();
-        t ? this.c_i?.InitScroll(this.v_i(); this.g_i; t.GetLevelDiffIndex(this.NUe)) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "当前没有割草活动数据")
+        t ? this.c_i?.InitScroll(this.v_i(); this.g_i; t.GetLevelDiffIndex(this.NUe)) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 38, "当前没有割草活动数据")
     }
 }
 exports.MowingDifficultyDropDownPanel = MowingDifficultyDropDownPanel;

@@ -58,7 +58,7 @@ class NpcMaterialController
             const e = RenderConfig_1.RenderConfig.HolographicPath;
             ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.PD_CharacterControllerDataGroup_C; t =>
             {
-                this.ActorComp?.Actor.IsValid() && (t?.IsValid() ? this.ActorComp.Actor.CharRenderingComponent?.AddMaterialControllerDataGroup(t) : Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 50, "[NpcMaterialController.LoadAndSetHolographicEffect] 无法找到投影材质效果DA", ["EffectPath", e], ["PbDataId";
+                this.ActorComp?.Actor.IsValid() && (t?.IsValid() ? this.ActorComp.Actor.CharRenderingComponent?.AddMaterialControllerDataGroup(t) : Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 51, "[NpcMaterialController.LoadAndSetHolographicEffect] 无法找到投影材质效果DA", ["EffectPath", e], ["PbDataId";
 this.CreatureData?.GetPbDataId()]))
             })
         }
@@ -69,7 +69,7 @@ this.CreatureData?.GetPbDataId()]))
         const i = new NpcMatHandleInfo;
         return ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.PrimaryDataAsset; t =>
         {
-            this.ActorComp?.Actor?.IsValid() && (t?.IsValid() ? this.ApplyMaterialEffectInternal(t, i) : Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 50, "[NpcMaterialController.ApplyMaterialEffect] 加载DA失败", ["EffectPath", e], ["PbDataId";
+            this.ActorComp?.Actor?.IsValid() && (t?.IsValid() ? this.ApplyMaterialEffectInternal(t, i) : Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 51, "[NpcMaterialController.ApplyMaterialEffect] 加载DA失败", ["EffectPath", e], ["PbDataId";
 this.CreatureData?.GetPbDataId()]))
         }), i.Id
     }
@@ -84,7 +84,7 @@ this.CreatureData?.GetPbDataId()]))
         {
             let t = 0;
             e = 0;
-            i.IsA(UE.PD_HolographicEffect_C.StaticClass()) ? (t = 1; e = -1; this.ApplySimpleMaterialEffectByAsset(i)) : i.IsA(UE.PD_CharacterControllerDataGroup_C.StaticClass()) ? (t = 3; e = this.ActorComp?.Actor.CharRenderingComponent?.AddMaterialControllerDataGroup(i) ?? 0) : i.IsA(UE.PD_CharacterControllerData_C.StaticClass()) && (t = 2; e = this.ActorComp?.Actor.CharRenderingComponent?.AddMaterialControllerData(i) ?? 0), e ? (s.Type = t; s.Handle = e; this.MaterialEffectHandleMap.set(s.Id, s)) : Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 50, "无法识别的材质特效类型", ["Effect";
+            i.IsA(UE.PD_HolographicEffect_C.StaticClass()) ? (t = 1; e = -1; this.ApplySimpleMaterialEffectByAsset(i)) : i.IsA(UE.PD_CharacterControllerDataGroup_C.StaticClass()) ? (t = 3; e = this.ActorComp?.Actor.CharRenderingComponent?.AddMaterialControllerDataGroup(i) ?? 0) : i.IsA(UE.PD_CharacterControllerData_C.StaticClass()) && (t = 2; e = this.ActorComp?.Actor.CharRenderingComponent?.AddMaterialControllerData(i) ?? 0), e ? (s.Type = t; s.Handle = e; this.MaterialEffectHandleMap.set(s.Id, s)) : Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 51, "无法识别的材质特效类型", ["Effect";
 i.GetName()], ["PbDataId";
 this.CreatureData?.GetPbDataId()])
         }
@@ -93,7 +93,7 @@ this.CreatureData?.GetPbDataId()])
     {
         "" !== e && "None" !== e && this.SimpleMatControlComponent?.IsValid() && ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.PD_HolographicEffect_C; t =>
         {
-            this.ActorComp.Actor?.IsValid() && this.SimpleMatControlComponent?.IsValid() && (t?.IsValid() ? this.ApplySimpleMaterialEffectByAsset(t) : Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 50, "[NpcMaterialController.ApplySimpleMaterialEffect] 加载DA失败", ["EffectPath", e], ["PbDataId";
+            this.ActorComp.Actor?.IsValid() && this.SimpleMatControlComponent?.IsValid() && (t?.IsValid() ? this.ApplySimpleMaterialEffectByAsset(t) : Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 51, "[NpcMaterialController.ApplySimpleMaterialEffect] 加载DA失败", ["EffectPath", e], ["PbDataId";
 this.CreatureData?.GetPbDataId()]))
         })
     }

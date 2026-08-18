@@ -47,18 +47,18 @@ class AnchorGameplayView extends CommonQteViewBase_1.CommonQteViewBase
         this.vKe = t =>
         {
             var e, i, s;
-            this.IsQteEnd || this.IsQtePause || !this.NHc || !this.GHc ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 31, "[AnchorGameplayView] OnPointerDrag", ["IsQteEnd";
+            this.IsQteEnd || this.IsQtePause || !this.NHc || !this.GHc ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 32, "[AnchorGameplayView] OnPointerDrag", ["IsQteEnd";
 this.IsQteEnd], ["IsQtePause";
 this.IsQtePause], ["MoveCurve";
 this.NHc], ["ClickedBtn";
-this.GHc]) : (t = t.pointerPosition; e = Vector2D_1.Vector2D.Create(), LguiUtil_1.LguiUtil.ConvertPointerPositionToLguiPosition(t, e); i = (e.Y - this.LCa.Y) / this.U1e; this.FHc += -1 * i; this.FHc = MathUtils_1.MathUtils.Clamp(this.FHc, 0, 1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 31, "[AnchorGameplayView] OnPointerDrag", ["deltaPercentage", i], ["CurPercentage";
-this.FHc]); i = this.NHc.GetVectorValue(this.FHc); this.OHc.SetUIRelativeLocation(i); i = Vector2D_1.Vector2D.Create(this.OHc.GetLGUISpaceAbsolutePosition()); s = Vector2D_1.Vector2D.Create(e), Vector2D_1.Vector2D.Distance(i, s) > this.VHc || 1 === this.FHc ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 31, "[AnchorGameplayView] OnPointerDrag Detach", ["position", t], ["itemPos", i], ["pointerPos", s], ["Dist", Vector2D_1.Vector2D.Distance(i, s)], ["DetachOffset";
+this.GHc]) : (t = t.pointerPosition; e = Vector2D_1.Vector2D.Create(), LguiUtil_1.LguiUtil.ConvertPointerPositionToLguiPosition(t, e); i = (e.Y - this.LCa.Y) / this.U1e; this.FHc += -1 * i; this.FHc = MathUtils_1.MathUtils.Clamp(this.FHc, 0, 1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 32, "[AnchorGameplayView] OnPointerDrag", ["deltaPercentage", i], ["CurPercentage";
+this.FHc]); i = this.NHc.GetVectorValue(this.FHc); this.OHc.SetUIRelativeLocation(i); i = Vector2D_1.Vector2D.Create(this.OHc.GetLGUISpaceAbsolutePosition()); s = Vector2D_1.Vector2D.Create(e), Vector2D_1.Vector2D.Distance(i, s) > this.VHc || 1 === this.FHc ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 32, "[AnchorGameplayView] OnPointerDrag Detach", ["position", t], ["itemPos", i], ["pointerPos", s], ["Dist", Vector2D_1.Vector2D.Distance(i, s)], ["DetachOffset";
 this.VHc]); this.GHc = !1; this.kxe()) : this.LCa.DeepCopy(e))
         };
         this.pKe = t =>
         {
             t = t.pointerPosition;
-            LguiUtil_1.LguiUtil.ConvertPointerPositionToLguiPosition(t; this.LCa), Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 31, "[AnchorGameplayView] OnPointerBeginDrag")
+            LguiUtil_1.LguiUtil.ConvertPointerPositionToLguiPosition(t; this.LCa), Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 32, "[AnchorGameplayView] OnPointerBeginDrag")
         };
         this.kxe = () =>
         {
@@ -67,11 +67,11 @@ this.VHc]); this.GHc = !1; this.kxe()) : this.LCa.DeepCopy(e))
         };
         this.qOi = () =>
         {
-            this.GHc = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 31, "[AnchorGameplayView]OnPress called")
+            this.GHc = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 32, "[AnchorGameplayView]OnPress called")
         };
         this.lG = () =>
         {
-            this.GHc = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 31, "[AnchorGameplayView]OnRelease called")
+            this.GHc = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 32, "[AnchorGameplayView]OnRelease called")
         };
         this.$xt = t =>
         {
@@ -83,7 +83,7 @@ this.VHc]); this.GHc = !1; this.kxe()) : this.LCa.DeepCopy(e))
         };
         this.WHc = (t, e) =>
         {
-            this.IsQteEnd || this.IsQtePause || !this.NHc || (e <= 0 ? 0 !== this.FHc && this.kxe() : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 31, "[AnchorGameplayView]OnGamepadInput called", ["value", e]); this.FHc += e * this.jHc; this.FHc = MathUtils_1.MathUtils.Clamp(this.FHc, 0, 1); e = this.NHc.GetVectorValue(this.FHc); this.OHc.SetUIRelativeLocation(e); 1 === this.FHc && this.kxe()))
+            this.IsQteEnd || this.IsQtePause || !this.NHc || (e <= 0 ? 0 !== this.FHc && this.kxe() : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 32, "[AnchorGameplayView]OnGamepadInput called", ["value", e]); this.FHc += e * this.jHc; this.FHc = MathUtils_1.MathUtils.Clamp(this.FHc, 0, 1); e = this.NHc.GetVectorValue(this.FHc); this.OHc.SetUIRelativeLocation(e); 1 === this.FHc && this.kxe()))
         }
     }
     OnRegisterComponent()
@@ -154,7 +154,7 @@ this.VHc]); this.GHc = !1; this.kxe()) : this.LCa.DeepCopy(e))
     }
     OnTick(t)
     {
-        this.Zgd ? this.t0d(t) : !this.IsQteStart || this.IsQteEnd || this.IsQtePause || (!this.CommonQteContext || this.CommonQteContext.IsInvalid() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 31, "Qte界面Context已无效, 强制关闭界面", ["State";
+        this.Zgd ? this.t0d(t) : !this.IsQteStart || this.IsQteEnd || this.IsQtePause || (!this.CommonQteContext || this.CommonQteContext.IsInvalid() ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 32, "Qte界面Context已无效, 强制关闭界面", ["State";
 this.CommonQteContext?.State]); this.HandleQteEnd()) : (this.CommonQteContext.UpdateTime(t), ModelManager_1.ModelManager.CommonQteModel?.IsRefreshMode && this.RefreshUiOffset()))
     }
     t0d(t)

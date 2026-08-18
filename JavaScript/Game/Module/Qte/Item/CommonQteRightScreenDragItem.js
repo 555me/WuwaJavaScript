@@ -71,7 +71,7 @@ class CommonQteRightScreenDragItem extends CommonQteItemBase_1.CommonQteItemBase
         };
         this.w8i = t =>
         {
-            this.IsValidInput() && this.HasBindAction && t && (this.Kad(!0); t = t.pointerPosition, LguiUtil_1.LguiUtil.ConvertPointerPositionToLguiCenterPosition(t; this.vlm); this.ylm.DeepCopy(this.vlm); this.Clm = !0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("CommonQte", 26, "开始", ["pos";
+            this.IsValidInput() && this.HasBindAction && t && (this.Kad(!0); t = t.pointerPosition, LguiUtil_1.LguiUtil.ConvertPointerPositionToLguiCenterPosition(t; this.vlm); this.ylm.DeepCopy(this.vlm); this.Clm = !0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("CommonQte", 27, "开始", ["pos";
 this.vlm.Tuple])
         };
         this.B8i = t =>
@@ -80,7 +80,7 @@ this.vlm.Tuple])
         };
         this.b8i = t =>
         {
-            this.IsValidInput() && this.HasBindAction && (this.ylm.Reset(); this.vlm.Reset(); this.Clm = !1; this.dbe = 0; this.Kad(!1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("CommonQte", 26, "放手")
+            this.IsValidInput() && this.HasBindAction && (this.ylm.Reset(); this.vlm.Reset(); this.Clm = !1; this.dbe = 0; this.Kad(!1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("CommonQte", 27, "放手")
         }
     }
     OnRegisterComponent()
@@ -126,7 +126,7 @@ this.vlm.Tuple])
     OnPlayQteStart()
     {
         this.SetUiActive(!0);
-        this.SPe?.PlayLevelSequenceByName("Start")
+        this.SPe?.PlayLevelSequenceByName("Start"), !this.IsMobile && this.IsQteInteractive && this.Qtt?.Show()
     }
     RefreshUiOffset()
     {
@@ -167,7 +167,7 @@ this.vlm.Tuple])
                 var s = this.flm.DotProduct(i) / s;
                 this.dbe += s * i.X
             }
-        else this.Clm ? (this.dbe = (this.ylm.X - this.vlm.X) / this.s7 + this.USm; s = (this.ylm.Y - this.vlm.Y) / this.s7, Math.abs(this.NHc.GetFloatValue(MathUtils_1.MathUtils.Clamp(this.dbe, 0, 1)) - s) * this.s7 > this.plm && (this.ylm.Reset(); this.vlm.Reset(); this.Clm = !1; this.Kad(!1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("CommonQte", 26, "出界")) : this.dbe = this.USm;
+        else this.Clm ? (this.dbe = (this.ylm.X - this.vlm.X) / this.s7 + this.USm; s = (this.ylm.Y - this.vlm.Y) / this.s7, Math.abs(this.NHc.GetFloatValue(MathUtils_1.MathUtils.Clamp(this.dbe, 0, 1)) - s) * this.s7 > this.plm && (this.ylm.Reset(); this.vlm.Reset(); this.Clm = !1; this.Kad(!1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("CommonQte", 27, "出界")) : this.dbe = this.USm;
         this.dbe = MathUtils_1.MathUtils.Clamp(this.dbe, 0, 1);
         this.ISm = MathUtils_1.MathUtils.InterpConstantTo(this.ISm; this.dbe, t; this.aXa);
         this.CommonQteContext.SetDraggingInfo(this.ISm, 0);

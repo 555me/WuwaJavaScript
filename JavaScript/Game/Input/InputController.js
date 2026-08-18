@@ -18,6 +18,7 @@ EventSystem_1 = require("../Common/Event/EventSystem");
 Global_1 = require("../Global");
 GlobalData_1 = require("../GlobalData");
 InputSettingsManager_1 = require("../InputSettings/InputSettingsManager");
+PTTInputLayer_1 = require("../KuroSimpleCombat/PTT/PTTInput/PTTInputLayer");
 SRInputLayer_1 = require("../KuroSimpleCombat/SR/SRInput/SRInputLayer");
 TDInputLayer_1 = require("../KuroSimpleCombat/TD/TDInput/TDInputLayer");
 ConfigManager_1 = require("../Manager/ConfigManager");
@@ -28,6 +29,7 @@ CharacterInputLayer_1 = require("../NewWorld/Character/Common/Component/Input/In
 ExtraInputLayer_1 = require("../NewWorld/Character/Common/Component/Input/InputLayer/ExtraInputLayer");
 FollowShooterInputLayer_1 = require("../NewWorld/Character/Common/Component/Input/InputLayer/FollowShooterInputLayer");
 HoldingHandsInputLayer_1 = require("../NewWorld/Character/Common/Component/Input/InputLayer/HoldingHandsInputLayer");
+InteractionInputLayer_1 = require("../NewWorld/Character/Common/Component/Input/InputLayer/InteractionInputLayer");
 ManipulateInputLayer_1 = require("../NewWorld/Character/Common/Component/Input/InputLayer/ManipulateInputLayer");
 OverShoulderInputLayer_1 = require("../NewWorld/Character/Common/Component/Input/InputLayer/OverShoulderInputLayer");
 PanoramicInputLayer_1 = require("../NewWorld/Character/Common/Component/Input/InputLayer/PanoramicInputLayer");
@@ -37,7 +39,6 @@ InputManager_1 = require("../Ui/Input/InputManager");
 InputActionLogicFactory_1 = require("./InputActionLogic/InputActionLogicFactory");
 InputDataTypeCreatorFactory_1 = require("./InputDataTypeCreator/InputDataTypeCreatorFactory");
 InputEnums_1 = require("./InputEnums");
-PTTInputLayer_1 = require("../KuroSimpleCombat/PTT/PTTInput/PTTInputLayer");
 KEY_RELEASED_TIME = -1;
 class InputController extends ControllerBase_1.ControllerBase
 {
@@ -216,15 +217,15 @@ class InputController extends ControllerBase_1.ControllerBase
             u = this.Model.GetHandlers();
             InputController.FMe.Start();
             for ([n, r] of this.Model.GetAxisValues())
-                for (const I of u)
+                for (const s of u)
                 {
-                    var i = I.GetInputFilter();
+                    var i = s.GetInputFilter();
                     if (i.BlockAxis(n))
                     {
-                        I.ClearSingleAxisInput(n, !1);
+                        s.ClearSingleAxisInput(n, !1);
                         break
                     }
-                    i.ListenToAxis(n) && (ModelManager_1.ModelManager.InputModel.IsOpenInputAxisLog && 3 === n && Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 10, "[InputLog][InputController]开始处理轴输入", ["axis", n], ["value", r]), I.HandleInputAxis(n, r))
+                    i.ListenToAxis(n) && (ModelManager_1.ModelManager.InputModel.IsOpenInputAxisLog && 3 === n && Log_1.Log.CheckInfo() && Log_1.Log.Info("Input", 10, "[InputLog][InputController]开始处理轴输入", ["axis", n], ["value", r]), s.HandleInputAxis(n, r))
                 }
             InputController.FMe.Stop(), InputController.VMe.Start();
             for ([o, a] of this.Model.GetHoldTimes())
@@ -235,9 +236,9 @@ class InputController extends ControllerBase_1.ControllerBase
                     this.Model.SetHoldTime(o, p);
                     for (const _ of u)
                     {
-                        var s = _.GetInputFilter();
-                        if (s.BlockAction(o)) break;
-                        s.ListenToAction(o) && _.HandleHoldEvent(o, p)
+                        var I = _.GetInputFilter();
+                        if (I.BlockAction(o)) break;
+                        I.ListenToAction(o) && _.HandleHoldEvent(o, p)
                     }
                 } InputController.VMe.Stop(), InputController.HMe.Start();
             try
@@ -313,26 +314,28 @@ class InputController extends ControllerBase_1.ControllerBase
                 return new ExtraInputLayer_1.ExtraInputLayer;
             case 3:
                 return new VisionInputLayer_1.VisionInputLayer;
-            case 5:
+            case 6:
                 return new FollowShooterInputLayer_1.FollowShooterInputLayer;
             case 99:
                 return new AceAntiCheatInputLayer_1.AceAntiCheatInputLayer;
-            case 6:
-                return new ManipulateInputLayer_1.ManipulateInputLayer;
             case 7:
-                return new TDInputLayer_1.TowerDefenseInputLayer;
+                return new ManipulateInputLayer_1.ManipulateInputLayer;
             case 8:
-                return new SRInputLayer_1.SurvivorsRogueInputLayer;
+                return new TDInputLayer_1.TowerDefenseInputLayer;
             case 9:
+                return new SRInputLayer_1.SurvivorsRogueInputLayer;
+            case 10:
                 return new HoldingHandsInputLayer_1.HoldingHandsInputLayer;
             case 4:
                 return new VehicleInputLayer_1.VehicleInputLayer;
-            case 10:
-                return new PanoramicInputLayer_1.PanoramicInputLayer;
             case 11:
-                return new OverShoulderInputLayer_1.OverShoulderInputLayer;
+                return new PanoramicInputLayer_1.PanoramicInputLayer;
             case 12:
+                return new OverShoulderInputLayer_1.OverShoulderInputLayer;
+            case 13:
                 return new PTTInputLayer_1.PotatoInputLayer;
+            case 5:
+                return new InteractionInputLayer_1.InteractionInputLayer;
             default:
                 return
         }

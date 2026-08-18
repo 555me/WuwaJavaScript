@@ -18,9 +18,9 @@ class CommonQteRingMatchTapItem extends CommonQteItemBase_1.CommonQteItemBase
     {
         super(...arguments);
         this.SPe = void 0;
-        this.HE0 = void 0;
-        this.jE0 = .7;
-        this.$E0 = .9;
+        this.YE0 = void 0;
+        this.zE0 = .7;
+        this.JE0 = .9;
         this.Qtt = void 0;
         this.$xt = t =>
         {
@@ -41,10 +41,10 @@ class CommonQteRingMatchTapItem extends CommonQteItemBase_1.CommonQteItemBase
     OnStart()
     {
         super.OnStart();
-        this.HE0 = this.GetButton(0);
+        this.YE0 = this.GetButton(0);
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         this.SPe.BindSequenceCloseEvent(this.$xt);
-        this.HE0?.OnPointDownCallBack.Bind(() =>
+        this.YE0?.OnPointDownCallBack.Bind(() =>
         {
             this.OnInputCallback(this.QteAction, 0)
         });
@@ -53,7 +53,7 @@ class CommonQteRingMatchTapItem extends CommonQteItemBase_1.CommonQteItemBase
     OnBeforeDestroy()
     {
         super.OnBeforeDestroy();
-        this.HE0?.OnPointDownCallBack.Unbind();
+        this.YE0?.OnPointDownCallBack.Unbind();
         this.SPe?.Clear()
     }
     OnRefreshActionUi(t)
@@ -70,17 +70,17 @@ class CommonQteRingMatchTapItem extends CommonQteItemBase_1.CommonQteItemBase
     }
     TryApplyQteUiConfig(t)
     {
-        t && (this.jE0 = t.ProgressResponseStart; this.$E0 = t.ProgressResponseEnd)
+        t && (this.zE0 = t.ProgressResponseStart; this.JE0 = t.ProgressResponseEnd)
     }
     OnPlayQteStart()
     {
         this.SetUiActive(!0);
-        this.SPe?.PlayLevelSequenceByName("Start")
+        this.SPe?.PlayLevelSequenceByName("Start"), !this.IsMobile && this.IsQteInteractive && this.Qtt?.Show()
     }
     OnInputPress()
     {
         var t;
-        this.CommonQteContext?.IsResponsible() && ((t = 0 < (t = this.CommonQteContext.Duration) ? this.CommonQteContext.PassTime / t : 0) >= this.jE0 && t <= this.$E0 ? this.CommonQteContext.Response() : this.CommonQteContext.QteFail())
+        this.CommonQteContext?.IsResponsible() && ((t = 0 < (t = this.CommonQteContext.Duration) ? this.CommonQteContext.PassTime / t : 0) >= this.zE0 && t <= this.JE0 ? this.CommonQteContext.Response() : this.CommonQteContext.QteFail())
     }
     OnHandleQteEnd()
     {

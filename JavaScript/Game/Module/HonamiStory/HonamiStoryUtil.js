@@ -210,9 +210,9 @@ class HonamiStoryUtil
             var r = ModelManager_1.ModelManager.HonamiStoryModel.DangerLevel;
             for (const n of o)
                 if (n.DangerLevel === r) return n.SteadyConsume;
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("HonamiStory", 93, "根据消耗组获取稳定值 未匹配到危险等级", ["消耗组", e], ["当前危险等级", r])
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("HonamiStory", 94, "根据消耗组获取稳定值 未匹配到危险等级", ["消耗组", e], ["当前危险等级", r])
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("HonamiStory", 93, "根据消耗组获取稳定值", ["未配置的消耗组", e]);
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("HonamiStory", 94, "根据消耗组获取稳定值", ["未配置的消耗组", e]);
         return 0
     }
     static GetDropQualityInMainQuest()

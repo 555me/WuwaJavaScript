@@ -31,7 +31,7 @@ let FloroRanchToyDataComponent = class FloroRanchToyDataComponent extends FloroR
     RefreshEntityData(o)
     {
         var e;
-        o.h5n !== Protocol_1.Aki.Protocol.dou.Edu ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanchToyDataComponent刷新数据类型错误", ["EntityType", o.h5n]) : (e = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchToyData(o.s5n); this.ToyData = e; this.Level = Number(MathUtils_1.MathUtils.LongToBigInt(o.qCp)))
+        o.h5n !== Protocol_1.Aki.Protocol.dou.Edu ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 59, "FloroRanchToyDataComponent刷新数据类型错误", ["EntityType", o.h5n]) : (e = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchToyData(o.s5n); this.ToyData = e; this.Level = Number(MathUtils_1.MathUtils.LongToBigInt(o.qCp)))
     }
     RefreshLevel(o)
     {

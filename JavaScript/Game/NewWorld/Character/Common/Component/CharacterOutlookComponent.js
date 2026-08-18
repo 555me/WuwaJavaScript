@@ -37,7 +37,7 @@ let CharacterOutlookComponent = class CharacterOutlookComponent extends BaseOutl
     OnStart()
     {
         return this.ActorComp = this.Entity.GetComponent(3);
-        this.ActorComp && (this.SkelMeshComp = this.ActorComp.Actor.Mesh; this.CharRenderComp = this.ActorComp.Actor.CharRenderingComponent, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Test", 42, "[Decoration][Role] CharacterOutlookComponent.OnStart"), !0
+        this.ActorComp && (this.SkelMeshComp = this.ActorComp.Actor.Mesh; this.CharRenderComp = this.ActorComp.Actor.CharRenderingComponent, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Test", 43, "[Decoration][Role] CharacterOutlookComponent.OnStart"), !0
     }
     OnActivate()
     {

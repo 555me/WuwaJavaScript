@@ -18,9 +18,9 @@ class GravityHookController
     static ChangeGravity(r, e, t, a, o, i)
     {
         var r = ModelManager_1.ModelManager.CreatureModel.GetEntityById(r);
-        r?.Valid && ((r = r.Entity).GetComponent(256)?.Valid ? this.tX0(r, e, t, a, o, i) : this.iX0(r, e, t, a, o, i))
+        r?.Valid && ((r = r.Entity).GetComponent(256)?.Valid ? this.jX0(r, e, t, a, o, i) : this.$X0(r, e, t, a, o, i))
     }
-    static iX0(r, e, t, a, o, i)
+    static $X0(r, e, t, a, o, i)
     {
         var l = r.GetComponent(193);
         if (l?.Valid)
@@ -29,7 +29,7 @@ class GravityHookController
             if (_?.Valid)
             {
                 _ = _.InteractingTarget;
-                if (_?.Valid)
+                if (_)
                 {
                     var v = Vector_1.Vector.Create();
                     if (_.GetGravityDirect(v, !0))
@@ -47,12 +47,12 @@ class GravityHookController
                                 if (!o?.Valid) return;
                                 o.SetCameraGravityModeByConfig(CameraGravityController_1.CameraGravityController.TempCameraGravityConfig)
                             }
-                            t.SetGravityByPriority(0, v, !0, e * MathUtils_1.MathUtils.SecondToMillisecond), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 48, "重力钩锁 更新重力方向", ["GravityDirect", v], ["SmoothSecond", e]);
+                            t.SetGravityByPriority(0, v, !0, e * MathUtils_1.MathUtils.SecondToMillisecond), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 49, "重力钩锁 更新重力方向", ["GravityDirect", v], ["SmoothSecond", e]);
                             r = _.Entity.GetComponent(1);
                             i = new Protocol_1.Aki.Protocol.DIf;
-                            i.F4n = MathUtils_1.MathUtils.NumberToLong(r.CreatureData.GetCreatureDataId()), Net_1.Net.Call(18866, i; r =>
+                            i.F4n = MathUtils_1.MathUtils.NumberToLong(r.CreatureData.GetCreatureDataId()), Net_1.Net.Call(24710, i; r =>
                             {
-                                r && r.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "重力钩锁 请求更新重力方向失败")
+                                r && r.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 49, "重力钩锁 请求更新重力方向失败")
                             })
                         }
                     }
@@ -60,7 +60,7 @@ class GravityHookController
             }
         }
     }
-    static tX0(t, a, o, i, l, _)
+    static jX0(t, a, o, i, l, _)
     {
         var v = t.GetComponent(256);
         if (v?.Valid)
@@ -69,7 +69,7 @@ class GravityHookController
             if (C?.Valid)
             {
                 C = C.InteractingTarget;
-                if (C?.Valid)
+                if (C)
                 {
                     var n = Vector_1.Vector.Create();
                     if (C.GetGravityDirect(n, !1))
@@ -90,9 +90,9 @@ class GravityHookController
                             if (!l?.Valid) return;
                             l.SetCameraGravityModeByConfig(CameraGravityController_1.CameraGravityController.TempCameraGravityConfig)
                         }
-                        o?.SetGravityDirectForVehicle(0, n, !1, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 48, "重力钩锁 载具更新重力方向", ["GravityDirect", n], ["OverrideSmoothTime", r]), i && Global_1.Global.BaseCharacter && i.Id === Global_1.Global.BaseCharacter.EntityId && (a = i.GetComponent(1), (C = new Protocol_1.Aki.Protocol.DIf).F4n = MathUtils_1.MathUtils.NumberToLong(a.CreatureData.GetCreatureDataId()), Net_1.Net.Call(18866, C; r =>
+                        o?.SetGravityDirectForVehicle(0, n, !1, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 49, "重力钩锁 载具更新重力方向", ["GravityDirect", n], ["OverrideSmoothTime", r]), i && Global_1.Global.BaseCharacter && i.Id === Global_1.Global.BaseCharacter.EntityId && (a = i.GetComponent(1), (C = new Protocol_1.Aki.Protocol.DIf).F4n = MathUtils_1.MathUtils.NumberToLong(a.CreatureData.GetCreatureDataId()), Net_1.Net.Call(24710, C; r =>
                         {
-                            r && r.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "重力钩锁 载具请求更新驾驶员重力方向失败")
+                            r && r.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 49, "重力钩锁 载具请求更新驾驶员重力方向失败")
                         }))
                     }
                 }

@@ -20,6 +20,7 @@ UiManager_1 = require("../../../Ui/UiManager");
 PhantomUtil_1 = require("../../Phantom/PhantomUtil");
 ScrollingTipsController_1 = require("../../ScrollingTips/ScrollingTipsController");
 UiSceneManager_1 = require("../../UiComponent/UiSceneManager");
+UiModelUtil_1 = require("../../UiModel/UiModelUtil");
 RoleController_1 = require("../RoleController");
 RoleVisionDragHeadItem_1 = require("./VisionSubView/RoleVisionDragHeadItem");
 RoleVisionInfoPanel_1 = require("./VisionSubView/RoleVisionInfoPanel");
@@ -109,6 +110,10 @@ class RoleVisionTabView extends UiTabViewBase_1.UiTabViewBase
                 this.k9i = INVALIDINDEX
             }
         };
+        this.OnPointerUpCallBack = i =>
+        {
+            this.GetItem(7).SetRaycastTarget(!1)
+        };
         this.OnBeginDrag = i =>
         {
             this.k9i = i;
@@ -161,7 +166,7 @@ this.Ql_]]
     }
     async OnBeforeStartAsync()
     {
-        this.d1o = this.ExtraParams, void 0 === this.d1o ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleViewAgent为空", ["界面名称", "RoleVisionTabView"]) : (this.cCo = new RoleVisionInfoPanel_1.RoleVisionInfoPanel(this.GetItem(5)), await this.cCo.Init(), await this.vCo())
+        this.d1o = this.ExtraParams, void 0 === this.d1o ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 59, "RoleViewAgent为空", ["界面名称", "RoleVisionTabView"]) : (this.cCo = new RoleVisionInfoPanel_1.RoleVisionInfoPanel(this.GetItem(5)), await this.cCo.Init(), await this.vCo())
     }
     OnStart()
     {
@@ -200,6 +205,7 @@ this.Ql_]]
             i.SetDragCheckItem(this.X9i);
             i.SetDragSuccessCallBack(this.OnDragEndCallBack);
             i.SetPointerDownCallBack(this.OnPointerDownCallBack);
+            i.SetPointerUpCallBack(this.OnPointerUpCallBack);
             i.SetOnBeginDragCall(this.OnBeginDrag)
         })
     }
@@ -210,7 +216,8 @@ this.Ql_]]
     OnBeforeShow()
     {
         ModelManager_1.ModelManager.PhantomBattleModel.ClearCurrentDragIndex();
-        this.CCo ? (UiSceneManager_1.UiSceneManager.ShowRoleSystemRoleActor(); this.PlayMontageStart(!0); this.CCo = !1) : this.mCo ? (UiSceneManager_1.UiSceneManager.ShowRoleSystemRoleActor(); this.PlayMontageStart(!0); this.mCo = !1) : this.PlayMontageStart();
+        this.uiy();
+        this.CCo ? (this.PlayMontageStart(!0); this.CCo = !1) : this.mCo ? (this.PlayMontageStart(!0); this.mCo = !1) : this.PlayMontageStart();
         this.b9i = 0;
         this.Og();
         this.MCo();
@@ -252,7 +259,20 @@ this.Ql_]]
     }
     OnBeforeHide()
     {
-        UiLayer_1.UiLayer.SetShowMaskLayer("playBackToStartPositionAnimation", !1), UiLayer_1.UiLayer.SetShowMaskLayer("OnEquipVision", !1)
+        this.hCy(), UiLayer_1.UiLayer.SetShowMaskLayer("playBackToStartPositionAnimation", !1), UiLayer_1.UiLayer.SetShowMaskLayer("OnEquipVision", !1)
+    }
+    hCy()
+    {
+        this.T9i?.SetResult(!0);
+        this.hCo = !1;
+        this.lCo = !1;
+        this._Co = !1;
+        this.X9i.forEach(i =>
+        {
+            i.CancelDrag()
+        }), ModelManager_1.ModelManager.PhantomBattleModel.ClearCurrentDragIndex();
+        this.k9i = INVALIDINDEX;
+        this.I7i(!1)
     }
     Xl_()
     {
@@ -313,11 +333,7 @@ this.Ql_]]
         this._Co = !0;
         this.X7i(this.A9i, !1);
         this.X7i(this.P9i, !1), await this.yHi(this.A9i);
-        this.$7i(this.A9i, !1);
-        this.$7i(this.P9i, !1), await this.I7i(!1);
-        this.RefreshPhantom();
-        this._Co = !1, UiLayer_1.UiLayer.SetShowMaskLayer("OnEquipVision", !1);
-        this.k9i = INVALIDINDEX
+        this.WaitToDestroy || this.IsDestroyOrDestroying || (this.$7i(this.A9i, !1); this.$7i(this.P9i, !1), await this.I7i(!1); this.WaitToDestroy) || this.IsDestroyOrDestroying || (this.RefreshPhantom(); this._Co = !1, UiLayer_1.UiLayer.SetShowMaskLayer("OnEquipVision", !1); this.k9i = INVALIDINDEX)
     }
     async j7i(i)
     {
@@ -325,12 +341,7 @@ this.Ql_]]
         this._Co = !0;
         this.X7i(this.A9i, !1);
         this.X7i(this.P9i, !1), await this.yHi(i);
-        this.$7i(this.A9i, !1);
-        this.$7i(this.P9i, !1);
-        this.I7i(!1);
-        this._Co = !1;
-        this.T9i.SetResult(!0);
-        this.k9i = INVALIDINDEX
+        this.WaitToDestroy || this.IsDestroyOrDestroying ? this.T9i?.SetResult(!0) : (this.$7i(this.A9i, !1); this.$7i(this.P9i, !1); this.I7i(!1); this._Co = !1; this.T9i.SetResult(!0); this.k9i = INVALIDINDEX)
     }
     async yHi(i)
     {
@@ -342,7 +353,16 @@ this.Ql_]]
     async I7i(i = !0)
     {
         var t = this.d1o.GetCurSelectRoleData().IsTrialRole();
-        i && !t && this.k9i !== INVALIDINDEX && (UiLayer_1.UiLayer.SetShowMaskLayer("playBackToStartPositionAnimation", !0); this.lCo = !0; this.Uqe = 0; this.T9i = new CustomPromise_1.CustomPromise; i = this.X9i[this.k9i].GetAnimationTargetPos(); this.X9i[this.k9i].SetDragComponentToTargetPositionParam(i); this.X7i(this.k9i, !0), await this.T9i.Promise, UiLayer_1.UiLayer.SetShowMaskLayer("playBackToStartPositionAnimation", !1));
+        if (i && !t && this.k9i !== INVALIDINDEX)
+        {
+            UiLayer_1.UiLayer.SetShowMaskLayer("playBackToStartPositionAnimation", !0);
+            this.lCo = !0;
+            this.Uqe = 0;
+            this.T9i = new CustomPromise_1.CustomPromise;
+            i = this.X9i[this.k9i].GetAnimationTargetPos();
+            if (this.X9i[this.k9i].SetDragComponentToTargetPositionParam(i); this.X7i(this.k9i, !0), await this.T9i.Promise; this.WaitToDestroy || this.IsDestroyOrDestroying) return;
+            UiLayer_1.UiLayer.SetShowMaskLayer("playBackToStartPositionAnimation", !1)
+        }
         this.GetItem(7).SetRaycastTarget(!1);
         this.X9i.forEach(i =>
         {
@@ -354,6 +374,11 @@ this.Ql_]]
         });
         this.A9i = -1;
         this.P9i = -1
+    }
+    uiy()
+    {
+        var i = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor();
+        i && (i = i.Model, UiModelUtil_1.UiModelUtil.StopFade(i), UiModelUtil_1.UiModelUtil.SetDitherEffect(i, 1), UiModelUtil_1.UiModelUtil.SetVisible(i, !0))
     }
     yCo(i)
     {

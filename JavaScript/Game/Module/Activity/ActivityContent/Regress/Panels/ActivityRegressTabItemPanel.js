@@ -48,7 +48,7 @@ this.Bke]]
     }
     OnUpdateTabIcon(t)
     {
-        "" === t ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityRecall", 63, "回流活动->ActivityRecallTabItemPanel刷新标签图标,传入路径为空", ["iconPath: ", t]) : this.SetSpriteByPath(t; this.GetSprite(0), !1, void 0; this.RefreshTransition)
+        "" === t ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityRecall", 64, "回流活动->ActivityRecallTabItemPanel刷新标签图标,传入路径为空", ["iconPath: ", t]) : this.SetSpriteByPath(t; this.GetSprite(0), !1, void 0; this.RefreshTransition)
     }
     UpdateTitle(t)
     {

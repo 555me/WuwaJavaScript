@@ -80,7 +80,7 @@ this.zSl]]
     {
         this.A6i = ModelManager_1.ModelManager.PayShopModel.GetRecommendDataById(e);
         var i = ModelManager_1.ModelManager.PayShopModel.GetPayShopGoods(this.A6i.RecommendId);
-        i ? this.Kyl = ShopSkinData_1.ShopSkinData.Create(i) : Log_1.Log.CheckError() && Log_1.Log.Error("Shop", 27, "PayShopData is null", ["id", e]);
+        i ? this.Kyl = ShopSkinData_1.ShopSkinData.Create(i) : Log_1.Log.CheckError() && Log_1.Log.Error("Shop", 28, "PayShopData is null", ["id", e]);
         this.Og()
     }
     Og()

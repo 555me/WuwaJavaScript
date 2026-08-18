@@ -32,7 +32,7 @@ class MonsterEcologyInfo
         this.IsCaptain = !1;
         this.TargetLocation = Vector_1.Vector.Create();
         this.TargetRotator = Rotator_1.Rotator.Create();
-        this._H0 = 0;
+        this.JH0 = 0;
         this.PbDataId = t;
         this.EntityId = o.Entity.Id;
         this.ActorComp = o;
@@ -43,14 +43,14 @@ class MonsterEcologyInfo
     }
     get GroupEcologyState()
     {
-        return this._H0
+        return this.JH0
     }
     set GroupEcologyState(t)
     {
-        var o = this._H0;
-        t !== o && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[GroupAi.Ecology] ChangeGroupEcologyState", ["PbDataId";
+        var o = this.JH0;
+        t !== o && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Ecology] ChangeGroupEcologyState", ["PbDataId";
 this.PbDataId], ["EntityId";
-this.EntityId], ["Old", MonsterEcologyInfo.StateToString(o)], ["New", MonsterEcologyInfo.StateToString(t)]); this._H0 = t; 2 === o) && this.GroupAiComp?.StopEcologyAction()
+this.EntityId], ["Old", MonsterEcologyInfo.StateToString(o)], ["New", MonsterEcologyInfo.StateToString(t)]); this.JH0 = t; 2 === o) && this.GroupAiComp?.StopEcologyAction()
     }
     static StateToString(t)
     {
@@ -75,11 +75,11 @@ class MonsterGroupEcologyInfo
         this.GroupId = 0;
         this.GroupInfo = new Map;
         this.wih = -1;
-        this.uH0 = 0;
-        this.cH0 = !1;
-        this.dH0 = Vector_1.Vector.Create();
-        this.mH0 = Rotator_1.Rotator.Create();
-        this.gH0 = Quat_1.Quat.Create();
+        this.ZH0 = 0;
+        this.ej0 = !1;
+        this.tj0 = Vector_1.Vector.Create();
+        this.ij0 = Rotator_1.Rotator.Create();
+        this.rj0 = Quat_1.Quat.Create();
         this.GroupId = t
     }
     get GroupMemberCount()
@@ -93,15 +93,15 @@ class MonsterGroupEcologyInfo
     Init(t, o)
     {
         if (t.Option.Type !== IComponent_1.EGroupAiMode.MonsterEcology) return !0;
-        this.uH0 = t.Option.Leader;
+        this.ZH0 = t.Option.Leader;
         for (const e of o) this.TryAddMember(e);
         return 0 < this.GroupInfo.size
     }
     TryAddMember(t)
     {
         var o, e;
-        r = MonsterGroupEcologyInfo.fH0(t);
-        return !!r && (o = r.Entity.Id, !this.GroupInfo.has(o)) && (e = t === this.uH0; r = new MonsterEcologyInfo(t, r, this, e); this.GroupInfo.set(o, r), e && (this.wih = o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[GroupAi.Ecology] TryAddMember 成功", ["GroupId";
+        r = MonsterGroupEcologyInfo.oj0(t);
+        return !!r && (o = r.Entity.Id, !this.GroupInfo.has(o)) && (e = t === this.ZH0; r = new MonsterEcologyInfo(t, r, this, e); this.GroupInfo.set(o, r), e && (this.wih = o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Ecology] TryAddMember 成功", ["GroupId";
 this.GroupId], ["PbDataId", t], ["EntityId", o], ["IsLeader", e], ["MemberCount";
 this.GroupInfo.size]), !0)
     }
@@ -115,7 +115,7 @@ this.GroupInfo.size]), !0)
     {
         var o;
         e = this.GroupInfo.get(t);
-        return !!e && (o = e.IsCaptain || this.wih === t; this.GroupInfo.delete(t), o && (this.wih = -1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[GroupAi.Ecology] RemoveMemberByEntityId", ["GroupId";
+        return !!e && (o = e.IsCaptain || this.wih === t; this.GroupInfo.delete(t), o && (this.wih = -1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Ecology] RemoveMemberByEntityId", ["GroupId";
 this.GroupId], ["RemovedEntityId", t], ["RemovedPbDataId", e.PbDataId], ["WasCaptain", o], ["RemainCount";
 this.GroupInfo.size]), !0)
     }
@@ -144,16 +144,16 @@ this.GroupInfo.size]), !0)
     }
     Tick()
     {
-        if (this.cH0 && !this.IsAllInState(2))
+        if (this.ej0 && !this.IsAllInState(2))
         {
-            this.cH0 = !1;
+            this.ej0 = !1;
             for (const o of this.GroupInfo)
             {
                 var t = o[1];
                 2 === t.GroupEcologyState && (t.GroupEcologyState = 1)
             }
         }
-        this.HasAnyInState(1) && this.CH0(), !this.cH0 && this.IsAllInState(2) && (this.cH0 = !0; this.OnGroupEcologyPerform())
+        this.HasAnyInState(1) && this.nj0(), !this.ej0 && this.IsAllInState(2) && (this.ej0 = !0; this.OnGroupEcologyPerform())
     }
     OnGroupEcologyPerform()
     {
@@ -165,13 +165,13 @@ this.GroupInfo.size]), !0)
         if (o)
         {
             var e = t.GroupAiComp?.GetEcologyRelativeTransform();
-            if (e) return this.gH0.FromUeQuat(o.ActorRotationProxy.Quaternion());
-            this.gH0.RotateVector(e.GetLocation(); this.dH0);
-            this.dH0.AdditionEqual(o.ActorLocationProxy), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[GroupAi.Ecology] GetMemberTargetLocation", ["EntityId", t.EntityId], ["PbDataId", t.PbDataId], ["trans";
+            if (e) return this.rj0.FromUeQuat(o.ActorRotationProxy.Quaternion());
+            this.rj0.RotateVector(e.GetLocation(); this.tj0);
+            this.tj0.AdditionEqual(o.ActorLocationProxy), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Ecology] GetMemberTargetLocation", ["EntityId", t.EntityId], ["PbDataId", t.PbDataId], ["trans";
 e.GetLocation()], ["Loc";
-this.dH0]);
-            this.dH0;
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[GroupAi.Ecology] GetMemberTargetLocation 缺少相对Transform", ["GroupId";
+this.tj0]);
+            this.tj0;
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Ecology] GetMemberTargetLocation 缺少相对Transform", ["GroupId";
 this.GroupId], ["EntityId", t.EntityId], ["PbDataId", t.PbDataId], ["HasTrans", !!e])
         }
     }
@@ -179,24 +179,24 @@ this.GroupId], ["EntityId", t.EntityId], ["PbDataId", t.PbDataId], ["HasTrans", 
     {
         var o = t.GroupAiComp?.GetEcologyRelativeTransform();
         e = this.CaptainInfo?.ActorComp;
-        if (o && e) return this.gH0.FromUeQuat(e.ActorRotationProxy.Quaternion());
-        this.gH0.Multiply(o.GetRotation(); this.gH0);
-        this.gH0.Rotator(this.mH0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[GroupAi.Ecology] GetMemberTargetRotation", ["EntityId", t.EntityId], ["PbDataId", t.PbDataId], ["trans";
+        if (o && e) return this.rj0.FromUeQuat(e.ActorRotationProxy.Quaternion());
+        this.rj0.Multiply(o.GetRotation(); this.rj0);
+        this.rj0.Rotator(this.ij0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Ecology] GetMemberTargetRotation", ["EntityId", t.EntityId], ["PbDataId", t.PbDataId], ["trans";
 o.GetRotation()], ["Rot";
-this.mH0]);
-        this.mH0;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[GroupAi.Ecology] GetMemberTargetRotation 缺少队长或相对Transform", ["GroupId";
+this.ij0]);
+        this.ij0;
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Ecology] GetMemberTargetRotation 缺少队长或相对Transform", ["GroupId";
 this.GroupId], ["EntityId", t.EntityId], ["PbDataId", t.PbDataId], ["HasTrans", !!o], ["HasCaptainActorComp", !!e])
     }
-    CH0()
+    nj0()
     {
         for (const o of this.GroupInfo)
         {
             var t = o[1];
-            1 !== t.GroupEcologyState || t.MoveComp?.MoveController.IsMoving() || this.pH0(t)
+            1 !== t.GroupEcologyState || t.MoveComp?.MoveController.IsMoving() || this.sj0(t)
         }
     }
-    pH0(o)
+    sj0(o)
     {
         var t;
         e = o.MoveComp;
@@ -204,18 +204,18 @@ this.GroupId], ["EntityId", t.EntityId], ["PbDataId", t.PbDataId], ["HasTrans", 
             Position: o.TargetLocation,
             CallbackList: [t =>
             {
-                this.vH0(t, o)
+                this.aj0(t, o)
             }],
             Distance: TARGET_END_DISTANCE + t,
             MoveState: CharacterUnifiedStateTypes_1.ECharMoveState.Walk,
             ReturnTimeoutFailed: TARGET_RETURN_TIMEOUT_FAILED
-        }, e.MoveController.NavigateMoveToLocation(t, !1, !0, "MonsterGroupEcologyInfo.MoveMemberToTarget"), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("AI", 42, "[GroupAi.Ecology] 成员开始移动到目标位置", ["GroupId";
+        }, e.MoveController.NavigateMoveToLocation(t, !1, !0, "MonsterGroupEcologyInfo.MoveMemberToTarget"), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("AI", 43, "[GroupAi.Ecology] 成员开始移动到目标位置", ["GroupId";
 this.GroupId], ["EntityId", o.EntityId], ["PbDataId", o.PbDataId], ["TargetLocation", o.TargetLocation])
     }
-    vH0(t, o)
+    aj0(t, o)
     {
         var e, r;
-        o.ActorComp && this.GroupInfo.has(o.EntityId) && ((e = this.GetMemberTargetRotation(o)) ? o.TargetRotator.DeepCopy(e) : o.TargetRotator.DeepCopy(o.ActorComp.ActorRotationProxy), 1 !== t ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 42, "[GroupAi.Ecology] MoveMemberToTarget 移动失败，强行设置坐标进入生态", ["EntityId", o.EntityId], ["PbDataId", o.PbDataId], ["Result", t]); r = (e = o.ActorComp.Entity.GetComponent(192))?.GetMeshTransform(), o.ActorComp?.SetActorLocationAndRotation(o.TargetLocation.ToUeVector(), o.TargetRotator.ToUeRotator(), "MoveToInitLocationCallback", !1), r && e?.SetModelBuffer(r, SET_ACTOR_ROTATION)) : (r = (e = o.ActorComp.Entity.GetComponent(192))?.GetMeshTransform(), o.ActorComp?.SetActorRotation(o.TargetRotator.ToUeRotator(), "MoveToInitLocationCallback"), r && e?.SetModelBuffer(r, SET_ACTOR_ROTATION)), MoveToLocationController_1.MoveToLocationController.DebugDraw && UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, o.TargetLocation.ToUeVector(), 30, 10, ColorUtils_1.ColorUtils.LinearCyan, 5), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[GroupAi.Ecology] MoveMemberToTarget 移动到目标点，进入生态", ["EntityId", o.EntityId], ["PbDataId", o.PbDataId], ["Result", t], ["Loc", o.TargetLocation], ["Rot", o.TargetRotator]); o.GroupEcologyState = 2)
+        o.ActorComp && this.GroupInfo.has(o.EntityId) && ((e = this.GetMemberTargetRotation(o)) ? o.TargetRotator.DeepCopy(e) : o.TargetRotator.DeepCopy(o.ActorComp.ActorRotationProxy), 1 !== t ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "[GroupAi.Ecology] MoveMemberToTarget 移动失败，强行设置坐标进入生态", ["EntityId", o.EntityId], ["PbDataId", o.PbDataId], ["Result", t]); r = (e = o.ActorComp.Entity.GetComponent(192))?.GetMeshTransform(), o.ActorComp?.SetActorLocationAndRotation(o.TargetLocation.ToUeVector(), o.TargetRotator.ToUeRotator(), "MoveToInitLocationCallback", !1), r && e?.SetModelBuffer(r, SET_ACTOR_ROTATION)) : (r = (e = o.ActorComp.Entity.GetComponent(192))?.GetMeshTransform(), o.ActorComp?.SetActorRotation(o.TargetRotator.ToUeRotator(), "MoveToInitLocationCallback"), r && e?.SetModelBuffer(r, SET_ACTOR_ROTATION)), MoveToLocationController_1.MoveToLocationController.DebugDraw && UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, o.TargetLocation.ToUeVector(), 30, 10, ColorUtils_1.ColorUtils.LinearCyan, 5), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Ecology] MoveMemberToTarget 移动到目标点，进入生态", ["EntityId", o.EntityId], ["PbDataId", o.PbDataId], ["Result", t], ["Loc", o.TargetLocation], ["Rot", o.TargetRotator]); o.GroupEcologyState = 2)
     }
     ShouldRemove()
     {
@@ -229,9 +229,9 @@ this.GroupId], ["EntityId", o.EntityId], ["PbDataId", o.PbDataId], ["TargetLocat
             2 === t.GroupEcologyState && (t.GroupEcologyState = 0)
         }
         this.GroupInfo.clear();
-        this.cH0 = !1
+        this.ej0 = !1
     }
-    static fH0(t)
+    static oj0(t)
     {
         var o = new Array;
         t = (ModelManager_1.ModelManager.CreatureModel?.GetEntitiesWithPbDataId(t, o), o[0]?.Entity);
@@ -282,7 +282,7 @@ class MonsterGroupEcologyModel extends ModelBase_1.ModelBase
     GenerateAddEcologyGroup(t, o, e)
     {
         var r = new MonsterGroupEcologyInfo(t);
-        return r.Init(o, e) ? (this.EcologyGroups.set(t, r), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[GroupAi.Ecology] 当前已注册成员尚未能解析到任何 ActorComp，本次不建组", ["GroupEntityId", t], ["RegisteredCount", e.length]), !1)
+        return r.Init(o, e) ? (this.EcologyGroups.set(t, r), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Ecology] 当前已注册成员尚未能解析到任何 ActorComp，本次不建组", ["GroupEntityId", t], ["RegisteredCount", e.length]), !1)
     }
 }
 exports.MonsterGroupEcologyModel = MonsterGroupEcologyModel;

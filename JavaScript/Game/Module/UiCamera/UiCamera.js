@@ -23,7 +23,7 @@ class UiCamera
     Initialize()
     {
         var e = ControllerHolder_1.ControllerHolder.CameraController.MainModel.WidgetCamera;
-        return e ? (e = e.GetComponent(12)).Valid ? (e = e.CineCamera)?.IsValid() ? (this.CameraActor = e; this.CameraActor.SetTickableWhenPaused(!0); this.CineCameraComponent = e.GetCineCameraComponent(); this.CineCameraComponent?.SetTickableWhenPaused(!0); this.AddUiCameraComponent(UiCameraPostEffectComponent_1.UiCameraPostEffectComponent); this.AddUiCameraComponent(UiCameraSequenceComponent_1.UiCameraSequenceComponent), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiCamera", 58, "初始化界面摄像机时，CameraActor不可用"), !1) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiCamera", 58, "初始化界面摄像机时，找不到 WidgetCameraDisplayComponent 组件"), !1) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiCamera", 58, "初始化界面摄像机时，找不到 widgetCamera 组件"), !1)
+        return e ? (e = e.GetComponent(12)).Valid ? (e = e.CineCamera)?.IsValid() ? (this.CameraActor = e; this.CameraActor.SetTickableWhenPaused(!0); this.CineCameraComponent = e.GetCineCameraComponent(); this.CineCameraComponent?.SetTickableWhenPaused(!0); this.AddUiCameraComponent(UiCameraPostEffectComponent_1.UiCameraPostEffectComponent); this.AddUiCameraComponent(UiCameraSequenceComponent_1.UiCameraSequenceComponent), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiCamera", 59, "初始化界面摄像机时，CameraActor不可用"), !1) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiCamera", 59, "初始化界面摄像机时，找不到 WidgetCameraDisplayComponent 组件"), !1) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiCamera", 59, "初始化界面摄像机时，找不到 widgetCamera 组件"), !1)
     }
     Destroy(e = 0; t = 0; r = 0)
     {
@@ -45,7 +45,7 @@ class UiCamera
         if (this.JRo) ControllerHolder_1.ControllerHolder.CameraController.EnterCameraMode(2, e, t, r);
         else
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCamera", 58, "进入Ui相机", ["blendTime", e], ["blendFunction", t], ["blendExp", r]);
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCamera", 59, "进入Ui相机", ["blendTime", e], ["blendFunction", t], ["blendExp", r]);
             for (const i of this.$Ro.values()) i.Activate();
             ControllerHolder_1.ControllerHolder.CameraController.EnterCameraMode(2, e, t, r, o);
             this.JRo = !0
@@ -55,7 +55,7 @@ class UiCamera
     {
         if (this.JRo)
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCamera", 58, "退出Ui相机", ["blendTime", e], ["blendFunction", t], ["blendExp", r]), ModelManager_1.ModelManager.CameraModel.MainModel.LogicHideHeadEnabled ? ControllerHolder_1.ControllerHolder.CameraController.ExitCameraMode(2, 0, 0, 0) : ControllerHolder_1.ControllerHolder.CameraController.ExitCameraMode(2, e, t, r);
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCamera", 59, "退出Ui相机", ["blendTime", e], ["blendFunction", t], ["blendExp", r]), ModelManager_1.ModelManager.CameraModel.MainModel.LogicHideHeadEnabled ? ControllerHolder_1.ControllerHolder.CameraController.ExitCameraMode(2, 0, 0, 0) : ControllerHolder_1.ControllerHolder.CameraController.ExitCameraMode(2, e, t, r);
             for (const o of this.$Ro.values()) o.Deactivate();
             this.ClearStructure();
             this.JRo = !1
@@ -64,9 +64,9 @@ class UiCamera
     }
     PushStructure(e)
     {
-        if (e) return Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCamera", 45, "PushStructure:", ["this.UiCameraStructureStack.Peek()?.constructor.name";
+        if (e) return Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCamera", 46, "PushStructure:", ["this.UiCameraStructureStack.Peek()?.constructor.name";
 this.YRo.Peek()?.constructor.name], ["uiCameraStructureClass.name", e.name]);
-        this.YRo.Peek()?.constructor.name === e.name ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCamera", 45, "PushStructure时，已经有相同的UiCameraStructure，直接返回此UiCameraStructure:", ["Name";
+        this.YRo.Peek()?.constructor.name === e.name ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCamera", 46, "PushStructure时，已经有相同的UiCameraStructure，直接返回此UiCameraStructure:", ["Name";
 this.YRo.Peek()?.constructor.name]); this.YRo.Peek()) : ((e = new e).Initialize(this), e.Activate(); this.YRo.Push(e), e)
     }
     PopStructure()

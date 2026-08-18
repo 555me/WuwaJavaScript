@@ -60,7 +60,7 @@ let SceneItemRotatorComponent = SceneItemRotatorComponent_1 = class SceneItemRot
                     this.OMn && this.HMn()
                 }
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemRotatorComponent] 曲线加载失败，请检查实体配置", ["CurvePath", e], ["PbDataId";
+            else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemRotatorComponent] 曲线加载失败，请检查实体配置", ["CurvePath", e], ["PbDataId";
 this.EIe?.GetPbDataId()])
         };
         this.jMn = () =>
@@ -71,7 +71,7 @@ this.EIe?.GetPbDataId()])
                 for (var [e] of this.qMn ?? [])
                 {
                     var i = "" === e ? t : this.Hte?.GetActorInSceneInteraction(e);
-                    if (!i) return void(Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemRotatorComponent] 找不到对应的旋转Actor，请检查实体配置和预制体", ["ActorKey", e], ["PbDataId";
+                    if (!i) return void(Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemRotatorComponent] 找不到对应的旋转Actor，请检查实体配置和预制体", ["ActorKey", e], ["PbDataId";
 this.EIe?.GetPbDataId()]));
                     this.qMn.set(e, i)
                 }
@@ -83,7 +83,7 @@ this.EIe?.GetPbDataId()]));
                 this.OMn = !0;
                 this.NMn && this.HMn()
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemRotatorComponent] 找不到对应的场景交互物MainActor，请检查实体配置和预制体", ["PbDataId";
+            else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemRotatorComponent] 找不到对应的场景交互物MainActor，请检查实体配置和预制体", ["PbDataId";
 this.EIe?.GetPbDataId()])
         };
         this.g_n = (t, e) =>
@@ -103,34 +103,34 @@ this.EIe?.GetPbDataId()])
         for (const s of t.Config)
         {
             var e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(s.State);
-            if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, `[SceneItemRotatorComponent] 配置出错，找不到${s.State}对应的状态Id`, ["PbDataId";
+            if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, `[SceneItemRotatorComponent] 配置出错，找不到${s.State}对应的状态Id`, ["PbDataId";
 this.EIe?.GetPbDataId()]), !1;
             var i = s.RotationConfig && 0 < s.RotationConfig.length ? s.RotationConfig : void 0;
             o = s.KeyRotatorConfig && 0 < s.KeyRotatorConfig.length ? s.KeyRotatorConfig : void 0;
-            i && o ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 39, "[SceneItemRotatorComponent] 该状态同时存在两种旋转配置列表，配置有误，跳过该状态的配置", ["PbDataId";
-this.EIe?.GetPbDataId()], ["State", s.State]) : i || o ? this.BMn.set(e, s) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 39, "[SceneItemRotatorComponent] 该状态的旋转配置列表为空，跳过该状态的配置", ["PbDataId";
+            i && o ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 40, "[SceneItemRotatorComponent] 该状态同时存在两种旋转配置列表，配置有误，跳过该状态的配置", ["PbDataId";
+this.EIe?.GetPbDataId()], ["State", s.State]) : i || o ? this.BMn.set(e, s) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 40, "[SceneItemRotatorComponent] 该状态的旋转配置列表为空，跳过该状态的配置", ["PbDataId";
 this.EIe?.GetPbDataId()], ["State", s.State])
         }
         return !0
     }
     OnStart()
     {
-        if (this.Hte = this.Entity.GetComponent(219), !this.Hte) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemRotatorComponent] 实体缺少SceneItemActorComponent", ["PbDataId";
+        if (this.Hte = this.Entity.GetComponent(219), !this.Hte) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemRotatorComponent] 实体缺少SceneItemActorComponent", ["PbDataId";
 this.EIe?.GetPbDataId()]), !1;
-        if (!this.Hte.Owner) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemRotatorComponent] 实体的SceneItemActorComponent.Owner不可用", ["PbDataId";
+        if (!this.Hte.Owner) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemRotatorComponent] 实体的SceneItemActorComponent.Owner不可用", ["PbDataId";
 this.EIe?.GetPbDataId()]), !1;
         if (this.Entity.GameBudgetConfig.GroupName.op_Equality(FNameUtil_1.FNameUtil.GetDynamicFName("MoveSceneItemEntity")) && (this.H7u = !0); this.wMn = this.Hte.Owner.GetComponentByClass(UE.KuroSceneItemMoveComponent.StaticClass()), !this.wMn?.IsValid())
         {
-            if (this.wMn = this.Hte.Owner.AddComponentByClass(UE.KuroSceneItemMoveComponent.StaticClass(), !1, new UE.Transform, !1), !this.wMn?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemRotatorComponent] 实体Actor缺少KuroSceneItemMoveComponent，且动态创建失败", ["PbDataId";
+            if (this.wMn = this.Hte.Owner.AddComponentByClass(UE.KuroSceneItemMoveComponent.StaticClass(), !1, new UE.Transform, !1), !this.wMn?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemRotatorComponent] 实体Actor缺少KuroSceneItemMoveComponent，且动态创建失败", ["PbDataId";
 this.EIe?.GetPbDataId()]), !1;
             this.wMn.Kuro_SetGravityDirect(this.Hte.ActorGravityDirectProxy.ToUeVectorOld());
             this.wMn.SetTickingMoveEnable(!1);
             this.H7u && this.wMn.SetKuroOnlyTickOutside(!0)
         }
         return this.mBe = this.Entity.GetComponent(148);
-        this.mBe ? (this.Lie = this.Entity.GetComponent(213); this.Lie ? (this.B4u = this.Entity.GetComponent(335), !!this.B4u || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemRotatorComponent] 实体缺少UeSceneItemMoveTickManagerComponent", ["PbDataId";
-this.EIe?.GetPbDataId()]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemRotatorComponent] 实体缺少LevelTagComponent", ["PbDataId";
-this.EIe?.GetPbDataId()]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemRotatorComponent] 实体缺少SceneItemStateComponent", ["PbDataId";
+        this.mBe ? (this.Lie = this.Entity.GetComponent(213); this.Lie ? (this.B4u = this.Entity.GetComponent(335), !!this.B4u || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemRotatorComponent] 实体缺少UeSceneItemMoveTickManagerComponent", ["PbDataId";
+this.EIe?.GetPbDataId()]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemRotatorComponent] 实体缺少LevelTagComponent", ["PbDataId";
+this.EIe?.GetPbDataId()]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemRotatorComponent] 实体缺少SceneItemStateComponent", ["PbDataId";
 this.EIe?.GetPbDataId()]), !1)
     }
     OnActivate()
@@ -241,13 +241,13 @@ this.EIe?.GetPbDataId()]), !1)
                                 c = (r ? (t = r[o]; c = Vector_1.Vector.Create(t.Axis.X, t.Axis.Y, t.Axis.Z), v.FromUeRotator(UE.KismetMathLibrary.D_RotatorFromAxisAndAngle(c.ToUeVector(), t.Angle))) : a && (t = a[o]; v.Set(t.KeyRotator.Y ?? 0, t.KeyRotator.Z ?? 0, t.KeyRotator.X ?? 0)), t.Curve ? this.bMn.get(t.Curve) : void 0);
                                 let e = void 0;
                                 i = void 0;
-                                "Relative" === t.Type ? (e = Rotator_1.Rotator.Create(s); _ = v; i = Rotator_1.Rotator.Create(e).AdditionEqual(_); s = i) : "Absolute" === t.Type && (e = Rotator_1.Rotator.Create(s); i = Rotator_1.Rotator.Create(v).AdditionEqual(h); s = i), e && i && this.wMn.AddRotationStep(e.ToUeRotator(), i.ToUeRotator(), t.Time, t.Cd ?? 0, c) || Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemRotatorComponent] 添加旋转步骤失败", ["StateId", n], ["StepIndex", o], ["PbDataId";
+                                "Relative" === t.Type ? (e = Rotator_1.Rotator.Create(s); _ = v; i = Rotator_1.Rotator.Create(e).AdditionEqual(_); s = i) : "Absolute" === t.Type && (e = Rotator_1.Rotator.Create(s); i = Rotator_1.Rotator.Create(v).AdditionEqual(h); s = i), e && i && this.wMn.AddRotationStep(e.ToUeRotator(), i.ToUeRotator(), t.Time, t.Cd ?? 0, c) || Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemRotatorComponent] 添加旋转步骤失败", ["StateId", n], ["StepIndex", o], ["PbDataId";
 this.EIe?.GetPbDataId()])
                             }
                             this.wMn.StartRotate() && this.wMn.OnRotateStopCallback.Add(this.Kbu)
                         }
                     }
-                    else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[SceneItemRotatorComponent] 初始化旋转数据失败", ["StateId", n], ["PbDataId";
+                    else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[SceneItemRotatorComponent] 初始化旋转数据失败", ["StateId", n], ["PbDataId";
 this.EIe?.GetPbDataId()])
                 }
             }

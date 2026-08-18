@@ -74,7 +74,7 @@ class SceneItemManipulableCastState extends SceneItemManipulableBaseState_1.Scen
                     {
                         this.JAc.delete(s);
                         this.aeu?.RemoveCueByHandle(s)
-                    }, e * TimeUtil_1.TimeUtil.InverseMillisecond)) ? (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "创建TimerHandle失败", ["CueId", i]); this.aeu.RemoveCueByHandle(s)) : this.JAc.set(s, e))
+                    }, e * TimeUtil_1.TimeUtil.InverseMillisecond)) ? (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "创建TimerHandle失败", ["CueId", i]); this.aeu.RemoveCueByHandle(s)) : this.JAc.set(s, e))
                 }
             }
     }

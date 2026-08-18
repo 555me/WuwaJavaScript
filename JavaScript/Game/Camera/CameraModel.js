@@ -85,7 +85,7 @@ class CameraModel extends ModelBase_1.ModelBase
     {
         super(...arguments);
         this.MainModel = new CameraModelInstance_1.CameraModelInstance(exports.MAIN_CAMERA);
-        this.LL0 = new Map;
+        this.nw0 = new Map;
         this.xOn = 0;
         this.POn = 0;
         this.BOn = 0;
@@ -103,22 +103,22 @@ class CameraModel extends ModelBase_1.ModelBase
     {
         var e = this.GetSeparateCameraModel(t);
         if (e) return e;
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[分屏相机][CameraModel]新建分屏相机", ["cameraName", t]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[分屏相机][CameraModel]新建分屏相机", ["cameraName", t]);
         e = new CameraModelInstance_1.CameraModelInstance(t);
-        return this.LL0.set(t, e), e.Init(), e
+        return this.nw0.set(t, e), e.Init(), e
     }
     GetSeparateCameraModel(t = exports.MAIN_CAMERA)
     {
-        return t === exports.MAIN_CAMERA ? this.MainModel : this.LL0.has(t) ? this.LL0.get(t) : void 0
+        return t === exports.MAIN_CAMERA ? this.MainModel : this.nw0.has(t) ? this.nw0.get(t) : void 0
     }
     HasSeparateCamera()
     {
-        return 0 < this.LL0.size
+        return 0 < this.nw0.size
     }
     DestroySeparateCameraModel(t)
     {
         var e;
-        t !== exports.MAIN_CAMERA && (e = this.GetSeparateCameraModel(t)) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[分屏相机][CameraModel]销毁分屏相机", ["cameraName", t]), e.Clear(); this.LL0.delete(t))
+        t !== exports.MAIN_CAMERA && (e = this.GetSeparateCameraModel(t)) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[分屏相机][CameraModel]销毁分屏相机", ["cameraName", t]), e.Clear(); this.nw0.delete(t))
     }
     OnInit()
     {
@@ -129,7 +129,7 @@ class CameraModel extends ModelBase_1.ModelBase
     {
         var e;
         t(this.MainModel);
-        for ([, e] of new Map(this.LL0)) t(e)
+        for ([, e] of new Map(this.nw0)) t(e)
     }
     OnClear()
     {
@@ -137,11 +137,11 @@ class CameraModel extends ModelBase_1.ModelBase
         {
             t.Clear()
         });
-        this.LL0.clear(), Global_1.Global.CharacterController?.RemoveAdditionalPlayerCameraManagers(), !0
+        this.nw0.clear(), Global_1.Global.CharacterController?.RemoveAdditionalPlayerCameraManagers(), !0
     }
     jF_()
     {
-        Info_1.Info.IsMobilePlatform() ? 2 === Info_1.Info.PlatformType && Platform_1.Platform.IsHuaWeiDevice() || Platform_1.Platform.IsHonorDevice() ? this.HF_() : this.$F_() : CloudGameManager_1.CloudGameManager.IsCloudGame ? this.wL0() : (this.MobileDensityYawScale = 1 / DEFAULT_DPI; this.MobileDensityPitchScale = 1 / DEFAULT_DPI)
+        Info_1.Info.IsMobilePlatform() ? 2 === Info_1.Info.PlatformType && Platform_1.Platform.IsHuaWeiDevice() || Platform_1.Platform.IsHonorDevice() ? this.HF_() : this.$F_() : CloudGameManager_1.CloudGameManager.IsCloudGame ? this.sw0() : (this.MobileDensityYawScale = 1 / DEFAULT_DPI; this.MobileDensityPitchScale = 1 / DEFAULT_DPI)
     }
     HF_()
     {
@@ -168,7 +168,7 @@ class CameraModel extends ModelBase_1.ModelBase
         this.bOn = Math.max(cpp_1.KuroScreen.GetPhysicalScreenDensityDPI(), MIN_PHYSICAL_DENSITY_DPI);
         this.VF_ = this.BOn / this.FF_ * this.bOn, (MathUtils_1.MathUtils.IsNearlyEqual(this.OF_, 0) || MathUtils_1.MathUtils.IsNearlyEqual(this.GF_, 0)) && (this.OF_ = this.xOn; this.GF_ = this.POn);
         this.MobileDensityYawScale = this.OF_ / (this.xOn * this.VF_);
-        this.MobileDensityPitchScale = this.GF_ / (this.POn * this.VF_), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "CameraModel HuaWeiParam", ["GameScreenWidth";
+        this.MobileDensityPitchScale = this.GF_ / (this.POn * this.VF_), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "CameraModel HuaWeiParam", ["GameScreenWidth";
 this.xOn], ["GameScreenHeight";
 this.POn], ["PhysicalScreenWidth";
 this.BOn], ["PhysicalScreenHeight";
@@ -196,7 +196,7 @@ this.MobileDensityPitchScale])
         this.wOn = Math.min(e, t);
         1 === Info_1.Info.PlatformType ? this.bOn = Math.max(cpp_1.KuroScreen.ComputePhysicalScreenDensity(), MIN_PHYSICAL_DENSITY_DPI) : this.bOn = Math.max(cpp_1.KuroScreen.GetPhysicalScreenDensityDPI(), MIN_PHYSICAL_DENSITY_DPI), (MathUtils_1.MathUtils.IsNearlyEqual(this.BOn, 0) || MathUtils_1.MathUtils.IsNearlyEqual(this.wOn, 0)) && (this.BOn = this.xOn; this.wOn = this.POn);
         this.MobileDensityYawScale = this.BOn / (this.xOn * this.bOn);
-        this.MobileDensityPitchScale = this.wOn / (this.POn * this.bOn), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "CameraModel MobileParam", ["GameScreenWidth";
+        this.MobileDensityPitchScale = this.wOn / (this.POn * this.bOn), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "CameraModel MobileParam", ["GameScreenWidth";
 this.xOn], ["GameScreenHeight";
 this.POn], ["PhysicalScreenWidth";
 this.BOn], ["PhysicalScreenHeight";
@@ -205,7 +205,7 @@ this.bOn], ["MobileDensityYawScale";
 this.MobileDensityYawScale], ["MobileDensityPitchScale";
 this.MobileDensityPitchScale])
     }
-    wL0()
+    sw0()
     {
         var t = CloudGameManager_1.CloudGameManager.DeviceScreenWidth;
         e = CloudGameManager_1.CloudGameManager.DeviceScreenHeight;
@@ -216,7 +216,7 @@ this.MobileDensityPitchScale])
         this.BOn = Math.max(t, e);
         this.wOn = Math.min(t, e), (MathUtils_1.MathUtils.IsNearlyEqual(this.BOn, 0) || MathUtils_1.MathUtils.IsNearlyEqual(this.wOn, 0)) && (this.BOn = this.xOn; this.wOn = this.POn);
         this.MobileDensityYawScale = this.BOn / (this.xOn * this.bOn);
-        this.MobileDensityPitchScale = this.wOn / (this.POn * this.bOn), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "CameraModel CloudGameParam", ["GameScreenWidth";
+        this.MobileDensityPitchScale = this.wOn / (this.POn * this.bOn), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "CameraModel CloudGameParam", ["GameScreenWidth";
 this.xOn], ["GameScreenHeight";
 this.POn], ["PhysicalScreenWidth";
 this.BOn], ["PhysicalScreenHeight";

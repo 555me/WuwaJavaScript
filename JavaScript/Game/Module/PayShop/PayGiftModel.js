@@ -44,7 +44,7 @@ class PayGiftModel extends ModelBase_1.ModelBase
                 this.cFi.set(o.Id, o), !this.mFi.includes(o.TabId) && o.ShowInShop() && this.mFi.push(o.TabId);
                 3 === o.ShopId ? t++ : 7 === o.ShopId ? e++ : r++
             }
-            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Shop", 95, "[礼包商店区分] PayGiftModel.InitDataByServer bucket dist", ["Total", a.length], ["GiftBag", t], ["NewPlayerShop", e], ["Other", r]), i)
+            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Shop", 96, "[礼包商店区分] PayGiftModel.InitDataByServer bucket dist", ["Total", a.length], ["GiftBag", t], ["NewPlayerShop", e], ["Other", r]), i)
             {
                 var n = new Set;
                 for (const y of this.mFi) n.add(y);
@@ -73,7 +73,7 @@ class PayGiftModel extends ModelBase_1.ModelBase
     GetPayShopGoodsById(t)
     {
         var e = this.uFi.get(t);
-        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Pay", 27, "找不到对应的商品，检查配置或者协议顺序", ["id", t]), e
+        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Pay", 28, "找不到对应的商品，检查配置或者协议顺序", ["id", t]), e
     }
     GetPayGiftDataList()
     {

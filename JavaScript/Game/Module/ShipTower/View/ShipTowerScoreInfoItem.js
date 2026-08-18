@@ -40,7 +40,7 @@ class ShipTowerScoreInfoItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         this.fGt = e;
         this.GetText(0).SetText(this.fGt.Title);
-        this.s4e?.RefreshByDataAsync(this.fGt.TargetList), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 69; this.constructor.name, ["Refresh";
+        this.s4e?.RefreshByDataAsync(this.fGt.TargetList), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70; this.constructor.name, ["Refresh";
 this.fGt])
     }
 }

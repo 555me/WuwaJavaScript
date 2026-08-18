@@ -6,9 +6,9 @@ Object.defineProperty(exports, "__esModule",
 exports.OpenHarmonyDiffPatchProcedure = void 0;
 const UE = require("ue");
 OHPresetResourceConsumer_1 = require("../OH/OHPresetResourceConsumer");
-puerts_1 = require("puerts");
 AppUtil_1 = require("../../Update/AppUtil");
 LauncherLog_1 = require("../../Util/LauncherLog");
+NearbyQuitGate_1 = require("../../Util/NearbyQuitGate");
 MobileDiffPatchProcedure_1 = require("./MobileDiffPatchProcedure");
 RemoteConfig_1 = require("../../RemoteConfig");
 LauncherStorageLib_1 = require("../../Util/LauncherStorageLib");
@@ -17,27 +17,46 @@ class OpenHarmonyDiffPatchProcedure extends MobileDiffPatchProcedure_1.MobileDif
     constructor(e, r)
     {
         super(e, r);
-        this.TQ0 = new OHPresetResourceConsumer_1.OHPresetResourceConsumer, LauncherLog_1.LauncherLog.Info("Create OpenHarmony DiffPatchProcedure");
-        this.RQ0 = UE.OHNearbyNotifyLib.GetNotify();
-        this.LQ0 = () =>
+        this.dX0 = new OHPresetResourceConsumer_1.OHPresetResourceConsumer;
+        this.Cpy = !1;
+        this.ppy = !1, LauncherLog_1.LauncherLog.Info("Create OpenHarmony DiffPatchProcedure"), NearbyQuitGate_1.NearbyQuitGate.SetPresenter(async () =>
         {
-            this.wQ0()
+            await this.ViewMgr?.ShowDialog(!1, "HotFixTipsTitle", "HotFix_OH_NearbyTransfer", void 0, void 0, "ConfirmText"), AppUtil_1.AppUtil.QuitGame("Nearby Receive Complete"), await this.ViewMgr?.WaitFrame()
+        });
+        this.mX0 = UE.OHNearbyNotifyLib.GetNotify();
+        this.vpy = e =>
+        {
+            6 === e && this.ypy()
         };
-        this.RQ0?.SetCompleteCallback((0, puerts_1.toManualReleaseDelegate)(this.LQ0))
+        this.mX0?.OnTransferEvent.Add(this.vpy);
+        6 === this.mX0?.GetLastTransferState() && this.ypy()
     }
-    async wQ0()
+    ypy()
     {
-        LauncherLog_1.LauncherLog.Info("NotifyNearbyReceiveComplete"), await this.ViewMgr?.ShowDialog(!1, "HotFixTipsTitle", "HotFix_OH_NearbyTransfer", void 0, void 0, "ConfirmText"), AppUtil_1.AppUtil.QuitGame("Nearby Receive Complete"), await this.ViewMgr?.WaitFrame()
+        this.ppy || (this.ppy = !0, LauncherLog_1.LauncherLog.Info("NotifyNearbyReceiveComplete"), NearbyQuitGate_1.NearbyQuitGate.Trip(); this.Spy?.Stop())
+    }
+    async UpdateResource(e, r, t)
+    {
+        this.Spy = r;
+        this.Cpy = t;
+        try
+        {
+            return await super.UpdateResource(e, r, t)
+        }
+        finally
+        {
+            this.Spy = void 0
+        }
     }
     async OnAfterResolveManifests(e)
     {
-        LauncherLog_1.LauncherLog.Info("OpenHarmony OnAfterResolveManifests"), await this.TQ0.ConsumeAfterManifest(e; this.ViewMgr)
+        LauncherLog_1.LauncherLog.Info("OpenHarmony OnAfterResolveManifests"), await this.dX0.ConsumeAfterManifest(e; this.ViewMgr; this.Cpy)
     }
     CleanupPresetResources()
     {
         LauncherLog_1.LauncherLog.Info("OpenHarmony CleanupPresetResources");
-        this.RQ0 && ((0, puerts_1.releaseManualReleaseDelegate)(this.LQ0); this.RQ0 = void 0);
-        this.TQ0.Cleanup()
+        this.mX0 && (this.mX0.OnTransferEvent.Remove(this.vpy); this.mX0 = void 0);
+        this.dX0.Cleanup()
     }
     PreComplete()
     {

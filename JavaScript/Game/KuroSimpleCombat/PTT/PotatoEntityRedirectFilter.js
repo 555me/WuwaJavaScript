@@ -45,7 +45,7 @@ class PotatoEntityRedirectFilter extends KscSubControllerBase_1.KscEntityRedirec
     OnCreateEntity(e, o)
     {
         e = PotatoEntityModel_1.PotatoEntityModelBuilder.Get(e, o);
-        return !!e && ((o = this.FillUpModelInfo(e)) ? (Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 20, "创建Potato实体失败: " + o, ["creatureId", e.Uid], ["templateId", e.TemplateId], ["combatId", e.CombatId], ["subTypeId", e.SubTypeId]), e.Release()) : this.YNu(e), !0)
+        return !!e && ((o = this.FillUpModelInfo(e)) ? (Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 21, "创建Potato实体失败: " + o, ["creatureId", e.Uid], ["templateId", e.TemplateId], ["combatId", e.CombatId], ["subTypeId", e.SubTypeId]), e.Release()) : this.YNu(e), !0)
     }
     YNu(e)
     {
@@ -57,7 +57,7 @@ class PotatoEntityRedirectFilter extends KscSubControllerBase_1.KscEntityRedirec
         else
         {
             t = e.TryAddEntity(o);
-            if (t) return Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 20, "创建Potato实体失败: " + t, ["creatureId", o.Uid], ["templateId", o.TemplateId], ["subTypeId", o.SubTypeId]), void o.Release()
+            if (t) return Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 21, "创建Potato实体失败: " + t, ["creatureId", o.Uid], ["templateId", o.TemplateId], ["subTypeId", o.SubTypeId]), void o.Release()
         }
         ModelManager_1.ModelManager.GameModeModel.MapDone ? this.ZNu(o) : this.Bed.push(o)
     }
@@ -102,7 +102,7 @@ class PotatoEntityRedirectFilter extends KscSubControllerBase_1.KscEntityRedirec
         3 !== a.EntityType && 5 !== a.EntityType || (this.WMC || (this.WMC = new CustomPromise_1.CustomPromise); r = this.WMC; i = t =>
         {
             if (t.IsA(UE.KSC_Entity_Weapon.StaticClass()))
-                if (s !== d.Uid) Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 20, "Potato OnEntityAdd entityModel已经销毁", ["creatureId", s], ["Uid", d.Uid], ["templateId", d.TemplateId], ["entityType", d.EntityType]);
+                if (s !== d.Uid) Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 21, "Potato OnEntityAdd entityModel已经销毁", ["creatureId", s], ["Uid", d.Uid], ["templateId", d.TemplateId], ["entityType", d.EntityType]);
                 else
                 {
                     var r = t;
@@ -115,7 +115,7 @@ class PotatoEntityRedirectFilter extends KscSubControllerBase_1.KscEntityRedirec
                     t = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel?.KscPlayerEntity;
                     void 0 !== t?.SkillComp_ && r.SetSummonerEntity(t)
                 }
-            else Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 20, "Potato实体类型非KSC_Entity_Weapon，跳过继承属性设置", ["creatureId", d.Uid], ["templateId", d.TemplateId], ["entityType", d.EntityType])
+            else Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 21, "Potato实体类型非KSC_Entity_Weapon，跳过继承属性设置", ["creatureId", d.Uid], ["templateId", d.TemplateId], ["entityType", d.EntityType])
         }), ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.AsyncAddEntity(
         {
             CreatureId: a.Uid,
@@ -131,7 +131,7 @@ class PotatoEntityRedirectFilter extends KscSubControllerBase_1.KscEntityRedirec
             OnEntityAdd: i,
             FinishCallback: e =>
             {
-                if (s !== a.Uid) Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 20, "Potato finishCallback entityModel已经销毁", ["creatureId", s], ["Uid", a.Uid], ["templateId", a.TemplateId], ["entityType", a.EntityType]);
+                if (s !== a.Uid) Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 21, "Potato finishCallback entityModel已经销毁", ["creatureId", s], ["Uid", a.Uid], ["templateId", a.TemplateId], ["entityType", a.EntityType]);
                 else if (2 === d.EntityType)
                 {
                     var o, t, r;
@@ -143,7 +143,7 @@ class PotatoEntityRedirectFilter extends KscSubControllerBase_1.KscEntityRedirec
                 else
                 {
                     var i, n;
-                    3 === d.EntityType ? (ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubController.OnWeaponCreated(e, a.IncId), ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.DamageMap.set(d.Uid, 0)) : 5 === d.EntityType ? (ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubController.OnSummonedCreated(e), ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.DamageMap.set(d.Uid, 0), ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubController.NotifyStructureUpdate(d.ConfigId, e.EntityId_, !0)) : 1 === d.EntityType && ((n = e.GetMoveComponent()) && (i = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.KscPlayerEntity, n.IsA(UE.KSC_Move_Approach.StaticClass()) ? i && n.SetTargetEntity(i) : n.IsA(UE.KSC_Move_MultiStage.StaticClass()) && (n = n, i && n.SetTargetEntity(i); this.Kb0(n, d))), ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubController.NotifyMonsterUpdate(d.ConfigId, e.EntityId_, !0))
+                    3 === d.EntityType ? (ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubController.OnWeaponCreated(e, a.IncId), ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.DamageMap.set(d.Uid, 0)) : 5 === d.EntityType ? (ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubController.OnSummonedCreated(e), ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.DamageMap.set(d.Uid, 0), ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubController.NotifyStructureUpdate(d.ConfigId, e.EntityId_, !0)) : 1 === d.EntityType && ((n = e.GetMoveComponent()) && (i = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.KscPlayerEntity, n.IsA(UE.KSC_Move_Approach.StaticClass()) ? i && n.SetTargetEntity(i) : n.IsA(UE.KSC_Move_MultiStage.StaticClass()) && (n = n, i && n.SetTargetEntity(i); this.TP0(n, d))), ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubController.NotifyMonsterUpdate(d.ConfigId, e.EntityId_, !0))
                 }
             },
             WaitToBegin: r?.Promise
@@ -171,9 +171,9 @@ class PotatoEntityRedirectFilter extends KscSubControllerBase_1.KscEntityRedirec
         this.Bed.length = 0;
         this.WMC = void 0
     }
-    Kb0(e, o)
+    TP0(e, o)
     {
-        var t = this.Qb0(o);
+        var t = this.RP0(o);
         if (t)
         {
             var
@@ -190,15 +190,15 @@ class PotatoEntityRedirectFilter extends KscSubControllerBase_1.KscEntityRedirec
                     for (const a of i)
                     {
                         var n = ModelManager_1.ModelManager.CreatureModel.GetEntityData(a);
-                        n?.Transform?.Pos ? e.AddWaypoint(n.Transform.Pos.X ?? 0, n.Transform.Pos.Y ?? 0) : Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 20, "KurotatoWaypoints路径点实体不存在", ["creatureId", o.Uid], ["waypointsId", r], ["pbDataId", a])
+                        n?.Transform?.Pos ? e.AddWaypoint(n.Transform.Pos.X ?? 0, n.Transform.Pos.Y ?? 0) : Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 21, "KurotatoWaypoints路径点实体不存在", ["creatureId", o.Uid], ["waypointsId", r], ["pbDataId", a])
                     }
                     e.SetWaypointLoop(t)
                 }
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 20, "KurotatoWaypoints配置不存在", ["creatureId", o.Uid], ["waypointsId", r])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 21, "KurotatoWaypoints配置不存在", ["creatureId", o.Uid], ["waypointsId", r])
         }
     }
-    Qb0(e)
+    RP0(e)
     {
         var o = e.SpawnConfigId;
         t = e.SpawnConfigGroupIndex;
@@ -209,7 +209,7 @@ class PotatoEntityRedirectFilter extends KscSubControllerBase_1.KscEntityRedirec
             {
                 var i = r.WaypointIds;
                 if (i && 0 !== i.length)
-                    if (t < 0 || t >= i.length) Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 20, "KurotatoSpawn.WayPointIds索引越界", ["creatureId", e.Uid], ["spawnConfigId", o], ["groupIndex", t], ["length", i.length]);
+                    if (t < 0 || t >= i.length) Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 21, "KurotatoSpawn.WayPointIds索引越界", ["creatureId", e.Uid], ["spawnConfigId", o], ["groupIndex", t], ["length", i.length]);
                     else
                     {
                         var i = i[t];
@@ -219,7 +219,7 @@ class PotatoEntityRedirectFilter extends KscSubControllerBase_1.KscEntityRedirec
                         }
                     }
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 20, "KurotatoSpawn配置不存在", ["creatureId", e.Uid], ["spawnConfigId", o])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 21, "KurotatoSpawn配置不存在", ["creatureId", e.Uid], ["spawnConfigId", o])
         }
     }
     FillUpModelInfo(e)

@@ -183,7 +183,7 @@ let CharacterLevelShootComponent = CharacterLevelShootComponent_1 = class Charac
                 this.m9r = this.GetEndPointPosition(h; this.c9r), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.l9r; this.cz), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.l9r; this.m9r), TraceElementCommon_1.TraceElementCommon.LineTrace(this.l9r, PROFILE_BULLECT_TRACK)
             }
         let m = -1;
-        i || o || (m = this._9r.push(this.m9r)), 1 < this._9r.length ? (this._9r[1].Subtraction(this._9r[0]; this.g9r); this.g9r.Normalize(), LevelAimLineController_1.LevelAimLineController.UpdatePoints(this._9r, 0)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 36, "[LevelShoot]Length of SplinePoints less then 2"), -1 < m && m < this._9r.length && this._9r.splice(m, 1);
+        i || o || (m = this._9r.push(this.m9r)), 1 < this._9r.length ? (this._9r[1].Subtraction(this._9r[0]; this.g9r); this.g9r.Normalize(), LevelAimLineController_1.LevelAimLineController.UpdatePoints(this._9r, 0)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 37, "[LevelShoot]Length of SplinePoints less then 2"), -1 < m && m < this._9r.length && this._9r.splice(m, 1);
         for (let t = 1; t < this._9r.length; t++) this.E9r(this._9r[t]);
         for (const E of this.d9r.values()) this.Ez(E);
         this._9r.length = 0;

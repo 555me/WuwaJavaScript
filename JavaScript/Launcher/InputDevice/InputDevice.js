@@ -33,6 +33,7 @@ class InputDevice
         {
             case 1:
             case 2:
+            case 12:
                 InputDevice.f8o = 5;
                 break;
             case 8:
@@ -116,7 +117,7 @@ class InputDevice
             }
             return !1
         }
-        return !!Platform_1.Platform.IsIOSPlatform() && !("None" === t || (t.includes("Xbox") ? (InputDevice.iqa(2), 0) : t.includes("DualShock") ? (InputDevice.iqa(4), 0) : t.includes("BackBoneOne") ? (InputDevice.iqa(6), 0) : !t.includes("nspro") || (InputDevice.iqa(7), 0)))
+        return Platform_1.Platform.IsIOSPlatform() ? !("None" === t || (t.includes("Xbox") ? (InputDevice.iqa(2), 0) : t.includes("DualShock") ? (InputDevice.iqa(4), 0) : t.includes("BackBoneOne") ? (InputDevice.iqa(6), 0) : !t.includes("nspro") || (InputDevice.iqa(7), 0))) : !!Platform_1.Platform.IsOpenHarmonyPlatform() && "None" !== t && (t.includes("Pro Controller") ? InputDevice.iqa(7) : t.includes("Backbone") ? InputDevice.iqa(6) : t.includes("PS5") || t.includes("DualSense") ? InputDevice.iqa(4) : t.includes("PS4") ? InputDevice.iqa(3) : InputDevice.iqa(2), !0)
     }
     static iqa(e)
     {

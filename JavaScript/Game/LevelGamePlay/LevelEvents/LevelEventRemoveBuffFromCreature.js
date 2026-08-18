@@ -23,7 +23,7 @@ class LevelEventRemoveBuffFromCreature extends LevelGeneralBase_1.LevelEventBase
                 for (const o of e.EntityIds) this.fLe.push(o);
             this.CreateWaitEntityTask(this.fLe)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 33, "参数类型错误");
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 34, "参数类型错误");
         this.FinishExecute(!1)
     }
     ExecuteWhenEntitiesReady()
@@ -47,7 +47,7 @@ class LevelEventRemoveBuffFromCreature extends LevelGeneralBase_1.LevelEventBase
                 for (const o of e.EntityIds) this.fLe.push(o);
             this.ExecuteWhenEntitiesReady()
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 33, "执行行为时:参数类型错误", ["EventType";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 34, "执行行为时:参数类型错误", ["EventType";
 this.Type]);
         this.FinishExecute(!1)
     }

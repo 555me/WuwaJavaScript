@@ -28,11 +28,11 @@ class TransportNetworkController extends ControllerBase_1.ControllerBase
     }
     static OnInit()
     {
-        return Net_1.Net.Register(16842, TransportNetworkController.nhm), Net_1.Net.Register(21755, TransportNetworkController.shm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InitStaticEntity; this.hMC), !0
+        return Net_1.Net.Register(25041, TransportNetworkController.nhm), Net_1.Net.Register(26641, TransportNetworkController.shm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InitStaticEntity; this.hMC), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(16842), Net_1.Net.UnRegister(21755), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InitStaticEntity; this.hMC), !0
+        return Net_1.Net.UnRegister(25041), Net_1.Net.UnRegister(26641), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InitStaticEntity; this.hMC), !0
     }
     static OnLeaveLevel()
     {
@@ -57,7 +57,7 @@ class TransportNetworkController extends ControllerBase_1.ControllerBase
         for (const a of t)
         {
             var e = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(a);
-            if (!e) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Level", 61, "[AddKuroRoadwayEntityData] 找不到pdDataId对应的数据", ["pbDataId", a]));
+            if (!e) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Level", 62, "[AddKuroRoadwayEntityData] 找不到pdDataId对应的数据", ["pbDataId", a]));
             var o = (0, puerts_1.$ref)(void 0);
             e = TransportNetworkController.PackRoadWayCreateParamByEntity(e);
             e && ((0, puerts_1.$set)(o, e), o) && r.AddRoadwayData(o)
@@ -87,7 +87,7 @@ class TransportNetworkController extends ControllerBase_1.ControllerBase
                 return e ? new UE.RoadwayCreateParam(e.ToUeVectorOld(), o.ToUeRotator(), l, t.Id, a.Width, !!a.NoEntry, a.Opposite ?? 0, a.Last?.[0] ?? 0, a.Next?.[0] ?? 0, r, s) : void 0
             }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Level", 61, "[AddKuroRoadwayEntityData] 找不到pdDataId对应的ComponentsData找不到SplineComponent", ["pbDataId", t.Id], ["pbDataId", n])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Level", 62, "[AddKuroRoadwayEntityData] 找不到pdDataId对应的ComponentsData找不到SplineComponent", ["pbDataId", t.Id], ["pbDataId", n])
     }
     static FindPath(t, e; o = !1; a = !1; n = !1)
     {

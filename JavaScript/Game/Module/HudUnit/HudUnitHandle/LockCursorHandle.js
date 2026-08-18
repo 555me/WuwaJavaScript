@@ -47,18 +47,18 @@ class LockCursorHandle extends HudUnitHandleBase_1.HudUnitHandleBase
         {
             102 === i && (t ? this.qoi() : this.Goi())
         };
-        this.VJe = (t, i) =>
+        this.Wty = (t, i) =>
         {
-            t ? this.Boi = i : i === this.Boi && (this.Boi = 0)
+            this.Boi = t ? i : 0
         }
     }
     OnAddEvents()
     {
-        InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.锁定目标; this.boi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPressOrReleaseBehaviorButton; this.Noi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEnterOrExitExecutionRange; this.VJe)
+        InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.锁定目标; this.boi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPressOrReleaseBehaviorButton; this.Noi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BreakWeaknessPanelLogicVisibleChange; this.Wty)
     }
     OnRemoveEvents()
     {
-        InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.锁定目标; this.boi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPressOrReleaseBehaviorButton; this.Noi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEnterOrExitExecutionRange; this.VJe)
+        InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.锁定目标; this.boi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPressOrReleaseBehaviorButton; this.Noi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BreakWeaknessPanelLogicVisibleChange; this.Wty)
     }
     OnDestroyed()
     {

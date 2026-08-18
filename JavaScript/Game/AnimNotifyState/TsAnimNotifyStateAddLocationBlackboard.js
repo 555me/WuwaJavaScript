@@ -3,11 +3,11 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-EntitySystem_1 = require("../../Core/Entity/EntitySystem");
+const EntitySystem_1 = require("../../Core/Entity/EntitySystem");
 Vector_1 = require("../../Core/Utils/Math/Vector");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 ControllerHolder_1 = require("../Manager/ControllerHolder");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
 class AddLocationBlackboardParams
 {
     constructor()
@@ -20,7 +20,7 @@ class AddLocationBlackboardParams
 const paramsPool = new Array;
 paramsMaps = new Map;
 tmpVector = Vector_1.Vector.Create();
-class TsAnimNotifyStateAddLocationBlackboard extends UE.KuroAnimNotifyState
+class TsAnimNotifyStateAddLocationBlackboard extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -31,7 +31,9 @@ class TsAnimNotifyStateAddLocationBlackboard extends UE.KuroAnimNotifyState
         this.黑板类型 = 0
     }
     Constructor()
-    {}
+    {
+        super.Constructor()
+    }
     K2_NotifyBegin(t, r, e)
     {
         var a = t.GetOwner();

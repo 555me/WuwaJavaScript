@@ -30,7 +30,7 @@ class CommonTouchUiEditDataFacade
             if (e.THc)
             {
                 this.NQ.clear();
-                this.K_C.clear(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("TouchUiEdit", 95, "收到改键数据更新");
+                this.K_C.clear(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("TouchUiEdit", 96, "收到改键数据更新");
                 for (const r of e.THc)
                 {
                     var o = r.s5n;
@@ -58,13 +58,13 @@ class CommonTouchUiEditDataFacade
         this.MaxTouchMoveDifference = CommonParamById_1.configCommonParamById.GetIntConfig("MaxTouchMoveDifference");
         this.MaxTouchMoveValue = CommonParamById_1.configCommonParamById.GetFloatConfig("MaxTouchMoveValue");
         this.MinTouchMoveValue = CommonParamById_1.configCommonParamById.GetFloatConfig("MinTouchMoveValue");
-        this.ControlScaleRate = CommonParamById_1.configCommonParamById.GetFloatConfig("ControlScaleRate"), Net_1.Net.Register(24830; this.oJc)
+        this.ControlScaleRate = CommonParamById_1.configCommonParamById.GetFloatConfig("ControlScaleRate"), Net_1.Net.Register(25668; this.oJc)
     }
     Clear()
     {
         this.NQ.clear();
         this.K_C.clear();
-        this.wZt = void 0, Net_1.Net.UnRegister(24830)
+        this.wZt = void 0, Net_1.Net.UnRegister(25668)
     }
     SetGroup(e)
     {
@@ -128,12 +128,12 @@ class CommonTouchUiEditDataFacade
             I8n: r.HierarchyIndex
         }));
         var o = Protocol_1.Aki.Protocol.oHc.create();
-        o.v8n = e, Net_1.Net.Call(29996, o; e =>
+        o.v8n = e, Net_1.Net.Call(16569, o; e =>
         {
-            e = ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 18091);
+            e = ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 21534);
             if (!e)
             {
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("TouchUiEdit", 95, "保存改键数据成功");
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("TouchUiEdit", 96, "保存改键数据成功");
                 this.K_C.clear();
                 for (const o of t) this.K_C.set(o.StorageId,
                 {

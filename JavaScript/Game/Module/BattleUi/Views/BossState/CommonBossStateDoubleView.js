@@ -129,7 +129,7 @@ class CommonBossStateDoubleView extends BossStateViewBase_1.BossStateViewBase
                     }
                 }
         }
-        return e && t || (this.zMf || EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AddEntity; this.Ecu) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity; this.Ecu), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "Boss双血条 不足两怪物", ["id", i?.Id]));
+        return e && t || (this.zMf || EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.AddEntity; this.Ecu) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AddEntity; this.Ecu), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "Boss双血条 不足两怪物", ["id", i?.Id]));
         this.XMf && this.YMf || !this.XMf && !this.YMf ? [e, t] : [t, e]
     }
     UpdateStyle(e)

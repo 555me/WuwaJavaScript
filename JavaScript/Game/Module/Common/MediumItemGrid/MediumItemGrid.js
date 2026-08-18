@@ -49,10 +49,10 @@ MediumItemGridRoleDevTagComponent_1 = require("./MediumItemGridComponent/MediumI
 MediumItemGridRoleHeadComponent_1 = require("./MediumItemGridComponent/MediumItemGridRoleHeadComponent");
 MediumItemGridRoleRightBottomTag_1 = require("./MediumItemGridComponent/MediumItemGridRoleRightBottomTag");
 MediumItemGridRoleSkillBranchComponent_1 = require("./MediumItemGridComponent/MediumItemGridRoleSkillBranchComponent");
+MediumItemGridRoundCountComponent_1 = require("./MediumItemGridComponent/MediumItemGridRoundCountComponent");
 MediumItemGridSkinComponent_1 = require("./MediumItemGridComponent/MediumItemGridSkinComponent");
 MediumItemGridSortHighlightIndexComponent_1 = require("./MediumItemGridComponent/MediumItemGridSortHighlightIndexComponent");
 MediumItemGridSortIndexComponent_1 = require("./MediumItemGridComponent/MediumItemGridSortIndexComponent");
-MediumItemGridSpriteIconComponent_1 = require("./MediumItemGridComponent/MediumItemGridSpriteIconComponent");
 MediumItemGridSubIconComponent_1 = require("./MediumItemGridComponent/MediumItemGridSubIconComponent");
 MediumItemGridTagsComponent_1 = require("./MediumItemGridComponent/MediumItemGridTagsComponent");
 MediumItemGridTeamIconComponent_1 = require("./MediumItemGridComponent/MediumItemGridTeamIconComponent");
@@ -104,7 +104,7 @@ class MediumItemGrid extends ItemGridBase_1.ItemGridBase
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UITexture], [2, UE.UIText], [3, UE.UISprite], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIExtendToggle], [7, UE.UIItem], [8, UE.UISprite]]
+        this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UITexture], [2, UE.UIText], [3, UE.UISprite], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIExtendToggle], [7, UE.UIItem], [8, UE.UISprite], [9, UE.UIItem], [10, UE.UISprite]]
     }
     OnSetUnderTextAdditionItem()
     {
@@ -134,7 +134,7 @@ class MediumItemGrid extends ItemGridBase_1.ItemGridBase
         3 === e.Type && this.cwt(e);
         2 === e.Type && this.mwt(e);
         5 === e.Type && this.Qzd(e);
-        7 === e.Type && this.bl0(e);
+        7 === e.Type && this.kl0(e);
         this.RefreshComponentVisible();
         this.RefreshComponentHierarchyIndex()
     }
@@ -225,6 +225,7 @@ class MediumItemGrid extends ItemGridBase_1.ItemGridBase
         this.SetRightTopValueInfo(B);
         this.SetIsBranchUpgrade(D);
         this.SetWarningPanelInfo(V);
+        this.SetRoundCount(e.RoundCount);
         this.ApplyPropBaseDisplay(e)
     }
     cwt(e)
@@ -299,7 +300,7 @@ class MediumItemGrid extends ItemGridBase_1.ItemGridBase
     {
         this.ApplyForecastCharacterBaseDisplay(e)
     }
-    bl0(e)
+    kl0(e)
     {
         var i;
         t = this.GetTexture(1);
@@ -441,6 +442,10 @@ class MediumItemGrid extends ItemGridBase_1.ItemGridBase
         e = this.RefreshComponent(MediumItemGridReduceButtonComponent_1.MediumItemGridReduceButtonComponent, i, e);
         e && (i ? (e.BindReduceButtonCallback(this.OnClickedReduceButton), e.BindLongPressCallback(this.lwt)) : (e.UnBindReduceButtonCallback(), e.UnBindLongPressCallback()))
     }
+    SetRoundCount(e)
+    {
+        this.RefreshComponent(MediumItemGridRoundCountComponent_1.MediumItemGridRoundCountComponent, void 0 !== e, e)
+    }
     SetWarningPanelInfo(e)
     {
         this.RefreshComponent(MediumItemGridWarningPanelComponent_1.MediumItemGridWarningPanelComponent, void 0 !== e, e)
@@ -539,7 +544,8 @@ class MediumItemGrid extends ItemGridBase_1.ItemGridBase
     }
     SetIconSprite(e)
     {
-        this.RefreshComponent(MediumItemGridSpriteIconComponent_1.MediumItemGridSpriteIconComponent, void 0 !== e && "" !== e, e)
+        var i = this.GetSprite(10);
+        void 0 === e || "" === e ? i?.SetUIActive(!1) : (this.SetSpriteByPath(e, i, !1), i?.SetUIActive(!0))
     }
     SetSkinIcon(e)
     {
@@ -654,7 +660,7 @@ class MediumItemGrid extends ItemGridBase_1.ItemGridBase
                 break;
             case 29:
             case 30:
-                this.t$p(e);
+                this.s$p(e);
                 break;
             default:
                 this.SetSkinQuality(void 0);
@@ -692,7 +698,7 @@ class MediumItemGrid extends ItemGridBase_1.ItemGridBase
         t = this.GetSprite(8);
         void 0 === e ? t.SetUIActive(!1) : this.nwt === e ? t.SetUIActive(!0) : (this.GetSprite(0)?.SetUIActive(!1); i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e); i = ConfigManager_1.ConfigManager.CommonConfig.GetItemQualityById(i.QualityId); this.SetSpriteByPath(i.SkinQualityItemA, t, !1); t.SetUIActive(!0); this.nwt = e)
     }
-    t$p(e)
+    s$p(e)
     {
         var i;
         e && e.ItemConfigId && (i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.ItemConfigId)) ? this.Wtd(e.IsQualityHidden, e.QualityId ?? i.QualityId, e.ItemConfigId, e.QualityIcon, e.QualityType ?? "TypeAGridQualitySpritePath") : this.GetSprite(0).SetUIActive(!1)

@@ -47,15 +47,15 @@ class WuWaGoGameData
         this.Girds = new Map;
         this.AllRoles = [];
         this.AllGameplayEntities = new Map;
-        this.gv0 = new Map;
-        this.fv0 = new Map;
-        this.Cv0 = new Map;
-        this.JV0 = new Map;
-        this.ZV0 = new Map;
-        this.e50 = new Map;
-        this.t50 = new Map;
-        this.Mrv = !1;
-        this.Erv = !1
+        this.Mv0 = new Map;
+        this.Ev0 = new Map;
+        this.Iv0 = new Map;
+        this.G50 = new Map;
+        this.O50 = new Map;
+        this.F50 = new Map;
+        this.N50 = new Map;
+        this.zrv = !1;
+        this.Jrv = !1
     }
     Init(t, i)
     {
@@ -63,20 +63,20 @@ class WuWaGoGameData
         this.OriginTransform = t, WuWaGoRollbackPreStates_1.WuWaGoRollbackPreStates.Activate(this.RollbackPreStates);
         this.AllUnits.clear();
         this.Girds.clear();
-        this.gv0.clear();
-        this.fv0.clear();
-        this.Cv0.clear();
-        this.JV0.clear();
-        this.ZV0.clear();
-        this.e50.clear();
-        this.t50.clear();
+        this.Mv0.clear();
+        this.Ev0.clear();
+        this.Iv0.clear();
+        this.G50.clear();
+        this.O50.clear();
+        this.F50.clear();
+        this.N50.clear();
         this.gB(i.GridDatas);
         this.rB(i.LevelEntityIds);
-        this.i50();
-        this.Ad0();
-        this.rs0(i.RoleInfos), !0
+        this.V50();
+        this.Gd0();
+        this._s0(i.RoleInfos), !0
     }
-    Ad0()
+    Gd0()
     {
         var t;
         i = ModelManager_1.ModelManager.WuWaGoModel;
@@ -84,17 +84,17 @@ class WuWaGoGameData
     }
     RebuildAllGridLinks()
     {
-        this.Mrv ? this.Erv = !0 : this.Ad0()
+        this.zrv ? this.Jrv = !0 : this.Gd0()
     }
     BeginGridLinkBatch()
     {
-        this.Mrv = !0;
-        this.Erv = !1
+        this.zrv = !0;
+        this.Jrv = !1
     }
     EndGridLinkBatch()
     {
-        this.Mrv = !1;
-        this.Erv && (this.Erv = !1; this.Ad0())
+        this.zrv = !1;
+        this.Jrv && (this.Jrv = !1; this.Gd0())
     }
     RemoveGridByKey(t)
     {
@@ -124,11 +124,11 @@ class WuWaGoGameData
         {
             let t = o.Rotation;
             i = void 0;
-            "Vertical" === o.GridShape && (t = WuWaGoGameData.qx0(o.Rotation), o.AttachedGridCenter ? i = WuWaGoUtil_1.WuWaGoUtil.ConvertLocalPositionToCoordinate(o.AttachedGridCenter) : Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "V格缺少AttachedGridCenter,将回退到几何反推", ["position", o.Position]));
-            this.os0(o.Position, o.GridShape, o.GridLinkData, void 0, t, i)
+            "Vertical" === o.GridShape && (t = WuWaGoGameData.pB0(o.Rotation), o.AttachedGridCenter ? i = WuWaGoUtil_1.WuWaGoUtil.ConvertLocalPositionToCoordinate(o.AttachedGridCenter) : Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "V格缺少AttachedGridCenter,将回退到几何反推", ["position", o.Position]));
+            this.us0(o.Position, o.GridShape, o.GridLinkData, void 0, t, i)
         }
     }
-    static qx0(t)
+    static pB0(t)
     {
         var t = Rotator_1.Rotator.Create(t.Y ?? 0, t.Z ?? 0, t.X ?? 0).Quaternion();
         i = verticalGridExtraRotator.Quaternion();
@@ -140,11 +140,11 @@ class WuWaGoGameData
             Z: t.Yaw
         }
     }
-    static Irv(t)
+    static Zrv(t)
     {
         if (t && 0 !== t.length)
         {
-            const i = WuWaGoGameData.Trv;
+            const i = WuWaGoGameData.eov;
             return t.map(t => t.Type !== IComponent_1.EWuWaGoHintStepType.Move ? t : (WuWaGoUtil_1.WuWaGoUtil.ConvertLocalPositionToGridCoordinate(t.Position, i),
             {
                 Type: IComponent_1.EWuWaGoHintStepType.Move,
@@ -163,13 +163,13 @@ class WuWaGoGameData
         o = [];
         for (const a of t)
         {
-            var e = this.k80(a);
+            var e = this.I70(a);
             e && (e.NeedSetGridEntity ? i : o).push(e)
         }
-        for (const r of i) this.q80(r);
-        for (const n of o) this.q80(n)
+        for (const r of i) this.T70(r);
+        for (const n of o) this.T70(n)
     }
-    k80(t)
+    I70(t)
     {
         var i = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(t);
         if (i)
@@ -187,11 +187,11 @@ class WuWaGoGameData
                         GearLinkData: s,
                         HintSteps: G,
                         NeedSetGridEntity: W
-                    } = this.G80(r);
+                    } = this.R70(r);
                     u = Vector_1.Vector.Create(o.Pos.X ?? 0, o.Pos.Y ?? 0, o.Pos.Z ?? 0);
                     o = WuWaGoUtil_1.WuWaGoUtil.ConvertRotatorConfigToLocal(this.OriginTransform, o.Rot);
                     _ = o.ToString();
-                    _ = (WuWaGoUtil_1.WuWaGoUtil.RoundIfNotInteger(o) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "对实体Rotation进行了近似修复", ["pbDataId", t], ["before", _], ["after", o.ToString()]), Vector_1.Vector.Create());
+                    _ = (WuWaGoUtil_1.WuWaGoUtil.RoundIfNotInteger(o) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "对实体Rotation进行了近似修复", ["pbDataId", t], ["before", _], ["after", o.ToString()]), Vector_1.Vector.Create());
                     h = WuWaGoUtil_1.WuWaGoUtil.ConvertWorldPositionToGridCoordinate(this.OriginTransform, u, _);
                     if (void 0 !== h) return a = Vector_1.Vector.Create();
                     this.OriginTransform.InverseTransformPosition(u, a),
@@ -209,15 +209,15 @@ class WuWaGoGameData
                         NeedSetGridEntity: W,
                         OpenAddClientTags: e.OpenAddClientTags
                     };
-                    Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "实体坐标不合法，无法推断Shape", ["pbDataId", t], ["coordinate", _.ToString()])
+                    Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "实体坐标不合法，无法推断Shape", ["pbDataId", t], ["coordinate", _.ToString()])
                 }
-                else Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "找不到玩法引用的实体的WuWaGoComponent", ["pbDataId", t])
+                else Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "找不到玩法引用的实体的WuWaGoComponent", ["pbDataId", t])
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "找不到玩法引用的实体的Transform", ["pbDataId", t])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "找不到玩法引用的实体的Transform", ["pbDataId", t])
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "找不到玩法引用的实体配置", ["pbDataId", t])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "找不到玩法引用的实体配置", ["pbDataId", t])
     }
-    q80(t)
+    T70(t)
     {
         var
         {
@@ -234,11 +234,11 @@ class WuWaGoGameData
             NeedSetGridEntity: u,
             OpenAddClientTags: _
         } = t;
-        e = this.O80(this.Girds.get(WuWaGoUtil_1.WuWaGoUtil.GetCoordinateKeyByVector(e)), a, r, s, G, n, u);
+        e = this.L70(this.Girds.get(WuWaGoUtil_1.WuWaGoUtil.GetCoordinateKeyByVector(e)), a, r, s, G, n, u);
         u && e.SetEntity(t, i.Type), i.Type !== IComponent_1.EWuWaGoEntityType.EndGrid && i.Type !== IComponent_1.EWuWaGoEntityType.SaveGrid || this.ProgressTotalGridCount++;
-        this.pv0(t, i.Type, i, e, o, _, W), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "InitEntity", ["pbDataId", t], ["coordinate", e.Coordinate])
+        this.Tv0(t, i.Type, i, e, o, _, W), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "InitEntity", ["pbDataId", t], ["coordinate", e.Coordinate])
     }
-    G80(t)
+    R70(t)
     {
         switch (t.Type)
         {
@@ -249,7 +249,7 @@ class WuWaGoGameData
             case IComponent_1.EWuWaGoEntityType.SaveGrid:
             case IComponent_1.EWuWaGoEntityType.StartGrid:
                 return {
-                    GridLinkData: t.LinkData, HintSteps: WuWaGoGameData.Irv(t.HintSteps), NeedSetGridEntity: !0
+                    GridLinkData: t.LinkData, HintSteps: WuWaGoGameData.Zrv(t.HintSteps), NeedSetGridEntity: !0
                 };
             case IComponent_1.EWuWaGoEntityType.EndGrid:
                 return {
@@ -266,33 +266,33 @@ class WuWaGoGameData
                 }
         }
     }
-    O80(t, i, o, e, a, r, n)
+    L70(t, i, o, e, a, r, n)
     {
         var s = Vector_1.Vector.Create(r.Roll, r.Pitch, r.Yaw);
-        return t ? (n && "Vertical" === t.GridShape && (t.SetRotator(r), t.InitOpeningDirections()), t) : this.os0(i, o, e ??
+        return t ? (n && "Vertical" === t.GridShape && (t.SetRotator(r), t.InitOpeningDirections()), t) : this.us0(i, o, e ??
         {
             GridLinkType: IComponent_1.EWuWaGoGridLinkType.EmptyGrid,
             RotationType: IComponent_1.EWuWaGoGridRotationType.Front
         }, a, s)
     }
-    os0(t, i, o, e, a, r)
+    us0(t, i, o, e, a, r)
     {
         var n;
         s = WuWaGoUtil_1.WuWaGoUtil.ConvertLocalPositionToCoordinate(t);
         G = (WuWaGoUtil_1.WuWaGoUtil.AlignCoordinateByGridShape(s, i), WuWaGoUtil_1.WuWaGoUtil.GetCoordinateKeyByVector(s));
         W = this.Girds.get(G);
-        return W || (n = Rotator_1.Rotator.Create(a?.Y ?? 0, a?.Z ?? 0, a?.X ?? 0), (W = new WuWaGoGrid_1.WuWaGoGrid(s, n, i, o, e, r)).InitOpeningDirections(); this.Girds.set(G, W); this.AllUnits.set(W.Id, W), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "AddGrid", ["localPosition", t], ["localRotation", a], ["coordinate", s])), W
+        return W || (n = Rotator_1.Rotator.Create(a?.Y ?? 0, a?.Z ?? 0, a?.X ?? 0), (W = new WuWaGoGrid_1.WuWaGoGrid(s, n, i, o, e, r)).InitOpeningDirections(); this.Girds.set(G, W); this.AllUnits.set(W.Id, W), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "AddGrid", ["localPosition", t], ["localRotation", a], ["coordinate", s])), W
     }
-    rs0(t)
+    _s0(t)
     {
         this.AllRoles.length = 0;
         for (const r of t)
         {
             var i = WuWaGoUtil_1.WuWaGoUtil.ConvertLocalPositionToCoordinate(r.Position);
             o = i.ToString();
-            e = (WuWaGoUtil_1.WuWaGoUtil.RoundIfNotInteger(i) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "对角色Coordinate进行了近似修复", ["before", o], ["after", i.ToString()]), Rotator_1.Rotator.Create(r.Rotation?.Y ?? 0, r.Rotation?.Z ?? 0, r.Rotation?.X ?? 0));
+            e = (WuWaGoUtil_1.WuWaGoUtil.RoundIfNotInteger(i) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "对角色Coordinate进行了近似修复", ["before", o], ["after", i.ToString()]), Rotator_1.Rotator.Create(r.Rotation?.Y ?? 0, r.Rotation?.Z ?? 0, r.Rotation?.X ?? 0));
             o = e.ToString();
-            WuWaGoUtil_1.WuWaGoUtil.RoundIfNotInteger(e) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "对角色Rotation进行了近似修复", ["coordinate", i.ToString()], ["before", o], ["after", e.ToString()]);
+            WuWaGoUtil_1.WuWaGoUtil.RoundIfNotInteger(e) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "对角色Rotation进行了近似修复", ["coordinate", i.ToString()], ["before", o], ["after", e.ToString()]);
             let t = void 0;
             switch (r.RoleType)
             {
@@ -307,15 +307,15 @@ class WuWaGoGameData
                 case "DiffractionEnemy":
                     t = new WuWaGoMoveMonster_1.WuWaGoMoveMonster(i, e)
             }
-            t ? (this.AllRoles.push(t); this.AllUnits.set(t.Id, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "InitRole", ["pos", i], ["rot", e])) : Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "角色创建失败", ["type", r.RoleType])
+            t ? (this.AllRoles.push(t); this.AllUnits.set(t.Id, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "InitRole", ["pos", i], ["rot", e])) : Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "角色创建失败", ["type", r.RoleType])
         }
     }
     RemoveRole(t)
     {
         var i;
-        t === this.MainControlRole ? Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "RemoveRole：禁止通过此接口移除主控角色", ["id", t.Id]) : ((i = this.Girds.get(WuWaGoUtil_1.WuWaGoUtil.GetCoordinateKeyByVector(t.Coordinate))) && i.OccupiedUnitId === t.Id && i.SetOccupiedUnit(); this.AllUnits.delete(t.Id), 0 <= (i = this.AllRoles.indexOf(t)) && this.AllRoles.splice(i, 1), t.Destroy())
+        t === this.MainControlRole ? Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "RemoveRole：禁止通过此接口移除主控角色", ["id", t.Id]) : ((i = this.Girds.get(WuWaGoUtil_1.WuWaGoUtil.GetCoordinateKeyByVector(t.Coordinate))) && i.OccupiedUnitId === t.Id && i.SetOccupiedUnit(); this.AllUnits.delete(t.Id), 0 <= (i = this.AllRoles.indexOf(t)) && this.AllRoles.splice(i, 1), t.Destroy())
     }
-    pv0(t, i, o, e, a, r, n)
+    Tv0(t, i, o, e, a, r, n)
     {
         let s = void 0;
         var G = Vector_1.Vector.Create(e.Coordinate);
@@ -352,24 +352,24 @@ class WuWaGoGameData
             default:
                 return
         }
-        s && (s.SetOpenAddClientTags(r); s.SetStandGridId(e.Id), e.AttachGameplayEntity(t); this.fv0.set(t, e), s instanceof WuWaGoTraversalGridEntity_1.WuWaGoTraversalGridEntity || (r = a ? (0, IComponent_1.getComponent)(a, "EntityStateComponent") : void 0) && (a = WuWaGoGameData.MapEntityStateTag(r.State); s.SetInitialState(a)), s instanceof WuWaGoMovableFloorEntity_1.WuWaGoMovableFloorEntity && this.vv0(s, e); this.AllGameplayEntities.set(s.Id, s); this.AllUnits.set(s.Id, s); this.gv0.set(t, s), (r = this.Cv0.get(i)) ? r.push(s) : this.Cv0.set(i, [s]), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("WuWaGo", 18, "创建交互物实体", ["type", i], ["pbDataId", t], ["coordinate", e.Coordinate])
+        s && (s.SetOpenAddClientTags(r); s.SetStandGridId(e.Id), e.AttachGameplayEntity(t); this.Ev0.set(t, e), s instanceof WuWaGoTraversalGridEntity_1.WuWaGoTraversalGridEntity || (r = a ? (0, IComponent_1.getComponent)(a, "EntityStateComponent") : void 0) && (a = WuWaGoGameData.MapEntityStateTag(r.State); s.SetInitialState(a)), s instanceof WuWaGoMovableFloorEntity_1.WuWaGoMovableFloorEntity && this.Rv0(s, e); this.AllGameplayEntities.set(s.Id, s); this.AllUnits.set(s.Id, s); this.Mv0.set(t, s), (r = this.Iv0.get(i)) ? r.push(s) : this.Iv0.set(i, [s]), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("WuWaGo", 19, "创建交互物实体", ["type", i], ["pbDataId", t], ["coordinate", e.Coordinate])
     }
-    vv0(t, i)
+    Rv0(t, i)
     {
         var o, e, a;
         r = t.GetInitialCoordinate();
-        r && !i.Coordinate.Equals(r) && (o = WuWaGoUtil_1.WuWaGoUtil.GetCoordinateKeyByVector(i.Coordinate); e = WuWaGoUtil_1.WuWaGoUtil.GetCoordinateKeyByVector(r), (a = this.Girds.get(e)) && a !== i ? Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "移动板初始位置与已有Grid冲突，跳过初始坐标同步", ["entityId", t.Id], ["pbDataId", t.EntityPbDataId], ["from", i.Coordinate.ToString()], ["to", r.ToString()]) : (this.RelocateGridKey(i, r); t.SetCoordinate(r), Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 18, "移动板初始坐标已对齐到MoveData配置", ["entityId", t.Id], ["pbDataId", t.EntityPbDataId], ["from", o], ["to", e])))
+        r && !i.Coordinate.Equals(r) && (o = WuWaGoUtil_1.WuWaGoUtil.GetCoordinateKeyByVector(i.Coordinate); e = WuWaGoUtil_1.WuWaGoUtil.GetCoordinateKeyByVector(r), (a = this.Girds.get(e)) && a !== i ? Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "移动板初始位置与已有Grid冲突，跳过初始坐标同步", ["entityId", t.Id], ["pbDataId", t.EntityPbDataId], ["from", i.Coordinate.ToString()], ["to", r.ToString()]) : (this.RelocateGridKey(i, r); t.SetCoordinate(r), Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 19, "移动板初始坐标已对齐到MoveData配置", ["entityId", t.Id], ["pbDataId", t.EntityPbDataId], ["from", o], ["to", e])))
     }
-    i50()
+    V50()
     {
-        this.JV0.clear();
-        this.ZV0.clear();
-        this.e50.clear();
-        this.t50.clear();
-        this.r50(IComponent_1.EWuWaGoEntityType.PullRod);
-        this.r50(IComponent_1.EWuWaGoEntityType.PressureTrigger)
+        this.G50.clear();
+        this.O50.clear();
+        this.F50.clear();
+        this.N50.clear();
+        this.H50(IComponent_1.EWuWaGoEntityType.PullRod);
+        this.H50(IComponent_1.EWuWaGoEntityType.PressureTrigger)
     }
-    r50(t)
+    H50(t)
     {
         var i = this.GetGameplayEntitiesByType(t);
         if (0 !== i.length)
@@ -378,7 +378,7 @@ class WuWaGoGameData
             for (const u of i) o.set(u.EntityPbDataId, new Set([u.EntityPbDataId]));
             for (const _ of i)
             {
-                var e = this.o50(_);
+                var e = this.j50(_);
                 a = o.get(_.EntityPbDataId);
                 if (a)
                     for (const h of e)
@@ -392,25 +392,25 @@ class WuWaGoGameData
             for (const d of [...o.keys()].sort((t, i) => t - i))
                 if (!n.has(d))
                 {
-                    var s = this.n50(d, o, n);
+                    var s = this.$50(d, o, n);
                     G = s[0];
                     W = new Set(s);
-                    for (const l of s) this.JV0.set(l, s);
-                    this.ZV0.set(l, G);
-                    this.e50.set(G, W);
-                    this.s50(t, s)
+                    for (const l of s) this.G50.set(l, s);
+                    this.O50.set(l, G);
+                    this.F50.set(G, W);
+                    this.W50(t, s)
                 }
         }
     }
-    o50(t)
+    j50(t)
     {
         var i = new Set;
         if (t instanceof WuWaGoPullRodEntity_1.WuWaGoPullRodEntity)
-            for (const o of t.InteractConfig) this.a50(o.ActionList, t.EntityType, i);
-        else t instanceof WuWaGoPressureTriggerEntity_1.WuWaGoPressureTriggerEntity && (this.a50(t.EnterActionList, t.EntityType, i); this.a50(t.ExitActionList, t.EntityType, i));
+            for (const o of t.InteractConfig) this.K50(o.ActionList, t.EntityType, i);
+        else t instanceof WuWaGoPressureTriggerEntity_1.WuWaGoPressureTriggerEntity && (this.K50(t.EnterActionList, t.EntityType, i); this.K50(t.ExitActionList, t.EntityType, i));
         return [...i]
     }
-    a50(t, i, o)
+    K50(t, i, o)
     {
         for (const a of t)
         {
@@ -419,7 +419,7 @@ class WuWaGoGameData
                 for (const r of e.EntityIds) this.GetGameplayEntityByPbDataId(r)?.EntityType === i && o.add(r)
         }
     }
-    n50(t, i, o)
+    $50(t, i, o)
     {
         var e = [t];
         a = [];
@@ -436,69 +436,69 @@ class WuWaGoGameData
         }
         return a.sort((t, i) => t - i), a
     }
-    s50(t, i)
+    W50(t, i)
     {
         if (!(i.length <= 1)) switch (t)
         {
             case IComponent_1.EWuWaGoEntityType.PullRod:
-                this.h50(i);
+                this.Q50(i);
                 break;
             case IComponent_1.EWuWaGoEntityType.PressureTrigger:
-                this.l50(i)
+                this.X50(i)
         }
     }
-    h50(t)
+    Q50(t)
     {
         var i = t[0];
         o = this.GetGameplayEntityByPbDataId(i);
         if (o instanceof WuWaGoPullRodEntity_1.WuWaGoPullRodEntity)
         {
-            var e = this._50(i);
+            var e = this.Y50(i);
             for (const n of ["关卡.Common.状态.常态", "关卡.Common.状态.激活"])
             {
-                var a = this.u50(o.GetActionByState(n)?.ActionList ?? [], e);
+                var a = this.z50(o.GetActionByState(n)?.ActionList ?? [], e);
                 for (const s of t)
                 {
                     var r = this.GetGameplayEntityByPbDataId(s);
-                    r instanceof WuWaGoPullRodEntity_1.WuWaGoPullRodEntity && this.u50(r.GetActionByState(n)?.ActionList ?? [], e) !== a && Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 18, "联通拉杆行为列表不一致，将以触发源配置为准", ["groupRootPbDataId", i], ["pbDataId", s], ["state", n])
+                    r instanceof WuWaGoPullRodEntity_1.WuWaGoPullRodEntity && this.z50(r.GetActionByState(n)?.ActionList ?? [], e) !== a && Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 19, "联通拉杆行为列表不一致，将以触发源配置为准", ["groupRootPbDataId", i], ["pbDataId", s], ["state", n])
                 }
             }
         }
     }
-    l50(t)
+    X50(t)
     {
         var i = t[0];
         o = this.GetGameplayEntityByPbDataId(i);
         if (o instanceof WuWaGoPressureTriggerEntity_1.WuWaGoPressureTriggerEntity)
         {
-            var e = this._50(i);
-            a = this.u50(o.EnterActionList, e);
-            r = this.u50(o.ExitActionList, e);
+            var e = this.Y50(i);
+            a = this.z50(o.EnterActionList, e);
+            r = this.z50(o.ExitActionList, e);
             for (const s of t)
             {
                 var n = this.GetGameplayEntityByPbDataId(s);
-                n instanceof WuWaGoPressureTriggerEntity_1.WuWaGoPressureTriggerEntity && (this.u50(n.EnterActionList, e) !== a && Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 18, "联通压力板进入行为列表不一致，将以触发源配置为准", ["groupRootPbDataId", i], ["pbDataId", s]); this.u50(n.ExitActionList, e) !== r) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 18, "联通压力板离开行为列表不一致，将以触发源配置为准", ["groupRootPbDataId", i], ["pbDataId", s])
+                n instanceof WuWaGoPressureTriggerEntity_1.WuWaGoPressureTriggerEntity && (this.z50(n.EnterActionList, e) !== a && Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 19, "联通压力板进入行为列表不一致，将以触发源配置为准", ["groupRootPbDataId", i], ["pbDataId", s]); this.z50(n.ExitActionList, e) !== r) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 19, "联通压力板离开行为列表不一致，将以触发源配置为准", ["groupRootPbDataId", i], ["pbDataId", s])
             }
         }
     }
     GetLinkedGameplayEntityGroupPbDataIds(t)
     {
-        return this.JV0.get(t) ?? [t]
+        return this.G50.get(t) ?? [t]
     }
     GetLinkedGameplayEntityGroupRootPbDataId(t)
     {
-        return this.ZV0.get(t) ?? t
+        return this.O50.get(t) ?? t
     }
     FilterLinkedGameplayEntityActionList(t, i)
     {
         var o;
-        return 0 === i.length ? i : (t = this.GetLinkedGameplayEntityGroupRootPbDataId(t), (o = this.c50(t)).get(i) || (t = this.d50(i; this._50(t)), o.set(i, t), t))
+        return 0 === i.length ? i : (t = this.GetLinkedGameplayEntityGroupRootPbDataId(t), (o = this.J50(t)).get(i) || (t = this.Z50(i; this.Y50(t)), o.set(i, t), t))
     }
-    u50(t, i)
+    z50(t, i)
     {
-        return JSON.stringify(this.d50(t, i))
+        return JSON.stringify(this.Z50(t, i))
     }
-    d50(t, i)
+    Z50(t, i)
     {
         let o = !1;
         var e = [];
@@ -518,14 +518,14 @@ class WuWaGoGameData
         }
         return o ? e : t
     }
-    _50(t)
+    Y50(t)
     {
-        return this.e50.get(t) ?? new Set([t])
+        return this.F50.get(t) ?? new Set([t])
     }
-    c50(t)
+    J50(t)
     {
-        let i = this.t50.get(t);
-        return i || (i = new WeakMap; this.t50.set(t, i)), i
+        let i = this.N50.get(t);
+        return i || (i = new WeakMap; this.N50.set(t, i)), i
     }
     static MapEntityStateTag(t)
     {
@@ -547,7 +547,7 @@ class WuWaGoGameData
     }
     GetGameplayEntityByPbDataId(t)
     {
-        return this.gv0.get(t)
+        return this.Mv0.get(t)
     }
     GetGameplayEntitiesByGrid(t)
     {
@@ -563,15 +563,15 @@ class WuWaGoGameData
     GetGameplayEntityByGrid(t, i)
     {
         var o = this.GetGameplayEntitiesByGrid(t).filter(t => t.EntityType === i);
-        if (!(o.length <= 0)) return 1 < o.length && Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "同一格子存在多个同类型机关，按首个命中处理", ["gridId", t.Id], ["coordinate", t.Coordinate.ToString()], ["entityType", i], ["pbDataIds", o.map(t => t.EntityPbDataId).join(",")]), o[0]
+        if (!(o.length <= 0)) return 1 < o.length && Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 19, "同一格子存在多个同类型机关，按首个命中处理", ["gridId", t.Id], ["coordinate", t.Coordinate.ToString()], ["entityType", i], ["pbDataIds", o.map(t => t.EntityPbDataId).join(",")]), o[0]
     }
     GetGameplayGridByPbDataId(t)
     {
-        return this.fv0.get(t)
+        return this.Ev0.get(t)
     }
     GetGameplayEntitiesByType(t)
     {
-        return this.Cv0.get(t) ?? []
+        return this.Iv0.get(t) ?? []
     }
     GetGridByKey(t)
     {
@@ -598,13 +598,13 @@ class WuWaGoGameData
         this.Girds.clear();
         this.AllUnits.clear();
         this.AllGameplayEntities.clear();
-        this.gv0.clear();
-        this.fv0.clear();
-        this.Cv0.clear();
-        this.JV0.clear();
-        this.ZV0.clear();
-        this.e50.clear();
-        this.t50.clear();
+        this.Mv0.clear();
+        this.Ev0.clear();
+        this.Iv0.clear();
+        this.G50.clear();
+        this.O50.clear();
+        this.F50.clear();
+        this.N50.clear();
         this.IsWin = !1;
         this.Round = 0;
         this.OriginPosEntityId = 0;
@@ -612,5 +612,5 @@ class WuWaGoGameData
         this.ResetCount = 0;
         this.TipCount = 0
     }
-}(exports.WuWaGoGameData = WuWaGoGameData).Trv = Vector_1.Vector.Create();
+}(exports.WuWaGoGameData = WuWaGoGameData).eov = Vector_1.Vector.Create();
 //# sourceMappingURL=WuWaGoGameData.js.map

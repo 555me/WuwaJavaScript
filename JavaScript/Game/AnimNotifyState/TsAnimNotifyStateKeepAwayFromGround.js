@@ -3,11 +3,11 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-Log_1 = require("../../Core/Common/Log");
+const Log_1 = require("../../Core/Common/Log");
 Vector_1 = require("../../Core/Utils/Math/Vector");
 MathUtils_1 = require("../../Core/Utils/MathUtils");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
 class KeepAwayFromGroundParam
 {
     constructor()
@@ -17,7 +17,7 @@ class KeepAwayFromGroundParam
     }
 }
 const paramsMap = new Map;
-class TsAnimNotifyStateKeepAwayFromGround extends UE.KuroAnimNotifyState
+class TsAnimNotifyStateKeepAwayFromGround extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -26,33 +26,37 @@ class TsAnimNotifyStateKeepAwayFromGround extends UE.KuroAnimNotifyState
         this.距离水平面最大高度 = 2e3;
         this.MoveCurve = void 0;
         this.MaxSpeed = 2e3;
+        this.不使用默认插值曲线 = !1;
         this.TsMinHeight = -0;
         this.TsMaxHeight = -0;
         this.TsMaxSpeed = -0;
+        this.TsIgnoreInterpolation = !1;
         this.TsTmpVector = void 0
     }
     Constructor()
     {
+        super.Constructor();
         this.TsMinHeight = -0;
         this.TsMaxHeight = -0;
         this.TsMaxSpeed = -0;
+        this.TsIgnoreInterpolation = !1;
         this.TsTmpVector = void 0
     }
-    K2_NotifyBegin(t, s, e)
+    K2_NotifyBegin(t, s, i)
     {
         t = t.GetOwner();
         if (!(t instanceof TsBaseCharacter_1.default)) return !1;
-        if (this.TsMinHeight = this.距离水平面最小高度; this.TsMaxHeight = this.距离水平面最大高度; this.TsMaxSpeed = this.MaxSpeed; this.TsTmpVector = Vector_1.Vector.Create(); this.TsMaxHeight < this.TsMinHeight) return Log_1.Log.CheckError() && Log_1.Log.Error("Test", 28, "Z轴帧事件参数错误"), !1;
+        if (this.TsMinHeight = this.距离水平面最小高度; this.TsMaxHeight = this.距离水平面最大高度; this.TsIgnoreInterpolation = this.不使用默认插值曲线; this.TsMaxSpeed = this.MaxSpeed; this.TsTmpVector = Vector_1.Vector.Create(), 0 < this.TsMaxHeight && this.TsMaxHeight < this.TsMinHeight) return Log_1.Log.CheckError() && Log_1.Log.Error("Test", 29, "Z轴帧事件参数错误"), !1;
         if (this.TsMaxSpeed <= 0) return !1;
-        let r = paramsMap.get(t.CharacterActorComponent.Entity.Id);
-        return r || (r = new KeepAwayFromGroundParam, paramsMap.set(t.CharacterActorComponent.Entity.Id, r));
-        r.NowTime = 0;
-        r.TotalTime = e, !0
+        let e = paramsMap.get(t.CharacterActorComponent.Entity.Id);
+        return e || (e = new KeepAwayFromGroundParam, paramsMap.set(t.CharacterActorComponent.Entity.Id, e));
+        e.NowTime = 0;
+        e.TotalTime = i, !0
     }
-    K2_NotifyTick(t, s, e)
+    K2_NotifyTick(t, s, i)
     {
-        var r;
-        return !(e < MathUtils_1.MathUtils.KindaSmallNumber) && (t = t.GetOwner()) instanceof TsBaseCharacter_1.default && (t = t.CharacterActorComponent, !!(r = paramsMap.get(t.Entity.Id))) && (this.MoveToTarget(e, r, t), r.NowTime += e, !0)
+        var e;
+        return !(i < MathUtils_1.MathUtils.KindaSmallNumber) && (t = t.GetOwner()) instanceof TsBaseCharacter_1.default && (t = t.CharacterActorComponent, !!(e = paramsMap.get(t.Entity.Id))) && (this.MoveToTarget(i, e, t), e.NowTime += i, !0)
     }
     K2_NotifyEnd(t, s)
     {
@@ -61,41 +65,43 @@ class TsAnimNotifyStateKeepAwayFromGround extends UE.KuroAnimNotifyState
     }
     GetRate(t, s)
     {
-        let e = 1;
+        let i = 1;
         t = s.NowTime + t;
-        if (s.TotalTime <= t) e = 1;
-        else if (this.MoveCurve)
+        if (s.TotalTime <= t) return 1;
+        if (this.MoveCurve)
         {
-            var r = this.MoveCurve.GetFloatValue(s.NowTime / s.TotalTime);
-            i = this.MoveCurve.GetFloatValue(t / s.TotalTime);
+            var e = this.MoveCurve.GetFloatValue(s.NowTime / s.TotalTime);
+            r = this.MoveCurve.GetFloatValue(t / s.TotalTime);
+            if (1 <= e) return 0;
+            i = (r - e) / (1 - e)
+        }
+        else if (!this.TsIgnoreInterpolation)
+        {
+            r = MathUtils_1.MathUtils.GetCubicValue(s.NowTime / s.TotalTime);
+            e = MathUtils_1.MathUtils.GetCubicValue(t / s.TotalTime);
             if (1 <= r) return 0;
-            e = (i - r) / (1 - r)
+            i = (e - r) / (1 - r)
         }
-        else
-        {
-            i = MathUtils_1.MathUtils.GetCubicValue(s.NowTime / s.TotalTime);
-            r = MathUtils_1.MathUtils.GetCubicValue(t / s.TotalTime);
-            if (1 <= i) return 0;
-            e = (r - i) / (1 - i)
-        }
-        return e
+        return i
     }
-    MoveToTarget(t, s, e)
+    MoveToTarget(t, s, i)
     {
-        var r = e.Entity.GetComponent(193).GetHeightAboveGround(this.TsMaxHeight);
-        if (r < this.TsMinHeight)
+        var e = i.Entity.GetComponent(193);
+        r = this.TsMaxHeight <= 0 ? this.TsMinHeight : this.TsMaxHeight;
+        e = e.GetHeightAboveGround(r);
+        if (e < this.TsMinHeight)
         {
-            this.TsTmpVector.Set(0, 0; this.TsMinHeight - r);
-            s = this.GetRate(t, s);
-            if (s <= 0) return;
-            this.TsTmpVector.Z = Math.min(this.TsTmpVector.Z * s; this.TsMaxSpeed * t)
+            this.TsTmpVector.Set(0, 0; this.TsMinHeight - e);
+            r = this.GetRate(t, s);
+            if (r <= 0) return;
+            this.TsTmpVector.Z = Math.min(this.TsTmpVector.Z * r; this.TsMaxSpeed * t)
         }
         else
         {
-            if (!(r >= this.TsMaxHeight && e.ActorLocationProxy.Z > e.LastActorLocation.Z)) return;
-            this.TsTmpVector.Set(0, 0, e.LastActorLocation.Z - e.ActorLocationProxy.Z)
+            if (!(0 < this.TsMaxHeight && e >= this.TsMaxHeight && i.ActorLocationProxy.Z > i.LastActorLocation.Z)) return;
+            this.TsTmpVector.Set(0, 0, i.LastActorLocation.Z - i.ActorLocationProxy.Z)
         }
-        e.AddActorWorldOffset(this.TsTmpVector.ToUeVector(), "TsAnimNotifyStateKeepAwayFromGround.AddActorWorldOffset", !0)
+        i.AddActorWorldOffset(this.TsTmpVector.ToUeVector(), "TsAnimNotifyStateKeepAwayFromGround.AddActorWorldOffset", !0)
     }
     GetNotifyName()
     {

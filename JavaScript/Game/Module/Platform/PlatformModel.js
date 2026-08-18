@@ -68,7 +68,7 @@ class PlatformModel extends ModelBase_1.ModelBase
     cWa()
     {
         var t = UE.RawInputFunctionLibrary.GetRegisteredDevices();
-        if (!t || 0 === t.Num()) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Platform", 81, "RegisteredDevices为空"), 0;
+        if (!t || 0 === t.Num()) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Platform", 82, "RegisteredDevices为空"), 0;
         for (let e = 0; e < t.Num(); e++)
         {
             var r = t.Get(e);
@@ -94,7 +94,7 @@ class PlatformModel extends ModelBase_1.ModelBase
     }
     dWa(e)
     {
-        UE.KismetInputLibrary.Key_IsGamepadKey(e) ? this.RefreshPlatformByDevice("PressAnyKey") || Info_1.Info.SwitchInputControllerType(2, "PressAnyKey") : UE.KismetInputLibrary.Key_IsKeyboardKey(e) || UE.KismetInputLibrary.Key_IsMouseButton(e) ? Info_1.Info.SwitchInputControllerType(1, "PressAnyKey") : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Platform", 87, "HandlePressAnyKeyInNotMobile:Touch", ["key", e.KeyName.toString()]), Info_1.Info.SwitchInputControllerType(5, "PressAnyKey"))
+        UE.KismetInputLibrary.Key_IsGamepadKey(e) ? this.RefreshPlatformByDevice("PressAnyKey") || Info_1.Info.SwitchInputControllerType(2, "PressAnyKey") : UE.KismetInputLibrary.Key_IsKeyboardKey(e) || UE.KismetInputLibrary.Key_IsMouseButton(e) ? Info_1.Info.SwitchInputControllerType(1, "PressAnyKey") : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Platform", 88, "HandlePressAnyKeyInNotMobile:Touch", ["key", e.KeyName.toString()]), Info_1.Info.SwitchInputControllerType(5, "PressAnyKey"))
     }
     OnPressAnyKey(e)
     {
@@ -122,7 +122,7 @@ class PlatformModel extends ModelBase_1.ModelBase
     }
     IsKeyFromGamepadKey(e)
     {
-        return !e.includes("Android") && InputSettings_1.InputSettings.IsGamepadKey(e)
+        return !e.includes("Android") && !e.includes("OpenHarmony") && InputSettings_1.InputSettings.IsGamepadKey(e)
     }
     GetCurrentDeviceInputController()
     {
@@ -145,7 +145,11 @@ class PlatformModel extends ModelBase_1.ModelBase
             }
             return 2
         }
-        return !Platform_1.Platform.IsIOSPlatform() || "None" === e ? 0 : e.includes("Xbox") ? 2 : e.includes("DualShock") ? 4 : e.includes("BackBoneOne") ? 6 : e.includes("nspro") ? 7 : 2
+        return Platform_1.Platform.IsIOSPlatform() ? "None" === e ? 0 : e.includes("Xbox") ? 2 : e.includes("DualShock") ? 4 : e.includes("BackBoneOne") ? 6 : e.includes("nspro") ? 7 : 2 : Platform_1.Platform.IsOpenHarmonyPlatform() ? this.lmy(e) : 0
+    }
+    lmy(e)
+    {
+        return "None" === e || "" === e ? 0 : e.includes("Pro Controller") ? 7 : e.includes("Backbone") ? 6 : e.includes("PS5") || e.includes("DualSense") ? 4 : e.includes("PS4") ? 3 : 2
     }
     IsGamepadAttached()
     {

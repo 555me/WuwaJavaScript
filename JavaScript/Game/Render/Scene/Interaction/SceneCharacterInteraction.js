@@ -84,7 +84,7 @@ class SceneCharacterInteraction
     Start(t, i; e = 1)
     {
         this.OwnerCharacter = t;
-        this.UpdateWaterStateInternalScale = e, i ? (this.Config = i; this.Init(); this.Enable()) : Log_1.Log.CheckError() && Log_1.Log.Error("Render", 25, ": 创建了没有配置的交互控制", ["this.OwnerCharacter.GetName()";
+        this.UpdateWaterStateInternalScale = e, i ? (this.Config = i; this.Init(); this.Enable()) : Log_1.Log.CheckError() && Log_1.Log.Error("Render", 26, ": 创建了没有配置的交互控制", ["this.OwnerCharacter.GetName()";
 this.OwnerCharacter.GetName()])
     }
     FindAudioShrubTagFromComp(i)
@@ -130,7 +130,7 @@ this.OwnerCharacter.GetName()])
     }
     Enable()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 25, "交互配置启用", ["Actor";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 26, "交互配置启用", ["Actor";
 this.OwnerCharacter?.GetName()]), SceneCharacterInteraction.koe();
         this.IsEnable = !0;
         this.SwimComponent = this.OwnerCharacter.CharacterActorComponent?.Entity?.GetComponent(85);
@@ -140,7 +140,7 @@ this.OwnerCharacter?.GetName()]), SceneCharacterInteraction.koe();
     }
     Disable()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 25, "交互配置禁用", ["Actor";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 26, "交互配置禁用", ["Actor";
 this.OwnerCharacter?.GetName()]);
         this.IsEnable = !1;
         this.ClearInWaterOrOnMaterialState();

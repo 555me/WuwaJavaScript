@@ -35,6 +35,7 @@ class AnimLogicParamsSetter
         this.IsMoving = !1;
         this.ForceExitStateStop = !1;
         this.Speed = 0;
+        this.EnableAdditiveTurn = !1;
         this.InputDirect = Vector_1.Vector.Create();
         this.IsFallingIntoWater = !1;
         this.GroundedTime = -0;
@@ -89,7 +90,12 @@ class AnimLogicParamsSetter
         this.VehicleCollisionAngle = 0;
         this.VehicleCollisionStrength = 0;
         this.YawInPassengerCoordinate = 0;
-        this.VehicleVelocity = Vector_1.Vector.Create()
+        this.VehicleVelocity = Vector_1.Vector.Create();
+        this.IsRailSlideMove = !1;
+        this.IsAirRailSlideMove = !1;
+        this.RailSlideJumpType = 0;
+        this.UseLandAnimation = !1;
+        this.RailSlideAnimType = 0
     }
 }
 exports.AnimLogicParamsSetter = AnimLogicParamsSetter;

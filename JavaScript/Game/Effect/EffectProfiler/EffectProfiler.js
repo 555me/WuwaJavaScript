@@ -35,7 +35,7 @@ class EffectProfiler
             {
                 let t = 0;
                 for (const s of e) t += s;
-                o >= 1.5 * (t /= e.length) && (r = this.Yge(i), Log_1.Log.CheckError()) && Log_1.Log.Error("RenderEffect", 24, "[EffectProfiler] 回池间隔时间过长", ["Path", r], ["CurrentUsedTime", o], ["HistoryUsedAverageTiming", t])
+                o >= 1.5 * (t /= e.length) && (r = this.Yge(i), Log_1.Log.CheckError()) && Log_1.Log.Error("RenderEffect", 25, "[EffectProfiler] 回池间隔时间过长", ["Path", r], ["CurrentUsedTime", o], ["HistoryUsedAverageTiming", t])
             }
             if (10 === e.length)
             {
@@ -62,15 +62,15 @@ class EffectProfiler
             if (f && 1 < f)
                 if (1 <= a)
                 {
-                    Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 24, "[EffectProfiler] Error, LogReasonHistoryAndNum", ["Path", o], ["HistoryUsedCount", f], ["CreatedCount", s], ["CurrentCountInLru", a], ["LruSize", e], ["LruHitRate", r], ["ReasonHistory";
+                    Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 25, "[EffectProfiler] Error, LogReasonHistoryAndNum", ["Path", o], ["HistoryUsedCount", f], ["CreatedCount", s], ["CurrentCountInLru", a], ["LruSize", e], ["LruHitRate", r], ["ReasonHistory";
 this.Jge.get(i)?.join(",")]);
                     for (const c of this.jge.get(i).values())
                     {
                         var n = c.deref();
-                        n && n !== t && (n = this.Kge.get(n)) && Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 24, "[EffectProfiler] Error, Show stack", ["Stack", n])
+                        n && n !== t && (n = this.Kge.get(n)) && Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 25, "[EffectProfiler] Error, Show stack", ["Stack", n])
                     }
                 }
-            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 24, "[EffectProfiler] Warn, LogReasonHistoryAndNum", ["Path", o], ["HistoryUsedCount", f], ["CreatedCount", s], ["CurrentCountInLru", a], ["LruSize", e], ["LruHitRate", r], ["ReasonHistory";
+            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 25, "[EffectProfiler] Warn, LogReasonHistoryAndNum", ["Path", o], ["HistoryUsedCount", f], ["CreatedCount", s], ["CurrentCountInLru", a], ["LruSize", e], ["LruHitRate", r], ["ReasonHistory";
 this.Jge.get(i)?.join(",")])
         }
     }

@@ -41,7 +41,7 @@ let InteractionTipsComponent = class InteractionTipsComponent extends EntityComp
         this.n8 = "";
         this.TipsView = void 0;
         this.Lqi = void 0;
-        this.LYp = void 0;
+        this.UYp = void 0;
         this.Zq1 = void 0;
         this.Lz = Vector_1.Vector.Create();
         this.Kr = !1;
@@ -51,11 +51,11 @@ let InteractionTipsComponent = class InteractionTipsComponent extends EntityComp
         {
             -1278190765 === t && (this.DZs(); this.Yfe())
         };
-        this.wYp = (t, e) =>
+        this.AYp = (t, e) =>
         {
             t ? (!e && SceneItemCaptureController_1.SceneItemCaptureController.CanQuickCollect(this.Entity) || e === this.GetEntityModelType()) && (this.s21(); this.TipsView?.SetEnable(!0)) : e && e !== this.GetEntityModelType() || (this.e21 = !1; this.TipsView?.SetEnable(!1); this.Yfe())
         };
-        this.PYp = void 0
+        this.xYp = void 0
     }
     OnStart()
     {
@@ -71,11 +71,11 @@ let InteractionTipsComponent = class InteractionTipsComponent extends EntityComp
     }
     LZs()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShowItemTips; this.wYp), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.OnSceneItemStateChange)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ShowItemTips; this.AYp), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.OnSceneItemStateChange)
     }
     DZs()
     {
-        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.ShowItemTips; this.wYp) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShowItemTips; this.wYp), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.OnSceneItemStateChange) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.OnSceneItemStateChange)
+        EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.ShowItemTips; this.AYp) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ShowItemTips; this.AYp), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.OnSceneItemStateChange) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.OnSceneItemStateChange)
     }
     s21()
     {
@@ -86,18 +86,18 @@ let InteractionTipsComponent = class InteractionTipsComponent extends EntityComp
         this.Kr = !1;
         this.e21 = !0;
         var t = this.Hte?.CreatureData?.GetPbDataId();
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 96, "等待物品提示圈创建", ["pbDataId", t]), await this.UYp(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 96, "等待物品提示圈创建", ["pbDataId", t]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 97, "等待物品提示圈创建", ["pbDataId", t]), await this.BYp(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 97, "等待物品提示圈创建", ["pbDataId", t]);
         this.Zq1 ? this.Zq1.SetResult() : this.Yfe()
     }
-    async UYp()
+    async BYp()
     {
-        return UiManager_1.UiManager.IsInited || (this.Lqi = new CustomPromise_1.CustomPromise; this.LYp = () =>
+        return UiManager_1.UiManager.IsInited || (this.Lqi = new CustomPromise_1.CustomPromise; this.UYp = () =>
         {
-            this.Lqi.SetResult(void 0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UiManagerInit; this.LYp)
-        }, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UiManagerInit; this.LYp), await this.Lqi.Promise);
-        this.AYp()
+            this.Lqi.SetResult(void 0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UiManagerInit; this.UYp)
+        }, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UiManagerInit; this.UYp), await this.Lqi.Promise);
+        this.kYp()
     }
-    async AYp()
+    async kYp()
     {
         this.n8 = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("UiItem_LuoselaTargetSpot");
         var t = UiLayer_1.UiLayer.GetBattleViewUnit(2);
@@ -154,8 +154,8 @@ let InteractionTipsComponent = class InteractionTipsComponent extends EntityComp
     GetEntityModelType()
     {
         var t;
-        return this.PYp || (t = this.Entity.GetComponent(0)?.GetPbModelConfig()) && (this.PYp = t.EntityType);
-        this.PYp
+        return this.xYp || (t = this.Entity.GetComponent(0)?.GetPbModelConfig()) && (this.xYp = t.EntityType);
+        this.xYp
     }
 };
 InteractionTipsComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(333)], InteractionTipsComponent);

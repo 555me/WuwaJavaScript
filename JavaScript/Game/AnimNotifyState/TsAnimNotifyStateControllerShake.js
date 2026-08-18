@@ -3,14 +3,14 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-Info_1 = require("../../Core/Common/Info");
+const Info_1 = require("../../Core/Common/Info");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 Global_1 = require("../Global");
 ControllerHolder_1 = require("../Manager/ControllerHolder");
 ModelManager_1 = require("../Manager/ModelManager");
 CharacterUtils_1 = require("../NewWorld/Character/CharacterUtils");
-class TsAnimNotifyStateControllerShake extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateControllerShake extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -24,18 +24,19 @@ class TsAnimNotifyStateControllerShake extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
+        super.Constructor();
         this.ActiveSet = new Set
     }
-    K2_NotifyBegin(e, r)
+    K2_NotifyBegin(e, t)
     {
         if (Info_1.Info.IsInGamepad())
         {
-            var t = e.GetOwner();
-            if (t instanceof TsBaseCharacter_1.default && t.CharacterActorComponent?.IsAutonomousProxy && Global_1.Global.CharacterController)
+            var r = e.GetOwner();
+            if (r instanceof TsBaseCharacter_1.default && r.CharacterActorComponent?.IsAutonomousProxy && Global_1.Global.CharacterController)
             {
-                t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(t.GetEntityIdNoBlueprint());
-                if (!t?.Valid) return !1;
-                if (!CharacterUtils_1.CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(t)) return !1;
+                r = ModelManager_1.ModelManager.CreatureModel.GetEntityById(r.GetEntityIdNoBlueprint());
+                if (!r?.Valid) return !1;
+                if (!CharacterUtils_1.CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(r)) return !1;
                 ControllerHolder_1.ControllerHolder.GamepadController.PlayKuroForceFeedback(this.Effect; this.Name; this.IsLooping; this.IsIgnoreTimeDilation; this.IsPlayWhilePaused, "TsAnimNotifyStateControllerShake");
                 this.ActiveSet || (this.ActiveSet = new Set);
                 this.ActiveSet.add(e)
@@ -43,7 +44,7 @@ class TsAnimNotifyStateControllerShake extends UE.KuroAnimNotifyState
         }
         return !0
     }
-    K2_NotifyEnd(e, r)
+    K2_NotifyEnd(e, t)
     {
         return this.ActiveSet.delete(e) && ControllerHolder_1.ControllerHolder.GamepadController.StopKuroForceFeedback(this.Effect; this.Name), !0
     }

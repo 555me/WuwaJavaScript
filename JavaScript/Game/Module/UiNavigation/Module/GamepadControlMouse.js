@@ -92,9 +92,9 @@ class GamepadControlMouse
     UIa()
     {
         var t;
-        return this.fLt ? (t = this.pev(this.Q_t.X; this.Q_t.Y), Vector2D_1.Vector2D.Create(t.X - this.MIa, t.Y - this.SIa)) : this.Q_t
+        return this.fLt ? (t = this.stv(this.Q_t.X; this.Q_t.Y), Vector2D_1.Vector2D.Create(t.X - this.MIa, t.Y - this.SIa)) : this.Q_t
     }
-    pev(t, i)
+    stv(t, i)
     {
         var e = UE.WidgetLayoutLibrary.GetViewportSize(GlobalData_1.GlobalData.World);
         s = e.X > this.Pbm ? (e.X - this.Pbm) / 2 : 0;
@@ -145,7 +145,7 @@ class GamepadControlMouse
     PIa(t, i)
     {
         var e = i.RootUIComp.GetPositionInViewportWithPivot(!0, i.AdsorbedPivot);
-        s = this.pev(e.X, e.Y);
+        s = this.stv(e.X, e.Y);
         return this.LIa.Set(e.X, e.Y);
         this.gEm.Set(s.X, s.Y), !(Math.abs(this.gEm.X - t.X) > i.AdsorbedDistance || Math.abs(this.gEm.Y - t.Y) > i.AdsorbedDistance || Vector2D_1.Vector2D.Distance(this.gEm, t) > i.AdsorbedDistance)
     }
@@ -166,7 +166,7 @@ class GamepadControlMouse
     BIa()
     {
         var t;
-        this.AIa || this.IIa || (this.IIa = !0; t = this.pev(this.Q_t.X; this.Q_t.Y), (t = this.wIa(t)) !== this.AdsorbedListener && (this.AdsorbedListener = t; this.TIa.MarkRefreshHotKeyDirty()); this.AdsorbedListener && (this.xCa(); this.TCa = UE.LTweenBPLibrary.Vector2To(GlobalData_1.GlobalData.World; this.uGo; this.Q_t.ToUeVector2D(); this.LIa.ToUeVector2D(!0), TWEEN_TIME)))
+        this.AIa || this.IIa || (this.IIa = !0; t = this.stv(this.Q_t.X; this.Q_t.Y), (t = this.wIa(t)) !== this.AdsorbedListener && (this.AdsorbedListener = t; this.TIa.MarkRefreshHotKeyDirty()); this.AdsorbedListener && (this.xCa(); this.TCa = UE.LTweenBPLibrary.Vector2To(GlobalData_1.GlobalData.World; this.uGo; this.Q_t.ToUeVector2D(); this.LIa.ToUeVector2D(!0), TWEEN_TIME)))
     }
     MoveForwardByGamepad(t)
     {

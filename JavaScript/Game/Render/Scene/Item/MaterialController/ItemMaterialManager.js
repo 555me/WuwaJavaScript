@@ -43,7 +43,7 @@ class ItemMaterialManager
         for (let t = 0; t < r.length; t++)
         {
             var o = r[t];
-            if (this.AllActorControllerInfoMap.get(o) ? (this.AllActorControllerInfoMap.get(o).Destroy(); this.AllActorControllerInfoMap.delete(o)) : Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 32, "单体交互物材质控制器队列已经没有目标控制器，卸载失败", ["handle", o]), !this.DataMap?.IsValid()) return void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 32, "DataMap被UE清理"));
+            if (this.AllActorControllerInfoMap.get(o) ? (this.AllActorControllerInfoMap.get(o).Destroy(); this.AllActorControllerInfoMap.delete(o)) : Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 33, "单体交互物材质控制器队列已经没有目标控制器，卸载失败", ["handle", o]), !this.DataMap?.IsValid()) return void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 33, "DataMap被UE清理"));
             this.DataMap?.Map?.Get(o) && this.DataMap.Map.Remove(o)
         }
         if (this.AllMaterialSimpleControllers && 0 < this.AllMaterialSimpleControllers.size)
@@ -52,8 +52,8 @@ class ItemMaterialManager
     }
     static AddMaterialData(t, e)
     {
-        if (!t?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 32, "想要添加单体交互物材质控制器，但是传入的Actor是无效的", ["Actor", t]), -1;
-        if (!e?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 32, "想要添加单体交互物材质控制器，但是传入的Data是无效的", ["Actor", t]), -1;
+        if (!t?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 33, "想要添加单体交互物材质控制器，但是传入的Actor是无效的", ["Actor", t]), -1;
+        if (!e?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 33, "想要添加单体交互物材质控制器，但是传入的Data是无效的", ["Actor", t]), -1;
         this.DataMap?.IsValid() || (this.DataMap = ActorSystem_1.ActorSystem.Get(UE.ItemMaterialDataMap_C.StaticClass(), UE.KismetMathLibrary.MakeTransformDouble(Vector_1.Vector.ZeroVectorDouble, Rotator_1.Rotator.ZeroRotator, Vector_1.Vector.ZeroVector)); this.DataMap.Map = UE.NewMap(UE.BuiltinInt, UE.ItemMaterialControllerActorData_C));
         this.IndexCount = this.IndexCount + 1;
         var r = this.IndexCount;
@@ -65,15 +65,15 @@ class ItemMaterialManager
     }
     static DisableAllActorData()
     {
-        if (!this.AllActorControllerInfoMap) return Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 32, "不满足删除单体交互物材质控制器的条件，返回false", ["handle", -1]), !1;
+        if (!this.AllActorControllerInfoMap) return Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 33, "不满足删除单体交互物材质控制器的条件，返回false", ["handle", -1]), !1;
         for (const t of this.AllActorControllerInfoMap.keys()) this.AllActorControllerInfoMap.get(t).Stop();
         this.WaitList.push(t);
         return this.AllActorControllerInfoMap;
-        this.DataMap?.IsValid() ? (this.DataMap?.Map && this.DataMap.Map.Empty(); this.IndexCount = -1, !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 32, "DataMap被UE清理"), !1)
+        this.DataMap?.IsValid() ? (this.DataMap?.Map && this.DataMap.Map.Empty(); this.IndexCount = -1, !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 33, "DataMap被UE清理"), !1)
     }
     static AddSimpleMaterialController(t, e, r)
     {
-        if (!t?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 32, "想要添加单体交互物材质控制器，但是传入的Actor是无效的", ["Actor", t]), -1;
+        if (!t?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 33, "想要添加单体交互物材质控制器，但是传入的Actor是无效的", ["Actor", t]), -1;
         let i = 0;
         for (const o of this.AllMaterialSimpleControllers.keys())
         {

@@ -11,7 +11,7 @@ class LevelEventTetrisThrowBlock extends LevelGeneralBase_1.LevelEventBase
 {
     ExecuteNew(e, r, o)
     {
-        e ? ControllerHolder_1.ControllerHolder.SlidingBlocksController.SpawnTetrominoOnMainLineMode(e) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "LevelEventTetrisThrowBlock配置类型不支持")
+        e ? ControllerHolder_1.ControllerHolder.SlidingBlocksController.SpawnTetrominoOnMainLineMode(e) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 19, "LevelEventTetrisThrowBlock配置类型不支持")
     }
 }
 exports.LevelEventTetrisThrowBlock = LevelEventTetrisThrowBlock;

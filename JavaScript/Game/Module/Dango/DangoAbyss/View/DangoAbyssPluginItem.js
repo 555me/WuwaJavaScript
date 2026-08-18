@@ -28,7 +28,7 @@ class DangoAbyssPluginItem extends UiPanelBase_1.UiPanelBase
         this.Sequence = void 0;
         this.N8e = () =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 75, "OnToggleClick, " + this.Xy);
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 76, "OnToggleClick, " + this.Xy);
             var e = this.ViewModel.GetDangoId();
             ModelManager_1.ModelManager.DangoAbyssModel.GetDangoIfLock(e) || (ModelManager_1.ModelManager.DangoAbyssModel.GetSlotLockState(e; this.Xy) ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(305)).FunctionMap.set(2; this.SR1), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : (this.ViewModel.SetSlotIndex(this.Xy); this.Ou1 || UiManager_1.UiManager.OpenView("DangoAbyssPluginEquipView"; this.ViewModel)))
         };

@@ -60,7 +60,7 @@ class Blackboard extends BehaviorTreeTagComponent_1.BehaviorTreeTagContainer
         this.GetNodeConfig = e =>
         {
             var t = GeneralLogicTreeUtil_1.GeneralLogicTreeUtil.GetNodeConfig(this.BtType; this.TreeConfigId, e);
-            return t || Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "找不到节点配置", ["行为树类型", GeneralLogicTreeDefine_1.btTypeLogString[this.BtType]], ["行为树Id";
+            return t || Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "找不到节点配置", ["行为树类型", GeneralLogicTreeDefine_1.btTypeLogString[this.BtType]], ["行为树Id";
 this.TreeConfigId], ["节点Id", e]), t
         }
     }
@@ -426,7 +426,7 @@ this.TreeConfigId], ["节点Id", e]), t
         {
             this.GDa.push(r);
             let e = this.ODa.get(i);
-            e || (e = new Set; this.ODa.set(i, e)), e.add(this.GDa.length - 1), Log_1.Log.CheckInfo() && Log_1.Log.Info("GeneralLogicTree", 18, "GeneralLogicTree:添加保底行为：" + r.Name, ["触发行为", t], ["ActionInfo", r], ["treeConfigId";
+            e || (e = new Set; this.ODa.set(i, e)), e.add(this.GDa.length - 1), Log_1.Log.CheckInfo() && Log_1.Log.Info("GeneralLogicTree", 19, "GeneralLogicTree:添加保底行为：" + r.Name, ["触发行为", t], ["ActionInfo", r], ["treeConfigId";
 this.TreeConfigId])
         }
     }
@@ -444,7 +444,7 @@ this.TreeConfigId])
                 {
                     this.GDa.splice(e, 1);
                     for (var [, o] of this.ODa) o.delete(e);
-                    return Log_1.Log.CheckInfo() && Log_1.Log.Info("GeneralLogicTree", 18, "GeneralLogicTree:移除保底行为：" + i.Name, ["触发行为", t], ["ActionInfo", i], ["treeConfigId";
+                    return Log_1.Log.CheckInfo() && Log_1.Log.Info("GeneralLogicTree", 19, "GeneralLogicTree:移除保底行为：" + i.Name, ["触发行为", t], ["ActionInfo", i], ["treeConfigId";
 this.TreeConfigId]), s
                 }
             }

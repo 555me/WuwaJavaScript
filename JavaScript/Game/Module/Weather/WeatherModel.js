@@ -102,7 +102,7 @@ class WeatherModel extends ModelBase_1.ModelBase
         var t = ModelManager_1.ModelManager.TimeOfDayModel.GameTime.Hour;
         e = ConfigManager_1.ConfigManager.WeatherModuleConfig.GetWeatherSwitchConfig(e).ValidTime[0];
         let r = e - t;
-        return r < 0 && (r += CommonDefine_1.HOUR_PER_DAY), Log_1.Log.CheckInfo() && Log_1.Log.Info("Weather", 90, "当前小时:" + t + " 目标小时:" + e + " 相差小时数:" + r), r * CommonDefine_1.SECOND_PER_HOUR
+        return r < 0 && (r += CommonDefine_1.HOUR_PER_DAY), Log_1.Log.CheckInfo() && Log_1.Log.Info("Weather", 91, "当前小时:" + t + " 目标小时:" + e + " 相差小时数:" + r), r * CommonDefine_1.SECOND_PER_HOUR
     }
     SetUnlockedWeatherSwitchConfigIdList(e)
     {

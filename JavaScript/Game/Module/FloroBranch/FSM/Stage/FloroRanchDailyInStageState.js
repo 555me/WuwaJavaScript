@@ -29,7 +29,7 @@ class FloroRanchDailyInStageState extends FloroRanchStateBase_1.FloroRanchStateB
         this.dlh = void 0;
         this.nCu = (a, e) =>
         {
-            this.dlh ? this.dlh.TaskId !== a ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "OnTaskFinish 任务id不匹配") : (this.P2i.shift(); this.dlh = void 0, e && e(); this.g_u()) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "OnTaskFinish 当前任务不存在")
+            this.dlh ? this.dlh.TaskId !== a ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "OnTaskFinish 任务id不匹配") : (this.P2i.shift(); this.dlh = void 0, e && e(); this.g_u()) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "OnTaskFinish 当前任务不存在")
         };
         this.f_u = a =>
         {
@@ -99,7 +99,7 @@ class FloroRanchDailyInStageState extends FloroRanchStateBase_1.FloroRanchStateB
                 e = new FloroRanchDayActionSettleTask_1.FloroRanchDayActionSettleTask(a.DSu);
                 break;
             case Protocol_1.Aki.Protocol.Mlu.mlu:
-                e = new FloroRanchRandomEventTask_1.FloroRanchRandomEventTask(a.o9p);
+                e = new FloroRanchRandomEventTask_1.FloroRanchRandomEventTask(a.l9p);
                 break;
             case Protocol_1.Aki.Protocol.Mlu.glu:
                 e = new FloroRanchGachaTask_1.FloroRanchGachaTask(a.glu);

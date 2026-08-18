@@ -29,7 +29,7 @@ class PinballSettleResultTowerStrategy extends PinballSettleResultStrategyBase_1
     RefreshRewards()
     {
         var e;
-        this.Context.GetOpenParam().IsWin && (this.Context.GetOpenParam().IsFirstPass ? (e = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballLevelConfigById(this.Context.GetOpenParam().LevelId)) ? (e = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(e.FirstClearDropId); this.Context.ShowRewards(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "星弹奇游关卡配置不存在", ["LevelId";
+        this.Context.GetOpenParam().IsWin && (this.Context.GetOpenParam().IsFirstPass ? (e = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballLevelConfigById(this.Context.GetOpenParam().LevelId)) ? (e = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(e.FirstClearDropId); this.Context.ShowRewards(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 88, "星弹奇游关卡配置不存在", ["LevelId";
 this.Context.GetOpenParam().LevelId]) : this.Context.ShowRewardsGot())
     }
     RefreshButtons()
@@ -46,7 +46,7 @@ this.Context.GetOpenParam().LevelId]) : this.Context.ShowRewardsGot())
     {
         var t = this.Context.GetOpenParam().LevelId;
         i = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballLevelConfigById(t);
-        i ? (ActivityControllerHolder_1.ActivityControllerHolder.PinballController.OpenTowerLevelView(i.NextLevelId, !0), e()) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "星弹奇游关卡配置不存在", ["LevelId", t])
+        i ? (ActivityControllerHolder_1.ActivityControllerHolder.PinballController.OpenTowerLevelView(i.NextLevelId, !0), e()) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 88, "星弹奇游关卡配置不存在", ["LevelId", t])
     }
     OnClickBtnBack(e)
     {

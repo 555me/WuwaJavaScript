@@ -98,6 +98,13 @@ class BehaviorTreeTimerCenter
     {
         return this.GetTimer(e)?.GetRemainTime() ?? 0
     }
+    HasRunningTimers(e, i)
+    {
+        if (this.SJ)
+            for (var [r, t] of this.SJ)
+                if ((!e || e.includes(r)) && (!i || !i.includes(r)) && 0 < t.GetRemainTime()) return !0;
+        return !1
+    }
 }
 exports.BehaviorTreeTimerCenter = BehaviorTreeTimerCenter;
 //# sourceMappingURL=BehaviorTreeTimerComponent.js.map

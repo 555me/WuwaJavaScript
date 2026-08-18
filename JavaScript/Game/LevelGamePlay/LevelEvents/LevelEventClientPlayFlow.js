@@ -7,6 +7,7 @@ exports.LevelEventClientPlayFlow = void 0;
 const Log_1 = require("../../../Core/Common/Log");
 EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
+ConfigManager_1 = require("../../Manager/ConfigManager");
 FlowController_1 = require("../../Module/Plot/Flow/FlowController");
 LevelGeneralBase_1 = require("../LevelGeneralBase");
 class LevelEventClientPlayFlow extends LevelGeneralBase_1.LevelEventBase
@@ -23,8 +24,26 @@ class LevelEventClientPlayFlow extends LevelGeneralBase_1.LevelEventBase
     }
     ExecuteNew(e, t)
     {
-        this.LOm = e;
-        this.LOm ? 5 === t.Type ? t.IsClientTrigger ? this.IsAsync ? (FlowController_1.FlowController.StartFlow(this.LOm.FlowListName; this.LOm.FlowId; this.LOm.StateId, t); this.FinishExecute(!0)) : (this.SXd = FlowController_1.FlowController.StartFlow(this.LOm.FlowListName; this.LOm.FlowId; this.LOm.StateId, t), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd; this.hWe)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 7, "非客户端触发器触发了客户端剧情(不播放)，请检查配置", ["Params", e], ["Context", t]); this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 7, "ClientPlayFlow 没有支持的类型 " + t.Type, ["Params", e], ["Context", t]); this.FinishExecute(!0)) : this.FinishExecute(!0)
+        if (this.LOm = e; this.LOm)
+            if (ConfigManager_1.ConfigManager.FlowConfig.GetFlowIsClientFlow(this.LOm.FlowListName; this.LOm.FlowId; this.LOm.StateId)) switch (t.Type)
+            {
+                case 5:
+                    t.IsClientTrigger ? this.xsy(t) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 7, "非客户端触发器触发了客户端剧情(不播放)，请检查配置", ["Params", e], ["Context", t]); this.FinishExecute(!0));
+                    break;
+                case 1:
+                    this.xsy(t);
+                    break;
+                default:
+                    Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 7, "ClientPlayFlow 没有支持的类型 " + t.Type, ["Params", e], ["Context", t]);
+                    this.FinishExecute(!0)
+            }
+        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 7, "LevelEventClientPlayFlow: 目标流程未标记为客户端剧情(IsClientFlow=false)", ["Params", e], ["Context", t]);
+        this.FinishExecute(!0);
+        else this.FinishExecute(!0)
+    }
+    xsy(e)
+    {
+        this.IsAsync ? (FlowController_1.FlowController.StartFlow(this.LOm.FlowListName; this.LOm.FlowId; this.LOm.StateId, e); this.FinishExecute(!0)) : (this.SXd = FlowController_1.FlowController.StartFlow(this.LOm.FlowListName; this.LOm.FlowId; this.LOm.StateId, e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkEnd; this.hWe))
     }
     OnReset()
     {

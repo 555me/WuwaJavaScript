@@ -32,14 +32,14 @@ class BattleQuestUpdateTipsView extends BattleChildView_1.BattleChildView
         this.lct = () =>
         {
             var e;
-            this.Avi && (e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.Avi.QuestId)) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 18, "BattleQuestUpdateTipsView:UpdateQuestName", ["QuestName", e.Name]); this.GetText(0).SetText(e.Name))
+            this.Avi && (e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.Avi.QuestId)) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 19, "BattleQuestUpdateTipsView:UpdateQuestName", ["QuestName", e.Name]); this.GetText(0).SetText(e.Name))
         };
         this._ct = () =>
         {
             if (this.Avi)
             {
                 let e = "";
-                this.Avi.MissionViewShowData.MainStepInfo ? e = MissionViewStepTextUtil_1.MissionViewStepTextUtil.GetStepTextByConfig(this.Avi.MissionViewShowData.Id; this.Avi.MissionViewShowData.MainStepInfo) : 0 === this.Avi.MissionViewShowData.DataSource && (e = GeneralLogicTreeController_1.GeneralLogicTreeController.GetNodeTrackText(this.Avi.MissionViewShowData.Id; this.Avi.NodeId)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 18, "BattleQuestUpdateTipsView:UpdateNodeDescribe", ["describe", e]);
+                this.Avi.MissionViewShowData.MainStepInfo ? e = MissionViewStepTextUtil_1.MissionViewStepTextUtil.GetStepTextByConfig(this.Avi.MissionViewShowData.Id; this.Avi.MissionViewShowData.MainStepInfo) : 0 === this.Avi.MissionViewShowData.DataSource && (e = GeneralLogicTreeController_1.GeneralLogicTreeController.GetNodeTrackText(this.Avi.MissionViewShowData.Id; this.Avi.NodeId)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 19, "BattleQuestUpdateTipsView:UpdateNodeDescribe", ["describe", e]);
                 this.GetText(1).SetText(e)
             }
         };
@@ -102,7 +102,7 @@ this.uct]]
     }
     RefreshUi(e)
     {
-        this.Avi = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 18, "BattleQuestUpdateTipsView:界面刷新", ["任务Id";
+        this.Avi = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 19, "BattleQuestUpdateTipsView:界面刷新", ["任务Id";
 this.Avi.QuestId]);
         this.Ost();
         this.lct();

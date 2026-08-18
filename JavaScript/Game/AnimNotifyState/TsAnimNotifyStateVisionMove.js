@@ -7,7 +7,8 @@ const UE = require("ue");
 EntitySystem_1 = require("../../Core/Entity/EntitySystem");
 Vector_1 = require("../../Core/Utils/Math/Vector");
 CharacterNameDefines_1 = require("../NewWorld/Character/Common/CharacterNameDefines");
-class TsAnimNotifyStateVisionMove extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateVisionMove extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -18,6 +19,7 @@ class TsAnimNotifyStateVisionMove extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
+        super.Constructor();
         this.Velocity = void 0;
         this.TmpVector = void 0
     }

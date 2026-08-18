@@ -42,6 +42,10 @@ class SundryModel extends ModelBase_1.ModelBase
     {
         return 0 < this.ZAm.size
     }
+    HasBlockTpDungeonReason(e)
+    {
+        return this.ZAm.has(e)
+    }
     ChangeModuleDebugLevel(e, t)
     {
         0 < t ? this.ModuleDebugLevelMap.set(e, t) : this.ModuleDebugLevelMap.delete(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeModuleDebugLevel, e, t)

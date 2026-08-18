@@ -39,12 +39,12 @@ class FlowActionSetPlotMode extends FlowActionBase_1.FlowActionBase
         this.Nnp = void 0;
         this.tYi = e =>
         {
-            ModelManager_1.ModelManager.InteractionModel.IsInteractionTurning && this.Z$i < GUARANTEED_WAIT_TIME ? this.Z$i += e : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "C级剧情等待交互转身-结束", ["waitTime";
+            ModelManager_1.ModelManager.InteractionModel.IsInteractionTurning && this.Z$i < GUARANTEED_WAIT_TIME ? this.Z$i += e : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "C级剧情等待交互转身-结束", ["waitTime";
 this.Z$i]), ControllerHolder_1.ControllerHolder.PlotController.RemoveTick(this.z$i); this.Z$i = 0; this.z$i = -1; this.J$i.SetResult(); this.J$i = void 0)
         };
         this.Ilt = () =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "剧情前保底传送 -结束");
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "剧情前保底传送 -结束");
             var e = this.w9s;
             this.w9s = void 0;
             e.SetResult()
@@ -57,17 +57,17 @@ this.Z$i]), ControllerHolder_1.ControllerHolder.PlotController.RemoveTick(this.z
         this.Context && (this.Context.TalkHistory.length = 0), ModelManager_1.ModelManager.PlotModel.PlotConfig.SetMode(e), ModelManager_1.ModelManager.PlotModel.ApplyPlotConfig(this.Y$i);
         this.eYi = e.FastFadeIn;
         this.Context.IsWaitRenderData = !e.NoUiEnterAnimation && !this.Context.SeamlessPlot;
-        ModelManager_1.ModelManager.SequenceModel.SkipUiWaiting = this.Context.SeamlessPlot, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "SetPlotMode", ["Level", e.Mode], ["ChangeRole", e.IsSwitchMainRole], ["DisableAutoFadeOut", e.DisableAutoFadeOut]);
-        this.Context?.UiParam?.ViewName && !UiManager_1.UiManager.IsViewShow(this.Context.UiParam.ViewName) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "剧情界面所依赖的界面未打开，本段剧情跳过", ["ViewName";
+        ModelManager_1.ModelManager.SequenceModel.SkipUiWaiting = this.Context.SeamlessPlot, Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "SetPlotMode", ["Level", e.Mode], ["ChangeRole", e.IsSwitchMainRole], ["DisableAutoFadeOut", e.DisableAutoFadeOut]);
+        this.Context?.UiParam?.ViewName && !UiManager_1.UiManager.IsViewShow(this.Context.UiParam.ViewName) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "剧情界面所依赖的界面未打开，本段剧情跳过", ["ViewName";
 this.Context.UiParam.ViewName]); this.Context.IsBackground = !0; this.FinishExecute(!0)) : (!this.Context?.SeamlessPlot || "LevelA" !== e.Mode && "LevelB" !== e.Mode || PlotSequenceInertiaKeeper_1.PlotSequenceInertiaKeeper.Start("FlowActionSetPlotMode.OnExecute"); this.Nnp = this.Context?.NeedPreloadUiSequenceData, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnExecuteAfterSetPlotMode); e = [this.A31();
 this.b9s();
 this.tJ();
-this.YDp(e)], Promise.all(e).finally(() =>
+this.JDp(e)], Promise.all(e).finally(() =>
         {
             this.FinishExecute(!0)
         }))
     }
-    async YDp(e)
+    async JDp(e)
     {
         var t = this.nYi();
         i = ModelManager_1.ModelManager.SequenceModel.SkipUiWaiting;
@@ -134,16 +134,16 @@ this.YDp(e)], Promise.all(e).finally(() =>
     }
     async rYi()
     {
-        "LevelC" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel && ModelManager_1.ModelManager.InteractionModel.IsInteractionTurning && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "C级剧情等待交互转身-开始"); this.J$i = new CustomPromise_1.CustomPromise; this.Z$i = 0; this.z$i = ControllerHolder_1.ControllerHolder.PlotController.AddTick(this.tYi), await this.J$i.Promise)
+        "LevelC" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel && ModelManager_1.ModelManager.InteractionModel.IsInteractionTurning && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "C级剧情等待交互转身-开始"); this.J$i = new CustomPromise_1.CustomPromise; this.Z$i = 0; this.z$i = ControllerHolder_1.ControllerHolder.PlotController.AddTick(this.tYi), await this.J$i.Promise)
     }
     async b9s()
     {
         var e, t;
-        ModelManager_1.ModelManager.AutoRunModel.IsInLogicTreeGmMode() || (e = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy; this.Context?.Pos ? (t = Vector_1.Vector.Dist(e; this.Context.Pos), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "剧情坐标检查", ["dist", t], ["cur", e], ["target";
-this.Context.Pos]), t > SAFE_DISTANCE_SQAURED && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "剧情前保底传送 -开始"); this.w9s = new CustomPromise_1.CustomPromise, FlowNetworks_1.FlowNetworks.RequestSafeTeleport(this.Context.FlowIncId; e =>
+        ModelManager_1.ModelManager.AutoRunModel.IsInLogicTreeGmMode() || (e = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy; this.Context?.Pos ? (t = Vector_1.Vector.Dist(e; this.Context.Pos), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "剧情坐标检查", ["dist", t], ["cur", e], ["target";
+this.Context.Pos]), t > SAFE_DISTANCE_SQAURED && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "剧情前保底传送 -开始"); this.w9s = new CustomPromise_1.CustomPromise, FlowNetworks_1.FlowNetworks.RequestSafeTeleport(this.Context.FlowIncId; e =>
         {
             e ? EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.TeleportComplete; this.Ilt) : this.w9s.SetResult()
-        }), await this.w9s.Promise)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "无剧情保底坐标点", ["curPos", e]))
+        }), await this.w9s.Promise)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "无剧情保底坐标点", ["curPos", e]))
     }
     OnInterruptExecute()
     {

@@ -52,11 +52,11 @@ class ErrorCodeController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(21869; this.$5t), Net_1.Net.Register(15148; this.Y5t)
+        Net_1.Net.Register(17310; this.$5t), Net_1.Net.Register(29299; this.Y5t)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(21869), Net_1.Net.UnRegister(15148)
+        Net_1.Net.UnRegister(17310), Net_1.Net.UnRegister(29299)
     }
     static OpenErrorCodeScrollingTipsView(r, o)
     {
@@ -122,12 +122,12 @@ class ErrorCodeController extends UiControllerBase_1.UiControllerBase
     }
     static CheckErrorCode(r, o; e = !0)
     {
-        return !r || r.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (Log_1.Log.CheckInfo() && Log_1.Log.Info("ErrorCode", 69, "CheckErrorCode", ["ErrorCode", r.Q4n], ["MsgId", o]), e && this.OpenErrorCodeTipView(r.Q4n, o), !0)
+        return !r || r.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (Log_1.Log.CheckInfo() && Log_1.Log.Info("ErrorCode", 70, "CheckErrorCode", ["ErrorCode", r.Q4n], ["MsgId", o]), e && this.OpenErrorCodeTipView(r.Q4n, o), !0)
     }
 }
 exports.ErrorCodeController = ErrorCodeController, (_a = ErrorCodeController).IsErrorCodeOpen = !0, ErrorCodeController.$5t = r =>
 {
-    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Net", 30, "服务端通知客户端消息解码失败:", ["notify", r]);
+    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Net", 31, "服务端通知客户端消息解码失败:", ["notify", r]);
     var o = new MessageDecodeData;
     o.s_channel_id = r.VVn;
     o.i_kcp_conv = r.Dbs;
@@ -143,7 +143,7 @@ ErrorCodeController.Y5t = r =>
 };
 ErrorCodeController.X5t = (r, o, e, t, i) =>
 {
-    o === Protocol_1.Aki.Protocol.Q4n.Proto_MsgFunctionClose ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("FunctionClose")), Log_1.Log.CheckInfo() && Log_1.Log.Info("ErrorCode", 37, "服务器异常: 功能关闭", ["errorCode", o], ["RpcId", r], ["msgId", e], ["message", t], ["errorMessage", i])) : (Info_1.Info.IsBuildShipping || _a.OpenErrorCodeTipView(o, e), Log_1.Log.CheckError() && Log_1.Log.Error("ErrorCode", 8, "服务器异常", ["errorCode", o], ["RpcId", r], ["msgId", e], ["message", t], ["errorMessage", i]))
+    o === Protocol_1.Aki.Protocol.Q4n.Proto_MsgFunctionClose ? (ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("FunctionClose")), Log_1.Log.CheckInfo() && Log_1.Log.Info("ErrorCode", 38, "服务器异常: 功能关闭", ["errorCode", o], ["RpcId", r], ["msgId", e], ["message", t], ["errorMessage", i])) : (Info_1.Info.IsBuildShipping || _a.OpenErrorCodeTipView(o, e), Log_1.Log.CheckError() && Log_1.Log.Error("ErrorCode", 8, "服务器异常", ["errorCode", o], ["RpcId", r], ["msgId", e], ["message", t], ["errorMessage", i]))
 };
 ErrorCodeController.OpenConfirmBoxByText = r =>
 {

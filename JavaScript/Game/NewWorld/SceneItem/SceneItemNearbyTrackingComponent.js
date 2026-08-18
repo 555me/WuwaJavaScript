@@ -118,12 +118,12 @@ let SceneItemNearbyTrackingComponent = SceneItemNearbyTrackingComponent_1 = clas
     {
         var e = e.GetParam(SceneItemNearbyTrackingComponent_1)[0];
         t = this.Entity.GetComponent(0);
-        return this.Tvn = t.GetTrackingIsEnable(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 31, "[NearbyTracking OnCreate]", ["EntityId";
+        return this.Tvn = t.GetTrackingIsEnable(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 32, "[NearbyTracking OnCreate]", ["EntityId";
 t.GetPbDataId()], ["IsEnableValue";
 this.Tvn]);
         this.Lo = e;
         this.Lvn = e.TrackingType;
-        this.E9 = this.Pvn(this.Lvn), void 0 !== this.E9 || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "组件OnCreate失败，追踪类型无法确定", ["EntityId";
+        this.E9 = this.Pvn(this.Lvn), void 0 !== this.E9 || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "组件OnCreate失败，追踪类型无法确定", ["EntityId";
 t.GetPbDataId()]), !1)
     }
     OnStart()

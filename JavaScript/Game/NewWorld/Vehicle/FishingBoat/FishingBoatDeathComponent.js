@@ -47,7 +47,7 @@ let FishingBoatDeathComponent = class FishingBoatDeathComponent extends BaseDeat
     }
     ExecuteRevive()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 48, "执行捕鱼船复活");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 49, "执行捕鱼船复活");
         this.IsDeadInternal = !1;
         this.Xte?.RemoveTag(1008164187)
     }

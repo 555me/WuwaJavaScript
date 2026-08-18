@@ -68,28 +68,28 @@ let CharacterAttributeComponent = class CharacterAttributeComponent extends Base
         {
             var e = [];
             r = this.Init();
-            for (const n of t)
+            for (const a of t)
             {
-                var i = n.tSs;
-                s = n.vna;
-                o = n.pna ?? 0;
+                var i = a.tSs;
+                s = a.vna;
+                o = a.pna ?? 0;
+                n = a.y6n;
                 0 === o && e.push(i);
                 this.BaseValues[i] = s;
-                this.CurrentValues[i] = s + o
+                this.CurrentValues[i] = n
             }
             if (r)
-                for (const a of e) this.UpdateCurrentValue(a)
+                for (const h of e) this.UpdateCurrentValue(h)
         }
     }
     SeamlessTravelingRefresh()
     {
         var t = this.Entity.CheckGetComponent(0)?.ComponentDataMap.get("sys")?.sys?.Mna;
         if (void 0 !== t)
-            for (const i of t)
+            for (const r of t)
             {
-                var e = i.vna;
-                r = i.pna ?? 0;
-                this.SyncValueFromServer(i.tSs, e, e + r)
+                var e = r.vna;
+                this.SyncValueFromServer(r.tSs, e, r.y6n)
             }
     }
     static AttributeChangedNotify(t, e)

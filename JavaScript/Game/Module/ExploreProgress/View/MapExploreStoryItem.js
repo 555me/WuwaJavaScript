@@ -41,7 +41,7 @@ class MapExploreStoryItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     Refresh(e)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 69; this.constructor.name, ["", e]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70; this.constructor.name, ["", e]);
         this.fGt = e;
         this.SB_(1, e.StoryTitle);
         this.SB_(2, e.StoryContent);

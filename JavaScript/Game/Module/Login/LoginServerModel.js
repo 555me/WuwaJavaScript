@@ -81,7 +81,7 @@ class LoginServerModel extends ModelBase_1.ModelBase
     {
         super(...arguments);
         this.OnlyRegion = "";
-        this.rDv = !1;
+        this.G$v = !1;
         this.DEi = new Map;
         this.REi = new Map;
         this.OnBeginSuggestServerData = void 0;
@@ -92,13 +92,13 @@ class LoginServerModel extends ModelBase_1.ModelBase
     GetCurrentSelectPayServerName()
     {
         let e = BaseConfigController_1.BaseConfigController.GetPublicValue("SdkArea");
-        return "CN" !== e && this.CurrentSelectServerData ? (e = this.CurrentSelectServerData.Region, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pay", 27, "海外支付区域", ["area", e])) : e = CNSERVERNAME;
+        return "CN" !== e && this.CurrentSelectServerData ? (e = this.CurrentSelectServerData.Region, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pay", 28, "海外支付区域", ["area", e])) : e = CNSERVERNAME;
         e = StringUtils_1.StringUtils.IsEmpty(e) ? CNSERVERNAME : e
     }
     GetCurrentSelectServerIp()
     {
         var e;
-        return ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() || PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn ? ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode() ? this.CurrentSelectServerData ? this.CurrentSelectServerData.ip : "" : (e = this.GetLoginServersByClientRegion()) && 0 < e.length ? e[0].ip : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 27, "当前没有服务器，请检查CDN配置"), "") : ModelManager_1.ModelManager.LoginModel.GetServerIp() ?? ""
+        return ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() || PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn ? ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode() ? this.CurrentSelectServerData ? this.CurrentSelectServerData.ip : "" : (e = this.GetLoginServersByClientRegion()) && 0 < e.length ? e[0].ip : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 28, "当前没有服务器，请检查CDN配置"), "") : ModelManager_1.ModelManager.LoginModel.GetServerIp() ?? ""
     }
     GetCurrentSelectServerRegion()
     {
@@ -108,22 +108,22 @@ class LoginServerModel extends ModelBase_1.ModelBase
     GetCurrentServerLoginUrl()
     {
         var e;
-        return ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode() ? this.CurrentSelectServerData ? this.CurrentSelectServerData.LoginUrl : [] : (e = this.GetLoginServersByClientRegion()) && 0 < e.length ? e[0].LoginUrl : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 21, "当前没有服务器，请检查CDN配置"), [])
+        return ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode() ? this.CurrentSelectServerData ? this.CurrentSelectServerData.LoginUrl : [] : (e = this.GetLoginServersByClientRegion()) && 0 < e.length ? e[0].LoginUrl : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 22, "当前没有服务器，请检查CDN配置"), [])
     }
     GetCurrentServerLoginUrlByIndex(e)
     {
         var r = this.GetCurrentServerLoginUrl();
-        return r && 0 < r.length ? e < r.length ? r[e] : r[0] : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 21, "没有可选的LoginUrl"), "")
+        return r && 0 < r.length ? e < r.length ? r[e] : r[0] : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 22, "没有可选的LoginUrl"), "")
     }
     GetCurrentSelectServerName()
     {
         var e;
-        return ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode() ? this.CurrentSelectServerData ? this.CurrentSelectServerData.name : "" : (e = this.GetLoginServersByClientRegion()) && 0 < e.length ? e[0].name : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 27, "当前没有服务器，请检查CDN配置"), "")
+        return ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode() ? this.CurrentSelectServerData ? this.CurrentSelectServerData.name : "" : (e = this.GetLoginServersByClientRegion()) && 0 < e.length ? e[0].name : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 28, "当前没有服务器，请检查CDN配置"), "")
     }
     GetCurrentLoginServerId()
     {
         var e;
-        return ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() || PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn ? ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode() ? this.CurrentSelectServerData ? this.CurrentSelectServerData.id : "0" : (e = this.GetLoginServersByClientRegion()) && 0 < e.length ? e[0].id : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 27, "当前没有服务器，请检查CDN配置"), "0") : ModelManager_1.ModelManager.LoginModel.GetServerId() ?? ""
+        return ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() || PlatformSdkManagerNew_1.PlatformSdkManagerNew.IsSdkOn ? ControllerHolder_1.ControllerHolder.LoginController.IsGlobalSdkLoginMode() ? this.CurrentSelectServerData ? this.CurrentSelectServerData.id : "0" : (e = this.GetLoginServersByClientRegion()) && 0 < e.length ? e[0].id : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 28, "当前没有服务器，请检查CDN配置"), "0") : ModelManager_1.ModelManager.LoginModel.GetServerId() ?? ""
     }
     GetLoginServersByClientRegion()
     {
@@ -137,7 +137,7 @@ class LoginServerModel extends ModelBase_1.ModelBase
                 this.Eml = new Array;
                 var t;
                 o = PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().GetSdkCountry();
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 27, "锁区", ["currentCountryCode", o]);
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 28, "锁区", ["currentCountryCode", o]);
                 for (const n of r) n.Region && (t = ConfigManager_1.ConfigManager.LoginConfig.GetServerLimitConfig(n.Region)) && o && t.CountryCodes.includes(o) && this.Eml.push(n);
                 if (0 === this.Eml.length)
                     for (const a of r)
@@ -161,17 +161,17 @@ class LoginServerModel extends ModelBase_1.ModelBase
                 {
                     this.CurrentSelectServerData = t;
                     break
-                } ModelManager_1.ModelManager.LoginModel.SetServerId(r), ModelManager_1.ModelManager.LoginModel?.SetServerName(this.CurrentSelectServerData?.name ?? ""), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 27, "选择服务器", ["serverId", r])
+                } ModelManager_1.ModelManager.LoginModel.SetServerId(r), ModelManager_1.ModelManager.LoginModel?.SetServerName(this.CurrentSelectServerData?.name ?? ""), Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 28, "选择服务器", ["serverId", r])
     }
     IsFirstLogin(e)
     {
         var r = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.SdkLastTimeLoginData);
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 27, "IsFirstLogin", ["IsFirstLogin", r?.get(e)], ["sdkId", e]), !r?.has(e)
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 28, "IsFirstLogin", ["IsFirstLogin", r?.get(e)], ["sdkId", e]), !r?.has(e)
     }
     LastTimeLoginData(e)
     {
         var r = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.SdkLastTimeLoginData);
-        if (r?.has(e)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 27, "LastTimeLoginData", ["result?.get(sdkUid).Ip", r?.get(e).Ip], ["sdkId", e], ["result?.get(sdkUid).Region", r?.get(e).Region]), r.get(e)
+        if (r?.has(e)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 28, "LastTimeLoginData", ["result?.get(sdkUid).Ip", r?.get(e).Ip], ["sdkId", e], ["result?.get(sdkUid).Region", r?.get(e).Region]), r.get(e)
     }
     SaveFirstLogin(e, r)
     {
@@ -192,7 +192,7 @@ class LoginServerModel extends ModelBase_1.ModelBase
     {
         var o = Array.from(this.REi.keys());
         i = o.length;
-        for (let e = 0; e < i; e++) o[e].PingUrl === r && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 27, "RefreshIpPing", [o[e].Region, 1e3 * t]); this.REi.set(o[e], 1e3 * t))
+        for (let e = 0; e < i; e++) o[e].PingUrl === r && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 28, "RefreshIpPing", [o[e].Region, 1e3 * t]); this.REi.set(o[e], 1e3 * t))
     }
     GetPlayerLoginInfo(e)
     {
@@ -223,8 +223,8 @@ class LoginServerModel extends ModelBase_1.ModelBase
     {
         var r = Array.from(this.REi.keys());
         t = r.length;
-        o = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 27, "GetSuggestServerData"); this.GetPlayerLoginInfo(e));
-        if (!o) return (e = this.LastTimeLoginData(e)) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 27, "没有服务器信息拿本地登录信息", ["data", e.Region]), e) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 27, "没有拿到服务器推荐返回低Ping"); this.AEi(DEFAULTSERVERREGION));
+        o = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 28, "GetSuggestServerData"); this.GetPlayerLoginInfo(e));
+        if (!o) return (e = this.LastTimeLoginData(e)) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 28, "没有服务器信息拿本地登录信息", ["data", e.Region]), e) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 28, "没有拿到服务器推荐返回低Ping"); this.AEi(DEFAULTSERVERREGION));
         let i = "";
         if (0 < o.UserInfos.length)
         {
@@ -237,17 +237,17 @@ class LoginServerModel extends ModelBase_1.ModelBase
         {
             var a;
             e = this.PEi(i);
-            if (e) return (a = new RegionAndIpSt).Phrase(e.Region, e.ip), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 27, "recommendRegion", ["recommendRegion", i]), a
+            if (e) return (a = new RegionAndIpSt).Phrase(e.Region, e.ip), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 28, "recommendRegion", ["recommendRegion", i]), a
         }
         var s = o.RecommendRegion;
         for (let e = 0; e < t; e++)
             if (r[e].Region === s)
             {
-                if (this.xEi()) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 27, "PingHigh", [r[e].Region, r[e].ip]), (g = new RegionAndIpSt).Phrase(r[e].Region, r[e].ip), g;
+                if (this.xEi()) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 28, "PingHigh", [r[e].Region, r[e].ip]), (g = new RegionAndIpSt).Phrase(r[e].Region, r[e].ip), g;
                 var g = this.REi.get(r[e]);
-                if (g && 100 < g) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 27, "this.RegionPingMap.get(keys[i]) > 100");
+                if (g && 100 < g) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 28, "this.RegionPingMap.get(keys[i]) > 100");
                 this.AEi(DEFAULTSERVERREGION);
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 27, "返回推荐");
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 28, "返回推荐");
                 var l = new RegionAndIpSt;
                 return l.Phrase(r[e].Region, r[e].ip), l
             } return this.AEi(DEFAULTSERVERREGION)
@@ -277,9 +277,9 @@ class LoginServerModel extends ModelBase_1.ModelBase
         let i = exports.DEFAULTPING;
         n = "";
         var a = new RegionAndIpSt;
-        for (let e = 0; e < o; e++) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 27, "区域ping", ["ping";
-this.REi.get(t[e]).toString()]), i > this.REi.get(t[e]) && (i = this.REi.get(t[e]), a.Phrase(t[e].Region, t[e].ip), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Login", 27, "尝试选择低Ping", [t[e].Region, i]), t[e].Region === r && (n = t[e].ip);
-        return StringUtils_1.StringUtils.IsEmpty(a.Ip) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 27, "找不到低ping，用默认服务器"), a.Phrase(r, n)), a
+        for (let e = 0; e < o; e++) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 28, "区域ping", ["ping";
+this.REi.get(t[e]).toString()]), i > this.REi.get(t[e]) && (i = this.REi.get(t[e]), a.Phrase(t[e].Region, t[e].ip), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Login", 28, "尝试选择低Ping", [t[e].Region, i]), t[e].Region === r && (n = t[e].ip);
+        return StringUtils_1.StringUtils.IsEmpty(a.Ip) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 28, "找不到低ping，用默认服务器"), a.Phrase(r, n)), a
     }
     GetLoginLevel(e, r)
     {
@@ -291,7 +291,7 @@ this.REi.get(t[e]).toString()]), i > this.REi.get(t[e]) && (i = this.REi.get(t[e
                 if (t.UserInfos[e]?.Region === r) return t.UserInfos[e].Level;
             return 0
         }
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 27, "找不到ServerLevel", ["region", r]);
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 28, "找不到ServerLevel", ["region", r]);
         this.wEi(e, r)
     }
     wEi(e, r)
@@ -335,11 +335,11 @@ this.REi.get(t[e]).toString()]), i > this.REi.get(t[e]) && (i = this.REi.get(t[e
     {
         this.OnlyRegion = e;
         this.Eml = void 0;
-        this.rDv = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "GetOnlyRegionInfo", ["region", e])
+        this.G$v = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "GetOnlyRegionInfo", ["region", e])
     }
     GetIfSetOnlyRegion()
     {
-        return this.rDv
+        return this.G$v
     }
 }
 exports.LoginServerModel = LoginServerModel;

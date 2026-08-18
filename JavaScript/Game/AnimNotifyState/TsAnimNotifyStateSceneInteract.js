@@ -11,8 +11,9 @@ GameSettingsDefine_1 = require("../GameSettings/GameSettingsDefine");
 GameSettingsManager_1 = require("../GameSettings/GameSettingsManager");
 ModelManager_1 = require("../Manager/ModelManager");
 TsBaseVehicle_1 = require("../NewWorld/Vehicle/TsBaseVehicle");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
 MAX_ENABLE_TIME = 2e4;
-class TsAnimNotifyStateSceneInteract extends UE.KuroAnimNotifyState
+class TsAnimNotifyStateSceneInteract extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -26,6 +27,7 @@ class TsAnimNotifyStateSceneInteract extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
+        super.Constructor();
         this.HandleMap = new Map
     }
     K2_NotifyBegin(e, t, i)
@@ -33,29 +35,29 @@ class TsAnimNotifyStateSceneInteract extends UE.KuroAnimNotifyState
         if (this.DataAssetRef)
         {
             var r = e.GetOwner();
-            a = r instanceof TsBaseCharacter_1.default;
-            s = r instanceof TsBaseVehicle_1.default;
-            if (a || s)
+            s = r instanceof TsBaseCharacter_1.default;
+            a = r instanceof TsBaseVehicle_1.default;
+            if (s || a)
             {
                 if (!ModelManager_1.ModelManager.SceneBattleInteractModel?.Open) return !1;
                 if (0 < this.QualityRequire)
                 {
-                    s = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.IMAGEQUALITY);
-                    if (!s || s < 3) return !1
+                    a = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.IMAGEQUALITY);
+                    if (!a || a < 3) return !1
                 }
-                s = ResourceSystem_1.ResourceSystem.Load(this.DataAssetRef.ToAssetPathName(), UE.BP_SceneBattleInteract_C);
-                if (!s) return !1;
-                var n = ModelManager_1.ModelManager.SceneBattleInteractModel.CreateSceneBattleInteract(s);
+                a = ResourceSystem_1.ResourceSystem.Load(this.DataAssetRef.ToAssetPathName(), UE.BP_SceneBattleInteract_C);
+                if (!a) return !1;
+                var n = ModelManager_1.ModelManager.SceneBattleInteractModel.CreateSceneBattleInteract(a);
                 if (n)
                 {
                     var o = n.Id;
-                    if (n.SetDispatchWeaponEventEnable(!0); n.SetUpdateLocationSocket(e; this.SocketName ?? FNameUtil_1.FNameUtil.EMPTY); n.SetEnable(!0, MAX_ENABLE_TIME); n.SetIgnoreCommonWeapon(this.IgnoreCommonWeapon); this.HandleMap.set(e, o), !a || 0 !== (e = s.EntityType) && 1 !== e || (o = r.CharacterActorComponent?.Entity)?.Valid && (1 === e ? (a = o.GetComponent(0)?.GetSummonerId()) && (s = ModelManager_1.ModelManager.CreatureModel.GetEntityId(a), n.BindEntityId(s)) : n.BindEntityId(o.Id)); this.ShieldWaterMoveEffect)
+                    if (n.SetDispatchWeaponEventEnable(!0); n.SetUpdateLocationSocket(e; this.SocketName ?? FNameUtil_1.FNameUtil.EMPTY); n.SetEnable(!0, MAX_ENABLE_TIME); n.SetIgnoreCommonWeapon(this.IgnoreCommonWeapon); this.HandleMap.set(e, o), !s || 0 !== (e = a.EntityType) && 1 !== e || (o = r.CharacterActorComponent?.Entity)?.Valid && (1 === e ? (s = o.GetComponent(0)?.GetSummonerId()) && (a = ModelManager_1.ModelManager.CreatureModel.GetEntityId(s), n.BindEntityId(a)) : n.BindEntityId(o.Id)); this.ShieldWaterMoveEffect)
                     {
                         e = r.GetEntityNoBlueprint();
                         if (e?.Valid)
                         {
-                            a = e.GetComponent(222);
-                            if (a) a.TagContainer.UpdateExactTag(4, -1921814084, 1)
+                            s = e.GetComponent(222);
+                            if (s) s.TagContainer.UpdateExactTag(4, -1921814084, 1)
                         }
                     }
                     return !0

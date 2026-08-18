@@ -20,7 +20,8 @@ class BattlePassUpLevelView extends UiViewBase_1.UiViewBase
     OnStart()
     {
         var e = ModelManager_1.ModelManager.BattlePassModel.BattlePassLevel;
-        i = this.OpenParam.IncreasedLevel;
+        i = ModelManager_1.ModelManager.BattlePassModel.IncreasedLevelToShow;
+        ModelManager_1.ModelManager.BattlePassModel.IncreasedLevelToShow = 0;
         this.GetText(1).SetText(e.toString());
         this.GetText(0).SetText((e - i).toString()), TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {

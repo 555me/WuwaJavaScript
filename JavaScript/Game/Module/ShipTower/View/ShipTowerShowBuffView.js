@@ -35,7 +35,7 @@ this.kOl]]
     }
     Es_()
     {
-        this.NG_ = ModelManager_1.ModelManager.ShipTowerModel.ShowBuffIdList, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 69, "", ["DataParam";
+        this.NG_ = ModelManager_1.ModelManager.ShipTowerModel.ShowBuffIdList, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 70, "", ["DataParam";
 this.OpenParam])
     }
     async OnBeforeStartAsync()
@@ -58,7 +58,7 @@ this.OpenParam])
             ItemConfigId: i.ItemId,
             Type: 4,
             Data: void 0
-        })) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 69, "buffData show is finish", ["buffId", e]); this.CloseMe())
+        })) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 70, "buffData show is finish", ["buffId", e]); this.CloseMe())
     }
     OnTick(e)
     {
@@ -66,7 +66,7 @@ this.OpenParam])
     }
     CloseViewOrShowNextData()
     {
-        0 < this.NG_.length ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "刷新下个Buff数据"); this.s9_()) : this.CloseMe()
+        0 < this.NG_.length ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 70, "刷新下个Buff数据"); this.s9_()) : this.CloseMe()
     }
     async s9_()
     {

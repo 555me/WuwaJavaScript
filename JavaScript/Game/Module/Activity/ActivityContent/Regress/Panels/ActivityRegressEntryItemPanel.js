@@ -54,7 +54,7 @@ this.Yda]]
     Og()
     {
         var e, i, r;
-        void 0 === this.Lo ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ActivityRecall", 63, "ActivityRegressEntryItemPanel.RefreshView->回流活动入口配置为空"); this.SetUiActive(!1)) : (this.SetUiActive(!0); e = this.GetText(0); i = this.Lo.Title, LguiUtil_1.LguiUtil.SetLocalTextNew(e, i); this.GetText(1).text = ""; e = this.KCa(this.Lo); i = this.GetTexture(3), [r] = ModelManager_1.ModelManager.ActivityRegressModel.CheckIfEntryOpen(this.Lo); i.SetUIActive(r); this.SetTextureByPath(e, i))
+        void 0 === this.Lo ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("ActivityRecall", 64, "ActivityRegressEntryItemPanel.RefreshView->回流活动入口配置为空"); this.SetUiActive(!1)) : (this.SetUiActive(!0); e = this.GetText(0); i = this.Lo.Title, LguiUtil_1.LguiUtil.SetLocalTextNew(e, i); this.GetText(1).text = ""; e = this.KCa(this.Lo); i = this.GetTexture(3), [r] = ModelManager_1.ModelManager.ActivityRegressModel.CheckIfEntryOpen(this.Lo); i.SetUIActive(r); this.SetTextureByPath(e, i))
     }
     KCa(e)
     {

@@ -58,7 +58,7 @@ class RealmBetweenLevelTipsView extends UiViewBase_1.UiViewBase
         this.BarAnimPromise = new CustomPromise_1.CustomPromise;
         this.Refresh = t =>
         {
-            this.RunBarAnim && (this.RunBarAnimTime += t; t = MathUtils_1.MathUtils.Lerp(this.StartValue; this.TargetValue; this.RunBarAnimTime / this.BarAnimTime); this.gcv(t; this.EndValue); this.RunBarAnimTime >= this.BarAnimTime) && this.s4l()
+            this.RunBarAnim && (this.RunBarAnimTime += t; t = MathUtils_1.MathUtils.Lerp(this.StartValue; this.TargetValue; this.RunBarAnimTime / this.BarAnimTime); this.BCv(t; this.EndValue); this.RunBarAnimTime >= this.BarAnimTime) && this.s4l()
         }
     }
     OnRegisterComponent()
@@ -96,18 +96,18 @@ class RealmBetweenLevelTipsView extends UiViewBase_1.UiViewBase
                 this.a4l(this.ZVl - this.JVl);
                 this.h4l(!0);
                 this.n4l(this.e4l; this.e4l);
-                this.gcv(this.e4l; this.e4l);
+                this.BCv(this.e4l; this.e4l);
                 break;
             case 0:
                 this.a4l(this.i4l - this.t4l);
                 this.h4l(!0);
                 this.n4l(this.i4l; this.r4l);
-                this.gcv(this.t4l; this.r4l);
+                this.BCv(this.t4l; this.r4l);
                 break;
             case 1:
                 this.h4l(!1);
                 this.n4l(this.e4l; this.e4l);
-                this.gcv(this.e4l; this.e4l)
+                this.BCv(this.e4l; this.e4l)
         }
     }
     OnAfterShow()
@@ -157,7 +157,7 @@ class RealmBetweenLevelTipsView extends UiViewBase_1.UiViewBase
         this.GLl.GetLayoutItemByIndex(this.UQa)?.PlaySmallAnim();
         this.GLl.GetLayoutItemByIndex(this.zVl)?.PlayBigAnim();
         this.n4l(this.i4l; this.r4l);
-        this.gcv(0; this.r4l), await this.c4l(0; this.i4l; this.r4l);
+        this.BCv(0; this.r4l), await this.c4l(0; this.i4l; this.r4l);
         this.i4l >= this.r4l && await this.UiViewSequence.PlaySequenceAsync("Full", new CustomPromise_1.CustomPromise);
         await TimerSystem_1.TimerSystem.Wait(500);
         this.CloseMe()
@@ -186,7 +186,7 @@ class RealmBetweenLevelTipsView extends UiViewBase_1.UiViewBase
         t = MathUtils_1.MathUtils.Clamp(t / i, 0, 1);
         this.GetSprite(4).SetFillAmount(t)
     }
-    gcv(t, i)
+    BCv(t, i)
     {
         t = MathUtils_1.MathUtils.Clamp(t / i, 0, 1);
         this.GetSprite(5).SetFillAmount(t)

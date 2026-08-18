@@ -35,7 +35,7 @@ class DropCatchGameplayProxy
         };
         this.BYC = i =>
         {
-            UiManager_1.UiManager.IsViewOpen("GuideTutorialView") || UiManager_1.UiManager.IsViewOpen("GuideTutorialPopView") ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("DropCatch", 87, "引导组重置,需要等待引导界面关闭", ["groupId", i]), EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.CloseView, (e, t) =>
+            UiManager_1.UiManager.IsViewOpen("GuideTutorialView") || UiManager_1.UiManager.IsViewOpen("GuideTutorialPopView") ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("DropCatch", 88, "引导组重置,需要等待引导界面关闭", ["groupId", i]), EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.CloseView, (e, t) =>
             {
                 "GuideTutorialView" !== e && "GuideTutorialPopView" !== e || this.ResumeGameplay("Guide_" + i)
             })) : this.ResumeGameplay("Guide_" + i)
@@ -64,15 +64,15 @@ class DropCatchGameplayProxy
     }
     PauseGameplay(e)
     {
-        this.xYC.add(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("DropCatch", 87, "外部调用暂停游戏", ["reason", e], ["PauseCount";
+        this.xYC.add(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("DropCatch", 88, "外部调用暂停游戏", ["reason", e], ["PauseCount";
 this.xYC.size]);
-        1 === this.xYC.size && (this.P$C = new CustomPromise_1.CustomPromise; this.xWg?.Pause(); this.BWg?.Pause(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("DropCatch", 87, "暂停游戏逻辑")
+        1 === this.xYC.size && (this.P$C = new CustomPromise_1.CustomPromise; this.xWg?.Pause(); this.BWg?.Pause(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("DropCatch", 88, "暂停游戏逻辑")
     }
     ResumeGameplay(e)
     {
-        this.xYC.delete(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("DropCatch", 87, "外部调用恢复游戏", ["reason", e], ["PauseCount";
+        this.xYC.delete(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("DropCatch", 88, "外部调用恢复游戏", ["reason", e], ["PauseCount";
 this.xYC.size]);
-        0 === this.xYC.size && (this.P$C?.SetResult(void 0); this.xWg?.Resume(); this.BWg?.Resume(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("DropCatch", 87, "恢复游戏逻辑")
+        0 === this.xYC.size && (this.P$C?.SetResult(void 0); this.xWg?.Resume(); this.BWg?.Resume(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("DropCatch", 88, "恢复游戏逻辑")
     }
     SettleGameplay(e)
     {
@@ -215,7 +215,7 @@ this.xYC.size]);
     }
     async A$C()
     {
-        this.P$C && (Log_1.Log.CheckInfo() && Log_1.Log.Info("DropCatch", 87, "等待暂停状态"), await this.P$C.Promise; this.P$C = void 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("DropCatch", 87, "暂停状态结束")
+        this.P$C && (Log_1.Log.CheckInfo() && Log_1.Log.Info("DropCatch", 88, "等待暂停状态"), await this.P$C.Promise; this.P$C = void 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("DropCatch", 88, "暂停状态结束")
     }
     Ore()
     {

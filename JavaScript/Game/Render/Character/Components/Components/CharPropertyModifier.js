@@ -57,7 +57,7 @@ class CharPropertyModifier extends CharRenderBase_1.CharRenderBase
         this.Ahr = new Map;
         this.xhr = [];
         this.RenderComponent.UseMaterialContainerV2 ? this.Uhr = this.RenderComponent.GetComponent(RenderConfig_1.RenderConfig.IdMaterialContainerV2) : this.Uhr = this.RenderComponent.GetComponent(RenderConfig_1.RenderConfig.IdMaterialContainer);
-        this.Uhr ? this.OnInitSuccess() : Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 25, "材质属性编辑器初始化失败，不存在CharMaterialContainer", ["Actor";
+        this.Uhr ? this.OnInitSuccess() : Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 26, "材质属性编辑器初始化失败，不存在CharMaterialContainer", ["Actor";
 this.GetRenderingComponent().GetOwner().GetName()])
     }
     UpdateCurveData(t, e)
@@ -79,17 +79,17 @@ this.GetRenderingComponent().GetOwner().GetName()])
     }
     SetPropertyFloat(t, e, i, r, o)
     {
-        return !!r && (0 <= e && Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 25, "SetColor: 不支持指定SectionIndex"); this.Uhr instanceof CharMaterialContainer_1.CharMaterialContainer ? (this.Uhr.SetFloat(r, o, t, i), !0) : this.Uhr instanceof CharMaterialContainerV2_1.CharMaterialContainerV2 && (this.Uhr.SetFloatUpdateParamPermanent(r, o, t, i), !0))
+        return !!r && (0 <= e && Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 26, "SetColor: 不支持指定SectionIndex"); this.Uhr instanceof CharMaterialContainer_1.CharMaterialContainer ? (this.Uhr.SetFloat(r, o, t, i), !0) : this.Uhr instanceof CharMaterialContainerV2_1.CharMaterialContainerV2 && (this.Uhr.SetFloatUpdateParamPermanent(r, o, t, i), !0))
     }
     SetPropertyColor(t, e, i, r, o)
     {
-        return !!r && (0 <= e && Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 25, "SetColor: 不支持指定SectionIndex"); this.Uhr instanceof CharMaterialContainer_1.CharMaterialContainer ? (this.Uhr.SetColor(r, o, t, i), !0) : this.Uhr instanceof CharMaterialContainerV2_1.CharMaterialContainerV2 && (this.Uhr.SetColorUpdateParamPermanent(r, o, t, i), !0))
+        return !!r && (0 <= e && Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 26, "SetColor: 不支持指定SectionIndex"); this.Uhr instanceof CharMaterialContainer_1.CharMaterialContainer ? (this.Uhr.SetColor(r, o, t, i), !0) : this.Uhr instanceof CharMaterialContainerV2_1.CharMaterialContainerV2 && (this.Uhr.SetColorUpdateParamPermanent(r, o, t, i), !0))
     }
     SetPropertyLinearFloat(t, e, i, r, o; s = -1)
     {
         if (void 0 !== this.Uhr)
         {
-            if (!(s < 0)) return 0 <= e && Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 25, "SetPropertyLinearFloat: 不支持指定SectionIndex");
+            if (!(s < 0)) return 0 <= e && Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 26, "SetPropertyLinearFloat: 不支持指定SectionIndex");
             s = RenderUtil_1.RenderUtil.GetFloat(o.FloatData, s);
             this.Uhr instanceof CharMaterialContainer_1.CharMaterialContainer ? this.Uhr.SetFloat(r, s, t, i) : this.Uhr instanceof CharMaterialContainerV2_1.CharMaterialContainerV2 && this.Uhr.SetFloatUpdateParamPermanent(r, s, t, i), !0;
             this.Phr++, (s = new PropertyTimeCounter).Init(this.Phr, t, e, i, r, o.FloatData, void 0, o.Time, 0);
@@ -101,7 +101,7 @@ this.GetRenderingComponent().GetOwner().GetName()])
     {
         if (void 0 !== this.Uhr)
         {
-            if (!(s < 0)) return 0 <= e && Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 25, "SetPropertyLinearColor: 不支持指定SectionIndex");
+            if (!(s < 0)) return 0 <= e && Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 26, "SetPropertyLinearColor: 不支持指定SectionIndex");
             s = RenderUtil_1.RenderUtil.GetColor(o.LinearColor, s);
             this.Uhr instanceof CharMaterialContainer_1.CharMaterialContainer ? this.Uhr.SetColor(r, s, t, i) : this.Uhr instanceof CharMaterialContainerV2_1.CharMaterialContainerV2 && this.Uhr.SetColorUpdateParamPermanent(r, s, t, i), !0;
             this.Phr++, (s = new PropertyTimeCounter).Init(this.Phr, t, e, i, r, void 0, o.LinearColor, o.Time, 1);

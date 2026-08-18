@@ -44,7 +44,7 @@ class VelocityCacheInfo
     }
     Dump()
     {
-        GlobalData_1.GlobalData.IsPlayInEditor && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 50, "Dump", ["Frame";
+        GlobalData_1.GlobalData.IsPlayInEditor && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 51, "Dump", ["Frame";
 this.Frame], ["CurZ1";
 this.SpeedZ], ["CurZ2";
 this.VelocityZ], ["LastZ";
@@ -340,7 +340,7 @@ this.Isn], ["Current", Time_1.Time.Frame]);
         if (this.EnableVelocityInfoCache)
             if (this.VelocityInfoCacheArray.length)
             {
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 50, "[b1123700] Dump cached velocity infos", ["PbDataId";
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 51, "[b1123700] Dump cached velocity infos", ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()], ["Frame", UE.KismetSystemLibrary.GetFrameCount()], ["Name";
 this.Hte?.Actor.GetName()], ["Size";
 this.VelocityInfoCacheArray.length], ["OnlyLast", e], ["Reason", i]);
@@ -352,9 +352,9 @@ this.VelocityInfoCacheArray.length], ["OnlyLast", e], ["Reason", i]);
                 }
                 else
                     for (const s of this.VelocityInfoCacheArray) t += s.Dump();
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 50, "[b1123700] DumpInfos", ["Info", t])
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 51, "[b1123700] DumpInfos", ["Info", t])
             }
-        else Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 50, "[b1123700] Cannot dump velocity infos for empty cache", ["PbDataId";
+        else Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 51, "[b1123700] Cannot dump velocity infos for empty cache", ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()], ["Frame", UE.KismetSystemLibrary.GetFrameCount()], ["Name";
 this.Hte?.Actor.GetName()], ["Reason", i])
     }

@@ -155,7 +155,7 @@ class RoleDataBase
         });
         a = a ? a.EntityHandle?.Entity?.GetComponent(187) : void 0;
         let r = 0;
-        return a ? 0 === (r = a.GetCurrentValue(e)) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 43, "角色界面获取实体属性值为0", ["id", e]) : (t = (a = this.GetAttributeData()).GetRoleBaseAttr(e); a = a.GetRoleAddAttr(e); 0 === (r = t + a) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 43, "角色界面从服务器获取的属性值为0", ["id", e], ["baseAttr", t], ["addAttr", a])), r
+        return a ? 0 === (r = a.GetCurrentValue(e)) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 44, "角色界面获取实体属性值为0", ["id", e]) : (t = (a = this.GetAttributeData()).GetRoleBaseAttr(e); a = a.GetRoleAddAttr(e); 0 === (r = t + a) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 44, "角色界面从服务器获取的属性值为0", ["id", e], ["baseAttr", t], ["addAttr", a])), r
     }
     GetBaseAttributeValueById(e)
     {

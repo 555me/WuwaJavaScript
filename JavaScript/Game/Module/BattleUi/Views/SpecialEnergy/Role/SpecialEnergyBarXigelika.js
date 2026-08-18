@@ -196,7 +196,7 @@ class SpecialEnergyBarXigelika extends SpecialEnergyBarBase_1.SpecialEnergyBarBa
             (i <= 1 && a || 1 < i && _) && (t += 2), h[i] ? t = 4 : r[i] && (t = 5), 0 <= t ? (this.ayC[2 * i].SetUIActive(t % 2 == 0); this.ayC[2 * i + 1].SetUIActive(t % 2 == 1), c < 0 && 0 <= t && t < 2 && this.TweenAnimPlayer?.PlayTweenAnim(13 + i); T = c !== t && (0 === i && !a || 2 === i && !_); n = c !== t && c < 2 && (0 === i && a || 2 === i && _); l = c !== t && i % 2 == 0; c = c !== t && i % 2 == 1; T = T || n || c || o || this.Clp; o = l, T && 2 <= t && t <= 3 && this.TweenAnimPlayer?.PlayTweenAnim(17 + i)) : (this.ayC[2 * i].SetUIActive(!1); this.ayC[2 * i + 1].SetUIActive(!1));
             this.MDC[i] = t
         }
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "西格莉卡能量条 图标", ["state";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "西格莉卡能量条 图标", ["state";
 this.MDC], ["2fx";
 this.Clp], ["sunIcon", s], ["moonIcon", e], ["sunHead", h], ["moonHead", r]);
         this.Clp = !1
@@ -206,12 +206,12 @@ this.Clp], ["sunIcon", s], ["moonIcon", e], ["sunHead", h], ["moonHead", r]);
         var i = this.nyC;
         s = this.syC;
         let e = 0;
-        for (let t = 0; t < 4; t++) i[t] && s[t] && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 96, "西格莉卡能量条 日月灵都是已用状态"), e += i[t] || s[t] ? 1 : 0;
+        for (let t = 0; t < 4; t++) i[t] && s[t] && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 97, "西格莉卡能量条 日月灵都是已用状态"), e += i[t] || s[t] ? 1 : 0;
         this.$Hf.SetSegmentVisible(t, !(i[t] || s[t]));
         var t = this.MyC();
         h = (i[0] || s[0]) && (i[1] || s[1]) && .5 <= t;
         r = (i[2] || s[2]) && (i[3] || s[3]) && 1 <= t;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "西格莉卡能量条 日月灵", ["v", e], ["pct64", t]), h ? this.EDC[0] || (this.TweenAnimPlayer?.PlayTweenAnim(21); this.EDC[0] = !0) : this.EDC[0] = !1, r ? this.EDC[1] || (this.TweenAnimPlayer?.PlayTweenAnim(22); this.EDC[1] = !0) : this.EDC[1] = !1;
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "西格莉卡能量条 日月灵", ["v", e], ["pct64", t]), h ? this.EDC[0] || (this.TweenAnimPlayer?.PlayTweenAnim(21); this.EDC[0] = !0) : this.EDC[0] = !1, r ? this.EDC[1] || (this.TweenAnimPlayer?.PlayTweenAnim(22); this.EDC[1] = !0) : this.EDC[1] = !1;
         this.GetItem(25).SetUIActive(.5 <= t);
         this.GetItem(26).SetUIActive(.5 <= t);
         this.GetItem(27).SetUIActive(1 <= t);

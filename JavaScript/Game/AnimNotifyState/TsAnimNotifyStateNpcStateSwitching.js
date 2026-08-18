@@ -3,21 +3,23 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
-class TsAnimNotifyStateNpcStateSwitching extends UE.KuroAnimNotifyState
+const TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateNpcStateSwitching extends TsAnimNotifyStateBase_1.default
 {
     Constructor()
-    {}
-    K2_NotifyBegin(e, t, r)
     {
-        e = e.GetOwner();
-        return !!e?.IsA(TsBaseCharacter_1.default.StaticClass()) && ((e.CharacterActorComponent?.Entity.GetComponent(203))?.MarkAnimStateSwitching(!0), !0)
+        super.Constructor()
     }
-    K2_NotifyEnd(e, t)
+    K2_NotifyBegin(t, e, a)
     {
-        e = e.GetOwner();
-        return !!e?.IsA(TsBaseCharacter_1.default.StaticClass()) && ((e.CharacterActorComponent?.Entity.GetComponent(203))?.MarkAnimStateSwitching(!1), !0)
+        t = t.GetOwner();
+        return !!t?.IsA(TsBaseCharacter_1.default.StaticClass()) && ((t.CharacterActorComponent?.Entity.GetComponent(203))?.MarkAnimStateSwitching(!0), !0)
+    }
+    K2_NotifyEnd(t, e)
+    {
+        t = t.GetOwner();
+        return !!t?.IsA(TsBaseCharacter_1.default.StaticClass()) && ((t.CharacterActorComponent?.Entity.GetComponent(203))?.MarkAnimStateSwitching(!1), !0)
     }
     GetNotifyName()
     {

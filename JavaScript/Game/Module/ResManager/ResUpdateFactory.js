@@ -55,14 +55,14 @@ class ResourceDiffUpdaterFactory
         for (const i of a)
         {
             var o = ResPackageInfo_1.ResPackageInfo.GetRoleVoiceInfo(i);
-            o ? t.push(o) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SubPackageDownLoad", 70, "角色语音包未找到: " + i)
+            o ? t.push(o) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SubPackageDownLoad", 71, "角色语音包未找到: " + i)
         }
         if (0 !== t.length) return await (a = new ResourceDiffUpdater_1.ResourceDiffUpdater(e, r, t)).Init(), a
     }
     static NXf(e)
     {
         const a = LauncherStorageLib_1.LauncherStorageLib.GetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.UserFinishedVideoList);
-        return a ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 70, "热更阶段已下载视频列表", ["finishedVideoList", a]), e.filter(e => !a.has(e))) : e
+        return a ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("SubPackageDownLoad", 71, "热更阶段已下载视频列表", ["finishedVideoList", a]), e.filter(e => !a.has(e))) : e
     }
 }
 exports.ResourceDiffUpdaterFactory = ResourceDiffUpdaterFactory;

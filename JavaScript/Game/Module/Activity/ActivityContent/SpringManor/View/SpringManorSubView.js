@@ -93,7 +93,7 @@ this.YDo]]
     {
         var e, i, t;
         r = this.ActivityBaseData?.IsUnLock() ?? !1;
-        this.GetItem(1)?.SetUIActive(r), r && (e = (r = ModelManager_1.ModelManager.SpringManorModel).GetAtmosphereLevel(); i = r.ActivityData.GetAtmosphere(); t = r.GetNextLevel(); r = r.GetLevelNeedExp(t); this.DOg(e, i, r), (t = ConfigManager_1.ConfigManager.SpringManorConfig?.GetLevelConfigById(e)) ? (r = MathUtils_1.MathUtils.Clamp((i - t.AtmosphereNeed) / t.AtmosphereNext, 0, 1); this.GetSprite(7)?.SetFillAmount(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("SpringManor", 90, "获取不到等级配置！" + e))
+        this.GetItem(1)?.SetUIActive(r), r && (e = (r = ModelManager_1.ModelManager.SpringManorModel).GetAtmosphereLevel(); i = r.ActivityData.GetAtmosphere(); t = r.GetNextLevel(); r = r.GetLevelNeedExp(t); this.DOg(e, i, r), (t = ConfigManager_1.ConfigManager.SpringManorConfig?.GetLevelConfigById(e)) ? (r = MathUtils_1.MathUtils.Clamp((i - t.AtmosphereNeed) / t.AtmosphereNext, 0, 1); this.GetSprite(7)?.SetFillAmount(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("SpringManor", 91, "获取不到等级配置！" + e))
     }
     DOg(e, i, t)
     {

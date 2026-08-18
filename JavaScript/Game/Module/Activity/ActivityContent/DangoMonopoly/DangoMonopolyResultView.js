@@ -111,7 +111,7 @@ this.I5t]]
     }
     Es_()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69; this.constructor.name, ["DataParam";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70; this.constructor.name, ["DataParam";
 this.OpenParam])
     }
     OnAddEventListener()
@@ -166,7 +166,7 @@ this.OpenParam])
     }
     async LoadDangoActorList()
     {
-        this.MoveDangoPromise?.IsPending() ? (this.IsMovingChange = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "移动过程中变更,先记录,等结束后触发")) : (await this.MoveDangoActorList(); this.MoveDangoPromise?.SetResult(); this.LogMovingProcessState("MoveProcessEnd"))
+        this.MoveDangoPromise?.IsPending() ? (this.IsMovingChange = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "移动过程中变更,先记录,等结束后触发")) : (await this.MoveDangoActorList(); this.MoveDangoPromise?.SetResult(); this.LogMovingProcessState("MoveProcessEnd"))
     }
     async MoveDangoActorList()
     {
@@ -384,7 +384,7 @@ this.MoveInShowDangoList()]);
     }
     LogMovingProcessState(t)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, t, ["IsMovingChange";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, t, ["IsMovingChange";
 this.IsMovingChange], ["MoveDangoPromise-IsPending", !!this.MoveDangoPromise?.IsPending()])
     }
 }

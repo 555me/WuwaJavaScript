@@ -38,7 +38,7 @@ class BabelTowerHardLevelChoseView extends UiViewBase_1.UiViewBase
                 this.CloseMe()
             })) : this.CloseMe()
         };
-        this.Y50 = () =>
+        this.k60 = () =>
         {
             UiManager_1.UiManager.OpenView("BabelTowerRankView")
         };
@@ -64,7 +64,7 @@ class BabelTowerHardLevelChoseView extends UiViewBase_1.UiViewBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [8, UE.UILoopScrollViewComponent], [9, UE.UIItem], [2, UE.UIButtonComponent], [3, UE.UIItem], [4, UE.UIButtonComponent], [5, UE.UIItem], [6, UE.UIText], [7, UE.UIText], [1, UE.UIArtText], [10, UE.UIText], [11, UE.UIText]];
         this.BtnBindInfo = [[2;
-this.Y50], [4;
+this.k60], [4;
 this.Ud_]]
     }
     OnAddEventListener()

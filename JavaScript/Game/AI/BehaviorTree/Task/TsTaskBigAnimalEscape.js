@@ -84,8 +84,8 @@ class TsTaskBigAnimalEscape extends TsTaskAbortImmediatelyBase_1.default
     ReceiveExecuteAI(t, i)
     {
         var s, h;
-        t instanceof TsAiController_1.default ? (s = t.AiController; this.InitConfig(s) ? (this.InitTsVariables(); this.ActorComp = s.CharActorComp; this.TsEnemyKey && (h = ControllerHolder_1.ControllerHolder.BlackboardController.GetEntityIdByEntity(this.ActorComp.Entity.Id; this.TsEnemyKey)) && (h = EntitySystem_1.EntitySystem.Get(h)) && (this.TargetActorComp = h.GetComponent(3)); this.TargetActorComp || (this.TargetActorComp = Global_1.Global.BaseCharacter.CharacterActorComponent); this.InitData(); h = Vector_1.Vector.Create(); this.ActorComp.ActorLocationProxy.Subtraction(this.TargetActorComp.ActorLocationProxy, h); h.Z = 0, h.Normalize(); this.FindOptimalDirections(h); 0 === this.OptimalDirections.length ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("BehaviorTree", 29, "无可行方向，请检查逻辑和配置", ["EntityId: ";
-this.ActorComp.Entity.Id]); this.Finish(!0)) : (this.FindEscapeLocation(); this.FindMovePath(); this.EscapeEndTime = Time_1.Time.WorldTime + s.AiFlee.TimeMilliseconds)) : this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "错误的Controller类型", ["Type";
+        t instanceof TsAiController_1.default ? (s = t.AiController; this.InitConfig(s) ? (this.InitTsVariables(); this.ActorComp = s.CharActorComp; this.TsEnemyKey && (h = ControllerHolder_1.ControllerHolder.BlackboardController.GetEntityIdByEntity(this.ActorComp.Entity.Id; this.TsEnemyKey)) && (h = EntitySystem_1.EntitySystem.Get(h)) && (this.TargetActorComp = h.GetComponent(3)); this.TargetActorComp || (this.TargetActorComp = Global_1.Global.BaseCharacter.CharacterActorComponent); this.InitData(); h = Vector_1.Vector.Create(); this.ActorComp.ActorLocationProxy.Subtraction(this.TargetActorComp.ActorLocationProxy, h); h.Z = 0, h.Normalize(); this.FindOptimalDirections(h); 0 === this.OptimalDirections.length ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("BehaviorTree", 30, "无可行方向，请检查逻辑和配置", ["EntityId: ";
+this.ActorComp.Entity.Id]); this.Finish(!0)) : (this.FindEscapeLocation(); this.FindMovePath(); this.EscapeEndTime = Time_1.Time.WorldTime + s.AiFlee.TimeMilliseconds)) : this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 30, "错误的Controller类型", ["Type";
 t.GetClass().GetName()]); this.FinishExecute(!1))
     }
     InitConfig(t)
@@ -93,7 +93,7 @@ t.GetClass().GetName()]); this.FinishExecute(!1))
         if (!this.Initialized)
         {
             var i = t.AiFlee;
-            if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "没有配置逃跑", ["AiBaseId", t.AiBase.Id]), !1;
+            if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 30, "没有配置逃跑", ["AiBaseId", t.AiBase.Id]), !1;
             this.AngleMin = i.FleeAngle.Min;
             this.AngleMax = i.FleeAngle.Max;
             this.InnerDiameter = i.FleeDistance.Min;

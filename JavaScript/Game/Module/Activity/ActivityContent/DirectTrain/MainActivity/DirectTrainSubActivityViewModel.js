@@ -66,7 +66,7 @@ class DirectTrainSubActivityViewModel
             }
         }
         r = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(this.SubActivityId) ?? ModelManager_1.ModelManager.ActivityDirectTrainModel?.GetActivityById(this.SubActivityId);
-        r && (this.Name = r.GetTitle(); this.ConditionGroupId = r.ConditionGroupId; this.HelpId = r.GetHelpId()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[DirectTrainMain] SubActivityVM LoadConfig", ["subActivityId";
+        r && (this.Name = r.GetTitle(); this.ConditionGroupId = r.ConditionGroupId; this.HelpId = r.GetHelpId()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[DirectTrainMain] SubActivityVM LoadConfig", ["subActivityId";
 this.SubActivityId], ["解锁";
 this.IsUnLock], ["完成";
 this.IsFinish], ["展示中";

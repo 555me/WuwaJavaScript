@@ -19,8 +19,8 @@ class ActivityRecommendViewModel
 {
     constructor()
     {
-        this.PV0 = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime") ?? "";
-        this.NRv = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityPreOpenTime_002") ?? ""
+        this.g50 = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime") ?? "";
+        this.Sqv = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityPreOpenTime_002") ?? ""
     }
     GetRecommendIdList()
     {
@@ -33,7 +33,7 @@ class ActivityRecommendViewModel
     IsMainQuestAvailable()
     {
         var e, t;
-        return ConfigManager_1.ConfigManager.ActivityRecommendConfig?.GetRecommend(ActivityRecommendDefine_1.MAIN_QUEST_ITEM_ID) ? (e = ModelManager_1.ModelManager.ActivityRecommendModel) ? 0 === (e = e.GetCurrentMainLineQuest()) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[活动推荐] 主线推荐项不可用：当前没有可用主线任务（已完结或未开启）"), !1) : (t = ModelManager_1.ModelManager.QuestNewModel?.GetQuest(e)) ? void 0 === t.ChapterId ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[活动推荐] 主线推荐项不可用：当前主线任务章节ID不可用", ["currentQuestId", e]), !1) : (t = ModelManager_1.ModelManager.QuestNewModel?.GetQuestState(e) ?? 0) <= 1 ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[活动推荐] 主线推荐项不可用：当前主线任务状态不可用", ["currentQuestId", e]), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[活动推荐] 主线推荐项可用", ["currentQuestId", e], ["questState", t]), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[活动推荐] 主线推荐项不可用：QuestNewModel 取不到当前主线任务数据", ["currentQuestId", e]), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[活动推荐] 主线推荐项不可用：ActivityRecommendModel 未初始化"), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[活动推荐] 主线推荐项不可用：缺少 ActivityRecommend 配置", ["MAIN_QUEST_ITEM_ID", ActivityRecommendDefine_1.MAIN_QUEST_ITEM_ID]), !1)
+        return ConfigManager_1.ConfigManager.ActivityRecommendConfig?.GetRecommend(ActivityRecommendDefine_1.MAIN_QUEST_ITEM_ID) ? (e = ModelManager_1.ModelManager.ActivityRecommendModel) ? 0 === (e = e.GetCurrentMainLineQuest()) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 96, "[活动推荐] 主线推荐项不可用：当前没有可用主线任务（已完结或未开启）"), !1) : (t = ModelManager_1.ModelManager.QuestNewModel?.GetQuest(e)) ? void 0 === t.ChapterId ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 96, "[活动推荐] 主线推荐项不可用：当前主线任务章节ID不可用", ["currentQuestId", e]), !1) : (t = ModelManager_1.ModelManager.QuestNewModel?.GetQuestState(e) ?? 0) <= 1 ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 96, "[活动推荐] 主线推荐项不可用：当前主线任务状态不可用", ["currentQuestId", e]), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 96, "[活动推荐] 主线推荐项可用", ["currentQuestId", e], ["questState", t]), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 96, "[活动推荐] 主线推荐项不可用：QuestNewModel 取不到当前主线任务数据", ["currentQuestId", e]), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 96, "[活动推荐] 主线推荐项不可用：ActivityRecommendModel 未初始化"), !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 96, "[活动推荐] 主线推荐项不可用：缺少 ActivityRecommend 配置", ["MAIN_QUEST_ITEM_ID", ActivityRecommendDefine_1.MAIN_QUEST_ITEM_ID]), !1)
     }
     GetItemDisplayData(e)
     {
@@ -41,17 +41,17 @@ class ActivityRecommendViewModel
         if (t) switch (t.Type)
         {
             case 1:
-                return this.AV0(e, t.JumpParam);
+                return this.f50(e, t.JumpParam);
             case 4:
-                return this.UV0(e; t.ShowReward);
+                return this.C50(e; t.ShowReward);
             case 2:
-                return this.DV0(e, t.JumpParam; t.ShowReward);
+                return this.p50(e, t.JumpParam; t.ShowReward);
             case 3:
-                return this.xV0(e, t.JumpParam; t.ShowReward);
+                return this.v50(e, t.JumpParam; t.ShowReward);
             case 5:
-                return this.Dov(e; t.ShowReward);
+                return this.Inv(e; t.ShowReward);
             case 6:
-                return this.xov(e; t.ShowReward);
+                return this.Tnv(e; t.ShowReward);
             default:
                 return
         }
@@ -62,7 +62,7 @@ class ActivityRecommendViewModel
         if (t)
         {
             var i = t.Type;
-            switch (this.rRv(i, e, t.JumpParam), i)
+            switch (this.PGv(i, e, t.JumpParam), i)
             {
                 case 1:
                     var r = ModelManager_1.ModelManager.ActivityRecommendModel?.GetCurrentMainLineQuest() ?? 0;
@@ -83,7 +83,7 @@ class ActivityRecommendViewModel
             }
         }
     }
-    rRv(e, t, i)
+    PGv(e, t, i)
     {
         var e = 2 === e || 3 === e;
         r = new LogReportDefine_1.ActivityRecommendGotoLogEvent;
@@ -102,7 +102,7 @@ class ActivityRecommendViewModel
             ControllerHolder_1.ControllerHolder.ActivityController.OpenActivityById(e)
         })
     }
-    AV0(e, t)
+    f50(e, t)
     {
         var i;
         r = ModelManager_1.ModelManager.ActivityRecommendModel;
@@ -157,11 +157,11 @@ class ActivityRecommendViewModel
             IsBigIcon: !1
         }
     }
-    DV0(e, t, i)
+    p50(e, t, i)
     {
         var r, n, o, a, g;
         _ = ModelManager_1.ModelManager.ActivityModel.GetActivityById(t);
-        return _?.LocalConfig ? (r = this.BV0(_.LocalConfig.TabTexture); n = ModelManager_1.ModelManager.ActivityRecommendModel.IsPeriodActivity(t) ? this.NRv : this.PV0; n = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(_.EndShowTime, n) ?? ""; o = this.kV0(_.LocalConfig.ShowActTypeIds); a = _.LocalConfig.Title; a = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(a) ?? ""; _ = !!_.FinishShowState; g = ModelManager_1.ModelManager.ActivityRecommendModel.GetDropPreviewRewardItemListForPreview(i),
+        return _?.LocalConfig ? (r = this.y50(_.LocalConfig.TabTexture); n = ModelManager_1.ModelManager.ActivityRecommendModel.IsPeriodActivity(t) ? this.Sqv : this.g50; n = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(_.EndShowTime, n) ?? ""; o = this.S50(_.LocalConfig.ShowActTypeIds); a = _.LocalConfig.Title; a = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(a) ?? ""; _ = !!_.FinishShowState; g = ModelManager_1.ModelManager.ActivityRecommendModel.GetDropPreviewRewardItemListForPreview(i),
         {
             Id: e,
             Type: 2,
@@ -183,13 +183,13 @@ class ActivityRecommendViewModel
             ShowDownMask: _,
             IsMainQuestFinished: !1,
             IsBigIcon: !1
-        }) : this.qV0(e, t, i, 2)
+        }) : this.M50(e, t, i, 2)
     }
-    xV0(e, t, i)
+    v50(e, t, i)
     {
         var r, n, o, a, g;
         _ = ModelManager_1.ModelManager.ActivityModel.GetActivityById(t);
-        return _?.LocalConfig ? (r = this.BV0(_.LocalConfig.TabTexture); n = this.kV0(_.LocalConfig.ShowActTypeIds); o = _.LocalConfig.Title; o = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(o) ?? ""; a = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Regress_Recommend_Tag_NormalActivity") ?? ""; _ = !!_.FinishShowState; g = ModelManager_1.ModelManager.ActivityRecommendModel.GetDropPreviewRewardItemListForPreview(i),
+        return _?.LocalConfig ? (r = this.y50(_.LocalConfig.TabTexture); n = this.S50(_.LocalConfig.ShowActTypeIds); o = _.LocalConfig.Title; o = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(o) ?? ""; a = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Regress_Recommend_Tag_NormalActivity") ?? ""; _ = !!_.FinishShowState; g = ModelManager_1.ModelManager.ActivityRecommendModel.GetDropPreviewRewardItemListForPreview(i),
         {
             Id: e,
             Type: 3,
@@ -211,9 +211,9 @@ class ActivityRecommendViewModel
             ShowDownMask: _,
             IsMainQuestFinished: !1,
             IsBigIcon: !1
-        }) : this.qV0(e, t, i, 3)
+        }) : this.M50(e, t, i, 3)
     }
-    UV0(e, t)
+    C50(e, t)
     {
         var i, r, n, o, a;
         g = ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController?.GetFirstUnlockArea();
@@ -250,12 +250,12 @@ class ActivityRecommendViewModel
             IsBigIcon: !1
         }
     }
-    Dov(e, t)
+    Inv(e, t)
     {
         var i = ConfigManager_1.ConfigManager.ActivityRecommendConfig?.GetRecommend(e);
         r = ModelManager_1.ModelManager.DailyActivityModel;
         n = r.CheckIsFinish();
-        r = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(r.DayEndTime; this.NRv) ?? "";
+        r = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(r.DayEndTime; this.Sqv) ?? "";
         o = i?.Icon ?? "";
         a = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_OverViewBgA");
         g = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_IconTab09");
@@ -284,12 +284,12 @@ class ActivityRecommendViewModel
             IsBigIcon: !0
         }
     }
-    xov(e, t)
+    Tnv(e, t)
     {
         var i = ConfigManager_1.ConfigManager.ActivityRecommendConfig?.GetRecommend(e);
         r = ModelManager_1.ModelManager.WeeklyChallengeModel;
         n = r.CheckIsFinish();
-        r = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(r.WeeklyEndTime; this.NRv) ?? "";
+        r = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(r.WeeklyEndTime; this.Sqv) ?? "";
         o = i?.Icon ?? "";
         a = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_OverViewBgA");
         g = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_IconTab09");
@@ -318,15 +318,15 @@ class ActivityRecommendViewModel
             IsBigIcon: !0
         }
     }
-    qV0(e, t, i, r)
+    M50(e, t, i, r)
     {
         var n = ModelManager_1.ModelManager.ActivityRecommendModel?.GetActivityPreOpenTime(t);
         if (void 0 !== n)
         {
             var o, a, g;
             t = ConfigManager_1.ConfigManager.ActivityConfig.GetActivityConfig(t);
-            if (t) return o = this.BV0(t.TabTexture);
-            a = this.kV0(t.ShowActTypeIds);
+            if (t) return o = this.y50(t.TabTexture);
+            a = this.S50(t.ShowActTypeIds);
             t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Title) ?? "";
             g = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityPreOpenTime_001") ?? "";
             n = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(n, g) ?? "";
@@ -355,11 +355,11 @@ class ActivityRecommendViewModel
             }
         }
     }
-    BV0(e)
+    y50(e)
     {
         if (e && 0 !== e.length) return 2 <= e.length ? e[0 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? 0 : 1] : e[0]
     }
-    kV0(e)
+    S50(e)
     {
         if (e && 0 !== e.length) return ConfigManager_1.ConfigManager.ActivityConfig.GetActivityTitleTags(e[0])?.TogIcon
     }

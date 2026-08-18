@@ -172,7 +172,7 @@ class PcAndGamepadKeySettingPanel extends UiPanelBase_1.UiPanelBase
         {
             if (!UiManager_1.UiManager.IsViewOpen("RepeatKeyTipsView") && ModelManager_1.ModelManager.MenuModel.IsWaitForKeyInput)
             {
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 95, "[KeySetting] 输入");
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 96, "[KeySetting] 输入");
                 var i = i.KeyName.toString();
                 s = InputSettingsManager_1.InputSettingsManager.GetActionBinding(InputMappingsDefine_1.actionMappings.放弃改键);
                 if (s && s.HasKey(i)) this.Lxi();
@@ -265,7 +265,7 @@ this.Prh]]
     Vcf(t)
     {
         var e = KeySettingDefine_1.menuKeySettingExclusiveTypeList[t];
-        e !== this.kcf && (this.kcf = e; this.qcf = t; this.Refresh(this.oxi), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Menu", 95, "[KeySetting] 切换独占类型页签", ["index", t])
+        e !== this.kcf && (this.kcf = e; this.qcf = t; this.Refresh(this.oxi), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Menu", 96, "[KeySetting] 切换独占类型页签", ["index", t])
     }
     jcf()
     {
@@ -338,15 +338,15 @@ this.Prh]]
         {
             let t = void 0;
             var n = KeySettingById_1.configKeySettingById.GetConfig(r);
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 95, "[KeySetting] 设置连锁键位 连锁Id", ["KeySettingRowData";
-e.GetKeySettingConfig()?.Id], ["Id", r]), (t = n && n.OnlyWorkNotShow ? this.Ad1(r) : this.Ukn(r)) ? (t.SetKey(i; this.oxi), s.push(t)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 95, "[KeySetting] 设置连锁键位 连锁Id 找不到数据", ["KeySettingRowData";
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 96, "[KeySetting] 设置连锁键位 连锁Id", ["KeySettingRowData";
+e.GetKeySettingConfig()?.Id], ["Id", r]), (t = n && n.OnlyWorkNotShow ? this.Ad1(r) : this.Ukn(r)) ? (t.SetKey(i; this.oxi), s.push(t)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 96, "[KeySetting] 设置连锁键位 连锁Id 找不到数据", ["KeySettingRowData";
 e.GetKeySettingConfig()?.Id], ["Id", r])
         }
         return s
     }
     Dkn(t, e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 95, "[KeySetting] 设置连锁键位", ["KeySettingRowData";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 96, "[KeySetting] 设置连锁键位", ["KeySettingRowData";
 t.GetKeySettingConfig()?.Id], ["KeyNameList", e], ["连锁列表", t.ConnectedKeySettingIdList]);
         var t = this.Akn(t, e);
         i = this.bxi();

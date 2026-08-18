@@ -16,6 +16,7 @@ EventCSharpBridge_1 = require("../../Common/Event/EventCSharpBridge");
 EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
 GameSettingsDeviceRender_1 = require("../../GameSettings/GameSettingsDeviceRender");
+GameSettingsDeviceRenderDefine_1 = require("../../GameSettings/GameSettingsDeviceRenderDefine");
 ConfigManager_1 = require("../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../Manager/ControllerHolder");
 BlackScreenController_1 = require("../../Module/BlackScreen/BlackScreenController");
@@ -279,7 +280,8 @@ this.LoadScene()]);
     OnBeforeShowImplement()
     {
         this.OnAddEventListener();
-        this.OnBeforeShowImplementImplement(), GameSettingsDeviceRender_1.GameSettingsDeviceRender.ApplyPerformanceLimit(this.Info.Name)
+        this.OnBeforeShowImplementImplement();
+        this.ApplyPerformanceLimit()
     }
     async OnShowAsyncImplementImplement()
     {
@@ -288,13 +290,14 @@ this.Info.Name], ["SequenceName";
 this.UiViewSequence.StartSequenceName]), !this.Info.IsPermanent && this.IsExistInLeaveLevel || await Promise.all([this.zur(this.UiViewSequence.StartSequenceName);
 this.OnPlayingStartSequenceAsync()]); this.OnAfterPlayStartSequence(); this.UiViewSequence?.PlaySequencePurely("AutoLoop"); this.Hur = !1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "播放界面动画Show(开始)", ["ViewName";
 this.Info.Name], ["SequenceName";
-this.UiViewSequence.ShowSequenceName]), await this.zur(this.UiViewSequence.ShowSequenceName)), GameSettingsDeviceRender_1.GameSettingsDeviceRender.ApplyPerformanceSeqLimit(this.Info.Name);
+this.UiViewSequence.ShowSequenceName]), await this.zur(this.UiViewSequence.ShowSequenceName));
+        this.ApplyPerformanceSeqLimit();
         this.Info.IsFullScreen && UE.LGUIBPLibrary.SetIsFullScreenUIRendering(this.GetRootActor(), !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "播放界面动画(结束)", ["ViewName";
 this.Info.Name])
     }
     TryEmitInterruptOpExitView()
     {
-        this.Kur && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 37, "跳过界面动画Start流程,关闭界面", ["ViewName";
+        this.Kur && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 38, "跳过界面动画Start流程,关闭界面", ["ViewName";
 this.Info.Name]), UiNavigationNewController_1.UiNavigationNewController.HotKeyCloseView(); this.Kur = !1)
     }
     OnShowAsyncImplementImplementCompatible()
@@ -306,7 +309,7 @@ this.Info.Name]), UiNavigationNewController_1.UiNavigationNewController.HotKeyCl
     {
         this.OpenPromise?.SetResult(!0);
         this.ShowPromise?.SetResult(void 0);
-        this.HandleAllLoadingFinishOperation(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnViewShow; this.Info.Name, this), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 95, "界面显示完成", ["ViewName";
+        this.HandleAllLoadingFinishOperation(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnViewShow; this.Info.Name, this), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 96, "界面显示完成", ["ViewName";
 this.Info.Name])
     }
     OnFinishShowImplementImplement()
@@ -323,15 +326,15 @@ this.ComponentId]); this.OpenPromise?.SetResult(!0))
     }
     async OnHideAsyncImplementImplement()
     {
-        GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelPerformanceSeqLimit(this.Info.Name);
+        this.CancelPerformanceSeqLimit();
         this.Info.IsFullScreen && UE.LGUIBPLibrary.SetIsFullScreenUIRendering(this.GetRootActor(); this.jur);
         this.WaitToDestroy || (this.LastHide ? (this.LastHide = !1; this.OnBeforePlayCloseSequence(), await Promise.all([this.icr();
-this.OnPlayingCloseSequenceAsync()])) : await Promise.all([this.HKp();
+this.OnPlayingCloseSequenceAsync()])) : await Promise.all([this.WKp();
 this.OnPlayingHideSequenceAsync()])), await this.ReleaseScene()
     }
     OnHideAsyncImplementImplementCompatible()
     {
-        GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelPerformanceSeqLimit(this.Info.Name);
+        this.CancelPerformanceSeqLimit();
         this.Info.IsFullScreen && UE.LGUIBPLibrary.SetIsFullScreenUIRendering(this.GetRootActor(); this.jur);
         this.LastHide ? (this.LastHide = !1; this.OnBeforePlayCloseSequence(); this.Jur(this.UiViewSequence.CloseSequenceName)) : this.Jur(this.UiViewSequence.HideSequenceName);
         this.ReleaseScene()
@@ -341,7 +344,8 @@ this.OnPlayingHideSequenceAsync()])), await this.ReleaseScene()
     OnAfterHideImplement()
     {
         this.OnAfterHideImplementImplement();
-        this.OnRemoveEventListener(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnViewHidden; this.Info.Name), GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelPerformanceLimit(this.Info.Name);
+        this.OnRemoveEventListener(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnViewHidden; this.Info.Name);
+        this.CancelPerformanceLimit();
         this.HidePromise?.SetResult(void 0)
     }
     async OnDestroyAsyncImplementImplement()
@@ -357,7 +361,7 @@ this.OnPlayingHideSequenceAsync()])), await this.ReleaseScene()
     OnAfterDestroyImplement()
     {
         this.ClosePromise?.SetResult(void 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CloseView; this.Info.Name; this.GetViewId());
-        this.Info.NeedGc && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 37, "执行Force GC", ["ViewName";
+        this.Info.NeedGc && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 38, "执行Force GC", ["ViewName";
 this.Info.Name]), ControllerHolder_1.ControllerHolder.WorldController.ManuallyGarbageCollection(0), ControllerHolder_1.ControllerHolder.WorldController.ForceGarbageCollection(!1))
     }
     AddChildViewById(e)
@@ -369,7 +373,7 @@ this.Info.Name]), ControllerHolder_1.ControllerHolder.WorldController.ManuallyGa
         var e = this.UiViewSequence.CloseSequenceName;
         e && await this.zur(e)
     }
-    async HKp()
+    async WKp()
     {
         var e = this.UiViewSequence.HideSequenceName;
         e && await this.zur(e)
@@ -428,10 +432,6 @@ this.Info.Name]), ControllerHolder_1.ControllerHolder.WorldController.ManuallyGa
         if (this.IsCsViewProxy) return e = (this.Info?.Name ?? "") + "CSRootItem";
         i = (0, puerts_1.$ref)(void 0), UE.KuroVariableFunctionLibrary.GetObject(e, i) ? (0, puerts_1.$unref)(i) : void 0
     }
-    GetSubSceneList()
-    {
-        return [...this.Info?.ExtraScenePath ?? []]
-    }
     GetBlackScreenTypeOnOpenViewLoadScene()
     {
         return "Start"
@@ -442,7 +442,7 @@ this.Info.Name]), ControllerHolder_1.ControllerHolder.WorldController.ManuallyGa
     }
     WillLoadScene()
     {
-        return !this.SkipLoadScene && !StringUtils_1.StringUtils.IsEmpty(this.Info.ScenePath) && this.OnCheckIfNeedScene() && UiSceneManager_1.UiSceneManager.CurUiSceneName !== this.Info.ScenePath
+        return !this.SkipLoadScene && !StringUtils_1.StringUtils.IsEmpty(this.Info.SceneId) && this.OnCheckIfNeedScene() && UiSceneManager_1.UiSceneManager.CurUiSceneId !== this.Info.SceneId
     }
     WillReleaseScene()
     {
@@ -451,8 +451,8 @@ this.Info.Name]), ControllerHolder_1.ControllerHolder.WorldController.ManuallyGa
     async LoadScene()
     {
         this.WillLoadScene() ? (this.SceneLoaded = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "开始加载UI场景", ["ViewName";
-this.Info.Name], ["ScenePath";
-this.Info.ScenePath]), await UiSceneManager_1.UiSceneManager.LoadScene(this.Info.ScenePath; this.GetSubSceneList(), () =>
+this.Info.Name], ["SceneId";
+this.Info.SceneId]), await UiSceneManager_1.UiSceneManager.LoadScene(this.Info.SceneId, () =>
         {
             this.OnHandleLoadScene()
         }), await this.HandlePostLoadSceneAsync(!0)) : (this.SkipLoadScene = !1, await this.HandlePostLoadSceneAsync(!1))
@@ -460,8 +460,8 @@ this.Info.ScenePath]), await UiSceneManager_1.UiSceneManager.LoadScene(this.Info
     async ReleaseScene()
     {
         this.WillReleaseScene() ? (this.SceneLoaded = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "开始释放UI场景", ["ViewName";
-this.Info.Name], ["ScenePath";
-this.Info.ScenePath]), await this.HandlePreReleaseSceneAsync(!0), await UiSceneManager_1.UiSceneManager.ExitScene(); this.OnHandleReleaseScene()) : (await this.HandlePreReleaseSceneAsync(!1); this.SkipReleaseScene = !1)
+this.Info.Name], ["SceneId";
+this.Info.SceneId]), await this.HandlePreReleaseSceneAsync(!0), await UiSceneManager_1.UiSceneManager.ExitScene(); this.OnHandleReleaseScene()) : (await this.HandlePreReleaseSceneAsync(!1); this.SkipReleaseScene = !1)
     }
     OnPreOpen()
     {
@@ -513,6 +513,36 @@ this.ComponentId])
     OnAfterShowFinish()
     {
         this.AfterOnBeforeShowAsyncImplementImplement()
+    }
+    Gx0()
+    {
+        switch (this.Info.LockWorldRender)
+        {
+            case 0:
+                return this.Info.Type === UiLayerType_1.ELayerType.Normal && StringUtils_1.StringUtils.IsEmpty(this.Info.SceneId);
+            case 1:
+                return !0;
+            default:
+                return !1
+        }
+    }
+    ApplyPerformanceLimit()
+    {
+        var e = this.Gx0();
+        (e || this.Info.LockFrameRate) && GameSettingsDeviceRender_1.GameSettingsDeviceRender.ApplyPerformanceLimit(this.Info.Name, e; this.Info.LockFrameRate)
+    }
+    CancelPerformanceLimit()
+    {
+        GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelPerformanceLimit(this.Info.Name)
+    }
+    ApplyPerformanceSeqLimit()
+    {
+        var e = 3 === this.Info.LockWorldRender;
+        (e || this.Info.LockFrameRate) && GameSettingsDeviceRender_1.GameSettingsDeviceRender.ApplyPerformanceLimit(this.Info.Name + GameSettingsDeviceRenderDefine_1.PERFORMENCELIMIT_SEQ_TAIL, e; this.Info.LockFrameRate)
+    }
+    CancelPerformanceSeqLimit()
+    {
+        GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelPerformanceLimit(this.Info.Name + GameSettingsDeviceRenderDefine_1.PERFORMENCELIMIT_SEQ_TAIL)
     }
 }
 exports.UiViewBase = UiViewBase;

@@ -53,7 +53,7 @@ class MenuScrollSettingContainerItem extends UiPanelBase_1.UiPanelBase
         };
         this.ibi = e =>
         {
-            this.Pe.FunctionId === GameSettingsDefine_1.EFunction.RayTracing ? this.yBc(e) : this.Pe.FunctionId === GameSettingsDefine_1.EFunction.NVIDIADLSSFG ? this.SBc(e) : this.Pe.FunctionId === GameSettingsDefine_1.EFunction.Vulkan ? this.E91(e) : this.Pe.FunctionId === GameSettingsDefine_1.EFunction.HIGHESTFPS ? this.sku(e) : this.Pe.FunctionId === GameSettingsDefine_1.EFunction.HDR ? this.h2m(e) : this.Pe.FunctionId === GameSettingsDefine_1.EFunction.AnisoLevel ? this.QFp(e) : ControllerHolder_1.ControllerHolder.MenuController.HandleFireSaveMenuChange(this.Pe, e)
+            this.Pe.FunctionId === GameSettingsDefine_1.EFunction.RayTracing ? this.yBc(e) : this.Pe.FunctionId === GameSettingsDefine_1.EFunction.NVIDIADLSSFG ? this.SBc(e) : this.Pe.FunctionId === GameSettingsDefine_1.EFunction.Vulkan ? this.E91(e) : this.Pe.FunctionId === GameSettingsDefine_1.EFunction.HIGHESTFPS ? this.sku(e) : this.Pe.FunctionId === GameSettingsDefine_1.EFunction.HDR ? this.h2m(e) : this.Pe.FunctionId === GameSettingsDefine_1.EFunction.AnisoLevel ? this.vFp(e) : ControllerHolder_1.ControllerHolder.MenuController.HandleFireSaveMenuChange(this.Pe, e)
         }
     }
     async Init(e)
@@ -248,7 +248,7 @@ class MenuScrollSettingContainerItem extends UiPanelBase_1.UiPanelBase
     {
         ControllerHolder_1.ControllerHolder.MenuController.HandleFireSaveMenuChange(this.Pe, e)
     }
-    QFp(e)
+    vFp(e)
     {
         var t;
         0 < e && !ModelManager_1.ModelManager.MenuModel.IsAnisoLevelOpenChecked && (t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(248), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t); ModelManager_1.ModelManager.MenuModel.IsAnisoLevelOpenChecked = !0), ControllerHolder_1.ControllerHolder.MenuController.HandleFireSaveMenuChange(this.Pe, e)

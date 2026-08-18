@@ -31,12 +31,12 @@ class LevelEventBase
     }
     ExecuteAction(e, t, i)
     {
-        if (this.BaseContext = t, ControllerHolder_1.ControllerHolder.LevelGeneralController.LevelEventLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 18, "LevelEvent:开始执行行为", ["行为类型";
+        if (this.BaseContext = t, ControllerHolder_1.ControllerHolder.LevelGeneralController.LevelEventLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 19, "LevelEvent:开始执行行为", ["行为类型";
 this.Type]), ModelManager_1.ModelManager.AutoRunModel.IsInLogicTreeGmMode()) this.ExecuteInGm(e, t, i);
         else if (!LevelGeneralBaseFrameScheduler_1.LevelGeneralBaseFrameScheduler.PushActionToFrameScheduler(this, e, t, i))
         {
             var n;
-            if (t instanceof LevelGeneralContextDefine_1.CombinationContext) return (n = t.GetContextByType(1)) ? void this.ExecuteNew(e, n, i) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 79, "CombinationContext内不包含EntityContext, 直接传递CombinationContext", ["行为类型";
+            if (t instanceof LevelGeneralContextDefine_1.CombinationContext) return (n = t.GetContextByType(1)) ? void this.ExecuteNew(e, n, i) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 80, "CombinationContext内不包含EntityContext, 直接传递CombinationContext", ["行为类型";
 this.Type], ["ActionId", i]), void this.ExecuteNew(e, t, i));
             this.ExecuteNew(e, t, i)
         }
@@ -90,7 +90,7 @@ this.Type], ["EntityIds", e.toString()]);
     {
         this.OnFinish();
         this.UpdateGuarantee();
-        this.Release(), ControllerHolder_1.ControllerHolder.LevelGeneralController.LevelEventLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 18, "LevelEvent:行为执行完毕_NodeFinished", ["行为类型";
+        this.Release(), ControllerHolder_1.ControllerHolder.LevelGeneralController.LevelEventLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 19, "LevelEvent:行为执行完毕_NodeFinished", ["行为类型";
 this.Type]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.HandleNextAction; this.GroupId)
     }
     OnFinish()
@@ -105,7 +105,7 @@ this.Type]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.HandleNextA
     {
         GlobalData_1.GlobalData.IsPlayInEditor && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GmHandleActionFailed; this.BaseContext; this.ActionIndex);
         this.OnFailure();
-        this.Release(), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 18, "LevelEvent:行为执行失败", ["行为类型";
+        this.Release(), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 19, "LevelEvent:行为执行失败", ["行为类型";
 this.Type]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.HandleActionFailure; this.GroupId; this.Type, e, t)
     }
     OnFailure()

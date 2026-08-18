@@ -20,7 +20,7 @@ class TsAnimNotifyFinishPokerPerformAction extends TsAnimNotifyBase_1.default
     }
     K2_Notify(e, t)
     {
-        return this.PokerState ? (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GuessJokerFinishPokerPerformAction; this.PokerState), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 78, "PokerState is undefined"), !1)
+        return this.PokerState ? (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GuessJokerFinishPokerPerformAction; this.PokerState), !0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 79, "PokerState is undefined"), !1)
     }
     GetNotifyName()
     {

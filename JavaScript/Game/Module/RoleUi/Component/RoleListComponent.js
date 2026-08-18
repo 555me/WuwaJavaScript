@@ -53,7 +53,7 @@ class RoleListComponent extends UiPanelBase_1.UiPanelBase
     }
     OnStart()
     {
-        this.RoleViewAgent = this.OpenParam, void 0 === this.RoleViewAgent ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleViewAgent为空", ["界面名称", "RoleListComponent"]) : this.ScrollView = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0); this.nFe)
+        this.RoleViewAgent = this.OpenParam, void 0 === this.RoleViewAgent ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 59, "RoleViewAgent为空", ["界面名称", "RoleListComponent"]) : this.ScrollView = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(0); this.nFe)
     }
     UnBindRedDot()
     {

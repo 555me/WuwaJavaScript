@@ -18,6 +18,7 @@ exports.SceneItemExploreInteractComponent = void 0;
 const puerts_1 = require("puerts");
 UE = require("ue");
 Log_1 = require("../../../Core/Common/Log");
+Time_1 = require("../../../Core/Common/Time");
 ExploreSkillInteractById_1 = require("../../../Core/Define/ConfigQuery/ExploreSkillInteractById");
 GlobalConfigFromCsvByName_1 = require("../../../Core/Define/ConfigQuery/GlobalConfigFromCsvByName");
 QueryTypeDefine_1 = require("../../../Core/Define/QueryTypeDefine");
@@ -46,7 +47,7 @@ CustomConditionDefine_1 = require("./ExploreInteractiveCondition/CustomCondition
 OUTLET_ANGLE_LIMIT_COS_VALUE = Math.cos(30 / 180 * Math.PI);
 DEFAULT_MAX_DISTANCE = 60;
 OVERWRITE_HOOK_LOCATION_KEY = "OverwriteLocation";
-manipulateInteractPointPointStateTagMap = new Map([[0, -422517001], [1, 1725677503], [2, -1335742570], [3, 968645625]]);
+manipulateInteractPointPointStateTagMap = new Map([[0, -422517001], [1, 1725677503], [2, -1335742570], [3, 968645625], [4, -595713735]]);
 class HangPointData
 {
     constructor(t, e)
@@ -82,10 +83,11 @@ let SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = cl
         this.Fal = void 0;
         this.Jzl = void 0;
         this.Zzl = !1;
-        this.ih0 = void 0;
+        this.lh0 = void 0;
         this.Evl = void 0;
         this.Xbm = !1;
         this.Ybm = void 0;
+        this.jgv = void 0;
         this.aln = void 0;
         this.Rhl = void 0;
         this._sr = new Set;
@@ -102,6 +104,7 @@ let SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = cl
                 case IComponent_1.EExploreSkillInteractType.PullGiant:
                 case IComponent_1.EExploreSkillInteractType.StatueInteractPoint:
                 case IComponent_1.EExploreSkillInteractType.QuantumDiffusion:
+                case IComponent_1.EExploreSkillInteractType.ArrowInteractPoint:
                     this.zbm(0);
                     break;
                 case IComponent_1.EExploreSkillInteractType.PullStatue:
@@ -124,8 +127,9 @@ let SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = cl
                 case IComponent_1.EExploreSkillInteractType.LonelyDollPollutant:
                 case IComponent_1.EExploreSkillInteractType.QuantumDiffusion:
                 case IComponent_1.EExploreSkillInteractType.MechascoutDrag:
+                case IComponent_1.EExploreSkillInteractType.ArrowInteractPoint:
                 case IComponent_1.EExploreSkillInteractType.Custom:
-                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnOverlapSceneItemExploreInteractRange, t, this)
+                    this.Lo.Option.Type === IComponent_1.EExploreSkillInteractType.ArrowInteractPoint && (this.jgv = t ? Time_1.Time.Now : void 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnOverlapSceneItemExploreInteractRange, t, this)
             }
             this.Ybm && (this.Ybm.SetListenerEnable(t), t ? this.Jbm(this.Ybm.CheckCondition()) : this.Zbm())
         };
@@ -143,7 +147,7 @@ let SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = cl
             if (t)
             {
                 var e = t.Value.split(",");
-                if (e.length !== this.Ui_.Tuple.length) Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "雕像移动射线检测盒体FloatStatue.BoundSize配置错误,非x,y,z形式", ["Value", t.Value]);
+                if (e.length !== this.Ui_.Tuple.length) Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "雕像移动射线检测盒体FloatStatue.BoundSize配置错误,非x,y,z形式", ["Value", t.Value]);
                 else
                     for (let t = 0; t < this.Ui_.Tuple.length; t++) this.Ui_.Tuple[t] = 100 * parseFloat(e[t]) / 2
             }
@@ -196,6 +200,18 @@ let SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = cl
     get Type()
     {
         return this.Lo?.Option.Type
+    }
+    get ShootSwordOption()
+    {
+        if (this.Lo?.Option.Type === IComponent_1.EExploreSkillInteractType.ArrowInteractPoint) return this.Lo.Option
+    }
+    get IsShootSwordInteractPoint()
+    {
+        return this.Lo?.Option.Type === IComponent_1.EExploreSkillInteractType.ArrowInteractPoint
+    }
+    get ShootSwordInteractEnterTime()
+    {
+        return this.jgv
     }
     get MechascoutDragOption()
     {
@@ -266,6 +282,7 @@ let SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = cl
             case IComponent_1.EExploreSkillInteractType.LonelyDollPollutant:
             case IComponent_1.EExploreSkillInteractType.QuantumDiffusion:
             case IComponent_1.EExploreSkillInteractType.MechascoutDrag:
+            case IComponent_1.EExploreSkillInteractType.ArrowInteractPoint:
             case IComponent_1.EExploreSkillInteractType.Custom:
                 this.vtn = this.Entity.GetComponent(94);
                 this.vtn?.Valid && this.vtn.AddOnPlayerOverlapCallback(this.eln);
@@ -369,7 +386,7 @@ let SceneItemExploreInteractComponent = SceneItemExploreInteractComponent_1 = cl
         if (this.Oal && this.Lo && this.Lo.Option.Type === IComponent_1.EExploreSkillInteractType.PullStatue)
         {
             var t = this.Oal.HangingPoints;
-            if (void 0 === t || 4 !== t.length) Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[SceneItemExploreInteractComponent]雕像交互点挂点数量不正确", ["PbDataId";
+            if (void 0 === t || 4 !== t.length) Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[SceneItemExploreInteractComponent]雕像交互点挂点数量不正确", ["PbDataId";
 this.Lo.Option.StatueInteractPointId]);
             else
             {
@@ -377,7 +394,7 @@ this.Lo.Option.StatueInteractPointId]);
                 for (const n of t)
                 {
                     var e = (this.Hte?.GetInteractionMainActor()).GetActorByKey(n);
-                    if (void 0 === e) return void(Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[SceneItemExploreInteractComponent]雕像交互点挂点不存在", ["PbDataId";
+                    if (void 0 === e) return void(Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[SceneItemExploreInteractComponent]雕像交互点挂点不存在", ["PbDataId";
 this.Lo.Option.StatueInteractPointId], ["PointKey", n]));
                     var i = Vector_1.Vector.Create(e.D_K2_GetActorLocation());
                     o = Vector_1.Vector.Create(this.Hte.ActorLocationProxy);
@@ -434,6 +451,11 @@ this.Lo.Option.StatueInteractPointId], ["PointKey", n]));
     {
         this.Xbm || this.zbm(t)
     }
+    IsShootSwordInteractTooClose(t)
+    {
+        var e = this.ShootSwordOption;
+        return !!e && Vector_1.Vector.DistSquared(t; this.Location) < e.MinDistance * e.MinDistance
+    }
     zbm(t)
     {
         this.Valid && this.ac !== t && (this.Lie.RemoveTag(manipulateInteractPointPointStateTagMap.get(this.ac)); this.ac = t; this.Lie.AddTag(manipulateInteractPointPointStateTagMap.get(this.ac)))
@@ -466,7 +488,7 @@ this.Lo.Option.StatueInteractPointId], ["PointKey", n]));
     }
     Hal(t)
     {
-        if (void 0 === this.Oal) Log_1.Log.CheckWarn() && Log_1.Log.Warn("Temp", 31, "[SceneItemExploreInteractComponent]雕像交互点未初始化", ["PbDataId";
+        if (void 0 === this.Oal) Log_1.Log.CheckWarn() && Log_1.Log.Warn("Temp", 32, "[SceneItemExploreInteractComponent]雕像交互点未初始化", ["PbDataId";
 this.EIe?.GetPbDataId()]);
         else if (0 !== this.HangPointData.size)
         {
@@ -594,30 +616,30 @@ this.EIe?.GetPbDataId()]);
     }
     SaveAndDisableActorCollision()
     {
-        if (void 0 === this.ih0)
+        if (void 0 === this.lh0)
         {
             var t = this.Hte?.Owner;
             if (t?.IsValid())
             {
-                this.ih0 = new Map;
-                this.ih0.set(t; t.GetActorEnableCollision());
+                this.lh0 = new Map;
+                this.lh0.set(t; t.GetActorEnableCollision());
                 t.SetActorEnableCollision(!1);
                 var e = (0, puerts_1.$ref)(void 0);
                 i = (t.GetAttachedActorDescendants(e, !0), (0, puerts_1.$unref)(e));
                 for (let t = 0; e = i.Num(); t < e; t++)
                 {
                     var o = i.Get(t);
-                    o?.IsValid() && (this.ih0.set(o; o.GetActorEnableCollision()); o.SetActorEnableCollision(!1))
+                    o?.IsValid() && (this.lh0.set(o; o.GetActorEnableCollision()); o.SetActorEnableCollision(!1))
                 }
             }
         }
     }
     RestoreActorCollision()
     {
-        if (void 0 !== this.ih0)
+        if (void 0 !== this.lh0)
         {
-            for (var [t, e] of this.ih0) t?.IsValid() && t.SetActorEnableCollision(e);
-            this.ih0 = void 0
+            for (var [t, e] of this.lh0) t?.IsValid() && t.SetActorEnableCollision(e);
+            this.lh0 = void 0
         }
     }
     Zbm()

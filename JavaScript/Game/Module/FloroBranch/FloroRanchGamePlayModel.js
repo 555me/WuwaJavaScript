@@ -29,7 +29,7 @@ class FloroRanchGamePlayModel extends ModelBase_1.ModelBase
         this.SubInstanceId = 0;
         this.Races = [];
         this.SkillId = 0;
-        this.eDp = void 0;
+        this.zUp = void 0;
         this.IsOver = !1;
         this.CurStage = 0;
         this.RemindDay = 0;
@@ -75,12 +75,12 @@ class FloroRanchGamePlayModel extends ModelBase_1.ModelBase
     }
     SetCurrentActivityData(t)
     {
-        this.eDp = t
+        this.zUp = t
     }
     GetCurrentActivityData()
     {
-        return this.eDp || Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "FloroRanch获取当前活动数据失败：当前活动数据为空");
-        this.eDp
+        return this.zUp || Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "FloroRanch获取当前活动数据失败：当前活动数据为空");
+        this.zUp
     }
     get IsInGamePlay()
     {
@@ -103,7 +103,7 @@ class FloroRanchGamePlayModel extends ModelBase_1.ModelBase
     }
     EnterGame(t)
     {
-        ModelManager_1.ModelManager.GameModeModel.IsMulti ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_ConnectBan") : this.C_u ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanch进入游戏失败：游戏已经开始") : (this.InitData(t.Zru); this.RefreshDailyTaskData(t.vlu); this.EVu(); this.InitStateMachine(); this.ChangeState(1))
+        ModelManager_1.ModelManager.GameModeModel.IsMulti ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_ConnectBan") : this.C_u ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 59, "FloroRanch进入游戏失败：游戏已经开始") : (this.InitData(t.Zru); this.RefreshDailyTaskData(t.vlu); this.EVu(); this.InitStateMachine(); this.ChangeState(1))
     }
     InitStateMachine()
     {
@@ -122,14 +122,14 @@ class FloroRanchGamePlayModel extends ModelBase_1.ModelBase
     PauseGame()
     {
         if (this.C_u)
-            if (this.IsPause) Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanch暂停游戏失败：游戏已经暂停");
+            if (this.IsPause) Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 59, "FloroRanch暂停游戏失败：游戏已经暂停");
             else
             {
                 this.IsPause = !0;
                 for (const t of this.GetShowCardEntityList()) t.GetUiItemComponent().Pause();
                 this.RoleEntity?.GetUiItemComponent().Pause(), FloroRanchEntityActionSystem_1.FloroRanchEntityActionSystem.Pause()
             }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanch暂停游戏失败：游戏未开始")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 59, "FloroRanch暂停游戏失败：游戏未开始")
     }
     ResumeGame()
     {
@@ -140,20 +140,20 @@ class FloroRanchGamePlayModel extends ModelBase_1.ModelBase
                 for (const t of this.GetShowCardEntityList()) t.GetUiItemComponent().Resume();
                 this.RoleEntity?.GetUiItemComponent().Resume(), FloroRanchEntityActionSystem_1.FloroRanchEntityActionSystem.Resume()
             }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanch恢复游戏失败：游戏未暂停");
-        else Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanch恢复游戏失败：游戏未开始")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 59, "FloroRanch恢复游戏失败：游戏未暂停");
+        else Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 59, "FloroRanch恢复游戏失败：游戏未开始")
     }
     ExitGame(t)
     {
-        this.C_u ? ((this.NeedSettle = t) || this.eDp?.SetSavedStage(this.CurStage); this.IsExit = !0; this.ChangeState(5)) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanch退出游戏失败：游戏未开始")
+        this.C_u ? ((this.NeedSettle = t) || this.zUp?.SetSavedStage(this.CurStage); this.IsExit = !0; this.ChangeState(5)) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 59, "FloroRanch退出游戏失败：游戏未开始")
     }
     ReStartGame()
     {
-        this.C_u ? (this.NeedReStart = !0; this.IsExit = !0; this.ChangeState(5)) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanch退出游戏失败：游戏未开始")
+        this.C_u ? (this.NeedReStart = !0; this.IsExit = !0; this.ChangeState(5)) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 59, "FloroRanch退出游戏失败：游戏未开始")
     }
     GameEnd()
     {
-        this.C_u ? (this.IVu(); this.ExitAllEntity(); this.ClearData(); this.CloseAllRecordView()) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanch退出游戏失败：游戏未开始")
+        this.C_u ? (this.IVu(); this.ExitAllEntity(); this.ClearData(); this.CloseAllRecordView()) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 59, "FloroRanch退出游戏失败：游戏未开始")
     }
     InitData(t)
     {
@@ -210,7 +210,7 @@ class FloroRanchGamePlayModel extends ModelBase_1.ModelBase
         this.N9o.set(i.EntityId, i);
         this.CDu(i.EntityType, i);
         1 === i.EntityType && (e = this.ZOu + 1; this.SetOwnCardEntityCount(e)), i;
-        Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanch实体Id重复", ["entityId", t.Tru])
+        Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 59, "FloroRanch实体Id重复", ["entityId", t.Tru])
     }
     RefreshEntityList(t)
     {
@@ -226,13 +226,13 @@ class FloroRanchGamePlayModel extends ModelBase_1.ModelBase
     }
     GetEntity(t)
     {
-        if (t <= 0 && Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanch获取实体数据失败：实体Id错误", ["entityId", t]); this.N9o.has(t)) return this.N9o.get(t);
-        Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanch获取实体数据失败：实体不存在", ["entityId", t])
+        if (t <= 0 && Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 59, "FloroRanch获取实体数据失败：实体Id错误", ["entityId", t]); this.N9o.has(t)) return this.N9o.get(t);
+        Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 59, "FloroRanch获取实体数据失败：实体不存在", ["entityId", t])
     }
     RemoveOwnEntityData(t)
     {
         var i = t.CheckGetComponent(0);
-        i.IsValid ? (i.Remove(); this.pDu(t.EntityType, t) && 1 === t.EntityType && (i = this.ZOu - 1; this.SetOwnCardEntityCount(i))) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "FloroRanch移除实体数据失败：实体重复移除", ["entityId", t.EntityId])
+        i.IsValid ? (i.Remove(); this.pDu(t.EntityType, t) && 1 === t.EntityType && (i = this.ZOu - 1; this.SetOwnCardEntityCount(i))) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "FloroRanch移除实体数据失败：实体重复移除", ["entityId", t.EntityId])
     }
     ClearRemoveEntity()
     {
@@ -275,7 +275,7 @@ class FloroRanchGamePlayModel extends ModelBase_1.ModelBase
         UiManager_1.UiManager.OpenView(s, t, (t, i) =>
         {
             var e;
-            t ? (t = this.GetGamePlayView(); e = UiManager_1.UiManager.GetView(i), t.AddChild(e); this.bAu.push(i), o?.()) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanch打开界面失败", ["viewName", s])
+            t ? (t = this.GetGamePlayView(); e = UiManager_1.UiManager.GetView(i), t.AddChild(e); this.bAu.push(i), o?.()) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 59, "FloroRanch打开界面失败", ["viewName", s])
         })
     }
     ShowRecordView()
@@ -340,7 +340,7 @@ class FloroRanchGamePlayModel extends ModelBase_1.ModelBase
         this.ZOu = 0;
         this.NeedReStart = !1;
         this.IsExit = !1;
-        this.eDp = void 0;
+        this.zUp = void 0;
         this.ActionInfoList.length = 0;
         this.N9o.clear()
     }
@@ -367,13 +367,13 @@ class FloroRanchGamePlayModel extends ModelBase_1.ModelBase
                 this.y_u.push(i);
                 break;
             case 3:
-                this.DungeonEntity ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "FloroRanch添加实体失败：DungeonEntity已存在 不可重复添加", ["entityId", i.EntityId]) : this.DungeonEntity = i;
+                this.DungeonEntity ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "FloroRanch添加实体失败：DungeonEntity已存在 不可重复添加", ["entityId", i.EntityId]) : this.DungeonEntity = i;
                 break;
             case 4:
-                this.RoleEntity ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "FloroRanch添加实体失败：RoleEntity已存在 不可重复添加", ["entityId", i.EntityId]) : this.RoleEntity = i;
+                this.RoleEntity ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "FloroRanch添加实体失败：RoleEntity已存在 不可重复添加", ["entityId", i.EntityId]) : this.RoleEntity = i;
                 break;
             default:
-                Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "FloroRanch添加实体失败：EntityType错误", ["type", t])
+                Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "FloroRanch添加实体失败：EntityType错误", ["type", t])
         }
     }
     pDu(t, i)
@@ -397,10 +397,10 @@ class FloroRanchGamePlayModel extends ModelBase_1.ModelBase
                 this.RoleEntity = void 0;
                 break;
             default:
-                Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "RemoveEntityByType失败：EntityType错误", ["type", t])
+                Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "RemoveEntityByType失败：EntityType错误", ["type", t])
         }
         var s = -1 !== e;
-        return s || Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "RemoveEntityByType失败：实体不存在", ["entityId", i.EntityId]), s
+        return s || Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "RemoveEntityByType失败：实体不存在", ["entityId", i.EntityId]), s
     }
     GetShowCardEntityList()
     {
@@ -511,7 +511,7 @@ class FloroRanchGamePlayModel extends ModelBase_1.ModelBase
     {
         var t = UiManager_1.UiManager.GetViewByName("FloroRanchGamePlayView");
         if (t) return t;
-        Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "GetGamePlayView失败：view不存在")
+        Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "GetGamePlayView失败：view不存在")
     }
     CheckEntityTypeIsVisible(t)
     {
@@ -553,22 +553,22 @@ class FloroRanchGamePlayModel extends ModelBase_1.ModelBase
     }
     GetPopupRewardStayTime()
     {
-        return void 0 === FloroRanchDefine_1.floroRanchSpeedTimeMap[this.s1t] ? (Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "GetPopupRewardStayTime失败：TimeDilation错误", ["TimeDilation";
+        return void 0 === FloroRanchDefine_1.floroRanchSpeedTimeMap[this.s1t] ? (Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "GetPopupRewardStayTime失败：TimeDilation错误", ["TimeDilation";
 this.s1t]), FloroRanchDefine_1.FLORO_RANCH_REWARD_POPUP_STAY_TIME) : FloroRanchDefine_1.floroRanchSpeedTimeMap[this.s1t].PopupRewardStayTime
     }
     GetPopupRewardWaitTime()
     {
-        return void 0 === FloroRanchDefine_1.floroRanchSpeedTimeMap[this.s1t] ? (Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "GetPopupRewardWaitTime失败：TimeDilation错误", ["TimeDilation";
+        return void 0 === FloroRanchDefine_1.floroRanchSpeedTimeMap[this.s1t] ? (Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "GetPopupRewardWaitTime失败：TimeDilation错误", ["TimeDilation";
 this.s1t]), FloroRanchDefine_1.FLORO_RANCH_REWARD_POPUP_WAIT_TIME) : FloroRanchDefine_1.floroRanchSpeedTimeMap[this.s1t].PopupRewardWaitTime
     }
     GetBezierCurveTime()
     {
-        return void 0 === FloroRanchDefine_1.floroRanchSpeedTimeMap[this.s1t] ? (Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "GetBezierCurveTime失败：TimeDilation错误", ["TimeDilation";
+        return void 0 === FloroRanchDefine_1.floroRanchSpeedTimeMap[this.s1t] ? (Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "GetBezierCurveTime失败：TimeDilation错误", ["TimeDilation";
 this.s1t]), FloroRanchDefine_1.FLORO_RANCH_REWARD_COIN_BEZIER_TIME) : FloroRanchDefine_1.floroRanchSpeedTimeMap[this.s1t].BezierCurveTime
     }
     GetWageSettleWaitTime()
     {
-        return void 0 === FloroRanchDefine_1.floroRanchSpeedTimeMap[this.s1t] ? (Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "GetWageSettleWaitTime失败：TimeDilation错误", ["TimeDilation";
+        return void 0 === FloroRanchDefine_1.floroRanchSpeedTimeMap[this.s1t] ? (Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "GetWageSettleWaitTime失败：TimeDilation错误", ["TimeDilation";
 this.s1t]), FloroRanchDefine_1.FLORO_RANCH_DAY_WAGE_TASK_WAIT_TIME) : FloroRanchDefine_1.floroRanchSpeedTimeMap[this.s1t].WageSettleWaitTime
     }
 }

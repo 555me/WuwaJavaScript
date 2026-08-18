@@ -38,7 +38,7 @@ class SolarSpeedProtocolContext extends ActivityData_1.ActivityBaseData
     }
     ZVa(t)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("SolarSpeed", 64, "解析联机跑酷活动信息", ["data", t]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("SolarSpeed", 65, "解析联机跑酷活动信息", ["data", t]);
         this.w3_.clear();
         this.R3_.clear();
         for (const e of t.o3_) this.w3_.set(e.gG_, e);
@@ -47,13 +47,13 @@ class SolarSpeedProtocolContext extends ActivityData_1.ActivityBaseData
     }
     ParseTeamParkourTaskNotify(t)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("SolarSpeed", 64, "解析联机跑酷活动任务数据", ["msg", t]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("SolarSpeed", 65, "解析联机跑酷活动任务数据", ["msg", t]);
         t = t.T$s;
         void 0 !== t && this.R3_.set(t.s5n, t)
     }
     ParseTeamParkourSettleNotify(t)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("SolarSpeed", 64, "解析联机跑酷结算信息", ["msg", t]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("SolarSpeed", 65, "解析联机跑酷结算信息", ["msg", t]);
         this.ResetTeamParkourSettleCache();
         var e, r;
         o = ModelManager_1.ModelManager.PlayerInfoModel.GetId();

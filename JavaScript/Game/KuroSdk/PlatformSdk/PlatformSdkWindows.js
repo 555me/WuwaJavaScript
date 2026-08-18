@@ -79,13 +79,13 @@ class PlatformSdkWindows extends PlatformSdkBase_1.PlatformSdkBase
         {
             e = Json_1.Json.Parse(e);
             e = Json_1.Json.Parse(e.data);
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "公告红点", ["data", e]), ControllerHolder_1.ControllerHolder.KuroSdkController.SetPostWebViewRedPointState(e.showRed), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkPostWebViewRedPointRefresh)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "公告红点", ["data", e]), ControllerHolder_1.ControllerHolder.KuroSdkController.SetPostWebViewRedPointState(e.showRed), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkPostWebViewRedPointRefresh)
         };
         this.CustomerServiceResultCallBack = e =>
         {
             var o = Json_1.Json.Parse(e);
             r = Json_1.Json.Parse(o.data);
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "当前客服红点数量", ["result", e]), o && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "当前客服红点数量", ["num", r.isreddot]); this.CurrentCustomerShowState = 0 < r.isreddot), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkCustomerRedPointRefresh)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "当前客服红点数量", ["result", e]), o && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "当前客服红点数量", ["num", r.isreddot]); this.CurrentCustomerShowState = 0 < r.isreddot), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkCustomerRedPointRefresh)
         };
         this.OnLoginCallBack = e =>
         {}
@@ -102,13 +102,13 @@ class PlatformSdkWindows extends PlatformSdkBase_1.PlatformSdkBase
     {
         var s = new KuroSdkData_1.OpenWebViewParamWindows;
         s = (s.title = e; s.url = o; s.transparent = t; s.webAccelerated = n; s.innerbrowser = !0; s.identifier = _, Json_1.Json.Stringify(s));
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "OpenWebView", ["sdkJson", s ?? ""]), ue_1.KuroSDKManager.OpenWebView(e, o, r, t, n, _, s)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "OpenWebView", ["sdkJson", s ?? ""]), ue_1.KuroSDKManager.OpenWebView(e, o, r, t, n, _, s)
     }
     GetSdkOpenUrlWndInfo(e, o)
     {
         var r = new KuroSdkData_1.OpenSdkUrlWndParamWindows;
         e = (r.title = e; r.url = o, Json_1.Json.Stringify(r));
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "SdkJson", ["sdkJson", e ?? ""]), e
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "SdkJson", ["sdkJson", e ?? ""]), e
     }
     SdkOpenUrlWnd(e, o, r, t; n = !0)
     {
@@ -124,7 +124,7 @@ class PlatformSdkWindows extends PlatformSdkBase_1.PlatformSdkBase
     {
         var e, o, r, t, n, _;
         s = BaseConfigController_1.BaseConfigController.GetFeedBackUrl();
-        s ? (_ = s.url; e = ModelManager_1.ModelManager.LoginModel; o = ModelManager_1.ModelManager.FunctionModel; r = ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() ? e.GetSdkLoginConfig()?.Token ?? "0" : "0"; t = ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() ? e.GetSdkLoginConfig()?.Uid ?? "0" : "0"; n = e.GetSdkLoginConfig()?.UserName ? e.GetSdkLoginConfig()?.UserName ?? "" : ""; _ = StringUtils_1.StringUtils.Format(this.FeedBackSt, _, r; e.GetServerId().toString(), t, n; o.GetPlayerName().toString(), ModelManager_1.ModelManager.FunctionModel.PlayerId.toString(), LanguageSystem_1.LanguageSystem.PackageLanguage), ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() ? ControllerHolder_1.ControllerHolder.KuroSdkController.OpenWebView(s.title, _, !0, !0) : UE.KismetSystemLibrary.LaunchURL(_)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "CDN没有反馈配置")
+        s ? (_ = s.url; e = ModelManager_1.ModelManager.LoginModel; o = ModelManager_1.ModelManager.FunctionModel; r = ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() ? e.GetSdkLoginConfig()?.Token ?? "0" : "0"; t = ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() ? e.GetSdkLoginConfig()?.Uid ?? "0" : "0"; n = e.GetSdkLoginConfig()?.UserName ? e.GetSdkLoginConfig()?.UserName ?? "" : ""; _ = StringUtils_1.StringUtils.Format(this.FeedBackSt, _, r; e.GetServerId().toString(), t, n; o.GetPlayerName().toString(), ModelManager_1.ModelManager.FunctionModel.PlayerId.toString(), LanguageSystem_1.LanguageSystem.PackageLanguage), ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() ? ControllerHolder_1.ControllerHolder.KuroSdkController.OpenWebView(s.title, _, !0, !0) : UE.KismetSystemLibrary.LaunchURL(_)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "CDN没有反馈配置")
     }
     SdkExit()
     {
@@ -134,7 +134,7 @@ class PlatformSdkWindows extends PlatformSdkBase_1.PlatformSdkBase
     {
         var e;
         o = ModelManager_1.ModelManager.LoginServerModel.GetLoginServersByClientRegion();
-        o ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "serverId"), Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, o[0].id), (e = new KuroSdkData_1.InitializePostWebViewParam).language = LanguageSystem_1.LanguageSystem.PackageLanguage; e.cdn = [`${PublicUtil_1.PublicUtil.GetNoticeBaseUrl()}/gamenotice/${PublicUtil_1.PublicUtil.GetGameId()}/`]; e.serverId = void 0 === o[0].id ? "1013" : o[0].id; o = Json_1.Json.Stringify(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "初始化公告", ["json", o]), ue_1.KuroSDKManager.KuroSDKEvent(10, o)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "没有登录服务器信息")
+        o ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "serverId"), Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, o[0].id), (e = new KuroSdkData_1.InitializePostWebViewParam).language = LanguageSystem_1.LanguageSystem.PackageLanguage; e.cdn = [`${PublicUtil_1.PublicUtil.GetNoticeBaseUrl()}/gamenotice/${PublicUtil_1.PublicUtil.GetGameId()}/`]; e.serverId = void 0 === o[0].id ? "1013" : o[0].id; o = Json_1.Json.Stringify(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "初始化公告", ["json", o]), ue_1.KuroSDKManager.KuroSDKEvent(10, o)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "没有登录服务器信息")
     }
     GetChannelId()
     {
@@ -161,12 +161,12 @@ class PlatformSdkWindows extends PlatformSdkBase_1.PlatformSdkBase
         let e = new Array;
         var o;
         r = ue_1.KuroSDKManager.GetSdkParams("game_init_agreement");
-        return ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() || (o = Json_1.Json.Parse(r); e = o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "AgreementData", ["AgreementData", r]), e
+        return ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() || (o = Json_1.Json.Parse(r); e = o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "AgreementData", ["AgreementData", r]), e
     }
     SdkPay(e)
     {
         var o;
-        ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && (o = KuroSdkData_1.KuroSdkControllerTool.GetSdkPayRoleInfo(); o = this.qSe(e, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "WindowsPayment", ["json", o], ["paymentInfo", e]), ue_1.KuroSDKManager.KuroSDKEvent(8, o))
+        ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && (o = KuroSdkData_1.KuroSdkControllerTool.GetSdkPayRoleInfo(); o = this.qSe(e, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "WindowsPayment", ["json", o], ["paymentInfo", e]), ue_1.KuroSDKManager.KuroSDKEvent(8, o))
     }
     qSe(e, o)
     {
@@ -190,29 +190,29 @@ class PlatformSdkWindows extends PlatformSdkBase_1.PlatformSdkBase
         var o = ModelManager_1.ModelManager.LoginModel;
         r = new KuroSdkData_1.OpenCustomerServiceParamWindows;
         o = (r.islogin = o.IsSdkLoggedIn(); r.from = e; r.roleId = this.GetCustomServerRoleId(); r.extendsInfo = this.GetCustomServerExtendsInfo(), Json_1.Json.Stringify(r));
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "WindowsCustomerService", ["json", o]), ue_1.KuroSDKManager.OpenCustomerService(o)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "WindowsCustomerService", ["json", o]), ue_1.KuroSDKManager.OpenCustomerService(o)
     }
     SdkSelectRole()
     {
         var e;
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "上报选择角色"), ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && (e = this.ZSe(), ue_1.KuroSDKManager.KuroSDKEvent(2, e))
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "上报选择角色"), ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && (e = this.ZSe(), ue_1.KuroSDKManager.KuroSDKEvent(2, e))
     }
     SdkCreateRole()
     {
         var e;
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "上报创建新角色"), ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && (e = this.tye(), ue_1.KuroSDKManager.KuroSDKEvent(3, e))
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "上报创建新角色"), ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && (e = this.tye(), ue_1.KuroSDKManager.KuroSDKEvent(3, e))
     }
     SdkLevelUpRole()
     {
         var e;
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "上报角色升级"), ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && (e = this.ZSe(), ue_1.KuroSDKManager.KuroSDKEvent(4, e))
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "上报角色升级"), ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && (e = this.ZSe(), ue_1.KuroSDKManager.KuroSDKEvent(4, e))
     }
     tye()
     {
         var e = ModelManager_1.ModelManager.LoginModel;
         o = new KuroSdkData_1.RoleInfoWindows;
         e = (o.roleId = this.GetRoleId(); o.roleName = e.GetPlayerName() ? e.GetPlayerName() : ""; o.serverId = e.GetServerId() ? e.GetServerId() : ""; o.serverName = e.GetServerName() ? e.GetServerName() : ""; o.roleLevel = "1"; o.vipLevel = "0"; o.partyName = " "; o.roleCreateTime = e.GetCreatePlayerTime() ? e.GetCreatePlayerTime() : ""; o.setBalanceLevelOne = "0"; o.setBalanceLevelTwo = "0"; o.setSumPay = "0", Json_1.Json.Stringify(o) ?? "");
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "SdkGetRoleInfo", ["data", e]), e
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "SdkGetRoleInfo", ["data", e]), e
     }
     ZSe()
     {
@@ -220,7 +220,7 @@ class PlatformSdkWindows extends PlatformSdkBase_1.PlatformSdkBase
         o = ModelManager_1.ModelManager.LoginModel;
         r = new KuroSdkData_1.RoleInfoWindows;
         o = (r.roleId = this.GetRoleId(); r.roleName = e.GetPlayerName() ? e.GetPlayerName() : ""; r.serverId = o.GetServerId() ? o.GetServerId() : ""; r.serverName = o.GetServerName() ? o.GetServerName() : ""; r.roleLevel = e.GetPlayerLevel() ? e.GetPlayerLevel().toString() : "1"; r.vipLevel = "0"; r.partyName = " "; r.roleCreateTime = ""; r.setBalanceLevelOne = e.GetPlayerCashCoin(); r.setBalanceLevelTwo = "0"; r.setSumPay = "0", Json_1.Json.Stringify(r) ?? "");
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "SdkGetRoleInfo", ["data", o]), o
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "SdkGetRoleInfo", ["data", o]), o
     }
     SetFont()
     {
@@ -228,12 +228,12 @@ class PlatformSdkWindows extends PlatformSdkBase_1.PlatformSdkBase
         o = ModelManager_1.ModelManager.KuroSdkModel.GetCurrentFontName();
         o = (e.name = o, ModelManager_1.ModelManager.KuroSdkModel.GetDeviceFontAsset());
         o = (e.path = UE.BlueprintPathsLibrary.RootDir() + "Client/Binaries/Win64/ThirdParty/KrPcSdk_Mainland/" + o, Json_1.Json.Stringify(e) ?? "");
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "SetFont", ["data", o]), ue_1.KuroSDKManager.SetFont(o)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "SetFont", ["data", o]), ue_1.KuroSDKManager.SetFont(o)
     }
     OnPaymentCallBack(e, o, r)
     {
         let t = !1;
-        0 === Json_1.Json.Parse(o)?.error && (t = !0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("KuroSdk", 27, "OnPaymentCallBack Windows Success"), r(t, o)
+        0 === Json_1.Json.Parse(o)?.error && (t = !0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("KuroSdk", 28, "OnPaymentCallBack Windows Success"), r(t, o)
     }
 }
 exports.PlatformSdkWindows = PlatformSdkWindows;

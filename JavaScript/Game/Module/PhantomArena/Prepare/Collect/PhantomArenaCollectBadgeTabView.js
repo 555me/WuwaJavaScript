@@ -72,7 +72,7 @@ class PhantomArenaCollectBadgeTabView extends UiTabViewBase_1.UiTabViewBase
             this.Gpo && this.gtu !== e && this.Gpo.SetDeselect();
             this.gtu = e;
             this.Gpo = t;
-            this.Gpo.SetSelect(this.gtu), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomArena", 75, "当前选中徽章，" + e);
+            this.Gpo.SetSelect(this.gtu), Log_1.Log.CheckDebug() && Log_1.Log.Debug("PhantomArena", 76, "当前选中徽章，" + e);
             this.nOe()
         };
         this.stu = (e, t) => !0

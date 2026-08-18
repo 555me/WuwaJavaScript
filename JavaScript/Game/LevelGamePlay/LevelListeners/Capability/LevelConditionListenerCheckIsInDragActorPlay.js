@@ -12,18 +12,18 @@ class LevelConditionListenerCheckIsInDragActorPlay extends LevelListenerBase_1.L
     constructor()
     {
         super(...arguments);
-        this.Ssv = e =>
+        this.Vav = e =>
         {
             this.Callback?.()
         }
     }
     OnListen(e, t, n)
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DragActorPlayActivationChanged; this.Ssv)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DragActorPlayActivationChanged; this.Vav)
     }
     OnUnListen()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DragActorPlayActivationChanged; this.Ssv)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DragActorPlayActivationChanged; this.Vav)
     }
 }
 exports.LevelConditionListenerCheckIsInDragActorPlay = LevelConditionListenerCheckIsInDragActorPlay;

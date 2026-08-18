@@ -24,8 +24,8 @@ class UiViewContainer
         {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OpenView, i.Info.Name; i.GetViewId()), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiViewContainer", 16, "OpenViewImplement 界面Start", ["ViewName", i.Info?.Name]), await i.StartAsync();
             let e = !0;
-            i.ClosePromise || i.IsDestroy ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiViewContainer", 37, "[OpenViewImplement] 界面打开中断显示,界面已开始关闭流程", ["ViewName", i.Info.Name], ["Id";
-i.GetViewId()]); e = !1) : i.Parent && i.Parent.GetClosePromiseImplement() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiViewContainer", 37, "[OpenViewImplement] 界面打开中断显示,父界面已开始关闭流程", ["ViewName", i.Info.Name], ["Id";
+            i.ClosePromise || i.IsDestroy ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiViewContainer", 38, "[OpenViewImplement] 界面打开中断显示,界面已开始关闭流程", ["ViewName", i.Info.Name], ["Id";
+i.GetViewId()]); e = !1) : i.Parent && i.Parent.GetClosePromiseImplement() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiViewContainer", 38, "[OpenViewImplement] 界面打开中断显示,父界面已开始关闭流程", ["ViewName", i.Info.Name], ["Id";
 i.GetViewId()]); e = !1), e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiViewContainer", 16, "OpenViewImplement 界面Show", ["ViewName", i.Info?.Name]), await i.ShowAsync());
             this.IsIgnoreOpenViewMask(i) || this.OpenViewMask.SetMask(i.MaskTag, !1), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiViewContainer", 16, "OpenViewImplement 界面打开完成", ["ViewName", i.Info?.Name], ["path", i.Info.UiPath])
         }

@@ -108,6 +108,14 @@ class PlayerHeadRe
     {
         return this.reddotdisablerule()
     }
+    get SpineAtlasPath()
+    {
+        return this.spineatlaspath()
+    }
+    get SpineDataPath()
+    {
+        return this.spinedatapath()
+    }
     __init(t, i)
     {
         return this.z7 = t;
@@ -265,6 +273,18 @@ class PlayerHeadRe
     {
         var t = this.J7.__offset(this.z7, 50);
         return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    spineatlaspath(t)
+    {
+        var i = this.J7.__offset(this.z7, 52);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    spinedatapath(t)
+    {
+        var i = this.J7.__offset(this.z7, 54);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
 }
 exports.PlayerHeadRe = PlayerHeadRe;

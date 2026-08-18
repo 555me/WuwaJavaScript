@@ -4,13 +4,16 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.MotorcycleMusicPlayerModel = void 0;
-const ModelBase_1 = require("../../../../Core/Framework/ModelBase");
+const Log_1 = require("../../../../Core/Common/Log");
+ModelBase_1 = require("../../../../Core/Framework/ModelBase");
 LocalStorage_1 = require("../../../Common/LocalStorage");
 LocalStorageDefine_1 = require("../../../Common/LocalStorageDefine");
+TimeUtil_1 = require("../../../Common/TimeUtil");
 ConfigManager_1 = require("../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../Manager/ModelManager");
 VisibleStateUtil_1 = require("../../BattleUi/VisibleStateUtil");
+MotorcycleMusicPlayerDefine_1 = require("./MotorcycleMusicPlayerDefine");
 class MotorcycleMusicPlayerModel extends ModelBase_1.ModelBase
 {
     constructor()
@@ -27,6 +30,8 @@ class MotorcycleMusicPlayerModel extends ModelBase_1.ModelBase
         this.CurrentPlayMusicTotalTime = 0;
         this.jDm = [];
         this.cSf = new Map;
+        this.GAv = new Map;
+        this.qAv = new Map;
         this.vW = 0;
         this.qo1 = 0
     }
@@ -136,6 +141,16 @@ class MotorcycleMusicPlayerModel extends ModelBase_1.ModelBase
     {
         return this.FDm
     }
+    GetDefaultMusicId()
+    {
+        var e = this.GetUnlockMusicByAlbum(MotorcycleMusicPlayerDefine_1.DEFAULT_ALBUM_ID);
+        return 0 < e.length ? e[0].Id : -1
+    }
+    SwitchToDefaultAlbumWithoutPlay()
+    {
+        var e = this.GetDefaultMusicId(); -
+        1 === e ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Motor", 112, "致新世界专辑无可用曲目，切换保底专辑失败", ["DEFAULT_ALBUM_ID", MotorcycleMusicPlayerDefine_1.DEFAULT_ALBUM_ID]) : (this.SetCurPlayMusic(MotorcycleMusicPlayerDefine_1.DEFAULT_ALBUM_ID, e); this.SetIsPause(!0); this.ClearPrevMusicId())
+    }
     GetIsPause()
     {
         return this.X2n
@@ -178,6 +193,82 @@ class MotorcycleMusicPlayerModel extends ModelBase_1.ModelBase
     ClearAlbum2MusicCache()
     {
         this.cSf.clear()
+    }
+    SetAlbumTimeInfoMaps(e, t)
+    {
+        this.GAv.clear();
+        this.qAv.clear(), e.forEach((e, t) => this.GAv.set(t, e)), t.forEach((e, t) => this.qAv.set(t, e))
+    }
+    ClearAlbumTimeInfos()
+    {
+        this.GAv.clear();
+        this.qAv.clear()
+    }
+    IsTimeLimitAlbum(e)
+    {
+        e = this.GAv.get(e);
+        return !(!e || 0 === e.BeginTime && 0 === e.EndTime)
+    }
+    ShouldFallbackForExpired(e)
+    {
+        return -1 !== e && 3 === this.tYv(e).State
+    }
+    tYv(e)
+    {
+        let t = 0;
+        var i;
+        e = this.GAv.get(e);
+        return e ? 0 === e.BeginTime && 0 === e.EndTime ?
+        {
+            State: t = 0,
+            Info: e,
+            NowSec: 0
+        } : (i = Math.floor(TimeUtil_1.TimeUtil.GetServerTime()), 0 !== e.BeginTime && i < e.BeginTime ?
+        {
+            State: t = 1,
+            Info: e,
+            NowSec: i
+        } : 0 !== e.EndTime && i >= e.EndTime ?
+        {
+            State: t = 3,
+            Info: e,
+            NowSec: i
+        } :
+        {
+            State: t = 2,
+            Info: e,
+            NowSec: i
+        }) :
+        {
+            State: t = 3,
+            Info: void 0,
+            NowSec: 0
+        }
+    }
+    IsAlbumInTimeRange(e)
+    {
+        var t = this.tYv(e).State;
+        return 3 === t && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Motor", 112, "专辑已过期(服务器未下发)，不显示", ["albumId", e]);
+        0 === t || 2 === t
+    }
+    IsTimeLimitMusic(e)
+    {
+        e = this.qAv.get(e);
+        return !!e && (0 !== e.BeginTime || 0 !== e.EndTime)
+    }
+    GetAlbumTimeInfo(e)
+    {
+        return this.GAv.get(e)
+    }
+    GetAlbumTimeLimitRemainText(e)
+    {
+        var t,
+        {
+            State: e,
+            Info: i,
+            NowSec: r
+        } = this.tYv(e);
+        return 2 === e && i ? (t = i.EndTime - r, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Motor", 112, "专辑信息：", ["albumId", i.AlbumId], ["beginTime", i.BeginTime], ["endTime", i.EndTime], ["nowSec", r], ["remainSec", t]), TimeUtil_1.TimeUtil.GetRemainTimeDataFormat8(t)) : (1 === e && i && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Motor", 112, "限时专辑还未开始，不显示", ["albumId", i.AlbumId], ["beginTime", i.BeginTime], ["nowSec", r]), "")
     }
 }
 exports.MotorcycleMusicPlayerModel = MotorcycleMusicPlayerModel;

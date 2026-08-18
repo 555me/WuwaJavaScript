@@ -3,8 +3,7 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-Log_1 = require("../../Core/Common/Log");
+const Log_1 = require("../../Core/Common/Log");
 Rotator_1 = require("../../Core/Utils/Math/Rotator");
 Vector_1 = require("../../Core/Utils/Math/Vector");
 MathUtils_1 = require("../../Core/Utils/MathUtils");
@@ -13,6 +12,7 @@ TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 ModelManager_1 = require("../Manager/ModelManager");
 CharacterNameDefines_1 = require("../NewWorld/Character/Common/CharacterNameDefines");
 AnimationUtils_1 = require("../Utils/AnimationUtils");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
 MAX_ANIM_TIME = 9999;
 ATTACH_SOCKET_NAME = CharacterNameDefines_1.CharacterNameDefines.ROOT;
 class AttachParams
@@ -60,7 +60,7 @@ class AttachParams
 AttachParams.dHo = Vector_1.Vector.Create();
 AttachParams.Tz = Vector_1.Vector.Create();
 AttachParams.fHo = Vector_1.Vector.Create();
-class TsAnimNotifyStateAttach extends UE.KuroAnimNotifyState
+class TsAnimNotifyStateAttach extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -70,7 +70,9 @@ class TsAnimNotifyStateAttach extends UE.KuroAnimNotifyState
         this.AttachSocketOffset = void 0
     }
     Constructor()
-    {}
+    {
+        super.Constructor()
+    }
     K2_NotifyBegin(t, i, a)
     {
         t = t.GetOwner();
@@ -90,9 +92,9 @@ class TsAnimNotifyStateAttach extends UE.KuroAnimNotifyState
         s = s.GetComponent(77);
         if (!s?.Valid) return !1;
         this.AttachSocketName = this.GetAttachSocketName();
-        var c;
+        var n;
         s = s.GetPartByCombineBoneName(this.AttachSocketName.toString());
-        return s ? ((c = new AttachParams).Initialize(e; this.GetAttachTargetLocation(h), a), TsAnimNotifyStateAttach.Initialize(), TsAnimNotifyStateAttach.CacheMap.set(t, c), o.StartAttachToTarget(r; this.AttachSocketName; this.AttachSocketOffset, s.Index; this.GameplayTag), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 57, "部位表中不存在合体部位配置", ["this.AttachSocketName";
+        return s ? ((n = new AttachParams).Initialize(e; this.GetAttachTargetLocation(h), a), TsAnimNotifyStateAttach.Initialize(), TsAnimNotifyStateAttach.CacheMap.set(t, n), o.StartAttachToTarget(r; this.AttachSocketName; this.AttachSocketOffset, s.Index; this.GameplayTag), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 58, "部位表中不存在合体部位配置", ["this.AttachSocketName";
 this.AttachSocketName]), !1)
     }
     K2_NotifyTick(t, i, a)

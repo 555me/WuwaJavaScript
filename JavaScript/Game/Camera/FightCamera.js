@@ -15,7 +15,7 @@ class FightCamera extends Entity_1.Entity
     constructor()
     {
         super(...arguments);
-        this.xL0 = void 0;
+        this.cw0 = void 0;
         this.Zhe = void 0;
         this.ele = void 0
     }
@@ -25,7 +25,7 @@ class FightCamera extends Entity_1.Entity
     }
     get CameraModel()
     {
-        return this.xL0
+        return this.cw0
     }
     get LogicComponent()
     {
@@ -37,7 +37,7 @@ class FightCamera extends Entity_1.Entity
     }
     OnCreate(t)
     {
-        return t ? (this.xL0 = t, !!this.AddComponent(FightCameraLogicComponent_1.FightCameraLogicComponent, 0, t) && !!this.AddComponent(FightCameraDisplayComponent_1.FightCameraDisplayComponent, 0, t) && (this.RegisterToGameBudgetController(void 0), !0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "Invalid CameraModelInstance on Create FightCamera"), !1)
+        return t ? (this.cw0 = t, !!this.AddComponent(FightCameraLogicComponent_1.FightCameraLogicComponent, 0, t) && !!this.AddComponent(FightCameraDisplayComponent_1.FightCameraDisplayComponent, 0, t) && (this.RegisterToGameBudgetController(void 0), !0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "Invalid CameraModelInstance on Create FightCamera"), !1)
     }
     OnStart()
     {
@@ -46,7 +46,7 @@ class FightCamera extends Entity_1.Entity
     }
     OnClear()
     {
-        return this.xL0 = void 0;
+        return this.cw0 = void 0;
         this.Zhe = void 0, !(this.ele = void 0)
     }
     Tick(t)

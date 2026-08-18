@@ -17,7 +17,7 @@ class MotorcycleControlPanel extends MotorcycleControlPanelBase_1.MotorcycleCont
     {
         super(...arguments);
         this.dJs = [];
-        this.MYp = !1;
+        this.RYp = !1;
         this.ZMp = !1;
         this.Yef = () =>
         {
@@ -41,7 +41,7 @@ class MotorcycleControlPanel extends MotorcycleControlPanelBase_1.MotorcycleCont
         };
         this.eEp = (e, t) =>
         {
-            -1330336472 === e && (this.MYp = t; this.odg(1))
+            -1330336472 === e && (this.RYp = t; this.odg(1))
         };
         this.tEp = (e, t) =>
         {
@@ -132,7 +132,7 @@ this.GetItem(3).GetOwner()];
     adg(e, t)
     {
         let i = !0;
-        i = !!ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsShowBulletJumpLeftClick && !(1 === e && this.MYp || 6 === e && this.ZMp) && (ModelManager_1.ModelManager.SkillButtonUiModel.GetSkillButtonDataByButton(e)?.IsEnable() ?? !1);
+        i = !!ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.IsShowBulletJumpLeftClick && !(1 === e && this.RYp || 6 === e && this.ZMp) && (ModelManager_1.ModelManager.SkillButtonUiModel.GetSkillButtonDataByButton(e)?.IsEnable() ?? !1);
         this.dJs[t].SetActive(i)
     }
 }

@@ -17,9 +17,11 @@ class ManipulateInteractModel extends ModelBase_1.ModelBase
         this.bal = -1;
         this.$0l = -1;
         this.InRangePoints = new Set;
+        this.ShootSwordInRangePoints = new Set;
         this.sHr = (e, t) =>
         {
-            e ? this.InRangePoints.add(t) : this.InRangePoints.delete(t)
+            var n = t.IsShootSwordInteractPoint ? this.ShootSwordInRangePoints : this.InRangePoints;
+            e ? n.add(t) : n.delete(t)
         }
     }
     get StatueInteractCheckAngle()

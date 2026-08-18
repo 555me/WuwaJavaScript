@@ -69,7 +69,7 @@ this.Nho]]
     }
     async OnBeforeStartAsync()
     {
-        this.lf0();
+        this.ff0();
         this.ElementPanel = new ElementPanel_1.ElementPanel;
         this.TokenDetailPage = new RogueInfoViewTokenDetail_1.RogueInfoViewTokenDetail;
         this.OverviewPage = new RogueInfoOverview_1.RogueInfoOverview;
@@ -88,11 +88,11 @@ this.Nho]]
         this.TokenDetailPage.SetViewModel(this.HLn);
         this.who.Refresh(this.HLn.SpecialEntryList);
         var e = this.HLn.DefaultPage;
-        i = this.CT0(e);
+        i = this.QT0(e);
         this.GetExtendToggle(i).SetToggleState(1, !1);
         this.ChangePage(e)
     }
-    CT0(e)
+    QT0(e)
     {
         switch (e)
         {
@@ -113,7 +113,7 @@ this.Nho]]
         this.TokenDetailPage.Update(this.HLn.BuffEntryList);
         0 === e ? (this.GetItem(8).SetUIActive(!1); this.OverviewPage.UiViewSequence.PlaySequence("Start")) : 1 === e ? (this.TokenDetailPage.UiViewSequence.PlaySequence("Start"); e = this.HLn.IsBuffEntryEmpty(); this.GetItem(8).SetUIActive(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), "RogueNoTokenTips"), e || this.TokenDetailPage.SelectFirstGrid()) : (this.who.UiViewSequence.PlaySequence("Start"); this.GetItem(8).SetUIActive(this.HLn.IsSpecialEntryEmpty()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), "RogueNoSpecialTips"))
     }
-    lf0()
+    ff0()
     {
         var e = this.OpenParam;
         e && (this.HLn = e)

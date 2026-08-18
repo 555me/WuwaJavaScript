@@ -20,7 +20,7 @@ class FlowActionServerAction extends FlowActionBase_1.FlowActionBase
         this.Context = o;
         this.ActionInfo = t;
         this.X$i = e;
-        this.Context.IsServerNotify ? (o.IsBackground ? this.OnBackgroundExecute() : this.OnExecute(); this.X$i && this.FinishExecute(!0)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "非服务器触发的剧情无法使用服务器行为！"); this.FinishExecute(!0))
+        this.Context.IsServerNotify ? (o.IsBackground ? this.OnBackgroundExecute() : this.OnExecute(); this.X$i && this.FinishExecute(!0)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "非服务器触发的剧情无法使用服务器行为！"); this.FinishExecute(!0))
     }
     OnExecute()
     {
@@ -30,14 +30,14 @@ class FlowActionServerAction extends FlowActionBase_1.FlowActionBase
     {
         this.OnExecute()
     }
-    RequestServerAction(t = !1)
+    RequestServerAction(o = !1, e)
     {
-        var o = this.Context?.FlowIncId;
-        e = this.ActionInfo?.ActionId;
-        o && e ? FlowNetworks_1.FlowNetworks.RequestAction(o, e, () =>
+        var t = this.Context?.FlowIncId;
+        s = this.ActionInfo?.ActionId;
+        t && s ? FlowNetworks_1.FlowNetworks.RequestAction(t, s; t =>
         {
-            t && this.FinishExecute(!0)
-        }) : Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 79, "服务器行为请求参数异常！", ["Context";
+            e?.(t), o && this.FinishExecute(!0)
+        }) : Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 80, "服务器行为请求参数异常！", ["Context";
 this.Context], ["ActionInfo";
 this.ActionInfo])
     }

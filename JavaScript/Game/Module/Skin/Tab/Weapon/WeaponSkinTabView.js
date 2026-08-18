@@ -36,7 +36,6 @@ class WeaponSkinTabView extends UiTabViewBase_1.UiTabViewBase
         this.ObtainLayout = void 0;
         this.N2i = void 0;
         this.O2i = void 0;
-        this.dmo = void 0;
         this.S6_ = !0;
         this.ojm = e =>
         {
@@ -175,13 +174,13 @@ this.WeaponConfirmClick]]
     RecoverySceneRoleActor()
     {
         this.yil.GetIsInShowWeapon() && this.L9m.SetModelState(0);
-        this.dmo.Model?.CheckGetComponent(19)?.Refresh()
+        this.L9m.TsUiSceneRoleActor?.Model?.CheckGetComponent(19)?.Refresh()
     }
     RecoverySceneRoleActorBySkin(e, i)
     {
         this.yil.GetIsInShowWeapon() && this.L9m.SetModelState(0);
         e = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(e);
-        this.dmo.Model?.CheckGetComponent(19)?.SetWeaponByWeaponData(e, i)
+        this.L9m.TsUiSceneRoleActor?.Model?.CheckGetComponent(19)?.SetWeaponByWeaponData(e, i)
     }
     SelectedGrid(e)
     {
@@ -219,7 +218,7 @@ this.WeaponConfirmClick]]
     }
     SwitchRoleWeaponShow(e)
     {
-        e === WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID ? this.dmo.Model?.CheckGetComponent(19)?.Refresh() : (e = ConfigManager_1.ConfigManager.SkinConfig.GetWeaponSkinConfig(e); this.dmo.Model?.CheckGetComponent(19)?.ReplaceWeaponModel(e.Models));
+        e === WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID ? this.L9m.TsUiSceneRoleActor?.Model?.CheckGetComponent(19)?.Refresh() : (e = ConfigManager_1.ConfigManager.SkinConfig.GetWeaponSkinConfig(e); this.L9m.TsUiSceneRoleActor?.Model?.CheckGetComponent(19)?.ReplaceWeaponModel(e.Models));
         this.L9m.SetModelState(0);
         this.LKt();
         e = UiCameraHandleData_1.UiCameraHandleData.NewByView("WeaponSkinTabView");
@@ -251,12 +250,11 @@ this.WeaponConfirmClick]]
     InitWeaponModel(e, i)
     {
         this.kil(e);
-        this.Nil(e);
-        this.dmo = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor()
+        this.Nil(e)
     }
     SwitchWeaponSkinModel(e, i, t)
     {
-        t ? WeaponController_1.WeaponController.SelectedWeaponSkinChange(e, i; this.N2i; this.O2i) : i === WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID ? (t = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(e).GetWeaponConfig(); this.dmo.Model?.CheckGetComponent(19)?.ReplaceWeaponModel(t.Models)) : (e = ConfigManager_1.ConfigManager.SkinConfig.GetWeaponSkinConfig(i); this.dmo.Model?.CheckGetComponent(19)?.ReplaceWeaponModel(e.Models))
+        t ? WeaponController_1.WeaponController.SelectedWeaponSkinChange(e, i; this.N2i; this.O2i) : i === WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID ? (t = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByIncId(e).GetWeaponConfig(); this.L9m.TsUiSceneRoleActor?.Model?.CheckGetComponent(19)?.ReplaceWeaponModel(t.Models)) : (e = ConfigManager_1.ConfigManager.SkinConfig.GetWeaponSkinConfig(i); this.L9m.TsUiSceneRoleActor?.Model?.CheckGetComponent(19)?.ReplaceWeaponModel(e.Models))
     }
     ShowEquipTips()
     {

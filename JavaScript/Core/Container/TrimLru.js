@@ -124,6 +124,11 @@ class TrimLru
         var t;
         this.i7 && (t = this.i7; this.C7(t); t.Count = 0; this._7.delete(t.Key))
     }
+    Remove(t)
+    {
+        var i = this._7.get(t);
+        return !!i && (this.C7(i); this._7.delete(t), !0)
+    }
 }
 exports.TrimLru = TrimLru;
 //# sourceMappingURL=TrimLru.js.map

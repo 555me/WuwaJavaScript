@@ -57,7 +57,8 @@ class CommonInteractOption
         this.Offset = void 0;
         this.ConfirmBox = void 0;
         this.OptionLockTypeList = void 0;
-        this.LongPressInteractConfig = void 0
+        this.LongPressInteractConfig = void 0;
+        this.KeepInRecall = !1
     }
     get Disabled()
     {
@@ -84,7 +85,8 @@ class CommonInteractOption
         this.Offset = Vector_1.Vector.Create(o.InteractPointOffset?.X ?? 0, o.InteractPointOffset?.Y ?? 0, o.InteractPointOffset?.Z ?? 0);
         this.ConditionCheck = !1;
         this.OptionLockTypeList = o.OptionLockTypeList;
-        this.LongPressInteractConfig = o.LongPressInteractConfig, o.UniquenessTest ? (this.IsUniqueness = !0; this.UniequenessType = o.UniquenessTest) : this.IsUniqueness = !1
+        this.LongPressInteractConfig = o.LongPressInteractConfig;
+        this.KeepInRecall = o.KeepInRecall ?? !1, o.UniquenessTest ? (this.IsUniqueness = !0; this.UniequenessType = o.UniquenessTest) : this.IsUniqueness = !1
     }
     Dispose()
     {

@@ -110,7 +110,7 @@ class FishingQteRingInfo
     }
     AddQteArea(e, t, s)
     {
-        this.ft_.set(e, new ContinuousRingArea(e, t, s; this.ArrowDirection)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneGameplay", 37, "[FishingQte] AddQteArea", ["Index", e], ["Start", t], ["End", s])
+        this.ft_.set(e, new ContinuousRingArea(e, t, s; this.ArrowDirection)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneGameplay", 38, "[FishingQte] AddQteArea", ["Index", e], ["Start", t], ["End", s])
     }
     RemoveQteArea(e)
     {
@@ -126,7 +126,7 @@ class FishingQteRingInfo
     }
     AddPerfectArea(e, t, s)
     {
-        this.Mbl.set(e, new ContinuousRingArea(e, t, s; this.ArrowDirection)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneGameplay", 37, "[FishingQte] AddPerfectArea", ["Index", e], ["Start", t], ["End", s])
+        this.Mbl.set(e, new ContinuousRingArea(e, t, s; this.ArrowDirection)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneGameplay", 38, "[FishingQte] AddPerfectArea", ["Index", e], ["Start", t], ["End", s])
     }
     RemovePerfectArea(e)
     {

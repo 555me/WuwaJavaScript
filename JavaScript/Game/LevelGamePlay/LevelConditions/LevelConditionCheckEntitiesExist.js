@@ -14,10 +14,10 @@ class LevelConditionCheckEntitiesExist extends LevelGeneralBase_1.LevelCondition
     CheckNew(e, n, ...t)
     {
         var i = e;
-        if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 79, "[CheckEntitiesExist] conditionInfo为空"), !1;
+        if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 80, "[CheckEntitiesExist] conditionInfo为空"), !1;
         var r;
         e = t[0];
-        o = this.YEv(e);
+        o = this.OBv(e);
         let a = !0;
         for (const l of i.EntityIds)
         {
@@ -36,7 +36,7 @@ class LevelConditionCheckEntitiesExist extends LevelGeneralBase_1.LevelCondition
         }
         return a
     }
-    YEv(e)
+    OBv(e)
     {
         if (e)
         {

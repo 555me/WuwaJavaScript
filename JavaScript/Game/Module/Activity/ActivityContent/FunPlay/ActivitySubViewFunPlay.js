@@ -23,7 +23,7 @@ class ActivitySubViewFunPlay extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIItem]]
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UITexture]]
     }
     async OnBeforeStartAsync()
     {
@@ -32,7 +32,8 @@ class ActivitySubViewFunPlay extends ActivitySubViewBase_1.ActivitySubViewBase
         this.CommonInfoPanel.SetClickFunc(this.tWt);
         var i = this.GetItem(0).GetOwner();
         await this.CommonInfoPanel.CreateThenShowByActorAsync(i);
-        this.CommonInfoPanel.SetBtnText("PrefabTextItem_708485707_Text")
+        this.CommonInfoPanel.SetBtnText("PrefabTextItem_708485707_Text");
+        this.SetTextureByPath(this.ActivityBaseData.BgTexturePath; this.GetTexture(1))
     }
     OnRefreshView()
     {

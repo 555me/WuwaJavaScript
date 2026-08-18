@@ -21,7 +21,7 @@ class ImmutableMap extends Map
     }
     ZYa(e)
     {
-        Log_1.Log.CheckError() && Log_1.Log.Error("Core", 62, "ImmutableMap 不允许修改", ["函数名", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Core", 63, "ImmutableMap 不允许修改", ["函数名", e])
     }
 }
 exports.ImmutableMap = ImmutableMap;

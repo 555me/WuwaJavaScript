@@ -26,7 +26,7 @@ class HonamiStoryQuestItem extends UiPanelBase_1.UiPanelBase
         this.sam = () =>
         {
             var e = new HonamiStoryQuestItemChildItem_1.HonamiStoryQuestItemChildItem;
-            return this.Z6c ? e.BindOnClickTask(this.Z6c) : Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryQuestItem do not have callback");
+            return this.Z6c ? e.BindOnClickTask(this.Z6c) : Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 79, "HonamiStoryQuestItem do not have callback");
             this.a1m.push(e), e
         }
     }

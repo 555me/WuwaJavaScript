@@ -67,7 +67,7 @@ let FloroRanchUiCardComponent = class FloroRanchUiCardComponent extends FloroRan
     }
     GetUiItem()
     {
-        return this.wpu || Log_1.Log.CheckWarn() && Log_1.Log.Warn("FloroRanchGamePlay", 78, "FloroRanchUiCardComponent GetUiItem 实体不存在", ["entityId";
+        return this.wpu || Log_1.Log.CheckWarn() && Log_1.Log.Warn("FloroRanchGamePlay", 79, "FloroRanchUiCardComponent GetUiItem 实体不存在", ["entityId";
 this.OwnerEntity.EntityId]);
         this.wpu
     }

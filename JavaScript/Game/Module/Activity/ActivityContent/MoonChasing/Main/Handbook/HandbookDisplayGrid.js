@@ -22,7 +22,7 @@ class HandbookDisplayGrid extends GridProxyAbstract_1.GridProxyAbstract
         this.Lxt = () =>
         {
             var i;
-            this.NIa.IsUnlock ? this.MCt <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("MoonChasing", 58, "HandbookDisplayGrid 无效markId") : (i = {
+            this.NIa.IsUnlock ? this.MCt <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("MoonChasing", 59, "HandbookDisplayGrid 无效markId") : (i = {
                 MarkId: this.MCt,
                 MarkType: 0
             }, WorldMapController_1.WorldMapController.OpenView(2, !1, i)) : UiManager_1.UiManager.IsViewOpen("MoonChasingMainView") ? MoonChasingController_1.MoonChasingController.OpenBuildingTipsInfoView(this.NIa.Id) : ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Moonfiesta_BuildingUnlock")

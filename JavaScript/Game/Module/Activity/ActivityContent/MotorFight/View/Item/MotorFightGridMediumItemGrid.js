@@ -19,7 +19,7 @@ class MotorFightGridMediumItemGrid extends MediumItemGrid_1.MediumItemGrid
         {
             this.Data.ReadItemRedDot();
             this.SetNewVisible(!1);
-            this.OnClickCallBack(this.Data), Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorFightActivity", 71, "摩托战斗藏品界面点击了物品", ["itemId";
+            this.OnClickCallBack(this.Data), Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorFightActivity", 72, "摩托战斗藏品界面点击了物品", ["itemId";
 this.Data.Id])
         }
     }

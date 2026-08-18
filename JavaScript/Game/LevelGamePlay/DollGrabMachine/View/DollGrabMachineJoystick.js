@@ -42,7 +42,7 @@ class DollGrabMachineJoystick extends UiPanelBase_1.UiPanelBase
         this.tut = !1;
         this.aut = 0;
         this.DTa = !1;
-        this.AX0 = void 0;
+        this.vY0 = void 0;
         this.cut = t =>
         {
             this.JoystickTouchId = t.pointerID;
@@ -51,7 +51,7 @@ class DollGrabMachineJoystick extends UiPanelBase_1.UiPanelBase
             this.Y_t.Y = t.Y;
             this.tut = !0;
             this.eut = !0;
-            this.DTa && (this.RTa(); this.TTa?.SetUIActive(!0)), ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("DollGrabMachine", 93, "JoystickPress", ["";
+            this.DTa && (this.RTa(); this.TTa?.SetUIActive(!0)), ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("DollGrabMachine", 94, "JoystickPress", ["";
 this.JoystickTouchId], ["";
 this.Y_t]);
             this.Y_t.IsZero() || this._ut(this.Y_t)
@@ -67,7 +67,7 @@ this.Y_t]);
     }
     RegisterOnAxisInput(t)
     {
-        this.AX0 = t
+        this.vY0 = t
     }
     OnBeforeShow()
     {
@@ -125,8 +125,8 @@ this.Y_t]);
     }
     Tick(t)
     {
-        this.JoystickTouchId < 0 || (this.gut(); this.eut ? this.tut && (DollGrabMachineController_1.DollGrabMachineController.IsAllowMoveInput() ? (ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("DollGrabMachine", 93, "手指滑动摇杆", ["Position";
-this.Y_t]); this._ut(this.Y_t)) : (ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("DollGrabMachine", 93, "手指滑动摇杆时不允许输入,摇杆置回原点"); this._ut(this.J_t))) : this.dut())
+        this.JoystickTouchId < 0 || (this.gut(); this.eut ? this.tut && (DollGrabMachineController_1.DollGrabMachineController.IsAllowMoveInput() ? (ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("DollGrabMachine", 94, "手指滑动摇杆", ["Position";
+this.Y_t]); this._ut(this.Y_t)) : (ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("DollGrabMachine", 94, "手指滑动摇杆时不允许输入,摇杆置回原点"); this._ut(this.J_t))) : this.dut())
     }
     gut()
     {
@@ -134,8 +134,8 @@ this.Y_t]); this._ut(this.Y_t)) : (ModelManager_1.ModelManager.BattleUiModel.IsO
     }
     lut(t)
     {
-        return !!this.eut && (t.pointerID !== this.JoystickTouchId ? (ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("DollGrabMachine", 93, "JoystickDrag No CurTouchId", ["";
-this.JoystickTouchId]), !1) : (t = t.GetLocalPointInPlane(); this.Y_t.X = t.X; this.Y_t.Y = t.Y; this.RTa(), ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("DollGrabMachine", 93, "JoystickDrag", ["";
+        return !!this.eut && (t.pointerID !== this.JoystickTouchId ? (ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("DollGrabMachine", 94, "JoystickDrag No CurTouchId", ["";
+this.JoystickTouchId]), !1) : (t = t.GetLocalPointInPlane(); this.Y_t.X = t.X; this.Y_t.Y = t.Y; this.RTa(), ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("DollGrabMachine", 94, "JoystickDrag", ["";
 this.JoystickTouchId], ["";
 this.Y_t]), !0))
     }
@@ -169,11 +169,11 @@ this.Y_t]), !0))
             let t = this.$_t.X * JOYSTICK_RADIU;
             i = this.$_t.Y * JOYSTICK_RADIU;
             return h < JOYSTICK_RADIU_SQUARED && (t = s.X; i = s.Y), t += this.J_t.X, i += this.J_t.Y;
-            this.Q_t.Set(t, i), 0 < this.$_t.Y ? this.Z_t.Yaw = Math.atan(-this.$_t.X / this.$_t.Y) * MathCommon_1.MathCommon.RadToDeg : this.$_t.Y < 0 ? this.Z_t.Yaw = Math.atan(-this.$_t.X / this.$_t.Y) * MathCommon_1.MathCommon.RadToDeg + 180 : 0 < this.$_t.X ? this.Z_t.Yaw = -90 : this.Z_t.Yaw = 90, ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("DollGrabMachine", 93, "设置摇杆偏移", ["targetVector", s], ["normalTargetVector";
+            this.Q_t.Set(t, i), 0 < this.$_t.Y ? this.Z_t.Yaw = Math.atan(-this.$_t.X / this.$_t.Y) * MathCommon_1.MathCommon.RadToDeg : this.$_t.Y < 0 ? this.Z_t.Yaw = Math.atan(-this.$_t.X / this.$_t.Y) * MathCommon_1.MathCommon.RadToDeg + 180 : 0 < this.$_t.X ? this.Z_t.Yaw = -90 : this.Z_t.Yaw = 90, ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("DollGrabMachine", 94, "设置摇杆偏移", ["targetVector", s], ["normalTargetVector";
 this.$_t], ["resultOffsetX", t], ["resultOffsetY", i]);
             this.Z_t.ToUeRotator()
         }
-        ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("DollGrabMachine", 93, "设置摇杆偏移时，方向向量为0，不会设置移动", ["targetVector", s], ["distanceSquared2D", h])
+        ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("DollGrabMachine", 94, "设置摇杆偏移时，方向向量为0，不会设置移动", ["targetVector", s], ["distanceSquared2D", h])
     }
     SetHandleOffset(t)
     {
@@ -182,7 +182,7 @@ this.$_t], ["resultOffsetX", t], ["resultOffsetY", i]);
     }
     SetInputAxis(t, i)
     {
-        !i || t.Equality(Vector_1.Vector.ZeroVectorProxy) ? (this.AX0?.(InputMappingsDefine_1.axisMappings.UiMoveForward, 0); this.AX0?.(InputMappingsDefine_1.axisMappings.UiMoveRight, 0); this.RunBgItem.SetUIActive(!1)) : this.SetNormalInputAxis(t)
+        !i || t.Equality(Vector_1.Vector.ZeroVectorProxy) ? (this.vY0?.(InputMappingsDefine_1.axisMappings.UiMoveForward, 0); this.vY0?.(InputMappingsDefine_1.axisMappings.UiMoveRight, 0); this.RunBgItem.SetUIActive(!1)) : this.SetNormalInputAxis(t)
     }
     SetNormalInputAxis(t)
     {
@@ -190,9 +190,9 @@ this.$_t], ["resultOffsetX", t], ["resultOffsetY", i]);
         this.Q_t.Y = t.Y / JOYSTICK_RADIU, 1 < this.Q_t.SizeSquared() && this.Q_t.Normalize();
         var t = this.Q_t.X;
         i = this.Q_t.Y;
-        this.RunBgItem.SetUIActive(!0), ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("DollGrabMachine", 93, "[CharacterInput]开始进行调用InputController输入逻辑", ["resultX", t], ["resultY", i]);
-        this.AX0?.(InputMappingsDefine_1.axisMappings.UiMoveRight, t);
-        this.AX0?.(InputMappingsDefine_1.axisMappings.UiMoveForward, i)
+        this.RunBgItem.SetUIActive(!0), ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("DollGrabMachine", 94, "[CharacterInput]开始进行调用InputController输入逻辑", ["resultX", t], ["resultY", i]);
+        this.vY0?.(InputMappingsDefine_1.axisMappings.UiMoveRight, t);
+        this.vY0?.(InputMappingsDefine_1.axisMappings.UiMoveForward, i)
     }
 }
 exports.DollGrabMachineJoystick = DollGrabMachineJoystick;

@@ -93,7 +93,7 @@ class TsTaskTerritoryWander extends TsTaskAbortImmediatelyBase_1.default
                     {
                         s = s.Id;
                         s = ControllerHolder_1.ControllerHolder.BlackboardController.GetVectorValueByEntity(s; this.TsRangeCenterKey);
-                        if (!s) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "不存在Blackboard Value", ["Key";
+                        if (!s) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 30, "不存在Blackboard Value", ["Key";
 this.TsRangeCenterKey]), void this.Finish(!1);
                         this.RangeCenter = Vector_1.Vector.Create(s)
                     }

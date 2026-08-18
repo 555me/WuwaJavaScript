@@ -26,7 +26,7 @@ class QteSpineInfoProxy
         this.NiagaraParamNames = void 0;
         this.WaitEndSpineFinish = !1
     }
-    static Gcv(i)
+    static lpv(i)
     {
         var s = [];
         if (i)
@@ -39,7 +39,7 @@ class QteSpineInfoProxy
             }
         return s
     }
-    static qcv(i)
+    static _pv(i)
     {
         var s = [];
         if (i)
@@ -47,7 +47,7 @@ class QteSpineInfoProxy
             {
                 var h = i.Get(t);
                 e = new QteProgressSpineSegmentProxy;
-                e.Spines = QteSpineInfoProxy.Gcv(h.Spines), 0 !== e.Spines.length && (e.QteStartProgress = MathUtils_1.MathUtils.Clamp((h.QteStartPercent ?? 0) * exports.PERCENT, 0, 1); e.QteEndProgress = MathUtils_1.MathUtils.Clamp((h.QteEndPercent ?? 100) * exports.PERCENT, 0, 1); e.SpineStartProgress = MathUtils_1.MathUtils.Clamp((h.SpineStartPercent ?? 0) * exports.PERCENT, 0, 1); e.SpineEndProgress = MathUtils_1.MathUtils.Clamp((h.SpineEndPercent ?? 100) * exports.PERCENT, 0, 1); e.BlendInTime = Math.max(h.BlendInTime ?? BLEND_OUT_TIME, 0); e.BlendOutTime = Math.max(h.BlendOutTime ?? 0, 0), s.push(e))
+                e.Spines = QteSpineInfoProxy.lpv(h.Spines), 0 !== e.Spines.length && (e.QteStartProgress = MathUtils_1.MathUtils.Clamp((h.QteStartPercent ?? 0) * exports.PERCENT, 0, 1); e.QteEndProgress = MathUtils_1.MathUtils.Clamp((h.QteEndPercent ?? 100) * exports.PERCENT, 0, 1); e.SpineStartProgress = MathUtils_1.MathUtils.Clamp((h.SpineStartPercent ?? 0) * exports.PERCENT, 0, 1); e.SpineEndProgress = MathUtils_1.MathUtils.Clamp((h.SpineEndPercent ?? 100) * exports.PERCENT, 0, 1); e.BlendInTime = Math.max(h.BlendInTime ?? BLEND_OUT_TIME, 0); e.BlendOutTime = Math.max(h.BlendOutTime ?? 0, 0), s.push(e))
             }
         return s
     }
@@ -57,12 +57,12 @@ class QteSpineInfoProxy
         {
             let i = !1;
             var h = new QteSpineInfoProxy;
-            h.StartLoopSpines = QteSpineInfoProxy.Gcv(s.StartLoopSpines), 0 < h.StartLoopSpines.length && (i = !0);
-            h.ProgressSpine = QteSpineInfoProxy.Gcv(s.ProgressSpine), 0 < h.ProgressSpine.length && (i = !0);
-            h.ProgressSpineSegments = QteSpineInfoProxy.qcv(s.ProgressSpineSegments), 0 < h.ProgressSpineSegments.length ? i = !0 : 0 < h.ProgressSpine.length && (h.ProgressSpineSegments = [QteProgressSpineSegmentProxy.CreateLegacyProgressSegment(h.ProgressSpine)]);
-            h.EndSpine = QteSpineInfoProxy.Gcv(s.EndSpine), 0 < h.EndSpine.length && (i = !0);
-            h.SuccessSpine = QteSpineInfoProxy.Gcv(s.SuccessSpine), 0 < h.SuccessSpine.length && (i = !0);
-            h.FailSpine = QteSpineInfoProxy.Gcv(s.FailSpine), 0 < h.FailSpine.length && (i = !0);
+            h.StartLoopSpines = QteSpineInfoProxy.lpv(s.StartLoopSpines), 0 < h.StartLoopSpines.length && (i = !0);
+            h.ProgressSpine = QteSpineInfoProxy.lpv(s.ProgressSpine), 0 < h.ProgressSpine.length && (i = !0);
+            h.ProgressSpineSegments = QteSpineInfoProxy._pv(s.ProgressSpineSegments), 0 < h.ProgressSpineSegments.length ? i = !0 : 0 < h.ProgressSpine.length && (h.ProgressSpineSegments = [QteProgressSpineSegmentProxy.CreateLegacyProgressSegment(h.ProgressSpine)]);
+            h.EndSpine = QteSpineInfoProxy.lpv(s.EndSpine), 0 < h.EndSpine.length && (i = !0);
+            h.SuccessSpine = QteSpineInfoProxy.lpv(s.SuccessSpine), 0 < h.SuccessSpine.length && (i = !0);
+            h.FailSpine = QteSpineInfoProxy.lpv(s.FailSpine), 0 < h.FailSpine.length && (i = !0);
             h.WaitEndSpineFinish = s.WaitEndSpineFinish;
             h.NiagaraParamNames = [];
             for (let t = 0; t < s.NiagaraParamNames.Num(); t++)
@@ -163,8 +163,8 @@ class SequenceQteHandleBase
         this.View = void 0;
         this.HasPlayProgressSpine = !1;
         this.HasPlayStartSpine = !1;
-        this.Ocv = new Set;
-        this.Fcv = new Map;
+        this.upv = new Set;
+        this.cpv = new Map;
         this.ResultSpineCheckList = new Set;
         this.OnQteSucceed = t =>
         {
@@ -179,7 +179,7 @@ class SequenceQteHandleBase
         };
         this.OnSpineFinishedCallback = t =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotQte] Spine结束回调", ["name", t], ["ResultSpineCheckList";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[PlotQte] Spine结束回调", ["name", t], ["ResultSpineCheckList";
 this.ResultSpineCheckList]);
             this.ResultSpineCheckList.delete(t) && 0 === this.ResultSpineCheckList.size && this.CheckFinish()
         };
@@ -251,9 +251,9 @@ this.ResultSpineCheckList]);
     UpdateSpine()
     {
         var t;
-        this.SpineInfo && (0 === (t = this.Ncv()).size ? (this.Vcv(), 0 < this.CacheProgress && this.View?.ManualUpdateNiagara(this.SpineInfo.NiagaraParamNames; this.CacheProgress)) : (this.Hcv(); this.jcv(t); this.View?.ManualUpdateNiagara(this.SpineInfo.NiagaraParamNames; this.CacheProgress)))
+        this.SpineInfo && (0 === (t = this.dpv()).size ? (this.mpv(), 0 < this.CacheProgress && this.View?.ManualUpdateNiagara(this.SpineInfo.NiagaraParamNames; this.CacheProgress)) : (this.gpv(); this.fpv(t); this.View?.ManualUpdateNiagara(this.SpineInfo.NiagaraParamNames; this.CacheProgress)))
     }
-    Ncv()
+    dpv()
     {
         const i = new Set;
         return this.SpineInfo?.ProgressSpineSegments?.forEach(t =>
@@ -264,39 +264,39 @@ this.ResultSpineCheckList]);
             })
         }), i
     }
-    jcv(t)
+    fpv(t)
     {
-        this.$cv(t);
+        this.Cpv(t);
         this.SpineInfo?.ProgressSpineSegments?.forEach(i =>
         {
             i.IsActive(this.CacheProgress) && i.Spines.forEach(t =>
             {
-                t.Name && (this.Ocv.has(t.Name) || (this.View?.PlaySonUiSpine(t.Name, t.NeedLoop, !0, i.BlendInTime); this.Ocv.add(t.Name)); this.Fcv.set(t.Name, i); this.View?.UpdateSpineForQteByName(t.Name; i.GetSpineProgress(this.CacheProgress)))
+                t.Name && (this.upv.has(t.Name) || (this.View?.PlaySonUiSpine(t.Name, t.NeedLoop, !0, i.BlendInTime); this.upv.add(t.Name)); this.cpv.set(t.Name, i); this.View?.UpdateSpineForQteByName(t.Name; i.GetSpineProgress(this.CacheProgress)))
             })
         });
-        this.HasPlayProgressSpine = 0 < this.Ocv.size
+        this.HasPlayProgressSpine = 0 < this.upv.size
     }
-    Vcv()
+    mpv()
     {
-        this.HasPlayProgressSpine && (this.$cv(new Set); this.HasPlayProgressSpine = !1);
+        this.HasPlayProgressSpine && (this.Cpv(new Set); this.HasPlayProgressSpine = !1);
         this.HasPlayStartSpine || (this.SpineInfo?.StartLoopSpines?.forEach(t =>
         {
             this.View?.PlaySonUiSpine(t.Name, t.NeedLoop, !1, 0)
         }); this.HasPlayStartSpine = !0)
     }
-    Hcv()
+    gpv()
     {
         this.HasPlayStartSpine && (this.SpineInfo?.StartLoopSpines?.forEach(t =>
         {
             this.View?.CloseSpineAnimation(t.Name, BLEND_OUT_TIME)
         }); this.HasPlayStartSpine = !1)
     }
-    $cv(t)
+    Cpv(t)
     {
-        for (const s of Array.from(this.Ocv))
+        for (const s of Array.from(this.upv))
         {
             var i;
-            t.has(s) || (i = this.Fcv.get(s); this.View?.CloseSpineAnimation(s, i?.BlendOutTime ?? 0); this.Ocv.delete(s); this.Fcv.delete(s))
+            t.has(s) || (i = this.cpv.get(s); this.View?.CloseSpineAnimation(s, i?.BlendOutTime ?? 0); this.upv.delete(s); this.cpv.delete(s))
         }
     }
     CloseSpine(t)
@@ -308,18 +308,18 @@ this.ResultSpineCheckList]);
     }
     CloseAllSpine()
     {
-        this.SpineInfo && (this.CloseSpine(this.SpineInfo.GetProgressSpines()); this.CloseSpine(this.SpineInfo.StartLoopSpines); this.CloseSpine(this.SpineInfo.EndSpine); this.CloseSpine(this.SpineInfo.SuccessSpine); this.CloseSpine(this.SpineInfo.FailSpine); this.Ocv.clear(); this.Fcv.clear(); this.HasPlayProgressSpine = !1; this.HasPlayStartSpine = !1)
+        this.SpineInfo && (this.CloseSpine(this.SpineInfo.GetProgressSpines()); this.CloseSpine(this.SpineInfo.StartLoopSpines); this.CloseSpine(this.SpineInfo.EndSpine); this.CloseSpine(this.SpineInfo.SuccessSpine); this.CloseSpine(this.SpineInfo.FailSpine); this.upv.clear(); this.cpv.clear(); this.HasPlayProgressSpine = !1; this.HasPlayStartSpine = !1)
     }
     CloseProgressSpine()
     {
-        this.SpineInfo && (this.HasPlayProgressSpine && (this.CloseSpine(this.SpineInfo.GetProgressSpines()); this.Ocv.clear(); this.Fcv.clear(); this.HasPlayProgressSpine = !1); this.HasPlayStartSpine) && (this.CloseSpine(this.SpineInfo.StartLoopSpines); this.HasPlayStartSpine = !1)
+        this.SpineInfo && (this.HasPlayProgressSpine && (this.CloseSpine(this.SpineInfo.GetProgressSpines()); this.upv.clear(); this.cpv.clear(); this.HasPlayProgressSpine = !1); this.HasPlayStartSpine) && (this.CloseSpine(this.SpineInfo.StartLoopSpines); this.HasPlayStartSpine = !1)
     }
     PlayResultSpine(t; i = this.SpineInfo)
     {
         i && (i === this.SpineInfo && this.CloseProgressSpine(), (t ? i.GetSuccessResultSpine() : i.GetFailResultSpine())?.forEach(t =>
         {
             t.Name && (this.View && i.WaitEndSpineFinish && !t.NeedLoop && this.ResultSpineCheckList.add(t.Name); this.View?.PlaySonUiSpine(t.Name, t.NeedLoop, !1, 0))
-        }), 0 < this.ResultSpineCheckList.size) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotQte] 播放结果Spine，等待回调", ["IsSuccess", t], ["ResultSpineCheckList";
+        }), 0 < this.ResultSpineCheckList.size) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[PlotQte] 播放结果Spine，等待回调", ["IsSuccess", t], ["ResultSpineCheckList";
 this.ResultSpineCheckList])
     }
     CheckFinish()

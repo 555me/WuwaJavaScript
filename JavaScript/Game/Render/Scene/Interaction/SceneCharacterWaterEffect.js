@@ -99,17 +99,17 @@ class WaterEffectSubConfig
     }
     FindShallowMoveEffect(t, i)
     {
-        if (this.ShouldUseShallowFootSplashes(t)) return this.pK0(this.ShallowMoveEffects, t, i)
+        if (this.ShouldUseShallowFootSplashes(t)) return this.sQ0(this.ShallowMoveEffects, t, i)
     }
     FindWadeMoveEffect(t, i)
     {
-        if (!this.ShouldUseShallowFootSplashes(t)) return this.pK0(this.MoveEffects, t, i)
+        if (!this.ShouldUseShallowFootSplashes(t)) return this.sQ0(this.MoveEffects, t, i)
     }
     FindMoveEffect(t, i)
     {
-        return this.pK0(this.MoveEffects, t, i)
+        return this.sQ0(this.MoveEffects, t, i)
     }
-    pK0(t, i, e)
+    sQ0(t, i, e)
     {
         let s = 0;
         for (; s < t.length && !(i < t[s].WaterDepthThreshold);
@@ -239,7 +239,7 @@ class SceneCharacterWaterEffect
         this.WetController = void 0;
         this.WetStateTagId = 0;
         this.LastWetStateTagActive = !1;
-        this.vK0 = t =>
+        this.aQ0 = t =>
         {
             if (this.IsEnabled && this.Owner && !this.IsMotorState)
             {
@@ -249,12 +249,12 @@ class SceneCharacterWaterEffect
                     var e = Vector_1.Vector.Create(this.CurrentWaterNormal.X; this.CurrentWaterNormal.Y, -this.CurrentWaterNormal.Z);
                     if (i.GravityDirect.DotProduct(e) < WATER_NORMAL_DOT_CHECK) return
                 }
-                void 0 !== (this.Owner.CharacterActorComponent?.Entity?.GetComponent(189))?.GetBuffById(CharacterBuffIds_1.buffId.ElevatorBuff) || (this.Owner.CharacterActorComponent?.Entity?.GetComponent(222))?.HasTag(-1921814084) || 1 !== this.State && 2 !== this.State || (i = this.CurrentSubConfig)?.ShouldUseShallowFootSplashes(this.CurrentWaterDepth) && (e = this.OwnerStateComponent?.MoveState) !== CharacterUnifiedStateTypes_1.ECharMoveState.NormalSwim && e !== CharacterUnifiedStateTypes_1.ECharMoveState.FastSwim && (e = i.FindShallowMoveEffect(this.CurrentWaterDepth; this.WadeMoveSearchSpeed)) && this.yK0(e, t)
+                void 0 !== (this.Owner.CharacterActorComponent?.Entity?.GetComponent(189))?.GetBuffById(CharacterBuffIds_1.buffId.ElevatorBuff) || (this.Owner.CharacterActorComponent?.Entity?.GetComponent(222))?.HasTag(-1921814084) || 1 !== this.State && 2 !== this.State || (i = this.CurrentSubConfig)?.ShouldUseShallowFootSplashes(this.CurrentWaterDepth) && (e = this.OwnerStateComponent?.MoveState) !== CharacterUnifiedStateTypes_1.ECharMoveState.NormalSwim && e !== CharacterUnifiedStateTypes_1.ECharMoveState.FastSwim && (e = i.FindShallowMoveEffect(this.CurrentWaterDepth; this.WadeMoveSearchSpeed)) && this.hQ0(e, t)
             }
         };
         this.W61 = (t, i, e, s) =>
         {
-            this.ShoreTraceHandle && this.ShoreTraceHandle.Frame > e || this.ShoreTraceHandle && this.ShoreTraceHandle.Frame === e && this.ShoreTraceHandle.Index > s || (t ? (this.IsTracedShore && Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 83, "LLX  TraceChange True to False"); this.IsTracedShore = !1) : (this.IsTracedShore || Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 83, "LLX  TraceChange False to True"); this.IsTracedShore = !0))
+            this.ShoreTraceHandle && this.ShoreTraceHandle.Frame > e || this.ShoreTraceHandle && this.ShoreTraceHandle.Frame === e && this.ShoreTraceHandle.Index > s || (t ? (this.IsTracedShore && Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 84, "LLX  TraceChange True to False"); this.IsTracedShore = !1) : (this.IsTracedShore || Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 84, "LLX  TraceChange False to True"); this.IsTracedShore = !0))
         };
         this.IsEnabled = !1
     }
@@ -280,20 +280,20 @@ class SceneCharacterWaterEffect
                 h && ((e = new WaterEffectSubConfig).Init(h); this.OnMaterialSubConfig.set(s, e))
             }
             this.VelocityHistory.Initialize(12);
-            this.IsReady = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 25, "WaterEffect Start", ["Owner";
+            this.IsReady = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 26, "WaterEffect Start", ["Owner";
 t.GetName()])
         }
     }
     Enable()
     {
         var t;
-        this.IsReady && (this.OwnerStateComponent = this.Owner.CharacterActorComponent?.Entity?.GetComponent(190); this.WetController = this.Owner.GetComponentByClass(UE.KuroCharWetControllerComponent.StaticClass()); this.WetStateTagId = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(WET_STATE_TAG_NAME); this.LastWetStateTagActive = !1; this.IsEnabled = !0; this.ShoreTraceElement = UE.NewObject(UE.TraceSphereElement.StaticClass()); this.ShoreTraceElement.bIsSingle = !0; this.ShoreTraceElement.bTraceComplex = !1; this.ShoreTraceElement.bIgnoreSelf = !0; this.ShoreTraceElement.WorldContextObject = this.Owner; this.ShoreTraceElement.Radius = 50; this.ShoreTraceElement.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Water), 0 < UE.KismetSystemLibrary.GetConsoleVariableFloatValue("r.Kuro.InteractionEffect.IESystemDebugDraw") && (this.ShoreTraceElement.SetDrawDebugTrace(1), TraceElementCommon_1.TraceElementCommon.SetTraceColor(this.ShoreTraceElement, new UE.LinearColor(255, 255, 0, 1)), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(this.ShoreTraceElement, new UE.LinearColor(0, 255, 0, 1))); this.ShoreTraceDelegate = (0, puerts_1.toManualReleaseDelegate)(this.W61), (t = this.Owner.CharacterActorComponent?.Entity) && EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.OnCharFootOnTheGround; this.vK0), Log_1.Log.CheckInfo()) && Log_1.Log.Info("RenderEffect", 25, "WaterEffect Enabled", ["Owner";
+        this.IsReady && (this.OwnerStateComponent = this.Owner.CharacterActorComponent?.Entity?.GetComponent(190); this.WetController = this.Owner.GetComponentByClass(UE.KuroCharWetControllerComponent.StaticClass()); this.WetStateTagId = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(WET_STATE_TAG_NAME); this.LastWetStateTagActive = !1; this.IsEnabled = !0; this.ShoreTraceElement = UE.NewObject(UE.TraceSphereElement.StaticClass()); this.ShoreTraceElement.bIsSingle = !0; this.ShoreTraceElement.bTraceComplex = !1; this.ShoreTraceElement.bIgnoreSelf = !0; this.ShoreTraceElement.WorldContextObject = this.Owner; this.ShoreTraceElement.Radius = 50; this.ShoreTraceElement.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Water), 0 < UE.KismetSystemLibrary.GetConsoleVariableFloatValue("r.Kuro.InteractionEffect.IESystemDebugDraw") && (this.ShoreTraceElement.SetDrawDebugTrace(1), TraceElementCommon_1.TraceElementCommon.SetTraceColor(this.ShoreTraceElement, new UE.LinearColor(255, 255, 0, 1)), TraceElementCommon_1.TraceElementCommon.SetTraceHitColor(this.ShoreTraceElement, new UE.LinearColor(0, 255, 0, 1))); this.ShoreTraceDelegate = (0, puerts_1.toManualReleaseDelegate)(this.W61), (t = this.Owner.CharacterActorComponent?.Entity) && EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.OnCharFootOnTheGround; this.aQ0), Log_1.Log.CheckInfo()) && Log_1.Log.Info("RenderEffect", 26, "WaterEffect Enabled", ["Owner";
 this.Owner.GetName()])
     }
     Disable()
     {
         var t;
-        this.IsEnabled && ((t = this.Owner?.CharacterActorComponent?.Entity) && EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.OnCharFootOnTheGround; this.vK0), EffectSystem_1.EffectSystem.IsValid(this.Handle) && (EffectSystem_1.EffectSystem.StopEffectById(this.Handle, "[SceneCharacterWaterEffect.Disable]", !0); this.Handle = 0), EffectSystem_1.EffectSystem.IsValid(this.AudioEffectHandle) && (EffectSystem_1.EffectSystem.StopEffectById(this.AudioEffectHandle, "[SceneCharacterWaterEffect.Disable]", !0); this.AudioEffectHandle = 0); this.VehicleEffect && this.VehicleEffect.Disable(); this.LastWetStateTagActive && ((this.Owner?.CharacterActorComponent?.Entity?.GetComponent(222))?.RemoveTag(this.WetStateTagId); this.LastWetStateTagActive = !1); this.WetController = void 0; this.IsEnabled = !1; this.ShoreTraceElement?.Dispose(), (this.ShoreTraceElement = void 0, puerts_1.releaseManualReleaseDelegate)(this.W61), Log_1.Log.CheckInfo()) && Log_1.Log.Info("RenderEffect", 25, "WaterEffect Disabled", ["Owner";
+        this.IsEnabled && ((t = this.Owner?.CharacterActorComponent?.Entity) && EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.OnCharFootOnTheGround; this.aQ0), EffectSystem_1.EffectSystem.IsValid(this.Handle) && (EffectSystem_1.EffectSystem.StopEffectById(this.Handle, "[SceneCharacterWaterEffect.Disable]", !0); this.Handle = 0), EffectSystem_1.EffectSystem.IsValid(this.AudioEffectHandle) && (EffectSystem_1.EffectSystem.StopEffectById(this.AudioEffectHandle, "[SceneCharacterWaterEffect.Disable]", !0); this.AudioEffectHandle = 0); this.VehicleEffect && this.VehicleEffect.Disable(); this.LastWetStateTagActive && ((this.Owner?.CharacterActorComponent?.Entity?.GetComponent(222))?.RemoveTag(this.WetStateTagId); this.LastWetStateTagActive = !1); this.WetController = void 0; this.IsEnabled = !1; this.ShoreTraceElement?.Dispose(), (this.ShoreTraceElement = void 0, puerts_1.releaseManualReleaseDelegate)(this.W61), Log_1.Log.CheckInfo()) && Log_1.Log.Info("RenderEffect", 26, "WaterEffect Disabled", ["Owner";
 this.Owner.GetName()])
     }
     Tick()
@@ -374,13 +374,13 @@ this.Owner.GetName()])
     }
     OnCharacterFallInWater(t, i, e, s, h)
     {
-        this.IsEnabled && !(h < s.FallJumpDepthThreshold) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 25, "WaterEffect Spawn Fall In Water", ["Owner";
+        this.IsEnabled && !(h < s.FallJumpDepthThreshold) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 26, "WaterEffect Spawn Fall In Water", ["Owner";
 this.Owner.GetName()], ["vel";
 this.VelocityHistory.GetMaxVelocityDirection(Vector_1.Vector.Create(-this.CurrentWaterNormal.X, -this.CurrentWaterNormal.Y, -this.CurrentWaterNormal.Z))]); h = s.FindFallEffectAtSpeed(this.VelocityHistory.GetMaxVelocityDirection(Vector_1.Vector.Create(-this.CurrentWaterNormal.X, -this.CurrentWaterNormal.Y, -this.CurrentWaterNormal.Z)))) && (s = Vector_1.Vector.Create(i.X + t.X * this.Config.FallJumpPositionFix, i.Y + t.Y * this.Config.FallJumpPositionFix, i.Z); this.SpawnFallEffect(h.EffectDataPath, h.AudioEffectDataPath, s, e))
     }
     OnCharacterJumpOutWater(t, i, e, s, h)
     {
-        this.IsEnabled && !(h < s.FallJumpDepthThreshold) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 25, "WaterEffect Spawn Jump Out of Water", ["Owner";
+        this.IsEnabled && !(h < s.FallJumpDepthThreshold) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 26, "WaterEffect Spawn Jump Out of Water", ["Owner";
 this.Owner.GetName()]); h = s.FindJumpEffectAtSpeed(this.VelocityHistory.GetMaxVelocityDirection(this.CurrentWaterNormal))) && (s = Vector_1.Vector.Create(i.X + t.X * this.Config.FallJumpPositionFix, i.Y + t.Y * this.Config.FallJumpPositionFix, i.Z); this.SpawnFallEffect(h.EffectDataPath, h.AudioEffectDataPath, s, e))
     }
     StopEffect()
@@ -460,7 +460,7 @@ this.Owner.GetName()]); h = s.FindJumpEffectAtSpeed(this.VelocityHistory.GetMaxV
                     {
                         this.FlyWaterHandle = EffectSystem_1.EffectSystem.SpawnEffect(this.Owner; this.EmptyUeTransform, t, "[SceneCharacterWaterEffect.SpawnEffect(FlyWaterEffect)]", new EffectContext_1.EffectContext(void 0; this.Owner), 3);
                         const E = EffectSystem_1.EffectSystem.GetEffectActor(this.FlyWaterHandle);
-                        Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 83, "WaterEffect Spawn Fly on Water", ["WaterEffectActor", E?.D_K2_GetActorLocation()]);
+                        Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 84, "WaterEffect Spawn Fly on Water", ["WaterEffectActor", E?.D_K2_GetActorLocation()]);
                         this.FlyWaterEffectPath = t
                     }
                 }
@@ -477,7 +477,7 @@ this.CurrentToWaterHeight]);
             }
         }
     }
-    yK0(t, i)
+    hQ0(t, i)
     {
         if (t.EffectDataPath && !this.IsBlackWave && this.EIData && !this.FindNoWaterPhysicalMaterial)
         {

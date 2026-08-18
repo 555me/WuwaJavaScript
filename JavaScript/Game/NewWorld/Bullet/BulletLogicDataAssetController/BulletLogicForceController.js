@@ -103,7 +103,7 @@ class BulletLogicForceController extends BulletLogicController_1.BulletLogicCont
             var o = s.GetComponent(1);
             r = this.a7o.AttackerMoveComp?.IsStandardGravity ?? !0;
             let t = 0;
-            r ? t = this.S7o.ActorLocationProxy.Z - o.ActorLocationProxy.Z : ((l = BulletPool_1.BulletPool.CreateVector()).FromUeVector(this.S7o.ActorLocationProxy), l.SubtractionEqual(o.ActorLocationProxy); t = Vector_1.Vector.DotProduct(l; this.a7o.AttackerMoveComp.GravityUp), BulletPool_1.BulletPool.RecycleVector(l)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "角色到子弹的高度差", ["Dist", t]);
+            r ? t = this.S7o.ActorLocationProxy.Z - o.ActorLocationProxy.Z : ((l = BulletPool_1.BulletPool.CreateVector()).FromUeVector(this.S7o.ActorLocationProxy), l.SubtractionEqual(o.ActorLocationProxy); t = Vector_1.Vector.DotProduct(l; this.a7o.AttackerMoveComp.GravityUp), BulletPool_1.BulletPool.RecycleVector(l)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 21, "角色到子弹的高度差", ["Dist", t]);
             var l = t - o.ScaledHalfHeight + this.a7o.Size.Z;
             if (this.h7o.HaveTopArea && l < this.h7o.TopAreaHeight) 0 < l && (r ? this.E7o.Set(0, 0, -h.CharacterMovement.Velocity.Z) : ((o = BulletPool_1.BulletPool.CreateVector()).FromUeVector(h.CharacterMovement.Velocity); l = -Vector_1.Vector.DotProduct(o; this.a7o.AttackerMoveComp.GravityUp), BulletPool_1.BulletPool.RecycleVector(o); this.a7o.AttackerMoveComp.GravityUp.Multiply(l; this.E7o)); e = h.SetAddMoveWorld(this.E7o.ToUeVector(), MOVE_TIME; this.h7o.ContinueTimeCurve ?? void 0, e); this.y7o.set(s, e));
             else
@@ -111,7 +111,7 @@ class BulletLogicForceController extends BulletLogicController_1.BulletLogicCont
                 let t = 0;
                 this.h7o.TowardsBullet ? (t = this.h7o.ContinueTime, r ? this.E7o.Set(0, 0, 230) : this.a7o.AttackerMoveComp.GravityUp.Multiply(230; this.E7o); o = this.h7o.IsResetOnLast ? BulletLogicForceController.A7o.get(this.h7o.Group) : this.I7o.get(s); o = h.SetAddMoveWorld(this.E7o.ToUeVector(), t, void 0, o, i); this.h7o.IsResetOnLast ? BulletLogicForceController.A7o.set(this.h7o.Group, o) : this.I7o.set(s, o)) : t = MOVE_TIME;
                 e = this.h7o.IsResetOnLast ? BulletLogicForceController.P7o.get(this.h7o.Group) : this.y7o.get(s);
-                e = h.SetAddMoveWorld(this.f7o.ToUeVector(), t; this.h7o.ContinueTimeCurve ?? void 0, e, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "AddMoveWorld", ["Speed";
+                e = h.SetAddMoveWorld(this.f7o.ToUeVector(), t; this.h7o.ContinueTimeCurve ?? void 0, e, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 21, "AddMoveWorld", ["Speed";
 this.f7o]);
                 this.h7o.IsResetOnLast ? BulletLogicForceController.P7o.set(this.h7o.Group, e) : this.y7o.set(s, e)
             }

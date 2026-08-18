@@ -49,7 +49,7 @@ class EffectModelSkeletalMeshSpec extends EffectSpec_1.EffectSpec
         var t, i;
         s = this.tfe;
         e = this.ife;
-        return s && e ? (e = this.Handle.GetSureEffectActor(); t = (t = this.Handle.Parent) ? t.GetEffectSpec()?.GetSceneComponent() : e.K2_GetRootComponent(); i = EffectModelHelper_1.EffectModelHelper.AddSceneComponent(e, UE.SkeletalMeshComponent.StaticClass(), t, void 0, !0; this.EffectModel); this.SceneComponent = i; 1 === this.GetEffectType() && i.SetTickableWhenPaused(!0); i.SetIsUIScenePrimitive(1 === this.GetEffectType()); i.SetSkeletalMesh(s, !0); i.SetUpdateAnimationInEditor(!0); this.EffectModel.EnableCollision ? i.SetCollisionProfileName(RenderConfig_1.RenderConfig.PhysicsActor) : i.SetCollisionEnabled(0); this.EffectModel.ForbidCastToonShadow && (i.bForbidCastToonShadow = !0), e.FinishAddComponent(i, void 0 !== t, MathUtils_1.MathUtils.DefaultTransform); i.SetVisibility(!1); this.SkeletalMeshComponent = i; this.Handle?.IsFreeze && this.OnEnterFreeze(); this.t0e = this.SkeletalMeshComponent.IsComponentTickEnabled(); this.SkeletalMeshComponent.SetComponentTickEnabled(!1); this.SkeletalMeshComponent.SetExcludeFromLightAttachmentGroup(!0); this.SkeletalMeshComponent.SetCastShadow(this.EffectModel.CastShadow); this.CachedLocationCurve = this.EffectModel.Location; this.CachedRotationCurve = this.EffectModel.Rotation; this.CachedScaleCurve = this.EffectModel.Scale; this.o0e = this.CachedLocationCurve.bUseCurve || this.CachedRotationCurve.bUseCurve || this.CachedScaleCurve.bUseCurve, !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 36, "特效框架: SkeletalMeshSpec Init失败", ["Id";
+        return s && e ? (e = this.Handle.GetSureEffectActor(); t = (t = this.Handle.Parent) ? t.GetEffectSpec()?.GetSceneComponent() : e.K2_GetRootComponent(); i = EffectModelHelper_1.EffectModelHelper.AddSceneComponent(e, UE.SkeletalMeshComponent.StaticClass(), t, void 0, !0; this.EffectModel); this.SceneComponent = i; 1 === this.GetEffectType() && i.SetTickableWhenPaused(!0); i.SetIsUIScenePrimitive(1 === this.GetEffectType()); i.SetSkeletalMesh(s, !0); i.SetUpdateAnimationInEditor(!0); this.EffectModel.EnableCollision ? i.SetCollisionProfileName(RenderConfig_1.RenderConfig.PhysicsActor) : i.SetCollisionEnabled(0); this.EffectModel.ForbidCastToonShadow && (i.bForbidCastToonShadow = !0), e.FinishAddComponent(i, void 0 !== t, MathUtils_1.MathUtils.DefaultTransform); i.SetVisibility(!1); this.SkeletalMeshComponent = i; this.Handle?.IsFreeze && this.OnEnterFreeze(); this.t0e = this.SkeletalMeshComponent.IsComponentTickEnabled(); this.SkeletalMeshComponent.SetComponentTickEnabled(!1); this.SkeletalMeshComponent.SetExcludeFromLightAttachmentGroup(!0); this.SkeletalMeshComponent.SetCastShadow(this.EffectModel.CastShadow); this.CachedLocationCurve = this.EffectModel.Location; this.CachedRotationCurve = this.EffectModel.Rotation; this.CachedScaleCurve = this.EffectModel.Scale; this.o0e = this.CachedLocationCurve.bUseCurve || this.CachedRotationCurve.bUseCurve || this.CachedScaleCurve.bUseCurve, !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 37, "特效框架: SkeletalMeshSpec Init失败", ["Id";
 this.Handle?.Id], ["Path";
 this.Handle?.Path]), !1)
     }
@@ -97,12 +97,12 @@ this.Handle?.Path]), !1)
     }
     OnEnterFreeze()
     {
-        this.SkeletalMeshComponent && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 36, "[EffectModelSkeletalMeshSpec]OnEnterFreeze", ["handleId";
+        this.SkeletalMeshComponent && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 37, "[EffectModelSkeletalMeshSpec]OnEnterFreeze", ["handleId";
 this.Handle?.Id]); this.SkeletalMeshComponent.SetKuroOnlyTickOutside(!0))
     }
     OnExitFreeze()
     {
-        this.SkeletalMeshComponent && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 36, "[EffectModelSkeletalMeshSpec]OnExitFreeze", ["handleId";
+        this.SkeletalMeshComponent && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 37, "[EffectModelSkeletalMeshSpec]OnExitFreeze", ["handleId";
 this.Handle?.Id]); this.SkeletalMeshComponent.SetKuroOnlyTickOutside(!1); this.SkeletalMeshComponent.SetComponentTickEnabled(!0))
     }
     OnSeekTime(t)

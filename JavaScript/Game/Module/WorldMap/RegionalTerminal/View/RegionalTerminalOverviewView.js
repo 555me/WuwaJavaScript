@@ -150,7 +150,7 @@ class RegionalTerminalOverviewView extends UiViewBase_1.UiViewBase
     }
     RJm(e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 37, "[RegionalTerminal] PinGameplay", ["GameplayId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 38, "[RegionalTerminal] PinGameplay", ["GameplayId";
 this.pJm.Id], ["IsPin", e]);
         var i = this.pJm.Id;
         ControllerHolder_1.ControllerHolder.RegionalTerminalController.RequestTerminalPinOperation(i, e; i =>

@@ -94,7 +94,7 @@ class WaitEntityToLoadTask
     QueueToInvoke(t, e, i, r)
     {
         let s = this.aja(t);
-        s ? s.AddCallback(e) : (s = WaitEntityToLoadTask.aya(t, e, i, r), WaitEntityToLoadTask.fJa(t) ? (this.DOc.AddPair(s); this.DelayInvoke()) : (ModelManager_1.ModelManager.CreatureModel.EnableEntityLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 60, "预加载实体:不需要预加载，直接唤醒", ["EntityId", t.Id], ["CreatureDataId", s.CreatureDataId], ["PbDataId", s.PbDataId], ["Priority", s.Priority], ["Order", s.Order], ["Version", s.Version]); this.pJa(s)))
+        s ? s.AddCallback(e) : (s = WaitEntityToLoadTask.aya(t, e, i, r), WaitEntityToLoadTask.fJa(t) ? (this.DOc.AddPair(s); this.DelayInvoke()) : (ModelManager_1.ModelManager.CreatureModel.EnableEntityLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 61, "预加载实体:不需要预加载，直接唤醒", ["EntityId", t.Id], ["CreatureDataId", s.CreatureDataId], ["PbDataId", s.PbDataId], ["Priority", s.Priority], ["Order", s.Order], ["Version", s.Version]); this.pJa(s)))
     }
     Flush()
     {
@@ -103,12 +103,12 @@ class WaitEntityToLoadTask
     RemoveEntity(t)
     {
         var e = this.aja(t);
-        e && (this.DOc.RemovePair(e); this.hja(e, 4), ModelManager_1.ModelManager.CreatureModel.EnableEntityLog) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 60, "预加载实体:移除加载队列", ["RemoveType", "Outside"], ["EntityId", t.Id], ["CreatureDataId", e.CreatureDataId], ["PbDataId", e.PbDataId], ["AngleRatio", e.AngleRatio], ["Priority", e.Priority], ["Order", e.Order], ["Version", e.Version], ["Remain";
+        e && (this.DOc.RemovePair(e); this.hja(e, 4), ModelManager_1.ModelManager.CreatureModel.EnableEntityLog) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 61, "预加载实体:移除加载队列", ["RemoveType", "Outside"], ["EntityId", t.Id], ["CreatureDataId", e.CreatureDataId], ["PbDataId", e.PbDataId], ["AngleRatio", e.AngleRatio], ["Priority", e.Priority], ["Order", e.Order], ["Version", e.Version], ["Remain";
 this.DOc.QueuedHeap.Size])
     }
     hja(t, e)
     {
-        ModelManager_1.ModelManager.CreatureModel.EnableEntityLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 60, "预加载实体:执行加载回调", ["EntityId", t.Handle.Id], ["CreatureDataId", t.CreatureDataId], ["PbDataId", t.PbDataId], ["Priority", t.Priority], ["Order", t.Order], ["Version", t.Version], ["Result", e]);
+        ModelManager_1.ModelManager.CreatureModel.EnableEntityLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 61, "预加载实体:执行加载回调", ["EntityId", t.Handle.Id], ["CreatureDataId", t.CreatureDataId], ["PbDataId", t.PbDataId], ["Priority", t.Priority], ["Order", t.Order], ["Version", t.Version], ["Result", e]);
         this.sja.delete(t.Handle), t.InvokeCallbacks(e), t.ClearCallbacks(), WaitEntityToLoadTask.hya.Put(t)
     }
     lja(e, t, i)
@@ -132,7 +132,7 @@ this.DOc.QueuedHeap.Size])
         const o = () =>
         {
             var t;
-            r && (r.Valid() && TimerSystem_1.TimerSystem.Remove(r); r = void 0), !i && s && (t = ModelManager_1.ModelManager.PreloadModel.AllEntityAssetMap.get(e.CreatureDataId), Log_1.Log.CheckError()) && Log_1.Log.Error("Preload", 60, "预加载实体:加载超时", ["EntityId", e.Handle.Id], ["CreatureDataId", e.CreatureDataId], ["PbDataId", e.PbDataId], ["Priority", e.Priority], ["Order", e.Order], ["Version", e.Version], ["Remain";
+            r && (r.Valid() && TimerSystem_1.TimerSystem.Remove(r); r = void 0), !i && s && (t = ModelManager_1.ModelManager.PreloadModel.AllEntityAssetMap.get(e.CreatureDataId), Log_1.Log.CheckError()) && Log_1.Log.Error("Preload", 61, "预加载实体:加载超时", ["EntityId", e.Handle.Id], ["CreatureDataId", e.CreatureDataId], ["PbDataId", e.PbDataId], ["Priority", e.Priority], ["Order", e.Order], ["Version", e.Version], ["Remain";
 this.DOc.QueuedHeap.Size], ["InLoading";
 this.QEa], ["HasAssetElement", t ? "Yes" : "No"], ["LoadState", t ? t.LoadState : "None"], ["CollectMinorAssets", t ? t.CollectMinorAsset : "None"]), i !== s && (this.QEa--; this.oya())
         };
@@ -155,8 +155,8 @@ this.QEa], ["HasAssetElement", t ? "Yes" : "No"], ["LoadState", t ? t.LoadState 
     AHa()
     {
         var t = this.DOc.PopTopPair();
-        t ? (ModelManager_1.ModelManager.CreatureModel.EnableEntityLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 60, "预加载实体:移除加载队列", ["RemoveType", "InvokeTop"], ["EntityId", t.Handle.Id], ["CreatureDataId", t.CreatureDataId], ["PbDataId", t.PbDataId], ["AngleRatio", t.AngleRatio], ["Priority", t.Priority], ["Order", t.Order], ["Version", t.Version], ["Remain";
-this.DOc.QueuedHeap.Size]); this.lya(t)) : Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 72, "预加载实体:调用InvokeTop之前需要确保优先队列不为空")
+        t ? (ModelManager_1.ModelManager.CreatureModel.EnableEntityLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 61, "预加载实体:移除加载队列", ["RemoveType", "InvokeTop"], ["EntityId", t.Handle.Id], ["CreatureDataId", t.CreatureDataId], ["PbDataId", t.PbDataId], ["AngleRatio", t.AngleRatio], ["Priority", t.Priority], ["Order", t.Order], ["Version", t.Version], ["Remain";
+this.DOc.QueuedHeap.Size]); this.lya(t)) : Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 73, "预加载实体:调用InvokeTop之前需要确保优先队列不为空")
     }
     eo_()
     {

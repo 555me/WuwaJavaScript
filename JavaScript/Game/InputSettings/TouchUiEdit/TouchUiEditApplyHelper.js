@@ -29,7 +29,7 @@ class TouchUiEditApplyHelper
                     }
                 }
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("TouchUiEdit", 74, "遍历触屏键位失败, 传入的Panel可能已经销毁, 请检查调用时机", ["Panel", t])
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("TouchUiEdit", 75, "遍历触屏键位失败, 传入的Panel可能已经销毁, 请检查调用时机", ["Panel", t])
     }
     static ApplyCommonTouchUiEditData(o, e, a)
     {

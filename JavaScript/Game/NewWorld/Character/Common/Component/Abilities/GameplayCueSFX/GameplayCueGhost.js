@@ -30,7 +30,7 @@ class GameplayCueGhost extends GameplayCueBase_1.GameplayCueBase
     OnCreate()
     {
         var t;
-        this.IsInstant ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 67, "瞬间型Buff不支持配置残影特效", ["BuffId";
+        this.IsInstant ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 68, "瞬间型Buff不支持配置残影特效", ["BuffId";
 this.BuffId], ["CueId";
 this.CueConfig.Id]) : ((t = Transform_1.Transform.Create()).SetLocation(this.ActorInternal.D_K2_GetActorLocation()); this.m$o = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, t.ToUeTransform(); this.GetPath(), "[GameplayCueGhost.OnCreate]"; this.z5a(), 0); this.mHm = this.D9u(); this.CueComp.AddCueEffectToSet(this.m$o; this.mHm; this.CueConfig.HideRule))
     }

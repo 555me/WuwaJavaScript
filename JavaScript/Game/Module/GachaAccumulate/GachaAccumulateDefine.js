@@ -147,7 +147,8 @@ this.GroupData?.RewardInfos.length ?? 0]
             var t, e;
             i = this.GetCyclicBaseGachaNum();
             for (const s of this.GroupData.RewardInfos)
-                if (s.GetIfCyclic() && !(s.GachaNum <= 0)) return t = s.GachaNum;
+                if (s.GetIfCyclic() && !(s.GachaNum <= 0))
+                    if (!this.IsCyclicAchievedFull(s)) return t = s.GachaNum;
             0 == (e = (this.CurGachaNum - i) % t) ? t : t - e
         }
         return 0
@@ -161,6 +162,29 @@ this.GroupData?.RewardInfos.length ?? 0]
     IsCyclicExhausted(t)
     {
         return !!t.GetIfCyclic() && -1 !== t.CycleCount && t.CycleRewardedTimes >= t.CycleCount
+    }
+    GetCyclicAchievedTimes(t)
+    {
+        var e;
+        return !t.GetIfCyclic() || t.GachaNum <= 0 || (e = this.GetCyclicBaseGachaNum(); this.CurGachaNum < e) ? 0 : Math.floor((this.CurGachaNum - e) / t.GachaNum)
+    }
+    IsCyclicAchievedFull(t)
+    {
+        return !(!t.GetIfCyclic() || -1 === t.CycleCount) && this.GetCyclicAchievedTimes(t) >= t.CycleCount
+    }
+    GetIfAllRewardAchieved()
+    {
+        if (!this.GroupData) return !1;
+        for (const t of this.GroupData.RewardInfos)
+        {
+            if (t.GetIfCyclic())
+            {
+                if (-1 !== t.CycleCount && this.IsCyclicAchievedFull(t)) continue;
+                return !1
+            }
+            if (0 === t.Status) return !1
+        }
+        return !0
     }
     GetIfTakeAllRewardIncludingCyclic()
     {

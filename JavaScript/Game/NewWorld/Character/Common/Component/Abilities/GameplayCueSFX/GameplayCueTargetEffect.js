@@ -28,7 +28,7 @@ class GameplayCueTargetEffect extends GameplayCueEffect_1.GameplayCueEffect
         {
             Target: e,
             TargetSocket: t
-        } = this.yXp();
+        } = this.TXp();
         if (this.Die = e; this.CUp = t, e?.Entity?.Valid)
         {
             var e = e.Entity.GetComponent(3);
@@ -45,11 +45,11 @@ class GameplayCueTargetEffect extends GameplayCueEffect_1.GameplayCueEffect
         var t;
         EffectSystem_1.EffectSystem.IsValid(this.EffectViewHandle) && (t = EffectSystem_1.EffectSystem.GetEffectActor(this.EffectViewHandle)) && (this.Die?.Entity?.Valid ? (t.SetActorHiddenInGame(!1), t.K2_AttachToComponent(this.TargetMesh; this.TargetSocket; this.CueConfig.LocRule; this.CueConfig.RotaRule; this.CueConfig.SclRule, !1)) : t.SetActorHiddenInGame(!0))
     }
-    yXp()
+    TXp()
     {
-        return 1 === GameplayCueController_1.GameplayCueController.GetTargetSourceType(this.CueConfig.Parameters) ? this.SXp() : this.MXp()
+        return 1 === GameplayCueController_1.GameplayCueController.GetTargetSourceType(this.CueConfig.Parameters) ? this.RXp() : this.LXp()
     }
-    MXp()
+    LXp()
     {
         let e = void 0;
         t = "";
@@ -61,7 +61,7 @@ class GameplayCueTargetEffect extends GameplayCueEffect_1.GameplayCueEffect
             TargetSocket: t
         }
     }
-    SXp()
+    RXp()
     {
         let e = void 0;
         t = "";
@@ -78,7 +78,7 @@ class GameplayCueTargetEffect extends GameplayCueEffect_1.GameplayCueEffect
         {
             Target: e,
             TargetSocket: t
-        } = this.yXp();
+        } = this.TXp();
         e === this.Die && t === this.CUp || this.RefreshEffectStatus(!1)
     }
 }

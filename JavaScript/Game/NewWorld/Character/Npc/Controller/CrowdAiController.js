@@ -80,7 +80,7 @@ class CrowdAiController extends ControllerBase_1.ControllerBase
             for (let t = 0; t < s; t++)
             {
                 var e = i.Boid种类配置.Get(t);
-                this.CreateBoidActorSystemFromConfig(e) || Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 50, "CrowdAiActorSystem初始化错误!", ["Index", t])
+                this.CreateBoidActorSystemFromConfig(e) || Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 51, "CrowdAiActorSystem初始化错误!", ["Index", t])
             }
         }
     }
@@ -131,17 +131,17 @@ class CrowdAiController extends ControllerBase_1.ControllerBase
     }
     static EnableCrowdAiSystemByConfigPath(t = SUN_SPIRIT_CONFIG_PATH)
     {
-        this.CrowdAiSwitch || (this.CrowdAiSwitch = !0; this.BoundsOrigin.Reset(), Global_1.Global.BaseCharacter?.IsValid() && (this.BoundsOrigin.DeepCopy(Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy); this.ToWorldRelativeLocation(this.BoundsOrigin)); this.InitCrowdAiConfigByPath(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "[KuroCrowdAi] 启用CrowdAiSystem"), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.OnChangeRole), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity; this.OnRemoveEntity), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld; this.OnClearWorld), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnableCrowdAiSystem, !0))
+        this.CrowdAiSwitch || (this.CrowdAiSwitch = !0; this.BoundsOrigin.Reset(), Global_1.Global.BaseCharacter?.IsValid() && (this.BoundsOrigin.DeepCopy(Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy); this.ToWorldRelativeLocation(this.BoundsOrigin)); this.InitCrowdAiConfigByPath(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 51, "[KuroCrowdAi] 启用CrowdAiSystem"), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.OnChangeRole), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity; this.OnRemoveEntity), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld; this.OnClearWorld), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnableCrowdAiSystem, !0))
     }
     static EnableCrowdAiSystemByConfigAsset(t)
     {
-        this.CrowdAiSwitch || (this.CrowdAiSwitch = !0; this.BoundsOrigin.Reset(), Global_1.Global.BaseCharacter?.IsValid() && (this.BoundsOrigin.DeepCopy(Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy); this.ToWorldRelativeLocation(this.BoundsOrigin)); this.InitCrowdAiConfigByAsset(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "[KuroCrowdAi] 启用CrowdAiSystem"), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.OnChangeRole), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity; this.OnRemoveEntity), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld; this.OnClearWorld), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnableCrowdAiSystem, !0))
+        this.CrowdAiSwitch || (this.CrowdAiSwitch = !0; this.BoundsOrigin.Reset(), Global_1.Global.BaseCharacter?.IsValid() && (this.BoundsOrigin.DeepCopy(Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy); this.ToWorldRelativeLocation(this.BoundsOrigin)); this.InitCrowdAiConfigByAsset(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 51, "[KuroCrowdAi] 启用CrowdAiSystem"), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.OnChangeRole), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RemoveEntity; this.OnRemoveEntity), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld; this.OnClearWorld), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnableCrowdAiSystem, !0))
     }
     static DisableCrowdAiSystem(t = !1)
     {
         if (this.CrowdAiSwitch)
         {
-            this.CrowdAiSwitch = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "[KuroCrowdAi] 关闭CrowdAiSystem"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnableCrowdAiSystem, !1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.OnChangeRole), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity; this.OnRemoveEntity), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld; this.OnClearWorld);
+            this.CrowdAiSwitch = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 51, "[KuroCrowdAi] 关闭CrowdAiSystem"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnableCrowdAiSystem, !1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeRole; this.OnChangeRole), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RemoveEntity; this.OnRemoveEntity), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld; this.OnClearWorld);
             for (const i of this.CrowdAiBoidIdSet) this.DestroyCrowdAiBoid(i, t);
             if (this.CrowdAiBoidIdSet.clear(), t)
             {
@@ -266,7 +266,7 @@ CrowdAiController.OnChangeRole = (t, i) =>
         var s = (t.Entity?.GetComponent(347))?.BoidComponent;
         if (s)
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "[KuroCrowdAi] 切换玩家实体，更换跟随对象", ["oldEntityId", i?.Id], ["newEntityId", t.Id]);
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 51, "[KuroCrowdAi] 切换玩家实体，更换跟随对象", ["oldEntityId", i?.Id], ["newEntityId", t.Id]);
             _a.CurPlayerEntityId = t.Id;
             var e = s.BoidId;
             i = (0, puerts_1.$ref)(UE.NewArray(UE.BuiltinInt));
@@ -281,7 +281,7 @@ CrowdAiController.OnRemoveEntity = (t, i) =>
 {
     if (_a.IsCrowdAiEnable && _a.CrowdAiBoidIdSet.size && _a.CurPlayerEntityId === i.Id)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "[KuroCrowdAi] 玩家实体销毁，取消所有Boid跟随", ["EntityId", i.Id]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 51, "[KuroCrowdAi] 玩家实体销毁，取消所有Boid跟随", ["EntityId", i.Id]);
         var i = (0, puerts_1.$ref)(UE.NewArray(UE.BuiltinInt));
         s = (_a.CrowdAiSubsystem?.GetAllGroupIds(i), (0, puerts_1.$unref)(i));
         e = s.Num();
@@ -290,7 +290,7 @@ CrowdAiController.OnRemoveEntity = (t, i) =>
 };
 CrowdAiController.OnClearWorld = () =>
 {
-    Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "[KuroCrowdAi] 切换地图清空数据");
+    Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 51, "[KuroCrowdAi] 切换地图清空数据");
     _a.CrowdAiSubsystem = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroCrowdAiSubsystem.StaticClass()), _a.DisableCrowdAiSystem(!0);
     _a.CurPlayerEntityId = 0;
     _a.ProxyActor = void 0;

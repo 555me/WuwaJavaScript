@@ -70,7 +70,7 @@ class LogicNodeBase extends BehaviorNodeBase_1.BehaviorNodeBase
                     ControllerHolder_1.ControllerHolder.FirstPersonTurretController.Start(this.Context);
                     break;
                 default:
-                    Log_1.Log.CheckError() && Log_1.Log.Error("World", 31, "未知特殊玩法类型", ["Type", i])
+                    Log_1.Log.CheckError() && Log_1.Log.Error("World", 32, "未知特殊玩法类型", ["Type", i])
             }
         }
         this.Config?.SaveConfig && (this.Blackboard.RollbackPoint = this.NodeId);
@@ -102,7 +102,7 @@ class LogicNodeBase extends BehaviorNodeBase_1.BehaviorNodeBase
         for (const i of this.Config.LogicProgramSpecialProcess.SpecialProcessList)
             if (i.Type === IQuest_1.ELogicProgramSpecialProcess.DisableURO)
             {
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 35, "程序特殊处理节点", ["Ids", i.EntityIds]);
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 36, "程序特殊处理节点", ["Ids", i.EntityIds]);
                 for (const s of i.EntityIds)
                 {
                     var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(s)?.Entity;
@@ -123,7 +123,7 @@ class LogicNodeBase extends BehaviorNodeBase_1.BehaviorNodeBase
     }
     ZVg(t)
     {
-        for (const e of this.Config.DisableSystemPrompt) e.Type === IQuest_1.ESystemPromptType.AreaName && (ModelManager_1.ModelManager.AreaModel.SetEnableAreaNamePrompt(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Temp", 31, "屏蔽地区弹窗", ["Disable", t])
+        for (const e of this.Config.DisableSystemPrompt) e.Type === IQuest_1.ESystemPromptType.AreaName && (ModelManager_1.ModelManager.AreaModel.SetEnableAreaNamePrompt(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Temp", 32, "屏蔽地区弹窗", ["Disable", t])
     }
 }
 exports.LogicNodeBase = LogicNodeBase;

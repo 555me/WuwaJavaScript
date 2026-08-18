@@ -92,17 +92,17 @@ class GachaConfig extends ConfigBase_1.ConfigBase
     {
         var a = this.GetGachaViewInfo(e);
         if (a) return a.Type;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 43, "奖池界面信息配置为空", ["gachaPoolId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 44, "奖池界面信息配置为空", ["gachaPoolId", e])
     }
     GetGachaViewInfo(e)
     {
         var a = GachaViewInfoById_1.configGachaViewInfoById.GetConfig(e);
-        return a || Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 43, "奖池界面信息配置为空", ["gachaPoolId", e]), a
+        return a || Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 44, "奖池界面信息配置为空", ["gachaPoolId", e]), a
     }
     GetGachaTextureInfo(e)
     {
         var a = GachaTextureInfoById_1.configGachaTextureInfoById.GetConfig(e);
-        return a || Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 43, "抽卡贴图信息表没有配置", ["itemId", e]), a
+        return a || Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 44, "抽卡贴图信息表没有配置", ["itemId", e]), a
     }
     GetGachaElementTexturePath(e)
     {
@@ -136,7 +136,7 @@ class GachaConfig extends ConfigBase_1.ConfigBase
             for (let e = 0; e < r.length; e += 2)
                 if (r[e] === a) return r[e + 1] ?? 0
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 43, "GachaItemIdToShopId配置为空");
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 44, "GachaItemIdToShopId配置为空");
         return 0
     }
     GetGachaRolePreviewTypeList()

@@ -6,14 +6,24 @@ Object.defineProperty(exports, "__esModule",
 exports.GachaAccumulateStageBigRewardPanel = void 0;
 const UE = require("ue");
 Log_1 = require("../../../../../Core/Common/Log");
+ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
+ModelManager_1 = require("../../../../Manager/ModelManager");
 UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 CommonItemSmallItemGrid_1 = require("../../../Common/ItemGrid/CommonItemSmallItemGrid");
+ReceivedCheckColor = "eae4ab";
 class GachaAccumulateStageBigRewardPanel extends UiPanelBase_1.UiPanelBase
 {
     constructor()
     {
         super(...arguments);
-        this.sft = void 0
+        this.sft = void 0;
+        this.Oqp = 0;
+        this.yCy = void 0;
+        this.Hz0 = () =>
+        {
+            var e;
+            this.yCy && (1 !== this.yCy.Status ? ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.yCy.GetRewardItemList()[0].ConfigId) : (e = ModelManager_1.ModelManager.GachaAccumulateModel.GetAccumulateData(this.Oqp)) && (e = e.CollectAllClaimableRewardIds(), ControllerHolder_1.ControllerHolder.GachaAccumulateController.ClaimAccumulateRewardAsync(this.Oqp, e, [])))
+        }
     }
     OnRegisterComponent()
     {
@@ -23,16 +33,24 @@ class GachaAccumulateStageBigRewardPanel extends UiPanelBase_1.UiPanelBase
     {
         this.sft = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
         this.sft.Initialize(this.GetItem(1).GetOwner());
-        this.sft.SetAllowClickBack(!1)
+        this.sft.SetAllowClickBack(!0);
+        this.sft.ShowReceivedCallBack = () => 2 === this.yCy?.Status;
+        this.sft.ShowReceivableCallBack = () => 1 === this.yCy?.Status;
+        this.GetExtendToggle(0).OnStateChange.Add(this.Hz0);
+        this.GetExtendToggle(0).OnUndeterminedClicked.Add(this.Hz0)
     }
-    Refresh(e)
+    OnBeforeDestroy()
     {
-        var t;
-        e ? (this.SetUiActive(!0); t = e.GetRewardItemList()[0]; this.sft.Refresh([
+        this.GetExtendToggle(0)?.OnStateChange.Remove(this.Hz0);
+        this.GetExtendToggle(0)?.OnUndeterminedClicked.Remove(this.Hz0)
+    }
+    Refresh(e, t)
+    {
+        this.Oqp = e, (this.yCy = t) ? (this.SetUiActive(!0); e = t.GetRewardItemList()[0]; this.sft.Refresh([
         {
-            ItemId: t.ConfigId,
+            ItemId: e.ConfigId,
             IncId: 0
-        }, t.Count]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 95, "[通用卡池累抽] 阶段大奖刷新", ["档位抽数", e.GachaNum], ["道具Id", t.ConfigId]); this.GetText(2).SetText(e.GachaNum.toString())) : this.SetUiActive(!1)
+        }, e.Count]); this.sft.SetRedDotVisible(1 === t.Status); 2 === t.Status && this.sft.SetReceivedColor(ReceivedCheckColor), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 96, "[通用卡池累抽] 阶段大奖刷新", ["档位抽数", t.GachaNum], ["道具Id", e.ConfigId]); this.GetText(2).SetText(t.GachaNum.toString())) : this.SetUiActive(!1)
     }
 }
 exports.GachaAccumulateStageBigRewardPanel = GachaAccumulateStageBigRewardPanel;

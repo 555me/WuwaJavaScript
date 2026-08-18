@@ -125,7 +125,7 @@ this.tQ1]]
     async OnBeforeStartAsync()
     {
         var t = [];
-        if (ModelManager_1.ModelManager.PhantomArenaModel.GetPhantomBattleGymLevelList(this.ActivityId).length !== PhantomArenaDefine_1.GYM_MAX_LEVEL) Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 75, "配置的道馆数量与页面资源不符，请检查配表");
+        if (ModelManager_1.ModelManager.PhantomArenaModel.GetPhantomBattleGymLevelList(this.ActivityId).length !== PhantomArenaDefine_1.GYM_MAX_LEVEL) Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 76, "配置的道馆数量与页面资源不符，请检查配表");
         else
         {
             for (let e = 0; e < PhantomArenaDefine_1.GYM_MAX_LEVEL - 1; e++)

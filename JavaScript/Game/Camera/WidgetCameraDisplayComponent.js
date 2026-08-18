@@ -25,21 +25,21 @@ let WidgetCameraDisplayComponent = class WidgetCameraDisplayComponent extends En
     constructor()
     {
         super(...arguments);
-        this.xL0 = void 0;
+        this.cw0 = void 0;
         this.pxr = void 0;
         this.nye = () =>
         {
             this.pxr = CameraController_1.CameraController.SpawnCineCamera();
-            2 === this.BL0.CameraMode && CameraController_1.CameraController.SetViewTarget(this.pxr, "WidgetCamera.OnWorldDone", 0, 0, 0, !1, !1; this.BL0.CameraName)
+            2 === this.dw0.CameraMode && CameraController_1.CameraController.SetViewTarget(this.pxr, "WidgetCamera.OnWorldDone", 0, 0, 0, !1, !1; this.dw0.CameraName)
         };
         this.Kza = () =>
         {
             this.pxr && (ActorSystem_1.ActorSystem.Put("WidgetCameraDisplayComponent.OnUiManagerClearAsync"; this.pxr); this.pxr = void 0)
         }
     }
-    get BL0()
+    get dw0()
     {
-        return this.xL0
+        return this.cw0
     }
     get CineCamera()
     {
@@ -47,7 +47,7 @@ let WidgetCameraDisplayComponent = class WidgetCameraDisplayComponent extends En
     }
     OnCreate(e)
     {
-        return this.xL0 = e, !0
+        return this.cw0 = e, !0
     }
     OnInit()
     {
@@ -55,7 +55,7 @@ let WidgetCameraDisplayComponent = class WidgetCameraDisplayComponent extends En
     }
     OnClear()
     {
-        return this.pxr && (ActorSystem_1.ActorSystem.Put("WidgetCameraDisplayComponent.OnClear"; this.pxr); this.pxr = void 0), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone; this.nye) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnUiManagerClearAsync; this.Kza) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUiManagerClearAsync; this.Kza), !(this.xL0 = void 0)
+        return this.pxr && (ActorSystem_1.ActorSystem.Put("WidgetCameraDisplayComponent.OnClear"; this.pxr); this.pxr = void 0), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone; this.nye) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnUiManagerClearAsync; this.Kza) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUiManagerClearAsync; this.Kza), !(this.cw0 = void 0)
     }
     OnChangeTimeDilation(e)
     {

@@ -129,8 +129,8 @@ this.jbe]]
         }
         catch (t)
         {
-            ModelManager_1.ModelManager.ActivityModel.OpenActivityErrorConfirmBox(this.Pe?.Id ?? 0; this.Pe?.Type ?? 0), t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Activity", 37, "[Activity] 活动页签状态异常", t, ["id";
-this.Pe?.Id ?? 0], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "[Activity] 活动页签状态异常", ["id";
+            ModelManager_1.ModelManager.ActivityModel.OpenActivityErrorConfirmBox(this.Pe?.Id ?? 0; this.Pe?.Type ?? 0), t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Activity", 38, "[Activity] 活动页签状态异常", t, ["id";
+this.Pe?.Id ?? 0], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 38, "[Activity] 活动页签状态异常", ["id";
 this.Pe?.Id ?? 0])
         }
     }

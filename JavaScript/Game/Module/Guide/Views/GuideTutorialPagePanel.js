@@ -36,7 +36,9 @@ class GuideTutorialPagePanel extends UiPanelBase_1.UiPanelBase
     Init(e)
     {
         this.SetRootActor(e.GetOwner(), !0);
-        this.pZt = new GuideDescribeNew_1.GuideDescribeNew(this.GetText(2))
+        this.pZt = new GuideDescribeNew_1.GuideDescribeNew(this.GetText(2));
+        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem());
+        this.GetTexture(3).SetUIActive(!1)
     }
     RefreshPage(e)
     {

@@ -9,6 +9,7 @@ LanguageSystem_1 = require("../../../Core/Common/LanguageSystem");
 Log_1 = require("../../../Core/Common/Log");
 CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById");
 PublicUtil_1 = require("../../Common/PublicUtil");
+TimeUtil_1 = require("../../Common/TimeUtil");
 ConfigManager_1 = require("../../Manager/ConfigManager");
 ModelManager_1 = require("../../Manager/ModelManager");
 ScrollViewDataBase_1 = require("../Util/ScrollView/ScrollViewDataBase");
@@ -27,6 +28,8 @@ class MailData extends ScrollViewDataBase_1.ScrollViewDataBase
         this.Content = "";
         this.Sender = "";
         this.ExpiryTime = 0;
+        this.IsIntervalMail = !1;
+        this.IntervalExpiryTime = 0;
         this.AttachmentInfos = [];
         this.ReadTime = 0;
         this.pyi = 0;
@@ -36,6 +39,8 @@ class MailData extends ScrollViewDataBase_1.ScrollViewDataBase
         this.Syi = 0;
         this.yyi = "";
         this.Iyi = 0;
+        this.Pzv = 0;
+        this.Azv = 0;
         this.Tyi = "";
         this.Lyi = "";
         this.Dyi = "";
@@ -45,7 +50,9 @@ class MailData extends ScrollViewDataBase_1.ScrollViewDataBase
         this.Pyi = "";
         this.vjs = !0;
         this.WKa = !1;
-        this.tMC = 0
+        this.tMC = 0;
+        this.IsFavorite = !1;
+        this.aFl = 0
     }
     GetAttachmentStatus()
     {
@@ -53,7 +60,7 @@ class MailData extends ScrollViewDataBase_1.ScrollViewDataBase
     }
     SetAttachmentStatus(t)
     {
-        this.pyi = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 27, "邮件详情：设置附件领取状态", ["MailId";
+        this.pyi = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 28, "邮件详情：设置附件领取状态", ["MailId";
 this.Id], ["attachmentStatus", t])
     }
     GetWasScanned()
@@ -62,7 +69,7 @@ this.Id], ["attachmentStatus", t])
     }
     SetWasScanned(t)
     {
-        this.vyi = 1 === t ? t : 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 27, "邮件详情：设置阅读状态", ["MailId";
+        this.vyi = 1 === t ? t : 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 28, "邮件详情：设置阅读状态", ["MailId";
 this.Id], ["scanned", t])
     }
     SetShowSubIconId(t)
@@ -76,6 +83,14 @@ this.Id], ["scanned", t])
     SetShowSubContentJumpId(t)
     {
         this.Iyi = t
+    }
+    SetShowSubContentJumpParam(t)
+    {
+        this.Pzv = t
+    }
+    SetShowSubContentJumpParam2(t)
+    {
+        this.Azv = t
     }
     SetQuestionActiveId(t)
     {
@@ -139,16 +154,21 @@ this.Id], ["scanned", t])
         this.yyi = "FFFFFFFF";
         this.Syi = 0;
         this.Iyi = 0;
+        this.Pzv = 0;
+        this.Azv = 0;
         this.Dyi = "";
         this.Ryi = !1;
         this.Tyi = "";
         this.Eyi = "";
-        for (const s of t.split(","))
+        var e = Array.from(MailParamHandlerDefine_1.mailParamHandlerMapDefine.keys()).sort((t, e) => e.length - t.length).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+        e = new RegExp(`[,\\s;
+]+(?=(?:${e})(?:=|$))`);
+        for (const r of t.split(e).filter(t => 0 < t.length))
         {
-            var e = s.indexOf("=");
-            i = -1 !== e ? s.substring(0, e) : s;
-            i = MailParamHandlerDefine_1.mailParamHandlerMapDefine.get(i);
-            i ? (e = -1 !== e ? s.substring(e + 1) : "", i.Handler(this, e)) : this.Eyi = this.Eyi.concat(s)
+            var i = r.indexOf("=");
+            s = -1 !== i ? r.substring(0, i) : r;
+            s = MailParamHandlerDefine_1.mailParamHandlerMapDefine.get(s);
+            s ? (i = -1 !== i ? r.substring(i + 1) : "", s.Handler(this, i)) : this.Eyi = this.Eyi.concat(r)
         }
     }
     GetIfLandscape()
@@ -208,9 +228,21 @@ ${t.GetServerId()?.toString()}&parmsign=${e}&langv=` + i
     {
         return this.Lyi
     }
+    GetLinkButtonTitle()
+    {
+        return 0 < this.Eyi.length ? this.Eyi : this.Lyi
+    }
     GetSubContentJumpId()
     {
         return this.Iyi
+    }
+    GetSubContentJumpParam()
+    {
+        return this.Pzv
+    }
+    GetSubContentJumpParam2()
+    {
+        return this.Azv
     }
     GetSender()
     {
@@ -223,6 +255,31 @@ ${t.GetServerId()?.toString()}&parmsign=${e}&langv=` + i
     GetExpiryTime()
     {
         return this.ExpiryTime
+    }
+    IsPastScheduledDeletionTime()
+    {
+        var t;
+        return !(!this.IsIntervalMail || (t = 0 < this.IntervalExpiryTime ? this.IntervalExpiryTime : this.ExpiryTime) <= 0) && t <= TimeUtil_1.TimeUtil.GetServerTimeStamp() / TimeUtil_1.TimeUtil.InverseMillisecond
+    }
+    NeedExpiredUnfavoriteConfirm()
+    {
+        return this.IsIntervalMail && this.IsFavorite && this.IsPastScheduledDeletionTime()
+    }
+    CanShowFavoriteControl()
+    {
+        return this.GetWasScanned() && 2 !== this.GetAttachmentStatus()
+    }
+    SetFavorite(t)
+    {
+        this.IsFavorite = t
+    }
+    SetAddReason(t)
+    {
+        this.aFl = t
+    }
+    GetAddReason()
+    {
+        return this.aFl
     }
 }
 exports.MailData = MailData;

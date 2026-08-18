@@ -402,7 +402,7 @@ class TowerModel extends ModelBase_1.ModelBase
     }
     SetLoopTowerIsClickSeason(e)
     {
-        ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_LoopTowerIsClickSeason).Set(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotAdventurePeriodicityTabUpdate)
+        ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_LoopTowerIsClickSeason).Set(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotAdventurePeriodicityTabUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, exports.TOWER_LOOP_ACTIVITY_ID)
     }
     GetLoopTowerIsClickShop()
     {

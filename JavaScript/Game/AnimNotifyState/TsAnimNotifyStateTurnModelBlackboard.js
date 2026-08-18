@@ -3,11 +3,11 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-Quat_1 = require("../../Core/Utils/Math/Quat");
+const Quat_1 = require("../../Core/Utils/Math/Quat");
 Rotator_1 = require("../../Core/Utils/Math/Rotator");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 ControllerHolder_1 = require("../Manager/ControllerHolder");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
 tmpQuat = Quat_1.Quat.Create();
 class TurnModelBlackboardParams
 {
@@ -19,7 +19,7 @@ class TurnModelBlackboardParams
         this.RunTime = 0
     }
 }
-class TsAnimNotifyStateTurnModelBlackboard extends UE.KuroAnimNotifyState
+class TsAnimNotifyStateTurnModelBlackboard extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -32,6 +32,7 @@ class TsAnimNotifyStateTurnModelBlackboard extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
+        super.Constructor();
         this.ParamsMap = new Map
     }
     Init()

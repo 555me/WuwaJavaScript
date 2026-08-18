@@ -39,7 +39,7 @@ class DamageShare extends ExtraEffectBase_1.BuffEffect
     }
     OnExecute(t)
     {
-        return this.InstigatorEntityId === this.OwnerEntity.Id ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 19, "[DamageShare] Cannot Share damage to oneself.", ["entityId";
+        return this.InstigatorEntityId === this.OwnerEntity.Id ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 20, "[DamageShare] Cannot Share damage to oneself.", ["entityId";
 this.InstigatorEntityId]), [void 0, 0]) : t ? this.IsShareable(t.CalculateType) ? [this.InstigatorEntityId;
 this.ShareRate] : void 0 : [void 0, 0]
     }

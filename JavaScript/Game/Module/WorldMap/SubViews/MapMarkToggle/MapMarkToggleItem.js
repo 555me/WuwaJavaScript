@@ -15,7 +15,7 @@ class MapMarkToggleItem extends GridProxyAbstract_1.GridProxyAbstract
         this.DNl = void 0;
         this.Cke = t =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 69; this.constructor.name, ["IsChecked";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70; this.constructor.name, ["IsChecked";
 1 === t]);
             this.DNl?.SetToggleStateCallback?.(t)
         }

@@ -252,7 +252,7 @@ this.nZe(i, 2)])
         n = ModelManager_1.ModelManager.BattleUiModel.GetRoleData(e);
         h = ModelManager_1.ModelManager.BattleUiModel.GetRoleData(t);
         this.kze = t;
-        this.kze && ((i = this.$ze(this.kze)) ? (n ? (s = ModelManager_1.ModelManager.PlayerInfoModel.GetId() ?? 0, i.Refresh(s, n.CreatureRoleId ?? 0, n.CreatureSkinId ?? 0, n); this.$n1.RefreshVisible(e, !1, i.PrefabIndex); this.$n1.RefreshVisible(t, !0, i.PrefabIndex)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 48, "角色上场时找不到下场角色数据"), i.ResetItem()), n && h && h.GameplayTagComponent.HasTag(-1732116741) && i.ActivateConcertoChangeEffect(h.ElementType, n.ElementType)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 17, "角色上场时找不到之前的头像"))
+        this.kze && ((i = this.$ze(this.kze)) ? (n ? (s = ModelManager_1.ModelManager.PlayerInfoModel.GetId() ?? 0, i.Refresh(s, n.CreatureRoleId ?? 0, n.CreatureSkinId ?? 0, n); this.$n1.RefreshVisible(e, !1, i.PrefabIndex); this.$n1.RefreshVisible(t, !0, i.PrefabIndex)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 49, "角色上场时找不到下场角色数据"), i.ResetItem()), n && h && h.GameplayTagComponent.HasTag(-1732116741) && i.ActivateConcertoChangeEffect(h.ElementType, n.ElementType)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 17, "角色上场时找不到之前的头像"))
     }
     RefreshOnDelayShow()
     {}

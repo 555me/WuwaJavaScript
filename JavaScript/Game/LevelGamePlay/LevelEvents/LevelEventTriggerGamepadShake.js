@@ -19,7 +19,7 @@ class LevelEventTriggerGamepadShake extends LevelGeneralBase_1.LevelEventBase
     }
     ExecuteNew(e, r, t)
     {
-        !e || StringUtils_1.StringUtils.IsBlank(e.KuroForceFeedbackEffect) ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "执行行为LevelEventTriggerGamepadShake失败，参数错误") : ControllerHolder_1.ControllerHolder.GamepadController.TriggerGamepadShakeEvent(e; this.$Cg)
+        !e || StringUtils_1.StringUtils.IsBlank(e.KuroForceFeedbackEffect) ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 19, "执行行为LevelEventTriggerGamepadShake失败，参数错误") : ControllerHolder_1.ControllerHolder.GamepadController.TriggerGamepadShakeEvent(e; this.$Cg)
     }
     OnUpdateGuarantee()
     {

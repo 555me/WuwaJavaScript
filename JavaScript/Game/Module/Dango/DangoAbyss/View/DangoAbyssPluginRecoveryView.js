@@ -73,7 +73,7 @@ class DangoAbyssPluginRecoveryView extends UiViewBase_1.UiViewBase
         };
         this.p5t = () =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 75, "OnClickConfirm");
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 76, "OnClickConfirm");
             this.GetItem(11).SetUIActive(!1);
             this.GetButton(12).RootUIComp.SetUIActive(!1);
             var e = ModelManager_1.ModelManager.DangoAbyssModel.GetRecoverySelectionCountMap(this.gh1);

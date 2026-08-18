@@ -216,7 +216,7 @@ this.Poe])
         }
         Tick()
         {
-            Time_1.Time.Frame !== Time_1.Time.LastPauseTimeFrame && Time_1.Time.Frame !== Time_1.Time.LastResumeTimeFrame && Time_1.Time.Frame !== Time_1.Time.LastResumeTimeFrame + 1 && this.Bte.CharActorComp?.Valid && (this.AiSenseGroup ? this.Poe || (this.d3r === Time_1.Time.Frame ? Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 36, "[AsyncAiPerception::Tick] Execute twice or more in one frame. Error!!!!") : (this.d3r = Time_1.Time.Frame; this.fi_())) : this.Koe())
+            Time_1.Time.Frame !== Time_1.Time.LastPauseTimeFrame && Time_1.Time.Frame !== Time_1.Time.LastResumeTimeFrame && Time_1.Time.Frame !== Time_1.Time.LastResumeTimeFrame + 1 && this.Bte.CharActorComp?.Valid && (this.AiSenseGroup ? this.Poe || (this.d3r === Time_1.Time.Frame ? Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 37, "[AsyncAiPerception::Tick] Execute twice or more in one frame. Error!!!!") : (this.d3r = Time_1.Time.Frame; this.fi_())) : this.Koe())
         }
         fi_()
         {

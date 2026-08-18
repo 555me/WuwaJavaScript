@@ -34,7 +34,7 @@ class PlatformSdkMac extends PlatformSdkBase_1.PlatformSdkBase
         this.CustomerServiceResultCallBack = e =>
         {
             var r = Json_1.Json.Parse(e);
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "当前客服红点数量", ["num", e]), r && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "当前客服红点数量", ["num", r.isredot]); this.CurrentCustomerShowState = 0 < r.isredot), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkCustomerRedPointRefresh)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "当前客服红点数量", ["num", e]), r && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "当前客服红点数量", ["num", r.isredot]); this.CurrentCustomerShowState = 0 < r.isredot), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkCustomerRedPointRefresh)
         }
     }
     OnInit()
@@ -51,7 +51,7 @@ class PlatformSdkMac extends PlatformSdkBase_1.PlatformSdkBase
         t = ModelManager_1.ModelManager.PlayerInfoModel;
         o = new KuroSdkData_1.OpenCustomerServiceParamMac;
         e = (o.islogin = r.IsSdkLoggedIn() ? 1 : 0; o.from = e; o.RoleId = this.GetCustomServerRoleId(); o.RoleName = t.GetAccountName() ?? ""; o.ServerId = r.GetServerId() ?? ""; o.ServerName = r.GetServerName() ?? ""; o.RoleLevel = t.GetPlayerLevel() ? t.GetPlayerLevel().toString() : ""; o.ExtendsInfo = this.GetCustomServerExtendsInfo(), Json_1.Json.Stringify(o));
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "MacCustomerService", ["json", e]), ue_1.KuroSDKManager.OpenCustomerService(e)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "MacCustomerService", ["json", e]), ue_1.KuroSDKManager.OpenCustomerService(e)
     }
     GetChannelId()
     {
@@ -60,7 +60,7 @@ class PlatformSdkMac extends PlatformSdkBase_1.PlatformSdkBase
     SetFont()
     {
         var e = ModelManager_1.ModelManager.KuroSdkModel.GetDeviceFontAsset();
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "Mac SetFont", ["fontPath", e]), ue_1.KuroSDKManager.SetFont(e)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "Mac SetFont", ["fontPath", e]), ue_1.KuroSDKManager.SetFont(e)
     }
     BSe(e)
     {

@@ -55,7 +55,7 @@ class PinballPlotView extends UiTickViewBase_1.UiTickViewBase
         {
             "Switch_In" === e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPinballBattleViewSwitchIn)
         };
-        this.FKp = () =>
+        this.jKp = () =>
         {
             this.GetItem(7).SetUIActive(!1)
         };
@@ -224,7 +224,7 @@ this.GTC]]
         this.xgp();
         this.GetItem(7).SetUIActive(!1);
         this.GetItem(25).SetUIActive(!1);
-        this.UiViewSequence.AddSequenceFinishEvent("Scene_Out"; this.FKp);
+        this.UiViewSequence.AddSequenceFinishEvent("Scene_Out"; this.jKp);
         this.UiViewSequence.StartSequenceName = "Switch_In";
         this.UiViewSequence.CloseSequenceName = "Switch_Out";
         this.RootActor.OnSequencePlayEvent.Bind(this.Wpu)

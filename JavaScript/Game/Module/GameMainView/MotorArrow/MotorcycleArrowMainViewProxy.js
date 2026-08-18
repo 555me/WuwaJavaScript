@@ -22,6 +22,10 @@ class MotorcycleArrowMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy
         this.DesktopSkillPanel = void 0;
         this.Uht = void 0
     }
+    get BattleUiCommonChildVisibleReason()
+    {
+        return 4
+    }
     async OnBeforeStartAsync()
     {
         this.Oht(), await Promise.all([this.uRd();
@@ -56,13 +60,13 @@ this.oXc()])
     {
         this.FightInfoPanel.Show();
         this.MobileSkillPanel?.Show();
-        this.DesktopSkillPanel?.Show(), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.AddBattleUiCommonChildVisibleReason(4), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(0, 39, !1, !0)
+        this.DesktopSkillPanel?.Show(), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(0, 39, !1, !0)
     }
     OnAfterHide()
     {
         this.FightInfoPanel.Hide();
         this.MobileSkillPanel?.Hide();
-        this.DesktopSkillPanel?.Hide(), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveBattleUiCommonChildVisibleReason(4), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(0, 39, !0, !0)
+        this.DesktopSkillPanel?.Hide(), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(0, 39, !0, !0)
     }
     Oht()
     {

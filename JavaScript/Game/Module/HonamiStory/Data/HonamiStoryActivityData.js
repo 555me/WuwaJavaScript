@@ -41,12 +41,12 @@ class HonamiStoryActivityData extends ActivityData_1.ActivityBaseData
     OnInit(t)
     {
         t = t.I$d;
-        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 58, "HonamiStoryActivityData初始化 无效activityInfo") : (ModelManager_1.ModelManager.HonamiStoryModel.InitActivityInfo(this.Id, t); this.uQd(); this.cQd(); this.cwm(); this.dQd(); this.pYd(); this.g5d(); this.InitSubQuestTaskDataList(t.C4d); this.UpdateHonamiStoryAreaDataList(t.w$d); this.UpdateHonamiStoryMascotDataList(t.R$d); this.UpdatePermanentTaskDataList(t.nbm); this.UpdateLimitTaskDataList(t.L$d); this.UpdateScoreRewardDataList(t.P$d); this.UpdateItemCollectionDataList(t.b$d); this.RefreshTowerData(t.i1m); this.NZm())
+        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 59, "HonamiStoryActivityData初始化 无效activityInfo") : (ModelManager_1.ModelManager.HonamiStoryModel.InitActivityInfo(this.Id, t); this.uQd(); this.cQd(); this.cwm(); this.dQd(); this.pYd(); this.g5d(); this.InitSubQuestTaskDataList(t.C4d); this.UpdateHonamiStoryAreaDataList(t.w$d); this.UpdateHonamiStoryMascotDataList(t.R$d); this.UpdatePermanentTaskDataList(t.nbm); this.UpdateLimitTaskDataList(t.L$d); this.UpdateScoreRewardDataList(t.P$d); this.UpdateItemCollectionDataList(t.b$d); this.RefreshTowerData(t.i1m); this.NZm())
     }
     PhraseEx(t)
     {
         t = t.I$d;
-        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 58, "HonamiStoryActivityDataPhrase 无效activityInfo") : (ModelManager_1.ModelManager.HonamiStoryModel.UpdateActivityInfo(this.Id, t); this.UpdateHonamiStoryAreaDataList(t.w$d); this.UpdateHonamiStoryMascotDataList(t.R$d); this.UpdatePermanentTaskDataList(t.nbm); this.UpdateLimitTaskDataList(t.L$d); this.UpdateScoreRewardDataList(t.P$d); this.UpdateItemCollectionDataList(t.b$d); this.UpdateSubQuestTaskDataList(t.C4d); this.RefreshTowerData(t.i1m), ModelManager_1.ModelManager.HonamiStoryModel.SetTotalRevenueInternal(t.sbm))
+        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 59, "HonamiStoryActivityDataPhrase 无效activityInfo") : (ModelManager_1.ModelManager.HonamiStoryModel.UpdateActivityInfo(this.Id, t); this.UpdateHonamiStoryAreaDataList(t.w$d); this.UpdateHonamiStoryMascotDataList(t.R$d); this.UpdatePermanentTaskDataList(t.nbm); this.UpdateLimitTaskDataList(t.L$d); this.UpdateScoreRewardDataList(t.P$d); this.UpdateItemCollectionDataList(t.b$d); this.UpdateSubQuestTaskDataList(t.C4d); this.RefreshTowerData(t.i1m), ModelManager_1.ModelManager.HonamiStoryModel.SetTotalRevenueInternal(t.sbm))
     }
     GetExDataFinishShowState()
     {
@@ -101,11 +101,11 @@ class HonamiStoryActivityData extends ActivityData_1.ActivityBaseData
     {
         var a = this.o5d.get(t);
         if (void 0 !== a) return a;
-        Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryAreaData 无效Id", ["Id", t])
+        Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 79, "HonamiStoryAreaData 无效Id", ["Id", t])
     }
     GetHonamiStoryAreaDataList()
     {
-        return 0 === this.zOl.length && Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryAreaDataList为空");
+        return 0 === this.zOl.length && Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 79, "HonamiStoryAreaDataList为空");
         this.zOl
     }
     GetHonamiStoryMascotAreaDataList()
@@ -170,7 +170,7 @@ class HonamiStoryActivityData extends ActivityData_1.ActivityBaseData
     {
         var a = this.n5d.get(t);
         if (void 0 !== a) return a;
-        Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryMascotData 无效Id", ["Id", t])
+        Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 79, "HonamiStoryMascotData 无效Id", ["Id", t])
     }
     GetHonamiStoryMascotDataListByAreaId(t)
     {
@@ -211,7 +211,7 @@ class HonamiStoryActivityData extends ActivityData_1.ActivityBaseData
     {
         var a = this.LEu.get(t);
         if (void 0 !== a) return a;
-        Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryPermanentTaskData 无效Id", ["Id", t])
+        Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 79, "HonamiStoryPermanentTaskData 无效Id", ["Id", t])
     }
     GetPermanentTaskDataList()
     {
@@ -260,7 +260,7 @@ class HonamiStoryActivityData extends ActivityData_1.ActivityBaseData
     {
         var a = this.wEu.get(t);
         if (void 0 !== a) return a;
-        Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryLimitTaskData 无效Id", ["Id", t])
+        Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 79, "HonamiStoryLimitTaskData 无效Id", ["Id", t])
     }
     GetLimitTaskDataList()
     {
@@ -357,7 +357,7 @@ class HonamiStoryActivityData extends ActivityData_1.ActivityBaseData
     {
         var a = this.CAm.get(t);
         if (void 0 !== a) return a;
-        Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryAreaTaskData 无效Id", ["Id", t])
+        Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 79, "HonamiStoryAreaTaskData 无效Id", ["Id", t])
     }
     GetSubQuestTaskDataList()
     {
@@ -383,7 +383,7 @@ class HonamiStoryActivityData extends ActivityData_1.ActivityBaseData
     {
         var a = this.u5d.get(t);
         if (void 0 !== a) return a;
-        Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "HonamiStoryItemCollectionData 无效Id", ["Id", t])
+        Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 79, "HonamiStoryItemCollectionData 无效Id", ["Id", t])
     }
     GetItemCollectionDataList()
     {

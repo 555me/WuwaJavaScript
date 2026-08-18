@@ -59,7 +59,7 @@ class NewSoundDetectItem extends GridProxyAbstract_1.GridProxyAbstract
         this.DAp = void 0;
         this.xAp = void 0;
         this.oO_ = void 0;
-        this.oQp = void 0;
+        this.dQp = void 0;
         this.YVe = () =>
         {
             return new NewSoundDetectRewardItem_1.NewSoundDetectRewardItem
@@ -94,7 +94,7 @@ class NewSoundDetectItem extends GridProxyAbstract_1.GridProxyAbstract
                 if (29 === this.Pe.Conf.Secondary) return (t = ModelManager_1.ModelManager.WeeklyRogueModel?.ActivityData) ? (e = {
                     MarkId: t.GetCycleConfig().MapMark,
                     MarkType: 6
-                }, void UiManager_1.UiManager.OpenView("WorldMapView", e)) : void(Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 34, "点击周常肉鸽追踪 活动数据为空"));
+                }, void UiManager_1.UiManager.OpenView("WorldMapView", e)) : void(Log_1.Log.CheckError() && Log_1.Log.Error("WeeklyRogue", 35, "点击周常肉鸽追踪 活动数据为空"));
                 if (61 === this.Pe.Conf?.Secondary)
                 {
                     if (ModelManager_1.ModelManager.OnlineModel.GetIsTeamModel()) return void ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ErrorCode_600064_Text");
@@ -180,14 +180,14 @@ this.ru_]]
         this.Z4_ = new NewSoundWeeklyRogueItem_1.NewSoundWeeklyRogueItem;
         this.DAp = new NewSoundVisionItem_1.NewSoundVisionItem;
         this.xAp = new NewSoundNoSoundAreaItem_1.NewSoundNoSoundAreaItem;
-        this.oQp = new RoleDevelopItemRoleBadge_1.RoleDevelopItemRoleBadge, await Promise.all([this.D8e.CreateByActorAsync(this.GetItem(2).GetOwner());
+        this.dQp = new RoleDevelopItemRoleBadge_1.RoleDevelopItemRoleBadge, await Promise.all([this.D8e.CreateByActorAsync(this.GetItem(2).GetOwner());
 this.R8e.CreateByActorAsync(this.GetItem(5).GetOwner());
 this.U8e.CreateByActorAsync(this.GetItem(4).GetOwner());
 this.A8e.CreateByActorAsync(this.GetItem(3).GetOwner());
 this.Z4_.CreateByActorAsync(this.GetItem(10).GetOwner());
 this.DAp.CreateByActorAsync(this.GetItem(13).GetOwner());
 this.xAp.CreateByActorAsync(this.GetItem(14).GetOwner());
-this.oQp.CreateByActorAsync(this.GetItem(15).GetOwner())])
+this.dQp.CreateByActorAsync(this.GetItem(15).GetOwner())])
     }
     SyncStart()
     {
@@ -203,7 +203,7 @@ this.oQp.CreateByActorAsync(this.GetItem(15).GetOwner())])
         this.Z4_ = new NewSoundWeeklyRogueItem_1.NewSoundWeeklyRogueItem;
         this.DAp = new NewSoundVisionItem_1.NewSoundVisionItem;
         this.xAp = new NewSoundNoSoundAreaItem_1.NewSoundNoSoundAreaItem;
-        this.oQp = new RoleDevelopItemRoleBadge_1.RoleDevelopItemRoleBadge;
+        this.dQp = new RoleDevelopItemRoleBadge_1.RoleDevelopItemRoleBadge;
         this.D8e.CreateByActor(this.GetItem(2).GetOwner());
         this.R8e.CreateByActor(this.GetItem(5).GetOwner());
         this.U8e.CreateByActor(this.GetItem(4).GetOwner());
@@ -211,7 +211,7 @@ this.oQp.CreateByActorAsync(this.GetItem(15).GetOwner())])
         this.Z4_.CreateByActor(this.GetItem(10).GetOwner());
         this.DAp.CreateByActor(this.GetItem(13).GetOwner());
         this.xAp.CreateByActor(this.GetItem(14).GetOwner());
-        this.oQp.CreateByActor(this.GetItem(15).GetOwner())
+        this.dQp.CreateByActor(this.GetItem(15).GetOwner())
     }
     OnStart()
     {
@@ -261,12 +261,12 @@ this.oQp.CreateByActorAsync(this.GetItem(15).GetOwner())])
         }
         this.L8e?.Update(e);
         var n = ModelManager_1.ModelManager.RoleDevelopModel;
-        s = void 0 !== this.oQp && void 0 !== n && 0 !== n.DevTargetRoleId && n.GetDevelopRoleDeficitDetectionIdSet().has(o.Conf.Id);
-        s = (this.oQp?.SetUiActive(s), s && this.oQp.SetRoleHeadIconPath(n.GetDevelopRoleSmallIconPath()), ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByData(o));
+        s = void 0 !== this.dQp && void 0 !== n && 0 !== n.DevTargetRoleId && n.GetDevelopRoleDeficitDetectionIdSet().has(o.Conf.Id);
+        s = (this.dQp?.SetUiActive(s), s && this.dQp.SetRoleHeadIconPath(n.GetDevelopRoleSmallIconPath()), ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByData(o));
         n = s || !o.IsLock;
         this.GetItem(7).SetUIActive(!1);
         this.ZAt?.SetUiActive(n);
-        this.ZAt?.SetLocalTextNew(this.bfv());
+        this.ZAt?.SetLocalTextNew(this.IMv());
         63 === this.Pe.Conf.Secondary || 64 === this.Pe.Conf.Secondary || 61 === this.Pe.Conf.Secondary ? (this.GetItem(6).SetUIActive(!1); this.GetItem(11).SetUIActive(!n)) : (this.GetItem(6).SetUIActive(!n); this.GetItem(11).SetUIActive(!1));
         6 === r || 62 === r ? (n = ModelManager_1.ModelManager.AdventureGuideModel.IsRoleTutorialNew(o.Conf.Id) && !ModelManager_1.ModelManager.AdventureGuideModel.IsDetectionFinished(this.Pe); this.GetItem(9).SetUIActive(n)) : (r = ModelManager_1.ModelManager.AdventureGuideModel.IsDetectionNewContentOpen(o); n = !s && r; this.GetItem(9).SetUIActive(n), n && ModelManager_1.ModelManager.AdventureGuideModel.SetAdventureItemNew(o.Conf.Id));
         let a = 0;
@@ -310,15 +310,15 @@ this.oQp.CreateByActorAsync(this.GetItem(15).GetOwner())])
         var e, t, i;
         ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByData(this.Pe) ? this.oql() : !ModelManager_1.ModelManager.AdventureGuideModel.TryAdventureJumpByDungeon(this.Pe.DungeonDetectionRecord) && (e = ModelManager_1.ModelManager.AdventureGuideModel.GetSoundAreaDetectData(this.Pe.Conf.Id); i = this.Pe.Conf.JumpType ?? 0; t = e.Conf.DungeonId; 2 === i || (i = ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetConfig(t), ControllerHolder_1.ControllerHolder.AdventureGuideController.IsMarkUnlock(i.MarkId))) && (ModelManager_1.ModelManager.AdventureGuideModel.SetFromManualDetect(!0), ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForDetection(2 !== e.Conf.Secondary ? Protocol_1.Aki.Protocol.r8n.sxu : Protocol_1.Aki.Protocol.r8n.Proto_SilentArea, [t]; this.Pe.Conf.Id))
     }
-    Pfv()
+    TMv()
     {
         var e;
         return 0 === this.Pe.Type ? (e = ModelManager_1.ModelManager.AdventureGuideModel.GetSoundAreaDetectData(this.Pe.Conf.Id)) ? ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetConfig(e.Conf.DungeonId)?.MarkId : void 0 : ModelManager_1.ModelManager.AdventureGuideModel.GetSilentAreaDetectData(this.Pe.Conf.Id)?.Conf.MarkId
     }
-    bfv()
+    IMv()
     {
         var e = this.Pe.Conf.JumpType ?? 0;
-        return 0 !== e && (1 === e || void 0 !== (e = this.Pfv()) && ModelManager_1.ModelManager.MapModel.MapMarkIsCanTeleport(e) || ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByData(this.Pe)) ? "NewSoundDetectDirectChallenge" : "NewSoundDetectGoTo"
+        return 0 !== e && (1 === e || void 0 !== (e = this.TMv()) && ModelManager_1.ModelManager.MapModel.MapMarkIsCanTeleport(e) || ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByData(this.Pe)) ? "NewSoundDetectDirectChallenge" : "NewSoundDetectGoTo"
     }
     oql()
     {

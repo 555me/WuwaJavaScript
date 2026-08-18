@@ -106,14 +106,14 @@ class GeneralLogicTreeModel extends ModelBase_1.ModelBase
             case Protocol_1.Aki.Protocol.hps.Proto_BtTypeRecall:
             case Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest:
                 var s = ModelManager_1.ModelManager.QuestNewModel.GetQuest(i.sEs);
-                s ? (n = s.IsHideInTaskList || 11 === s.Type; r = new BaseBehaviorTree_1.BaseBehaviorTree(t, i.sEs, i.hps, s.DungeonId, s.QuestMarkId, s.OnlineType; s.GetUiPriority(), s.IsNewQuest, n); s.SetUpBehaviorTree(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "创建任务行为树时：任务不存在", ["任务Id", i.sEs]);
+                s ? (n = s.IsHideInTaskList || 11 === s.Type; r = new BaseBehaviorTree_1.BaseBehaviorTree(t, i.sEs, i.hps, s.DungeonId, s.QuestMarkId, s.OnlineType; s.GetUiPriority(), s.IsNewQuest, n); s.SetUpBehaviorTree(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "创建任务行为树时：任务不存在", ["任务Id", i.sEs]);
                 break;
             case Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay:
             {
                 var n = ModelManager_1.ModelManager.LevelPlayModel.GetProcessingLevelPlayInfo(i.sEs);
                 if (!n)
                 {
-                    Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "创建玩法行为树时：玩法不存在", ["玩法Id", i.sEs]);
+                    Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "创建玩法行为树时：玩法不存在", ["玩法Id", i.sEs]);
                     break
                 }
                 let e = void 0;
@@ -126,7 +126,7 @@ class GeneralLogicTreeModel extends ModelBase_1.ModelBase
                 s = ModelManager_1.ModelManager.InstanceDungeonModel.GetInstanceDungeonInfo();
                 if (!s)
                 {
-                    Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "创建副本行为树时：副本不存在", ["副本Id", i.sEs]);
+                    Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "创建副本行为树时：副本不存在", ["副本Id", i.sEs]);
                     break
                 }
                 let e = GeneralLogicTreeDefine_1.COMMONLEVELPLAY_TRACKICONID;
@@ -145,7 +145,7 @@ class GeneralLogicTreeModel extends ModelBase_1.ModelBase
                 break
             }
             default:
-                Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "创建行为树时找不到对应的行为树类型", ["行为树类型Id", i.hps])
+                Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "创建行为树时找不到对应的行为树类型", ["行为树类型Id", i.hps])
         }
         if (r)
         {
@@ -154,7 +154,7 @@ class GeneralLogicTreeModel extends ModelBase_1.ModelBase
             let e = this.gYt.get(i.hps);
             return e || (e = new Map; this.gYt.set(i.hps, e)), e.set(t, r), r.InitTree(i, o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnCreateBehaviorTree, t), r
         }
-        Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "创建行为树失败", ["行为树类型Id", i.hps], ["行为树Id", i.sEs])
+        Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "创建行为树失败", ["行为树类型Id", i.hps], ["行为树Id", i.sEs])
     }
     RemoveBehaviorTree(e; i = 0)
     {
@@ -243,6 +243,12 @@ class GeneralLogicTreeModel extends ModelBase_1.ModelBase
     {
         return void 0 !== this.pKs.get(e)
     }
+    IsInClosedSegmentOccupation()
+    {
+        for (var [e] of this.pKs)
+            if ("ClosedSegment" === ConfigManager_1.ConfigManager.QuestNewConfig.GetOccupationType(e)) return !0;
+        return !1
+    }
     GetOccupationTreeId(e)
     {
         return this.pKs.get(e)
@@ -260,7 +266,7 @@ class GeneralLogicTreeModel extends ModelBase_1.ModelBase
     }
     AddGuaranteeActionsWhenLogicTreeRemove(e, i, t)
     {
-        6 === t?.Type && (t = t.TreeIncId; this.GuaranteeActionsWhenLogicTreeRemove.has(t) || this.GuaranteeActionsWhenLogicTreeRemove.set(t, []), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GeneralLogicTree", 93, "当前节点已经结束或者进入新的存档点，存档点前的黑幕保底行为进行额外记录", ["保底行为", e]); this.GuaranteeActionsWhenLogicTreeRemove.get(t).push(
+        6 === t?.Type && (t = t.TreeIncId; this.GuaranteeActionsWhenLogicTreeRemove.has(t) || this.GuaranteeActionsWhenLogicTreeRemove.set(t, []), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GeneralLogicTree", 94, "当前节点已经结束或者进入新的存档点，存档点前的黑幕保底行为进行额外记录", ["保底行为", e]); this.GuaranteeActionsWhenLogicTreeRemove.get(t).push(
         {
             Name: e,
             Params: i
@@ -274,7 +280,7 @@ class GeneralLogicTreeModel extends ModelBase_1.ModelBase
             for (let e = r.length - 1; 0 <= e; e--)
             {
                 var o = r[e];
-                if (o.Name === t.Name) return r.splice(e, 1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GeneralLogicTree", 93, "移除额外记录的保底行为", ["保底行为", o]), 0 < r.length ? this.GuaranteeActionsWhenLogicTreeRemove.set(i, r) : this.GuaranteeActionsWhenLogicTreeRemove.delete(i), o
+                if (o.Name === t.Name) return r.splice(e, 1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("GeneralLogicTree", 94, "移除额外记录的保底行为", ["保底行为", o]), 0 < r.length ? this.GuaranteeActionsWhenLogicTreeRemove.set(i, r) : this.GuaranteeActionsWhenLogicTreeRemove.delete(i), o
             }
         }
     }

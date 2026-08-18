@@ -36,7 +36,7 @@ this.D1c]]
         this.GetGridLayout(4).RootUIComp.SetUIActive(!1);
         this.GetGridLayout(2).SetAlign(1);
         var e = this.OpenParam;
-        if (!e || e.length <= 0) Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 75, "Proto_AbyssPluginSynthesisResponse.Proto_OutputItems为空");
+        if (!e || e.length <= 0) Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 76, "Proto_AbyssPluginSynthesisResponse.Proto_OutputItems为空");
         else
         {
             var s = [];

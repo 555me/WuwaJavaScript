@@ -54,8 +54,8 @@ class MotorcycleDiyDecorationTabView extends UiTabViewBase_1.UiTabViewBase
         };
         this.GEg = (e, t) =>
         {
-            var i = this.eYp(e);
-            r = this.eYp(t);
+            var i = this.oYp(e);
+            r = this.oYp(t);
             return i !== r ? i - r : (i = e.QualityId) !== (r = t.QualityId) ? r - i : (r = e.SortIndex, t.SortIndex - r)
         };
         this.FEg = () =>
@@ -132,7 +132,7 @@ this.pmf]]
         }
         return r
     }
-    eYp(e)
+    oYp(e)
     {
         var t;
         return 0 === e.ItemId ? 0 : 1 === (t = ModelManager_1.ModelManager.MotorcycleDiyModel.GetDecorationState(e.ItemId)) ? 1 : ModelManager_1.ModelManager.MotorcycleDiyModel.CheckRedDotInViewOpenCache(e.ItemId) ? 2 : 2 === t ? 3 : 3 === t ? 4 : 4 === t ? 5 : 6

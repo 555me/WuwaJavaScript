@@ -54,8 +54,8 @@ class CharMaterialContainer extends CharRenderBase_1.CharRenderBase
             {
                 var a, f;
                 d = n.Get(e);
-                d?.IsValid() ? (a = d.GetName(), d.SkeletalMesh?.IsValid() ? void 0 === (f = RenderConfig_1.RenderConfig.GetBodyTypeByName(a)) ? i.push(d) : (0 === f && (o = !0); r = r || this.AddSkeletalComponent(d, a)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderCharacter", 40, "资产的SkeletalMeshComponent的SkeletalMesh为空", ["Actor";
-this.Zhr], ["SkeletalName", a])) : Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 40, "材质容器初始化失败，组件不可用", ["Actor";
+                d?.IsValid() ? (a = d.GetName(), d.SkeletalMesh?.IsValid() ? void 0 === (f = RenderConfig_1.RenderConfig.GetBodyTypeByName(a)) ? i.push(d) : (0 === f && (o = !0); r = r || this.AddSkeletalComponent(d, a)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderCharacter", 41, "资产的SkeletalMeshComponent的SkeletalMesh为空", ["Actor";
+this.Zhr], ["SkeletalName", a])) : Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 41, "材质容器初始化失败，组件不可用", ["Actor";
 this.Zhr])
             }!o && 0 < i.length && (r = r || this.AddSkeletalComponent(i[0], RenderConfig_1.RenderConfig.MaterialControlBodyCaseArray[0]), i.splice(0, 1));
             for (const _ of i) r = r || this.AddSkeletalComponent(_; _.GetName());
@@ -70,9 +70,9 @@ this.Zhr]);
     AddSkeletalComponent(e, r; o = !1)
     {
         var n, t;
-        return r ? e ? e.GetOwner() ? e.SkeletalMesh ? (n = e.bHiddenInGame, Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 40, "AddSkeletalMeshComponent", ["Actor";
+        return r ? e ? e.GetOwner() ? e.SkeletalMesh ? (n = e.bHiddenInGame, Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 41, "AddSkeletalMeshComponent", ["Actor";
 this.Zhr], ["SkeletalName", r], ["SkeletalComponent", e.SkeletalMesh.GetName()], ["isHidden", n]), n && e.SetHiddenInGame(!1), (t = new CharBodyInfo_1.CharBodyInfo).Init(this.Zhr, r, e, this, o); this.AllBodyInfoList.set(r, t), n && e.SetHiddenInGame(!0), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 13, "外部传入的SkeletalMeshComponent的SkeletalMesh为空", ["Actor";
-this.Zhr], ["SkeletalName", r]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 40, "外部传入的SkeletalMeshComponent的Owner为空", ["Actor";
+this.Zhr], ["SkeletalName", r]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 41, "外部传入的SkeletalMeshComponent的Owner为空", ["Actor";
 this.Zhr]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 13, "外部传入了空的SkeletalMeshComponent", ["Actor";
 this.Zhr]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 13, "角色骨骼名称错误", ["Actor";
 this.Zhr]), !1)
@@ -157,7 +157,7 @@ this.Zhr]), !1)
     {
         if (!FNameUtil_1.FNameUtil.IsEmpty(r))
         {
-            0 <= o && Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 40, "SetColor: 不支持指定SectionIndex");
+            0 <= o && Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 41, "SetColor: 不支持指定SectionIndex");
             var t = RenderConfig_1.RenderConfig.GetBodyNamesByBodyType(e);
             for (let e = 0; e < t.length; e++)
             {
@@ -245,7 +245,7 @@ this.Zhr]), !1)
 this.Zhr], ["DataAsset", r.DataName]);
         else if (e.HasReverted = !0; 0 === r.MaterialModifyType ? (r.UseRim && this.flr(e), r.UseDissolve && this.plr(e), r.UseOutline && this.vlr(e), r.UseColor && this.Mlr(e), r.UseTextureSample && this.Elr(e), r.UseMotionOffset && this.Slr(e), r.UseDitherEffect && this.ylr(e), r.UseCustomMaterialEffect && this.Ilr(e)) : 1 === r.MaterialModifyType && this.Tlr(e), r.HiddenAfterEffect)
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 40, "播放完效果后，隐藏mesh", ["DataAsset", r.DataName]);
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 41, "播放完效果后，隐藏mesh", ["DataAsset", r.DataName]);
             for (const n of e.SpecifiedMaterialIndexMap.keys())
             {
                 var o = this.AllBodyInfoList.get(n);
@@ -271,7 +271,7 @@ this.Zhr], ["DataAsset", r.DataName]);
                         o.RevertMaterial ? i.SetReplaceMaterial(r.ReplaceMaterial) : i.SetDynamicMaterial(r.ReplaceMaterial)
                     }
                 }
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 40, "材质替换", ["Actor";
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 41, "材质替换", ["Actor";
 this.Zhr], ["替换材质名称", o.DataName], ["材质名称", r.ReplaceMaterial?.GetName()], ["是否永久性的", !o.RevertMaterial], ["body array";
 this.Cha.join()]), RenderModuleConfig_1.RenderStats.StatCharMaterialControllerUpdateMaterialReplace.Stop()
             }
@@ -314,7 +314,7 @@ this.Cha.join()]), RenderModuleConfig_1.RenderStats.StatCharMaterialControllerUp
                 t = this.AllBodyInfoList.get(i);
                 for (let e = 0; e < n.length; e++) t.MaterialSlotList[n[e]].RevertReplaceMaterial(o.ReplaceMaterial) || (r = !0)
             }
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 40, "材质替换Revert", ["Actor";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 41, "材质替换Revert", ["Actor";
 this.Zhr], ["替换材质名称", e.DataName], ["材质名称", o.ReplaceMaterial?.GetName()], ["是否永久性的", !e.RevertMaterial], ["MaterialMiss", r]);
             o.ReplaceMaterial = void 0, RenderModuleConfig_1.RenderStats.StatCharMaterialControllerUpdateMaterialReplace.Stop()
         }

@@ -25,7 +25,7 @@ class VehicleTeamMember extends StateMachineContainer_1.StateMachineContainer
         super();
         this.Lle = new VehicleStateMachine_1.VehicleStateMachine;
         this.eXt = void 0;
-        this.p5r = (t, ...e) => (Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "VehicleTeamMember.SwitchState", ["CreatureDataId";
+        this.p5r = (t, ...e) => (Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 19, "VehicleTeamMember.SwitchState", ["CreatureDataId";
 this.eXt.CreatureDataId], ["state", t]); this.Lle.Switch(t, ...e) ?? !1);
         var l = ControllerHolder_1.ControllerHolder.TransportController.GetTransportSystem();
         _ = ModelManager_1.ModelManager.VehicleStreamModel;
@@ -111,7 +111,7 @@ this.eXt.CreatureDataId], ["state", t]); this.Lle.Switch(t, ...e) ?? !1);
     OnEnterPlayerRange()
     {
         this.eXt.IsInPlayerRange = !0;
-        this.Lle.OnEnterPlayerRange(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "进入玩家感知范围", ["CreatureDataId";
+        this.Lle.OnEnterPlayerRange(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 19, "进入玩家感知范围", ["CreatureDataId";
 this.eXt.CreatureDataId])
     }
     OnLeavePlayerRange()
@@ -119,7 +119,7 @@ this.eXt.CreatureDataId])
         this.eXt.IsInPlayerRange = !1;
         this.Lle.OnLeavePlayerRange();
         for (const t of this.eXt.AudioHandleSet) this.eXt.StopAudio(t, !1);
-        this.eXt.AudioHandleSet.clear(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "离开玩家感知范围", ["CreatureDataId";
+        this.eXt.AudioHandleSet.clear(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 19, "离开玩家感知范围", ["CreatureDataId";
 this.eXt.CreatureDataId])
     }
     BMf()

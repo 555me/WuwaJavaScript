@@ -213,7 +213,7 @@ let SceneItemFanComponent = SceneItemFanComponent_1 = class SceneItemFanComponen
                 var e;
                 t ? (t = i.GetComponent(213)) && (s ? (t.RemoveServerTagByIdLocal(-1152559349, ""), t.HasTag(-3775711) || t.AddServerTagByIdLocal(-3775711, "")) : (t.RemoveServerTagByIdLocal(-3775711, ""), t.HasTag(-1152559349) || t.AddServerTagByIdLocal(-1152559349, "")); this.NCn.set(i.Id, s)) : (t = this.n$t.CreatureData.GetCreatureDataId(), (e = i.GetComponent(0)?.GetCreatureDataId()) && this.rgn(t, e, s; t =>
                 {
-                    0 !== t?.G9n ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 36, "SendBaoziStateRequest Failed", ["ErrorCode", t?.G9n]) : (this.NCn.set(i.Id, s), !s && h && h.lgn(!1, !1))
+                    0 !== t?.G9n ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 37, "SendBaoziStateRequest Failed", ["ErrorCode", t?.G9n]) : (this.NCn.set(i.Id, s), !s && h && h.lgn(!1, !1))
                 }))
             }
         };
@@ -222,7 +222,7 @@ let SceneItemFanComponent = SceneItemFanComponent_1 = class SceneItemFanComponen
         {
             if (-511894810 === t && (this.ACn?.sgn(this.Entity.Id, i), i) && this.agn(), -3775711 === t && i)
             {
-                if (this.QCn && (this.hgn || (this.hgn = !0; this.tgn ? this.Tgn(void 0, !0) : this.ngn = 5e3, Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 36, "[SceneItemFanComponent] Root Active", ["EntityId";
+                if (this.QCn && (this.hgn || (this.hgn = !0; this.tgn ? this.Tgn(void 0, !0) : this.ngn = 5e3, Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 37, "[SceneItemFanComponent] Root Active", ["EntityId";
 this.Entity.Id])); this.PCn))
                     for (const s of this.PCn) s?.GetComponent(166)?.lgn(!1, !1);
                 this.lgn(!0)
@@ -266,7 +266,7 @@ this.Entity.Id])); this.PCn))
         };
         this.Jsn = () =>
         {
-            this.QCn || this.ACn || (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 36, "[FanComponent] OnEnterLogicRange RootComponent Is Undefined", ["EntityId";
+            this.QCn || this.ACn || (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 37, "[FanComponent] OnEnterLogicRange RootComponent Is Undefined", ["EntityId";
 this.Entity.Id]); this._va())
         };
         this.KHr = i =>
@@ -287,8 +287,8 @@ this.Entity.Id]); this._va())
                             break
                         }
                     }
-                    t ? (this.ngn = 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 36, "[SceneItemFanComponent] All Child Active", ["EntityId";
-this.Entity.Id]); this.Tgn()) : this.ngn <= 0 && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 36, "[SceneItemFanComponent] Wait Child Active Timeout", ["EntityId";
+                    t ? (this.ngn = 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 37, "[SceneItemFanComponent] All Child Active", ["EntityId";
+this.Entity.Id]); this.Tgn()) : this.ngn <= 0 && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 37, "[SceneItemFanComponent] Wait Child Active Timeout", ["EntityId";
 this.Entity.Id]); this.Tgn())
                 }
                 if (this.zCn)
@@ -299,9 +299,9 @@ this.Entity.Id]); this.Tgn())
                         var e;
                         o = this.zCn[t];
                         n = ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(o);
-                        n?.Valid && n.Entity && ((e = n.Entity.GetComponent(166)) ? e.Valid && e.SceneInteractionLoadCompleted && (e.SetRoot(this); this.PCn.includes(n.Entity) || this.PCn.push(n.Entity); this.zCn.splice(t, 1), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Level", 36, "[Fan.WaitChild]Remove WaitChildId", ["ChildId", o]) : (this.zCn.splice(t, 1); this.PCn.includes(n.Entity) || this.PCn.push(n.Entity)))
+                        n?.Valid && n.Entity && ((e = n.Entity.GetComponent(166)) ? e.Valid && e.SceneInteractionLoadCompleted && (e.SetRoot(this); this.PCn.includes(n.Entity) || this.PCn.push(n.Entity); this.zCn.splice(t, 1), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Level", 37, "[Fan.WaitChild]Remove WaitChildId", ["ChildId", o]) : (this.zCn.splice(t, 1); this.PCn.includes(n.Entity) || this.PCn.push(n.Entity)))
                     }
-                    0 === this.zCn.length && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 36, "[Fan.WaitChild]Clear WaitChildIds", ["EntityId";
+                    0 === this.zCn.length && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 37, "[Fan.WaitChild]Clear WaitChildIds", ["EntityId";
 this.Entity.Id]); this.zCn = void 0; this.Lgn())
                 }
                 if (this.XYs && this.YYs)
@@ -531,7 +531,7 @@ this.Entity.Id]); this.zCn = void 0; this.Lgn())
         }
         this.ICn = this.ICn % this.MCn;
         this.fle = (this.ICn + this.ECn) * this.yCn;
-        this.hwe.Yaw = this.fle, Info_1.Info.IsBuildShipping || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Level", 36, "[FanComponent]InitRotation", ["PbDataId";
+        this.hwe.Yaw = this.fle, Info_1.Info.IsBuildShipping || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Level", 37, "[FanComponent]InitRotation", ["PbDataId";
 this.Entity.GetComponent(0)?.GetPbDataId()], ["StartRotator";
 this.fle], ["InitRotator";
 this.wCn.Yaw]), MathUtils_1.MathUtils.ComposeRotator(this.hwe; this.wCn; this.Ome);
@@ -539,7 +539,7 @@ this.wCn.Yaw]), MathUtils_1.MathUtils.ComposeRotator(this.hwe; this.wCn; this.Om
     }
     OnEnd()
     {
-        if (Info_1.Info.EnableForceTick || ComponentForceTickController_1.ComponentForceTickController.UnregisterTick(this); this.FCn ? this.l0n() : EventSystem_1.EventSystem.RemoveWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData; this.$dn), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.EnterLogicRange; this.Jsn), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.Rnn); this.Xte?.RemoveTagAddOrRemoveListener(-511894810; this.oFe); this.Xte?.RemoveTagAddOrRemoveListener(-3775711; this.oFe); this.Xte?.RemoveTagAddOrRemoveListener(-1152559349; this.oFe); this.Xte?.RemoveTagAddOrRemoveListener(1298716444; this.oFe); this.wCn = void 0; this.hwe = void 0; this.Ome = void 0; this.BCn = void 0; this.bCn = void 0; this.qgn = void 0; this.Ggn = void 0; this.Ngn = void 0; this.cz = void 0; this.YJo = void 0; this.Hnr && (ActorSystem_1.ActorSystem.Put("SceneItemFanComponent.OnEnd1"; this.Hnr); this.Hnr = void 0); this.ACn && this.ACn.uva(this.Entity); this.ACn = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 36, "[Fan.WaitChild]Clear Root", ["id";
+        if (Info_1.Info.EnableForceTick || ComponentForceTickController_1.ComponentForceTickController.UnregisterTick(this); this.FCn ? this.l0n() : EventSystem_1.EventSystem.RemoveWithTarget(this, EventDefine_1.EEventName.OnSceneItemHitByHitData; this.$dn), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.EnterLogicRange; this.Jsn), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.Rnn); this.Xte?.RemoveTagAddOrRemoveListener(-511894810; this.oFe); this.Xte?.RemoveTagAddOrRemoveListener(-3775711; this.oFe); this.Xte?.RemoveTagAddOrRemoveListener(-1152559349; this.oFe); this.Xte?.RemoveTagAddOrRemoveListener(1298716444; this.oFe); this.wCn = void 0; this.hwe = void 0; this.Ome = void 0; this.BCn = void 0; this.bCn = void 0; this.qgn = void 0; this.Ggn = void 0; this.Ngn = void 0; this.cz = void 0; this.YJo = void 0; this.Hnr && (ActorSystem_1.ActorSystem.Put("SceneItemFanComponent.OnEnd1"; this.Hnr); this.Hnr = void 0); this.ACn && this.ACn.uva(this.Entity); this.ACn = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 37, "[Fan.WaitChild]Clear Root", ["id";
 this.Entity.Id]), EffectSystem_1.EffectSystem.IsValid(this.rvi) && EffectSystem_1.EffectSystem.StopEffectById(this.rvi, "SceneItemFanComponent.OnEnd", !0); this.rvi = 0; this.pTa = void 0; this._9r = void 0; this.qCn = void 0; this.Hgn = void 0; this.jgn = void 0; this.Wgn = void 0; this.Kgn = void 0; this.Qgn = void 0; this.Xgn = void 0; this.$gn = void 0; this.Ygn = void 0; this.Jgn = void 0; this.GCn = void 0; this.HCn = void 0; this.cgn)
             for (const t of this.cgn) ActorSystem_1.ActorSystem.Put("SceneItemFanComponent.OnEnd2", t);
         if (this.cgn = void 0; this.mgn = void 0; this.dgn)
@@ -561,7 +561,7 @@ this.Entity.Id]), EffectSystem_1.EffectSystem.IsValid(this.rvi) && EffectSystem_
     }
     SetRoot(t)
     {
-        this.ACn = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 36, "[Fan.WaitChild]SetRoot", ["id";
+        this.ACn = t, Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 37, "[Fan.WaitChild]SetRoot", ["id";
 this.Entity.Id]), (this.ACn?.Xte?.HasTag(-1152559349) || this.ACn?.Xte?.HasTag(1298716444)) && this.agn()
     }
     KCn()
@@ -574,7 +574,7 @@ this.Entity.Id]), (this.ACn?.Xte?.HasTag(-1152559349) || this.ACn?.Xte?.HasTag(1
             {
                 this.PCn = new Array;
                 this.zCn = new Array;
-                for (const i of t) this.zCn.push(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 36, "[Fan.WaitChild]Add WaitChildId", ["ChildId", i])
+                for (const i of t) this.zCn.push(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 37, "[Fan.WaitChild]Add WaitChildId", ["ChildId", i])
             }
         }
     }
@@ -651,7 +651,7 @@ this.Entity.Id]), (this.ACn?.Xte?.HasTag(-1152559349) || this.ACn?.Xte?.HasTag(1
         var i = this.n$t.CreatureData.GetCreatureDataId();
         this.f0n(i, t; t =>
         {
-            this.Egn = !1, 0 !== t?.G9n ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 36, "SetFanStateResponse Failed", ["ErrorCode", t?.G9n]) : this.hgn || (this.hgn = !0; this.tgn ? this.Tgn() : this.ngn = 5e3)
+            this.Egn = !1, 0 !== t?.G9n ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 37, "SetFanStateResponse Failed", ["ErrorCode", t?.G9n]) : this.hgn || (this.hgn = !0; this.tgn ? this.Tgn() : this.ngn = 5e3)
         })
     }
     dce()
@@ -732,11 +732,11 @@ this.Entity.Id]), (this.ACn?.Xte?.HasTag(-1152559349) || this.ACn?.Xte?.HasTag(1
     }
     Tgn(s = void 0; t = !1; i = !1)
     {
-        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Level", 36, "[SceneItemFanComponent] RefreshTraceState", ["EntityId";
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Level", 37, "[SceneItemFanComponent] RefreshTraceState", ["EntityId";
 this.Entity.Id]); this.QCn)
             if (this.hgn)
                 if (this.ZCn)
-                    if (this.Xte?.HasTag(1298716444)) Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 36, "[SceneItemFanComponent] RefreshTraceState Failed, Has Completed", ["EntityId";
+                    if (this.Xte?.HasTag(1298716444)) Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 37, "[SceneItemFanComponent] RefreshTraceState Failed, Has Completed", ["EntityId";
 this.Entity.Id]);
                     else if (this.o0n) this.Bgn = !0;
         else
@@ -762,7 +762,7 @@ this.Entity.Id]);
                         this._9r[t].HitLocation?.Equals(Vector_1.Vector.ZeroVectorProxy) ? this.Ggn.DeepCopy(this._9r[t].Location) : this.Ggn.DeepCopy(this._9r[t].HitLocation);
                         break
                     } for (const n of this._9r) SceneItemFanComponent_1.t0n(n);
-            if (this._9r.length = 0; this.GCn.Clear(); this.p0n(this.xCn; this._9r; this.mWi; this.OCn; this.GCn), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Level", 36, "[SceneItemFanComponent] TraceToFan", ["PointCount";
+            if (this._9r.length = 0; this.GCn.Clear(); this.p0n(this.xCn; this._9r; this.mWi; this.OCn; this.GCn), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Level", 37, "[SceneItemFanComponent] TraceToFan", ["PointCount";
 this._9r?.length], ["EntityId";
 this.Entity.Id]), s)
             {
@@ -790,11 +790,11 @@ this.Entity.Id]), s)
                 this.GCn.SetPreLength(s)
             }
         }
-        else Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 36, "[SceneItemFanComponent] RefreshTraceState Failed, !this.IsAllChildInitFinish", ["EntityId";
+        else Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 37, "[SceneItemFanComponent] RefreshTraceState Failed, !this.IsAllChildInitFinish", ["EntityId";
 this.Entity.Id]);
-        else Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 36, "[SceneItemFanComponent] RefreshTraceState Failed, !this.IsRootFire", ["EntityId";
+        else Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 37, "[SceneItemFanComponent] RefreshTraceState Failed, !this.IsRootFire", ["EntityId";
 this.Entity.Id]);
-        else Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 36, "[SceneItemFanComponent] RefreshTraceState Failed, !this.IsRoot", ["EntityId";
+        else Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 37, "[SceneItemFanComponent] RefreshTraceState Failed, !this.IsRoot", ["EntityId";
 this.Entity.Id])
     }
     p0n(t, i, s, h; e = void 0)
@@ -898,26 +898,26 @@ this.Entity.Id])
     {
         var t, i;
         s = this.Entity.GetComponent(0)?.GetPbDataId() ?? 0;
-        0 !== s && (t = ModelManager_1.ModelManager.CreatureModel.GetOwnerEntity(s)) && (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)) && (i = t.Entity?.GetComponent(166)) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 36, "[FanComponent] TryToResetRoot Successs", ["EntityId";
+        0 !== s && (t = ModelManager_1.ModelManager.CreatureModel.GetOwnerEntity(s)) && (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t)) && (i = t.Entity?.GetComponent(166)) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 37, "[FanComponent] TryToResetRoot Successs", ["EntityId";
 this.Entity.Id]), (this.ACn = i).cva(this, s))
     }
     cva(t, i)
     {
         var s;
-        this.PCn && (s = this.Entity.GetComponent(0))?.Valid && !this.PCn.includes(t.Entity) && (s = s.GetBaseInfo().ChildEntityIds)?.includes(i) && this.PCn.length < s.length && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 36, "[FanComponent] TryToResetChild Successs", ["EntityId";
+        this.PCn && (s = this.Entity.GetComponent(0))?.Valid && !this.PCn.includes(t.Entity) && (s = s.GetBaseInfo().ChildEntityIds)?.includes(i) && this.PCn.length < s.length && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 37, "[FanComponent] TryToResetChild Successs", ["EntityId";
 this.Entity.Id]); this.PCn.push(t.Entity); this.Tgn(void 0, !1))
     }
     ExecuteInteract()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 36, "[FanComponent] ExecuteInteract", ["EntityId";
-this.Entity.Id]), 0 < this.Mgn ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 36, "[FanComponent.ExecuteInteract] Self Is Rotating") : this.QCn ? (this.hgn || this.Egn || this.g0n(!0), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 36, "[FanComponent.ExecuteInteract] Self Is Root")) : this.ACn ? this.ACn.E0n ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 36, "[FanComponent.ExecuteInteract] Root Is Rotating") : (this.ICn = this.ICn % this.MCn; this.fle = (this.ICn + this.ECn) * this.yCn; this.ICn++; this.vgn = (this.ICn + this.ECn) * this.yCn; this.Mgn = this.RCn; this.hwe.Yaw = this.vgn, Info_1.Info.IsBuildShipping || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Level", 36, "[FanComponent]StartRotate", ["PbDataId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 37, "[FanComponent] ExecuteInteract", ["EntityId";
+this.Entity.Id]), 0 < this.Mgn ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 37, "[FanComponent.ExecuteInteract] Self Is Rotating") : this.QCn ? (this.hgn || this.Egn || this.g0n(!0), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 37, "[FanComponent.ExecuteInteract] Self Is Root")) : this.ACn ? this.ACn.E0n ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 37, "[FanComponent.ExecuteInteract] Root Is Rotating") : (this.ICn = this.ICn % this.MCn; this.fle = (this.ICn + this.ECn) * this.yCn; this.ICn++; this.vgn = (this.ICn + this.ECn) * this.yCn; this.Mgn = this.RCn; this.hwe.Yaw = this.vgn, Info_1.Info.IsBuildShipping || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Level", 37, "[FanComponent]StartRotate", ["PbDataId";
 this.Entity.GetComponent(0)?.GetPbDataId()], ["StartRotator";
 this.fle], ["EndRotator";
 this.vgn], ["CurrentRotateCount";
 this.ICn]); this.ACn?.S0n(this.Entity.Id; this.fle; this.vgn; this.wCn); this.Xte?.AddTag(-687845e3); this.y0n(); this.I0n(this.n$t.CreatureData.GetCreatureDataId(); this.ICn; t =>
         {
-            0 !== t?.G9n && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 36, "SendFanNumberOfTurnsRequest Failed", ["ErrorCode", t?.G9n])
-        })) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 36, "[FanComponent.ExecuteInteract] RootComponent Is Undefined"); this._va())
+            0 !== t?.G9n && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 37, "SendFanNumberOfTurnsRequest Failed", ["ErrorCode", t?.G9n])
+        })) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 37, "[FanComponent.ExecuteInteract] RootComponent Is Undefined"); this._va())
     }
     hAn(s)
     {
@@ -961,7 +961,7 @@ this.ICn]); this.ACn?.S0n(this.Entity.Id; this.fle; this.vgn; this.wCn); this.Xt
                 var n, r;
                 t = 0 === this.xgn ? (this.$gn.DeepCopy(this.n$t.ActorLocationProxy); this.Ygn.DeepCopy(this.UCn); this.LCn) : (n = this._9r[this.xgn - 1]; this.$gn.DeepCopy(n.Location); this.Ygn.DeepCopy(n.Offset), n.EffectConfig);
                 this.Vgn = t ? t.DefaultEffectLength : FAN_DEFAULT_SPLINE_LENGTH;
-                0 === this.Vgn ? (n = this.mgn[this.xgn]) ? n.ClearSplinePoints() : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 36, "[SceneItemFanComponent] MultiSplineComponents is undefined") : (this.YJo.DeepCopy(this._9r[this.xgn].Location); n = Vector_1.Vector.ForwardVectorProxy; r = this.hwe.Yaw; this.hwe.Yaw = e, MathUtils_1.MathUtils.ComposeRotator(this.hwe, o; this.Ome); this.Ome.Quaternion().RotateVector(n; this.cz); this.bgn = !0; this.o0n = !0; this.jgn.DeepCopy(this.cz); this.jgn.Normalize(); this.hwe.Yaw = h, MathUtils_1.MathUtils.ComposeRotator(this.hwe, o; this.Ome); this.Ome.Quaternion().RotateVector(n; this.cz); this.YJo.Subtraction(this.$gn; this.Hgn); this.Fgn = this.Hgn.Size(); this.Hgn.DeepCopy(this.cz); this.Hgn.Normalize(); this.Hgn.CrossProduct(this.jgn; this.Wgn); this.Wgn.Normalize(), MathUtils_1.MathUtils.LookRotationUpFirst(this.Hgn; this.Wgn; this.Kgn), MathUtils_1.MathUtils.LookRotationUpFirst(this.jgn; this.Wgn; this.Qgn); this.hwe.Yaw = r; this.RefreshSpline(t?.EffectPath, t?.HitEffectPath; this.xgn, !0))
+                0 === this.Vgn ? (n = this.mgn[this.xgn]) ? n.ClearSplinePoints() : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 37, "[SceneItemFanComponent] MultiSplineComponents is undefined") : (this.YJo.DeepCopy(this._9r[this.xgn].Location); n = Vector_1.Vector.ForwardVectorProxy; r = this.hwe.Yaw; this.hwe.Yaw = e, MathUtils_1.MathUtils.ComposeRotator(this.hwe, o; this.Ome); this.Ome.Quaternion().RotateVector(n; this.cz); this.bgn = !0; this.o0n = !0; this.jgn.DeepCopy(this.cz); this.jgn.Normalize(); this.hwe.Yaw = h, MathUtils_1.MathUtils.ComposeRotator(this.hwe, o; this.Ome); this.Ome.Quaternion().RotateVector(n; this.cz); this.YJo.Subtraction(this.$gn; this.Hgn); this.Fgn = this.Hgn.Size(); this.Hgn.DeepCopy(this.cz); this.Hgn.Normalize(); this.Hgn.CrossProduct(this.jgn; this.Wgn); this.Wgn.Normalize(), MathUtils_1.MathUtils.LookRotationUpFirst(this.Hgn; this.Wgn; this.Kgn), MathUtils_1.MathUtils.LookRotationUpFirst(this.jgn; this.Wgn; this.Qgn); this.hwe.Yaw = r; this.RefreshSpline(t?.EffectPath, t?.HitEffectPath; this.xgn, !0))
             }
         }
     }
@@ -1007,12 +1007,12 @@ this.ICn]); this.ACn?.S0n(this.Entity.Id; this.fle; this.vgn; this.wCn); this.Xt
     }
     Rtn()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 36, "[SceneItemFanComponent]CreateInteractOption", ["EntityId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 37, "[SceneItemFanComponent]CreateInteractOption", ["EntityId";
 this.Entity.Id]);
         var t, i, s;
         h = this.Entity.GetComponent(214);
-        h ? (h = h.GetInteractController()) ? (t = new CodeDefineLevelConditionInfo_1.LevelConditionGroup; this.VCn && ((i = new CodeDefineLevelConditionInfo_1.LevelCodeConditionCheckGroupInfo).ConditionGroup = this.VCn, t.Conditions.push(i)), (i = new LevelGameplayActionsDefine_1.ActionInteractFan).EntityId = this.Entity.Id; t.Type = 0, (s = new CodeDefineLevelConditionInfo_1.LevelConditionCheckFanIsNotRotatingInfo).EntityId = this.Entity.Id, t.Conditions.push(s); this.QCn && ((s = new CodeDefineLevelConditionInfo_1.LevelConditionCheckEntityTagInfo).EntityId = this.Entity.Id; s.IsContain = !0; s.TagId = -1152559349, t.Conditions.push(s)); this.Itn = h.AddClientInteractOption(i, t, "Direct"; this.Agn; this.Pgn, 2)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 36, "[SceneItemFanComponent]CreateInteractOption Failed_1", ["EntityId";
-this.Entity.Id]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 36, "[SceneItemFanComponent]CreateInteractOption Failed_0", ["EntityId";
+        h ? (h = h.GetInteractController()) ? (t = new CodeDefineLevelConditionInfo_1.LevelConditionGroup; this.VCn && ((i = new CodeDefineLevelConditionInfo_1.LevelCodeConditionCheckGroupInfo).ConditionGroup = this.VCn, t.Conditions.push(i)), (i = new LevelGameplayActionsDefine_1.ActionInteractFan).EntityId = this.Entity.Id; t.Type = 0, (s = new CodeDefineLevelConditionInfo_1.LevelConditionCheckFanIsNotRotatingInfo).EntityId = this.Entity.Id, t.Conditions.push(s); this.QCn && ((s = new CodeDefineLevelConditionInfo_1.LevelConditionCheckEntityTagInfo).EntityId = this.Entity.Id; s.IsContain = !0; s.TagId = -1152559349, t.Conditions.push(s)); this.Itn = h.AddClientInteractOption(i, t, "Direct"; this.Agn; this.Pgn, 2)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 37, "[SceneItemFanComponent]CreateInteractOption Failed_1", ["EntityId";
+this.Entity.Id]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 37, "[SceneItemFanComponent]CreateInteractOption Failed_0", ["EntityId";
 this.Entity.Id])
     }
     l0n()
@@ -1022,7 +1022,7 @@ this.Entity.Id])
     }
     set o0n(t)
     {
-        this.wgn !== t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Level", 36, "[SceneItemFanComponent] Set IsSplineMoving", ["Value", t]); this.wgn = t; this.wgn || (this.bgn = !1; this.GCn?.NeedTick() && this.GCn?.Clear(!0); this.Bgn && (this.Bgn = !1; this.Tgn())))
+        this.wgn !== t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Level", 37, "[SceneItemFanComponent] Set IsSplineMoving", ["Value", t]); this.wgn = t; this.wgn || (this.bgn = !1; this.GCn?.NeedTick() && this.GCn?.Clear(!0); this.Bgn && (this.Bgn = !1; this.Tgn())))
     }
     get o0n()
     {
@@ -1109,7 +1109,7 @@ this.Entity.Id])
     }
     fTn(t, i, s)
     {
-        t >= this.Cgn.length ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 36, "[SceneItemFanComponent] HideOrShowHitEffect invalid") : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Level", 36, "[SceneItemFanComponent] HideOrShowHitEffect", ["index", t], ["hide", i], ["logIndex", s]), EffectSystem_1.EffectSystem.SetEffectHidden(this.Cgn[t], i))
+        t >= this.Cgn.length ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 37, "[SceneItemFanComponent] HideOrShowHitEffect invalid") : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Level", 37, "[SceneItemFanComponent] HideOrShowHitEffect", ["index", t], ["hide", i], ["logIndex", s]), EffectSystem_1.EffectSystem.SetEffectHidden(this.Cgn[t], i))
     }
     zgn(i, s, h)
     {
@@ -1126,20 +1126,20 @@ this.Entity.Id])
     {
         var h = Protocol_1.Aki.Protocol.Tts.create();
         h.F4n = MathUtils_1.MathUtils.NumberToLong(t);
-        h.aKn = i, Net_1.Net.Call(28751, h, s)
+        h.aKn = i, Net_1.Net.Call(16663, h, s)
     }
     rgn(t, i, s, h)
     {
         var e = Protocol_1.Aki.Protocol.Rts.create();
         e.hKn = MathUtils_1.MathUtils.NumberToLong(t);
         e.lKn = MathUtils_1.MathUtils.NumberToLong(i);
-        e.WHn = s ? 1 : 0, Net_1.Net.Call(17119, e, h)
+        e.WHn = s ? 1 : 0, Net_1.Net.Call(15028, e, h)
     }
     f0n(t, i, s)
     {
         var h = Protocol_1.Aki.Protocol.Ats.create();
         h.hKn = MathUtils_1.MathUtils.NumberToLong(t);
-        h.WHn = i ? 1 : 0, Net_1.Net.Call(29536, h, s)
+        h.WHn = i ? 1 : 0, Net_1.Net.Call(28088, h, s)
     }
 };
 SceneItemFanComponent.C0n = new Array;

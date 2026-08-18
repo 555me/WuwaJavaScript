@@ -61,8 +61,8 @@ class AiHateList
         this.Tie = 0;
         this.Lie = void 0;
         this.Die = void 0;
-        this.Fo0 = !1;
-        this.ia0 = 0;
+        this.Ko0 = !1;
+        this.la0 = 0;
         this.Uie = (e, t, i, s, h) =>
         {
             var r = s.DamageData;
@@ -87,12 +87,12 @@ class AiHateList
         };
         this.j8c = t =>
         {
-            this.Fo0 || t && EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharDamage; this.No0)
+            this.Ko0 || t && EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharDamage; this.Qo0)
         };
         this.xie = (t, e) =>
         {
             var i;
-            this.Fo0 && ((i = e ? EntitySystem_1.EntitySystem.Get(e.Id) : void 0) && EventSystem_1.EventSystem.HasWithTarget(i, EventDefine_1.EEventName.CharDamage; this.No0) && EventSystem_1.EventSystem.RemoveWithTarget(i, EventDefine_1.EEventName.CharDamage; this.No0); i = EntitySystem_1.EntitySystem.Get(t.Id)) && EventSystem_1.EventSystem.AddWithTarget(i, EventDefine_1.EEventName.CharDamage; this.No0), e && this.vie && (this.Die?.Valid && this.Die === e && (EventSystem_1.EventSystem.EmitWithTarget(this.Bte.CharAiDesignComp.Entity, EventDefine_1.EEventName.AiHateTargetChanged, t.Id, e.Id); this.Die = t, ControllerHolder_1.ControllerHolder.BlackboardController.SetEntityIdByEntity(this.Bte.CharActorComp.Entity.Id, "HateTarget", t.Id)), void 0 !== (i = this.Aie.get(e?.Id))) && (this.wie(t.Id, i, "ChangeRole"); this.Bie(e.Id, "InActive"))
+            this.Ko0 && ((i = e ? EntitySystem_1.EntitySystem.Get(e.Id) : void 0) && EventSystem_1.EventSystem.HasWithTarget(i, EventDefine_1.EEventName.CharDamage; this.Qo0) && EventSystem_1.EventSystem.RemoveWithTarget(i, EventDefine_1.EEventName.CharDamage; this.Qo0); i = EntitySystem_1.EntitySystem.Get(t.Id)) && EventSystem_1.EventSystem.AddWithTarget(i, EventDefine_1.EEventName.CharDamage; this.Qo0), e && this.vie && (this.Die?.Valid && this.Die === e && (EventSystem_1.EventSystem.EmitWithTarget(this.Bte.CharAiDesignComp.Entity, EventDefine_1.EEventName.AiHateTargetChanged, t.Id, e.Id); this.Die = t, ControllerHolder_1.ControllerHolder.BlackboardController.SetEntityIdByEntity(this.Bte.CharActorComp.Entity.Id, "HateTarget", t.Id)), void 0 !== (i = this.Aie.get(e?.Id))) && (this.wie(t.Id, i, "ChangeRole"); this.Bie(e.Id, "InActive"))
         };
         this.Mjs = (t, e) =>
         {
@@ -113,11 +113,11 @@ class AiHateList
         {
             t === this.Bte.CharActorComp?.Entity.Id && this.Bie(0, "Dead")
         };
-        this.No0 = (t, e, i, s, h) =>
+        this.Qo0 = (t, e, i, s, h) =>
         {
-            if (!(Time_1.Time.WorldTime < this.ia0))
+            if (!(Time_1.Time.WorldTime < this.la0))
             {
-                this.ia0 = Time_1.Time.WorldTime + 100;
+                this.la0 = Time_1.Time.WorldTime + 100;
                 e = e.Id;
                 e = this.Aie.get(e);
                 if (e)
@@ -411,7 +411,7 @@ this.Bte.CharActorComp?.Actor.GetName()], ["entityId", t], ["reason", e]), t)
             {
                 var t = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(t);
                 if (t) return t = Vector_1.Vector.Create(t.Transform?.Pos.X ?? 0, t.Transform?.Pos.Y ?? 0, t.Transform?.Pos.Z ?? 0), Vector_1.Vector.Create(t.X, t.Y, t.Z);
-                Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 50, "CenterPoint实体非法, 请指定【TsEntity_用例_投放】以外的实体")
+                Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 51, "CenterPoint实体非法, 请指定【TsEntity_用例_投放】以外的实体")
             }
         }
     }
@@ -433,13 +433,13 @@ this.Bte.CharActorComp?.Actor.GetName()], ["entityId", t], ["reason", e]), t)
     BindPlayerDamageEvents()
     {
         var t;
-        this.Fo0 || (this.Fo0 = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInitRole; this.j8c), (t = Global_1.Global.BaseCharacter) && (t = t.GetEntityNoBlueprint()) && EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharDamage; this.No0), Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 6, "BindPlayerDamageEvents", ["Actor";
+        this.Ko0 || (this.Ko0 = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnInitRole; this.j8c), (t = Global_1.Global.BaseCharacter) && (t = t.GetEntityNoBlueprint()) && EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.CharDamage; this.Qo0), Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 6, "BindPlayerDamageEvents", ["Actor";
 this.Bte.CharActorComp?.Actor.GetName()]))
     }
     UnBindPlayerDamageEvents()
     {
         var t;
-        this.Fo0 && (this.Fo0 = !1, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInitRole; this.j8c), (t = Global_1.Global.BaseCharacter) && (t = t.GetEntityNoBlueprint()) && EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.CharDamage; this.No0) && EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.CharDamage; this.No0), Log_1.Log.CheckInfo()) && Log_1.Log.Info("AI", 6, "UnBindPlayerDamageEvents", ["Actor";
+        this.Ko0 && (this.Ko0 = !1, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnInitRole; this.j8c), (t = Global_1.Global.BaseCharacter) && (t = t.GetEntityNoBlueprint()) && EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.CharDamage; this.Qo0) && EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.CharDamage; this.Qo0), Log_1.Log.CheckInfo()) && Log_1.Log.Info("AI", 6, "UnBindPlayerDamageEvents", ["Actor";
 this.Bte.CharActorComp?.Actor.GetName()])
     }
 }

@@ -79,7 +79,7 @@ class PhantomArenaActivityData extends ActivityData_1.ActivityBaseData
     UpdateChallengeInfoById(t, e, i, s)
     {
         var n = this.C81.get(t);
-        n ? (n.K6n !== e && e && (this.MPf.add(t); this.mWg.add(ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleChallenge(t).MapId)); n.K6n = e; n.Sg1 = i; n.lpf = s, ModelManager_1.ModelManager.PhantomArenaModel.SaveChallengeUnlockRedDotById(t, e), ModelManager_1.ModelManager.PhantomArenaModel.SaveMapUnlockRedDotById(ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleChallenge(t).MapId, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhantomArenaChallengeUpdate)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 75, "挑战进度更新失败，此挑战未初始化", ["ChallengeId", t])
+        n ? (n.K6n !== e && e && (this.MPf.add(t); this.mWg.add(ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleChallenge(t).MapId)); n.K6n = e; n.Sg1 = i; n.lpf = s, ModelManager_1.ModelManager.PhantomArenaModel.SaveChallengeUnlockRedDotById(t, e), ModelManager_1.ModelManager.PhantomArenaModel.SaveMapUnlockRedDotById(ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleChallenge(t).MapId, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhantomArenaChallengeUpdate)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 76, "挑战进度更新失败，此挑战未初始化", ["ChallengeId", t])
     }
     UpdateChallengeInfoList(t)
     {
@@ -103,7 +103,7 @@ class PhantomArenaActivityData extends ActivityData_1.ActivityBaseData
     UpdateChallengeFinishConditions(t, e)
     {
         var i = this.C81.get(t);
-        i ? i.qS_ = e : Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 87, "挑战进度更新失败，此挑战未初始化", ["ChallengeId", t])
+        i ? i.qS_ = e : Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 88, "挑战进度更新失败，此挑战未初始化", ["ChallengeId", t])
     }
     UpdateProtocolDeckInfoList(t)
     {
@@ -163,7 +163,7 @@ class PhantomArenaActivityData extends ActivityData_1.ActivityBaseData
                 AddCount: 1,
                 CardType: i.Type
             };
-            0 !== e.AddCard(i) && Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 43, "服务器同步的卡组数据不合规")
+            0 !== e.AddCard(i) && Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 44, "服务器同步的卡组数据不合规")
         }
         e.SetDeckServerId(t.c5n);
         e.SetDeckName(t.H8n);
@@ -386,7 +386,7 @@ class PhantomArenaActivityData extends ActivityData_1.ActivityBaseData
     }
     GetCardRewardInfoById(t)
     {
-        return this.Jeu.get(t) || Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 75, "获取卡牌奖励失败，奖励信息未初始化", ["奖励ID", t]);
+        return this.Jeu.get(t) || Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 76, "获取卡牌奖励失败，奖励信息未初始化", ["奖励ID", t]);
         this.Jeu.get(t)
     }
     UpdateCardRewardByIds(t)
@@ -401,7 +401,7 @@ class PhantomArenaActivityData extends ActivityData_1.ActivityBaseData
     }
     GetBadgeRewardInfoById(t)
     {
-        return this.Zeu.get(t) || Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 75, "获取徽章奖励失败，奖励信息未初始化", ["奖励ID", t]);
+        return this.Zeu.get(t) || Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 76, "获取徽章奖励失败，奖励信息未初始化", ["奖励ID", t]);
         this.Zeu.get(t)
     }
     UpdateMasterInfo(t)
@@ -440,15 +440,15 @@ class PhantomArenaActivityData extends ActivityData_1.ActivityBaseData
     }
     SetLastUsedDeckServerId(t)
     {
-        this.Kj1 ? this.Kj1.dK1 = t : Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 43, "设置召唤师上次使用的卡组失败，召唤师信息未初始化")
+        this.Kj1 ? this.Kj1.dK1 = t : Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 44, "设置召唤师上次使用的卡组失败，召唤师信息未初始化")
     }
     GetLastUsedDeckServerId()
     {
-        return this.Kj1 ? this.Kj1.dK1 : (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 43, "获取召唤师上次使用的卡组失败，召唤师信息未初始化"), -1)
+        return this.Kj1 ? this.Kj1.dK1 : (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 44, "获取召唤师上次使用的卡组失败，召唤师信息未初始化"), -1)
     }
     GetLastUsedCardRoleId()
     {
-        return this.Kj1 ? this.Kj1.mK1 : (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 43, "获取召唤师上次使用的角色失败，召唤师信息未初始化"), -1)
+        return this.Kj1 ? this.Kj1.mK1 : (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 44, "获取召唤师上次使用的角色失败，召唤师信息未初始化"), -1)
     }
     UpdateTaskInfo(t)
     {
@@ -492,7 +492,7 @@ class PhantomArenaActivityData extends ActivityData_1.ActivityBaseData
     {
         var t = this.QY.get(this.hYm);
         if (t) return t;
-        Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 71, "特殊任务不存在", ["SpecialTaskId";
+        Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 72, "特殊任务不存在", ["SpecialTaskId";
 this.hYm])
     }
     GetAllCanReceiveTaskIdsByTabId(t)

@@ -19,11 +19,11 @@ class LordGymExitHandler extends InstanceDungeonExitHandlerBase_1.InstanceDungeo
     }
     HandleExit(e)
     {
-        var r = this.TZ0();
+        var r = this.mev();
         r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(r);
         r.IsEscViewTriggerCallBack = !1, r.FunctionMap.set(0, e?.CancelBack), r.FunctionMap.set(1, () =>
         {
-            this.DCv(), ControllerHolder_1.ControllerHolder.LordGymController.ClearChallengeFailViewDelay()
+            this.YEv(), ControllerHolder_1.ControllerHolder.LordGymController.ClearChallengeFailViewDelay()
         }), r.FunctionMap.set(2, () =>
         {
             ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.RestartInstanceDungeon().then(e =>
@@ -35,18 +35,18 @@ class LordGymExitHandler extends InstanceDungeonExitHandlerBase_1.InstanceDungeo
             })
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(r)
     }
-    DCv()
+    YEv()
     {
         var e;
-        r = this.RZ0();
-        void 0 === r || !(r = this.xCv(r)) || (e = this.MK0()) <= 0 || (ControllerHolder_1.ControllerHolder.TowerController.ClearAllHatredInTower(); e = {
+        r = this.gev();
+        void 0 === r || !(r = this.zEv(r)) || (e = this._Q0()) <= 0 || (ControllerHolder_1.ControllerHolder.TowerController.ClearAllHatredInTower(); e = {
             LordEntranceSetId: r.EntranceSetId,
             LordEntranceId: e,
             IsPlaySpecialSequence: !0,
             DefaultLordId: ModelManager_1.ModelManager.LordGymModel?.CurrentChallengeLordGymId
         }, UiManager_1.UiManager.OpenView(r.ViewName, e))
     }
-    xCv(e)
+    zEv(e)
     {
         switch (e)
         {
@@ -70,7 +70,7 @@ class LordGymExitHandler extends InstanceDungeonExitHandlerBase_1.InstanceDungeo
                 return
         }
     }
-    MK0()
+    _Q0()
     {
         var e = ModelManager_1.ModelManager.LordGymModel?.CurrentChallengeLordGymId ?? 0;
         if (0 < e)
@@ -80,9 +80,9 @@ class LordGymExitHandler extends InstanceDungeonExitHandlerBase_1.InstanceDungeo
         }
         return ModelManager_1.ModelManager.LordGymModel?.EntranceEntityId ?? 0
     }
-    TZ0()
+    mev()
     {
-        switch (this.RZ0())
+        switch (this.gev())
         {
             case 4:
                 return 535;
@@ -95,7 +95,7 @@ class LordGymExitHandler extends InstanceDungeonExitHandlerBase_1.InstanceDungeo
                 return 416
         }
     }
-    RZ0()
+    gev()
     {
         var e = ModelManager_1.ModelManager.LordGymModel?.CurrentChallengeLordGymId ?? 0;
         return !(e <= 0) && (e = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymConfig(e)) ? e.Version : void 0

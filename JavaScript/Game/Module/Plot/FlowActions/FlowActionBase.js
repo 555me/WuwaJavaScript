@@ -18,7 +18,7 @@ class FlowActionBase
     }
     Execute(t, i, o)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "===>剧情行为开始", ["", t.Name], ["actionId", t.ActionId], ["background", i.IsBackground]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "===>剧情行为开始", ["", t.Name], ["actionId", t.ActionId], ["background", i.IsBackground]);
         this.Context = i;
         this.ActionInfo = t, i.IsBackground ? this.OnBackgroundExecute() : this.OnExecute(), o && this.FinishExecute(!0)
     }
@@ -44,7 +44,7 @@ class FlowActionBase
     Rollback(t, i)
     {
         var o = t.ActionInfo;
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "剧情行为回退", ["name", o.Name], ["actionId", o.ActionId]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "剧情行为回退", ["name", o.Name], ["actionId", o.ActionId]);
         this.OnRollback(t, i)
     }
     OnRollback(t, i)
@@ -52,7 +52,7 @@ class FlowActionBase
     FinishExecute(t; i = !0)
     {
         var o;
-        this.ActionInfo && this.Runner && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "<===剧情行为结束", ["";
+        this.ActionInfo && this.Runner && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "<===剧情行为结束", ["";
 this.ActionInfo?.Name], ["actionId";
 this.ActionInfo?.ActionId], ["isSuccess", t], ["isContinue", i]); this.ActionInfo = void 0; this.Runner = void 0; this.Context = void 0; this.Callback) && (o = this.Callback; this.Callback = void 0, o(t, i))
     }

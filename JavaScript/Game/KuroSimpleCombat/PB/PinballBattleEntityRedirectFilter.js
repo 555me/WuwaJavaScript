@@ -47,7 +47,7 @@ class PinballBattleEntityRedirectFilter extends KscSubControllerBase_1.KscEntity
     OnCreateEntity(e, t)
     {
         e = PinballBattleEntityModel_1.PinballBattleEntityModelBuilder.Get(e, t);
-        return !!e && ((t = this.FillUpModelInfo(e)) ? (Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 90, "创建星弹奇游实体失败: " + t, ["creatureId", e.Uid], ["templateId", e.TemplateId], ["combatId", e.CombatId], ["subTypeId", e.SubTypeId]), e.Release()) : this.YNu(e), !0)
+        return !!e && ((t = this.FillUpModelInfo(e)) ? (Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 91, "创建星弹奇游实体失败: " + t, ["creatureId", e.Uid], ["templateId", e.TemplateId], ["combatId", e.CombatId], ["subTypeId", e.SubTypeId]), e.Release()) : this.YNu(e), !0)
     }
     YNu(e)
     {
@@ -59,7 +59,7 @@ class PinballBattleEntityRedirectFilter extends KscSubControllerBase_1.KscEntity
         else
         {
             r = e.TryAddEntity(t);
-            if (r) return Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 60, "创建星弹奇游实体失败: " + r, ["creatureId", t.Uid], ["templateId", t.TemplateId], ["subTypeId", t.SubTypeId]), void t.Release()
+            if (r) return Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 61, "创建星弹奇游实体失败: " + r, ["creatureId", t.Uid], ["templateId", t.TemplateId], ["subTypeId", t.SubTypeId]), void t.Release()
         }
         ModelManager_1.ModelManager.GameModeModel.MapDone ? this.ZNu(t) : this.Bed.push(t)
     }
@@ -135,7 +135,7 @@ class PinballBattleEntityRedirectFilter extends KscSubControllerBase_1.KscEntity
         var r = this.IYc.get(e.Uid);
         r && (this.IYc.delete(e.Uid), PinballBattleEntityRedirectFilter.TYc.Put(r), ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.RemoveEntityByReasonType(e.Uid, t), r.SplineId) && ModelManager_1.ModelManager.GameSplineModel.ReleaseSpline(r.SplineId, e.Uid, 2)
     }
-    Hh0(e, t)
+    Yh0(e, t)
     {
         e = e.GetKscEntityHandle(t)?.KscEntity;
         return !0 === e?.IsA(UE.KSC_Shape2D_Entity_Bar.StaticClass()) || !0 === e?.IsA(UE.KSC_Shape2D_Entity_Player.StaticClass()) || !0 === e?.IsA(UE.KSC_Shape2D_Entity_TeamPlayer.StaticClass())
@@ -154,11 +154,11 @@ class PinballBattleEntityRedirectFilter extends KscSubControllerBase_1.KscEntity
         UiTimeDilation_1.UiTimeDilation.AddWaitSetTimeDilationTag(exports.PINBALL_PRE_RESET_TAG);
         var e = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.GetSubModel(3);
         e.GetAllEntities(this.JNu);
-        for (const o of this.JNu) this.Hh0(e, o.Uid) || this.TryRemoveEntity(o.Uid);
+        for (const o of this.JNu) this.Yh0(e, o.Uid) || this.TryRemoveEntity(o.Uid);
         this.JNu.length = 0;
         var t, r;
         i = [];
-        for ([t, r] of this.IYc) this.Hh0(e, t) || (PinballBattleEntityRedirectFilter.TYc.Put(r), i.push(t));
+        for ([t, r] of this.IYc) this.Yh0(e, t) || (PinballBattleEntityRedirectFilter.TYc.Put(r), i.push(t));
         for (const l of i) this.IYc.delete(l);
         TimerSystem_1.GameplayTimerSystem.Next(() =>
         {

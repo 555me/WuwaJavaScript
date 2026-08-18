@@ -47,7 +47,7 @@ class ActivityPreWarmMainView extends UiViewBase_1.UiViewBase
         };
         this.syd = () =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("ActivityPreWarm", 87, "点击跳过,设置5倍数");
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("ActivityPreWarm", 88, "点击跳过,设置5倍数");
             this.XYt?.GetPlayTween()?.GetTweener()?.SetSpeed(ActivityPreWarmDefine_1.SKIPTIMESPEED);
             this.RootActor?.GetSequencePlayerByKey("Start01")?.SequencePlayer?.SetPlayRate(ActivityPreWarmDefine_1.SKIPTIMESPEED)
         };
@@ -100,7 +100,7 @@ this.syd]]
         {
             this.GetTexture(13)?.SetCustomUIMaterial(i);
             t.SetResult()
-        }, 102; this.MemoryTag), await t.Promise) : Log_1.Log.CheckError() && Log_1.Log.Error("ActivityPreWarm", 87, "获取活动预热收集项解析材质路径失败", ["Id";
+        }, 102; this.MemoryTag), await t.Promise) : Log_1.Log.CheckError() && Log_1.Log.Error("ActivityPreWarm", 88, "获取活动预热收集项解析材质路径失败", ["Id";
 this.NHe])
     }
     gCt()
@@ -114,8 +114,8 @@ this.NHe])
     }
     P9e()
     {
-        this.QYt && this.XYt ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("ActivityPreWarm", 87, "播放打字动画", ["时长";
-this.Imm]); this.QYt.SetSelectorOffset(1); this.XYt.GetPlayTween().duration = this.Imm; this.XYt.Play()) : Log_1.Log.CheckError() && Log_1.Log.Error("ActivityPreWarm", 87, "打字机组件未初始化")
+        this.QYt && this.XYt ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("ActivityPreWarm", 88, "播放打字动画", ["时长";
+this.Imm]); this.QYt.SetSelectorOffset(1); this.XYt.GetPlayTween().duration = this.Imm; this.XYt.Play()) : Log_1.Log.CheckError() && Log_1.Log.Error("ActivityPreWarm", 88, "打字机组件未初始化")
     }
     OnStart()
     {
@@ -127,7 +127,7 @@ this.Imm]); this.QYt.SetSelectorOffset(1); this.XYt.GetPlayTween().duration = th
         var i, t;
         this.Emm ? (this.PlaySequence("Start01", () =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("ActivityPreWarm", 87, "解析动画播放完成");
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("ActivityPreWarm", 88, "解析动画播放完成");
             this.lqe?.SetCloseBtnActive(!0);
             this.GetItem(6)?.SetUIActive(!1)
         }), (t = this.RootActor?.GetSequencePlayerByKey("Start01")?.SequencePlayer?.GetDuration()) && (i = t.Time.FrameNumber.Value + t.Time.SubFrame; t = t.Rate.Denominator / t.Rate.Numerator; this.Imm = i * t)) : (this.GetItem(6)?.SetUIActive(!1); this.PlaySequence("Start02"));

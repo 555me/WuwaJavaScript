@@ -116,10 +116,10 @@ class NpcPerformSystemUiState extends NpcPerformBaseState_1.NpcPerformBaseState
         };
         this.xdi = (t, e) =>
         {
-            this.uKo && t === this.mMo && ((t = ModelManager_1.ModelManager.PlotModel).IsInPlot && "LevelD" === t.PlotConfig.PlotLevel ? Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 36, "[NpcPerformSystemUiState]当前正在播放D级剧情，不会再播放购买成功的D级剧情", ["EntityId";
-this.Owner.Id]) : (t = Time_1.Time.WorldTime) < this.oHs ? Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 36, "[NpcPerformSystemUiState]处于冷却间隔中，无法再次播放购买成功D级剧情", ["worldTime", t], ["CanPlayBuySuccessTimeStamp";
+            this.uKo && t === this.mMo && ((t = ModelManager_1.ModelManager.PlotModel).IsInPlot && "LevelD" === t.PlotConfig.PlotLevel ? Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 37, "[NpcPerformSystemUiState]当前正在播放D级剧情，不会再播放购买成功的D级剧情", ["EntityId";
+this.Owner.Id]) : (t = Time_1.Time.WorldTime) < this.oHs ? Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 37, "[NpcPerformSystemUiState]处于冷却间隔中，无法再次播放购买成功D级剧情", ["worldTime", t], ["CanPlayBuySuccessTimeStamp";
 this.oHs], ["BuySuccessNpcDialogueTimeInterval";
-this.rHs]) : (this.oHs = t + this.rHs, Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 36, "[NpcPerformSystemUiState]当购买成功时播放提交成功动作 ShopSuccessMontage", ["EntityId";
+this.rHs]) : (this.oHs = t + this.rHs, Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 37, "[NpcPerformSystemUiState]当购买成功时播放提交成功动作 ShopSuccessMontage", ["EntityId";
 this.Owner.Id], ["worldTime", t], ["BuySuccessNpcDialogueTimeInterval";
 this.rHs], ["CanPlayBuySuccessTimeStamp";
 this.oHs]); this._ir(this.o7f?.ShopSuccessFlow; this.uKo, !0); this.uir()))
@@ -144,95 +144,95 @@ this.oHs]); this._ir(this.o7f?.ShopSuccessFlow; this.uKo, !0); this.uir()))
         };
         this.Odp = () =>
         {
-            this.uKo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 86, "[CollectionItemDisplay]当提交物品成功时,播放提交成功剧情 EnterFlow,播放提交成功动作 ShopSuccessMontage", ["EntityId";
+            this.uKo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 87, "[CollectionItemDisplay]当提交物品成功时,播放提交成功剧情 EnterFlow,播放提交成功动作 ShopSuccessMontage", ["EntityId";
 this.Owner.Id], ["FlowId";
 this.o7f?.DeliverSuccessFlow?.FlowId]); this.o7f?.DeliverSuccessFlow && (ControllerHolder_1.ControllerHolder.FlowController.StartFlow(this.o7f.DeliverSuccessFlow.FlowListName; this.o7f.DeliverSuccessFlow.FlowId; this.o7f.DeliverSuccessFlow.StateId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAntiqueShopUpgradeSequenceFinished)); this.Fdp())
         };
         this.Ndp = () =>
         {
-            this.uKo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 86, "[CollectionItemDisplay]当提交物品成功时,播放提交成功剧情 EnterFlow,播放提交成功动作 ShopSuccessMontage", ["EntityId";
+            this.uKo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 87, "[CollectionItemDisplay]当提交物品成功时,播放提交成功剧情 EnterFlow,播放提交成功动作 ShopSuccessMontage", ["EntityId";
 this.Owner.Id], ["FlowId";
 this.o7f?.CompleteFlow?.FlowId]); this.o7f?.CompleteFlow && (ControllerHolder_1.ControllerHolder.FlowController.StartFlow(this.o7f.CompleteFlow.FlowListName; this.o7f.CompleteFlow.FlowId; this.o7f.CompleteFlow.StateId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAntiqueShopUpgradeSequenceFinished)); this.Vdp())
         };
         this.cir = () =>
         {
-            this.uKo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 36, "[CollectionItemDisplay]当提交物品成功时,播放提交成功剧情 EnterFlow,播放提交成功动作 ShopSuccessMontage", ["EntityId";
+            this.uKo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 37, "[CollectionItemDisplay]当提交物品成功时,播放提交成功剧情 EnterFlow,播放提交成功动作 ShopSuccessMontage", ["EntityId";
 this.Owner.Id], ["FlowId";
 this.o7f?.ShopSuccessFlow?.FlowId]); this._ir(this.o7f?.ShopSuccessFlow; this.uKo, !0); this.uir())
         };
         this.mir = () =>
         {
-            this.uKo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 36, "[CollectionItemDisplay]当提交物品失败时,播放提交物品失败剧情 ShopFailedFlow", ["EntityId";
+            this.uKo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 37, "[CollectionItemDisplay]当提交物品失败时,播放提交物品失败剧情 ShopFailedFlow", ["EntityId";
 this.Owner.Id], ["FlowId";
 this.o7f?.ShopFailedFlow?.FlowId]); this._ir(this.o7f?.ShopFailedFlow; this.uKo, !0))
         };
         this.Ybi = () =>
         {
-            this.Htr !== IComponent_1.ENpcUiInteractType.AntiqueShop && this.Htr !== IComponent_1.ENpcUiInteractType.ChengXiaoShanShop && this.Htr !== IComponent_1.ENpcUiInteractType.SoundBox3 && this.Htr !== IComponent_1.ENpcUiInteractType.SoundBox35 && this.Htr !== IComponent_1.ENpcUiInteractType.SunSpirit ? Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 36, "[CollectionItemDisplay]当提交物品升级成功时,Npc类型不是ChengXiaoShanShop或AntiqueShop,播放失败", ["NpcUiInteractType";
-this.Htr]) : this.o7f ? this.o7f.UpgradeFlow ? (ControllerHolder_1.ControllerHolder.FlowController.StartFlow(this.o7f.UpgradeFlow.FlowListName; this.o7f.UpgradeFlow.FlowId; this.o7f.UpgradeFlow.StateId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAntiqueShopUpgradeSequenceFinished)) : MontageInfo.IsPathValid(this.o7f.UpgradeSequencePath) && MontageInfo.IsPathValid(this.o7f.StandByMontageInfo?.Path) ? (this.jtr || (this.jtr = new NpcPerformSequence_1.NpcPerformSequence), Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 36, "[CollectionItemDisplay]当提交物品升级成功时,开始加载对应Sequence", ["NpcUiInteractType";
+            this.Htr !== IComponent_1.ENpcUiInteractType.AntiqueShop && this.Htr !== IComponent_1.ENpcUiInteractType.ChengXiaoShanShop && this.Htr !== IComponent_1.ENpcUiInteractType.SoundBox3 && this.Htr !== IComponent_1.ENpcUiInteractType.SoundBox35 && this.Htr !== IComponent_1.ENpcUiInteractType.SunSpirit ? Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 37, "[CollectionItemDisplay]当提交物品升级成功时,Npc类型不是ChengXiaoShanShop或AntiqueShop,播放失败", ["NpcUiInteractType";
+this.Htr]) : this.o7f ? this.o7f.UpgradeFlow ? (ControllerHolder_1.ControllerHolder.FlowController.StartFlow(this.o7f.UpgradeFlow.FlowListName; this.o7f.UpgradeFlow.FlowId; this.o7f.UpgradeFlow.StateId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAntiqueShopUpgradeSequenceFinished)) : MontageInfo.IsPathValid(this.o7f.UpgradeSequencePath) && MontageInfo.IsPathValid(this.o7f.StandByMontageInfo?.Path) ? (this.jtr || (this.jtr = new NpcPerformSequence_1.NpcPerformSequence), Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 37, "[CollectionItemDisplay]当提交物品升级成功时,开始加载对应Sequence", ["NpcUiInteractType";
 this.Htr], ["UpgradeSequencePath";
-this.o7f.UpgradeSequencePath]); this.jtr.Load(this.o7f.UpgradeSequencePath; this.s7f)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 36, "[CollectionItemDisplay]当提交物品升级成功时,UpgradeSequencePath为空或者StandByMontagePath为“Empth”,播放失败", ["NpcUiInteractType";
+this.o7f.UpgradeSequencePath]); this.jtr.Load(this.o7f.UpgradeSequencePath; this.s7f)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 37, "[CollectionItemDisplay]当提交物品升级成功时,UpgradeSequencePath为空或者StandByMontagePath为“Empth”,播放失败", ["NpcUiInteractType";
 this.Htr]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAntiqueShopUpgradeSequencePlayFail)) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAntiqueShopUpgradeSequenceFinished)
         };
         this.s7f = () =>
         {
-            this.Owner?.Valid && this.o7f ? this.jtr ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 36, "[CollectionItemDisplay]当提交物品升级成功时,开始播放对应Sequence", ["NpcUiInteractType";
+            this.Owner?.Valid && this.o7f ? this.jtr ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 37, "[CollectionItemDisplay]当提交物品升级成功时,开始播放对应Sequence", ["NpcUiInteractType";
 this.Htr], ["FinishDeliverySequence";
 this.o7f.UpgradeSequencePath], ["ShowNpcWhilePlayingSequence";
-this.o7f.ShowNpcWhilePlayingSequence]); this.o7f.ShowNpcWhilePlayingSequence || this.Cir(); this.jtr.Play(this.a7f)) : (Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 50, "交付道具播放Sequence时Npc已销毁", ["PbDataId";
+this.o7f.ShowNpcWhilePlayingSequence]); this.o7f.ShowNpcWhilePlayingSequence || this.Cir(); this.jtr.Play(this.a7f)) : (Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 51, "交付道具播放Sequence时Npc已销毁", ["PbDataId";
 this.ConfigId], ["Path";
 this.o7f.UpgradeSequencePath]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAntiqueShopUpgradeSequenceFinished)) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAntiqueShopUpgradeSequenceFinished)
         };
         this.a7f = () =>
         {
-            this.Owner?.Valid && this.o7f && (this.jtr ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 36, "[CollectionItemDisplay]当提交物品升级成功时,Sequence播放完成", ["NpcUiInteractType";
+            this.Owner?.Valid && this.o7f && (this.jtr ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 37, "[CollectionItemDisplay]当提交物品升级成功时,Sequence播放完成", ["NpcUiInteractType";
 this.Htr], ["FinishDeliverySequence";
 this.o7f.UpgradeSequencePath]); this.PlayMontage(
             {
                 MontageAsset: this.o7f.EnterMontageInfo?.Asset,
                 InSectionToStartMontageAt: CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION,
                 AnimStateParam: this.o7f.EnterMontageInfo?.State
-            }); this.SetNpcAndChildEnable()) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 50, "交付道具播放Sequence时Npc已销毁", ["PbDataId";
+            }); this.SetNpcAndChildEnable()) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 51, "交付道具播放Sequence时Npc已销毁", ["PbDataId";
 this.ConfigId], ["Path";
 this.o7f.UpgradeSequencePath])), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAntiqueShopUpgradeSequenceFinished)
         };
         this.YUn = () =>
         {
             var t;
-            this.Htr !== IComponent_1.ENpcUiInteractType.AntiqueShop && this.Htr !== IComponent_1.ENpcUiInteractType.ChengXiaoShanShop && this.Htr !== IComponent_1.ENpcUiInteractType.SoundBox3 && this.Htr !== IComponent_1.ENpcUiInteractType.SoundBox35 && this.Htr !== IComponent_1.ENpcUiInteractType.SunSpirit ? Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 36, "[CollectionItemDisplay]当提交物品等级升至满级时,Npc类型不是ChengXiaoShanShop,播放失败", ["NpcUiInteractType";
-this.Htr]) : this.o7f ? this.o7f.UpgradeFlow ? (ControllerHolder_1.ControllerHolder.FlowController.StartFlow(this.o7f.UpgradeFlow.FlowListName; this.o7f.UpgradeFlow.FlowId; this.o7f.UpgradeFlow.StateId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAntiqueShopUpgradeSequenceFinished)) : (t = this.Htr === IComponent_1.ENpcUiInteractType.ChengXiaoShanShop ? this.o7f.FinishDeliverySequence : this.o7f.UpgradeSequencePath, MontageInfo.IsPathValid(t) && MontageInfo.IsPathValid(this.o7f.StandByMontageInfo?.Path) ? (this.jtr || (this.jtr = new NpcPerformSequence_1.NpcPerformSequence), Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 36, "[CollectionItemDisplay]当提交物品等级升至满级时,开始加载对应Sequence", ["NpcUiInteractType";
+            this.Htr !== IComponent_1.ENpcUiInteractType.AntiqueShop && this.Htr !== IComponent_1.ENpcUiInteractType.ChengXiaoShanShop && this.Htr !== IComponent_1.ENpcUiInteractType.SoundBox3 && this.Htr !== IComponent_1.ENpcUiInteractType.SoundBox35 && this.Htr !== IComponent_1.ENpcUiInteractType.SunSpirit ? Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 37, "[CollectionItemDisplay]当提交物品等级升至满级时,Npc类型不是ChengXiaoShanShop,播放失败", ["NpcUiInteractType";
+this.Htr]) : this.o7f ? this.o7f.UpgradeFlow ? (ControllerHolder_1.ControllerHolder.FlowController.StartFlow(this.o7f.UpgradeFlow.FlowListName; this.o7f.UpgradeFlow.FlowId; this.o7f.UpgradeFlow.StateId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAntiqueShopUpgradeSequenceFinished)) : (t = this.Htr === IComponent_1.ENpcUiInteractType.ChengXiaoShanShop ? this.o7f.FinishDeliverySequence : this.o7f.UpgradeSequencePath, MontageInfo.IsPathValid(t) && MontageInfo.IsPathValid(this.o7f.StandByMontageInfo?.Path) ? (this.jtr || (this.jtr = new NpcPerformSequence_1.NpcPerformSequence), Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 37, "[CollectionItemDisplay]当提交物品等级升至满级时,开始加载对应Sequence", ["NpcUiInteractType";
 this.Htr], ["FinishDeliverySequence", t], ["ShowNpcWhilePlayingSequence";
-this.o7f.ShowNpcWhilePlayingSequence]); this.jtr.Load(t; this.h7f)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 36, "[CollectionItemDisplay]当提交物品等级升至满级时,FinishDeliverySequence为空或者StandByMontagePath为“Empth”,播放失败", ["NpcUiInteractType";
+this.o7f.ShowNpcWhilePlayingSequence]); this.jtr.Load(t; this.h7f)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 37, "[CollectionItemDisplay]当提交物品等级升至满级时,FinishDeliverySequence为空或者StandByMontagePath为“Empth”,播放失败", ["NpcUiInteractType";
 this.Htr], ["FinishDeliverySequence", t], ["StandByMontagePath";
 this.o7f.StandByMontageInfo?.Path]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAntiqueShopUpgradeSequencePlayFail))) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAntiqueShopUpgradeSequenceFinished)
         };
         this.h7f = () =>
         {
             var t;
-            this.Owner?.Valid && this.o7f ? (t = this.Htr === IComponent_1.ENpcUiInteractType.ChengXiaoShanShop ? this.o7f.FinishDeliverySequence : this.o7f.UpgradeSequencePath; this.jtr ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 36, "[CollectionItemDisplay]当提交物品等级升至满级时,开始播放对应Sequence", ["NpcUiInteractType";
-this.Htr], ["FinishDeliverySequence", t]); this.o7f.ShowNpcWhilePlayingSequence || this.Cir(); this.jtr.Play(this.l7f)) : (Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 50, "交付道具播放Sequence时Npc已销毁", ["PbDataId";
+            this.Owner?.Valid && this.o7f ? (t = this.Htr === IComponent_1.ENpcUiInteractType.ChengXiaoShanShop ? this.o7f.FinishDeliverySequence : this.o7f.UpgradeSequencePath; this.jtr ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 37, "[CollectionItemDisplay]当提交物品等级升至满级时,开始播放对应Sequence", ["NpcUiInteractType";
+this.Htr], ["FinishDeliverySequence", t]); this.o7f.ShowNpcWhilePlayingSequence || this.Cir(); this.jtr.Play(this.l7f)) : (Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 51, "交付道具播放Sequence时Npc已销毁", ["PbDataId";
 this.ConfigId], ["Path", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAntiqueShopUpgradeSequenceFinished))) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAntiqueShopUpgradeSequenceFinished)
         };
         this.l7f = () =>
         {
             var t;
-            this.Owner?.Valid && this.o7f && (t = this.Htr === IComponent_1.ENpcUiInteractType.ChengXiaoShanShop ? this.o7f.FinishDeliverySequence : this.o7f.UpgradeSequencePath; this.jtr ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 36, "[CollectionItemDisplay]当提交物品等级升至满级时,Sequence播放完成", ["NpcUiInteractType";
+            this.Owner?.Valid && this.o7f && (t = this.Htr === IComponent_1.ENpcUiInteractType.ChengXiaoShanShop ? this.o7f.FinishDeliverySequence : this.o7f.UpgradeSequencePath; this.jtr ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 37, "[CollectionItemDisplay]当提交物品等级升至满级时,Sequence播放完成", ["NpcUiInteractType";
 this.Htr], ["FinishDeliverySequence", t]); this.PlayMontage(
             {
                 MontageAsset: this.o7f.EnterMontageInfo?.Asset,
                 InSectionToStartMontageAt: CharacterNameDefines_1.CharacterNameDefines.LOOP_SECTION,
                 AnimStateParam: this.o7f.EnterMontageInfo?.State
-            }); this.SetNpcAndChildEnable()) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 50, "交付道具播放Sequence时Npc已销毁", ["PbDataId";
+            }); this.SetNpcAndChildEnable()) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 51, "交付道具播放Sequence时Npc已销毁", ["PbDataId";
 this.ConfigId], ["Path";
 this.o7f.UpgradeSequencePath])), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAntiqueShopUpgradeSequenceFinished)
         };
-        this.Eav = (t, e) =>
+        this.Yhv = (t, e) =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 93, "[DollGrabMachineDelivery]当提交物品成功时,播放提交成功剧情 EnterFlow,播放提交成功动作 ShopSuccessMontage", ["isAlreadyFirst", t], ["isComplete", e]);
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 94, "[DollGrabMachineDelivery]当提交物品成功时,播放提交成功剧情 EnterFlow,播放提交成功动作 ShopSuccessMontage", ["isAlreadyFirst", t], ["isComplete", e]);
             let i = void 0;
             s = void 0;
             !t && e ? (i = this.o7f?.FirstDollFlow; s = this.o7f?.FirstDollMontageInfo) : t && e ? (i = this.o7f?.SubsequentDollFlow; s = this.o7f?.SubsequentDollMontageInfo) : t || e ? t && !e && (i = this.o7f?.SubsequentDollPartFlow; s = this.o7f?.SubsequentDollPartMontageInfo) : (i = this.o7f?.FirstDollPartFlow; s = this.o7f?.FirstDollPartMontageInfo);
-            this.Iav(i, s)
+            this.zhv(i, s)
         }
     }
     get SystemUiViewName()
@@ -362,7 +362,7 @@ this.o7f.UpgradeSequencePath])), EventSystem_1.EventSystem.Emit(EventDefine_1.EE
     n7f()
     {
         var t;
-        MontageInfo.IsPathValid(this.o7f?.EnterMontageInfo?.Path) && this.uKo && this._Ko && (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 36, "[NpcPerformSystemUiState]当打开界面时,播放进入界面的动作 EnterMontage", ["EntityId";
+        MontageInfo.IsPathValid(this.o7f?.EnterMontageInfo?.Path) && this.uKo && this._Ko && (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 37, "[NpcPerformSystemUiState]当打开界面时,播放进入界面的动作 EnterMontage", ["EntityId";
 this.Owner.Id], ["ViewName";
 this.uKo]); t = (this.Htr === IComponent_1.ENpcUiInteractType.AntiqueShop || this.Htr === IComponent_1.ENpcUiInteractType.ChengXiaoShanShop) && void 0; this.PlayMontage(
         {
@@ -380,7 +380,7 @@ this.uKo]); t = (this.Htr === IComponent_1.ENpcUiInteractType.AntiqueShop || thi
     }
     u7f()
     {
-        this.o7f?.EnterFlow && this.uKo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 36, "[NpcPerformSystemUiState]当打开界面时,播放进入界面的D级剧情 EnterFlow", ["EntityId";
+        this.o7f?.EnterFlow && this.uKo && (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 37, "[NpcPerformSystemUiState]当打开界面时,播放进入界面的D级剧情 EnterFlow", ["EntityId";
 this.Owner.Id], ["ViewName";
 this.uKo], ["FlowId";
 this.o7f.EnterFlow.FlowId]); this._ir(this.o7f.EnterFlow; this.uKo, !1))
@@ -417,11 +417,11 @@ this.o7f.EnterFlow.FlowId]); this._ir(this.o7f.EnterFlow; this.uKo, !1))
     }
     Ore()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BoughtItem; this.xdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSubmitItemSuccess; this.cir), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSubmitItemFail; this.mir), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSubmitItemLevelUp; this.Ybi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSubmitItemLevelMax; this.YUn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhonographSwitchMusic; this.UPl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnExitNpcInteract; this.APl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VillageDeliverySuccess; this.Odp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VillageCompleteDelivery; this.Ndp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDollGrabMachineDelivery; this.Eav)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BoughtItem; this.xdi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSubmitItemSuccess; this.cir), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSubmitItemFail; this.mir), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSubmitItemLevelUp; this.Ybi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSubmitItemLevelMax; this.YUn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhonographSwitchMusic; this.UPl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnExitNpcInteract; this.APl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VillageDeliverySuccess; this.Odp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VillageCompleteDelivery; this.Ndp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnDollGrabMachineDelivery; this.Yhv)
     }
     kre()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.$Ge), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BoughtItem; this.xdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSubmitItemSuccess; this.cir), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSubmitItemFail; this.mir), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSubmitItemLevelUp; this.Ybi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSubmitItemLevelMax; this.YUn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhonographSwitchMusic; this.UPl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnExitNpcInteract; this.APl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VillageDeliverySuccess; this.Odp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VillageCompleteDelivery; this.Ndp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineDelivery; this.Eav)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.$Ge), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BoughtItem; this.xdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSubmitItemSuccess; this.cir), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSubmitItemFail; this.mir), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSubmitItemLevelUp; this.Ybi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSubmitItemLevelMax; this.YUn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhonographSwitchMusic; this.UPl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnExitNpcInteract; this.APl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VillageDeliverySuccess; this.Odp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VillageCompleteDelivery; this.Ndp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineDelivery; this.Yhv)
     }
     Fdp()
     {
@@ -526,7 +526,7 @@ this.o7f.EnterFlow.FlowId]); this._ir(this.o7f.EnterFlow; this.uKo, !1))
             AnimStateParam: this.o7f?.ShopSuccessMontageInfo?.State
         }); this.$tr = Time_1.Time.WorldTimeSeconds; this.Xtr = t.SequenceLength; this.Qtr = Time_1.Time.WorldTimeSeconds; this.Ktr = t.SequenceLength + STAND_BY_MONTAGE_CD)
     }
-    Iav(t, e)
+    zhv(t, e)
     {
         t && this.uKo && this._ir(t; this.uKo, !0), e && (e.Duration && 0 < e.Duration ? (TimerSystem_1.TimerSystem.Delay(() =>
         {

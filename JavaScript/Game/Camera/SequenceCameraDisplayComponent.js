@@ -26,40 +26,40 @@ let SequenceCameraDisplayComponent = class SequenceCameraDisplayComponent extend
     constructor()
     {
         super(...arguments);
-        this.xL0 = void 0;
+        this.cw0 = void 0;
         this.pxr = void 0;
         this.nye = () =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[SequenceCamera] Spawn OnWorldDone");
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "[SequenceCamera] Spawn OnWorldDone");
             this.pxr = CameraController_1.CameraController.SpawnCineCamera();
-            1 === this.BL0.CameraMode && CameraController_1.CameraController.SetViewTarget(this.pxr, "SequenceCamera.OnWorldDone", 0, 0, 0, !1, !1; this.BL0.CameraName)
+            1 === this.dw0.CameraMode && CameraController_1.CameraController.SetViewTarget(this.pxr, "SequenceCamera.OnWorldDone", 0, 0, 0, !1, !1; this.dw0.CameraName)
         };
         this.uMe = () =>
         {
-            this.pxr && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[SequenceCamera] Clear OnClearWorld"), ActorSystem_1.ActorSystem.Put("SequenceCameraDisplayComponent.OnClearWorld"; this.pxr); this.pxr = void 0)
+            this.pxr && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "[SequenceCamera] Clear OnClearWorld"), ActorSystem_1.ActorSystem.Put("SequenceCameraDisplayComponent.OnClearWorld"; this.pxr); this.pxr = void 0)
         }
     }
-    get BL0()
+    get dw0()
     {
-        return this.xL0
+        return this.cw0
     }
     get CineCamera()
     {
-        return this.pxr?.IsValid() || (this.pxr = CameraController_1.CameraController.SpawnCineCamera(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[SequenceCamera] 保底生成CineCamera"));
+        return this.pxr?.IsValid() || (this.pxr = CameraController_1.CameraController.SpawnCineCamera(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "[SequenceCamera] 保底生成CineCamera"));
         this.pxr
     }
     OnCreate(e)
     {
-        return this.xL0 = e, !0
+        return this.cw0 = e, !0
     }
     OnInit()
     {
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[SequenceCamera] Spawn OnInit");
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "[SequenceCamera] Spawn OnInit");
         this.pxr = CameraController_1.CameraController.SpawnCineCamera(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld; this.uMe), !0
     }
     OnClear()
     {
-        return this.pxr && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[SequenceCamera] Clear OnClear"), ActorSystem_1.ActorSystem.Put("SequenceCameraDisplayComponent.OnClearWorld"; this.pxr); this.pxr = void 0), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone; this.nye) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.ClearWorld; this.uMe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld; this.uMe), !0
+        return this.pxr && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "[SequenceCamera] Clear OnClear"), ActorSystem_1.ActorSystem.Put("SequenceCameraDisplayComponent.OnClearWorld"; this.pxr); this.pxr = void 0), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone; this.nye) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.ClearWorld; this.uMe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld; this.uMe), !0
     }
     OnChangeTimeDilation(e)
     {

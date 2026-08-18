@@ -106,7 +106,7 @@ class VillageInfrModel extends ModelBase_1.ModelBase
     GetActivityData()
     {
         if (this.CNe) return this.CNe;
-        Log_1.Log.CheckError() && Log_1.Log.Error("VillageInfr", 86, "VillageInfrActivityData is undefined")
+        Log_1.Log.CheckError() && Log_1.Log.Error("VillageInfr", 87, "VillageInfrActivityData is undefined")
     }
     SetTaskData(e)
     {

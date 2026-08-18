@@ -21,16 +21,16 @@ class QtaLog
         switch (e)
         {
             case 0:
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 96, g, ...r);
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 97, g, ...r);
                 break;
             case 1:
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, g, ...r);
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, g, ...r);
                 break;
             case 2:
-                Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 96, g, ...r);
+                Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 97, g, ...r);
                 break;
             case 3:
-                a ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Battle", 96, g, a, ...r) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 96, g, ...r)
+                a ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Battle", 97, g, a, ...r) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 97, g, ...r)
         }
     }
     static Info(e, o, ...t)

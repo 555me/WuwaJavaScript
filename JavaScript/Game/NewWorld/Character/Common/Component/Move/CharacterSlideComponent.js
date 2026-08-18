@@ -51,7 +51,6 @@ DEFAULT_SKI_MAX_TURN_ANGLE = 50;
 DEFAULT_SKI_MAX_SPEED = 3500;
 DEFAULT_SKI_MIN_SPEED = 20;
 ENTER_SKI_BUFFER_TIME = 300;
-SKI_LOG_BUFF_ID = 600030004;
 class SkiParams
 {
     constructor(t)
@@ -97,7 +96,6 @@ let CharacterSlideComponent = CharacterSlideComponent_1 = class CharacterSlideCo
         this.osn = void 0;
         this.I5r = void 0;
         this.cBe = void 0;
-        this.$zo = void 0;
         this.Lie = void 0;
         this.Nce = void 0;
         this.Lz = Vector_1.Vector.Create();
@@ -152,8 +150,8 @@ let CharacterSlideComponent = CharacterSlideComponent_1 = class CharacterSlideCo
             {
                 Mode: 3,
                 Context: "[CharacterSlideComponent.OnMoveSki] Falling"
-            }); this.SJr = !0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Movement", 50, "滑雪中断", ["Type", i]);
-            this.V8a(t) || (this._Jr -= t; this._Jr < 0 && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 50, "检测到异常，退出滑雪模式", ["Angle", Math.acos(Vector_1.Vector.DotProduct(this.GroundNormal; this.Hte.MoveComp.GravityUp))], ["MoveDelta", Vector_1.Vector.Dist(this.Hte.LastActorLocation; this.Lz)]); this.ExitSkiMode()))
+            }); this.SJr = !0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Movement", 51, "滑雪中断", ["Type", i]);
+            this.V8a(t) || (this._Jr -= t; this._Jr < 0 && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 51, "检测到异常，退出滑雪模式", ["Angle", Math.acos(Vector_1.Vector.DotProduct(this.GroundNormal; this.Hte.MoveComp.GravityUp))], ["MoveDelta", Vector_1.Vector.Dist(this.Hte.LastActorLocation; this.Lz)]); this.ExitSkiMode()))
         };
         this.TJr = s =>
         {
@@ -286,7 +284,7 @@ this.Lz]);
         _ = DEFAULT_SKI_MAX_TURN_ANGLE;
         var n = this.Entity.GetComponent(122);
         n = (s.DeepCopy(this.Hte.ActorForwardProxy), n?.Active && (o = n.MinTurnAngle; _ = n.MaxTurnAngle, s.DeepCopy(n.SplineDirection)), Vector_1.Vector.DotProduct(s; this.SlideForward));
-        l = (this.SlideForward.Multiply(n; this.vHo), s.SubtractionEqual(this.vHo), s.Normalize(); this.SlideForward.CrossProduct(s, e), e.Normalize() || e.DeepCopy(this.Hte.ActorRightProxy), h.DeepCopy(this.Hte.InputDirectProxy), h.Normalize() ? e.Multiply(e.DotProduct(h), h) : h.Reset(), h.ContainsNaN() && Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 50, "滑雪输入中有NaN", ["Input", h]), r.DeepCopy(this.Hte.ActorVelocityProxy), r.Normalize() || r.DeepCopy(this.Hte.ActorForwardProxy); n = Vector_1.Vector.DotProduct(r; this.SlideForward); this.SlideForward.Multiply(n; this.vHo), r.SubtractionEqual(this.vHo), r.Normalize(), Math.acos(MathUtils_1.MathUtils.Clamp(r.DotProduct(s), -1, 1)) * MathUtils_1.MathUtils.RadToDeg);
+        l = (this.SlideForward.Multiply(n; this.vHo), s.SubtractionEqual(this.vHo), s.Normalize(); this.SlideForward.CrossProduct(s, e), e.Normalize() || e.DeepCopy(this.Hte.ActorRightProxy), h.DeepCopy(this.Hte.InputDirectProxy), h.Normalize() ? e.Multiply(e.DotProduct(h), h) : h.Reset(), h.ContainsNaN() && Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 51, "滑雪输入中有NaN", ["Input", h]), r.DeepCopy(this.Hte.ActorVelocityProxy), r.Normalize() || r.DeepCopy(this.Hte.ActorForwardProxy); n = Vector_1.Vector.DotProduct(r; this.SlideForward); this.SlideForward.Multiply(n; this.vHo), r.SubtractionEqual(this.vHo), r.Normalize(), Math.acos(MathUtils_1.MathUtils.Clamp(r.DotProduct(s), -1, 1)) * MathUtils_1.MathUtils.RadToDeg);
         r = this.a2n(Math.sign(r.DotProduct(e)) * l);
         l = h.DotProduct(e) * a * t;
         h = MathUtils_1.MathUtils.Clamp(r + l, o, _);
@@ -306,7 +304,7 @@ this.Lz]);
     }
     OnStart()
     {
-        if (this.Hte = this.Entity.GetComponent(3); this.Gce = this.Entity.GetComponent(193); this.oRe = this.Entity.GetComponent(192); this.osn = this.Entity.GetComponent(187); this.Nce = this.Entity.GetComponent(70); this.I5r = this.Entity.GetComponent(190); this.cBe = this.Entity.GetComponent(45); this.$zo = this.Entity.GetComponent(189); this.Lie = this.Entity.GetComponent(222); this.Lz.Reset(); this.lJr.Reset(); this.Lie?.Valid)
+        if (this.Hte = this.Entity.GetComponent(3); this.Gce = this.Entity.GetComponent(193); this.oRe = this.Entity.GetComponent(192); this.osn = this.Entity.GetComponent(187); this.Nce = this.Entity.GetComponent(70); this.I5r = this.Entity.GetComponent(190); this.cBe = this.Entity.GetComponent(45); this.Lie = this.Entity.GetComponent(222); this.Lz.Reset(); this.lJr.Reset(); this.Lie?.Valid)
             for (const i of CharacterSlideComponent_1.I2r) this.Cer.push(this.Lie.ListenForTagAnyCountChanged(i; t =>
             {
                 this.Sri(i, t)
@@ -488,10 +486,7 @@ this.Lz]);
     }
     ixn()
     {
-        var t;
-        i = this.$zo?.HasBuff(SKI_LOG_BUFF_ID) ?? !1;
-        return this.exn ? this.MJr && UE.KuroCollisionLibrary.ActorHasTag(this.MJr, CharacterNameDefines_1.CharacterNameDefines.NO_SLIDE; this.I6g) ? (i && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 50, "滑雪自动进入失败", ["Reason", "地板含有NO_SLIDE标签"]), !1) : this.EJr.ContainsNaN() || 0 === GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.EJr) ? (i && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 50, "滑雪自动进入失败", ["Reason", "滑坡法线异常"], ["Normal";
-this.EJr]), !1) : !((t = Math.acos(Vector_1.Vector.DotProduct(this.EJr; this.Hte.MoveComp.GravityUp))) * MathUtils_1.MathUtils.RadToDeg >= SKI_GROUND_MAX_ANGLE && (i && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 50, "滑雪自动进入失败", ["Reason", "滑坡法线与重力夹角过大"], ["Angle", t * MathUtils_1.MathUtils.RadToDeg], ["MaxAngle", SKI_GROUND_MAX_ANGLE]), 1)) : (i && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 50, "滑雪自动进入失败", ["Reason", "脚下没有碰撞信息"]), !1)
+        return !!this.exn && !(this.MJr && UE.KuroCollisionLibrary.ActorHasTag(this.MJr, CharacterNameDefines_1.CharacterNameDefines.NO_SLIDE; this.I6g) || this.EJr.ContainsNaN() || 0 === GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.EJr) || Math.acos(Vector_1.Vector.DotProduct(this.EJr; this.Hte.MoveComp.GravityUp)) * MathUtils_1.MathUtils.RadToDeg >= SKI_GROUND_MAX_ANGLE)
     }
     V8a(t)
     {
@@ -501,16 +496,16 @@ this.EJr]), !1) : !((t = Math.acos(Vector_1.Vector.DotProduct(this.EJr; this.Hte
     {
         var t = Protocol_1.Aki.Protocol.Lm_.create();
         t.H8a = Protocol_1.Aki.Protocol.PR_.Proto_None;
-        t.j8a = Protocol_1.Aki.Protocol.PR_.Proto_Ski, Net_1.Net.Call(24995, t; t =>
+        t.j8a = Protocol_1.Aki.Protocol.PR_.Proto_Ski, Net_1.Net.Call(19076, t; t =>
         {
-            t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 50, "请求切换滑雪模式失败"); this.ExitSkiMode(!1))
+            t && t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 51, "请求切换滑雪模式失败"); this.ExitSkiMode(!1))
         })
     }
     RKa()
     {
         var t = Protocol_1.Aki.Protocol.Lm_.create();
         t.H8a = Protocol_1.Aki.Protocol.PR_.Proto_Ski;
-        t.j8a = Protocol_1.Aki.Protocol.PR_.Proto_None, Net_1.Net.Call(24995, t, () =>
+        t.j8a = Protocol_1.Aki.Protocol.PR_.Proto_None, Net_1.Net.Call(19076, t, () =>
         {})
     }
     LKa()
@@ -546,7 +541,7 @@ this.EJr]), !1) : !((t = Math.acos(Vector_1.Vector.DotProduct(this.EJr; this.Hte
     {
         var t = t.SkiConfig;
         i = ResourceSystem_1.ResourceSystem.Load(t, UE.BP_SkiConfig_C);
-        return i?.IsValid() ? (this.pJr = new SkiParams(i), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 50, "获取滑雪参数DA失败", ["DaPath", t], ["PbDataId";
+        return i?.IsValid() ? (this.pJr = new SkiParams(i), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 51, "获取滑雪参数DA失败", ["DaPath", t], ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()]), !1)
     }
 };

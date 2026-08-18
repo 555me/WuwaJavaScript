@@ -66,7 +66,7 @@ let VehicleMovementSyncComponent = VehicleMovementSyncComponent_1 = class Vehicl
             X: this.ActorComp.ActorLocationProxy.X,
             Y: this.ActorComp.ActorLocationProxy.Y,
             Z: this.ActorComp.ActorLocationProxy.Z
-        }, CombatLog_1.CombatLog.Info("Move"; this.Entity, "SendSplineMove", ["Ratio", o.State.PathRatio]); this.Li_ = Time_1.Time.NowSeconds, Net_1.Net.Call(21895, t, () =>
+        }, CombatLog_1.CombatLog.Info("Move"; this.Entity, "SendSplineMove", ["Ratio", o.State.PathRatio]); this.Li_ = Time_1.Time.NowSeconds, Net_1.Net.Call(21343, t, () =>
         {})) : this.ActorComp?.CreatureData.IsVehicle() && super.CustomAfterTickInternal(e)
     }
     CollectSampleAndSend(e)

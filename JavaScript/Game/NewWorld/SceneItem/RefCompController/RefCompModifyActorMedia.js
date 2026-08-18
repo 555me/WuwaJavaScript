@@ -40,15 +40,15 @@ class RefCompModifyActorMedia extends RefCompControllerBase_1.RefCompControllerB
                             })
                         }
                     }
-                    else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "[ChangeMediaDA]actor不存在", ["path", r.PathName])
+                    else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 59, "[ChangeMediaDA]actor不存在", ["path", r.PathName])
                 }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "加载DA失败", ["path", a])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 59, "加载DA失败", ["path", a])
         });
         else
             for (const o of s.ActorRefs)
             {
                 var e = this.GetActorByActorRef(o, "[ChangeMediaDA]");
-                e?.IsValid() ? e.IsA(UE.MediaPlayForModel_Extra_C.StaticClass()) && ((e = e).MediaPlayDataAsset = void 0, e.CloseSource(), e.CloseSound(), e.ReInit()) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "[ChangeMediaDA]actor不存在", ["path", o.PathName])
+                e?.IsValid() ? e.IsA(UE.MediaPlayForModel_Extra_C.StaticClass()) && ((e = e).MediaPlayDataAsset = void 0, e.CloseSource(), e.CloseSound(), e.ReInit()) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 59, "[ChangeMediaDA]actor不存在", ["path", o.PathName])
             }
     }
 }

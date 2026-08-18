@@ -11,17 +11,17 @@ class QtaCustomizationLimitedHoldItemBar extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.Cn0 = void 0;
-        this.pn0 = void 0;
-        this._p0 = void 0;
-        this.up0 = void 0;
-        this.cp0 = !1;
+        this.hn0 = void 0;
+        this.ln0 = void 0;
+        this.Cp0 = void 0;
+        this.pp0 = void 0;
+        this.vp0 = !1;
         this.lGC = new UE.FName("Anchor");
         this._GC = new UE.FName("Progress");
         this.ufC = new UE.Rotator;
         this.uGC = new UE.LinearColor(0, .25, .5, .75);
-        this.vn0 = void 0;
-        this.yn0 = void 0
+        this._n0 = void 0;
+        this.un0 = void 0
     }
     OnRegisterComponent()
     {
@@ -31,26 +31,26 @@ class QtaCustomizationLimitedHoldItemBar extends UiPanelBase_1.UiPanelBase
     {
         super.OnStart();
         this.SetActive(!0);
-        this.Cn0 = this.GetTexture(0);
-        this.pn0 = this.GetTexture(1);
-        this._p0 = this.GetUiNiagara(2);
-        this.up0 = this.GetUiNiagara(3)
+        this.hn0 = this.GetTexture(0);
+        this.ln0 = this.GetTexture(1);
+        this.Cp0 = this.GetUiNiagara(2);
+        this.pp0 = this.GetUiNiagara(3)
     }
     SetValid(t)
     {
-        this.vn0 && this.SetBgParam(this.vn0);
-        this.yn0 && this.SetBgPercent(this.yn0)
+        this._n0 && this.SetBgParam(this._n0);
+        this.un0 && this.SetBgPercent(this.un0)
     }
     SetBgParam(t)
     {
-        this.vn0 = t;
+        this._n0 = t;
         this.ufC.Yaw = t.Angle;
-        this.cp0 ? (this.Cn0.SetUIRelativeRotation(this.ufC); this.Cn0.SetCustomMaterialVectorParameter(this.lGC, t.Anchor ?? this.uGC); this.Cn0.SetCustomMaterialScalarParameter(this._GC, t.Progress); this.pn0.SetUIRelativeRotation(this.ufC); this.pn0.SetCustomMaterialVectorParameter(this.lGC, t.Anchor ?? this.uGC); this.pn0.SetCustomMaterialScalarParameter(this._GC, t.Progress)) : (this._p0.SetUIRelativeRotation(this.ufC); this.up0.SetUIRelativeRotation(this.ufC))
+        this.vp0 ? (this.hn0.SetUIRelativeRotation(this.ufC); this.hn0.SetCustomMaterialVectorParameter(this.lGC, t.Anchor ?? this.uGC); this.hn0.SetCustomMaterialScalarParameter(this._GC, t.Progress); this.ln0.SetUIRelativeRotation(this.ufC); this.ln0.SetCustomMaterialVectorParameter(this.lGC, t.Anchor ?? this.uGC); this.ln0.SetCustomMaterialScalarParameter(this._GC, t.Progress)) : (this.Cp0.SetUIRelativeRotation(this.ufC); this.pp0.SetUIRelativeRotation(this.ufC))
     }
     SetBgPercent(t)
     {
-        this.yn0 = t;
-        this.cp0 ? (this.Cn0.SetCustomMaterialScalarParameter(this._GC, t); this.pn0.SetCustomMaterialScalarParameter(this._GC, t)) : (this._p0.SetNiagaraVarFloat("Dissolve", t); this._p0.ActivateSystem(!0); this.up0.SetNiagaraVarFloat("Dissolve", t); this.up0.ActivateSystem(!0))
+        this.un0 = t;
+        this.vp0 ? (this.hn0.SetCustomMaterialScalarParameter(this._GC, t); this.ln0.SetCustomMaterialScalarParameter(this._GC, t)) : (this.Cp0.SetNiagaraVarFloat("Dissolve", t); this.Cp0.ActivateSystem(!0); this.pp0.SetNiagaraVarFloat("Dissolve", t); this.pp0.ActivateSystem(!0))
     }
 }
 exports.QtaCustomizationLimitedHoldItemBar = QtaCustomizationLimitedHoldItemBar;

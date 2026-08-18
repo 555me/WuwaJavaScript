@@ -266,24 +266,24 @@ this.FGd]]
     {
         var e;
         s = this.LevelItemMap.get(t);
-        s && (e = (0, puerts_1.$ref)(new UE.Vector2D(this.ScrollViewComp.ContentUIItem.RelativeLocation)); s = s.GetBottomPosItem(); this.ScrollViewComp.StopMovement(), i && this.KGd(); this.ScrollViewComp.ScrollToBottom(e, s, i), i && (this.ScrollViewComp.Tweener?.SetDuration(this.zWd); this.ScrollViewComp.Tweener?.SetCurveFloat(this.AGd); this.YW_()), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("SurvivorsRogue", 37, "指定关卡滚动至下方", ["LevelId", t], ["Tween", i])
+        s && (e = (0, puerts_1.$ref)(new UE.Vector2D(this.ScrollViewComp.ContentUIItem.RelativeLocation)); s = s.GetBottomPosItem(); this.ScrollViewComp.StopMovement(), i && this.KGd(); this.ScrollViewComp.ScrollToBottom(e, s, i), i && (this.ScrollViewComp.Tweener?.SetDuration(this.zWd); this.ScrollViewComp.Tweener?.SetCurveFloat(this.AGd); this.YW_()), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("SurvivorsRogue", 38, "指定关卡滚动至下方", ["LevelId", t], ["Tween", i])
     }
     ScrollLevelIdToCenter(t)
     {
         var i = this.LevelItemMap.get(t);
-        !i || (i = -i.GetOriginalItem().GetAnchorOffsetY() - this.tjd) <= 0 || (this.Q_t.Reset(); this.Q_t.Y = i; this.ScrollViewComp.StopMovement(); this.ScrollViewComp.ContentUIItem.SetAnchorOffset(this.Q_t.ToUeVector2D()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 37, "指定关卡滚动至中心区域", ["LevelId", t], ["PosY", i]))
+        !i || (i = -i.GetOriginalItem().GetAnchorOffsetY() - this.tjd) <= 0 || (this.Q_t.Reset(); this.Q_t.Y = i; this.ScrollViewComp.StopMovement(); this.ScrollViewComp.ContentUIItem.SetAnchorOffset(this.Q_t.ToUeVector2D()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 38, "指定关卡滚动至中心区域", ["LevelId", t], ["PosY", i]))
     }
     KGd()
     {
         this.FW_ = !1;
         this.ScrollViewComp.SetRayCastTargetForScrollView(!1);
-        this.XGd(!1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 37, "ScrollTweenerStart")
+        this.XGd(!1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 38, "ScrollTweenerStart")
     }
     ScrollTweenerEnd()
     {
         this.FW_ = !0;
         this.ScrollViewComp.SetRayCastTargetForScrollView(!0);
-        this.XGd(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 37, "ScrollTweenerEnd")
+        this.XGd(!0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 38, "ScrollTweenerEnd")
     }
     YW_()
     {

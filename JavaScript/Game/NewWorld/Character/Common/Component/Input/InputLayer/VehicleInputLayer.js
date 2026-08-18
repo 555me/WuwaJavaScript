@@ -21,21 +21,27 @@ class VehicleInputLayer extends InputLayer_1.InputLayer
         this.Aia = void 0;
         this.xBu = void 0
     }
-    Init(s)
+    Bpy(t)
     {
-        s = s.Entity;
-        let t = void 0;
-        e = s.CheckGetComponent(252);
-        t = e ? e.Actor.InputComponentClass?.AssetPathName?.toString() : (e = s.CheckGetComponent(3), NPC_VEHICLE_INPUT_CLASS_PATH);
-        const n = e.Actor;
-        this.ResetBpInputComp();
-        this.Aia || (t ? ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.Class; s =>
+        var s = t.GetComponent(252);
+        return s?.VehicleOwner?.InputComponentClass ?
         {
-            this.Aia = n.AddComponentByClass(s, !1, MathUtils_1.MathUtils.DefaultTransform, !1);
-            this.Aia.OwnerActor = n;
-            this.xBu = this.Aia
-        }) : Log_1.Log.CheckError() && Log_1.Log.Error("Input", 67, "[VehicleInputLayer]加载BpInput失败", ["Role";
-n.GetName()]))
+            InputClassPath: s.VehicleOwner.InputComponentClass.AssetPathName?.toString(),
+            Owner: s.VehicleOwner
+        } : (s = t.GetComponent(3))?.Actor ?
+        {
+            InputClassPath: NPC_VEHICLE_INPUT_CLASS_PATH,
+            Owner: s.Actor
+        } : void(Log_1.Log.CheckError() && Log_1.Log.Error("Input", 73, "[VehicleInputLayer] 实体没有可用类型的ActorComponent", ["EntityId", t.Id]))
+    }
+    Init(t)
+    {
+        const s = t.Entity;
+        e = this.Bpy(s);
+        e && (this.ResetBpInputComp(); this.Aia || ResourceSystem_1.ResourceSystem.LoadAsync(e.InputClassPath, UE.Class; t =>
+        {
+            e.Owner?.IsValid() ? (this.Aia = e.Owner.AddComponentByClass(t, !1, MathUtils_1.MathUtils.DefaultTransform, !1); this.Aia?.IsValid() ? (this.Aia.OwnerActor = e.Owner; this.xBu = this.Aia) : (Log_1.Log.CheckError() && Log_1.Log.Error("Input", 73, "[VehicleInputLayer] 添加InputComponent失败", ["EntityId", s.Id], ["InputClassPath", e.InputClassPath]); this.Aia = void 0)) : Log_1.Log.CheckError() && Log_1.Log.Error("Input", 73, "[VehicleInputLayer] 异步加载完资源后Owner无效", ["EntityId", s.Id])
+        }) === ResourceSystem_1.ResourceSystem.InvalidId && Log_1.Log.CheckError() && Log_1.Log.Error("Input", 73, "[VehicleInputLayer] 异步加载资源失败", ["EntityId", s.Id], ["InputClassPath", e.InputClassPath]))
     }
     Clear()
     {
@@ -46,207 +52,207 @@ n.GetName()]))
     {
         return 4
     }
-    HandlePress(s, t)
+    HandlePress(t, s)
     {
-        if (this.Aia) switch (s)
+        if (this.Aia) switch (t)
         {
             case InputEnums_1.EInputAction.跳跃:
-                return this.Aia.跳跃按下(t);
+                return this.Aia.跳跃按下(s);
             case InputEnums_1.EInputAction.攀爬:
-                return this.Aia.攀爬按下(t);
+                return this.Aia.攀爬按下(s);
             case InputEnums_1.EInputAction.走跑切换:
-                return this.Aia.走跑切换按下(t);
+                return this.Aia.走跑切换按下(s);
             case InputEnums_1.EInputAction.攻击:
-                return this.Aia.攻击按下(t);
+                return this.Aia.攻击按下(s);
             case InputEnums_1.EInputAction.闪避:
-                return this.Aia.闪避按下(t);
+                return this.Aia.闪避按下(s);
             case InputEnums_1.EInputAction.技能1:
-                return this.Aia.技能1按下(t);
+                return this.Aia.技能1按下(s);
             case InputEnums_1.EInputAction.幻象1:
-                return this.Aia.幻象1按下(t);
+                return this.Aia.幻象1按下(s);
             case InputEnums_1.EInputAction.大招:
-                return this.Aia.大招按下(t);
+                return this.Aia.大招按下(s);
             case InputEnums_1.EInputAction.幻象2:
-                return this.Aia.幻象2按下(t);
+                return this.Aia.幻象2按下(s);
             case InputEnums_1.EInputAction.切换角色1:
-                return this.Aia.切换角色1按下(t);
+                return this.Aia.切换角色1按下(s);
             case InputEnums_1.EInputAction.切换角色2:
-                return this.Aia.切换角色2按下(t);
+                return this.Aia.切换角色2按下(s);
             case InputEnums_1.EInputAction.切换角色3:
-                return this.Aia.切换角色3按下(t);
+                return this.Aia.切换角色3按下(s);
             case InputEnums_1.EInputAction.瞄准:
-                return this.Aia.瞄准按下(t);
+                return this.Aia.瞄准按下(s);
             case InputEnums_1.EInputAction.通用交互:
-                return this.Aia.通用交互按下(t)
+                return this.Aia.通用交互按下(s)
         }
     }
-    HandleRelease(s, t)
+    HandleRelease(t, s)
     {
-        if (this.Aia) switch (s)
+        if (this.Aia) switch (t)
         {
             case InputEnums_1.EInputAction.跳跃:
-                return this.Aia.跳跃抬起(t);
+                return this.Aia.跳跃抬起(s);
             case InputEnums_1.EInputAction.攀爬:
-                return this.Aia.攀爬抬起(t);
+                return this.Aia.攀爬抬起(s);
             case InputEnums_1.EInputAction.走跑切换:
-                return this.Aia.走跑切换抬起(t);
+                return this.Aia.走跑切换抬起(s);
             case InputEnums_1.EInputAction.攻击:
-                return this.Aia.攻击抬起(t);
+                return this.Aia.攻击抬起(s);
             case InputEnums_1.EInputAction.闪避:
-                return this.Aia.闪避抬起(t);
+                return this.Aia.闪避抬起(s);
             case InputEnums_1.EInputAction.技能1:
-                return this.Aia.技能1抬起(t);
+                return this.Aia.技能1抬起(s);
             case InputEnums_1.EInputAction.幻象1:
-                return this.Aia.幻象1抬起(t);
+                return this.Aia.幻象1抬起(s);
             case InputEnums_1.EInputAction.大招:
-                return this.Aia.大招抬起(t);
+                return this.Aia.大招抬起(s);
             case InputEnums_1.EInputAction.幻象2:
-                return this.Aia.幻象2抬起(t);
+                return this.Aia.幻象2抬起(s);
             case InputEnums_1.EInputAction.切换角色1:
-                return this.Aia.切换角色1抬起(t);
+                return this.Aia.切换角色1抬起(s);
             case InputEnums_1.EInputAction.切换角色2:
-                return this.Aia.切换角色2抬起(t);
+                return this.Aia.切换角色2抬起(s);
             case InputEnums_1.EInputAction.切换角色3:
-                return this.Aia.切换角色3抬起(t);
+                return this.Aia.切换角色3抬起(s);
             case InputEnums_1.EInputAction.瞄准:
-                return this.Aia.瞄准抬起(t)
+                return this.Aia.瞄准抬起(s)
         }
     }
-    HandleHold(s, t)
+    HandleHold(t, s)
     {
-        if (this.Aia) switch (s)
+        if (this.Aia) switch (t)
         {
             case InputEnums_1.EInputAction.跳跃:
-                return this.Aia.跳跃长按(t);
+                return this.Aia.跳跃长按(s);
             case InputEnums_1.EInputAction.攀爬:
-                return this.Aia.攀爬长按(t);
+                return this.Aia.攀爬长按(s);
             case InputEnums_1.EInputAction.走跑切换:
-                return this.Aia.走跑切换长按(t);
+                return this.Aia.走跑切换长按(s);
             case InputEnums_1.EInputAction.攻击:
-                return this.Aia.攻击长按(t);
+                return this.Aia.攻击长按(s);
             case InputEnums_1.EInputAction.闪避:
-                return this.Aia.闪避长按(t);
+                return this.Aia.闪避长按(s);
             case InputEnums_1.EInputAction.技能1:
-                return this.Aia.技能1长按(t);
+                return this.Aia.技能1长按(s);
             case InputEnums_1.EInputAction.幻象1:
-                return this.Aia.幻象1长按(t);
+                return this.Aia.幻象1长按(s);
             case InputEnums_1.EInputAction.大招:
-                return this.Aia.大招长按(t);
+                return this.Aia.大招长按(s);
             case InputEnums_1.EInputAction.幻象2:
-                return this.Aia.幻象2长按(t);
+                return this.Aia.幻象2长按(s);
             case InputEnums_1.EInputAction.切换角色1:
-                return this.Aia.切换角色1长按(t);
+                return this.Aia.切换角色1长按(s);
             case InputEnums_1.EInputAction.切换角色2:
-                return this.Aia.切换角色2长按(t);
+                return this.Aia.切换角色2长按(s);
             case InputEnums_1.EInputAction.切换角色3:
-                return this.Aia.切换角色3长按(t);
+                return this.Aia.切换角色3长按(s);
             case InputEnums_1.EInputAction.锁定目标:
-                return this.Aia.锁定目标长按(t);
+                return this.Aia.锁定目标长按(s);
             case InputEnums_1.EInputAction.瞄准:
-                return this.Aia.瞄准长按(t)
+                return this.Aia.瞄准长按(s)
         }
     }
-    DispatchPressEvent(s, t)
+    DispatchPressEvent(t, s)
     {
-        if (this.Aia) switch (s)
+        if (this.Aia) switch (t)
         {
             case InputEnums_1.EInputAction.跳跃:
-                this.Aia.跳跃按下事件(t), EventSystem_1.EventSystem.EmitWithTarget(this, EventDefine_1.EEventName.VehicleInputLayerPress, s);
+                this.Aia.跳跃按下事件(s), EventSystem_1.EventSystem.EmitWithTarget(this, EventDefine_1.EEventName.VehicleInputLayerPress, t);
                 break;
             case InputEnums_1.EInputAction.攀爬:
-                this.Aia.攀爬按下事件(t);
+                this.Aia.攀爬按下事件(s);
                 break;
             case InputEnums_1.EInputAction.走跑切换:
-                this.Aia.走跑切换按下事件(t);
+                this.Aia.走跑切换按下事件(s);
                 break;
             case InputEnums_1.EInputAction.攻击:
-                this.Aia.攻击按下事件(t);
+                this.Aia.攻击按下事件(s);
                 break;
             case InputEnums_1.EInputAction.闪避:
-                this.Aia.闪避按下事件(t);
+                this.Aia.闪避按下事件(s);
                 break;
             case InputEnums_1.EInputAction.技能1:
-                this.Aia.技能1按下事件(t);
+                this.Aia.技能1按下事件(s);
                 break;
             case InputEnums_1.EInputAction.幻象1:
-                this.Aia.幻象1按下事件(t);
+                this.Aia.幻象1按下事件(s);
                 break;
             case InputEnums_1.EInputAction.大招:
-                this.Aia.大招按下事件(t);
+                this.Aia.大招按下事件(s);
                 break;
             case InputEnums_1.EInputAction.幻象2:
-                this.Aia.幻象2按下事件(t);
+                this.Aia.幻象2按下事件(s);
                 break;
             case InputEnums_1.EInputAction.切换角色1:
-                this.Aia.切换角色1按下事件(t);
+                this.Aia.切换角色1按下事件(s);
                 break;
             case InputEnums_1.EInputAction.切换角色2:
-                this.Aia.切换角色2按下事件(t);
+                this.Aia.切换角色2按下事件(s);
                 break;
             case InputEnums_1.EInputAction.切换角色3:
-                this.Aia.切换角色3按下事件(t);
-                break;
-            case InputEnums_1.EInputAction.锁定目标:
-                this.Aia.锁定目标按下事件(t);
-                break;
-            case InputEnums_1.EInputAction.瞄准:
-                this.Aia.瞄准按下事件(t)
-        }
-    }
-    DispatchReleaseEvent(s, t)
-    {
-        if (this.Aia) switch (s)
-        {
-            case InputEnums_1.EInputAction.跳跃:
-                this.Aia.跳跃抬起事件(t), EventSystem_1.EventSystem.EmitWithTarget(this, EventDefine_1.EEventName.VehicleInputLayerRelease, s);
-                break;
-            case InputEnums_1.EInputAction.攀爬:
-                this.Aia.攀爬抬起事件(t);
-                break;
-            case InputEnums_1.EInputAction.走跑切换:
-                this.Aia.走跑切换抬起事件(t);
-                break;
-            case InputEnums_1.EInputAction.攻击:
-                this.Aia.攻击抬起事件(t);
-                break;
-            case InputEnums_1.EInputAction.闪避:
-                this.Aia.闪避抬起事件(t);
-                break;
-            case InputEnums_1.EInputAction.技能1:
-                this.Aia.技能1抬起事件(t);
-                break;
-            case InputEnums_1.EInputAction.幻象1:
-                this.Aia.幻象1抬起事件(t);
-                break;
-            case InputEnums_1.EInputAction.大招:
-                this.Aia.大招抬起事件(t);
-                break;
-            case InputEnums_1.EInputAction.幻象2:
-                this.Aia.幻象2抬起事件(t);
-                break;
-            case InputEnums_1.EInputAction.切换角色1:
-                this.Aia.切换角色1抬起事件(t);
-                break;
-            case InputEnums_1.EInputAction.切换角色2:
-                this.Aia.切换角色2抬起事件(t);
-                break;
-            case InputEnums_1.EInputAction.切换角色3:
-                this.Aia.切换角色3抬起事件(t);
+                this.Aia.切换角色3按下事件(s);
                 break;
             case InputEnums_1.EInputAction.锁定目标:
-                this.Aia.锁定目标抬起事件(t);
+                this.Aia.锁定目标按下事件(s);
                 break;
             case InputEnums_1.EInputAction.瞄准:
-                this.Aia.瞄准抬起事件(t)
+                this.Aia.瞄准按下事件(s)
+        }
+    }
+    DispatchReleaseEvent(t, s)
+    {
+        if (this.Aia) switch (t)
+        {
+            case InputEnums_1.EInputAction.跳跃:
+                this.Aia.跳跃抬起事件(s), EventSystem_1.EventSystem.EmitWithTarget(this, EventDefine_1.EEventName.VehicleInputLayerRelease, t);
+                break;
+            case InputEnums_1.EInputAction.攀爬:
+                this.Aia.攀爬抬起事件(s);
+                break;
+            case InputEnums_1.EInputAction.走跑切换:
+                this.Aia.走跑切换抬起事件(s);
+                break;
+            case InputEnums_1.EInputAction.攻击:
+                this.Aia.攻击抬起事件(s);
+                break;
+            case InputEnums_1.EInputAction.闪避:
+                this.Aia.闪避抬起事件(s);
+                break;
+            case InputEnums_1.EInputAction.技能1:
+                this.Aia.技能1抬起事件(s);
+                break;
+            case InputEnums_1.EInputAction.幻象1:
+                this.Aia.幻象1抬起事件(s);
+                break;
+            case InputEnums_1.EInputAction.大招:
+                this.Aia.大招抬起事件(s);
+                break;
+            case InputEnums_1.EInputAction.幻象2:
+                this.Aia.幻象2抬起事件(s);
+                break;
+            case InputEnums_1.EInputAction.切换角色1:
+                this.Aia.切换角色1抬起事件(s);
+                break;
+            case InputEnums_1.EInputAction.切换角色2:
+                this.Aia.切换角色2抬起事件(s);
+                break;
+            case InputEnums_1.EInputAction.切换角色3:
+                this.Aia.切换角色3抬起事件(s);
+                break;
+            case InputEnums_1.EInputAction.锁定目标:
+                this.Aia.锁定目标抬起事件(s);
+                break;
+            case InputEnums_1.EInputAction.瞄准:
+                this.Aia.瞄准抬起事件(s)
         }
     }
     GetBpInputComp()
     {
         return this.Aia
     }
-    SetBpInputComp(s)
+    SetBpInputComp(t)
     {
-        this.Aia = s
+        this.Aia = t
     }
     ResetBpInputComp()
     {

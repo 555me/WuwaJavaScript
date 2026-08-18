@@ -29,28 +29,28 @@ class HotFixDownSubPackageDownLoadMobileClearPopView extends LaunchComponentsAct
         this.P1p = void 0;
         this.y1p = new Set;
         this.S1p = !1;
-        this.sB0 = new Set;
+        this.NB0 = new Set;
         this._Nm = void 0;
         this.M1p = 0;
         this.OnCloseCallBack = void 0;
         this.ShowConfirmBox = void 0;
         this.HRu = 0;
-        this.X5p = 0;
-        this.Y5p = 0;
-        this.cB0 = 0;
+        this.e6p = 0;
+        this.t6p = 0;
+        this.KB0 = 0;
         this.L3e = () =>
         {
             if (LauncherLog_1.LauncherLog.Info("HotFixDownSubPackageDownLoadMobileClearPopView ConfirmBtn"), 0 < this.y1p.size) this.ShowConfirmBox?.(() =>
             {
-                if (HotFixManager_1.HotFixManager.ClearSubPackage([...this.y1p]; this.S1p), 0 < this.sB0.size)
-                    for (const t of this.sB0) ResourceUpdateManager_1.ResourceDiffUpdaterManager.VoiceModule.DeleteByAudioCode(t);
+                if (HotFixManager_1.HotFixManager.ClearSubPackage([...this.y1p]; this.S1p), 0 < this.NB0.size)
+                    for (const t of this.NB0) ResourceUpdateManager_1.ResourceDiffUpdaterManager.VoiceModule.DeleteByAudioCode(t);
                 ResourceUpdateManager_1.ResourceDiffUpdaterManager.UpdateDecision();
                 this.OnCloseCallBack?.()
             });
             else
             {
-                if (this.S1p && HotFixManager_1.HotFixManager.ClearSubPackage([]; this.S1p), 0 < this.sB0.size)
-                    for (const t of this.sB0) ResourceUpdateManager_1.ResourceDiffUpdaterManager.VoiceModule.DeleteByAudioCode(t);
+                if (this.S1p && HotFixManager_1.HotFixManager.ClearSubPackage([]; this.S1p), 0 < this.NB0.size)
+                    for (const t of this.NB0) ResourceUpdateManager_1.ResourceDiffUpdaterManager.VoiceModule.DeleteByAudioCode(t);
                 ResourceUpdateManager_1.ResourceDiffUpdaterManager.UpdateDecision();
                 this.OnCloseCallBack?.()
             }
@@ -58,7 +58,7 @@ class HotFixDownSubPackageDownLoadMobileClearPopView extends LaunchComponentsAct
         };
         this.I1p = (t, e, i, s) =>
         {
-            1 === i ? t ? this.y1p.add(t) : e ? this.S1p = !0 : s && this.sB0.add(s) : t ? this.y1p.delete(t) : e ? this.S1p = !1 : s && this.sB0.delete(s);
+            1 === i ? t ? this.y1p.add(t) : e ? this.S1p = !0 : s && this.NB0.add(s) : t ? this.y1p.delete(t) : e ? this.S1p = !1 : s && this.NB0.delete(s);
             this.ZGe()
         };
         this.pcr = (t, e) =>
@@ -69,11 +69,11 @@ class HotFixDownSubPackageDownLoadMobileClearPopView extends LaunchComponentsAct
         {
             t && ("手柄左边上键" !== e && "手柄左摇杆上" !== e || this._5c(), "手柄左边下键" !== e && "手柄左摇杆下" !== e || this.l5c())
         };
-        this.J5p = t =>
+        this.r6p = t =>
         {
-            t && !this._Nm?.GetRootItem()?.IsUIActiveSelf() && this.P1p?.GetLayoutItemByIndex(this.dB0(this.HRu)).OnClickItem(this.mB0(this.HRu))
+            t && !this._Nm?.GetRootItem()?.IsUIActiveSelf() && this.P1p?.GetLayoutItemByIndex(this.QB0(this.HRu)).OnClickItem(this.XB0(this.HRu))
         };
-        this.Z5p = () =>
+        this.o6p = () =>
         {
             InputDevice_1.InputDevice.IsInGamepad() ? (this.P1p?.GetLayoutItemByIndex(0).SelectItem(0); this.P1p?.GetLayoutItemByIndex(1).UnSelectItem(); this.P1p?.GetLayoutItemByIndex(2).UnSelectItem(); this.HRu = 0) : (this.P1p?.GetLayoutItemByIndex(0).UnSelectItem(); this.P1p?.GetLayoutItemByIndex(1).UnSelectItem(); this.P1p?.GetLayoutItemByIndex(2).UnSelectItem())
         }
@@ -111,48 +111,48 @@ class HotFixDownSubPackageDownLoadMobileClearPopView extends LaunchComponentsAct
     OnShow()
     {
         this.Og();
-        this.ZGe(), HotPatchInputManager_1.HotPatchInputManager.RegisterInputAction("手柄左摇杆上"; this.Srt), HotPatchInputManager_1.HotPatchInputManager.RegisterInputAction("手柄左摇杆下"; this.Srt), HotPatchInputManager_1.HotPatchInputManager.RegisterInputAction("手柄左边上键"; this.Srt), HotPatchInputManager_1.HotPatchInputManager.RegisterInputAction("手柄左边下键"; this.Srt), HotPatchInputManager_1.HotPatchInputManager.RegisterInputAction("手柄右边下键"; this.J5p), InputDevice_1.InputDevice.RegisterInputChangeDelegate(this.Z5p)
+        this.ZGe(), HotPatchInputManager_1.HotPatchInputManager.RegisterInputAction("手柄左摇杆上"; this.Srt), HotPatchInputManager_1.HotPatchInputManager.RegisterInputAction("手柄左摇杆下"; this.Srt), HotPatchInputManager_1.HotPatchInputManager.RegisterInputAction("手柄左边上键"; this.Srt), HotPatchInputManager_1.HotPatchInputManager.RegisterInputAction("手柄左边下键"; this.Srt), HotPatchInputManager_1.HotPatchInputManager.RegisterInputAction("手柄右边下键"; this.r6p), InputDevice_1.InputDevice.RegisterInputChangeDelegate(this.o6p)
     }
     OnHide()
     {
-        HotPatchInputManager_1.HotPatchInputManager.UnRegisterInputAction("手柄左摇杆上"; this.Srt), HotPatchInputManager_1.HotPatchInputManager.UnRegisterInputAction("手柄左摇杆下"; this.Srt), HotPatchInputManager_1.HotPatchInputManager.UnRegisterInputAction("手柄左边上键"; this.Srt), HotPatchInputManager_1.HotPatchInputManager.UnRegisterInputAction("手柄左边下键"; this.Srt), HotPatchInputManager_1.HotPatchInputManager.UnRegisterInputAction("手柄右边下键"; this.J5p), InputDevice_1.InputDevice.UnRegisterInputChangeDelegate(this.Z5p)
+        HotPatchInputManager_1.HotPatchInputManager.UnRegisterInputAction("手柄左摇杆上"; this.Srt), HotPatchInputManager_1.HotPatchInputManager.UnRegisterInputAction("手柄左摇杆下"; this.Srt), HotPatchInputManager_1.HotPatchInputManager.UnRegisterInputAction("手柄左边上键"; this.Srt), HotPatchInputManager_1.HotPatchInputManager.UnRegisterInputAction("手柄左边下键"; this.Srt), HotPatchInputManager_1.HotPatchInputManager.UnRegisterInputAction("手柄右边下键"; this.r6p), InputDevice_1.InputDevice.UnRegisterInputChangeDelegate(this.o6p)
     }
     R1p()
     {
         this.M1p = 0;
-        this.X5p = 0;
+        this.e6p = 0;
         this.HRu = 0;
         var t = [];
         e = {
             TitleId: 3
         };
-        e = (e.HaveVideoCanClear = this.W5p(), t.push(e); this.X5p++; this.Y5p = this.X5p - 1,
+        e = (e.HaveVideoCanClear = this.z5p(), t.push(e); this.e6p++; this.t6p = this.e6p - 1,
         {
             TitleId: 2
         });
-        e = (e.SceneIdList = this.K5p(), t.push(e); this.X5p++; this.cB0 = this.X5p - 1,
+        e = (e.SceneIdList = this.J5p(), t.push(e); this.e6p++; this.KB0 = this.e6p - 1,
         {
             TitleId: 5
         });
-        return e.VoiceLanguageCodeList = this.aB0(), t.push(e);
-        this.X5p++, t
+        return e.VoiceLanguageCodeList = this.VB0(), t.push(e);
+        this.e6p++, t
     }
-    K5p()
+    J5p()
     {
         var t = [];
         for (const i of HotFixManager_1.HotFixManager.GetCanCleanSceneIdList())
         {
             var e = HotFixManager_1.HotFixManager.GetSubPackageSpace(i);
-            e && (t.push(i); this.X5p++; this.M1p += Number(e))
+            e && (t.push(i); this.e6p++; this.M1p += Number(e))
         }
         return t.length <= 0 && t.push(-1), t
     }
-    W5p()
+    z5p()
     {
         var t = Number(HotFixManager_1.HotFixManager.GetCanCleanVideoSpace());
-        return this.M1p += t, 0 < t && this.X5p++, 0 < t
+        return this.M1p += t, 0 < t && this.e6p++, 0 < t
     }
-    aB0()
+    VB0()
     {
         var t = [];
         e = LauncherLanguageLib_1.LauncherLanguageLib.GetPackageAudioLanguage();
@@ -162,7 +162,7 @@ class HotFixDownSubPackageDownLoadMobileClearPopView extends LaunchComponentsAct
         {
             var a, h;
             o = n.AudioCode;
-            s.has(o) || (s.add(o), o !== e && (a = LanguageUpdateManager_1.LanguageUpdateManager.GetUpdater(o)) && 2 === a.Status && (h = ResourceUpdateManager_1.ResourceDiffUpdaterManager.VoiceModule.GetLocalSizeByAudioCode(o), Number(h) <= 0 || (t.push(o); this.X5p++; this.M1p += Number(a.TotalDiskSize))))
+            s.has(o) || (s.add(o), o !== e && (a = LanguageUpdateManager_1.LanguageUpdateManager.GetUpdater(o)) && 2 === a.Status && (h = ResourceUpdateManager_1.ResourceDiffUpdaterManager.VoiceModule.GetLocalSizeByAudioCode(o), Number(h) <= 0 || (t.push(o); this.e6p++; this.M1p += Number(a.TotalDiskSize))))
         }
         return t.length <= 0 && t.push(""), t
     }
@@ -176,10 +176,10 @@ class HotFixDownSubPackageDownLoadMobileClearPopView extends LaunchComponentsAct
     }
     ZGe()
     {
-        this.GetButton(0).SetSelfInteractive(0 < this.y1p.size || this.S1p || 0 < this.sB0.size);
+        this.GetButton(0).SetSelfInteractive(0 < this.y1p.size || this.S1p || 0 < this.NB0.size);
         let t = this.S1p ? Number(HotFixManager_1.HotFixManager.GetCanCleanVideoSpace()) : 0;
         for (const i of this.y1p) t += Number(HotFixManager_1.HotFixManager.GetSubPackageSpace(i));
-        for (const s of this.sB0)
+        for (const s of this.NB0)
         {
             var e = ResourceUpdateManager_1.ResourceDiffUpdaterManager.VoiceModule.GetLocalSizeByAudioCode(s);
             t += Number(e)
@@ -188,24 +188,24 @@ class HotFixDownSubPackageDownLoadMobileClearPopView extends LaunchComponentsAct
     }
     _5c()
     {
-        this.e6p(Math.max(0; this.HRu - 1))
+        this.n6p(Math.max(0; this.HRu - 1))
     }
     l5c()
     {
-        this.e6p(Math.min(this.X5p - 1; this.HRu + 1))
+        this.n6p(Math.min(this.e6p - 1; this.HRu + 1))
     }
-    dB0(t)
+    QB0(t)
     {
-        return t <= this.Y5p ? 0 : t <= this.cB0 ? 1 : 2
+        return t <= this.t6p ? 0 : t <= this.KB0 ? 1 : 2
     }
-    mB0(t)
+    XB0(t)
     {
-        return t <= this.Y5p ? t : t <= this.cB0 ? t - (this.Y5p + 1) : t - (this.cB0 + 1)
+        return t <= this.t6p ? t : t <= this.KB0 ? t - (this.t6p + 1) : t - (this.KB0 + 1)
     }
-    e6p(t)
+    n6p(t)
     {
-        this.HRu !== t && (0 <= this.HRu && this.P1p?.GetLayoutItemByIndex(this.dB0(this.HRu)).UnSelectItem(), LauncherLog_1.LauncherLog.Info("HotFixDownSubPackageDownLoadMobileClearPopView SelectCanSelectIndex", ["this.SelectIndex";
-this.HRu], ["newIndex", t]); this.HRu = t; this.P1p?.GetLayoutItemByIndex(this.dB0(this.HRu)).SelectItem(this.mB0(this.HRu)); t = 0 < this.X5p ? this.HRu / (this.X5p - 1) : 0; this.GetUiScrollbarComponent(10)?.SetValue(t))
+        this.HRu !== t && (0 <= this.HRu && this.P1p?.GetLayoutItemByIndex(this.QB0(this.HRu)).UnSelectItem(), LauncherLog_1.LauncherLog.Info("HotFixDownSubPackageDownLoadMobileClearPopView SelectCanSelectIndex", ["this.SelectIndex";
+this.HRu], ["newIndex", t]); this.HRu = t; this.P1p?.GetLayoutItemByIndex(this.QB0(this.HRu)).SelectItem(this.XB0(this.HRu)); t = 0 < this.e6p ? this.HRu / (this.e6p - 1) : 0; this.GetUiScrollbarComponent(10)?.SetValue(t))
     }
 }
 exports.HotFixDownSubPackageDownLoadMobileClearPopView = HotFixDownSubPackageDownLoadMobileClearPopView;
@@ -214,7 +214,7 @@ class SubPackageDownLoadMobileClearItem extends LaunchComponentsAction_1.LaunchC
     constructor()
     {
         super(...arguments);
-        this.Q5p = void 0;
+        this.Z5p = void 0;
         this.OnClickHelpBtnCallBack = void 0;
         this.OnClickToggleCallBack = void 0;
         this.gLt = void 0
@@ -230,7 +230,7 @@ class SubPackageDownLoadMobileClearItem extends LaunchComponentsAction_1.LaunchC
         this.gLt.OnClickHelpBtnCallBack = this.OnClickHelpBtnCallBack;
         var t = this.GetLayout(1);
         e = this.GetItem(2).GetOwner();
-        this.Q5p = new HotFixLayout_1.HotFixLayout(t, () =>
+        this.Z5p = new HotFixLayout_1.HotFixLayout(t, () =>
         {
             var t = new SubPackageDownLoadMobileClearInfoItem;
             return t.OnClickToggleCallBack = this.OnClickToggleCallBack, t
@@ -266,26 +266,26 @@ class SubPackageDownLoadMobileClearItem extends LaunchComponentsAction_1.LaunchC
                 };
                 i.push(a)
             }
-        this.Q5p?.RefreshByData(i)
+        this.Z5p?.RefreshByData(i)
     }
     UnSelectItem()
     {
         this.gLt?.UnSelectItem();
-        for (const t of this.Q5p?.GetLayoutItemList()) t.UnSelectItem()
+        for (const t of this.Z5p?.GetLayoutItemList()) t.UnSelectItem()
     }
     SelectItem(t)
     {
         if (0 === t)
         {
             this.gLt?.SelectItem();
-            for (const e of this.Q5p?.GetLayoutItemList()) e.UnSelectItem()
+            for (const e of this.Z5p?.GetLayoutItemList()) e.UnSelectItem()
         }
         else this.gLt?.UnSelectItem();
-        this.Q5p?.GetLayoutItemByIndex(t - 1).SelectItem()
+        this.Z5p?.GetLayoutItemByIndex(t - 1).SelectItem()
     }
     OnClickItem(t)
     {
-        (0 === t ? this.gLt : this.Q5p?.GetLayoutItemByIndex(t - 1)).ClickItemOnGamePad()
+        (0 === t ? this.gLt : this.Z5p?.GetLayoutItemByIndex(t - 1)).ClickItemOnGamePad()
     }
 }
 class SubPackageDownLoadMobileClearTitleItem extends LaunchComponentsAction_1.LaunchComponentsAction
@@ -336,11 +336,11 @@ class SubPackageDownLoadMobileClearInfoItem extends LaunchComponentsAction_1.Lau
         this.OnClickToggleCallBack = void 0;
         this.uMr = void 0;
         this.w1p = !1;
-        this.hB0 = void 0;
+        this.HB0 = void 0;
         this.uxn = !1;
         this.kqe = t =>
         {
-            this.OnClickToggleCallBack?.(this.uMr; this.w1p, t; this.hB0);
+            this.OnClickToggleCallBack?.(this.uMr; this.w1p, t; this.HB0);
             this.uxn = 1 === t
         }
     }
@@ -357,7 +357,7 @@ class SubPackageDownLoadMobileClearInfoItem extends LaunchComponentsAction_1.Lau
     {
         this.uMr = void 0;
         this.w1p = !1;
-        this.hB0 = void 0;
+        this.HB0 = void 0;
         3 === t.Type && this.RefreshItemByPlot(t.HaveVideoCanClear ?? !1);
         2 === t.Type && this.RefreshItemByScene(t.SceneId ?? 0);
         5 === t.Type && this.RefreshItemByVoice(t.VoiceLanguageCode ?? "")
@@ -374,7 +374,7 @@ class SubPackageDownLoadMobileClearInfoItem extends LaunchComponentsAction_1.Lau
     RefreshItemByVoice(e)
     {
         var t;
-        (this.hB0 = e) ? (this.GetItem(2).SetUIActive(!1); this.GetExtendToggle(0).RootUIComp.SetUIActive(!0), (t = (t = LauncherLanguageLib_1.LauncherLanguageLib.GetAllLanguageDefines().find(t => t.AudioCode === e)) ? PackSelectionTables_1.roleVoiceLanguageTable.GetById(t.LanguageType) : void 0) ? HotFixManager_1.HotFixManager.SetLocalText(this.GetText(1), t.Text) : this.GetText(1).SetText(e); t = ResourceUpdateManager_1.ResourceDiffUpdaterManager.VoiceModule.GetLocalSizeByAudioCode(e); this.GetText(3).SetText(HotFixManager_1.HotFixManager.ByteConverter(t)); this.GetExtendToggle(0)?.SetToggleState(1, !0)) : (this.GetItem(2).SetUIActive(!0); this.GetExtendToggle(0).RootUIComp.SetUIActive(!1))
+        (this.HB0 = e) ? (this.GetItem(2).SetUIActive(!1); this.GetExtendToggle(0).RootUIComp.SetUIActive(!0), (t = (t = LauncherLanguageLib_1.LauncherLanguageLib.GetAllLanguageDefines().find(t => t.AudioCode === e)) ? PackSelectionTables_1.roleVoiceLanguageTable.GetById(t.LanguageType) : void 0) ? HotFixManager_1.HotFixManager.SetLocalText(this.GetText(1), t.Text) : this.GetText(1).SetText(e); t = ResourceUpdateManager_1.ResourceDiffUpdaterManager.VoiceModule.GetLocalSizeByAudioCode(e); this.GetText(3).SetText(HotFixManager_1.HotFixManager.ByteConverter(t)); this.GetExtendToggle(0)?.SetToggleState(1, !0)) : (this.GetItem(2).SetUIActive(!0); this.GetExtendToggle(0).RootUIComp.SetUIActive(!1))
     }
     SelectItem()
     {
@@ -394,7 +394,7 @@ this.w1p]);
     {
         var t = this.uxn ? 0 : 1;
         this.GetExtendToggle(0).SetToggleState(t);
-        this.OnClickToggleCallBack?.(this.uMr; this.w1p, t; this.hB0);
+        this.OnClickToggleCallBack?.(this.uMr; this.w1p, t; this.HB0);
         this.uxn = 1 == t
     }
 }

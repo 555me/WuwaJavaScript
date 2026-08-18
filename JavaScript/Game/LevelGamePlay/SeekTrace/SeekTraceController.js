@@ -21,7 +21,7 @@ class SeekTraceController extends ControllerBase_1.ControllerBase
     {
         var a = ModelManager_1.ModelManager.SeekTraceModel;
         t = (a.Config = e).BoardConfig.BoardSize;
-        t ? (a.PanelWidth = t?.X ?? DEFAULT_PANEL_SIZE; a.PanelHeight = t?.Y ?? DEFAULT_PANEL_SIZE; a.IconType = e.ImageResourceType; a.CurrentInteractEntityId = r; a.RemainUiAfterCompletion = e.RemainUiAfterCompletion ?? !1; a.ItemDataList = new Array; a.EnableGridList = []; a.SelectedStartFilledIndexSet = new Set; a.IndexToItemMap = new Map; a.PreSelectedIndexToItemsMap = new Map; a.ItemToPreSelectedIndexSetMap = new Map; a.MainItemMap = new Map; a.OnSeekTraceFinish = o; this.Jrd(), UiManager_1.UiManager.OpenView("SeekTraceStartView")) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "SeekTrace初始化失败，缺少面板大小配置")
+        t ? (a.PanelWidth = t?.X ?? DEFAULT_PANEL_SIZE; a.PanelHeight = t?.Y ?? DEFAULT_PANEL_SIZE; a.IconType = e.ImageResourceType; a.CurrentInteractEntityId = r; a.RemainUiAfterCompletion = e.RemainUiAfterCompletion ?? !1; a.ItemDataList = new Array; a.EnableGridList = []; a.SelectedStartFilledIndexSet = new Set; a.IndexToItemMap = new Map; a.PreSelectedIndexToItemsMap = new Map; a.ItemToPreSelectedIndexSetMap = new Map; a.MainItemMap = new Map; a.OnSeekTraceFinish = o; this.Jrd(), UiManager_1.UiManager.OpenView("SeekTraceStartView")) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 49, "SeekTrace初始化失败，缺少面板大小配置")
     }
     static ResetSeekTrace(e)
     {
@@ -115,11 +115,11 @@ class SeekTraceController extends ControllerBase_1.ControllerBase
             for (const _ of a)
                 if (_.IsValid)
                 {
-                    if (1 !== _.FilledPositionOffsetList.length) return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "SeekTrace数据初始化失败，已填充数量错误"));
+                    if (1 !== _.FilledPositionOffsetList.length) return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 49, "SeekTrace数据初始化失败，已填充数量错误"));
                     this.Zrd(_, _.BasePosition), 1 < _.FilledPositionOffsetList.length && n.set(_.ItemType, _)
                 }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "SeekTrace初始化失败，缺少配置")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 49, "SeekTrace初始化失败，缺少配置")
     }
     static Zrd(o, e)
     {

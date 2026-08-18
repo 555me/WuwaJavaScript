@@ -25,7 +25,7 @@ class TurntableControlView extends UiViewBase_1.UiViewBase
         this.Sqn = !1;
         this.jwe = e =>
         {
-            "OnOpenTurntableControlViewBlackScreen" === e && (this.Sqn = !0, ControllerHolder_1.ControllerHolder.TurntableControlController.SelectRingByIndex(0, !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "[TurntableControlView] Seq触发黑幕进入事件，显示UI"); this.GetRootItem().SetUIActive(!0))
+            "OnOpenTurntableControlViewBlackScreen" === e && (this.Sqn = !0, ControllerHolder_1.ControllerHolder.TurntableControlController.SelectRingByIndex(0, !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "[TurntableControlView] Seq触发黑幕进入事件，显示UI"); this.GetRootItem().SetUIActive(!0))
         };
         this.Wwe = (e, t) =>
         {
@@ -94,7 +94,7 @@ this.Qxe])
     OnAfterShow()
     {
         ControllerHolder_1.ControllerHolder.TurntableControlController.IsAllRingsAtTarget() && (this.Fxe.SetSelfInteractive(!1); this.Vxe.SetSelfInteractive(!1); this.Hxe.SetSelfInteractive(!1));
-        this.Sqn || (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "[TurntableControlView] Seq事件未触发过，初始隐藏UI"); this.GetRootItem().SetUIActive(!1))
+        this.Sqn || (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "[TurntableControlView] Seq事件未触发过，初始隐藏UI"); this.GetRootItem().SetUIActive(!1))
     }
     OnAddEventListener()
     {
@@ -108,7 +108,7 @@ this.Qxe])
     }
     async Wxe()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "[TurntableControlView] 重置开始，隐藏UI"), await this.HideAsync(), await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(4, 3, "TurntableControlView_OnBtnResetClicked"), ControllerHolder_1.ControllerHolder.TurntableControlController.ResetRingsAngle(), ControllerHolder_1.ControllerHolder.TurntableControlController.SelectRingByIndex(0, !0), await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitCloseLoading(4, "TurntableControlView_OnBtnResetClicked", void 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "[TurntableControlView] 重置结束，显示UI"), await this.ShowAsync();
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "[TurntableControlView] 重置开始，隐藏UI"), await this.HideAsync(), await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitOpenLoading(4, 3, "TurntableControlView_OnBtnResetClicked"), ControllerHolder_1.ControllerHolder.TurntableControlController.ResetRingsAngle(), ControllerHolder_1.ControllerHolder.TurntableControlController.SelectRingByIndex(0, !0), await ControllerHolder_1.ControllerHolder.LevelLoadingController.WaitCloseLoading(4, "TurntableControlView_OnBtnResetClicked", void 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "[TurntableControlView] 重置结束，显示UI"), await this.ShowAsync();
         this.Wwe(!1, !1)
     }
 }

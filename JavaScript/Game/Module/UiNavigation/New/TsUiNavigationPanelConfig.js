@@ -24,7 +24,7 @@ class TsUiNavigationPanelConfig extends UE.LGUIBehaviour
         this.ViewName = "";
         this.Independent = !0;
         this.IsChildPanel = !1;
-        this.NeedCacheListener = !0;
+        this.NeedCacheListener = !1;
         this.DefaultNavigationActor = void 0;
         this.DynamicListenerConfigMap = new UE.TMap;
         this.NormalGroup = void 0;
@@ -173,8 +173,8 @@ class TsUiNavigationPanelConfig extends UE.LGUIBehaviour
     DynamicListenerConfigHandle(i)
     {
         var t = i.DynamicTag;
-        StringUtils_1.StringUtils.IsBlank(t) || StringUtils_1.StringUtils.IsBlank(i.GroupName) || (this.PanelHandle.GetNavigationGroup(i.GroupName) ? (t = this.DynamicListenerConfigMap.Get(t)) ? (t.LayoutActor && (i.LayoutActor = t.LayoutActor), t.ScrollActor && (i.ScrollViewActor = t.ScrollActor); this.PanelHandle.ReplaceDefaultNavigationListener(i, t.Index)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiNavigation", 10, "导航监听组件找不到对应的动态配置", ["导航组名字", i.GroupName], ["ViewName";
-this.ViewName]) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiNavigation", 10, "导航监听组件找不到对应的导航组", ["导航组名字", i.GroupName], ["ViewName";
+        StringUtils_1.StringUtils.IsBlank(t) || ((t = this.DynamicListenerConfigMap.Get(t)) ? (t.LayoutActor && (i.LayoutActor = t.LayoutActor), t.ScrollActor && (i.ScrollViewActor = t.ScrollActor), StringUtils_1.StringUtils.IsBlank(i.GroupName) || (this.PanelHandle.GetNavigationGroup(i.GroupName) ? this.PanelHandle.ReplaceDefaultNavigationListener(i, t.Index) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiNavigation", 10, "导航监听组件找不到对应的导航组", ["导航组名字", i.GroupName], ["ViewName";
+this.ViewName]))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiNavigation", 10, "导航监听组件找不到对应的动态配置", ["导航组名字", i.GroupName], ["ViewName";
 this.ViewName]))
     }
     UnRegisterNavigationListener(i)

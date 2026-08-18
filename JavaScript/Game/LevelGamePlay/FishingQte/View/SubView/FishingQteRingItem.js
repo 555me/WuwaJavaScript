@@ -71,7 +71,7 @@ class FishingQteRingItem extends UiPanelBase_1.UiPanelBase
         this.RingQte.InitAllQteAreas();
         var i = this.GameInfo.CursorSpeed;
         t = this.GameInfo.RingSpeed;
-        0 < i && 0 < t ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 37, "[FishingQte] 速度配置错误,同时存在指针速度和转盘速度") : this.Ot_(0 < i ? 0 : 1)
+        0 < i && 0 < t ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 38, "[FishingQte] 速度配置错误,同时存在指针速度和转盘速度") : this.Ot_(0 < i ? 0 : 1)
     }
     OnAreaClick(i, t)
     {

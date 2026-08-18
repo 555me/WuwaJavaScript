@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule",
 });
 const UE = require("ue");
 FNameUtil_1 = require("../../Core/Utils/FNameUtil");
-class TsAnimNotifyStateVolumeFogColor extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateVolumeFogColor extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -24,6 +25,7 @@ class TsAnimNotifyStateVolumeFogColor extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
+        super.Constructor();
         this.OriginalColor = new UE.LinearColor(0, 0, 0, 0);
         this.BlendPhase = "done";
         this.BlendElapsed = 0;

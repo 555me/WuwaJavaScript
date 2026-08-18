@@ -191,7 +191,7 @@ class FlagChallengeBattleModel extends ModelBase_1.ModelBase
         t = this.GetCalculatedLevelExp();
         i = this.GetPreCalculatedLevel();
         s = this.GetCalculatedLevel();
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 97, "局内绩效等级更新", ["PreExp", e], ["CurExp", t], ["PreLevel", i], ["CurLevel", s]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 98, "局内绩效等级更新", ["PreExp", e], ["CurExp", t], ["PreLevel", i], ["CurLevel", s]);
         e === t && i === s || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlagChallengeExpChanged, e, t, i, s);
         this.AsC()
     }
@@ -213,7 +213,7 @@ class FlagChallengeBattleModel extends ModelBase_1.ModelBase
         t = this.GetCalculatedLevelExp();
         i = this.GetPreCalculatedLevel();
         s = this.GetCalculatedLevel();
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 97, "局内宝箱经验更新", ["PreExp", e], ["CurExp", t], ["PreLevel", i], ["CurLevel", s]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 98, "局内宝箱经验更新", ["PreExp", e], ["CurExp", t], ["PreLevel", i], ["CurLevel", s]);
         e === t && i === s || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlagChallengeExpChanged, e, t, i, s);
         this.AsC()
     }

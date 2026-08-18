@@ -39,6 +39,7 @@ class ChannelModel extends ModelBase_1.ModelBase
         this.fIn = !1;
         this.SharingActionId = 1;
         this.SharingConfigId = 0;
+        this.ShareReportExtraType = 0;
         this.GameIntroductionUrl = "";
         this.MEt = () =>
         {
@@ -48,7 +49,7 @@ class ChannelModel extends ModelBase_1.ModelBase
                 r = LanguageSystem_1.LanguageSystem.PackageLanguage;
                 t = Number(ControllerHolder_1.ControllerHolder.KuroSdkController.GetChannelId());
                 o = ModelManager_1.ModelManager.KuroSdkModel.GetSdkPackageId();
-                i = (Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 53, "当前包体信息", ["是否海外", e], ["当前语言码", r], ["当前渠道", t]), FeatureRestrictionTemplate_1.FeatureRestrictionTemplate.TemplateForPioneerClient);
+                i = (Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 54, "当前包体信息", ["是否海外", e], ["当前语言码", r], ["当前渠道", t]), FeatureRestrictionTemplate_1.FeatureRestrictionTemplate.TemplateForPioneerClient);
                 if (Info_1.Info.IsMobilePlatform())
                     for (const n of SharePlatformAll_1.configSharePlatformAll.GetConfigList(e ? 0 : 1)) this.EEt(r, n.Language) && this.SEt(t, n.Channel) && this.S8a(o, n.PackageId) && !i.Check() && this.gEt.push(n.Id);
                 this.gEt = this.gEt.sort((e, r) =>
@@ -56,19 +57,19 @@ class ChannelModel extends ModelBase_1.ModelBase
                     var t = SharePlatformById_1.configSharePlatformById.GetConfig(e);
                     o = SharePlatformById_1.configSharePlatformById.GetConfig(r);
                     return t && o && t.Sort !== o.Sort ? t.Sort - o.Sort : e - r
-                }), Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "开启分享渠道id ", ["OpenShareChannel";
+                }), Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "开启分享渠道id ", ["OpenShareChannel";
 this.gEt]);
                 for (const s of CommunityAll_1.configCommunityAll.GetConfigList(e ? 0 : 1)) this.EEt(r, s.Language) && this.SEt(t, s.Channel) && this.S8a(o, s.PackageId) && !i.Check() && this.fEt.push(s.Id);
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "开启库街区id ", ["OpenKuroStreetId";
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "开启库街区id ", ["OpenKuroStreetId";
 this.fEt]);
                 for (const h of SetAccountAll_1.configSetAccountAll.GetConfigList(e ? 0 : 1)) this.EEt(r, h.Language) && this.SEt(t, h.Channel) && this.S8a(o, h.PackageId) && (!i.Check() || 1 !== h.Id && 9 !== h.Id) && this.pEt.push(h.Id);
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "开启账号中心id ", ["OpenAccountSetting";
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "开启账号中心id ", ["OpenAccountSetting";
 this.pEt]);
-                for (const l of CustomerServiceAll_1.configCustomerServiceAll.GetConfigList(e ? 0 : 1)) this.EEt(r, l.Language) && this.SEt(t, l.Channel) && this.S8a(o, l.PackageId) && (this.fIn = !0);
+                for (const a of CustomerServiceAll_1.configCustomerServiceAll.GetConfigList(e ? 0 : 1)) this.EEt(r, a.Language) && this.SEt(t, a.Channel) && this.S8a(o, a.PackageId) && (this.fIn = !0);
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 10, "客服开启", ["state";
 this.fIn]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ChannelReset)
             }
-            else Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 53, "不可使用SDK")
+            else Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 54, "不可使用SDK")
         }
     }
     OnInit()
@@ -141,8 +142,8 @@ this.fIn]);
     }
     CouldGetShareReward(e)
     {
-        e = ShareRewardById_1.configShareRewardById.GetConfig(e).ShareType;
-        return 0 < this.gEt.length && !this.vEt.includes(e)
+        var e = ShareRewardById_1.configShareRewardById.GetConfig(e);
+        return !(!e || 0 === e.Reward.size) && (e = e.ShareType, 0 < this.gEt.length) && !this.vEt.includes(e)
     }
     MarkActionShared(e)
     {
@@ -151,7 +152,7 @@ this.fIn]);
     }
     IEt(e)
     {
-        e && (e = e.replace("{0}", LanguageSystem_1.LanguageSystem.PackageLanguage), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "根据渠道打开链接 ", ["formatUrl", e]), ControllerHolder_1.ControllerHolder.KuroSdkController.OpenExternalUrl(e))
+        e && (e = e.replace("{0}", LanguageSystem_1.LanguageSystem.PackageLanguage), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "根据渠道打开链接 ", ["formatUrl", e]), ControllerHolder_1.ControllerHolder.KuroSdkController.OpenExternalUrl(e))
     }
     GmOpenShareId(e)
     {

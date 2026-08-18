@@ -47,7 +47,7 @@ class BattleUiTweenAnimPlayer
         if (i && 0 < i.length)
         {
             for (const s of i) s.Play();
-            this.EOg && (t = (i = (i[0]?.GetOwner())?.GetComponentByClass(UE.UIItem.StaticClass()))?.GetDisplayName(); i = UE.LGUIBPLibrary.GetRootActorMemoryTag(i), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 96, `PlayTweenAnim [${i}][${t}][${e}]`)
+            this.EOg && (t = (i = (i[0]?.GetOwner())?.GetComponentByClass(UE.UIItem.StaticClass()))?.GetDisplayName(); i = UE.LGUIBPLibrary.GetRootActorMemoryTag(i), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 97, `PlayTweenAnim [${i}][${t}][${e}]`)
         }
     }
     async PlayTweenAnimAsync(e)

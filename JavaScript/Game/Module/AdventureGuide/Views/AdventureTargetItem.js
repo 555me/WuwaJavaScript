@@ -32,7 +32,8 @@ class AdventureTargetItem extends GridProxyAbstract_1.GridProxyAbstract
         this.B8u = void 0;
         this.YVe = () =>
         {
-            return new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid
+            var e = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
+            return e.SetUseFixedAsync(!0), e
         };
         this.qOe = () =>
         {

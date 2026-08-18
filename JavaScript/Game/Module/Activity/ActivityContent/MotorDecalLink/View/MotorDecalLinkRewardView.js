@@ -37,7 +37,7 @@ class MotorDecalLinkRewardView extends UiViewBase_1.UiViewBase
         this.SzC = void 0;
         this.MzC = 0;
         this.Elp = void 0;
-        this.XDp = void 0;
+        this.zDp = void 0;
         this.Ilp = void 0;
         this.nJa = (t, i) =>
         {
@@ -90,7 +90,7 @@ class MotorDecalLinkRewardView extends UiViewBase_1.UiViewBase
         t = (t && (this.mwn = new GenericLayout_1.GenericLayout(t; this.H$m)); this.GetScrollViewWithScrollbar(3));
         t && (this.iDm = new GenericScrollViewNew_1.GenericScrollViewNew(t; this.sDm));
         this.Elp = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetItem(13));
-        this.XDp = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
+        this.zDp = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
         this.Ilp = this.GetScrollViewWithScrollbar(3).Content.GetComponentByClass(UE.UIInturnAnimController.StaticClass());
         this.RootActor?.OnSequencePlayEvent.Bind(this.nJa);
         this.yzC = [this.GetExtendToggle(6);
@@ -110,7 +110,7 @@ this.GetExtendToggle(8)];
         this.MzC = i;
         this.SzC?.(i);
         for (let t = 0; t < this.yzC.length; t++) t !== i && this.yzC[t]?.SetToggleState(0, !1);
-        this.XDp?.PlayLevelSequenceByName("Sle")
+        this.zDp?.PlayLevelSequenceByName("Sle")
     }
     Refresh(t, i)
     {
@@ -125,7 +125,7 @@ this.GetExtendToggle(8)];
     bzC(t, i)
     {
         var e, s, r, h;
-        t.IpId === this.vzC || (this.vzC = t.IpId; e = 1 <= (t = t.DecalTexturePaths ?? []).length; s = 2 <= t.length; r = t[0] ?? ""; h = 2 <= t.length ? t[1] ?? "" : ""; this.yzC[0]?.RootUIComp?.SetUIActive(e), e && r ? (this.GetTexture(7)?.SetUIActive(!0); this.SetTextureByPath(r; this.GetTexture(7))) : this.GetTexture(7)?.SetUIActive(!1); this.yzC[1]?.RootUIComp?.SetUIActive(s), s ? (this.GetTexture(9)?.SetUIActive(!0); this.SetTextureByPath(h; this.GetTexture(9))) : this.GetTexture(9)?.SetUIActive(!1), 1 <= t.length && (this.yzC[0]?.SetToggleState(1, !1); this.yzC[1]?.SetToggleState(0, !1); this.MzC = 0), i) || (this.Elp?.PlayLevelSequenceByName("Sle"); this.XDp?.PlayLevelSequenceByName("Change"))
+        t.IpId === this.vzC || (this.vzC = t.IpId; e = 1 <= (t = t.DecalTexturePaths ?? []).length; s = 2 <= t.length; r = t[0] ?? ""; h = 2 <= t.length ? t[1] ?? "" : ""; this.yzC[0]?.RootUIComp?.SetUIActive(e), e && r ? (this.GetTexture(7)?.SetUIActive(!0); this.SetTextureByPath(r; this.GetTexture(7))) : this.GetTexture(7)?.SetUIActive(!1); this.yzC[1]?.RootUIComp?.SetUIActive(s), s ? (this.GetTexture(9)?.SetUIActive(!0); this.SetTextureByPath(h; this.GetTexture(9))) : this.GetTexture(9)?.SetUIActive(!1), 1 <= t.length && (this.yzC[0]?.SetToggleState(1, !1); this.yzC[1]?.SetToggleState(0, !1); this.MzC = 0), i) || (this.Elp?.PlayLevelSequenceByName("Sle"); this.zDp?.PlayLevelSequenceByName("Change"))
     }
     RzC(t)
     {

@@ -19,8 +19,8 @@ class FloroRanchSkillView extends UiViewBase_1.UiViewBase
     {
         super(...arguments);
         this.iIu = 0;
-        this.hDp = 0;
-        this.t3p = !1;
+        this.nDp = 0;
+        this.n3p = !1;
         this.jlo = void 0;
         this.gke = e => this.iIu !== e;
         this.GZt = e =>
@@ -33,18 +33,18 @@ class FloroRanchSkillView extends UiViewBase_1.UiViewBase
             var e = new FloroRanchSkillCardItem_1.FloroRanchSkillCardItem;
             return e.OnCanExecuteChangeFunc = this.gke;
             e.OnToggleCallBack = this.GZt;
-            e.CanSelect = this.t3p;
-            e.ActivityDataType = this.hDp, e
+            e.CanSelect = this.n3p;
+            e.ActivityDataType = this.nDp, e
         };
         this.tWt = () =>
         {
-            var e = ModelManager_1.ModelManager.FloroRanchModel.GetSkillStorageKeyByActivityType(this.hDp);
-            LocalStorage_1.LocalStorage.SetPlayer(e; this.iIu), ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(this.hDp).SaveSkillRedDot(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FloroRanchSkillChange; this.hDp; this.iIu);
+            var e = ModelManager_1.ModelManager.FloroRanchModel.GetSkillStorageKeyByActivityType(this.nDp);
+            LocalStorage_1.LocalStorage.SetPlayer(e; this.iIu), ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(this.nDp).SaveSkillRedDot(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FloroRanchSkillChange; this.nDp; this.iIu);
             this.CloseMe()
         };
         this.AMo = () =>
         {
-            ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(this.hDp).SaveSkillRedDot(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FloroRanchSkillRedDotRefresh; this.hDp);
+            ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(this.nDp).SaveSkillRedDot(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FloroRanchSkillRedDotRefresh; this.nDp);
             this.CloseMe()
         }
     }
@@ -57,10 +57,10 @@ this.AMo]]
     }
     async OnBeforeStartAsync()
     {
-        this.i3p();
-        this.GetButton(6)?.RootUIComp.SetUIActive(this.t3p);
+        this.s3p();
+        this.GetButton(6)?.RootUIComp.SetUIActive(this.n3p);
         var e = ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
-        t = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(this.hDp);
+        t = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(this.nDp);
         i = t.GetFloroRanchParamConfig();
         s = i.Spine;
         i = i.SpineSkeletonData;
@@ -70,15 +70,15 @@ this.AMo]]
         e = (await this.SetSpineAssetByPath(s, i; this.GetSpine(2)); 1 === t.ActivityDataType);
         s = FloroRanchDefine_1.FLORO_RANCH_OTHER_VIEW_SPINE_SCALE * (e ? FloroRanchDefine_1.FLORO_RANCH_WEEKLY_SPINE_SCALE_FACTOR : 1);
         i = (this.GetSpine(2).GetOwner().GetComponentByClass(UE.UIItem.StaticClass()).SetRelativeScale3D(new UE.Vector(s, s, s)); this.GetSpine(2)?.SetAnimation(0, "idle", !0); this.jlo = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4); this.rIu), ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchSkillDataList());
-        t = (await this.jlo.RefreshByDataAsync(i, !0), ModelManager_1.ModelManager.FloroRanchModel.GetSkillStorageKeyByActivityType(this.hDp));
+        t = (await this.jlo.RefreshByDataAsync(i, !0), ModelManager_1.ModelManager.FloroRanchModel.GetSkillStorageKeyByActivityType(this.nDp));
         e = LocalStorage_1.LocalStorage.GetPlayer(t, 0);
         e && (this.iIu = e; this.jlo.SelectGridProxyByKey(e));
-        this.GetItem(8)?.SetUIActive(!this.t3p)
+        this.GetItem(8)?.SetUIActive(!this.n3p)
     }
-    i3p()
+    s3p()
     {
         var e;
-        "boolean" == typeof this.OpenParam ? (this.t3p = this.OpenParam; this.hDp = 0) : (e = this.OpenParam; this.t3p = e?.CanSelect ?? !1; this.hDp = e?.ActivityDataType ?? 0)
+        "boolean" == typeof this.OpenParam ? (this.n3p = this.OpenParam; this.nDp = 0) : (e = this.OpenParam; this.n3p = e?.CanSelect ?? !1; this.nDp = e?.ActivityDataType ?? 0)
     }
     GetGuideUiItemAndUiItemForShowEx(e)
     {

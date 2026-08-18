@@ -14,7 +14,7 @@ class SkipTaskRouletteAssembly extends SkipTask_1.SkipTask
     {
         e = Number(e);
         o = void 0 !== o ? Number(o) : void 0;
-        ConfigManager_1.ConfigManager.RouletteConfig.GetExploreRouletteTypeById(e) ? ControllerHolder_1.ControllerHolder.RouletteController.OpenAssemblyView(e, void 0, void 0, o) : Log_1.Log.CheckError() && Log_1.Log.Error("SkipInterface", 37, "探索工具界面跳转失败,轮盘类型不存在", ["Type", e]);
+        ConfigManager_1.ConfigManager.RouletteConfig.GetExploreRouletteTypeById(e) ? ControllerHolder_1.ControllerHolder.RouletteController.OpenAssemblyView(e, void 0, void 0, o) : Log_1.Log.CheckError() && Log_1.Log.Error("SkipInterface", 38, "探索工具界面跳转失败,轮盘类型不存在", ["Type", e]);
         this.Finish()
     }
 }

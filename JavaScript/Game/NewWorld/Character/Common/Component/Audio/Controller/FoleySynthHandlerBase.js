@@ -143,7 +143,7 @@ class FoleySynthHandlerBase
     }
     SaveDebugInfo(t, i, s, h)
     {
-        this.IsDebug && (t = t?.toString() + ",speed:" + i.toString() + ",acceleration:" + s.toString() + ",boneSpeed:" + h.toString() + ",debugTime:" + this.DebugTime.toString(); this.SavedRecords = this.SavedRecords + "\n" + t, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Audio", 57, "-------------Ak[FoleySynth] Debug信息", ["Actor";
+        this.IsDebug && (t = t?.toString() + ",speed:" + i.toString() + ",acceleration:" + s.toString() + ",boneSpeed:" + h.toString() + ",debugTime:" + this.DebugTime.toString(); this.SavedRecords = this.SavedRecords + "\n" + t, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Audio", 58, "-------------Ak[FoleySynth] Debug信息", ["Actor";
 this.ActorComp.Actor.GetName()], ["Info", t])
     }
 }

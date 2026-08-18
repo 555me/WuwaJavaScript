@@ -31,12 +31,12 @@ class ActivitySolarSpeedController extends ActivityControllerBase_1.ActivityCont
         this.GetInstanceSubtitleArgsByInstanceId = e => ModelManager_1.ModelManager.SolarSpeedModel.GetInstanceSubtitleArgsByInstanceId(e);
         this.g3_ = e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("SolarSpeed", 64, "HandleTeamParkourTaskNotify", ["msg", e]), ModelManager_1.ModelManager.SolarSpeedModel.SyncTeamParkourTaskNotify(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.SolarSpeedModel.CurrentActivityId)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("SolarSpeed", 65, "HandleTeamParkourTaskNotify", ["msg", e]), ModelManager_1.ModelManager.SolarSpeedModel.SyncTeamParkourTaskNotify(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.SolarSpeedModel.CurrentActivityId)
         };
         this.C3_ = e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("SolarSpeed", 64, "HandleTeamParkourSettleNotify", ["msg", e], ["msg", e.gG_]);
-            for (const o of e.c3_) Log_1.Log.CheckDebug() && Log_1.Log.Debug("SolarSpeed", 64, "TeamParkourSettleNotify.Proto_PlayerSettleInfos", ["s3_", o.s3_], ["_3_", o._3_], ["W5n", o.W5n], ["r3_", o.r3_], ["l3_", o.l3_], ["h3_", o.h3_], ["a3_", o.a3_], ["H8n", o.H8n], ["dSs", o.dSs]);
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("SolarSpeed", 65, "HandleTeamParkourSettleNotify", ["msg", e], ["msg", e.gG_]);
+            for (const o of e.c3_) Log_1.Log.CheckDebug() && Log_1.Log.Debug("SolarSpeed", 65, "TeamParkourSettleNotify.Proto_PlayerSettleInfos", ["s3_", o.s3_], ["_3_", o._3_], ["W5n", o.W5n], ["r3_", o.r3_], ["l3_", o.l3_], ["h3_", o.h3_], ["a3_", o.a3_], ["H8n", o.H8n], ["dSs", o.dSs]);
             var r = ModelManager_1.ModelManager.SolarSpeedModel;
             r.SyncTeamParkourSettleNotify(e), UiManager_1.UiManager.OpenView("SolarSpeedResultView", r.BuildSolarSpeedResultViewData()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, r.CurrentActivityId)
         };
@@ -75,11 +75,11 @@ class ActivitySolarSpeedController extends ActivityControllerBase_1.ActivityCont
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(29645; this.g3_), Net_1.Net.Register(17964; this.C3_)
+        Net_1.Net.Register(25317; this.g3_), Net_1.Net.Register(27403; this.C3_)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(29645), Net_1.Net.UnRegister(17964)
+        Net_1.Net.UnRegister(25317), Net_1.Net.UnRegister(27403)
     }
     OnAddEvents()
     {
@@ -97,8 +97,8 @@ class ActivitySolarSpeedController extends ActivityControllerBase_1.ActivityCont
     async RequestTeamParkourRewardRequest(e)
     {
         var r = Proto_TeamParkourRewardRequest.create();
-        r = (r.w6n = ModelManager_1.ModelManager.SolarSpeedModel.CurrentActivityId; r.N6n = e, await Net_1.Net.CallAsync(21051, r));
-        return void 0 !== r && (r.Q4n !== Proto_ErrorCode.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 18432), !1) : (ModelManager_1.ModelManager.SolarSpeedModel.SyncAfterRewardedById(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SolarSpeedRewarded), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.SolarSpeedModel.CurrentActivityId), !0))
+        r = (r.w6n = ModelManager_1.ModelManager.SolarSpeedModel.CurrentActivityId; r.N6n = e, await Net_1.Net.CallAsync(28370, r));
+        return void 0 !== r && (r.Q4n !== Proto_ErrorCode.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(r.Q4n, 16896), !1) : (ModelManager_1.ModelManager.SolarSpeedModel.SyncAfterRewardedById(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SolarSpeedRewarded), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.SolarSpeedModel.CurrentActivityId), !0))
     }
     SyncCurrentChosenLevelId(e)
     {

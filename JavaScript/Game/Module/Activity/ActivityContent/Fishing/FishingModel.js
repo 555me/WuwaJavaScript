@@ -483,23 +483,23 @@ class FishingModel extends ModelBase_1.ModelBase
     GetShipCageCapacityInfoTuple(e)
     {
         var t = this.GetCageDataByConfigId(e);
-        return void 0 === t ? (Log_1.Log.CheckError() && Log_1.Log.Error("Fishing", 63, "[捕鱼系统]->获取笼子容量错误，未找到对应实体的笼子数据。", ["configId", e]), [0, 0]) : [(e = t.Data).bMs.length, e.zT_]
+        return void 0 === t ? (Log_1.Log.CheckError() && Log_1.Log.Error("Fishing", 64, "[捕鱼系统]->获取笼子容量错误，未找到对应实体的笼子数据。", ["configId", e]), [0, 0]) : [(e = t.Data).bMs.length, e.zT_]
     }
     GetShipCageNextHarvestTimeStamp(e)
     {
         var t = this.GetCageDataByConfigId(e);
-        return void 0 === t ? (Log_1.Log.CheckError() && Log_1.Log.Error("Fishing", 63, "[捕鱼系统]->获取笼子容量错误，未找到对应实体的笼子数据。", ["configId", e]), 0) : MathUtils_1.MathUtils.LongToNumber(t.Data.ZT_)
+        return void 0 === t ? (Log_1.Log.CheckError() && Log_1.Log.Error("Fishing", 64, "[捕鱼系统]->获取笼子容量错误，未找到对应实体的笼子数据。", ["configId", e]), 0) : MathUtils_1.MathUtils.LongToNumber(t.Data.ZT_)
     }
     GetFishingPointCapacityInfoTuple(e)
     {
         var t = this.GetFishingPointDataByPbEntityId(e);
-        return void 0 === t ? (Log_1.Log.CheckError() && Log_1.Log.Error("Fishing", 63, "[捕鱼系统]->获取捕鱼点容量错误，未找到对应捕鱼点数据。", ["entityId", e]), [0, 0]) : [t.CurrentCount, t.MaxCount]
+        return void 0 === t ? (Log_1.Log.CheckError() && Log_1.Log.Error("Fishing", 64, "[捕鱼系统]->获取捕鱼点容量错误，未找到对应捕鱼点数据。", ["entityId", e]), [0, 0]) : [t.CurrentCount, t.MaxCount]
     }
     GetFishingPointAppearTimeLocalKey(e)
     {
         var t = ConfigManager_1.ConfigManager.FishingConfig.GetFishingPointConfigByEntityId(e).ShowItem;
         i = ConfigManager_1.ConfigManager.FishingConfig.GetFishingItemConfig(t).Time;
-        return 1 === i ? "Fishing_WholeDay" : 2 === i ? "Fishing_OnlyDay" : 3 === i ? "Fishing_OnlyNight" : (Log_1.Log.CheckError() && Log_1.Log.Error("Fishing", 63, "[捕鱼系统]->获取鱼点的出没时间文本Key错误。", ["entityId", e], ["展示道具", t], ["出没时间", i]), "")
+        return 1 === i ? "Fishing_WholeDay" : 2 === i ? "Fishing_OnlyDay" : 3 === i ? "Fishing_OnlyNight" : (Log_1.Log.CheckError() && Log_1.Log.Error("Fishing", 64, "[捕鱼系统]->获取鱼点的出没时间文本Key错误。", ["entityId", e], ["展示道具", t], ["出没时间", i]), "")
     }
     GetFishingPointNameLocalKey(e)
     {

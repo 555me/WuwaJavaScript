@@ -59,7 +59,7 @@ class ActivityLongShanData extends ActivityData_1.ActivityBaseData
             for (const a of r)
             {
                 var i = this.GetScoreRewardDataById(a);
-                i ? i.Achieved = !0 : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 71, "[LongShanActivity] 奖励Id不存在", ["ActivityId";
+                i ? i.Achieved = !0 : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 72, "[LongShanActivity] 奖励Id不存在", ["ActivityId";
 this.Id], ["RewardId", a])
             }
     }
@@ -122,13 +122,13 @@ this.Id], ["RewardId", a])
         {
             if (t.CMs) return t
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 71, "龙山活动阶段数据为空", ["stageId", e])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 72, "龙山活动阶段数据为空", ["stageId", e])
     }
     GetStageInfoByIdIncludeLock(e)
     {
         var t = this.ROe?.get(e)?.ProtoStageInfo;
         if (t) return t;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 71, "龙山活动阶段数据为空", ["stageId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 72, "龙山活动阶段数据为空", ["stageId", e])
     }
     GetFinishedAndUnclaimedTasksByStageId(e)
     {
@@ -153,7 +153,7 @@ this.Id], ["RewardId", a])
     {
         var t;
         r = this.GetStageInfoByIdIncludeLock(e);
-        return r ? (t = TimeUtil_1.TimeUtil.GetServerTimeStamp(); 0 === (r = Number(MathUtils_1.MathUtils.LongToBigInt(r.Pps))) || r < t) : (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 71, "龙山活动阶段数据为空", ["stageId", e]), !1)
+        return r ? (t = TimeUtil_1.TimeUtil.GetServerTimeStamp(); 0 === (r = Number(MathUtils_1.MathUtils.LongToBigInt(r.Pps))) || r < t) : (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 72, "龙山活动阶段数据为空", ["stageId", e]), !1)
     }
     GetScoreRewardRelativeProgress(t)
     {

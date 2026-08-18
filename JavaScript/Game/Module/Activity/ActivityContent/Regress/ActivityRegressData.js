@@ -41,17 +41,17 @@ class ActivityRegressData extends ActivityData_1.ActivityBaseData
     }
     PhraseEx(e)
     {
-        this.zl1 = e.Zh1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityRecall", 63, "回流活动-ActivityRegressData.PhraseEx()->", ["收到回流活动数据, data::";
+        this.zl1 = e.Zh1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityRecall", 64, "回流活动-ActivityRegressData.PhraseEx()->", ["收到回流活动数据, data::";
 this.zl1]);
-        this.zl1 ? (this.zl1.$ca || Log_1.Log.CheckWarn() && Log_1.Log.Warn("ActivityRecall", 63, "回流活动-ActivityRegressData.PhraseEx()->", ["协议下发的回流活动数据没有签到数据, data:";
-this.zl1.$ca]); this.zl1.E$s || Log_1.Log.CheckWarn() && Log_1.Log.Warn("ActivityRecall", 63, "回流活动-ActivityRegressData.PhraseEx()->", ["协议下发的回流活动数据没有任务数据, data:";
-this.zl1.E$s]); this.zl1.Hca || Log_1.Log.CheckWarn() && Log_1.Log.Warn("ActivityRecall", 63, "回流活动-ActivityRegressData.PhraseEx()->", ["协议下发的回流活动数据没有已经领取的积分奖励, data:";
+        this.zl1 ? (this.zl1.$ca || Log_1.Log.CheckWarn() && Log_1.Log.Warn("ActivityRecall", 64, "回流活动-ActivityRegressData.PhraseEx()->", ["协议下发的回流活动数据没有签到数据, data:";
+this.zl1.$ca]); this.zl1.E$s || Log_1.Log.CheckWarn() && Log_1.Log.Warn("ActivityRecall", 64, "回流活动-ActivityRegressData.PhraseEx()->", ["协议下发的回流活动数据没有任务数据, data:";
+this.zl1.E$s]); this.zl1.Hca || Log_1.Log.CheckWarn() && Log_1.Log.Warn("ActivityRecall", 64, "回流活动-ActivityRegressData.PhraseEx()->", ["协议下发的回流活动数据没有已经领取的积分奖励, data:";
 this.zl1.Hca]); this.DisposableReward = this.zl1.bbf; this.CurrentUseTrialRole = this.zl1.sRf; this.jqf(this.zl1.J6n), ModelManager_1.ModelManager.TrialRoleModel.SetCurUseTrialRole(this.CurrentUseTrialRole; this.zl1.l_g); this.EndOpenTimeInternal = MathUtils_1.MathUtils.LongToNumber(this.zl1.dps); this.EndShowTimeInternal = this.EndOpenTimeInternal; 0 === this.EndOpenTimeInternal && this.ForceClose(); this.yfa = MathUtils_1.MathUtils.LongToNumber(this.zl1.yDs); this.tda.clear(); this.zl1.E$s.forEach(e =>
         {
             this.tda.set(e.s5n, e)
-        }); this.oda(); this.RefreshRegressTaskMapping(); this.RefreshPrevBpExp(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityRecall", 63, "回流活动-ActivityRegressData.PhraseEx()->", ["开启状态, IsOpen:";
+        }); this.oda(); this.RefreshRegressTaskMapping(); this.RefreshPrevBpExp(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityRecall", 64, "回流活动-ActivityRegressData.PhraseEx()->", ["开启状态, IsOpen:";
 this.IsActivityOpen()], ["leftTime, 剩余开启时间:";
-this.GetActivityOpenTimeLeft()]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RecallActivityInfoUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.ActivityRegressModel.ActivityId)) : Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 63, "回流活动-ActivityRegressData.PhraseEx()->", ["协议下发的活动数据没有回流活动相关的, data:";
+this.GetActivityOpenTimeLeft()]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RecallActivityInfoUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.ActivityRegressModel.ActivityId)) : Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 64, "回流活动-ActivityRegressData.PhraseEx()->", ["协议下发的活动数据没有回流活动相关的, data:";
 this.zl1])
     }
     jqf(e)
@@ -139,7 +139,7 @@ this.zl1])
     }
     ada(e)
     {
-        return void 0 === this.tda.get(e) && Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 63, "[回流活动]ActivityRegressData.GetRawTaskData->", ["获取回流任务数据失败, 服务器没下发该任务数据 taskId:", e]);
+        return void 0 === this.tda.get(e) && Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 64, "[回流活动]ActivityRegressData.GetRawTaskData->", ["获取回流任务数据失败, 服务器没下发该任务数据 taskId:", e]);
         this.tda.get(e)
     }
     IsRegressTaskScoreOverExp()

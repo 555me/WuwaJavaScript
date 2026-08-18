@@ -67,7 +67,7 @@ class RhythmShipConfig extends ConfigBase_1.ConfigBase
     {
         var h = RhythmEffectById_1.configRhythmEffectById.GetConfig(e);
         if (h) return h;
-        Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 58, "RhythmEffect not found", ["id", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 59, "RhythmEffect not found", ["id", e])
     }
     GetRhythmRoleAll()
     {

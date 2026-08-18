@@ -14,11 +14,11 @@ class SkillCdController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return Net_1.Net.Register(27909; this.uQe), Net_1.Net.Register(21493; this.cQe), !0
+        return Net_1.Net.Register(15376; this.uQe), Net_1.Net.Register(23150; this.cQe), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(27909), Net_1.Net.UnRegister(21493), !0
+        return Net_1.Net.UnRegister(15376), Net_1.Net.UnRegister(23150), !0
     }
     static OnTick(e)
     {}

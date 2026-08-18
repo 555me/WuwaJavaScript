@@ -41,7 +41,7 @@ class MapExploreToolController extends UiControllerBase_1.UiControllerBase
     {
         var r, a;
         t = ModelManager_1.ModelManager.MapExploreToolModel.GetPhantomSkillIdBySkillId(o);
-        t && (r = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e)?.Entity?.GetComponent(3)) && ((a = new MapExploreToolDefine_1.MapExploreToolUsingInfo).CharId = e; a.Pos = r.FloorLocation; a.Rot = r.ActorRotationProxy; a.SkillId = o; a.PhantomSkillId = t; this.EAi(a) ? (ModelManager_1.ModelManager.MapExploreToolModel.SetCharExploreSkillBusy(!0); this.nPl(a)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 39, "[MapExploreTool] 客户端检测未通过", ["UsingInfo", a]); this.IAi(a, !1)))
+        t && (r = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e)?.Entity?.GetComponent(3)) && ((a = new MapExploreToolDefine_1.MapExploreToolUsingInfo).CharId = e; a.Pos = r.FloorLocation; a.Rot = r.ActorRotationProxy; a.SkillId = o; a.PhantomSkillId = t; this.EAi(a) ? (ModelManager_1.ModelManager.MapExploreToolModel.SetCharExploreSkillBusy(!0); this.nPl(a)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 40, "[MapExploreTool] 客户端检测未通过", ["UsingInfo", a]); this.IAi(a, !1)))
     }
     static async nPl(e)
     {
@@ -49,10 +49,10 @@ class MapExploreToolController extends UiControllerBase_1.UiControllerBase
     }
     static TAi(o)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 39, "[MapExploreTool] 请求正式使用探索工具", ["UsingInfo", o]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 40, "[MapExploreTool] 请求正式使用探索工具", ["UsingInfo", o]);
         this.LAi(o; e =>
         {
-            e && ModelManager_1.ModelManager.MapExploreToolModel.IsRespMeanSuccess(o, e) ? (this.PBn(o, "ExploreDeploySuccess"); this.DAi(o)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 39, "[MapExploreTool] 探索工具使用失败", ["UsingInfo", o], ["Response", e]); this.IAi(o, !1))
+            e && ModelManager_1.ModelManager.MapExploreToolModel.IsRespMeanSuccess(o, e) ? (this.PBn(o, "ExploreDeploySuccess"); this.DAi(o)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 40, "[MapExploreTool] 探索工具使用失败", ["UsingInfo", o], ["Response", e]); this.IAi(o, !1))
         })
     }
     static IAi(e, o)
@@ -61,28 +61,28 @@ class MapExploreToolController extends UiControllerBase_1.UiControllerBase
     }
     static EAi(e)
     {
-        if (ModelManager_1.ModelManager.MapExploreToolModel.GetCharExploreSkillBusy()) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 39, "[MapExploreTool] 使用过快，当前仍在请求使用探索工具中", ["UsingInfo", e]), !1;
-        if (void 0 !== UiManager_1.UiManager.GetViewByName("WorldMapView")) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 63, "[MapExploreTool] 地图界面中", ["UsingInfo", e]), !1;
-        if (ControllerHolder_1.ControllerHolder.FormationDataController.GlobalIsInFight) return this.RAi(e, "ExploreFighting"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 63, "[MapExploreTool] 战斗状态中", ["UsingInfo", e]), !1;
+        if (ModelManager_1.ModelManager.MapExploreToolModel.GetCharExploreSkillBusy()) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 40, "[MapExploreTool] 使用过快，当前仍在请求使用探索工具中", ["UsingInfo", e]), !1;
+        if (void 0 !== UiManager_1.UiManager.GetViewByName("WorldMapView")) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 64, "[MapExploreTool] 地图界面中", ["UsingInfo", e]), !1;
+        if (ControllerHolder_1.ControllerHolder.FormationDataController.GlobalIsInFight) return this.RAi(e, "ExploreFighting"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 64, "[MapExploreTool] 战斗状态中", ["UsingInfo", e]), !1;
         var o = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e.CharId);
         r = o?.Entity?.GetComponent(3);
         a = o?.Entity?.GetComponent(190);
-        if (!o || !r || !a) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 39, "[MapExploreTool] 使用者异常", ["UsingInfo", e]), !1;
-        if (!r.IsAutonomousProxy) return this.RAi(e, "OnylHostUse"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 39, "[MapExploreTool] 非主控使用", ["UsingInfo", e]), !1;
+        if (!o || !r || !a) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 40, "[MapExploreTool] 使用者异常", ["UsingInfo", e]), !1;
+        if (!r.IsAutonomousProxy) return this.RAi(e, "OnylHostUse"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 40, "[MapExploreTool] 非主控使用", ["UsingInfo", e]), !1;
         r = o?.Entity?.GetComponent(247);
         r = r?.IsOnVehicle && "Motorcycle" === r?.VehicleType;
         if (a.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Ground)
         {
             a = o?.Entity?.GetComponent(222);
-            if (!r || !a?.HasTag(-433207812)) return this.RAi(e, "ExploreStateError"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 39, "[MapExploreTool] 非贴地使用", ["UsingInfo", e]), !1
+            if (!r || !a?.HasTag(-433207812)) return this.RAi(e, "ExploreStateError"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 40, "[MapExploreTool] 非贴地使用", ["UsingInfo", e]), !1
         }
         o = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
         r = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(o);
-        return r?.InstType !== Protocol_1.Aki.Protocol.i4s.Proto_BigWorldInstance || 13 !== r?.InstSubType ? (this.RAi(e, "ExplorePositionError"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 39, "[MapExploreTool] 非大世界使用", ["UsingInfo", e]), !1) : 1010 !== e.PhantomSkillId || this.UAi(e)
+        return r?.InstType !== Protocol_1.Aki.Protocol.i4s.Proto_BigWorldInstance || 13 !== r?.InstSubType ? (this.RAi(e, "ExplorePositionError"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 40, "[MapExploreTool] 非大世界使用", ["UsingInfo", e]), !1) : 1010 !== e.PhantomSkillId || this.UAi(e)
     }
     static UAi(e)
     {
-        return !(1010 !== e.PhantomSkillId || (ModelManager_1.ModelManager.LevelFuncFlagModel.GetFuncFlagEnable(0) ? ModelManager_1.ModelManager.MapModel.IsInMapPolygon(e.Pos) ? ModelManager_1.ModelManager.MapModel.IsPlayerInStandardGravity ? this.AAi(e.Pos) ? !this.U4a(e.Pos) && (this.RAi(e, "ExplorePositionError"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 18, "[MapExploreTool] 临时传送点放置在实体上", ["UsingInfo", e]), 1) : (this.RAi(e, "ExplorePositionError"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 39, "[MapExploreTool] 目标位置空余高度不足", ["UsingInfo", e]), 1) : (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ErrorCode_2200054_Text"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 63, "探索工具->不在正常重力环境下", ["IsPlayerInStandardGravity", ModelManager_1.ModelManager.MapModel.IsPlayerInStandardGravity], ["PlayerGravityDirection", ModelManager_1.ModelManager.MapModel.CurrentPlayerGravityDirection], ["UsingInfo", e]), 1) : (this.RAi(e, "ExplorePositionError"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 39, "[MapExploreTool] 不在世界开放区域内", ["UsingInfo", e]), 1) : (this.RAi(e, "ExploreTeleporterBan"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 39, "[MapExploreTool] 放置临时传送点功能被禁用", ["UsingInfo", e]), 1)))
+        return !(1010 !== e.PhantomSkillId || (ModelManager_1.ModelManager.LevelFuncFlagModel.GetFuncFlagEnable(0) ? ModelManager_1.ModelManager.MapModel.IsInMapPolygon(e.Pos) ? ModelManager_1.ModelManager.MapModel.IsPlayerInStandardGravity ? this.AAi(e.Pos) ? !this.U4a(e.Pos) && (this.RAi(e, "ExplorePositionError"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 19, "[MapExploreTool] 临时传送点放置在实体上", ["UsingInfo", e]), 1) : (this.RAi(e, "ExplorePositionError"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 40, "[MapExploreTool] 目标位置空余高度不足", ["UsingInfo", e]), 1) : (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ErrorCode_2200054_Text"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 64, "探索工具->不在正常重力环境下", ["IsPlayerInStandardGravity", ModelManager_1.ModelManager.MapModel.IsPlayerInStandardGravity], ["PlayerGravityDirection", ModelManager_1.ModelManager.MapModel.CurrentPlayerGravityDirection], ["UsingInfo", e]), 1) : (this.RAi(e, "ExplorePositionError"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 40, "[MapExploreTool] 不在世界开放区域内", ["UsingInfo", e]), 1) : (this.RAi(e, "ExploreTeleporterBan"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 40, "[MapExploreTool] 放置临时传送点功能被禁用", ["UsingInfo", e]), 1)))
     }
     static AAi(e)
     {
@@ -113,18 +113,18 @@ class MapExploreToolController extends UiControllerBase_1.UiControllerBase
             if (ModelManager_1.ModelManager.MapExploreToolModel.IsRespMeanCheckPass(e, o)) return void(a || (this.PBn(e, "ExploreDeploySuccess"); this.DAi(e)));
             if (1011 === e.PhantomSkillId)
                 if (this.wAi(e, o)) return;
-            r || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Phantom", 39, "[MapExploreTool] 服务端检测结果未提示或处理，可能发生了意料之外的错误", ["UsingInfo", e], ["Response", o])
+            r || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Phantom", 40, "[MapExploreTool] 服务端检测结果未提示或处理，可能发生了意料之外的错误", ["UsingInfo", e], ["Response", o])
         }
-        else Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 39, "[MapExploreTool] 服务端检测未通过", ["UsingInfo", e], ["Response", o]);
+        else Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 40, "[MapExploreTool] 服务端检测未通过", ["UsingInfo", e], ["Response", o]);
         this.IAi(e, !1)
     }
     static wAi(e, o)
     {
-        return 1011 === e.PhantomSkillId && o?.Content.Cvs === Protocol_1.Aki.Protocol.Q4n.Proto_ErrSkillIsEffect && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 39, "[MapExploreTool] 不请求正式使用探索工具，直接认为执行成功", ["UsingInfo", e], ["Response", o]); this.DAi(e, !0), !0)
+        return 1011 === e.PhantomSkillId && o?.Content.Cvs === Protocol_1.Aki.Protocol.Q4n.Proto_ErrSkillIsEffect && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 40, "[MapExploreTool] 不请求正式使用探索工具，直接认为执行成功", ["UsingInfo", e], ["Response", o]); this.DAi(e, !0), !0)
     }
     static DAi(e; o = !1)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 63, "[MapExploreTool] 探索工具使用成功", ["UsingInfo", e], ["useAgain", o]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnUseMapExploreToolSuccess, e, o);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 64, "[MapExploreTool] 探索工具使用成功", ["UsingInfo", e], ["useAgain", o]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnUseMapExploreToolSuccess, e, o);
         this.IAi(e, !0)
     }
     static async sPl(e)
@@ -153,7 +153,7 @@ class MapExploreToolController extends UiControllerBase_1.UiControllerBase
         };
         var a = ModelManager_1.ModelManager.MapExploreToolModel.GetConfirmBoxId(r);
         if (!a) return this.zcl(r) || e(), !1;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 63, "[MapExploreTool] 本地请求前预检查弹窗", ["UsingInfo", r], ["ConfirmBoxId", a]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 64, "[MapExploreTool] 本地请求前预检查弹窗", ["UsingInfo", r], ["ConfirmBoxId", a]);
         var t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(a);
         switch (a)
         {
@@ -165,7 +165,7 @@ class MapExploreToolController extends UiControllerBase_1.UiControllerBase
                 var n = void 0;
                 let o = void 0;
                 var i = ConfigManager_1.ConfigManager.RouletteConfig.GetCostByPhantomSkillId(r.PhantomSkillId);
-                i && 1 === i.size && ([[n, o]] = i; e = ConfigManager_1.ConfigManager.ItemConfig.GetItemName(n)), i ? t.ItemIdMap = i : Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 63, `[MapExploreTool] 查询不到确认框${a}对应的道具`), e && o ? t.SetTextArgs(e, o.toString()) : Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 63, `[MapExploreTool] 查询不到确认框${a}对应的文本参数`);
+                i && 1 === i.size && ([[n, o]] = i; e = ConfigManager_1.ConfigManager.ItemConfig.GetItemName(n)), i ? t.ItemIdMap = i : Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 64, `[MapExploreTool] 查询不到确认框${a}对应的道具`), e && o ? t.SetTextArgs(e, o.toString()) : Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 64, `[MapExploreTool] 查询不到确认框${a}对应的文本参数`);
                 break
             }
         }
@@ -181,7 +181,7 @@ class MapExploreToolController extends UiControllerBase_1.UiControllerBase
     {
         var r = ModelManager_1.ModelManager.MapExploreToolModel.GetConfirmBoxId(e, o);
         if (!r) return !1;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 63, "[MapExploreTool] 协议返回后弹窗", ["UsingInfo", e], ["Response", o], ["ConfirmBoxId", r]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 64, "[MapExploreTool] 协议返回后弹窗", ["UsingInfo", e], ["Response", o], ["ConfirmBoxId", r]);
         o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(r);
         return o.FunctionMap.set(1, () =>
         {
@@ -206,7 +206,7 @@ class MapExploreToolController extends UiControllerBase_1.UiControllerBase
     static PAi(e, o)
     {
         var r = ModelManager_1.ModelManager.MapExploreToolModel.GetRespTipsId(e, o);
-        return !!r && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 39, "[MapExploreTool] 根据消息处理飘字", ["UsingInfo", e], ["Response", o], ["PromptId", r]); this.RAi(e, r), !0)
+        return !!r && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 40, "[MapExploreTool] 根据消息处理飘字", ["UsingInfo", e], ["Response", o], ["PromptId", r]); this.RAi(e, r), !0)
     }
     static RAi(e, o)
     {
@@ -215,7 +215,7 @@ class MapExploreToolController extends UiControllerBase_1.UiControllerBase
         {
             case "ExploreActivating":
                 var a = ConfigManager_1.ConfigManager.RouletteConfig.GetNameByPhantomSkillId(e.PhantomSkillId);
-                if (!a || a.length <= 0) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 39, `[MapExploreTool] 查询不到通用提示${o}对应的技能名参数`));
+                if (!a || a.length <= 0) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 40, `[MapExploreTool] 查询不到通用提示${o}对应的技能名参数`));
                 r.push(a);
                 break;
             case "ExploreTeleporterItemLack":
@@ -224,7 +224,7 @@ class MapExploreToolController extends UiControllerBase_1.UiControllerBase
                 if (!a || a.size <= 0) return;
                 var [a] = a.keys();
                 a = ConfigManager_1.ConfigManager.ItemConfig.GetItemName(a);
-                if (!a || a.length <= 0) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 39, `[MapExploreTool] 查询不到通用提示${o}对应的道具名参数`));
+                if (!a || a.length <= 0) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 40, `[MapExploreTool] 查询不到通用提示${o}对应的道具名参数`));
                 r.push(a)
         }
         ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode(o, r)
@@ -235,7 +235,7 @@ class MapExploreToolController extends UiControllerBase_1.UiControllerBase
         if ("ExploreDeploySuccess" === o)
         {
             e = ConfigManager_1.ConfigManager.RouletteConfig.GetNameByPhantomSkillId(e.PhantomSkillId);
-            if (!e || e.length <= 0) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 39, `[MapExploreTool] 查询不到通用提示${o}对应的技能名参数`));
+            if (!e || e.length <= 0) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 40, `[MapExploreTool] 查询不到通用提示${o}对应的技能名参数`));
             r.push(e)
         }
         ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode(o, r)
@@ -255,9 +255,9 @@ class MapExploreToolController extends UiControllerBase_1.UiControllerBase
     static Jcl(o)
     {
         var e = Protocol_1.Aki.Protocol.KC_.create();
-        Net_1.Net.Call(29226, e; e =>
+        Net_1.Net.Call(22332, e; e =>
         {
-            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && e.Cvs !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrSkillIsEffect ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 22600) : o(
+            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && e.Cvs !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrSkillIsEffect ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 29528) : o(
             {
                 PhantomSkillId: 1011,
                 Content: e
@@ -267,9 +267,9 @@ class MapExploreToolController extends UiControllerBase_1.UiControllerBase
     static Zcl(o)
     {
         var e = Protocol_1.Aki.Protocol.HC_.create();
-        Net_1.Net.Call(19015, e; e =>
+        Net_1.Net.Call(19444, e; e =>
         {
-            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && e.Cvs !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrTreasureBoxAllActive ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 24567) : (ModelManager_1.ModelManager.MapModel.UpdateBoxSlotInfo(e.IT_), o(
+            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && e.Cvs !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrTreasureBoxAllActive ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 25020) : (ModelManager_1.ModelManager.MapModel.UpdateBoxSlotInfo(e.IT_), o(
             {
                 PhantomSkillId: 1012,
                 Content: e
@@ -284,14 +284,14 @@ class MapExploreToolController extends UiControllerBase_1.UiControllerBase
             MarkId: r,
             IsValidate: () =>
             {
-                return void 0 !== ModelManager_1.ModelManager.MapModel.GetBoxSlotInfoByMarkId(r) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 63, "试图移除不存在的探测宝箱标记", ["MarkId", r]), !1)
+                return void 0 !== ModelManager_1.ModelManager.MapModel.GetBoxSlotInfoByMarkId(r) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 64, "试图移除不存在的探测宝箱标记", ["MarkId", r]), !1)
             },
             Execute: async () =>
             {
                 var e = ModelManager_1.ModelManager.MapModel.GetBoxSlotInfoByMarkId(r);
                 o = Protocol_1.Aki.Protocol.WC_.create();
-                o = (o.b7n = e.b7n, await Net_1.Net.CallAsync(24765, o));
-                o.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Cvs, 22560) : ModelManager_1.ModelManager.MapModel.RemoveBoxSlotInfo(e.b7n)
+                o = (o.b7n = e.b7n, await Net_1.Net.CallAsync(15413, o));
+                o.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(o.Cvs, 26524) : ModelManager_1.ModelManager.MapModel.RemoveBoxSlotInfo(e.b7n)
             }
         };
         MapOperationQueue_1.MapOperationQueue.RunMapMark(e)
@@ -299,9 +299,9 @@ class MapExploreToolController extends UiControllerBase_1.UiControllerBase
     static eml(e, o)
     {
         var r;
-        ModelManager_1.ModelManager.OnlineModel.GetIsTeamModel() && !ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam() || ((r = Protocol_1.Aki.Protocol.YC_.create()).l8n = e.Pos; r._8n = e.Rot; r.Suc = ModelManager_1.ModelManager.AreaModel.GetCurrentAreaId() ?? 0, Net_1.Net.Call(15033, r; e =>
+        ModelManager_1.ModelManager.OnlineModel.GetIsTeamModel() && !ModelManager_1.ModelManager.OnlineModel.GetIsMyTeam() || ((r = Protocol_1.Aki.Protocol.YC_.create()).l8n = e.Pos; r._8n = e.Rot; r.Suc = ModelManager_1.ModelManager.AreaModel.GetCurrentAreaId() ?? 0, Net_1.Net.Call(20248, r; e =>
         {
-            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 24513) : o(
+            e.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Cvs, 15252) : o(
             {
                 PhantomSkillId: 1010,
                 Content: e
@@ -311,9 +311,9 @@ class MapExploreToolController extends UiControllerBase_1.UiControllerBase
     static RemoveTemporaryTeleportRequest(e, o)
     {
         var r = Protocol_1.Aki.Protocol.PCs.create();
-        r.R7n = e, Net_1.Net.Call(24777, r; e =>
+        r.R7n = e, Net_1.Net.Call(26456, r; e =>
         {
-            e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 27959) : ModelManager_1.ModelManager.MapModel.RemoveTemporaryTeleportInfo(o)
+            e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 19082) : ModelManager_1.ModelManager.MapModel.RemoveTemporaryTeleportInfo(o)
         })
     }
     static async CheckUseSoundBoxSkillRequestAsync()
@@ -321,7 +321,7 @@ class MapExploreToolController extends UiControllerBase_1.UiControllerBase
         var e = Protocol_1.Aki.Protocol.r0_.create();
         return {
             PhantomSkillId: 1011,
-            Content: await Net_1.Net.CallAsync(18624, e)
+            Content: await Net_1.Net.CallAsync(16646, e)
         }
     }
 }

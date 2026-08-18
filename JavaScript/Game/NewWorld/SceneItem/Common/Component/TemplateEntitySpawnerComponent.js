@@ -54,12 +54,12 @@ let TemplateEntitySpawnerComponent = TemplateEntitySpawnerComponent_1 = class Te
                         for (const a of e) this.lb1.has(a) || this.lb1.set(a, new Set);
                         this.lb1.get(a).add(o.Entity)
                     }
-                    else Log_1.Log.CheckError() && Log_1.Log.Error("TemplateEntitySpawner", 31, "[TemplateEntitySpawner] 未找到实体", ["id", r.w5n])
+                    else Log_1.Log.CheckError() && Log_1.Log.Error("TemplateEntitySpawner", 32, "[TemplateEntitySpawner] 未找到实体", ["id", r.w5n])
                 }
                 for (var [, i] of this.lb1) ControllerHolder_1.ControllerHolder.SlashGameplayController.AddGroupEntities(i);
                 this._Z1 && this.SQ1()
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("TemplateEntitySpawner", 31, "[TemplateEntitySpawner] 生成实体失败或者等待超时")
+            else Log_1.Log.CheckError() && Log_1.Log.Error("TemplateEntitySpawner", 32, "[TemplateEntitySpawner] 生成实体失败或者等待超时")
         };
         this.MQ1 = () =>
         {

@@ -18,7 +18,7 @@ class RoleTagDetailItem extends GridProxyAbstract_1.GridProxyAbstract
     Refresh(e, i, t)
     {
         var r = ConfigManager_1.ConfigManager.RoleConfig.GetRoleTagConfig(e);
-        void 0 === r ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleTagSmallIconItem无效tagId", ["TagId", e]) : (this.GetItem(0).SetUIActive(t % 2 == 0); this.GetItem(4).SetUIActive(t % 2 == 1); e = this.GetSprite(1); this.SetSpriteByPath(r.TagIcon, e, !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), r.TagName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), r.TagDesc))
+        void 0 === r ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 59, "RoleTagSmallIconItem无效tagId", ["TagId", e]) : (this.GetItem(0).SetUIActive(t % 2 == 0); this.GetItem(4).SetUIActive(t % 2 == 1); e = this.GetSprite(1); this.SetSpriteByPath(r.TagIcon, e, !1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), r.TagName), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), r.TagDesc))
     }
 }
 exports.RoleTagDetailItem = RoleTagDetailItem;

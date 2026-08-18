@@ -21,11 +21,11 @@ class LevelFlowSphereRangeCondition extends LevelFlowConditionBase_1.LevelFlowCo
     Init(e, o)
     {
         var t;
-        return Global_1.Global.BaseCharacter ? (t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(Global_1.Global.BaseCharacter.EntityId))?.Valid ? (this.Xoi = t.Entity.CheckGetComponent(1); this.Xoi && (this.Tq_ = e * e; this.bG = o)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "Invalid EntityId", ["targetEntityId", Global_1.Global.BaseCharacter.EntityId]) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "Invalid BaseCharacter"), this
+        return Global_1.Global.BaseCharacter ? (t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(Global_1.Global.BaseCharacter.EntityId))?.Valid ? (this.Xoi = t.Entity.CheckGetComponent(1); this.Xoi && (this.Tq_ = e * e; this.bG = o)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "Invalid EntityId", ["targetEntityId", Global_1.Global.BaseCharacter.EntityId]) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "Invalid BaseCharacter"), this
     }
     OnTick(e)
     {
-        this.Xoi?.Valid ? Vector_1.Vector.DistSquared(this.Xoi.ActorLocationProxy; this.bG) <= this.Tq_ && this.FinishExecute(!0) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "TargetActorComponent is invalid"); this.FinishExecute(!1))
+        this.Xoi?.Valid ? Vector_1.Vector.DistSquared(this.Xoi.ActorLocationProxy; this.bG) <= this.Tq_ && this.FinishExecute(!0) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "TargetActorComponent is invalid"); this.FinishExecute(!1))
     }
 }
 exports.LevelFlowSphereRangeCondition = LevelFlowSphereRangeCondition;

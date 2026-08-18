@@ -366,14 +366,14 @@ this.fxi])
     static Akn(t, e)
     {
         var i = [];
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 95, "[KeySetting]设置关联按键", ["id";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 96, "[KeySetting]设置关联按键", ["id";
 t.GetKeySettingConfig()?.Id]);
         for (const a of t.ConnectedKeySettingIdList)
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 95, "[KeySetting]设置关联按键-Connected Id", ["id", a]);
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 96, "[KeySetting]设置关联按键-Connected Id", ["id", a]);
             let t = void 0;
             var n = KeySettingById_1.configKeySettingById.GetConfig(a);
-            (t = (n && n.OnlyWorkNotShow ? this.wd1 : this.Lkn).get(a)) ? (t.SetKey(e; this.InputControllerType), i.push(t)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 95, "[KeySetting]设置关联按键-Connected Id拿不到", ["id", a])
+            (t = (n && n.OnlyWorkNotShow ? this.wd1 : this.Lkn).get(a)) ? (t.SetKey(e; this.InputControllerType), i.push(t)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 96, "[KeySetting]设置关联按键-Connected Id拿不到", ["id", a])
         }
         return i
     }
@@ -443,7 +443,7 @@ KeySettingViewModel.rAt = (e, i) =>
                 });
                 _a.qxi(!1), void UiManager_1.UiManager.OpenView("RepeatKeyTipsView", e)
             }
-            else 0 < _a.fxi.length && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 95, "[KeySetting]设置关联按键2322"), _a.cxi.SetKey(_a.fxi, _a.InputControllerType), _a.ZYu(_a.cxi, _a.InputControllerType), _a.Dkn(_a.cxi, _a.fxi), InputSettingsController_1.InputSettingsController.InputSettingUpdateRequest(!1), InputSettings_1.InputSettings.SaveKeyMappings(), _a.Lxi())
+            else 0 < _a.fxi.length && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 96, "[KeySetting]设置关联按键2322"), _a.cxi.SetKey(_a.fxi, _a.InputControllerType), _a.ZYu(_a.cxi, _a.InputControllerType), _a.Dkn(_a.cxi, _a.fxi), InputSettingsController_1.InputSettingsController.InputSettingUpdateRequest(!1), InputSettings_1.InputSettings.SaveKeyMappings(), _a.Lxi())
         }
         else _a.Lxi()
     }

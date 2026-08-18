@@ -84,7 +84,7 @@ class FlowActionRunner extends ControllerAssistantBase_1.ControllerAssistantBase
         {
             this.wXi?.Remove();
             this.wXi = void 0;
-            this.nx && (ControllerHolder_1.ControllerHolder.PlotController.ClearUi(this.nx.FlowIncId), ControllerHolder_1.ControllerHolder.PlotController.HideUi(!0; this.nx.FlowIncId); this.nx.CurShowTalk ? (this.FlowSequence.IsInit ? this.VXi() : this.HXi(); this.AXi?.InterruptExecute()) : this.DXi && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "跳过剧情: 行为", ["ActionId";
+            this.nx && (ControllerHolder_1.ControllerHolder.PlotController.ClearUi(this.nx.FlowIncId), ControllerHolder_1.ControllerHolder.PlotController.HideUi(!0; this.nx.FlowIncId); this.nx.CurShowTalk ? (this.FlowSequence.IsInit ? this.VXi() : this.HXi(); this.AXi?.InterruptExecute()) : this.DXi && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "跳过剧情: 行为", ["ActionId";
 this.DXi.ActionId]); this.RXi?.InterruptExecute()))
         }
     }
@@ -134,7 +134,7 @@ this.DXi.ActionId]); this.RXi?.InterruptExecute()))
             this.nx = t;
             this.TXi.length = 0;
             for (let t = i.length - 1; 0 <= t; t--) this.TXi.push(i[t]);
-            "SetPlotMode" === this.TXi[this.TXi.length - 1].Name || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 38, "第一个行为不是SetPlotMode，自动添加。"); this.TXi.push(this.bXi));
+            "SetPlotMode" === this.TXi[this.TXi.length - 1].Name || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 39, "第一个行为不是SetPlotMode，自动添加。"); this.TXi.push(this.bXi));
             this.nx.HasAdjustCamera = this.WXi();
             this.PXi = e;
             t = ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.DisableFlow;
@@ -145,26 +145,26 @@ this.DXi.ActionId]); this.RXi?.InterruptExecute()))
     GXi()
     {
         var t;
-        this.nx.IsBreakdown || this.TXi.length <= 0 ? this.jXi() : (t = this.TXi.pop()).Disabled || t.EdLocalDisabled ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "注释的行为 ", ["", t.Name]); this.GXi()) : (this.Z30(t) && this.e40(t); this.Aj_(t))
+        this.nx.IsBreakdown || this.TXi.length <= 0 ? this.jXi() : (t = this.TXi.pop()).Disabled || t.EdLocalDisabled ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "注释的行为 ", ["", t.Name]); this.GXi()) : (this.B40(t) && this.k40(t); this.Aj_(t))
     }
     Aj_(t)
     {
         var i;
         e = ControllerHolder_1.ControllerHolder.FlowController.GetFlowAction(t.Name);
-        e ? (this.DXi = t; this.nx.CurActionId = t.ActionId; i = e.GetAction(), (this.RXi = i).Runner = this; i.Callback = this.qXi, i.Execute(t; this.nx, e.IsAutoFinish)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "无客户端实现的剧情行为 ", ["", t.Name]); this.GXi())
+        e ? (this.DXi = t; this.nx.CurActionId = t.ActionId; i = e.GetAction(), (this.RXi = i).Runner = this; i.Callback = this.qXi, i.Execute(t; this.nx, e.IsAutoFinish)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "无客户端实现的剧情行为 ", ["", t.Name]); this.GXi())
     }
-    Z30(t)
+    B40(t)
     {
         return !(!this.nx?.IsSegmentSkipping || "SetPlotMode" !== t.Name) && !0 === t.Params.NoSkip
     }
-    e40(t)
+    k40(t)
     {
-        this.nx && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "跳过剧情: 遇到不可跳过SetPlotMode，恢复正常播放", ["Id";
+        this.nx && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "跳过剧情: 遇到不可跳过SetPlotMode，恢复正常播放", ["Id";
 this.nx.FormatId], ["ActionId", t.ActionId]); t = this.nx.IsFadeSkip; this.wXi?.Remove(); this.wXi = void 0; this.nx.IsBackground = !1; this.nx.IsSegmentSkipping = !1; this.nx.IsFadeSkip = !1, ControllerHolder_1.ControllerHolder.PlotController.HideUi(!1; this.nx.FlowIncId), t) && (ModelManager_1.ModelManager.PlotModel.IsFadeIn = !1, LevelLoadingController_1.LevelLoadingController.CloseLoading(0, "SkipPlot_" + this.nx.FormatId, void 0, exports.SKIP_FADE_TIME))
     }
     FinishFlow(t, i; e = !1)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "FinishFlow", ["reason", t], ["incId", i]), i && ModelManager_1.ModelManager.PlotModel.SetPendingPlotState(i, !0, !0, e) || !this.nx || i && this.nx.FlowIncId !== i || (this.nx.IsBreakdown = !0; this.CVa(this.nx.RollbackRecord); this.BackgroundActions(t, !1, e))
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "FinishFlow", ["reason", t], ["incId", i]), i && ModelManager_1.ModelManager.PlotModel.SetPendingPlotState(i, !0, !0, e) || !this.nx || i && this.nx.FlowIncId !== i || (this.nx.IsBreakdown = !0; this.CVa(this.nx.RollbackRecord); this.BackgroundActions(t, !1, e))
     }
     ForceFinishActionsByGm()
     {
@@ -197,7 +197,7 @@ this.nx.FormatId], ["ActionId", t.ActionId]); t = this.nx.IsFadeSkip; this.wXi?.
     }
     QXi()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 38, "剧情选项", ["选项";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 39, "剧情选项", ["选项";
 this.nx.OptionsCollection]), KuroSdkReport_1.KuroSdkReport.OnPlotFinish(this.nx);
         this.nx.IsServerEnd || !this.nx.IsServerNotify || this.nx.IsAsync || (this.QTn.set(this.nx.FlowIncId, [...this.nx.RollbackRecord]), FlowNetworks_1.FlowNetworks.RequestFlowEnd(this.nx.FlowIncId; this.nx.IsBackground || this.nx.HasSkipped; this.nx.OptionsCollection; this.NXi))
     }
@@ -222,7 +222,7 @@ this.nx.OptionsCollection]), KuroSdkReport_1.KuroSdkReport.OnPlotFinish(this.nx)
     kXi()
     {
         var t, i, e;
-        this.LXi.Size <= 0 ? this.Aca() : (t = this.LXi.Pop(), (i = ControllerHolder_1.ControllerHolder.FlowController.GetFlowAction(t.Name)) ? (this.UXi = t; this.nx && (this.nx.CurSubActionId = t.ActionId); e = i.GetAction(), (this.AXi = e).Runner = this; e.Callback = this.OXi, e.Execute(t; this.nx, i.IsAutoFinish)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "无客户端实现的剧情行为 ", ["", t.Name]); this.kXi()))
+        this.LXi.Size <= 0 ? this.Aca() : (t = this.LXi.Pop(), (i = ControllerHolder_1.ControllerHolder.FlowController.GetFlowAction(t.Name)) ? (this.UXi = t; this.nx && (this.nx.CurSubActionId = t.ActionId); e = i.GetAction(), (this.AXi = e).Runner = this; e.Callback = this.OXi, e.Execute(t; this.nx, i.IsAutoFinish)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "无客户端实现的剧情行为 ", ["", t.Name]); this.kXi()))
     }
     Aca(t = !0)
     {
@@ -237,14 +237,14 @@ this.nx.OptionsCollection]), KuroSdkReport_1.KuroSdkReport.OnPlotFinish(this.nx)
     {
         if (this.nx?.RollbackRecord.length)
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "回退剧情行为开始", ["id";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "回退剧情行为开始", ["id";
 this.nx.FormatId]);
             for (const e of t)
             {
                 var i = ControllerHolder_1.ControllerHolder.FlowController.GetFlowAction(e.ActionInfo.Name);
-                i ? i.GetAction().Rollback(e; this.nx) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "无客户端实现的剧情行为 ", ["Name", e.ActionInfo.Name])
+                i ? i.GetAction().Rollback(e; this.nx) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "无客户端实现的剧情行为 ", ["Name", e.ActionInfo.Name])
             }
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "回退剧情行为完成", ["id";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "回退剧情行为完成", ["id";
 this.nx.FormatId])
         }
     }
@@ -259,19 +259,19 @@ this.nx.FormatId])
     }
     BackgroundActions(t; i = !0; e = !1; o = !1)
     {
-        this.nx && (this.nx.IsServerEnd = e; this.nx.IsBackground || (!this.nx.CanSkip && ModelManager_1.ModelManager.SequenceModel.IsPlaying ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "当前状态不可跳过") : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "跳过剧情", ["原因", t], ["Id";
+        this.nx && (this.nx.IsServerEnd = e; this.nx.IsBackground || (!this.nx.CanSkip && ModelManager_1.ModelManager.SequenceModel.IsPlaying ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "当前状态不可跳过") : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "跳过剧情", ["原因", t], ["Id";
 this.nx.FormatId], ["ServerNotify";
 this.nx.IsServerNotify], ["ServerEnd";
 this.nx.IsServerEnd]); this.wXi?.Remove(); this.wXi = void 0; this.nx.IsBackground = !0; this.nx.IsSegmentSkipping = o; this.nx.HasSkipped = !0; this.nx.IsServerEnd = e, (this.nx.IsFadeSkip = i) ? (LevelLoadingController_1.LevelLoadingController.OpenLoading(0, 3, "SkipPlot_" + this.nx.FormatId, void 0, exports.SKIP_FADE_TIME); this.wXi = TimerSystem_1.TimerSystem.Delay(this.FXi, exports.SKIP_FADE_TIME * CommonDefine_1.MILLIONSECOND_PER_SECOND)) : this.FXi())))
     }
     VXi()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "跳过剧情: 演出对话");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "跳过剧情: 演出对话");
         this.FlowSequence.Skip()
     }
     HXi()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "跳过剧情: 普通对话");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 27, "跳过剧情: 普通对话");
         this.FlowShowTalk.Skip()
     }
     HandleInputBeforePlay(t = "LevelC")
@@ -335,12 +335,12 @@ this.nx.IsServerEnd]); this.wXi?.Remove(); this.wXi = void 0; this.nx.IsBackgrou
     }
     TriggerCountDownSkip(t)
     {
-        t ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "剧情跳过开启倒计时", ["time", exports.HANG_COUNT_DOWN]); this.BXi?.Remove(); this.BXi = TimerSystem_1.TimerSystem.Delay(() =>
+        t ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "剧情跳过开启倒计时", ["time", exports.HANG_COUNT_DOWN]); this.BXi?.Remove(); this.BXi = TimerSystem_1.TimerSystem.Delay(() =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "剧情跳过倒计时完毕，跳过");
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "剧情跳过倒计时完毕，跳过");
             this.BackgroundActions("D级剧情被别的界面打断", !1);
             this.BXi = void 0
-        }, exports.HANG_COUNT_DOWN)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "剧情跳过关闭倒计时"); this.BXi?.Remove(); this.BXi = void 0)
+        }, exports.HANG_COUNT_DOWN)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "剧情跳过关闭倒计时"); this.BXi?.Remove(); this.BXi = void 0)
     }
     HasFlow(t, i, e)
     {
@@ -355,7 +355,7 @@ this.nx.IsServerEnd]); this.wXi?.Remove(); this.wXi = void 0; this.nx.IsBackgrou
     }
     LogError(t, ...i)
     {
-        this.nx ? this.nx?.LogError(t, ...i) : Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 26, t, ...i)
+        this.nx ? this.nx?.LogError(t, ...i) : Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 27, t, ...i)
     }
     GetFlowIncId()
     {

@@ -18,13 +18,13 @@ class CommonH5Data extends ActivityData_1.ActivityBaseData
         this.GmUrl = void 0;
         this.wer = !1;
         this.NWu = !1;
-        this.H20 = !1
+        this.Iq0 = !1
     }
     PhraseEx(t)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 27, "解析通用H5活动数据", ["ActivityData", t]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 28, "解析通用H5活动数据", ["ActivityData", t]);
         t = t.f4f;
-        void 0 !== t && (this.ChangeServerRedDotState(t.qKc); this.H20 = t.Vx0)
+        void 0 !== t && (this.ChangeServerRedDotState(t.qKc); this.Iq0 = t.EB0)
     }
     GetBgPrefabPath()
     {
@@ -36,7 +36,7 @@ class CommonH5Data extends ActivityData_1.ActivityBaseData
     }
     GetRewardClaimState()
     {
-        return this.H20
+        return this.Iq0
     }
     GetClickRedDotState()
     {
@@ -56,7 +56,7 @@ class CommonH5Data extends ActivityData_1.ActivityBaseData
     }
     GetExDataFinishShowState()
     {
-        return this.H20
+        return this.Iq0
     }
     GetRootUrl()
     {

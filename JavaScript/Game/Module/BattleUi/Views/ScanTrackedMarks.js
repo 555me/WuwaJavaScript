@@ -173,7 +173,7 @@ class ScanTrackedMarks extends UiPanelBase_1.UiPanelBase
     }
     ToClose()
     {
-        this.RootItem ? this.RootItem.bIsUIActive && (this.SPe.StopCurrentSequence(); this.SPe.PlayLevelSequenceByName("Close")) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 31, "[ScanTrackedMarks.ToClose] RootItem is null"); this.Destroy())
+        this.RootItem ? this.RootItem.bIsUIActive && (this.SPe.StopCurrentSequence(); this.SPe.PlayLevelSequenceByName("Close")) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 32, "[ScanTrackedMarks.ToClose] RootItem is null"); this.Destroy())
     }
     OnBeforeDestroy()
     {
@@ -182,7 +182,7 @@ class ScanTrackedMarks extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeShow()
     {
-        this.E$e && this.E$e.IsValid() || (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 31, "[ScanTrackedMarks.OnBeforeShow] TrackingActor is null"); this.Destroy())
+        this.E$e && this.E$e.IsValid() || (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 32, "[ScanTrackedMarks.OnBeforeShow] TrackingActor is null"); this.Destroy())
     }
 }
 exports.ScanTrackedMarks = ScanTrackedMarks;

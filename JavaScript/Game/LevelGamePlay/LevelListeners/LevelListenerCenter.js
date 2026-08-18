@@ -35,7 +35,7 @@ class LevelListenerCenter
     static Clear()
     {
         if (this.lqd)
-            for (const e of Array.from(this.lqd.keys())) Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 39, "检测到有监听器未取消监听, 保底取消", ["ListenerId", e], ["Listener";
+            for (const e of Array.from(this.lqd.keys())) Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 40, "检测到有监听器未取消监听, 保底取消", ["ListenerId", e], ["Listener";
 this.lqd.get(e)?.constructor.name]);
         this.UnListenTo(e);
         this.nqd = void 0;
@@ -77,12 +77,12 @@ this.lqd.get(e)?.constructor.name]);
     }
     static cqd(e, i)
     {
-        this.nqd && this.aqd ? this.nqd.has(e) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 39, "注册监听失败: 监听已注册过", ["ListenerType", e]) : (this.nqd.set(e, i); this.aqd.set(i.name, new i)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 39, "注册监听失败: 容器未初始化", ["ListenerType", e])
+        this.nqd && this.aqd ? this.nqd.has(e) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 40, "注册监听失败: 监听已注册过", ["ListenerType", e]) : (this.nqd.set(e, i); this.aqd.set(i.name, new i)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 40, "注册监听失败: 容器未初始化", ["ListenerType", e])
     }
     static dqd(e, i)
     {
-        this.nqd && this.sqd ? this.nqd.has(i) ? this.sqd.has(e) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 39, "关联条件与监听失败: 条件已关联过监听", ["ConditionType", e], ["ListenerType", i], ["ExistedListenerType";
-this.sqd.get(e)]) : this.sqd.set(e, i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 39, "关联条件与监听失败: 监听本身尚未注册", ["ConditionType", e], ["ListenerType", i]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 39, "关联条件与监听失败: 容器未初始化", ["ConditionType", e], ["ListenerType", i])
+        this.nqd && this.sqd ? this.nqd.has(i) ? this.sqd.has(e) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 40, "关联条件与监听失败: 条件已关联过监听", ["ConditionType", e], ["ListenerType", i], ["ExistedListenerType";
+this.sqd.get(e)]) : this.sqd.set(e, i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 40, "关联条件与监听失败: 监听本身尚未注册", ["ConditionType", e], ["ListenerType", i]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 40, "关联条件与监听失败: 容器未初始化", ["ConditionType", e], ["ListenerType", i])
     }
     static mqd(e)
     {
@@ -97,9 +97,9 @@ this.sqd.get(e)]) : this.sqd.set(e, i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn
                     for (; 0 < t.length && !e;) e = t.pop();
                 return e = e || new i
             }
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 39, "获取监听器失败: 找不到Constructor", ["ListenerType", e])
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 40, "获取监听器失败: 找不到Constructor", ["ListenerType", e])
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 39, "获取监听器失败: 容器未初始化", ["ListenerType", e])
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 40, "获取监听器失败: 容器未初始化", ["ListenerType", e])
     }
     static fqd(e)
     {
@@ -107,14 +107,14 @@ this.sqd.get(e)]) : this.sqd.set(e, i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn
         {
             var i = this.sqd?.get(e);
             if (void 0 !== i) return this.mqd(i);
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 39, "获取条件对应的监听器失败: 条件未注册监听器", ["ConditionType", e])
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 40, "获取条件对应的监听器失败: 条件未注册监听器", ["ConditionType", e])
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 39, "获取条件对应的监听器失败: 容器未初始化", ["ConditionType", e])
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 40, "获取条件对应的监听器失败: 容器未初始化", ["ConditionType", e])
     }
     static gqd(i)
     {
         if (i)
-            if (i.IsListening && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 39, "释放监听器时, 发现监听器尚未取消监听", ["Listener", i.constructor.name]), i.UnListen()); this.Cqd(i))
+            if (i.IsListening && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 40, "释放监听器时, 发现监听器尚未取消监听", ["Listener", i.constructor.name]), i.UnListen()); this.Cqd(i))
             {
                 if (this.hqd)
                 {
@@ -122,28 +122,28 @@ this.sqd.get(e)]) : this.sqd.set(e, i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn
                     e || (e = []; this.hqd.set(i.constructor.name, e)), e.push(i)
                 }
             }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 39, "清理监听器失败, 不回池", ["Listener", i.constructor.name]);
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 39, "释放监听器失败: 监听器不合法")
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 40, "清理监听器失败, 不回池", ["Listener", i.constructor.name]);
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 40, "释放监听器失败: 监听器不合法")
     }
     static Cqd(e)
     {
         var i;
-        return this.aqd ? (i = this.aqd.get(e.constructor.name)) ? LevelListenerUtils_1.LevelListenerUtils.ClearListener(e, i) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 39, "清理监听器失败: 找不到对应的监听器模板", ["Listener", e.constructor.name]), !1) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 39, "清理监听器失败: 容器未初始化", ["Listener", e.constructor.name]), !1)
+        return this.aqd ? (i = this.aqd.get(e.constructor.name)) ? LevelListenerUtils_1.LevelListenerUtils.ClearListener(e, i) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 40, "清理监听器失败: 找不到对应的监听器模板", ["Listener", e.constructor.name]), !1) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 40, "清理监听器失败: 容器未初始化", ["Listener", e.constructor.name]), !1)
     }
     static ListenTo(e, ...i)
     {
-        if (!this.lqd) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 39, "开始监听失败: 容器未初始化", ["ListenerType", e]), INVALID_LISTENER_ID;
+        if (!this.lqd) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 40, "开始监听失败: 容器未初始化", ["ListenerType", e]), INVALID_LISTENER_ID;
         var t = this.mqd(e);
-        if (!t) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 39, "开始监听失败: 获取监听器出错", ["ListenerType", e]), INVALID_LISTENER_ID;
+        if (!t) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 40, "开始监听失败: 获取监听器出错", ["ListenerType", e]), INVALID_LISTENER_ID;
         t.Listen(...i);
         e = ++this._qd;
         return this.lqd.set(e, t), e
     }
     static ListenToCondition(e, ...i)
     {
-        if (!this.lqd) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 39, "开始监听失败: 容器未初始化", ["ConditionType", e]), INVALID_LISTENER_ID;
+        if (!this.lqd) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 40, "开始监听失败: 容器未初始化", ["ConditionType", e]), INVALID_LISTENER_ID;
         var t = this.fqd(e);
-        if (!t) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 39, "开始监听失败: 获取监听器出错", ["ConditionType", e]), INVALID_LISTENER_ID;
+        if (!t) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 40, "开始监听失败: 获取监听器出错", ["ConditionType", e]), INVALID_LISTENER_ID;
         t.Listen(...i);
         e = ++this._qd;
         return this.lqd.set(e, t), e
@@ -151,7 +151,7 @@ this.sqd.get(e)]) : this.sqd.set(e, i) : Log_1.Log.CheckWarn() && Log_1.Log.Warn
     static UnListenTo(e)
     {
         var i = this.lqd?.get(e);
-        this.lqd?.delete(e), i ? (i.UnListen(); this.gqd(i)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 39, "取消监听失败: 获取监听器出错", ["ListenerId", e])
+        this.lqd?.delete(e), i ? (i.UnListen(); this.gqd(i)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelListener", 40, "取消监听失败: 获取监听器出错", ["ListenerId", e])
     }
 }(exports.LevelListenerCenter = LevelListenerCenter).nqd = void 0;
 LevelListenerCenter.sqd = void 0;

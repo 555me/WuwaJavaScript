@@ -44,7 +44,7 @@ class WheelTowerModel extends ModelBase_1.ModelBase
         this.bof = new Map;
         this.bXg = new Set;
         this.TmpSelectRoleId = 0;
-        this.iav = void 0
+        this.Ihv = void 0
     }
     OnInit()
     {
@@ -572,7 +572,7 @@ class WheelTowerModel extends ModelBase_1.ModelBase
             var e, r;
             i = s.EnhanceSkillDesc.get(t);
             n = s.EnhanceSkillDescParam.get(t);
-            void 0 !== i && void 0 !== n && ((e = a.find(e => e.SkillType === t)) ? ((r = new WheelTowerRoleEnhanceSkillItem_1.WheelTowerRoleEnhanceSkillData).SkillName = e.SkillName; r.SkillIcon = e.Icon; r.SkillDesc = this.hmf(i, n.ArrayString), h.push(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("WheelTower", 71, "角色技能信息不存在", ["roleId", o], ["skillType", t]))
+            void 0 !== i && void 0 !== n && ((e = a.find(e => e.SkillType === t)) ? ((r = new WheelTowerRoleEnhanceSkillItem_1.WheelTowerRoleEnhanceSkillData).SkillName = e.SkillName; r.SkillIcon = e.Icon; r.SkillDesc = this.hmf(i, n.ArrayString), h.push(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("WheelTower", 72, "角色技能信息不存在", ["roleId", o], ["skillType", t]))
         }), h
     }
     IsEnhanceRole(e)
@@ -613,8 +613,8 @@ class WheelTowerModel extends ModelBase_1.ModelBase
     get SpecialUpRoleMap()
     {
         var e;
-        return this.iav || (e = this.GetTowerConfig(); this.iav = new Map(e.SpecialUpRoleIds));
-        this.iav
+        return this.Ihv || (e = this.GetTowerConfig(); this.Ihv = new Map(e.SpecialUpRoleIds));
+        this.Ihv
     }
     GetSpecialUpRoleAddEnergy(e)
     {

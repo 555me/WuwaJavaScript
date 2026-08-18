@@ -83,8 +83,8 @@ this.Reason]); this.Bto(!1))
     Wvr(t; i = !0)
     {
         let s = void 0;
-        !(s = "PbDataId" === this.WaitType ? ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t) : ModelManager_1.ModelManager.CreatureModel.GetEntity(t)) && i ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 33, "WaitEntityTask期望监听的实体未创建或已死亡", ["EntityId", t], ["Reason";
-this.Reason]); this.Qvr.delete(t)) : s && (s.IsInit ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 33, "WaitEntityTask期望监听的实体已创建", ["EntityId", t], ["Reason";
+        !(s = "PbDataId" === this.WaitType ? ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(t) : ModelManager_1.ModelManager.CreatureModel.GetEntity(t)) && i ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 34, "WaitEntityTask期望监听的实体未创建或已死亡", ["EntityId", t], ["Reason";
+this.Reason]); this.Qvr.delete(t)) : s && (s.IsInit ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 34, "WaitEntityTask期望监听的实体已创建", ["EntityId", t], ["Reason";
 this.Reason]); this.Qvr.delete(t)) : (s.Priority < 101 && (s.Priority = 101), ControllerHolder_1.ControllerHolder.CharacterController.SortItem(s)))
     }
     Bto(t)

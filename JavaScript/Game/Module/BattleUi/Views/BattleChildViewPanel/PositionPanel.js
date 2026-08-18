@@ -62,7 +62,7 @@ class PositionPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         this.tMa = 0;
         this.Lac = new Date;
         this.Hwu = "";
-        this.gfv = !1;
+        this.tMv = !1;
         this.wQe = () =>
         {
             this.lhh();
@@ -80,7 +80,7 @@ class PositionPanel extends BattleChildViewPanel_1.BattleChildViewPanel
     }
     SetShowCameraRot(e)
     {
-        this.gfv = e
+        this.tMv = e
     }
     OnRegisterComponent()
     {
@@ -165,7 +165,7 @@ class PositionPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         c = ModelManager_1.ModelManager.BulletModel?.GetBulletEntityMap().size;
         i = (this.pk += i; this.pk > this.yet && (this.pk = 0; this.UpdateEffectState(); this.oMa()), []);
         l = (i.push(`Fps:${l} Pos: (${r},${o},${t})`), CameraController_1.CameraController.MainModel?.CameraRotator?.ToUeRotator());
-        if (l && this.gfv && i.push(` 
+        if (l && this.tMv && i.push(` 
 CameraRot: ` + l.ToString()), !this.ola && 0 < this.SH.size && i.push("  " + this.Zva), i.push(` 
 CTime:${s}${this.Hwu}
 STime:${a}

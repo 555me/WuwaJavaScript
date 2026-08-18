@@ -131,7 +131,7 @@ class TsCharacterDebugComponent extends UE.ActorComponent
     }
     ActivateDebugSpeed(t)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 39, "[Debug功能] 快速移动", ["功能激活", t]), t ? (this.BaseChar.CharacterMovement.SetWalkableFloorAngle(90); 0 === this.MaxFixSpeed && (this.MaxFixSpeed = 5e3)) : (this.BaseChar.CharacterMovement.SetWalkableFloorAngle(this.OriginWalkableAngle), 0 !== this.MaxFixSpeed && (this.MaxFixSpeed = 0))
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 40, "[Debug功能] 快速移动", ["功能激活", t]), t ? (this.BaseChar.CharacterMovement.SetWalkableFloorAngle(90); 0 === this.MaxFixSpeed && (this.MaxFixSpeed = 5e3)) : (this.BaseChar.CharacterMovement.SetWalkableFloorAngle(this.OriginWalkableAngle), 0 !== this.MaxFixSpeed && (this.MaxFixSpeed = 0))
     }
     DebugRising(t)
     {
@@ -145,7 +145,7 @@ class TsCharacterDebugComponent extends UE.ActorComponent
     }
     SetDebugRiseEnable(t)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 39, "[Debug功能] 飞行", ["功能激活", t]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 40, "[Debug功能] 飞行", ["功能激活", t]);
         this.DebugRiseModeOn !== t && (this.DebugRiseModeOn = t; this.SetComponentTickEnabled(t))
     }
     SaveDebugPatrolPoint(t)

@@ -97,7 +97,7 @@ let GongduolaPerformComponent = class GongduolaPerformComponent extends VehicleP
         this.OnEnterHitCollision = (t, i, e, s, h) =>
         {
             this.CalculateImpactStrengthAndDirection(i, e, h);
-            this.BeginCollisionPerform(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 50, "载具发生碰撞", ["HitComp", t?.GetName()], ["OtherActor", i?.GetName()], ["OtherComp", e?.GetName()], ["ImpactNormal", h.ImpactNormal], ["CollisionStrength";
+            this.BeginCollisionPerform(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 51, "载具发生碰撞", ["HitComp", t?.GetName()], ["OtherActor", i?.GetName()], ["OtherComp", e?.GetName()], ["ImpactNormal", h.ImpactNormal], ["CollisionStrength";
 this.CollisionStrength], ["CollisionDirection";
 this.CollisionDirection])
         };
@@ -107,7 +107,7 @@ this.CollisionDirection])
         };
         this.OnWaterfallMontageEnd = (t, i) =>
         {
-            t !== this.GetWatefallMontage() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "攀瀑被外部打断，触发保底"); this.EndWaterfallMove())
+            t !== this.GetWatefallMontage() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 51, "攀瀑被外部打断，触发保底"); this.EndWaterfallMove())
         };
         this.OnRemoveEntity = (t, i) =>
         {
@@ -156,14 +156,14 @@ this.CollisionDirection])
     EnterConditionCheck(t, i; e = !0)
     {
         var s = t.GetComponent(0);
-        return !(!super.EnterConditionCheck(t, i, e) || this.IsWaterfallMove && (e && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[EnterConditionCheck] 攀瀑期间无法主动进入载具", ["P_PbDataId", s?.GetPbDataId()], ["V_PbDataId";
+        return !(!super.EnterConditionCheck(t, i, e) || this.IsWaterfallMove && (e && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 51, "[EnterConditionCheck] 攀瀑期间无法主动进入载具", ["P_PbDataId", s?.GetPbDataId()], ["V_PbDataId";
 this.CreatureData?.GetPbDataId()], ["Seat", i]), 1))
     }
     LeaveConditionCheck(t; i = !0)
     {
         var e = t.GetComponent(0);
-        return !(!super.LeaveConditionCheck(t, i) || (this.TagComp?.HasTag(653152204) ? (i && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[LeaveConditionCheck] 冲刺开始动作期间无法触发离开", ["P_PbDataId", e?.GetPbDataId()], ["V_PbDataId";
-this.CreatureData?.GetPbDataId()]), 1) : this.IsWaterfallMove && (i && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "[LeaveConditionCheck] 攀瀑期间无法主动离开", ["P_PbDataId", e?.GetPbDataId()], ["V_PbDataId";
+        return !(!super.LeaveConditionCheck(t, i) || (this.TagComp?.HasTag(653152204) ? (i && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 51, "[LeaveConditionCheck] 冲刺开始动作期间无法触发离开", ["P_PbDataId", e?.GetPbDataId()], ["V_PbDataId";
+this.CreatureData?.GetPbDataId()]), 1) : this.IsWaterfallMove && (i && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 51, "[LeaveConditionCheck] 攀瀑期间无法主动离开", ["P_PbDataId", e?.GetPbDataId()], ["V_PbDataId";
 this.CreatureData?.GetPbDataId()]), 1)))
     }
     CheckIfCanLeave()
@@ -278,7 +278,7 @@ this.CreatureData?.GetPbDataId()]), 1)))
         this.TmpVector1.DeepCopy(this.ActorComp.ActorForwardProxy);
         this.TmpVector1.MultiplyEqual(Math.max(t.SprintExceedLimitSpeed, t.SprintMaxSpeed));
         this.MoveComp.SetForceSpeed(this.TmpVector1);
-        this.ActorComp.Actor.VehicleMovementComponent?.IgnoreMoveFriction(t.SprintExceedLimitDuration * MathUtils_1.MathUtils.MillisecondToSecond), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVehicleSkillUsableCountChanged, 0; this.SprintUsableCount), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 50, "载具冲刺开始", ["PbDataId";
+        this.ActorComp.Actor.VehicleMovementComponent?.IgnoreMoveFriction(t.SprintExceedLimitDuration * MathUtils_1.MathUtils.MillisecondToSecond), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVehicleSkillUsableCountChanged, 0; this.SprintUsableCount), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 51, "载具冲刺开始", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["EclapseTime";
 this.SprintEclapseTime], ["Duration";
 this.SprintDuration], ["RemainCount";
@@ -286,7 +286,7 @@ this.SprintUsableCount])
     }
     EndSprint()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 50, "载具冲刺结束", ["PbDataId";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 51, "载具冲刺结束", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["EclapseTime";
 this.SprintEclapseTime], ["Duration";
 this.SprintDuration], ["RemainCount";
@@ -312,7 +312,7 @@ this.SprintUsableCount]);
                 let t = 0;
                 i = e;
                 for (; t < this.SprintCdArray.length && 0 < i && (this.SprintCdArray[t] += i, !(this.SprintCdArray[t] < this.SprintCd));) i -= this.SprintCd - this.SprintCdArray[t], t++;
-                0 < t && (this.SprintCdArray.splice(0, t); this.SprintUsableCount += t; this.SprintUsableCount = MathUtils_1.MathUtils.Clamp(this.SprintUsableCount, 0, s.SprintMaxUsableCount), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 50, "载具冲刺恢复", ["PbDataId";
+                0 < t && (this.SprintCdArray.splice(0, t); this.SprintUsableCount += t; this.SprintUsableCount = MathUtils_1.MathUtils.Clamp(this.SprintUsableCount, 0, s.SprintMaxUsableCount), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 51, "载具冲刺恢复", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["CurSprintCount";
 this.SprintUsableCount]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnVehicleSkillUsableCountChanged, 0; this.SprintUsableCount))
             }
@@ -351,7 +351,7 @@ this.SprintCd * TimeUtil_1.TimeUtil.Millisecond] : [0, 0]
         this.ActorComp.Actor.VehicleMovementComponent.ForbidGravityDirectMove = !0;
         this.ActorComp.Actor.VehicleMovementComponent.bSafetyDepthCheck = !1;
         this.ActorComp.SetCollisionEnable(!1, "贡多拉攀瀑开始");
-        this.WaterfallUiDisableHandle = BattleUiControl_1.BattleUiControl.SetBattleViewInvisible(), InputDistributeController_1.InputDistributeController.RefreshInputTag(), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnWaterfallMoveBegin), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "贡多拉攀瀑开始", ["PbDataId";
+        this.WaterfallUiDisableHandle = BattleUiControl_1.BattleUiControl.SetBattleViewInvisible(), InputDistributeController_1.InputDistributeController.RefreshInputTag(), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnWaterfallMoveBegin), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 51, "贡多拉攀瀑开始", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["SplineId", t.SplineId], ["IsMoveDown";
 this.IsWaterfallMoveDown], ["Direct", t.Direct])
     }
@@ -361,7 +361,7 @@ this.IsWaterfallMoveDown], ["Direct", t.Direct])
         this.IsWaterfallMove && (this.TagComp?.RemoveTag(-360496329); this.TagComp?.AddTag(-1801973972); t = this.IsWaterfallDynamicGravity ? this.WaterfallGravity : this.ActorComp?.ActorGravityDirectProxy; this.Entity.GetComponent(255)?.SetGravityDirectForVehicle(0, t), t.UnaryNegation(this.TmpVector1), MathUtils_1.MathUtils.LookRotationUpFirst(this.WaterfallDirect; this.TmpVector1; this.TmpRotator); this.ActorComp.SetActorRotation(this.TmpRotator.ToUeRotator(), "攀瀑三阶段设置旋转", !1); this.MoveComp.SetForceSpeed(Vector_1.Vector.ZeroVector); this.AnimComp.ConsumeRootMotion(); this.AnimComp.PlayFromEnd(this.GetWatefallMontage()); this.AnimComp.StartForceDisableAnimOptimization(3, !1), TimerSystem_1.TimerSystem.Next(() =>
         {
             this.WaterfallHideVehicleAndPassenger(!1, "贡多拉攀瀑出水")
-        }), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Vehicle", 50, "贡多拉攀瀑进入三阶段", ["PbDataId";
+        }), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Vehicle", 51, "贡多拉攀瀑进入三阶段", ["PbDataId";
 this.ActorComp.CreatureData.GetPbDataId()], ["SplineId";
 this.WaterfallSplineId], ["Passengers";
 this.PassengerInfoMap], ["Direct";
@@ -369,7 +369,7 @@ this.WaterfallDirect])
     }
     EndWaterfallMove()
     {
-        this.IsWaterfallMove && (EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnWaterfallMoveEnd), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 50, "贡多拉攀瀑结束", ["PbDataId";
+        this.IsWaterfallMove && (EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnWaterfallMoveEnd), Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 51, "贡多拉攀瀑结束", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["SplineId";
 this.WaterfallSplineId], ["IsMoveDown";
 this.IsWaterfallMoveDown], ["Direct";
@@ -398,15 +398,15 @@ this.WaterfallDirect]); this.IsWaterfallMove = !1; this.IsWaterfallMoveDown = !1
     {
         ResourceSystem_1.ResourceSystem.LoadAsync(UP_WATERMOVE_MONTAGE_PATH, UE.AnimMontage; t =>
         {
-            t?.IsValid() ? this.UpWaterfallMontage = t : Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "加载向上攀瀑Montage失败", ["PbDataId";
+            t?.IsValid() ? this.UpWaterfallMontage = t : Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 51, "加载向上攀瀑Montage失败", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["Path", UP_WATERMOVE_MONTAGE_PATH])
         }), ResourceSystem_1.ResourceSystem.LoadAsync(DOWN_WATERMOVE_MONTAGE_PATH, UE.AnimMontage; t =>
         {
-            t?.IsValid() ? this.DownWaterfallMontage = t : Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "加载向下攀瀑Montage失败", ["PbDataId";
+            t?.IsValid() ? this.DownWaterfallMontage = t : Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 51, "加载向下攀瀑Montage失败", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["Path", DOWN_WATERMOVE_MONTAGE_PATH])
         }), ResourceSystem_1.ResourceSystem.LoadAsync(DYNAMIC_GRAVITY_WATERMOVE_MONTAGE_PATH, UE.AnimMontage; t =>
         {
-            t?.IsValid() ? this.DynamicGravityWaterfallMontage = t : Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "加载异重力攀瀑Montage失败", ["PbDataId";
+            t?.IsValid() ? this.DynamicGravityWaterfallMontage = t : Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 51, "加载异重力攀瀑Montage失败", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["Path", DYNAMIC_GRAVITY_WATERMOVE_MONTAGE_PATH])
         })
     }
@@ -494,7 +494,7 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["Path", DYNAMIC_GRAVITY_WATERMOVE_
 this.ActorComp.CreatureData.GetCreatureDataId()], ["PbDataId";
 this.ActorComp.CreatureData.GetPbDataId()], ["K2_GetActorLocation";
 this.ActorComp.Actor.D_K2_GetActorLocation()], ["ActorLocationProxy", h], ["InitLocation";
-this.ActorComp.CreatureData.GetInitLocation()], ["射线开始位置", i], ["射线结束位置", r], ["Context", e]); this.GetBuoyancyBalancePosition(this.TmpVector4; this.TmpVector1); this.ActorComp.SetActorLocation(this.TmpVector1.ToUeVector(), e, !1), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Vehicle", 50, "[GongduolaPerformComp.FixBornLocation] 贡多拉水面修正:后", ["CreatureDataId";
+this.ActorComp.CreatureData.GetInitLocation()], ["射线开始位置", i], ["射线结束位置", r], ["Context", e]); this.GetBuoyancyBalancePosition(this.TmpVector4; this.TmpVector1); this.ActorComp.SetActorLocation(this.TmpVector1.ToUeVector(), e, !1), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Vehicle", 51, "[GongduolaPerformComp.FixBornLocation] 贡多拉水面修正:后", ["CreatureDataId";
 this.ActorComp.CreatureData.GetCreatureDataId()], ["PbDataId";
 this.ActorComp.CreatureData.GetPbDataId()], ["K2_GetActorLocation";
 this.ActorComp.Actor.D_K2_GetActorLocation()], ["Context", e])

@@ -3,12 +3,12 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-Log_1 = require("../../Core/Common/Log");
+const Log_1 = require("../../Core/Common/Log");
 StringUtils_1 = require("../../Core/Utils/StringUtils");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 ControllerHolder_1 = require("../Manager/ControllerHolder");
 ModelManager_1 = require("../Manager/ModelManager");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
 class TsAnimNotifyStateQtaParam
 {
     constructor(t)
@@ -21,7 +21,7 @@ class TsAnimNotifyStateQtaParam
         return t + "_" + e
     }
 }
-class TsAnimNotifyStateQta extends UE.KuroAnimNotifyState
+class TsAnimNotifyStateQta extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -36,10 +36,12 @@ class TsAnimNotifyStateQta extends UE.KuroAnimNotifyState
         this.ANS结束时停止Qta = !0
     }
     Constructor()
-    {}
+    {
+        super.Constructor()
+    }
     K2_NotifyBegin(t, e, r)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "AnsQta:触发", ["";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "AnsQta:触发", ["";
 this.QtaId], ["i";
 this.exportIndex]);
         t = t.GetOwner();
@@ -51,7 +53,7 @@ this.exportIndex]);
             if (!t?.Valid) return !1;
             if (!t.IsAutonomousProxy) return !1
         }
-        return !(this.存在Tag时才触发 && this.存在Tag时才触发.TagName !== StringUtils_1.NONE_STRING && !i?.GetComponent(222)?.HasTag(this.存在Tag时才触发.TagId) || (!(t = i?.GetComponent(44))?.Valid || t?.IsSkillMontageInvalid(e.GetName()) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "AnsQta:触发:技能已无效", ["";
+        return !(this.存在Tag时才触发 && this.存在Tag时才触发.TagName !== StringUtils_1.NONE_STRING && !i?.GetComponent(222)?.HasTag(this.存在Tag时才触发.TagId) || (!(t = i?.GetComponent(44))?.Valid || t?.IsSkillMontageInvalid(e.GetName()) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "AnsQta:触发:技能已无效", ["";
 this.QtaId], ["i";
 this.exportIndex], ["";
 e.GetName()]), 1) : (t = ModelManager_1.ModelManager.CharacterModel?.GetHandleByEntity(i); i = i?.GetComponent(227)?.CreateAnimNotifyContent(e.GetName(); this.exportIndex), t && i && (this.开始时直接结束其它Qta && ControllerHolder_1.ControllerHolder.QtaController.StopCurrentQta(); e = ControllerHolder_1.ControllerHolder.QtaController.StartQta(this.QtaId, void 0, 2,
@@ -62,7 +64,7 @@ e.GetName()]), 1) : (t = ModelManager_1.ModelManager.CharacterModel?.GetHandleBy
     }
     K2_NotifyEnd(t, e)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "AnsQta:结束", ["";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "AnsQta:结束", ["";
 this.QtaId], ["i";
 this.exportIndex]);
         t = t.GetOwner();
@@ -77,7 +79,7 @@ this.exportIndex]);
             if (0 < r)
             {
                 i = (t?.GetComponent(44))?.IsSkillMontageInvalid(e.GetName());
-                if (ControllerHolder_1.ControllerHolder.QtaController.GetCurrentQtaHandleId() !== r) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "AnsQta:结束:正在运行其它Qta", ["self", r]), !1;
+                if (ControllerHolder_1.ControllerHolder.QtaController.GetCurrentQtaHandleId() !== r) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "AnsQta:结束:正在运行其它Qta", ["self", r]), !1;
                 if (this.技能被打断时不结算 && i) return ControllerHolder_1.ControllerHolder.QtaController.StopQta(r, !0), !0;
                 if (this.ANS结束时再结算Qta)
                 {

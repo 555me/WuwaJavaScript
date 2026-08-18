@@ -32,7 +32,7 @@ class PinballActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase
         {
             this.QBp(e) && this.RefreshView()
         };
-        this.v3p = e =>
+        this.E3p = e =>
         {
             0 !== e && !this.QBp(e) || this.BNe()
         };
@@ -68,11 +68,11 @@ class PinballActivitySubView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.PWa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestStateChange; this.DSe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestRedDotStateChange; this.v3p)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.PWa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestStateChange; this.DSe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnQuestRedDotStateChange; this.E3p)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.PWa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestStateChange; this.DSe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestRedDotStateChange; this.v3p)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.PWa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestStateChange; this.DSe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnQuestRedDotStateChange; this.E3p)
     }
     QBp(e)
     {

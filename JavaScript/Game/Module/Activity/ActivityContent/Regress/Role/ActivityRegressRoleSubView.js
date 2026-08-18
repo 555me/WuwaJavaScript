@@ -36,7 +36,7 @@ class ActivityRegressRoleSubView extends ActivityRegressMainSubViewBase_1.Activi
             var i, t;
             e = this.Gda[e].Config;
             s = (this.ima.RefreshData(e), ModelManager_1.ModelManager.GachaModel.GetGachaInfo(e.GachaId));
-            void 0 === s ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityRecall", 63, "回流活动->ActivityRecallRoleSubView.TabCallBack 不存在该抽卡数据", ["GachaId: ", e.GachaId]) : void 0 === (i = 0 < (t = s.UsePoolId) ? s.GetPoolInfo(t) : s.GetFirstValidPool()) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityRecall", 63, "[回流活动]ActivityRecallRoleSubView->TabCallBack 不存在该卡池数据", ["GachaId: ", e.GachaId], ["usePoolId: ", t]) : (this.YQl(s, i); this.Lo = e; t = ModelManager_1.ModelManager.ActivityRegressModel.GetGachaRoleId(e.GachaId); this.tma.Update(t); this.SequencePlayer.PlaySequence("Start"))
+            void 0 === s ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityRecall", 64, "回流活动->ActivityRecallRoleSubView.TabCallBack 不存在该抽卡数据", ["GachaId: ", e.GachaId]) : void 0 === (i = 0 < (t = s.UsePoolId) ? s.GetPoolInfo(t) : s.GetFirstValidPool()) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityRecall", 64, "[回流活动]ActivityRecallRoleSubView->TabCallBack 不存在该卡池数据", ["GachaId: ", e.GachaId], ["usePoolId: ", t]) : (this.YQl(s, i); this.Lo = e; t = ModelManager_1.ModelManager.ActivityRegressModel.GetGachaRoleId(e.GachaId); this.tma.Update(t); this.SequencePlayer.PlaySequence("Start"))
         };
         this.rma = () =>
         {

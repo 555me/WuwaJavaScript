@@ -54,7 +54,7 @@ class SpecialSkillXigelika extends SpecialSkillBase_1.SpecialSkillBase
     AddBean(i)
     {
         var t;
-        return this.OBC ? 0 : i !== BEAN_A && i !== BEAN_B ? (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 35, "[SpecialSkillXigelika]印记名字错误", ["Name", i]), 0) : (t = this.kBC.Size; this.GBC(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 35, "[SpecialSkillXigelika]普通加印记", ["印记", i]); this.Xte?.HasTag(1840708227) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 35, "[SpecialSkillXigelika]复读加印记", ["印记", i]); this.GBC(i); this.m1t?.RemoveBuff(FUDU_BUFF, -1, "Xigelika复读消耗")) : this.Xte?.HasTag(541004825) && (i = i === BEAN_A ? BEAN_B : BEAN_A, Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 35, "[SpecialSkillXigelika]速读加印记", ["印记", i]); this.GBC(i); this.m1t?.RemoveBuff(SUDU_BUFF, -1, "Xigelika速读消耗")); this.FBC(); this.kBC.Size - t)
+        return this.OBC ? 0 : i !== BEAN_A && i !== BEAN_B ? (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 36, "[SpecialSkillXigelika]印记名字错误", ["Name", i]), 0) : (t = this.kBC.Size; this.GBC(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 36, "[SpecialSkillXigelika]普通加印记", ["印记", i]); this.Xte?.HasTag(1840708227) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 36, "[SpecialSkillXigelika]复读加印记", ["印记", i]); this.GBC(i); this.m1t?.RemoveBuff(FUDU_BUFF, -1, "Xigelika复读消耗")) : this.Xte?.HasTag(541004825) && (i = i === BEAN_A ? BEAN_B : BEAN_A, Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 36, "[SpecialSkillXigelika]速读加印记", ["印记", i]); this.GBC(i); this.m1t?.RemoveBuff(SUDU_BUFF, -1, "Xigelika速读消耗")); this.FBC(); this.kBC.Size - t)
     }
     GBC(i)
     {
@@ -64,11 +64,11 @@ class SpecialSkillXigelika extends SpecialSkillBase_1.SpecialSkillBase
     GetBeanResultant()
     {
         let i = 0;
-        return i = this.Xte?.HasAllTag([locTagA[0], locTagA[1]]) || this.Xte?.HasAllTag([locTagA[2], locTagA[3]]) ? AA : this.Xte?.HasAllTag([locTagB[0], locTagB[1]]) || this.Xte?.HasAllTag([locTagB[2], locTagB[3]]) ? BB : AB, Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 35, "[SpecialSkillXigelika]印记组合结果", ["结果", i]), i
+        return i = this.Xte?.HasAllTag([locTagA[0], locTagA[1]]) || this.Xte?.HasAllTag([locTagA[2], locTagA[3]]) ? AA : this.Xte?.HasAllTag([locTagB[0], locTagB[1]]) || this.Xte?.HasAllTag([locTagB[2], locTagB[3]]) ? BB : AB, Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 36, "[SpecialSkillXigelika]印记组合结果", ["结果", i]), i
     }
     ConsumeBean()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 35, "[SpecialSkillXigelika]消耗印记");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 36, "[SpecialSkillXigelika]消耗印记");
         for (const i of locTagA) this.Xte?.HasTag(i) && this.Xte?.RemoveTag(i);
         for (const s of locTagB) this.Xte?.HasTag(s) && this.Xte?.RemoveTag(s);
         var t = this.qBC ? QUEUE_MAX_LENGTH : 0;
@@ -95,7 +95,7 @@ class SpecialSkillXigelika extends SpecialSkillBase_1.SpecialSkillBase
     }
     ResetBean()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 35, "[SpecialSkillXigelika]重置印记");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 36, "[SpecialSkillXigelika]重置印记");
         for (const i of locTagA) this.Xte?.HasTag(i) && this.Xte?.RemoveTag(i);
         for (const t of locTagB) this.Xte?.HasTag(t) && this.Xte?.RemoveTag(t);
         for (const e of locUsedTagA) this.Xte?.HasTag(e) && this.Xte?.RemoveTag(e);

@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule",
 });
 const UE = require("ue");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
-class TsAnimNotifyStatePosition extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStatePosition extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -15,7 +16,9 @@ class TsAnimNotifyStatePosition extends UE.KuroAnimNotifyState
         this.是否持续朝向目标 = !1
     }
     Constructor()
-    {}
+    {
+        super.Constructor()
+    }
     K2_NotifyBegin(t, e, s)
     {
         var r = t.GetOwner();

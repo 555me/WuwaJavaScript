@@ -49,7 +49,7 @@ class RenderModuleModel extends ModelBase_1.ModelBase
         this.Ixd = !1;
         this.imc = e =>
         {
-            !e && this.Ixd && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Render", 36, "退出真时停时仍然开启CharRenderShell的强制Tick"); this.DisableForceTickCharRenderShell("RenderModuleModel OnSetGamePaused"))
+            !e && this.Ixd && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Render", 37, "退出真时停时仍然开启CharRenderShell的强制Tick"); this.DisableForceTickCharRenderShell("RenderModuleModel OnSetGamePaused"))
         };
         this.nye = () =>
         {
@@ -73,7 +73,7 @@ class RenderModuleModel extends ModelBase_1.ModelBase
         this.cKl = !1;
         this.Yyn = e =>
         {
-            e && !this.cKl && (UE.KuroRenderingRuntimeBPPluginBPLibrary.SetDisableEffectPostProcessVolume(GlobalData_1.GlobalData.World, !0, 4); this.cKl = !0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Render", 25, "进入大招禁用特效后处理"), !e && this.cKl && (UE.KuroRenderingRuntimeBPPluginBPLibrary.SetDisableEffectPostProcessVolume(GlobalData_1.GlobalData.World, !1, 1); this.cKl = !1, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Render", 25, "退出大招启用特效后处理"), e || TimerSystem_1.TimerSystem.Next(() =>
+            e && !this.cKl && (UE.KuroRenderingRuntimeBPPluginBPLibrary.SetDisableEffectPostProcessVolume(GlobalData_1.GlobalData.World, !0, 4); this.cKl = !0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Render", 26, "进入大招禁用特效后处理"), !e && this.cKl && (UE.KuroRenderingRuntimeBPPluginBPLibrary.SetDisableEffectPostProcessVolume(GlobalData_1.GlobalData.World, !1, 1); this.cKl = !1, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Render", 26, "退出大招启用特效后处理"), e || TimerSystem_1.TimerSystem.Next(() =>
             {
                 Global_1.Global.BaseCharacter?.CharRenderingComponent?.RefreshMaterialController()
             });
@@ -82,7 +82,7 @@ class RenderModuleModel extends ModelBase_1.ModelBase
         };
         this.BPr = (e, t) =>
         {
-            t !== CameraModel_1.MAIN_CAMERA || (!e && this.cKl && (UE.KuroRenderingRuntimeBPPluginBPLibrary.SetDisableEffectPostProcessVolume(GlobalData_1.GlobalData.World, !1, 1); this.cKl = !1, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Render", 25, "退出镜头启用特效后处理"), e) || TimerSystem_1.TimerSystem.Next(() =>
+            t !== CameraModel_1.MAIN_CAMERA || (!e && this.cKl && (UE.KuroRenderingRuntimeBPPluginBPLibrary.SetDisableEffectPostProcessVolume(GlobalData_1.GlobalData.World, !1, 1); this.cKl = !1, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Render", 26, "退出镜头启用特效后处理"), e) || TimerSystem_1.TimerSystem.Next(() =>
             {
                 Global_1.Global.BaseCharacter?.CharRenderingComponent?.RefreshMaterialController()
             })
@@ -198,12 +198,12 @@ class RenderModuleModel extends ModelBase_1.ModelBase
     }
     DisableForceTickCharRenderShell(e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 36, "关闭CharRenderShell的强制Tick", ["Reason", e]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 37, "关闭CharRenderShell的强制Tick", ["Reason", e]);
         this.Ixd = !1
     }
     EnableForceTickCharRenderShell(e)
     {
-        TickSystem_1.TickSystem.IsPaused ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 36, "开启CharRenderShell的强制Tick", ["Reason", e]); this.Ixd = !0) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 36, "只有真时停环境下才能开启CharRenderShell的强制Tick", ["Reason", e])
+        TickSystem_1.TickSystem.IsPaused ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 37, "开启CharRenderShell的强制Tick", ["Reason", e]); this.Ixd = !0) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Render", 37, "只有真时停环境下才能开启CharRenderShell的强制Tick", ["Reason", e])
     }
     Tick(r)
     {
@@ -217,7 +217,7 @@ class RenderModuleModel extends ModelBase_1.ModelBase
             }
             catch (e)
             {
-                e instanceof Error && Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Render", 25, "TickableObject Tick执行异常", e, ["error", e.message])
+                e instanceof Error && Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Render", 26, "TickableObject Tick执行异常", e, ["error", e.message])
             }
         }), RenderModuleConfig_1.RenderStats.StatRenderModuleModelTickTickable?.Stop(), !CharRenderShell_1.CharRenderShell.CharRenderShellGameBudgetOptimize || Info_1.Info.IsInEditorTick() || this.Ixd ? (RenderModuleConfig_1.RenderStats.StatRenderModuleModelTickRenderShell?.Start(); this.V1r.forEach(e =>
         {
@@ -227,7 +227,7 @@ class RenderModuleModel extends ModelBase_1.ModelBase
             }
             catch (e)
             {
-                e instanceof Error && Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Render", 25, "RenderShell Tick执行异常", e, ["error", e.message])
+                e instanceof Error && Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Render", 26, "RenderShell Tick执行异常", e, ["error", e.message])
             }
         }), RenderModuleConfig_1.RenderStats.StatRenderModuleModelTickRenderShell?.Stop()) : Info_1.Info.IsGameRunning() && (GlobalData_1.GlobalData.IsUiSceneOpen || GlobalData_1.GlobalData.IsUiSceneLoading || CameraController_1.CameraController.IsSequenceCameraInCinematic() || ModelManager_1.ModelManager.PlotModel?.IsInPlot) && (RenderModuleConfig_1.RenderStats.StatRenderModuleModelTickRenderShell?.Start(); this.V1r.forEach(e =>
         {
@@ -237,7 +237,7 @@ class RenderModuleModel extends ModelBase_1.ModelBase
             }
             catch (e)
             {
-                e instanceof Error && Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Render", 25, "RenderShell Tick执行异常", e, ["error", e.message])
+                e instanceof Error && Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Render", 26, "RenderShell Tick执行异常", e, ["error", e.message])
             }
         }), RenderModuleConfig_1.RenderStats.StatRenderModuleModelTickRenderShell?.Stop()), TickSystem_1.TickSystem.IsPaused || this.H1r.forEach(t =>
         {
@@ -248,7 +248,7 @@ class RenderModuleModel extends ModelBase_1.ModelBase
             }
             catch (e)
             {
-                e instanceof Error && Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Render", 25, "WuYinQuBattleActor 执行异常", e, ["error", e.message], ["object";
+                e instanceof Error && Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Render", 26, "WuYinQuBattleActor 执行异常", e, ["error", e.message], ["object";
 t.GetName()])
             }
         });
@@ -258,7 +258,7 @@ t.GetName()])
         }
         catch (e)
         {
-            e instanceof Error && Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Render", 25, "RenderDataManager Tick执行异常", e, ["error", e.message])
+            e instanceof Error && Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Render", 26, "RenderDataManager Tick执行异常", e, ["error", e.message])
         }
         try
         {
@@ -266,7 +266,7 @@ t.GetName()])
         }
         catch (e)
         {
-            e instanceof Error && Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Render", 25, "SceneInteractionManager Tick执行异常", e, ["error", e.message])
+            e instanceof Error && Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Render", 26, "SceneInteractionManager Tick执行异常", e, ["error", e.message])
         }
         try
         {
@@ -274,7 +274,7 @@ t.GetName()])
         }
         catch (e)
         {
-            e instanceof Error && Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Render", 25, "ItemMaterialManager Tick执行异常", e, ["error", e.message])
+            e instanceof Error && Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Render", 26, "ItemMaterialManager Tick执行异常", e, ["error", e.message])
         }
         try
         {
@@ -282,7 +282,7 @@ t.GetName()])
         }
         catch (e)
         {
-            e instanceof Error && Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Render", 25, "DebugDrawManager Tick执行异常", e, ["error", e.message])
+            e instanceof Error && Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Render", 26, "DebugDrawManager Tick执行异常", e, ["error", e.message])
         }
         try
         {
@@ -290,7 +290,7 @@ t.GetName()])
         }
         catch (e)
         {
-            e instanceof Error && Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Render", 25, "MpcForGameplay设置异常", e, ["error", e.message])
+            e instanceof Error && Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Render", 26, "MpcForGameplay设置异常", e, ["error", e.message])
         }
     }
     OnInit()
@@ -356,7 +356,7 @@ t.GetName()])
     }
     AddDependenciesNotMatchDataLayer(e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 39, "DependenciesNotMatchDataLayerSet添加DataLayer", ["path", e]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 40, "DependenciesNotMatchDataLayerSet添加DataLayer", ["path", e]);
         this.Bfg.add(e)
     }
     IsDependenciesNotMatchDataLayer(e)
@@ -365,7 +365,7 @@ t.GetName()])
     }
     RemoveDependenciesNotMatchDataLayer(e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 39, "DependenciesNotMatchDataLayerSet移除DataLayer", ["path", e]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 40, "DependenciesNotMatchDataLayerSet移除DataLayer", ["path", e]);
         this.Bfg.delete(e)
     }
     FlushTempDependenciesNotMatchDataLayers()

@@ -325,7 +325,7 @@ class WorldMapQuickNavigatePanel extends WorldMapSecondaryUi_1.WorldMapSecondary
     {
         var t;
         i = e.TrackTarget;
-        "number" != typeof i ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 69, "UpdateTrackTaskArea", ["EntityId", i], ["MapId", e.MapId], ["MarkType", e.MarkType], ["MarkId", e.MarkId]) : (t = ConfigManager_1.ConfigManager.MapConfig.GetEntityConfigByMapIdAndEntityId(e.MapId, i)?.AreaId, Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 69, "UpdateTrackTaskArea", ["AreaId", t], ["EntityId", i], ["MapId", e.MapId], ["MarkType", e.MarkType], ["MarkId", e.MarkId]), t && (i = ConfigManager_1.ConfigManager.AreaConfig.GetLevelOneAreaId(t)) && ModelManager_1.ModelManager.ExploreProgressModel.SetTrackTaskAreaId(i, e.IconPath))
+        "number" != typeof i ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 70, "UpdateTrackTaskArea", ["EntityId", i], ["MapId", e.MapId], ["MarkType", e.MarkType], ["MarkId", e.MarkId]) : (t = ConfigManager_1.ConfigManager.MapConfig.GetEntityConfigByMapIdAndEntityId(e.MapId, i)?.AreaId, Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 70, "UpdateTrackTaskArea", ["AreaId", t], ["EntityId", i], ["MapId", e.MapId], ["MarkType", e.MarkType], ["MarkId", e.MarkId]), t && (i = ConfigManager_1.ConfigManager.AreaConfig.GetLevelOneAreaId(t)) && ModelManager_1.ModelManager.ExploreProgressModel.SetTrackTaskAreaId(i, e.IconPath))
     }
     jm()
     {

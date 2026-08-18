@@ -113,7 +113,7 @@ class RoleSkillData extends RoleModuleDataBase_1.RoleModuleDataBase
                 for (const n of this.GetReferenceList(r, Number(i)))
                 {
                     var t = e.get(n);
-                    t ? t !== r && Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "技能表里的这个ID不能对应多个技能", ["ID", n]) : e.set(n, r)
+                    t ? t !== r && Log_1.Log.CheckError() && Log_1.Log.Error("Role", 44, "技能表里的这个ID不能对应多个技能", ["ID", n]) : e.set(n, r)
                 }
             }
     }

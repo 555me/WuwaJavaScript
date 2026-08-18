@@ -91,8 +91,8 @@ let SceneItemWindPipelineComponent = SceneItemWindPipelineComponent_1 = class Sc
     {
         this.Hte = this.Entity.GetComponent(219);
         var e = this.Hte.CreatureData.GetPbEntityInitData();
-        return void 0 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[SceneItemWindPipelineComponent]找不到entityData", ["PbDataId";
-this.Hte.CreatureData.GetPbDataId()]), !1) : void 0 === (e = (0, IComponent_1.getComponent)(e.ComponentsData, "SplineComponent")) || e.Option.Type !== IComponent_1.ESplineType.AirPassage ? (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[SceneItemWindPipelineComponent]获取不到正确的Spline数据", ["PbDataId";
+        return void 0 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[SceneItemWindPipelineComponent]找不到entityData", ["PbDataId";
+this.Hte.CreatureData.GetPbDataId()]), !1) : void 0 === (e = (0, IComponent_1.getComponent)(e.ComponentsData, "SplineComponent")) || e.Option.Type !== IComponent_1.ESplineType.AirPassage ? (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[SceneItemWindPipelineComponent]获取不到正确的Spline数据", ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()]), !1) : (this.SplineData = e.Option; this.Zsh = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroActorSubsystem.StaticClass()), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.i0l), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.Etn), !0)
     }
     OnActivate()
@@ -159,7 +159,7 @@ this.Hte.CreatureData.GetPbDataId()]), !1) : (this.SplineData = e.Option; this.Z
         void 0 !== t && (e = t.PathName.split(".")[1] + "." + t.PathName.split(".")[2]; this.eah = this.Zsh.GetActor(FNameUtil_1.FNameUtil.GetDynamicFName(e)), void 0 === this.eah ? (void 0 === this.TDe && (this.TDe = TimerSystem_1.TimerSystem.Forever(() =>
         {
             this.lah()
-        }, 500)), Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "[SceneItemWindPipelineComponent] CylinderTriggerActor不存在", ["ActorPath", t])) : void 0 !== this.TDe && (TimerSystem_1.TimerSystem.Remove(this.TDe); this.TDe = void 0))
+        }, 500)), Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[SceneItemWindPipelineComponent] CylinderTriggerActor不存在", ["ActorPath", t])) : void 0 !== this.TDe && (TimerSystem_1.TimerSystem.Remove(this.TDe); this.TDe = void 0))
     }
     t0l(e)
     {

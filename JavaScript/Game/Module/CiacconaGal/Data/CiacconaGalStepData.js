@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.CiacconaGalStepData = void 0;
-const PublicUtil_1 = require("../../../Common/PublicUtil");
+const StringUtils_1 = require("../../../../Core/Utils/StringUtils");
+PublicUtil_1 = require("../../../Common/PublicUtil");
 ModelManager_1 = require("../../../Manager/ModelManager");
 class CiacconaGalStepData
 {
@@ -27,8 +28,8 @@ class CiacconaGalStepData
     }
     get Content()
     {
-        var t = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(this.Lo.Content);
-        return ModelManager_1.ModelManager.PlotModel.PlotTextReplacer.Replace(t)
+        var t;
+        return StringUtils_1.StringUtils.IsEmpty(this.Lo.Content) ? "" : (t = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(this.Lo.Content), ModelManager_1.ModelManager.PlotModel.PlotTextReplacer.Replace(t))
     }
     get ImagePath()
     {

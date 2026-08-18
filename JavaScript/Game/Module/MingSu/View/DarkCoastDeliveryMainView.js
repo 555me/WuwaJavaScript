@@ -93,7 +93,7 @@ this.wQa]]
     }
     async OnBeforeStartAsync()
     {
-        this.Pe = this.OpenParam, void 0 === this.Pe ? Log_1.Log.CheckError() && Log_1.Log.Error("MingSuTi", 58, "DarkCoastDeliveryMainView无效输入！") : (this.UQa = this.Pe.GetDragonPoolLevel(); this.OQa(), await this.GQa(); this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(23)); this.lqe.SetCloseCallBack(this.Jvt); this.lqe.SetHelpCallBack(this.pcr); this.lqe.SetHelpBtnActive(!0); this.eho = new DarkCoastDeliveryTipPanel_1.DarkCoastDeliveryTipPanel, await this.eho.CreateThenShowByActorAsync(this.GetItem(18).GetOwner()))
+        this.Pe = this.OpenParam, void 0 === this.Pe ? Log_1.Log.CheckError() && Log_1.Log.Error("MingSuTi", 59, "DarkCoastDeliveryMainView无效输入！") : (this.UQa = this.Pe.GetDragonPoolLevel(); this.OQa(), await this.GQa(); this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(23)); this.lqe.SetCloseCallBack(this.Jvt); this.lqe.SetHelpCallBack(this.pcr); this.lqe.SetHelpBtnActive(!0); this.eho = new DarkCoastDeliveryTipPanel_1.DarkCoastDeliveryTipPanel, await this.eho.CreateThenShowByActorAsync(this.GetItem(18).GetOwner()))
     }
     OQa()
     {

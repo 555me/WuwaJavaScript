@@ -36,7 +36,7 @@ class TickProcess
     Tick(s)
     {
         var i = this.IAa?.deref();
-        return i ? (i(s); 0 === this.g$a || 1 === this.g$a && (this.f$a += s; this.f$a >= this.bnr)) : (2 === this.g$a && Log_1.Log.CheckInfo() && Log_1.Log.Info("Tick", 36, "[TickProcessSystem] Callback Invalid. 可能存在ForeverCallback未及时注销的情况", ["CreateReason";
+        return i ? (i(s); 0 === this.g$a || 1 === this.g$a && (this.f$a += s; this.f$a >= this.bnr)) : (2 === this.g$a && Log_1.Log.CheckInfo() && Log_1.Log.Info("Tick", 37, "[TickProcessSystem] Callback Invalid. 可能存在ForeverCallback未及时注销的情况", ["CreateReason";
 this.v$a]), !0)
     }
 }

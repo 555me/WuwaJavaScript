@@ -25,7 +25,7 @@ class ServerStorageMapSet extends ServerStorageContainerEntry_1.ServerStorageCon
                 t.R5n && r.set(Number(o), new Set(t.R5n))
             }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("ServerStorage", 58, "ServerStorageMapSet Serialize error, Proto_MapListData is null", ["key";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("ServerStorage", 59, "ServerStorageMapSet Serialize error, Proto_MapListData is null", ["key";
 this.Key], ["info", e])
     }
     Deserialize()

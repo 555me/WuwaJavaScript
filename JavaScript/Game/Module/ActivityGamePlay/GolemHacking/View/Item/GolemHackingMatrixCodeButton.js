@@ -41,27 +41,27 @@ class GolemHackingMatrixCodeButton extends GridProxyAbstract_1.GridProxyAbstract
         {
             this.OnUnHoverCallback && this.OnUnHoverCallback(this.CurData.Index)
         };
-        this.mXp = () =>
+        this.vXp = () =>
         {
             this.Proxy.IsMatrixPressing = !0;
             this.Proxy.MatrixPressingTime = Time_1.Time.Now;
             this.OnHoverCallback && this.OnHoverCallback(this.CurData.Index)
         };
-        this.gXp = () =>
+        this.yXp = () =>
         {
             this.Proxy.IsMatrixPressing = !1;
             this.OnUnHoverCallback && this.OnUnHoverCallback(this.CurData.Index)
         };
-        this.fXp = () =>
+        this.SXp = () =>
         {
             this.Proxy.IsMatrixPressing = !1;
             this.OnUnHoverCallback && this.OnUnHoverCallback(this.CurData.Index)
         };
-        this.CXp = () =>
+        this.MXp = () =>
         {
             this.Proxy.IsMatrixPressing && this.OnHoverCallback && this.OnHoverCallback(this.CurData.Index)
         };
-        this.pXp = () =>
+        this.EXp = () =>
         {
             this.Proxy.IsMatrixPressing && this.OnUnHoverCallback && this.OnUnHoverCallback(this.CurData.Index)
         }
@@ -74,7 +74,7 @@ this.jYe]]
     }
     OnStart()
     {
-        this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), Info_1.Info.IsMobileInputModel() && !Info_1.Info.IsInGamepad() ? (this.GetButton(0)?.OnPointDownCallBack.Bind(this.mXp); this.GetButton(0)?.OnPointUpCallBack.Bind(this.gXp); this.GetButton(0)?.OnPointCancelCallBack.Bind(this.fXp); this.GetButton(0)?.OnPointEnterCallBack.Bind(this.CXp); this.GetButton(0)?.OnPointExitCallBack.Bind(this.pXp)) : (this.GetButton(0)?.OnPointEnterCallBack.Bind(this.Hcp); this.GetButton(0)?.OnPointExitCallBack.Bind(this.jcp))
+        this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem()), Info_1.Info.IsMobileInputModel() && !Info_1.Info.IsInGamepad() ? (this.GetButton(0)?.OnPointDownCallBack.Bind(this.vXp); this.GetButton(0)?.OnPointUpCallBack.Bind(this.yXp); this.GetButton(0)?.OnPointCancelCallBack.Bind(this.SXp); this.GetButton(0)?.OnPointEnterCallBack.Bind(this.MXp); this.GetButton(0)?.OnPointExitCallBack.Bind(this.EXp)) : (this.GetButton(0)?.OnPointEnterCallBack.Bind(this.Hcp); this.GetButton(0)?.OnPointExitCallBack.Bind(this.jcp))
     }
     OnBeforeDestroy()
     {

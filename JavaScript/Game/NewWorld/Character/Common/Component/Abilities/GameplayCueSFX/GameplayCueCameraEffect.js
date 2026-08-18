@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.GameplayCueCameraEffect = void 0;
 const ModelManager_1 = require("../../../../../../Manager/ModelManager");
+CharacterUtils_1 = require("../../../../CharacterUtils");
 GameplayCueBase_1 = require("./GameplayCueBase");
 class GameplayCueCameraEffect extends GameplayCueBase_1.GameplayCueBase
 {
@@ -15,7 +16,7 @@ class GameplayCueCameraEffect extends GameplayCueBase_1.GameplayCueBase
     }
     OnCreate()
     {
-        this.CueConfig.Path && this.EntityHandle.Entity.GetComponent(3).IsAutonomousProxy && (0 !== this.hJ && ModelManager_1.ModelManager.ScreenEffectModel.EndScreenEffect(this.hJ); this.hJ = ModelManager_1.ModelManager.ScreenEffectModel.PlayScreenEffect(this.CueConfig.Path))
+        this.CueConfig.Path && this.EntityHandle.Entity.GetComponent(3).IsAutonomousProxy && CharacterUtils_1.CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(this.EntityHandle) && (0 !== this.hJ && ModelManager_1.ModelManager.ScreenEffectModel.EndScreenEffect(this.hJ); this.hJ = ModelManager_1.ModelManager.ScreenEffectModel.PlayScreenEffect(this.CueConfig.Path))
     }
     OnDestroy()
     {

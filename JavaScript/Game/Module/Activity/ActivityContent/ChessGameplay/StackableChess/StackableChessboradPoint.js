@@ -31,7 +31,7 @@ class StackableChessboardPoint extends ChessboradPoint_1.ChessboardPoint
         {
             if (i.has(r.GetId()))
             {
-                Log_1.Log.CheckError() && Log_1.Log.Error("Chess", 48, "ItemEnter 发生循环，数据错误");
+                Log_1.Log.CheckError() && Log_1.Log.Error("Chess", 49, "ItemEnter 发生循环，数据错误");
                 break
             }
             s++;

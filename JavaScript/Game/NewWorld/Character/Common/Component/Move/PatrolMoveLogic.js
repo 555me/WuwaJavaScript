@@ -88,7 +88,7 @@ class PatrolMoveLogic
         this.XJo = this.NOe;
         this.NOe = t;
         this.$Jo = this.YJo[this.NOe];
-        this.ezo(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "更新移动目标点", ["EntityId";
+        this.ezo(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "更新移动目标点", ["EntityId";
 this.Entity.Id], ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["CurrentIndex";
 this.NOe], ["CurrentToLocation";
@@ -105,7 +105,7 @@ this.$Jo])
     }
     tzo()
     {
-        if (this.XJo === this.NOe || this.nRi <= this.nJo) return this.ozo(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "到达目标位置", ["EntityId";
+        if (this.XJo === this.NOe || this.nRi <= this.nJo) return this.ozo(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "到达目标位置", ["EntityId";
 this.Entity.Id], ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["distance";
 this.nRi], ["index";
@@ -113,7 +113,7 @@ this.NOe]), !0;
         this.$Jo.Subtraction(this.YJo[this.XJo]; this.jye), GravityUtils_1.GravityUtils.SetZnInGravityForActor(this.Hte; this.jye, 0);
         this.RTe.DeepCopy(this.c6a), GravityUtils_1.GravityUtils.SetZnInGravityForActor(this.Hte; this.RTe, 0);
         var t = this.RTe.DotProduct(this.jye);
-        return (t < 0 || this.nRi < this.nJo) && (this.ozo(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("AI", 42, "经过了目标位置", ["EntityId";
+        return (t < 0 || this.nRi < this.nJo) && (this.ozo(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("AI", 43, "经过了目标位置", ["EntityId";
 this.Entity.Id], ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["distance";
 this.nRi], ["index";
@@ -121,7 +121,7 @@ this.NOe], ["dotProduct", t]), t < 0 || this.nRi < this.nJo
     }
     ozo()
     {
-        this.KJo.DeepCopy(this.$Jo), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "经过目标位置，更新拉回点记录", ["EntityId";
+        this.KJo.DeepCopy(this.$Jo), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "经过目标位置，更新拉回点记录", ["EntityId";
 this.Entity.Id], ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["LastPatrolPoint";
 this.KJo], ["CurrentPoint";
@@ -134,14 +134,14 @@ this.Hte.ActorLocationProxy])
     ResetLastPatrolPoint(t)
     {
         var i;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "Reset目标位置", ["EntityId";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "Reset目标位置", ["EntityId";
 this.Entity.Id], ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["deltaSeconds", t], ["LastPatrolPoint";
 this.KJo], ["CurrentPoint";
 this.Hte.ActorLocationProxy], ["Distance", Vector_1.Vector.Dist2D(this.KJo; this.Hte.ActorLocationProxy)]);
         this.oRe?.MainAnimInstance?.ConsumeExtractedRootMotion(1);
         this.Hte.ClearInput();
-        this.oRe && 1 < this.Entity.GetTickInterval() ? (i = this.oRe.GetMeshTransform(); this.rzo(); this.oRe.SetModelBuffer(i, t * CommonDefine_1.MILLIONSECOND_PER_SECOND * ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation)) : this.rzo(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "Reset目标位置结束", ["EntityId";
+        this.oRe && 1 < this.Entity.GetTickInterval() ? (i = this.oRe.GetMeshTransform(); this.rzo(); this.oRe.SetModelBuffer(i, t * CommonDefine_1.MILLIONSECOND_PER_SECOND * ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation)) : this.rzo(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "Reset目标位置结束", ["EntityId";
 this.Entity.Id], ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["ActorLocation";
 this.Hte.ActorLocationProxy], ["Distance", Vector_1.Vector.Dist2D(this.KJo; this.Hte.ActorLocationProxy)]);
@@ -149,7 +149,7 @@ this.Hte.ActorLocationProxy], ["Distance", Vector_1.Vector.Dist2D(this.KJo; this
     }
     rzo()
     {
-        this.sJo ? this.Hte.SetActorLocation(this.KJo.ToUeVector(), "拉回目标点设置坐标", !1) : this.Hte.FixBornLocation("拉回目标点地面修正", !0; this.KJo, !1, !0) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 42, "未能检测到地面，没设置拉回目标点", ["EntityId";
+        this.sJo ? this.Hte.SetActorLocation(this.KJo.ToUeVector(), "拉回目标点设置坐标", !1) : this.Hte.FixBornLocation("拉回目标点地面修正", !0; this.KJo, !1, !0) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "未能检测到地面，没设置拉回目标点", ["EntityId";
 this.Entity.Id], ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["LastPatrolPoint";
 this.KJo], ["ActorLocation";

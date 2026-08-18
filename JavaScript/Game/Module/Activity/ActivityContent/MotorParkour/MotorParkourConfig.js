@@ -35,19 +35,19 @@ class MotorParkourConfig extends ConfigBase_1.ConfigBase
     {
         var o = MotorParkourRecordById_1.configMotorParkourRecordById.GetConfig(r);
         if (o) return o;
-        Log_1.Log.CheckError() && Log_1.Log.Error("MotorParkour", 71, "摩托跑酷记录配置不存在", ["id", r])
+        Log_1.Log.CheckError() && Log_1.Log.Error("MotorParkour", 72, "摩托跑酷记录配置不存在", ["id", r])
     }
     GetMotorParkourNpcById(r)
     {
         var o = MotorParkourNPCById_1.configMotorParkourNPCById.GetConfig(r);
         if (o) return o;
-        Log_1.Log.CheckError() && Log_1.Log.Error("MotorParkour", 71, "摩托跑酷npc配置不存在", ["id", r])
+        Log_1.Log.CheckError() && Log_1.Log.Error("MotorParkour", 72, "摩托跑酷npc配置不存在", ["id", r])
     }
     GetMotorParkourRankById(r)
     {
         var o = MotorParkourRankById_1.configMotorParkourRankById.GetConfig(r);
         if (o) return o;
-        Log_1.Log.CheckError() && Log_1.Log.Error("MotorParkour", 71, "摩托跑酷排名配置不存在", ["id", r])
+        Log_1.Log.CheckError() && Log_1.Log.Error("MotorParkour", 72, "摩托跑酷排名配置不存在", ["id", r])
     }
 }
 exports.MotorParkourConfig = MotorParkourConfig;

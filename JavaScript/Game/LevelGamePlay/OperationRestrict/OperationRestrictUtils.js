@@ -104,6 +104,10 @@ class OperationRestrictUtils
     {
         return !LevelEventLockInputState_1.LevelEventLockInputState.RealLockInput || InputTagModifyUtils_1.InputTagModifyUtils.GetIsInputTagEnable(LevelEventLockInputState_1.LevelEventLockInputState.InputTagNames, t, !1)
     }
+    static SetExploreSkillInputRestrict(t)
+    {
+        ModelManager_1.ModelManager.BattleInputModel.SetInputEnable(InputEnums_1.EInputAction.幻象1, !t, 0)
+    }
     static SetBattleUiEnableAll(t)
     {
         if (ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(1), t)
@@ -173,10 +177,10 @@ class OperationRestrictUtils
             }
         }
         if (t.ShowOther)
-            for (const o of this.sYc) i.has(o) || e.has(o) || e.add(o);
+            for (const l of this.sYc) i.has(l) || e.has(l) || e.add(l);
         else if (!1 === t.ShowOther)
         {
-            for (const l of this.sYc) i.has(l) || e.has(l) || i.add(l);
+            for (const o of this.sYc) i.has(o) || e.has(o) || i.add(o);
             i.add(27)
         }
         else
@@ -220,6 +224,10 @@ class OperationRestrictUtils
     {
         ControllerHolder_1.ControllerHolder.InputController.SetMoveControlEnabled(!1, !1, !1, !1)
     }
+    static SetSwitchTeamRoleRestrict(t)
+    {
+        this.CXv(-1697149502, t)
+    }
     static SetMoveRestrictByDisableMoveOption(t)
     {
         this.hYc(477750727, !!t.ForbidSprint);
@@ -228,8 +236,12 @@ class OperationRestrictUtils
     }
     static hYc(t, e)
     {
+        this.CXv(t, e)
+    }
+    static CXv(t, e)
+    {
         var i = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        FormationDataController_1.FormationDataController.IsPlayerExist(i) ? e ? FormationDataController_1.FormationDataController.HasPlayerTag(i, t, !0) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 39, "[OperationRestrictUtils.SetMoveRestrictTag] 添加Tag", ["TagName", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t)]), FormationDataController_1.FormationDataController.AddPlayerTag(i, t)) : FormationDataController_1.FormationDataController.HasPlayerTag(i, t, !0) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 39, "[OperationRestrictUtils.SetMoveRestrictTag] 删除Tag", ["TagName", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t)]), FormationDataController_1.FormationDataController.RemovePlayerTag(i, t)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[OperationRestrictUtils.SetMoveRestrictTag] 找不到当前玩家", ["PlayerId", i], ["TagName", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t)])
+        FormationDataController_1.FormationDataController.IsPlayerExist(i) ? e ? FormationDataController_1.FormationDataController.HasPlayerTag(i, t, !0) || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 40, "[OperationRestrictUtils.SetPlayerRestrictTag] 添加Tag", ["TagName", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t)]), FormationDataController_1.FormationDataController.AddPlayerTag(i, t)) : FormationDataController_1.FormationDataController.HasPlayerTag(i, t, !0) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelEvent", 40, "[OperationRestrictUtils.SetPlayerRestrictTag] 删除Tag", ["TagName", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t)]), FormationDataController_1.FormationDataController.RemovePlayerTag(i, t)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 40, "[OperationRestrictUtils.SetPlayerRestrictTag] 找不到当前玩家", ["PlayerId", i], ["TagName", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t)])
     }
     static SetInteractRestrictByInteractOption(t)
     {
@@ -267,34 +279,39 @@ class OperationRestrictUtils
     }
     static SetSkillEnableAll()
     {
-        ModelManager_1.ModelManager.LevelFuncFlagModel.SetFuncFlagEnable(1, !0), ModelManager_1.ModelManager.ExploreSkillFlagModel.EnableAllExploreSkillFlag(), ModelManager_1.ModelManager.LevelFuncFlagModel.SetFuncFlagEnable(0, !0);
+        ModelManager_1.ModelManager.LevelFuncFlagModel.SetFuncFlagEnable(1, !0), ModelManager_1.ModelManager.ExploreModel.MotorcycleHookDetectRestriction.SetDisabled(!1, "SetSkillEnableAll"), ModelManager_1.ModelManager.ExploreModel.MotorcycleHookDetectRestriction.ClearSkillIdRestrictions("SetSkillEnableAll"), ModelManager_1.ModelManager.ExploreSkillFlagModel.EnableAllExploreSkillFlag(), ModelManager_1.ModelManager.LevelFuncFlagModel.SetFuncFlagEnable(0, !0);
+        this.SetSwitchTeamRoleRestrict(!1);
         this.SetBattleUiRestrictByUiChildType(this._vg, void 0), ModelManager_1.ModelManager.BattleInputModel.SetAllInputEnable(!0, 0)
     }
     static SetSkillDisableAll()
     {
-        this.SetInputRestrictByTag(InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.ActionInputTag, !1), ModelManager_1.ModelManager.LevelFuncFlagModel.SetFuncFlagEnable(1, !1), ModelManager_1.ModelManager.ExploreSkillFlagModel.DisableAllExploreSkillFlag(), ModelManager_1.ModelManager.LevelFuncFlagModel.SetFuncFlagEnable(0, !1);
+        this.SetInputRestrictByTag(InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.ActionInputTag, !1), ModelManager_1.ModelManager.LevelFuncFlagModel.SetFuncFlagEnable(1, !1), ModelManager_1.ModelManager.ExploreModel.MotorcycleHookDetectRestriction.SetDisabled(!0, "SetSkillDisableAll"), ModelManager_1.ModelManager.ExploreSkillFlagModel.DisableAllExploreSkillFlag(), ModelManager_1.ModelManager.LevelFuncFlagModel.SetFuncFlagEnable(0, !1);
         this.SetBattleUiRestrictByUiChildType(void 0; this._vg), ModelManager_1.ModelManager.BattleInputModel.SetAllInputEnable(!1, 0)
     }
     static SetSkillRestrictByDisableSkillOption(t)
     {
-        this.SetInputRestrictByTag(InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.ActionInputTag, !1), ModelManager_1.ModelManager.LevelFuncFlagModel.SetFuncFlagEnable(1, !t.DisableSkillWheel), ModelManager_1.ModelManager.ExploreSkillFlagModel.DisableAllExploreSkillFlag(), ModelManager_1.ModelManager.LevelFuncFlagModel.SetFuncFlagEnable(0, !1);
-        t.DisplayMode === IAction_1.EDisplayModeInSkillOp.Hide ? (this.SetBattleUiRestrictByUiChildType(void 0; this._vg), ModelManager_1.ModelManager.BattleInputModel.SetAllInputEnable(!1, 0)) : t.DisplayMode === IAction_1.EDisplayModeInSkillOp.Ashen ? (this.SetBattleUiRestrictByUiChildType(this._vg, void 0), ModelManager_1.ModelManager.BattleInputModel.SetAllInputEnable(!1, 0)) : void 0 === t.DisplayMode ? (this.SetBattleUiRestrictByUiChildType(this._vg, void 0), ModelManager_1.ModelManager.BattleInputModel.SetAllInputEnable(!0, 0)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[OperationRestrictUtils.SetSkillRestrictByDisableSkillOption] 配置出错", ["SkillOption", t])
+        this.SetInputRestrictByTag(InputDistributeDefine_1.inputDistributeTagDefine.FightInputRoot.ActionInputTag, !1), ModelManager_1.ModelManager.LevelFuncFlagModel.SetFuncFlagEnable(1, !t.DisableSkillWheel), ModelManager_1.ModelManager.ExploreModel.MotorcycleHookDetectRestriction.SetDisabled(!0, "SetSkillDisableAll"), ModelManager_1.ModelManager.ExploreSkillFlagModel.DisableAllExploreSkillFlag(), ModelManager_1.ModelManager.LevelFuncFlagModel.SetFuncFlagEnable(0, !1);
+        t.DisplayMode === IAction_1.EDisplayModeInSkillOp.Hide ? (this.SetBattleUiRestrictByUiChildType(void 0; this._vg), ModelManager_1.ModelManager.BattleInputModel.SetAllInputEnable(!1, 0)) : t.DisplayMode === IAction_1.EDisplayModeInSkillOp.Ashen ? (this.SetBattleUiRestrictByUiChildType(this._vg, void 0), ModelManager_1.ModelManager.BattleInputModel.SetAllInputEnable(!1, 0)) : void 0 === t.DisplayMode ? (this.SetBattleUiRestrictByUiChildType(this._vg, void 0), ModelManager_1.ModelManager.BattleInputModel.SetAllInputEnable(!0, 0)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 40, "[OperationRestrictUtils.SetSkillRestrictByDisableSkillOption] 配置出错", ["SkillOption", t])
     }
     static SetSkillRestrictByDisableSectionalSkillOption(t)
     {
         ModelManager_1.ModelManager.LevelFuncFlagModel.SetFuncFlagEnable(1, !t.DisableSkillWheel);
         var e = t.DisableExploreSkill?.ExploreSkillList;
         i = !!t.DisableExploreSkill?.IsComplementary;
-        for (const l of ExploreSkillFlagDefine_1.levelExploreSkillFlagDefaultVal.keys())
+        n = ModelManager_1.ModelManager.ExploreModel.MotorcycleHookDetectRestriction;
+        a = "SetSkillRestrictByDisableSectionalSkillOption";
+        n.SetDisabled(!1, a);
+        for (const r of ExploreSkillFlagDefine_1.levelOperationRestrictExploreSkillTypes)
         {
-            const n = !!e?.includes(l);
-            a = i ? n : !n;
-            ModelManager_1.ModelManager.ExploreSkillFlagModel.SetExploreSkillFlagEnable(l, a)
+            const l = !!e?.includes(r);
+            o = i ? l : !l;
+            n.CanHandleSkillId(r) ? n.SetDisabledBySkillId(r, !o, a) : ModelManager_1.ModelManager.ExploreSkillFlagModel.SetExploreSkillFlagEnable(r, o)
         }
-        const n = !!e?.includes(IAction_1.EExploreSkillType.PlaceTemporaryTeleport);
-        a = i ? n : !n;
-        ModelManager_1.ModelManager.LevelFuncFlagModel.SetFuncFlagEnable(0, a);
-        var o = new Set;
+        const l = !!e?.includes(IAction_1.EExploreSkillType.PlaceTemporaryTeleport);
+        o = i ? l : !l;
+        ModelManager_1.ModelManager.LevelFuncFlagModel.SetFuncFlagEnable(0, o);
+        this.SetSwitchTeamRoleRestrict(!!t.DisableSwitchRole);
+        var s = new Set;
         t.DisableBattleSkill?.IsDisableCharacterSkill && OperationRestrictUtils.vUf(
         {
             DisableJump: !0,
@@ -308,7 +325,7 @@ class OperationRestrictUtils
             DisableSwitchRole3: !0,
             DisableLock: !0,
             DisableAim: !0
-        }, o), t.DisableBattleSkill?.IsDisablePhantomSkill && o.add(InputEnums_1.EInputAction.幻象2), t.DisableBattleSkill?.IsDisableCharacterSectionalSkill && OperationRestrictUtils.vUf(t.DisableBattleSkill.IsDisableCharacterSectionalSkill, o), void 0 === t.DisplayMode || t.DisplayMode === IAction_1.EDisplayModeInSkillOp.Disable ? (this.SetBattleUiRestrictByUiChildType(this._vg, void 0), o.size <= 0 ? ModelManager_1.ModelManager.BattleInputModel.SetAllInputEnable(!0, 0) : ModelManager_1.ModelManager.BattleInputModel.SetAllInputEnableWithIgnoreSet(!0, o, 0)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[OperationRestrictUtils.SetSkillRestrictByDisableSectionalSkillOption] 配置出错", ["SkillOption", t])
+        }, s), t.DisableBattleSkill?.IsDisablePhantomSkill && s.add(InputEnums_1.EInputAction.幻象2), t.DisableBattleSkill?.IsDisableCharacterSectionalSkill && OperationRestrictUtils.vUf(t.DisableBattleSkill.IsDisableCharacterSectionalSkill, s), void 0 === t.DisplayMode || t.DisplayMode === IAction_1.EDisplayModeInSkillOp.Disable ? (this.SetBattleUiRestrictByUiChildType(this._vg, void 0), s.size <= 0 ? ModelManager_1.ModelManager.BattleInputModel.SetAllInputEnable(!0, 0) : ModelManager_1.ModelManager.BattleInputModel.SetAllInputEnableWithIgnoreSet(!0, s, 0)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 40, "[OperationRestrictUtils.SetSkillRestrictByDisableSectionalSkillOption] 配置出错", ["SkillOption", t])
     }
     static vUf(t, e)
     {
@@ -340,6 +357,10 @@ OperationRestrictUtils.yUf = [
 {
     OptionKey: "DisableUltimateSkill",
     InputAction: InputEnums_1.EInputAction.大招
+},
+{
+    OptionKey: "DisableExploreInput",
+    InputAction: InputEnums_1.EInputAction.幻象1
 },
 {
     OptionKey: "DisableSwitchRole1",

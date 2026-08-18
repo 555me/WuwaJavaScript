@@ -31,15 +31,15 @@ class UiAudioModel
     }
     static SetLoopAudioEventShow(i, e, t)
     {
-        0 === this.LastLoopAudio.ViewId ? (this.LastLoopAudio.ViewId = i; this.LastLoopAudio.EventName = t; this.LastLoopAudio.Handle = AudioSystem_1.AudioSystem.PostEvent(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 75, "Audio BGM, New View", ["viewId", i], ["event", t])) : i !== this.LastLoopAudio.ViewId && t !== this.LastLoopAudio.EventName ? (AudioSystem_1.AudioSystem.ExecuteAction(this.LastLoopAudio.Handle, 0); this.LastLoopAudio.ViewId = i; this.LastLoopAudio.EventName = t; this.LastLoopAudio.Handle = AudioSystem_1.AudioSystem.PostEvent(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 75, "Audio BGM, New BGM", ["viewId", i], ["event", t])) : (this.LastLoopAudio.ViewId = i; this.LastLoopAudio.EventName = t, AudioSystem_1.AudioSystem.ExecuteAction(this.LastLoopAudio.Handle, 2), Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 75, "Audio BGM, Show Same", ["viewId", i], ["event", t]))
+        0 === this.LastLoopAudio.ViewId ? (this.LastLoopAudio.ViewId = i; this.LastLoopAudio.EventName = t; this.LastLoopAudio.Handle = AudioSystem_1.AudioSystem.PostEvent(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 76, "Audio BGM, New View", ["viewId", i], ["event", t])) : i !== this.LastLoopAudio.ViewId && t !== this.LastLoopAudio.EventName ? (AudioSystem_1.AudioSystem.ExecuteAction(this.LastLoopAudio.Handle, 0); this.LastLoopAudio.ViewId = i; this.LastLoopAudio.EventName = t; this.LastLoopAudio.Handle = AudioSystem_1.AudioSystem.PostEvent(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 76, "Audio BGM, New BGM", ["viewId", i], ["event", t])) : (this.LastLoopAudio.ViewId = i; this.LastLoopAudio.EventName = t, AudioSystem_1.AudioSystem.ExecuteAction(this.LastLoopAudio.Handle, 2), Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 76, "Audio BGM, Show Same", ["viewId", i], ["event", t]))
     }
     static SetLoopAudioEventHide(i, e, t)
     {
-        i === this.LastLoopAudio.ViewId && (AudioSystem_1.AudioSystem.ExecuteAction(this.LastLoopAudio.Handle, 1), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Audio", 75, "Audio BGM, Hide", ["viewId", i], ["event", t])
+        i === this.LastLoopAudio.ViewId && (AudioSystem_1.AudioSystem.ExecuteAction(this.LastLoopAudio.Handle, 1), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Audio", 76, "Audio BGM, Hide", ["viewId", i], ["event", t])
     }
     static SetLoopAudioEventDestroy(i, e, t)
     {
-        i === this.LastLoopAudio.ViewId && (AudioSystem_1.AudioSystem.ExecuteAction(this.LastLoopAudio.Handle, 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 75, "Audio BGM, Destroy", ["viewId", i], ["event", t]); this.LastLoopAudio.ViewId = 0; this.LastLoopAudio.EventName = ""; this.LastLoopAudio.Handle = 0)
+        i === this.LastLoopAudio.ViewId && (AudioSystem_1.AudioSystem.ExecuteAction(this.LastLoopAudio.Handle, 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 76, "Audio BGM, Destroy", ["viewId", i], ["event", t]); this.LastLoopAudio.ViewId = 0; this.LastLoopAudio.EventName = ""; this.LastLoopAudio.Handle = 0)
     }
     static KeepLoopAudioEventShow(i, e)
     {

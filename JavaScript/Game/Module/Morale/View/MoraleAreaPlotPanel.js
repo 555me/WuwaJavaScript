@@ -43,8 +43,8 @@ class MoraleAreaPlotPanel extends UiPanelBase_1.UiPanelBase
         {
             var i, s;
             a = this.GetItem(e);
-            a ? (i = this.AreaData.GetPlotData(t)) ? (s = new MoraleAreaPlotItem_1.MoraleAreaPlotItem, o.push(s.Init(a, i)); this.H$1(s)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "地块Id找不到地块信息", ["id", t], ["index", e], ["AreaId";
-this.AreaData.Id]) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "地块ui找不到", ["id", t], ["index", e])
+            a ? (i = this.AreaData.GetPlotData(t)) ? (s = new MoraleAreaPlotItem_1.MoraleAreaPlotItem, o.push(s.Init(a, i)); this.H$1(s)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70, "地块Id找不到地块信息", ["id", t], ["index", e], ["AreaId";
+this.AreaData.Id]) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70, "地块ui找不到", ["id", t], ["index", e])
         }), await Promise.all(o)
     }
     H$1(t)

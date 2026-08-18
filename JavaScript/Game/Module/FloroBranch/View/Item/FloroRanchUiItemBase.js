@@ -23,7 +23,7 @@ class FloroRanchUiItemBase extends UiPanelBase_1.UiPanelBase
     }
     BindData(i)
     {
-        this.CanBindEntity ? (this.Entity = i; this.CanBindEntity = !1; this.OnEntityChangedCallback?.(i.GetPoint())) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58; this.constructor.name + " 已经绑定了数据", ["entity", i.Info()])
+        this.CanBindEntity ? (this.Entity = i; this.CanBindEntity = !1; this.OnEntityChangedCallback?.(i.GetPoint())) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 59; this.constructor.name + " 已经绑定了数据", ["entity", i.Info()])
     }
     UnbindData()
     {

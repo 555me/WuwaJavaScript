@@ -60,7 +60,7 @@ let VehicleTagComponent = class VehicleTagComponent extends BaseTagComponent_1.B
         {
             var i;
             if (t.PassengerEntity)
-                if (this.ListenDriverTagChange(t); this.PassengerTagMap.has(t.PassengerEntity)) i = t.PassengerEntity.GetComponent(0)?.GetPbDataId(), Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 50, "上次离开载具时Tag未清理", ["VehiclePbDataId";
+                if (this.ListenDriverTagChange(t); this.PassengerTagMap.has(t.PassengerEntity)) i = t.PassengerEntity.GetComponent(0)?.GetPbDataId(), Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 51, "上次离开载具时Tag未清理", ["VehiclePbDataId";
 this.BaseActorComp?.CreatureData.GetPbDataId()], ["PassengerId", i], ["Tags";
 this.PassengerTagMap.get(t.PassengerEntity)]);
             this.RemoveAllTagsForPassenger(t.PassengerEntity);
@@ -109,7 +109,7 @@ this.PassengerTagMap.get(t.PassengerEntity)]);
         this.DriverTagChanged = (t, i) =>
         {
             if (this.PerformComp?.Driver)
-                if (this.DriverListenLoopLock === Time_1.Time.Frame) Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 85, "在驾驶员传递Tag到载具tag循环", ["tagId", t], ["tagExist", i]);
+                if (this.DriverListenLoopLock === Time_1.Time.Frame) Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 86, "在驾驶员传递Tag到载具tag循环", ["tagId", t], ["tagExist", i]);
                 else
                 {
                     this.DriverListenLoopLock = Time_1.Time.Frame;

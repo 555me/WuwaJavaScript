@@ -42,7 +42,7 @@ class NewPlayerAdventureV2View extends UiViewBase_1.UiViewBase
         this.Njf = void 0;
         this.lqe = void 0;
         this.GOe = void 0;
-        this.Lov = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime") ?? "";
+        this.Cnv = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime") ?? "";
         this.u3e = () =>
         {
             this.GetText(8).SetText(this.x3e())
@@ -53,7 +53,7 @@ class NewPlayerAdventureV2View extends UiViewBase_1.UiViewBase
         };
         this.SNg = () =>
         {
-            const t = this.EV0();
+            const t = this.l50();
             var e = 0 < t.length;
             this.GetItem(5).SetUIActive(e);
             this.GetItem(6).SetUIActive(!e), e ? this.tFe?.RefreshByData(t, () =>
@@ -78,7 +78,7 @@ class NewPlayerAdventureV2View extends UiViewBase_1.UiViewBase
             {
                 this.zo_ = e;
                 this.ebl?.SetToggleState(0);
-                this.ebl = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[角色助力] 切换角色，查询 GachaRoleDevelopIns", ["roleId", e]);
+                this.ebl = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 96, "[角色助力] 切换角色，查询 GachaRoleDevelopIns", ["roleId", e]);
                 var i = [];
                 r = [];
                 for (const o of ConfigManager_1.ConfigManager.ActivityRegressConfig.GetGachaRoleDevelopInsByRoleId(e) ?? []) 1 === o.Type && i.push(o.Id);
@@ -119,13 +119,13 @@ class NewPlayerAdventureV2View extends UiViewBase_1.UiViewBase
     {
         var e;
         t = this.pOf()?.ActivityData;
-        return !t || (e = t.GetDisplayRemainEndTime()) <= 0 || !t.CheckIfInShowTime() ? "" : ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(e; this.Lov) ?? ""
+        return !t || (e = t.GetDisplayRemainEndTime()) <= 0 || !t.CheckIfInShowTime() ? "" : ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(e; this.Cnv) ?? ""
     }
     pOf()
     {
         return ActivityManager_1.ActivityManager.GetActivityController(Protocol_1.Aki.Protocol.uks.Proto_NewPlayerSupportActivityV2)
     }
-    EV0()
+    l50()
     {
         return this.OpenParam?.RoleIdList ?? []
     }
@@ -176,7 +176,7 @@ class NewPlayerAdventureV2AdventureItem extends GridProxyAbstract_1.GridProxyAbs
         this.Ykt = () =>
         {
             var e, t;
-            this.tRv();
+            this.wGv();
             this.OnClickJumpToCallBack?.(), ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("DungeonDetection") : (e = ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByRecord(this.Pe); t = ModelManager_1.ModelManager.GameModeModel.IsMulti; 22 === this.Pe.Conf.Secondary && e && t ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ErrorCode_2000015_Text") : e ? this.oql() : ModelManager_1.ModelManager.AdventureGuideModel.HandleGachaRoleDevelopEntranceJump(this.jjf))
         };
         this.ru_ = () =>
@@ -226,13 +226,13 @@ this.ru_]]
         a = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetGachaRoleDevelopIns(e);
         a && (this.jjf = e; e = ModelManager_1.ModelManager.AdventureGuideModel.GetRecordById(a.AdventureGuide); this.Pe = e; 22 === this.Pe.Conf.Secondary ? (r = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(a.DungeonDetection)?.MapName ?? "", LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), r)) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Conf.Name); r = this.GetTexture(0); s = this.GetText(2); o = ModelManager_1.ModelManager.AdventureGuideModel.GetIsDetectionPreOpenByRecord(this.Pe); n = void 0 !== (n = this.Pe?.Conf?.Secondary) && (ModelManager_1.ModelManager.AdventureGuideModel.CheckTargetDungeonTypeCanShow(n) ?? !1); this.SetButtonUiActive(5, n); this.GetItem(7).SetUIActive(!n), e instanceof AdventureDefine_1.SilentAreaDetectionRecord && (63 === e.Conf.Secondary || 64 === e.Conf.Secondary) ? (n = o ? ModelManager_1.ModelManager.AdventureGuideModel.GetNightMarePreOpenTarget(a.DungeonDetection) : ModelManager_1.ModelManager.AdventureGuideModel.GetNightMareTarget(e.Conf?.MapId, e.Conf?.LevelPlayList?.[0]))[1] < 0 ? s?.SetUIActive(!1) : (s?.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(s, "NightMareLeftTimes", n[0], n[1])) : (a = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.Conf.InstanceSubTypeDescription) ?? "", StringUtils_1.StringUtils.IsEmpty(a) ? s?.SetUIActive(!1) : (s?.SetUIActive(!0), s?.SetText(a))); this.SetTextureShowUntilLoaded(e.Conf.BigIcon, r); 22 === this.Pe.Conf.Secondary ? (n = ModelManager_1.ModelManager.AdventureGuideModel.GetSilentAreaDetectData(this.Pe.Conf.Id); s = ModelManager_1.ModelManager.MapModel.MapMarkIsCanTeleport(n.Conf.MarkId); this.GetItem(6).SetUIActive(!s); this.$jf?.RefreshItem(!0)) : (this.GetItem(6).SetUIActive(o); this.$jf?.RefreshItem(!1)); this.Z3e(e))
     }
-    tRv()
+    wGv()
     {
         var e;
         t = ConfigManager_1.ConfigManager.ActivityRegressConfig.GetGachaRoleDevelopIns(this.jjf);
-        t && ((e = new LogReportDefine_1.NewPlayerAdventureJumpLogEvent).i_roleid_id = t.RoleId; e.i_inst_type = this.Pe?.Conf?.Secondary ?? 0; e.i_inst_id = 0 < t.DungeonEntranceId ? t.DungeonEntranceId : t.DungeonDetection; e.i_time_left = this.iRv(), LogReportController_1.LogReportController.LogReport(e))
+        t && ((e = new LogReportDefine_1.NewPlayerAdventureJumpLogEvent).i_roleid_id = t.RoleId; e.i_inst_type = this.Pe?.Conf?.Secondary ?? 0; e.i_inst_id = 0 < t.DungeonEntranceId ? t.DungeonEntranceId : t.DungeonDetection; e.i_time_left = this.bGv(), LogReportController_1.LogReportController.LogReport(e))
     }
-    iRv()
+    bGv()
     {
         var e = ActivityManager_1.ActivityManager.GetActivityController(Protocol_1.Aki.Protocol.uks.Proto_NewPlayerSupportActivityV2)?.ActivityData;
         return e ? Math.round(Math.max(0; e.GetDisplayRemainEndTime() - TimeUtil_1.TimeUtil.GetServerTime())) : 0

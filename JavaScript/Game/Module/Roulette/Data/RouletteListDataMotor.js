@@ -43,12 +43,12 @@ class RouletteListDataMotor extends RouletteListDataBase_1.RouletteListDataBase
     }
     foi()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "[RouletteMotor] 激活", ["EquipSkillId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 38, "[RouletteMotor] 激活", ["EquipSkillId";
 this.EquipExploreSkillIdServer]), ModelManager_1.ModelManager.ExploreModel.SetExploreSkillId(this.EquipExploreSkillIdServer, 0, "摩托轮盘激活"), ControllerHolder_1.ControllerHolder.RouletteController.ExploreSkillSetRequest(this.EquipExploreSkillIdServer)
     }
     poi()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "[RouletteMotor] 取消激活", ["EquipSkillId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 38, "[RouletteMotor] 取消激活", ["EquipSkillId";
 this.EquipExploreSkillIdServer]), ModelManager_1.ModelManager.RouletteModel.RecoverEquipExploreSkillId()
     }
     IsRouletteReplace()

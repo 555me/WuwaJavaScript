@@ -246,7 +246,7 @@ class PhantomArenaModel extends ModelBase_1.ModelBase
                 CardType: i.Type
             };
             i = a.AddCard(i);
-            0 !== i && Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 43, "从配置表中创建卡组时，添加卡牌失败", ["deckConfigId", e], ["cardId", o], ["result", i])
+            0 !== i && Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 44, "从配置表中创建卡组时，添加卡牌失败", ["deckConfigId", e], ["cardId", o], ["result", i])
         }
         return a
     }
@@ -379,7 +379,7 @@ class PhantomArenaModel extends ModelBase_1.ModelBase
     GetChallengeStateListByGymLevel(e, t)
     {
         var r = this.t_u(e, t);
-        a = (this.GetPhantomBattleGymConfigByLevel(e, t).IfRepeat && r.length !== PhantomArenaDefine_1.REPEAT_GYM_MAX_DIFFICULTY && Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 75, "错误的复刷道馆难度数量", ["配置数量", r.length]), []);
+        a = (this.GetPhantomBattleGymConfigByLevel(e, t).IfRepeat && r.length !== PhantomArenaDefine_1.REPEAT_GYM_MAX_DIFFICULTY && Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 76, "错误的复刷道馆难度数量", ["配置数量", r.length]), []);
         for (let e = 0; e < r.length; e++)
         {
             var n = r[e];
@@ -429,7 +429,7 @@ class PhantomArenaModel extends ModelBase_1.ModelBase
     GetRepeatChallengeOpen(e)
     {
         var t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleChallenge(e);
-        return !!t.IsReChallenge && (!t.EnableCheckReChallengeFunc || (void 0 === (t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleActivityConfig(t.ActivityId).FuncOpenChallenge.get(e)) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 87, "复刷挑战未配置功能开关", ["ChallengeId", e]), !1) : ModelManager_1.ModelManager.FunctionModel.IsOpen(t)))
+        return !!t.IsReChallenge && (!t.EnableCheckReChallengeFunc || (void 0 === (t = ConfigManager_1.ConfigManager.PhantomArenaConfig.GetPhantomBattleActivityConfig(t.ActivityId).FuncOpenChallenge.get(e)) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 88, "复刷挑战未配置功能开关", ["ChallengeId", e]), !1) : ModelManager_1.ModelManager.FunctionModel.IsOpen(t)))
     }
     GetFirstRewardListByChallengeId(e)
     {
@@ -1248,7 +1248,7 @@ class PhantomArenaModel extends ModelBase_1.ModelBase
         r = this.GetRoleRewardRedDot(e);
         e = this.GetCardRewardRedDot(e);
         a = t || r || e;
-        return a && Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 87, "常驻BVB活动存在红点", ["hasTaskRedDot", t], ["hasRoleRewardRedDot", r], ["hasCardRewardRedDot", e]), a
+        return a && Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 88, "常驻BVB活动存在红点", ["hasTaskRedDot", t], ["hasRoleRewardRedDot", r], ["hasCardRewardRedDot", e]), a
     }
     GetChallengeUnlockRedDot(e)
     {

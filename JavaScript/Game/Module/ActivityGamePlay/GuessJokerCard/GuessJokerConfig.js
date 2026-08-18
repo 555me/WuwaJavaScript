@@ -28,7 +28,7 @@ class GuessJokerConfig extends ConfigBase_1.ConfigBase
     {
         var r = GuessJokerLevelById_1.configGuessJokerLevelById.GetConfig(e);
         if (void 0 !== r) return r;
-        Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJokerLevel表无效id", ["id", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "GuessJokerLevel表无效id", ["id", e])
     }
     GetJokerLevelList()
     {
@@ -55,7 +55,7 @@ class GuessJokerConfig extends ConfigBase_1.ConfigBase
     {
         var r = JokerDeckById_1.configJokerDeckById.GetConfig(e);
         if (void 0 !== r) return r;
-        Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "JokerDeck表无效id", ["id", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "JokerDeck表无效id", ["id", e])
     }
     GetJokerLevelByNpcId(e)
     {
@@ -71,19 +71,19 @@ class GuessJokerConfig extends ConfigBase_1.ConfigBase
     {
         var r = JokerSkillById_1.configJokerSkillById.GetConfig(e);
         if (void 0 !== r) return r;
-        Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "JokerSkill表无效id", ["id", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "JokerSkill表无效id", ["id", e])
     }
     GetJokerAiConfigByRoleId(e)
     {
         var r = GuessJokerAiConfigById_1.configGuessJokerAiConfigById.GetConfig(e);
         if (void 0 !== r) return r;
-        Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJokerAiConfig表无效roleId", ["roleId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "GuessJokerAiConfig表无效roleId", ["roleId", e])
     }
     GetJokerAiConfigByEntityId(e)
     {
         var r = GuessJokerAiConfigByNpcId_1.configGuessJokerAiConfigByNpcId.GetConfig(e);
         if (void 0 !== r) return r;
-        Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJokerAiConfig表无效entityId", ["entityId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "GuessJokerAiConfig表无效entityId", ["entityId", e])
     }
     GetJokerAiPlotConfig(e, r; o = 0)
     {
@@ -97,13 +97,13 @@ class GuessJokerConfig extends ConfigBase_1.ConfigBase
     {
         var r = GuessJokerPlotConfigById_1.configGuessJokerPlotConfigById.GetConfig(e);
         if (void 0 !== r) return r;
-        Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJokerPlotConfig表无效id", ["id", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "GuessJokerPlotConfig表无效id", ["id", e])
     }
     GetJokerParam(e)
     {
         var r = GuessJokerParamByKey_1.configGuessJokerParamByKey.GetConfig(e);
         if (void 0 !== r) return r;
-        Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "GuessJokerParam表无效key", ["key", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "GuessJokerParam表无效key", ["key", e])
     }
 }
 exports.GuessJokerConfig = GuessJokerConfig;

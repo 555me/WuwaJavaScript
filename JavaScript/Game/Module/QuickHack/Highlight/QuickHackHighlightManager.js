@@ -9,11 +9,11 @@ class QuickHackHighlightManager
 {
     constructor()
     {
-        this.Rc0 = !1
+        this.Dc0 = !1
     }
     Init(e)
     {
-        this.Rc0 = e.UseTargetHighlightCondition
+        this.Dc0 = e.UseTargetHighlightCondition
     }
     Clear()
     {
@@ -24,7 +24,7 @@ class QuickHackHighlightManager
         var t = new Set(r);
         a = new Set(e);
         n = ModelManager_1.ModelManager.QuickHackModel.CurrentSelectSkill;
-        for (const s of a) this.Rc0 && n && !n.CheckTargetExtraConditions(s) ? (a.delete(s), t.add(s)) : t.delete(s);
+        for (const s of a) this.Dc0 && n && !n.CheckTargetExtraConditions(s) ? (a.delete(s), t.add(s)) : t.delete(s);
         return {
             NewOnScreenTargetSet: t,
             NewLockTargetSet: a

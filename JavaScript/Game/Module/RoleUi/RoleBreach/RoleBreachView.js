@@ -96,7 +96,7 @@ class RoleBreachView extends UiViewBase_1.UiViewBase
                 this.O1o()
             }, i);
             i = (ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(e))?.GetRoleSkinId();
-            i ? (t = ConfigManager_1.ConfigManager.AudioConfig?.GetRoleConfig(i)?.BreakUpEventList[t]) && (AudioSystem_1.AudioSystem.PostEvent(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[Game.RoleBreachView] PostEvent", ["Event", t], ["skinId", i]) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 42, "[Game.RoleBreachView] 没有皮肤ID", ["roleId", e])
+            i ? (t = ConfigManager_1.ConfigManager.AudioConfig?.GetRoleConfig(i)?.BreakUpEventList[t]) && (AudioSystem_1.AudioSystem.PostEvent(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 43, "[Game.RoleBreachView] PostEvent", ["Event", t], ["skinId", i]) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 43, "[Game.RoleBreachView] 没有皮肤ID", ["roleId", e])
         };
         this.qdi = () =>
         {
@@ -110,7 +110,7 @@ class RoleBreachView extends UiViewBase_1.UiViewBase
     async OnBeforeStartAsync()
     {
         var e = this.OpenParam;
-        e ? (this.yil = e; this.dFe = this.yil.RoleId; this.StarLayout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(5); this.vke); this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(7)), await this.lqe.SetCurrencyItemList([ItemDefines_1.EItemId.Gold]); this.lqe.SetCloseCallBack(this.CloseClick); this.b1o = new CostItemGridComponent_1.CostItemGridComponent(this.GetItem(8); this.LevelUpClick; this.LevelUpLockTipClick; this.Info?.Name); this.b1o.SetMaxItemActive(!1); this.b1o.SetButtonItemLocalText("RoleBreakup"); this.AttributeLayout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(6); this.G1o), await this.yil.InitRoleActor()) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 88, "进入突破界面未传参")
+        e ? (this.yil = e; this.dFe = this.yil.RoleId; this.StarLayout = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(5); this.vke); this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(7)), await this.lqe.SetCurrencyItemList([ItemDefines_1.EItemId.Gold]); this.lqe.SetCloseCallBack(this.CloseClick); this.b1o = new CostItemGridComponent_1.CostItemGridComponent(this.GetItem(8); this.LevelUpClick; this.LevelUpLockTipClick; this.Info?.Name); this.b1o.SetMaxItemActive(!1); this.b1o.SetButtonItemLocalText("RoleBreakup"); this.AttributeLayout = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(6); this.G1o), await this.yil.InitRoleActor()) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 89, "进入突破界面未传参")
     }
     wgm()
     {

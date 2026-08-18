@@ -66,7 +66,7 @@ class PilotThrowTargetItem extends CommonMarkItem_1.CommonMarkItem
         this.RootItem?.SetUIRelativeLocation(UE.KismetMathLibrary.Conv_VectorDoubleToVector(this.TargetPosition));
         this.UpdateScale();
         this.GetItem(0)?.SetUIActive(!1);
-        this.i3l(), Log_1.Log.CheckInfo() && Log_1.Log.Info("PilotThrow", 31, "[PilotThrowTargetItem.OnStart] 初始化目标点", ["Id", ModelManager_1.ModelManager.PilotThrowModel.GetCurrentInteractHookPoint()])
+        this.i3l(), Log_1.Log.CheckInfo() && Log_1.Log.Info("PilotThrow", 32, "[PilotThrowTargetItem.OnStart] 初始化目标点", ["Id", ModelManager_1.ModelManager.PilotThrowModel.GetCurrentInteractHookPoint()])
     }
     i3l()
     {
@@ -88,7 +88,7 @@ class PilotThrowTargetItem extends CommonMarkItem_1.CommonMarkItem
     Close()
     {
         this.$pt?.PlayLevelSequenceByName("Close");
-        this.rvi && EffectSystem_1.EffectSystem.StopEffectById(this.rvi, "PilotThrowTargetItem", !1), Log_1.Log.CheckInfo() && Log_1.Log.Info("PilotThrow", 31, "[PilotThrowTargetItem.Close] 关闭目标点", ["Id", ModelManager_1.ModelManager.PilotThrowModel.GetCurrentInteractHookPoint()])
+        this.rvi && EffectSystem_1.EffectSystem.StopEffectById(this.rvi, "PilotThrowTargetItem", !1), Log_1.Log.CheckInfo() && Log_1.Log.Info("PilotThrow", 32, "[PilotThrowTargetItem.Close] 关闭目标点", ["Id", ModelManager_1.ModelManager.PilotThrowModel.GetCurrentInteractHookPoint()])
     }
     OnTick(t)
     {

@@ -9,6 +9,7 @@ Vector_1 = require("../../Core/Utils/Math/Vector");
 MathUtils_1 = require("../../Core/Utils/MathUtils");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 Global_1 = require("../Global");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
 class StareDetectParams
 {
     constructor()
@@ -16,7 +17,7 @@ class StareDetectParams
         this.NowTime = 0
     }
 }
-class TsAnimNotifyStateStareDetect extends UE.KuroAnimNotifyState
+class TsAnimNotifyStateStareDetect extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -30,6 +31,7 @@ class TsAnimNotifyStateStareDetect extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
+        super.Constructor();
         this.ParamsMap = new Map
     }
     K2_NotifyBegin(t, e, s)

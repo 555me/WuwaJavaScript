@@ -33,10 +33,10 @@ class SpecialEnergyBarPointItem extends UiPanelBase_1.UiPanelBase
         this.Odt = [];
         this.kdt = 0;
         this.Fdt = !1;
-        this.K_v = 1;
-        this.Q_v = 1;
-        this.X_v = 0;
-        this.Y_v = 0;
+        this.efv = 1;
+        this.tfv = 1;
+        this.ifv = 0;
+        this.rfv = 0;
         this.PNn = void 0
     }
     InitPrefabInfo(t, i; s = !0)
@@ -73,23 +73,23 @@ class SpecialEnergyBarPointItem extends UiPanelBase_1.UiPanelBase
     }
     SetEffectBasePercents(t; i = t; s = 0; e = s)
     {
-        this.K_v = t;
-        this.Q_v = i;
-        this.X_v = s;
-        this.Y_v = e;
-        this.GetUiNiagara(1).SetNiagaraVarFloat("Dissolve"; this.K_v);
-        this.GetUiNiagara(2).SetNiagaraVarFloat("Dissolve"; this.Q_v)
+        this.efv = t;
+        this.tfv = i;
+        this.ifv = s;
+        this.rfv = e;
+        this.GetUiNiagara(1).SetNiagaraVarFloat("Dissolve"; this.efv);
+        this.GetUiNiagara(2).SetNiagaraVarFloat("Dissolve"; this.tfv)
     }
     UpdatePercent(t; i = !0; s = 0)
     {
         var e = this.wdt - s;
         h = Math.ceil(t * e);
-        e = 0 < this.X_v ? this.X_v : this.wdt;
-        r = 0 < this.Y_v ? this.Y_v : this.wdt;
+        e = 0 < this.ifv ? this.ifv : this.wdt;
+        r = 0 < this.rfv ? this.rfv : this.wdt;
         o = Math.ceil(t * e);
         t = Math.ceil(t * r);
-        o = this.K_v * o / e;
-        e = this.Q_v * t / r;
+        o = this.efv * o / e;
+        e = this.tfv * t / r;
         if (this.GetUiNiagara(1).SetNiagaraVarFloat("Dissolve", o); this.GetUiNiagara(2).SetNiagaraVarFloat("Dissolve", e); this.GetUiNiagara(1).SetUIActive(0 < o); this.GetUiNiagara(2).SetUIActive(0 < e), i && this.qdt > h)
         {
             var a = EFFECT_DURATION + Time_1.Time.Now;

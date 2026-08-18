@@ -19,7 +19,7 @@ class RoleDevelopRoleData extends RoleDevelopRoleBaseData_1.RoleDevelopRoleBaseD
     {
         return ModelManager_1.ModelManager.RoleModel.GetRoleDataById(this.Id)
     }
-    eVp()
+    nVp()
     {
         return ModelManager_1.ModelManager.RoleModel.IsRoleOwned(this.Id)
     }
@@ -69,23 +69,23 @@ class RoleDevelopRoleData extends RoleDevelopRoleBaseData_1.RoleDevelopRoleBaseD
     }
     GetRoleLevel()
     {
-        return this.eVp() ? this.h9d().GetLevelData().GetLevel() : 1
+        return this.nVp() ? this.h9d().GetLevelData().GetLevel() : 1
     }
     GetRoleBreachLevel()
     {
-        return this.eVp() ? this.h9d().GetLevelData().GetBreachLevel() : 0
+        return this.nVp() ? this.h9d().GetLevelData().GetBreachLevel() : 0
     }
     GetRoleExp()
     {
-        return this.eVp() ? this.h9d().GetLevelData().GetExp() : 0
+        return this.nVp() ? this.h9d().GetLevelData().GetExp() : 0
     }
     IsRoleMaxLevel()
     {
-        return !!this.eVp() && this.h9d().GetLevelData().GetRoleIsMaxLevel()
+        return !!this.nVp() && this.h9d().GetLevelData().GetRoleIsMaxLevel()
     }
     IsRoleNeedBreakUp()
     {
-        return !this.eVp() || this.h9d().GetLevelData().GetRoleNeedBreakUp()
+        return !this.nVp() || this.h9d().GetLevelData().GetRoleNeedBreakUp()
     }
     GetRoleTargetLevel()
     {
@@ -101,7 +101,7 @@ class RoleDevelopRoleData extends RoleDevelopRoleBaseData_1.RoleDevelopRoleBaseD
     }
     GetWeaponInstance()
     {
-        if (this.eVp()) return ModelManager_1.ModelManager.WeaponModel.GetWeaponInstanceByRoleId(this.Id)
+        if (this.nVp()) return ModelManager_1.ModelManager.WeaponModel.GetWeaponInstanceByRoleId(this.Id)
     }
     GetWeaponName()
     {
@@ -151,17 +151,32 @@ class RoleDevelopRoleData extends RoleDevelopRoleBaseData_1.RoleDevelopRoleBaseD
     {
         return ModelManager_1.ModelManager.RoleModel.IsRoleOwned(this.Id)
     }
-    GetRecommendPhantomSuits(e)
+    GetRecommendPhantomSuits(e, t)
     {
-        var t = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleFetterRecommendInfo(this.Id);
-        if (!t) return [];
-        RoleDevelopUtil_1.RoleDevelopUtil.SortVisionFetterRecommendInfo(t);
-        e = e ?? RoleDevelopUtil_1.RoleDevelopUtil.GetDefaultRecommendFetterGroupId(this.Id);
-        return RoleDevelopUtil_1.RoleDevelopUtil.CreatePhantomSuitDataList(this.Id, t, e)
+        var r = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleFetterRecommendInfo(this.Id);
+        if (!r) return [];
+        RoleDevelopUtil_1.RoleDevelopUtil.SortVisionFetterRecommendInfo(r);
+        e = e ?? RoleDevelopUtil_1.RoleDevelopUtil.GetDefaultRecommendPlanId(this.Id);
+        return RoleDevelopUtil_1.RoleDevelopUtil.CreatePhantomSuitDataList(this.Id, r, e, t)
     }
-    GetRecommendFetterGroupId()
+    GetRecommendPlanId()
     {
-        return RoleDevelopUtil_1.RoleDevelopUtil.GetDefaultRecommendFetterGroupId(this.Id)
+        if (ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId === this.Id)
+        {
+            var e = ModelManager_1.ModelManager.RoleDevelopModel.SelectPlanId;
+            if (0 !== e) return e
+        }
+        return RoleDevelopUtil_1.RoleDevelopUtil.GetDefaultRecommendPlanId(this.Id)
+    }
+    GetRecommendFirstVisionMonsterId()
+    {
+        var e = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleFetterRecommendInfo(this.Id);
+        if (!e || 0 === e.length) return 0;
+        if (RoleDevelopUtil_1.RoleDevelopUtil.SortVisionFetterRecommendInfo(e), ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId !== this.Id) return e[0].GetMainPhantomList()[0]?.GetMonsterId() ?? 0;
+        const t = this.GetRecommendPlanId();
+        e = (e.find(e => e.GetPlanId() === t) ?? e.find(e => e.GetRecommendFetterGroupId() === t) ?? e[0]).GetMainPhantomList();
+        const r = ModelManager_1.ModelManager.RoleDevelopModel.SelectFirstVisionMonsterId;
+        return 0 !== r && e.some(e => e.GetMonsterId() === r) ? r : e[0]?.GetMonsterId() ?? 0
     }
 }
 exports.RoleDevelopRoleData = RoleDevelopRoleData;

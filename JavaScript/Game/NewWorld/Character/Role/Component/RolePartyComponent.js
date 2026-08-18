@@ -28,7 +28,7 @@ let RolePartyComponent = class RolePartyComponent extends EntityComponent_1.Enti
         o = ConfigManager_1.ConfigManager.InfluenceConfig.GetInfluenceConfig(o.PartyId);
         if (o)
             for (const n of o.PartyTags) t.AddTag(n);
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Role", 28, "势力.xlsx配置不存在", ["RoleId";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Role", 29, "势力.xlsx配置不存在", ["RoleId";
 e.GetRoleId()]);
         return !0
     }

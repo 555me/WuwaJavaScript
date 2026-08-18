@@ -26,9 +26,9 @@ class BehaviorTreeDefines
     static CanUseLevelAiBehaviorTree(e)
     {
         var e = e.GetComponent(0)?.GetPbEntityInitData();
-        return !!e?.ComponentsData && !!(e = (0, IComponent_1.getComponent)(e.ComponentsData, "LevelAiComponent")) && (void 0 !== e.BtTreeAsset && "" !== e.BtTreeAsset || !!this.dPv(e.CommonBtOverride))
+        return !!e?.ComponentsData && !!(e = (0, IComponent_1.getComponent)(e.ComponentsData, "LevelAiComponent")) && (void 0 !== e.BtTreeAsset && "" !== e.BtTreeAsset || !!this.W6v(e.CommonBtOverride))
     }
-    static dPv(e)
+    static W6v(e)
     {
         if (e)
         {
@@ -43,7 +43,7 @@ class BehaviorTreeDefines
         {
             var t = (0, IComponent_1.getComponent)(t.ComponentsData, "LevelAiComponent");
             r = t?.BtTreeAsset;
-            if (!r || "" === r) return this.dPv(t?.CommonBtOverride);
+            if (!r || "" === r) return this.W6v(t?.CommonBtOverride);
             let e = r.lastIndexOf("."); -
             1 === e && (e = r.length);
             var t = r.lastIndexOf("/", e - 1);

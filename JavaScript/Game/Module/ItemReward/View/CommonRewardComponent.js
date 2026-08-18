@@ -20,6 +20,7 @@ class CommonRewardComponent
         this.sOe = void 0;
         this.q9a = void 0;
         this.s$a = void 0;
+        this.lLt = void 0;
         this.Dwf = void 0;
         this.wMC = void 0;
         this.PMC = void 0;
@@ -41,7 +42,7 @@ class CommonRewardComponent
         };
         this.OnClickMaskButton = () =>
         {
-            this.HasButtons() || this.Dto.OnCloseView && this.Dto.OnCloseView()
+            (this.$Tt?.GetRewardInfo())?.DisableMaskClose || this.HasButtons() || this.Dto.OnCloseView && this.Dto.OnCloseView()
         };
         this.tNe = () =>
         {
@@ -67,6 +68,7 @@ class CommonRewardComponent
         this.s$a = new ButtonItem_1.ButtonItem(this.wMC.GetItemForComponent(this.PMC.RightButton));
         this.q9a?.SetFunction(this.tNe);
         this.s$a?.SetFunction(this.iNe);
+        this.lLt = this.wMC.GetButtonForComponent(this.PMC.MaskButton);
         t = this.wMC.GetItemForComponent(this.PMC.RewardItemLoopListItem);
         this.Dwf = new RewardItemLoopList_1.RewardItemLoopList, await this.Dwf.CreateByActorAsync(t.GetOwner(), t)
     }
@@ -159,8 +161,7 @@ class CommonRewardComponent
     ZGe(t)
     {
         t = t.GetRewardInfo();
-        t?.LeftBtnTextId ? (this.q9a?.SetShowText(t.LeftBtnTextId); this.q9a?.SetUiActive(!0)) : this.q9a?.SetUiActive(!1), t?.RightBtnTextId ? (this.s$a?.SetShowText(t.RightBtnTextId); this.s$a?.SetUiActive(!0)) : this.s$a?.SetUiActive(!1);
-        this.wMC.GetTextForComponent(this.PMC.ContinueText)?.SetUIActive(void 0 !== t.LeftBtnTextId || void 0 !== t.RightBtnTextId)
+        t?.LeftBtnTextId ? (this.q9a?.SetShowText(t.LeftBtnTextId); this.q9a?.SetUiActive(!0)) : this.q9a?.SetUiActive(!1), t?.RightBtnTextId ? (this.s$a?.SetShowText(t.RightBtnTextId); this.s$a?.SetUiActive(!0)) : this.s$a?.SetUiActive(!1), t?.DisableMaskClose ? this.lLt?.RootUIComp?.SetUIActive(!1) : this.lLt?.RootUIComp?.SetUIActive(!0)
     }
 }
 exports.CommonRewardComponent = CommonRewardComponent;

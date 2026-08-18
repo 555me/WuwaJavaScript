@@ -37,9 +37,9 @@ class TetrisController extends ControllerBase_1.ControllerBase
     }
     static SendCompleteRequest(e, t)
     {
-        Net_1.Net.Call(18376, e; e =>
+        Net_1.Net.Call(17673, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21250), t) && t()
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15438), t) && t()
         })
     }
 }(exports.TetrisController = TetrisController).E0 = 0;

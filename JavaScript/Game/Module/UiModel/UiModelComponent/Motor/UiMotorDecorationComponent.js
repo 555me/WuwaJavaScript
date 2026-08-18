@@ -27,11 +27,11 @@ let UiMotorDecorationComponent = class UiMotorDecorationComponent extends UiMode
         super(...arguments);
         this.HGg = new Map;
         this.ywr = void 0;
-        this.Ixp = () =>
+        this.Rxp = () =>
         {
             this.ShowAllDecoration(!1)
         };
-        this.Txp = () =>
+        this.Lxp = () =>
         {
             this.ShowAllDecoration(!0)
         }
@@ -42,11 +42,11 @@ let UiMotorDecorationComponent = class UiMotorDecorationComponent extends UiMode
     }
     OnStart()
     {
-        EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.BeforeUiModelLoadStart; this.Ixp), EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete; this.Txp)
+        EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.BeforeUiModelLoadStart; this.Rxp), EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete; this.Lxp)
     }
     OnEnd()
     {
-        EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.BeforeUiModelLoadStart; this.Ixp), EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete; this.Txp);
+        EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.BeforeUiModelLoadStart; this.Rxp), EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete; this.Lxp);
         this.RemoveAllDecorationHandle()
     }
     IsMotorModelLoaded()

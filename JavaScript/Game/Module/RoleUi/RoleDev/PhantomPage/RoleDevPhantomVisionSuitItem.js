@@ -24,7 +24,7 @@ class RoleDevPhantomVisionSuitItem extends GridProxyAbstract_1.GridProxyAbstract
         this.DLu = void 0;
         this.p5t = () =>
         {
-            this.Pe && (0 < this.Pe.DungeonId ? (this.zsd(this.Pe.DungeonId), ControllerHolder_1.ControllerHolder.RoleDevController.LogRoleDevSubPageClick(this.Pe.RoleId, 3, 19)) : 0 < this.Pe.FetterGroupId && (ControllerHolder_1.ControllerHolder.RoleDevController.LogRoleDevSubPageClick(this.Pe.RoleId, 3, 18); this.Jsd(this.Pe.FetterGroupId; this.Pe.RoleId)))
+            this.Pe && (0 < this.Pe.DungeonId ? (this.zsd(this.Pe.DungeonId), ControllerHolder_1.ControllerHolder.RoleDevController.LogRoleDevSubPageClick(this.Pe.RoleId, 3, 19)) : 0 < this.Pe.FetterGroupId && (ControllerHolder_1.ControllerHolder.RoleDevController.LogRoleDevSubPageClick(this.Pe.RoleId, 3, 18); this.Jsd(this.Pe.FetterGroupId; this.Pe.RoleId; this.Pe.RecommendGroupIds)))
         }
     }
     OnRegisterComponent()
@@ -68,10 +68,10 @@ class RoleDevPhantomVisionSuitItem extends GridProxyAbstract_1.GridProxyAbstract
         var e;
         ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("DungeonDetection") : (e = ModelManager_1.ModelManager.AdventureGuideModel?.GetSilentAreaDetectData(t)) && ControllerHolder_1.ControllerHolder.AdventureGuideController.IsMarkUnlock(e.Conf.MarkId) && (ModelManager_1.ModelManager.AdventureGuideModel?.SetFromManualDetect(!0), ControllerHolder_1.ControllerHolder.AdventureGuideController.RequestForDetection(Protocol_1.Aki.Protocol.r8n.Proto_SilentArea, e.Conf.LevelPlayList, t))
     }
-    Jsd(t, e)
+    Jsd(t, e, i)
     {
-        var i = ModelManager_1.ModelManager.RoleModel.IsRoleOwned(e);
-        UiManager_1.UiManager.OpenView("PhantomBattleFettersView", [t, e, i])
+        var r = ModelManager_1.ModelManager.RoleModel.IsRoleOwned(e);
+        UiManager_1.UiManager.OpenView("PhantomBattleFettersView", [t, e, r, i])
     }
 }
 exports.RoleDevPhantomVisionSuitItem = RoleDevPhantomVisionSuitItem;

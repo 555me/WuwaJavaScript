@@ -14,6 +14,7 @@ MathUtils_1 = require("../../Core/Utils/MathUtils");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 CharacterNameDefines_1 = require("../NewWorld/Character/Common/CharacterNameDefines");
 CharacterUnifiedStateTypes_1 = require("../NewWorld/Character/Common/Component/Abilities/CharacterUnifiedStateTypes");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
 traceColorRed = new UE.LinearColor(1, 0, 0, 1);
 traceColorGreen = new UE.LinearColor(0, 1, 0, 1);
 class JumpLandDetectParams
@@ -27,7 +28,7 @@ class JumpLandDetectParams
         this.SetGoThrough = !1
     }
 }
-class TsAnimNotifyStateJumpLandDetect extends UE.KuroAnimNotifyState
+class TsAnimNotifyStateJumpLandDetect extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -47,6 +48,7 @@ class TsAnimNotifyStateJumpLandDetect extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
+        super.Constructor();
         this.TsInited = !1;
         this.TmpVector = Vector_1.Vector.Create();
         this.TmpVector2 = Vector_1.Vector.Create();
@@ -82,7 +84,7 @@ class TsAnimNotifyStateJumpLandDetect extends UE.KuroAnimNotifyState
             ++t)
         {
             var u = f.Get(t);
-            if (u.bBlockingHit) return !UE.KuroCollisionLibrary.ActorHasTag(u.Actor; this.IgnoreActorTag, u.Item) && i.CharacterMovement.IsWalkable(u) ? ((u = Vector_1.Vector.Create(u.Location)).Subtraction(o, a.HeightOffset), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "JumpLandDetectStart", ["tempTarget", o], ["hitLocation", u], ["startLocation", n], ["detectOffset", h], ["finalLocation";
+            if (u.bBlockingHit) return !UE.KuroCollisionLibrary.ActorHasTag(u.Actor; this.IgnoreActorTag, u.Item) && i.CharacterMovement.IsWalkable(u) ? ((u = Vector_1.Vector.Create(u.Location)).Subtraction(o, a.HeightOffset), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "JumpLandDetectStart", ["tempTarget", o], ["hitLocation", u], ["startLocation", n], ["detectOffset", h], ["finalLocation";
 this.TmpVector2], ["actorHalfUpVector", c], ["ownerTransform";
 this.OwnerTransform], ["startTransform.location";
 this.TmpVector], ["startTransform.rotation";

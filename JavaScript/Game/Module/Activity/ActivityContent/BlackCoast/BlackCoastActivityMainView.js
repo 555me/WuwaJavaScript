@@ -77,7 +77,7 @@ this.SWa]]
     {
         var t, e;
         this.ActivityBaseData = this.OpenParam;
-        this.ActivityBaseData ? (t = []; e = this.GetItem(5); this.KTt = new BlackCoastRewardPanel_1.BlackCoastRewardPanel(this.ActivityBaseData), t.push(this.KTt.CreateThenShowByActorAsync(e.GetOwner())); this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)); this.lqe.SetCloseCallBack(this.AMo); this.lqe.SetTitle(this.ActivityBaseData.GetTitle()); this.S2t = new CommonRewardPopup_1.CommonRewardPopup(this.GetRootItem()); this.Vja = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(7); this.Hja), await Promise.all(t)) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "[BlackCoastActivity] 活动主页无数据")
+        this.ActivityBaseData ? (t = []; e = this.GetItem(5); this.KTt = new BlackCoastRewardPanel_1.BlackCoastRewardPanel(this.ActivityBaseData), t.push(this.KTt.CreateThenShowByActorAsync(e.GetOwner())); this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)); this.lqe.SetCloseCallBack(this.AMo); this.lqe.SetTitle(this.ActivityBaseData.GetTitle()); this.S2t = new CommonRewardPopup_1.CommonRewardPopup(this.GetRootItem()); this.Vja = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(7); this.Hja), await Promise.all(t)) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 38, "[BlackCoastActivity] 活动主页无数据")
     }
     OnStart()
     {

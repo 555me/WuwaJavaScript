@@ -27,7 +27,7 @@ class GameAudioModel extends ModelBase_1.ModelBase
     {
         var t = [];
         for (const o of this.u_l) o[1].CheckTimeOutCooldownRecords() && (o[1].Clear(), t.push(o[0]));
-        for (const e of t) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[EntityCooldownProbability] 记录的实体上所有AudioEvent都一定时间未使用过，删除该条记录", ["EntityId", e]);
+        for (const e of t) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[EntityCooldownProbability] 记录的实体上所有AudioEvent都一定时间未使用过，删除该条记录", ["EntityId", e]);
         this.u_l.delete(e)
     }
     CheckAudioProbabilityInfo(t, o, e; i = !0; r = !0; n = !0)

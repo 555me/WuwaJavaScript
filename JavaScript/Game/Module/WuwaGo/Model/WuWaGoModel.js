@@ -13,12 +13,12 @@ class WuWaGoModel extends ModelBase_1.ModelBase
     {
         super(...arguments);
         this.EnableDebug = !1;
-        this.ds0 = void 0
+        this.ys0 = void 0
     }
     get GameData()
     {
-        return this.ds0 || (this.ds0 = new WuWaGoGameData_1.WuWaGoGameData);
-        this.ds0
+        return this.ys0 || (this.ys0 = new WuWaGoGameData_1.WuWaGoGameData);
+        this.ys0
     }
     InitGameData(e, t)
     {
@@ -26,7 +26,7 @@ class WuWaGoModel extends ModelBase_1.ModelBase
     }
     ResetGameData()
     {
-        this.ds0?.Reset()
+        this.ys0?.Reset()
     }
     GetGrid(e)
     {

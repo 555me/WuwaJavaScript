@@ -33,7 +33,7 @@ class FloroRanchCardSelectView extends UiViewBase_1.UiViewBase
         this.lMd = !0;
         this.equ = e =>
         {
-            e ? (this.Kmu = e.vlu; this.OWu(); this.Og(); this.JV1(), ControllerHolder_1.ControllerHolder.UiNavigationNewController.MarkViewHandleRefreshNavigationDirty()) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 71, "刷新抽卡请求，返回数据为空")
+            e ? (this.Kmu = e.vlu; this.OWu(); this.Og(); this.JV1(), ControllerHolder_1.ControllerHolder.UiNavigationNewController.MarkViewHandleRefreshNavigationDirty()) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 72, "刷新抽卡请求，返回数据为空")
         };
         this.Y5i = () =>
         {
@@ -54,7 +54,7 @@ class FloroRanchCardSelectView extends UiViewBase_1.UiViewBase
             {
                 this.equ(e);
                 this.lMd = !0
-            })) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "抽卡刷新 allowedRefresh 为 false"))
+            })) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "抽卡刷新 allowedRefresh 为 false"))
         };
         this.L3e = () =>
         {
@@ -123,7 +123,7 @@ this.Ndu]]
         for (const e of i) e.StopAppearAnim();
         await this.kau.RefreshByDataAsync(this.Kmu.Yru);
         const t = (i = this.kau.GetLayoutItemList()).length;
-        if (0 === t) Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "刷新卡牌布局，卡牌列表为空，不播放动画");
+        if (0 === t) Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "刷新卡牌布局，卡牌列表为空，不播放动画");
         else
         {
             let e = 0;

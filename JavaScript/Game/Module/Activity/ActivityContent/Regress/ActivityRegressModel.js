@@ -39,7 +39,7 @@ class ActivityRegressModel extends ModelBase_1.ModelBase
         this.LastUnGetRewardLevelPlayId = 0;
         this.w$f = [];
         this.P$f = [];
-        this.NTv = [];
+        this.gGv = [];
         this.LatestBranch = 0;
         this.SaveInsIdList = [];
         this.NightmarePhantomInstInfoMap = new Map;
@@ -78,7 +78,7 @@ class ActivityRegressModel extends ModelBase_1.ModelBase
         this.bI1(), Info_1.Info.IsPlayInEditor && (this.Rfa = !0);
         this.w$f = CommonParamById_1.configCommonParamById.GetIntArrayConfig("BranchOneMainQuest") ?? [];
         this.P$f = CommonParamById_1.configCommonParamById.GetIntArrayConfig("BranchTwoMainQuest") ?? [];
-        this.NTv = CommonParamById_1.configCommonParamById.GetIntArrayConfig("BranchThreeMainQuest") ?? [];
+        this.gGv = CommonParamById_1.configCommonParamById.GetIntArrayConfig("BranchThreeMainQuest") ?? [];
         this.LatestBranch = CommonParamById_1.configCommonParamById.GetIntConfig("LatestBranch") ?? 0, !0
     }
     OnClear()
@@ -132,13 +132,13 @@ class ActivityRegressModel extends ModelBase_1.ModelBase
     }
     GetSignRewardConfigByIndex(e)
     {
-        if (void 0 === this.Zl1) Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 63, "回归活动->未初始化签到奖励配置!", ["activityId:";
+        if (void 0 === this.Zl1) Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 64, "回归活动->未初始化签到奖励配置!", ["activityId:";
 this.ActivityId], ["grade:";
 this.Grade]);
         else
         {
             if (!(e < 0 || e >= this.Zl1.length)) return this.Zl1[e];
-            Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 63, "回归活动->获取签到配置的索引越界", ["activityId:";
+            Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 64, "回归活动->获取签到配置的索引越界", ["activityId:";
 this.ActivityId], ["grade:";
 this.Grade], ["index:", e])
         }
@@ -156,7 +156,7 @@ this.Grade], ["index:", e])
             ItemInfo: i,
             ItemCount: r,
             RewardState: this.GetSignRewardState(e.SignDayNum)
-        } : (Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 63, "回流活动-ActivityRecallModel.GetSignRewardPreviewItemInfo()->", ["签到奖励的掉落包预览道具配置不存在, itemId:", t], ["itemConfig:", i]),
+        } : (Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 64, "回流活动-ActivityRecallModel.GetSignRewardPreviewItemInfo()->", ["签到奖励的掉落包预览道具配置不存在, itemId:", t], ["itemConfig:", i]),
         {
             ItemCount: 0,
             RewardState: 0
@@ -192,7 +192,7 @@ this.Grade], ["index:", e])
                 0 === r && (r = t; i = e)
             }), [r, i]
         }
-        return Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 63, "回归活动->掉落包预览道具不存在", ["dropId:", e]), [void 0, 0]
+        return Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 64, "回归活动->掉落包预览道具不存在", ["dropId:", e]), [void 0, 0]
     }
     GetDropPreviewRewardItemListForPreview(e)
     {
@@ -209,7 +209,7 @@ this.Grade], ["index:", e])
                 }, r];
                 a.push(o)
             }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 63, "回归活动->掉落包预览道具不存在", ["dropId:", e]);
+        else Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 64, "回归活动->掉落包预览道具不存在", ["dropId:", e]);
         return a
     }
     CheckSignRewardState(e, t)
@@ -403,7 +403,7 @@ this.Grade], ["index:", e])
     {
         var [e, t] = this.GetDropPreviewRewardTupleForPreview(e.TargetReward);
         r = ConfigManager_1.ConfigManager.ItemConfig.GetConfig(e);
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 63, "回流活动-ActivityRecallModel.GetRegressCultivateTaskRewardItemDataList()->", ["问卷调查奖励的掉落包预览道具配置不存在, itemId:", e], ["itemConfig:", r]), [
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 64, "回流活动-ActivityRecallModel.GetRegressCultivateTaskRewardItemDataList()->", ["问卷调查奖励的掉落包预览道具配置不存在, itemId:", e], ["itemConfig:", r]), [
         {
             IncId: 0,
             ItemId: e ?? 0
@@ -418,7 +418,7 @@ this.Grade], ["index:", e])
             ItemInfo: i,
             ItemCount: r,
             RewardState: this.ActivityData.GetQuestionnaireRewardState(e.Id)
-        } : (Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 63, "回流活动-ActivityRecallModel.GetQuestionRewardPreviewItemInfo()->", ["问卷调查奖励的掉落包预览道具配置不存在, itemId:", t], ["itemConfig:", i]),
+        } : (Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 64, "回流活动-ActivityRecallModel.GetQuestionRewardPreviewItemInfo()->", ["问卷调查奖励的掉落包预览道具配置不存在, itemId:", t], ["itemConfig:", i]),
         {
             ItemCount: 0,
             RewardState: 0
@@ -480,7 +480,7 @@ this.Grade], ["index:", e])
             ItemInfo: i,
             ItemCount: r,
             RewardState: this.ActivityData.GetTaskRewardState(e.Id)
-        } : (Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 63, "回流活动-ActivityRegressModel.GetRegressTaskRewardItemInfo()->", ["回归任务的奖励掉落包预览道具不存在, itemId:", t], ["itemConfig:", i]),
+        } : (Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 64, "回流活动-ActivityRegressModel.GetRegressTaskRewardItemInfo()->", ["回归任务的奖励掉落包预览道具不存在, itemId:", t], ["itemConfig:", i]),
         {
             ItemCount: 0,
             RewardState: 0
@@ -500,9 +500,9 @@ this.Grade], ["index:", e])
                     ItemInfo: o,
                     ItemCount: a,
                     RewardState: this.ActivityData.GetRegressTaskScoreRewardState(e)
-                }) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("ActivityRecall", 63, "回流活动-ActivityRecallModel.GetRegressScoreRewardInfoList()->回归任务的积分奖励的掉落包预览道具不存在", ["itemId:", i], ["itemCount:", a], ["RegressBonusReward", e.Id])
+                }) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("ActivityRecall", 64, "回流活动-ActivityRecallModel.GetRegressScoreRewardInfoList()->回归任务的积分奖励的掉落包预览道具不存在", ["itemId:", i], ["itemCount:", a], ["RegressBonusReward", e.Id])
             }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("ActivityRecall", 63, "回流活动-ActivityRecallModel.GetRegressScoreRewardInfoList()->回归任务的积分奖励配置异常，请检查积分奖励|RegressBonusReward配置!");
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("ActivityRecall", 64, "回流活动-ActivityRecallModel.GetRegressScoreRewardInfoList()->回归任务的积分奖励配置异常，请检查积分奖励|RegressBonusReward配置!");
         return r
     }
     GetFirstUnFinishMainQuestId()
@@ -649,28 +649,30 @@ this.Grade], ["index:", e])
     }
     GetCurrentMainLineQuest()
     {
-        var r = ModelManager_1.ModelManager.QuestNewModel.GetQuestsByType(1);
-        if (0 < r.length)
+        var i = ModelManager_1.ModelManager.QuestNewModel.GetQuestsByType(1);
+        if (0 < i.length)
         {
             let e = 0;
             t = 0;
-            for (const o of r)
+            r = 0;
+            for (const s of i)
             {
-                var i = this.w$f.includes(o.Id);
-                a = this.P$f.includes(o.Id);
-                if (!i && !a) return o.Id;
-                a && (t = o.Id), i && (e = o.Id)
+                var a = this.w$f.includes(s.Id);
+                o = this.P$f.includes(s.Id);
+                n = this.gGv.includes(s.Id);
+                if (!a && !o && !n) return s.Id;
+                n && (r = s.Id), o && (t = s.Id), a && (e = s.Id)
             }
-            return t ? t : e
+            return r ? r : t || e
         }
         return 0
     }
     GetCurrentMainLineBranch()
     {
         var e = ModelManager_1.ModelManager.QuestNewModel.GetQuestsByType(1);
-        return 0 < e.length ? this.VTv(e.map(e => e.Id)) : this.VTv(ModelManager_1.ModelManager.QuestNewModel.FinishedMainQuests)
+        return 0 < e.length ? this.fGv(e.map(e => e.Id)) : this.fGv(ModelManager_1.ModelManager.QuestNewModel.FinishedMainQuests)
     }
-    VTv(e)
+    fGv(e)
     {
         let t = 1;
         for (const r of e)
@@ -678,7 +680,7 @@ this.Grade], ["index:", e])
                 if (this.P$f.includes(r)) t = Math.max(t, 2);
                 else
                 {
-                    if (!this.NTv.includes(r)) return this.LatestBranch;
+                    if (!this.gGv.includes(r)) return this.LatestBranch;
                     t = Math.max(t, 3)
                 } return t
     }

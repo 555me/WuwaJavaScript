@@ -28,7 +28,7 @@ class FeiXueGoBtnItem extends UiPanelBase_1.UiPanelBase
         {
             var i;
             t = Math.max(0; this.Pe.UnlockTime / TimeUtil_1.TimeUtil.InverseMillisecond - TimeUtil_1.TimeUtil.GetServerTime());
-            t <= 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 43, `剩余时间显示失败，绯雪任务解锁时间戳小于当前时间戳，Id${this.Pe.Config.Id}，时间戳` + this.Pe.UnlockTime); this.wgC()) : (i = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(FeiXueDefine_1.FEIXUE_TIME_LEFT_TEXT_ID); t = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(t).CountDownText; this.GetText(1).SetText(i + t))
+            t <= 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 44, `剩余时间显示失败，绯雪任务解锁时间戳小于当前时间戳，Id${this.Pe.Config.Id}，时间戳` + this.Pe.UnlockTime); this.wgC()) : (i = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(FeiXueDefine_1.FEIXUE_TIME_LEFT_TEXT_ID); t = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat3(t).CountDownText; this.GetText(1).SetText(i + t))
         };
         this.iWg = () =>
         {

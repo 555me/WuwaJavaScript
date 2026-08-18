@@ -28,7 +28,7 @@ let FloroRanchTerrainDataComponent = class FloroRanchTerrainDataComponent extend
     }
     RefreshEntityData(e)
     {
-        e.h5n !== Protocol_1.Aki.Protocol.dou.Proto_Terrain ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanchTerrainDataComponent刷新数据类型错误", ["EntityType", e.h5n]) : (e = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchTerrain(e.s5n); this.TerrainData = e)
+        e.h5n !== Protocol_1.Aki.Protocol.dou.Proto_Terrain ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 59, "FloroRanchTerrainDataComponent刷新数据类型错误", ["EntityType", e.h5n]) : (e = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchTerrain(e.s5n); this.TerrainData = e)
     }
     Info()
     {

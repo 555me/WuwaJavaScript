@@ -156,10 +156,10 @@ let SceneItemInhaledItemComponent = SceneItemInhaledItemComponent_1 = class Scen
     rtl()
     {
         var t;
-        this.e_l < 0 || this.wmo < 0 || this.t_l < 0 || ((t = Protocol_1.Aki.Protocol.CC_.create()).uhh = ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.OwnerId : ModelManager_1.ModelManager.CreatureModel.GetPlayerId(); t.h5n = this.t_l; t.i_l = MathUtils_1.MathUtils.NumberToLong(this.e_l); t.r5n = this.wmo; t.r_l = [MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId())], Net_1.Net.Call(29183, t; t =>
+        this.e_l < 0 || this.wmo < 0 || this.t_l < 0 || ((t = Protocol_1.Aki.Protocol.CC_.create()).uhh = ModelManager_1.ModelManager.GameModeModel.IsMulti ? ModelManager_1.ModelManager.OnlineModel.OwnerId : ModelManager_1.ModelManager.CreatureModel.GetPlayerId(); t.h5n = this.t_l; t.i_l = MathUtils_1.MathUtils.NumberToLong(this.e_l); t.r5n = this.wmo; t.r_l = [MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId())], Net_1.Net.Call(24140, t; t =>
         {
-            t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 20666)
-        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 31, "成功吸取污染物"))
+            t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 21846)
+        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("Temp", 32, "成功吸取污染物"))
     }
     OTl()
     {

@@ -59,7 +59,7 @@ let PasserbyGeneratorComponent = class PasserbyGeneratorComponent extends Entity
         {
             var t = r.SplineEntityId;
             o = new GameSplineComponent_1.GameSplineComponent(t);
-            o.Initialize() ? o.GetNumberOfSplinePoints() && this.Tin.push(new SplineStateInfo(t; o.GetWorldLocationAtSplinePoint(0))) : Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 50, "行人生成器获取样条信息错误", ["PbDataId";
+            o.Initialize() ? o.GetNumberOfSplinePoints() && this.Tin.push(new SplineStateInfo(t; o.GetWorldLocationAtSplinePoint(0))) : Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 51, "行人生成器获取样条信息错误", ["PbDataId";
 this.EIe?.GetPbDataId()], ["SplinePbDataId", t])
         }
         return this.Tin.length || (this.Din = !1), !0
@@ -67,8 +67,8 @@ this.EIe?.GetPbDataId()], ["SplinePbDataId", t])
     OnTick(e)
     {
         if (this.Din)
-            for (const t of this.Tin) this.Rin(t.Location) ? t.InRange || (t.InRange = !0; this.Uin(t.PbDataId, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "进入生成范围", ["PbDataId";
-this.EIe?.GetPbDataId()])) : t.InRange && (t.InRange = !1; this.Uin(t.PbDataId, !1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("NPC", 50, "离开生成范围", ["PbDataId";
+            for (const t of this.Tin) this.Rin(t.Location) ? t.InRange || (t.InRange = !0; this.Uin(t.PbDataId, !0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "进入生成范围", ["PbDataId";
+this.EIe?.GetPbDataId()])) : t.InRange && (t.InRange = !1; this.Uin(t.PbDataId, !1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("NPC", 51, "离开生成范围", ["PbDataId";
 this.EIe?.GetPbDataId()])
     }
     Rin(e)
@@ -82,9 +82,9 @@ this.EIe?.GetPbDataId()])
         var o = Protocol_1.Aki.Protocol.rts.create();
         o.F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId());
         o.eKn = t;
-        o.tKn = e, Net_1.Net.Call(19739, o; e =>
+        o.tKn = e, Net_1.Net.Call(27406, o; e =>
         {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 50, "请求行人生成器生成NPC失败", ["CreatureId";
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 51, "请求行人生成器生成NPC失败", ["CreatureId";
 this.Hte?.CreatureData.GetCreatureDataId()], ["SplineId", t], ["ErrorCode", e.Q4n])
         })
     }

@@ -18,7 +18,8 @@ BattleUiSpecialRoleDataAiMiSi_1 = require("./SpecialRoleData/BattleUiSpecialRole
 BattleUiSpecialRoleDataFuLuoLuo_1 = require("./SpecialRoleData/BattleUiSpecialRoleDataFuLuoLuo");
 BattleUiSpecialRoleDataLuoSeLa_1 = require("./SpecialRoleData/BattleUiSpecialRoleDataLuoSeLa");
 BattleUiSpecialRoleDataLuPa_1 = require("./SpecialRoleData/BattleUiSpecialRoleDataLuPa");
-specialRoleDataClassMap = new Map([[1207, BattleUiSpecialRoleDataLuPa_1.BattleUiSpecialRoleDataLuPa], [1608, BattleUiSpecialRoleDataFuLuoLuo_1.BattleUiSpecialRoleDataFuLuoLuo], [1210, BattleUiSpecialRoleDataAiMiSi_1.BattleUiSpecialRoleDataAiMiSi], [1109, BattleUiSpecialRoleDataLuoSeLa_1.BattleUiSpecialRoleDataLuoSeLa]]);
+BattleUiSpecialRoleDataQingXiao_1 = require("./SpecialRoleData/BattleUiSpecialRoleDataQingXiao");
+specialRoleDataClassMap = new Map([[1207, BattleUiSpecialRoleDataLuPa_1.BattleUiSpecialRoleDataLuPa], [1608, BattleUiSpecialRoleDataFuLuoLuo_1.BattleUiSpecialRoleDataFuLuoLuo], [1210, BattleUiSpecialRoleDataAiMiSi_1.BattleUiSpecialRoleDataAiMiSi], [1109, BattleUiSpecialRoleDataLuoSeLa_1.BattleUiSpecialRoleDataLuoSeLa], [1413, BattleUiSpecialRoleDataQingXiao_1.BattleUiSpecialRoleDataQingXiao]]);
 class BattleUiRoleData
 {
     constructor()

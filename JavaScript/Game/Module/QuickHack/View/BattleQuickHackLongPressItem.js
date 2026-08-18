@@ -12,7 +12,7 @@ class BattleQuickHackLongPressItem extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.CurrentPressTime = 0;
-        this.Fl0 = 0
+        this.Kl0 = 0
     }
     OnRegisterComponent()
     {
@@ -25,22 +25,22 @@ class BattleQuickHackLongPressItem extends UiPanelBase_1.UiPanelBase
     StartLongPress(s)
     {
         this.CurrentPressTime = 0;
-        this.Fl0 = s;
+        this.Kl0 = s;
         this.cEo()
     }
     StopLongPress()
     {
         this.CurrentPressTime = 0;
-        this.Fl0 = 0;
+        this.Kl0 = 0;
         this.cEo()
     }
     Update(s)
     {
-        0 < this.Fl0 && (this.CurrentPressTime += s; this.cEo())
+        0 < this.Kl0 && (this.CurrentPressTime += s; this.cEo())
     }
     cEo()
     {
-        var s = this.Fl0 <= 0 ? 0 : this.CurrentPressTime >= this.Fl0 ? 1 : this.CurrentPressTime / this.Fl0;
+        var s = this.Kl0 <= 0 ? 0 : this.CurrentPressTime >= this.Kl0 ? 1 : this.CurrentPressTime / this.Kl0;
         this.GetTexture(0).SetFillAmount(s)
     }
 }

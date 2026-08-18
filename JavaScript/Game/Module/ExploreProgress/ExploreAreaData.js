@@ -273,7 +273,7 @@ class ExploreAreaData
             if (0 < t.Bb_)
             {
                 var o = r.GetMapMarkByPlayId(e);
-                if (1 === o?.HistoryState) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 69, "玩法状态转换成已完成", ["PlayId", e], ["MarkId", o?.MarkId], ["MarkName", ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(o?.MarkTitle ?? "")], ["ToState", a], ["ProtoData", t]), 2
+                if (1 === o?.HistoryState) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 70, "玩法状态转换成已完成", ["PlayId", e], ["MarkId", o?.MarkId], ["MarkName", ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey(o?.MarkTitle ?? "")], ["ToState", a], ["ProtoData", t]), 2
             }
             if (0 === a)
             {
@@ -289,7 +289,7 @@ class ExploreAreaData
         return Object.entries(e).forEach(([e, t]) =>
         {
             var r = this.x7l.get(t.Vb_);
-            r ? (a.has(r) || a.set(r, []), a.get(r).push(e)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 69, "没有找到探索项子类型映射到的探索类型", ["playId", e], ["playData", t])
+            r ? (a.has(r) || a.set(r, []), a.get(r).push(e)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70, "没有找到探索项子类型映射到的探索类型", ["playId", e], ["playData", t])
         }), a
     }
     async CheckUpdatePlayPointData()
@@ -327,7 +327,7 @@ class ExploreAreaData
     GetStoryProgress(e = !1)
     {
         var t = ConfigManager_1.ConfigManager.AreaConfig.GetStoryList(this.AreaId);
-        if (!t) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 69, "区域故事进度获取失败", ["areaId";
+        if (!t) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("ExploreProgress", 70, "区域故事进度获取失败", ["areaId";
 this.AreaId]), 0;
         var e = e ? 100 : 1;
         r = this.GetProgress();
@@ -435,7 +435,7 @@ this.AreaId]), 0;
     }
     GetLocalFinishRecommendExploreItems()
     {
-        if (this.IsShowRecommendPlayPoint()) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 69, "当前区域还存在未完成的推荐探索项显示"), [];
+        if (this.IsShowRecommendPlayPoint()) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70, "当前区域还存在未完成的推荐探索项显示"), [];
         var e = this.GetLocalAreaExplorePlayStateMap();
         const t = [];
         return e.forEach(e =>

@@ -167,13 +167,9 @@ this.CreatureData.GetPbDataId()]), !1;
         e = VehiclePathMoveController_1.VehiclePathMoveController.GetEntitySplineMoveInfo(this.Entity);
         this.SetAutonomous(t || !!e)
     }
-    OnEnd()
-    {
-        return this.ActorInternal?.IsValid() && (this.ActorInternal.OnDestroyed.Remove(this.OnActorDestroy); this.ActorInternal instanceof TsBaseVehicle_1.default && (this.ActorInternal.DitherEffectController?.Clear(); this.ActorInternal.DitherEffectController = void 0); this.Actor.PlatformActor?.IsValid()) && this.Actor.PlatformActor.K2_DetachFromActor(), super.OnEnd()
-    }
     OnClear()
     {
-        return super.OnClear()
+        return this.ActorInternal?.IsValid() && (this.ActorInternal.OnDestroyed.Remove(this.OnActorDestroy); this.ActorInternal instanceof TsBaseVehicle_1.default && (this.ActorInternal.DitherEffectController?.Clear(); this.ActorInternal.DitherEffectController = void 0); this.Actor.PlatformActor?.IsValid()) && this.Actor.PlatformActor.K2_DetachFromActor(), super.OnClear()
     }
     OnDisable(t)
     {
@@ -258,11 +254,11 @@ e.GetCreatureDataId()], ["ModelId", t])
     InitDefaultController(t)
     {
         this.DefaultControllerInternal = t.GetController();
-        this.DefaultController ? (this.DefaultController instanceof UE.AIController || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 57, "Character初始化的默认Controller基类为非AiController", ["CreatureData";
+        this.DefaultController ? (this.DefaultController instanceof UE.AIController || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 58, "Character初始化的默认Controller基类为非AiController", ["CreatureData";
 this.CreatureDataInternal.GetCreatureDataId()], ["ConfigType";
 this.CreatureDataInternal.GetEntityConfigType()], ["PbDataId";
 this.CreatureDataInternal.GetPbDataId()], ["DefaultController";
-this.DefaultController]); this.DefaultController instanceof UE.PlayerController && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 57, "Character初始化的默认Controller基类为PlayerController,下场的人将会导致Movement不执行", ["CreatureData";
+this.DefaultController]); this.DefaultController instanceof UE.PlayerController && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 58, "Character初始化的默认Controller基类为PlayerController,下场的人将会导致Movement不执行", ["CreatureData";
 this.CreatureDataInternal.GetCreatureDataId()], ["ConfigType";
 this.CreatureDataInternal.GetEntityConfigType()], ["PbDataId";
 this.CreatureDataInternal.GetPbDataId()]); this.DefaultController.Pawn === t && this.DefaultController.Pawn.DetachFromControllerPendingDestroy(); this.DefaultControllerInternal = void 0; this.CreateDefaultController(t))) : this.CreateDefaultController(t)
@@ -274,19 +270,19 @@ this.CreatureDataInternal.GetPbDataId()]); this.DefaultController.Pawn === t && 
     }
     RestoreDefaultController()
     {
-        this.DefaultController || Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 57, "[VehicleActorComponent.RestoreDefaultController] 没有DefaultController,将导致这个实体部分功能失效比如移动,查看OnStart 有无正常初始化DefaultController", ["Id";
+        this.DefaultController || Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 58, "[VehicleActorComponent.RestoreDefaultController] 没有DefaultController,将导致这个实体部分功能失效比如移动,查看OnStart 有无正常初始化DefaultController", ["Id";
 this.Entity.Id]);
         this.DefaultController.Possess(this.Actor)
     }
     SetActorRotation(t, e; i = !1)
     {
-        return MathUtils_1.MathUtils.IsValidRotator(t) ? (e = super.SetActorRotation(t, e, i); this.CachedActorRotation.DeepCopy(t); this.CachedRotationTime = Time_1.Time.Frame; this.CachedActorRotation.Quaternion(this.CachedActorQuat), e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 30, "SetActorRotation NaN"), !1)
+        return MathUtils_1.MathUtils.IsValidRotator(t) ? (e = super.SetActorRotation(t, e, i); this.CachedActorRotation.DeepCopy(t); this.CachedRotationTime = Time_1.Time.Frame; this.CachedActorRotation.Quaternion(this.CachedActorQuat), e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "SetActorRotation NaN"), !1)
     }
     SetActorRotationWithPriority(t, e, i; o = !1; r = !1)
     {
         var s = new FunctionRequestProxy_1.FunctionRequestWithPriority;
         return s.ModuleName = e;
-        s.Priority = i, !!this.SetRotationRequestProxy.DecideCall(s) && (this.ShowDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 57, "[CharacterActorComponent.SetActorRotationWithPriority] 修改Rotation", ["EntityId";
+        s.Priority = i, !!this.SetRotationRequestProxy.DecideCall(s) && (this.ShowDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 58, "[CharacterActorComponent.SetActorRotationWithPriority] 修改Rotation", ["EntityId";
 this.Entity.Id], ["module", e], ["rotation", t], ["oldRotation";
 this.ActorRotationProxy]), o && EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.RequestClearMeshRotationBuffer); this.SetActorRotation(t, e, r), !0)
     }
@@ -294,7 +290,7 @@ this.ActorRotationProxy]), o && EventSystem_1.EventSystem.EmitWithTarget(this.En
     {
         let s = !1;
         var h;
-        return MathUtils_1.MathUtils.IsValidVector(t) && MathUtils_1.MathUtils.IsValidRotator(e) ? (s = !r || ((h = new FunctionRequestProxy_1.FunctionRequestWithPriority).ModuleName = i; h.Priority = r; this.SetRotationRequestProxy.DecideCall(h)) ? super.SetActorLocationAndRotation(t, e, i, o) : super.SetActorLocation(t, i, o); this.ResetTransformCachedTime(); this.OnTeleport(), s) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 30, "SetActorLocationAndRotation NaN"), !1)
+        return MathUtils_1.MathUtils.IsValidVector(t) && MathUtils_1.MathUtils.IsValidRotator(e) ? (s = !r || ((h = new FunctionRequestProxy_1.FunctionRequestWithPriority).ModuleName = i; h.Priority = r; this.SetRotationRequestProxy.DecideCall(h)) ? super.SetActorLocationAndRotation(t, e, i, o) : super.SetActorLocation(t, i, o); this.ResetTransformCachedTime(); this.OnTeleport(), s) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "SetActorLocationAndRotation NaN"), !1)
     }
     SetActorTransform(t, e; i = !0; o = void 0)
     {

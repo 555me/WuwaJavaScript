@@ -52,7 +52,7 @@ class BulletActionChild extends BulletActionBase_1.BulletActionBase
         {
             var e = this.L5o[t];
             l = t;
-            if (!(e.RowName <= MathCommon_1.MathCommon.KindaSmallNumber || 0 !== e.Condition) && !(0 < e.Num && !(this.ChildInfo.HaveSummonedBulletNumber[l] < e.Num) || (e.Delay < 0 && Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, "子弹Delay为负数！", ["Bullet";
+            if (!(e.RowName <= MathCommon_1.MathCommon.KindaSmallNumber || 0 !== e.Condition) && !(0 < e.Num && !(this.ChildInfo.HaveSummonedBulletNumber[l] < e.Num) || (e.Delay < 0 && Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 21, "子弹Delay为负数！", ["Bullet";
 this.BulletInfo.BulletRowName]); this.BulletInfo.LiveTime < e.Delay * TimeUtil_1.TimeUtil.InverseMillisecond + this.ChildInfo.HaveSummonedBulletNumber[l] * e.Interval * TimeUtil_1.TimeUtil.InverseMillisecond)))
             {
                 this.ChildInfo.HaveSummonedBulletNumber[l]++;
@@ -62,7 +62,6 @@ this.BulletInfo.BulletRowName]); this.BulletInfo.LiveTime < e.Delay * TimeUtil_1
                     SkillContextId: this.BulletInfo.BulletInitParams.SkillContextId,
                     ParentTargetId: this.BulletInfo.Target?.Id,
                     ParentId: this.BulletInfo.Entity.Id,
-                    DtType: this.BulletInfo.BulletInitParams.DtType,
                     BattleContext: this.BulletInfo.BulletInitParams.BattleContext,
                     ParentIds: void 0
                 }; this.BulletInfo.ContextId);

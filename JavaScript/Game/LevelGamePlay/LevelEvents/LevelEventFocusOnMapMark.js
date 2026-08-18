@@ -27,7 +27,7 @@ class LevelEventFocusOnMapMark extends LevelGeneralBase_1.LevelEventBase
                 this.yu_(a.MapMarkType);
                 break;
             default:
-                Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 63, "[LevelEventFocusOnMapMark]未定义类型", ["MapMarkType", a.MapMarkType.Type]);
+                Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 64, "[LevelEventFocusOnMapMark]未定义类型", ["MapMarkType", a.MapMarkType.Type]);
                 this.Finish()
         }
         else this.Finish()
@@ -36,7 +36,7 @@ class LevelEventFocusOnMapMark extends LevelGeneralBase_1.LevelEventBase
     {
         var e = e.MarkId;
         r = ConfigManager_1.ConfigManager.MapConfig.SearchMarkConfig(e);
-        void 0 === r ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 63, "[LevelEventFocusOnMapMark]HandleCustomMapFocus->找不到对应的标记配置", ["markId", e]) : (e = {
+        void 0 === r ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 64, "[LevelEventFocusOnMapMark]HandleCustomMapFocus->找不到对应的标记配置", ["markId", e]) : (e = {
             MarkId: e,
             MarkType: r.ObjectType
         }, ControllerHolder_1.ControllerHolder.WorldMapController.OpenView(2, !1, e));

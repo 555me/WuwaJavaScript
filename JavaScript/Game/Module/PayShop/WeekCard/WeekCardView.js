@@ -31,9 +31,9 @@ class WeekCardView extends UiTabViewBase_1.UiTabViewBase
         this.ILg = [new WeekCardItem_1.WeekCardItem, new WeekCardItem_1.WeekCardItem, new WeekCardItem_1.WeekCardItem];
         this.TLg = void 0;
         this.bLg = new WeekCardScoreItem_1.WeekCardScoreItem;
-        this.w60 = 0;
+        this._80 = 0;
         this.HLn = void 0;
-        this.YRv = !1;
+        this.EOv = !1;
         this.RLg = () =>
         {
             this.LLg()
@@ -73,8 +73,8 @@ this.mji]]
     async OnBeforeStartAsync()
     {
         var e;
-        this.w60 = "NewPlayerWeekCardView" === this.GetViewName() ? 1 : 0;
-        this.HLn = ModelManager_1.ModelManager.WeekCardModel?.GetViewModel(this.w60), void 0 !== this.HLn && (this.wLg(), await this.HLn.RequestInfo(), PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().GetIfNeedQueryProductInfoForce() && await ControllerHolder_1.ControllerHolder.PayGiftController.QueryPayGiftInfoAsync(), await Promise.all([this.PLg();
+        this._80 = "NewPlayerWeekCardView" === this.GetViewName() ? 1 : 0;
+        this.HLn = ModelManager_1.ModelManager.WeekCardModel?.GetViewModel(this._80), void 0 !== this.HLn && (this.wLg(), await this.HLn.RequestInfo(), PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().GetIfNeedQueryProductInfoForce() && await ControllerHolder_1.ControllerHolder.PayGiftController.QueryPayGiftInfoAsync(), await Promise.all([this.PLg();
 this.ALg();
 this.DLg()]), void 0 !== (e = this.HLn.GetPayGiftId())) && this.G3a(e)
     }
@@ -96,7 +96,7 @@ this.DLg()]), void 0 !== (e = this.HLn.GetPayGiftId())) && this.G3a(e)
     }
     async O3a()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Shop", 27, "OpenThirdPartyMessageBox"), await PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().OpenMessageBox(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyUserId(), 3, 0)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Shop", 28, "OpenThirdPartyMessageBox"), await PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk().OpenMessageBox(ModelManager_1.ModelManager.PlayerInfoModel.GetThirdPartyUserId(), 3, 0)
     }
     async PLg()
     {
@@ -131,9 +131,9 @@ this.GetItem(2).GetOwner()];
         this.kLg();
         this.iFi();
         this.mGe();
-        this.vEv()
+        this.Uxv()
     }
-    vEv()
+    Uxv()
     {
         this.TrySetSpriteByPath(this.HLn?.GetDiscountTexturePath(); this.GetSprite(12), !1)
     }
@@ -150,8 +150,8 @@ this.GetItem(2).GetOwner()];
         {
             e.RefreshTime()
         }), e <= 0);
-        e = t && !this.YRv;
-        return this.YRv = t, e
+        e = t && !this.EOv;
+        return this.EOv = t, e
     }
     ULg()
     {

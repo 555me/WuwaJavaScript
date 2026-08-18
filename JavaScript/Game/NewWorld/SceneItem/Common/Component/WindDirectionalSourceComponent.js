@@ -39,7 +39,7 @@ let WindDirectionalSourceComponent = class WindDirectionalSourceComponent extend
         {
             var i;
             n = GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(t);
-            n ? (i = this.y8c?.get(n)) ? (this.v8c?.SetStrength(i.Strength); this.v8c?.SetSpeed(i.Speed)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 72, "[WindDirectionalSourceComponent]实体状态切换到了风力组件没有配置 " + n) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 72, "[WindDirectionalSourceComponent]实体状态没有对应的TagName，可能漏提交了 " + t)
+            n ? (i = this.y8c?.get(n)) ? (this.v8c?.SetStrength(i.Strength); this.v8c?.SetSpeed(i.Speed)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 73, "[WindDirectionalSourceComponent]实体状态切换到了风力组件没有配置 " + n) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[WindDirectionalSourceComponent]实体状态没有对应的TagName，可能漏提交了 " + t)
         }
     }
     get S8c()
@@ -61,7 +61,7 @@ let WindDirectionalSourceComponent = class WindDirectionalSourceComponent extend
     {
         var t;
         return this.QJr = this.Entity.GetComponent(1);
-        this.QJr?.Owner?.IsValid() ? (GlobalData_1.GlobalData.IsPlayInEditor ? (this.v8c = ue_1.KuroRenderingEditorBPPluginBPLibrary.AddInstanceComponent(this.QJr.Owner, ue_1.WindDirectionalSourceComponent.StaticClass()); this.v8c.K2_AttachToComponent(this.QJr.Owner.RootComponent, FNameUtil_1.FNameUtil.NONE, 2, 2, 2, !1)) : this.v8c = this.QJr?.Owner?.D_AddComponentByClass(ue_1.WindDirectionalSourceComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransformDouble, !1); this.p8c && (t = this.p8c.WindSource.Rot, MathUtils_1.MathUtils.CommonTempRotator.Set(t.Y ?? 0, t.Z ?? 0, t.X ?? 0); this.v8c.K2_SetRelativeRotation(MathUtils_1.MathUtils.CommonTempRotator.ToUeRotator(), !1, void 0, !1)); this.v8c?.SetWindType(this.S8c), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.g_n), void 0 !== this.QJr) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 72, "[WindDirectionalSourceComponent]实体没有Owner Actor"), !1)
+        this.QJr?.Owner?.IsValid() ? (GlobalData_1.GlobalData.IsPlayInEditor ? (this.v8c = ue_1.KuroRenderingEditorBPPluginBPLibrary.AddInstanceComponent(this.QJr.Owner, ue_1.WindDirectionalSourceComponent.StaticClass()); this.v8c.K2_AttachToComponent(this.QJr.Owner.RootComponent, FNameUtil_1.FNameUtil.NONE, 2, 2, 2, !1)) : this.v8c = this.QJr?.Owner?.D_AddComponentByClass(ue_1.WindDirectionalSourceComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransformDouble, !1); this.p8c && (t = this.p8c.WindSource.Rot, MathUtils_1.MathUtils.CommonTempRotator.Set(t.Y ?? 0, t.Z ?? 0, t.X ?? 0); this.v8c.K2_SetRelativeRotation(MathUtils_1.MathUtils.CommonTempRotator.ToUeRotator(), !1, void 0, !1)); this.v8c?.SetWindType(this.S8c), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.g_n), void 0 !== this.QJr) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[WindDirectionalSourceComponent]实体没有Owner Actor"), !1)
     }
     OnEnd()
     {

@@ -30,7 +30,7 @@ class MoraleFlagMonsterInfoPanel extends UiPanelBase_1.UiPanelBase
         this.OnBtnTrack = () =>
         {
             var e = this.FlagData.Config.MarkId;
-            e <= 0 ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "跳转标记id小于等于0") : (ConfigManager_1.ConfigManager.MoraleConfig?.GetMoraleMarkIsAutoTrack() && !ModelManager_1.ModelManager.MapModel?.IsMarkTracking(e) && ControllerHolder_1.ControllerHolder.MapController.RequestTrackMapMark(
+            e <= 0 ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70, "跳转标记id小于等于0") : (ConfigManager_1.ConfigManager.MoraleConfig?.GetMoraleMarkIsAutoTrack() && !ModelManager_1.ModelManager.MapModel?.IsMarkTracking(e) && ControllerHolder_1.ControllerHolder.MapController.RequestTrackMapMark(
             {
                 MarkType: 29,
                 MarkId: e,

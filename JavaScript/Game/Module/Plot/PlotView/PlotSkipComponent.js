@@ -49,13 +49,13 @@ class PlotSkipComponent
                 this?.dce && (this.ro_ = !1; this.rsa?.())
             }), i.FunctionMap.set(2, () =>
             {
-                this?.dce && (ModelManager_1.ModelManager.PlotModel.PlotConfig.IsSkipConfirmBoxShow = this.tZi; this.ro_ = !1; this.MBv(); this.nZi?.())
-            }); this.ro_ = ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)) : this.nZi?.() : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "剧情梗概", ["text";
+                this?.dce && (ModelManager_1.ModelManager.PlotModel.PlotConfig.IsSkipConfirmBoxShow = this.tZi; this.ro_ = !1; this.gry(); this.nZi?.())
+            }); this.ro_ = ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)) : this.nZi?.() : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "剧情梗概", ["text";
 this.uCa]); i = {
                 Text: this.uCa,
                 ConfirmFunc: () =>
                 {
-                    this?.dce && (this.qPm = !1; this.MBv(); this.nZi?.())
+                    this?.dce && (this.qPm = !1; this.gry(); this.nZi?.())
                 },
                 CancelFunc: () =>
                 {
@@ -109,7 +109,7 @@ this.uCa]); i = {
     {
         return this.dce
     }
-    MBv()
+    gry()
     {
         this.dce = !1;
         this.oZi?.SetUIActive(!1)

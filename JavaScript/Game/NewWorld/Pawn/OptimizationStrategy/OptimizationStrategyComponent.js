@@ -46,12 +46,12 @@ let OptimizationStrategyComponent = OptimizationStrategyComponent_1 = class Opti
     OnInitData(t)
     {
         var t = t.GetParam(OptimizationStrategyComponent_1);
-        return !t || t.length <= 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 57, "[OptimizationStrategyComponent] 初始化基础数据失败"), !1) : (t = t[0]) ? (this.m5u = t.PerformanceOptimizationList, !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 57, "[OptimizationStrategyComponent] 初始化数据失败"), !1)
+        return !t || t.length <= 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "[OptimizationStrategyComponent] 初始化基础数据失败"), !1) : (t = t[0]) ? (this.m5u = t.PerformanceOptimizationList, !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 58, "[OptimizationStrategyComponent] 初始化数据失败"), !1)
     }
     OnStart()
     {
         return this.vtn = this.Entity.GetComponent(94);
-        this.vtn ? (this.d5u = new Array; this.p5u(); this.v5u(), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.f5u) || EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.f5u), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.H0n) || EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.H0n); this.Rnn(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Optimization", 57, "[OptimizationStrategyComponent] OnStart"), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Optimization", 57, "[OptimizationStrategyComponent] 组件缺失", ["RangeComponent", !!this.vtn]), !1)
+        this.vtn ? (this.d5u = new Array; this.p5u(); this.v5u(), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.f5u) || EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.f5u), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.H0n) || EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.H0n); this.Rnn(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Optimization", 58, "[OptimizationStrategyComponent] OnStart"), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Optimization", 58, "[OptimizationStrategyComponent] 组件缺失", ["RangeComponent", !!this.vtn]), !1)
     }
     p5u()
     {
@@ -63,7 +63,7 @@ let OptimizationStrategyComponent = OptimizationStrategyComponent_1 = class Opti
     AddOptimizationStrategy(t)
     {
         var e = OptimizationStragyHelper_1.EPerformanceOptimizationMap[t];
-        e ? (e = new e; this.d5u.push(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Optimization", 57, "[OptimizationStrategyComponent] AddOptimizationStrategy", ["type", t])) : Log_1.Log.CheckError() && Log_1.Log.Error("Optimization", 57, "[OptimizationStrategyComponent] 未找到对应的Profile", ["type", t])
+        e ? (e = new e; this.d5u.push(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Optimization", 58, "[OptimizationStrategyComponent] AddOptimizationStrategy", ["type", t])) : Log_1.Log.CheckError() && Log_1.Log.Error("Optimization", 58, "[OptimizationStrategyComponent] 未找到对应的Profile", ["type", t])
     }
     v5u()
     {
@@ -85,7 +85,7 @@ let OptimizationStrategyComponent = OptimizationStrategyComponent_1 = class Opti
     {
         return this.y5u();
         this.d5u = void 0;
-        this.Uai = !1, EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.f5u) || EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.f5u), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.H0n) || EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.H0n), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.Rnn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.Rnn), Log_1.Log.CheckInfo() && Log_1.Log.Info("Optimization", 57, "[OptimizationStrategyComponent] OnEnd"), !0
+        this.Uai = !1, EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.f5u) || EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.f5u), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.H0n) || EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.H0n), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.Rnn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.Rnn), Log_1.Log.CheckInfo() && Log_1.Log.Info("Optimization", 58, "[OptimizationStrategyComponent] OnEnd"), !0
     }
 };
 OptimizationStrategyComponent = OptimizationStrategyComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(236)], OptimizationStrategyComponent);

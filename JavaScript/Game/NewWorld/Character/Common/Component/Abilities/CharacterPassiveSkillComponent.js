@@ -109,7 +109,7 @@ let CharacterPassiveSkillComponent = class CharacterPassiveSkillComponent extend
         if ((r = e ? i?.[e] ?? s?.[e] : r) && r instanceof Entity_1.Entity) return r;
         CombatLog_1.CombatLog.Error("PassiveSkill"; this.Entity, "被动技能Entity非法", ["targetKey", e], ["skillId", t])
     }
-    yUv(t, e)
+    fXv(t, e)
     {
         return t.IsShareAllCdSkill && t.CDType === OwnerType ? ShareAllCdSkillEntityId : e.Id
     }
@@ -132,7 +132,7 @@ let CharacterPassiveSkillComponent = class CharacterPassiveSkillComponent extend
             var e = TriggerType_1.ETriggerEvent[r.TriggerType];
             if (!r.TriggerType || void 0 === e) return CombatLog_1.CombatLog.Error("PassiveSkill"; this.Entity, "被动技能配置错误，缺少触发类型", ["skillId", s]), !1;
             if (e === TriggerType_1.ETriggerEvent.GlobalDamageTrigger && !GlobalTriggerWhitelist.includes(s)) return CombatLog_1.CombatLog.Error("PassiveSkill"; this.Entity, "禁止白名单之外的被动使用全局伤害监听", ["skillId", s]), !1;
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 19, "角色添加被动技能", ["owner";
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 20, "角色添加被动技能", ["owner";
 this.Entity.Id], ["skillId", s]);
             e = this.xOr.AddTrigger(
             {
@@ -144,12 +144,12 @@ this.Entity.Id], ["skillId", s]);
             }, (t, e) =>
             {
                 var i = this.jxm(s, r.InstigatorType, t, e);
-                i && (t = this.jxm(s, r.CDType, t, e)) && (t = this.yUv(r, t); this.CheckSkillHasAuthority(r)) && !this.BOr?.IsPassiveSkillInCd(s, t) && this.ExecuteAction(s, i, t, e)
+                i && (t = this.jxm(s, r.CDType, t, e)) && (t = this.fXv(r, t); this.CheckSkillHasAuthority(r)) && !this.BOr?.IsPassiveSkillInCd(s, t) && this.ExecuteAction(s, i, t, e)
             }, () =>
             {
                 if ("Owner" === r.CDType)
                 {
-                    var t = this.yUv(r; this.Entity);
+                    var t = this.fXv(r; this.Entity);
                     if (this.BOr?.IsPassiveSkillInCd(s, t)) return !1
                 }
                 return this.CheckSkillHasAuthority(r)
@@ -174,7 +174,7 @@ this.Entity.Id], ["skillId", s]);
             var i = this.bOr.get(t);
             if (void 0 !== i)
             {
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 19, "角色失去被动技能", ["owner";
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 20, "角色失去被动技能", ["owner";
 this.Entity.Id], ["skillId", t]);
                 this.xOr.RemoveTrigger(i.TriggerHandle);
                 for (const s of i.Actions) s.Action === ESkillAction.Customize && s.Formula?.Dispose();

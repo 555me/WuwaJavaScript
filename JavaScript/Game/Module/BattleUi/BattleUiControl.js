@@ -58,11 +58,11 @@ class BattleUiControl extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(24045; this.Omc), Net_1.Net.Register(19418; this.qmc), Net_1.Net.Register(22930; this.k40)
+        Net_1.Net.Register(20831; this.Omc), Net_1.Net.Register(15584; this.qmc), Net_1.Net.Register(20515; this.gV0)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(24045), Net_1.Net.UnRegister(19418), Net_1.Net.UnRegister(22930)
+        Net_1.Net.UnRegister(20831), Net_1.Net.UnRegister(15584), Net_1.Net.UnRegister(20515)
     }
     static RefreshWorldFormationInputType()
     {
@@ -312,7 +312,7 @@ BattleUiControl.qmc = e =>
 {
     ModelManager_1.ModelManager.BattleUiModel.RemoveGuest(e.hdc)
 };
-BattleUiControl.k40 = e =>
+BattleUiControl.gV0 = e =>
 {
     ModelManager_1.ModelManager.BattleUiModel.TowerMergeHeadStateData?.UpdateTowerMonsterHpInfo(e)
 };

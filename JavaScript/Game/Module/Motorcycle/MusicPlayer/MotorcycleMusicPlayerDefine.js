@@ -3,7 +3,8 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.motorPlayModeName = exports.motorMusicPlayModeIcon = void 0;
+exports.motorPlayModeName = exports.motorMusicPlayModeIcon = exports.DEFAULT_ALBUM_ID = void 0;
+exports.DEFAULT_ALBUM_ID = 1;
 exports.motorMusicPlayModeIcon = {
     [0]: "SP_BtnPlayerFuncSequential",
     1: "SP_BtnPlayerFuncRandom",

@@ -114,7 +114,7 @@ this.AMo]]
         this.$Eo = CommonParamById_1.configCommonParamById.GetFloatConfig("SignalDecodeFailStopTime") ?? .8;
         this.YEo = CommonParamById_1.configCommonParamById.GetFloatConfig("SignalDecodeSuccessRange") ?? 50;
         this.qEo = this.OpenParam;
-        this.qEo && ((i = SignalDecodeGamePlayById_1.configSignalDecodeGamePlayById.GetConfig(this.qEo)) ? this.sso(i) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "找不到信号破译配置", ["id";
+        this.qEo && ((i = SignalDecodeGamePlayById_1.configSignalDecodeGamePlayById.GetConfig(this.qEo)) ? this.sso(i) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "找不到信号破译配置", ["id";
 this.qEo]))
     }
     OnAfterShow()
@@ -166,13 +166,13 @@ this.qEo]))
     sso(i)
     {
         var t, e, s;
-        i.SignalData1 ? (this.GEo = []; s = this.GetItem(1); t = this.GetItem(0); e = new SignalDecodeTabItem_1.SignalDecodeTabItem(1, i.SignalData1, s); this.GEo.push(e); s.SetUIActive(!0), i.SignalData2 && (e = LguiUtil_1.LguiUtil.CopyItem(s, t); e = new SignalDecodeTabItem_1.SignalDecodeTabItem(2, i.SignalData2, e); this.GEo.push(e)), i.SignalData3 && (e = LguiUtil_1.LguiUtil.CopyItem(s, t); e = new SignalDecodeTabItem_1.SignalDecodeTabItem(3, i.SignalData3, e); this.GEo.push(e)), i.SignalData4 && (e = LguiUtil_1.LguiUtil.CopyItem(s, t); s = new SignalDecodeTabItem_1.SignalDecodeTabItem(4, i.SignalData4, e); this.GEo.push(s))) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "找不到信号1", ["id";
+        i.SignalData1 ? (this.GEo = []; s = this.GetItem(1); t = this.GetItem(0); e = new SignalDecodeTabItem_1.SignalDecodeTabItem(1, i.SignalData1, s); this.GEo.push(e); s.SetUIActive(!0), i.SignalData2 && (e = LguiUtil_1.LguiUtil.CopyItem(s, t); e = new SignalDecodeTabItem_1.SignalDecodeTabItem(2, i.SignalData2, e); this.GEo.push(e)), i.SignalData3 && (e = LguiUtil_1.LguiUtil.CopyItem(s, t); e = new SignalDecodeTabItem_1.SignalDecodeTabItem(3, i.SignalData3, e); this.GEo.push(e)), i.SignalData4 && (e = LguiUtil_1.LguiUtil.CopyItem(s, t); s = new SignalDecodeTabItem_1.SignalDecodeTabItem(4, i.SignalData4, e); this.GEo.push(s))) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "找不到信号1", ["id";
 this.qEo])
     }
     eSo(i)
     {
         var t, e, s;
-        this.GEo && 0 !== this.GEo.length && (t = this.GEo[i - 1].WaveformId, (e = SignalDecodeWaveformById_1.configSignalDecodeWaveformById.GetConfig(t)) ? (s = SignalDecodeTabColorById_1.configSignalDecodeTabColorById.GetConfig(i)) ? (this.rSo(s); this.nSo(s); this.sSo(e); this.aSo(e, s); this.hSo()) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "找不到信号破译页签的颜色配置", ["tabIndex", i]) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "找不到信号谱面配置", ["id", t]))
+        this.GEo && 0 !== this.GEo.length && (t = this.GEo[i - 1].WaveformId, (e = SignalDecodeWaveformById_1.configSignalDecodeWaveformById.GetConfig(t)) ? (s = SignalDecodeTabColorById_1.configSignalDecodeTabColorById.GetConfig(i)) ? (this.rSo(s); this.nSo(s); this.sSo(e); this.aSo(e, s); this.hSo()) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "找不到信号破译页签的颜色配置", ["tabIndex", i]) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "找不到信号谱面配置", ["id", t]))
     }
     rSo(i)
     {

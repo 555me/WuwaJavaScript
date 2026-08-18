@@ -21,14 +21,14 @@ class FightPhotoModel extends ModelBase_1.ModelBase
     constructor()
     {
         super(...arguments);
-        this.RD0 = void 0;
+        this.sx0 = void 0;
         this.mFi = [];
-        this.LD0 = void 0;
-        this.wD0 = !1;
-        this.bD0 = new Map;
-        this.PD0 = new Map;
+        this.ax0 = void 0;
+        this.hx0 = !1;
+        this.lx0 = new Map;
+        this._x0 = new Map;
         this.fOd = ["Bip001Head", "Bip001Spine2", "Bip001LFoot", "Bip001RFoot"];
-        this.cmv = {
+        this.O0v = {
             FilterIds: new Set,
             FrameIds: new Set
         }
@@ -39,26 +39,26 @@ class FightPhotoModel extends ModelBase_1.ModelBase
     }
     OnClear()
     {
-        return this.RD0 = void 0;
+        return this.sx0 = void 0;
         this.mFi = [];
-        this.LD0 = void 0;
-        this.wD0 = !1;
-        this.bD0.clear();
-        this.PD0.clear(), !0
+        this.ax0 = void 0;
+        this.hx0 = !1;
+        this.lx0.clear();
+        this._x0.clear(), !0
     }
     RefreshTabList()
     {
-        void 0 === this.LD0 && (r = ConfigManager_1.ConfigManager.PhotographConfig.GetAllFightPhotoTabConfig() ?? []; this.LD0 = [...r].sort((e, r) => e.SortId - r.SortId).map(e => e.Id));
-        let e = this.LD0;
+        void 0 === this.ax0 && (r = ConfigManager_1.ConfigManager.PhotographConfig.GetAllFightPhotoTabConfig() ?? []; this.ax0 = [...r].sort((e, r) => e.SortId - r.SortId).map(e => e.Id));
+        let e = this.ax0;
         var r = ControllerHolder_1.ControllerHolder.PhotographController.CurrentBtNode;
         r && !r.IsFinished || (e = e.filter(e => 1 !== e));
         this.mFi = e;
-        this.wD0 && e.includes(1) ? (this.RD0 = 1; this.wD0 = !1) : void 0 !== this.RD0 && e.includes(this.RD0) || (this.RD0 = e[0])
+        this.hx0 && e.includes(1) ? (this.sx0 = 1; this.hx0 = !1) : void 0 !== this.sx0 && e.includes(this.sx0) || (this.sx0 = e[0])
     }
     InitDefaultSetupOption()
     {
-        this.bD0.clear();
-        this.PD0.clear();
+        this.lx0.clear();
+        this._x0.clear();
         var e = ConfigManager_1.ConfigManager.PhotographConfig.GetAllFightPhotoSetupConfig();
         if (e)
         {
@@ -67,18 +67,18 @@ class FightPhotoModel extends ModelBase_1.ModelBase
             {
                 let e = 0;
                 e = t.IsLocalStorage && r.has(t.Id) ? r.get(t.Id) : 1 === t.UiType ? t.DefaultDropDownIndex : t.ValueRange[2];
-                this.bD0.set(t.Id, e)
+                this.lx0.set(t.Id, e)
             }
             e = ConfigManager_1.ConfigManager.PhotographConfig.GetAllFightPhotoFrameStyleConfig();
-            e && 0 < e.length && this.PD0.set(1, e[0].Id)
+            e && 0 < e.length && this._x0.set(1, e[0].Id)
         }
     }
     ApplyAllOptionsToCamera()
     {
-        for (var [e, r] of this.bD0) ControllerHolder_1.ControllerHolder.PhotographController.SetFightPhotographSetupOption(e, r, !0);
-        for (var [t, o] of this.PD0) ControllerHolder_1.ControllerHolder.PhotographController.SetFightPhotographExtraOption(t, o, !0)
+        for (var [e, r] of this.lx0) ControllerHolder_1.ControllerHolder.PhotographController.SetFightPhotographSetupOption(e, r, !0);
+        for (var [t, o] of this._x0) ControllerHolder_1.ControllerHolder.PhotographController.SetFightPhotographExtraOption(t, o, !0)
     }
-    AD0(e, r)
+    ux0(e, r)
     {
         const o = ControllerHolder_1.ControllerHolder.CharacterController.GetActor(e)?.GetComponentByClass(UE.SkeletalMeshComponent.StaticClass());
         if (o)
@@ -121,7 +121,7 @@ class FightPhotoModel extends ModelBase_1.ModelBase
             if (!this.CheckIsTargetRole(r)) return !1;
             var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
             if (!t) return !1;
-            if (!this.AD0(t, r.OnCameraCheckType)) return !1
+            if (!this.ux0(t, r.OnCameraCheckType)) return !1
         }
         t = e.SubTargets;
         if (t && 0 !== t.length)
@@ -139,9 +139,9 @@ class FightPhotoModel extends ModelBase_1.ModelBase
                         return r > RoleDefine_1.ROBOT_DATA_MIN_ID && (e = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(r); r = e.ParentId);
                         r === n
                     });
-                    if (!i || !this.AD0(i, a.OnCameraCheckType)) return !1
+                    if (!i || !this.ux0(i, a.OnCameraCheckType)) return !1
                 }
-            else if (!o.some(e => this.AD0(e, a.OnCameraCheckType))) return !1
+            else if (!o.some(e => this.ux0(e, a.OnCameraCheckType))) return !1
         }
         return !0
     }
@@ -206,38 +206,38 @@ class FightPhotoModel extends ModelBase_1.ModelBase
             for (const o of e)
                 if ("CheckPhotographCameraParam" === o.Type)
                     for (const i of o.CameraParam) 0 === i.Type ? r.add(i.TemplateId) : 1 === i.Type && t.add(i.AspectRatioTypeId);
-        this.cmv = {
+        this.O0v = {
             FilterIds: r,
             FrameIds: t
         }
     }
     GetCameraConditionRecommend()
     {
-        return this.cmv
+        return this.O0v
     }
     get IsNewTaskCreated()
     {
-        return this.wD0
+        return this.hx0
     }
     set IsNewTaskCreated(e)
     {
-        this.wD0 = e
+        this.hx0 = e
     }
     GetFightPhotoSetupOption(e)
     {
-        return this.bD0.get(e)
+        return this.lx0.get(e)
     }
     SetFightPhotoSetupOption(e, r)
     {
-        this.bD0.set(e, r)
+        this.lx0.set(e, r)
     }
     GetFightPhotoExtraOption(e)
     {
-        return this.PD0.get(e)
+        return this._x0.get(e)
     }
     SetFightPhotoExtraOption(e, r)
     {
-        this.PD0.set(e, r)
+        this._x0.set(e, r)
     }
     CalcFrameRect(e, r)
     {
@@ -257,11 +257,11 @@ class FightPhotoModel extends ModelBase_1.ModelBase
     }
     get SelectedTab()
     {
-        return this.RD0 ?? this.mFi[0]
+        return this.sx0 ?? this.mFi[0]
     }
     set SelectedTab(e)
     {
-        this.RD0 = e
+        this.sx0 = e
     }
     SetTabList(e)
     {

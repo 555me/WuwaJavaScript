@@ -24,14 +24,14 @@ class AudioVisualizationInstanceBase extends UE.Actor
     }
     Start()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 25, "音频可视化实例开始", ["名称";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 26, "音频可视化实例开始", ["名称";
 this.GetName()], ["标识符";
 this.Identifier]);
         this.StartInternal()
     }
     End()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 25, "音频可视化实例结束", ["名称";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 26, "音频可视化实例结束", ["名称";
 this.GetName()], ["标识符";
 this.Identifier]);
         this.EndInternal()

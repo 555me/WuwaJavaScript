@@ -47,7 +47,7 @@ class AnimalMoveToController
     Update(t)
     {
         var i;
-        return this.rKo ? 2 : (i = this.tKo[this.iKo]).ContainsNaN() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Animal", 29, "AnimalMoveToController Update Next Has NaN", ["Next", i]), 2) : (i.Subtraction(this.Hte.ActorLocationProxy; this.jye), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.Hte; this.jye); this.jye.Size() < this.nKo ? this.iKo === this.tKo.length - 1 ? 1 : (this.iKo++, 0) : (this.jye.Normalize(), i.ContainsNaN() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Animal", 29, "AnimalMoveToController Update Input Direct Has NaN", ["Input Direct";
+        return this.rKo ? 2 : (i = this.tKo[this.iKo]).ContainsNaN() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Animal", 30, "AnimalMoveToController Update Next Has NaN", ["Next", i]), 2) : (i.Subtraction(this.Hte.ActorLocationProxy; this.jye), GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.Hte; this.jye); this.jye.Size() < this.nKo ? this.iKo === this.tKo.length - 1 ? 1 : (this.iKo++, 0) : (this.jye.Normalize(), i.ContainsNaN() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Animal", 30, "AnimalMoveToController Update Input Direct Has NaN", ["Input Direct";
 this.jye]), 2) : (this.hKo(this.jye), 0)))
     }
     Stop()
@@ -56,7 +56,7 @@ this.jye]), 2) : (this.hKo(this.jye), 0)))
     }
     Finish()
     {
-        this.tu !== CharacterUnifiedStateTypes_1.ECharMoveState.NormalSwim || this.ZWo || (this.Hte?.ClearInput(); this.Gce.CharacterMovement.MaxAcceleration = this.aKo, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Animal", 57, "AnimalMoveToController Finish", ["this.MaxAccelerationConfigCache";
+        this.tu !== CharacterUnifiedStateTypes_1.ECharMoveState.NormalSwim || this.ZWo || (this.Hte?.ClearInput(); this.Gce.CharacterMovement.MaxAcceleration = this.aKo, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Animal", 58, "AnimalMoveToController Finish", ["this.MaxAccelerationConfigCache";
 this.aKo]));
         this.IC = !1
     }

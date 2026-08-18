@@ -30,7 +30,7 @@ class FreezeOnSightController extends ControllerBase_1.ControllerBase
     {
         var e = GlobalConfigFromCsvByName_1.configGlobalConfigFromCsvByName.GetConfig("FreezeOnSight.SearchRange")?.Value;
         e = (e && (this.W9r = Number(e)), GlobalConfigFromCsvByName_1.configGlobalConfigFromCsvByName.GetConfig("FreezeOnSight.AddBuffDist")?.Value);
-        return e && (this.NHp = Number(e));
+        return e && (this.WHp = Number(e));
         this.PauseTick(), !0
     }
     static OnTick(e)
@@ -59,9 +59,9 @@ class FreezeOnSightController extends ControllerBase_1.ControllerBase
                     r === n && !r || this.__p(r, n, t, e, _);
                     this.cka = e
                 }
-                else Log_1.Log.CheckError() && Log_1.Log.Error("World", 31, "[FreezeOnSightController] 玩家不存在")
+                else Log_1.Log.CheckError() && Log_1.Log.Error("World", 32, "[FreezeOnSightController] 玩家不存在")
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("World", 31, "[FreezeOnSightController] 玩家不存在")
+            else Log_1.Log.CheckError() && Log_1.Log.Error("World", 32, "[FreezeOnSightController] 玩家不存在")
         }
     }
     static FQd(e)
@@ -72,11 +72,11 @@ class FreezeOnSightController extends ControllerBase_1.ControllerBase
     {
         var i;
         E = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity;
-        E && (E = E.GetComponent(227); i = this.NHp ?? MAX_DISTANCE_ADD_BUFF, e && r < i ? E?.HasBuff(SCENE_EFFECT_BUFF_ID) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 31, "[FreezeOnSightController] 发现目标"), E?.AddBuff(SCENE_EFFECT_BUFF_ID,
+        E && (E = E.GetComponent(227); i = this.WHp ?? MAX_DISTANCE_ADD_BUFF, e && r < i ? E?.HasBuff(SCENE_EFFECT_BUFF_ID) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 32, "[FreezeOnSightController] 发现目标"), E?.AddBuff(SCENE_EFFECT_BUFF_ID,
         {
             InstigatorId: E.CreatureDataId,
             Reason: "ActorAssistant.ControlBindingEntity"
-        })) : E?.HasBuff(SCENE_EFFECT_BUFF_ID) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 31, "[FreezeOnSightController] 失去目标"), E?.RemoveBuff(SCENE_EFFECT_BUFF_ID, -1, "ActorAssistant.ControlBindingEntity"))), e ? (AudioSystem_1.AudioSystem.SetRtpcValue(HERAT_BEAT_DISTANCE_RTPC_EVENT, Math.min(r, MAX_DISTANCE_RTPC_VALUE)), AudioSystem_1.AudioSystem.SetRtpcValue(HERAT_BEAT_BLOCK_RTPC_EVENT, _ ? 1 : 0), AudioSystem_1.AudioSystem.SetRtpcValue(HERAT_BEAT_AZIMUTH_RTPC_EVENT, o)) : (AudioSystem_1.AudioSystem.SetRtpcValue(HERAT_BEAT_DISTANCE_RTPC_EVENT, MAX_DISTANCE_RTPC_VALUE), AudioSystem_1.AudioSystem.SetRtpcValue(HERAT_BEAT_BLOCK_RTPC_EVENT, 0), AudioSystem_1.AudioSystem.SetRtpcValue(HERAT_BEAT_AZIMUTH_RTPC_EVENT, 0)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneGameplay", 31, "[FreezeOnSightController] 木头人玩法音频事件处理:", ["hasTarget", e], ["isBlock", _], ["distance", r], ["viewAngleDeg", o])
+        })) : E?.HasBuff(SCENE_EFFECT_BUFF_ID) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 32, "[FreezeOnSightController] 失去目标"), E?.RemoveBuff(SCENE_EFFECT_BUFF_ID, -1, "ActorAssistant.ControlBindingEntity"))), e ? (AudioSystem_1.AudioSystem.SetRtpcValue(HERAT_BEAT_DISTANCE_RTPC_EVENT, Math.min(r, MAX_DISTANCE_RTPC_VALUE)), AudioSystem_1.AudioSystem.SetRtpcValue(HERAT_BEAT_BLOCK_RTPC_EVENT, _ ? 1 : 0), AudioSystem_1.AudioSystem.SetRtpcValue(HERAT_BEAT_AZIMUTH_RTPC_EVENT, o)) : (AudioSystem_1.AudioSystem.SetRtpcValue(HERAT_BEAT_DISTANCE_RTPC_EVENT, MAX_DISTANCE_RTPC_VALUE), AudioSystem_1.AudioSystem.SetRtpcValue(HERAT_BEAT_BLOCK_RTPC_EVENT, 0), AudioSystem_1.AudioSystem.SetRtpcValue(HERAT_BEAT_AZIMUTH_RTPC_EVENT, 0)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneGameplay", 32, "[FreezeOnSightController] 木头人玩法音频事件处理:", ["hasTarget", e], ["isBlock", _], ["distance", r], ["viewAngleDeg", o])
     }
     static ELp(e, t)
     {
@@ -90,11 +90,11 @@ class FreezeOnSightController extends ControllerBase_1.ControllerBase
     }
     static OpenFreezeOnSightGameplay()
     {
-        this.ResumeTick(), AudioSystem_1.AudioSystem.PostEvent(START_HEART_BEAT_AUDIO_EVENT), Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 31, "开启木头人玩法")
+        this.ResumeTick(), AudioSystem_1.AudioSystem.PostEvent(START_HEART_BEAT_AUDIO_EVENT), Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 32, "开启木头人玩法")
     }
     static CloseFreezeOnSightGameplay()
     {
-        this.PauseTick(), AudioSystem_1.AudioSystem.PostEvent(STOP_HEART_BEAT_AUDIO_EVENT), Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 31, "关闭木头人玩法")
+        this.PauseTick(), AudioSystem_1.AudioSystem.PostEvent(STOP_HEART_BEAT_AUDIO_EVENT), Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 32, "关闭木头人玩法")
     }
     static IsBlock(e, t)
     {
@@ -112,7 +112,7 @@ class FreezeOnSightController extends ControllerBase_1.ControllerBase
         this.mWi
     }
 }(exports.FreezeOnSightController = FreezeOnSightController).W9r = void 0;
-FreezeOnSightController.NHp = void 0;
+FreezeOnSightController.WHp = void 0;
 FreezeOnSightController.l_p = [];
 FreezeOnSightController.cka = MathUtils_1.MathUtils.MaxFloat;
 FreezeOnSightController.TickInterval = -1;

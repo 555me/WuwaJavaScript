@@ -7,12 +7,13 @@ exports.ChatRowData = void 0;
 const Protocol_1 = require("../../../Core/Define/Net/Protocol");
 class ChatRowData
 {
-    constructor(t, s, i, h, o, e, r, c, a, l)
+    constructor(t, s, i, h, o, e, r, c, a, d, l)
     {
         this.UniqueId = 0;
         this.SenderPlayerId = 0;
         this.SenderPlayerIcon = void 0;
         this.SenderPlayerName = void 0;
+        this.SenderPlayerNumber = void 0;
         this.TargetPlayerId = void 0;
         this.Content = "";
         this.ContentType = Protocol_1.Aki.Protocol.p8n.DIs;
@@ -29,7 +30,8 @@ class ChatRowData
         this.ContentChatRoomType = e;
         this.TimeStamp = r;
         this.SenderPlayerName = a;
-        this.SenderPlayerIcon = l
+        this.SenderPlayerIcon = d;
+        this.SenderPlayerNumber = l
     }
 }
 exports.ChatRowData = ChatRowData;

@@ -45,7 +45,7 @@ class PlatformSdkMacGlobal extends PlatformSdkBase_1.PlatformSdkBase
         this.CustomerServiceResultCallBack = e =>
         {
             var r = Json_1.Json.Parse(e);
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "当前客服红点数量", ["num", e]), r && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "当前客服红点数量", ["num", r.isredot]); this.CurrentCustomerShowState = 0 < r.isredot), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkCustomerRedPointRefresh)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "当前客服红点数量", ["num", e]), r && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "当前客服红点数量", ["num", r.isredot]); this.CurrentCustomerShowState = 0 < r.isredot), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SdkCustomerRedPointRefresh)
         }
     }
     OnInit()
@@ -62,12 +62,12 @@ class PlatformSdkMacGlobal extends PlatformSdkBase_1.PlatformSdkBase
         o = ModelManager_1.ModelManager.PlayerInfoModel;
         t = new KuroSdkData_1.OpenCustomerServiceParamMac;
         e = (t.islogin = r.IsSdkLoggedIn() ? 1 : 0; t.from = e; t.RoleId = this.GetCustomServerRoleId(); t.RoleName = o.GetAccountName() ?? ""; t.ServerId = r.GetServerId() ?? ""; t.ServerName = r.GetServerName() ?? ""; t.RoleLevel = o.GetPlayerLevel() ? o.GetPlayerLevel().toString() : ""; t.ExtendsInfo = this.GetCustomServerExtendsInfo(), Json_1.Json.Stringify(t));
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "MacCustomerService", ["json", e]), ue_1.KuroSDKManager.OpenCustomerService(e)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "MacCustomerService", ["json", e]), ue_1.KuroSDKManager.OpenCustomerService(e)
     }
     GetChannelId()
     {
         var e = this.zSe();
-        return e?.channelId ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "channel_id", ["userInfo", e]), e?.channelId) : ""
+        return e?.channelId ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "channel_id", ["userInfo", e]), e?.channelId) : ""
     }
     zSe()
     {
@@ -78,14 +78,14 @@ class PlatformSdkMacGlobal extends PlatformSdkBase_1.PlatformSdkBase
     SetFont()
     {
         var e = ModelManager_1.ModelManager.KuroSdkModel.GetDeviceFontAsset();
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "SetFont", ["fontPath", e]), ue_1.KuroSDKManager.SetFont(e)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "SetFont", ["fontPath", e]), ue_1.KuroSDKManager.SetFont(e)
     }
     QueryProduct(r, e)
     {
         let o = "";
         var t = r.length;
         for (let e = 0; e < t; e++) o += r[e], e !== t - 1 && (o += ",");
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "QueryProduct", ["data", o]), ue_1.KuroSDKManager.QueryProductInfo(o)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "QueryProduct", ["data", o]), ue_1.KuroSDKManager.QueryProductInfo(o)
     }
     OnQueryProduct(e)
     {
@@ -99,13 +99,13 @@ class PlatformSdkMacGlobal extends PlatformSdkBase_1.PlatformSdkBase
             r.Name = e.name;
             r.Desc = e.desc;
             r.Price = e.price, o.push(r)
-        }), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("KuroSdk", 27, "queryProduct", ["queryProduct", e]), o
+        }), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("KuroSdk", 28, "queryProduct", ["queryProduct", e]), o
     }
     SdkPay(e)
     {
         var r = this.bSe();
         r = this.qSe(e, r);
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "AndroidPayment", ["json", r], ["paymentInfo", e]), ue_1.KuroSDKManager.KuroSDKEvent(8, r)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "AndroidPayment", ["json", r], ["paymentInfo", e]), ue_1.KuroSDKManager.KuroSDKEvent(8, r)
     }
     bSe()
     {

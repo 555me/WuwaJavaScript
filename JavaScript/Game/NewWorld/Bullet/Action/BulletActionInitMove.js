@@ -145,7 +145,7 @@ class BulletActionInitMove extends BulletActionBase_1.BulletActionBase
             case 6:
                 this.EVo()
         }
-        BulletConstant_1.BulletConstant.OpenMoveLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Bullet", 20, "BulletActionInitMove OnStartBaseLocation", ["Location";
+        BulletConstant_1.BulletConstant.OpenMoveLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Bullet", 21, "BulletActionInitMove OnStartBaseLocation", ["Location";
 this.BulletInfo?.GetActorLocation()], ...BulletLog_1.BulletLog.ToPairs(this.BulletInfo))
     }
     CVo(t)
@@ -213,7 +213,7 @@ this.BulletInfo?.GetActorLocation()], ...BulletLog_1.BulletLog.ToPairs(this.Bull
     {
         var i = this.BulletInfo;
         _ = i.AttackerActorComp;
-        t?.Valid ? (o ? e.FromUeTransform(t.ActorTransform) : (t = t.GetSocketTransform(i.SkillBoneName); e.SetRotation(t.GetRotation()); e.SetLocation(t.GetLocation()); e.SetScale3D(Vector_1.Vector.OneVectorProxy)), (t = BulletPool_1.BulletPool.CreateVector()).FromUeVector(e.GetLocation()); this.IVo(t); e.SetLocation(t), BulletPool_1.BulletPool.RecycleVector(t)) : (l && Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, "出生位置需要完全基于目标, 但是目标不存在", ["子弹ID", i.BulletRowName]), e.Reset(), (t = BulletPool_1.BulletPool.CreateVector()).FromUeVector(_.ActorLocation); this.IVo(t); e.SetLocation(t), BulletPool_1.BulletPool.RecycleVector(t)), l || o || e.SetRotation(_.ActorQuat)
+        t?.Valid ? (o ? e.FromUeTransform(t.ActorTransform) : (t = t.GetSocketTransform(i.SkillBoneName); e.SetRotation(t.GetRotation()); e.SetLocation(t.GetLocation()); e.SetScale3D(Vector_1.Vector.OneVectorProxy)), (t = BulletPool_1.BulletPool.CreateVector()).FromUeVector(e.GetLocation()); this.IVo(t); e.SetLocation(t), BulletPool_1.BulletPool.RecycleVector(t)) : (l && Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 21, "出生位置需要完全基于目标, 但是目标不存在", ["子弹ID", i.BulletRowName]), e.Reset(), (t = BulletPool_1.BulletPool.CreateVector()).FromUeVector(_.ActorLocation); this.IVo(t); e.SetLocation(t), BulletPool_1.BulletPool.RecycleVector(t)), l || o || e.SetRotation(_.ActorQuat)
     }
     IVo(t)
     {
@@ -249,7 +249,7 @@ this.BulletInfo?.GetActorLocation()], ...BulletLog_1.BulletLog.ToPairs(this.Bull
             v = (c.FromUeVector(o.GetActorForwardVector()), u.ItemArray);
             for (let t = 0; t < h; t++)
             {
-                BulletConstant_1.BulletConstant.OpenMoveLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "BulletAimedToward", ["ActorLabel", GlobalData_1.GlobalData.IsPlayInEditor ? u.Actors.Get(t)?.ActorLabel : u.Actors.Get(t)?.GetName()]);
+                BulletConstant_1.BulletConstant.OpenMoveLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 21, "BulletAimedToward", ["ActorLabel", GlobalData_1.GlobalData.IsPlayInEditor ? u.Actors.Get(t)?.ActorLabel : u.Actors.Get(t)?.GetName()]);
                 var m = UE.KuroCollisionLibrary.GetCollisionProfileName(u.Components.Get(t); v.Get(t));
                 if (!BulletConstant_1.BulletConstant.ProfileNameWater.op_Equality(m))
                     if (TraceElementCommon_1.TraceElementCommon.GetHitLocation(u, t, a), B.FromUeVector(a), B.SubtractionEqual(e.GetActorLocation()), B.Normalize(), 0 < Vector_1.Vector.DotProduct(c, B))
@@ -279,7 +279,7 @@ this.BulletInfo?.GetActorLocation()], ...BulletLog_1.BulletLog.ToPairs(this.Bull
         var t, e, l, o, i;
         _ = this.Pe.Aimed;
         a = this.Pe.Move;
-        _.AimedCtrlDir || 3 === a.FollowType || 5 === a.Trajectory || 4 === a.Trajectory || (t = (_ = this.BulletInfo).MoveInfo; e = this.Pe.Base; this.TVo(t.BeginSpeedRotator); l = BulletPool_1.BulletPool.CreateRotator(), a.InitVelocityRot.IsNearlyZero() || (l.FromUeRotator(t.BeginSpeedRotator), MathUtils_1.MathUtils.ComposeRotator(a.InitVelocityRot, l, t.BeginSpeedRotator)), (o = _.BulletInitParams.BeginRotatorOffset) && ((i = BulletPool_1.BulletPool.CreateRotator()).FromUeRotator(o), l.FromUeRotator(t.BeginSpeedRotator), MathUtils_1.MathUtils.ComposeRotator(i, l, t.BeginSpeedRotator), BulletPool_1.BulletPool.RecycleRotator(i)), e.StickGround && !e.IgnoreGradient ? BulletPool_1.BulletPool.RecycleRotator(l) : (e.Rotator.IsNearlyZero() || (_.IsCollisionRelativeRotationModify = !0), a.InitVelocityDirRandom.IsZero() || this.LVo(t.BeginSpeedRotator, a.InitVelocityDirRandom), BulletUtil_1.BulletUtil.ClampBeginRotator(_); _.SetActorRotation(t.BeginSpeedRotator), BulletPool_1.BulletPool.RecycleRotator(l), BulletConstant_1.BulletConstant.OpenMoveLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "BulletActionInitMove OnStartSpeedRotator", ["Rot";
+        _.AimedCtrlDir || 3 === a.FollowType || 5 === a.Trajectory || 4 === a.Trajectory || (t = (_ = this.BulletInfo).MoveInfo; e = this.Pe.Base; this.TVo(t.BeginSpeedRotator); l = BulletPool_1.BulletPool.CreateRotator(), a.InitVelocityRot.IsNearlyZero() || (l.FromUeRotator(t.BeginSpeedRotator), MathUtils_1.MathUtils.ComposeRotator(a.InitVelocityRot, l, t.BeginSpeedRotator)), (o = _.BulletInitParams.BeginRotatorOffset) && ((i = BulletPool_1.BulletPool.CreateRotator()).FromUeRotator(o), l.FromUeRotator(t.BeginSpeedRotator), MathUtils_1.MathUtils.ComposeRotator(i, l, t.BeginSpeedRotator), BulletPool_1.BulletPool.RecycleRotator(i)), e.StickGround && !e.IgnoreGradient ? BulletPool_1.BulletPool.RecycleRotator(l) : (e.Rotator.IsNearlyZero() || (_.IsCollisionRelativeRotationModify = !0), a.InitVelocityDirRandom.IsZero() || this.LVo(t.BeginSpeedRotator, a.InitVelocityDirRandom), BulletUtil_1.BulletUtil.ClampBeginRotator(_); _.SetActorRotation(t.BeginSpeedRotator), BulletPool_1.BulletPool.RecycleRotator(l), BulletConstant_1.BulletConstant.OpenMoveLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 21, "BulletActionInitMove OnStartSpeedRotator", ["Rot";
 _.GetActorRotation()], ...BulletLog_1.BulletLog.ToPairs(_))))
     }
     LVo(t, e)
@@ -354,7 +354,7 @@ _.GetActorRotation()], ...BulletLog_1.BulletLog.ToPairs(_))))
             if (0 === o.TrackTarget || 10 === o.TrackTarget)
             {
                 var o = BulletUtil_1.BulletUtil.GetCurrentRole(e);
-                if (!o) return Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, "围绕中心旋转子弹获取不到当前玩家控制的角色", ["Id", e.BulletRowName], ["Attacker", e.AttackerActorComp.Owner?.GetName()]), BulletController_1.BulletController.DestroyBullet(e.BulletEntityId, !1), void BulletPool_1.BulletPool.RecycleVector(r);
+                if (!o) return Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 21, "围绕中心旋转子弹获取不到当前玩家控制的角色", ["Id", e.BulletRowName], ["Attacker", e.AttackerActorComp.Owner?.GetName()]), BulletController_1.BulletController.DestroyBullet(e.BulletEntityId, !1), void BulletPool_1.BulletPool.RecycleVector(r);
                 l.RoundCenter.FromUeVector(e.InitPosition), i ? BulletUtil_1.BulletUtil.AroundBulletAxisAndBeginVector(a, i, l.RoundOnceAxis, r, o, s ? void 0 : e.AttackerMoveComp.GravityUp) : (t = o.ActorRotation.Yaw, r.FromUeVector(Vector_1.Vector.ForwardVectorProxy))
             }
             else e.Target?.Valid ? (o = e.TargetActorComp; this.DVo(o), i ? BulletUtil_1.BulletUtil.AroundBulletAxisAndBeginVector(a, i, l.RoundOnceAxis, r, o, s ? void 0 : e.AttackerMoveComp.GravityUp) : (t = o.ActorRotation.Yaw, r.FromUeVector(o.ActorForward))) : (l.RoundCenter.FromUeVector(e.InitPosition), i ? BulletUtil_1.BulletUtil.AroundBulletAxisAndBeginVector(a, i, l.RoundOnceAxis, r, void 0, s ? void 0 : e.AttackerMoveComp.GravityUp) : r.FromUeVector(Vector_1.Vector.ForwardVectorProxy));
@@ -500,9 +500,9 @@ _.GetActorRotation()], ...BulletLog_1.BulletLog.ToPairs(_))))
         l = t.AttackerMoveComp;
         o = this.Pe.Move;
         i = o.FollowType;
-        (0 === i || 3 === i) && (t.ActorComponent.NeedDetach = !0, BulletConstant_1.BulletConstant.OpenMoveLog) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Bullet", 20, "BulletActionInitMove OnStartMovingPlatform", ["Bullet";
+        (0 === i || 3 === i) && (t.ActorComponent.NeedDetach = !0, BulletConstant_1.BulletConstant.OpenMoveLog) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Bullet", 21, "BulletActionInitMove OnStartMovingPlatform", ["Bullet";
 this.BulletInfo.BulletRowName], ["followType", i.toString()], ["NeedDetach";
-this.BulletInfo.ActorComponent.NeedDetach]), l?.HasBaseMovement && !this.Pe.Base.NotFollowMovePlatform && (0 === o.Speed ? t.ActorComponent.NeedDetach || (t.ApplyCacheLocationAndRotation(), (i = t.AttackerActorComp?.Owner)?.IsA(UE.BaseCharacter.StaticClass()) && (t.ActorComponent.SetAttachToComponent(i.BasedMovement.MovementBase, FNameUtil_1.FNameUtil.NONE, 1, 1, 1, !1), t.ActorComponent.NeedDetach || (t.ActorComponent.NeedDetachForBaseMovement = !0); t.ActorComponent.NeedDetach = !0, BulletConstant_1.BulletConstant.OpenMoveLog) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Bullet", 20, "BulletActionInitMove OnStartMovingPlatform", ["Bullet";
+this.BulletInfo.ActorComponent.NeedDetach]), l?.HasBaseMovement && !this.Pe.Base.NotFollowMovePlatform && (0 === o.Speed ? t.ActorComponent.NeedDetach || (t.ApplyCacheLocationAndRotation(), (i = t.AttackerActorComp?.Owner)?.IsA(UE.BaseCharacter.StaticClass()) && (t.ActorComponent.SetAttachToComponent(i.BasedMovement.MovementBase, FNameUtil_1.FNameUtil.NONE, 1, 1, 1, !1), t.ActorComponent.NeedDetach || (t.ActorComponent.NeedDetachForBaseMovement = !0); t.ActorComponent.NeedDetach = !0, BulletConstant_1.BulletConstant.OpenMoveLog) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Bullet", 21, "BulletActionInitMove OnStartMovingPlatform", ["Bullet";
 this.BulletInfo.BulletRowName], ["BaseMovement", i.BasedMovement.MovementBase?.GetName()], ["NeedDetach";
 this.BulletInfo.ActorComponent.NeedDetach])) : (e.IsOnBaseMovement = !0, (o = l.DeltaBaseMovementSpeed) && e.LastBaseMovementSpeed.FromUeVector(o)))
     }

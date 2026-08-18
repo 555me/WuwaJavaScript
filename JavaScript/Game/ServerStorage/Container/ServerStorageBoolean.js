@@ -11,7 +11,7 @@ class ServerStorageBoolean extends ServerStorageValueEntry_1.ServerStorageValueE
 {
     Serialize(e)
     {
-        e.Djg ? this.Data = e.Djg.R5n : Log_1.Log.CheckError() && Log_1.Log.Error("ServerStorage", 58, "ServerStorageBoolean Serialize error, Proto_BoolData is null", ["key";
+        e.Djg ? this.Data = e.Djg.R5n : Log_1.Log.CheckError() && Log_1.Log.Error("ServerStorage", 59, "ServerStorageBoolean Serialize error, Proto_BoolData is null", ["key";
 this.Key], ["info", e])
     }
     Deserialize()
@@ -20,7 +20,7 @@ this.Key], ["info", e])
         if (void 0 !== this.Data) return (e = ServerStorageUtil_1.ServerStorageUtil.CreateDefaultStorageInfo(this.Key)).Djg = {
             R5n: this.Data
         }, e;
-        Log_1.Log.CheckError() && Log_1.Log.Error("ServerStorage", 58, "ServerStorageBoolean Deserialize error, Data is null", ["key";
+        Log_1.Log.CheckError() && Log_1.Log.Error("ServerStorage", 59, "ServerStorageBoolean Deserialize error, Data is null", ["key";
 this.Key])
     }
 }

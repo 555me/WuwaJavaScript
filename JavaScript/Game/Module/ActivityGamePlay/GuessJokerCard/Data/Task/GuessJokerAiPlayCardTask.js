@@ -33,7 +33,7 @@ class GuessJokerAiPlayCardTask extends GuessJokerTaskBase_1.GuessJokerTaskBase
         else
         {
             const s = ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetGamePlayView();
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, "Ai出牌：" + this.CardIdList.toString());
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 79, "Ai出牌：" + this.CardIdList.toString());
             var o = [];
             e = (0 === e && (s.UpdateCurrentPlayer(1), o.push(new GuessJokerRoundStartTipAction_1.GuessJokerRoundStartTipAction(1))), ModelManager_1.ModelManager.GuessJokerGamePlayModel?.UpdateCardBelongPlayerType(this.CardIdList), ModelManager_1.ModelManager.GuessJokerGamePlayModel.GetHandCardsByPlayer(1).length);
             e = 0 === e;

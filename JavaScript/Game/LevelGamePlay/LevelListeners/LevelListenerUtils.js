@@ -22,7 +22,7 @@ class LevelListenerUtils
             if (void 0 === t[r]) e[r] = void 0;
             else if (e[r] instanceof Object)
         {
-            if (!this.HW(e[r])) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelListener", 39, "监听器存在未定义清理方式的Object", ["Listener", e.constructor.name], ["Property", r]), !1
+            if (!this.HW(e[r])) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelListener", 40, "监听器存在未定义清理方式的Object", ["Listener", e.constructor.name], ["Property", r]), !1
         }
         else e[r] = t[r];
         return !0

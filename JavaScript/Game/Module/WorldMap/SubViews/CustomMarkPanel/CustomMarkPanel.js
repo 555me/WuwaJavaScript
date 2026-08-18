@@ -114,10 +114,6 @@ class CustomMarkPanel extends WorldMapSecondaryUiLayoutB_1.WorldMapSecondaryUiLa
         this.LeftConfirmBtn.SetEnableClick(!i);
         this.Zno(this.u2o.IsTracked)
     }
-    OnCloseWorldMapSecondaryUi()
-    {
-        this.u2o && 0 === this.p2o && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RemoveMapMark, 9; this.u2o.MarkId)
-    }
     Zno(t)
     {
         this.f2o = t;

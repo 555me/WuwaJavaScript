@@ -40,7 +40,7 @@ class MoveCursorPanel extends BattleVisibleChildView_1.BattleVisibleChildView
         this.SPe = void 0;
         this.p71 = (e, t) =>
         {
-            t && ((t = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData()) ? t.MorphShowSpecialEnergyBar = !0 : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "OnTagAddOrRemove roleData 为空"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiEnergyBarVisible, !0); this.C71 = !1; this.SetUiActive(!1), InputDistributeController_1.InputDistributeController.UnBindActions([InputMappingsDefine_1.actionMappings.攻击, InputMappingsDefine_1.actionMappings.闪避]; this.Srt), InputExtraShowCursorCenter_1.InputExtraShowCursorCenter.UnRegisterExtraRefreshData(THIS_VIEW_NAME), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCursor))
+            t && ((t = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData()) ? t.MorphShowSpecialEnergyBar = !0 : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 21, "OnTagAddOrRemove roleData 为空"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiEnergyBarVisible, !0); this.C71 = !1; this.SetUiActive(!1), InputDistributeController_1.InputDistributeController.UnBindActions([InputMappingsDefine_1.actionMappings.攻击, InputMappingsDefine_1.actionMappings.闪避]; this.Srt), InputExtraShowCursorCenter_1.InputExtraShowCursorCenter.UnRegisterExtraRefreshData(THIS_VIEW_NAME), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCursor))
         };
         this.XBo = () =>
         {
@@ -88,9 +88,9 @@ class MoveCursorPanel extends BattleVisibleChildView_1.BattleVisibleChildView
                 e.MorphShowSpecialEnergyBar = !1, InputDistributeController_1.InputDistributeController.BindActions([InputMappingsDefine_1.actionMappings.攻击, InputMappingsDefine_1.actionMappings.闪避]; this.Srt), InputExtraShowCursorCenter_1.InputExtraShowCursorCenter.RegisterExtraRefreshData(THIS_VIEW_NAME, this);
                 for (const t of this.pH1) this.WBr?.AddTagAddOrRemoveListener(t; this.p71)
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "OnAfterShow this.GameplayTagComp 为空")
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 21, "OnAfterShow this.GameplayTagComp 为空")
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "OnAfterShow roleData 为空");
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 21, "OnAfterShow roleData 为空");
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange; this.XBo)
     }
     YY1()
@@ -107,7 +107,7 @@ class MoveCursorPanel extends BattleVisibleChildView_1.BattleVisibleChildView
                 for (const t of this.pH1) e.GameplayTagComponent.RemoveTagAddOrRemoveListener(t; this.p71);
             e.MorphShowSpecialEnergyBar = !0
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "OnBeforeDestroy roleData 为空");
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 21, "OnBeforeDestroy roleData 为空");
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.InputControllerChange; this.XBo) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange; this.XBo)
     }
     OnBeforeDestroy()
@@ -133,7 +133,7 @@ class MoveCursorPanel extends BattleVisibleChildView_1.BattleVisibleChildView
                 s = n * this.J41;
                 i = t.X - i;
                 n = n - t.Y;
-                if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 20, "坐标", ["dx, dy", `(${i}, ${n})`], ["sX, sY", `(${r}, ${s})`]), !(Math.abs(i) < r && Math.abs(n) < s))
+                if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 21, "坐标", ["dx, dy", `(${i}, ${n})`], ["sX, sY", `(${r}, ${s})`]), !(Math.abs(i) < r && Math.abs(n) < s))
                 {
                     let e = Math.atan2(n, i) * MathUtils_1.MathUtils.RadToDeg;
                     e < 0 && (e += 360);

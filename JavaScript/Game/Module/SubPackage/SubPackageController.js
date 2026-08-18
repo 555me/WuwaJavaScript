@@ -160,11 +160,11 @@ class SubPackageController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(19636; this.OFm), Net_1.Net.Register(24355; this.GFm), Net_1.Net.Register(16918; this.FFm), Net_1.Net.Register(21065; this.NFm)
+        Net_1.Net.Register(17215; this.OFm), Net_1.Net.Register(25363; this.GFm), Net_1.Net.Register(26403; this.FFm), Net_1.Net.Register(20161; this.NFm)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(19636), Net_1.Net.UnRegister(24355), Net_1.Net.UnRegister(16918), Net_1.Net.UnRegister(21065)
+        Net_1.Net.UnRegister(17215), Net_1.Net.UnRegister(25363), Net_1.Net.UnRegister(26403), Net_1.Net.UnRegister(20161)
     }
     static OnAddEvents()
     {
@@ -181,7 +181,7 @@ class SubPackageController extends UiControllerBase_1.UiControllerBase
             bDm: e,
             RDm: a
         });
-        Net_1.Net.Send(24293, e)
+        Net_1.Net.Send(29002, e)
     }
     static SceneBlockSplitClientLoginPush(e)
     {
@@ -189,7 +189,7 @@ class SubPackageController extends UiControllerBase_1.UiControllerBase
         {
             bDm: e
         });
-        Net_1.Net.Send(29799, e)
+        Net_1.Net.Send(21970, e)
     }
     static DownLoadFinish()
     {

@@ -11,6 +11,7 @@ CommonParamById_1 = require("../../../../../Core/Define/ConfigCommon/CommonParam
 LifeMaxCustomizationById_1 = require("../../../../../Core/Define/ConfigQuery/LifeMaxCustomizationById");
 ResourceSystem_1 = require("../../../../../Core/Resource/ResourceSystem");
 MathUtils_1 = require("../../../../../Core/Utils/MathUtils");
+ModelManager_1 = require("../../../../Manager/ModelManager");
 CharacterAttributeTypes_1 = require("../../../../NewWorld/Character/Common/Component/Abilities/CharacterAttributeTypes");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 CommonBossStateView_1 = require("./CommonBossStateView");
@@ -57,7 +58,7 @@ class CommonBossStateMultiLayerView extends CommonBossStateView_1.CommonBossStat
         this.YWC = 0;
         this.zWC = 1;
         this.JWC = 500;
-        this.j$p = 100;
+        this.Q$p = 100;
         this.ZWC = 100;
         this.eKC = 0;
         this.tKC = !0;
@@ -71,18 +72,18 @@ class CommonBossStateMultiLayerView extends CommonBossStateView_1.CommonBossStat
         this.hKC = new ProgressPercentMachine;
         this.lKC = 1;
         this._KC = -1;
-        this.yYp = !1;
+        this.IYp = !1;
         this.uKC = void 0;
         this.cKC = void 0;
         this.b$a = !1;
         this.JMp = !1;
-        this.OnBossHeathChanged = (t, s, i) =>
+        this.OnBossHeathChanged = (t, i, s) =>
         {
-            this.dKC(Math.ceil(s / this.zWC));
+            this.dKC(Math.ceil(i / this.zWC));
             this.RefreshHpAndShield(!0)
         };
-        this.$$p = 0;
-        this.SYp = 0;
+        this.X$p = 0;
+        this.TYp = 0;
         this.mKC = 0;
         this.gKC = 0
     }
@@ -101,24 +102,13 @@ class CommonBossStateMultiLayerView extends CommonBossStateView_1.CommonBossStat
         this.uKC = this.GetSprite(40);
         this.cKC = this.GetText(42);
         this.ZWC = CommonParamById_1.configCommonParamById.GetFloatConfig("BossHpBarMultiLayer_SingleFadeDuration");
-        this.j$p = CommonParamById_1.configCommonParamById.GetFloatConfig("BossHpBarMultiLayer_MinDurationPerSegment");
-        this.JWC = CommonParamById_1.configCommonParamById.GetFloatConfig("BossHpBarMultiLayer_MaxFadeDuration");
-        var t;
-        i = CommonParamById_1.configCommonParamById.GetStringArrayConfig("BossHpBarMultiLayer_Colors");
-        s = CommonParamById_1.configCommonParamById.GetStringConfig("BossHpBarMultiLayer_WhiteBar");
-        h = (this.iKC = i.length; this.tKC = 0 < i.length && !i[0].startsWith("/Game/"), UE.Color.FromHex("ffffffff"));
-        for (let s = 0; s < i.length; s++) this.tKC ? this.rKC.push(UE.Color.FromHex(i[s])) : (this.uKC.SetColor(h); this.SetHpBarColor(h); t = ResourceSystem_1.ResourceSystem.LoadAsync(i[s], UE.LGUISpriteData_BaseObject; t =>
-        {
-            this.nKC.splice(s, 1), t && t.IsValid() && (this.JMp || (this.oKC[s] = t; 0 === this.nKC.length && 0 !== this.sKC && (this.oKC.reverse(); this.fKC())))
-        }); this.nKC[s] = t);
-        this.tKC && (this.rKC.reverse(); this.zMp = ResourceSystem_1.ResourceSystem.LoadAsync(s, UE.LGUISpriteData_BaseObject; t =>
-        {
-            this.zMp = 0, t && t.IsValid() && (this.JMp || (this.uKC.SetSprite(t); this.uKC.SetHorizontalStretch(new UE.Vector2D(0, 0)); this.SetHpBarSprite(t); this.fKC()))
-        }))
+        this.Q$p = CommonParamById_1.configCommonParamById.GetFloatConfig("BossHpBarMultiLayer_MinDurationPerSegment");
+        this.JWC = CommonParamById_1.configCommonParamById.GetFloatConfig("BossHpBarMultiLayer_MaxFadeDuration")
     }
     OnActivate()
     {
         super.OnActivate();
+        this._Wv();
         this.Ife()
     }
     OnDeactivate()
@@ -129,6 +119,28 @@ class CommonBossStateMultiLayerView extends CommonBossStateView_1.CommonBossStat
     OnAfterHide()
     {
         this.b$a && this.Destroy()
+    }
+    uWv()
+    {
+        var t = ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel;
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 113, "yjjdebug", ["worldLevel", t]);
+        var t = (this.GetEntity()?.GetComponent(0))?.GetMonsterComponent();
+        return t?.LifeMaxCustomizationId && (t = LifeMaxCustomizationById_1.configLifeMaxCustomizationById.GetConfig(t.LifeMaxCustomizationId)) && 0 < t.CustomColorSet.length ? t.CustomColorSet : CommonParamById_1.configCommonParamById.GetStringArrayConfig("BossHpBarMultiLayer_Colors")
+    }
+    _Wv()
+    {
+        var t;
+        s = this.uWv();
+        i = CommonParamById_1.configCommonParamById.GetStringConfig("BossHpBarMultiLayer_WhiteBar");
+        e = (this.iKC = s.length; this.tKC = 0 < s.length && !s[0].startsWith("/Game/"), UE.Color.FromHex("ffffffff"));
+        for (let i = 0; i < s.length; i++) this.tKC ? this.rKC.push(UE.Color.FromHex(s[i])) : (this.uKC.SetColor(e); this.SetHpBarColor(e); t = ResourceSystem_1.ResourceSystem.LoadAsync(s[i], UE.LGUISpriteData_BaseObject; t =>
+        {
+            this.nKC.splice(i, 1), t && t.IsValid() && (this.JMp || (this.oKC[i] = t; 0 === this.nKC.length && 0 !== this.sKC && (this.oKC.reverse(); this.fKC())))
+        }); this.nKC[i] = t);
+        this.tKC && (this.rKC.reverse(); this.zMp = ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.LGUISpriteData_BaseObject; t =>
+        {
+            this.zMp = 0, t && t.IsValid() && (this.JMp || (this.uKC.SetSprite(t); this.uKC.SetHorizontalStretch(new UE.Vector2D(0, 0)); this.SetHpBarSprite(t); this.fKC()))
+        }))
     }
     OnBeforeDestroy()
     {
@@ -149,16 +161,34 @@ class CommonBossStateMultiLayerView extends CommonBossStateView_1.CommonBossStat
     Ife()
     {
         var t = this.GetEntity()?.GetComponent(0);
-        s = t?.GetMonsterComponent();
-        i = (s?.LifeMaxCustomizationId ? (i = LifeMaxCustomizationById_1.configLifeMaxCustomizationById.GetConfig(s.LifeMaxCustomizationId); this.zWC = i.SingleTubeLife; this.eKC = i.SingleTubeLife * i.LifeCount, Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 96, "Boss多管血条", ["LifeMaxCustomizationId", s?.LifeMaxCustomizationId], ["每管hp";
-this.zWC])) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 96, "Boss多管血条:缺少配表id", ["pbDataId", t?.GetPbDataId()], ["serverId", t?.GetCreatureDataId()]); this.CKC(CharacterAttributeTypes_1.EAttributeId.Proto_Life));
-        s = this.CKC(CharacterAttributeTypes_1.EAttributeId.l5n);
-        s < this.zWC && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 96, "Boss多管血条:分段值大于了最大血值:", ["";
-this.zWC], ["", s]); this.zWC = s);
-        this.sKC = Math.ceil(i / this.zWC);
-        this.aKC = this.sKC;
-        this.fKC();
-        this.RefreshHpAndShield(!1)
+        i = t?.GetMonsterComponent();
+        if (i?.LifeMaxCustomizationId)
+        {
+            var s = LifeMaxCustomizationById_1.configLifeMaxCustomizationById.GetConfig(i.LifeMaxCustomizationId);
+            if (s)
+            {
+                if (0 === s.LifeCustomType) this.zWC = s.SingleTubeLife;
+                this.eKC = s.SingleTubeLife * s.LifeCount;
+                else
+                {
+                    if (1 !== s.LifeCustomType) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 113, "Boss多管血条:非法的血量定制类型 ", ["pbDataId", t?.GetPbDataId()], ["serverId", t?.GetCreatureDataId()], ["LifeMaxCustomizationId", i.LifeMaxCustomizationId], ["LifeCustomType", s.LifeCustomType]));
+                    var e = ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel - 1;
+                    if (s.LifeCountAttr.length <= e || s.SingleTubeLifeArr.length <= e) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 113, "Boss多管血条:血量定制类型 1, 血量信息数组长度不合法", ["pbDataId", t?.GetPbDataId()], ["serverId", t?.GetCreatureDataId()], ["LifeMaxCustomizationId", i.LifeMaxCustomizationId]));
+                    this.zWC = s.SingleTubeLifeArr[e];
+                    this.eKC = s.SingleTubeLifeArr[e] * s.LifeCountAttr[e]
+                }
+                s = this.CKC(CharacterAttributeTypes_1.EAttributeId.Proto_Life);
+                e = this.CKC(CharacterAttributeTypes_1.EAttributeId.l5n);
+                e < this.zWC && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 97, "Boss多管血条:分段值大于了最大血值:", ["";
+this.zWC], ["", e]); this.zWC = e);
+                this.sKC = Math.ceil(s / this.zWC);
+                this.aKC = this.sKC;
+                this.fKC();
+                this.RefreshHpAndShield(!1)
+            }
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 97, "Boss多管血条:id没有对应配置 ", ["pbDataId", t?.GetPbDataId()], ["serverId", t?.GetCreatureDataId()], ["LifeMaxCustomizationId", i.LifeMaxCustomizationId])
+        }
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 97, "Boss多管血条:缺少配表id", ["pbDataId", t?.GetPbDataId()], ["serverId", t?.GetCreatureDataId()])
     }
     CKC(t)
     {
@@ -173,21 +203,21 @@ this.zWC], ["", s]); this.zWC = s);
     {
         if (!this.IsValid()) return [0, 0];
         var t = this.$lt();
-        let s = 1;
-        var i = this.GetBossShield();
-        h = this.CKC(CharacterAttributeTypes_1.EAttributeId.l5n);
+        let i = 1;
+        var s = this.GetBossShield();
+        e = this.CKC(CharacterAttributeTypes_1.EAttributeId.l5n);
         return [t;
-s = i <= h ? i / h : s]
+i = s <= e ? s / e : i]
     }
     PlayBarAnimation(t)
     {
-        var s;
-        1 === this.YWC ? (s = this.aKC < this.sKC ? -1 : 1, super.PlayBarAnimation(-1 == s ? 0 : 1)) : super.PlayBarAnimation(t)
-    }
-    SetBarBufferPercent(t, s)
-    {
         var i;
-        1 === this.YWC ? (i = -1 == (this.aKC < this.sKC ? -1 : 1) ? 0 : 1; super.SetBarBufferPercent(Math.max(t, i), i)) : super.SetBarBufferPercent(t, s)
+        1 === this.YWC ? (i = this.aKC < this.sKC ? -1 : 1, super.PlayBarAnimation(-1 == i ? 0 : 1)) : super.PlayBarAnimation(t)
+    }
+    SetBarBufferPercent(t, i)
+    {
+        var s;
+        1 === this.YWC ? (s = -1 == (this.aKC < this.sKC ? -1 : 1) ? 0 : 1; super.SetBarBufferPercent(Math.max(t, s), s)) : super.SetBarBufferPercent(t, i)
     }
     SetHpBarPercent(t)
     {
@@ -198,27 +228,27 @@ s = i <= h ? i / h : s]
         if (t !== this.aKC)
         {
             this.aKC = t;
-            var s = Math.abs(this.sKC - this.aKC);
+            var i = Math.abs(this.sKC - this.aKC);
             if (1 === this.YWC)
             {
-                var i = Math.max(this.$$p, 0);
-                i = Math.max(Math.floor(s / (i / this.j$p)), 1);
-                this.lKC < i && (this.lKC = i)
+                var s = Math.max(this.X$p, 0);
+                s = Math.max(Math.floor(i / (s / this.Q$p)), 1);
+                this.lKC < s && (this.lKC = s)
             }
-            else if (1 < s)
+            else if (1 < i)
             {
                 this.YWC = 1;
-                this.$$p = this.JWC;
+                this.X$p = this.JWC;
                 let t = 0;
-                s * this.ZWC > this.JWC ? (this.lKC = Math.max(Math.floor(s / (this.JWC / this.j$p)), 1); t = this.j$p) : (t = this.ZWC; this.lKC = 1);
-                var i = this.aKC < this.sKC ? -1 : 1;
-                h = this.CurrentBarPercent;
-                this.hKC.SetTargetPercent(-1 == i ? 0 : 1);
-                this.hKC.SetCurrentPercent(h);
-                this.hKC.SetDuration(t * (-1 == i ? h : 1 - h));
+                i * this.ZWC > this.JWC ? (this.lKC = Math.max(Math.floor(i / (this.JWC / this.Q$p)), 1); t = this.Q$p) : (t = this.ZWC; this.lKC = 1);
+                var s = this.aKC < this.sKC ? -1 : 1;
+                e = this.CurrentBarPercent;
+                this.hKC.SetTargetPercent(-1 == s ? 0 : 1);
+                this.hKC.SetCurrentPercent(e);
+                this.hKC.SetDuration(t * (-1 == s ? e : 1 - e));
                 this.hKC.UpdateSpeed(!0)
             }
-            1 === this.YWC && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, `Boss多管血条:Multi CheckSegment t:${t} n:${s} dt:${this.lKC} cp:` + this.CurrentBarPercent)
+            1 === this.YWC && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, `Boss多管血条:Multi CheckSegment t:${t} n:${i} dt:${this.lKC} cp:` + this.CurrentBarPercent)
         }
     }
     fKC()
@@ -227,31 +257,31 @@ s = i <= h ? i / h : s]
     }
     vKC(t)
     {
-        var s = this.aKC < this.sKC ? -1 : 1;
-        i = (this.yYp ? this.SYp === s && this.sKC !== t && (this._KC += s; this._KC < 0) && (this._KC = this.iKC - 1) : (this.yYp = !0; this._KC = this.iKC - 2); this.SYp = s; this._KC);
-        i = i % this.iKC;
-        h = i + s < 0 ? this.iKC - 1 : (i + s) % this.iKC;
-        this.tKC ? (this.uKC.SetColor(this.rKC[-1 == s ? h : i]); this.SetHpBarColor(this.rKC[-1 == s ? i : h])) : (this.oKC[h] && this.oKC[h].IsValid() && (this.uKC.SetSprite(this.oKC[h]); this.uKC.SetHorizontalStretch(new UE.Vector2D(0, 0))); this.SetHpBarSprite(this.oKC[i]));
+        var i = this.aKC < this.sKC ? -1 : 1;
+        s = (this.IYp ? this.TYp === i && this.sKC !== t && (this._KC += i; this._KC < 0) && (this._KC = this.iKC - 1) : (this.IYp = !0; this._KC = this.iKC - 2); this.TYp = i; this._KC);
+        s = s % this.iKC;
+        e = s + i < 0 ? this.iKC - 1 : (s + i) % this.iKC;
+        this.tKC ? (this.uKC.SetColor(this.rKC[-1 == i ? e : s]); this.SetHpBarColor(this.rKC[-1 == i ? s : e])) : (this.oKC[e] && this.oKC[e].IsValid() && (this.uKC.SetSprite(this.oKC[e]); this.uKC.SetHorizontalStretch(new UE.Vector2D(0, 0))); this.SetHpBarSprite(this.oKC[s]));
         this.uKC.SetUIActive(1 < t);
         this.uKC.SetFillAmount(1);
-        1 === this.YWC ? super.SetHpBarPercent(-1 == s ? 1 : 0) : super.SetHpBarPercent(this.CurrentBarPercent), LguiUtil_1.LguiUtil.SetLocalTextNew(this.cKC, "BossPilingActivity_BossHpVesselNum", t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, `Boss多管血条:管数更新 [${t}] ${s} cur/next:${i}/` + h)
+        1 === this.YWC ? super.SetHpBarPercent(-1 == i ? 1 : 0) : super.SetHpBarPercent(this.CurrentBarPercent), LguiUtil_1.LguiUtil.SetLocalTextNew(this.cKC, "BossPilingActivity_BossHpVesselNum", t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, `Boss多管血条:管数更新 [${t}] ${i} cur/next:${s}/` + e)
     }
-    yKC(t, s)
+    yKC(t, i)
     {
-        this.mKC !== t && 300 < Time_1.Time.Now - this.gKC && (this.mKC = t; this.gKC = Time_1.Time.Now; this.PlayTweenAnim(-1 === s ? 43 : 44))
+        this.mKC !== t && 300 < Time_1.Time.Now - this.gKC && (this.mKC = t; this.gKC = Time_1.Time.Now; this.PlayTweenAnim(-1 === i ? 43 : 44))
     }
     pKC()
     {
         let t = 1;
         1 === this.YWC && (t = this.lKC);
-        var s = this.aKC < this.sKC ? -1 : 1;
-        let i = this.sKC + t * s; -
-        1 == s ? i < this.aKC && (i = this.aKC) : i > this.aKC && (i = this.aKC), i !== this.sKC && (this.vKC(i); this.yKC(i, s); this.sKC = i)
+        var i = this.aKC < this.sKC ? -1 : 1;
+        let s = this.sKC + t * i; -
+        1 == i ? s < this.aKC && (s = this.aKC) : s > this.aKC && (s = this.aKC), s !== this.sKC && (this.vKC(s); this.yKC(s, i); this.sKC = s)
     }
     SKC(t)
     {
-        var s;
-        this.hKC.Update(t) ? (this.$$p -= t; t = this.hKC.GetCurPercent(); super.SetHpBarPercent(t), (-1 == (s = this.aKC < this.sKC ? -1 : 1) && t <= 0 || 1 == s && 1 <= t) && (this.pKC(); this.sKC !== this.aKC ? (this.hKC.SetTargetPercent(-1 == s ? 0 : 1); this.hKC.SetCurrentPercent(-1 == s ? 1 : 0); this.hKC.SetDuration(this.j$p)) : (t = this.$lt(); this.hKC.SetTargetPercent(t); this.hKC.SetCurrentPercent(-1 == s ? 1 : 0); this.hKC.SetDuration(this.j$p * (-1 == s ? 1 - t : t))); this.hKC.UpdateSpeed(!0))) : 1 === this.YWC && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "Boss多管血条:Single"); this.YWC = 0; this.RefreshHpAndShield(!1))
+        var i;
+        this.hKC.Update(t) ? (this.X$p -= t; t = this.hKC.GetCurPercent(); super.SetHpBarPercent(t), (-1 == (i = this.aKC < this.sKC ? -1 : 1) && t <= 0 || 1 == i && 1 <= t) && (this.pKC(); this.sKC !== this.aKC ? (this.hKC.SetTargetPercent(-1 == i ? 0 : 1); this.hKC.SetCurrentPercent(-1 == i ? 1 : 0); this.hKC.SetDuration(this.Q$p)) : (t = this.$lt(); this.hKC.SetTargetPercent(t); this.hKC.SetCurrentPercent(-1 == i ? 1 : 0); this.hKC.SetDuration(this.Q$p * (-1 == i ? 1 - t : t))); this.hKC.UpdateSpeed(!0))) : 1 === this.YWC && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "Boss多管血条:Single"); this.YWC = 0; this.RefreshHpAndShield(!1))
     }
     Tick(t)
     {

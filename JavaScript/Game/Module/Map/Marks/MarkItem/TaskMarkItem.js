@@ -195,7 +195,7 @@ class TaskMarkItem extends ServerMarkItem_1.ServerMarkItem
     hRi(t)
     {
         var e, i;
-        1 === this.MapType && this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && 0 === this.NodeId && this.IsCanShowView && !this.aRi && ((e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.TreeConfigId)) ? ((i = new LogReportDefine_1.QuestDiscoverLogData).i_quest_id = this.TreeConfigId; i.i_quest_type = e.Type ?? 0; i.i_icon_distance = BattleUiDefine_1.CLAMP_RANGE; i.i_area_id = ModelManager_1.ModelManager.AreaModel.AreaInfo.AreaId; i.i_father_area_id = ModelManager_1.ModelManager.AreaModel.AreaInfo.Father; i.f_pos_x = t.X; i.f_pos_y = t.Y; i.f_pos_z = t.Z, LogReportController_1.LogReportController.LogReport(i); this.aRi = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("LogReport", 18, "发送任务日志时,找不到任务对象", ["questId";
+        1 === this.MapType && this.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && 0 === this.NodeId && this.IsCanShowView && !this.aRi && ((e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.TreeConfigId)) ? ((i = new LogReportDefine_1.QuestDiscoverLogData).i_quest_id = this.TreeConfigId; i.i_quest_type = e.Type ?? 0; i.i_icon_distance = BattleUiDefine_1.CLAMP_RANGE; i.i_area_id = ModelManager_1.ModelManager.AreaModel.AreaInfo.AreaId; i.i_father_area_id = ModelManager_1.ModelManager.AreaModel.AreaInfo.Father; i.f_pos_x = t.X; i.f_pos_y = t.Y; i.f_pos_z = t.Z, LogReportController_1.LogReportController.LogReport(i); this.aRi = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("LogReport", 19, "发送任务日志时,找不到任务对象", ["questId";
 this.TreeConfigId]))
     }
     IsBtTypeQuest()

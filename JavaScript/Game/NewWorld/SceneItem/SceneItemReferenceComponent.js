@@ -46,11 +46,11 @@ let SceneItemReferenceComponent = SceneItemReferenceComponent_1 = class SceneIte
         this.mBe = void 0;
         this.Xte = void 0;
         this.Lo = void 0;
-        this.Fzp = [];
+        this.jzp = [];
         this.aln = void 0;
         this.ILr = new Map;
         this.rMn = void 0;
-        this.Nzp = new Set;
+        this.$zp = new Set;
         this.Xvn = new Set;
         this.MTd = [];
         this.wWa = !1;
@@ -82,7 +82,7 @@ let SceneItemReferenceComponent = SceneItemReferenceComponent_1 = class SceneIte
         this.den = () =>
         {
             var e;
-            this.AllActorReady ? this.aMn(2) : (e = this.EIe.GetPbDataId(), ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_DETAIL_KEY_PREFIX + "_" + e) && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "[RefComp] [疑难杂症] 实体状态改变，引用的actor未全部加载，继续等待", ["PbDataId";
+            this.AllActorReady ? this.aMn(2) : (e = this.EIe.GetPbDataId(), ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_DETAIL_KEY_PREFIX + "_" + e) && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "[RefComp] [疑难杂症] 实体状态改变，引用的actor未全部加载，继续等待", ["PbDataId";
 this.EIe?.GetPbDataId()], ["IsReady";
 this.AllActorReady]))
         };
@@ -97,7 +97,7 @@ this.AllActorReady]))
                     0 !== i.Actions?.length && ((e = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(i.EntityState)) && this.Xte.HasTag(e)) && this.ze_.Push(e)
                 }
                 var t = this.EIe.GetPbDataId();
-                ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_DETAIL_KEY_PREFIX + "_" + t) && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "[RefComp] 实体状态预改变，引用的actor未全部加载，继续等待", ["PbDataId";
+                ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_DETAIL_KEY_PREFIX + "_" + t) && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "[RefComp] 实体状态预改变，引用的actor未全部加载，继续等待", ["PbDataId";
 this.EIe?.GetPbDataId()], ["IsReady";
 this.AllActorReady])
             }
@@ -107,7 +107,7 @@ this.AllActorReady])
             var e = this.MTd.indexOf(t.toString());
             if (!(e < 0))
             {
-                this.MTd.splice(e, 1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 18, "[RefComp] OnActorAdd", ["PbDataId";
+                this.MTd.splice(e, 1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 19, "[RefComp] OnActorAdd", ["PbDataId";
 this.EIe?.GetPbDataId()], ["actorKey", t], ["CurStreamingOutActorCount";
 this.MTd.length]);
                 this.MTd.length <= 0 && this.aMn(4);
@@ -115,15 +115,15 @@ this.MTd.length]);
                 if (this.rMn && i instanceof UE.Volume && this.rMn.AddVolume(t.toString(), i), i instanceof UE.StaticMeshActor && i.Tags.Add(CharacterNameDefines_1.CharacterNameDefines.INVALID_POS), i)
                 {
                     var r = t.toString();
-                    for (const s of this.Nzp) try
+                    for (const s of this.$zp) try
                     {
                         s(r, i)
                     }
                     catch (e)
                     {
-                        if (e instanceof Error) throw Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("SceneItem", 72, "[SceneItemReferenceComponent] OnActorAdd 回调异常", e, ["error", e.message], ["PbDataId";
+                        if (e instanceof Error) throw Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("SceneItem", 73, "[SceneItemReferenceComponent] OnActorAdd 回调异常", e, ["error", e.message], ["PbDataId";
 this.EIe?.GetPbDataId()], ["actorKey", t]), e;
-                        Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 72, "[SceneItemReferenceComponent] OnActorAdd 回调异常", ["error", e], ["PbDataId";
+                        Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 73, "[SceneItemReferenceComponent] OnActorAdd 回调异常", ["error", e], ["PbDataId";
 this.EIe?.GetPbDataId()], ["actorKey", t])
                     }
                 }
@@ -131,7 +131,7 @@ this.EIe?.GetPbDataId()], ["actorKey", t])
         };
         this.lMn = e =>
         {
-            this.Xvn.has(e.toString()) && (this.MTd.push(e.toString()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 18, "[RefComp] OnActorRemove", ["PbDataId";
+            this.Xvn.has(e.toString()) && (this.MTd.push(e.toString()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 19, "[RefComp] OnActorRemove", ["PbDataId";
 this.EIe?.GetPbDataId()], ["actorKey", e], ["CurStreamingOutActorCount";
 this.MTd.length]); this.UU_(0).OnActorRemove(); this.rMn?.RemoveVolume(e.toString()))
         }
@@ -148,8 +148,8 @@ this.MTd.length]); this.UU_(0).OnActorRemove(); this.rMn?.RemoveVolume(e.toStrin
     {
         e = e.GetParam(SceneItemReferenceComponent_1)[0];
         return this.Lo = e;
-        this.Fzp.length = 0;
-        this.Nzp.clear();
+        this.jzp.length = 0;
+        this.$zp.clear();
         this.mBe = this.Entity.CheckGetComponent(148);
         this.BWa = this.mBe.StateTagId, !0
     }
@@ -171,8 +171,8 @@ this.MTd.length]); this.UU_(0).OnActorRemove(); this.rMn?.RemoveVolume(e.toStrin
     OnEnd()
     {
         for (var [, e] of this.ILr) e.OnEnd();
-        return this.Fzp.length = 0;
-        this.Nzp.clear(), !0
+        return this.jzp.length = 0;
+        this.$zp.clear(), !0
     }
     OnClear()
     {
@@ -205,9 +205,9 @@ this.MTd.length]); this.UU_(0).OnActorRemove(); this.rMn?.RemoveVolume(e.toStrin
             if (t)
             {
                 for (const r of t) this.Xvn.add(r.PathName.split(".")[1] + "." + r.ActorName);
-                if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 33, "实体引用actor路径", ["pbDataId", e], ["actorList";
-this.Xvn]); this.Fzp)
-                    for (const s of this.Fzp)
+                if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 34, "实体引用actor路径", ["pbDataId", e], ["actorList";
+this.Xvn]); this.jzp)
+                    for (const s of this.jzp)
                     {
                         var i = s.PathName.split(".");
                         i.length < CommonDefine_1.PATH_SPLIT_LENGTH || (i = i[1] + "." + i[2]; this.Xvn.add(i))
@@ -237,11 +237,11 @@ this.Entity.Id], ["state", i.EntityState]); this.UU_(0).NextSequenceJumpToEnd = 
     }
     TryReInitRefActor()
     {
-        this.AllActorReady ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "尝试重新InitRefActor: 已初始化过，不执行", ["pbDataId";
-this.Hte.CreatureData.GetPbDataId()]) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "尝试重新InitRefActor: 开始", ["pbDataId";
+        this.AllActorReady ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 40, "尝试重新InitRefActor: 已初始化过，不执行", ["pbDataId";
+this.Hte.CreatureData.GetPbDataId()]) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 40, "尝试重新InitRefActor: 开始", ["pbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["IsReady";
 this.AllActorReady], ["actorList";
-this.MTd]); this.uMn(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "尝试重新InitRefActor: 结束", ["pbDataId";
+this.MTd]); this.uMn(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 40, "尝试重新InitRefActor: 结束", ["pbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["IsReady";
 this.AllActorReady], ["actorList";
 this.MTd]))
@@ -262,7 +262,7 @@ this.MTd]))
                 if (o && this.Xte.HasTag(o))
                 {
                     const t = 3 === e;
-                    !t && 0 < this.ze_.Size && this.ze_.Front === o && 4 !== e ? this.ze_.Pop() : (s = this.EIe.GetPbDataId(), ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_DETAIL_KEY_PREFIX + "_" + s) && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "[RefComp] [疑难杂症] 执行对应状态的action", ["PbDataId", s], ["CreatureDataId";
+                    !t && 0 < this.ze_.Size && this.ze_.Front === o && 4 !== e ? this.ze_.Pop() : (s = this.EIe.GetPbDataId(), ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel(DEBUG_DETAIL_KEY_PREFIX + "_" + s) && Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "[RefComp] [疑难杂症] 执行对应状态的action", ["PbDataId", s], ["CreatureDataId";
 this.EIe?.GetCreatureDataId()], ["EntityId";
 this.Entity.Id], ["State", n.EntityState], ["IsPreChange", t], ["Actions", n.Actions]), t && this.ze_.Push(o); s = LevelGeneralContextDefine_1.EntityContext.Create(this.Entity.Id); this.yxn ? (this.Txn = n.Actions; this.Lxn = o) : (this.Ixn = o; this.yxn = !0, ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(n.Actions, s; this.sMn)))
                 }
@@ -339,7 +339,7 @@ this.Entity.Id], ["State", n.EntityState], ["IsPreChange", t], ["Actions", n.Act
     }
     RegisterCustomRefActor(e)
     {
-        this.Fzp.push(e)
+        this.jzp.push(e)
     }
     GetAllRefActors()
     {
@@ -354,11 +354,11 @@ this.Entity.Id], ["State", n.EntityState], ["IsPreChange", t], ["Actions", n.Act
     }
     AddOnRefActorReadyCallback(e)
     {
-        this.Nzp.add(e)
+        this.$zp.add(e)
     }
     RemoveOnRefActorReadyCallback(e)
     {
-        return this.Nzp.delete(e)
+        return this.$zp.delete(e)
     }
     CreateSequenceProgressController(e)
     {

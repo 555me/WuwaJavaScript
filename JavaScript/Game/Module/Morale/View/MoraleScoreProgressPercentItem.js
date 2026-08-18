@@ -21,7 +21,7 @@ class MoraleScoreProgressPercentItem extends GridProxyAbstract_1.GridProxyAbstra
     }
     Refresh(e)
     {
-        this.fGt = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69; this.constructor.name, ["";
+        this.fGt = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70; this.constructor.name, ["";
 this.fGt]);
         var r = this.GetSprite(1);
         e = ModelManager_1.ModelManager.MoraleModel.GetStageProgressPercent(e);

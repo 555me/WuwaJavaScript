@@ -191,7 +191,7 @@ i = await RoguelikeController_1.RoguelikeController.RoguelikeTrialRoleInfoReques
         };
         n.sort(e), o.sort(e);
         this.zho.push(new RoguelikeSelectRoleData(1, o; this.dya; this.Cya; this.UQ, r, s.RecommendFormation));
-        this.zho.push(new RoguelikeSelectRoleData(2, n; this.dya; this.Cya; this.UQ, r, s.RecommendFormation)), 0 < o.length ? (this.IDn = o[0]; this.WJs = 1) : 0 < n.length ? (this.IDn = n[0]; this.WJs = 2) : Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 58, "RoguelikeSelectRoleView没有角色数据");
+        this.zho.push(new RoguelikeSelectRoleData(2, n; this.dya; this.Cya; this.UQ, r, s.RecommendFormation)), 0 < o.length ? (this.IDn = o[0]; this.WJs = 1) : 0 < n.length ? (this.IDn = n[0]; this.WJs = 2) : Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 59, "RoguelikeSelectRoleView没有角色数据");
         this.DynamicScrollViewComponent.RefreshByData(this.zho);
         this.vNt?.UpdateData(34, o)
     }

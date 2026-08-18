@@ -101,7 +101,7 @@ class PanoramicPointView extends UiPanelBase_1.UiPanelBase
     }
     ChangePointType(t)
     {
-        if (this.v9a === t) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 45, "[环视]ChangePointType 相等的Type 不执行变化", ["type", t]), Info_1.Info.IsInTouch() || (1 === this.v9a ? this.Qtt?.GetActive() || this.Qtt?.SetUiActive(!0) : this.Qtt?.GetActive() && this.Qtt?.SetUiActive(!1));
+        if (this.v9a === t) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 46, "[环视]ChangePointType 相等的Type 不执行变化", ["type", t]), Info_1.Info.IsInTouch() || (1 === this.v9a ? this.Qtt?.GetActive() || this.Qtt?.SetUiActive(!0) : this.Qtt?.GetActive() && this.Qtt?.SetUiActive(!1));
         else
         {
             switch (t)
@@ -146,7 +146,7 @@ class PanoramicPointView extends UiPanelBase_1.UiPanelBase
                             this.Hea?.PlayLevelSequenceByName("AtoD")
                     }
             }
-            this.v9a = t, Info_1.Info.IsInTouch() || (1 === this.v9a ? this.Qtt?.SetUiActive(!0) : this.Qtt?.SetUiActive(!1)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 45, "[环视]ChangePointType 现在的Type是", ["type", t])
+            this.v9a = t, Info_1.Info.IsInTouch() || (1 === this.v9a ? this.Qtt?.SetUiActive(!0) : this.Qtt?.SetUiActive(!1)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Panoramic", 46, "[环视]ChangePointType 现在的Type是", ["type", t])
         }
     }
 }

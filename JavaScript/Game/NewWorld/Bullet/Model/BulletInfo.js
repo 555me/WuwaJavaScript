@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.BulletAdditionInfo = exports.BulletInfo = void 0;
 const UE = require("ue");
+Info_1 = require("../../../../Core/Common/Info");
 Log_1 = require("../../../../Core/Common/Log");
 Time_1 = require("../../../../Core/Common/Time");
 EntitySystem_1 = require("../../../../Core/Entity/EntitySystem");
@@ -14,6 +15,7 @@ Transform_1 = require("../../../../Core/Utils/Math/Transform");
 Vector_1 = require("../../../../Core/Utils/Math/Vector");
 EventDefine_1 = require("../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../Common/Event/EventSystem");
+GlobalData_1 = require("../../../GlobalData");
 ModelManager_1 = require("../../../Manager/ModelManager");
 BulletConstant_1 = require("../../Bullet/BulletConstant");
 BulletController_1 = require("../BulletController");
@@ -83,7 +85,7 @@ class BulletInfo
         this.bHo = void 0;
         this.qHo = void 0;
         this.GHo = void 0;
-        this.c70 = void 0;
+        this.e90 = void 0;
         this.IsAutonomousProxy = !1;
         this.AttackerCamp = 0;
         this.AttackerPlayerId = 0;
@@ -111,7 +113,8 @@ class BulletInfo
         this.SummonServerEntityId = 0;
         this.BornFrameCount = void 0;
         this.PreContextId = void 0;
-        this.ContextId = void 0;
+        this.P0y = void 0;
+        this.ContextIdSubmitted = !1;
         this.jHo = () =>
         {
             this.ClearTarget()
@@ -245,7 +248,7 @@ this.BulletRowName]), BulletController_1.BulletController.DestroyBullet(this.Bul
     }
     GetCollisionLocation(t = !0)
     {
-        return t && !BulletInfo.InAfterTick ? Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, "GetCollisionLocation只能在AfterTick中使用", ["BulletEntityId";
+        return t && !BulletInfo.InAfterTick ? Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 21, "GetCollisionLocation只能在AfterTick中使用", ["BulletEntityId";
 this.BulletEntityId], ["BulletRowName";
 this.BulletRowName]) : this.GetCollisionLocationFrame < Time_1.Time.Frame && (this.GetCollisionLocationFrame = Time_1.Time.Frame, !this.IsCollisionRelativeLocationZero && this.CollisionInfo.CollisionComponent ? this.AHo.FromUeVector(this.CollisionInfo.CollisionComponent.D_K2_GetComponentLocation()) : this.AHo.FromUeVector(this.ActorComponent.ActorLocationProxy));
         this.AHo
@@ -271,7 +274,7 @@ this.BulletRowName]) : this.GetCollisionLocationFrame < Time_1.Time.Frame && (th
         this.bHo = void 0;
         this.qHo = void 0;
         this.GHo = void 0;
-        this.c70 = void 0
+        this.e90 = void 0
     }
     get AttackerCreatureDataComp()
     {
@@ -305,8 +308,8 @@ this.BulletRowName]) : this.GetCollisionLocationFrame < Time_1.Time.Frame && (th
     }
     get AttackerTagComponent()
     {
-        return this.c70 || (this.c70 = this.Attacker?.GetComponent(222));
-        this.c70
+        return this.e90 || (this.e90 = this.Attacker?.GetComponent(222));
+        this.e90
     }
     get Target()
     {
@@ -337,6 +340,25 @@ this.BulletRowName]) : this.GetCollisionLocationFrame < Time_1.Time.Frame && (th
     {
         return this.SHo.ParentId
     }
+    get ContextId()
+    {
+        return this.ContextIdSubmitted || this.A0y();
+        this.P0y
+    }
+    set ContextId(t)
+    {
+        this.P0y = t
+    }
+    get ContextIdRaw()
+    {
+        return this.P0y
+    }
+    A0y()
+    {
+        Info_1.Info.IsBuildDevelopmentOrDebug && (Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 21, "[子弹协议时序错误] 引用 ContextId 早于 CreateBulletPush，应在 OnAfterInit 之后执行", ["子弹表ID";
+this.BulletRowName], ["子弹实体ID";
+this.BulletEntityId]), GlobalData_1.GlobalData.World) && UE.KismetSystemLibrary.PrintString(GlobalData_1.GlobalData.World; this.BulletRowName, !0, !1, new UE.LinearColor(1, 0, 0, 1), 20)
+    }
     Init(t, i)
     {
         this.SHo = t;
@@ -353,7 +375,8 @@ this.BulletRowName]) : this.GetCollisionLocationFrame < Time_1.Time.Frame && (th
         this.GetCollisionLocationFrame = 0;
         this.SkillBoneName = BulletConstant_1.BulletConstant.HitCase;
         this.PreContextId = void 0;
-        this.ContextId = void 0, t.LocationOffset ? (this.BornLocationOffset.FromUeVector(t.LocationOffset); this.BornLocationOffset.AdditionEqual(i.Base.BornPosition)) : this.BornLocationOffset.FromUeVector(i.Base.BornPosition), PerformanceController_1.PerformanceController.IsEntityTickPerformanceTest && (this.BornFrameCount = UE.KismetSystemLibrary.GetFrameCount())
+        this.ContextId = void 0;
+        this.ContextIdSubmitted = !1, t.LocationOffset ? (this.BornLocationOffset.FromUeVector(t.LocationOffset); this.BornLocationOffset.AdditionEqual(i.Base.BornPosition)) : this.BornLocationOffset.FromUeVector(i.Base.BornPosition), PerformanceController_1.PerformanceController.IsEntityTickPerformanceTest && (this.BornFrameCount = UE.KismetSystemLibrary.GetFrameCount())
     }
     InitEntity(t)
     {
@@ -369,7 +392,7 @@ this.BulletRowName]) : this.GetCollisionLocationFrame < Time_1.Time.Frame && (th
         var t = BulletController_1.BulletController.GetActionCenter();
         for (const i of this.ActionInfoList) t.RecycleBulletActionInfo(i);
         for (const s of this.NextActionInfoList) t.RecycleBulletActionInfo(s);
-        for (const h of this.PersistentActionList) t.RecycleBulletAction(h);
+        for (const e of this.PersistentActionList) t.RecycleBulletAction(e);
         this.ActionInfoList.length = 0;
         this.NextActionInfoList.length = 0;
         this.PersistentActionList.length = 0;
@@ -442,7 +465,8 @@ this.BulletRowName]) : this.GetCollisionLocationFrame < Time_1.Time.Frame && (th
         this.ContextId = void 0;
         this.PreContextId = void 0;
         this.Fyn = !1;
-        this.ParentIds = void 0, BulletConstant_1.BulletConstant.OpenClearCheck && BulletInfo.zHo(this)
+        this.ParentIds = void 0, BulletConstant_1.BulletConstant.OpenClearCheck && BulletInfo.zHo(this);
+        this.ContextIdSubmitted = !1
     }
     SwapActionInfoList()
     {
@@ -459,11 +483,10 @@ this.BulletRowName]) : this.GetCollisionLocationFrame < Time_1.Time.Frame && (th
     }
     static zHo(t)
     {
-        for (const h in t)
+        for (const e in t)
         {
-            var i = t[h];
-            s = typeof i;
-            void 0 === i || "function" == s || "number" == s && 0 === i || "boolean" == s && !1 === i || (i instanceof BulletCollisionInfo_1.BulletCollisionInfo || i instanceof BulletMoveInfo_1.BulletMoveInfo || i instanceof BulletEffectInfo_1.BulletEffectInfo ? this.zHo(i) : i instanceof Vector_1.Vector ? i.IsZero() || Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，Vector没重置", ["key", h]) : i instanceof Rotator_1.Rotator ? i.IsNearlyZero() || Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，Rotator没重置", ["key", h]) : i instanceof Transform_1.Transform ? i.GetLocation().IsZero() && i.GetScale3D().IsZero() && 0 === i.GetRotation().X && 0 === i.GetRotation().Y && 0 === i.GetRotation().Z && 1 === i.GetRotation().W || Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，Transform没重置", ["key", h]) : i instanceof Array ? 0 !== i.length && Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，Array没清空", ["key", h]) : i instanceof Map ? 0 !== i.size && Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，Map没清空", ["key", h]) : i instanceof Set ? 0 !== i.size && Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，Set没清空", ["key", h]) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，该变量不为undefined", ["type", s], ["key", h]))
+            var i, s;
+            "ContextId" === e || "ContextIdRaw" === e || (s = typeof (i = t[e]), void 0 === i) || "function" == s || "number" == s && 0 === i || "boolean" == s && !1 === i || (i instanceof BulletCollisionInfo_1.BulletCollisionInfo || i instanceof BulletMoveInfo_1.BulletMoveInfo || i instanceof BulletEffectInfo_1.BulletEffectInfo ? this.zHo(i) : i instanceof Vector_1.Vector ? i.IsZero() || Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，Vector没重置", ["key", e]) : i instanceof Rotator_1.Rotator ? i.IsNearlyZero() || Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，Rotator没重置", ["key", e]) : i instanceof Transform_1.Transform ? i.GetLocation().IsZero() && i.GetScale3D().IsZero() && 0 === i.GetRotation().X && 0 === i.GetRotation().Y && 0 === i.GetRotation().Z && 1 === i.GetRotation().W || Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，Transform没重置", ["key", e]) : i instanceof Array ? 0 !== i.length && Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，Array没清空", ["key", e]) : i instanceof Map ? 0 !== i.size && Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，Map没清空", ["key", e]) : i instanceof Set ? 0 !== i.size && Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，Set没清空", ["key", e]) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 17, "BulletInfo回收时，该变量不为undefined", ["type", s], ["key", e]))
         }
     }
     OnTargetInValid()

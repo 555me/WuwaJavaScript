@@ -64,9 +64,8 @@ class ShipTowerView extends UiViewBase_1.UiViewBase
         this.GW_ = !1;
         this.FW_ = !0;
         this.bzt = !1;
-        this.LBv = 0;
-        this.pKe = () => (this.bzt = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "拖动开始"), !0);
-        this.SKe = () => (this.bzt = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "拖动结束"), !0);
+        this.pKe = () => (this.bzt = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 70, "拖动开始"), !0);
+        this.SKe = () => (this.bzt = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 70, "拖动结束"), !0);
         this.Xtc = t =>
         {
             this.Ytc(!1)
@@ -108,14 +107,14 @@ class ShipTowerView extends UiViewBase_1.UiViewBase
         {
             TimerSystem_1.TimerSystem.Next(() =>
             {
-                this.IsDestroyOrDestroying || (this.ScrollTweenerEnd(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 69, "Tweener滚动完成"))
+                this.IsDestroyOrDestroying || (this.ScrollTweenerEnd(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 70, "Tweener滚动完成"))
             })
         };
         this.Ga_ = t =>
         {
             var i, e;
             t = t.Y;
-            t !== this.Ra_ && (this.Ra_ = t; this.LBv = TimerSystem_1.RealTimeTimerSystem.Now; e = (i = this.UiScrollViewStage.ContentUIItem.GetAnchorOffsetY() ?? 0) - this.t$_; this.t$_ = i; this.Fa_(i); this.d$_(i); this.UpdateGearScroll(e); this.UpdateCompassPercent(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("ShipTower", 69, "关卡列表滚动", ["比例[0-1]", t], ["增值", e], ["位置", i], ["顶部关卡索引";
+            t !== this.Ra_ && (this.Ra_ = t; e = (i = this.UiScrollViewStage.ContentUIItem.GetAnchorOffsetY() ?? 0) - this.t$_; this.t$_ = i; this.Fa_(i); this.d$_(i); this.UpdateGearScroll(e); this.UpdateCompassPercent(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("ShipTower", 70, "关卡列表滚动", ["比例[0-1]", t], ["增值", e], ["位置", i], ["顶部关卡索引";
 this.Da_], ["调试状态", ModelManager_1.ModelManager.ShipTowerModel.DebugParallaxSub])
         };
         this.$W_ = () =>
@@ -161,7 +160,7 @@ this.R2e]]
     }
     Es_()
     {
-        this.OpenParam?.IsOpenCover || ModelManager_1.ModelManager.ShipTowerModel.ClearChallengeStageData(), Log_1.Log.CheckInfo() && Log_1.Log.Info("ShipTower", 69, "", ["DataParam";
+        this.OpenParam?.IsOpenCover || ModelManager_1.ModelManager.ShipTowerModel.ClearChallengeStageData(), Log_1.Log.CheckInfo() && Log_1.Log.Info("ShipTower", 70, "", ["DataParam";
 this.OpenParam])
     }
     async nH_()
@@ -203,6 +202,7 @@ this.OpenParam])
         this.UiScrollViewStage.OnScrollValueChange.Bind(this.Ga_);
         this.UiScrollViewStage.OnPointerBeginDragCallBack.Bind(this.pKe);
         this.UiScrollViewStage.OnPointerEndDragCallBack.Bind(this.SKe);
+        this.UiScrollViewStage.bCallTweenerCompleteCallbackWhenKill = !0;
         this.e$_ = this.UiScrollViewStage.ContentUIItem.GetAnchorOffsetY() ?? 0;
         this.t$_ = this.e$_;
         this.Z9_ = this.GetItem(20);
@@ -362,7 +362,7 @@ this.OpenParam])
     }
     VW_(t)
     {
-        TimerSystem_1.RealTimeTimerSystem.Now - this.LBv < 100 || this.FW_ && (ModelManager_1.ModelManager.ShipTowerModel.DebugParallaxSub && this.f$_(); this.UiScrollViewStage.ScrollToDuration = this.ChangeAreaScrollDuration; this.UiCureScrollTo = this.UiCureChangeArea; this.v$_(t))
+        this.FW_ && (ModelManager_1.ModelManager.ShipTowerModel.DebugParallaxSub && this.f$_(); this.UiScrollViewStage.ScrollToDuration = this.ChangeAreaScrollDuration; this.UiCureScrollTo = this.UiCureChangeArea; this.v$_(t))
     }
     ScrollToIndexFlipPage(t; i = !0)
     {
@@ -380,7 +380,7 @@ this.OpenParam])
         h = (0, puerts_1.$ref)(new UE.Vector2D(this.UiScrollViewStage.ContentUIItem.RelativeLocation));
         this.UiScrollViewStage.StopMovement();
         this.UiScrollViewStage.ScrollToTop(h, s, i);
-        this.UiScrollViewStage.Tweener?.SetCurveFloat(this.UiCureScrollTo), i && (this.ScrollTweenerStart(); this.YW_()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "关卡滚动到顶部", ["第几艘", t + 1], ["组件索引", e])
+        this.UiScrollViewStage.Tweener?.SetCurveFloat(this.UiCureScrollTo), i && (this.ScrollTweenerStart(); this.YW_()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 70, "关卡滚动到顶部", ["第几艘", t + 1], ["组件索引", e])
     }
     KW_(t; i = !0)
     {
@@ -389,7 +389,7 @@ this.OpenParam])
         h = (0, puerts_1.$ref)(new UE.Vector2D(this.UiScrollViewStage.ContentUIItem.RelativeLocation));
         this.UiScrollViewStage.StopMovement();
         this.UiScrollViewStage.ScrollToBottom(h, s, i);
-        this.UiScrollViewStage.Tweener?.SetCurveFloat(this.UiCureScrollTo), i && (this.ScrollTweenerStart(); this.YW_()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "关卡滚动到底部", ["第几艘", t + 1], ["组件索引", e])
+        this.UiScrollViewStage.Tweener?.SetCurveFloat(this.UiCureScrollTo), i && (this.ScrollTweenerStart(); this.YW_()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 70, "关卡滚动到底部", ["第几艘", t + 1], ["组件索引", e])
     }
     ScrollTweenerStart()
     {
@@ -428,7 +428,7 @@ this.OpenParam])
         {
             var i = h ? this.p$_(t.Item) : t.ParallaxSub;
             e = t.InitPosY + (s - this.e$_) * i;
-            t.Item.SetAnchorOffsetY(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "更新视差节点位置", ["节点名", t.Item.GetDisplayName()], ["位置", e], ["相对比例", i])
+            t.Item.SetAnchorOffsetY(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 70, "更新视差节点位置", ["节点名", t.Item.GetDisplayName()], ["位置", e], ["相对比例", i])
         })
     }
     UpdateGearScroll(t)
@@ -439,7 +439,7 @@ this.OpenParam])
         this.c$_.Yaw = this.c$_.Yaw + i;
         this.u$_.Yaw = this.u$_.Yaw - e;
         this.r$_.SetUIRelativeRotation(this.c$_);
-        this.o$_.SetUIRelativeRotation(this.u$_), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "更新齿轮滚动", ["增值", t], ["齿轮角度", i], ["大齿轮角度", e], ["齿轮长度";
+        this.o$_.SetUIRelativeRotation(this.u$_), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 70, "更新齿轮滚动", ["增值", t], ["齿轮角度", i], ["大齿轮角度", e], ["齿轮长度";
 this.s$_], ["大齿轮长度";
 this.a$_])
     }
@@ -449,7 +449,7 @@ this.a$_])
         var i = this.l$_ - this.h$_;
         e = t * i + this.h$_;
         this._$_.Yaw = e;
-        this.n$_.SetUIRelativeRotation(this._$_), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "更新指南针进度", ["比例[0-1]", t], ["总角度", i], ["当前角度", e], ["开始角度";
+        this.n$_.SetUIRelativeRotation(this._$_), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 70, "更新指南针进度", ["比例[0-1]", t], ["总角度", i], ["当前角度", e], ["开始角度";
 this.h$_], ["结束角度";
 this.l$_])
     }

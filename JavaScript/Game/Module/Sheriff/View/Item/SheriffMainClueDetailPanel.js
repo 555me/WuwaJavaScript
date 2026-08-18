@@ -20,18 +20,18 @@ class SheriffMainClueDetailPanel extends UiTabViewBase_1.UiTabViewBase
         this.AnomalyInfo = void 0;
         this.DataList = [];
         this.CurIndex = 0;
-        this.Uf0 = void 0;
+        this.Of0 = void 0;
         this.LevelSequencePlayer = void 0;
-        this.xf0 = () => new SheriffMainCluePagePoint;
-        this.IT0 = () =>
+        this.Nf0 = () => new SheriffMainCluePagePoint;
+        this.iR0 = () =>
         {
-            this.CurIndex >= this.DataList.length - 1 || (this.CurIndex++; this.Uf0.RefreshByData(this.DataList.map((i, e) => e === this.CurIndex)); this.RefreshClueDetail())
+            this.CurIndex >= this.DataList.length - 1 || (this.CurIndex++; this.Of0.RefreshByData(this.DataList.map((i, e) => e === this.CurIndex)); this.RefreshClueDetail())
         };
-        this.TT0 = () =>
+        this.rR0 = () =>
         {
-            this.CurIndex <= 0 || (this.CurIndex--; this.Uf0.RefreshByData(this.DataList.map((i, e) => e === this.CurIndex)); this.RefreshClueDetail())
+            this.CurIndex <= 0 || (this.CurIndex--; this.Of0.RefreshByData(this.DataList.map((i, e) => e === this.CurIndex)); this.RefreshClueDetail())
         };
-        this.RT0 = () =>
+        this.oR0 = () =>
         {
             this.Proxy.CloseClueDetail()
         }
@@ -40,14 +40,14 @@ class SheriffMainClueDetailPanel extends UiTabViewBase_1.UiTabViewBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIButtonComponent], [2, UE.UITexture], [3, UE.UIText], [4, UE.UIHorizontalLayout], [5, UE.UIItem], [6, UE.UIText], [7, UE.UIText], [8, UE.UIButtonComponent]];
         this.BtnBindInfo = [[0;
-this.IT0], [1;
-this.TT0], [8;
-this.RT0]]
+this.iR0], [1;
+this.rR0], [8;
+this.oR0]]
     }
     OnStart()
     {
         this.Proxy = this.ExtraParams;
-        this.Uf0 = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4); this.xf0);
+        this.Of0 = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4); this.Nf0);
         var i = this.Proxy.GetAnomalyInfo();
         this.AnomalyInfo = i;
         this.DataList = ModelManager_1.ModelManager.SheriffModel.GetClueListByAnomalyId(i.AnomalyId);
@@ -59,7 +59,7 @@ this.RT0]]
         this.CurIndex = this.Proxy.CurrentClickedClueIndex;
         var e = [];
         for (let i = 0; i < this.DataList.length; i++) e.push(i === this.CurIndex);
-        this.Uf0.RefreshByData(e);
+        this.Of0.RefreshByData(e);
         this.RefreshClueDetail()
     }
     RefreshClueDetail()

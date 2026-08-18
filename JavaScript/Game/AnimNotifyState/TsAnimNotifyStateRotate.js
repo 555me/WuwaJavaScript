@@ -18,6 +18,7 @@ BaseSkillComponent_1 = require("../NewWorld/Character/Common/Component/Skill/Bas
 SkillUtils_1 = require("../NewWorld/Character/Common/Component/Skill/SkillUtils");
 ColorUtils_1 = require("../Utils/ColorUtils");
 GravityUtils_1 = require("../Utils/GravityUtils");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
 DEBUG_DRAW_LENGTH = 500;
 class AnsRotateParam
 {
@@ -41,7 +42,7 @@ class AnsRotateParam
         this.SkillRotateTarget.Type = i
     }
 }
-class TsAnimNotifyStateRotate extends UE.KuroAnimNotifyState
+class TsAnimNotifyStateRotate extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -73,6 +74,7 @@ class TsAnimNotifyStateRotate extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
+        super.Constructor();
         this.ParamsMap = void 0;
         this.IsInitialize = !1;
         this.TmpVector = Vector_1.Vector.Create();

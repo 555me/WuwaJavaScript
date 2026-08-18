@@ -24,7 +24,7 @@ class SetFormationAttributeRate extends ExtraEffectBase_1.BuffEffect
     }
     InitParameters(t)
     {
-        void 0 === t.ExtraEffectParameters[0] ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 19, "SetFormationAttributeRate参数错误，没有合法的队伍属性id", ["buffId";
+        void 0 === t.ExtraEffectParameters[0] ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "SetFormationAttributeRate参数错误，没有合法的队伍属性id", ["buffId";
 this.BuffId]) : (this.AttributeId = Number(t.ExtraEffectParameters[0]); this.Rate = AbilityUtils_1.AbilityUtils.GetLevelValue(t.ExtraEffectGrowParameters1; this.Level, 0); this.ModifierHandle = "buff" + this.ActiveHandleId)
     }
     OnCreated()
@@ -54,7 +54,7 @@ class ModifyFormationAttributeIncreaseRate extends ExtraEffectBase_1.BuffEffect
     }
     InitParameters(t)
     {
-        void 0 === t.ExtraEffectParameters[0] ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 19, "SetFormationAttributeRate参数错误，没有合法的队伍属性id", ["buffId";
+        void 0 === t.ExtraEffectParameters[0] ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "SetFormationAttributeRate参数错误，没有合法的队伍属性id", ["buffId";
 this.BuffId]) : (this.AttributeId = Number(t.ExtraEffectParameters[0]); this.Rate = AbilityUtils_1.AbilityUtils.GetLevelValue(t.ExtraEffectGrowParameters1; this.Level, 0); this.ModifierHandle = "buff" + this.ActiveHandleId)
     }
     OnCreated()
@@ -84,7 +84,7 @@ class ModifyFormationAttributeDecreaseRate extends ExtraEffectBase_1.BuffEffect
     }
     InitParameters(t)
     {
-        void 0 === t.ExtraEffectParameters[0] ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 19, "SetFormationAttributeRate参数错误，没有合法的队伍属性id", ["buffId";
+        void 0 === t.ExtraEffectParameters[0] ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "SetFormationAttributeRate参数错误，没有合法的队伍属性id", ["buffId";
 this.BuffId]) : (this.AttributeId = Number(t.ExtraEffectParameters[0]); this.Rate = AbilityUtils_1.AbilityUtils.GetLevelValue(t.ExtraEffectGrowParameters1; this.Level, 0); this.ModifierHandle = "buff" + this.ActiveHandleId)
     }
     OnCreated()

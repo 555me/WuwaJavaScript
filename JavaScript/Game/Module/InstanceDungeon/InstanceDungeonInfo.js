@@ -104,11 +104,11 @@ class InstanceDungeonInfo extends LogicTreeContainer_1.LogicTreeContainer
                 case "Automatic":
                     this.p1i = e.LevelPlayRewardConfig.RewardId
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 18, "创建副本时找不到副本配置", ["副本id";
+            else Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 19, "创建副本时找不到副本配置", ["副本id";
 this.d1i], ["玩法id";
 this.u1i])
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 18, "创建玩法时找不到玩法配置", ["玩法id";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 19, "创建玩法时找不到玩法配置", ["玩法id";
 this.u1i])
     }
     GetInstanceDungeonConfig()

@@ -36,7 +36,7 @@ class CharacterShield
         this.HandleId = 0;
         this.HandleId = e;
         e = ShieldById_1.configShieldById.GetConfig(t);
-        e ? (this.Priority = e.Priority; this.ShieldValue = i) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 35, "护盾添加失败，护盾Id不存在", ["Id", t])
+        e ? (this.Priority = e.Priority; this.ShieldValue = i) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 36, "护盾添加失败，护盾Id不存在", ["Id", t])
     }
 }
 exports.CharacterShield = CharacterShield;
@@ -99,7 +99,7 @@ let CharacterShieldComponent = class CharacterShieldComponent extends EntityComp
             {
                 var o = s.OAs;
                 r = Protocol_1.Aki.Protocol.O4s;
-                o === r.Proto_EShieldUpdateTypeAdd && 0 < s.ETs ? i.Add(s.uVn, s.v9n, s.ETs) : o === r.Proto_EShieldUpdateTypeDel && 0 === s.ETs ? i.Remove(s.uVn, s.v9n) : o === r.Proto_EShieldUpdateTypeModify && 0 < s.ETs ? i.ChangeValue(s.uVn, s.v9n, s.ETs) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 35, "护盾更新错误", ["shield", s])
+                o === r.Proto_EShieldUpdateTypeAdd && 0 < s.ETs ? i.Add(s.uVn, s.v9n, s.ETs) : o === r.Proto_EShieldUpdateTypeDel && 0 === s.ETs ? i.Remove(s.uVn, s.v9n) : o === r.Proto_EShieldUpdateTypeModify && 0 < s.ETs ? i.ChangeValue(s.uVn, s.v9n, s.ETs) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 36, "护盾更新错误", ["shield", s])
             }
     }
     GetShieldValue(e)

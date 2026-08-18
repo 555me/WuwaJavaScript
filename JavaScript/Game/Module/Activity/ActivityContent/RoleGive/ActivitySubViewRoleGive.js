@@ -36,7 +36,7 @@ class ActivitySubViewRoleGive extends ActivitySubViewBase_1.ActivitySubViewBase
         this.DFe = () =>
         {
             var i, t;
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("MoonChasing", 34, "点击领取奖励");
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("MoonChasing", 35, "点击领取奖励");
             this.Pe?.RedPointShowState ? (i = this.Pe?.GetExtraConfig(); t = ModelManager_1.ModelManager.MoonChasingModel?.GetPopularityValue(), !i || !t || t < i.PopularityNeed || ActivityRoleGiveController_1.ActivityRoleGiveController.TrackMoonActivityRewardRequest()) : ModelManager_1.ModelManager.ActivityModel.GetActivitiesByType(Protocol_1.Aki.Protocol.uks.Proto_TrackMoonActivity).forEach(i =>
             {
                 var t = i;

@@ -39,11 +39,11 @@ let UiRoleLoadComponent = class UiRoleLoadComponent extends UiModelLoadComponent
     }
     LoadModelByRoleDataId(e, o; t = !1, i)
     {
-        e === this.pBr.RoleDataId && o === this.pBr?.RoleSkinId ? Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "重复加载角色", ["RoleDataId", e], ["RoleSkinId", o]) : (this.pBr.SetRoleDataId(e, o); this.LoadFinishCallBack = i; this.LoadModel(t))
+        e === this.pBr.RoleDataId && o === this.pBr?.RoleSkinId ? Log_1.Log.CheckError() && Log_1.Log.Error("Character", 44, "重复加载角色", ["RoleDataId", e], ["RoleSkinId", o]) : (this.pBr.SetRoleDataId(e, o); this.LoadFinishCallBack = i; this.LoadModel(t))
     }
     LoadModelByRoleConfigId(e, o; t = !1, i)
     {
-        e === this.pBr.RoleConfigId ? Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "重复加载角色", ["RoleConfigId", e]) : (this.pBr.SetRoleConfigId(e, o); this.LoadFinishCallBack = i; this.LoadModel(t))
+        e === this.pBr.RoleConfigId ? Log_1.Log.CheckError() && Log_1.Log.Error("Character", 44, "重复加载角色", ["RoleConfigId", e]) : (this.pBr.SetRoleConfigId(e, o); this.LoadFinishCallBack = i; this.LoadModel(t))
     }
     GetAnimClassPath()
     {

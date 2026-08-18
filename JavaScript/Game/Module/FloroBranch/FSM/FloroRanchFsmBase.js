@@ -23,7 +23,7 @@ class FloroRanchFsmBase
     }
     RegisterState(t, e)
     {
-        this.StateMap.has(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanchFsmBase 注册状态失败", ["stateType", t]) : this.StateMap.set(t, e)
+        this.StateMap.has(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 59, "FloroRanchFsmBase 注册状态失败", ["stateType", t]) : this.StateMap.set(t, e)
     }
     ChangeState(t)
     {
@@ -33,7 +33,7 @@ class FloroRanchFsmBase
     Usu(t)
     {
         if (this.StateMap.has(t)) return this.StateMap.get(t);
-        Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanchStageFsm 获取状态实例失败", ["stateType", t])
+        Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 59, "FloroRanchStageFsm 获取状态实例失败", ["stateType", t])
     }
     GetCurrentStateType()
     {

@@ -3,9 +3,9 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
-class TsAnimNotifyStateSetPartCollision extends UE.KuroAnimNotifyState
+const TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateSetPartCollision extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -18,7 +18,9 @@ class TsAnimNotifyStateSetPartCollision extends UE.KuroAnimNotifyState
         this.IsActiveOcclusionDither = !1
     }
     Constructor()
-    {}
+    {
+        super.Constructor()
+    }
     K2_NotifyBegin(t, s, i)
     {
         var e = t.GetOwner();
@@ -55,9 +57,9 @@ class TsAnimNotifyStateSetPartCollision extends UE.KuroAnimNotifyState
     {
         return "设置部位碰撞"
     }
-    SetPartCollisionSwitch(t, s, i, e, r, h; a = !1)
+    SetPartCollisionSwitch(t, s, i, e, r, a; h = !1)
     {
-        t.CharacterActorComponent.SetPartCollisionSwitch(s, i, e, r, h, a)
+        t.CharacterActorComponent.SetPartCollisionSwitch(s, i, e, r, a, h)
     }
 }
 exports.default = TsAnimNotifyStateSetPartCollision;

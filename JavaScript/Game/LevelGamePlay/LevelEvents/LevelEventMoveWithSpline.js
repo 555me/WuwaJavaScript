@@ -42,7 +42,7 @@ class LevelEventMoveWithSpline extends LevelGeneralBase_1.LevelEventBase
         };
         this.zpe = (e, t) =>
         {
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 42, "[LevelEventMoveWithSpline]检测到移动实体被销毁，直接设置节点执行成功");
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 43, "[LevelEventMoveWithSpline]检测到移动实体被销毁，直接设置节点执行成功");
             this.FinishExecute(!0)
         }
     }
@@ -73,7 +73,7 @@ this.E0]); this.FinishExecute(!1))
         var e, t, i, n, o;
         this.YLe ? this.sDe = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity : this.sDe = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.E0);
         this.sDe && !EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity; this.zpe) && EventSystem_1.EventSystem.AddWithTarget(this.sDe, EventDefine_1.EEventName.RemoveEntity; this.zpe);
-        this.sDe?.IsInit ? (e = this.gLe.SplineEntityId, (i = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(e)) ? (t = (0, IComponent_1.getComponent)(i.ComponentsData, "SplineComponent")) ? (i = Vector_1.Vector.Create(i.Transform?.Pos.X ?? 0, i.Transform?.Pos.Y ?? 0, i.Transform?.Pos.Z ?? 0), t.Option.Type !== IComponent_1.ESplineType.Patrol && t.Option.Type !== IComponent_1.ESplineType.ContinuesVariableSpeedMovement ? (Log_1.Log.CheckError() && Log_1.Log.Error("Level", 31, "[LevelEventMoveWithSpline.ExecuteWhenEntitiesReady] SplineComponent配置类型不是patrol或ContinuesVariableSpeedMovement", ["SplineEntityId", e]); this.FinishExecute(!1)) : (this.wDe = this.sDe.Entity.GetComponent(0).GetPbDataId(); n = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(e; this.wDe), (o = ModelManager_1.ModelManager.GameSplineModel.GetSplineActorBySplineId(e))?.IsValid() ? (o.D_K2_SetActorLocation(i.ToUeVector(), !1, void 0, !1); this.NDe(n, t.Option)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Level", 31, "[LevelEventMoveWithSpline.ExecuteWhenEntitiesReady] 获取的spline actor非法", ["SplineEntityId", e]); this.FinishExecute(!1)))) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 31, "[LevelEventMoveWithSpline.ExecuteWhenEntitiesReady] 无法找到SplineComponent配置", ["SplineEntityId", e]); this.FinishExecute(!1)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 31, "[LevelEventMoveWithSpline.ExecuteWhenEntitiesReady] 无法找到Spline Entity", ["SplineEntityId", e]); this.FinishExecute(!1))) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 7, "[MoveWithSpline]实体无效", ["PbDataId";
+        this.sDe?.IsInit ? (e = this.gLe.SplineEntityId, (i = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(e)) ? (t = (0, IComponent_1.getComponent)(i.ComponentsData, "SplineComponent")) ? (i = Vector_1.Vector.Create(i.Transform?.Pos.X ?? 0, i.Transform?.Pos.Y ?? 0, i.Transform?.Pos.Z ?? 0), t.Option.Type !== IComponent_1.ESplineType.Patrol && t.Option.Type !== IComponent_1.ESplineType.ContinuesVariableSpeedMovement ? (Log_1.Log.CheckError() && Log_1.Log.Error("Level", 32, "[LevelEventMoveWithSpline.ExecuteWhenEntitiesReady] SplineComponent配置类型不是patrol或ContinuesVariableSpeedMovement", ["SplineEntityId", e]); this.FinishExecute(!1)) : (this.wDe = this.sDe.Entity.GetComponent(0).GetPbDataId(); n = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(e; this.wDe), (o = ModelManager_1.ModelManager.GameSplineModel.GetSplineActorBySplineId(e))?.IsValid() ? (o.D_K2_SetActorLocation(i.ToUeVector(), !1, void 0, !1); this.NDe(n, t.Option)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Level", 32, "[LevelEventMoveWithSpline.ExecuteWhenEntitiesReady] 获取的spline actor非法", ["SplineEntityId", e]); this.FinishExecute(!1)))) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 32, "[LevelEventMoveWithSpline.ExecuteWhenEntitiesReady] 无法找到SplineComponent配置", ["SplineEntityId", e]); this.FinishExecute(!1)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 32, "[LevelEventMoveWithSpline.ExecuteWhenEntitiesReady] 无法找到Spline Entity", ["SplineEntityId", e]); this.FinishExecute(!1))) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 7, "[MoveWithSpline]实体无效", ["PbDataId";
 this.E0]); this.FinishExecute(!0))
     }
     NDe(t, e)
@@ -96,7 +96,7 @@ this.E0]); this.FinishExecute(!0))
                 },
                 Type: IAction_1.ETeleportType.FixedPos
             }
-        }, (n = new LevelGameplayActionsDefine_1.CommonActionInfo).Name = "SetPlayerPos"; n.Params = i, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Level", 31, "[LevelEventMoveWithSpline.SetMoveAction] SetPlayerPos已为服务端行为，无法执行", ["ActionInfo", n]);
+        }, (n = new LevelGameplayActionsDefine_1.CommonActionInfo).Name = "SetPlayerPos"; n.Params = i, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Level", 32, "[LevelEventMoveWithSpline.SetMoveAction] SetPlayerPos已为服务端行为，无法执行", ["ActionInfo", n]);
         this.YLe && (this.sDe.Entity.GetComponent(3).ClearInput(), (i = this.sDe.Entity.GetComponent(70)).ClearMoveVectorCache(); i.SetActive(!1); n = this.sDe.Entity.GetComponent(45)) && n.EndOwnerAndFollowSkills();
         this.ODe(t, e)
     }
@@ -143,14 +143,14 @@ this.E0]); this.FinishExecute(!0))
                 this.IsAsync && this.FinishExecute(!0);
                 break;
             default:
-                Log_1.Log.CheckError() && Log_1.Log.Error("Level", 39, "[LevelEventMoveWithSpline.SceneItemMoveAlongPath] 场景物件样条移动暂不支持该样条类型");
+                Log_1.Log.CheckError() && Log_1.Log.Error("Level", 40, "[LevelEventMoveWithSpline.SceneItemMoveAlongPath] 场景物件样条移动暂不支持该样条类型");
                 this.FinishExecute(!1)
         }
         else this.FinishExecute(!1)
     }
     CharacterMoveAlongPath(e, t)
     {
-        this.sDe?.Valid ? t?.Type !== IComponent_1.ESplineType.Patrol && t?.Type !== IComponent_1.ESplineType.ContinuesVariableSpeedMovement ? (Log_1.Log.CheckError() && Log_1.Log.Error("Level", 39, "[LevelEventMoveWithSpline.CharacterMoveAlongPath] 角色样条移动暂不支持该样条类型"); this.FinishExecute(!1)) : t?.Type !== IComponent_1.ESplineType.ContinuesVariableSpeedMovement || "Entity" === this.gLe?.MoveTarget.Type && this.gLe?.MoveTarget.MoveDriveMode?.Type === IAction_1.ESplineMoveDriveMode.PositionDriven ? (ControllerHolder_1.ControllerHolder.SplineMoveTaskController.GetEntityCurSplineMoveTask(this.sDe.Id) && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 39, "CharacterMoveComponent 样条移动任务未结束时开始新任务，清理旧任务", ["EntityId";
+        this.sDe?.Valid ? t?.Type !== IComponent_1.ESplineType.Patrol && t?.Type !== IComponent_1.ESplineType.ContinuesVariableSpeedMovement ? (Log_1.Log.CheckError() && Log_1.Log.Error("Level", 40, "[LevelEventMoveWithSpline.CharacterMoveAlongPath] 角色样条移动暂不支持该样条类型"); this.FinishExecute(!1)) : t?.Type !== IComponent_1.ESplineType.ContinuesVariableSpeedMovement || "Entity" === this.gLe?.MoveTarget.Type && this.gLe?.MoveTarget.MoveDriveMode?.Type === IAction_1.ESplineMoveDriveMode.PositionDriven ? (ControllerHolder_1.ControllerHolder.SplineMoveTaskController.GetEntityCurSplineMoveTask(this.sDe.Id) && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 40, "CharacterMoveComponent 样条移动任务未结束时开始新任务，清理旧任务", ["EntityId";
 this.sDe.Id]), ControllerHolder_1.ControllerHolder.SplineMoveTaskController.EndEntityTasks(this.sDe.Id)), CharacterSplineMoveTask_1.CharacterSplineMoveTask.Create(this.sDe,
         {
             Spline: e,
@@ -158,7 +158,7 @@ this.sDe.Id]), ControllerHolder_1.ControllerHolder.SplineMoveTaskController.EndE
             EventParam: this.gLe,
             NoSyncPoint: this.IsAsync,
             Callback: this.IsAsync ? void 0 : this.UCl
-        }).StartTask(); this.IsAsync && this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Level", 50, "[LevelEventMoveWithSpline.CharacterMoveAlongPath] 尝试使用变速样条移动角色，但移动驱动模式不为位置驱动"); this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Level", 39, "[LevelEventMoveWithSpline.CharacterMoveAlongPath] EntityHandle非Valid"); this.FinishExecute(!1))
+        }).StartTask(); this.IsAsync && this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Level", 51, "[LevelEventMoveWithSpline.CharacterMoveAlongPath] 尝试使用变速样条移动角色，但移动驱动模式不为位置驱动"); this.FinishExecute(!1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Level", 40, "[LevelEventMoveWithSpline.CharacterMoveAlongPath] EntityHandle非Valid"); this.FinishExecute(!1))
     }
     VehicleMoveAlongPath(e, t)
     {

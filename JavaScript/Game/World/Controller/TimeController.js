@@ -200,7 +200,7 @@ TimeController.TimeCheck = (t, e, i, r, _) =>
     var o = _a.vP_;
     l = _a.VBe;
     _a.vP_ = _ - Time_1.Time.FlowTime;
-    _a.VBe = Number(i) - Time_1.Time.WorldTime, Time_1.Time.SyncTime(e, r, _a.vP_, _a.VBe), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsSyncTime, e, r, _a.vP_, _a.VBe), (3e3 < _a.VBe - l || 3e3 < _a.vP_ - o) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 35, "对时通知", ["clientTime", t], ["serverTime", e], ["serverStopTime", i], ["PredictedServerCombatTimeOffset", _a.vP_], ["PredictedServerStopTimeOffset", _a.VBe])
+    _a.VBe = Number(i) - Time_1.Time.WorldTime, Time_1.Time.SyncTime(e, r, _a.vP_, _a.VBe), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsSyncTime, e, r, _a.vP_, _a.VBe), (3e3 < _a.VBe - l || 3e3 < _a.vP_ - o) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 36, "对时通知", ["clientTime", t], ["serverTime", e], ["serverStopTime", i], ["PredictedServerCombatTimeOffset", _a.vP_], ["PredictedServerStopTimeOffset", _a.VBe])
 };
 TimeController.TimeCheckNotify = t =>
 {
@@ -214,7 +214,7 @@ TimeController.TimeCheckNotify = t =>
 TimeController.TimeCheckRequest = () =>
 {
     var t;
-    Net_1.Net.IsServerConnected() && ((t = Protocol_1.Aki.Protocol.WCs.create()).D6n = Time_1.Time.WorldTime, Info_1.Info.IsBuildDevelopmentOrDebug ? t.A6n = Time_1.Time.TimeDilation * UE.GameplayStatics.GetGlobalTimeDilation(GlobalData_1.GlobalData.World) : t.A6n = Time_1.Time.TimeDilation; t.U6n = Time_1.Time.FlowTimeDilation, Net_1.Net.Call(21575, t; t =>
+    Net_1.Net.IsServerConnected() && ((t = Protocol_1.Aki.Protocol.WCs.create()).D6n = Time_1.Time.WorldTime, Info_1.Info.IsBuildDevelopmentOrDebug ? t.A6n = Time_1.Time.TimeDilation * UE.GameplayStatics.GetGlobalTimeDilation(GlobalData_1.GlobalData.World) : t.A6n = Time_1.Time.TimeDilation; t.U6n = Time_1.Time.FlowTimeDilation, Net_1.Net.Call(18687, t; t =>
     {
         var e, i, r, _;
         t && (e = MathUtils_1.MathUtils.LongToNumber(t.D6n); i = MathUtils_1.MathUtils.LongToNumber(t.pGs); r = MathUtils_1.MathUtils.LongToNumber(t.SGs); _ = MathUtils_1.MathUtils.LongToNumber(t.QL_); t = MathUtils_1.MathUtils.LongToNumber(t.MGs), _a.TimeCheck(e, i, r, _, t))

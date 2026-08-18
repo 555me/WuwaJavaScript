@@ -53,12 +53,12 @@ class MotorFightActivityData extends ActivityData_1.ActivityBaseData
     }
     OnInit(t)
     {
-        t.sxf ? (this.TalentTreeItemId = ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightActivityConfig(this.Id).TalentTreeItemId; this.ncg(); this.gPd(); this.scg(); this.acg(); this.hcg()) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 71, "摩托战斗活动数据不存在")
+        t.sxf ? (this.TalentTreeItemId = ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightActivityConfig(this.Id).TalentTreeItemId; this.ncg(); this.gPd(); this.scg(); this.acg(); this.hcg()) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 72, "摩托战斗活动数据不存在")
     }
     PhraseEx(t)
     {
         t = t.sxf;
-        t ? (this.UpdateLevelDataList(t.axf); this.UpdateTaskData(t.vlu); this.UpdateMotorFightItemDataList(t.lxf), t.hxf && this.UpdateMotorFightTalentDataList(t.hxf._xf); this.UpdateRoleData(t.gxf)) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 71, "摩托战斗活动数据不存在")
+        t ? (this.UpdateLevelDataList(t.axf); this.UpdateTaskData(t.vlu); this.UpdateMotorFightItemDataList(t.lxf), t.hxf && this.UpdateMotorFightTalentDataList(t.hxf._xf); this.UpdateRoleData(t.gxf)) : Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 72, "摩托战斗活动数据不存在")
     }
     GetExDataRedPointShowState()
     {
@@ -88,7 +88,7 @@ class MotorFightActivityData extends ActivityData_1.ActivityBaseData
     {
         var e = this.uPd.get(t);
         if (e) return e;
-        Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 71, "摩托战斗关卡数据不存在", ["Id", t])
+        Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 72, "摩托战斗关卡数据不存在", ["Id", t])
     }
     UpdateLevelDataList(t; e = !1)
     {
@@ -140,7 +140,7 @@ class MotorFightActivityData extends ActivityData_1.ActivityBaseData
     {
         var e = this.q6c.get(t);
         if (void 0 !== e) return e;
-        Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 71, "摩托战斗任务配置不存在", ["taskId", t])
+        Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 72, "摩托战斗任务配置不存在", ["taskId", t])
     }
     UpdateTaskData(t; e = !1)
     {
@@ -221,7 +221,7 @@ class MotorFightActivityData extends ActivityData_1.ActivityBaseData
         var e = this.dgt.get(t);
         i = ConfigManager_1.ConfigManager.MotorFightConfig.GetMotorFightItemConfig(t);
         if (void 0 !== e || !i.IsShowInHandBook) return e;
-        Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 71, "获取MotorFightItemData失败", ["Id", t])
+        Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 72, "获取MotorFightItemData失败", ["Id", t])
     }
     GetItemUnlockNum(t)
     {
@@ -242,7 +242,7 @@ this.dgt.size]
     {
         var e = this.ecg.get(t);
         if (e) return e.sort((t, e) => t.IsUnLock !== e.IsUnLock ? t.IsUnLock ? -1 : 1 : t.Quality !== e.Quality ? e.Quality - t.Quality : t.Id - e.Id);
-        Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 71, "通过类型获取MotorFightItemDataList失败", ["TypeId", t])
+        Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 72, "通过类型获取MotorFightItemDataList失败", ["TypeId", t])
     }
     IsHandBookHasRedDot()
     {
@@ -292,7 +292,7 @@ this.dgt.size]
     {
         var e = this.icg.get(t);
         if (void 0 !== e) return e;
-        Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 71, "获取MotorFightTalentData失败", ["Id", t])
+        Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 72, "获取MotorFightTalentData失败", ["Id", t])
     }
     GetTalentTreeList()
     {
@@ -361,7 +361,7 @@ this.dgt.size]
     {
         var e = this.Avc.get(t);
         if (e) return e;
-        Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 71, "获取MotorFightRoleData失败", ["id", t])
+        Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 72, "获取MotorFightRoleData失败", ["id", t])
     }
     UpdateRoleData(t; e = !1)
     {

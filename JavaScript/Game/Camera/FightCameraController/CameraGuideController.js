@@ -110,12 +110,12 @@ class CameraGuideController extends CameraControllerBase_1.CameraControllerBase
     }
     ExitCameraGuide()
     {
-        this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraLookAt] OnExitGuide ExitCameraGuide");
+        this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraLookAt] OnExitGuide ExitCameraGuide");
         this.y_e()
     }
     ExitCameraGuideAtOnce()
     {
-        this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 45, "[CameraLookAt] OnExitGuide ExitCameraGuideAtOnce");
+        this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 46, "[CameraLookAt] OnExitGuide ExitCameraGuideAtOnce");
         this.nWc()
     }
     SetConfigs(t, i)
@@ -125,8 +125,8 @@ class CameraGuideController extends CameraControllerBase_1.CameraControllerBase
     }
     ApplyCameraGuide(t, i, s, h, a, e, r; o = !1; _ = !1; l = 0; n = !1, m; C = !1)
     {
-        this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraLookAt] ApplyCameraGuide", ["lookAt", t], ["fadeInTime", i], ["stayTime", s], ["fadeOutTime", h], ["lockCameraInput", a], ["endPosition", e], ["fov", r], ["ignoreAdjustYaw", o], ["staticCamera", _], ["disableArmOffset", n], ["forceUsingCameraGuideParameters", C]);
-        this.IsActivate && this.S_e ? (this.v_e.FromUeVector(t), CameraUtility_1.CameraUtility.GetVectorInGravity(t; this.Ldc); this.j1e = i; this.c_e = s; this.W1e = h; this.m_e = a; this.FN1 = _; this.Cgg = C; this.I_e(l); t = this.Camera.PlayerLocation; i = this.Camera.CurrentCamera.ArmRotation; s = Vector_1.Vector.Create(), i.Vector(s), (h = Vector_1.Vector.Create()).DeepCopy(this.v_e), h.SubtractionEqual(e ?? t), CameraUtility_1.CameraUtility.GetVectorInGravity(h, h), CameraUtility_1.CameraUtility.GetVectorInGravity(s, s); a = Rotator_1.Rotator.Create(), h.Rotation(a); this.ale = a.Yaw; this.sle = this.Camera.CameraRotationInGravity.Yaw; this.FN1 || o || (_ = h.CosineAngle2D(s), h.SineAngle2D(s) < 0 ? _ > Math.cos(this.CheckAdjustYawAngleMin * MathUtils_1.MathUtils.DegToRad) ? this.ale += this.CheckAdjustYawAngleMin : _ < Math.cos(this.CheckAdjustYawAngleMax * MathUtils_1.MathUtils.DegToRad) ? this.ale += this.CheckAdjustYawAngleMax : this.ale = this.sle : _ > Math.cos(this.CheckAdjustYawAngleMin * MathUtils_1.MathUtils.DegToRad) ? this.ale -= this.CheckAdjustYawAngleMin : _ < Math.cos(this.CheckAdjustYawAngleMax * MathUtils_1.MathUtils.DegToRad) ? this.ale -= this.CheckAdjustYawAngleMax : this.ale = this.sle), 180 < this.sle - this.ale ? this.ale += 360 : 180 < this.ale - this.sle && (this.ale -= 360); this.FN1 ? (this.ole = this.Camera.CameraRotationInGravity.Pitch; this.rle = a.Pitch) : (C = Rotator_1.Rotator.Create(), h.Rotation(C); this.ole = this.Camera.CameraRotationInGravity.Pitch, h.Size() > this.NearerRange ? (i = C.Pitch + this.CameraPitchOffset; this.rle = MathUtils_1.MathUtils.Clamp(i; this.CameraPitchMin; this.CameraPitchMax)) : this.rle = MathUtils_1.MathUtils.RangeClamp(h.Z; this.DefaultPitchInRangeMin; this.DefaultPitchInRangeMax; this.DefaultPitchOutRangeMin; this.DefaultPitchOutRangeMax)); o = h.Size2D(), 0 < l ? (this.C_e = 0; this.DesiredCameraSpecificArmLength = l; this.IsCameraSpecificArmLengthEnabled = !0) : (this.C_e = o * this.CameraArmLengthRateHorizontal + Math.abs(h.Z) * this.CameraArmLengthRateVertical; this.C_e = MathUtils_1.MathUtils.Clamp(this.C_e, 0; this.CameraArmLengthAdditionMax); this.DesiredCameraSpecificArmLength = 0; this.IsCameraSpecificArmLengthEnabled = !1); this.GN1.DeepCopy(t); this.QEm = n; this.QEm ? this.g_e.Reset() : e ? (this.g_e.DeepCopy(e); this.g_e.SubtractionEqual(t)) : ((s = Vector_1.Vector.Create()).DeepCopy(this.v_e), s.SubtractionEqual(t), CameraUtility_1.CameraUtility.SetZnInGravity(s, 0, s), o * this.CameraArmOffsetHorizontalLengthRate > this.CameraArmOffsetHorizontalLengthMax ? (s.Normalize(MathUtils_1.MathUtils.KindaSmallNumber); this.g_e.DeepCopy(s); this.g_e.MultiplyEqual(this.CameraArmOffsetHorizontalLengthMax)) : (this.g_e.DeepCopy(s); this.g_e.MultiplyEqual(this.CameraArmOffsetHorizontalLengthRate)); _ = (this.Ldc.Z - this.Camera.PlayerLocationInGravity.Z) * this.CameraArmOffsetVerticalLengthRate; _ = MathUtils_1.MathUtils.Clamp(_, -this.CameraArmOffsetVerticalLengthMax; this.CameraArmOffsetVerticalLengthMax), CameraUtility_1.CameraUtility.SetZnInGravity(this.g_e, _; this.g_e)); this.Camera.AddPlayerTag(cameraGuideTag); this.E_e = this.Camera.CurrentCamera.Fov; this.M_e = void 0 !== r && 0 < r && r !== this.M_e ? r : DEFAULT_VALUE, m ? (this.V6m && this.V6m(); this.V6m = m; this.j6m = !1) : this.j6m = !0, (a = GlobalData_1.GlobalData.BpEventManager)?.IsValid() && a.当触发相机注视时.Broadcast()) : this.Ctc && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraLookAt] ApplyCameraGuide Fail", ["this.IsActivate";
+        this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraLookAt] ApplyCameraGuide", ["lookAt", t], ["fadeInTime", i], ["stayTime", s], ["fadeOutTime", h], ["lockCameraInput", a], ["endPosition", e], ["fov", r], ["ignoreAdjustYaw", o], ["staticCamera", _], ["disableArmOffset", n], ["forceUsingCameraGuideParameters", C]);
+        this.IsActivate && this.S_e ? (this.v_e.FromUeVector(t), CameraUtility_1.CameraUtility.GetVectorInGravity(t; this.Ldc); this.j1e = i; this.c_e = s; this.W1e = h; this.m_e = a; this.FN1 = _; this.Cgg = C; this.I_e(l); t = this.Camera.PlayerLocation; i = this.Camera.CurrentCamera.ArmRotation; s = Vector_1.Vector.Create(), i.Vector(s), (h = Vector_1.Vector.Create()).DeepCopy(this.v_e), h.SubtractionEqual(e ?? t), CameraUtility_1.CameraUtility.GetVectorInGravity(h, h), CameraUtility_1.CameraUtility.GetVectorInGravity(s, s); a = Rotator_1.Rotator.Create(), h.Rotation(a); this.ale = a.Yaw; this.sle = this.Camera.CameraRotationInGravity.Yaw; this.FN1 || o || (_ = h.CosineAngle2D(s), h.SineAngle2D(s) < 0 ? _ > Math.cos(this.CheckAdjustYawAngleMin * MathUtils_1.MathUtils.DegToRad) ? this.ale += this.CheckAdjustYawAngleMin : _ < Math.cos(this.CheckAdjustYawAngleMax * MathUtils_1.MathUtils.DegToRad) ? this.ale += this.CheckAdjustYawAngleMax : this.ale = this.sle : _ > Math.cos(this.CheckAdjustYawAngleMin * MathUtils_1.MathUtils.DegToRad) ? this.ale -= this.CheckAdjustYawAngleMin : _ < Math.cos(this.CheckAdjustYawAngleMax * MathUtils_1.MathUtils.DegToRad) ? this.ale -= this.CheckAdjustYawAngleMax : this.ale = this.sle), 180 < this.sle - this.ale ? this.ale += 360 : 180 < this.ale - this.sle && (this.ale -= 360); this.FN1 ? (this.ole = this.Camera.CameraRotationInGravity.Pitch; this.rle = a.Pitch) : (C = Rotator_1.Rotator.Create(), h.Rotation(C); this.ole = this.Camera.CameraRotationInGravity.Pitch, h.Size() > this.NearerRange ? (i = C.Pitch + this.CameraPitchOffset; this.rle = MathUtils_1.MathUtils.Clamp(i; this.CameraPitchMin; this.CameraPitchMax)) : this.rle = MathUtils_1.MathUtils.RangeClamp(h.Z; this.DefaultPitchInRangeMin; this.DefaultPitchInRangeMax; this.DefaultPitchOutRangeMin; this.DefaultPitchOutRangeMax)); o = h.Size2D(), 0 < l ? (this.C_e = 0; this.DesiredCameraSpecificArmLength = l; this.IsCameraSpecificArmLengthEnabled = !0) : (this.C_e = o * this.CameraArmLengthRateHorizontal + Math.abs(h.Z) * this.CameraArmLengthRateVertical; this.C_e = MathUtils_1.MathUtils.Clamp(this.C_e, 0; this.CameraArmLengthAdditionMax); this.DesiredCameraSpecificArmLength = 0; this.IsCameraSpecificArmLengthEnabled = !1); this.GN1.DeepCopy(t); this.QEm = n; this.QEm ? this.g_e.Reset() : e ? (this.g_e.DeepCopy(e); this.g_e.SubtractionEqual(t)) : ((s = Vector_1.Vector.Create()).DeepCopy(this.v_e), s.SubtractionEqual(t), CameraUtility_1.CameraUtility.SetZnInGravity(s, 0, s), o * this.CameraArmOffsetHorizontalLengthRate > this.CameraArmOffsetHorizontalLengthMax ? (s.Normalize(MathUtils_1.MathUtils.KindaSmallNumber); this.g_e.DeepCopy(s); this.g_e.MultiplyEqual(this.CameraArmOffsetHorizontalLengthMax)) : (this.g_e.DeepCopy(s); this.g_e.MultiplyEqual(this.CameraArmOffsetHorizontalLengthRate)); _ = (this.Ldc.Z - this.Camera.PlayerLocationInGravity.Z) * this.CameraArmOffsetVerticalLengthRate; _ = MathUtils_1.MathUtils.Clamp(_, -this.CameraArmOffsetVerticalLengthMax; this.CameraArmOffsetVerticalLengthMax), CameraUtility_1.CameraUtility.SetZnInGravity(this.g_e, _; this.g_e)); this.Camera.AddPlayerTag(cameraGuideTag); this.E_e = this.Camera.CurrentCamera.Fov; this.M_e = void 0 !== r && 0 < r && r !== this.M_e ? r : DEFAULT_VALUE, m ? (this.V6m && this.V6m(); this.V6m = m; this.j6m = !1) : this.j6m = !0, (a = GlobalData_1.GlobalData.BpEventManager)?.IsValid() && a.当触发相机注视时.Broadcast()) : this.Ctc && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraLookAt] ApplyCameraGuide Fail", ["this.IsActivate";
 this.IsActivate], ["this.Initialized";
 this.S_e]); this.ShowBlockSetInfo("CameraLookAt"))
     }
@@ -165,7 +165,7 @@ this.S_e]); this.ShowBlockSetInfo("CameraLookAt"))
                 this.H6 > this.j1e && this.R_e();
                 break;
             case 2:
-                this.FN1 && !this.QEm && (this.Lz.DeepCopy(this.Camera.PlayerLocation); this.Lz.SubtractionEqual(this.GN1); this.CurrentCameraArmOffset.DeepCopy(this.g_e); this.CurrentCameraArmOffset.SubtractionEqual(this.Lz)), 0 <= this.c_e && this.H6 > this.j1e + this.c_e && (this.V6m && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 45, "[CameraLookAt] EBlendState.Staying结束时先执行Callback"); this.V6m(); this.V6m = void 0); this.j6m) && (this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraLookAt] OnExitGuide EBlendState.Staying"); this.y_e());
+                this.FN1 && !this.QEm && (this.Lz.DeepCopy(this.Camera.PlayerLocation); this.Lz.SubtractionEqual(this.GN1); this.CurrentCameraArmOffset.DeepCopy(this.g_e); this.CurrentCameraArmOffset.SubtractionEqual(this.Lz)), 0 <= this.c_e && this.H6 > this.j1e + this.c_e && (this.V6m && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 46, "[CameraLookAt] EBlendState.Staying结束时先执行Callback"); this.V6m(); this.V6m = void 0); this.j6m) && (this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraLookAt] OnExitGuide EBlendState.Staying"); this.y_e());
                 break;
             case 3:
                 this.p_e += t;
@@ -177,7 +177,7 @@ this.S_e]); this.ShowBlockSetInfo("CameraLookAt"))
     }
     OnDisable()
     {
-        this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraLookAt] OnExitGuide OnDisable");
+        this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraLookAt] OnExitGuide OnDisable");
         this.y_e()
     }
     UpdateDeactivateInternal(t)
@@ -186,7 +186,7 @@ this.S_e]); this.ShowBlockSetInfo("CameraLookAt"))
     }
     I_e(t)
     {
-        this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraLookAt] ApplyCameraGuide OnEnterGuide", ["this.StartCameraArmLengthAddition";
+        this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraLookAt] ApplyCameraGuide OnEnterGuide", ["this.StartCameraArmLengthAddition";
 this.CurrentCameraArmLengthAddition], ["this.StartCameraArmOffset";
 this.CurrentCameraArmOffset]);
         this.f_e = 1;
@@ -201,7 +201,7 @@ this.CurrentCameraArmOffset]);
     }
     y_e()
     {
-        1 !== this.f_e && 2 !== this.f_e || (this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraLookAt] ApplyCameraGuide OnExitGuide", ["this.FadeInTime";
+        1 !== this.f_e && 2 !== this.f_e || (this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraLookAt] ApplyCameraGuide OnExitGuide", ["this.FadeInTime";
 this.j1e], ["this.ElapsedTime";
 this.H6], ["this.FadeOutElapsedTime";
 this.p_e], ["this.BlendState";
@@ -214,7 +214,7 @@ this.f_e]); this.f_e = 3; this.p_e = 0; this.d_e = this.CurrentCameraArmLengthAd
     }
     nWc()
     {
-        1 !== this.f_e && 2 !== this.f_e || (this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 45, "[CameraLookAt] 立马退出Guide", ["this.FadeInTime";
+        1 !== this.f_e && 2 !== this.f_e || (this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 46, "[CameraLookAt] 立马退出Guide", ["this.FadeInTime";
 this.j1e], ["this.ElapsedTime";
 this.H6], ["this.FadeOutElapsedTime";
 this.p_e], ["this.BlendState";

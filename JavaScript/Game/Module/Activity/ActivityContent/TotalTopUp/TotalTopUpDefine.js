@@ -21,11 +21,11 @@ class TotalTopUpUtil
 {
     static Debug(e, ...o)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityTotalTopUp", 95, e, ...o)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityTotalTopUp", 96, e, ...o)
     }
     static Error(e, ...o)
     {
-        Log_1.Log.CheckError() && Log_1.Log.Error("ActivityTotalTopUp", 95, e, ...o)
+        Log_1.Log.CheckError() && Log_1.Log.Error("ActivityTotalTopUp", 96, e, ...o)
     }
 }
 exports.TotalTopUpUtil = TotalTopUpUtil;

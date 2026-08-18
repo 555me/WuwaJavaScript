@@ -29,7 +29,7 @@ class GuessJokerCheckCardAction extends GuessJokerActionBase_1.GuessJokerActionB
             if (0 === r.length) this.Done = !0;
             else
             {
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, "check card id list: " + this.kRu.join(","));
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 79, "check card id list: " + this.kRu.join(","));
                 let o = 0;
                 const t = () =>
                 {

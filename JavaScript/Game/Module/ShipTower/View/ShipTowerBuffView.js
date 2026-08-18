@@ -35,7 +35,7 @@ class ShipTowerBuffView extends UiViewBase_1.UiViewBase
         };
         this.OnClickBtnSelect = () =>
         {
-            this.OpenParam?.OnUseBuff?.(this.ys_; this.OpenParam?.TeamData), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69; this.constructor.name)
+            this.OpenParam?.OnUseBuff?.(this.ys_; this.OpenParam?.TeamData), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 70; this.constructor.name)
         };
         this.Ss_ = () =>
         {
@@ -52,7 +52,7 @@ class ShipTowerBuffView extends UiViewBase_1.UiViewBase
         this.BW_ = () => this.OpenParam?.TeamData?.StageId;
         this.Ms_ = i =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69; this.constructor.name, ["OnItemClickCallback", i]);
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 70; this.constructor.name, ["OnItemClickCallback", i]);
             this.ys_ = i;
             this.k8t();
             var e = this.ys_.ItemId;
@@ -76,7 +76,7 @@ class ShipTowerBuffView extends UiViewBase_1.UiViewBase
     Es_()
     {
         var i = this.OpenParam?.BuffId;
-        i ? ModelManager_1.ModelManager.ShipTowerModel.GetBuffDataByBuffId(i)?.SetSelected(!0) : ModelManager_1.ModelManager.ShipTowerModel.SelectDefaultBuff(this.OpenParam?.StageId), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "ShipTowerBuffView", ["DataParam";
+        i ? ModelManager_1.ModelManager.ShipTowerModel.GetBuffDataByBuffId(i)?.SetSelected(!0) : ModelManager_1.ModelManager.ShipTowerModel.SelectDefaultBuff(this.OpenParam?.StageId), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 70, "ShipTowerBuffView", ["DataParam";
 this.OpenParam])
     }
     async OnBeforeStartAsync()

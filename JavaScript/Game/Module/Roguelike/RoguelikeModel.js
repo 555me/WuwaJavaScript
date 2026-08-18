@@ -247,7 +247,7 @@ class RoguelikeModel extends ModelBase_1.ModelBase
                 {
                     t = t.GetRogueActivityState();
                     if (0 === t)
-                        for (const o of this.Shv(e.ShopId))
+                        for (const o of this.Qlv(e.ShopId))
                             if (!o.IsSoldOut() && !o.IsLocked() && o.IfCanBuy())
                                 if (!ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.RoguelikeShopItemChecked; o.GetGoodsId())) return !0
                 }
@@ -274,7 +274,7 @@ class RoguelikeModel extends ModelBase_1.ModelBase
         var e = ActivityRogueController_1.ActivityRogueController.GetCurrentActivityData()?.SeasonData;
         return void 0 === e ? 0 : ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueSeasonConfigById(e.UHn).ChallengeInstanceId
     }
-    Shv(e)
+    Qlv(e)
     {
         var t = ModelManager_1.ModelManager.PayShopModel.GetPayShopFirstTabId(e);
         return ModelManager_1.ModelManager.PayShopModel.GetPayShopTabData(e, t, !1)
@@ -292,7 +292,7 @@ class RoguelikeModel extends ModelBase_1.ModelBase
             if (t)
             {
                 let e = !1;
-                for (const o of this.Shv(t.ShopId)) o.IsSoldOut() || o.IsLocked() || !o.IfCanBuy() || ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.RoguelikeShopItemChecked; o.GetGoodsId()) || (ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.RoguelikeShopItemChecked; o.GetGoodsId()); e = !0);
+                for (const o of this.Qlv(t.ShopId)) o.IsSoldOut() || o.IsLocked() || !o.IfCanBuy() || ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.RoguelikeShopItemChecked; o.GetGoodsId()) || (ModelManager_1.ModelManager.NewFlagModel.AddNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.RoguelikeShopItemChecked; o.GetGoodsId()); e = !0);
                 e && (ModelManager_1.ModelManager.NewFlagModel.SaveNewFlagConfig(LocalStorageDefine_1.ELocalStoragePlayerKey.RoguelikeShopItemChecked), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoguelikeDataUpdate))
             }
         }

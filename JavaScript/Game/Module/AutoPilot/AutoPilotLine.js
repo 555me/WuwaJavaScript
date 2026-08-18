@@ -189,6 +189,7 @@ class AutoPilotLineComponent extends UiPanelBase_1.UiPanelBase
         this.StartPoint = this.GetItem(4);
         this.EndPoint = this.GetItem(5);
         this.PlayerToStartLine = this.GetItem(0);
+        this.PlayerToStartLine?.SetColor(UE.Color.FromHex("65FFEBFF"));
         this.EndToTargetLine = this.GetItem(1);
         this.PlayerToTargetLine = this.GetItem(2);
         this.FindPathHighLightLine = this.GetItem(3)?.GetOwner()?.GetComponentByClass(UE.UI2DLineRaw.StaticClass());

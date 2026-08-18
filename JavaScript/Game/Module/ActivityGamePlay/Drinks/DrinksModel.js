@@ -105,7 +105,7 @@ class DrinksModel extends ModelBase_1.ModelBase
     }
     RegisterProxy(e)
     {
-        e ? (this.DrinksProxy && Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 77, "Proxy has been created."); this.DrinksProxy = new DrinksGamePlayProxy_1.DrinksPlayProxy) : this.DrinksProxy = void 0
+        e ? (this.DrinksProxy && Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 78, "Proxy has been created."); this.DrinksProxy = new DrinksGamePlayProxy_1.DrinksPlayProxy) : this.DrinksProxy = void 0
     }
     GetProxy()
     {

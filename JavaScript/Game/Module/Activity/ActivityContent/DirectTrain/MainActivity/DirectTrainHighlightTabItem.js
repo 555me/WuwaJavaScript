@@ -17,7 +17,7 @@ class DirectTrainHighlightTabItem extends GridProxyAbstract_1.GridProxyAbstract
         this.UIi = void 0;
         this.N8e = () =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[DirectTrainMain] HighlightTab点击", ["id";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 96, "[DirectTrainMain] HighlightTab点击", ["id";
 this.Pe?.Id ?? 0]);
             this.Pe && this.UIi?.(this.Pe)
         }

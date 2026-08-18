@@ -79,7 +79,7 @@ class RacingBetsModel extends ModelBase_1.ModelBase
     }
     OnPlayerInfoUpdate(e)
     {
-        this.ETc ? this.ETc.RefreshPlayerData(e) : Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 58, "OnPlayerInfoUpdate SeasonData is not undefined")
+        this.ETc ? this.ETc.RefreshPlayerData(e) : Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 59, "OnPlayerInfoUpdate SeasonData is not undefined")
     }
     OnRacingBetsTaskNotify(e)
     {
@@ -114,7 +114,7 @@ class RacingBetsModel extends ModelBase_1.ModelBase
     }
     SetRacingBetsSeasonData(e)
     {
-        void 0 !== this.ETc ? Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 58, "SetRacingBetsSeasonData SeasonData is not undefined") : this.ETc = e
+        void 0 !== this.ETc ? Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 59, "SetRacingBetsSeasonData SeasonData is not undefined") : this.ETc = e
     }
     GetRacingBetsLegMatchData(e)
     {
@@ -149,7 +149,7 @@ class RacingBetsModel extends ModelBase_1.ModelBase
     }
     RacingBetsMatchStart(t, a)
     {
-        if (this.IsDungeonPlaying) Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 58, "RacingBets玩法重复开始");
+        if (this.IsDungeonPlaying) Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 59, "RacingBets玩法重复开始");
         else
         {
             this.IsDungeonPlaying = !0;
@@ -193,7 +193,7 @@ class RacingBetsModel extends ModelBase_1.ModelBase
     }
     RacingBetsMatchPreview(e, t)
     {
-        this.IsDungeonPlaying ? Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 58, "RacingBets玩法重复开始") : (this.IsDungeonPlaying = !0; this.DungeonMatchId = e; this.pkc(t.zz_); this.H01(e); this._kc.Init(); this._kc.BindCommandQueueEndCallBack(this.OnDangoDungeonPreviewEnd); t = 1 === this.GetRacingBetsLegMatchData(e)?.Type ? this.$HC.filter(e => e.IsAbuDango()) : this.$HC; this.vkc(t); this.j11(!0); this._kc.Execute())
+        this.IsDungeonPlaying ? Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 59, "RacingBets玩法重复开始") : (this.IsDungeonPlaying = !0; this.DungeonMatchId = e; this.pkc(t.zz_); this.H01(e); this._kc.Init(); this._kc.BindCommandQueueEndCallBack(this.OnDangoDungeonPreviewEnd); t = 1 === this.GetRacingBetsLegMatchData(e)?.Type ? this.$HC.filter(e => e.IsAbuDango()) : this.$HC; this.vkc(t); this.j11(!0); this._kc.Execute())
     }
     RacingBetsMatchRoundActionRefresh(t)
     {
@@ -398,7 +398,7 @@ class RacingBetsModel extends ModelBase_1.ModelBase
     GetDungeonDangoEntityId(e)
     {
         var t = this.gkc.get(e);
-        return t ? t.EntityId : (Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 58, "团子副本无团子数据", ["dangoId", e]), 0)
+        return t ? t.EntityId : (Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 59, "团子副本无团子数据", ["dangoId", e]), 0)
     }
     IsDungeonBettingDango(e)
     {
@@ -505,7 +505,7 @@ class RacingBetsModel extends ModelBase_1.ModelBase
                 this.ne1.push(n)
             }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "团子排行榜数据异常，没有自身数据", ["data", e])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 79, "团子排行榜数据异常，没有自身数据", ["data", e])
     }
     GetRacingBetsHistoryData()
     {
@@ -528,11 +528,11 @@ class RacingBetsModel extends ModelBase_1.ModelBase
             LastViewedData: 0
         }
     }
-    static Lxp()
+    static wxp()
     {
         return LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RacingBetsSettlementMainViewRecord)
     }
-    static bxp(e)
+    static Pxp(e)
     {
         if (void 0 !== e && "object" == typeof e && !Array.isArray(e) && "[object Object]" === Object.prototype.toString.call(e))
             if ("number" == typeof e.SeasonId && Array.isArray(e.ViewedLegMatchIds))
@@ -547,12 +547,12 @@ class RacingBetsModel extends ModelBase_1.ModelBase
     }
     HasViewedSettlementMainView(e, t)
     {
-        var a = RacingBetsModel.bxp(RacingBetsModel.Lxp());
+        var a = RacingBetsModel.Pxp(RacingBetsModel.wxp());
         return !(!a || a.SeasonId !== e) && a.ViewedLegMatchIds.includes(t)
     }
     MarkSettlementMainViewViewed(e, t)
     {
-        let a = RacingBetsModel.bxp(RacingBetsModel.Lxp());
+        let a = RacingBetsModel.Pxp(RacingBetsModel.wxp());
         (a = a && a.SeasonId === e ? a :
         {
             SeasonId: e,
@@ -565,12 +565,12 @@ class RacingBetsModel extends ModelBase_1.ModelBase
     }
     HasEnteredBettingMainView(e, t)
     {
-        var a = RacingBetsModel.bxp(RacingBetsModel.XOp());
+        var a = RacingBetsModel.Pxp(RacingBetsModel.XOp());
         return !(!a || a.SeasonId !== e) && a.ViewedLegMatchIds.includes(t)
     }
     MarkBettingMainViewEntered(e, t)
     {
-        let a = RacingBetsModel.bxp(RacingBetsModel.XOp());
+        let a = RacingBetsModel.Pxp(RacingBetsModel.XOp());
         (a = a && a.SeasonId === e ? a :
         {
             SeasonId: e,

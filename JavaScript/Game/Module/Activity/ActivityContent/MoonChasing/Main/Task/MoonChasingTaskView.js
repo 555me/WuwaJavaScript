@@ -82,7 +82,7 @@ this.U3e()])
     }
     OnStart()
     {
-        this.Yva = this.OpenParam, void 0 === this.Yva ? Log_1.Log.CheckError() && Log_1.Log.Error("MoonChasing", 58, "MoonChasingTaskView Invalid OpenParam") : (this.Mqt(); this.Xva = this.GetItem(1).GetOwner().GetComponentByClass(UE.UIInturnAnimController.StaticClass()), (1 === this.Yva.TaskType ? this.GetExtendToggle(3) : this.GetExtendToggle(2)).SetToggleStateForce(1, !0))
+        this.Yva = this.OpenParam, void 0 === this.Yva ? Log_1.Log.CheckError() && Log_1.Log.Error("MoonChasing", 59, "MoonChasingTaskView Invalid OpenParam") : (this.Mqt(); this.Xva = this.GetItem(1).GetOwner().GetComponentByClass(UE.UIInturnAnimController.StaticClass()), (1 === this.Yva.TaskType ? this.GetExtendToggle(3) : this.GetExtendToggle(2)).SetToggleStateForce(1, !0))
     }
     OnBeforeShow()
     {

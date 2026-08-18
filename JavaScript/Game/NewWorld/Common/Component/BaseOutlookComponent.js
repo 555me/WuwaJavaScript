@@ -43,7 +43,7 @@ class DecorationItem
         this.MeshComp = void 0;
         this.S5g = 0;
         this.yne = !0;
-        this.E3p = !0;
+        this.L3p = !0;
         this.Lie = void 0;
         this.DisplayTags = new Map;
         this.HideTags = new Map;
@@ -63,7 +63,7 @@ this.OQt.Entity.Id], ["TagId", t], ["TagExist", i]);
         this.SIC?.AddOrRefreshSkeletalMeshComponent(this.MeshComp);
         this.SIC?.EnableOrDisableSkelTick(this.MeshComp, !1)
     }
-    I3p()
+    w3p()
     {
         this.MeshComp && UE.KismetSystemLibrary.IsValid(this.MeshComp) && (UE.KuroAnimLibrary.EndAnimNotifyStates(this.MeshComp.GetAnimInstance()); this.MeshComp.SetComponentTickEnabled(!1); this.MeshComp.SetAnimClass(void 0); this.MeshComp.SetMasterPoseComponent(void 0, !1); this.MeshComp.SetVisibility(!1))
     }
@@ -82,11 +82,11 @@ this.S5g], ["To", e]); this.S5g !== e)
                 if (!o) return Log_1.Log.CheckError() && Log_1.Log.Error("Decoration", 6, "[Decoration] Equip Decoration Error. 缺失DT配置", ["EntityId";
 this.OQt.Entity.Id], ["Id", e], ["DecConfigId", e]);
                 this.Zep(), !1;
-                this.E3p = !0;
+                this.L3p = !0;
                 this.xrp();
                 this.vlp(this.DisplayTags, e, o.DisplayTags.GameplayTags);
                 this.vlp(this.HideTags, e, o.HideTags.GameplayTags);
-                this.yne = this.T3p(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Decoration", 6, "[Decoration] 尝试装备饰品", ["EntityId";
+                this.yne = this.b3p(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Decoration", 6, "[Decoration] 尝试装备饰品", ["EntityId";
 this.OQt.Entity.Id], ["Id", e], ["Visible";
 this.yne], ["DisplayTagCount";
 this.DisplayTags.size], ["HideTagCount";
@@ -100,13 +100,13 @@ this.HideTags.size]);
                             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Decoration", 6, "[Decoration] Mesh Load Finished", ["EntityId";
 this.OQt.Entity.Id], ["Id", e], ["MeshPath", t?.GetName()], ["Visible";
 this.yne]);
-                            this.I3p();
+                            this.w3p();
                             this.MeshComp.SetSkeletalMesh(t);
-                            t = this.T3p();
+                            t = this.b3p();
                             if (o.SetMasterFollow) return (i = this.ylp(o.SubMeshName)) && UE.KismetSystemLibrary.IsValid(i) && i !== this.MeshComp && i.SkeletalMesh && UE.KismetSystemLibrary.IsValid(i.SkeletalMesh) ? (this.MeshComp.SetMasterPoseComponent(i, !0); this.MeshComp.SetComponentTickEnabled(!0); this.MeshComp.K2_AttachToComponent(i, FNameUtil_1.FNameUtil.NONE, 0, 0, 0, !1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Decoration", 6, "[Decoration] SetMasterFollow", ["EntityId";
-this.OQt.Entity.Id], ["Id", e], ["SubMeshName", o.SubMeshName]); this.etp(e, o, t), void this.R3p("SetDecorationId.SetMasterFollow", t)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Decoration", 42, "[Decoration] SetMasterFollow 失败: master 无效或缺少 SkeletalMesh", ["EntityId";
+this.OQt.Entity.Id], ["Id", e], ["SubMeshName", o.SubMeshName]); this.etp(e, o, t), void this.P3p("SetDecorationId.SetMasterFollow", t)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Decoration", 43, "[Decoration] SetMasterFollow 失败: master 无效或缺少 SkeletalMesh", ["EntityId";
 this.OQt.Entity.Id], ["Id", e], ["SubMeshName", o.SubMeshName], ["MasterValid", !!i && UE.KismetSystemLibrary.IsValid(i)], ["MasterSkeletalMeshValid", i && UE.KismetSystemLibrary.IsValid(i.SkeletalMesh)], ["SameAsSelf";
-i === this.MeshComp]); this.MeshComp.SetMasterPoseComponent(void 0, !1); this.etp(e, o, t), void this.R3p("SetDecorationId.SetMasterFollow.Fallback", t));
+i === this.MeshComp]); this.MeshComp.SetMasterPoseComponent(void 0, !1); this.etp(e, o, t), void this.P3p("SetDecorationId.SetMasterFollow.Fallback", t));
                             this.MeshComp.SetMasterPoseComponent(void 0, !1);
                             var i = o.AnimBlueprint.ToAssetPathName();
                             i = (i ? ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.Class; t =>
@@ -118,11 +118,11 @@ this.yne]); this.MeshComp.SetAnimClass(t); this.MeshComp.SetComponentTickEnabled
                             this.MeshComp.K2_AttachToComponent(this.ParentMesh, i, 0, 0, 0, !1), 0 < o.AttachTrans.Num() ? tmpTrans.FromUeTransform(o.AttachTrans.Get(0)) : (tmpTrans.SetLocation(Vector_1.Vector.ZeroVectorProxy); tmpTrans.SetRotation(Quat_1.Quat.IdentityProxy); tmpTrans.SetLocation(Vector_1.Vector.OneVectorProxy));
                             this.MeshComp.D_K2_SetRelativeTransform(tmpTrans.ToUeTransform(), !1, void 0, !1);
                             this.etp(e, o, t);
-                            this.R3p("SetDecorationId", t)
+                            this.P3p("SetDecorationId", t)
                         }
-                    else this.I3p();
+                    else this.w3p();
                     this.MeshComp?.SetSkeletalMesh(void 0);
-                    else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Decoration", 42, "[Decoration] Mesh Load Finished but MeshComp is invalid, skip", ["EntityId";
+                    else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Decoration", 43, "[Decoration] Mesh Load Finished but MeshComp is invalid, skip", ["EntityId";
 this.OQt.Entity.Id], ["Id", e])
                 })
             }
@@ -131,7 +131,7 @@ this.OQt.Entity.Id], ["Id", e])
     }
     Zep()
     {
-        this.MeshComp && (this.xrp(); this.SetVisible(!1, "DisableSkeletalMesh"); this.Slp(this.DisplayTags); this.Slp(this.HideTags); this.I3p(); this.MeshComp?.SetSkeletalMesh(void 0); this.SIC?.AddOrRefreshSkeletalMeshComponent(this.MeshComp); this.SIC?.EnableOrDisableSkelTick(this.MeshComp, !1))
+        this.MeshComp && (this.xrp(); this.SetVisible(!1, "DisableSkeletalMesh"); this.Slp(this.DisplayTags); this.Slp(this.HideTags); this.w3p(); this.MeshComp?.SetSkeletalMesh(void 0); this.SIC?.AddOrRefreshSkeletalMeshComponent(this.MeshComp); this.SIC?.EnableOrDisableSkelTick(this.MeshComp, !1))
     }
     Mlp(t, i)
     {
@@ -204,24 +204,24 @@ this.zep?.length ?? 0], ["Visible", o]);
     }
     SetVisible(t, i)
     {
-        (this.E3p = t) ? this.RefreshVisibility(i): this.R3p(i, !1)
+        (this.L3p = t) ? this.RefreshVisibility(i): this.P3p(i, !1)
     }
-    T3p()
+    b3p()
     {
-        return this.E3p && this.AZm() && this.dce()
+        return this.L3p && this.AZm() && this.dce()
     }
     RefreshVisibility(t; i = !1)
     {
         var e = this.AZm();
         o = this.dce();
-        s = this.E3p && e && o;
+        s = this.L3p && e && o;
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Decoration", 6, "[Decoration] RefreshVisibility", ["EntityId";
 this.OQt.Entity.Id], ["reason", t], ["DecorationId";
 this.S5g], ["FinalVisible", s], ["force", i], ["HasTag", e], ["ParentVisible", o], ["RequireVisible";
-this.E3p]);
-        this.yne === s && !i || this.R3p(t, s)
+this.L3p]);
+        this.yne === s && !i || this.P3p(t, s)
     }
-    R3p(t, i)
+    P3p(t, i)
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Decoration", 6, "[Decoration] 更新饰品可见性", ["EntityId";
 this.OQt.Entity.Id], ["reason", t], ["DecorationId";
@@ -267,11 +267,11 @@ this.yne]);
         this.xrp();
         this.Slp(this.DisplayTags);
         this.Slp(this.HideTags);
-        this.I3p();
+        this.w3p();
         this.MeshComp?.SetSkeletalMesh(void 0);
         this.S5g = 0;
         this.yne = !1;
-        this.E3p = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Decoration", 6, "[Decoration] Clear", ["EntityId";
+        this.L3p = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Decoration", 6, "[Decoration] Clear", ["EntityId";
 this.OQt.Entity.Id], ["DecorationId", t])
     }
 }
@@ -281,7 +281,7 @@ let BaseOutlookComponent = class BaseOutlookComponent extends EntityComponent_1.
     constructor()
     {
         super(...arguments);
-        this.L3p = 0;
+        this.U3p = 0;
         this.SkelMeshComp = void 0;
         this.AllDecoration = new Map;
         this.CurrentDecoration = new Map;
@@ -289,7 +289,7 @@ let BaseOutlookComponent = class BaseOutlookComponent extends EntityComponent_1.
     }
     OnClear()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Decoration", 42, "[Decoration] 清理当前组件持有的全部 DecorationItem", ["EntityId";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Decoration", 43, "[Decoration] 清理当前组件持有的全部 DecorationItem", ["EntityId";
 this.Entity.Id], ["AllDecorationCount";
 this.AllDecoration.size], ["CurrentDecorationCount";
 this.CurrentDecoration.size]);
@@ -317,7 +317,7 @@ this.CurrentDecoration.size]);
     {
         t = new DecorationItem(this, t, i, e, o);
         this.AddRenderMesh?.(t);
-        e = ++this.L3p;
+        e = ++this.U3p;
         return this.AllDecoration.set(e, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Decoration", 6, "[Decoration] BaseOutlookComponent.CreateDecorationPair", ["EntityId";
 this.Entity.Id], ["Uid", e], ["Index", i], ["AllDecorationCount";
 this.AllDecoration.size]), [e, t]

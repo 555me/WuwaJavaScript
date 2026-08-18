@@ -117,14 +117,14 @@ let NpcPerformComponent = class NpcPerformComponent extends BasePerformComponent
     TrySetNpcDither(t, e)
     {
         var i = this.ActorComp?.Actor?.DitherEffectController;
-        i && !this.IsPendingDestroy && (t ? (this.IsNpcFirstVisible && ModelManager_1.ModelManager.CreatureModel.EnableEntityLog && (this.IsNpcFirstVisible = !1; t = (t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy) ? Vector_1.Vector.Dist2D(t; this.ActorComp.ActorLocationProxy) : -1, Log_1.Log.CheckInfo()) && Log_1.Log.Info("NPC", 50, "NPC首次显示", ["PbDataId";
+        i && !this.IsPendingDestroy && (t ? (this.IsNpcFirstVisible && ModelManager_1.ModelManager.CreatureModel.EnableEntityLog && (this.IsNpcFirstVisible = !1; t = (t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy) ? Vector_1.Vector.Dist2D(t; this.ActorComp.ActorLocationProxy) : -1, Log_1.Log.CheckInfo()) && Log_1.Log.Info("NPC", 51, "NPC首次显示", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["EntityId";
 this.Entity.Id], ["CreatureId";
 this.ActorComp?.CreatureData.GetCreatureDataId()], ["ShowRange";
 this.GetNpcShowRange()], ["Dist", t], ["IsForce";
-this.IsForceInShowRange]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "[NpcPerformComp] NPC显示", ["PbDataId";
+this.IsForceInShowRange]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "[NpcPerformComp] NPC显示", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["CreatureData";
-this.ActorComp?.CreatureData.GetCreatureDataId()], ["Reason", e]), i.EnterAppearEffect(1, 1, !1); this.Entity.GetComponent(90)?.EnableHeadInfo(!0)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "[NpcPerformComp] NPC隐藏", ["PbDataId";
+this.ActorComp?.CreatureData.GetCreatureDataId()], ["Reason", e]), i.EnterAppearEffect(1, 1, !1); this.Entity.GetComponent(90)?.EnableHeadInfo(!0)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "[NpcPerformComp] NPC隐藏", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["CreatureData";
 this.ActorComp?.CreatureData.GetCreatureDataId()], ["Reason", e]), i.EnterDisappearEffect(1, 1, !1); this.Entity.GetComponent(90)?.EnableHeadInfo(!1)))
     }
@@ -209,7 +209,7 @@ this.ActorComp?.CreatureData.GetCreatureDataId()], ["Reason", e]), i.EnterDisapp
     SwitchAnimState(t)
     {
         var e = this.GetAbstractAnimState(t.TargetStateName); -
-        1 !== e && this.CurAnimState !== e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "NPC切换动画状态", ["PbDataId";
+        1 !== e && this.CurAnimState !== e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 51, "NPC切换动画状态", ["PbDataId";
 this.ActorComp?.CreatureData.GetPbDataId()], ["Pre";
 this.GetAnimStateName(this.CurAnimState)], ["Cur";
 this.GetAnimStateName(e)], ["IsNoTransition", !!t.IsNoTransition], ["Context", t.Context]); this.CurAnimState = e; this.IsNoTransitionSwitch ||= !!t.IsNoTransition)

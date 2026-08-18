@@ -55,7 +55,7 @@ class FindSunSpiritGuideLine
                 EffectSystem_1.EffectSystem.StopEffectById(this.rvi, "[FindSunSpiritGuideLine.Clear]", !1)
             }
             var s = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, MathUtils_1.MathUtils.DefaultTransformDouble, t, "[FindSunSpiritGuideLine.SpawnGuideLine]", new EffectContext_1.EffectContext(void 0; this.Hnr));
-            EffectSystem_1.EffectSystem.IsValid(s) ? (this.rvi = s; this.tat = t, EffectSystem_1.EffectSystem.GetEffectActor(s).K2_AttachToActor(this.Hnr, void 0, 2, 2, 2, !1); this.U9f(i); this.A9f = TimerSystem_1.GameplayTimerSystem.Delay(this.D9f, e)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 48, "虚影找日灵SpawnGuideLine失败")
+            EffectSystem_1.EffectSystem.IsValid(s) ? (this.rvi = s; this.tat = t, EffectSystem_1.EffectSystem.GetEffectActor(s).K2_AttachToActor(this.Hnr, void 0, 2, 2, 2, !1); this.U9f(i); this.A9f = TimerSystem_1.GameplayTimerSystem.Delay(this.D9f, e)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 49, "虚影找日灵SpawnGuideLine失败")
         }
     }
     U9f(t)

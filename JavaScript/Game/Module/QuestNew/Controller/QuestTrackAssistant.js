@@ -73,31 +73,31 @@ class QuestTrackAssistant extends ControllerAssistantBase_1.ControllerAssistantB
         if (r)
         {
             var s = i.GetQuest(e);
-            if (!s) return Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "QuestTrackAssistant.RequestTrackQuest:找不到任务", ["任务Id", e]), n?.(), 1;
+            if (!s) return Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 19, "QuestTrackAssistant.RequestTrackQuest:找不到任务", ["任务Id", e]), n?.(), 1;
             if (s.IsSuspend()) return ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("QuestTrackOccupiedTip"), n?.(), 2;
             if (i.IsInFocusMode())
             {
                 if (!i.IsInFocusOnQuest(e)) return ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("FocusModeCanNotTrackOtherQuest"), n?.(), 4
             }
-            else if (!s.CanShowTrackExpression()) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Quest", 18, "QuestTrackAssistant.RequestTrackQuest,任务不可显示追踪表现", ["questId", e]), n?.(), 3
+            else if (!s.CanShowTrackExpression()) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Quest", 19, "QuestTrackAssistant.RequestTrackQuest,任务不可显示追踪表现", ["questId", e]), n?.(), 3
         }
         return ModelManager_1.ModelManager.QuestNewModel.SetQuestTrackState(e, r, o), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsNotifyQuestTrackState, e, r, o);
-        this.GO0(e, r, t, n), 0
+        this.pF0(e, r, t, n), 0
     }
-    GO0(e, r, t, o)
+    pF0(e, r, t, o)
     {
         if (ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance())
         {
             if (15 !== ModelManager_1.ModelManager.QuestNewModel.GetQuest(e)?.Type) return;
-            const n = Protocol_1.Aki.Protocol.KS0.create(
+            const n = Protocol_1.Aki.Protocol.hM0.create(
             {
-                cM0: e,
+                LM0: e,
                 fHn: r ? 1 : 2,
                 gHn: t
             });
-            void Net_1.Net.Call(24256, n; e =>
+            void Net_1.Net.Call(20450, n; e =>
             {
-                e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 16811), o?.())
+                e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 19059), o?.())
             })
         }
         else
@@ -108,16 +108,16 @@ class QuestTrackAssistant extends ControllerAssistantBase_1.ControllerAssistantB
                 fHn: r ? 1 : 2,
                 gHn: t
             });
-            Net_1.Net.Call(21924, n; e =>
+            Net_1.Net.Call(27549, n; e =>
             {
-                e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 25802), o?.()
+                e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 20341), o?.()
             })
         }
     }
     TryChangeTrackedQuest(e)
     {
         var r = ModelManager_1.ModelManager.QuestNewModel;
-        if (r.IsInFocusMode()) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 18, "QuestTrackAssistant.专注模式下不允许切换任务追踪", ["newQuestId", e]), !1;
+        if (r.IsInFocusMode()) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 19, "QuestTrackAssistant.专注模式下不允许切换任务追踪", ["newQuestId", e]), !1;
         var t = r.GetQuest(e);
         if (!t || !t.IsProgressing) return !1;
         r = r.GetCurTrackedQuest();
@@ -132,7 +132,7 @@ class QuestTrackAssistant extends ControllerAssistantBase_1.ControllerAssistantB
     TryChangeTrackedQuest2(e)
     {
         var r = ModelManager_1.ModelManager.QuestNewModel;
-        if (r.IsInFocusMode()) Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 18, "QuestTrackAssistant.专注模式下不允许切换任务追踪2", ["newQuestId", e]);
+        if (r.IsInFocusMode()) Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 19, "QuestTrackAssistant.专注模式下不允许切换任务追踪2", ["newQuestId", e]);
         else
         {
             var t = r.GetCurTrackedQuest();

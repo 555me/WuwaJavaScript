@@ -189,7 +189,7 @@ this.Umr]))
     static Zpc(e)
     {
         var t = this.Imr();
-        "NetWorkMaskView" !== e && (t ? GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableFrameGeneration("CursorVisialbe") : GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableFrameGeneration("CursorVisialbe"))
+        "NetWorkMaskView" !== e && (t && !this.Jpy ? (this.Jpy = !0, GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableFrameGeneration("CursorVisialbe")) : !t && this.Jpy && (this.Jpy = !1, GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableFrameGeneration("CursorVisialbe")))
     }
     static Imr()
     {
@@ -200,7 +200,8 @@ this.Umr]))
     static Tmr()
     {
         InputManager.Umr.Clear();
-        InputManager.SetAlwaysShowCursor(!1), GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableFrameGeneration("CursorVisialbe")
+        InputManager.SetAlwaysShowCursor(!1);
+        this.Jpy && (this.Jpy = !1, GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelTemporaryDisableFrameGeneration("CursorVisialbe"))
     }
     static SetAlwaysShowCursor(e)
     {
@@ -308,6 +309,7 @@ InputManager.Amr = !1;
 InputManager.Pmr = !1;
 InputManager.gU = !1;
 InputManager.Umr = new InputViewRecord_1.InputViewRecord;
+InputManager.Jpy = !1;
 InputManager.DisableShortcutKeyViewRecord = new InputViewRecord_1.InputViewRecord;
 InputManager.DisableCloseViewByShortcutKeyViewRecord = new InputViewRecord_1.InputViewRecord;
 InputManager.m9s = void 0, InputManager.$ya = new ViewHotKeyHandleContainer_1.ViewHotKeyHandleContainer;

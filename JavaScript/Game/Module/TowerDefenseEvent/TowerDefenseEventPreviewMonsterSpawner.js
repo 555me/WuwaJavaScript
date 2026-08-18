@@ -46,7 +46,7 @@ class TowerDefenseEventSplineMonsterSpawner
         {
             var s = TowerDefenseEventEntityModel_1.TowerDefenseEventMonsterModel.InitFromConfigId(o);
             i = TowerDefenseEventConfig_1.TowerDefenseEventConfig.FillUpModelInfo(s);
-            i ? (Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "初始化预览怪物失败: " + i, ["configId", s.ConfigId], ["templateId", s.TemplateId], ["combatId", s.CombatId], ["subTypeId", s.SubTypeId]), s.Release()) : this.yYu.push(s)
+            i ? (Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 61, "初始化预览怪物失败: " + i, ["configId", s.ConfigId], ["templateId", s.TemplateId], ["combatId", s.CombatId], ["subTypeId", s.SubTypeId]), s.Release()) : this.yYu.push(s)
         }
     }
     OnTick(e)
@@ -70,7 +70,7 @@ class TowerDefenseEventSplineMonsterSpawner
                 Transform: s,
                 Spline: e,
                 IsPreview: !0
-            }); this.SYu.set(i, t)) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "预览怪物生成失败，样条线组件未找到", ["configId", t.ConfigId], ["splineId";
+            }); this.SYu.set(i, t)) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 61, "预览怪物生成失败，样条线组件未找到", ["configId", t.ConfigId], ["splineId";
 this.Htn])
         }
     }
@@ -115,7 +115,7 @@ class TowerDefenseEventPreviewMonsterSpawner
         for (const r of this.ked)
         {
             var e, t;
-            ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(r, 0, 3) ? (e = ModelManager_1.ModelManager.GameSplineModel.GetSplineActorBySplineId(r)).SplineData?.Type !== IComponent_1.ESplineType.Effect ? (ModelManager_1.ModelManager.GameSplineModel.ReleaseSpline(r, 0, 3), Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "预览怪物组样条线类型错误", ["splineId", r], ["splineType", e.SplineData?.Type])) : (t = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, MathUtils_1.MathUtils.DefaultTransformDouble, e.SplineData.Effect, "TowerDefenseEventPreviewMonsterSpawner.PreviewSplines", new EffectContext_1.EffectContext(void 0, e)), EffectSystem_1.EffectSystem.IsValid(t) && (EffectSystem_1.EffectSystem.GetEffectActor(t).K2_AttachToActor(e, void 0, 2, 2, 2, !1), EffectSystem_1.EffectSystem.SetEffectIgnoreVisibilityOptimize(t, !0)); this.Oed.set(r, t)) : (ModelManager_1.ModelManager.GameSplineModel.ReleaseSpline(r, 0, 3), Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "预览怪物组样条线加载失败", ["splineId", r]))
+            ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(r, 0, 3) ? (e = ModelManager_1.ModelManager.GameSplineModel.GetSplineActorBySplineId(r)).SplineData?.Type !== IComponent_1.ESplineType.Effect ? (ModelManager_1.ModelManager.GameSplineModel.ReleaseSpline(r, 0, 3), Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 61, "预览怪物组样条线类型错误", ["splineId", r], ["splineType", e.SplineData?.Type])) : (t = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, MathUtils_1.MathUtils.DefaultTransformDouble, e.SplineData.Effect, "TowerDefenseEventPreviewMonsterSpawner.PreviewSplines", new EffectContext_1.EffectContext(void 0, e)), EffectSystem_1.EffectSystem.IsValid(t) && (EffectSystem_1.EffectSystem.GetEffectActor(t).K2_AttachToActor(e, void 0, 2, 2, 2, !1), EffectSystem_1.EffectSystem.SetEffectIgnoreVisibilityOptimize(t, !0)); this.Oed.set(r, t)) : (ModelManager_1.ModelManager.GameSplineModel.ReleaseSpline(r, 0, 3), Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 61, "预览怪物组样条线加载失败", ["splineId", r]))
         }
     }
     Fed()
@@ -132,7 +132,7 @@ class TowerDefenseEventPreviewMonsterSpawner
             if (t && 0 !== t.TKu.length)
             {
                 var r = Number(s);
-                if (isNaN(r)) Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "预览怪物组样条线ID无效", ["splineId", s]);
+                if (isNaN(r)) Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 61, "预览怪物组样条线ID无效", ["splineId", s]);
                 else
                 {
                     let e = TowerDefenseEventPreviewMonsterSpawner.Jod.Get();

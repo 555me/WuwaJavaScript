@@ -13,6 +13,7 @@ GlobalData_1 = require("../../../GlobalData");
 ModelManager_1 = require("../../../Manager/ModelManager");
 ColorUtils_1 = require("../../../Utils/ColorUtils");
 CombatLog_1 = require("../../../Utils/CombatLog");
+ExpressionTreeController_1 = require("../../../Utils/Trigger/ExpressionTreeController");
 BulletPatternComponent_1 = require("../../Character/Common/Component/Skill/BulletPatternComponent");
 BulletConstant_1 = require("../BulletConstant");
 BulletCollisionUtil_1 = require("../BulletStaticMethod/BulletCollisionUtil");
@@ -39,17 +40,28 @@ class BulletActionInitCollision extends BulletActionBase_1.BulletActionBase
         i?.Valid && (this.CollisionInfo.IntervalMs *= i.IntervalScale);
         this.CollisionInfo.IsProcessOpen = this.CollisionInfo.IsPassDelay;
         this.CollisionInfo.FinalScale.FromUeVector(t.Scale.SizeScale);
-        this.CollisionInfo.DamageId = t.Base.DamageId;
+        this.pNv(t.Base.DamageId, t.Base.MultiDamageId);
+        this.CollisionInfo.SetDamageIdByOriginal(t.Base.DamageId);
         this.CollisionInfo.BeHitEffect = t.Base.BeHitEffect;
         this.CollisionInfo.WeaknessBeHitEffect = t.Base.HitEffectWeakness;
         this.CollisionInfo.NeedHitObstacles = t.Logic.DestroyOnHitObstacle || this.BulletInfo.ChildInfo?.HaveSpecialChildrenBullet || t.Render.EffectOnHit.has(2) || this.BulletInfo.ActionLogicComponent.ObstaclesDetect, Info_1.Info.IsPlayInEditor && this.CollisionInfo.NeedHitObstacles && t.Base.IsOversizeForTrace && CombatLog_1.CombatLog.Error("Bullet", void 0, "子弹尺寸过大，不会开启射线检测, 请用子弹检测工具查看具体原因", ["BulletId";
 this.BulletInfo.BulletRowName]);
         this.k5o(t.Base.Shape; this.BulletInfo.BaseSize);
         this.BulletInfo.CloseCollision || 4 === t.Base.Shape ? this.BulletInfo.IsCollisionRelativeLocationZero = !0 : (this.F5o(); this.BulletInfo.IsCollisionRelativeRotationModify && (this.CollisionInfo.CollisionComponent ? this.CollisionInfo.CollisionComponent.K2_SetRelativeRotation(t.Base.Rotator.ToUeRotator(), !1, void 0, !0) : this.CollisionInfo.RegionComponent && this.CollisionInfo.RegionComponent.K2_SetRelativeRotation(t.Base.Rotator.ToUeRotator(), !1, void 0, !0)); this.CollisionInfo.HasObstaclesCollision = 0 < t.Obstacle.Radius; this.V5o());
-        this.CollisionInfo.LastFramePosition.FromUeVector(this.BulletInfo.GetCollisionLocation(!1)), BulletConstant_1.BulletConstant.OpenMoveLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Bullet", 20, "BulletActionInitCollision", ["Bullet";
+        this.CollisionInfo.LastFramePosition.FromUeVector(this.BulletInfo.GetCollisionLocation(!1)), BulletConstant_1.BulletConstant.OpenMoveLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Bullet", 21, "BulletActionInitCollision", ["Bullet";
 this.BulletInfo?.BulletRowName], ["Location";
 this.CollisionInfo.LastFramePosition]);
         this.CollisionInfo.ActiveDelayMs <= 0 && (this.CollisionInfo.IsStartup = !0)
+    }
+    pNv(t, i)
+    {
+        var s = this.BulletInfo.Attacker;
+        if (this.vNv(t, s), i)
+            for (const l of i) this.vNv(l, s)
+    }
+    vNv(t, i)
+    {
+        t <= 0 || !ExpressionTreeController_1.ExpressionTreeController.ShouldPreResolveDamageIdByExecutionTiming(t) || (i = ExpressionTreeController_1.ExpressionTreeController.GetEffectDamageId(t, i); this.CollisionInfo.RecordPreResolvedDamageId(t, i))
     }
     k5o(t, i)
     {
@@ -173,10 +185,10 @@ this.BulletInfo.BulletRowName]); e.Y = 90), i ? BulletCollisionUtil_1.BulletColl
             let t = !1;
             (t = !this.CollisionInfo.HasObstaclesCollision && s ? !l : !l && this.BulletInfo.ActorComponent.NeedDetach && !this.BulletInfo.ActorComponent.NeedDetachForBaseMovement) && i.SetCollisionProfileName(BulletConstant_1.BulletConstant.ProfileNameOnlyBullet);
             this.BulletInfo.Actor.SetActorEnableCollision(!0);
-            this.u70()
+            this.Z70()
         }
     }
-    u70()
+    Z70()
     {
         var i = BulletPatternComponent_1.BulletPatternComponent.GetKuroFastCollisionAlgorithm();
         if (i)

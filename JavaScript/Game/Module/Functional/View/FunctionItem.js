@@ -23,7 +23,7 @@ class FunctionItem extends UiPanelBase_1.UiPanelBase
         this.ije = () =>
         {
             var e;
-            this.FunctionId && (FunctionController_1.FunctionController.OpenFunctionRelateView(this.FunctionId), 10010 !== this.FunctionId && 10040 !== this.FunctionId || ((e = new LogReportDefine_1.OnClickFunctionViewButtonLogEvent).i_id = this.FunctionId, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e)))
+            this.FunctionId && (FunctionController_1.FunctionController.OpenFunctionRelateView(this.FunctionId), (e = new LogReportDefine_1.OnClickFunctionItemLogEvent).i_id = this.FunctionId; e.i_type = 1, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e), 10010 !== this.FunctionId && 10040 !== this.FunctionId || ((e = new LogReportDefine_1.OnClickFunctionViewButtonLogEvent).i_id = this.FunctionId, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e)))
         };
         this.CreateThenShowByActor(e.GetOwner())
     }

@@ -118,7 +118,7 @@ class WorldConfig extends ConfigBase_1.ConfigBase
             var t, i;
             e = new Array;
             DataTableUtil_1.DataTableUtil.GetDataTableAllRowWithKeysFromTable(this.nGn, e);
-            for (const o of e) void 0 !== o[0] && void 0 !== o[1] && (t = o[0], "None" !== (i = o[1]).QteTag.TagName) && (this.sGn.has(i.QteTag.TagId) ? Log_1.Log.CheckError() && Log_1.Log.Error("Config", 28, "DT_QteTag重复注册QTE标签", ["tag", i.QteTag.TagName]) : this.sGn.set(i.QteTag.TagId, t))
+            for (const o of e) void 0 !== o[0] && void 0 !== o[1] && (t = o[0], "None" !== (i = o[1]).QteTag.TagName) && (this.sGn.has(i.QteTag.TagId) ? Log_1.Log.CheckError() && Log_1.Log.Error("Config", 29, "DT_QteTag重复注册QTE标签", ["tag", i.QteTag.TagName]) : this.sGn.set(i.QteTag.TagId, t))
         }
         return this.nGn
     }

@@ -159,7 +159,7 @@ class PhotographModel extends ModelBase_1.ModelBase
     }
     SetPhotographTimeDilation(t)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Photograph", 57, "SetPhotographTimeDilation", ["timeDilation", t]), 1 !== t && (AudioSystem_1.AudioSystem.SetState("game_sys_fightphoto", "slow"), AudioSystem_1.AudioSystem.PostEvent("play_ui_battlephoto_timestop")), ControllerHolder_1.ControllerHolder.GameModeController.SetTimeDilation(t, 4)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Photograph", 58, "SetPhotographTimeDilation", ["timeDilation", t]), 1 !== t && (AudioSystem_1.AudioSystem.SetState("game_sys_fightphoto", "slow"), AudioSystem_1.AudioSystem.PostEvent("play_ui_battlephoto_timestop")), ControllerHolder_1.ControllerHolder.GameModeController.SetTimeDilation(t, 4)
     }
 }
 exports.PhotographModel = PhotographModel;

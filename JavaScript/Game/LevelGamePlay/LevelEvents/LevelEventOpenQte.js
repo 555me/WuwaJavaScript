@@ -39,7 +39,7 @@ class LevelEventOpenQte extends LevelGeneralBase_1.LevelEventBase
     }
     Axl(e, t)
     {
-        return "LevelQte" === e.Config.Type && ((e = this.Dxl(e.Config.LevelQteEntity, t))?.Valid ? (t = e.GetComponent(304)) ? t.StartQte() : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[LevelEventOpenQte] 实体缺少LevelQte组件"), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[LevelEventOpenQte] 找不到对应的QTE实体"), !1))
+        return "LevelQte" === e.Config.Type && ((e = this.Dxl(e.Config.LevelQteEntity, t))?.Valid ? (t = e.GetComponent(304)) ? t.StartQte() : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 40, "[LevelEventOpenQte] 实体缺少LevelQte组件"), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 40, "[LevelEventOpenQte] 找不到对应的QTE实体"), !1))
     }
     Dxl(e, t)
     {
@@ -50,7 +50,7 @@ class LevelEventOpenQte extends LevelGeneralBase_1.LevelEventBase
                 l = Global_1.Global.BaseCharacter?.GetEntityNoBlueprint();
                 break;
             case "Triggered":
-                t instanceof LevelGeneralContextDefine_1.TriggerContext && t.OtherEntityId ? l = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(t.OtherEntityId)?.Entity : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[LevelEventOpenQte] context数据异常");
+                t instanceof LevelGeneralContextDefine_1.TriggerContext && t.OtherEntityId ? l = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(t.OtherEntityId)?.Entity : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 40, "[LevelEventOpenQte] context数据异常");
                 break;
             case "Self":
                 t instanceof LevelGeneralContextDefine_1.TriggerContext && t.TriggerEntityId ? l = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(t.TriggerEntityId)?.Entity : t instanceof LevelGeneralContextDefine_1.EntityContext && t.EntityId && (l = ModelManager_1.ModelManager.CreatureModel?.GetEntityById(t.EntityId)?.Entity);

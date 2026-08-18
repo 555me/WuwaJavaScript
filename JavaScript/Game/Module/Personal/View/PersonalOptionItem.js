@@ -35,12 +35,12 @@ this.jbe]]
         this.LVi = r;
         var t;
         r = PersonalTipsById_1.configPersonalTipsById.GetConfig(this.LVi);
-        r ? (this.GetText(1).ShowTextNew(r.Description); t = this.GetUiSpriteTransition(2); this.SetSpriteTransitionByPath(r.IconPath, t), r.RedDotName !== StringUtils_1.EMPTY_STRING && RedDotController_1.RedDotController.BindRedDot(r.RedDotName; this.GetItem(3))) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "个性化弹窗配置找不到,id为", ["config!.Id", r.Id])
+        r ? (this.GetText(1).ShowTextNew(r.Description); t = this.GetUiSpriteTransition(2); this.SetSpriteTransitionByPath(r.IconPath, t), r.RedDotName !== StringUtils_1.EMPTY_STRING && RedDotController_1.RedDotController.BindRedDot(r.RedDotName; this.GetItem(3))) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 44, "个性化弹窗配置找不到,id为", ["config!.Id", r.Id])
     }
     OnBeforeDestroy()
     {
         var r = PersonalTipsById_1.configPersonalTipsById.GetConfig(this.LVi);
-        r ? r.RedDotName !== StringUtils_1.EMPTY_STRING && RedDotController_1.RedDotController.UnBindGivenUi(r.RedDotName; this.GetItem(3)) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "个性化弹窗配置找不到,id为", ["config!.Id", r.Id])
+        r ? r.RedDotName !== StringUtils_1.EMPTY_STRING && RedDotController_1.RedDotController.UnBindGivenUi(r.RedDotName; this.GetItem(3)) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 44, "个性化弹窗配置找不到,id为", ["config!.Id", r.Id])
     }
 }
 exports.PersonalOptionItem = PersonalOptionItem;

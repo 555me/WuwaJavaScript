@@ -1,0 +1,57 @@
+"use strict";
+Object.defineProperty(exports, "__esModule",
+{
+    value: !0
+});
+exports.PlotWordArtView = void 0;
+const UE = require("ue");
+Log_1 = require("../../../../Core/Common/Log");
+CommonDefine_1 = require("../../../../Core/Define/CommonDefine");
+TimerSystem_1 = require("../../../../Core/Timer/TimerSystem");
+ModelManager_1 = require("../../../Manager/ModelManager");
+UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
+UiManager_1 = require("../../../Ui/UiManager");
+WORD_ART_SUB_VISIBLE_REASON = 2;
+class PlotWordArtView extends UiViewBase_1.UiViewBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.Uti = void 0;
+        this.Vty = void 0;
+        this.fzv = !1
+    }
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UITexture]]
+    }
+    OnStart()
+    {
+        const e = this.OpenParam;
+        var i = e.Config;
+        t = i.Position?.X ?? 0;
+        o = i.Position?.Y ?? 0;
+        if (this.GetItem(0)?.SetLGUISpaceAbsolutePosition(new UE.Vector(t, o, 0)); this.TrySetTextureByPath(i.Texture; this.GetTexture(1)), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(16, [12, 28, 9, 37, 36, 10, 24], WORD_ART_SUB_VISIBLE_REASON); this.fzv = !0, i.SubtitleText)
+        {
+            const e = {
+                TidSubtitleText: i.SubtitleText
+            };
+            UiManager_1.UiManager.OpenViewByPlot("PlotWordArtCaptionView", e, (e, i) =>
+            {
+                e && (this.Vty = i)
+            })
+        }
+        void 0 !== e.Duration && 0 < e.Duration ? this.Uti = TimerSystem_1.TimerSystem.Delay(() =>
+        {
+            this.Uti = void 0;
+            this.CloseMe()
+        }, e.Duration * CommonDefine_1.MILLIONSECOND_PER_SECOND) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 75, "PlotWordArtView未配置有效Duration，不会自动关闭")
+    }
+    OnBeforeDestroy()
+    {
+        void 0 !== this.Uti && (TimerSystem_1.TimerSystem.Remove(this.Uti); this.Uti = void 0), void 0 !== this.Vty && (UiManager_1.UiManager.CloseViewById(this.Vty); this.Vty = void 0);
+        this.fzv && (ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(16, WORD_ART_SUB_VISIBLE_REASON); this.fzv = !1)
+    }
+}
+exports.PlotWordArtView = PlotWordArtView;
+//# sourceMappingURL=PlotWordArtView.js.map

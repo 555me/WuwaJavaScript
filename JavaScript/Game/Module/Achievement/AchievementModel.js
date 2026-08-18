@@ -101,7 +101,7 @@ class AchievementModel extends ModelBase_1.ModelBase
     }
     PhraseBaseData(e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Achievement", 27, "Achievement PhraseBaseData response");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Achievement", 28, "Achievement PhraseBaseData response");
         this.Lbe = new Array;
         this.Dbe = new Array;
         this.Ibe.clear();
@@ -126,7 +126,7 @@ class AchievementModel extends ModelBase_1.ModelBase
         var t = this.GetAchievementData(e.s5n);
         i = t.GetFinishState();
         e = (t.Phrase(e); t.GetFinishState());
-        e !== i && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Achievement", 27, "OnAchievementGroupProgressNotify", ["id";
+        e !== i && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Achievement", 28, "OnAchievementGroupProgressNotify", ["id";
 t.GetId()], ["currentState", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshAchievementRedPoint));
         this.Bbe(t);
         1 === t.GetFinishState() ? this.xbe(t) : 2 === t.GetFinishState() && this.wbe(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAchievementDataNotify), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAchievementDataWithIdNotify; t.GetId()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAchievementGroupDataNotify; t.GetGroupId())
@@ -136,7 +136,7 @@ t.GetId()], ["currentState", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.E
         var t = this.GetAchievementGroupData(e.svs.s5n);
         i = t.GetFinishState();
         e = (t.Phrase(e.svs); t.GetFinishState());
-        e !== i && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshAchievementRedPoint), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Achievement", 27, "OnAchievementGroupProgressNotify", ["id";
+        e !== i && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshAchievementRedPoint), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Achievement", 28, "OnAchievementGroupProgressNotify", ["id";
 t.GetId()], ["currentState", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAchievementGroupDataNotify; t.GetId())
     }
     OnAchievementCountChangeNotify(e)
@@ -149,7 +149,7 @@ t.GetId()], ["currentState", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.E
         let i = this.Ebe.get(e);
         if (i || (this.Ube(e); i = this.Ebe.get(e)), !t) return i;
         var r = new Array;
-        for (let e = 0; e < i.length; e++) i[e].GetShowState() ? r.push(i[e]) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Achievement", 27, "GetGroupAchievements not Show", ["id", i[e].GetId()], ["MaxProgress", i[e].GetMaxProgress()]);
+        for (let e = 0; e < i.length; e++) i[e].GetShowState() ? r.push(i[e]) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Achievement", 28, "GetGroupAchievements not Show", ["id", i[e].GetId()], ["MaxProgress", i[e].GetMaxProgress()]);
         return r
     }
     GetGroupAchievementsIsRedDot(e)
@@ -178,7 +178,7 @@ t.GetId()], ["currentState", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.E
         }
         catch (e)
         {
-            e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Achievement", 58, "成就初始化异常", e, ["id", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("Achievement", 58, "成就初始化异常", ["error", e])
+            e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Achievement", 59, "成就初始化异常", e, ["id", t]) : Log_1.Log.CheckError() && Log_1.Log.Error("Achievement", 59, "成就初始化异常", ["error", e])
         }
         return this.Ibe.get(t)
     }
@@ -280,7 +280,7 @@ t.GetId()], ["currentState", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.E
             const s = new Array;
             n.forEach(e =>
             {
-                e.GetTitle() && e.GetDesc() || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Achievement", 27, "成就分类找不到名称", ["id";
+                e.GetTitle() && e.GetDesc() || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Achievement", 28, "成就分类找不到名称", ["id";
 e.GetId()], ["title";
 e.GetTitle()], ["desc";
 e.GetDesc()]), (e.GetTitle()?.includes(t) || e.GetDesc()?.includes(t)) && s.push(e)

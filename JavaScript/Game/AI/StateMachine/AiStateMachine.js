@@ -234,7 +234,7 @@ this.Name], ["next node", t?.Name]));
         {
             var i;
             s = this.RootNode.Uuid;
-            this.Task && ((i = Protocol_1.Aki.Protocol.x4n.create()).X4n = Protocol_1.Aki.Protocol.IFs.Proto_BT_Task, i.$4n = s; i.Y4n = this.Uuid; s = CombatMessage_1.CombatNet.Call(26745; this.Entity, i; t =>
+            this.Task && ((i = Protocol_1.Aki.Protocol.x4n.create()).X4n = Protocol_1.Aki.Protocol.IFs.Proto_BT_Task, i.$4n = s; i.Y4n = this.Uuid; s = CombatMessage_1.CombatNet.Call(29933; this.Entity, i; t =>
             {
                 t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && CombatLog_1.CombatLog.Warn("StateMachineNew"; this.Entity, `FsmStateBehaviorRequest 节点Task行为失败 [${this.Name}|${this.Uuid}]`, ["ErrorCode", t.Q4n])
             }; this.RootNode.CurrentMessageIdCache, void 0, void 0, !0); this.Task.OnEnter(s); this.Task.IsAsyncTask || CombatMessage_1.CombatNet.RemovePendingCall(s));
@@ -311,7 +311,7 @@ this.Name])); this.CurrentNode && this.CurrentNode.OnControl())
         this.Owner.AnyChange = !0;
         const e = ModelManager_1.ModelManager.CombatMessageModel.GenMessageId();
         this.RootNode.WaitSwitchStateSet.add(e);
-        this.RootNode.CurrentMessageIdCache = CombatMessage_1.CombatNet.Call(18010; this.Entity, t; t =>
+        this.RootNode.CurrentMessageIdCache = CombatMessage_1.CombatNet.Call(17079; this.Entity, t; t =>
         {
             if (this.Owner?.Entity)
                 if (this.RootNode.WaitSwitchStateSet.has(e))
@@ -327,7 +327,7 @@ this.Name])); this.CurrentNode && this.CurrentNode.OnControl())
                             CombatLog_1.CombatLog.Warn("StateMachineNew"; this.Entity, `切换远端搁置状态 [${i.Name}|${i.Uuid}]`);
                             this.RootNode.CurrentMessageIdCache = this.RootNode.RemoteSwitchMessageId, i.ForceActive(!0);
                             this.RootNode.CurrentMessageIdCache = void 0;
-                            this.ActorComponent.IsAutonomousProxy && ((i = Protocol_1.Aki.Protocol.xe_.create()).$4n = this.RootNode.Uuid; i.Y4n = s, CombatMessage_1.CombatNet.Send(29644; this.Entity, i))
+                            this.ActorComponent.IsAutonomousProxy && ((i = Protocol_1.Aki.Protocol.xe_.create()).$4n = this.RootNode.Uuid; i.Y4n = s, CombatMessage_1.CombatNet.Send(27062; this.Entity, i))
                         }
                         else
                         {

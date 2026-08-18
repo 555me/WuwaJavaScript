@@ -51,7 +51,7 @@ class RacingBetsBlackHoleTransmitCommand extends RacingBetsCommandBase_1.RacingB
                     High: r
                 })
             }
-            if (0 === n.length) Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "黑洞传送：目标点位列表为空");
+            if (0 === n.length) Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 79, "黑洞传送：目标点位列表为空");
             else
             {
                 const d = n[0];
@@ -60,10 +60,10 @@ class RacingBetsBlackHoleTransmitCommand extends RacingBetsCommandBase_1.RacingB
                 _ ? (g = _.GetHeadItem()) ? (g = g.GetId(); g = ModelManager_1.ModelManager.RacingBetsModel.GetDungeonDangoEntityId(g), (g = (ModelManager_1.ModelManager.CreatureModel?.GetEntity(g))?.Entity?.GetComponent(1)) ? (l = _.GetPointLocation().Z, AudioSystem_1.AudioSystem.PostEvent(RacingBetsDefine_1.AUDIO_EVENT_BLACK_HOLE_SINK), await this.gjC(g, l; e =>
                 {
                     this.cgp(d, e)
-                }), ChessController_1.ChessController.BatchTeleportItemsToPointSorted(o), (g = _.GetHeadItem()) ? (_ = g.GetId(); g = ModelManager_1.ModelManager.RacingBetsModel.GetDungeonDangoEntityId(_), (_ = (ModelManager_1.ModelManager.CreatureModel?.GetEntity(g))?.Entity?.GetComponent(1)) ? (m = (g = _.ActorLocationProxy).Z; l = l + CommonParamById_1.configCommonParamById.GetIntConfig("RacingBetsBlankHoleFallHeight"); _.SetActorLocationAndRotation(new UE.VectorDouble(g.X, g.Y, l), _.ActorRotationProxy.ToUeRotator(), "BlackHolePlaceAbove", !1), await this.fjC(_, m); g = [...t, ...n], ModelManager_1.ModelManager.RacingBetsModel?.RefreshPointsDynamicEffects(g)) : Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "黑洞传送：无法获取新 HeadItem 的 ActorComponent")) : Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "黑洞传送：重排后无法获取新的 HeadItem")) : Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "黑洞传送：无法获取当前 HeadItem 的 ActorComponent")) : Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "黑洞传送：目标点位没有团子") : Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "黑洞传送：目标点位不存在", ["targetPointId", d])
+                }), ChessController_1.ChessController.BatchTeleportItemsToPointSorted(o), (g = _.GetHeadItem()) ? (_ = g.GetId(); g = ModelManager_1.ModelManager.RacingBetsModel.GetDungeonDangoEntityId(_), (_ = (ModelManager_1.ModelManager.CreatureModel?.GetEntity(g))?.Entity?.GetComponent(1)) ? (m = (g = _.ActorLocationProxy).Z; l = l + CommonParamById_1.configCommonParamById.GetIntConfig("RacingBetsBlankHoleFallHeight"); _.SetActorLocationAndRotation(new UE.VectorDouble(g.X, g.Y, l), _.ActorRotationProxy.ToUeRotator(), "BlackHolePlaceAbove", !1), await this.fjC(_, m); g = [...t, ...n], ModelManager_1.ModelManager.RacingBetsModel?.RefreshPointsDynamicEffects(g)) : Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 79, "黑洞传送：无法获取新 HeadItem 的 ActorComponent")) : Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 79, "黑洞传送：重排后无法获取新的 HeadItem")) : Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 79, "黑洞传送：无法获取当前 HeadItem 的 ActorComponent")) : Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 79, "黑洞传送：目标点位没有团子") : Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 79, "黑洞传送：目标点位不存在", ["targetPointId", d])
             }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "无法获取当前赛季ID")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 79, "无法获取当前赛季ID")
     }
     async gjC(n, e, i)
     {

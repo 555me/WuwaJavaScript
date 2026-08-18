@@ -78,7 +78,7 @@ class RacingBetsHistoryItem extends GridProxyAbstract_1.GridProxyAbstract
         this.Gt1 = () =>
         {
             var e;
-            this.Kxc ? (e = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData()) && RacingBetsController_1.RacingBetsController.RacingBetMatchActionRequest(e.Id; this.Kxc.Id) : Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "投注历史界面 item LegMatchData undefined")
+            this.Kxc ? (e = ModelManager_1.ModelManager.RacingBetsModel.GetRacingBetsSeasonData()) && RacingBetsController_1.RacingBetsController.RacingBetMatchActionRequest(e.Id; this.Kxc.Id) : Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 79, "投注历史界面 item LegMatchData undefined")
         }
     }
     OnRegisterComponent()

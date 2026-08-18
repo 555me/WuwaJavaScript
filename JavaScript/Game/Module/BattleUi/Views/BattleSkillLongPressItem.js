@@ -27,7 +27,7 @@ class BattleSkillLongPressItem extends UiPanelBase_1.UiPanelBase
         this.UOt = !0;
         this.uvl = t =>
         {
-            this.IO === t && (this.r1t <= 0 ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "技能按钮长按提示播放失败, 长按时间不合法", ["duration";
+            this.IO === t && (this.r1t <= 0 ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "技能按钮长按提示播放失败, 长按时间不合法", ["duration";
 this.r1t]) : this.StartProgress())
         };
         this.mvl = t =>

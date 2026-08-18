@@ -58,7 +58,7 @@ class SeamlessTravelModel extends ModelBase_1.ModelBase
     }
     set IsSeamlessTravel(e)
     {
-        this.InSeamlessTraveling && Log_1.Log.CheckError() && Log_1.Log.Error("SeamlessTravel", 29, "无缝加载中，禁止修改是否无缝加载");
+        this.InSeamlessTraveling && Log_1.Log.CheckError() && Log_1.Log.Error("SeamlessTravel", 30, "无缝加载中，禁止修改是否无缝加载");
         this.svo = e
     }
     OnClear()
@@ -67,16 +67,16 @@ class SeamlessTravelModel extends ModelBase_1.ModelBase
     }
     AddSeamlessTravelActor(e)
     {
-        return e?.IsValid() ? (this.cvo.push(e), UE.KuroStaticLibrary.SetActorPermanent(e, !0, !0), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SeamlessTravel", 29, "[AddSeamlessTravelActor] Actor Invalid"), !1)
+        return e?.IsValid() ? (this.cvo.push(e), UE.KuroStaticLibrary.SetActorPermanent(e, !0, !0), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SeamlessTravel", 30, "[AddSeamlessTravelActor] Actor Invalid"), !1)
     }
     RemoveSeamlessTravelActor(e)
     {
         var i;
-        return e?.IsValid() ? (0 <= (i = this.cvo.indexOf(e)) && this.cvo.splice(i, 1), UE.KuroStaticLibrary.SetActorPermanent(e, !1, !0), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SeamlessTravel", 29, "[RemoveSeamlessTravelActor] Actor Invalid"), !1)
+        return e?.IsValid() ? (0 <= (i = this.cvo.indexOf(e)) && this.cvo.splice(i, 1), UE.KuroStaticLibrary.SetActorPermanent(e, !1, !0), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SeamlessTravel", 30, "[RemoveSeamlessTravelActor] Actor Invalid"), !1)
     }
     IsSeamlessTravelActor(e)
     {
-        return e?.IsValid() ? 0 <= this.cvo.indexOf(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("SeamlessTravel", 29, "[IsSeamlessTravelActor] Actor Invalid"), !1)
+        return e?.IsValid() ? 0 <= this.cvo.indexOf(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("SeamlessTravel", 30, "[IsSeamlessTravelActor] Actor Invalid"), !1)
     }
     GetSeamlessTravelRoleEntityHandle(e)
     {

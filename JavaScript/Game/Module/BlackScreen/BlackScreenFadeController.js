@@ -40,11 +40,11 @@ class BlackScreenFadeController extends UiControllerBase_1.UiControllerBase
     {
         ModelManager_1.ModelManager.LevelLoadingModel.CameraFadeShowPromise = new CustomPromise_1.CustomPromise;
         var n = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        2 === ModelManager_1.ModelManager.SceneTeamModel.GetGroupLivingState(n, 1) ? (LevelLoadingController_1.LevelLoadingController.CloseAllBlackScreenLoading(), Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 45, "因复活界面打开,黑幕关闭")) : void 0 === a || ModelManager_1.ModelManager.LevelPlayModel.GetProcessingLevelPlayInfo(a) ? (BlackScreenFadeController.NeedInputDis = !0, ModelManager_1.ModelManager.InputDistributeModel.RefreshInputDistributeTag(), GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableFrameGeneration("BlackScreen"), r && UiManager_1.UiManager.ResetToBattleView(), t && UiManager_1.UiManager.AddOpenViewCheckFunction("All"; this.CheckCanOpen, "黑幕期间禁止打开部分界面"); this.a0t(!0); this.h0t(e); this.r0t.ShowItem(), Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 45, "开始显示黑幕", ["标签", i])) : (LevelLoadingController_1.LevelLoadingController.CloseAllBlackScreenLoading(), Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 45, "此玩法已经被销毁，不执行进入黑幕：", ["treeId", a]))
+        2 === ModelManager_1.ModelManager.SceneTeamModel.GetGroupLivingState(n, 1) ? (LevelLoadingController_1.LevelLoadingController.CloseAllBlackScreenLoading(), Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 46, "因复活界面打开,黑幕关闭")) : void 0 === a || ModelManager_1.ModelManager.LevelPlayModel.GetProcessingLevelPlayInfo(a) ? (BlackScreenFadeController.NeedInputDis = !0, ModelManager_1.ModelManager.InputDistributeModel.RefreshInputDistributeTag(), GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableFrameGeneration("BlackScreen"), r && UiManager_1.UiManager.ResetToBattleView(), t && UiManager_1.UiManager.AddOpenViewCheckFunction("All"; this.CheckCanOpen, "黑幕期间禁止打开部分界面"); this.a0t(!0); this.h0t(e); this.r0t.ShowItem(), Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 46, "开始显示黑幕", ["标签", i])) : (LevelLoadingController_1.LevelLoadingController.CloseAllBlackScreenLoading(), Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 46, "此玩法已经被销毁，不执行进入黑幕：", ["treeId", a]))
     }
     static RemoveFadeBlackScreen(e, r)
     {
-        this.r0t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 45, "触发结束黑屏", ["标签", r]); this.a0t(!1); this.h0t(e); this.r0t.HideItem())
+        this.r0t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 46, "触发结束黑屏", ["标签", r]); this.a0t(!1); this.h0t(e); this.r0t.HideItem())
     }
     static OnClear()
     {
@@ -52,11 +52,11 @@ class BlackScreenFadeController extends UiControllerBase_1.UiControllerBase
     }
     static ChangeColor(e)
     {
-        this.r0t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 45, "尝试改变黑幕的颜色", ["颜色", e]); this.r0t.UpdateScreenColor(e))
+        this.r0t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 46, "尝试改变黑幕的颜色", ["颜色", e]); this.r0t.UpdateScreenColor(e))
     }
     static ChangeColorByForce(e)
     {
-        this.r0t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 45, "尝试在已有黑幕的情况下改变黑幕的颜色", ["颜色", e]); this.r0t.UpdateScreenColorAndChangeVisible(e))
+        this.r0t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 46, "尝试在已有黑幕的情况下改变黑幕的颜色", ["颜色", e]); this.r0t.UpdateScreenColorAndChangeVisible(e))
     }
     static ChangeAspect(e, r)
     {
@@ -64,27 +64,20 @@ class BlackScreenFadeController extends UiControllerBase_1.UiControllerBase
     }
     static h0t(e)
     {
-        this.r0t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 45, "改变黑幕的FadeTime"); this.r0t.SetFadeTime(e))
+        this.r0t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 46, "改变黑幕的FadeTime"); this.r0t.SetFadeTime(e))
     }
     static a0t(e)
     {
-        this.r0t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 45, "改变Fade变量"); this.r0t.SetIsFadeIn(e))
+        this.r0t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BlackScreen", 46, "改变Fade变量"); this.r0t.SetIsFadeIn(e))
     }
     static GetIsFadeIn()
     {
         return this.r0t?.GetActive() ?? !1
     }
-    static GetNowReason()
-    {
-        return this.wtd
-    }
-    static SetNowReason(e)
-    {
-        this.wtd = e
-    }
     static CheckIfInCommon()
     {
-        return 0 === this.GetNowReason()
+        var e = ModelManager_1.ModelManager.LevelLoadingModel.GetReasonsByPerform(3);
+        return e.includes(0) && 1 === e.length
     }
     static GetHierarchyIndex()
     {
@@ -97,7 +90,6 @@ class BlackScreenFadeController extends UiControllerBase_1.UiControllerBase
 }
 exports.BlackScreenFadeController = BlackScreenFadeController, (_a = BlackScreenFadeController).r0t = void 0;
 BlackScreenFadeController.NeedInputDis = !1;
-BlackScreenFadeController.wtd = 26;
 BlackScreenFadeController.l0t = new Set(["GuideTutorialView", "GuideTutorialPopView"]);
 BlackScreenFadeController.pu1 = !0;
 BlackScreenFadeController.n0t = () =>
@@ -105,7 +97,7 @@ BlackScreenFadeController.n0t = () =>
     _a.r0t || (_a.r0t = new BlackScreenFadeView_1.BlackScreenFadeView, _a.r0t.CreateByResourceIdAsync("UiView_BlackFadeScreen_Prefab", UiLayer_1.UiLayer.GetFloatUnit(UiLayerType_1.ELayerType.Loading, UiLayerType_1.LOADING_VIEW_NODE_TYPE), !0))
 }, BlackScreenFadeController.t$s = (e, r, t) =>
 {
-    e && 1 === r && 2 === t && (LevelLoadingController_1.LevelLoadingController.CloseAllBlackScreenLoading(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("BlackScreen", 45, "OnAllDead关闭黑幕")
+    e && 1 === r && 2 === t && (LevelLoadingController_1.LevelLoadingController.CloseAllBlackScreenLoading(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("BlackScreen", 46, "OnAllDead关闭黑幕")
 };
 BlackScreenFadeController.CheckCanOpen = e =>
 {

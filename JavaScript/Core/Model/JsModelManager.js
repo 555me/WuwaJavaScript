@@ -12,7 +12,7 @@ class JsModelManager
     static InitializeEnvironment()
     {
         var t = Info_1.Info.World;
-        t ? (cpp_1.FModelManager.InitializeEnvironment(t); this.HasInitialized = !0) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Core", 36, "JsModelManager.InitializeEnvironment Fail!!!")
+        t ? (cpp_1.FModelManager.InitializeEnvironment(t); this.HasInitialized = !0) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Core", 37, "JsModelManager.InitializeEnvironment Fail!!!")
     }
     static DestroyEnvironment()
     {

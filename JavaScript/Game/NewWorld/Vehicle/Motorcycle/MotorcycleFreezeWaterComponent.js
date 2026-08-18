@@ -75,13 +75,13 @@ let MotorcycleFreezeWaterComponent = MotorcycleFreezeWaterComponent_1 = class Mo
         this.Zii = [];
         this.auC = void 0;
         this.JlC = void 0;
-        this.o1v = void 0;
+        this.pdv = void 0;
         this.huC = void 0;
         this.luC = void 0;
         this.XCC = void 0;
         this.e1C = e =>
         {
-            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Motor", 72, "MovementTrailCollisionHandler 调用", ["value", e]); this.Hte?.Valid && this.Hte.VehicleOwner?.IsValid() && this.Y8e?.IsValid())
+            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Motor", 73, "MovementTrailCollisionHandler 调用", ["value", e]); this.Hte?.Valid && this.Hte.VehicleOwner?.IsValid() && this.Y8e?.IsValid())
                 if (e)
                 {
                     this.Kcg();
@@ -104,7 +104,7 @@ let MotorcycleFreezeWaterComponent = MotorcycleFreezeWaterComponent_1 = class Mo
         };
         this.i1C = e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Motor", 72, "SetPositionByMaterialParameterCollectionHandler 调用", ["value", e]), e || this.Hte?.VehicleOwner?.IsValid() && this.bHa && UE.KismetMaterialLibrary.SetVectorParameterValue(this.Hte.VehicleOwner, RenderDataManager_1.RenderDataManager.Get().GetGlobalShaderParameters(), MovementTrialCollisionCapability_1.iceRiderPositionName, ColorUtils_1.ColorUtils.LinearClear)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Motor", 73, "SetPositionByMaterialParameterCollectionHandler 调用", ["value", e]), e || this.Hte?.VehicleOwner?.IsValid() && this.bHa && UE.KismetMaterialLibrary.SetVectorParameterValue(this.Hte.VehicleOwner, RenderDataManager_1.RenderDataManager.Get().GetGlobalShaderParameters(), MovementTrialCollisionCapability_1.iceRiderPositionName, ColorUtils_1.ColorUtils.LinearClear)
         };
         this.r1C = (e, t, i) =>
         {
@@ -165,7 +165,7 @@ let MotorcycleFreezeWaterComponent = MotorcycleFreezeWaterComponent_1 = class Mo
         this.YlC.clear();
         for (const r of i)
             for ([e, t] of StringUtils_1.StringUtils.ParseCSVStringToMap(r))
-                if (StringUtils_1.StringUtils.IsBlank(e) || StringUtils_1.StringUtils.IsBlank(t)) Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 72, "FreezeWaterEffectComponentNames 配置错误, 格式为 ComponentName:SocketName", ["Content", r]);
+                if (StringUtils_1.StringUtils.IsBlank(e) || StringUtils_1.StringUtils.IsBlank(t)) Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 73, "FreezeWaterEffectComponentNames 配置错误, 格式为 ComponentName:SocketName", ["Content", r]);
                 else
                     for (const o of MotorcycleFreezeWaterComponent_1.u1C) void 0 === o.EffectPath && (o.EffectPath = CommonParamById_1.configCommonParamById.GetStringConfig(o.Config) ?? "");
         this.YlC.has(o.TagId) || this.YlC.set(o.TagId, []);
@@ -257,11 +257,11 @@ let MotorcycleFreezeWaterComponent = MotorcycleFreezeWaterComponent_1 = class Mo
     }
     SetIsFunctionOpenOverride(e)
     {
-        this.o1v = e
+        this.pdv = e
     }
     IW_()
     {
-        return void 0 !== this.o1v ? this.o1v : ModelManager_1.ModelManager.FunctionModel.IsOpen(10143)
+        return void 0 !== this.pdv ? this.pdv : ModelManager_1.ModelManager.FunctionModel.IsOpen(10143)
     }
     c1C(e)
     {
@@ -359,7 +359,7 @@ let MotorcycleFreezeWaterComponent = MotorcycleFreezeWaterComponent_1 = class Mo
                 this.UuC.push(this.Hip; this.DuC);
                 for (const i of this.UuC) i.Activate()
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 72, "MotorcycleFreezeWaterComponent: kuroTrailCollisionAsset is invalid", ["path", e])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Motor", 73, "MotorcycleFreezeWaterComponent: kuroTrailCollisionAsset is invalid", ["path", e])
         }
     }
     MGg()

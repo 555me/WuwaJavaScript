@@ -5,13 +5,25 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.PhantomInteractDetailSpecialContent = void 0;
 const UE = require("ue");
+Info_1 = require("../../../../../Core/Common/Info");
 UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
+LguiEventSystemManager_1 = require("../../../../Ui/LguiEventSystem/LguiEventSystemManager");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 class PhantomInteractDetailSpecialContent extends UiPanelBase_1.UiPanelBase
 {
+    constructor()
+    {
+        super(...arguments);
+        this.w0y = !1;
+        this.b0y = e =>
+        {
+            var t = this.GetScrollViewWithScrollbar(4);
+            t?.IsValid() && t.TriggerScrollEventManually(e)
+        }
+    }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIText]]
+        this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIText], [4, UE.UIScrollViewWithScrollbarComponent]]
     }
     OnStart()
     {
@@ -22,6 +34,11 @@ class PhantomInteractDetailSpecialContent extends UiPanelBase_1.UiPanelBase
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), e.SkillDescription), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.SkillName);
         var t = this.GetTexture(1);
         this.SetTextureByPath(e.SkillPicturePath, t)
+    }
+    SetScrollListenerActive(e)
+    {
+        var t;
+        Info_1.Info.IsPcPlatform() && this.w0y !== e && (t = LguiEventSystemManager_1.LguiEventSystemManager.LguiEventSystem) && ((this.w0y = e) ? t.OnScrollTriggeredDelegate.Bind(this.b0y) : t.OnScrollTriggeredDelegate.Unbind())
     }
 }
 exports.PhantomInteractDetailSpecialContent = PhantomInteractDetailSpecialContent;

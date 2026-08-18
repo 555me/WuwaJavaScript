@@ -115,7 +115,7 @@ let CharacterOverShoulderComponent = class CharacterOverShoulderComponent extend
     Rsp()
     {
         this.Tsp && this.Lsp();
-        this.Tsp = ControllerHolder_1.ControllerHolder.InputController.CreateInputLayer(11);
+        this.Tsp = ControllerHolder_1.ControllerHolder.InputController.CreateInputLayer(12);
         this.Tsp.Init(this.Entity), ControllerHolder_1.ControllerHolder.InputController.AddInputLayer(this.Entity.Id; this.Tsp)
     }
     Lsp()
@@ -135,12 +135,12 @@ let CharacterOverShoulderComponent = class CharacterOverShoulderComponent extend
     }
     fpC()
     {
-        !this.apC && this.hpC && (this.apC = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 50, "[OverShoulderMode] 进入越肩模式", ["EntityId";
+        !this.apC && this.hpC && (this.apC = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 51, "[OverShoulderMode] 进入越肩模式", ["EntityId";
 this.Entity.Id]); this.hpC.TryAddOrRemoveTags(this.Entity, !0); this.Rsp(); this.InputComp?.EnableOverShoulderMode(this.hpC); this.GaitComp?.EnableSprintStop(!1))
     }
     mpC()
     {
-        this.apC && (this.apC = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 50, "[OverShoulderMode] 退出越肩模式", ["EntityId";
+        this.apC && (this.apC = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 51, "[OverShoulderMode] 退出越肩模式", ["EntityId";
 this.Entity.Id]); this.hpC?.TryAddOrRemoveTags(this.Entity, !1); this.StateComp?.SetDirectionState(CharacterUnifiedStateTypes_1.ECharDirectionState.FaceDirection); this.Entity?.GetComponent(50)?.SetLockedRotation(!1); this.Lsp(); this.InputComp?.EnableOverShoulderMode(void 0); this.GaitComp?.EnableSprintStop(!0))
     }
 };

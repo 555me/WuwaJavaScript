@@ -20,7 +20,7 @@ class PrepareCountDownItem extends CommonMarkItem_1.CommonMarkItem
         super(...arguments);
         this.rRp = Vector_1.Vector.Create();
         this.oRp = Vector2D_1.Vector2D.Create();
-        this.g9p = Vector2D_1.Vector2D.Create();
+        this.S9p = Vector2D_1.Vector2D.Create();
         this.nRp = 0;
         this.$pt = void 0
     }
@@ -59,8 +59,8 @@ class PrepareCountDownItem extends CommonMarkItem_1.CommonMarkItem
         var i;
         s = e.GeometricCenterMino;
         if (s && (e.GetMinoCoordInGrid(s.Coord.X, s.Coord.Y, t), !(2 < t.Y)))
-            for ([, i] of e.GetMinos()) e.GetMinoCoordInGrid(i.Coord.X, i.Coord.Y; this.g9p);
-        this.g9p.X === t.X && this.g9p.Y > t.Y && (t.Y = this.g9p.Y)
+            for ([, i] of e.GetMinos()) e.GetMinoCoordInGrid(i.Coord.X, i.Coord.Y; this.S9p);
+        this.S9p.X === t.X && this.S9p.Y > t.Y && (t.Y = this.S9p.Y)
     }
     sRp(e)
     {

@@ -4,34 +4,77 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.SequenceUnlockPointManager = void 0;
-const ItemInspectPointManager_1 = require("./ItemInspectPointManager");
+const Log_1 = require("../../../../Core/Common/Log");
+ItemInspectPointManager_1 = require("./ItemInspectPointManager");
 class SequenceUnlockPointManager extends ItemInspectPointManager_1.ItemInspectPointManager
 {
     constructor()
     {
         super(...arguments);
         this.pQu = 0;
-        this.vQu = []
+        this.vQu = [];
+        this._ay = []
     }
     Init(t)
     {
-        for (const e of t.Stages)
+        for (const r of t.Stages)
         {
-            var s = [];
-            for (const o of e.InteractPoints) s.push(this.CreatePoint(o));
-            this.vQu.push(s)
+            var e = [];
+            for (const s of r.InteractPoints) e.push(this.CreatePoint(s));
+            this.vQu.push(e);
+            this._ay.push(r)
         }
-        if (0 < this.vQu.length)
-            for (const i of this.vQu[0]) i.IsActive = !0
     }
-    OnCheckPoint()
+    IsCurrentStageComplete()
     {
-        if (!(this.pQu >= this.vQu.length))
+        if (this.pQu >= this.vQu.length) return !1;
+        for (const t of this.vQu[this.pQu])
+            if (!t.IsChecked) return !1;
+        return !0
+    }
+    GetCurrentStageEnterEffects()
+    {
+        return this._ay[this.pQu]?.EnterStageEffects
+    }
+    ShouldResetAfterCurrentStageEnd()
+    {
+        return !0 === this._ay[this.pQu]?.IsResetAfterStageEnd
+    }
+    HasNextStage()
+    {
+        return this.pQu + 1 < this.vQu.length
+    }
+    AdvanceToNextStage()
+    {
+        return !!this.HasNextStage() && (this.pQu++, !0)
+    }
+    ActivateCurrentStage()
+    {
+        var t = this.vQu[this.pQu];
+        if (t)
+            for (const e of t) e.IsActive = !0
+    }
+    GetCurrentStageInteractionType()
+    {
+        return this.vQu[this.pQu]?.[0]?.InteractionConfig?.Type
+    }
+    GetCurrentStageDragPoint()
+    {
+        var e = this.vQu[this.pQu];
+        if (e)
         {
-            for (const t of this.vQu[this.pQu])
-                if (!t.IsChecked) return;
-            if (this.pQu++, !(this.pQu >= this.vQu.length))
-                for (const s of this.vQu[this.pQu]) s.IsActive = !0
+            let t = void 0;
+            for (const r of e)
+                if ("Drag" === r.InteractionConfig?.Type)
+                {
+                    if (t)
+                    {
+                        Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 27, "物品检视，同一阶段配置了多个拖拽交互点，取第一个", ["阶段";
+this.pQu]);
+                        break
+                    }
+                    t = r
+                } return t
         }
     }
 }

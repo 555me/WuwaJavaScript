@@ -133,9 +133,9 @@ this.Zjr]))
     }
     ApplySkinDamage(e, t, i, ...s)
     {
-        (CharacterSkinDamageComponent_1.EnableSkinDamage || t) && this.n8 !== e && (this.n8 = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 28, i, ...s), ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.KuroChangeMaterialsTextures, (e, t) =>
+        (CharacterSkinDamageComponent_1.EnableSkinDamage || t) && this.n8 !== e && (this.n8 = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 29, i, ...s), ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.KuroChangeMaterialsTextures, (e, t) =>
         {
-            e && this.Entity?.Valid && this.Hte.Actor?.IsValid() && t === this.n8 && (this.Yjr?.IsValid() || this.oWr(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 28, "战损贴图生效", ["EntityId";
+            e && this.Entity?.Valid && this.Hte.Actor?.IsValid() && t === this.n8 && (this.Yjr?.IsValid() || this.oWr(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 29, "战损贴图生效", ["EntityId";
 this.Entity.Id], ["path", t]), e.ParameterName.op_Equality(newDamageOnName) ? this.Hte.Actor.CharRenderingComponent?.SetMaterialPropertyFloatV2(newDamageIntensityName, 1, 1, 2, 17) : e.ParameterName.op_Equality(newDamageOffName) ? this.Hte.Actor.CharRenderingComponent?.SetMaterialPropertyFloatV2(newDamageIntensityName, 0, 1, 2, 17) : this.Yjr?.ChangeMaterialsWithDataAsset(e))
         }))
     }

@@ -26,12 +26,12 @@ class SheriffReportDetailItem extends UiTabViewBase_1.UiTabViewBase
     {
         super(...arguments);
         this.ZOi = void 0;
-        this.WT0 = void 0;
+        this.IR0 = void 0;
         this.ConfirmBtn = void 0;
         this.AnomalyInfo = void 0;
         this.CriminalInfo = void 0;
         this.CloseViewCallback = void 0;
-        this.KT0 = () =>
+        this.TR0 = () =>
         {
             var e = {
                 AnomalyId: this.AnomalyInfo.AnomalyId
@@ -47,14 +47,14 @@ class SheriffReportDetailItem extends UiTabViewBase_1.UiTabViewBase
         this.V2e = () =>
         {
             var e = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
-            return e.ShowReceivedCallBack = this.XFp, e
+            return e.ShowReceivedCallBack = this.ZFp, e
         };
-        this.XFp = e => 0 !== this.AnomalyInfo.EndingTime;
-        this.QT0 = () =>
+        this.ZFp = e => 0 !== this.AnomalyInfo.EndingTime;
+        this.RR0 = () =>
         {
             return new SheriffReportDetailItemProgress_1.SheriffReportDetailItemProgress
         };
-        this.fD0 = () =>
+        this.YD0 = () =>
         {
             TimerSystem_1.TimerSystem.Next(() =>
             {
@@ -66,7 +66,7 @@ class SheriffReportDetailItem extends UiTabViewBase_1.UiTabViewBase
     {
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UITexture], [3, UE.UIText], [4, UE.UIItem], [5, UE.UILoopScrollViewComponent], [6, UE.UIItem], [7, UE.UIScrollViewWithScrollbarComponent], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIText], [11, UE.UIItem], [12, UE.UIText], [13, UE.UIButtonComponent], [14, UE.UIItem], [15, UE.UIItem]];
         this.BtnBindInfo = [[13;
-this.KT0]]
+this.TR0]]
     }
     OnBeforeShow()
     {
@@ -81,13 +81,13 @@ this.KT0]]
         this.AnomalyInfo = ModelManager_1.ModelManager.SheriffModel.GetAnomalyInfo(this.CriminalInfo.AnomalyId);
         this.ConfirmBtn = new ButtonItem_1.ButtonItem(this.GetItem(14));
         this.ConfirmBtn.SetFunction(this.V7f);
-        this.XT0();
+        this.LR0();
         this.ZOi = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(5); this.GetItem(6).GetOwner(); this.V2e);
-        this.WT0 = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(7); this.QT0);
+        this.IR0 = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(7); this.RR0);
         this.KGt();
-        this.YT0()
+        this.wR0()
     }
-    XT0()
+    LR0()
     {
         var e = this.CriminalInfo.State;
         i = 0 === e;
@@ -103,11 +103,11 @@ this.KT0]]
         e = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(e.DropId);
         this.ZOi?.RefreshByData(e)
     }
-    YT0()
+    wR0()
     {
         var e = this.AnomalyInfo.AnomalyId;
         i = [];
-        for (const o of this.L20())
+        for (const o of this.hq0())
         {
             var t = ConfigManager_1.ConfigManager.SheriffConfig.GetProgressConfigById(o);
             i.push(
@@ -117,14 +117,14 @@ this.KT0]]
             })
         }
         0 < i.length && (i[i.length - 1].NeedAnim = !0);
-        this.WT0?.RefreshByData(i; this.fD0, !0);
+        this.IR0?.RefreshByData(i; this.YD0, !0);
         var r;
         s = 0 !== this.AnomalyInfo.EndingTime;
         this.GetItem(15)?.SetUIActive(s);
         this.GetItem(9)?.SetUIActive(!s);
         this.GetItem(11)?.SetUIActive(!s), s || (s = ConfigManager_1.ConfigManager.SheriffConfig.GetAnomalyConfigById(e).Type; this.GetText(12)?.SetUIActive(0 < s); e = ModelManager_1.ModelManager.SheriffModel.GetClueListByAnomalyId(e); s = 0 < (r = this.AnomalyInfo.ClueIds.length) && 0 < s; this.GetButton(13)?.RootUIComp.SetUIActive(s), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), "Sheriff_EventProgress_9", Math.min(r, e.length), e.length); s = this.GetText(12).changeColor; this.GetText(12)?.SetChangeColor(r !== e.length, s); this.RefreshTargetPanel())
     }
-    L20()
+    hq0()
     {
         var e = this.AnomalyInfo.AnomalyId;
         i = [];

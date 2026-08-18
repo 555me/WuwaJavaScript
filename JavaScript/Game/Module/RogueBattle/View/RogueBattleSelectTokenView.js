@@ -62,7 +62,7 @@ this.vlo]]
             this.mH1()
         }, e.Data.GEc?.QEc);
         e ? (this.Otl = new RogueBattleTopPanel_1.RogueBattleTopPanel; this.Otl.ClickDetailCallback = this.UOe; this.GetButton(6).RootUIComp.SetUIActive(!1), await Promise.all([this.Otl.CreateThenShowByActorAsync(this.GetItem(1).GetOwner());
-this.lV_.RefreshByDataAsync(e.fIc)]); this.Otl.SetCloseBtnActive(!1)) : Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 34, "没有肉鸽界面数据!, RogueBattleSelectTokenView")
+this.lV_.RefreshByDataAsync(e.fIc)]); this.Otl.SetCloseBtnActive(!1)) : Log_1.Log.CheckError() && Log_1.Log.Error("RogueBattle", 35, "没有肉鸽界面数据!, RogueBattleSelectTokenView")
     }
     mH1()
     {

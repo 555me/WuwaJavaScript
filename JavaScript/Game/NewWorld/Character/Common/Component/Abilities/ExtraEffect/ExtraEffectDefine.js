@@ -236,7 +236,7 @@ function getBuffExecutionClass(e)
         case 106:
             return ExtraExecutionEffect_1.BuffMapper;
         case 123:
-            return ExtraExecutionEffect_1.AdjacentBuffStackToAttribute;
+            return ExtraExecutionEffect_1.AdjacentBuffStackToEffect;
         default:
             return
     }

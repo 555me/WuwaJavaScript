@@ -50,11 +50,11 @@ class LevelPlayController extends ControllerWithAssistantBase_1.ControllerWithAs
 {
     static OnRegisterNetEvent()
     {
-        super.OnRegisterNetEvent(), Net_1.Net.Register(28760, LevelPlayController.Opi), Net_1.Net.Register(16396, LevelPlayController.kpi), Net_1.Net.Register(26337, LevelPlayController.Obv), Net_1.Net.Register(29347, LevelPlayController.Fpi), Net_1.Net.Register(22425, LevelPlayController.Vpi), Net_1.Net.Register(21496, LevelPlayController.Hpi), Net_1.Net.Register(27813, LevelPlayController.jpi), Net_1.Net.Register(29366, LevelPlayController.oja)
+        super.OnRegisterNetEvent(), Net_1.Net.Register(21617, LevelPlayController.Opi), Net_1.Net.Register(28478, LevelPlayController.kpi), Net_1.Net.Register(26943, LevelPlayController.U4v), Net_1.Net.Register(26991, LevelPlayController.Fpi), Net_1.Net.Register(20459, LevelPlayController.Vpi), Net_1.Net.Register(29703, LevelPlayController.Hpi), Net_1.Net.Register(16422, LevelPlayController.jpi), Net_1.Net.Register(16765, LevelPlayController.oja)
     }
     static OnUnRegisterNetEvent()
     {
-        super.OnRegisterNetEvent(), Net_1.Net.UnRegister(28760), Net_1.Net.UnRegister(16396), Net_1.Net.UnRegister(26337), Net_1.Net.UnRegister(29347), Net_1.Net.UnRegister(22425), Net_1.Net.UnRegister(21496), Net_1.Net.UnRegister(27813), Net_1.Net.UnRegister(29366)
+        super.OnRegisterNetEvent(), Net_1.Net.UnRegister(21617), Net_1.Net.UnRegister(28478), Net_1.Net.UnRegister(26943), Net_1.Net.UnRegister(26991), Net_1.Net.UnRegister(20459), Net_1.Net.UnRegister(29703), Net_1.Net.UnRegister(16422), Net_1.Net.UnRegister(16765)
     }
     static OnAddEvents()
     {
@@ -223,7 +223,7 @@ class LevelPlayController extends ControllerWithAssistantBase_1.ControllerWithAs
             F4n: MathUtils_1.MathUtils.NumberToLong(e),
             Cal: r
         });
-        ModelManager_1.ModelManager.ActivityRegressModel.LastUnGetRewardLevelPlayId = l.Id, Net_1.Net.Call(29375, e; e =>
+        ModelManager_1.ModelManager.ActivityRegressModel.LastUnGetRewardLevelPlayId = l.Id, Net_1.Net.Call(19760, e; e =>
         {
             ModelManager_1.ModelManager.ActivityRegressModel.LastUnGetRewardLevelPlayId = 0, e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (e = ConfigManager_1.ConfigManager.ErrorCodeConfig.GetTextByErrorId(e.Q4n), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(e)) : l.UpdateCanGetReward(!1)
         })
@@ -320,7 +320,7 @@ class LevelPlayController extends ControllerWithAssistantBase_1.ControllerWithAs
         var r;
         l = e.RangeAbsorbPhantom.PlayerActiveFuncRangeEntity;
         l = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(l);
-        l?.Valid && l.Entity?.Valid && ((r = l.Entity?.GetComponent(94)) ? r.IsOverlappingPlayer() ? this.kku(e) : EventSystem_1.EventSystem.AddWithTargetUseHoldKey(e, l.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.H0n.bind(this, e)) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 72, "范围吸收声骸功能没有正确配置范围实体", ["LevelPlayId", e.Id], ["RangeAbsorbPhantom", e.RangeAbsorbPhantom]))
+        l?.Valid && l.Entity?.Valid && ((r = l.Entity?.GetComponent(94)) ? r.IsOverlappingPlayer() ? this.kku(e) : EventSystem_1.EventSystem.AddWithTargetUseHoldKey(e, l.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.H0n.bind(this, e)) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 73, "范围吸收声骸功能没有正确配置范围实体", ["LevelPlayId", e.Id], ["RangeAbsorbPhantom", e.RangeAbsorbPhantom]))
     }
     static Fku(r)
     {
@@ -331,7 +331,7 @@ class LevelPlayController extends ControllerWithAssistantBase_1.ControllerWithAs
                 var e;
                 ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(l)?.Valid ? this.Gku(r) : (ModelManager_1.ModelManager.LevelPlayModel.NightmareLevelPlayWaitEntityTask?.has(r.Id) && ModelManager_1.ModelManager.LevelPlayModel.NightmareLevelPlayWaitEntityTask?.get(r.Id)?.Cancel(); e = WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId("LevelPlayController.RegisterNightmareRangeEntity", l; e =>
                 {
-                    e ? this.Gku(r) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 72, "Entity加载超时或已被移除", ["PbDataId", l])
+                    e ? this.Gku(r) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 73, "Entity加载超时或已被移除", ["PbDataId", l])
                 }, WAIT_ENTITY_OVER_TIME, !1), ModelManager_1.ModelManager.LevelPlayModel.NightmareLevelPlayWaitEntityTask?.set(r.Id, e))
             }
     }
@@ -344,7 +344,7 @@ class LevelPlayController extends ControllerWithAssistantBase_1.ControllerWithAs
     {
         var a;
         n = Global_1.Global.BaseCharacter?.CachedActorLocation;
-        n ? ((a = new LogReportDefine_1.ExploreEntityLogEvent).i_config_id = e; a.i_type = r; a.interaction = o, void 0 !== l && (a.i_status = l ? 2 : 1); a.i_result = t; a.f_pos_x = n.X; a.f_pos_y = n.Y; a.f_pos_z = n.Z; a.i_area_id = ModelManager_1.ModelManager.AreaModel.AreaInfo.AreaId; a.i_father_area_id = ModelManager_1.ModelManager.AreaModel.AreaInfo.Father, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(a)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 18, "埋点上报错误：玩家坐标为空")
+        n ? ((a = new LogReportDefine_1.ExploreEntityLogEvent).i_config_id = e; a.i_type = r; a.interaction = o, void 0 !== l && (a.i_status = l ? 2 : 1); a.i_result = t; a.f_pos_x = n.X; a.f_pos_y = n.Y; a.f_pos_z = n.Z; a.i_area_id = ModelManager_1.ModelManager.AreaModel.AreaInfo.AreaId; a.i_father_area_id = ModelManager_1.ModelManager.AreaModel.AreaInfo.Father, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(a)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 19, "埋点上报错误：玩家坐标为空")
     }
 }
 exports.LevelPlayController = LevelPlayController, (_a = LevelPlayController).OnTick = e =>
@@ -356,7 +356,7 @@ LevelPlayController.Opi = e =>
     for (const l of e.Dxs)
     {
         var r = ModelManager_1.ModelManager.LevelPlayModel.SafeCreateLevelPlayInfo(l.s5n);
-        r.UpdateState(l.Y4n), r.UpdateFirstPass(l.vDs), r.UpdateRefreshTime(l.Lxs), r.IsClose && void 0 !== r.MarkConfig && 0 < r.MarkConfig.MarkId && LevelPlayController.Kpi(r.MarkConfig.MarkId), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 18, "下发已开启的玩法", ["玩法id", l.s5n], ["玩法状态", LevelPlayDefine_1.levelPlayStatusLogString[l.Y4n]], ["是否首通", l.vDs], ["开启时间", l.Lxs])
+        r.UpdateState(l.Y4n), r.UpdateFirstPass(l.vDs), r.UpdateRefreshTime(l.Lxs), r.IsClose && void 0 !== r.MarkConfig && 0 < r.MarkConfig.MarkId && LevelPlayController.Kpi(r.MarkConfig.MarkId), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 19, "下发已开启的玩法", ["玩法id", l.s5n], ["玩法状态", LevelPlayDefine_1.levelPlayStatusLogString[l.Y4n]], ["是否首通", l.vDs], ["开启时间", l.Lxs])
     }
 };
 LevelPlayController.kpi = e =>
@@ -364,11 +364,11 @@ LevelPlayController.kpi = e =>
     var r;
     e = e.s5n;
     l = ModelManager_1.ModelManager.LevelPlayModel.GetProcessingLevelPlayInfo(e);
-    l ? (l.UpdateFirstPass(!0), l.FirstRewardId && (r = ConfigManager_1.ConfigManager.GenericPromptConfig.GetPromptInfo(LevelPlayDefine_1.GAMEPLAY_FIRST_PROMPT_TYPE_ID), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(r.TypeId, void 0, void 0, void 0, void 0, LevelPlayDefine_1.GAMEPLAY_FIRST_PROMPT_TYPE_ID)), (r = l.LevelPlayFirstPassAction) && 0 < r.length && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 33, "开始执行玩法首通动作"), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(r, LevelGeneralContextDefine_1.LevelPlayContext.Create(l.Id))), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 18, "玩法首通信息推送", ["id", e])) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 18, "玩法首通时，玩法不存在", ["玩法Id", e])
+    l ? (l.UpdateFirstPass(!0), l.FirstRewardId && (r = ConfigManager_1.ConfigManager.GenericPromptConfig.GetPromptInfo(LevelPlayDefine_1.GAMEPLAY_FIRST_PROMPT_TYPE_ID), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByItsType(r.TypeId, void 0, void 0, void 0, void 0, LevelPlayDefine_1.GAMEPLAY_FIRST_PROMPT_TYPE_ID)), (r = l.LevelPlayFirstPassAction) && 0 < r.length && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 34, "开始执行玩法首通动作"), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(r, LevelGeneralContextDefine_1.LevelPlayContext.Create(l.Id))), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 19, "玩法首通信息推送", ["id", e])) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 19, "玩法首通时，玩法不存在", ["玩法Id", e])
 };
-LevelPlayController.Obv = e =>
+LevelPlayController.U4v = e =>
 {
-    for (const r of e.kwv) ModelManager_1.ModelManager.LevelPlayModel.InstShareLevelPlayFirstList.push(r._ps)
+    for (const r of e.M3v) ModelManager_1.ModelManager.LevelPlayModel.InstShareLevelPlayFirstList.push(r._ps)
 };
 LevelPlayController.Fpi = e =>
 {
@@ -388,7 +388,7 @@ LevelPlayController.Fpi = e =>
         case 3:
             ModelManager_1.ModelManager.LevelPlayModel.LevelPlayFinish(r)
     }
-    Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneGameplay", 18, "玩法状态改变", ["玩法id", r], ["玩法状态", LevelPlayDefine_1.levelPlayStatusLogString[e.Y4n]])
+    Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneGameplay", 19, "玩法状态改变", ["玩法id", r], ["玩法状态", LevelPlayDefine_1.levelPlayStatusLogString[e.Y4n]])
 };
 LevelPlayController.Hpi = e =>
 {
@@ -396,13 +396,13 @@ LevelPlayController.Hpi = e =>
     let l = ModelManager_1.ModelManager.LevelPlayModel.GetProcessingLevelPlayInfo(r);
     l = l || ModelManager_1.ModelManager.LevelPlayModel.EnterLevelPlayRange(r), LevelPlayController.Fku(l), l.UpdateState(e.Y4n), l.UpdateCanGetReward(e.Txs);
     e = l.LevelPlayEnterAction;
-    l.CanExecOpenAction && e && 0 < e.length && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 33, "开始执行玩法进入动作(Finish状态下不会执行)"), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(e, LevelGeneralContextDefine_1.LevelPlayContext.Create(l.Id))), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 18, "玩法进入", ["id", r]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterLevelPlayNotify, r)
+    l.CanExecOpenAction && e && 0 < e.length && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 34, "开始执行玩法进入动作(Finish状态下不会执行)"), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(e, LevelGeneralContextDefine_1.LevelPlayContext.Create(l.Id))), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 19, "玩法进入", ["id", r]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterLevelPlayNotify, r)
 };
 LevelPlayController.jpi = e =>
 {
     var e = e.s5n;
     r = (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnLeaveLevelPlayNotify, e), ModelManager_1.ModelManager.LevelPlayModel.GetProcessingLevelPlayInfo(e));
-    r && LevelPlayController.Nku(r), ModelManager_1.ModelManager.LevelPlayModel.LeaveLevelPlayRange(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 18, "玩法离开", ["id", e])
+    r && LevelPlayController.Nku(r), ModelManager_1.ModelManager.LevelPlayModel.LeaveLevelPlayRange(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneGameplay", 19, "玩法离开", ["id", e])
 };
 LevelPlayController.oja = e =>
 {
@@ -410,17 +410,17 @@ LevelPlayController.oja = e =>
     l = e.s5n;
     e = MathUtils_1.MathUtils.LongToNumber(e.ZLs);
     e = Math.floor(e - TimeUtil_1.TimeUtil.GetServerTime());
-    e <= 0 || (r = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Levelplay_reflesh"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(StringUtils_1.StringUtils.Format(r, e.toString())), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneGameplay", 65, "多人联机获奖提示", ["id", l], ["countdown", e]))
+    e <= 0 || (r = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Levelplay_reflesh"), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(StringUtils_1.StringUtils.Format(r, e.toString())), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneGameplay", 66, "多人联机获奖提示", ["id", l], ["countdown", e]))
 };
 LevelPlayController.Vpi = e =>
 {
     var r = e.s5n;
-    ModelManager_1.ModelManager.LevelPlayModel.SafeCreateLevelPlayInfo(r).UpdateRefreshTime(e.pDs), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneGameplay", 18, "玩法开启时间更新", ["id", r], ["OpenTime", e.pDs])
+    ModelManager_1.ModelManager.LevelPlayModel.SafeCreateLevelPlayInfo(r).UpdateRefreshTime(e.pDs), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneGameplay", 19, "玩法开启时间更新", ["id", r], ["OpenTime", e.pDs])
 };
 LevelPlayController.M6c = (e, r, l) =>
 {
     var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-    t?.Valid ? t.Entity === e && LevelPlayController.E6c() : Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 72, "[OnAnyCharGravityDirectChanged] 玩家实体无效")
+    t?.Valid ? t.Entity === e && LevelPlayController.E6c() : Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelPlay", 73, "[OnAnyCharGravityDirectChanged] 玩家实体无效")
 };
 LevelPlayController.dLe = () =>
 {

@@ -75,7 +75,7 @@ let MotorcycleWaterComponent = class MotorcycleWaterComponent extends EntityComp
     }
     set InSwimArea(e)
     {
-        this.rka !== e && (this.rka = e, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.MotorcycleWaterAreaChange, e), 0 < ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(MotorcycleTraceWaterCapability_1.MOTORCYCLE_WATER_DEBUG_KEY)) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Motor", 72, "MotorcycleWaterComponent.MotorcycleWaterAreaChange", ["InArea", e])
+        this.rka !== e && (this.rka = e, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.MotorcycleWaterAreaChange, e), 0 < ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(MotorcycleTraceWaterCapability_1.MOTORCYCLE_WATER_DEBUG_KEY)) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Motor", 73, "MotorcycleWaterComponent.MotorcycleWaterAreaChange", ["InArea", e])
     }
     oka()
     {

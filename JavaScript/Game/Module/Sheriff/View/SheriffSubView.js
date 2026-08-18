@@ -22,7 +22,7 @@ class SheriffSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.t4f = new ActivitySubViewGeneralInfo_1.ActivitySubViewGeneralInfo;
         this.zdp = e =>
         {
-            e === this.ActivityBaseData?.Id && this.STv()
+            e === this.ActivityBaseData?.Id && this.b2v()
         };
         this._Qm = () =>
         {
@@ -60,13 +60,13 @@ this.jho]]
     {
         this._Qm();
         this.G_l();
-        this.STv()
+        this.b2v()
     }
     OnRefreshView()
     {
         this._Qm();
         this.G_l();
-        this.STv()
+        this.b2v()
     }
     OnAddEventListener()
     {
@@ -76,7 +76,7 @@ this.jho]]
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGoods; this._Qm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSheriffShopRedDotRefresh; this._Qm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.zdp)
     }
-    STv()
+    b2v()
     {
         this.t4f.SetFunctionRedDotVisible(this.ActivityBaseData?.IsUnlockRedDotActive() ?? !1)
     }

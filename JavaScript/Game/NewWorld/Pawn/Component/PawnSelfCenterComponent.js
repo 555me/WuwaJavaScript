@@ -34,7 +34,7 @@ let PawnSelfCenterComponent = class PawnSelfCenterComponent extends EntityCompon
         this.ForeverTimeScaleIdInSelfCenteredMode = 0;
         this.MEu = (e, t) =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pawn", 39, "OnSwitchSelfCenterTimeDilation", ["EntityId";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pawn", 40, "OnSwitchSelfCenterTimeDilation", ["EntityId";
 this.Entity.Id], ["SelfCenterMode", e], ["TimeDilation", t]);
             this.TimeScaleComp?.SetTimeScaleTicking(!0, "[PawnSelfCenterComponent] OnSwitchSelfCenteredMode, 开启TimeScaleComponent的Tick");
             this.SeparatelyHandleSelfCenteredMode && (0 < this.ForeverTimeScaleIdInSelfCenteredMode && (this.TimeScaleComp?.RemoveForeverTimeScale(this.ForeverTimeScaleIdInSelfCenteredMode); this.ForeverTimeScaleIdInSelfCenteredMode = 0), ModelManager_1.ModelManager.CharacterModel.EnabledSelfCentered ? (this.ExtraTimeDilationInSelfCenteredModeInternal = this.FinalTimeDilationInSelfCenteredMode / t; this.ForeverTimeScaleIdInSelfCenteredMode = this.TimeScaleComp?.SetForeverTimeScale(15; this.ExtraTimeDilationInSelfCenteredModeInternal) ?? 0) : this.ExtraTimeDilationInSelfCenteredModeInternal = 1)

@@ -39,7 +39,7 @@ class FightPhotoActivityData extends ActivityData_1.ActivityBaseData
     OnInit(t)
     {
         t = t.ULd;
-        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 71, "PhotoFightActivityData未初始化 无效activityInfo") : (this.fPd(); this.gPd(); this.UpdateLevelGroupData(t.BLd); this.UpdateTaskData(t.kLd))
+        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 72, "PhotoFightActivityData未初始化 无效activityInfo") : (this.fPd(); this.gPd(); this.UpdateLevelGroupData(t.BLd); this.UpdateTaskData(t.kLd))
     }
     GetExDataRedPointShowState()
     {
@@ -67,7 +67,7 @@ class FightPhotoActivityData extends ActivityData_1.ActivityBaseData
             for (const o of t.LevelIdList)
             {
                 var e = PhotoFightActivityById_1.configPhotoFightActivityById.GetConfig(o);
-                void 0 === e ? Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 71, "战斗拍照关卡配置不存在", ["levelId", o]) : ((e = new FightPhotoLevelData_1.FightPhotoLevelData(e)).LevelGroupData = t; this.uPd.set(o, e), t.PushFightPhotoLevel(e))
+                void 0 === e ? Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 72, "战斗拍照关卡配置不存在", ["levelId", o]) : ((e = new FightPhotoLevelData_1.FightPhotoLevelData(e)).LevelGroupData = t; this.uPd.set(o, e), t.PushFightPhotoLevel(e))
             }
         }
         this.cPd.sort((t, e) => t.SortId - e.SortId)
@@ -75,7 +75,7 @@ class FightPhotoActivityData extends ActivityData_1.ActivityBaseData
     CPd(t)
     {
         var e = this._Pd.get(t);
-        return void 0 === e && Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 71, "战斗拍照关卡组配置不存在", ["levelGroupId", t]), e
+        return void 0 === e && Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 72, "战斗拍照关卡组配置不存在", ["levelGroupId", t]), e
     }
     GetLevelDataById(t)
     {
@@ -90,7 +90,7 @@ class FightPhotoActivityData extends ActivityData_1.ActivityBaseData
     GetLevelData(t)
     {
         var e = this.uPd.get(t);
-        return void 0 === e && Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 71, "战斗拍照关卡配置不存在", ["levelId", t]), e
+        return void 0 === e && Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 72, "战斗拍照关卡配置不存在", ["levelId", t]), e
     }
     UpdateLevelGroupData(t)
     {
@@ -158,7 +158,7 @@ class FightPhotoActivityData extends ActivityData_1.ActivityBaseData
     {
         var e = this.q6c.get(t);
         if (void 0 !== e) return e;
-        Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 71, "战斗拍照任务配置不存在", ["taskId", t])
+        Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 72, "战斗拍照任务配置不存在", ["taskId", t])
     }
     UpdateTaskData(t)
     {
@@ -210,7 +210,7 @@ class FightPhotoActivityData extends ActivityData_1.ActivityBaseData
     GetCurrentLevelData(t = !0)
     {
         var e;
-        return 0 !== this.x9l || (ActivityControllerHolder_1.ActivityControllerHolder.FightPhotoController.CheckInFightPhotoDungeon() && (e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(); e = PhotoFightActivityByInstId_1.configPhotoFightActivityByInstId.GetConfig(e); this.x9l = e.Id), 0 !== this.x9l) ? this.GetLevelData(this.x9l) : void(t && Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 71, "当前不存在正在进行的战斗拍照关卡"))
+        return 0 !== this.x9l || (ActivityControllerHolder_1.ActivityControllerHolder.FightPhotoController.CheckInFightPhotoDungeon() && (e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(); e = PhotoFightActivityByInstId_1.configPhotoFightActivityByInstId.GetConfig(e); this.x9l = e.Id), 0 !== this.x9l) ? this.GetLevelData(this.x9l) : void(t && Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 72, "当前不存在正在进行的战斗拍照关卡"))
     }
     GetCurrentLevelId()
     {

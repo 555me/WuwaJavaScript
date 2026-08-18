@@ -56,7 +56,7 @@ class PowerView extends UiTickViewBase_1.UiTickViewBase
         this.pqt = () =>
         {
             var e = ModelManager_1.ModelManager.PowerModel.PowerCount / this.Doo;
-            this.GetSlider(14).SetValue(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("PowerModule", 49, `补充时打印体力${ModelManager_1.ModelManager.PowerModel.PowerCount}/` + this.Doo);
+            this.GetSlider(14).SetValue(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("PowerModule", 50, `补充时打印体力${ModelManager_1.ModelManager.PowerModel.PowerCount}/` + this.Doo);
             this.roo = this.jXs();
             this.Soo.RefreshByData(this.roo);
             this.Ioo && (0 < (e = this.Ioo.AutoClosePowerCount) && ModelManager_1.ModelManager.PowerModel.PowerCount >= e ? this.CloseMe() : (this.Ioo.UpdateCurrentNeedPower && (e = ModelManager_1.ModelManager.PowerModel.PowerCount - this.Ioo.PowerCount; ModelManager_1.ModelManager.PowerModel.CurrentNeedPower = Math.max(ModelManager_1.ModelManager.PowerModel.CurrentNeedPower - e, 0)); this.Ioo.PowerCount = ModelManager_1.ModelManager.PowerModel.PowerCount))

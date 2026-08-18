@@ -15,7 +15,7 @@ class RouletteFunctionOpenController
     static OpenRelateView(e)
     {
         var o = this.Ucc.get(e);
-        o ? o() : Log_1.Log.CheckError() && Log_1.Log.Error("Functional", 37, "[FunctionRoulette] 查找不到对应FuncId打开界面的实现方式,请在RouletteFunctionOpenController中注册", ["功能ID", e])
+        o ? o() : Log_1.Log.CheckError() && Log_1.Log.Error("Functional", 38, "[FunctionRoulette] 查找不到对应FuncId打开界面的实现方式,请在RouletteFunctionOpenController中注册", ["功能ID", e])
     }
 }
 exports.RouletteFunctionOpenController = RouletteFunctionOpenController, (_a = RouletteFunctionOpenController).Dcc = () =>

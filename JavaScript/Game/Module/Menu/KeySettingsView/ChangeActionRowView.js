@@ -5,7 +5,6 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.ChangeActionRowView = void 0;
 const UE = require("ue");
-InputSettingsManager_1 = require("../../../InputSettings/InputSettingsManager");
 UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 LguiUtil_1 = require("../../Util/LguiUtil");
 class ChangeActionRowView extends UiPanelBase_1.UiPanelBase
@@ -16,9 +15,9 @@ class ChangeActionRowView extends UiPanelBase_1.UiPanelBase
         this.uPi = void 0;
         this.IsRevert = !1;
         this.q6e = void 0;
-        this.Jgt = t =>
+        this.Jgt = i =>
         {
-            1 === t && this.q6e && this.q6e(this; this.IsRevert)
+            1 === i && this.q6e && this.q6e(this; this.IsRevert)
         }
     }
     OnRegisterComponent()
@@ -31,31 +30,25 @@ this.Jgt]]
     {
         this.uPi = void 0
     }
-    Refresh(t, i, e)
+    Refresh(i, e, t)
     {
-        this.uPi = t;
-        this.IsRevert = e;
-        var t = this.uPi.BothActionName;
-        s = t[0];
-        t = t[1];
-        s = InputSettingsManager_1.InputSettingsManager.GetActionBinding(s);
-        t = InputSettingsManager_1.InputSettingsManager.GetActionBinding(t);
-        n = [];
-        h = [];
-        s = (s.GetKeyNameListByBindingType(n; this.uPi.BindingType); t.GetKeyNameListByBindingType(h; this.uPi.BindingType), n[this.uPi.GetKeyIndex(i)]);
-        t = h[this.uPi.GetKeyIndex(i)];
-        n = this.uPi.GetSettingName();
-        h = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), n), e ? [t, s] : [s, t]);
-        n = this.uPi.GetKeyNameRichTextByKeyNameList(i, h, "/");
-        this.GetText(2)?.SetText(n)
+        this.uPi = i;
+        this.IsRevert = t;
+        var i = this.uPi.GetDisplayKeyName(e) ?? [];
+        s = i[0];
+        i = i[1];
+        h = this.uPi.GetSettingName();
+        h = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), h), t ? [i, s] : [s, i]);
+        t = this.uPi.GetKeyNameRichTextByKeyNameList(e, h, "/");
+        this.GetText(2)?.SetText(t)
     }
-    BindOnSelected(t)
+    BindOnSelected(i)
     {
-        this.q6e = t
+        this.q6e = i
     }
-    SetSelected(t)
+    SetSelected(i)
     {
-        t ? this.GetExtendToggle(0)?.SetToggleState(1) : this.GetExtendToggle(0)?.SetToggleState(0)
+        i ? this.GetExtendToggle(0)?.SetToggleState(1) : this.GetExtendToggle(0)?.SetToggleState(0)
     }
 }
 exports.ChangeActionRowView = ChangeActionRowView;

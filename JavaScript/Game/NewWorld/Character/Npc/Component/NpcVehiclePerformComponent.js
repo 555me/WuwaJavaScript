@@ -1,95 +1,116 @@
 "use strict";
-var __decorate = this && this.__decorate || function (e, r, t, i)
+var NpcVehiclePerformComponent_1;
+__decorate = this && this.__decorate || function (e, t, i, r)
 {
-    var n;
-    o = arguments.length;
-    s = o < 3 ? r : null === i ? i = Object.getOwnPropertyDescriptor(r, t) : i;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) s = Reflect.decorate(e, r, t, i);
+    var o;
+    s = arguments.length;
+    n = s < 3 ? t : null === r ? r = Object.getOwnPropertyDescriptor(t, i) : r;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(e, t, i, r);
     else
-        for (var h = e.length - 1; 0 <= h; h--)(n = e[h]) && (s = (o < 3 ? n(s) : 3 < o ? n(r, t, s) : n(r, t)) || s);
-    return 3 < o && s && Object.defineProperty(r, t, s), s
+        for (var h = e.length - 1; 0 <= h; h--)(o = e[h]) && (n = (s < 3 ? o(n) : 3 < s ? o(t, i, n) : o(t, i)) || n);
+    return 3 < s && n && Object.defineProperty(t, i, n), n
 };
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
 exports.NpcVehiclePerformComponent = void 0;
-const RegisterComponent_1 = require("../../../../../Core/Entity/RegisterComponent");
-ModelManager_1 = require("../../../../Manager/ModelManager");
+const UE = require("ue");
+Log_1 = require("../../../../../Core/Common/Log");
+Time_1 = require("../../../../../Core/Common/Time");
+RegisterComponent_1 = require("../../../../../Core/Entity/RegisterComponent");
+MathUtils_1 = require("../../../../../Core/Utils/MathUtils");
+GlobalData_1 = require("../../../../GlobalData");
 BaseVehiclePerformComponent_1 = require("../../../Vehicle/Common/BaseVehiclePerformComponent");
 VehicleConfig_1 = require("../../../Vehicle/Common/VehicleConfig");
-let NpcVehiclePerformComponent = class NpcVehiclePerformComponent extends BaseVehiclePerformComponent_1.BaseVehiclePerformComponent
+NpcVehicleRiderController_1 = require("../Controller/NpcVehicleRiderController");
+DEFAULT_ROTATION_SPEED = 360;
+let NpcVehiclePerformComponent = NpcVehiclePerformComponent_1 = class NpcVehiclePerformComponent extends BaseVehiclePerformComponent_1.BaseVehiclePerformComponent
 {
     constructor()
     {
         super(...arguments);
-        this.ActorComp = void 0
+        this.ActorComp = void 0;
+        this.MoveComp = void 0;
+        this.ObstacleHalfLength = 150;
+        this.ObstacleHalfWidth = 80;
+        this.WaypointHalfLength = 220;
+        this.Roy = 0;
+        this.bry = 0;
+        this.Pry = 0;
+        this.Ary = !1
     }
     OnStart()
     {
-        return !!super.OnStart() && (this.ActorComp = this.Entity.GetComponent(3); this.CanBeenManipulated = !1, !!this.InitVehicleConfig())
+        return !!super.OnStart() && (this.ActorComp = this.Entity.GetComponent(3); this.MoveComp = this.Entity.GetComponent(50); this.CanBeenManipulated = !1, !!this.InitVehicleConfig()) && (this.EnableAdditiveTurn || this.Disable("NpcVehiclePerformComponent.NoTurnYawRate"), !0)
+    }
+    OnPostActivate()
+    {
+        super.OnPostActivate(), NpcVehicleRiderController_1.NpcVehicleRiderController.TryRegisterNpcVehicle(this.Entity)
+    }
+    OnEnd()
+    {
+        return !!super.OnEnd() && (NpcVehicleRiderController_1.NpcVehicleRiderController.TryUnregisterNpcVehicle(this.Entity), !0)
+    }
+    OnTick(e)
+    {
+        super.OnTick(e);
+        this.Ury()
     }
     InitVehicleConfig()
     {
         var e = this.LoadVehicleConfigAsset();
         return this.Config = new VehicleConfig_1.VehicleConfig(this.Entity, e);
-        this.ConfigInternal = this.Config.DeepCopy();
+        this.ConfigInternal = this.Config.DeepCopy(), "WoodenOxenAndFlowingHorses" === this.VehicleType && (this.ObstacleHalfLength = e.ObstacleHalfLength; this.ObstacleHalfWidth = e.ObstacleHalfWidth; this.WaypointHalfLength = e.WaypointHalfLength);
         this.Config.Init()
     }
-    TryEnter(e, r)
+    TryEnter(e, t)
     {
-        return "Thunderbird" === this.VehicleType ? super.TryEnter(e, r) : !!this.EnterConditionCheck(e, r) && (this.Enter(e, r), !0)
+        return 0 < super.TryEnterAtOnce(e, t)
     }
-    TryEnterAtOnce(e, r; t = 0, i)
+    TryLeave(e; t = 0)
     {
-        return this.EnterConditionCheck(e, r) ? (this.Enter(e, r), BaseVehiclePerformComponent_1.ALWAYS_SUCCESS_VEHICLE_PREPERFORM_HANDLE) : 0
+        return 0 < super.TryLeaveAtOnce(e, t)
     }
-    Enter(e, r; t = !1)
+    get EnableAdditiveTurn()
     {
-        if ("Thunderbird" !== this.VehicleType)
+        return "WoodenOxenAndFlowingHorses" === this.VehicleType
+    }
+    get TurnYawRate()
+    {
+        return this.Roy
+    }
+    Ury()
+    {
+        if (this.EnableAdditiveTurn && this.ActorComp?.Valid)
         {
-            var i = e.GetComponent(0);
-            if (i?.IsRole())
+            var t = Time_1.Time.DeltaTimeSeconds;
+            i = this.ActorComp.ActorRotationProxy.Yaw;
+            if (!this.Ary || t <= 0) this.Ary = !0;
+            this.bry = 0;
+            else
             {
-                var n = ModelManager_1.ModelManager.VehicleModel.GetPlayerVehicleData(i.GetPlayerId());
-                if (!n) return;
-                n = n.DeepCopy();
-                n.EntityCreatureId = i.GetCreatureDataId();
-                n.VehicleCreatureId = this.ActorComp.CreatureData.GetCreatureDataId();
-                n.Seat = r, ModelManager_1.ModelManager.VehicleModel.UpdatePlayerVehicleData(n)
+                let e = i - this.Pry;
+                180 < e ? e -= 360 : e < -180 && (e += 360);
+                var r = e / t;
+                t = MathUtils_1.MathUtils.Clamp(8 * t, 0, 1);
+                this.bry = MathUtils_1.MathUtils.Lerp(this.bry, r, t)
             }
+            this.Pry = i;
+            r = this.MoveComp.CurrentMovementRotationSetting.GetMaxSpeed();
+            let e = DEFAULT_ROTATION_SPEED;
+            MathUtils_1.MathUtils.IsNearlyZero(r) || (e = r);
+            this.Roy = MathUtils_1.MathUtils.Clamp(MathUtils_1.MathUtils.Clamp(this.bry, -180, 180) / e, -1, 1), NpcVehiclePerformComponent_1.DebugRotationLog && (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 58, "[RotationSpeed]", ["Speed";
+this.bry.toFixed(2)], ["MaxSpeed", e.toFixed(2)], ["Ratio";
+this.Roy.toFixed(2)]); t = GlobalData_1.GlobalData.World.GetWorld()) && (i = `[RotationSpeed]Speed: ${this.bry.toFixed(2)}, MaxSpeed: ${e.toFixed(2)}, Ratio: ` + this.Roy.toFixed(2), UE.KismetSystemLibrary.PrintString(t, i, !0, !0, new UE.LinearColor(1, 0, 0, 1), 1))
         }
-        super.Enter(e, r, t)
-    }
-    TryLeave(e; r = 0)
-    {
-        return "Thunderbird" === this.VehicleType ? super.TryLeave(e, r) : !!this.LeaveConditionCheck(e) && (this.Leave(e, r), !0)
-    }
-    TryLeaveAtOnce(e; r = 0, t, i)
-    {
-        return this.LeaveConditionCheck(e) ? (this.Leave(e, r), BaseVehiclePerformComponent_1.ALWAYS_SUCCESS_VEHICLE_PREPERFORM_HANDLE) : 0
-    }
-    Leave(e; r = 0; t = !1)
-    {
-        if ("Thunderbird" !== this.VehicleType)
-        {
-            var i = e.GetComponent(0);
-            if (i?.IsRole())
-            {
-                i = ModelManager_1.ModelManager.VehicleModel.GetPlayerVehicleData(i.GetPlayerId());
-                if (!i) return;
-                i = i.DeepCopy();
-                i.VehicleCreatureId = 0;
-                i.ExitType = r, ModelManager_1.ModelManager.VehicleModel.UpdatePlayerVehicleData(i)
-            }
-        }
-        super.Leave(e, r, t)
     }
     GetVehicleVelocity(e)
     {
         this.ActorComp && e.DeepCopy(this.ActorComp.ActorVelocityProxy)
     }
 };
-NpcVehiclePerformComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(250)], NpcVehiclePerformComponent);
+NpcVehiclePerformComponent.DebugRotationLog = !1;
+NpcVehiclePerformComponent = NpcVehiclePerformComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(250)], NpcVehiclePerformComponent);
 exports.NpcVehiclePerformComponent = NpcVehiclePerformComponent;
 //# sourceMappingURL=NpcVehiclePerformComponent.js.map

@@ -38,11 +38,11 @@ class CumulativeShopController extends ActivityControllerBase_1.ActivityControll
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(25984, CumulativeShopController.ConsumptiveTaskInfoNotify), Net_1.Net.Register(27520, CumulativeShopController.gvC)
+        Net_1.Net.Register(16806, CumulativeShopController.ConsumptiveTaskInfoNotify), Net_1.Net.Register(20508, CumulativeShopController.gvC)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(25984), Net_1.Net.UnRegister(27520)
+        Net_1.Net.UnRegister(16806), Net_1.Net.UnRegister(20508)
     }
     static ConsumptiveRewardRequest(e)
     {
@@ -54,14 +54,14 @@ class CumulativeShopController extends ActivityControllerBase_1.ActivityControll
             {
                 var r = [];
                 for (const i of o) 0 < (t.TaskDataMap.get(i)?.DS_?.jm1 ?? 0) && r.push(i);
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[Consumptive] ConsumptiveRewardRequest", ["taskTab", e], ["taskIds", r]);
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 96, "[Consumptive] ConsumptiveRewardRequest", ["taskTab", e], ["taskIds", r]);
                 o = Protocol_1.Aki.Protocol.Fm1.create();
                 o.w6n = this.ActivityId;
-                o.B6n = r, Net_1.Net.Call(21069, o; e =>
+                o.B6n = r, Net_1.Net.Call(27193, o; e =>
                 {
                     if (e)
                     {
-                        e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[Consumptive] response error", ["errorCode", e.Q4n]), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20641));
+                        e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 96, "[Consumptive] response error", ["errorCode", e.Q4n]), ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23185));
                         var t = this.GetCumulativeShopData();
                         for (const r of e.Bip)
                         {
@@ -72,12 +72,12 @@ class CumulativeShopController extends ActivityControllerBase_1.ActivityControll
                         }
                         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ActivityId)
                     }
-                    else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[Consumptive] response is null")
+                    else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 96, "[Consumptive] response is null")
                 })
             }
-            else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[Consumptive] tabTaskIds not found", ["taskTab", e])
+            else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 96, "[Consumptive] tabTaskIds not found", ["taskTab", e])
         }
-        else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[Consumptive] activityData not found", ["activityId";
+        else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 96, "[Consumptive] activityData not found", ["activityId";
 this.ActivityId])
     }
     static GetCumulativeShopData()
@@ -87,7 +87,7 @@ this.ActivityId])
     static ConsumptiveActivityInfoRequest()
     {
         var e = Protocol_1.Aki.Protocol.bM1.create();
-        Net_1.Net.Call(23933, e; e =>
+        Net_1.Net.Call(28493, e; e =>
         {
             var t = this.GetCumulativeShopData();
             o = (t.TaskDataMap.clear(), t.TaskTabMap.clear(), e.Vm1.cMs);
@@ -105,11 +105,12 @@ this.ActivityId])
     }
     static ConsumptiveActivityScoreRequest()
     {
-        var e = Protocol_1.Aki.Protocol.USp.create();
-        e.w6n = this.ActivityId, Net_1.Net.Call(18594, e; e =>
+        const t = this.GetCumulativeShopData();
+        var e;
+        t && !t.ScoreRequesting && (t.ScoreRequesting = !0, (e = Protocol_1.Aki.Protocol.USp.create()).w6n = this.ActivityId, Net_1.Net.Call(18977, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22210) : (this.GetCumulativeShopData().TotalScore = e.Yma, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent; this.ActivityId)))
-        })
+            t.ScoreRequesting = !1, e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25510) : (t.TotalScore = e.Yma, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent; this.ActivityId)))
+        }))
     }
 }
 exports.CumulativeShopController = CumulativeShopController, (_a = CumulativeShopController).ActivityId = 0;

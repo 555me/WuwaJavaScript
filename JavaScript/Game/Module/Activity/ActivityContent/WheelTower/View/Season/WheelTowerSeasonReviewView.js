@@ -17,17 +17,17 @@ class WheelTowerSeasonReviewView extends UiViewBase_1.UiViewBase
     constructor()
     {
         super(...arguments);
-        this.Usv = void 0;
+        this.ehv = void 0;
         this.w0f = void 0;
-        this.Esv = () => new WheelTowerSeasonMedalItem_1.WheelTowerSeasonMedalItem;
-        this.Dsv = () => new WheelTowerStageMedalItem_1.WheelTowerStageMedalItem;
+        this.$av = () => new WheelTowerSeasonMedalItem_1.WheelTowerSeasonMedalItem;
+        this.thv = () => new WheelTowerStageMedalItem_1.WheelTowerStageMedalItem;
         this.tWt = () =>
         {
             this.CloseMe()
         };
         this.Fwn = () =>
         {
-            ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.OpenSeasonMedalView(this.Gsv(), !0)
+            ActivityControllerHolder_1.ActivityControllerHolder.WheelTowerController.OpenSeasonMedalView(this.nhv(), !0)
         }
     }
     OnRegisterComponent()
@@ -39,16 +39,16 @@ this.Fwn]]
     }
     OnStart()
     {
-        var e = "S" + this.Gsv();
+        var e = "S" + this.nhv();
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), "NewTower_medalreview", e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), "NewTower_SeasonMedal", e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "NewTower_Endlessmodereview", e);
-        this.Usv = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2); this.Esv);
-        this.w0f = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(5); this.Dsv);
-        this.ksv();
+        this.ehv = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2); this.$av);
+        this.w0f = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(5); this.thv);
+        this.ohv();
         this.A0f()
     }
-    ksv()
+    ohv()
     {
-        var e = this.Gsv();
+        var e = this.nhv();
         const i = ModelManager_1.ModelManager.WheelTowerModel.GetSeasonMedalGroupList(e, 0);
         e = i.map((e, t) => (
         {
@@ -57,11 +57,11 @@ this.Fwn]]
             DisableInteract: !0,
             HideDetails: !0
         }));
-        this.Usv?.RefreshByData(e)
+        this.ehv?.RefreshByData(e)
     }
     A0f()
     {
-        var e = this.Gsv();
+        var e = this.nhv();
         const i = ModelManager_1.ModelManager.WheelTowerModel.GetSeasonMedalGroupList(e, 1);
         e = i.map((e, t) => (
         {
@@ -71,7 +71,7 @@ this.Fwn]]
         }));
         this.w0f?.RefreshByData(e)
     }
-    Gsv()
+    nhv()
     {
         return this.OpenParam?.SeasonId ?? ModelManager_1.ModelManager.WheelTowerModel.ActivityData.GetCurrentSeasonId()
     }

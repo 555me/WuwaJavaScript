@@ -15,9 +15,9 @@ class LevelConditionCheckPlayerStateRestriction extends LevelGeneralBase_1.Level
     {
         if (!e) return !1;
         var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        if (!t) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelCondition", 36, "[CheckPlayerStateRestriction]无法获取当前角色"), !1;
+        if (!t) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelCondition", 37, "[CheckPlayerStateRestriction]无法获取当前角色"), !1;
         var a = t.Entity.GetComponent(222);
-        if (!a) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelCondition", 36, "[CheckPlayerStateRestriction]无法获取当前角色BaseTagComponent组件"), !1;
+        if (!a) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelCondition", 37, "[CheckPlayerStateRestriction]无法获取当前角色BaseTagComponent组件"), !1;
         t = PlayerStateRestrictionById_1.configPlayerStateRestrictionById.GetConfig(e.RestrictionId);
         if (t)
         {

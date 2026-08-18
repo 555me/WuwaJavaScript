@@ -107,7 +107,7 @@ this.$Q1]]
         this.Roc = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(9); this.PRc);
         this.tFe = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(16); this.uyi);
         this.Pe = this.OpenParam;
-        this.Pe ? (e = this.GetHorizontalLayout(10); i = this.GetHorizontalLayout(11); this.gCc = e.GetPadding(); this.CCc = i.GetPadding(), e.RootUIComp.SetUIActive(!1), i.RootUIComp.SetUIActive(!1); this.GetItem(12).SetUIActive(!1); this.avc = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(this.Pe.TeamRoleIdList[0]), await this.FQc.PreLoadLevelSequence(this.avc), await this.RefreshAsync()) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 43, "Data为空")
+        this.Pe ? (e = this.GetHorizontalLayout(10); i = this.GetHorizontalLayout(11); this.gCc = e.GetPadding(); this.CCc = i.GetPadding(), e.RootUIComp.SetUIActive(!1), i.RootUIComp.SetUIActive(!1); this.GetItem(12).SetUIActive(!1); this.avc = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(this.Pe.TeamRoleIdList[0]), await this.FQc.PreLoadLevelSequence(this.avc), await this.RefreshAsync()) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 44, "Data为空")
     }
     OnHandleLoadScene()
     {
@@ -129,7 +129,7 @@ this.$Q1]]
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFirstShare; this.tv1)
     }
-    static axv(e, i)
+    static aJv(e, i)
     {
         return !(i <= 0) && (e <= 0 || i < e)
     }
@@ -175,7 +175,7 @@ this.$Q1]]
         }
         catch (e)
         {
-            e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("UiCore", 43, "打开分享界面异常", e, ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 43, "打开分享界面异常", ["error", e])
+            e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("UiCore", 44, "打开分享界面异常", e, ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 44, "打开分享界面异常", ["error", e])
         }
         finally
         {
@@ -228,7 +228,7 @@ this.$Q1]]
         }
         else this.GetVerticalLayout(9).RootUIComp.SetUIActive(!1);
         await this.tFe.RefreshByDataAsync(i.TeamRoleIdList);
-        r = BabelTowerSettlementView.axv(i.OldLevelRank, i.NewLevelRank) || BabelTowerSettlementView.axv(i.OldTotalRank, i.NewTotalRank);
+        r = BabelTowerSettlementView.aJv(i.OldLevelRank, i.NewLevelRank) || BabelTowerSettlementView.aJv(i.OldTotalRank, i.NewTotalRank);
         this.GetItem(22)?.SetUIActive(r)
     }
     iv1()

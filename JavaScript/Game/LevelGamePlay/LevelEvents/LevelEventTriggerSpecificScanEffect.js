@@ -20,7 +20,7 @@ class LevelEventTriggerSpecificScanEffect extends LevelGeneralBase_1.LevelEventB
     ExecuteNew(e, r, o)
     {
         if (e)
-            if (this.iQ1 = this.yjd(e.ScanEffect), void 0 === this.iQ1) Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 31, "获取ChargeSlash扫描特效的触发位置失败");
+            if (this.iQ1 = this.yjd(e.ScanEffect), void 0 === this.iQ1) Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 32, "获取ChargeSlash扫描特效的触发位置失败");
             else
             {
                 var t = new UE.TransformDouble;
@@ -41,7 +41,7 @@ class LevelEventTriggerSpecificScanEffect extends LevelGeneralBase_1.LevelEventB
         e = e.TriggerPosEntityId;
         o = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(e);
         if (o) return r = Vector_1.Vector.Create(), (o = o.Transform?.Pos) && r.FromConfigVector(o), r;
-        Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 31, "获取ChargeSlash扫描特效的触发位置实体数据失败", ["pbDataId", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 32, "获取ChargeSlash扫描特效的触发位置实体数据失败", ["pbDataId", e])
     }
 }
 exports.LevelEventTriggerSpecificScanEffect = LevelEventTriggerSpecificScanEffect;

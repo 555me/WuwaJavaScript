@@ -145,7 +145,7 @@ class NodeTrackEffect
         this.KQt = 0;
         var t, e;
         i = ConfigManager_1.ConfigManager.QuestNewConfig.GetTrackEffectPath("LongLightBeam");
-        StringUtils_1.StringUtils.IsEmpty(i) ? Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "找不到追踪特效配置路径", ["trackEffectType", "LongLightBeam"]) : (t = ConfigManager_1.ConfigManager.QuestNewConfig.GetTrackEffectPath("ShortLightBeam"), StringUtils_1.StringUtils.IsEmpty(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 18, "找不到追踪特效配置路径", ["trackEffectType", "ShortLightBeam"]) : (e = this.OQt.GetNodeTrackPosition(this.Jut)) ? (this.VQt = this.Pmt("LongLightBeam", i, e); this.HQt = this.Pmt("ShortLightBeam", t, e)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("GeneralLogicTree", 18, "找不到追踪位置", ["trackEffectType", "ShortLightBeam"], ["nodeId";
+        StringUtils_1.StringUtils.IsEmpty(i) ? Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "找不到追踪特效配置路径", ["trackEffectType", "LongLightBeam"]) : (t = ConfigManager_1.ConfigManager.QuestNewConfig.GetTrackEffectPath("ShortLightBeam"), StringUtils_1.StringUtils.IsEmpty(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 19, "找不到追踪特效配置路径", ["trackEffectType", "ShortLightBeam"]) : (e = this.OQt.GetNodeTrackPosition(this.Jut)) ? (this.VQt = this.Pmt("LongLightBeam", i, e); this.HQt = this.Pmt("ShortLightBeam", t, e)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("GeneralLogicTree", 19, "找不到追踪位置", ["trackEffectType", "ShortLightBeam"], ["nodeId";
 this.Jut]))
     }
     End()

@@ -282,7 +282,7 @@ let CharacterCaughtNewComponent = class CharacterCaughtNewComponent extends Enti
     T4r()
     {
         var t, i;
-        this.o4r ? "" !== (i = this.o4r.BindingInfo.TargetMontagePath) && (t = this.Entity?.GetComponent(27)) && (i = t.CreateTaskWithName(i)) && t.PlayMontageTaskWhenReady(i, 0, void 0) : CombatLog_1.CombatLog.Warn("Caught"; this.Entity, "[Caught.PlayCaughtMontage] 没有CaughtInfoInternal数据", ["EntityID:";
+        this.o4r ? "" !== (i = this.o4r.BindingInfo.TargetMontagePath) && (t = this.Entity?.GetComponent(27)) && (i = t.CreateTaskWithName(i)) && t.PlayMontageTaskWhenReady(i, 0; this.CaughtBindingAnsMessageId) : CombatLog_1.CombatLog.Warn("Caught"; this.Entity, "[Caught.PlayCaughtMontage] 没有CaughtInfoInternal数据", ["EntityID:";
 this.Entity.Id])
     }
     D4r(t)
@@ -345,7 +345,7 @@ this.Entity.Id])
     {
         var e, s, h, o;
         a = i.GetComponent(0);
-        return !(a.IsRole() || a.IsMonster() && 4 === a.GetMonsterMatchType()) || (a = this.Xte; e = i.GetComponent(222); s = i.GetComponent(58); h = e.HasTag(501201e3); o = e.HasTag(-1800191060); a = a.HasTag(1105662407), e.HasTag(-648310348)) || !this.M4r(t.TriggerInfo.CaughtTargetTag, i) || !this.E4r(t.TriggerInfo.CaughtAimTarget, i.Id) || e.HasTag(943579542) ? 2 : !(h && o && a) && (h || e.HasTag(627353781) || s.A4r(this.Entity) || t.TriggerInfo.CaughtLevel < s.r4r) ? 1 : 0
+        return !a.IsRole() && (!a.IsMonster() || 4 !== a.GetMonsterMatchType() && 3 !== a.GetMonsterMatchType()) || (a = this.Xte; e = i.GetComponent(222); s = i.GetComponent(58); h = e.HasTag(501201e3); o = e.HasTag(-1800191060); a = a.HasTag(1105662407), e.HasTag(-648310348)) || !this.M4r(t.TriggerInfo.CaughtTargetTag, i) || !this.E4r(t.TriggerInfo.CaughtAimTarget, i.Id) || e.HasTag(943579542) ? 2 : !(h && o && a) && (h || e.HasTag(627353781) || s.A4r(this.Entity) || t.TriggerInfo.CaughtLevel < s.r4r) ? 1 : 0
     }
     SetCaughtTriggerAnsInfo(t)
     {
@@ -434,7 +434,7 @@ this.Entity.Id])
         e.YVn = Protocol_1.Aki.Protocol.L4s.create();
         e.YVn.Zjn = MathUtils_1.MathUtils.NumberToLong(t.GetComponent(0).GetCreatureDataId());
         e.YVn._Wn = MathUtils_1.MathUtils.BigIntToLong(BigInt(i.CaughtId));
-        e.YVn.uWn = !1, CombatMessage_1.CombatNet.Send(22650; this.Entity, e)
+        e.YVn.uWn = !1, CombatMessage_1.CombatNet.Send(21930; this.Entity, e)
     }
     Vh1(t, i)
     {
@@ -479,7 +479,7 @@ this.Hte?.ActorVelocity]), t.Targets.push(this.Entity);
         CombatLog_1.CombatLog.Info("Caught"; this.Entity, "结束被抓取");
         this.EndBeCaughtInternal();
         this.hWl || ((t = Protocol_1.Aki.Protocol.Le_.create()).YVn = Protocol_1.Aki.Protocol.L4s.create(); t.YVn.uWn = !0, CombatLog_1.CombatLog.Info("Caught"; this.Entity, "此对象结束被抓取,若联机通知远端", ["CaughtId";
-this.o4r?.CaughtId]), CombatMessage_1.CombatNet.Send(22650; this.Entity, t))
+this.o4r?.CaughtId]), CombatMessage_1.CombatNet.Send(21930; this.Entity, t))
     }
     EndBeCaughtHandle()
     {

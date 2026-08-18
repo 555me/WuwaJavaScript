@@ -38,13 +38,13 @@ class UiCameraStructure
     }
     Activate()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCamera", 58, "激活相机结构", ["Name";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCamera", 59, "激活相机结构", ["Name";
 this.constructor.name]);
         this.OnActivate()
     }
     Deactivate()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCamera", 58, "休眠相机结构", ["Name";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCamera", 59, "休眠相机结构", ["Name";
 this.constructor.name]);
         this.OnDeactivate()
     }
@@ -54,12 +54,12 @@ this.constructor.name]);
     {}
     OnSpawnStructureActor()
     {
-        Log_1.Log.CheckError() && Log_1.Log.Error("UiCamera", 58, "没有创建StructureActor", ["Name";
+        Log_1.Log.CheckError() && Log_1.Log.Error("UiCamera", 59, "没有创建StructureActor", ["Name";
 this.constructor.name])
     }
     OnSetSpringArmComponent()
     {
-        Log_1.Log.CheckError() && Log_1.Log.Error("UiCamera", 58, "没有实现OnSetSpringArmComponent", ["Name";
+        Log_1.Log.CheckError() && Log_1.Log.Error("UiCamera", 59, "没有实现OnSetSpringArmComponent", ["Name";
 this.constructor.name])
     }
     GetSpringArmComponent()

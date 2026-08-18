@@ -181,7 +181,7 @@ this.MBi]]
         var t = CommonParamById_1.configCommonParamById.GetIntConfig("LogUploadTimeInterval");
         e = TimeUtil_1.TimeUtil.GetServerTime();
         let i = void 0;
-        return void 0 === (i = Net_1.Net.IsServerConnected() ? LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.LastTimeUploadStamp) : LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.LastTimeUploadStamp)) || e - i > t || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Log", 37, "[LogUpload] 上传时间不合法", ["LastTimeStamp", i], ["CurrentTimeStamp", e]), !1)
+        return void 0 === (i = Net_1.Net.IsServerConnected() ? LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.LastTimeUploadStamp) : LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.LastTimeUploadStamp)) || e - i > t || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Log", 38, "[LogUpload] 上传时间不合法", ["LastTimeStamp", i], ["CurrentTimeStamp", e]), !1)
     }
     IBi()
     {
@@ -201,7 +201,7 @@ this.MBi]]
         var t = 5 === this.pBi;
         e = (this.SBi = t ? 2 : 3, TimeUtil_1.TimeUtil.GetServerTime());
         i = Net_1.Net.IsServerConnected();
-        t && (i ? LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.LastTimeUploadStamp, e) : LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.LastTimeUploadStamp, e)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Log", 37, "[LogUpload] 上传结束", ["IsLogin", i], ["Success", t], ["TimeStamp", e])
+        t && (i ? LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.LastTimeUploadStamp, e) : LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.LastTimeUploadStamp, e)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Log", 38, "[LogUpload] 上传结束", ["IsLogin", i], ["Success", t], ["TimeStamp", e])
     }
 }
 exports.LogUploadView = LogUploadView;

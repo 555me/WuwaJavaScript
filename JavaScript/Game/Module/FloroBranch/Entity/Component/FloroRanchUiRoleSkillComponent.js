@@ -27,7 +27,7 @@ let FloroRanchUiRoleSkillComponent = class FloroRanchUiRoleSkillComponent extend
     }
     GetUiItem()
     {
-        return this.hqu || Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "FloroRanchUiRoleSkillComponent GetUiItem 实体不存在", ["entityId";
+        return this.hqu || Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "FloroRanchUiRoleSkillComponent GetUiItem 实体不存在", ["entityId";
 this.OwnerEntity.EntityId]);
         this.hqu
     }

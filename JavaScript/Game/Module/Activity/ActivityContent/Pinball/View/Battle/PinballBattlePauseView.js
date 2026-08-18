@@ -51,7 +51,7 @@ class PinballBattlePauseView extends UiViewBase_1.UiViewBase
                 LevelType: e.Type,
                 Score: t.Score,
                 StarInfo: t.StarInfo
-            }; this.RQC?.Show(); this.PlayOrReplaySequence("Switch"); this.lqe?.SetTitleLocalText("Pinaball_inside_LevelInformation")) : Log_1.Log.CheckError() && Log_1.Log.Error("Pinball", 87, "找不到关卡配置", ["LevelId";
+            }; this.RQC?.Show(); this.PlayOrReplaySequence("Switch"); this.lqe?.SetTitleLocalText("Pinaball_inside_LevelInformation")) : Log_1.Log.CheckError() && Log_1.Log.Error("Pinball", 88, "找不到关卡配置", ["LevelId";
 this.OpenParam.LevelId])
         };
         this.yxu = () =>

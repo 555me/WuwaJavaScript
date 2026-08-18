@@ -97,7 +97,7 @@ class PowerModel extends ModelBase_1.ModelBase
     {
         if (e)
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("PowerModule", 27, "当前体力数据", ["data", e]);
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("PowerModule", 28, "当前体力数据", ["data", e]);
             for (const r of e) this.RefreshPowerInfos(r)
         }
     }
@@ -119,7 +119,7 @@ class PowerModel extends ModelBase_1.ModelBase
     Eoo(e)
     {
         e = ModelManager_1.ModelManager.ShopModel.GetShopItemList(e);
-        return e && 0 !== e.length ? (e.sort((e, r) => e.Id - r.Id), e) : (Log_1.Log.CheckError() && Log_1.Log.Error("PowerModule", 49, "体力系统获取商店数据失败"), [])
+        return e && 0 !== e.length ? (e.sort((e, r) => e.Id - r.Id), e) : (Log_1.Log.CheckError() && Log_1.Log.Error("PowerModule", 50, "体力系统获取商店数据失败"), [])
     }
     IsPowerEnough(e)
     {

@@ -60,7 +60,7 @@ class PhantomArenaRewardView extends UiViewBase_1.UiViewBase
         };
         this.g6e = () =>
         {
-            this.LYm ? PhantomArenaController_1.PhantomArenaController.TaskRewardRequest(this.LYm.s5n) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 71, "特殊奖励不存在")
+            this.LYm ? PhantomArenaController_1.PhantomArenaController.TaskRewardRequest(this.LYm.s5n) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 72, "特殊奖励不存在")
         };
         this.AMo = () =>
         {

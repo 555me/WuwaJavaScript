@@ -391,11 +391,11 @@ this.u9e]), SceneInteractionManager_1.SceneInteractionManager.Get().DestroyScene
         n && (i = n.场景交互物) && ObjectUtils_1.ObjectUtils.SoftObjectPathIsValid(i) ? (this.ResetAllCachedTime(); this.imn = t; this.u9e = SceneInteractionManager_1.SceneInteractionManager.Get().CreateSceneInteractionLevel(i.AssetPathName?.toString(); this.imn; this.ActorLocation; this.ActorRotation, () =>
         {
             this.SetupSceneInteractionWhenLoadCompleted()
-        }; this.CreatureData.GetVisible(), e; this.CreatureData.GetPbDataId(); this.Rnn), -1 !== this.u9e && void 0 !== (i = this.PBv()) && SceneInteractionManager_1.SceneInteractionManager.Get().SetLevelStreamingPriority(this.u9e, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 17, "生成场景交互物", ["initState", t], ["HandleId";
+        }; this.CreatureData.GetVisible(), e; this.CreatureData.GetPbDataId(); this.Rnn), -1 !== this.u9e && void 0 !== (i = this.Doy()) && SceneInteractionManager_1.SceneInteractionManager.Get().SetLevelStreamingPriority(this.u9e, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 17, "生成场景交互物", ["initState", t], ["HandleId";
 this.u9e], ["ModelId", n.ID], ["ActorLocation";
 this.ActorLocation])) : this.SetIsSceneInteractionLoadCompleted()
     }
-    PBv()
+    Doy()
     {
         if (this.CreatureData.GetEntityConfigType() === Protocol_1.Aki.Protocol.rLs.F6n)
         {
@@ -411,13 +411,13 @@ this.ActorLocation])) : this.SetIsSceneInteractionLoadCompleted()
     {
         if (-1 !== this.u9e)
         {
-            this.omn = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 18, "场景交互物加载完成", ["HandleId";
+            this.omn = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 19, "场景交互物加载完成", ["HandleId";
 this.u9e], ["ModelId";
 this.CreatureDataInternal.GetModelConfig().ID], ["PbDataId";
 this.CreatureData.GetPbDataId()]), SceneInteractionManager_1.SceneInteractionManager.Get().AttachToActor(this.u9e; this.ActorInternal), SceneInteractionManager_1.SceneInteractionManager.Get().SetCollisionActorsOwner(this.u9e; this.ActorInternal), SceneInteractionManager_1.SceneInteractionManager.Get().AttachChildActor(this.u9e);
             var t;
             e = this.CreatureData.GetEntityConfigType();
-            i = (e !== Protocol_1.Aki.Protocol.rLs.lTs && e !== Protocol_1.Aki.Protocol.rLs.Proto_Template && (e = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(this.CreatureData.GetPbDataId())) && e.IsScaleEnabled && e.Transform && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 31, "[CHTest]", ["Scale", e.Transform.Scale]), (t = Vector_1.Vector.Create()).Set(e.Transform.Scale?.X ?? 1, e.Transform.Scale?.Y ?? 1, e.Transform.Scale?.Z ?? 1); this.ActorInternal.SetActorScale3D(t.ToUeVectorOld())), SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionAllActorsInLevel(this.u9e));
+            i = (e !== Protocol_1.Aki.Protocol.rLs.lTs && e !== Protocol_1.Aki.Protocol.rLs.Proto_Template && (e = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(this.CreatureData.GetPbDataId())) && e.IsScaleEnabled && e.Transform && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 32, "[CHTest]", ["Scale", e.Transform.Scale]), (t = Vector_1.Vector.Create()).Set(e.Transform.Scale?.X ?? 1, e.Transform.Scale?.Y ?? 1, e.Transform.Scale?.Z ?? 1); this.ActorInternal.SetActorScale3D(t.ToUeVectorOld())), SceneInteractionManager_1.SceneInteractionManager.Get().GetSceneInteractionAllActorsInLevel(this.u9e));
             if (i)
                 for (let t = 0; e = i.Num(); t < e; t++)
                 {

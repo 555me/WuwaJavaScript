@@ -70,13 +70,13 @@ class ChatModel extends ModelBase_1.ModelBase
     {
         this.kEt.clear()
     }
-    AddChatContent(t, e, a, o, i, r, h, n, s, C, m, _, v)
+    AddChatContent(t, e, a, o, i, r, h, n, s, C, _, m, v)
     {
-        e = t.AddChatContent(e, a, o, i, r, h, n, s, C, m, _, v);
+        e = t.AddChatContent(e, a, o, i, r, h, n, s, C, _, m, v);
         let l = 0;
         f = 0;
         t instanceof PrivateChatRoom_1.PrivateChatRoom ? (l = t.GetTargetPlayerId(); f = 1) : t instanceof TeamChatRoom_1.TeamChatRoom ? f = 2 : t instanceof WorldTeamChatRoom_1.WorldChatRoom && (f = 3), a !== ModelManager_1.ModelManager.PlayerInfoModel.GetId() && this.SetChatRoomRedDot(t, !0);
-        r === Protocol_1.Aki.Protocol.GFs.Proto_None && this.AddChatRowData(a, o, i, !1, f, n, l, C, m);
+        r === Protocol_1.Aki.Protocol.GFs.Proto_None && this.AddChatRowData(a, o, i, !1, f, n, l, C, _);
         this.YEt(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAddChatContent, t, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshChatRedDot)
     }
     YEt()
@@ -126,7 +126,8 @@ class ChatModel extends ModelBase_1.ModelBase
     }
     JEt(t, e, a, o, i, r, h, n, s)
     {
-        t = new ChatRowData_1.ChatRowData(this.HEt++, t, e, a, o, i, r, h, n, s);
+        var C = ModelManager_1.ModelManager.OnlineModel?.GetCurrentTeamListById(t)?.PlayerNumber;
+        t = new ChatRowData_1.ChatRowData(this.HEt++, t, e, a, o, i, r, h, n, s, C);
         this.VEt.push(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPushChatRowData, t)
     }
     ClearChatRowData()

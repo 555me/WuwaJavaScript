@@ -58,9 +58,9 @@ class LinkageRewardActivityData extends ActivityData_1.ActivityBaseData
     }
     GetExDataFinishShowState()
     {
-        return this.nj0()
+        return this.Kj0()
     }
-    nj0()
+    Kj0()
     {
         if (this.Jkp.size <= 0) return !1;
         for (const t of this.Jkp.values())

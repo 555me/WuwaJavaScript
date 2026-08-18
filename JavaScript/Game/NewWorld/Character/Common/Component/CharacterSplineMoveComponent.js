@@ -63,7 +63,7 @@ let CharacterSplineMoveComponent = CharacterSplineMoveComponent_1 = class Charac
             var s = t.GetComponent(122);
             if (s?.Active)
             {
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 50, "[CharacterSplineMoveComp] 轨道模式继承", ["LastEntity", t.Id], ["CurEntity";
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 51, "[CharacterSplineMoveComp] 轨道模式继承", ["LastEntity", t.Id], ["CurEntity";
 this.Entity.Id]);
                 this.InheritThisFrame = !0;
                 for (const e of s.SplineStack)
@@ -143,13 +143,13 @@ this.Entity.Id]);
         o = (this.TmpQuat1.RotateVector(this.SplineDirection; this.TmpVector1); this.TmpVector1.HeadingAngle() * MathUtils_1.MathUtils.RadToDeg);
         n = o + h;
         _ = o + e;
-        t = (this.InAngleRange(t, n, _) || (n = this.ClampAngle(t, n, _); _ = this.LerpAngle(t, n, s); _ = MathUtils_1.MathUtils.WrapAngle(_ - t); this.TmpRotator.Set(0, _, 0); this.ActorComp?.AddActorLocalRotation(this.TmpRotator.ToUeRotator(), "轨道模式修正", !0); this.TmpQuat1.RotateVector(this.isn.ActorVelocityProxy; this.TmpVector1); this.TmpRotator.Quaternion().RotateVector(this.TmpVector1; this.TmpVector); this.TmpQuat.RotateVector(this.TmpVector; this.TmpVector1); this.ActorComp?.MoveComp?.SetForceSpeed(this.TmpVector1); this.DebugMode && (this.TmpQuat1.RotateVector(this.ActorComp.ActorForwardProxy; this.TmpVector1); l = this.TmpVector1.HeadingAngle() * MathUtils_1.MathUtils.RadToDeg, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Test", 50, "[CharSplineMoveComp] 修改Yaw", ["cur", t], ["target", n], ["Spline", o], ["add", _], ["after", l], ["min", h], ["max", e], ["rate", s])); this.LocalOffset.Z < 0 ? a *= 1 - i : r *= 1 - i; this.isn.ActorVelocityProxy.GetSafeNormal(this.TmpVector1), GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.ActorComp; this.TmpVector1));
+        t = (this.InAngleRange(t, n, _) || (n = this.ClampAngle(t, n, _); _ = this.LerpAngle(t, n, s); _ = MathUtils_1.MathUtils.WrapAngle(_ - t); this.TmpRotator.Set(0, _, 0); this.ActorComp?.AddActorLocalRotation(this.TmpRotator.ToUeRotator(), "轨道模式修正", !0); this.TmpQuat1.RotateVector(this.isn.ActorVelocityProxy; this.TmpVector1); this.TmpRotator.Quaternion().RotateVector(this.TmpVector1; this.TmpVector); this.TmpQuat.RotateVector(this.TmpVector; this.TmpVector1); this.ActorComp?.MoveComp?.SetForceSpeed(this.TmpVector1); this.DebugMode && (this.TmpQuat1.RotateVector(this.ActorComp.ActorForwardProxy; this.TmpVector1); l = this.TmpVector1.HeadingAngle() * MathUtils_1.MathUtils.RadToDeg, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Test", 51, "[CharSplineMoveComp] 修改Yaw", ["cur", t], ["target", n], ["Spline", o], ["add", _], ["after", l], ["min", h], ["max", e], ["rate", s])); this.LocalOffset.Z < 0 ? a *= 1 - i : r *= 1 - i; this.isn.ActorVelocityProxy.GetSafeNormal(this.TmpVector1), GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.ActorComp; this.TmpVector1));
         n = Math.asin(MathUtils_1.MathUtils.Clamp(t, -1, 1)) * MathUtils_1.MathUtils.RadToDeg;
         o = GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.ActorComp; this.SplineDirection);
         _ = Math.asin(MathUtils_1.MathUtils.Clamp(o, -1, 1)) * MathUtils_1.MathUtils.RadToDeg;
         l = _ + a;
         s = _ + r;
-        this.InAngleRange(n, l, s) || (t = this.ClampAngle(n, l, s); o = this.LerpAngle(n, t, i); l = MathUtils_1.MathUtils.WrapAngle(o - n); s = this.isn.ActorVelocityProxy.Size(); this.TmpRotator.Set(o, 0, 0); this.ActorComp.ActorQuatProxy.Multiply(this.TmpRotator.Quaternion(); this.TmpQuat1); this.TmpQuat1.GetForwardVector(this.TmpVector1); this.TmpVector1.MultiplyEqual(s); this.ActorComp.MoveComp.SetForceSpeed(this.TmpVector1); this.DebugMode && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 50, "[CharSplineMoveComp] 修改Pitch", ["cur", n], ["target", t], ["Spline", _], ["add", l], ["after";
+        this.InAngleRange(n, l, s) || (t = this.ClampAngle(n, l, s); o = this.LerpAngle(n, t, i); l = MathUtils_1.MathUtils.WrapAngle(o - n); s = this.isn.ActorVelocityProxy.Size(); this.TmpRotator.Set(o, 0, 0); this.ActorComp.ActorQuatProxy.Multiply(this.TmpRotator.Quaternion(); this.TmpQuat1); this.TmpQuat1.GetForwardVector(this.TmpVector1); this.TmpVector1.MultiplyEqual(s); this.ActorComp.MoveComp.SetForceSpeed(this.TmpVector1); this.DebugMode && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 51, "[CharSplineMoveComp] 修改Pitch", ["cur", n], ["target", t], ["Spline", _], ["add", l], ["after";
 this.TmpQuat1.Rotator().Pitch], ["min", a], ["max", r], ["rate", i]))
     }
     UpdateCrossSectionParamsAirPassage()
@@ -163,7 +163,7 @@ this.TmpQuat1.Rotator().Pitch], ["min", a], ["max", r], ["rate", i]))
         var t, i;
         s = this.CurrentSplineMoveParamsInternal;
         h = GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.ActorComp; this.SplineDirection);
-        Math.abs(h) > COSINE_45 ? (this.CurShortLen = 0; this.CurLongLen = 0; this.CurMaxWidth = 0; this.CurMaxHeight = 0) : (this.CurShortLen = s.MaxOffsetDist; this.CurLongLen = this.CurShortLen / Math.sqrt(1 - h * h); s = this.LocalOffset.Y; h = this.LocalOffset.Z; t = this.CurShortLen; s = (i = this.CurLongLen) * i - i * i * s * s / (t * t); this.CurMaxWidth = (h = t * t - t * t * h * h / (i * i)) <= 0 ? 0 : Math.sqrt(h); this.CurMaxHeight = s <= 0 ? 0 : Math.sqrt(s); this.DebugMode && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 50, "[CharSplineMoveComp] 椭圆参数", ["a", t], ["b", i], ["MaxX";
+        Math.abs(h) > COSINE_45 ? (this.CurShortLen = 0; this.CurLongLen = 0; this.CurMaxWidth = 0; this.CurMaxHeight = 0) : (this.CurShortLen = s.MaxOffsetDist; this.CurLongLen = this.CurShortLen / Math.sqrt(1 - h * h); s = this.LocalOffset.Y; h = this.LocalOffset.Z; t = this.CurShortLen; s = (i = this.CurLongLen) * i - i * i * s * s / (t * t); this.CurMaxWidth = (h = t * t - t * t * h * h / (i * i)) <= 0 ? 0 : Math.sqrt(h); this.CurMaxHeight = s <= 0 ? 0 : Math.sqrt(s); this.DebugMode && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 51, "[CharSplineMoveComp] 椭圆参数", ["a", t], ["b", i], ["MaxX";
 this.CurMaxWidth], ["MaxY";
 this.CurMaxHeight]); this.DrawDebugInfo()))
     }

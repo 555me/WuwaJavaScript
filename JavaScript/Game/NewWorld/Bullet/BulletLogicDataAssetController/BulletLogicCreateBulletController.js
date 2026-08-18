@@ -57,7 +57,6 @@ class BulletLogicCreateBulletController extends BulletLogicController_1.BulletLo
                 ParentVictimId: t?.Id,
                 ParentTargetId: i.Target?.Id,
                 ParentId: this.Bullet.Id,
-                DtType: i.BulletInitParams.DtType,
                 BattleContext: i.BulletInitParams.BattleContext,
                 ParentIds: void 0
             }, o);

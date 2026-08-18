@@ -40,16 +40,16 @@ class QuickHackController extends ControllerBase_1.ControllerBase
 {
     static OnLeaveLevel()
     {
-        return this.ja0("LeaveLevel"), !0
+        return this.za0("LeaveLevel"), !0
     }
     static OnChangeMode()
     {
-        return this.ja0("ChangeMode"), !0
+        return this.za0("ChangeMode"), !0
     }
     static OpenQuickHack(e, a; t = !0; r = void 0; i = void 0)
     {
         var o = ModelManager_1.ModelManager.QuickHackModel;
-        if (o.IsQuickHacking) Log_1.Log.CheckWarn() && Log_1.Log.Warn("QuickHack", 48, "快速破解重复开启"), i?.();
+        if (o.IsQuickHacking) Log_1.Log.CheckWarn() && Log_1.Log.Warn("QuickHack", 49, "快速破解重复开启"), i?.();
         else
         {
             var n = QuickHackDeviceById_1.configQuickHackDeviceById.GetConfig(e);
@@ -64,7 +64,7 @@ class QuickHackController extends ControllerBase_1.ControllerBase
                         var c = ModelManager_1.ModelManager.CreatureModel.GetEntityById(a);
                         if (c?.Valid)
                         {
-                            o.IsQuickHacking = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart; this.bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkStart; this.ddu), EventSystem_1.EventSystem.AddWithTarget(c, EventDefine_1.EEventName.RemoveEntity; this.Zo0), EventSystem_1.EventSystem.AddWithTarget(c.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.$a0);
+                            o.IsQuickHacking = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportStart; this.bpr), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlotNetworkStart; this.ddu), EventSystem_1.EventSystem.AddWithTarget(c, EventDefine_1.EEventName.RemoveEntity; this.sn0), EventSystem_1.EventSystem.AddWithTarget(c.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.Ja0);
                             o.ConditionHelper = new QuickHackSkillConditionHelper_1.QuickHackSkillConditionHelper;
                             o.DeviceConfig = n;
                             o.CombatMessageId = ModelManager_1.ModelManager.CombatMessageModel.GenMessageId();
@@ -93,7 +93,7 @@ class QuickHackController extends ControllerBase_1.ControllerBase
                             r.push(new QuickHackGameplayCueHighlightManager_1.QuickHackGameplayCueHighlightManager), r.push(new QuickHackTagHighlightManager_1.QuickHackTagHighlightManager), r.push(new QuickHackSceneItemHighlightManager_1.QuickHackSceneItemHighlightManager);
                             for (const v of o.HighlightManagerList = r) v.Init(n);
                             e = this.Srp(n);
-                            l = (UiManager_1.UiManager.OpenView(e, void 0; this.NGC); this.q9p("BattleQuickHackView" === e ? QuickHackDefine_1.battleViewExcludeChildren : QuickHackDefine_1.commonBattleViewExcludeChildren), ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId()));
+                            l = (UiManager_1.UiManager.OpenView(e, void 0; this.NGC); this.V9p("BattleQuickHackView" === e ? QuickHackDefine_1.battleViewExcludeChildren : QuickHackDefine_1.commonBattleViewExcludeChildren), ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId()));
                             t = l?.GetComponent(217);
                             r = t?.TagContainer;
                             if (r && (r.UpdateExactTag(1, -1092371289, 1), r.UpdateExactTag(1, 483118073, 1), r.UpdateExactTag(1, -689911122, 1)), n.FirstPersonCamera)
@@ -107,13 +107,13 @@ class QuickHackController extends ControllerBase_1.ControllerBase
                             o.PostProcessEffectHandle = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, void 0, QuickHackDefine_1.QUICK_HACK_POST_PROCESS_EFFECT_PATH, "QuickHack.OpenQuickHack", new EffectContext_1.EffectContext(a));
                             e = new Protocol_1.Aki.Protocol.Xvp;
                             e.oHn = n.Id;
-                            e.tAs = MathUtils_1.MathUtils.NumberToLong(c.CreatureDataId), CombatMessage_1.CombatNet.Send(28560, l, e, void 0, o.CombatMessageId)
+                            e.tAs = MathUtils_1.MathUtils.NumberToLong(c.CreatureDataId), CombatMessage_1.CombatNet.Send(20498, l, e, void 0, o.CombatMessageId)
                         }
-                        else Log_1.Log.CheckError() && Log_1.Log.Error("QuickHack", 48, "快速破解Owner无效", ["EntityId", a]), i?.()
+                        else Log_1.Log.CheckError() && Log_1.Log.Error("QuickHack", 49, "快速破解Owner无效", ["EntityId", a]), i?.()
                     }
-                    else Log_1.Log.CheckError() && Log_1.Log.Error("QuickHack", 48, "快速破解目标选择类型未知", ["type", n.TargetSelectType]), i?.()
+                    else Log_1.Log.CheckError() && Log_1.Log.Error("QuickHack", 49, "快速破解目标选择类型未知", ["type", n.TargetSelectType]), i?.()
                 }
-                else Log_1.Log.CheckError() && Log_1.Log.Error("QuickHack", 48, "快速破解Ram资源类型未知", ["type", n.RamResourceType]), i?.()
+                else Log_1.Log.CheckError() && Log_1.Log.Error("QuickHack", 49, "快速破解Ram资源类型未知", ["type", n.RamResourceType]), i?.()
             }
             else i?.()
         }
@@ -128,7 +128,7 @@ class QuickHackController extends ControllerBase_1.ControllerBase
             {
                 var t = e.OwnerEntityId;
                 t = (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportStart; this.bpr), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotNetworkStart; this.ddu), ModelManager_1.ModelManager.CreatureModel.GetEntityById(t));
-                t = (t && (EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.RemoveEntity; this.Zo0); t = t.Entity) && EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.$a0); this.Srp(a));
+                t = (t && (EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.RemoveEntity; this.sn0); t = t.Entity) && EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.Ja0); this.Srp(a));
                 t = (UiManager_1.UiManager.IsViewOpen(t) && UiManager_1.UiManager.CloseView(t), ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId()));
                 r = t?.GetComponent(217);
                 i = r?.TagContainer;
@@ -148,10 +148,10 @@ class QuickHackController extends ControllerBase_1.ControllerBase
                 r = new Protocol_1.Aki.Protocol.aap;
                 r._ap = a.Id;
                 r.uap = e.UsedSkillIdList ?? [];
-                r.Yvp = i ? MathUtils_1.MathUtils.BigIntToLong(i) : 0, CombatMessage_1.CombatNet.Send(26327, t, r), e.PostProcessEffectHandle && EffectSystem_1.EffectSystem.IsValid(e.PostProcessEffectHandle) && EffectSystem_1.EffectSystem.StopEffectById(e.PostProcessEffectHandle, "QuickHack.CloseQuickHack", !1), e.OnCloseQuickHack?.(), e.ClearQuickHack();
-                this.q9p(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnQuickHackClose)
+                r.Yvp = i ? MathUtils_1.MathUtils.BigIntToLong(i) : 0, CombatMessage_1.CombatNet.Send(18127, t, r), e.PostProcessEffectHandle && EffectSystem_1.EffectSystem.IsValid(e.PostProcessEffectHandle) && EffectSystem_1.EffectSystem.StopEffectById(e.PostProcessEffectHandle, "QuickHack.CloseQuickHack", !1), e.OnCloseQuickHack?.(), e.ClearQuickHack();
+                this.V9p(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnQuickHackClose)
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("QuickHack", 48, "快速破解结束异常")
+            else Log_1.Log.CheckError() && Log_1.Log.Error("QuickHack", 49, "快速破解结束异常")
         }
     }
     static UpdateLockTarget(e)
@@ -232,7 +232,7 @@ class QuickHackController extends ControllerBase_1.ControllerBase
     static SelectSkill(e; a = !0)
     {
         var t = ModelManager_1.ModelManager.QuickHackModel;
-        t.IsInteractFinish || e && e.GetConfig().Id === t.CurrentSelectSkill?.GetConfig().Id || void 0 === e && void 0 === t.CurrentSelectSkill || (t.CurrentSelectSkill?.UnRegisterOnCheckSkillCanUse(this.Lc0), (t.CurrentSelectSkill = e)?.RegisterOnCheckSkillCanUse(this.Lc0); this.Lc0(), a && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnQuickHackSelectSkillChange))
+        t.IsInteractFinish || e && e.GetConfig().Id === t.CurrentSelectSkill?.GetConfig().Id || void 0 === e && void 0 === t.CurrentSelectSkill || (t.CurrentSelectSkill?.UnRegisterOnCheckSkillCanUse(this.xc0), (t.CurrentSelectSkill = e)?.RegisterOnCheckSkillCanUse(this.xc0); this.xc0(), a && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnQuickHackSelectSkillChange))
     }
     static CheckRamEnoughUseAnySkill()
     {
@@ -299,19 +299,19 @@ class QuickHackController extends ControllerBase_1.ControllerBase
                     var g = C.Entity.GetComponent(372);
                     if (g && t.CheckTargetExtraConditions(C))
                     {
-                        this.Uu0(C.Id, _), g.StartHack(_);
+                        this.Ou0(C.Id, _), g.StartHack(_);
                         g = g.GetUploadTime();
                         if (f.StartMark(C, g, M, k), e++, 0 < v && e >= v) break
                     }
                 }
         }
-        else if (0 === l) this._D0(r, t, s, n);
+        else if (0 === l) this.jD0(r, t, s, n);
         else if (2 === l)
         {
             s = i.TargetBuffIds;
             if (0 < s.length && o && t.CheckTargetExtraConditions(r))
             {
-                this.Uu0(e, _);
+                this.Ou0(e, _);
                 var u = r.CreatureDataId;
                 for (const h of s) o.AddBuff(h,
                 {
@@ -323,7 +323,7 @@ class QuickHackController extends ControllerBase_1.ControllerBase
         }
         return this.zyp(i.ExtraEffectList), void 0 === a.UsedSkillIdList && (a.UsedSkillIdList = []), a.UsedSkillIdList.push(i.Id), a.RamManager.ChangeRam(-i.RamCost), t.ReduceUsageCount(), !0
     }
-    static _D0(a, t, r, i)
+    static jD0(a, t, r, i)
     {
         var o = t.GetConfig();
         n = o.TargetBuffIds;
@@ -345,7 +345,7 @@ class QuickHackController extends ControllerBase_1.ControllerBase
                     var g = u.Entity.GetComponent(227);
                     if (g)
                     {
-                        this.Uu0(u.Id, _);
+                        this.Ou0(u.Id, _);
                         for (const d of n) g.AddBuff(d,
                         {
                             InstigatorId: M,
@@ -357,7 +357,7 @@ class QuickHackController extends ControllerBase_1.ControllerBase
                 }
         }
     }
-    static Uu0(e, a)
+    static Ou0(e, a)
     {
         let t = ModelManager_1.ModelManager.QuickHackModel.TargetBeenUsedSkillRecordMap;
         r = (t || (t = new Map; ModelManager_1.ModelManager.QuickHackModel.TargetBeenUsedSkillRecordMap = t), t.get(e));
@@ -443,12 +443,12 @@ class QuickHackController extends ControllerBase_1.ControllerBase
             var r = ModelManager_1.ModelManager.QuickHackModel;
             if (r.IsCameraControlling) this.CloseQuickHack();
             this.ChangeCameraByPbDataId(t);
-            this.q9p();
+            this.V9p();
             else
             {
                 r.IsCameraControlling = !0;
                 this.CloseQuickHack();
-                this.q9p();
+                this.V9p();
                 var i = [];
                 o = e.Entities;
                 n = o.length;
@@ -475,7 +475,7 @@ class QuickHackController extends ControllerBase_1.ControllerBase
     {
         var e, a;
         t = ModelManager_1.ModelManager.QuickHackModel;
-        t.IsCameraControlling && ((a = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(217)) && (a.RemoveTag(325597543), a.TagContainer?.UpdateExactTag(1, -689911122, -1)), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera?.LogicComponent?.RestoreCameraFromAdjust(void 0, void 0, !1); a = t.CurrentCameraControlIndex; e = t.CameraControlPbDataIdList, 0 <= a && e && (e = e[a], (a = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e))?.Valid) && a.Entity.GetComponent(1)?.EnableByKey(9), UiManager_1.UiManager.CloseView("QuickHackCameraControlView"), t.ClearCameraControl(); this.q9p(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnQuickHackCameraControlClose))
+        t.IsCameraControlling && ((a = ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(217)) && (a.RemoveTag(325597543), a.TagContainer?.UpdateExactTag(1, -689911122, -1)), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera?.LogicComponent?.RestoreCameraFromAdjust(void 0, void 0, !1); a = t.CurrentCameraControlIndex; e = t.CameraControlPbDataIdList, 0 <= a && e && (e = e[a], (a = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e))?.Valid) && a.Entity.GetComponent(1)?.EnableByKey(9), UiManager_1.UiManager.CloseView("QuickHackCameraControlView"), t.ClearCameraControl(); this.V9p(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnQuickHackCameraControlClose))
     }
     static ChangeCameraByCurrentPbDataId()
     {
@@ -493,9 +493,9 @@ class QuickHackController extends ControllerBase_1.ControllerBase
     static ChangeCameraByPbDataId(e)
     {
         var a = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
-        a?.Valid && (a = a.Entity.GetComponent(372)) && (a = a.GetHackCameraParams()) && this.b6p(e, a)
+        a?.Valid && (a = a.Entity.GetComponent(372)) && (a = a.GetHackCameraParams()) && this.x6p(e, a)
     }
-    static b6p(t, r)
+    static x6p(t, r)
     {
         if (r.CameraConfig && r.Entities)
         {
@@ -514,7 +514,7 @@ class QuickHackController extends ControllerBase_1.ControllerBase
                 l.push(s);
                 s === t && (a = e)
             }
-            a < 0 && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("QuickHack", 48, "骇入相机时，触发实体不在相机列表内"); a = 0, l.unshift(t));
+            a < 0 && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("QuickHack", 49, "骇入相机时，触发实体不在相机列表内"); a = 0, l.unshift(t));
             i.CurrentCameraControlIndex = a;
             i.CameraControlPbDataIdList = l;
             n = r.CameraConfig;
@@ -543,21 +543,21 @@ class QuickHackController extends ControllerBase_1.ControllerBase
         n = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(a);
         n?.Valid && (i = n.Entity.GetComponent(1)) && (r = Vector_1.Vector.Create(i.ActorLocationProxy); i = Rotator_1.Rotator.Create(i.ActorRotationProxy); o = t.RelativePos, r.X += o.X ?? 0, r.Y += o.Y ?? 0, r.Z += o.Z ?? 0; o = t.RotateConfig, (t = ModelManager_1.ModelManager.QuickHackModel).CameraControlDefaultPitch = i.Pitch; t.CameraControlDefaultYaw = i.Yaw; t.CameraControlPitchMin = o.PitchLimitMin; t.CameraControlPitchMax = o.PitchLimitMax; t.CameraControlYawMin = o.YawLimitMin; t.CameraControlYawMax = o.YawLimitMax, (t = new SceneCameraDisplayComponent_1.SceneFixInputData).Set(o.PitchLimitMin, o.PitchLimitMax, o.YawLimitMin, o.YawLimitMax, o.PitchRotateSpeed, o.YawRotateSpeed), ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.PlayerComponent.EnterFixSceneSubCamera(r, i, ModelManager_1.ModelManager.QuickHackModel.CameraControlDefaultFov, 0, 0, 1, void 0, 0, 0, 0, 0, !1, void 0, !0, t), 0 < e && e !== a && (o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e))?.Valid && o.Entity.GetComponent(1)?.EnableByKey(9), n.Valid) && n.Entity.GetComponent(1)?.DisableByKey(9)
     }
-    static q9p(e = void 0)
+    static V9p(e = void 0)
     {
         var a = ModelManager_1.ModelManager.QuickHackModel;
         a.IsCameraControlling || a.IsQuickHacking ? ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(13, e ?? QuickHackDefine_1.commonBattleViewExcludeChildren) : ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(13)
     }
-    static ja0(e)
+    static za0(e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("QuickHack", 48, "关闭所有快速破解", ["reason", e]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("QuickHack", 49, "关闭所有快速破解", ["reason", e]);
         this.InteractFinish();
         this.CloseQuickHack();
         this.CloseQuickHackCameraControl()
     }
 }
 exports.QuickHackController = QuickHackController, (_a = QuickHackController).f6C = Stats_1.Stat.Create("QuickHackUpdateTarget");
-QuickHackController.Lc0 = () =>
+QuickHackController.xc0 = () =>
 {
     var e;
     a = ModelManager_1.ModelManager.QuickHackModel.TargetSelector;
@@ -565,7 +565,7 @@ QuickHackController.Lc0 = () =>
 };
 QuickHackController.NGC = (e, a) =>
 {
-    e ? (e = ModelManager_1.ModelManager.QuickHackModel).DeviceConfig && 0 < e.DurationLimitTotalTime && (e.DurationLimitStartTime = Time_1.Time.PlayerTime; e.DurationLimitTimer = TimerSystem_1.GameplayTimerSystem.Forever(_a.jGC, 100)) : (Log_1.Log.CheckError() && Log_1.Log.Error("QuickHack", 48, "快速破解界面打开失败"), _a.CloseQuickHack())
+    e ? (e = ModelManager_1.ModelManager.QuickHackModel).DeviceConfig && 0 < e.DurationLimitTotalTime && (e.DurationLimitStartTime = Time_1.Time.PlayerTime; e.DurationLimitTimer = TimerSystem_1.GameplayTimerSystem.Forever(_a.jGC, 100)) : (Log_1.Log.CheckError() && Log_1.Log.Error("QuickHack", 49, "快速破解界面打开失败"), _a.CloseQuickHack())
 };
 QuickHackController.jGC = () =>
 {
@@ -573,19 +573,20 @@ QuickHackController.jGC = () =>
     a = Time_1.Time.PlayerTime - e.DurationLimitStartTime;
     e.DurationLimitRemainTime = e.DurationLimitTotalTime - a, e.DurationLimitRemainTime <= 0 && (e.DurationLimitRemainTime = 0, e.DurationLimitTimer?.Remove(); e.DurationLimitTimer = void 0, _a.InteractFinish()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnQuickHackDurationLimitChange, e.DurationLimitRemainTime, e.DurationLimitTotalTime)
 };
-QuickHackController.Zo0 = (e, a) =>
+QuickHackController.sn0 = (e, a) =>
 {
-    _a.ja0("RemoveEntity")
-}, QuickHackController.$a0 = () =>
+    _a.za0("RemoveEntity")
+};
+QuickHackController.Ja0 = () =>
 {
-    _a.ja0("OwnerDead")
+    _a.za0("OwnerDead")
 };
 QuickHackController.bpr = () =>
 {
-    _a.ja0("TeleportStart")
+    _a.za0("TeleportStart")
 };
 QuickHackController.ddu = e =>
 {
-    "LevelA" !== e.PlotLevel && "LevelB" !== e.PlotLevel && "LevelC" !== e.PlotLevel || _a.ja0("PlotNetworkStart")
+    "LevelA" !== e.PlotLevel && "LevelB" !== e.PlotLevel && "LevelC" !== e.PlotLevel || _a.za0("PlotNetworkStart")
 };
 //# sourceMappingURL=QuickHackController.js.map

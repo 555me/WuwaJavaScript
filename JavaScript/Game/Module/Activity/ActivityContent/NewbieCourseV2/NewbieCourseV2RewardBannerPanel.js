@@ -16,10 +16,10 @@ class NewbieCourseV2RewardBannerPanel extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.LOe = 0;
-        this.pq0 = () =>
+        this.nG0 = () =>
         {
             var e;
-            this.LOe <= 0 || 0 !== (e = ActivityNewbieCourseV2Config_1.activityNewbieCourseV2Config.GetWeaponPreviewIdsForActivity(this.LOe)).length && 0 !== (e = this.vq0(e)).length && (e = {
+            this.LOe <= 0 || 0 !== (e = ActivityNewbieCourseV2Config_1.activityNewbieCourseV2Config.GetWeaponPreviewIdsForActivity(this.LOe)).length && 0 !== (e = this.sG0(e)).length && (e = {
                 WeaponDataList: e,
                 SelectedIndex: 0
             }, UiManager_1.UiManager.OpenView("WeaponPreviewView", e))
@@ -29,7 +29,7 @@ class NewbieCourseV2RewardBannerPanel extends UiPanelBase_1.UiPanelBase
     {
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UISprite], [2, UE.UIText], [3, UE.UIText], [4, UE.UIItem], [5, UE.UIButtonComponent]];
         this.BtnBindInfo = [[5;
-this.pq0]]
+this.nG0]]
     }
     SetActivityId(e)
     {
@@ -41,7 +41,7 @@ this.pq0]]
         i = this.GetButton(5);
         i?.RootUIComp.SetUIActive(e), i?.RootUIComp.SetRaycastTarget(e)
     }
-    vq0(e)
+    sG0(e)
     {
         var i, a;
         r = ConfigManager_1.ConfigManager.WeaponConfig;

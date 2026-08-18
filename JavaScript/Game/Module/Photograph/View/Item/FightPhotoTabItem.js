@@ -15,12 +15,12 @@ class FightPhotoTabItem extends GridProxyAbstract_1.GridProxyAbstract
     constructor()
     {
         super(...arguments);
-        this.RD0 = 1;
+        this.sx0 = 1;
         this.OnToggleClick = e =>
         {};
         this.kqe = () =>
         {
-            this.OnToggleClick(this.RD0)
+            this.OnToggleClick(this.sx0)
         }
     }
     OnRegisterComponent()
@@ -35,7 +35,7 @@ this.kqe]]
     }
     async RefreshAsync(e, t, r)
     {
-        this.RD0 = e;
+        this.sx0 = e;
         var s = ConfigManager_1.ConfigManager.PhotographConfig?.GetFightPhotoTabConfigById(e);
         i = this.GetUiExtendToggleSpriteTransition(1);
         s && (await this.SetExtendToggleSpriteTransitionByStateList(s.Icon, i, checkedStates), await this.SetExtendToggleSpriteTransitionByStateList(s.UnselectedIcon, i, uncheckedStates));

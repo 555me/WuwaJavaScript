@@ -28,6 +28,10 @@ class WheelTowerSettlementBossResultPanel extends UiPanelBase_1.UiPanelBase
     {
         this.rof?.RefreshByData(e, void 0, !0)
     }
+    SetBossScrollEnable(e)
+    {
+        this.rof?.SetVerticalScrollEnable(e)
+    }
 }
 exports.WheelTowerSettlementBossResultPanel = WheelTowerSettlementBossResultPanel;
 //# sourceMappingURL=WheelTowerSettlementBossResultPanel.js.map

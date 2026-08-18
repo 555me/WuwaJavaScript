@@ -78,7 +78,7 @@ class LoadingController extends UiControllerBase_1.UiControllerBase
     static async GameModeOpenLoading(e)
     {
         var a;
-        NormalLoadingViewGlobalData_1.NormalLoadingViewGlobalData.FirstProgressPromise ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 8, "Loading界面正在打开中") : (a = ModelManager_1.ModelManager.LoadingModel.GetIsLoginToWorld(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Loading", 8, "打开Loading界面", ["从登录界面进入大世界", a]), a && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 63, "预备请求Loading配置"), UiLoginSceneManager_1.UiLoginSceneManager.Destroy(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 63, "请求Loading配置"), await this.RequestLoadingConfigAsync(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Loading", 63, "结束请求Loading配置"), LoadingController.OpenLoadingView(void 0, e)), await NormalLoadingViewGlobalData_1.NormalLoadingViewGlobalData.FirstProgressPromise.Promise, BlackScreenController_1.BlackScreenController.RemoveBlackScreen("None", "LeaveScene")
+        NormalLoadingViewGlobalData_1.NormalLoadingViewGlobalData.FirstProgressPromise ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 8, "Loading界面正在打开中") : (a = ModelManager_1.ModelManager.LoadingModel.GetIsLoginToWorld(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Loading", 8, "打开Loading界面", ["从登录界面进入大世界", a]), a && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 64, "预备请求Loading配置"), UiLoginSceneManager_1.UiLoginSceneManager.Destroy(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 64, "请求Loading配置"), await this.RequestLoadingConfigAsync(), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Loading", 64, "结束请求Loading配置"), LoadingController.OpenLoadingView(void 0, e)), await NormalLoadingViewGlobalData_1.NormalLoadingViewGlobalData.FirstProgressPromise.Promise, BlackScreenController_1.BlackScreenController.RemoveBlackScreen("None", "LeaveScene")
     }
     static async GameModeCloseLoading()
     {
@@ -151,8 +151,8 @@ class LoadingController extends UiControllerBase_1.UiControllerBase
     static async RequestLoadingConfigAsync()
     {
         var e = new Protocol_1.Aki.Protocol.oqc;
-        e = await Net_1.Net.CallAsync(22400, e, 3e3);
-        return e ? (ModelManager_1.ModelManager.LoadingModel?.SetLoadingConfig(e.sqc), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Loading", 63, "RequestLoadingConfigAsync无有效返回"), !1)
+        e = await Net_1.Net.CallAsync(23899, e, 3e3);
+        return e ? (ModelManager_1.ModelManager.LoadingModel?.SetLoadingConfig(e.sqc), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Loading", 64, "RequestLoadingConfigAsync无有效返回"), !1)
     }
 }
 exports.LoadingController = LoadingController, (_a = LoadingController).Svi = e =>

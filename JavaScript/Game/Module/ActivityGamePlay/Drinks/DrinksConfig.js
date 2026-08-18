@@ -32,7 +32,7 @@ class DrinksConfig extends ConfigBase_1.ConfigBase
     {
         var i = DrinksDrinkBaseById_1.configDrinksDrinkBaseById.GetConfig(r);
         if (void 0 !== i) return i;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 77, "DrinksDrinkBase表无效id", ["id", r])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 78, "DrinksDrinkBase表无效id", ["id", r])
     }
     GetAllDrinkBase()
     {
@@ -43,7 +43,7 @@ class DrinksConfig extends ConfigBase_1.ConfigBase
     {
         var i = DrinksBatchingById_1.configDrinksBatchingById.GetConfig(r);
         if (void 0 !== i) return i;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 77, "DrinksBatching表无效id", ["id", r])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 78, "DrinksBatching表无效id", ["id", r])
     }
     GetAllBatching()
     {
@@ -54,7 +54,7 @@ class DrinksConfig extends ConfigBase_1.ConfigBase
     {
         var i = DrinksOrnamentById_1.configDrinksOrnamentById.GetConfig(r);
         if (void 0 !== i) return i;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 77, "DrinksOrnament表无效id", ["id", r])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 78, "DrinksOrnament表无效id", ["id", r])
     }
     GetAllOrnament()
     {
@@ -65,64 +65,64 @@ class DrinksConfig extends ConfigBase_1.ConfigBase
     {
         var i = DrinksRequireListById_1.configDrinksRequireListById.GetConfig(r);
         if (void 0 !== i) return i;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 77, "DrinksRequireList表无效id", ["id", r])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 78, "DrinksRequireList表无效id", ["id", r])
     }
     GetRoleLikeDrink(r)
     {
         var i = DrinksRoleLikeDrinkById_1.configDrinksRoleLikeDrinkById.GetConfig(r);
         if (void 0 !== i) return i;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 77, "DrinksRoleLikeDrink表无效id", ["id", r])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 78, "DrinksRoleLikeDrink表无效id", ["id", r])
     }
     GetFlavorRange(r)
     {
         var i = DrinksFlavorRangeById_1.configDrinksFlavorRangeById.GetConfig(r);
         if (void 0 !== i) return i;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 77, "DrinksFlavorRange表无效id", ["id", r])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 78, "DrinksFlavorRange表无效id", ["id", r])
     }
     GetFlavorRangeGroup(r)
     {
         var i = DrinksFlavorRangeByGroupId_1.configDrinksFlavorRangeByGroupId.GetConfigList(r);
-        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 77, "DrinksFlavorRange表无效Group", ["Group", r]), []) : i
+        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 78, "DrinksFlavorRange表无效Group", ["Group", r]), []) : i
     }
     GetFlavorType(r)
     {
         var i = DrinksFlavorTypeById_1.configDrinksFlavorTypeById.GetConfig(r);
         if (void 0 !== i) return i;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 77, "DrinksFlavorType表无效id", ["id", r])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 78, "DrinksFlavorType表无效id", ["id", r])
     }
     GetDrinkMix(r)
     {
         var i = DrinksDrinkMixById_1.configDrinksDrinkMixById.GetConfig(r);
         if (void 0 !== i) return i;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 77, "DrinksDrinkMix表无效id", ["id", r])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 78, "DrinksDrinkMix表无效id", ["id", r])
     }
     GetAllMix()
     {
         var r = DrinksDrinkMixAll_1.configDrinksDrinkMixAll.GetConfigList();
-        return void 0 === r ? (Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 77, "DrinksDrinkMix表无效"), []) : r
+        return void 0 === r ? (Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 78, "DrinksDrinkMix表无效"), []) : r
     }
     GetRequireListByRole(r)
     {
         var i = DrinksRequireListByRoleId_1.configDrinksRequireListByRoleId.GetConfigList(r);
-        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 77, "DrinksRequireList表无效role", ["role", r]), []) : i
+        return void 0 === i ? (Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 78, "DrinksRequireList表无效role", ["role", r]), []) : i
     }
     GetStepConfig(r)
     {
         var i = DrinksStepConfigById_1.configDrinksStepConfigById.GetConfig(r);
         if (void 0 !== i) return i;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 77, "DrinksStepConfig表无效role", ["step", r])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 78, "DrinksStepConfig表无效role", ["step", r])
     }
     GetInviteConfig(r)
     {
         var i = DrinksRoleInviteById_1.configDrinksRoleInviteById.GetConfig(r);
         if (void 0 !== i) return i;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 77, "DrinksRoleInvite表无效id", ["configId", r])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 78, "DrinksRoleInvite表无效id", ["configId", r])
     }
     GetInviteConfigByRole(r)
     {
         for (const i of this.GetAllInvite())
             if (i.RoleId === r) return i;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 77, "DrinksRoleInvite表无效roleId", ["roleId", r])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 78, "DrinksRoleInvite表无效roleId", ["roleId", r])
     }
     GetAllInvite()
     {
@@ -133,13 +133,13 @@ class DrinksConfig extends ConfigBase_1.ConfigBase
     {
         var i = DrinksDialogById_1.configDrinksDialogById.GetConfig(r);
         if (void 0 !== i) return i;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 77, "DrinksDialog表无效id", ["id", r])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 78, "DrinksDialog表无效id", ["id", r])
     }
     GetParam(r)
     {
         var i = DrinksParamById_1.configDrinksParamById.GetConfig(r);
         if (void 0 !== i) return i;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 77, "DrinksParam表无效id", ["id", r])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Drinks", 78, "DrinksParam表无效id", ["id", r])
     }
     GetFlavorMax()
     {

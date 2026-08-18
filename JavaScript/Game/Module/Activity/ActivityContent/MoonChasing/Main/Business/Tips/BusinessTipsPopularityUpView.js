@@ -57,7 +57,7 @@ this.Mke]]
     async OnBeforeStartAsync()
     {
         var i, t;
-        this.efa = this.OpenParam, void 0 === this.efa ? Log_1.Log.CheckError() && Log_1.Log.Error("MoonChasing", 58, "BusinessTipsPopularityUpView无效输入") : (this.Qpa(); this.b1a = this.GetSprite(8); this.w1a = this.GetSprite(7); this.B1a = this.GetText(6); this.Delegate = (0, puerts_1.toManualReleaseDelegate)(this.OAn); i = ModelManager_1.ModelManager.MoonChasingBusinessModel.GetPopularityConfigByValue(this.efa.CurrentPopularity); t = ModelManager_1.ModelManager.MoonChasingBusinessModel.GetPopularityConfigByValue(this.efa.LastPopularity); this.PopularityValue = t.PopularityValue; this.P1a = i.Id - t.Id + 1, await Promise.all([this.ooa(1 < this.P1a);
+        this.efa = this.OpenParam, void 0 === this.efa ? Log_1.Log.CheckError() && Log_1.Log.Error("MoonChasing", 59, "BusinessTipsPopularityUpView无效输入") : (this.Qpa(); this.b1a = this.GetSprite(8); this.w1a = this.GetSprite(7); this.B1a = this.GetText(6); this.Delegate = (0, puerts_1.toManualReleaseDelegate)(this.OAn); i = ModelManager_1.ModelManager.MoonChasingBusinessModel.GetPopularityConfigByValue(this.efa.CurrentPopularity); t = ModelManager_1.ModelManager.MoonChasingBusinessModel.GetPopularityConfigByValue(this.efa.LastPopularity); this.PopularityValue = t.PopularityValue; this.P1a = i.Id - t.Id + 1, await Promise.all([this.ooa(1 < this.P1a);
 this.noa(1 < this.P1a)]); this.soa(); this.aoa(1 < this.P1a); this.XNi(); this.hoa(); this.GetButton(4)?.RootUIComp.SetUIActive(!1))
     }
     OnAfterPlayStartSequence()

@@ -13,15 +13,15 @@ class CyberPunkEntranceItem extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.NTt = void 0;
-        this.wKp = void 0;
-        this.vtv = [];
-        this.ytv = new Map;
+        this.DKp = void 0;
+        this.hiv = [];
+        this.liv = new Map;
         this.RS = !1;
         this.yUe = !1;
         this.Mne = 0;
         this.nqe = () =>
         {
-            this.RS ? this.wKp?.() : this.NTt?.()
+            this.RS ? this.DKp?.() : this.NTt?.()
         }
     }
     OnRegisterComponent()
@@ -32,9 +32,9 @@ this.nqe]]
     }
     OnBeforeDestroy()
     {
-        for (const t of this.vtv) RedDotController_1.RedDotController.UnBindGivenUi(t; this.GetItem(5));
-        this.vtv.length = 0;
-        this.ytv.clear()
+        for (const t of this.hiv) RedDotController_1.RedDotController.UnBindGivenUi(t; this.GetItem(5));
+        this.hiv.length = 0;
+        this.liv.clear()
     }
     SetOnClick(t)
     {
@@ -42,7 +42,7 @@ this.nqe]]
     }
     SetOnLockClick(t)
     {
-        this.wKp = t
+        this.DKp = t
     }
     SetConfig(t)
     {
@@ -56,7 +56,7 @@ this.nqe]]
     {
         this.RS = t;
         this.GetItem(1)?.SetUIActive(t);
-        this.bKp()
+        this.xKp()
     }
     SetNumText(i)
     {
@@ -81,7 +81,7 @@ this.nqe]]
     SetFinished(t)
     {
         this.yUe = t;
-        this.bKp()
+        this.xKp()
     }
     Refresh(t, i)
     {
@@ -90,23 +90,23 @@ this.nqe]]
     }
     BindRedDot(i)
     {
-        this.vtv.includes(i) || (this.vtv.push(i); this.ytv.set(i, !1), RedDotController_1.RedDotController.BindRedDot(i; this.GetItem(5); t =>
+        this.hiv.includes(i) || (this.hiv.push(i); this.liv.set(i, !1), RedDotController_1.RedDotController.BindRedDot(i; this.GetItem(5); t =>
         {
-            this.ytv.set(i, t);
-            this.Stv()
+            this.liv.set(i, t);
+            this._iv()
         }))
     }
-    Stv()
+    _iv()
     {
         let t = !1;
-        for (const i of this.ytv.values())
+        for (const i of this.liv.values())
             if (i)
             {
                 t = !0;
                 break
             } this.GetItem(5)?.SetUIActive(t)
     }
-    bKp()
+    xKp()
     {
         this.RS ? (this.GetItem(1)?.SetUIActive(!0); this.GetItem(2)?.SetUIActive(!1); this.GetItem(3)?.SetUIActive(!1)) : this.yUe ? (this.GetItem(1)?.SetUIActive(!1); this.GetItem(2)?.SetUIActive(!0); this.GetItem(3)?.SetUIActive(!0)) : (this.GetItem(1)?.SetUIActive(!1); this.GetItem(2)?.SetUIActive(!0); this.GetItem(3)?.SetUIActive(!1))
     }

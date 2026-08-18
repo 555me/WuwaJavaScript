@@ -25,7 +25,7 @@ class RolePhantomAttributeItem extends UiPanelBase_1.UiPanelBase
     ShowTemp(t)
     {
         var e = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(t.Id);
-        e ? (this.GetText(0).ShowTextNew(e.Name); this.SetTextureByPath(e.Icon; this.GetTexture(2)); this.GetText(1).SetText(ModelManager_1.ModelManager.AttributeModel.GetFormatAttributeValueString(t.Id, t.Value))) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "属性表中找不到对应的属性ID配置数据")
+        e ? (this.GetText(0).ShowTextNew(e.Name); this.SetTextureByPath(e.Icon; this.GetTexture(2)); this.GetText(1).SetText(ModelManager_1.ModelManager.AttributeModel.GetFormatAttributeValueString(t.Id, t.Value))) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 59, "属性表中找不到对应的属性ID配置数据")
     }
 }
 exports.RolePhantomAttributeItem = RolePhantomAttributeItem;

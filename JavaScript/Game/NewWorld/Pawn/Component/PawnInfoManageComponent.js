@@ -119,7 +119,7 @@ let PawnInfoManageComponent = class PawnInfoManageComponent extends EntityCompon
     {
         var t;
         return this.lan = this.Ovr.GetPbEntityInitData();
-        this.lan ? (t = this.Ovr.GetBaseInfo(); this.he = PublicUtil_1.PublicUtil.GetConfigTextByKey(t.TidName), (t = (0, IComponent_1.getComponent)(this.lan.ComponentsData, "FightInteractComponent")) ? (this._an = t.LockRange; this.$of = t.LockControl ?? void 0) : (this._an = -1; this.$of = void 0), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 28, "[清理CDT_EntityConfig]该实体没有对应的Pb表信息", ["CreatureDataId";
+        this.lan ? (t = this.Ovr.GetBaseInfo(); this.he = PublicUtil_1.PublicUtil.GetConfigTextByKey(t.TidName), (t = (0, IComponent_1.getComponent)(this.lan.ComponentsData, "FightInteractComponent")) ? (this._an = t.LockRange; this.$of = t.LockControl ?? void 0) : (this._an = -1; this.$of = void 0), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 29, "[清理CDT_EntityConfig]该实体没有对应的Pb表信息", ["CreatureDataId";
 this.Ovr.GetCreatureDataId()], ["TidName";
 this.Ovr.GetBaseInfo()?.TidName], ["PbDataId";
 this.Ovr.GetPbDataId()]), !1)

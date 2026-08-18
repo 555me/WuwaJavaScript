@@ -113,7 +113,7 @@ class RoleFavorData extends RoleModuleDataBase_1.RoleModuleDataBase
     }
     GetClientFavorTabType(e)
     {
-        return e === Protocol_1.Aki.Protocol.l6s.m8n ? 0 : e === Protocol_1.Aki.Protocol.l6s.Proto_Story ? 2 : e === Protocol_1.Aki.Protocol.l6s.Proto_Goods ? 4 : void 0
+        return e === Protocol_1.Aki.Protocol.l6s.m8n ? 0 : e === Protocol_1.Aki.Protocol.l6s.Proto_Story ? 2 : e === Protocol_1.Aki.Protocol.l6s.J1v ? 4 : void 0
     }
     IsExistCanUnlockFavorItem()
     {

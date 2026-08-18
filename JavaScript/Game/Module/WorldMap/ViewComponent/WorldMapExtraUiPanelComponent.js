@@ -25,9 +25,9 @@ class WorldMapExtraUiPanelComponent extends MapComponent_1.MapComponent
         this.OnExtraUiViewOpened = void 0;
         this.OnExtraUiViewClosed = void 0;
         this.raf = void 0;
-        this.JI0 = void 0;
-        this.ZI0 = !0;
-        this.JTv = () =>
+        this.nT0 = void 0;
+        this.sT0 = !0;
+        this.RGv = () =>
         {
             this.RefreshDragAndScaleParam()
         };
@@ -44,15 +44,15 @@ class WorldMapExtraUiPanelComponent extends MapComponent_1.MapComponent
     {
         var e = this.Parent;
         if (void 0 !== e) return e;
-        this.LogError(63, "[地图系统]->二级界面组件没有附加到容器下！")
+        this.LogError(64, "[地图系统]->二级界面组件没有附加到容器下！")
     }
     OnAdd()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapAfterChangeMap; this.JTv)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapAfterChangeMap; this.RGv)
     }
     OnRemove()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapAfterChangeMap; this.JTv);
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapAfterChangeMap; this.RGv);
         this.CloseAllUi()
     }
     async OpenUi(e, t, i)
@@ -60,38 +60,38 @@ class WorldMapExtraUiPanelComponent extends MapComponent_1.MapComponent
         var a = this.iaf.Peek();
         if (a)
         {
-            if (a.PanelName === e) return this.LogInfo(87, "外部二级界面无需打开，直接处理逻辑", ["panelName", e]), void a.OnHandleShowParam?.(i);
+            if (a.PanelName === e) return this.LogInfo(88, "外部二级界面无需打开，直接处理逻辑", ["panelName", e]), void a.OnHandleShowParam?.(i);
             a.Hide()
         }
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 87, "打开地图外部二级界面", ["panelName", e]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 88, "打开地图外部二级界面", ["panelName", e]);
         a = WorldMapExtraUiPanelComponent.WdC[e];
         e = new a[0](e, this);
         e.SetOpenParam(i);
         this.iaf.Push(e);
-        this.Ez0();
+        this.uJ0();
         i = e.GetStartSequenceInfo();
-        i && (this.Iz0(), await UiSequenceOncePlayPanel_1.UiSequenceOncePlayPanel.PlayAsync(i.ResourceId, t, i.SequenceType)), await e.CreateThenShowByResourceIdAsync(a[1], t);
+        i && (this.cJ0(), await UiSequenceOncePlayPanel_1.UiSequenceOncePlayPanel.PlayAsync(i.ResourceId, t, i.SequenceType)), await e.CreateThenShowByResourceIdAsync(a[1], t);
         this.naf(e)
     }
     CloseUi(e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 87, "关闭地图外部二级界面", ["panelName", e.PanelName], ["ComponentId", e.ComponentId]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 88, "关闭地图外部二级界面", ["panelName", e.PanelName], ["ComponentId", e.ComponentId]);
         var t = this.iaf.Peek();
-        t ? (t === e ? (this.iaf.Pop(); this.ZTv(), e.Destroy()) : this.iaf.Delete(e) && (this.ZTv(), e.Destroy()); this.saf(e); this.iaf.Peek()?.Show()) : this.LogError(87, "关闭地图外部二级界面失败，栈中没有元素", ["panelName", e.PanelName], ["ComponentId", e.ComponentId])
+        t ? (t === e ? (this.iaf.Pop(); this.LGv(), e.Destroy()) : this.iaf.Delete(e) && (this.LGv(), e.Destroy()); this.saf(e); this.iaf.Peek()?.Show()) : this.LogError(88, "关闭地图外部二级界面失败，栈中没有元素", ["panelName", e.PanelName], ["ComponentId", e.ComponentId])
     }
     CloseAllUi()
     {
         for (; !this.iaf.Empty;) this.CloseUi(this.iaf.Peek())
     }
-    Ez0()
+    uJ0()
     {
-        this.Mxv();
-        this.eT0(!0);
+        this.VZv();
+        this.aT0(!0);
         this.Y1g();
         this.RefreshDragAndScaleParam();
-        this.Exv()
+        this.HZv()
     }
-    ZTv()
+    LGv()
     {
         this.RefreshExtraMark()
     }
@@ -100,28 +100,28 @@ class WorldMapExtraUiPanelComponent extends MapComponent_1.MapComponent
         this.OnExtraUiViewOpened?.(e);
         this.tOt(!0);
         this.RefreshExtraMark();
-        this.iT0(!0);
-        this.Swv(e), ModelManager_1.ModelManager.WorldMapModel.WorldExtraUiCount++, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWorldMapExtraUiOpen, e.PanelName)
+        this.lT0(!0);
+        this.qNv(e), ModelManager_1.ModelManager.WorldMapModel.WorldExtraUiCount++, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWorldMapExtraUiOpen, e.PanelName)
     }
     saf(e)
     {
         this.OnExtraUiViewClosed?.();
         this.tOt(!1);
         this.RefreshDragAndScaleParam();
-        this.eT0(!1);
+        this.aT0(!1);
         this.Y1g();
-        this.iT0(!1);
-        this.Exv();
-        this.Mxv();
-        this.Mwv(e), ModelManager_1.ModelManager.WorldMapModel.WorldExtraUiCount--, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWorldMapExtraUiClose, e.PanelName)
+        this.lT0(!1);
+        this.HZv();
+        this.VZv();
+        this.ONv(e), ModelManager_1.ModelManager.WorldMapModel.WorldExtraUiCount--, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWorldMapExtraUiClose, e.PanelName)
     }
-    Swv(e)
+    qNv(e)
     {
         var t = e.GetBackgroundMusicAudioEvent();
         i = e.GetRootActor();
         t && i && UiAudioModel_1.UiAudioModel.SetLoopAudioEventShow(e.ComponentId, i, t)
     }
-    Mwv(e)
+    ONv(e)
     {
         var t = e.GetBackgroundMusicAudioEvent();
         i = e.GetRootActor();
@@ -234,20 +234,20 @@ class WorldMapExtraUiPanelComponent extends MapComponent_1.MapComponent
     {
         this.WorldMapUiComponent?.InitSelfPlayerMark()
     }
-    eT0(e)
+    aT0(e)
     {
         var t = this.WorldMapUiComponent?.Map?.MapTileMgr;
         if (t)
         {
-            e && 1 === this.iaf.Size && (this.JI0 = t.OpenFogSet);
+            e && 1 === this.iaf.Size && (this.nT0 = t.OpenFogSet);
             var i = this.iaf.Peek()?.GetUnlockFogs();
-            if (i && this.JI0)
+            if (i && this.nT0)
             {
                 var a = new Set;
-                for (const r of this.JI0) i.includes(r) && a.add(r);
+                for (const r of this.nT0) i.includes(r) && a.add(r);
                 t.OpenFogSet = a
             }
-            else t.OpenFogSet = this.JI0;
+            else t.OpenFogSet = this.nT0;
             t.UpdateOpenArea()
         }
     }
@@ -274,26 +274,26 @@ class WorldMapExtraUiPanelComponent extends MapComponent_1.MapComponent
             for (const r of e) ModelManager_1.ModelManager.MapModel?.AddExtraUiMarkId(2, r);
         this.WorldMapUiComponent?.UpdateMarkItems(!0)
     }
-    Iz0()
+    cJ0()
     {
         this.iaf.Peek()?.GetExtraMarkTypes() && ModelManager_1.ModelManager.MapModel?.InitExtraUiMarkType(2);
         var e = this.iaf.Peek()?.GetExtraMarkIds();
         e && ModelManager_1.ModelManager.MapModel?.InitExtraUiMarkId(2);
         this.WorldMapUiComponent?.UpdateMarkItems()
     }
-    iT0(e)
+    lT0(e)
     {
-        e && 1 === this.iaf.Size && (this.ZI0 = ModelManager_1.ModelManager.WorldMapModel.IsCanAutoPilotTrack);
+        e && 1 === this.iaf.Size && (this.sT0 = ModelManager_1.ModelManager.WorldMapModel.IsCanAutoPilotTrack);
         e = this.iaf.Peek();
-        ModelManager_1.ModelManager.WorldMapModel.IsCanAutoPilotTrack = e ? e.GetIsCanAutoPilotTrack() : this.ZI0
+        ModelManager_1.ModelManager.WorldMapModel.IsCanAutoPilotTrack = e ? e.GetIsCanAutoPilotTrack() : this.sT0
     }
-    Exv()
+    HZv()
     {
         var e = this.iaf.Peek();
         ModelManager_1.ModelManager.WorldMapModel.IsMapRangeVisible = e?.GetIsMapRangeVisible() ?? !0;
         this.WorldMapUiComponent?.Map?.MapRangePanel?.CheckExploreMarkRangeInfo()
     }
-    Mxv()
+    VZv()
     {
         var e = this.iaf.Peek();
         ModelManager_1.ModelManager.WorldMapModel.IsMultiMapVisible = e?.GetIsMultiMapVisible() ?? !0;

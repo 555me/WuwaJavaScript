@@ -28,7 +28,6 @@ LogReportDefine_1 = require("../LogReport/LogReportDefine");
 ActivityCache_1 = require("./ActivityCache");
 ActivityCommonDefine_1 = require("./ActivityCommonDefine");
 ActivityMowingController_1 = require("./ActivityContent/Mowing/ActivityMowingController");
-ActivityNewbieCourseV2Data_1 = require("./ActivityContent/NewbieCourseV2/ActivityNewbieCourseV2Data");
 ActivityController_1 = require("./ActivityController");
 ActivityDefine_1 = require("./ActivityDefine");
 ActivityManager_1 = require("./ActivityManager");
@@ -47,7 +46,7 @@ class ActivityModel extends ModelBase_1.ModelBase
         this.G5e = "";
         this.N5e = "";
         this.O5e = "";
-        this.VJp = "";
+        this.WJp = "";
         this.KPd = ActivityCommonDefine_1.ACTIVITY_FILTER_ALL_ID;
         this.vdm = !1;
         this.OnLanguageChange = () =>
@@ -56,7 +55,7 @@ class ActivityModel extends ModelBase_1.ModelBase
             this.G5e = "";
             this.N5e = "";
             this.O5e = "";
-            this.VJp = "";
+            this.WJp = "";
             this.Lma()
         };
         this.W4e = new Map;
@@ -106,7 +105,7 @@ class ActivityModel extends ModelBase_1.ModelBase
     Lma()
     {
         var t;
-        StringUtils_1.StringUtils.IsEmpty(this.q5e) && (this.q5e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityForeverTip")), StringUtils_1.StringUtils.IsEmpty(this.G5e) && (t = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("ActiveClose"); this.G5e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t)), StringUtils_1.StringUtils.IsEmpty(this.N5e) && (this.N5e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityClosePanelTime")), StringUtils_1.StringUtils.IsEmpty(this.O5e) && (this.O5e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime")), StringUtils_1.StringUtils.IsEmpty(this.VJp) && (this.VJp = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime_Reward_Text"))
+        StringUtils_1.StringUtils.IsEmpty(this.q5e) && (this.q5e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityForeverTip")), StringUtils_1.StringUtils.IsEmpty(this.G5e) && (t = ConfigManager_1.ConfigManager.TextConfig.GetTextContentIdById("ActiveClose"); this.G5e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t)), StringUtils_1.StringUtils.IsEmpty(this.N5e) && (this.N5e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityClosePanelTime")), StringUtils_1.StringUtils.IsEmpty(this.O5e) && (this.O5e = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime")), StringUtils_1.StringUtils.IsEmpty(this.WJp) && (this.WJp = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityRemainingTime_Reward_Text"))
     }
     OnReceiveMessageData(t)
     {
@@ -121,9 +120,9 @@ class ActivityModel extends ModelBase_1.ModelBase
             }
             catch (t)
             {
-                this.OpenActivityErrorConfirmBox(e.s5n, e.h5n), t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Activity", 37, "[Activity]Phrase执行异常", t, ["id", e.s5n], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "[Activity]Phrase执行异常", ["id", e.s5n])
+                this.OpenActivityErrorConfirmBox(e.s5n, e.h5n), t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Activity", 38, "[Activity]Phrase执行异常", t, ["id", e.s5n], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 38, "[Activity]Phrase执行异常", ["id", e.s5n])
             }
-            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 27, "尚未实现活动", ["type", e.h5n])
+            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 28, "尚未实现活动", ["type", e.h5n])
         });
         const e = new Map;
         t.forEach(t =>
@@ -135,7 +134,7 @@ class ActivityModel extends ModelBase_1.ModelBase
         });
         this.V4e.OnReceiveActivityData();
         this.RefreshShowingActivities();
-        this.J4e(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 37, "ActivityRequest 收到活动数据")
+        this.J4e(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 38, "ActivityRequest 收到活动数据")
     }
     OnReceiveActivityRead(t)
     {
@@ -152,9 +151,9 @@ class ActivityModel extends ModelBase_1.ModelBase
             }
             catch (t)
             {
-                this.OpenActivityErrorConfirmBox(e.s5n, e.h5n), t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Activity", 37, "[Activity]Phrase执行异常", t, ["id", e.s5n], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 37, "[Activity]Phrase执行异常", ["id", e.s5n])
+                this.OpenActivityErrorConfirmBox(e.s5n, e.h5n), t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Activity", 38, "[Activity]Phrase执行异常", t, ["id", e.s5n], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 38, "[Activity]Phrase执行异常", ["id", e.s5n])
             }
-            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 27, "尚未实现活动", ["type", e.h5n])
+            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 28, "尚未实现活动", ["type", e.h5n])
         });
         const e = new Map;
         t.forEach(t =>
@@ -179,7 +178,7 @@ class ActivityModel extends ModelBase_1.ModelBase
     {
         var e, i, r;
         n = this.h3e.get(t.s5n);
-        return n || (e = TimeUtil_1.TimeUtil.GetServerTime(); i = Number(MathUtils_1.MathUtils.LongToBigInt(t.wps)); r = Number(MathUtils_1.MathUtils.LongToBigInt(t.Pps)), e <= i && e <= r ? (e = Math.min(r, i); this.z4e(e, t.s5n, !0), void(Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 37, "活动待开启", ["Id", t.s5n], ["ShowTime", i], ["OpenTime", r]))) : (e = Number(MathUtils_1.MathUtils.LongToBigInt(t.xps)); i = Number(MathUtils_1.MathUtils.LongToBigInt(t.Ups)); r = Math.max(e, i); this.z4e(r, t.s5n, !1); n = ActivityController_1.ActivityController.CreateActivityData(t); this.h3e.set(t.s5n, n); this.F4e.push(t.s5n), n))
+        return n || (e = TimeUtil_1.TimeUtil.GetServerTime(); i = Number(MathUtils_1.MathUtils.LongToBigInt(t.wps)); r = Number(MathUtils_1.MathUtils.LongToBigInt(t.Pps)), e <= i && e <= r ? (e = Math.min(r, i); this.z4e(e, t.s5n, !0), void(Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 38, "活动待开启", ["Id", t.s5n], ["ShowTime", i], ["OpenTime", r]))) : (e = Number(MathUtils_1.MathUtils.LongToBigInt(t.xps)); i = Number(MathUtils_1.MathUtils.LongToBigInt(t.Ups)); r = Math.max(e, i); this.z4e(r, t.s5n, !1); n = ActivityController_1.ActivityController.CreateActivityData(t); this.h3e.set(t.s5n, n); this.F4e.push(t.s5n), n))
     }
     z4e(t, e, i)
     {
@@ -191,7 +190,7 @@ class ActivityModel extends ModelBase_1.ModelBase
     }
     Z4e(t)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 37, "ActivityTimeStampCheck 活动开始结束时间检查"), ActivityController_1.ActivityController.RequestActivityData().then();
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 38, "ActivityTimeStampCheck 活动开始结束时间检查"), ActivityController_1.ActivityController.RequestActivityData().then();
         var e = this.j4e.get(t);
         e && (TimerSystem_1.RealTimeTimerSystem.Remove(e); this.j4e.delete(t));
         this.H4e.delete(t)
@@ -200,27 +199,19 @@ class ActivityModel extends ModelBase_1.ModelBase
     {
         return ModelManager_1.ModelManager.FunctionModel.IsOpen(10053)
     }
-    giv()
+    rCy()
     {
-        var t = this.fiv();
-        return !(t <= 0) && this.Civ(t) <= ActivityCommonDefine_1.ACTIVITY_DEFAULT_NEWBIE_TAB_DAYS
+        var t = this.oCy();
+        return !!t && !t.IsAllSignRewardReceived()
     }
-    Civ(t)
+    oCy()
     {
-        t = Math.max(TimeUtil_1.TimeUtil.GetServerTime() - t, 0);
-        return Math.floor(t / TimeUtil_1.TimeUtil.OneDaySeconds) + 1
+        var t = this.GetActivitiesByType(Protocol_1.Aki.Protocol.uks.Proto_Sign);
+        if (t?.length)
+            for (const e of t)
+                if (3 === ConfigManager_1.ConfigManager.ActivitySevenDaySignConfig.GetActivitySignById(e.Id)?.Type && e.CheckIfInOpenTime()) return e
     }
-    fiv()
-    {
-        let t = 0;
-        for (const i of this.GetAllActivityMap().values())
-        {
-            var e;
-            i.Type === Protocol_1.Aki.Protocol.uks.Proto_NewbieCourseV2 && i instanceof ActivityNewbieCourseV2Data_1.ActivityNewbieCourseV2Data && 0 < (e = i.GetProtocolBeginOpenTime()) && (0 === t || e < t) && (t = e)
-        }
-        return t
-    }
-    viv(t, e)
+    irv(t, e)
     {
         for (const i of t)
             if (!i.IsLineType && void 0 !== i.Id && i.Activities?.some(t => t.LocalConfig?.FilterTabType === e)) return i.Id
@@ -229,8 +220,8 @@ class ActivityModel extends ModelBase_1.ModelBase
     {
         if (t?.length)
         {
-            var e = this.giv() ? ActivityCommonDefine_1.ACTIVITY_NEWBIE_FILTER_TAB_TYPE : ActivityCommonDefine_1.ACTIVITY_RECOMMEND_FILTER_TAB_TYPE;
-            e = this.viv(t, e);
+            var e = this.rCy() ? ActivityCommonDefine_1.ACTIVITY_NEWBIE_FILTER_TAB_TYPE : ActivityCommonDefine_1.ACTIVITY_RECOMMEND_FILTER_TAB_TYPE;
+            e = this.irv(t, e);
             if (void 0 !== e) return e;
             for (const i of t)
                 if (!i.IsLineType) return i.Id
@@ -361,7 +352,7 @@ class ActivityModel extends ModelBase_1.ModelBase
         e.i_time_left = Math.round(i);
         e.i_unlock = t.IsUnLock() ? 1 : 0;
         1 === t.TimeType ? e.i_type = 3 : 1 === (i = ConfigManager_1.ConfigManager.ActivityConfig.GetActivityConfig(t.Id))?.FilterTabType ? e.i_type = 1 : 3 === i?.FilterTabType && (e.i_type = 2);
-        0 === e.i_type && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 43, "[活动埋点] 活动类型未定义，埋点记录为0. 活动Id: " + t.Id), LogReportController_1.LogReportController.LogReport(e)
+        0 === e.i_type && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Activity", 44, "[活动埋点] 活动类型未定义，埋点记录为0. 活动Id: " + t.Id), LogReportController_1.LogReportController.LogReport(e)
     }
     SendActivityViewJumpClickLogData(t)
     {
@@ -375,6 +366,18 @@ class ActivityModel extends ModelBase_1.ModelBase
         var e = new LogReportDefine_1.ActivityLockConditionClickLogData;
         e.i_activity_id = t.Id;
         e.i_activity_type = t.Type, LogReportController_1.LogReportController.LogReport(e)
+    }
+    SendActivityFinishSinkLogData(t)
+    {
+        var e = new LogReportDefine_1.ActivityFinishSinkLogData;
+        e.i_activity_id = t.Id, LogReportController_1.LogReportController.LogReport(e)
+    }
+    SendActivityGotoClickLogData(t, e, i)
+    {
+        var r = new LogReportDefine_1.ActivityGotoClickLogData;
+        r.i_activity_id = t;
+        r.i_type = e;
+        r.i_scene = i, LogReportController_1.LogReportController.LogReport(r)
     }
     $4e()
     {
@@ -421,7 +424,7 @@ class ActivityModel extends ModelBase_1.ModelBase
         _ = 0;
         var h = t.LocalConfig;
         c = h ? h.TimeIsDisplay : 0;
-        return h?.OpenType === Protocol_1.Aki.Protocol.OS_.Proto_LimitToPermanent ? (t = t.CheckIfInLimitTime(), (v = i && t) && (1 === c ? (_ = 0; a = this.q5e) : 0 === c && (_ = s; a = this.VJp))) : (h?.OpenType === Protocol_1.Aki.Protocol.OS_.Proto_Permanent || h?.OpenType === Protocol_1.Aki.Protocol.OS_.Proto_TimeLimited && (0 !== n && 0 !== o && (v = !0; _ = r ? n : o; a = r ? this.O5e : this.N5e); 0 === n && 0 !== o && (v = !0; _ = o; a = this.N5e); 0 === n) && 0 === o) && (v = 1 === c; a = this.q5e), v && 0 < _ && (a = this.GetRemainTimeText(_, e ?? a) ?? ""), [v, a, _]
+        return h?.OpenType === Protocol_1.Aki.Protocol.OS_.Proto_LimitToPermanent ? (t = t.CheckIfInLimitTime(), (v = i && t) && (1 === c ? (_ = 0; a = this.q5e) : 0 === c && (_ = s; a = this.WJp))) : (h?.OpenType === Protocol_1.Aki.Protocol.OS_.Proto_Permanent || h?.OpenType === Protocol_1.Aki.Protocol.OS_.Proto_TimeLimited && (0 !== n && 0 !== o && (v = !0; _ = r ? n : o; a = r ? this.O5e : this.N5e); 0 === n && 0 !== o && (v = !0; _ = o; a = this.N5e); 0 === n) && 0 === o) && (v = 1 === c; a = this.q5e), v && 0 < _ && (a = this.GetRemainTimeText(_, e ?? a) ?? ""), [v, a, _]
     }
     GetRemainTimeText(t, e)
     {

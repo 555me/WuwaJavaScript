@@ -20,7 +20,7 @@ class MapAreaOnlyShowItem extends UiPanelBase_1.UiPanelBase
         this.Pe = void 0;
         this.I8l = e =>
         {
-            "Unlock04" === e && 0 !== this.Pe?.NewOpenCount && this.IsUiActiveInHierarchy() && !this.Cxo?.IsPlayingSequence("Unlock04") && (this.Cxo?.PlayLevelSequenceByName("Complete"), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Temp", 69, "SequenceTest3", ["Play Unlock04";
+            "Unlock04" === e && 0 !== this.Pe?.NewOpenCount && this.IsUiActiveInHierarchy() && !this.Cxo?.IsPlayingSequence("Unlock04") && (this.Cxo?.PlayLevelSequenceByName("Complete"), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Temp", 70, "SequenceTest3", ["Play Unlock04";
 this.Xy], ["";
 this.Pe])
         }
@@ -46,7 +46,7 @@ this.Pe])
             t && this.Cxo?.PlayLevelSequenceByName(lockKeys[e])
         }
         e = s.OpenCount + s.NewOpenCount < ExploreProgressDefine_1.AREA_ICON_UNLOCK_COUNT;
-        this.GetSprite(5)?.SetUIActive(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 69; this.constructor.name, ["", s])
+        this.GetSprite(5)?.SetUIActive(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70; this.constructor.name, ["", s])
     }
     OnBeforeDestroy()
     {
@@ -56,7 +56,7 @@ this.Pe])
     StopSequenceToFirst()
     {
         this.Cxo?.StopPlayingSequence();
-        this.Cxo?.PlayLevelSequenceByName("FirstStart"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 69, "SequenceTest3", ["StopSequenceToFirst";
+        this.Cxo?.PlayLevelSequenceByName("FirstStart"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 70, "SequenceTest3", ["StopSequenceToFirst";
 this.Xy], ["";
 this.Pe])
     }

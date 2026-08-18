@@ -21,8 +21,8 @@ class BabelTowerData extends ActivityData_1.ActivityBaseData
     constructor()
     {
         super(...arguments);
-        this.lIv = new Map;
-        this._Iv = 0;
+        this.nkv = new Map;
+        this.skv = 0;
         this.NormalLevelDataMap = new Map;
         this.HardLevelDataMap = new Map;
         this.NormalQuest = new Map;
@@ -31,8 +31,8 @@ class BabelTowerData extends ActivityData_1.ActivityBaseData
         this.DeTermUnlock = new Map;
         this.RoleLockData = new Map;
         this.CurrentItemCount = 0;
-        this.Aav = [];
-        this.Uav = void 0
+        this.olv = [];
+        this.nlv = void 0
     }
     PhraseEx(e)
     {
@@ -241,27 +241,27 @@ this.NormalQuest.size]
     }
     SetRawFriendData(e)
     {
-        this.Aav = e
+        this.olv = e
     }
     GetRawFriendData()
     {
-        return this.Aav
+        return this.olv
     }
     SetRawSelfData(e)
     {
-        this.Uav = e
+        this.nlv = e
     }
     GetRawSelfData()
     {
-        return this.Uav
+        return this.nlv
     }
     GetSelfShowName()
     {
-        return this.Uav?.lnc ?? !0
+        return this.nlv?.lnc ?? !0
     }
     SetSelfShowName(e)
     {
-        this.Uav && (this.Uav.lnc = e)
+        this.nlv && (this.nlv.lnc = e)
     }
     GetAllRankLevelIds()
     {
@@ -271,34 +271,34 @@ this.NormalQuest.size]
     }
     GetLevelPassTime(t)
     {
-        var e = this.Uav;
+        var e = this.nlv;
         return e?.mPc ? e.mPc.find(e => e.e8n === t)?.Y2s ?? 0 : 0
     }
     ClearMyRankData()
     {
-        this.Uav = void 0
+        this.nlv = void 0
     }
     SaveOldRankData(e, t, r)
     {
-        this.lIv.set(e, t);
-        this._Iv = r
+        this.nkv.set(e, t);
+        this.skv = r
     }
     CacheAllOldRanks()
     {
-        for (const e of this.HardLevelDataMap.keys()) this.lIv.set(e; this.CalcMyRankFromRawData(!0, e));
-        this._Iv = this.CalcMyRankFromRawData(!1, -1)
+        for (const e of this.HardLevelDataMap.keys()) this.nkv.set(e; this.CalcMyRankFromRawData(!0, e));
+        this.skv = this.CalcMyRankFromRawData(!1, -1)
     }
     GetOldLevelRank(e)
     {
-        return this.lIv.get(e) ?? -1
+        return this.nkv.get(e) ?? -1
     }
     GetOldTotalRank()
     {
-        return this._Iv
+        return this.skv
     }
     CalcMyRankFromRawData(a, s)
     {
-        if (!this.Uav) return -1;
+        if (!this.nlv) return -1;
         var e = e =>
         {
             var t;
@@ -320,11 +320,11 @@ this.NormalQuest.size]
                 Time: i
             }
         };
-        t = e(this.Uav);
+        t = e(this.nlv);
         if (t.Time <= 0) return -1;
-        var r = this.Uav.W5n;
+        var r = this.nlv.W5n;
         let i = 0;
-        for (const n of this.Aav)
+        for (const n of this.olv)
         {
             var o = e(n);
             if (!(o.Time <= 0))
@@ -337,7 +337,7 @@ this.NormalQuest.size]
     }
     GetSelfHeadId()
     {
-        return ModelManager_1.ModelManager.PersonalModel?.GetHeadPhotoId() ?? this.Uav?.dSs ?? 0
+        return ModelManager_1.ModelManager.PersonalModel?.GetHeadPhotoId() ?? this.nlv?.dSs ?? 0
     }
     GetSelfTitleInfo()
     {
@@ -351,8 +351,8 @@ this.NormalQuest.size]
             }
         }
         return {
-            TitleId: this.Uav?.w8d ?? 0,
-            TitleStarLevel: this.Uav?.L8d ?? 0
+            TitleId: this.nlv?.w8d ?? 0,
+            TitleStarLevel: this.nlv?.L8d ?? 0
         }
     }
 }

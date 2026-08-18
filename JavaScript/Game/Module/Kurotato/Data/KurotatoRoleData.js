@@ -17,8 +17,8 @@ class KurotatoRoleData
         this.dTp = 0;
         this.mTp = 0;
         this.LOe = 0;
-        this.Ls0 = void 0;
-        this.LB0 = void 0;
+        this.xs0 = void 0;
+        this.lk0 = void 0;
         this.Lo = t;
         this.LOe = e
     }
@@ -52,15 +52,15 @@ class KurotatoRoleData
     }
     get HasArchived()
     {
-        return void 0 !== this.Ls0
+        return void 0 !== this.xs0
     }
     set ArchivedData(t)
     {
-        this.Ls0 = t
+        this.xs0 = t
     }
     get ArchivedData()
     {
-        return this.Ls0
+        return this.xs0
     }
     get HasHandBookRedDot()
     {
@@ -112,8 +112,8 @@ class KurotatoRoleData
     }
     get InitItemIds()
     {
-        return void 0 === this.LB0 && (this.LB0 = this.Lo.InitItemIds.filter(t => 2 === ConfigManager_1.ConfigManager.KurotatoConfig.GetItemConfigByItemId(t)?.Type));
-        this.LB0
+        return void 0 === this.lk0 && (this.lk0 = this.Lo.InitItemIds.filter(t => 2 === ConfigManager_1.ConfigManager.KurotatoConfig.GetItemConfigByItemId(t)?.Type));
+        this.lk0
     }
     get InitWeaponIds()
     {

@@ -36,7 +36,7 @@ class LevelFlowChangeEntityState extends LevelFlowActionBase_1.LevelFlowActionBa
                 this.fLe = e.EntityIds;
                 break;
             case IAction_1.EChangeEntityState.Loop:
-                Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "不支持的切换实体状态")
+                Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "不支持的切换实体状态")
         }
         void 0 !== this.fLe ? this.CreateWaitEntityTask(this.fLe) : this.FinishExecute(!0)
     }

@@ -50,25 +50,25 @@ class BehaviorTreeSavedData
     {
         this.Path = "";
         this.BtRecord = void 0;
-        this.bPv = 0
+        this.h8v = 0
     }
     GetNextRecord()
     {
-        if (this.IsValid()) return this.BtRecord.Items.Get(this.bPv)
+        if (this.IsValid()) return this.BtRecord.Items.Get(this.h8v)
     }
     ConsumeRecord()
     {
-        if (this.IsValid()) return this.BtRecord.Items.Get(this.bPv++)
+        if (this.IsValid()) return this.BtRecord.Items.Get(this.h8v++)
     }
     IsValid()
     {
         var e = this.BtRecord?.Items.Num() ?? 0;
-        return "" !== this.Path && 0 !== e && this.bPv < e
+        return "" !== this.Path && 0 !== e && this.h8v < e
     }
     DeepCopy()
     {
         var t = new BehaviorTreeSavedData;
-        if (t.Path = this.Path; t.bPv = this.bPv; this.BtRecord)
+        if (t.Path = this.Path; t.h8v = this.h8v; this.BtRecord)
         {
             t.BtRecord = new UE.BtSaveLoadRecord;
             var a = this.BtRecord.Items.Num();
@@ -133,11 +133,11 @@ class NpcTimetableController extends ControllerBase_1.ControllerBase
     static OnInit()
     {
         var e = GlobalConfigFromCsvByName_1.configGlobalConfigFromCsvByName.GetConfig("Schedule.MaxDelayTime")?.Value;
-        return this.MaxDelaySwitchTime = Number(e ?? 0), Net_1.Net.Register(16569; this.OnTimeScheduleTriggerNotify), Net_1.Net.Register(19219; this.OnTimeScheduleEndNotify), !0
+        return this.MaxDelaySwitchTime = Number(e ?? 0), Net_1.Net.Register(15679; this.OnTimeScheduleTriggerNotify), Net_1.Net.Register(17617; this.OnTimeScheduleEndNotify), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(16569), Net_1.Net.UnRegister(19219), !0
+        return Net_1.Net.UnRegister(15679), Net_1.Net.UnRegister(17617), !0
     }
     static GetTimeScheduleByCreatureId(e)
     {
@@ -171,12 +171,12 @@ class NpcTimetableController extends ControllerBase_1.ControllerBase
     }
     static SaveTimetableSavedData(e, t)
     {
-        this.TimetableSavedDataMap.set(e, t.DeepCopy()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "[NpcTimetable] 贮存日程存档", ["CreatureId", e], ["BTPath", t.BehaviorTreeData.Path], ["NodeInfo", t.BehaviorTreeData.BtRecord?.Items], ["PatrolInfo", t.PatrolData])
+        this.TimetableSavedDataMap.set(e, t.DeepCopy()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "[NpcTimetable] 贮存日程存档", ["CreatureId", e], ["BTPath", t.BehaviorTreeData.Path], ["NodeInfo", t.BehaviorTreeData.BtRecord?.Items], ["PatrolInfo", t.PatrolData])
     }
     static ClearTimetableSavedData(e; t = "")
     {
         var a = this.TimetableSavedDataMap.get(e);
-        a && (this.TimetableSavedDataMap.delete(e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("NPC", 50, "[NpcTimetable] 清除日程存档", ["CreatureId", e], ["Reason", t], ["BTPath", a.BehaviorTreeData.Path], ["NodeInfo", a.BehaviorTreeData.BtRecord?.Items], ["PatrolInfo", a.PatrolData])
+        a && (this.TimetableSavedDataMap.delete(e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("NPC", 51, "[NpcTimetable] 清除日程存档", ["CreatureId", e], ["Reason", t], ["BTPath", a.BehaviorTreeData.Path], ["NodeInfo", a.BehaviorTreeData.BtRecord?.Items], ["PatrolInfo", a.PatrolData])
     }
     static GetTimetableSavedData(e)
     {

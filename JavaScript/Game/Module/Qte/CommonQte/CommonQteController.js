@@ -48,7 +48,7 @@ class CommonQteController extends ControllerBase_1.ControllerBase
     }
     static RecoverTimeDilationAfterTeleport()
     {
-        this.IsInQte() && this.nx?.IsActive() && this.nx?.IsPending() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "传送状态结束, 尝试恢复Qte时停", ["QteId";
+        this.IsInQte() && this.nx?.IsActive() && this.nx?.IsPending() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "传送状态结束, 尝试恢复Qte时停", ["QteId";
 this.nx.QteId]); this.SetQteTimeDilation(this.nx.Config.BaseConfig.TimeDilation))
     }
     static qFt()
@@ -59,14 +59,14 @@ this.nx.QteId]); this.SetQteTimeDilation(this.nx.Config.BaseConfig.TimeDilation)
     static StartQte(t; e = void 0; i = void 0; o = 0; s = void 0)
     {
         let r = void 0;
-        if (this.IsInQte() ? r = "当前存在执行中的Qte, 无法开始新的Qte" : this.wfc && (r = "Qte预加载中, 无法开始新的Qte"), r) Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, r, ["HandleId";
+        if (this.IsInQte() ? r = "当前存在执行中的Qte, 无法开始新的Qte" : this.wfc && (r = "Qte预加载中, 无法开始新的Qte"), r) Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, r, ["HandleId";
 this.nx?.HandleId], ["QteId", t], ["Source", o]);
         else
         {
             e = ModelManager_1.ModelManager.CommonQteModel?.CreateQteContext(t, e, i, o, s);
-            if (e) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "通用Qte开始", ["HandleId", e.HandleId], ["QteId", t], ["Source", o]);
+            if (e) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "通用Qte开始", ["HandleId", e.HandleId], ["QteId", t], ["Source", o]);
             this.elc(e) ? e : void 0;
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "通用Qte开始失败, 获取context为空", ["QteId", t])
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "通用Qte开始失败, 获取context为空", ["QteId", t])
         }
     }
     static elc(o)
@@ -95,35 +95,35 @@ this.nx?.HandleId], ["QteId", t], ["Source", o]);
                     if (i) return o.Resource = ModelManager_1.ModelManager.CommonQteModel?.GetQteResource(s);
                     i.SetQteContext(o), void this.sS1?.delete(r)
                 }
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 67, "Qte加载失败, 停止当前Qte", ["HandleId", o.HandleId], ["QteId", o.QteId], ["ViewName", r], ["ItemName", a], ["Success", t]);
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 68, "Qte加载失败, 停止当前Qte", ["HandleId", o.HandleId], ["QteId", o.QteId], ["ViewName", r], ["ItemName", a], ["Success", t]);
                 this.JEl()
             }
-            else Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 67, "Qte预加载完成后, Qte已结束或已过期", ["HandleId", o.HandleId], ["CurrentQteHandleId";
+            else Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 68, "Qte预加载完成后, Qte已结束或已过期", ["HandleId", o.HandleId], ["CurrentQteHandleId";
 this.nx?.HandleId], ["QteId", o.QteId], ["CurrentQteId";
 this.nx?.QteId], ["IsInQte";
 this.zEl], ["IsQteValid", e], ["ViewName", r], ["ItemName", a]), a && ((i = this.NXu.get(s)) && !i.IsDestroyOrDestroying && i.Destroy(); this.NXu.delete(s)), r && (UiManager_1.UiManager.CloseView(r); this.sS1.delete(r)), ModelManager_1.ModelManager.CommonQteModel?.ClearPreloadCache(s)
         });
         var t = o.Config;
         return t && (t.ExtraConfig.IsBlockFightInput && this.kfc("CommonQteView"); this.PlayQteAudio(t.AudioConfig.AudioEventStart); this.AddExtraEffect(t.ExtraConfig); this.SetQteTimeDilation(t.BaseConfig.TimeDilation));
-        this.zxv.has(s) || InputManager_1.InputManager.PauseImmersiveMouseMode("Qte"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CommonQteStart; this.nx.HandleId), !0
+        this.ciy.has(s) || InputManager_1.InputManager.PauseImmersiveMouseMode("Qte"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CommonQteStart; this.nx.HandleId), !0
     }
     static StartQteGroup(t; e = void 0; i = void 0; o = 0; s = void 0)
     {
         let r = void 0;
-        if (this.IsInQte() ? r = "当前存在执行中的Qte, 无法开始新的Qte" : this.wfc && (r = "Qte预加载中, 无法开始新的Qte"), r) Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, r, ["HandleId";
+        if (this.IsInQte() ? r = "当前存在执行中的Qte, 无法开始新的Qte" : this.wfc && (r = "Qte预加载中, 无法开始新的Qte"), r) Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, r, ["HandleId";
 this.nx?.HandleId], ["QteGroupId", t], ["Source", o]);
         else
         {
             e = ModelManager_1.ModelManager.CommonQteModel?.CreateQteGroupContext(t, e, i, o, s);
-            if (e) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "通用QteGroup开始", ["HandleId", e.HandleId], ["QteGroupId", e.QteGroupId], ["Source", o]);
+            if (e) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "通用QteGroup开始", ["HandleId", e.HandleId], ["QteGroupId", e.QteGroupId], ["Source", o]);
             this.Had(e) ? e : void 0;
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "通用QteGroup开始失败, 获取context为空", ["QteGroupId", t])
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "通用QteGroup开始失败, 获取context为空", ["QteGroupId", t])
         }
     }
     static Had(r)
     {
         const a = r.ContextMap;
-        if (!a || 0 === a.size) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "QteGroup中不存在Context", ["HandleId", r.HandleId], ["QteGroupId", r.QteId]), !1;
+        if (!a || 0 === a.size) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "QteGroup中不存在Context", ["HandleId", r.HandleId], ["QteGroupId", r.QteId]), !1;
         ModelManager_1.ModelManager.CommonQteModel?.SetCurrentCommonQte(r);
         this.zEl = !0;
         this.nx = r;
@@ -134,10 +134,10 @@ this.nx?.HandleId], ["QteGroupId", t], ["Source", o]);
                 for (var [i, o] of a.entries())
                 {
                     var s;
-                    ModelManager_1.ModelManager.CommonQteModel?.GetCommonQteItemName(i) ? (s = this.NXu?.get(i)) ? (o.Resource = ModelManager_1.ModelManager.CommonQteModel?.GetQteResource(i); o.UiActor = s.GetRootActor(); s.SetQteContext(o); this.NXu?.delete(i)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "找不到对应的Item UI", ["QteId", i]); e = !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "找不到对应的ItemName", ["QteId", i]); e = !1)
+                    ModelManager_1.ModelManager.CommonQteModel?.GetCommonQteItemName(i) ? (s = this.NXu?.get(i)) ? (o.Resource = ModelManager_1.ModelManager.CommonQteModel?.GetQteResource(i); o.UiActor = s.GetRootActor(); s.SetQteContext(o); this.NXu?.delete(i)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "找不到对应的Item UI", ["QteId", i]); e = !1) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "找不到对应的ItemName", ["QteId", i]); e = !1)
                 }
             else e = !1;
-            e || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "Qte组预加载失败, 停止当前Qte", ["HandleId", r.HandleId], ["QteGroupId", r.QteId], ["Success", t]); this.JEl())
+            e || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "Qte组预加载失败, 停止当前Qte", ["HandleId", r.HandleId], ["QteGroupId", r.QteId], ["Success", t]); this.JEl())
         });
         var t = r.GetConfig();
         return t && (t.ExtraConfig.IsBlockFightInput && this.kfc("CommonQteView"); this.PlayQteAudio(t.AudioConfig.AudioEventStart); this.AddExtraEffect(t.ExtraConfig));
@@ -148,31 +148,31 @@ this.nx?.HandleId], ["QteGroupId", t], ["Source", o]);
         var e;
         2 !== t.Source && 3 !== t.Source && (this.Md_(); e = t.IsPermanent ? MAX_EXPIRED_TIME : t.Duration + EXTRA_EXPIRED_TIME; this.Ed_ = TimerSystem_1.TimerSystem.Delay(() =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "通用Qte超时, 强制结束", ["HandleId", t.HandleId], ["QteId", t.QteId]), t.IsFail() ? this.JEl() : t.QteFail()
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "通用Qte超时, 强制结束", ["HandleId", t.HandleId], ["QteId", t.QteId]), t.IsFail() ? this.JEl() : t.QteFail()
         }, MathUtils_1.MathUtils.Clamp(e, TimerSystem_1.MIN_TIME, TimerSystem_1.MAX_TIME)))
     }
     static StopQte(t)
     {
-        t === this.nx?.HandleId && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "停止QTE", ["HandleId";
+        t === this.nx?.HandleId && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "停止QTE", ["HandleId";
 this.nx?.HandleId], ["QteId";
 this.nx?.QteId]); this.JEl())
     }
     static StopCurrentQte()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "停止当前QTE", ["HandleId";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "停止当前QTE", ["HandleId";
 this.nx?.HandleId], ["QteId";
 this.nx?.QteId]);
         this.JEl()
     }
     static WaitQteEnd(t)
     {
-        t === this.nx?.HandleId && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "等待结束QTE", ["HandleId";
+        t === this.nx?.HandleId && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "等待结束QTE", ["HandleId";
 this.nx?.HandleId], ["QteId";
 this.nx?.QteId]); this.ilu())
     }
     static ilu()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 39, "通用Qte等待结束", ["HandleId";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 40, "通用Qte等待结束", ["HandleId";
 this.nx?.HandleId], ["QteId";
 this.nx?.QteId], ["State";
 this.nx?.State]);
@@ -180,13 +180,13 @@ this.nx?.State]);
     }
     static JEl()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "通用Qte结束", ["HandleId";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "通用Qte结束", ["HandleId";
 this.nx?.HandleId], ["QteId";
 this.nx?.QteId], ["State";
 this.nx?.State]);
         this.ResetQteTimeDilation();
         var t = this.nx?.GetConfig();
-        if (t && (this.nx?.IsSuccess() ? this.PlayQteAudio(t.AudioConfig.AudioEventSuccess) : this.nx?.IsFail() && this.PlayQteAudio(t.AudioConfig.AudioEventFail)); this.nx && this.zxv.has(this.nx.QteId) || InputManager_1.InputManager.ResumeImmersiveMouseMode("Qte"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CommonQteEnd; this.nx?.HandleId), ModelManager_1.ModelManager.CommonQteModel?.ClearQteHandleId(); this.nx instanceof CommonQteGroupContext_1.CommonQteGroupContext)
+        if (t && (this.nx?.IsSuccess() ? this.PlayQteAudio(t.AudioConfig.AudioEventSuccess) : this.nx?.IsFail() && this.PlayQteAudio(t.AudioConfig.AudioEventFail)); this.nx && this.ciy.has(this.nx.QteId) || InputManager_1.InputManager.ResumeImmersiveMouseMode("Qte"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CommonQteEnd; this.nx?.HandleId), ModelManager_1.ModelManager.CommonQteModel?.ClearQteHandleId(); this.nx instanceof CommonQteGroupContext_1.CommonQteGroupContext)
         {
             t = this.nx.ContextMap;
             if (t)
@@ -229,20 +229,20 @@ this.nx?.State]);
     }
     static SetQteTimeDilation(t)
     {
-        !this.IsInQte() || ModelManager_1.ModelManager.GameModeModel?.IsMulti || (0 === t ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "通用Qte时停系数不能为0") : ModelManager_1.ModelManager.TeleportModel?.IsTeleport ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "当前处于传送状态, 无法设置Qte时停") : 0 !== Time_1.Time.TimeDilation && this.QEv(t))
+        !this.IsInQte() || ModelManager_1.ModelManager.GameModeModel?.IsMulti || (0 === t ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "通用Qte时停系数不能为0") : ModelManager_1.ModelManager.TeleportModel?.IsTeleport ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "当前处于传送状态, 无法设置Qte时停") : 0 !== Time_1.Time.TimeDilation && this.GBv(t))
     }
     static ResetQteTimeDilation()
     {
-        this.QEv(1)
+        this.GBv(1)
     }
     static IsSelfTriggeringTimeDilationChange()
     {
-        return this.XEv
+        return this.qBv
     }
-    static QEv(t)
+    static GBv(t)
     {
         var e = 1 !== t;
-        !e && !this.yVu || e && this.yVu || (this.yVu = e; this.XEv = !0, GameModeController_1.GameModeController.SetTimeDilation(t, 7); this.XEv = !1)
+        !e && !this.yVu || e && this.yVu || (this.yVu = e; this.qBv = !0, GameModeController_1.GameModeController.SetTimeDilation(t, 7); this.qBv = !1)
     }
     static AddExtraEffect(e)
     {
@@ -350,12 +350,12 @@ this.nx?.State]);
     }
     static async PreloadQteRes(t; e = -1; i = !1)
     {
-        if (0 === t.length) Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "通用Qte预加载列表为空, 不需要预加载");
+        if (0 === t.length) Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "通用Qte预加载列表为空, 不需要预加载");
         else
         {
-            if (this.nx && e !== this.nx.HandleId) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "通用Qte预加载失败, 当前有正在进行的Qte", ["HandleId";
+            if (this.nx && e !== this.nx.HandleId) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "通用Qte预加载失败, 当前有正在进行的Qte", ["HandleId";
 this.nx.HandleId], ["PreloadHandleId", e], ["qteIdList", t]), !1;
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 67, "通用Qte预加载开始", ["HandleId";
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 68, "通用Qte预加载开始", ["HandleId";
 this.nx?.HandleId], ["qteIdList", t]);
             this.wfc = !0;
             var o = new Set;
@@ -387,12 +387,12 @@ this.nx?.HandleId], ["qteIdList", t]);
                 var g = ModelManager_1.ModelManager.CommonQteModel?.CreateCommonQteItem(C);
                 g && (g.SetPreloadQte(Q); this.NXu.set(Q, g), v.push(g.CreateByResourceIdAsync(C)), h) && (this.CommonQteItemMapDebug || (this.CommonQteItemMapDebug = new Map); this.CommonQteItemMapDebug.set(Q, g))
             }
-            await Promise.allSettled(v), Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 67, "通用Qte预加载界面完成", ["HandleId";
+            await Promise.allSettled(v), Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 68, "通用Qte预加载界面完成", ["HandleId";
 this.nx?.HandleId], ["qteIdList", t]);
             var c = [];
             for (const S of t)
                 for (const I of ModelManager_1.ModelManager.CommonQteModel.LoadQteResource(S)) c.push(I);
-            await Promise.all(c), Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 67, "通用Qte预加载全部完成", ["HandleId";
+            await Promise.all(c), Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonQte", 68, "通用Qte预加载全部完成", ["HandleId";
 this.nx?.HandleId], ["qteIdList", t]);
             this.wfc = !1
         }
@@ -439,10 +439,10 @@ CommonQteController.pYi = void 0;
 CommonQteController.Pod = void 0;
 CommonQteController.CommonQteViewMapDebug = void 0;
 CommonQteController.CommonQteItemMapDebug = void 0;
-CommonQteController.XEv = !1;
-CommonQteController.zxv = new Set([9035003, 9035004, 9035011, 9035012, 9035013, 9035017, 9035018]);
+CommonQteController.qBv = !1;
+CommonQteController.ciy = new Set([9035003, 9035004, 9035011, 9035012, 9035013, 9035017, 9035018]);
 CommonQteController.Ilt = () =>
 {
-    _a.IsInQte() && _a.nx?.IsActive() && _a.nx?.IsPending() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "传送状态结束, 尝试恢复Qte时停", ["QteId", _a.nx.QteId]); _a.SetQteTimeDilation(_a.nx.Config.BaseConfig.TimeDilation))
+    _a.IsInQte() && _a.nx?.IsActive() && _a.nx?.IsPending() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "传送状态结束, 尝试恢复Qte时停", ["QteId", _a.nx.QteId]); _a.SetQteTimeDilation(_a.nx.Config.BaseConfig.TimeDilation))
 };
 //# sourceMappingURL=CommonQteController.js.map

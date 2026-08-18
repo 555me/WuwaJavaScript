@@ -131,7 +131,7 @@ class ActivityDangoMonopolyData extends ActivityData_1.ActivityBaseData
         e = e.fPc;
         if (e)
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "Data PhraseEx", ["", e]);
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "Data PhraseEx", ["", e]);
             this.UpdateRewardGridId(e.p6c);
             this.UpdateCurrentBoard(e.cS_);
             this.CurrentBoardData?.UpdateUnlockTime(e.O11);
@@ -216,17 +216,17 @@ class ActivityDangoMonopolyData extends ActivityData_1.ActivityBaseData
     UpdateCurrentGrid(e)
     {
         this.CurrentGridData = this.CurrentBoardData?.GridMap.get(e);
-        this.UpdateRunningGrid(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "更新当前格子", ["id", e], ["position";
+        this.UpdateRunningGrid(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "更新当前格子", ["id", e], ["position";
 this.CurrentGridData?.GetPosition()])
     }
     UpdateRunningGrid(e)
     {
-        this.RunningGridData = this.CurrentBoardData?.GridMap.get(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "更新进行中格子", ["id", e], ["position";
+        this.RunningGridData = this.CurrentBoardData?.GridMap.get(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "更新进行中格子", ["id", e], ["position";
 this.RunningGridData?.GetPosition()])
     }
     UpdateTargetGrid(e)
     {
-        this.TargetGridData = this.CurrentBoardData?.GridMap.get(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "更新目标格子", ["id", e], ["position";
+        this.TargetGridData = this.CurrentBoardData?.GridMap.get(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "更新目标格子", ["id", e], ["position";
 this.TargetGridData?.GetPosition()])
     }
     async MoveDangoEnd()
@@ -333,7 +333,7 @@ this.TargetGridData?.GetPosition()])
             DiceResult: r,
             TriggerBuffId: i,
             TriggerBuffResult: o
-        }), a !== e.q11 && Log_1.Log.CheckError() && Log_1.Log.Error("DangoMonopoly", 69, "掷骰子结果不一致", ["client", a], ["server", e.q11], ["response", e])
+        }), a !== e.q11 && Log_1.Log.CheckError() && Log_1.Log.Error("DangoMonopoly", 70, "掷骰子结果不一致", ["client", a], ["server", e.q11], ["response", e])
     }
     GetMoveStepByData(e; t = 0)
     {
@@ -344,7 +344,7 @@ this.TargetGridData?.GetPosition()])
         if (!o) return [0, t, t];
         var o = o.PropertyInfo[0];
         a = i[0] ?? 0;
-        switch (Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "投掷结果特性", ["Id", e], ["Type", o]), o)
+        switch (Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "投掷结果特性", ["Id", e], ["Type", o]), o)
         {
             case 4:
                 return [a, a, t];
@@ -604,7 +604,7 @@ this.TargetGridData?.GetPosition()])
         {
             Text: a,
             Icon: o
-        }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69, "添加展示特性", ["Id", e], ["Type", i?.PropertyInfo[0]], ["BoardId", t])
+        }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70, "添加展示特性", ["Id", e], ["Type", i?.PropertyInfo[0]], ["BoardId", t])
     }
     async CheckOpenDangoTips(e)
     {

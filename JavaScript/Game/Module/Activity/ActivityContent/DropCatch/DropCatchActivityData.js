@@ -166,7 +166,7 @@ class DropCatchActivityData extends ActivityData_1.ActivityBaseData
     CheckLevelCompleted(t)
     {
         var e = this.GetLevelData(t);
-        return e ? 0 !== e.GetTargetStarState(0) : (Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "找不到对应关卡信息", ["levelId", t]), !1)
+        return e ? 0 !== e.GetTargetStarState(0) : (Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 88, "找不到对应关卡信息", ["levelId", t]), !1)
     }
     GetLevelUnlockHintText(t)
     {

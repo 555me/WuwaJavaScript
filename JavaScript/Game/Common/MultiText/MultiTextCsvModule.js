@@ -7,6 +7,7 @@ exports.MultiTextCsvModule = void 0;
 const puerts_1 = require("puerts");
 UE = require("ue");
 LanguageSystem_1 = require("../../../Core/Common/LanguageSystem");
+TermConfigByKey_1 = require("../../../Core/Define/ConfigQuery/TermConfigByKey");
 StringUtils_1 = require("../../../Core/Utils/StringUtils");
 MultiTextDefine_1 = require("./MultiTextDefine");
 class MultiTextCsvModule
@@ -16,65 +17,74 @@ class MultiTextCsvModule
         this.Ude = new Set;
         this.Ade = new Map
     }
-    Pde(t)
+    Sry(e)
     {
-        var e = StringUtils_1.StringUtils.ParseCsvContent(t);
-        const i = e[MultiTextDefine_1.CSV_LANG_INDEX];
-        for (let t = MultiTextDefine_1.CVS_START_INDEX; t < e.length; t++)
+        return e.replace(/<a href=(?<Term>[^>]+)><\/a>/g, (...e) =>
         {
-            var r = e[t];
+            var t = e[e.length - 1];
+            i = TermConfigByKey_1.configTermConfigByKey.GetConfig(t.Term);
+            return i ? `<te href=${i.Id}>${t.Term}</te>` : e[0]
+        })
+    }
+    Pde(e)
+    {
+        var t = StringUtils_1.StringUtils.ParseCsvContent(e);
+        const i = t[MultiTextDefine_1.CSV_LANG_INDEX];
+        for (let e = MultiTextDefine_1.CVS_START_INDEX; e < t.length; e++)
+        {
+            var r = t[e];
             if (!(r.length < 2))
             {
                 var s = r[1];
                 if (!StringUtils_1.StringUtils.IsBlank(s))
                 {
                     const o = new Map;
-                    r.forEach((t, e) =>
+                    r.forEach((e, t) =>
                     {
-                        1 < e && (t = t.replace(/\\n/g, "\n"), o.set(i[e], t ?? "test/NoLocalTextNoLocalTextNoLocalText"))
+                        1 < t && (e = this.Sry(e.replace(/\\n/g, "\n")), o.set(i[t], e ?? "test/NoLocalTextNoLocalTextNoLocalText"))
                     });
                     this.Ade.set(s, o)
                 }
             }
         }
     }
-    vMd(t, e, i, r)
+    vMd(e, t, i, r)
     {
-        var s = StringUtils_1.StringUtils.ParseCsvContent(t);
-        const o = s[e];
-        for (let t = i; t < s.length; t++)
+        var s = StringUtils_1.StringUtils.ParseCsvContent(e);
+        const o = s[t];
+        for (let e = i; e < s.length; e++)
         {
-            var a = s[t];
-            if (!(a.length < 2))
+            var n = s[e];
+            if (!(n.length < 2))
             {
-                var n = a[r];
-                if (!StringUtils_1.StringUtils.IsBlank(n))
+                var a = n[r];
+                if (!StringUtils_1.StringUtils.IsBlank(a))
                 {
                     const l = new Map;
-                    a.forEach((t, e) =>
+                    n.forEach((e, t) =>
                     {
-                        r < e && (t = t.replace(/\\n/g, "\n"), l.set(o[e], t ?? "test/NoLocalTextNoLocalTextNoLocalText"))
+                        r < t && (e = this.Sry(e.replace(/\\n/g, "\n")), l.set(o[t], e ?? "test/NoLocalTextNoLocalTextNoLocalText"))
                     });
-                    this.Ade.set(n, l)
+                    this.Ade.set(a, l)
                 }
             }
         }
     }
-    RegisterTextLocalConfig(t; e = !1)
+    RegisterTextLocalConfig(e; t = !1)
     {
         var i;
-        !e && this.Ude.has(t) || (this.Ude.add(t); i = (e = void 0, puerts_1.$ref)(void 0), UE.KuroStaticLibrary.LoadFileToString(i, t); e = (0, puerts_1.$unref)(i); this.Pde(e))
+        !t && this.Ude.has(e) || (this.Ude.add(e); i = (t = void 0, puerts_1.$ref)(void 0), UE.KuroStaticLibrary.LoadFileToString(i, e); t = (0, puerts_1.$unref)(i); this.Pde(t))
     }
-    RegisterTextLocalConfigWithParam(t; e = !1; i = 1; r = 8; s = 2)
+    RegisterTextLocalConfigWithParam(e; t = !1; i = 1; r = 8; s = 2)
     {
         var o;
-        !e && this.Ude.has(t) || (this.Ude.add(t); o = (e = void 0, puerts_1.$ref)(void 0), UE.KuroStaticLibrary.LoadFileToString(o, t); e = (0, puerts_1.$unref)(o); this.vMd(e, i, r, s))
+        !t && this.Ude.has(e) || (this.Ude.add(e); o = (t = void 0, puerts_1.$ref)(void 0), UE.KuroStaticLibrary.LoadFileToString(o, e); t = (0, puerts_1.$unref)(o); this.vMd(t, i, r, s))
     }
-    GetLocalText(t)
+    GetLocalText(e)
     {
-        var e = LanguageSystem_1.LanguageSystem.PackageLanguage;
-        i = this.Ade.get(t);
-        return i && 0 < i.size ? i.get(e) : t
+        var t = LanguageSystem_1.LanguageSystem.PackageLanguage;
+        i = this.Ade.get(e);
+        return i && 0 < i.size ? i.get(t) : e
     }
 }
 exports.MultiTextCsvModule = MultiTextCsvModule;

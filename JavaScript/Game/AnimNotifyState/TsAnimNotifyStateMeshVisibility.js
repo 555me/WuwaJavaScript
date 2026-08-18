@@ -5,7 +5,8 @@ Object.defineProperty(exports, "__esModule",
 });
 const UE = require("ue");
 Log_1 = require("../../Core/Common/Log");
-class TsAnimNotifyStateMeshVisibility extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateMeshVisibility extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -16,9 +17,10 @@ class TsAnimNotifyStateMeshVisibility extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
+        super.Constructor();
         this.EntityMeshMap = void 0
     }
-    K2_NotifyBegin(t, i, e)
+    K2_NotifyBegin(t, e, i)
     {
         this.EntityMeshMap || (this.EntityMeshMap = new Map);
         var t = t.GetOwner();
@@ -45,25 +47,25 @@ this.HideMeshName]), !1;
         }
         return !0
     }
-    K2_NotifyEnd(t, i)
+    K2_NotifyEnd(t, e)
     {
         var t = t.GetOwner();
-        e = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetWorldType(t);
-        if (1 !== e && 3 !== e)
+        i = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetWorldType(t);
+        if (1 !== i && 3 !== i)
         {
             var s = t.K2_GetComponentsByClass(UE.SkeletalMeshComponent.StaticClass());
-            let i = void 0;
+            let e = void 0;
             for (let t = 0; t < s.Num(); t++)
                 if (s.Get(t).GetName() === this.HideMeshName)
                 {
-                    i = s.Get(t);
+                    e = s.Get(t);
                     break
-                } i && i.SetVisibility(!this.Visibility)
+                } e && e.SetVisibility(!this.Visibility)
         }
         else
         {
-            e = t.GetEntityId();
-            this.EntityMeshMap.has(e) && (t = this.EntityMeshMap.get(e).find(t => t.GetName() === this.HideMeshName)) && t.SetVisibility(!this.Visibility)
+            i = t.GetEntityId();
+            this.EntityMeshMap.has(i) && (t = this.EntityMeshMap.get(i).find(t => t.GetName() === this.HideMeshName)) && t.SetVisibility(!this.Visibility)
         }
         return !0
     }

@@ -54,7 +54,8 @@ class MovieModeUiView extends UiPanelBase_1.UiPanelBase
                 HandBookPhotoData: void 0,
                 GachaData: void 0,
                 FragmentMemory: void 0,
-                RoleSkinData: void 0
+                RoleSkinData: void 0,
+                ShareId: 1
             })
         };
         this.OnTick = e =>
@@ -129,7 +130,7 @@ class MovieModeUiView extends UiPanelBase_1.UiPanelBase
     {
         var e, t;
         i = ControllerHolder_1.ControllerHolder.MovieModeController.GetAspectOffset();
-        i ? (e = this.GetButton(1).RootUIComp.GetAnchorOffset(); t = this.GetItem(4).GetAnchorOffset(), i.IsWidthBlend ? (this.GetButton(1)?.RootUIComp.SetAnchorOffsetX(e.X - i.Offset); this.GetItem(4)?.SetAnchorOffsetX(t.X - i.Offset)) : (this.GetButton(1)?.RootUIComp.SetAnchorOffsetY(e.Y - i.Offset); this.GetItem(4)?.SetAnchorOffsetY(t.Y + i.Offset))) : Log_1.Log.CheckError() && Log_1.Log.Error("MovieMode", 87, "MovieModeUiView:MovieModeController.GetAspectOffset is undefined")
+        i ? (e = this.GetButton(1).RootUIComp.GetAnchorOffset(); t = this.GetItem(4).GetAnchorOffset(), i.IsWidthBlend ? (this.GetButton(1)?.RootUIComp.SetAnchorOffsetX(e.X - i.Offset); this.GetItem(4)?.SetAnchorOffsetX(t.X - i.Offset)) : (this.GetButton(1)?.RootUIComp.SetAnchorOffsetY(e.Y - i.Offset); this.GetItem(4)?.SetAnchorOffsetY(t.Y + i.Offset))) : Log_1.Log.CheckError() && Log_1.Log.Error("MovieMode", 88, "MovieModeUiView:MovieModeController.GetAspectOffset is undefined")
     }
     M7m()
     {

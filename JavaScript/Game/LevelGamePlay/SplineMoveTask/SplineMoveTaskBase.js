@@ -15,13 +15,13 @@ class SplineMoveTaskBase
     }
     StartTask()
     {
-        1 & this.uYu || (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 39, "[SplineMoveTaskBase] StartTask", ["EntityId";
-this.EntityHandle.Id]), ControllerHolder_1.ControllerHolder.SplineMoveTaskController.RegisterTask(this) ? (this.OnStartTask(); this.uYu |= 1) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[SplineMoveTaskBase] Task注册失败，停止", ["EntityId";
+        1 & this.uYu || (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 40, "[SplineMoveTaskBase] StartTask", ["EntityId";
+this.EntityHandle.Id]), ControllerHolder_1.ControllerHolder.SplineMoveTaskController.RegisterTask(this) ? (this.OnStartTask(); this.uYu |= 1) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 40, "[SplineMoveTaskBase] Task注册失败，停止", ["EntityId";
 this.EntityHandle.Id]))
     }
     EndTask(e)
     {
-        2 & this.uYu || (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 39, "[SplineMoveTaskBase] EndTask", ["EntityId";
+        2 & this.uYu || (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 40, "[SplineMoveTaskBase] EndTask", ["EntityId";
 this.EntityHandle.Id], ["Success", e]), ControllerHolder_1.ControllerHolder.SplineMoveTaskController.UnregisterTask(this); this.OnEndTask(e); this.uYu |= 2)
     }
     TickTask(e)

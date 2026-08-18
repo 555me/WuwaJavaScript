@@ -245,8 +245,7 @@ this.BUt]]
     async MLt()
     {
         this.lLt || (this.lLt = new DynamicMaskButton_1.DynamicMaskButton; this.lLt.SetButtonFunction(this.FUt), await this.lLt.Init());
-        this.lLt.SetAttachChildItem(this.RootItem);
-        this.lLt.SetActive(!0)
+        this.IsDestroyOrDestroying || this.WaitToDestroy ? (this.lLt?.Destroy(); this.lLt = void 0) : (this.lLt.SetAttachChildItem(this.RootItem); this.lLt.SetActive(!0))
     }
     TLt()
     {

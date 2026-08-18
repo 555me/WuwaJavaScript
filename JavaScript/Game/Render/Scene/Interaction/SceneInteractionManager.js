@@ -301,7 +301,7 @@ class SceneInteractionManager
     UnregisterWaterEffectObject(t)
     {
         var e = this.WaterObjects.findIndex(e => e === t); -
-        1 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 25, "要移除的SceneObjectWaterEffect不存在队列中"), t && t.BeforeUnregistered()) : (t.BeforeUnregistered(); this.WaterObjects[e] = this.WaterObjects[this.WaterObjects.length - 1]; this.WaterObjects.pop())
+        1 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 26, "要移除的SceneObjectWaterEffect不存在队列中"), t && t.BeforeUnregistered()) : (t.BeforeUnregistered(); this.WaterObjects[e] = this.WaterObjects[this.WaterObjects.length - 1]; this.WaterObjects.pop())
     }
     RegisterAirWallEffectObject(e)
     {
@@ -310,7 +310,7 @@ class SceneInteractionManager
     UnregisterAirWallEffectObject(t)
     {
         var e = this.AirWallObjects.findIndex(e => e === t); -
-        1 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 31, "要移除的SceneObjectAirWallEffect不存在队列中"), t && t.BeforeUnregistered()) : (t.BeforeUnregistered(); this.AirWallObjects[e] = this.AirWallObjects[this.AirWallObjects.length - 1]; this.AirWallObjects.pop())
+        1 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 32, "要移除的SceneObjectAirWallEffect不存在队列中"), t && t.BeforeUnregistered()) : (t.BeforeUnregistered(); this.AirWallObjects[e] = this.AirWallObjects[this.AirWallObjects.length - 1]; this.AirWallObjects.pop())
     }
     PlayExtraEffectByTag(e, t, i)
     {

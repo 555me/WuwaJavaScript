@@ -22,6 +22,10 @@ class CommonDbConnectManager
     {
         return ++CommonDbConnectManager.Npd
     }
+    static Hjv(n)
+    {
+        return n.trim().toLowerCase()
+    }
     static I7d(n)
     {
         var o;
@@ -35,7 +39,13 @@ class CommonDbConnectManager
     static R7d(n)
     {
         let o = this.w7d.Get(n);
-        return (o = o || this.w7d.Create(n)) && this.w7d.Put(o), o
+        if (!o)
+        {
+            var t = CommonDbConnectManager.T7d.get(n);
+            if (this.EditorCheckDbReconnectCreated && t && this.EditorCheckDbReconnectCreated(t)) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("CommonDbConnect", 111, "[EditorCheckDbReconnectCreated] 编辑器检查阻止Db重连", ["dbName", t.DbName]));
+            o = this.w7d.Create(n)
+        }
+        return o && this.w7d.Put(o), o
     }
     static L7d(n, o, t)
     {
@@ -185,7 +195,7 @@ class CommonDbConnectManager
     {
         CommonDbConnectManager.$um.Start();
         var n = this.R7d(n);
-        return n ? (n = n.HandleId, (o = UE.KuroPrepareStatementLib.GetColumnValueInt32(n, o, dataIntRef)) || Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 62, "获取配置表int字段数值出错", ["handleId", n], ...t); n = o ? (0, puerts_1.$unref)(dataIntRef) : 0, CommonDbConnectManager.$um.Stop(), [o, n]) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "[GetValueInt]未调用InitDataStatement进行初始化"), [!1, void 0])
+        return n ? (n = n.HandleId, (o = UE.KuroPrepareStatementLib.GetColumnValueInt32(n, o, dataIntRef)) || Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 63, "获取配置表int字段数值出错", ["handleId", n], ...t); n = o ? (0, puerts_1.$unref)(dataIntRef) : 0, CommonDbConnectManager.$um.Stop(), [o, n]) : (Log_1.Log.CheckError() && Log_1.Log.Error("CommonDbConnect", 10, "[GetValueInt]未调用InitDataStatement进行初始化"), [!1, void 0])
     }
     static ClearBind(n)
     {
@@ -208,6 +218,15 @@ class CommonDbConnectManager
     {
         this.w7d.Capacity = n, Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonDbConnect", 10, "[DynamicChangeLruCapacity]修改Db连接LRU容量", ["capacity", n])
     }
+    static UnloadDb(n)
+    {
+        let o = !1;
+        t = 0;
+        var e, a;
+        m = CommonDbConnectManager.Hjv(n);
+        for ([e, a] of this.T7d) CommonDbConnectManager.Hjv(a.DbName) === m && this.w7d.Remove(e) && (t++; o = !0);
+        return o ? Log_1.Log.CheckInfo() && Log_1.Log.Info("CommonDbConnect", 111, "卸载数据库成功", ["dbName", n], ["removedCount", t]) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("CommonDbConnect", 111, "未找到可卸载的数据库连接", ["dbName", n]), o
+    }
 }(exports.CommonDbConnectManager = CommonDbConnectManager).O9 = Stats_1.Stat.Create("CommonDbConnectManager.InitDataStatement");
 CommonDbConnectManager.k9 = Stats_1.Stat.Create("CommonDbConnectManager.GetLangStatementId");
 CommonDbConnectManager.V9 = Stats_1.Stat.Create("CommonDbConnectManager.BindBigInt");
@@ -220,6 +239,7 @@ CommonDbConnectManager.Q9 = Stats_1.Stat.Create("CommonDbConnectManager.GetValue
 CommonDbConnectManager.Npd = CommonDbData_1.UNVALID_INCREMENT_ID;
 CommonDbConnectManager.F9 = new Map;
 CommonDbConnectManager.T7d = new Map;
+CommonDbConnectManager.EditorCheckDbReconnectCreated = void 0;
 CommonDbConnectManager.w7d = new Lru_1.Lru(DB_CONNECT_LRU_SIZE; n => CommonDbConnectManager.I7d(n); n =>
 {
     CommonDbConnectManager.b7d(n)

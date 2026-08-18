@@ -82,12 +82,16 @@ class SurvivorsRogueMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy
         };
         this.WNd = (e, i) =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 79, "OnBossTrackedMarkerUpdate", ["EntityId", e], ["IsAdd", i]), i ? this.pRd(e) : (i = this.HNd.get(e); this.HNd.delete(e), i?.DelayRecycle())
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 80, "OnBossTrackedMarkerUpdate", ["EntityId", e], ["IsAdd", i]), i ? this.pRd(e) : (i = this.HNd.get(e); this.HNd.delete(e), i?.DelayRecycle())
         };
         this.jNd = () =>
         {
             this.$Nd.ShowTips()
         }
+    }
+    get BattleUiCommonChildVisibleReason()
+    {
+        return 3
     }
     async OnBeforeStartAsync()
     {
@@ -112,14 +116,12 @@ this.vRd()])
     {
         for (const e of this.SurvivorsRogueChildPanelMap.values()) e.Show();
         for (const i of this.HNd.values()) i.Show();
-        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.AddBattleUiCommonChildVisibleReason(3);
         this.frm !== ModelManager_1.ModelManager.SurvivorsRogueModel.WaveTipsState && this.UpdateWaveTipsByState(ModelManager_1.ModelManager.SurvivorsRogueModel.WaveTipsState)
     }
     OnAfterHide()
     {
         for (const e of this.SurvivorsRogueChildPanelMap.values()) e.Hide();
-        for (const i of this.HNd.values()) i.Hide();
-        ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveBattleUiCommonChildVisibleReason(3)
+        for (const i of this.HNd.values()) i.Hide()
     }
     OnTick(e)
     {
@@ -235,11 +237,11 @@ this.vRd()])
     {
         var i = new SurvivorsRogueBossTrackedMarker_1.SurvivorsRogueBossTrackedMarker(e);
         this.HNd.set(e, i), await i.CreateByPoolResourceIdAsync("DynBossPos", UiLayer_1.UiLayer.GetBattleViewUnit(1));
-        this.HNd.has(e) ? await i.ShowAsync() : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 79, "创建BOSS追踪图标过程中实体就已经销毁, 停止创建图标", ["EntityId", e]), i.Destroy())
+        this.HNd.has(e) ? await i.ShowAsync() : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 80, "创建BOSS追踪图标过程中实体就已经销毁, 停止创建图标", ["EntityId", e]), i.Destroy())
     }
     UpdateWaveTipsByState(e)
     {
-        switch (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 79, "UpdateWaveTipsByState", ["CurTipsState";
+        switch (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 80, "UpdateWaveTipsByState", ["CurTipsState";
 this.frm], ["TargetState", e]); this.frm = e)
         {
             case 0:
@@ -277,7 +279,7 @@ this.frm], ["TargetState", e]); this.frm = e)
     {
         if (0 !== this.HNd.size)
         {
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("SurvivorsRogue", 79, "结束战斗阶段时有BOSS追踪图标残留, 强制清除");
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("SurvivorsRogue", 80, "结束战斗阶段时有BOSS追踪图标残留, 强制清除");
             for (const e of this.HNd.values()) e.Recycle();
             this.HNd.clear()
         }

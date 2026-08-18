@@ -41,7 +41,7 @@ class SurvivorsRogueCountDownTipsPanel extends SurvivorsRogueTipsPanelBase_1.Sur
         var i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("TextData_NumB1");
         ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.LGUIArtTextData, (i, t) =>
         {
-            i && i.IsValid() ? this.AYt.SetArtTextData(i) : Log_1.Log.CheckError() && Log_1.Log.Error("UiImageSetting", 79, "SurvivorsRogueCountDownTipsPanel找不到artTextData: TextData_NumB1")
+            i && i.IsValid() ? this.AYt.SetArtTextData(i) : Log_1.Log.CheckError() && Log_1.Log.Error("UiImageSetting", 80, "SurvivorsRogueCountDownTipsPanel找不到artTextData: TextData_NumB1")
         }, 100; this.MemoryTag)
     }
     OnBeforeShow()

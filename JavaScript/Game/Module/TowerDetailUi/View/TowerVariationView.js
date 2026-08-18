@@ -9,6 +9,7 @@ MathUtils_1 = require("../../../../Core/Utils/MathUtils");
 EventDefine_1 = require("../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../Common/Event/EventSystem");
 TimeUtil_1 = require("../../../Common/TimeUtil");
+ConfigManager_1 = require("../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../Manager/ModelManager");
 RedDotController_1 = require("../../../RedDot/RedDotController");
@@ -16,6 +17,7 @@ UiTickViewBase_1 = require("../../../Ui/Base/UiTickViewBase");
 UiManager_1 = require("../../../Ui/UiManager");
 ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine");
 InstanceDungeonEntranceController_1 = require("../../InstanceDungeon/InstanceDungeonEntranceController");
+ShareBtnItem_1 = require("../../Photograph/View/ShareBtnItem");
 TowerController_1 = require("../TowerController");
 TowerData_1 = require("../TowerData");
 TowerModel_1 = require("../TowerModel");
@@ -30,6 +32,7 @@ class TowerVariationView extends UiTickViewBase_1.UiTickViewBase
         this._fe = !0;
         this.y2t = void 0;
         this.gLt = void 0;
+        this.s3v = void 0;
         this.CRo = [];
         this.YDo = () =>
         {
@@ -59,7 +62,7 @@ class TowerVariationView extends UiTickViewBase_1.UiTickViewBase
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIHorizontalLayout], [2, UE.UIButtonComponent], [3, UE.UIButtonComponent], [4, UE.UIText], [5, UE.UIItem], [6, UE.UISprite], [7, UE.UIButtonComponent], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIItem]];
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIHorizontalLayout], [2, UE.UIButtonComponent], [3, UE.UIButtonComponent], [4, UE.UIText], [5, UE.UIItem], [6, UE.UISprite], [7, UE.UIButtonComponent], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem]];
         this.BtnBindInfo = [[2;
 this.YDo], [3;
 this.JDo], [7;
@@ -79,7 +82,8 @@ this.zDo]]
         this.ZDo(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotTowerReward), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotTowerRewardByDifficulties, 5);
         var e = !ModelManager_1.ModelManager.TowerModel.GetOverLockHasShow();
         r = ModelManager_1.ModelManager.TowerModel.GetDifficultyIsClear(TowerData_1.VARIATION_RISK_DIFFICULTY);
-        e && r && this.GetItem(8)?.SetUIActive(!0)
+        e && r && this.GetItem(8)?.SetUIActive(!0);
+        this.a3v()
     }
     OnBeforeDestroy()
     {
@@ -100,7 +104,8 @@ this.zDo]]
             await e;
             e = new TowerAreaItem_1.TowerAreaItem;
             return this.CRo.push(e), e.CreateThenShowByResourceIdAsync(1 === t ? "UiItem_DailyTowerLevelRedItem" : "UiItem_DailyTowerLevelItem", o)
-        }, Promise.resolve())
+        }, Promise.resolve());
+        this.s3v = new ShareBtnItem_1.ShareBtnItem, await this.s3v.CreateThenShowByActorAsync(this.GetItem(12).GetOwner())
     }
     OnStart()
     {
@@ -117,6 +122,27 @@ this.zDo]]
         r = (this.GetText(4).SetText(e.CountDownText), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotTowerRewardByDifficulties, 3); ModelManager_1.ModelManager.TowerModel.CurrentTowerLock = !this.dRo, ModelManager_1.ModelManager.TowerModel.GetDifficultyAllAreaFirstFloor(TowerData_1.VARIATION_RISK_DIFFICULTY));
         for (let e = 0; e < this.CRo.length; e++) this.CRo[e].Refresh(r[e]);
         this._rm()
+    }
+    a3v()
+    {
+        if (this.s3v)
+        {
+            let e = 0;
+            var r, t;
+            o = [0, 2];
+            i = ModelManager_1.ModelManager.TowerModel.GetDifficultyAllAreaFirstFloor(TowerData_1.VARIATION_RISK_DIFFICULTY);
+            for (const a of o) i[a] && (t = ConfigManager_1.ConfigManager.TowerClimbConfig.GetTowerInfo(i[a]); r = ModelManager_1.ModelManager.TowerModel.GetAreaAllStars(t.Difficulty, t.AreaNum); t = ModelManager_1.ModelManager.TowerModel.GetAreaStars(t.Difficulty, t.AreaNum); e = r <= t ? e + 1 : e);
+            o = e >= o.length;
+            this.s3v?.SetUiActive(o), o && (this.s3v.SetShareActionId(14); this.s3v.SetClickCallBack(() =>
+            {
+                UiManager_1.UiManager.OpenView("PhotoSaveView",
+                {
+                    ScreenShot: !1,
+                    IsHiddenBattleView: !1,
+                    ShareId: 14
+                })
+            }))
+        }
     }
     _rm()
     {

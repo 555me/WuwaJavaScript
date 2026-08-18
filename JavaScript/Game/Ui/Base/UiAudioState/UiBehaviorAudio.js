@@ -22,7 +22,7 @@ class UiBehaviorAudio
         this.AudioFilter = void 0;
         this.LoopAudioEvent = void 0;
         this.OQt = i;
-        this.OQt && this.OQt.Info ? (this.LAe = this.OQt.Info; this.LoopAudioEvent = this.OQt.GetLoopAudioEvent()) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 75, "BehaviorAudio 缺少UiViewInfo")
+        this.OQt && this.OQt.Info ? (this.LAe = this.OQt.Info; this.LoopAudioEvent = this.OQt.GetLoopAudioEvent()) : Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 76, "BehaviorAudio 缺少UiViewInfo")
     }
     OnAfterUiStart()
     {

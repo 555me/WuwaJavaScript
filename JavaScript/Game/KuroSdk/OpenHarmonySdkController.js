@@ -31,49 +31,49 @@ class OpenHarmonySdkController extends ControllerBase_1.ControllerBase
     }
     static OnInit()
     {
-        return this.CanUse() && (this.InitGamePerformance(); this.UpdateGameConfigInfo(); this.iMv()), !0
+        return this.CanUse() && (this.InitGamePerformance(); this.UpdateGameConfigInfo(); this.AUv()), !0
     }
     static OnClear()
     {
-        return this.rMv && this.oMv(), !(this.kPt = !1)
+        return this.UUv && this.DUv(), !(this.kPt = !1)
     }
     static InitGamePerformance()
     {
         var e, t, n, i, r;
-        this.CanUse() && (e = BUNDLE_NAME; t = UE.KuroLauncherLibrary.GetAppVersion(); n = UE.KismetSystemLibrary.GetEngineVersion(); i = 0 < GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsVulkanRHI(); r = new UE.KuroHarmonyGamePackageInfo(MESSAGE_TYPE_PACKAGE_INFO, e, t, ENGINE_TYPE_UE, n, GAME_TYPE, i), UE.KuroOpenHarmonyLibrary.InitGamePerformance(r); this.kPt = !0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("KuroSdk", 27, "[OpenHarmonySdk] InitGamePerformance", ["BundleName", e], ["AppVersion", t], ["EngineType", ENGINE_TYPE_UE], ["EngineVersion", n], ["GameType", GAME_TYPE], ["bVulkanSupported", i])
+        this.CanUse() && (e = BUNDLE_NAME; t = UE.KuroLauncherLibrary.GetAppVersion(); n = UE.KismetSystemLibrary.GetEngineVersion(); i = 0 < GameSettingsDeviceRender_1.GameSettingsDeviceRender.IsVulkanRHI(); r = new UE.KuroHarmonyGamePackageInfo(MESSAGE_TYPE_PACKAGE_INFO, e, t, ENGINE_TYPE_UE, n, GAME_TYPE, i), UE.KuroOpenHarmonyLibrary.InitGamePerformance(r); this.kPt = !0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("KuroSdk", 28, "[OpenHarmonySdk] InitGamePerformance", ["BundleName", e], ["AppVersion", t], ["EngineType", ENGINE_TYPE_UE], ["EngineVersion", n], ["GameType", GAME_TYPE], ["bVulkanSupported", i])
     }
     static UpdateGameConfigInfo()
     {
         var e, t, n, i, r, a, o, s;
-        this.CanUse() && (this.kPt ? (e = GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.MOBILERESOLUTION, 0); t = this.nMv(); n = this.sMv(GameSettingsDefine_1.EFunction.MOBILERESOLUTION, e); i = GameSettingsDeviceRender_1.GameSettingsDeviceRender.FrameRate; r = GameSettingsDeviceRenderDefine_1.frameRateListOpenHarmony[GameSettingsDeviceRenderDefine_1.frameRateListOpenHarmony.length - 1]; a = t; o = 0 !== GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.ANTIALISING, 0); s = new UE.KuroHarmonyGameConfigInfo(MESSAGE_TYPE_CONFIG_INFO, n, e, r, i, a, t, o, !1, !1, !1, !1), UE.KuroOpenHarmonyLibrary.UpdateGameConfigInfo(s), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "[OpenHarmonySdk] UpdateGameConfigInfo", ["MaxResolutionLevel", n], ["CurrentResolutionLevel", e], ["MaxFrameRate", r], ["CurrentFrameRate", i], ["MaxResolution", a], ["CurrentResolution", t], ["bAntiAliasing", o])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("KuroSdk", 27, "[OpenHarmonySdk] UpdateGameConfigInfo skip: not initialized"))
+        this.CanUse() && (this.kPt ? (e = GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.MOBILERESOLUTION, 0); t = this.xUv(); n = this.BUv(GameSettingsDefine_1.EFunction.MOBILERESOLUTION, e); i = GameSettingsDeviceRender_1.GameSettingsDeviceRender.FrameRate; r = GameSettingsDeviceRenderDefine_1.frameRateListOpenHarmony[GameSettingsDeviceRenderDefine_1.frameRateListOpenHarmony.length - 1]; a = t; o = 0 !== GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.ANTIALISING, 0); s = new UE.KuroHarmonyGameConfigInfo(MESSAGE_TYPE_CONFIG_INFO, n, e, r, i, a, t, o, !1, !1, !1, !1), UE.KuroOpenHarmonyLibrary.UpdateGameConfigInfo(s), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "[OpenHarmonySdk] UpdateGameConfigInfo", ["MaxResolutionLevel", n], ["CurrentResolutionLevel", e], ["MaxFrameRate", r], ["CurrentFrameRate", i], ["MaxResolution", a], ["CurrentResolution", t], ["bAntiAliasing", o])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("KuroSdk", 28, "[OpenHarmonySdk] UpdateGameConfigInfo skip: not initialized"))
     }
-    static sMv(e, t)
+    static BUv(e, t)
     {
         e = GameSettingsManager_1.GameSettingsManager.ValidApplyConfigMap.get(e)?.OptionsValue;
         return e && 0 !== e.length ? e[e.length - 1] : t
     }
-    static iMv()
+    static AUv()
     {
-        this.rMv || (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshMenuSetting; this.aMv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SettingFrameRateChanged; this.hMv); this.rMv = !0)
+        this.UUv || (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshMenuSetting; this.kUv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SettingFrameRateChanged; this.GUv); this.UUv = !0)
     }
-    static oMv()
+    static DUv()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshMenuSetting; this.aMv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SettingFrameRateChanged; this.hMv);
-        this.rMv = !1
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshMenuSetting; this.kUv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SettingFrameRateChanged; this.GUv);
+        this.UUv = !1
     }
-    static nMv()
+    static xUv()
     {
         var e = UE.GameUserSettings.GetGameUserSettings();
         return e ? (e = e.GetScreenResolution()).X + "x" + e.Y : ""
     }
-}(exports.OpenHarmonySdkController = OpenHarmonySdkController).IsEnable = !1;
+}(exports.OpenHarmonySdkController = OpenHarmonySdkController).IsEnable = !0;
 OpenHarmonySdkController.kPt = !1;
-OpenHarmonySdkController.rMv = !1;
-OpenHarmonySdkController.aMv = e =>
+OpenHarmonySdkController.UUv = !1;
+OpenHarmonySdkController.kUv = e =>
 {
     e !== GameSettingsDefine_1.EFunction.MOBILERESOLUTION && e !== GameSettingsDefine_1.EFunction.HIGHESTFPS && e !== GameSettingsDefine_1.EFunction.ANTIALISING || OpenHarmonySdkController.UpdateGameConfigInfo()
 };
-OpenHarmonySdkController.hMv = e =>
+OpenHarmonySdkController.GUv = e =>
 {
     OpenHarmonySdkController.UpdateGameConfigInfo()
 };

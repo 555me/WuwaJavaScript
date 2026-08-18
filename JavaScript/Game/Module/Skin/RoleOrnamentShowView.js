@@ -35,7 +35,7 @@ class RoleOrnamentShowView extends UiTickViewBase_1.UiTickViewBase
         this.OpenParam = void 0;
         this.BIl = void 0;
         this.$XC = void 0;
-        this.vkv = void 0;
+        this.Cuy = void 0;
         this.CameraInputComponent = new UiCameraInputComponent_1.UiCameraInputComponent;
         this.lqe = void 0;
         this.dmo = void 0;
@@ -43,7 +43,7 @@ class RoleOrnamentShowView extends UiTickViewBase_1.UiTickViewBase
         this.qWt = void 0;
         this.Tu_ = 0;
         this.Iu_ = !1;
-        this.f70 = !1;
+        this.o90 = !1;
         this.oyp = () => new SkinRewardItemGrid_1.SkinRewardItemGrid;
         this.$Ge = () =>
         {
@@ -92,7 +92,7 @@ class RoleOrnamentShowView extends UiTickViewBase_1.UiTickViewBase
             s && i === s && this.Og()
         }
     }
-    get C70()
+    get n90()
     {
         return void 0 !== this.ryp
     }
@@ -113,7 +113,7 @@ this.zSl]]
     }
     async OnHandlePostLoadSceneAsync(i)
     {
-        this.dmo || (this.dmo = await ControllerHolder_1.ControllerHolder.RoleController.LoadUiSceneRoleActorByConfigIdAsync(12; this.vkv; this.BIl); this.IsDestroyOrDestroying) || ((this.dmo.Model?.CheckGetComponent(1))?.SetTransformByTag("RoleCase"), UiSceneManager_1.UiSceneManager.AddUiShowRoomShowActor(this.dmo, !0); this.g4C(); this.F3f())
+        this.dmo || (this.dmo = await ControllerHolder_1.ControllerHolder.RoleController.LoadUiSceneRoleActorByConfigIdAsync(12; this.Cuy; this.BIl); this.IsDestroyOrDestroying) || ((this.dmo.Model?.CheckGetComponent(1))?.SetTransformByTag("RoleCase"), UiSceneManager_1.UiSceneManager.AddUiShowRoomShowActor(this.dmo, !0); this.g4C(); this.F3f())
     }
     OnStart()
     {
@@ -122,7 +122,7 @@ this.zSl]]
         this.lqe.SetCloseCallBack(this.$Ge);
         this.lqe.SetTitleLocalText("UiDynamicTab_222_TabName");
         this.lqe.SetTitleIcon("/Game/Aki/UI/UIResources/Common/Atlas/TabIcon/SP_IconRoleAccessoriesSkin.SP_IconRoleAccessoriesSkin");
-        var i = this.C70;
+        var i = this.n90;
         this.lqe.SetHelpBtnActive(i);
         this.lqe.SetHomeBtnShowState(i), i && this.lqe.SetHelpCallBack(this.dtt);
         this.GetItem(7).SetUIActive(!1);
@@ -195,7 +195,7 @@ this.zSl]]
             this.BIl = i ?? e[0]
         }
         else this.BIl = i;
-        this.vkv = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(this.BIl).GetRoleId(), void 0 === this.OpenParam.SkinId && UiSceneManager_1.UiSceneManager.HasRoleSystemRoleActor() && (e = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor()?.Model?.CheckGetComponent(13)) && e.RoleConfigId === this.vkv && (this.BIl = e.RoleSkinId)
+        this.Cuy = ModelManager_1.ModelManager.RoleSkinModel.GetRoleSkinData(this.BIl).GetRoleId(), void 0 === this.OpenParam.SkinId && UiSceneManager_1.UiSceneManager.HasRoleSystemRoleActor() && (e = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor()?.Model?.CheckGetComponent(13)) && e.RoleConfigId === this.Cuy && (this.BIl = e.RoleSkinId)
     }
     x11(i = !0)
     {
@@ -287,7 +287,7 @@ this.zSl]]
     OnTick(i)
     {
         var e, t, s;
-        this.C70 && (t = this.ryp.GetCurrentGoodsData()) && (s = t.GetGoodsData()?.Id ?? 0; e = t.HasDiscount(); t = t.InSellTime(); this.Tu_ !== s && (this.Tu_ = s; this.Iu_ = e; this.f70 = t); this.Iu_ === e && this.f70 === t || (this.Iu_ = e; this.f70 = t, (s = new ConfirmBoxDefine_1.ConfirmBoxDataNew(131)).FunctionMap.set(1, () =>
+        this.n90 && (t = this.ryp.GetCurrentGoodsData()) && (s = t.GetGoodsData()?.Id ?? 0; e = t.HasDiscount(); t = t.InSellTime(); this.Tu_ !== s && (this.Tu_ = s; this.Iu_ = e; this.o90 = t); this.Iu_ === e && this.o90 === t || (this.Iu_ = e; this.o90 = t, (s = new ConfirmBoxDefine_1.ConfirmBoxDataNew(131)).FunctionMap.set(1, () =>
         {
             this.CloseMe()
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(s)))

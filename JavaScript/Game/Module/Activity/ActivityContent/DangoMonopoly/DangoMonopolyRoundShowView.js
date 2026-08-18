@@ -26,7 +26,7 @@ class DangoMonopolyRoundShowView extends DangoMonopolyViewBase_1.DangoMonopolyVi
     }
     Es_()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 69; this.constructor.name, ["DataParam";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("DangoMonopoly", 70; this.constructor.name, ["DataParam";
 this.OpenParam])
     }
     async OnBeforeStartAsync()

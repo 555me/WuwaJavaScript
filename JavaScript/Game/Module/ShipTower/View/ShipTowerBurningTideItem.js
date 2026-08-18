@@ -42,7 +42,7 @@ class ShipTowerBurningTideItem extends UiPanelBase_1.UiPanelBase
     }
     jpu(e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("ShipTower", 78, "ShipTowerBurningTideItem 播放序列", ["sequenceName", e]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("ShipTower", 79, "ShipTowerBurningTideItem 播放序列", ["sequenceName", e]);
         this.SPe?.StopCurrentSequence();
         this.SPe?.PlaySequencePurely(e)
     }

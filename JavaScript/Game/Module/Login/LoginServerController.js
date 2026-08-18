@@ -39,7 +39,7 @@ class LoginServerController extends UiControllerBase_1.UiControllerBase
             ModelManager_1.ModelManager.LoginServerModel.AddRegionPingValue(e, LoginServerModel_1.DEFAULTPING)
         }), e.forEach(e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "尝试ping", ["ipAddress", e.PingUrl]), UE.KuroStaticLibrary.IcmpPing(e.PingUrl, ICMP_TIME_OUT, LoginServerController.IcmpPingCallBack)
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "尝试ping", ["ipAddress", e.PingUrl]), UE.KuroStaticLibrary.IcmpPing(e.PingUrl, ICMP_TIME_OUT, LoginServerController.IcmpPingCallBack)
         }))
     }
     static TryGetServerPlayerInfo()
@@ -50,7 +50,7 @@ class LoginServerController extends UiControllerBase_1.UiControllerBase
     }
     static GetLoginPlayerInfo(e, r, o, n, t)
     {
-        "" !== r && "" !== n && (e = PublicUtil_1.PublicUtil.GetGARUrl(e, r, o, n, t), Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "获得GetLoginPlayerInfo", ["url", e]), e ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 8, "获得登录玩家数据", ["http", e]), Http_1.Http.Get(e, void 0; this.LEi)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "没有GetLoginPlayerInfo"))
+        "" !== r && "" !== n && (e = PublicUtil_1.PublicUtil.GetGARUrl(e, r, o, n, t), Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "获得GetLoginPlayerInfo", ["url", e]), e ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 8, "获得登录玩家数据", ["http", e]), Http_1.Http.Get(e, void 0; this.LEi)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 28, "没有GetLoginPlayerInfo"))
     }
     static OnClear()
     {
@@ -71,11 +71,11 @@ LoginServerController.TEi = (e, r, o, n, t, l, i) =>
 };
 LoginServerController.D3t = (e, r) =>
 {
-    ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() && ModelManager_1.ModelManager.LoginServerModel.RefreshIpPing(e, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "IcmpCallBack", ["ipAddress", e], ["time", r])
+    ControllerHolder_1.ControllerHolder.KuroSdkController.GetIfGlobalSdk() && ModelManager_1.ModelManager.LoginServerModel.RefreshIpPing(e, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 28, "IcmpCallBack", ["ipAddress", e], ["time", r])
 };
 LoginServerController.LEi = (e, r, o) =>
 {
-    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 27, "获取SetLoginPlayerInfoData", ["data", o]);
-    200 === r && (r = Json_1.Json.Parse(o)) && (0 !== r.Code ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 27, "SetLoginPlayerInfoData Code失败", ["Code id", r.Code]) : 0 !== r.SdkLoginCode ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 27, "SetLoginPlayerInfoData SdkLoginCode失败", ["SdkLoginCode id", r.SdkLoginCode]) : (ModelManager_1.ModelManager.LoginServerModel.SetPlayerLoginInfo(r.UserId, r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGetLoginPlayerInfo)))
+    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 28, "获取SetLoginPlayerInfoData", ["data", o]);
+    200 === r && (r = Json_1.Json.Parse(o)) && (0 !== r.Code ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 28, "SetLoginPlayerInfoData Code失败", ["Code id", r.Code]) : 0 !== r.SdkLoginCode ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 28, "SetLoginPlayerInfoData SdkLoginCode失败", ["SdkLoginCode id", r.SdkLoginCode]) : (ModelManager_1.ModelManager.LoginServerModel.SetPlayerLoginInfo(r.UserId, r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGetLoginPlayerInfo)))
 };
 //# sourceMappingURL=LoginServerController.js.map

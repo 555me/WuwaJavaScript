@@ -15,12 +15,12 @@ class MotorcycleDiyPresetItem extends GridProxyAbstract_1.GridProxyAbstract
         super(...arguments);
         this.Pe = void 0;
         this.OnClickToggleBack = void 0;
-        this.CDp = void 0;
-        this.pDp = -1;
-        this.vDp = () => new MotorcycleDiyPresetIconItem;
+        this.vDp = void 0;
+        this.yDp = -1;
+        this.SDp = () => new MotorcycleDiyPresetIconItem;
         this.jbe = () =>
         {
-            this.OnClickToggleBack?.(this.Pe; this.pDp; this.GetExtendToggle(0))
+            this.OnClickToggleBack?.(this.Pe; this.yDp; this.GetExtendToggle(0))
         }
     }
     OnRegisterComponent()
@@ -31,11 +31,11 @@ this.jbe]]
     }
     OnStart()
     {
-        this.CDp = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3); this.vDp; this.GetItem(4).GetOwner())
+        this.vDp = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3); this.SDp; this.GetItem(4).GetOwner())
     }
     Refresh(t, e, i)
     {
-        this.pDp = i;
+        this.yDp = i;
         this.RefreshPresetInfo(t)
     }
     RefreshPresetInfo(t)
@@ -44,10 +44,10 @@ this.jbe]]
         var e = this.GetText(2);
         i = this.GetArtText(5);
         e = (e.SetText(t.Name), !t.IsCurEquipped);
-        s = this.pDp + 1;
+        s = this.yDp + 1;
         if (i.SetText(e ? "0" + s.toString() : ""), 0 < t.OfficialId) i = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorPresetConfig(t.OfficialId);
         this.SetTextureByPath(i.Icon; this.GetTexture(1));
-        this.CDp.RefreshByData([]);
+        this.vDp.RefreshByData([]);
         else
         {
             e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorFrameConfig(t.FrameId);
@@ -60,7 +60,7 @@ this.jbe]]
             {
                 0 < t && (t = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorDecorationConfig(t), r.push(t.DecorationsIconPath))
             });
-            this.CDp.RefreshByData(r)
+            this.vDp.RefreshByData(r)
         }
     }
     OnSelected()

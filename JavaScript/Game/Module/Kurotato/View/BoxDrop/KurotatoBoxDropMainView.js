@@ -25,22 +25,22 @@ class KurotatoBoxDropMainView extends UiViewBase_1.UiViewBase
         this.eVi = new KurotatoCardInfoItem_1.KurotatoCardInfoItem;
         this.ldC = new ButtonItem_1.ButtonItem;
         this._dC = new ButtonItem_1.ButtonItem;
-        this.Uxv = !1;
+        this.Qey = !1;
         this.udC = () =>
         {
-            this.Uxv = !1;
+            this.Qey = !1;
             this.jcC();
-            this.e_0()
+            this.a_0()
         };
         this.cdC = () =>
         {
-            this.xxv(!1)
+            this.Xey(!1)
         };
         this.mdC = () =>
         {
-            this.xxv(!0)
+            this.Xey(!0)
         };
-        this.Ngv = (e, t) =>
+        this.fSv = (e, t) =>
         {
             e ? this.OcC.ShowAttrPreview(t) : this.OcC.ClearAttrPreview()
         }
@@ -80,7 +80,7 @@ this.gdC()])
     async Y5i()
     {
         await this.eVi.CreateThenShowByActorAsync(this.GetItem(4).GetOwner());
-        this.eVi.SetAttrPreviewCb(this.Ngv)
+        this.eVi.SetAttrPreviewCb(this.fSv)
     }
     async nQm()
     {
@@ -95,7 +95,7 @@ this.gdC()])
     OnStart()
     {
         this.jcC();
-        this.e_0();
+        this.a_0();
         this.OcC.SetTitleLocalText("Kurotato_Reward_Title")
     }
     OnBeforeShow()
@@ -127,16 +127,16 @@ this.gdC()])
         });
         this.ldC.SetLocalTextNew("PrefabTextItem_538048862_Text"; e.GetChestSoldPrice())
     }
-    e_0()
+    a_0()
     {
         var e = ModelManager_1.ModelManager.KurotatoModel;
         t = e.GetChestRewardIndex();
         e = e.GetChestRewardCount();
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "PrefabTextItem_1132806154_Text", t.toString(), e.toString())
     }
-    async xxv(e)
+    async Xey(e)
     {
-        this.Uxv || (this.Uxv = !0, await ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoChestRewardSelect(e)) || (this.Uxv = !1)
+        this.Qey || (this.Qey = !0, await ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoChestRewardSelect(e)) || (this.Qey = !1)
     }
 }
 exports.KurotatoBoxDropMainView = KurotatoBoxDropMainView;

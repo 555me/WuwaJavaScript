@@ -60,24 +60,24 @@ class UiBehaviorGachaSequence
     }
     async PreLoadLevelSequence(e)
     {
-        e <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("GachaSequencePlayer", 58, "Invalid roleId", ["roleId", e]) : this.cVi.has(e) ? Log_1.Log.CheckError() && Log_1.Log.Error("GachaSequencePlayer", 58, "LevelSequenceActor already cached", ["roleId", e]) : await PersonalUtil_1.PersonalUtil.PreloadRoleSequence(e; this.cVi; this.Fpd)
+        e <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("GachaSequencePlayer", 59, "Invalid roleId", ["roleId", e]) : this.cVi.has(e) ? Log_1.Log.CheckError() && Log_1.Log.Error("GachaSequencePlayer", 59, "LevelSequenceActor already cached", ["roleId", e]) : await PersonalUtil_1.PersonalUtil.PreloadRoleSequence(e; this.cVi; this.Fpd)
     }
-    PlayRoleSequence(r)
+    PlayRoleSequence(r; a = 0)
     {
         if (r && !(r <= 0))
         {
-            const a = this.cVi.get(r);
-            a ? this.RoleShowSequence ? (UiLayer_1.UiLayer.SetShowMaskLayer("PersonalRootView", !0), AudioSystem_1.AudioSystem.PostEvent(PersonalDefine_1.STOP_AUDIO_EVENT_NAME, void 0,
+            const i = this.cVi.get(r);
+            i ? this.RoleShowSequence ? (UiLayer_1.UiLayer.SetShowMaskLayer("PersonalRootView", !0), AudioSystem_1.AudioSystem.PostEvent(PersonalDefine_1.STOP_AUDIO_EVENT_NAME, void 0,
             {
                 CallbackMask: 1,
                 CallbackHandler: e =>
                 {
                     0 === e && (this.RoleShowSequence?.Pause(); this.RoleShowSequence?.GoToEndAndStop(0), TimerSystem_1.GameplayTimerSystem.Next(() =>
                     {
-                        this.jQc(r, a), UiLayer_1.UiLayer.SetShowMaskLayer("PersonalRootView", !1)
+                        this.jQc(r, i), UiLayer_1.UiLayer.SetShowMaskLayer("PersonalRootView", !1), 0 < a && a !== r && this.ReleaseLevelSequenceActor(a)
                     }))
                 }
-            })) : this.jQc(r, a) : Log_1.Log.CheckError() && Log_1.Log.Error("GachaSequencePlayer", 58, "UiBehaviorGachaSequence 未找到SequenceActor", ["roleId", r])
+            })) : (this.jQc(r, i), 0 < a && a !== r && this.ReleaseLevelSequenceActor(a)) : Log_1.Log.CheckError() && Log_1.Log.Error("GachaSequencePlayer", 59, "UiBehaviorGachaSequence 未找到SequenceActor", ["roleId", r])
         }
     }
     jQc(e, r)
@@ -104,11 +104,11 @@ class UiBehaviorGachaSequence
                 this.RoleShowSequence.PlayTo(new UE.MovieSceneSequencePlaybackParams(i, 0, "A", 2, 0))
             }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("GachaSequencePlayer", 58, "未设置SceneSequenceCamera")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("GachaSequencePlayer", 59, "未设置SceneSequenceCamera")
     }
     PlayEmptySequence()
     {
-        this.Kma ? (this.StopCurrentSequence(); this.Hha?.UpdateGachaShowItem(3, 4), CameraController_1.CameraController.SetViewTarget(this.Kma, "RoleNewJoinView.SceneEmptyCamera")) : Log_1.Log.CheckError() && Log_1.Log.Error("GachaSequencePlayer", 58, "未设置SceneEmptyCamera")
+        this.Kma ? (this.StopCurrentSequence(); this.Hha?.UpdateGachaShowItem(3, 4), CameraController_1.CameraController.SetViewTarget(this.Kma, "RoleNewJoinView.SceneEmptyCamera")) : Log_1.Log.CheckError() && Log_1.Log.Error("GachaSequencePlayer", 59, "未设置SceneEmptyCamera")
     }
     StopCurrentSequence()
     {
@@ -117,7 +117,7 @@ class UiBehaviorGachaSequence
     SetSequencePlayBackSetting(e, r)
     {
         var a = this.cVi.get(e);
-        a ? a.PlaybackSettings = r : Log_1.Log.CheckError() && Log_1.Log.Error("GachaSequencePlayer", 58, "UiBehaviorGachaSequence 未找到SequenceActor", ["roleId", e])
+        a ? a.PlaybackSettings = r : Log_1.Log.CheckError() && Log_1.Log.Error("GachaSequencePlayer", 59, "UiBehaviorGachaSequence 未找到SequenceActor", ["roleId", e])
     }
     ReleaseLevelSequenceActor(e)
     {

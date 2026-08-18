@@ -126,7 +126,7 @@ this.CdInternal]), Time_1.Time.WorldTimeSeconds < this.CdInternal) this.Finish(!
                 s && Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 6, "AnimalDebug QueryFlee2 FindTarget Failed"), void this.Finish(!1)
             }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "错误的Controller类型", ["Type";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 30, "错误的Controller类型", ["Type";
 t.GetClass().GetName()]);
         this.FinishExecute(!1)
     }

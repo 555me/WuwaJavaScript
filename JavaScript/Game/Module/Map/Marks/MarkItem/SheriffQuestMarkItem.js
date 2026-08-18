@@ -17,10 +17,10 @@ class SheriffQuestMarkItem extends ConfigMarkItem_1.ConfigMarkItem
         super(e, r, i, t, a, n);
         this.InnerView = void 0;
         this.QuestId = 0;
-        this.dI0 = 1;
+        this.yI0 = 1;
         this.TextVisibleScale = 0;
         e = ConfigManager_1.ConfigManager.SheriffConfig?.GetQuestConfigByMarkId(this.MarkId);
-        e && (this.QuestId = e.QuestId; this.dI0 = e.QuestType; this.TextVisibleScale = e.TextVisibleScale)
+        e && (this.QuestId = e.QuestId; this.yI0 = e.QuestType; this.TextVisibleScale = e.TextVisibleScale)
     }
     OnInitialize()
     {
@@ -43,11 +43,11 @@ class SheriffQuestMarkItem extends ConfigMarkItem_1.ConfigMarkItem
     get IconPath()
     {
         var e = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(this.QuestId);
-        return this.mI0(this.dI0, e)
+        return this.SI0(this.yI0, e)
     }
     set IconPath(e)
     {}
-    mI0(e, r)
+    SI0(e, r)
     {
         e = SheriffDefine_1.sheriffQuestMarkIconRecord[e][r];
         return ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(e) ?? ""

@@ -85,7 +85,7 @@ this.qha]]
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(7));
         this.lqe.SetCloseCallBack(this.Jvt);
         this.p5i = this.OpenParam;
-        this.p5i ? (this.m8t = new ButtonItem_1.ButtonItem(this.GetButton(9).RootUIComp); this.xqe = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0); this.GetItem(1).GetOwner(); this.Y5i); t = this.fwd(); this.GetItem(6).SetUIActive(0 < t.length); this.xqe.RefreshByData(t), 0 < t.length && (this.xqe.SelectGridProxy(0); this.E6d = t[0]; this.RefreshCardInfo(this.E6d)); this.p5i.IsOtherData ? this.m8t.SetUiActive(!1) : (this.m8t.SetUiActive(!0); this.I6d(this.E6d); this.m8t.SetFunction(this.p5t))) : Log_1.Log.CheckError() && Log_1.Log.Error("Personal", 58, "PersonalCardView Invalid OpenParam")
+        this.p5i ? (this.m8t = new ButtonItem_1.ButtonItem(this.GetButton(9).RootUIComp); this.xqe = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0); this.GetItem(1).GetOwner(); this.Y5i); t = this.fwd(); this.GetItem(6).SetUIActive(0 < t.length); this.xqe.RefreshByData(t), 0 < t.length && (this.xqe.SelectGridProxy(0); this.E6d = t[0]; this.RefreshCardInfo(this.E6d)); this.p5i.IsOtherData ? this.m8t.SetUiActive(!1) : (this.m8t.SetUiActive(!0); this.I6d(this.E6d); this.m8t.SetFunction(this.p5t))) : Log_1.Log.CheckError() && Log_1.Log.Error("Personal", 59, "PersonalCardView Invalid OpenParam")
     }
     OnAddEventListener()
     {

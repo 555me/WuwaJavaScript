@@ -32,6 +32,8 @@ class MapDebugger
             }
             StringUtils_1.StringUtils.IsEmpty(t) && (t = "PlayPointClearDesc_Text")
         }
+        d = 0 !== a ? ConfigManager_1.ConfigManager.MapConfig.GetEntityConfigByMapIdAndEntityId(r.MapId, a)?.AreaId ?? 0 : 0;
+        n = 0 !== a ? ModelManager_1.ModelManager.MapModel.GetMarkAreaText(r.MapId, a) : "";
         return `
         ------------------------标记信息Start--------------------
 
@@ -49,9 +51,9 @@ class MapDebugger
 
         归属迷雾FogHide:${$?.FogHide}
 
-        区域Id:${ConfigManager_1.ConfigManager.MapConfig.GetEntityConfigByMapIdAndEntityId(r.MapId,a)?.AreaId??0}
+        区域Id:${d}
 
-        区域名字:${ModelManager_1.ModelManager.MapModel.GetMarkAreaText(r.MapId,a)}
+        区域名字:${n}
 
         分层地图Id:${r.GetMultiMapId()}
 
@@ -95,9 +97,10 @@ class MapDebugger
     {
         var a = r.MarkItemEntity.GetComponent(18)?.EntityId ?? 0;
         e = MarkUiUtils_1.MarkUiUtils.FindNearbyValidGotoMark(e, r), $ = r.MarkItemEntity.GetComponent(15)?.MapMarkConfig;
+        i = 0 !== a ? ConfigManager_1.ConfigManager.MapConfig.GetEntityConfigByMapIdAndEntityId(r.MapId, a)?.AreaId ?? 0 : 0;
         return `---简单标记信息Start---        
 标记Id:${r.MarkId}类型:${r.MarkType}地图Id:${r.MapId} 副本Id:${r.InstanceDungeonId}        
-追踪区域:${r.TrackAreaId}迷雾FogHide:${$?.FogHide}区域:${ConfigManager_1.ConfigManager.MapConfig.GetEntityConfigByMapIdAndEntityId(r.MapId,a)?.AreaId??0}分层地图Id:${r.GetMultiMapId()}        
+追踪区域:${r.TrackAreaId}迷雾FogHide:${$?.FogHide}区域:${i}分层地图Id:${r.GetMultiMapId()}        
 世界坐标X:${r.WorldPosition.X.toFixed(2)},世界坐标Y:${r.WorldPosition.Y.toFixed(2)},世界坐标Z:${r.WorldPosition.Z.toFixed(2)}        
 Ui坐标X:${r.UiPosition.X.toFixed(2)},Ui坐标Y:${r.UiPosition.Y.toFixed(2)},Ui坐标Z:${r.UiPosition.Z.toFixed(2)}        
 重力方向:${r.MarkItemEntity.GamePlay.Gravity} 配置Id:${$?.MarkId} 玩法Id:${$?.RelativeId} 玩法绑定的副本Id:${r.MarkItemEntity.GetComponent(15)?.MapMarkConfig?.RelativeDungeonId}        
@@ -108,7 +111,7 @@ Ui坐标X:${r.UiPosition.X.toFixed(2)},Ui坐标Y:${r.UiPosition.Y.toFixed(2)},Ui
     }
     static PrintMarkItemDumpInfo(e, r)
     {
-        MapLogger_1.MapLogger.Debug(63, "地图调试信息->当前标记ItemDump信息", ["标记信息", MapDebugger.I4c(e, r)])
+        MapLogger_1.MapLogger.Debug(64, "地图调试信息->当前标记ItemDump信息", ["标记信息", MapDebugger.I4c(e, r)])
     }
     static PrintTrackDataInfo(e, r)
     {
@@ -150,7 +153,7 @@ Ui坐标X:${r.UiPosition.X.toFixed(2)},Ui坐标Y:${r.UiPosition.Y.toFixed(2)},Ui
         MultiMapId:${r.MultiMapId}
 
         ------------------------追踪信息End------------------`;
-        MapLogger_1.MapLogger.Warn(63, "地图调试信息->" + e, ["追踪信息", r])
+        MapLogger_1.MapLogger.Warn(64, "地图调试信息->" + e, ["追踪信息", r])
     }
 }
 exports.MapDebugger = MapDebugger;

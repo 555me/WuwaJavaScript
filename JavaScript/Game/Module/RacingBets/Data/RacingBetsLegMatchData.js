@@ -149,7 +149,7 @@ class RacingBetsLegMatchData
         this.iTc = Number(MathUtils_1.MathUtils.LongToBigInt(t.Zz_.cps));
         this.rTc = Number(MathUtils_1.MathUtils.LongToBigInt(t.Zz_.dps));
         this.oTc = Number(MathUtils_1.MathUtils.LongToBigInt(t.Jz_.cps));
-        this.nTc = Number(MathUtils_1.MathUtils.LongToBigInt(t.Jz_.dps)), Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 78, "RacingBetsLegMatchData Init", ["Id";
+        this.nTc = Number(MathUtils_1.MathUtils.LongToBigInt(t.Jz_.dps)), Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 79, "RacingBetsLegMatchData Init", ["Id";
 this.Id], ["MatchWholeStartTimeInternal";
 this.DDC], ["MatchWholeEndTimeInternal";
 this.vS1], ["BetsStartTimeInternal";
@@ -161,7 +161,7 @@ this.nTc]);
     }
     RefreshBetInfo(t)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 58, "RacingBetsLegMatchData刷新下注信息", ["Id";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("RacingBets", 59, "RacingBetsLegMatchData刷新下注信息", ["Id";
 this.Id], ["BetDangoId", t.Kz_], ["BetGearId", t.Xz_], ["BetGearCash", t.Yz_], ["Odds", t.YZ_], ["OddsVersion", t.zZ_], ["LeaveCancelNum", t.sJ_], ["OddsReward", t.pn1]);
         this.KIc = 0 < t.Kz_;
         this.XIc = t.Kz_;
@@ -289,14 +289,14 @@ this.Id], ["BetDangoId", t.Kz_], ["BetGearId", t.Xz_], ["BetGearCash", t.Yz_], [
     }
     GetChampionDangoId()
     {
-        return this.aTc.length <= 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 58, "半场赛没有排名数据", ["LegMatchId";
+        return this.aTc.length <= 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 59, "半场赛没有排名数据", ["LegMatchId";
 this.Id]), 0) : this.aTc[0]
     }
     GetDangoActorData(t)
     {
         for (const e of this.Bxc)
             if (e.DangoId === t) return e;
-        Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 58, "RacingBetsLegMatchData Invalid DangoId", ["MatchId";
+        Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 59, "RacingBetsLegMatchData Invalid DangoId", ["MatchId";
 this.Id], ["DangoId", t])
     }
     GetAllDangoActorDataList()
@@ -325,7 +325,7 @@ this.Id], ["DangoId", t])
             DangoCamera: StringUtils_1.EMPTY_STRING,
             DangoOffset: 0
         };
-        Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 58, "半场赛没有排名数据", ["LegMatchId";
+        Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 59, "半场赛没有排名数据", ["LegMatchId";
 this.Id])
     }
     GetDangoBroadcastText()

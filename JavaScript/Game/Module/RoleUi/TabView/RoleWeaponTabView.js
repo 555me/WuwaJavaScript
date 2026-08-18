@@ -89,7 +89,7 @@ this.fil]]
     }
     async OnBeforeStartAsync()
     {
-        this.d1o = this.ExtraParams, void 0 === this.d1o ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleViewAgent为空", ["界面名称", "RoleWeaponTabView"]) : await Promise.all([this.vil();
+        this.d1o = this.ExtraParams, void 0 === this.d1o ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 59, "RoleViewAgent为空", ["界面名称", "RoleWeaponTabView"]) : await Promise.all([this.vil();
 this.Mil();
 this.qvC()])
     }
@@ -125,7 +125,7 @@ this.qvC()])
     {
         var e = this.d1o.GetCurSelectRoleData();
         i = ModelManager_1.ModelManager.WeaponModel.GetWeaponDataByRoleDataId(e.GetDataId());
-        void 0 === i ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleWeaponTabView获取不到武器数据", ["roleId";
+        void 0 === i ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 59, "RoleWeaponTabView获取不到武器数据", ["roleId";
 e.GetDataId()]) : (this.ICo.UpdateComponent(i); i = ModelManager_1.ModelManager.WeaponModel.RedDotWeaponBreachCondition(e.GetDataId()); e = ModelManager_1.ModelManager.WeaponModel.RedDotWeaponResonanceConditionByRole(e.GetDataId()); this.ICo.UpdateWeaponBreachRedDot(i || e); this.Sil(); this.lpl(); this.BNe(); this.OvC())
     }
     Sil()

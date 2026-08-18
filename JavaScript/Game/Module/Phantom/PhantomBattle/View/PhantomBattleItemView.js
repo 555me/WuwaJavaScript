@@ -17,7 +17,8 @@ class PhantomFetterItemData
     constructor()
     {
         this.PhantomFetterGroup = void 0;
-        this.RoleId = 0
+        this.RoleId = 0;
+        this.RecommendGroupIds = []
     }
 }
 exports.PhantomFetterItemData = PhantomFetterItemData;
@@ -61,15 +62,20 @@ this.BTt]]
     }
     Eo_()
     {
-        var t = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleFetterRecommendInfo(this.fGt.RoleId);
-        let e = !1;
-        if (t)
-            for (const i of t)
-                if (i.GetRecommendFetterGroupId() === this.fGt.PhantomFetterGroup.Id)
-                {
-                    e = !0;
-                    break
-                } this.GetItem(5).SetUIActive(e)
+        var e = this.fGt.PhantomFetterGroup.Id;
+        if (0 < this.fGt.RecommendGroupIds.length) this.GetItem(5).SetUIActive(this.fGt.RecommendGroupIds.includes(e));
+        else
+        {
+            var i = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleFetterRecommendInfo(this.fGt.RoleId);
+            let t = !1;
+            if (i)
+                for (const s of i)
+                    if (s.GetRecommendFetterGroupId() === e)
+                    {
+                        t = !0;
+                        break
+                    } this.GetItem(5).SetUIActive(t)
+        }
     }
     RefreshName()
     {

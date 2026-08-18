@@ -53,7 +53,7 @@ class CountDownChallengeView extends UiViewBase_1.UiViewBase
         e = (this.MYt = e.TimerEndTime; this.Gqa = e.UiTitleKey; this.AYt = this.GetArtText(2); this.kqa = this.GetArtText(3); this.SequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem); this.Nqa = this.AYt.GetArtTextData(), ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("TextData_NumB1"));
         ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.LGUIArtTextData, (e, t) =>
         {
-            e && e.IsValid() ? this.Fqa = e : Log_1.Log.CheckError() && Log_1.Log.Error("UiImageSetting", 18, "CountDownChallengeView找不到artTextData：TextData_NumB1")
+            e && e.IsValid() ? this.Fqa = e : Log_1.Log.CheckError() && Log_1.Log.Error("UiImageSetting", 19, "CountDownChallengeView找不到artTextData：TextData_NumB1")
         }, 100; this.MemoryTag)
     }
     OnAddEventListener()

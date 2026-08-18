@@ -50,7 +50,7 @@ this.Huu]]
     {
         var e = this.OpenParam;
         o = e?.H4u;
-        void 0 === e || void 0 === o ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "弗洛洛牧场副本成功结算界面参数错误") : (this.mHu.RefreshAsync(o); this.GetButton(1).RootUIComp.SetUIActive(o.BSu), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFloroRanchSuccessSettleViewOpen, o.BSu))
+        void 0 === e || void 0 === o ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 59, "弗洛洛牧场副本成功结算界面参数错误") : (this.mHu.RefreshAsync(o); this.GetButton(1).RootUIComp.SetUIActive(o.BSu), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFloroRanchSuccessSettleViewOpen, o.BSu))
     }
 }
 exports.FloroRanchDungeonSuccessSettleView = FloroRanchDungeonSuccessSettleView;

@@ -50,10 +50,10 @@ AntiCheatController.Aje = () =>
 AntiCheatController.Pje = () =>
 {
     var e = TimeUtil_1.TimeUtil.GetServerTimeStamp();
-    t = (.001 * (e - AntiCheatController.bje) >= HEARTBEAT_REPORT_INTERVAL && (ModelManager_1.ModelManager.AntiCheatModel.HasHeartbeatException() && (void 0 !== (t = ModelManager_1.ModelManager.AntiCheatModel.GetHeartbeatData()) ? LogReportController_1.LogReportController.LogReport(t) : !_a.yxl && ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && void 0 !== (t = ModelManager_1.ModelManager.LoginModel.GetSdkLoginConfig()?.Uid) && (Log_1.Log.CheckError() && Log_1.Log.Error("Temp", 21, "Data undefined", ["id", t]); _a.yxl = !0), ModelManager_1.ModelManager.AntiCheatModel.ResetHeartbeatException()); AntiCheatController.bje = e), e - AntiCheatController.Bje);
+    t = (.001 * (e - AntiCheatController.bje) >= HEARTBEAT_REPORT_INTERVAL && (ModelManager_1.ModelManager.AntiCheatModel.HasHeartbeatException() && (void 0 !== (t = ModelManager_1.ModelManager.AntiCheatModel.GetHeartbeatData()) ? LogReportController_1.LogReportController.LogReport(t) : !_a.yxl && ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() && void 0 !== (t = ModelManager_1.ModelManager.LoginModel.GetSdkLoginConfig()?.Uid) && (Log_1.Log.CheckError() && Log_1.Log.Error("Temp", 22, "Data undefined", ["id", t]); _a.yxl = !0), ModelManager_1.ModelManager.AntiCheatModel.ResetHeartbeatException()); AntiCheatController.bje = e), e - AntiCheatController.Bje);
     r = Heartbeat_1.Heartbeat.GetHeartbeatInterval();
     r = HEARTBEAT_EXCEPTION_FACTOR * r;
-    0 < AntiCheatController.Bje && t <= r && (ModelManager_1.ModelManager.AntiCheatModel.HitHeartbeatException(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Net", 21, "心跳过快");
+    0 < AntiCheatController.Bje && t <= r && (ModelManager_1.ModelManager.AntiCheatModel.HitHeartbeatException(), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Net", 22, "心跳过快");
     AntiCheatController.Bje = e
 };
 //# sourceMappingURL=AntiCheatController.js.map

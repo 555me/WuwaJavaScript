@@ -24,38 +24,39 @@ class RouletteAssemblyGridItem extends LoopScrollMediumItemGrid_1.LoopScrollMedi
     }
     OnStart()
     {
+        this.GetItemGridExtendToggle().bLockStateOnSelect = !0;
         this.SetUseFixedAsync(!0)
     }
     OnRefresh(t, e, r)
     {
-        var o = {
+        var i = {
             Type: 4,
             QualityType: "MediumItemGridQualitySpritePath",
             Data: t,
             IsOmitBottomText: !1,
             IsNewOverRedDot: !0
         };
-        i = (2 === t.GridType ? o.QualityId = t.QualityId : o.QualityId = 1, 0 !== t.RelativeIndex);
-        i = (i && (o.SortIndex = t.RelativeIndex), gridRedDotInfoList.find(e => e.Id === t.Id));
-        switch (i && (o.IsRedDotVisible = i.CheckFunction(t)), t.GridType)
+        o = (2 === t.GridType ? i.QualityId = t.QualityId : i.QualityId = 1, 0 !== t.RelativeIndex);
+        o = (o && (i.SortIndex = t.RelativeIndex), gridRedDotInfoList.find(e => e.Id === t.Id));
+        switch (o && (i.IsRedDotVisible = o.CheckFunction(t)), t.GridType)
         {
             case 0:
                 var s = t;
-                o.SpriteIconPath = s.IconPath;
-                o.BottomTextId = s.Name;
-                o.IsNewVisible = s.HasNew;
+                i.SpriteIconPath = s.IconPath;
+                i.BottomTextId = s.Name;
+                i.IsNewVisible = s.HasNew;
                 break;
             case 1:
                 s = t;
-                s.IconPath.includes("Atlas") ? o.SpriteIconPath = s.IconPath : o.IconPath = s.IconPath;
-                o.BottomTextId = t.Name;
+                s.IconPath.includes("Atlas") ? i.SpriteIconPath = s.IconPath : i.IconPath = s.IconPath;
+                i.BottomTextId = t.Name;
                 break;
             case 2:
                 var s = t;
-                s = (o.ItemConfigId = s.Id; o.BottomText = s.ItemNum.toString(), ModelManager_1.ModelManager.InventoryModel.GetCommonItemData(t.Id));
-                s && (s = s.GetConfig(); o.BuffIconType = s.ItemBuffType)
+                s = (i.ItemConfigId = s.Id; i.BottomText = s.ItemNum.toString(), ModelManager_1.ModelManager.InventoryModel.GetCommonItemData(t.Id));
+                s && (s = s.GetConfig(); i.BuffIconType = s.ItemBuffType)
         }
-        this.Apply(o);
+        this.Apply(i);
         this.Data.Index = r;
         this.SetSelected(e)
     }

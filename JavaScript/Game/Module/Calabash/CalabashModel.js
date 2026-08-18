@@ -351,7 +351,7 @@ class CalabashModel extends ModelBase_1.ModelBase
             for (const r of a)
                 if (r.FetterArray.includes(t)) return r.PropertyArray
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 75, "获取洗炼推荐配置失败, 请检查配置表", ["cost", e]);
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Calabash", 76, "获取洗炼推荐配置失败, 请检查配置表", ["cost", e]);
         return []
     }
     ClearOnlyShowData()

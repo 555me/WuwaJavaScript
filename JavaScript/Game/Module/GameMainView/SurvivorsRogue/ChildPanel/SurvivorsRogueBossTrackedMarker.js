@@ -88,11 +88,11 @@ class SurvivorsRogueBossTrackedMarker extends UiPanelBase_1.UiPanelBase
     }
     Recycle()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 79, "SurvivorsRogueBossTrackedMarker.Recycle"), UiActorPool_1.UiActorPool.RecycleAsync(this.MarkerActor; this.ResourceId)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 80, "SurvivorsRogueBossTrackedMarker.Recycle"), UiActorPool_1.UiActorPool.RecycleAsync(this.MarkerActor; this.ResourceId)
     }
     DelayRecycle()
     {
-        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 79, "SurvivorsRogueBossTrackedMarker.DelayRecycle"); this.AnimSequencePlayer.IsPlayingSequence("Start")) this.AnimSequencePlayer.StopSequenceByKey("Start");
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 80, "SurvivorsRogueBossTrackedMarker.DelayRecycle"); this.AnimSequencePlayer.IsPlayingSequence("Start")) this.AnimSequencePlayer.StopSequenceByKey("Start");
         else if (this.AnimSequencePlayer.IsPlayingSequence("Close")) return;
         this.AnimSequencePlayer.PlayOrReplaySequenceByName("Close")
     }

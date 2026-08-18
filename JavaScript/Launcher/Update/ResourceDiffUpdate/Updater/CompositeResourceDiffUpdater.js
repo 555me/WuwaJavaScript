@@ -29,14 +29,14 @@ class CompositeResourceDiffUpdater extends ResourceDiffUpdater_1.ResourceDiffUpd
     }
     async Init()
     {
-        this.g_v()
+        this.zmv()
     }
     async AnalysisManifests()
     {}
     CalculateSizeInfo()
     {
         for (const e of this.u9) e.CalculateSizeInfo();
-        this.g_v()
+        this.zmv()
     }
     async UpdateResourceProcedure()
     {
@@ -46,7 +46,7 @@ this.Name]);
         try
         {
             var e = await Promise.allSettled(this.u9.map(e => e.UpdateResourceProcedure()));
-            this.g_v();
+            this.zmv();
             for (const t of e)
                 if ("rejected" === t.status) throw t.reason
         }
@@ -57,7 +57,7 @@ this.Name]) : LauncherLog_1.LauncherLog.Error("composite update resource excepti
         }
         finally
         {
-            this.g_v();
+            this.zmv();
             this.InvokeDownloadFinishCallback()
         }
     }
@@ -83,10 +83,10 @@ this.Name]);
     }
     get ViewInfo()
     {
-        return this.g_v();
+        return this.zmv();
         this.ViewInfoInternal
     }
-    g_v()
+    zmv()
     {
         let e = 0n;
         t = 0n;

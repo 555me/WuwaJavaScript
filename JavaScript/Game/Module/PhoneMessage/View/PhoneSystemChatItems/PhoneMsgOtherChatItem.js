@@ -18,13 +18,7 @@ ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
 SyncGridProxyAbstract_1 = require("../../../Util/Grid/SyncGridProxyAbstract");
-SEQ_SEND_TEXT_1 = "Send_Text_1";
-SEQ_VOICE_PLAY = "Voice_Play_Loop";
-SEQ_VOICE_TXT_IN = "Voice_LoadText";
-SEQ_SEND_TEXT_2 = "Send_Text_2";
-SEQ_EMOTE_IN = "Emote_In";
-SEQ_PIC_IN = "Pic_In";
-SEQ_RED_TIPS = "Red_Tips";
+PhoneSystemChatItem_1 = require("../PhoneSystemChatItem");
 class OtherChatGridData
 {
     constructor(t)
@@ -48,10 +42,11 @@ class PhoneMsgOtherChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstrac
         this.PhoneMsgChatData = void 0;
         this.LevelSequencePlayer = void 0;
         this.OnItemClickDelegate = void 0;
-        this.VBv = void 0;
-        this._dv = void 0;
-        this.KIv = void 0;
-        this.QIv = void 0;
+        this.LinkButton = void 0;
+        this.gsy = void 0;
+        this.jpv = void 0;
+        this.i2v = void 0;
+        this.r2v = void 0;
         this.Ylf = () =>
         {
             var t = this.PhoneMsgChatData?.ContentNum ?? 0;
@@ -69,7 +64,7 @@ class PhoneMsgOtherChatItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstrac
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIItem], [6, UE.UITexture], [7, UE.UIItem], [8, UE.UIButtonComponent], [9, UE.UITexture], [10, UE.UISprite], [11, UE.UIText], [12, UE.UISprite], [13, UE.UIItem], [14, UE.UIItem], [15, UE.UIItem], [16, UE.UIText], [17, UE.UIButtonComponent]];
+        this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIText], [5, UE.UIItem], [6, UE.UITexture], [7, UE.UIItem], [8, UE.UIButtonComponent], [9, UE.UITexture], [10, UE.UISprite], [11, UE.UIText], [12, UE.UISprite], [13, UE.UIItem], [14, UE.UIItem], [15, UE.UIItem], [16, UE.UIText], [17, UE.UIButtonComponent], [18, UE.UIItem]];
         this.BtnBindInfo = [[8;
 this.Ylf], [17;
 this.IFc]]
@@ -77,15 +72,17 @@ this.IFc]]
     OnStart()
     {
         this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
+        this.LinkButton = new PhoneSystemChatItem_1.PhoneMsgLinkButton;
         var t = this.GetText(4);
-        i = this.GetText(2);
-        e = this.GetText(11);
+        e = this.GetText(2);
+        i = this.GetText(11);
         t.bGameRichText = !0;
         t.richText = !0;
-        i.bGameRichText = !0;
-        i.richText = !0;
         e.bGameRichText = !0;
-        e.richText = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgChatShowChange; this.v5C)
+        e.richText = !0;
+        i.bGameRichText = !0;
+        i.richText = !0, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhoneMsgChatShowChange; this.v5C);
+        this.LinkButton.CreateByActor(this.GetItem(18).GetOwner())
     }
     OnBeforeDestroy()
     {
@@ -126,14 +123,14 @@ this.IFc]]
     RefreshDisplayItem()
     {
         var t = this.PhoneMsgChatData.ContentType;
-        i = (this.GetItem(7).SetUIActive(!1); this.GetItem(5).SetUIActive(this.PhoneMsgChatData.IsSendError); this.GetTexture(6).SetUIActive(2 === t); this.GetButton(8).RootUIComp.SetUIActive(3 === t); 10 === t);
-        e = this.PhoneMsgChatData.IsVoicePlayed;
-        this.GetItem(13).SetUIActive(i);
-        this.GetItem(3).SetUIActive(1 === t || i);
-        this.GetSprite(12).SetUIActive(i && !e);
-        this.GetItem(14).SetUIActive(i && e);
+        e = (this.GetItem(7).SetUIActive(!1); this.GetItem(5).SetUIActive(this.PhoneMsgChatData.IsSendError); this.GetTexture(6).SetUIActive(2 === t); 3 === t ? (e = PhoneMessageAttachmentById_1.configPhoneMessageAttachmentById.GetConfig(this.PhoneMsgChatData.ContentNum)?.Type; this.GetButton(8).RootUIComp.SetUIActive("Image" === e || "Spine" === e); this.GetItem(18).SetUIActive("InformationView" === e)) : (this.GetItem(18).SetUIActive(!1); this.GetButton(8).RootUIComp.SetUIActive(!1)); 10 === t);
+        i = this.PhoneMsgChatData.IsVoicePlayed;
+        this.GetItem(13).SetUIActive(e);
+        this.GetItem(3).SetUIActive(1 === t || e);
+        this.GetSprite(12).SetUIActive(e && !i);
+        this.GetItem(14).SetUIActive(e && i);
         this.GetItem(15).SetUIActive(!1);
-        this.GetText(16).SetUIActive(i && e);
+        this.GetText(16).SetUIActive(e && i);
         this.GetButton(17).SetSelfInteractive(1 !== t)
     }
     RefreshTimeText()
@@ -146,15 +143,15 @@ this.IFc]]
         this.GetText(11).SetText(this.PhoneMsgChatData.SpeakerName);
         this.v5C();
         var t = this.GetTexture(1);
-        i = this.PhoneMsgChatData.SpeakerIcon;
-        i ? (i = ModelManager_1.ModelManager.PersonalModel.GetPlayerHeadData(i, !1); this.SetTextureShowUntilLoaded(i.GetRoleHeadIconCircle(), t)) : (i = this.PhoneMsgChatData.SpeakerHeadIconPath, StringUtils_1.StringUtils.IsEmpty(i) ? t.SetUIActive(!1) : this.SetTextureShowUntilLoaded(i, t))
+        e = this.PhoneMsgChatData.SpeakerIcon;
+        e ? (e = ModelManager_1.ModelManager.PersonalModel.GetPlayerHeadData(e, !1); this.SetTextureShowUntilLoaded(e.GetRoleHeadIconCircle(), t)) : (e = this.PhoneMsgChatData.SpeakerHeadIconPath, StringUtils_1.StringUtils.IsEmpty(e) ? t.SetUIActive(!1) : this.SetTextureShowUntilLoaded(e, t))
     }
     RefreshChatContent()
     {
-        var t, i, e, s, h;
-        r = this.PhoneMsgChatData.ContentType;
-        n = 10 === r;
-        switch (this.GetItem(13).SetUIActive(n), r)
+        var t, e, i, s, h;
+        n = this.PhoneMsgChatData.ContentType;
+        r = 10 === n;
+        switch (this.GetItem(13).SetUIActive(r), n)
         {
             case 1:
                 this.GetText(4).SetText(this.PhoneMsgChatData.ContentStr);
@@ -165,15 +162,33 @@ this.IFc]]
                 o && this.SetTextureByPath(o; this.GetTexture(6));
                 break;
             case 3:
-            {
-                o = PhoneMessageAttachmentById_1.configPhoneMessageAttachmentById.GetConfig(this.PhoneMsgChatData.ContentNum);
-                let t = o.ThumbnailMaleVariant;
-                t = t && 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender() ? o.ThumbnailMaleVariant : o.Thumbnail;
-                this.SetTextureByPath(t; this.GetTexture(9))
-            }
-            break;
+                var a = 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
+                m = PhoneMessageAttachmentById_1.configPhoneMessageAttachmentById.GetConfig(this.PhoneMsgChatData.ContentNum);
+                switch (m.Type)
+                {
+                    case "Spine":
+                    case "Image":
+                    {
+                        this.GetButton(8).RootUIComp.SetUIActive(!0);
+                        let t = m.ThumbnailMaleVariant;
+                        t = t && a ? m.ThumbnailMaleVariant : m.Thumbnail;
+                        this.SetTextureByPath(t; this.GetTexture(9));
+                        break
+                    }
+                    case "InformationView":
+                    {
+                        this.GetItem(18).SetUIActive(!0);
+                        var _ = m.Id;
+                        let t = "";
+                        e = 0;
+                        e = 0 !== m.InformationViewIdMaleVariant && a ? (t = `PhoneMessageAttachment_${_}_InformationViewHyperlinkTextMaleVariant`, m.InformationViewIdMaleVariant) : (t = `PhoneMessageAttachment_${_}_InformationViewHyperlinkText`, m.InformationViewId);
+                        this.LinkButton.RefreshContent(t, e; this.PhoneMsgChatData);
+                        break
+                    }
+                }
+                break;
             case 10:
-                this.QIv || (o = this.GetText(4); t = this.GetText(16); h = Math.round(this.PhoneMsgChatData.VoiceDuration / CommonDefine_1.MILLIONSECOND_PER_SECOND); i = CommonParamById_1.configCommonParamById.GetIntConfig("OneSecondToSpace") ?? 1; e = CommonParamById_1.configCommonParamById.GetIntConfig("MaxTimeLength") ?? 40, (s = new StringBuilder_1.StringBuilder).Append(h + "″"), 1 < h && (h = Math.min(h - 1, e), s.Append(" ".repeat(h * i))); o.SetText(s.ToString()); t.SetText(this.PhoneMsgChatData.ContentStr))
+                this.r2v || (o = this.GetText(4); t = this.GetText(16); h = Math.round(this.PhoneMsgChatData.VoiceDuration / CommonDefine_1.MILLIONSECOND_PER_SECOND); e = CommonParamById_1.configCommonParamById.GetIntConfig("OneSecondToSpace") ?? 1; i = CommonParamById_1.configCommonParamById.GetIntConfig("MaxTimeLength") ?? 40, (s = new StringBuilder_1.StringBuilder).Append(h + "″"), 1 < h && (h = Math.min(h - 1, i), s.Append(" ".repeat(h * e))); o.SetText(s.ToString()); t.SetText(this.PhoneMsgChatData.ContentStr))
         }
     }
     HideAllItemsExceptInputtingItem()
@@ -181,91 +196,92 @@ this.IFc]]
         this.GetTexture(6).SetUIActive(!1);
         this.GetItem(3).SetUIActive(!1);
         this.GetButton(8).RootUIComp.SetUIActive(!1);
+        this.GetItem(18).SetUIActive(!1);
         this.GetItem(5).SetUIActive(!1)
     }
     async PlayInputtingAnimationAsyncNew(t)
     {
         this.GetItem(7).SetUIActive(!0);
         this.HideAllItemsExceptInputtingItem();
-        this.LevelSequencePlayer.PlaySequencePurely(SEQ_SEND_TEXT_1);
-        this.KIv = new CustomPromise_1.CustomPromise;
-        this.VBv = TimerSystem_1.GameplayTimerSystem.Delay(() =>
+        this.LevelSequencePlayer.PlaySequencePurely("Send_Text_1");
+        this.i2v = new CustomPromise_1.CustomPromise;
+        this.gsy = TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
-            this.KIv.SetResult(!0);
-            this.KIv = void 0;
-            this.VBv = void 0
-        }, t), await this.KIv.Promise
+            this.i2v.SetResult(!0);
+            this.i2v = void 0;
+            this.gsy = void 0
+        }, t), await this.i2v.Promise
     }
     async PlayVoicePlayingAnimationAsync()
     {
-        this.LevelSequencePlayer.PlaySequencePurely(SEQ_VOICE_PLAY);
-        this.QIv = new CustomPromise_1.CustomPromise;
-        this._dv = TimerSystem_1.GameplayTimerSystem.Delay(() =>
+        this.LevelSequencePlayer.PlaySequencePurely("Voice_Play_Loop");
+        this.r2v = new CustomPromise_1.CustomPromise;
+        this.jpv = TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
-            this.QIv?.SetResult(!0);
-            this.QIv = void 0;
-            this._dv = void 0;
+            this.r2v?.SetResult(!0);
+            this.r2v = void 0;
+            this.jpv = void 0;
             this.StopVoicePlayingAnimation()
-        }; this.PhoneMsgChatData.VoiceDuration), await this.QIv.Promise
+        }; this.PhoneMsgChatData.VoiceDuration), await this.r2v.Promise
     }
     async ShowVoiceTextPanel(t)
     {
-        var i;
-        this.PhoneMsgChatData.IsVoicePlayed || (this.GetItem(15).SetUIActive(!0); this.GetItem(14).SetUIActive(!0); this.GetSprite(12).SetUIActive(!1); i = new CustomPromise_1.CustomPromise, await this.LevelSequencePlayer.PlaySequenceAsync(SEQ_VOICE_TXT_IN, i); this.GetItem(15).SetUIActive(!1); this.GetText(16).SetUIActive(!0), t?.())
+        var e;
+        this.PhoneMsgChatData.IsVoicePlayed || (this.GetItem(15).SetUIActive(!0); this.GetItem(14).SetUIActive(!0); this.GetSprite(12).SetUIActive(!1); e = new CustomPromise_1.CustomPromise, await this.LevelSequencePlayer.PlaySequenceAsync("Voice_LoadText", e); this.GetItem(15).SetUIActive(!1); this.GetText(16).SetUIActive(!0), t?.())
     }
     async PlayChatContentAnimationAsync()
     {
         this.GetItem(5).SetUIActive(!1);
         var t = new CustomPromise_1.CustomPromise;
-        await this.LevelSequencePlayer.PlaySequenceAsync(this.ldv(), t), await this.PlayRedDotAnimationAsync()
+        await this.LevelSequencePlayer.PlaySequenceAsync(this.Hpv(), t), await this.PlayRedDotAnimationAsync()
     }
     async PlayRedDotAnimationAsync()
     {
         var t;
-        this.PhoneMsgChatData?.IsSendError && (t = new CustomPromise_1.CustomPromise, await this.LevelSequencePlayer.PlaySequenceAsync(SEQ_RED_TIPS, t))
+        this.PhoneMsgChatData?.IsSendError && (t = new CustomPromise_1.CustomPromise, await this.LevelSequencePlayer.PlaySequenceAsync("Red_Tips", t))
     }
     SkipInputtingAnimationTask()
     {
-        this.KIv && (this.KIv.SetResult(!1); this.KIv = void 0);
+        this.i2v && (this.i2v.SetResult(!1); this.i2v = void 0);
         this.StopInputtingAnimation();
-        this.VBv && (TimerSystem_1.GameplayTimerSystem.Remove(this.VBv); this.VBv = void 0)
+        this.gsy && (TimerSystem_1.GameplayTimerSystem.Remove(this.gsy); this.gsy = void 0)
     }
     SkipVoicePlayingAnimation()
     {
-        this.QIv && (this.QIv.SetResult(!1); this.QIv = void 0);
+        this.r2v && (this.r2v.SetResult(!1); this.r2v = void 0);
         this.StopVoicePlayingAnimation();
-        this._dv && (TimerSystem_1.GameplayTimerSystem.Remove(this._dv); this._dv = void 0)
+        this.jpv && (TimerSystem_1.GameplayTimerSystem.Remove(this.jpv); this.jpv = void 0)
     }
     StopInputtingAnimation()
     {
-        this.LevelSequencePlayer.StopSequenceByKey(SEQ_SEND_TEXT_1, !1, !0)
+        this.LevelSequencePlayer.StopSequenceByKey("Send_Text_1", !1, !0)
     }
     StopVoicePlayingAnimation()
     {
-        this.LevelSequencePlayer.StopSequenceByKey(SEQ_VOICE_PLAY, !1, !0);
-        this.LevelSequencePlayer.StopSequenceByKey(SEQ_VOICE_TXT_IN, !1, !0)
+        this.LevelSequencePlayer.StopSequenceByKey("Voice_Play_Loop", !1, !0);
+        this.LevelSequencePlayer.StopSequenceByKey("Voice_LoadText", !1, !0)
     }
     StopChatContentAnimation()
     {
-        var t = this.ldv();
+        var t = this.Hpv();
         StringUtils_1.StringUtils.IsEmpty(t) || (this.LevelSequencePlayer.StopSequenceByKey(t, !1, !0); this.StopRedDotAnimation())
     }
     StopRedDotAnimation()
     {
-        this.PhoneMsgChatData?.IsSendError && this.LevelSequencePlayer.StopSequenceByKey(SEQ_RED_TIPS, !1, !0)
+        this.PhoneMsgChatData?.IsSendError && this.LevelSequencePlayer.StopSequenceByKey("Red_Tips", !1, !0)
     }
-    ldv()
+    Hpv()
     {
         switch (this.PhoneMsgChatData.ContentType)
         {
             case 1:
-                return SEQ_SEND_TEXT_2;
+                return "Send_Text_2";
             case 2:
-                return SEQ_EMOTE_IN;
+                return "Emote_In";
             case 3:
-                return SEQ_PIC_IN;
+                return "InformationView" === PhoneMessageAttachmentById_1.configPhoneMessageAttachmentById.GetConfig(this.PhoneMsgChatData.ContentNum)?.Type ? "Info_In" : "Pic_In";
             case 10:
-                return SEQ_SEND_TEXT_2;
+                return "Send_Text_2";
             default:
                 return ""
         }

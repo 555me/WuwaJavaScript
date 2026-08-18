@@ -16,11 +16,11 @@ LevelGeneralBase_1 = require("../LevelGeneralBase");
 PATH_LENGTH = 3;
 class LevelEventSetActorVisible extends LevelGeneralBase_1.LevelEventBase
 {
-    static aS0(e)
+    static mS0(e)
     {
         ModelManager_1.ModelManager.LevelGamePlayModel?.EndPlayHookedActors?.has(e) || (ModelManager_1.ModelManager.LevelGamePlayModel?.EndPlayHookedActors?.add(e), e.OnEndPlay.Add(LevelEventSetActorVisible.fge))
     }
-    static hS0(e)
+    static gS0(e)
     {
         ModelManager_1.ModelManager.LevelGamePlayModel?.EndPlayHookedActors?.has(e) && (ModelManager_1.ModelManager.LevelGamePlayModel?.EndPlayHookedActors?.delete(e), e.OnEndPlay.Remove(LevelEventSetActorVisible.fge))
     }
@@ -53,77 +53,77 @@ class LevelEventSetActorVisible extends LevelGeneralBase_1.LevelEventBase
                                         if (r.IsValidPlatFormPath(s))
                                         {
                                             s = new UE.FName(s);
-                                            const U = n.GetActor(s);
-                                            if (U?.IsValid())
+                                            const u = n.GetActor(s);
+                                            if (u?.IsValid())
                                             {
-                                                const d = a.GetComponent(0).GetPbDataId();
-                                                switch (ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel("SceneItemReferenceComponent_" + d) && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 39, "[SetActorVisible] [疑难杂症] 行为开关Actor", ["RefEntityPbDataId";
+                                                const U = a.GetComponent(0).GetPbDataId();
+                                                switch (ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel("SceneItemReferenceComponent_" + U) && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 40, "[SetActorVisible] [疑难杂症] 行为开关Actor", ["RefEntityPbDataId";
 a.GetComponent(0)?.GetPbDataId()], ["TargetPath", l], ["ActorType", t.ActorType], ["Enable", t.Enable], ["ActionGuid";
-this.ActionGuid], ["Context", o]), void 0 !== t.CollisionEnabled ? U.SetActorEnableCollision(t.CollisionEnabled) : U.SetActorEnableCollision(t.Enable), t.ActorType)
+this.ActionGuid], ["Context", o]), void 0 !== t.CollisionEnabled ? u.SetActorEnableCollision(t.CollisionEnabled) : u.SetActorEnableCollision(t.Enable), t.ActorType)
                                                 {
                                                     case "MeshActor":
-                                                        if (U instanceof UE.BP_InteractFoliageActor_Base_C) return void U.SetVisible(t.Enable);
-                                                        U.SetActorHiddenInGame(!t.Enable);
+                                                        if (u instanceof UE.BP_InteractFoliageActor_Base_C) return void u.SetVisible(t.Enable);
+                                                        u.SetActorHiddenInGame(!t.Enable);
                                                         var c, E;
-                                                        _ = t.Enable ? 3 : 0;
-                                                        U instanceof UE.StaticMeshActor && (t.CollisionPreserve || (t.Enable ? U.SetLogicallyShow(3) : U.SetLogicallyHidden())), U instanceof UE.BP_KuroISMGroup_C && (t.Enable ? U.SeyLogicallyShowForAllChildren() : U.SeyLogicallyHiddenForAllChildren()), U.RootComponent?.IsValid() && U.RootComponent instanceof UE.MeshComponent && U.RootComponent.SetVisibility(t.Enable, i), U.RootComponent?.IsValid() && U.RootComponent instanceof UE.PrimitiveComponent && (c = U.RootComponent, t.CollisionPreserve ? t.Enable ? void 0 !== (E = ModelManager_1.ModelManager.LevelGamePlayModel?.PreservedCollisionProfileMap?.get(c)) ? (c.SetCollisionProfileName(E), ModelManager_1.ModelManager.LevelGamePlayModel?.PreservedCollisionProfileMap?.delete(c), LevelEventSetActorVisible.hS0(U)) : 0 === c.GetCollisionEnabled() && c.SetCollisionEnabled(_) : (E = c.GetCollisionProfileName()).op_Equality(CollisionDefine_1.CollisionProfile.Custom) ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 72, "[SetActorVisible]CollisionPreserve 暂不支持 Custom 预设的碰撞保留", ["RefPath", l], ["PbDataId", d]); c.SetCollisionEnabled(_)) : (ModelManager_1.ModelManager.LevelGamePlayModel?.PreservedCollisionProfileMap?.has(c) || (ModelManager_1.ModelManager.LevelGamePlayModel?.PreservedCollisionProfileMap?.set(c, E), LevelEventSetActorVisible.aS0(U)); c.SetCollisionProfileName(CollisionDefine_1.CollisionProfile.NoCollision)) : c.SetCollisionEnabled(_); c.SetHiddenInGame(!t.Enable, i));
+                                                        f = t.Enable ? 3 : 0;
+                                                        u instanceof UE.StaticMeshActor && (t.CollisionPreserve || (t.Enable ? u.SetLogicallyShow(3) : u.SetLogicallyHidden())), u instanceof UE.BP_KuroISMGroup_C && (t.Enable ? u.SeyLogicallyShowForAllChildren() : u.SeyLogicallyHiddenForAllChildren()), u.RootComponent?.IsValid() && u.RootComponent instanceof UE.MeshComponent && u.RootComponent.SetVisibility(t.Enable, i), u.RootComponent?.IsValid() && u.RootComponent instanceof UE.PrimitiveComponent && (c = u.RootComponent, t.CollisionPreserve ? t.Enable ? void 0 !== (E = ModelManager_1.ModelManager.LevelGamePlayModel?.PreservedCollisionProfileMap?.get(c)) ? (c.SetCollisionProfileName(E), ModelManager_1.ModelManager.LevelGamePlayModel?.PreservedCollisionProfileMap?.delete(c), LevelEventSetActorVisible.gS0(u)) : 0 === c.GetCollisionEnabled() && c.SetCollisionEnabled(f) : (E = c.GetCollisionProfileName()).op_Equality(CollisionDefine_1.CollisionProfile.Custom) ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 73, "[SetActorVisible]CollisionPreserve 暂不支持 Custom 预设的碰撞保留", ["RefPath", l], ["PbDataId", U]); c.SetCollisionEnabled(f)) : (ModelManager_1.ModelManager.LevelGamePlayModel?.PreservedCollisionProfileMap?.has(c) || (ModelManager_1.ModelManager.LevelGamePlayModel?.PreservedCollisionProfileMap?.set(c, E), LevelEventSetActorVisible.mS0(u)); c.SetCollisionProfileName(CollisionDefine_1.CollisionProfile.NoCollision)) : c.SetCollisionEnabled(f); c.SetHiddenInGame(!t.Enable, i));
                                                         break;
                                                     case "SoundActor":
-                                                        U instanceof UE.KuroAmbientSoundActor && U.RootComponent instanceof UE.KuroAmbientSoundComponent && (t.Enable ? U.RootComponent.PlaySound() : U.RootComponent.StopSound());
+                                                        u instanceof UE.KuroAmbientSoundActor && u.RootComponent instanceof UE.KuroAmbientSoundComponent && (t.Enable ? u.RootComponent.PlaySound() : u.RootComponent.StopSound());
                                                         break;
                                                     case "EffectActor":
-                                                        U instanceof UE.BP_EffectActor_C && (t.Enable ? U.Play("[SetActorVisible]SceneEffectPlay") : U.Stop("[SetActorVisible]SceneEffectStop", !1));
+                                                        u instanceof UE.BP_EffectActor_C && (t.Enable ? u.Play("[SetActorVisible]SceneEffectPlay") : u.Stop("[SetActorVisible]SceneEffectStop", !1));
                                                         break;
                                                     case "LightsGroup":
-                                                        U instanceof UE.BP_LightsGroup_C && U.ToggleLights(t.Enable);
+                                                        u instanceof UE.BP_LightsGroup_C && u.ToggleLights(t.Enable);
                                                         break;
                                                     case "PPVolume":
-                                                        U instanceof UE.KuroPostProcessVolume && (U.bEnabled = t.Enable);
+                                                        u instanceof UE.KuroPostProcessVolume && (u.bEnabled = t.Enable);
                                                         break;
                                                     case "CullDistanceVolume":
-                                                        U instanceof UE.CullDistanceVolume && (U.bEnabled = t.Enable);
+                                                        u instanceof UE.CullDistanceVolume && (u.bEnabled = t.Enable);
                                                         break;
                                                     case "Skybox":
                                                         ResourceSystem_1.ResourceSystem.LoadTypeAsync("BP_CloudFuBen_C", () =>
                                                         {
-                                                            U instanceof UE.BP_CloudFuBen_C && U.SetActorHiddenInGame(!t.Enable)
+                                                            u instanceof UE.BP_CloudFuBen_C && u.SetActorHiddenInGame(!t.Enable)
                                                         });
                                                         break;
                                                     case "FloatingActor":
-                                                        U instanceof UE.KuroFloatingStaticMesh && (t.Enable ? U.SetLogicallyShow(3) : U.SetLogicallyHidden());
+                                                        u instanceof UE.KuroFloatingStaticMesh && (t.Enable ? u.SetLogicallyShow(3) : u.SetLogicallyHidden());
                                                         break;
                                                     case "GpuNpc":
-                                                        U instanceof UE.BakedBoneMeshActor && U.SetActorHiddenInGame(!t.Enable);
+                                                        u instanceof UE.BakedBoneMeshActor && u.SetActorHiddenInGame(!t.Enable);
                                                         break;
                                                     case "ToonDepth":
-                                                        U instanceof UE.BP_CustomDepthForToon_C && (t.Enable ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Mobile.CustomDepthForToonRimDrawDistance 5000") : UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Mobile.CustomDepthForToonRimDrawDistance 800"));
+                                                        u instanceof UE.BP_CustomDepthForToon_C && (t.Enable ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Mobile.CustomDepthForToonRimDrawDistance 5000") : UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Mobile.CustomDepthForToonRimDrawDistance 800"));
                                                         break;
                                                     case "DecalActor":
-                                                        U instanceof UE.DecalActor && U.SetActorHiddenInGame(!t.Enable);
+                                                        u instanceof UE.DecalActor && u.SetActorHiddenInGame(!t.Enable);
                                                         break;
                                                     case "NvClothPlacement":
-                                                        if (U instanceof UE.KuroNvClothPlacement) U.SetActorHiddenInGame(!t.Enable);
-                                                        U.SetEnabled(t.Enable);
-                                                        else if (U instanceof UE.KuroCSGenericCloth)
+                                                        if (u instanceof UE.KuroNvClothPlacement) u.SetActorHiddenInGame(!t.Enable);
+                                                        u.SetEnabled(t.Enable);
+                                                        else if (u instanceof UE.KuroCSGenericCloth)
                                                         {
-                                                            var f = U.K2_GetComponentsByClass(UE.StaticMeshComponent.StaticClass());
-                                                            for (let e = 0; e < f.Num(); e++)
+                                                            var _ = u.K2_GetComponentsByClass(UE.StaticMeshComponent.StaticClass());
+                                                            for (let e = 0; e < _.Num(); e++)
                                                             {
-                                                                var v = f.Get(e);
+                                                                var v = _.Get(e);
                                                                 v.IsValid() && v.SetVisibility(t.Enable, i)
                                                             }
                                                         }
-                                                        U.RootComponent?.IsValid() && U.RootComponent.SetVisibility(t.Enable, i);
+                                                        u.RootComponent?.IsValid() && u.RootComponent.SetVisibility(t.Enable, i);
                                                         break;
                                                     case "PhysicalActor":
-                                                        if (U instanceof UE.BP_QiuQian_C) U.SetActorHiddenInGame(!t.Enable);
-                                                        U.SetActorTickEnabled(t.Enable);
-                                                        else if (U instanceof UE.KuroPhysicActor) t.Enable ? U.OpenPhysicsVisibility() : U.ClosePhysicsVisibility();
-                                                        else if (U instanceof UE.BP_PhysicsActor_Parent_C)
+                                                        if (u instanceof UE.BP_QiuQian_C) u.SetActorHiddenInGame(!t.Enable);
+                                                        u.SetActorTickEnabled(t.Enable);
+                                                        else if (u instanceof UE.KuroPhysicActor) t.Enable ? u.OpenPhysicsVisibility() : u.ClosePhysicsVisibility();
+                                                        else if (u instanceof UE.BP_PhysicsActor_Parent_C)
                                                         {
-                                                            U.SetActorHiddenInGame(!t.Enable);
-                                                            U.SetActorTickEnabled(t.Enable);
-                                                            var L = U.K2_GetComponentsByClass(UE.StaticMeshComponent.StaticClass());
+                                                            u.SetActorHiddenInGame(!t.Enable);
+                                                            u.SetActorTickEnabled(t.Enable);
+                                                            var L = u.K2_GetComponentsByClass(UE.StaticMeshComponent.StaticClass());
                                                             for (let e = 0; e < L.Num(); e++)
                                                             {
                                                                 var g = L.Get(e);
@@ -132,16 +132,19 @@ this.ActionGuid], ["Context", o]), void 0 !== t.CollisionEnabled ? U.SetActorEna
                                                         }
                                                         break;
                                                     case "WorldPartitionTriggerVolumeWrapper":
-                                                        U instanceof UE.BP_TsTransitionWorldPartitionTriggerVolumeWrapper_C ? (_ = U.TargetVolume)?.IsValid() && (_.FunctionEnable = t.Enable) : U instanceof UE.TsTransitionWorldPartitionTriggerVolume_C && U?.IsValid() && (U.FunctionEnable = t.Enable);
+                                                        u instanceof UE.BP_TsTransitionWorldPartitionTriggerVolumeWrapper_C ? (f = u.TargetVolume)?.IsValid() && (f.FunctionEnable = t.Enable) : u instanceof UE.TsTransitionWorldPartitionTriggerVolume_C && u?.IsValid() && (u.FunctionEnable = t.Enable);
                                                         break;
                                                     case "SmartLightActor":
-                                                        U instanceof UE.KuroSmartLightActor && (U.Enabled = t.Enable);
+                                                        u instanceof UE.KuroSmartLightActor && (u.Enabled = t.Enable);
                                                         break;
                                                     case "MediaPlayer":
                                                         ResourceSystem_1.ResourceSystem.LoadTypeAsync("MediaPlayForModel_Special_C", () =>
                                                         {
-                                                            U instanceof UE.MediaPlayForModel_Special_C && (t.Enable ? ControllerHolder_1.ControllerHolder.BpActorController.PendingPlayMedia_Special(U, d) : ControllerHolder_1.ControllerHolder.BpActorController.PendingStopMedia_Special(U, d))
-                                                        })
+                                                            u instanceof UE.MediaPlayForModel_Special_C && (t.Enable ? ControllerHolder_1.ControllerHolder.BpActorController.PendingPlayMedia_Special(u, U) : ControllerHolder_1.ControllerHolder.BpActorController.PendingStopMedia_Special(u, U))
+                                                        });
+                                                        break;
+                                                    case "KuroAttachGroupActor":
+                                                        u instanceof UE.KuroAttachGroupActor && u.SetGroupHidden(!t.Enable)
                                                 }
                                             }
                                             else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 7, "[SetActorVisible]目标actor不存在", ["RefPath", l])

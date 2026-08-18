@@ -24,11 +24,11 @@ class PlayerInfoController extends UiControllerBase_1.UiControllerBase
 {
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(19211, PlayerInfoController.dXi), Net_1.Net.Register(28064, PlayerInfoController.CXi)
+        Net_1.Net.Register(29300, PlayerInfoController.dXi), Net_1.Net.Register(25010, PlayerInfoController.CXi)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(19211), Net_1.Net.UnRegister(28064)
+        Net_1.Net.UnRegister(29300), Net_1.Net.UnRegister(25010)
     }
     static gXi()
     {
@@ -51,10 +51,10 @@ class PlayerInfoController extends UiControllerBase_1.UiControllerBase
             r.SetStringProp(a);
             r.RandomSeed = e.lHn, ModelManager_1.ModelManager.MingSuModel.UpdateDragonPoolInfoMap(e.kSs), ModelManager_1.ModelManager.PersonalModel.SetRoleShowList(e.MSs), ModelManager_1.ModelManager.PersonalModel.SetCurCardId(e.NSs), ModelManager_1.ModelManager.PersonalModel.SetBirthday(e.ZVn), ModelManager_1.ModelManager.PersonalModel.SetBirthdayDisplay(e.VSs), ModelManager_1.ModelManager.PersonalModel.SetCardUnlockList(e.FSs), ModelManager_1.ModelManager.PersonalModel.SetName(ModelManager_1.ModelManager.FunctionModel.GetPlayerName()), ModelManager_1.ModelManager.PersonalModel.SetPlayerId(ModelManager_1.ModelManager.PlayerInfoModel.GetId()), ModelManager_1.ModelManager.PersonalModel.SetModifyNameInfo(e.Zha, e.ela);
             var n = ModelManager_1.ModelManager.PlayerInfoModel.GetNumberPropById(4);
-            ModelManager_1.ModelManager.PersonalModel.SetHeadPhotoId(n), PlayerInfoController.gXi(), LoginController_1.LoginController.SetIfFirstTimeLogin(), CloudGameManager_1.CloudGameManager.IsCloudGame && (ue_1.KuroStaticLibrary.SetThreadAffinity("GameThread", 65535, 65280), ue_1.KuroStaticLibrary.SetThreadAffinity("RenderThread", 65535, 65520), ue_1.KuroStaticLibrary.SetThreadAffinity("RHIThread", 65535, 65520), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Game", 24, "IsCloudGame affinity set");
-            2 === Info_1.Info.PlatformType && e.s5n % 10 == 1 ? ((n = ue_1.KuroStaticLibrary.GetDeviceCPU()).includes("SM8475") || n.includes("SM8550") || n.includes("SM8650")) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 24, "Disable affinity set", ["cpu", n]), ue_1.KuroStaticLibrary.SetThreadAffinity("GameThread", 65535, 65535), ue_1.KuroStaticLibrary.SetThreadAffinity("RenderThread", 65535, 65535), ue_1.KuroStaticLibrary.SetThreadAffinity("RHIThread", 65535, 65535), PerfSight_1.PerfSight.IsEnable) && PerfSight_1.PerfSight.PostEvent(500, "0") : PerfSight_1.PerfSight.IsEnable && PerfSight_1.PerfSight.PostEvent(500, "1");
+            ModelManager_1.ModelManager.PersonalModel.SetHeadPhotoId(n), PlayerInfoController.gXi(), LoginController_1.LoginController.SetIfFirstTimeLogin(), CloudGameManager_1.CloudGameManager.IsCloudGame && (ue_1.KuroStaticLibrary.SetThreadAffinity("GameThread", 65535, 65280), ue_1.KuroStaticLibrary.SetThreadAffinity("RenderThread", 65535, 65520), ue_1.KuroStaticLibrary.SetThreadAffinity("RHIThread", 65535, 65520), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Game", 25, "IsCloudGame affinity set");
+            2 === Info_1.Info.PlatformType && e.s5n % 10 == 1 ? ((n = ue_1.KuroStaticLibrary.GetDeviceCPU()).includes("SM8475") || n.includes("SM8550") || n.includes("SM8650")) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Game", 25, "Disable affinity set", ["cpu", n]), ue_1.KuroStaticLibrary.SetThreadAffinity("GameThread", 65535, 65535), ue_1.KuroStaticLibrary.SetThreadAffinity("RenderThread", 65535, 65535), ue_1.KuroStaticLibrary.SetThreadAffinity("RHIThread", 65535, 65535), PerfSight_1.PerfSight.IsEnable) && PerfSight_1.PerfSight.PostEvent(500, "0") : PerfSight_1.PerfSight.IsEnable && PerfSight_1.PerfSight.PostEvent(500, "1");
             ModelManager_1.ModelManager.PayShopModel.BusinessCompliance = e.$zd;
-            r.NewbieGuideV2 = e.kP0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGetPlayerBasicInfo)
+            r.NewbieGuideV2 = e.mA0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGetPlayerBasicInfo)
         }
     }
 };

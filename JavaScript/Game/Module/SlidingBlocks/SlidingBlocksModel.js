@@ -134,7 +134,7 @@ class SlidingBlocksGameData
             var s = this.RLC(i, t);
             o = this.LLC(i, t);
             s = s && o;
-            return s && Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "RemoveMinoData", ["x", i], ["y", t], ["reason", e]), s
+            return s && Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 19, "RemoveMinoData", ["x", i], ["y", t], ["reason", e]), s
         }
     }
     get CurTetromino()
@@ -207,7 +207,7 @@ class SlidingBlocksGameData
         var o = this.bLC(i, t, e);
         e = this.wLC(i, t, e);
         o = o && e;
-        return o && Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "AddMinoData", ["x", i], ["y", t], ["reason", s]), o
+        return o && Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 19, "AddMinoData", ["x", i], ["y", t], ["reason", s]), o
     }
     bLC(i, t, e)
     {
@@ -265,7 +265,7 @@ class SlidingBlocksGameData
                     IncId: 0
                 }, e])
             }
-            else Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "SetSettlementData:ServerData is undefined")
+            else Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 19, "SetSettlementData:ServerData is undefined")
         }
     }
     exports.SlidingBlocksGameData = SlidingBlocksGameData;
@@ -297,9 +297,9 @@ class SlidingBlocksGameData
         }
         async InitGameData(i, t, e)
         {
-            this.SwitchStage(1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "InitGameData");
+            this.SwitchStage(1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 19, "InitGameData");
             var s = await SlidingBlocksGlobal_1.SlidingBlocksGlobal.LoadSettingData();
-            return !!s?.IsValid() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "LoadSettingDataFinished"); this.GameData.Init(i, t, s, e), !(!this.GameData.AvailableTetrominoConfigs || 0 === this.GameData.AvailableTetrominoConfigs.length) || (Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 18, "可用的组合方块列表为空"), !1))
+            return !!s?.IsValid() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 19, "LoadSettingDataFinished"); this.GameData.Init(i, t, s, e), !(!this.GameData.AvailableTetrominoConfigs || 0 === this.GameData.AvailableTetrominoConfigs.length) || (Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 19, "可用的组合方块列表为空"), !1))
         }
         OnGameOver()
         {
@@ -309,7 +309,7 @@ class SlidingBlocksGameData
         AddMino(i, t, e, s)
         {
             var o = SlidingBlocksUtil_1.SlidingBlocksUtil.CreateDynamicCube(i, t, e; this.GameData.OriginTransform; this.BoxMeshCache);
-            return o?.IsValid() ? (o = new Mino_1.Mino(i, Vector2D_1.Vector2D.Create(t, e), o, 0); this.GameData.AddMinoData(t, e, o, s), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 18, "SlidingBlocksModel.AddMino：创建cubeActor失败", ["styleName", i], ["coord", `(${t},${e})`]), !1)
+            return o?.IsValid() ? (o = new Mino_1.Mino(i, Vector2D_1.Vector2D.Create(t, e), o, 0); this.GameData.AddMinoData(t, e, o, s), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SlidingBlocks", 19, "SlidingBlocksModel.AddMino：创建cubeActor失败", ["styleName", i], ["coord", `(${t},${e})`]), !1)
         }
         EnterNextStage()
         {
@@ -321,7 +321,7 @@ class SlidingBlocksGameData
         }
         SetCurTetromino(i)
         {
-            i ? (this.GameData.CurTetromino = i; this.GameData.AllTetrominoList.push(i)) : this.GameData.CurTetromino = void 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 18, "SetCurControlTetromino", ["TetrominoType", i?.TetrominoType])
+            i ? (this.GameData.CurTetromino = i; this.GameData.AllTetrominoList.push(i)) : this.GameData.CurTetromino = void 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SlidingBlocks", 19, "SetCurControlTetromino", ["TetrominoType", i?.TetrominoType])
         }
         CheckGridOccupied(i, t)
         {

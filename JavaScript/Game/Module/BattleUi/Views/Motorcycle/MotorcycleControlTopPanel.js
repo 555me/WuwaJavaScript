@@ -143,7 +143,8 @@ this.ytf]]
     }
     OnShowBattleChildViewPanel()
     {
-        this.otf = !0
+        this.otf = !0;
+        this.Etf()
     }
     OnHideBattleChildViewPanel()
     {}

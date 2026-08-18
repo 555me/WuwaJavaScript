@@ -53,7 +53,7 @@ class VoiceResourceModule extends BaseResourceModule_1.BaseResourceModule
         {
             if (!n)
             {
-                var s = this.m_v(o);
+                var s = this.Ymv(o);
                 if (!t.has(s) && !r.ResourceVersionInfo.RecordVersion) continue
             }
             var [s] = r.AnalyzeRequireFiles();
@@ -93,7 +93,7 @@ class VoiceResourceModule extends BaseResourceModule_1.BaseResourceModule
         var o;
         r = ResPackageInfo_1.ResPackageInfo.GetLanguageInfo(e);
         r && ([, , , , , , , r] = r.AnalyzeRequireFiles(), a += r);
-        for ([, o] of this.d_v(e))
+        for ([, o] of this.Xmv(e))
         {
             var [, , , , , , , t] = o.AnalyzeRequireFiles();
             a += t
@@ -105,20 +105,20 @@ class VoiceResourceModule extends BaseResourceModule_1.BaseResourceModule
         var a, o;
         r = ResPackageInfo_1.ResPackageInfo.GetLanguageInfo(e);
         r && (r.DeleteLocalFiles(), r.ClearRecord(), LauncherLog_1.LauncherLog.Info("RoleVoice package 已删除语言包: " + e));
-        for ([a, o] of this.d_v(e)) o.DeleteLocalFiles(), o.ClearRecord(), LauncherLog_1.LauncherLog.Info("RoleVoice package 已删除角色语音包: " + a);
+        for ([a, o] of this.Xmv(e)) o.DeleteLocalFiles(), o.ClearRecord(), LauncherLog_1.LauncherLog.Info("RoleVoice package 已删除角色语音包: " + a);
         r = LanguageUpdateManager_1.LanguageUpdateManager.GetUpdater(e);
         r && (r.CalculateDownloadStatus("VoiceModule DeleteByAudioCode"); r.Status = 0)
     }
-    m_v(e)
+    Ymv(e)
     {
         e = e.split("_");
         return e[e.length - 1]
     }
-    d_v(e)
+    Xmv(e)
     {
         var a, o;
         r = [];
-        for ([a, o] of ResPackageInfo_1.ResPackageInfo.RoleVoiceInfos) this.m_v(a) === e && r.push([a, o]);
+        for ([a, o] of ResPackageInfo_1.ResPackageInfo.RoleVoiceInfos) this.Ymv(a) === e && r.push([a, o]);
         return r
     }
 }

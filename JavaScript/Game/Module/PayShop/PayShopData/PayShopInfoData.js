@@ -17,7 +17,8 @@ class PayShopInfoData
         this.Sort = 0;
         this.Money = new Array;
         this.SortRule = 0;
-        this.TabContentPath = ""
+        this.TabContentPath = "";
+        this.EnableServerRedDot = !1
     }
     Phrase(t)
     {
@@ -29,7 +30,8 @@ class PayShopInfoData
         this.Sort = t.cBs;
         this.Money = t.Bkd;
         this.SortRule = t.kkd;
-        this.TabContentPath = t.VBp
+        this.TabContentPath = t.VBp;
+        this.EnableServerRedDot = t.ndy
     }
 }
 exports.PayShopInfoData = PayShopInfoData;

@@ -105,7 +105,7 @@ class MotorFightRankData
     {
         var i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t);
         if (i) return i;
-        Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 71, "摩托战斗排行榜角色数据异常", ["roleId", t])
+        Log_1.Log.CheckError() && Log_1.Log.Error("MotorFightActivity", 72, "摩托战斗排行榜角色数据异常", ["roleId", t])
     }
 }
 exports.MotorFightRankData = MotorFightRankData;

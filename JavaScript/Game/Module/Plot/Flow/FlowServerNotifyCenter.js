@@ -22,7 +22,7 @@ class FlowServerNotifyCenter extends ControllerAssistantBase_1.ControllerAssista
     {
         var o = MathUtils_1.MathUtils.LongToNumber(e._Hn);
         r = LevelGeneralContextUtil_1.LevelGeneralContextUtil.CreateByServerContext(e.cvs);
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "服务器下发剧情", ["Type", r?.Type], ["FlowIncID", o], ["isAsync", e.MUs], ["isSkip", e.cHn]), e.cvs?.fvs === Protocol_1.Aki.Protocol.TOs.Proto_GmPlayFlow && (ModelManager_1.ModelManager.PlotModel.PlotConfig.IsGmPlayPlotOnce = !0);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "服务器下发剧情", ["Type", r?.Type], ["FlowIncID", o], ["isAsync", e.MUs], ["isSkip", e.cHn]), e.cvs?.fvs === Protocol_1.Aki.Protocol.TOs.Proto_GmPlayFlow && (ModelManager_1.ModelManager.PlotModel.PlotConfig.IsGmPlayPlotOnce = !0);
         let l = void 0;
         e.BYs && (e.qYs ? l = Vector_1.Vector.Create(e.qYs.X, e.qYs.Y, e.qYs.Z) : FlowController_1.FlowController.LogError("未配置剧情坐标点", ["incId", o])), ControllerHolder_1.ControllerHolder.FlowController.StartFlow(e.v5n, e.M5n, e.S5n, r, o, !0, e.MUs, e.cHn, l)
     }
@@ -33,7 +33,7 @@ class FlowServerNotifyCenter extends ControllerAssistantBase_1.ControllerAssista
     }
     HandleFlowSkipBlackScreenNotify(e)
     {
-        e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 45, "服务器跳过剧情，检查是否有黑幕", ["FlowListName", e.v5n], ["FlowId", e.M5n], ["StateId", e.S5n], ["FadeOutScreen", e.EUs]), LevelLoadingController_1.LevelLoadingController.CloseLoading(0, `ServerNotifySkipFlow_${e.M5n}_` + e.S5n))
+        e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 46, "服务器跳过剧情，检查是否有黑幕", ["FlowListName", e.v5n], ["FlowId", e.M5n], ["StateId", e.S5n], ["FadeOutScreen", e.EUs]), LevelLoadingController_1.LevelLoadingController.CloseLoading(0, `ServerNotifySkipFlow_${e.M5n}_` + e.S5n))
     }
 }
 exports.FlowServerNotifyCenter = FlowServerNotifyCenter;

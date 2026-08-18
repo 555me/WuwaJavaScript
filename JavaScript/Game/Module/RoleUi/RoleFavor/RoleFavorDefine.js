@@ -50,7 +50,7 @@ function createClassifyData(e, t, a, s)
         case 0:
             return new RoleFavorClassifyDataBase_1.RoleFavorVoiceClassifyData(e, a, s);
         default:
-            throw Log_1.Log.CheckError() && Log_1.Log.Error("Role", 78, "不支持的好感度类型", ["favorTabType", t]), new Error("不支持的好感度类型")
+            throw Log_1.Log.CheckError() && Log_1.Log.Error("Role", 79, "不支持的好感度类型", ["favorTabType", t]), new Error("不支持的好感度类型")
     }
 }
 exports.RoleFavorHintData = RoleFavorHintData;

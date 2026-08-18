@@ -124,6 +124,9 @@ class ItemConfig
             case 28:
                 this._FC(i);
                 break;
+            case 31:
+                this.yqv(i);
+                break;
             case 29:
                 this.EUp(i);
                 break;
@@ -210,6 +213,25 @@ class ItemConfig
         this.ItemBuffType = 0;
         this.Name = i.Title;
         this.ShowInBag = i.ShowInBag;
+        this.ObtainedShowDescription = i.ObtainedShowDescription
+    }
+    yqv(i)
+    {
+        this.ItemDataType = 31;
+        this.QualityId = i.QualityId;
+        this.ItemType = 15;
+        this.MainTypeId = 1;
+        this.TypeDescription = i.TypeDescription;
+        this.BgDescription = i.BgDescription;
+        this.IconMiddle = i.IconMiddle;
+        this.IconSmall = i.IconSmall;
+        this.ItemAccess = i.ItemAccess;
+        this.Parameters.clear();
+        this.SortIndex = 0;
+        this.RedDotDisableRule = 0;
+        this.ItemBuffType = 0;
+        this.Name = i.Title;
+        this.ShowInBag = !1;
         this.ObtainedShowDescription = i.ObtainedShowDescription
     }
     fmi(i)

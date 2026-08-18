@@ -109,7 +109,7 @@ this._cu()])
     gXC()
     {
         var e;
-        this.NMt.IsUnlockMonster ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), "New_Echo_Unlocked") : (e = 0 === this.NMt.UnlockQuality ? "UnLockNewVisionQuality" : "UnLockNewVisionSkin", LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e))
+        this.NMt.IsUnlockMonster ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), "New_Echo_Unlocked") : (e = 0 === this.NMt.SkinId ? "UnLockNewVisionQuality" : "UnLockNewVisionSkin", LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), e))
     }
     Pqe()
     {

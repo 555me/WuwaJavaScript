@@ -94,7 +94,7 @@ class MotorcycleArrowScore extends UiPanelBase_1.UiPanelBase
     }
     jpu(e, t)
     {
-        this._Og !== e || t ? (this._Og = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorFightActivity", 85, "[摩托战斗]得分Seq", ["state", e]), "Double" === e || "Scoring" === e || "Score" === e ? this.mOg("SP_ScoreExpress2") : "Start" === e || "Close" === e ? this.mOg("SP_ScoreExpress1") : 0 < this.hOg.Target && this.mOg("SP_ScoreExpress3"); this.gOg(e); this.$pt.StopPlayingSequence(); this.$pt.PlayOrReplaySequenceByName(e)) : this.gOg(e)
+        this._Og !== e || t ? (this._Og = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorFightActivity", 86, "[摩托战斗]得分Seq", ["state", e]), "Double" === e || "Scoring" === e || "Score" === e ? this.mOg("SP_ScoreExpress2") : "Start" === e || "Close" === e ? this.mOg("SP_ScoreExpress1") : 0 < this.hOg.Target && this.mOg("SP_ScoreExpress3"); this.gOg(e); this.$pt.StopPlayingSequence(); this.$pt.PlayOrReplaySequenceByName(e)) : this.gOg(e)
     }
     gOg(e)
     {
@@ -102,7 +102,7 @@ class MotorcycleArrowScore extends UiPanelBase_1.UiPanelBase
     }
     mOg(e)
     {
-        this.cOg !== e && (this.cOg = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorFightActivity", 85, "[摩托战斗]ExpressState", ["state", e]); this.SetSpriteByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e); this.SpriteExpress, !1))
+        this.cOg !== e && (this.cOg = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("MotorFightActivity", 86, "[摩托战斗]ExpressState", ["state", e]); this.SetSpriteByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e); this.SpriteExpress, !1))
     }
     fOg()
     {

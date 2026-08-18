@@ -14,7 +14,7 @@ class SimpleGameplayHandlerMap
     Register(e)
     {
         var r = this.vYo.get(e.Type);
-        r && r !== e && Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneGameplay", 72, `[SimpleGameplayHandlerRegistry] 重复注册 Handler: ${e.Type}, 后者覆盖前者`, ["exist", r], ["new", e]);
+        r && r !== e && Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneGameplay", 73, `[SimpleGameplayHandlerRegistry] 重复注册 Handler: ${e.Type}, 后者覆盖前者`, ["exist", r], ["new", e]);
         this.vYo.set(e.Type, e)
     }
     Get(e)

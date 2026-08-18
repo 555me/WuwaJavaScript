@@ -12,6 +12,7 @@ ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../Manager/ModelManager");
 UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
 PopupCaptionItem_1 = require("../../../Ui/Common/PopupCaptionItem");
+UiNavigationNewController_1 = require("../../UiNavigation/New/UiNavigationNewController");
 GenericLayout_1 = require("../../Util/Layout/GenericLayout");
 LoopScrollView_1 = require("../../Util/ScrollView/LoopScrollView");
 AchievementCategoryItem_1 = require("./AchievementCategoryItem");
@@ -26,6 +27,8 @@ class AchievementMainView extends UiViewBase_1.UiViewBase
         this.lqe = void 0;
         this.xqe = void 0;
         this.Qqe = void 0;
+        this.yHv = void 0;
+        this.kCy = -1;
         this.Xqe = () =>
         {
             return new AchievementCategoryItem_1.AchievementCategoryItem
@@ -39,7 +42,12 @@ class AchievementMainView extends UiViewBase_1.UiViewBase
         };
         this.Jqe = () =>
         {
-            return new AchievementSmallItem_1.AchievementSmallItem
+            var e = new AchievementSmallItem_1.AchievementSmallItem;
+            return e.OnClickButtonCallback = this.ssp, e
+        };
+        this.ssp = e =>
+        {
+            this.kCy = e
         };
         this.Awe = () =>
         {
@@ -141,9 +149,21 @@ this.P8u]]
         {
             r.push(t.GetAchievementData(e))
         });
-        this.Qqe.RefreshByData(r);
+        this.Qqe.RefreshByData(r, !1, void 0, !0);
         this.Qqe.SetTargetRootComponentActive(i);
-        this.GetItem(6).SetUIActive(!i)
+        this.GetItem(6).SetUIActive(!i);
+        e = e.slice();
+        i && (this.SHv(e) ? (this.kCy = 0; this.Qqe.ScrollToGridIndex(0, !1), (i = this.Qqe.GetGridByDisplayIndex(0)) && UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(i, !0)) : 0 < this.kCy && (this.Qqe.ScrollToGridIndex(this.kCy, !1); i = this.Qqe.GetGrid(this.kCy)) && UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(i, !0));
+        this.yHv = e
+    }
+    SHv(t)
+    {
+        var i = this.yHv;
+        if (void 0 === i) return !0;
+        if (i.length !== t.length) return !0;
+        for (let e = 0; e < i.length; e++)
+            if (i[e] !== t[e]) return !0;
+        return !1
     }
     zqe()
     {
@@ -151,9 +171,7 @@ this.P8u]]
         this.xqe.RefreshByData(e)
     }
     OnBeforeHide()
-    {
-        this.Qqe.ClearGridProxies()
-    }
+    {}
 }
 exports.AchievementMainView = AchievementMainView;
 //# sourceMappingURL=AchievementMainView.js.map

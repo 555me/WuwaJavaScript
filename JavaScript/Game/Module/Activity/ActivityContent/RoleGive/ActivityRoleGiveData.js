@@ -19,7 +19,7 @@ class ActivityRoleGiveData extends ActivityData_1.ActivityBaseData
     PhraseEx(e)
     {
         var t = e.GS_;
-        ActivityRoleGiveController_1.ActivityRoleGiveController.CurrentActivityId = e.s5n, t ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("MoonChasing", 34, "ActivityRoleGiveData Refresh:", ["IsGetReward:", t.DS_], ["ActivityId:", e.s5n]); this.IsGetReward = t.DS_) : Log_1.Log.CheckError() && Log_1.Log.Error("MoonChasing", 34, "ActivityRoleGiveData无数据")
+        ActivityRoleGiveController_1.ActivityRoleGiveController.CurrentActivityId = e.s5n, t ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("MoonChasing", 35, "ActivityRoleGiveData Refresh:", ["IsGetReward:", t.DS_], ["ActivityId:", e.s5n]); this.IsGetReward = t.DS_) : Log_1.Log.CheckError() && Log_1.Log.Error("MoonChasing", 35, "ActivityRoleGiveData无数据")
     }
     GetExtraConfig()
     {

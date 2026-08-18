@@ -21,13 +21,23 @@ class InfoDisplayTypeThreeView extends UiTickViewBase_1.UiTickViewBase
         this.Jvt = () =>
         {
             this.CloseMe()
+        };
+        this.Fly = () =>
+        {
+            this.Nly(-1)
+        };
+        this.Vly = () =>
+        {
+            this.Nly(1)
         }
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIText], [4, UE.UIButtonComponent], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UITexture], [9, UE.UIItem]];
+        this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIText], [4, UE.UIButtonComponent], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UITexture], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIButtonComponent], [12, UE.UIButtonComponent], [13, UE.UIText]];
         this.BtnBindInfo = [[4;
-this.Jvt]]
+this.Jvt], [11;
+this.Fly], [12;
+this.Vly]]
     }
     OnStart()
     {
@@ -35,7 +45,8 @@ this.Jvt]]
         var e = this.GetItem(5);
         e = (this.sai.Initialize(e.GetOwner()); this.sai.SetShowTextComponent(this.GetText(3)), ModelManager_1.ModelManager.InfoDisplayModel.CurrentInformationId());
         this.Hxt(e);
-        this.sai.Refresh(ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayAudio(e))
+        this.sai.Refresh(ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayAudio(e));
+        this.Hly()
     }
     OnBeforeShow()
     {
@@ -79,6 +90,22 @@ this.Jvt]]
             })
         }
         else this.GetItem(9).SetUIActive(!1)
+    }
+    Nly(e)
+    {
+        var i = ModelManager_1.ModelManager.InfoDisplayModel;
+        e = i.GetGroupPageIndex() + e;
+        r = i.CurrentInformationId();
+        i.SetGroupPageIndex(e) && (InfoDisplayController_1.InfoDisplayController.RequestReadDisplayInfo(r); e = i.CurrentInformationId(); this.Hxt(e); this.sai?.Refresh(ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayAudio(e)); this.Hly())
+    }
+    Hly()
+    {
+        var e = ModelManager_1.ModelManager.InfoDisplayModel;
+        i = e.IsInGroupMode();
+        r = e.GetGroupPageIndex();
+        e = e.GetGroupPageCount();
+        s = (this.GetButton(11)?.RootUIComp.SetUIActive(i && 0 < r); this.GetButton(12)?.RootUIComp.SetUIActive(i && r < e - 1); this.GetText(13));
+        s?.SetUIActive(i), i && s?.SetText(r + 1 + "/" + e)
     }
     OnBeforeDestroy()
     {

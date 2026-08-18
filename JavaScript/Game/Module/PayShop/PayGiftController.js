@@ -27,11 +27,11 @@ class PayGiftController extends UiControllerBase_1.UiControllerBase
 {
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(22027, PayGiftController.hFi)
+        Net_1.Net.Register(23032, PayGiftController.hFi)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(22027)
+        Net_1.Net.UnRegister(23032)
     }
     static OnShopInfoNotify(e)
     {
@@ -46,20 +46,20 @@ class PayGiftController extends UiControllerBase_1.UiControllerBase
         var e = ModelManager_1.ModelManager.PayGiftModel.GetDataList();
         r = new Array;
         for (const o of e) r.push(o.ProductId);
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pay", 27, "QueryProductInfoAsync", ["resultArray", e.length]), await PayItemController_1.PayItemController.QueryProductInfoAsync(r)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Pay", 28, "QueryProductInfoAsync", ["resultArray", e.length]), await PayItemController_1.PayItemController.QueryProductInfoAsync(r)
     }
     static async SendPayGiftInfoRequestAsync()
     {
         var e = Protocol_1.Aki.Protocol.Yhs.create();
-        e = (e.K7n = ModelManager_1.ModelManager.PayGiftModel.Version, await Net_1.Net.CallAsync(15801, e));
-        return !(!e || (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16182), !e.K7n) || !e.OUs || (ModelManager_1.ModelManager.PayGiftModel.Version = e.K7n, ModelManager_1.ModelManager.PayGiftModel.InitDataByServer(e.OUs), 0))
+        e = (e.K7n = ModelManager_1.ModelManager.PayGiftModel.Version, await Net_1.Net.CallAsync(15411, e));
+        return !(!e || (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27137), !e.K7n) || !e.OUs || (ModelManager_1.ModelManager.PayGiftModel.Version = e.K7n, ModelManager_1.ModelManager.PayGiftModel.InitDataByServer(e.OUs), 0))
     }
     static SendPayGiftInfoRequest(t = !1)
     {
         var e = Protocol_1.Aki.Protocol.Yhs.create();
-        e.K7n = ModelManager_1.ModelManager.PayGiftModel.Version, Net_1.Net.Call(15801, e; e =>
+        e.K7n = ModelManager_1.ModelManager.PayGiftModel.Version, Net_1.Net.Call(15411, e; e =>
         {
-            if (e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16182), e.K7n) && e.OUs)
+            if (e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27137), e.K7n) && e.OUs)
             {
                 ModelManager_1.ModelManager.PayGiftModel.Version = e.K7n, ModelManager_1.ModelManager.PayGiftModel.InitDataByServer(e.OUs, t);
                 var e = ModelManager_1.ModelManager.PayGiftModel.GetDataList();
@@ -71,13 +71,14 @@ class PayGiftController extends UiControllerBase_1.UiControllerBase
     }
     static mFa(n)
     {
+        ModelManager_1.ModelManager.PayGiftModel.GetPayGiftDataById(n)?.NeedConsoleRulePrompt && Info_1.Info.IsHomeConsolePlatform() && (ModelManager_1.ModelManager.PayShopModel.ConsoleExtraPerformancePayGiftId = n);
         var e = Protocol_1.Aki.Protocol.zhs.create();
         e.s5n = n;
-        e.K7n = ModelManager_1.ModelManager.PayGiftModel.Version, Net_1.Net.Call(29878, e; e =>
+        e.K7n = ModelManager_1.ModelManager.PayGiftModel.Version, Net_1.Net.Call(24849, e; e =>
         {
             var r, o, t;
             a = ModelManager_1.ModelManager.PayGiftModel.GetPayShopGoodsById(n);
-            e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (r = ConfigManager_1.ConfigManager.ItemConfig.GetItemName(a.GetGoodsData().ItemId); o = ConfigManager_1.ConfigManager.ItemConfig.GetItemDesc(a.GetGoodsData().ItemId), (t = new LogReportDefine_1.SdkPayGetServerBillEvent).s_sdk_pay_order = e.CBs, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t), ControllerHolder_1.ControllerHolder.KuroSdkController.SdkPay(a.GetGetPayGiftData().PayId, e.CBs, r, o, e.gBs)) : e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrPayShopDataChanged ? this.SendPayGiftInfoRequest() : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25926)
+            e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (r = ConfigManager_1.ConfigManager.ItemConfig.GetItemName(a.GetGoodsData().ItemId); o = ConfigManager_1.ConfigManager.ItemConfig.GetItemDesc(a.GetGoodsData().ItemId), (t = new LogReportDefine_1.SdkPayGetServerBillEvent).s_sdk_pay_order = e.CBs, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t), ControllerHolder_1.ControllerHolder.KuroSdkController.SdkPay(a.GetGetPayGiftData().PayId, e.CBs, r, o, e.gBs)) : e.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrPayShopDataChanged ? this.SendPayGiftInfoRequest() : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19809)
         })
     }
     static SdkPay(e)

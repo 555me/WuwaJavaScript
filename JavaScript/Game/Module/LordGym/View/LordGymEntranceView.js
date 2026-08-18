@@ -103,7 +103,7 @@ this.iyi]]
         this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(16); this.rOe);
         this.jSi = this.OpenParam;
         this.WSi = ModelManager_1.ModelManager.LordGymModel.GetLordGymEntranceList(this.jSi);
-        this.WSi && 0 !== this.WSi.length ? await this.$Si.RefreshByDataAsync(this.WSi) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 49, "获取领主道馆入口信息失败！", ["领主道馆入口Id:";
+        this.WSi && 0 !== this.WSi.length ? await this.$Si.RefreshByDataAsync(this.WSi) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 50, "获取领主道馆入口信息失败！", ["领主道馆入口Id:";
 this.jSi])
     }
     async OnBeforeStartAsync()

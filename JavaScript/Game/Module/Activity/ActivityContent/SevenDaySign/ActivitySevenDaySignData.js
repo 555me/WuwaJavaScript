@@ -16,18 +16,22 @@ class ActivitySevenDaySignData extends ActivityData_1.ActivityBaseData
     {
         super(...arguments);
         this.B3e = void 0;
-        this.sq0 = !1
+        this.Nq0 = !1
     }
     PhraseEx(t)
     {
         this.B3e = t.Ops.pps;
-        this.sq0 = t.Ops.SP0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 37, "[ActivitySevenDaySign][Phrase]签到活动签到状态打印", ["ActivityId";
+        this.Nq0 = t.Ops.ZP0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 38, "[ActivitySevenDaySign][Phrase]签到活动签到状态打印", ["ActivityId";
 this.Id], ["SignStateList";
 this.B3e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityViewRefreshCurrent; this.Id)
     }
     GetExDataFinishShowState()
     {
-        return !this.B3e.some(t => t !== Protocol_1.Aki.Protocol.zps.ovs)
+        return this.IsAllSignRewardReceived()
+    }
+    IsAllSignRewardReceived()
+    {
+        return !!this.B3e && !this.B3e.some(t => t !== Protocol_1.Aki.Protocol.zps.ovs)
     }
     GetExDataRedPointShowState()
     {
@@ -38,7 +42,7 @@ this.B3e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityView
     UpdateActivityData(t)
     {
         this.B3e[t.c5n] = t.zps;
-        this.CheckGrandRewardRefresh(t.c5n), Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 37, "[ActivitySevenDaySign][UpdateData]签到活动签到状态改变", ["ActivityId";
+        this.CheckGrandRewardRefresh(t.c5n), Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 38, "[ActivitySevenDaySign][UpdateData]签到活动签到状态改变", ["ActivityId";
 this.Id], ["SignIndex", t.c5n], ["SignState", t.zps], ["SignStateList";
 this.B3e])
     }
@@ -80,11 +84,11 @@ this.B3e])
     }
     SetFreeRewardIsGet(t)
     {
-        this.sq0 = t
+        this.Nq0 = t
     }
     GetFreeRewardIsGet()
     {
-        return this.sq0
+        return this.Nq0
     }
 }
 exports.ActivitySevenDaySignData = ActivitySevenDaySignData;

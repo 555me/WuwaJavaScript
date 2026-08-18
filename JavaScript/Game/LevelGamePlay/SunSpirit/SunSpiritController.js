@@ -36,14 +36,14 @@ class SunSpiritController extends ControllerBase_1.ControllerBase
     }
     static OnInit()
     {
-        return Net_1.Net.Register(24472; this.Xnm), Net_1.Net.Register(29036; this.Ynm), Net_1.Net.Register(28576; this.znm), Net_1.Net.Register(20576; this.Jnm), Info_1.Info.IsBuildDevelopmentOrDebug && ModelManager_1.ModelManager.SundryModel?.ChangeModuleDebugLevel(DEBUG_KEY, 1), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone; this.nye) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), !0
+        return Net_1.Net.Register(28307; this.Xnm), Net_1.Net.Register(29495; this.Ynm), Net_1.Net.Register(24856; this.znm), Net_1.Net.Register(24089; this.Jnm), Info_1.Info.IsBuildDevelopmentOrDebug && ModelManager_1.ModelManager.SundryModel?.ChangeModuleDebugLevel(DEBUG_KEY, 1), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone; this.nye) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), !0
     }
     static SQm()
     {
         const t = ModelManager_1.ModelManager.SunSpiritModel.GetIsSunSpiritEnable();
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵系统开启状态更新", ["NewEnable", t]), t ? ModelManager_1.ModelManager.SunSpiritModel.LoadAndInitSunSpiritConfig(!1; e =>
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 40, "日灵系统开启状态更新", ["NewEnable", t]), t ? ModelManager_1.ModelManager.SunSpiritModel.LoadAndInitSunSpiritConfig(!1; e =>
         {
-            e ? ((e = ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritConfig().CrowdAiConfig) ? ControllerHolder_1.ControllerHolder.CrowdAiController.EnableCrowdAiSystemByConfigAsset(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 39, "日灵: 集群启用失败，日灵集群配置获取不到"), ControllerHolder_1.ControllerHolder.CrowdAiController.EnableCrowdAiSystemByConfigPath()); this.MQm(!0); this.H0f(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSunSpiritEnableUpdated, t)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵系统开启失败，加载并初始化SunSpiritConfig时被中断")
+            e ? ((e = ModelManager_1.ModelManager.SunSpiritModel?.GetSunSpiritConfig().CrowdAiConfig) ? ControllerHolder_1.ControllerHolder.CrowdAiController.EnableCrowdAiSystemByConfigAsset(e) : (Log_1.Log.CheckError() && Log_1.Log.Error("SunSpirit", 40, "日灵: 集群启用失败，日灵集群配置获取不到"), ControllerHolder_1.ControllerHolder.CrowdAiController.EnableCrowdAiSystemByConfigPath()); this.MQm(!0); this.H0f(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSunSpiritEnableUpdated, t)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 40, "日灵系统开启失败，加载并初始化SunSpiritConfig时被中断")
         }) : (ControllerHolder_1.ControllerHolder.CrowdAiController.DisableCrowdAiSystem(), ModelManager_1.ModelManager.SunSpiritModel?.ClearAndReleaseSunSpiritConfig(); this.MQm(!0); this.j0f(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSunSpiritEnableUpdated, t))
     }
     static H0f()
@@ -93,7 +93,7 @@ class SunSpiritController extends ControllerBase_1.ControllerBase
     }
     static OnClear()
     {
-        Net_1.Net.UnRegister(24472), Net_1.Net.UnRegister(29036), Net_1.Net.UnRegister(28576), Net_1.Net.UnRegister(20576);
+        Net_1.Net.UnRegister(28307), Net_1.Net.UnRegister(29495), Net_1.Net.UnRegister(24856), Net_1.Net.UnRegister(24089);
         this.j0f();
         this.IQm.length = 0, EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDone; this.nye) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe);
         for (const e of this.Cer) e.EndTask();
@@ -122,7 +122,7 @@ class SunSpiritController extends ControllerBase_1.ControllerBase
     }
     static OnEntityInitSetSunSpirit(e)
     {
-        this.Knm ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 列表更新(实体添加)", ["SpiritConfigs", e]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 列表更新(实体添加)");
+        this.Knm ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 40, "日灵: 列表更新(实体添加)", ["SpiritConfigs", e]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 40, "日灵: 列表更新(实体添加)");
         for (const t of e) ModelManager_1.ModelManager.SunSpiritModel?.AddOrUpdateSunSpiritDataByPb(t, !0)
     }
     static LYf(d)
@@ -226,7 +226,7 @@ class SunSpiritController extends ControllerBase_1.ControllerBase
         a ? t.oom ? (o = t.oom.rom; n = t.oom.c5n; i = new SunSpiritFlyingToGearState_1.SunSpiritFlyingToGearState(a, i, r, o, n, () =>
         {
             this.TQm(e, t)
-        }), a.StopAllAndSetNextSunSpiritState(i)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: 操作协议内容有误", ["SpiritConfigId", t.A5n]); this.TQm(e, t)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: 执行操作，未找到日灵数据", ["SpiritConfigId", t.A5n]); this.TQm(e, t))
+        }), a.StopAllAndSetNextSunSpiritState(i)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 40, "日灵: 操作协议内容有误", ["SpiritConfigId", t.A5n]); this.TQm(e, t)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 40, "日灵: 执行操作，未找到日灵数据", ["SpiritConfigId", t.A5n]); this.TQm(e, t))
     }
     static AYf(e, t, i, r)
     {
@@ -235,15 +235,15 @@ class SunSpiritController extends ControllerBase_1.ControllerBase
         a ? t.oom ? (o = t.oom.rom; n = t.oom.c5n; i = new SunSpiritFlyingToPlayerState_1.SunSpiritFlyingToPlayerState(a, i, r, o, n, () =>
         {
             this.TQm(e, t)
-        }), a.StopAllAndSetNextSunSpiritState(i)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: 操作协议内容有误", ["SpiritConfigId", t.A5n]); this.TQm(e, t)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: 执行操作，未找到日灵数据", ["SpiritConfigId", t.A5n]); this.TQm(e, t))
+        }), a.StopAllAndSetNextSunSpiritState(i)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 40, "日灵: 操作协议内容有误", ["SpiritConfigId", t.A5n]); this.TQm(e, t)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 40, "日灵: 执行操作，未找到日灵数据", ["SpiritConfigId", t.A5n]); this.TQm(e, t))
     }
     static ism(e)
     {
-        this.Knm ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 执行操作完成", ["RelatedSceneItemId", e.F4n], ["OperationType", e.aom], ["SpiritConfigs", e.nom]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 执行操作完成", ["OperationType", e.aom]);
+        this.Knm ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 40, "日灵: 执行操作完成", ["RelatedSceneItemId", e.F4n], ["OperationType", e.aom], ["SpiritConfigs", e.nom]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 40, "日灵: 执行操作完成", ["OperationType", e.aom]);
         var t = Protocol_1.Aki.Protocol.eom.create();
         t.w5n = e.w5n;
         t.c5n = e.c5n;
-        t.W5n = e.W5n, Net_1.Net.Send(24694, t)
+        t.W5n = e.W5n, Net_1.Net.Send(16516, t)
     }
     static TQm(e, t)
     {
@@ -251,15 +251,15 @@ class SunSpiritController extends ControllerBase_1.ControllerBase
         if (i)
             if (i.has(t))
             {
-                if (Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 执行操作，单个日灵执行操作完成", ["RelatedSceneItemId", e.F4n], ["OperationType", e.aom], ["SunSpiritConfigId", t.A5n]), i.delete(t); 0 === i.size)
+                if (Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 40, "日灵: 执行操作，单个日灵执行操作完成", ["RelatedSceneItemId", e.F4n], ["OperationType", e.aom], ["SunSpiritConfigId", t.A5n]), i.delete(t); 0 === i.size)
                 {
                     if (this.bQm.delete(e); e.aom === Protocol_1.Aki.Protocol.lom.Proto_Fly)
                         for (const r of e.nom) ModelManager_1.ModelManager.SunSpiritModel?.AddOrUpdateSunSpiritDataByPb(r, !0);
                     this.ism(e)
                 }
             }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: 执行操作，单个日灵执行操作完成回调时，发现所执行的操作已非活跃", ["RelatedSceneItemId", e.F4n], ["OperationType", e.aom], ["SunSpiritConfigId", t.A5n]);
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: 执行操作，单个日灵执行操作完成回调时，发现所属的操作列表已非活跃", ["RelatedSceneItemId", e.F4n], ["OperationType", e.aom], ["SunSpiritConfigId", t.A5n])
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 40, "日灵: 执行操作，单个日灵执行操作完成回调时，发现所执行的操作已非活跃", ["RelatedSceneItemId", e.F4n], ["OperationType", e.aom], ["SunSpiritConfigId", t.A5n]);
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 40, "日灵: 执行操作，单个日灵执行操作完成回调时，发现所属的操作列表已非活跃", ["RelatedSceneItemId", e.F4n], ["OperationType", e.aom], ["SunSpiritConfigId", t.A5n])
     }
 }
 exports.SunSpiritController = SunSpiritController, (_a = SunSpiritController).nye = () =>
@@ -290,22 +290,22 @@ SunSpiritController.esm = 0;
 SunSpiritController.IQm = [];
 SunSpiritController.Xnm = e =>
 {
-    _a.Knm ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 列表初始化", ["SpiritConfigs", e.som]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 列表初始化");
+    _a.Knm ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 40, "日灵: 列表初始化", ["SpiritConfigs", e.som]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 40, "日灵: 列表初始化");
     for (const t of e.som) ModelManager_1.ModelManager.SunSpiritModel?.AddOrUpdateSunSpiritDataByPb(t, !0)
 };
 SunSpiritController.Ynm = e =>
 {
     e = e.som;
-    e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 收集", ["SpiritConfigId", e.A5n]), ModelManager_1.ModelManager.SunSpiritModel?.AddOrUpdateSunSpiritDataByPb(e, !0))
+    e && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 40, "日灵: 收集", ["SpiritConfigId", e.A5n]), ModelManager_1.ModelManager.SunSpiritModel?.AddOrUpdateSunSpiritDataByPb(e, !0))
 };
 SunSpiritController.znm = e =>
 {
-    _a.Knm ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 列表更新", ["SpiritConfigs", e.som]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 列表更新");
+    _a.Knm ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 40, "日灵: 列表更新", ["SpiritConfigs", e.som]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 40, "日灵: 列表更新");
     for (const t of e.som) ModelManager_1.ModelManager.SunSpiritModel?.AddOrUpdateSunSpiritDataByPb(t, !0)
 };
 SunSpiritController.Jnm = e =>
 {
-    switch (_a.Knm ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 执行操作", ["RelatedSceneItemId", e.F4n], ["OperationType", e.aom], ["SpiritConfigs", e.nom]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: 执行操作", ["OperationType", e.aom]), _a.bQm.set(e, new Set(e.nom)), e.aom)
+    switch (_a.Knm ? Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 40, "日灵: 执行操作", ["RelatedSceneItemId", e.F4n], ["OperationType", e.aom], ["SpiritConfigs", e.nom]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 40, "日灵: 执行操作", ["OperationType", e.aom]), _a.bQm.set(e, new Set(e.nom)), e.aom)
     {
         case Protocol_1.Aki.Protocol.lom.Proto_Fly:
             _a.LYf(e);

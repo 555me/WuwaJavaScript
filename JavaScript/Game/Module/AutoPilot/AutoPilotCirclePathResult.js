@@ -23,7 +23,7 @@ class AutoPilotCirclePathResult
         this.PathToCircleSplinePoints = UE.NewArray(UE.Vector2D);
         this.Vwf = [];
         this.Hwf = !0;
-        this.ihg = Vector_1.Vector.Create();
+        this.EnterCirclePoint = Vector_1.Vector.Create();
         this.hgg = new Map;
         this.RefreshPathToCircleDataInAutoPilot = () =>
         {
@@ -34,7 +34,7 @@ class AutoPilotCirclePathResult
                 if (void 0 !== e)
                 {
                     if (e === this.Vwf.length - 1)
-                        if (AutoPilotUtil_1.AutoPilotUtil.CheckReachEnd(this.Vwf[e].RoadSpline, t.ActorLocationProxy; this.ihg)) return void this.RefreshIsInCircle(!0);
+                        if (AutoPilotUtil_1.AutoPilotUtil.CheckReachEnd(this.Vwf[e].RoadSpline, t.ActorLocationProxy; this.EnterCirclePoint)) return void this.RefreshIsInCircle(!0);
                     AutoPilotUtil_1.AutoPilotUtil.ProcessSplinePointsForAutoPilotRoute(this.Vwf[e]; this.PathToCircleSplinePoints, t.ActorLocationProxy; this.hgg)
                 }
             }
@@ -55,11 +55,11 @@ class AutoPilotCirclePathResult
                 t = ControllerHolder_1.ControllerHolder.TransportController.GetTransportSystem().GetRoadWay(t)?.RoadSpline?.D_GetLocationAtSplinePoint(1, 1);
                 if (t)
                 {
-                    this.ihg.DeepCopy(t);
+                    this.EnterCirclePoint.DeepCopy(t);
                     t = ModelManager_1.ModelManager.AutoPilotModel?.ActorComp;
                     if (t)
                     {
-                        var e = ControllerHolder_1.ControllerHolder.TransportController.FindPath(t.ActorLocationProxy; this.ihg, !0, !1, ModelManager_1.ModelManager.AutoPilotModel?.IsDebugMode);
+                        var e = ControllerHolder_1.ControllerHolder.TransportController.FindPath(t.ActorLocationProxy; this.EnterCirclePoint, !0, !1, ModelManager_1.ModelManager.AutoPilotModel?.IsDebugMode);
                         if (e)
                         {
                             this.Vwf.length = 0;
@@ -70,7 +70,7 @@ class AutoPilotCirclePathResult
                                 this.Vwf.push(i);
                                 this.hgg.set(i.Id, [])
                             }
-                            AutoPilotUtil_1.AutoPilotUtil.GenerateAllSplinePoints(this.Vwf; this.PathToCircleSplinePoints, t.ActorLocationProxy; this.ihg; this.hgg), ControllerHolder_1.ControllerHolder.AutoPilotController.AddTick(this.RefreshPathToCircleDataInAutoPilot)
+                            AutoPilotUtil_1.AutoPilotUtil.GenerateAllSplinePoints(this.Vwf; this.PathToCircleSplinePoints, t.ActorLocationProxy; this.EnterCirclePoint; this.hgg), ControllerHolder_1.ControllerHolder.AutoPilotController.AddTick(this.RefreshPathToCircleDataInAutoPilot)
                         }
                     }
                 }

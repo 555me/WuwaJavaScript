@@ -258,7 +258,7 @@ class LifePointView extends UiTickViewBase_1.UiTickViewBase
                 if (t.Color === this.Alh) ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(TIPS_REPEAT);
                 else
                 {
-                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[LifePoint] 点击", ["x", e], ["y", i]), ModelManager_1.ModelManager.LifePointModel.AddStep();
+                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[LifePoint] 点击", ["x", e], ["y", i]), ModelManager_1.ModelManager.LifePointModel.AddStep();
                     this.CUl = !0;
                     this.Rlh--;
                     var e = this.GetText(8);
@@ -387,7 +387,7 @@ this.NFl], i(IAction_1.EPieceColorType.Blue), i(IAction_1.EPieceColorType.Red), 
     kxe()
     {
         var e;
-        (this.CUl || this.gUl) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[LifePoint] 检查生命点完成"); this.gUl ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[LifePoint] 生命点重置"); this.av()) : this.blh() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[LifePoint] 生命点成功"), ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.RequestFinishUiGameplay(Protocol_1.Aki.Protocol.h3s.Proto_LifePoint, ""); this.HDe?.(); this.mju = !0, void 0 !== ModelManager_1.ModelManager.LifePointModel.Config.CloseUiAfterCompletion && !ModelManager_1.ModelManager.LifePointDrawModel.CurrentChallengeFinishState || this.PlaySequence("Complete"; this.B_e), ModelManager_1.ModelManager.LifePointDrawModel.CurrentChallengeFinishState && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Colorful_Challenge_Pass"), (e = EntitySystem_1.EntitySystem.Get(this.Rni)) && e.Active || ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Gameplay_Locked")) : this.Rlh <= 0 && (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(TIPS_FAILED), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[LifePoint] 生命点失败"); this.av()); this.CUl = !1; this.gUl = !1)
+        (this.CUl || this.gUl) && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[LifePoint] 检查生命点完成"); this.gUl ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[LifePoint] 生命点重置"); this.av()) : this.blh() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[LifePoint] 生命点成功"), ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.RequestFinishUiGameplay(Protocol_1.Aki.Protocol.h3s.Proto_LifePoint, ""); this.HDe?.(); this.mju = !0, void 0 !== ModelManager_1.ModelManager.LifePointModel.Config.CloseUiAfterCompletion && !ModelManager_1.ModelManager.LifePointDrawModel.CurrentChallengeFinishState || this.PlaySequence("Complete"; this.B_e), ModelManager_1.ModelManager.LifePointDrawModel.CurrentChallengeFinishState && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Colorful_Challenge_Pass"), (e = EntitySystem_1.EntitySystem.Get(this.Rni)) && e.Active || ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Gameplay_Locked")) : this.Rlh <= 0 && (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId(TIPS_FAILED), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[LifePoint] 生命点失败"); this.av()); this.CUl = !1; this.gUl = !1)
     }
     blh()
     {
@@ -398,7 +398,7 @@ this.NFl], i(IAction_1.EPieceColorType.Blue), i(IAction_1.EPieceColorType.Red), 
     }
     GmFinish()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[LifePoint] 生命点成功"), ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.RequestFinishUiGameplay(Protocol_1.Aki.Protocol.h3s.Proto_LifePoint, "");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 27, "[LifePoint] 生命点成功"), ControllerHolder_1.ControllerHolder.GeneralLogicTreeController.RequestFinishUiGameplay(Protocol_1.Aki.Protocol.h3s.Proto_LifePoint, "");
         this.HDe?.();
         this.PlaySequence("Complete"; this.B_e)
     }

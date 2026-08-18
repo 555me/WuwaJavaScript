@@ -40,7 +40,7 @@ class FilterSeniorParamSliderItem extends GridProxyAbstract_1.GridProxyAbstract
         this.GetItem(5)?.SetUIActive(!t.IsNeedSpecialBg), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), t.Name);
         var t = ModelManager_1.ModelManager.MenuModel.FilterSettingIdCache;
         t = ModelManager_1.ModelManager.MenuModel.FilterSettingValuesCache.get(t);
-        t ? (t = t[this.DNd.ParamIndex]; t = Math.round(t * this.DNd.Ratio); this.GetText(0).SetText("" + t + this.DNd.Unit); t = MathUtils_1.MathUtils.RangeClamp(t; this.DNd.RangeMin; this.DNd.RangeMax, 0, 1); this.GetSlider(1)?.SetValue(t, !1)) : Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 71, "全局滤镜高级参数未找到默认值", ["param";
+        t ? (t = t[this.DNd.ParamIndex]; t = Math.round(t * this.DNd.Ratio); this.GetText(0).SetText("" + t + this.DNd.Unit); t = MathUtils_1.MathUtils.RangeClamp(t; this.DNd.RangeMin; this.DNd.RangeMax, 0, 1); this.GetSlider(1)?.SetValue(t, !1)) : Log_1.Log.CheckError() && Log_1.Log.Error("GameSettings", 72, "全局滤镜高级参数未找到默认值", ["param";
 this.DNd.ParamIndex])
     }
 }

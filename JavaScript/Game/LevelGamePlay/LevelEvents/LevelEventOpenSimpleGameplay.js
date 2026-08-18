@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.LevelEventOpenSimpleGameplay = void 0, require("./SimpleGameplay/SimpleGameplayHandlerBootstrap");
 const Log_1 = require("../../../Core/Common/Log");
+MusicalInstrumentQteConfigById_1 = require("../../../Core/Define/ConfigQuery/MusicalInstrumentQteConfigById");
 EntitySystem_1 = require("../../../Core/Entity/EntitySystem");
 ControllerHolder_1 = require("../../Manager/ControllerHolder");
 ActivityControllerHolder_1 = require("../../Module/Activity/ActivityControllerHolder");
@@ -103,7 +104,7 @@ class LevelEventOpenSimpleGameplay extends LevelGeneralBase_1.LevelEventBase
                         this.Wpo = o.GetComponent(0).GetCreatureDataId(), TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("LifePointView"), UiManager_1.UiManager.OpenView("LifePointView", n);
                         break;
                     case "BrokenRock":
-                        6 !== i.Type ? Log_1.Log.CheckError() && Log_1.Log.Error("Event", 29, "大个布偶坚固岩石玩法开启失败：只能由行为中打开") : (this.VDe = t.FinishSendSelfEvent, TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("BigStuffedDollView"), ControllerHolder_1.ControllerHolder.BigStuffedDollController.Open(t.GameplayConfig.Id, i.TreeConfigId; this.FinishCallback));
+                        6 !== i.Type ? Log_1.Log.CheckError() && Log_1.Log.Error("Event", 30, "大个布偶坚固岩石玩法开启失败：只能由行为中打开") : (this.VDe = t.FinishSendSelfEvent, TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("BigStuffedDollView"), ControllerHolder_1.ControllerHolder.BigStuffedDollController.Open(t.GameplayConfig.Id, i.TreeConfigId; this.FinishCallback));
                         break;
                     case "FishingRoulette":
                         this.VDe = t.FinishSendSelfEvent;
@@ -219,12 +220,21 @@ class LevelEventOpenSimpleGameplay extends LevelGeneralBase_1.LevelEventBase
                             Config: t.GameplayConfig,
                             AutoStartQte: !1
                         };
-                        UiManager_1.UiManager.OpenView("QteHourglassView", o)
+                        UiManager_1.UiManager.OpenView("QteHourglassView", o);
+                        break;
+                    case "InstrumentQte":
+                        n = MusicalInstrumentQteConfigById_1.configMusicalInstrumentQteConfigById.GetConfig(t.GameplayConfig.Id);
+                        if (!n) return void(Log_1.Log.CheckError() && Log_1.Log.Error("MusicalInstrument", 88, "乐器Qte:获取乐器Qte配置失败"));
+                        ControllerHolder_1.ControllerHolder.MusicalInstrumentController.Enter(
+                        {
+                            Type: n.InstrumentType,
+                            QteId: n.Id
+                        })
                 }
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 29, "上下文不合法")
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 30, "上下文不合法")
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 29, "参数不合法")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Event", 30, "参数不合法")
     }
     jDe(e)
     {

@@ -80,7 +80,7 @@ class HonamiStoryEquipGridItem extends HonamiStoryGridItemBase_1.HonamiStoryGrid
                     this.uLm(r)
                 })
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 77, "获取位置失败", ["GetPos";
+            else Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "获取位置失败", ["GetPos";
 this.GetPosition()], ["DataPos";
 t.GetPosition()], ["incId";
 t.GetIncId()], ["id";

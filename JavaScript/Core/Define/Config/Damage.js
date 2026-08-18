@@ -34,6 +34,10 @@ class Damage
     {
         return this.constvariables(t)?.value()
     }
+    get ExecutionTiming()
+    {
+        return this.executiontiming()
+    }
     get CalculateType()
     {
         return this.calculatetype()
@@ -236,34 +240,39 @@ class Damage
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    calculatetype()
+    executiontiming()
     {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    element()
+    calculatetype()
     {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    damagetexttype()
+    element()
     {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    damagetextareaid()
+    damagetexttype()
     {
         var t = this.J7.__offset(this.z7, 16);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    damagetextareaid()
+    {
+        var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
     payloadid()
     {
-        var t = this.J7.__offset(this.z7, 18);
+        var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readFloat64(this.z7 + t) : 0
     }
     type()
     {
-        var t = this.J7.__offset(this.z7, 20);
+        var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     GetSubtypeAt(t)
@@ -272,22 +281,22 @@ class Damage
     }
     subtype(t)
     {
-        var s = this.J7.__offset(this.z7, 22);
+        var s = this.J7.__offset(this.z7, 24);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     subtypeLength()
     {
-        var t = this.J7.__offset(this.z7, 22);
+        var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     subtypeArray()
     {
-        var t = this.J7.__offset(this.z7, 22);
+        var t = this.J7.__offset(this.z7, 24);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     smashtype()
     {
-        var t = this.J7.__offset(this.z7, 24);
+        var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
     GetCurebasevalueAt(t)
@@ -296,22 +305,22 @@ class Damage
     }
     curebasevalue(t)
     {
-        var s = this.J7.__offset(this.z7, 26);
+        var s = this.J7.__offset(this.z7, 28);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     curebasevalueLength()
     {
-        var t = this.J7.__offset(this.z7, 26);
+        var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     curebasevalueArray()
     {
-        var t = this.J7.__offset(this.z7, 26);
+        var t = this.J7.__offset(this.z7, 28);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     relatedproperty()
     {
-        var t = this.J7.__offset(this.z7, 28);
+        var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.readInt32(this.z7 + t) : 7
     }
     GetRatelvAt(t)
@@ -320,17 +329,17 @@ class Damage
     }
     ratelv(t)
     {
-        var s = this.J7.__offset(this.z7, 30);
+        var s = this.J7.__offset(this.z7, 32);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     ratelvLength()
     {
-        var t = this.J7.__offset(this.z7, 30);
+        var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     ratelvArray()
     {
-        var t = this.J7.__offset(this.z7, 30);
+        var t = this.J7.__offset(this.z7, 32);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetHardnesslvAt(t)
@@ -339,17 +348,17 @@ class Damage
     }
     hardnesslv(t)
     {
-        var s = this.J7.__offset(this.z7, 32);
+        var s = this.J7.__offset(this.z7, 34);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     hardnesslvLength()
     {
-        var t = this.J7.__offset(this.z7, 32);
+        var t = this.J7.__offset(this.z7, 34);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     hardnesslvArray()
     {
-        var t = this.J7.__offset(this.z7, 32);
+        var t = this.J7.__offset(this.z7, 34);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetToughlvAt(t)
@@ -358,17 +367,17 @@ class Damage
     }
     toughlv(t)
     {
-        var s = this.J7.__offset(this.z7, 34);
+        var s = this.J7.__offset(this.z7, 36);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     toughlvLength()
     {
-        var t = this.J7.__offset(this.z7, 34);
+        var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     toughlvArray()
     {
-        var t = this.J7.__offset(this.z7, 34);
+        var t = this.J7.__offset(this.z7, 36);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetEnergyAt(t)
@@ -377,17 +386,17 @@ class Damage
     }
     energy(t)
     {
-        var s = this.J7.__offset(this.z7, 36);
+        var s = this.J7.__offset(this.z7, 38);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     energyLength()
     {
-        var t = this.J7.__offset(this.z7, 36);
+        var t = this.J7.__offset(this.z7, 38);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     energyArray()
     {
-        var t = this.J7.__offset(this.z7, 36);
+        var t = this.J7.__offset(this.z7, 38);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetSpecialenergy1At(t)
@@ -396,17 +405,17 @@ class Damage
     }
     specialenergy1(t)
     {
-        var s = this.J7.__offset(this.z7, 38);
+        var s = this.J7.__offset(this.z7, 40);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     specialenergy1Length()
     {
-        var t = this.J7.__offset(this.z7, 38);
+        var t = this.J7.__offset(this.z7, 40);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     specialenergy1Array()
     {
-        var t = this.J7.__offset(this.z7, 38);
+        var t = this.J7.__offset(this.z7, 40);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetSpecialenergy2At(t)
@@ -415,17 +424,17 @@ class Damage
     }
     specialenergy2(t)
     {
-        var s = this.J7.__offset(this.z7, 40);
+        var s = this.J7.__offset(this.z7, 42);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     specialenergy2Length()
     {
-        var t = this.J7.__offset(this.z7, 40);
+        var t = this.J7.__offset(this.z7, 42);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     specialenergy2Array()
     {
-        var t = this.J7.__offset(this.z7, 40);
+        var t = this.J7.__offset(this.z7, 42);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetSpecialenergy3At(t)
@@ -434,17 +443,17 @@ class Damage
     }
     specialenergy3(t)
     {
-        var s = this.J7.__offset(this.z7, 42);
+        var s = this.J7.__offset(this.z7, 44);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     specialenergy3Length()
     {
-        var t = this.J7.__offset(this.z7, 42);
+        var t = this.J7.__offset(this.z7, 44);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     specialenergy3Array()
     {
-        var t = this.J7.__offset(this.z7, 42);
+        var t = this.J7.__offset(this.z7, 44);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetSpecialenergy4At(t)
@@ -453,17 +462,17 @@ class Damage
     }
     specialenergy4(t)
     {
-        var s = this.J7.__offset(this.z7, 44);
+        var s = this.J7.__offset(this.z7, 46);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     specialenergy4Length()
     {
-        var t = this.J7.__offset(this.z7, 44);
+        var t = this.J7.__offset(this.z7, 46);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     specialenergy4Array()
     {
-        var t = this.J7.__offset(this.z7, 44);
+        var t = this.J7.__offset(this.z7, 46);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetSpecialenergy5At(t)
@@ -472,22 +481,22 @@ class Damage
     }
     specialenergy5(t)
     {
-        var s = this.J7.__offset(this.z7, 46);
+        var s = this.J7.__offset(this.z7, 48);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     specialenergy5Length()
     {
-        var t = this.J7.__offset(this.z7, 46);
+        var t = this.J7.__offset(this.z7, 48);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     specialenergy5Array()
     {
-        var t = this.J7.__offset(this.z7, 46);
+        var t = this.J7.__offset(this.z7, 48);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     elementpowertype()
     {
-        var t = this.J7.__offset(this.z7, 48);
+        var t = this.J7.__offset(this.z7, 50);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     GetElementpowerAt(t)
@@ -496,22 +505,22 @@ class Damage
     }
     elementpower(t)
     {
-        var s = this.J7.__offset(this.z7, 50);
+        var s = this.J7.__offset(this.z7, 52);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     elementpowerLength()
     {
-        var t = this.J7.__offset(this.z7, 50);
+        var t = this.J7.__offset(this.z7, 52);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     elementpowerArray()
     {
-        var t = this.J7.__offset(this.z7, 50);
+        var t = this.J7.__offset(this.z7, 52);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     formulatype()
     {
-        var t = this.J7.__offset(this.z7, 52);
+        var t = this.J7.__offset(this.z7, 54);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     GetFormulaparam1At(t)
@@ -520,17 +529,17 @@ class Damage
     }
     formulaparam1(t)
     {
-        var s = this.J7.__offset(this.z7, 54);
+        var s = this.J7.__offset(this.z7, 56);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     formulaparam1Length()
     {
-        var t = this.J7.__offset(this.z7, 54);
+        var t = this.J7.__offset(this.z7, 56);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     formulaparam1Array()
     {
-        var t = this.J7.__offset(this.z7, 54);
+        var t = this.J7.__offset(this.z7, 56);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetFormulaparam2At(t)
@@ -539,17 +548,17 @@ class Damage
     }
     formulaparam2(t)
     {
-        var s = this.J7.__offset(this.z7, 56);
+        var s = this.J7.__offset(this.z7, 58);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     formulaparam2Length()
     {
-        var t = this.J7.__offset(this.z7, 56);
+        var t = this.J7.__offset(this.z7, 58);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     formulaparam2Array()
     {
-        var t = this.J7.__offset(this.z7, 56);
+        var t = this.J7.__offset(this.z7, 58);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetFormulaparam3At(t)
@@ -558,17 +567,17 @@ class Damage
     }
     formulaparam3(t)
     {
-        var s = this.J7.__offset(this.z7, 58);
+        var s = this.J7.__offset(this.z7, 60);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     formulaparam3Length()
     {
-        var t = this.J7.__offset(this.z7, 58);
+        var t = this.J7.__offset(this.z7, 60);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     formulaparam3Array()
     {
-        var t = this.J7.__offset(this.z7, 58);
+        var t = this.J7.__offset(this.z7, 60);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetFormulaparam4At(t)
@@ -577,17 +586,17 @@ class Damage
     }
     formulaparam4(t)
     {
-        var s = this.J7.__offset(this.z7, 60);
+        var s = this.J7.__offset(this.z7, 62);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     formulaparam4Length()
     {
-        var t = this.J7.__offset(this.z7, 60);
+        var t = this.J7.__offset(this.z7, 62);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     formulaparam4Array()
     {
-        var t = this.J7.__offset(this.z7, 60);
+        var t = this.J7.__offset(this.z7, 62);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetFormulaparam5At(t)
@@ -596,17 +605,17 @@ class Damage
     }
     formulaparam5(t)
     {
-        var s = this.J7.__offset(this.z7, 62);
+        var s = this.J7.__offset(this.z7, 64);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     formulaparam5Length()
     {
-        var t = this.J7.__offset(this.z7, 62);
+        var t = this.J7.__offset(this.z7, 64);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     formulaparam5Array()
     {
-        var t = this.J7.__offset(this.z7, 62);
+        var t = this.J7.__offset(this.z7, 64);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetFormulaparam6At(t)
@@ -615,17 +624,17 @@ class Damage
     }
     formulaparam6(t)
     {
-        var s = this.J7.__offset(this.z7, 64);
+        var s = this.J7.__offset(this.z7, 66);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     formulaparam6Length()
     {
-        var t = this.J7.__offset(this.z7, 64);
+        var t = this.J7.__offset(this.z7, 66);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     formulaparam6Array()
     {
-        var t = this.J7.__offset(this.z7, 64);
+        var t = this.J7.__offset(this.z7, 66);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetFormulaparam7At(t)
@@ -634,17 +643,17 @@ class Damage
     }
     formulaparam7(t)
     {
-        var s = this.J7.__offset(this.z7, 66);
+        var s = this.J7.__offset(this.z7, 68);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     formulaparam7Length()
     {
-        var t = this.J7.__offset(this.z7, 66);
+        var t = this.J7.__offset(this.z7, 68);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     formulaparam7Array()
     {
-        var t = this.J7.__offset(this.z7, 66);
+        var t = this.J7.__offset(this.z7, 68);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetFormulaparam8At(t)
@@ -653,17 +662,17 @@ class Damage
     }
     formulaparam8(t)
     {
-        var s = this.J7.__offset(this.z7, 68);
+        var s = this.J7.__offset(this.z7, 70);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     formulaparam8Length()
     {
-        var t = this.J7.__offset(this.z7, 68);
+        var t = this.J7.__offset(this.z7, 70);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     formulaparam8Array()
     {
-        var t = this.J7.__offset(this.z7, 68);
+        var t = this.J7.__offset(this.z7, 70);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetFormulaparam9At(t)
@@ -672,17 +681,17 @@ class Damage
     }
     formulaparam9(t)
     {
-        var s = this.J7.__offset(this.z7, 70);
+        var s = this.J7.__offset(this.z7, 72);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     formulaparam9Length()
     {
-        var t = this.J7.__offset(this.z7, 70);
+        var t = this.J7.__offset(this.z7, 72);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     formulaparam9Array()
     {
-        var t = this.J7.__offset(this.z7, 70);
+        var t = this.J7.__offset(this.z7, 72);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetFormulaparam10At(t)
@@ -691,22 +700,22 @@ class Damage
     }
     formulaparam10(t)
     {
-        var s = this.J7.__offset(this.z7, 72);
+        var s = this.J7.__offset(this.z7, 74);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     formulaparam10Length()
     {
-        var t = this.J7.__offset(this.z7, 72);
+        var t = this.J7.__offset(this.z7, 74);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     formulaparam10Array()
     {
-        var t = this.J7.__offset(this.z7, 72);
+        var t = this.J7.__offset(this.z7, 74);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     immunetype()
     {
-        var t = this.J7.__offset(this.z7, 74);
+        var t = this.J7.__offset(this.z7, 76);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     GetPercent0At(t)
@@ -715,17 +724,17 @@ class Damage
     }
     percent0(t)
     {
-        var s = this.J7.__offset(this.z7, 76);
+        var s = this.J7.__offset(this.z7, 78);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     percent0Length()
     {
-        var t = this.J7.__offset(this.z7, 76);
+        var t = this.J7.__offset(this.z7, 78);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     percent0Array()
     {
-        var t = this.J7.__offset(this.z7, 76);
+        var t = this.J7.__offset(this.z7, 78);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetPercent1At(t)
@@ -734,17 +743,17 @@ class Damage
     }
     percent1(t)
     {
-        var s = this.J7.__offset(this.z7, 78);
+        var s = this.J7.__offset(this.z7, 80);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     percent1Length()
     {
-        var t = this.J7.__offset(this.z7, 78);
+        var t = this.J7.__offset(this.z7, 80);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     percent1Array()
     {
-        var t = this.J7.__offset(this.z7, 78);
+        var t = this.J7.__offset(this.z7, 80);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetFluctuationlowerAt(t)
@@ -753,17 +762,17 @@ class Damage
     }
     fluctuationlower(t)
     {
-        var s = this.J7.__offset(this.z7, 80);
+        var s = this.J7.__offset(this.z7, 82);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     fluctuationlowerLength()
     {
-        var t = this.J7.__offset(this.z7, 80);
+        var t = this.J7.__offset(this.z7, 82);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     fluctuationlowerArray()
     {
-        var t = this.J7.__offset(this.z7, 80);
+        var t = this.J7.__offset(this.z7, 82);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetFluctuationupperAt(t)
@@ -772,17 +781,17 @@ class Damage
     }
     fluctuationupper(t)
     {
-        var s = this.J7.__offset(this.z7, 82);
+        var s = this.J7.__offset(this.z7, 84);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     fluctuationupperLength()
     {
-        var t = this.J7.__offset(this.z7, 82);
+        var t = this.J7.__offset(this.z7, 84);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     fluctuationupperArray()
     {
-        var t = this.J7.__offset(this.z7, 82);
+        var t = this.J7.__offset(this.z7, 84);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetWeaknesslvlAt(t)
@@ -791,17 +800,17 @@ class Damage
     }
     weaknesslvl(t)
     {
-        var s = this.J7.__offset(this.z7, 84);
+        var s = this.J7.__offset(this.z7, 86);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
     weaknesslvlLength()
     {
-        var t = this.J7.__offset(this.z7, 84);
+        var t = this.J7.__offset(this.z7, 86);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     weaknesslvlArray()
     {
-        var t = this.J7.__offset(this.z7, 84);
+        var t = this.J7.__offset(this.z7, 86);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetWeaknessratioAt(t, s)
@@ -810,17 +819,17 @@ class Damage
     }
     weaknessratio(t, s)
     {
-        var i = this.J7.__offset(this.z7, 86);
+        var i = this.J7.__offset(this.z7, 88);
         return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
     weaknessratioLength()
     {
-        var t = this.J7.__offset(this.z7, 86);
+        var t = this.J7.__offset(this.z7, 88);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     specialweaknessdamageratio()
     {
-        var t = this.J7.__offset(this.z7, 88);
+        var t = this.J7.__offset(this.z7, 90);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }

@@ -7,6 +7,7 @@ exports.CiacconaGalStepPlayerReChoosePanel = void 0;
 const UE = require("ue");
 CustomPromise_1 = require("../../../../../Core/Common/CustomPromise");
 TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem");
+StringUtils_1 = require("../../../../../Core/Utils/StringUtils");
 EventDefine_1 = require("../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../Common/Event/EventSystem");
 TimeUtil_1 = require("../../../../Common/TimeUtil");
@@ -26,7 +27,7 @@ class CiacconaGalReChoosePlainTextItem extends UiPanelBase_1.UiPanelBase
     }
     Refresh(e)
     {
-        LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e)
+        StringUtils_1.StringUtils.IsEmpty(e) || LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), e)
     }
 }
 class CiacconaGalReChooseChoiceItem extends GridProxyAbstract_1.GridProxyAbstract

@@ -94,7 +94,7 @@ class CharRenderShell
         this.ScheduledAfterTick = void 0;
         this.OnEnabledChange = void 0;
         this.i3a = !1;
-        this.VKp = !1;
+        this.YKp = !1;
         this.r3a = 0;
         this.LocationProxyFunction = void 0
     }
@@ -147,18 +147,18 @@ class CharRenderShell
     {
         if (CharRenderShell.CharRenderShellGameBudgetOptimize && this.RenderingComponent && (!this.Mq_ || (this.Mq_ = !1, !this.yW)))
         {
-            this.yW && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 36, "CharRenderShell RegisterTick: 重复注册Tick", ["Actor", UE.KismetSystemLibrary.GetPathName(this.RenderingComponent.GetCachedOwner())]); this.o3a());
+            this.yW && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("HudUnit", 37, "CharRenderShell RegisterTick: 重复注册Tick", ["Actor", UE.KismetSystemLibrary.GetPathName(this.RenderingComponent.GetCachedOwner())]); this.o3a());
             let e = !1;
             var i;
             s = this.RenderingComponent.GetCachedOwnerEntity()?.GetComponent(0);
             s?.GetEntityType() !== Protocol_1.Aki.Protocol.kks.Proto_Npc || 0 !== (i = s.GetSubEntityType()) && 1 !== i && 2 !== i || (e = !0);
             this.r3a = Time_1.Time.WorldTimeSeconds;
             let t = GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsCharacterRenderConfig;
-            this.nhg ? ("Motorcycle" === Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(247)?.VehicleType && (t = GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsMoveSceneItemEntityConfig), 199751536 !== (i = s?.GetPbDataId()) && 199751537 !== i || (i = 1 === s?.GetBaseInfo()?.MaterialUpdateStrategy; this.VKp = i)) : (i = 1 === s?.GetBaseInfo()?.MaterialUpdateStrategy; this.VKp = i; t = i ? GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsPlayerAlwaysTickConfig : e ? GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsNpcRenderConfig : this.Xjt ? GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsPlayerAlwaysTickConfig : GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsCharacterRenderConfig);
+            this.nhg ? "Motorcycle" === Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity.GetComponent(247)?.VehicleType && (t = GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsMoveSceneItemEntityConfig) : (i = 1 === s?.GetBaseInfo()?.MaterialUpdateStrategy; this.YKp = i; t = i ? GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsPlayerAlwaysTickConfig : e ? GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsNpcRenderConfig : this.Xjt ? GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsPlayerAlwaysTickConfig : GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsCharacterRenderConfig);
             this.yW = GameBudgetInterfaceController_1.GameBudgetInterfaceController.RegisterTick(t.GroupName, t.SignificanceGroup, this; this.RenderingComponent.GetCachedOwner());
             s = this.RenderingComponent.GetOwner();
             s && (this.s6a = s, EventSystem_1.EventSystem.AddWithTarget(this.s6a, EventDefine_1.EEventName.OnMarkActorInFighting; this.a6a));
-            this.P1h || (this.P1h = !0, EventSystem_1.EventSystem.AddWithTarget(this.RenderingComponent, EventDefine_1.EEventName.OnAddMaterialController; this.par)), s instanceof UE.BP_MaterialControllerRenderActor_C && s.RefActor && (cpp_1.FKuroGameBudgetAllocatorInterface.UpdatePerformanceActor(t.GroupName; this.yW, s.RefActor); this.i3a = s.RefActor.WasRecentlyRendered())
+            this.P1h || (this.P1h = !0, EventSystem_1.EventSystem.AddWithTarget(this.RenderingComponent, EventDefine_1.EEventName.OnAddMaterialController; this.par)), s instanceof UE.BP_MaterialControllerRenderActor_C && s.RefActor && (cpp_1.FKuroGameBudgetAllocatorInterface.UpdatePerformanceActor(t.GroupName; this.yW, s.RefActor); this.i3a = s.RefActor.WasRecentlyRendered()), cpp_1.FKuroGameBudgetAllocatorInterface.SetUseWasRecentlyPassVisibilityTest(t.GroupName; this.yW, !0)
         }
     }
     get Xjt()
@@ -183,7 +183,7 @@ class CharRenderShell
         }
         catch (e)
         {
-            e instanceof Error && Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Render", 25, "RenderShell Tick执行异常", e, ["error", e.message])
+            e instanceof Error && Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Render", 26, "RenderShell Tick执行异常", e, ["error", e.message])
         }
         RenderModuleConfig_1.RenderStats.StatRenderModuleModelTickRenderShell?.Stop()
     }
@@ -194,7 +194,7 @@ class CharRenderShell
     }
     Tick(i; s = !1)
     {
-        if ((!CharRenderShell.CharRenderShellGameBudgetOptimize || Info_1.Info.IsInEditorTick() || s || this.Mq_ || this.sva?.IsInPlot || this.veh || this.i3a || this.VKp) && this.RenderingComponent)
+        if ((!CharRenderShell.CharRenderShellGameBudgetOptimize || Info_1.Info.IsInEditorTick() || s || this.Mq_ || this.sva?.IsInPlot || this.veh || this.i3a || this.YKp) && this.RenderingComponent)
             if (this.Mq_ && !this.RenderingComponent.ShouldTickAfterGoDown()) this.o3a();
             else if (!TickSystem_1.TickSystem.IsPaused || this.veh || ModelManager_1.ModelManager.RenderModuleModel?.ForceTickCharRenderShell)
         {

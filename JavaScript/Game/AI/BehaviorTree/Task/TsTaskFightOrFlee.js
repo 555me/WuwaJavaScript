@@ -42,7 +42,7 @@ class TsTaskFightOrFlee extends TsTaskAbortImmediatelyBase_1.default
                 var r = r.CreatureData;
                 i = r.GetPbEntityInitData().ComponentsData;
                 i = (0, IComponent_1.getComponent)(i, "AnimalComponent");
-                if (!i || void 0 === i.AnimalAttackRange) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "缺少战斗概率配置", ["EntityConfigId";
+                if (!i || void 0 === i.AnimalAttackRange) return Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 30, "缺少战斗概率配置", ["EntityConfigId";
 r.GetPbDataId()]), void this.FinishExecute(!1);
                 this.FightProbability = i.AnimalAttackRange
             }

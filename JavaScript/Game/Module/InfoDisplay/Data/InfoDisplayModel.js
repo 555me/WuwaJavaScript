@@ -16,35 +16,68 @@ class InfoDisplayModel extends ModelBase_1.ModelBase
         this.Vsi = "";
         this.AnimName = "";
         this.CurrentSpineAtlasPath = "";
-        this.CurrentSpineDataPath = ""
+        this.CurrentSpineDataPath = "";
+        this.Gly = [];
+        this.qly = -1
+    }
+    SetGroupInfo(t)
+    {
+        this.Gly = t;
+        this.qly = 0
+    }
+    ClearGroupInfo()
+    {
+        this.Gly = [];
+        this.qly = -1
+    }
+    IsInGroupMode()
+    {
+        return 0 < this.Gly.length
+    }
+    GetGroupPageCount()
+    {
+        return this.Gly.length
+    }
+    GetGroupPageIndex()
+    {
+        return this.qly
+    }
+    GetGroupInfoIdByIndex(t)
+    {
+        return this.Gly[t]
+    }
+    SetGroupPageIndex(t)
+    {
+        var e = this.Gly[t];
+        return void 0 !== e && (this.qly = t; this.Fsi = e, !0)
     }
     GetCurrentShowAttachmentType()
     {
         return this.CurrentShowAttachmentType
     }
-    SetCurrentShowAttachmentType(e)
+    SetCurrentShowAttachmentType(t)
     {
-        this.CurrentShowAttachmentType = e
+        this.CurrentShowAttachmentType = t
     }
     CurrentInformationId()
     {
         return this.Fsi
     }
-    SetCurrentOpenInformationId(e)
+    SetCurrentOpenInformationId(t)
     {
-        this.Fsi = e
+        this.Fsi = t
     }
     CurrentCurrentInformationTexture()
     {
         return this.Vsi
     }
-    SetCurrentOpenInformationTexture(e)
+    SetCurrentOpenInformationTexture(t)
     {
-        this.Vsi = e
+        this.Vsi = t
     }
-    SetAnimName(e)
+    SetAnimName(t)
     {
-        this.AnimName = e
+        this.AnimName = t
     }
     GetAnimName()
     {
@@ -54,23 +87,23 @@ class InfoDisplayModel extends ModelBase_1.ModelBase
     {
         return this.CurrentSpineAtlasPath
     }
-    SetCurrentShowSpineAtlasPath(e)
+    SetCurrentShowSpineAtlasPath(t)
     {
-        this.CurrentSpineAtlasPath = e
+        this.CurrentSpineAtlasPath = t
     }
     GetCurrentShowSpineDataPath()
     {
         return this.CurrentSpineDataPath
     }
-    SetCurrentShowSpineDataPath(e)
+    SetCurrentShowSpineDataPath(t)
     {
-        this.CurrentSpineDataPath = e
+        this.CurrentSpineDataPath = t
     }
-    static ConvertToHourMinuteString(e)
+    static ConvertToHourMinuteString(t)
     {
-        var t = Math.floor(e / TimeOfDayDefine_1.TOD_SECOND_PER_MINUTE);
-        e = Math.floor(e - t * TimeOfDayDefine_1.TOD_SECOND_PER_MINUTE);
-        return ("0" + t).slice(-2) + ":" + ("0" + e).slice(-2)
+        var e = Math.floor(t / TimeOfDayDefine_1.TOD_SECOND_PER_MINUTE);
+        t = Math.floor(t - e * TimeOfDayDefine_1.TOD_SECOND_PER_MINUTE);
+        return ("0" + e).slice(-2) + ":" + ("0" + t).slice(-2)
     }
 }
 exports.InfoDisplayModel = InfoDisplayModel;

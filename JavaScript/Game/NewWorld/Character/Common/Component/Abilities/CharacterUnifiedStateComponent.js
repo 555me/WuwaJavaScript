@@ -35,7 +35,6 @@ CustomMovementDefine_1 = require("../Move/CustomMovementDefine");
 CharacterUnifiedStateTypes_1 = require("./CharacterUnifiedStateTypes");
 GameplayCueController_1 = require("./GameplayCueSFX/Controller/GameplayCueController");
 notInheritMoveStateSet = (exports.outGameRoleTags = [1963731483, -208062360], new Set([CharacterUnifiedStateTypes_1.ECharMoveState.Flying, CharacterUnifiedStateTypes_1.ECharMoveState.Roll, CharacterUnifiedStateTypes_1.ECharMoveState.WalkOnAir, CharacterUnifiedStateTypes_1.ECharMoveState.Glide]));
-SKI_STATE_CHECK_BUFF_ID = 600030004;
 let CharacterUnifiedStateComponent = CharacterUnifiedStateComponent_1 = class CharacterUnifiedStateComponent extends BaseUnifiedStateComponent_1.BaseUnifiedStateComponent
 {
     constructor()
@@ -254,8 +253,7 @@ let CharacterUnifiedStateComponent = CharacterUnifiedStateComponent_1 = class Ch
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 6, "UnifiedState PositionStateChange", ["EntityId";
 this.Entity.Id], ["Name";
-this.ActorComponent?.Owner?.GetName()], ["From", CharacterUnifiedStateTypes_1.ECharPositionState[t]], ["To", CharacterUnifiedStateTypes_1.ECharPositionState[e]]), t !== CharacterUnifiedStateTypes_1.ECharPositionState.Ski && e !== CharacterUnifiedStateTypes_1.ECharPositionState.Ski || !this.Entity.GetComponent(189)?.HasBuff(SKI_STATE_CHECK_BUFF_ID) || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 6, "进入退出滑雪状态时存在指定Buff", ["EntityId";
-this.Entity.Id], ["BuffId", SKI_STATE_CHECK_BUFF_ID], ["From", CharacterUnifiedStateTypes_1.ECharPositionState[t]], ["To", CharacterUnifiedStateTypes_1.ECharPositionState[e]]);
+this.ActorComponent?.Owner?.GetName()], ["From", CharacterUnifiedStateTypes_1.ECharPositionState[t]], ["To", CharacterUnifiedStateTypes_1.ECharPositionState[e]]);
         e === CharacterUnifiedStateTypes_1.ECharPositionState.Ground && this.OnLand(), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged, t, e)
     }
     SetMoveState(t)

@@ -34,7 +34,7 @@ class HandBookModel extends ModelBase_1.ModelBase
         r = TimeUtil_1.TimeUtil.DateFormat4(new Date(t.aws * TimeUtil_1.TimeUtil.InverseMillisecond));
         a = t.qSs;
         n = t.D8n;
-        i = new HandBookDefine_1.HandBookEntry(o, r, n, a);
+        i = new HandBookDefine_1.HandBookEntry(o, r, n, a, t.aws);
         s = this.kei.get(e);
         if (s)
         {
@@ -46,6 +46,7 @@ class HandBookModel extends ModelBase_1.ModelBase
                 if (t.Id === i.Id)
                 {
                     t.CreateTime = i.CreateTime;
+                    t.CreateTimeStampSecond = i.CreateTimeStampSecond;
                     t.IsRead = i.IsRead;
                     t.Num = i.Num;
                     o = !0;
@@ -160,8 +161,8 @@ class HandBookModel extends ModelBase_1.ModelBase
             n = a.s5n;
             i = TimeUtil_1.TimeUtil.DateFormat4(new Date(a.aws * TimeUtil_1.TimeUtil.InverseMillisecond));
             s = a.qSs;
-            a = a.D8n;
-            n = new HandBookDefine_1.HandBookEntry(n, i, a, s);
+            l = a.D8n;
+            n = new HandBookDefine_1.HandBookEntry(n, i, l, s, a.aws);
             t.push(n)
         }
         return t

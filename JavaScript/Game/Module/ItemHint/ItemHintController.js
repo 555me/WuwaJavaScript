@@ -27,11 +27,11 @@ class ItemHintController extends UiControllerBase_1.UiControllerBase
 {
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(20752; this.HandleItemRewardNotify)
+        Net_1.Net.Register(26719; this.HandleItemRewardNotify)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(20752)
+        Net_1.Net.UnRegister(26719)
     }
     static qgi(e)
     {
@@ -61,10 +61,10 @@ class ItemHintController extends UiControllerBase_1.UiControllerBase
                 {
                     const n = _.O9n;
                     if (n)
-                        for (const m of n) m.m9n && ((i = ConfigManager_1.ConfigManager.RewardConfig.GetDropShowPlan(m.W9n)) ? 0 !== i.ShowBg && (o.has(m.L8n) ? o.get(m.L8n).ItemCount += m.m9n : (i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(m.L8n), (a = new ItemHintDefines_1.ItemRewardInfo).ItemId = m.L8n; a.ItemCount = m.m9n; a.Quality = i.QualityId, o.set(a.ItemId, a))) : Log_1.Log.CheckError() && Log_1.Log.Error("ItemHint", 17, "缺少ShowPlan配置", ["showPlanId", m.W9n]))
+                        for (const I of n) I.m9n && ((i = ConfigManager_1.ConfigManager.RewardConfig.GetDropShowPlan(I.W9n)) ? 0 !== i.ShowBg && (o.has(I.L8n) ? o.get(I.L8n).ItemCount += I.m9n : (i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(I.L8n), (a = new ItemHintDefines_1.ItemRewardInfo).ItemId = I.L8n; a.ItemCount = I.m9n; a.Quality = i.QualityId, o.set(a.ItemId, a))) : Log_1.Log.CheckError() && Log_1.Log.Error("ItemHint", 17, "缺少ShowPlan配置", ["showPlanId", I.W9n]))
                 }
             }
-            for (const I of o.values()) n.push(I);
+            for (const m of o.values()) n.push(m);
             t && n.sort((e, t) => e.Quality !== t.Quality ? e.Quality - t.Quality : e.ItemId - t.ItemId)
         }
         return n
@@ -146,6 +146,18 @@ class ItemHintController extends UiControllerBase_1.UiControllerBase
         }
         ItemHintController.qgi(t)
     }
+    static AddRecallItemList(e)
+    {
+        var t, n;
+        o = [];
+        for ([t, n] of e) t === ItemHintDefine_1.EXP_ITEM_ID || n <= 0 || o.push(
+        {
+            s5n: t,
+            m9n: n,
+            b9n: 0
+        });
+        ItemHintController.qgi(o)
+    }
     static AddRoguelikeItemList(e, t)
     {
         e = {
@@ -191,8 +203,8 @@ class ItemHintController extends UiControllerBase_1.UiControllerBase
     }
     static CheckItemReward()
     {
-        if (ModelManager_1.ModelManager.ItemHintModel.IsItemRewardListEmpty) this.IsPrintNoRewardReason && Log_1.Log.CheckDebug() && Log_1.Log.Debug("ItemHint", 37, "[NoRewardReason][CheckItemReward]当前状态不允许显示入包列表:ItemHint的入包列表为空");
-        else if (UiManager_1.UiManager.IsViewOpen("ItemRewardView") || UiManager_1.UiManager.IsViewOpen("SceneGameplayItemRewardView") || ModelManager_1.ModelManager.SundryModel.IsBlockTips) this.IsPrintNoRewardReason && Log_1.Log.CheckDebug() && Log_1.Log.Debug("ItemHint", 37, "[NoRewardReason][CheckItemReward]当前状态不允许显示入包列表:ItemRewardView或SceneGameplayItemRewardView界面在打开中，或者已经屏蔽弹窗", ["IsItemRewardViewOpen", UiManager_1.UiManager.IsViewOpen("ItemRewardView")], ["IsSceneGameplayItemRewardViewOpen", UiManager_1.UiManager.IsViewOpen("SceneGameplayItemRewardView")], ["IsBlockTips", ModelManager_1.ModelManager.SundryModel.IsBlockTips]);
+        if (ModelManager_1.ModelManager.ItemHintModel.IsItemRewardListEmpty) this.IsPrintNoRewardReason && Log_1.Log.CheckDebug() && Log_1.Log.Debug("ItemHint", 38, "[NoRewardReason][CheckItemReward]当前状态不允许显示入包列表:ItemHint的入包列表为空");
+        else if (UiManager_1.UiManager.IsViewOpen("ItemRewardView") || UiManager_1.UiManager.IsViewOpen("SceneGameplayItemRewardView") || ModelManager_1.ModelManager.SundryModel.IsBlockTips) this.IsPrintNoRewardReason && Log_1.Log.CheckDebug() && Log_1.Log.Debug("ItemHint", 38, "[NoRewardReason][CheckItemReward]当前状态不允许显示入包列表:ItemRewardView或SceneGameplayItemRewardView界面在打开中，或者已经屏蔽弹窗", ["IsItemRewardViewOpen", UiManager_1.UiManager.IsViewOpen("ItemRewardView")], ["IsSceneGameplayItemRewardViewOpen", UiManager_1.UiManager.IsViewOpen("SceneGameplayItemRewardView")], ["IsBlockTips", ModelManager_1.ModelManager.SundryModel.IsBlockTips]);
         else
         {
             var t = ModelManager_1.ModelManager.ItemHintModel.PeekItemRewardListFirst().ItemReward?.gws;
@@ -225,7 +237,7 @@ class ItemHintController extends UiControllerBase_1.UiControllerBase
                 switch (e)
                 {
                     case 0:
-                        this.IsPrintNoRewardReason && Log_1.Log.CheckDebug() && Log_1.Log.Debug("ItemHint", 37, "[NoRewardReason][CheckItemReward]当前状态不允许显示入包列表:没有对应showBg配置");
+                        this.IsPrintNoRewardReason && Log_1.Log.CheckDebug() && Log_1.Log.Debug("ItemHint", 38, "[NoRewardReason][CheckItemReward]当前状态不允许显示入包列表:没有对应showBg配置");
                         break;
                     case 1:
                     case 2:
@@ -234,12 +246,12 @@ class ItemHintController extends UiControllerBase_1.UiControllerBase
                 }
             }
             else ModelManager_1.ModelManager.ItemHintModel.ShiftItemRewardListFirst();
-            this.IsPrintNoRewardReason && Log_1.Log.CheckDebug() && Log_1.Log.Debug("ItemHint", 37, "[NoRewardReason][CheckItemReward]当前状态不允许显示入包列表:Proto_RewardItems为空")
+            this.IsPrintNoRewardReason && Log_1.Log.CheckDebug() && Log_1.Log.Debug("ItemHint", 38, "[NoRewardReason][CheckItemReward]当前状态不允许显示入包列表:Proto_RewardItems为空")
         }
     }
     static CheckItemHint()
     {
-        ModelManager_1.ModelManager.ItemHintModel.Visibility ? ModelManager_1.ModelManager.ItemHintModel.IsMainInterfaceDataEmpty && ModelManager_1.ModelManager.ItemHintModel.IsPriorInterfaceDataEmpty ? this.IsPrintNoRewardReason && Log_1.Log.CheckDebug() && Log_1.Log.Debug("ItemHint", 37, "[NoRewardReason][CheckItemHint]当前状态不允许显示入包列表:入包列表数据为空") : UiManager_1.UiManager.IsViewOpen("ItemHintView") ? this.IsPrintNoRewardReason && Log_1.Log.CheckDebug() && Log_1.Log.Debug("ItemHint", 37, "[NoRewardReason][CheckItemHint]当前状态不允许显示入包列表:ItemHintView在打开中") : ModelManager_1.ModelManager.SundryModel.IsBlockTips ? this.IsPrintNoRewardReason && Log_1.Log.CheckDebug() && Log_1.Log.Debug("ItemHint", 37, "[NoRewardReason][CheckItemHint]当前状态不允许显示入包列表:当前已经屏蔽弹窗") : UiManager_1.UiManager.OpenView("ItemHintView") : this.IsPrintNoRewardReason && Log_1.Log.CheckDebug() && Log_1.Log.Debug("ItemHint", 37, "[NoRewardReason][CheckItemHint]当前状态不允许显示入包列表:Visibility为false")
+        ModelManager_1.ModelManager.ItemHintModel.Visibility ? ModelManager_1.ModelManager.ItemHintModel.IsMainInterfaceDataEmpty && ModelManager_1.ModelManager.ItemHintModel.IsPriorInterfaceDataEmpty ? this.IsPrintNoRewardReason && Log_1.Log.CheckDebug() && Log_1.Log.Debug("ItemHint", 38, "[NoRewardReason][CheckItemHint]当前状态不允许显示入包列表:入包列表数据为空") : UiManager_1.UiManager.IsViewOpen("ItemHintView") ? this.IsPrintNoRewardReason && Log_1.Log.CheckDebug() && Log_1.Log.Debug("ItemHint", 38, "[NoRewardReason][CheckItemHint]当前状态不允许显示入包列表:ItemHintView在打开中") : ModelManager_1.ModelManager.SundryModel.IsBlockTips ? this.IsPrintNoRewardReason && Log_1.Log.CheckDebug() && Log_1.Log.Debug("ItemHint", 38, "[NoRewardReason][CheckItemHint]当前状态不允许显示入包列表:当前已经屏蔽弹窗") : UiManager_1.UiManager.OpenView("ItemHintView") : this.IsPrintNoRewardReason && Log_1.Log.CheckDebug() && Log_1.Log.Debug("ItemHint", 38, "[NoRewardReason][CheckItemHint]当前状态不允许显示入包列表:Visibility为false")
     }
 }
 exports.ItemHintController = ItemHintController, (_a = ItemHintController).IsTickEvenPausedInternal = !0;

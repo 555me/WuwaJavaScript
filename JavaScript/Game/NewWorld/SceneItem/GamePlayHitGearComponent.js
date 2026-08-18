@@ -160,7 +160,7 @@ let GamePlayHitGearComponent = GamePlayHitGearComponent_1 = class GamePlayHitGea
                 let t = this._Pl.get(n.EntityId);
                 t || (t = new EntityCondition(n.EntityId); this._Pl.set(n.EntityId, t));
                 var o = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(n.State);
-                if (void 0 === o) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[GamePlayHitGearComponent.OnInitData] 初始化失败, 移动条件配置了错误的TagName"), !1;
+                if (void 0 === o) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[GamePlayHitGearComponent.OnInitData] 初始化失败, 移动条件配置了错误的TagName"), !1;
                 t.TagListeners.set(o, void 0)
             }
         }
@@ -169,16 +169,16 @@ let GamePlayHitGearComponent = GamePlayHitGearComponent_1 = class GamePlayHitGea
     }
     OnStart()
     {
-        if (this.Hte = this.Entity.GetComponent(219), !this.Hte) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[SceneItemPatrolComponent.OnInit] SceneItemPatrolComponent初始化失败 Actor Component Undefined"), !1;
+        if (this.Hte = this.Entity.GetComponent(219), !this.Hte) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 30, "[SceneItemPatrolComponent.OnInit] SceneItemPatrolComponent初始化失败 Actor Component Undefined"), !1;
         if (this.Jun = this.Entity.GetComponent(169); this.Jun.RegisterComponent(this; this.Lo); this._pn = this.Entity.GetComponent(75); this.Gce = this.Entity.GetComponent(143); this._pn?.SetEnableMovementSync(!1, "GamePlayHitGearComponent OnStart默认关闭"); this.icn && this.zun)
         {
             var t = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(this.zun);
-            if (!t) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 31, "[GamePlayHitGearComponent.OnStart] 无法找到Spline Entity", ["SplineEntityId";
+            if (!t) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 32, "[GamePlayHitGearComponent.OnStart] 无法找到Spline Entity", ["SplineEntityId";
 this.zun]), !1;
             var e = (0, IComponent_1.getComponent)(t.ComponentsData, "SplineComponent");
-            if (!e) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 31, "[GamePlayHitGearComponent.OnStart] 无法找到SplineComponent配置", ["SplineEntityId";
+            if (!e) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 32, "[GamePlayHitGearComponent.OnStart] 无法找到SplineComponent配置", ["SplineEntityId";
 this.zun]), !1;
-            if (e.Option.Type !== IComponent_1.ESplineType.Patrol) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 31, "[GamePlayHitGearComponent.OnStart] SplineComponent配置类型不是Patrol", ["SplineEntityId";
+            if (e.Option.Type !== IComponent_1.ESplineType.Patrol) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Level", 32, "[GamePlayHitGearComponent.OnStart] SplineComponent配置类型不是Patrol", ["SplineEntityId";
 this.zun]), !1;
             this.zie = ModelManager_1.ModelManager.GameSplineModel.LoadAndGetSplineComponent(this.zun; this.Entity.GetComponent(0).GetPbDataId());
             e = Vector_1.Vector.Create(t.Transform?.Pos.X ?? 0, t.Transform?.Pos.Y ?? 0, t.Transform?.Pos.Z ?? 0);
@@ -203,7 +203,7 @@ this.zun]), !1;
                     break
                 } if (t) this.uPl || (this.uPl = WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId("GamePlayHitGearComponent.TryRegisterMoveCondition", Array.from(this._Pl.keys()); t =>
             {
-                t ? (this.uPl = void 0; this.fPl()) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[GamePlayHitGearComponent.RegisterMoveCondition] WaitEntity失败")
+                t ? (this.uPl = void 0; this.fPl()) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[GamePlayHitGearComponent.RegisterMoveCondition] WaitEntity失败")
             }, -1, !1, !1));
             else
             {
@@ -216,7 +216,7 @@ this.zun]), !1;
                         for (var [s, r] of o.TagListeners) r || (r = n.ListenForTagAddOrRemove(s; this.CPl)) && o.TagListeners.set(s, r);
                         EventSystem_1.EventSystem.HasWithTarget(i, EventDefine_1.EEventName.RemoveEntity; this.gPl) || EventSystem_1.EventSystem.AddWithTargetUseHoldKey(this, i, EventDefine_1.EEventName.RemoveEntity; this.gPl)
                     }
-                    else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[GamePlayHitGearComponent.TryRegisterMoveCondition] 监听的实体缺少tagComp", ["EntityId";
+                    else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[GamePlayHitGearComponent.TryRegisterMoveCondition] 监听的实体缺少tagComp", ["EntityId";
 this.Entity.Id], ["ConditionEntityPbDataId", i.PbDataId])
                 }
                 this.CPl()
@@ -243,7 +243,7 @@ this.Entity.Id], ["ConditionEntityPbDataId", i.PbDataId])
             this.cPl = new SceneItemMoveComponent_1.SceneItemSplineMoveAtConstantTimeParam(this.zie), SceneItemSplineMoveTaskUtils_1.SceneItemSplineMoveTaskUtils.ParseOldConfigToSplineMoveParam(this.zie, t, e, !0; this.ecn; this.tcn, e[0]; this.cPl)
         }
         this.mPl ? (this.cPl.StartTimeOffset = this.Zun.Points[0]?.StayTime ?? 0; this.cPl.StartDis = -1; this.cPl.EndDis = -1; this.mPl = !1) : (this.cPl.StartTimeOffset = 0; this.cPl.StartDis = this.cEn);
-        this.Gce.StartSplineMoveAtConstantTimeImplement(this.cPl) || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[GamePlayHitGearComponent.StartPatrol] 样条移动开始失败", ["EntityId";
+        this.Gce.StartSplineMoveAtConstantTimeImplement(this.cPl) || (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[GamePlayHitGearComponent.StartPatrol] 样条移动开始失败", ["EntityId";
 this.Entity.Id], ["SplineMoveParam";
 this.cPl]); this._pn?.SetEnableMovementSync(!1, "GamePlayHitGearComponent StartPatrol Failed"))
     }
@@ -269,14 +269,14 @@ this.cPl]); this._pn?.SetEnableMovementSync(!1, "GamePlayHitGearComponent StartP
         var i;
         this.ytd && (TimerSystem_1.TimerSystem.Next(() =>
         {
-            this.Std && this.Mtd ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 79, "打击机关部位命中合并请求(结束)", ["FrontFrameHitPartBuffer";
+            this.Std && this.Mtd ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 80, "打击机关部位命中合并请求(结束)", ["FrontFrameHitPartBuffer";
 this.Std]); this.Ttd(t, e; this.Std); this.Std.length = 0, [this.Std;
 this.Mtd] = [this.Mtd;
-this.Std]; this.ytd = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 79, "打击机关部位命中缓冲区为undefined", ["FrontFrameHitPartBuffer";
+this.Std]; this.ytd = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 80, "打击机关部位命中缓冲区为undefined", ["FrontFrameHitPartBuffer";
 this.Std], ["BackFrameHitPartBuffer";
 this.Mtd])
-        }); this.ytd = !1, Log_1.Log.CheckInfo()) && Log_1.Log.Info("World", 79, "打击机关部位命中合并请求(开始)"), t.HitPart && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 79, "打击机关部位命中", ["HitPart", t.HitPart], ["CurrentFrame";
-this.m5i], ["Time.Frame", Time_1.Time.Frame]), (i = this.m5i + 1 === Time_1.Time.Frame ? this.Mtd : this.Std).length <= SCENE_ITEM_PART_HIT_BATCH_REQUEST_MAX_NUM ? i.push(t.HitPart.toString()) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 79, "打击机关部位单次命中部位数量超过最大限制, 需要检查配置", ["PbDataId";
+        }); this.ytd = !1, Log_1.Log.CheckInfo()) && Log_1.Log.Info("World", 80, "打击机关部位命中合并请求(开始)"), t.HitPart && (Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 80, "打击机关部位命中", ["HitPart", t.HitPart], ["CurrentFrame";
+this.m5i], ["Time.Frame", Time_1.Time.Frame]), (i = this.m5i + 1 === Time_1.Time.Frame ? this.Mtd : this.Std).length <= SCENE_ITEM_PART_HIT_BATCH_REQUEST_MAX_NUM ? i.push(t.HitPart.toString()) : Log_1.Log.CheckError() && Log_1.Log.Error("World", 80, "打击机关部位单次命中部位数量超过最大限制, 需要检查配置", ["PbDataId";
 this.Entity.GetComponent(0)?.GetPbDataId()]); this.m5i + 1 !== Time_1.Time.Frame) && (this.m5i = Time_1.Time.Frame)
     }
     Ttd(t, e; i = void 0)
@@ -284,11 +284,11 @@ this.Entity.GetComponent(0)?.GetPbDataId()]); this.m5i + 1 !== Time_1.Time.Frame
         LevelGamePlayController_1.LevelGamePlayController.ShootTargetHitGearStateChangeRequest(this.Entity.Id, e, t.BulletId, i; t =>
         {
             if (t)
-                if (t.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTargetGearFinished) Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 31, "靶机关已完成");
+                if (t.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrTargetGearFinished) Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 32, "靶机关已完成");
                 else
                 {
-                    if (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrTargetGearEntityNotExist) return t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? t.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrOnlineInteractNoPermission ? void 0 : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 22388) : void(this.Entity?.Valid && EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.UpdateSceneItemState));
-                    Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 31, "靶机关不存在")
+                    if (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrTargetGearEntityNotExist) return t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? t.Q4n === Protocol_1.Aki.Protocol.Q4n.Proto_ErrOnlineInteractNoPermission ? void 0 : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 23369) : void(this.Entity?.Valid && EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.UpdateSceneItemState));
+                    Log_1.Log.CheckWarn() && Log_1.Log.Warn("World", 32, "靶机关不存在")
                 }
         })
     }

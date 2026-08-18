@@ -45,7 +45,7 @@ class CameraMovieModeController extends CameraSubModeController_1.CameraSubModeC
     {
         super(...arguments);
         this.tZ = !1;
-        this.xL0 = void 0;
+        this.cw0 = void 0;
         this.Lo = void 0;
         this.Hff = !1;
         this.jff = void 0;
@@ -94,7 +94,7 @@ class CameraMovieModeController extends CameraSubModeController_1.CameraSubModeC
     OnStart(i)
     {
         this.tZ = !0;
-        this.xL0 = i
+        this.cw0 = i
     }
     async Vi(i)
     {
@@ -113,22 +113,22 @@ class CameraMovieModeController extends CameraSubModeController_1.CameraSubModeC
     async PlaySpecialMovieCamera(i; e = void 0)
     {
         var t, s;
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[电影镜头][特殊]请求播放, 设置DT表RowName", ["RowName", i]), await this.Vi(MOVIE_CONFIG_DA_PATH);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "[电影镜头][特殊]请求播放, 设置DT表RowName", ["RowName", i]), await this.Vi(MOVIE_CONFIG_DA_PATH);
         this.vkf && (this.Skf.delete(this.vkf); this.vkf = void 0);
         this.Wff = e;
         this.Tnf = 1;
-        this.jff ? (this.Gnf(), (e = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.jff, i)) ? (this.Tnf = 3; 2 === (this.vkf = e).Type && (t = e.SequenceSetting?.SequenceAsset.ToAssetPathName() ?? "", (s = await this.Ekf(t)) ? this.Skf.set(e, s) : Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[电影镜头][特殊]Sequence镜头类型配置错误", ["assetPath", t])); 4 === this.GetCurrentPlayState() ? this.Wff?.(!1) : (this.U_g(); s = this.Qff(e); this.Wff?.(s))) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[电影镜头][特殊]Invalid MovieCameraConfigItem", ["movieCameraConfigKey", i]); this.Wff?.(!1))) : (this.$ff = i; this.Kff())
+        this.jff ? (this.Gnf(), (e = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.jff, i)) ? (this.Tnf = 3; 2 === (this.vkf = e).Type && (t = e.SequenceSetting?.SequenceAsset.ToAssetPathName() ?? "", (s = await this.Ekf(t)) ? this.Skf.set(e, s) : Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "[电影镜头][特殊]Sequence镜头类型配置错误", ["assetPath", t])); 4 === this.GetCurrentPlayState() ? this.Wff?.(!1) : (this.U_g(); s = this.Qff(e); this.Wff?.(s))) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "[电影镜头][特殊]Invalid MovieCameraConfigItem", ["movieCameraConfigKey", i]); this.Wff?.(!1))) : (this.$ff = i; this.Kff())
     }
     Kff()
     {
-        this.jff || this.Hff || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[电影镜头][特殊]开始异步加载DT表"); this.Hff = !0, ResourceSystem_1.ResourceSystem.LoadAsync(SPECIAL_MOVIE_CAMER_CONFIG_PATH, UE.DataTable; i =>
+        this.jff || this.Hff || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "[电影镜头][特殊]开始异步加载DT表"); this.Hff = !0, ResourceSystem_1.ResourceSystem.LoadAsync(SPECIAL_MOVIE_CAMER_CONFIG_PATH, UE.DataTable; i =>
         {
-            this.Hff = !1, i ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[电影镜头][特殊]异步加载DT表成功"); this.jff = i; this.$ff && this.PlaySpecialMovieCamera(this.$ff; this.Wff)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[电影镜头][特殊]异步加载DT表失败"); this.Wff?.(!1))
+            this.Hff = !1, i ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "[电影镜头][特殊]异步加载DT表成功"); this.jff = i; this.$ff && this.PlaySpecialMovieCamera(this.$ff; this.Wff)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "[电影镜头][特殊]异步加载DT表失败"); this.Wff?.(!1))
         }))
     }
     async PlayMovieCamera(i; e = -1; t = void 0)
     {
-        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[电影镜头]请求播放, 设置DT表RowName", ["RowName", i], ["初始出播索引", e]), await this.Vi(MOVIE_CONFIG_DA_PATH), 0 < this.ykf.length)
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "[电影镜头]请求播放, 设置DT表RowName", ["RowName", i], ["初始出播索引", e]), await this.Vi(MOVIE_CONFIG_DA_PATH), 0 < this.ykf.length)
         {
             for (const C of this.ykf) this.Skf.delete(C);
             this.ykf.length = 0
@@ -138,7 +138,7 @@ class CameraMovieModeController extends CameraSubModeController_1.CameraSubModeC
             this.Gnf();
             var s = DataTableUtil_1.DataTableUtil.GetDataTableRow(this.pnf, i);
             if (s)
-                if (0 === s.MovieCameraConfigItemList.Num()) Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[电影镜头]Empty MovieCameraConfig", ["movieCameraConfigKey", i]);
+                if (0 === s.MovieCameraConfigItemList.Num()) Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "[电影镜头]Empty MovieCameraConfig", ["movieCameraConfigKey", i]);
             this.ilf?.(!1);
             else
             {
@@ -167,14 +167,14 @@ class CameraMovieModeController extends CameraSubModeController_1.CameraSubModeC
                         {
                             const l = _.SequenceSetting.SequenceAsset?.ToAssetPathName();
                             var n = r.find(i => i && l.endsWith(i.GetName()));
-                            n && n.HasBindingTag(CAMERA_TAG, !0) ? (this.Enf.set(i; this.Mnf.length); this.Inf.set(this.Mnf.length, i); this.Mnf.push(i); this.Skf.set(_, n)) : Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[电影镜头]Sequence镜头类型配置错误", ["index", i]);
+                            n && n.HasBindingTag(CAMERA_TAG, !0) ? (this.Enf.set(i; this.Mnf.length); this.Inf.set(this.Mnf.length, i); this.Mnf.push(i); this.Skf.set(_, n)) : Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "[电影镜头]Sequence镜头类型配置错误", ["index", i]);
                             break
                         }
                         case 1:
-                            GameplayTagUtils_1.GameplayTagUtils.IsValidTag(_.FightSubCameraSetting.FightSubCameraTag) ? (this.Enf.set(i; this.Mnf.length); this.Inf.set(this.Mnf.length, i); this.Mnf.push(i)) : Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[电影镜头]Fight镜头类型配置错误", ["index", i]);
+                            GameplayTagUtils_1.GameplayTagUtils.IsValidTag(_.FightSubCameraSetting.FightSubCameraTag) ? (this.Enf.set(i; this.Mnf.length); this.Inf.set(this.Mnf.length, i); this.Mnf.push(i)) : Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "[电影镜头]Fight镜头类型配置错误", ["index", i]);
                             break;
                         default:
-                            Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[电影镜头]不支持的配置类型", ["Type", _.Type])
+                            Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "[电影镜头]不支持的配置类型", ["Type", _.Type])
                     }
                 }
                 if (4 === this.GetCurrentPlayState()) this.ilf?.(!1);
@@ -186,7 +186,7 @@ class CameraMovieModeController extends CameraSubModeController_1.CameraSubModeC
                     this.ilf?.(i)
                 }
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[电影镜头]Invalid MovieCameraConfig", ["movieCameraConfigKey", i]);
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "[电影镜头]Invalid MovieCameraConfig", ["movieCameraConfigKey", i]);
             this.ilf?.(!1)
         }
         else this.vnf = i;
@@ -196,9 +196,9 @@ class CameraMovieModeController extends CameraSubModeController_1.CameraSubModeC
     }
     Onf()
     {
-        this.pnf || this.Cnf || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[电影镜头]开始异步加载DT表"); this.Cnf = !0, ResourceSystem_1.ResourceSystem.LoadAsync(MOVIE_CAMER_CONFIG_PATH, UE.DataTable; i =>
+        this.pnf || this.Cnf || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "[电影镜头]开始异步加载DT表"); this.Cnf = !0, ResourceSystem_1.ResourceSystem.LoadAsync(MOVIE_CAMER_CONFIG_PATH, UE.DataTable; i =>
         {
-            i ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[电影镜头]异步加载DT表成功"); this.pnf = i; this.vnf && this.PlayMovieCamera(this.vnf; this.ynf; this.ilf)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[电影镜头]异步加载DT表失败"); this.ilf?.(!1))
+            i ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "[电影镜头]异步加载DT表成功"); this.pnf = i; this.vnf && this.PlayMovieCamera(this.vnf; this.ynf; this.ilf)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "[电影镜头]异步加载DT表失败"); this.ilf?.(!1))
         }))
     }
     async Ekf(e)
@@ -208,36 +208,36 @@ class CameraMovieModeController extends CameraSubModeController_1.CameraSubModeC
             const t = new CustomPromise_1.CustomPromise;
             return ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.LevelSequence; i =>
             {
-                i ? t.SetResult(i) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[电影镜头]Sequence资源加载失败", ["Path", e]); t.SetResult(void 0))
+                i ? t.SetResult(i) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "[电影镜头]Sequence资源加载失败", ["Path", e]); t.SetResult(void 0))
             }), t.Promise
         }
     }
     Nnf(i)
     {
         var e;
-        this.Gnf(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[电影镜头]播放Sequence镜头", ["Index";
+        this.Gnf(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "[电影镜头]播放Sequence镜头", ["Index";
 this.bnf], ["CacheIndex";
 this.Rnf], ["Tip";
-this.GetCurrentPlayCameraConfigItem()?.Tip ?? "None"], ["sequence", i?.SequenceAsset?.ToAssetPathName() ?? "None"]), Global_1.Global.BaseCharacter ? (this.cz.FromUeVector(i.BindTargetSetting.AttachLocationOffset); this.cie.FromUeRotator(i.BindTargetSetting.AttachRotatorOffset); this.gme.FromUeVector(i.BindTargetSetting.SpecificLocationOffset); this.fme.FromUeRotator(i.BindTargetSetting.SpecificRotatorOffset); this.fz.FromUeVector(i.BindTargetSetting.WorldLocation); this.pme.FromUeRotator(i.BindTargetSetting.WorldRotation), (e = this.Skf.get(this.GetCurrentPlayCameraConfigItem())) ? (this.Anf = new SimpleLevelSequenceActor_1.default(e); this.Anf.PlaySequence(new SimpleLevelSequenceActor_1.DefaultLevelSequencePlayParam(i.BlendInTime, i.BlendOutTime; this.Lo.SmoothFactor; this.Lo.SmoothDelta, new SimpleLevelSequenceActor_1.BindTargetSetting(i.BindTargetSetting.BindTargetType, i.BindTargetSetting.AttachSocketName; this.cz; this.cie; this.gme; this.fme; this.fz; this.pme), new SimpleLevelSequenceActor_1.FollowTargetSetting(i.FollowTargetSetting.IsFollowTarget; 0 === i.FollowTargetSetting.FollowType, i.FollowTargetSetting.PitchFollowSpeed; 1 === i.FollowTargetSetting.FollowType, i.FollowTargetSetting.FollowSpeed; 2 === i.FollowTargetSetting.FollowType, i.FollowTargetSetting.AngleFollowSpeed), Global_1.Global.BaseCharacter)); this.Anf.AddOnFinishedCallback(this.Unf); this.Anf.AddOnStopCallback(this.Mkf)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[电影镜头]Sequence镜头播放失败,不应出现此情况"); this.Gnf())) : Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[电影镜头]Sequence镜头播放失败", ["Global.BaseCharacter", !!Global_1.Global.BaseCharacter])
+this.GetCurrentPlayCameraConfigItem()?.Tip ?? "None"], ["sequence", i?.SequenceAsset?.ToAssetPathName() ?? "None"]), Global_1.Global.BaseCharacter ? (this.cz.FromUeVector(i.BindTargetSetting.AttachLocationOffset); this.cie.FromUeRotator(i.BindTargetSetting.AttachRotatorOffset); this.gme.FromUeVector(i.BindTargetSetting.SpecificLocationOffset); this.fme.FromUeRotator(i.BindTargetSetting.SpecificRotatorOffset); this.fz.FromUeVector(i.BindTargetSetting.WorldLocation); this.pme.FromUeRotator(i.BindTargetSetting.WorldRotation), (e = this.Skf.get(this.GetCurrentPlayCameraConfigItem())) ? (this.Anf = new SimpleLevelSequenceActor_1.default(e); this.Anf.PlaySequence(new SimpleLevelSequenceActor_1.DefaultLevelSequencePlayParam(i.BlendInTime, i.BlendOutTime; this.Lo.SmoothFactor; this.Lo.SmoothDelta, new SimpleLevelSequenceActor_1.BindTargetSetting(i.BindTargetSetting.BindTargetType, i.BindTargetSetting.AttachSocketName; this.cz; this.cie; this.gme; this.fme; this.fz; this.pme), new SimpleLevelSequenceActor_1.FollowTargetSetting(i.FollowTargetSetting.IsFollowTarget; 0 === i.FollowTargetSetting.FollowType, i.FollowTargetSetting.PitchFollowSpeed; 1 === i.FollowTargetSetting.FollowType, i.FollowTargetSetting.FollowSpeed; 2 === i.FollowTargetSetting.FollowType, i.FollowTargetSetting.AngleFollowSpeed), Global_1.Global.BaseCharacter)); this.Anf.AddOnFinishedCallback(this.Unf); this.Anf.AddOnStopCallback(this.Mkf)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "[电影镜头]Sequence镜头播放失败,不应出现此情况"); this.Gnf())) : Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "[电影镜头]Sequence镜头播放失败", ["Global.BaseCharacter", !!Global_1.Global.BaseCharacter])
     }
     Vnf(i)
     {
-        this.Gnf(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[电影镜头]播放Fight镜头", ["Index";
+        this.Gnf(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "[电影镜头]播放Fight镜头", ["Index";
 this.bnf], ["CacheIndex";
 this.Rnf], ["Tip";
 this.GetCurrentPlayCameraConfigItem()?.Tip ?? "None"], ["Tag", i?.FightSubCameraTag?.TagName ?? "没有Tag"], ["TimeLength", i?.TimeLength ?? -1]);
         var e = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        ControllerHolder_1.ControllerHolder.FormationDataController?.IsPlayerExist(e) ? i && Global_1.Global.BaseCharacter ? (ControllerHolder_1.ControllerHolder.FormationDataController.AddPlayerTag(e, i.FightSubCameraTag.TagId); this.Lnf = i.FightSubCameraTag.TagId; this.Pnf = TimerSystem_1.FlowTimeTimerSystem.Delay(this.knf, i.TimeLength * MathUtils_1.MathUtils.SecondToMillisecond)) : Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[电影镜头]Fight镜头播放失败", ["sequenceSetting", !!i], ["Global.BaseCharacter", !!Global_1.Global.BaseCharacter]) : Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[电影镜头]Fight镜头播放失败, 因为没有玩家队伍")
+        ControllerHolder_1.ControllerHolder.FormationDataController?.IsPlayerExist(e) ? i && Global_1.Global.BaseCharacter ? (ControllerHolder_1.ControllerHolder.FormationDataController.AddPlayerTag(e, i.FightSubCameraTag.TagId); this.Lnf = i.FightSubCameraTag.TagId; this.Pnf = TimerSystem_1.FlowTimeTimerSystem.Delay(this.knf, i.TimeLength * MathUtils_1.MathUtils.SecondToMillisecond)) : Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "[电影镜头]Fight镜头播放失败", ["sequenceSetting", !!i], ["Global.BaseCharacter", !!Global_1.Global.BaseCharacter]) : Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "[电影镜头]Fight镜头播放失败, 因为没有玩家队伍")
     }
     PauseMovieCamera()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[电影镜头]暂停播放电影镜头");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "[电影镜头]暂停播放电影镜头");
         this.Pnf?.Valid() && TimerSystem_1.FlowTimeTimerSystem.Pause(this.Pnf);
         this.Anf && this.Anf.Pause()
     }
     ResumeMovieCamera()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[电影镜头]继续播放电影镜头");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "[电影镜头]继续播放电影镜头");
         this.Pnf?.Valid() && TimerSystem_1.FlowTimeTimerSystem.Resume(this.Pnf);
         this.Anf && this.Anf.Resume()
     }
@@ -253,28 +253,28 @@ this.GetCurrentPlayCameraConfigItem()?.Tip ?? "None"], ["Tag", i?.FightSubCamera
             case 2:
                 return this.VMf();
             default:
-                return Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[电影镜头]未支持的播放模式", ["Type";
+                return Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "[电影镜头]未支持的播放模式", ["Type";
 this.Snf.MovieCameraSwitchType]), !1
         }
     }
     Bnf()
     {
         var i, e;
-        return !(this.Mnf.length <= 0 || (i = Math.round(MathUtils_1.MathUtils.GetRandomFloatNumber(0; this.Mnf.length - 1)); e = this.Inf.has(i) ? this.Inf.get(i) : -1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[电影镜头]随机播放电影镜头", ["index", e], ["cacheIndex", i]); this.Enf.has(this.Dnf) ? this.Hnf(this.Dnf; this.Enf.get(this.Dnf)) : this.Hnf(e, i), 0))
+        return !(this.Mnf.length <= 0 || (i = Math.round(MathUtils_1.MathUtils.GetRandomFloatNumber(0; this.Mnf.length - 1)); e = this.Inf.has(i) ? this.Inf.get(i) : -1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "[电影镜头]随机播放电影镜头", ["index", e], ["cacheIndex", i]); this.Enf.has(this.Dnf) ? this.Hnf(this.Dnf; this.Enf.get(this.Dnf)) : this.Hnf(e, i), 0))
     }
     VMf()
     {
         var i, e;
-        return !(this.Mnf.length <= 0 || (i = -1 === this.Rnf ? 0 : (this.Rnf + 1) % this.Mnf.length; e = this.Inf.has(i) ? this.Inf.get(i) : -1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[电影镜头]顺序播放电影镜头", ["index", e], ["cacheIndex", i]); this.Enf.has(this.Dnf) ? this.Hnf(this.Dnf; this.Enf.get(this.Dnf)) : this.Hnf(e, i), 0))
+        return !(this.Mnf.length <= 0 || (i = -1 === this.Rnf ? 0 : (this.Rnf + 1) % this.Mnf.length; e = this.Inf.has(i) ? this.Inf.get(i) : -1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "[电影镜头]顺序播放电影镜头", ["index", e], ["cacheIndex", i]); this.Enf.has(this.Dnf) ? this.Hnf(this.Dnf; this.Enf.get(this.Dnf)) : this.Hnf(e, i), 0))
     }
     Fnf(i)
     {
         var e;
-        return this.Enf.has(i) ? (e = this.Enf.get(i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[电影镜头]指定播放电影镜头", ["index", i], ["cacheIndex", e]); this.Hnf(i, e)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[电影镜头]使用DT表的索引播放电影镜头失败", ["index", i]), !1)
+        return this.Enf.has(i) ? (e = this.Enf.get(i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "[电影镜头]指定播放电影镜头", ["index", i], ["cacheIndex", e]); this.Hnf(i, e)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "[电影镜头]使用DT表的索引播放电影镜头失败", ["index", i]), !1)
     }
     Hnf(i, e)
     {
-        if (this.Gnf(), e < 0 || e >= this.Mnf.length) return Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[电影镜头]使用缓存的索引播放电影镜头失败", ["index", i], ["cacheIndex", e], ["cacheLength";
+        if (this.Gnf(), e < 0 || e >= this.Mnf.length) return Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "[电影镜头]使用缓存的索引播放电影镜头失败", ["index", i], ["cacheIndex", e], ["cacheLength";
 this.Mnf.length]), !1;
         switch (this.bnf = i; this.Rnf = e; this.wnf = this.ykf[this.Mnf[e]]; this.wnf.Type)
         {
@@ -301,7 +301,7 @@ this.Mnf.length]), !1;
     }
     StopMovieCamera(i = void 0; e = "")
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[电影镜头]停止播放", ["reason", e]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "[电影镜头]停止播放", ["reason", e]);
         this.x_g();
         this.Tnf = 4;
         this.Gnf();
@@ -337,7 +337,7 @@ this.Mnf.length]), !1;
     }
     xnf()
     {
-        this.o1h() && this.Anf && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[电影镜头]停止播放Sequence镜头1", ["index";
+        this.o1h() && this.Anf && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "[电影镜头]停止播放Sequence镜头1", ["index";
 this.bnf], ["cacheIndex";
 this.Rnf], ["Tip";
 this.GetCurrentPlayCameraConfigItem()?.Tip ?? "None"], ["sequence";
@@ -346,12 +346,12 @@ this.GetCurrentPlayCameraConfigItem()?.SequenceSetting?.SequenceAsset?.ToAssetPa
     qnf()
     {
         var i;
-        this.o1h() && this.Lnf !== INVALID_GAMEPLAYTAGID && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[电影镜头]停止播放Fight镜头", ["Index";
+        this.o1h() && this.Lnf !== INVALID_GAMEPLAYTAGID && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "[电影镜头]停止播放Fight镜头", ["Index";
 this.bnf], ["CacheIndex";
 this.Rnf], ["Tip";
 this.GetCurrentPlayCameraConfigItem()?.Tip ?? "None"], ["Tag";
 this.GetCurrentPlayCameraConfigItem()?.FightSubCameraSetting?.FightSubCameraTag?.TagName ?? "没有Tag"], ["TimeLength";
-this.GetCurrentPlayCameraConfigItem()?.FightSubCameraSetting?.TimeLength ?? -1]); i = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), ControllerHolder_1.ControllerHolder.FormationDataController?.IsPlayerExist(i)) && (this.Pnf?.Valid() && (TimerSystem_1.FlowTimeTimerSystem.Remove(this.Pnf); this.Pnf = void 0), ControllerHolder_1.ControllerHolder.FormationDataController.RemovePlayerTag(i; this.Lnf); this.xL0.FightCamera.LogicComponent.ForceTickOutSide(); this.Lnf = INVALID_GAMEPLAYTAGID)
+this.GetCurrentPlayCameraConfigItem()?.FightSubCameraSetting?.TimeLength ?? -1]); i = ModelManager_1.ModelManager.CreatureModel.GetPlayerId(), ControllerHolder_1.ControllerHolder.FormationDataController?.IsPlayerExist(i)) && (this.Pnf?.Valid() && (TimerSystem_1.FlowTimeTimerSystem.Remove(this.Pnf); this.Pnf = void 0), ControllerHolder_1.ControllerHolder.FormationDataController.RemovePlayerTag(i; this.Lnf); this.cw0.FightCamera.LogicComponent.ForceTickOutSide(); this.Lnf = INVALID_GAMEPLAYTAGID)
     }
     GetCurrentPlayState()
     {

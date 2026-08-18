@@ -12,24 +12,65 @@ class OpenSystemTransitionPopupView extends OpenSystemBase_1.OpenSystemBase
 {
     async ExecuteOpenView(e, i)
     {
-        var r = TransitionPopupById_1.configTransitionPopupById.GetConfig(e.BoardId);
-        if (!r) return !1;
-        r = this.ubC(r);
-        const n = new CustomPromise_1.CustomPromise;
-        return UiManager_1.UiManager.OpenViewByPlot(r,
+        var t = e.TransitionPopupConfig;
+        i = 9 === i?.Type;
+        let r = void 0;
+        n = void 0;
+        if (t)
         {
-            BoardId: e.BoardId
-        }; e =>
+            if (!(r = this.xty(t))) return !1;
+            n = this.Bty(r, t, i)
+        }
+        else
         {
-            n.SetResult(e)
-        }), await n.Promise, !0
+            t = TransitionPopupById_1.configTransitionPopupById.GetConfig(e.BoardId);
+            if (!t) return !1;
+            r = this.ubC(t);
+            n = {
+                BoardId: e.BoardId,
+                InPlot: i,
+                Duration: void 0
+            }
+        }
+        const o = new CustomPromise_1.CustomPromise;
+        return i ? UiManager_1.UiManager.OpenViewByPlot(r, n; e =>
+        {
+            o.SetResult(e)
+        }) : UiManager_1.UiManager.OpenView(r, n; e =>
+        {
+            o.SetResult(e)
+        }), await o.Promise, !0
     }
     GetViewName(e, i)
     {
-        if (e)
+        if (e) return e.TransitionPopupConfig ? this.xty(e.TransitionPopupConfig) : (e = TransitionPopupById_1.configTransitionPopupById.GetConfig(e.BoardId)) ? this.ubC(e) : void 0
+    }
+    xty(e)
+    {
+        switch (e.PopupStyle.Type)
         {
-            e = TransitionPopupById_1.configTransitionPopupById.GetConfig(e.BoardId);
-            if (e) return this.ubC(e)
+            case "LeftTopTip":
+                return "PlotHintView";
+            case "LeftBottomTransition":
+                return "TransitionPopupView";
+            case "ArtText":
+                return "PlotWordArtView";
+            default:
+                return
+        }
+    }
+    Bty(e, i, t)
+    {
+        var r = i.PopupStyle;
+        return "ArtText" === r.Type ?
+        {
+            Config: r.ArtTextType,
+            Duration: i.Duration
+        } :
+        {
+            Style: r,
+            InPlot: t,
+            Duration: i.Duration
         }
     }
     ubC(e)

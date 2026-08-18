@@ -17,9 +17,9 @@ class DollGrabEndlessStartView extends UiViewBase_1.UiViewBase
     {
         super(...arguments);
         this.Sui = void 0;
-        this.Edv = void 0;
-        this.Idv = void 0;
-        this.Tdv = () => new DollGrabEndlessStartItem;
+        this.r0v = void 0;
+        this.o0v = void 0;
+        this.n0v = () => new DollGrabEndlessStartItem;
         this.QJu = () =>
         {
             ControllerHolder_1.ControllerHolder.DollGrabMachineController.OnClickStart();
@@ -34,18 +34,18 @@ this.QJu]]
     }
     OnStart()
     {
-        this.Sui = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1); this.Tdv);
-        this.Edv = this.GetText(3);
-        this.Idv = this.GetItem(4)
+        this.Sui = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1); this.n0v);
+        this.r0v = this.GetText(3);
+        this.o0v = this.GetItem(4)
     }
     async OnBeforeShowAsyncImplementImplement()
     {
         var e = [];
         t = ControllerHolder_1.ControllerHolder.DollGrabMachineController.EndlessRewardData;
         s = t?.IsFinalReward ?? !1;
-        if (LguiUtil_1.LguiUtil.SetLocalTextNew(this.Edv, "KClaw_Total_Score_Challnege", t?.TargetAccumulatedScore ?? "0", t?.CurrentAccumulatedScore ?? "0"), !s && t)
+        if (LguiUtil_1.LguiUtil.SetLocalTextNew(this.r0v, "KClaw_Total_Score_Challnege", t?.TargetAccumulatedScore ?? "0", t?.CurrentAccumulatedScore ?? "0"), !s && t)
         {
-            this.Idv?.SetUIActive(!0);
+            this.o0v?.SetUIActive(!0);
             var i = new Map;
             s = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreview(t?.DropId);
             if (s && 0 < s.size)
@@ -59,7 +59,7 @@ this.QJu]]
                 await this.Sui?.RefreshByDataAsync(e)
             }
         }
-        else this.Idv?.SetUIActive(!1)
+        else this.o0v?.SetUIActive(!1)
     }
 }
 exports.DollGrabEndlessStartView = DollGrabEndlessStartView;

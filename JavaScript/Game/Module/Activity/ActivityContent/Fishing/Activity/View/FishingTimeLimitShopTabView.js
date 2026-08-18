@@ -32,7 +32,7 @@ class FishingTimeLimitShopTabView extends UiTabViewBase_1.UiTabViewBase
             e.FunctionMap.set(1, () =>
             {
                 UiManager_1.UiManager.CloseView("FishingTimeLimitView")
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 37, "[FishingActivity] PayShop:DockyardBuyTabView 商品VersionCode不同步,打开弹窗")
+            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 38, "[FishingActivity] PayShop:DockyardBuyTabView 商品VersionCode不同步,打开弹窗")
         };
         this.sGe = () =>
         {

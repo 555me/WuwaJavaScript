@@ -56,24 +56,24 @@ class ActivityMotorDevelopController extends ActivityControllerBase_1.ActivityCo
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(23794; this.OnMotorDevelopTaskUpdateNotify)
+        Net_1.Net.Register(22945; this.OnMotorDevelopTaskUpdateNotify)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(23794)
+        Net_1.Net.UnRegister(22945)
     }
     static GetActivityData()
     {
         var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(ActivityMotorDevelopController.ActivityId);
         if (e) return e;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 43, "摩托开发任务活动数据更新错误，没有活动数据:", ["ActivityId:", ActivityMotorDevelopController.ActivityId])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 44, "摩托开发任务活动数据更新错误，没有活动数据:", ["ActivityId:", ActivityMotorDevelopController.ActivityId])
     }
     static RewardReceiveRequest(e)
     {
         var t = new Protocol_1.Aki.Protocol.Gkg;
-        t.BVn = e, Net_1.Net.Call(16366, t; e =>
+        t.BVn = e, Net_1.Net.Call(15734, t; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 17661), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ActivityMotorDevelopController.ActivityId))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27353), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ActivityMotorDevelopController.ActivityId))
         })
     }
 }(exports.ActivityMotorDevelopController = ActivityMotorDevelopController).ActivityId = 0;

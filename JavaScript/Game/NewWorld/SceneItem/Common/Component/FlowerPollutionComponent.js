@@ -92,23 +92,23 @@ let FlowerPollutionComponent = FlowerPollutionComponent_1 = class FlowerPollutio
                     {
                         var l = Protocol_1.Aki.Protocol.a$C.create();
                         l._XC = i;
-                        l.TVn = n, l.d$C = r, l.c$C = s.SwitchToTargetState, Net_1.Net.Call(28686, l; t =>
+                        l.TVn = n, l.d$C = r, l.c$C = s.SwitchToTargetState, Net_1.Net.Call(22410, l; t =>
                         {
-                            t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckError() && Log_1.Log.Error("Level", 72, "[FlowerPollutionComponent]: OnLightUpPointLight: Failed", ["ErrorCode", t?.Q4n], ["EntityId";
+                            t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckError() && Log_1.Log.Error("Level", 73, "[FlowerPollutionComponent]: OnLightUpPointLight: Failed", ["ErrorCode", t?.Q4n], ["EntityId";
 this.Entity.Id], ["SourcePbDataId", o], ["TargetPbDataId", e])
                         });
                         break
-                    } Log_1.Log.CheckDebug() && Log_1.Log.Debug("Level", 72, "[FlowerPollutionComponent]: OnLightUpPointLight", ["PbDataId";
+                    } Log_1.Log.CheckDebug() && Log_1.Log.Debug("Level", 73, "[FlowerPollutionComponent]: OnLightUpPointLight", ["PbDataId";
 this.u1t?.GetPbDataId()], ["SourcePbDataId", o], ["TargetPbDataId", e])
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Level", 72, "[FlowerPollutionComponent]: OnLightUpPointLight: 实体信息缺失", ["EntityId";
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Level", 73, "[FlowerPollutionComponent]: OnLightUpPointLight: 实体信息缺失", ["EntityId";
 this.Entity.Id], ["SourcePbDataId", o], ["TargetPbDataId", e])
         };
         this.RYC = (t, o) =>
         {
             var e;
-            this.u1t && ((e = Protocol_1.Aki.Protocol.l$C.create()).d$C = this.u1t.GetCreatureDataId(); e.eKn = t; e.kWC = !o; this.dYC?.has(t) ? this.dYC?.set(t, o) : Log_1.Log.CheckError() && Log_1.Log.Error("Level", 72, "[FlowerPollutionComponent]: OnSplinePollutionStateChanged: SplinePbDataId not found", ["PbDataId";
-this.u1t.GetPbDataId()], ["SplinePbDataId", t], ["IsRemovePollution", !o]), Net_1.Net.Send(28938, e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Level", 72, "[FlowerPollutionComponent]: OnSplinePollutionStateChanged", ["PbDataId";
+            this.u1t && ((e = Protocol_1.Aki.Protocol.l$C.create()).d$C = this.u1t.GetCreatureDataId(); e.eKn = t; e.kWC = !o; this.dYC?.has(t) ? this.dYC?.set(t, o) : Log_1.Log.CheckError() && Log_1.Log.Error("Level", 73, "[FlowerPollutionComponent]: OnSplinePollutionStateChanged: SplinePbDataId not found", ["PbDataId";
+this.u1t.GetPbDataId()], ["SplinePbDataId", t], ["IsRemovePollution", !o]), Net_1.Net.Send(26746, e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Level", 73, "[FlowerPollutionComponent]: OnSplinePollutionStateChanged", ["PbDataId";
 this.u1t.GetPbDataId()], ["SplinePbDataId", t], ["IsRemovePollution", !o])
         }
     }
@@ -151,9 +151,9 @@ this.u1t.GetPbDataId()], ["SplinePbDataId", t], ["IsRemovePollution", !o])
     jdp()
     {
         var t;
-        Global_1.Global.BaseCharacter && this.u1t && (t = this.Hdp; this.Hdp = this.EYC.IsPositionPolluted(this.EYC.MaxFlowerRadius, Global_1.Global.BaseCharacter.D_K2_GetActorLocation()); this.Hdp !== t) && ((t = Protocol_1.Aki.Protocol.Zsp.create()).d$C = this.u1t.GetCreatureDataId(); t.rap = this.Hdp ? Protocol_1.Aki.Protocol.sap.Proto_EnterAction : Protocol_1.Aki.Protocol.sap.Proto_ExitAction, Net_1.Net.Call(24358, t; t =>
+        Global_1.Global.BaseCharacter && this.u1t && (t = this.Hdp; this.Hdp = this.EYC.IsPositionPolluted(this.EYC.MaxFlowerRadius, Global_1.Global.BaseCharacter.D_K2_GetActorLocation()); this.Hdp !== t) && ((t = Protocol_1.Aki.Protocol.Zsp.create()).d$C = this.u1t.GetCreatureDataId(); t.rap = this.Hdp ? Protocol_1.Aki.Protocol.sap.Proto_EnterAction : Protocol_1.Aki.Protocol.sap.Proto_ExitAction, Net_1.Net.Call(27207, t; t =>
         {
-            t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrStateIsRunning && t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckError() && Log_1.Log.Error("Level", 72, "[FlowerPollutionComponent]: CheckPlayerInPollutionRange: Failed", ["ErrorCode", t?.Q4n], ["EntityId";
+            t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrStateIsRunning && t?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckError() && Log_1.Log.Error("Level", 73, "[FlowerPollutionComponent]: CheckPlayerInPollutionRange: Failed", ["ErrorCode", t?.Q4n], ["EntityId";
 this.Entity.Id])
         }))
     }
@@ -199,7 +199,7 @@ this.Entity.Id])
                                                     t = r.Radius;
                                                     break;
                                                 default:
-                                                    Log_1.Log.CheckError() && Log_1.Log.Error("Level", 72, "[FlowerPollutionComponent]: ShapeConfig 没支持", ["PbDataId", a], ["ShapeType", r.Type]);
+                                                    Log_1.Log.CheckError() && Log_1.Log.Error("Level", 73, "[FlowerPollutionComponent]: ShapeConfig 没支持", ["PbDataId", a], ["ShapeType", r.Type]);
                                                     continue
                                             }
                                             e = new TsKuroLevelPlayPointLight(t; 2 === i.State, n.ActorLocationProxy);
@@ -216,7 +216,7 @@ this.Entity.Id])
                 this.EYC.Update();
                 this.jdp()
             }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Level", 72, "[FlowerPollutionComponent]: Component is not valid", ["EntityId";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Level", 73, "[FlowerPollutionComponent]: Component is not valid", ["EntityId";
 this.Entity.Id])
     }
     async bYC(t, e)
@@ -224,7 +224,7 @@ this.Entity.Id])
         const i = new CustomPromise_1.CustomPromise;
         return ResourceSystem_1.ResourceSystem.LoadAsync(t, e, (t, o) =>
         {
-            t?.IsValid() ? i.SetResult(t) : (Log_1.Log.CheckError() && Log_1.Log.Error("Level", 72, "[FlowerPollutionComponent]: LoadResource failed", ["EntityId";
+            t?.IsValid() ? i.SetResult(t) : (Log_1.Log.CheckError() && Log_1.Log.Error("Level", 73, "[FlowerPollutionComponent]: LoadResource failed", ["EntityId";
 this.Entity.Id], ["Path", o], ["Type", e]); i.SetResult(void 0))
         }), await i.Promise
     }
@@ -270,11 +270,11 @@ this.Entity.Id], ["Path", o], ["Type", e]); i.SetResult(void 0))
     {
         if (!this.n$t?.Owner?.IsValid() || !this.MYC?.IsValid()) return !1;
         if (this.EYC = this.n$t.Owner.D_AddComponentByClass(UE.KuroLevelPlayFlowerPollutionComponent.StaticClass(), !1, void 0, !0), !this.EYC?.IsValid()) return !1;
-        if (this.EYC.CircularPackingAlongSplinePrimaryDataAsset = this.MYC, !this.MYC.RenderTarget?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("Level", 72, "[FlowerPollutionComponent]: AddFlowerPollutionComponent RenderTarget is not valid", ["EntityId";
+        if (this.EYC.CircularPackingAlongSplinePrimaryDataAsset = this.MYC, !this.MYC.RenderTarget?.IsValid()) return Log_1.Log.CheckError() && Log_1.Log.Error("Level", 73, "[FlowerPollutionComponent]: AddFlowerPollutionComponent RenderTarget is not valid", ["EntityId";
 this.Entity.Id], ["PbDataId";
 this.u1t?.GetPbDataId()]), !1;
         var t = UE.GameplayStatics.D_BeginDeferredActorSpawnFromClass(this.n$t.Owner, UE.CircleStampConsumer.StaticClass(); this.n$t.ActorTransform, 1; this.n$t.Owner);
-        if (!t?.IsValid() || !UE.KuroStaticLibrary.IsImplementInterface(t.GetClass(), UE.KuroRenderingStampConsumer.StaticClass())) return Log_1.Log.CheckError() && Log_1.Log.Error("Level", 72, "[FlowerPollutionComponent]: AddFlowerPollutionComponent Get Consumer failed", ["EntityId";
+        if (!t?.IsValid() || !UE.KuroStaticLibrary.IsImplementInterface(t.GetClass(), UE.KuroRenderingStampConsumer.StaticClass())) return Log_1.Log.CheckError() && Log_1.Log.Error("Level", 73, "[FlowerPollutionComponent]: AddFlowerPollutionComponent Get Consumer failed", ["EntityId";
 this.Entity.Id], ["PbDataId";
 this.u1t?.GetPbDataId()]), !1;
         ControllerHolder_1.ControllerHolder.LevelGamePlayController.RegisterFollowerPollution(this);

@@ -108,12 +108,12 @@ class RouletteListDataFunc extends RouletteListDataBase_1.RouletteListDataBase
         let i = void 0;
         n = 0;
         e = this.Kbm.get(e);
-        e ? (i = ConfigManager_1.ConfigManager.RouletteConfig.GetFuncReplaceConfigById(e); n = e) : this.kcc.includes(t) && (i = ConfigManager_1.ConfigManager.RouletteConfig.GetFuncReplaceConfig(t); n = i?.Id ?? 0), 0 !== n && i ? this.Bcc !== n && (this.Bcc = n, i.FuncMenuIdList.length !== RouletteDefine_1.ROULETTE_FUNCTION_IN_USE ? Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 37, "[FunctionRoulette] 替换配置功能轮盘Id数量错误", ["ReplaceId", n]) : (this.qGm.length = 0; this.qGm.push(...i.FuncMenuIdList), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "[FunctionRoulette] 功能轮盘进入替换模式", ["ReplaceId";
+        e ? (i = ConfigManager_1.ConfigManager.RouletteConfig.GetFuncReplaceConfigById(e); n = e) : this.kcc.includes(t) && (i = ConfigManager_1.ConfigManager.RouletteConfig.GetFuncReplaceConfig(t); n = i?.Id ?? 0), 0 !== n && i ? this.Bcc !== n && (this.Bcc = n, i.FuncMenuIdList.length !== RouletteDefine_1.ROULETTE_FUNCTION_IN_USE ? Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 38, "[FunctionRoulette] 替换配置功能轮盘Id数量错误", ["ReplaceId", n]) : (this.qGm.length = 0; this.qGm.push(...i.FuncMenuIdList), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 38, "[FunctionRoulette] 功能轮盘进入替换模式", ["ReplaceId";
 this.Bcc]))) : this.$Gm()
     }
     $Gm()
     {
-        this.Bcc && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "[FunctionRoulette] 功能轮盘退出替换模式", ["LastReplaceId";
+        this.Bcc && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 38, "[FunctionRoulette] 功能轮盘退出替换模式", ["LastReplaceId";
 this.Bcc]); this.Bcc = void 0)
     }
     ifo()

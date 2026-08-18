@@ -115,7 +115,7 @@ class TrapDefenseMapModel
             if (r.Config.WorldKillZ && (KscEnv_1.KscEnv.KscWorld ? KscEnv_1.KscEnv.KscWorld?.SetWorldAttr(1, r.Config.WorldKillZ) : KscEnv_1.KscEnv.CacheWorldKillZ(r.Config.WorldKillZ)), r.Config.ObstacleSegments)
             {
                 var t = UE.NewArray(UE.KSC_Segment);
-                for (const a of r.Config.ObstacleSegments) a.ArrayInt && 4 === a.ArrayInt.length ? t.Add(new UE.KSC_Segment(new UE.Vector(a.ArrayInt[0], a.ArrayInt[1], 0), new UE.Vector(a.ArrayInt[2], a.ArrayInt[3], 0))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("TowerDefense", 38, "[塔防地图] 初始化障碍物配置错误", ["Name", r.Config.Name]);
+                for (const a of r.Config.ObstacleSegments) a.ArrayInt && 4 === a.ArrayInt.length ? t.Add(new UE.KSC_Segment(new UE.Vector(a.ArrayInt[0], a.ArrayInt[1], 0), new UE.Vector(a.ArrayInt[2], a.ArrayInt[3], 0))) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("TowerDefense", 39, "[塔防地图] 初始化障碍物配置错误", ["Name", r.Config.Name]);
                 KscEnv_1.KscEnv.KscWorld ? KscEnv_1.KscEnv.KscWorld?.SetObstacleSegments(t) : KscEnv_1.KscEnv.CacheObstacleSegments(t)
             }
             this.InitSplineData();

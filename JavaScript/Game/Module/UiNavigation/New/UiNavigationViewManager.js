@@ -196,7 +196,7 @@ class UiNavigationViewManager
     {
         return void 0 !== this.CacheUiItem && this.CacheSuppressDefaultFind
     }
-    static SLv()
+    static nNv()
     {
         this.CacheUiItem = void 0;
         this.CacheCheckDirty = !1;
@@ -204,7 +204,7 @@ class UiNavigationViewManager
     }
     static Lkm(i; a = !1)
     {
-        Info_1.Info.IsInTouch() || i && (i.IsValid() ? (i = ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(i, a); this.SLv(), i ? a || this.Xbo?.DiscardSwallowedRefreshNavigation() : this.Xbo?.RestoreSwallowedRefreshNavigation()) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 108, "缓存的导航对象已无效,放弃本次设置"); this.SLv(); this.Xbo?.RestoreSwallowedRefreshNavigation()))
+        Info_1.Info.IsInTouch() || i && (i.IsValid() ? (i = ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(i, a); this.nNv(), i ? a || this.Xbo?.DiscardSwallowedRefreshNavigation() : this.Xbo?.RestoreSwallowedRefreshNavigation()) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 109, "缓存的导航对象已无效,放弃本次设置"); this.nNv(); this.Xbo?.RestoreSwallowedRefreshNavigation()))
     }
     static SetNavigationFocusForView(i; a = !1; t = !1)
     {

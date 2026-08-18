@@ -43,7 +43,7 @@ class TowerDefenseEventEntityRedirectFilter extends KscSubControllerBase_1.KscEn
     OnCreateEntity(e, t)
     {
         e = TowerDefenseEventEntityModel_1.TowerDefenseEventEntityModelBuilder.Get(e, t);
-        return !!e && ((t = TowerDefenseEventConfig_1.TowerDefenseEventConfig.FillUpModelInfo(e)) ? (Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "创建塔防实体失败: " + t, ["creatureId", e.Uid], ["templateId", e.TemplateId], ["combatId", e.CombatId], ["subTypeId", e.SubTypeId]), e.Release()) : this.YNu(e), !0)
+        return !!e && ((t = TowerDefenseEventConfig_1.TowerDefenseEventConfig.FillUpModelInfo(e)) ? (Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 61, "创建塔防实体失败: " + t, ["creatureId", e.Uid], ["templateId", e.TemplateId], ["combatId", e.CombatId], ["subTypeId", e.SubTypeId]), e.Release()) : this.YNu(e), !0)
     }
     YNu(e)
     {
@@ -55,7 +55,7 @@ class TowerDefenseEventEntityRedirectFilter extends KscSubControllerBase_1.KscEn
         else
         {
             r = e.TryAddEntity(t);
-            if (r) return Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "创建塔防实体失败: " + r, ["creatureId", t.Uid], ["templateId", t.TemplateId], ["subTypeId", t.SubTypeId]), void t.Release()
+            if (r) return Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 61, "创建塔防实体失败: " + r, ["creatureId", t.Uid], ["templateId", t.TemplateId], ["subTypeId", t.SubTypeId]), void t.Release()
         }
         ModelManager_1.ModelManager.GameModeModel.MapDone ? this.ZNu(t) : this.Bed.push(t)
     }
@@ -74,13 +74,13 @@ class TowerDefenseEventEntityRedirectFilter extends KscSubControllerBase_1.KscEn
         if ((0, TowerDefenseEventEntityModel_1.isTypeOfTrapInfo)(i))
         {
             var s = UE.KuroBuildingGridSubsystem.K2_FindBuildingGrid(GlobalData_1.GlobalData.World, i.GridId);
-            if (!s?.IsValid()) return void(Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "创建陷阱失败，找不到目标网格", ["creatureId", i.Uid], ["templateId", i.TemplateId], ["gridId", i.GridId], ["coords", i.Coords]));
+            if (!s?.IsValid()) return void(Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 61, "创建陷阱失败，找不到目标网格", ["creatureId", i.Uid], ["templateId", i.TemplateId], ["gridId", i.GridId], ["coords", i.Coords]));
             let e = TsTowerDefenseEventActor_1.default.GetTrapActor(i.Uid);
             e = e || ActorSystem_1.ActorSystem.Get(UE.TsTowerDefenseEventActor_C.StaticClass(), MathUtils_1.MathUtils.DefaultTransformDouble);
             o = e;
             n = 2;
             s = e.Init(i, s);
-            if (s) return Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "创建陷阱失败: " + s, ["creatureId", i.Uid], ["templateId", i.TemplateId], ["gridId", i.GridId], ["coords", i.Coords]), void e.Destroy("TowerDefenseEventController.InstantiateEntity");
+            if (s) return Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 61, "创建陷阱失败: " + s, ["creatureId", i.Uid], ["templateId", i.TemplateId], ["gridId", i.GridId], ["coords", i.Coords]), void e.Destroy("TowerDefenseEventController.InstantiateEntity");
             i.UpdateTransform(e.D_K2_GetActorLocation(), e.K2_GetActorRotation());
             r = e.D_GetTransform()
         }
@@ -89,7 +89,7 @@ class TowerDefenseEventEntityRedirectFilter extends KscSubControllerBase_1.KscEn
             r = new UE.TransformDouble(t.Rotation.ToUeRotator(), t.Position.ToUeVector(), Vector_1.Vector.OneVectorDouble);
             var a;
             s = t;
-            (0, TowerDefenseEventEntityModel_1.isTypeOfSpecialCellBaseInfo)(s) && ((i = UE.KuroBuildingGridSubsystem.K2_FindBuildingGrid(GlobalData_1.GlobalData.World, s.GridId))?.IsValid() ? ((l = new UE.KuroBuildingGridCellVector).X = s.GridSize.X; l.Y = s.GridSize.Y, (a = new UE.KuroBuildingGridCellVector).X = s.Coords.X; a.Y = s.Coords.Y; i = i.GetPosition(l, a); r.SetLocation(i)) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 31, "创建特殊地块失败，找不到目标网格", ["creatureId", s.Uid], ["templateId", s.TemplateId], ["gridId", s.GridId], ["coords", s.Coords]); e = this.Zcd(t))
+            (0, TowerDefenseEventEntityModel_1.isTypeOfSpecialCellBaseInfo)(s) && ((i = UE.KuroBuildingGridSubsystem.K2_FindBuildingGrid(GlobalData_1.GlobalData.World, s.GridId))?.IsValid() ? ((l = new UE.KuroBuildingGridCellVector).X = s.GridSize.X; l.Y = s.GridSize.Y, (a = new UE.KuroBuildingGridCellVector).X = s.Coords.X; a.Y = s.Coords.Y; i = i.GetPosition(l, a); r.SetLocation(i)) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 32, "创建特殊地块失败，找不到目标网格", ["creatureId", s.Uid], ["templateId", s.TemplateId], ["gridId", s.GridId], ["coords", s.Coords]); e = this.Zcd(t))
         }
         var l = this.IYc.get(t.Uid);
         if (l)
@@ -152,7 +152,7 @@ class TowerDefenseEventEntityRedirectFilter extends KscSubControllerBase_1.KscEn
     {
         var t, r, o, n;
         i = ModelManager_1.ModelManager.TowerDefenseEventModel.GetEntity(MathUtils_1.MathUtils.LongToNumber(e.F4n));
-        i ? (t = i, (0, TowerDefenseEventEntityModel_1.isTypeOfConfigInfo)(t) && ((r = (t = e.Uzc).QVu?.v9n ?? t.SKu?.v9n ?? t.bWc?.v9n ?? t.nld?.v9n) ? ((o = i.Clone()).ConfigId = r, t.QVu && (0, TowerDefenseEventEntityModel_1.isTypeOfTrapBaseInfo)(o) && ((n = o).Level = t.QVu.wpd; n.DeconstructReturn = t.QVu.AJc), (n = TowerDefenseEventConfig_1.TowerDefenseEventConfig.FillUpModelInfo(o, !0)) ? (o.Release(), Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "塔防实体数据变更失败: " + n, ["creatureDataId", i.Uid], ["configId", r])) : (i.Update(o), o.Release(), ModelManager_1.ModelManager.GameModeModel.MapDone && this.ZNu(i))) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "塔防实体数据变更失败: 未找到配置ID", ["entityId", e.F4n]))) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 60, "塔防实体数据变更失败: 未找到实体模型", ["entityId", e.F4n])
+        i ? (t = i, (0, TowerDefenseEventEntityModel_1.isTypeOfConfigInfo)(t) && ((r = (t = e.Uzc).QVu?.v9n ?? t.SKu?.v9n ?? t.bWc?.v9n ?? t.nld?.v9n) ? ((o = i.Clone()).ConfigId = r, t.QVu && (0, TowerDefenseEventEntityModel_1.isTypeOfTrapBaseInfo)(o) && ((n = o).Level = t.QVu.wpd; n.DeconstructReturn = t.QVu.AJc), (n = TowerDefenseEventConfig_1.TowerDefenseEventConfig.FillUpModelInfo(o, !0)) ? (o.Release(), Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 61, "塔防实体数据变更失败: " + n, ["creatureDataId", i.Uid], ["configId", r])) : (i.Update(o), o.Release(), ModelManager_1.ModelManager.GameModeModel.MapDone && this.ZNu(i))) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 61, "塔防实体数据变更失败: 未找到配置ID", ["entityId", e.F4n]))) : Log_1.Log.CheckError() && Log_1.Log.Error("TowerDefenseEvent", 61, "塔防实体数据变更失败: 未找到实体模型", ["entityId", e.F4n])
     }
     Zcd(e)
     {

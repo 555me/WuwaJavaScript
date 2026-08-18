@@ -46,7 +46,7 @@ class DragActorPlayCapability extends Capability_1.Capability
     {
         var a, t, r;
         e = this.OwnerGameObject?.GetCapabilityData(DragActorPlayCameraConfigDataComponent);
-        void 0 === e?.CameraConfig ? Log_1.Log.CheckError() && Log_1.Log.Error("Capability", 72, "[DragActorPlayCapability] OnActivated: CameraConfig 未注入，跳过") : (a = (ModelManager_1.ModelManager.CameraModel?.GetSeparateCameraModel())?.SceneCamera?.PlayerComponent) ? ((t = Vector_1.Vector.Create()).Set(e.CameraConfig.CenterPos.X ?? 0, e.CameraConfig.CenterPos.Y ?? 0, e.CameraConfig.CenterPos.Z ?? 0), (r = Rotator_1.Rotator.Create()).Set(e.CameraConfig.CenterRot.Y ?? 0, e.CameraConfig.CenterRot.Z ?? 0, e.CameraConfig.CenterRot.X ?? 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Capability", 72, "[DragActorPlayCapability] EnterFixSceneSubCamera", ["Fov", e.CameraConfig.Fov], ["FadeIn", e.CameraConfig.FadeInTime]), OperationRestrictUtils_1.OperationRestrictUtils.SetOperationRestrictByOption(
+        void 0 === e?.CameraConfig ? Log_1.Log.CheckError() && Log_1.Log.Error("Capability", 73, "[DragActorPlayCapability] OnActivated: CameraConfig 未注入，跳过") : (a = (ModelManager_1.ModelManager.CameraModel?.GetSeparateCameraModel())?.SceneCamera?.PlayerComponent) ? ((t = Vector_1.Vector.Create()).Set(e.CameraConfig.CenterPos.X ?? 0, e.CameraConfig.CenterPos.Y ?? 0, e.CameraConfig.CenterPos.Z ?? 0), (r = Rotator_1.Rotator.Create()).Set(e.CameraConfig.CenterRot.Y ?? 0, e.CameraConfig.CenterRot.Z ?? 0, e.CameraConfig.CenterRot.X ?? 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Capability", 73, "[DragActorPlayCapability] EnterFixSceneSubCamera", ["Fov", e.CameraConfig.Fov], ["FadeIn", e.CameraConfig.FadeInTime]), OperationRestrictUtils_1.OperationRestrictUtils.SetOperationRestrictByOption(
         {
             Type: IAction_1.EPlayerOperationType.DisableAll
         }), a.EnterFixSceneSubCamera(t, r, e.CameraConfig.Fov, e.CameraConfig.FadeInTime, e.CameraConfig.FadeOutTime, 1, () =>
@@ -54,11 +54,11 @@ class DragActorPlayCapability extends Capability_1.Capability
             OperationRestrictUtils_1.OperationRestrictUtils.SetOperationRestrictByOption(
             {
                 Type: IAction_1.EPlayerOperationType.EnableAll
-            }), 2 !== this.GetState() ? Log_1.Log.CheckError() && Log_1.Log.Error("Capability", 72, "[DragActorPlayCapability] Camera Entered, 但状态不是 Active，跳过") : (ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.OpenSplineConstrainedDragView(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Capability", 72, "[DragActorPlayCapability] Camera Entered, OpenSplineConstrainedDragView"))
-        }, 0, 0, 0, 0, !1, void 0, !1, void 0, "DragActorPlayCapability.OnActivated", !1,
+            }), 2 !== this.GetState() ? Log_1.Log.CheckError() && Log_1.Log.Error("Capability", 73, "[DragActorPlayCapability] Camera Entered, 但状态不是 Active，跳过") : (ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.OpenSplineConstrainedDragView(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Capability", 73, "[DragActorPlayCapability] Camera Entered, OpenSplineConstrainedDragView"))
+        }, 0, 0, 0, 0, !1, void 0, !1, void 0, "DragActorPlayCapability.OnActivated", void 0, void 0, void 0, !1,
         {
             MustCallback: !0
-        })) : Log_1.Log.CheckError() && Log_1.Log.Error("Capability", 72, "[DragActorPlayCapability] OnActivated: SceneCamera.PlayerComponent 不存在")
+        })) : Log_1.Log.CheckError() && Log_1.Log.Error("Capability", 73, "[DragActorPlayCapability] OnActivated: SceneCamera.PlayerComponent 不存在")
     }
     OnDeactivated()
     {
@@ -69,7 +69,7 @@ class DragActorPlayCapability extends Capability_1.Capability
     }
     ZYa(a, t)
     {
-        t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Capability", 72, "[DragActorPlayCapability] 异常", t, ["stage", a], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Capability", 72, "[DragActorPlayCapability] 异常", ["stage", a], ["error", t])
+        t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Capability", 73, "[DragActorPlayCapability] 异常", t, ["stage", a], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Capability", 73, "[DragActorPlayCapability] 异常", ["stage", a], ["error", t])
     }
 }
 exports.DragActorPlayCapability = DragActorPlayCapability;

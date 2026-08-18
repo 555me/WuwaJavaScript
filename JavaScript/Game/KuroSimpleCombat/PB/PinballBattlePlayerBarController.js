@@ -17,10 +17,10 @@ class PinballBattlePlayerBarController
         this.F1p = 0;
         this.N1p = 0;
         this.V1p = [];
-        this.wxp = 0;
+        this.Axp = 0;
         this.tBr = void 0;
-        this.Pxp = void 0;
-        this.Axp = !1;
+        this.Uxp = void 0;
+        this.Dxp = !1;
         this.jio = void 0
     }
     Init(t, i)
@@ -45,12 +45,12 @@ class PinballBattlePlayerBarController
                 var v = o.Get(t);
                 if ("FullCombo" === v.GetName())
                 {
-                    this.Pxp = v;
+                    this.Uxp = v;
                     break
                 }
             }
         t = i.ShapeWorldDa;
-        t && (i = i.ComboEfficiency; this.V1p = [0, Math.ceil(t.PowerCollisionCount1 * Math.max(1 - i, 0)), Math.ceil(t.PowerCollisionCount2 * Math.max(1 - i, 0)), Math.ceil(t.PowerCollisionCount3 * Math.max(1 - i, 0))]; this.wxp = this.V1p[3]);
+        t && (i = i.ComboEfficiency; this.V1p = [0, Math.ceil(t.PowerCollisionCount1 * Math.max(1 - i, 0)), Math.ceil(t.PowerCollisionCount2 * Math.max(1 - i, 0)), Math.ceil(t.PowerCollisionCount3 * Math.max(1 - i, 0))]; this.Axp = this.V1p[3]);
         this.i_p()
     }
     Destroy()
@@ -58,12 +58,12 @@ class PinballBattlePlayerBarController
         this.jio = void 0;
         this.tBr?.clear();
         this.U1p = void 0;
-        this.Pxp = void 0
+        this.Uxp = void 0
     }
     Update()
     {
         var t;
-        this.jio && ((t = this.jio.Combo) !== this.F1p && (0 !== (this.F1p = t) ? this.r_p() : (this.N1p = 0; this.i_p())), 0 < this.wxp) && this.Uxp(t >= this.wxp)
+        this.jio && ((t = this.jio.Combo) !== this.F1p && (0 !== (this.F1p = t) ? this.r_p() : (this.N1p = 0; this.i_p())), 0 < this.Axp) && this.xxp(t >= this.Axp)
     }
     r_p()
     {
@@ -82,9 +82,9 @@ class PinballBattlePlayerBarController
         if (this.tBr)
             for (const t of this.tBr.values()) t.SetScalarParameterValue(this.U1p, DISSOLVE_MIN)
     }
-    Uxp(t)
+    xxp(t)
     {
-        t !== this.Axp && (this.Axp = t; this.Pxp?.SetHiddenInGame(!t))
+        t !== this.Dxp && (this.Dxp = t; this.Uxp?.SetHiddenInGame(!t))
     }
 }(exports.PinballBattlePlayerBarController = PinballBattlePlayerBarController).L1r = Stats_1.Stat.Create("PinballBattlePlayerBarController.UpdatePlayerBar");
 //# sourceMappingURL=PinballBattlePlayerBarController.js.map

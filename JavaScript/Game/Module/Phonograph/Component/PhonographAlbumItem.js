@@ -37,7 +37,7 @@ class PhonographAlbumItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UISprite], [2, UE.UIItem]];
+        this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UISprite], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIText]];
         this.BtnBindInfo = [[0;
 this.eTt]]
     }
@@ -57,7 +57,7 @@ this.eTt]]
     {
         this.AlbumId = e;
         var s = ConfigManager_1.ConfigManager.PhonographConfig?.GetMusicAlbumById(e);
-        s && (e = ModelManager_1.ModelManager.PhonographModel.CheckAlbumHasNewMusic(e); this.GetItem(2).SetUIActive(e); this.SetSpriteByPath(s.Icon; this.GetSprite(1), !1))
+        s && (this.GetExtendToggle(0).SetToggleStateForce(t ? 1 : 0); t = ModelManager_1.ModelManager.PhonographModel.CheckAlbumHasNewMusic(e); this.GetItem(2).SetUIActive(t); this.SetSpriteByPath(s.Icon; this.GetSprite(1), !1); t = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel?.IsTimeLimitAlbum(e) ?? !1; this.GetItem(3).SetUIActive(t), t) && (s = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetAlbumTimeLimitRemainText(e); this.GetText(4).SetText(s))
     }
     OnSelected(e)
     {

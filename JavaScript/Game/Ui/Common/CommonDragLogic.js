@@ -81,10 +81,10 @@ class CommonDragItemLogic
         {
             var i;
             this.Fgo();
-            this.Vgo(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 27, "OnPointUp", ["OnPointUp";
+            this.Vgo(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 28, "OnPointUp", ["OnPointUp";
 this.Xy]);
-            this.uGo.CheckIfCurrentDragIndex(this.Xy) && (this.uGo.ClearCurrentDragIndex(); this.uGo.GetCurrentData() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 27, "OnPointUp", ["this.IfBeginDrag";
-this.cgo]); i = this.Uqe < this.uGo.GetClickTime(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 27, "OnPointUp", ["timeState", i]); this.cgo || this.jgo()) : this.Wgo() && this.jgo(!0))
+            this.uGo.CheckIfCurrentDragIndex(this.Xy) && (this.uGo.ClearCurrentDragIndex(); this.uGo.GetCurrentData() ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 28, "OnPointUp", ["this.IfBeginDrag";
+this.cgo]); i = this.Uqe < this.uGo.GetClickTime(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 28, "OnPointUp", ["timeState", i]); this.cgo || this.jgo()) : this.Wgo() && this.jgo(!0))
         };
         this.Agt = t =>
         {

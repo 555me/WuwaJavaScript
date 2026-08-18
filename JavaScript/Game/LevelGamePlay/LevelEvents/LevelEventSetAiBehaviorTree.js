@@ -11,7 +11,7 @@ class LevelEventSetAiBehaviorTree extends LevelGeneralBase_1.LevelEventBase
 {
     ExecuteNew(e, r)
     {
-        e ? ModelManager_1.ModelManager.AiModel?.SetAiBehaviorTree(e) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 42, "LevelEventSetAiBehaviorTree 参数配置错误")
+        e ? ModelManager_1.ModelManager.AiModel?.SetAiBehaviorTree(e) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 43, "LevelEventSetAiBehaviorTree 参数配置错误")
     }
 }
 exports.LevelEventSetAiBehaviorTree = LevelEventSetAiBehaviorTree;

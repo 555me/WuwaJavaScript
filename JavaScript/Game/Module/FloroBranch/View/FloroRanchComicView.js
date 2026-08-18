@@ -23,7 +23,7 @@ class FloroRanchComicView extends UiViewBase_1.UiViewBase
         this.OnNextBtnClick = () =>
         {
             var e = nextViewMap.get(this.Info.Name);
-            e ? UiManager_1.UiManager.CloseAndOpenView(this.Info.Name, e) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 71, "弗洛洛漫画缺少下一个界面的声明", ["viewName";
+            e ? UiManager_1.UiManager.CloseAndOpenView(this.Info.Name, e) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 72, "弗洛洛漫画缺少下一个界面的声明", ["viewName";
 this.Info.Name])
         };
         this.OnSkipBtnClick = () =>

@@ -36,10 +36,10 @@ class SunSpiritFlyingToGearState extends SunSpiritFlyingEffectState_1.SunSpiritF
     {
         if (super.OnEnter(), !this.SunSpiritData.Transform || this.SunSpiritData.Transform.GetLocation().IsZero())
         {
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: SunSpiritFlyingToGearState.OnEnter 找不到已有位置，重设飞行起点", ["SpiritConfigId";
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 40, "日灵: SunSpiritFlyingToGearState.OnEnter 找不到已有位置，重设飞行起点", ["SpiritConfigId";
 this.SunSpiritData.ConfigId]);
             var t = Global_1.Global.BaseCharacter?.CharacterActorComponent;
-            if (!t) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: SunSpiritFlyingToGearState.OnEnter 重设飞行起点位置失败", ["SpiritConfigId";
+            if (!t) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 40, "日灵: SunSpiritFlyingToGearState.OnEnter 重设飞行起点位置失败", ["SpiritConfigId";
 this.SunSpiritData.ConfigId]), !1;
             this.SunSpiritData.SetLocationAndRotation(t.ActorLocationProxy, t.ActorRotationProxy)
         }

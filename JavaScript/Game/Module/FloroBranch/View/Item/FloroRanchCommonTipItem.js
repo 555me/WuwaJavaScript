@@ -44,9 +44,9 @@ class FloroRanchCommonTipItem extends UiPanelBase_1.UiPanelBase
                     ModelManager_1.ModelManager.FloroRanchGamePlayModel.DiamondData.GetAmount() < this.I3u ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Farm_MoneyNotEnough") : (t = ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId; i = r.EntityId, (e = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetCurrentActivityData()) ? FloroRanchController_1.FloroRanchController.SendFloroRanchPlayRemoveUnitRequest(e.Id, t, i, () =>
                     {
                         this.bOl.RemoveCallback?.(r)
-                    }) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "删除按钮点击 当前不在弗洛洛玩法内，无法执行删除"))
+                    }) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "删除按钮点击 当前不在弗洛洛玩法内，无法执行删除"))
                 }
-                else Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "删除按钮点击 entityData为空")
+                else Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "删除按钮点击 entityData为空")
             }
         }
     }
@@ -100,13 +100,13 @@ this.X_u]]
     OOu()
     {
         var t = this.bOl.CurrencyData;
-        t ? (this.GetText(1)?.ShowTextNew(t.ConfigData.GetName()); this.GetText(10)?.ShowTextNew(t.ConfigData.GetDesc()); this.SetTextureShowUntilLoaded(t.ConfigData.GetIcon(); this.GetTexture(3)); t = t.ConfigData.GetQualityData(); this.SetTextureShowUntilLoaded(t.GetRarityDetailCardBigBg(); this.GetTexture(18)); this.SetTextureShowUntilLoaded(t.GetRarityDetailCardSmallBg(); this.GetTexture(19)); this.I3u = 0) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "currencyData为空")
+        t ? (this.GetText(1)?.ShowTextNew(t.ConfigData.GetName()); this.GetText(10)?.ShowTextNew(t.ConfigData.GetDesc()); this.SetTextureShowUntilLoaded(t.ConfigData.GetIcon(); this.GetTexture(3)); t = t.ConfigData.GetQualityData(); this.SetTextureShowUntilLoaded(t.GetRarityDetailCardBigBg(); this.GetTexture(18)); this.SetTextureShowUntilLoaded(t.GetRarityDetailCardSmallBg(); this.GetTexture(19)); this.I3u = 0) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "currencyData为空")
     }
     kOu()
     {
         var t, i, e;
         r = this.bOl.EntityData;
-        r ? (i = r.EntityType; t = r.CheckGetComponent(0); 1 === i ? (e = r.CheckGetComponent(1); this.z_u(e.CardData, t.DailySaleData); this.GetText(17)?.ShowTextNew("Farm_Edit3"); this.GetButton(14).RootUIComp.SetUIActive(!0)) : 2 === i && (i = (e = r.CheckGetComponent(3)).ToyData, 0 < (e = e.Level) && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(25), "Farm_ToyLevelText", e); this.GetText(25)?.SetUIActive(0 < e); this.rLu(i), (e = i.CheckCanSell()) && this.GetText(17)?.ShowTextNew("Farm_Edit2"); this.GetItem(26).SetUIActive(!e); this.GetButton(14).RootUIComp.SetUIActive(e)); this.qSo(t.TagData); this.J_u(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "cardEntity为空")
+        r ? (i = r.EntityType; t = r.CheckGetComponent(0); 1 === i ? (e = r.CheckGetComponent(1); this.z_u(e.CardData, t.DailySaleData); this.GetText(17)?.ShowTextNew("Farm_Edit3"); this.GetButton(14).RootUIComp.SetUIActive(!0)) : 2 === i && (i = (e = r.CheckGetComponent(3)).ToyData, 0 < (e = e.Level) && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(25), "Farm_ToyLevelText", e); this.GetText(25)?.SetUIActive(0 < e); this.rLu(i), (e = i.CheckCanSell()) && this.GetText(17)?.ShowTextNew("Farm_Edit2"); this.GetItem(26).SetUIActive(!e); this.GetButton(14).RootUIComp.SetUIActive(e)); this.qSo(t.TagData); this.J_u(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "cardEntity为空")
     }
     z_u(t, i)
     {

@@ -44,7 +44,7 @@ class LevelFlowSpawnDestructibleActor extends LevelFlowActionBase_1.LevelFlowAct
                     for (const s of this.F$m)
                     {
                         var o = DataTableUtil_1.DataTableUtil.GetDataTableRowFromName(27, s.toString());
-                        if (void 0 === o) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "DestructibleId not found in DestructibleTable"), void this.FinishExecute(!1);
+                        if (void 0 === o) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "DestructibleId not found in DestructibleTable"), void this.FinishExecute(!1);
                         var i = Global_1.Global.BaseCharacter?.D_GetTransform();
                         r = i?.GetTranslation();
                         r = (o.IsRelativePosition ? (r = r?.op_Addition(o.Position), i?.SetTranslation(r)) : i?.SetLocation(o.Position), new LevelGameplayActionsDefine_1.ActionSpawnDestructibleActorWithTrackCapability(
@@ -72,18 +72,18 @@ class LevelFlowSpawnDestructibleActor extends LevelFlowActionBase_1.LevelFlowAct
                     }
                     this.FinishExecute(!0)
                 }
-                else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "Entity没有ActorComponent", ["EntityId";
+                else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "Entity没有ActorComponent", ["EntityId";
 this.E0]);
                 this.FinishExecute(!1)
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "Entity加载超时或已被移除", ["EntityId";
+            else Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "Entity加载超时或已被移除", ["EntityId";
 this.E0]);
             this.FinishExecute(!1)
         }
     }
     LogExecuteInfo()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 58, "执行行为", ["ActionId";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelFlow", 59, "执行行为", ["ActionId";
 this.ActionId], ["ActionName";
 this.constructor.name], ["EntityId";
 this.E0], ["DestructibleIdList";

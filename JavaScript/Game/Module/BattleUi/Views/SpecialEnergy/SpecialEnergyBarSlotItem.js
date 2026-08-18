@@ -27,9 +27,9 @@ class SpecialEnergyBarSlotItem extends UiPanelBase_1.UiPanelBase
         this.kca = !1;
         this.Y7_ = -1;
         this.z7_ = !1;
-        this.RSv = 0;
-        this.LSv = 0;
-        this.wSv = -1
+        this.PAv = 0;
+        this.AAv = 0;
+        this.UAv = -1
     }
     OnRegisterComponent()
     {
@@ -45,7 +45,7 @@ class SpecialEnergyBarSlotItem extends UiPanelBase_1.UiPanelBase
         this.GetUiNiagara(4).SetUIActive(!1);
         this.GetUiNiagara(5).SetUIActive(!1);
         this.GetUiNiagara(6).SetUIActive(!1);
-        this.LSv = this.GetUiNiagara(6).GetAnchorOffsetX();
+        this.AAv = this.GetUiNiagara(6).GetAnchorOffsetX();
         var t = this.GetSprite(7);
         this.GetSprite(8).SetStretchLeft(t.GetStretchLeft());
         this.Xdt = t.GetStretchRight();
@@ -95,7 +95,7 @@ class SpecialEnergyBarSlotItem extends UiPanelBase_1.UiPanelBase
     }
     SetUseEffectMode(t)
     {
-        this.RSv !== t && (this.RSv = t)
+        this.PAv !== t && (this.PAv = t)
     }
     UpdatePercent(t, s; i = !1)
     {
@@ -115,7 +115,7 @@ class SpecialEnergyBarSlotItem extends UiPanelBase_1.UiPanelBase
         this.GetUiNiagara(4).SetNiagaraVarFloat("Dissolve", s);
         this.GetUiNiagara(3).SetUIActive(0 < t);
         this.GetUiNiagara(4).SetUIActive(0 < s);
-        this.bSv(t, i)
+        this.UpdateUseEffectByMode(t, i)
     }
     UpdatePercentWithFullEffectEnable(t, s; i = !1)
     {
@@ -141,16 +141,16 @@ class SpecialEnergyBarSlotItem extends UiPanelBase_1.UiPanelBase
         this.GetUiNiagara(6).SetNiagaraVarFloat("Dissolve", t * this.Vdt);
         this.Jdt()
     }
-    bSv(t; s = !1)
+    UpdateUseEffectByMode(t; s = !1)
     {
         t = Math.max(0, Math.min(1, t));
-        this.wSv < 0 || s ? this.wSv = t : (s = this.wSv; this.wSv = t; 1 === this.RSv && this.PSv(t, s))
+        this.UAv < 0 || s ? this.UAv = t : (s = this.UAv; this.UAv = t; 1 === this.PAv && this.xAv(t, s))
     }
-    PSv(t, s)
+    xAv(t, s)
     {
         t = Math.max(0, Math.min(1, t));
         s = Math.max(0, Math.min(1, s)) - t;
-        s <= MathUtils_1.MathUtils.SmallNumber || (this.GetUiNiagara(6).SetNiagaraVarFloat("Dissolve", s * this.Vdt); this.ASv(t); this.Jdt(!0))
+        s <= MathUtils_1.MathUtils.SmallNumber || (this.GetUiNiagara(6).SetNiagaraVarFloat("Dissolve", s * this.Vdt); this.BAv(t); this.Jdt(!0))
     }
     zdt()
     {
@@ -177,11 +177,11 @@ class SpecialEnergyBarSlotItem extends UiPanelBase_1.UiPanelBase
         this.Fdt = !0;
         this.Qdt = EFFECT_DURATION + Time_1.Time.Now
     }
-    ASv(t)
+    BAv(t)
     {
         var s = this.GetUiNiagara(6);
         i = this.GetItem(2)?.Width ?? this.GetRootItem().Width;
-        s.SetAnchorOffsetX(this.LSv + i * t)
+        s.SetAnchorOffsetX(this.AAv + i * t)
     }
     Tick(t)
     {
@@ -212,7 +212,7 @@ class SpecialEnergyBarSlotItem extends UiPanelBase_1.UiPanelBase
         this.PNn && (this.GetUiNiagara(3).SetNiagaraSystem(this.PNn); this.PNn = void 0);
         this.kca && (this.GetUiNiagara(3).SetAnchorOffsetX(this.Oca); this.kca = !1);
         this.z7_ && (this.GetUiNiagara(5).SetAnchorOffsetX(this.Y7_); this.z7_ = !1);
-        this.GetUiNiagara(6).SetAnchorOffsetX(this.LSv)
+        this.GetUiNiagara(6).SetAnchorOffsetX(this.AAv)
     }
 }
 exports.SpecialEnergyBarSlotItem = SpecialEnergyBarSlotItem;

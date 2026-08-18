@@ -11,21 +11,21 @@ class RoguelikeActivityNormalInstButton extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.Ef0 = void 0;
-        this.If0 = () =>
+        this.Pf0 = void 0;
+        this.Af0 = () =>
         {
-            this.Ef0?.()
+            this.Pf0?.()
         }
     }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIItem]];
         this.BtnBindInfo = [[0;
-this.If0]]
+this.Af0]]
     }
     SetButtonCallback(t)
     {
-        this.Ef0 = t
+        this.Pf0 = t
     }
     SetProcessingState(t)
     {

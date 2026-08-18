@@ -69,12 +69,12 @@ class CameraRotationZone
     SetCharacter(t)
     {
         this.e1h = t;
-        this.e1h?.Valid && (this.t1h = this.e1h.Entity.GetComponent(70); this.i1h = this.e1h.Entity.GetComponent(3); this.Whl = this.e1h.Entity.GetComponent(67); this.Qhl = this.e1h.Entity.GetComponent(192), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Camera", 57, "CameraRotationZone init Character")
+        this.e1h?.Valid && (this.t1h = this.e1h.Entity.GetComponent(70); this.i1h = this.e1h.Entity.GetComponent(3); this.Whl = this.e1h.Entity.GetComponent(67); this.Qhl = this.e1h.Entity.GetComponent(192), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Camera", 58, "CameraRotationZone init Character")
     }
     SetVehicle(t)
     {
         this.Ogm = t;
-        this.Ogm?.Valid ? (this.Ggm = this.Ogm.Entity.GetComponent(252); this.Fgm = this.Ogm.Entity.GetComponent(260), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "CameraRotationZone init Vehicle")) : (this.Ggm = void 0; this.Fgm = void 0)
+        this.Ogm?.Valid ? (this.Ggm = this.Ogm.Entity.GetComponent(252); this.Fgm = this.Ogm.Entity.GetComponent(260), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "CameraRotationZone init Vehicle")) : (this.Ggm = void 0; this.Fgm = void 0)
     }
     UpdateInputState(t)
     {
@@ -106,7 +106,7 @@ class CameraRotationZone
     {
         t >= this.Sqf && t <= this.Mqf && (this.Khl = 2);
         this.e1l() ? this.Khl = 0 : this.t1h.HasCameraInput() || 0 < this.c1e.size ? this.Khl = 1 : this.t1l() ? 2 !== this.Khl && this.l1h() && (this.Khl = 3) : this.i1l() && (this.Khl = 4);
-        this.m6c && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[PitchZone stage1]", ["State";
+        this.m6c && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "[PitchZone stage1]", ["State";
 this.Khl], ["targetPitch", i.toFixed(2)], ["autoFlight";
 this.t1h.IsInCameraDrivenAutoFlightMode()], ["rollback", 0 < this.zhl && !this.IsPitchRollback()])
     }
@@ -117,7 +117,7 @@ this.t1h.IsInCameraDrivenAutoFlightMode()], ["rollback", 0 < this.zhl && !this.I
         h = h * e;
         let a = i;
         return 0 !== this.Khl && 1 !== this.Khl && (a = this.pQl(i, t, h, s), (i = MathUtils_1.MathUtils.WrapAngle(t - a)) >= this.Sqf) && i <= this.Mqf && (this.Khl = 2);
-        this.m6c && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[PitchZone stage2]", ["State";
+        this.m6c && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "[PitchZone stage2]", ["State";
 this.Khl], ["actorPitch", t.toFixed(2)], ["targetPitch", a.toFixed(2)], ["speed", e.toFixed(2)], ["deltaPitch", s.toFixed(2)], ["targetDeltaPitch", h.toFixed(2)]);
         a = 1 === this.Hh.CameraZoneMode || 2 === this.Hh.CameraZoneMode ? this.vQl(2 === this.Khl, t, a; this.Sqf; this.Mqf; this.Eqf; this.Iqf) : this.$1g(2 === this.Khl, t, a; this.Sqf; this.Mqf; this.Eqf; this.Iqf)
     }
@@ -139,7 +139,7 @@ this.Khl], ["actorPitch", t.toFixed(2)], ["targetPitch", a.toFixed(2)], ["speed"
         t = MathUtils_1.MathUtils.WrapAngle(t - i);
         t >= this.Cqf && t <= this.pqf && (this.r1h = 2);
         this.o1l() ? this.r1h = 0 : this.a1h() && this.t1h.HasCameraInput() || 0 < this.c1e.size ? this.r1h = 1 : this.h1h() ? 2 !== this.r1h && this.l1h() && (this.r1h = 3) : this.n1l() && (2 === this.r1h ? this.r1h = 5 : 5 !== this.r1h && (this.r1h = 4));
-        this.m6c && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[YawZone stage1]", ["State";
+        this.m6c && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "[YawZone stage1]", ["State";
 this.r1h], ["targetYaw", i.toFixed(2)])
     }
     s1h(t)
@@ -152,10 +152,10 @@ this.r1h], ["targetYaw", i.toFixed(2)])
         t = t * this.Ngm();
         let r = e;
         return 2 === this.r1h ? r = this.u1h(e, t) : 3 === this.r1h ? (r = this.c1h(e, t, a, r); i = this.m1h() ? this.Cqf : this.pqf; s = MathUtils_1.MathUtils.WrapAngle(h - r), (a < 0 && i < s || 0 < a && s < i) && (this.r1h = 2)) : 4 !== this.r1h && 5 !== this.r1h || (r = this.d1h(e, h, t, a), (s = MathUtils_1.MathUtils.WrapAngle(h - r)) >= this.Cqf && s <= this.pqf && (this.r1h = 2));
-        this.m6c && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[YawZone stage2]", ["State";
+        this.m6c && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "[YawZone stage2]", ["State";
 this.r1h], ["actorYaw", h.toFixed(2)], ["targetYaw", r.toFixed(2)], ["deltaYaw", a.toFixed(2)]);
         r = this.vQl(2 === this.r1h || 5 === this.r1h, h, r; this.Cqf; this.pqf; this.vqf; this.yqf);
-        this.m6c && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "[YawZone stage3]", ["State";
+        this.m6c && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "[YawZone stage3]", ["State";
 this.r1h], ["targetYaw", r.toFixed(2)]), r
     }
     u1h(t, i)

@@ -20,7 +20,7 @@ class PinballWeaponTipsTopView extends UiPanelBase_1.UiPanelBase
         this.IZC = !0;
         this.S3C = i =>
         {
-            this.Pe ? ActivityManager_1.ActivityManager.GetActivityController(Protocol_1.Aki.Protocol.uks.Proto_PinballActivity).RequestWeaponLock(this.Pe.IncId; 0 === i) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "锁定武器失败，武器数据为空")
+            this.Pe ? ActivityManager_1.ActivityManager.GetActivityController(Protocol_1.Aki.Protocol.uks.Proto_PinballActivity).RequestWeaponLock(this.Pe.IncId; 0 === i) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 88, "锁定武器失败，武器数据为空")
         }
     }
     OnRegisterComponent()

@@ -17,7 +17,7 @@ class MotorcycleRailMoveDataBase
     }
     Enter(t)
     {
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("MotorRailMove", 39, "[MotorcycleRailMoveData] MotorcycleRailMoveData.Enter", ["Type";
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("MotorRailMove", 40, "[MotorcycleRailMoveData] MotorcycleRailMoveData.Enter", ["Type";
 this.Type]);
         this.OnEnter(t)
     }
@@ -27,7 +27,7 @@ this.Type]);
     }
     Exit()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("MotorRailMove", 39, "[MotorcycleRailMoveData] MotorcycleRailMoveData.Exit", ["Type";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("MotorRailMove", 40, "[MotorcycleRailMoveData] MotorcycleRailMoveData.Exit", ["Type";
 this.Type]);
         this.OnExit()
     }

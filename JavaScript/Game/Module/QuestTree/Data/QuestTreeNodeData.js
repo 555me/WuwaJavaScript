@@ -116,7 +116,7 @@ class QuestTreeNodeData
         t.Id = e.Id;
         t.ChapterId = e.ChapterId;
         t.QuestIdList = e.QuestArray;
-        for (const r of t.QuestIdList) ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(r) || Log_1.Log.CheckError() && Log_1.Log.Error("QuestTree", 74, "任务树节点配置了不存在的任务", ["节点Id", t.Id], ["任务Id", r]);
+        for (const r of t.QuestIdList) ModelManager_1.ModelManager.QuestNewModel.GetQuestConfig(r) || Log_1.Log.CheckError() && Log_1.Log.Error("QuestTree", 75, "任务树节点配置了不存在的任务", ["节点Id", t.Id], ["任务Id", r]);
         const r = t.QuestId;
         for (const s of ModelManager_1.ModelManager.QuestNewModel.GetDisplayRewardCommonInfo(r) ?? ModelManager_1.ModelManager.QuestNewModel.GetDisplayRewardCommonInfoFromQuestConfig(r) ?? [])
         {

@@ -107,7 +107,7 @@ class FilterLogic
     GetDataFuncByType(e)
     {
         var r = this.HLt[e];
-        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Filter", 75, "GetDataFuncByType not found " + e), r
+        return r || Log_1.Log.CheckError() && Log_1.Log.Error("Filter", 76, "GetDataFuncByType not found " + e), r
     }
     jLt(e)
     {

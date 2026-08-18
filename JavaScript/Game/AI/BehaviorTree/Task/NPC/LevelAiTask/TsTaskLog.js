@@ -31,19 +31,19 @@ class TsTaskLog extends TsTaskAbortImmediatelyBase_1.default
         switch (this.Level)
         {
             case "Warn":
-                Log_1.Log.CheckWarn() && Log_1.Log.Warn("BehaviorTree", 50, e, ["Content";
+                Log_1.Log.CheckWarn() && Log_1.Log.Warn("BehaviorTree", 51, e, ["Content";
 this.Content]);
                 break;
             case "Info":
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("BehaviorTree", 50, e, ["Content";
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("BehaviorTree", 51, e, ["Content";
 this.Content]);
                 break;
             case "Error":
-                Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50, e, ["Content";
+                Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, e, ["Content";
 this.Content]);
                 break;
             default:
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 50, e, ["Content";
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 51, e, ["Content";
 this.Content])
         }
     }

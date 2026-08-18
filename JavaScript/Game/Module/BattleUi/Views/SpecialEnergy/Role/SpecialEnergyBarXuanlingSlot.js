@@ -13,7 +13,7 @@ class SpecialEnergyBarXuanlingSlot extends SpecialEnergyBarSlot_1.SpecialEnergyB
     constructor()
     {
         super(...arguments);
-        this.C1v = !1
+        this.Vdv = !1
     }
     OnStart()
     {
@@ -27,25 +27,25 @@ class SpecialEnergyBarXuanlingSlot extends SpecialEnergyBarSlot_1.SpecialEnergyB
         {
             var s = this.SlotItemList[t];
             i = Math.max(0, Math.min(1, r));
-            i = this.GSv(i);
+            i = this.JAv(i);
             s.UpdatePercentWithFullEffect(i, i, e)
         }
         this.KeyItem?.RefreshKeyEnable(this.GetKeyEnable(), e)
     }
-    GSv(t)
+    JAv(t)
     {
         t = Math.max(0, Math.min(1, t));
         return Math.ceil(t * TOTAL_EFFECT_POINT_NUM) / TOTAL_EFFECT_POINT_NUM
     }
     GetKeyEnable()
     {
-        return (this.C1v || !((this.AttributeComponent?.GetCurrentValue(this.AttributeId) ?? 0) <= 0)) && super.GetKeyEnable()
+        return (this.Vdv || !((this.AttributeComponent?.GetCurrentValue(this.AttributeId) ?? 0) <= 0)) && super.GetKeyEnable()
     }
     SetKeyActionBySpEnergy(t; e = !1)
     {
-        if (this.C1v !== t || e)
+        if (this.Vdv !== t || e)
         {
-            const r = (this.C1v = t) ? KEY_ACTION_SP_ENERGY_FULL : KEY_ACTION_SP_ENERGY_NOT_FULL;
+            const r = (this.Vdv = t) ? KEY_ACTION_SP_ENERGY_FULL : KEY_ACTION_SP_ENERGY_NOT_FULL;
             t = this.Config.KeyInfoList.map(t => (
             {
                 Action: r,

@@ -52,6 +52,55 @@ class MailModel extends ModelBase_1.ModelBase
         }
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SwitchUnfinishedFlag)
     }
+    GetFavoriteMailCount()
+    {
+        let e = 0;
+        for (const t of this.kQ.values()) t.IsFavorite && e++;
+        return e
+    }
+    GetFavoriteMailCapacity()
+    {
+        return ConfigManager_1.ConfigManager.MailConfig.GetFavoriteMailSize()
+    }
+    IsFavoriteMailFull()
+    {
+        return this.GetFavoriteMailCount() >= this.GetFavoriteMailCapacity()
+    }
+    IsFavoriteMailSpaceNearFull()
+    {
+        var e = this.GetFavoriteMailCapacity();
+        t = ConfigManager_1.ConfigManager.MailConfig.GetMailSpaceWarningThresholdRate();
+        e = Math.floor(e * t / 100);
+        return this.GetFavoriteMailCount() >= e
+    }
+    IsMailFavorite(e)
+    {
+        return this.GetMailInstanceById(e)?.IsFavorite ?? !1
+    }
+    GetMailSpaceWarningThreshold()
+    {
+        return ConfigManager_1.ConfigManager.MailConfig.GetMailSpaceWarningThreshold()
+    }
+    IsMailSpaceNearFull()
+    {
+        return this.GetMailListLength() >= this.GetMailSpaceWarningThreshold()
+    }
+    CanRequestMailFavorite(e, t)
+    {
+        if (!this.GetMailInstanceById(e)) return !1;
+        if (t)
+        {
+            if (this.IsMailFavorite(e)) return !1;
+            if (this.IsFavoriteMailFull()) return !1
+        }
+        else if (!this.IsMailFavorite(e)) return !1;
+        return !0
+    }
+    ApplyMailFavoriteResponse(e, t, i, r)
+    {
+        var a = this.GetMailInstanceById(e);
+        a && (t && a.IsIntervalMail && (a.IntervalExpiryTime = a.ExpiryTime); a.ExpiryTime = r; this.SetMailStatusByStatusCode(i, a), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MailFavoriteChanged, e, t))
+    }
     GetRedDotCouldLightOn()
     {
         return 0 < this.byi.size && ModelManager_1.ModelManager.MailModel.CheckOpenCondition()
@@ -99,16 +148,16 @@ i.GetCount()];
     {
         this.ClearLastPickedAttachments();
         const i = new Map;
-        for (const r of Object.keys(e))
+        for (const a of Object.keys(e))
         {
-            var a = this.GetMailInstanceById(r);
-            a.GetAttachmentInfo().forEach(e =>
+            var r = this.GetMailInstanceById(a);
+            r.GetAttachmentInfo().forEach(e =>
             {
                 var t = i.get(e.s5n);
                 t = e.m9n + (t ?? 0);
                 i.set(e.s5n, t)
-            }), Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 27, "邮件数据：领取邮件奖励", ["key", r]);
-            this.SetMailStatusByStatusCode(e[r], a)
+            }), Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 28, "邮件数据：领取邮件奖励", ["key", a]);
+            this.SetMailStatusByStatusCode(e[a], r)
         }
         i.forEach((e, t) =>
         {
@@ -162,14 +211,14 @@ i.GetCount()];
     }
     AddMail(e; t = !0)
     {
-        this.kQ.size >= this.GetMailCapacity() && Log_1.Log.CheckError() && Log_1.Log.Error("Mail", 27, "后端新增邮件时超出容量！");
+        this.kQ.size >= this.GetMailCapacity() && Log_1.Log.CheckError() && Log_1.Log.Error("Mail", 28, "后端新增邮件时超出容量！");
         this.Fyi(e), t && this.ReloadMailList()
     }
     OnMailInfoSynced(e)
     {
         for (const i of e.sbs)
         {
-            ModelManager_1.ModelManager.MailModel.GetMailListLength() >= ModelManager_1.ModelManager.MailModel.GetMailCapacity() && Log_1.Log.CheckError() && Log_1.Log.Error("Mail", 27, "[MailError]MailBox is fulfilled");
+            ModelManager_1.ModelManager.MailModel.GetMailListLength() >= ModelManager_1.ModelManager.MailModel.GetMailCapacity() && Log_1.Log.CheckError() && Log_1.Log.Error("Mail", 28, "[MailError]MailBox is fulfilled");
             var t = new Protocol_1.Aki.Protocol.L5s(i);
             this.AddMail(t, !1)
         }
@@ -194,21 +243,22 @@ i.GetCount()];
     }
     Fyi(e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 27, "邮件数据：创建邮件 ", ["mailInformation.Proto_Id", e.s5n]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 28, "邮件数据：创建邮件 ", ["mailInformation.Proto_Id", e.s5n]);
         var t = e.Y4n;
         i = new MailInstance_1.MailData;
-        a = (ObjectUtils_1.ObjectUtils.CopyValue(e, i); i.Id = e.s5n; i.ConfigId = e.v9n, e.Zxs);
-        i.Time = a.low;
+        r = (ObjectUtils_1.ObjectUtils.CopyValue(e, i); i.Id = e.s5n; i.ConfigId = e.v9n, e.Zxs);
+        i.Time = r.low;
         i.Level = e.F6n;
         i.Title = e.tbs;
-        i.SetText(e.P8n);
+        i.SetText(e.P8n), ConfigManager_1.ConfigManager.MailConfig.ApplyTemplateJumpId(i);
         i.Sender = e.ibs;
         i.ExpiryTime = Number(MathUtils_1.MathUtils.LongToBigInt(e.jb_));
+        i.IsIntervalMail = !!e.e9v;
         i.AttachmentInfos = e.nbs;
         i.ReadTime = MathUtils_1.MathUtils.LongToNumber(e.ebs);
         this.jyi(i);
         this.kyi(i);
-        this.SetMailStatusByStatusCode(t, i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 27, "邮件数据：创建邮件成功： ", ["newMail.Id", i.Id], ["title", i.Title])
+        this.SetMailStatusByStatusCode(t, i), i.IsIntervalMail && !i.IsFavorite && (i.IntervalExpiryTime = i.ExpiryTime), Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 28, "邮件数据：创建邮件成功： ", ["newMail.Id", i.Id], ["title", i.Title])
     }
     IfNeedShowNewMail()
     {
@@ -238,12 +288,14 @@ i.GetCount()];
     SetMailStatusByStatusCode(e, t)
     {
         var i = 1 & e;
-        e = 2 & e;
+        r = 2 & e;
+        e = 0 != (4 & e);
         let a = 0;
-        0 === t.AttachmentInfos.length ? a = 0 : 0 < t.AttachmentInfos.length && (a = e ? 1 : 2);
+        0 === t.AttachmentInfos.length ? a = 0 : 0 < t.AttachmentInfos.length && (a = r ? 1 : 2);
         t.SetWasScanned(i);
         t.SetAttachmentStatus(a);
-        this.Oyi(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 27, "邮件数据：邮件状态改变", ["SetMailStatusByStatusCode:", a], ["id:", t.Id], ["scanned:", i], ["taken:", e], ["this.UnFinishedMailSet.length";
+        t.SetFavorite(e);
+        this.Oyi(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Mail", 28, "邮件数据：邮件状态改变", ["SetMailStatusByStatusCode:", a], ["id:", t.Id], ["scanned:", i], ["taken:", r], ["this.UnFinishedMailSet.length";
 this.byi?.size])
     }
     CheckOpenCondition()
@@ -261,6 +313,10 @@ this.byi?.size])
     GetUnScanMails(e)
     {
         return (e ?? this.GetMailList()).filter(e => !e.GetWasScanned())
+    }
+    GetFavoriteMails(e)
+    {
+        return (e ?? this.GetMailList()).filter(e => e.IsFavorite)
     }
 }
 exports.MailModel = MailModel;

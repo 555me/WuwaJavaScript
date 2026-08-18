@@ -150,7 +150,7 @@ class AirWallEffectSplineHandler extends AirWallEffectHandler
     SetNiagaraParam(e, t)
     {
         var i = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(e.PbDataId);
-        i ? (i = (0, IComponent_1.getComponent)(i.ComponentsData, "SplineComponent")) ? LevelGamePlayUtils_1.LevelGamePlayUtils.SetSplinePointEffectParam(t, e.AirWall.GetTransform(), i.Option.Points) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 72, "[AirWallEffectSplineHandler.SetNiagaraParam] 无法找到样条组件配置", ["PbDataId", e.PbDataId]) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 72, "[AirWallEffectSplineHandler.SetNiagaraParam] 本地无法找到实体数据", ["PbDataId", e.PbDataId])
+        i ? (i = (0, IComponent_1.getComponent)(i.ComponentsData, "SplineComponent")) ? LevelGamePlayUtils_1.LevelGamePlayUtils.SetSplinePointEffectParam(t, e.AirWall.GetTransform(), i.Option.Points) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 73, "[AirWallEffectSplineHandler.SetNiagaraParam] 无法找到样条组件配置", ["PbDataId", e.PbDataId]) : Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 73, "[AirWallEffectSplineHandler.SetNiagaraParam] 本地无法找到实体数据", ["PbDataId", e.PbDataId])
     }
 }
 class RefCompAirWallController extends RefCompControllerBase_1.RefCompControllerBase
@@ -247,7 +247,7 @@ class RefCompAirWallController extends RefCompControllerBase_1.RefCompController
         {
             4 <= ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(LOG_CATEGORY) && (UE.KismetSystemLibrary.D_DrawDebugBox(Global_1.Global.BaseCharacter, new UE.VectorDouble(t.Origin), new UE.VectorDouble(t.BoxExtent), ColorUtils_1.ColorUtils.LinearBlue, new UE.Rotator, DEBUG_DRAW_TIME), UE.KismetSystemLibrary.D_DrawDebugSphere(Global_1.Global.BaseCharacter, new UE.VectorDouble(t.Origin), t.SphereRadius, 32, ColorUtils_1.ColorUtils.LinearRed, DEBUG_DRAW_TIME, 10));
             let e = void 0;
-            if (1 !== i.Type) Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 72, "[LevelEventToggleAirWall] 应该只配置在空气墙管理器实体中", ["context", i]);
+            if (1 !== i.Type) Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, "[LevelEventToggleAirWall] 应该只配置在空气墙管理器实体中", ["context", i]);
             else if (i.EntityId)
             {
                 i = ModelManager_1.ModelManager.CreatureModel.GetEntityById(i.EntityId);
@@ -295,7 +295,7 @@ class RefCompAirWallController extends RefCompControllerBase_1.RefCompController
         {
             var l, a, o;
             s = n.PathName.split(".");
-            s.length < PATH_LENGTH ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 7, "[ReferenceComponent:ChangeMaterial]actor路径错误", ["RefPath", n]) : (s = s[1] + "." + s[2]; l = new UE.FName(s), (a = this.ActorSubsystem.GetActor(l))?.IsValid() && a.IsA(UE.Brush.StaticClass()) && (a.ActorHasTag(exports.AIR_WALL) || a.Tags.Add(exports.AIR_WALL); a.SetActorEnableCollision(!!i), i ? (o = a.GetComponentByClass(UE.PrimitiveComponent.StaticClass()); 1 === t.Type && RefCompAirWallController.EnableTeleportIntoAirWall && o.OnComponentHit.Add(RefCompAirWallController.k_d.bind(void 0, t.EntityId)); r = r ? MathUtils_1.MathUtils.BoxSphereBoundsUnion(r, o.D_GetComponentBounds()) : o.D_GetComponentBounds(), 4 <= ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(LOG_CATEGORY) && o.OnComponentHit.Add(ControllerHolder_1.ControllerHolder.LevelRangeDebugDrawController.DebugDrawComponentHit), AirWallCollisionPresetToFName.has(i.CollisionPreset) ? o.SetCollisionProfileName(AirWallCollisionPresetToFName.get(i.CollisionPreset)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 72, `空气墙配置${i.CollisionPreset}对应物理预设不存在`); this.AirWallRefs.includes(l) || this.AirWallRefs.push(l); this.CMn(s, a, i)) : this.Ivl(a, s, l)))
+            s.length < PATH_LENGTH ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 7, "[ReferenceComponent:ChangeMaterial]actor路径错误", ["RefPath", n]) : (s = s[1] + "." + s[2]; l = new UE.FName(s), (a = this.ActorSubsystem.GetActor(l))?.IsValid() && a.IsA(UE.Brush.StaticClass()) && (a.ActorHasTag(exports.AIR_WALL) || a.Tags.Add(exports.AIR_WALL); a.SetActorEnableCollision(!!i), i ? (o = a.GetComponentByClass(UE.PrimitiveComponent.StaticClass()); 1 === t.Type && RefCompAirWallController.EnableTeleportIntoAirWall && o.OnComponentHit.Add(RefCompAirWallController.k_d.bind(void 0, t.EntityId)); r = r ? MathUtils_1.MathUtils.BoxSphereBoundsUnion(r, o.D_GetComponentBounds()) : o.D_GetComponentBounds(), 4 <= ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(LOG_CATEGORY) && o.OnComponentHit.Add(ControllerHolder_1.ControllerHolder.LevelRangeDebugDrawController.DebugDrawComponentHit), AirWallCollisionPresetToFName.has(i.CollisionPreset) ? o.SetCollisionProfileName(AirWallCollisionPresetToFName.get(i.CollisionPreset)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelPlay", 73, `空气墙配置${i.CollisionPreset}对应物理预设不存在`); this.AirWallRefs.includes(l) || this.AirWallRefs.push(l); this.CMn(s, a, i)) : this.Ivl(a, s, l)))
         }
         this.Pkd(r, t)
     }

@@ -36,7 +36,7 @@ class SubPackageDownLoadMobileClearPopView extends UiViewBase_1.UiViewBase
         this.v1p = void 0;
         this.y1p = new Set;
         this.S1p = !1;
-        this.sB0 = new Set;
+        this.NB0 = new Set;
         this._Nm = void 0;
         this.M1p = 0;
         this.E1p = () =>
@@ -56,10 +56,10 @@ class SubPackageDownLoadMobileClearPopView extends UiViewBase_1.UiViewBase
                 var e;
                 ModelManager_1.ModelManager.GameModeModel.IsMulti ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ConnectBanCleanResource") : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(488)).IsEscViewTriggerCallBack = !1, e.FunctionMap.set(2, () =>
                 {
-                    if (ControllerHolder_1.ControllerHolder.SubPackageController.ClearSubPackage([...this.y1p]; this.S1p), 0 < this.sB0.size)
+                    if (ControllerHolder_1.ControllerHolder.SubPackageController.ClearSubPackage([...this.y1p]; this.S1p), 0 < this.NB0.size)
                     {
-                        for (const e of this.sB0) ResourceUpdateManager_1.ResourceDiffUpdaterManager.VoiceModule.DeleteByAudioCode(e);
-                        this.iUv()
+                        for (const e of this.NB0) ResourceUpdateManager_1.ResourceDiffUpdaterManager.VoiceModule.DeleteByAudioCode(e);
+                        this.BKv()
                     }
                     ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ClearBlockFinishTips"), ControllerHolder_1.ControllerHolder.ReConnectController.Logout(ReconnectDefine_1.ELogoutReason.ClearBlockReLogin);
                     this.CloseMe(), UiManager_1.UiManager.IsViewShow("SubPackageDownLoadFreeSpaceTipsView") && UiManager_1.UiManager.CloseView("SubPackageDownLoadFreeSpaceTipsView"), UiManager_1.UiManager.IsViewShow("SubPackageDownLoadView") && UiManager_1.UiManager.CloseView("SubPackageDownLoadView")
@@ -67,10 +67,10 @@ class SubPackageDownLoadMobileClearPopView extends UiViewBase_1.UiViewBase
             }
             else
             {
-                if (this.S1p && ControllerHolder_1.ControllerHolder.SubPackageController.ClearSubPackage([]; this.S1p), 0 < this.sB0.size)
+                if (this.S1p && ControllerHolder_1.ControllerHolder.SubPackageController.ClearSubPackage([]; this.S1p), 0 < this.NB0.size)
                 {
-                    for (const i of this.sB0) ResourceUpdateManager_1.ResourceDiffUpdaterManager.VoiceModule.DeleteByAudioCode(i);
-                    this.iUv()
+                    for (const i of this.NB0) ResourceUpdateManager_1.ResourceDiffUpdaterManager.VoiceModule.DeleteByAudioCode(i);
+                    this.BKv()
                 }
                 ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("ClearBlockFinishTips");
                 this.CloseMe()
@@ -78,7 +78,7 @@ class SubPackageDownLoadMobileClearPopView extends UiViewBase_1.UiViewBase
         };
         this.I1p = (e, i, a, t) =>
         {
-            1 === a ? e ? this.y1p.add(e) : i ? this.S1p = !0 : t && this.sB0.add(t) : e ? this.y1p.delete(e) : i ? this.S1p = !1 : t && this.sB0.delete(t);
+            1 === a ? e ? this.y1p.add(e) : i ? this.S1p = !0 : t && this.NB0.add(t) : e ? this.y1p.delete(e) : i ? this.S1p = !1 : t && this.NB0.delete(t);
             this.ZGe()
         };
         this.pcr = (e, i) =>
@@ -115,17 +115,17 @@ this.T1p]]
         i = {
             TitleId: 3
         };
-        i = (i.HaveVideoCanClear = this.W5p(), e.push(i),
+        i = (i.HaveVideoCanClear = this.z5p(), e.push(i),
         {
             TitleId: 2
         });
-        i = (i.SceneIdList = this.K5p(), e.push(i),
+        i = (i.SceneIdList = this.J5p(), e.push(i),
         {
             TitleId: 5
         });
-        return i.VoiceLanguageCodeList = this.aB0(), e.push(i), e
+        return i.VoiceLanguageCodeList = this.VB0(), e.push(i), e
     }
-    K5p()
+    J5p()
     {
         var e = [];
         for (const a of ModelManager_1.ModelManager.SubPackageDownLoadModel.GetCanCleanSceneIdList())
@@ -135,12 +135,12 @@ this.T1p]]
         }
         return e.length <= 0 && e.push(-1), e
     }
-    W5p()
+    z5p()
     {
         var e = Number(ModelManager_1.ModelManager.SubPackageDownLoadModel.GetCanCleanVideoSpace());
         return this.M1p += e, 0 < e
     }
-    aB0()
+    VB0()
     {
         var e = [];
         i = LanguageSystem_1.LanguageSystem.PackageAudio;
@@ -154,16 +154,16 @@ this.T1p]]
         }
         return e.length <= 0 && e.push(""), e
     }
-    iUv()
+    BKv()
     {
         LocalStorage_1.LocalStorage.HasPlayerId() && ModelManager_1.ModelManager.RoleLangCustomModel?.CheckAndApplyPlayerVoiceAll()
     }
     ZGe()
     {
-        this.GetButton(0).SetSelfInteractive(0 < this.y1p.size || this.S1p || 0 < this.sB0.size);
+        this.GetButton(0).SetSelfInteractive(0 < this.y1p.size || this.S1p || 0 < this.NB0.size);
         let e = this.S1p ? Number(ModelManager_1.ModelManager.SubPackageDownLoadModel.GetCanCleanVideoSpace()) : 0;
         for (const a of this.y1p) e += Number(ModelManager_1.ModelManager.SubPackageDownLoadModel.GetSubPackageHaveDownLoadSpace(a));
-        for (const t of this.sB0)
+        for (const t of this.NB0)
         {
             var i = ResourceUpdateManager_1.ResourceDiffUpdaterManager.VoiceModule.GetLocalSizeByAudioCode(t);
             e += Number(i)
@@ -179,7 +179,7 @@ class SubPackageDownLoadMobileClearItem extends GridProxyAbstract_1.GridProxyAbs
         super(...arguments);
         this.OnClickHelpBtnCallBack = void 0;
         this.OnClickToggleCallBack = void 0;
-        this.Q5p = void 0;
+        this.Z5p = void 0;
         this.gLt = void 0;
         this.Tnp = () =>
         {
@@ -196,7 +196,7 @@ class SubPackageDownLoadMobileClearItem extends GridProxyAbstract_1.GridProxyAbs
         var e = [];
         this.gLt = new SubPackageDownLoadMobileClearTitleItem, e.push(this.gLt.CreateByActorAsync(this.GetItem(0).GetOwner())), await Promise.all(e);
         this.gLt.OnClickHelpBtnCallBack = this.OnClickHelpBtnCallBack;
-        this.Q5p = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1); this.Tnp)
+        this.Z5p = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1); this.Tnp)
     }
     Refresh(e, i, a)
     {
@@ -229,7 +229,7 @@ class SubPackageDownLoadMobileClearItem extends GridProxyAbstract_1.GridProxyAbs
                 };
                 t.push(s)
             }
-        this.Q5p?.RefreshByData(t)
+        this.Z5p?.RefreshByData(t)
     }
 }
 class SubPackageDownLoadMobileClearTitleItem extends UiPanelBase_1.UiPanelBase
@@ -263,10 +263,10 @@ class SubPackageDownLoadMobileClearInfoItem extends GridProxyAbstract_1.GridProx
         this.OnClickToggleCallBack = void 0;
         this.uMr = void 0;
         this.w1p = !1;
-        this.hB0 = void 0;
+        this.HB0 = void 0;
         this.kqe = e =>
         {
-            this.OnClickToggleCallBack?.(this.uMr; this.w1p, e; this.hB0)
+            this.OnClickToggleCallBack?.(this.uMr; this.w1p, e; this.HB0)
         }
     }
     OnRegisterComponent()
@@ -279,7 +279,7 @@ this.kqe]]
     {
         this.uMr = void 0;
         this.w1p = !1;
-        this.hB0 = void 0;
+        this.HB0 = void 0;
         3 === e.Type && this.RefreshItemByPlot(e.HaveVideoCanClear ?? !1);
         2 === e.Type && this.RefreshItemByScene(e.SceneId ?? 0);
         5 === e.Type && this.RefreshItemByVoice(e.VoiceLanguageCode ?? "")
@@ -296,7 +296,7 @@ this.kqe]]
     RefreshItemByVoice(i)
     {
         var e;
-        (this.hB0 = i) ? (this.GetItem(2).SetUIActive(!1); this.GetExtendToggle(0).RootUIComp.SetUIActive(!0), (e = (e = LauncherLanguageLib_1.LauncherLanguageLib.GetAllLanguageDefines().find(e => e.AudioCode === i)) ? RoleVoiceLanguageByLanguageId_1.configRoleVoiceLanguageByLanguageId.GetConfig(e.LanguageType) : void 0) ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Text) : this.GetText(1).SetText(i); e = ResourceUpdateManager_1.ResourceDiffUpdaterManager.VoiceModule.GetLocalSizeByAudioCode(i); this.GetText(3).SetText(ModelManager_1.ModelManager.SubPackageDownLoadModel.ByteConverter(e)); this.GetExtendToggle(0)?.SetToggleState(1, !0)) : (this.GetItem(2).SetUIActive(!0); this.GetExtendToggle(0).RootUIComp.SetUIActive(!1))
+        (this.HB0 = i) ? (this.GetItem(2).SetUIActive(!1); this.GetExtendToggle(0).RootUIComp.SetUIActive(!0), (e = (e = LauncherLanguageLib_1.LauncherLanguageLib.GetAllLanguageDefines().find(e => e.AudioCode === i)) ? RoleVoiceLanguageByLanguageId_1.configRoleVoiceLanguageByLanguageId.GetConfig(e.LanguageType) : void 0) ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e.Text) : this.GetText(1).SetText(i); e = ResourceUpdateManager_1.ResourceDiffUpdaterManager.VoiceModule.GetLocalSizeByAudioCode(i); this.GetText(3).SetText(ModelManager_1.ModelManager.SubPackageDownLoadModel.ByteConverter(e)); this.GetExtendToggle(0)?.SetToggleState(1, !0)) : (this.GetItem(2).SetUIActive(!0); this.GetExtendToggle(0).RootUIComp.SetUIActive(!1))
     }
 }
 //# sourceMappingURL=SubPackageDownLoadMobileClearPopView.js.map

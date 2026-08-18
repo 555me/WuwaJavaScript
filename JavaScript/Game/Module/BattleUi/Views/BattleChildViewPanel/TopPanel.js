@@ -32,8 +32,6 @@ OnlineController_1 = require("../../../Online/OnlineController");
 PhoneMsgController_1 = require("../../../PhoneMessage/PhoneMsgController");
 ResDownLoadTopPanel_1 = require("../../../ResDownLoad/ResDownLoadTopPanel");
 RoguelikeController_1 = require("../../../Roguelike/RoguelikeController");
-TowerDefenceController_1 = require("../../../TowerDefence/TowerDefenceController");
-TowerDefenceInBattleView_1 = require("../../../TowerDefence/View/TowerDefenceInBattleView");
 TowerController_1 = require("../../../TowerDetailUi/TowerController");
 AlertAreaInfoView_1 = require("../AlertAreaView/AlertAreaInfoView");
 BattleDungeonGuideButton_1 = require("../BattleChildView/BattleDungeonGuideButton");
@@ -54,6 +52,7 @@ ShipTowerBuffBattleView_1 = require("../ShipTower/ShipTowerBuffBattleView");
 SilentAreaInfoView_1 = require("../SilentAreaView/SilentAreaInfoView");
 TopPanelWavePlateTip_1 = require("../Tips/TopPanelWavePlateTip");
 BattleChildViewPanel_1 = require("./BattleChildViewPanel");
+BattleTopPanelHookCenter_1 = require("./BattleTopPanelHookCenter");
 CommonTopButtonPanel_1 = require("./CommonTopButtonPanel");
 GamepadTopPanel_1 = require("./GamepadTopPanel");
 battleUiChildren = [4, 3, 2, 1];
@@ -76,7 +75,6 @@ class TopPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         this.Yet = void 0;
         this.Jet = void 0;
         this.zet = void 0;
-        this.pCa = void 0;
         this.bG_ = void 0;
         this.SJ1 = void 0;
         this.H9a = void 0;
@@ -99,15 +97,16 @@ class TopPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         this.uaC = void 0;
         this.caC = void 0;
         this.$WC = void 0;
+        this.GSv = void 0;
         this.Oze = !1;
         this.Wot = !1;
-        this.sev = void 0;
+        this.Qev = void 0;
         this.eet = t =>
         {
-            var e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(t.Id);
-            e && e.GetSilentAreaShowInfo() && this.zet.StartShow(t.Id, e)
+            var i = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(t.Id);
+            i && i.GetSilentAreaShowInfo() && this.zet.StartShow(t.Id, i)
         };
-        this.oet = (t, e) =>
+        this.oet = (t, i) =>
         {
             this.zet?.Id === t && this.zet.EndShow()
         };
@@ -116,17 +115,13 @@ class TopPanel extends BattleChildViewPanel_1.BattleChildViewPanel
             this.Zet?.SetOtherHide(!1);
             this.zet.EndShow()
         };
-        this.vCa = t =>
-        {
-            t ? this.pCa?.StartShow() : this.pCa?.EndShow()
-        };
         this.j9a = t =>
         {
             this.H9a?.CustomSetActive(t), t && (t = ModelManager_1.ModelManager.MowingRiskModel.BuildInBattleRootData(); this.H9a?.RefreshByCustomData(t))
         };
         this.ttt = t =>
         {
-            for (const e of this.Het) e.SetGmHide(!t);
+            for (const i of this.Het) i.SetGmHide(!t);
             this.jet.SetGmHide(!t);
             this.Ket.SetGmHide(!t)
         };
@@ -146,20 +141,20 @@ class TopPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         this.ntt = () =>
         {
             var t = ModelManager_1.ModelManager.InstanceDungeonGuideModel.GetHaveGuide();
-            e = (t ? (this.Xet.SetOtherHide(!0); this.$et.SetOtherHide(!1)) : (this.Xet.SetOtherHide(!1); this.$et.SetOtherHide(!0)); this.Gv1());
-            i = (e && (this.Xet.SetOtherHide(!0); this.$et.SetOtherHide(!0)), ModelManager_1.ModelManager.BattleLinkModel.CheckInDreamLink());
-            i = (i && this.Xet.SetOtherHide(!0), ModelManager_1.ModelManager.ShipTowerModel.CheckInBattleShipTower());
-            i = (i && this.Xet.SetOtherHide(!0), ModelManager_1.ModelManager.FlagChallengeBattleModel?.IsInFlagChallengeDungeon);
-            i && this.Xet.SetOtherHide(!0);
-            this.WWC() && (this.Xet.SetOtherHide(!0); this.$et.SetOtherHide(!0)), ModelManager_1.ModelManager.BattleUiModel.EnvironmentKeyData.SetEnvironmentKeyVisible(3, t && !e)
+            i = (t ? (this.Xet.SetOtherHide(!0); this.$et.SetOtherHide(!1)) : (this.Xet.SetOtherHide(!1); this.$et.SetOtherHide(!0)); this.Gv1());
+            e = (i && (this.Xet.SetOtherHide(!0); this.$et.SetOtherHide(!0)), ModelManager_1.ModelManager.BattleLinkModel.CheckInDreamLink());
+            e = (e && this.Xet.SetOtherHide(!0), ModelManager_1.ModelManager.ShipTowerModel.CheckInBattleShipTower());
+            e = (e && this.Xet.SetOtherHide(!0), ModelManager_1.ModelManager.FlagChallengeBattleModel?.IsInFlagChallengeDungeon);
+            e && this.Xet.SetOtherHide(!0);
+            this.WWC() && (this.Xet.SetOtherHide(!0); this.$et.SetOtherHide(!0)), ModelManager_1.ModelManager.BattleUiModel.EnvironmentKeyData.SetEnvironmentKeyVisible(3, t && !i)
         };
         this.xie = () =>
         {
             this.Qet.RefreshButtonState()
         };
-        this.RQe = (t, e) =>
+        this.RQe = (t, i) =>
         {
-            for (const i of this.Het) i.SetFunctionOpen(t, e)
+            for (const e of this.Het) e.SetFunctionOpen(t, i)
         };
         this.QF_ = () =>
         {
@@ -176,10 +171,10 @@ class TopPanel extends BattleChildViewPanel_1.BattleChildViewPanel
             this.MJ1();
             this.dau?.SetOtherHide(!t), ModelManager_1.ModelManager.BattleUiModel?.EnvironmentKeyData?.SetEnvironmentKeyVisible(9, t)
         };
-        this.T5u = (t, e, i, s) =>
+        this.T5u = (t, i, e, s) =>
         {
             var a;
-            "1" === e.Parameters[0] && (a = Number(e.Parameters[1]), ModelManager_1.ModelManager.MoraleModel?.GamePlayFinishTeamBuffId === a) && this.MJ1(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "TopPanel - OnCharOnBuffAddShowMoraleBuffTips", ["cue", e.Parameters], ["isAdd", i])
+            "1" === i.Parameters[0] && (a = Number(i.Parameters[1]), ModelManager_1.ModelManager.MoraleModel?.GamePlayFinishTeamBuffId === a) && this.MJ1(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70, "TopPanel - OnCharOnBuffAddShowMoraleBuffTips", ["cue", i.Parameters], ["isAdd", e])
         };
         this.stt = () =>
         {
@@ -197,8 +192,8 @@ class TopPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         this.KYe = () =>
         {
             var t = ModelManager_1.ModelManager.GameModeModel.IsMulti;
-            e = ModelManager_1.ModelManager.OnlineModel.IsOnlineDisabled();
-            !t && e ? OnlineController_1.OnlineController.ShowTipsWhenOnlineDisabled() : UiManager_1.UiManager.OpenView("OnlineWorldHallView")
+            i = ModelManager_1.ModelManager.OnlineModel.IsOnlineDisabled();
+            !t && i ? OnlineController_1.OnlineController.ShowTipsWhenOnlineDisabled() : UiManager_1.UiManager.OpenView("OnlineWorldHallView")
         };
         this._tt = () =>
         {
@@ -257,8 +252,8 @@ class TopPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         this.Ett = () =>
         {
             var t = this.GetExtendToggle(18).ToggleState;
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("BattleUiSet", 27, "当前背景播放音乐按钮 ToggleState", ["currentToggleState", t]);
-            0 === t ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("BattleUiSet", 27, "停止背景音乐"), UE.KuroBgPlayerStatic.Stop()) : 1 === t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("BattleUiSet", 27, "背景播放音乐"), UE.KuroBgPlayerStatic.Play())
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("BattleUiSet", 28, "当前背景播放音乐按钮 ToggleState", ["currentToggleState", t]);
+            0 === t ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("BattleUiSet", 28, "停止背景音乐"), UE.KuroBgPlayerStatic.Stop()) : 1 === t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("BattleUiSet", 28, "背景播放音乐"), UE.KuroBgPlayerStatic.Play())
         };
         this.ek1 = () =>
         {
@@ -290,12 +285,12 @@ class TopPanel extends BattleChildViewPanel_1.BattleChildViewPanel
         this.daC = () =>
         {
             var t = ModelManager_1.ModelManager.FlagChallengeBattleModel.ActivityId;
-            e = ModelManager_1.ModelManager.FlagChallengeBattleModel.LevelId;
-            i = ModelManager_1.ModelManager.FlagChallengeBattleModel.AreaId;
+            i = ModelManager_1.ModelManager.FlagChallengeBattleModel.LevelId;
+            e = ModelManager_1.ModelManager.FlagChallengeBattleModel.AreaId;
             s = ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(t);
-            i = ModelManager_1.ModelManager.FlagChallengeModel.GetLevelRecommendStrongholdId(t, e, [i]);
-            s = s.GetStrongholdData(i);
-            ControllerHolder_1.ControllerHolder.FlagChallengeController.OpenFlagChallengeAreaDetailView(t, e, s.StrongholdConfig.AreaId, i)
+            e = ModelManager_1.ModelManager.FlagChallengeModel.GetLevelRecommendStrongholdId(t, i, [e]);
+            s = s.GetStrongholdData(e);
+            ControllerHolder_1.ControllerHolder.FlagChallengeController.OpenFlagChallengeAreaDetailView(t, i, s.StrongholdConfig.AreaId, e)
         };
         this.maC = () =>
         {
@@ -340,7 +335,6 @@ this.btt();
 this.rk1();
 this.qtt();
 this.Gtt();
-this.MCa();
 this.LG_();
 this.EJ1();
 this.R_c();
@@ -355,7 +349,8 @@ this.art();
 this.Jom();
 this.eGm();
 this.KWC()]);
-        this.Ntt()
+        this.Ntt();
+        this.GSv = new BattleTopPanelHookCenter_1.BattleTopPanelHookCenter, await this.GSv.OnInitAsync(this)
     }
     OnSeamlessTravelFinish()
     {
@@ -369,7 +364,6 @@ this.KWC()]);
         for (const t of this.Het) t.ShowBattleVisibleChildView();
         this.zet.ShowBattleVisibleChildView();
         this.Zet.ShowBattleVisibleChildView();
-        this.pCa.ShowBattleVisibleChildView();
         this.bG_.ShowBattleVisibleChildView();
         this.SJ1.ShowBattleVisibleChildView();
         this.H9a.ShowBattleVisibleChildView();
@@ -383,7 +377,8 @@ this.KWC()]);
         this.zom?.ShowBattleVisibleChildView();
         this.bqm?.ShowBattleVisibleChildView();
         this.$WC?.ShowBattleVisibleChildView();
-        this.Oze && !this.Qet.GetActive() && this.Qet.RefreshButtonState()
+        this.Oze && !this.Qet.GetActive() && this.Qet.RefreshButtonState();
+        this.GSv?.OnShow(this)
     }
     OnHideBattleChildViewPanel()
     {
@@ -391,7 +386,6 @@ this.KWC()]);
         this.Vet.HideBattleVisibleChildView();
         for (const t of this.Het) t.HideBattleVisibleChildView();
         this.zet.HideBattleVisibleChildView();
-        this.pCa.HideBattleVisibleChildView();
         this.bG_.HideBattleVisibleChildView();
         this.SJ1.HideBattleVisibleChildView();
         this.H9a.HideBattleVisibleChildView();
@@ -404,7 +398,8 @@ this.KWC()]);
         this.laC?.HideBattleVisibleChildView();
         this.zom?.HideBattleVisibleChildView();
         this.bqm?.HideBattleVisibleChildView();
-        this.$WC?.HideBattleVisibleChildView()
+        this.$WC?.HideBattleVisibleChildView();
+        this.GSv?.OnHide(this)
     }
     Ntt()
     {
@@ -414,7 +409,6 @@ this.KWC()]);
         this.ott();
         this.Gvu();
         this.ktt();
-        this.SCa();
         this.wG_();
         this.MJ1();
         this.A_c();
@@ -427,12 +421,14 @@ this.KWC()]);
         this.QF_();
         this.VL1();
         this.CaC();
-        this.rkd(), Log_1.Log.CheckInfo() && Log_1.Log.Info("BattleUiSet", 27, "IOS 审核音乐Toggle", [" BaseConfigController.GetIosAuditFirstDownloadTip()", BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTip()]);
-        1 === Info_1.Info.PlatformType && BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTip() && (this.GetExtendToggle(18)?.RootUIComp.SetUIActive(!0); this.GetExtendToggle(18)?.SetToggleState(0), Log_1.Log.CheckInfo()) && Log_1.Log.Info("BattleUiSet", 27, "初始化IOS 背景播放按钮");
+        this.rkd();
+        this.GSv?.OnRefresh(this), Log_1.Log.CheckInfo() && Log_1.Log.Info("BattleUiSet", 28, "IOS 审核音乐Toggle", [" BaseConfigController.GetIosAuditFirstDownloadTip()", BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTip()]);
+        1 === Info_1.Info.PlatformType && BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTip() && (this.GetExtendToggle(18)?.RootUIComp.SetUIActive(!0); this.GetExtendToggle(18)?.SetToggleState(0), Log_1.Log.CheckInfo()) && Log_1.Log.Info("BattleUiSet", 28, "初始化IOS 背景播放按钮");
         this.Oze ? (this.GetItem(40).SetUIActive(!1); this.zWl()) : Info_1.Info.IsInTouch() || this.GetItem(40).SetUIActive(!0)
     }
     Reset()
     {
+        this.GSv?.OnReset(this);
         this.Vet.Reset();
         this.Vet = void 0;
         this.Het = void 0, super.Reset()
@@ -447,44 +443,46 @@ this.KWC()]);
     }
     AddEvents()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange; this.XBo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityUpdate; this.itt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DungeonGuideChange; this.ntt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiCurRoleDataChanged; this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenSet; this.RQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenUpdate; this.RQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GmOnlyShowMiniMap; this.ttt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeStartShowTrackText; this.eet), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeEndShowTrackText; this.oet), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnShowTowerGuideButton; this.ett), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TowerDefenseShowInBattleView; this.vCa), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MowingRiskInBattleViewSetActive; this.j9a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateAreaAlertUiVisible; this.QF_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DriveFishingShipStateChanged; this.Gd_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshSubPackDownLoadState; this.AF1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority; this.AF1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMoraleActiveChanged; this.h$1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnBuffAddShowMoraleBuffTips; this.T5u), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityDirectTrainProSetActive; this.ik1)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange; this.XBo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityUpdate; this.itt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DungeonGuideChange; this.ntt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BattleUiCurRoleDataChanged; this.xie), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenSet; this.RQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFunctionOpenUpdate; this.RQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GmOnlyShowMiniMap; this.ttt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeStartShowTrackText; this.eet), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeEndShowTrackText; this.oet), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnShowTowerGuideButton; this.ett), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.MowingRiskInBattleViewSetActive; this.j9a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUpdateAreaAlertUiVisible; this.QF_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DriveFishingShipStateChanged; this.Gd_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshSubPackDownLoadState; this.AF1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority; this.AF1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMoraleActiveChanged; this.h$1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharOnBuffAddShowMoraleBuffTips; this.T5u), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityDirectTrainProSetActive; this.ik1);
+        this.GSv?.OnAddEventListener(this)
     }
     RemoveEvents()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange; this.XBo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityUpdate; this.itt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DungeonGuideChange; this.ntt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiCurRoleDataChanged; this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenSet; this.RQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenUpdate; this.RQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GmOnlyShowMiniMap; this.ttt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreeStartShowTrackText; this.eet), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreeEndShowTrackText; this.oet), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnShowTowerGuideButton; this.ett), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TowerDefenseShowInBattleView; this.vCa), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MowingRiskInBattleViewSetActive; this.j9a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateAreaAlertUiVisible; this.QF_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DriveFishingShipStateChanged; this.Gd_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshSubPackDownLoadState; this.AF1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority; this.AF1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMoraleActiveChanged; this.h$1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnBuffAddShowMoraleBuffTips; this.T5u), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityDirectTrainProSetActive; this.ik1)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange; this.XBo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityUpdate; this.itt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DungeonGuideChange; this.ntt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BattleUiCurRoleDataChanged; this.xie), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenSet; this.RQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFunctionOpenUpdate; this.RQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GmOnlyShowMiniMap; this.ttt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreeStartShowTrackText; this.eet), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreeEndShowTrackText; this.oet), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnShowTowerGuideButton; this.ett), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.MowingRiskInBattleViewSetActive; this.j9a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUpdateAreaAlertUiVisible; this.QF_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DriveFishingShipStateChanged; this.Gd_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshSubPackDownLoadState; this.AF1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority; this.AF1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMoraleActiveChanged; this.h$1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharOnBuffAddShowMoraleBuffTips; this.T5u), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityDirectTrainProSetActive; this.ik1);
+        this.GSv?.OnRemoveEventListener(this)
     }
     ln_()
     {
         var t = ModelManager_1.ModelManager.BattleUiModel.TreeHandle;
-        e = ModelManager_1.ModelManager.BattleUiModel.TreeIncIdHandle;
-        t && e ? this.zet.StartShow(e, t) : this.zet.EndShow()
+        i = ModelManager_1.ModelManager.BattleUiModel.TreeIncIdHandle;
+        t && i ? this.zet.StartShow(i, t) : this.zet.EndShow()
     }
     zWl()
     {
-        this.aev().then(() =>
+        this.Xev().then(() =>
         {
             this.IsDestroyOrDestroying || (this.YWl?.ShowBattleVisibleChildView(); this.XWl?.ShowBattleVisibleChildView())
         })
     }
     async art()
     {
-        Info_1.Info.IsInGamepad() ? await this.aev() : this.GetItem(41)?.SetUIActive(!1)
+        Info_1.Info.IsInGamepad() ? await this.Xev() : this.GetItem(41)?.SetUIActive(!1)
     }
     async lza()
     {
         ModelManager_1.ModelManager.SkillButtonUiModel.GamepadData?.RefreshButtonData(), await this.JWl(), await this.ZWl();
         this.Wot = !0
     }
-    async aev()
+    async Xev()
     {
-        this.Wot || (this.sev || (this.sev = this.lza().finally(() =>
+        this.Wot || (this.Qev || (this.Qev = this.lza().finally(() =>
         {
-            this.sev = void 0
-        })), await this.sev)
+            this.Qev = void 0
+        })), await this.Qev)
     }
     async GetEntitySequenceButtonRootAsync()
     {
-        return Info_1.Info.IsInGamepad() ? this.GetItem(41) ? (await this.aev(); this.YWl?.GetPanelItem("EntitySequenceButtonRoot")) : void 0 : this.GetItem(39)
+        return Info_1.Info.IsInGamepad() ? this.GetItem(41) ? (await this.Xev(); this.YWl?.GetPanelItem("EntitySequenceButtonRoot")) : void 0 : this.GetItem(39)
     }
     Gv1()
     {
@@ -510,15 +508,11 @@ this.KWC()]);
     {
         this.Zet.SetOtherHide(!ModelManager_1.ModelManager.TowerModel.CheckInTower())
     }
-    SCa()
-    {
-        TowerDefenceController_1.TowerDefenseController.CheckInInstanceDungeon() ? this.pCa?.StartShow() : this.pCa?.EndShow()
-    }
     wG_()
     {
         var t = ModelManager_1.ModelManager.ShipTowerModel.CheckInBattleShipTower();
-        e = ModelManager_1.ModelManager.ShipTowerModel.CheckIsScoreBattle();
-        t && !e ? this.bG_?.StartShow() : this.bG_?.EndShow()
+        i = ModelManager_1.ModelManager.ShipTowerModel.CheckIsScoreBattle();
+        t && !i ? this.bG_?.StartShow() : this.bG_?.EndShow()
     }
     MJ1()
     {
@@ -531,8 +525,8 @@ this.KWC()]);
     zXu()
     {
         var t = ModelManager_1.ModelManager.ShipTowerModel.CheckInBattleShipTower();
-        e = ModelManager_1.ModelManager.ShipTowerModel.CheckIsScoreBattle();
-        this.Vet.SetShipTowerVisible(!t || !e)
+        i = ModelManager_1.ModelManager.ShipTowerModel.CheckIsScoreBattle();
+        this.Vet.SetShipTowerVisible(!t || !i)
     }
     PF1()
     {
@@ -555,8 +549,9 @@ this.KWC()]);
     rkd()
     {
         var t = HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryDungeon();
-        e = ModelManager_1.ModelManager.FlagChallengeBattleModel?.IsInFlagChallengeDungeon ?? !1;
-        t ? this._Qd() : e ? this.vaC() : this.WWC() ? this.QWC() : this.Ftt()
+        i = ModelManager_1.ModelManager.FlagChallengeBattleModel?.IsInFlagChallengeDungeon ?? !1;
+        t ? this._Qd() : i ? this.vaC() : this.WWC() ? this.QWC() : this.Ftt();
+        this.GSv?.OnRefresh(this)
     }
     _Qd()
     {
@@ -582,12 +577,12 @@ this.KWC()]);
     Ftt()
     {
         var t = this.Gv1();
-        e = t || ModelManager_1.ModelManager.BabelTowerModel.CheckInBattleBabelTower();
-        e && (this.Het.forEach(t =>
+        i = t || ModelManager_1.ModelManager.BabelTowerModel.CheckInBattleBabelTower();
+        i && (this.Het.forEach(t =>
         {
             t.SetOtherHide(!0)
         }); this.jet.SetOtherHide(!1));
-        this.Vet.SetRoguelikeVisible(!e);
+        this.Vet.SetRoguelikeVisible(!i);
         this.Yet.SetOtherHide(!t);
         this.fDn.SetOtherHide(!t)
     }
@@ -618,14 +613,14 @@ this.KWC()]);
     async Ttt()
     {
         var t = this.GetItem(4);
-        e = {
+        i = {
             RedDotName: void 0,
             FunctionType: 10021,
             ChildType: 3,
             HideInGamepad: !1,
             HideByRoleConfig: !0
         };
-        this.Qet = await this.NewStaticChildViewAsync(t.GetOwner(), BattleOnlineButton_1.BattleOnlineButton, e);
+        this.Qet = await this.NewStaticChildViewAsync(t.GetOwner(), BattleOnlineButton_1.BattleOnlineButton, i);
         this.Het.push(this.Qet);
         this.Qet.BindOnClicked(this.KYe)
     }
@@ -659,7 +654,7 @@ this.KWC()]);
     async Utt()
     {
         var t = this.GetItem(8);
-        (await this.s9p(t, "FunctionRole", 10001, !0)).BindOnClicked(this.mtt)
+        (await this.u9p(t, "FunctionRole", 10001, !0)).BindOnClicked(this.mtt)
     }
     async Att()
     {
@@ -675,11 +670,6 @@ this.KWC()]);
     {
         var t = this.GetItem(15);
         this.zet = await this.NewDynamicChildViewAsync(t.GetOwner(), SilentAreaInfoView_1.SilentAreaView)
-    }
-    async MCa()
-    {
-        var t = this.GetItem(20);
-        this.pCa = await this.NewDynamicChildViewAsync(t.GetOwner(), TowerDefenceInBattleView_1.TowerDefenseInBattleView)
     }
     async LG_()
     {
@@ -709,79 +699,79 @@ this.KWC()]);
     async Gtt()
     {
         var t = this.GetItem(16);
-        e = {
+        i = {
             RedDotName: void 0,
             FunctionType: void 0,
             ChildType: 3,
             HideInGamepad: !1,
             HideByRoleConfig: !0
         };
-        this.Zet = await this.NewStaticChildViewAsync(t.GetOwner(), BattleTowerButton_1.BattleTowerButton, e);
+        this.Zet = await this.NewStaticChildViewAsync(t.GetOwner(), BattleTowerButton_1.BattleTowerButton, i);
         this.Zet.BindOnClicked(this.ftt)
     }
-    async s9p(t; e = void 0; i = void 0; s = !1; a = !0; n = 3)
-    {
-        e = {
-            RedDotName: e,
-            FunctionType: i,
-            ChildType: n,
-            HideInGamepad: s,
-            HideByRoleConfig: a
-        };
-        i = await this.NewStaticChildViewAsync(t.GetOwner(), BattleEntranceRoleButton_1.BattleEntranceRoleButton, e);
-        return this.Het.push(i), i
-    }
-    async Vtt(t; e = void 0; i = void 0; s = !1; a = !0; n = 3)
-    {
-        e = {
-            RedDotName: e,
-            FunctionType: i,
-            ChildType: n,
-            HideInGamepad: s,
-            HideByRoleConfig: a
-        };
-        i = await this.NewStaticChildViewAsync(t.GetOwner(), BattleEntranceButton_1.BattleEntranceButton, e);
-        return this.Het.push(i), i
-    }
-    async hkd(t; e = void 0; i = void 0; s = void 0; a = !1; n = !0; o = 3)
+    async u9p(t; i = void 0; e = void 0; s = !1; a = !0; n = 3)
     {
         i = {
             RedDotName: i,
+            FunctionType: e,
+            ChildType: n,
+            HideInGamepad: s,
+            HideByRoleConfig: a
+        };
+        e = await this.NewStaticChildViewAsync(t.GetOwner(), BattleEntranceRoleButton_1.BattleEntranceRoleButton, i);
+        return this.Het.push(e), e
+    }
+    async Vtt(t; i = void 0; e = void 0; s = !1; a = !0; n = 3)
+    {
+        i = {
+            RedDotName: i,
+            FunctionType: e,
+            ChildType: n,
+            HideInGamepad: s,
+            HideByRoleConfig: a
+        };
+        e = await this.NewStaticChildViewAsync(t.GetOwner(), BattleEntranceButton_1.BattleEntranceButton, i);
+        return this.Het.push(e), e
+    }
+    async hkd(t; i = void 0; e = void 0; s = void 0; a = !1; n = !0; o = 3)
+    {
+        e = {
+            RedDotName: e,
             FunctionType: s,
             ChildType: o,
             HideInGamepad: a,
             HideByRoleConfig: n,
-            IconPath: e
+            IconPath: i
         };
-        s = await this.NewDynamicChildViewByResourceId(t, "BtnEnter", CommonTopButtonPanel_1.CommonTopButtonPanel, !1, i);
+        s = await this.NewDynamicChildViewByResourceId(t, "BtnEnter", CommonTopButtonPanel_1.CommonTopButtonPanel, !1, e);
         return this.Het.push(s), s
     }
     async xtt()
     {
         var t = this.GetItem(11);
-        let e = "BattleViewQuestButton";
-        var i = {
-            RedDotName: e = HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryAreaDungeon() ? void 0 : e,
+        let i = "BattleViewQuestButton";
+        var e = {
+            RedDotName: i = HonamiStoryUtil_1.HonamiStoryUtil.CheckInHonamiStoryAreaDungeon() ? void 0 : i,
             FunctionType: 10004,
             ChildType: 3,
             HideInGamepad: !1,
             HideByRoleConfig: !0
         };
-        this.Xet = await this.NewStaticChildViewAsync(t.GetOwner(), BattleQuestButton_1.BattleQuestButton, i);
+        this.Xet = await this.NewStaticChildViewAsync(t.GetOwner(), BattleQuestButton_1.BattleQuestButton, e);
         this.Het.push(this.Xet);
         this.Xet.BindOnClicked(this.Ctt)
     }
     async wtt()
     {
         var t = this.GetItem(12);
-        e = {
+        i = {
             RedDotName: void 0,
             FunctionType: void 0,
             HideInGamepad: !1,
             HideByRoleConfig: !0,
             ChildType: 3
         };
-        this.$et = await this.NewStaticChildViewAsync(t.GetOwner(), BattleDungeonGuideButton_1.BattleDungeonGuideButton, e);
+        this.$et = await this.NewStaticChildViewAsync(t.GetOwner(), BattleDungeonGuideButton_1.BattleDungeonGuideButton, i);
         this.Het.push(this.$et);
         this.$et.BindOnClicked(this.gtt);
         this.$et.SetOtherHide(!0)
@@ -808,14 +798,14 @@ this.KWC()]);
     async btt()
     {
         var t = this.GetItem(17);
-        e = {
+        i = {
             RedDotName: void 0,
             FunctionType: 10007,
             ChildType: 3,
             HideInGamepad: !0,
             HideByRoleConfig: !0
         };
-        this.Jet = await this.NewStaticChildViewAsync(t.GetOwner(), BattleFormationButton_1.BattleFormationButton, e);
+        this.Jet = await this.NewStaticChildViewAsync(t.GetOwner(), BattleFormationButton_1.BattleFormationButton, i);
         this.Het.push(this.Jet);
         this.Jet.BindOnClicked(this.Mtt)
     }
@@ -865,8 +855,8 @@ this.KWC()]);
     }
     GetGuideUiItemAndUiItemForShowEx(t)
     {
-        var e, i, s;
-        if (t && 0 !== t.length) return "MoraleExp" === (e = t[0]) ? (s = this.NL1?.GetGuideUiItem("0")) ? [s, s] : void 0 : "HonamiStoryPlayerLevel" === e ? (s = this.bqm?.GetGuideUiItem("0")) ? [s, s] : void 0 : "HonamiStoryMapLevel" === e ? (s = this.zom?.GetGuideUiItem("0"); i = this.zom.GetRootItem(), s ? [i, s] : void 0) : "HonamiStoryLeaveBtn" === e ? (i = this.Rim?.GetGuideUiItem("0")) ? [i, i] : void 0 : "FlagChallengeBuff" === e ? (s = this.uaC?.GetRootItem()) ? [s, s] : void 0 : "FlagChallengePause" === e ? (i = this._aC?.GetRootItem()) ? [i, i] : void 0 : "FlagChallengeMapBar" === e ? (s = this.laC?.GetLevelBgTextureItem()) ? [s, s] : void 0 : this.pO_?.GetGuideUiItemAndUiItemForShowEx(t)
+        var i, e, s;
+        if (t && 0 !== t.length) return "MoraleExp" === (i = t[0]) ? (e = this.NL1?.GetGuideUiItem("0")) ? [e, e] : void 0 : "HonamiStoryPlayerLevel" === i ? (e = this.bqm?.GetGuideUiItem("0")) ? [e, e] : void 0 : "HonamiStoryMapLevel" === i ? (e = this.zom?.GetGuideUiItem("0"); s = this.zom.GetRootItem(), e ? [s, e] : void 0) : "HonamiStoryLeaveBtn" === i ? (s = this.Rim?.GetGuideUiItem("0")) ? [s, s] : void 0 : "FlagChallengeBuff" === i ? (e = this.uaC?.GetRootItem()) ? [e, e] : void 0 : "FlagChallengePause" === i ? (s = this._aC?.GetRootItem()) ? [s, s] : void 0 : "FlagChallengeMapBar" === i ? (e = this.laC?.GetLevelBgTextureItem()) ? [e, e] : void 0 : "ResDownLoadBtn" === i ? (s = this.wF1?.GetRootItem()) ? [s, s] : void 0 : this.pO_?.GetGuideUiItemAndUiItemForShowEx(t)
     }
     async Jom()
     {

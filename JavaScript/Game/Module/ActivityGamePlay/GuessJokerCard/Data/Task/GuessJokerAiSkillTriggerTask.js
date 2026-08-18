@@ -26,7 +26,7 @@ class GuessJokerAiSkillTriggerTask extends GuessJokerTaskBase_1.GuessJokerTaskBa
     }
     OnExecute()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, `Ai技能触发：${this.wmo} 剩余次数：` + this.aLf);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 79, `Ai技能触发：${this.wmo} 剩余次数：` + this.aLf);
         var e = [];
         const s = ModelManager_1.ModelManager.GuessJokerGamePlayModel?.GetGamePlayView();
         s && (s.UpdateCurrentPlayer(1); this.wmo !== GuessJokerDefine_1.GUESS_JOKER_JIABEI_SKILL_ID && this.wmo !== GuessJokerDefine_1.GUESS_JOKER_LUHESI_SKILL_ID || e.push(new GuessJokerRoundStartTipAction_1.GuessJokerRoundStartTipAction(1)), ModelManager_1.ModelManager.GuessJokerGamePlayModel.ShouldPlaySkillEffect(this.wmo) && (e.push(new GuessJokerCallbackAction_1.GuessJokerCallbackAction(() =>

@@ -28,11 +28,11 @@ class SequenceQteGroup extends SequenceQteHandleBase_1.SequenceQteHandleBase
         this.Hfm = new Map;
         this.$fm = e =>
         {
-            this.kcv(e, !0)
+            this.hpv(e, !0)
         };
         this.Qfm = e =>
         {
-            this.kcv(e, !1)
+            this.hpv(e, !1)
         };
         this.Context.ContextMap && this.Context.ContextMap.forEach(e =>
         {
@@ -68,7 +68,7 @@ class SequenceQteGroup extends SequenceQteHandleBase_1.SequenceQteHandleBase
         if (e)
             for (const t of e) this.jfm.set(t.SubQteId, t)
     }
-    kcv(e, t)
+    hpv(e, t)
     {
         e && (e = this.jfm.get(e.QteId)) && (e = e.SpineInfo) && this.PlayResultSpine(t, e)
     }

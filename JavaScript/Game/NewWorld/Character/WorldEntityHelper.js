@@ -562,7 +562,6 @@ class WorldEntityHelper
             if (!e.AddComponent(ExecutionComponent_1.ExecutionComponent)) return !1
         } while (0);
         if (!e.AddComponent(MonsterWeaknessComponent_1.MonsterWeaknessComponent)) return !1;
-        if (CreateEntityData_1.CreateEntityData.IsRobot(e) && !e.AddComponent(PawnHeadInfoComponent_1.PawnHeadInfoComponent)) return !1;
         if (CreateEntityData_1.CreateEntityData.IsFollowShooter(e) && !e.AddComponent(FollowShooterComponent_1.FollowShooterComponent)) return !1;
         if (!e.AddComponent(PawnInfoManageComponent_1.PawnInfoManageComponent)) return !1;
         if (!e.AddComponent(PawnHeadInfoComponent_1.PawnHeadInfoComponent)) return !1;
@@ -571,7 +570,14 @@ class WorldEntityHelper
         if (!e.AddComponent(CharacterAttachComponent_1.CharacterAttachComponent)) return !1;
         if (!e.AddComponent(CharacterMorphComponent_1.CharacterMorphComponent)) return !1;
         if (!e.AddComponent(CharacterHoldingHandsComponent_1.CharacterHoldingHandsComponent)) return !1;
+        if (!e.AddComponent(NpcSitOnChairComponent_1.NpcSitOnChairComponent)) return !1;
         if (CreateEntityData_1.CreateEntityData.IsMonsterInAiGroup(e) && !e.AddComponent(BaseCrowdAiComponent_1.BaseCrowdAiComponent)) return !1;
+        if (CreateEntityData_1.CreateEntityData.IsMonsterSpecialInteract(e, "SwordRiding"))
+        {
+            if (!e.AddComponent(CharacterRailSlideComponent_1.CharacterRailSlideComponent)) return !1;
+            if (!e.AddComponent(CharacterLinkedAnimInstComponent_1.CharacterLinkedAnimInstComponent)) return !1
+        }
+        if (CreateEntityData_1.CreateEntityData.IsMonsterSpecialInteract(e, "GazePerform") && !e.AddComponent(CharacterCustomActionComponent_1.CharacterCustomActionComponent)) return !1;
         if (CreateEntityData_1.CreateEntityData.IsMonsterSpecialInteract(e, "Hook"))
         {
             if (!e.AddComponent(BaseExploreComponent_1.BaseExploreComponent)) return !1;
@@ -871,7 +877,7 @@ class WorldEntityHelper
         for (const i of o)
         {
             var t = n[i];
-            if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "初始化Custom Entity找不到对应的prefab配置", ["creatureDataId", e.CreatureDataId], ["pbDataId", e.PbDataId], ["componentType", i]), !1;
+            if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 32, "初始化Custom Entity找不到对应的prefab配置", ["creatureDataId", e.CreatureDataId], ["pbDataId", e.PbDataId], ["componentType", i]), !1;
             if (!t.Disabled) switch (i)
             {
                 case "RangeComponent":
@@ -981,7 +987,7 @@ class WorldEntityHelper
             }
             else if ((0, IComponent_1.getComponent)(o.ComponentsData, "DestructibleItem") && !n.AddComponent(InteractionTipsComponent_1.InteractionTipsComponent)) return !1
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 36, "SceneItemEntity.AddInteractComponents 旧版交互已经废除");
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Interaction", 37, "SceneItemEntity.AddInteractComponents 旧版交互已经废除");
         if (!n.AddComponent(PawnPerceptionComponent_1.PawnPerceptionComponent)) return !1;
         if (!n.AddComponent(InteractItemComponent_1.InteractItemComponent)) return !1;
         var e = CreateEntityData_1.CreateEntityData.GetBaseInfo(n);
@@ -1035,6 +1041,7 @@ class WorldEntityHelper
                 if (e.AddComponent(GongduolaSplineMoveComponent_1.GongduolaSplineMoveComponent) && (e.AddComponent(FishingBoatPerformComponent_1.FishingBoatPerformComponent) && e.AddComponent(FishingBoatInputComponent_1.FishingBoatInputComponent) && e.AddComponent(GongduolaAudioComponent_1.GongduolaAudioComponent) && e.AddComponent(CharacterAttributeComponent_1.CharacterAttributeComponent) && e.AddComponent(CharacterSkillCdComponent_1.CharacterSkillCdComponent) && e.AddComponent(CharacterBuffComponent_1.CharacterBuffComponent) && e.AddComponent(CharacterGameplayCueComponent_1.CharacterGameplayCueComponent) && e.AddComponent(VehicleSkillComponent_1.VehicleSkillComponent) && e.AddComponent(CharacterTriggerComponent_1.CharacterTriggerComponent) && e.AddComponent(CharacterPassiveSkillComponent_1.CharacterPassiveSkillComponent) && e.AddComponent(CharacterSkillTriggerComponent_1.CharacterSkillTriggerComponent) && e.AddComponent(CharacterTimeScaleComponent_1.CharacterTimeScaleComponent) && e.AddComponent(VehicleHitComponent_1.VehicleHitComponent) && e.AddComponent(BaseDamageComponent_1.BaseDamageComponent) && e.AddComponent(VehicleMontageComponent_1.VehicleMontageComponent) && e.AddComponent(FishingBoatDeathComponent_1.FishingBoatDeathComponent) && e.AddComponent(RolePreloadComponent_1.RolePreloadComponent) && e.AddComponent(VehicleMoveComponent_1.VehicleMoveComponent) && e.AddComponent(VehicleGravityComponent_1.VehicleGravityComponent))) break;
                 return !1;
             case "NpcVehicle":
+            case "WoodenOxenAndFlowingHorses":
                 return !1;
             case "Motorcycle":
                 if (e.AddComponent(BaseDamageComponent_1.BaseDamageComponent) && (e.AddComponent(MotorcycleWindFieldComponent_1.MotorcycleWindFieldComponent) && e.AddComponent(MotorcylceConfigComponent_1.MotorcycleConfigComponent) && e.AddComponent(MotorcycleSplineMoveComponent_1.MotorcycleSplineMoveComponent) && e.AddComponent(MotorcycleInputComponent_1.MotorcycleInputComponent) && e.AddComponent(MotorcyclePerformComponent_1.MotorcyclePerformComponent) && e.AddComponent(MotorcycleAudioComponent_1.MotorcycleAudioComponent) && e.AddComponent(MotorcycleMoveComponent_1.MotorcycleMoveComponent) && e.AddComponent(VehicleGravityComponent_1.VehicleGravityComponent) && e.AddComponent(MotorcycleWaterComponent_1.MotorcycleWaterComponent) && e.AddComponent(MotorcycleAttributeComponent_1.MotorcycleAttributeComponent) && e.AddComponent(VehicleLockOnComponent_1.VehicleLockOnComponent) && e.AddComponent(CharacterSkillCdComponent_1.CharacterSkillCdComponent) && e.AddComponent(MotorcycleTimeScaleComponent_1.MotorcycleTimeScaleComponent) && e.AddComponent(VehicleFrozenComponent_1.VehicleFrozenComponent) && e.AddComponent(VehicleBuffComponent_1.VehicleBuffComponent) && e.AddComponent(RolePreloadComponent_1.RolePreloadComponent) && e.AddComponent(VehicleSkillComponent_1.VehicleSkillComponent) && e.AddComponent(MotorcycleExploreComponent_1.MotorcycleExploreComponent) && e.AddComponent(MotorcycleFreezeWaterComponent_1.MotorcycleFreezeWaterComponent) && e.AddComponent(VehicleCatapultComponent_1.VehicleCatapultComponent) && e.AddComponent(VehicleActionComponent_1.VehicleActionComponent) && e.AddComponent(CharacterGameplayCueComponent_1.CharacterGameplayCueComponent) && e.AddComponent(MotorcycleUiComponent_1.MotorcycleUiComponent) && e.AddComponent(MotorcycleStrengthComponent_1.MotorcycleStrengthComponent) && e.AddComponent(VehicleMontageComponent_1.VehicleMontageComponent) && e.AddComponent(BaseCrowdAiComponent_1.BaseCrowdAiComponent) && e.AddComponent(MotorcycleRoadwayComponent_1.MotorcycleRoadWayComponent))) break;
@@ -1075,14 +1082,14 @@ class WorldEntityHelper
                     for (const l of t)
                     {
                         var C = r[l];
-                        if (!C) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 31, "初始化Entity找不到对应的prefab配置", ["entityType", m], ["creatureDataId", n.CreatureDataId], ["pbDataId", n.PbDataId], ["componentType", l]), !1;
+                        if (!C) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 32, "初始化Entity找不到对应的prefab配置", ["entityType", m], ["creatureDataId", n.CreatureDataId], ["pbDataId", n.PbDataId], ["componentType", l]), !1;
                         if (!C.Disabled)
                         {
                             var a = e.get(l);
                             if (a)
                             {
                                 var i = o?.get(l);
-                                if (i && i.length !== a.length) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 79, "组件和条件配置数量不一致", ["ctorArrayLength", a.length], ["conditionFuncArrayLength", i.length], ["componentType", l]), !1;
+                                if (i && i.length !== a.length) return Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 80, "组件和条件配置数量不一致", ["ctorArrayLength", a.length], ["conditionFuncArrayLength", i.length], ["componentType", l]), !1;
                                 for (let e = 0; e < a.length; e++)
                                 {
                                     var p = a[e];
@@ -1144,7 +1151,7 @@ class WorldEntityHelper
 e =>
             {
                 var n = e.PbEntityInitData?.ComponentsData;
-                return !!n && !(!(n = (0, IComponent_1.getComponent)(n, "TriggerComponent")) || !n.ClientPrePerformance && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 79, "TriggerComponent配置ClientPrePerformance为false时不添加ClientTriggerComponent", ["creatureDataId", e.CreatureDataId], ["pbDataId", e.PbDataId]), 1))
+                return !!n && !(!(n = (0, IComponent_1.getComponent)(n, "TriggerComponent")) || !n.ClientPrePerformance && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 80, "TriggerComponent配置ClientPrePerformance为false时不添加ClientTriggerComponent", ["creatureDataId", e.CreatureDataId], ["pbDataId", e.PbDataId]), 1))
             }])
     }
     static kor()

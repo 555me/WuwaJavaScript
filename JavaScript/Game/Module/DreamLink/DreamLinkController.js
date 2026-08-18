@@ -38,12 +38,12 @@ class DreamLinkController extends ActivityControllerBase_1.ActivityControllerBas
         this.ZZa = e =>
         {
             var r = DreamLinkController.GetCurrentActivityData();
-            r && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 37, "[DreamLink] Update"), r.UpdateData(e))
+            r && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 38, "[DreamLink] Update"), r.UpdateData(e))
         };
         this.ecl = e =>
         {
             var r = DreamLinkController.GetCurrentActivityData();
-            r && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 37, "[DreamLink] LimitTimeUpdate"), r.RefreshAllLimitTimeReward(e.hM_), r.RefreshLimitRewardPerformance())
+            r && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 38, "[DreamLink] LimitTimeUpdate"), r.RefreshAllLimitTimeReward(e.hM_), r.RefreshLimitRewardPerformance())
         };
         this.V0l = e =>
         {
@@ -100,11 +100,11 @@ class DreamLinkController extends ActivityControllerBase_1.ActivityControllerBas
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(26119; this.ZZa), Net_1.Net.Register(17499; this.ecl), Net_1.Net.Register(23314; this.V0l), Net_1.Net.Register(20245; this.OEl)
+        Net_1.Net.Register(19601; this.ZZa), Net_1.Net.Register(26684; this.ecl), Net_1.Net.Register(18189; this.V0l), Net_1.Net.Register(27767; this.OEl)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(26119), Net_1.Net.UnRegister(17499), Net_1.Net.UnRegister(23314), Net_1.Net.UnRegister(20245)
+        Net_1.Net.UnRegister(19601), Net_1.Net.UnRegister(26684), Net_1.Net.UnRegister(18189), Net_1.Net.UnRegister(27767)
     }
     GetActivityMapMarkState(e)
     {
@@ -115,35 +115,35 @@ class DreamLinkController extends ActivityControllerBase_1.ActivityControllerBas
     {
         var e = new Protocol_1.Aki.Protocol.yg_;
         e.e5n = r;
-        e.w6n = DreamLinkController.GetCurrentActivityData().Id, Net_1.Net.Call(22895, e; e =>
+        e.w6n = DreamLinkController.GetCurrentActivityData().Id, Net_1.Net.Call(27006, e; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22895) : DreamLinkController.GetCurrentActivityData().DungeonProgressRecord = r
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27006) : DreamLinkController.GetCurrentActivityData().DungeonProgressRecord = r
         })
     }
     static RoguelikeRoleInstStartRequest(e)
     {
         var r, t;
-        RoleController_1.RoleController.IsInRoleTrial() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleDungeonsLimit") : ModelManager_1.ModelManager.SceneTeamModel.IsPhantomTeam ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("PhantomFormationEnterInstanceTip") : (r = DreamLinkController.GetCurrentActivityData()) && ((t = new Protocol_1.Aki.Protocol.xf_).c5n = e; t.w6n = r.Id, Net_1.Net.Call(22538, t; e =>
+        RoleController_1.RoleController.IsInRoleTrial() ? ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("TrialRoleDungeonsLimit") : ModelManager_1.ModelManager.SceneTeamModel.IsPhantomTeam ? ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("PhantomFormationEnterInstanceTip") : (r = DreamLinkController.GetCurrentActivityData()) && ((t = new Protocol_1.Aki.Protocol.xf_).c5n = e; t.w6n = r.Id, Net_1.Net.Call(26578, t; e =>
         {
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22538) : Log_1.Log.CheckError() && Log_1.Log.Error("DreamLink", 34, "RoleInstStartRequest response is undefined")
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26578) : Log_1.Log.CheckError() && Log_1.Log.Error("DreamLink", 35, "RoleInstStartRequest response is undefined")
         }))
     }
     static RunTaskRewardRequest(r)
     {
         const t = DreamLinkController.GetCurrentActivityData();
         var e;
-        t && ((e = new Protocol_1.Aki.Protocol.uC_).c5n = r; e.w6n = t.Id, Net_1.Net.Call(18625, e; e =>
+        t && ((e = new Protocol_1.Aki.Protocol.uC_).c5n = r; e.w6n = t.Id, Net_1.Net.Call(15620, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18625) : (t.SetRunTaskDone(r), t.RefreshRewardPerformance()))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15620) : (t.SetRunTaskDone(r), t.RefreshRewardPerformance()))
         }))
     }
     static MultiEnergyRewardRequest(r)
     {
         const t = DreamLinkController.GetCurrentActivityData();
         var e;
-        t && ((e = new Protocol_1.Aki.Protocol.l8u).c5n = r; e.w6n = t.Id, Net_1.Net.Call(15422, e; e =>
+        t && ((e = new Protocol_1.Aki.Protocol.l8u).c5n = r; e.w6n = t.Id, Net_1.Net.Call(26440, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 15422) : (r.forEach(e =>
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26440) : (r.forEach(e =>
             {
                 t.RefreshEnergyRewardData(e, 2)
             }), t.RefreshRewardPerformance()))
@@ -153,18 +153,18 @@ class DreamLinkController extends ActivityControllerBase_1.ActivityControllerBas
     {
         const t = DreamLinkController.GetCurrentActivityData();
         var e;
-        t && ((e = new Protocol_1.Aki.Protocol.cg_).c5n = r, Net_1.Net.Call(29871, e; e =>
+        t && ((e = new Protocol_1.Aki.Protocol.cg_).c5n = r, Net_1.Net.Call(24861, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29871) : (t.RefreshLimitTimeRewardData(r, 2), t.RefreshLimitRewardPerformance()))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24861) : (t.RefreshLimitTimeRewardData(r, 2), t.RefreshLimitRewardPerformance()))
         }))
     }
     static BossRewardRequest(r)
     {
         const t = DreamLinkController.GetCurrentActivityData();
         var e;
-        t && ((e = new Protocol_1.Aki.Protocol._C_).c5n = r; e.w6n = t.Id, Net_1.Net.Call(24540, e; e =>
+        t && ((e = new Protocol_1.Aki.Protocol._C_).c5n = r; e.w6n = t.Id, Net_1.Net.Call(29348, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24540) : (t.RefreshBossRewardData(r, 2), t.RefreshRewardPerformance()))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ErrorCodeController_1.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 29348) : (t.RefreshBossRewardData(r, 2), t.RefreshRewardPerformance()))
         }))
     }
     OnShowActivityFirstUnlockView(e)

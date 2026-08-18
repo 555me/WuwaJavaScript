@@ -157,11 +157,11 @@ let SceneItemTrackGuideComponent = SceneItemTrackGuideComponent_1 = class SceneI
     {
         var t, i;
         return this.Hte = this.Entity.GetComponent(219);
-        this.Hte ? (i = (t = this.Hte.CreatureData).GetBaseInfo()) ? (this.w0n = i.OnlineInteractType ?? 2; 1 === this.w0n && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneGameplay", 29, "[PawnAdsorbComponent.OnStart] 不支持的联机类型配置", ["CreatureGenID:";
+        this.Hte ? (i = (t = this.Hte.CreatureData).GetBaseInfo()) ? (this.w0n = i.OnlineInteractType ?? 2; 1 === this.w0n && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneGameplay", 30, "[PawnAdsorbComponent.OnStart] 不支持的联机类型配置", ["CreatureGenID:";
 t.GetOwnerId()], ["PbDataId:";
-t.GetPbDataId()]); this.w0n = 0); this.oEn = this.Entity.GetComponent(119); this.Oln = this.Entity.GetComponent(145); this.Nln = this.Entity.GetComponent(173); this.Gce = this.Entity.GetComponent(143), ModelManager_1.ModelManager.GameModeModel.IsMulti && !LevelGamePlayController_1.LevelGamePlayController.MultiplayerLimitTypeCheck(this.w0n, !1) ? this.Rne = this.Disable("[SceneItemTrackGuideComponent.OnStart] 联机停止交互") : this.HC(), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[PawnAdsorbComponent.OnStart] SceneItemPatrolComponent初始化失败 Config Invalid", ["CreatureGenID:";
+t.GetPbDataId()]); this.w0n = 0); this.oEn = this.Entity.GetComponent(119); this.Oln = this.Entity.GetComponent(145); this.Nln = this.Entity.GetComponent(173); this.Gce = this.Entity.GetComponent(143), ModelManager_1.ModelManager.GameModeModel.IsMulti && !LevelGamePlayController_1.LevelGamePlayController.MultiplayerLimitTypeCheck(this.w0n, !1) ? this.Rne = this.Disable("[SceneItemTrackGuideComponent.OnStart] 联机停止交互") : this.HC(), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 30, "[PawnAdsorbComponent.OnStart] SceneItemPatrolComponent初始化失败 Config Invalid", ["CreatureGenID:";
 t.GetOwnerId()], ["PbDataId:";
-t.GetPbDataId()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 29, "[SceneItemTrackGuideComponent] SceneItemPatrolComponent初始化失败 Actor Component Undefined"), !1)
+t.GetPbDataId()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 30, "[SceneItemTrackGuideComponent] SceneItemPatrolComponent初始化失败 Actor Component Undefined"), !1)
     }
     OnActivate()
     {
@@ -194,7 +194,7 @@ t.GetPbDataId()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneGamepl
     UEn(t)
     {
         var i, e;
-        this.lEn?.IsValid() && this.cPl && !this.Hte?.CreatureData.GetRemoveState() && (this.pEn && this.AEn() ? this.RAl && (this.RAl = !1; this.Nln?.SetEnableMovementSync(!1, "SceneItemTrackGuideComponent UpdateSplineMovement MoveStop"); this.oEn.ApplyNiagaraParameters("IsMoving", 0); this.Gce?.StopMove()) : (e = this.lEn; i = this.IAl; e = e.GetDistanceAlongSplineAtSplinePoint(i); this.Gce?.IsMoving && (this.cEn = this.Gce.GetDistanceAloneSpline()); this.RAl || (this.RAl = !0; this.oEn.ApplyNiagaraParameters("IsMoving", 1); this.Nsn) || (this.Nsn = !0; this.PEn()); this.Entity.ChangeTickInterval(0); this.Gce?.IsMoving || (this.cPl.StartDis = this.cEn; this.cPl.EndDis = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 39, "[SceneItemTrackGuideComponent.UpdateSplineMovement] StartSplineMove", ["EntityId";
+        this.lEn?.IsValid() && this.cPl && !this.Hte?.CreatureData.GetRemoveState() && (this.pEn && this.AEn() ? this.RAl && (this.RAl = !1; this.Nln?.SetEnableMovementSync(!1, "SceneItemTrackGuideComponent UpdateSplineMovement MoveStop"); this.oEn.ApplyNiagaraParameters("IsMoving", 0); this.Gce?.StopMove()) : (e = this.lEn; i = this.IAl; e = e.GetDistanceAlongSplineAtSplinePoint(i); this.Gce?.IsMoving && (this.cEn = this.Gce.GetDistanceAloneSpline()); this.RAl || (this.RAl = !0; this.oEn.ApplyNiagaraParameters("IsMoving", 1); this.Nsn) || (this.Nsn = !0; this.PEn()); this.Entity.ChangeTickInterval(0); this.Gce?.IsMoving || (this.cPl.StartDis = this.cEn; this.cPl.EndDis = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 40, "[SceneItemTrackGuideComponent.UpdateSplineMovement] StartSplineMove", ["EntityId";
 this.Entity.Id], ["SplineMoveParam";
 this.cPl]); this.Gce?.StartSplineMoveAtConstantTimeImplement(this.cPl; this.UAl)); 1 === this.rEn && this.oEn && this.IAl === this.dEn - 1 && (i = (this.fgn - this.cEn) * this.CEn; e = MathUtils_1.MathUtils.Lerp(COMPRESS_RADIUS, NORMAL_RADIUS, i); this.oEn.ApplyNiagaraParameters("Radius", e); this.oEn.ApplyNiagaraParameters("IsMoving", 1))))
     }

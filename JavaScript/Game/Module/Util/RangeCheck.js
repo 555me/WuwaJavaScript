@@ -69,7 +69,7 @@ class SRangeContainer
                     return e
                 }
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Controller", 72, `[RangeCheck] MakeRange 但是 entityPbId:${e}, 没有RangeComponent`)
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Controller", 73, `[RangeCheck] MakeRange 但是 entityPbId:${e}, 没有RangeComponent`)
         }
         return !1
     }
@@ -162,11 +162,11 @@ class SVolumeRange
     }
     CheckPositionReached(e)
     {
-        if (!this.VolumeKey) return Log_1.Log.CheckError() && Log_1.Log.Error("Controller", 72, `[RangeCheck] CheckReachedPosition Volume 但是 entityPbId:${this.UqC} 没有配置VolumeKey`), !1;
+        if (!this.VolumeKey) return Log_1.Log.CheckError() && Log_1.Log.Error("Controller", 73, `[RangeCheck] CheckReachedPosition Volume 但是 entityPbId:${this.UqC} 没有配置VolumeKey`), !1;
         var t = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroTriggerVolumeManager.StaticClass());
-        if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("Controller", 72, "[RangeCheck] CheckReachedPosition Volume 但是KuroTriggerVolumeManager无效"), !1;
+        if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("Controller", 73, "[RangeCheck] CheckReachedPosition Volume 但是KuroTriggerVolumeManager无效"), !1;
         t = t.GetKuroTriggerVolume(FNameUtil_1.FNameUtil.GetDynamicFName(this.VolumeKey));
-        if (!t) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Controller", 72, `[RangeCheck] CheckReachedPosition Volume 但是${this.UqC}:${this.VolumeKey}不存在`), !1;
+        if (!t) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Controller", 73, `[RangeCheck] CheckReachedPosition Volume 但是${this.UqC}:${this.VolumeKey}不存在`), !1;
         e = ActorSystem_1.ActorSystem.Get(UE.TriggerSphere.StaticClass(), new UE.TransformDouble(e.ToUeVector()));
         if (!e) return !1;
         let r = !1;
@@ -205,7 +205,7 @@ class RangeCheck
     {
         var t = new SRangeContainer;
         return t.MakeRange(e);
-        this.RangeMap.set(e, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Controller", 45, "EntityRange创建成功", ["entityId", e]), !0
+        this.RangeMap.set(e, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Controller", 46, "EntityRange创建成功", ["entityId", e]), !0
     }
     MapCheckReached()
     {

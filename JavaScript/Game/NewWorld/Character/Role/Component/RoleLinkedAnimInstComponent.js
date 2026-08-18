@@ -48,7 +48,7 @@ this.AnimComp?.Actor?.GetName() ?? "None"]), "" !== i && (this.gLm = n, Resource
                     {
                         var t;
                         e ? 0 === this.CurrentActivate && this.gLm === n && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 6, "LinkedAnim", ["Class", e?.GetName()], ["Actor";
-this.AnimComp?.Actor?.GetName() ?? "None"]); this.Hpg = e; this.fLm = n; t = this.AnimComp?.Actor?.Mesh) && (t.LinkAnimGraphByTag(CharacterNameDefines_1.CharacterNameDefines.ABP_GAMEPLAY, e), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGameplayAnimInstChanged; t.GetLinkedAnimGraphInstanceByTag(CharacterNameDefines_1.CharacterNameDefines.ABP_GAMEPLAY))) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 57, "Invalid LinkedAnim", ["path", i], ["Actor";
+this.AnimComp?.Actor?.GetName() ?? "None"]); this.Hpg = e; this.fLm = n; t = this.AnimComp?.Actor?.Mesh) && (t.LinkAnimGraphByTag(CharacterNameDefines_1.CharacterNameDefines.ABP_GAMEPLAY, e), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnRoleGameplayAnimInstChanged; t.GetLinkedAnimGraphInstanceByTag(CharacterNameDefines_1.CharacterNameDefines.ABP_GAMEPLAY))) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "Invalid LinkedAnim", ["path", i], ["Actor";
 this.AnimComp?.Actor?.GetName() ?? "None"])
                     }))
                 }

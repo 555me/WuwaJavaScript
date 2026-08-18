@@ -26,7 +26,7 @@ SNOW_SP_L = "/Game/Aki/Effect/DataAsset/Niagara/Common/Snow/DA_Fx_Sl3_Moto_Snow_
 SNOW_SP_R = "/Game/Aki/Effect/DataAsset/Niagara/Common/Snow/DA_Fx_Sl3_Moto_Snow_SP_R.DA_Fx_Sl3_Moto_Snow_SP_R";
 SNOW_ST = "/Game/Aki/Effect/DataAsset/Niagara/Common/Snow/DA_Fx_Sl3_Moto_Snow_ST.DA_Fx_Sl3_Moto_Snow_ST";
 MOTOR_LIGHT_RAIL = "/Game/Aki/Effect/EffectGroup/BigWorld/3_3AnYuan/DA_Fx_Group_Sl2_AY_Glg_MT.DA_Fx_Group_Sl2_AY_Glg_MT";
-MOTOR_XU_ZHI_CUBE = "/Game/Aki/Effect/EffectGroup/BigWorld/3_3AnYuan/DA_Fx_SI2_Group_AY_3_3_Motuo_Trail.DA_Fx_SI2_Group_AY_3_3_Motuo_Trail";
+MOTOR_XU_ZHI_CUBE = "/Game/Aki/Effect/EffectGroup/BigWorld/3_3AnYuan/DA_Fx_Group_Sl2_AY_3_3_Motuo_Trail.DA_Fx_Group_Sl2_AY_3_3_Motuo_Trail";
 MOTOR_EFFECT_SPEED_CLAMP = 100;
 class SceneCharacterVehicleEffect
 {
@@ -49,17 +49,17 @@ class SceneCharacterVehicleEffect
     }
     Start(t)
     {
-        t && (this.Owner = t; this.IsReady = !0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("RenderEffect", 83, "VehicleEffect Start", ["Owner";
+        t && (this.Owner = t; this.IsReady = !0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("RenderEffect", 84, "VehicleEffect Start", ["Owner";
 t.GetName()])
     }
     Enable()
     {
-        this.IsReady && (this.IsEnabled = !0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("RenderEffect", 83, "WaterEffect Enabled", ["Owner";
+        this.IsReady && (this.IsEnabled = !0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("RenderEffect", 84, "WaterEffect Enabled", ["Owner";
 this.Owner.GetName()])
     }
     Disable()
     {
-        this.IsEnabled && (EffectSystem_1.EffectSystem.IsValid(this.MotorAttachHandle) && (EffectSystem_1.EffectSystem.StopEffectById(this.MotorAttachHandle, "[SceneCharacterWaterEffect.Disable]", !0); this.MotorAttachHandle = 0), EffectSystem_1.EffectSystem.IsValid(this.MotorScreenHandle) && (EffectSystem_1.EffectSystem.StopEffectById(this.MotorScreenHandle, "[SceneCharacterWaterEffect.Disable]", !0); this.MotorScreenHandle = 0); this.MotorAttachHandlePath = ""; this.MotorScreenHandlePath = ""; this.IsEnabled = !1, Log_1.Log.CheckInfo()) && Log_1.Log.Info("RenderEffect", 83, "WaterEffect Disabled", ["Owner";
+        this.IsEnabled && (EffectSystem_1.EffectSystem.IsValid(this.MotorAttachHandle) && (EffectSystem_1.EffectSystem.StopEffectById(this.MotorAttachHandle, "[SceneCharacterWaterEffect.Disable]", !0); this.MotorAttachHandle = 0), EffectSystem_1.EffectSystem.IsValid(this.MotorScreenHandle) && (EffectSystem_1.EffectSystem.StopEffectById(this.MotorScreenHandle, "[SceneCharacterWaterEffect.Disable]", !0); this.MotorScreenHandle = 0); this.MotorAttachHandlePath = ""; this.MotorScreenHandlePath = ""; this.IsEnabled = !1, Log_1.Log.CheckInfo()) && Log_1.Log.Info("RenderEffect", 84, "WaterEffect Disabled", ["Owner";
 this.Owner.GetName()])
     }
     Tick()
@@ -76,7 +76,7 @@ this.Owner.GetName()])
     }
     OnFallInWater(t, e)
     {
-        this.IsEnabled && (Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 83, "VehicleEffect Spawn Fall In Water", ["Owner";
+        this.IsEnabled && (Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 84, "VehicleEffect Spawn Fall In Water", ["Owner";
 this.Owner.GetName()], ["vel";
 this.CacheMaxSpeed]); this.SpawnFallEffect(t, e))
     }

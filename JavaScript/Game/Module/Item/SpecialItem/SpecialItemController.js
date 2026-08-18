@@ -44,7 +44,7 @@ class SpecialItemController extends UiControllerBase_1.UiControllerBase
     {
         if (0 !== this.zoC.length)
         {
-            4 < this.zoC.length && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Item", 39, "RefreshSpecialItemAllowReqUse单Tick派发次数过多，可能存在性能问题", ["Count";
+            4 < this.zoC.length && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Item", 40, "RefreshSpecialItemAllowReqUse单Tick派发次数过多，可能存在性能问题", ["Count";
 this.zoC.length], ["List";
 this.zoC]);
             var e, t;
@@ -115,10 +115,10 @@ this.zoC]);
     static EquipSpecialItem(t; r = !0; l = !0; o = 0)
     {
         var e;
-        return !(!ModelManager_1.ModelManager.RouletteModel.IsExploreRouletteOpen() || ((e = ConfigManager_1.ConfigManager.SpecialItemConfig.GetConfig(t)) ? 0 !== e.SpecialItemType ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Item", 37, "特殊道具配置类型无法装备", ["Id", t], ["SpecialItemType", e.SpecialItemType]), 1) : ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(t) <= 0 ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Item", 37, "背包中没有对应特殊道具,无法切换", ["Id", t]), 1) : (ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance() && RouletteController_1.RouletteController.TrySetExtraItemIdForReplace(t) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Item", 27, "[EquipSpecialItem] 替换模式下仅修改本地替换Id", ["ConfigId", t]), RouletteController_1.RouletteController.RefreshExploreSkillButton()) : ModelManager_1.ModelManager.SpecialItemModel.GetEquipSpecialItemId() !== t ? RouletteController_1.RouletteController.SaveExploreRouletteExtraItemId(t; e =>
+        return !(!ModelManager_1.ModelManager.RouletteModel.IsExploreRouletteOpen() || ((e = ConfigManager_1.ConfigManager.SpecialItemConfig.GetConfig(t)) ? 0 !== e.SpecialItemType ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Item", 38, "特殊道具配置类型无法装备", ["Id", t], ["SpecialItemType", e.SpecialItemType]), 1) : ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(t) <= 0 ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Item", 38, "背包中没有对应特殊道具,无法切换", ["Id", t]), 1) : (ModelManager_1.ModelManager.RecallQuestModel.IsInRecallInstance() && RouletteController_1.RouletteController.TrySetExtraItemIdForReplace(t) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Item", 28, "[EquipSpecialItem] 替换模式下仅修改本地替换Id", ["ConfigId", t]), RouletteController_1.RouletteController.RefreshExploreSkillButton()) : ModelManager_1.ModelManager.SpecialItemModel.GetEquipSpecialItemId() !== t ? RouletteController_1.RouletteController.SaveExploreRouletteExtraItemId(t; e =>
         {
             e && (r && RouletteController_1.RouletteController.EquipItemSetRequest(t, void 0, o), l) && ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("ItemEquiped")
-        }) : r && RouletteController_1.RouletteController.EquipItemSetRequest(t, void 0, o), 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Item", 37, "特殊道具不存在,请检查是否配置t.特殊道具", ["Id", t]), 1)))
+        }) : r && RouletteController_1.RouletteController.EquipItemSetRequest(t, void 0, o), 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Item", 38, "特殊道具不存在,请检查是否配置t.特殊道具", ["Id", t]), 1)))
     }
     static UnEquipSpecialItem(e)
     {
@@ -167,7 +167,7 @@ SpecialItemController.JCi = e =>
 SpecialItemController.YCi = (e, t) =>
 {
     var r;
-    SpecialItemController.IsSpecialItem(e) ? SpecialItemDefine_1.specialItemIdSet.has(e) && (r = e, (r = ModelManager_1.ModelManager.SpecialItemModel.GetSpecialItemLogic(r)).CheckUseCondition()) && r.OnUse() : Log_1.Log.CheckError() && Log_1.Log.Error("Item", 37, "特殊道具不存在,请检查是否配置t.特殊道具", ["Id", e])
+    SpecialItemController.IsSpecialItem(e) ? SpecialItemDefine_1.specialItemIdSet.has(e) && (r = e, (r = ModelManager_1.ModelManager.SpecialItemModel.GetSpecialItemLogic(r)).CheckUseCondition()) && r.OnUse() : Log_1.Log.CheckError() && Log_1.Log.Error("Item", 38, "特殊道具不存在,请检查是否配置t.特殊道具", ["Id", e])
 };
 SpecialItemController.zCi = (e; t = !0) =>
 {

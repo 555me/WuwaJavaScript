@@ -42,7 +42,7 @@ class ShipTowerMonsterDescView extends UiViewBase_1.UiViewBase
     }
     Es_()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 69, "", ["DataParam";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 70, "", ["DataParam";
 this.OpenParam])
     }
     async OnBeforeStartAsync()

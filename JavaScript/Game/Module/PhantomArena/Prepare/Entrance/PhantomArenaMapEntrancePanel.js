@@ -53,7 +53,7 @@ class PhantomArenaMapEntrancePanel extends WorldMapExtraUiPanel_1.WorldMapExtraU
         this.Hsf = e =>
         {
             var t;
-            this.Vsf !== e && (this.Vsf = e; this.TPf?.PlaySequence("Hide"); this.cs1?.ShowPanel(e); this.lqe?.SetUiActive(!1); this.hbi?.SetActive(!1), void 0 === (t = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallenge(e).MarkId) ? Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "找不到challenge对应的MarkId", ["challengeId", e]) : ModelManager_1.ModelManager.WorldMapModel?.GetIsMarkFocal(t, 45) || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapNavigate,
+            this.Vsf !== e && (this.Vsf = e; this.TPf?.PlaySequence("Hide"); this.cs1?.ShowPanel(e); this.lqe?.SetUiActive(!1); this.hbi?.SetActive(!1), void 0 === (t = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallenge(e).MarkId) ? Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 88, "找不到challenge对应的MarkId", ["challengeId", e]) : ModelManager_1.ModelManager.WorldMapModel?.GetIsMarkFocal(t, 45) || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapNavigate,
             {
                 MarkId: t,
                 MarkType: 45,
@@ -77,7 +77,7 @@ class PhantomArenaMapEntrancePanel extends WorldMapExtraUiPanel_1.WorldMapExtraU
         {
             ModelManager_1.ModelManager.PhantomArenaModel?.SaveMapUnlockRedDotById(t, !1);
             var i = ModelManager_1.ModelManager.PhantomArenaModel.GetPermanentDefaultChallengeIdAndMarkId(t);
-            i ? ControllerHolder_1.ControllerHolder.PhantomArenaBattleController.OpenPhantomArenaMapEntrance(i.ChallengeId) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "找不到对应地图的默认挑战数据", ["mapId", t])
+            i ? ControllerHolder_1.ControllerHolder.PhantomArenaBattleController.OpenPhantomArenaMapEntrance(i.ChallengeId) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 88, "找不到对应地图的默认挑战数据", ["mapId", t])
         };
         this.Ewu = (e, t) => e !== t;
         this.$Du = e =>
@@ -121,7 +121,7 @@ class PhantomArenaMapEntrancePanel extends WorldMapExtraUiPanel_1.WorldMapExtraU
             if (this.TSf = 1 === t; this.eaf(); this.TSf ? (this.GetItem(17)?.SetUIActive(!0); this.Gsf?.StopPrevSequence(!1, !0); this.Gsf?.PlaySequence("Show")) : (this.Gsf?.StopPrevSequence(!1, !0); this.Gsf?.PlaySequence("Hide")); 0 === this.Vsf)
             {
                 t = ModelManager_1.ModelManager.PhantomArenaModel.GetPermanentSortedDifficultList(this.YUi);
-                if (!t) return void(Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "difficultList为空"));
+                if (!t) return void(Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 88, "difficultList为空"));
                 let e = -1;
                 for (const i of t)
                     if (e = i, !ModelManager_1.ModelManager.PhantomArenaModel.GetPermanentIsDifficultCompleted(this.YUi, i)) break; -
@@ -223,7 +223,7 @@ this.SIi()])
     {
         this.Osf?.DeselectCurrentGridProxy();
         var e = ModelManager_1.ModelManager.PhantomArenaModel.GetPermanentPhantomArenaActivityData()?.GetDifficultChallengeIdsMap(this.YUi);
-        e ? (this.bSf(), (e = Array.from(e.keys())).sort((e, t) => e - t), await this.Osf?.RefreshByDataAsync(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "difficultChallengeIdsMap为空")
+        e ? (this.bSf(), (e = Array.from(e.keys())).sort((e, t) => e - t), await this.Osf?.RefreshByDataAsync(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 88, "difficultChallengeIdsMap为空")
     }
     async Xsf()
     {
@@ -304,7 +304,7 @@ this.SIi()])
                 -1 !== e && (this.qsf?.SelectGridProxy(e, t); this.qsf?.IsGridDisplaying(e) || this.qsf?.ScrollToGridIndex(e))
             })
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "RefreshNpcList:当前难度对应的ChallengeIdList为空", ["difficult";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 88, "RefreshNpcList:当前难度对应的ChallengeIdList为空", ["difficult";
 this.Fsf])
     }
     K8e()
@@ -329,13 +329,13 @@ this.Fsf])
     OnHandleShowParam(e)
     {
         this.OpenParam = e;
-        this.OpenParam?.ChallengeId ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 87, "PhantomArenaMapEntrancePanel:OnHandleShowParam", ["ChallengeId";
-this.OpenParam.ChallengeId]); this.o71(this.OpenParam.ChallengeId; this.OpenParam.IsNeedSelect ?? !1)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "PhantomArenaMapEntrancePanel:OnHandleShowParam challengeId undefined")
+        this.OpenParam?.ChallengeId ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 88, "PhantomArenaMapEntrancePanel:OnHandleShowParam", ["ChallengeId";
+this.OpenParam.ChallengeId]); this.o71(this.OpenParam.ChallengeId; this.OpenParam.IsNeedSelect ?? !1)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 88, "PhantomArenaMapEntrancePanel:OnHandleShowParam challengeId undefined")
     }
     async o71(e, t)
     {
         var i, a;
-        this.Vsf !== e && ((i = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallenge(e)) ? (t && (this.Nsf = e); a = this.fIg(e); i = i.Difficult; this.YUi !== a ? (this.YUi = a; this.ExtraUiPanelComponent.RefreshDragAndScaleParam(), await this.gIg(); this.Osf?.SelectGridProxyByKey(i, !0)) : this.Fsf !== i ? this.Osf?.SelectGridProxyByKey(i, !0) : (a = (ModelManager_1.ModelManager.PhantomArenaModel.GetPermanentPhantomArenaActivityData()?.GetDifficultChallengeIdsMap(this.YUi))?.get(i)) ? -1 !== (a = a.indexOf(e)) && t && (this.qsf?.SelectGridProxy(a, !0); this.qsf?.IsGridDisplaying(a) || this.qsf?.ScrollToGridIndexWithTween(a)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "SelectChallenge:当前难度对应的ChallengeIdList为空", ["difficult", i])) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "对应ChallengeId的Challenge为空", ["challengeId", e]))
+        this.Vsf !== e && ((i = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallenge(e)) ? (t && (this.Nsf = e); a = this.fIg(e); i = i.Difficult; this.YUi !== a ? (this.YUi = a; this.ExtraUiPanelComponent.RefreshDragAndScaleParam(), await this.gIg(); this.Osf?.SelectGridProxyByKey(i, !0)) : this.Fsf !== i ? this.Osf?.SelectGridProxyByKey(i, !0) : (a = (ModelManager_1.ModelManager.PhantomArenaModel.GetPermanentPhantomArenaActivityData()?.GetDifficultChallengeIdsMap(this.YUi))?.get(i)) ? -1 !== (a = a.indexOf(e)) && t && (this.qsf?.SelectGridProxy(a, !0); this.qsf?.IsGridDisplaying(a) || this.qsf?.ScrollToGridIndexWithTween(a)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 88, "SelectChallenge:当前难度对应的ChallengeIdList为空", ["difficult", i])) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 88, "对应ChallengeId的Challenge为空", ["challengeId", e]))
     }
     OnClickEmpty(e)
     {
@@ -346,7 +346,7 @@ this.OpenParam.ChallengeId]); this.o71(this.OpenParam.ChallengeId; this.OpenPara
         this.ClickMarkItemRet.IsExtraUiLogic = !0;
         var t;
         e = e.MarkId;
-        return e ? (t = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallengeByMarkId(e)) ? this.o71(t.Id, !0) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "对应markId的Challenge为空", ["markId", e]) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "markItem.MarkId为空");
+        return e ? (t = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallengeByMarkId(e)) ? this.o71(t.Id, !0) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 88, "对应markId的Challenge为空", ["markId", e]) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 88, "markItem.MarkId为空");
         this.ClickMarkItemRet
     }
     OnClickMarks(e, t)
@@ -414,7 +414,7 @@ class PhantomArenaMapDropDownItem extends DropDownItemBase_1.DropDownItemBase
     {
         var t, i;
         a = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleMapParamById(e);
-        a ? (a = a?.MapName; t = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentFinishedChallengeCount(e); i = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentAllChallengeCount(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), a, t, i); this.GetItem(2)?.SetUIActive(!1)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "对应mapId的MapParam为空", ["mapId", e])
+        a ? (a = a?.MapName; t = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentFinishedChallengeCount(e); i = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentAllChallengeCount(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), a, t, i); this.GetItem(2)?.SetUIActive(!1)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 88, "对应mapId的MapParam为空", ["mapId", e])
     }
 }
 exports.PhantomArenaMapDropDownItem = PhantomArenaMapDropDownItem;
@@ -428,7 +428,7 @@ class PhantomArenaMapDropDownTitleItem extends TitleItemBase_1.TitleItemBase
     {
         var t, i;
         a = ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleMapParamById(e);
-        a ? (a = a.MapName; t = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentFinishedChallengeCount(e); i = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentAllChallengeCount(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), a, t, i)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "对应mapId的MapParam为空", ["mapId", e])
+        a ? (a = a.MapName; t = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentFinishedChallengeCount(e); i = ModelManager_1.ModelManager.PhantomArenaModel?.GetPermanentAllChallengeCount(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), a, t, i)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 88, "对应mapId的MapParam为空", ["mapId", e])
     }
 }
 exports.PhantomArenaMapDropDownTitleItem = PhantomArenaMapDropDownTitleItem;

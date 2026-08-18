@@ -126,7 +126,7 @@ class BehaviorTreeExpressionComponent
     }
     EnableTrack(e; t = 0; i = !1)
     {
-        this.Yre.IsTrackBoundToParent && !i ? Log_1.Log.CheckInfo() && Log_1.Log.Info("GeneralLogicTree", 74, "当前玩法追踪绑定于父任务，不能独立设置追踪状态", ["当前玩法";
+        this.Yre.IsTrackBoundToParent && !i ? Log_1.Log.CheckInfo() && Log_1.Log.Info("GeneralLogicTree", 75, "当前玩法追踪绑定于父任务，不能独立设置追踪状态", ["当前玩法";
 this.Yre.TreeConfigId]) : (this.yQt?.EnableTrack(e, t); this.TQt?.EnableTrack(e); this.IQt?.EnableTrack(e); this.LQt?.EnableAllEffects(e))
     }
     RefreshMapMark(e)

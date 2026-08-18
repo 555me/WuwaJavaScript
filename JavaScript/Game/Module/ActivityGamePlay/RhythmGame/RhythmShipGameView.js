@@ -58,7 +58,7 @@ class RhythmShipGameView extends UiViewBase_1.UiViewBase
         };
         this.nuC = (e, t) =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 31, `OnRhythmGameNoteResultUpdate: result: ${e}, statistics: ` + t), void 0 !== e && this.t7C?.SetHitResult(e);
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 32, `OnRhythmGameNoteResultUpdate: result: ${e}, statistics: ` + t), void 0 !== e && this.t7C?.SetHitResult(e);
             this.nvC?.SetUIActive(!0), t && (this.nvC?.SetText(t.TotalScore.toString()); this.KHC = t.TotalScore; this.EUC?.SetCombo(t.Combo))
         };
         this.hvC = e =>
@@ -69,11 +69,11 @@ class RhythmShipGameView extends UiViewBase_1.UiViewBase
         {
             var i = e / ModelManager_1.ModelManager.RhythmGameModel.FeverCeiling;
             this.rvC?.SetWidth(DEFAULT_PROGESS_WIDTH * i);
-            this.Ftp = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 31, "OnRhythmGameFeverScoreChanged:", ["newScore", e], ["oldScore", t], ["width", DEFAULT_PROGESS_WIDTH * i])
+            this.Ftp = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 32, "OnRhythmGameFeverScoreChanged:", ["newScore", e], ["oldScore", t], ["width", DEFAULT_PROGESS_WIDTH * i])
         };
         this.PoC = () =>
         {
-            ControllerHolder_1.ControllerHolder.RhythmGameController.PlayerCanInput && (Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 31, "----OnBtnPauseClick----"), UiManager_1.UiManager.OpenView("RhythmShipPauseView"))
+            ControllerHolder_1.ControllerHolder.RhythmGameController.PlayerCanInput && (Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 32, "----OnBtnPauseClick----"), UiManager_1.UiManager.OpenView("RhythmShipPauseView"))
         };
         this.AoC = () =>
         {
@@ -114,7 +114,7 @@ this.PoC]]
     }
     async OnBeforeStartAsync()
     {
-        void 0 === this.OpenParam ? Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 58, "RhythmShipGameView OpenParam is undefined") : (this.dFe = this.OpenParam.RoleId; this.e7C = new RhythmShipCoolDownPanel_1.RhythmShipCoolDownPanel; this.t7C = new RhythmGameHitResultPanel_1.RhythmGameHitResultPanel; this.EUC = new RhythmGameComboPanel_1.RhythmGameComboPanel; this.INd = new RhythmGameRoleInfoPanel_1.RhythmGameRoleInfoPanel, await Promise.all([this.e7C.CreateByActorAsync(this.GetItem(20).GetOwner());
+        void 0 === this.OpenParam ? Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 59, "RhythmShipGameView OpenParam is undefined") : (this.dFe = this.OpenParam.RoleId; this.e7C = new RhythmShipCoolDownPanel_1.RhythmShipCoolDownPanel; this.t7C = new RhythmGameHitResultPanel_1.RhythmGameHitResultPanel; this.EUC = new RhythmGameComboPanel_1.RhythmGameComboPanel; this.INd = new RhythmGameRoleInfoPanel_1.RhythmGameRoleInfoPanel, await Promise.all([this.e7C.CreateByActorAsync(this.GetItem(20).GetOwner());
 this.t7C.CreateByActorAsync(this.GetItem(5).GetOwner());
 this.EUC.CreateByActorAsync(this.GetItem(4).GetOwner());
 this.INd.CreateThenShowByActorAsync(this.GetItem(16).GetOwner(); this.dFe)]); this.GetItem(12)?.SetUIActive(0 < this.OpenParam.AutoJudgeCount); this.o7C(this.OpenParam.AutoJudgeCount); this.JXC())

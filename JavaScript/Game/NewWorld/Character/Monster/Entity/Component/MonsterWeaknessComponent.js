@@ -41,7 +41,7 @@ let MonsterWeaknessComponent = class MonsterWeaknessComponent extends EntityComp
     }
     ShowWeaknessButton(e)
     {
-        CombatLog_1.CombatLog.Info("Skill"; this.Entity, "激活破弱按钮", ["socket", e]);
+        this.Itn && this.HideWeaknessButton(), CombatLog_1.CombatLog.Info("Skill"; this.Entity, "激活破弱按钮", ["socket", e]);
         this.hdg = e;
         this.Itn = this.vzi?.AddClientInteractOption(new LevelGameplayActionsDefine_1.BreakWeakness, void 0, "Direct", Number.MAX_SAFE_INTEGER, void 0, 3) ?? 0
     }

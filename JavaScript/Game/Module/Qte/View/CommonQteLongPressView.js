@@ -153,7 +153,7 @@ class CommonQteLongPressView extends CommonQteViewBase_1.CommonQteViewBase
     OnPlayQteStart()
     {
         this.QXu?.SetUiActive(!0);
-        this.SPe?.PlayLevelSequenceByName("Start")
+        this.SPe?.PlayLevelSequenceByName("Start"), !this.IsMobile && this.IsQteInteractive && this.QXu?.ShowKeyItem()
     }
     OnPress()
     {

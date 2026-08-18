@@ -19,7 +19,7 @@ class GameplayEntityControllerBase extends ExecutableUnitBase_1.ExecutableUnitBa
         this.Entity = t;
         this.GameData = e;
         this.GameMode = i;
-        this.FB0 = void 0
+        this.Sk0 = void 0
     }
     get Id()
     {
@@ -64,7 +64,7 @@ class GameplayEntityControllerBase extends ExecutableUnitBase_1.ExecutableUnitBa
     }
     GetAttachedGridMoveParticipant()
     {
-        return this.FB0 ??=
+        return this.Sk0 ??=
         {
             ParticipantKey: this.Type + ":" + this.Entity.Id,
             CreateWorldMoveTarget: t => this.CreateAttachedGridWorldMoveTarget(t),
@@ -73,7 +73,7 @@ class GameplayEntityControllerBase extends ExecutableUnitBase_1.ExecutableUnitBa
                 this.CommitAttachedGridMove(t)
             }
         };
-        this.FB0
+        this.Sk0
     }
     CreateAttachedGridWorldMoveTarget(t)
     {

@@ -4,21 +4,19 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.VisibleStateUtil = void 0;
-const trueNumber = [-2, -3, -5, -9, -17, -33, -65, -129, -257, -513, -1025, -2049, -4097, -8193, -16385, -32769, -65537, -131073, -262145, -524289];
-falseNumber = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072, 262144, 524288];
 class VisibleStateUtil
 {
-    static SetVisible(e, t; s = 0)
+    static SetVisible(t, e; i = 0)
     {
-        return t ? e & trueNumber[s] : e | falseNumber[s]
+        return e ? t & ~(1 << i) : t | 1 << i
     }
-    static GetVisible(e)
+    static GetVisible(t)
     {
-        return 0 === e
+        return 0 === t
     }
-    static GetVisibleByType(e, t)
+    static GetVisibleByType(t, e)
     {
-        return 0 == (e & falseNumber[t])
+        return 0 == (t & 1 << e)
     }
 }
 exports.VisibleStateUtil = VisibleStateUtil;

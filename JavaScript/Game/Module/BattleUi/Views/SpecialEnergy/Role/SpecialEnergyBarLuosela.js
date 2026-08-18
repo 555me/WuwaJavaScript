@@ -173,7 +173,7 @@ class SpecialEnergyBarLuosela extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
     }
     Owt(e)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "洛瑟菈能量条 状态改变", ["", e]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 97, "洛瑟菈能量条 状态改变", ["", e]);
         this.Uip.forEach(t =>
         {
             t.SetUlt(1 === e)

@@ -27,7 +27,7 @@ class SceneItemUtility
         {
             var e, t;
             r = ModelManager_1.ModelManager.CreatureModel.GetEntity(o);
-            r && (r = r.Entity.GetComponent(95)) && (e = r.Actions) && ((t = ModelManager_1.ModelManager.CreatureModel.GetEntity(i)) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 39, "执行EntityTriggerAction，未找到otherEntity，仍然触发行为"), ControllerHolder_1.ControllerHolder.LevelGeneralController.LevelEventLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 7, "执行EntityTriggerAction，Entity创建完毕", ["CreatureDataId", o], ["otherCreatureDataId", i], ["PlayerId", n.W5n], ["SessionId", n.w5n], ["StartIndex", n.K5n], ["EndIndex", n.mvs]), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(e, r.CreateTriggerContext(t?.Id ?? 0), n.W5n, n.w5n, n.K5n, n.mvs, n.sS_))
+            r && (r = r.Entity.GetComponent(95)) && (e = r.Actions) && ((t = ModelManager_1.ModelManager.CreatureModel.GetEntity(i)) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 40, "执行EntityTriggerAction，未找到otherEntity，仍然触发行为"), ControllerHolder_1.ControllerHolder.LevelGeneralController.LevelEventLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 7, "执行EntityTriggerAction，Entity创建完毕", ["CreatureDataId", o], ["otherCreatureDataId", i], ["PlayerId", n.W5n], ["SessionId", n.w5n], ["StartIndex", n.K5n], ["EndIndex", n.mvs]), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(e, r.CreateTriggerContext(t?.Id ?? 0), n.W5n, n.w5n, n.K5n, n.mvs, n.sS_))
         };
         WaitEntityTask_1.WaitEntityTask.Create("SceneItemUtility.HandleTriggerStateActionByServerNotify1", o; e =>
         {
@@ -41,7 +41,7 @@ class SceneItemUtility
         {
             var e, t;
             r = ModelManager_1.ModelManager.CreatureModel.GetEntity(o);
-            r && (r = r.Entity.GetComponent(95)) && (e = r.ExitActions) && ((t = ModelManager_1.ModelManager.CreatureModel.GetEntity(i)) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 39, "执行EntityTriggerAction，未找到otherEntity，仍然触发行为"), ControllerHolder_1.ControllerHolder.LevelGeneralController.LevelEventLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 7, "执行EntityTriggerAction，Entity创建完毕", ["CreatureDataId", o], ["PlayerId", n.W5n], ["SessionId", n.w5n], ["StartIndex", n.K5n], ["EndIndex", n.mvs]), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(e, r.CreateTriggerContext(t?.Id ?? 0), n.W5n, n.w5n, n.K5n, n.mvs, n.sS_))
+            r && (r = r.Entity.GetComponent(95)) && (e = r.ExitActions) && ((t = ModelManager_1.ModelManager.CreatureModel.GetEntity(i)) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 40, "执行EntityTriggerAction，未找到otherEntity，仍然触发行为"), ControllerHolder_1.ControllerHolder.LevelGeneralController.LevelEventLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 7, "执行EntityTriggerAction，Entity创建完毕", ["CreatureDataId", o], ["PlayerId", n.W5n], ["SessionId", n.w5n], ["StartIndex", n.K5n], ["EndIndex", n.mvs]), ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(e, r.CreateTriggerContext(t?.Id ?? 0), n.W5n, n.w5n, n.K5n, n.mvs, n.sS_))
         };
         WaitEntityTask_1.WaitEntityTask.Create("SceneItemUtility.HandleExitTriggerStateActionByServerNotify1", o; e =>
         {
@@ -171,15 +171,15 @@ class SceneItemUtility
                             if (void 0 !== o)
                             {
                                 n = r?.SpawnConfig.GroupDestroyListenConfigs;
-                                if (void 0 === n) return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 31, "[HandleTemplateSpawnerActionByServerNotify] GroupDestroyListenConfigs is undefined", ["PbDataId", t.PbDataId]));
+                                if (void 0 === n) return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 32, "[HandleTemplateSpawnerActionByServerNotify] GroupDestroyListenConfigs is undefined", ["PbDataId", t.PbDataId]));
                                 for (const i of n)
                                     if (i.GroupType === o)
                                     {
                                         e = i.OnTriggerActions;
                                         break
-                                    } if (void 0 === e) return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 31, "[HandleTemplateSpawnerActionByServerNotify] Cannot find action by actionType", ["PbDataId", t.PbDataId], ["actionType", o]))
+                                    } if (void 0 === e) return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 32, "[HandleTemplateSpawnerActionByServerNotify] Cannot find action by actionType", ["PbDataId", t.PbDataId], ["actionType", o]))
                             }
-                            else if (void 0 === (e = r?.SpawnConfig.OnNonGroupEntityDestroy)) return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 31, "[HandleTemplateSpawnerActionByServerNotify] OnNonGroupEntityDestroy is undefined", ["PbDataId", t.PbDataId]));
+                            else if (void 0 === (e = r?.SpawnConfig.OnNonGroupEntityDestroy)) return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 32, "[HandleTemplateSpawnerActionByServerNotify] OnNonGroupEntityDestroy is undefined", ["PbDataId", t.PbDataId]));
                             n = LevelGeneralContextDefine_1.EntityContext.Create(t.Id);
                             ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsByServerNotify(e, n, a.W5n, a.w5n, a.K5n, a.mvs, a.sS_)
                         }

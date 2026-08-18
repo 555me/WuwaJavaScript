@@ -65,15 +65,15 @@ let NpcPasserbyComponent = class NpcPasserbyComponent extends EntityComponent_1.
     {
         var t = this.Hte.CreatureData;
         e = t.ComponentDataMap.get(NPC_PB)?.Gys;
-        if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 42, "特效NPC没有NpcPb相关配置数据", ["PbDataId";
+        if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 43, "特效NPC没有NpcPb相关配置数据", ["PbDataId";
 t.GetPbDataId()]), !1;
         this.Htn = e.dTs;
         this.jtn = e.Ejn;
         e = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(this.jtn);
-        if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 50, "特效NPC没有行人生成器相关配置数据", ["GeneratorEntityId";
+        if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 51, "特效NPC没有行人生成器相关配置数据", ["GeneratorEntityId";
 this.jtn]), !1;
         var i = (0, IComponent_1.getComponent)(e.ComponentsData, "PasserbyNpcSpawnComponent");
-        if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 50, "获取行人NPC生成器配置失败", ["PbDataId";
+        if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 51, "获取行人NPC生成器配置失败", ["PbDataId";
 t.GetPbDataId()], ["GeneratorId", e?.Id]), !1;
         for (const s of i.MoveConfig.Routes)
             if (this.Htn === s.SplineEntityId)
@@ -112,10 +112,10 @@ t.GetPbDataId()], ["GeneratorId", e?.Id]), !1;
     HC(t)
     {
         var e = new GameSplineComponent_1.GameSplineComponent(t);
-        if (!e.InitializeWithSubPoints(this.Hte.CreatureData.GetPbDataId())) return Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 42, "特效NPC找不到对应的样条实体或实体上没有样条组件", ["PbDataId";
+        if (!e.InitializeWithSubPoints(this.Hte.CreatureData.GetPbDataId())) return Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 43, "特效NPC找不到对应的样条实体或实体上没有样条组件", ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["SplineId", t]), !1;
         var i = e.PathPoint;
-        if (i.length < 2) return Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 42, "特效NPC样条点数量小于2", ["PbDataId";
+        if (i.length < 2) return Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 43, "特效NPC样条点数量小于2", ["PbDataId";
 this.Hte.CreatureData.GetPbDataId()], ["SplineId", t]), !1;
         var o = [];
         s = e.GetNumberOfSplinePoints();
@@ -159,9 +159,9 @@ this.Hte.CreatureData.GetPbDataId()], ["SplineId", t]), !1;
     {
         var t;
         this.lf1 = !1;
-        this.cf1 || (this.cf1 = !0, (t = Protocol_1.Aki.Protocol.Zes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Call(22398, t; t =>
+        this.cf1 || (this.cf1 = !0, (t = Protocol_1.Aki.Protocol.Zes.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.Hte.CreatureData.GetCreatureDataId()), Net_1.Net.Call(28972, t; t =>
         {
-            t && t.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Cvs, 19959)
+            t && t.Cvs !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Cvs, 22154)
         }))
     }
     TryMoveAlongPath()

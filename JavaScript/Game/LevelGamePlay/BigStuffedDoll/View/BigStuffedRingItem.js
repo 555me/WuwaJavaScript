@@ -70,7 +70,7 @@ class BigStuffedRingItem extends UiPanelBase_1.UiPanelBase
         this.Id = t;
         this.wfl = i;
         this.Pfl = ModelManager_1.ModelManager.BigStuffedDollModel.GetRingConfig(t);
-        this.Pfl ? (this.Nfl = 0 === this.Config.InvalidBox.length; i = this.Pfl.IsAnticlockwise ? 1 : 0; this.Ebl = ModelManager_1.ModelManager.BigStuffedDollModel.GameInfo.AddRingInfo(t, i); this.Bfl = new BigStuffedRingBgItem_1.BigStuffedRingBgItem(this.Id; this.Pfl; this.Ebl); this.bfl = new BigStuffedRingSpecialAreaItem_1.BigStuffedRingSpecialAreaItem(this.Id; this.Pfl; this.Ebl); this.qfl = new BigStuffedRingLightItem_1.BigStuffedRingLightItem(this.Id; this.Pfl)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 18, "[BigStuffedDoll]环配置找不到", ["id", t])
+        this.Pfl ? (this.Nfl = 0 === this.Config.InvalidBox.length; i = this.Pfl.IsAnticlockwise ? 1 : 0; this.Ebl = ModelManager_1.ModelManager.BigStuffedDollModel.GameInfo.AddRingInfo(t, i); this.Bfl = new BigStuffedRingBgItem_1.BigStuffedRingBgItem(this.Id; this.Pfl; this.Ebl); this.bfl = new BigStuffedRingSpecialAreaItem_1.BigStuffedRingSpecialAreaItem(this.Id; this.Pfl; this.Ebl); this.qfl = new BigStuffedRingLightItem_1.BigStuffedRingLightItem(this.Id; this.Pfl)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 19, "[BigStuffedDoll]环配置找不到", ["id", t])
     }
     get Config()
     {
@@ -147,7 +147,7 @@ class BigStuffedRingItem extends UiPanelBase_1.UiPanelBase
         {
             var i = this.Ebl.GetValidAreas();
             if (i)
-                if (t < 0 || t >= i?.length) Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 18, "[BigStuffedDoll]初始化Arrow时：相对有效区域索引越界", ["relativeValidAreaIndex", t]);
+                if (t < 0 || t >= i?.length) Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 19, "[BigStuffedDoll]初始化Arrow时：相对有效区域索引越界", ["relativeValidAreaIndex", t]);
                 else
                 {
                     i = i[t];
@@ -161,7 +161,7 @@ class BigStuffedRingItem extends UiPanelBase_1.UiPanelBase
                     }
                     this.Yrn?.SetUIRelativeRotation(this.cce.ToUeRotator())
                 }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 18, "[BigStuffedDoll]初始化Arrow时：找不到有效区域", ["id";
+            else Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 19, "[BigStuffedDoll]初始化Arrow时：找不到有效区域", ["id";
 this.Id])
         }
     }

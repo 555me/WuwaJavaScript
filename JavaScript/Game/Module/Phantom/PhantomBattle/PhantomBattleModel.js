@@ -384,6 +384,33 @@ class PhantomBattleModel extends ModelBase_1.ModelBase
         }
         return r
     }
+    GetVisionSortUseDataListByMultiGroup(t; e = 0)
+    {
+        var r = new Array;
+        a = ModelManager_1.ModelManager.InventoryModel;
+        for (const s of ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleDataMap().values())
+        {
+            var i, o;
+            n = s.GetUniqueId();
+            0 < t.size && !t.has(s.GetFetterGroupId()) || 0 < e && s.GetCost() !== e || s.CheckIfHaveSelectRecommendSubAttr() && s.CheckIfHaveSelectRecommendMainAttr() && s.CheckIfHaveSelectMainPhantomType() && (i = a.GetPhantomItemData(n); o = s.GetConfig(); n = {
+                IsPhantomData: !0,
+                Id: s.GetUniqueId(),
+                Quality: o.QualityId,
+                IsEquip: ControllerHolder_1.ControllerHolder.PhantomBattleController.CheckIsEquip(n),
+                Role: ControllerHolder_1.ControllerHolder.PhantomBattleController.GetEquipRole(n),
+                Level: s.GetPhantomLevel(),
+                IsBreach: s.IsBreach(),
+                MonsterId: o.MonsterId,
+                MainPropMap: s.GetMainPropArray(),
+                SubPropMap: s.GetSubPropArray(),
+                IsLock: i.GetIsLock(),
+                IsDeprecate: i.GetIsDeprecated(),
+                ConfigId: i.GetConfigId(),
+                Rarity: o.Rarity
+            }, r.push(n))
+        }
+        return r
+    }
     GetPhantomBattleDataMap()
     {
         return this.a6i
@@ -524,7 +551,7 @@ class PhantomBattleModel extends ModelBase_1.ModelBase
     }
     UpdateFetterList(t)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 27, "刷新当前羁绊列表", ["roleId", t]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Phantom", 28, "刷新当前羁绊列表", ["roleId", t]);
         const e = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(t).GetPhantomData();
         var t = e.GetDataMap();
         r = [];
@@ -852,7 +879,7 @@ class PhantomBattleModel extends ModelBase_1.ModelBase
                 };
                 e.push(r)
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 27, "该怪物没有对应道具，请检查幻象道具表是否正确", ["monsterId", i])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 28, "该怪物没有对应道具，请检查幻象道具表是否正确", ["monsterId", i])
         }
         return e
     }
@@ -1206,13 +1233,13 @@ class PhantomBattleModel extends ModelBase_1.ModelBase
     GetPhantomMainRandGroupId(t)
     {
         var e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(t).MainProp.RandGroupId;
-        return e || (Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 75, "获取幻象主属性组配置失败, 请检查配置表", ["id", t]), -1)
+        return e || (Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 76, "获取幻象主属性组配置失败, 请检查配置表", ["id", t]), -1)
     }
     GetPhantomMainPropItemRefineAvailableIdList(t)
     {
         var e = this.GetPhantomMainRandGroupId(t);
         e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomMainPropertyByRandGroupId(e);
-        if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 75, "获取幻象主属性池失败, 请检查配置表", ["id", t]), [];
+        if (!e) return Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 76, "获取幻象主属性池失败, 请检查配置表", ["id", t]), [];
         var r = [];
         for (const i of e)
         {

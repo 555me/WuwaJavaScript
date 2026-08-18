@@ -3,13 +3,13 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-Quat_1 = require("../../Core/Utils/Math/Quat");
+const Quat_1 = require("../../Core/Utils/Math/Quat");
 Vector_1 = require("../../Core/Utils/Math/Vector");
 MathUtils_1 = require("../../Core/Utils/MathUtils");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 Global_1 = require("../Global");
 GravityUtils_1 = require("../Utils/GravityUtils");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
 class AnsRotateParam
 {
     constructor(t)
@@ -25,7 +25,7 @@ class AnsRotateParam
         this.TotalDurationReciprocal = 1 / i
     }
 }
-class TsAnimNotifyStateRotateToPlayer extends UE.KuroAnimNotifyState
+class TsAnimNotifyStateRotateToPlayer extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -40,6 +40,7 @@ class TsAnimNotifyStateRotateToPlayer extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
+        super.Constructor();
         this.ParamsMap = void 0;
         this.IsInitialize = !1;
         this.TmpVector = void 0;

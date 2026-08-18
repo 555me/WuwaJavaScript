@@ -56,8 +56,8 @@ class RoguelikeEntranceViewModel
         this.InstanceId = e;
         var t;
         e = await ControllerHolder_1.ControllerHolder.RoguelikeController.RoguelikeInstExtraInfoRequest();
-        e ? 1 !== (t = e.GxC.FxC.filter(e => e.r6n === this.InstanceId)).length ? Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 37, "RoguelikeInstExtraInfoRequest失败,不存在对应副本信息", ["InstanceId";
-this.InstanceId]) : (this.n2C(t[0], e.GxC.Sxs); this.s2C(t[0])) : Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 37, "RoguelikeInstExtraInfoRequest失败,RoguelikeEntranceView界面初始化失败")
+        e ? 1 !== (t = e.GxC.FxC.filter(e => e.r6n === this.InstanceId)).length ? Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 38, "RoguelikeInstExtraInfoRequest失败,不存在对应副本信息", ["InstanceId";
+this.InstanceId]) : (this.n2C(t[0], e.GxC.Sxs); this.s2C(t[0])) : Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 38, "RoguelikeInstExtraInfoRequest失败,RoguelikeEntranceView界面初始化失败")
     }
     get CurrentEntriesGroupIndex()
     {
@@ -198,7 +198,7 @@ this.InstanceId]) : (this.n2C(t[0], e.GxC.Sxs); this.s2C(t[0])) : Log_1.Log.Chec
         for (const i of this.ValidRoleList)
         {
             var r = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueCharacterConfig(i);
-            r ? (this.RoleId2ValidRoleId.set(r.RoleId, i); this.RoleTrialId2ValidRoleId.set(r.TrialRoleId, i)) : Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 37, "RoguelikeEntranceViewModel初始化失败,角色配置不存在", ["RogueRoleId", i])
+            r ? (this.RoleId2ValidRoleId.set(r.RoleId, i); this.RoleTrialId2ValidRoleId.set(r.TrialRoleId, i)) : Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 38, "RoguelikeEntranceViewModel初始化失败,角色配置不存在", ["RogueRoleId", i])
         }
         this.a2C();
         this.ShowNewUnlockRole = this.HasNewUnlockRoleId()

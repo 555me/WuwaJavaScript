@@ -18,7 +18,8 @@ class AiStateMachineStateBoneCollision extends AiStateMachineState_1.AiStateMach
         this.IsBlockPawnOnExit = !1;
         this.IsBulletDetectOnExit = !1;
         this.IsBlockCameraOnExit = !1;
-        this.IsActiveOcclusionDither = !1
+        this.IsActiveOcclusionDither = !1;
+        this.IsActiveOcclusionDitherOnExit = !1
     }
     OnInit(t)
     {
@@ -28,7 +29,9 @@ class AiStateMachineStateBoneCollision extends AiStateMachineState_1.AiStateMach
         this.IsBlockCamera = t.BindBoneCollision.IsBlockCamera;
         this.IsBlockPawnOnExit = t.BindBoneCollision.IsBlockPawnOnExit;
         this.IsBulletDetectOnExit = t.BindBoneCollision.IsBulletDetectOnExit;
-        this.IsBlockCameraOnExit = t.BindBoneCollision.IsBlockCameraOnExit, !0
+        this.IsBlockCameraOnExit = t.BindBoneCollision.IsBlockCameraOnExit;
+        this.IsActiveOcclusionDither = t.BindBoneCollision.IsActiveOcclusionDither;
+        this.IsActiveOcclusionDitherOnExit = t.BindBoneCollision.IsActiveOcclusionDitherOnExit, !0
     }
     OnActivate()
     {
@@ -36,7 +39,7 @@ class AiStateMachineStateBoneCollision extends AiStateMachineState_1.AiStateMach
     }
     OnDeactivate()
     {
-        this.Node.ActorComponent.SetPartCollisionSwitch(this.BoneName; this.IsBlockPawnOnExit; this.IsBulletDetectOnExit; this.IsBlockCameraOnExit; this.IsActiveOcclusionDither)
+        this.Node.ActorComponent.SetPartCollisionSwitch(this.BoneName; this.IsBlockPawnOnExit; this.IsBulletDetectOnExit; this.IsBlockCameraOnExit; this.IsActiveOcclusionDitherOnExit)
     }
     ToString(t; i = 0)
     {

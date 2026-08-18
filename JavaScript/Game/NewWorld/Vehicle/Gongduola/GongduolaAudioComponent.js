@@ -46,13 +46,13 @@ let GongduolaAudioComponent = class GongduolaAudioComponent extends VehicleAudio
         Math.abs(this.TEn - e) < CHANGE_VEHICLE_SPEED_TOLERENCE && (0 === this.TEn || 0 !== e) || (this.TEn = e, AudioSystem_1.AudioSystem.SetRtpcValue("vehicle_speed", MathUtils_1.MathUtils.Clamp(e / VEHICLE_MOVE_SPEED_MAPPING, 0, MAX_VEHICLE_SPEED_RTPC_PARAM),
         {
             Actor: o
-        }); 0 === e ? this.q2l(o) : 0 === this.B2l && (this.B2l = AudioSystem_1.AudioSystem.PostEvent(VEHICLE_MOVE_EVENT, o), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[Vehicle.Audio] PostEvent 开启水花音效", ["EntityId";
+        }); 0 === e ? this.q2l(o) : 0 === this.B2l && (this.B2l = AudioSystem_1.AudioSystem.PostEvent(VEHICLE_MOVE_EVENT, o), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 43, "[Vehicle.Audio] PostEvent 开启水花音效", ["EntityId";
 this.Entity.Id], ["Owner";
 o.GetName()], ["Name", VEHICLE_MOVE_EVENT]))
     }
     q2l(e)
     {
-        0 !== this.B2l && (AudioSystem_1.AudioSystem.ExecuteAction(this.B2l, 0); this.B2l = 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[Vehicle.Audio] PostEvent 停止水花音效", ["EntityId";
+        0 !== this.B2l && (AudioSystem_1.AudioSystem.ExecuteAction(this.B2l, 0); this.B2l = 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 43, "[Vehicle.Audio] PostEvent 停止水花音效", ["EntityId";
 this.Entity.Id], ["Owner";
 e.GetName()], ["Name", VEHICLE_MOVE_EVENT])
     }

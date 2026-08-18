@@ -95,7 +95,8 @@ class RoleModel extends ModelBase_1.ModelBase
     }
     set IsInRoleTrial(e)
     {
-        this.Mco = e, ModelManager_1.ModelManager.OnlineModel.DisableOnline(2, e)
+        var t = this.Mco !== e;
+        this.Mco = e, ModelManager_1.ModelManager.OnlineModel.DisableOnline(2, e), t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRoleTrialStateChanged, e)
     }
     get IsInRoleTrial()
     {
@@ -680,12 +681,12 @@ class RoleModel extends ModelBase_1.ModelBase
     UpdateRoleSkinInfo(e, t)
     {
         var r = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(e);
-        void 0 === r ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "UpdateRoleSkinInfo 无效roleId", ["roleId", e]) : r.SetRoleSkinId(t)
+        void 0 === r ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 59, "UpdateRoleSkinInfo 无效roleId", ["roleId", e]) : r.SetRoleSkinId(t)
     }
     UpdateRoleBackgroundMusicEnabled(e, t)
     {
         var r = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(e);
-        void 0 === r ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 43, "UpdateRoleBackgroundMusicEnabled 无效roleId", ["roleId", e]) : r.SetBackgroundMusicEnabled(t)
+        void 0 === r ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 44, "UpdateRoleBackgroundMusicEnabled 无效roleId", ["roleId", e]) : r.SetBackgroundMusicEnabled(t)
     }
     GetRoleBackgroundMusicEnabled(e)
     {
@@ -1151,19 +1152,19 @@ class RoleModel extends ModelBase_1.ModelBase
     }
     StartGamePlayRoleEdit(e)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 开始玩法编队", ["gamePlayType", e]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 96, "[玩法技能分支] 开始玩法编队", ["gamePlayType", e]);
         this.VjC = e
     }
     ClearGamePlayRoleEdit(e)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 结束玩法编队", ["gamePlayType", e]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 96, "[玩法技能分支] 结束玩法编队", ["gamePlayType", e]);
         var t = this.nBC.get(e);
         t && t.clear();
         this.VjC === e && (this.VjC = "Normal")
     }
     SetRoleSkillBranchGamePlayCache(t, r, o)
     {
-        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 设置角色技能分支缓存", ["roleId", t], ["branchId", r], ["gamePlayType", o]), 0 !== r && 0 !== t)
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 96, "[玩法技能分支] 设置角色技能分支缓存", ["roleId", t], ["branchId", r], ["gamePlayType", o]), 0 !== r && 0 !== t)
         {
             let e = this.nBC.get(o);
             e || (e = new Map; this.nBC.set(o, e)), e.set(t, r)
@@ -1176,7 +1177,7 @@ class RoleModel extends ModelBase_1.ModelBase
     GetRoleSkillBranchIdInGamePlay(e, t)
     {
         var r;
-        return 0 < e && this.IsRoleHasBranch(e) ? (r = this.nBC.get(t)?.get(e)) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 获取角色技能分支，使用缓存技能分支", ["roleId", e], ["branchId", r], ["gamePlayType", t]), r) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 获取角色技能分支，使用默认技能分支", ["roleId", e], ["gamePlayType", t]); this.GetRoleCurrentBranchId(e)) : 0
+        return 0 < e && this.IsRoleHasBranch(e) ? (r = this.nBC.get(t)?.get(e)) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 96, "[玩法技能分支] 获取角色技能分支，使用缓存技能分支", ["roleId", e], ["branchId", r], ["gamePlayType", t]), r) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 96, "[玩法技能分支] 获取角色技能分支，使用默认技能分支", ["roleId", e], ["gamePlayType", t]); this.GetRoleCurrentBranchId(e)) : 0
     }
     GetRoleSkillBranchIndexInCurrentGamePlay(e)
     {
@@ -1189,16 +1190,16 @@ class RoleModel extends ModelBase_1.ModelBase
     }
     StartRecordRoleSkillBranchChangeRequest()
     {
-        this.aip = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 开始记录角色技能分支修改请求")
+        this.aip = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 96, "[玩法技能分支] 开始记录角色技能分支修改请求")
     }
     AddRoleSkillBranchChangeRequestRecord(e)
     {
-        this.aip && (this.sip.add(e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 添加角色技能分支修改请求记录", ["roleId", e])
+        this.aip && (this.sip.add(e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Role", 96, "[玩法技能分支] 添加角色技能分支修改请求记录", ["roleId", e])
     }
     StopRecordRoleSkillBranchChangeRequest()
     {
         var e = Array.from(this.sip);
-        return this.sip.clear(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 95, "[玩法技能分支] 停止记录角色技能分支修改请求", ["requestList", e]), e
+        return this.sip.clear(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 96, "[玩法技能分支] 停止记录角色技能分支修改请求", ["requestList", e]), e
     }
     RedDotRoleOrnamentCondition()
     {

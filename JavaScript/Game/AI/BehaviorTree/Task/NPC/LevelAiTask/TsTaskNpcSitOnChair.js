@@ -7,7 +7,9 @@ const Log_1 = require("../../../../../../Core/Common/Log");
 Vector_1 = require("../../../../../../Core/Utils/Math/Vector");
 IComponent_1 = require("../../../../../../UniverseEditor/Interface/IComponent");
 GlobalData_1 = require("../../../../../GlobalData");
+ControllerHolder_1 = require("../../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../../Manager/ModelManager");
+CharacterNameDefines_1 = require("../../../../../NewWorld/Character/Common/CharacterNameDefines");
 GravityUtils_1 = require("../../../../../Utils/GravityUtils");
 AiContollerLibrary_1 = require("../../../../Controller/AiContollerLibrary");
 TsTaskAbortImmediatelyBase_1 = require("../../TsTaskAbortImmediatelyBase");
@@ -34,6 +36,7 @@ class TsTaskNpcSitOnChair extends TsTaskAbortImmediatelyBase_1.default
         this.IsExecuteMoveClose = !1;
         this.IsExecuteTurnTo = !1;
         this.IsExecutePlayMontage = !1;
+        this.NeedSetSeatMorph = !1;
         this.IsExecuteMoveAway = !1;
         this.Entity = void 0;
         this.Character = void 0;
@@ -59,6 +62,7 @@ class TsTaskNpcSitOnChair extends TsTaskAbortImmediatelyBase_1.default
         this.IsExecuteMoveClose = !1;
         this.IsExecuteTurnTo = !1;
         this.IsExecutePlayMontage = !1;
+        this.NeedSetSeatMorph = !1;
         this.IsExecuteMoveAway = !1;
         this.Entity = void 0;
         this.Character = void 0;
@@ -80,7 +84,7 @@ class TsTaskNpcSitOnChair extends TsTaskAbortImmediatelyBase_1.default
     }
     set Phase(i)
     {
-        this.PhaseInternal !== i && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "[TsTaskNpcSitOnChair] 切换阶段", ["Phase", i]); this.PhaseInternal = i)
+        this.PhaseInternal !== i && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "[TsTaskNpcSitOnChair] 切换阶段", ["Phase", i]); this.PhaseInternal = i)
     }
     InitTsVariables()
     {
@@ -90,9 +94,9 @@ class TsTaskNpcSitOnChair extends TsTaskAbortImmediatelyBase_1.default
     {
         this.InitTsVariables();
         var s = i.AiController;
-        s ? (this.Entity = s.CharAiDesignComp.Entity; this.Character = this.Entity.GetComponent(3); this.MoveComp = this.Entity.GetComponent(50); this.AnimComp = this.Entity.GetComponent(192); this.MoveComp?.CharacterMovement?.IsValid() ? (s = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.TsChairEntityId); this.ChairController = s?.Entity?.GetComponent(214)?.GetSubEntityInteractLogicController(); this.ChairController && this.ChairController.IsSceneInteractionLoadCompleted() ? "" === this.TsMontagePath ? (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50, "[TsTaskSitOnChair]无效的Montage路径", ["Type";
+        s ? (this.Entity = s.CharAiDesignComp.Entity; this.Character = this.Entity.GetComponent(3); this.MoveComp = this.Entity.GetComponent(50); this.AnimComp = this.Entity.GetComponent(192); this.MoveComp?.CharacterMovement?.IsValid() ? (s = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.TsChairEntityId); this.ChairController = s?.Entity?.GetComponent(214)?.GetSubEntityInteractLogicController(); this.ChairController && this.ChairController.IsSceneInteractionLoadCompleted() ? "" === this.TsMontagePath ? (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[TsTaskSitOnChair]无效的Montage路径", ["Type";
 i.GetClass().GetName()], ["PbDataId";
-this.Character.CreatureData.GetPbDataId()]); this.FinishExecute(!0)) : this.Phase = 1 : this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50, "[TsTaskSitOnChair]MoveComp不合法", ["Type";
+this.Character.CreatureData.GetPbDataId()]); this.FinishExecute(!0)) : this.Phase = 1 : this.FinishExecute(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[TsTaskSitOnChair]MoveComp不合法", ["Type";
 i.GetClass().GetName()], ["PbDataId";
 this.Character.CreatureData.GetPbDataId()]); this.FinishExecute(!0))) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";
 i.GetClass().GetName()]); this.FinishExecute(!0))
@@ -123,14 +127,14 @@ i.GetClass().GetName()]); this.FinishExecute(!0))
                 this.Finish(!0);
                 break;
             default:
-                Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50, "[TsTaskTurnAndSit] 阶段切换出错", ["CurPhase";
+                Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[TsTaskTurnAndSit] 阶段切换出错", ["CurPhase";
 this.Phase])
         }
     }
     OnAbort()
     {
         var i;
-        2 === this.Phase || 3 === this.Phase || 6 === this.Phase ? this.MoveComp?.StopMoveNew() : 4 === this.Phase ? this.Character?.ClearInput() : 5 === this.Phase && (i = this.Entity?.GetComponent(52), -1 !== this.PlayingMontage) && (i?.VolatileMontageStopByLoad(3; this.PlayingMontage, 0); this.PlayingMontage = -1)
+        2 === this.Phase || 3 === this.Phase || 6 === this.Phase ? this.MoveComp?.StopMoveNew() : 4 === this.Phase ? this.Character?.ClearInput() : 5 === this.Phase && (this.NeedSetSeatMorph && (this.NeedSetSeatMorph = !1; this.AnimComp) && this.ChairController?.Entity && ControllerHolder_1.ControllerHolder.AnimController.SetSeatMorph(this.ChairController.Entity; this.AnimComp.Entity.Id, 0); i = this.Entity?.GetComponent(52), -1 !== this.PlayingMontage) && (i?.VolatileMontageStopByLoad(3; this.PlayingMontage, 0); this.PlayingMontage = -1)
     }
     OnClear()
     {
@@ -202,7 +206,7 @@ this.Phase])
     ExecutePlayMontage()
     {
         var i;
-        this.IsExecutePlayMontage || (this.IsExecutePlayMontage = !0; this.AnimComp?.SetLocationAndRotatorWithModelBuffer(this.ChairSitPos.ToUeVector(); this.Character.ActorRotationProxy.ToUeRotator(), MODEL_BUFFER_SMOOTH_TIME, "TsTaskNpcSitOnChair.ExecuteTurnToFinish"); i = this.Entity.GetComponent(52); this.PlayingMontage = i.VolatileMontagePlayByLoad(3; this.TsMontagePath, void 0, void 0; i =>
+        this.IsExecutePlayMontage ? this.NeedSetSeatMorph && this.AnimComp && this.ChairController?.Entity && (i = this.AnimComp.GetAnimInstance()?.GetCurveValue(CharacterNameDefines_1.CharacterNameDefines.SEAT_MORPH) ?? 0, ControllerHolder_1.ControllerHolder.AnimController.SetSeatMorph(this.ChairController.Entity; this.AnimComp.Entity.Id, i)) : (this.IsExecutePlayMontage = !0; this.NeedSetSeatMorph = (this.ChairController?.Entity?.GetComponent(365)?.HasCustomType("Chair") ?? !1) && void 0 !== this.AnimComp; this.AnimComp?.SetLocationAndRotatorWithModelBuffer(this.ChairSitPos.ToUeVector(); this.Character.ActorRotationProxy.ToUeRotator(), MODEL_BUFFER_SMOOTH_TIME, "TsTaskNpcSitOnChair.ExecuteTurnToFinish"); i = this.Entity.GetComponent(52); this.PlayingMontage = i.VolatileMontagePlayByLoad(3; this.TsMontagePath, void 0, void 0; i =>
         {
             i ? this.Phase = 6 : this.FinishExecute(!0)
         }; this.TsLoopDuration; this.TsRepeatTimes))
@@ -210,7 +214,7 @@ this.Phase])
     ExecuteMoveAway()
     {
         var i;
-        this.IsExecuteMoveAway || (this.IsExecuteMoveAway = !0; this.ChairController.UnPossess(this.Entity); i = {
+        this.IsExecuteMoveAway || (this.NeedSetSeatMorph && (this.NeedSetSeatMorph = !1; this.AnimComp) && this.ChairController?.Entity && ControllerHolder_1.ControllerHolder.AnimController.SetSeatMorph(this.ChairController.Entity; this.AnimComp.Entity.Id, 0); this.IsExecuteMoveAway = !0; this.ChairController.UnPossess(this.Entity); i = {
             Points: [
             {
                 Index: 0,

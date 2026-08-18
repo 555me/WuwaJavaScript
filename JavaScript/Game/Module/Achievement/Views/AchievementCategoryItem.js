@@ -30,7 +30,7 @@ class AchievementCategoryItem extends GridProxyAbstract_1.GridProxyAbstract
         {
             ModelManager_1.ModelManager.AchievementModel.CurrentSelectCategory = this.kbe;
             var e = ModelManager_1.ModelManager.AchievementModel.GetAchievementCategoryGroups(this.kbe.GetId());
-            0 < e.length ? (ModelManager_1.ModelManager.AchievementModel.CurrentSelectGroup = e[0], AchievementController_1.AchievementController.OpenAchievementDetailView(this.kbe.GetId(), e[0].GetId())) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Achievement", 27, "分类下没有成就组"); ModelManager_1.ModelManager.AchievementModel.CurrentSelectGroup = void 0, AchievementController_1.AchievementController.OpenAchievementDetailView(this.kbe.GetId(), void 0))
+            0 < e.length ? (ModelManager_1.ModelManager.AchievementModel.CurrentSelectGroup = e[0], AchievementController_1.AchievementController.OpenAchievementDetailView(this.kbe.GetId(), e[0].GetId())) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Achievement", 28, "分类下没有成就组"); ModelManager_1.ModelManager.AchievementModel.CurrentSelectGroup = void 0, AchievementController_1.AchievementController.OpenAchievementDetailView(this.kbe.GetId(), void 0))
         }
     }
     OnRegisterComponent()

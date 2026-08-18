@@ -47,7 +47,7 @@ class LevelAiTaskTurnAndPlayMontage extends LevelAiTask_1.LevelAiTask
             case 4:
                 break;
             default:
-                Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 50, "[TurnToAndPlayMontage] 阶段切换出错", ["CurPhase";
+                Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 51, "[TurnToAndPlayMontage] 阶段切换出错", ["CurPhase";
 this.KTe])
         }
     }
@@ -64,7 +64,7 @@ this.KTe])
     {
         var t;
         e = this.Params;
-        e ? (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.EntityId)) ? (this.Tae = t.Entity.GetComponent(3), (t = t.Entity.GetComponent(50)?.CharacterMovement)?.IsValid() ? (this.WTe = t.MovementMode; t.MovementMode = 1; t = Vector_1.Vector.Create(e.Pos.X ?? 0, e.Pos.Y ?? 0, e.Pos.Z ?? 0), AiContollerLibrary_1.AiControllerLibrary.TurnToTarget(this.Tae, t, TURN_SPEED)) : this.FinishLatentTask(1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 29, "执行转向动作时实体不存在:", ["PbDataId", e.EntityId]); this.FinishLatentTask(1)) : this.FinishLatentTask(1)
+        e ? (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.EntityId)) ? (this.Tae = t.Entity.GetComponent(3), (t = t.Entity.GetComponent(50)?.CharacterMovement)?.IsValid() ? (this.WTe = t.MovementMode; t.MovementMode = 1; t = Vector_1.Vector.Create(e.Pos.X ?? 0, e.Pos.Y ?? 0, e.Pos.Z ?? 0), AiContollerLibrary_1.AiControllerLibrary.TurnToTarget(this.Tae, t, TURN_SPEED)) : this.FinishLatentTask(1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 30, "执行转向动作时实体不存在:", ["PbDataId", e.EntityId]); this.FinishLatentTask(1)) : this.FinishLatentTask(1)
     }
     XTe()
     {

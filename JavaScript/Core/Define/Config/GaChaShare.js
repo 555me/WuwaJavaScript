@@ -20,6 +20,10 @@ class GaChaShare
     {
         return this.type()
     }
+    get ShareTypes()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.sharetypesLength(); this.sharetypes, this)
+    }
     get Desc()
     {
         return this.desc()
@@ -47,15 +51,34 @@ class GaChaShare
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    desc(t)
+    GetSharetypesAt(t)
+    {
+        return this.sharetypes(t)
+    }
+    sharetypes(t)
     {
         var s = this.J7.__offset(this.z7, 8);
+        return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
+    }
+    sharetypesLength()
+    {
+        var t = this.J7.__offset(this.z7, 8);
+        return t ? this.J7.__vector_len(this.z7 + t) : 0
+    }
+    sharetypesArray()
+    {
+        var t = this.J7.__offset(this.z7, 8);
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
+    }
+    desc(t)
+    {
+        var s = this.J7.__offset(this.z7, 10);
         s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
     sharepic(t)
     {
-        var s = this.J7.__offset(this.z7, 10);
+        var s = this.J7.__offset(this.z7, 12);
         s = s ? this.J7.__string(this.z7 + s, t) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }

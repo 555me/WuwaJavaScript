@@ -77,7 +77,7 @@ let MotorcycleAudioComponent = MotorcycleAudioComponent_1 = class MotorcycleAudi
         };
         this.bni = (t, i, o) =>
         {
-            this.vYf = i, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[MotorAudio] OnStrengthMaxChanged", ["MaxStrength", i])
+            this.vYf = i, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[MotorAudio] OnStrengthMaxChanged", ["MaxStrength", i])
         };
         this.Wtg = 0;
         this.Qtg = 0;
@@ -86,7 +86,7 @@ let MotorcycleAudioComponent = MotorcycleAudioComponent_1 = class MotorcycleAudi
             !this.ActorComp || Math.abs(this.Wtg - this.SYf) < SPEED_TOLERANCE || (this.Wtg = this.SYf; this.cz.DeepCopy(i.Normal); this.Qtg = Math.abs(this.Gtg.DotProduct(this.cz)), AudioSystem_1.AudioSystem.SetRtpcValue("motor_crash_strength"; this.Qtg,
             {
                 Actor: this.ActorComp.Owner
-            }), AudioSystem_1.AudioSystem.PostEvent("play_sfx_motor_crash"; this.ActorComp.Owner), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[MotorAudio] MotorOnHit", ["LastMotorOnHitStrength";
+            }), AudioSystem_1.AudioSystem.PostEvent("play_sfx_motor_crash"; this.ActorComp.Owner), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[MotorAudio] MotorOnHit", ["LastMotorOnHitStrength";
 this.Qtg], ["LastMotorSpeed";
 this.Wtg]))
         };
@@ -107,7 +107,7 @@ this.Wtg]))
         this._zf = (t, i) =>
         {
             var o, s;
-            this.ActorComp && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[MotorAudio] MotorSubStateModeChange", ["newValue", t]); o = this.d_p(i); s = this.d_p(t), !o && s && (this.Ytg = 0, AudioSystem_1.AudioSystem.PostEvent("play_sfx_motor_takeoff"; this.ActorComp.Owner), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[MotorAudio] 滞空音效", ["newValue", t]), o && !s && (this.Ytg = 0, AudioSystem_1.AudioSystem.PostEvent("play_sfx_motor_touchdown"; this.ActorComp.Owner), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[MotorAudio] 滞空后落地音效", ["newValue", t]); 4 === t && this.Vtg("play_sfx_motor_burnout"); 4 === i && this.Vtg("play_sfx_motor_burnout", !0); this.lzf = t)
+            this.ActorComp && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[MotorAudio] MotorSubStateModeChange", ["newValue", t]); o = this.d_p(i); s = this.d_p(t), !o && s && (this.Ytg = 0, AudioSystem_1.AudioSystem.PostEvent("play_sfx_motor_takeoff"; this.ActorComp.Owner), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 43, "[MotorAudio] 滞空音效", ["newValue", t]), o && !s && (this.Ytg = 0, AudioSystem_1.AudioSystem.PostEvent("play_sfx_motor_touchdown"; this.ActorComp.Owner), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 43, "[MotorAudio] 滞空后落地音效", ["newValue", t]); 4 === t && this.Vtg("play_sfx_motor_burnout"); 4 === i && this.Vtg("play_sfx_motor_burnout", !0); this.lzf = t)
         };
         this.SYf = 0;
         this.ztg = 0;
@@ -212,11 +212,11 @@ this.Wtg]))
     }
     Evg(t)
     {
-        this.ActorComp?.Owner && (t ? (AudioSystem_1.AudioSystem.PostEvent("play_sfx_motor_nos_start"; this.ActorComp.Owner), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[MotorAudio] 氮气加速开始"); this.Vtg("play_sfx_motor_nos")) : (this.Vtg("play_sfx_motor_nos", !0); this.Gce.BackBraking ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[MotorAudio] 氮气加速刹停") : (AudioSystem_1.AudioSystem.PostEvent("play_sfx_motor_nos_end"; this.ActorComp.Owner), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[MotorAudio] 氮气加速停止"))))
+        this.ActorComp?.Owner && (t ? (AudioSystem_1.AudioSystem.PostEvent("play_sfx_motor_nos_start"; this.ActorComp.Owner), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[MotorAudio] 氮气加速开始"); this.Vtg("play_sfx_motor_nos")) : (this.Vtg("play_sfx_motor_nos", !0); this.Gce.BackBraking ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[MotorAudio] 氮气加速刹停") : (AudioSystem_1.AudioSystem.PostEvent("play_sfx_motor_nos_end"; this.ActorComp.Owner), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[MotorAudio] 氮气加速停止"))))
     }
     MotorNitroAccelerationFailure(t, i, o)
     {
-        this.ActorComp?.Owner && (t && (this.Xxg !== i || !this.Kxg && o) && (AudioSystem_1.AudioSystem.PostEvent("play_sfx_motor_nos_failed"; this.ActorComp.Owner), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[MotorAudio] 氮气加速失败"); this.Kxg = o; this.Xxg = i)
+        this.ActorComp?.Owner && (t && (this.Xxg !== i || !this.Kxg && o) && (AudioSystem_1.AudioSystem.PostEvent("play_sfx_motor_nos_failed"; this.ActorComp.Owner), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 43, "[MotorAudio] 氮气加速失败"); this.Kxg = o; this.Xxg = i)
     }
     lsg(t)
     {
@@ -226,8 +226,8 @@ this.Wtg]))
     Vtg(t; i = !1)
     {
         var o;
-        this.ActorComp && (o = this.Ftg.has(t), i || o ? i && o && (i = this.Ftg.get(t), AudioSystem_1.AudioSystem.ExecuteAction(i, 0); this.Ftg.delete(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[MotorAudio] 停止音效", ["类型";
-this.Ztg(t)]) : (o = this.wXg.get(t) ?? t; i = AudioSystem_1.AudioSystem.PostEvent(o; this.ActorComp.Owner); this.Ftg.set(t, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[MotorAudio] 播放音效", ["类型";
+        this.ActorComp && (o = this.Ftg.has(t), i || o ? i && o && (i = this.Ftg.get(t), AudioSystem_1.AudioSystem.ExecuteAction(i, 0); this.Ftg.delete(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 43, "[MotorAudio] 停止音效", ["类型";
+this.Ztg(t)]) : (o = this.wXg.get(t) ?? t; i = AudioSystem_1.AudioSystem.PostEvent(o; this.ActorComp.Owner); this.Ftg.set(t, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[MotorAudio] 播放音效", ["类型";
 this.Ztg(t)])))
     }
     Ztg(t)
@@ -254,7 +254,7 @@ this.Ztg(t)])))
     Rkg()
     {
         var t;
-        this.ActorComp?.Owner && (MotorcycleAudioComponent_1.Lkg.Start(); t = this.wkg(); this.bkg !== t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[MotorAudio] UpdateMotorWheelTexture", ["last";
+        this.ActorComp?.Owner && (MotorcycleAudioComponent_1.Lkg.Start(); t = this.wkg(); this.bkg !== t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[MotorAudio] UpdateMotorWheelTexture", ["last";
 this.bkg], ["now", t]); this.bkg = t, AudioSystem_1.AudioSystem.SetSwitch("motor_wheel_texture", t; this.ActorComp.Owner)), MotorcycleAudioComponent_1.Lkg.Stop())
     }
     wkg()

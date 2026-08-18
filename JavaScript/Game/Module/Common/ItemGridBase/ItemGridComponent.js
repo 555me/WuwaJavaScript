@@ -60,12 +60,12 @@ class ItemGridComponent extends UiPanelBase_1.UiPanelBase
     {}
     OnRefresh(t)
     {
-        Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 37, "没有实现 OnRefresh", ["ComponentName";
+        Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 38, "没有实现 OnRefresh", ["ComponentName";
 this.constructor.name])
     }
     GetResourceId()
     {
-        Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 37, "没有实现 GetResourceId", ["ComponentName";
+        Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 38, "没有实现 GetResourceId", ["ComponentName";
 this.constructor.name])
     }
     GetLayoutLevel()

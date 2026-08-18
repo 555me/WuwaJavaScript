@@ -26,7 +26,7 @@ class GameplayExchangePopView extends UiViewBase_1.UiViewBase
         this.ResellTimerId = void 0;
         this.ShopItem = void 0;
         this.WGe = void 0;
-        this.M3p = void 0;
+        this.R3p = void 0;
         this.RefreshReSellText = () =>
         {
             this.ViewProxy && (this.ViewProxy.OnResellTimeRefresh(); this.RefreshLockText())
@@ -146,9 +146,9 @@ this.Htu]]
             {
                 var s = t.GetCostParent();
                 if (!s) return;
-                this.M3p || (this.M3p = new CommonCurrencyItemListComponent_1.CommonCurrencyItemListComponent(s));
-                this.M3p.SetResourceId(e), await this.M3p.SetCurrencyItemList(this.ViewProxy.CurrencyIdList);
-                i = this.M3p.GetCurrencyItemList()
+                this.R3p || (this.R3p = new CommonCurrencyItemListComponent_1.CommonCurrencyItemListComponent(s));
+                this.R3p.SetResourceId(e), await this.R3p.SetCurrencyItemList(this.ViewProxy.CurrencyIdList);
+                i = this.R3p.GetCurrencyItemList()
             }
             else await t.SetCurrencyItemList(this.ViewProxy.CurrencyIdList);
             i = t.GetCurrencyComponent().GetCurrencyItemList();

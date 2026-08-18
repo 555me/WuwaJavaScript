@@ -38,7 +38,7 @@ class AiStateMachineTaskRandomMontage extends AiStateMachineTask_1.AiStateMachin
         };
         this.sbu = t =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("StateMachine", 84, "Random Montage Task OnMontageRemain", ["montage";
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("StateMachine", 85, "Random Montage Task OnMontageRemain", ["montage";
 this.GetNameByCurrentHandle()], ["remain time", t], ["remained trigger";
 this.RemainedTrigger]), EventSystem_1.EventSystem.EmitWithTarget(this, EventDefine_1.EEventName.OnMontageRemain, t)
         }

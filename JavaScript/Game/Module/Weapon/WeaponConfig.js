@@ -52,7 +52,7 @@ class WeaponConfig extends ConfigBase_1.ConfigBase
     GetWeaponResonanceConfig(e, n)
     {
         var o = WeaponResonByResonIdAndLevel_1.configWeaponResonByResonIdAndLevel.GetConfig(e, n);
-        return o || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 37, "武器基础配置表格查找武器共鸣配置[WeaponReson]失败,请查看对应表格", ["共鸣组id", e], ["共鸣等级", n]), o
+        return o || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 38, "武器基础配置表格查找武器共鸣配置[WeaponReson]失败,请查看对应表格", ["共鸣组id", e], ["共鸣等级", n]), o
     }
     GetWeaponResonanceDesc(e)
     {

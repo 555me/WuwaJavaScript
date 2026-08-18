@@ -28,8 +28,8 @@ class KurotatoPopupItemDetailView extends UiViewBase_1.UiViewBase
         this.s4e = void 0;
         this.Ynu = void 0;
         this.IdC = new KurotatoItemInfoTipPanel_1.KurotatoItemInfoTipPanel;
-        this.Wa0 = new ButtonItem_1.ButtonItem;
-        this.Ka0 = new ButtonItem_1.ButtonItem;
+        this.Za0 = new ButtonItem_1.ButtonItem;
+        this.eh0 = new ButtonItem_1.ButtonItem;
         this.fqt = new KurotatoCurrencyItem_1.KurotatoCurrencyItem;
         this.Gha = [];
         this.I3u = [];
@@ -55,9 +55,9 @@ class KurotatoPopupItemDetailView extends UiViewBase_1.UiViewBase
         this.wdC = () =>
         {
             var t = this.Gha[this.Xy];
-            ModelManager_1.ModelManager.KurotatoModel.GetHoldWeaponData().length <= 1 ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Kurotato_Weapon_Quantity_Min") : 0 === t.CardType && (ModelManager_1.ModelManager.KurotatoModel.HideSellWeaponConfirmBox ? this.My0(t.SelectId) : this.u20(t.SelectId))
+            ModelManager_1.ModelManager.KurotatoModel.GetHoldWeaponData().length <= 1 ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Kurotato_Weapon_Quantity_Min") : 0 === t.CardType && (ModelManager_1.ModelManager.KurotatoModel.HideSellWeaponConfirmBox ? this.Py0(t.SelectId) : this.W20(t.SelectId))
         };
-        this.c20 = t =>
+        this.K20 = t =>
         {
             ModelManager_1.ModelManager.KurotatoModel.HideSellWeaponConfirmBox = t
         };
@@ -67,11 +67,11 @@ class KurotatoPopupItemDetailView extends UiViewBase_1.UiViewBase
         };
         this.IyC = () =>
         {
-            this.Cw0()
+            this.Xw0()
         };
-        this.J60 = t =>
+        this.k80 = t =>
         {
-            this.Cw0(t)
+            this.Xw0(t)
         };
         this.ssp = (t, e, i) =>
         {
@@ -88,8 +88,8 @@ this.I5t]]
     {
         this.PdC(), await Promise.all([this.x9a();
 this.RdC();
-this.Qa0();
-this.Xa0()])
+this.th0();
+this.ih0()])
     }
     async x9a()
     {
@@ -98,31 +98,31 @@ this.Xa0()])
         {
             this.CloseMe()
         });
-        this.lqe.SetHelpBtnActive(!1), await this.i_0()
+        this.lqe.SetHelpBtnActive(!1), await this.l_0()
     }
     async RdC()
     {
         await this.IdC.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())
     }
-    async Qa0()
+    async th0()
     {
-        await this.Wa0.CreateThenShowByActorAsync(this.GetItem(6).GetOwner());
-        this.Wa0.GetBtn()?.SetCanClickWhenDisable(!0);
-        this.Wa0.SetFunction(() =>
+        await this.Za0.CreateThenShowByActorAsync(this.GetItem(6).GetOwner());
+        this.Za0.GetBtn()?.SetCanClickWhenDisable(!0);
+        this.Za0.SetFunction(() =>
         {
             this.LdC()
         })
     }
-    async Xa0()
+    async ih0()
     {
-        await this.Ka0.CreateThenShowByActorAsync(this.GetItem(7).GetOwner());
-        this.Ka0.GetBtn()?.SetCanClickWhenDisable(!0);
-        this.Ka0.SetFunction(() =>
+        await this.eh0.CreateThenShowByActorAsync(this.GetItem(7).GetOwner());
+        this.eh0.GetBtn()?.SetCanClickWhenDisable(!0);
+        this.eh0.SetFunction(() =>
         {
             this.wdC()
         })
     }
-    async i_0()
+    async l_0()
     {
         var t = this.lqe.GetCostContent();
         e = ModelManager_1.ModelManager.KurotatoModel.GetRogueCurrencyItemId();
@@ -133,17 +133,17 @@ this.Xa0()])
     {
         this.s4e = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(4), () =>
         {
-            var t = new KurotatoWeaponSmallItemGrid_1.KurotatoWeaponSmallItemGrid;
+            var t = new KurotatoWeaponSmallItemGrid_1.KurotatoWeaponSmallItemGrid(!0);
             return t.BindCallback(this.ssp), t
         })
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnWeaponUpdate; this.IyC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnWeaponRefined; this.J60)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnWeaponUpdate; this.IyC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnWeaponRefined; this.k80)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnWeaponUpdate; this.IyC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnWeaponRefined; this.J60)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnWeaponUpdate; this.IyC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnWeaponRefined; this.k80)
     }
     OnStart()
     {
@@ -154,7 +154,7 @@ this.Xa0()])
         this.AdC();
         this.zao()
     }
-    Cw0(e)
+    Xw0(e)
     {
         var t = ModelManager_1.ModelManager.KurotatoModel.GetHoldWeaponData();
         i = t.map(t => (
@@ -163,16 +163,16 @@ this.Xa0()])
             SelectId: t.IncId
         }));
         t = t.map(t => t.SellPrice);
-        void 0 === e && this.mov(i) && this.gov(t) || (this.Gha = i; this.I3u = t, void 0 !== e && 0 <= (i = this.Gha.findIndex(t => 0 === t.CardType && t.SelectId === e)) && (this.Xy = i); this.Xy = Math.min(this.Xy, Math.max(this.Gha.length - 1, 0)); this.AdC(e))
+        void 0 === e && this.nnv(i) && this.snv(t) || (this.Gha = i; this.I3u = t, void 0 !== e && 0 <= (i = this.Gha.findIndex(t => 0 === t.CardType && t.SelectId === e)) && (this.Xy = i); this.Xy = Math.min(this.Xy, Math.max(this.Gha.length - 1, 0)); this.AdC(e))
     }
-    mov(e)
+    nnv(e)
     {
         if (this.Gha.length !== e.length) return !1;
         for (let t = 0; t < e.length; t++)
             if (this.Gha[t].CardType !== e[t].CardType || this.Gha[t].SelectId !== e[t].SelectId) return !1;
         return !0
     }
-    gov(e)
+    snv(e)
     {
         if (this.I3u.length !== e.length) return !1;
         for (let t = 0; t < e.length; t++)
@@ -182,9 +182,9 @@ this.Xa0()])
     zao()
     {
         var t;
-        this.OpenParam.IsOutSide ? (this.Wa0.GetRootItem().SetUIActive(!1); this.Ka0.GetRootItem().SetUIActive(!1)) : (this.Ka0.SetLocalTextNew("PrefabTextItem_3275109564_Text", "+" + (this.I3u[this.Xy] ?? 0)), (t = this.Gha[this.Xy]) && 0 === t.CardType && (this.Wa0.SetEnableClick(this.Ey0(t.SelectId)); t = ModelManager_1.ModelManager.KurotatoModel.GetHoldWeaponData(); this.Ka0.SetEnableClick(1 < t.length)))
+        this.OpenParam.IsOutSide ? (this.Za0.GetRootItem().SetUIActive(!1); this.eh0.GetRootItem().SetUIActive(!1)) : (this.eh0.SetLocalTextNew("PrefabTextItem_3275109564_Text", "+" + (this.I3u[this.Xy] ?? 0)), (t = this.Gha[this.Xy]) && 0 === t.CardType && (this.Za0.SetEnableClick(this.Ay0(t.SelectId)); t = ModelManager_1.ModelManager.KurotatoModel.GetHoldWeaponData(); this.eh0.SetEnableClick(1 < t.length)))
     }
-    Ey0(t)
+    Ay0(t)
     {
         const e = ModelManager_1.ModelManager.KurotatoModel.GetWeaponDataByIncId(t);
         if (!e) return !1;
@@ -217,19 +217,19 @@ this.Xa0()])
     {
         this.Xy = Math.max(0, Math.min(this.Xy; this.Gha.length - 1)), 0 !== this.Gha.length && (this.Ynu?.SetSelected(!1); this.Ynu = this.s4e.GetLayoutItemByIndex(this.Xy); this.IdC.Refresh(this.Gha[this.Xy].CardType; this.Gha[this.Xy].SelectId, !1, !1); this.Ynu?.SetSelected(!0); this.zao())
     }
-    u20(t)
+    W20(t)
     {
         var e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(513);
-        i = (e.SetTextArgs("" + (this.I3u[this.Xy] ?? 0)); e.HasToggle = !0; e.ToggleTextKey = "Text_ItemRecycleConfirmToggle_text"; e.SetToggleFunction(this.c20), () =>
+        i = (e.SetTextArgs("" + (this.I3u[this.Xy] ?? 0)); e.HasToggle = !0; e.ToggleTextKey = "Text_ItemRecycleConfirmToggle_text"; e.SetToggleFunction(this.K20), () =>
         {
             ModelManager_1.ModelManager.KurotatoModel.HideSellWeaponConfirmBox = !1
         });
         e.FunctionMap.set(0, i), e.FunctionMap.set(1, i), e.FunctionMap.set(2, () =>
         {
-            this.My0(t)
+            this.Py0(t)
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)
     }
-    async My0(t)
+    async Py0(t)
     {
         await ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoSellWeapon(t) && ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Kurotato_Sellsucceed")
     }

@@ -62,8 +62,8 @@ class PeriodicityChallengeTitleItem extends UiPanelBase_1.UiPanelBase
         this.Pe = void 0;
         this.E9 = 0;
         this.T8e = void 0;
-        this.nQp = void 0;
-        this.gjp = void 0;
+        this.mQp = void 0;
+        this.yjp = void 0;
         this.YVe = () =>
         {
             return new NewSoundDetectRewardItem_1.NewSoundDetectRewardItem
@@ -77,7 +77,7 @@ class PeriodicityChallengeTitleItem extends UiPanelBase_1.UiPanelBase
     {
         this.T8e = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(6); this.YVe);
         var e = this.GetItem(9);
-        e && (this.nQp = new RoleDevelopItemRoleBadge_1.RoleDevelopItemRoleBadge; this.nQp.CreateByActor(e.GetOwner()))
+        e && (this.mQp = new RoleDevelopItemRoleBadge_1.RoleDevelopItemRoleBadge; this.mQp.CreateByActor(e.GetOwner()))
     }
     RefreshItem(e)
     {
@@ -86,12 +86,12 @@ class PeriodicityChallengeTitleItem extends UiPanelBase_1.UiPanelBase
         this.kxt();
         this.h4i();
         this.jqe();
-        this.sQp()
+        this.gQp()
     }
-    sQp()
+    gQp()
     {
         var e, i;
-        this.nQp && (e = ModelManager_1.ModelManager.RoleDevelopModel; i = this.Pe?.Conf, e && i ? (i = i.Id; i = 0 !== e.DevTargetRoleId && e.GetDevelopRoleDeficitDetectionIdSet().has(i); this.nQp.SetUiActive(i), i && this.nQp.SetRoleHeadIconPath(e.GetDevelopRoleIconPath())) : this.nQp.SetUiActive(!1))
+        this.mQp && (e = ModelManager_1.ModelManager.RoleDevelopModel; i = this.Pe?.Conf, e && i ? (i = i.Id; i = 0 !== e.DevTargetRoleId && e.GetDevelopRoleDeficitDetectionIdSet().has(i); this.mQp.SetUiActive(i), i && this.mQp.SetRoleHeadIconPath(e.GetDevelopRoleIconPath())) : this.mQp.SetUiActive(!1))
     }
     kxt()
     {
@@ -115,9 +115,9 @@ class PeriodicityChallengeTitleItem extends UiPanelBase_1.UiPanelBase
     {
         var e = new Array;
         i = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetShowReward(this.Pe.Conf.ShowRewardMap);
-        if (i && !this.fjp(this.gjp, i))
+        if (i && !this.Sjp(this.yjp, i))
         {
-            for (const r of (this.gjp = i).keys())
+            for (const r of (this.yjp = i).keys())
             {
                 var t = [
                 {
@@ -136,7 +136,7 @@ class PeriodicityChallengeTitleItem extends UiPanelBase_1.UiPanelBase
             })
         }
     }
-    fjp(e, i)
+    Sjp(e, i)
     {
         if (!e || !i) return e === i;
         if (e.size !== i.size) return !1;

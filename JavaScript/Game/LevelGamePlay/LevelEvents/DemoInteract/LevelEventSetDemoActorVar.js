@@ -14,7 +14,7 @@ class LevelEventSetDemoActorVar extends LevelGeneralBase_1.LevelEventBase
     ExecuteNew(e, r)
     {
         var o, l;
-        Info_1.Info.IsPlayInEditor && (o = (o = (e = e).ActorRef.PathName.split("."))[1] + "." + o[2]; l = e.VarLeft, void 0 === (e = LevelGamePlayUtils_1.LevelGamePlayUtils.GetVarValue(e.VarRight, r)) ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 39, "[LevelEventSetDemoActorVar] 获取目标变量值失败") : TestModuleBridge_1.TestModuleBridge.TryGetLoadedTestModuleExports()?.KuroDemoInteractController.UpdateDemoInteractiveActorMemberProperty(o, !0, l, e))
+        Info_1.Info.IsPlayInEditor && (o = (o = (e = e).ActorRef.PathName.split("."))[1] + "." + o[2]; l = e.VarLeft, void 0 === (e = LevelGamePlayUtils_1.LevelGamePlayUtils.GetVarValue(e.VarRight, r)) ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 40, "[LevelEventSetDemoActorVar] 获取目标变量值失败") : TestModuleBridge_1.TestModuleBridge.TryGetLoadedTestModuleExports()?.KuroDemoInteractController.UpdateDemoInteractiveActorMemberProperty(o, !0, l, e))
     }
 }
 exports.LevelEventSetDemoActorVar = LevelEventSetDemoActorVar;

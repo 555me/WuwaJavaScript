@@ -25,17 +25,17 @@ class UnopenedAreaCustomEffect
     constructor()
     {
         this.ForbidVehicleOnEnter = !1;
-        this.pMv = void 0;
-        this.lkv = "";
-        this.vMv = void 0;
-        this.yMv = 0;
-        this.SMv = !1;
-        this.MMv = [];
-        this.Fdv = !1;
+        this.tDv = void 0;
+        this.Xhy = "";
+        this.iDv = void 0;
+        this.rDv = 0;
+        this.oDv = !1;
+        this.nDv = [];
+        this.y0v = !1;
         this.Oul = () =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 79, "监听到传送Loading打开, 结束自定义未开放区域效果");
-            this.TMv()
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 80, "监听到传送Loading打开, 结束自定义未开放区域效果");
+            this.hDv()
         }
     }
     QueryBorderConfig()
@@ -48,7 +48,7 @@ class UnopenedAreaCustomEffect
             t = t.OutAreaBorderConfigId ?? 0;
             if (0 < t)
             {
-                t = this.EMv(t, e);
+                t = this.sDv(t, e);
                 if (t) return t
             }
             t = ConfigManager_1.ConfigManager.AreaConfig.GetParentAreaId(e);
@@ -58,94 +58,94 @@ class UnopenedAreaCustomEffect
     }
     SetBorderConfig(e)
     {
-        this.pMv = e
+        this.tDv = e
     }
     OnEnter()
     {
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 79, "--------进入了未开放区域(自定义未开放区域效果)--------");
-        this.IMv(), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.TeleportOpenLoadingEnd; this.Oul) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportOpenLoadingEnd; this.Oul), !0
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 80, "--------进入了未开放区域(自定义未开放区域效果)--------");
+        this.aDv(), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.TeleportOpenLoadingEnd; this.Oul) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.TeleportOpenLoadingEnd; this.Oul), !0
     }
     OnExit()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 79, "- - - - 离开了未开放区域(自定义未开放区域效果)- - - - ");
-        this.TMv(), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.TeleportOpenLoadingEnd; this.Oul) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportOpenLoadingEnd; this.Oul)
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 80, "- - - - 离开了未开放区域(自定义未开放区域效果)- - - - ");
+        this.hDv(), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.TeleportOpenLoadingEnd; this.Oul) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportOpenLoadingEnd; this.Oul)
     }
     Tick(e)
     {
-        this.pMv && this.Mfp(e)
+        this.tDv && this.Mfp(e)
     }
     OnChangeRole(e, t)
     {
-        this.SMv && t?.Valid && this.RMv(t);
-        this.SMv && e?.Valid && this.LMv(e)
+        this.oDv && t?.Valid && this.lDv(t);
+        this.oDv && e?.Valid && this._Dv(e)
     }
     Clear()
     {
-        this.TMv()
+        this.hDv()
     }
-    EMv(t, i)
+    sDv(t, i)
     {
         var e = OutAreaBorderConfigById_1.configOutAreaBorderConfigById.GetConfig(t);
         if (e)
             if (e.Data) try
             {
                 var r = JSON.parse(e.Data);
-                return this.lkv = `OutAreaBorderConfig_${t}_TipText`, r
+                return this.Xhy = `OutAreaBorderConfig_${t}_TipText`, r
             }
         catch (e)
         {
-            e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Map", 79, "未开放区域配置JSON解析失败", e, ["Error", e.message], ["ConfigId", t], ["AreaId", i]) : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 79, "未开放区域配置JSON解析失败", ["Error", e], ["ConfigId", t], ["AreaId", i])
+            e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Map", 80, "未开放区域配置JSON解析失败", e, ["Error", e.message], ["ConfigId", t], ["AreaId", i]) : Log_1.Log.CheckError() && Log_1.Log.Error("Map", 80, "未开放区域配置JSON解析失败", ["Error", e], ["ConfigId", t], ["AreaId", i])
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("TeleportMisc", 79, "未开放区域效果配置查询失败: Data为空", ["ConfigId", t], ["AreaId", i]);
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Map", 79, "未开放区域效果配置查询失败: 未找到配置", ["ConfigId", t], ["AreaId", i])
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("TeleportMisc", 80, "未开放区域效果配置查询失败: Data为空", ["ConfigId", t], ["AreaId", i]);
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Map", 80, "未开放区域效果配置查询失败: 未找到配置", ["ConfigId", t], ["AreaId", i])
     }
-    IMv()
+    aDv()
     {
-        var e = this.pMv;
-        e?.Type === ICommon_1.EOutAreaBorderType.TeleportTimer ? this.wMv(e) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Map", 79, "未知的未开放区域效果类型", ["Type", e?.Type])
+        var e = this.tDv;
+        e?.Type === ICommon_1.EOutAreaBorderType.TeleportTimer ? this.uDv(e) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Map", 80, "未知的未开放区域效果类型", ["Type", e?.Type])
     }
-    wMv(e)
+    uDv(e)
     {
         this.ove();
         var t = e.OutAreaBorderTime;
-        0 < t ? (this.yMv = t; this.Vdv(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnUnOpenedAreaCountDownUpdate; this.yMv), Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 79, "开启自定义未开放区域倒计时", ["Time", t]); this.vMv = TimerSystem_1.FlowTimeTimerSystem.Delay(() =>
+        0 < t ? (this.rDv = t; this.M0v(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnUnOpenedAreaCountDownUpdate; this.rDv), Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 80, "开启自定义未开放区域倒计时", ["Time", t]); this.iDv = TimerSystem_1.FlowTimeTimerSystem.Delay(() =>
         {
-            this.bMv()
-        }, t * MathUtils_1.MathUtils.SecondToMillisecond)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 79, "自定义未开放区域无倒计时，直接传送"); this.PMv())
+            this.cDv()
+        }, t * MathUtils_1.MathUtils.SecondToMillisecond)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 80, "自定义未开放区域无倒计时，直接传送"); this.dDv())
     }
-    Vdv(e)
+    M0v(e)
     {
         var e = e.OutAreaBorderTipOption;
-        e && e.Type === ICommon_1.EOutAreaBorderTipType.DownTimeTextTip && !this.Fdv && (e = {
-            TidCountDownTip: this.lkv
-        }, UiManager_1.UiManager.OpenView("UnOpenedAreaCountDownFloatTips", e); this.Fdv = !0)
+        e && e.Type === ICommon_1.EOutAreaBorderTipType.DownTimeTextTip && !this.y0v && (e = {
+            TidCountDownTip: this.Xhy
+        }, UiManager_1.UiManager.OpenView("UnOpenedAreaCountDownFloatTips", e); this.y0v = !0)
     }
-    Ndv()
+    S0v()
     {
-        this.Fdv && (UiManager_1.UiManager.CloseView("UnOpenedAreaCountDownFloatTips"); this.Fdv = !1)
+        this.y0v && (UiManager_1.UiManager.CloseView("UnOpenedAreaCountDownFloatTips"); this.y0v = !1)
     }
     Mfp(e)
     {
-        ModelManager_1.ModelManager.TeleportModel.IsTeleport || ModelManager_1.ModelManager.PlotModel.IsInPlot ? this.AMv(!0) : (this.AMv(!1), 0 < this.yMv && (this.yMv -= e * MathUtils_1.MathUtils.MillisecondToSecond, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnUnOpenedAreaCountDownUpdate; this.yMv)))
+        ModelManager_1.ModelManager.TeleportModel.IsTeleport || ModelManager_1.ModelManager.PlotModel.IsInPlot ? this.mDv(!0) : (this.mDv(!1), 0 < this.rDv && (this.rDv -= e * MathUtils_1.MathUtils.MillisecondToSecond, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnUnOpenedAreaCountDownUpdate; this.rDv)))
     }
-    bMv()
+    cDv()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 79, "自定义未开放区域倒计时结束，开始传送");
-        this.Fdv && (this.Fdv = !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnUnOpenedAreaCountDownUpdate, 0);
-        this.PMv();
-        this.vMv = void 0
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 80, "自定义未开放区域倒计时结束，开始传送");
+        this.y0v && (this.y0v = !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnUnOpenedAreaCountDownUpdate, 0);
+        this.dDv();
+        this.iDv = void 0
     }
-    PMv()
+    dDv()
     {
         var e, t;
-        ModelManager_1.ModelManager.SceneTeamModel.IsAllDid() || (e = Protocol_1.Aki.Protocol.ECs.create(), (t = UiModel_1.UiModel.GetTopView(UiLayerType_1.ELayerType.Normal)) && t.Info?.Name !== UiModel_1.UiModel.MainViewName ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 79, "未开放区域传送: Normal层有非主界面UI显示, 使用默认过渡效果", ["TopViewName", t.Info?.Name]) : this.pMv && (e.p70 = this.pMv.TeleportTransitionConfigId), Net_1.Net.Call(16437, e; e =>
+        ModelManager_1.ModelManager.SceneTeamModel.IsAllDid() || (e = Protocol_1.Aki.Protocol.ECs.create(), (t = UiModel_1.UiModel.GetTopView(UiLayerType_1.ELayerType.Normal)) && t.Info?.Name !== UiModel_1.UiModel.MainViewName ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 80, "未开放区域传送: Normal层有非主界面UI显示, 使用默认过渡效果", ["TopViewName", t.Info?.Name]) : this.tDv && (e.s90 = this.tDv.TeleportTransitionConfigId), Net_1.Net.Call(15466, e; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26433)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21402)
         }))
     }
     ove()
     {
-        var e = this.pMv?.OutAreaBorderEffectOption;
+        var e = this.tDv?.OutAreaBorderEffectOption;
         if (e && e.Type === ICommon_1.EOutAreaBorderEffectType.BuffId)
         {
             var t = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity;
@@ -155,39 +155,39 @@ class UnopenedAreaCustomEffect
                 r = t.GetComponent(189);
                 if (r && i)
                 {
-                    this.MMv = [];
+                    this.nDv = [];
                     for (const o of e.BuffIdList) r.AddBuff(o,
                     {
                         InstigatorId: i,
                         Reason: "UnOpenedAreaBorderEffect"
                     });
-                    this.MMv.push(o);
-                    this.SMv = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 79, "添加未开放区域buff特效", ["BuffIds";
-this.MMv])
+                    this.nDv.push(o);
+                    this.oDv = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 80, "添加未开放区域buff特效", ["BuffIds";
+this.nDv])
                 }
             }
         }
     }
-    UMv()
+    gDv()
     {
-        if (this.SMv)
+        if (this.oDv)
         {
             var e = (Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity)?.GetComponent(189);
             if (e)
-                for (const t of this.MMv) e.RemoveBuff(t, -1, "UnOpenedAreaBorderEffect_Exit");
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 79, "移除未开放区域buff特效", ["BuffIds";
-this.MMv]);
-            this.MMv = [];
-            this.SMv = !1
+                for (const t of this.nDv) e.RemoveBuff(t, -1, "UnOpenedAreaBorderEffect_Exit");
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 80, "移除未开放区域buff特效", ["BuffIds";
+this.nDv]);
+            this.nDv = [];
+            this.oDv = !1
         }
     }
-    RMv(e)
+    lDv(e)
     {
         var t = e.Entity?.GetComponent(189);
         if (t)
-            for (const i of this.MMv) t.RemoveBuff(i, -1, "UnOpenedAreaBorderEffect_RoleChange")
+            for (const i of this.nDv) t.RemoveBuff(i, -1, "UnOpenedAreaBorderEffect_RoleChange")
     }
-    LMv(e)
+    _Dv(e)
     {
         e = e.Entity;
         if (e?.Valid)
@@ -195,26 +195,26 @@ this.MMv]);
             var t = ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(e.Id);
             i = e.GetComponent(189);
             if (i && t)
-                for (const r of this.MMv) i.AddBuff(r,
+                for (const r of this.nDv) i.AddBuff(r,
                 {
                     InstigatorId: t,
                     Reason: "UnOpenedAreaBorderEffect_RoleChange"
                 })
         }
     }
-    AMv(e)
+    mDv(e)
     {
-        this.vMv && TimerSystem_1.FlowTimeTimerSystem.Has(this.vMv) && (e ? this.vMv.IsPause() || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 79, "暂停自定义未开放区域倒计时"); this.vMv.Pause()) : this.vMv.IsPause() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 79, "恢复自定义未开放区域倒计时"); this.vMv.Resume()))
+        this.iDv && TimerSystem_1.FlowTimeTimerSystem.Has(this.iDv) && (e ? this.iDv.IsPause() || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 80, "暂停自定义未开放区域倒计时"); this.iDv.Pause()) : this.iDv.IsPause() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 80, "恢复自定义未开放区域倒计时"); this.iDv.Resume()))
     }
-    TMv()
+    hDv()
     {
-        this.UMv();
-        this.Ndv();
-        this.vMv && TimerSystem_1.FlowTimeTimerSystem.Has(this.vMv) && TimerSystem_1.FlowTimeTimerSystem.Remove(this.vMv);
-        this.vMv = void 0;
-        this.yMv = 0;
-        this.pMv = void 0;
-        this.lkv = ""
+        this.gDv();
+        this.S0v();
+        this.iDv && TimerSystem_1.FlowTimeTimerSystem.Has(this.iDv) && TimerSystem_1.FlowTimeTimerSystem.Remove(this.iDv);
+        this.iDv = void 0;
+        this.rDv = 0;
+        this.tDv = void 0;
+        this.Xhy = ""
     }
 }
 exports.UnopenedAreaCustomEffect = UnopenedAreaCustomEffect;

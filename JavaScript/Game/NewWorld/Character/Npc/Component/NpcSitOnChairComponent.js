@@ -1,13 +1,13 @@
 "use strict";
-var __decorate = this && this.__decorate || function (t, i, e, s)
+var __decorate = this && this.__decorate || function (t, i, s, e)
 {
     var h;
-    o = arguments.length;
-    r = o < 3 ? i : null === s ? s = Object.getOwnPropertyDescriptor(i, e) : s;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(t, i, e, s);
+    r = arguments.length;
+    o = r < 3 ? i : null === e ? e = Object.getOwnPropertyDescriptor(i, s) : e;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) o = Reflect.decorate(t, i, s, e);
     else
-        for (var a = t.length - 1; 0 <= a; a--)(h = t[a]) && (r = (o < 3 ? h(r) : 3 < o ? h(i, e, r) : h(i, e)) || r);
-    return 3 < o && r && Object.defineProperty(i, e, r), r
+        for (var a = t.length - 1; 0 <= a; a--)(h = t[a]) && (o = (r < 3 ? h(o) : 3 < r ? h(i, s, o) : h(i, s)) || o);
+    return 3 < r && o && Object.defineProperty(i, s, o), o
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -29,14 +29,17 @@ AiContollerLibrary_1 = require("../../../../AI/Controller/AiContollerLibrary");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 GravityUtils_1 = require("../../../../Utils/GravityUtils");
 CharacterNameDefines_1 = require("../../Common/CharacterNameDefines");
+CharacterUnifiedStateTypes_1 = require("../../Common/Component/Abilities/CharacterUnifiedStateTypes");
 TOLERANCE = 10;
 TURN_SPEED = 200;
 NEARBY_CHAIR_TOLERANCE_SQUARED = 2500;
 NEARBY_CHAIR_OFFSET = 50;
 MOVE_TO_CHAIR_SPEED = 70;
 MOVE_TO_NEARBY_CHAIR_SPEED = 100;
+MOVE_TO_NEARBY_CHAIR_RUN_SPEED = 400;
 MOVE_TO_CHAIR_DISTANCE_TOLERANCE = 5;
-MODEL_BUFFER_TIME = 500;
+NEARBY_RUN_DISTANCE_SQUARED = 16e4;
+MODEL_BUFFER_TIME = 200;
 SIT_UP_TIME = 2e3;
 SIT_DOWN_TIME = 1500;
 MOVE_TIMEOUT_1 = 1;
@@ -66,14 +69,20 @@ let NpcSitOnChairComponent = class NpcSitOnChairComponent extends EntityComponen
         this.OPt = void 0;
         this.hAd = Vector_1.Vector.Create();
         this.Ry1 = !1;
+        this.H0y = !1;
+        this.B2o = 0;
+        this.j0y = 0;
+        this.$0y = !1;
         this.a$u = !1;
         this.h$u = !1;
         this.l$u = !1;
         this._$u = !1;
         this.u$u = !1;
+        this.W0y = !1;
         this.c$u = 0;
         this.lAd = 0;
         this.mtd = 0;
+        this.K0y = 0;
         this.ftd = void 0
     }
     get Phase()
@@ -82,44 +91,57 @@ let NpcSitOnChairComponent = class NpcSitOnChairComponent extends EntityComponen
     }
     set Phase(t)
     {
-        this.c$u !== t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 42, "[NpcSitOnChairComponent] 切换阶段", ["Phase", t]); this.c$u = t)
+        this.c$u !== t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 43, "[NpcSitOnChairComponent] 切换阶段", ["Phase", t]); this.c$u = t)
+    }
+    get CurrentChairEntity()
+    {
+        return 5 === this.Phase && this._$u ? this.Man?.Entity : void 0
     }
     OnStart()
     {
-        this.Hte = this.Entity.GetComponent(3);
+        return this.Hte = this.Entity.GetComponent(3);
         this.Gce = this.Entity.GetComponent(50);
         this.ph_ = this.Entity.GetComponent(52);
         this.oRe = this.Entity.GetComponent(192);
+        this.oRe?.MainAnimInstance && this.N_y() && (this.n$u = !0), !0
+    }
+    N_y()
+    {
         var t = this.oRe?.MainAnimInstance;
-        return t && UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLENPC) && (this.n$u = !0), !0
+        return UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLENPC) || UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLE)
     }
     OnActivate()
     {}
     OnTick(t)
     {
-        this.Ry1 && this.d$u()
+        this.OPt && !this.H0y && this.OPt.InterruptCondition() ? this.Q0y() : this.Ry1 && this.d$u()
     }
     OnEnd()
     {
-        return this.Finish();
-        this.gtd(), !0
+        return this.AbortImmediately(), !0
     }
-    Finish(t = !1)
+    RequestExit()
     {
-        this.lAd = Time_1.Time.Now;
-        this.m$u(t);
-        this.f$u()
+        this.OPt && this.Q0y()
     }
     StartNpcSitOnChair(t)
     {
-        this.Hte && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 42, "[NpcSitOnChairComponent] StartNpcSitOnChair", ["PbDataId";
-this.Hte.CreatureData.GetPbDataId()]); this.Ry1 && this.Finish(); this.OPt = t; this.Gce?.CharacterMovement?.IsValid() ? (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.OPt.ChairEntityId); this.Man = t?.Entity?.GetComponent(214)?.GetSubEntityInteractLogicController(); this.Man && this.Man.IsSceneInteractionLoadCompleted() ? "" === this.OPt.MontagePath ? (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 42, "[NpcSitOnChairComponent] 无效的Montage路径", ["PbDataId";
-this.Hte.CreatureData.GetPbDataId()]); this.Finish()) : this._Ad(() =>
+        if (this.Hte)
         {
-            this.Phase = 1;
-            this.Ry1 = !0
-        }, SIT_UP_TIME; this.lAd) : this.Finish()) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 42, "[NpcSitOnChairComponent] MoveComp不合法", ["PbDataId";
-this.Hte.CreatureData.GetPbDataId()]); this.Finish()))
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 43, "[NpcSitOnChairComponent] StartNpcSitOnChair", ["PbDataId";
+this.Hte.CreatureData.GetPbDataId()]);
+            this.OPt && this.AbortImmediately();
+            this.B2o += 1;
+            const i = this.B2o;
+            this.H0y = !1;
+            this.OPt = t;
+            this.Gce?.CharacterMovement?.IsValid() ? (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.OPt.ChairEntityId); this.Man = t?.Entity?.GetComponent(214)?.GetSubEntityInteractLogicController(); this.Man && this.Man.IsSceneInteractionLoadCompleted() ? this.n$u || this.OPt.MontagePath ? this._Ad(() =>
+            {
+                this.X0y(i) && (this.Phase = 1; this.Ry1 = !0)
+            }, SIT_UP_TIME; this.lAd) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 43, "[NpcSitOnChairComponent] 无效的Montage路径", ["PbDataId";
+this.Hte.CreatureData.GetPbDataId()]); this.AbortImmediately()) : this.AbortImmediately()) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 43, "[NpcSitOnChairComponent] MoveComp不合法", ["PbDataId";
+this.Hte.CreatureData.GetPbDataId()]); this.AbortImmediately())
+        }
     }
     d$u()
     {
@@ -135,25 +157,27 @@ this.Hte.CreatureData.GetPbDataId()]); this.Finish()))
                 this.C$u();
                 break;
             case 4:
-                this.OPt?.InterruptCondition() ? this.Finish(!0) : (this.QTe(), GravityUtils_1.GravityUtils.GetAngleOffsetFromCurrentToInputAbs(this.Hte) < TOLERANCE && (this.Gce.CharacterMovement.MovementMode = this.WTe; this.Phase = 5));
+                this.QTe(), GravityUtils_1.GravityUtils.GetAngleOffsetFromCurrentToInputAbs(this.Hte) < TOLERANCE && (this.Gce.CharacterMovement.MovementMode = this.WTe; this.Phase = 5);
                 break;
             case 5:
                 this.p$u();
                 break;
             case 6:
                 this.v$u();
+                this.Y0y();
                 break;
             case 7:
-                this.OPt?.Finish?.(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 42, "[NpcSitOnChairComponent] Finish");
-                this.Finish();
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 43, "[NpcSitOnChairComponent] Finish");
+                this.z0y();
                 break;
             default:
-                Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 42, "[NpcSitOnChairComponent] 阶段切换出错", ["CurPhase";
+                Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 43, "[NpcSitOnChairComponent] 阶段切换出错", ["CurPhase";
 this.Phase])
         }
     }
     f$u()
     {
+        this.B2o += 1;
         this.Phase = 0;
         this.WTe = 0;
         this.a$u = !1;
@@ -161,46 +185,50 @@ this.Phase])
         this.l$u = !1;
         this._$u = !1;
         this.u$u = !1;
+        this.W0y = !1;
+        this.j0y = 0;
         this.OPt = void 0;
+        this.Man = void 0;
         this.Ry1 = !1;
         this.hAd.Reset();
         this.gtd()
     }
-    m$u(t = !1)
+    Q0y()
     {
-        switch (this.Phase)
+        if (!this.H0y) switch (this.Phase)
         {
-            case 2:
-            case 3:
-                this.Gce?.StopMoveNew();
-                break;
-            case 4:
-                this.Hte?.ClearInput();
-                this.gWu();
-                break;
             case 5:
-                this.gtd();
-                this.v$u();
-                this.gWu();
-                this.uAd();
+                this._$u ? (this.H0y = !0; this.J0y()) : this.AbortImmediately();
                 break;
             case 6:
-                this.gWu();
-                this.uAd()
+            case 7:
+                this.H0y = !0;
+                break;
+            default:
+                this.AbortImmediately()
         }
-        t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 42, "[NpcSitOnChairComponent] Abort", ["Phase";
-this.Phase]); this.OPt?.Abort?.())
+    }
+    AbortImmediately()
+    {
+        var t, i, s;
+        this.OPt ? (t = this.OPt.Abort; i = this.Phase; this.B2o += 1; this.Hte?.ClearInput(); s = this.Gce?.CharacterMovement, 0 !== this.WTe && s?.IsValid() && (s.MovementMode = this.WTe), (s = 5 === i || 6 === i) && this._$u && this.fWu(), 3 !== i && 4 !== i && !s || this.o$u.IsNearlyZero() || this.kgd(this.o$u, "AbortImmediately.立即离开椅子"); this.gWu(); this.lAd = Time_1.Time.Now; this.f$u(), t?.()) : this.gtd()
+    }
+    z0y()
+    {
+        var t = this.H0y ? this.OPt?.Abort : this.OPt?.Finish;
+        this.lAd = Time_1.Time.Now;
+        this.f$u(), t?.()
     }
     g$u()
     {
         var t;
-        this.a$u || (this.a$u = !0; this.Man.Possess(this.Entity); t = this.Man.GetSitLocation(); this.Man.GetForwardDirection().Multiply(NEARBY_CHAIR_OFFSET; this.o$u); this.o$u.AdditionEqual(t), GravityUtils_1.GravityUtils.GetDistSquared2dForActor(this.Hte; this.o$u; this.Hte.ActorLocationProxy) < NEARBY_CHAIR_TOLERANCE_SQUARED ? this.Phase = 3 : (t = {
+        this.a$u || (this.a$u = !0; this.Man.Possess(this.Entity); t = this.Man.GetSitLocation(); this.Man.GetForwardDirection().Multiply(NEARBY_CHAIR_OFFSET; this.o$u); this.o$u.AdditionEqual(t), (t = GravityUtils_1.GravityUtils.GetDistSquared2dForActor(this.Hte; this.o$u; this.Hte.ActorLocationProxy)) < NEARBY_CHAIR_TOLERANCE_SQUARED && this.oRe ? this.Z0y() : (t = t > NEARBY_RUN_DISTANCE_SQUARED; t = {
             Points: [
             {
                 Index: 0,
                 Position: this.o$u,
-                MoveState: IComponent_1.EPatrolMoveState.Walk,
-                MoveSpeed: MOVE_TO_NEARBY_CHAIR_SPEED
+                MoveState: t ? IComponent_1.EPatrolMoveState.Run : IComponent_1.EPatrolMoveState.Walk,
+                MoveSpeed: t ? MOVE_TO_NEARBY_CHAIR_RUN_SPEED : MOVE_TO_NEARBY_CHAIR_SPEED
             }],
             Navigation: !0,
             IsFly: !1,
@@ -209,27 +237,28 @@ this.Phase]); this.OPt?.Abort?.())
             Distance: MOVE_TO_CHAIR_DISTANCE_TOLERANCE,
             Callback: t =>
             {
-                if (2 === t)
+                if (this.iSn(); 2 === t)
                 {
                     if (this.Man.Possess(this.Entity); this.Man.IgnoreCollision(); this.OPt?.TeleportEffect?.length)
                     {
                         var i = this.Entity?.GetComponent(243);
-                        for (const e of this.OPt.TeleportEffect) i?.AddCue(e,
+                        for (const s of this.OPt.TeleportEffect) i?.AddCue(s,
                         {
                             Instant: !0
                         })
                     }
                     this.Hte?.SetActorLocation(this.o$u.ToUeVector(), "[NpcSitOnChairComponent] ExecuteMoveNearby", !1);
-                    this.Gce.StopMoveNew();
+                    t = this.Man.GetSitLocation();
+                    this.hAd.Set(t.X, t.Y; this.Hte.ActorLocationProxy.Z);
+                    this.evy();
                     this.Phase = 4
                 }
-                else this.Gce.StopMoveNew();
-                this.Phase = 3
+                else this.Phase = 3
             },
             ReturnTimeoutFailed: MOVE_TIMEOUT_1,
             ReturnFalseWhenNavigationFailed: !0,
             StrictNavigation: !0
-        }; this.Gce.MoveAlongPath(t)))
+        }; this.j0y = this.Gce.MoveAlongPath(t, "NpcSitOnChairComponent.ExecuteMoveNearby")))
     }
     C$u()
     {
@@ -249,14 +278,15 @@ this.Phase]); this.OPt?.Abort?.())
             Distance: MOVE_TO_CHAIR_DISTANCE_TOLERANCE,
             Callback: t =>
             {
+                this.iSn();
                 2 === t && this.kgd(this.hAd, "ExecuteMoveClose.移动靠近椅子保底");
-                this.Gce.StopMoveNew();
+                this.evy();
                 this.Phase = 4
             },
             ReturnTimeoutFailed: MOVE_TIMEOUT_1,
             ReturnFalseWhenNavigationFailed: !0,
             StrictNavigation: !0
-        }; this.Gce.MoveAlongPath(i))
+        }; this.j0y = this.Gce.MoveAlongPath(i, "NpcSitOnChairComponent.ExecuteMoveClose"))
     }
     QTe()
     {
@@ -264,15 +294,23 @@ this.Phase]); this.OPt?.Abort?.())
     }
     p$u()
     {
-        this._$u ? this.OPt?.InterruptCondition() && this._Ad(() =>
+        this._$u || (this.mtd = Time_1.Time.Now; this._$u = !0; this.CWu())
+    }
+    J0y()
+    {
+        const t = this.B2o;
+        this._Ad(() =>
         {
-            0 !== this.Phase && (this.Phase = 6)
-        }, SIT_DOWN_TIME; this.mtd) : (this.mtd = Time_1.Time.Now; this._$u = !0; this.CWu())
+            this.tvy(t, 5) && (this.Phase = 6)
+        }, SIT_DOWN_TIME; this.mtd)
     }
     v$u()
     {
-        var t;
-        this.u$u || (this.fWu(); this.u$u = !0; t = {
+        this.u$u || (this.fWu(); this.u$u = !0; this.n$u ? this.K0y = Time_1.Time.Now : this.ivy())
+    }
+    ivy()
+    {
+        var t = {
             Points: [
             {
                 Index: 0,
@@ -293,28 +331,64 @@ this.Phase]); this.OPt?.Abort?.())
             },
             ReturnTimeoutFailed: MOVE_TIMEOUT_2,
             ReturnFalseWhenNavigationFailed: !1
-        }; this.Gce.MoveAlongPath(t))
+        };
+        this.j0y = this.Gce.MoveAlongPath(t, "NpcSitOnChairComponent.StartMoveAwayPath")
+    }
+    Y0y()
+    {
+        this.n$u && 0 !== this.K0y && Time_1.Time.Now - this.K0y >= SIT_UP_TIME && (this.K0y = 0; this.ivy())
     }
     gWu()
     {
-        this.Gce.StopMoveNew();
-        this.Man.ResetCollision();
-        this.Man.UnPossess(this.Entity)
+        this.iSn();
+        var t = this.Man;
+        t && this.a$u && (this.$0y && t.Entity && this.ResetCollision(t.Entity); this.$0y = !1, t.ResetCollision(); this.Entity && t.UnPossess(this.Entity); this.a$u = !1)
     }
-    uAd()
+    iSn()
     {
-        this.hAd.IsNearlyZero() || this.kgd(this.hAd, "SetCloseChairLocation.移动离开椅子保底")
+        var t;
+        0 !== this.j0y && (t = this.j0y; this.j0y = 0; this.Gce?.StopMoveByHandleId(t, "NpcSitOnChairComponent.StopCurrentMove"))
+    }
+    evy()
+    {
+        this.Gce.Speed = 0;
+        this.Gce.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy);
+        this.Entity?.GetComponent(115)?.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Stand)
+    }
+    Z0y()
+    {
+        this.Man.IgnoreCollision();
+        var t = this.Man.GetSitLocation();
+        this.hAd.Set(t.X, t.Y; this.Hte.ActorLocationProxy.Z);
+        this.evy();
+        this.Man.GetForwardDirection().Multiply(200; this.cz);
+        this.cz.AdditionEqual(this.o$u);
+        this.cz.Subtraction(this.Hte.ActorLocationProxy; this.fz);
+        this.Hte.SetInputFacing(this.fz, !0);
+        t = GravityUtils_1.GravityUtils.GetAngleOffsetFromCurrentToInputAbs(this.Hte);
+        t = t < TOLERANCE;
+        t ? this.Hte.SetActorLocationAndRotation(this.hAd.ToUeVector(); this.Hte.InputRotatorProxy.ToUeRotator(), "NpcSitOnChairComponent.SkipMoveToChair", !1) : this.oRe.SetLocationAndRotatorWithModelBuffer(this.hAd.ToUeVector(); this.Hte.ActorRotationProxy.ToUeRotator(), MODEL_BUFFER_TIME, "NpcSitOnChairComponent.SkipMoveToChair");
+        this.W0y = t;
+        this.Phase = t ? 5 : 4
+    }
+    X0y(t)
+    {
+        return this.B2o === t && void 0 !== this.OPt
+    }
+    tvy(t, i)
+    {
+        return this.X0y(t) && this.Ry1 && this.Phase === i
     }
     kgd(t, i)
     {
-        var e = this.Entity.GetComponent(192).GetMeshTransform();
+        var s = this.Entity.GetComponent(192).GetMeshTransform();
         this.Hte?.SetActorLocation(t.ToUeVector(), "[NpcSitOnChairComponent]" + i, !1);
-        this.Entity.GetComponent(192)?.SetModelBuffer(e, MODEL_BUFFER_TIME)
+        this.Entity.GetComponent(192)?.SetModelBuffer(s, MODEL_BUFFER_TIME)
     }
-    _Ad(t, i, e)
+    _Ad(t, i, s)
     {
         this.gtd();
-        i -= Time_1.Time.Now - e;
+        i -= Time_1.Time.Now - s;
         i <= 20 ? t() : this.ftd = TimerSystem_1.TimerSystem.Delay(() =>
         {
             t?.();
@@ -328,18 +402,24 @@ this.Phase]); this.OPt?.Abort?.())
     }
     CWu()
     {
-        this.n$u ? this.M$u() : this.E$u(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 42, "[NpcSitOnChairComponent] PlaySitDownAnim")
+        this.n$u ? this.M$u() : this.E$u(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 43, "[NpcSitOnChairComponent] PlaySitDownAnim")
     }
     fWu()
     {
-        this.n$u ? this.y$u() : this.S$u(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 42, "[NpcSitOnChairComponent] PlayStandUpAnim")
+        this.n$u ? this.y$u() : this.S$u(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("BehaviorTree", 43, "[NpcSitOnChairComponent] PlayStandUpAnim")
     }
     E$u()
     {
-        this.OPt.MontagePath ? (this.oRe?.SetLocationAndRotatorWithModelBuffer(this.hAd.ToUeVector(); this.Hte.ActorRotationProxy.ToUeRotator(), MODEL_BUFFER_TIME, "NpcSitOnChairComp.NormalNpcSitOnChair"); this.s$u = this.ph_.VolatileMontagePlayByLoad(3; this.OPt.MontagePath, void 0, void 0; t =>
+        if (this.OPt.MontagePath)
         {
-            t ? this.Phase = 6 : this.Finish()
-        }, -1, -1)) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 42, "[NpcSitOnChairComponent] 没有MontagePath")
+            this.W0y || this.oRe?.SetLocationAndRotatorWithModelBuffer(this.hAd.ToUeVector(); this.Hte.ActorRotationProxy.ToUeRotator(), MODEL_BUFFER_TIME, "NpcSitOnChairComp.NormalNpcSitOnChair");
+            const i = this.B2o;
+            this.s$u = this.ph_.VolatileMontagePlayByLoad(3; this.OPt.MontagePath, void 0, void 0; t =>
+            {
+                this.tvy(i, 5) && (t ? this.Phase = 6 : this.AbortImmediately())
+            }, -1, -1)
+        }
+        else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 43, "[NpcSitOnChairComponent] 没有MontagePath")
     }
     S$u()
     {
@@ -348,17 +428,17 @@ this.Phase]); this.OPt?.Abort?.())
     M$u()
     {
         var t = this.oRe?.MainAnimInstance;
-        UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLENPC) ? (this.DoSitDownAction(this.Man.Entity); this.FTe(this.Man.Entity); t.LogicParams.SitDownDirect = this.I$u(this.Man.Entity) - 1; t.LogicParams.SitDownType = 1; t.LogicParams.bSitDown = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 42, "[NpcSitOnChairComponent] RoleNpcSitOnChair执行异常", ["instance", void 0 !== t])
+        this.N_y() ? (this.FTe(this.Man.Entity); this.$0y = !0; t.LogicParams.SitDownDirect = this.I$u(this.Man.Entity) - 1; t.LogicParams.SitDownType = 1; t.LogicParams.bSitDown = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 43, "[NpcSitOnChairComponent] RoleNpcSitOnChair执行异常", ["instance", void 0 !== t])
     }
     y$u()
     {
         var t = this.oRe?.MainAnimInstance;
-        UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLENPC) && UE.KuroStaticLibrary.IsObjectClassByName(t, CharacterNameDefines_1.CharacterNameDefines.ABP_BASEROLENPC) ? (this.ResetCollision(this.Man.Entity); t.LogicParams.StandUpDirect = this.L2r(this.Man.Entity); t.LogicParams.bSitDown = !1) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 42, "[NpcSitOnChairComponent] RoleNpcStandUp执行异常", ["instance", void 0 !== t])
+        this.N_y() ? (t.LogicParams.StandUpDirect = this.L2r(this.Man.Entity); t.LogicParams.bSitDown = !1) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 43, "[NpcSitOnChairComponent] RoleNpcStandUp执行异常", ["instance", void 0 !== t])
     }
     DoSitDownAction(t)
     {
         var i;
-        t && (this.cz.Reset(); this.Gce.SetForceSpeed(this.cz); i = t.GetComponent(219); t = t.GetComponent(214); this.cz.DeepCopy(t.GetInteractPoint()); this.cz.Z += this.Hte.HalfHeight; t = this.Entity.GetComponent(192).GetMeshTransform(); this.cie.DeepCopy(i.ActorRotationProxy); this.cie.Yaw += 90; this.Hte.SetInputRotator(this.cie); this.Hte.SetActorLocationAndRotation(this.cz.ToUeVector(); this.cie.ToUeRotator(), "角色坐下", !1); this.Entity.GetComponent(192)?.SetModelBuffer(t, MODEL_BUFFER_TIME))
+        t && (this.cz.Reset(); this.Gce.SetForceSpeed(this.cz); i = t.GetComponent(219); t = t.GetComponent(214); this.cz.DeepCopy(t.GetInteractPoint()); this.cz.Z += this.Hte.HalfHeight; this.cie.DeepCopy(i.ActorRotationProxy); this.cie.Yaw += 90; this.Hte.SetInputRotator(this.cie); this.Hte.SetActorLocationAndRotation(this.cz.ToUeVector(); this.cie.ToUeRotator(), "角色坐下", !1))
     }
     L2r(t)
     {
@@ -380,9 +460,9 @@ this.Phase]); this.OPt?.Abort?.())
         this.cz.Z = 0;
         this.cz.Normalize();
         var i = this.cz.DotProduct(t.ActorRightProxy);
-        let e = Math.acos(i) * MathUtils_1.MathUtils.RadToDeg;
+        let s = Math.acos(i) * MathUtils_1.MathUtils.RadToDeg;
         return this.cz.CrossProduct(t.ActorRightProxy; this.fz);
-        this.fz.Z < 0 && (e *= -1), e >= -FIVETY && e <= FIVETY ? 1 : e >= FIVETY && e <= ONE_HUNDRED_FOURTY ? 2 : e >= -ONE_HUNDRED_FOURTY && e <= -FIVETY ? 3 : (e < 0 && (e += MathUtils_1.PI_DEG_DOUBLE), e >= ONE_HUNDRED_FOURTY && e <= TWO_HUNDRED_TWENTY ? 4 : 0)
+        this.fz.Z < 0 && (s *= -1), s >= -FIVETY && s <= FIVETY ? 1 : s >= FIVETY && s <= ONE_HUNDRED_FOURTY ? 2 : s >= -ONE_HUNDRED_FOURTY && s <= -FIVETY ? 3 : (s < 0 && (s += MathUtils_1.PI_DEG_DOUBLE), s >= ONE_HUNDRED_FOURTY && s <= TWO_HUNDRED_TWENTY ? 4 : 0)
     }
     ResetCollision(t)
     {
@@ -396,22 +476,22 @@ this.Phase]); this.OPt?.Abort?.())
     }
     HTe(t, i)
     {
-        var e = t.Entity.GetComponent(0)?.GetPbDataId() ?? 0;
-        e = ModelManager_1.ModelManager.CreatureModel.GetOwnerEntity(e);
-        let s = void 0;
-        s = e && (e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e))?.Valid ? e.Entity.GetComponent(219) : t;
-        var e = (0, puerts_1.$ref)(void 0);
-        h = (s.Owner.GetAttachedActors(e), (0, puerts_1.$unref)(e));
-        o = h.Num();
-        for (let t = 0; t < o;
+        var s = t.Entity.GetComponent(0)?.GetPbDataId() ?? 0;
+        s = ModelManager_1.ModelManager.CreatureModel.GetOwnerEntity(s);
+        let e = void 0;
+        e = s && (s = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(s))?.Valid ? s.Entity.GetComponent(219) : t;
+        var s = (0, puerts_1.$ref)(void 0);
+        h = (e.Owner.GetAttachedActors(s), (0, puerts_1.$unref)(s));
+        r = h.Num();
+        for (let t = 0; t < r;
             ++t)
         {
-            var r = h.Get(t);
+            var o = h.Get(t);
             a = (0, puerts_1.$ref)(void 0);
-            n = (r.GetAttachedActors(a), (0, puerts_1.$unref)(a));
-            _ = n.Num();
-            for (let t = 0; t < _;
-                ++t) this.Hte.Actor.CapsuleComponent.IgnoreActorWhenMoving(n.Get(t), i)
+            _ = (o.GetAttachedActors(a), (0, puerts_1.$unref)(a));
+            n = _.Num();
+            for (let t = 0; t < n;
+                ++t) this.Hte.Actor.CapsuleComponent.IgnoreActorWhenMoving(_.Get(t), i)
         }
     }
 };

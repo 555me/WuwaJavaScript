@@ -50,13 +50,13 @@ this.cQg()])
         var i = ConfigManager_1.ConfigManager.DropCatchConfig.GetDropCatchGameplayById(this.OpenParam.GameplayId);
         i ? (this.vQg = new DropCatchGameplayRoleView_1.DropCatchGameplayRoleView; i = {
             RoleId: i.RoleId
-        }; this.vQg.OpenParam = i, await this.vQg.CreateThenShowByActorAsync(this.GetItem(6).GetOwner()); this.vQg.PlayAnimation("idle_bowl_R")) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "DropCatchStartGameView Gameplay config not found", ["GameplayId";
+        }; this.vQg.OpenParam = i, await this.vQg.CreateThenShowByActorAsync(this.GetItem(6).GetOwner()); this.vQg.PlayAnimation("idle_bowl_R")) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 88, "DropCatchStartGameView Gameplay config not found", ["GameplayId";
 this.OpenParam.GameplayId])
     }
     OnStart()
     {
         var i = ConfigManager_1.ConfigManager.DropCatchConfig.GetDropCatchGameplayById(this.OpenParam.GameplayId);
-        i ? (LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(0), i.Desc), 0 < this.OpenParam.HistoryScore ? (this.GetArtText(3)?.SetUIActive(!0); this.GetText(4)?.SetUIActive(!1); this.GetArtText(3)?.SetText(this.OpenParam.HistoryScore.toString())) : (this.GetArtText(3)?.SetUIActive(!1); this.GetText(4)?.SetUIActive(!0)); this.GetSpine(5)?.SetAnimation(0, "happy_R", !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "DropCatchStartGameView Gameplay config not found", ["GameplayId";
+        i ? (LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(0), i.Desc), 0 < this.OpenParam.HistoryScore ? (this.GetArtText(3)?.SetUIActive(!0); this.GetText(4)?.SetUIActive(!1); this.GetArtText(3)?.SetText(this.OpenParam.HistoryScore.toString())) : (this.GetArtText(3)?.SetUIActive(!1); this.GetText(4)?.SetUIActive(!0)); this.GetSpine(5)?.SetAnimation(0, "happy_R", !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 88, "DropCatchStartGameView Gameplay config not found", ["GameplayId";
 this.OpenParam.GameplayId])
     }
 }

@@ -259,7 +259,7 @@ this.xTi.CreateByActorAsync(this.GetItem(4).GetOwner()), ComposeController_1.Com
         this.BTi = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2); this.GetLoopScrollViewComponent(2).TemplateGrid; this.cHe), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(9), "ComposeLevelButtonText");
         this.SNt = new StarLevelComponent_1.StarLevelComponent(this.GetHorizontalLayout(11)), CommonManager_1.CommonManager.SetCurrentSystem(1), ComposeController_1.ComposeController.RegisterCurrentInteractionEntity();
         this.oWs = new CustomPromise_1.CustomPromise;
-        ModelManager_1.ModelManager.ComposeModel.CurrentInteractCreatureDataLongId = ModelManager_1.ModelManager.InteractionModel.InteractCreatureDataLongId, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnExecuteUiCameraSequenceEvent; this.jwe), void 0 === ModelManager_1.ModelManager.InteractionModel.CurrentInteractEntityId && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Compose", 64, "[LevelEventOpenSystem] 打开合成界面时找不到交互对象，直接关闭界面"); this.CloseMe())
+        ModelManager_1.ModelManager.ComposeModel.CurrentInteractCreatureDataLongId = ModelManager_1.ModelManager.InteractionModel.InteractCreatureDataLongId, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnExecuteUiCameraSequenceEvent; this.jwe), void 0 === ModelManager_1.ModelManager.InteractionModel.CurrentInteractEntityId && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Compose", 65, "[LevelEventOpenSystem] 打开合成界面时找不到交互对象，直接关闭界面"); this.CloseMe())
     }
     OnBeforeShow()
     {
@@ -393,7 +393,7 @@ this.xTi.CreateByActorAsync(this.GetItem(4).GetOwner()), ComposeController_1.Com
     GetGuideUiItemAndUiItemForShowEx(e)
     {
         var t;
-        if (this.BTi?.DataInited) return t = Number(e[0]), (t = this.BTi.GetGridByDisplayIndex(t)) ? [t, t] : void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 53, "合成界面聚焦引导的额外参数配置错误", ["configParams", e]))
+        if (this.BTi?.DataInited) return t = Number(e[0]), (t = this.BTi.GetGridByDisplayIndex(t)) ? [t, t] : void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 54, "合成界面聚焦引导的额外参数配置错误", ["configParams", e]))
     }
 }
 exports.ComposeRootView = ComposeRootView;

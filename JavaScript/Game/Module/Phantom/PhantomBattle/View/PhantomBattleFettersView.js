@@ -36,8 +36,9 @@ class PhantomBattleFettersView extends UiViewBase_1.UiViewBase
     }
     async OnBeforeStartAsync()
     {
-        var e = this.OpenParam;
-        void 0 === e ? Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 58, "PhantomBattleFettersView无效输入") : (this._Dt = e[0]; this.dFe = e[1]; e = e[2] ?? !0; this.kvt = new PhantomBattleFettersViewItem_1.PhantomBattleFettersViewItem; this.kvt.SetSelectRoleId(this.dFe), e && (this.kvt.OnFastFilter = this.z6i), await this.kvt.CreateThenShowByActorAsync(this.GetItem(1).GetOwner(), !0); this.n6t = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)); this.n6t.SetCloseCallBack(() =>
+        var e;
+        t = this.OpenParam;
+        void 0 === t ? Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 59, "PhantomBattleFettersView无效输入") : (this._Dt = t[0]; this.dFe = t[1]; e = t[2] ?? !0; t = t[3] ?? []; this.kvt = new PhantomBattleFettersViewItem_1.PhantomBattleFettersViewItem; this.kvt.SetSelectRoleId(this.dFe); this.kvt.SetRecommendGroupIds(t), e && (this.kvt.OnFastFilter = this.z6i), await this.kvt.CreateThenShowByActorAsync(this.GetItem(1).GetOwner(), !0); this.n6t = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)); this.n6t.SetCloseCallBack(() =>
         {
             this.CloseMe()
         }))

@@ -43,7 +43,7 @@ class NoCircleAttachView extends AutoAttachBaseView_1.AutoAttachBaseView
             r = 0 <= this.Items[t].GetCurrentShowItemIndex() && this.Items[t].GetCurrentShowItemIndex() < this.DataLength;
             h < s && r && (i = this.Items[t]; s = h)
         }
-        return void 0 === i && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 27, "找不到可附着物体，拿第一个做保底"); i = this.Items[0]), i
+        return void 0 === i && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 28, "找不到可附着物体，拿第一个做保底"); i = this.Items[0]), i
     }
     GetTrueBoundary()
     {

@@ -138,7 +138,7 @@ class BattleLinkModel extends ModelBase_1.ModelBase
             }
             SetRoleIdList(e)
             {
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]设置角色列表", ["roleIdList", e]);
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[BattleLink]设置角色列表", ["roleIdList", e]);
                 this.Wke = [...e];
                 let i = !0;
                 if (this.CheckInNewBattleLink())
@@ -206,7 +206,7 @@ class BattleLinkModel extends ModelBase_1.ModelBase
                         LinkRoleData: s
                     }; this.qUu.set(r, s)))
                 }
-                return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]开始预加载资源", ["roleIdList";
+                return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[BattleLink]开始预加载资源", ["roleIdList";
 this.zul]);
                 this.O_1().then(() =>
                 {
@@ -252,8 +252,8 @@ this.zul]);
                 t.forEach((t, e) =>
                 {
                     var i = this.FUu(t);
-                    i ? s.push(this.Wll(t, i.Id, i.CharacterDataAsset)) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 67, "[BattleLink]找不到roleId的配置", ["roleid", t]);
-                    this.g6_?.has(t) && ((i = this.NUu(t)) ? s.push(this.Wll(t, i.Id, i.CharacterDataAsset)) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 67, "[BattleLink]找不到roleId的变身配置", ["roleid", t]))
+                    i ? s.push(this.Wll(t, i.Id, i.CharacterDataAsset)) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 68, "[BattleLink]找不到roleId的配置", ["roleid", t]);
+                    this.g6_?.has(t) && ((i = this.NUu(t)) ? s.push(this.Wll(t, i.Id, i.CharacterDataAsset)) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 68, "[BattleLink]找不到roleId的变身配置", ["roleid", t]))
                 }), await Promise.all(s)
             }
             async q_1(t)
@@ -273,7 +273,7 @@ this.zul]);
                 r = this.GUu;
                 o = i && i === this.g6_?.get(e);
                 a = (o ? this.qUu?.get(e)?.LinkRoleData : this.OUu?.get(e))?.DataAsset;
-                n = (a ? (a.CharacterActorClass && (s = UE.KismetSystemLibrary.GetPathName(a.CharacterActorClass), r.push(this.dwa(e, i, s))), a.Cos_Pose_AnimSequence && (s = UE.KismetSystemLibrary.GetPathName(a.Cos_Pose_AnimSequence), r.push(this.Ral(e, i, s)))) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 67, "[BattleLink]找不到角色对应的DA", ["roleid", e]), o ? this.NUu(e) : this.FUu(e));
+                n = (a ? (a.CharacterActorClass && (s = UE.KismetSystemLibrary.GetPathName(a.CharacterActorClass), r.push(this.dwa(e, i, s))), a.Cos_Pose_AnimSequence && (s = UE.KismetSystemLibrary.GetPathName(a.Cos_Pose_AnimSequence), r.push(this.Ral(e, i, s)))) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 68, "[BattleLink]找不到角色对应的DA", ["roleid", e]), o ? this.NUu(e) : this.FUu(e));
                 if (n)
                     if (1 === n.NeedLoadMesh && (a = ConfigManager_1.ConfigManager.RoleConfig?.GetRoleConfig(e)?.MeshId) && (s = DataTableUtil_1.DataTableUtil.GetDataTableRowFromName(0, a.toString())?.网格体?.ToAssetPathName()) && s.length && "None" !== s && r.push(this.xsh(e, i, s)), t)
                     {
@@ -284,7 +284,7 @@ this.zul]);
                         for (let t = 0; t < l; t++) r.push(this.Ral(e, i, n.WeaponAnimList[t], !0, t < _ ? n.CompNameList[t] : DEFAULT_COMP_NAME))
                     }
                 else 1105 === e && (r.push(this.xsh(e, i, BattleLinkDefine_1.ZHEZHI_WEAPON_MESH, !0)), r.push(this.Ral(e, i, BattleLinkDefine_1.ZHEZHI_WEAPON_ANIM, !0)));
-                else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 67, "[BattleLink]找不到roleId的配置", ["roleid", e])
+                else Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 68, "[BattleLink]找不到roleId的配置", ["roleid", e])
             }
             async cwa()
             {
@@ -292,7 +292,7 @@ this.zul]);
                 var t = this.CheckInDreamLink() ? BattleLinkDefine_1.BATTLE_LINK_BP_PATH : BattleLinkDefine_1.BATTLE_LINK_BP_NEW_PATH;
                 return ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.Class; t =>
                 {
-                    t ? (this.swa && ActorSystem_1.ActorSystem.Put("BattleLinkModel.LoadMainBp"; this.swa); this.swa = ActorSystem_1.ActorSystem.Get(t, MathUtils_1.MathUtils.DefaultTransformDouble)) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 67, "[BattleLink]加载BP_SplitScreen失败");
+                    t ? (this.swa && ActorSystem_1.ActorSystem.Put("BattleLinkModel.LoadMainBp"; this.swa); this.swa = ActorSystem_1.ActorSystem.Get(t, MathUtils_1.MathUtils.DefaultTransformDouble)) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 68, "[BattleLink]加载BP_SplitScreen失败");
                     e.SetResult()
                 }, 100), e.Promise
             }
@@ -302,7 +302,7 @@ this.zul]);
                 return ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.BP_SplitScreenCharacterData_C; t =>
                 {
                     var e;
-                    t ? ((e = this.jUu(i, s)) && (e.DataAsset = t); r.SetResult()) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 67, "[BattleLink]加载角色DA失败")
+                    t ? ((e = this.jUu(i, s)) && (e.DataAsset = t); r.SetResult()) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 68, "[BattleLink]加载角色DA失败")
                 }, 100), r.Promise
             }
             async Ral(i, s, r; o = !1; a = DEFAULT_COMP_NAME)
@@ -311,7 +311,7 @@ this.zul]);
                 return ResourceSystem_1.ResourceSystem.LoadAsync(r, UE.AnimSequence; t =>
                 {
                     var e;
-                    t ? (e = this.jUu(i, s)) && (o ? (e.WeaponAnimMap || (e.WeaponAnimMap = new Map), e.WeaponAnimMap.set(a, t)) : e.Anim = t) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 67, "[BattleLink]加载anim失败", ["roleId", i], ["path", r]);
+                    t ? (e = this.jUu(i, s)) && (o ? (e.WeaponAnimMap || (e.WeaponAnimMap = new Map), e.WeaponAnimMap.set(a, t)) : e.Anim = t) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 68, "[BattleLink]加载anim失败", ["roleId", i], ["path", r]);
                     n.SetResult()
                 }, 100), n.Promise
             }
@@ -321,7 +321,7 @@ this.zul]);
                 return ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.Class; t =>
                 {
                     var e;
-                    t ? (e = this.jUu(i, s)) && (e.SeqBpClass = t) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 67, "[BattleLink]加载角色SeqBp失败");
+                    t ? (e = this.jUu(i, s)) && (e.SeqBpClass = t) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 68, "[BattleLink]加载角色SeqBp失败");
                     r.SetResult()
                 }, 100), r.Promise
             }
@@ -330,7 +330,7 @@ this.zul]);
                 const i = new CustomPromise_1.CustomPromise;
                 return ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.LevelSequence; t =>
                 {
-                    t ? e === BattleLinkDefine_1.THREE_ROLE_SEQ_PATH || e === BattleLinkDefine_1.THREE_ROLE_SEQ_NEW_PATH ? this.hwa = t : this.gml = t : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 67, "[BattleLink]加载Seq失败", ["path", e]);
+                    t ? e === BattleLinkDefine_1.THREE_ROLE_SEQ_PATH || e === BattleLinkDefine_1.THREE_ROLE_SEQ_NEW_PATH ? this.hwa = t : this.gml = t : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 68, "[BattleLink]加载Seq失败", ["path", e]);
                     i.SetResult()
                 }, 100), i.Promise
             }
@@ -340,13 +340,13 @@ this.zul]);
                 return ResourceSystem_1.ResourceSystem.LoadAsync(r, UE.SkeletalMesh; t =>
                 {
                     var e;
-                    t ? (e = this.jUu(i, s)) && (o ? (e.WeaponMeshMap || (e.WeaponMeshMap = new Map), e.WeaponMeshMap.set(a, t)) : e.Mesh = t) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 67, "[BattleLink]加载Mesh失败", ["roleId", i], ["path", r]);
+                    t ? (e = this.jUu(i, s)) && (o ? (e.WeaponMeshMap || (e.WeaponMeshMap = new Map), e.WeaponMeshMap.set(a, t)) : e.Mesh = t) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 68, "[BattleLink]加载Mesh失败", ["roleId", i], ["path", r]);
                     n.SetResult()
                 }, 100), n.Promise
             }
             CheckSplitScreenRes()
             {
-                return this.swa ? this.V1l || this.H1l ? this.V1l && !this.hwa ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 67, "[BattleLink]播放分屏时资源没准备好: ThreeRoleSeq"), !1) : !(this.H1l && !this.gml && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 67, "[BattleLink]播放分屏时资源没准备好: TwoRoleSeq"), 1)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 67, "[BattleLink]非三人或双人队伍, 播放分屏检查seq失败"), !1) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 67, "[BattleLink]播放分屏时资源没准备好: MainBp"), !1)
+                return this.swa ? this.V1l || this.H1l ? this.V1l && !this.hwa ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 68, "[BattleLink]播放分屏时资源没准备好: ThreeRoleSeq"), !1) : !(this.H1l && !this.gml && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 68, "[BattleLink]播放分屏时资源没准备好: TwoRoleSeq"), 1)) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 68, "[BattleLink]非三人或双人队伍, 播放分屏检查seq失败"), !1) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 68, "[BattleLink]播放分屏时资源没准备好: MainBp"), !1)
             }
             $Za()
             {
@@ -364,7 +364,7 @@ this.swa.CharacterActor_2]; this.V1l && t.push(this.swa.CharacterActor_3), t.for
                         s = this.HUu(i);
                         s = this.jUu(i, s);
                         r = s?.SeqBpClass;
-                        r = (t?.SetChildActorClass(r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]分屏Bp设置ChildActor", ["roleId", i], ["class", r]), t?.ChildActor?.GetComponentByClass(UE.SkeletalMeshComponent.StaticClass()));
+                        r = (t?.SetChildActorClass(r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[BattleLink]分屏Bp设置ChildActor", ["roleId", i], ["class", r]), t?.ChildActor?.GetComponentByClass(UE.SkeletalMeshComponent.StaticClass()));
                         if (r)
                         {
                             var o = s?.Mesh;
@@ -458,9 +458,9 @@ this.swa.CharacterActor_2]; this.V1l && t.push(this.swa.CharacterActor_3), t.for
                                 }
                         }
                     }
-                    else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]找不到ChildActor的骨骼网格体", ["roleId", e])
+                    else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[BattleLink]找不到ChildActor的骨骼网格体", ["roleId", e])
                 }
-                else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 67, "[BattleLink]分屏Bp的ChildActor为空", ["roleId", e])
+                else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 68, "[BattleLink]分屏Bp的ChildActor为空", ["roleId", e])
             }
             $Uu(t)
             {
@@ -482,7 +482,7 @@ this.swa.CharacterActor_2]; this.V1l && t.push(this.swa.CharacterActor_3), t.for
                     {
                         let t = !0;
                         for (const s of this.Wke) t = t && e.PlotRoleLinkTeam.includes(s);
-                        if (t) return i = e.PlotRoleLinkAudio, AudioSystem_1.AudioSystem.PostEvent(i), void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[BattleLink]播放剧情Link语音.", ["Event", i]))
+                        if (t) return i = e.PlotRoleLinkAudio, AudioSystem_1.AudioSystem.PostEvent(i), void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[BattleLink]播放剧情Link语音.", ["Event", i]))
                     }
                     this._ml()
                 }
@@ -490,8 +490,8 @@ this.swa.CharacterActor_2]; this.V1l && t.push(this.swa.CharacterActor_3), t.for
             _ml()
             {
                 var t;
-                this.Oll < 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 42, "[BattleLink]播放Link语音时获取当前角色失败", ["RoleId";
-this.Oll]) : (t = 0 !== this.xld ? this.xld : this.Oll, (t = this.FUu(t, !0)) ? (t = t.RoleLinkAudio, AudioSystem_1.AudioSystem.PostEvent(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[BattleLink]播放主控角色Link语音", ["Event", t])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 42, "[BattleLink]播放Link语音时获取当前角色配置失败", ["RoleId";
+                this.Oll < 0 ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 43, "[BattleLink]播放Link语音时获取当前角色失败", ["RoleId";
+this.Oll]) : (t = 0 !== this.xld ? this.xld : this.Oll, (t = this.FUu(t, !0)) ? (t = t.RoleLinkAudio, AudioSystem_1.AudioSystem.PostEvent(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 43, "[BattleLink]播放主控角色Link语音", ["Event", t])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 43, "[BattleLink]播放Link语音时获取当前角色配置失败", ["RoleId";
 this.Oll]))
             }
             InitBeforeStart()

@@ -98,7 +98,7 @@ class MotorcycleArrowBattleProgressItem extends UiPanelBase_1.UiPanelBase
         var t;
         i = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
         i = ModelManager_1.ModelManager.SceneTeamModel.GetTeamPlayerData(i)?.GetCurrentGroup()?.GetCurrentRole()?.RoleId;
-        i ? (t = (i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i)).RoleHeadIconCircle; this.SetTextureShowUntilLoaded(t; this.GetTexture(4)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i.Name)) : Log_1.Log.CheckError() && Log_1.Log.Error("CommonGameMainView", 85, "[摩托战斗]获取不到当前角色id")
+        i ? (t = (i = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i)).RoleHeadIconCircle; this.SetTextureShowUntilLoaded(t; this.GetTexture(4)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3), i.Name)) : Log_1.Log.CheckError() && Log_1.Log.Error("CommonGameMainView", 86, "[摩托战斗]获取不到当前角色id")
     }
     async InitBossHeadItem()
     {
@@ -106,7 +106,7 @@ class MotorcycleArrowBattleProgressItem extends UiPanelBase_1.UiPanelBase
         e = t.LevelConfig?.SubLevels;
         if (e && 0 !== e.length)
         {
-            if (this.oOg = 2 === t.LevelConfig.LevelType; this.BarLength <= 0) Log_1.Log.CheckError() && Log_1.Log.Error("CommonGameMainView", 85, "[摩托战斗]获取不到进度条长度");
+            if (this.oOg = 2 === t.LevelConfig.LevelType; this.BarLength <= 0) Log_1.Log.CheckError() && Log_1.Log.Error("CommonGameMainView", 86, "[摩托战斗]获取不到进度条长度");
             else if (!(0 < this.HeadItemList.length))
             {
                 var s = e.length;
@@ -115,20 +115,20 @@ class MotorcycleArrowBattleProgressItem extends UiPanelBase_1.UiPanelBase
                 if (this.oOg)
                 {
                     this.SubBarLength = this.BarLength / FOREVER_LEVEL_PERCOUNT;
-                    this.XVg = FOREVER_LEVEL_PERCOUNT, Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonGameMainView", 85, "[摩托战斗]初始化boss头像");
+                    this.XVg = FOREVER_LEVEL_PERCOUNT, Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonGameMainView", 86, "[摩托战斗]初始化boss头像");
                     for (let t = 0; t < FOREVER_LEVEL_PERCOUNT; t++) i += this.SubBarLength, h.push(this.oof(i))
                 }
                 else
                 {
                     this.SubBarLength = this.BarLength / s;
-                    this.XVg = s, Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonGameMainView", 85, "[摩托战斗]初始化boss头像");
+                    this.XVg = s, Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonGameMainView", 86, "[摩托战斗]初始化boss头像");
                     for (let t = 0; t < s; t++) i += this.SubBarLength, h.push(this.oof(i))
                 }
                 await Promise.all(h);
                 this.Refresh(t.SubLevelIndex, t.IsInBossBattle)
             }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("CommonGameMainView", 85, "[摩托战斗]获取不到子关卡配置")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("CommonGameMainView", 86, "[摩托战斗]获取不到子关卡配置")
     }
     async oof(t)
     {
@@ -220,7 +220,7 @@ class MotorcycleBossHeadItem extends UiPanelBase_1.UiPanelBase
     }
     SetBossState(t; i = !1)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonGameMainView", 85, "[摩托战斗]设置boss头像状态", ["state", t], ["prevState";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonGameMainView", 86, "[摩托战斗]设置boss头像状态", ["state", t], ["prevState";
 this.BossState]);
         this.BossState === t && !i || (this.BossState = t; this.Refresh())
     }

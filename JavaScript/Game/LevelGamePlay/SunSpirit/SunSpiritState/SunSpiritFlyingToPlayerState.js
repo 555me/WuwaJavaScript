@@ -21,8 +21,8 @@ class SunSpiritFlyingToPlayerState extends SunSpiritFlyingEffectState_1.SunSpiri
         this.GearConfigId = e;
         this.GearSocketIndex = a;
         this.feg = 0;
-        this.FlyingTargetGetter = (t, i) => (this.qYf() || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SunSpirit", 39, "日灵: SunSpiritFlyingToPlayerState.FlyingTargetGetter缓存的目标位置已过时，重新查询可用位置", ["SpiritConfigId";
-this.SunSpiritData.ConfigId]); this.geg()); this.dqf && this.mqf ? (t.DeepCopy(this.dqf), i.DeepCopy(this.mqf), !0) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: SunSpiritFlyingToPlayerState.FlyingTargetGetter缓存的目标位置为空", ["SpiritConfigId";
+        this.FlyingTargetGetter = (t, i) => (this.qYf() || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("SunSpirit", 40, "日灵: SunSpiritFlyingToPlayerState.FlyingTargetGetter缓存的目标位置已过时，重新查询可用位置", ["SpiritConfigId";
+this.SunSpiritData.ConfigId]); this.geg()); this.dqf && this.mqf ? (t.DeepCopy(this.dqf), i.DeepCopy(this.mqf), !0) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 40, "日灵: SunSpiritFlyingToPlayerState.FlyingTargetGetter缓存的目标位置为空", ["SpiritConfigId";
 this.SunSpiritData.ConfigId]), !1));
         this.dqf = void 0;
         this.mqf = void 0;
@@ -56,13 +56,13 @@ this.SunSpiritData.ConfigId]), !1));
                     if (!r.IsZero()) return this.dqf && this.mqf || (this.dqf = Vector_1.Vector.Create(); this.mqf = Quat_1.Quat.Create());
                     this.dqf.DeepCopy(r), void this.mqf.FromUeQuat(i.ActorQuatProxy)
                 }
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: SunSpiritFlyingToPlayerState.UpdateFlyingTargetCache 查找角色附近的可用位置失败", ["SpiritConfigId";
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 40, "日灵: SunSpiritFlyingToPlayerState.UpdateFlyingTargetCache 查找角色附近的可用位置失败", ["SpiritConfigId";
 this.SunSpiritData.ConfigId], ["TargetLocation", i.ActorLocationProxy])
             }
-            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: SunSpiritFlyingToPlayerState.UpdateFlyingTargetCache 更新目标位置失败，找不到目标角色", ["SpiritConfigId";
+            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 40, "日灵: SunSpiritFlyingToPlayerState.UpdateFlyingTargetCache 更新目标位置失败，找不到目标角色", ["SpiritConfigId";
 this.SunSpiritData.ConfigId])
         }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: SunSpiritFlyingToPlayerState.UpdateFlyingTargetCache 更新目标位置失败，配置获取失败", ["SpiritConfigId";
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 40, "日灵: SunSpiritFlyingToPlayerState.UpdateFlyingTargetCache 更新目标位置失败，配置获取失败", ["SpiritConfigId";
 this.SunSpiritData.ConfigId]);
         this.dqf = void 0;
         this.mqf = void 0
@@ -79,11 +79,11 @@ this.SunSpiritData.ConfigId]);
         if (!t) return !1;
         if (this.feg = t.FlyFromGearToPlayerMaxOffsetForReQueryTargetLoc * t.FlyFromGearToPlayerMaxOffsetForReQueryTargetLoc, !this.SunSpiritData.Transform || this.SunSpiritData.Transform.GetLocation().IsZero())
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 39, "日灵: SunSpiritFlyingToPlayerState.OnEnter 找不到已有位置，重设飞行起点", ["SpiritConfigId";
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("SunSpirit", 40, "日灵: SunSpiritFlyingToPlayerState.OnEnter 找不到已有位置，重设飞行起点", ["SpiritConfigId";
 this.SunSpiritData.ConfigId]);
             var t = Vector_1.Vector.Create();
             i = Quat_1.Quat.Create();
-            if (!(ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(this.GearConfigId)?.Entity?.GetComponent(351))?.GetSunSpiritSocketLocAndRot(this.GearSocketIndex, t, i)) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 39, "日灵: SunSpiritFlyingToPlayerState.OnEnter 重设飞行起点位置失败", ["SpiritConfigId";
+            if (!(ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(this.GearConfigId)?.Entity?.GetComponent(351))?.GetSunSpiritSocketLocAndRot(this.GearSocketIndex, t, i)) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("SunSpirit", 40, "日灵: SunSpiritFlyingToPlayerState.OnEnter 重设飞行起点位置失败", ["SpiritConfigId";
 this.SunSpiritData.ConfigId]), !1;
             this.SunSpiritData.SetLocationAndRotation(t, i)
         }

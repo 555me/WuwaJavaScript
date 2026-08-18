@@ -50,25 +50,25 @@ class ActivityFeiXuePreheatController extends ActivityControllerBase_1.ActivityC
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(25452; this.OnFeiXuePreheatInfoUpdateNotify)
+        Net_1.Net.Register(24338; this.OnFeiXuePreheatInfoUpdateNotify)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(25452)
+        Net_1.Net.UnRegister(24338)
     }
     static GetActivityData()
     {
         var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(ActivityFeiXuePreheatController.ActivityId);
         if (e) return e;
-        Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 43, "飞雪预热活动数据更新错误，没有活动数据:", ["ActivityId:", ActivityFeiXuePreheatController.ActivityId])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 44, "飞雪预热活动数据更新错误，没有活动数据:", ["ActivityId:", ActivityFeiXuePreheatController.ActivityId])
     }
     RequestTaskReward(e, t)
     {
         var r;
         i = ActivityFeiXuePreheatController.GetActivityData();
-        i && ((r = new Protocol_1.Aki.Protocol.v8g).w6n = e; e = i.GetClaimableTaskIdList(); r.E8g = e, Net_1.Net.Call(19682, r; e =>
+        i && ((r = new Protocol_1.Aki.Protocol.v8g).w6n = e; e = i.GetClaimableTaskIdList(); r.E8g = e, Net_1.Net.Call(22341, r; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 24434) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ActivityFeiXuePreheatController.ActivityId), t?.()))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27679) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ActivityFeiXuePreheatController.ActivityId), t?.()))
         }))
     }
     async OnOpenSubView(e)

@@ -48,7 +48,7 @@ class CurveControlBase
     }
     Stop(t = !1)
     {
-        t ? (this.Zst = 3; this.CurTime = this.StartTime + this.LoopTime + this.EndTime) : (this.Zst = 2; this.CurTime = this.StartTime + this.LoopTime), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItemCurveControl", 31, "[CurveControlBase.Stop]", ["Stage";
+        t ? (this.Zst = 3; this.CurTime = this.StartTime + this.LoopTime + this.EndTime) : (this.Zst = 2; this.CurTime = this.StartTime + this.LoopTime), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItemCurveControl", 32, "[CurveControlBase.Stop]", ["Stage";
 this.Zst], ["Time";
 this.CurTime])
     }
@@ -77,7 +77,7 @@ this.CurTime])
             if (!(this.CurTime > this.StartTime + this.LoopTime && this.CurTime < this.StartTime + this.LoopTime + this.EndTime)) return !(this.Zst = 3);
             this.Zst = 2
         }
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItemCurveControl", 31, "[CurveControlBase.TickStage]", ["Stage";
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItemCurveControl", 32, "[CurveControlBase.TickStage]", ["Stage";
 this.Zst], ["Time";
 this.CurTime]), !0
     }
@@ -117,7 +117,7 @@ class ChargeSlashCurveControl extends(exports.CurveControlBase = CurveControlBas
         const s = t.CurveControlConfig;
         this.pb1 = s.UpHeight, s.UpCurvePath && !StringUtils_1.StringUtils.IsEmpty(s.UpCurvePath) && ResourceSystem_1.ResourceSystem.LoadAsync(s.UpCurvePath, UE.CurveFloat; t =>
         {
-            t ? this.vb1 = t : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItemCurveControl", 31, "[ChargeSlashCurveControl.OnInit] RiseCurve Load Failed", ["Path", s.UpCurvePath])
+            t ? this.vb1 = t : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItemCurveControl", 32, "[ChargeSlashCurveControl.OnInit] RiseCurve Load Failed", ["Path", s.UpCurvePath])
         })
     }
     OnStart()
@@ -130,7 +130,7 @@ class ChargeSlashCurveControl extends(exports.CurveControlBase = CurveControlBas
     TickStartStage()
     {
         var t, s;
-        this.vb1 ? (this.rB1 || (this.rB1 = !0; this.Lie?.HasTag(rebornPerformanceTagId) && this.Lie?.RemoveTag(rebornPerformanceTagId); this.Lie?.AddTag(raisePerformanceTagId)); t = this.CurTime / this.StartTime; t = this.vb1.GetFloatValue(t), (s = Vector_1.Vector.Create()).DeepCopy(this.esr), s.Z += t * this.pb1; this.Hte.SetActorLocation(s.ToUeVector(), "ChargeSlashCurveControl.StartStage")) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItemCurveControl", 31, "[ChargeSlashCurveControl.TickStartStage] RiseCurve is null", ["PbDataId";
+        this.vb1 ? (this.rB1 || (this.rB1 = !0; this.Lie?.HasTag(rebornPerformanceTagId) && this.Lie?.RemoveTag(rebornPerformanceTagId); this.Lie?.AddTag(raisePerformanceTagId)); t = this.CurTime / this.StartTime; t = this.vb1.GetFloatValue(t), (s = Vector_1.Vector.Create()).DeepCopy(this.esr), s.Z += t * this.pb1; this.Hte.SetActorLocation(s.ToUeVector(), "ChargeSlashCurveControl.StartStage")) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItemCurveControl", 32, "[ChargeSlashCurveControl.TickStartStage] RiseCurve is null", ["PbDataId";
 this.Hte?.CreatureData.GetPbDataId()])
     }
     TickEndStage()

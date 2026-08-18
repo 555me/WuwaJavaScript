@@ -138,7 +138,7 @@ class BattleTimeDilationButton extends FormationExtraButton_1.FormationExtraButt
     }
     u2d()
     {
-        if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 57, "[BattleTimeDilationButton]"); this.o1h()) switch (ModelManager_1.ModelManager.BattleUiModel.CurrentTimeDilationSkillState)
+        if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 58, "[BattleTimeDilationButton]"); this.o1h()) switch (ModelManager_1.ModelManager.BattleUiModel.CurrentTimeDilationSkillState)
         {
             case 0:
                 ModelManager_1.ModelManager.BattleUiModel.SetTimeDilationState(1);
@@ -152,7 +152,7 @@ class BattleTimeDilationButton extends FormationExtraButton_1.FormationExtraButt
     }
     X2d()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 57, "[BattleTimeDilationButton]ClearAction");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 58, "[BattleTimeDilationButton]ClearAction");
         this.o1h() && (this.q6d && (EffectSystem_1.EffectSystem.StopEffectById(this.q6d, "[BattleTimeDilationButton]ClearAction", !0); this.q6d = 0); this.Lod && (ModelManager_1.ModelManager.ScreenEffectModel?.EndScreenEffect(this.Lod); this.Lod = 0); 1 === ModelManager_1.ModelManager.BattleUiModel.CurrentTimeDilationSkillState) && ModelManager_1.ModelManager.BattleUiModel.SetTimeDilationState(2)
     }
     Mtm()

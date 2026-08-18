@@ -107,7 +107,7 @@ class SpringManorConfig extends ConfigBase_1.ConfigBase
     GetPhantomExtraConfigByBodySize(e)
     {
         var r = ExhibitPhantomByBodyType_1.configExhibitPhantomByBodyType.GetConfigList(e);
-        return void 0 === r ? (Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 58, "PhantomExtraConfig Invalid size", ["size", e]), []) : r
+        return void 0 === r ? (Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 59, "PhantomExtraConfig Invalid size", ["size", e]), []) : r
     }
     GetFunctionConfigById(e)
     {

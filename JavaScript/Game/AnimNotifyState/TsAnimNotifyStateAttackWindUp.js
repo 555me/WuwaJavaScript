@@ -9,8 +9,9 @@ TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 SkeletalMeshEffectContext_1 = require("../Effect/EffectContext/SkeletalMeshEffectContext");
 EffectSystem_1 = require("../Effect/EffectSystem");
 GlobalData_1 = require("../GlobalData");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
 entityEffectMap = new Map;
-class TsAnimNotifyStateAttackWindUp extends UE.KuroAnimNotifyState
+class TsAnimNotifyStateAttackWindUp extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -18,7 +19,9 @@ class TsAnimNotifyStateAttackWindUp extends UE.KuroAnimNotifyState
         this.Info = void 0
     }
     Constructor()
-    {}
+    {
+        super.Constructor()
+    }
     K2_NotifyBegin(e, i, f)
     {
         if (!this.Info) return !1;

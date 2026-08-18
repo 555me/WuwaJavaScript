@@ -55,7 +55,7 @@ class GridPathFinder
                 for (const d of this.hB.GetSurroundingNodes(s.Position)) !d.IsOnClosedList && (r = s.G + d.Cost, !d.IsOnOpenList || r < d.G) && (d.SetG(r); d.ParentNode = s, d.IsOnOpenList ? d.ParentNode = s : (d.IsOnOpenList = !0; this.oFc.push(d)));
                 if (++i > MathUtils_1.MathUtils.Int32Max)
                 {
-                    Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 37, "[GridPathFinder] 寻路搜索次数过多中止");
+                    Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 38, "[GridPathFinder] 寻路搜索次数过多中止");
                     break
                 }
             }

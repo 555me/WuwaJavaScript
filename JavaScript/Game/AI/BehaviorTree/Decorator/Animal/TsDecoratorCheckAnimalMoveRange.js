@@ -26,7 +26,7 @@ class TsDecoratorCheckAnimalMoveRange extends UE.BTDecorator_BlueprintBase
     {
         var r;
         n = e.AiController;
-        return n ? (this.IsInitTsVariables || (this.IsInitTsVariables = !0; r = n.CharActorComp.Entity; this.InitRangeInfo(r)), !this.RangeInfo || this.RangeInfo.IsInRange(n.CharActorComp.ActorLocationProxy)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "错误的Controller类型", ["Type";
+        return n ? (this.IsInitTsVariables || (this.IsInitTsVariables = !0; r = n.CharActorComp.Entity; this.InitRangeInfo(r)), !this.RangeInfo || this.RangeInfo.IsInRange(n.CharActorComp.ActorLocationProxy)) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 30, "错误的Controller类型", ["Type";
 e.GetClass().GetName()]), !1)
     }
     InitRangeInfo(e)

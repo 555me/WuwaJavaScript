@@ -306,7 +306,7 @@ class WorldTeamPlayerFightInfo
         this.FGi = t;
         this.VGi = e;
         this.XGi = o;
-        this.$Gi = r, Info_1.Info.IsPs5Platform() ? (this.xA0 = s; this.bSl = i) : (this.xA0 = h; this.bSl = n)
+        this.$Gi = r, Info_1.Info.IsPs5Platform() ? (this.cU0 = s; this.bSl = i) : (this.cU0 = h; this.bSl = n)
     }
     get PlayerId()
     {
@@ -347,7 +347,7 @@ class WorldTeamPlayerFightInfo
     }
     get ThirdPartyId()
     {
-        return this.xA0
+        return this.cU0
     }
 }
 exports.WorldTeamPlayerFightInfo = WorldTeamPlayerFightInfo;

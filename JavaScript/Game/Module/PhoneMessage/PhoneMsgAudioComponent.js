@@ -26,9 +26,9 @@ class PhoneMsgAudioComponent
         this.pRC = void 0;
         this.vRC = void 0;
         this.yRC = void 0;
-        this.idv = () =>
+        this.kpv = () =>
         {
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 43, "[PhoneMsgAudioComponent] 音频加载超时");
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 44, "[PhoneMsgAudioComponent] 音频加载超时");
             this.StopAudio();
             this.yRC?.()
         }
@@ -41,7 +41,7 @@ class PhoneMsgAudioComponent
     }
     TryPlayPhoneMessageVoice(t)
     {
-        if (this.sye || this.v$e) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 43, "正在播放音频，无法同时播放"), !1;
+        if (this.sye || this.v$e) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 44, "正在播放音频，无法同时播放"), !1;
         t = t.PlayVoice ? PlotAudioById_1.configPlotAudioById.GetConfig(t.TidTalk) : void 0;
         if (!t) return !1;
         t = PlotAudioModel_1.PlotAudioModel.GetExternalSourcesMediaName(t);
@@ -54,14 +54,14 @@ class PhoneMsgAudioComponent
             CallbackMask: 9,
             CallbackHandler: (t, o) =>
             {
-                this.rdv(i, t, o)
+                this.Gpv(i, t, o)
             }
         });
-        this.odv(), !0
+        this.qpv(), !0
     }
     StopAudio()
     {
-        this.ndv();
+        this.Opv();
         this.wTt++, AudioSystem_1.AudioSystem.ExecuteAction(this.lZi, 0,
         {
             TransitionDuration: 0
@@ -70,15 +70,15 @@ class PhoneMsgAudioComponent
         this.sye = !1;
         this.v$e = !1
     }
-    odv()
+    qpv()
     {
-        this.CRC || (this.v$e ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 43, "[PhoneMsgAudioComponent] 正在加载音频，无法添加音频加载超时定时器") : this.sye ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 43, "[PhoneMsgAudioComponent] 正在播放音频，无法添加音频加载超时定时器") : this.CRC = TimerSystem_1.GameplayTimerSystem.Delay(this.idv, MAX_LOAD_AUDIO_TIME))
+        this.CRC || (this.v$e ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 44, "[PhoneMsgAudioComponent] 正在加载音频，无法添加音频加载超时定时器") : this.sye ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 44, "[PhoneMsgAudioComponent] 正在播放音频，无法添加音频加载超时定时器") : this.CRC = TimerSystem_1.GameplayTimerSystem.Delay(this.kpv, MAX_LOAD_AUDIO_TIME))
     }
-    ndv()
+    Opv()
     {
         this.CRC && (TimerSystem_1.GameplayTimerSystem.Remove(this.CRC); this.CRC = void 0)
     }
-    rdv(t, o, i)
+    Gpv(t, o, i)
     {
         t === this.wTt && (0 === o ? this.wvo() : 3 === o && this.Rlg())
     }
@@ -86,7 +86,7 @@ class PhoneMsgAudioComponent
     {
         this.v$e = !1;
         this.sye = !0;
-        this.ndv();
+        this.Opv();
         this.pRC?.()
     }
     wvo()

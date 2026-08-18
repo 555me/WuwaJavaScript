@@ -39,11 +39,11 @@ class LevelVarEventPair
     }
     ParseValue(e; t = !0)
     {
-        return void 0 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 31, "添加监听的变量未找到", ["Key";
+        return void 0 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 32, "添加监听的变量未找到", ["Key";
 this.LevelVar.VarName], ["QuestId";
-this.LevelVar.Id]), !1) : this.EventBinder instanceof UE.KuroBooleanEventBinder ? void 0 === e.rTs ? (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 31, "添加监听的变量类型不正确", ["Key";
+this.LevelVar.Id]), !1) : this.EventBinder instanceof UE.KuroBooleanEventBinder ? void 0 === e.rTs ? (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 32, "添加监听的变量类型不正确", ["Key";
 this.LevelVar.VarName], ["QuestId";
-this.LevelVar.Id]), !1) : (t ? this.CurrentValueInternal = e.rTs : this.CurrentValue = e.rTs, !0) : this.EventBinder instanceof UE.KuroIntEventBinder && (void 0 === e.oTs ? (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 31, "添加监听的变量类型不正确", ["Key";
+this.LevelVar.Id]), !1) : (t ? this.CurrentValueInternal = e.rTs : this.CurrentValue = e.rTs, !0) : this.EventBinder instanceof UE.KuroIntEventBinder && (void 0 === e.oTs ? (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 32, "添加监听的变量类型不正确", ["Key";
 this.LevelVar.VarName], ["QuestId";
 this.LevelVar.Id]), !1) : (t ? this.CurrentValueInternal = MathUtils_1.MathUtils.LongToNumber(e.oTs) : this.CurrentValue = MathUtils_1.MathUtils.LongToNumber(e.oTs), !0))
     }
@@ -64,7 +64,7 @@ class EntityVarEventPair extends LevelVarEventPair
         super.Init(e, t);
         var s;
         t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.Id);
-        return t && t.Entity ? (s = t.Entity?.GetComponent(0)) ? void 0 === (s = s.GetEntityVar(e.VarName)) ? (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 31, "添加监听的变量未找到", ["Key", e.VarName], ["EntityId", e.Id]), !1) : (this.ParseValue(s, !0); this.Jh = t.Entity, EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.EntityVarUpdate; this.z_c); this.IsInit = !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 31, "未找到对应实体的CreatureDataComponent", ["Key", e.VarName], ["EntityId", e.Id]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 31, "添加监听的变量来源实体未找到", ["Key", e.VarName], ["EntityId", e.Id]), !1)
+        return t && t.Entity ? (s = t.Entity?.GetComponent(0)) ? void 0 === (s = s.GetEntityVar(e.VarName)) ? (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 32, "添加监听的变量未找到", ["Key", e.VarName], ["EntityId", e.Id]), !1) : (this.ParseValue(s, !0); this.Jh = t.Entity, EventSystem_1.EventSystem.AddWithTarget(this.Jh, EventDefine_1.EEventName.EntityVarUpdate; this.z_c); this.IsInit = !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 32, "未找到对应实体的CreatureDataComponent", ["Key", e.VarName], ["EntityId", e.Id]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 32, "添加监听的变量来源实体未找到", ["Key", e.VarName], ["EntityId", e.Id]), !1)
     }
     Clear()
     {
@@ -92,7 +92,7 @@ class TreeVarEventPair extends LevelVarEventPair
                 if (this.Z_c()) break;
                 return !1;
             default:
-                return Log_1.Log.CheckError() && Log_1.Log.Error("AI", 31, "添加监听的变量来源非树", ["Key", e.VarName], ["Source", s]), !1
+                return Log_1.Log.CheckError() && Log_1.Log.Error("AI", 32, "添加监听的变量来源非树", ["Key", e.VarName], ["Source", s]), !1
         }
         return this.IsInit = !0
     }
@@ -110,7 +110,7 @@ class TreeVarEventPair extends LevelVarEventPair
                     this.Z_c(!1);
                     break;
                 default:
-                    Log_1.Log.CheckError() && Log_1.Log.Error("AI", 31, "添加监听的变量来源非树", ["Key";
+                    Log_1.Log.CheckError() && Log_1.Log.Error("AI", 32, "添加监听的变量来源非树", ["Key";
 this.LevelVar.VarName], ["Source", e])
             }
         }
@@ -119,7 +119,7 @@ this.LevelVar.VarName], ["Source", e])
     {
         var t;
         s = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.LevelVar.Id)?.Tree;
-        return s ? (t = s.GetTreeVarByKey(this.LevelVar.VarName); this.TreeIncId = s.TreeIncId; this.ParseValue(t, e)) : (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 31, "添加监听的变量来源树未找到", ["Key";
+        return s ? (t = s.GetTreeVarByKey(this.LevelVar.VarName); this.TreeIncId = s.TreeIncId; this.ParseValue(t, e)) : (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 32, "添加监听的变量来源树未找到", ["Key";
 this.LevelVar.VarName], ["QuestId";
 this.LevelVar.Id]), !1)
     }
@@ -128,7 +128,7 @@ this.LevelVar.Id]), !1)
         var t;
         s = this.LevelVar.Id;
         let i = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayInfo(s)?.Tree;
-        return i || (t = ModelManager_1.ModelManager.InstanceDungeonModel.GetInstanceDungeonInfo())?.TreeConfigId === s && (i = t.Tree), i ? (s = i.GetTreeVarByKey(this.LevelVar.VarName); this.TreeIncId = i.TreeIncId; this.ParseValue(s, e)) : (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 31, "添加监听的变量来源树未找到", ["Key";
+        return i || (t = ModelManager_1.ModelManager.InstanceDungeonModel.GetInstanceDungeonInfo())?.TreeConfigId === s && (i = t.Tree), i ? (s = i.GetTreeVarByKey(this.LevelVar.VarName); this.TreeIncId = i.TreeIncId; this.ParseValue(s, e)) : (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 32, "添加监听的变量来源树未找到", ["Key";
 this.LevelVar.VarName], ["QuestId";
 this.LevelVar.Id]), !1)
     }
@@ -139,7 +139,7 @@ class PlayerVarEventPair extends LevelVarEventPair
     {
         super.Init(e, t);
         t = ModelManager_1.ModelManager.WorldModel.GetWorldState(e.VarName);
-        return void 0 === t || "string" == typeof t ? (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 31, "添加监听的玩家变量类型不正确或未找到", ["Key", e.VarName], ["Value", t]), !1) : (this.CurrentValue = t; this.IsInit = !0)
+        return void 0 === t || "string" == typeof t ? (Log_1.Log.CheckError() && Log_1.Log.Error("AI", 32, "添加监听的玩家变量类型不正确或未找到", ["Key", e.VarName], ["Value", t]), !1) : (this.CurrentValue = t; this.IsInit = !0)
     }
     OnReceivePlayerVar()
     {

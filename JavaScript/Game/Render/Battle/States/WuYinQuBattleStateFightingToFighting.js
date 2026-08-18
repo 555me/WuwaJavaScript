@@ -23,11 +23,11 @@ class WuYinQuBattleStateFightingToFighting extends WuYinQuBattleStateBase_1.defa
     OnEnter(e)
     {
         const t = this.Owner.GetKuroLevelSequenceActor();
-        t && UE.KismetSystemLibrary.IsValid(t) && UE.KismetSystemLibrary.IsValid(t.SequencePlayer) ? (this.Jar = t?.GetSequence(), UE.KismetSystemLibrary.IsValid(this.Jar) ? (t.SetSequence(this.Jar); this.Zar()) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderBattle", 38, "进入战斗过渡状态时没有Sequence资源，开始资源加载。"); this.zar = ResourceSystem_1.ResourceSystem.LoadAsync(t.LevelSequence.AssetPathName.toString(), UE.LevelSequence; e =>
+        t && UE.KismetSystemLibrary.IsValid(t) && UE.KismetSystemLibrary.IsValid(t.SequencePlayer) ? (this.Jar = t?.GetSequence(), UE.KismetSystemLibrary.IsValid(this.Jar) ? (t.SetSequence(this.Jar); this.Zar()) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderBattle", 39, "进入战斗过渡状态时没有Sequence资源，开始资源加载。"); this.zar = ResourceSystem_1.ResourceSystem.LoadAsync(t.LevelSequence.AssetPathName.toString(), UE.LevelSequence; e =>
         {
-            this.zar = ResourceSystem_1.ResourceSystem.InvalidId, UE.KismetSystemLibrary.IsValid(e) ? (this.Jar = e; t.SetSequence(this.Jar); this.Zar()) : Log_1.Log.CheckError() && Log_1.Log.Error("RenderBattle", 38, "进入战斗过渡状态时没有Sequence资源，资源加载失败。", ["WuYinQuBattleActor";
+            this.zar = ResourceSystem_1.ResourceSystem.InvalidId, UE.KismetSystemLibrary.IsValid(e) ? (this.Jar = e; t.SetSequence(this.Jar); this.Zar()) : Log_1.Log.CheckError() && Log_1.Log.Error("RenderBattle", 39, "进入战斗过渡状态时没有Sequence资源，资源加载失败。", ["WuYinQuBattleActor";
 this.Owner?.GetName()])
-        }))) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderBattle", 38, "进入战斗过渡状态时没有SequencePlayer", ["WuYinQuBattleActor";
+        }))) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderBattle", 39, "进入战斗过渡状态时没有SequencePlayer", ["WuYinQuBattleActor";
 this.Owner?.GetName()])
     }
     Zar()
@@ -61,7 +61,7 @@ this.Owner?.GetName()])
     {
         Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderBattle", 11, "退出战斗过度阶段");
         this.Jar = void 0;
-        this.zar !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.zar); this.zar = ResourceSystem_1.ResourceSystem.InvalidId, Log_1.Log.CheckError()) && Log_1.Log.Error("RenderBattle", 38, "退出战斗过渡状态时还在加载资源，取消资源加载")
+        this.zar !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.zar); this.zar = ResourceSystem_1.ResourceSystem.InvalidId, Log_1.Log.CheckError()) && Log_1.Log.Error("RenderBattle", 39, "退出战斗过渡状态时还在加载资源，取消资源加载")
     }
 }
 exports.default = WuYinQuBattleStateFightingToFighting;

@@ -25,17 +25,17 @@ class FlyingFeatherController extends ControllerBase_1.ControllerBase
     }
     static StartFlyingFeatherScanEffect(t)
     {
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 31, "[FlyingFeatherController] StartChargeSlashScanEffect");
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 32, "[FlyingFeatherController] StartChargeSlashScanEffect");
         this._A++, ResourceSystem_1.ResourceSystem.LoadAsync(SCAN_EFFECT_CLASS_PATH, UE.Class; e =>
         {
-            e ? ((e = ActorSystem_1.ActorSystem.Spawn(e, t, void 0)).StartScanEffect(); this.Mjd.set(this._A, new SpecificScanEffectData_1.SpecificScanEffectData(this._A, e; t.GetLocation(), 2))) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 31, "加载飞雷神扫描特效失败", ["path", SCAN_EFFECT_CLASS_PATH])
+            e ? ((e = ActorSystem_1.ActorSystem.Spawn(e, t, void 0)).StartScanEffect(); this.Mjd.set(this._A, new SpecificScanEffectData_1.SpecificScanEffectData(this._A, e; t.GetLocation(), 2))) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 32, "加载飞雷神扫描特效失败", ["path", SCAN_EFFECT_CLASS_PATH])
         });
         this._A
     }
     static StopFlyingFeatherScanEffect(e)
     {
         var t = this.Mjd.get(e);
-        t ? (ActorSystem_1.ActorSystem.Put("StopChargeSlashScanEffect", t.EffectActor); this.Mjd.delete(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 31, "[StopFlyingFeatherScanEffect] data is null", ["id", e])
+        t ? (ActorSystem_1.ActorSystem.Put("StopChargeSlashScanEffect", t.EffectActor); this.Mjd.delete(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 32, "[StopFlyingFeatherScanEffect] data is null", ["id", e])
     }
     static StopAllFlyingFeatherScanEffect()
     {

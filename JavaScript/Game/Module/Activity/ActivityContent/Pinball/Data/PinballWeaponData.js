@@ -32,7 +32,7 @@ class PinballWeaponData
         this.RoleId = t.Q6n;
         this.SubEntryId = t.uPC;
         t = ConfigManager_1.ConfigManager.PinballConfig?.GetPinballWeaponConfigById(this.Id);
-        t ? (this.MainEntryId = t.MainEntry; this.Quality = t.QualityId; this.Name = t.Name; this.Type = t.Type; this.Icon = t.Icon; this.PersonType = t.PersonType; this.PropList.length = 0; this.PropList.push(...t.PropList)) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 87, "武器配置不存在", ["Id";
+        t ? (this.MainEntryId = t.MainEntry; this.Quality = t.QualityId; this.Name = t.Name; this.Type = t.Type; this.Icon = t.Icon; this.PersonType = t.PersonType; this.PropList.length = 0; this.PropList.push(...t.PropList)) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 88, "武器配置不存在", ["Id";
 this.Id])
     }
     GetCanDecompose()

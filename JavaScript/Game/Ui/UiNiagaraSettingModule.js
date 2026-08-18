@@ -16,7 +16,7 @@ class UiNiagaraSettingModule extends UiResourceLoadModule_1.UiResourceLoadModule
     {
         GlobalData_1.GlobalData.World && o && o.IsValid() && (this.CancelResource(o); e = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.NiagaraSystem, (e, a) =>
         {
-            this.DeleteResourceHandle(o), o.IsValid() && (e && e.IsValid() ? (o.SetNiagaraSystem(e), i?.(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("UiImageSetting", 37, `设置NiagaraSystem失败，Niagara资源加载失败，资源路径：${a}}`), i?.(!1)))
+            this.DeleteResourceHandle(o), o.IsValid() && (e && e.IsValid() ? (o.SetNiagaraSystem(e), i?.(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("UiImageSetting", 38, `设置NiagaraSystem失败，Niagara资源加载失败，资源路径：${a}}`), i?.(!1)))
         }, 100, a); this.SetResourceId(o, e))
     }
     async SetNiagaraByPathAsync(e, o; a = "js_undefined")
@@ -28,7 +28,7 @@ class UiNiagaraSettingModule extends UiResourceLoadModule_1.UiResourceLoadModule
             e = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.NiagaraSystem, (e, a) =>
             {
                 i.SetResult();
-                this.DeleteResourceHandle(o), o.IsValid() && (e && e.IsValid() ? o.SetNiagaraSystem(e) : Log_1.Log.CheckError() && Log_1.Log.Error("UiImageSetting", 37, `设置NiagaraSystem失败，Niagara资源加载失败，资源路径：${a}}`))
+                this.DeleteResourceHandle(o), o.IsValid() && (e && e.IsValid() ? o.SetNiagaraSystem(e) : Log_1.Log.CheckError() && Log_1.Log.Error("UiImageSetting", 38, `设置NiagaraSystem失败，Niagara资源加载失败，资源路径：${a}}`))
             }, 100, a);
             this.SetResourceId(o, e), await i.Promise
         }

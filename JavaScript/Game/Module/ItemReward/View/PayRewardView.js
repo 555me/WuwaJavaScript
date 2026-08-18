@@ -44,6 +44,10 @@ class PayRewardView extends UiViewBase_1.UiViewBase
     {
         return this.GetGridLayout(e)
     }
+    GetButtonForComponent(e)
+    {
+        return this.GetButton(e)
+    }
     OnRegisterComponent()
     {
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIGridLayout]];
@@ -73,7 +77,8 @@ this.dSt]]
             LeftButton: 5,
             RightButton: 6,
             RewardItemLoopListItem: 7,
-            ListContentItem: 8
+            ListContentItem: 8,
+            MaskButton: 0
         }, e), Promise.resolve()
     }
     async OnBeforeStartAsync()

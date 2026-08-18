@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.TipsPinballItemData = exports.TipsFurnitureData = exports.TipsRoleSkinData = exports.TipsHonamiStoryData = exports.TipsAbyssDangoData = exports.TipsCardData = exports.TipsOverPowerData = exports.TipsCharacterData = exports.TipsVisionData = exports.TipsWeaponData = exports.TipsMaterialData = exports.ItemTipsData = void 0;
+exports.TipsPinballItemData = exports.TipsFurnitureData = exports.TipsRoleSkinData = exports.TipsHonamiStoryData = exports.TipsAbyssDangoData = exports.TipsHeadData = exports.TipsCardData = exports.TipsOverPowerData = exports.TipsCharacterData = exports.TipsVisionData = exports.TipsWeaponData = exports.TipsMaterialData = exports.ItemTipsData = void 0;
 const MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang");
 PhantomRarityByRare_1 = require("../../../../Core/Define/ConfigQuery/PhantomRarityByRare");
 Protocol_1 = require("../../../../Core/Define/Net/Protocol");
@@ -70,6 +70,7 @@ class TipsMaterialData extends(exports.ItemTipsData = ItemTipsData)
     {
         super(t);
         this.FunctionSpritePath = void 0;
+        this.EffectAutoLocalText = !0;
         this.ItemConfigType = void 0;
         this.ExTxtDescription = void 0;
         this.ItemType = 0;
@@ -87,7 +88,14 @@ class TipsMaterialData extends(exports.ItemTipsData = ItemTipsData)
             }
         var a;
         t = ModelManager_1.ModelManager.InventoryModel.GetCommonItemData(this.ConfigId; this.IncId);
-        t?.IsLimitTimeItem() && (t = t.GetEndTime(); t = TimeUtil_1.TimeUtil.GetDataFromTimeStamp(t * TimeUtil_1.TimeUtil.Millisecond); a = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_ItemExpired_text"); this.LimitTimeTxt = StringUtils_1.StringUtils.Format(a, t.Month, t.Day, t.Hour + ":" + t.Minute))
+        t?.IsLimitTimeItem() && (t = t.GetEndTime(); t = TimeUtil_1.TimeUtil.GetDataFromTimeStamp(t * TimeUtil_1.TimeUtil.Millisecond); a = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_ItemExpired_text"); this.LimitTimeTxt = StringUtils_1.StringUtils.Format(a, t.Month, t.Day, t.Hour + ":" + t.Minute));
+        this.fDv()
+    }
+    fDv()
+    {
+        var t, i;
+        s = ModelManager_1.ModelManager.PayShopModel?.TryGetPreviewPayGiftEntry(this.ConfigId);
+        s && (void 0 === this.LimitTimeTxt && 0 < s.EndStampSec && (t = TimeUtil_1.TimeUtil.GetDataFromTimeStamp(s.EndStampSec); i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Text_ItemExpired_text"); this.LimitTimeTxt = StringUtils_1.StringUtils.Format(i, t.Month, t.Day, t.Hour + ":" + t.Minute)), StringUtils_1.StringUtils.IsEmpty(s.Title) || (this.Title = s.Title), StringUtils_1.StringUtils.IsEmpty(s.RewardListDesc) || (this.TxtEffect = s.RewardListDesc; this.TxtDescription = ""); this.EffectAutoLocalText = !1; this.Num = 1)
     }
     cxt(t)
     {
@@ -307,6 +315,15 @@ class TipsCardData extends ItemTipsData
     }
 }
 exports.TipsCardData = TipsCardData;
+class TipsHeadData extends ItemTipsData
+{
+    constructor(t)
+    {
+        super(t);
+        this.ItemType = 6
+    }
+}
+exports.TipsHeadData = TipsHeadData;
 class TipsAbyssDangoData extends ItemTipsData
 {
     constructor(t)
@@ -314,7 +331,7 @@ class TipsAbyssDangoData extends ItemTipsData
         super(t);
         this.DangoId = -1;
         this.SlotIndex = -1;
-        this.ItemType = 6;
+        this.ItemType = 7;
         this.IsIconByType = !0;
         this.IsQualityByType = !0, t.ExtraParam && (t = t.ExtraParam; this.DangoId = t.DangoId; this.SlotIndex = t.SlotIndex)
     }
@@ -325,7 +342,7 @@ class TipsHonamiStoryData extends ItemTipsData
     constructor(t)
     {
         super(t);
-        this.ItemType = 7
+        this.ItemType = 8
     }
 }
 exports.TipsHonamiStoryData = TipsHonamiStoryData;
@@ -334,7 +351,7 @@ class TipsRoleSkinData extends TipsMaterialData
     constructor(t)
     {
         super(t);
-        this.ItemType = 9;
+        this.ItemType = 10;
         t = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(t.ItemId);
         this.Title = t.TitleName
     }
@@ -345,7 +362,7 @@ class TipsFurnitureData extends ItemTipsData
     constructor(t)
     {
         super(t);
-        this.ItemType = 8
+        this.ItemType = 9
     }
 }
 exports.TipsFurnitureData = TipsFurnitureData;
@@ -354,7 +371,7 @@ class TipsPinballItemData extends TipsMaterialData
     constructor(t)
     {
         super(t);
-        this.ItemType = 10
+        this.ItemType = 11
     }
 }
 exports.TipsPinballItemData = TipsPinballItemData;

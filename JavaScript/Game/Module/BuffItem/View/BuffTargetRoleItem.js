@@ -226,7 +226,7 @@ this._ft]]
     }
     cft(t, i, e)
     {
-        t !== i && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 37, `播放属性进度条动画，currentAttribute：${t},targetAttribute:${i},maxAttribute:` + e); this.ift || (this.Z0t = t); this.vft(); this.eft = i; this.rft = e; this.tft = 0; this.ift = !0; this.SetAnimationValueBarVisible(!0); this.pft(this.Z0t / this.rft); this.ResetPreviewUseItem(); this.SPe.PlayLevelSequenceByName("Reply"))
+        t !== i && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Test", 38, `播放属性进度条动画，currentAttribute：${t},targetAttribute:${i},maxAttribute:` + e); this.ift || (this.Z0t = t); this.vft(); this.eft = i; this.rft = e; this.tft = 0; this.ift = !0; this.SetAnimationValueBarVisible(!0); this.pft(this.Z0t / this.rft); this.ResetPreviewUseItem(); this.SPe.PlayLevelSequenceByName("Reply"))
     }
     dft()
     {

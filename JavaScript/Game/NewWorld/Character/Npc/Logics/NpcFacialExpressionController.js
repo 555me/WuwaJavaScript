@@ -92,7 +92,7 @@ class NpcFacialExpressionController
     Y0a(t; i = "")
     {
         var e;
-        this.V0a !== t && (e = EntitySystem_1.EntitySystem.Get(this.E0)?.GetComponent(2)?.Owner)?.IsValid() && (e.CanUpdateTextureFace = t; this.V0a = t, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("NPC", 50, "切换NPC贴图表情控制权", ["PbDataId";
+        this.V0a !== t && (e = EntitySystem_1.EntitySystem.Get(this.E0)?.GetComponent(2)?.Owner)?.IsValid() && (e.CanUpdateTextureFace = t; this.V0a = t, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("NPC", 51, "切换NPC贴图表情控制权", ["PbDataId";
 this.wDe], ["IsAnimUpdate", t], ["Reason", i])
     }
     J0a(t)
@@ -102,7 +102,7 @@ this.wDe], ["IsAnimUpdate", t], ["Reason", i])
     Z0a(t)
     {
         var i;
-        this.E0 && t && ((i = new FaceExpressionInfo(t)).IsValid() ? this.cJc(i) && (this._Jc = i; this.$0a = "Morph" === i.Type) : Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 50, "获取表情配置失败", ["FaceExpressionId", t], ["PbDataId";
+        this.E0 && t && ((i = new FaceExpressionInfo(t)).IsValid() ? this.cJc(i) && (this._Jc = i; this.$0a = "Morph" === i.Type) : Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 51, "获取表情配置失败", ["FaceExpressionId", t], ["PbDataId";
 this.wDe]))
     }
     cJc(t)
@@ -168,15 +168,15 @@ this.wDe]))
     Der(t; i = 0)
     {
         var e, s, h, r;
-        return !!this.E0 && !!(r = EntitySystem_1.EntitySystem.Get(this.E0))?.Valid && !(!(r?.GetComponent(2).Owner)?.IsValid() || (r = this.Uer(); e = this.Hte?.Actor.CharRenderingComponent, !r?.IsValid()) || !e?.IsValid() || !(s = e?.GetSkeletalMeshComponentBodyName(r)) || (h = r.GetMaterialIndex(this.yif(i)), (r = r?.GetMaterial(h))?.IsValid() && r?.IsA(UE.MaterialInstanceDynamic.StaticClass()) ? r.K2_GetTextureParameterValue(this.Ser)?.IsValid() ? (this.Sif() && (this.vif = i; this.oRe?.SetHeadBaseYaw(this.Mif(i))), e.AddFloatUpdateParamPermanentByIndexV2(this.Mer, t, s, h), 0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("NPC", 50, "FaceMesh未配置或错误配置FaceAniMap贴图", ["PbDataId";
+        return !!this.E0 && !!(r = EntitySystem_1.EntitySystem.Get(this.E0))?.Valid && !(!(r?.GetComponent(2).Owner)?.IsValid() || (r = this.Uer(); e = this.Hte?.Actor.CharRenderingComponent, !r?.IsValid()) || !e?.IsValid() || !(s = e?.GetSkeletalMeshComponentBodyName(r)) || (h = r.GetMaterialIndex(this.yif(i)), (r = r?.GetMaterial(h))?.IsValid() && r?.IsA(UE.MaterialInstanceDynamic.StaticClass()) ? r.K2_GetTextureParameterValue(this.Ser)?.IsValid() ? (this.Sif() && (this.vif = i; this.oRe?.SetHeadBaseYaw(this.Mif(i))), e.AddFloatUpdateParamPermanentByIndexV2(this.Mer, t, s, h), 0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("NPC", 51, "FaceMesh未配置或错误配置FaceAniMap贴图", ["PbDataId";
 this.wDe], ["ExpressionId", t], ["MatName", r?.GetName()], ["Montage";
-this.HOc?.GetName() ?? "None"]), 1) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("NPC", 50, "设置贴图表情失败，无法获取脸部动态材质实例", ["PbDataId";
+this.HOc?.GetName() ?? "None"]), 1) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("NPC", 51, "设置贴图表情失败，无法获取脸部动态材质实例", ["PbDataId";
 this.wDe], ["ExpressionId", t], ["BodyName", s], ["MatName", r?.GetName()], ["Montage";
 this.HOc?.GetName() ?? "None"]), 1)))
     }
     yif(t)
     {
-        if (!this.Sif()) return 0 !== t && Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 50, "单插槽脸使用了多插槽", ["PbDataId";
+        if (!this.Sif()) return 0 !== t && Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 51, "单插槽脸使用了多插槽", ["PbDataId";
 this.wDe], ["SlotId", t]);
         this.yer;
         let i = this.yer.toString();
@@ -239,13 +239,13 @@ this.wDe], ["SlotId", t]);
     ChangeFaceForExpression(t, i)
     {
         var e = this.J0a(i);
-        e && (this.Eif(e) && 3 < this.W0a ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "当前正在说话，切换表情失败", ["PbDataId";
+        e && (this.Eif(e) && 3 < this.W0a ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "当前正在说话，切换表情失败", ["PbDataId";
 this.wDe], ["FaceId", i]) : (this.Z0a(i); this.HOc = t; this.X0a(3, "切换表情"); this.oRe.MainAnimInstance.OnMontageEnded.Add(this.WOc)))
     }
     ChangeFaceForExpressionFromAnimNotify(t)
     {
         var i = this.J0a(t);
-        return i ? this.Eif(i) && 2 < this.W0a ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 50, "当前具有口型或来自于TD数据的表情，切换表情失败", ["PbDataId";
+        return i ? this.Eif(i) && 2 < this.W0a ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 51, "当前具有口型或来自于TD数据的表情，切换表情失败", ["PbDataId";
 this.wDe], ["FaceId", t]), 0) : (i = this.Iif(); this.$7a.add(i); this.Z0a(t); this.X0a(2, "通过ANS切换表情"), i) : 0
     }
     ResetFaceForExpressionFromAnimNotify(t)

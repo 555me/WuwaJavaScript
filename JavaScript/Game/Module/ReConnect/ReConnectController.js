@@ -93,11 +93,11 @@ class ReConnectController extends UiControllerBase_1.UiControllerBase
     static OnAddEvents()
     {
         var e = ModelManager_1.ModelManager.ReConnectModel;
-        e.LastNetworkType = AppUtil_1.AppUtil.GetNetworkConnectionType(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Reconnect", 30, "Reconnect OnNetworkChange listen"), e.NetworkListener.NetworkChangeDelegate.Add(ReConnectController.cso)
+        e.LastNetworkType = AppUtil_1.AppUtil.GetNetworkConnectionType(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Reconnect", 31, "Reconnect OnNetworkChange listen"), e.NetworkListener.NetworkChangeDelegate.Add(ReConnectController.cso)
     }
     static OnRemoveEvents()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Reconnect", 30, "Reconnect OnNetworkChange unlisten"), ModelManager_1.ModelManager.ReConnectModel.NetworkListener.NetworkChangeDelegate.Remove(ReConnectController.cso)
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Reconnect", 31, "Reconnect OnNetworkChange unlisten"), ModelManager_1.ModelManager.ReConnectModel.NetworkListener.NetworkChangeDelegate.Remove(ReConnectController.cso)
     }
     static GmBackToLoginView(e, o)
     {
@@ -105,7 +105,7 @@ class ReConnectController extends UiControllerBase_1.UiControllerBase
     }
     static dso(e)
     {
-        return 0 !== ModelManager_1.ModelManager.ReConnectModel.GetReConnectStatus() ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Reconnect", 8, "正在尝试重连中, 请勿重复!", ["调用函数", e]), !1) : !(!Net_1.Net.IsServerConnected() || (ModelManager_1.ModelManager.LoginModel.HasReconnectInfo() ? !LoginController_1.LoginController.CheckCanReConnect() && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Reconnect", 30, "当前还在登录界面, 不触发重连", ["调用函数", e]), 1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Reconnect", 8, "没有重连信息！", ["调用函数", e]), 1)))
+        return 0 !== ModelManager_1.ModelManager.ReConnectModel.GetReConnectStatus() ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Reconnect", 8, "正在尝试重连中, 请勿重复!", ["调用函数", e]), !1) : !(!Net_1.Net.IsServerConnected() || (ModelManager_1.ModelManager.LoginModel.HasReconnectInfo() ? !LoginController_1.LoginController.CheckCanReConnect() && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Reconnect", 31, "当前还在登录界面, 不触发重连", ["调用函数", e]), 1) : (Log_1.Log.CheckError() && Log_1.Log.Error("Reconnect", 8, "没有重连信息！", ["调用函数", e]), 1)))
     }
     static CreateBackToGameData(e)
     {
@@ -168,7 +168,7 @@ class ReConnectController extends UiControllerBase_1.UiControllerBase
         var e = new Protocol_1.Aki.Protocol.Tss;
         e = (e.wVn = !1; e.g7n = ModelManager_1.ModelManager.ReConnectModel.ReconvTraceId, Net_1.Net.ChangeState1(), await Net_1.Net.CallAsync(111, e, 3e3));
         o = ReconnectDefine_1.EReconnectProcessStep.ProtoKeyRet;
-        return ModelManager_1.ModelManager.ReConnectModel.IsReConnectIdSame() ? e ? (reportReconnectProcess(o), Net_1.Net.SetDynamicProtoKey(e.h5n, e.Z4n), new ReconnectResult(0, o)) : (reportReconnectProcess(o, Protocol_1.Aki.Protocol.Q4n.Proto_ProtoKeyTimeout), Log_1.Log.CheckInfo() && Log_1.Log.Info("Reconnect", 21, "重连流程, 获取ProtoKey失败!"), new ReconnectResult(1, o)) : new ReconnectResult(2, o)
+        return ModelManager_1.ModelManager.ReConnectModel.IsReConnectIdSame() ? e ? (reportReconnectProcess(o), Net_1.Net.SetDynamicProtoKey(e.h5n, e.Z4n), new ReconnectResult(0, o)) : (reportReconnectProcess(o, Protocol_1.Aki.Protocol.Q4n.Proto_ProtoKeyTimeout), Log_1.Log.CheckInfo() && Log_1.Log.Info("Reconnect", 22, "重连流程, 获取ProtoKey失败!"), new ReconnectResult(1, o)) : new ReconnectResult(2, o)
     }
     static async pso()
     {
@@ -200,7 +200,7 @@ ReConnectController.Logout = e =>
 };
 ReConnectController.JQs = () =>
 {
-    Net_1.Net.IsServerConnected() ? ReConnectController.TryReConnect(!1, "Heartbeat max time out") : Log_1.Log.CheckInfo() && Log_1.Log.Info("Reconnect", 30, "未完成连接，但是触发心跳超时最大次数")
+    Net_1.Net.IsServerConnected() ? ReConnectController.TryReConnect(!1, "Heartbeat max time out") : Log_1.Log.CheckInfo() && Log_1.Log.Info("Reconnect", 31, "未完成连接，但是触发心跳超时最大次数")
 };
 ReConnectController.TryReConnect = (e, o) =>
 {
@@ -213,12 +213,12 @@ ReConnectController.uso = () =>
 ReConnectController.cso = e =>
 {
     var o = ModelManager_1.ModelManager.ReConnectModel;
-    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Reconnect", 30, "OnNetworkTypeChange called", ["new type", e]), e !== o.LastNetworkType && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Reconnect", 30, "OnNetworkTypeChange fire", ["old type", o.LastNetworkType]), (o.LastNetworkType = e) !== NetworkDefine_1.ENetworkType.WiFi && e !== NetworkDefine_1.ENetworkType.Cell || ReConnectController.TryReConnect(!0, "OnNetworkTypeChange"))
+    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Reconnect", 31, "OnNetworkTypeChange called", ["new type", e]), e !== o.LastNetworkType && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Reconnect", 31, "OnNetworkTypeChange fire", ["old type", o.LastNetworkType]), (o.LastNetworkType = e) !== NetworkDefine_1.ENetworkType.WiFi && e !== NetworkDefine_1.ENetworkType.Cell || ReConnectController.TryReConnect(!0, "OnNetworkTypeChange"))
 };
 ReConnectController.Oje = () =>
 {
     var e = Date.now();
-    Log_1.Log.CheckInfo() && Log_1.Log.Info("Reconnect", 30, "Application Reactivated", ["nowMs", e], ["lastMs", Net_1.Net.LastReceiveTimeMs]), e - Net_1.Net.LastReceiveTimeMs > ModelManager_1.ModelManager.ReConnectModel.ServerChannelCloseTimeMs ? ReConnectController.TryReConnect(!0, "Application Reactivated and channel closed") : Heartbeat_1.Heartbeat.SendHeartbeatImmediately()
+    Log_1.Log.CheckInfo() && Log_1.Log.Info("Reconnect", 31, "Application Reactivated", ["nowMs", e], ["lastMs", Net_1.Net.LastReceiveTimeMs]), e - Net_1.Net.LastReceiveTimeMs > ModelManager_1.ModelManager.ReConnectModel.ServerChannelCloseTimeMs ? ReConnectController.TryReConnect(!0, "Application Reactivated and channel closed") : Heartbeat_1.Heartbeat.SendHeartbeatImmediately()
 };
 ReConnectController.mso = (e; o = !1) =>
 {
@@ -230,7 +230,7 @@ ReConnectController.Cso = () =>
 {
     const e = async () =>
     {
-        cpp_1.FuncOpenLibrary.SetFirstTimestamp(0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DoLeaveLevel), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ClearSceneBegin), await GlobalData_1.GlobalData.ClearSceneDone?.Promise, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LogOut), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ExitGamePush), ThirdPartySdkManager_1.ThirdPartySdkManager.Logout(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ReconnectClearData), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsReconnectClearData), UE.KuroLauncherLibrary.LogoutToLauncher(), ConfigCommon_1.ConfigCommon.CloseAllConnection(), HotFixSceneManager_1.HotFixSceneManager.StopHotPatchBgm(), LauncherProcedure_1.LauncherProcedure.Destroy(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Reconnect", 70, "返回开始的场景前, 重置下载速度"), ControllerHolder_1.ControllerHolder.ResourceManagerController.ChangeHttpTickFrequency(), UE.GameplayStatics.OpenLevel(GlobalData_1.GlobalData.World, ReconnectDefine_1.reconnectMapName)
+        cpp_1.FuncOpenLibrary.SetFirstTimestamp(0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DoLeaveLevel), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ClearSceneBegin), await GlobalData_1.GlobalData.ClearSceneDone?.Promise, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LogOut), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ExitGamePush), ThirdPartySdkManager_1.ThirdPartySdkManager.Logout(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ReconnectClearData), EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsReconnectClearData), UE.KuroLauncherLibrary.LogoutToLauncher(), ConfigCommon_1.ConfigCommon.CloseAllConnection(), HotFixSceneManager_1.HotFixSceneManager.StopHotPatchBgm(), LauncherProcedure_1.LauncherProcedure.Destroy(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Reconnect", 71, "返回开始的场景前, 重置下载速度"), ControllerHolder_1.ControllerHolder.ResourceManagerController.ChangeHttpTickFrequency(), UE.GameplayStatics.OpenLevel(GlobalData_1.GlobalData.World, ReconnectDefine_1.reconnectMapName)
     };
     ModelManager_1.ModelManager.LoginModel.HasBackToGameData() ? e() : LoadingController_1.LoadingController.OpenLoadingView(void 0, () =>
     {

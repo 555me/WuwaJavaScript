@@ -108,33 +108,33 @@ let CharacterAttachComponent = CharacterAttachComponent_1 = class CharacterAttac
     StartAttachToTarget(t, e, i, a, r)
     {
         var h;
-        CharacterAttachComponent_1.Lql && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[CharacterAttach]开始绑定到目标：开始绑定", ["EntityId";
+        CharacterAttachComponent_1.Lql && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[CharacterAttach]开始绑定到目标：开始绑定", ["EntityId";
 this.Entity.Id], ["TargetEntityId";
 this.r4a?.Id]);
         this.o1h() && (this.DetachFromHost(!1, !1, !0), (h = t.Entity?.GetComponent(3))?.Valid) && (this.r4a = t; this.o4a = r; this.Mql = a; this.n4a = e; this.s4a.DeepCopy(i); this.a4a = 0; this.h4a = this.Gce?.Disable("CharacterAttachComponent Disable"); this.Hte?.Valid && (this.Hte.Actor.KuroSetMovementMode(
         {
             Mode: 0,
             Context: "[CharacterAttachComponent.StartAttachToTarget]"
-        }); this.Hte.Actor.CapsuleComponent.IgnoreActorWhenMoving(h.Actor, !0), h.Actor.CapsuleComponent.IgnoreActorWhenMoving(this.Hte.Actor, !0)), CharacterAttachComponent_1.Lql) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[CharacterAttach]开始绑定到目标：开始绑定成功", ["EntityId";
+        }); this.Hte.Actor.CapsuleComponent.IgnoreActorWhenMoving(h.Actor, !0), h.Actor.CapsuleComponent.IgnoreActorWhenMoving(this.Hte.Actor, !0)), CharacterAttachComponent_1.Lql) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[CharacterAttach]开始绑定到目标：开始绑定成功", ["EntityId";
 this.Entity.Id], ["TargetEntityId";
 this.r4a?.Id])
     }
     AttachToTarget(t, e, i)
     {
         var a;
-        CharacterAttachComponent_1.Lql && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[CharacterAttach]绑定到目标身上：开始绑定", ["EntityId";
+        CharacterAttachComponent_1.Lql && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[CharacterAttach]绑定到目标身上：开始绑定", ["EntityId";
 this.Entity.Id], ["TargetEntityId";
 this.r4a?.Id]);
-        this.o1h() && (a = t.Entity?.GetComponent(3))?.Valid && a.SkeletalMesh && (0 !== this.a4a || this.r4a !== t ? Log_1.Log.CheckError() && Log_1.Log.Error("Character", 57, "Attach到目标失败") : this.Hte?.Valid && this.Lie?.Valid && (this.Hte.Owner.K2_AttachToComponent(a.SkeletalMesh; this.n4a, 1, 1, 1, !1); this.o4a && this.Lie.AddTag(this.o4a.TagId); this.a4a = 1; this._4a(), i && this.Uql(e), CharacterAttachComponent_1.Lql) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[CharacterAttach]绑定到目标身上：绑定成功", ["EntityId";
+        this.o1h() && (a = t.Entity?.GetComponent(3))?.Valid && a.SkeletalMesh && (0 !== this.a4a || this.r4a !== t ? Log_1.Log.CheckError() && Log_1.Log.Error("Character", 58, "Attach到目标失败") : this.Hte?.Valid && this.Lie?.Valid && (this.Hte.Owner.K2_AttachToComponent(a.SkeletalMesh; this.n4a, 1, 1, 1, !1); this.o4a && this.Lie.AddTag(this.o4a.TagId); this.a4a = 1; this._4a(), i && this.Uql(e), CharacterAttachComponent_1.Lql) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[CharacterAttach]绑定到目标身上：绑定成功", ["EntityId";
 this.Entity.Id], ["TargetEntityId";
 this.r4a?.Id]))
     }
     DetachFromHost(t, e, i; a = void 0)
     {
         var r;
-        this.o1h() && (1 === this.a4a && (CharacterAttachComponent_1.Lql && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[CharacterAttach]从目标身上解除绑定：开始解绑", ["isNotifyServer", i], ["EntityId";
+        this.o1h() && (1 === this.a4a && (CharacterAttachComponent_1.Lql && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[CharacterAttach]从目标身上解除绑定：开始解绑", ["isNotifyServer", i], ["EntityId";
 this.Entity.Id], ["TargetEntityId";
-this.r4a?.Id]); this.Hte?.Owner.K2_DetachFromActor(1, 1, 1), (r = this.r4a?.Entity?.GetComponent(3))?.Valid ? this.Hte?.Owner?.K2_SetActorRotation(r.ActorRotation, !0) : (CharacterAttachComponent_1.Gue.Pitch = 0; CharacterAttachComponent_1.Gue.Yaw = this.Hte?.ActorRotationProxy.Yaw ?? 0; CharacterAttachComponent_1.Gue.Roll = 0; this.Hte?.Owner?.K2_SetActorRotation(CharacterAttachComponent_1.Gue, !0)), i && this.Aql(a), CharacterAttachComponent_1.Lql) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[CharacterAttach]从目标身上解除绑定：解绑成功", ["isNotifyServer", i], ["EntityId";
+this.r4a?.Id]); this.Hte?.Owner.K2_DetachFromActor(1, 1, 1), (r = this.r4a?.Entity?.GetComponent(3))?.Valid ? this.Hte?.Owner?.K2_SetActorRotation(r.ActorRotation, !0) : (CharacterAttachComponent_1.Gue.Pitch = 0; CharacterAttachComponent_1.Gue.Yaw = this.Hte?.ActorRotationProxy.Yaw ?? 0; CharacterAttachComponent_1.Gue.Roll = 0; this.Hte?.Owner?.K2_SetActorRotation(CharacterAttachComponent_1.Gue, !0)), i && this.Aql(a), CharacterAttachComponent_1.Lql) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[CharacterAttach]从目标身上解除绑定：解绑成功", ["isNotifyServer", i], ["EntityId";
 this.Entity.Id], ["TargetEntityId";
 this.r4a?.Id]), t && this.u4a(e, i); this.c4a(); this.m4a())
     }
@@ -190,7 +190,7 @@ this.r4a?.Id]), t && this.u4a(e, i); this.c4a(); this.m4a())
     }
     Uql(t)
     {
-        CharacterAttachComponent_1.Lql && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[CharacterAttach]发起请求合体：开始合体", ["EntityId";
+        CharacterAttachComponent_1.Lql && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[CharacterAttach]发起请求合体：开始合体", ["EntityId";
 this.Entity.Id], ["TargetEntityId";
 this.r4a?.Id]);
         var e = Protocol_1.Aki.Protocol.efl.create();
@@ -206,13 +206,13 @@ this.r4a?.Id]);
         i.Rql.Roll = 0;
         i.jjn = this.Mql;
         e.Dql = i;
-        e.Pql = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(this.r4a.Id)), CombatMessage_1.CombatNet.Call(18042; this.Entity, e; t =>
+        e.Pql = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(this.r4a.Id)), CombatMessage_1.CombatNet.Call(21700; this.Entity, e; t =>
         {
-            t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (CharacterAttachComponent_1.Lql && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[CharacterAttach]发起请求合体：合体失败", ["ErrorCode", t.Q4n], ["EntityId";
+            t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (CharacterAttachComponent_1.Lql && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[CharacterAttach]发起请求合体：合体失败", ["ErrorCode", t.Q4n], ["EntityId";
 this.Entity.Id], ["TargetEntityId";
 this.r4a?.Id]), CombatLog_1.CombatLog.Warn("Request"; this.Entity, "执行合体失败", ["ErrorCode", t.Q4n], ["EntityId";
 this.Entity.Id], ["TargetEntityId";
-this.r4a?.Id])); this.DetachFromHost(!1, !1, !1)) : CharacterAttachComponent_1.Lql && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[CharacterAttach]发起请求合体：合体成功", ["ErrorCode", t.Q4n], ["EntityId";
+this.r4a?.Id])); this.DetachFromHost(!1, !1, !1)) : CharacterAttachComponent_1.Lql && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[CharacterAttach]发起请求合体：合体成功", ["ErrorCode", t.Q4n], ["EntityId";
 this.Entity.Id], ["TargetEntityId";
 this.r4a?.Id])
         }, t)
@@ -220,22 +220,22 @@ this.r4a?.Id])
     static AddCombineEntitiesRelationNotify(t, e)
     {
         var i, a, r, h, o;
-        CharacterAttachComponent_1.Lql && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[CharacterAttach]同步请求合体：开始合体", ["EntityId", t?.Id], ["TargetEntityId", MathUtils_1.MathUtils.LongToNumber(e.Pql ?? 0)]), t && (i = t.GetComponent(195))?.Valid && (a = e.Dql) && (r = ModelManager_1.ModelManager.CreatureModel.GetEntityId(MathUtils_1.MathUtils.LongToNumber(e.Pql)), (r = EntitySystem_1.EntitySystem.Get(r))?.Valid ? (h = (r = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(r)).Entity.GetComponent(77))?.Valid && (h = h.GetPartByIndex(a.jjn)) && !FNameUtil_1.FNameUtil.IsNothing(h.CombinePartSocketName) && (o = new UE.Vector(a.Iql?.X ?? 0, a.Iql?.Y ?? 0, a.Iql?.Z ?? 0), i.StartAttachToTarget(r, h.CombinePartSocketName, o, a?.jjn, void 0), i.AttachToTarget(r, void 0, !1), CharacterAttachComponent_1.Lql) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[CharacterAttach]同步请求合体：合体成功", ["EntityId", t?.Id], ["TargetEntityId", MathUtils_1.MathUtils.LongToNumber(e.Pql ?? 0)]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 57, "同步合体失败，因为合体目标非法"))
+        CharacterAttachComponent_1.Lql && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[CharacterAttach]同步请求合体：开始合体", ["EntityId", t?.Id], ["TargetEntityId", MathUtils_1.MathUtils.LongToNumber(e.Pql ?? 0)]), t && (i = t.GetComponent(195))?.Valid && (a = e.Dql) && (r = ModelManager_1.ModelManager.CreatureModel.GetEntityId(MathUtils_1.MathUtils.LongToNumber(e.Pql)), (r = EntitySystem_1.EntitySystem.Get(r))?.Valid ? (h = (r = ModelManager_1.ModelManager.CharacterModel.GetHandleByEntity(r)).Entity.GetComponent(77))?.Valid && (h = h.GetPartByIndex(a.jjn)) && !FNameUtil_1.FNameUtil.IsNothing(h.CombinePartSocketName) && (o = new UE.Vector(a.Iql?.X ?? 0, a.Iql?.Y ?? 0, a.Iql?.Z ?? 0), i.StartAttachToTarget(r, h.CombinePartSocketName, o, a?.jjn, void 0), i.AttachToTarget(r, void 0, !1), CharacterAttachComponent_1.Lql) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[CharacterAttach]同步请求合体：合体成功", ["EntityId", t?.Id], ["TargetEntityId", MathUtils_1.MathUtils.LongToNumber(e.Pql ?? 0)]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 58, "同步合体失败，因为合体目标非法"))
     }
     Aql(t)
     {
-        CharacterAttachComponent_1.Lql && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[CharacterAttach]发起请求解体：开始解体", ["EntityId";
+        CharacterAttachComponent_1.Lql && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[CharacterAttach]发起请求解体：开始解体", ["EntityId";
 this.Entity.Id], ["TargetEntityId";
 this.r4a?.Id]);
         var e = Protocol_1.Aki.Protocol.tfl.create();
         e.xql = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(this.Entity.Id));
-        e.wql = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(this.r4a.Id)), CombatMessage_1.CombatNet.Call(16671; this.Entity, e; t =>
+        e.wql = MathUtils_1.MathUtils.NumberToLong(ModelManager_1.ModelManager.CreatureModel.GetCreatureDataId(this.r4a.Id)), CombatMessage_1.CombatNet.Call(24875; this.Entity, e; t =>
         {
-            t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (CharacterAttachComponent_1.Lql && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[CharacterAttach]发起请求解体：解体失败", ["ErrorCode", t.Q4n], ["EntityId";
+            t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (CharacterAttachComponent_1.Lql && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[CharacterAttach]发起请求解体：解体失败", ["ErrorCode", t.Q4n], ["EntityId";
 this.Entity.Id], ["TargetEntityId";
 this.r4a?.Id]), CombatLog_1.CombatLog.Warn("Request"; this.Entity, "执行解体失败", ["ErrorCode", t.Q4n], ["EntityId";
 this.Entity.Id], ["TargetEntityId";
-this.r4a?.Id])) : CharacterAttachComponent_1.Lql && CharacterAttachComponent_1.Lql && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[CharacterAttach]发起请求解体：解体成功", ["ErrorCode", t.Q4n], ["EntityId";
+this.r4a?.Id])) : CharacterAttachComponent_1.Lql && CharacterAttachComponent_1.Lql && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[CharacterAttach]发起请求解体：解体成功", ["ErrorCode", t.Q4n], ["EntityId";
 this.Entity.Id], ["TargetEntityId";
 this.r4a?.Id])
         }, t)
@@ -243,7 +243,7 @@ this.r4a?.Id])
     static RemoveCombineRelationNotify(t, e)
     {
         var i;
-        CharacterAttachComponent_1.Lql && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[CharacterAttach]同步请求解体：开始解体", ["EntityId", t?.Id], ["TargetEntityId", MathUtils_1.MathUtils.LongToNumber(e.Pql ?? 0)]), t && (i = t.GetComponent(195))?.Valid && (i.DetachFromHost(!1, !1, !1), CharacterAttachComponent_1.Lql) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[CharacterAttach]同步请求解体：解体成功", ["EntityId", t?.Id], ["TargetEntityId", MathUtils_1.MathUtils.LongToNumber(e.Pql ?? 0)])
+        CharacterAttachComponent_1.Lql && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[CharacterAttach]同步请求解体：开始解体", ["EntityId", t?.Id], ["TargetEntityId", MathUtils_1.MathUtils.LongToNumber(e.Pql ?? 0)]), t && (i = t.GetComponent(195))?.Valid && (i.DetachFromHost(!1, !1, !1), CharacterAttachComponent_1.Lql) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[CharacterAttach]同步请求解体：解体成功", ["EntityId", t?.Id], ["TargetEntityId", MathUtils_1.MathUtils.LongToNumber(e.Pql ?? 0)])
     }
     SetEnableDebugLog(t)
     {

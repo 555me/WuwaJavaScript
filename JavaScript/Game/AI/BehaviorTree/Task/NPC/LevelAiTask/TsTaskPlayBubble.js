@@ -41,8 +41,8 @@ class TsTaskPlayBubble extends TsTaskAbortImmediatelyBase_1.default
             FlowListName: this.TsFlowListName,
             FlowId: this.TsFlowId,
             StateId: this.TsStateId
-        }; r = r.CreatureData.GetCreatureDataId(); r = this.CreateCharacterFlowData(r, t), ControllerHolder_1.ControllerHolder.DynamicFlowController.AddDynamicFlow(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50, "[TsTaskPlayBubble]无效的ActorComp", ["Type";
-e.GetClass().GetName()]) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50, "[TsTaskPlayBubble]无效的FlowListName", ["Type";
+        }; r = r.CreatureData.GetCreatureDataId(); r = this.CreateCharacterFlowData(r, t), ControllerHolder_1.ControllerHolder.DynamicFlowController.AddDynamicFlow(r)) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[TsTaskPlayBubble]无效的ActorComp", ["Type";
+e.GetClass().GetName()]) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[TsTaskPlayBubble]无效的FlowListName", ["Type";
 e.GetClass().GetName()]) : Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";
 e.GetClass().GetName()]);
         this.FinishExecute(!0)

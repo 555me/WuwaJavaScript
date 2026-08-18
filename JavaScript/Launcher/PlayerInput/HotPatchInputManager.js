@@ -272,7 +272,11 @@ HotPatchInputManager.lqa = () =>
 };
 HotPatchInputManager.Mqa = t =>
 {
-    if (Platform_1.Platform.IsMobilePlatform() && t.KeyName.toString().includes("Android")) return;
+    if (Platform_1.Platform.IsMobilePlatform())
+    {
+        var e = t.KeyName.toString();
+        if (e.includes("Android") || e.includes("OpenHarmony")) return
+    }
     UE.KismetInputLibrary.Key_IsGamepadKey(t) && HotPatchEventSystem_1.HotPatchEventSystem.SwitchToNavigationInputType(), InputDevice_1.InputDevice.SwitchInputControllerTypeByKey(t), _a.H3a?.()
 };
 HotPatchInputManager.Aqa = [];

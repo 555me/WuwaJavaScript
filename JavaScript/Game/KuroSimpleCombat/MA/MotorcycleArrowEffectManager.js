@@ -100,9 +100,9 @@ class MotorcycleArrowEffectManager
                         for (const n of r)
                         {
                             var i = t.get(n);
-                            i ? s.UpdateDamageAmplify(n, i.Amplify * o) : KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]UpdateWaveDamageAmplify失败:未找到伤害数据" + n)
+                            i ? s.UpdateDamageAmplify(n, i.Amplify * o) : KscLog_1.KscLog.Error("Common", 86, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]UpdateWaveDamageAmplify失败:未找到伤害数据" + n)
                         }
-                    else KscLog_1.KscLog.Error("Common", 85, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]UpdateWaveDamageAmplify失败:未初始化")
+                    else KscLog_1.KscLog.Error("Common", 86, KscEnv_1.KscEnv.KscWorld, "[摩托战斗]UpdateWaveDamageAmplify失败:未初始化")
                 }
             }
         }

@@ -54,7 +54,7 @@ class CharacterUtils
     static GetHuluModelId(e)
     {
         var r = CalabashMeshById_1.configCalabashMeshById.GetConfig(e);
-        return r ? r.MeshId : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 28, "势力.xlsx里没有配葫芦模型ID", ["partyId", e]), 0)
+        return r ? r.MeshId : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 29, "势力.xlsx里没有配葫芦模型ID", ["partyId", e]), 0)
     }
     static GetMovementModeName(e)
     {

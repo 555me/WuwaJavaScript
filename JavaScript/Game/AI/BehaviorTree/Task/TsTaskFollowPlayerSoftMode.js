@@ -113,7 +113,7 @@ class TsTaskFollowPlayerSoftMode extends TsTaskAbortImmediatelyBase_1.default
         {
             Mode: 5,
             Context: "[TsTaskFollowPlayerSoftMode.ReceiveExecuteAI]"
-        }); this.TraceElement || (this.TraceElement = UE.NewObject(UE.TraceCapsuleElement.StaticClass()); this.TraceElement.bIsSingle = !0; this.TraceElement.bIgnoreSelf = !0; this.TraceElement.WorldContextObject = s.Owner; this.TraceElement.HalfHeight = s.DefaultHalfHeight; this.TraceElement.Radius = s.DefaultRadius; this.TraceElement.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStatic); this.TraceElement.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStaticIgnoreBullet))) : this.FinishExecute(!1) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 48, "错误的Controller类型", ["Type";
+        }); this.TraceElement || (this.TraceElement = UE.NewObject(UE.TraceCapsuleElement.StaticClass()); this.TraceElement.bIsSingle = !0; this.TraceElement.bIgnoreSelf = !0; this.TraceElement.WorldContextObject = s.Owner; this.TraceElement.HalfHeight = s.DefaultHalfHeight; this.TraceElement.Radius = s.DefaultRadius; this.TraceElement.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStatic); this.TraceElement.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.WorldStaticIgnoreBullet))) : this.FinishExecute(!1) : (Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 49, "错误的Controller类型", ["Type";
 t.GetClass().GetName()]); this.FinishExecute(!1))
     }
     ReceiveTickAI(t, i, s)
@@ -151,7 +151,7 @@ t.GetClass().GetName()]); this.FinishExecute(!1))
             }
             else this.FinishExecute(!1)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 48, "错误的Controller类型", ["Type";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 49, "错误的Controller类型", ["Type";
 t.GetClass().GetName()]);
         this.FinishExecute(!1)
     }

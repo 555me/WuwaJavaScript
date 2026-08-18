@@ -64,26 +64,26 @@ class GolemHackingCodeKeyItem extends GridProxyAbstract_1.GridProxyAbstract
         {
             this.Proxy.OnUnHoveredCodeGrid()
         };
-        this.mXp = () =>
+        this.vXp = () =>
         {
             this.Proxy.IsCodePressing = !0;
             this.Proxy.OnHoveredCodeGrid(this.GridData.Code)
         };
-        this.gXp = () =>
+        this.yXp = () =>
         {
             this.Proxy.IsCodePressing = !1;
             this.Proxy.OnUnHoveredCodeGrid()
         };
-        this.fXp = () =>
+        this.SXp = () =>
         {
             this.Proxy.IsCodePressing = !1;
             this.Proxy.OnUnHoveredCodeGrid()
         };
-        this.CXp = () =>
+        this.MXp = () =>
         {
             this.Proxy.IsCodePressing && this.Proxy.OnHoveredCodeGrid(this.GridData.Code)
         };
-        this.pXp = () =>
+        this.EXp = () =>
         {
             this.Proxy.IsCodePressing && this.Proxy.OnUnHoveredCodeGrid()
         }
@@ -95,7 +95,7 @@ class GolemHackingCodeKeyItem extends GridProxyAbstract_1.GridProxyAbstract
     OnStart()
     {
         this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem());
-        this.GetItem(0)?.SetUIActive(!1), Info_1.Info.IsMobileInputModel() && !Info_1.Info.IsInGamepad() ? (this.GetButton(2)?.OnPointDownCallBack.Bind(this.mXp); this.GetButton(2)?.OnPointUpCallBack.Bind(this.gXp); this.GetButton(2)?.OnPointCancelCallBack.Bind(this.fXp); this.GetButton(2)?.OnPointEnterCallBack.Bind(this.CXp); this.GetButton(2)?.OnPointExitCallBack.Bind(this.pXp)) : (this.GetButton(2)?.OnPointEnterCallBack.Bind(this.Hcp); this.GetButton(2)?.OnPointExitCallBack.Bind(this.jcp))
+        this.GetItem(0)?.SetUIActive(!1), Info_1.Info.IsMobileInputModel() && !Info_1.Info.IsInGamepad() ? (this.GetButton(2)?.OnPointDownCallBack.Bind(this.vXp); this.GetButton(2)?.OnPointUpCallBack.Bind(this.yXp); this.GetButton(2)?.OnPointCancelCallBack.Bind(this.SXp); this.GetButton(2)?.OnPointEnterCallBack.Bind(this.MXp); this.GetButton(2)?.OnPointExitCallBack.Bind(this.EXp)) : (this.GetButton(2)?.OnPointEnterCallBack.Bind(this.Hcp); this.GetButton(2)?.OnPointExitCallBack.Bind(this.jcp))
     }
     OnBeforeDestroy()
     {

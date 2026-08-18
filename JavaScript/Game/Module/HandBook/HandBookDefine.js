@@ -7,12 +7,13 @@ exports.WeaponHandBookDynamicLayoutItemData = exports.WeaponHandBookDynamicData 
 const UE = require("ue");
 class HandBookEntry
 {
-    constructor(t, o, s, a)
+    constructor(t, o, s, a, i)
     {
         this.Id = t;
         this.CreateTime = o;
         this.Num = s;
-        this.IsRead = a
+        this.IsRead = a;
+        this.CreateTimeStampSecond = i
     }
 }
 exports.HandBookEntry = HandBookEntry;

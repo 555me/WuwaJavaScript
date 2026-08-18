@@ -33,7 +33,7 @@ class TsAnimNotifyAudioEvent extends TsAnimNotifyBase_1.default
     }
     K2_Notify(t, i)
     {
-        if (!this.AudioEvent) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 56, "[Game.AnimNotify] 无效的 AudioEvent", ["AnimNotify";
+        if (!this.AudioEvent) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Audio", 57, "[Game.AnimNotify] 无效的 AudioEvent", ["AnimNotify";
 this.GetName()], ["AnimSequence", UE.KismetSystemLibrary.GetPathName(i)]), !1;
         let e = this.AudioEvent.ToAssetPathName();
         var o;
@@ -59,8 +59,8 @@ this.GetName()], ["AnimSequence", UE.KismetSystemLibrary.GetPathName(i)]), !1;
             {
                 SocketName: this.SocketName
             }))?.IsValid() ? void AudioSystem_1.AudioSystem.PostEvent(e, o) : void 0;
-            this.Follow ? ControllerHolder_1.ControllerHolder.GameAudioController.GetAkComponent(r; this.SocketName)?.IsValid() && (o = ControllerHolder_1.ControllerHolder.GameAudioController.PostEvent(r, e; this.SocketName), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 56, "[Game.AnimNotify] PostEvent", ["EventName", e], ["Handle", o], ["AnimNotify";
-this.GetName()], ["AnimSequence", UE.KismetSystemLibrary.GetPathName(i)]) : (r = t.D_GetSocketTransform(this.SocketName); o = AudioSystem_1.AudioSystem.PostEvent(e, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 56, "[Game.AnimNotify] PostEvent", ["EventName", e], ["Handle", o], ["AnimNotify";
+            this.Follow ? ControllerHolder_1.ControllerHolder.GameAudioController.GetAkComponent(r; this.SocketName)?.IsValid() && (o = ControllerHolder_1.ControllerHolder.GameAudioController.PostEvent(r, e; this.SocketName), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 57, "[Game.AnimNotify] PostEvent", ["EventName", e], ["Handle", o], ["AnimNotify";
+this.GetName()], ["AnimSequence", UE.KismetSystemLibrary.GetPathName(i)]) : (r = t.D_GetSocketTransform(this.SocketName); o = AudioSystem_1.AudioSystem.PostEvent(e, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 57, "[Game.AnimNotify] PostEvent", ["EventName", e], ["Handle", o], ["AnimNotify";
 this.GetName()], ["AnimSequence", UE.KismetSystemLibrary.GetPathName(i)]))
         }
     }

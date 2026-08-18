@@ -22,8 +22,8 @@ class NewbieCourseV2Item extends GridProxyAbstract_1.GridProxyAbstract
         this.CNe = void 0;
         this.G2e = 0;
         this.H3e = void 0;
-        this.nU0 = ResourceSystem_1.ResourceSystem.InvalidId;
-        this.sU0 = ResourceSystem_1.ResourceSystem.InvalidId;
+        this.qU0 = ResourceSystem_1.ResourceSystem.InvalidId;
+        this.GU0 = ResourceSystem_1.ResourceSystem.InvalidId;
         this.jWt = () =>
         {
             var e = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
@@ -49,7 +49,7 @@ this.hoc]]
     }
     OnBeforeDestroy()
     {
-        this.aU0();
+        this.OU0();
         for (const e of this.H3e?.GetLayoutItemList() ?? []) this.AddChild(e)
     }
     SetActivityData(e)
@@ -59,7 +59,7 @@ this.hoc]]
     Refresh(e)
     {
         this.Lo = e;
-        this.hU0(e.TargetLevel);
+        this.FU0(e.TargetLevel);
         this.RefreshCurrentState()
     }
     GetKey(e)
@@ -68,7 +68,7 @@ this.hoc]]
     }
     RefreshCurrentState()
     {
-        this.Lo && this.CNe && (this.G2e = this.CNe.GetRewardState(this.Lo.TargetLevel); this.lU0(); this._U0(); this.GetItem(1)?.SetUIActive(2 === this.G2e); this.cU0(); this.KGt())
+        this.Lo && this.CNe && (this.G2e = this.CNe.GetRewardState(this.Lo.TargetLevel); this.NU0(); this.VU0(); this.GetItem(1)?.SetUIActive(2 === this.G2e); this.jU0(); this.KGt())
     }
     KGt()
     {
@@ -86,12 +86,12 @@ this.hoc]]
                 for (var [e, i] of t.entries())
                 {
                     e = this.H3e.GetLayoutItemByIndex(e);
-                    e && this.d80(e, i[0].ItemId, s, r)
+                    e && this.p70(e, i[0].ItemId, s, r)
                 }
             })
         }
     }
-    d80(e, i, t, s)
+    p70(e, i, t, s)
     {
         i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(i);
         e.SetReceivableVisible(t);
@@ -99,57 +99,57 @@ this.hoc]]
         e.SetLockBlackVisible(!1);
         1 === i ? (e.SetIsBlack(s); e.SetIsDisable(!1)) : (e.SetIsBlack(!1); e.SetIsDisable(s))
     }
-    hU0(e)
+    FU0(e)
     {
         var i = this.GetTexture(3);
         t = this.GetTexture(4);
         e = Math.max(0, e).toString().padStart(2, "0");
         s = e.charAt(0);
         e = e.charAt(1);
-        i && (s = this.uU0(s, !0); i.SetUIActive(!!s), s) && this.SetTextureByPath(s, i), t && (s = this.uU0(e, !1); t.SetUIActive(!!s), s) && this.SetTextureByPath(s, t)
+        i && (s = this.HU0(s, !0); i.SetUIActive(!!s), s) && this.SetTextureByPath(s, i), t && (s = this.HU0(e, !1); t.SetUIActive(!!s), s) && this.SetTextureByPath(s, t)
     }
-    uU0(e, i)
+    HU0(e, i)
     {
         return ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath((i ? "T_NumL" : "T_NumR") + e)
     }
-    lU0()
+    NU0()
     {
         var e;
         i = this.GetSprite(2);
         i && (e = NewbieCourseV2Define_1.newbieCourseV2LevelPrefixSpriteIds[this.G2e] ?? NewbieCourseV2Define_1.newbieCourseV2LevelPrefixSpriteIds[1]; e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e); i.SetUIActive(!!e), e) && this.SetSpriteByPath(e, i, !1)
     }
-    _U0()
+    VU0()
     {
-        this.dU0()
+        this.$U0()
     }
-    async dU0()
+    async $U0()
     {
         var e, i;
         t = this.GetUiTextureTransitionComponent(7);
         t && (e = NewbieCourseV2Define_1.newbieCourseV2BackgroundTextureIds[this.G2e] ?? NewbieCourseV2Define_1.newbieCourseV2BackgroundTextureIds[1]; i = NewbieCourseV2Define_1.newbieCourseV2BackgroundHoldTextureIds[this.G2e] ?? NewbieCourseV2Define_1.newbieCourseV2BackgroundHoldTextureIds[1], await this.SetTextureTransitionByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e), t, 0), await this.SetTextureTransitionByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i), t, 1), await this.SetTextureTransitionByPath(ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i), t, 2))
     }
-    cU0()
+    jU0()
     {
         var e, i;
         t = this.GetTexture(3);
         s = this.GetTexture(4);
-        t && s && (e = NewbieCourseV2Define_1.newbieCourseV2LeftDigitMaterialIds[this.G2e] ?? NewbieCourseV2Define_1.newbieCourseV2LeftDigitMaterialIds[1]; i = NewbieCourseV2Define_1.newbieCourseV2RightDigitMaterialIds[this.G2e] ?? NewbieCourseV2Define_1.newbieCourseV2RightDigitMaterialIds[1]; this.mU0(e, t, !0); this.mU0(i, s, !1))
+        t && s && (e = NewbieCourseV2Define_1.newbieCourseV2LeftDigitMaterialIds[this.G2e] ?? NewbieCourseV2Define_1.newbieCourseV2LeftDigitMaterialIds[1]; i = NewbieCourseV2Define_1.newbieCourseV2RightDigitMaterialIds[this.G2e] ?? NewbieCourseV2Define_1.newbieCourseV2RightDigitMaterialIds[1]; this.WU0(e, t, !0); this.WU0(i, s, !1))
     }
-    mU0(e, i, t)
+    WU0(e, i, t)
     {
         e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e);
-        e ? t ? (this.nU0 !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.nU0); this.nU0 = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.MaterialInterface; e =>
+        e ? t ? (this.qU0 !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.qU0); this.qU0 = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.MaterialInterface; e =>
         {
             i.SetCustomUIMaterial(e)
-        }, 102; this.MemoryTag)) : (this.sU0 !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.sU0); this.sU0 = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.MaterialInterface; e =>
+        }, 102; this.MemoryTag)) : (this.GU0 !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.GU0); this.GU0 = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.MaterialInterface; e =>
         {
             i.SetCustomUIMaterial(e)
         }, 102; this.MemoryTag)) : i.SetCustomUIMaterial(void 0)
     }
-    aU0()
+    OU0()
     {
-        this.nU0 !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.nU0); this.nU0 = ResourceSystem_1.ResourceSystem.InvalidId);
-        this.sU0 !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.sU0); this.sU0 = ResourceSystem_1.ResourceSystem.InvalidId)
+        this.qU0 !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.qU0); this.qU0 = ResourceSystem_1.ResourceSystem.InvalidId);
+        this.GU0 !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.GU0); this.GU0 = ResourceSystem_1.ResourceSystem.InvalidId)
     }
 }
 exports.NewbieCourseV2Item = NewbieCourseV2Item;

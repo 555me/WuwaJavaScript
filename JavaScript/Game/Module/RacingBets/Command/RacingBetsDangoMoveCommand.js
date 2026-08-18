@@ -39,7 +39,7 @@ class RacingBetsDangoMoveCommand extends RacingBetsCommandBase_1.RacingBetsComma
                 void 0 !== a && ModelManager_1.ModelManager.RacingBetsModel?.RefreshPointDynamicEffect(a), ModelManager_1.ModelManager.RacingBetsModel?.SetActivePointEffect(r, 1, !1)
             }), await e
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 78, "无法获取当前赛季ID")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("RacingBets", 79, "无法获取当前赛季ID")
     }
     LogInfo()
     {

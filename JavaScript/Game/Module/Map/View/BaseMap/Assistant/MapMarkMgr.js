@@ -55,17 +55,17 @@ UiPosition:${e.UiPosition.ToString()},
 WorldPosition:${e.WorldPosition.ToString()}
 
 `
-                }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 63, t)
+                }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 64, t)
             }
         };
         this.xll = (e, t, i) =>
         {
-            e.SetChildrenAdditionalRenderOrder(MapMarkMgr.Fev(t, i, !1, !1))
+            e.SetChildrenAdditionalRenderOrder(MapMarkMgr.wtv(t, i, !1, !1))
         };
         this.CreateDynamicMark = (e; t = !0) =>
         {
-            if (t && this.ylh.ExistMarkItemTask(e.MarkType, e.MarkId)) return void MapLogger_1.MapLogger.ErrorOnce(e.MarkId, 63, "MarkMgr.CreateDynamicMark->重复添加标记,任务队列已存在", ["MarkId", e.MarkId], ["MarkType", e.MarkType]);
-            if (this.ylh.ExistMarkItem(e.MarkType, e.MarkId)) MapLogger_1.MapLogger.ErrorOnce(e.MarkId, 63, "MarkMgr.CreateDynamicMark->重复添加标记,已存在", ["MarkId", e.MarkId], ["MarkType", e.MarkType]);
+            if (t && this.ylh.ExistMarkItemTask(e.MarkType, e.MarkId)) return void MapLogger_1.MapLogger.ErrorOnce(e.MarkId, 64, "MarkMgr.CreateDynamicMark->重复添加标记,任务队列已存在", ["MarkId", e.MarkId], ["MarkType", e.MarkType]);
+            if (this.ylh.ExistMarkItem(e.MarkType, e.MarkId)) MapLogger_1.MapLogger.ErrorOnce(e.MarkId, 64, "MarkMgr.CreateDynamicMark->重复添加标记,已存在", ["MarkId", e.MarkId], ["MarkType", e.MarkType]);
             else
             {
                 t = MarkItemUtil_1.MarkItemUtil.Create(e; this.MapType; this.lUi; this.tUi);
@@ -86,7 +86,7 @@ WorldPosition:${e.WorldPosition.ToString()}
                     this.AddMarkItem(i.MarkType, i), i
                 }
             }
-            else MapLogger_1.MapLogger.DebugOnce(e, 63, "创建临时静态标记失败,找不到MapMark配置", ["MapMarkId", e])
+            else MapLogger_1.MapLogger.DebugOnce(e, 64, "创建临时静态标记失败,找不到MapMark配置", ["MapMarkId", e])
         };
         this.CUi = (e, t, i) =>
         {
@@ -181,7 +181,7 @@ WorldPosition:${e.WorldPosition.ToString()}
     }
     OnChangeWorldMap(e, t, i)
     {
-        this.z3t !== t || this.Cfc !== i ? (this._Ui = e; this.z3t = t; this.Cfc = i; this.OnMapSetup(!1)) : MapLogger_1.MapLogger.Debug(63, "地图系统->切换地图标记失败， 地图参数没有发生变化", ["InstanceDungeonIdInner";
+        this.z3t !== t || this.Cfc !== i ? (this._Ui = e; this.z3t = t; this.Cfc = i; this.OnMapSetup(!1)) : MapLogger_1.MapLogger.Debug(64, "地图系统->切换地图标记失败， 地图参数没有发生变化", ["InstanceDungeonIdInner";
 this.z3t], ["instanceId", t], ["MapId", e], ["MapGravity";
 this.Cfc], ["gravity", i])
     }
@@ -208,14 +208,14 @@ this.Cfc], ["gravity", i])
     DUi(e, t)
     {
         var i = e.Holder;
-        i && this.MapType === i.MapType && void 0 !== t && e.GetRootItem() && (e.GetRootItem().SetUIParent(t); e.SetScale(this.lUi); t = MapMarkMgr.Fev(i.MarkType; i.ShowPriority, i.IsTracked, i.MarkItemEntity.ViewLifeCircle.IsSelected); e.GetRootItem().SetChildrenAdditionalRenderOrder(t))
+        i && this.MapType === i.MapType && void 0 !== t && e.GetRootItem() && (e.GetRootItem().SetUIParent(t); e.SetScale(this.lUi); t = MapMarkMgr.wtv(i.MarkType; i.ShowPriority, i.IsTracked, i.MarkItemEntity.ViewLifeCircle.IsSelected); e.GetRootItem().SetChildrenAdditionalRenderOrder(t))
     }
     RUi(e, t)
     {
         var i = e.Holder;
         i && this.MapType === i.MapType && e.GetRootItem() && t === e.GetRootItem().GetParentAsUIItem() && e.SetScale(this.lUi)
     }
-    static Fev(e, t, i, r)
+    static wtv(e, t, i, r)
     {
         return r ? 2e5 : i ? 1e5 : 11 === e ? 3e3 : t
     }
@@ -267,21 +267,21 @@ this.Cfc], ["gravity", i])
             {
                 s && h.InstanceDungeonId === this.z3t && (ModelManager_1.ModelManager.WorldMapModel.EnableInstanceDungeonFilterMark = !0);
                 n = this._Ui === h.MapId;
-                const _ = MarkItemUtil_1.MarkItemUtil.CreateConfigMark(h.MarkId, h; this.MapType; this.lUi; this.tUi);
-                MapDefine_1.mapLoadDirectlyConfigMarkSet.has(h.ObjectType) && !_.IsInConsistentDistrict() ? this.AddMarkItem(h.ObjectType, _) : this.ylh.AddCreateMarkTask(n, h.ObjectType, h.MarkId, () =>
+                const o = MarkItemUtil_1.MarkItemUtil.CreateConfigMark(h.MarkId, h; this.MapType; this.lUi; this.tUi);
+                MapDefine_1.mapLoadDirectlyConfigMarkSet.has(h.ObjectType) && !o.IsInConsistentDistrict() ? this.AddMarkItem(h.ObjectType, o) : this.ylh.AddCreateMarkTask(n, h.ObjectType, h.MarkId, () =>
                 {
-                    this.AddMarkItem(h.ObjectType, _)
+                    this.AddMarkItem(h.ObjectType, o)
                 })
             }
         }
-        for (const [o, M] of ModelManager_1.ModelManager.MapModel.GetEntityPendingList())
+        for (const [_, M] of ModelManager_1.ModelManager.MapModel.GetEntityPendingList())
         {
-            const v = EntitySystem_1.EntitySystem.Get(o);
+            const v = EntitySystem_1.EntitySystem.Get(_);
             v ? (r = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(M); this.ylh.AddCreateMarkTask(!0, r?.ObjectType ?? 0, M, () =>
             {
                 var e = v.GetComponent(1)?.Owner;
-                this.EUi(M, o, e)
-            })) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 63, "找不到实体对象", ["实体ID", o.toString()])
+                this.EUi(M, _, e)
+            })) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 64, "找不到实体对象", ["实体ID", _.toString()])
         }
         this.no_()
     }
@@ -296,7 +296,7 @@ this.Cfc], ["gravity", i])
                 var e = MarkItemUtil_1.MarkItemUtil.CreateConfigMark(i.MarkId, i; this.MapType; this.lUi; this.tUi);
                 e.MarkItemEntity.IsTempMapMark = !0;
                 this.AddMarkItem(i.ObjectType, e)
-            })) : MapLogger_1.MapLogger.DebugOnce(t, 63, "创建临时静态标记失败,找不到MapMark配置", ["MapMarkId", t])
+            })) : MapLogger_1.MapLogger.DebugOnce(t, 64, "创建临时静态标记失败,找不到MapMark配置", ["MapMarkId", t])
         }
     }
     yUi()
@@ -315,19 +315,29 @@ this.Cfc], ["gravity", i])
     {
         if (ModelManager_1.ModelManager.OnlineModel.GetIsTeamModel())
         {
-            var e;
             for (const i of ModelManager_1.ModelManager.CreatureModel.GetAllScenePlayers())
                 if (i.GetPlayerId() !== ModelManager_1.ModelManager.PlayerInfoModel.GetId())
                 {
-                    var t = ModelManager_1.ModelManager.OnlineModel?.GetCurrentTeamListById(i.GetPlayerId())?.PlayerNumber ?? 1;
-                    t = new MapDefine_1.PlayerMarkCreateInfo(i.GetPlayerId(), t; i.GetLocation().ToUeVectorOld(), ModelManager_1.ModelManager.CreatureModel.GetInstanceId());
-                    const r = MarkItemUtil_1.MarkItemUtil.Create(t; this.MapType; this.lUi; this.tUi);
+                    var e = ModelManager_1.ModelManager.OnlineModel?.GetCurrentTeamListById(i.GetPlayerId())?.PlayerNumber ?? 1;
+                    e = new MapDefine_1.PlayerMarkCreateInfo(i.GetPlayerId(), e; i.GetLocation().ToUeVectorOld(), ModelManager_1.ModelManager.CreatureModel.GetInstanceId());
+                    const r = MarkItemUtil_1.MarkItemUtil.Create(e; this.MapType; this.lUi; this.tUi);
                     ConfigManager_1.ConfigManager.WorldMapConfig.IsMapInWorld(this._Ui) && (r.IsInAoiRange = !0);
                     this.ylh.AddCreateMarkTask(this._Ui === r.MapId, 11, r.MarkId, () =>
                     {
                         this.AddMarkItem(11, r)
                     })
-                } for (const s of ModelManager_1.ModelManager.OnlineModel.OtherScenePlayerDataList) s.PlayerId !== ModelManager_1.ModelManager.PlayerInfoModel.GetId() && (e = ModelManager_1.ModelManager.OnlineModel?.GetCurrentTeamListById(s.PlayerId)?.PlayerNumber ?? 1; e = new MapDefine_1.PlayerMarkCreateInfo(s.PlayerId, e, s.Location?.ToUeVectorOld() ?? Vector_1.Vector.ZeroVector, s.MapId); e = MarkItemUtil_1.MarkItemUtil.Create(e; this.MapType; this.lUi; this.tUi), ConfigManager_1.ConfigManager.WorldMapConfig.IsMapInWorld(this._Ui) && (e.IsInAoiRange = !0); this.AddMarkItem(11, e))
+                } for (const s of ModelManager_1.ModelManager.OnlineModel.OtherScenePlayerDataList)
+                if (s.PlayerId !== ModelManager_1.ModelManager.PlayerInfoModel.GetId())
+                {
+                    var t = ModelManager_1.ModelManager.OnlineModel?.GetCurrentTeamListById(s.PlayerId)?.PlayerNumber ?? 1;
+                    t = new MapDefine_1.PlayerMarkCreateInfo(s.PlayerId, t, s.Location?.ToUeVectorOld() ?? Vector_1.Vector.ZeroVector, s.MapId);
+                    const n = MarkItemUtil_1.MarkItemUtil.Create(t; this.MapType; this.lUi; this.tUi);
+                    ConfigManager_1.ConfigManager.WorldMapConfig.IsMapInWorld(this._Ui) && (n.IsInAoiRange = !0);
+                    this.ylh.AddCreateMarkTask(this._Ui === n.MapId, 11, n.MarkId, () =>
+                    {
+                        this.AddMarkItem(11, n)
+                    })
+                }
         }
     }
     GetTrackMenuMarkList()
@@ -349,12 +359,12 @@ this.Cfc], ["gravity", i])
     RefreshMarkRenderOrderBySelect(e, t, i)
     {
         t = this.GetMarkItem(e, t);
-        void 0 !== t && !t.IsDestroy && t.View && t.View.ViewInitialized && (e = MapMarkMgr.Fev(e; t.ShowPriority, t.IsTracked, i), t.View.GetRootItem().SetChildrenAdditionalRenderOrder(e))
+        void 0 !== t && !t.IsDestroy && t.View && t.View.ViewInitialized && (e = MapMarkMgr.wtv(e; t.ShowPriority, t.IsTracked, i), t.View.GetRootItem().SetChildrenAdditionalRenderOrder(e))
     }
     RefreshMarkRenderOrderByTrack(e, t, i)
     {
         t = this.GetMarkItem(e, t);
-        void 0 !== t && !t.IsDestroy && t.View && t.View.ViewInitialized && (e = MapMarkMgr.Fev(e; t.ShowPriority, i, t.MarkItemEntity.ViewLifeCircle.IsSelected), t.View.GetRootItem().SetChildrenAdditionalRenderOrder(e))
+        void 0 !== t && !t.IsDestroy && t.View && t.View.ViewInitialized && (e = MapMarkMgr.wtv(e; t.ShowPriority, i, t.MarkItemEntity.ViewLifeCircle.IsSelected), t.View.GetRootItem().SetChildrenAdditionalRenderOrder(e))
     }
 }
 exports.MapMarkMgr = MapMarkMgr;

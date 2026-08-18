@@ -38,7 +38,7 @@ class GongduolaSummonModel extends ModelBase_1.ModelBase
     {
         return ResourceSystem_1.ResourceSystem.LoadAsync(this.lvc, UE.BP_SummonGongduolaConfig_C; o =>
         {
-            o?.IsValid() ? (this.SummonConfig = o; this.IsLoaded = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("SummonGongdola", 31, "[GongduolaSummonModel] Load Config DA Failed")
+            o?.IsValid() ? (this.SummonConfig = o; this.IsLoaded = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("SummonGongdola", 32, "[GongduolaSummonModel] Load Config DA Failed")
         }), !0
     }
 }

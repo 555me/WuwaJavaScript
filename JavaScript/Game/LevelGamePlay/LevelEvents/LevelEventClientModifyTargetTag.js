@@ -35,7 +35,7 @@ class LevelEventClientModifyTargetTag extends LevelGeneralBase_1.LevelEventBase
             for (const n of a.PerformanceTag)
             {
                 var t = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(n);
-                ControllerHolder_1.ControllerHolder.LevelGamePlayController.ClientRemoveTagFromTarget(r.Id, t) ? l.RemoveTag(t) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 72, "ClientModifyTargetTag 不能删除非本行为添加的Tag", ["Params", a])
+                ControllerHolder_1.ControllerHolder.LevelGamePlayController.ClientRemoveTagFromTarget(r.Id, t) ? l.RemoveTag(t) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 73, "ClientModifyTargetTag 不能删除非本行为添加的Tag", ["Params", a])
             }
         return !0
     }
@@ -51,7 +51,7 @@ class LevelEventClientModifyTargetTag extends LevelGeneralBase_1.LevelEventBase
                 this.V0d(a.TriggerEntityId, r);
                 break;
             default:
-                Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 72, "ClientModifyTargetTag 没有支持的类型 " + a.Type, ["Params", e], ["Context", a])
+                Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 73, "ClientModifyTargetTag 没有支持的类型 " + a.Type, ["Params", e], ["Context", a])
         }
     }
 }

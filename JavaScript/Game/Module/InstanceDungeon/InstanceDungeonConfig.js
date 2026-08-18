@@ -67,13 +67,13 @@ class InstanceDungeonConfig extends ConfigBase_1.ConfigBase
     {
         var n = InstanceTrialRoleConfigById_1.configInstanceTrialRoleConfigById.GetConfig(e);
         if (n) return n;
-        Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 48, "获取副本试用角色配置错误", ["id", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 49, "获取副本试用角色配置错误", ["id", e])
     }
     GetGameplayModeConfig(e)
     {
         var n = InstanceGameplayModeById_1.configInstanceGameplayModeById.GetConfig(e);
         if (n) return n;
-        Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 48, "获取副本玩法模式配置错误", ["id", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("InstanceDungeon", 49, "获取副本玩法模式配置错误", ["id", e])
     }
     GetLimitChallengeTimes(e)
     {

@@ -43,7 +43,7 @@ class SeamlessTravelScreenEffect
         this.tat?.length ? ResourceSystem_1.ResourceSystem.LoadAsync(this.tat, UE.EffectScreenPlayData_C, (e, t) =>
         {
             var s;
-            e ? (this.eat = e; this.Ipu = ScreenEffectSystem_1.ScreenEffectSystem.GetInstance(); e = Math.max(this.nx.EffectExpandTime; this.eat.Start); s = this.nx?.FinishParams?.NotStopScreenEffect ? this.nx.EffectCollapseTime : Math.max(this.nx.EffectCollapseTime; this.eat.End); this.Spu = e * MathUtils_1.MathUtils.SecondToMillisecond; this.Mpu = s * MathUtils_1.MathUtils.SecondToMillisecond, r(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SeamlessTravel", 39, "[SeamlessTravelScreenEffect] 加载DA失败", ["path", t], ["ActorName", Global_1.Global.BaseCharacter?.GetName()]), r(!1))
+            e ? (this.eat = e; this.Ipu = ScreenEffectSystem_1.ScreenEffectSystem.GetInstance(); e = Math.max(this.nx.EffectExpandTime; this.eat.Start); s = this.nx?.FinishParams?.NotStopScreenEffect ? this.nx.EffectCollapseTime : Math.max(this.nx.EffectCollapseTime; this.eat.End); this.Spu = e * MathUtils_1.MathUtils.SecondToMillisecond; this.Mpu = s * MathUtils_1.MathUtils.SecondToMillisecond, r(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SeamlessTravel", 40, "[SeamlessTravelScreenEffect] 加载DA失败", ["path", t], ["ActorName", Global_1.Global.BaseCharacter?.GetName()]), r(!1))
         }, 102, "SeamlessTravel.ScreenEffect") : r(!0)
     }
     Tick(e)

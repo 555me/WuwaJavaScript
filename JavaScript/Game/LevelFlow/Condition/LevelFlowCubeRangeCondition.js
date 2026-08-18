@@ -32,12 +32,12 @@ class LevelFlowCubeRangeCondition extends LevelFlowConditionBase_1.LevelFlowCond
     Init(t, e, i)
     {
         var o;
-        return Global_1.Global.BaseCharacter ? (o = ModelManager_1.ModelManager.CreatureModel.GetEntityById(Global_1.Global.BaseCharacter.EntityId))?.Valid ? (this.Xoi = o.Entity.CheckGetComponent(1); this.Xoi && (this.bG = t; this.Hme = e; this.mC = i)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "Invalid EntityId", ["targetEntityId", Global_1.Global.BaseCharacter.EntityId]) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "Invalid BaseCharacter"), this
+        return Global_1.Global.BaseCharacter ? (o = ModelManager_1.ModelManager.CreatureModel.GetEntityById(Global_1.Global.BaseCharacter.EntityId))?.Valid ? (this.Xoi = o.Entity.CheckGetComponent(1); this.Xoi && (this.bG = t; this.Hme = e; this.mC = i)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "Invalid EntityId", ["targetEntityId", Global_1.Global.BaseCharacter.EntityId]) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "Invalid BaseCharacter"), this
     }
     OnTick(t)
     {
         var e;
-        this.Xoi?.Valid ? (e = this.Xoi.ActorLocationProxy; this.Trm.Equals(Vector_1.Vector.ZeroVectorProxy) ? (this.brm(e; this.Trm); this.Rrm(this.Trm) && (this.Trm.DeepCopy(Vector_1.Vector.ZeroVectorProxy); this.FinishExecute(!0))) : (this.brm(e; this.cz); this.wrm(this.Trm; this.cz) ? (this.Trm.DeepCopy(Vector_1.Vector.ZeroVectorProxy); this.FinishExecute(!0)) : this.Trm.DeepCopy(this.cz)), ModelManager_1.ModelManager.LevelFlowModel.IsDebug && UE.KismetSystemLibrary.D_DrawDebugBox(GlobalData_1.GlobalData.World; this.bG.ToUeVector(); this.Hme.ToUeVector(), ColorUtils_1.ColorUtils.LinearRed; this.mC.ToUeRotator(), 1, 10)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 58, "TargetActorComponent is invalid"); this.FinishExecute(!1))
+        this.Xoi?.Valid ? (e = this.Xoi.ActorLocationProxy; this.Trm.Equals(Vector_1.Vector.ZeroVectorProxy) ? (this.brm(e; this.Trm); this.Rrm(this.Trm) && (this.Trm.DeepCopy(Vector_1.Vector.ZeroVectorProxy); this.FinishExecute(!0))) : (this.brm(e; this.cz); this.wrm(this.Trm; this.cz) ? (this.Trm.DeepCopy(Vector_1.Vector.ZeroVectorProxy); this.FinishExecute(!0)) : this.Trm.DeepCopy(this.cz)), ModelManager_1.ModelManager.LevelFlowModel.IsDebug && UE.KismetSystemLibrary.D_DrawDebugBox(GlobalData_1.GlobalData.World; this.bG.ToUeVector(); this.Hme.ToUeVector(), ColorUtils_1.ColorUtils.LinearRed; this.mC.ToUeRotator(), 1, 10)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelFlow", 59, "TargetActorComponent is invalid"); this.FinishExecute(!1))
     }
     Rrm(t)
     {

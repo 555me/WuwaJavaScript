@@ -53,9 +53,9 @@ class PhotographView extends UiTickViewBase_1.UiTickViewBase
         this.SQi = void 0;
         this.yQi = 0;
         this.IQi = void 0;
-        this.v_v = void 0;
-        this.y_v = !0;
-        this.S_v = !1;
+        this.cgv = void 0;
+        this.dgv = !0;
+        this.mgv = !1;
         this.PYe = new UE.Vector2D(0, 0);
         this.TQi = new UE.Vector2D(0, 0);
         this.A$e = new UE.Vector2D(1, -1);
@@ -88,9 +88,9 @@ class PhotographView extends UiTickViewBase_1.UiTickViewBase
             t = Number(t);
             2 === e && this.Egt(t)
         };
-        this.M_v = (t, e) =>
+        this.ggv = (t, e) =>
         {
-            t ? (this.y_v = this.mSl; this.S_v = this.GetItem(15).IsUIActiveSelf(); this.dSl(!1); this.GetItem(15).SetUIActive(!1); this.v_v?.SetUiActive(e)) : (this.dSl(this.y_v); this.GetItem(15).SetUIActive(this.S_v); this.v_v?.SetUiActive(!1))
+            t ? (this.dgv = this.mSl; this.mgv = this.GetItem(15).IsUIActiveSelf(); this.dSl(!1); this.GetItem(15).SetUIActive(!1); this.cgv?.SetUiActive(e)) : (this.dSl(this.dgv); this.GetItem(15).SetUIActive(this.mgv); this.cgv?.SetUiActive(!1))
         };
         this.xQi = t =>
         {
@@ -132,19 +132,19 @@ class PhotographView extends UiTickViewBase_1.UiTickViewBase
         {
             ModelManager_1.ModelManager.PhotographModel.RightValue = 0, PhotographController_1.PhotographController.SetIsLineTraceBlock(!1)
         };
-        this.PBp = () =>
+        this.UBp = () =>
         {
             PhotographController_1.PhotographController.CheckIfInEntityCamera() ? ModelManager_1.ModelManager.PhotographModel.ForwardValue = -1 : ModelManager_1.ModelManager.PhotographModel.ForwardValue = 1
         };
-        this.ABp = () =>
+        this.DBp = () =>
         {
             ModelManager_1.ModelManager.PhotographModel.ForwardValue = 0, PhotographController_1.PhotographController.SetIsLineTraceBlock(!1)
         };
-        this.UBp = () =>
+        this.xBp = () =>
         {
             PhotographController_1.PhotographController.CheckIfInEntityCamera() ? ModelManager_1.ModelManager.PhotographModel.ForwardValue = 1 : ModelManager_1.ModelManager.PhotographModel.ForwardValue = -1
         };
-        this.DBp = () =>
+        this.BBp = () =>
         {
             ModelManager_1.ModelManager.PhotographModel.ForwardValue = 0, PhotographController_1.PhotographController.SetIsLineTraceBlock(!1)
         };
@@ -221,7 +221,7 @@ class PhotographView extends UiTickViewBase_1.UiTickViewBase
                 PhotoSetupMode: 1,
                 SkinId: e.GetSkinId(),
                 RoleAnimType: t
-            })) : Log_1.Log.CheckError() && Log_1.Log.Error("Photograph", 58, "场景队伍数据当前实体为空")
+            })) : Log_1.Log.CheckError() && Log_1.Log.Error("Photograph", 59, "场景队伍数据当前实体为空")
         };
         this.Ixi = () =>
         {
@@ -230,7 +230,7 @@ class PhotographView extends UiTickViewBase_1.UiTickViewBase
         };
         this.KQi = () =>
         {
-            PhotographController_1.PhotographController.IsFightPhotoCameraClosing() || (UiManager_1.UiManager.IsViewOpen("PhotographSetupView") && UiManager_1.UiManager.CloseView("PhotographSetupView"), PhotographController_1.PhotographController.SetHasTakenPhotoInThisSession(), Net_1.Net.Send(22282, Protocol_1.Aki.Protocol._Zn.create()), PhotographController_1.PhotographController.ScreenShot(
+            PhotographController_1.PhotographController.IsFightPhotoCameraClosing() || (UiManager_1.UiManager.IsViewOpen("PhotographSetupView") && UiManager_1.UiManager.CloseView("PhotographSetupView"), PhotographController_1.PhotographController.SetHasTakenPhotoInThisSession(), Net_1.Net.Send(19327, Protocol_1.Aki.Protocol._Zn.create()), PhotographController_1.PhotographController.ScreenShot(
             {
                 ScreenShot: !0,
                 PrepareFullScreenShot: !0,
@@ -239,7 +239,8 @@ class PhotographView extends UiTickViewBase_1.UiTickViewBase
                 GachaData: void 0,
                 FragmentMemory: void 0,
                 RoleSkinData: void 0,
-                CaptureFullScene: !0
+                CaptureFullScene: !0,
+                ShareId: 1
             }))
         };
         this.OnBackButtonClicked = () =>
@@ -281,11 +282,11 @@ class PhotographView extends UiTickViewBase_1.UiTickViewBase
         {
             "FightPhotoResultView" === t && (ControllerHolder_1.ControllerHolder.PhotographController.InitFightPhotoTask(); this.SEd?.RefreshCondition(); this.SEd?.SetTipVisible(!1))
         };
-        this.E_v = t =>
+        this.fgv = t =>
         {
             "PhotoSaveView" !== t || PhotographController_1.PhotographController.CheckIfInFightPhotographCamera() || UiTimeDilation_1.UiTimeDilation.DeleteWaitSetTimeDilationTag(this.Info.Name)
         };
-        this.I_v = t =>
+        this.Cgv = t =>
         {
             "PhotoSaveView" !== t || PhotographController_1.PhotographController.CheckIfInFightPhotographCamera() || UiTimeDilation_1.UiTimeDilation.AddWaitSetTimeDilationTag(this.Info.Name)
         };
@@ -336,7 +337,7 @@ this.CSl]]
         s = this.GetButton(4);
         a = this.GetButton(5);
         l = this.GetDraggable(13);
-        t.OnPointDownCallBack.Bind(this.Igt), t.OnPointUpCallBack.Bind(this.Tgt), t.OnPointCancelCallBack.Bind(this.Tgt), e.OnPointDownCallBack.Bind(this.Sgt), e.OnPointUpCallBack.Bind(this.ygt), e.OnPointCancelCallBack.Bind(this.ygt), o.OnPointDownCallBack.Bind(this.Lgt), o.OnPointUpCallBack.Bind(this.Dgt), o.OnPointCancelCallBack.Bind(this.Dgt), i.OnPointDownCallBack.Bind(this.Rgt), i.OnPointUpCallBack.Bind(this.Ugt), i.OnPointCancelCallBack.Bind(this.Ugt), r.OnPointDownCallBack.Bind(this.PBp), r.OnPointUpCallBack.Bind(this.ABp), r.OnPointCancelCallBack.Bind(this.ABp), h.OnPointDownCallBack.Bind(this.UBp), h.OnPointUpCallBack.Bind(this.DBp), h.OnPointCancelCallBack.Bind(this.DBp), s.OnPointDownCallBack.Bind(this.qQi), s.OnPointUpCallBack.Bind(this.OQi), s.OnPointCancelCallBack.Bind(this.OQi), a.OnPointDownCallBack.Bind(this.kQi), a.OnPointUpCallBack.Bind(this.VQi), a.OnPointCancelCallBack.Bind(this.VQi), n.OnValueChangeCb.Bind(this.BQi), l.OnPointerDragCallBack.Bind(this.bQi), l.OnPointerBeginDragCallBack.Bind(this.Pgt), l.OnPointerEndDragCallBack.Bind(this.xgt), l.OnPointerDownCallBack.Bind(this.Pgt), l.OnPointerUpCallBack.Bind(this.xgt), l.OnPointerScrollCallBack.Bind(this.N8i), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiIncrease; this.O8i), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiReduce; this.k8i), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiLookInOut, PhotographController_1.PhotographController.OnInputUiLookInOut), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhotographSetUpViewVisibleChanged; this.xQi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEntityCameraSearchGreat; this.XQi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEntityCameraOneSituationChanged; this.$Qi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEntityCameraOptionalSituationChanged; this.Thl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEntityCameraMissTarget; this.Bh1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetImageQuality; this.xQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetResolution; this.xQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetDisplayMode; this.xQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhotographSetVisible; this.NEl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeFovByOption; this.MEd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NotifyBtFightPhotoTaskFinish; this.sVd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView; this.E_v), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.I_v), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhotographViewCaptureMode; this.M_v)
+        t.OnPointDownCallBack.Bind(this.Igt), t.OnPointUpCallBack.Bind(this.Tgt), t.OnPointCancelCallBack.Bind(this.Tgt), e.OnPointDownCallBack.Bind(this.Sgt), e.OnPointUpCallBack.Bind(this.ygt), e.OnPointCancelCallBack.Bind(this.ygt), o.OnPointDownCallBack.Bind(this.Lgt), o.OnPointUpCallBack.Bind(this.Dgt), o.OnPointCancelCallBack.Bind(this.Dgt), i.OnPointDownCallBack.Bind(this.Rgt), i.OnPointUpCallBack.Bind(this.Ugt), i.OnPointCancelCallBack.Bind(this.Ugt), r.OnPointDownCallBack.Bind(this.UBp), r.OnPointUpCallBack.Bind(this.DBp), r.OnPointCancelCallBack.Bind(this.DBp), h.OnPointDownCallBack.Bind(this.xBp), h.OnPointUpCallBack.Bind(this.BBp), h.OnPointCancelCallBack.Bind(this.BBp), s.OnPointDownCallBack.Bind(this.qQi), s.OnPointUpCallBack.Bind(this.OQi), s.OnPointCancelCallBack.Bind(this.OQi), a.OnPointDownCallBack.Bind(this.kQi), a.OnPointUpCallBack.Bind(this.VQi), a.OnPointCancelCallBack.Bind(this.VQi), n.OnValueChangeCb.Bind(this.BQi), l.OnPointerDragCallBack.Bind(this.bQi), l.OnPointerBeginDragCallBack.Bind(this.Pgt), l.OnPointerEndDragCallBack.Bind(this.xgt), l.OnPointerDownCallBack.Bind(this.Pgt), l.OnPointerUpCallBack.Bind(this.xgt), l.OnPointerScrollCallBack.Bind(this.N8i), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiIncrease; this.O8i), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiReduce; this.k8i), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiLookInOut, PhotographController_1.PhotographController.OnInputUiLookInOut), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhotographSetUpViewVisibleChanged; this.xQi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEntityCameraSearchGreat; this.XQi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEntityCameraOneSituationChanged; this.$Qi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEntityCameraOptionalSituationChanged; this.Thl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEntityCameraMissTarget; this.Bh1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetImageQuality; this.xQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetResolution; this.xQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.SetDisplayMode; this.xQe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhotographSetVisible; this.NEl), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeFovByOption; this.MEd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.NotifyBtFightPhotoTaskFinish; this.sVd), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.$Ge), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView; this.fgv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.Cgv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPhotographViewCaptureMode; this.ggv)
     }
     OnRemoveEventListener()
     {
@@ -350,7 +351,7 @@ this.CSl]]
         s = this.GetButton(4);
         a = this.GetButton(5);
         l = this.GetDraggable(13);
-        t.OnPointDownCallBack.Unbind(), t.OnPointUpCallBack.Unbind(), e.OnPointDownCallBack.Unbind(), e.OnPointUpCallBack.Unbind(), o.OnPointDownCallBack.Unbind(), o.OnPointUpCallBack.Unbind(), i.OnPointDownCallBack.Unbind(), i.OnPointUpCallBack.Unbind(), r.OnPointDownCallBack.Unbind(), r.OnPointUpCallBack.Unbind(), h.OnPointDownCallBack.Unbind(), h.OnPointUpCallBack.Unbind(), s.OnPointDownCallBack.Unbind(), s.OnPointUpCallBack.Unbind(), a.OnPointDownCallBack.Unbind(), a.OnPointUpCallBack.Unbind(), n.OnValueChangeCb.Unbind(), l.OnPointerDragCallBack.Unbind(), l.OnPointerBeginDragCallBack.Unbind(), l.OnPointerEndDragCallBack.Unbind(), l.OnPointerDownCallBack.Unbind(), l.OnPointerUpCallBack.Unbind(), l.OnPointerScrollCallBack.Unbind(), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiIncrease; this.O8i), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiReduce; this.k8i), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiLookInOut, PhotographController_1.PhotographController.OnInputUiLookInOut), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhotographSetUpViewVisibleChanged; this.xQi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEntityCameraSearchGreat; this.XQi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEntityCameraOneSituationChanged; this.$Qi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEntityCameraOptionalSituationChanged; this.Thl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEntityCameraMissTarget; this.Bh1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetImageQuality; this.xQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetResolution; this.xQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetDisplayMode; this.xQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhotographSetVisible; this.NEl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeFovByOption; this.MEd), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NotifyBtFightPhotoTaskFinish; this.sVd), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.$Ge), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView; this.E_v), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.I_v), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhotographViewCaptureMode; this.M_v)
+        t.OnPointDownCallBack.Unbind(), t.OnPointUpCallBack.Unbind(), e.OnPointDownCallBack.Unbind(), e.OnPointUpCallBack.Unbind(), o.OnPointDownCallBack.Unbind(), o.OnPointUpCallBack.Unbind(), i.OnPointDownCallBack.Unbind(), i.OnPointUpCallBack.Unbind(), r.OnPointDownCallBack.Unbind(), r.OnPointUpCallBack.Unbind(), h.OnPointDownCallBack.Unbind(), h.OnPointUpCallBack.Unbind(), s.OnPointDownCallBack.Unbind(), s.OnPointUpCallBack.Unbind(), a.OnPointDownCallBack.Unbind(), a.OnPointUpCallBack.Unbind(), n.OnValueChangeCb.Unbind(), l.OnPointerDragCallBack.Unbind(), l.OnPointerBeginDragCallBack.Unbind(), l.OnPointerEndDragCallBack.Unbind(), l.OnPointerDownCallBack.Unbind(), l.OnPointerUpCallBack.Unbind(), l.OnPointerScrollCallBack.Unbind(), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiIncrease; this.O8i), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiReduce; this.k8i), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiLookInOut, PhotographController_1.PhotographController.OnInputUiLookInOut), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhotographSetUpViewVisibleChanged; this.xQi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEntityCameraSearchGreat; this.XQi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEntityCameraOneSituationChanged; this.$Qi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEntityCameraOptionalSituationChanged; this.Thl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEntityCameraMissTarget; this.Bh1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetImageQuality; this.xQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetResolution; this.xQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.SetDisplayMode; this.xQe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhotographSetVisible; this.NEl), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnChangeFovByOption; this.MEd), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.NotifyBtFightPhotoTaskFinish; this.sVd), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.$Ge), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView; this.fgv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.Cgv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPhotographViewCaptureMode; this.ggv)
     }
     OnAfterTick(t)
     {
@@ -405,7 +406,7 @@ this.CSl]]
                         const s = new CustomPromise_1.CustomPromise;
                         i.push(s.Promise), ResourceSystem_1.ResourceSystem.LoadAsync(n, UE.LevelSequence; t =>
                         {
-                            t && PhotographController_1.PhotographController.CheckIfInEntityCamera() && ((t = new SimpleLevelSequenceActor_1.default(t)).PlayLoop(!1, -1, void 0, void 0, h), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photograph", 58, "PlayEntityCameraOpenSequenceAsync: " + n); this.mJC.push(t));
+                            t && PhotographController_1.PhotographController.CheckIfInEntityCamera() && ((t = new SimpleLevelSequenceActor_1.default(t)).PlayLoop(!1, -1, void 0, void 0, h), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photograph", 59, "PlayEntityCameraOpenSequenceAsync: " + n); this.mJC.push(t));
                             s.SetResult()
                         }, 100, "Ui.PhotographUi")
                     }
@@ -451,7 +452,7 @@ this.CSl]]
     async OnBeforeStartAsync()
     {
         var t = [];
-        e = (this.IQi = new PhotographEntityPanel_1.PhotographEntityPanel, t.push(this.IQi.CreateByActorAsync(this.GetItem(15).GetOwner())), ControllerHolder_1.ControllerHolder.PhotographController.CheckIfInFightPhotographCamera() && (this.GetButton(14).RootUIComp.SetUIActive(!1); this.SEd = new FightPhotoOptionPanel_1.FightPhotoOptionPanel; e = this.GetItem(16), t.push(this.SEd.CreateThenShowByResourceIdAsync("UiItem_BattlePhotoPlus", e))), t.push(PhotographController_1.PhotographController.ChangeNpcFace()), await Promise.all(t); this.v_v = new PhotoSaveMarkItem_1.PhotoSaveMarkItem, await this.v_v.CreateThenShowByActorAsync(this.GetItem(23).GetOwner()); this.v_v.SetUiActive(!1); this.zQi(); this.GetItem(24)?.SetUIActive(!1); this.IQi.SetActive(!1); this.yQi = CommonParamById_1.configCommonParamById.GetIntConfig("ControlCameraRate") / CommonDefine_1.PERCENTAGE_FACTOR, UiLayer_1.UiLayer.SetLayerActive(UiLayerType_1.ELayerType.HUD, !1); this.xQe(), CommonParamById_1.configCommonParamById.GetStringConfig("PhotographDAPath"));
+        e = (this.IQi = new PhotographEntityPanel_1.PhotographEntityPanel, t.push(this.IQi.CreateByActorAsync(this.GetItem(15).GetOwner())), ControllerHolder_1.ControllerHolder.PhotographController.CheckIfInFightPhotographCamera() && (this.GetButton(14).RootUIComp.SetUIActive(!1); this.SEd = new FightPhotoOptionPanel_1.FightPhotoOptionPanel; e = this.GetItem(16), t.push(this.SEd.CreateThenShowByResourceIdAsync("UiItem_BattlePhotoPlus", e))), t.push(PhotographController_1.PhotographController.ChangeNpcFace()), await Promise.all(t); this.cgv = new PhotoSaveMarkItem_1.PhotoSaveMarkItem, await this.cgv.CreateThenShowByActorAsync(this.GetItem(23).GetOwner()); this.cgv.SetUiActive(!1); this.zQi(); this.GetItem(24)?.SetUIActive(!1); this.IQi.SetActive(!1); this.yQi = CommonParamById_1.configCommonParamById.GetIntConfig("ControlCameraRate") / CommonDefine_1.PERCENTAGE_FACTOR, UiLayer_1.UiLayer.SetLayerActive(UiLayerType_1.ELayerType.HUD, !1); this.xQe(), CommonParamById_1.configCommonParamById.GetStringConfig("PhotographDAPath"));
         t = (0 !== e?.length && ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.KuroSequenceConsoleCommandDataAsset; t =>
         {
             UE.KuroSequencePerformanceManager.OpenKuroPerformanceModeInPhotographModel(t)
@@ -473,8 +474,8 @@ this.CSl]]
         this.GQi(), PhotographController_1.PhotographController.ResetNpcFace();
         this.IQi.Destroy();
         this.IQi = void 0;
-        this.v_v?.Destroy();
-        this.v_v = void 0;
+        this.cgv?.Destroy();
+        this.cgv = void 0;
         this.LQi.Set(0, 0), UiCameraManager_1.UiCameraManager.Clear(), UiLayer_1.UiLayer.SetLayerActive(UiLayerType_1.ELayerType.HUD, !0);
         ModelManager_1.ModelManager.LoadingModel.IsShowUidView = !0, UE.KuroSequencePerformanceManager.CloseKuroPerformanceMode();
         this.$2_ && (this.$2_.OnLevelShown.Clear(); this.$2_.SetShouldBeLoaded(!1))
@@ -483,7 +484,7 @@ this.CSl]]
     {
         var t, e, o;
         i = this.GetSlider(10);
-        PhotographController_1.PhotographController.CheckIfInNormalCamera() || PhotographController_1.PhotographController.CheckIfInFightPhotographCamera() ? (i.SetMinValue(this.BQd, !1, !1); i.SetMaxValue(this.kQd, !1, !1); this.SetCameraFov()) : PhotographController_1.PhotographController.CheckIfInTogetherCamera() ? (i.SetMinValue(this.BQd, !1, !1); i.SetMaxValue(this.kQd, !1, !1), (t = PhotographController_1.PhotographController.TogetherCameraFov) && t >= this.BQd && t <= this.kQd ? this.SetCameraFov(PhotographController_1.PhotographController.TogetherCameraFov, !0) : this.SetCameraFov()) : (t = parseInt(PhotographController_1.PhotographController.MaxFov.Value); e = parseInt(PhotographController_1.PhotographController.MinFov.Value); i.SetMinValue(e, !1, !1); i.SetMaxValue(t, !1, !1); i.SetValue(o = (t - e) / 2 + e, !0); this.BQi(o), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 45, "实体拍照RefreshFov：", ["MaxValue:";
+        PhotographController_1.PhotographController.CheckIfInNormalCamera() || PhotographController_1.PhotographController.CheckIfInFightPhotographCamera() ? (i.SetMinValue(this.BQd, !1, !1); i.SetMaxValue(this.kQd, !1, !1); this.SetCameraFov()) : PhotographController_1.PhotographController.CheckIfInTogetherCamera() ? (i.SetMinValue(this.BQd, !1, !1); i.SetMaxValue(this.kQd, !1, !1), (t = PhotographController_1.PhotographController.TogetherCameraFov) && t >= this.BQd && t <= this.kQd ? this.SetCameraFov(PhotographController_1.PhotographController.TogetherCameraFov, !0) : this.SetCameraFov()) : (t = parseInt(PhotographController_1.PhotographController.MaxFov.Value); e = parseInt(PhotographController_1.PhotographController.MinFov.Value); i.SetMinValue(e, !1, !1); i.SetMaxValue(t, !1, !1); i.SetValue(o = (t - e) / 2 + e, !0); this.BQi(o), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 46, "实体拍照RefreshFov：", ["MaxValue:";
 i.GetMaxValue()], ["MinValue:";
 i.GetMinValue()], ["NowValue:";
 i.GetValue()], ["max:", t], ["min", e]))

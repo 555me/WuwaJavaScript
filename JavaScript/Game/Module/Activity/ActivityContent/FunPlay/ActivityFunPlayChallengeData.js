@@ -51,22 +51,22 @@ class ActivityFunPlayChallengeData extends ActivityData_1.ActivityExData
     }
     GetTitle()
     {
-        return this.Lo ? this.Lo.Title : (Log_1.Log.CheckError() && Log_1.Log.Error("ActivityFunPlay", 87, "找不到对应的趣味活动挑战配置", ["ChallengeId";
+        return this.Lo ? this.Lo.Title : (Log_1.Log.CheckError() && Log_1.Log.Error("ActivityFunPlay", 88, "找不到对应的趣味活动挑战配置", ["ChallengeId";
 this.hyc]), "")
     }
     GetDesc()
     {
-        return this.Lo ? this.Lo.Desc : (Log_1.Log.CheckError() && Log_1.Log.Error("ActivityFunPlay", 87, "找不到对应的趣味活动挑战配置", ["ChallengeId";
+        return this.Lo ? this.Lo.Desc : (Log_1.Log.CheckError() && Log_1.Log.Error("ActivityFunPlay", 88, "找不到对应的趣味活动挑战配置", ["ChallengeId";
 this.hyc]), "")
     }
     GetTabTitle()
     {
-        return this.Lo ? this.Lo.TabTitle : (Log_1.Log.CheckError() && Log_1.Log.Error("ActivityFunPlay", 87, "找不到对应的趣味活动挑战配置", ["ChallengeId";
+        return this.Lo ? this.Lo.TabTitle : (Log_1.Log.CheckError() && Log_1.Log.Error("ActivityFunPlay", 88, "找不到对应的趣味活动挑战配置", ["ChallengeId";
 this.hyc]), "")
     }
     GetBackgroundTexturePath()
     {
-        return this.Lo ? this.Lo.BackGroundTexture : (Log_1.Log.CheckError() && Log_1.Log.Error("ActivityFunPlay", 87, "找不到对应的趣味活动挑战配置", ["ChallengeId";
+        return this.Lo ? this.Lo.BackGroundTexture : (Log_1.Log.CheckError() && Log_1.Log.Error("ActivityFunPlay", 88, "找不到对应的趣味活动挑战配置", ["ChallengeId";
 this.hyc]), "")
     }
     GetIsUnlock()
@@ -91,9 +91,10 @@ this.hyc]), "")
     {
         return this.hyc
     }
-    GetFinishTime()
+    GetFinishMonthAndDay()
     {
-        return TimeUtil_1.TimeUtil.DateFormat6String(this._be)
+        var t = new Date(this._be);
+        return [t.getMonth() + 1, t.getDate()]
     }
     GetUnlockTime()
     {
@@ -116,7 +117,7 @@ this.hyc]), "")
             }
             return i
         }
-        Log_1.Log.CheckError() && Log_1.Log.Error("ActivityFunPlay", 87, "找不到对应的趣味活动挑战配置", ["ChallengeId";
+        Log_1.Log.CheckError() && Log_1.Log.Error("ActivityFunPlay", 88, "找不到对应的趣味活动挑战配置", ["ChallengeId";
 this.hyc])
     }
     GetRedPoint()

@@ -24,7 +24,7 @@ class TsAnimNotifyBattleQte extends TsAnimNotifyBase_1.default
     }
     K2_Notify(e, r)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "AN触发战斗QTE");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 68, "AN触发战斗QTE");
         e = e.GetOwner();
         if (!(e instanceof TsBaseCharacter_1.default)) return !1;
         var e = e.CharacterActorComponent;

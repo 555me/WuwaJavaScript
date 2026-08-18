@@ -19,7 +19,7 @@ class GuessJokerUpdateHpTask extends GuessJokerTaskBase_1.GuessJokerTaskBase
         this.PlayerType = 1;
         this.Hp = 0;
         this.PlayerType = GuessJokerUtils_1.GuessJokerUtils.ServerPlayerTransToClient(e.l6n);
-        this.Hp = e.pvf, Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, `GuessJoker更新血量任务：${this.PlayerType}，` + this.Hp)
+        this.Hp = e.pvf, Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 79, `GuessJoker更新血量任务：${this.PlayerType}，` + this.Hp)
     }
     OnExecute()
     {

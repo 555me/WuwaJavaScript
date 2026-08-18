@@ -6,7 +6,8 @@ Object.defineProperty(exports, "__esModule",
 const UE = require("ue");
 MathUtils_1 = require("../../Core/Utils/MathUtils");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
-class TsAnimNotifyStateSubMeshControl extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateSubMeshControl extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -25,6 +26,7 @@ class TsAnimNotifyStateSubMeshControl extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
+        super.Constructor();
         this.ActivateSet = new Set
     }
     K2_NotifyBegin(t, s, i)

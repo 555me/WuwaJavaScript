@@ -49,7 +49,7 @@ class TimeScheduleConfig extends ConfigBase_1.ConfigBase
             i = (UE.KuroStaticLibrary.LoadFileToString(i, e); i = (0, puerts_1.$unref)(i), JSON.parse(i));
             for (const r of i) this.sPd.set(r.Id, r)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 50, "不存在TimeSchedule.json文件。", ["Path", e])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 51, "不存在TimeSchedule.json文件。", ["Path", e])
     }
 }
 exports.TimeScheduleConfig = TimeScheduleConfig;

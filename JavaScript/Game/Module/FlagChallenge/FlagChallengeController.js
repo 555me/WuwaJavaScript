@@ -19,18 +19,18 @@ class FlagChallengeController extends UiControllerBase_1.UiControllerBase
 {
     static OnAddEvents()
     {
-        Net_1.Net.Register(16642; this.Pou), Net_1.Net.Register(24103; this.GaC), Net_1.Net.Register(27269; this.FaC), Net_1.Net.Register(21822; this.NaC), Net_1.Net.Register(15074; this.ZMC)
+        Net_1.Net.Register(23383; this.Pou), Net_1.Net.Register(18430; this.GaC), Net_1.Net.Register(16801; this.FaC), Net_1.Net.Register(27181; this.NaC), Net_1.Net.Register(15383; this.ZMC)
     }
     static OnRemoveEvents()
     {
-        Net_1.Net.UnRegister(16642), Net_1.Net.UnRegister(24103), Net_1.Net.UnRegister(27269), Net_1.Net.UnRegister(21822), Net_1.Net.UnRegister(15074)
+        Net_1.Net.UnRegister(23383), Net_1.Net.UnRegister(18430), Net_1.Net.UnRegister(16801), Net_1.Net.UnRegister(27181), Net_1.Net.UnRegister(15383)
     }
     static RequestFlagChallengeReward(e, l)
     {
         var a = Protocol_1.Aki.Protocol.A2g.create();
-        a.w6n = e, a.$2g = l, Net_1.Net.Call(19084, a; e =>
+        a.w6n = e, a.$2g = l, Net_1.Net.Call(28523, a; e =>
         {
-            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 22823)
+            e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27205)
         })
     }
     static RequestChallenge(e, l, a)
@@ -107,7 +107,7 @@ FlagChallengeController.FaC = e =>
     for (const n of e.G2g)
     {
         var a = t.GetStrongholdData(n.s5n);
-        a && !a.IsPass && n.JX_ && l.push(a.Id), Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 97, "据点更新通知", ["Id", n.s5n], ["IsPass", n.JX_])
+        a && !a.IsPass && n.JX_ && l.push(a.Id), Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 98, "据点更新通知", ["Id", n.s5n], ["IsPass", n.JX_])
     }
     t.UpdateStrongholdData(e.G2g), l.forEach(e =>
     {
@@ -120,11 +120,11 @@ FlagChallengeController.FaC = e =>
 FlagChallengeController.NaC = e =>
 {
     var l = e.q2g;
-    l && (ModelManager_1.ModelManager.FlagChallengeModel.UpdateRoleLevelData(e.w6n, l), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlagChallengeFixedRoleLevelUpdate, e.w6n, l.F2g, l.N2g), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("FlagChallenge", 97, "固定等级更新通知", ["ActivityId", e.w6n], ["Level", l.F2g], ["Exp", l.N2g])
+    l && (ModelManager_1.ModelManager.FlagChallengeModel.UpdateRoleLevelData(e.w6n, l), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFlagChallengeFixedRoleLevelUpdate, e.w6n, l.F2g, l.N2g), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("FlagChallenge", 98, "固定等级更新通知", ["ActivityId", e.w6n], ["Level", l.F2g], ["Exp", l.N2g])
 };
 FlagChallengeController.ZMC = e =>
 {
     e = e.vvC;
-    Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 97, "传送点解锁通知", ["传送点ID", e]), ModelManager_1.ModelManager.FlagChallengeModel.UpdateTeleportData(e)
+    Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 98, "传送点解锁通知", ["传送点ID", e]), ModelManager_1.ModelManager.FlagChallengeModel.UpdateTeleportData(e)
 };
 //# sourceMappingURL=FlagChallengeController.js.map

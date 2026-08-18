@@ -17,8 +17,8 @@ class BornState extends VehicleStateBase_1.VehicleStateBase
         this.$Um();
         this.WUm();
         var t = this.JNm(this.BlackBoard.CurrentRootDistance);
-        0 !== t?.length && Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 18, "载具出生时与其他载具重叠", ["selfCreatureDataId";
-this.BlackBoard.CreatureDataId], ["重叠载具", t]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 18, "BornState.初始位置", ["CreatureDataId";
+        0 !== t?.length && Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 19, "载具出生时与其他载具重叠", ["selfCreatureDataId";
+this.BlackBoard.CreatureDataId], ["重叠载具", t]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("VehicleStream", 19, "BornState.初始位置", ["CreatureDataId";
 this.BlackBoard.CreatureDataId], ["RootDis";
 this.BlackBoard.CurrentRootDistance], ["StartRoadwayId";
 this.BlackBoard.StartRoadway.Id], ["actorLocation";
@@ -29,7 +29,7 @@ this.BlackBoard.RelativeLocationToStart])
     {
         var e;
         i = this.CheckGetNextState();
-        i && (0 !== (e = this.JNm(this.BlackBoard.CurrentRootDistance))?.length && Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 18, "载具启动时与其他载具重叠", ["selfCreatureDataId";
+        i && (0 !== (e = this.JNm(this.BlackBoard.CurrentRootDistance))?.length && Log_1.Log.CheckError() && Log_1.Log.Error("VehicleStream", 19, "载具启动时与其他载具重叠", ["selfCreatureDataId";
 this.BlackBoard.CreatureDataId], ["重叠载具", e]); this.BlackBoard.SwitchState(i))
     }
     OnExit(t)

@@ -4,6 +4,7 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.NewTowerSeasonSAward = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
 class NewTowerSeasonSAward
 {
     constructor()
@@ -39,14 +40,18 @@ class NewTowerSeasonSAward
     {
         return this.weaponpreviewid()
     }
-    __init(t, r)
+    get PreviewIcon()
+    {
+        return this.previewicon()
+    }
+    __init(t, e)
     {
         return this.z7 = t;
-        this.J7 = r, this
+        this.J7 = e, this
     }
-    static getRootAsNewTowerSeasonSAward(t, r)
+    static getRootAsNewTowerSeasonSAward(t, e)
     {
-        return (r || new NewTowerSeasonSAward).__init(t.readInt32(t.position()) + t.position(), t)
+        return (e || new NewTowerSeasonSAward).__init(t.readInt32(t.position()) + t.position(), t)
     }
     id()
     {
@@ -82,6 +87,12 @@ class NewTowerSeasonSAward
     {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    previewicon(t)
+    {
+        var e = this.J7.__offset(this.z7, 18);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
 }
 exports.NewTowerSeasonSAward = NewTowerSeasonSAward;

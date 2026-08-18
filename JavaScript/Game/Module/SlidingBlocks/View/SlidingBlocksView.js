@@ -39,7 +39,7 @@ class SlidingBlocksView extends UiTickViewBase_1.UiTickViewBase
         this.hRp = void 0;
         this.fZC = void 0;
         this.eUl = !1;
-        this.me0 = void 0;
+        this.pe0 = void 0;
         this.lRp = () =>
         {
             this._Rp()
@@ -105,11 +105,11 @@ class SlidingBlocksView extends UiTickViewBase_1.UiTickViewBase
             var s = new MissionViewItem_1.MissionViewItem;
             s.OpenParam = 1, await s.CreateByResourceIdAsync(e, i);
             let t = ModelManager_1.ModelManager.LevelPlayModel.GetTrackLevelPlayInfo();
-            t || (this.me0 = new CustomPromise_1.CustomPromise; n = TimerSystem_1.TimerSystem.Forever(() =>
+            t || (this.pe0 = new CustomPromise_1.CustomPromise; n = TimerSystem_1.TimerSystem.Forever(() =>
             {
                 var i;
-                (t = ModelManager_1.ModelManager.LevelPlayModel.GetTrackLevelPlayInfo()) && (i = t?.Tree?.GetBlackBoard()?.CreateShowData(!0)) && !MissionViewStepTextUtil_1.MissionViewStepTextUtil.CheckShowConfigEmpty(i) && this.me0?.SetResult()
-            }, 1e3), await this.me0.Promise, TimerSystem_1.TimerSystem.Remove(n));
+                (t = ModelManager_1.ModelManager.LevelPlayModel.GetTrackLevelPlayInfo()) && (i = t?.Tree?.GetBlackBoard()?.CreateShowData(!0)) && !MissionViewStepTextUtil_1.MissionViewStepTextUtil.CheckShowConfigEmpty(i) && this.pe0?.SetResult()
+            }, 1e3), await this.pe0.Promise, TimerSystem_1.TimerSystem.Remove(n));
             var n = t?.Tree?.GetBlackBoard()?.CreateShowData(!0);
             n && s.StartShow(0, n, !1);
             this.fZC.push(s)

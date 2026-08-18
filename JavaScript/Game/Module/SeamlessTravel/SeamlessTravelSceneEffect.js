@@ -37,14 +37,14 @@ class SeamlessTravelSceneEffect
         this.Hte ? (this.nx = e; this.IsInit ? t(!0) : (UE.KuroRenderingRuntimeBPPluginBPLibrary.StartSceneColorShotBeforeTonemap(0); this.vpu = this.nx.SceneEffectDaPath; this.Epu(e =>
         {
             this.cl1 = !0, t(e)
-        }))) : Log_1.Log.CheckError() && Log_1.Log.Error("SeamlessTravel", 39, "[SeamlessTravelSceneEffect]初始化失败，无效的ActorComp", ["ActorName", Global_1.Global.BaseCharacter?.GetName()])
+        }))) : Log_1.Log.CheckError() && Log_1.Log.Error("SeamlessTravel", 40, "[SeamlessTravelSceneEffect]初始化失败，无效的ActorComp", ["ActorName", Global_1.Global.BaseCharacter?.GetName()])
     }
     Epu(i)
     {
         this.vpu?.length ? ResourceSystem_1.ResourceSystem.LoadAsync(this.vpu, UE.EffectModelBase, (e, t) =>
         {
             var s;
-            e ? (this.ypu = e; e = Math.max(this.nx.EffectExpandTime; this.ypu.StartTime); s = Math.max(this.nx.EffectCollapseTime; this.ypu.EndTime); this.Spu = e * MathUtils_1.MathUtils.SecondToMillisecond; this.Mpu = s * MathUtils_1.MathUtils.SecondToMillisecond, i(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SeamlessTravel", 39, "[SeamlessTravelSceneEffect] 加载DA失败", ["path", t], ["ActorName", Global_1.Global.BaseCharacter?.GetName()]), i(!1))
+            e ? (this.ypu = e; e = Math.max(this.nx.EffectExpandTime; this.ypu.StartTime); s = Math.max(this.nx.EffectCollapseTime; this.ypu.EndTime); this.Spu = e * MathUtils_1.MathUtils.SecondToMillisecond; this.Mpu = s * MathUtils_1.MathUtils.SecondToMillisecond, i(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SeamlessTravel", 40, "[SeamlessTravelSceneEffect] 加载DA失败", ["path", t], ["ActorName", Global_1.Global.BaseCharacter?.GetName()]), i(!1))
         }, 100, "SeamlessTravel.SceneEffect") : i(!0)
     }
     Tick(e)

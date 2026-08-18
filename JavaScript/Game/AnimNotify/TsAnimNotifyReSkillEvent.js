@@ -140,7 +140,7 @@ class TsAnimNotifyReSkillEvent extends TsAnimNotifyBase_1.default
     {
         var s = this.随机子弹权重数组.Num();
         if (!(s <= 0))
-            if (s !== this.子弹id数组.Num()) Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 28, "随机子弹权重数量对不上！！");
+            if (s !== this.子弹id数组.Num()) Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 29, "随机子弹权重数量对不上！！");
             else
             {
                 let t = 0;

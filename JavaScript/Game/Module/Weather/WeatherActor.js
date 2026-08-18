@@ -89,7 +89,7 @@ class WeatherActor
     }
     ChangeWeather(t, i)
     {
-        this.jm(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Weather", 27, "改变天气", ["targetId", t], ["tweentime", i]);
+        this.jm(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Weather", 28, "改变天气", ["targetId", t], ["tweentime", i]);
         this.kko || (t = ConfigManager_1.ConfigManager.WeatherModuleConfig.GetWeatherConfig(t)) && (t = t.DAPath; this.Hko(); this.F5l.BlendWeightNonScale >= this.N5l.BlendWeightNonScale ? (this.wko = this.F5l; this.Bko = this.N5l) : (this.wko = this.N5l; this.Bko = this.F5l); this.Bta(); this.wta = ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.KuroWeatherDataAsset; t =>
         {
             t?.IsValid() && this.Bko && this.Bko.Component && (this.wta = 0; this.Bko.Component.WeatherDataAsset = t)

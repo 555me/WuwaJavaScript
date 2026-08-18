@@ -59,7 +59,7 @@ let BaseAbilityComponent = BaseAbilityComponent_1 = class BaseAbilityComponent e
                     }
                     catch (t)
                     {
-                        t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Event", 28, "gameplayEvent事件回调执行异常", t, ["gameplayEvent", o], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 28, "gameplayEvent事件回调执行异常", ["gameplayEvent", o], ["error", t])
+                        t instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Event", 29, "gameplayEvent事件回调执行异常", t, ["gameplayEvent", o], ["error", t.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 29, "gameplayEvent事件回调执行异常", ["gameplayEvent", o], ["error", t])
                     }
                 }
             }
@@ -69,7 +69,7 @@ let BaseAbilityComponent = BaseAbilityComponent_1 = class BaseAbilityComponent e
     {
         return this.n$t = this.Entity.GetComponent(1);
         this.Pbr = this.GetAbilitySystemComponent();
-        this.Pbr.IsValid() ? (this.Pbr.SetComponentTickEnabled(!1); this.RefreshMeshAnim(); this.InitClass(); this.Xte = this.Entity.CheckGetComponent(222); this.vVs = this.CreateGameplayEventTask(this.SVs), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterMorphTypeChanged; this._7_), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 19, "技能组件TsAbilityComponentInternal Add失败，AbilityComponent Start失败"), !1)
+        this.Pbr.IsValid() ? (this.Pbr.SetComponentTickEnabled(!1); this.RefreshMeshAnim(); this.InitClass(); this.Xte = this.Entity.CheckGetComponent(222); this.vVs = this.CreateGameplayEventTask(this.SVs), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnCharacterMorphTypeChanged; this._7_), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "技能组件TsAbilityComponentInternal Add失败，AbilityComponent Start失败"), !1)
     }
     OnEnd()
     {
@@ -138,9 +138,9 @@ let BaseAbilityComponent = BaseAbilityComponent_1 = class BaseAbilityComponent e
         if (void 0 !== e && i)
         {
             let t = this.GameplayEventCallbacks.get(e);
-            t || this.GameplayEventCallbacks.set(e; t = new Set), t.has(i) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 28, "重复添加回调函数", ["gameplayEvent", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e)], ["callbackName", i.name]) : t.add(i)
+            t || this.GameplayEventCallbacks.set(e; t = new Set), t.has(i) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 29, "重复添加回调函数", ["gameplayEvent", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e)], ["callbackName", i.name]) : t.add(i)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 28, "回调函数添加失败", ["gameplayEvent", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e)], ["callbackName", i?.name])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Character", 29, "回调函数添加失败", ["gameplayEvent", GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(e)], ["callbackName", i?.name])
     }
     RemoveGameplayEventListener(t, e)
     {

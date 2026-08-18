@@ -20,7 +20,7 @@ class MapExploreDetailItem extends GridProxyAbstract_1.GridProxyAbstract
         this.XOl = void 0;
         this.lml = e =>
         {
-            1 === e && (this.ScrollViewDelegate?.SelectGridProxy(this.GridIndex; this.DisplayIndex, !1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Map", 69, "Click ExploreItem", ["ExploreType";
+            1 === e && (this.ScrollViewDelegate?.SelectGridProxy(this.GridIndex; this.DisplayIndex, !1), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Map", 70, "Click ExploreItem", ["ExploreType";
 this.XOl.ExploreType])
         }
     }
@@ -32,7 +32,7 @@ this.lml]]
     }
     Refresh(e, t, r)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 69; this.constructor.name, ["AreaId", e.AreaId], ["ExploreType", e.ExploreType], ["ExploreProgressId", e.ExploreProgressId], ["ConfigId", e.ConfigId], ["IsSelected", t], ["GridIndex", r]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Map", 70; this.constructor.name, ["AreaId", e.AreaId], ["ExploreType", e.ExploreType], ["ExploreProgressId", e.ExploreProgressId], ["ConfigId", e.ConfigId], ["IsSelected", t], ["GridIndex", r]);
         var r = e.IsUnlocked();
         i = this.GetText(4);
         o = this.GetText(3);

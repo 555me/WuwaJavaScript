@@ -37,7 +37,7 @@ class SpaceUtils
         u = 0;
         for (const l of boundPoints)
             if (this.yz.Multiply(l; this.Lz); this.Iz.RotateVector(this.Lz; this.Lz); this.Lz.AdditionEqual(this.Tz), h ? (o = this.Lz.DotProduct(h), 3 !== u && (c < o ? u |= 1 : c < -o ? u |= 2 : u = 3)) : 3 !== u && (this.Lz.Z > c ? u |= 1 : -this.Lz.Z > c ? u |= 2 : u = 3), h ? (Vector_1.Vector.VectorPlaneProject(this.Lz, h; this.fHo); o = this.fHo.SizeSquared(), 3 !== _ && (r < o ? _ |= 1 : o < n ? _ |= 2 : _ = 3)) : (a = this.Lz.SizeSquared2D(), 3 !== _ && (r < a ? _ |= 1 : a < n ? _ |= 2 : _ = 3)); 3 === u && 3 === _) return !0;
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "无法命中", ["inHeight", u], ["inDist", _]), !1
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 21, "无法命中", ["inHeight", u], ["inDist", _]), !1
     }
     static G9s(t, i, s, h)
     {

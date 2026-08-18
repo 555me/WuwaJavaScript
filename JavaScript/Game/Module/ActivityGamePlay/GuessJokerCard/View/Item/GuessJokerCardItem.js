@@ -82,7 +82,7 @@ class GuessJokerCardItem extends UiPanelBase_1.UiPanelBase
     get Data()
     {
         if (this.Gha) return this.Gha;
-        Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "CardData is undefined")
+        Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "CardData is undefined")
     }
     OnRegisterComponent()
     {
@@ -194,7 +194,7 @@ this.NXg()];
     }
     SetCheckCardItem(t)
     {
-        this.FLf ? this.GetItem(12).SetUIActive(t) : Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 78, "只有ai能使用SetCheckCardItem")
+        this.FLf ? this.GetItem(12).SetUIActive(t) : Log_1.Log.CheckError() && Log_1.Log.Error("GuessJokerCard", 79, "只有ai能使用SetCheckCardItem")
     }
     PlayCardSequence(t, i)
     {
@@ -246,7 +246,7 @@ this.NXg()];
         s = s ?? r;
         a = this.mC;
         e = e ?? a;
-        Math.abs(i.X - t.X) < .01 && Math.abs(i.Y - t.Y) < .01 && r === s && Math.abs(a - e) < .01 ? this.$Lf() : (this.Igo.X = i.X; this.Igo.Y = i.Y; this.l$t.X = t.X; this.l$t.Y = t.Y; this.kUf = r; this.qUf = s; this.NRm = a; this.U$o = e; this.rPe = UE.LTweenBPLibrary.FloatTo(GlobalData_1.GlobalData.World; this.Delegate, 0, 1, h / 1e3, 0); this.rPe ? this.rPe.OnCompleteCallBack.Bind(this.$Lf) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 78, "SmoothMoveTo: MoveTween 创建失败，直接完成"); this.$Lf()))
+        Math.abs(i.X - t.X) < .01 && Math.abs(i.Y - t.Y) < .01 && r === s && Math.abs(a - e) < .01 ? this.$Lf() : (this.Igo.X = i.X; this.Igo.Y = i.Y; this.l$t.X = t.X; this.l$t.Y = t.Y; this.kUf = r; this.qUf = s; this.NRm = a; this.U$o = e; this.rPe = UE.LTweenBPLibrary.FloatTo(GlobalData_1.GlobalData.World; this.Delegate, 0, 1, h / 1e3, 0); this.rPe ? this.rPe.OnCompleteCallBack.Bind(this.$Lf) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("GuessJokerCard", 79, "SmoothMoveTo: MoveTween 创建失败，直接完成"); this.$Lf()))
     }
     StopMove()
     {

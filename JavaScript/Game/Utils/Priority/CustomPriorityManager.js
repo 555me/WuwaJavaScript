@@ -23,7 +23,7 @@ class CustomPriorityManager
     }
     jIo(t; r = 0)
     {
-        ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(DEBUG_KEY) < r || (0 === r ? Log_1.Log.Error : 1 === r ? Log_1.Log.Warn : Log_1.Log.Info).bind(Log_1.Log)("Container", 72, `[PriorityManager] [${this.c$g}] ` + t, ["Registry", [...this.m7.keys()]], ["Top";
+        ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(DEBUG_KEY) < r || (0 === r ? Log_1.Log.Error : 1 === r ? Log_1.Log.Warn : Log_1.Log.Info).bind(Log_1.Log)("Container", 73, `[PriorityManager] [${this.c$g}] ` + t, ["Registry", [...this.m7.keys()]], ["Top";
 this.X9g.Empty ? void 0 : this.X9g.Top])
     }
     Register(i, s)

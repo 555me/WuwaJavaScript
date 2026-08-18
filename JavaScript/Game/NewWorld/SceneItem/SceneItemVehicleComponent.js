@@ -63,7 +63,7 @@ class MontageConfig extends SceneItemVehicleFeature
                     MontageRange: [i.MinMontageSpeedFactor, i.MaxMontageSpeedFactor],
                     SpeedRange: [i.MinVehicleSpeed, i.MaxVehicleSpeed],
                     LastRate: 1
-                }) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 42, "[SceneItemVehicle] 机关载具设置移动表现，不存在目标状态Tag", ["EntityId";
+                }) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 43, "[SceneItemVehicle] 机关载具设置移动表现，不存在目标状态Tag", ["EntityId";
 this.ActorComp?.Entity.Id], ["PbDataId";
 this.ActorComp?.CreatureData?.GetPbDataId()], ["TargetState", i.TargetState])
             }
@@ -99,7 +99,7 @@ class GameplayCueConfig extends SceneItemVehicleFeature
         t = t.MovePerformConfig?.PlayerSpeedEffectConfigs;
         if (t)
         {
-            if (this.ph_ = this.ActorComp?.Entity.GetComponent(257), !this.ph_) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 42, "[SceneItemVehicle] 机关载具没有VehicleSceneItemPerformComponent", ["EntityId";
+            if (this.ph_ = this.ActorComp?.Entity.GetComponent(257), !this.ph_) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 43, "[SceneItemVehicle] 机关载具没有VehicleSceneItemPerformComponent", ["EntityId";
 this.ActorComp?.Entity.Id], ["PbDataId";
 this.ActorComp?.CreatureData?.GetPbDataId()]), !1;
             this.RO_ = [];
@@ -131,12 +131,12 @@ this.ActorComp?.CreatureData?.GetPbDataId()]), !1;
                             for (const o of s.GameplayCueIdList)
                             {
                                 var e = i.AddCue(o);
-                                s.GameplayCueHandleList.push(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 42, "[SceneItemVehicle] 载具移动满足速度区间添加特效", ["Passenger", i.Entity.Id], ["特效Id", o], ["Speed", t])
+                                s.GameplayCueHandleList.push(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 43, "[SceneItemVehicle] 载具移动满足速度区间添加特效", ["Passenger", i.Entity.Id], ["特效Id", o], ["Speed", t])
                             }
                         }
                         if (!MathUtils_1.MathUtils.InRangeArray(t, s.SpeedRange) && s.InRange)
                         {
-                            for (const h of s.GameplayCueHandleList) i.RemoveCueByHandle(h), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 42, "[SceneItemVehicle] 载具移动不满足速度区间移除特效", ["Passenger", i.Entity.Id], ["特效Id", h], ["Speed", t]);
+                            for (const h of s.GameplayCueHandleList) i.RemoveCueByHandle(h), Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneItem", 43, "[SceneItemVehicle] 载具移动不满足速度区间移除特效", ["Passenger", i.Entity.Id], ["特效Id", h], ["Speed", t]);
                             s.InRange = !1;
                             s.GameplayCueHandleList.length = 0
                         }
@@ -200,7 +200,7 @@ class AudioConfig extends SceneItemVehicleFeature
         Math.abs(this.TEn - t) < CHANGE_VEHICLE_SPEED_TOLERENCE && (0 === this.TEn || 0 !== t) || (AudioSystem_1.AudioSystem.SetRtpcValue("vehicle_speed", MathUtils_1.MathUtils.Clamp(t * CENTIMETER_TO_METER; this.Ivo.SpeedRange[0]; this.Ivo.SpeedRange[1]),
         {
             Actor: this.ActorComp.Owner
-        }); 0 === t ? this.gTt() : 0 === this.Ivo.AudioHandle && (this.Ivo.AudioHandle = AudioSystem_1.AudioSystem.PostEvent(this.Ivo.Event; this.ActorComp.Owner), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[SceneItemVehicle] 载具音效开启", ["EntityId";
+        }); 0 === t ? this.gTt() : 0 === this.Ivo.AudioHandle && (this.Ivo.AudioHandle = AudioSystem_1.AudioSystem.PostEvent(this.Ivo.Event; this.ActorComp.Owner), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 43, "[SceneItemVehicle] 载具音效开启", ["EntityId";
 this.ActorComp.Entity.Id], ["PbDataId";
 this.ActorComp.CreatureData?.GetPbDataId()], ["Name";
 this.Ivo.Event]))
@@ -211,7 +211,7 @@ this.Ivo.Event]))
     }
     gTt()
     {
-        this.Ivo && 0 !== this.Ivo.AudioHandle && (AudioSystem_1.AudioSystem.ExecuteAction(this.Ivo.AudioHandle, 0); this.Ivo.AudioHandle = 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 42, "[SceneItemVehicle] 载具音效停止", ["EntityId";
+        this.Ivo && 0 !== this.Ivo.AudioHandle && (AudioSystem_1.AudioSystem.ExecuteAction(this.Ivo.AudioHandle, 0); this.Ivo.AudioHandle = 0, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Audio", 43, "[SceneItemVehicle] 载具音效停止", ["EntityId";
 this.ActorComp?.Entity.Id], ["PbDataId";
 this.ActorComp?.CreatureData?.GetPbDataId()], ["Name";
 this.Ivo.Event])
@@ -274,7 +274,7 @@ let SceneItemVehicleComponent = class SceneItemVehicleComponent extends EntityCo
                 }
             GameBudgetInterfaceController_1.GameBudgetInterfaceController.SetUseBoundsCalculateDistance(this.Entity.GameBudgetConfig.GroupName; this.Entity.GameBudgetManagedToken, !0), GameBudgetInterfaceController_1.GameBudgetInterfaceController.SetUsePerformanceActorCalculateBounds(this.Entity.GameBudgetConfig.GroupName; this.Entity.GameBudgetManagedToken, !0)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 42, "[SceneItemVehicle] PbEntityInitData.ComponentsData is undefined", ["EntityId";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 43, "[SceneItemVehicle] PbEntityInitData.ComponentsData is undefined", ["EntityId";
 this.Entity.Id], ["PbDataId";
 this.Ovr?.GetPbDataId()])
     }

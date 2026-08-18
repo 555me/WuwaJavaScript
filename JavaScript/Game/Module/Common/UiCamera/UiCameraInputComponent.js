@@ -74,44 +74,44 @@ class UiCameraInputComponent
     }
     InitData(t)
     {
-        0 === this.C_r || 5 === this.C_r ? (this.C_r = 1; this.Pe = t; this.OnInitData()) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 43, "[UiCameraInputComponent] InitData调用异常", ["ComponentState";
+        0 === this.C_r || 5 === this.C_r ? (this.C_r = 1; this.Pe = t; this.OnInitData()) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 44, "[UiCameraInputComponent] InitData调用异常", ["ComponentState";
 this.C_r])
     }
     UpdateData(t)
     {
-        2 === this.C_r || 4 === this.C_r ? this.Pe = t : Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 75, "[UiCameraInputComponent] UpdateData调用异常", ["ComponentState";
+        2 === this.C_r || 4 === this.C_r ? this.Pe = t : Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 76, "[UiCameraInputComponent] UpdateData调用异常", ["ComponentState";
 this.C_r])
     }
     Start()
     {
-        1 === this.C_r || 5 === this.C_r ? (this.C_r = 2; this.OnStart()) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 43, "[UiCameraInputComponent] Start调用异常", ["ComponentState";
+        1 === this.C_r || 5 === this.C_r ? (this.C_r = 2; this.OnStart()) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 44, "[UiCameraInputComponent] Start调用异常", ["ComponentState";
 this.C_r])
     }
     Activate()
     {
-        2 === this.C_r || 4 === this.C_r ? UiCameraAnimationManager_1.UiCameraAnimationManager.IsPlayingAnimation() ? Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 43, "[UiCameraInputComponent] 在相机动画期间不应该激活相机输入组件") : (this.C_r = 3; this.OnActivate()) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 43, "[UiCameraInputComponent] Activate调用异常", ["ComponentState";
+        2 === this.C_r || 4 === this.C_r ? UiCameraAnimationManager_1.UiCameraAnimationManager.IsPlayingAnimation() ? Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 44, "[UiCameraInputComponent] 在相机动画期间不应该激活相机输入组件") : (this.C_r = 3; this.OnActivate()) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 44, "[UiCameraInputComponent] Activate调用异常", ["ComponentState";
 this.C_r])
     }
     DeActivate()
     {
-        3 === this.C_r ? (this.C_r = 4; this.OnDeActivate()) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 43, "[UiCameraInputComponent] DeActivate调用异常", ["ComponentState";
+        3 === this.C_r ? (this.C_r = 4; this.OnDeActivate()) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 44, "[UiCameraInputComponent] DeActivate调用异常", ["ComponentState";
 this.C_r])
     }
     End()
     {
         3 === this.C_r && this.DeActivate();
-        2 === this.C_r || 4 === this.C_r ? (this.C_r = 5; this.OnEnd()) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 43, "[UiCameraInputComponent] End调用异常", ["ComponentState";
+        2 === this.C_r || 4 === this.C_r ? (this.C_r = 5; this.OnEnd()) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 44, "[UiCameraInputComponent] End调用异常", ["ComponentState";
 this.C_r])
     }
     OnInitData()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 43, "[UiCameraInputComponent] 生命周期执行 OnInitData");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 44, "[UiCameraInputComponent] 生命周期执行 OnInitData");
         var t = UiCameraManager_1.UiCameraManager.Get();
         this.A8i = t.AddUiCameraComponent(UiCameraControlRotationComponent_1.UiCameraControlRotationComponent, !1)
     }
     OnStart()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 43, "[UiCameraInputComponent] 生命周期执行 OnStart");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 44, "[UiCameraInputComponent] 生命周期执行 OnStart");
         this.AddCameraEventListener()
     }
     AddCameraEventListener()
@@ -120,7 +120,7 @@ this.C_r])
     }
     OnActivate()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 43, "[UiCameraInputComponent] 生命周期执行 OnActivate");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 44, "[UiCameraInputComponent] 生命周期执行 OnActivate");
         this.ActiveCameraControlRotationComponent();
         this.A8i?.Activate();
         this.AddInputEventListener()
@@ -132,7 +132,7 @@ this.C_r])
     }
     OnDeActivate()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 43, "[UiCameraInputComponent] 生命周期执行 OnDeActivate");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 44, "[UiCameraInputComponent] 生命周期执行 OnDeActivate");
         this.A8i?.Deactivate();
         this.x8i = void 0;
         this.RemoveInputEventListener()
@@ -148,7 +148,7 @@ this.C_r])
     }
     OnEnd()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 43, "[UiCameraInputComponent] 生命周期执行 OnEnd");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 44, "[UiCameraInputComponent] 生命周期执行 OnEnd");
         this.RemoveCameraEventListener()
     }
     GetComponentState()

@@ -32,7 +32,7 @@ class ActivityRegressConfig extends ConfigBase_1.ConfigBase
     GetRegressSignRewards(e, r)
     {
         var o = RegressSignRewardByGradeAndActivityId_1.configRegressSignRewardByGradeAndActivityId.GetConfigList(r, e);
-        n = (void 0 === o && Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 63, "回归活动->获取回流签到奖励配置失败,请检查配置表RegressSignReward", ["activityId:", e], ["grade:", r]), []);
+        n = (void 0 === o && Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 64, "回归活动->获取回流签到奖励配置失败,请检查配置表RegressSignReward", ["activityId:", e], ["grade:", r]), []);
         for (const i of o ?? []) 0 < i.Version && n.push(i);
         return n
     }
@@ -40,19 +40,19 @@ class ActivityRegressConfig extends ConfigBase_1.ConfigBase
     {
         var r = LauncherNetworkDetectionController_1.LauncherNetworkDetectionController.IsGlobalPlayer();
         o = RegressInvestigationByInvestigationTypeAndIfGlobal_1.configRegressInvestigationByInvestigationTypeAndIfGlobal.GetConfig(e, r);
-        return void 0 === o && Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 63, "回归活动->获取回流调查问卷配置失败,请检查配置表RegressInvestigation", ["type:", e], ["ifGlobal:", r]), o
+        return void 0 === o && Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 64, "回归活动->获取回流调查问卷配置失败,请检查配置表RegressInvestigation", ["type:", e], ["ifGlobal:", r]), o
     }
     GetRegressBaseConfigListByType(e)
     {
         var r;
-        if (4 !== e) return void 0 === (r = RegressBaseByEntryType_1.configRegressBaseByEntryType.GetConfigList(Number(e))) && Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 63, "[回流活动]ActivityRecallConfig.GetRecallBaseConfigByType->", ["获取回流基础配置失败,请检查配置表RegressBase: entryType:", e]), r;
-        Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 63, "[回流活动]ActivityRecallConfig.GetRecallBaseConfigByType->", ["获取回流基础配置失败,请检查传入参数,请传入新角色1类型来获取配置，EntryType:", e])
+        if (4 !== e) return void 0 === (r = RegressBaseByEntryType_1.configRegressBaseByEntryType.GetConfigList(Number(e))) && Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 64, "[回流活动]ActivityRecallConfig.GetRecallBaseConfigByType->", ["获取回流基础配置失败,请检查配置表RegressBase: entryType:", e]), r;
+        Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 64, "[回流活动]ActivityRecallConfig.GetRecallBaseConfigByType->", ["获取回流基础配置失败,请检查传入参数,请传入新角色1类型来获取配置，EntryType:", e])
     }
     GetRewardConfig(e)
     {
         var r = RewardConfigById_1.configRewardConfigById.GetConfig(e);
         if (void 0 !== r) return r;
-        Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 63, "[回流活动]ActivityRecallConfig.GetRewardConfig->", ["获取回归奖励配置失败,请检查配置表奖励档次|RewardConfig: rewardGroupId:", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 64, "[回流活动]ActivityRecallConfig.GetRewardConfig->", ["获取回归奖励配置失败,请检查配置表奖励档次|RewardConfig: rewardGroupId:", e])
     }
     GetRegressQuestConfig(e)
     {
@@ -98,12 +98,12 @@ class ActivityRegressConfig extends ConfigBase_1.ConfigBase
     }
     GetRegressEntryConfigByType(e)
     {
-        if (4 === e) Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 63, "[回流活动]ActivityRecallConfig.GetRegressEntryConfigByType->", ["获取回流配置失败,请检查传入参数,请传入新角色1类型来获取配置,RegressEntry:entryType:", e]);
+        if (4 === e) Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 64, "[回流活动]ActivityRecallConfig.GetRegressEntryConfigByType->", ["获取回流配置失败,请检查传入参数,请传入新角色1类型来获取配置,RegressEntry:entryType:", e]);
         else
         {
             var r = RegressEntryByEntryType_1.configRegressEntryByEntryType.GetConfigList(Number(e));
             if (void 0 !== r) return r;
-            Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 63, "[回流活动]ActivityRecallConfig.GetRegressEntryConfigByType->", ["获取回流配置失败,请检查配置表RegressEntry: entryType:", e])
+            Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 64, "[回流活动]ActivityRecallConfig.GetRegressEntryConfigByType->", ["获取回流配置失败,请检查配置表RegressEntry: entryType:", e])
         }
     }
     GetUnlockRegressEntryViewConfigList()

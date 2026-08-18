@@ -79,7 +79,7 @@ class RoleDevUtils
                 if (3 === e.TypeId) return t ? 1 : 3;
                 if (4 === e.TypeId) return this.GetRoleRerunType(r);
                 if (5 === e.TypeId) return a ? 2 : 3;
-                6 === e.TypeId && Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 88, "武器类型调用GetRoleTypeTagByRoleId方法", ["roleId", r]), e.TypeId
+                6 === e.TypeId && Log_1.Log.CheckError() && Log_1.Log.Error("RoleDev", 89, "武器类型调用GetRoleTypeTagByRoleId方法", ["roleId", r]), e.TypeId
             }
         }
         return 3

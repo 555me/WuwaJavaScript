@@ -47,17 +47,17 @@ class ActivityRealmBetweenData extends ActivityData_1.ActivityBaseData
         this.nVl();
         this.aVl();
         this.DHm();
-        t = t.qJp;
-        t && (this.TravelLevel = t.GJp; this.tVl = t.GJp; this.rVl = this.GetCurrentExp(); this.iVl = this.GetExpItemCount())
+        t = t.NJp;
+        t && (this.TravelLevel = t.VJp; this.tVl = t.VJp; this.rVl = this.GetCurrentExp(); this.iVl = this.GetExpItemCount())
     }
     PhraseEx(t)
     {
-        t = t.qJp;
+        t = t.NJp;
         t && this.RefreshRealmBetweenData(t)
     }
     RefreshRealmBetweenData(t)
     {
-        this.TravelLevel = t.GJp;
+        this.TravelLevel = t.VJp;
         for (const e of t.CE_) this.UnlockAreaData(e);
         for (const r of t.E$s) this.RefreshTravelTaskData(r);
         this.TaskFinalRewardData.IsReceived = t.mE_;

@@ -52,13 +52,13 @@ class KurotatoBattleData
     }
     SkillCountChanged(e)
     {
-        this.oUv(e)
+        this.VKv(e)
     }
     SkillRemainCdChanged(e)
     {
-        this.oUv(e)
+        this.VKv(e)
     }
-    oUv(e)
+    VKv(e)
     {
         for (const t of e.SkillCdInfoMap.keys())
             for (const r of this.fXc.values()) r.GetSkillId() === t && this.tyo.add(r);

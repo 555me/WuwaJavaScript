@@ -28,13 +28,13 @@ class KurotatoMainView extends UiViewBase_1.UiViewBase
         this.cqp = void 0;
         this.dqp = void 0;
         this.gqp = void 0;
-        this.d_0 = void 0;
+        this.y_0 = void 0;
         this.sKd = void 0;
         this.ActivityBaseData = void 0;
         this.TDe = void 0;
         this.Un_ = () =>
         {
-            this.S60();
+            this.r80();
             this.DwC()
         };
         this.wNe = t =>
@@ -46,7 +46,7 @@ class KurotatoMainView extends UiViewBase_1.UiViewBase
             var t, e;
             this.dqp?.RefreshView();
             this.sKd?.RefreshView();
-            this.ActivityBaseData && ([t, e] = this.ActivityBaseData.GetNormalRewardProgress(), [t, e] = (this.uqp?.SetProgressNumText(t, e); this.ActivityBaseData.GetLimitedTimeRewardProgress()); this.cqp?.SetProgressNumText(t, e); this.S60())
+            this.ActivityBaseData && ([t, e] = this.ActivityBaseData.GetNormalRewardProgress(), [t, e] = (this.uqp?.SetProgressNumText(t, e); this.ActivityBaseData.GetLimitedTimeRewardProgress()); this.cqp?.SetProgressNumText(t, e); this.r80())
         };
         this.lqp = () =>
         {
@@ -94,13 +94,13 @@ class KurotatoMainView extends UiViewBase_1.UiViewBase
         this.cqp.ClickCallback = this.fqp;
         this.dqp = new KurotatoStageEntrance;
         this.gqp = new KurotatoStageEntranceEndless;
-        this.d_0 = new KurotatoStageEntranceEndlessLock;
+        this.y_0 = new KurotatoStageEntranceEndlessLock;
         this.sKd = new KurotatoCollectBtn;
         this.dqp.ClickCallback = this.Cqp;
         this.gqp.ClickCallback = this.vqp;
         this.sKd.ClickCallback = this.yqp;
         var t = [];
-        t.push(this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), t.push(this.uqp.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), t.push(this.cqp.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())), t.push(this.dqp.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), t.push(this.gqp.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), t.push(this.d_0.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())), t.push(this.sKd.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())), await Promise.all(t);
+        t.push(this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), t.push(this.uqp.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), t.push(this.cqp.CreateThenShowByActorAsync(this.GetItem(4).GetOwner())), t.push(this.dqp.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())), t.push(this.gqp.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())), t.push(this.y_0.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())), t.push(this.sKd.CreateThenShowByActorAsync(this.GetItem(6).GetOwner())), await Promise.all(t);
         this.ActivityBaseData = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData();
         this.lqe.SetCloseCallBack(this.lPe);
         this.uqp.SetLimitTimeTextShow(!1);
@@ -125,11 +125,11 @@ class KurotatoMainView extends UiViewBase_1.UiViewBase
     {
         void 0 !== this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe); this.TDe = void 0)
     }
-    S60()
+    r80()
     {
         var t = this.ActivityBaseData.IsStageEntranceUnLock(3);
         this.GetItem(2).SetUIActive(t);
-        this.GetItem(3).SetUIActive(!t), (t ? this.gqp : this.d_0)?.RefreshView()
+        this.GetItem(3).SetUIActive(!t), (t ? this.gqp : this.y_0)?.RefreshView()
     }
     OnAddEventListener()
     {

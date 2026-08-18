@@ -40,7 +40,7 @@ class DangoGlobalController extends ControllerBase_1.ControllerBase
             n = Vector_1.Vector.Create();
             s = Vector_1.Vector.Create();
             t = (t.FromUeQuat(e.K2_GetActorQuaternion()), t.RotateVector(Vector_1.Vector.ForwardVectorProxy, s), s.MultiplyEqual(-l), s.AdditionEqual(o), n.FromUeVector(e.D_K2_GetActorLocation()), Vector_1.Vector.Dist(s, n));
-            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Chess", 48, "BeforeMoveCameraDistance", ["distance", t]), t < a.BeforeMoveCameraTriggerDistance) r?.();
+            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Chess", 49, "BeforeMoveCameraDistance", ["distance", t]), t < a.BeforeMoveCameraTriggerDistance) r?.();
             else
             {
                 let e = 0;

@@ -58,9 +58,9 @@ class LevelGeneralCommons
     }
     static PrechangeStateTag(e, t, o)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 31, "尝试通过ChangePerformanceTag方法更改服务器Tag", ["原因", o]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 32, "尝试通过ChangePerformanceTag方法更改服务器Tag", ["原因", o]);
         o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
-        o ? o.IsInit ? this.LUe(e, o, t) : Log_1.Log.CheckError() && Log_1.Log.Error("Level", 31, "[ChangePerformanceTag] 对应的Entity并未初始化完成", ["pbDataId", e]) : Log_1.Log.CheckError() && Log_1.Log.Error("Level", 31, "[ChangePerformanceTag] 找不到对应的Entity", ["pbDataId", e])
+        o ? o.IsInit ? this.LUe(e, o, t) : Log_1.Log.CheckError() && Log_1.Log.Error("Level", 32, "[ChangePerformanceTag] 对应的Entity并未初始化完成", ["pbDataId", e]) : Log_1.Log.CheckError() && Log_1.Log.Error("Level", 32, "[ChangePerformanceTag] 找不到对应的Entity", ["pbDataId", e])
     }
     static LUe(e, t, o)
     {
@@ -68,7 +68,7 @@ class LevelGeneralCommons
         if (a)
         {
             var r = GameplayTagUtils_1.GameplayTagUtils.GetNameByTagId(o);
-            if (a.HasTag(o)) Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 39, "[ChangePerformanceTag] 已经拥有该状态Tag, 无需再切状态", ["TagName", r], ["pbDataId", e]);
+            if (a.HasTag(o)) Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 40, "[ChangePerformanceTag] 已经拥有该状态Tag, 无需再切状态", ["TagName", r], ["pbDataId", e]);
             else
             {
                 var r = t.Entity.GetComponent(0)?.GetPbEntityInitData();
@@ -82,7 +82,7 @@ class LevelGeneralCommons
                 a.AddServerTagByIdLocal(o, "ChangePerformanceTag"), EventSystem_1.EventSystem.EmitWithTarget(t.Entity, EventDefine_1.EEventName.OnSceneItemStatePreChangeInSequence, o)
             }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("Level", 31, "[ChangePerformanceTag] 找不到对应的LevelTagComponent", ["pbDataId", e])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Level", 32, "[ChangePerformanceTag] 找不到对应的LevelTagComponent", ["pbDataId", e])
     }
     static ChangeToDestroyState(e)
     {

@@ -12,10 +12,10 @@ class RacingBetsMatchTableDangoItem extends GridProxyAbstract_1.GridProxyAbstrac
     constructor()
     {
         super(...arguments);
-        this.e4p = !1;
+        this.s4p = !1;
         this.nJa = (t, e) =>
         {
-            this.e4p && "Loop" === e && this.RootActor.PlayLevelSequenceByKey("Loop")
+            this.s4p && "Loop" === e && this.RootActor.PlayLevelSequenceByKey("Loop")
         }
     }
     OnRegisterComponent()
@@ -31,7 +31,7 @@ class RacingBetsMatchTableDangoItem extends GridProxyAbstract_1.GridProxyAbstrac
         var s = 0 === e.DangoId;
         if (this.GetItem(1)?.SetUIActive(s); this.GetTexture(0)?.SetUIActive(!s), !s)
         {
-            this.e4p = e.IsNeedPlayLevelSequence;
+            this.s4p = e.IsNeedPlayLevelSequence;
             var i = ConfigManager_1.ConfigManager.DangoConfig.GetDangoById(e.DangoId);
             let t = "";
             var o = this.GetTexture(0);

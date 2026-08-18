@@ -67,7 +67,7 @@ this.uQg]];
     dQg()
     {
         var t = this.MSr.GetGameplayConfig();
-        t ? LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(0), t.Name) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "获取关卡配置失败", ["Id";
+        t ? LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(0), t.Name) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 88, "获取关卡配置失败", ["Id";
 this.MSr.GetCurGameplayId()])
     }
     mQg()
@@ -87,7 +87,7 @@ this.MSr.GetCurGameplayId()])
             for (const e of t) i.push(this.MSr.GetCurScore() >= e);
             this.$be.RefreshByData(i)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "获取关卡配置失败", ["Id";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 88, "获取关卡配置失败", ["Id";
 this.MSr.GetCurGameplayId()])
     }
     gQg()
@@ -129,7 +129,7 @@ this.MSr.GetCurGameplayId()])
                     break
                 } t ? (this.GetButton(8)?.RootUIComp.SetUIActive(!1); e = this.MSr.GetGameplayConfig()?.NextGameplayId; i = ActivityManager_1.ActivityManager.GetActivityController(Protocol_1.Aki.Protocol.uks.Proto_DropCatchActivity); this.GetButton(6)?.RootUIComp.SetUIActive(!0); this.GetButton(7)?.RootUIComp.SetUIActive(void 0 !== e && i.CheckLevelUnlock(e))) : (this.GetButton(6)?.RootUIComp.SetUIActive(!0); this.GetButton(8)?.RootUIComp.SetUIActive(!0); this.GetButton(7)?.RootUIComp.SetUIActive(!1))
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "获取关卡配置失败", ["Id";
+        else Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 88, "获取关卡配置失败", ["Id";
 this.MSr.GetCurGameplayId()])
     }
     HQC()
@@ -148,7 +148,7 @@ class DropItemListItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         this.GetArtText(2)?.SetText(t.Count.toString());
         var r = ConfigManager_1.ConfigManager.DropCatchConfig?.GetDropCatchDropItemById(t.Id);
-        r ? (LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), r.Name); this.TrySetSpriteByPath(r.Icon; this.GetSprite(0), !1)) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 87, "获取掉落物配置失败", ["Id", t.Id])
+        r ? (LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), r.Name); this.TrySetSpriteByPath(r.Icon; this.GetSprite(0), !1)) : Log_1.Log.CheckError() && Log_1.Log.Error("DropCatch", 88, "获取掉落物配置失败", ["Id", t.Id])
     }
 }
 //# sourceMappingURL=DropCatchGameplayResultView.js.map

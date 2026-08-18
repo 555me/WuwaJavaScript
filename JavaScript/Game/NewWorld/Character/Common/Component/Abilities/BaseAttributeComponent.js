@@ -51,6 +51,7 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
         this.BaseValues = new Array(CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX);
         this.CurrentValues = new Array(CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX);
         this.ModifierLists = new Array(CharacterAttributeTypes_1.ATTRIBUTE_ID_MAX);
+        this.NonStateBoundsLockerMap = new Map;
         this.BoundsLockerMap = new Map;
         this.CreatureDataComponent = void 0;
         this.BuffComponent = void 0;
@@ -135,6 +136,7 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
         if (BaseAttributeComponent_1.s__.Start(); this.IsWritableAttribute(e))
         {
             let t = this.Cbr(e);
+            t = this.Lzv(e, t);
             var r = CharacterAttributeTypes_1.attrsCurrentValueClamp.get(e),
                 r;
             r && (t = Math.min(t, r)), CharacterAttributeTypes_1.attrsNotClampZero.includes(e) || (t = Math.max(t, 0)), (r = this.CurrentValues[e]) !== t && (this.CurrentValues[e] = t)
@@ -195,7 +197,7 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
                     var o = n.Min;
                     if (o && (t -= o) <= 0) break;
                     o = n.Ratio;
-                    if (o && (t /= o); 9 === n.Type)
+                    if (o && (t /= o, n.FloorAfterRatio) && (t = Math.floor(t)); 9 === n.Type)
                     {
                         i += t * n.Value1 * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND;
                         break
@@ -219,7 +221,7 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
     {
         var a = CharacterAttributeTypes_1.attrsAutoRecoverSpeedMap.get(t);
         o = CharacterAttributeTypes_1.attrsAutoRecoverMaxMap.get(t);
-        a && o ? (this.SyncValueFromServer(a, i, i); this.SyncValueFromServer(o, r, r); a = e + i * s * CommonDefine_1.SECOND_PER_MILLIONSECOND; this.SyncValueFromServer(t, a, a)) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 35, "自动属性未注册", ["属性", t])
+        a && o ? (this.SyncValueFromServer(a, i, i); this.SyncValueFromServer(o, r, r); a = e + i * s * CommonDefine_1.SECOND_PER_MILLIONSECOND; this.SyncValueFromServer(t, a, a)) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 36, "自动属性未注册", ["属性", t])
     }
     AutoRecoverAttr(t)
     {
@@ -237,7 +239,7 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
     {
         if (!this.IsWritableAttribute(t)) return -1;
         let i = this.BoundsLockerMap.get(t);
-        return i || this.BoundsLockerMap.set(t; i = new Map), i.has(r) ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 22, "重复添加属性BoundsLock", ["attrId", t], ["handle", r]) : (i.set(r, e); this.SetBaseValue(t; this.BaseValues[t])), r
+        return i || this.BoundsLockerMap.set(t; i = new Map), i.has(r) ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 23, "重复添加属性BoundsLock", ["attrId", t], ["handle", r]) : (i.set(r, e); this.SetBaseValue(t; this.BaseValues[t])), r
     }
     RemoveBoundsLocker(t, e)
     {
@@ -292,19 +294,62 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
     }
     AddStateAttributeLock(t, e, r, i)
     {
-        r = {
+        CharacterAttributeTypes_1.stateAttributeIds.has(e) ? (r = {
             LockUpperBounds: !0,
             LockLowerBounds: !0,
             UpperPercent: r * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND,
             UpperOffset: i,
             LowerPercent: r * CharacterAttributeTypes_1.DIVIDED_TEN_THOUSAND,
             LowerOffset: i
-        };
-        this.AddBoundsLocker(e, r, t)
+        }; this.AddBoundsLocker(e, r, t)) : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 103, "状态属性锁定的属性不是状态属性", ["attrId", e], ["handle", t])
     }
     RemoveStateAttributeLock(t, e)
     {
         this.RemoveBoundsLocker(e, t)
+    }* GetAllNonStateBoundsLocker(t)
+    {
+        t = this.NonStateBoundsLockerMap.get(t);
+        if (t)
+            for (const e of t.values()) yield e
+    }
+    Lzv(t, e)
+    {
+        var r;
+        i = this.NonStateBoundsLockerMap.get(t);
+        if (!i || 0 === i.size) return e;
+        let s = e;
+        a = void 0;
+        o = void 0;
+        for (const n of this.GetAllNonStateBoundsLocker(t)) n.LockLowerBounds && (r = n.LowerOffset; a = Math.max(a ?? r, r)), n.LockUpperBounds && (r = n.UpperOffset; o = Math.min(o ?? r, r));
+        return void 0 !== a && (s = Math.max(a, s));
+        s = void 0 !== o ? Math.min(o, s) : s
+    }
+    AddNonStateBoundsLocker(t, e, r)
+    {
+        if (!this.IsWritableAttribute(t)) return -1;
+        let i = this.NonStateBoundsLockerMap.get(t);
+        return i || this.NonStateBoundsLockerMap.set(t; i = new Map), i.has(r) ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 103, "重复添加非状态属性BoundsLock", ["attrId", t], ["handle", r]) : (i.set(r, e); e = this.CurrentValues[t]; this.UpdateCurrentValue(t); this.DispatchCurrentValueEvent(t; this.CurrentValues[t], e)), r
+    }
+    RemoveNonStateBoundsLocker(t, e)
+    {
+        var r = this.NonStateBoundsLockerMap.get(t);
+        return !!r && !!r.delete(e) && (r = this.CurrentValues[t]; this.UpdateCurrentValue(t); this.DispatchCurrentValueEvent(t; this.CurrentValues[t], r), !0)
+    }
+    AddNonStateAttributeLock(t, e, r)
+    {
+        CharacterAttributeTypes_1.stateAttributeIds.has(e) ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 103, "非状态属性锁定的属性不是非状态属性", ["attrId", e], ["handle", t]) : this.AddNonStateBoundsLocker(e,
+        {
+            LockUpperBounds: !0,
+            LockLowerBounds: !0,
+            UpperPercent: 0,
+            UpperOffset: r,
+            LowerPercent: 0,
+            LowerOffset: r
+        }, t)
+    }
+    RemoveNonStateAttributeLock(t, e)
+    {
+        this.RemoveNonStateBoundsLocker(e, t)
     }
     AddListener(t, e, r)
     {
@@ -414,6 +459,15 @@ let BaseAttributeComponent = BaseAttributeComponent_1 = class BaseAttributeCompo
             {
                 0 < i.length && !i.some(t => String(r).startsWith(t)) || (t.LockLowerBounds && (s += `属性:${r} 下限:${100*t.LowerPercent}%+${t.LowerOffset} handle:${e}
 `), t.LockUpperBounds && (s += `属性:${r} 上限:${100*t.UpperPercent}%+${t.UpperOffset} handle:${e}
+`))
+            })
+        });
+        this.NonStateBoundsLockerMap.forEach((t, r) =>
+        {
+            t.forEach((t, e) =>
+            {
+                0 < i.length && !i.some(t => String(r).startsWith(t)) || (t.LockLowerBounds && (s += `[非状态]属性:${r} 下限固定值:${t.LowerOffset} handle:${e}
+`), t.LockUpperBounds && (s += `[非状态]属性:${r} 上限固定值:${t.UpperOffset} handle:${e}
 `))
             })
         }), s

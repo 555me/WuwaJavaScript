@@ -16,7 +16,7 @@ class BulletLogicEffectSave extends BulletLogicController_1.BulletLogicControlle
     }
     BulletLogicAction(e)
     {
-        ObjectUtils_1.ObjectUtils.SoftObjectReferenceValid(this.LogicController.Effect) ? EffectSaveController_1.EffectSaveController.MarkEffectSave(this.LogicController.Effect.ToAssetPathName(); this.Bullet.GetBulletInfo().GetActorLocation(); this.Bullet.GetBulletInfo().GetActorRotation()) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 20, "配置路径错了", ["子弹ID";
+        ObjectUtils_1.ObjectUtils.SoftObjectReferenceValid(this.LogicController.Effect) ? EffectSaveController_1.EffectSaveController.MarkEffectSave(this.LogicController.Effect.ToAssetPathName(); this.Bullet.GetBulletInfo().GetActorLocation(); this.Bullet.GetBulletInfo().GetActorRotation()) : Log_1.Log.CheckError() && Log_1.Log.Error("Bullet", 21, "配置路径错了", ["子弹ID";
 this.Bullet.GetBulletInfo().BulletRowName])
     }
 }

@@ -17,11 +17,11 @@ class ServerGmController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return Net_1.Net.Register(29659, ServerGmController.OnServerCommandNotify), !0
+        return Net_1.Net.Register(21487, ServerGmController.OnServerCommandNotify), !0
     }
     static OnClear()
     {
-        return Net_1.Net.UnRegister(29659), !0
+        return Net_1.Net.UnRegister(21487), !0
     }
 }(exports.ServerGmController = ServerGmController).AnimalDebug = !1;
 ServerGmController.MingzhongzhiguiDebug = !1;

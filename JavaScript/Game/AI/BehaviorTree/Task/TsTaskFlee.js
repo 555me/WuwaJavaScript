@@ -116,12 +116,12 @@ class TsTaskFlee extends TsTaskAbortImmediatelyBase_1.default
                                 this.FoundPath || (a = (0, puerts_1.$ref)(void 0), UE.NavigationSystemV1.D_K2_ProjectPointToNavigation(GlobalData_1.GlobalData.World, h, a, void 0, void 0, new UE.VectorDouble(_, _, EDGE_Z)) && (this.FoundPath = AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(e, r.ToUeVector(), (0, puerts_1.$unref)(a); this.NavigationPath)));
                                 this.FoundPath ? (this.CurrentNavigationIndex = 1; this.NavigationEndTime = Time_1.Time.WorldTime + s.AiFlee.TimeMilliseconds, (l = s.CharAiDesignComp.Entity.GetComponent(115))?.Valid && l.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Run)) : this.Finish(!0)
                             }
-                        else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "CharacterMoveComponent Invalid", ["Type";
+                        else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 30, "CharacterMoveComponent Invalid", ["Type";
 e.GetClass().GetName()]);
-                        else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "Entity Invalid", ["Type";
+                        else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 30, "Entity Invalid", ["Type";
 e.GetClass().GetName()])
                     }
-                    else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 29, "CharacterActorComponent Invalid", ["Type";
+                    else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 30, "CharacterActorComponent Invalid", ["Type";
 e.GetClass().GetName()])
                 }
                 else this.FoundPath = !1;

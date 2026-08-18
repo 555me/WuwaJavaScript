@@ -52,7 +52,7 @@ class ComposePopupModel extends ModelBase_1.ModelBase
             var i = new Map(a ?? []);
             n = [];
             a = this.GetMaxCreateCountNormal(e, !1, i), [s, f] = this.qTf(e; r = t <= a ? !1 : r, t, a, i);
-            if (this.CQ0(i, f), s <= 0) return this.ugm(f);
+            if (this.nX0(i, f), s <= 0) return this.ugm(f);
             for (const M of o.ConsumeItems)
             {
                 let e = M.Count * s;
@@ -61,7 +61,7 @@ class ComposePopupModel extends ModelBase_1.ModelBase
                     {
                         ItemId: M.ItemId,
                         RequiredNum: u
-                    }), i.set(M.ItemId, (i.get(M.ItemId) ?? 0) + u), e -= u), r && 0 < e && (u = this.CalcGiftExchangeList(M.ItemId, e, void 0, i)) && (f.push(...u); this.CQ0(i, u); e = 0), 0 < e) return
+                    }), i.set(M.ItemId, (i.get(M.ItemId) ?? 0) + u), e -= u), r && 0 < e && (u = this.CalcGiftExchangeList(M.ItemId, e, void 0, i)) && (f.push(...u); this.nX0(i, u); e = 0), 0 < e) return
             }
             return this.ugm([...n, ...f])
         }
@@ -91,7 +91,7 @@ class ComposePopupModel extends ModelBase_1.ModelBase
                         const e = n.ItemId;
                         if (i.has(e))
                         {
-                            Log_1.Log.CheckError() && Log_1.Log.Error("Compose", 90, "[ComposePopupModel] 检测到配方合成链条上存在重复的itemId: " + e);
+                            Log_1.Log.CheckError() && Log_1.Log.Error("Compose", 91, "[ComposePopupModel] 检测到配方合成链条上存在重复的itemId: " + e);
                             break
                         }
                         i.add(e), o.Push(
@@ -122,7 +122,7 @@ class ComposePopupModel extends ModelBase_1.ModelBase
                     if (n)
                     {
                         const u = n.ConsumeItems[0];
-                        u && (a.has(u.ItemId) ? Log_1.Log.CheckError() && Log_1.Log.Error("Compose", 90, "[ComposePopupModel] 检测到配方合成链条上存在重复的itemId: " + u.ItemId) : (o.Push(u.ItemId), a.set(u.ItemId, [i, u.Count]); e = u.ItemId))
+                        u && (a.has(u.ItemId) ? Log_1.Log.CheckError() && Log_1.Log.Error("Compose", 91, "[ComposePopupModel] 检测到配方合成链条上存在重复的itemId: " + u.ItemId) : (o.Push(u.ItemId), a.set(u.ItemId, [i, u.Count]); e = u.ItemId))
                     }
                 }
                 var s = new Map;
@@ -157,7 +157,7 @@ class ComposePopupModel extends ModelBase_1.ModelBase
         var o = new Map(a ?? []);
         i = [];
         a = this.GetMaxCreateCountPurification(e, !1, o), [t, n] = this.qTf(e; r = t <= a ? !1 : r, t, a, o);
-        if (this.CQ0(o, n), t <= 0) return this.ugm(n);
+        if (this.nX0(o, n), t <= 0) return this.ugm(n);
         var s = this.GetLowestLevelExchangeMap(e);
         let f = s.get(e) * t;
         for (const l of this.GetComposeMaterialListPurification(e))
@@ -170,7 +170,7 @@ class ComposePopupModel extends ModelBase_1.ModelBase
                 {
                     ItemId: e,
                     RequiredNum: h
-                }), o.set(e, (o.get(e) ?? 0) + h), f -= h * M), r && 0 < f && 0 < (h = this.GetMaxGiftExchangeCount(e, o)) && (h = Math.min(h, MathUtils_1.MathUtils.GetFloatPointFloor(f / M)); u = this.CalcGiftExchangeList(e, h, void 0, o), n.push(...u); this.CQ0(o, u), f -= h * M), f <= 0) break
+                }), o.set(e, (o.get(e) ?? 0) + h), f -= h * M), r && 0 < f && 0 < (h = this.GetMaxGiftExchangeCount(e, o)) && (h = Math.min(h, MathUtils_1.MathUtils.GetFloatPointFloor(f / M)); u = this.CalcGiftExchangeList(e, h, void 0, o), n.push(...u); this.nX0(o, u), f -= h * M), f <= 0) break
         }
         return 0 < f ? void 0 : this.ugm([...i, ...n])
     }
@@ -445,7 +445,7 @@ class ComposePopupModel extends ModelBase_1.ModelBase
         }
         return !1
     }
-    CQ0(e, t)
+    nX0(e, t)
     {
         for (const r of t) e.set(r.ItemId, (e.get(r.ItemId) ?? 0) + r.RequiredNum)
     }

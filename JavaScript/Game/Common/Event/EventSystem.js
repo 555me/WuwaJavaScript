@@ -65,7 +65,7 @@ class EventSystem
             if (Info_1.Info.IsBuildDevelopmentOrDebug)
             {
                 var s = r.GetHoldKeyByHandle(e, n);
-                if (s) return EventSystem.gnh(s, t, e, n), Log_1.Log.CheckError() && Log_1.Log.Error("Event", 66, "事件系统调用错误,请使用[RemoveWithTargetUseKey]", ["target", t]), !0
+                if (s) return EventSystem.gnh(s, t, e, n), Log_1.Log.CheckError() && Log_1.Log.Error("Event", 67, "事件系统调用错误,请使用[RemoveWithTargetUseKey]", ["target", t]), !0
             }
             return r.Remove(e, n)
         }
@@ -131,19 +131,19 @@ class EventSystem
     }
     static AddWithCondition(t, e, n)
     {
-        return n ? EventSystem.Me.AddWithCondition(t, e, n) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 18, "添加条件监听事件时，条件参数为空", ["name", t]), !1)
+        return n ? EventSystem.Me.AddWithCondition(t, e, n) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 19, "添加条件监听事件时，条件参数为空", ["name", t]), !1)
     }
     static OnceWithCondition(t, e, n)
     {
-        return n ? EventSystem.Me.OnceWithCondition(t, e, n) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 18, "添加一次性条件监听事件时，条件参数为空", ["name", t]), !1)
+        return n ? EventSystem.Me.OnceWithCondition(t, e, n) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 19, "添加一次性条件监听事件时，条件参数为空", ["name", t]), !1)
     }
     static RemoveWithCondition(t, e, n)
     {
-        return n ? EventSystem.Me.RemoveWithCondition(t, e, n) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 18, "移除条件监听事件时，条件参数为空", ["name", t]), !1)
+        return n ? EventSystem.Me.RemoveWithCondition(t, e, n) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 19, "移除条件监听事件时，条件参数为空", ["name", t]), !1)
     }
     static HasWithCondition(t, e, n)
     {
-        return n ? EventSystem.Me.HasWithCondition(t, e, n) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 18, "检查条件监听事件时，条件参数为空", ["name", t]), !1)
+        return n ? EventSystem.Me.HasWithCondition(t, e, n) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 19, "检查条件监听事件时，条件参数为空", ["name", t]), !1)
     }
 }(exports.EventSystem = EventSystem).Me = new Event_1.Event(EventDefine_1.EEventName);
 EventSystem._de = new WeakMap;

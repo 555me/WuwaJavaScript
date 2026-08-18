@@ -23,7 +23,7 @@ class RoleGiftView extends ActivitySubViewBase_1.ActivitySubViewBase
         this.t4f = void 0;
         this.mWt = void 0;
         this.BZa = void 0;
-        this.nJp = void 0;
+        this.lJp = void 0;
         this.JAp = () =>
         {
             var i;
@@ -57,7 +57,7 @@ this.ActivityBaseData?.Id])
             this.mWt = new RoleDescribeComponent_1.RoleDescribeComponent;
             var i = this.mWt.CreateByActorAsync(this.GetItem(1).GetOwner());
             t = (this.BZa = new ActivityFunctionalTypeA_1.FunctionalPanelConditionLock; this.BZa.CreateThenShowByActorAsync(this.GetItem(3).GetOwner()));
-            e = (this.nJp = new ButtonItem_1.ButtonItem; this.nJp.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()));
+            e = (this.lJp = new ButtonItem_1.ButtonItem; this.lJp.CreateThenShowByActorAsync(this.GetItem(2).GetOwner()));
             await Promise.all([this.t4f.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), i, t, e]);
             const o = this.ActivityBaseData;
             this.BZa.ButtonCallBack = () =>
@@ -71,7 +71,7 @@ this.ActivityBaseData?.Id])
                 this.JAp()
             });
             this.t4f?.SetRewardComponentVisible(!1);
-            this.nJp?.SetFunction(this.Hmf)
+            this.lJp?.SetFunction(this.Hmf)
         }
     }
     OnStart()
@@ -87,7 +87,7 @@ this.ActivityBaseData?.Id])
     {
         var i;
         t = this.RoleGiftData;
-        t && (i = t.IsUnLock(); this.GetItem(3).SetUIActive(!i); i = i && !t.GetRewardHadGet(); this.nJp?.SetUiActive(i); this.nJp?.SetEnableClick(i); this.nJp?.SetRedDotVisible(i); this.t4f?.GetFunctional()?.SetUiActive(!1); this.t4f?.GetFunctional()?.SetFunctionRedDotVisible(i); this.GetItem(4).SetUIActive(t.GetRewardHadGet()), 0 < (i = t.GetRoleId())) && this.mWt?.Update(i)
+        t && (i = t.IsUnLock(); this.GetItem(3).SetUIActive(!i); i = i && !t.GetRewardHadGet(); this.lJp?.SetUiActive(i); this.lJp?.SetEnableClick(i); this.lJp?.SetRedDotVisible(i); this.t4f?.GetFunctional()?.SetUiActive(!1); this.t4f?.GetFunctional()?.SetFunctionRedDotVisible(i); this.GetItem(4).SetUIActive(t.GetRewardHadGet()), 0 < (i = t.GetRoleId())) && this.mWt?.Update(i)
     }
 }
 exports.RoleGiftView = RoleGiftView;

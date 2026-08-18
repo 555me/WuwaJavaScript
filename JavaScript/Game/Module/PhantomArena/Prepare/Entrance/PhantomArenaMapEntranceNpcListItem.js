@@ -60,7 +60,7 @@ this.jbe]]
             }
             this.ksf?.SetUIActive(!0), a ? this.TrySetTextureByPath(r.NpcMapHead; this.GetTexture(1)) : (s = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(PhantomArenaDefine_1.MYSTERY_NPC_HEAD); this.TrySetTextureByPath(s; this.GetTexture(1)))
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "PhantomArenaMapEntranceNpcListItem获取挑战配置失败", ["ChallengeId", t])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 88, "PhantomArenaMapEntranceNpcListItem获取挑战配置失败", ["ChallengeId", t])
     }
     OnSelected(t)
     {

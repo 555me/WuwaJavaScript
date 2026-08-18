@@ -16,8 +16,6 @@ ChatPartnerFilterById_1 = require("../../../Core/Define/ConfigQuery/ChatPartnerF
 PhoneInputTimeById_1 = require("../../../Core/Define/ConfigQuery/PhoneInputTimeById");
 ShortMessageByAll_1 = require("../../../Core/Define/ConfigQuery/ShortMessageByAll");
 ShortMessageById_1 = require("../../../Core/Define/ConfigQuery/ShortMessageById");
-SpeakerAfterChangeById_1 = require("../../../Core/Define/ConfigQuery/SpeakerAfterChangeById");
-SpeakerChangeById_1 = require("../../../Core/Define/ConfigQuery/SpeakerChangeById");
 ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
 class PhoneMsgConfig extends ConfigBase_1.ConfigBase
 {
@@ -59,14 +57,6 @@ class PhoneMsgConfig extends ConfigBase_1.ConfigBase
     GetPhoneInputTimeConfig(e)
     {
         return PhoneInputTimeById_1.configPhoneInputTimeById.GetConfig(e)
-    }
-    GetSpeakerChangeConfig(e)
-    {
-        return SpeakerChangeById_1.configSpeakerChangeById.GetConfig(e)
-    }
-    GetNewSpeakerConfig(e)
-    {
-        return SpeakerAfterChangeById_1.configSpeakerAfterChangeById.GetConfig(e)
     }
     GetChatFilterTypeConfig(e)
     {

@@ -19,30 +19,30 @@ class QuickHackMarksItem extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.OQt = void 0;
-        this.G9p = void 0;
+        this.H9p = void 0;
         this.fXi = [];
-        this.U6p = [];
-        this.O9p = new Set;
-        this.A6p = new Queue_1.Queue;
+        this.k6p = [];
+        this.j9p = new Set;
+        this.q6p = new Queue_1.Queue;
         this.g1t = void 0;
-        this.F9p = void 0;
-        this.D6p = i =>
+        this.$9p = void 0;
+        this.G6p = i =>
         {
-            var e = this.U6p.length;
+            var e = this.k6p.length;
             for (let t = 0; t < e; t++)
             {
-                var s = this.U6p[t];
+                var s = this.k6p[t];
                 r = this.fXi[s];
                 if (r.GetMarkId() === i)
                 {
                     r.SetActive(!1);
-                    this.U6p.splice(t, 1);
-                    this.O9p.delete(i);
-                    this.A6p.Push(s);
+                    this.k6p.splice(t, 1);
+                    this.j9p.delete(i);
+                    this.q6p.Push(s);
                     break
                 }
             }
-            this.U6p.length <= 0 && this.G9p && this.OQt && this.G9p(this.OQt)
+            this.k6p.length <= 0 && this.H9p && this.OQt && this.H9p(this.OQt)
         }
     }
     OnRegisterComponent()
@@ -56,18 +56,18 @@ class QuickHackMarksItem extends UiPanelBase_1.UiPanelBase
     OnBeforeDestroy()
     {
         this.OQt = void 0;
-        this.G9p = void 0;
+        this.H9p = void 0;
         this.g1t = void 0;
-        this.F9p = void 0
+        this.$9p = void 0
     }
     RegisterMarkOwner(t, i)
     {
         this.OQt = t;
-        this.G9p = i;
+        this.H9p = i;
         var e;
         i = t.Entity;
         t = i.GetComponent(372);
-        t ? (t = t.GetHackIconOffset()) && (this.F9p = Vector_1.Vector.Create(); this.F9p.DeepCopy(t)) : (e = (t = i.GetComponent(1)?.Owner) instanceof TsBaseCharacter_1.default, (i = i.GetComponent(0).GetBaseInfo()?.HeadStateViewConfig) && (this.F9p = Vector_1.Vector.Create(); this.F9p.Z = i.ZOffset + HEAD_DEFAULT_OFFSET, e) && (e = FNameUtil_1.FNameUtil.GetDynamicFName(i.HeadStateSocketName) ?? FNameUtil_1.FNameUtil.GetDynamicFName("MarkCase"), t.Mesh?.DoesSocketExist(e)) && (this.g1t = e))
+        t ? (t = t.GetHackIconOffset()) && (this.$9p = Vector_1.Vector.Create(); this.$9p.DeepCopy(t)) : (e = (t = i.GetComponent(1)?.Owner) instanceof TsBaseCharacter_1.default, (i = i.GetComponent(0).GetBaseInfo()?.HeadStateViewConfig) && (this.$9p = Vector_1.Vector.Create(); this.$9p.Z = i.ZOffset + HEAD_DEFAULT_OFFSET, e) && (e = FNameUtil_1.FNameUtil.GetDynamicFName(i.HeadStateSocketName) ?? FNameUtil_1.FNameUtil.GetDynamicFName("MarkCase"), t.Mesh?.DoesSocketExist(e)) && (this.g1t = e))
     }
     GetWorldLocation(t)
     {
@@ -77,29 +77,29 @@ class QuickHackMarksItem extends UiPanelBase_1.UiPanelBase
         if (!e) return !1;
         let s = !1;
         return e instanceof TsBaseCharacter_1.default && this.g1t && (e = e.Mesh) && (t.FromUeVector(e.D_GetSocketLocation(this.g1t)); s = !0), s || t.FromUeVector(i.ActorLocationProxy);
-        this.F9p && t.AdditionEqual(this.F9p), !0
+        this.$9p && t.AdditionEqual(this.$9p), !0
     }
     async StartMarkAsync(e)
     {
         var s = e.GetId();
-        if (!this.O9p.has(s))
+        if (!this.j9p.has(s))
         {
-            this.O9p.add(s);
+            this.j9p.add(s);
             let t = -1;
             i = void 0;
-            if (0 < this.A6p.Size && void 0 !== (r = this.A6p.Pop()) && (t = r; i = this.fXi[r]), !i)
+            if (0 < this.q6p.Size && void 0 !== (r = this.q6p.Pop()) && (t = r; i = this.fXi[r]), !i)
             {
                 var r = LguiUtil_1.LguiUtil.DuplicateActor(this.GetItem(1).GetOwner(); this.GetItem(0));
-                if (!r) return void this.O9p.delete(s);
+                if (!r) return void this.j9p.delete(s);
                 i = new QuickHackMarksIconItem_1.QuickHackMarksIconItem;
                 t = this.fXi.length;
                 this.fXi.push(i), await i.CreateByActorAsync(r)
             }
-            i.SetActive(!0), i.StartPerform(e; this.D6p);
-            this.U6p.push(t);
-            var h = this.U6p.length;
+            i.SetActive(!0), i.StartPerform(e; this.G6p);
+            this.k6p.push(t);
+            var h = this.k6p.length;
             if (!(h <= 1))
-                for (let t = 0; t < h; t++) this.fXi[this.U6p[t]].GetRootItem().SetHierarchyIndex(t)
+                for (let t = 0; t < h; t++) this.fXi[this.k6p[t]].GetRootItem().SetHierarchyIndex(t)
         }
     }
 }

@@ -46,7 +46,7 @@ class HeadStateViewNode
     RegisterTick(t)
     {
         this.OQt = t;
-        this.yW && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 66, "HeadStateViewNode RegisterTick: 重复注册Tick", ["HeadStateViewNode";
+        this.yW && (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 67, "HeadStateViewNode RegisterTick: 重复注册Tick", ["HeadStateViewNode";
 this.constructor.name]); this.UnregisterTick());
         t = GameBudgetAllocatorConfigCreator_1.GameBudgetAllocatorConfigCreator.TsBattleHeadStateViewConfig;
         this.yW = GameBudgetInterfaceController_1.GameBudgetInterfaceController.RegisterTick(t.GroupName, t.SignificanceGroup, this; this.OQt.GetRootActor())

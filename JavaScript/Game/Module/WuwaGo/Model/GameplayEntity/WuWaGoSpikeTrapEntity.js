@@ -13,18 +13,18 @@ class SpikeTrapRollbackCapture extends WuWaGoGameplayEntityBase_1.GameplayEntity
     {
         super(t);
         this.QQd = 0;
-        this.dv0 = 0;
-        this.mv0 = 0;
+        this.yv0 = 0;
+        this.Sv0 = 0;
         this.wf = !1;
         this.QQd = t.CurrentStepCount;
-        this.dv0 = t.PeekOccupantId();
-        this.mv0 = t.PeekPrevOccupantId();
+        this.yv0 = t.PeekOccupantId();
+        this.Sv0 = t.PeekPrevOccupantId();
         this.wf = t.PeekIsDirty()
     }
     Restore()
     {
         super.Restore();
-        this.Entity.RestoreOccupantTrackingForRollback(this.QQd; this.dv0; this.mv0; this.wf)
+        this.Entity.RestoreOccupantTrackingForRollback(this.QQd; this.yv0; this.Sv0; this.wf)
     }
 }
 class WuWaGoSpikeTrapEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEntityBase
@@ -33,12 +33,12 @@ class WuWaGoSpikeTrapEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEnt
     {
         super(IComponent_1.EWuWaGoEntityType.SpikeTrap, t, e, i);
         this.QQd = 0;
-        this.dv0 = WuWaGoDefine_1.INVALID_UNIT_ID;
-        this.mv0 = WuWaGoDefine_1.INVALID_UNIT_ID;
+        this.yv0 = WuWaGoDefine_1.INVALID_UNIT_ID;
+        this.Sv0 = WuWaGoDefine_1.INVALID_UNIT_ID;
         this.wf = !1;
-        this.Hp0 = (t, e, i) =>
+        this.Yp0 = (t, e, i) =>
         {
-            this.VN0(i)
+            this.u30(i)
         }
     }
     get IsCompleted()
@@ -52,8 +52,8 @@ class WuWaGoSpikeTrapEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEnt
     Destroy()
     {
         this.QQd = 0;
-        this.dv0 = WuWaGoDefine_1.INVALID_UNIT_ID;
-        this.mv0 = WuWaGoDefine_1.INVALID_UNIT_ID;
+        this.yv0 = WuWaGoDefine_1.INVALID_UNIT_ID;
+        this.Sv0 = WuWaGoDefine_1.INVALID_UNIT_ID;
         this.wf = !1, super.Destroy()
     }
     CaptureRollback()
@@ -62,11 +62,11 @@ class WuWaGoSpikeTrapEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEnt
     }
     PeekOccupantId()
     {
-        return this.dv0
+        return this.yv0
     }
     PeekPrevOccupantId()
     {
-        return this.mv0
+        return this.Sv0
     }
     PeekIsDirty()
     {
@@ -75,8 +75,8 @@ class WuWaGoSpikeTrapEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEnt
     RestoreOccupantTrackingForRollback(t, e, i, s)
     {
         this.QQd = t;
-        this.dv0 = e;
-        this.mv0 = i;
+        this.yv0 = e;
+        this.Sv0 = i;
         this.wf = s;
         this.SyncPresentationForRollback()
     }
@@ -86,20 +86,20 @@ class WuWaGoSpikeTrapEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEnt
     }
     OnBeforeStandGridChanged(t, e)
     {
-        t?.RemoveOccupiedUnitChangedListener(this.Hp0)
+        t?.RemoveOccupiedUnitChangedListener(this.Yp0)
     }
     OnAfterStandGridChanged(t, e)
     {
-        e && e.AddOccupiedUnitChangedListener(this.Hp0)
+        e && e.AddOccupiedUnitChangedListener(this.Yp0)
     }
-    VN0(t)
+    u30(t)
     {
-        this.dv0 !== t && (this.MarkRollbackDirty(); this.mv0 = this.dv0; this.dv0 = t; this.wf = !0)
+        this.yv0 !== t && (this.MarkRollbackDirty(); this.Sv0 = this.yv0; this.yv0 = t; this.wf = !0)
     }
     ResetOccupantTrackingBaseline(t)
     {
-        this.dv0 = t;
-        this.mv0 = t;
+        this.yv0 = t;
+        this.Sv0 = t;
         this.wf = !1
     }
     ConsumeEnterOccupantId()
@@ -107,8 +107,8 @@ class WuWaGoSpikeTrapEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEnt
         var t, e;
         if (this.wf) return this.MarkRollbackDirty();
         this.wf = !1;
-        t = this.mv0 !== WuWaGoDefine_1.INVALID_UNIT_ID;
-        e = this.dv0 !== WuWaGoDefine_1.INVALID_UNIT_ID, !t && e ? this.dv0 : void 0
+        t = this.Sv0 !== WuWaGoDefine_1.INVALID_UNIT_ID;
+        e = this.yv0 !== WuWaGoDefine_1.INVALID_UNIT_ID, !t && e ? this.yv0 : void 0
     }
     OnStepped()
     {

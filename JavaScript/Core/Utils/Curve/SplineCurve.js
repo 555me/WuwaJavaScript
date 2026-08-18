@@ -323,7 +323,7 @@ class SplineCurve
         for (let e = this.MXs.length; e < r; e++) this.MXs[e] = new InterpCurvePointNumber(0);
         for (let e = r; e < this.MXs.length; e++) this.MXs.pop();
         for (let e = 1; e < t; e++)
-            if (this.Position[e - 1].InVal >= this.Position[e].InVal) return Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 42, "TsAnimNotifyStateCurveMove曲线初始化异常,Position.Points的InVal非严格递增"), !1;
+            if (this.Position[e - 1].InVal >= this.Position[e].InVal) return Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 43, "TsAnimNotifyStateCurveMove曲线初始化异常,Position.Points的InVal非严格递增"), !1;
         let n = -0;
         s = 0;
         0 < e && (s = e * this.yXs, n += this.ReparamTable[s].InVal);
@@ -466,7 +466,7 @@ class SplineCurve
     {
         var r;
         this.xXs(this.Position, e, i);
-        1 === t && this.SplineTransform.TransformVector(i, i), i.Normalize() || (i = Vector_1.Vector.Create(); r = Vector_1.Vector.Create(), 0 < this.vXs.length && (this.SplineTransform.TransformPosition(this.vXs[0].OutVal, i); this.SplineTransform.TransformPosition(this.vXs[this.vXs.length - 1].OutVal, r)), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 39, "SplineCurve.GetDirectionAtSplineInputKey计算归一异常，请检查样条Tangent是否有异常", ["Input", e], ["Type", t], ["SplineLoc";
+        1 === t && this.SplineTransform.TransformVector(i, i), i.Normalize() || (i = Vector_1.Vector.Create(); r = Vector_1.Vector.Create(), 0 < this.vXs.length && (this.SplineTransform.TransformPosition(this.vXs[0].OutVal, i); this.SplineTransform.TransformPosition(this.vXs[this.vXs.length - 1].OutVal, r)), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 40, "SplineCurve.GetDirectionAtSplineInputKey计算归一异常，请检查样条Tangent是否有异常", ["Input", e], ["Type", t], ["SplineLoc";
 this.SplineTransform.GetLocation()], ["SplineStartLoc", i], ["SplineEndLoc", r]))
     }
     GetLocationAtSplineInputKey(e, t, i)
@@ -517,7 +517,7 @@ this.SplineTransform.GetLocation()], ["SplineStartLoc", i], ["SplineEndLoc", r])
             if (n < 0) i.DeepCopy(e[0].OutVal);
             else
             {
-                if (n !== s) return r = e[n], 0 < (u = (o = e[n + 1]).InVal - r.InVal) && 2 !== r.InterpMode ? (t = (t - r.InVal) / u) < 0 || 1 < t ? void(Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 42, "TsAnimNotifyStateCurveMove.InterpVectorEvalDerivative计算Alpha异常")) : 0 === r.InterpMode ? (SplineCurve.az.DeepCopy(r.OutVal), SplineCurve.KJ.DeepCopy(o.OutVal), void Quat_1.Quat.Slerp(SplineCurve.az, SplineCurve.KJ, t, i)) : (SplineCurve.az.DeepCopy(r.OutVal), SplineCurve.KJ.DeepCopy(r.LeaveTangent), SplineCurve.KJ.Multiply(u, SplineCurve.KJ), SplineCurve.QJ.DeepCopy(o.OutVal), SplineCurve.fXs.DeepCopy(o.ArriveTangent), SplineCurve.fXs.Multiply(u, SplineCurve.fXs), void Quat_1.Quat.Squad(SplineCurve.az, SplineCurve.KJ, SplineCurve.QJ, SplineCurve.fXs, t, i)) : void i.DeepCopy(e[n].OutVal);
+                if (n !== s) return r = e[n], 0 < (u = (o = e[n + 1]).InVal - r.InVal) && 2 !== r.InterpMode ? (t = (t - r.InVal) / u) < 0 || 1 < t ? void(Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 43, "TsAnimNotifyStateCurveMove.InterpVectorEvalDerivative计算Alpha异常")) : 0 === r.InterpMode ? (SplineCurve.az.DeepCopy(r.OutVal), SplineCurve.KJ.DeepCopy(o.OutVal), void Quat_1.Quat.Slerp(SplineCurve.az, SplineCurve.KJ, t, i)) : (SplineCurve.az.DeepCopy(r.OutVal), SplineCurve.KJ.DeepCopy(r.LeaveTangent), SplineCurve.KJ.Multiply(u, SplineCurve.KJ), SplineCurve.QJ.DeepCopy(o.OutVal), SplineCurve.fXs.DeepCopy(o.ArriveTangent), SplineCurve.fXs.Multiply(u, SplineCurve.fXs), void Quat_1.Quat.Squad(SplineCurve.az, SplineCurve.KJ, SplineCurve.QJ, SplineCurve.fXs, t, i)) : void i.DeepCopy(e[n].OutVal);
                 i.DeepCopy(e[s].OutVal)
             }
         }
@@ -534,7 +534,7 @@ this.SplineTransform.GetLocation()], ["SplineStartLoc", i], ["SplineEndLoc", r])
             if (n < 0) i.DeepCopy(e[0].OutVal);
             else
             {
-                if (n !== s) return r = e[n], 0 < (u = (o = e[n + 1]).InVal - r.InVal) && 2 !== r.InterpMode ? (t = (t - r.InVal) / u) < 0 || 1 < t ? void(Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 42, "TsAnimNotifyStateCurveMove.InterpVectorEvalDerivative计算Alpha异常")) : 0 === r.InterpMode ? (SplineCurve.Lz.DeepCopy(r.OutVal), SplineCurve.Tz.DeepCopy(o.OutVal), void Vector_1.Vector.Lerp(SplineCurve.Lz, SplineCurve.Tz, t, i)) : (SplineCurve.Lz.DeepCopy(r.OutVal), SplineCurve.Tz.DeepCopy(r.LeaveTangent), SplineCurve.Tz.MultiplyEqual(u), SplineCurve.fHo.DeepCopy(o.OutVal), SplineCurve.pHo.DeepCopy(o.ArriveTangent), SplineCurve.pHo.MultiplyEqual(u), void Vector_1.Vector.LerpCubic(SplineCurve.Lz, SplineCurve.Tz, SplineCurve.fHo, SplineCurve.pHo, t, i)) : void i.DeepCopy(e[n].OutVal);
+                if (n !== s) return r = e[n], 0 < (u = (o = e[n + 1]).InVal - r.InVal) && 2 !== r.InterpMode ? (t = (t - r.InVal) / u) < 0 || 1 < t ? void(Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 43, "TsAnimNotifyStateCurveMove.InterpVectorEvalDerivative计算Alpha异常")) : 0 === r.InterpMode ? (SplineCurve.Lz.DeepCopy(r.OutVal), SplineCurve.Tz.DeepCopy(o.OutVal), void Vector_1.Vector.Lerp(SplineCurve.Lz, SplineCurve.Tz, t, i)) : (SplineCurve.Lz.DeepCopy(r.OutVal), SplineCurve.Tz.DeepCopy(r.LeaveTangent), SplineCurve.Tz.MultiplyEqual(u), SplineCurve.fHo.DeepCopy(o.OutVal), SplineCurve.pHo.DeepCopy(o.ArriveTangent), SplineCurve.pHo.MultiplyEqual(u), void Vector_1.Vector.LerpCubic(SplineCurve.Lz, SplineCurve.Tz, SplineCurve.fHo, SplineCurve.pHo, t, i)) : void i.DeepCopy(e[n].OutVal);
                 i.DeepCopy(e[s].OutVal)
             }
         }
@@ -544,7 +544,7 @@ this.SplineTransform.GetLocation()], ["SplineStartLoc", i], ["SplineEndLoc", r])
         var r, n;
         s = e.length;
         o = s - 1;
-        return 0 === s ? i : (s = this.PXs(e, t)) < 0 ? e[0].OutVal : s === o ? e[o].OutVal : (o = e[s], 0 < (n = (r = e[s + 1]).InVal - o.InVal) && 2 !== o.InterpMode ? (t = (t - o.InVal) / n) < 0 || 1 < t ? (Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 42, "TsAnimNotifyStateCurveMove.InterpVectorEvalDerivative计算Alpha异常"), i) : 0 === o.InterpMode ? MathUtils_1.MathUtils.Lerp(o.OutVal, r.OutVal, t) : MathUtils_1.MathUtils.LerpCubic(o.OutVal, o.LeaveTangent * n, r.OutVal, r.ArriveTangent * n, t) : e[s].OutVal)
+        return 0 === s ? i : (s = this.PXs(e, t)) < 0 ? e[0].OutVal : s === o ? e[o].OutVal : (o = e[s], 0 < (n = (r = e[s + 1]).InVal - o.InVal) && 2 !== o.InterpMode ? (t = (t - o.InVal) / n) < 0 || 1 < t ? (Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 43, "TsAnimNotifyStateCurveMove.InterpVectorEvalDerivative计算Alpha异常"), i) : 0 === o.InterpMode ? MathUtils_1.MathUtils.Lerp(o.OutVal, r.OutVal, t) : MathUtils_1.MathUtils.LerpCubic(o.OutVal, o.LeaveTangent * n, r.OutVal, r.ArriveTangent * n, t) : e[s].OutVal)
     }
     xXs(e, t, i; r = Vector_1.Vector.ZeroVectorProxy)
     {
@@ -558,7 +558,7 @@ this.SplineTransform.GetLocation()], ["SplineStartLoc", i], ["SplineEndLoc", r])
             if (n < 0) i.DeepCopy(e[0].LeaveTangent);
             else
             {
-                if (n !== s) return r = e[n], 0 < (u = (o = e[n + 1]).InVal - r.InVal) && 2 !== r.InterpMode ? 0 === r.InterpMode ? (SplineCurve.Lz.DeepCopy(r.OutVal), i.DeepCopy(o.OutVal), i.SubtractionEqual(SplineCurve.Lz), void i.DivisionEqual(u)) : (t = (t - r.InVal) / u) < 0 || 1 < t ? void(Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 42, "TsAnimNotifyStateCurveMove.InterpVectorEvalDerivative计算Alpha异常")) : (SplineCurve.Lz.DeepCopy(r.OutVal), SplineCurve.Tz.DeepCopy(r.LeaveTangent), SplineCurve.Tz.MultiplyEqual(u), SplineCurve.fHo.DeepCopy(o.OutVal), SplineCurve.pHo.DeepCopy(o.ArriveTangent), SplineCurve.pHo.MultiplyEqual(u), Vector_1.Vector.LerpCubicDerivative(SplineCurve.Lz, SplineCurve.Tz, SplineCurve.fHo, SplineCurve.pHo, t, i), void i.DivisionEqual(u)) : void i.DeepCopy(e[n].OutVal);
+                if (n !== s) return r = e[n], 0 < (u = (o = e[n + 1]).InVal - r.InVal) && 2 !== r.InterpMode ? 0 === r.InterpMode ? (SplineCurve.Lz.DeepCopy(r.OutVal), i.DeepCopy(o.OutVal), i.SubtractionEqual(SplineCurve.Lz), void i.DivisionEqual(u)) : (t = (t - r.InVal) / u) < 0 || 1 < t ? void(Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 43, "TsAnimNotifyStateCurveMove.InterpVectorEvalDerivative计算Alpha异常")) : (SplineCurve.Lz.DeepCopy(r.OutVal), SplineCurve.Tz.DeepCopy(r.LeaveTangent), SplineCurve.Tz.MultiplyEqual(u), SplineCurve.fHo.DeepCopy(o.OutVal), SplineCurve.pHo.DeepCopy(o.ArriveTangent), SplineCurve.pHo.MultiplyEqual(u), Vector_1.Vector.LerpCubicDerivative(SplineCurve.Lz, SplineCurve.Tz, SplineCurve.fHo, SplineCurve.pHo, t, i), void i.DivisionEqual(u)) : void i.DeepCopy(e[n].OutVal);
                 i.DeepCopy(e[s].ArriveTangent)
             }
         }
@@ -607,7 +607,7 @@ this.SplineTransform.GetLocation()], ["SplineStartLoc", i], ["SplineEndLoc", r])
         let e = 0;
         var t = r.length;
         o = s + 1;
-        if (s < 0 || t - 1 <= s) return Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 39, "SplineCurve.InterpVectorInaccurateFindNearestOnSegment检查ptIdx异常"), [0, MathUtils_1.MathUtils.MaxFloat];
+        if (s < 0 || t - 1 <= s) return Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 40, "SplineCurve.InterpVectorInaccurateFindNearestOnSegment检查ptIdx异常"), [0, MathUtils_1.MathUtils.MaxFloat];
         t = r[o].InVal;
         if (2 === r[s].InterpMode) return (i = Vector_1.Vector.DistSquared(r[s].OutVal, n)) < (u = Vector_1.Vector.DistSquared(r[o].OutVal, n)) ? (e = i, [r[s].InVal, e]) : [t;
 e = u];

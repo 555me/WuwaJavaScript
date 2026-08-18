@@ -3,10 +3,10 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-Error.stackTraceLimit = 500;
-const UE = require("ue");
+const TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+UE = (Error.stackTraceLimit = 500, require("ue"));
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
-class TsAnimNotifyStateRunRotateBoneToLocation extends UE.KuroAnimNotifyState
+class TsAnimNotifyStateRunRotateBoneToLocation extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -19,7 +19,9 @@ class TsAnimNotifyStateRunRotateBoneToLocation extends UE.KuroAnimNotifyState
         this.LookUpOffset = -0
     }
     Constructor()
-    {}
+    {
+        super.Constructor()
+    }
     K2_NotifyBegin(i, t, e)
     {
         i = i.GetOwner();

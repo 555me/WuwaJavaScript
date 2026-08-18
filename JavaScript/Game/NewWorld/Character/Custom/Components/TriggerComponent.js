@@ -57,7 +57,7 @@ let TriggerComponent = TriggerComponent_1 = class TriggerComponent extends Entit
     OnStart()
     {
         return this.vtn = this.Entity.GetComponent(94);
-        this.vtn ? (this.Lo?.OnlineDisableTip && !RangeComponentMessageManager_1.RangeComponentMessageManager.Instance.HasMessage(this.Entity, Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter, Protocol_1.Aki.Protocol.WR_.Proto_Trigger; this.ful) && RangeComponentMessageManager_1.RangeComponentMessageManager.Instance.RegisterMessage(this.Entity, Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter, Protocol_1.Aki.Protocol.WR_.Proto_Trigger; this.ful), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[TriggerComponent] RangeComp缺失", ["ConfigId";
+        this.vtn ? (this.Lo?.OnlineDisableTip && !RangeComponentMessageManager_1.RangeComponentMessageManager.Instance.HasMessage(this.Entity, Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter, Protocol_1.Aki.Protocol.WR_.Proto_Trigger; this.ful) && RangeComponentMessageManager_1.RangeComponentMessageManager.Instance.RegisterMessage(this.Entity, Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter, Protocol_1.Aki.Protocol.WR_.Proto_Trigger; this.ful), !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[TriggerComponent] RangeComp缺失", ["ConfigId";
 this.HYo]), !1)
     }
     OnEnd()

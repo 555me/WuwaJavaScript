@@ -80,15 +80,15 @@ class TsTaskAddPlayBubble extends TsTaskAbortImmediatelyBase_1.default
                         o = [e];
                         let t = !1;
                         for (const r of this.TsPbDataIds) r === e ? t = !0 : o.push(r);
-                        t ? (s = this.CreateCharacterFlowData(), ControllerHolder_1.ControllerHolder.DynamicFlowController.AddDynamicFlow(s)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 50, "禁止添加非自身参与的多人冒泡", ["PbDataId", e], ["FlowName";
+                        t ? (s = this.CreateCharacterFlowData(), ControllerHolder_1.ControllerHolder.DynamicFlowController.AddDynamicFlow(s)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelAi", 51, "禁止添加非自身参与的多人冒泡", ["PbDataId", e], ["FlowName";
 this.TsFlowListName], ["FlowId";
 this.TsFlowId], ["StateId";
 this.TsStateId])
                     }
-                    else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50, "[TsTaskPlayBubble]无效的ActorComp", ["Type";
+                    else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[TsTaskPlayBubble]无效的ActorComp", ["Type";
 t.GetClass().GetName()])
                 }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 50, "[TsTaskPlayBubble]无效的FlowListName", ["Type";
+            else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 51, "[TsTaskPlayBubble]无效的FlowListName", ["Type";
 t.GetClass().GetName()])
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("BehaviorTree", 6, "错误的Controller类型", ["Type";

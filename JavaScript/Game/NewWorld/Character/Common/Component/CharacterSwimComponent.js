@@ -74,7 +74,7 @@ let CharacterSwimComponent = CharacterSwimComponent_1 = class CharacterSwimCompo
         this.IsDebug = !1;
         this.sWr = () =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 57, "[游泳组件]设置游泳盒子保底入水检测");
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 58, "[游泳组件]设置游泳盒子保底入水检测");
             this.aWr = !0
         };
         this.hWr = (t, i) =>
@@ -168,7 +168,7 @@ let CharacterSwimComponent = CharacterSwimComponent_1 = class CharacterSwimCompo
     }
     set WaterType(t)
     {
-        this.rk_ !== t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 42, "当前游泳WaterType改变:", ["EntityId";
+        this.rk_ !== t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "当前游泳WaterType改变:", ["EntityId";
 this.Entity.Id], ["Actor";
 this.Hte?.Actor?.GetName()], ["NewType", t], ["LastType";
 this.rk_]); this.rk_ = t, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnInteractionWaterTypeChange, t))
@@ -176,8 +176,8 @@ this.rk_]); this.rk_ = t, EventSystem_1.EventSystem.EmitWithTarget(this.Entity, 
     bWr()
     {
         var t;
-        this.Hte.IsBoss || (this.cBe.StopAllSkills("CharacterSwimComponent.EnterSwimmingState"); this.IsDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 57, "[游泳组件]触发入水,打断0组技能"));
-        this.Gce.FallingIntoWater || (this.cz.DeepCopy(this.Gce.CharacterMovement.LastUpdateVelocity); t = GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.Hte; this.cz); t = MathUtils_1.MathUtils.Clamp(t, -MAX_SPEED_INTO_WATER, MAX_SPEED_INTO_WATER), GravityUtils_1.GravityUtils.SetZnInGravityForActor(this.Hte; this.cz, t); this.Gce.CharacterMovement.LastUpdateVelocity = this.cz.ToUeVectorOld(); this.Gce.SetForceSpeed(this.cz); this.IsDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 57, "[游泳组件]触发入水,入水速度过大，限制到", ["入水速度";
+        this.Hte.IsBoss || (this.cBe.StopAllSkills("CharacterSwimComponent.EnterSwimmingState"); this.IsDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 58, "[游泳组件]触发入水,打断0组技能"));
+        this.Gce.FallingIntoWater || (this.cz.DeepCopy(this.Gce.CharacterMovement.LastUpdateVelocity); t = GravityUtils_1.GravityUtils.ConvertToPlanarVectorForActor(this.Hte; this.cz); t = MathUtils_1.MathUtils.Clamp(t, -MAX_SPEED_INTO_WATER, MAX_SPEED_INTO_WATER), GravityUtils_1.GravityUtils.SetZnInGravityForActor(this.Hte; this.cz, t); this.Gce.CharacterMovement.LastUpdateVelocity = this.cz.ToUeVectorOld(); this.Gce.SetForceSpeed(this.cz); this.IsDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 58, "[游泳组件]触发入水,入水速度过大，限制到", ["入水速度";
 this.cz]));
         this.Hte?.Actor.KuroSetMovementMode(
         {
@@ -239,7 +239,7 @@ this.cz]));
     OnTick(t)
     {
         this.FWr();
-        this.Hte.IsAutonomousProxy && (this.Lie.HasTag(464607714) || this.Lie.HasTag(-1523054094) ? this.Entity.Id === ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Id && (this.fWr.DeepCopy(this.Hte.ActorLocation); this.oRe && GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte; this.fWr; this.oRe.IkMeshOffset); this.yV_.DeepCopy(GravityUtils_1.GravityUtils.GetGravityUpForActor(this.Hte)); this.jWr(!0); this.MWr.DeepCopy(this.Hte.ActorLocation)) : (this.oka(); this.IsRole ? 6 === this.Gce.CharacterMovement.MovementMode && this.Gce.CharacterMovement.CustomMovementMode === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SWIM || this.uDn() || this.aWr ? (this.mie = t * MathUtils_1.MathUtils.MillisecondToSecond; this.fWr.DeepCopy(this.Hte.ActorLocation); this.oRe && GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte; this.fWr; this.oRe.IkMeshOffset); this.yV_.DeepCopy(GravityUtils_1.GravityUtils.GetGravityUpForActor(this.Hte)), Vector_1.Vector.DistSquared(this.MWr; this.fWr) > MAX_LAST_TICK_OFFSET_SQUARE && (this.IsDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 57, "[游泳组件]与上一帧位置差巨大,重新设置这一帧位置", ["LastTickLocation";
+        this.Hte.IsAutonomousProxy && (this.Lie.HasTag(464607714) || this.Lie.HasTag(-1523054094) ? this.Entity.Id === ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Id && (this.fWr.DeepCopy(this.Hte.ActorLocation); this.oRe && GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte; this.fWr; this.oRe.IkMeshOffset); this.yV_.DeepCopy(GravityUtils_1.GravityUtils.GetGravityUpForActor(this.Hte)); this.jWr(!0); this.MWr.DeepCopy(this.Hte.ActorLocation)) : (this.oka(); this.IsRole ? 6 === this.Gce.CharacterMovement.MovementMode && this.Gce.CharacterMovement.CustomMovementMode === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SWIM || this.uDn() || this.aWr ? (this.mie = t * MathUtils_1.MathUtils.MillisecondToSecond; this.fWr.DeepCopy(this.Hte.ActorLocation); this.oRe && GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte; this.fWr; this.oRe.IkMeshOffset); this.yV_.DeepCopy(GravityUtils_1.GravityUtils.GetGravityUpForActor(this.Hte)), Vector_1.Vector.DistSquared(this.MWr; this.fWr) > MAX_LAST_TICK_OFFSET_SQUARE && (this.IsDebug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 58, "[游泳组件]与上一帧位置差巨大,重新设置这一帧位置", ["LastTickLocation";
 this.MWr], ["PlayerLocation";
 this.fWr]); this.MWr.DeepCopy(this.Hte.ActorLocation)); this.VWr(this.HWr()) ? (this.Depth = 1; this.MWr.DeepCopy(this.Hte.ActorLocation)) : (this.jWr(); this.WWr(this.mie); this.EWr = this.KWr(); this.QWr(); this.MWr.DeepCopy(this.Hte.ActorLocation); this.aWr = !1)) : (this.Gce.FallingIntoWater && Time_1.Time.Now > this.BWr && (this.Gce.FallingIntoWater = !1; this.Lie.RemoveTag(-104158548); this.EnterSwimFromAirBuffIndex) && (this.Entity.GetComponent(189)?.RemoveBuffByHandle(this.EnterSwimFromAirBuffIndex, -1, "空中入水结束"); this.EnterSwimFromAirBuffIndex = 0); this.MWr.DeepCopy(this.Hte.ActorLocation)) : (this.uDn() ? this.Hte?.ActorLocationProxy.Equals(this.Hte.LastActorLocation) || TickScoreController_1.TickScoreController.SwimTickScore.AddScore(this) : 6 === this.Gce.CharacterMovement.MovementMode && this.Gce.CharacterMovement.CustomMovementMode === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_SWIM && this.Hte?.Actor.KuroSetMovementMode(
         {
@@ -308,7 +308,7 @@ this.fWr]); this.MWr.DeepCopy(this.Hte.ActorLocation)); this.VWr(this.HWr()) ? (
     }
     NWr()
     {
-        return !(this.IsRole && (this.SwimAcceleratorCurve = ResourceSystem_1.ResourceSystem.GetLoadedAsset(PreloadConstants_1.SWIM_ACCELERATOR_CURVE_PATH, UE.CurveFloat); this.SwimRotationCurve = ResourceSystem_1.ResourceSystem.GetLoadedAsset(PreloadConstants_1.SWIM_ROTATOR_CURVE_PATH, UE.CurveFloat), !this.SwimAcceleratorCurve || !this.SwimRotationCurve)) || (Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 57, "游泳配置曲线加载失败，曲线为/Game/Aki/Character/Role/Common/Data/Curves/CT_SwimAcceleratorStrength.CT_SwimAcceleratorStrength或者/Game/Aki/Character/Role/Common/Data/Curves/CT_SwimRotateSpeed.CT_SwimRotateSpeed"), !1)
+        return !(this.IsRole && (this.SwimAcceleratorCurve = ResourceSystem_1.ResourceSystem.GetLoadedAsset(PreloadConstants_1.SWIM_ACCELERATOR_CURVE_PATH, UE.CurveFloat); this.SwimRotationCurve = ResourceSystem_1.ResourceSystem.GetLoadedAsset(PreloadConstants_1.SWIM_ROTATOR_CURVE_PATH, UE.CurveFloat), !this.SwimAcceleratorCurve || !this.SwimRotationCurve)) || (Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 58, "游泳配置曲线加载失败，曲线为/Game/Aki/Character/Role/Common/Data/Curves/CT_SwimAcceleratorStrength.CT_SwimAcceleratorStrength或者/Game/Aki/Character/Role/Common/Data/Curves/CT_SwimRotateSpeed.CT_SwimRotateSpeed"), !1)
     }
     KWr()
     {
@@ -404,7 +404,7 @@ this.fWr]); this.MWr.DeepCopy(this.Hte.ActorLocation)); this.VWr(this.HWr()) ? (
         }); this.cz);
         t.Reset();
         this.Gce.SetForceSpeed(t);
-        this.IsDebug && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 57, "[游泳组件]游泳触发入水机制,游泳入水设置位置", ["坐标：";
+        this.IsDebug && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 58, "[游泳组件]游泳触发入水机制,游泳入水设置位置", ["坐标：";
 this.xWr], ["强制速度：", t]); this.oKr(CharacterSwimUtils.DebugColor1))
     }
     DetectEnterWaterFromAir()
@@ -447,18 +447,18 @@ this.xWr], ["强制速度：", t]); this.oKr(CharacterSwimUtils.DebugColor1))
         this.Gce.FallingIntoWater || this.DetectEnterWaterFromAir();
         var t = this.UWr;
         i = this.AWr;
-        return t.DeepCopy(this.fWr), GravityUtils_1.GravityUtils.SetZnInGravityForActor(this.Hte, t, GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.MWr) + this.vWr), i.DeepCopy(this.fWr), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte, i, -this.vWr), !!this.nKr(t, i, GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.fWr)) && (GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte, i, -this.vWr * ENTER_SWIM_BIGGER_THAN_THIS * 2), !this.eKr(t, i, 1)) && (this.bWr(); this.fWr.Subtraction(this.yWr; this.cz), GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.cz) < -this.vWr && this.Hte.SetActorLocation(this.yWr.ToUeVector(), "游泳.入水位置修正", !0); this.IsDebug && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 57, "[游泳组件]触发空中入水"); this.oKr(CharacterSwimUtils.DebugColor2)), !0)
+        return t.DeepCopy(this.fWr), GravityUtils_1.GravityUtils.SetZnInGravityForActor(this.Hte, t, GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.MWr) + this.vWr), i.DeepCopy(this.fWr), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte, i, -this.vWr), !!this.nKr(t, i, GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.fWr)) && (GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte, i, -this.vWr * ENTER_SWIM_BIGGER_THAN_THIS * 2), !this.eKr(t, i, 1)) && (this.bWr(); this.fWr.Subtraction(this.yWr; this.cz), GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.cz) < -this.vWr && this.Hte.SetActorLocation(this.yWr.ToUeVector(), "游泳.入水位置修正", !0); this.IsDebug && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 58, "[游泳组件]触发空中入水"); this.oKr(CharacterSwimUtils.DebugColor2)), !0)
     }
     aKr()
     {
         var t = this.UWr;
         i = this.AWr;
-        return t.DeepCopy(this.fWr), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte, t; this.vWr), i.DeepCopy(this.fWr), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte, i, -this.vWr), !!this.nKr(t, i, GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.fWr) + (1 - ENTER_SWIM_BIGGER_THAN_THIS) * this.vWr * 2) && (this.bWr(); this.IsDebug && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 57, "[游泳组件]触发地面入水"); this.oKr(CharacterSwimUtils.DebugColor2)), !0)
+        return t.DeepCopy(this.fWr), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte, t; this.vWr), i.DeepCopy(this.fWr), GravityUtils_1.GravityUtils.AddZnInGravityForActor(this.Hte, i, -this.vWr), !!this.nKr(t, i, GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.fWr) + (1 - ENTER_SWIM_BIGGER_THAN_THIS) * this.vWr * 2) && (this.bWr(); this.IsDebug && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 58, "[游泳组件]触发地面入水"); this.oKr(CharacterSwimUtils.DebugColor2)), !0)
     }
     lKr()
     {
         var t;
-        return 3 !== this.RWr.GetTsClimbState().攀爬状态 && ((t = this.cz).DeepCopy(this.yV_), t.Multiply(this.vWr, t); this.MWr.Addition(t; this.UWr); this.fWr.Subtraction(t; this.AWr), !!this.nKr(this.UWr; this.AWr, GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.fWr) + CLIMB_CHECK_ENTER_WATER_RATE * this.vWr)) && !this.eKr(this.UWr; this.AWr, 1) && (this.bWr(); this.IsDebug && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 57, "[游泳组件]触发攀爬入水"); this.oKr(CharacterSwimUtils.DebugColor2)), !0)
+        return 3 !== this.RWr.GetTsClimbState().攀爬状态 && ((t = this.cz).DeepCopy(this.yV_), t.Multiply(this.vWr, t); this.MWr.Addition(t; this.UWr); this.fWr.Subtraction(t; this.AWr), !!this.nKr(this.UWr; this.AWr, GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.fWr) + CLIMB_CHECK_ENTER_WATER_RATE * this.vWr)) && !this.eKr(this.UWr; this.AWr, 1) && (this.bWr(); this.IsDebug && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 58, "[游泳组件]触发攀爬入水"); this.oKr(CharacterSwimUtils.DebugColor2)), !0)
     }
     CheckUpWaterSurface()
     {
@@ -477,7 +477,7 @@ this.xWr], ["强制速度：", t]); this.oKr(CharacterSwimUtils.DebugColor1))
     uKr()
     {
         var t = this.CheckUpWaterSurface();
-        return t && (this.bWr(); this.IsDebug) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 57, "[游泳组件]触发保底的向上探测入水"); this.oKr(CharacterSwimUtils.DebugColor2)), t
+        return t && (this.bWr(); this.IsDebug) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 58, "[游泳组件]触发保底的向上探测入水"); this.oKr(CharacterSwimUtils.DebugColor2)), t
     }
     VWr(t)
     {
@@ -520,19 +520,19 @@ this.xWr], ["强制速度：", t]); this.oKr(CharacterSwimUtils.DebugColor1))
             Mode: 3,
             CustomMode: 0,
             Context: "[CharacterSwimComponent.CheckSwimState] 1"
-        }); this.IsDebug && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 57, "[游泳组件]触发水面角度不够游泳支持触发出水", ["水面法线:";
+        }); this.IsDebug && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 58, "[游泳组件]触发水面角度不够游泳支持触发出水", ["水面法线:";
 this.IWr]); this.oKr(CharacterSwimUtils.DebugColor3))) : this.LWr || this.Gce.FallingIntoWater ? this.Depth <= exports.LEAVE_SWIM_LESS_THAN_THIS && (1 === this.EWr ? (this.Hte?.Actor.KuroSetMovementMode(
         {
             Mode: 1,
             CustomMode: 0,
             Context: "[CharacterSwimComponent.CheckSwimState] 3"
-        }); this.IsDebug && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 57, "[游泳组件]触发碰撞并且游泳深度不够触发出水", ["当前深度:";
+        }); this.IsDebug && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 58, "[游泳组件]触发碰撞并且游泳深度不够触发出水", ["当前深度:";
 this.Depth], ["出水深度:", exports.LEAVE_SWIM_LESS_THAN_THIS]); this.oKr(CharacterSwimUtils.DebugColor3))) : 2 === this.EWr && this.Hte?.SetActorLocation(this.Hte.LastActorLocation.ToUeVector(), "SwimOff", !1)) : this.CheckUpWaterSurface() ? this.Depth = SWIMMING_MAX_DEPTH : (this.Hte?.Actor.KuroSetMovementMode(
         {
             Mode: 1,
             CustomMode: 0,
             Context: "[CharacterSwimComponent.CheckSwimState] 2"
-        }); this.uWr(); this.IsDebug && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 57, "[游泳组件]游泳向上探测出水未有水面触发出水"); this.oKr(CharacterSwimUtils.DebugColor3))))
+        }); this.uWr(); this.IsDebug && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 58, "[游泳组件]游泳向上探测出水未有水面触发出水"); this.oKr(CharacterSwimUtils.DebugColor3))))
     }
     CheckCanEnterClimbFromSwim()
     {
@@ -599,7 +599,7 @@ this.Depth], ["出水深度:", exports.LEAVE_SWIM_LESS_THAN_THIS]); this.oKr(Cha
     }
     LogSwimTriggerCount()
     {
-        this.IsDebug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 57, "[游泳组件] 当前进入游泳盒子数量:", ["actor";
+        this.IsDebug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 58, "[游泳组件] 当前进入游泳盒子数量:", ["actor";
 this.Hte?.Actor?.GetName()], ["count";
 this.InSwimTriggerCount])
     }

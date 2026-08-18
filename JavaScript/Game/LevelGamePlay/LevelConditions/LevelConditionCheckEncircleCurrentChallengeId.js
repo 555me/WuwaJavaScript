@@ -11,7 +11,7 @@ class LevelConditionCheckEncircleCurrentChallengeId extends LevelGeneralBase_1.L
 {
     Check(e, l)
     {
-        return 0 === e.LimitParams.size ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 95, "LevelConditionCheckEncircleCurrentChallengeId配置错误！条件的参数不应该为空", ["inConditionInfo.Id", e.Id]), !1) : !!(e = Number(e.LimitParams.get("ChallengeId"))) && EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().GetCurrentChallengeId() === e
+        return 0 === e.LimitParams.size ? (Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 96, "LevelConditionCheckEncircleCurrentChallengeId配置错误！条件的参数不应该为空", ["inConditionInfo.Id", e.Id]), !1) : !!(e = Number(e.LimitParams.get("ChallengeId"))) && EncirclePlayLevelController_1.EncirclePlayLevelController.GetInstance().GetCurrentChallengeId() === e
     }
 }
 exports.LevelConditionCheckEncircleCurrentChallengeId = LevelConditionCheckEncircleCurrentChallengeId;

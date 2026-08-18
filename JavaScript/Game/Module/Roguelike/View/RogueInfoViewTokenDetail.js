@@ -149,7 +149,7 @@ class RogueInfoViewTokenDetailGrid extends LoopScrollMediumItemGrid_1.LoopScroll
         s = this.RefreshComponent(RogueInfoViewTokenDetailGridBottom, !0, e);
         this.SetComponentVisible(s; 0 === e.OriginalPrice);
         o = this.RefreshComponent(RogueInfoViewShopDiscountTag, !0, e);
-        this.SetComponentVisible(o, e.IsDiscounted()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Roguelike", 34, "肉鸽商店刷新数据 格子", ["isSelected", t], ["gridIndex", i], ["Discount", n], ["isDiscounted", e.IsDiscounted()])
+        this.SetComponentVisible(o, e.IsDiscounted()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Roguelike", 35, "肉鸽商店刷新数据 格子", ["isSelected", t], ["gridIndex", i], ["Discount", n], ["isDiscounted", e.IsDiscounted()])
     }
     OnSelected(e)
     {
@@ -194,7 +194,7 @@ class RogueInfoViewTokenDetail extends UiPanelBase_1.UiPanelBase
     {
         this.DetailItem = new CommonSelectItem_1.CommonSelectItem, await this.DetailItem.CreateThenShowByActorAsync(this.GetItem(2).GetOwner());
         this.LoopScrollView = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(0); this.GetItem(1).GetOwner(); this.Oho);
-        this.HLn && await this.eC0(this.HLn.BuffEntryList)
+        this.HLn && await this.aC0(this.HLn.BuffEntryList)
     }
     OnStart()
     {
@@ -212,7 +212,7 @@ class RogueInfoViewTokenDetail extends UiPanelBase_1.UiPanelBase
     Update(e)
     {
         e.length <= 0 && this.DetailItem?.SetActive(!1);
-        this.LoopScrollView?.ReloadData(this.qg0(e))
+        this.LoopScrollView?.ReloadData(this.jg0(e))
     }
     OnSelected(e, t)
     {
@@ -236,13 +236,13 @@ class RogueInfoViewTokenDetail extends UiPanelBase_1.UiPanelBase
             void 0 === t || void 0 === (e = this.HLn.BuffEntryList.find(e => e.IncId === t.IncId)) ? this.DetailItem.SetActive(!1) : this.DetailItem.Update(e)
         }
     }
-    qg0(e)
+    jg0(e)
     {
         return [...e].sort(this.Iap)
     }
-    async eC0(e)
+    async aC0(e)
     {
-        await this.LoopScrollView.RefreshByDataAsync(this.qg0(e))
+        await this.LoopScrollView.RefreshByDataAsync(this.jg0(e))
     }
 }
 exports.RogueInfoViewTokenDetail = RogueInfoViewTokenDetail;

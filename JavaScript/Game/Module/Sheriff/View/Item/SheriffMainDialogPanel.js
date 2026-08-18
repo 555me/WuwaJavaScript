@@ -20,12 +20,12 @@ class SheriffMainDialogPanel extends UiPanelBase_1.UiPanelBase
         this.TalkList = [];
         this.CurTalkIndex = 0;
         this.LevelSequencePlayer = void 0;
-        this.ET0 = () =>
+        this.tR0 = () =>
         {
             this.CurTalkIndex++;
-            this.UT0()
+            this._R0()
         };
-        this.rX0 = e =>
+        this.HX0 = e =>
         {
             "Close" === e && (this.SetUiActive(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "SheriffMainViewDialogClose"))
         }
@@ -34,12 +34,12 @@ class SheriffMainDialogPanel extends UiPanelBase_1.UiPanelBase
     {
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIButtonComponent], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIButtonComponent], [7, UE.UIButtonComponent], [8, UE.UISprite]];
         this.BtnBindInfo = [[1;
-this.ET0]]
+this.tR0]]
     }
     OnStart()
     {
         this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
-        this.LevelSequencePlayer.BindSequenceCloseEvent(this.rX0);
+        this.LevelSequencePlayer.BindSequenceCloseEvent(this.HX0);
         this.GetItem(2)?.SetUIActive(!1);
         this.GetButton(6)?.RootUIComp.SetUIActive(!1);
         this.GetButton(7)?.RootUIComp.SetUIActive(!1);
@@ -58,10 +58,10 @@ this.ET0]]
             for (const i of ConfigManager_1.ConfigManager.FlowConfig.GetFlowStateActions(e[0], Number(e[1]), Number(e[2])))
                 if ("ShowTalk" === i.Name)
                     for (const t of i.Params.TalkItems) this.TalkList.push(t.TidTalk ?? "");
-            this.UT0()
+            this._R0()
         }
     }
-    UT0()
+    _R0()
     {
         var e;
         this.CurTalkIndex >= this.TalkList.length ? (this.LevelSequencePlayer.IsPlayingSequence("Start") && this.LevelSequencePlayer.StopSequenceByKey("Start"); this.LevelSequencePlayer.PlayLevelSequenceByName("Close"); this.GetButton(1)?.SetSelfInteractive(!1); this.UiBlur.SetEnableUiBlur(!1)) : (e = this.TalkList[this.CurTalkIndex]; this.GetText(4)?.ShowTextNew(e))

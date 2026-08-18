@@ -105,7 +105,7 @@ class NoCircleExhibitionView extends AutoAttachExhibitionView_1.AutoAttachExhibi
             var h = 0 <= this.Items[i].ShowItemIndex && this.Items[i].ShowItemIndex < this.DataLength;
             t < s && h && (e = this.Items[i]; s = t)
         }
-        return void 0 === e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 27, "找不到可附着物体，拿第一个做保底"); e = this.Items[0]), e
+        return void 0 === e && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 28, "找不到可附着物体，拿第一个做保底"); e = this.Items[0]), e
     }
     AttachItem(t)
     {

@@ -22,11 +22,11 @@ class KurotatoCommonPopupPanel extends UiPanelBase_1.UiPanelBase
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem;
         this.F5C = new CostInfoItem;
         this.fqt = new KurotatoCurrencyItem_1.KurotatoCurrencyItem;
-        this.DM0 = new KurotatoAttributePanel_1.KurotatoAttributePanel;
+        this.FM0 = new KurotatoAttributePanel_1.KurotatoAttributePanel;
         this.CEf = void 0;
-        this.fR0 = () =>
+        this.QR0 = () =>
         {
-            this.DM0.RefreshAttributeList()
+            this.FM0.RefreshAttributeList()
         };
         this.I5t = () =>
         {
@@ -43,21 +43,21 @@ this.I5t]]
     {
         await Promise.all([this.e7a();
 this.N5C();
-this.xM0()])
+this.NM0()])
     }
     OnStart()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnItemUpdate; this.fR0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnWeaponUpdate; this.fR0);
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnItemUpdate; this.QR0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnWeaponUpdate; this.QR0);
         this.lqe.SetCloseBtnActive(!1);
         this.SetCloseBtnVisible(!0)
     }
     OnBeforeDestroy()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnItemUpdate; this.fR0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnWeaponUpdate; this.fR0)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnItemUpdate; this.QR0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.KurotatoOnWeaponUpdate; this.QR0)
     }
     async e7a()
     {
-        await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), await this.i_0()
+        await this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner()), await this.l_0()
     }
     async N5C()
     {
@@ -67,11 +67,11 @@ this.xM0()])
             UiManager_1.UiManager.OpenView("KurotatoTabMainView")
         })
     }
-    async xM0()
+    async NM0()
     {
-        await this.DM0.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())
+        await this.FM0.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())
     }
-    async i_0()
+    async l_0()
     {
         var t = this.lqe.GetCostContent();
         e = ModelManager_1.ModelManager.KurotatoModel.GetRogueCurrencyItemId();
@@ -100,15 +100,15 @@ this.xM0()])
     }
     ShowAttrPreview(t)
     {
-        this.DM0.ShowPreview(t)
+        this.FM0.ShowPreview(t)
     }
     ClearAttrPreview()
     {
-        this.DM0.ClearPreview()
+        this.FM0.ClearPreview()
     }
     HideAttrChangeFx()
     {
-        this.DM0.HideAllChangeFx()
+        this.FM0.HideAllChangeFx()
     }
 }
 exports.KurotatoCommonPopupPanel = KurotatoCommonPopupPanel;

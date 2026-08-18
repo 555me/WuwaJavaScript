@@ -128,13 +128,13 @@ class MobileHotPatchProcedure extends BaseHotPatchProcedure_1.BaseHotPatchProced
         t.s_step_id = "hotpatch_mobile_procedure_evaluate", HotPatchLogReport_1.HotPatchLogReport.Report(t);
         const n = new Map;
         let r = new Array;
-        for (const b of e)
+        for (const v of e)
         {
-            var a = b.GetViewInfoList();
+            var a = v.GetViewInfoList();
             if (a)
             {
                 for (var [h, c] of a) n.set(h, c);
-                a = b.GetRequestList();
+                a = v.GetRequestList();
                 r = r.concat(a)
             }
         }
@@ -164,6 +164,7 @@ class MobileHotPatchProcedure extends BaseHotPatchProcedure_1.BaseHotPatchProced
         let L = !1;
         w = !1;
         g = 0;
+        P = !1;
         if (this.tyr = t =>
             {
                 LauncherLog_1.LauncherLog.Info("原始等待(promise2)被调用！")
@@ -172,7 +173,8 @@ class MobileHotPatchProcedure extends BaseHotPatchProcedure_1.BaseHotPatchProced
                 this.YSr = new UrlPrefixDownload_1.UrlPrefixDownload;
                 var t = await this.YSr.StartEvaluatePrefix(r, !0, d);
                 return L = t.Complete;
-                g = t.FileIndex, LauncherLog_1.LauncherLog.Info("评估结束", ["completeEvaluate", L], ["startIndex", g], ["fileCount", r.length]), g >= r.length ?
+                g = t.FileIndex;
+                P = t.Skipped ?? !1, LauncherLog_1.LauncherLog.Info("评估结束", ["completeEvaluate", L], ["startIndex", g], ["fileCount", r.length]), g >= r.length ?
                 {
                     Success: w = !0,
                     DownloadState: DownloadDefine_1.EDownloadState.Success,
@@ -186,16 +188,16 @@ class MobileHotPatchProcedure extends BaseHotPatchProcedure_1.BaseHotPatchProced
             }, async (t = "") => (this.YSr = void 0; this.ViewMgr.ShowDialog(!0, "HotFixTipsTitle", "EvaluateDownloadResourcePatchFailed", "HotFixQuit", "HotFixRetry", void 0, t))); this.YSr = void 0, !o) return this.NetworkListener.NetworkChangeDelegate.Remove(this.iyr), !1;
         t = new HotPatchLogReport_1.HotPatchLog;
         if (t.s_step_id = "hotpatch_mobile_procedure_evaluate_complete", HotPatchLogReport_1.HotPatchLogReport.Report(t), w) return this.NetworkListener.NetworkChangeDelegate.Remove(this.iyr), HotPatchLogReport_1.HotPatchLogReport.Report(i), !0;
-        var P;
+        var H;
         e = new HotPatchLogReport_1.HotPatchLog;
         e.s_step_id = "hotpatch_mobile_procedure_bg_download", HotPatchLogReport_1.HotPatchLogReport.Report(e);
-        const H = UE.NewArray(UE.BuiltinString);
-        for (const v of UrlPrefixDownload_1.UrlPrefixSelector.GetAllPrefixList(!0)) H.Add(v);
-        const f = UE.NewArray(UE.KuroRequestDownloadInfo);
-        let R = 0;
-        for (const x of r) ++R <= g ? this.XSr += x.Size : ((P = new UE.KuroRequestDownloadInfo).FileName = x.FileName; P.HashString = x.HashString; P.SavePath = x.SavePath; P.Size = x.Size; P.Url = x.Url, f.Add(P));
+        const f = UE.NewArray(UE.BuiltinString);
+        for (const x of UrlPrefixDownload_1.UrlPrefixSelector.GetAllPrefixList(!P)) f.Add(x);
+        const R = UE.NewArray(UE.KuroRequestDownloadInfo);
+        let D = 0;
+        for (const m of r) ++D <= g ? this.XSr += m.Size : ((H = new UE.KuroRequestDownloadInfo).FileName = m.FileName; H.HashString = m.HashString; H.SavePath = m.SavePath; H.Size = m.Size; H.Url = m.Url, R.Add(H));
         this.JSr = void 0;
-        const D = (t, e) =>
+        const b = (t, e) =>
         {
             var o;
             i = r[t]?.FileName;
@@ -211,7 +213,7 @@ class MobileHotPatchProcedure extends BaseHotPatchProcedure_1.BaseHotPatchProced
         o = await this.ryr(async t =>
         {
             this.JSr = t ? this.JSr : new UE.KuroBgPrefixDownload;
-            var [t, e] = await this.nyr(this.JSr, H, f, D, t);
+            var [t, e] = await this.nyr(this.JSr, f, R, b, t);
             return LauncherLog_1.LauncherLog.Info("后台下载结束", ["state", DownloadDefine_1.EDownloadState[t]], ["httpCode", e]),
             {
                 Success: 7 === t,

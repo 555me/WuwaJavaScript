@@ -50,7 +50,7 @@ let RoleTagComponent = class RoleTagComponent extends BaseTagComponent_1.BaseTag
                     for (const C of this.TagContainer.GetAllExactTags()) a.set(C, -this.TagContainer.GetRawTagCount(5, C));
                 for ([n, r] of a.entries()) this.TagContainer.UpdateExactTag(5, n, r)
             }
-            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 19, "RoleTagComponent初始化时找不到对应的PlayerTag组件", ["PlayerId", e?.GetPlayerId()], ["Entity";
+            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 20, "RoleTagComponent初始化时找不到对应的PlayerTag组件", ["PlayerId", e?.GetPlayerId()], ["Entity";
 this.Entity.Id])
         }
     }
@@ -72,7 +72,7 @@ this.Entity.Id])
                 case -1207177910:
                 case -1388400236:
                     var r;
-                    (0 < o && t <= 0 || o <= 0 && 0 < t) && ((r = Protocol_1.Aki.Protocol.Ke_.create()).m5n = e; r.iSs = o, CombatMessage_1.CombatNet.Send(17516; this.Entity, r, void 0))
+                    (0 < o && t <= 0 || o <= 0 && 0 < t) && ((r = Protocol_1.Aki.Protocol.Ke_.create()).m5n = e; r.iSs = o, CombatMessage_1.CombatNet.Send(28115; this.Entity, r, void 0))
             }
             super.OnAnyTagChanged(e, o, t, n);
             n = this.Entity.GetComponent(0)?.GetPlayerId();

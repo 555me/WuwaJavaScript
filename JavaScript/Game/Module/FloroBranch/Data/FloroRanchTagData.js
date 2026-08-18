@@ -13,15 +13,15 @@ class FloroRanchTagData
     {
         this.d6o = 0;
         this.TRu = void 0;
-        this.lp0 = void 0
+        this.fp0 = void 0
     }
     SetTagId(t)
     {
-        t !== this.d6o && (this.d6o = t; this.TRu = ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchTagConfig(this.d6o); this.lp0 = void 0)
+        t !== this.d6o && (this.d6o = t; this.TRu = ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchTagConfig(this.d6o); this.fp0 = void 0)
     }
     SetDynamicParams(t, i, e)
     {
-        this.lp0 = {
+        this.fp0 = {
             N: t,
             M: i,
             P: e
@@ -38,7 +38,7 @@ class FloroRanchTagData
         if (!t) return "";
         let i = StringUtils_1.StringUtils.Format(t, ...this.TRu.NameParam);
         const e = this.TRu;
-        r = this.lp0;
+        r = this.fp0;
         return i = i.replace(/\{[NnMmPp]\}/g; t =>
         {
             t = t[1].toUpperCase();

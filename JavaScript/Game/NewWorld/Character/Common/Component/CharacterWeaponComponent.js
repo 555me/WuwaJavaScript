@@ -74,12 +74,12 @@ class WeaponEquipInfo
     }
     SetData(t)
     {
-        if (!t.zys && !t.fTs) return Log_1.Log.CheckError() && Log_1.Log.Error("Character", 57, "[武器组件]获取武器配置失败 pb", ["weaponId", t.zys ?? void 0], ["WeaponBreachLevel", t.fTs ?? void 0]), !1;
+        if (!t.zys && !t.fTs) return Log_1.Log.CheckError() && Log_1.Log.Error("Character", 58, "[武器组件]获取武器配置失败 pb", ["weaponId", t.zys ?? void 0], ["WeaponBreachLevel", t.fTs ?? void 0]), !1;
         if (this.WeaponId !== t.zys)
         {
             this.WeaponId = t.zys;
             var i = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponConfigByItemId(this.WeaponId);
-            if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("Character", 57, "[武器组件]获取武器配置失败", ["weaponId";
+            if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("Character", 58, "[武器组件]获取武器配置失败", ["weaponId";
 this.WeaponId]), !1;
             this.WeaponConfig = i
         }
@@ -212,6 +212,7 @@ this.SoarWing?.SkeletalMesh?.GetName()], ["NewClass", t?.GetName()])
             this.AQr()
         };
         this.rc_ = new Set;
+        this.ccy = new Set;
         this.mfu = void 0;
         this.$gl = () =>
         {
@@ -362,8 +363,8 @@ this.ActorComp.Actor.GetName()])
         var t = this.Entity.GetComponent(0).GetModelConfig();
         i = t.NormalSockets;
         e = t.BattleSockets;
-        i.Num() !== e.Num() && Log_1.Log.CheckError() && Log_1.Log.Error("Character", 57, "角色设置武器失败,两种类型槽位数量不统一", ["Id";
-this.ActorComp.Actor.GetName()], ["ModelId", t.ID]), (i.Num() > this.QKr.CharacterWeapons.length || e.Num() > this.QKr.CharacterWeapons.length) && (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 57, "角色设置武器失败,角色蓝图武器组件少于武器数量配置", ["Id";
+        i.Num() !== e.Num() && Log_1.Log.CheckError() && Log_1.Log.Error("Character", 58, "角色设置武器失败,两种类型槽位数量不统一", ["Id";
+this.ActorComp.Actor.GetName()], ["ModelId", t.ID]), (i.Num() > this.QKr.CharacterWeapons.length || e.Num() > this.QKr.CharacterWeapons.length) && (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 58, "角色设置武器失败,角色蓝图武器组件少于武器数量配置", ["Id";
 this.ActorComp.Actor.GetName()], ["ModelId", t.ID]); this.QKr.ChangeCharacterWeapons(i.Num()));
         let s = 0;
         for (const h of this.QKr.CharacterWeapons) h.NormalSocket = FNameUtil_1.FNameUtil.GetDynamicFName(i.Get(s));
@@ -384,7 +385,7 @@ this.ActorComp.Actor.GetName()], ["ModelId", t.ID]); this.QKr.ChangeCharacterWea
     wQr(t)
     {
         var i;
-        this.Xjt && (this.Paragliding || ((i = this.ActorComp.Actor.AddComponentByClass(UE.SkeletalMeshComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1, CharacterNameDefines_1.CharacterNameDefines.PARAGLIDING_MESH_COMP_NAME)).K2_AttachToComponent(this.ActorComp.Actor.Mesh, CharacterNameDefines_1.CharacterNameDefines.GLIDEING_SOCKETNAME, 0, 0, 0, !0); this.Paragliding = i; this.ActorComp.Actor.CharRenderingComponent.AddComponentByCase(7; this.Paragliding)); this.SetNewParagliding(t); this.Paragliding.D_K2_SetRelativeLocation(Vector_1.Vector.ZeroVectorProxy.ToUeVector(), !1, void 0, !1); this.Paragliding.K2_SetRelativeRotation(glideRelativeRotator, !1, void 0, !1); this.Paragliding.D_SetWorldScale3D(Vector_1.Vector.OneVectorProxy.ToUeVector()); this.HQr(!0), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Weapon", 57, "加载滑翔伞", ["location";
+        this.Xjt && (this.Paragliding || ((i = this.ActorComp.Actor.AddComponentByClass(UE.SkeletalMeshComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1, CharacterNameDefines_1.CharacterNameDefines.PARAGLIDING_MESH_COMP_NAME)).K2_AttachToComponent(this.ActorComp.Actor.Mesh, CharacterNameDefines_1.CharacterNameDefines.GLIDEING_SOCKETNAME, 0, 0, 0, !0); this.Paragliding = i; this.ActorComp.Actor.CharRenderingComponent.AddComponentByCase(7; this.Paragliding)); this.SetNewParagliding(t); this.Paragliding.D_K2_SetRelativeLocation(Vector_1.Vector.ZeroVectorProxy.ToUeVector(), !1, void 0, !1); this.Paragliding.K2_SetRelativeRotation(glideRelativeRotator, !1, void 0, !1); this.Paragliding.D_SetWorldScale3D(Vector_1.Vector.OneVectorProxy.ToUeVector()); this.HQr(!0), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Weapon", 58, "加载滑翔伞", ["location";
 this.Paragliding?.D_K2_GetComponentLocation()?.ToString()], ["characterLocation";
 this.ActorComp?.ActorLocation?.ToString()], ["modelConfigId", t])
     }
@@ -419,9 +420,9 @@ e.GetScale3D()]);
     {
         var i, e;
         this.ParaglidingIsOpen = t, GameSettingsDeviceRender_1.GameSettingsDeviceRender.ApplyKuroFITranslucentEnhance(t);
-        this.Paragliding && ((i = this.Paragliding.GetAnimInstance()) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Weapon", 57, "打开滑翔伞", ["bOpen", t], ["location";
+        this.Paragliding && ((i = this.Paragliding.GetAnimInstance()) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Weapon", 58, "打开滑翔伞", ["bOpen", t], ["location";
 this.Paragliding?.D_K2_GetComponentLocation()?.ToString()], ["characterLocation";
-this.ActorComp?.ActorLocation?.ToString()]), t && (e = this.y5r?.GetAkComponent()) && AudioSystem_1.AudioSystem.PostEvent("play_role_com_paragliding_open", e); i.SetOpenParagliding(t), i.SyncAnimStates(void 0); this.HQr(!t), t || UE.KuroAnimLibrary.EndAnimNotifyStates(i)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Weapon", 57, "打开滑翔伞: 异步未加载完成返回"))
+this.ActorComp?.ActorLocation?.ToString()]), t && (e = this.y5r?.GetAkComponent()) && AudioSystem_1.AudioSystem.PostEvent("play_role_com_paragliding_open", e); i.SetOpenParagliding(t), i.SyncAnimStates(void 0); this.HQr(!t), t || UE.KuroAnimLibrary.EndAnimNotifyStates(i)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Weapon", 58, "打开滑翔伞: 异步未加载完成返回"))
     }
     SetNewParagliding(t)
     {
@@ -465,10 +466,10 @@ this.ActorComp?.ActorLocation?.ToString()]), t && (e = this.y5r?.GetAkComponent(
                 });
                 this.$Wf = !!e && 0 < e.HideParaglider, ResourceSystem_1.ResourceSystem.LoadAsync(t.网格体.ToAssetPathName(), UE.SkeletalMesh; t =>
                 {
-                    t ? (this.Hulu.SetSkeletalMesh(t); this.ActorComp.Actor.CharRenderingComponent.AddComponentByCase(6; this.Hulu); this.SetHuluHidden(!1, !0, !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 57, "该葫芦Id没有配置网格体", ["Id", i])
+                    t ? (this.Hulu.SetSkeletalMesh(t); this.ActorComp.Actor.CharRenderingComponent.AddComponentByCase(6; this.Hulu); this.SetHuluHidden(!1, !0, !0)) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 58, "该葫芦Id没有配置网格体", ["Id", i])
                 })
             }
-            else t = this.Entity.GetComponent(0), Log_1.Log.CheckError() && Log_1.Log.Error("Character", 57, "该葫芦Id没有配置Config", ["Id", i], ["roleId", t?.GetRoleId()])
+            else t = this.Entity.GetComponent(0), Log_1.Log.CheckError() && Log_1.Log.Error("Character", 58, "该葫芦Id没有配置Config", ["Id", i], ["roleId", t?.GetRoleId()])
         }
     }
     MQr(e)
@@ -528,7 +529,7 @@ this.ActorComp?.ActorLocation?.ToString()]), t && (e = this.y5r?.GetAkComponent(
     ChangeWeaponByWeaponByConfigId(t)
     {
         var i = ModelManager_1.ModelManager.AiWeaponModel.GetWeaponConfigByConfigId(t; this.Entity);
-        i ? this.ChangeWeaponByWeaponSocketItem(i) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 57, "Ai改变武器失败,原因Config配置错误", ["Id";
+        i ? this.ChangeWeaponByWeaponSocketItem(i) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 58, "Ai改变武器失败,原因Config配置错误", ["Id";
 this.ActorComp.Actor.GetName()], ["Char";
 this.ActorComp.Actor.GetName()], ["Item config id", t])
     }
@@ -564,7 +565,7 @@ this.ActorComp.Actor.GetName()], ["Item config id", t])
         this.WeaponOutInternal(0, "ChangeWeaponByWeaponSocketItem");
         this.eQr = void 0;
         this.tQr = void 0;
-        this.tQr && Log_1.Log.CheckError() && Log_1.Log.Error("Character", 57, "Ai改变武器失败,Config没有被清理", ["Id";
+        this.tQr && Log_1.Log.CheckError() && Log_1.Log.Error("Character", 58, "Ai改变武器失败,Config没有被清理", ["Id";
 this.tQr])
     }
     EquipWeaponForRole()
@@ -574,26 +575,38 @@ this.tQr])
     }
     EquipWeaponForRoleByWeaponComponent(t)
     {
-        var i;
-        return this.WeaponEquipInfo.SetData(t) ? !!(i = this.WeaponEquipInfo.WeaponConfig) && (this.Jsh = noHideEffectWeaponIds.has(t.zys); this.gQr = 0 < i.HiddenTime; this.CQr = i.HiddenTime; this.C_l(this.g_l())) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 6, "[武器组件]获取武器配置失败 pb", ["Character";
+        if (!this.WeaponEquipInfo.SetData(t)) return Log_1.Log.CheckError() && Log_1.Log.Error("Character", 6, "[武器组件]获取武器配置失败 pb", ["Character";
 this.ActorComp?.Actor.GetName()], ["ConfigId";
-this.ActorComp?.CreatureData.GetRoleId()], ["weaponId", t.zys ?? void 0], ["WeaponBreachLevel", t.fTs ?? void 0]), !1)
+this.ActorComp?.CreatureData.GetRoleId()], ["weaponId", t.zys ?? void 0], ["WeaponBreachLevel", t.fTs ?? void 0]), !1;
+        var i = this.WeaponEquipInfo.WeaponConfig;
+        if (!i) return !1;
+        this.Jsh = noHideEffectWeaponIds.has(t.zys);
+        this.gQr = 0 < i.HiddenTime;
+        this.CQr = i.HiddenTime;
+        t = this.g_l();
+        return this.C_l(t.Models, t.BuffIds)
     }
     g_l()
     {
         let t = [];
-        var i = this.ActorComp.CreatureData.GetWeaponSkinId();
-        return t = (0 < i ? ConfigManager_1.ConfigManager.SkinConfig.GetWeaponSkinConfig(i) : this.WeaponEquipInfo.WeaponConfig).Models, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 4, "初始化武器皮肤", ["weaponSkinId", i], ["modelIds", t]), t
+        i = [];
+        var e;
+        s = this.ActorComp.CreatureData.GetWeaponSkinId();
+        return 0 < s ? (e = ConfigManager_1.ConfigManager.SkinConfig.GetWeaponSkinConfig(s); t = e.Models; i = e.Effect ?? []) : t = this.WeaponEquipInfo.WeaponConfig.Models, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 4, "初始化武器皮肤", ["weaponSkinId", s], ["modelIds", t], ["buffIds", i]),
+        {
+            Models: t,
+            BuffIds: i
+        }
     }
-    C_l(r)
+    C_l(r; t = [])
     {
-        if (r.length !== this.QKr.CharacterWeapons.length) return Log_1.Log.CheckError() && Log_1.Log.Error("Character", 57, "角色配置武器失败 蓝图武器component数量与配置数量不配置", ["Id";
+        if (r.length !== this.QKr.CharacterWeapons.length) return Log_1.Log.CheckError() && Log_1.Log.Error("Character", 58, "角色配置武器失败 蓝图武器component数量与配置数量不配置", ["Id";
 this.tQr], ["ModelIds", r]), !1;
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 4, "开始设置武器模型", ["modelIds", r]);
         let n = 1;
         for (let t = 0; t < this.iQr;
             ++t) this.ActorComp.Actor.CharRenderingComponent.RemoveComponentByCase(n), n += 1;
-        let t = 0;
+        let i = 0;
         this.Jsh = !1, 0 < this.rc_.size && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 4, "设置武器模型过期，丢弃此次"); this.rc_.forEach(t =>
         {
             ResourceSystem_1.ResourceSystem.CancelAsyncLoad(t)
@@ -601,13 +614,13 @@ this.tQr], ["ModelIds", r]), !1;
         for (const _ of r)
         {
             this.Jsh = this.Jsh || noHideEffectWeaponIds.has(_);
-            const f = this.QKr.CharacterWeapons[t].Mesh;
+            const f = this.QKr.CharacterWeapons[i].Mesh;
             if (f instanceof UE.SkeletalMeshComponent)
             {
-                const n = 1 + t;
+                const n = 1 + i;
                 c = ModelUtil_1.ModelUtil.GetModelConfig(_);
-                var i;
-                c && (i = ResourceSystem_1.ResourceSystem.LoadAsync(c.网格体.ToAssetPathName(), UE.SkeletalMesh; t =>
+                var e;
+                c && (e = ResourceSystem_1.ResourceSystem.LoadAsync(c.网格体.ToAssetPathName(), UE.SkeletalMesh; t =>
                 {
                     if (t)
                     {
@@ -633,16 +646,35 @@ this.tQr], ["ModelIds", r]), !1;
                             a = ControllerHolder_1.ControllerHolder.WeaponController;
                             Promise.all([a.LoadCharacterRenderingFunctionLibraryAsync(), a.LoadWeaponLevelMaterialDataAsync(h)]).then(([, t]) =>
                             {
-                                t && f.SkeletalMesh === o && (a.ApplyWeaponLevelMaterial(f, t; this.WeaponEquipInfo.WeaponBreachLevel), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Character", 25, "设置武器换色", ["materialData", h], ["level";
+                                t && f.SkeletalMesh === o && (a.ApplyWeaponLevelMaterial(f, t; this.WeaponEquipInfo.WeaponBreachLevel), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Character", 26, "设置武器换色", ["materialData", h], ["level";
 this.WeaponEquipInfo.WeaponBreachLevel])
                             })
                         }
                         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 4, "设置武器模型完成", ["modelId", _], ["weaponCount", r.length]), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.CharacterWeaponLoaded; f.GetName())
                     }
-                }); this.rc_.add(i), ++t)
+                }); this.rc_.add(e), ++i)
             }
         }
-        return this.iQr = t, 0 < this.ActorComp.CreatureData.GetWeaponSkinId() ? this.Lie?.AddTag(skinTag) : this.Lie?.RemoveTag(skinTag), !0
+        return this.iQr = i, 0 < this.ActorComp.CreatureData.GetWeaponSkinId() ? this.Lie?.AddTag(skinTag) : this.Lie?.RemoveTag(skinTag);
+        this.Ccy(t), !0
+    }
+    Ccy(t)
+    {
+        if (this.Xjt)
+        {
+            var i = this.Entity.GetComponent(227);
+            if (i)
+            {
+                var e = new Set(t);
+                for (const s of this.ccy) e.has(s) || (i.RemoveBuff(s, -1, "武器皮肤buff移除", -1n); this.ccy.delete(s));
+                for (const h of e) this.ccy.has(h) || (i.AddBuff(h,
+                {
+                    InstigatorId: i.CreatureDataId,
+                    PreMessageId: -1n,
+                    Reason: "武器皮肤buff添加"
+                }); this.ccy.add(h))
+            }
+        }
     }
     OnEquipWeaponForRoleNotify(t)
     {
@@ -650,9 +682,10 @@ this.WeaponEquipInfo.WeaponBreachLevel])
     }
     OnEntityEquipSkinChangeNotify(t)
     {
-        var t = t.lI_.yI_;
+        var i;
+        t = t.lI_.yI_;
         this.ActorComp.CreatureData.SetWeaponSkinId(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 4, "服务器下发武器皮肤", ["weaponSkinId", t]);
-        0 === t ? this.C_l(this.WeaponEquipInfo.WeaponConfig.Models) : (t = ConfigManager_1.ConfigManager.SkinConfig.GetWeaponSkinConfig(t).Models; this.C_l(t)), ConcomitantWeaponHelper_1.ConcomitantWeaponHelper.SyncWeaponToConcomitants(this.Entity)
+        0 === t ? this.C_l(this.WeaponEquipInfo.WeaponConfig.Models) : (i = (t = ConfigManager_1.ConfigManager.SkinConfig.GetWeaponSkinConfig(t)).Models; this.C_l(i, t.Effect ?? [])), ConcomitantWeaponHelper_1.ConcomitantWeaponHelper.SyncWeaponToConcomitants(this.Entity)
     }
     CheckAndHangWeapons(t)
     {
@@ -812,7 +845,7 @@ this.ActorComp.Actor.GetName()]), !1;
     WQr(t)
     {
         t = t?.TagId;
-        this.Lie || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 57, "怪物添加Tag 的TagComponent组件为初始化完成，请检查MonsterEntity的组件start顺序"), t && !this.Lie.HasTag(t) && this.Lie.AddTag(t)
+        this.Lie || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 58, "怪物添加Tag 的TagComponent组件为初始化完成，请检查MonsterEntity的组件start顺序"), t && !this.Lie.HasTag(t) && this.Lie.AddTag(t)
     }
     KQr(t)
     {

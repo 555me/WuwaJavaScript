@@ -82,7 +82,7 @@ class LocalStorage
         if (!this.IC) return Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 16, "GetGlobal LocalStorage未初始化", ["key", e]), !1;
         var t = LocalStorage.gde(e);
         if (!t) return !1;
-        if (null == a) return Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30, "value值非法", ["keyName", t], ["value", a]), !1;
+        if (null == a) return Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 31, "value值非法", ["keyName", t], ["value", a]), !1;
         a = LocalStorage.O8(a);
         if (!a) return !1;
         if (USE_CACHE)
@@ -111,7 +111,7 @@ class LocalStorage
     {
         var t = LocalStorage.O4l(e);
         if (!t) return !1;
-        if (null == a) return Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30, "value值非法", ["keyName", t], ["value", a]), !1;
+        if (null == a) return Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 31, "value值非法", ["keyName", t], ["value", a]), !1;
         a = LocalStorage.O8(a);
         if (!a) return !1;
         if (USE_CACHE)
@@ -140,7 +140,7 @@ class LocalStorage
     {
         var t = LocalStorage.Ede(e);
         if (!t) return !1;
-        if (null == a) return Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30, "value值非法", ["keyName", t], ["value", a]), !1;
+        if (null == a) return Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 31, "value值非法", ["keyName", t], ["value", a]), !1;
         a = LocalStorage.O8(a);
         if (!a) return !1;
         if (USE_CACHE)
@@ -162,7 +162,7 @@ class LocalStorage
         t = UE.KuroSqliteLibrary.OpenCreateDB(a, USE_THREAD);
         if (!t)
         {
-            Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30, "打开DB失败！", ["dbFilePath", a]);
+            Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 31, "打开DB失败！", ["dbFilePath", a]);
             for (let e = 2; e <= DBNUM; e++)
             {
                 var r = UE.KuroLauncherLibrary.GameSavedDir();
@@ -172,7 +172,7 @@ class LocalStorage
                     break
                 }
             }
-            if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30, "创建10次DB都失败！", ["dbFilePath", a]);
+            if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 31, "创建10次DB都失败！", ["dbFilePath", a]);
             this.yde.Stop(), !1
         }
         UE.KuroSqliteLibrary.Execute(a, getJournalMode(USE_JOURNAL_MODE));
@@ -201,7 +201,7 @@ class LocalStorage
         this.Tde.Start();
         var e = LocalStorage.Sde;
         a = `create table if not exists ${TABLENAME}(key text primary key not null , value text not null)`;
-        e = (UE.KuroSqliteLibrary.Execute(e, a) || Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30, "创建DbTable失败！", ["command", a]), LocalStorage.F4l);
+        e = (UE.KuroSqliteLibrary.Execute(e, a) || Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 31, "创建DbTable失败！", ["command", a]), LocalStorage.F4l);
         return (e = UE.KuroSqliteLibrary.Execute(e, a)) || Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 2, "创建DeviceDbTable失败！", ["command", a]);
         this.Tde.Stop(), e
     }
@@ -244,41 +244,41 @@ class LocalStorage
     }
     static gde(e)
     {
-        if (null == e) Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30, "key值非法", ["key", e]);
+        if (null == e) Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 31, "key值非法", ["key", e]);
         else
         {
             var a = LocalStorageDefine_1.ELocalStorageGlobalKey[e];
             if (a) return a;
-            Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30, "keyName值非法", ["key", e])
+            Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 31, "keyName值非法", ["key", e])
         }
     }
     static O4l(e)
     {
-        if (null == e) Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30, "key值非法", ["key", e]);
+        if (null == e) Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 31, "key值非法", ["key", e]);
         else
         {
             var a = LocalStorageDefine_1.ELocalStorageDeviceKey[e];
             if (a) return a;
-            Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30, "keyName值非法", ["key", e])
+            Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 31, "keyName值非法", ["key", e])
         }
     }
     static Ede(e)
     {
-        if (null == e) Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30, "key值非法", ["key", e]);
+        if (null == e) Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 31, "key值非法", ["key", e]);
         else
         {
             var a = LocalStorageDefine_1.ELocalStoragePlayerKey[e];
             if (a)
             {
                 if (LocalStorage.j8) return a + "_" + LocalStorage.j8;
-                Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30, "尚未获取到playerId，无法操作Player相关的存储值！", ["keyName", a])
+                Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 31, "尚未获取到playerId，无法操作Player相关的存储值！", ["keyName", a])
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30, "keyName值非法！", ["key", e], ["keyName", a])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 31, "keyName值非法！", ["key", e], ["keyName", a])
         }
     }
     static ugl(e, a, t)
     {
-        LocalStorage.cgl.has(e) || Info_1.Info.IsBuildShipping || (t?.length ?? 0) >= CHECK_COMPLEX_THRESHOLD && Log_1.Log.CheckWarn() && Log_1.Log.Warn("LocalStorage", 63, "[存储对象复杂度检查]->存储对象疑似属性过多,请考虑拆分对象", ["storageKey", e], ["keyName", a], ["encodedValue", t])
+        LocalStorage.cgl.has(e) || Info_1.Info.IsBuildShipping || (t?.length ?? 0) >= CHECK_COMPLEX_THRESHOLD && Log_1.Log.CheckWarn() && Log_1.Log.Warn("LocalStorage", 64, "[存储对象复杂度检查]->存储对象疑似属性过多,请考虑拆分对象", ["storageKey", e], ["keyName", a], ["encodedValue", t])
     }
     static O8(a)
     {
@@ -288,7 +288,7 @@ class LocalStorage
         }
         catch (e)
         {
-            e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("LocalStorage", 30, "序列化异常", e, ["value", a], ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30, "序列化异常", ["value", a], ["error", e])
+            e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("LocalStorage", 31, "序列化异常", e, ["value", a], ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 31, "序列化异常", ["value", a], ["error", e])
         }
     }
     static pde(a)
@@ -299,7 +299,7 @@ class LocalStorage
         }
         catch (e)
         {
-            e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("LocalStorage", 30, "反序列化异常", e, ["text", a], ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 30, "反序列化异常", ["text", a], ["error", e])
+            e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("LocalStorage", 31, "反序列化异常", e, ["text", a], ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("LocalStorage", 31, "反序列化异常", ["text", a], ["error", e])
         }
     }
 }(exports.LocalStorage = LocalStorage).Sde = void 0;

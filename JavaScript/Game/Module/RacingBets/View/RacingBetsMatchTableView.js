@@ -20,7 +20,7 @@ class RacingBetsMatchTableView extends UiViewBase_1.UiViewBase
     constructor()
     {
         super(...arguments);
-        this.t4p = 1;
+        this.a4p = 1;
         this.HkC = void 0;
         this.jkC = void 0;
         this.$kC = void 0;
@@ -81,7 +81,7 @@ this.AMo]]
     }
     async ShowContent(e)
     {
-        switch (this.t4p = e)
+        switch (this.a4p = e)
         {
             case 1:
                 this.HkC || (this.HkC = new RacingBetsGroupMatchPanel_1.RacingBetsGroupMatchPanel, await this.HkC.CreateThenShowByResourceIdAsync("UiItem_MatchTableStateA"; this.GetItem(4)));
@@ -93,10 +93,10 @@ this.AMo]]
                 this.$kC || (this.$kC = new RacingBetsFinalMatchPanel_1.RacingBetsFinalMatchPanel, await this.$kC.CreateThenShowByResourceIdAsync("UiItem_MatchTableStateC"; this.GetItem(4)));
                 this.$kC?.PlayAnim()
         }
-        this.HkC?.SetActive(1 === this.t4p);
-        this.jkC?.SetActive(2 === this.t4p);
-        this.$kC?.SetActive(3 === this.t4p);
-        this.GetItem(1)?.SetUIActive(3 === this.t4p)
+        this.HkC?.SetActive(1 === this.a4p);
+        this.jkC?.SetActive(2 === this.a4p);
+        this.$kC?.SetActive(3 === this.a4p);
+        this.GetItem(1)?.SetUIActive(3 === this.a4p)
     }
 }
 exports.RacingBetsMatchTableView = RacingBetsMatchTableView;

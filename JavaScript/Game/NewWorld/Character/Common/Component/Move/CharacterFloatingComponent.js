@@ -168,7 +168,7 @@ class FloatingBaseState extends StateBase_1.StateBase
     {
         this.Owner.FloatingMoveType = this.State;
         this.SetMoveState();
-        this.AddTagList(), CharacterFloatingComponent.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换至状态", ["EntityId";
+        this.AddTagList(), CharacterFloatingComponent.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换至状态", ["EntityId";
 this.Owner.Entity.Id], ["State";
 this.Owner.GetStateName(this.State)])
     }
@@ -290,7 +290,7 @@ class DefaultState extends FloatingBaseState
     }
     OnUpdate(t)
     {
-        this.CanContiuneState() ? super.OnUpdate(t) : (CharacterFloatingComponent.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId";
+        this.CanContiuneState() ? super.OnUpdate(t) : (CharacterFloatingComponent.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
 this.Owner.Entity.Id], ["State", "Drop(From: Other)"], ["Reason", "不满足Floating条件"]); this.StateMachine.Switch(3))
     }
 }
@@ -324,7 +324,7 @@ class FloatingState extends FloatingBaseState
     }
     OnUpdate(t)
     {
-        this.CanContiuneState() ? super.OnUpdate(t) : (CharacterFloatingComponent.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId";
+        this.CanContiuneState() ? super.OnUpdate(t) : (CharacterFloatingComponent.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
 this.Owner.Entity.Id], ["State", "Drop(From: Floating)"], ["Reason", "不满足Floating条件"]); this.StateMachine.Switch(3))
     }
 }
@@ -357,7 +357,7 @@ class RiseState extends FloatingBaseState
     }
     OnUpdate(t)
     {
-        this.CanContiuneState() ? super.OnUpdate(t) : (CharacterFloatingComponent.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId";
+        this.CanContiuneState() ? super.OnUpdate(t) : (CharacterFloatingComponent.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
 this.Owner.Entity.Id], ["State", "Drop(From: Rise)"], ["Reason", "不满足Rise条件"]); this.StateMachine.Switch(3))
     }
     UpdateActorLocation(t)
@@ -370,8 +370,8 @@ this.Owner.Entity.Id], ["State", "Drop(From: Rise)"], ["Reason", "不满足Rise�
     }
     PostUpdate()
     {
-        this.Owner.DetectCeiling() && (CharacterFloatingComponent.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId";
-this.Owner.Entity.Id], ["State", "Floating(From: Rise)"], ["Reason", "Rise检测到天花板"]); this.StateMachine.Switch(1)) && (CharacterFloatingComponent.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId";
+        this.Owner.DetectCeiling() && (CharacterFloatingComponent.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
+this.Owner.Entity.Id], ["State", "Floating(From: Rise)"], ["Reason", "Rise检测到天花板"]); this.StateMachine.Switch(1)) && (CharacterFloatingComponent.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
 this.Owner.Entity.Id], ["State", "Drop(From: Rise)"], ["Reason", "Rise检测到天花板,但切换到Floating失败"]); this.StateMachine.Switch(3))
     }
 }
@@ -409,7 +409,7 @@ class DropState extends FloatingBaseState
     }
     OnUpdate(t)
     {
-        this.CanContiuneState() ? super.OnUpdate(t) : (CharacterFloatingComponent.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId";
+        this.CanContiuneState() ? super.OnUpdate(t) : (CharacterFloatingComponent.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
 this.Owner.Entity.Id], ["State", "Walk(From: Drop)"], ["Reason", "不满足Drop条件"]); this.StateMachine.Switch(4))
     }
     UpdateActorLocation(t)
@@ -422,8 +422,8 @@ this.Owner.Entity.Id], ["State", "Walk(From: Drop)"], ["Reason", "不满足Drop�
     }
     PostUpdate()
     {
-        (this.Owner.IsOnGround || this.Owner.IsOnWater) && (CharacterFloatingComponent.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId";
-this.Owner.Entity.Id], ["State", "Floating(From: Drop)"], ["Reason", "Drop检测到地面"]); this.StateMachine.Switch(1) || (CharacterFloatingComponent.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId";
+        (this.Owner.IsOnGround || this.Owner.IsOnWater) && (CharacterFloatingComponent.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
+this.Owner.Entity.Id], ["State", "Floating(From: Drop)"], ["Reason", "Drop检测到地面"]); this.StateMachine.Switch(1) || (CharacterFloatingComponent.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
 this.Owner.Entity.Id], ["State", "Walk(From: Drop)"], ["Reason", "Drop检测到地面,但切换到Floating失败"]); this.StateMachine.Switch(4)))
     }
 }
@@ -457,12 +457,12 @@ class WalkState extends FloatingBaseState
     }
     OnUpdate(t)
     {
-        this.CanContiuneState() ? super.OnUpdate(t) : (CharacterFloatingComponent.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId";
+        this.CanContiuneState() ? super.OnUpdate(t) : (CharacterFloatingComponent.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
 this.Owner.Entity.Id], ["State", "Floating(From: Walk)"], ["Reason", "不满足Walk条件"]); this.StateMachine.Switch(1))
     }
     PostUpdate()
     {
-        this.Owner.IsOnGround || this.Owner.IsOnWater || (CharacterFloatingComponent.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId";
+        this.Owner.IsOnGround || this.Owner.IsOnWater || (CharacterFloatingComponent.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
 this.Owner.Entity.Id], ["State", "Drop(From: Walk)"], ["Reason", "Walk检测到空中"]); this.StateMachine.Switch(3))
     }
 }
@@ -524,19 +524,19 @@ let CharacterFloatingComponent = CharacterFloatingComponent_1 = class CharacterF
         };
         this.DVr = (t, i) =>
         {
-            this.InFloatingState && (i === CharacterUnifiedStateTypes_1.ECharPositionState.Floating ? (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId";
-this.Entity.Id], ["State", "Floating"], ["Reason", "PositionState进入Floating"], ["oldPositionState", t]); this.OPg()) : t === CharacterUnifiedStateTypes_1.ECharPositionState.Floating && (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId";
+            this.InFloatingState && (i === CharacterUnifiedStateTypes_1.ECharPositionState.Floating ? (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
+this.Entity.Id], ["State", "Floating"], ["Reason", "PositionState进入Floating"], ["oldPositionState", t]); this.OPg()) : t === CharacterUnifiedStateTypes_1.ECharPositionState.Floating && (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
 this.Entity.Id], ["State", "None"], ["Reason", "PositionState离开Floating"], ["newPositionState", i]); this.eUg()); this.ClearCacheInputDirect())
         };
         this.P3r = (t, i) =>
         {
-            this.InFloatingState && i !== CharacterUnifiedStateTypes_1.ECharMoveState.Floating && i !== CharacterUnifiedStateTypes_1.ECharMoveState.Rise && i !== CharacterUnifiedStateTypes_1.ECharMoveState.Drop && i !== CharacterUnifiedStateTypes_1.ECharMoveState.FloatingGround && (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId";
+            this.InFloatingState && i !== CharacterUnifiedStateTypes_1.ECharMoveState.Floating && i !== CharacterUnifiedStateTypes_1.ECharMoveState.Rise && i !== CharacterUnifiedStateTypes_1.ECharMoveState.Drop && i !== CharacterUnifiedStateTypes_1.ECharMoveState.FloatingGround && (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
 this.Entity.Id], ["State", "None"], ["Reason", "UnifiedMoveState不是Flotaing/Rise/Drop/Walk"], ["newMoveState", i]); this.eUg())
         };
         this.I3r = t =>
         {
             var i;
-            t?.Valid && (i = t.GetComponent(190))?.Valid && (t = t.GetComponent(41))?.Valid && t.InFloatingState && (this.InFloatingState ? (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId";
+            t?.Valid && (i = t.GetComponent(190))?.Valid && (t = t.GetComponent(41))?.Valid && t.InFloatingState && (this.InFloatingState ? (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
 this.Entity.Id], ["PositionState", i.PositionState], ["Reason", "动作继承"]); this.StateComp.SetPositionState(i.PositionState)) : t.IsNearGround || this.MoveComp?.ActorComp?.Actor.KuroSetMovementMode(
             {
                 Mode: 3,
@@ -549,14 +549,14 @@ this.Entity.Id], ["PositionState", i.PositionState], ["Reason", "动作继承"])
         };
         this.oGr = (t, i) =>
         {
-            CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId";
+            CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
 this.Entity.Id], ["State", "None"], ["Reason", "OnBeginSkill"]);
             this.eUg();
             this.ClearCacheInputDirect()
         };
         this.ene = (t, i) =>
         {
-            this.StateComp.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Floating && (0 !== this.FloatingMoveType && 3 !== this.FloatingMoveType || (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId";
+            this.StateComp.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Floating && (0 !== this.FloatingMoveType && 3 !== this.FloatingMoveType || (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
 this.Entity.Id], ["State", "Floating"], ["Reason", "OnCharSkillEnd"]); this.OPg()); this.ClearCacheInputDirect())
         };
         this.lF1 = (t, i) =>
@@ -570,11 +570,11 @@ this.Entity.Id], ["State", "Floating"], ["Reason", "OnCharSkillEnd"]); this.OPg(
                 if (t.Id === this.Entity.Id)
                 {
                     if (this.StateComp.PositionState !== CharacterUnifiedStateTypes_1.ECharPositionState.Floating) return;
-                    0 !== this.FloatingMoveType && 3 !== this.FloatingMoveType || (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId";
+                    0 !== this.FloatingMoveType && 3 !== this.FloatingMoveType || (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
 this.Entity.Id], ["State", "Floating"], ["Reason", "切到自己"]); this.OPg());
                     this.ClearCacheInputDirect()
                 }
-                i?.Id === this.Entity.Id && (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId";
+                i?.Id === this.Entity.Id && (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
 this.Entity.Id], ["State", "None"], ["Reason", "切到其他人"]); this.eUg(); this.ClearCacheInputDirect())
             }
         };
@@ -630,7 +630,7 @@ this.Entity.Id], ["State", "None"], ["Reason", "切到其他人"]); this.eUg(); 
     }
     OnEnable()
     {
-        CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId";
+        CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
 this.Entity.Id], ["State", "Floating"], ["Reason", "OnEnable"]);
         this.OPg(!0);
         this.ClearCacheInputDirect(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeSkillWithTarget; this.oGr), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd; this.ene)
@@ -645,33 +645,33 @@ this.Entity.Id], ["State", "Floating"], ["Reason", "OnEnable"]);
     }
     EnableFloating(t)
     {
-        this.InFloatingState ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 57, "[悬浮模式]重复进入", ["daPath", t]) : (this.InFloatingState = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 57, "[悬浮模式][总开关]进入悬浮模式", ["daPath", t]); this.Vi(t; this.OPf))
+        this.InFloatingState ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 58, "[悬浮模式]重复进入", ["daPath", t]) : (this.InFloatingState = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 58, "[悬浮模式][总开关]进入悬浮模式", ["daPath", t]); this.Vi(t; this.OPf))
     }
     DisableFloating()
     {
-        this.InFloatingState && (this.InFloatingState = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 57, "[悬浮模式][总开关]离开悬浮模式"); this.GPf())
+        this.InFloatingState && (this.InFloatingState = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("Movement", 58, "[悬浮模式][总开关]离开悬浮模式"); this.GPf())
     }
     JumpPressInAir()
     {
-        CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId";
+        CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
 this.Entity.Id], ["State", "Rise"], ["Reason", "响应按键JumpPressInAir"]);
         this.GPg()
     }
     JumpRelease()
     {
-        CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId";
+        CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
 this.Entity.Id], ["State", "Floating"], ["Reason", "响应按键JumpRelease"]);
         this.OPg()
     }
     CtrlPress()
     {
-        Info_1.Info.IsInTouch() && (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId";
+        Info_1.Info.IsInTouch() && (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
 this.Entity.Id], ["State", "Drop"], ["Reason", "响应按键CtrlPress"]); this.FPg())
     }
     CtrlRelease()
     {
-        3 === this.FloatingMoveType ? (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId";
-this.Entity.Id], ["State", "Floating"], ["Reason", "响应按键CtrlRelease"]); this.OPg()) : (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId";
+        3 === this.FloatingMoveType ? (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
+this.Entity.Id], ["State", "Floating"], ["Reason", "响应按键CtrlRelease"]); this.OPg()) : (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
 this.Entity.Id], ["State", "Drop"], ["Reason", "响应按键CtrlRelease"]); this.FPg())
     }
     eUg()
@@ -681,24 +681,24 @@ this.Entity.Id], ["State", "Drop"], ["Reason", "响应按键CtrlRelease"]); this
     GPg()
     {
         this.OPf();
-        2 === this.FloatingMoveType || this.Usi(2) || (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId";
+        2 === this.FloatingMoveType || this.Usi(2) || (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
 this.Entity.Id], ["State", "Floating(From: Rise)"], ["Reason", "尝试切换Rise失败"]); this.OPg())
     }
     OPg(t = !1)
     {
         this.OPf();
-        1 === this.FloatingMoveType && !t || this.Usi(1) || (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId";
+        1 === this.FloatingMoveType && !t || this.Usi(1) || (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
 this.Entity.Id], ["State", "Drop(From: Floating)"], ["Reason", "尝试切换Floating失败"]); this.FPg())
     }
     FPg()
     {
         this.OPf();
-        3 === this.FloatingMoveType || this.Usi(3) || (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId";
+        3 === this.FloatingMoveType || this.Usi(3) || (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
 this.Entity.Id], ["State", "Walk(From: Drop)"], ["Reason", "尝试切换Drop失败"]); this.MiC())
     }
     MiC()
     {
-        4 === this.FloatingMoveType || this.Usi(4) || (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId";
+        4 === this.FloatingMoveType || this.Usi(4) || (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
 this.Entity.Id], ["State", "Dop(From: Walk)"], ["Reason", "尝试切换Walk失败"]); this.FPg())
     }
     Usi(t)
@@ -732,7 +732,7 @@ this.Entity.Id], ["State", "Dop(From: Walk)"], ["Reason", "尝试切换Walk失�
     OnTick(t)
     {
         this.HasFloatingMoveInput = !1;
-        this.InFloatingState && this.Config && this.ActorComp && this.MoveComp?.Active && this.TagComp && this.AnimComp && this.StateComp && this.TimeScaleComp && this.CreatureDataComp && this.Lle ? 6 === this.MoveComp.CharacterMovement.MovementMode && this.MoveComp.CharacterMovement.CustomMovementMode === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_UP_TO_WALK_ON_WATER || this.StateComp.PositionSubState === CharacterUnifiedStateTypes_1.ECharPositionSubState.WaterSurface ? (this.$in(); this.XHg()) : 3 === this.MoveComp.CharacterMovement.MovementMode ? (this.eUg(); this.XHg()) : this.StateComp.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 57, "[悬浮模式][总开关]地面状态进入悬浮模式", ["entityId";
+        this.InFloatingState && this.Config && this.ActorComp && this.MoveComp?.Active && this.TagComp && this.AnimComp && this.StateComp && this.TimeScaleComp && this.CreatureDataComp && this.Lle ? 6 === this.MoveComp.CharacterMovement.MovementMode && this.MoveComp.CharacterMovement.CustomMovementMode === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_UP_TO_WALK_ON_WATER || this.StateComp.PositionSubState === CharacterUnifiedStateTypes_1.ECharPositionSubState.WaterSurface ? (this.$in(); this.XHg()) : 3 === this.MoveComp.CharacterMovement.MovementMode ? (this.eUg(); this.XHg()) : this.StateComp.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Ground ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 58, "[悬浮模式][总开关]地面状态进入悬浮模式", ["entityId";
 this.Entity.Id]); this.OPf(); this.XHg()) : this.StateComp.PositionState === CharacterUnifiedStateTypes_1.ECharPositionState.Floating && (this.$in(); this.XHg(); this.Lle.Update(t * this.TimeScaleComp.CurrentTimeScale * this.ActorComp.TimeDilation * MathUtils_1.MathUtils.MillisecondToSecond)) : this.XHg()
     }
     UpdateMove(t, i)
@@ -830,14 +830,14 @@ this.Entity.Id]); this.OPf(); this.XHg()) : this.StateComp.PositionState === Cha
     }
     ExitHitState()
     {
-        this.QHg(InputEnums_1.EInputAction.跳跃) ? (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId";
-this.Entity.Id], ["State", "Rise"], ["Reason", "受击退出响应跳跃"]); this.GPg()) : Info_1.Info.IsInTouch() && this.QHg(InputEnums_1.EInputAction.下降) ? (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId";
-this.Entity.Id], ["State", "Drop"], ["Reason", "受击退出响应下降"]); this.FPg()) : beHitMoveStateList.includes(this.StateComp.MoveState) && (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId";
+        this.QHg(InputEnums_1.EInputAction.跳跃) ? (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
+this.Entity.Id], ["State", "Rise"], ["Reason", "受击退出响应跳跃"]); this.GPg()) : Info_1.Info.IsInTouch() && this.QHg(InputEnums_1.EInputAction.下降) ? (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
+this.Entity.Id], ["State", "Drop"], ["Reason", "受击退出响应下降"]); this.FPg()) : beHitMoveStateList.includes(this.StateComp.MoveState) && (CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
 this.Entity.Id], ["State", "Float"], ["Reason", "受击结束切换至悬浮"]); this.OPg())
     }
     ExternalEnterFloatingState()
     {
-        CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 57, "[悬浮模式][调试]切换状态机", ["EntityId";
+        CharacterFloatingComponent_1.Debug && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 58, "[悬浮模式][调试]切换状态机", ["EntityId";
 this.Entity.Id], ["State", "Float"], ["Reason", "外部切换至悬浮状态"]);
         this.OPg(!0)
     }

@@ -151,7 +151,8 @@ this.cFe]]
     }
     OnDeselected(e)
     {
-        this.SetToggleState(0, !0)
+        this.SetToggleState(0, !0);
+        this.RoleIconItem?.StopSelectSequence()
     }
     GetToggleForGuide()
     {
@@ -180,9 +181,9 @@ class RoleIconItem extends UiPanelBase_1.UiPanelBase
         this.jPt = e.GetRoleConfig().QualityId;
         this.SetRoleIconByRoleIdOrSkinId(e.GetRoleConfig().RoleHeadIconBig; this.GetTexture(0); e.GetRoleId(); e.GetRoleSkinId(), void 0, "RoleRootView");
         this.mFe(this.jPt);
-        this.lNp(this.jPt)
+        this.dNp(this.jPt)
     }
-    lNp(e)
+    dNp(e)
     {
         4 === e ? this.$pt.PlaySequencePurely("Purple") : 5 === e && this.$pt.PlaySequencePurely("Yellow")
     }
@@ -196,6 +197,11 @@ class RoleIconItem extends UiPanelBase_1.UiPanelBase
             case 5:
                 this.$pt.PlaySequencePurely("YellowSelect")
         }
+    }
+    StopSelectSequence()
+    {
+        this.$pt.StopSequenceByKey("PurpleSelect");
+        this.$pt.StopSequenceByKey("YellowSelect")
     }
     mFe(e)
     {

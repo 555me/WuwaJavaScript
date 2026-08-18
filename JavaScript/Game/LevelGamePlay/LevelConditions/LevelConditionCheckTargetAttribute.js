@@ -37,7 +37,7 @@ class LevelConditionCheckTargetAttribute extends LevelGeneralBase_1.LevelConditi
         {
             let e = !0;
             for (const i of r)
-                if (i.Type === ICondition_1.EPlayerAttributeType.Health ? e &&= this.rLe(o, i) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 93, "检测目标战斗属性 队伍任意角色属性检查", ["不支持的属性类型", i.Type]), !e) break;
+                if (i.Type === ICondition_1.EPlayerAttributeType.Health ? e &&= this.rLe(o, i) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 94, "检测目标战斗属性 队伍任意角色属性检查", ["不支持的属性类型", i.Type]), !e) break;
             if (t ||= e) return !0
         }
         return t
@@ -46,7 +46,7 @@ class LevelConditionCheckTargetAttribute extends LevelGeneralBase_1.LevelConditi
     {
         let r = !0;
         for (const t of e)
-            if (t.Type === ICondition_1.EPlayerAttributeType.StabilityPoint ? r &&= this.rLm(t) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 93, "检测目标战斗属性 队伍属性检查", ["不支持的属性类型", t.Type]); r = !1), !r) return !1;
+            if (t.Type === ICondition_1.EPlayerAttributeType.StabilityPoint ? r &&= this.rLm(t) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 94, "检测目标战斗属性 队伍属性检查", ["不支持的属性类型", t.Type]); r = !1), !r) return !1;
         return !0
     }
     rLe(e, r)

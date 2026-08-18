@@ -24,7 +24,7 @@ class FloroRanchRaceSelectView extends UiViewBase_1.UiViewBase
         this.zEu = [];
         this.XAu = 0;
         this.JEu = 0;
-        this.hDp = 0;
+        this.nDp = 0;
         this.ZEu = void 0;
         this.eIu = e =>
         {
@@ -40,21 +40,21 @@ class FloroRanchRaceSelectView extends UiViewBase_1.UiViewBase
         this.tIu = () =>
         {
             var e = new FloroRanchRaceCardItem_1.FloroRanchRaceCardItem;
-            return e.ActivityDataType = this.hDp;
+            return e.ActivityDataType = this.nDp;
             e.IsFixedRace = this.eIu;
             e.OnToggleCallBack = this.GZt, e
         };
         this.tWt = () =>
         {
             var e = [...this.YEu, ...this.zEu];
-            t = (0 === this.hDp && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FloroRanchRaceRedDot, e), LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchSelectedRaceIds) ?? new Map);
+            t = (0 === this.nDp && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FloroRanchRaceRedDot, e), LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchSelectedRaceIds) ?? new Map);
             t.set(this.XAu, e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchSelectedRaceIds, t);
             this.CloseMe()
         };
         this.AMo = () =>
         {
             var e;
-            0 === this.hDp && (e = this.OpenParam, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FloroRanchRaceRedDot, e.SubDungeonData.SelectedRaceIds));
+            0 === this.nDp && (e = this.OpenParam, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FloroRanchRaceRedDot, e.SubDungeonData.SelectedRaceIds));
             this.CloseMe()
         }
     }
@@ -69,7 +69,7 @@ this.AMo]]
     {
         var e = this.OpenParam;
         t = e.SubDungeonData;
-        e = (this.hDp = e.ActivityDataType ?? 0; this.XAu = t.Id, t.RaceList);
+        e = (this.nDp = e.ActivityDataType ?? 0; this.XAu = t.Id, t.RaceList);
         e = (this.JEu = e.length; this.YEu = e.filter(e => 0 !== e), t.SelectedRaceIds.filter(e => 0 !== e));
         t = (this.zEu = e?.filter(e => !this.YEu.includes(e)) ?? []; this.RefreshSelectedNum(); this.ZEu = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(0); this.tIu), ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchRaceDataList());
         await this.ZEu.RefreshByDataAsync(t, !0);

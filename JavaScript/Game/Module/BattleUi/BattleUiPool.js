@@ -140,7 +140,7 @@ class BattleUiPool
             {
                 var r = o.ActorList.pop();
                 if (r && r.IsValid()) return i && r.K2_AttachRootComponentTo(e), r;
-                Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 96, "BattleUiPool:Actor已无效", ["resourceId", t])
+                Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 97, "BattleUiPool:Actor已无效", ["resourceId", t])
             }
             return LguiUtil_1.LguiUtil.DuplicateActor(o.ActorList[0], e)
         }

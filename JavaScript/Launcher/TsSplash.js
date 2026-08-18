@@ -5,13 +5,14 @@ Object.defineProperty(exports, "__esModule",
 });
 const UE = require("ue");
 LauncherConfigLib_1 = require("./Define/LauncherConfigLib");
+CloudGameManagerLauncher_1 = require("./Platform/CloudGameManagerLauncher");
 SplashUiView_1 = require("./Ui/Splash/SplashUiView");
 AppUtil_1 = require("./Update/AppUtil");
 LauncherGameSettingLib_1 = require("./Util/LauncherGameSettingLib");
 LauncherLanguageLib_1 = require("./Util/LauncherLanguageLib");
 LauncherResourceLib_1 = require("./Util/LauncherResourceLib");
 LauncherStorageLib_1 = require("./Util/LauncherStorageLib");
-CloudGameManagerLauncher_1 = require("./Platform/CloudGameManagerLauncher");
+SplashRegionBlockLib_1 = require("./Util/SplashRegionBlockLib");
 class TsSplash extends UE.Object
 {
     Constructor()
@@ -26,10 +27,10 @@ class TsSplash extends UE.Object
     }
     ChangeToPhaseOne()
     {
-        TsSplash.CurrentPhase = 0, TsSplash.KuroSplashVideo.PlayAnimationLogo(() =>
+        SplashRegionBlockLib_1.SplashRegionBlockLib.ShouldBlockPhaseOne() ? LauncherLanguageLib_1.LauncherLanguageLib.GetPackageLanguage() === LauncherLanguageLib_1.KOREAN_ISO639_1 ? this.ChangeToPhaseSpecial() : this.ChangeToPhaseThree() : (TsSplash.CurrentPhase = 0, TsSplash.KuroSplashVideo.PlayAnimationLogo(() =>
         {
             LauncherLanguageLib_1.LauncherLanguageLib.GetPackageLanguage() === LauncherLanguageLib_1.KOREAN_ISO639_1 ? this.ChangeToPhaseSpecial() : this.ChangeToPhaseThree()
-        })
+        }))
     }
     ChangeToPhaseSpecial()
     {
@@ -47,10 +48,11 @@ class TsSplash extends UE.Object
     }
     ShowSplashView()
     {
-        TsSplash.KuroSplashVideo = new SplashUiView_1.SplashUiView, TsSplash.KuroSplashVideo.InitAsync(TsSplash.WorldContext).then(() =>
+        TsSplash.KuroSplashVideo = new SplashUiView_1.SplashUiView, (async () =>
         {
+            await TsSplash.KuroSplashVideo.InitAsync(TsSplash.WorldContext), await SplashRegionBlockLib_1.SplashRegionBlockLib.PrepareAsync();
             this.ChangeToPhaseOne()
-        })
+        })()
     }
     ChangeScene()
     {
@@ -58,7 +60,7 @@ class TsSplash extends UE.Object
     }
     static DoInit(e)
     {
-        AppUtil_1.AppUtil.SetWorldContext(e), CloudGameManagerLauncher_1.CloudGameManagerLauncher.Init(), LauncherStorageLib_1.LauncherStorageLib.Initialize(), LauncherResourceLib_1.LauncherResourceLib.Initialize(), LauncherConfigLib_1.LauncherConfigLib.Initialize(), LauncherLanguageLib_1.LauncherLanguageLib.Initialize(UE.KuroStaticLibrary.IsEditor(e)), LauncherGameSettingLib_1.LauncherGameSettingLib.Initialize()
+        AppUtil_1.AppUtil.SetWorldContext(e), CloudGameManagerLauncher_1.CloudGameManagerLauncher.Init(), LauncherStorageLib_1.LauncherStorageLib.Initialize(), LauncherResourceLib_1.LauncherResourceLib.Initialize(), LauncherConfigLib_1.LauncherConfigLib.Initialize(), LauncherLanguageLib_1.LauncherLanguageLib.Initialize(UE.KuroStaticLibrary.IsEditor(e)), LauncherGameSettingLib_1.LauncherGameSettingLib.Initialize(), SplashRegionBlockLib_1.SplashRegionBlockLib.Initialize()
     }
 }
 TsSplash.CurrentPhase = 0;

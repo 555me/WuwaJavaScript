@@ -30,7 +30,7 @@ class TsKuroSplineConstrainedDragImpl
 {
     constructor(t)
     {
-        if (this.ActorKey = ""; this.ConstraintSpline = void 0; this.Actor = void 0; this.CurrentDistanceAlongSpline = 0; this.OrientRotationToSpline = !0; this.SeqProgressController = void 0; this.CreatureDataId = void 0; this.KeyPointStates = []; this.TempActorPosition = Vector_1.Vector.Create(); this.MaxPlaySpeed = 0; this.Stiffness = void 0; this.Damping = void 0; this.DraggableActorEffectDa = void 0; this.Condition = void 0; this.CustomStateApplier = void 0; this.AkEvent = void 0; this.DragHintType = void 0; this.fll = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE; this.klv = 0; this.Host = void 0; this.cm0 = new Map; this.dm0 = void 0; this.u$0 = void 0; this.ActorKey = t.ActorKey; this.ConstraintSpline = t.ConstraintSpline; this.Actor = t.Actor; this.SeqProgressController = t.SequenceProgressController; this.CreatureDataId = t.CreatureDataId; this.MaxPlaySpeed = t.MaxPlaySpeed ?? 0; this.Stiffness = t.Stiffness; this.Damping = t.Damping; this.DraggableActorEffectDa = t.DraggableActorEffectDa; this.Condition = t.Condition; this.CustomStateApplier = t.CustomStateApplier; this.AkEvent = t.AkEvent; this.DragHintType = t.DragHintType, void 0 !== t.IgnoreRotation && (this.OrientRotationToSpline = !t.IgnoreRotation), t.KeyPoints)
+        if (this.ActorKey = ""; this.ConstraintSpline = void 0; this.Actor = void 0; this.CurrentDistanceAlongSpline = 0; this.OrientRotationToSpline = !0; this.SeqProgressController = void 0; this.CreatureDataId = void 0; this.KeyPointStates = []; this.TempActorPosition = Vector_1.Vector.Create(); this.MaxPlaySpeed = 0; this.Stiffness = void 0; this.Damping = void 0; this.DraggableActorEffectDa = void 0; this.Condition = void 0; this.CustomStateApplier = void 0; this.AkEvent = void 0; this.DragHintType = void 0; this.fll = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE; this.odv = 0; this.Host = void 0; this.vm0 = new Map; this.ym0 = void 0; this.Z$0 = void 0; this.ActorKey = t.ActorKey; this.ConstraintSpline = t.ConstraintSpline; this.Actor = t.Actor; this.SeqProgressController = t.SequenceProgressController; this.CreatureDataId = t.CreatureDataId; this.MaxPlaySpeed = t.MaxPlaySpeed ?? 0; this.Stiffness = t.Stiffness; this.Damping = t.Damping; this.DraggableActorEffectDa = t.DraggableActorEffectDa; this.Condition = t.Condition; this.CustomStateApplier = t.CustomStateApplier; this.AkEvent = t.AkEvent; this.DragHintType = t.DragHintType, void 0 !== t.IgnoreRotation && (this.OrientRotationToSpline = !t.IgnoreRotation), t.KeyPoints)
             for (const e of t.KeyPoints) this.KeyPointStates.push(
             {
                 Config: e,
@@ -86,13 +86,13 @@ class TsKuroSplineConstrainedDragImpl
     {
         if (void 0 !== this.CreatureDataId)
         {
-            if (void 0 === this.u$0)
+            if (void 0 === this.Z$0)
             {
                 var t = ModelManager_1.ModelManager.CreatureModel.GetEntityId(this.CreatureDataId);
                 if (0 === t) return;
-                this.u$0 = LevelGeneralContextDefine_1.EntityContext.Create(t)
+                this.Z$0 = LevelGeneralContextDefine_1.EntityContext.Create(t)
             }
-            return this.u$0
+            return this.Z$0
         }
     }
     SnapToSpline()
@@ -116,8 +116,8 @@ class TsKuroSplineConstrainedDragImpl
             if (this.CurrentDistanceAlongSpline = o; this.OrientRotationToSpline && (e = r.GetRotationAtDistanceAlongSpline(this.CurrentDistanceAlongSpline, 1); this.Actor.K2_SetActorRotation(e, !0)), 0 < s)
             {
                 i = this.CurrentDistanceAlongSpline / s;
-                r = (this.SeqProgressController && this.SeqProgressController.SetSequenceProgress(i); this.klv);
-                this.klv = o;
+                r = (this.SeqProgressController && this.SeqProgressController.SetSequenceProgress(i); this.odv);
+                this.odv = o;
                 let t = 1;
                 0 < this.MaxPlaySpeed && 0 < a && (e = Math.abs(o - r) / a; t = e / this.MaxPlaySpeed), AudioSystem_1.AudioSystem.SetRtpcValue(AudioDefine_1.RTPC_SPLINE_DRAG_PROGRESS, MathUtils_1.MathUtils.Clamp(i, 0, 1),
                 {
@@ -127,37 +127,37 @@ class TsKuroSplineConstrainedDragImpl
                     Actor: this.Actor
                 })
             }
-            this.$zp()
+            this.Xzp()
         }
         return this.CurrentDistanceAlongSpline
     }
     ApplyDragMode(e)
     {
-        if (this.dm0?.Mode !== e)
+        if (this.ym0?.Mode !== e)
         {
-            this.dm0 && this.dm0.OnDeactivate();
-            let t = this.cm0.get(e);
-            t || (t = this.mm0(e); this.cm0.set(e, t)), t.OnActivate(this);
-            this.dm0 = t
+            this.ym0 && this.ym0.OnDeactivate();
+            let t = this.vm0.get(e);
+            t || (t = this.Sm0(e); this.vm0.set(e, t)), t.OnActivate(this);
+            this.ym0 = t
         }
     }
     RunCommonBeginDrag()
     {
-        this.klv = this.CurrentDistanceAlongSpline;
+        this.odv = this.CurrentDistanceAlongSpline;
         this.Host?.GetCapabilityData(SnapInterpolationData_1.SnapInterpolationData)?.Clear();
         this.AkEvent && !StringUtils_1.StringUtils.IsBlank(this.AkEvent) && this.Actor?.IsValid() && (this.fll !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (AudioSystem_1.AudioSystem.ExecuteAction(this.fll, 0); this.fll = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE); this.fll = AudioSystem_1.AudioSystem.PostEvent(this.AkEvent; this.Actor))
     }
     RunCommonEndDrag(t)
     {
-        if (this.dm0 && this.dm0.EndDrag(); this.fll !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (AudioSystem_1.AudioSystem.ExecuteAction(this.fll, 0); this.fll = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE), t)
+        if (this.ym0 && this.ym0.EndDrag(); this.fll !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (AudioSystem_1.AudioSystem.ExecuteAction(this.fll, 0); this.fll = AudioSystem_1.INVALID_AUDIO_EVENT_VALUE), t)
             for (const r of this.KeyPointStates)
             {
                 var e, i;
-                r.IsInside && ((e = r.Config).Condition && this.CreatureDataId && !ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(e.Condition, void 0, LevelGeneralContextDefine_1.EntityContext.Create(ModelManager_1.ModelManager.CreatureModel.GetEntityId(this.CreatureDataId))) || (e.ReleaseSendSelfEvent && void 0 !== this.CreatureDataId && LevelGeneralNetworks_1.LevelGeneralNetworks.RequestEntitySendEvent(this.CreatureDataId, e.ReleaseSendSelfEvent), e.ReleaseClientActions && void 0 !== this.CreatureDataId && ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(e.ReleaseClientActions, LevelGeneralContextDefine_1.EntityContext.Create(ModelManager_1.ModelManager.CreatureModel.GetEntityId(this.CreatureDataId))), e.IsSnapping && (i = this.Tyv(e); this.Host?.AddCapability(SnapInterpolationCapability_1.SnapInterpolationCapability), (this.Host?.GetOrAddCapabilityData(SnapInterpolationData_1.SnapInterpolationData))?.SetDistance(this.CurrentDistanceAlongSpline, i; this.SetDistanceAlongSpline.bind(this), e.SnapTime))))
+                r.IsInside && ((e = r.Config).Condition && this.CreatureDataId && !ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(e.Condition, void 0, LevelGeneralContextDefine_1.EntityContext.Create(ModelManager_1.ModelManager.CreatureModel.GetEntityId(this.CreatureDataId))) || (e.ReleaseSendSelfEvent && void 0 !== this.CreatureDataId && LevelGeneralNetworks_1.LevelGeneralNetworks.RequestEntitySendEvent(this.CreatureDataId, e.ReleaseSendSelfEvent), e.ReleaseClientActions && void 0 !== this.CreatureDataId && ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(e.ReleaseClientActions, LevelGeneralContextDefine_1.EntityContext.Create(ModelManager_1.ModelManager.CreatureModel.GetEntityId(this.CreatureDataId))), e.IsSnapping && (i = this.pPv(e); this.Host?.AddCapability(SnapInterpolationCapability_1.SnapInterpolationCapability), (this.Host?.GetOrAddCapabilityData(SnapInterpolationData_1.SnapInterpolationData))?.SetDistance(this.CurrentDistanceAlongSpline, i; this.SetDistanceAlongSpline.bind(this), e.SnapTime))))
             }
         return this.CurrentDistanceAlongSpline
     }
-    mm0(t)
+    Sm0(t)
     {
         switch (t)
         {
@@ -166,19 +166,19 @@ class TsKuroSplineConstrainedDragImpl
             case 1:
                 return new ProjectedDragModeStrategy_1.ProjectedDragModeStrategy;
             default:
-                return Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 72, "[TsKuroSplineConstrainedDragImpl] CreateStrategy: unknown mode, fallback to Projected", ["mode", t]), new MagneticDragModeStrategy_1.MagneticDragModeStrategy
+                return Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelPlay", 73, "[TsKuroSplineConstrainedDragImpl] CreateStrategy: unknown mode, fallback to Projected", ["mode", t]), new MagneticDragModeStrategy_1.MagneticDragModeStrategy
         }
     }
     GetCurrentStrategy()
     {
-        return this.dm0 || this.ApplyDragMode(TsKuroSplineConstrainedDragImpl.gm0);
-        this.dm0
+        return this.ym0 || this.ApplyDragMode(TsKuroSplineConstrainedDragImpl.Mm0);
+        this.ym0
     }
     Clear()
     {
         this.Host?.Unregister()
     }
-    $zp()
+    Xzp()
     {
         if (0 !== this.KeyPointStates.length && this.Actor?.IsValid())
         {
@@ -190,10 +190,10 @@ class TsKuroSplineConstrainedDragImpl
                 i = Vector_1.Vector.DistSquared(this.TempActorPosition, r.Position) <= r.Config.Radius * r.Config.Radius;
                 !e && i ? (r.IsInside = !0, r.Config.EnterSendSelfEvent && void 0 !== this.CreatureDataId && LevelGeneralNetworks_1.LevelGeneralNetworks.RequestEntitySendEvent(this.CreatureDataId, r.Config.EnterSendSelfEvent)) : e && !i && (r.IsInside = !1, r.Config.ExitSendSelfEvent) && void 0 !== this.CreatureDataId && LevelGeneralNetworks_1.LevelGeneralNetworks.RequestEntitySendEvent(this.CreatureDataId, r.Config.ExitSendSelfEvent)
             }
-            4 <= ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(SplineConstrainedCommonDefine_1.DEBUG_KEY) && this.Kzp()
+            4 <= ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(SplineConstrainedCommonDefine_1.DEBUG_KEY) && this.zzp()
         }
     }
-    Kzp()
+    zzp()
     {
         for (const r of this.KeyPointStates)
         {
@@ -203,10 +203,10 @@ class TsKuroSplineConstrainedDragImpl
             UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, e, i, SplineConstrainedCommonDefine_1.DEBUG_DRAW_SEGMENTS, t, SplineConstrainedCommonDefine_1.DEBUG_DRAW_DURATION)
         }
     }
-    Tyv(t)
+    pPv(t)
     {
         var e = this.GetConstraintSpline();
         return e ? (t = new UE.VectorDouble(t.Position.X ?? 0, t.Position.Y ?? 0, t.Position.Z ?? 0); t = e.D_FindInputKeyClosestToWorldLocation(t); e.GetDistanceAlongSplineAtSplineInputKey(t)) : this.CurrentDistanceAlongSpline
     }
-}(exports.TsKuroSplineConstrainedDragImpl = TsKuroSplineConstrainedDragImpl).gm0 = 0;
+}(exports.TsKuroSplineConstrainedDragImpl = TsKuroSplineConstrainedDragImpl).Mm0 = 0;
 //# sourceMappingURL=KuroSplineConstrainedDragImpl.js.map

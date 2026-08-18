@@ -34,7 +34,7 @@ class SceneItemManipulableAdsorbedState extends SceneItemManipulableBaseState_1.
         this.SceneItem.IsCanBeHeld = !0;
         this.OpenPhysicsSplit();
         this.PropComp.IsMoving = !1, FNameUtil_1.FNameUtil.IsNothing(this.SceneItem.ManipulateBaseConfig.待机状态碰撞预设) || this.SceneItem.ActorComp.GetPrimitiveComponent().SetCollisionProfileName(this.SceneItem.ManipulateBaseConfig.待机状态碰撞预设);
-        this.gU || Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 31, "被控物进入被吸附状态之前未初始化吸附配置", ["PbDataId";
+        this.gU || Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "被控物进入被吸附状态之前未初始化吸附配置", ["PbDataId";
 this.SceneItem?.ActorComp?.CreatureData.GetPbDataId()]);
         this.SceneItem.ForceMoving = !0;
         this.SceneItem.ResetForceDisplace();

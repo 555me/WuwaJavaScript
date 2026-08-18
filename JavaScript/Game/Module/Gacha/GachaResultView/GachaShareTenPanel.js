@@ -21,6 +21,10 @@ class GachaShareTenPanel extends UiPanelBase_1.UiPanelBase
     {
         this.bWt = new GenericLayout_1.GenericLayout(this.GetGridLayout(0); this.HWt);
         var e = this.OpenParam;
+        return this.Refresh(e), Promise.resolve()
+    }
+    Refresh(e)
+    {
         const n = e =>
         {
             switch (e)
@@ -39,7 +43,8 @@ class GachaShareTenPanel extends UiPanelBase_1.UiPanelBase
             var r = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.e9n.L8n)?.QualityId ?? 0;
             t = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(a.e9n.L8n)?.QualityId ?? 0;
             return r === t ? (e = n(ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(e.e9n.L8n)), n(ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(a.e9n.L8n)) - e) : t - r
-        }), await this.bWt.RefreshByDataAsync(e)
+        });
+        this.bWt.RefreshByData(e)
     }
     OnRegisterComponent()
     {

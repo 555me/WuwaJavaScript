@@ -32,7 +32,7 @@ class TsAnimNotifyTriggerGuide extends TsAnimNotifyBase_1.default
                 GuideId: o
             }
         }];
-        return ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(t, LevelGeneralContextDefine_1.EntityContext.Create()), Log_1.Log.CheckInfo() && Log_1.Log.Info("Guide", 64, "由蒙太奇触发的引导", ["EventGroupId";
+        return ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(t, LevelGeneralContextDefine_1.EntityContext.Create()), Log_1.Log.CheckInfo() && Log_1.Log.Info("Guide", 65, "由蒙太奇触发的引导", ["EventGroupId";
 this.EventGroupId], ["GuideGroupId", o]), !0
     }
     GetNotifyName()

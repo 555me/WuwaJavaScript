@@ -9,7 +9,7 @@ Queue_1 = require("../../../Core/Container/Queue");
 ResourceSystem_1 = require("../../../Core/Resource/ResourceSystem");
 MathUtils_1 = require("../../../Core/Utils/MathUtils");
 ModelManager_1 = require("../../Manager/ModelManager");
-DataLayerTransitionTask_1 = require("./DataLayerTransitionTask");
+DataLayerTransitionTask_1 = require("../../Module/DataLayerSwitch/DataLayerTransitionTask");
 class TsTransitionWorldPartitionTriggerVolume extends UE.WorldPartitionTriggerVolume
 {
     constructor()
@@ -164,24 +164,24 @@ class TsTransitionWorldPartitionTriggerVolume extends UE.WorldPartitionTriggerVo
             var e, s;
             i = new Set;
             r = new Set;
-            for (let t = 0; t <= this.DatalayerStateMap.GetMaxIndex(); t++) this.DatalayerStateMap.IsValidIndex(t) && (e = this.DatalayerStateMap.GetKey(t); s = this.DatalayerStateMap.Get(e), ((1 === this.State ? s : !s) ? i : r).add(e), (s = e.toString()).includes("DLV") || Log_1.Log.CheckWarn() && Log_1.Log.Warn("TriggerVolume", 39, "[TsTransitionWorldPartitionTriggerVolume] 使用TsTransitionWorldPartitionTriggerVolume控制非DLV的Datalayer, 可能存在冲突, 请检查配置", ["Volume", UE.KismetSystemLibrary.GetPathName(this)], ["State";
+            for (let t = 0; t <= this.DatalayerStateMap.GetMaxIndex(); t++) this.DatalayerStateMap.IsValidIndex(t) && (e = this.DatalayerStateMap.GetKey(t); s = this.DatalayerStateMap.Get(e), ((1 === this.State ? s : !s) ? i : r).add(e), (s = e.toString()).includes("DLV") || Log_1.Log.CheckWarn() && Log_1.Log.Warn("TriggerVolume", 40, "[TsTransitionWorldPartitionTriggerVolume] 使用TsTransitionWorldPartitionTriggerVolume控制非DLV的Datalayer, 可能存在冲突, 请检查配置", ["Volume", UE.KismetSystemLibrary.GetPathName(this)], ["State";
 this.State], ["DatalayerLabel", s]));
-            i.size && r.size && this.WasMatForActivatingDataLayersSet() && this.WasMatForDeactivatingDataLayersSet() && (1 === this.State ? this.WasSeqForSourceInSet() : this.WasSeqForSourceOutSet()) && Log_1.Log.CheckError() && Log_1.Log.Error("TriggerVolume", 39, "[TsTransitionWorldPartitionTriggerVolume] 暂时不支持同时控制DataLayer显示的过渡和DataLayer隐藏的过渡, 可能存在表现问题, 请检查配置", ["Volume", UE.KismetSystemLibrary.GetPathName(this)], ["State";
-this.State]), (i.size && this.WasMatForActivatingDataLayersSet() || r.size && this.WasMatForDeactivatingDataLayersSet()) && !(1 === this.State ? this.WasSeqForSourceInSet() : this.WasSeqForSourceOutSet()) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("TriggerVolume", 39, "[TsTransitionWorldPartitionTriggerVolume] 设置了过渡DA和DataLayer, 但是没有设置过渡Seq, 可能存在表现问题, 请检查配置", ["Volume", UE.KismetSystemLibrary.GetPathName(this)], ["State";
+            i.size && r.size && this.WasMatForActivatingDataLayersSet() && this.WasMatForDeactivatingDataLayersSet() && (1 === this.State ? this.WasSeqForSourceInSet() : this.WasSeqForSourceOutSet()) && Log_1.Log.CheckError() && Log_1.Log.Error("TriggerVolume", 40, "[TsTransitionWorldPartitionTriggerVolume] 暂时不支持同时控制DataLayer显示的过渡和DataLayer隐藏的过渡, 可能存在表现问题, 请检查配置", ["Volume", UE.KismetSystemLibrary.GetPathName(this)], ["State";
+this.State]), (i.size && this.WasMatForActivatingDataLayersSet() || r.size && this.WasMatForDeactivatingDataLayersSet()) && !(1 === this.State ? this.WasSeqForSourceInSet() : this.WasSeqForSourceOutSet()) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("TriggerVolume", 40, "[TsTransitionWorldPartitionTriggerVolume] 设置了过渡DA和DataLayer, 但是没有设置过渡Seq, 可能存在表现问题, 请检查配置", ["Volume", UE.KismetSystemLibrary.GetPathName(this)], ["State";
 this.State]);
             let t = !0;
-            (ModelManager_1.ModelManager.TeleportModel?.IsTeleport || ModelManager_1.ModelManager.GameModeModel?.Loading) && (t = this.UseTransitionWhenTeleport ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("TriggerVolume", 39, "[TsTransitionWorldPartitionTriggerVolume] 正在进行传送或加载, 根据配置仍使用过渡效果, 可能存在表现问题, 请检查配置", ["Volume", UE.KismetSystemLibrary.GetPathName(this)], ["State";
-this.State]), !0) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("TriggerVolume", 39, "[TsTransitionWorldPartitionTriggerVolume] 正在进行传送或加载, 根据配置忽略过渡效果", ["Volume", UE.KismetSystemLibrary.GetPathName(this)], ["State";
+            (ModelManager_1.ModelManager.TeleportModel?.IsTeleport || ModelManager_1.ModelManager.GameModeModel?.Loading) && (t = this.UseTransitionWhenTeleport ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("TriggerVolume", 40, "[TsTransitionWorldPartitionTriggerVolume] 正在进行传送或加载, 根据配置仍使用过渡效果, 可能存在表现问题, 请检查配置", ["Volume", UE.KismetSystemLibrary.GetPathName(this)], ["State";
+this.State]), !0) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("TriggerVolume", 40, "[TsTransitionWorldPartitionTriggerVolume] 正在进行传送或加载, 根据配置忽略过渡效果", ["Volume", UE.KismetSystemLibrary.GetPathName(this)], ["State";
 this.State]), !1));
             var o = new DataLayerTransitionTask_1.DataLayersTransitionTask;
-            o.ToActivateDataLayerLabels = i;
-            o.ToDeactivateDataLayerLabels = r, t && (o.MatDataForActivating = this.MatForActivatingDataLayers; o.MatPathForActivating = this.MatPathForActivatingDataLayers; o.MatDataForActivatingLoaded = this.MatForActivatingDataLayersLoadingHandle === ResourceSystem_1.ResourceSystem.InvalidId; o.MatDataForDeactivating = this.MatForDeactivatingDataLayers; o.MatPathForDeactivating = this.MatPathForDeactivatingDataLayers; o.MatDataForDeactivatingLoaded = this.MatForDeactivatingDataLayersLoadingHandle === ResourceSystem_1.ResourceSystem.InvalidId; 1 === this.State ? (o.SeqData = this.SeqForSourceIn; o.SeqPath = this.SeqPathForSourceIn; o.SeqDataLoaded = this.SeqForSourceInLoadingHandle === ResourceSystem_1.ResourceSystem.InvalidId; o.SeqMarkBeforeModifyMat = this.SeqMarkBeforeModifyMatForSourceIn) : (o.SeqData = this.SeqForSourceOut; o.SeqPath = this.SeqPathForSourceOut; o.SeqDataLoaded = this.SeqForSourceOutLoadingHandle === ResourceSystem_1.ResourceSystem.InvalidId; o.SeqMarkBeforeModifyMat = this.SeqMarkBeforeModifyMatForSourceOut));
+            o.ToActivateDataLayerNames = i;
+            o.ToDeactivateDataLayerNames = r, t && (o.MatDataForActivating = this.MatForActivatingDataLayers; o.MatPathForActivating = this.MatPathForActivatingDataLayers; o.MatDataForActivatingLoaded = this.MatForActivatingDataLayersLoadingHandle === ResourceSystem_1.ResourceSystem.InvalidId; o.MatDataForDeactivating = this.MatForDeactivatingDataLayers; o.MatPathForDeactivating = this.MatPathForDeactivatingDataLayers; o.MatDataForDeactivatingLoaded = this.MatForDeactivatingDataLayersLoadingHandle === ResourceSystem_1.ResourceSystem.InvalidId; 1 === this.State ? (o.SeqData = this.SeqForSourceIn; o.SeqPath = this.SeqPathForSourceIn; o.SeqDataLoaded = this.SeqForSourceInLoadingHandle === ResourceSystem_1.ResourceSystem.InvalidId; o.SeqMarkBeforeModifyMat = this.SeqMarkBeforeModifyMatForSourceIn) : (o.SeqData = this.SeqForSourceOut; o.SeqPath = this.SeqPathForSourceOut; o.SeqDataLoaded = this.SeqForSourceOutLoadingHandle === ResourceSystem_1.ResourceSystem.InvalidId; o.SeqMarkBeforeModifyMat = this.SeqMarkBeforeModifyMatForSourceOut));
             o.ShouldWaitDataLayersActivateFinish = 0 < this.WaitDataLayerStreamingRadius;
             o.WaitDataLayerStreamingRadius = MathUtils_1.MathUtils.Clamp(this.WaitDataLayerStreamingRadius, 0, ResourceSystem_1.STREAMING_SOURCE_RADIUS);
             o.MaxTimeForWaitDataLayerActivateFinish = this.MaxTimeForWaitDataLayerActivateFinish;
             o.ShouldModifyBudgetDuringWaitDataLayerActivateFinish = !0;
-            o.TaskFinishCallback = this.OnTransitionTaskFinish, Log_1.Log.CheckInfo() && Log_1.Log.Info("TriggerVolume", 39, "[TsTransitionWorldPartitionTriggerVolume] 添加DataLayer过渡切换Task", ["Volume", UE.KismetSystemLibrary.GetPathName(this)], ["State";
-this.State], ["DataLayersToActivate", o.ToActivateDataLayerLabels], ["DataLayersToDeactivate", o.ToDeactivateDataLayerLabels]);
+            o.TaskFinishCallback = this.OnTransitionTaskFinish, Log_1.Log.CheckInfo() && Log_1.Log.Info("TriggerVolume", 40, "[TsTransitionWorldPartitionTriggerVolume] 添加DataLayer过渡切换Task", ["Volume", UE.KismetSystemLibrary.GetPathName(this)], ["State";
+this.State], ["DataLayersToActivate", o.ToActivateDataLayerNames], ["DataLayersToDeactivate", o.ToDeactivateDataLayerNames]);
             this.TransitionTaskQueue.Push(o);
             this.TryStartNextTask()
         }

@@ -4,13 +4,13 @@ function getTipsByNodeType(e)
 {
     return exports.nodeTips[e]
 }
-var EInformationViewType, EInformationBoardType, ESpecialGamePlayConfigType, EEnableSystemType, EGradingSystemVarType, ETrapDefenseSystemVarType, ESurvivorsRougeSystemVarType, EKurotatoSystemVarType, EMotorFightSystemVar, EFlagChallengeSystemVarType, EFlipperSystemVar, ERogueTowerTrialSystemVarType, ELogicProgramSpecialProcess, ESystemPromptType, EQuestScheduleUiType, EQuestScheduleType, EProgressBarLeftType, EBindingProgressType, EStatisticsEventType, EPlayerHitStatisticsType, EPlayerDamageInfoType, EChildQuest, EPhoneMessageProgressType, ESkillType, ESkillCategory, EUseSkillCheckType, ETargetBattleAttribute, EAttributeToTarget, ETakePhoto2TargetType, EOperation, ESpecialProcess, ETrapDefenseConditionStep, ECheckTrapDefenseEvent, ESurvivorsRougeConditionStep, EKurotatoConditionStep, ERhythmSpaceshipConditionStep, EFlipperConditionStep, ERollBlockInteractType, ERollBlockLaunchMethod, EAtomicProcess, EUseWeatherSwitchCheckType, ETetrisDirection, ETetrisLogicType, EArcadeGameplayType;
+var EInformationViewType, EInformationBoardType, ESpecialGamePlayConfigType, EEnableSystemType, EGradingSystemVarType, ETrapDefenseSystemVarType, ESurvivorsRougeSystemVarType, EKurotatoSystemVarType, EMotorFightSystemVar, EFlagChallengeSystemVarType, EFlipperSystemVar, ERogueTowerTrialSystemVarType, ELogicProgramSpecialProcess, ESystemPromptType, EQuestScheduleUiType, EQuestScheduleType, EProgressBarLeftType, EBindingProgressType, EStatisticsEventType, EPlayerHitStatisticsType, EPlayerDamageInfoType, EChildQuest, EPhoneMessageProgressType, ESkillType, ESkillCategory, EUseSkillCheckType, ETargetBattleAttribute, EAttributeToTarget, ETakePhoto2TargetType, EOperation, ESpecialProcess, ETrapDefenseConditionStep, ECheckTrapDefenseEvent, ESurvivorsRougeConditionStep, EKurotatoConditionStep, ERhythmSpaceshipConditionStep, EFlipperConditionStep, ERollBlockInteractType, ERollBlockLaunchMethod, EAtomicProcess, EUseWeatherSwitchCheckType, ERecallConditionType, ERecallOperation, ETetrisDirection, ETetrisLogicType, EArcadeGameplayType;
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
 exports.EAtomicProcess = exports.ERollBlockLaunchMethod = exports.ERollBlockInteractType = exports.EFlipperConditionStep = exports.ERhythmSpaceshipConditionStep = exports.EKurotatoConditionStep = exports.ESurvivorsRougeConditionStep = exports.ECheckTrapDefenseEvent = exports.ETrapDefenseConditionStep = exports.ESpecialProcess = exports.EOperation = exports.ETakePhoto2TargetType = exports.EAttributeToTarget = exports.ETargetBattleAttribute = exports.combatStateConfig = exports.EUseSkillCheckType = exports.elementGenreCnMap = exports.skillTypeCnMap = exports.skillGenreCnMap = exports.ESkillCategory = exports.ESkillType = exports.EPhoneMessageProgressType = exports.childQuestsForTest = exports.childQuestConfigs = exports.childQuestForLevelPlay = exports.childQuestForQuest = exports.EChildQuest = exports.EPlayerDamageInfoType = exports.EPlayerHitStatisticsType = exports.EStatisticsEventType = exports.EBindingProgressType = exports.EProgressBarLeftType = exports.EQuestScheduleType = exports.EQuestScheduleUiType = exports.ESystemPromptType = exports.ELogicProgramSpecialProcess = exports.ERogueTowerTrialSystemVarType = exports.EFlipperSystemVar = exports.EFlagChallengeSystemVarType = exports.EMotorFightSystemVar = exports.EKurotatoSystemVarType = exports.ESurvivorsRougeSystemVarType = exports.ETrapDefenseSystemVarType = exports.EGradingSystemVarType = exports.EEnableSystemType = exports.ESpecialGamePlayConfigType = exports.EInformationBoardType = exports.EInformationViewType = exports.getTipsByNodeType = exports.nodeTips = void 0;
-exports.EArcadeGameplayType = exports.ETetrisLogicType = exports.ETetrisDirection = exports.repeatBanList = exports.getSkillTypeFromCnName = exports.getSkillTypesCn = exports.flatBehaviorTree = exports.questRegionToCnName = exports.questCnNameToRegion = exports.questRegionCNMapper = exports.defaultQuestRegion = exports.questTypeToCnName = exports.questCnNameToType = exports.questTypeCNMapper = exports.defaultQuestType = exports.questSubTypeBinding = exports.questSubTypeCnMapper = exports.questFailedConfigs = exports.EUseWeatherSwitchCheckType = void 0;
+exports.EArcadeGameplayType = exports.ETetrisLogicType = exports.ETetrisDirection = exports.repeatBanList = exports.getSkillTypeFromCnName = exports.getSkillTypesCn = exports.flatBehaviorTree = exports.ERecallOperation = exports.ERecallConditionType = exports.questRegionToCnName = exports.questCnNameToRegion = exports.questRegionCNMapper = exports.defaultQuestRegion = exports.questTypeToCnName = exports.questCnNameToType = exports.questTypeCNMapper = exports.defaultQuestType = exports.questSubTypeBinding = exports.questSubTypeCnMapper = exports.questFailedConfigs = exports.EUseWeatherSwitchCheckType = void 0;
 exports.nodeTips = {
     Start: "",
     QuestSucceed: "任务完成，终止行为树",
@@ -235,7 +235,8 @@ exports.getTipsByNodeType = getTipsByNodeType,
         e.FinishTetris = "FinishTetris";
         e.FinishArcadeGameplay = "FinishArcadeGameplay";
         e.FinishKuroSimpleCombatKillMonster = "FinishKuroSimpleCombatKillMonster";
-        e.CrossSceneSyncKillMonster = "CrossSceneSyncKillMonster"
+        e.CrossSceneSyncKillMonster = "CrossSceneSyncKillMonster";
+        e.PlaybackShowTimeline = "PlaybackShowTimeline"
     }(EChildQuest = exports.EChildQuest || (exports.EChildQuest = {}));
 const childQuestAll = Object.values(EChildQuest);
 
@@ -381,6 +382,8 @@ exports.childQuestConfigs = {
     CrossSceneSyncKillMonster:
     {},
     CheckClientConditionGroup:
+    {},
+    PlaybackShowTimeline:
     {}
 };
 exports.childQuestsForTest = [], (EPhoneMessageProgressType = exports.EPhoneMessageProgressType || (exports.EPhoneMessageProgressType = {})).CompleteMessage = "CompleteMessage",
@@ -736,7 +739,18 @@ function getSkillTypeFromCnName(e)
         if (exports.skillTypeCnMap[t] === e) return t
 }
 exports.questCnNameToRegion = questCnNameToRegion;
-exports.questRegionToCnName = questRegionToCnName;
+exports.questRegionToCnName = questRegionToCnName,
+    function (e)
+    {
+        e.ByEntityType = "ByEntityType";
+        e.ByTemplate = "ByTemplate";
+        e.ByGroup = "ByGroup"
+    }(ERecallConditionType = exports.ERecallConditionType || (exports.ERecallConditionType = {})),
+    function (e)
+    {
+        e.Include = "Include";
+        e.Exclude = "Exclude"
+    }(ERecallOperation = exports.ERecallOperation || (exports.ERecallOperation = {}));
 exports.flatBehaviorTree = flatBehaviorTree;
 exports.getSkillTypesCn = getSkillTypesCn;
 exports.getSkillTypeFromCnName = getSkillTypeFromCnName;

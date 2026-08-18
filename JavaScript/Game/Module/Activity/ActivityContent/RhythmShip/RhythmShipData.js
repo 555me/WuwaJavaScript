@@ -42,7 +42,7 @@ class RhythmShipData extends ActivityData_1.ActivityBaseData
         {
             if (s.clu === Protocol_1.Aki.Protocol._eC.Proto_Resident)
                 for (const h of s.vlu) this.TaskInfoMap.set(h.s5n, h);
-            if (s.clu === Protocol_1.Aki.Protocol._eC.zx0)
+            if (s.clu === Protocol_1.Aki.Protocol._eC.UB0)
                 for (const f of s.vlu) this.LimitTaskInfoMap.set(f.s5n, f)
         }
         this.RoleUnlockList = t.OZg?.gxf ?? [];
@@ -87,7 +87,7 @@ class RhythmShipData extends ActivityData_1.ActivityBaseData
     }
     GetExDataRedPointShowState()
     {
-        return this.GetGotoRhythmShipBtnRedDotActive() || this.GetCanTaskGetReward(Protocol_1.Aki.Protocol._eC.Proto_Resident) || this.GetCanTaskGetReward(Protocol_1.Aki.Protocol._eC.zx0)
+        return this.GetGotoRhythmShipBtnRedDotActive() || this.GetCanTaskGetReward(Protocol_1.Aki.Protocol._eC.Proto_Resident) || this.GetCanTaskGetReward(Protocol_1.Aki.Protocol._eC.UB0)
     }
     GetRecommendQuestId()
     {

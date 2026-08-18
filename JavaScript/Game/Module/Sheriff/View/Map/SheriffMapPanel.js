@@ -40,14 +40,14 @@ class SheriffMapPanel extends WorldMapExtraUiPanel_1.WorldMapExtraUiPanel
         super(...arguments);
         this.OpenParam = void 0;
         this.lqe = void 0;
-        this.sWp = void 0;
-        this.MI0 = void 0;
-        this.EI0 = void 0;
-        this.II0 = 0;
-        this.TI0 = 1;
-        this.mtv = [];
+        this.uWp = void 0;
+        this.bI0 = void 0;
+        this.PI0 = void 0;
+        this.AI0 = 0;
+        this.UI0 = 1;
+        this.aiv = [];
         this.$pt = void 0;
-        this.Pxv = !0;
+        this.oey = !0;
         this.oAC = () =>
         {
             ModelManager_1.ModelManager.SheriffModel.ClearShopRedDot(), UiManager_1.UiManager.OpenView("SheriffShopView", void 0, (e, t) =>
@@ -57,7 +57,7 @@ class SheriffMapPanel extends WorldMapExtraUiPanel_1.WorldMapExtraUiPanel
         };
         this.nAc = (e, t, i) =>
         {
-            this.vLv()
+            this.rNv()
         };
         this.b7_ = () =>
         {
@@ -70,43 +70,43 @@ class SheriffMapPanel extends WorldMapExtraUiPanel_1.WorldMapExtraUiPanel
         this.$_p = () =>
         {
             var e = [];
-            0 === this.II0 && e.push(
+            0 === this.AI0 && e.push(
             {
                 NameId: "FunctionMap_Content_13",
-                GetToggleResultCallback: this.RI0,
-                SetToggleStateCallback: this.LI0
+                GetToggleResultCallback: this.DI0,
+                SetToggleStateCallback: this.xI0
             });
             this.ExtraUiPanelComponent.WorldMapUiComponent?.SecondaryUiComponent.ShowMapMarkTogglePanel(this.ParentUiItem, e)
         };
-        this.RI0 = () => LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SheriffHideCompletedMarkItem) ? 1 : 0;
-        this.LI0 = e => (LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SheriffHideCompletedMarkItem; 1 === e); this.ExtraUiPanelComponent.WorldMapUiComponent?.UpdateMarkItems(), !0);
-        this.mWp = () =>
+        this.DI0 = () => LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SheriffHideCompletedMarkItem) ? 1 : 0;
+        this.xI0 = e => (LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.SheriffHideCompletedMarkItem; 1 === e); this.ExtraUiPanelComponent.WorldMapUiComponent?.UpdateMarkItems(), !0);
+        this.vWp = () =>
         {
             var e = new SheriffMapMainTabItem_1.SheriffMapMainTabItem;
-            return e.SelectCallBack = this.wI0, e
+            return e.SelectCallBack = this.BI0, e
         };
-        this.wI0 = e =>
+        this.BI0 = e =>
         {
-            this.II0 = e.TabType;
-            this.bI0(e.TabType);
+            this.AI0 = e.TabType;
+            this.kI0(e.TabType);
             this.ExtraUiPanelComponent.RefreshExtraMark();
             this.ExtraUiPanelComponent.RefreshScaleParam();
             0 === e.TabType ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "SheriffMapEventTabShow") : 1 === e.TabType && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "SheriffMapQuestTabShow")
         };
-        this.PI0 = () =>
+        this.qI0 = () =>
         {
             var e = new SheriffMapSubTabItem_1.SheriffMapSubTabItem;
-            return e.ClickCallBack = this.AI0, e
+            return e.ClickCallBack = this.GI0, e
         };
-        this.AI0 = e =>
+        this.GI0 = e =>
         {
             switch (e.TabType)
             {
                 case 0:
-                    this.ExtraUiPanelComponent.WorldMapUiComponent?.SecondaryUiComponent.OpenUi(WorldMapDefine_1.ESecondaryPanel.SheriffCriminalPanel; this.ParentUiItem; this.TI0);
+                    this.ExtraUiPanelComponent.WorldMapUiComponent?.SecondaryUiComponent.OpenUi(WorldMapDefine_1.ESecondaryPanel.SheriffCriminalPanel; this.ParentUiItem; this.UI0);
                     break;
                 case 1:
-                    var t = ModelManager_1.ModelManager.SheriffModel.GetQuestState(this.TI0, 1);
+                    var t = ModelManager_1.ModelManager.SheriffModel.GetQuestState(this.UI0, 1);
                     i = t.TotalList.length - t.UnFinishList.length;
                     t.TotalList.length <= i ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("FunctionMap_Content_15") : (i = ModelManager_1.ModelManager.SheriffModel.GetTargetMapMarkIdByQuestIds(t.UnFinishList), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapNavigate,
                     {
@@ -116,7 +116,7 @@ class SheriffMapPanel extends WorldMapExtraUiPanel_1.WorldMapExtraUiPanel
                     }));
                     break;
                 case 2:
-                    var t = ModelManager_1.ModelManager.SheriffModel.GetQuestState(this.TI0, 2);
+                    var t = ModelManager_1.ModelManager.SheriffModel.GetQuestState(this.UI0, 2);
                     i = t.TotalList.length - t.UnFinishList.length;
                     t.TotalList.length <= i ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("FunctionMap_Content_16") : (i = ModelManager_1.ModelManager.SheriffModel.GetTargetMapMarkIdByQuestIds(t.UnFinishList), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapNavigate,
                     {
@@ -126,7 +126,7 @@ class SheriffMapPanel extends WorldMapExtraUiPanel_1.WorldMapExtraUiPanel
                     }))
             }
         };
-        this.Zb0 = e =>
+        this.AP0 = e =>
         {
             var t;
             i = ModelManager_1.ModelManager.SheriffModel.GetAnomalyInfo(e).MarkId;
@@ -151,7 +151,7 @@ class SheriffMapPanel extends WorldMapExtraUiPanel_1.WorldMapExtraUiPanel
                 {
                     this.ExtraUiPanelComponent.WorldMapUiComponent?.UpdateMarkItems()
                 })
-            }) : Log_1.Log.CheckError() && Log_1.Log.Error("Sheriff", 87, "获取不到异常事件标记", ["MarkId", i])
+            }) : Log_1.Log.CheckError() && Log_1.Log.Error("Sheriff", 88, "获取不到异常事件标记", ["MarkId", i])
         };
         this.Ilt = () =>
         {
@@ -166,17 +166,18 @@ this.oAC]]
     }
     async OnBeforeStartAsync()
     {
-        this.DI0(), await Promise.all([this.xI0();
-this.BI0()])
+        this.FI0(), await Promise.all([this.NI0();
+this.VI0()])
     }
     OnStart()
     {
         this.U3e();
-        this.b7_(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGotoAnomaly; this.Zb0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSheriffShopRedDotRefresh; this.b7_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshGoods; this.nAc);
+        this.b7_(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnGotoAnomaly; this.AP0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSheriffShopRedDotRefresh; this.b7_), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshGoods; this.nAc);
         this.$pt = new UiSequencePlayer_1.UiSequencePlayer(this.GetRootItem());
-        this.vLv()
+        this.rNv();
+        this.OpenParam?.OnPanelOpened?.()
     }
-    vLv()
+    rNv()
     {
         var e = ModelManager_1.ModelManager.SheriffModel.GetShopGoodsPriceInfo();
         LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(5), "Sheriff_Shop_2", e.Spent, e.AllNum)
@@ -196,18 +197,18 @@ this.BI0()])
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(618)
         })
     }
-    async BI0()
+    async VI0()
     {
-        this.EI0 = new CommonMapItemsView_1.CommonMapItemsView, await this.EI0.CreateThenShow(this.GetRootItem());
-        this.EI0.SetScaleSliderActive(!0);
-        this.EI0.SetSwitchButtonActive(!0);
-        this.EI0.SetBtnSwitchFunction(this.$_p)
+        this.PI0 = new CommonMapItemsView_1.CommonMapItemsView, await this.PI0.CreateThenShow(this.GetRootItem());
+        this.PI0.SetScaleSliderActive(!0);
+        this.PI0.SetSwitchButtonActive(!0);
+        this.PI0.SetBtnSwitchFunction(this.$_p)
     }
-    async xI0()
+    async NI0()
     {
-        this.sWp = new GenericLayout_1.GenericLayout(this.GetLayoutBase(7); this.mWp; this.GetItem(8).GetOwner()), await this.kI0()
+        this.uWp = new GenericLayout_1.GenericLayout(this.GetLayoutBase(7); this.vWp; this.GetItem(8).GetOwner()), await this.HI0()
     }
-    async kI0()
+    async HI0()
     {
         var e = [];
         e.push(
@@ -224,42 +225,42 @@ this.BI0()])
             TabTxt: "FunctionMap_Content_3",
             IsLock: !ModelManager_1.ModelManager.FunctionModel.IsOpen(10157),
             FunctionType: 10157
-        }), await this.sWp?.RefreshByDataAsync(e);
-        this.sWp?.SelectGridProxyByKey(this.qI0(), !0)
+        }), await this.uWp?.RefreshByDataAsync(e);
+        this.uWp?.SelectGridProxyByKey(this.jI0(), !0)
     }
-    qI0()
+    jI0()
     {
         return 0
     }
-    DI0()
+    FI0()
     {
-        this.MI0 = new GenericLayout_1.GenericLayout(this.GetLayoutBase(2); this.PI0)
+        this.bI0 = new GenericLayout_1.GenericLayout(this.GetLayoutBase(2); this.qI0)
     }
-    bI0(e)
+    kI0(e)
     {
         switch (e)
         {
-            case this.mtv.length = 0:
+            case this.aiv.length = 0:
                 var t = ModelManager_1.ModelManager.SheriffModel.GetAnomalyProgress();
-                this.aEv(0, "SP_IconMapMonster", "FunctionMap_Content_1", t.CompletedCount, t.TotalCount);
-                this.Pxv || this.Axv();
+                this.yxv(0, "SP_IconMapMonster", "FunctionMap_Content_1", t.CompletedCount, t.TotalCount);
+                this.oey || this.ney();
                 break;
             case 1:
                 var i;
-                t = ModelManager_1.ModelManager.SheriffModel.GetQuestState(this.TI0, 1);
-                a = ModelManager_1.ModelManager.SheriffModel.GetQuestState(this.TI0, 2);
-                0 < t.TotalList.length && (i = t.TotalList.length - t.UnFinishList.length; this.aEv(1, "SP_IconMap_Task_10_UI", "FunctionMap_Content_5", i, t.TotalList.length)), 0 < a.TotalList.length && (i = a.TotalList.length - a.UnFinishList.length; this.aEv(2, "SP_IconMap_Task_02_UI", "FunctionMap_Content_6", i, a.TotalList.length));
-                this.Pxv || this.hEv(t, a)
+                t = ModelManager_1.ModelManager.SheriffModel.GetQuestState(this.UI0, 1);
+                a = ModelManager_1.ModelManager.SheriffModel.GetQuestState(this.UI0, 2);
+                0 < t.TotalList.length && (i = t.TotalList.length - t.UnFinishList.length; this.yxv(1, "SP_IconMap_Task_10_UI", "FunctionMap_Content_5", i, t.TotalList.length)), 0 < a.TotalList.length && (i = a.TotalList.length - a.UnFinishList.length; this.yxv(2, "SP_IconMap_Task_02_UI", "FunctionMap_Content_6", i, a.TotalList.length));
+                this.oey || this.Sxv(t, a)
         }
-        this.Pxv = !1;
-        this.MI0?.RefreshByData(this.mtv);
+        this.oey = !1;
+        this.bI0?.RefreshByData(this.aiv);
         this.$pt?.PlayOrReplaySequenceByName("Switch");
         this.GetUiNiagara(10)?.ActivateSystem(!0)
     }
-    aEv(e, t, i, a, r)
+    yxv(e, t, i, a, r)
     {
         i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i);
-        this.mtv.push(
+        this.aiv.push(
         {
             TabType: e,
             TabIcon: ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t),
@@ -267,7 +268,7 @@ this.BI0()])
             IsFinished: r <= a
         })
     }
-    Axv()
+    ney()
     {
         var e = ModelManager_1.ModelManager.SheriffModel.GetTargetAnomalyMarkId();
         0 !== e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapNavigate,
@@ -277,9 +278,9 @@ this.BI0()])
             Focal: !1
         })
     }
-    hEv(t, i)
+    Sxv(t, i)
     {
-        var a = this.lEv(t.UnFinishList) ?? this.lEv(i.UnFinishList);
+        var a = this.Mxv(t.UnFinishList) ?? this.Mxv(i.UnFinishList);
         if (void 0 !== a) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapNavigate,
         {
             MarkId: a,
@@ -297,51 +298,51 @@ this.BI0()])
             }))
         }
     }
-    lEv(e)
+    Mxv(e)
     {
         for (const t of e)
             if (ModelManager_1.ModelManager.QuestNewModel?.IsTrackingQuest(t)) return ConfigManager_1.ConfigManager.SheriffConfig.GetQuestConfigByQuestId(t).MarkId
     }
     GetScaleSlider()
     {
-        return this.EI0?.GetScaleSlider()
+        return this.PI0?.GetScaleSlider()
     }
     GetDefaultMapScale()
     {
-        var e = ConfigManager_1.ConfigManager.SheriffConfig.GetZoneConfigById(this.TI0).MapId;
+        var e = ConfigManager_1.ConfigManager.SheriffConfig.GetZoneConfigById(this.UI0).MapId;
         e = ConfigManager_1.ConfigManager.SheriffConfig.GetMapConfigById(e);
-        return 0 === this.II0 ? e.BigMapDefaultScale : e.QuestMapDefaultScale
+        return 0 === this.AI0 ? e.BigMapDefaultScale : e.QuestMapDefaultScale
     }
     GetMaxMapScale()
     {
-        var e = ConfigManager_1.ConfigManager.SheriffConfig.GetZoneConfigById(this.TI0).MapId;
+        var e = ConfigManager_1.ConfigManager.SheriffConfig.GetZoneConfigById(this.UI0).MapId;
         e = ConfigManager_1.ConfigManager.SheriffConfig.GetMapConfigById(e);
-        return 0 === this.II0 ? e.BigMapMaxScale : e.QuestMapMaxScale
+        return 0 === this.AI0 ? e.BigMapMaxScale : e.QuestMapMaxScale
     }
     GetMinMapScale()
     {
-        var e = ConfigManager_1.ConfigManager.SheriffConfig.GetZoneConfigById(this.TI0).MapId;
+        var e = ConfigManager_1.ConfigManager.SheriffConfig.GetZoneConfigById(this.UI0).MapId;
         e = ConfigManager_1.ConfigManager.SheriffConfig.GetMapConfigById(e);
-        return 0 === this.II0 ? e.BigMapMinScale : e.QuestMapMinScale
+        return 0 === this.AI0 ? e.BigMapMinScale : e.QuestMapMinScale
     }
     GetTileRange()
     {
-        var e = ConfigManager_1.ConfigManager.SheriffConfig.GetZoneConfigById(this.TI0).MapId;
+        var e = ConfigManager_1.ConfigManager.SheriffConfig.GetZoneConfigById(this.UI0).MapId;
         return (ConfigManager_1.ConfigManager.SheriffConfig?.GetMapConfigById(e))?.TileRange
     }
     GetUnlockFogs()
     {
-        var e = ConfigManager_1.ConfigManager.SheriffConfig.GetZoneConfigById(this.TI0).MapId;
+        var e = ConfigManager_1.ConfigManager.SheriffConfig.GetZoneConfigById(this.UI0).MapId;
         e = ConfigManager_1.ConfigManager.SheriffConfig?.GetMapConfigById(e);
         if (e && 0 !== e.UnlockFogs.length) return e.UnlockFogs
     }
     GetExtraMarkTypes()
     {
-        return [0 === this.II0 ? 49 : 50]
+        return [0 === this.AI0 ? 49 : 50]
     }
     GetExtraMarkIds()
     {
-        var e = ConfigManager_1.ConfigManager.SheriffConfig.GetZoneConfigById(this.TI0).MapId;
+        var e = ConfigManager_1.ConfigManager.SheriffConfig.GetZoneConfigById(this.UI0).MapId;
         e = ConfigManager_1.ConfigManager.SheriffConfig?.GetMapConfigById(e);
         if (e && 0 !== e.UnlockFogs.length) return e.ExtraMarkIds
     }
@@ -358,7 +359,7 @@ this.BI0()])
     }
     GetCustomClickRange()
     {
-        return 0 === this.II0 ? CUSTOM_CLICK_RANGE : void 0
+        return 0 === this.AI0 ? CUSTOM_CLICK_RANGE : void 0
     }
     OnClickMarkItem(e)
     {
@@ -370,8 +371,8 @@ this.BI0()])
             const i = ModelManager_1.ModelManager.SheriffModel.GetAnomalyInfo(t.Id);
             this.ExtraUiPanelComponent.WorldMapUiComponent?.SecondaryUiComponent.IsInternalSecondaryUiOpen() ? this.ExtraUiPanelComponent.WorldMapUiComponent?.SecondaryUiComponent.CloseUi(() =>
             {
-                this.GI0(i)
-            }, !0) : this.GI0(i);
+                this.$I0(i)
+            }, !0) : this.$I0(i);
             this.ClickMarkItemRet.IsExtraUiLogic = !0;
             this.ClickMarkItemRet.IsNeedSelected = !1
         }
@@ -383,7 +384,7 @@ this.BI0()])
     {
         return !this.ExtraUiPanelComponent.WorldMapUiComponent?.SecondaryUiComponent.IsSecondaryUiOpening
     }
-    GI0(e)
+    $I0(e)
     {
         ActivityControllerHolder_1.ActivityControllerHolder.SheriffController.OpenSheriffReportPop(e.CriminalId, !0)
     }
@@ -393,7 +394,7 @@ this.BI0()])
     }
     OnBeforeDestroy()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGotoAnomaly; this.Zb0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSheriffShopRedDotRefresh; this.b7_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGoods; this.nAc)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnGotoAnomaly; this.AP0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSheriffShopRedDotRefresh; this.b7_), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGoods; this.nAc)
     }
 }
 exports.SheriffMapPanel = SheriffMapPanel;

@@ -162,7 +162,7 @@ class FloroRanchUiCardItem extends FloroRanchUiItemBase_1.FloroRanchUiItemBase
     }
     async MoveToItem(i)
     {
-        this.TDe && (Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanchUiCardItem 已经有一个计时器在运行"); this._1o());
+        this.TDe && (Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 59, "FloroRanchUiCardItem 已经有一个计时器在运行"); this._1o());
         this.cAo = new CustomPromise_1.CustomPromise;
         var t = Vector_1.Vector.Create(this.RootActor.GetTransform().GetLocation());
         e = (this.Igo.DeepCopy(t); i.GetWidth() / 2);
@@ -176,7 +176,7 @@ class FloroRanchUiCardItem extends FloroRanchUiItemBase_1.FloroRanchUiItemBase
     }
     async MoveToOriginalPosition()
     {
-        this.TDe && (Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 58, "FloroRanchUiCardItem 已经有一个计时器在运行"); this._1o());
+        this.TDe && (Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 59, "FloroRanchUiCardItem 已经有一个计时器在运行"); this._1o());
         this.cAo = new CustomPromise_1.CustomPromise;
         var i = Vector_1.Vector.Create(this.RootActor.GetTransform().GetLocation());
         i = (this.Igo.DeepCopy(i); this.l$t = Vector_1.Vector.Create(this.M$e); this.l$t.Subtraction(i; this.xsr); this.n3u(i; this.l$t));

@@ -38,7 +38,7 @@ class ReConnectModel extends ModelBase_1.ModelBase
         this.Pso = CommonParamById_1.configCommonParamById.GetIntConfig("max_try_reconnect_count") ?? 3;
         this.xso = CommonParamById_1.configCommonParamById.GetIntConfig("reconnect_count_per_try") ?? 3;
         this.qso = CommonParamById_1.configCommonParamById.GetIntConfig("reconnect_channel_close_seconds") ?? 60;
-        this.bso = CommonParamById_1.configCommonParamById.GetIntConfig("reconnect_show_mask_timeout_ms") ?? 1e3, -1 === UE.KismetSystemLibrary.GetCommandLine().search("-InfinityReconnect") ? this.Tso = !1 : (this.Tso = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Reconnect", 41, "[InfinityReconnect] Enable infinity reconnect.")), !0
+        this.bso = CommonParamById_1.configCommonParamById.GetIntConfig("reconnect_show_mask_timeout_ms") ?? 1e3, -1 === UE.KismetSystemLibrary.GetCommandLine().search("-InfinityReconnect") ? this.Tso = !1 : (this.Tso = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Reconnect", 42, "[InfinityReconnect] Enable infinity reconnect.")), !0
     }
     OnClear()
     {
@@ -165,7 +165,7 @@ class ReConnectModel extends ModelBase_1.ModelBase
     }
     set LastNetworkType(e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Reconnect", 30, "set LastNetworkType", ["old";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Reconnect", 31, "set LastNetworkType", ["old";
 this.Oso], ["new", e]);
         this.Oso = e
     }

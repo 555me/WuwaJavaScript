@@ -111,7 +111,7 @@ class LoginDebugView extends UiViewBase_1.UiViewBase
         this.lLu = e =>
         {
             var i = ModelManager_1.ModelManager.LoginModel.GetServerInfoList();
-            i ? (i = i[e]) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 63, "切换服务器IP", ["ServerIp", i.Ip]); this.GetInputText(14).SetText(i.Ip)) : Log_1.Log.CheckError() && Log_1.Log.Error("Login", 63, "切换服务器IP失败, 服务器列表为空", ["SelectIndex", e])
+            i ? (i = i[e]) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 64, "切换服务器IP", ["ServerIp", i.Ip]); this.GetInputText(14).SetText(i.Ip)) : Log_1.Log.CheckError() && Log_1.Log.Error("Login", 64, "切换服务器IP失败, 服务器列表为空", ["SelectIndex", e])
         };
         this.D3t = (e, i, o) =>
         {
@@ -126,7 +126,7 @@ class LoginDebugView extends UiViewBase_1.UiViewBase
         this.R3t = (e = 0, i; o = void 0; t = !0) =>
         {
             var r;
-            void 0 !== this.IRe && (TimerSystem_1.GameplayTimerSystem.Remove(this.IRe); this.IRe = void 0), ModelManager_1.ModelManager.LoginModel.AddExtraServer(), o && ((r = Json_1.Json.Parse(o)) ? ModelManager_1.ModelManager.LoginModel.AddServerInfos(r) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 41, "序列化ServerInfo失败", ["JsonData", o])), t && ModelManager_1.ModelManager.LoginModel.AddDataTableServers();
+            void 0 !== this.IRe && (TimerSystem_1.GameplayTimerSystem.Remove(this.IRe); this.IRe = void 0), ModelManager_1.ModelManager.LoginModel.AddExtraServer(), o && ((r = Json_1.Json.Parse(o)) ? ModelManager_1.ModelManager.LoginModel.AddServerInfos(r) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 42, "序列化ServerInfo失败", ["JsonData", o])), t && ModelManager_1.ModelManager.LoginModel.AddDataTableServers();
             this.U3t()
         }
     }
@@ -192,7 +192,7 @@ this.zIa]]
     _Lu()
     {
         var e = this.tFn() ?? "";
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 63, "设置服务器IP", ["ServerIp", e]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Login", 64, "设置服务器IP", ["ServerIp", e]);
         this.GetInputText(14).SetText(e)
     }
     x3t()

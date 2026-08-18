@@ -29,13 +29,13 @@ class RewardExploreRoguelikeBossChallengeItem extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.og0 = void 0;
-        this.ng0 = void 0;
-        this.sg0 = () =>
+        this.ug0 = void 0;
+        this.cg0 = void 0;
+        this.dg0 = () =>
         {
-            if (this.ng0)
+            if (this.cg0)
             {
-                var i = this.ng0.GetLayoutItemList();
+                var i = this.cg0.GetLayoutItemList();
                 s = i.length - 1;
                 for (let e = 0; e < i.length; e++) i[e].SetArrowVisible(e < s)
             }
@@ -48,13 +48,13 @@ class RewardExploreRoguelikeBossChallengeItem extends UiPanelBase_1.UiPanelBase
     }
     async OnBeforeStartAsync()
     {
-        this.og0 = new RoguelikeResultRecordItem, await this.og0.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
+        this.ug0 = new RoguelikeResultRecordItem, await this.ug0.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
         var e = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_RougueBossItem"; this.GetHorizontalLayout(1).RootUIComp);
-        this.ng0 = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1); this.oof, e)
+        this.cg0 = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1); this.oof, e)
     }
     Refresh(e)
     {
-        this.og0?.Refresh(e);
+        this.ug0?.Refresh(e);
         this.cof(e)
     }
     cof(i)
@@ -70,13 +70,13 @@ class RewardExploreRoguelikeBossChallengeItem extends UiPanelBase_1.UiPanelBase
                 e < i.FinishedBossIdList.length ? (o.Id = i.FinishedBossIdList[e]; o.State = 0) : e === i.FinishedBossIdList.length && void 0 !== i.CurrentBossId && 0 !== i.CurrentBossId ? (o.Id = i.CurrentBossId; o.State = 1) : (o.Id = 0; o.State = 2);
                 o.IsSpecial = s === e, t.push(o)
             }
-            this.ng0?.RefreshByData(t; this.sg0)
+            this.cg0?.RefreshByData(t; this.dg0)
         }
     }
     OnBeforeDestroy()
     {
-        this.og0 = void 0;
-        this.ng0 = void 0
+        this.ug0 = void 0;
+        this.cg0 = void 0
     }
 }
 exports.RewardExploreRoguelikeBossChallengeItem = RewardExploreRoguelikeBossChallengeItem;

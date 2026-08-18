@@ -65,17 +65,17 @@ class LevelGeneralContextUtil
                 case Protocol_1.Aki.Protocol.TOs.xvs:
                     e = LevelGeneralContextDefine_1.QuestContext.Create(t.xvs.B5n, t.fvs);
                     break;
-                case Protocol_1.Aki.Protocol.TOs.hM0:
-                    e = LevelGeneralContextDefine_1.QuestContext.Create(t.hM0.cM0, t.fvs);
+                case Protocol_1.Aki.Protocol.TOs.EM0:
+                    e = LevelGeneralContextDefine_1.QuestContext.Create(t.EM0.LM0, t.fvs);
                     break;
-                case Protocol_1.Aki.Protocol.TOs.lM0:
-                    e = LevelGeneralContextDefine_1.QuestContext.Create(t.lM0.cM0, t.fvs);
+                case Protocol_1.Aki.Protocol.TOs.IM0:
+                    e = LevelGeneralContextDefine_1.QuestContext.Create(t.IM0.LM0, t.fvs);
                     break;
-                case Protocol_1.Aki.Protocol.TOs._M0:
-                    e = LevelGeneralContextDefine_1.QuestContext.Create(t._M0.cM0, t.fvs);
+                case Protocol_1.Aki.Protocol.TOs.TM0:
+                    e = LevelGeneralContextDefine_1.QuestContext.Create(t.TM0.LM0, t.fvs);
                     break;
-                case Protocol_1.Aki.Protocol.TOs.uM0:
-                    e = LevelGeneralContextDefine_1.QuestContext.Create(t.uM0.cM0, t.fvs);
+                case Protocol_1.Aki.Protocol.TOs.RM0:
+                    e = LevelGeneralContextDefine_1.QuestContext.Create(t.RM0.LM0, t.fvs);
                     break;
                 case Protocol_1.Aki.Protocol.TOs.bvs:
                     e = LevelGeneralContextUtil.AUe(t.fvs, t.bvs.ups);

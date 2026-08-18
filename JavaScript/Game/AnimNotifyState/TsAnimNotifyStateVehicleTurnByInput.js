@@ -3,15 +3,15 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-Quat_1 = require("../../Core/Utils/Math/Quat");
+const Quat_1 = require("../../Core/Utils/Math/Quat");
 Rotator_1 = require("../../Core/Utils/Math/Rotator");
 Vector_1 = require("../../Core/Utils/Math/Vector");
 MathUtils_1 = require("../../Core/Utils/MathUtils");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 TsBaseVehicle_1 = require("../NewWorld/Vehicle/TsBaseVehicle");
 GravityUtils_1 = require("../Utils/GravityUtils");
-class TsAnimNotifyStateVehicleTurnByInput extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateVehicleTurnByInput extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -23,7 +23,9 @@ class TsAnimNotifyStateVehicleTurnByInput extends UE.KuroAnimNotifyState
         this.RollInterpolationSpeed = 5
     }
     Constructor()
-    {}
+    {
+        super.Constructor()
+    }
     K2_NotifyBegin(t, e, i)
     {
         var n, u;

@@ -52,7 +52,7 @@ class LevelEventSportsState extends LevelGeneralBase_1.LevelEventBase
         let r = void 0;
         var o;
         a = this.thh(t);
-        (r = "Player" === e.Target.Type ? Global_1.Global.BaseCharacter?.GetEntityNoBlueprint() : r) ? (o = "180700235" === a, Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 50, "进入滑雪模式", ["Type", t.Type], ["ContextSource", a], ["NeedSetBase", o]); r.GetComponent(39)?.EnterSkiMode(e, o)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "目前仅Role支持触发滑雪模式", ["ContextType", t.Type], ["ContextSource", a])
+        (r = "Player" === e.Target.Type ? Global_1.Global.BaseCharacter?.GetEntityNoBlueprint() : r) ? (o = "180700235" === a, Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 51, "进入滑雪模式", ["Type", t.Type], ["ContextSource", a], ["NeedSetBase", o]); r.GetComponent(39)?.EnterSkiMode(e, o)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 51, "目前仅Role支持触发滑雪模式", ["ContextType", t.Type], ["ContextSource", a])
     }
     HRe(e, t)
     {
@@ -68,7 +68,7 @@ class LevelEventSportsState extends LevelGeneralBase_1.LevelEventBase
         }
         let r = void 0;
         var o = this.thh(t);
-        (r = "Player" === e.Target.Type ? Global_1.Global.BaseCharacter?.GetEntityNoBlueprint() : r) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 50, "退出滑雪模式", ["Type", t.Type], ["ContextSource", o]); r.GetComponent(39)?.ExitSkiMode()) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 50, "目前仅Role支持关闭滑雪模式", ["ContextType", t.Type], ["ContextSource", o])
+        (r = "Player" === e.Target.Type ? Global_1.Global.BaseCharacter?.GetEntityNoBlueprint() : r) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 51, "退出滑雪模式", ["Type", t.Type], ["ContextSource", o]); r.GetComponent(39)?.ExitSkiMode()) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 51, "目前仅Role支持关闭滑雪模式", ["ContextType", t.Type], ["ContextSource", o])
     }
     jRe(e, t)
     {

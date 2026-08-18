@@ -45,7 +45,7 @@ class LoadingModel extends ModelBase_1.ModelBase
         this.BGc = void 0;
         this.Fu1 = void 0;
         this.etd = void 0;
-        this.XD0 = void 0
+        this.bx0 = void 0
     }
     get TipTime()
     {
@@ -120,7 +120,7 @@ class LoadingModel extends ModelBase_1.ModelBase
     GetOpenLoadingViewName()
     {
         var e;
-        return void 0 !== this.XD0 && this.XD0 === IAction_1.ECustomScreenLoading.Cyberpunk ? "CyberpunkLoadingView" : this.Fu1 ? "RoleLoadingView" : (e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(); this.Dd1(e, !0) || this.Dd1(this.LastInstanceId, !1) || "LoadingView")
+        return void 0 !== this.bx0 && this.bx0 === IAction_1.ECustomScreenLoading.Cyberpunk ? "CyberpunkLoadingView" : this.Fu1 ? "RoleLoadingView" : (e = ModelManager_1.ModelManager.CreatureModel.GetInstanceId(); this.Dd1(e, !0) || this.Dd1(this.LastInstanceId, !1) || "LoadingView")
     }
     Dd1(e, i)
     {
@@ -183,11 +183,11 @@ class LoadingModel extends ModelBase_1.ModelBase
     }
     SetCustomLoadingViewType(e)
     {
-        this.XD0 = e
+        this.bx0 = e
     }
     GetCustomLoadingViewType()
     {
-        return this.XD0
+        return this.bx0
     }
     SetSpecialCustomLoadingInfo(e)
     {
@@ -206,7 +206,7 @@ class LoadingModel extends ModelBase_1.ModelBase
     {
         return this.ypi = !1;
         this.Dvi = !1;
-        this.XD0 = void 0;
+        this.bx0 = void 0;
         this.ReachHandleQueue.Clear(), !0
     }
 }

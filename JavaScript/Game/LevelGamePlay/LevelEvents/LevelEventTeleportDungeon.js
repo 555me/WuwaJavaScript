@@ -28,7 +28,7 @@ class LevelEventTeleportDungeon extends LevelGeneralBase_1.LevelEventBase
     }
     ExecuteInGm(e, r, o)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("InstanceDungeon", 36, "[LevelEventTeleportDungeon]ExecuteInGm");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("InstanceDungeon", 37, "[LevelEventTeleportDungeon]ExecuteInGm");
         this.FinishExecute(!0)
     }
     ExecuteNew(e, r)

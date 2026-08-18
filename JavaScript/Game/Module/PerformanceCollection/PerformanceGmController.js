@@ -69,7 +69,7 @@ class PerformanceGmController
         {
             var t;
             o = r[e];
-            o.Entity.GetComponent(3)?.Owner !== Global_1.Global.BaseCharacter && (o = o.Entity.GetComponent(0).GetCreatureDataId(), (t = new Protocol_1.Aki.Protocol.Gzn).VVn = 0; t.P8n = "@GmRemoveMonster " + o, Net_1.Net.Call(22424, t, () =>
+            o.Entity.GetComponent(3)?.Owner !== Global_1.Global.BaseCharacter && (o = o.Entity.GetComponent(0).GetCreatureDataId(), (t = new Protocol_1.Aki.Protocol.Gzn).VVn = 0; t.P8n = "@GmRemoveMonster " + o, Net_1.Net.Call(25544, t, () =>
             {}))
         }
         return !0
@@ -109,11 +109,11 @@ class PerformanceGmController
     }
     static OpenWorldEntityCatchMode(e)
     {
-        PerformanceController_1.PerformanceController.IsOpenCatchWorldEntity = "0" !== e[0], Log_1.Log.CheckInfo() && Log_1.Log.Info("Performance", 35, "捕捉WorldEntityName " + PerformanceController_1.PerformanceController.IsOpenCatchWorldEntity)
+        PerformanceController_1.PerformanceController.IsOpenCatchWorldEntity = "0" !== e[0], Log_1.Log.CheckInfo() && Log_1.Log.Info("Performance", 36, "捕捉WorldEntityName " + PerformanceController_1.PerformanceController.IsOpenCatchWorldEntity)
     }
     static EntityPerformanceTestSingle(e)
     {
-        this.IgnoreBattle() || Log_1.Log.CheckInfo() && Log_1.Log.Info("Performance", 35, "忽略战斗失效");
+        this.IgnoreBattle() || Log_1.Log.CheckInfo() && Log_1.Log.Info("Performance", 36, "忽略战斗失效");
         var r = Global_1.Global.BaseCharacter.D_GetTransform();
         const t = ModelManager_1.ModelManager.CreatureModel.GetEntityTemplate(Number(e[0]));
         if (!t) return !1;
@@ -124,7 +124,7 @@ class PerformanceGmController
         return TimerSystem_1.TimerSystem.Delay(() =>
         {
             var e = this.s5i();
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Performance", 35, "EntityPerformanceTestSingle", ["CId", t.Id], ["Name", t.Name], ["Score", 100 * e]), PerformanceController_1.PerformanceController.SetEntityTickPerformanceTest(!1), cpp_1.FKuroGameBudgetAllocatorInterface.SetUpdateCompensateEnable(1)
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Performance", 36, "EntityPerformanceTestSingle", ["CId", t.Id], ["Name", t.Name], ["Score", 100 * e]), PerformanceController_1.PerformanceController.SetEntityTickPerformanceTest(!1), cpp_1.FKuroGameBudgetAllocatorInterface.SetUpdateCompensateEnable(1)
         }, e), !0
     }
     static OTn(e)
@@ -135,7 +135,7 @@ class PerformanceGmController
     {
         var e = Number(e[0]);
         r = this.n2u(e);
-        this.IgnoreBattle() || Log_1.Log.CheckInfo() && Log_1.Log.Info("Performance", 35, "忽略战斗失效"), cpp_1.FKuroGameBudgetAllocatorInterface.SetUpdateCompensateEnable(0), PerformanceController_1.PerformanceController.SetEntityTickPerformanceTest(!0);
+        this.IgnoreBattle() || Log_1.Log.CheckInfo() && Log_1.Log.Info("Performance", 36, "忽略战斗失效"), cpp_1.FKuroGameBudgetAllocatorInterface.SetUpdateCompensateEnable(0), PerformanceController_1.PerformanceController.SetEntityTickPerformanceTest(!0);
         const t = [];
         var o = Global_1.Global.BaseCharacter.GetTransform();
         for (const n of ModelManager_1.ModelManager.CreatureModel.GetAllEntityTemplate(!0).values())
@@ -146,17 +146,17 @@ class PerformanceGmController
                 this.ClearEntityPerformanceTestPromise();
                 this.NewEntityPerformanceTestPromise();
                 for (let e = 0; e < ENTITY_PERFORMANCE_TEST_NUM; e++) WorldFunctionLibrary_1.default.TestSpawnTemplateEntityPush(BigInt(ControllerHolder_1.ControllerHolder.CreatureController.GenUniqueId()), n.Id, 1, o, 0);
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("Performance", 35, "EntityPerformanceTestAll Born", ["CId", n.Id], ["Name", n.Name]);
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Performance", 36, "EntityPerformanceTestAll Born", ["CId", n.Id], ["Name", n.Name]);
                 a = 5 * TimeUtil_1.TimeUtil.InverseMillisecond;
                 TimerSystem_1.TimerSystem.Delay(() =>
                 {
                     var e;
                     r = this.s5i(); -
-                    1 === r ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Performance", 35, "EntityPerformanceTestAll ClearEntityButRole Error", ["CId", n.Id], ["Name", n.Name]); this.EntityPerformanceTestPromise.SetResult(!1)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Performance", 35, "EntityPerformanceTestAll", ["CId", n.Id], ["Name", n.Name], ["EntityTickTime(ms)", r.toFixed(3)]), (e = new EntityPerformanceResult).BlueprintType = n.BlueprintType; e.EntityName = n.Name; e.Score = Math.floor(r * TimeUtil_1.TimeUtil.InverseMillisecond) / 10, t.push(e); this.EntityPerformanceTestPromise.SetResult(!0))
+                    1 === r ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Performance", 36, "EntityPerformanceTestAll ClearEntityButRole Error", ["CId", n.Id], ["Name", n.Name]); this.EntityPerformanceTestPromise.SetResult(!1)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Performance", 36, "EntityPerformanceTestAll", ["CId", n.Id], ["Name", n.Name], ["EntityTickTime(ms)", r.toFixed(3)]), (e = new EntityPerformanceResult).BlueprintType = n.BlueprintType; e.EntityName = n.Name; e.Score = Math.floor(r * TimeUtil_1.TimeUtil.InverseMillisecond) / 10, t.push(e); this.EntityPerformanceTestPromise.SetResult(!0))
                 }, a), await this.EntityPerformanceTestPromise.Promise
             }
         }
-        return PerformanceController_1.PerformanceController.SetEntityTickPerformanceTest(!1), t.sort((e, r) => e.Score - r.Score), cpp_1.FKuroGameBudgetAllocatorInterface.SetUpdateCompensateEnable(1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TestManuallyGarbageCollection), Log_1.Log.CheckInfo() && Log_1.Log.Info("Performance", 35, Json_1.Json.Stringify(t, 2)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Performance", 35, "EntityPerformanceTestAll Finish"), !0
+        return PerformanceController_1.PerformanceController.SetEntityTickPerformanceTest(!1), t.sort((e, r) => e.Score - r.Score), cpp_1.FKuroGameBudgetAllocatorInterface.SetUpdateCompensateEnable(1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.TestManuallyGarbageCollection), Log_1.Log.CheckInfo() && Log_1.Log.Info("Performance", 36, Json_1.Json.Stringify(t, 2)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Performance", 36, "EntityPerformanceTestAll Finish"), !0
     }
     static SetPlayerPerformanceTestMode(e)
     {

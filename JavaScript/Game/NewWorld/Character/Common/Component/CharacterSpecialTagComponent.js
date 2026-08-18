@@ -33,14 +33,14 @@ class SpecialTagListener
         this.yzt = void 0;
         this.Osg = (t, e) =>
         {
-            this.xsg = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[SpecialTagListener] TagListenerStateChange", ["tagId", t], ["tagExist", e]);
+            this.xsg = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[SpecialTagListener] TagListenerStateChange", ["tagId", t], ["tagExist", e]);
             this._Fe(0);
             this.Gsg()
         };
         this.Fsg = (t, e) =>
         {
-            e ? this.qsg.has(t) || (this.qsg.add(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[SpecialTagListener] ForbidTagSet", ["add", t], ["size";
-this.qsg.size])) : this.qsg.has(t) && (this.qsg.delete(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Character", 42, "[SpecialTagListener] ForbidTagSet", ["delete", t], ["size";
+            e ? this.qsg.has(t) || (this.qsg.add(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[SpecialTagListener] ForbidTagSet", ["add", t], ["size";
+this.qsg.size])) : this.qsg.has(t) && (this.qsg.delete(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Character", 43, "[SpecialTagListener] ForbidTagSet", ["delete", t], ["size";
 this.qsg.size]);
             this._Fe(0);
             this.Gsg()
@@ -67,16 +67,16 @@ this.qsg.size]);
         if (this.Lie)
         {
             var t = 0 < this.qsg.size || !this.xsg || !this.lNe;
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[SpecialTagListener] UpdateTargetTagList", ["forbid";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[SpecialTagListener] UpdateTargetTagList", ["forbid";
 this.qsg.size], ["HasListenerTag";
 this.xsg], ["Condition";
 this.lNe]);
-            for (const e of this.ksg) t || this.Lie.HasTag(e) || (this.Lie.AddTag(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[SpecialTagListener] AddTag", ["tag", e])), t && this.Lie.HasTag(e) && (this.Lie.RemoveTag(e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Character", 42, "[SpecialTagListener] RemoveTag", ["tag", e])
+            for (const e of this.ksg) t || this.Lie.HasTag(e) || (this.Lie.AddTag(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[SpecialTagListener] AddTag", ["tag", e])), t && this.Lie.HasTag(e) && (this.Lie.RemoveTag(e), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Character", 43, "[SpecialTagListener] RemoveTag", ["tag", e])
         }
     }
     _Fe(t)
     {
-        return !!this.yzt && (t = this.yzt(t); this.lNe !== t) && (this.lNe = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 42, "[SpecialTagListener] SetCondition", ["value", t]), !0)
+        return !!this.yzt && (t = this.yzt(t); this.lNe !== t) && (this.lNe = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 43, "[SpecialTagListener] SetCondition", ["value", t]), !0)
     }
     UpdateCondition(t)
     {

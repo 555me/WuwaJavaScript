@@ -44,17 +44,17 @@ class MainRoleController extends UiControllerBase_1.UiControllerBase
     static SendRoleSexChangeRequest(e)
     {
         var r = Protocol_1.Aki.Protocol.Lus.create();
-        r.v7n = e, Net_1.Net.Call(19816, r; e =>
+        r.v7n = e, Net_1.Net.Call(25431, r; e =>
         {
-            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.WorldLevelModel.Sex = e.v7n; this.U1o(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRoleChangeEnd)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26450))
+            e && (e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs ? (ModelManager_1.ModelManager.WorldLevelModel.Sex = e.v7n; this.U1o(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRoleChangeEnd)) : ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25854))
         })
     }
     static SendRoleElementChangeRequest(e)
     {
         var r = Protocol_1.Aki.Protocol.Dus.create();
-        r.wHn = e, Net_1.Net.Call(29633, r; e =>
+        r.wHn = e, Net_1.Net.Call(16331, r; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 18006) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRoleChangeEnd); this.U1o()))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26044) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRoleChangeEnd); this.U1o()))
         })
     }
     static U1o()
@@ -63,19 +63,19 @@ class MainRoleController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(22805; e =>
+        Net_1.Net.Register(22372; e =>
         {
             var r = e.Mxs;
             e = e.J6n;
-            ModelManager_1.ModelManager.PhantomBattleModel.DeleteBattleData(r), ModelManager_1.ModelManager.RoleModel.RoleChange(r, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 43, "角色转换成功: ", ["sourceRoleId", r], ["roleInfo!.Proto_RoleId", e.Q6n])
-        }), Net_1.Net.Register(28123; e =>
+            ModelManager_1.ModelManager.PhantomBattleModel.DeleteBattleData(r), ModelManager_1.ModelManager.RoleModel.RoleChange(r, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 44, "角色转换成功: ", ["sourceRoleId", r], ["roleInfo!.Proto_RoleId", e.Q6n])
+        }), Net_1.Net.Register(29988; e =>
         {
             e && (ModelManager_1.ModelManager.RoleModel.UpdateCanChangeRoleIdList(e.Sxs), ModelManager_1.ModelManager.MainRoleModel.UpdateCanChangeSexTime(Number(MathUtils_1.MathUtils.LongToBigInt(e.Db_))))
         })
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(22805), Net_1.Net.UnRegister(28123)
+        Net_1.Net.UnRegister(22372), Net_1.Net.UnRegister(29988)
     }
 }(exports.MainRoleController = MainRoleController).iVe = e =>
 {

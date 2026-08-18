@@ -21,10 +21,10 @@ class SheriffCriminalInfo
     UpdateByProto(t, s)
     {
         s && (this.ZoneId = s);
-        this.CriminalId = t.ki0;
-        this.Identity = t.na0;
+        this.CriminalId = t.ai0;
+        this.Identity = t.ca0;
         this.State = t.Y4n;
-        this.Identity = t.na0;
+        this.Identity = t.ca0;
         s = ConfigManager_1.ConfigManager.SheriffConfig?.GetCriminalConfigById(this.CriminalId);
         s && (this.AnomalyId = s.SheriffAnomalyId)
     }
@@ -52,16 +52,16 @@ class SheriffAnomalyInfo
     UpdateByProto(t, s)
     {
         s && (this.ZoneId = s);
-        this.AnomalyId = t.qi0;
-        this.ClueIds = t.Gi0 ? [...t.Gi0] : this.ClueIds, t.Oi0 && this.DoProgressIdLogic(t.Oi0);
-        this.Progress = this.yI0();
+        this.AnomalyId = t.hi0;
+        this.ClueIds = t.li0 ? [...t.li0] : this.ClueIds, t._i0 && this.DoProgressIdLogic(t._i0);
+        this.Progress = this.LI0();
         this.EndingId = t.ax1;
         var s = MathUtils_1.MathUtils.LongToNumber(t.i4m) / CommonDefine_1.MILLIONSECOND_PER_SECOND;
         i = 0 !== (ConfigManager_1.ConfigManager.SheriffConfig?.GetAnomalyConfigById(this.AnomalyId))?.MarkId;
-        i = (this.NeedOpenReport = this.HasInit && 0 === this.EndingTime && 0 != s && i; this.HasInit = !0; this.EndingTime = s; this.IsActivated = t.wp0, ConfigManager_1.ConfigManager.SheriffConfig?.GetAnomalyConfigById(this.AnomalyId));
+        i = (this.NeedOpenReport = this.HasInit && 0 === this.EndingTime && 0 != s && i; this.HasInit = !0; this.EndingTime = s; this.IsActivated = t.qp0, ConfigManager_1.ConfigManager.SheriffConfig?.GetAnomalyConfigById(this.AnomalyId));
         this.CriminalId = i?.CriminalId ?? 0;
         this.MarkId = i?.MarkId ?? 0;
-        this.IsUnlocked = t.kZ0;
+        this.IsUnlocked = t.Tev;
         this.State = this.CalAnomalyState()
     }
     DoProgressIdLogic(t)
@@ -78,7 +78,7 @@ class SheriffAnomalyInfo
         for ([, [s]] of i) e.add(s);
         for (const h of t) e.has(h) && this.ProgressIds.push(h)
     }
-    yI0()
+    LI0()
     {
         let t = 0;
         for (const i of this.ProgressIds)

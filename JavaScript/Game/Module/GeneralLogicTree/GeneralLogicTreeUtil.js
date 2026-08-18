@@ -51,7 +51,7 @@ class GeneralLogicTreeUtil
         let r = e?.Entity;
         var t = e?.Entity?.GetComponent(247);
         t = (r = t && t.VehicleEntity ? t.VehicleEntity : r)?.GetComponent(1);
-        return t ? t.SafeActorVelocityProxy ? t.SafeActorVelocityProxy.Size() : (Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 72, "GeneralLogicTreeUtil.GetEntitySpeed 获取速度时Actor无效", ["entityHandle", e], ["targetEntity", r]), 0) : 0
+        return t ? t.SafeActorVelocityProxy ? t.SafeActorVelocityProxy.Size() : (Log_1.Log.CheckError() && Log_1.Log.Error("GeneralLogicTree", 73, "GeneralLogicTreeUtil.GetEntitySpeed 获取速度时Actor无效", ["entityHandle", e], ["targetEntity", r]), 0) : 0
     }
     static GetNodeConfig(e, r, t)
     {
@@ -88,7 +88,7 @@ class GeneralLogicTreeUtil
     static OpenQuestChapterView(e, r, t)
     {
         var o;
-        e && ((o = ModelManager_1.ModelManager.QuestNewModel.GetShowQuestChapterIdFromConfig(r)) || Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "任务没有配章节ID，章节内容显示不对找策划同学补上章节Id，目前章节提示需要读取“r.任务章节”的ID来显示内容", ["出问题的任务Id", r]); r = ModelManager_1.ModelManager.QuestNewModel.GetShowQuestConditionFromConfig(r), GeneralLogicTreeUtil.OpenChapterViewV2(e.ChapterState, o, !1, r), KuroSdkReport_1.KuroSdkReport.OnChapterStart(o, e.ChapterState))
+        e && ((o = ModelManager_1.ModelManager.QuestNewModel.GetShowQuestChapterIdFromConfig(r)) || Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 19, "任务没有配章节ID，章节内容显示不对找策划同学补上章节Id，目前章节提示需要读取“r.任务章节”的ID来显示内容", ["出问题的任务Id", r]); r = ModelManager_1.ModelManager.QuestNewModel.GetShowQuestConditionFromConfig(r), GeneralLogicTreeUtil.OpenChapterViewV2(e.ChapterState, o, !1, r), KuroSdkReport_1.KuroSdkReport.OnChapterStart(o, e.ChapterState))
     }
     static OpenChapterViewV2(e, r; t = !1, o)
     {
@@ -112,7 +112,7 @@ class GeneralLogicTreeUtil
                     var _ = ConfigManager_1.ConfigManager.TextConfig.GetTextById("QuestChapterFinish");
                     l.push(_)
             }
-            if (!i) return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 18, "配置了客户端还未支持的状态", ["ChapterState", e]))
+            if (!i) return void(Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 19, "配置了客户端还未支持的状态", ["ChapterState", e]))
         }
         else if ("UiView_BattleDeclarationRed" === a?.PrefabName) n = new LguiUtil_1.TableTextArgNew(a.ChapterNum);
         i = 24;

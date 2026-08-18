@@ -52,7 +52,7 @@ class GroupSkillCdInfo
             var t, i;
             this.D5_ = void 0;
             this.k5_ = !1;
-            this.RemainingCount <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 35, "技能CD延迟计时结束时，可用次数为0，不能进入CD") : (t = this.CurDelaySkillId; i = this.CurDelaySkillCd; this.IsInCd() ? (this.CdQueue.Push(i); this.SkillIdQueue.Push(t); this.RemainingCount--; this.OnCountChanged()) : (this.RemainingCount--; this.OnCountChanged(); this.StartSkillCdTimer(t, i)))
+            this.RemainingCount <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 36, "技能CD延迟计时结束时，可用次数为0，不能进入CD") : (t = this.CurDelaySkillId; i = this.CurDelaySkillCd; this.IsInCd() ? (this.CdQueue.Push(i); this.SkillIdQueue.Push(t); this.RemainingCount--; this.OnCountChanged()) : (this.RemainingCount--; this.OnCountChanged(); this.StartSkillCdTimer(t, i)))
         };
         this.O5_ = () =>
         {

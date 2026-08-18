@@ -89,7 +89,7 @@ class ActivityFunPlayView extends UiTickViewBase_1.UiTickViewBase
         };
         this.Usd = () =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("ActivityFunPlay", 87, "趣味活动页面信息刷新");
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("ActivityFunPlay", 88, "趣味活动页面信息刷新");
             this.A3e(!1);
             this.Asd();
             this.Dsd(!1);
@@ -193,12 +193,12 @@ this.ksd()])
     GetNeedRefreshUnlock()
     {
         var i;
-        if (0 !== this.FVd.length) return i = this.FVd[0], ModelManager_1.ModelManager.ActivityFunPlayModel.GetChallengeData(i)?.GetIsUnlock() ? (this.FVd.shift(), Log_1.Log.CheckInfo() && Log_1.Log.Info("ActivityFunPlay", 87, "解锁刷新的关卡id", ["ChallengeId", i]), i) : void 0
+        if (0 !== this.FVd.length) return i = this.FVd[0], ModelManager_1.ModelManager.ActivityFunPlayModel.GetChallengeData(i)?.GetIsUnlock() ? (this.FVd.shift(), Log_1.Log.CheckInfo() && Log_1.Log.Info("ActivityFunPlay", 88, "解锁刷新的关卡id", ["ChallengeId", i]), i) : void 0
     }
     NVd()
     {
         var i;
-        for (const t of ModelManager_1.ModelManager.ActivityFunPlayModel.GetAllChallengeData()) t.GetIsUnlock() || (i = t.GetChallengeId(); this.FVd.push(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("ActivityFunPlay", 87, "添加未解锁的关卡id", ["ChallengeId", i]))
+        for (const t of ModelManager_1.ModelManager.ActivityFunPlayModel.GetAllChallengeData()) t.GetIsUnlock() || (i = t.GetChallengeId(); this.FVd.push(i), Log_1.Log.CheckInfo() && Log_1.Log.Info("ActivityFunPlay", 88, "添加未解锁的关卡id", ["ChallengeId", i]))
     }
 }
 exports.ActivityFunPlayView = ActivityFunPlayView;

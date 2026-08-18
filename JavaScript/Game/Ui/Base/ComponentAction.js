@@ -230,9 +230,7 @@ this.ComponentId])
     async DestroyAsync()
     {
         var t;
-        return this.WaitToDestroy = !0;
-        this.g_r.RemoveAllNodeWithoutHead();
-        this.IsBusy ? this.p_r(EActionCommandType.Destroy) : (t = await this.y_r(); this.g_r.RemoveAllNodeWithoutHead(), t)
+        return !this.WaitToDestroy && (this.WaitToDestroy = !0; this.g_r.RemoveAllNodeWithoutHead(); this.IsBusy ? this.p_r(EActionCommandType.Destroy) : (t = await this.y_r(); this.g_r.RemoveAllNodeWithoutHead(), t))
     }
     async CloseMeAsync()
     {

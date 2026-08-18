@@ -20,7 +20,7 @@ class LevelEventSetNpcPosition extends LevelGeneralBase_1.LevelEventBase
             for (const v of t.EntityData)
             {
                 var i = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(v.EntityId);
-                if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 26, "通过事件设置NPC坐标时找不到实体：pbDataId: " + v.EntityId), void this.Failure();
+                if (!i) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 27, "通过事件设置NPC坐标时找不到实体：pbDataId: " + v.EntityId), void this.Failure();
                 i = i.Entity.GetComponent(3);
                 void 0 !== v.Pos.X && void 0 !== v.Pos.Y && void 0 !== v.Pos.Z && (r.Set(v.Pos.X, v.Pos.Y, v.Pos.Z), t.IsCenterPosition || (r.Z += i.Actor.CapsuleComponent.GetScaledCapsuleHalfHeight()); i.SetActorLocation(r, "关卡事件{LevelEventSetNpcPosition}.设置NPC的位置", !1)), void 0 !== v.Pos.A && (n.Yaw = v.Pos.A; i.SetInputRotator(n); i.SetActorRotation(n, "关卡事件{LevelEventSetNpcPosition}.设置NPC的朝向", !1))
             }

@@ -105,7 +105,7 @@ class AnimalPerformBornState extends AnimalPerformStateBase_1.AnimalPerformState
     {
         this.TagComp.AddTag(1900394806);
         this.TagComp.RemoveTag(1713932038);
-        this.AbortBornMontage(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Animal", 50, "[AnimBornState] 停止播放出生表现", ["PbDataId";
+        this.AbortBornMontage(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Animal", 51, "[AnimBornState] 停止播放出生表现", ["PbDataId";
 this.CreatureData?.GetPbDataId()], ["NextState", t])
     }
     InitBornMontageInfo()
@@ -225,7 +225,7 @@ this.CreatureData?.GetPbDataId()], ["NextState", t])
     {
         this.AnimComp?.MainAnimInstance?.Montage_Play(t);
         this.AnimComp?.MainAnimInstance?.OnMontageEnded.Add(s);
-        this.AnimComp?.MainAnimInstance?.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.DEFAULT_SECTION_NAME, CharacterNameDefines_1.CharacterNameDefines.DEFAULT_SECTION_NAME, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Animal", 50, "[AnimBornState] 开始播放出生表现", ["PbDataId";
+        this.AnimComp?.MainAnimInstance?.Montage_SetNextSection(CharacterNameDefines_1.CharacterNameDefines.DEFAULT_SECTION_NAME, CharacterNameDefines_1.CharacterNameDefines.DEFAULT_SECTION_NAME, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Animal", 51, "[AnimBornState] 开始播放出生表现", ["PbDataId";
 this.CreatureData?.GetPbDataId()], ["Montage";
 t.GetName()], ["Time", i || t.SequenceLength]);
         this.TimerHandle && TimerSystem_1.TimerSystem.Remove(this.TimerHandle);

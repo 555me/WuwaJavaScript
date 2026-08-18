@@ -45,7 +45,7 @@ class GuessJokerRoundPlayStage extends GuessJokerStageBase_1.GuessJokerStageBase
     }
     OnEnter()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, "RoundPlay Stage OnEnter");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 79, "RoundPlay Stage OnEnter");
         this.dLf();
         this.g_u()
     }
@@ -55,7 +55,7 @@ class GuessJokerRoundPlayStage extends GuessJokerStageBase_1.GuessJokerStageBase
     }
     dLf()
     {
-        this.coc(), Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, "RoundPlay Stage InitTaskList: " + this.TaskList.length)
+        this.coc(), Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 79, "RoundPlay Stage InitTaskList: " + this.TaskList.length)
     }
     coc()
     {
@@ -68,7 +68,7 @@ class GuessJokerRoundPlayStage extends GuessJokerStageBase_1.GuessJokerStageBase
     g_u()
     {
         var e;
-        this.CurrentTask || (0 === this.TaskList.length ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 78, "RoundPlay Stage TryExecuteTask: No task") : (this.CurrentTask = this.TaskList[0]; this.CurrentTask.Execute(); e = this.TaskList.map(e => e.constructor.name), Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 78, "猜鬼牌待执行Task列表: " + e.join(", "))))
+        this.CurrentTask || (0 === this.TaskList.length ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("GuessJokerCard", 79, "RoundPlay Stage TryExecuteTask: No task") : (this.CurrentTask = this.TaskList[0]; this.CurrentTask.Execute(); e = this.TaskList.map(e => e.constructor.name), Log_1.Log.CheckInfo() && Log_1.Log.Info("GuessJokerCard", 79, "猜鬼牌待执行Task列表: " + e.join(", "))))
     }
     CreateTaskData(e)
     {

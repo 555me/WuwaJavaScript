@@ -28,7 +28,7 @@ class AnniversaryActivityData extends ActivityData_1.ActivityBaseData
         this.p8C = new Map;
         this.v8C = [];
         this.y8C = [];
-        this.Do0 = new Set
+        this.ko0 = new Set
     }
     PhraseEx(e)
     {
@@ -76,29 +76,29 @@ class AnniversaryActivityData extends ActivityData_1.ActivityBaseData
                 }
                 e && this.p8C.set(r, e)
             }
-            this.xo0()
+            this.qo0()
         }
     }
     GetTargetSubActivityData(e)
     {
         if (this.p8C?.has(e)) return this.p8C.get(e)
     }
-    xo0()
+    qo0()
     {
-        if (this.Do0.clear(); this.p8C)
+        if (this.ko0.clear(); this.p8C)
             for (const t of this.p8C.values())
             {
                 var e = t.GetActivityId();
-                0 < e && this.Do0.add(e)
+                0 < e && this.ko0.add(e)
             }
         var r = CommonParamById_1.configCommonParamById.GetIntArrayConfig("AnniversaryRedDotRelativeActivityList");
         if (r)
-            for (const i of r) 0 < i && this.Do0.add(i);
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[周年红点] 收集关联活动Id", ["ids", Array.from(this.Do0)])
+            for (const i of r) 0 < i && this.ko0.add(i);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 96, "[周年红点] 收集关联活动Id", ["ids", Array.from(this.ko0)])
     }
     IsRelativeActivityId(e)
     {
-        return this.Do0.has(e)
+        return this.ko0.has(e)
     }
     UpdatePersonalRewardIds(e)
     {
@@ -125,13 +125,13 @@ class AnniversaryActivityData extends ActivityData_1.ActivityBaseData
         var e = TimeUtil_1.TimeUtil.GetCurrentCrossDayStamp() / TimeUtil_1.TimeUtil.InverseMillisecond;
         r = ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.Id, 0, AnniversaryDefine_1.ANNIVERSARY_ACTIVITY_CACHE_KEY1_WORLD_PROGRESS_TWEEN_DAY, 0, 0);
         t = r !== e;
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[周年庆] NeedPlayWorldProgressNumberTweenToday", ["activityId";
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 96, "[周年庆] NeedPlayWorldProgressNumberTweenToday", ["activityId";
 this.Id], ["crossDayStamp", e], ["savedStamp", r], ["needPlay", t]), t
     }
     MarkWorldProgressNumberTweenPlayedToday()
     {
         var e = TimeUtil_1.TimeUtil.GetCurrentCrossDayStamp() / TimeUtil_1.TimeUtil.InverseMillisecond;
-        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, AnniversaryDefine_1.ANNIVERSARY_ACTIVITY_CACHE_KEY1_WORLD_PROGRESS_TWEEN_DAY, 0, 0, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 95, "[周年庆] MarkWorldProgressNumberTweenPlayedToday", ["activityId";
+        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, AnniversaryDefine_1.ANNIVERSARY_ACTIVITY_CACHE_KEY1_WORLD_PROGRESS_TWEEN_DAY, 0, 0, e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 96, "[周年庆] MarkWorldProgressNumberTweenPlayedToday", ["activityId";
 this.Id], ["crossDayStamp", e])
     }
     GetWorldCurProgressIdForActivityDay(r)
@@ -207,7 +207,7 @@ this.Id], ["crossDayStamp", e])
             if (r >= t.Id && !this.y8C.includes(t.Id)) return !0;
         for (const i of ConfigManager_1.ConfigManager.AnniversaryActivityConfig.GetPersonProgressCurveAll())
             if (this.TargetPersonalCanReceive(i.Id)) return !0;
-        for (const a of this.Do0)
+        for (const a of this.ko0)
             if (ModelManager_1.ModelManager.ActivityModel.GetActivityById(a)?.RedPointShowState) return !0;
         return !1
     }

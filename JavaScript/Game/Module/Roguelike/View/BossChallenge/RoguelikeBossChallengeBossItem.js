@@ -28,11 +28,11 @@ class RoguelikeBossChallengeBossItem extends GridProxyAbstract_1.GridProxyAbstra
     Refresh(e, t, s)
     {
         this.CurrentData = e;
-        this.mf0(e.IsSpecial);
+        this.Sf0(e.IsSpecial);
         this._Oe(e.State, e.IsSpecial);
-        this.gf0(e.Id, s);
-        this.ff0(e.State, e.IsSpecial);
-        this.Cf0(s)
+        this.Mf0(e.Id, s);
+        this.Ef0(e.State, e.IsSpecial);
+        this.If0(s)
     }
     SetArrowVisible(e)
     {
@@ -52,31 +52,31 @@ class RoguelikeBossChallengeBossItem extends GridProxyAbstract_1.GridProxyAbstra
         this.$pt = void 0;
         this.CurrentData = void 0
     }
-    mf0(e)
+    Sf0(e)
     {
         this.GetItem(7).SetUIActive(!e);
         this.GetItem(8).SetUIActive(e)
     }
     _Oe(e, t)
     {
-        e = this.pf0(e);
+        e = this.Tf0(e);
         e && (this.GetItem(0).SetUIActive(e.ShowUnlock); this.GetItem(2).SetUIActive(e.ShowFinished), (t ? this.GetTexture(9) : this.GetTexture(1)).SetUIActive(e.ShowEmptyIcon))
     }
-    gf0(e, t)
+    Mf0(e, t)
     {
         0 === e ? this.GetTexture(3).SetUIActive(!1) : (e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueTowerConfig(e)) && e.PreviewIcon && this.SetTextureShowUntilLoaded(e.PreviewIcon; this.GetTexture(3))
     }
-    ff0(e, t)
+    Ef0(e, t)
     {
         e = 1 === e;
         this.GetTexture(4).SetUIActive(this.ShowCurrentArrow && !t && e);
         this.GetTexture(10).SetUIActive(this.ShowCurrentArrow && t && e)
     }
-    Cf0(e)
+    If0(e)
     {
-        e < 0 || (e = this.vf0(e), (e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e)) && this.SetSpriteByPath(e; this.GetSprite(5), !1))
+        e < 0 || (e = this.Rf0(e), (e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e)) && this.SetSpriteByPath(e; this.GetSprite(5), !1))
     }
-    pf0(e)
+    Tf0(e)
     {
         switch (e)
         {
@@ -96,7 +96,7 @@ class RoguelikeBossChallengeBossItem extends GridProxyAbstract_1.GridProxyAbstra
                 return
         }
     }
-    vf0(e)
+    Rf0(e)
     {
         return "SP_RoguelikeBossChallengeIndex" + e
     }

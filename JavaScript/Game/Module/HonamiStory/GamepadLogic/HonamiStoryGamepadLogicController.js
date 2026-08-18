@@ -128,8 +128,8 @@ class HonamiStoryGamepadLogicController
     {
         this.mkm = this.vzi.GetPanelIndexByGridItem(t);
         var e = t.GetData();
-        this.wKs = e ? e.GetPosition() : t.GetEmptyPosition(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HonamiStory", 78, "当前导航到的Panel Index", ["panelIndex";
-this.mkm]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HonamiStory", 78, "当前导航到的Position", ["position";
+        this.wKs = e ? e.GetPosition() : t.GetEmptyPosition(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HonamiStory", 79, "当前导航到的Panel Index", ["panelIndex";
+this.mkm]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("HonamiStory", 79, "当前导航到的Position", ["position";
 this.wKs])
     }
     SetFocusByGridItem(t)

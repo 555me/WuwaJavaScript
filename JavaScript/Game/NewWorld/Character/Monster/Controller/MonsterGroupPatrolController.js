@@ -15,15 +15,15 @@ class MonsterGroupPatrolController extends ControllerBase_1.ControllerBase
 {
     static OnClear()
     {
-        return this.Azp.clear();
-        this.v20.clear(), !0
+        return this.Ozp.clear();
+        this.eq0.clear(), !0
     }
     static OnTick(r)
     {
         if (this.mie += r, !(this.mie < INTERVAL_TIME))
         {
             this.mie = 0;
-            this.Uzp();
+            this.Gzp();
             r = ModelManager_1.ModelManager.MonsterGroupPatrolModel?.MonsterGroups;
             if (r && 0 !== r.size)
             {
@@ -40,10 +40,10 @@ class MonsterGroupPatrolController extends ControllerBase_1.ControllerBase
             }
         }
     }
-    static Uzp()
+    static Gzp()
     {
-        if (0 !== this.Azp.size)
-            for (const o of this.Azp) this.Dzp(o[0])
+        if (0 !== this.Ozp.size)
+            for (const o of this.Ozp) this.Fzp(o[0])
     }
     static IsEntityInGroupPatrol(o)
     {
@@ -55,22 +55,22 @@ class MonsterGroupPatrolController extends ControllerBase_1.ControllerBase
         var a = ModelManager_1.ModelManager.MonsterGroupPatrolModel;
         if (a)
             if (e.Entities.includes(t))
-                if (this.v20.set(o.Id, r), n && this.ePl(o); a.GetMonsterGroup(r)) n = a.TryAddMonsterToGroup(r, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[GroupAi.Patrol] 已有群组，尝试补充新成员", ["GroupEntityId", r], ["PbDataId", t], ["Success", n]);
+                if (this.eq0.set(o.Id, r), n && this.ePl(o); a.GetMonsterGroup(r)) n = a.TryAddMonsterToGroup(r, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Patrol] 已有群组，尝试补充新成员", ["GroupEntityId", r], ["PbDataId", t], ["Success", n]);
                 else
                 {
-                    let o = this.Azp.get(r);
+                    let o = this.Ozp.get(r);
                     o || (o = {
                         GroupComp: e,
                         RegisteredPbDataIds: new Set
-                    }; this.Azp.set(r, o)), o.RegisteredPbDataIds.has(t) || (o.RegisteredPbDataIds.add(t); this.mie = 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[GroupAi.Patrol] 注册群组巡逻成员", ["GroupEntityId", r], ["PbDataId", t], ["CurrentCount", o.RegisteredPbDataIds.size], ["ExpectedCount", e.Entities.length]))
+                    }; this.Ozp.set(r, o)), o.RegisteredPbDataIds.has(t) || (o.RegisteredPbDataIds.add(t); this.mie = 0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Patrol] 注册群组巡逻成员", ["GroupEntityId", r], ["PbDataId", t], ["CurrentCount", o.RegisteredPbDataIds.size], ["ExpectedCount", e.Entities.length]))
                 }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 42, "[GroupAi.Patrol] 注册的PbDataId不在群组配置中", ["GroupEntityId", r], ["PbDataId", t])
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "[GroupAi.Patrol] 注册的PbDataId不在群组配置中", ["GroupEntityId", r], ["PbDataId", t])
     }
-    static Dzp(o)
+    static Fzp(o)
     {
         var r;
         t = ModelManager_1.ModelManager.MonsterGroupPatrolModel;
-        t && (t.GetMonsterGroup(o) ? this.Azp.delete(o) : !(r = this.Azp.get(o)) || r.RegisteredPbDataIds.size <= 1 || (t.CreateGroup(o, r.GroupComp, [...r.RegisteredPbDataIds]) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[GroupAi.Patrol] 当前已注册成员已生成群组巡逻", ["GroupEntityId", o], ["MonsterCount", r.RegisteredPbDataIds.size]); this.Azp.delete(o)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 42, "[GroupAi.Patrol] 当前已注册成员还不足以成功建组，等待下次Tick重试", ["GroupEntityId", o], ["CurrentCount", r.RegisteredPbDataIds.size])))
+        t && (t.GetMonsterGroup(o) ? this.Ozp.delete(o) : !(r = this.Ozp.get(o)) || r.RegisteredPbDataIds.size <= 1 || (t.CreateGroup(o, r.GroupComp, [...r.RegisteredPbDataIds]) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Patrol] 当前已注册成员已生成群组巡逻", ["GroupEntityId", o], ["MonsterCount", r.RegisteredPbDataIds.size]); this.Ozp.delete(o)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("AI", 43, "[GroupAi.Patrol] 当前已注册成员还不足以成功建组，等待下次Tick重试", ["GroupEntityId", o], ["CurrentCount", r.RegisteredPbDataIds.size])))
     }
     static ePl(o)
     {
@@ -79,10 +79,10 @@ class MonsterGroupPatrolController extends ControllerBase_1.ControllerBase
     static RemoveEntityFromMonsterGroup(o, r)
     {
         var t, e;
-        n = MonsterGroupPatrolController.v20.get(o);
-        void 0 !== n && (t = !!(t = ModelManager_1.ModelManager.MonsterGroupPatrolModel) && t.RemoveMemberOnEntityDestroyed(n, o), MonsterGroupPatrolController.v20.delete(o), (e = MonsterGroupPatrolController.Azp.get(n)) && (e.RegisteredPbDataIds.delete(r); 0 === e.RegisteredPbDataIds.size) && MonsterGroupPatrolController.Azp.delete(n), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("AI", 42, "[GroupAi.Patrol] 成员销毁，已同步清理 GroupInfo/反向索引/Pending", ["GroupEntityId", n], ["EntityId", o], ["PbDataId", r], ["RemovedFromGroup", t])
+        n = MonsterGroupPatrolController.eq0.get(o);
+        void 0 !== n && (t = !!(t = ModelManager_1.ModelManager.MonsterGroupPatrolModel) && t.RemoveMemberOnEntityDestroyed(n, o), MonsterGroupPatrolController.eq0.delete(o), (e = MonsterGroupPatrolController.Ozp.get(n)) && (e.RegisteredPbDataIds.delete(r); 0 === e.RegisteredPbDataIds.size) && MonsterGroupPatrolController.Ozp.delete(n), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("AI", 43, "[GroupAi.Patrol] 成员销毁，已同步清理 GroupInfo/反向索引/Pending", ["GroupEntityId", n], ["EntityId", o], ["PbDataId", r], ["RemovedFromGroup", t])
     }
 }(exports.MonsterGroupPatrolController = MonsterGroupPatrolController).mie = -0;
-MonsterGroupPatrolController.Azp = new Map;
-MonsterGroupPatrolController.v20 = new Map;
+MonsterGroupPatrolController.Ozp = new Map;
+MonsterGroupPatrolController.eq0 = new Map;
 //# sourceMappingURL=MonsterGroupPatrolController.js.map

@@ -52,20 +52,20 @@ let VehicleGravityComponent = class VehicleGravityComponent extends BaseGravityC
     {
         this.NeedResetPassengerGravity = o;
         this.SetGravityByPriority(t, e, !0, i, r);
-        this.bav(e, t)
+        this.ilv(e, t)
     }
     StopGravityDirectForVehicle(t; e = -1)
     {
         this.NeedResetPassengerGravity = !1;
         this.StopGravityByPriority(t, !0, e, !1);
-        this.Pav(t, e)
+        this.rlv(t, e)
     }
-    bav(t, e)
+    ilv(t, e)
     {
         if (this.ph_)
             for (const o of this.ph_.PassengerInfoMap.values())(o.PassengerEntity?.GetComponent(51))?.SetGravityByPriority(e, t, !0, -1, !0)
     }
-    Pav(t; e = -1)
+    rlv(t; e = -1)
     {
         if (this.ph_)
             for (const o of this.ph_.PassengerInfoMap.values())(o.PassengerEntity?.GetComponent(51))?.StopGravityByPriority(t, !0, e, !0)

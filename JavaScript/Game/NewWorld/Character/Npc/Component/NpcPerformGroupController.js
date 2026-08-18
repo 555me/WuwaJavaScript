@@ -184,12 +184,12 @@ class PerformGroupController
     }
     StartPerformGroup(t)
     {
-        this.IsGroupRunning(t) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "表现组开启", ["EntityId";
+        this.IsGroupRunning(t) || (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 51, "表现组开启", ["EntityId";
 this.Entity?.Id], ["Id", t.Id], ["Key", t.SwitchKey]), t.Start(); this.CurrentRunningGroupMap.set(t.Id, t))
     }
     StopPerformGroup(t)
     {
-        this.IsGroupRunning(t) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 50, "表现组关闭", ["EntityId";
+        this.IsGroupRunning(t) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 51, "表现组关闭", ["EntityId";
 this.Entity?.Id], ["Id", t.Id], ["Key", t.SwitchKey]), t.Stop(); this.CurrentRunningGroupMap.delete(t.Id))
     }
 }

@@ -34,7 +34,7 @@ class CollectItemConfig extends ConfigBase_1.ConfigBase
     {
         var e = DarkCoastDeliveryById_1.configDarkCoastDeliveryById.GetConfig(o);
         if (void 0 !== e) return e;
-        Log_1.Log.CheckError() && Log_1.Log.Error("MingSuTi", 58, "DarkCoastDelivery表无当前id", ["id", o.toString()])
+        Log_1.Log.CheckError() && Log_1.Log.Error("MingSuTi", 59, "DarkCoastDelivery表无当前id", ["id", o.toString()])
     }
     GetIsDragonPoolCompositeRewardIdList()
     {
@@ -45,7 +45,7 @@ class CollectItemConfig extends ConfigBase_1.ConfigBase
             for (const r of o) r.IsDragonPool && e.push(r.Id);
             return e
         }
-        Log_1.Log.CheckError() && Log_1.Log.Error("MingSuTi", 58, "CompositeRewardDisplay表无配置")
+        Log_1.Log.CheckError() && Log_1.Log.Error("MingSuTi", 59, "CompositeRewardDisplay表无配置")
     }
 }
 exports.CollectItemConfig = CollectItemConfig;

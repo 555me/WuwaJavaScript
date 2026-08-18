@@ -56,7 +56,7 @@ class RhythmGameShipController
         {
             var t = new UE.TransformDouble;
             t.SetRotation(new UE.Rotator(0, 90, 0).Quaternion()), e.D_K2_SetActorRelativeTransform(t, !1, void 0, !1)
-        })) : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "[RhythmGameShipController] FireEffectPath is null") : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "[RhythmGameShipController] ShipActor is null")
+        })) : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 32, "[RhythmGameShipController] FireEffectPath is null") : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 32, "[RhythmGameShipController] ShipActor is null")
     }
     static KVC()
     {
@@ -65,7 +65,7 @@ class RhythmGameShipController
             if (!(0 < RhythmGameShipController.OVC.length))
                 for (const e of RhythmGameModel_1.rhythmGameHighSpeedEffect) RhythmGameShipController.OVC.push(this.WVC(e, "[RhythmGameShipController] Spawn High Speed Effect", RhythmGameShipController.s7g.SkeletalMesh))
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "[RhythmGameShipController] ShipActor is null")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 32, "[RhythmGameShipController] ShipActor is null")
     }
     static QVC()
     {
@@ -79,7 +79,7 @@ class RhythmGameShipController
             if (!(0 < RhythmGameShipController.FVC.length))
                 for (const e of RhythmGameModel_1.rhythmGameFeverEffect) RhythmGameShipController.FVC.push(this.WVC(e, "[RhythmGameShipController] Spawn Fever Effect", RhythmGameShipController.s7g.SkeletalMesh))
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "[RhythmGameShipController] ShipActor is null")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 32, "[RhythmGameShipController] ShipActor is null")
     }
     static YVC()
     {
@@ -89,7 +89,7 @@ class RhythmGameShipController
     static zVC()
     {
         var e, t, h, o;
-        RhythmGameShipController.s7g ? -1 === RhythmGameShipController.qVC && ((e = ControllerHolder_1.ControllerHolder.RhythmGameController.GetSplineActor()) ? (o = ModelManager_1.ModelManager.RhythmGameModel.CurSplineComponent; t = ControllerHolder_1.ControllerHolder.RhythmGameController.GetRhythmGameShipController().GetCurrentSplineDistance(), (h = new UE.TransformDouble).SetLocation(o.D_GetLocationAtDistanceAlongSpline(t, 1)); h.SetRotation(o.GetRotationAtDistanceAlongSpline(t, 1).Quaternion()); RhythmGameShipController.qVC = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, h, RhythmGameModel_1.RHYTHM_GAME_FIREWORKS_EFFECT, "[RhythmGameShipController] Spawn Fireworks Effect"), (o = EffectSystem_1.EffectSystem.GetEffectActor(RhythmGameShipController.qVC)) && o.K2_AttachToActor(e, void 0, 1, 1, 1, !1), AudioSystem_1.AudioSystem.PostEvent(RhythmGameModel_1.RHYTHM_GAME_FIREWORKS_EVENT_NAME)) : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "[RhythmGameShipController] SplineActor is null")) : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "[RhythmGameShipController] ShipActor is null")
+        RhythmGameShipController.s7g ? -1 === RhythmGameShipController.qVC && ((e = ControllerHolder_1.ControllerHolder.RhythmGameController.GetSplineActor()) ? (o = ModelManager_1.ModelManager.RhythmGameModel.CurSplineComponent; t = ControllerHolder_1.ControllerHolder.RhythmGameController.GetRhythmGameShipController().GetCurrentSplineDistance(), (h = new UE.TransformDouble).SetLocation(o.D_GetLocationAtDistanceAlongSpline(t, 1)); h.SetRotation(o.GetRotationAtDistanceAlongSpline(t, 1).Quaternion()); RhythmGameShipController.qVC = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, h, RhythmGameModel_1.RHYTHM_GAME_FIREWORKS_EFFECT, "[RhythmGameShipController] Spawn Fireworks Effect"), (o = EffectSystem_1.EffectSystem.GetEffectActor(RhythmGameShipController.qVC)) && o.K2_AttachToActor(e, void 0, 1, 1, 1, !1), AudioSystem_1.AudioSystem.PostEvent(RhythmGameModel_1.RHYTHM_GAME_FIREWORKS_EVENT_NAME)) : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 32, "[RhythmGameShipController] SplineActor is null")) : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 32, "[RhythmGameShipController] ShipActor is null")
     }
     static GVC()
     {
@@ -99,7 +99,7 @@ class RhythmGameShipController
     static JVC()
     {
         var e, t, h, o;
-        RhythmGameShipController.s7g ? -1 === RhythmGameShipController.VVC && ((e = ControllerHolder_1.ControllerHolder.RhythmGameController.GetSplineActor()) ? (o = ModelManager_1.ModelManager.RhythmGameModel.CurSplineComponent; t = ControllerHolder_1.ControllerHolder.RhythmGameController.GetRhythmGameShipController().GetCurrentSplineDistance(), (h = new UE.TransformDouble).SetLocation(o.D_GetLocationAtDistanceAlongSpline(t, 1)); h.SetRotation(o.GetRotationAtDistanceAlongSpline(t, 1).Quaternion()); RhythmGameShipController.VVC = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, h, RhythmGameModel_1.RHYTHM_GAME_SPARKS_LINE_EFFECT, "[RhythmGameShipController] Spawn Sparks Line Effect"), (o = EffectSystem_1.EffectSystem.GetEffectActor(RhythmGameShipController.VVC)) && o.K2_AttachToActor(e, void 0, 1, 1, 1, !1)) : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "[RhythmGameShipController] SplineActor is null")) : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "[RhythmGameShipController] ShipActor is null")
+        RhythmGameShipController.s7g ? -1 === RhythmGameShipController.VVC && ((e = ControllerHolder_1.ControllerHolder.RhythmGameController.GetSplineActor()) ? (o = ModelManager_1.ModelManager.RhythmGameModel.CurSplineComponent; t = ControllerHolder_1.ControllerHolder.RhythmGameController.GetRhythmGameShipController().GetCurrentSplineDistance(), (h = new UE.TransformDouble).SetLocation(o.D_GetLocationAtDistanceAlongSpline(t, 1)); h.SetRotation(o.GetRotationAtDistanceAlongSpline(t, 1).Quaternion()); RhythmGameShipController.VVC = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, h, RhythmGameModel_1.RHYTHM_GAME_SPARKS_LINE_EFFECT, "[RhythmGameShipController] Spawn Sparks Line Effect"), (o = EffectSystem_1.EffectSystem.GetEffectActor(RhythmGameShipController.VVC)) && o.K2_AttachToActor(e, void 0, 1, 1, 1, !1)) : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 32, "[RhythmGameShipController] SplineActor is null")) : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 32, "[RhythmGameShipController] ShipActor is null")
     }
     static HVC()
     {
@@ -118,10 +118,10 @@ class RhythmGameShipController
                     {
                         var t = RhythmGameShipController.s7g.SkeletalMesh.D_GetRelativeTransform().Inverse();
                         t.SetRotation(new UE.Rotator(0, 0, 0).Quaternion()), e.D_K2_SetActorRelativeTransform(t, !1, void 0, !1)
-                    }), RhythmGameShipController.$VC.push(t)) : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "[RhythmGameShipController] LockIconEffect is null")
+                    }), RhythmGameShipController.$VC.push(t)) : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 32, "[RhythmGameShipController] LockIconEffect is null")
                 }
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "[RhythmGameShipController] ShipActor is null")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 32, "[RhythmGameShipController] ShipActor is null")
     }
     static StopLockIconEffect()
     {
@@ -131,7 +131,7 @@ class RhythmGameShipController
     static TriggerHitLockEffect()
     {
         var e;
-        RhythmGameShipController.s7g ? 0 === RhythmGameShipController.$VC.length ? Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 31, "[RhythmGameShipController] LockIconEffectHandles is empty, no need to trigger hit lock effect") : (e = RhythmGameModel_1.rhythmGameLockIconEffect[2]) ? (RhythmGameShipController.jVC && (TimerSystem_1.TimerSystem.Remove(RhythmGameShipController.jVC); RhythmGameShipController.jVC = void 0), -1 !== RhythmGameShipController.NVC && (this.D9f(RhythmGameShipController.NVC, "[RhythmGameShipController] Trigger Hit Lock Effect"); RhythmGameShipController.NVC = -1); RhythmGameShipController.NVC = this.WVC(e, "[RhythmGameShipController] Trigger Hit Lock Effect", RhythmGameShipController.s7g.SkeletalMesh, void 0; e =>
+        RhythmGameShipController.s7g ? 0 === RhythmGameShipController.$VC.length ? Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 32, "[RhythmGameShipController] LockIconEffectHandles is empty, no need to trigger hit lock effect") : (e = RhythmGameModel_1.rhythmGameLockIconEffect[2]) ? (RhythmGameShipController.jVC && (TimerSystem_1.TimerSystem.Remove(RhythmGameShipController.jVC); RhythmGameShipController.jVC = void 0), -1 !== RhythmGameShipController.NVC && (this.D9f(RhythmGameShipController.NVC, "[RhythmGameShipController] Trigger Hit Lock Effect"); RhythmGameShipController.NVC = -1); RhythmGameShipController.NVC = this.WVC(e, "[RhythmGameShipController] Trigger Hit Lock Effect", RhythmGameShipController.s7g.SkeletalMesh, void 0; e =>
         {
             var t = RhythmGameShipController.s7g.SkeletalMesh.D_GetRelativeTransform().Inverse();
             t.SetRotation(new UE.Rotator(0, 0, 0).Quaternion()), e.D_K2_SetActorRelativeTransform(t, !1, void 0, !1)
@@ -139,12 +139,12 @@ class RhythmGameShipController
         {
             -1 !== RhythmGameShipController.NVC && (EffectSystem_1.EffectSystem.StopEffectById(RhythmGameShipController.NVC, "[RhythmGameShipController] Destroy Hit Lock Effect", !1); RhythmGameShipController.NVC = -1);
             this.jVC = void 0
-        }, HIT_LOCK_EFFECT_DESTROY_TIME)) : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "[RhythmGameShipController] HitLockEffect is null") : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "[RhythmGameShipController] ShipActor is null")
+        }, HIT_LOCK_EFFECT_DESTROY_TIME)) : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 32, "[RhythmGameShipController] HitLockEffect is null") : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 32, "[RhythmGameShipController] ShipActor is null")
     }
     static SpawnStartTrailEffect()
     {
         var e, t, h, o;
-        RhythmGameShipController.s7g ? -1 === RhythmGameShipController.VVC && ((e = ControllerHolder_1.ControllerHolder.RhythmGameController.GetSplineActor()) ? (h = ModelManager_1.ModelManager.RhythmGameModel.CurSplineComponent; o = ControllerHolder_1.ControllerHolder.RhythmGameController.GetRhythmGameShipController().GetCurrentSplineDistance(), (t = new UE.TransformDouble).SetLocation(h.D_GetLocationAtDistanceAlongSpline(o, 1)); t.SetRotation(h.GetRotationAtDistanceAlongSpline(o, 1).Quaternion()); h = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, t, RhythmGameModel_1.RHYTHM_GAME_START_TRAIL_EFFECT, "[RhythmGameShipController] Spawn Start Trail Effect"), (o = EffectSystem_1.EffectSystem.GetEffectActor(h)) && o.K2_AttachToActor(e, void 0, 1, 1, 1, !1)) : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "[RhythmGameShipController] SplineActor is null")) : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "[RhythmGameShipController] ShipActor is null")
+        RhythmGameShipController.s7g ? -1 === RhythmGameShipController.VVC && ((e = ControllerHolder_1.ControllerHolder.RhythmGameController.GetSplineActor()) ? (h = ModelManager_1.ModelManager.RhythmGameModel.CurSplineComponent; o = ControllerHolder_1.ControllerHolder.RhythmGameController.GetRhythmGameShipController().GetCurrentSplineDistance(), (t = new UE.TransformDouble).SetLocation(h.D_GetLocationAtDistanceAlongSpline(o, 1)); t.SetRotation(h.GetRotationAtDistanceAlongSpline(o, 1).Quaternion()); h = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, t, RhythmGameModel_1.RHYTHM_GAME_START_TRAIL_EFFECT, "[RhythmGameShipController] Spawn Start Trail Effect"), (o = EffectSystem_1.EffectSystem.GetEffectActor(h)) && o.K2_AttachToActor(e, void 0, 1, 1, 1, !1)) : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 32, "[RhythmGameShipController] SplineActor is null")) : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 32, "[RhythmGameShipController] ShipActor is null")
     }
     static TriggerTranslationAnim(e)
     {
@@ -154,7 +154,7 @@ class RhythmGameShipController
         }, 20)) : (RhythmGameShipController.nMC.InputMoveR = !0; RhythmGameShipController.nMC.Horzontal = 1, TimerSystem_1.TimerSystem.Delay(() =>
         {
             RhythmGameShipController.nMC.InputMoveR = !1
-        }, 20)) : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "[RhythmGameShipController] ShipAnimInstance is null")
+        }, 20)) : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 32, "[RhythmGameShipController] ShipAnimInstance is null")
     }
     static TriggerRollAnim(e)
     {
@@ -164,17 +164,17 @@ class RhythmGameShipController
         }, 20)) : (RhythmGameShipController.nMC.InputRollR = !0, TimerSystem_1.TimerSystem.Delay(() =>
         {
             RhythmGameShipController.nMC.InputRollR = !1
-        }, 20)) : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "[RhythmGameShipController] ShipAnimInstance is null")
+        }, 20)) : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 32, "[RhythmGameShipController] ShipAnimInstance is null")
     }
     static TriggerJumpAnim()
     {
-        RhythmGameShipController.nMC ? (RhythmGameShipController.nMC.InputJump = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 31, "[RhythmGameShipController] Horzontal Jump", ["Horzontal", RhythmGameShipController.nMC.Horzontal], ["ms", ControllerHolder_1.ControllerHolder.RhythmGameController.GetCurrentBeatDurationMs()]), TimerSystem_1.TimerSystem.Delay(() =>
+        RhythmGameShipController.nMC ? (RhythmGameShipController.nMC.InputJump = !0, Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 32, "[RhythmGameShipController] Horzontal Jump", ["Horzontal", RhythmGameShipController.nMC.Horzontal], ["ms", ControllerHolder_1.ControllerHolder.RhythmGameController.GetCurrentBeatDurationMs()]), TimerSystem_1.TimerSystem.Delay(() =>
         {
             RhythmGameShipController.nMC.InputJump = !1
         }, 20), TimerSystem_1.TimerSystem.Delay(() =>
         {
-            RhythmGameShipController.nMC.Horzontal = 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 31, "[RhythmGameShipController] Horzontal", ["Horzontal", RhythmGameShipController.nMC.Horzontal])
-        }, ControllerHolder_1.ControllerHolder.RhythmGameController.GetCurrentBeatDurationMs())) : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "[RhythmGameShipController] ShipAnimInstance is null")
+            RhythmGameShipController.nMC.Horzontal = 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("RhythmGame", 32, "[RhythmGameShipController] Horzontal", ["Horzontal", RhythmGameShipController.nMC.Horzontal])
+        }, ControllerHolder_1.ControllerHolder.RhythmGameController.GetCurrentBeatDurationMs())) : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 32, "[RhythmGameShipController] ShipAnimInstance is null")
     }
     static TriggerLineHit()
     {
@@ -184,7 +184,7 @@ class RhythmGameShipController
         }, 20)) : (RhythmGameShipController.nMC.InputRollR3 = !0, TimerSystem_1.TimerSystem.Delay(() =>
         {
             RhythmGameShipController.nMC && (RhythmGameShipController.nMC.InputRollR3 = !1)
-        }, 20)); RhythmGameShipController.qbC = !RhythmGameShipController.qbC) : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "[RhythmGameShipController] ShipAnimInstance is null")
+        }, 20)); RhythmGameShipController.qbC = !RhythmGameShipController.qbC) : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 32, "[RhythmGameShipController] ShipAnimInstance is null")
     }
     static TriggerTunnelTranslationAnim(e)
     {
@@ -194,7 +194,7 @@ class RhythmGameShipController
         }, 20)) : (RhythmGameShipController.nMC.InputSwingR = !0, TimerSystem_1.TimerSystem.Delay(() =>
         {
             RhythmGameShipController.nMC.InputSwingR = !1
-        }, 20)) : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 31, "[RhythmGameShipController] ShipAnimInstance is null")
+        }, 20)) : Log_1.Log.CheckError() && Log_1.Log.Error("RhythmGame", 32, "[RhythmGameShipController] ShipAnimInstance is null")
     }
 }(exports.RhythmGameShipController = RhythmGameShipController).s7g = void 0;
 RhythmGameShipController.nMC = void 0;

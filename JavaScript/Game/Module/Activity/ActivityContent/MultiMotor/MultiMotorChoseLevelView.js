@@ -39,7 +39,7 @@ class MultiMotorChoseLevelView extends UiTickViewBase_1.UiTickViewBase
         this.j1a = () =>
         {
             var e = new MultiMotorChoseLevelItem;
-            return e.OnClickToggleCallBack = this.Yt0, e
+            return e.OnClickToggleCallBack = this.xi0, e
         };
         this.WhC = () =>
         {
@@ -63,7 +63,7 @@ class MultiMotorChoseLevelView extends UiTickViewBase_1.UiTickViewBase
         {
             this.CloseMe()
         };
-        this.Yt0 = (e, t) =>
+        this.xi0 = (e, t) =>
         {
             this.Wft = e, t !== this.ebl && 2 !== this.ebl?.ToggleState && this.ebl?.SetToggleState(0);
             this.ebl = t;
@@ -125,10 +125,10 @@ this.tNm]]
     }
     OnStart()
     {
-        this.zt0();
+        this.Bi0();
         this.Zke();
         this.sSt();
-        this.BO0()
+        this.fO0()
     }
     OnBeforeShow()
     {
@@ -147,7 +147,7 @@ this.tNm]]
         });
         1 === ModelManager_1.ModelManager.InstanceDungeonEntranceModel.GetMatchingState() ? (this.Fli(!0); this.Pth?.PlayAnimation("Start"); this.Pth.StartTimer()) : this.Fli(!1)
     }
-    zt0()
+    Bi0()
     {
         const n = ModelManager_1.ModelManager.MultiMotorModel.GetCurrentOpenActivityAllLevel();
         this.SUl?.RefreshByData(n, () =>
@@ -182,7 +182,7 @@ this.tNm]]
         var e = ModelManager_1.ModelManager.MultiMotorModel.ActivityData;
         this.GetItem(8).SetUIActive(e?.HasAnyRewardRedDot ?? !1)
     }
-    BO0()
+    fO0()
     {
         var e = ModelManager_1.ModelManager.MultiMotorModel.ActivityData?.TaskDataMap;
         let t = 0;
@@ -193,7 +193,7 @@ this.tNm]]
     }
     OnTick(e)
     {
-        this.u3e > REFRESH_TIME && (this.sSt(); this.kO0(); this.u3e = 0);
+        this.u3e > REFRESH_TIME && (this.sSt(); this.CO0(); this.u3e = 0);
         this.u3e += e
     }
     sSt()
@@ -209,7 +209,7 @@ this.tNm]]
             var t = ConfigManager_1.ConfigManager.MultiMotorConfig.GetMotorMultiParkourLevelById(this.Wft);
             if (t)
             {
-                ModelManager_1.ModelManager.MultiMotorModel.GetLevelUnLock(this.Wft) ? (this.Euo(!1); this.SetTextureByPath(t.LevelTexture; this.GetTexture(10)); this.Jt0()) : (this.Euo(!0); this.hfa(!1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), t.Name);
+                ModelManager_1.ModelManager.MultiMotorModel.GetLevelUnLock(this.Wft) ? (this.Euo(!1); this.SetTextureByPath(t.LevelTexture; this.GetTexture(10)); this.ki0()) : (this.Euo(!0); this.hfa(!1)), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(9), t.Name);
                 var i = [];
                 for (let e = 0; e < t.Difficulty; e++) i.push(!0);
                 this.$Au?.RefreshByData(i)
@@ -221,19 +221,19 @@ this.tNm]]
         this.GetTexture(10).SetUIActive(!e);
         this.GetItem(13).SetUIActive(!e);
         this.GetItem(11).SetUIActive(e);
-        this.GetText(12).SetUIActive(e), e && this.kO0()
+        this.GetText(12).SetUIActive(e), e && this.CO0()
     }
-    kO0()
+    CO0()
     {
         if (!(this.Wft <= 0))
         {
             var e = (ModelManager_1.ModelManager.MultiMotorModel.ActivityData?.LevelDataMap.get(this.Wft))?.UnlockTime ?? 0;
             t = this.GetText(12);
-            if (e) return (e = e - TimeUtil_1.TimeUtil.GetServerTime()) <= 0 ? ModelManager_1.ModelManager.MultiMotorModel.GetLevelUnLock(this.Wft) ? void(this.GetItem(11).IsUIActiveSelf() && (this.iHd(); this.zt0())) : void LguiUtil_1.LguiUtil.SetLocalTextNew(t, "MultiMotor_Unlock_Tips") : void LguiUtil_1.LguiUtil.SetLocalTextNew(t, "MultRacing_UnlockInfo", TimeUtil_1.TimeUtil.GetRemainTimeDataFormat8(e));
+            if (e) return (e = e - TimeUtil_1.TimeUtil.GetServerTime()) <= 0 ? ModelManager_1.ModelManager.MultiMotorModel.GetLevelUnLock(this.Wft) ? void(this.GetItem(11).IsUIActiveSelf() && (this.iHd(); this.Bi0())) : void LguiUtil_1.LguiUtil.SetLocalTextNew(t, "MultiMotor_Unlock_Tips") : void LguiUtil_1.LguiUtil.SetLocalTextNew(t, "MultRacing_UnlockInfo", TimeUtil_1.TimeUtil.GetRemainTimeDataFormat8(e));
             t.SetUIActive(!1)
         }
     }
-    Jt0()
+    ki0()
     {
         var e;
         t = ModelManager_1.ModelManager.MultiMotorModel.ActivityData;

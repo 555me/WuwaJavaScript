@@ -74,7 +74,7 @@ class RouletteModel extends ModelBase_1.ModelBase
             for (const r of e[0].BanTags)
             {
                 var o = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(r);
-                o ? t.push(o) : Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 37, "探索工具轮盘禁用Tag不存在,请检查配置", ["tagName", r])
+                o ? t.push(o) : Log_1.Log.CheckError() && Log_1.Log.Error("Phantom", 38, "探索工具轮盘禁用Tag不存在,请检查配置", ["tagName", r])
             }
         return t
     }
@@ -116,7 +116,7 @@ class RouletteModel extends ModelBase_1.ModelBase
     }
     set CurrentExploreSkillId(e)
     {
-        this.H0o !== e && (this.H0o = e; this.J0o(this.H0o), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "设置新探索技能Id成功", ["Id";
+        this.H0o !== e && (this.H0o = e; this.J0o(this.H0o), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 38, "设置新探索技能Id成功", ["Id";
 this.H0o]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeSelectedExploreId))
     }
     get CurrentExploreSkillId()
@@ -132,7 +132,7 @@ this.H0o]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeSele
         for (const t of this.GetActivatedRouletteList())
         {
             var e = t.GetEquipExploreSkillId();
-            if (0 !== e) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "还原当前状态装备探索技能Id", ["启用轮盘类型", t.RouletteType], ["SkillId", e]), ModelManager_1.ModelManager.ExploreModel.SetExploreSkillId(e, 0, "RecoverEquipExploreSkillId"), void ControllerHolder_1.ControllerHolder.RouletteController.ExploreSkillSetRequest(e)
+            if (0 !== e) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 38, "还原当前状态装备探索技能Id", ["启用轮盘类型", t.RouletteType], ["SkillId", e]), ModelManager_1.ModelManager.ExploreModel.SetExploreSkillId(e, 0, "RecoverEquipExploreSkillId"), void ControllerHolder_1.ControllerHolder.RouletteController.ExploreSkillSetRequest(e)
         }
     }
     GetExploreDataBySkillId(e)
@@ -148,7 +148,7 @@ this.H0o]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeSele
     {
         this.UnlockExploreSkillDataMap.clear();
         for (const t of e) this.UnlockExploreSkill(t, !1);
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "设置当前解锁的探索技能", ["技能列表", e])
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 38, "设置当前解锁的探索技能", ["技能列表", e])
     }
     GetFuncDataByFuncId(e)
     {
@@ -267,13 +267,13 @@ this.H0o]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeSele
     }
     UpdateRouletteData(t)
     {
-        if (0 === t.length) Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "当前不存在保存的轮盘数据");
+        if (0 === t.length) Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 38, "当前不存在保存的轮盘数据");
         else
         {
             for (let e = 0; e < t.length; e++)
             {
                 var o = this.RouletteListDataMap.get(e);
-                o && (o.UpdateData(t[e]), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Phantom", 37, "轮盘列表数据", ["Type", e], ["List", o.RouletteIdListServer], ["ItemId", o.ExtraItemIdServer], ["EquipId", o.EquipExploreSkillIdServer])
+                o && (o.UpdateData(t[e]), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Phantom", 38, "轮盘列表数据", ["Type", e], ["List", o.RouletteIdListServer], ["ItemId", o.ExtraItemIdServer], ["EquipId", o.EquipExploreSkillIdServer])
             }
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRouletteSaveDataChange);
             this.oFm()
@@ -282,14 +282,14 @@ this.H0o]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeSele
     UpdateRouletteDataByType(e, t)
     {
         var o = this.RouletteListDataMap.get(e);
-        o && (o.UpdateData(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "轮盘列表数据", ["Type", e], ["List", o.RouletteIdListServer], ["ItemId", o.ExtraItemIdServer], ["EquipId", o.EquipExploreSkillIdServer]); this.GetCurrentExploreRouletteListData().RouletteType === e) && ControllerHolder_1.ControllerHolder.RouletteController.RefreshExploreSkillButton(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRouletteSaveDataChange);
+        o && (o.UpdateData(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 38, "轮盘列表数据", ["Type", e], ["List", o.RouletteIdListServer], ["ItemId", o.ExtraItemIdServer], ["EquipId", o.EquipExploreSkillIdServer]); this.GetCurrentExploreRouletteListData().RouletteType === e) && ControllerHolder_1.ControllerHolder.RouletteController.RefreshExploreSkillButton(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRouletteSaveDataChange);
         this.oFm()
     }
     oFm()
     {
         var e = this.GetCurrentExploreRouletteListData();
         t = e.GetEquipExploreSkillId();
-        0 !== t && t !== this.CurrentExploreSkillId && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 37, "TryEquipActivateRoulette", ["Type", e.RouletteType], ["EquipId", t]), ModelManager_1.ModelManager.ExploreModel.SetExploreSkillId(t, 0, "TryEquipActivateRouletteExploreSkillId"), ControllerHolder_1.ControllerHolder.RouletteController.ExploreSkillSetRequest(t, void 0, !0))
+        0 !== t && t !== this.CurrentExploreSkillId && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Phantom", 38, "TryEquipActivateRoulette", ["Type", e.RouletteType], ["EquipId", t]), ModelManager_1.ModelManager.ExploreModel.SetExploreSkillId(t, 0, "TryEquipActivateRouletteExploreSkillId"), ControllerHolder_1.ControllerHolder.RouletteController.ExploreSkillSetRequest(t, void 0, !0))
     }
     GetRouletteKeyRichText(e)
     {
@@ -360,7 +360,7 @@ this.H0o]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnChangeSele
     {
         var r, n;
         a = ConfigManager_1.ConfigManager.RouletteConfig.GetExploreConfigById(e);
-        a && a.InputLogReport && (a = "1026_" + e; r = new LogReportDefine_1.ExploreToolGeneralUseLogData; n = Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy; r.event_id = a; r.i_area_id = ModelManager_1.ModelManager.AreaModel.AreaInfo.AreaId; r.i_father_area_id = ModelManager_1.ModelManager.AreaModel.AreaInfo.Father; r.f_pos_x = n.X; r.f_pos_y = n.Y; r.f_pos_z = n.Z; r.i_skill_id = t; r.i_entity_configId = o, ModelManager_1.ModelManager.LogReportModel.GetTimerAssemblyLogData(a) || ModelManager_1.ModelManager.LogReportModel.SetTimerAssemblyLogData(a, new LogReportDefine_1.ExploreToolAssemblyLogData(e.toString())), LogReportController_1.LogReportController.UnitLogReport(r), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("LogReport", 37, "上报通用探索技能使用埋点", ["Id", e])
+        a && a.InputLogReport && (a = "1026_" + e; r = new LogReportDefine_1.ExploreToolGeneralUseLogData; n = Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy; r.event_id = a; r.i_area_id = ModelManager_1.ModelManager.AreaModel.AreaInfo.AreaId; r.i_father_area_id = ModelManager_1.ModelManager.AreaModel.AreaInfo.Father; r.f_pos_x = n.X; r.f_pos_y = n.Y; r.f_pos_z = n.Z; r.i_skill_id = t; r.i_entity_configId = o, ModelManager_1.ModelManager.LogReportModel.GetTimerAssemblyLogData(a) || ModelManager_1.ModelManager.LogReportModel.SetTimerAssemblyLogData(a, new LogReportDefine_1.ExploreToolAssemblyLogData(e.toString())), LogReportController_1.LogReportController.UnitLogReport(r), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("LogReport", 38, "上报通用探索技能使用埋点", ["Id", e])
     }
 }
 exports.RouletteModel = RouletteModel;

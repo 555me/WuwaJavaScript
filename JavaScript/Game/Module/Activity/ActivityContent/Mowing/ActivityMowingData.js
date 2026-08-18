@@ -240,13 +240,13 @@ class ActivityMowingData extends ActivityData_1.ActivityBaseData
         for (const r of t.Ips)
         {
             var e, i;
-            this.MowingLevelInfoDict.get(r.s5n) ? (this.MowingLevelInfoDict?.set(r.s5n, r); e = r; i = KillMonstersScoresByInstanceID_1.configKillMonstersScoresByInstanceID.GetConfig(e.s5n); e = this.S2e(e, i), (i = this.M2e.get(r.s5n)).RewardState = e.RewardState; i.RewardButtonText = e.RewardButtonText) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 49, "后端推了一个不存在的割草副本数据", ["id", r.s5n.toString()])
+            this.MowingLevelInfoDict.get(r.s5n) ? (this.MowingLevelInfoDict?.set(r.s5n, r); e = r; i = KillMonstersScoresByInstanceID_1.configKillMonstersScoresByInstanceID.GetConfig(e.s5n); e = this.S2e(e, i), (i = this.M2e.get(r.s5n)).RewardState = e.RewardState; i.RewardButtonText = e.RewardButtonText) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 50, "后端推了一个不存在的割草副本数据", ["id", r.s5n.toString()])
         }
     }
     GetLevelDiffIndex(t)
     {
         var e = this.MowingLevelInfoDict.get(t);
-        return e ? KillMonstersScoresByInstanceID_1.configKillMonstersScoresByInstanceID.GetConfig(t).DifficultyOptions.indexOf(e.z6n) : (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 49, "当前[击杀积分|KillMonstersScores]没有割草活动副本数据"), 0)
+        return e ? KillMonstersScoresByInstanceID_1.configKillMonstersScoresByInstanceID.GetConfig(t).DifficultyOptions.indexOf(e.z6n) : (Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 50, "当前[击杀积分|KillMonstersScores]没有割草活动副本数据"), 0)
     }
     GetLevelDiffRecommendLevel(t)
     {

@@ -55,7 +55,7 @@ class FloroRanchGamePlayView extends UiViewBase_1.UiViewBase
         this.f3u = void 0;
         this.tM1 = void 0;
         this.Zge = 0;
-        this.cV0 = void 0;
+        this.$V0 = void 0;
         this.Yuu = new Map;
         this.zuu = new Map;
         this.Juu = new Map;
@@ -265,7 +265,7 @@ this.Vzc]]
     async tcu(i)
     {
         var e = new FloroRanchUiTerrainItem_1.FloroRanchUiTerrainItem;
-        i < 0 || i > FloroRanchDefine_1.FLORO_RANCH_TERRAIN_ITEM_COUNT ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 78, "TerrainItem index is out of range: " + i) : (await e.CreateThenShowByActorAsync(this.GetItem(TERRAIN_ITEM_START_INDEX + i).GetOwner()), e.BindClickPosCallback(() =>
+        i < 0 || i > FloroRanchDefine_1.FLORO_RANCH_TERRAIN_ITEM_COUNT ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 79, "TerrainItem index is out of range: " + i) : (await e.CreateThenShowByActorAsync(this.GetItem(TERRAIN_ITEM_START_INDEX + i).GetOwner()), e.BindClickPosCallback(() =>
         {
             this.qdu(i)
         }), e.BindEntityChangedCallback(this.TOu); e.SetInteractive(!1); this.Yuu.set(i, e))
@@ -280,10 +280,10 @@ this.Vzc]]
     {
         var e, t;
         s = ModelManager_1.ModelManager.FloroRanchGamePlayModel.EnableToyCount;
-        i < 0 || s <= i ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 78, "ToyItem index is out of range: " + i) : ((s = new FloroRanchUiToyItem_1.FloroRanchUiToyItem).BindClickCallback(() =>
+        i < 0 || s <= i ? Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 79, "ToyItem index is out of range: " + i) : ((s = new FloroRanchUiToyItem_1.FloroRanchUiToyItem).BindClickCallback(() =>
         {
             this.kdu(i)
-        }); t = this.GetItem(22); e = this.GetItem(21); t = LguiUtil_1.LguiUtil.CopyItem(t, e), await s.CreateThenShowByActorAsync(t.GetOwner()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 107, "charsiew : [CreateToyItem] : ---------------", ["point", i]); this.Juu.set(i, s))
+        }); t = this.GetItem(22); e = this.GetItem(21); t = LguiUtil_1.LguiUtil.CopyItem(t, e), await s.CreateThenShowByActorAsync(t.GetOwner()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 108, "charsiew : [CreateToyItem] : ---------------", ["point", i]); this.Juu.set(i, s))
     }
     async BindSpineItem(i)
     {
@@ -330,7 +330,7 @@ this.Vzc]]
         i = this.CNe.GetFloroRanchSubDungeonData(i).IsEndlessMode;
         i = (this.Vhu = i ? FloroRanchDefine_1.floroRanchEndlessSpeedList : FloroRanchDefine_1.floroRanchSpeedList, LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchSpeed, FloroRanchDefine_1.FLORO_RANCH_DEFAULT_SPEED));
         i && (this.uqu = this.Vhu.indexOf(i), -1 === this.uqu) && (this.uqu = this.Vhu.length - 1);
-        i = this.Vhu[this.uqu], LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchSpeed, i), Log_1.Log.CheckInfo() && Log_1.Log.Info("FloroRanch", 78, `speed: ${i}, CurSpeedIndex: ` + this.uqu), ModelManager_1.ModelManager.FloroRanchGamePlayModel.SetTimeDilation(i);
+        i = this.Vhu[this.uqu], LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FloroRanchSpeed, i), Log_1.Log.CheckInfo() && Log_1.Log.Info("FloroRanch", 79, `speed: ${i}, CurSpeedIndex: ` + this.uqu), ModelManager_1.ModelManager.FloroRanchGamePlayModel.SetTimeDilation(i);
         i === FloroRanchDefine_1.FLORO_RANCH_MAX_SPEED ? this.GetText(2).SetText("MAX") : this.GetText(2).SetText("×" + i.toFixed(1));
         this.GetSprite(4).SetUIActive(0 !== this.uqu)
     }
@@ -485,7 +485,7 @@ this.Vzc]]
     }
     PlayFloroAudio(i)
     {
-        0 !== this.Zge && AudioSystem_1.AudioSystem.ExecuteAction(this.Zge, 0), void 0 !== this.cV0 && TimerSystem_1.GameplayTimerSystem.Has(this.cV0) && (TimerSystem_1.GameplayTimerSystem.Remove(this.cV0); this.cV0 = void 0);
+        0 !== this.Zge && AudioSystem_1.AudioSystem.ExecuteAction(this.Zge, 0), void 0 !== this.$V0 && TimerSystem_1.GameplayTimerSystem.Has(this.$V0) && (TimerSystem_1.GameplayTimerSystem.Remove(this.$V0); this.$V0 = void 0);
         var e;
         t = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchRandomAudioDataByType(i; this.CNe.GetVoiceCharacterType());
         s = t.GetAudioText();
@@ -497,10 +497,10 @@ this.Vzc]]
             {
                 0 === i && this.GetItem(47)?.SetUIActive(!1)
             }
-        }) : this.cV0 = TimerSystem_1.GameplayTimerSystem.Delay(() =>
+        }) : this.$V0 = TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
             this.GetItem(47)?.SetUIActive(!1);
-            this.cV0 = void 0
+            this.$V0 = void 0
         }, FloroRanchDefine_1.FLORO_RANCH_CHAT_PANEL_HIDE_DELAY); 0 === i) && (e = ModelManager_1.ModelManager.FloroRanchGamePlayModel.RoleEntity) && e.GetUiItemComponent().PlaySkillAnim()
     }
     gXc()

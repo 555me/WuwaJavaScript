@@ -29,13 +29,13 @@ class InviteNewbieProtocolContext extends ActivityData_1.ActivityBaseData
     }
     set InviteCode(e)
     {
-        this.Kk1 = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InviteNewbieInviteCodeChanged, e), Log_1.Log.CheckInfo() && Log_1.Log.Info("InviteNewbie", 64, "邀请码变更", ["InviteCode", e])
+        this.Kk1 = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InviteNewbieInviteCodeChanged, e), Log_1.Log.CheckInfo() && Log_1.Log.Info("InviteNewbie", 65, "邀请码变更", ["InviteCode", e])
     }
     Dispose()
     {}
     PhraseEx(e)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("InviteNewbie", 64, "解析邀请新人活动数据", ["ActivityData", e]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("InviteNewbie", 65, "解析邀请新人活动数据", ["ActivityData", e]);
         e = e.KRc;
         void 0 !== e && (this.InviteCode = e.XRc; this.Score = e.SMs; this.ChangeServerRedDotState(e.qKc))
     }

@@ -10,26 +10,26 @@ class QuickHackGameplayCueHighlightManager extends QuickHackHighlightManager_1.Q
     constructor()
     {
         super(...arguments);
-        this.Sc0 = void 0;
-        this.Mc0 = void 0;
+        this.wc0 = void 0;
+        this.bc0 = void 0;
         this.vrp = new Map;
-        this.Ec0 = new Map
+        this.Pc0 = new Map
     }
     Init(i)
     {
         super.Init(i);
-        this.Sc0 = i.TargetGameplayCueIds;
-        this.Mc0 = i.OnScreenTargetGameplayCueIds
+        this.wc0 = i.TargetGameplayCueIds;
+        this.bc0 = i.OnScreenTargetGameplayCueIds
     }
     RefreshTargetsHighlight(i, t)
     {
         i = this.PreProcessSelectAndOnScreenTargets(i, t);
         t = i.NewOnScreenTargetSet;
         i = i.NewLockTargetSet;
-        this.Mc0 && 0 < this.Mc0.length && this.Ic0(this.Mc0, t; this.Ec0);
-        this.Sc0 && 0 < this.Sc0.length && this.Ic0(this.Sc0, i; this.vrp)
+        this.bc0 && 0 < this.bc0.length && this.Ac0(this.bc0, t; this.Pc0);
+        this.wc0 && 0 < this.wc0.length && this.Ac0(this.wc0, i; this.vrp)
     }
-    Ic0(i, t, s)
+    Ac0(i, t, s)
     {
         var e, a;
         h = [];
@@ -58,10 +58,10 @@ class QuickHackGameplayCueHighlightManager extends QuickHackHighlightManager_1.Q
     }
     RemoveAllHighlight()
     {
-        this.Tc0(this.vrp);
-        this.Tc0(this.Ec0)
+        this.Uc0(this.vrp);
+        this.Uc0(this.Pc0)
     }
-    Tc0(i)
+    Uc0(i)
     {
         for (var [t, s] of i)
             if (t?.Valid)

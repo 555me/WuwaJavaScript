@@ -28,8 +28,8 @@ class GachaButton extends UiPanelBase_1.UiPanelBase
         this.Times = 0;
         this.rjt = 0;
         this.njt = 0;
-        this.DY0 = void 0;
-        this.xY0 = void 0;
+        this.Sz0 = void 0;
+        this.Mz0 = void 0;
         this.sjt = () =>
         {
             var e = this.ojt.GachaInfo;
@@ -48,7 +48,7 @@ class GachaButton extends UiPanelBase_1.UiPanelBase
                         else
                         {
                             var o = this.rjt - r;
-                            if (o <= 0) GachaController_1.GachaController.GachaRequest(e.Id; this.Times; this.ojt.PoolInfo.Id), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 34, "needTokenCount <= 0");
+                            if (o <= 0) GachaController_1.GachaController.GachaRequest(e.Id; this.Times; this.ojt.PoolInfo.Id), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 35, "needTokenCount <= 0");
                             else
                             {
                                 const a = ModelManager_1.ModelManager.ItemExchangeModel.CalculateConsume(e.ItemId, o, 0, !0);
@@ -60,14 +60,14 @@ class GachaButton extends UiPanelBase_1.UiPanelBase
                                         this.ajt(t, a.ExChangeTime, a.ConsumeCount)
                                     }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
                                 }
-                                else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 34, "exchangeSimulation is null")
+                                else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 35, "exchangeSimulation is null")
                             }
                         }
                     }
                     else r = i[1];
                     o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(r), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(o)
                 }
-            else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 34, "gachaInfo is null")
+            else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 35, "gachaInfo is null")
         };
         this.Times = e
     }
@@ -107,11 +107,11 @@ this.sjt]]
     async OnBeforeStartAsync()
     {
         var e = this.GetItem(9);
-        this.DY0 = new GachaDiscountTagItem_1.GachaDiscountTagItem;
-        this.xY0 = new GachaDiscountTagItem_1.GachaDiscountTagItem, await Promise.all([this.DY0.CreateThenShowByResourceIdAsync("UiItem_LuckdrawTagA", e);
-this.xY0.CreateThenShowByResourceIdAsync("UiItem_LuckdrawTagB", e)]);
-        this.DY0.SetUiActive(!1);
-        this.xY0.SetUiActive(!1);
+        this.Sz0 = new GachaDiscountTagItem_1.GachaDiscountTagItem;
+        this.Mz0 = new GachaDiscountTagItem_1.GachaDiscountTagItem, await Promise.all([this.Sz0.CreateThenShowByResourceIdAsync("UiItem_LuckdrawTagA", e);
+this.Mz0.CreateThenShowByResourceIdAsync("UiItem_LuckdrawTagB", e)]);
+        this.Sz0.SetUiActive(!1);
+        this.Mz0.SetUiActive(!1);
         e.SetUIActive(!1)
     }
     Refresh(e, i)
@@ -125,7 +125,7 @@ this.xY0.CreateThenShowByResourceIdAsync("UiItem_LuckdrawTagB", e)]);
     {
         var i = this.GetItem(9);
         r = e.GetCustomTag();
-        r ? (i.SetUIActive(!0); this.DY0.SetUiActive(!1); this.xY0.SetUiActive(!0); this.xY0.SetContent(r.Text)) : (this.xY0.SetUiActive(!1), (r = e.GetDiscountTag()) ? (i.SetUIActive(!0); this.DY0.SetUiActive(!0); 1 === r.Kind ? this.DY0.SetLocalText("SaleTag_1") : this.DY0.SetLocalText("SaleTag_2", r.DiscountPct)) : (this.DY0.SetUiActive(!1); i.SetUIActive(!1)))
+        r ? (i.SetUIActive(!0); this.Sz0.SetUiActive(!1); this.Mz0.SetUiActive(!0); this.Mz0.SetContent(r.Text)) : (this.Mz0.SetUiActive(!1), (r = e.GetDiscountTag()) ? (i.SetUIActive(!0); this.Sz0.SetUiActive(!0); 1 === r.Kind ? this.Sz0.SetLocalText("SaleTag_1") : this.Sz0.SetLocalText("SaleTag_2", r.DiscountPct)) : (this.Sz0.SetUiActive(!1); i.SetUIActive(!1)))
     }
 }
 exports.GachaButton = GachaButton;

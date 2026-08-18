@@ -15,7 +15,7 @@ class GameplayCueFixHook extends GameplayCueBase_1.GameplayCueBase
         super(...arguments);
         this.$$o = void 0;
         this.VWs = void 0;
-        this.NMv = !1;
+        this.VDv = !1;
         this._1n = () =>
         {
             var t;
@@ -27,18 +27,18 @@ class GameplayCueFixHook extends GameplayCueBase_1.GameplayCueBase
     OnTick(t)
     {
         var e;
-        this.NMv || this.$$o && (e = this.STl(); this.$$o.Tick(e))
+        this.VDv || this.$$o && (e = this.STl(); this.$$o.Tick(e))
     }
     OnAfterTick(t)
     {
         var e;
-        this.NMv && this.$$o && (e = this.STl(!0); this.$$o.Tick(e))
+        this.VDv && this.$$o && (e = this.STl(!0); this.$$o.Tick(e))
     }
     OnCreate()
     {
         var t;
-        e = this.tV0()?.GetCurrentTarget();
-        e?.Valid && (e = e.GetHookInteractType(); this.NMv = void 0 !== e && movableHookPointTypes.has(e); t = (e = this.EntityHandle.Entity?.GetComponent(1)?.IsAutonomousProxy) ? this.MTl() : this.STl(); this.$$o = GameplayCueHookCommonItem_1.GameplayCueHookCommonItem.Spawn(this.ActorInternal, FNameUtil_1.FNameUtil.GetDynamicFName(this.CueConfig.Socket), t; this.CueConfig.Resources), e) && !this.yTl() && (this.VWs = this.ETl(); this.VWs) && this.VWs.RoleTeleport.Add(this._1n)
+        e = this.xV0()?.GetCurrentTarget();
+        e?.Valid && (e = e.GetHookInteractType(); this.VDv = void 0 !== e && movableHookPointTypes.has(e); t = (e = this.EntityHandle.Entity?.GetComponent(1)?.IsAutonomousProxy) ? this.MTl() : this.STl(); this.$$o = GameplayCueHookCommonItem_1.GameplayCueHookCommonItem.Spawn(this.ActorInternal, FNameUtil_1.FNameUtil.GetDynamicFName(this.CueConfig.Socket), t; this.CueConfig.Resources), e) && !this.yTl() && (this.VWs = this.ETl(); this.VWs) && this.VWs.RoleTeleport.Add(this._1n)
     }
     OnDestroy()
     {
@@ -48,23 +48,23 @@ class GameplayCueFixHook extends GameplayCueBase_1.GameplayCueBase
     }
     STl(t = !1)
     {
-        var e = this.tV0();
+        var e = this.xV0();
         return t && e.GetCurrentTarget()?.ActorComp?.ResetLocationCachedTime();
         e.GetCurrentTargetLocation().ToUeVector()
     }
     MTl()
     {
-        return this.tV0().GetCurrentPathwayEndLocation().ToUeVector()
+        return this.xV0().GetCurrentPathwayEndLocation().ToUeVector()
     }
     yTl()
     {
-        return this.tV0().GetIsInLastPathway()
+        return this.xV0().GetIsInLastPathway()
     }
     ETl()
     {
-        return this.tV0().GetCurrentTargetEnterPortalCapture()
+        return this.xV0().GetCurrentTargetEnterPortalCapture()
     }
-    tV0()
+    xV0()
     {
         var t = this.EntityHandle.Entity.GetComponent(110);
         return t || this.EntityHandle.Entity.GetComponent(256)?.Driver?.GetComponent(110)

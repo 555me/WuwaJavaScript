@@ -56,6 +56,10 @@ class ConfirmBox
     {
         return this.timedilation()
     }
+    get ToggleType()
+    {
+        return this.toggletype()
+    }
     __init(t, i)
     {
         return this.z7 = t;
@@ -132,6 +136,11 @@ class ConfirmBox
     {
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 1
+    }
+    toggletype()
+    {
+        var t = this.J7.__offset(this.z7, 26);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }
 exports.ConfirmBox = ConfirmBox;

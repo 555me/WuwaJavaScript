@@ -19,6 +19,7 @@ class CharMaterialContainerV2 extends CharRenderBase_1.CharRenderBase
         this.pk1 = void 0;
         this.IdentifyName = "";
         this.d91 = void 0;
+        this.MeshPartHeadNamesArray = ["Bangs", "Hair", "Head", "Face", "Eye"];
         this.pel = void 0
     }
     Start()
@@ -201,7 +202,22 @@ class CharMaterialContainerV2 extends CharRenderBase_1.CharRenderBase
         var i = this.gel.GetAllRegisteredBodyNames();
         s = i.Num();
         for (let t = 0; t < s;
-            ++t) this.gel.GetRegisteredSkeletalMeshComponent(i.Get(t))?.EnableTickGetHeadBonePos(e)
+            ++t)
+        {
+            var a = i.Get(t);
+            h = this.gel.GetRegisteredSkeletalMeshComponent(a);
+            const n = h?.GetAttachSocketName()?.toString();
+            if (["Head", "Hair", "Neck"].some(t => n?.includes(t))) e ? this.gel?.AddFloatUpdateParamPermanentCustom(RenderConfig_1.RenderConfig.DitherUseInRayTracing, 0, a, 0, "") : this.gel?.RemoveFloatUpdateParamPermanentCustom(RenderConfig_1.RenderConfig.DitherUseInRayTracing, a, 0, "");
+            else if (e)
+            {
+                h?.EnableTickGetHeadBonePos(e);
+                this.gel?.AddFloatUpdateParamPermanentCustom(RenderConfig_1.RenderConfig.UseHeadMaskHideEffect, 1, a, 0, "");
+                this.gel?.AddFloatUpdateParamPermanentCustom(RenderConfig_1.RenderConfig.DitherUseInRayTracing, 0, a, 0, "");
+                for (const r of this.MeshPartHeadNamesArray) this.gel?.AddFloatUpdateParamPermanentCustom(RenderConfig_1.RenderConfig.UseHeadMaskHideEffect, 0, a, 0, r)
+            }
+            else this.gel?.RemoveFloatUpdateParamPermanentCustom(RenderConfig_1.RenderConfig.UseHeadMaskHideEffect, a, 0, "");
+            this.gel?.RemoveFloatUpdateParamPermanentCustom(RenderConfig_1.RenderConfig.DitherUseInRayTracing, a, 0, "")
+        }
     }
     Destroy()
     {}

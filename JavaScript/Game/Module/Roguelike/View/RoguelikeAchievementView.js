@@ -121,7 +121,7 @@ class RoguelikeAchievementView extends UiViewBase_1.UiViewBase
         this.yqe = e =>
         {
             e = this.AchievementGroupDataList[e];
-            return this.$30(e)
+            return this.E40(e)
         }
     }
     OnRegisterComponent()
@@ -135,7 +135,7 @@ class RoguelikeAchievementView extends UiViewBase_1.UiViewBase
         if (void 0 !== e)
         {
             e = ConfigManager_1.ConfigManager.RoguelikeConfig.GetRogueSeasonConfigById(e.UHn);
-            if (this.AchievementGroupDataList = ModelManager_1.ModelManager.AchievementModel.GetAchievementCategoryGroups(e.Achievement); this.AchievementGroupDataList.length <= 0) Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 58, "RoguelikeAchievementView成就id无效", ["AchievementId", e.Achievement.toString()]);
+            if (this.AchievementGroupDataList = ModelManager_1.ModelManager.AchievementModel.GetAchievementCategoryGroups(e.Achievement); this.AchievementGroupDataList.length <= 0) Log_1.Log.CheckError() && Log_1.Log.Error("Roguelike", 59, "RoguelikeAchievementView成就id无效", ["AchievementId", e.Achievement.toString()]);
             else
             {
                 var e = new CommonTabComponentData_1.CommonTabComponentData(this.R6e; this.pqe; this.yqe);
@@ -164,9 +164,9 @@ class RoguelikeAchievementView extends UiViewBase_1.UiViewBase
         var t = new CommonTabItemBase_1.CommonTabItemData;
         return t.RedDotName = "RoguelikeAchievementGroup";
         t.RedDotUid = e.GetId();
-        t.Data = this.$30(e), t
+        t.Data = this.E40(e), t
     }
-    $30(e)
+    E40(e)
     {
         return new CommonTabData_1.CommonTabData(e.GetTexture(), new CommonTabTitleData_1.CommonTabTitleData(e.GetTitleId()))
     }

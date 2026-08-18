@@ -44,7 +44,7 @@ class FlowActionDestroyEntity extends FlowActionServerAction_1.FlowActionServerA
                     let e = !1;
                     n && (n = (0, IComponent_1.getComponent)(n?.ComponentsData, "SceneItemLifeCycleComponent"); e = Boolean(l && n?.DestroyStageConfig.PerformDuration)), e ? (i.set(s, l.StateTagId), LevelGeneralCommons_1.LevelGeneralCommons.ChangeToDestroyState(s), l.HandleDestroyState()) : ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(r.Entity, !1, "FlowActionDestroyEntity.OnEntityReady")
                 }
-                else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "实体未下发，联系服务端检查配置", ["ids", s]);
+                else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "实体未下发，联系服务端检查配置", ["ids", s]);
                 t = !0
             }
             t && this.RequestServerAction(!1);
@@ -61,7 +61,7 @@ class FlowActionDestroyEntity extends FlowActionServerAction_1.FlowActionServerA
             if (o.EntityIds?.length)
             {
                 let e = !1;
-                for (const t of o.EntityIds) FlowActionUtils_1.FlowActionUtils.CheckEntityInAoi(t) || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "剧情中销毁实体过远，请检查配置", ["pbDataId", t], ["flow";
+                for (const t of o.EntityIds) FlowActionUtils_1.FlowActionUtils.CheckEntityInAoi(t) || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 27, "剧情中销毁实体过远，请检查配置", ["pbDataId", t], ["flow";
 this.Context.FormatId], ["id";
 this.ActionInfo.ActionId]); e = !0);
                 e ? (this.RequestServerAction(!1); this.FinishExecute(!0)) : this.Task = WaitEntityTask_1.WaitEntityTask.CreateWithPbDataId("FlowActionDestroyEntity.OnExecute", o.EntityIds; this.W$i, FlowActionUtils_1.WAIT_ENTITY_TIME)

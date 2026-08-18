@@ -122,12 +122,12 @@ this.GetName()])
     }
     AddLevelVarBoolEventBinder(t, e)
     {
-        this.AiController ? this.AiController.AiLevelVarEvents.AddLevelVarEvent(t, e) : Log_1.Log.CheckError() && Log_1.Log.Error("Test", 31, "Error Call AddLevelVarBoolEventBinder", ["AIC";
+        this.AiController ? this.AiController.AiLevelVarEvents.AddLevelVarEvent(t, e) : Log_1.Log.CheckError() && Log_1.Log.Error("Test", 32, "Error Call AddLevelVarBoolEventBinder", ["AIC";
 this.GetName()])
     }
     AddLevelVarIntEventBinder(t, e)
     {
-        this.AiController ? this.AiController.AiLevelVarEvents.AddLevelVarEvent(t, e) : Log_1.Log.CheckError() && Log_1.Log.Error("Test", 31, "Error Call AddLevelVarBoolEventBinder", ["AIC";
+        this.AiController ? this.AiController.AiLevelVarEvents.AddLevelVarEvent(t, e) : Log_1.Log.CheckError() && Log_1.Log.Error("Test", 32, "Error Call AddLevelVarBoolEventBinder", ["AIC";
 this.GetName()])
     }
     AddHateEventBinder(t)

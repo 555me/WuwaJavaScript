@@ -72,7 +72,7 @@ let MotorAnimationSyncComponent = MotorAnimationSyncComponent_1 = class MotorAni
             Cog: n.WheelAccel,
             pog: n.WheelSpeed,
             P5n: n.WheelLocation
-        })) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Vehicle", 35, "MotorAnimParam NoWheelInfoObj"); this.Vog && t !== this.Wog && (this.Wog = t; e = this.Vog; o.Sog = t) && (o.Mog = {
+        })) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Vehicle", 36, "MotorAnimParam NoWheelInfoObj"); this.Vog && t !== this.Wog && (this.Wog = t; e = this.Vog; o.Sog = t) && (o.Mog = {
             X: e.ImpactedVelocity.X,
             Y: e.ImpactedVelocity.Y,
             Z: e.ImpactedVelocity.Z
@@ -89,7 +89,7 @@ let MotorAnimationSyncComponent = MotorAnimationSyncComponent_1 = class MotorAni
     Kog()
     {
         var t, o;
-        0 !== this.PendingAnimInfos.length && ((t = Protocol_1.Aki.Protocol.Aog.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.ActorComp.CreatureData.GetCreatureDataId()); t.Tog = this.PendingAnimInfos, (o = Protocol_1.Aki.Protocol.dog.create()).bog.push(t); o.uhh = ModelManager_1.ModelManager.OnlineModel.OwnerId, Net_1.Net.Send(26931, o); this.jog = Time_1.Time.NowSeconds; this.PendingAnimInfos = [])
+        0 !== this.PendingAnimInfos.length && ((t = Protocol_1.Aki.Protocol.Aog.create()).F4n = MathUtils_1.MathUtils.NumberToLong(this.ActorComp.CreatureData.GetCreatureDataId()); t.Tog = this.PendingAnimInfos, (o = Protocol_1.Aki.Protocol.dog.create()).bog.push(t); o.uhh = ModelManager_1.ModelManager.OnlineModel.OwnerId, Net_1.Net.Send(25098, o); this.jog = Time_1.Time.NowSeconds; this.PendingAnimInfos = [])
     }
     ReceiveMotorAnimSample(t)
     {

@@ -32,7 +32,7 @@ class WaitEntityTaskModel extends ModelBase_1.ModelBase
     }
     AddTask(t, s)
     {
-        this.QY.has(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 72, "[WaitEntityTaskModel] AddTask 尝试用一个已经存在的任务ID添加新任务, 阻止添加", ["taskId", t], ["task", s], ["TaskMap";
+        this.QY.has(t) ? Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 73, "[WaitEntityTaskModel] AddTask 尝试用一个已经存在的任务ID添加新任务, 阻止添加", ["taskId", t], ["task", s], ["TaskMap";
 this.QY]) : this.QY.set(t, s)
     }
     RemoveTask(t)
@@ -46,7 +46,7 @@ this.QY]) : this.QY.set(t, s)
         for (const o of this.QY.values())
             if (e ? o.OnAddEntity(t, s) : o.OnRemoveEntity(t, s), ++i - a >= this.qi_)
             {
-                Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 72, "[WaitEntityTaskModel] 可能是WaitEntityTask的Callback中又创建了WaitEntityTask，导致死循环, 请检查", ["creatureDataId", t], ["pbDataId", s], ["task", o]);
+                Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 73, "[WaitEntityTaskModel] 可能是WaitEntityTask的Callback中又创建了WaitEntityTask，导致死循环, 请检查", ["creatureDataId", t], ["pbDataId", s], ["task", o]);
                 break
             }
     }

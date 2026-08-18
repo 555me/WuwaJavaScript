@@ -24,7 +24,7 @@ class EntityPhotoBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBase
     get RangeEntity()
     {
         var e = this.OverrideConfig?.PosCondition?.RangeEntity ?? this.TakePlace?.RangeEntity;
-        return void 0 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("Photo", 26, "拍照节点未配置坐标", ["TreeId";
+        return void 0 === e ? (Log_1.Log.CheckError() && Log_1.Log.Error("Photo", 27, "拍照节点未配置坐标", ["TreeId";
 this.InnerTreeConfigId], ["NodeId";
 this.InnerNodeId]), 0) : e
     }

@@ -38,11 +38,12 @@ class BreakWeaknessPanel extends UiPanelBase_1.UiPanelBase
         this.SPe = void 0;
         this.jma = new Vector2D_1.Vector2D;
         this.Wvf = void 0;
+        this.Hty = 0;
         this.rdg = void 0;
         this.Xte = void 0;
         this.tRr = void 0;
         this.ldt = [];
-        this.zrv = !1;
+        this.Nov = !1;
         this.Qvf = void 0;
         this.Qtt = void 0;
         this._at = void 0;
@@ -50,7 +51,7 @@ class BreakWeaknessPanel extends UiPanelBase_1.UiPanelBase
         this.cat = void 0;
         this.mat = !0;
         this.Kvf = !0;
-        this.Jrv = !0;
+        this.Vov = !0;
         this.Xvf = void 0;
         this.uxn = !1;
         this.Mit = void 0;
@@ -64,6 +65,7 @@ class BreakWeaknessPanel extends UiPanelBase_1.UiPanelBase
         this.ddg = 0;
         this.kk1 = 0;
         this.mdg = 0;
+        this.jty = !1;
         this.dat = () =>
         {
             this._at = void 0;
@@ -108,14 +110,14 @@ class BreakWeaknessPanel extends UiPanelBase_1.UiPanelBase
             }
             this.Lri()
         };
-        this.Zrv = (i, t) =>
+        this.Hov = (i, t) =>
         {
-            this.eov()
+            this.jov()
         };
         this.NWs = i =>
         {
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "破弱 到达AnimBreakPoint，重新刷新破弱按钮是否显示");
-            this.eov()
+            this.jov()
         };
         this.zvf = !1;
         this.Lti = !1;
@@ -234,10 +236,10 @@ this._Cu]]) : this.ComponentRegisterInfos = [[0, UE.UIItem]]
     Cat()
     {
         var i;
-        this.Wvf?.Valid ? (this.NGf(); this.FGf ? this.dXf() ? (i = this.Wvf.Entity.GetComponent(133))?.IsPawnInteractive() && (i.InteractPawn(); this.uxn = !0) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "破弱按钮不可见，不执行破弱", ["ChildVisible";
+        this.Wvf?.Valid ? (this.NGf(); this.FGf ? (this.$ty(); this.dXf() ? (i = this.Wvf.Entity.GetComponent(133))?.IsPawnInteractive() && (i.InteractPawn(); this.uxn = !0) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "破弱按钮不可见，不执行破弱", ["ChildVisible";
 this.mat], ["TagVisible";
 this.Kvf], ["SkillAnimVisible";
-this.Jrv]) : this.Lri()) : this.fat()
+this.Vov])) : this.Lri()) : this.fat()
     }
     ShowByEntity(i, t)
     {
@@ -249,17 +251,17 @@ this.Jrv]) : this.Lri()) : this.fat()
     }
     ChangeRole()
     {
-        this.Wvf && (this.FYe(); this.tov(); this.iov(); this.Kbe())
+        this.Wvf && (this.FYe(); this.$ov(); this.Wov(); this.Kbe())
     }
-    iov()
+    Wov()
     {
         var i = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        i?.Valid ? (this.Xte = i.Entity.GetComponent(222); this.tRr = i.Entity.GetComponent(44); this.c$e(); this.Sri(0, !1); this.Jrt(0, !1); this.Zrv(0, !1)) : (this.Xte = void 0; this.tRr = void 0; this.Lri())
+        i?.Valid ? (this.Xte = i.Entity.GetComponent(222); this.tRr = i.Entity.GetComponent(44); this.c$e(); this.Sri(0, !1); this.Jrt(0, !1); this.Hov(0, !1)) : (this.Xte = void 0; this.tRr = void 0; this.Lri())
     }
     _o()
     {
         this.NGf();
-        this.iov();
+        this.Wov();
         this.kot();
         this.Rrg(), ModelManager_1.ModelManager.BattleUiModel.SetExecutionInteractEnable(!0), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(8, 19, !1, !0)
     }
@@ -284,29 +286,29 @@ this.Jrv]) : this.Lri()) : this.fat()
             EventSystem_1.EventSystem.HasWithTarget(this.Wvf, EventDefine_1.EEventName.RemoveEntity; this.zpe) || EventSystem_1.EventSystem.AddWithTarget(this.Wvf, EventDefine_1.EEventName.RemoveEntity; this.zpe);
             for (const i of this.Xvf.DisableTags) this.eyf(i; this.Sri);
             for (const t of this.Xvf.HiddenTags) this.eyf(t; this.Jrt);
-            this.eyf(ultimateTag; this.Zrv);
-            this.eyf(qteTag; this.Zrv)
+            this.eyf(ultimateTag; this.Hov);
+            this.eyf(qteTag; this.Hov)
         }
     }
     m$e()
     {
         this.FYe();
-        this.tov();
-        this.Jrv = !0;
+        this.$ov();
+        this.Vov = !0;
         this.Wvf && EventSystem_1.EventSystem.RemoveWithTarget(this.Wvf, EventDefine_1.EEventName.RemoveEntity; this.zpe)
     }
-    eov()
+    jov()
     {
-        this.Xte && (this.Xte.HasTag(ultimateTag) || this.Xte.HasTag(qteTag) ? (this.Jrv = this.tRr?.IsMainSkillReadyEnd ?? !0; this.Lri(); this.Jrv || this.rov()) : (this.tov(); this.Jrv = !0; this.Lri()), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 17, "破弱 刷新SkillAnimVisible", ["";
-this.Jrv])
+        this.Xte && (this.Xte.HasTag(ultimateTag) || this.Xte.HasTag(qteTag) ? (this.Vov = this.tRr?.IsMainSkillReadyEnd ?? !0; this.Lri(); this.Vov || this.Kov()) : (this.$ov(); this.Vov = !0; this.Lri()), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Battle", 17, "破弱 刷新SkillAnimVisible", ["";
+this.Vov])
     }
-    rov()
+    Kov()
     {
-        this.zrv || (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharAnimBreakPoint; this.NWs); this.zrv = !0)
+        this.Nov || (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharAnimBreakPoint; this.NWs); this.Nov = !0)
     }
-    tov()
+    $ov()
     {
-        this.zrv && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharAnimBreakPoint; this.NWs); this.zrv = !1)
+        this.Nov && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharAnimBreakPoint; this.NWs); this.Nov = !1)
     }
     yRl(i)
     {
@@ -351,6 +353,7 @@ this.Jrv])
     }
     Lri()
     {
+        this.$ty();
         this.dXf() && this.mat && (Info_1.Info.IsInTouch() ? this.Htf = !0 : this.Woi(); this.Htf) ? this.ehr(!0) : this.ehr(!1)
     }
     ehr(i)
@@ -381,11 +384,17 @@ this.Jrv])
     }
     dXf()
     {
-        return this.FGf && this.Ekv() && this.Kvf && this.Jrv
+        return this.jty
     }
-    Ekv()
+    tmy()
     {
         return this.cat.GetVisibleByReason(childType, 2)
+    }
+    $ty()
+    {
+        var i = this.FGf && this.tmy() && this.Kvf && this.Vov;
+        t = this.Wvf?.Id ?? 0;
+        i === this.jty && this.Hty === t || (this.jty = i; this.Hty = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BreakWeaknessPanelLogicVisibleChange, i, t))
     }
     Lrg()
     {

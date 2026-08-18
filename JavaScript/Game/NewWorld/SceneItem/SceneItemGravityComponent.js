@@ -44,7 +44,7 @@ let SceneItemGravityComponent = SceneItemGravityComponent_1 = class SceneItemGra
         this.R0n = void 0;
         this.U0n = 0;
         this.P0n = 0;
-        this.Odv = 0;
+        this.v0v = 0;
         this.pFn = 0;
         this.B0n = void 0;
         this.nxe = 1;
@@ -52,7 +52,7 @@ let SceneItemGravityComponent = SceneItemGravityComponent_1 = class SceneItemGra
         this.G0n = -1;
         this.N0n = !1;
         this.O0n = void 0;
-        this.Fdv = !1;
+        this.y0v = !1;
         this.g_n = () =>
         {
             this.k0n()
@@ -83,7 +83,7 @@ let SceneItemGravityComponent = SceneItemGravityComponent_1 = class SceneItemGra
     OnInitData(t)
     {
         t = t.GetParam(SceneItemGravityComponent_1)[0];
-        return !!t && (this.EIe = this.Entity.CheckGetComponent(0); this.R0n = t; this.P0n = this.R0n.DownTime / MathUtils_1.MathUtils.MillisecondToSecond, void 0 !== this.R0n.UpTime ? this.Odv = 0 < this.R0n.UpTime ? this.R0n.UpTime / MathUtils_1.MathUtils.MillisecondToSecond : 0 : this.Odv = this.P0n; this.R0n.ShowLandTipRadius && (this.q0n = this.R0n.ShowLandTipRadius.EnterRadius; this.G0n = this.R0n.ShowLandTipRadius.LeaveRadius), !0)
+        return !!t && (this.EIe = this.Entity.CheckGetComponent(0); this.R0n = t; this.P0n = this.R0n.DownTime / MathUtils_1.MathUtils.MillisecondToSecond, void 0 !== this.R0n.UpTime ? this.v0v = 0 < this.R0n.UpTime ? this.R0n.UpTime / MathUtils_1.MathUtils.MillisecondToSecond : 0 : this.v0v = this.P0n; this.R0n.ShowLandTipRadius && (this.q0n = this.R0n.ShowLandTipRadius.EnterRadius; this.G0n = this.R0n.ShowLandTipRadius.LeaveRadius), !0)
     }
     OnStart()
     {
@@ -94,7 +94,7 @@ let SceneItemGravityComponent = SceneItemGravityComponent_1 = class SceneItemGra
     }
     OnActivate()
     {
-        return EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.g_n) ? Log_1.Log.CheckError() && Log_1.Log.Error("Temp", 31, "SceneItemGravityComponent.OnActivate: 重复添加事件", ["PbDataId";
+        return EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.g_n) ? Log_1.Log.CheckError() && Log_1.Log.Error("Temp", 32, "SceneItemGravityComponent.OnActivate: 重复添加事件", ["PbDataId";
 this.EIe?.GetPbDataId()]) : EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.g_n), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemLockPropChange; this.F0n), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.Rnn) || EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.Rnn);
         this.Hte.GetIsSceneInteractionLoadCompleted() && this.Rnn();
         this.R0n?.ShowLandTipRadius && (this.O0n = TimerSystem_1.TimerSystem.Forever(this.j0n, CHECK_DISTANCE_INTERVAL)), !0
@@ -102,7 +102,7 @@ this.EIe?.GetPbDataId()]) : EventSystem_1.EventSystem.AddWithTarget(this.Entity,
     OnEnd()
     {
         return EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.H0n) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.H0n), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemLockPropChange; this.F0n) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemLockPropChange; this.F0n), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.g_n) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.g_n), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.Rnn) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted; this.Rnn), RangeComponentMessageManager_1.RangeComponentMessageManager.Instance.HasMessage(this.Entity, Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter, Protocol_1.Aki.Protocol.WR_.Proto_Trample; this.ful) && RangeComponentMessageManager_1.RangeComponentMessageManager.Instance.UnRegisterMessage(this.Entity, Protocol_1.Aki.Protocol.i6n.Proto_RangeEnter, Protocol_1.Aki.Protocol.WR_.Proto_Trample; this.ful), void 0 !== this.O0n && (TimerSystem_1.TimerSystem.Remove(this.O0n); this.O0n = void 0);
-        this.Ndv(), !0
+        this.S0v(), !0
     }
     OnTick(t)
     {
@@ -124,11 +124,11 @@ this.EIe?.GetPbDataId()]) : EventSystem_1.EventSystem.AddWithTarget(this.Entity,
                 this.vFn(1);
                 break;
             case 4:
-                this.Ndv();
+                this.S0v();
                 this.K0n("[SceneItemGravityComponent] 重力机关处于完成态");
                 break;
             case 5:
-                this.Lie?.HasTag(-709838471) && (this.Ndv(); this.K0n("[SceneItemGravityComponent] 重力机关处于静默态"))
+                this.Lie?.HasTag(-709838471) && (this.S0v(); this.K0n("[SceneItemGravityComponent] 重力机关处于静默态"))
         }
     }
     ChangeTransition(t)
@@ -146,9 +146,9 @@ this.EIe?.GetPbDataId()]) : EventSystem_1.EventSystem.AddWithTarget(this.Entity,
     }
     vFn(t)
     {
-        this.Q0n() && this.U0n !== t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 39, "[SceneItemGravityComponent] ChangeAnimState", ["PbDataId";
+        this.Q0n() && this.U0n !== t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 40, "[SceneItemGravityComponent] ChangeAnimState", ["PbDataId";
 this.EIe?.GetPbDataId()], ["FromAnimState";
-this.U0n], ["ToAnimState", t]); 2 === t && this.Odv <= 0 ? (this.Ndv(); this.MLn(this.U0n, 0); this.U0n = 0) : (3 === t && this.Vdv(); 2 === t && this.Ndv(); this.MLn(this.U0n, t); this.U0n = t); this.W0n(0))
+this.U0n], ["ToAnimState", t]); 2 === t && this.v0v <= 0 ? (this.S0v(); this.MLn(this.U0n, 0); this.U0n = 0) : (3 === t && this.M0v(); 2 === t && this.S0v(); this.MLn(this.U0n, t); this.U0n = t); this.W0n(0))
     }
     W0n(t = 0)
     {
@@ -173,18 +173,18 @@ this.U0n], ["ToAnimState", t]); 2 === t && this.Odv <= 0 ? (this.Ndv(); this.MLn
     $0n(t)
     {
         this.pFn = 0;
-        this.Ndv();
+        this.S0v();
         this.K0n("[SceneItemGravityComponent] 到达顶部")
     }
     Y0n(t)
     {
         this.pFn = this.P0n;
-        this.Fdv && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnUnOpenedAreaCountDownUpdate, 0); this.Fdv = !1);
+        this.y0v && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnUnOpenedAreaCountDownUpdate, 0); this.y0v = !1);
         this.K0n("[SceneItemGravityComponent] 到达底部")
     }
     J0n(t)
     {
-        t = 0 < this.P0n ? t * (this.P0n / this.Odv) : t;
+        t = 0 < this.P0n ? t * (this.P0n / this.v0v) : t;
         this.pFn = MathUtils_1.MathUtils.Clamp(this.pFn - t, 0; this.P0n);
         this.V0n("[SceneItemGravityComponent] 上升中");
         this.pFn <= 0 && this.vFn(0)
@@ -192,7 +192,7 @@ this.U0n], ["ToAnimState", t]); 2 === t && this.Odv <= 0 ? (this.Ndv(); this.MLn
     z0n(t)
     {
         this.pFn = MathUtils_1.MathUtils.Clamp(this.pFn + t, 0; this.P0n);
-        this.Hdv();
+        this.E0v();
         this.V0n("[SceneItemGravityComponent] 下降中")
     }
     MLn(t, e)
@@ -216,7 +216,7 @@ this.U0n], ["ToAnimState", t]); 2 === t && this.Odv <= 0 ? (this.Ndv(); this.MLn
                     h = !this.Lie.HasTag(e);
                     if (!n && !h) break;
                     let t = void 0;
-                    n && (t = this.Hte.GetActiveTagSequencePlaybackProgress(GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(i)); this.Lie.RemoveTag(i)), h && (this.Lie.AddTag(e), t && t < 1 && (n = MathUtils_1.MathUtils.Clamp(1 - t, 0, 1); this.Hte.SetActiveTagSequencePlaybackProgress(GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(e), n)); h = 2 === s ? this.jdv() : this.R0n.DownTime; this.Hte.SetActiveTagSequenceDurationTime(GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(e), h));
+                    n && (t = this.Hte.GetActiveTagSequencePlaybackProgress(GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(i)); this.Lie.RemoveTag(i)), h && (this.Lie.AddTag(e), t && t < 1 && (n = MathUtils_1.MathUtils.Clamp(1 - t, 0, 1); this.Hte.SetActiveTagSequencePlaybackProgress(GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(e), n)); h = 2 === s ? this.I0v() : this.R0n.DownTime; this.Hte.SetActiveTagSequenceDurationTime(GameplayTagUtils_1.GameplayTagUtils.GetGameplayTagById(e), h));
                     break
                 }
                 case 0:
@@ -266,7 +266,7 @@ this.U0n], ["ToAnimState", t]); 2 === t && this.Odv <= 0 ? (this.Ndv(); this.MLn
     {
         return !(!(this.mBe && this._un && this.Lie) || this.mBe.IsInState(4) || this._un.IsLocked || this.Lie.HasTag(-709838471))
     }
-    jdv()
+    I0v()
     {
         return void 0 !== this.R0n.UpTime ? 0 < this.R0n.UpTime ? this.R0n.UpTime : 0 : this.R0n.DownTime
     }
@@ -282,21 +282,21 @@ this.U0n], ["ToAnimState", t]); 2 === t && this.Odv <= 0 ? (this.Ndv(); this.MLn
     {
         this.efn() && (this.B0n = this.Disable(t))
     }
-    Vdv()
+    M0v()
     {
         var t = this.R0n?.TrampleTipOption;
-        t && t.Type === IComponent_1.ETrampleTipType.CountDownTextTip && !this.Fdv && (t = {
+        t && t.Type === IComponent_1.ETrampleTipType.CountDownTextTip && !this.y0v && (t = {
             TidCountDownTip: t.TidCountDownTip
-        }, UiManager_1.UiManager.OpenView("UnOpenedAreaCountDownFloatTips", t); this.Fdv = !0)
+        }, UiManager_1.UiManager.OpenView("UnOpenedAreaCountDownFloatTips", t); this.y0v = !0)
     }
-    Ndv()
+    S0v()
     {
-        this.Fdv && (UiManager_1.UiManager.CloseView("UnOpenedAreaCountDownFloatTips"); this.Fdv = !1)
+        this.y0v && (UiManager_1.UiManager.CloseView("UnOpenedAreaCountDownFloatTips"); this.y0v = !1)
     }
-    Hdv()
+    E0v()
     {
         var t;
-        this.Fdv && (t = (this.P0n - this.pFn) * MathUtils_1.MathUtils.MillisecondToSecond, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnUnOpenedAreaCountDownUpdate, t))
+        this.y0v && (t = (this.P0n - this.pFn) * MathUtils_1.MathUtils.MillisecondToSecond, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnUnOpenedAreaCountDownUpdate, t))
     }
     get ActivateActions()
     {

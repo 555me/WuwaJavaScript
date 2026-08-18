@@ -48,11 +48,7 @@ class FormationUnitNodeHandle
     async rNu(t)
     {
         t = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_BattleViewUnitNode_Prefab", t, GlobalData_1.GlobalData.World, 100, "BattleUi");
-        this.gNu = t.RootComponent;
-        this.gNu.SetAnchorAlign(2, 2);
-        this.gNu.SetWidth(340);
-        this.gNu.SetHeight(170);
-        this.gNu.SetUIActive(!1)
+        t && (this.gNu = t.RootComponent; this.gNu.SetAnchorAlign(2, 2); this.gNu.SetWidth(340); this.gNu.SetHeight(170); this.gNu.SetUIActive(!1))
     }
     GetRootItem()
     {

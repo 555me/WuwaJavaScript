@@ -8,10 +8,13 @@ const UE = require("ue");
 EventDefine_1 = require("../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../Common/Event/EventSystem");
 ConfigManager_1 = require("../../../Manager/ConfigManager");
+ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../Manager/ModelManager");
 UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
 UiManager_1 = require("../../../Ui/UiManager");
 SmallItemGrid_1 = require("../../Common/SmallItemGrid/SmallItemGrid");
+TimeUtil_1 = require("../../../Common/TimeUtil");
+LogReportDefine_1 = require("../../LogReport/LogReportDefine");
 LguiUtil_1 = require("../../Util/LguiUtil");
 GenericScrollViewNew_1 = require("../../Util/ScrollView/GenericScrollViewNew");
 GachaController_1 = require("../GachaController");
@@ -28,7 +31,8 @@ class GachaSelectionView extends UiViewBase_1.UiViewBase
         this.eWt = void 0;
         this.tWt = () =>
         {
-            GachaController_1.GachaController.GachaUsePoolRequest(this.Jjt.Id; this.iWt), UiManager_1.UiManager.CloseView("GachaSelectionView")
+            var e = this.iWt;
+            this.hmy(e), GachaController_1.GachaController.GachaUsePoolRequest(this.Jjt.Id, e), UiManager_1.UiManager.CloseView("GachaSelectionView")
         };
         this.oWt = e =>
         {
@@ -70,6 +74,12 @@ this.tWt]]
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GachaSelectionViewRefresh; this.oWt)
     }
+    hmy(e)
+    {
+        var i;
+        t = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewInfo(e);
+        t && (e = this.Jjt.GetPoolEndTimeByPoolId(e), (i = new LogReportDefine_1.OnConfirmGachaSelectionLogEvent).i_type = t.Type; i.i_roleid_id = t.ShowIdList[0]; i.i_time_left = 0 < e ? e - TimeUtil_1.TimeUtil.GetServerTime() : 0, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(i))
+    }
     async OnBeforeStartAsync()
     {
         this.zjt = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2); this.nWt);
@@ -87,8 +97,8 @@ this.tWt]]
                 var t = new Array(i.length);
                 for (let e = 0; e < i.length; e++)
                 {
-                    var s = new GachaDefine_1.GachaPoolData(this.Jjt, i[e]);
-                    t[e] = s
+                    var r = new GachaDefine_1.GachaPoolData(this.Jjt, i[e]);
+                    t[e] = r
                 }
                 return t
             }
@@ -125,22 +135,22 @@ this.tWt]]
         i = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewInfo(e);
         t = i.ShowIdList[0];
         i = i.Type;
-        s = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewTypeConfig(i);
-        s = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), s.OptionalTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), s.OptionalDesc), ModelManager_1.ModelManager.GachaModel.IsRolePool(i));
-        i = (s ? (i = ConfigManager_1.ConfigManager.GachaConfig.GetRoleInfoById(t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), i.Name); this.eWt.Apply(
+        r = ConfigManager_1.ConfigManager.GachaConfig.GetGachaViewTypeConfig(i);
+        r = (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), r.OptionalTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), r.OptionalDesc), ModelManager_1.ModelManager.GachaModel.IsRolePool(i));
+        i = (r ? (i = ConfigManager_1.ConfigManager.GachaConfig.GetRoleInfoById(t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), i.Name); this.eWt.Apply(
         {
             Data: void 0,
             Type: 2,
             ItemConfigId: t
-        })) : (s = ConfigManager_1.ConfigManager.InventoryConfig.GetWeaponItemConfig(t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), s.WeaponName); this.eWt.Apply(
+        })) : (r = ConfigManager_1.ConfigManager.InventoryConfig.GetWeaponItemConfig(t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), r.WeaponName); this.eWt.Apply(
         {
             Data: void 0,
             Type: 4,
             ItemConfigId: t
         })); this.Jjt.UsePoolId);
-        s = i === e;
-        t = s ? "Text_GachaOptionalText1_Text" : "Text_GachaOptionalText2_Text";
-        this.GetButton(5)?.SetSelfInteractive(!s), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), t)
+        r = i === e;
+        t = r ? "Text_GachaOptionalText1_Text" : "Text_GachaOptionalText2_Text";
+        this.GetButton(5)?.SetSelfInteractive(!r), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(6), t)
     }
 }
 exports.GachaSelectionView = GachaSelectionView;

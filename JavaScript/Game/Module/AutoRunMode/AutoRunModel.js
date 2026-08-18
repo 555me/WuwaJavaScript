@@ -63,7 +63,7 @@ class AutoRunModel extends ModelBase_1.ModelBase
     }
     SetAutoRunState(e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Gm", 39, "[Gm一键推进] AutoRunState改变", ["原AutoRunState";
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Gm", 40, "[Gm一键推进] AutoRunState改变", ["原AutoRunState";
 this.$Ke], ["新AutoRunState", e]);
         this.$Ke !== e && (this.$Ke = e; ModelManager_1.ModelManager.SundryModel.IsBlockTips = this.IsInLogicTreeGmMode(), ModelManager_1.ModelManager.GuideModel.SetGmLock(this.IsInLogicTreeGmMode()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.GmAutoModeChange, e))
     }
@@ -125,7 +125,7 @@ this.$Ke], ["新AutoRunState", e]);
     SetGuaranteeTpInfo(e, t)
     {
         t = t ?? ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gm", 39, "[Gm一键推进] 设置保底传送信息", ["地图Id", t], ["旧值";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gm", 40, "[Gm一键推进] 设置保底传送信息", ["地图Id", t], ["旧值";
 this.tQe.get(t)], ["新值", e]), e ? this.tQe.set(t, e) : this.tQe.delete(t)
     }
     ClearAllGuaranteeTpInfo()
@@ -140,7 +140,7 @@ this.tQe.get(t)], ["新值", e]), e ? this.tQe.set(t, e) : this.tQe.delete(t)
     SetOverrideTpInfo(e, t)
     {
         t = t ?? ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gm", 39, "[Gm一键推进] 设置覆盖传送信息", ["地图Id", t], ["旧值";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gm", 40, "[Gm一键推进] 设置覆盖传送信息", ["地图Id", t], ["旧值";
 this.eQe.get(t)], ["新值", e]), e ? this.eQe.set(t, e) : this.eQe.delete(t)
     }
     ClearAllOverrideTpInfo()
@@ -162,7 +162,7 @@ this.eQe.get(t)], ["新值", e]), e ? this.eQe.set(t, e) : this.eQe.delete(t)
             a = new Array;
             for (const h of t) "string" == typeof h ? i.push(h) : (n = DataLayerConfigById_1.configDataLayerConfigById.GetConfig(h)) && i.push(n.DataLayer);
             for (const u of o) "string" == typeof u ? a.push(u) : (s = DataLayerConfigById_1.configDataLayerConfigById.GetConfig(u)) && a.push(s.DataLayer);
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gm", 39, "[Gm一键推进] 更新缓存的DataLayer信息", ["地图Id", r], ["加载", i], ["卸载", a]);
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gm", 40, "[Gm一键推进] 更新缓存的DataLayer信息", ["地图Id", r], ["加载", i], ["卸载", a]);
             let e = this.dKs.get(r);
             e || (e = new GmDataLayerInfo(new Set, new Set); this.dKs.set(r, e));
             for (const d of i) e.LoadDataLayers.add(d), e.UnloadDataLayers.delete(d);

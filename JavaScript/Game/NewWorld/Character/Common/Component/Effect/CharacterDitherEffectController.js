@@ -62,9 +62,7 @@ class CharacterDitherEffectController
     }
     SetDitherEffect(t; i = 3; s = !0)
     {
-        this.GYo = MathUtils_1.MathUtils.Clamp(t, 0, 1);
-        this.NYo = i;
-        this.kYo || (this.SetHiddenInGame(MathUtils_1.MathUtils.IsNearlyZero(this.GYo, MathUtils_1.MathUtils.KindaSmallNumber), s); this.l9e?.SetDitherEffect(this.GYo, i))
+        this.qYo && i < this.NYo || (this.GYo = MathUtils_1.MathUtils.Clamp(t, 0, 1); this.NYo = i; this.kYo) || (this.SetHiddenInGame(MathUtils_1.MathUtils.IsNearlyZero(this.GYo, MathUtils_1.MathUtils.KindaSmallNumber), s); this.l9e?.SetDitherEffect(this.GYo, i))
     }
     SetHiddenInGame(t, i)
     {

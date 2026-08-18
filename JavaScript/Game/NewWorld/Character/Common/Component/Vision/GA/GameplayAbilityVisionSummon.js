@@ -38,7 +38,7 @@ class GameplayAbilityVisionSummon extends GameplayAbilityVisionBase_1.GameplayAb
         };
         this.b9_ = (i, t) =>
         {
-            this.pAr && this.MZo?.Valid && i === this.MZo.Id && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 28, "技能被全部打断，结束召唤幻象技能", ["reason", t]); this.SAr())
+            this.pAr && this.MZo?.Valid && i === this.MZo.Id && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 29, "技能被全部打断，结束召唤幻象技能", ["reason", t]); this.SAr())
         }
     }
     OnCreate()
@@ -93,7 +93,7 @@ class GameplayAbilityVisionSummon extends GameplayAbilityVisionBase_1.GameplayAb
         var t = MathUtils_1.MathUtils.CommonTempVector;
         i = (this.MoveComponent.GravityUp.Multiply(this.OZo.ScaledHalfHeight, t); this.OZo.SetActorLocationAndRotation(i.op_Addition(t.ToUeVector()); this.ActorComponent.ActorRotation, "召唤幻象生成位置"); this.pAr = !0; this.SetVisionEnable(!0); this.GameplayTagComponent.AddTag(GameplayAbilityVisionMisc_1.summonTag); this.MAr || (this.MAr = this.GameplayTagComponent.ListenForTagAddOrRemove(GameplayAbilityVisionMisc_1.summonTag, (i, t) =>
         {
-            t || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 28, "召唤幻象正常结束"); this.SAr())
+            t || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 29, "召唤幻象正常结束"); this.SAr())
         })); this.aer.AddTag(-993206571); this.KZo.AddBuff(GameplayAbilityVisionMisc_1.VISION_SUMMON_BUFF_ID,
         {
             InstigatorId: this.KZo.CreatureDataId,
@@ -133,7 +133,7 @@ class GameplayAbilityVisionSummon extends GameplayAbilityVisionBase_1.GameplayAb
         });
         i = TimerSystem_1.TimerSystem.Delay(() =>
         {
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 28, "幻象消失材质没有正常结束，被保底");
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("Battle", 29, "幻象消失材质没有正常结束，被保底");
             i = void 0;
             this.iba()
         }, GameplayAbilityVisionMisc_1.VISION_HIDDEN_DELAY)

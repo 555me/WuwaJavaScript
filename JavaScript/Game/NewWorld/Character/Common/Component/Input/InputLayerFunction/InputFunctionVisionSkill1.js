@@ -209,7 +209,7 @@ function visionSkill1Function(e)
                             Context: "[visionSkill1Function]"
                         });
                         l = i.GetComponent(67)?.CheckSoarAllowed();
-                        if (!l?.[0]) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 39, "Soar not allowed", ["Reason", l?.[1]]), void ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Flying_Tip_002");
+                        if (!l?.[0]) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 40, "Soar not allowed", ["Reason", l?.[1]]), void ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Flying_Tip_002");
                         if (r.HasTag(1996802261)) return void ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId("Flying_Tip_002");
                         n = i.GetComponent(115)?.PositionState;
                         if (n === CharacterUnifiedStateTypes_1.ECharPositionState.Air)

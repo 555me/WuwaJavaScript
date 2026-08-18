@@ -36,11 +36,11 @@ class PerceptionRange
     }
     InitStatic(i, t, s; o = !1; h = void 0; e = void 0; r = void 0)
     {
-        0 !== this.Jor ? Log_1.Log.CheckError() && Log_1.Log.Error("Perception", 36, "重复初始化静态感知范围") : o || e || r ? (o && (this.zor = new Set); this.Xor = h; this.w_e = e; this.$or = r; this.Jor = cpp_1.FKuroPerceptionInterface.AddStaticPerceptionRange(i.ToUeVector(), t, s, this; this.Xor ? this.Zor : void 0; this.w_e ? this.err : void 0; this.$or ? this.trr : void 0); 0 === this.Jor && Log_1.Log.CheckError() && Log_1.Log.Error("Perception", 36, "初始化静态感知范围失败")) : Log_1.Log.CheckError() && Log_1.Log.Error("Perception", 36, "初始化的静态感知范围没有意义")
+        0 !== this.Jor ? Log_1.Log.CheckError() && Log_1.Log.Error("Perception", 37, "重复初始化静态感知范围") : o || e || r ? (o && (this.zor = new Set); this.Xor = h; this.w_e = e; this.$or = r; this.Jor = cpp_1.FKuroPerceptionInterface.AddStaticPerceptionRange(i.ToUeVector(), t, s, this; this.Xor ? this.Zor : void 0; this.w_e ? this.err : void 0; this.$or ? this.trr : void 0); 0 === this.Jor && Log_1.Log.CheckError() && Log_1.Log.Error("Perception", 37, "初始化静态感知范围失败")) : Log_1.Log.CheckError() && Log_1.Log.Error("Perception", 37, "初始化的静态感知范围没有意义")
     }
     InitDynamic(i, t, s; o = void 0; h = void 0; e = void 0; r = void 0; c = !1)
     {
-        i ? t <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Perception", 36, "初始化动态感知范围时，感知范围大小非法") : 0 !== this.Jor ? Log_1.Log.CheckError() && Log_1.Log.Error("Perception", 36, "重复初始化动态感知范围") : c || o || h ? (this.Yor = r; this.Xor = e; this.w_e = o; this.$or = h; this.Jor = cpp_1.FKuroPerceptionInterface.AddDynamicPerceptionRange(i, t, s, this; this.irr; this.Xor ? this.Zor : void 0; this.w_e ? this.err : void 0; this.$or ? this.trr : void 0); 0 === this.Jor && Log_1.Log.CheckError() && Log_1.Log.Error("Perception", 36, "初始化动态感知范围失败")) : Log_1.Log.CheckError() && Log_1.Log.Error("Perception", 36, "初始化的动态感知范围没有意义") : Log_1.Log.CheckError() && Log_1.Log.Error("Perception", 36, "初始化动态感知范围绑定的实体Token非法")
+        i ? t <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Perception", 37, "初始化动态感知范围时，感知范围大小非法") : 0 !== this.Jor ? Log_1.Log.CheckError() && Log_1.Log.Error("Perception", 37, "重复初始化动态感知范围") : c || o || h ? (this.Yor = r; this.Xor = e; this.w_e = o; this.$or = h; this.Jor = cpp_1.FKuroPerceptionInterface.AddDynamicPerceptionRange(i, t, s, this; this.irr; this.Xor ? this.Zor : void 0; this.w_e ? this.err : void 0; this.$or ? this.trr : void 0); 0 === this.Jor && Log_1.Log.CheckError() && Log_1.Log.Error("Perception", 37, "初始化动态感知范围失败")) : Log_1.Log.CheckError() && Log_1.Log.Error("Perception", 37, "初始化的动态感知范围没有意义") : Log_1.Log.CheckError() && Log_1.Log.Error("Perception", 37, "初始化动态感知范围绑定的实体Token非法")
     }
     Clear()
     {
@@ -53,7 +53,7 @@ class PerceptionRange
     }
     UpdateRange(i)
     {
-        0 !== this.Jor && (i <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Perception", 36, "更新动态感知范围大小时，感知范围大小非法") : cpp_1.FKuroPerceptionInterface.UpdatePerceptionRange(this.Jor, i))
+        0 !== this.Jor && (i <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Perception", 37, "更新动态感知范围大小时，感知范围大小非法") : cpp_1.FKuroPerceptionInterface.UpdatePerceptionRange(this.Jor, i))
     }
 }
 exports.PerceptionRange = PerceptionRange;

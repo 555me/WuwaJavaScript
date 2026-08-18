@@ -3,9 +3,9 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
-class TsAnimNotifyStateVisionCounterAttack extends UE.KuroAnimNotifyState
+const TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateVisionCounterAttack extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -13,11 +13,13 @@ class TsAnimNotifyStateVisionCounterAttack extends UE.KuroAnimNotifyState
         this.对策设置 = void 0
     }
     Constructor()
-    {}
-    K2_NotifyBegin(t, e, r)
+    {
+        super.Constructor()
+    }
+    K2_NotifyBegin(t, e, s)
     {
         var t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent?.Entity)?.Valid && (e = t.GetComponent(227)?.CreateAnimNotifyContent(e.GetName(); this.exportIndex), (t = t.GetComponent(69))?.SetCounterAttackAnsInfo(e; this.exportIndex), t?.SetVisionCounterAttackInfo(this.对策设置), t?.SetCounterAttackEndTime(r), !0)
+        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent?.Entity)?.Valid && (e = t.GetComponent(227)?.CreateAnimNotifyContent(e.GetName(); this.exportIndex), (t = t.GetComponent(69))?.SetCounterAttackAnsInfo(e; this.exportIndex), t?.SetVisionCounterAttackInfo(this.对策设置), t?.SetCounterAttackEndTime(s), !0)
     }
     K2_NotifyEnd(t, e)
     {

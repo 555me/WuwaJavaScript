@@ -241,7 +241,7 @@ class ShipTowerModel extends ModelBase_1.ModelBase
     {
         var t = ConfigManager_1.ConfigManager.ShipTowerConfig.GetStageCfgById(e);
         if (t) return this.ss_(t);
-        Log_1.Log.CheckError() && Log_1.Log.Error("ShipTower", 69, "CreateStageDataById", ["id", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("ShipTower", 70, "CreateStageDataById", ["id", e])
     }
     ss_(e)
     {
@@ -383,7 +383,7 @@ class ShipTowerModel extends ModelBase_1.ModelBase
     }
     ls_(e, t; i = !0)
     {
-        return !e || e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (Log_1.Log.CheckInfo() && Log_1.Log.Info("ShipTower", 69, "CheckErrorCode", ["ErrorCode", e.Q4n], ["MsgId", t]), i && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, t), !0)
+        return !e || e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (Log_1.Log.CheckInfo() && Log_1.Log.Info("ShipTower", 70, "CheckErrorCode", ["ErrorCode", e.Q4n], ["MsgId", t]), i && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, t), !0)
     }
     UpdateSeasonNotify(e)
     {
@@ -391,29 +391,39 @@ class ShipTowerModel extends ModelBase_1.ModelBase
     }
     UpdateResultNotify(e)
     {
-        var t, i, r, s;
-        a = this.GetStageDataById(e.ELl);
-        a ? this.CheckIsNeedShowConfirmSeasonUpdate() || (a.ProtoTeamEditFromResult(e); t = a.NewChallengeScore; i = a.IsNewRecord(t); s = ShipTowerDefine_1.shipTowerTextKey.MonsterScore; r = ShipTowerDefine_1.shipTowerTextKey.TimeScore; s = [
+        var t, i, r, s, a;
+        o = this.GetStageDataById(e.ELl);
+        o ? this.CheckIsNeedShowConfirmSeasonUpdate() || (o.ProtoTeamEditFromResult(e); t = o.NewChallengeScore; i = o.IsNewRecord(t); a = ShipTowerDefine_1.shipTowerTextKey.MonsterScore; r = ShipTowerDefine_1.shipTowerTextKey.TimeScore; a = [
         {
-            TotalTitle: a.TeamDataList[0].AreaName,
-            TitleA: s,
+            TotalTitle: o.TeamDataList[0].AreaName,
+            TitleA: a,
             TitleB: r,
             ScoreA: e.GL_,
-            ScoreB: e.FL_
+            ScoreB: e.FL_,
+            RoleList: (s = e => e.RoleList.map(e => (
+            {
+                Id: e.RoleIdEdit,
+                Count: ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e.RoleIdEdit)?.GetLevelData().GetLevel() ?? 0,
+                SkillBranchId: e.SkillBranchIdEdit
+            })))(o.TeamDataList[0]),
+            BuffId: o.TeamDataList[0].BuffDataEdit?.Id ?? 0
         },
         {
-            TotalTitle: a.TeamDataList[1].AreaName,
-            TitleA: s,
+            TotalTitle: o.TeamDataList[1].AreaName,
+            TitleA: a,
             TitleB: r,
             ScoreA: e.NL_,
-            ScoreB: e.VL_
+            ScoreB: e.VL_,
+            RoleList: s(o.TeamDataList[1]),
+            BuffId: o.TeamDataList[1].BuffDataEdit?.Id ?? 0
         }], UiManager_1.UiManager.OpenView("ShipTowerFightFinishView",
         {
             TotalScore: t,
-            GradeResId: this.GetStageGradeResIdByStageId(a.Id, t),
+            GradeResId: this.GetStageGradeResIdByStageId(o.Id, t),
             IsNewRecord: i,
-            ButtonList: this.OV_(a, t),
-            AreaList: s
+            ButtonList: this.OV_(o, t),
+            AreaList: a,
+            IsEndless: o.IsEndLess
         })) : this.LeaveBattle()
     }
     OV_(e, t)
@@ -451,7 +461,7 @@ class ShipTowerModel extends ModelBase_1.ModelBase
     }
     SlashAndTowerInfoResponse(e)
     {
-        this.ls_(e, 16849, !1) || (this.es_.clear(); this.Zn_.length = 0, e?.BL_.forEach(e =>
+        this.ls_(e, 18229, !1) || (this.es_.clear(); this.Zn_.length = 0, e?.BL_.forEach(e =>
         {
             this.as_(e.s5n)
         }); this.cA_ = this.Zn_[this.Zn_.length - 1]?.BelongToSeason ?? 1; this.l5_(); this.UG_ = MathUtils_1.MathUtils.LongToNumber(e.dG_); this.DG_ = !!e.fG_; this.BG_ = !!e.mG_; this.CheckOldSeasonBuffQualityList(); this._5_(this.CurSeason), e?.BL_.forEach(e =>
@@ -464,14 +474,14 @@ class ShipTowerModel extends ModelBase_1.ModelBase
     }
     SlashAndTowerScoreRewardResponse(e)
     {
-        this.ls_(e, 23571) || (e.cOl.forEach(e =>
+        this.ls_(e, 26863) || (e.cOl.forEach(e =>
         {
             this.dA_.add(e)
         }); this.CA_(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerRewardReceive; this.mA_))
     }
     EndLessHistoryResponse(e)
     {
-        this.ls_(e, 19548) || (this.RecordList.length = 0; this.nq_(ShipTowerDefine_1.shipTowerTextKey.CurrentRecord, e.qL_); this.nq_(ShipTowerDefine_1.shipTowerTextKey.HistoryRecord, e.OL_))
+        this.ls_(e, 24490) || (this.RecordList.length = 0; this.nq_(ShipTowerDefine_1.shipTowerTextKey.CurrentRecord, e.qL_); this.nq_(ShipTowerDefine_1.shipTowerTextKey.HistoryRecord, e.OL_))
     }
     nq_(e, t)
     {
@@ -513,19 +523,19 @@ class ShipTowerModel extends ModelBase_1.ModelBase
     }
     SlashAndTowerSaveRecordResponse(e, t)
     {
-        this.ls_(t, 28508) || (this.GetStageDataById(e)?.CoverChallenge(); this.CA_(); this.SetChallengeStageDataNull(), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(ShipTowerDefine_1.shipTowerTextKey.CoverChallenge), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerSureCoverChallenge, e))
+        this.ls_(t, 17792) || (this.GetStageDataById(e)?.CoverChallenge(); this.CA_(); this.SetChallengeStageDataNull(), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(ShipTowerDefine_1.shipTowerTextKey.CoverChallenge), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerSureCoverChallenge, e))
     }
     SlashAndTowerResetResponse(e, t)
     {
-        this.ls_(t, 16258) || (this.GetStageDataById(e)?.ResetStage(); this.CA_(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerSureResetStage, e), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(ShipTowerDefine_1.shipTowerTextKey.ResetStage))
+        this.ls_(t, 23172) || (this.GetStageDataById(e)?.ResetStage(); this.CA_(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ShipTowerSureResetStage, e), ScrollingTipsController_1.ScrollingTipsController.ShowTipsByTextId(ShipTowerDefine_1.shipTowerTextKey.ResetStage))
     }
     SlashAndTowerRecommendResponse(e, t)
     {
-        this.ls_(t, 22559) || this.GetStageDataById(e)?.ProtoUpdateTeamRecommendList(t)
+        this.ls_(t, 22574) || this.GetStageDataById(e)?.ProtoUpdateTeamRecommendList(t)
     }
     SlashAndTowerReviewResponse(e)
     {
-        this.ls_(e, 16655) || (this.ReviewList.length = 0, e?.CG_.forEach(e =>
+        this.ls_(e, 25679) || (this.ReviewList.length = 0, e?.CG_.forEach(e =>
         {
             var t = e.gG_;
             i = e.SMs;
@@ -789,6 +799,11 @@ class ShipTowerModel extends ModelBase_1.ModelBase
         e = ShipTowerDefine_1.shipTowerScoreGradeMap[e];
         return (e || ShipTowerDefine_1.shipTowerScoreGradeMap.D).ResId
     }
+    GetShareStageGradeResId(e)
+    {
+        e = ShipTowerDefine_1.shipTowerScoreGradeMap[e];
+        return (e || ShipTowerDefine_1.shipTowerScoreGradeMap.D).BigResId
+    }
     GetStageGradeResIdByStageId(e, t)
     {
         var i = this.GetStageDataById(e);
@@ -798,6 +813,11 @@ class ShipTowerModel extends ModelBase_1.ModelBase
     {
         for (let e = i.length - 1; 0 <= e; e--)
             if (t >= i[e]) return this.GetStageGradeResId(r[e])
+    }
+    GetShareStageGradeResIdByScore(t, i, r)
+    {
+        for (let e = i.length - 1; 0 <= e; e--)
+            if (t >= i[e]) return this.GetShareStageGradeResId(r[e])
     }
     GetStageNameById(e)
     {

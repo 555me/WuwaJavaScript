@@ -98,7 +98,7 @@ class PhantomHandBookView extends HandBookBaseView_1.HandBookBaseView
         this.OnPhantomToggleClick = e =>
         {
             var t, n;
-            0 !== this.sti && (t = e.Config; this.SetLockState(!1), e.IsNew && HandBookController_1.HandBookController.SendIllustratedReadRequest(1, t.ItemId), (n = ConfigManager_1.ConfigManager.HandBookConfig.GetPhantomHandBookConfigById(t.MonsterId)) ? e.IsLock || HandBookController_1.HandBookController.SetPhantomMeshShow(n.Id; this.qZt) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "怪物id为:" + t.MonsterId + "对应声骸图鉴数据找不到！"))
+            0 !== this.sti && (t = e.Config; this.SetLockState(!1), e.IsNew && HandBookController_1.HandBookController.SendIllustratedReadRequest(1, t.ItemId), (n = ConfigManager_1.ConfigManager.HandBookConfig.GetPhantomHandBookConfigById(t.MonsterId)) ? e.IsLock || HandBookController_1.HandBookController.SetPhantomMeshShow(n.Id; this.qZt) : Log_1.Log.CheckError() && Log_1.Log.Error("Role", 59, "怪物id为:" + t.MonsterId + "对应声骸图鉴数据找不到！"))
         };
         this.InitHandBookFetterItem = () =>
         {

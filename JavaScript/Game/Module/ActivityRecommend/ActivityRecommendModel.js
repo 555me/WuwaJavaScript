@@ -22,8 +22,8 @@ class ActivityRecommendModel extends ModelBase_1.ModelBase
         this.LatestBranch = 0;
         this.w$f = [];
         this.P$f = [];
-        this.NTv = [];
-        this.LV0 = new Map
+        this.gGv = [];
+        this.c50 = new Map
     }
     OnInit()
     {
@@ -31,7 +31,7 @@ class ActivityRecommendModel extends ModelBase_1.ModelBase
         this.LatestBranch = CommonParamById_1.configCommonParamById.GetIntConfig("LatestBranch") ?? 0;
         this.w$f = CommonParamById_1.configCommonParamById.GetIntArrayConfig("BranchOneMainQuest") ?? [];
         this.P$f = CommonParamById_1.configCommonParamById.GetIntArrayConfig("BranchTwoMainQuest") ?? [];
-        this.NTv = CommonParamById_1.configCommonParamById.GetIntArrayConfig("BranchThreeMainQuest") ?? [], !0
+        this.gGv = CommonParamById_1.configCommonParamById.GetIntArrayConfig("BranchThreeMainQuest") ?? [], !0
     }
     OnClear()
     {
@@ -39,16 +39,16 @@ class ActivityRecommendModel extends ModelBase_1.ModelBase
         this.LatestBranch = 0;
         this.w$f = [];
         this.P$f = [];
-        this.NTv = [];
-        this.LV0.clear(), !0
+        this.gGv = [];
+        this.c50.clear(), !0
     }
     SetRecommendFallback(e)
     {
-        this.LV0.clear();
+        this.c50.clear();
         for (const r of e)
         {
             var i = r.w6n ?? 0;
-            0 !== i && this.LV0.set(i,
+            0 !== i && this.c50.set(i,
             {
                 BeginShowTime: Number(MathUtils_1.MathUtils.LongToBigInt(r.wps)),
                 BeginOpenTime: Number(MathUtils_1.MathUtils.LongToBigInt(r.Pps))
@@ -64,7 +64,7 @@ class ActivityRecommendModel extends ModelBase_1.ModelBase
         var i = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(e);
         if (!i)
         {
-            i = this.LV0.get(e);
+            i = this.c50.get(e);
             if (i && !(i.BeginShowTime <= TimeUtil_1.TimeUtil.GetServerTime())) return i.BeginOpenTime
         }
     }
@@ -83,7 +83,7 @@ class ActivityRecommendModel extends ModelBase_1.ModelBase
             PeriodFinishedList: [],
             PreOpenList: []
         };
-        for (const _ of e.GetAllRecommend() ?? []) this.wov(_, i);
+        for (const _ of e.GetRecommendListByGroup(this.CurrentGroupId)) this.pnv(_, i);
         var r = (e, i) => e.Sort - i.Sort,
             {
                 ActivityCurrentUnFinishedList: t,
@@ -91,44 +91,44 @@ class ActivityRecommendModel extends ModelBase_1.ModelBase
                 WeeklyUnFinishedList: n,
                 PeriodUnFinishedList: s,
                 ActivityCurrentFinishedList: o,
-                DailyFinishedList: d,
-                WeeklyFinishedList: h,
+                DailyFinishedList: h,
+                WeeklyFinishedList: d,
                 PeriodFinishedList: l,
                 PreOpenList: M
             } = i;
-        r = (t.sort(r), a.sort(r), n.sort(r), s.sort(r), o.sort(r), d.sort(r), h.sort(r), l.sort(r), M.sort((e, i) => e.PreOpenTime !== i.PreOpenTime ? e.PreOpenTime - i.PreOpenTime : e.Sort - i.Sort), [...t.map(e => e.Id), ...a.map(e => e.Id), ...n.map(e => e.Id), ...s.map(e => e.Id)]);
+        r = (t.sort(r), a.sort(r), n.sort(r), s.sort(r), o.sort(r), h.sort(r), d.sort(r), l.sort(r), M.sort((e, i) => e.PreOpenTime !== i.PreOpenTime ? e.PreOpenTime - i.PreOpenTime : e.Sort - i.Sort), [...t.map(e => e.Id), ...a.map(e => e.Id), ...n.map(e => e.Id), ...s.map(e => e.Id)]);
         t = [...e.GetRecommendByType(4)].sort((e, i) =>
         {
             return e.Sort !== i.Sort ? e.Sort - i.Sort : (e = ModelManager_1.ModelManager.ExploreProgressModel.GetExploreAreaData(e.JumpParam); i = ModelManager_1.ModelManager.ExploreProgressModel.GetExploreAreaData(i.JumpParam), (e?.GetProgress() ?? 0) - (i?.GetProgress() ?? 0))
         }).find(e => !ModelManager_1.ModelManager.ExploreProgressModel.GetExploreAreaData(e.JumpParam)?.IsReachMaxProgress);
-        return t && r.push(t.Id), r.push(...M.map(e => e.Id), ...o.map(e => e.Id), ...d.map(e => e.Id), ...h.map(e => e.Id), ...l.map(e => e.Id)), r
+        return t && r.push(t.Id), r.push(...M.map(e => e.Id), ...o.map(e => e.Id), ...h.map(e => e.Id), ...d.map(e => e.Id), ...l.map(e => e.Id)), r
     }
-    wov(e, i)
+    pnv(e, i)
     {
         switch (e.Type)
         {
             case 5:
-                this.bov(e, i);
+                this.vnv(e, i);
                 break;
             case 6:
-                this.Pov(e, i);
+                this.ynv(e, i);
                 break;
             case 2:
             case 3:
-                this.Aov(e, i)
+                this.Snv(e, i)
         }
     }
-    bov(e, i)
+    vnv(e, i)
     {
         ModelManager_1.ModelManager.FunctionModel?.IsOpen(10023005) && (ModelManager_1.ModelManager.DailyActivityModel?.CheckIsFinish() ?? !1 ? i.DailyFinishedList : i.DailyUnFinishedList).push(e)
     }
-    Pov(e, i)
+    ynv(e, i)
     {
         var r = ModelManager_1.ModelManager.FunctionModel?.IsOpen(10155) ?? !1;
         t = ModelManager_1.ModelManager.WeeklyChallengeModel?.WeeklyConfigId ?? 0;
         r && 0 !== t && (ModelManager_1.ModelManager.WeeklyChallengeModel?.CheckIsFinish() ?? !1 ? i.WeeklyFinishedList : i.WeeklyUnFinishedList).push(e)
     }
-    Aov(e, i)
+    Snv(e, i)
     {
         var r = ModelManager_1.ModelManager.ActivityModel.GetActivityById(e.JumpParam);
         r && r.CheckIfInShowTime() ? (r = !!r.FinishShowState, (this.IsPeriodActivity(e.JumpParam) ? r ? i.PeriodFinishedList : i.PeriodUnFinishedList : r ? i.ActivityCurrentFinishedList : i.ActivityCurrentUnFinishedList).push(e)) : void 0 !== (r = this.GetActivityPreOpenTime(e.JumpParam)) && i.PreOpenList.push(
@@ -140,28 +140,30 @@ class ActivityRecommendModel extends ModelBase_1.ModelBase
     }
     GetCurrentMainLineQuest()
     {
-        var r = ModelManager_1.ModelManager.QuestNewModel.GetQuestsByType(1);
-        if (0 < r.length)
+        var t = ModelManager_1.ModelManager.QuestNewModel.GetQuestsByType(1);
+        if (0 < t.length)
         {
             let e = 0;
             i = 0;
-            for (const n of r)
+            r = 0;
+            for (const o of t)
             {
-                var t = this.w$f.includes(n.Id);
-                a = this.P$f.includes(n.Id);
-                if (!t && !a) return n.Id;
-                a && (i = n.Id), t && (e = n.Id)
+                var a = this.w$f.includes(o.Id);
+                n = this.P$f.includes(o.Id);
+                s = this.gGv.includes(o.Id);
+                if (!a && !n && !s) return o.Id;
+                s && (r = o.Id), n && (i = o.Id), a && (e = o.Id)
             }
-            return i ? i : e
+            return r ? r : i || e
         }
         return 0
     }
     GetCurrentMainLineBranch()
     {
         var e = ModelManager_1.ModelManager.QuestNewModel.GetQuestsByType(1);
-        return 0 < e.length ? this.VTv(e.map(e => e.Id)) : this.VTv(ModelManager_1.ModelManager.QuestNewModel.FinishedMainQuests)
+        return 0 < e.length ? this.fGv(e.map(e => e.Id)) : this.fGv(ModelManager_1.ModelManager.QuestNewModel.FinishedMainQuests)
     }
-    VTv(e)
+    fGv(e)
     {
         let i = 1;
         for (const r of e)
@@ -169,7 +171,7 @@ class ActivityRecommendModel extends ModelBase_1.ModelBase
                 if (this.P$f.includes(r)) i = Math.max(i, 2);
                 else
                 {
-                    if (!this.NTv.includes(r)) return this.LatestBranch;
+                    if (!this.gGv.includes(r)) return this.LatestBranch;
                     i = Math.max(i, 3)
                 } return i
     }
@@ -183,7 +185,7 @@ class ActivityRecommendModel extends ModelBase_1.ModelBase
                 IncId: 0,
                 ItemId: t
             }, a]);
-        else Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 95, "活动推荐->掉落包预览道具不存在", ["dropId:", e]);
+        else Log_1.Log.CheckError() && Log_1.Log.Error("ActivityRecall", 96, "活动推荐->掉落包预览道具不存在", ["dropId:", e]);
         return r
     }
     IsEntryFirstClickRedDotShow()

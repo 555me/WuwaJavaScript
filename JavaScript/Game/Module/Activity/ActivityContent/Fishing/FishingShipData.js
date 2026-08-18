@@ -96,7 +96,7 @@ class FishingShipData
     }
     Sx_(e)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Fishing", 48, "驾驶捕鱼船状态改变", ["isDriving", e]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Fishing", 49, "驾驶捕鱼船状态改变", ["isDriving", e]);
         this.yx_ = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DriveFishingShipStateChanged, e)
     }
     GetCreatureDataId()

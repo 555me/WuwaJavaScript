@@ -8,6 +8,8 @@ const ue_1 = require("ue");
 CustomPromise_1 = require("../../../../../Core/Common/CustomPromise");
 Log_1 = require("../../../../../Core/Common/Log");
 Protocol_1 = require("../../../../../Core/Define/Net/Protocol");
+TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem");
+StringUtils_1 = require("../../../../../Core/Utils/StringUtils");
 IQuest_1 = require("../../../../../UniverseEditor/Interface/IQuest");
 EventDefine_1 = require("../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../Common/Event/EventSystem");
@@ -16,16 +18,17 @@ ConfigManager_1 = require("../../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
+MissionViewStepTextUtil_1 = require("./MissionViewStepTextUtil");
 StepProgressBarController_1 = require("./TreeStep/StepProgressBarController");
 StepWithStatusItem_1 = require("./TreeStep/StepWithStatusItem");
 UNLOCK_ANIM = "Unlock";
 class MissionPanelChildStep extends StepWithStatusItem_1.StepWithStatusItem
 {
-    constructor(t, e)
+    constructor(t, i)
     {
-        super(t, e);
+        super(t, i);
         this.ViewId = t;
-        this.StepId = e;
+        this.StepId = i;
         this.Oct = void 0;
         this.kct = void 0;
         this.Fct = void 0;
@@ -40,6 +43,9 @@ class MissionPanelChildStep extends StepWithStatusItem_1.StepWithStatusItem
         this.Gr_ = !0;
         this.Oj_ = !1;
         this.Th_ = !1;
+        this.$Xv = !1;
+        this.WXv = void 0;
+        this.KXv = "";
         this.g1_ = 0;
         this.yct = t =>
         {
@@ -47,15 +53,19 @@ class MissionPanelChildStep extends StepWithStatusItem_1.StepWithStatusItem
             {
                 case "Success":
                     this.DescribeTextComp?.SetColor(this.Vct);
+                    this.$Xv && !this.WXv && this.LevelSequencePlayer.PlayLevelSequenceByName("Close");
                     break;
                 case "Fail":
                     this.DescribeTextComp?.SetColor(this.Hct);
+                    this.$Xv && !this.WXv && this.LevelSequencePlayer.PlayLevelSequenceByName("Close");
                     break;
                 case "Start":
                     this.KF_?.IsPending() && this.KF_.SetResult(!0);
                     break;
                 case "Close":
                     this.XF_?.IsPending() && this.XF_.SetResult(!0);
+                    this.$Xv = !1;
+                    this.WXv && (TimerSystem_1.TimerSystem.Remove(this.WXv); this.WXv = void 0);
                     break;
                 case UNLOCK_ANIM:
                     this.kj_?.IsPending() && this.kj_.SetResult(!0)
@@ -80,8 +90,8 @@ class MissionPanelChildStep extends StepWithStatusItem_1.StepWithStatusItem
     {
         await super.OnBeforeStartAsync();
         var t;
-        e = this.GetItem(7);
-        e && (await (t = new StepProgressBarController_1.StepProgressBarController(e)).CreateByResourceIdAsync("UiItem_MissionBar", e); this.StepControllers.set(1, t))
+        i = this.GetItem(7);
+        i && (await (t = new StepProgressBarController_1.StepProgressBarController(i)).CreateByResourceIdAsync("UiItem_MissionBar", i); this.StepControllers.set(1, t))
     }
     OnStart()
     {
@@ -93,12 +103,13 @@ class MissionPanelChildStep extends StepWithStatusItem_1.StepWithStatusItem
         this.GetSprite(6)?.SetUIActive(!1);
         this.GetItem(7)?.SetUIActive(!1);
         var t = this.RootActor.GetComponentByClass(ue_1.UISizeControlByOther.StaticClass());
-        t ? t.bSizeZeroWhenNotActive = !0 : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 72, "MissionPanelChildStep 无法获取UISizeControlByOther");
+        t ? t.bSizeZeroWhenNotActive = !0 : Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 73, "MissionPanelChildStep 无法获取UISizeControlByOther");
         this.YQ_()
     }
     OnBeforeDestroy()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivitySequenceEmitEvent; this.nJa)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivitySequenceEmitEvent; this.nJa);
+        this.WXv && (TimerSystem_1.TimerSystem.Remove(this.WXv); this.WXv = void 0)
     }
     OnAfterShow()
     {
@@ -109,18 +120,22 @@ class MissionPanelChildStep extends StepWithStatusItem_1.StepWithStatusItem
     {
         this.LevelSequencePlayer?.PauseSequence()
     }
+    get IsDescribeTextVisible()
+    {
+        return !!this.$Xv || super.IsDescribeTextVisible
+    }
     async StartShow(t)
     {
         await this.ShowAsync();
         this.LevelSequencePlayer?.PlayLevelSequenceByName("Start");
-        var e = this.CheckVisible();
-        this.KF_ = new CustomPromise_1.CustomPromise, !t && e || this.LevelSequencePlayer.EndSequenceLastFrame("Start"), await this.KF_.Promise
+        var i = this.CheckVisible();
+        this.KF_ = new CustomPromise_1.CustomPromise, !t && i || this.LevelSequencePlayer.EndSequenceLastFrame("Start"), await this.KF_.Promise
     }
     async EndShow(t)
     {
         this.LevelSequencePlayer?.PlayLevelSequenceByName("Close");
-        var e = this.CheckVisible();
-        this.XF_ = new CustomPromise_1.CustomPromise, !t && e || this.LevelSequencePlayer.EndSequenceLastFrame("Close"), await this.XF_.Promise, await this.Refresh(void 0, void 0), await this.HideAsync()
+        var i = this.CheckVisible();
+        this.XF_ = new CustomPromise_1.CustomPromise, !t && i || this.LevelSequencePlayer.EndSequenceLastFrame("Close"), await this.XF_.Promise, await this.Refresh(void 0, void 0), await this.HideAsync()
     }
     CheckVisible()
     {
@@ -129,13 +144,18 @@ class MissionPanelChildStep extends StepWithStatusItem_1.StepWithStatusItem
     }
     async OnReset()
     {
-        this.LevelSequencePlayer?.StopCurrentSequence(!0, !0), await this.HideAsync();
+        this.$Xv = !1;
+        this.KXv = "";
+        this.LevelSequencePlayer?.StopCurrentSequence(!0, !0);
+        this.WXv && (TimerSystem_1.TimerSystem.Remove(this.WXv); this.WXv = void 0), await this.HideAsync();
         this.GetItem(5)?.SetUIActive(!1), await super.OnReset()
     }
     UpdateStepInfo()
     {
         this.Wct();
         this.bh_(), super.UpdateStepInfo();
+        this.DescribeTextVisible && (this.KXv = this.DescribeTextComp.GetText());
+        this.$Xv && (this.DescribeTextComp.SetText(this.KXv); this.DescribeTextVisible = !0);
         this.YQ_();
         this.Lku()
     }
@@ -169,11 +189,11 @@ class MissionPanelChildStep extends StepWithStatusItem_1.StepWithStatusItem
             var t = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(this.ShowData?.Id);
             if (t && t.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest)
             {
-                var e = this.Config.QuestScheduleType;
-                if (e.Type === IQuest_1.EQuestScheduleType.ChildQuestCompleted)
+                var i = this.Config.QuestScheduleType;
+                if (i.Type === IQuest_1.EQuestScheduleType.ChildQuestCompleted)
                 {
-                    e = e?.TitlePreState;
-                    if (e) return t = LevelGeneralContextDefine_1.GeneralLogicTreeContext.Create(t.BtType, t.TreeIncId, t.TreeConfigId, void 0, void 0), ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(e.SwitchConditions, void 0, t)
+                    i = i?.TitlePreState;
+                    if (i) return t = LevelGeneralContextDefine_1.GeneralLogicTreeContext.Create(t.BtType, t.TreeIncId, t.TreeConfigId, void 0, void 0), ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(i.SwitchConditions, void 0, t)
                 }
             }
         }
@@ -183,17 +203,17 @@ class MissionPanelChildStep extends StepWithStatusItem_1.StepWithStatusItem
     {
         if (this.Config)
         {
-            let e = IQuest_1.EQuestScheduleType.None;
-            if (1 === this.Config.ShowSource ? e = this.Config.QuestScheduleType : 0 === this.Config.ShowSource && this.Config.QuestScheduleType && (e = this.Config.QuestScheduleType.Type); this.jct !== e) switch (this.jct = e)
+            let i = IQuest_1.EQuestScheduleType.None;
+            if (1 === this.Config.ShowSource ? i = this.Config.QuestScheduleType : 0 === this.Config.ShowSource && this.Config.QuestScheduleType && (i = this.Config.QuestScheduleType.Type); this.jct !== i) switch (this.jct = i)
             {
                 case IQuest_1.EQuestScheduleType.ChildQuestCompleted:
                 case "FishingEntrust":
                     this.Vct = this.Fct;
                     this.Hct = this.kct;
-                    var i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_MissionState");
+                    var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_MissionState");
                     s = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_MissionComplete");
                     h = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_MissionLose");
-                    this.SetSpriteByPath(i; this.StepStatusNode, !0);
+                    this.SetSpriteByPath(e; this.StepStatusNode, !0);
                     this.SetSpriteByPath(s; this.StepSuccess, !0);
                     this.SetSpriteByPath(h; this.StepLose, !0);
                     break;
@@ -201,42 +221,54 @@ class MissionPanelChildStep extends StepWithStatusItem_1.StepWithStatusItem
                 case IQuest_1.EQuestScheduleType.TimeLeft:
                 {
                     let t = void 0;
-                    t = (e, IQuest_1.EQuestScheduleType.Condition; this.Config.QuestScheduleType);
+                    t = (i, IQuest_1.EQuestScheduleType.Condition; this.Config.QuestScheduleType);
                     this.Vct = this.Oct;
                     this.Hct = this.kct;
-                    i = 1 === t.IconType ? "SP_DailyTowerStarBg" : "SP_ComStateOffline";
-                    s = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(i);
+                    e = 1 === t.IconType ? "SP_DailyTowerStarBg" : "SP_ComStateOffline";
+                    s = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e);
                     h = (this.SetSpriteByPath(s; this.StepStatusNode, !0); 1 === t.IconType ? "SP_DailyTowerStar" : "SP_ComStateOnline");
-                    i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(h);
-                    this.SetSpriteByPath(i; this.StepSuccess, !0);
+                    e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(h);
+                    this.SetSpriteByPath(e; this.StepSuccess, !0);
                     this.SetSpriteByPath(s; this.StepLose, !0);
                     break
                 }
             }
         }
     }
-    OnStatusChanged(t, e)
+    OnStatusChanged(t, i)
     {
-        let i = void 0;
+        let e = void 0;
         switch (t)
         {
             case 0:
                 this.DescribeTextComp.SetColor(this.Oct);
                 break;
             case 1:
-                i = "Success";
+                e = "Success";
                 break;
             case 2:
-                i = "Fail"
+                e = "Fail"
         }
-        i && (this.LevelSequencePlayer.StopCurrentSequence(!0, !0); this.LevelSequencePlayer.PlayLevelSequenceByName(i), 3 !== e) && this.LevelSequencePlayer.EndSequenceLastFrame(i)
+        e ? (this.LevelSequencePlayer.StopCurrentSequence(!0, !0); this.LevelSequencePlayer.PlayLevelSequenceByName(e), 3 !== i ? (this.LevelSequencePlayer.EndSequenceLastFrame(e); this.$Xv = !this.QXv(); this.$Xv && (this.WXv = TimerSystem_1.TimerSystem.Delay(() =>
+        {
+            this.LevelSequencePlayer.PlayLevelSequenceByName("Close");
+            this.WXv = void 0
+        }, 1e3))) : this.$Xv = !this.QXv()) : this.$Xv = !1
     }
-    async OnConfigRefresh(t, e)
+    async OnConfigRefresh(t, i)
     {
-        await super.OnConfigRefresh(t, e);
+        await super.OnConfigRefresh(t, i);
         this.Gr_ = !0;
         this.Th_ = !1;
-        this.LevelSequencePlayer?.StopCurrentSequence(!0, !0)
+        this.$Xv = !1;
+        this.KXv = "";
+        this.LevelSequencePlayer?.StopCurrentSequence(!0, !0);
+        this.WXv && (TimerSystem_1.TimerSystem.Remove(this.WXv); this.WXv = void 0)
+    }
+    QXv()
+    {
+        var t;
+        return !this.StepControllers.get(0)?.Enable && !(!this.ShowData || !this.Config || (t = MissionViewStepTextUtil_1.MissionViewStepTextUtil.GetStepTextByConfig(this.ShowData.Id; this.Config), StringUtils_1.StringUtils.IsBlank(t)))
     }
 }(exports.MissionPanelChildStep = MissionPanelChildStep).p1_ = 0;
 //# sourceMappingURL=MissionPanelChildStep.js.map

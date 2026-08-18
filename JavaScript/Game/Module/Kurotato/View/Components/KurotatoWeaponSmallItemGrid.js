@@ -9,80 +9,82 @@ ConfigManager_1 = require("../../../../Manager/ConfigManager");
 LoopScrollSmallItemGrid_1 = require("../../../Common/SmallItemGrid/LoopScrollSmallItemGrid");
 class KurotatoWeaponSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemGrid
 {
-    constructor()
+    constructor(t = !1)
     {
-        super(...arguments);
+        super();
+        this.npy = t;
         this.Data = void 0;
         this.GridIndex = 0;
         this.q6e = void 0;
-        this.OnExtendToggleStateChanged = e =>
+        this.OnExtendToggleStateChanged = t =>
         {
-            this.q6e && this.q6e(this.Data, e; this.GridIndex)
+            this.q6e && this.q6e(this.Data, t; this.GridIndex)
         }
     }
     OnRegisterComponent()
     {
+        var t;
         super.OnRegisterComponent();
-        this.ComponentRegisterInfos.push([11, UE.UINiagara])
+        this.npy && (0 <= (t = this.ComponentRegisterInfos.findIndex(t => 11 === t[0])) ? this.ComponentRegisterInfos[t] = [11, UE.UINiagara] : this.ComponentRegisterInfos.push([11, UE.UINiagara]))
     }
     OnStart()
     {
         this.GetItemGridExtendToggle().bLockStateOnSelect = !0
     }
-    OnRefresh(e, t, i)
+    OnRefresh(t, i, e)
     {
-        this.Data = e;
-        this.GridIndex = i;
-        this.Refresh(e)
+        this.Data = t;
+        this.GridIndex = e;
+        this.Refresh(t)
     }
-    Refresh(e)
+    Refresh(t)
     {
-        this.Data = e;
+        this.Data = t;
         this.GetUiNiagara(11)?.SetUIActive(!1);
-        0 === e.Id ? this.Apply(
+        0 === t.Id ? this.Apply(
         {
             Type: 4,
-            Data: e,
+            Data: t,
             IsQualityHidden: !0
-        }) : (0 === e.Type ? this.NdC(e) : this.sbi(e), e.PlayComposeFx && this.uov())
+        }) : (0 === t.Type ? this.NdC(t) : this.sbi(t), t.PlayComposeFx && this.inv())
     }
-    NdC(e)
+    NdC(t)
     {
-        var t = e.Id;
-        i = ConfigManager_1.ConfigManager.KurotatoConfig.GetWeaponConfigByWeaponId(t);
-        i && ConfigManager_1.ConfigManager.KurotatoConfig.GetQualityByQuality(i.Quality) && (t = {
+        var i = t.Id;
+        e = ConfigManager_1.ConfigManager.KurotatoConfig.GetWeaponConfigByWeaponId(i);
+        e && ConfigManager_1.ConfigManager.KurotatoConfig.GetQualityByQuality(e.Quality) && (i = {
             Type: 7,
-            Id: t,
-            Data: e,
-            QualityId: i.Quality,
-            BottomTextId: i.Name,
+            Id: i,
+            Data: t,
+            QualityId: e.Quality,
+            BottomTextId: e.Name,
             CardType: 0,
-            IsReceivedVisible: e.IsReceived
-        }; this.Apply(t); this.SetBottomTextVisible(!1); this.SetArrowVisible(!0 === e.ShowArrow))
+            IsReceivedVisible: t.IsReceived
+        }; this.Apply(i); this.SetBottomTextVisible(!1); this.SetArrowVisible(!0 === t.ShowArrow))
     }
-    sbi(e)
+    sbi(t)
     {
-        var t = e.Id;
-        i = ConfigManager_1.ConfigManager.KurotatoConfig.GetItemConfigByItemId(t);
-        i && ConfigManager_1.ConfigManager.KurotatoConfig.GetQualityByQuality(i.Quality) && (t = {
+        var i = t.Id;
+        e = ConfigManager_1.ConfigManager.KurotatoConfig.GetItemConfigByItemId(i);
+        e && ConfigManager_1.ConfigManager.KurotatoConfig.GetQualityByQuality(e.Quality) && (i = {
             Type: 7,
-            Id: t,
-            Data: e,
-            QualityId: i.Quality,
-            BottomTextId: i.Name,
+            Id: i,
+            Data: t,
+            QualityId: e.Quality,
+            BottomTextId: e.Name,
             CardType: 1,
-            IsReceivedVisible: e.IsReceived,
-            RightTopValue: e.IsShowCount ? "x" + e.Count.toString() : void 0
-        }; this.Apply(t); this.SetBottomTextVisible(!1))
+            IsReceivedVisible: t.IsReceived,
+            RightTopValue: t.IsShowCount ? "x" + t.Count.toString() : void 0
+        }; this.Apply(i); this.SetBottomTextVisible(!1))
     }
-    BindCallback(e)
+    BindCallback(t)
     {
-        this.q6e = e
+        this.q6e = t
     }
-    uov()
+    inv()
     {
-        var e, t;
-        this.Data && 0 === this.Data.Type && (t = ConfigManager_1.ConfigManager.KurotatoConfig.GetWeaponConfigByWeaponId(this.Data.Id)) && (t = ConfigManager_1.ConfigManager.KurotatoConfig.GetQualityByQuality(t.Quality)) && (e = this.GetUiNiagara(11)) && (e.SetUIActive(!1); t = UE.Color.FromHex(t.ItemGridNiagaraColor); e.SetColor(t); e.SetUIActive(!0))
+        var t, i;
+        this.Data && 0 === this.Data.Type && (i = ConfigManager_1.ConfigManager.KurotatoConfig.GetWeaponConfigByWeaponId(this.Data.Id)) && (i = ConfigManager_1.ConfigManager.KurotatoConfig.GetQualityByQuality(i.Quality)) && (t = this.GetUiNiagara(11)) && (t.SetUIActive(!1); i = UE.Color.FromHex(i.ItemGridNiagaraColor); t.SetColor(i); t.SetUIActive(!0))
     }
 }
 exports.KurotatoWeaponSmallItemGrid = KurotatoWeaponSmallItemGrid;

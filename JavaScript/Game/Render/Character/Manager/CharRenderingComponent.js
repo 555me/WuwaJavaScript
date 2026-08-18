@@ -198,14 +198,14 @@ e.GetComponentId()]);
                 }
                 catch
                 {
-                    return void(Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 25, "错误:动态添加组件初始化错误:", ["Actor";
+                    return void(Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 26, "错误:动态添加组件初始化错误:", ["Actor";
 this.GetOwner().GetName()], ["组件ID";
 e.GetComponentId()]))
                 }
-                if (e.GetIsInitSuc()) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 25, "动态添加渲染模块 ID", ["Actor";
+                if (e.GetIsInitSuc()) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 26, "动态添加渲染模块 ID", ["Actor";
 this.CachedOwnerName], ["渲染模块ID";
 e.GetComponentId()]), e;
-                Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 25, "错误:动态添加组件初始化错误:", ["Actor";
+                Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 26, "错误:动态添加组件初始化错误:", ["Actor";
 this.GetOwner().GetName()], ["组件ID";
 e.GetComponentId()])
             }
@@ -217,7 +217,7 @@ e.GetComponentId()])
     }
     AddComponent(e, t)
     {
-        this.IsInDebugMode && Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderCharacter", 40, "【DEPRECATED】请使用AddComponentByCase接口");
+        this.IsInDebugMode && Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderCharacter", 41, "【DEPRECATED】请使用AddComponentByCase接口");
         this.AddComponentInner(e, t, !1)
     }
     AddComponentWithEmptyMaterial(e, t)
@@ -226,7 +226,7 @@ e.GetComponentId()])
     }
     RemoveComponent(e)
     {
-        this.IsInDebugMode && Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderCharacter", 40, "【DEPRECATED】请使用RemoveComponentByCase接口");
+        this.IsInDebugMode && Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderCharacter", 41, "【DEPRECATED】请使用RemoveComponentByCase接口");
         this.RemoveComponentInner(e)
     }
     AddComponentByCase(e, t)
@@ -350,7 +350,7 @@ this.GetOwner().GetName()]));
     }
     ResetAllRenderingState()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 25, "材质控制器 ResetAllRenderingState:", ["Actor";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 26, "材质控制器 ResetAllRenderingState:", ["Actor";
 this.CachedOwnerName]);
         for (const e of this.AllRenderComps) e.GetIsInitSuc() && e.OnResetRenderState();
         for (const t of this.AllMaterialControlRuntimeDataGroupMap.keys()) EventSystem_1.EventSystem.EmitWithTarget(this, EventDefine_1.EEventName.OnRemoveMaterialControllerGroup, t);
@@ -381,7 +381,7 @@ this.CachedOwnerName]);
         let n = 0;
         (n = this.UseMaterialContainerV2 ? this.GetComponent(RenderConfig_1.RenderConfig.IdMaterialControllerV2).GetEffectCount() : this.GetComponent(RenderConfig_1.RenderConfig.IdMaterialController).AllMaterialControlRuntimeDataMap.size) > RenderConfig_1.RenderConfig.RefErrorCount && Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 13, "材质控制器添加失败，超过单个角色的材质控制器队列数量，检查是否进行了材质控制器移除和材质控制器特效的持续时间", ["Actor";
 this.GetOwner().GetName()], ["添加的材质控制器名称";
-e.GetName()], ["ID", r]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 40, "添加材质控制器组", ["Actor";
+e.GetName()], ["ID", r]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 41, "添加材质控制器组", ["Actor";
 this.GetOwner().GetName()], ["添加的材质控制器名称";
 e.GetName()], ["ID", r]), i.CleanOriginEffect && this.CleanOriginEffect();
         var o = new CharRuntimeMaterialControllerGroupInfo_1.CharMaterialControlRuntimeDataGroup;
@@ -425,10 +425,10 @@ e.GetName()], ["ID", r]), i.CleanOriginEffect && this.CleanOriginEffect();
         {
             i = this.GetComponent(RenderConfig_1.RenderConfig.IdMaterialController);
             if (!i) return RenderModuleConfig_1.RenderStats.StatCharRenderingComponentAddData?.Stop(), -1;
-            if (CharRenderingComponent.DisableForDebug) return this.ResetAllRenderingStateForDebug(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 40, "【DEBUG】材质控制已关闭", ["Actor";
+            if (CharRenderingComponent.DisableForDebug) return this.ResetAllRenderingStateForDebug(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 41, "【DEBUG】材质控制已关闭", ["Actor";
 this.GetOwner().GetName()], ["材质控制器";
 e.GetName()]), RenderModuleConfig_1.RenderStats.StatCharRenderingComponentAddData?.Stop(), -1;
-            r = i.AddMaterialControllerData(e, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 25, "添加材质控制器", ["Actor";
+            r = i.AddMaterialControllerData(e, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderCharacter", 26, "添加材质控制器", ["Actor";
 this.GetOwner().GetName()], ["材质控制器";
 e.GetName()], ["handle", r], ["CleanOriginEffect", e.CleanOriginEffect])
         }
@@ -481,7 +481,7 @@ e.GetName()], ["handle", r], ["CleanOriginEffect", e.CleanOriginEffect])
     UpdateNpcDitherComponent()
     {
         var e;
-        this.IsInit && (3 !== this.RenderType ? Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 25, "NPC更新不是NPC类型", ["Owner";
+        this.IsInit && (3 !== this.RenderType ? Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 26, "NPC更新不是NPC类型", ["Owner";
 this.CachedOwnerName], ["EntityId";
 this.CachedOwnerEntity?.Id], ["实际类型";
 this.RenderType]) : (e = this.GetComponent(RenderConfig_1.RenderConfig.IdDitherEffect)) && e.UpdateNpcDitherComponent())
@@ -491,7 +491,7 @@ this.RenderType]) : (e = this.GetComponent(RenderConfig_1.RenderConfig.IdDitherE
         var r = this.GetComponent(RenderConfig_1.RenderConfig.IdDitherEffect);
         if (r)
         {
-            this.CheckInit() || Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderCharacter", 25, "CharRenderingComponent.SetDitherEffect在渲染组件初始化前被调用", ["ActorName";
+            this.CheckInit() || Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderCharacter", 26, "CharRenderingComponent.SetDitherEffect在渲染组件初始化前被调用", ["ActorName";
 this.GetOwner().GetName()]);
             let e = t;
             1 === i && (this.FightDitherRateCache = t; e = this.DisableFightDither ? 1 : t);
@@ -506,7 +506,7 @@ this.GetOwner().GetName()]);
             }
             catch (e)
             {
-                e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Render", 25, "CharacterRenderingComponent.SetDitherEffect执行异常", e, ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Render", 25, "CharacterRenderingComponent.SetDitherEffect执行异常", ["error", e])
+                e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Render", 26, "CharacterRenderingComponent.SetDitherEffect执行异常", e, ["error", e.message]) : Log_1.Log.CheckError() && Log_1.Log.Error("Render", 26, "CharacterRenderingComponent.SetDitherEffect执行异常", ["error", e])
             }
         }
     }
@@ -528,14 +528,7 @@ this.GetOwner().GetName()]);
     SetDitherUseHeadMaskHideEffect(e)
     {
         var t = this.GetComponent(RenderConfig_1.RenderConfig.IdMaterialContainerV2);
-        if (t)
-            if (t.EnableTickGetHeadPosInAllMeshes(e), e)
-            {
-                t.SetFloatUpdateParamPermanent(RenderConfig_1.RenderConfig.UseHeadMaskHideEffect, 1, 0, 0, 17);
-                t.SetFloatUpdateParamPermanent(RenderConfig_1.RenderConfig.DitherUseInRayTracing, 0, 0, 0, 17);
-                for (const i of RenderConfig_1.RenderConfig.MeshPartsHeadArray) t.SetFloatUpdateParamPermanent(RenderConfig_1.RenderConfig.UseHeadMaskHideEffect, 0, 0, 0, i)
-            }
-        else t.RemoveFloatUpdateParamPermanent(RenderConfig_1.RenderConfig.UseHeadMaskHideEffect, 0, 0, 17), t.RemoveFloatUpdateParamPermanent(RenderConfig_1.RenderConfig.DitherUseInRayTracing, 0, 0, 17)
+        t && t.EnableTickGetHeadPosInAllMeshes(e)
     }
     TempRemoveDither()
     {
@@ -547,10 +540,13 @@ this.GetOwner().GetName()]);
         var e = this.GetComponent(RenderConfig_1.RenderConfig.IdDitherEffect);
         e && e.TempRecoverDither()
     }
-    RegisterBodyEffect(e)
+    RegisterBodyEffect(t)
     {
-        let t = this.GetComponent(RenderConfig_1.RenderConfig.IdBodyEffect);
-        this.IsInit && !(t = t || this.AddRenderCompDynamic(new CharBodyEffect_1.CharBodyEffect)) || t.RegisterEffect(e)
+        if (this.IsInit)
+        {
+            let e = this.GetComponent(RenderConfig_1.RenderConfig.IdBodyEffect);
+            (e = e || this.AddRenderCompDynamic(new CharBodyEffect_1.CharBodyEffect)) && e.RegisterEffect(t)
+        }
     }
     UnregisterBodyEffect(e)
     {
@@ -725,7 +721,7 @@ this.GetOwner().GetName()]);
             for (let e = 0; e < this.TempRemoveList.length; e++)
             {
                 var i = this.TempRemoveList[e];
-                this.AllMaterialControlRuntimeDataGroupMap.delete(i), GlobalData_1.GlobalData.BpEventManager.材质播放结束时.Broadcast(i), EventSystem_1.EventSystem.EmitWithTarget(this, EventDefine_1.EEventName.OnRemoveMaterialControllerGroup, i), Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderCharacter", 40, "移除材质控制器组:", ["Actor";
+                this.AllMaterialControlRuntimeDataGroupMap.delete(i), GlobalData_1.GlobalData.BpEventManager.材质播放结束时.Broadcast(i), EventSystem_1.EventSystem.EmitWithTarget(this, EventDefine_1.EEventName.OnRemoveMaterialControllerGroup, i), Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderCharacter", 41, "移除材质控制器组:", ["Actor";
 this.GetOwner().GetName()], ["ID", i])
             }
             this.TempRemoveList.length = 0
@@ -798,7 +794,7 @@ this.GetOwner().GetName()])
             }
             catch
             {
-                Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 25, "错误:组件初始化错误:", ["Actor";
+                Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 26, "错误:组件初始化错误:", ["Actor";
 this.GetOwner().GetName()], ["组件ID";
 t.GetComponentId()])
             }

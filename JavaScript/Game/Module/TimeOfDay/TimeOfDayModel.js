@@ -197,7 +197,7 @@ class TimeOfDayModel extends ModelBase_1.ModelBase
     }
     SetCurrentDay(e)
     {
-        this.wTo !== e && Log_1.Log.CheckDebug() && Log_1.Log.Debug("TimeOfDay", 27, "日期调整");
+        this.wTo !== e && Log_1.Log.CheckDebug() && Log_1.Log.Debug("TimeOfDay", 28, "日期调整");
         this.wTo = e
     }
     GetCurrentDay()
@@ -206,7 +206,7 @@ class TimeOfDayModel extends ModelBase_1.ModelBase
     }
     SetUseClientLockState(e; t = !0)
     {
-        this.Z41 = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("TimeOfDay", 26, "使用客户端时间锁定状态", ["enable", e]), t && EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsSyncUseClientLockState, e)
+        this.Z41 = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("TimeOfDay", 27, "使用客户端时间锁定状态", ["enable", e]), t && EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.TsSyncUseClientLockState, e)
     }
 }
 exports.TimeOfDayModel = TimeOfDayModel;

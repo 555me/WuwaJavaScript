@@ -32,7 +32,7 @@ class WeaponModel extends ModelBase_1.ModelBase
         var e = this.CreateWeaponInstance(e);
         t = e.GetIncId();
         n = (this.Lko.set(t, e), e.HasRole());
-        n && (n = e.GetRoleId(); this.Dko.set(n, t), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Role", 43, "武器设置", ["roleId", n], ["incId", t])
+        n && (n = e.GetRoleId(); this.Dko.set(n, t), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Role", 44, "武器设置", ["roleId", n], ["incId", t])
     }
     RemoveWeaponData(e)
     {
@@ -67,12 +67,12 @@ class WeaponModel extends ModelBase_1.ModelBase
     GetWeaponDataByRoleDataId(e; t = !0)
     {
         var t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e, t);
-        return t.IsTrialRole() || t.IsOnlineRole() ? t.GetWeaponData() : void 0 !== (t = this.GetWeaponInstanceByRoleId(e)) ? t : void(Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "获取不到武器数据", ["roleDataId", e]))
+        return t.IsTrialRole() || t.IsOnlineRole() ? t.GetWeaponData() : void 0 !== (t = this.GetWeaponInstanceByRoleId(e)) ? t : void(Log_1.Log.CheckError() && Log_1.Log.Error("Role", 59, "获取不到武器数据", ["roleDataId", e]))
     }
     GetWeaponIdByRoleDataId(e)
     {
         var t = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(e);
-        return t ? t.IsTrialRole() ? t.GetWeaponData().GetItemId() : void 0 !== (t = this.GetWeaponInstanceByRoleId(e)) ? t.GetItemId() : void(Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "获取不到武器数据", ["roleDataId", e])) : ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e).InitWeaponItemId
+        return t ? t.IsTrialRole() ? t.GetWeaponData().GetItemId() : void 0 !== (t = this.GetWeaponInstanceByRoleId(e)) ? t.GetItemId() : void(Log_1.Log.CheckError() && Log_1.Log.Error("Role", 59, "获取不到武器数据", ["roleDataId", e])) : ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e).InitWeaponItemId
     }
     GetWeaponInstanceByRoleId(e)
     {
@@ -122,8 +122,8 @@ class WeaponModel extends ModelBase_1.ModelBase
     {
         var n = this.Lko.get(e);
         o = n.GetRoleId();
-        0 < o && (this.Dko.set(o, 0), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Role", 43, "武器设置", ["lastRoleId", o], ["incId", 0]);
-        n.SetRoleId(t), 0 < t && (this.Dko.set(t, e), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Role", 43, "武器设置", ["roleId", t], ["incId", e])
+        0 < o && (this.Dko.set(o, 0), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Role", 44, "武器设置", ["lastRoleId", o], ["incId", 0]);
+        n.SetRoleId(t), 0 < t && (this.Dko.set(t, e), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Role", 44, "武器设置", ["roleId", t], ["incId", e])
     }
     GetCurveValue(e, t, n, o)
     {

@@ -49,6 +49,11 @@ class FunctionConfig extends ConfigBase_1.ConfigBase
         for (const t of PlayerExpByPlayerLevelArea_1.configPlayerExpByPlayerLevelArea.GetConfigList(e, r)) i += t.LevelExp;
         return i - n + o
     }
+    GetFunctionIconPath(e)
+    {
+        var n = this.GetFunctionConfig(e);
+        if (n) return 10001 === e ? this.GetRoleFunctionIconPath() : n.FunctionIcon
+    }
     GetRoleFunctionIconPath()
     {
         let e = "SP_FuncIconRole";

@@ -18,7 +18,7 @@ class RogueInfoSpecialView extends UiPanelBase_1.UiPanelBase
         super(...arguments);
         this.Aho = void 0;
         this.UiViewSequence = void 0;
-        this.wg0 = (e, i) =>
+        this.Bg0 = (e, i) =>
         {
             e = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRoguelikeSpecialConfig(e.ConfigId);
             i = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRoguelikeSpecialConfig(i.ConfigId);
@@ -48,7 +48,7 @@ class RogueInfoSpecialView extends UiPanelBase_1.UiPanelBase
     }
     Refresh(e)
     {
-        e = [...e].sort(this.wg0);
+        e = [...e].sort(this.Bg0);
         this.Aho.RefreshByData(e)
     }
 }

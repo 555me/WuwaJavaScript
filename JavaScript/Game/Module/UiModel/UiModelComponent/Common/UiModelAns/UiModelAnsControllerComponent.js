@@ -77,7 +77,7 @@ let UiModelAnsControllerComponent = class UiModelAnsControllerComponent extends 
     ReduceAns(e, t)
     {
         var e = this.Hwr.get(e);
-        e ? (e = e.Has(t)) ? (t = e.ExistCount) <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "Ans不成对,Ans数量为0,无法减少", ["AnsCount", t]) : (this.MBd(e), e.ExistCount--) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "Ans不成对,查找不到对应的AnsContext") : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "Ans不成对,Set不存在")
+        e ? (e = e.Has(t)) ? (t = e.ExistCount) <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("Character", 44, "Ans不成对,Ans数量为0,无法减少", ["AnsCount", t]) : (this.MBd(e), e.ExistCount--) : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 44, "Ans不成对,查找不到对应的AnsContext") : Log_1.Log.CheckError() && Log_1.Log.Error("Character", 44, "Ans不成对,Set不存在")
     }
     MBd(e)
     {
@@ -101,7 +101,7 @@ let UiModelAnsControllerComponent = class UiModelAnsControllerComponent extends 
     GetAnsContextSet(e)
     {
         var t = this.Hwr.get(e);
-        return t || (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "获取AnsContextSet失败, Set不存在", ["Type", e]), new AnsContextSet)
+        return t || (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 44, "获取AnsContextSet失败, Set不存在", ["Type", e]), new AnsContextSet)
     }
 };
 UiModelAnsControllerComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(6)], UiModelAnsControllerComponent);

@@ -148,7 +148,7 @@ class TabItem extends GridProxyAbstract_1.GridProxyAbstract
         super(...arguments);
         this.vua = -1;
         this.HEu = void 0;
-        this.Pa0 = () =>
+        this.qa0 = () =>
         {
             var [t, e] = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData().GetLimitedTimeTabRewardProgress(this.vua);
             i = ConfigManager_1.ConfigManager.KurotatoConfig.GetRewardTabConfigById(this.vua);
@@ -167,11 +167,11 @@ this.kqe]]
     }
     OnBeforeShow()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshKurotatoLimitRewardData; this.Pa0)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshKurotatoLimitRewardData; this.qa0)
     }
     OnBeforeHide()
     {
-        this.UnBindRedDot(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshKurotatoLimitRewardData; this.Pa0)
+        this.UnBindRedDot(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshKurotatoLimitRewardData; this.qa0)
     }
     Refresh(t, e, i)
     {

@@ -34,7 +34,7 @@ class ComposeModel extends ModelBase_1.ModelBase
         this.hTi = void 0;
         this.lTi = void 0;
         this.PurificationComposeMaterialList = void 0;
-        this.nov = void 0;
+        this.Yov = void 0;
         this.CollectComposeMaterialList = void 0;
         this.uTi = 0;
         this.cTi = void 0;
@@ -136,7 +136,7 @@ class ComposeModel extends ModelBase_1.ModelBase
     }
     CreateReagentProductionDataList(t)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 49, "初始化药剂制造相关数据列表");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 50, "初始化药剂制造相关数据列表");
         this.aTi || (this.aTi = new Array);
         this.aTi.length = 0;
         var e;
@@ -337,7 +337,7 @@ class ComposeModel extends ModelBase_1.ModelBase
     CheckCoinEnough(t)
     {
         var e = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(t);
-        return e ? ModelManager_1.ModelManager.InventoryModel.CheckIsCoinEnough(ComposeController_1.ComposeController.ComposeCoinId, e.ConsumeItems) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Compose", 74, "合成配方不存在, 跳过CheckCoinEnough检查", ["id=", t]), !0)
+        return e ? ModelManager_1.ModelManager.InventoryModel.CheckIsCoinEnough(ComposeController_1.ComposeController.ComposeCoinId, e.ConsumeItems) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Compose", 75, "合成配方不存在, 跳过CheckCoinEnough检查", ["id=", t]), !0)
     }
     CheckLimitCount(t)
     {
@@ -357,20 +357,20 @@ class ComposeModel extends ModelBase_1.ModelBase
                 var i = ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(o.ItemId);
                 if (o.Count > i) return !1
             }
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Compose", 74, "合成配方不存在, 跳过CheckComposeMaterialEnough检查", ["id=", t]);
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Compose", 75, "合成配方不存在, 跳过CheckComposeMaterialEnough检查", ["id=", t]);
         return !0
     }
     CheckExchangeMaterialEnough(t)
     {
         var e = this.GetExchangeDataById(t);
-        if (!e) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Compose", 74, "置换数据不存在, 跳过CheckExchangeMaterialEnough检查", ["id=", t]), !0;
+        if (!e) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Compose", 75, "置换数据不存在, 跳过CheckExchangeMaterialEnough检查", ["id=", t]), !0;
         for (const i of this.GetExchangeMaterialListByGroupId(e.ExchangeGroupId))
             if (i.L8n !== t && i.UVn >= ComposeDefine_1.EXCHANGE_COUNT) return !0;
         return !1
     }
     CreateStructureDataList(t)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 49, "初始化构造数据相关数据列表");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 50, "初始化构造数据相关数据列表");
         this.hTi || (this.hTi = new Array);
         this.hTi.length = 0;
         var e;
@@ -507,9 +507,9 @@ class ComposeModel extends ModelBase_1.ModelBase
     }
     CreatePurificationDataList()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 49, "初始化纯化数据相关数据列表");
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Compose", 50, "初始化纯化数据相关数据列表");
         this.lTi || (this.lTi = new Array);
-        this.nov || (this.nov = new Array);
+        this.Yov || (this.Yov = new Array);
         for (const i of ConfigManager_1.ConfigManager.ComposeConfig.GetComposeListByType(3))
         {
             var t;
@@ -528,7 +528,7 @@ class ComposeModel extends ModelBase_1.ModelBase
                 IsLimitForever: i.PermanentLimit,
                 GroupId: i.ItemGroup,
                 SortId: i.SortId
-            }; this.nov.push(t)) : (t = {
+            }; this.Yov.push(t)) : (t = {
                 MainType: 3,
                 ConfigId: i.Id,
                 IsUnlock: 0,
@@ -567,12 +567,12 @@ class ComposeModel extends ModelBase_1.ModelBase
     }
     UpdateCollectDataList(t)
     {
-        if (this.nov && !(this.nov.length <= 0))
+        if (this.Yov && !(this.Yov.length <= 0))
             for (const i of t)
             {
                 var e = ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(i.s5n);
                 if (3 === e.FormulaType && e.IsCollect)
-                    for (const o of this.nov)
+                    for (const o of this.Yov)
                         if (i.s5n === o.ConfigId)
                         {
                             o.IsUnlock = 1;
@@ -601,11 +601,11 @@ class ComposeModel extends ModelBase_1.ModelBase
     }
     GetCollectDataList()
     {
-        return this.nov
+        return this.Yov
     }
     GetCollectDataById(t)
     {
-        for (const e of this.nov)
+        for (const e of this.Yov)
             if (t === e.ConfigId) return e
     }
     GetCollectRoleId(t)
@@ -740,7 +740,7 @@ class ComposeModel extends ModelBase_1.ModelBase
         if (3 === t)
             for (const o of this.lTi) o.GroupId === i && e.push(o);
         else if (5 === t)
-            for (const r of this.nov) r.GroupId === i && e.push(r);
+            for (const r of this.Yov) r.GroupId === i && e.push(r);
         else if (4 === t)
             for (const a of this.Tjl) a.GroupId === i && e.push(a);
         return e.sort((t, e) => t.Quality - e.Quality)
@@ -771,7 +771,7 @@ class ComposeModel extends ModelBase_1.ModelBase
     }
     Jfm(t)
     {
-        return ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(t) ? 0 < this.GetMaxCreateCountPurification(t) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Compose", 74, "合成配方不存在, 跳过CheckComposeMaterialEnough检查", ["id=", t]), !0)
+        return ConfigManager_1.ConfigManager.ComposeConfig.GetSynthesisFormulaById(t) ? 0 < this.GetMaxCreateCountPurification(t) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Compose", 75, "合成配方不存在, 跳过CheckComposeMaterialEnough检查", ["id=", t]), !0)
     }
 }
 exports.ComposeModel = ComposeModel;

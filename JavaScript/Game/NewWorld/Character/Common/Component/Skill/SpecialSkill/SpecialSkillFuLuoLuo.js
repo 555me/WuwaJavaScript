@@ -121,7 +121,7 @@ this.ewu], ["", t]);
     QQu(t)
     {
         var e = PhantomUtil_1.PhantomUtil.GetSummonedEntity(this.Jh, Protocol_1.Aki.Protocol.Summon.x3s.Proto_ESummonTypeConcomitantCustom, 2)?.Entity;
-        e ? (((this.Gin = e)?.GetComponent(193))?.SetWalkOffLedgeRecord(!t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 35, "弗洛洛大招边缘保护", ["开关", t]); this.pKu = t) : this.Gin = void 0
+        e ? (((this.Gin = e)?.GetComponent(193))?.SetWalkOffLedgeRecord(!t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 36, "弗洛洛大招边缘保护", ["开关", t]); this.pKu = t) : this.Gin = void 0
     }
     RefreshStarScarMaterial()
     {

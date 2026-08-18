@@ -45,7 +45,7 @@ class ShipTowerTeamPanel extends UiPanelBase_1.UiPanelBase
         };
         this.KOl = e =>
         {
-            if (!this.IsStartOrStarting) switch (this.I6e = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("ShipTower", 69, "二级页签点击回调: " + this.I6e); this.I6e)
+            if (!this.IsStartOrStarting) switch (this.I6e = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("ShipTower", 70, "二级页签点击回调: " + this.I6e); this.I6e)
             {
                 case 0:
                     this.Hlo();
@@ -96,7 +96,7 @@ class ShipTowerTeamPanel extends UiPanelBase_1.UiPanelBase
                         break
                     } const o = this.Vlo.indexOf(r);
             this.RoleSelectCallBack?.(r);
-            this.Flo.GetScrollItemByIndex(o)?.Refresh(r, e, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "ToggleFunction", ["";
+            this.Flo.GetScrollItemByIndex(o)?.Refresh(r, e, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 70, "ToggleFunction", ["";
 this.Ns_.Id])
         };
         this.CanExecuteChangeFunction = (e, i, t) =>

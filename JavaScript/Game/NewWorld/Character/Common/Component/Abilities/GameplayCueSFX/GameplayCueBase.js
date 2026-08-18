@@ -47,7 +47,7 @@ class GameplayCueBase
     OnChangeRole(t)
     {
         this.EntityHandle = t;
-        this.ActorInternal = t.Entity.GetComponent(3).Actor, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 28, "GameplayCueBase.Cue特效换人", ["CueType";
+        this.ActorInternal = t.Entity.GetComponent(3).Actor, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 29, "GameplayCueBase.Cue特效换人", ["CueType";
 this.CueConfig.CueType], ["CueId";
 this.CueConfig.Id], ["BuffId";
 this.BuffId], ["BuffHandleID";
@@ -68,7 +68,7 @@ this.GetPath()])
     }
     Ofe()
     {
-        this.IsActive || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 28, "GameplayCueBase.Cue特效开始", ["CueType";
+        this.IsActive || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 29, "GameplayCueBase.Cue特效开始", ["CueType";
 this.CueConfig.CueType], ["CueId";
 this.CueConfig.Id], ["BuffId";
 this.BuffId], ["BuffHandleID";
@@ -79,7 +79,7 @@ this.GetPath()]); this.IsActive = !0; this.OnCreate(), EventSystem_1.EventSystem
     }
     Destroy()
     {
-        this.IsActive && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 28, "GameplayCueBase.Cue特效结束", ["CueType";
+        this.IsActive && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 29, "GameplayCueBase.Cue特效结束", ["CueType";
 this.CueConfig.CueType], ["CueId";
 this.CueConfig.Id], ["BuffId";
 this.BuffId], ["BuffHandleID";
@@ -107,7 +107,7 @@ this.GetPath()]); this.IsActive = !1; this.OnDestroy(), EventSystem_1.EventSyste
     ChangeBuffHandle(t)
     {
         var e;
-        this.BuffHandleId !== t && (e = this.BuffHandleId; this.BuffHandleId = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 85, "GameplayCueBase.Cue特效BuffHandle修改", ["CueType";
+        this.BuffHandleId !== t && (e = this.BuffHandleId; this.BuffHandleId = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 86, "GameplayCueBase.Cue特效BuffHandle修改", ["CueType";
 this.CueConfig.CueType], ["CueId";
 this.CueConfig.Id], ["BuffId";
 this.BuffId], ["preHandle", e], ["BuffHandleID";

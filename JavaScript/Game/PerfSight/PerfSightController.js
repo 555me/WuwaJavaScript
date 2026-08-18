@@ -31,13 +31,13 @@ class PerfSightController extends ControllerBase_1.ControllerBase
         {
             var e = UE.KuroLauncherLibrary.GetAppVersion();
             e = e + "_" + LocalStorage_1.LocalStorage.GetDeviceSaved(LocalStorageDefine_1.ELocalStorageDeviceKey.PatchVersion, e);
-            if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Performance", 54, "当前母包_热更版本号", ["version", e]), Info_1.Info.IsPcOrGamepadPlatform()) PerfSight_1.PerfSight.SetPcAppVersion(e);
+            if (Log_1.Log.CheckInfo() && Log_1.Log.Info("Performance", 55, "当前母包_热更版本号", ["version", e]), Info_1.Info.IsPcOrGamepadPlatform()) PerfSight_1.PerfSight.SetPcAppVersion(e);
             else
             {
                 if (!Info_1.Info.IsMobilePlatform()) return !0;
                 PerfSight_1.PerfSight.SetVersionIden(e)
             }
-            cpp_1.FKuroPerfSightHelper.EnableTimedReport(), PerfSight_1.PerfSight.MarkLevelLoad("BeforeLogin"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Performance", 54, "MarkLevelLoad BeforeLogin"), PerfSightController.sCe()
+            cpp_1.FKuroPerfSightHelper.EnableTimedReport(), PerfSight_1.PerfSight.MarkLevelLoad("BeforeLogin"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Performance", 55, "MarkLevelLoad BeforeLogin"), PerfSightController.sCe()
         }
         return !0
     }
@@ -55,7 +55,7 @@ class PerfSightController extends ControllerBase_1.ControllerBase
     }
     static ica()
     {
-        PerfSightController.tca(), PerfSightController.rca ? Log_1.Log.CheckError() && Log_1.Log.Error("Performance", 54, "PerfSightController.PositionTimer,请检查") : PerfSightController.rca = TimerSystem_1.RealTimeTimerSystem.Forever(PerfSightController.oca, CommonDefine_1.MILLIONSECOND_PER_SECOND)
+        PerfSightController.tca(), PerfSightController.rca ? Log_1.Log.CheckError() && Log_1.Log.Error("Performance", 55, "PerfSightController.PositionTimer,请检查") : PerfSightController.rca = TimerSystem_1.RealTimeTimerSystem.Forever(PerfSightController.oca, CommonDefine_1.MILLIONSECOND_PER_SECOND)
     }
     static tca()
     {
@@ -72,11 +72,11 @@ class PerfSightController extends ControllerBase_1.ControllerBase
     static StartPersistentOrDungeon()
     {
         var e;
-        PerfSight_1.PerfSight.MarkLevelFin(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Performance", 54, "MarkLevelFin"), ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? (e = "Dungeon_" + ModelManager_1.ModelManager.CreatureModel.GetInstanceId(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Performance", 54, "开始录制MarkLevelLoad", ["tagName", e]), PerfSight_1.PerfSight.MarkLevelLoad(e)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Performance", 54, "开始录制MarkLevelLoad Persistent"), PerfSight_1.PerfSight.MarkLevelLoad("Persistent"))
+        PerfSight_1.PerfSight.MarkLevelFin(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Performance", 55, "MarkLevelFin"), ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? (e = "Dungeon_" + ModelManager_1.ModelManager.CreatureModel.GetInstanceId(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Performance", 55, "开始录制MarkLevelLoad", ["tagName", e]), PerfSight_1.PerfSight.MarkLevelLoad(e)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Performance", 55, "开始录制MarkLevelLoad Persistent"), PerfSight_1.PerfSight.MarkLevelLoad("Persistent"))
     }
     static MarkLevelLoadCompleted()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Performance", 54, "MarkLevelLoadCompleted"), PerfSight_1.PerfSight.MarkLevelLoadCompleted()
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Performance", 55, "MarkLevelLoadCompleted"), PerfSight_1.PerfSight.MarkLevelLoadCompleted()
     }
     static Ewa(e, r)
     {
@@ -102,7 +102,7 @@ PerfSightController.oca = () =>
 PerfSightController.Wvi = () =>
 {
     var e = ModelManager_1.ModelManager.FunctionModel.PlayerId.toString();
-    PerfSight_1.PerfSight.SetUserId(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Performance", 54, "SetUserId", ["playerId", e]), PerfSightController.ica()
+    PerfSight_1.PerfSight.SetUserId(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("Performance", 55, "SetUserId", ["playerId", e]), PerfSightController.ica()
 };
 PerfSightController.Zpe = e =>
 {

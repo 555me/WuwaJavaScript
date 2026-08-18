@@ -63,12 +63,12 @@ class PhysicsAssetLoader
     }
     SetDataAndLoadAsset(t, e, s)
     {
-        if (this.LoadSuccess = !1; 0 === e.BoneNames.length) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 57, "该角色未在角色物理资产配置表中配置骨骼名 /Config/j.角色物理资产", ["默认值Id", e.Id]), !1;
+        if (this.LoadSuccess = !1; 0 === e.BoneNames.length) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 58, "该角色未在角色物理资产配置表中配置骨骼名 /Config/j.角色物理资产", ["默认值Id", e.Id]), !1;
         const i = e.PhysicsAssetPath;
-        if (!i || "" === i) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 57, "该角色未在角色物理资产配置表中骨骼路径配置为空 /Config/j.角色物理资产", ["默认值Id", e.Id]), !1;
+        if (!i || "" === i) return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 58, "该角色未在角色物理资产配置表中骨骼路径配置为空 /Config/j.角色物理资产", ["默认值Id", e.Id]), !1;
         this.ActorComp = t, ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.PhysicsAsset; t =>
         {
-            t || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 57, "该角色未在角色物理资产配置表中骨骼路径配置加载失败 /Config/j.角色物理资产", ["path", i]);
+            t || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 58, "该角色未在角色物理资产配置表中骨骼路径配置加载失败 /Config/j.角色物理资产", ["path", i]);
             this.ActorComp.Actor.Mesh.SetPhysicsAsset(t, !0);
             this.LoadSuccess = !0, s()
         });
@@ -150,22 +150,22 @@ let CharacterPhysicsAssetComponent = CharacterPhysicsAssetComponent_1 = class Ch
             let t = !0;
             if (e)
             {
-                if (!(t = this.Hte.SetMeshCollisionEnabled(2, "布娃娃效果"))) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 57, "角色物理资产模拟设置CollisionEnable失败", ["Entity";
+                if (!(t = this.Hte.SetMeshCollisionEnabled(2, "布娃娃效果"))) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 58, "角色物理资产模拟设置CollisionEnable失败", ["Entity";
 this.Entity.Id]));
-                if (!(t = this.Hte.SetMeshCollisionObjectType(5, "布娃娃效果"))) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 57, "角色物理资产模拟设置CollisionObjectType失败", ["Entity";
+                if (!(t = this.Hte.SetMeshCollisionObjectType(5, "布娃娃效果"))) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 58, "角色物理资产模拟设置CollisionObjectType失败", ["Entity";
 this.Entity.Id]));
                 this.Hte.Actor.Mesh.bEnableShearAnim = !1;
                 for (const s of this.Ljr.BoneNames) this.Hte.Actor.Mesh.SetAllBodiesBelowSimulatePhysics(FNameUtil_1.FNameUtil.GetDynamicFName(s), !0, !1);
-                this.Ype && Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 57, "角色开启物理资产模拟", ["Entity";
+                this.Ype && Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 58, "角色开启物理资产模拟", ["Entity";
 this.Entity.Id])
             }
             else
             {
-                if (!(t = (t = t && this.Hte.SetMeshCollisionEnabled(0, "布娃娃效果")) && this.Hte.SetMeshCollisionObjectType(2, "布娃娃效果"))) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 57, "角色物理资产模拟重新设置Collision失败", ["Entity";
+                if (!(t = (t = t && this.Hte.SetMeshCollisionEnabled(0, "布娃娃效果")) && this.Hte.SetMeshCollisionObjectType(2, "布娃娃效果"))) return void(Log_1.Log.CheckWarn() && Log_1.Log.Warn("Character", 58, "角色物理资产模拟重新设置Collision失败", ["Entity";
 this.Entity.Id]));
                 this.Hte.Actor.Mesh.SetSimulatePhysics(!1);
                 this.Hte.Actor.Mesh.bEnableShearAnim = !0;
-                this.Ype && Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 57, "角色关闭物理资产模拟", ["Entity";
+                this.Ype && Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 58, "角色关闭物理资产模拟", ["Entity";
 this.Entity.Id]);
                 this.oRe.MainAnimInstance.SavePoseSnapshot(ragDoll)
             }
@@ -186,7 +186,7 @@ this.Entity.Id]);
             -驱动骨骼：${this.Ljr.BoneNames}
             -脚本组件管理状态 是否激活：${this.Tjr.Active}
             -------------------------------------------------------------------------
-            `, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 57, t)
+            `, Log_1.Log.CheckInfo()) && Log_1.Log.Info("Character", 58, t)
     }
 };
 CharacterPhysicsAssetComponent.Ajr = [-648310348];

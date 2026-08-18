@@ -142,8 +142,32 @@ class KeySettingRowData
     }
     GetBothActionKeyName(t, i, s)
     {
-        if (t && i) return t.GetKeyNameListByBindingType(t = []; this.BindingType);
-        i.GetKeyNameListByBindingType(i = []; this.BindingType), [t[this.GetKeyIndex(s)], i[this.GetKeyIndex(s)]]
+        if (t && i) return t = this.sCy(t, s; this.BindingType);
+        i = this.sCy(i, s; this.BindingType), [t[0], i[0]]
+    }
+    sCy(t, i, s)
+    {
+        var e = [];
+        switch (i)
+        {
+            case 1:
+                t.GetPcKeyNameListByBindingType(e, s);
+                break;
+            case 2:
+                t.GetGamepadKeyNameListByBindingType(e, s)
+        }
+        return e
+    }
+    aCy(t, i, s, e)
+    {
+        switch (i)
+        {
+            case 1:
+                t.SetKeyboardKeys(s, e);
+                break;
+            case 2:
+                t.SetGamepadKeys(s, e)
+        }
     }
     GetCurrentKeyName(t)
     {
@@ -294,20 +318,19 @@ class KeySettingRowData
     {
         if (this.OneActionBinding && this.TwoActionBinding)
         {
-            var i = [];
-            s = [];
-            if (this.OneActionBinding.GetKeyNameListByBindingType(i; this.BindingType); this.TwoActionBinding.GetKeyNameListByBindingType(s; this.BindingType), i && s)
+            var i = this.sCy(this.OneActionBinding, t; this.BindingType);
+            s = this.sCy(this.TwoActionBinding, t; this.BindingType);
+            if (!(i.length <= 0 || s.length <= 0))
             {
-                var t = this.GetKeyIndex(t);
-                e = s[t];
-                if (s[t] = i[t], i[t] = e; this.BothActionSyncAllExclusive)
+                var e = i[0];
+                if (i[0] = s[0], s[0] = e; this.BothActionSyncAllExclusive)
                 {
-                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 95, "同步互换类型设置到所有独占类型: " + this.wPi?.Id);
-                    for (const h of InputBindingDefine_1.inputBindingTypesArray) this.OneActionBinding.SetKeys(i, h);
-                    this.TwoActionBinding.SetKeys(s, h)
+                    Log_1.Log.CheckDebug() && Log_1.Log.Debug("Menu", 96, "同步互换类型设置到所有独占类型: " + this.wPi?.Id);
+                    for (const h of InputBindingDefine_1.inputBindingTypesArray) this.aCy(this.OneActionBinding, t, i, h);
+                    this.aCy(this.TwoActionBinding, t, s, h)
                 }
-                else this.OneActionBinding.SetKeys(i; this.BindingType);
-                this.TwoActionBinding.SetKeys(s; this.BindingType)
+                else this.aCy(this.OneActionBinding, t, i; this.BindingType);
+                this.aCy(this.TwoActionBinding, t, s; this.BindingType)
             }
         }
     }

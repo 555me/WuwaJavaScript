@@ -33,8 +33,8 @@ let ExecutionComponent = class ExecutionComponent extends EntityComponent_1.Enti
     constructor()
     {
         super(...arguments);
-        this.$Xp = void 0;
-        this.WXp = void 0;
+        this.XXp = void 0;
+        this.YXp = void 0;
         this.Itn = void 0;
         this.vzi = void 0;
         this.Ttn = void 0;
@@ -54,8 +54,8 @@ let ExecutionComponent = class ExecutionComponent extends EntityComponent_1.Enti
         t = this.Entity.GetComponent(0);
         o = t.GetMonsterComponent().FightConfigId;
         this.Ttn = MonsterBattleConfById_1.configMonsterBattleConfById.GetConfig(o);
-        this.$Xp = e.ListenForTagAddOrRemove(-121513115; this.Ltn);
-        this.WXp = e.ListenForTagAddOrRemove(-450292135, (e, t) =>
+        this.XXp = e.ListenForTagAddOrRemove(-121513115; this.Ltn);
+        this.YXp = e.ListenForTagAddOrRemove(-450292135, (e, t) =>
         {
             t && this.StartExecution()
         }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 4, "处决组件初始化完成", ["EntityId";
@@ -134,8 +134,8 @@ this.Ttn.Id])
     }
     OnEnd()
     {
-        return this.$Xp?.EndTask();
-        this.WXp?.EndTask(), !0
+        return this.XXp?.EndTask();
+        this.YXp?.EndTask(), !0
     }
     StartExecution()
     {

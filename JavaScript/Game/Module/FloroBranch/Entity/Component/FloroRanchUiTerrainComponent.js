@@ -45,7 +45,7 @@ let FloroRanchUiTerrainComponent = class FloroRanchUiTerrainComponent extends Fl
     }
     GetUiItem()
     {
-        return this.Apu || Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 78, "FloroRanchUiTerrainComponent GetUiItem 实体不存在", ["entityId";
+        return this.Apu || Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanchGamePlay", 79, "FloroRanchUiTerrainComponent GetUiItem 实体不存在", ["entityId";
 this.OwnerEntity.EntityId]);
         this.Apu
     }

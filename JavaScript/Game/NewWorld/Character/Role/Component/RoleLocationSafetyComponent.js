@@ -189,7 +189,7 @@ this.Hte?.ActorRotationProxy]); this.Kia.Set(0, 0, 0)), !0
     }
     con(t)
     {
-        if (!MathUtils_1.MathUtils.IsValidVector(t)) return Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 31, "当前角色坐标包含NaN", ["location", t]), !1;
+        if (!MathUtils_1.MathUtils.IsValidVector(t)) return Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 32, "当前角色坐标包含NaN", ["location", t]), !1;
         this._ae.DeepCopy(t);
         this.Hte.ActorUpProxy.Multiply(this.Hte.DefaultHalfHeight - this.Hte.DefaultRadius; this.Lz), t.Addition(this.Lz; this._ae), t.Subtraction(this.Lz; this.uae);
         var e = ModelManager_1.ModelManager.TraceElementModel.GetActorTrace();
@@ -259,13 +259,13 @@ this.Hte?.ActorRotationProxy]); this.Hte.SetActorRotation(this.Kia.ToUeRotator()
     }
     AddSafetyLocationConfig(t, e)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Role", 39, "场景实体向玩家注册安全位置信息", ["SceneItemId", t.Id]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Role", 40, "场景实体向玩家注册安全位置信息", ["SceneItemId", t.Id]);
         this.wya.SafetyLocationConfigMap.set(t.Id, e);
         this.Bya()
     }
     RemoveSafetyLocationConfig(t)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Role", 39, "场景实体向玩家注册安全位置信息", ["SceneItemId", t.Id]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Role", 40, "场景实体向玩家注册安全位置信息", ["SceneItemId", t.Id]);
         this.wya.SafetyLocationConfigMap.delete(t.Id);
         this.Bya()
     }

@@ -145,7 +145,7 @@ class CommonQteNoIconLongPressView extends CommonQteViewBase_1.CommonQteViewBase
     OnPlayQteStart()
     {
         this.QXu?.SetUiActive(!0);
-        this.SPe?.PlayLevelSequenceByName("StartHaste")
+        this.SPe?.PlayLevelSequenceByName("StartHaste"), !this.IsMobile && this.IsQteInteractive && this.QXu?.ShowKeyItem()
     }
     OnPress()
     {

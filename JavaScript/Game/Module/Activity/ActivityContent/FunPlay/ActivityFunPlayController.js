@@ -51,27 +51,52 @@ class ActivityFunPlayController extends ActivityControllerBase_1.ActivityControl
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(27727; this.dsd)
+        Net_1.Net.Register(29602; this.dsd)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(27727)
+        Net_1.Net.UnRegister(29602)
     }
     ChallengeAwardRequest(e)
     {
         var t = new Protocol_1.Aki.Protocol.W$c;
-        t.e8n = e, Net_1.Net.Call(27622, t; e =>
+        t.e8n = e, Net_1.Net.Call(23926, t; e =>
         {
-            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27622) : Log_1.Log.CheckError() && Log_1.Log.Error("ActivityFunPlay", 87, "领取奖励回包为空")
+            e ? e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23926) : Log_1.Log.CheckError() && Log_1.Log.Error("ActivityFunPlay", 88, "领取奖励回包为空")
         })
     }
     async RequestEnterChallengeAsync(e)
     {
-        var t;
-        r = ConfigManager_1.ConfigManager.ActivityFunPlayConfig.GetFunPlayActivityChallenge(e);
-        r ? (t = {
+        var t, r;
+        n = ConfigManager_1.ConfigManager.ActivityFunPlayConfig.GetFunPlayActivityChallenge(e);
+        n ? (t = {
             e8n: e
-        }, Log_1.Log.CheckInfo() && Log_1.Log.Info("ActivityFunPlay", 87, "进入趣味活动副本", ["挑战id", e]); ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.tWc = t; e = ModelManager_1.ModelManager.EditFormationModel.GetCurrentFormationData?.GetRoleIdList ?? [], await ControllerHolder_1.ControllerHolder.InstanceDungeonController.PrewarTeamFightRequest(r.InstId, e, 0, 0)) : Log_1.Log.CheckError() && Log_1.Log.Error("ActivityFunPlay", 87, "找不到对应的趣味活动挑战配置")
+        }; r = this.Tfy(n.InstId), Log_1.Log.CheckInfo() && Log_1.Log.Info("ActivityFunPlay", 88, "进入趣味活动副本", ["挑战id", e]); ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.tWc = t, await ControllerHolder_1.ControllerHolder.InstanceDungeonController.PrewarTeamFightRequest(n.InstId, r, 0, 0)) : Log_1.Log.CheckError() && Log_1.Log.Error("ActivityFunPlay", 88, "找不到对应的趣味活动挑战配置")
+    }
+    Tfy(e)
+    {
+        e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e);
+        if (e)
+        {
+            var t = e.TrialRoleFormation;
+            if (t)
+            {
+                t = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTrialRoleConfig(t);
+                if (t)
+                {
+                    var r = 0 < t.MaleFormation.length && 0 < t.FemaleFormation.length;
+                    if (t.OnlyTrial && r) return []
+                }
+            }
+            t = ConfigManager_1.ConfigManager.EditBattleTeamConfig.GetFightFormationConfig(e.FightFormationId)?.AutoRole;
+            if (t && 0 < t.length)
+            {
+                var n = [];
+                for (const i of t) n.push(ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleIdConfigByGroupId(i));
+                return n
+            }
+        }
+        return ModelManager_1.ModelManager.EditFormationModel.GetCurrentFormationData?.GetRoleIdList ?? []
     }
     async OpenActivityFunPlayView()
     {

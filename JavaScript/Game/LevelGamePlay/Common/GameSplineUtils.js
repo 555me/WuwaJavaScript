@@ -58,9 +58,9 @@ e.GetName()]), r;
                 i = r.Option, e.ClearSplinePoints();
                 a = this.CreateCommonPoints(i.Points), e.AddPoints(a);
                 o.SplineData = r.Option, e.UpdateSpline(), e;
-                Log_1.Log.CheckError() && Log_1.Log.Error("Level", 31, "[InitGameSplineBySplineEntity] 找不到pdDataId对应的ComponentsData找不到SplineComponent", ["pbDataId", t])
+                Log_1.Log.CheckError() && Log_1.Log.Error("Level", 32, "[InitGameSplineBySplineEntity] 找不到pdDataId对应的ComponentsData找不到SplineComponent", ["pbDataId", t])
             }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("Level", 31, "[InitGameSplineBySplineEntity] 找不到pdDataId对应的数据", ["pbDataId", t])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("Level", 32, "[InitGameSplineBySplineEntity] 找不到pdDataId对应的数据", ["pbDataId", t])
         }
     }
     static CreateCommonPoints(t)

@@ -26,19 +26,19 @@ let SceneCameraPlayerComponent = class SceneCameraPlayerComponent extends Entity
     constructor()
     {
         super(...arguments);
-        this.xL0 = void 0;
+        this.cw0 = void 0;
         this.ZPr = void 0;
         this.pyp = void 0;
         this.fxr = void 0;
-        this.rc0 = new Map
+        this._c0 = new Map
     }
-    get BL0()
+    get dw0()
     {
-        return this.xL0
+        return this.cw0
     }
     OnCreate(t)
     {
-        return this.xL0 = t, !0
+        return this.cw0 = t, !0
     }
     OnStart()
     {
@@ -55,40 +55,40 @@ let SceneCameraPlayerComponent = class SceneCameraPlayerComponent extends Entity
     ExitCameraMode(t = () =>
     {}, e, i)
     {
-        ControllerHolder_1.ControllerHolder.CameraController.ExitCameraMode(3, i && 1 === i ? 0 : e ? e.FadeOut : 1, 0, 0, t; this.BL0.CameraName) || t()
+        ControllerHolder_1.ControllerHolder.CameraController.ExitCameraMode(3, i && 1 === i ? 0 : e ? e.FadeOut : 1, 0, 0, t; this.dw0.CameraName) || t()
     }
     ExitSceneSubCamera(t; e = () =>
     {}, i)
     {
-        this.ZPr.RemoveBoundSceneCamera(t), !t?.EnableInPlotMode && ModelManager_1.ModelManager.PlotModel.IsInHighLevelPlot() ? this.ExitCameraMode(e, t, i) : this.ZPr.IsIdle() ? (this.BL0.IsInHigherMode(3) || (this.ZPr.UpdateViewTarget(0); this.BL0.FightCamera.LogicComponent.SetRotation(new UE.Rotator(this.BL0.FightCamera.LogicComponent.CameraRotation.Pitch; this.ZPr.CineCamera.K2_GetActorRotation().Yaw; this.BL0.FightCamera.LogicComponent.CameraRotation.Roll))); this.ExitCameraMode(e, t, i)) : (this.ZPr.UpdateViewTarget(), e())
+        this.ZPr.RemoveBoundSceneCamera(t), !t?.EnableInPlotMode && ModelManager_1.ModelManager.PlotModel.IsInHighLevelPlot() ? this.ExitCameraMode(e, t, i) : this.ZPr.IsIdle() ? (this.dw0.IsInHigherMode(3) || (this.ZPr.UpdateViewTarget(0); this.dw0.FightCamera.LogicComponent.SetRotation(new UE.Rotator(this.dw0.FightCamera.LogicComponent.CameraRotation.Pitch; this.ZPr.CineCamera.K2_GetActorRotation().Yaw; this.dw0.FightCamera.LogicComponent.CameraRotation.Roll))); this.ExitCameraMode(e, t, i)) : (this.ZPr.UpdateViewTarget(), e())
     }
     EnterSceneSubCamera(t, e)
     {
         t === this.ZPr.CurSceneSubCamera && this.ZPr.UpdateViewTarget(void 0, e)
     }
-    EnterFixSceneSubCamera(t, e, i, r, s, a, o; h = 0; n = 0; l = 0; d = 0; C = !1; u = void 0; c = !1; v = void 0; m = ""; _ = !1,
+    EnterFixSceneSubCamera(t, e, i, r, s, a, o; h = 0; n = 0; l = 0; d = 0; C = !1; u = void 0; v = !1; c = void 0; m = ""; _ = void 0; S = void 0; b = void 0; E = !1,
     {
-        MustCallback: S = !1
+        MustCallback: p = !1
     } = {})
     {
-        var b;
-        !_ && ModelManager_1.ModelManager.PlotModel.IsInHighLevelPlot() || (this.BL0.FightCamera.LogicComponent.SetIsDitherEffectEnable(!1), (b = this.ZPr.GetUnBoundSceneCamera(a)).FadeIn = r; b.FadeInFunc = h; b.FadeInExp = n; b.FadeOut = s; b.FadeOutFunc = l; b.FadeOutExp = d, b.Camera.GetCineCameraComponent().SetFieldOfView(i); b.Camera.CameraComponent.bConstrainAspectRatio = !1; b.IsCameraAberrationEnable = C; b.CameraAberrationView = u; b.StartRotation = e; b.CanAcceptInput = c; b.EnableInPlotMode = _; b.FixInputData = v, b.Camera.D_K2_SetActorTransform(new UE.TransformDouble(e.ToUeRotator(), t.ToUeVector(), new UE.VectorDouble(1, 1, 1)), !1, void 0, !0); 2 === a && "" !== m ? this.rc0.has(m) ? this.rc0.get(m).push(b) : this.rc0.set(m, [b]) : this.fxr.push(b); 3 === this.BL0.CameraMode ? this.EnterSceneSubCamera(b, o) : (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Shadow.EnableCSMStable 0"), ControllerHolder_1.ControllerHolder.CameraController.EnterCameraMode(3, r, h, n, o, S; this.BL0.CameraName); this.ZPr?.EnableExtraCameraAction()))
+        var M;
+        !E && ModelManager_1.ModelManager.PlotModel.IsInHighLevelPlot() || (this.dw0.FightCamera.LogicComponent.SetIsDitherEffectEnable(!1), (M = this.ZPr.GetUnBoundSceneCamera(a)).FadeIn = r; M.FadeInFunc = h; M.FadeInExp = n; M.FadeOut = s; M.FadeOutFunc = l; M.FadeOutExp = d, M.Camera.GetCineCameraComponent().SetFieldOfView(i); M.Camera.CameraComponent.bConstrainAspectRatio = !1; M.IsCameraAberrationEnable = C; M.CameraAberrationView = u; M.FadeInCurve = S; M.FadeOutCurve = b; M.StartRotation = e; M.CanAcceptInput = v; M.EnableInPlotMode = E; M.FixInputData = c; M.FollowConfig = _, M.Camera.D_K2_SetActorTransform(new UE.TransformDouble(e.ToUeRotator(), t.ToUeVector(), new UE.VectorDouble(1, 1, 1)), !1, void 0, !0); 2 === a && "" !== m ? this._c0.has(m) ? this._c0.get(m).push(M) : this._c0.set(m, [M]) : this.fxr.push(M); 3 === this.dw0.CameraMode ? this.EnterSceneSubCamera(M, o) : (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Shadow.EnableCSMStable 0"), ControllerHolder_1.ControllerHolder.CameraController.EnterCameraMode(3, r, h, n, o, p; this.dw0.CameraName, S); this.ZPr?.EnableExtraCameraAction()))
     }
     ExitFixSceneSubCamera(t = void 0; e = !0)
     {
-        this.fxr.length && this.oc0(1, t, e)
+        this.fxr.length && this.uc0(1, t, e)
     }
     ExitGameplaySubCamera(t; e = void 0; i = !0)
     {
-        this.rc0.has(t) && this.oc0(2, e, i, t)
+        this._c0.has(t) && this.uc0(2, e, i, t)
     }
-    oc0(t; e = void 0; i = !0; r = "")
+    uc0(t; e = void 0; i = !0; r = "")
     {
         var s = () =>
         {
             UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Shadow.EnableCSMStable 1"), e && e()
         };
-        this.BL0.FightCamera.LogicComponent.SetIsDitherEffectEnable(!0);
+        this.dw0.FightCamera.LogicComponent.SetIsDitherEffectEnable(!0);
         let a = void 0;
         switch (this.ZPr.CurSceneSubCamera.Type === t && this.ZPr.DefaultSceneSubCamera !== this.ZPr.CurSceneSubCamera && (a = this.ZPr.CurSceneSubCamera), t)
         {
@@ -100,10 +100,10 @@ let SceneCameraPlayerComponent = class SceneCameraPlayerComponent extends Entity
                 }
                 break;
             case 2:
-                for (const h of this.rc0.get(r)) this.ZPr.RemoveBoundSceneCamera(h);
-                if (this.rc0.delete(r), 0 < this.rc0.size) return
+                for (const h of this._c0.get(r)) this.ZPr.RemoveBoundSceneCamera(h);
+                if (this._c0.delete(r), 0 < this._c0.size) return
         }
-        if (this.ZPr.IsIdle()) return this.BL0.IsInHigherMode(3) ? void this.ExitCameraMode(s) : (a && (this.ZPr.DefaultSceneSubCamera.CopyData(a); this.ZPr.UpdateViewTarget(0)), i && this.BL0.FightCamera.LogicComponent.SetRotation(new UE.Rotator(this.BL0.FightCamera.LogicComponent.CameraRotation.Pitch; this.ZPr.CineCamera.K2_GetActorRotation().Yaw; this.BL0.FightCamera.LogicComponent.CameraRotation.Roll)), void ControllerHolder_1.ControllerHolder.CameraController.ExitCameraMode(3; this.ZPr.DefaultSceneSubCamera.FadeOut; this.ZPr.DefaultSceneSubCamera.FadeOutFunc; this.ZPr.DefaultSceneSubCamera.FadeOutExp, s; this.BL0.CameraName));
+        if (this.ZPr.IsIdle()) return this.dw0.IsInHigherMode(3) ? void this.ExitCameraMode(s) : (a && (this.ZPr.DefaultSceneSubCamera.CopyData(a); this.ZPr.UpdateViewTarget(0)), i && this.dw0.FightCamera.LogicComponent.SetRotation(new UE.Rotator(this.dw0.FightCamera.LogicComponent.CameraRotation.Pitch; this.ZPr.CineCamera.K2_GetActorRotation().Yaw; this.dw0.FightCamera.LogicComponent.CameraRotation.Roll)), void ControllerHolder_1.ControllerHolder.CameraController.ExitCameraMode(3; this.ZPr.DefaultSceneSubCamera.FadeOut; this.ZPr.DefaultSceneSubCamera.FadeOutFunc; this.ZPr.DefaultSceneSubCamera.FadeOutExp, s; this.dw0.CameraName; this.ZPr.DefaultSceneSubCamera.FadeOutCurve));
         this.ZPr.UpdateViewTarget()
     }
     IsCameraAberrationEnable()
@@ -128,7 +128,7 @@ let SceneCameraPlayerComponent = class SceneCameraPlayerComponent extends Entity
     }
     OnClear()
     {
-        return !(this.xL0 = void 0)
+        return !(this.cw0 = void 0)
     }
 };
 SceneCameraPlayerComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(8)], SceneCameraPlayerComponent);

@@ -62,7 +62,7 @@ class VillageInfrMainView extends UiViewBase_1.UiViewBase
         {
             UiManager_1.UiManager.OpenView("VillageInfrTaskMainView")
         };
-        this.Dxp = () =>
+        this.Bxp = () =>
         {
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CloseVillageInfrBuildInfoView)
         };
@@ -109,7 +109,7 @@ class VillageInfrMainView extends UiViewBase_1.UiViewBase
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIButtonComponent], [8, UE.UIText], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIButtonComponent]];
         this.BtnBindInfo = [[7;
 this.R2e], [11;
-this.Dxp]]
+this.Bxp]]
     }
     OnAddEventListener()
     {

@@ -3,9 +3,9 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
-class TsAnimNotifyStateMontageSpeedChange extends UE.KuroAnimNotifyState
+const TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateMontageSpeedChange extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -13,16 +13,18 @@ class TsAnimNotifyStateMontageSpeedChange extends UE.KuroAnimNotifyState
         this.MontagePlayRate = -0
     }
     Constructor()
-    {}
-    K2_NotifyBegin(e, t, r)
+    {
+        super.Constructor()
+    }
+    K2_NotifyBegin(e, t, s)
     {
         var a = e.GetOwner();
         return a instanceof TsBaseCharacter_1.default ? a.GetEntityNoBlueprint()?.GetComponent(192)?.MainAnimInstance?.Montage_SetPlayRate(void 0; this.MontagePlayRate) : e.GetAnimInstance()?.Montage_SetPlayRate(void 0; this.MontagePlayRate), !0
     }
     K2_NotifyEnd(e, t)
     {
-        var r = e.GetOwner();
-        return r instanceof TsBaseCharacter_1.default ? r.GetEntityNoBlueprint()?.GetComponent(192)?.MainAnimInstance?.Montage_SetPlayRate(void 0, 1) : e.GetAnimInstance()?.Montage_SetPlayRate(void 0, 1), !0
+        var s = e.GetOwner();
+        return s instanceof TsBaseCharacter_1.default ? s.GetEntityNoBlueprint()?.GetComponent(192)?.MainAnimInstance?.Montage_SetPlayRate(void 0, 1) : e.GetAnimInstance()?.Montage_SetPlayRate(void 0, 1), !0
     }
     GetNotifyName()
     {

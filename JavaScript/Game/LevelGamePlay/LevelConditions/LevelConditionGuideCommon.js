@@ -16,7 +16,7 @@ class LevelConditionOnNewViewCovered extends LevelGeneralBase_1.LevelConditionBa
     {
         var e = e.LimitParams.get("FocusView"),
             [i] = i;
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 74, "LevelConditionOnNewViewCovered", ["聚焦界面", e], ["新界面", i]), e !== i && !LevelConditionOnNewViewCovered.L9s.has(i)
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 75, "LevelConditionOnNewViewCovered", ["聚焦界面", e], ["新界面", i]), e !== i && !LevelConditionOnNewViewCovered.L9s.has(i)
     }
 }(exports.LevelConditionOnNewViewCovered = LevelConditionOnNewViewCovered).L9s = new Set(["GuideFocusView", "GuideTipsView", "GuideTutorialView", "GuideTutorialPopView", "GuideTutorialTipsView", "NetWorkMaskView"]);
 class LevelConditionCheckClientQuestNodeStatus extends LevelGeneralBase_1.LevelConditionBase
@@ -68,7 +68,7 @@ class LevelConditionCheckUiItemShow extends LevelGeneralBase_1.LevelConditionBas
     {
         var i = e.LimitParams.get("ViewName");
         n = e.LimitParams.get("MarkName");
-        return i && n ? !(!(i = UiManager_1.UiManager.GetViewByName(i)) || !i.IsShowOrShowing) && ((i = i.GetRootActor()?.GetComponentByClass(UE.UIGuideMarkComponent.StaticClass())) ? (i = i.Children.Get(n)) ? !!(i = i.GetUIItem()) && i.IsUIActiveInHierarchy() : (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelCondition", 74, "LevelConditionCheckUiItemShow: 没有找到对应的引导标记", ["MarkName", n]), !1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Guide", 74, "LevelConditionCheckUiItemShow: 没有挂载UIGuideMarkComponent组件"), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 74, "LevelConditionCheckUiItemShow: 配置错误，参数不能为空", ["inConditionInfo.Id", e.Id]), !1)
+        return i && n ? !(!(i = UiManager_1.UiManager.GetViewByName(i)) || !i.IsShowOrShowing) && ((i = i.GetRootActor()?.GetComponentByClass(UE.UIGuideMarkComponent.StaticClass())) ? (i = i.Children.Get(n)) ? !!(i = i.GetUIItem()) && i.IsUIActiveInHierarchy() : (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelCondition", 75, "LevelConditionCheckUiItemShow: 没有找到对应的引导标记", ["MarkName", n]), !1) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Guide", 75, "LevelConditionCheckUiItemShow: 没有挂载UIGuideMarkComponent组件"), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 75, "LevelConditionCheckUiItemShow: 配置错误，参数不能为空", ["inConditionInfo.Id", e.Id]), !1)
     }
 }
 exports.LevelConditionCheckUiItemShow = LevelConditionCheckUiItemShow;

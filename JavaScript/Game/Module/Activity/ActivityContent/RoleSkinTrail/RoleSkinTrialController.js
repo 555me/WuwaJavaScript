@@ -27,10 +27,10 @@ class RoleSkinTrialController extends ActivityControllerBase_1.ActivityControlle
         super(...arguments);
         this.nye = () =>
         {
-            if (RoleSkinTrialController.Nx0 && !ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance())
+            if (RoleSkinTrialController.MB0 && !ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance())
             {
                 var e = ModelManager_1.ModelManager.ActivityModel.GetActivitiesByType(Protocol_1.Aki.Protocol.uks.Proto_RoleSkinTrialActivity);
-                RoleSkinTrialController.Nx0 = !1;
+                RoleSkinTrialController.MB0 = !1;
                 for (const n of e)
                 {
                     var r = n;
@@ -44,7 +44,7 @@ class RoleSkinTrialController extends ActivityControllerBase_1.ActivityControlle
         };
         this.p7l = e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 23797); e = {
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 25661); e = {
                 ButtonTextId: "ConfirmBox_250_ButtonText_0",
                 DescriptionTextId: void 0,
                 IsTimeDownCloseView: !1,
@@ -76,11 +76,11 @@ class RoleSkinTrialController extends ActivityControllerBase_1.ActivityControlle
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(23797; this.p7l)
+        Net_1.Net.Register(25661; this.p7l)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(23797)
+        Net_1.Net.UnRegister(25661)
     }
     OnAddEvents()
     {
@@ -99,9 +99,9 @@ class RoleSkinTrialController extends ActivityControllerBase_1.ActivityControlle
     static RequestRoleSkinTrailInstanceReward(r, n)
     {
         var e = new Protocol_1.Aki.Protocol.bv_;
-        e.v7l = n, Net_1.Net.Call(16387, e; e =>
+        e.v7l = n, Net_1.Net.Call(25039, e; e =>
         {
-            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21634); e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(r)) && (e.FinishRewardById(n), Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 27, "[角色皮肤试用活动]试用副本奖励领取成功", ["id", n]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, r))
+            e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16377); e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(r)) && (e.FinishRewardById(n), Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 28, "[角色皮肤试用活动]试用副本奖励领取成功", ["id", n]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, r))
         })
     }
     static EnterRoleTrialDungeonDirectly(e, r, n)
@@ -110,12 +110,12 @@ class RoleSkinTrialController extends ActivityControllerBase_1.ActivityControlle
         t && (t.TrialState = !0; t = {
             w6n: r,
             v7l: n
-        }; RoleSkinTrialController.Nx0 = !0; ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.y7l = t, InstanceDungeonController_1.InstanceDungeonController.PrewarTeamFightRequest(e, [], 0, 0))
+        }; RoleSkinTrialController.MB0 = !0; ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.y7l = t, InstanceDungeonController_1.InstanceDungeonController.PrewarTeamFightRequest(e, [], 0, 0))
     }
     static RequestRoleSkinTrialUiEndPush()
     {
         var e = Protocol_1.Aki.Protocol.Wp_.create();
-        Net_1.Net.Send(23705, e)
+        Net_1.Net.Send(28005, e)
     }
-}(exports.RoleSkinTrialController = RoleSkinTrialController).Nx0 = !1;
+}(exports.RoleSkinTrialController = RoleSkinTrialController).MB0 = !1;
 //# sourceMappingURL=RoleSkinTrialController.js.map

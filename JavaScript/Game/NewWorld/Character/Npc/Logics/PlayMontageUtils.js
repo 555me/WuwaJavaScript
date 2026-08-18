@@ -31,36 +31,36 @@ class PlayMontageUtils
     static LoadAndPlayMontageById(t, i, e; s = void 0; a = void 0; o = void 0)
     {
         let n = void 0;
-        return (n = i.IsAbp ? ModelManager_1.ModelManager.PlotModel.GetAbpMontageConfig(i.MontageId) : ModelManager_1.ModelManager.PlotModel.GetMontageConfig(i.MontageId)) ? this.LoadAndPlayMontage(t, n.ActionMontage, e, s, a, o) : (Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 42, "[NpcMontage] 当前MontageId无效,找不到相关蒙太奇配置,请检查注册蒙太奇csv表格", ["EntityId", t.Actor.EntityId], ["MontageId", i.MontageId], ["IsABP", i.IsAbp]), -1)
+        return (n = i.IsAbp ? ModelManager_1.ModelManager.PlotModel.GetAbpMontageConfig(i.MontageId) : ModelManager_1.ModelManager.PlotModel.GetMontageConfig(i.MontageId)) ? this.LoadAndPlayMontage(t, n.ActionMontage, e, s, a, o) : (Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 43, "[NpcMontage] 当前MontageId无效,找不到相关蒙太奇配置,请检查注册蒙太奇csv表格", ["EntityId", t.Actor.EntityId], ["MontageId", i.MontageId], ["IsABP", i.IsAbp]), -1)
     }
     static LoadAndPlayMontageByOverlapId(t, i, e; s = void 0; a = void 0; o = void 0)
     {
         var n = ModelManager_1.ModelManager.PlotModel.GetOverlayAbpMontageConfig(i);
-        return n ? (n = this.LoadAndPlayMontage(t, n.ActionMontage, e, s, a, o), t instanceof CharacterAnimationComponent_1.CharacterAnimationComponent && !t.EnableLowerBlend && (t.EnableLowerBlend = !0; this.o3d.add(n)), n) : (Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 42, "[NpcMontage] 当前MontageId无效,找不到相关蒙太奇配置,请检查叠加蒙太奇csv表格", ["EntityId", t.Entity.Id], ["MontageId", i]), -1)
+        return n ? (n = this.LoadAndPlayMontage(t, n.ActionMontage, e, s, a, o), t instanceof CharacterAnimationComponent_1.CharacterAnimationComponent && !t.EnableLowerBlend && (t.EnableLowerBlend = !0; this.o3d.add(n)), n) : (Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 43, "[NpcMontage] 当前MontageId无效,找不到相关蒙太奇配置,请检查叠加蒙太奇csv表格", ["EntityId", t.Entity.Id], ["MontageId", i]), -1)
     }
     static LoadAndPlayMontage(e, t, i; s = void 0; a = void 0; o = void 0)
     {
-        this.Fud.has(e.Entity.Id) && (n = this.Fud.get(e.Entity.Id); this.ClearAndStopMontage(n), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("NPC", 42, "[NpcMontage] 当前正在播放该蒙太奇动画,停止当前动画", ["EntityId", e.Actor.EntityId], ["PlayMontageUid", n]);
+        this.Fud.has(e.Entity.Id) && (n = this.Fud.get(e.Entity.Id); this.ClearAndStopMontage(n), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("NPC", 43, "[NpcMontage] 当前正在播放该蒙太奇动画,停止当前动画", ["EntityId", e.Actor.EntityId], ["PlayMontageUid", n]);
         var n = this.qud();
         const h = new PlayingMontageInfo(e, n, t, i, s, a, o);
         return this.G2r.set(n, h);
         this.Fud.set(e.Entity.Id, n), ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.AnimMontage, (t, i) =>
         {
-            t?.IsValid() && h.CheckPlayCondition() && (t = (h.BodyMontage = t).SequenceLength * SECOND_TO_MILLISECOND; 0 === h.MontageConfig.PlayMontageTime ? h.MontageConfig.CalculatePlayTime(t) : h.MontageConfig.OncePlayTime = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 42, "[NpcMontage] 开始播放蒙太奇动画", ["Uid", h.Uid], ["EntityId", e.Actor.EntityId], ["无限循环", h.MontageConfig.IsInfiniteLoop], ["剩余时间", h.MontageConfig.PlayMontageTime], ["MontagePath", h.MontagePath]), h.PlayMontageLoop(this.O2r))
+            t?.IsValid() && h.CheckPlayCondition() && (t = (h.BodyMontage = t).SequenceLength * SECOND_TO_MILLISECOND; 0 === h.MontageConfig.PlayMontageTime ? h.MontageConfig.CalculatePlayTime(t) : h.MontageConfig.OncePlayTime = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 43, "[NpcMontage] 开始播放蒙太奇动画", ["Uid", h.Uid], ["EntityId", e.Actor.EntityId], ["无限循环", h.MontageConfig.IsInfiniteLoop], ["剩余时间", h.MontageConfig.PlayMontageTime], ["MontagePath", h.MontagePath]), h.PlayMontageLoop(this.O2r))
         }) !== ResourceSystem_1.ResourceSystem.InvalidId ? n : -1
     }
     static ClearAndStopMontage(t, i; e = 0)
     {
-        this.G2r.has(t) && (t = this.G2r.get(t)) && (t.BodyMontage?.IsValid() && this.ForceStop(i, e, t.BodyMontage), Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 42, "[NpcMontage] 直接混出结束蒙太奇", ["Uid", t.Uid], ["EntityId", t.EntityId], ["MontagePath", t.MontagePath]); this.Nud(t))
+        this.G2r.has(t) && (t = this.G2r.get(t)) && (t.BodyMontage?.IsValid() && this.ForceStop(i, e, t.BodyMontage), Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 43, "[NpcMontage] 直接混出结束蒙太奇", ["Uid", t.Uid], ["EntityId", t.EntityId], ["MontagePath", t.MontagePath]); this.Nud(t))
     }
     static ClearAndEndMontage(t; i = !0, e)
     {
         var s;
-        this.G2r.has(t) && (t = this.G2r.get(t)) && ((s = t.AnimComp) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 42, "[NpcMontage] 结束蒙太奇", ["Uid", t.Uid], ["EntityId", s.Actor.EntityId], ["MontagePath", t.MontagePath]); this.O2r(s, t, i, e)) : this.Nud(t))
+        this.G2r.has(t) && (t = this.G2r.get(t)) && ((s = t.AnimComp) ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("NPC", 43, "[NpcMontage] 结束蒙太奇", ["Uid", t.Uid], ["EntityId", s.Actor.EntityId], ["MontagePath", t.MontagePath]); this.O2r(s, t, i, e)) : this.Nud(t))
     }
     static Nud(t)
     {
-        t && (t.OnClearInfo(); this.Fud.delete(t.EntityId); this.G2r.delete(t.Uid); this.o3d.has(t.Uid) && (t.AnimComp && (t.AnimComp.EnableLowerBlend = !1); this.o3d.delete(t.Uid)), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("NPC", 42, "[NpcMontage] 结束蒙太奇 RemoveMontageInfo", ["Uid", t.Uid])
+        t && (t.OnClearInfo(); this.Fud.delete(t.EntityId); this.G2r.delete(t.Uid); this.o3d.has(t.Uid) && (t.AnimComp && (t.AnimComp.EnableLowerBlend = !1); this.o3d.delete(t.Uid)), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("NPC", 43, "[NpcMontage] 结束蒙太奇 RemoveMontageInfo", ["Uid", t.Uid])
     }
     static IsMontagePlaying(t)
     {

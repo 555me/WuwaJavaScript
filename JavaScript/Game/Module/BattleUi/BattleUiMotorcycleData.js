@@ -29,9 +29,9 @@ class BattleUiMotorcycleData
         this.Vef = !0;
         this.AXe = !1;
         this.O7g = !1;
-        this.fQ0 = !1;
+        this.oX0 = !1;
         this.IsPressJoyStick = !1;
-        this.OEv = void 0;
+        this.Jxv = void 0;
         this.MotorcycleEntityId = 0;
         this.NYg = 0;
         this.MotorcycleEntityHandle = void 0;
@@ -122,21 +122,21 @@ this.IsDriving]); this.Hef(!this.IsDriving), ModelManager_1.ModelManager.SkillBu
     }
     EnterVehicle(t)
     {
-        t.PassengerEntity?.Id === this.OEv?.Id && this.FEv()
+        t.PassengerEntity?.Id === this.Jxv?.Id && this.Zxv()
     }
     LeaveVehicle(t)
     {
-        this.IsDriving && this.FEv()
+        this.IsDriving && this.Zxv()
     }
     OnChangeRole(t, i)
     {
-        this.OEv = t;
-        this.FEv()
+        this.Jxv = t;
+        this.Zxv()
     }
-    FEv()
+    Zxv()
     {
         var t;
-        !this.OEv?.Valid || !(t = this.OEv.Entity.GetComponent(247)) || "Motorcycle" !== t.VehicleType || 0 === (t = t.VehicleEntity?.Id ?? 0) ? this.E6l() : this.M6l(t)
+        !this.Jxv?.Valid || !(t = this.Jxv.Entity.GetComponent(247)) || "Motorcycle" !== t.VehicleType || 0 === (t = t.VehicleEntity?.Id ?? 0) ? this.E6l() : this.M6l(t)
     }
     M6l(t)
     {
@@ -217,11 +217,11 @@ this.IsDriving]); this.Hef(!this.IsDriving), ModelManager_1.ModelManager.SkillBu
     }
     SetIsRoundJoystickButtonLayout(t)
     {
-        this.fQ0 !== t && (this.fQ0 = t, ModelManager_1.ModelManager.SkillButtonUiModel.RefreshMotorPadSkillButtonIndexOnJoystickChange(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMotorcycleRoundJoystickChanged; this.O7g))
+        this.oX0 !== t && (this.oX0 = t, ModelManager_1.ModelManager.SkillButtonUiModel.RefreshMotorPadSkillButtonIndexOnJoystickChange(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnMotorcycleRoundJoystickChanged; this.O7g))
     }
     GetIsRoundJoystickButtonLayout()
     {
-        return this.fQ0
+        return this.oX0
     }
     get AutoAcceleratorSettingEnable()
     {

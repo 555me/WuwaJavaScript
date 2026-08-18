@@ -105,7 +105,7 @@ class SubLevelModel extends ModelBase_1.ModelBase
         let i = !1;
         var a;
         u = l.LoadState;
-        return t ? 1 === l.LoadState ? l.UnLoadPromise.SetResult(!0) : 2 === l.LoadState ? (r = GlobalData_1.GlobalData.GameInstance.场景加载通知器.UnloadStreamLevel(o, !0); l.UnLoadLinkId = r; this.AddUnloadSubLevel(e, l)) : (l.LoadPromise.SetResult(!1), l.UnLoadPromise.SetResult(!0)) : 1 === l.LoadState ? ((a = this.GetUnloadSubLevel(e)) && (a.UnLoadPromise?.SetResult(!0); i = !0); this.AddUnloadSubLevel(e, l)) : 2 === l.LoadState ? (r = GlobalData_1.GlobalData.GameInstance.场景加载通知器.UnloadStreamLevel(o, !0); l.UnLoadLinkId = r; this.AddUnloadSubLevel(e, l)) : (l.LoadPromise.SetResult(!1), l.UnLoadPromise.SetResult(!0));
+        return t ? 1 !== l.LoadState && 2 === l.LoadState ? (r = GlobalData_1.GlobalData.GameInstance.场景加载通知器.UnloadStreamLevel(o, !0); l.UnLoadLinkId = r; this.AddUnloadSubLevel(e, l)) : (l.LoadPromise.SetResult(!1), l.UnLoadPromise.SetResult(!0)) : 1 === l.LoadState ? ((a = this.GetUnloadSubLevel(e)) && (a.UnLoadPromise?.SetResult(!0); i = !0); this.AddUnloadSubLevel(e, l)) : 2 === l.LoadState ? (r = GlobalData_1.GlobalData.GameInstance.场景加载通知器.UnloadStreamLevel(o, !0); l.UnLoadLinkId = r; this.AddUnloadSubLevel(e, l)) : (l.LoadPromise.SetResult(!1), l.UnLoadPromise.SetResult(!0));
         l.LoadState = 3, l.Dispose(), Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "切换子关卡:卸载子关卡。", ["Path", e], ["LinkId", r], ["需要释放数量(前)", s], ["需要释放数量(后)";
 this.MW_.size], ["loadType", u], ["foreceRemove", t], ["isInUnloadLevel", i]), l.UnLoadPromise.Promise
     }

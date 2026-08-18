@@ -10,7 +10,8 @@ ControllerHolder_1 = require("../Manager/ControllerHolder");
 ModelManager_1 = require("../Manager/ModelManager");
 CharacterUtils_1 = require("../NewWorld/Character/CharacterUtils");
 TsBaseVehicle_1 = require("../NewWorld/Vehicle/TsBaseVehicle");
-class TsAnimNotifyStateCameraShake extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateCameraShake extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -22,14 +23,15 @@ class TsAnimNotifyStateCameraShake extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
+        super.Constructor();
         this.CameraShakeInstanceIdMap = new Map;
         this.PlayingForceFeedback = new Set
     }
     K2_NotifyBegin(e, r, t)
     {
         var a;
-        o = e.GetOwner();
-        return (o instanceof TsBaseCharacter_1.default || o instanceof TsBaseVehicle_1.default) && !!(a = ModelManager_1.ModelManager.CreatureModel.GetEntityById(o.EntityId))?.Valid && !(!CharacterUtils_1.CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(a) || !CameraUtility_1.CameraUtility.CheckCameraShakeCondition(a) || 0 !== ControllerHolder_1.ControllerHolder.CameraController.MainModel.CameraMode || !ControllerHolder_1.ControllerHolder.CameraController.GetMainPlayerCameraManager()?.IsValid() || ((o.GetEntityNoBlueprint()?.GetComponent(222))?.HasAnyTagContainer(this.ExcludeTag) ? (this.PlayingForceFeedback.add(e), ControllerHolder_1.ControllerHolder.CameraController.PlayForceFeedbackFromCameraShake(this.震动配置)) : ((a = this.CameraShakeInstanceIdMap.get(e)) && ControllerHolder_1.ControllerHolder.CameraController.StopCameraShake(a, !0); this.CameraShakeInstanceIdMap.set(e, ControllerHolder_1.ControllerHolder.CameraController.PlayCameraShake(this.震动配置, ControllerHolder_1.ControllerHolder.CameraController.MainModel.ShakeModify, 0, void 0, !0, !0))), 0))
+        i = e.GetOwner();
+        return (i instanceof TsBaseCharacter_1.default || i instanceof TsBaseVehicle_1.default) && !!(a = ModelManager_1.ModelManager.CreatureModel.GetEntityById(i.EntityId))?.Valid && !(!CharacterUtils_1.CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(a) || !CameraUtility_1.CameraUtility.CheckCameraShakeCondition(a) || 0 !== ControllerHolder_1.ControllerHolder.CameraController.MainModel.CameraMode || !ControllerHolder_1.ControllerHolder.CameraController.GetMainPlayerCameraManager()?.IsValid() || ((i.GetEntityNoBlueprint()?.GetComponent(222))?.HasAnyTagContainer(this.ExcludeTag) ? (this.PlayingForceFeedback.add(e), ControllerHolder_1.ControllerHolder.CameraController.PlayForceFeedbackFromCameraShake(this.震动配置)) : ((a = this.CameraShakeInstanceIdMap.get(e)) && ControllerHolder_1.ControllerHolder.CameraController.StopCameraShake(a, !0); this.CameraShakeInstanceIdMap.set(e, ControllerHolder_1.ControllerHolder.CameraController.PlayCameraShake(this.震动配置, ControllerHolder_1.ControllerHolder.CameraController.MainModel.ShakeModify, 0, void 0, !0, !0))), 0))
     }
     K2_NotifyEnd(e, r)
     {

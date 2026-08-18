@@ -55,11 +55,11 @@ class DangoAbyssController extends UiControllerBase_1.UiControllerBase
     }
     static OnRegisterNetEvent()
     {
-        Net_1.Net.Register(20171; this.Vvc), Net_1.Net.Register(28944; this.jvc), Net_1.Net.Register(18137; this.Hvc), Net_1.Net.Register(23836; this.$vc), Net_1.Net.Register(15927; this.Wvc), Net_1.Net.Register(19427; this.gvc)
+        Net_1.Net.Register(22769; this.Vvc), Net_1.Net.Register(15707; this.jvc), Net_1.Net.Register(17164; this.Hvc), Net_1.Net.Register(27866; this.$vc), Net_1.Net.Register(24309; this.Wvc), Net_1.Net.Register(26165; this.gvc)
     }
     static OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(20171), Net_1.Net.UnRegister(28944), Net_1.Net.UnRegister(18137), Net_1.Net.UnRegister(23836), Net_1.Net.UnRegister(15927), Net_1.Net.UnRegister(19427)
+        Net_1.Net.UnRegister(22769), Net_1.Net.UnRegister(15707), Net_1.Net.UnRegister(17164), Net_1.Net.UnRegister(27866), Net_1.Net.UnRegister(24309), Net_1.Net.UnRegister(26165)
     }
     static OpenAbyssSelectViewByActivityId(e)
     {
@@ -77,7 +77,7 @@ class DangoAbyssController extends UiControllerBase_1.UiControllerBase
     }
     static OpenGetDangoView(e)
     {
-        if (ModelManager_1.ModelManager.GameModeModel.Loading) Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 27, "当前处于loading状态，不打开团子解锁界面");
+        if (ModelManager_1.ModelManager.GameModeModel.Loading) Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 28, "当前处于loading状态，不打开团子解锁界面");
         else
         {
             const o = new Array;
@@ -191,7 +191,7 @@ class DangoAbyssController extends UiControllerBase_1.UiControllerBase
                     } return !0
             }), await PreloadControllerNew_1.PreloadControllerNew.PreLoadLevelEntityByPbDataIds(Array.from(r))
         }
-        return ModelManager_1.ModelManager.GameModeModel.PreloadDangoAbyssMonsterProfiler.Stop(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 80, "[PreloadAbyssRoomMonsterEntities]", ["CurrentRoomId", e], ["Profile Info:", ModelManager_1.ModelManager.GameModeModel.PreloadDangoAbyssMonsterProfiler.ToString()]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAbyssRoomPreloadFinished), !0
+        return ModelManager_1.ModelManager.GameModeModel.PreloadDangoAbyssMonsterProfiler.Stop(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 81, "[PreloadAbyssRoomMonsterEntities]", ["CurrentRoomId", e], ["Profile Info:", ModelManager_1.ModelManager.GameModeModel.PreloadDangoAbyssMonsterProfiler.ToString()]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAbyssRoomPreloadFinished), !0
     }
     static async Rj1()
     {
@@ -220,7 +220,7 @@ class DangoAbyssController extends UiControllerBase_1.UiControllerBase
                 const a = new CustomPromise_1.CustomPromise;
                 ControllerHolder_1.ControllerHolder.SubLevelController.ChangeSubLevel(n, t, 0, e, o; e =>
                 {
-                    e ? a.SetResult(!0) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 27, "团子深渊子关卡加载失败", ["unloads", n], ["newLoads", t])
+                    e ? a.SetResult(!0) : Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 28, "团子深渊子关卡加载失败", ["unloads", n], ["newLoads", t])
                 }), await a.Promise
             }
             return await this.Qvc(r.Vy_), await this.PreloadRoomMonsterEntities(), await LevelLoadingController_1.LevelLoadingController.WaitCloseLoading(17, "DangoAbyssController_HandleSubLevelNotify", 1), !0
@@ -230,8 +230,8 @@ class DangoAbyssController extends UiControllerBase_1.UiControllerBase
     static async Qvc(e)
     {
         var n = Protocol_1.Aki.Protocol.v0c.create();
-        e = (n.Vy_ = e, await Net_1.Net.CallAsync(18540, n));
-        e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 27, "团子深渊进入下个房间失败")
+        e = (n.Vy_ = e, await Net_1.Net.CallAsync(20474, n));
+        e && e.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || Log_1.Log.CheckError() && Log_1.Log.Error("Activity", 28, "团子深渊进入下个房间失败")
     }
     static UWa(n)
     {
@@ -286,28 +286,28 @@ class DangoAbyssController extends UiControllerBase_1.UiControllerBase
     static AbyssLikePlayer(e)
     {
         var n = new Protocol_1.Aki.Protocol.f0c;
-        n.W5n = e, Net_1.Net.Call(26815, n; e =>
+        n.W5n = e, Net_1.Net.Call(20914, n; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27969)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 28766)
         })
     }
     static async RequestAbyssRankList(e)
     {
         var n = new Protocol_1.Aki.Protocol.A0c;
-        e = (n.s5n = e, await Net_1.Net.CallAsync(23298, n));
-        e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrAbyssRankListCd && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21894), ModelManager_1.ModelManager.DangoAbyssModel.OnAbyssChallegenRankUpdate(e))
+        e = (n.s5n = e, await Net_1.Net.CallAsync(29247, n));
+        e.Q4n !== Protocol_1.Aki.Protocol.Q4n.Proto_ErrAbyssRankListCd && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 27060), ModelManager_1.ModelManager.DangoAbyssModel.OnAbyssChallegenRankUpdate(e))
     }
     static async RequestAbyssSelfRank(e)
     {
         var n = new Protocol_1.Aki.Protocol.B0c;
-        e = (n.s5n = e, await Net_1.Net.CallAsync(22615, n));
+        e = (n.s5n = e, await Net_1.Net.CallAsync(27982, n));
         ModelManager_1.ModelManager.DangoAbyssModel.OnAbyssChallengeSelfRankUpdate(e)
     }
     static async RequestSetAbyssShowName(e, n)
     {
         var t = new Protocol_1.Aki.Protocol.x0c;
-        t = (t.e8n = e; t.lnc = n, await Net_1.Net.CallAsync(19672, t));
-        return !!t && (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 22919), !1) : (ModelManager_1.ModelManager.DangoAbyssModel.OnAnonymousNameStateChange(e, n), !0))
+        t = (t.e8n = e; t.lnc = n, await Net_1.Net.CallAsync(27999, t));
+        return !!t && (t.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(t.Q4n, 15149), !1) : (ModelManager_1.ModelManager.DangoAbyssModel.OnAnonymousNameStateChange(e, n), !0))
     }
     static StartAbyssChallenge(e)
     {
@@ -317,7 +317,7 @@ class DangoAbyssController extends UiControllerBase_1.UiControllerBase
     }
     static vF1()
     {
-        this.yF1 && ModelManager_1.ModelManager.DangoAbyssModel.CheckInDangoAbyssInstance() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 27, "显示缓存的结算数据"); this.Hvc(this.yF1));
+        this.yF1 && ModelManager_1.ModelManager.DangoAbyssModel.CheckInDangoAbyssInstance() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 28, "显示缓存的结算数据"); this.Hvc(this.yF1));
         this.yF1 = void 0
     }
     static nwc()
@@ -356,17 +356,17 @@ class DangoAbyssController extends UiControllerBase_1.UiControllerBase
     static RequestQuitChallenge()
     {
         var e = new Protocol_1.Aki.Protocol.u0c;
-        Net_1.Net.Call(23216, e; e =>
+        Net_1.Net.Call(17695, e; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16708)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 26832)
         })
     }
     static RequestChallengeUnlock(e)
     {
         var n = new Protocol_1.Aki.Protocol._0c;
-        n.e8n = e, Net_1.Net.Call(23246, n; e =>
+        n.e8n = e, Net_1.Net.Call(17441, n; e =>
         {
-            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19123)
+            e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 19789)
         })
     }
 }
@@ -387,7 +387,7 @@ DangoAbyssController.jvc = e =>
 };
 DangoAbyssController.Hvc = n =>
 {
-    if (ModelManager_1.ModelManager.GameModeModel.Loading) _a.yF1 = n, Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 27, "当前处于loading状态，缓存结算数据");
+    if (ModelManager_1.ModelManager.GameModeModel.Loading) _a.yF1 = n, Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 28, "当前处于loading状态，缓存结算数据");
     else
     {
         var e = ModelManager_1.ModelManager.GameModeModel.IsMulti;
@@ -504,7 +504,7 @@ DangoAbyssController.X2c = n =>
 };
 DangoAbyssController.sZs = e =>
 {
-    Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 27, "当队伍选人变化时", ["Reason", e]);
+    Log_1.Log.CheckDebug() && Log_1.Log.Debug("TowerDefense", 28, "当队伍选人变化时", ["Reason", e]);
     e = ModelManager_1.ModelManager.EditBattleTeamModel.GetCurrentDungeonConfig;
     e && 33 === e.InstSubType && ModelManager_1.ModelManager.DangoAbyssModel.CheckIsInMatch() && _a.nwc()
 };
@@ -512,6 +512,6 @@ DangoAbyssController.gvc = e =>
 {
     var n = _a.pUc();
     n = ModelManager_1.ModelManager.ActivityModel.GetActivityById(n);
-    n ? (n.OnUpdateUnlockChallengeIdList(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAbyssUnlockChallengeStateUpdate)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 27, "当前深渊团子没有开启")
+    n ? (n.OnUpdateUnlockChallengeIdList(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAbyssUnlockChallengeStateUpdate)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 28, "当前深渊团子没有开启")
 };
 //# sourceMappingURL=DangoAbyssController.js.map

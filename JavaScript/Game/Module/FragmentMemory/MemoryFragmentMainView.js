@@ -81,7 +81,7 @@ class MemoryFragmentMainView extends UiTickViewBase_1.UiTickViewBase
             }); 0 === this.DNn && (this.DNn = ModelManager_1.ModelManager.MapModel.CreateMapMark(t)); r = {
                 MarkId: this.DNn,
                 MarkType: 7
-            }, WorldMapController_1.WorldMapController.OpenView(2, !1, r); ModelManager_1.ModelManager.FragmentMemoryModel.CurrentTrackMapMarkId = this.DNn; ModelManager_1.ModelManager.FragmentMemoryModel.CurrentTrackFragmentId = this.kwn().GetId()) : Log_1.Log.CheckInfo() && Log_1.Log.Info("FragmentMemory", 27, "没有找到实体")
+            }, WorldMapController_1.WorldMapController.OpenView(2, !1, r); ModelManager_1.ModelManager.FragmentMemoryModel.CurrentTrackMapMarkId = this.DNn; ModelManager_1.ModelManager.FragmentMemoryModel.CurrentTrackFragmentId = this.kwn().GetId()) : Log_1.Log.CheckInfo() && Log_1.Log.Info("FragmentMemory", 28, "没有找到实体")
         };
         this.YGn = () =>
         {
@@ -128,7 +128,8 @@ class MemoryFragmentMainView extends UiTickViewBase_1.UiTickViewBase
                 HandBookPhotoData: void 0,
                 GachaData: void 0,
                 FragmentMemory: this.kwn(),
-                RoleSkinData: void 0
+                RoleSkinData: void 0,
+                ShareId: 1
             })
         };
         this.Vwn = () =>

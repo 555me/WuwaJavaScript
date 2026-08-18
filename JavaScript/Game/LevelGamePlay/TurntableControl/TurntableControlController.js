@@ -107,7 +107,7 @@ class TurntableControlController extends UiControllerBase_1.UiControllerBase
 }
 exports.TurntableControlController = TurntableControlController, (_a = TurntableControlController).Eqn = () =>
 {
-    Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 39, "[TurntableControlView] 激活UI相机Seq失败，关闭UI"), UiManager_1.UiManager.IsViewOpen("TurntableControlView") && UiManager_1.UiManager.CloseView("TurntableControlView")
+    Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 40, "[TurntableControlView] 激活UI相机Seq失败，关闭UI"), UiManager_1.UiManager.IsViewOpen("TurntableControlView") && UiManager_1.UiManager.CloseView("TurntableControlView")
 };
 TurntableControlController.Fwe = (e, t) =>
 {

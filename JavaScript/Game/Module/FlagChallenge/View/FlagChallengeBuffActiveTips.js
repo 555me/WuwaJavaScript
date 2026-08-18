@@ -28,7 +28,7 @@ class FlagChallengeBuffActiveTips extends UiTickViewBase_1.UiTickViewBase
     {
         var t = this.OpenParam.ActivityId;
         t = (this.Pe = ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(t); this.ShowBuffList = this.Pe.GetBuffActiveTipsList(); this.GetItem(3)?.SetUIActive(!0); this.GetItem(5)?.SetUIActive(!0); this.GetItem(4)?.SetUIActive(!1); this.ShowBuffList.shift());
-        t ? this.UpdateData(t) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 97, "Buff激活显示结束"); this.CloseMe())
+        t ? this.UpdateData(t) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 98, "Buff激活显示结束"); this.CloseMe())
     }
     OnBeforeDestroy()
     {
@@ -37,8 +37,8 @@ class FlagChallengeBuffActiveTips extends UiTickViewBase_1.UiTickViewBase
     UpdateData(t)
     {
         this.CurShowInfo = t;
-        this.CurShowInfo ? (this.TipCountDown = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetBuffShowTime(), (t = this.Pe.GetBuffData(this.CurShowInfo.BuffId)) ? (this.GetText(1).ShowTextNew(t.Config.BuffName); this.GetText(2).ShowTextNew(t.Config.BuffDesc); this.UpdateState()) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 97, "找不到Buff数据", ["buffId";
-this.CurShowInfo.BuffId])) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 97, "Buff激活显示结束"); this.CloseMe())
+        this.CurShowInfo ? (this.TipCountDown = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetBuffShowTime(), (t = this.Pe.GetBuffData(this.CurShowInfo.BuffId)) ? (this.GetText(1).ShowTextNew(t.Config.BuffName); this.GetText(2).ShowTextNew(t.Config.BuffDesc); this.UpdateState()) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 98, "找不到Buff数据", ["buffId";
+this.CurShowInfo.BuffId])) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 98, "Buff激活显示结束"); this.CloseMe())
     }
     UpdateState()
     {
@@ -114,13 +114,13 @@ this.CurShowInfo.BuffId])) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagCha
     }
     fiu()
     {
-        0 < this.ShowBuffList.length ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 97, "刷新下个Buff数据"); this.s9_()) : this.CloseMe()
+        0 < this.ShowBuffList.length ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 98, "刷新下个Buff数据"); this.s9_()) : this.CloseMe()
     }
     async s9_()
     {
         await this.PlaySequenceAsync("Close");
         var t = this.ShowBuffList.shift();
-        t ? (this.PlaySequence("Start"); this.UpdateData(t)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 97, "Buff激活显示结束"); this.CloseMe())
+        t ? (this.PlaySequence("Start"); this.UpdateData(t)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("FlagChallenge", 98, "Buff激活显示结束"); this.CloseMe())
     }
 }
 exports.FlagChallengeBuffActiveTips = FlagChallengeBuffActiveTips;

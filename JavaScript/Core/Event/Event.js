@@ -249,23 +249,23 @@ this.rK[t]]), !1)
     }
     DCu(t, e, i, n)
     {
-        if (void 0 === this.rK[t]) return Log_1.Log.CheckError() && Log_1.Log.Error("Event", 18, "事件名不存在，请检查事件名是否正确", ["name", t]), !1;
+        if (void 0 === this.rK[t]) return Log_1.Log.CheckError() && Log_1.Log.Error("Event", 19, "事件名不存在，请检查事件名是否正确", ["name", t]), !1;
         e = this.UCu(t, e);
         let r = this.LCu.get(t);
         if (r || (r = new EventConditionListener_1.ConditionListener; this.LCu.set(t, r)), !this.IsEmitting(t)) return this.PCu(t, r, e, i, n);
         if (r.Has(n, e))
         {
             const s = r.RemoveFromPendingMoveHandles(n, e);
-            return s || Log_1.Log.CheckError() && Log_1.Log.Error("Event", 18, "条件事件已存在，请检查同一个事件名同一个处理函数的注册逻辑", ["name";
+            return s || Log_1.Log.CheckError() && Log_1.Log.Error("Event", 19, "条件事件已存在，请检查同一个事件名同一个处理函数的注册逻辑", ["name";
 this.rK[t]]), s
         }
         const s = r.AddToPendingAddHandles(n, e, i);
-        return s || Log_1.Log.CheckError() && Log_1.Log.Error("Event", 18, "条件事件重复注册在待修改列表，请检查同一个事件名同一个处理函数的注册逻辑", ["name";
+        return s || Log_1.Log.CheckError() && Log_1.Log.Error("Event", 19, "条件事件重复注册在待修改列表，请检查同一个事件名同一个处理函数的注册逻辑", ["name";
 this.rK[t]]), s
     }
     PCu(t, e, i, n, r)
     {
-        return e.Has(r, i) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 18, "事件重复注册，请检查同一个事件名同一个处理函数的注册逻辑", ["name";
+        return e.Has(r, i) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 19, "事件重复注册，请检查同一个事件名同一个处理函数的注册逻辑", ["name";
 this.rK[t]]), !1) : (e.Add(r, i, n), !0)
     }
     RemoveWithCondition(t, e, i)
@@ -281,7 +281,7 @@ this.rK[t]]), !1) : (e.Add(r, i, n), !0)
         if (!n.Has(i, e))
         {
             const r = n.RemoveFromPendingAddHandles(i, e);
-            return r || Log_1.Log.CheckError() && Log_1.Log.Error("Event", 18, "事件不存在，请检查同一个事件名同一个处理函数的移除逻辑", ["name";
+            return r || Log_1.Log.CheckError() && Log_1.Log.Error("Event", 19, "事件不存在，请检查同一个事件名同一个处理函数的移除逻辑", ["name";
 this.rK[t]]), r
         }
         const r = n.AddToPendingRemoveHandles(i, e);
@@ -291,8 +291,8 @@ this.rK[t]]), r
     ACu(t, e, i)
     {
         var n = this.LCu.get(t);
-        return n ? ((e = n.Remove(e, i)) || Log_1.Log.CheckError() && Log_1.Log.Error("Event", 18, "事件条件不存在，请检查同一个事件名同一个处理函数的移除逻辑", ["name";
-this.rK[t]]); n.GetHandleListenCount(i), e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 18, "事件不存在，请检查同一个事件名同一个处理函数的移除逻辑", ["name";
+        return n ? ((e = n.Remove(e, i)) || Log_1.Log.CheckError() && Log_1.Log.Error("Event", 19, "事件条件不存在，请检查同一个事件名同一个处理函数的移除逻辑", ["name";
+this.rK[t]]); n.GetHandleListenCount(i), e) : (Log_1.Log.CheckError() && Log_1.Log.Error("Event", 19, "事件不存在，请检查同一个事件名同一个处理函数的移除逻辑", ["name";
 this.rK[t]]), !1)
     }
 }(exports.Event = Event).lK = new WeakMap;

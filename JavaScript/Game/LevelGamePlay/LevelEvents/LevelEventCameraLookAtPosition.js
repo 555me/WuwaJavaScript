@@ -26,7 +26,7 @@ class LevelEventCameraLookAtPosition extends LevelGeneralBase_1.LevelEventBase
     }
     ExecuteNew(o, e)
     {
-        this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraLookAt] LevelEventCameraLookAtPosition Start");
+        this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraLookAt] LevelEventCameraLookAtPosition Start");
         const t = o;
         if (t)
         {
@@ -49,19 +49,19 @@ class LevelEventCameraLookAtPosition extends LevelGeneralBase_1.LevelEventBase
                 r = t.PosEntityId ?? void 0;
                 if (void 0 !== r)
                 {
-                    if (!this.dA1(r; this.LLe)) return Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[CameraLookAt] LevelEventCameraLookAtPosition overridePositionEntityId failed"), void this.FinishExecute(!1)
+                    if (!this.dA1(r; this.LLe)) return Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "[CameraLookAt] LevelEventCameraLookAtPosition overridePositionEntityId failed"), void this.FinishExecute(!1)
                 }
                 else this.LLe.Set(o, a, i);
                 m = t.CameraPosEntityId ?? void 0;
                 let e = void 0;
                 if (void 0 !== m)
                 {
-                    if (e = this.dae, !this.dA1(m, e)) return Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "[CameraLookAt] LevelEventCameraLookAtPosition overrideEndPositionEntityId failed"), void this.FinishExecute(!1)
+                    if (e = this.dae, !this.dA1(m, e)) return Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 58, "[CameraLookAt] LevelEventCameraLookAtPosition overrideEndPositionEntityId failed"), void this.FinishExecute(!1)
                 }
                 else t.CameraPos ? (e = this.dae).Set(t.CameraPos.X, t.CameraPos.Y, t.CameraPos.Z) : e = void 0;
-                if (t.BanInput && (this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraLookAt] LevelEventCameraLookAtPosition BanInput"); ModelManager_1.ModelManager.GeneralLogicTreeModel.DisableInput = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput; this.pLe), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag()), t.HideUi && (this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraLookAt] LevelEventCameraLookAtPosition HideUi"), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(1)), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.ExitSequenceDialogue(), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.ApplyCameraGuide(this.LLe, n, s, l, t.LockCamera ?? !1, e, t.Fov, t.CancelBuffer ?? !1, t.IsLockCameraPos ?? !1, t.ArmLength ?? 0, t.DisableCameraOffSet ?? !1); this.IsAsync) t.BanInput && (ModelManager_1.ModelManager.GeneralLogicTreeModel.DisableInput = !1, ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag()), t.HideUi && ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(1);
+                if (t.BanInput && (this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraLookAt] LevelEventCameraLookAtPosition BanInput"); ModelManager_1.ModelManager.GeneralLogicTreeModel.DisableInput = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ForceReleaseInput; this.pLe), ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag()), t.HideUi && (this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraLookAt] LevelEventCameraLookAtPosition HideUi"), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(1)), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.ExitSequenceDialogue(), ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera.LogicComponent.ApplyCameraGuide(this.LLe, n, s, l, t.LockCamera ?? !1, e, t.Fov, t.CancelBuffer ?? !1, t.IsLockCameraPos ?? !1, t.ArmLength ?? 0, t.DisableCameraOffSet ?? !1); this.IsAsync) t.BanInput && (ModelManager_1.ModelManager.GeneralLogicTreeModel.DisableInput = !1, ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag()), t.HideUi && ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(1);
                 this.FinishExecute(!0);
-                this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraLookAt] LevelEventCameraLookAtPosition Stop", ["params.BanInput", t.BanInput], ["params.HideUi", t.HideUi], ["params.CancelBlendOut", t.CancelBlendOut]);
+                this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraLookAt] LevelEventCameraLookAtPosition Stop", ["params.BanInput", t.BanInput], ["params.HideUi", t.HideUi], ["params.CancelBlendOut", t.CancelBlendOut]);
                 else
                 {
                     let e = n + s;
@@ -69,9 +69,9 @@ class LevelEventCameraLookAtPosition extends LevelGeneralBase_1.LevelEventBase
                     {
                         t.BanInput && (ModelManager_1.ModelManager.GeneralLogicTreeModel.DisableInput = !1, ControllerHolder_1.ControllerHolder.InputDistributeController.RefreshInputTag()), t.HideUi && ModelManager_1.ModelManager.BattleUiModel.ChildViewData.ShowBattleView(1);
                         this.FinishExecute(!0);
-                        this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraLookAt] LevelEventCameraLookAtPosition Stop !IsAsync Finish", ["params.BanInput", t.BanInput], ["params.HideUi", t.HideUi], ["params.CancelBlendOut", t.CancelBlendOut], ["endTime", e])
+                        this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraLookAt] LevelEventCameraLookAtPosition Stop !IsAsync Finish", ["params.BanInput", t.BanInput], ["params.HideUi", t.HideUi], ["params.CancelBlendOut", t.CancelBlendOut], ["endTime", e])
                     }, e * CommonDefine_1.MILLIONSECOND_PER_SECOND);
-                    this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraLookAt] LevelEventCameraLookAtPosition Stop !IsAsync", ["params.BanInput", t.BanInput], ["params.HideUi", t.HideUi], ["params.CancelBlendOut", t.CancelBlendOut], ["endTime", e])
+                    this.Ctc && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[CameraLookAt] LevelEventCameraLookAtPosition Stop !IsAsync", ["params.BanInput", t.BanInput], ["params.HideUi", t.HideUi], ["params.CancelBlendOut", t.CancelBlendOut], ["endTime", e])
                 }
                 Global_1.Global.BaseCharacter && ModelManager_1.ModelManager.CreatureModel.GetEntityById(Global_1.Global.BaseCharacter.EntityId)?.Entity?.GetComponent(70)?.InterruptAutoMoving("进入相机调整LookAtPosition", !0)
             }
@@ -95,11 +95,11 @@ class LevelEventCameraLookAtPosition extends LevelGeneralBase_1.LevelEventBase
         else
         {
             t = ModelManager_1.ModelManager.CreatureModel.GetEntityData(e);
-            if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("Level", 57, "[CameraLookAt]覆盖实体不存在", ["pbDataId", e]), !1;
+            if (!t) return Log_1.Log.CheckError() && Log_1.Log.Error("Level", 58, "[CameraLookAt]覆盖实体不存在", ["pbDataId", e]), !1;
             a = t.Transform;
             if (a) return o.Set(a.Pos?.X ?? 0, a.Pos?.Y ?? 0, a.Pos?.Z ?? 0), !0
         }
-        return Log_1.Log.CheckError() && Log_1.Log.Error("Level", 57, "[CameraLookAt]覆盖实体无法获取有效位置", ["pbDataId", e]), !1
+        return Log_1.Log.CheckError() && Log_1.Log.Error("Level", 58, "[CameraLookAt]覆盖实体无法获取有效位置", ["pbDataId", e]), !1
     }
 }
 exports.LevelEventCameraLookAtPosition = LevelEventCameraLookAtPosition;

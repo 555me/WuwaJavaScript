@@ -317,7 +317,7 @@ class HonamiStoryQuickEquipAllManager
         var _ = new Set;
         if (0 < o.size)
         {
-            !i && o.size > l.length && Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 77, "QuickAll Apply Error");
+            !i && o.size > l.length && Log_1.Log.CheckError() && Log_1.Log.Error("HonamiStory", 78, "QuickAll Apply Error");
             var v = ModelManager_1.ModelManager.HonamiStoryModel.GetBackPackData(r);
             for (const y of o)
             {

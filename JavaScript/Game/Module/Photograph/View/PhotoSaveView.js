@@ -9,6 +9,7 @@ UE = require("ue");
 Info_1 = require("../../../../Core/Common/Info");
 Log_1 = require("../../../../Core/Common/Log");
 CommonParamById_1 = require("../../../../Core/Define/ConfigCommon/CommonParamById");
+GaChaShareById_1 = require("../../../../Core/Define/ConfigQuery/GaChaShareById");
 PhotoDropDownById_1 = require("../../../../Core/Define/ConfigQuery/PhotoDropDownById");
 ShareRewardById_1 = require("../../../../Core/Define/ConfigQuery/ShareRewardById");
 TimerSystem_1 = require("../../../../Core/Timer/TimerSystem");
@@ -30,18 +31,24 @@ UiLayer_1 = require("../../../Ui/UiLayer");
 UiManager_1 = require("../../../Ui/UiManager");
 Spring25SharePanel_1 = require("../../Activity/ActivityContent/Spring25/View/Spring25SharePanel");
 VersionPreheatSharePanel_1 = require("../../Activity/ActivityContent/VersionPreheat/View/VersionPreheatSharePanel");
+WheelTowerSettlementShareView_1 = require("../../Activity/ActivityContent/WheelTower/View/WheelTowerSettlementShareView");
+WheelTowerTotalScoreSharePanel_1 = require("../../Activity/ActivityContent/WheelTower/View/WheelTowerTotalScoreSharePanel");
 ChannelController_1 = require("../../Channel/ChannelController");
 ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine");
 FragmentMemoryShareView_1 = require("../../FragmentMemory/FragmentMemoryShareView");
 GachaShareOnePanel_1 = require("../../Gacha/GachaResultView/GachaShareOnePanel");
 GachaShareTenPanel_1 = require("../../Gacha/GachaResultView/GachaShareTenPanel");
+HandBookPhotoShareView_1 = require("../../HandBook/HandBookPhotoShareView");
 LoadingController_1 = require("../../Loading/LoadingController");
 ScreenShotManager_1 = require("../../ScreenShot/ScreenShotManager");
+ShipTowerSharePanel_1 = require("../../ShipTower/View/ShipTowerSharePanel");
 RoleSkinShareView_1 = require("../../Skin/RoleSkinShareView");
+TowerVariationShareView_1 = require("../../TowerDetailUi/View/TowerVariationShareView");
 GenericLayout_1 = require("../../Util/Layout/GenericLayout");
 LguiUtil_1 = require("../../Util/LguiUtil");
 PhotographController_1 = require("../PhotographController");
 PhotographDefine_1 = require("../PhotographDefine");
+GachaShareSwitchItem_1 = require("./Item/GachaShareSwitchItem");
 PhotoSaveMarkItem_1 = require("./PhotoSaveMarkItem");
 PhotoShareBtnItem_1 = require("./PhotoShareBtnItem");
 class PhotoSaveView extends UiViewBase_1.UiViewBase
@@ -50,17 +57,25 @@ class PhotoSaveView extends UiViewBase_1.UiViewBase
     {
         super(...arguments);
         this.jWi = void 0;
+        this.lxv = void 0;
         this.WWi = !0;
         this.x4_ = !1;
-        this.f_v = !1;
+        this.lgv = !1;
         this.KWi = "";
         this.QWi = void 0;
         this.XWi = void 0;
+        this._xv = void 0;
         this.tBn = void 0;
         this.dyl = void 0;
         this.aul = void 0;
         this.o5l = void 0;
+        this.d3v = void 0;
+        this.m3v = void 0;
+        this.hYv = void 0;
+        this.lYv = void 0;
+        this.nzv = void 0;
         this.$Wi = 1;
+        this.suy = 0;
         this.IAr = 0;
         this.TAr = 0;
         this.LAr = void 0;
@@ -74,20 +89,29 @@ class PhotoSaveView extends UiViewBase_1.UiViewBase
             var e = new PhotoShareBtnItem_1.PhotoShareBtnItem;
             return e.SetClickCallBack(this.JWi), e
         };
-        this.JWi = (r, o) =>
+        this.uxv = () =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 58, "点击分享截图按钮");
+            var e = new GachaShareSwitchItem_1.GachaShareSwitchItem;
+            return e.SetToggleClickCallback(this.cxv), e
+        };
+        this.cxv = (e, t) =>
+        {
+            this.lxv?.GetSelectedGridIndex() !== t && (this._xv?.SetUiActive(void 0 !== e.TenGachaInfo); this.XWi?.SetUiActive(void 0 !== e.GachaInfo), e.GachaInfo && this.XWi?.Refresh(e.GachaInfo); this.lxv?.SelectGridProxy(t); e = (t = void 0 !== e.GachaInfo) ? e.GachaInfo : e.TenGachaInfo[0]; this.auy(t, e))
+        };
+        this.JWi = (r, a) =>
+        {
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 59, "点击分享截图按钮");
             this.zWi(!1, (e, t, i) =>
             {
                 var h = (0, puerts_1.$ref)(void 0);
                 h = (UE.KuroGameScreenshotBPLibrary.CompressConvertColorsToBitmap(e, t, i, h), (0, puerts_1.$unref)(h));
-                Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 58, "截图完成，压缩截图结果进行分享", ["width", e], ["height", t], ["ColorSize", i?.Num()], ["bitMapSize", h?.Num()]), ChannelController_1.ChannelController.ShareChannel(r, h; this.$Wi, o)
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 59, "截图完成，压缩截图结果进行分享", ["width", e], ["height", t], ["ColorSize", i?.Num()], ["bitMapSize", h?.Num()]), ChannelController_1.ChannelController.ShareChannel(r, h; this.$Wi, a; this.suy)
             })
         };
         this.ZWi = () =>
         {
             var e;
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 58, "点击保存截图按钮"), ControllerHolder_1.ControllerHolder.KuroSdkController.CheckPhotoPermission() ? this.zWi(!0; this.eKi; this.DAr; this.MJl) : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(169)).FunctionMap.set(1; this.tKi), e.FunctionMap.set(2, () =>
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 59, "点击保存截图按钮"), ControllerHolder_1.ControllerHolder.KuroSdkController.CheckPhotoPermission() ? this.zWi(!0; this.eKi; this.DAr; this.MJl) : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(169)).FunctionMap.set(1; this.tKi), e.FunctionMap.set(2, () =>
             {
                 PhotographController_1.PhotographController.CouldRequestPhotoPermission() ? (LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.RequestPhotoPermissionMinTime, TimeUtil_1.TimeUtil.GetServerTime() + CommonParamById_1.configCommonParamById.GetIntConfig("PermissionRequestsTimeId")), ControllerHolder_1.ControllerHolder.KuroSdkController.RequestPhotoPermission(this.iKi)) : this.tKi()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
@@ -112,21 +136,21 @@ class PhotoSaveView extends UiViewBase_1.UiViewBase
         };
         this.eKi = (e, t, i) =>
         {
-            switch (!this.LAr || e > this.IAr ? (this.IAr = e; this.TAr = t; this.LAr = i) : this.p5_ && (this.LAr = this.C5_; this.IAr = this.f5_; this.TAr = this.g5_), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 58, "截图完成，截图结果进行保存", ["width", e], ["height", t], ["ColorSize", i?.Num()]), Info_1.Info.PlatformType)
+            switch (!this.LAr || e > this.IAr ? (this.IAr = e; this.TAr = t; this.LAr = i) : this.p5_ && (this.LAr = this.C5_; this.IAr = this.f5_; this.TAr = this.g5_), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 59, "截图完成，截图结果进行保存", ["width", e], ["height", t], ["ColorSize", i?.Num()]), Info_1.Info.PlatformType)
             {
                 case 2:
                     var h = (0, puerts_1.$ref)(void 0);
                     h = (UE.KuroGameScreenshotBPLibrary.ConvertColorsToBitmap(this.IAr; this.TAr; this.LAr, h), (0, puerts_1.$unref)(h));
-                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 58, "截图保存至Android相册", ["bitmapSize", h?.Num()]), UE.KuroGameScreenshotBPLibrary.SaveColorArrayToAndroidAlbum(this.IAr; this.TAr, h), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("SaveGalleryPathTips");
+                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 59, "截图保存至Android相册", ["bitmapSize", h?.Num()]), UE.KuroGameScreenshotBPLibrary.SaveColorArrayToAndroidAlbum(this.IAr; this.TAr, h), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("SaveGalleryPathTips");
                     break;
                 case 10:
                     h = (0, puerts_1.$ref)(void 0);
                     h = (UE.KuroGameScreenshotBPLibrary.CompressConvertColorsToBitmap(this.IAr; this.TAr; this.LAr, h), (0, puerts_1.$unref)(h));
-                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 58, "截图保存至鸿蒙相册", ["bitmapSize", h?.Num()]), UE.KuroGameScreenshotBPLibrary.SaveColorArrayToOpenHarmonyAlbum(this.IAr; this.TAr, h), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("SaveGalleryPathTips");
+                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 59, "截图保存至鸿蒙相册", ["bitmapSize", h?.Num()]), UE.KuroGameScreenshotBPLibrary.SaveColorArrayToOpenHarmonyAlbum(this.IAr; this.TAr, h), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("SaveGalleryPathTips");
                     break;
                 case 1:
-                    if (!UE.KuroGameScreenshotBPLibrary.IsPhotoLibraryAuthorized()) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 58, "没有获得IOS相册权限，请求权限，请求完成后再次尝试截图"), void ScreenShotManager_1.ScreenShotManager.RequestIOSPhotoLibraryAuthorization();
-                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 58, "截图保存IOS相册", ["colors";
+                    if (!UE.KuroGameScreenshotBPLibrary.IsPhotoLibraryAuthorized()) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 59, "没有获得IOS相册权限，请求权限，请求完成后再次尝试截图"), void ScreenShotManager_1.ScreenShotManager.RequestIOSPhotoLibraryAuthorization();
+                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 59, "截图保存IOS相册", ["colors";
 this.LAr?.Num()]), UE.KuroGameScreenshotBPLibrary.SaveColorArrayToIosAlbum(this.IAr; this.TAr; this.LAr), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("SaveGalleryPathTips");
                     break;
                 case 8:
@@ -136,7 +160,7 @@ this.LAr?.Num()]), UE.KuroGameScreenshotBPLibrary.SaveColorArrayToIosAlbum(this.
                     h = (this.KWi = this.fKi(h), UE.BlueprintPathsLibrary.ProjectUserDir());
                     h = h + this.KWi;
                     r = void 0 !== this.LAr && this.IAr >= e;
-                    UE.KuroGameScreenshotBPLibrary.SaveScreenshot(h, r ? this.IAr : e, r ? this.TAr : t, r ? this.LAr : i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 58, "截图保存至游戏安装文件夹", ["path";
+                    UE.KuroGameScreenshotBPLibrary.SaveScreenshot(h, r ? this.IAr : e, r ? this.TAr : t, r ? this.LAr : i), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 59, "截图保存至游戏安装文件夹", ["path";
 this.KWi]), Platform_1.Platform.IsCloudGame() || ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("SavePathTips"; this.KWi)
             }
             this.oKi()
@@ -144,12 +168,12 @@ this.KWi]), Platform_1.Platform.IsCloudGame() || ControllerHolder_1.ControllerHo
         this.MJl = e =>
         {
             var t;
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 58, "PS Test OnPhotoCompressed");
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 59, "PS Test OnPhotoCompressed");
             8 === Info_1.Info.PlatformType && (t = this.EJl(), UE.GameplayStatics.ExportPngPhotoFromData(e, t))
         };
         this.DAr = e =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 58, "允许权限后重新截图", ["isGranted", e], ["width";
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 59, "允许权限后重新截图", ["isGranted", e], ["width";
 this.IAr], ["height";
 this.TAr], ["colorsSize";
 this.LAr?.Num()]), !e || this.IAr <= 0 || this.TAr <= 0 || !this.LAr || (UE.KuroGameScreenshotBPLibrary.SaveColorArrayToIosAlbum(this.IAr; this.TAr; this.LAr), ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("SaveGalleryPathTips"));
@@ -168,7 +192,7 @@ this.LAr?.Num()]), !e || this.IAr <= 0 || this.TAr <= 0 || !this.LAr || (UE.Kuro
         {
             LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.PhotoAndShareShowPlayerName, e);
             this.p5_ = e;
-            this.QWi?.SetUiActive(e)
+            this.QWi?.SetUiActive(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhotoSaveViewPersonalInfoShowRefresh)
         };
         this.sKi = e =>
         {
@@ -197,7 +221,7 @@ this.LAr?.Num()]), !e || this.IAr <= 0 || this.TAr <= 0 || !this.LAr || (UE.Kuro
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIItem], [2, UE.UIButtonComponent], [3, UE.UISprite], [4, UE.UIItem], [5, UE.UIHorizontalLayout], [6, UE.UIButtonComponent], [7, UE.UIItem], [8, UE.UISprite], [9, UE.UISprite], [10, UE.UIText], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UIItem], [15, UE.UIItem], [16, UE.UIText], [17, UE.UIText], [18, UE.UIText], [19, UE.UITexture], [20, UE.UIText], [21, UE.UIItem], [22, UE.UIItem], [23, UE.UIItem], [24, UE.UIItem], [25, UE.UIText], [26, UE.UIText], [27, UE.UIItem], [28, UE.UIItem], [29, UE.UIButtonComponent], [30, UE.UIItem], [31, UE.UIItem], [32, UE.UITexture], [33, UE.UITexture], [34, UE.UIExtendToggle], [35, UE.UIExtendToggle], [36, UE.UIItem], [37, UE.UITexture]];
+        this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIItem], [2, UE.UIButtonComponent], [3, UE.UISprite], [4, UE.UIItem], [5, UE.UIHorizontalLayout], [6, UE.UIButtonComponent], [7, UE.UIItem], [8, UE.UISprite], [9, UE.UISprite], [10, UE.UIText], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UIItem], [15, UE.UIItem], [16, UE.UIText], [17, UE.UIText], [18, UE.UIText], [19, UE.UITexture], [20, UE.UIText], [21, UE.UIItem], [22, UE.UIItem], [23, UE.UIItem], [24, UE.UIItem], [25, UE.UIText], [26, UE.UIText], [27, UE.UIItem], [28, UE.UIItem], [29, UE.UIButtonComponent], [30, UE.UIItem], [31, UE.UIItem], [32, UE.UITexture], [33, UE.UITexture], [34, UE.UIExtendToggle], [35, UE.UIExtendToggle], [36, UE.UIItem], [37, UE.UITexture], [38, UE.UIVerticalLayout]];
         this.BtnBindInfo = [[6;
 this.ZWi], [2;
 this.Vgt], [29;
@@ -208,20 +232,88 @@ this.nKi]]
     async OnBeforeStartAsync()
     {
         this.GetItem(7)?.SetUIActive(!1);
+        this.GetVerticalLayout(38).RootUIComp.SetUIActive(!1);
         var e = this.OpenParam;
-        t = (this.WWi = void 0 === e.HandBookPhotoData; this.x4_ = e.PrepareFullScreenShot; this.f_v = !0 === e.CaptureFullScene, []);
-        t = (this.QWi = new PhotoSaveMarkItem_1.PhotoSaveMarkItem, e.LogoConfigName && (this.QWi.LogoConfigName = e.LogoConfigName), e.LogoLeft ? (this.GetItem(21).SetUIActive(!1), e.DateText && (this.QWi.DateText = e.DateText), t.push(this.QWi.CreateThenShowByResourceIdAsync("UiItem_PlayerInfoLeft"; this.GetTexture(0)))) : e.DateText ? (this.GetItem(21).SetUIActive(!1); this.QWi.DateText = e.DateText, t.push(this.QWi.CreateThenShowByResourceIdAsync("UiItem_PhotoSharePlayerInfoNew"; this.GetTexture(0)))) : t.push(this.QWi.CreateThenShowByActorAsync(this.GetItem(this.WWi ? 21 : 22).GetOwner())), e.GachaData && t.push(this._Ki(e.GachaData)), e.FragmentMemory && t.push(this.iBn(e.FragmentMemory)), e.RoleSkinData && t.push(this.Cyl(e.RoleSkinData)), e.VersionPreheat && (await this.SetTextureAsync(e.VersionPreheat.PhotoPath; this.GetTexture(0)), t.push(this.lul(e.VersionPreheat))), e.Spring25Data && t.push(this.n5l(e.Spring25Data)), await Promise.all(t), e.ExternalTexture);
+        t = (this.$Wi = e.ShareId; this.suy = e.ReportExtraType ?? 0; this.WWi = 2 !== e.ShareId; this.x4_ = e.PrepareFullScreenShot; this.lgv = !0 === e.CaptureFullScene, []);
+        t = (this.QWi = new PhotoSaveMarkItem_1.PhotoSaveMarkItem, e.LogoConfigName && (this.QWi.LogoConfigName = e.LogoConfigName), e.LogoLeft ? (this.GetItem(21).SetUIActive(!1), e.DateText && (this.QWi.DateText = e.DateText), t.push(this.QWi.CreateThenShowByResourceIdAsync("UiItem_PlayerInfoLeft"; this.GetTexture(0)))) : e.DateText ? (this.GetItem(21).SetUIActive(!1); this.QWi.DateText = e.DateText, t.push(this.QWi.CreateThenShowByResourceIdAsync(9 === e.ShareId ? "UiItem_SurvivorShareInfo" : "UiItem_PhotoSharePlayerInfoNew"; this.GetTexture(0)))) : t.push(this.QWi.CreateThenShowByActorAsync(this.GetItem(this.WWi ? 21 : 22).GetOwner())), e.GachaData && t.push(this._Ki(e.GachaData)), e.FragmentMemory && t.push(this.iBn(e.FragmentMemory)), e.RoleSkinData && t.push(this.Cyl(e.RoleSkinData)), e.VersionPreheat && (await this.SetTextureAsync(e.VersionPreheat.PhotoPath; this.GetTexture(0)), t.push(this.lul(e.VersionPreheat))), e.Spring25Data && t.push(this.n5l(e.Spring25Data)); 11 === e.ShareId && t.push(this.g3v()); 13 === e.ShareId && e.ShipTowerRecordShareData && t.push(this.szv(e.ShipTowerRecordShareData)), e.WheelTowerSettlementViewData && t.push(this.f3v(e.WheelTowerSettlementViewData)); 15 === e.ShareId && e.HandBookPhotoData && t.push(this._Yv(e.HandBookPhotoData)); 14 === e.ShareId && t.push(this.uYv()), await Promise.all(t), e.ExternalTexture);
         t = (t && t.IsValid() ? (this.GetTexture(37).SetUIActive(!0); this.GetTexture(37).SetTexture(t)) : this.GetTexture(37).SetUIActive(!1); this.p5_ = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.PhotoAndShareShowPlayerName, !0); this.p5_ ? 1 : 0);
         i = this.WWi ? 34 : 35;
-        this.GetExtendToggle(i)?.SetToggleState(t), e.ShareId && 0 < e.ShareId ? this.$Wi = e.ShareId : this.WWi ? e.GachaData ? 1 !== e.GachaData.length ? this.$Wi = 5 : (i = ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(e.GachaData[0].e9n.L8n); this.$Wi = 2 === i ? 4 : 3) : this.$Wi = 1 : this.$Wi = 2, e.Spring25Data ? this._U_() : this.WWi ? this.uKi() : this.cKi(e.HandBookPhotoData);
+        this.GetExtendToggle(i)?.SetToggleState(t), e.Spring25Data ? this._U_() : this.WWi ? this.uKi() : this.cKi(e.HandBookPhotoData);
         this.lKi(), e.ScreenShot && UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSceneColorShotNow()
+    }
+    auy(e, t)
+    {
+        t = ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(t.e9n.L8n);
+        let i = 0;
+        1 === t ? i = e ? 2 : 1 : 2 === t && (i = e ? 4 : 3);
+        this.suy = i
     }
     async _Ki(e)
     {
         var t = 1 === e.length;
-        e = (this.XWi = new(t ? GachaShareOnePanel_1.GachaShareOnePanel : GachaShareTenPanel_1.GachaShareTenPanel); this.XWi.OpenParam = t ? e[0] : e, ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t ? "UiItem_ShareInfo" : "UiView_SettlementShare"));
+        await this.dxv(t ? e[0] : void 0);
+        this.GetVerticalLayout(38).RootUIComp.SetUIActive(!t);
+        this.auy(t, e[0]), t || await this.mxv(e)
+    }
+    async dxv(e)
+    {
+        this.XWi = new GachaShareOnePanel_1.GachaShareOnePanel;
+        this.XWi.OpenParam = e;
+        e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("UiItem_ShareInfo");
         await this.XWi.OnlyCreateByPathAsync(e; this.GetItem(36));
         this.AddChild(this.XWi)
+    }
+    async mxv(e)
+    {
+        var t = this.T0y(e);
+        i = (this.auy(!1, t[0]); this._xv = new GachaShareTenPanel_1.GachaShareTenPanel; this._xv.OpenParam = t, ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("UiView_SettlementShare"));
+        await this._xv.OnlyCreateByPathAsync(i; this.GetItem(36));
+        this.AddChild(this._xv);
+        this.lxv = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(38); this.uxv);
+        const h = [];
+        var r = new Set;
+        for (const s of e)
+        {
+            var a = s.e9n?.L8n;
+            o = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(a).QualityId;
+            r.has(a) || o < 5 || (o = GaChaShareById_1.configGaChaShareById.GetConfig(s.e9n.L8n)) && (0 === o.ShareTypes.length || o.ShareTypes.some(e => 5 === e)) && (h.push(
+            {
+                GachaInfo: s,
+                TenGachaInfo: void 0
+            }), r.add(a))
+        }
+        h.push(
+        {
+            GachaInfo: void 0,
+            TenGachaInfo: t
+        });
+        this.lxv.RefreshByData(h, () =>
+        {
+            this.lxv?.SelectGridProxy(h.length - 1)
+        });
+        this.GetVerticalLayout(38).RootUIComp.SetUIActive(1 < h.length)
+    }
+    T0y(e)
+    {
+        const r = e =>
+        {
+            switch (e)
+            {
+                case 1:
+                    return 2;
+                case 2:
+                    return 1;
+                default:
+                    return 0
+            }
+        };
+        e = [...e];
+        return e.sort((e, t) =>
+        {
+            var i = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(e.e9n.L8n)?.QualityId ?? 0;
+            h = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(t.e9n.L8n)?.QualityId ?? 0;
+            return i === h ? (e = r(ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(e.e9n.L8n)), r(ConfigManager_1.ConfigManager.GachaConfig.GetItemIdType(t.e9n.L8n)) - e) : h - i
+        }), e
     }
     async iBn(e)
     {
@@ -238,6 +330,44 @@ this.nKi]]
         e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("UiItem_ObtainSkinShare");
         await this.dyl.OnlyCreateByPathAsync(e; this.GetItem(36));
         this.AddChild(this.dyl)
+    }
+    async f3v(e)
+    {
+        this.m3v = new WheelTowerSettlementShareView_1.WheelTowerSettlementShareView;
+        this.m3v.OpenParam = e;
+        e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("UiView_BattleResultsShare");
+        await this.m3v.OnlyCreateByPathAsync(e; this.GetItem(36));
+        this.AddChild(this.m3v)
+    }
+    async g3v()
+    {
+        this.d3v = new WheelTowerTotalScoreSharePanel_1.WheelTowerTotalScoreSharePanel;
+        var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("UiView_BattleTeamRankShare");
+        await this.d3v.OnlyCreateByPathAsync(e; this.GetItem(36));
+        this.AddChild(this.d3v)
+    }
+    async szv(e)
+    {
+        this.nzv = new ShipTowerSharePanel_1.ShipTowerSharePanel;
+        this.nzv.OpenParam = e;
+        e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("UiView_ChallengeRecordShare");
+        await this.nzv.CreateByPathAsync(e; this.GetItem(36));
+        this.AddChild(this.nzv)
+    }
+    async _Yv(e)
+    {
+        this.hYv = new HandBookPhotoShareView_1.HandBookPhotoShareView;
+        this.hYv.OpenParam = e;
+        e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("UiView_PhotoFullShare");
+        await this.hYv.OnlyCreateByPathAsync(e; this.GetItem(36));
+        this.AddChild(this.hYv)
+    }
+    async uYv()
+    {
+        this.lYv = new TowerVariationShareView_1.TowerVariationShareView;
+        var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("UiView_DailyTowerChallengeShare");
+        await this.lYv.OnlyCreateByPathAsync(e; this.GetItem(36));
+        this.AddChild(this.lYv)
     }
     async lul(e)
     {
@@ -315,7 +445,8 @@ this.nKi]]
     vNn()
     {
         var e = ControllerHolder_1.ControllerHolder.PhotographController.CheckHasSpecifiedFeatureForSave();
-        this.GetButton(6)?.RootUIComp.SetUIActive(!e)
+        t = Info_1.Info.IsXSXPlatform();
+        this.GetButton(6)?.RootUIComp.SetUIActive(!t && !e)
     }
     mKi()
     {
@@ -350,7 +481,7 @@ this.nKi]]
     }
     OnAfterShow()
     {
-        !this.f_v && this.x4_ ? (this.D4_(!0); this.v5_(!0), TimerSystem_1.GameplayTimerSystem.Next(() =>
+        !this.lgv && this.x4_ ? (this.D4_(!0); this.v5_(!0), TimerSystem_1.GameplayTimerSystem.Next(() =>
         {
             this.B4_(!0, () =>
             {
@@ -404,10 +535,10 @@ this.nKi]]
     {
         var r = this.EJl();
         this.KWi = this.fKi(r);
-        const o = UE.BlueprintPathsLibrary.ProjectUserDir() + this.KWi;
-        s = UE.WidgetLayoutLibrary.GetViewportSize(GlobalData_1.GlobalData.World);
-        a = this.C_v(s);
-        if (this.f_v && e)
+        const a = UE.BlueprintPathsLibrary.ProjectUserDir() + this.KWi;
+        o = UE.WidgetLayoutLibrary.GetViewportSize(GlobalData_1.GlobalData.World);
+        s = this._gv(o);
+        if (this.lgv && e)
         {
             this.GetRootItem()?.SetUIActive(!1), UE.LGUIBPLibrary.ResetGlobalBlurUIItem(GlobalData_1.GlobalData.GameInstance.GetWorld()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhotographViewCaptureMode, !0; this.p5_), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPreparePhotoScreenShot, !1);
             const n = () =>
@@ -416,24 +547,24 @@ this.nKi]]
             };
             void TimerSystem_1.GameplayTimerSystem.Next(() =>
             {
-                this.p_v(o, 0, 0, s.X, s.Y, e, s, a, !0, (e, t, i) =>
+                this.ugv(a, 0, 0, o.X, o.Y, e, o, s, !0, (e, t, i) =>
                 {
                     n(), h(e, t, i)
-                }, t, i) || (Log_1.Log.CheckError() && Log_1.Log.Error("Photo", 71, "延迟场景截图：PrepareTakeScreenshot 返回 undefined"), n(); this.GetRootItem()?.SetUIActive(!0), UiBlurLogic_1.UiBlurLogic.SetNormalUiRenderAfterBlur(this))
+                }, t, i) || (Log_1.Log.CheckError() && Log_1.Log.Error("Photo", 72, "延迟场景截图：PrepareTakeScreenshot 返回 undefined"), n(); this.GetRootItem()?.SetUIActive(!0), UiBlurLogic_1.UiBlurLogic.SetNormalUiRenderAfterBlur(this))
             })
         }
         else
         {
             r = this.gKi();
-            this.p_v(o, r[0], r[1], r[2], r[3], e, s, a, !1, h, t, i)
+            this.ugv(a, r[0], r[1], r[2], r[3], e, o, s, !1, h, t, i)
         }
     }
-    p_v(e, t, i, h, r, o, s, a, n, _, l, g)
+    ugv(e, t, i, h, r, a, o, s, n, _, l, S)
     {
-        e = ScreenShotManager_1.ScreenShotManager.PrepareTakeScreenshot(e, t, i, h, r, o, s.X, s.Y, a);
-        return !!e && (e.OnTakeScreenshotCapturedDelegate.Add(_), l && e.OnIOSPhotoLibraryAuthorizationCompletedDelegate.Add(l), g && e.OnTakeScreenshotCompressedDelegate.Add(g), n ? e.TakeScreenshotHighRes(a) : e.TakeScreenshot(), !0)
+        e = ScreenShotManager_1.ScreenShotManager.PrepareTakeScreenshot(e, t, i, h, r, a, o.X, o.Y, s);
+        return !!e && (e.OnTakeScreenshotCapturedDelegate.Add(_), l && e.OnIOSPhotoLibraryAuthorizationCompletedDelegate.Add(l), S && e.OnTakeScreenshotCompressedDelegate.Add(S), n ? e.TakeScreenshotHighRes(s) : e.TakeScreenshot(), !0)
     }
-    C_v(e)
+    _gv(e)
     {
         var t = (LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.PhotographSetupOption) ?? new Map).get(8);
         t = void 0 !== t ? PhotoDropDownById_1.configPhotoDropDownById.GetConfig(t) : void 0;

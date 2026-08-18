@@ -85,7 +85,7 @@ class PerformanceController
     {
         var e, i;
         r = PerformanceController.EY.get(t);
-        return r ? (e = r[0]; r = r[1]; i = 0 === e ? 0 : r / e, Log_1.Log.CheckWarn() && Log_1.Log.Warn("Temp", 35, "ConsumeTickTime", ["time", r], ["count", e]), PerformanceController.EY.delete(t), i) : 0
+        return r ? (e = r[0]; r = r[1]; i = 0 === e ? 0 : r / e, Log_1.Log.CheckWarn() && Log_1.Log.Warn("Temp", 36, "ConsumeTickTime", ["time", r], ["count", e]), PerformanceController.EY.delete(t), i) : 0
     }
     static CollectComponentTickPerformanceInfo(t, e, i, r)
     {
@@ -106,10 +106,10 @@ class PerformanceController
             {
                 var i = e.get(s);
                 r = 0 === i[0] ? 0 : i[1] / i[0];
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 35, "ConsumeComponentTickTime", ["comp", s], ["time", i[1]], ["count", i[0]]), t += i[1];
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("Temp", 36, "ConsumeComponentTickTime", ["comp", s], ["time", i[1]], ["count", i[0]]), t += i[1];
                 this.AY.set(s, r.toFixed(3))
             }
-            return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Temp", 35, "ConsumeComponentTickTimeMax", ["mm", t]), e.clear();
+            return Log_1.Log.CheckWarn() && Log_1.Log.Warn("Temp", 36, "ConsumeComponentTickTimeMax", ["mm", t]), e.clear();
             this.AY
         }
     }
@@ -166,7 +166,7 @@ class PerformanceController
     static RY(t, e, i, r)
     {
         var s;
-        this.xY && ((s = UE.KismetSystemLibrary.GetFrameCount()) !== this.wY && (this.wY = s), UE.PerformanceStatisticsLibrary.AddStatistics(this.xY, Number(r || s), t, e, i), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Performance", 35, "AddStatistics", ["SectionName";
+        this.xY && ((s = UE.KismetSystemLibrary.GetFrameCount()) !== this.wY && (this.wY = s), UE.PerformanceStatisticsLibrary.AddStatistics(this.xY, Number(r || s), t, e, i), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Performance", 36, "AddStatistics", ["SectionName";
 this.xY], ["Frame", r || s], ["Tag", t], ["MeasureMode";
 this.UY.get(e)], ["Time", i])
     }

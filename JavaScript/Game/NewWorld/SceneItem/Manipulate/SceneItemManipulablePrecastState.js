@@ -18,7 +18,7 @@ class SceneItemManipulablePrecastState extends SceneItemManipulableBaseState_1.S
         this.Tsr = "";
         this.Lsr = void 0;
         this.Dsr = Vector_1.Vector.Create();
-        this.Bnv = void 0
+        this.Psv = void 0
     }
     SetDirection(t)
     {
@@ -28,7 +28,7 @@ class SceneItemManipulablePrecastState extends SceneItemManipulableBaseState_1.S
     {
         this.Timer = 0;
         this.Tsr = ConfigManager_1.ConfigManager.ManipulateConfig.ManipulatePrecastLines[this.fgt];
-        this.Bnv = Vector_1.Vector.Create(this.SceneItem.ActorComp.ActorLocationProxy)
+        this.Psv = Vector_1.Vector.Create(this.SceneItem.ActorComp.ActorLocationProxy)
     }
     OnTick(t)
     {
@@ -48,12 +48,12 @@ class SceneItemManipulablePrecastState extends SceneItemManipulableBaseState_1.S
         e = this.SceneItem.UsingAssistantHoldOffset ? this.SceneItem.ConfigAssistantHoldOffset : this.SceneItem.ConfigHoldOffset;
         t = t.TransformPositionNoScale(e);
         e = Vector_1.Vector.Create(t);
-        if (this.Bnv)
+        if (this.Psv)
         {
             var i, r;
             t = MathUtils_1.MathUtils.Clamp(this.Timer / ConfigManager_1.ConfigManager.ManipulateConfig.PrecastTime, 0, 1);
-            if (t < 1) return r = Vector_1.Vector.Create(), e.Subtraction(this.Bnv, r);
-            i = Vector_1.Vector.Create(), r.Multiply(t, i), (r = Vector_1.Vector.Create(this.Bnv)).AdditionEqual(i), r
+            if (t < 1) return r = Vector_1.Vector.Create(), e.Subtraction(this.Psv, r);
+            i = Vector_1.Vector.Create(), r.Multiply(t, i), (r = Vector_1.Vector.Create(this.Psv)).AdditionEqual(i), r
         }
         return e
     }

@@ -3,11 +3,11 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-const UE = require("ue");
-MathCommon_1 = require("../../Core/Utils/Math/MathCommon");
+const MathCommon_1 = require("../../Core/Utils/Math/MathCommon");
 Vector_1 = require("../../Core/Utils/Math/Vector");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
-class TsAnimNotifyStateInteractionRotateToLocation extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateInteractionRotateToLocation extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -17,6 +17,7 @@ class TsAnimNotifyStateInteractionRotateToLocation extends UE.KuroAnimNotifyStat
     }
     Constructor()
     {
+        super.Constructor();
         this.RotateSpeed = -0;
         this.Rotator = -0
     }
@@ -25,12 +26,12 @@ class TsAnimNotifyStateInteractionRotateToLocation extends UE.KuroAnimNotifyStat
         t = t.GetOwner();
         if (!(t instanceof TsBaseCharacter_1.default)) return !1;
         var t = t.CharacterActorComponent?.Entity;
-        o = t.GetComponent(31);
+        a = t.GetComponent(31);
         t = t.GetComponent(3);
-        if (!o?.Valid || !t?.Valid) return !1;
-        var a = Vector_1.Vector.Create();
-        o.GetInteractionTargetLocation().Subtraction(t.ActorLocationProxy, a);
-        this.Rotator = a.HeadingAngle() * MathCommon_1.MathCommon.RadToDeg;
+        if (!a?.Valid || !t?.Valid) return !1;
+        var o = Vector_1.Vector.Create();
+        a.GetInteractionTargetLocation().Subtraction(t.ActorLocationProxy, o);
+        this.Rotator = o.HeadingAngle() * MathCommon_1.MathCommon.RadToDeg;
         let i = t.ActorRotationProxy.Yaw - this.Rotator;
         return 180 < i && (i = 360 - i);
         i = Math.abs(i);

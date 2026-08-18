@@ -25,7 +25,7 @@ class GachaSceneView extends UiTickViewBase_1.UiTickViewBase
         };
         this.BKt = e =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 27, "GachaScene被关闭"), e && (this.OnAfterCloseUiScene(); ModelManager_1.ModelManager.GachaModel.CanCloseView = !0, UiManager_1.UiManager.IsViewShow(this.Info.Name) && this.CloseMe(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AfterCloseGachaScene))
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 28, "GachaScene被关闭"), e && (this.OnAfterCloseUiScene(); ModelManager_1.ModelManager.GachaModel.CanCloseView = !0, UiManager_1.UiManager.IsViewShow(this.Info.Name) && this.CloseMe(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AfterCloseGachaScene))
         }
     }
     OnAddEventListener()

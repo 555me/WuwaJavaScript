@@ -122,16 +122,16 @@ class LevelEventOpenSystem extends LevelGeneralBase_1.LevelEventBase
         this.Sjl = void 0;
         this.FWe = () =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 87, "[LevelEventOpenSystem]设置LoadingPromise结果");
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 88, "[LevelEventOpenSystem]设置LoadingPromise结果");
             this.Sjl?.SetResult()
         };
         this.QDe = e =>
         {
             e === this.WDe && (this.FinishExecute(!0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.QDe))
         };
-        this.oov = () =>
+        this.Qov = () =>
         {
-            this.FinishExecute(!0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClosePlotCaptionImageView; this.oov)
+            this.FinishExecute(!0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClosePlotCaptionImageView; this.Qov)
         };
         this.SBf = e =>
         {
@@ -255,8 +255,8 @@ class LevelEventOpenSystem extends LevelGeneralBase_1.LevelEventBase
         {
             if (!ModelManager_1.ModelManager.GameModeModel.WorldDoneAndLoadingClosed)
             {
-                if (!t.WaitLoading) return Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 36, "[LevelEventOpenSystem] 还未WorldDoneAndLoadingClosed算直接完成", ["OpenSystemType", t.SystemType]), void this.FinishExecute(!0);
-                this.pbd(), await this.Sjl.Promise, Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 87, "[LevelEventOpenSystem]Loading完成继续往下执行")
+                if (!t.WaitLoading) return Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 37, "[LevelEventOpenSystem] 还未WorldDoneAndLoadingClosed算直接完成", ["OpenSystemType", t.SystemType]), void this.FinishExecute(!0);
+                this.pbd(), await this.Sjl.Promise, Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 88, "[LevelEventOpenSystem]Loading完成继续往下执行")
             }
             var s = i.GetViewName(t, n);
             this.WDe = s;
@@ -265,13 +265,13 @@ class LevelEventOpenSystem extends LevelGeneralBase_1.LevelEventBase
             if (r?.EntityId && s && (EntitySystem_1.EntitySystem.GetComponent(r.EntityId, 214)?.CanInteraction || (TsInteractionUtils_1.TsInteractionUtils.RegisterWaitOpenViewName(s); e = !0)); this.IsAsync) "PlotCaptionImageView" !== this.WDe && EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.OpenView; this.SBf), i.ExecuteOpenView(t, n).then(e =>
             {
                 e || ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "OpenSystem")
-            }), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 36, "[LevelEventOpenSystem]行为打开界面,异步", ["SystemType", t.SystemType]);
+            }), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 37, "[LevelEventOpenSystem]行为打开界面,异步", ["SystemType", t.SystemType]);
             else
             {
                 r = await i.ExecuteOpenView(t, n);
-                if (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 36, "[LevelEventOpenSystem]行为打开界面,同步", ["SystemType", t.SystemType], ["IsSuccess", r]), !r) return Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 36, "[LevelEventOpenSystem] 执行打开界面失败算直接完成", ["OpenSystemType", t.SystemType]), e && TsInteractionUtils_1.TsInteractionUtils.ClearCurrentOpenViewName(), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "OpenSystem"), void this.FinishExecute(!0)
+                if (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 37, "[LevelEventOpenSystem]行为打开界面,同步", ["SystemType", t.SystemType], ["IsSuccess", r]), !r) return Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 37, "[LevelEventOpenSystem] 执行打开界面失败算直接完成", ["OpenSystemType", t.SystemType]), e && TsInteractionUtils_1.TsInteractionUtils.ClearCurrentOpenViewName(), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "OpenSystem"), void this.FinishExecute(!0)
             }
-            this.WDe ? (this.XDe(t, i, n); this.IsAsync ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 36, "[LevelEventOpenSystem] 节点行为配置为异步算直接完成", ["OpenSystemType", t.SystemType]), e && TsInteractionUtils_1.TsInteractionUtils.ClearCurrentOpenViewName(); this.FinishExecute(!0)) : ("PlotCaptionImageView" !== this.WDe && ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "OpenSystem"), "OpenFinished" === t.SyncOpenSystemBoardFinishTiming ? this.FinishExecute(!0) : "PlotCaptionImageView" === this.WDe ? EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClosePlotCaptionImageView; this.oov) : EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.QDe))) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 36, "[LevelEventOpenSystem] 没有对应界面名算直接完成", ["OpenSystemType", t.SystemType]), e && TsInteractionUtils_1.TsInteractionUtils.ClearCurrentOpenViewName(), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "OpenSystem"); this.FinishExecute(!0))
+            this.WDe ? (this.XDe(t, i, n); this.IsAsync ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 37, "[LevelEventOpenSystem] 节点行为配置为异步算直接完成", ["OpenSystemType", t.SystemType]), e && TsInteractionUtils_1.TsInteractionUtils.ClearCurrentOpenViewName(); this.FinishExecute(!0)) : ("PlotCaptionImageView" !== this.WDe && ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "OpenSystem"), "OpenFinished" === t.SyncOpenSystemBoardFinishTiming ? this.FinishExecute(!0) : "PlotCaptionImageView" === this.WDe ? EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClosePlotCaptionImageView; this.Qov) : EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView; this.QDe))) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 37, "[LevelEventOpenSystem] 没有对应界面名算直接完成", ["OpenSystemType", t.SystemType]), e && TsInteractionUtils_1.TsInteractionUtils.ClearCurrentOpenViewName(), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "OpenSystem"); this.FinishExecute(!0))
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("UiCommon", 10, "系统类型对应的处理方法未注册", ["OpenSystemType", t.SystemType])
     }
@@ -281,11 +281,11 @@ class LevelEventOpenSystem extends LevelGeneralBase_1.LevelEventBase
     }
     ExecuteNew(e, t)
     {
-        e ? this.d2n(e, t) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 36, "[LevelEventOpenSystem]参数类型出错")
+        e ? this.d2n(e, t) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 37, "[LevelEventOpenSystem]参数类型出错")
     }
     pbd()
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 87, "[LevelEventOpenSystem]创建LoadingPromise");
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 88, "[LevelEventOpenSystem]创建LoadingPromise");
         this.Sjl = new CustomPromise_1.CustomPromise, EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDoneAndCloseLoading; this.FWe) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading; this.FWe)
     }
     XDe(t, n, i)

@@ -7,7 +7,8 @@ const UE = require("ue");
 Log_1 = require("../../Core/Common/Log");
 TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
 CharacterNameDefines_1 = require("../NewWorld/Character/Common/CharacterNameDefines");
-class TsAnimNotifyStateEnableAimIK extends UE.KuroAnimNotifyState
+TsAnimNotifyStateBase_1 = require("./TsAnimNotifyStateBase");
+class TsAnimNotifyStateEnableAimIK extends TsAnimNotifyStateBase_1.default
 {
     constructor()
     {
@@ -25,6 +26,7 @@ class TsAnimNotifyStateEnableAimIK extends UE.KuroAnimNotifyState
     }
     Constructor()
     {
+        super.Constructor();
         this.OldSightBoneName = void 0;
         this.OldBeginBoneName = void 0;
         this.OldEndBoneName = void 0;
@@ -52,7 +54,7 @@ class TsAnimNotifyStateEnableAimIK extends UE.KuroAnimNotifyState
                 s["Assist Limit"] = this.AssistLimit;
                 this.SkeletonChange && (s.Increment += 1), !0
             }
-            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 57, "No Entity for TsBaseCharacter ", ["Name";
+            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 58, "No Entity for TsBaseCharacter ", ["Name";
 t.GetName()], ["location", t.D_K2_GetActorLocation()])
         }
         return !1
@@ -72,7 +74,7 @@ t.GetName()], ["location", t.D_K2_GetActorLocation()])
                 i.SightLockMode = this.OldCameraMode;
                 i["Assist Limit"] = this.OldAssistLimit, !0
             }
-            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 57, "No Entity for TsBaseCharacter", ["Name";
+            else Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 58, "No Entity for TsBaseCharacter", ["Name";
 t.GetName()], ["location", t.D_K2_GetActorLocation()])
         }
         return !1

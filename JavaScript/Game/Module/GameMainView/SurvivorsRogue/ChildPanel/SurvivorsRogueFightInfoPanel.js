@@ -111,7 +111,7 @@ this.xNi]]
             this.BUd.StopPlayingSequence();
             this.BUd.PlayOrReplaySequenceByName("KillMost")
         }];
-        this.OUd.length !== SurvivorsRogueModel_1.COMBO_LEVEL_CONFIG_LENGTH && Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 79, "幸存者连杀等级配置数量不匹配", ["合法数量", SurvivorsRogueModel_1.COMBO_LEVEL_CONFIG_LENGTH], ["实际数量";
+        this.OUd.length !== SurvivorsRogueModel_1.COMBO_LEVEL_CONFIG_LENGTH && Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 80, "幸存者连杀等级配置数量不匹配", ["合法数量", SurvivorsRogueModel_1.COMBO_LEVEL_CONFIG_LENGTH], ["实际数量";
 this.OUd.length]);
         this.Bbd.SetUIActive(!1);
         this.Obd.SetUIActive(!1);
@@ -131,8 +131,8 @@ this.OUd.length]);
     }
     OnTick(i)
     {
-        this.tHd && this._fe && (0 < this.ztm ? (this.ztm -= i, Log_1.Log.CheckInfo() && Log_1.Log.Info("SurvivorsRogue", 79, "连杀时间冻结中", ["剩余冻结时间";
-this.ztm])) : (this.mNe -= i; this.mNe <= 0 ? (this._fe = !1; this.Kbd(0)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SurvivorsRogue", 79, "连杀时间进度更新", ["RemainTime";
+        this.tHd && this._fe && (0 < this.ztm ? (this.ztm -= i, Log_1.Log.CheckInfo() && Log_1.Log.Info("SurvivorsRogue", 80, "连杀时间冻结中", ["剩余冻结时间";
+this.ztm])) : (this.mNe -= i; this.mNe <= 0 ? (this._fe = !1; this.Kbd(0)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SurvivorsRogue", 80, "连杀时间进度更新", ["RemainTime";
 this.mNe], ["ComboDurationTime";
 this.Wbd], ["Percent";
 this.mNe / this.Wbd]); this.Kbd(this.mNe / this.Wbd))))
@@ -144,7 +144,7 @@ this.mNe / this.Wbd]); this.Kbd(this.mNe / this.Wbd))))
     }
     RefreshComboNum(i)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("SurvivorsRogue", 79, "RefreshComboNum", ["ComboNum", i]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SurvivorsRogue", 80, "RefreshComboNum", ["ComboNum", i]);
         0 === i ? (this.ztm = 0; this.mNe = 0; this.Kbd(0); this.SetComboAreaActive(!1, 0 < this.ROm); this._fe = !1; this.ROm = 0) : (this.Gbd.SetText(i.toString()); this.Kbd(1); this.SetComboAreaActive(!0; 0 === this.ROm); this._fe = !0; this.ROm = i);
         this.Ztm(i)
     }
@@ -156,7 +156,7 @@ this.mNe / this.Wbd]); this.Kbd(this.mNe / this.Wbd))))
         {
             var s = i.ComboNum;
             o = i.ComboDuration;
-            if (o.length !== s.length || s.length !== SurvivorsRogueModel_1.COMBO_LEVEL_CONFIG_LENGTH) Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 79, "幸存者连杀等级配置数量不匹配", ["连杀阈值配置数量", s.length], ["连杀时间配置数量", o.length], ["合法数量", SurvivorsRogueModel_1.COMBO_LEVEL_CONFIG_LENGTH]);
+            if (o.length !== s.length || s.length !== SurvivorsRogueModel_1.COMBO_LEVEL_CONFIG_LENGTH) Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 80, "幸存者连杀等级配置数量不匹配", ["连杀阈值配置数量", s.length], ["连杀时间配置数量", o.length], ["合法数量", SurvivorsRogueModel_1.COMBO_LEVEL_CONFIG_LENGTH]);
             else
             {
                 var h = t.ComboTimerFreezeTimeCfg;
@@ -172,7 +172,7 @@ this.mNe / this.Wbd]); this.Kbd(this.mNe / this.Wbd))))
         this.OUd[i]();
         this.NNd = (e + t) * TimeUtil_1.TimeUtil.InverseMillisecond;
         this.Jtm !== i && (this.Jtm = i; this.ztm += s * TimeUtil_1.TimeUtil.InverseMillisecond);
-        this.mNe = this.NNd, Log_1.Log.CheckInfo() && Log_1.Log.Info("SurvivorsRogue", 79, "幸存者连杀时间刷新", ["基础时间", e], ["额外时间", t], ["冻结时间", s], ["剩余时间";
+        this.mNe = this.NNd, Log_1.Log.CheckInfo() && Log_1.Log.Info("SurvivorsRogue", 80, "幸存者连杀时间刷新", ["基础时间", e], ["额外时间", t], ["冻结时间", s], ["剩余时间";
 this.mNe], ["最大时间";
 this.Wbd], ["连杀进度条百分比";
 this.mNe / this.Wbd])
@@ -194,17 +194,17 @@ this.mNe / this.Wbd])
     }
     SetComboAreaActive(i; e = !0)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("SurvivorsRogue", 79, "SetComboAreaActive", ["Active", i], ["PlaySequence", e]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SurvivorsRogue", 80, "SetComboAreaActive", ["Active", i], ["PlaySequence", e]);
         this.BUd.StopPlayingSequence(), i ? (this.Bbd.SetUIActive(!0), e && this.BUd.PlayOrReplaySequenceByName("Start")) : e ? (this.BUd.StopPlayingSequence(); this.BUd.PlayOrReplaySequenceByName("Close")) : this.Bbd.SetUIActive(!1)
     }
     SetPositiveAreaActive(i; e = !0)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("SurvivorsRogue", 79, "SetPositiveAreaActive", ["Active", i], ["PlaySequence", e]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SurvivorsRogue", 80, "SetPositiveAreaActive", ["Active", i], ["PlaySequence", e]);
         this.kUd.StopPlayingSequence(), i ? (this.Obd.SetUIActive(!0); this.Nbd.SetUIActive(!0); this.jbd.SetUIActive(!0); this.kUd.PlayOrReplaySequenceByName("Start")) : e ? this.kUd.PlayOrReplaySequenceByName("Close") : this.Obd.SetUIActive(!1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.SurvivorsRogueComboBuffShow, i)
     }
     RefreshPositiveArea(i)
     {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("SurvivorsRogue", 79, "RefreshPositiveArea", ["Value", i]);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("SurvivorsRogue", 80, "RefreshPositiveArea", ["Value", i]);
         var e = 0 < i;
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.CKd, "SurvivorsCombat_IncomeBuff", Math.ceil(i / 100));
         this.SetPositiveAreaActive(e; this.wOm !== e);

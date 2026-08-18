@@ -72,7 +72,7 @@ class PunishReportMarkItem extends ConfigMarkItem_1.ConfigMarkItem
         };
         t = this.MarkConfig.RelativeId;
         r = ConfigManager_1.ConfigManager.WorldMapConfig.GetPunishReportConfig(t);
-        if (void 0 === r) MapLogger_1.MapLogger.ErrorOnce(t, 63, "[地图系统]->讨伐报告标记获取配置失败", ["levelPlayId", t]);
+        if (void 0 === r) MapLogger_1.MapLogger.ErrorOnce(t, 64, "[地图系统]->讨伐报告标记获取配置失败", ["levelPlayId", t]);
         else
         {
             for (const s of [ModelManager_1.ModelManager.WorldModel.GetWorldStateGeneric(r.Cond1Key), ModelManager_1.ModelManager.WorldModel.GetWorldStateGeneric(r.Cond2ey), ModelManager_1.ModelManager.WorldModel.GetWorldStateGeneric(r.Cond3Key)]) s ? e.States.push(1) : e.States.push(0);

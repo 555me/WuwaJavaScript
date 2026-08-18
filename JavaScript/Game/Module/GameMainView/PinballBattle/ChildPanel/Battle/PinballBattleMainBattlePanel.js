@@ -54,7 +54,7 @@ class PinballBattleMainBattlePanel extends BattleChildViewPanel_1.BattleChildVie
         this.Hea = void 0;
         this.oCC = void 0;
         this.mfp = void 0;
-        this.zzp = !0;
+        this.tJp = !0;
         this.gfp = !1;
         this.gVC = 0;
         this.HOu = void 0;
@@ -89,9 +89,9 @@ class PinballBattleMainBattlePanel extends BattleChildViewPanel_1.BattleChildVie
                 t.StartClickCooldown()
             })
         };
-        this.NKp = () =>
+        this.$Kp = () =>
         {
-            this.Ro0()
+            this.Do0()
         };
         this.iCC = t =>
         {
@@ -106,7 +106,7 @@ class PinballBattleMainBattlePanel extends BattleChildViewPanel_1.BattleChildVie
         };
         this.CwC = t =>
         {
-            0 === this.gVC && 0 < t ? this.Jzp("Combo_In") : 0 < this.gVC && 0 === t ? this.Jzp("Combo_Out") : this.Jzp("Combo_Up"), 0 !== (this.gVC = t) && (this.EUC?.SetUIActive(!0); this.aRd?.SetText(t.toString()))
+            0 === this.gVC && 0 < t ? this.iJp("Combo_In") : 0 < this.gVC && 0 === t ? this.iJp("Combo_Out") : this.iJp("Combo_Up"), 0 !== (this.gVC = t) && (this.EUC?.SetUIActive(!0); this.aRd?.SetText(t.toString()))
         };
         this.Mup = t =>
         {
@@ -130,7 +130,7 @@ class PinballBattleMainBattlePanel extends BattleChildViewPanel_1.BattleChildVie
         this.DjC = () =>
         {
             var t = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubController;
-            this.Zzp(t) && t.OnInputUseTeamSkill(DASH_SKILL_INDEX)
+            this.rJp(t) && t.OnInputUseTeamSkill(DASH_SKILL_INDEX)
         };
         this.Zs_ = () =>
         {
@@ -143,7 +143,7 @@ class PinballBattleMainBattlePanel extends BattleChildViewPanel_1.BattleChildVie
         this.xjC = t =>
         {
             var e = t.SkillComp_?.AttrSet_;
-            e ? (this.BindDashAttrDelegate(e); this.BjC()) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 90, "实体没有属性组件！EntityId：" + t.EntityId_)
+            e ? (this.BindDashAttrDelegate(e); this.BjC()) : Log_1.Log.CheckError() && Log_1.Log.Error("PinballBattle", 91, "实体没有属性组件！EntityId：" + t.EntityId_)
         };
         this.pfp = (t, e) =>
         {
@@ -191,22 +191,13 @@ class PinballBattleMainBattlePanel extends BattleChildViewPanel_1.BattleChildVie
     {
         this.RefreshRoleSkillItemList();
         this.iHd();
-        this.QIg(!0);
-        this.tJp();
-        this.Ro0()
-    }
-    OnHideBattleChildViewPanel()
-    {
-        this.QIg(!1)
+        this.nJp();
+        this.Do0()
     }
     OnTickBattleChildViewPanel(t)
     {
         this.Mfp(t * Time_1.Time.TimeDilation);
-        this.eJp()
-    }
-    QIg(t)
-    {
-        ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.SetChildVisible(0, 16, t, !0), ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.SetChildVisible(0, 0, t, !0), ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.SetChildVisible(0, 26, t, !0)
+        this.oJp()
     }
     nit()
     {
@@ -224,11 +215,11 @@ class PinballBattleMainBattlePanel extends BattleChildViewPanel_1.BattleChildVie
     }
     AddEvents()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballEntityHpChanged; this.iCC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballScoreChanged; this.CMC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballComboChanged; this.CwC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballEntityCreated; this.Ecu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnKscPlayerCreate; this.F$C), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballBattleViewSwitchIn; this.NKp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballFirstLaunch; this.Cfp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballFeverChange; this.ffp)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballEntityHpChanged; this.iCC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballScoreChanged; this.CMC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballComboChanged; this.CwC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballEntityCreated; this.Ecu), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnKscPlayerCreate; this.F$C), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballBattleViewSwitchIn; this.$Kp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballFirstLaunch; this.Cfp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPinballFeverChange; this.ffp)
     }
     RemoveEvents()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballEntityHpChanged; this.iCC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballScoreChanged; this.CMC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballComboChanged; this.CwC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballEntityCreated; this.Ecu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnKscPlayerCreate; this.F$C), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballBattleViewSwitchIn; this.NKp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballFirstLaunch; this.Cfp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballFeverChange; this.ffp)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballEntityHpChanged; this.iCC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballScoreChanged; this.CMC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballComboChanged; this.CwC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballEntityCreated; this.Ecu), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnKscPlayerCreate; this.F$C), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballBattleViewSwitchIn; this.$Kp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballFirstLaunch; this.Cfp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPinballFeverChange; this.ffp)
     }
     Z2f()
     {
@@ -237,12 +228,12 @@ class PinballBattleMainBattlePanel extends BattleChildViewPanel_1.BattleChildVie
         this.GetButton(18)?.OnPointDownCallBack.Bind(this.WIp);
         this.GetButton(1)?.OnPointDownCallBack.Bind(this.Zs_)
     }
-    Ro0()
+    Do0()
     {
         this.Hea?.StopSequenceByKey("Switch_Out", !1, !0);
         this.Hea?.PlayOrReplaySequenceByName("Switch_In")
     }
-    Jzp(t)
+    iJp(t)
     {
         for (const e of comboSeqNames) e !== t && this.Hea?.StopSequenceByKey(e, !1, !0);
         this.Hea?.PlayOrReplaySequenceByName(t)
@@ -300,9 +291,9 @@ class PinballBattleMainBattlePanel extends BattleChildViewPanel_1.BattleChildVie
             }
         }
     }
-    tJp()
+    nJp()
     {
-        this.eJp();
+        this.oJp();
         this.BjC()
     }
     iHd()
@@ -325,11 +316,11 @@ class PinballBattleMainBattlePanel extends BattleChildViewPanel_1.BattleChildVie
             e < i.length ? t.Refresh(i[e]) : t.Refresh(CommonDefine_1.INVALID_VALUE)
         })
     }
-    Zzp(t)
+    rJp(t)
     {
-        return this.iJp(t) && 0 !== Time_1.Time.TimeDilation && !t.LaunchPhaseController?.IsActive()
+        return this.sJp(t) && 0 !== Time_1.Time.TimeDilation && !t.LaunchPhaseController?.IsActive()
     }
-    iJp(t)
+    sJp(t)
     {
         var e;
         return !(!this.oCC || !t) && void 0 !== (e = t.GetDashNeedCost()) && (this.oCC.Attrs_.Get(dashAttrType) ?? 0) >= e && !t.IsInDashCd()
@@ -355,11 +346,11 @@ class PinballBattleMainBattlePanel extends BattleChildViewPanel_1.BattleChildVie
     {
         void 0 !== this.oCC && (this.oCC.RemoveAttrListen(dashAttrType; this.mfp); this.oCC.RemoveAttrListen(dashMaxAttrType; this.mfp), (this.oCC = void 0, puerts_1.releaseManualReleaseDelegate)(this.pfp); this.mfp = void 0)
     }
-    eJp()
+    oJp()
     {
         var t = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubController;
-        t = void 0 !== t && this.iJp(t);
-        t !== this.zzp && (this.zzp = t; this.HOu?.SetSelfInteractive(t))
+        t = void 0 !== t && this.sJp(t);
+        t !== this.tJp && (this.tJp = t; this.HOu?.SetSelfInteractive(t))
     }
     Sfp()
     {

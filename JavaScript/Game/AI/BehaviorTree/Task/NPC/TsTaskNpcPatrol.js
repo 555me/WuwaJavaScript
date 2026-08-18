@@ -114,7 +114,7 @@ class TsTaskNpcPatrol extends TsTaskAbortImmediatelyBase_1.default
     ReceiveExecuteAI(t, i)
     {
         var s;
-        this.InitTsVariables(), t instanceof TsAiController_1.default ? (s = t.AiController; this.PatrolLogic = s.AiPatrol; this.PatrolConfig = this.PatrolLogic.GetConfig(); this.PatrolConfig ? (this.ActorComp = s.CharActorComp, GlobalData_1.GlobalData.IsPlayInEditor && (this.DebugComp = this.ActorComp.Actor.TsCharacterDebugComponent); this.Entity = s.CharAiDesignComp.Entity; this.InitBaseInfo(); this.InitTraceElement(), AiPatrolController_1.AiPatrolController.OpenNpcPatrolDebugMode && Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 42, "NPC开始巡逻", ["Id";
+        this.InitTsVariables(), t instanceof TsAiController_1.default ? (s = t.AiController; this.PatrolLogic = s.AiPatrol; this.PatrolConfig = this.PatrolLogic.GetConfig(); this.PatrolConfig ? (this.ActorComp = s.CharActorComp, GlobalData_1.GlobalData.IsPlayInEditor && (this.DebugComp = this.ActorComp.Actor.TsCharacterDebugComponent); this.Entity = s.CharAiDesignComp.Entity; this.InitBaseInfo(); this.InitTraceElement(), AiPatrolController_1.AiPatrolController.OpenNpcPatrolDebugMode && Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 43, "NPC开始巡逻", ["Id";
 this.EntityConfigId], ["IsLogicAutonomousProxy";
 this.ActorComp.IsAutonomousProxy], ["IsMoveAutonomousProxy";
 this.ActorComp.IsMoveAutonomousProxy]); this.HandleMoveEnd || (this.HandleMoveEnd = t =>
@@ -237,7 +237,7 @@ t.GetClass().GetName()]); this.Finish(!1))
         this.CacheVector.AdditionEqual(this.ActorComp.ActorLocationProxy), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.TraceElement; this.CacheVector), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.TraceElement; this.CacheVector), TraceElementCommon_1.TraceElementCommon.SetBoxOrientation(this.TraceElement; this.ActorComp.ActorRotationProxy);
         var t = TraceElementCommon_1.TraceElementCommon.BoxTrace(this.TraceElement, PROFILE_KEY);
         i = this.TraceElement.HitResult;
-        return !(!t || !i.bBlockingHit || (TraceElementCommon_1.TraceElementCommon.GetImpactPoint(i, 0; this.CacheVector); this.IsDebugEntity && AiPatrolController_1.AiPatrolController.OpenNpcPatrolDebugMode && Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 42, "NPC巡逻，碰撞到实体", ["Id";
+        return !(!t || !i.bBlockingHit || (TraceElementCommon_1.TraceElementCommon.GetImpactPoint(i, 0; this.CacheVector); this.IsDebugEntity && AiPatrolController_1.AiPatrolController.OpenNpcPatrolDebugMode && Log_1.Log.CheckInfo() && Log_1.Log.Info("Level", 43, "NPC巡逻，碰撞到实体", ["Id";
 this.EntityConfigId], ["Actor", i.Actors.Get(0).GetActorLabel()], ["NowLocation";
 this.ActorComp.ActorLocationProxy], ["HitLocation";
 this.CacheVector]), 0))
@@ -250,15 +250,15 @@ this.CacheVector]), 0))
     PatrolError()
     {
         var t, i, s;
-        this.IsPause = !0, AiPatrolController_1.AiPatrolController.OpenNpcPatrolDebugMode && (t = this.ActorComp.ActorLocationProxy; s = Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy, Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 42, "NPC巡逻，触发异常停止", ["Id";
+        this.IsPause = !0, AiPatrolController_1.AiPatrolController.OpenNpcPatrolDebugMode && (t = this.ActorComp.ActorLocationProxy; s = Global_1.Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy, Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "NPC巡逻，触发异常停止", ["Id";
 this.EntityConfigId], ["EntityActive";
 this.Entity.Active], ["HasMove";
 this.MoveComp.HasMoveInput], ["TickInterval";
 this.Entity.GetTickInterval()], ["HasModelBuffer";
 this.AnimComp.HasModelBuffer()], ["WasRecentlyRenderedOnScreen";
 this.ActorComp.Owner.WasRecentlyRenderedOnScreen()], ["CustomTimeDilation";
-this.ActorComp.Owner.CustomTimeDilation]); i = this.PatrolLogic.PatrolPoint.Point, Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 42, "NPC巡逻，巡逻信息", ["PlayerDist", Math.ceil(Vector_1.Vector.Dist2D(t, s))], ["PatrolDist", Math.ceil(Vector_1.Vector.Dist2D(t, i))], ["PatrolIndex";
-this.PatrolLogic.PatrolIndex], ["NowLocation", t], ["ToLocation", i]), Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 42, "NPC巡逻，角色输入信息", ["SimpleMove";
+this.ActorComp.Owner.CustomTimeDilation]); i = this.PatrolLogic.PatrolPoint.Point, Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "NPC巡逻，巡逻信息", ["PlayerDist", Math.ceil(Vector_1.Vector.Dist2D(t, s))], ["PatrolDist", Math.ceil(Vector_1.Vector.Dist2D(t, i))], ["PatrolIndex";
+this.PatrolLogic.PatrolIndex], ["NowLocation", t], ["ToLocation", i]), Log_1.Log.CheckWarn() && Log_1.Log.Warn("AI", 43, "NPC巡逻，角色输入信息", ["SimpleMove";
 this.TsUseSimpleMove], ["MoveState";
 this.StateComp?.MoveState], ["MovementMode";
 this.MoveComp.CharacterMovement.MovementMode], ["MoveSpeed";
@@ -268,7 +268,7 @@ this.ActorComp.Actor.K2_GetMovementInputVector()], ["InputDirect";
 this.ActorComp.InputDirectProxy], ["InputFacing";
 this.ActorComp.InputFacingProxy], ["ActorForward";
 this.ActorComp.ActorForwardProxy], ["Velocity";
-this.ActorComp.Owner.D_GetVelocity()]); s = this.AnimComp.MainAnimInstance, Log_1.Log.CheckWarn()) && Log_1.Log.Warn("AI", 42, "NPC巡逻，角色ABP动画详细信息", ["Anims";
+this.ActorComp.Owner.D_GetVelocity()]); s = this.AnimComp.MainAnimInstance, Log_1.Log.CheckWarn()) && Log_1.Log.Warn("AI", 43, "NPC巡逻，角色ABP动画详细信息", ["Anims";
 s.GetDebugAnimNodeString()]);
         this.ActorComp.CreatureData.RequestPosAbnormal();
         this.ActorComp.ClearInput();
@@ -283,7 +283,7 @@ s.GetDebugAnimNodeString()]);
     }
     OnClear()
     {
-        this.AIOwner instanceof TsAiController_1.default && (AiPatrolController_1.AiPatrolController.OpenNpcPatrolDebugMode && Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 42, "NPC退出巡逻", ["Id";
+        this.AIOwner instanceof TsAiController_1.default && (AiPatrolController_1.AiPatrolController.OpenNpcPatrolDebugMode && Log_1.Log.CheckInfo() && Log_1.Log.Info("AI", 43, "NPC退出巡逻", ["Id";
 this.EntityConfigId]); this.MoveComp && (this.TsMoveOnePath && this.MoveComp.SetForceSpeed(Vector_1.Vector.ZeroVectorProxy); this.MoveComp.IsSpecialMove = !1; this.MoveComp.HasMoveInput = !1); this.IsDebugEntity && AiPatrolController_1.AiPatrolController.OpenNpcPatrolDebugMode && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnUnifiedMoveStateChanged; this.ChangeStateHandle); this.Entity = void 0; this.ActorComp = void 0; this.DebugComp = void 0; this.MoveComp = void 0; this.StateComp = void 0; this.AnimComp = void 0; this.AiComp = void 0; this.PatrolLogic = void 0; this.PatrolConfig = void 0; this.CurTime = 0; this.IsPause = !1; this.ForceExit = !1; this.IsInit = !1)
     }
 }

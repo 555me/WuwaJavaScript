@@ -20,7 +20,7 @@ class MoraleSumAreaMapPanel extends UiPanelBase_1.UiPanelBase
         this.AreaPlotPanel = void 0;
         this.OnBtnSelf = () =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "点击了区域总览 - 单个区域地图面板", ["AreaId";
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70, "点击了区域总览 - 单个区域地图面板", ["AreaId";
 this.AreaData.Id]), UiManager_1.UiManager.OpenView("MoraleAreaInfoView",
             {
                 AreaId: this.AreaData.Id
@@ -84,7 +84,7 @@ this.OnBtnSelf]]
     }
     LogIdList(e, t)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, t, ["格子列表", e], ["区域id";
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 70, t, ["格子列表", e], ["区域id";
 this.AreaData.Id])
     }
     GetBelongCurAreaPlotItemList(e)

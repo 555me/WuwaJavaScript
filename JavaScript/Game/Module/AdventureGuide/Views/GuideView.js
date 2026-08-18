@@ -65,7 +65,7 @@ class AdventureGuideView extends UiViewBase_1.UiViewBase
             var o = this.TabComponent.GetTabItemByIndex(e);
             this.TabViewComponent.ToggleCallBack(t, i, o; this.T6e);
             this.I6e = e;
-            this.Vnv()
+            this.Gsv()
         };
         this.yqe = e =>
         {
@@ -102,7 +102,7 @@ class AdventureGuideView extends UiViewBase_1.UiViewBase
         {
             UiManager_1.UiManager.CloseView("AdventureGuideView")
         };
-        this.S5p = () =>
+        this.R5p = () =>
         {
             var e = ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId;
             0 === e || RoleDevelopUtil_1.RoleDevelopUtil.IsAnyProspectRole(e) ? ControllerHolder_1.ControllerHolder.ChannelController.OpenGameIntroduction() : ControllerHolder_1.ControllerHolder.ChannelController.OpenGameIntroductionByRoleId(e)
@@ -122,7 +122,7 @@ class AdventureGuideView extends UiViewBase_1.UiViewBase
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIButtonComponent], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIButtonComponent]];
         this.BtnBindInfo = [[0;
 this.B6e], [6;
-this.S5p]]
+this.R5p]]
     }
     OnAddEventListener()
     {
@@ -171,7 +171,7 @@ this.S5p]]
         this.TabComponent.SetCanChange(this.CanToggleChange);
         this.TabViewComponent = new TabViewComponent_1.TabViewComponent(this.GetItem(2)), await this.RebuildTabItem()
     }
-    Vnv()
+    Gsv()
     {
         var e = this.TabDataList[this.I6e].ChildViewName;
         this.GetButton(6)?.RootUIComp.SetUIActive(ModelManager_1.ModelManager.FunctionModel.IsOpen(10097) && "NewSoundAreaView" === e)
@@ -196,7 +196,7 @@ this.S5p]]
     }
     SetTabViewOpenData(e)
     {
-        this.T6e = e
+        (this.T6e = e).OpenTabViewName && (this.I6e = this.x6e(e.OpenTabViewName))
     }
     OnBeforeDestroy()
     {
@@ -210,7 +210,7 @@ this.S5p]]
         const t = Number(e[0]);
         var i = this.TabComponent.GetTabItemByIndex(this.TabDataList.findIndex(e => e.Id === t)).GetRootItem();
         if (i) return [i, i];
-        Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 53, "聚焦引导extraParam项配置有误", ["configParams", e])
+        Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 54, "聚焦引导extraParam项配置有误", ["configParams", e])
     }
 }
 exports.AdventureGuideView = AdventureGuideView;

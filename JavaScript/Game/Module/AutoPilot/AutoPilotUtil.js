@@ -6,123 +6,137 @@ Object.defineProperty(exports, "__esModule",
 exports.AutoPilotUtil = void 0;
 const UE = require("ue");
 Stats_1 = require("../../../Core/Common/Stats");
+Rotator_1 = require("../../../Core/Utils/Math/Rotator");
 Vector_1 = require("../../../Core/Utils/Math/Vector");
 Vector2D_1 = require("../../../Core/Utils/Math/Vector2D");
 GlobalData_1 = require("../../GlobalData");
+ControllerHolder_1 = require("../../Manager/ControllerHolder");
 ModelManager_1 = require("../../Manager/ModelManager");
 MapUtil_1 = require("../Map/MapUtil");
 class AutoPilotUtil
 {
-    static GenerateAllSplinePoints(i, e, o, r, a)
+    static GenerateAllSplinePoints(e, o, i, r, a)
+    {
+        o.Empty();
+        let l = 0;
+        var s = e.length;
+        for (let t = 0; t < s; t++)
+        {
+            var n = e[t];
+            h = n.RoadSpline;
+            h && (l += this.J8m(h, t, s, o, i, r, a?.get(n.Id)))
+        }
+        return l
+    }
+    static GenerateSingleSplinePoints(t, e)
     {
         e.Empty();
-        let s = 0;
-        var l = i.length;
-        for (let t = 0; t < l; t++)
-        {
-            var n = i[t];
-            h = n.RoadSpline;
-            h && (s += this.J8m(h, t, l, e, o, r, a?.get(n.Id)))
-        }
-        return s
+        this.GenerateSplinePoints(t, 0; t.GetSplineLength(), e, !0, !0)
     }
-    static GenerateSingleSplinePoints(t, i)
-    {
-        i.Empty();
-        this.GenerateSplinePoints(t, 0; t.GetSplineLength(), i, !0, !0)
-    }
-    static J8m(t, i, e, o, r, a, s)
+    static J8m(t, e, o, i, r, a, l)
     {
         this.V_g.Start();
-        var l = t.GetSplineLength();
+        var s = t.GetSplineLength();
         let n = 0;
-        h = l;
+        h = s;
         c = 0;
         u = !1;
         _ = !1;
-        return 1 === e && r && a ? (n = this.GetDistanceAlongSplineAtWorldLocation(t, r); h = this.GetDistanceAlongSplineAtWorldLocation(t, a); c = h - n; u = !0; _ = !0) : 0 === i && r ? (n = this.GetDistanceAlongSplineAtWorldLocation(t, r); c = l - n; u = !0) : i === e - 1 && a ? (h = this.GetDistanceAlongSplineAtWorldLocation(t, a); c = h; _ = !0) : c = l;
+        return 1 === o && r && a ? (n = this.GetDistanceAlongSplineAtWorldLocation(t, r); h = this.GetDistanceAlongSplineAtWorldLocation(t, a); c = h - n; u = !0; _ = !0) : 0 === e && r ? (n = this.GetDistanceAlongSplineAtWorldLocation(t, r); c = s - n; u = !0) : e === o - 1 && a ? (h = this.GetDistanceAlongSplineAtWorldLocation(t, a); c = h; _ = !0) : c = s;
         this.V_g.Stop();
-        this.GenerateSplinePoints(t, n, h, o, u, _, s), c
+        this.GenerateSplinePoints(t, n, h, i, u, _, l), c
     }
-    static GetDistanceAlongSplineAtWorldLocation(t, i)
+    static GetDistanceAlongSplineAtWorldLocation(t, e)
     {
         this._gg.Start();
-        i = t.D_FindInputKeyClosestToWorldLocation(i.ToUeVector(!0));
-        t = t.GetDistanceAlongSplineAtSplineInputKey(i);
+        e = t.D_FindInputKeyClosestToWorldLocation(e.ToUeVector(!0));
+        t = t.GetDistanceAlongSplineAtSplineInputKey(e);
         return this._gg.Stop(), t
     }
-    static GenerateSplinePoints(i, e, t, o, r, a, s)
+    static GenerateSplinePoints(e, o, t, i, r, a, l)
     {
-        var l = t - e;
+        var s = t - o;
         n = ModelManager_1.ModelManager.AutoPilotModel.HighLightSampleDist;
-        if (!(l < n))
+        if (!(s < n))
         {
-            this.G_g.Start(), r && (o.Add(this.d0n(e, i)), s?.push(e));
-            var h = Math.floor(l / n);
+            this.G_g.Start(), r && (i.Add(this.d0n(o, e)), l?.push(o));
+            var h = Math.floor(s / n);
             for (let t = 1; t <= h; t++)
             {
-                var c = e + t * n;
-                o.Add(this.d0n(c, i)), s?.push(c)
+                var c = o + t * n;
+                i.Add(this.d0n(c, e)), l?.push(c)
             }
-            a && (o.Add(this.d0n(t, i)), s?.push(t));
+            a && (i.Add(this.d0n(t, e)), l?.push(t));
             this.G_g.Stop()
         }
     }
-    static d0n(t, i)
+    static d0n(t, e)
     {
-        i = i.D_GetLocationAtDistanceAlongSpline(t, 1);
-        this.CTn.Set(i.X, i.Y), MapUtil_1.MapUtil.WorldPosition2UiPosition2D(this.CTn; this.Q8m);
+        e = e.D_GetLocationAtDistanceAlongSpline(t, 1);
+        this.CTn.Set(e.X, e.Y), MapUtil_1.MapUtil.WorldPosition2UiPosition2D(this.CTn; this.Q8m);
         t = this.Q8m.ToUeVector2D(!0);
         return t
     }
-    static ProcessSplinePointsForAutoPilotRoute(t, i, o, r)
+    static ProcessSplinePointsForAutoPilotRoute(t, e, i, r)
     {
         if (r.has(t.Id))
         {
             this.ugg.Start();
-            var a, s;
-            l = this.GetDistanceAlongSplineAtWorldLocation(t.RoadSpline, o);
-            let e = 0;
+            var a, l;
+            s = this.GetDistanceAlongSplineAtWorldLocation(t.RoadSpline, i);
+            let o = 0;
             this.gz.length = 0;
-            for ([a, s] of r)
+            for ([a, l] of r)
             {
                 if (a === t.Id)
                 {
-                    let i = 0;
-                    for (let t = 0; t < s.length; t++)
-                        if (l - s[t] >= ModelManager_1.ModelManager.AutoPilotModel.HighLightSampleDist)
+                    let e = 0;
+                    for (let t = 0; t < l.length; t++)
+                        if (s - l[t] >= ModelManager_1.ModelManager.AutoPilotModel.HighLightSampleDist)
                         {
-                            i = t + 1;
+                            e = t + 1;
                             break
-                        } 0 < i && (s.splice(0, i), e += i);
+                        } 0 < e && (l.splice(0, e), o += e);
                     break
                 }
-                e += s.length;
+                o += l.length;
                 this.gz.push(a)
             }
-            for (let t = 0; t < e; t++) 0 < i.Num() && i.RemoveAt(0);
+            for (let t = 0; t < o; t++) 0 < e.Num() && e.RemoveAt(0);
             for (const n of this.gz) r.delete(n);
             this.ugg.Stop()
         }
     }
-    static CheckReachEnd(t, i, e; o = 1e3)
+    static CheckReachEnd(t, e, o; i = 1e3)
     {
         this.N_g.Start();
-        i = this.GetDistanceAlongSplineAtWorldLocation(t, i);
-        t = this.GetDistanceAlongSplineAtWorldLocation(t, e) - i;
-        return this.N_g.Stop(), t < o
+        e = this.GetDistanceAlongSplineAtWorldLocation(t, e);
+        t = this.GetDistanceAlongSplineAtWorldLocation(t, o) - e;
+        return this.N_g.Stop(), t < i
     }
-    static IsNearRoadWay(t, i)
+    static IsNearRoadWay(t, e)
     {
         if (!t.RoadSpline) return !1;
         this.F_g.Start();
-        var e = t.RoadSpline.D_FindInputKeyClosestToWorldLocation(i.ToUeVector(!0));
-        e = t.RoadSpline.D_GetLocationAtSplineInputKey(e, 1);
-        o = (ModelManager_1.ModelManager.AutoPilotModel?.IsDebugMode && (0; o = new UE.LinearColor(1, 0, 0, 0), UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, e, 30, 30, o, 30)); this.Wye.FromUeVector(e), Vector_1.Vector.DistSquared(i; this.Wye));
-        e = ModelManager_1.ModelManager.AutoPilotModel.AutoPilotRoadWayWidthOffset;
-        i = t.Width / 2 + e;
-        t = i * i;
-        return this.F_g.Stop(), o <= t
+        var o = t.RoadSpline.D_FindInputKeyClosestToWorldLocation(e.ToUeVector(!0));
+        o = t.RoadSpline.D_GetLocationAtSplineInputKey(o, 1);
+        i = (ModelManager_1.ModelManager.AutoPilotModel?.IsDebugMode && (0; i = new UE.LinearColor(1, 0, 0, 0), UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, o, 30, 30, i, 30)); this.Wye.FromUeVector(o), Vector_1.Vector.DistSquared(e; this.Wye));
+        o = ModelManager_1.ModelManager.AutoPilotModel.AutoPilotRoadWayWidthOffset;
+        e = t.Width / 2 + o;
+        t = e * e;
+        return this.F_g.Stop(), i <= t
+    }
+    static async TeleportToTarget(t, e, o)
+    {
+        var i = Rotator_1.Rotator.Create();
+        r = ModelManager_1.ModelManager.AutoPilotModel.VehicleEntity.GetComponent(252).ActorRotationProxy;
+        i.DeepCopy(o ?? r), await ControllerHolder_1.ControllerHolder.BlackScreenController.AddBlackScreenAsync("Start", t), await ControllerHolder_1.ControllerHolder.TeleportController.TeleportPlayerInVehicle(
+        {
+            ClientReason: t,
+            TargetPosition: e,
+            TargetRotation: i,
+            TeleportMode: 1
+        }), ControllerHolder_1.ControllerHolder.BlackScreenController.RemoveBlackScreen("Close", t)
     }
 }(exports.AutoPilotUtil = AutoPilotUtil).CTn = Vector2D_1.Vector2D.Create();
 AutoPilotUtil.Q8m = Vector2D_1.Vector2D.Create();

@@ -14,7 +14,7 @@ class QuickHackCameraControlItem extends GridProxyAbstract_1.GridProxyAbstract
         this.wDe = 0;
         this.H5e = void 0;
         this.gsp = void 0;
-        this.x6p = () =>
+        this.O6p = () =>
         {
             this.gsp?.(this.wDe)
         }
@@ -22,7 +22,7 @@ class QuickHackCameraControlItem extends GridProxyAbstract_1.GridProxyAbstract
     OnStart()
     {
         var t = this.RootActor.GetComponentByClass(UE.UIExtendToggle.StaticClass());
-        t && (this.H5e = t; this.H5e.bLockStateOnSelect = !0; this.H5e.OnPointDownCallBack.Bind(this.x6p))
+        t && (this.H5e = t; this.H5e.bLockStateOnSelect = !0; this.H5e.OnPointDownCallBack.Bind(this.O6p))
     }
     OnBeforeDestroy()
     {

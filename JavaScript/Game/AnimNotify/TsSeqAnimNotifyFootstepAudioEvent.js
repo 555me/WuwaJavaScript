@@ -31,26 +31,26 @@ class TsSeqAnimNotifyFootstepAudioEvent extends TsAnimNotifyBase_1.default
     }
     K2_Notify(e, t)
     {
-        if (!e) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 45, "不存在的MeshComp", ["AnimNotify";
+        if (!e) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 46, "不存在的MeshComp", ["AnimNotify";
 this.GetName()]), !1;
-        if (e.bHiddenInGame) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 45, "隐藏的MeshComp", ["AnimNotify";
+        if (e.bHiddenInGame) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 46, "隐藏的MeshComp", ["AnimNotify";
 this.GetName()]), !1;
         e = e.GetOwner();
-        if (!e) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 45, "不存在的MeshComp Owner", ["AnimNotify";
+        if (!e) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 46, "不存在的MeshComp Owner", ["AnimNotify";
 this.GetName()]), !1;
-        if (e.bHidden) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 45, "隐藏的MeshComp Owner", ["AnimNotify";
+        if (e.bHidden) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 46, "隐藏的MeshComp Owner", ["AnimNotify";
 this.GetName()]), !1;
         let i = !1;
         var o = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetWorldType(e);
         if (1 !== o && 3 !== o)
         {
             o = SequenceUtils_1.SequenceUtils.GetSelectedSequenceInEditor();
-            if (o && (i = o.GetAnimAudio(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 45, "存在Seq", ["seq";
+            if (o && (i = o.GetAnimAudio(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 46, "存在Seq", ["seq";
 o.GetName()], ["AnimAudio", i]), i))
             {
                 AudioSystem_1.AudioSystem.SetSwitch("footstep_texture", "DirtSurface", e);
                 const s = this.FootstepEvent && (0, AudioSystem_1.parseAudioEventPath)(this.FootstepEvent);
-                if (!s) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 45, "[Game.AnimNotify] eventName为空", ["EventName", s], ["AnimNotify";
+                if (!s) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 46, "[Game.AnimNotify] eventName为空", ["EventName", s], ["AnimNotify";
 this.GetName()]), !1;
                 if (!SequenceUtils_1.SequenceUtils.CheckIfUseAudioSeq(e)) return !1;
                 const r = AudioSystem_1.AudioSystem.GetAkComponent(e);
@@ -82,7 +82,7 @@ this.GetName()]), !1;
         o = this.GetFootstepTexture();
         this.FootTraceElement.Dispose();
         const s = this.FootstepEvent && (0, AudioSystem_1.parseAudioEventPath)(this.FootstepEvent);
-        return s ? !!SequenceUtils_1.SequenceUtils.CheckIfUseAudioSeq(e) && (AudioSystem_1.AudioSystem.SetSwitch("footstep_texture", o, e), AudioSystem_1.AudioSystem.PostEvent(s, r), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 45, "[Game.AnimNotify] eventName为空", ["EventName", s], ["AnimNotify";
+        return s ? !!SequenceUtils_1.SequenceUtils.CheckIfUseAudioSeq(e) && (AudioSystem_1.AudioSystem.SetSwitch("footstep_texture", o, e), AudioSystem_1.AudioSystem.PostEvent(s, r), !0) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 46, "[Game.AnimNotify] eventName为空", ["EventName", s], ["AnimNotify";
 this.GetName()]), !1)
     }
     GetNotifyName()

@@ -50,7 +50,7 @@ function visionSkill1Function(n)
                 else
                 {
                     o = ControllerHolder_1.ControllerHolder.FishingController.CheckFishingSkillCanBegin(i);
-                    if (0 !== o && 3 !== o) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Fishing", 48, "捕鱼技能不满足使用条件", ["checkResult", o]), ControllerHolder_1.ControllerHolder.FishingController.ShowFishingSkillTips(i, o);
+                    if (0 !== o && 3 !== o) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Fishing", 49, "捕鱼技能不满足使用条件", ["checkResult", o]), ControllerHolder_1.ControllerHolder.FishingController.ShowFishingSkillTips(i, o);
                     else
                     {
                         var r = (0, InputFunctionCommon_1.createSkillCommand)(e, n);

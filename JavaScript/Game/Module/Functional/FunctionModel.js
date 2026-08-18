@@ -164,7 +164,11 @@ class FunctionModel extends ModelBase_1.ModelBase
     {
         var e = new Array;
         n = ConfigCommon_1.ConfigCommon.ToList(ConfigManager_1.ConfigManager.FunctionConfig.GetAllFunctionList());
-        n.sort((e, n) => e.SortIndex - n.SortIndex);
+        n.sort((e, n) =>
+        {
+            var t = e.SortIndex - n.SortIndex;
+            return 0 != t ? t : e.FunctionId - n.FunctionId
+        });
         for (const o of n)
         {
             var t;

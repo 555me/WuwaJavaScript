@@ -10,16 +10,16 @@ class GearTrapRoundStepExecutor
 {
     constructor(o, t, e)
     {
-        this.ZB0 = o;
-        this.ek0 = t;
-        this.tk0 = e
+        this.xk0 = o;
+        this.Bk0 = t;
+        this.kk0 = e
     }
     async Execute(o, t, e)
     {
-        if (this.ek0() === e)
+        if (this.Bk0() === e)
         {
-            const r = this.ZB0(o);
-            r && (0 !== (e = t.filter(o => o instanceof GearTrapController_1.GearTrapController && r.includes(o))).length && (this.tk0(void 0, "GearTrapBatch:" + e.length), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "开始批量行动", ["step", o], ["count", e.length]), await Promise.all(e.map(async o => o.ExecuteAction())), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("WuWaGo", 18, "结束批量行动", ["step", o], ["count", e.length]); this.tk0())
+            const r = this.xk0(o);
+            r && (0 !== (e = t.filter(o => o instanceof GearTrapController_1.GearTrapController && r.includes(o))).length && (this.kk0(void 0, "GearTrapBatch:" + e.length), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 19, "开始批量行动", ["step", o], ["count", e.length]), await Promise.all(e.map(async o => o.ExecuteAction())), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("WuWaGo", 19, "结束批量行动", ["step", o], ["count", e.length]); this.kk0())
         }
     }
 }

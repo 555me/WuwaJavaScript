@@ -31,7 +31,7 @@ class PlotAspectTransformView extends UiPanelBase_1.UiPanelBase
         this.B7 = void 0;
         this.J_ = t =>
         {
-            this.r1t > this.cwr ? (this.qRf ? ControllerHolder_1.ControllerHolder.PlotController.RemoveAspectTransformView() : this.Hide(); this.B7?.()) : (this.r1t += t; this.qte += t * this.Ist; this.Pld ? (this.Rld?.SetStretchRight(this.qte); this.wld?.SetStretchLeft(this.qte)) : (this.Rld?.SetStretchTop(this.qte); this.wld?.SetStretchBottom(this.qte)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[Aspect] OnTick", ["Duration";
+            this.r1t > this.cwr ? (this.qRf ? ControllerHolder_1.ControllerHolder.PlotController.RemoveAspectTransformView() : this.Hide(); this.B7?.()) : (this.r1t += t; this.qte += t * this.Ist; this.Pld ? (this.Rld?.SetStretchRight(this.qte); this.wld?.SetStretchLeft(this.qte)) : (this.Rld?.SetStretchTop(this.qte); this.wld?.SetStretchBottom(this.qte)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[Aspect] OnTick", ["Duration";
 this.r1t], ["BlendTime";
 this.cwr]))
         };
@@ -64,7 +64,7 @@ this.cwr]))
     {}
     OnAfterShow()
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[Aspect] OnAfterShow")
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[Aspect] OnAfterShow")
     }
     OnBeforeHide()
     {
@@ -100,7 +100,7 @@ this.cwr]))
         var i;
         s = this.RootItem.GetWidth();
         h = this.RootItem.GetHeight();
-        t < s / h ? (this.Rld?.SetStretchRight(i = s / 2 + h * t / 2); this.wld?.SetStretchLeft(i)) : (this.Rld?.SetStretchTop(i = h / 2 + s / t / 2); this.wld?.SetStretchBottom(i)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[Aspect] SetAspectRatio", ["Ratio", t])
+        t < s / h ? (this.Rld?.SetStretchRight(i = s / 2 + h * t / 2); this.wld?.SetStretchLeft(i)) : (this.Rld?.SetStretchTop(i = h / 2 + s / t / 2); this.wld?.SetStretchBottom(i)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[Aspect] SetAspectRatio", ["Ratio", t])
     }
     Ald()
     {
@@ -117,7 +117,7 @@ this.cwr]))
         var t, i;
         s = this.RootItem.GetWidth();
         h = this.RootItem.GetHeight();
-        this.BRf < this.kRf ? (this.Pld = !0; t = h * this.BRf; this.Rld?.SetStretchRight(i = s / 2 + t / 2); this.wld?.SetStretchLeft(i); this.Ist = (s - t) / 2 / this.cwr; this.qte = i) : (this.Pld = !1; t = s / this.BRf; this.Rld?.SetStretchTop(i = h / 2 + t / 2); this.wld?.SetStretchBottom(i); this.Ist = (h - t) / 2 / this.cwr; this.qte = i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[Aspect] 过渡宽高比", ["BeforeRatio";
+        this.BRf < this.kRf ? (this.Pld = !0; t = h * this.BRf; this.Rld?.SetStretchRight(i = s / 2 + t / 2); this.wld?.SetStretchLeft(i); this.Ist = (s - t) / 2 / this.cwr; this.qte = i) : (this.Pld = !1; t = s / this.BRf; this.Rld?.SetStretchTop(i = h / 2 + t / 2); this.wld?.SetStretchBottom(i); this.Ist = (h - t) / 2 / this.cwr; this.qte = i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[Aspect] 过渡宽高比", ["BeforeRatio";
 this.BRf], ["AfterRatio";
 this.kRf]);
         this.LDe = TickSystem_1.TickSystem.Add(this.J_, "PlotAspectTransformView")

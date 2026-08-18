@@ -144,8 +144,8 @@ let PawnTimeScaleComponent = PawnTimeScaleComponent_1 = class PawnTimeScaleCompo
         this.ForeverTimeScaleLogicView = new PriorityQueue_1.PriorityQueue(PawnTimeScaleComponent_1.CompareScalePriority);
         this.ForeverTimeScaleViewOnly = new PriorityQueue_1.PriorityQueue(PawnTimeScaleComponent_1.CompareScalePriority);
         this.ForeverTimeScaleMap = new Map;
-        this.YKp = new Map;
-        this.zKp = new Map;
+        this.tQp = new Map;
+        this.iQp = new Map;
         this.NormalizeTimeScaleLocks = new Map
     }
     static CompareScalePriority(e, t)
@@ -160,7 +160,7 @@ let PawnTimeScaleComponent = PawnTimeScaleComponent_1 = class PawnTimeScaleCompo
         this.ForeverTimeScaleViewOnly.Clear();
         this.ForeverTimeScaleMap.clear();
         this.Hhn = 1;
-        this.YKp.clear(), !0
+        this.tQp.clear(), !0
     }
     OnStart()
     {
@@ -217,23 +217,23 @@ let PawnTimeScaleComponent = PawnTimeScaleComponent_1 = class PawnTimeScaleCompo
     {
         return this.FreezeTimeScaleInternal
     }
-    y_0(e, t, i, s, r, o; n = !1)
+    L_0(e, t, i, s, r, o; n = !1)
     {
         return PawnTimeScaleComponent_1.prototype.SetTimeScale.call(this, e, t, i, s, r, o, n)
     }
-    S_0(e)
+    w_0(e)
     {
         PawnTimeScaleComponent_1.prototype.RemoveTimeScale.call(this, e)
     }
-    JKp(t, i, s; r = !1; o = !1)
+    rQp(t, i, s; r = !1; o = !1)
     {
-        var e = this.YKp.get(t);
+        var e = this.tQp.get(t);
         if (!(e && 0 <= e.Handle && e.Scale === s && e.SourceType === i && e.NeedImmuneCheck === o))
         {
-            this.M_0(t, !1);
+            this.b_0(t, !1);
             let e = -1;
-            o && this.Xln?.IsImmuneTimeScaleEffect() || (e = this.y_0(1 / 0, s, void 0, 1 / 0, i));
-            this.YKp.set(t,
+            o && this.Xln?.IsImmuneTimeScaleEffect() || (e = this.L_0(1 / 0, s, void 0, 1 / 0, i));
+            this.tQp.set(t,
             {
                 Handle: e,
                 Scale: s,
@@ -242,55 +242,55 @@ let PawnTimeScaleComponent = PawnTimeScaleComponent_1 = class PawnTimeScaleCompo
             }), r && this.OnTick(0)
         }
     }
-    M_0(e; t = !1)
+    b_0(e; t = !1)
     {
-        var i = this.YKp.get(e);
-        i && (0 <= i.Handle && this.S_0(i.Handle); this.YKp.delete(e), t) && this.OnTick(0)
+        var i = this.tQp.get(e);
+        i && (0 <= i.Handle && this.w_0(i.Handle); this.tQp.delete(e), t) && this.OnTick(0)
     }
     AddPauseLock(e)
     {
-        this.JKp(e, 9, 0, !1, !0);
-        this.zKp.set(e; this.YKp.get(e)?.Handle ?? -1)
+        this.rQp(e, 9, 0, !1, !0);
+        this.iQp.set(e; this.tQp.get(e)?.Handle ?? -1)
     }
     RemovePauseLock(e)
     {
-        this.M_0(e);
-        this.zKp.delete(e)
+        this.b_0(e);
+        this.iQp.delete(e)
     }
     ImmunePauseLock()
     {
-        for (const t of this.zKp.keys())
+        for (const t of this.iQp.keys())
         {
-            var e = this.YKp.get(t);
-            e && 0 <= e.Handle && (this.S_0(e.Handle); e.Handle = -1; this.YKp.set(t, e); this.zKp.set(t, -1))
+            var e = this.tQp.get(t);
+            e && 0 <= e.Handle && (this.w_0(e.Handle); e.Handle = -1; this.tQp.set(t, e); this.iQp.set(t, -1))
         }
     }
     ResumePauseLock()
     {
-        for (const e of this.zKp.keys()) this.JKp(e, 9, 0, !1, !0);
-        this.zKp.set(e; this.YKp.get(e)?.Handle ?? -1)
+        for (const e of this.iQp.keys()) this.rQp(e, 9, 0, !1, !0);
+        this.iQp.set(e; this.tQp.get(e)?.Handle ?? -1)
     }
     HasPauseLock()
     {
-        return 0 < this.zKp.size
+        return 0 < this.iQp.size
     }
     AddNormalizeTimeScaleLock(e; t = !1)
     {
-        this.JKp(e, 10, 1, t);
-        this.NormalizeTimeScaleLocks.set(e; this.YKp.get(e)?.Handle ?? -1)
+        this.rQp(e, 10, 1, t);
+        this.NormalizeTimeScaleLocks.set(e; this.tQp.get(e)?.Handle ?? -1)
     }
     RemoveNormalizeTimeScaleLock(e; t = !1)
     {
-        this.M_0(e, t);
+        this.b_0(e, t);
         this.NormalizeTimeScaleLocks.delete(e)
     }
     AddForceTimeScale(e, t; i = !1; s = 11)
     {
-        this.JKp(t, s, e, i)
+        this.rQp(t, s, e, i)
     }
     RemoveForceTimeScale(e; t = !1)
     {
-        this.M_0(e, t)
+        this.b_0(e, t)
     }
     GetTopForeverTimeScale(e)
     {

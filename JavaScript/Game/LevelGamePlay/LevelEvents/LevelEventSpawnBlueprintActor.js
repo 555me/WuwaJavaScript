@@ -20,7 +20,7 @@ class LevelEventSpawnBlueprintActor extends LevelGeneralBase_1.LevelEventBase
     }
     static ExecuteNewManually(e, t)
     {
-        e instanceof LevelGameplayActionsDefine_1.ActionSpawnBlueprintActor && (void 0 === e.SpawnBlueprintParam ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 72, "[LevelEventSpawnBlueprintActor] 无效参数", ["inParams", e], ["context", t]) : 0 === e.SpawnBlueprintParam.Type && LevelEventSpawnBlueprintActor.aMm(e.SpawnBlueprintParam))
+        e instanceof LevelGameplayActionsDefine_1.ActionSpawnBlueprintActor && (void 0 === e.SpawnBlueprintParam ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 73, "[LevelEventSpawnBlueprintActor] 无效参数", ["inParams", e], ["context", t]) : 0 === e.SpawnBlueprintParam.Type && LevelEventSpawnBlueprintActor.aMm(e.SpawnBlueprintParam))
     }
     static async tJ(e)
     {
@@ -89,7 +89,7 @@ class LevelEventSpawnBlueprintActor extends LevelGeneralBase_1.LevelEventBase
             }
             this.hMm(e, t.RotateParam), e?.IsValid() && i.K2_AttachToComponent(e, void 0, 2, 2, 2, !1)
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 72, "[LevelEventSpawnBlueprintActor] 没有生成正确的Actor", ["inParams", t], ["trackTargetWhileRotateActor", o], ["destructibleActor", i])
+        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 73, "[LevelEventSpawnBlueprintActor] 没有生成正确的Actor", ["inParams", t], ["trackTargetWhileRotateActor", o], ["destructibleActor", i])
     }
 }
 exports.LevelEventSpawnBlueprintActor = LevelEventSpawnBlueprintActor;

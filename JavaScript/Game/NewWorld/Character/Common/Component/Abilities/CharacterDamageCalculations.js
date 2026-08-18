@@ -274,13 +274,13 @@ class Calculation
         s = Math.pow(e, s) * i;
         i = A + s;
         _ = Math.floor(i * r);
-        return 0 < _ ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 28, "角色跌落伤害", ["上一帧速度", t], ["damage", _], ["time", e], ["lifeMax", r], ["landing_damage_args_role", a], ["rateBase", A], ["rateT", s], ["rate", i]), _) : 0
+        return 0 < _ ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 29, "角色跌落伤害", ["上一帧速度", t], ["damage", _], ["time", e], ["lifeMax", r], ["landing_damage_args_role", a], ["rateBase", A], ["rateT", s], ["rate", i]), _) : 0
     }
     static LandingDamageCalculationMonster(t, e)
     {
         var r;
         a = CommonParamById_1.configCommonParamById.GetIntArrayConfig("landing_damage_args_monster");
-        return t < a[0] ? 0 : (r = Math.floor(Math.pow(t, a[1] / DAMAGE_FALLING_10000) * (a[3] / DAMAGE_FALLING_10000) * e / a[2]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 28, "怪物跌落伤害", ["height", t], ["landing_damage_args_monster", a], ["damage", r], ["lifeMax", e]), r)
+        return t < a[0] ? 0 : (r = Math.floor(Math.pow(t, a[1] / DAMAGE_FALLING_10000) * (a[3] / DAMAGE_FALLING_10000) * e / a[2]), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 29, "怪物跌落伤害", ["height", t], ["landing_damage_args_monster", a], ["damage", r], ["lifeMax", e]), r)
     }
     static ReactionDamageRateCalculation(t, e, r, a, A, s, i)
     {
@@ -358,7 +358,7 @@ class Calculation
         let C = 0;
         if (T)
         {
-            if (!(T in formulas)) return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 19, "unexpected formula type", ["damageId", _.Id], ["formula type", T]), 0;
+            if (!(T in formulas)) return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 20, "unexpected formula type", ["damageId", _.Id], ["formula type", T]), 0;
             C = formulas[T](e, c, t, u, r, a, A, t.Accumulation, s, i, AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam1, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam2, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam3, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam4, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam5, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam6, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam7, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam8, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam9, u, 0), AbilityUtils_1.AbilityUtils.GetLevelValue(_.FormulaParam10, u, 0))
         }
         else

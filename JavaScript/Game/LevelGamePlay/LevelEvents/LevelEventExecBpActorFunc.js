@@ -18,23 +18,23 @@ class LevelEventExecBpActorFunc extends LevelGeneralBase_1.LevelEventBase
         if (n) switch (n.ExecFuncType.Type)
         {
             case "CarPaintChange":
-                return this.mDp(n.ExecFuncType, t), void this.FinishExecute(!0);
+                return this.fDp(n.ExecFuncType, t), void this.FinishExecute(!0);
             case "BrokenBridgeEffectInMobile":
-                return this.nfv(n.ExecFuncType, t), void this.FinishExecute(!0);
+                return this.qSv(n.ExecFuncType, t), void this.FinishExecute(!0);
             default:
-                Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 105, "[LevelEventExecBpActorFunc] 未支持的蓝图函数类型", ["ExecFuncType", n.ExecFuncType])
+                Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 106, "[LevelEventExecBpActorFunc] 未支持的蓝图函数类型", ["ExecFuncType", n.ExecFuncType])
         }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 105, "[LevelEventExecBpActorFunc] 参数不合法")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 106, "[LevelEventExecBpActorFunc] 参数不合法")
     }
-    mDp(e, t)
+    fDp(e, t)
     {
         t = this.PSp(e.BpActor.PathName, t);
-        t && UE.KuroStaticLibrary.IsImplementInterface(t.GetClass(), UE.BPI_CarPaintChange_C.StaticClass()) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 105, "[LevelEventExecBpActorFunc] HandleCarPaintChange"); t.SetColorFunctionByBPI(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 105, "[LevelEventExecBpActorFunc] BpActor不是BPI_CarPaintChange_C", ["RefPath", e.BpActor.PathName])
+        t && UE.KuroStaticLibrary.IsImplementInterface(t.GetClass(), UE.BPI_CarPaintChange_C.StaticClass()) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 106, "[LevelEventExecBpActorFunc] HandleCarPaintChange"); t.SetColorFunctionByBPI(!0)) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 106, "[LevelEventExecBpActorFunc] BpActor不是BPI_CarPaintChange_C", ["RefPath", e.BpActor.PathName])
     }
-    nfv(e, t)
+    qSv(e, t)
     {
         t = this.PSp(e.BpActor.PathName, t);
-        t ? UE.KuroStaticLibrary.IsImplementInterface(t.GetClass(), UE.BPI_BridgeModels_BrokenMobile_C.StaticClass()) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 79, "[LevelEventExecBpActorFunc] HandleBrokenBridgeEffectInMobile"), t.BreakTrigger()) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "[LevelEventExecBpActorFunc] BpActor不是BPI_BridgeModels_BrokenMobile_C", ["RefPath", e.BpActor.PathName]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 79, "[LevelEventExecBpActorFunc] Skip HandleBrokenBridgeEffectInMobile")
+        t ? UE.KuroStaticLibrary.IsImplementInterface(t.GetClass(), UE.BPI_BridgeModels_BrokenMobile_C.StaticClass()) ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 80, "[LevelEventExecBpActorFunc] HandleBrokenBridgeEffectInMobile"), t.BreakTrigger()) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 80, "[LevelEventExecBpActorFunc] BpActor不是BPI_BridgeModels_BrokenMobile_C", ["RefPath", e.BpActor.PathName]) : Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 80, "[LevelEventExecBpActorFunc] Skip HandleBrokenBridgeEffectInMobile")
     }
     PSp(e, t)
     {
@@ -48,7 +48,7 @@ class LevelEventExecBpActorFunc extends LevelGeneralBase_1.LevelEventBase
                     if (n)
                     {
                         var o = e.split(".");
-                        if (o.length < RefCompControllerBase_1.PATH_LENGTH) Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 105, "[LevelEventExecBpActorFunc] actor路径错误", ["RefPath", e]);
+                        if (o.length < RefCompControllerBase_1.PATH_LENGTH) Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 106, "[LevelEventExecBpActorFunc] actor路径错误", ["RefPath", e]);
                         else
                         {
                             o = o[1] + "." + o[2];
@@ -56,16 +56,16 @@ class LevelEventExecBpActorFunc extends LevelGeneralBase_1.LevelEventBase
                             {
                                 n = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE.KuroActorSubsystem.StaticClass()).GetActor(new UE.FName(o));
                                 if (n?.IsValid()) return n;
-                                Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 105, "[LevelEventExecBpActorFunc] 目标actor不存在", ["RefPath", e])
+                                Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 106, "[LevelEventExecBpActorFunc] 目标actor不存在", ["RefPath", e])
                             }
                         }
                     }
-                    else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 105, "[LevelEventExecBpActorFunc] SceneItemReferenceComponent 组件不存在")
+                    else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 106, "[LevelEventExecBpActorFunc] SceneItemReferenceComponent 组件不存在")
                 }
-                else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 105, "[LevelEventExecBpActorFunc] entity不存在", ["EntityId", t.EntityId])
+                else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 106, "[LevelEventExecBpActorFunc] entity不存在", ["EntityId", t.EntityId])
             }
-        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 105, "[LevelEventExecBpActorFunc] EntityId不存在");
-        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 105, "[LevelEventExecBpActorFunc] 此事件只能配置在SceneActorRefComponent中")
+        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 106, "[LevelEventExecBpActorFunc] EntityId不存在");
+        else Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 106, "[LevelEventExecBpActorFunc] 此事件只能配置在SceneActorRefComponent中")
     }
 }
 exports.LevelEventExecBpActorFunc = LevelEventExecBpActorFunc;

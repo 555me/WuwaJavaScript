@@ -9,6 +9,7 @@ ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
 CommonItemSmallItemGrid_1 = require("../../../Common/ItemGrid/CommonItemSmallItemGrid");
+ReceivedCheckColor = "eae4ab";
 class GachaAccumulateStageCyclicPanel extends UiPanelBase_1.UiPanelBase
 {
     constructor()
@@ -17,7 +18,9 @@ class GachaAccumulateStageCyclicPanel extends UiPanelBase_1.UiPanelBase
         this.sft = void 0;
         this.Oqp = 0;
         this.Jkt = 0;
-        this.tz0 = () =>
+        this.SCy = !1;
+        this.MCy = !1;
+        this.Hz0 = () =>
         {
             var e;
             t = ModelManager_1.ModelManager.GachaAccumulateModel.GetAccumulateData(this.Oqp);
@@ -26,20 +29,22 @@ class GachaAccumulateStageCyclicPanel extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem]]
+        this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIText]]
     }
     OnStart()
     {
         this.sft = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
         this.sft.Initialize(this.GetItem(1).GetOwner());
         this.sft.SetAllowClickBack(!1);
-        this.GetExtendToggle(0).OnStateChange.Add(this.tz0);
-        this.GetExtendToggle(0).OnUndeterminedClicked.Add(this.tz0)
+        this.sft.ShowReceivableCallBack = () => this.SCy;
+        this.sft.ShowReceivedCallBack = () => this.MCy;
+        this.GetExtendToggle(0).OnStateChange.Add(this.Hz0);
+        this.GetExtendToggle(0).OnUndeterminedClicked.Add(this.Hz0)
     }
     OnBeforeDestroy()
     {
-        this.GetExtendToggle(0)?.OnStateChange.Remove(this.tz0);
-        this.GetExtendToggle(0)?.OnUndeterminedClicked.Remove(this.tz0)
+        this.GetExtendToggle(0)?.OnStateChange.Remove(this.Hz0);
+        this.GetExtendToggle(0)?.OnUndeterminedClicked.Remove(this.Hz0)
     }
     Refresh(e, t, i)
     {
@@ -47,25 +52,33 @@ class GachaAccumulateStageCyclicPanel extends UiPanelBase_1.UiPanelBase
         this.Jkt = t.Id;
         var e = i.CurGachaNum;
         s = i.GetCyclicBaseGachaNum();
-        r = t.GetCyclicPendingClaimCount(e, s);
+        h = t.GetCyclicPendingClaimCount(e, s);
         i = i.IsCyclicExhausted(t);
-        o = s <= e;
-        a = t.GetRewardItemList()[0];
-        a = (this.sft.Refresh([
+        r = s <= e;
+        o = !r;
+        a = r && i;
+        l = r && !i && 0 < h;
+        r = r && !i && 0 === h;
+        n = (this.SCy = l; this.MCy = a; t.GetRewardItemList()[0]);
+        n = (this.sft.Refresh([
         {
-            ItemId: a.ConfigId,
+            ItemId: n.ConfigId,
             IncId: 0
-        }, a.Count]), e - s - t.CycleRewardedTimes * t.GachaNum);
-        e = a < 0 ? 0 : a;
-        s = (this.GetText(3).SetText(e.toString()); this.GetText(4).SetText("/" + t.GachaNum), !o);
-        a = o && i;
-        e = o && !i && 0 < r;
-        t = o && !i && 0 === r;
-        this.GetItem(8).SetUIActive(s);
+        }, n.Count]), a && this.sft.SetReceivedColor(ReceivedCheckColor), t.GachaNum);
+        let m; -
+        1 === t.CycleCount ? m = e - s - t.CycleRewardedTimes * n : i ? m = n : (m = e - s; i = t.CycleCount * n, m > i && (m = i)), m < 0 && (m = 0);
+        this.GetText(3).SetText(m.toString());
+        this.GetText(4).SetText("/" + n);
+        this.GetItem(8).SetUIActive(o);
         this.GetItem(7).SetUIActive(a);
-        this.GetItem(6).SetUIActive(e);
-        this.GetItem(5).SetUIActive(t);
-        this.sft.SetRedDotNumCount(e ? r : void 0)
+        this.GetItem(6).SetUIActive(l);
+        this.GetItem(5).SetUIActive(r);
+        this.GetItem(2).SetUIActive(!o);
+        e = this.GetText(9);
+        e.SetChangeColor(l, e.changeColor);
+        this.sft.SetRedDotNumCount(l ? h : void 0);
+        this.GetExtendToggle(0).SetSelfInteractive(!o);
+        this.sft.GetItemGridExtendToggle()?.SetSelfInteractive(!o)
     }
 }
 exports.GachaAccumulateStageCyclicPanel = GachaAccumulateStageCyclicPanel;

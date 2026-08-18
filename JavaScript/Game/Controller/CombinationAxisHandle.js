@@ -21,11 +21,17 @@ class CombinationAxisHandle
         this.Jde = void 0;
         this.n$g = new Set;
         this.InCombinationAxis = !1;
+        this.kpy = new Set;
         this.M7a = new Set
     }
     Clear()
     {
-        this.Jde = void 0
+        this.Jde = void 0;
+        this.kpy.clear()
+    }
+    GetBlockInputKeySet()
+    {
+        return this.kpy
     }
     PressAnyKey(t)
     {
@@ -52,11 +58,12 @@ class CombinationAxisHandle
             }
         this.Jde = void 0;
         this.Hde = void 0;
-        this.PressMainKeyTimeStamp = 0
+        this.PressMainKeyTimeStamp = 0;
+        this.kpy.clear()
     }
     Tick(t)
     {
-        if (0 < this.n$g.size) this.InCombinationAxis = !1;
+        if (this.kpy.clear(), 0 < this.n$g.size) this.InCombinationAxis = !1;
         else if (this.Jde)
             if (this.Jde.size <= 0) this.InCombinationAxis = !1;
             else
@@ -70,29 +77,34 @@ class CombinationAxisHandle
                     {
                         var n = InputSettings_1.InputSettings.GetUeKey(e);
                         r = i.GetInputAnalogKeyState(n);
-                        for (const p of s)
+                        for (const g of s)
                         {
                             var o;
-                            a = p.GetAxisName();
-                            a && !this.M7a.has(a) && (0 !== r && this.M7a.add(a); o = r * p.GetSourceAxisValue(e); t = t || Math.abs(o) > InputDistributeDefine_1.AXIS_TOLERANCE, ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(a, o))
+                            a = g.GetAxisName();
+                            a && !this.M7a.has(a) && (0 !== r && this.M7a.add(a); o = r * g.GetSourceAxisValue(e); this.Gpy(g, a), Math.abs(o) > InputDistributeDefine_1.AXIS_TOLERANCE && (t = !0), ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(a, o))
                         }
                     }
                 }
                 else
-                    for (var [u, h] of this.Jde)
+                    for (var [h, u] of this.Jde)
                     {
-                        var l = InputSettings_1.InputSettings.GetUeKey(u);
+                        var l = InputSettings_1.InputSettings.GetUeKey(h);
                         _ = i.GetInputAnalogKeyState(l);
-                        for (const I of h)
+                        for (const I of u)
                         {
                             var f = I.GetAxisName();
-                            g = _ * I.GetSourceAxisValue(u);
-                            t = t || Math.abs(g) > InputDistributeDefine_1.AXIS_TOLERANCE, ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(f, g)
+                            p = _ * I.GetSourceAxisValue(h);
+                            this.Gpy(I, f), Math.abs(p) > InputDistributeDefine_1.AXIS_TOLERANCE && (t = !0), ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(f, p)
                         }
                     }
                 this.InCombinationAxis = t
             }
         else this.InCombinationAxis = !1
+    }
+    Gpy(t, i)
+    {
+        if (i && ControllerHolder_1.ControllerHolder.InputDistributeController.IsAxisRespondable(i))
+            for (const e of t.GetBlockInputKeySet()) this.kpy.add(e)
     }
     CheckCombinationAxis(t)
     {
@@ -104,12 +116,12 @@ class CombinationAxisHandle
                 var e = [];
                 i.GetKeyNameList(e);
                 for (const s of e)
-                    if (InputSettingsManager_1.InputSettingsManager.IsCombinationAxis(this.Hde, s) && this.iEv(this.Hde, s)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "[Input]当前已经按下组合键Axis主键，现在按下了任意组合键Axis副键，不会执行副键自己的Axis输入", ["axisName", t], ["keyName", s]), !1
+                    if (InputSettingsManager_1.InputSettingsManager.IsCombinationAxis(this.Hde, s) && this.GDv(this.Hde, s)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "[Input]当前已经按下组合键Axis主键，现在按下了任意组合键Axis副键，不会执行副键自己的Axis输入", ["axisName", t], ["keyName", s]), !1
             }
         }
         return !0
     }
-    iEv(t, i)
+    GDv(t, i)
     {
         t = InputSettingsManager_1.InputSettingsManager.GetCombinationAxisBindingByKeyName(t, i);
         if (t)

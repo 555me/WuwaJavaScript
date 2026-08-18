@@ -20,6 +20,7 @@ ActivityFunctionalTypeA_1 = require("../../Activity/ActivityContent/UniversalCom
 ActivityTitleTypeA_1 = require("../../Activity/ActivityContent/UniversalComponents/Title/ActivityTitleTypeA");
 ActivitySubViewBase_1 = require("../../Activity/View/SubView/ActivitySubViewBase");
 DifficultUnlockTipView_1 = require("../../InstanceDungeon/DifficultUnlockTipView");
+LguiUtil_1 = require("../../Util/LguiUtil");
 WorldMapController_1 = require("../../WorldMap/WorldMapController");
 TowerDefenceController_1 = require("../TowerDefenceController");
 class TowerDefenseSubView extends ActivitySubViewBase_1.ActivitySubViewBase
@@ -49,7 +50,7 @@ class TowerDefenseSubView extends ActivitySubViewBase_1.ActivitySubViewBase
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem]]
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIText]]
     }
     OnAddEventListener()
     {
@@ -78,7 +79,7 @@ this.ANe.CreateThenShowByActorAsync(r.GetOwner());
 this.Dsc.CreateThenShowByActorAsync(n.GetOwner());
 this.Bsc()]);
         this.ANe.FunctionButton.SetFunction(this.kZs);
-        this.Dsc.SetFunction(TowerDefenceController_1.TowerDefenseController.HandleOnClickReward)
+        this.Dsc.SetFunction(TowerDefenceController_1.TowerDefenseController.HandleOnClickReward), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(7), "TowerDefence_TestCharacter")
     }
     OnRefreshView()
     {

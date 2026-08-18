@@ -12,6 +12,7 @@ class BattleUiChildViewData
     constructor()
     {
         this.EQe = [];
+        this.jXv = [];
         this.SQe = new Map;
         this.uD1 = new Set
     }
@@ -27,8 +28,12 @@ class BattleUiChildViewData
     }
     Init()
     {
-        for (let t = this.EQe.length = 0; t < 46; t++) this.EQe.push(1);
-        this.EQe.push(0)
+        this.EQe.length = 0;
+        for (let t = this.jXv.length = 0; t < 46; t++) this.EQe.push(1);
+        this.jXv.push(new Array(21).fill(0));
+        this.jXv[t][0] = 1;
+        this.EQe.push(0);
+        this.jXv.push(new Array(21).fill(0))
     }
     OnLeaveLevel()
     {}
@@ -38,27 +43,30 @@ class BattleUiChildViewData
     {
         return 0 === this.EQe[t]
     }
-    SetChildVisible(t, i, e; l = !0)
+    SetChildVisible(t, i, e; l = !0; s = 0)
     {
-        var s = this.EQe[i];
-        e = VisibleStateUtil_1.VisibleStateUtil.SetVisible(s, e, t);
-        return this.EQe[i] = e, !l || s === e || 0 !== s && 0 !== e || this.yQe(i);
-        0 === e
+        var o = this.EQe[i];
+        r = this.jXv[i][t];
+        r = VisibleStateUtil_1.VisibleStateUtil.SetVisible(r, e, s);
+        e = 0 === (this.jXv[i][t] = r);
+        s = VisibleStateUtil_1.VisibleStateUtil.SetVisible(o, e, t);
+        return this.EQe[i] = s, !l || o === s || 0 !== o && 0 !== s || this.yQe(i);
+        0 === s
     }
-    SetChildrenVisible(t, i, e; l = !0)
+    SetChildrenVisible(t, i, e; l = !0; s = 0)
     {
-        for (const s of i) this.SetChildVisible(t, s, e, l)
+        for (const o of i) this.SetChildVisible(t, o, e, l, s)
     }
-    HideBattleView(i, t)
+    HideBattleView(i, t; e = 0)
     {
-        for (let t = 0; t < 46; t++) this.SetChildVisible(i, t, !1, !1);
+        for (let t = 0; t < 46; t++) this.SetChildVisible(i, t, !1, !1, e);
         if (t)
-            for (const e of t) this.SetChildVisible(i, e, !0, !1);
+            for (const l of t) this.SetChildVisible(i, l, !0, !1, e);
         this.IQe()
     }
-    ShowBattleView(i)
+    ShowBattleView(i; e = 0)
     {
-        for (let t = 0; t < 46; t++) this.SetChildVisible(i, t, !0, !1);
+        for (let t = 0; t < 46; t++) this.SetChildVisible(i, t, !0, !1, e);
         this.IQe()
     }
     GetVisibleByReason(t, i)
@@ -97,7 +105,14 @@ class BattleUiChildViewData
     {
         for (let i = 0; i < 47; i++)
             if (0 !== this.EQe[i])
-                for (let t = 0; t < 20; t++) VisibleStateUtil_1.VisibleStateUtil.GetVisibleByType(this.EQe[i], t) || Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "界面被隐藏", ["编号", i], ["原因", t])
+                for (let t = 0; t < 21; t++)
+                    if (!VisibleStateUtil_1.VisibleStateUtil.GetVisibleByType(this.EQe[i], t))
+                    {
+                        var e = this.jXv[i]?.[t] ?? 0;
+                        l = [];
+                        for (let t = 0; t < 31; t++) VisibleStateUtil_1.VisibleStateUtil.GetVisibleByType(e, t) || l.push(t);
+                        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "界面被隐藏", ["编号", i], ["原因", t], ["子原因", l.join(",")])
+                    }
     }
 }
 exports.BattleUiChildViewData = BattleUiChildViewData;

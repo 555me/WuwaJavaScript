@@ -11,7 +11,7 @@ class OpenSystemTrialRoleDescription extends OpenSystemBase_1.OpenSystemBase
 {
     async ExecuteOpenView(e, r)
     {
-        return e.BoardId ? ControllerHolder_1.ControllerHolder.JoinTeamController.OpenJoinTeamView(e.BoardId, !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 35, "角色入队界面参数有误", ["BoardId", e.BoardId]), !1)
+        return e.BoardId ? ControllerHolder_1.ControllerHolder.JoinTeamController.OpenJoinTeamView(e.BoardId, !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 36, "角色入队界面参数有误", ["BoardId", e.BoardId]), !1)
     }
     GetViewName(e, r)
     {

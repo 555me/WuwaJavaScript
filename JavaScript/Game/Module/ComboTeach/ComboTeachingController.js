@@ -59,7 +59,7 @@ class ComboTeachingController extends UiControllerBase_1.UiControllerBase
             case 11:
                 return new CheckCondtions_1.CheckKeyHoldingCondition(n, !0)
         }
-        return Log_1.Log.CheckError() && Log_1.Log.Error("ComboTeaching", 34, "角色出招教学，成功条件检查未实现", ["type", e]), new CheckCondtions_1.BaseCheckCondition(n, !0)
+        return Log_1.Log.CheckError() && Log_1.Log.Error("ComboTeaching", 35, "角色出招教学，成功条件检查未实现", ["type", e]), new CheckCondtions_1.BaseCheckCondition(n, !0)
     }
     static GetFailChecker(e, n)
     {
@@ -84,7 +84,7 @@ class ComboTeachingController extends UiControllerBase_1.UiControllerBase
             case 8:
                 return new CheckCondtions_1.CheckKeyHoldingCondition(n, !1)
         }
-        return Log_1.Log.CheckError() && Log_1.Log.Error("ComboTeaching", 34, "角色出招教学，失败条件检查未实现", ["type", e]), new CheckCondtions_1.BaseCheckCondition(n, !1)
+        return Log_1.Log.CheckError() && Log_1.Log.Error("ComboTeaching", 35, "角色出招教学，失败条件检查未实现", ["type", e]), new CheckCondtions_1.BaseCheckCondition(n, !1)
     }
 }(exports.ComboTeachingController = ComboTeachingController).OnOpenComboTeachingView = e =>
 {

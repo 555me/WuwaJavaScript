@@ -53,7 +53,7 @@ class ItemTipsAbyssDangoComponent extends ItemTipsBaseSubComponent_1.TipsBaseSub
         this.tWt = () =>
         {
             var e;
-            2 === this.uNc ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(303)).FunctionMap.set(2; this.dNc), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : this.dNc(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 75, "当前按钮状态：" + this.uNc)
+            2 === this.uNc ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(303)).FunctionMap.set(2; this.dNc), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : this.dNc(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Activity", 76, "当前按钮状态：" + this.uNc)
         };
         this.dNc = () =>
         {
@@ -122,7 +122,7 @@ class ItemTipsAbyssDangoComponent extends ItemTipsBaseSubComponent_1.TipsBaseSub
             DangoId: e.DangoId,
             SlotIndex: e.SlotIndex,
             IncId: e.IncId
-        }; this.uNc = ModelManager_1.ModelManager.DangoAbyssModel.GetDangoAbyssItemTipsConfirmState(e)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 75, "当前按钮状态：" + this.uNc)
+        }; this.uNc = ModelManager_1.ModelManager.DangoAbyssModel.GetDangoAbyssItemTipsConfirmState(e)), Log_1.Log.CheckInfo() && Log_1.Log.Info("Activity", 76, "当前按钮状态：" + this.uNc)
     }
     Kbe(e)
     {

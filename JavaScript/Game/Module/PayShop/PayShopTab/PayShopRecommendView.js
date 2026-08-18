@@ -51,9 +51,9 @@ class PayShopRecommendView extends UiTabViewBase_1.UiTabViewBase
             t = i.TabViewName;
             o = this.TabGroup.GetTabItemByIndex(e);
             n = i.Id;
-            t = (this.TabViewComponent.ToggleCallBack(e, t, o, n, e), new LogReportDefine_1.OnClickPayShopTabLogEvent);
-            t.i_shop_id = 1;
-            t.i_tab_id = i.Id, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t)
+            e = (this.TabViewComponent.ToggleCallBack(e, t, o, n, i.Id), new LogReportDefine_1.OnClickPayShopTabLogEvent);
+            e.i_shop_id = 1;
+            e.i_tab_id = i.Id, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e)
         };
         this.Mtp = (e, i) => e.HasBought !== i.HasBought ? e.HasBought ? 1 : -1 : e.Sort - i.Sort
     }

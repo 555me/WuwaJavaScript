@@ -8,7 +8,6 @@ const ModelManager_1 = require("../../../Manager/ModelManager");
 UiManager_1 = require("../../../Ui/UiManager");
 EditBattleTeamController_1 = require("../../EditBattleTeam/EditBattleTeamController");
 TowerDefenceController_1 = require("../../TowerDefence/TowerDefenceController");
-TowerInstanceDungeonViewModel_1 = require("../InstanceDungeonViewModel/TowerInstanceDungeonViewModel");
 InstanceDungeonEntranceFlowBase_1 = require("./InstanceDungeonEntranceFlowBase");
 class InstanceDungeonEntranceFlowTowerDefense extends InstanceDungeonEntranceFlowBase_1.InstanceDungeonEntranceFlowBase
 {
@@ -16,9 +15,7 @@ class InstanceDungeonEntranceFlowTowerDefense extends InstanceDungeonEntranceFlo
     {
         this.AddStep(() =>
         {
-            TowerDefenceController_1.TowerDefenseController.SetIsUiFlowOpen(!0);
-            var e = new TowerInstanceDungeonViewModel_1.TowerInstanceDungeonViewModel;
-            UiManager_1.UiManager.OpenView("InstanceDungeonEntranceView", e)
+            TowerDefenceController_1.TowerDefenseController.SetIsUiFlowOpen(!0), UiManager_1.UiManager.OpenView("TowerDefenseLevelView")
         });
         this.AddStep(() =>
         {
@@ -31,10 +28,6 @@ class InstanceDungeonEntranceFlowTowerDefense extends InstanceDungeonEntranceFlo
                 EditBattleTeamController_1.EditBattleTeamController.CloseEditBattleTeamView(), e ? (this.Reset(), TowerDefenceController_1.TowerDefenseController.SetIsUiFlowOpen(!1)) : this.RevertStep()
             })
         })
-    }
-    OnEditBattleViewCloseCall()
-    {
-        TowerDefenceController_1.TowerDefenseController.SetIsUiFlowOpen(!1)
     }
 }
 exports.InstanceDungeonEntranceFlowTowerDefense = InstanceDungeonEntranceFlowTowerDefense;

@@ -46,7 +46,7 @@ let SceneItemBeamReceiveComponent = SceneItemBeamReceiveComponent_1 = class Scen
         this.Rnn = () =>
         {
             var e;
-            this.Lo?.ReceiveTarget && ((e = this.Hte.GetReferenceActor(this.Lo.ReceiveTarget)) ? this.SwC = e : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 93, "[BeamReceiveComp] 限定光线接收对象不存在，将不设置接收对象限制", ["PbDataId";
+            this.Lo?.ReceiveTarget && ((e = this.Hte.GetReferenceActor(this.Lo.ReceiveTarget)) ? this.SwC = e : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 94, "[BeamReceiveComp] 限定光线接收对象不存在，将不设置接收对象限制", ["PbDataId";
 this.EIe?.GetPbDataId()], ["CreatureDataId";
 this.EIe?.GetCreatureDataId()], ["ReceiveTarget";
 this.Lo.ReceiveTarget]))
@@ -75,7 +75,7 @@ this.Lo.ReceiveTarget]))
     {
         this.EIe = this.Entity.GetComponent(0);
         e = e.GetParam(SceneItemBeamReceiveComponent_1)[0];
-        return e ? (this.Lo = e; this.Ymn = this.Lo.Duration * BattleUiDefine_1.SECOND_TO_MILLISECOND, !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[BeamReceiveComp] 组件配置缺失", ["PbDataId";
+        return e ? (this.Lo = e; this.Ymn = this.Lo.Duration * BattleUiDefine_1.SECOND_TO_MILLISECOND, !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 40, "[BeamReceiveComp] 组件配置缺失", ["PbDataId";
 this.EIe?.GetPbDataId()]), !1)
     }
     OnActivate()
@@ -139,9 +139,9 @@ this.EIe?.GetPbDataId()]), !1)
     {
         var e = Protocol_1.Aki.Protocol.Cgs.create();
         e.F4n = this.EIe.GetCreatureDataId();
-        e.c6n = t, Net_1.Net.Call(21737, e; e =>
+        e.c6n = t, Net_1.Net.Call(15938, e; e =>
         {
-            e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 39, "[BeamReceiveComp] 请求执行光线接收行为出错", ["PbDataId";
+            e?.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 40, "[BeamReceiveComp] 请求执行光线接收行为出错", ["PbDataId";
 this.EIe?.GetPbDataId()], ["CreatureDataId";
 this.EIe?.GetCreatureDataId()], ["EntityBeamReceiveType", t], ["Response", e])
         })

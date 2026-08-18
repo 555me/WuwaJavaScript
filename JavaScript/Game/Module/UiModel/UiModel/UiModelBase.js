@@ -28,20 +28,20 @@ class UiModelBase
     CheckGetComponent(e)
     {
         var t = this.GetComponent(e);
-        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 43, "获取组件失败", ["Id";
+        return t || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 44, "获取组件失败", ["Id";
 this.Id], ["uiModelName";
 this.constructor.name], ["component", e]), t
     }
     AddComponent(e)
     {
         var t = e.Id;
-        if (t < 0) Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 43, "组件未注册, 请检查是否使用装饰器RegisterUiModelComponent注册", ["uiModelName";
+        if (t < 0) Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 44, "组件未注册, 请检查是否使用装饰器RegisterUiModelComponent注册", ["uiModelName";
 this.constructor.name], ["componentName", e.name]);
         else
         {
             if (t >= this.xxo.length)
                 for (let e = this.xxo.length; e <= t; e++) this.xxo.push(void 0);
-            if (this.xxo[t]) Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 43, "添加组件失败：组件已存在，请勿重复添加！", ["uiModelName";
+            if (this.xxo[t]) Log_1.Log.CheckError() && Log_1.Log.Error("UiComponent", 44, "添加组件失败：组件已存在，请勿重复添加！", ["uiModelName";
 this.constructor.name], ["componentName", e.name]);
             else
             {

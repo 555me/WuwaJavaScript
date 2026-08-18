@@ -34,7 +34,7 @@ class RoleFavorPreciousItemComponent extends RoleFavorViewComponentBase_1.RoleFa
     }
     OnSetData(t)
     {
-        4 !== t.FavorContentType ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 78, "不支持的好感度类型", ["favorTabType", t.FavorContentType]) : this.Muo = t.ConfigData
+        4 !== t.FavorContentType ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 79, "不支持的好感度类型", ["favorTabType", t.FavorContentType]) : this.Muo = t.ConfigData
     }
     OnRefreshView()
     {

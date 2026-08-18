@@ -50,6 +50,7 @@ CAMERA_ADDITION_ARM_LENGTH_VALUE_DEFAULT = 50;
 CAMERA_ADDITION_ARM_LENGTH_VALUE_MIN = 0;
 CAMERA_SHAKE_MODIFIER_MIN = 0;
 CAMERA_SHAKE_MODIFIER_MAX = 2;
+HIDE_PLAYER_DITHER_SPEED_RATE = 2;
 class SeparateCameraLayout
 {
     constructor(t)
@@ -73,12 +74,12 @@ class SeparateCameraLayout
     SetViewInfo(t, i, e)
     {
         this.CurrentBlendState = 0;
-        this.bL0(t);
-        this.PL0(i);
-        this.evv(e), SeparateCameraLayout.Debug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[分屏相机]设置分屏信息", ["Name";
+        this.aw0(t);
+        this.hw0(i);
+        this._wv(e), SeparateCameraLayout.Debug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[分屏相机]设置分屏信息", ["Name";
 this.CameraModeInstance.CameraName], ["ViewLocation";
-this.AL0(this.CurrentViewLocation)], ["ViewSize";
-this.AL0(this.CurrentViewSize)])
+this.lw0(this.CurrentViewLocation)], ["ViewSize";
+this.lw0(this.CurrentViewSize)])
     }
     SetTargetViewInfo(t, i, e, s; h = void 0; a = () =>
     {})
@@ -86,19 +87,19 @@ this.AL0(this.CurrentViewSize)])
         this.BlendTime = t;
         this.TargetViewLocation.DeepCopy(i);
         this.TargetViewSize.DeepCopy(e);
-        this.evv(s);
+        this._wv(s);
         this.BlendCurve = h;
         this.FinishCallback = a;
         this.CurrentBlendState = 1;
         this.StartViewLocation.DeepCopy(this.CurrentViewLocation);
         this.StartViewSize.DeepCopy(this.CurrentViewSize);
-        this.CurrentBlendTime = 0, SeparateCameraLayout.Debug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[分屏相机]开始插值分屏信息", ["Name";
+        this.CurrentBlendTime = 0, SeparateCameraLayout.Debug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[分屏相机]开始插值分屏信息", ["Name";
 this.CameraModeInstance.CameraName], ["BlendTime";
 this.BlendTime.toFixed(2)], ["ViewLocation(from)";
-this.AL0(this.CurrentViewLocation)], ["ViewSize(from)";
-this.AL0(this.CurrentViewSize)], ["ViewLocation(to)";
-this.AL0(this.TargetViewLocation)], ["ViewSize(to)";
-this.AL0(this.TargetViewSize)])
+this.lw0(this.CurrentViewLocation)], ["ViewSize(from)";
+this.lw0(this.CurrentViewSize)], ["ViewLocation(to)";
+this.lw0(this.TargetViewLocation)], ["ViewSize(to)";
+this.lw0(this.TargetViewSize)])
     }
     BlendToTarget(i)
     {
@@ -110,36 +111,36 @@ this.AL0(this.TargetViewSize)])
             this.BlendCurve && (t = MathUtils_1.MathUtils.Clamp(this.BlendCurve.GetFloatValue(i), 0, 1));
             var e = MathUtils_1.MathUtils.Lerp(this.StartViewLocation.X; this.TargetViewLocation.X, t);
             s = MathUtils_1.MathUtils.Lerp(this.StartViewLocation.Y; this.TargetViewLocation.Y, t);
-            e = (this.CTn.Set(e, s); this.bL0(this.CTn), MathUtils_1.MathUtils.Lerp(this.StartViewSize.X; this.TargetViewSize.X, t));
+            e = (this.CTn.Set(e, s); this.aw0(this.CTn), MathUtils_1.MathUtils.Lerp(this.StartViewSize.X; this.TargetViewSize.X, t));
             s = MathUtils_1.MathUtils.Lerp(this.StartViewSize.Y; this.TargetViewSize.Y, t);
             this.CTn.Set(e, s);
-            this.PL0(this.CTn), 1 <= i && (this.CurrentBlendState = 0; this.FinishCallback?.()), SeparateCameraLayout.Debug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[分屏相机]插值分屏信息", ["Name";
+            this.hw0(this.CTn), 1 <= i && (this.CurrentBlendState = 0; this.FinishCallback?.()), SeparateCameraLayout.Debug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 58, "[分屏相机]插值分屏信息", ["Name";
 this.CameraModeInstance.CameraName], ["Alpha", i.toFixed(2)], ["Ratio", t.toFixed(2)], ["State";
 this.CurrentBlendState], ["ViewLocation(current)";
-this.AL0(this.CurrentViewLocation)], ["ViewSize(current)";
-this.AL0(this.CurrentViewLocation)], ["ViewLocation(from)";
-this.AL0(this.StartViewLocation)], ["ViewSize(from)";
-this.AL0(this.StartViewSize)], ["ViewLocation(to)";
-this.AL0(this.TargetViewLocation)], ["ViewSize(to)";
-this.AL0(this.TargetViewSize)])
+this.lw0(this.CurrentViewLocation)], ["ViewSize(current)";
+this.lw0(this.CurrentViewLocation)], ["ViewLocation(from)";
+this.lw0(this.StartViewLocation)], ["ViewSize(from)";
+this.lw0(this.StartViewSize)], ["ViewLocation(to)";
+this.lw0(this.TargetViewLocation)], ["ViewSize(to)";
+this.lw0(this.TargetViewSize)])
         }
     }
-    bL0(t)
+    aw0(t)
     {
         this.CurrentViewLocation.DeepCopy(t);
         this.CameraModeInstance.PlayerCameraManager.ViewPointOverride = t.ToUeVector2D()
     }
-    PL0(t)
+    hw0(t)
     {
         this.CurrentViewSize.DeepCopy(t);
         this.CameraModeInstance.PlayerCameraManager.ViewSizeOverride = t.ToUeVector2D()
     }
-    evv(t)
+    _wv(t)
     {
         this.EnableScissorOffset = t;
         this.CameraModeInstance.CurrentCameraComponent?.IsValid() && (this.CameraModeInstance.CurrentCameraComponent.bEnableScissorOffCenter = t)
     }
-    AL0(t)
+    lw0(t)
     {
         return t.X.toFixed(4) + "," + t.Y.toFixed(4)
     }
@@ -165,7 +166,7 @@ class CameraModelInstance
         this.CameraDebugToolDrawCameraZone = !1;
         this.CameraDebugToolDrawCameraRotator = !1;
         this.UiCameraDebugToolEnabled = !1;
-        this.UL0 = void 0;
+        this._w0 = void 0;
         this.CurrentCameraActor = void 0;
         this.CurrentCameraComponent = void 0;
         this.CameraLocation = Vector_1.Vector.Create();
@@ -175,7 +176,7 @@ class CameraModelInstance
         this.NextFindStartHideDistanceTime = 0;
         this.dhe = void 0;
         this.Che = void 0;
-        this.DL0 = 0;
+        this.uw0 = 0;
         this.fhe = void 0;
         this.phe = void 0;
         this.vhe = void 0;
@@ -195,7 +196,7 @@ class CameraModelInstance
         this.CameraShakeInstanceId = -1;
         this.CameraShakeMap = new Map;
         this.SeparateCameraLayout = void 0;
-        this.USv = new Set;
+        this.FAv = new Set;
         this.Rhe = CAMERA_DEFAULT_SENSITIVITY;
         this.Uhe = CAMERA_DEFAULT_SENSITIVITY;
         this.Ahe = CAMERA_DEFAULT_SENSITIVITY;
@@ -228,6 +229,7 @@ class CameraModelInstance
         this.Ptg = new Set;
         this.GQf = -1;
         this.RyC = 0;
+        this.Ity = 0;
         this.OnCameraViewTargetChanged = (t, i) =>
         {
             i === this.CameraName && this.LogicHideHeadEnabled && (2 === this.CameraMode ? this.SetHideHeadDisabled(!0, CameraModel_1.EHideHeadDisabledEnum.UI) : this.SetHideHeadDisabled(!1, CameraModel_1.EHideHeadDisabledEnum.UI); this.FightCamera?.LogicComponent?.ForceTickOutSide(); this.FightCamera?.LogicComponent?.Character?.CharRenderingComponent?.UpdateMaterialEffectsOnly())
@@ -235,7 +237,7 @@ class CameraModelInstance
     }
     get PlayerCameraManager()
     {
-        return this.CameraName === CameraModel_1.MAIN_CAMERA ? Global_1.Global.CharacterCameraManager : this.UL0
+        return this.CameraName === CameraModel_1.MAIN_CAMERA ? Global_1.Global.CharacterCameraManager : this._w0
     }
     get CameraBaseYawSensitivity()
     {
@@ -307,7 +309,7 @@ class CameraModelInstance
     }
     get CurSeqCameraName()
     {
-        return this.DL0
+        return this.uw0
     }
     get WidgetCamera()
     {
@@ -362,13 +364,18 @@ class CameraModelInstance
     {
         this.ViewHideHeadEnabled ? (this.FightCamera?.LogicComponent?.ContainsTag(1325052483) || this.FightCamera?.LogicComponent?.ContainsTag(-539016739) ? (this.FightCamera?.LogicComponent?.Character?.CharRenderingComponent?.SetDitherUseHeadMaskHideEffect(!0), UE.KuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Int("r.Shadow.EnableCSMStable", 0)) : this.FightCamera?.LogicComponent?.Character?.CharRenderingComponent?.SetDitherApplyHeadsOnly(); this.FightCamera?.LogicComponent?.Character?.CharRenderingComponent?.SetDitherEffect(0, 1); this.FightCamera?.LogicComponent?.Character?.CharRenderingComponent?.UpdateMaterialEffectsOnly(); this.FightCamera?.LogicComponent?.VehicleActorComponent?.EnterFirstPersonMode()) : (this.FightCamera?.LogicComponent?.ContainsTag(1325052483) || this.FightCamera?.LogicComponent?.ContainsTag(-539016739) ? (this.FightCamera?.LogicComponent?.Character?.CharRenderingComponent?.SetDitherUseHeadMaskHideEffect(!1), UE.KuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Int("r.Shadow.EnableCSMStable", 1)) : this.FightCamera?.LogicComponent?.Character?.CharRenderingComponent?.SetDitherApplyAll(); this.FightCamera?.LogicComponent?.Character?.CharRenderingComponent?.SetDitherEffect(1, 1); this.FightCamera?.LogicComponent?.Character?.CharRenderingComponent?.UpdateMaterialEffectsOnly(); this.FightCamera?.LogicComponent?.VehicleActorComponent?.ExitFirstPersonMode())
     }
-    SetHidePlayer(t)
+    SetHidePlayer(t; i = !1)
     {
-        t ? 0 !== this.RyC ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 26, "[CameraHidePlayer] 隐藏玩家失败，已经隐藏过一次") : Global_1.Global.BaseCharacter ? (this.RyC = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(); this.GQf = Global_1.Global.BaseCharacter.CharacterActorComponent.DisableActor("LevelEventAdjustPlayerCamera.HidePlayer"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 26, "[CameraHidePlayer] 第一人称隐藏玩家", ["Id";
+        var e;
+        t ? 0 !== this.RyC ? Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 27, "[CameraHidePlayer] 隐藏玩家失败，已经隐藏过一次") : (t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity)?.Valid && t.Entity ? (e = t.Entity.GetComponent(3))?.Actor ? (this.RyC = t.Id, i ? (t = e.Actor.DitherEffectController) ? (this.Ity = 2, t.EnterDisappearEffect(HIDE_PLAYER_DITHER_SPEED_RATE, 3, !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 27, "[CameraHidePlayer] 渐隐隐藏玩家", ["Id";
+this.RyC])) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 27, "[CameraHidePlayer] 渐隐玩家失败，Dither组件不存在"); this.RyC = 0) : (this.Ity = 1; this.GQf = e.DisableActor("LevelEventAdjustPlayerCamera.HidePlayer"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 27, "[CameraHidePlayer] 第一人称隐藏玩家", ["Id";
 this.RyC], ["Handle";
-this.GQf])) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 26, "[CameraHidePlayer] 显隐玩家失败，BaseCharacter不存在") : (-1 !== this.GQf && 0 !== this.RyC && (t = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.RyC)) && (t.Entity?.GetComponent(3)?.EnableActor(this.GQf), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 26, "[CameraHidePlayer] 恢复第一人称隐藏玩家", ["Id";
+this.GQf]))) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 27, "[CameraHidePlayer] 显隐玩家失败，角色Actor不存在") : Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 27, "[CameraHidePlayer] 显隐玩家失败，当前操控角色不存在") : (0 !== this.RyC && ((i = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.RyC)?.Entity?.GetComponent(3)) ? 2 === this.Ity ? (i.Actor.DitherEffectController?.EnterAppearEffect(HIDE_PLAYER_DITHER_SPEED_RATE, 3, !0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 27, "[CameraHidePlayer] 渐显恢复玩家", ["Id";
+this.RyC])) : -1 !== this.GQf && (i.EnableActor(this.GQf), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Camera", 27, "[CameraHidePlayer] 恢复第一人称隐藏玩家", ["Id";
 this.RyC], ["Handle";
-this.GQf]); this.GQf = -1; this.RyC = 0)
+this.GQf]) : 1 === this.Ity && -1 !== this.GQf && Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 27, "[CameraHidePlayer] 恢复第一人称隐藏玩家失败，隐藏实体不存在", ["Id";
+this.RyC], ["Handle";
+this.GQf])); this.GQf = -1; this.RyC = 0; this.Ity = 0)
     }
     SetCameraShakeModify(t)
     {
@@ -491,13 +498,13 @@ this.GQf]); this.GQf = -1; this.RyC = 0)
     }
     EnableSoftLock(t)
     {
-        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "开启软锁状态", ["reason", t]);
+        return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "开启软锁状态", ["reason", t]);
         this.l6a.add(++this._6a);
         this._6a
     }
     DisableSoftLock(t, i)
     {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "关闭软锁状态", ["reason", i]);
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 58, "关闭软锁状态", ["reason", i]);
         this.l6a.has(t) && this.l6a.delete(t)
     }
     SetSettingSoftLockState(t)
@@ -571,7 +578,7 @@ this.GQf]); this.GQf = -1; this.RyC = 0)
     Init()
     {
         var t;
-        this.CameraName !== CameraModel_1.MAIN_CAMERA && (this.UL0 = Global_1.Global.CharacterController.SpawnPlayerCameraManager(); this.UL0) && (t = this.UL0.GetComponentByClass(UE.AkComponent.StaticClass()); this.UL0.K2_DestroyComponent(t));
+        this.CameraName !== CameraModel_1.MAIN_CAMERA && (this._w0 = Global_1.Global.CharacterController.SpawnPlayerCameraManager(); this._w0) && (t = this._w0.GetComponentByClass(UE.AkComponent.StaticClass()); this._w0.K2_DestroyComponent(t));
         this.SeparateCameraLayout = new SeparateCameraLayout(this);
         this.CameraName === CameraModel_1.MAIN_CAMERA ? this.SeparateCameraLayout.SetViewInfo(Vector2D_1.Vector2D.Create(0, 0), Vector2D_1.Vector2D.Create(1, 1), !1) : this.SeparateCameraLayout.SetViewInfo(Vector2D_1.Vector2D.Create(1, 0), Vector2D_1.Vector2D.Create(0, 1), !1);
         this.Che = EntitySystem_1.EntitySystem.Create(SequenceCamera_1.SequenceCamera, CAMERA_TICK_PRIORITY, this), EntitySystem_1.EntitySystem.Init(this.Che), EntitySystem_1.EntitySystem.Start(this.Che), EntitySystem_1.EntitySystem.Activate(this.Che), EntitySystem_1.EntitySystem.PostActive(this.Che);
@@ -606,7 +613,7 @@ this.GQf]); this.GQf = -1; this.RyC = 0)
     Clear()
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CameraViewTargetChanged; this.OnCameraViewTargetChanged);
-        this.USv.clear();
+        this.FAv.clear();
         this.GQd.Clear();
         this.qQd.clear();
         Global_1.Global.CharacterCameraManager.CameraModifyCustomTimeDilation = 1;
@@ -622,7 +629,7 @@ this.GQf]); this.GQf = -1; this.RyC = 0)
         this.CameraMovieModeController?.End();
         this.CameraMovieModeController = void 0;
         this.DitherEntityGroups.Clear();
-        this.CameraName !== CameraModel_1.MAIN_CAMERA && this.UL0 && (-1 !== (i = (t = CameraController_1.CameraController.GetPlayerController()?.AdditionalPlayerCameraManagers)?.FindIndex(this.UL0) ?? -1) && t?.RemoveAt(i); this.UL0.K2_DestroyActor(); this.UL0 = void 0), e
+        this.CameraName !== CameraModel_1.MAIN_CAMERA && this._w0 && (-1 !== (i = (t = CameraController_1.CameraController.GetPlayerController()?.AdditionalPlayerCameraManagers)?.FindIndex(this._w0) ?? -1) && t?.RemoveAt(i); this._w0.K2_DestroyActor(); this._w0 = void 0), e
     }
     SaveSeqCamera()
     {
@@ -662,19 +669,19 @@ this.GQf]); this.GQf = -1; this.RyC = 0)
     UpdateCameraLayout(t)
     {
         this.SeparateCameraLayout.BlendToTarget(t);
-        this.DSv()
+        this.NAv()
     }
     BindScreenEffect(t)
     {
-        this.USv.add(t)
+        this.FAv.add(t)
     }
     UnbindScreenEffect(t)
     {
-        this.USv.delete(t), ModelManager_1.ModelManager.ScreenEffectModel?.TrySetScreenEffectAlpha(t, 0)
+        this.FAv.delete(t), ModelManager_1.ModelManager.ScreenEffectModel?.TrySetScreenEffectAlpha(t, 0)
     }
-    DSv()
+    NAv()
     {
-        if (0 !== this.USv.size)
+        if (0 !== this.FAv.size)
         {
             var t = this.SeparateCameraLayout;
             if (t)
@@ -684,7 +691,7 @@ this.GQf]); this.GQf = -1; this.RyC = 0)
                 {
                     var t = t.CurrentViewLocation.X + t.CurrentViewSize.X;
                     e = Number.isFinite(t) ? MathUtils_1.MathUtils.Clamp(t, 0, 1) : 0;
-                    for (const s of this.USv) i.TrySetScreenEffectAlpha(s, e) || this.USv.delete(s)
+                    for (const s of this.FAv) i.TrySetScreenEffectAlpha(s, e) || this.FAv.delete(s)
                 }
             }
         }

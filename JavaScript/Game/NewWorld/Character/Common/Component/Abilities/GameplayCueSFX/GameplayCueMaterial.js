@@ -74,7 +74,7 @@ class GameplayCueMaterial extends GameplayCueMagnitude_1.GameplayCueMagnitude
                     this.rKt = this.ActorInternal.CharRenderingComponent.AddMaterialControllerDataGroup(e);
                     break;
                 case 0:
-                    this.aYo = 0, Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 28, "附加材质类型错误:", ["Buff特效Id";
+                    this.aYo = 0, Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 29, "附加材质类型错误:", ["Buff特效Id";
 this.CueConfig.Id], ["材质路径";
 this.CueConfig.Path])
             }
@@ -93,7 +93,7 @@ this.CueConfig.Path])
                 case 2:
                     this.ActorInternal.CharRenderingComponent.RemoveMaterialControllerDataGroupWithEnding(this.rKt)
             }
-            else Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 67, "RemoveMaterialController CharRenderingComponent为空", ["Id";
+            else Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 68, "RemoveMaterialController CharRenderingComponent为空", ["Id";
 this.CueConfig.Id]);
             this.rKt = -1
         }

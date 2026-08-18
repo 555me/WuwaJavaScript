@@ -81,7 +81,7 @@ this.vZ1.TidTalk]); i = this.vZ1.TidTalk);
     {
         var i, t;
         e = this.vZ1.TalkAkEvent;
-        e && (i = (0, AudioSystem_1.parseAudioEventPath)(e.AkEvent)) && (e.Type === IAction_1.EPostAkEvent.Global ? AudioSystem_1.AudioSystem.PostEvent(i) : e.Type === IAction_1.EPostAkEvent.Target && (e = e.EntityId, (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e)) || Log_1.Log.CheckError() && Log_1.Log.Error("Event", 26, "实体不存在", ["entityId", e]), (t = t.Entity.GetComponent(1)?.Owner)?.IsValid() ? AudioSystem_1.AudioSystem.PostEvent(i, t) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 26, "未能获取到该实体对应的有效Actor", ["entityId", e])))
+        e && (i = (0, AudioSystem_1.parseAudioEventPath)(e.AkEvent)) && (e.Type === IAction_1.EPostAkEvent.Global ? AudioSystem_1.AudioSystem.PostEvent(i) : e.Type === IAction_1.EPostAkEvent.Target && (e = e.EntityId, (t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e)) || Log_1.Log.CheckError() && Log_1.Log.Error("Event", 27, "实体不存在", ["entityId", e]), (t = t.Entity.GetComponent(1)?.Owner)?.IsValid() ? AudioSystem_1.AudioSystem.PostEvent(i, t) : Log_1.Log.CheckError() && Log_1.Log.Error("Event", 27, "未能获取到该实体对应的有效Actor", ["entityId", e])))
     }
 }
 exports.CommonFlowTextLogic = CommonFlowTextLogic;

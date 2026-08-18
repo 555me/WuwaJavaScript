@@ -41,11 +41,11 @@ class ActivityNewbieCourseV2Controller extends ActivityControllerBase_1.Activity
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(27109; this.lBg)
+        Net_1.Net.Register(24989; this.lBg)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(27109)
+        Net_1.Net.UnRegister(24989)
     }
     OnOpenView(e)
     {}
@@ -75,10 +75,10 @@ class ActivityNewbieCourseV2Controller extends ActivityControllerBase_1.Activity
         r.length <= 0 || 0 === o || (e = {
             w6n: o,
             F6n: r
-        }, Net_1.Net.Call(16035, e; e =>
+        }, Net_1.Net.Call(19643, e; e =>
         {
             if (e)
-                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 16961);
+                if (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs) ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 20963);
                 else
                 {
                     var t = ModelManager_1.ModelManager.ActivityModel?.GetActivityById(o);

@@ -44,7 +44,7 @@ class FoliageClusteredEffectManager
         this.UpdateCounter = 0;
         this.UpdateIndex = 0, ResourceSystem_1.ResourceSystem.LoadAsync(this.ConfigPath, UE.PDA_FoliageClusteredEffectConfig_C, (t, e) =>
         {
-            t ? (this.Config = t; this.CacheFromConfig(); this.Ready = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 25, "植被特效找不到配置", ["配置路径";
+            t ? (this.Config = t; this.CacheFromConfig(); this.Ready = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("RenderEffect", 26, "植被特效找不到配置", ["配置路径";
 this.ConfigPath])
         })
     }

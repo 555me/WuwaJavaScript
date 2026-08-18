@@ -31,7 +31,7 @@ class KurotatoPopupSaveView extends UiViewBase_1.UiViewBase
         this.Lo = void 0;
         this.hLt = -1;
         this.Het = [];
-        this.cn0 = [];
+        this.Rn0 = [];
         this.m2e = () =>
         {
             this.hLt = -1;
@@ -55,8 +55,8 @@ this.QCu]]
         var i = this.OpenParam;
         i = (this.wbu = i; this.Lo = ConfigManager_1.ConfigManager.ConfirmBoxConfig.GetConfirmBoxConfig(i.ConfigId), i.TextArgs || []);
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2); this.Lo.Content, ...i);
-        this.cn0.push(this.GetButton(7));
-        this.cn0.push(this.GetButton(8)), await Promise.all([this.wOp.CreateThenShowByActorAsync(this.GetItem(3).GetOwner());
+        this.Rn0.push(this.GetButton(7));
+        this.Rn0.push(this.GetButton(8)), await Promise.all([this.wOp.CreateThenShowByActorAsync(this.GetItem(3).GetOwner());
 this.bOp.CreateThenShowByActorAsync(this.GetItem(4).GetOwner());
 this.GPd()])
     }
@@ -95,13 +95,13 @@ this.GPd()])
         this.POp = void 0 !== i;
         this.bOp.RefreshSaveInfo(void 0 !== t ?
         {
-            SaveTimestamp: Number(MathUtils_1.MathUtils.LongToBigInt(t.mr0)),
+            SaveTimestamp: Number(MathUtils_1.MathUtils.LongToBigInt(t.pr0)),
             RoleLevel: t.Ebs,
             WaveNum: t.PEp
         } : void 0, 0);
         this.wOp.RefreshSaveInfo(void 0 !== i ?
         {
-            SaveTimestamp: Number(MathUtils_1.MathUtils.LongToBigInt(i.mr0)),
+            SaveTimestamp: Number(MathUtils_1.MathUtils.LongToBigInt(i.pr0)),
             RoleLevel: i.Ebs,
             WaveNum: i.PEp
         } : void 0, 1)
@@ -111,7 +111,7 @@ this.GPd()])
         this.GetItem(5).SetUIActive(this.POp);
         this.GetButton(7).RootUIComp.SetUIActive(this.POp)
     }
-    _mv()
+    cyv()
     {
         return 1 === this.GetExtendToggle(6).ToggleState
     }
@@ -125,14 +125,14 @@ this.GPd()])
         if (!(i <= 0))
         {
             var e = [];
-            for (let i = 0; t = this.cn0.length; i < t;
+            for (let i = 0; t = this.Rn0.length; i < t;
                 ++i)
             {
-                var s = this.cn0[i];
+                var s = this.Rn0[i];
                 e.push(this.i3e(s.RootUIComp, i, () =>
                 {
                     this.hLt = i + 1;
-                    this.mn0(i)
+                    this.wn0(i)
                 }))
             }
             i = await Promise.all(e);
@@ -153,14 +153,14 @@ this.GPd()])
             ++i) this.Het[i].Destroy();
         this.Het.length = 0
     }
-    mn0(i)
+    wn0(i)
     {
-        1 === i ? this.gn0() : (i = this.wbu?.CanExecuteCloseFunc) && !i(this.hLt) ? (i = this.wbu?.FunctionMap.get(this.hLt)) && i() : this.CloseMe(this.wbu.GetCloseFunction())
+        1 === i ? this.bn0() : (i = this.wbu?.CanExecuteCloseFunc) && !i(this.hLt) ? (i = this.wbu?.FunctionMap.get(this.hLt)) && i() : this.CloseMe(this.wbu.GetCloseFunction())
     }
-    gn0()
+    bn0()
     {
         var i;
-        this.POp ? this._mv() ? ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(496)).FunctionMap.set(2, () =>
+        this.POp ? this.cyv() ? ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(496)).FunctionMap.set(2, () =>
         {
             ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoRoleRecord().then(i =>
             {
@@ -178,12 +178,12 @@ class KurotatoSaveArchivePanel extends UiPanelBase_1.UiPanelBase
     constructor()
     {
         super(...arguments);
-        this.hZp = 0;
+        this.cZp = 0;
         this.kOp = () =>
         {
             var i = {
                 InstInfos: ModelManager_1.ModelManager.KurotatoModel.GetRoleSaveInstInfos(),
-                DefaultIndex: this.hZp
+                DefaultIndex: this.cZp
             };
             UiManager_1.UiManager.OpenView("KurotatoTabMainView", i)
         }
@@ -200,7 +200,7 @@ this.kOp]]
     }
     RefreshSaveInfo(i, t)
     {
-        this.hZp = t;
+        this.cZp = t;
         t = void 0 !== i;
         this.GetItem(0).SetUIActive(!t);
         this.GetItem(1).SetUIActive(t), t && (this.GetText(2).SetText(TimeUtil_1.TimeUtil.DateFormatString(i.SaveTimestamp)); this.GetText(3).SetText(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Kurotato_Lv") + i.RoleLevel.toString()))

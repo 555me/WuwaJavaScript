@@ -69,7 +69,7 @@ class PhantomArenaOpponentRolePanel extends UiPanelBase_1.UiPanelBase
             };
             i.push(a)
         }
-        i.length <= 0 ? (this.GetItem(3).SetUIActive(!1); this.GetItem(1).SetUIActive(!1)) : await Promise.all([this.CreateSkillItem(i[0]);
+        i.length <= 0 ? (this.GetItem(3)?.SetUIActive(!1); this.GetItem(1)?.SetUIActive(!1)) : await Promise.all([this.CreateSkillItem(i[0]);
 this.CreateGamepadSkillItem(i[0])])
     }
     async nFe()
