@@ -24,7 +24,6 @@ ItemDefines_1 = require("../Item/Data/ItemDefines");
 SpecialItemController_1 = require("../Item/SpecialItem/SpecialItemController");
 ItemHintController_1 = require("../ItemHint/ItemHintController");
 LogReportDefine_1 = require("../LogReport/LogReportDefine");
-MusicalInstrumentDefine_1 = require("../MusicalInstrument/MusicalInstrumentDefine");
 ScrollingTipsController_1 = require("../ScrollingTips/ScrollingTipsController");
 InventoryDefine_1 = require("./InventoryDefine");
 ItemUseLogic_1 = require("./ItemUseLogic");
@@ -105,9 +104,8 @@ class InventoryController extends UiControllerBase_1.UiControllerBase
         }
         r.SpecialItem && !SpecialItemController_1.SpecialItemController.AllowReqUseSpecialItem(o) ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Inventory", 40, "试图请求使用的特殊道具被禁用", ["configId", o]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSpecialItemNotAllow)) : ((e = new Protocol_1.Aki.Protocol._ns).L8n = o; e.m9n = n, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 38, "5207_客户端请求使用物品:massage", ["massage", e]), Net_1.Net.Call(19814, e; e =>
         {
-            if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 38, "5208_服务端返回使用道具结果:massage", ["massage", e]), e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs) return o === MusicalInstrumentDefine_1.GUQIN_ITEM_ID ? void ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("GuQinPlay_UnavailableTips") : void ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 23289);
             var t;
-            r.SpecialItem && r && 0 === r.Parameters.size ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSpecialItemUse, o, n) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnItemUse, o, n), 0 < (e = Array.from(r.Parameters.entries())).length && ([e, t] = e[0], ItemUseLogic_1.ItemUseLogic.ParametersItemUse(o, n, e, t)))
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Inventory", 38, "5208_服务端返回使用道具结果:massage", ["massage", e]), e.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs ? ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.G9n, 23289) : r.SpecialItem && r && 0 === r.Parameters.size ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSpecialItemUse, o, n) : (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnItemUse, o, n), 0 < (e = Array.from(r.Parameters.entries())).length && ([e, t] = e[0], ItemUseLogic_1.ItemUseLogic.ParametersItemUse(o, n, e, t)))
         }))
     }
     static NormalItemRequest()
@@ -320,8 +318,8 @@ class InventoryController extends UiControllerBase_1.UiControllerBase
                 }
             }
             var i, a, _, l;
-            s = [];
             v = [];
+            s = [];
             for ([i, a] of t.entries())
             {
                 var m = [
@@ -329,7 +327,7 @@ class InventoryController extends UiControllerBase_1.UiControllerBase
                     IncId: 0,
                     ItemId: i
                 }, a];
-                s.push(m)
+                v.push(m)
             }
             for ([_, l] of o.entries())
             {
@@ -338,9 +336,9 @@ class InventoryController extends UiControllerBase_1.UiControllerBase
                     IncId: 0,
                     ItemId: _
                 }, l];
-                v.push(f)
+                s.push(f)
             }
-            s.sort((e, t) => e[0].ItemId - t[0].ItemId), v.sort((e, t) => e[0].ItemId - t[0].ItemId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.NotifyExpireConvertItem, s, v)
+            v.sort((e, t) => e[0].ItemId - t[0].ItemId), s.sort((e, t) => e[0].ItemId - t[0].ItemId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.NotifyExpireConvertItem, v, s)
         }
     }
     static Wqp(e)
@@ -366,7 +364,7 @@ class InventoryController extends UiControllerBase_1.UiControllerBase
             }
             i.sort((e, t) => e[0].ItemId - t[0].ItemId);
             var _ = new Map;
-            for (const s of i) _.set(s[0].ItemId, s[1]);
+            for (const v of i) _.set(v[0].ItemId, v[1]);
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.NotifyInvalidItem, _)
         }
     }

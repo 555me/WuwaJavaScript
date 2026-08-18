@@ -27,7 +27,7 @@ class MusicalInstrumentController extends ControllerBase_1.ControllerBase
     }
     static async Enter(e)
     {
-        if (this.DSd.has(e.Type) || this.QCy) Log_1.Log.CheckError() && Log_1.Log.Error("MusicalInstrument", 88, "乐器玩法已存在", ["Type", e.Type]);
+        if (this.DSd.has(e.Type) || this.QCy) Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "乐器玩法已存在", ["Type", e.Type]);
         else
         {
             var t = MusicalInstrumentDefine_1.musicalInstrumentSubControllerCreators[e.Type];
@@ -47,7 +47,7 @@ class MusicalInstrumentController extends ControllerBase_1.ControllerBase
                 this.bCy();
                 try
                 {
-                    await s.OnEnter(e) ? Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "乐器玩法进入完成", ["Type", e.Type]) : (this.PCy(), Log_1.Log.CheckError() && Log_1.Log.Error("MusicalInstrument", 88, "乐器玩法进入失败", ["Type", e.Type]); this.DSd.delete(e.Type), r?.ClearQteData())
+                    await s.OnEnter(e) ? Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "乐器玩法进入完成", ["Type", e.Type]) : (this.PCy(), Log_1.Log.CheckInfo() && Log_1.Log.Info("MusicalInstrument", 88, "乐器玩法进入失败", ["Type", e.Type]); this.DSd.delete(e.Type), r?.ClearQteData())
                 }
                 finally
                 {

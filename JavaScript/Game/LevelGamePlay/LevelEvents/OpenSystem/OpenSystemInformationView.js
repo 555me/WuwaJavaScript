@@ -35,7 +35,7 @@ class OpenSystemInformationView extends OpenSystemBase_1.OpenSystemBase
     {
         let o = void 0;
         var r = e.InformationViewConfig?.InfoDisplayGroup ?? 0;
-        r = InfoDisplayGroupById_1.configInfoDisplayGroupById.GetConfig(r);
+        r = 0 < r ? InfoDisplayGroupById_1.configInfoDisplayGroupById.GetConfig(r) : void 0;
         r = 0 < (r?.InfoList?.length ?? 0) ? r.InfoList[0] : e.BoardId;
         e = ConfigManager_1.ConfigManager.InfoDisplayModuleConfig.GetInfoDisplayType(r);
         return 1 === e ? o = "InfoDisplayTypeOneView" : 2 === e ? o = "InfoDisplayTypeTwoView" : 3 === e ? o = "InfoDisplayTypeThreeView" : 4 === e ? o = "InfoDisplayTypeFourNewView" : 5 === e && (o = "InfoDisplayTypeFiveView"), o

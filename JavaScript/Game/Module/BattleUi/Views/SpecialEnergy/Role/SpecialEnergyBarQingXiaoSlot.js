@@ -78,15 +78,13 @@ class SpecialEnergyBarQingXiaoSlot extends SpecialEnergyBarSlot_1.SpecialEnergyB
     RefreshQinBarPercent(t = 0)
     {
         var e = this.QinPercentMachine.GetCurPercent();
-        i = this.GetKeyEnable();
-        this.SlotItemList[QIN_SLOT_INDEX].UpdatePercent(e, i);
+        this.SlotItemList[QIN_SLOT_INDEX].UpdatePercent(e, !0);
         this.PercentCallback?.(QIN_SLOT_INDEX, e)
     }
     RefreshJianBarPercent(t = 0)
     {
         var e = this.JianPercentMachine.GetCurPercent();
-        i = this.GetKeyEnable();
-        this.SlotItemList[JIAN_SLOT_INDEX].UpdatePercent(e, i);
+        this.SlotItemList[JIAN_SLOT_INDEX].UpdatePercent(e, !0);
         this.PercentCallback?.(JIAN_SLOT_INDEX, e)
     }
     RefreshBarPercent(t = !1)

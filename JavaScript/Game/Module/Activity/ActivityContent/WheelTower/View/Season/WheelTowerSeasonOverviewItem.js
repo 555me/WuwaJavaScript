@@ -30,7 +30,7 @@ class WheelTowerSeasonOverviewItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIText], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIHorizontalLayout], [8, UE.UIItem], [9, UE.UIHorizontalLayout], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIText], [14, UE.UIItem]];
+        this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UITexture], [2, UE.UIText], [3, UE.UIText], [4, UE.UIText], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIHorizontalLayout], [8, UE.UIItem], [9, UE.UIHorizontalLayout], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIText], [14, UE.UIItem], [15, UE.UIItem]];
         this.BtnBindInfo = [[0;
 this.shv]]
     }
@@ -51,7 +51,8 @@ this.shv]]
         this.GetText(3)?.SetText(e.StartVersionId + "-" + e.EndVersionId);
         this.SetTextureByPath(e.BossPortrait; this.GetTexture(1));
         e = this.Y5c === ModelManager_1.ModelManager.WheelTowerModel.ActivityData.GetCurrentSeasonId();
-        this.GetItem(12)?.SetUIActive(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(13), "NewTower_CurrentSeason")
+        this.GetItem(12)?.SetUIActive(e);
+        this.GetItem(14)?.SetUIActive(e), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(13), "NewTower_CurrentSeason")
     }
     UMv(e)
     {
@@ -69,7 +70,7 @@ this.shv]]
             GroupId: e.GroupId
         }))), s && i.every(e => 0 !== e.CurrentMedalId) && t.every(e => 0 !== e.CurrentMedalId));
         this.GetItem(11)?.SetUIActive(e);
-        this.GetItem(14)?.SetUIActive(e)
+        this.GetItem(15)?.SetUIActive(e)
     }
     GetKey()
     {

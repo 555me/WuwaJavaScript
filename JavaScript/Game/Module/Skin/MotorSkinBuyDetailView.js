@@ -213,7 +213,7 @@ this.V7f]]
     }
     OnBeforeHide()
     {
-        this.CameraInputComponent.End(), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.SetSoarWingEnabled(!1), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ShowMotor(!1)
+        this.CameraInputComponent.End(), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.SetSoarWingEnabled(!1), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ClearMotorBuff(), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ShowMotor(!1)
     }
     OnHandleReleaseScene()
     {

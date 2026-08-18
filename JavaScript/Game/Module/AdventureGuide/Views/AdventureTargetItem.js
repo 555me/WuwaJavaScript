@@ -33,7 +33,8 @@ class AdventureTargetItem extends GridProxyAbstract_1.GridProxyAbstract
         this.YVe = () =>
         {
             var e = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
-            return e.SetUseFixedAsync(!0), e
+            return e.SetUseFixedAsync(!0);
+            e.ShowReceivedCallBack = () => this.Pe?.Status === Protocol_1.Aki.Protocol.Aks.Proto_Received, e
         };
         this.qOe = () =>
         {
@@ -70,12 +71,12 @@ this.qOe]]
         this.$Ve.OnPostAudioEvent.Unbind();
         this.$Ve.OnPostAudioStateEvent.Unbind()
     }
-    Refresh(t, e, r)
+    Refresh(e, t, r)
     {
         this.JVe = !1;
-        var i = (this.Pe = t).AdventureTaskBase;
-        o = (this.AdventureId = t.AdventureTaskBase.Id, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.TaskText); this.GetItem(1).SetUIActive(!1); t.GetTotalNum());
-        s = ModelManager_1.ModelManager.AdventureGuideModel.GetRewardChaptersList().includes(t.AdventureTaskBase.ChapterId) ? o : t.Progress;
+        var i = (this.Pe = e).AdventureTaskBase;
+        o = (this.AdventureId = e.AdventureTaskBase.Id, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(0), i.TaskText); this.GetItem(1).SetUIActive(!1); e.GetTotalNum());
+        s = ModelManager_1.ModelManager.AdventureGuideModel.GetRewardChaptersList().includes(e.AdventureTaskBase.ChapterId) ? o : e.Progress;
         a = this.GetText(5);
         n = (0 !== o ? (a.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(a, "Wandering_Log_Task_Prograss", s, o)) : a.SetUIActive(!1), new Array);
         l = ConfigManager_1.ConfigManager.AdventureModuleConfig.GetDropShowInfo(i.DropIds);
@@ -88,14 +89,13 @@ this.qOe]]
             }, l.get(_)];
             n.push(h)
         }
-        this.eGe.RefreshByDataAsync(n).then(() =>
+        this.eGe.RefreshByData(n, () =>
         {
-            for (const e of this.eGe.GetLayoutItemList()) e.SetReceivedVisible(t.Status === Protocol_1.Aki.Protocol.Aks.Proto_Received);
             this.GetScrollViewWithScrollbar(6).ScrollTo(this.eGe.GetGrid(0))
         });
         this.RootItem.SetUIActive(!0);
-        this.ZVe(t.Status, !this.Pe.AdventureTaskBase.JumpTo || 0 !== t.AdventureTaskBase.JumpTo?.size);
-        s = t.Status === Protocol_1.Aki.Protocol.Aks.Proto_Received;
+        this.ZVe(e.Status, !this.Pe.AdventureTaskBase.JumpTo || 0 !== e.AdventureTaskBase.JumpTo?.size);
+        s = e.Status === Protocol_1.Aki.Protocol.Aks.Proto_Received;
         this.GetItem(10).SetUIActive(!s);
         this.GetItem(11).SetUIActive(s);
         this.GetItem(12).SetAlpha(s ? .5 : 1)

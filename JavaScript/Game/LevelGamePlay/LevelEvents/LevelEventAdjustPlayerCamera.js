@@ -120,7 +120,12 @@ class LevelEventAdjustPlayerCamera extends LevelGeneralBase_1.LevelEventBase
     ExecuteNew(e, t)
     {
         var i;
-        e ? (this.OPt = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 58, "进入相机调整"); i = e.Option.SubScreenBindKey ?? CameraModel_1.MAIN_CAMERA; i = StringUtils_1.StringUtils.IsNothing(i) ? CameraModel_1.MAIN_CAMERA : i; this.dw0 = ModelManager_1.ModelManager.CameraModel?.GetSeparateCameraModel(i); this.dw0 ? this.zgv(e) : (this.FinishExecute(!1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 58, "进入相机调整失败,因为model不存在", ["targetCamera", i]))) : this.FinishExecute(!1)
+        e ? (this.OPt = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 58, "进入相机调整"); i = e.Option.SubScreenBindKey ?? CameraModel_1.MAIN_CAMERA; i = StringUtils_1.StringUtils.IsNothing(i) ? CameraModel_1.MAIN_CAMERA : i; this.dw0 = ModelManager_1.ModelManager.CameraModel?.GetSeparateCameraModel(i); this.dw0 ? this.iMy(e) ? this.zgv(e) : this.Jgv(e, void 0, void 0, void 0, void 0) : (this.FinishExecute(!1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 58, "进入相机调整失败,因为model不存在", ["targetCamera", i]))) : this.FinishExecute(!1)
+    }
+    iMy(e)
+    {
+        let t = this.rMy(e.Option.FadeInCurve?.CurveAsset) || this.rMy(e.Option.FadeOutCurve?.CurveAsset);
+        return t = e.Option.Type !== IAction_1.EAdjustPlayerCamera.Fixed && e.Option.Type !== IAction_1.EAdjustPlayerCamera.FixedSurveillance ? t : t || this.rMy(e.Option.BlendIn?.CurveAsset) || this.rMy(e.Option.BlendOut?.CurveAsset)
     }
     async zgv(e)
     {
@@ -133,7 +138,7 @@ class LevelEventAdjustPlayerCamera extends LevelGeneralBase_1.LevelEventBase
 this.SAo(i);
 this.SAo(o);
 this.SAo(r)]);
-        this.OPt === e && this.Jgv(e, t, i, s, a)
+        this.OPt && this.OPt === e ? this.Jgv(e, t, i, s, a) : (this.FinishExecute(!1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 105, "进入相机调整失败,因为等待过程中事件产生了变化"))
     }
     Jgv(o, e, t, i, r)
     {
@@ -168,17 +173,17 @@ this.SAo(r)]);
             case IAction_1.EAdjustPlayerCamera.AxisLock:
                 var a = o.Option.AxisRotate.Y ?? 0;
                 n = o.Option.AxisRotate.Z ?? 0;
-                if (this.yLe.DefaultConfig.set(45, a); this.yLe.DefaultConfig.set(46, a); this.yLe.DefaultConfig.set(60, n); this.yLe.DefaultConfig.set(61, n), o.Option.IsLockRoll ? (l = MathUtils_1.MathUtils.WrapAngle(o.Option.AxisRotate.X ?? 0); this.yLe.DefaultConfig.set(118, l); this.yLe.DefaultConfig.set(119, l)) : (this.yLe.DefaultConfig.delete(118); this.yLe.DefaultConfig.delete(119)), ControllerHolder_1.ControllerHolder.CameraNearClipController.EnableLevelEventAdjustPlayerCameraNearClip(o.Option.NearClipDistanceToTarget), o.Option.ScreenConfig)
+                if (this.yLe.DefaultConfig.set(45, a); this.yLe.DefaultConfig.set(46, a); this.yLe.DefaultConfig.set(60, n); this.yLe.DefaultConfig.set(61, n), o.Option.IsLockRoll ? (_ = MathUtils_1.MathUtils.WrapAngle(o.Option.AxisRotate.X ?? 0); this.yLe.DefaultConfig.set(118, _); this.yLe.DefaultConfig.set(119, _)) : (this.yLe.DefaultConfig.delete(118); this.yLe.DefaultConfig.delete(119)), ControllerHolder_1.ControllerHolder.CameraNearClipController.EnableLevelEventAdjustPlayerCameraNearClip(o.Option.NearClipDistanceToTarget), o.Option.ScreenConfig)
                     if (Math.abs(this.dw0.CameraRotator.Pitch - a) <= o.Option.ScreenConfig.TriggerAngle && Math.abs(this.dw0.CameraRotator.Yaw - n) <= o.Option.ScreenConfig.TriggerAngle) this.TLe(o, noAimGameplayTag), !0 === o.Option.HidePlayer && this.dw0.SetHidePlayer(!0, !0);
                     else
                     {
-                        var l = o.Option.ScreenConfig.FadeInTime;
+                        var _ = o.Option.ScreenConfig.FadeInTime;
                         const h = o.Option.ScreenConfig.FadeOutTime;
                         !0 === o.Option.HidePlayer && this.dw0.SetHidePlayer(!0, !0), ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(0, 3, "LevelEventAdjustPlayerCamera_AxisLock", () =>
                         {
                             this.yLe.FadeInTime = IMMEDIATELY_FADE_CAMERA_TIME;
                             this.TLe(o, noAimGameplayTag), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "LevelEventAdjustPlayerCamera_AxisLock", void 0, h)
-                        }, l)
+                        }, _)
                     }
                 else this.TLe(o, noAimGameplayTag), !0 === o.Option.HidePlayer && this.dw0.SetHidePlayer(!0, !0);
                 break;
@@ -191,21 +196,21 @@ this.SAo(r)]);
                 break;
             case IAction_1.EAdjustPlayerCamera.ZoneFollow:
                 s = !0;
-                const _ = o.Option;
+                const l = o.Option;
                 ResourceSystem_1.ResourceSystem.LoadTypeAsync("BP_ZoneFollowCameraController_C", () =>
                 {
                     var e, t, i;
-                    this.OPt === o && ((e = this.WS0(_.SceneActorRefEntityId)) ? (t = (0, puerts_1.$ref)(void 0), e.PackageCameraConfig(t); e = (0, puerts_1.$unref)(t); t = _.IsFollowPlayer ?? !0, (i = this.dw0.FightCamera.LogicComponent).EnterZoneFollowCamera(e), i.EnableZoneFollowExternalPosition(!t); this.N4l(this.dw0.CameraName)) : this.FinishExecute(!1))
+                    this.OPt !== o ? (this.FinishExecute(!1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 105, "进入相机调整失败,因为等待过程中事件产生了变化")) : (e = this.WS0(l.SceneActorRefEntityId)) ? (t = (0, puerts_1.$ref)(void 0), e.PackageCameraConfig(t); e = (0, puerts_1.$unref)(t); t = l.IsFollowPlayer ?? !0, (i = this.dw0.FightCamera.LogicComponent).EnterZoneFollowCamera(e), i.EnableZoneFollowExternalPosition(!t); this.N4l(this.dw0.CameraName)) : this.FinishExecute(!1)
                 })
         }
         s || this.N4l(this.dw0.CameraName)
     }
-    kav(a; n = void 0; l = void 0)
+    kav(a; n = void 0; _ = void 0)
     {
         if (a.Option.Type === IAction_1.EAdjustPlayerCamera.Fixed || a.Option.Type === IAction_1.EAdjustPlayerCamera.FixedSurveillance)
         {
             this.TLe(a, noAimGameplayTag);
-            var _, h;
+            var l, h;
             v = Vector_1.Vector.Create();
             d = Rotator_1.Rotator.Create();
             let e = !1;
@@ -214,7 +219,7 @@ this.SAo(r)]);
             o = void 0;
             r = void 0;
             s = !1;
-            if (v.Set(a.Option.CenterPos.X ?? 0, a.Option.CenterPos.Y ?? 0, a.Option.CenterPos.Z ?? 0), a.Option.OrthogonalConfig && (this.cz.Set(a.Option.OrthogonalConfig.BasePoint.X ?? 0, a.Option.OrthogonalConfig.BasePoint.Y ?? 0, a.Option.OrthogonalConfig.BasePoint.Z ?? 0); _ = a.Option.OrthogonalConfig.FadeInTime ?? 0; h = a.Option.OrthogonalConfig.FadeOutTime ?? 0; this.$Jd.Set(this.cz, _, h, a.Option.FadeOutTime); t = this.$Jd; e = !0), a.Option.FollowTarget) switch (a.Option.FollowTarget.Type)
+            if (v.Set(a.Option.CenterPos.X ?? 0, a.Option.CenterPos.Y ?? 0, a.Option.CenterPos.Z ?? 0), a.Option.OrthogonalConfig && (this.cz.Set(a.Option.OrthogonalConfig.BasePoint.X ?? 0, a.Option.OrthogonalConfig.BasePoint.Y ?? 0, a.Option.OrthogonalConfig.BasePoint.Z ?? 0); l = a.Option.OrthogonalConfig.FadeInTime ?? 0; h = a.Option.OrthogonalConfig.FadeOutTime ?? 0; this.$Jd.Set(this.cz, l, h, a.Option.FadeOutTime); t = this.$Jd; e = !0), a.Option.FollowTarget) switch (a.Option.FollowTarget.Type)
             {
                 case "Player":
                     this.Bav.Set(0);
@@ -228,12 +233,16 @@ this.SAo(r)]);
                     Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelEvent", 105, "AdjustPlayerCamera不接受此对象类型", ["Type", a.Option.FollowTarget.Type])
             }
             a.Option.Type === IAction_1.EAdjustPlayerCamera.Fixed && (d.Set(a.Option.CenterRot.Y ? CameraUtility_1.CameraUtility.GetValidPitchAngle(a.Option.CenterRot.Y, a.Option.CenterRot.Y < 0) : 0, a.Option.CenterRot.Z ?? 0, a.Option.CenterRot.X ?? 0), a.Option.RotateConfig && (this.Vep.Set(a.Option.RotateConfig.PitchLimitMin, a.Option.RotateConfig.PitchLimitMax, a.Option.RotateConfig.YawLimitMin, a.Option.RotateConfig.YawLimitMax, a.Option.RotateConfig.PitchRotateSpeed, a.Option.RotateConfig.YawRotateSpeed); o = this.Vep; i = !0); s = a.Option.IsPlotEnable ?? !1);
-            this.dw0.SceneCamera.PlayerComponent.EnterFixSceneSubCamera(v, d, a.Option.Fov, a.Option.FadeInTime, a.Option.FadeOutTime, 1, void 0, a.Option.BlendIn?.Type, a.Option.BlendIn?.BlendExp, a.Option.BlendOut?.Type, a.Option.BlendOut?.BlendExp, e, t, i, o, "", r, n, l, s)
+            this.dw0.SceneCamera.PlayerComponent.EnterFixSceneSubCamera(v, d, a.Option.Fov, a.Option.FadeInTime, a.Option.FadeOutTime, 1, void 0, a.Option.BlendIn?.Type, a.Option.BlendIn?.BlendExp, a.Option.BlendOut?.Type, a.Option.BlendOut?.BlendExp, e, t, i, o, "", r, n, _, s)
         }
+    }
+    rMy(e)
+    {
+        return !!e && !StringUtils_1.StringUtils.IsNothing(e)
     }
     async SAo(t)
     {
-        if (t && !StringUtils_1.StringUtils.IsNothing(t))
+        if (this.rMy(t))
         {
             const i = new CustomPromise_1.CustomPromise;
             return ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.CurveFloat; e =>
@@ -266,9 +275,9 @@ this.SAo(r)]);
         };
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddGuaranteeAction; this.Type; this.BaseContext, e, !0)
     }
-    eag(e, t, i, o, r, s, a; n = !1; l = !1; _ = 0; h = !1, v; d = !1)
+    eag(e, t, i, o, r, s, a; n = !1; _ = !1; l = 0; h = !1, v; d = !1)
     {
-        ControllerHolder_1.ControllerHolder.PanoramicController.CheckCanEnterCameraGuide() ? (this.dw0.FightCamera.LogicComponent.ApplyCameraGuide(e, t, i, o, r, s, a, n, l, _, h, v, d); this.Zsg && (TickSystem_1.TickSystem.Remove(this.Zsg.Id); this.Zsg = void 0); this.Zsg = TickSystem_1.TickSystem.Add(e =>
+        ControllerHolder_1.ControllerHolder.PanoramicController.CheckCanEnterCameraGuide() ? (this.dw0.FightCamera.LogicComponent.ApplyCameraGuide(e, t, i, o, r, s, a, n, _, l, h, v, d); this.Zsg && (TickSystem_1.TickSystem.Remove(this.Zsg.Id); this.Zsg = void 0); this.Zsg = TickSystem_1.TickSystem.Add(e =>
         {
             var t = this.dw0.FightCamera?.LogicComponent;
             t && t.CameraCollision?.GetIsMiddleCollision() && (t.ExitCameraGuideAtOnce(), v?.(); this.Zsg && (TickSystem_1.TickSystem.Remove(this.Zsg.Id); this.Zsg = void 0), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Panoramic", 75, "[环视]检测到相机碰撞, 退出CameraGuide")
@@ -287,8 +296,8 @@ this.SAo(r)]);
         if (!r) return !1;
         var s, a;
         n = Vector_1.Vector.Create();
-        let l = 0;
-        return "Cylinder" === r?.Shape?.Type && (r = r?.Shape, !(!(i = i.Transform?.Pos) || (s = r.Height; l = r.Radius, n.FromConfigVector(i), n.Z += s / 2, n.IsNearlyZero()) || (r = Vector_1.Vector.Create(), !(i = this.dw0.FightCamera.LogicComponent.PlayerLocation)) || ((s = Vector_1.Vector.Create()).X = i.X; s.Y = i.Y; s.Z = n.Z; a = Vector_1.Vector.Create(), n.Subtraction(s, a), a.Normalize(), a.MultiplyEqual(-l), n.Addition(a, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 46, "[环视]FixedLookAt", ["normalVector", a], ["cameraFinalVector", r], ["cameraLocation", i]), ControllerHolder_1.ControllerHolder.PanoramicController.EnterPanoramic(!0, e.PlayerMoveTag); this.dw0.FightCamera.LogicComponent.ExitSequenceDialogue(); this.Ytf(this.OPt), o ? (FlowController_1.FlowController.StartFlowForCallback(o.FlowListName, o.FlowId, o.StateId; this.W6m); this.eag(n, t?.FadeInTime ?? 1, 1, t?.FadeOutTime ?? 1, !0, r, 75, !1, !0, 1, !1, () =>
+        let _ = 0;
+        return "Cylinder" === r?.Shape?.Type && (r = r?.Shape, !(!(i = i.Transform?.Pos) || (s = r.Height; _ = r.Radius, n.FromConfigVector(i), n.Z += s / 2, n.IsNearlyZero()) || (r = Vector_1.Vector.Create(), !(i = this.dw0.FightCamera.LogicComponent.PlayerLocation)) || ((s = Vector_1.Vector.Create()).X = i.X; s.Y = i.Y; s.Z = n.Z; a = Vector_1.Vector.Create(), n.Subtraction(s, a), a.Normalize(), a.MultiplyEqual(-_), n.Addition(a, r), Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 46, "[环视]FixedLookAt", ["normalVector", a], ["cameraFinalVector", r], ["cameraLocation", i]), ControllerHolder_1.ControllerHolder.PanoramicController.EnterPanoramic(!0, e.PlayerMoveTag); this.dw0.FightCamera.LogicComponent.ExitSequenceDialogue(); this.Ytf(this.OPt), o ? (FlowController_1.FlowController.StartFlowForCallback(o.FlowListName, o.FlowId, o.StateId; this.W6m); this.eag(n, t?.FadeInTime ?? 1, 1, t?.FadeOutTime ?? 1, !0, r, 75, !1, !0, 1, !1, () =>
         {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Event", 46, "[环视]ApplyCameraGuide 等待StartFlowForCallback")
         }, !0)) : this.eag(n, t?.FadeInTime ?? 1, (t?.AfterFadeInStayTime ?? .02) < .02 ? .02 : t?.AfterFadeInStayTime ?? .02, t?.FadeOutTime ?? 1, !0, r, 75, !1, !0, 1, !1; this.W6m, !0), 0)))

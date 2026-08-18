@@ -129,7 +129,7 @@ class AchievementDetailView extends UiViewBase_1.UiViewBase
     }
     qjv(e)
     {
-        e < 0 || this.gqe.ScrollToItemIndex(e)
+        e < 0 || this.gqe.LateScrollTo(e)
     }
     OnAddEventListener()
     {

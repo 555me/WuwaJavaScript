@@ -42,9 +42,9 @@ class RhythmShipController extends ActivityControllerBase_1.ActivityControllerBa
                     if (o.clu === Protocol_1.Aki.Protocol._eC.Proto_Resident)
                         for (const r of o.vlu) t.TaskInfoMap.set(r.s5n, r);
                     if (o.clu === Protocol_1.Aki.Protocol._eC.UB0)
-                        for (const n of o.vlu) t.LimitTaskInfoMap.set(n.s5n, n);
+                        for (const i of o.vlu) t.LimitTaskInfoMap.set(i.s5n, i);
                     EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRhythmShipTaskRefresh);
-                    for (const i of t.TaskTabList) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRhythmShipTaskTabRefresh, i);
+                    for (const n of t.TaskTabList) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRhythmShipTaskTabRefresh, n);
                     EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.RhythmShipModel.ActivityId)
                 }
         };
@@ -95,13 +95,13 @@ class RhythmShipController extends ActivityControllerBase_1.ActivityControllerBa
     {
         let e = 0;
         o ? e = ModelManager_1.ModelManager.RhythmShipModel.GetSubLevelActivityId(o[0]) : t ? e = ModelManager_1.ModelManager.RhythmShipModel.GetPlanetActivityId(t[0]) : r && (e = ModelManager_1.ModelManager.RhythmShipModel.ActivityData?.Id ?? 0);
-        var n = new Protocol_1.Aki.Protocol.DZg;
-        n.w6n = e;
-        n.qKc = {
+        var i = new Protocol_1.Aki.Protocol.DZg;
+        i.w6n = e;
+        i.qKc = {
             teC: t || [],
             ieC: o || [],
             reC: r || []
-        }, Net_1.Net.Call(19679, n; e =>
+        }, Net_1.Net.Call(19679, i; e =>
         {
             e?.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (e = ModelManager_1.ModelManager.RhythmShipModel.ActivityData) && (t && e.RedDotInfo?.teC.push(...t), o && e.RedDotInfo?.ieC.push(...o), r && e.RedDotInfo?.reC.push(...r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRhythmShipRedDotRefresh, t, o, r), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot, ModelManager_1.ModelManager.RhythmShipModel.ActivityId))
         })
@@ -134,7 +134,7 @@ class RhythmShipController extends ActivityControllerBase_1.ActivityControllerBa
         t = (t.w6n = ModelManager_1.ModelManager.RhythmShipModel.ActivityId, await Net_1.Net.CallAsync(18659, t));
         t?.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs && (e = ModelManager_1.ModelManager.RhythmShipModel.ActivityData) && (e.SelfLevelRatingInfoList = t.f91?.YZg)
     }
-    static RhythmSettleRequest(t, o, r, n, e; i = !1)
+    static RhythmSettleRequest(t, o, r, i, e; n = !1)
     {
         const a = r.SMs;
         _ = r.cJ_;
@@ -144,22 +144,24 @@ class RhythmShipController extends ActivityControllerBase_1.ActivityControllerBa
         e.FZg = o;
         e.YBs = r, Net_1.Net.Call(28289, e; e =>
         {
-            e?.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs || i || (r.SMs = a; r.cJ_ = _; e = {
+            e?.G9n !== Protocol_1.Aki.Protocol.Q4n.KRs || n || (r.SMs = a; r.cJ_ = _; e = {
                 SubLevelId: t,
                 Reason: o,
                 Payload: r,
-                SettlementItemMap: n
+                SettlementItemMap: i
             }, UiManager_1.UiManager.OpenView("RhythmShipSettlementView", e))
         })
     }
     static StartRequest(t, o)
     {
-        var e = new Protocol_1.Aki.Protocol.oeC;
-        e = (e.dPf = t; ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.oeC = e, ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipSubLevelById(t).InstId);
-        ControllerHolder_1.ControllerHolder.InstanceDungeonController.PrewarTeamFightRequest(e, []).then(e =>
+        var e;
+        this.qSy || (this.qSy = !0, (e = new Protocol_1.Aki.Protocol.oeC).dPf = t; ModelManager_1.ModelManager.InstanceDungeonModel.InstanceEnterContentText.oeC = e; e = ConfigManager_1.ConfigManager.RhythmShipConfig.GetRhythmShipSubLevelById(t).InstId, ControllerHolder_1.ControllerHolder.InstanceDungeonController.PrewarTeamFightRequest(e, []).then(e =>
         {
             e ? (ModelManager_1.ModelManager.RhythmShipModel.RhythmShipLevelId = o; ModelManager_1.ModelManager.RhythmShipModel.RhythmShipSubLevelId = t; this.StopLoopAudioEvent()) : ModelManager_1.ModelManager.LoadingModel.ClearSpecifiedLoadingConfig()
-        })
+        }).finally(() =>
+        {
+            this.qSy = !1
+        }))
     }
     static async RhythmMainLineInfoRequest()
     {
@@ -192,6 +194,7 @@ class RhythmShipController extends ActivityControllerBase_1.ActivityControllerBa
     {
         StringUtils_1.StringUtils.IsEmpty(this.LastLoopAudio) || (AudioSystem_1.AudioSystem.ExecuteAction(this.LastLoopAudio, 0); this.LastLoopAudio = "")
     }
-}(exports.RhythmShipController = RhythmShipController).r0C = 0;
+}(exports.RhythmShipController = RhythmShipController).qSy = !1;
+RhythmShipController.r0C = 0;
 RhythmShipController.LastLoopAudio = "";
 //# sourceMappingURL=RhythmShipController.js.map

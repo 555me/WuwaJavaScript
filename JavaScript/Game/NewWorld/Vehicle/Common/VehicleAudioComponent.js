@@ -6,7 +6,7 @@ var __decorate = this && this.__decorate || function (e, t, n, i)
     r = s < 3 ? t : null === i ? i = Object.getOwnPropertyDescriptor(t, n) : i;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(e, t, n, i);
     else
-        for (var u = e.length - 1; 0 <= u; u--)(o = e[u]) && (r = (s < 3 ? o(r) : 3 < s ? o(t, n, r) : o(t, n)) || r);
+        for (var h = e.length - 1; 0 <= h; h--)(o = e[h]) && (r = (s < 3 ? o(r) : 3 < s ? o(t, n, r) : o(t, n)) || r);
     return 3 < s && r && Object.defineProperty(t, n, r), r
 };
 Object.defineProperty(exports, "__esModule",
@@ -34,9 +34,9 @@ let VehicleAudioComponent = class VehicleAudioComponent extends BaseAudioCompone
         return super.OnInit();
         this.ActorComp = this.Entity.CheckGetComponent(252), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered; this.OnVehicleBeenEntered), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved; this.OnVehicleBeenLeaved), !0
     }
-    OnEnd()
+    OnClear()
     {
-        return super.OnEnd(), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered; this.OnVehicleBeenEntered), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved; this.OnVehicleBeenLeaved), !0
+        return EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered; this.OnVehicleBeenEntered) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenEntered; this.OnVehicleBeenEntered), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved; this.OnVehicleBeenLeaved) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnVehicleBeenLeaved; this.OnVehicleBeenLeaved), super.OnClear()
     }
     OnStart()
     {

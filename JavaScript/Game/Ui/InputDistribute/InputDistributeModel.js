@@ -313,6 +313,12 @@ class InputDistributeModel extends ModelBase_1.ModelBase
     {
         return this.Mdr(t)?.HasCallback() ?? !1
     }
+    IsActionRespondable(t)
+    {
+        var i;
+        e = this.Mdr(t);
+        return !(!e || (i = ModelManager_1.ModelManager.InputModel?.GetCurrentInputData()) && !i.CheckActionInAllowFightActionNameList(t, e)) && ((i = e.GetInputDistributeTag()) && !this.IsTagMatchAnyCurrentInputTag(i) ? e.HasIgnoreLimit() : !!this.nNa(t, i))
+    }
     IsAxisRespondable(t)
     {
         var t = this.ydr(t);

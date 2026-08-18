@@ -820,8 +820,7 @@ this.Gce.CanResponseInput()], ["Delta", t]); this.SightDirect.Set(0, 1, 0); this
         t.X = this.ActorComp.InputDirectProxy.X * i;
         t.Y = this.ActorComp.InputDirectProxy.Y * i;
         t.Z = s;
-        this.MainAnimInstanceRole && this.MainAnimInstanceRole.WalkRunMix < .5 && (t.Z = -Math.abs(s));
-        this.j3r(t)
+        this.MainAnimInstanceRole && this.MainAnimInstanceRole.WalkRunMix < .5 && (t.Z = -Math.abs(s)), t.IsNearlyZero() ? t.DeepCopy(this.ActorComp.ActorForwardProxy) : this.j3r(t)
     }
     rym(t, i)
     {

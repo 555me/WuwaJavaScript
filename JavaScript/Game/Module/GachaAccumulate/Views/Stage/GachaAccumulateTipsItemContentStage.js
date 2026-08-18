@@ -36,16 +36,16 @@ this.s8c]]
     RefreshView(e; t = !0)
     {
         this.Oqp = e;
-        var i;
-        a = ModelManager_1.ModelManager.GachaAccumulateModel.GetAccumulateData(e);
-        a && (i = a.GetIfAllRewardAchieved(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 96, "[通用卡池累抽] 阶段Tips刷新", ["累抽组", e], ["当前抽数", a.CurGachaNum], ["未领数";
-a.GetUnTakeRewardNum()], ["全部已领", i]); this.GetItem(3).SetUIActive(i); this.jz0(a, i); this.Iwn(a, i); this.$z0(a), t) && this.rcr?.PlaySequencePurely("Start")
+        var i, a;
+        s = ModelManager_1.ModelManager.GachaAccumulateModel.GetAccumulateData(e);
+        s && (i = s.GetIfAllRewardAchieved(); a = s.GetIfTakeAllRewardIncludingCyclic(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Gacha", 96, "[通用卡池累抽] 阶段Tips刷新", ["累抽组", e], ["当前抽数", s.CurGachaNum], ["未领数";
+s.GetUnTakeRewardNum()], ["全部达成", i], ["全部已领", a]); this.GetItem(3).SetUIActive(a); this.jz0(s, i, a); this.Iwn(s, i); this.$z0(s), t) && this.rcr?.PlaySequencePurely("Start")
     }
-    jz0(e, t)
+    jz0(e, t, i)
     {
-        var i;
+        var a;
         e = e.GetTipsShowReward();
-        e ? (i = this.GetTexture(2); this.SetTextureByPath(e.GetConfig().Icon, i); i.SetChangeColor(t, i.changeColor); this.GetItem(4).SetUIActive(!t), t || LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "GachaAccumulateTipsText", e.Count.toString())) : this.GetItem(4).SetUIActive(!1)
+        e ? (a = this.GetTexture(2); this.SetTextureByPath(e.GetConfig().Icon, a); a.SetChangeColor(i, a.changeColor); this.GetItem(4).SetUIActive(!t), t || LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "GachaAccumulateTipsText", e.Count.toString())) : this.GetItem(4).SetUIActive(!1)
     }
     Iwn(e, t)
     {

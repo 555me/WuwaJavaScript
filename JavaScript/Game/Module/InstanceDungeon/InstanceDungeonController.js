@@ -118,7 +118,7 @@ class InstanceDungeonController extends UiControllerBase_1.UiControllerBase
         {
             BlackScreenController_1.BlackScreenController.RemoveBlackScreen("None", "PreWarLeaveScene")
         }));
-        return ModelManager_1.ModelManager.InstanceDungeonModel.InstanceContinue = !1, ModelManager_1.ModelManager.InstanceDungeonModel.ClearInstanceEnterContentText(), e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21523, void 0, !0, InstanceDungeonController.Stc(e.Q4n)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EnterInstanceDungeonFail, e.Q4n), !1) : (ModelManager_1.ModelManager.InstanceDungeonModel.LastEnterRoleList = n, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EnterInstanceDungeon), !0)
+        return ModelManager_1.ModelManager.InstanceDungeonModel.InstanceContinue = !1, ModelManager_1.ModelManager.InstanceDungeonModel.ClearInstanceEnterContentText(), !!e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.Q4n, 21523, void 0, !0, InstanceDungeonController.Stc(e.Q4n)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EnterInstanceDungeonFail, e.Q4n), !1) : (ModelManager_1.ModelManager.InstanceDungeonModel.LastEnterRoleList = n, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EnterInstanceDungeon), !0))
     }
     static async SingleInstReChallengeRequest()
     {

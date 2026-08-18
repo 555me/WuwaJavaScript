@@ -140,7 +140,7 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
     }
     async OnOpenSubView(e; r = 0)
     {
-        return "TowerDefenseLevelView" === e && !ModelManager_1.ModelManager.TowerDefenseModel.GetOrCreateParsedTowerDefenseMsg().CheckIfClose() && !(!(e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseConfigByActivityId(ModelManager_1.ModelManager.TowerDefenseModel.PhantomMessageCache.Id)) || 0 === e.EntranceId) && ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(e.EntranceId)
+        return "TowerDefenseLevelView" === e && (!!UiManager_1.UiManager.IsViewOpen("TowerDefenseLevelView") || !ModelManager_1.ModelManager.TowerDefenseModel.GetOrCreateParsedTowerDefenseMsg().CheckIfClose() && !(!(e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetTowerDefenseConfigByActivityId(ModelManager_1.ModelManager.TowerDefenseModel.PhantomMessageCache.Id)) || 0 === e.EntranceId) && ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.EnterEntrance(e.EntranceId))
     }
     OnAddEvents()
     {
@@ -512,7 +512,7 @@ class TowerDefenseController extends ActivityControllerBase_1.ActivityController
     {
         TowerDefenseController.CheckIsSelf(e) && (ModelManager_1.ModelManager.InstanceDungeonModel.GetPrewarPlayerReadyState(e) ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("TowerDefence_PhantasmTips") : (e = {
             RoleCfgId: r
-        }, UiManager_1.UiManager.OpenView("TowerDefencePhantomView", e)))
+        }, UiManager_1.UiManager.OpenView("TowerDefensePhantomView", e)))
     }
     static SyncSelfTowerDefensePhantomId(e)
     {
@@ -1112,7 +1112,7 @@ TowerDefenseController.yRa = () =>
 };
 TowerDefenseController.IRa = e =>
 {
-    TowerDefenseController.CheckInUiFlow() && "EditBattleTeamView" === e && (UiManager_1.UiManager.IsViewOpen("TowerDefencePhantomView") && UiManager_1.UiManager.CloseView("TowerDefencePhantomView"), ModelManager_1.ModelManager.TowerDefenseModel.RoleCfgId2PhantomIdMapCache.clear(), TowerDefenseController.CheckActivityUnlockByMulti() || TowerDefenseController.SetIsUiFlowOpen(!1))
+    TowerDefenseController.CheckInUiFlow() && "EditBattleTeamView" === e && (UiManager_1.UiManager.IsViewOpen("TowerDefensePhantomView") && UiManager_1.UiManager.CloseView("TowerDefensePhantomView"), ModelManager_1.ModelManager.TowerDefenseModel.RoleCfgId2PhantomIdMapCache.clear(), TowerDefenseController.CheckActivityUnlockByMulti() || TowerDefenseController.SetIsUiFlowOpen(!1))
 };
 TowerDefenseController.y1l = e =>
 {

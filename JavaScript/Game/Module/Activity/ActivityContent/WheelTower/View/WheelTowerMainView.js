@@ -63,7 +63,7 @@ class WheelTowerMainView extends UiTickViewBase_1.UiTickViewBase
         };
         this.AMo = () =>
         {
-            ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance() ? ControllerHolder_1.ControllerHolder.InstanceDungeonController.OnClickInstanceDungeonExitButton() : this.CloseMe()
+            ModelManager_1.ModelManager.WheelTowerModel.CheckInInstanceDungeon() ? ControllerHolder_1.ControllerHolder.InstanceDungeonController.OnClickInstanceDungeonExitButton() : this.CloseMe()
         };
         this.fXg = () =>
         {

@@ -296,7 +296,12 @@ class VehiclePathMoveController extends ControllerBase_1.ControllerBase
     }
     static PostUpdateTask(t, e)
     {
-        e.ActorComp && (e.ActorComp.ActorLocationProxy.Subtraction(e.ActorComp.LastActorLocation, e.ActorComp.SimulatedVelocity), e.ActorComp.SimulatedVelocity.MultiplyEqual(1 / t))
+        e.ActorComp && (e.ActorComp.ActorLocationProxy.Subtraction(e.ActorComp.LastActorLocation, e.ActorComp.SimulatedVelocity), e.ActorComp.SimulatedVelocity.MultiplyEqual(1 / t); this.UpdatePassengersLocation(e))
+    }
+    static UpdatePassengersLocation(t)
+    {
+        if (t.PerformComp)
+            for (const e of t.PerformComp.PassengerInfoMap.values())(e.PassengerEntity?.GetComponent(1))?.ResetAllCachedTime(), (e.PassengerEntity?.GetComponent(33))?.MarkDebugRecord("载具移动组件更新后", void 0, !0)
     }
     static GetEntitySplineMoveInfo(t)
     {

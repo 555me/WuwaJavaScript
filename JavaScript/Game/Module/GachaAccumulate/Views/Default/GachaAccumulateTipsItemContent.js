@@ -49,7 +49,7 @@ i.GetIfTakeAllReward()]); this.It1(i); this.Nqp(i); this.Vqp(i); this.Hqp(i); th
     {
         var t;
         i = e.GetTipsShowReward();
-        i && (t = this.GetTexture(1); this.SetTextureByPath(i.GetConfig().Icon, t); t.SetChangeColor(e.GetIfAllRewardAchieved(), t.changeColor))
+        i && (t = this.GetTexture(1); this.SetTextureByPath(i.GetConfig().Icon, t); t.SetChangeColor(e.GetIfTakeAllRewardIncludingCyclic(), t.changeColor))
     }
     Nqp(e)
     {
@@ -60,7 +60,7 @@ i.GetIfTakeAllReward()]); this.It1(i); this.Nqp(i); this.Vqp(i); this.Hqp(i); th
     Vqp(e)
     {
         var t = this.GetItem(6);
-        e.GetIfAllRewardAchieved() ? t.SetUIActive(!0) : t.SetUIActive(!1)
+        e.GetIfTakeAllRewardIncludingCyclic() ? t.SetUIActive(!0) : t.SetUIActive(!1)
     }
     $qp(e)
     {

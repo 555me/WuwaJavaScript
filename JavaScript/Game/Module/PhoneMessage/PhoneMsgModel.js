@@ -456,7 +456,7 @@ class PhoneMsgModel extends ModelBase_1.ModelBase
     async GetLastChatTextByShortMsgId(e; t = 0)
     {
         e = await this.CreateShortMessageDisplayDataByShortMsgId(e);
-        return e ? this.GetLastChatTextByDisplayData(e, t) : ""
+        return e ? -1 === e.ReadIndex ? this.GetLastChatTextByDisplayData(e, 0) : this.GetLastChatTextByDisplayData(e, t) : ""
     }
     GetLastChatTextByDisplayData(t; e = 0)
     {

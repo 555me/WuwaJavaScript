@@ -70,7 +70,7 @@ class WorldMapExtraUiPanelComponent extends MapComponent_1.MapComponent
         this.iaf.Push(e);
         this.uJ0();
         i = e.GetStartSequenceInfo();
-        i && (this.cJ0(), await UiSequenceOncePlayPanel_1.UiSequenceOncePlayPanel.PlayAsync(i.ResourceId, t, i.SequenceType)), await e.CreateThenShowByResourceIdAsync(a[1], t);
+        i && (this.DSy(), await UiSequenceOncePlayPanel_1.UiSequenceOncePlayPanel.PlayAsync(i.ResourceId, t, i.SequenceType); this.RefreshExtraMark()), await e.CreateThenShowByResourceIdAsync(a[1], t);
         this.naf(e)
     }
     CloseUi(e)
@@ -85,6 +85,7 @@ class WorldMapExtraUiPanelComponent extends MapComponent_1.MapComponent
     }
     uJ0()
     {
+        this.RefreshExtraMark();
         this.VZv();
         this.aT0(!0);
         this.Y1g();
@@ -99,9 +100,9 @@ class WorldMapExtraUiPanelComponent extends MapComponent_1.MapComponent
     {
         this.OnExtraUiViewOpened?.(e);
         this.tOt(!0);
-        this.RefreshExtraMark();
         this.lT0(!0);
-        this.qNv(e), ModelManager_1.ModelManager.WorldMapModel.WorldExtraUiCount++, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWorldMapExtraUiOpen, e.PanelName)
+        this.qNv(e), ModelManager_1.ModelManager.WorldMapModel.WorldExtraUiCount++, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWorldMapExtraUiOpen, e.PanelName);
+        this.UpdateMarkItems()
     }
     saf(e)
     {
@@ -113,7 +114,8 @@ class WorldMapExtraUiPanelComponent extends MapComponent_1.MapComponent
         this.lT0(!1);
         this.HZv();
         this.VZv();
-        this.ONv(e), ModelManager_1.ModelManager.WorldMapModel.WorldExtraUiCount--, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWorldMapExtraUiClose, e.PanelName)
+        this.ONv(e), ModelManager_1.ModelManager.WorldMapModel.WorldExtraUiCount--, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWorldMapExtraUiClose, e.PanelName);
+        this.UpdateMarkItems()
     }
     qNv(e)
     {
@@ -256,6 +258,16 @@ class WorldMapExtraUiPanelComponent extends MapComponent_1.MapComponent
         this.wSf();
         this.RefreshScaleParam()
     }
+    UpdateMarkItems()
+    {
+        this.WorldMapUiComponent?.UpdateMarkItems(!0)
+    }
+    DSy()
+    {
+        var e = this.iaf.Peek();
+        e?.GetExtraMarkTypes() && ModelManager_1.ModelManager.MapModel?.InitExtraUiMarkType(2), e?.GetExtraMarkIds() && ModelManager_1.ModelManager.MapModel?.InitExtraUiMarkId(2);
+        this.UpdateMarkItems()
+    }
     RefreshExtraMark()
     {
         ModelManager_1.ModelManager.MapModel?.ClearExtraUiMarkType(2);
@@ -271,15 +283,7 @@ class WorldMapExtraUiPanelComponent extends MapComponent_1.MapComponent
         ModelManager_1.ModelManager.MapModel?.ClearExtraUiMarkId(2);
         e = this.iaf.Peek()?.GetExtraMarkIds();
         if (e)
-            for (const r of e) ModelManager_1.ModelManager.MapModel?.AddExtraUiMarkId(2, r);
-        this.WorldMapUiComponent?.UpdateMarkItems(!0)
-    }
-    cJ0()
-    {
-        this.iaf.Peek()?.GetExtraMarkTypes() && ModelManager_1.ModelManager.MapModel?.InitExtraUiMarkType(2);
-        var e = this.iaf.Peek()?.GetExtraMarkIds();
-        e && ModelManager_1.ModelManager.MapModel?.InitExtraUiMarkId(2);
-        this.WorldMapUiComponent?.UpdateMarkItems()
+            for (const r of e) ModelManager_1.ModelManager.MapModel?.AddExtraUiMarkId(2, r)
     }
     lT0(e)
     {

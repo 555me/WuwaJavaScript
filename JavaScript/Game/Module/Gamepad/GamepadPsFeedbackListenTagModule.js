@@ -45,8 +45,7 @@ class GamepadPsFeedbackListenTagModule
         };
         this.n1d = (e, t) =>
         {
-            var i = ConfigManager_1.ConfigManager.GamepadConfig?.GetPsFeedbackReason("ListenTag");
-            e.GetActionOrAxisName() === i?.ActionName && 2 === t && this.bWm()
+            2 === t && this.pWm && (t = ConfigManager_1.ConfigManager.GamepadConfig?.GetPsFeedbackReason(this.pWm); e.GetActionOrAxisName() === t?.ActionName) && this.bWm()
         };
         this.RZe = (e, t) =>
         {

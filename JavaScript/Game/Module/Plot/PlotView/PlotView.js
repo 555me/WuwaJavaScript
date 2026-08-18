@@ -280,7 +280,7 @@ this.geo.GetPlotContentAnimDuration()])
         };
         this.rAt = t =>
         {
-            !t || this.Lrt || (this.Lrt = !0; this.pha(); this.HQc(!0); this.nzC())
+            !t || this.Lrt || (this.Lrt = !0; this.pha(); this.HQc(!1); this.nzC())
         };
         this.eto = (t, i) =>
         {

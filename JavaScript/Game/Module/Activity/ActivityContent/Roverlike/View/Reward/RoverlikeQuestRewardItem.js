@@ -20,13 +20,18 @@ class RoverlikeQuestRewardItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         super(...arguments);
         this.BOe = 0;
+        this.KSy = !1;
         this.T8e = void 0;
         this.AXf = void 0;
-        this.rOe = () => new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
+        this.rOe = () =>
+        {
+            var t = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
+            return t.ShowReceivedCallBack = () => this.KSy, t
+        };
         this.Fy1 = () =>
         {
-            var e = (ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController?.GetCurrentActivityData())?.QuestData.GetAllTakeableTaskIds() ?? [];
-            0 !== e.length && RoverlikeController_1.RoverlikeController.RequestTaskRewardTake(e)
+            var t = (ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController?.GetCurrentActivityData())?.QuestData.GetAllTakeableTaskIds() ?? [];
+            0 !== t.length && RoverlikeController_1.RoverlikeController.RequestTaskRewardTake(t)
         };
         this.Wpa = () =>
         {}
@@ -43,21 +48,21 @@ this.Wpa]]
         this.AXf = new ButtonItem_1.ButtonItem(this.GetItem(7));
         this.AXf.SetFunction(this.Fy1)
     }
-    Refresh(e, t, r)
+    Refresh(t, e, r)
     {
-        this.BOe = e;
-        var i, o;
-        e = (ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController?.GetCurrentActivityData())?.QuestData.GetTask(this.BOe);
+        this.BOe = t;
+        var i, o, s;
+        t = (ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController?.GetCurrentActivityData())?.QuestData.GetTask(this.BOe);
         l = ConfigManager_1.ConfigManager.RoverlikeConfig.GetRewardConfig(this.BOe);
-        e && l && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), l.Name); this.GetText(8)?.SetText(e.lMs + "/" + e.j6n); l = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(l.DropId); this.T8e.RefreshByData(l); l = e.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken; i = e.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish; e = e.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskRunning, (o = this.GetText(4)) && (o.useChangeColor = l; o.outlineSize = l ? 0 : 3), (o = this.GetText(8)) && (o.useChangeColor = l); this.GetSprite(2)?.SetUIActive(l); this.GetItem(3)?.SetUIActive(l); this.AXf?.SetUiActive(i); this.AXf?.SetRedDotVisible(i); this.GetText(1)?.SetUIActive(e); this.GetButton(0)?.RootUIComp.SetUIActive(!1))
+        t && l && (i = t.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskTaken; o = t.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskFinish; s = t.H6n === Protocol_1.Aki.Protocol.Bwu.Proto_ConditionTaskRunning; this.KSy = i, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), l.Name); this.GetText(8)?.SetText(t.lMs + "/" + t.j6n); t = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(l.DropId); this.T8e.RefreshByData(t), (l = this.GetText(4)) && (l.useChangeColor = i; l.outlineSize = i ? 0 : 3), (t = this.GetText(8)) && (t.useChangeColor = i); this.GetSprite(2)?.SetUIActive(i); this.GetItem(3)?.SetUIActive(i); this.AXf?.SetUiActive(o); this.AXf?.SetRedDotVisible(o); this.GetText(1)?.SetUIActive(s); this.GetButton(0)?.RootUIComp.SetUIActive(!1))
     }
     Clear()
     {
         this.T8e?.RefreshByData([])
     }
-    GetKey(e)
+    GetKey(t)
     {
-        return e
+        return t
     }
 }
 exports.RoverlikeQuestRewardItem = RoverlikeQuestRewardItem;

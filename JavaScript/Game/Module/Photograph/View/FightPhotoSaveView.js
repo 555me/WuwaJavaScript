@@ -141,7 +141,7 @@ this.nKi]]
     {
         const o = UE.WidgetLayoutLibrary.GetViewportSize(GlobalData_1.GlobalData.World);
         var e;
-        this.j0v(!1), await this.mXd(), Info_1.Info.IsPs5Platform() ? (await this.mXd(), await this.mXd(), (e = ScreenShotManager_1.ScreenShotManager.CreateTextureFromBuffer(0, 0, o.X, o.Y)) ? this.GetTexture(4)?.SetTexture(e) : Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 72, "战斗拍照预览：CreateTextureFromBuffer 返回 undefined"), ControllerHolder_1.ControllerHolder.PhotographController.TrySaveFightPhotoFromBuffer(0, 0, o.X, o.Y), ControllerHolder_1.ControllerHolder.PhotographController.FightPhotoLogReport(); this.$0v()) : await new Promise(i =>
+        this.j0v(!1), await this.mXd(), Info_1.Info.IsPs5Platform() || Info_1.Info.IsXSXPlatform() ? (await this.mXd(), await this.mXd(), (e = ScreenShotManager_1.ScreenShotManager.CreateTextureFromBuffer(0, 0, o.X, o.Y)) ? this.GetTexture(4)?.SetTexture(e) : Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 72, "战斗拍照预览：CreateTextureFromBuffer 返回 undefined"), ControllerHolder_1.ControllerHolder.PhotographController.TrySaveFightPhotoFromBuffer(0, 0, o.X, o.Y), ControllerHolder_1.ControllerHolder.PhotographController.FightPhotoLogReport(); this.$0v()) : await new Promise(i =>
         {
             var e = ScreenShotManager_1.ScreenShotManager.PrepareTakeScreenshot("", 0, 0, o.X, o.Y, !1);
             e ? (e.OnTakeScreenshotCapturedDelegate.Clear(), e.OnTakeScreenshotCapturedDelegate.Add((e, o, t) =>

@@ -953,7 +953,9 @@ this.cVr]);
     }
     VisionCounterAttackEnd()
     {
-        this.ARe(-1576849243)
+        this.ARe(-1576849243);
+        2 === this.cVr && (this.cVr = 0);
+        this.g7c = !1
     }
     WindupAttackEnd()
     {

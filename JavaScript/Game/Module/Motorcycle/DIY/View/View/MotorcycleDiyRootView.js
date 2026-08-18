@@ -160,7 +160,7 @@ this.tSf]]
     }
     OnBeforeHide()
     {
-        MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ShowMotor(!1)
+        MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ClearMotorBuff(), MotorcycleUiModelUtil_1.MotorcycleUiModelUtil.ShowMotor(!1)
     }
     OnHandleReleaseScene()
     {

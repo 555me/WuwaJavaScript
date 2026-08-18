@@ -26,9 +26,9 @@ class BattleQuickHackView extends QuickHackViewBase_1.QuickHackViewBase
         this.jM0 = void 0;
         this.tSp = 0;
         this.iSp = 0;
-        this.cci = (e, i) =>
+        this.cci = (e, t) =>
         {
-            0 !== i && (AudioSystem_1.AudioSystem.PostEvent(QuickHackDefine_1.QUICK_HACK_AUDIO_BATTLE_SELECT_SKILL), QuickHackController_1.QuickHackController.SelectNextSkill(i < 0, !1))
+            0 !== t && (AudioSystem_1.AudioSystem.PostEvent(QuickHackDefine_1.QUICK_HACK_AUDIO_BATTLE_SELECT_SKILL), QuickHackController_1.QuickHackController.SelectNextSkill(t < 0, !1))
         };
         this.Trp = () =>
         {
@@ -122,6 +122,10 @@ class BattleQuickHackView extends QuickHackViewBase_1.QuickHackViewBase
         e = ModelManager_1.ModelManager.QuickHackModel.TargetSelector?.GetLockTargetInfo();
         e = void 0 !== e && void 0 !== e.HackType;
         this.HM0 !== e && (this.HM0 = e; this.WM0(e))
+    }
+    ShouldShowTargetItem()
+    {
+        return !1
     }
     GetSelectSkillAudioPath()
     {

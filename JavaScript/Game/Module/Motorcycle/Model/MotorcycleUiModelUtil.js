@@ -20,6 +20,11 @@ class MotorcycleUiModelUtil
     {
         UiSceneManager_1.UiSceneManager.DestroyMotorSkeletalHandle()
     }
+    static ClearMotorBuff()
+    {
+        var t = this.GetMotorModel();
+        t && t.CheckGetComponent(11)?.RemoveAllBuffId()
+    }
     static GetMotorModel()
     {
         var t = UiSceneManager_1.UiSceneManager.GetMotorSkeletalHandle();

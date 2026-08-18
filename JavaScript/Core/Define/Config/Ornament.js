@@ -85,6 +85,10 @@ class Ornament
     {
         return this.iconsmall()
     }
+    get PreviewTextureInBuyView()
+    {
+        return this.previewtextureinbuyview()
+    }
     get ModelId()
     {
         return GameUtils_1.GameUtils.ConvertToArray(this.modelidLength(); this.modelid, this)
@@ -156,10 +160,6 @@ class Ornament
     get ShowUseButton()
     {
         return this.showusebutton()
-    }
-    get PreviewTextureInBuyView()
-    {
-        return this.previewtextureinbuyview()
     }
     get PreviewTextureInPayShop()
     {
@@ -313,23 +313,29 @@ class Ornament
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
+    previewtextureinbuyview(t)
+    {
+        var i = this.J7.__offset(this.z7, 40);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
     GetModelidAt(t)
     {
         return this.modelid(t)
     }
     modelid(t)
     {
-        var i = this.J7.__offset(this.z7, 40);
+        var i = this.J7.__offset(this.z7, 42);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     modelidLength()
     {
-        var t = this.J7.__offset(this.z7, 40);
+        var t = this.J7.__offset(this.z7, 42);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     modelidArray()
     {
-        var t = this.J7.__offset(this.z7, 40);
+        var t = this.J7.__offset(this.z7, 42);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetUicameraAt(t)
@@ -338,13 +344,13 @@ class Ornament
     }
     uicamera(t, i)
     {
-        var s = this.J7.__offset(this.z7, 42);
+        var s = this.J7.__offset(this.z7, 44);
         s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
     uicameraLength()
     {
-        var t = this.J7.__offset(this.z7, 42);
+        var t = this.J7.__offset(this.z7, 44);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetUicamerablendAt(t, i)
@@ -353,28 +359,28 @@ class Ornament
     }
     uicamerablend(t, i)
     {
-        var s = this.J7.__offset(this.z7, 44);
+        var s = this.J7.__offset(this.z7, 46);
         return s ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
     uicamerablendLength()
     {
-        var t = this.J7.__offset(this.z7, 44);
+        var t = this.J7.__offset(this.z7, 46);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     allowuicamerarotate()
     {
-        var t = this.J7.__offset(this.z7, 46);
+        var t = this.J7.__offset(this.z7, 48);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     uicameraconfig(t)
     {
-        var i = this.J7.__offset(this.z7, 48);
+        var i = this.J7.__offset(this.z7, 50);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     uicameraoffsetconfig(t)
     {
-        var i = this.J7.__offset(this.z7, 50);
+        var i = this.J7.__offset(this.z7, 52);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
@@ -384,29 +390,29 @@ class Ornament
     }
     hideuicamera(t, i)
     {
-        var s = this.J7.__offset(this.z7, 52);
+        var s = this.J7.__offset(this.z7, 54);
         s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
         return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
     hideuicameraLength()
     {
-        var t = this.J7.__offset(this.z7, 52);
+        var t = this.J7.__offset(this.z7, 54);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     allowhideuicamerarotate()
     {
-        var t = this.J7.__offset(this.z7, 54);
+        var t = this.J7.__offset(this.z7, 56);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     hideuicameraconfig(t)
     {
-        var i = this.J7.__offset(this.z7, 56);
+        var i = this.J7.__offset(this.z7, 58);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     hideuicameraoffsetconfig(t)
     {
-        var i = this.J7.__offset(this.z7, 58);
+        var i = this.J7.__offset(this.z7, 60);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
@@ -416,17 +422,17 @@ class Ornament
     }
     ornamentbuff(t)
     {
-        var i = this.J7.__offset(this.z7, 60);
+        var i = this.J7.__offset(this.z7, 62);
         return i ? this.J7.readFloat64(this.J7.__vector(this.z7 + i) + 8 * t) : 0
     }
     ornamentbuffLength()
     {
-        var t = this.J7.__offset(this.z7, 60);
+        var t = this.J7.__offset(this.z7, 62);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     ornamentbuffArray()
     {
-        var t = this.J7.__offset(this.z7, 60);
+        var t = this.J7.__offset(this.z7, 62);
         return t ? new Float64Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     GetOrnamentuibuffAt(t)
@@ -435,44 +441,38 @@ class Ornament
     }
     ornamentuibuff(t)
     {
-        var i = this.J7.__offset(this.z7, 62);
+        var i = this.J7.__offset(this.z7, 64);
         return i ? this.J7.readFloat64(this.J7.__vector(this.z7 + i) + 8 * t) : 0
     }
     ornamentuibuffLength()
     {
-        var t = this.J7.__offset(this.z7, 62);
+        var t = this.J7.__offset(this.z7, 64);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     ornamentuibuffArray()
     {
-        var t = this.J7.__offset(this.z7, 62);
+        var t = this.J7.__offset(this.z7, 64);
         return t ? new Float64Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     hideinui()
     {
-        var t = this.J7.__offset(this.z7, 64);
+        var t = this.J7.__offset(this.z7, 66);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     uirolestate()
     {
-        var t = this.J7.__offset(this.z7, 66);
+        var t = this.J7.__offset(this.z7, 68);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
     isnewtag()
     {
-        var t = this.J7.__offset(this.z7, 68);
+        var t = this.J7.__offset(this.z7, 70);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     showusebutton()
     {
-        var t = this.J7.__offset(this.z7, 70);
+        var t = this.J7.__offset(this.z7, 72);
         return !!t && !!this.J7.readInt8(this.z7 + t)
-    }
-    previewtextureinbuyview(t)
-    {
-        var i = this.J7.__offset(this.z7, 72);
-        i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     previewtextureinpayshop(t)
     {

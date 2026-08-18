@@ -47,13 +47,13 @@ class ConfigMarkItemView extends MarkItemView_1.MarkItemView
     RegisterEvents()
     {
         var e = this.bPC();
-        e && EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.OnSceneItemStateChange; this.den), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LevelPlayMarkGamePlayStateUpdate; this.s7C), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CommonPlayMarkGamePlayStateUpdate; this.s7C), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlagChallengeUpdateStrongholdData; this.dHC);
+        e && EventSystem_1.EventSystem.AddWithTarget(e, EventDefine_1.EEventName.OnSceneItemStateChange; this.den), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.LevelPlayMarkGamePlayStateUpdate; this.s7C), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CommonPlayMarkGamePlayStateUpdate; this.s7C), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFlagChallengeUpdateStrongholdData; this.dHC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnMarkItemShowStateChange; this.s7C);
         2 === this.Holder?.MapType && EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldMapSubMapChangedFromUpdate; this.OnSubMapChanged)
     }
     UnRegisterEvents()
     {
         var e = this.bPC();
-        e && EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.OnSceneItemStateChange; this.den), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LevelPlayMarkGamePlayStateUpdate; this.s7C), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CommonPlayMarkGamePlayStateUpdate; this.s7C), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlagChallengeUpdateStrongholdData; this.dHC);
+        e && EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.OnSceneItemStateChange; this.den), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.LevelPlayMarkGamePlayStateUpdate; this.s7C), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CommonPlayMarkGamePlayStateUpdate; this.s7C), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFlagChallengeUpdateStrongholdData; this.dHC), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnMarkItemShowStateChange; this.s7C);
         2 === this.Holder?.MapType && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapSubMapChangedFromUpdate; this.OnSubMapChanged)
     }
     bPC()

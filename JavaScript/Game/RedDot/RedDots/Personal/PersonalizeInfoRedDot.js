@@ -11,11 +11,11 @@ class PersonalizeInfoRedDot extends RedDotBase_1.RedDotBase
 {
     OnGetEvents()
     {
-        return [EventDefine_1.EEventName.OnPersonalCardRefreshRedDot, EventDefine_1.EEventName.OnPlayerTitleRefreshRedDot, EventDefine_1.EEventName.OnBirthChange, EventDefine_1.EEventName.OnFunctionOpenUpdateNotify, EventDefine_1.EEventName.FeedbackRewardRefresh]
+        return [EventDefine_1.EEventName.OnPersonalCardRefreshRedDot, EventDefine_1.EEventName.OnPlayerTitleRefreshRedDot, EventDefine_1.EEventName.OnBirthChange, EventDefine_1.EEventName.OnFunctionOpenUpdateNotify]
     }
     OnCheck()
     {
-        return ModelManager_1.ModelManager.PersonalModel.GetPersonalCardRedDotState() || ModelManager_1.ModelManager.PersonalModel.GetPersonalTitleRedDotState() || ModelManager_1.ModelManager.BirthdayModel.GetBirthdayRedDotState() || ModelManager_1.ModelManager.FeedbackRewardModel.CheckRedDot()
+        return ModelManager_1.ModelManager.PersonalModel.GetPersonalCardRedDotState() || ModelManager_1.ModelManager.PersonalModel.GetPersonalTitleRedDotState() || ModelManager_1.ModelManager.BirthdayModel.GetBirthdayRedDotState()
     }
 }
 exports.PersonalizeInfoRedDot = PersonalizeInfoRedDot;

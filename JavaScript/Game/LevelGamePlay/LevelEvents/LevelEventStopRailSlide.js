@@ -25,9 +25,10 @@ class LevelEventStopRailSlide extends LevelGeneralBase_1.LevelEventBase
                     break;
                 case "AiFollower":
                     var o = r.AiEntityId;
-                    a = (ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(o))?.Entity;
-                    if (!a) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Event", 43, "LevelEventStopRailSlide AiFollower实体不存在", ["AiEntityId", o]));
-                    a.GetComponent(40)?.SetExitSplineRailSlide("LevelEventStopRailSlide"), ControllerHolder_1.ControllerHolder.CharacterRailSlideController.RemoveActiveFollower(o);
+                    a = (ControllerHolder_1.ControllerHolder.CharacterRailSlideController.RemoveActiveFollower(o), ModelManager_1.ModelManager.CreatureModel?.GetEntityByPbDataId(o));
+                    a = a?.Entity;
+                    if (!a?.Valid) return void(Log_1.Log.CheckDebug() && Log_1.Log.Debug("Event", 43, "LevelEventStopRailSlide AiFollower实体已销毁或不存在，忽略停止操作", ["AiEntityId", o]));
+                    a.GetComponent(40)?.SetExitSplineRailSlide("LevelEventStopRailSlide");
                     break;
                 default:
                     Log_1.Log.CheckError() && Log_1.Log.Error("Event", 43, "LevelEventStopRailSlide 未知的EndTarget类型")

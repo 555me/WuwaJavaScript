@@ -225,7 +225,7 @@ this.eD0]); this.pct || !this.Dhp) this.pct && this.Dhp && (this.ply = t);
         var e;
         this.Dhp && !this.pct && (this.eD0 ? (this.pct = !0, (e = Protocol_1.Aki.Protocol.A_0.create()).Ox0 = this.Dhp.Entity.GetComponent(0).GetCreatureDataId(), Net_1.Net.Call(24389, e; e =>
         {
-            this.pct = !1, void 0 !== e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 94, "[PauseDollGrabMachine] Proto_DollGrabPauseStartRequest fail", ["errorCode", e.Q4n]) : (this.PauseTick(); this.Dhp.PauseDollGrabMachine(), t ? (this.IsEndlessMode ? HelpController_1.HelpController.OpenHelpById(DollGrabDefine_1.HELP_ID_ENDLESS_MODE) : UiManager_1.UiManager.OpenView("DollGrabMachineHelpInfoView"), EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.CloseView; this.bJ0)) : UiManager_1.UiManager.OpenView("DollGrabMachinePauseView"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachinePause)))
+            this.pct = !1, void 0 !== e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 94, "[PauseDollGrabMachine] Proto_DollGrabPauseStartRequest fail", ["errorCode", e.Q4n]) : (this.PauseTick(); this.Dhp.PauseDollGrabMachine(), t ? this.IsEndlessMode ? (HelpController_1.HelpController.OpenHelpById(DollGrabDefine_1.HELP_ID_ENDLESS_MODE); this.dSy("HelpGuideView")) : (UiManager_1.UiManager.OpenView("DollGrabMachineHelpInfoView"); this.dSy("DollGrabMachineHelpInfoView")) : UiManager_1.UiManager.OpenView("DollGrabMachinePauseView"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachinePause)))
         })) : t ? this.IsEndlessMode ? HelpController_1.HelpController.OpenHelpById(DollGrabDefine_1.HELP_ID_ENDLESS_MODE) : UiManager_1.UiManager.OpenView("DollGrabMachineHelpInfoView") : this.PreExitDollGrabMachine("Exit"))
     }
     static ResumeDollGrabMachine()
@@ -235,6 +235,14 @@ this.eD0]); this.pct || !this.Dhp) this.pct && this.Dhp && (this.ply = t);
         {
             this.pct = !1, void 0 !== e && (e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs ? Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 94, "[PauseDollGrabMachine] Proto_DollGrabPauseEndRequest fail", ["errorCode", e.Q4n]) : (this.ResumeTick(); this.Dhp.ResumeDollGrabMachine(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachineResume), void 0 !== this.ply && (this.PreExitDollGrabMachine(this.ply); this.ply = void 0)))
         }))
+    }
+    static dSy(i)
+    {
+        const o = (e, t) =>
+        {
+            e === i && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, o); this.bJ0(e, t))
+        };
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CloseView, o)
     }
     static Amv(e)
     {
@@ -291,7 +299,7 @@ DollGrabMachineController.fLp = e =>
 {
     _a.mLp += e, _a.tD0 += e, _a.mLp > _a.gLp && (_a.tD0 -= _a.mLp - _a.gLp; _a.mLp = _a.gLp), Log_1.Log.CheckDebug() && Log_1.Log.Debug("DollGrabMachine", 94, "[OnAddRemainingTime] 剩余时间增加", ["addTime", e], ["RemainingTime", _a.mLp])
 };
-DollGrabMachineController.bJ0 = e =>
+DollGrabMachineController.bJ0 = (e, t) =>
 {
     !_a.eD0 || "DollGrabMachineHelpInfoView" !== e && "HelpGuideView" !== e || _a.ResumeDollGrabMachine()
 };

@@ -26,11 +26,15 @@ class MemoryDetailAttachItem extends AutoAttachItem_1.AutoAttachItem
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UISprite], [2, UE.UIText], [3, UE.UIText], [4, UE.UIItem], [5, UE.UIExtendToggle], [6, UE.UIItem]];
-        this.BtnBindInfo = [[5, () =>
-        {
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFragmentTopicClick; this.NHe)
-        }]]
+        this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UISprite], [2, UE.UIText], [3, UE.UIText], [4, UE.UIItem], [5, UE.UIExtendToggle], [6, UE.UIItem]]
+    }
+    GetSelectToggle()
+    {
+        return this.GetExtendToggle(5)
+    }
+    OnSelectToggleClick()
+    {
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFragmentTopicClick; this.NHe)
     }
     AOn()
     {
@@ -91,7 +95,6 @@ class MemoryDetailAttachItem extends AutoAttachItem_1.AutoAttachItem
     }
     OnSelect()
     {
-        this.GetExtendToggle(5)?.SetToggleState(1);
         this.SPe?.StopCurrentSequence();
         this.SPe?.PlaySequencePurely("Select"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFragmentTopicSelect; this.NHe);
         this.Ypt = !0
@@ -99,10 +102,9 @@ class MemoryDetailAttachItem extends AutoAttachItem_1.AutoAttachItem
     OnUnSelect()
     {
         this.Ypt && (this.SPe?.StopCurrentSequence(); this.SPe?.PlaySequencePurely("Unselect"));
-        this.GetExtendToggle(5)?.SetToggleState(0);
         this.Ypt = !1
     }
-    OnBeforeDestroyImplement()
+    OnBeforeDestroy()
     {
         this.Ovt()
     }

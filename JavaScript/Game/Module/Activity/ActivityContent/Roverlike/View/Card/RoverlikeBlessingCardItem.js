@@ -78,7 +78,7 @@ this.Qcv]]
         this.Hyy = !1;
         var s;
         r = ConfigManager_1.ConfigManager.RoverlikeConfig.GetBlessConfig(e.BlessId);
-        r && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), r.Name); this.SetSpriteByPath(r.Icon; this.GetSprite(3), !1); this.RefreshDescMode(), (s = !StringUtils_1.StringUtils.IsEmpty(r.AdditionText)) && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), r.AdditionText, ...r.AdditionParams); this.GetItem(16).SetUIActive(s); this.BGt(r.Quality); this.GetItem(17).SetUIActive(r.IsRecommend); this.GetItem(10).SetUIActive(e.IsUp ?? !1); this.WAv?.Refresh(r.BlessRoleId); this.XAv(e); this.GetExtendToggle(6).SetToggleState(i ? 1 : 0, !1); s = e.AllowToggleInteract ?? !0; this.GetExtendToggle(6).SetSelfInteractive(s); this.GetScrollViewWithScrollbar(18)?.RootUIComp.SetBubbleUpToParent(s); this.QAv())
+        r && (LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), r.Name); this.SetSpriteByPath(r.Icon; this.GetSprite(3), !1); this.RefreshDescMode(), (s = !StringUtils_1.StringUtils.IsEmpty(r.AdditionText)) && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), r.AdditionText, ...r.AdditionParams); this.GetItem(16).SetUIActive(s); this.BGt(r.Quality); s = !!(e.ShowRecommend ?? !0) && r.IsRecommend; this.GetItem(17).SetUIActive(s); this.GetItem(10).SetUIActive(e.IsUp ?? !1); this.WAv?.Refresh(r.BlessRoleId); this.XAv(e); this.GetExtendToggle(6).SetToggleState(i ? 1 : 0, !1); s = e.AllowToggleInteract ?? !0; this.GetExtendToggle(6).SetSelfInteractive(s); this.GetScrollViewWithScrollbar(18)?.RootUIComp.SetBubbleUpToParent(s); this.QAv())
     }
     RefreshDescMode()
     {

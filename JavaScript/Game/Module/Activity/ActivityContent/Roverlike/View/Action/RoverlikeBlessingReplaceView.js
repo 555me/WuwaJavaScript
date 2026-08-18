@@ -45,12 +45,13 @@ this.NewBlessingItem.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())])
     yRv()
     {
         var e, i;
-        this.pDe && (e = {
+        this.pDe && (i = 0 === this.pDe.Type; e = {
             BlessId: this.pDe.CurBlessId,
             AllowToggleInteract: !1
         }; i = {
             BlessId: this.pDe.NewBlessId,
-            AllowToggleInteract: !1
+            AllowToggleInteract: !1,
+            ShowRecommend: !i
         }; this.CurBlessingItem?.Refresh(e, !1, 0); this.NewBlessingItem?.Refresh(i, !1, 1))
     }
     OnBeforeShow()

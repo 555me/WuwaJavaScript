@@ -187,22 +187,22 @@ class RoverlikeTalentTreeData
                 let t = e.get(s);
                 t || (t = [], e.set(s, t), i.push(s)), t.push(h)
             }
-            const o = new Map;
+            const n = new Map;
             for (const a of i)
             {
                 var r = e.get(a);
-                n = (r.sort((t, e) => t.Consule !== e.Consule ? t.Consule - e.Consule : t.Id - e.Id), new RoverlikeTalentNodeData(r));
-                this.NodeIdMap.set(n.HeadConfig.Id, n);
-                this.NodeList.push(n);
-                for (const l of r) this.LevelIdToHeadIdMap.set(l.Id, n.HeadConfig.Id);
-                let t = o.get(n.HeadConfig.Column);
-                t || (t = [], o.set(n.HeadConfig.Column, t)), t.push(n)
+                o = (r.sort((t, e) => t.Consule !== e.Consule ? t.Consule - e.Consule : t.Id - e.Id), new RoverlikeTalentNodeData(r));
+                this.NodeIdMap.set(o.HeadConfig.Id, o);
+                this.NodeList.push(o);
+                for (const l of r) this.LevelIdToHeadIdMap.set(l.Id, o.HeadConfig.Id);
+                let t = n.get(o.HeadConfig.Column);
+                t || (t = [], n.set(o.HeadConfig.Column, t)), t.push(o)
             }
-            t = Array.from(o.keys()).sort((t, e) => t - e);
+            t = Array.from(n.keys()).sort((t, e) => t - e);
             this.NodeColumnList = t.map((t, e) =>
             {
                 this.ColumnIndexMap.set(t, e);
-                e = o.get(t);
+                e = n.get(t);
                 return e.sort((t, e) => t.HeadConfig.Row - e.HeadConfig.Row), e
             });
             this.NodeList.sort((t, e) => t.HeadConfig.Column !== e.HeadConfig.Column ? t.HeadConfig.Column - e.HeadConfig.Column : t.HeadConfig.Row - e.HeadConfig.Row);
@@ -242,12 +242,18 @@ class RoverlikeTalentTreeData
     GetDefaultSelectNode()
     {
         let t = void 0;
-        for (const e of this.NodeList)
-        {
-            if (this.IsTalentCanUnlock(e)) return e;
-            t || e.IsMaxLevel || (t = e)
-        }
-        return t || (0 < this.NodeList.length ? this.NodeList[this.NodeList.length - 1] : void 0)
+        e = void 0;
+        i = void 0;
+        for (const s of this.NodeList) s.IsMaxLevel || (s.IsServerUnlocked ? (this.ESy(e, s) && (e = s); this.IsTalentCanUnlock(s) && this.ESy(t, s) && (t = s)) : this.ISy(i, s) && (i = s));
+        return t ?? e ?? i ?? (0 < this.NodeList.length ? this.NodeList[this.NodeList.length - 1] : void 0)
+    }
+    ESy(t, e)
+    {
+        return !t || (e.Row !== t.Row ? e.Row > t.Row : e.Index < t.Index)
+    }
+    ISy(t, e)
+    {
+        return !t || (e.Row !== t.Row ? e.Row < t.Row : e.Index < t.Index)
     }
     SelectNode(t)
     {
@@ -320,7 +326,7 @@ class RoverlikeTalentTreeData
         for (const r of this.NodeIdMap.values())
         {
             let t = 0;
-            for (const n of r.LevelConfigs) i.has(n.Id) && (t += 1);
+            for (const o of r.LevelConfigs) i.has(o.Id) && (t += 1);
             r.CurLevel = t
         }
         e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.ActivityId)
@@ -361,15 +367,15 @@ class RoverlikeTalentTreeData
         {
             t.clear()
         });
-        for (const o of this.NodeList)
-            for (const h of this.Bqv(o))
+        for (const n of this.NodeList)
+            for (const h of this.Bqv(n))
             {
                 var t, e;
-                i = h.Row <= o.Row ? h : o;
-                s = h.Row <= o.Row ? o : h;
+                i = h.Row <= n.Row ? h : n;
+                s = h.Row <= n.Row ? n : h;
                 r = this.gT(i, s);
-                n = this.B2C(i, s);
-                for ([t, e] of r) this.LineActiveMap[t] || (this.LineActiveMap[t] = new Map), !0 !== this.LineActiveMap[t].get(e) && this.LineActiveMap[t].set(e, n)
+                o = this.B2C(i, s);
+                for ([t, e] of r) this.LineActiveMap[t] || (this.LineActiveMap[t] = new Map), !0 !== this.LineActiveMap[t].get(e) && this.LineActiveMap[t].set(e, o)
             }
     }
     IsDotVisible(t, e)

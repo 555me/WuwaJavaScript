@@ -446,7 +446,7 @@ this.inn.GetTagNames()]);
                 e = (t?.Valid ? this.WDl = new SceneItemManipulableMatchJigsawBaseState_1.SceneItemManipulableMatchJigsawBaseState(this) : this.WDl = new SceneItemManipulableMatchOutletState_1.SceneItemManipulableMatchOutletState(this); this.QDl = new SceneItemManipulableDropState_1.SceneItemManipulableDropState(this); this.Cpn && this.QDl.SetEnterCallback(() =>
                 {
                     this.Rpn()
-                }); this.KTl(this.GetState()); this.jpn(), t?.Valid || this.Opn(); this.Config.BulletCfg?.CreateConditions);
+                }), t?.Valid && 10 === this.GetState() && void 0 === this.ActivatedOutlet || this.KTl(this.GetState()); this.jpn(), t?.Valid || this.Opn(); this.Config.BulletCfg?.CreateConditions);
                 if (e)
                     for (const s of e) switch (s.Type)
                     {
@@ -761,6 +761,10 @@ this.u1t?.GetPbDataId()], ["State", t], ["reason", e])
     {
         return this.ZOe
     }
+    TryEnterMatchOutletState()
+    {
+        this.LoadingBaseConfigFinish && void 0 !== this.ActivatedOutlet && 10 === this.GetState() && this.KTl(10)
+    }
     KTl(t)
     {
         if (1 === t && (this.wD0 = !0); this.zl_) return this.t6 > CHANGE_MODE_NAX_COUNT ? void(Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 32, "[ChangeCurrentStateInner] 产生嵌套循环层数过高，不往后执行", ["PbDataId";
@@ -809,10 +813,18 @@ this.u1t?.GetPbDataId()], ["NewState", t]), void this.Jl_.Push(t));
             case 2:
                 h = this.VDl
         }
-        if (h ? this.ZOe !== h && (e = this.ZOe; i = this._pn?.HasMoveAuthority() ?? !1; this.ZOe?.Exit(i); this.ZOe = h; this.ZOe?.Enter(i), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnManipulatableItemStateModified, s, t; this.Entity, e, h)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 20, "[Manipulate] 切换控物状态时找不到对应的状态类，请检查状态是否合法及是否完成了LoadBaseConfig", ["creatureId";
+        try
+        {
+            h ? this.ZOe !== h && (e = this.ZOe; i = this._pn?.HasMoveAuthority() ?? !1; this.ZOe?.Exit(i); this.ZOe = h; this.ZOe?.Enter(i), EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.OnManipulatableItemStateModified, s, t; this.Entity, e, h)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 20, "[Manipulate] 切换控物状态时找不到对应的状态类，请检查状态是否合法及是否完成了LoadBaseConfig", ["creatureId";
 this.u1t?.GetCreatureDataId()], ["entityId";
 this.Entity.Id], ["pdDataId";
-this.u1t?.GetPbDataId()], ["State", t]); this.zl_ = !1; this.t6 <= CHANGE_MODE_NAX_COUNT)
+this.u1t?.GetPbDataId()], ["State", t])
+        }
+        finally
+        {
+            this.zl_ = !1
+        }
+        if (this.t6 <= CHANGE_MODE_NAX_COUNT)
             for (; !this.Jl_.Empty;)
             {
                 var a = this.Jl_.Pop();

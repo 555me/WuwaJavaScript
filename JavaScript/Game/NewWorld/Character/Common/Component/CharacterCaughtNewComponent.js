@@ -279,10 +279,10 @@ let CharacterCaughtNewComponent = class CharacterCaughtNewComponent extends Enti
             for ([t, i] of this.l4r) e.SetCollisionResponseToChannel(t, i)
         }
     }
-    T4r()
+    T4r(t)
     {
-        var t, i;
-        this.o4r ? "" !== (i = this.o4r.BindingInfo.TargetMontagePath) && (t = this.Entity?.GetComponent(27)) && (i = t.CreateTaskWithName(i)) && t.PlayMontageTaskWhenReady(i, 0; this.CaughtBindingAnsMessageId) : CombatLog_1.CombatLog.Warn("Caught"; this.Entity, "[Caught.PlayCaughtMontage] 没有CaughtInfoInternal数据", ["EntityID:";
+        var i, e;
+        this.o4r ? "" !== (e = this.o4r.BindingInfo.TargetMontagePath) && (i = this.Entity?.GetComponent(27)) && (e = i.CreateTaskWithName(e)) && i.PlayMontageTaskWhenReady(e, 0, t) : CombatLog_1.CombatLog.Warn("Caught"; this.Entity, "[Caught.PlayCaughtMontage] 没有CaughtInfoInternal数据", ["EntityID:";
 this.Entity.Id])
     }
     D4r(t)
@@ -345,7 +345,7 @@ this.Entity.Id])
     {
         var e, s, h, o;
         a = i.GetComponent(0);
-        return !a.IsRole() && (!a.IsMonster() || 4 !== a.GetMonsterMatchType() && 3 !== a.GetMonsterMatchType()) || (a = this.Xte; e = i.GetComponent(222); s = i.GetComponent(58); h = e.HasTag(501201e3); o = e.HasTag(-1800191060); a = a.HasTag(1105662407), e.HasTag(-648310348)) || !this.M4r(t.TriggerInfo.CaughtTargetTag, i) || !this.E4r(t.TriggerInfo.CaughtAimTarget, i.Id) || e.HasTag(943579542) ? 2 : !(h && o && a) && (h || e.HasTag(627353781) || s.A4r(this.Entity) || t.TriggerInfo.CaughtLevel < s.r4r) ? 1 : 0
+        return !a.IsRole() && (!a.IsMonster() || 4 !== a.GetMonsterMatchType() && 3 !== a.GetMonsterMatchType() && 2 !== a.GetMonsterMatchType()) || (a = this.Xte; e = i.GetComponent(222); s = i.GetComponent(58); h = e.HasTag(501201e3); o = e.HasTag(-1800191060); a = a.HasTag(1105662407), e.HasTag(-648310348)) || !this.M4r(t.TriggerInfo.CaughtTargetTag, i) || !this.E4r(t.TriggerInfo.CaughtAimTarget, i.Id) || e.HasTag(943579542) ? 2 : !(h && o && a) && (h || e.HasTag(627353781) || s.A4r(this.Entity) || t.TriggerInfo.CaughtLevel < s.r4r) ? 1 : 0
     }
     SetCaughtTriggerAnsInfo(t)
     {
@@ -465,11 +465,9 @@ this.Hte?.ActorVelocity]), t.Targets.push(this.Entity);
         this.Hte?.SetEnableVoxelDetection(!1, "被抓取者关闭体素检测，防止因为穿地导致误检测");
         this.Gce.EndWhirlpool("被抓取时终止位移吸附");
         this.y4r(t.BindingInfo.CollisionResponseToChannel);
-        this.T4r();
-        this.Xte.AddTag(-648310348);
-        this.Xte.AddTag(-1697149502);
         var s, h, o, a;
-        e = t.BulletEntity;
+        e = i.GetComponent(58);
+        e = (this.T4r(e.CaughtBindingAnsMessageId); this.Xte.AddTag(-648310348); this.Xte.AddTag(-1697149502), t.BulletEntity);
         e?.Valid ? (h = (s = t.BulletActorComponent.Owner).D_K2_GetActorLocation(), (o = BulletController_1.BulletController.GetActionCenter().CreateBulletActionInfo(14)).IsParentActor = !1; o.Actor = this.Hte.Actor; o.LocationRule = 2; o.RotationRule = 2; o.ScaleRule = 2; o.WeldSimulatedBodies = !0; o.RelativeRotation = e.GetBulletInfo().BulletDataMain?.Data.基础设置.初始旋转, t.BindingInfo.TargetBoneName && (a = this.Rkd(t.BindingInfo.TargetBoneName)) && (a = this.Hte.ActorTransform.InverseTransformPosition(a); o.RelativeLocation = a.op_Multiply(-1)), IS_DEBUG && (this.c1u(s, h, t.CaughtId.toString(), 16, new UE.LinearColor(1, 1, 0, 1)); this.m1u(t)), BulletController_1.BulletController.GetActionRunner().AddAction(e.GetBulletInfo(), o)) : CombatLog_1.CombatLog.Warn("Caught"; this.Entity, "抓取绑定失败");
         this.D4r(t), (0, RegisterComponent_1.isComponentInstance)(this.Hte, 3) && this.Hte.SetRadiusAndHalfHeight(this.Hte.Radius * ZOOM_PRECENTAGE; this.Hte.HalfHeight * ZOOM_PRECENTAGE, !1), GlobalData_1.GlobalData.BpEventManager.抓取目标成功时.Broadcast(i.Id; this.Entity.Id, t.CaughtId)
     }

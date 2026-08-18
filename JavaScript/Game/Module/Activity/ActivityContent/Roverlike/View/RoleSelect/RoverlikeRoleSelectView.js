@@ -83,7 +83,6 @@ this.zqv.CreateThenShowByActorAsync(this.GetExtendToggle(2).GetOwner())])
         this.dly();
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.lqe.SetCloseCallBack(this.I5t);
-        this.lqe.SetTitleLocalText("RoverRogue_RoleSelect_Title");
         this.ZAt = new ButtonItem_1.ButtonItem(this.GetButton(15).RootUIComp);
         this.ZAt.SetFunction(this.p5t);
         this.GetExtendToggle(1)?.CanExecuteChange.Bind(() => this.eOv !== this.oOv(ROLE_TYPE_INDEX_LIGHT));

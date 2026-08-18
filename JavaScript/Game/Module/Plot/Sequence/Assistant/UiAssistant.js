@@ -11,6 +11,8 @@ LanguageSystem_1 = require("../../../../../Core/Common/LanguageSystem");
 Log_1 = require("../../../../../Core/Common/Log");
 Queue_1 = require("../../../../../Core/Container/Queue");
 Event_1 = require("../../../../../Core/Event/Event");
+TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem");
+MathUtils_1 = require("../../../../../Core/Utils/MathUtils");
 TimeUtil_1 = require("../../../../Common/TimeUtil");
 GlobalData_1 = require("../../../../GlobalData");
 ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
@@ -127,7 +129,7 @@ class UiAssistant extends SeqBaseAssistant_1.SeqBaseAssistant
     }
     PreAllPlay()
     {
-        if (this.Model.IsSubtitleUiUse && this.Nio(), ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.PlotDoingTextShow(this.Model.SequenceData.标识为演出制作中); 0 === this.Model.GetType()) switch (LanguageSystem_1.LanguageSystem.PackageAudio)
+        switch (this.Model.IsSubtitleUiUse && this.Nio(), ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.PlotDoingTextShow(this.Model.SequenceData.标识为演出制作中), LanguageSystem_1.LanguageSystem.PackageAudio)
         {
             case "zh":
                 this.Model.CurLanguageAudio = 1;
@@ -144,7 +146,6 @@ class UiAssistant extends SeqBaseAssistant_1.SeqBaseAssistant
             default:
                 this.Model.CurLanguageAudio = 0
         }
-        else this.Model.CurLanguageAudio = 0;
         this.itd.Init()
     }
     EachStop()
@@ -239,7 +240,7 @@ class UiAssistant extends SeqBaseAssistant_1.SeqBaseAssistant
     {
         this.Model.IsSubtitleConfigInit || this.Hio();
         this.Model.CurSubtitle.Subtitles = e;
-        this.Model.CurSubtitle.GuardTime = t < 0 ? 0 : 0 === t ? this.Model.DefaultGuardTime * TimeUtil_1.TimeUtil.InverseMillisecond : t;
+        this.Model.CurSubtitle.GuardTime = t < 0 ? 0 : 0 === t ? this.Model.DefaultGuardTime * TimeUtil_1.TimeUtil.InverseMillisecond : MathUtils_1.MathUtils.Clamp(t, TimerSystem_1.MIN_TIME, TimerSystem_1.MAX_TIME);
         this.Model.CurSubtitle.AudioDelay = o < 0 ? 0 : 0 === o ? this.Model.DefaultAudioDelay * TimeUtil_1.TimeUtil.InverseMillisecond : o;
         this.Model.CurSubtitle.AudioTransitionDuration = r < 0 ? 0 : 0 === r ? this.Model.DefaultAudioTransitionDuration * TimeUtil_1.TimeUtil.InverseMillisecond : r;
         this.Model.CurSubtitle.AutoPlayDelay = l <= 0 ? 0 : l * TimeUtil_1.TimeUtil.InverseMillisecond;

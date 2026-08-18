@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule",
 exports.ScreenEffectModel = exports.ScreenEffectHandle = void 0;
 const puerts_1 = require("puerts");
 UE = require("ue");
+CustomPromise_1 = require("../../../../Core/Common/CustomPromise");
 Log_1 = require("../../../../Core/Common/Log");
 ModelBase_1 = require("../../../../Core/Framework/ModelBase");
 ResourceSystem_1 = require("../../../../Core/Resource/ResourceSystem");
@@ -124,10 +125,24 @@ class ScreenEffectModel extends ModelBase_1.ModelBase
         var t = this.PathToHandleMap.get(e);
         t ? (this.PathToHandleMap.delete(t.Path); this.cTa(t)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("RenderEffect", 17, "调用停止镜头特效接口时找不到path对应的Handle，尝试直接获取已加载的PlayData来停止特效", ["path", e]), (t = ResourceSystem_1.ResourceSystem.GetLoadedAsset(e, UE.EffectScreenPlayData_C)) && ScreenEffectSystem_1.ScreenEffectSystem.GetInstance().EndScreenEffect(t))
     }
-    ChangeScreenEffectState(e, t)
+    ChangeScreenEffectState(e, t; i = !1)
     {
-        var i = this.PathToHandleMap.get(e);
-        i?.EffectData ? (ScreenEffectSystem_1.ScreenEffectSystem.GetInstance()?.SetEffectExtraState(i.EffectData, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 75, "设置屏幕特效状态", ["Path", e], ["State", t])) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 75, "ChangeScreenEffectState: 找不到目标特效", ["Path", e])
+        var r = this.PathToHandleMap.get(e);
+        if (r?.EffectData) ScreenEffectSystem_1.ScreenEffectSystem.GetInstance()?.SetEffectExtraState(r.EffectData, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 75, "设置屏幕特效状态", ["Path", e], ["State", t]);
+        else
+        {
+            if (i)
+            {
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("RenderEffect", 75, "ChangeScreenEffectState: 目标特效未播放，先加载播放再切换状态", ["Path", e], ["State", t]);
+                r = new CustomPromise_1.CustomPromise;
+                const s = this.PlayScreenEffect(e, void 0, r);
+                return r.Promise.then(() =>
+                {
+                    this.HandleMap.has(s) && this.ChangeScreenEffectState(e, t)
+                }), s
+            }
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderEffect", 75, "ChangeScreenEffectState: 找不到目标特效", ["Path", e])
+        }
     }
     EndScreenEffect(e)
     {

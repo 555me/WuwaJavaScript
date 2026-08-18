@@ -33,7 +33,8 @@ class GachaAccumulateStageBigRewardPanel extends UiPanelBase_1.UiPanelBase
     {
         this.sft = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
         this.sft.Initialize(this.GetItem(1).GetOwner());
-        this.sft.SetAllowClickBack(!0);
+        this.sft.SetAllowClickBack(!1);
+        this.sft.BindOnExtendToggleClicked(this.Hz0);
         this.sft.ShowReceivedCallBack = () => 2 === this.yCy?.Status;
         this.sft.ShowReceivableCallBack = () => 1 === this.yCy?.Status;
         this.GetExtendToggle(0).OnStateChange.Add(this.Hz0);

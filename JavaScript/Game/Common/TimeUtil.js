@@ -134,6 +134,14 @@ class TimeUtil
             Second: t.getSeconds() < 10 ? "0" + t.getSeconds() : t.getSeconds().toString()
         }
     }
+    static CalculateMailDayGapByServerTime(t)
+    {
+        var e = new Date(TimeUtil.GetServerTimeStamp());
+        t = new Date(t * TimeUtil.InverseMillisecond);
+        e = Date.UTC(e.getFullYear(), e.getMonth(), e.getDate());
+        t = Date.UTC(t.getFullYear(), t.getMonth(), t.getDate());
+        return Math.abs(Math.round((e - t) / (TimeUtil.OneDaySeconds * TimeUtil.InverseMillisecond)))
+    }
     static CalculateDayGapBetweenNow(t, e)
     {
         var i = Time_1.Time.ServerTimeStamp / TimeUtil.InverseMillisecond;

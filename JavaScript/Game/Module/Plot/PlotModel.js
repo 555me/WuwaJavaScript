@@ -14,6 +14,7 @@ PlotAudioById_1 = require("../../../Core/Define/ConfigQuery/PlotAudioById");
 EntitySystem_1 = require("../../../Core/Entity/EntitySystem");
 ModelBase_1 = require("../../../Core/Framework/ModelBase");
 GameBudgetInterfaceController_1 = require("../../../Core/GameBudgetAllocator/GameBudgetInterfaceController");
+StringUtils_1 = require("../../../Core/Utils/StringUtils");
 IAction_1 = require("../../../UniverseEditor/Interface/IAction");
 IGlobal_1 = require("../../../UniverseEditor/Interface/IGlobal");
 CameraController_1 = require("../../Camera/CameraController");
@@ -847,7 +848,7 @@ this.PlotResult.StateId]); this.PlotTemplate.EndTemplateNew())
             return r ?
             {
                 ...r,
-                ActionMontage: e ? r.MaleVariant ?? "" : r.ActionMontage
+                ActionMontage: e && !StringUtils_1.StringUtils.IsEmpty(r.MaleVariant) ? r.MaleVariant : r.ActionMontage
             } : void 0
         }
         if (this.WZ || (this.WZ = new Map), !this.WZ.get(t))
@@ -870,7 +871,7 @@ this.PlotResult.StateId]); this.PlotTemplate.EndTemplateNew())
         return r ?
         {
             ...r,
-            ActionMontage: e ? r.MaleVariant ?? "" : r.ActionMontage
+            ActionMontage: e && !StringUtils_1.StringUtils.IsEmpty(r.MaleVariant) ? r.MaleVariant : r.ActionMontage
         } : void 0
     }
     Rmu()
@@ -919,7 +920,7 @@ this.PlotResult.StateId]); this.PlotTemplate.EndTemplateNew())
             const r = this.OYi.get(t);
             return e && r ? ((i = {
                 ...r
-            }).ActionMontage = r.MaleVariant ?? "", i) : r
+            }).ActionMontage = StringUtils_1.StringUtils.IsEmpty(r.MaleVariant) ? r.ActionMontage : r.MaleVariant, i) : r
         }
         if (this.OYi || (this.OYi = new Map), !this.OYi.get(t))
         {
@@ -937,7 +938,7 @@ this.PlotResult.StateId]); this.PlotTemplate.EndTemplateNew())
         const r = this.OYi.get(t);
         return e && r ? ((i = {
             ...r
-        }).ActionMontage = r.MaleVariant ?? "", i) : r
+        }).ActionMontage = StringUtils_1.StringUtils.IsEmpty(r.MaleVariant) ? r.ActionMontage : r.MaleVariant, i) : r
     }
     GetPlotTemplateConfig(t)
     {

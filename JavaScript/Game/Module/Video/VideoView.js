@@ -40,6 +40,7 @@ PlotModel_1 = require("../Plot/PlotModel");
 PlotSkipComponent_1 = require("../Plot/PlotView/PlotSkipComponent");
 VideoDefine_1 = require("./VideoDefine");
 VideoLauncher_1 = require("./VideoLauncher");
+VIDEO_SOUND_SYNC_MIN_DELAY_MS = 200;
 class VideoSoundPlay
 {
     constructor(i, e)
@@ -359,9 +360,29 @@ this.ONo], ["source", i], ["playTime", e]))
     }
     kdp(i)
     {
-        var e;
-        t = (0, AudioSystem_1.parseAudioEventPath)(i.EventPath);
-        t && (e = AudioSystem_1.AudioSystem.PostEvent(t, void 0)) !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (i = i.EndMoment < 0 ? -1 : i.EndMoment * CommonDefine_1.MILLIONSECOND_PER_SECOND; this.xdp.push(new VideoSoundPlay(e, i)); this.xdp.sort((i, e) => e.EndMomentMs - i.EndMomentMs), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Video", 27, "播放视频音效", ["eventName", t], ["endMomentMs", i])
+        const s = (0, AudioSystem_1.parseAudioEventPath)(i.EventPath);
+        if (s)
+        {
+            const o = i.StartMoment < 0 ? 0 : i.StartMoment * CommonDefine_1.MILLIONSECOND_PER_SECOND;
+            let t = !1;
+            const h = AudioSystem_1.AudioSystem.PostEvent(s, void 0,
+            {
+                CallbackMask: 8,
+                CallbackHandler: (i, e) =>
+                {
+                    3 !== i || t || (t = !0; this.PSy(s, h, o, e.Duration))
+                }
+            });
+            h !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (i = i.EndMoment < 0 ? -1 : i.EndMoment * CommonDefine_1.MILLIONSECOND_PER_SECOND; this.xdp.push(new VideoSoundPlay(h, i)); this.xdp.sort((i, e) => e.EndMomentMs - i.EndMomentMs), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Video", 27, "播放视频音效", ["eventName", s], ["endMomentMs", i])
+        }
+    }
+    PSy(i, e, t, s)
+    {
+        var o;
+        this.Pbn || !this.VNo || !this.wNo || (t = (o = UE.KismetMathLibrary.GetTotalMilliseconds(this.wNo.GetTime())) - t) < VIDEO_SOUND_SYNC_MIN_DELAY_MS || 0 < s && s <= t || (AudioSystem_1.AudioSystem.SeekOnEvent(i, t,
+        {
+            Handle: e
+        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("Video", 27, "视频主音轨起播延迟，已Seek对齐", ["eventName", i], ["delayMs", t], ["playTime", o]))
     }
     T6v(i)
     {

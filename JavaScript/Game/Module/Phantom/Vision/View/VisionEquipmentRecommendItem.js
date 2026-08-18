@@ -38,6 +38,7 @@ class VisionEquipmentRecommendItem extends UiPanelBase_1.UiPanelBase
         this.zVv = void 0;
         this.JVv = void 0;
         this.ZVv = void 0;
+        this.gSy = 0;
         this.O5t = 0;
         this.ko_ = 0;
         this.CurrentPlanInfo = void 0;
@@ -72,7 +73,7 @@ class VisionEquipmentRecommendItem extends UiPanelBase_1.UiPanelBase
         {
             var i = this.GetCurrentPlanFetterGroupIds();
             0 === t ? (this.Oo_.length = 0; this.Go_.length = 0; this.Iam = void 0; this.OnSelectAllCallback?.(i, !1)) : this.OnSelectAllCallback?.(i, !0);
-            this.g_m(this.O5t; this.ko_);
+            this.g_m(this.ko_);
             this.Wo_()
         };
         this.OnMainAttrSelectAllBtnClick = t =>
@@ -103,7 +104,7 @@ class VisionEquipmentRecommendItem extends UiPanelBase_1.UiPanelBase
         this.Ram = t =>
         {
             var i;
-            this.Iam && t.Info.GetMonsterId() === this.Iam.MonsterId && t.Info.GetFetterGroupId() === this.Iam.FetterGroupId ? (this.a5v(t, !0); this.ClearSelectMainPhantom()) : ((i = new VisionRecommendModel_1.VisionMainSelectPhantomData).MonsterId = t.Info.GetMonsterId(); i.FetterGroupId = t.Info.GetFetterGroupId(); this.Iam = i; this.g_m(this.O5t; this.ko_); this.Wo_(); this.a5v(t, !1))
+            this.Iam && t.Info.GetMonsterId() === this.Iam.MonsterId && t.Info.GetFetterGroupId() === this.Iam.FetterGroupId ? (this.a5v(t, !0); this.ClearSelectMainPhantom()) : ((i = new VisionRecommendModel_1.VisionMainSelectPhantomData).MonsterId = t.Info.GetMonsterId(); i.FetterGroupId = t.Info.GetFetterGroupId(); this.Iam = i; this.g_m(this.ko_); this.Wo_(); this.a5v(t, !1))
         };
         this.Qo_ = s =>
         {
@@ -178,9 +179,10 @@ this.JVv.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())])
     ChangeCost(t, i)
     {
         this.ko_ = i;
-        this.g_m(t, i);
+        this.gSy = t;
+        this.g_m(i);
         t = this.CurrentPlanInfo ?? this.MatchDefaultPlan(i);
-        t && this.l5v(t)
+        t && (t === this.CurrentPlanInfo ? this.Wo_() : this.l5v(t))
     }
     l5v(t)
     {
@@ -200,7 +202,7 @@ this.JVv.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())])
         this.CurrentPlanInfo = t;
         this.e5v = i, e || (this.Oo_.length = 0; this.Go_.length = 0; this.Iam = void 0);
         this._5v();
-        this.g_m(this.O5t; this.ko_);
+        this.g_m(this.ko_);
         this.Wo_();
         this.OnPlanChangedCallback?.(this.CurrentPlanInfo)
     }
@@ -276,8 +278,7 @@ this.JVv.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())])
     }
     GetCurrentPlanFetterGroupIds()
     {
-        var t, i;
-        return this.CurrentPlanInfo ? (t = [this.CurrentPlanInfo.GetRecommendFetterGroupId()], 0 < (i = this.CurrentPlanInfo.GetSpecialFetterSubGroupId()) && t.push(i), t) : []
+        return this.CurrentPlanInfo?.BuildFetterList() ?? []
     }
     RefreshSelectAllToggleState(t)
     {
@@ -310,18 +311,18 @@ this.JVv.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())])
             var s = this.Iam.FetterGroupId;
             i = 0 === i.length || i.includes(s);
             let t = !0;
-            0 < e.length && (s = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemByMonsterId(this.Iam.MonsterId)) && 0 < s.length && (s = ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterInfoConfig(ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashDevelopRewardByMonsterId(this.Iam.MonsterId).MonsterInfoId)) && (t = e.includes(s.Name)), i && t || (this.Iam = void 0; this.g_m(this.O5t; this.ko_); this.Wo_())
+            0 < e.length && (s = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemByMonsterId(this.Iam.MonsterId)) && 0 < s.length && (s = ConfigManager_1.ConfigManager.MonsterInfoConfig.GetMonsterInfoConfig(ConfigManager_1.ConfigManager.CalabashConfig.GetCalabashDevelopRewardByMonsterId(this.Iam.MonsterId).MonsterInfoId)) && (t = e.includes(s.Name)), i && t || (this.Iam = void 0; this.g_m(this.ko_); this.Wo_())
         }
     }
-    g_m(t, i)
+    g_m(t)
     {
-        let e = t;
-        this.Iam && (t = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemByMonsterId(this.Iam.MonsterId)[0].Rarity; e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomRareConfig(t).Cost);
-        this.O5t = e;
-        t = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleCostAttrRecommendInfo(i, e);
-        if (t)
+        let i = this.gSy;
+        this.Iam && (e = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemByMonsterId(this.Iam.MonsterId)[0].Rarity; i = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomRareConfig(e).Cost);
+        this.O5t = i;
+        var e = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleCostAttrRecommendInfo(t, i);
+        if (e)
         {
-            var s = t.GetMainAttrRecommendInfo();
+            var s = e.GetMainAttrRecommendInfo();
             for (let i = this.Oo_.length - 1; 0 <= i; i--)
             {
                 let t = !1;
@@ -530,8 +531,8 @@ this.JVv.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())])
     ClearSelectMainPhantom(t = !0)
     {
         let i = !1;
-        this.Iam && (this.Iam = void 0; this.O5t = 0; i = !0);
-        this.g_m(this.O5t; this.ko_), i && t ? this.OnDeselectMainPhantomCallback?.() : this.Wo_()
+        this.Iam && (this.Iam = void 0; i = !0);
+        this.g_m(this.ko_), i && t ? this.OnDeselectMainPhantomCallback?.() : this.Wo_()
     }
     OnAfterShow()
     {

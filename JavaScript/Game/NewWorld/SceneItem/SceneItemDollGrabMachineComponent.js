@@ -739,6 +739,7 @@ i.GetName()])
             this.tKv && (AudioSystem_1.AudioSystem.ExecuteAction(this.tKv, 0); this.tKv = -1);
             this.pLp?.CurrentState && this.pLp.CurrentState.Pause();
             for (const i of this.$hp.values()) !i.ItemActor || this.Whp.includes(i.ItemId) || this.Xs0.some(t => t.ItemId === i.ItemId) || this.vLp(i.ItemActor, !0, !1, !1);
+            this.ea0 && this.ea0.Valid() && this.ea0.Pause();
             this.sKv()
         }
     }
@@ -754,6 +755,7 @@ i.GetName()])
         this.pLp?.CurrentState && this.pLp.CurrentState.Resume();
         for (const i of this.$hp.values()) !i.ItemActor || this.Whp.includes(i.ItemId) || this.Xs0.some(t => t.ItemId === i.ItemId) || this.vLp(i.ItemActor, !0, !0, !0);
         this.vly && (this.CheckTouchGetItemInClawTrigger(); this.vly = !1);
+        this.ea0 && this.ea0.Valid() && this.ea0.Resume();
         this.aKv()
     }
     SwitchLightGroup(t)

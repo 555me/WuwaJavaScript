@@ -43,6 +43,7 @@ class RoleDevelopProjectWeaponDevItem extends UiPanelBase_1.UiPanelBase
             this.Pe && (e = this.Pe.GetDevelopRoleData().GetWeaponInstance()) && 0 < (e = RoleDevelopUtil_1.RoleDevelopUtil.GetHotWeaponGachaIds(e.GetItemId(), !0)).length && UiManager_1.UiManager.OpenView("GachaMainView", e[0])
         };
         this.Bqe = () => new RoleDevelopProjectMaterialItem_1.RoleDevelopProjectMaterialItem;
+        this.SSy = () => !1;
         this.jVp = () =>
         {
             var e, t;
@@ -74,7 +75,8 @@ this.y8i]]
     {
         this.HVp = new SmallItemGrid_1.SmallItemGrid;
         this.HVp.Initialize(this.GetItem(4).GetOwner());
-        this.HVp.BindOnExtendToggleClicked(this.jVp)
+        this.HVp.BindOnExtendToggleClicked(this.jVp);
+        this.HVp.BindOnCanExecuteChange(this.SSy)
     }
     async Oa1()
     {
@@ -95,14 +97,14 @@ this.y8i]]
     }
     RefreshWeaponView()
     {
-        var e, t, i, o, r, s, a;
-        this.Pe && (e = this.Pe.GetDevelopRoleData(); r = this.Pe.GetProjectData(); s = e.GetWeaponInstance(); t = this.HVp; o = e.GetWeaponLevel(); i = this.GetText(6), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5); e.GetWeaponName()); t.SetToggleInteractive(void 0 !== s); this.GetItem(12).SetUIActive(void 0 !== s), s ? (a = {
+        var e, t, i, o, s, r, a;
+        this.Pe && (e = this.Pe.GetDevelopRoleData(); s = this.Pe.GetProjectData(); r = e.GetWeaponInstance(); t = this.HVp; o = e.GetWeaponLevel(); i = this.GetText(6), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5); e.GetWeaponName()); t.SetToggleInteractive(void 0 !== r); this.GetItem(12).SetUIActive(void 0 !== r), r ? (a = {
             Type: 4,
-            ItemConfigId: s.GetItemId(),
+            ItemConfigId: r.GetItemId(),
             BottomTextId: "Text_LevelShow_Text",
             BottomTextParameter: [o],
             Data: this.Pe
-        }, t.Apply(a); a = ModelManager_1.ModelManager.WeaponModel.IsWeaponHighQuality(s); this.GetItem(0).SetUIActive(a); a = RoleDevelopUtil_1.RoleDevelopUtil.GetHotWeaponGachaIds(s.GetItemId(), !0); this.GetButton(11).RootUIComp.SetUIActive(0 < a.length); a = o >= e.GetWeaponTargetLevel(); o = o >= s.GetMaxLevel(); this.vpm.SetLocalTextNew(s = a || o ? "RoleProject_Button02" : "RoleProject_Button01"); this.ypm.SetLocalTextNew(s), a || o ? (this.vpm.SetUiActive(!0); this.ypm.SetUiActive(!1)) : (s = r.GetWeaponUpgradeNeedItems(); r = r.GetWeaponBreachNeedItems(); s = RoleDevelopUtil_1.RoleDevelopUtil.CheckIsAllNeedItemsEnoughOrCanBeFilled(s) && RoleDevelopUtil_1.RoleDevelopUtil.CheckIsAllNeedItemsEnoughOrCanBeFilled(r); this.vpm.SetUiActive(!s); this.ypm.SetUiActive(s)), a && !o ? LguiUtil_1.LguiUtil.SetLocalTextNew(i, "RoleProject_Tips04") : LguiUtil_1.LguiUtil.SetLocalTextNew(i, "RoleProject_TargetLevel", [e.GetWeaponTargetLevel()]); i.SetUIActive(!o)) : (r = this.Pe.GetProjectData().GetWeaponType(); s = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevWeaponItemConfig(r); t.SetIconByPath(s.WeaponTypeIcon); t.SetBottomTextVisible(!1); t.SetQuality(); i.SetUIActive(!1); a = RoleDevelopUtil_1.RoleDevelopUtil.IsAnyProspectRole(this.Pe.GetId()); this.GetItem(0).SetUIActive(!a)))
+        }, t.Apply(a); a = ModelManager_1.ModelManager.WeaponModel.IsWeaponHighQuality(r); this.GetItem(0).SetUIActive(a); a = RoleDevelopUtil_1.RoleDevelopUtil.GetHotWeaponGachaIds(r.GetItemId(), !0); this.GetButton(11).RootUIComp.SetUIActive(0 < a.length); a = o >= e.GetWeaponTargetLevel(); o = o >= r.GetMaxLevel(); this.vpm.SetLocalTextNew(r = a || o ? "RoleProject_Button02" : "RoleProject_Button01"); this.ypm.SetLocalTextNew(r), a || o ? (this.vpm.SetUiActive(!0); this.ypm.SetUiActive(!1)) : (r = s.GetWeaponUpgradeNeedItems(); s = s.GetWeaponBreachNeedItems(); r = RoleDevelopUtil_1.RoleDevelopUtil.CheckIsAllNeedItemsEnoughOrCanBeFilled(r) && RoleDevelopUtil_1.RoleDevelopUtil.CheckIsAllNeedItemsEnoughOrCanBeFilled(s); this.vpm.SetUiActive(!r); this.ypm.SetUiActive(r)), a && !o ? LguiUtil_1.LguiUtil.SetLocalTextNew(i, "RoleProject_Tips04") : LguiUtil_1.LguiUtil.SetLocalTextNew(i, "RoleProject_TargetLevel", [e.GetWeaponTargetLevel()]); i.SetUIActive(!o)) : (s = this.Pe.GetProjectData().GetWeaponType(); r = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevWeaponItemConfig(s); t.SetIconByPath(r.WeaponTypeIcon); t.SetBottomTextVisible(!1); t.SetQuality(); i.SetUIActive(!1); a = RoleDevelopUtil_1.RoleDevelopUtil.IsAnyProspectRole(this.Pe.GetId()); this.GetItem(0).SetUIActive(!a)))
     }
     RefreshLayout()
     {

@@ -6,7 +6,6 @@ Object.defineProperty(exports, "__esModule",
 exports.ShipTowerFightFinishView = void 0;
 const UE = require("ue");
 Log_1 = require("../../../../Core/Common/Log");
-TimeUtil_1 = require("../../../Common/TimeUtil");
 ConfigManager_1 = require("../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../Manager/ModelManager");
 UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
@@ -60,7 +59,7 @@ class ShipTowerFightFinishView extends UiViewBase_1.UiViewBase
                     TotalWave: t.RecordList.reduce((i, t) => i + t.Wave, 0),
                     GradeResId: ModelManager_1.ModelManager.ShipTowerModel.GetEndlessStageData()?.GetShareStageGradeResIdByScore(i),
                     RecordList: t.RecordList,
-                    DateText: TimeUtil_1.TimeUtil.DateFormat4(new Date)
+                    DateText: t.TimeContent
                 }
             }, UiManager_1.UiManager.OpenView("PhotoSaveView", i))
         }

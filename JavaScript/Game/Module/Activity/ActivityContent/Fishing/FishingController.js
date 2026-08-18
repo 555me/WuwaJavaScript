@@ -14,6 +14,7 @@ Net_1 = require("../../../../../Core/Net/Net");
 TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem");
 Rotator_1 = require("../../../../../Core/Utils/Math/Rotator");
 Vector_1 = require("../../../../../Core/Utils/Math/Vector");
+MathUtils_1 = require("../../../../../Core/Utils/MathUtils");
 StringBuilder_1 = require("../../../../../Core/Utils/StringBuilder");
 StringUtils_1 = require("../../../../../Core/Utils/StringUtils");
 EventDefine_1 = require("../../../../Common/Event/EventDefine");
@@ -98,7 +99,7 @@ class FishingController extends UiControllerBase_1.UiControllerBase
         {}), Net_1.Net.Register(29863; e =>
         {
             e = e.RT_;
-            e && (ModelManager_1.ModelManager.DockyardModel.UpdateDockyardData(e.OT_), ModelManager_1.ModelManager.FishingModel.GetShipData().RefreshData(e))
+            e && (ModelManager_1.ModelManager.DockyardModel.UpdateDockyardData(e.OT_), ModelManager_1.ModelManager.FishingModel.GetShipData().RefreshData(e); 0 === MathUtils_1.MathUtils.LongToNumber(e.F4n)) && ModelManager_1.ModelManager.MapModel.RemoveFishingShipMarkAndCache()
         }), Net_1.Net.Register(27220; e =>
         {
             ModelManager_1.ModelManager.DockyardModel.SetTrawlDataListFromServer(e.QT_)

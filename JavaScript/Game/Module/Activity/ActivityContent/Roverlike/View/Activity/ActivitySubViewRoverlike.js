@@ -88,9 +88,7 @@ this.QuestRewardBtn.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()), 0 < 
     }
     mGC()
     {
-        var e = !0 === this.ActivityBaseData?.HasNewLevelUnlockRedDot();
-        i = !0 === this.ActivityBaseData?.TalentTreeData.IsTalentTreeHasRedDot();
-        return e || i
+        return !0 === this.ActivityBaseData?.HasNewLevelUnlockRedDot()
     }
 }
 exports.ActivitySubViewRoverlike = ActivitySubViewRoverlike;

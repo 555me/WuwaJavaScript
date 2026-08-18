@@ -82,7 +82,7 @@ class NpcVehicleRiderController extends ControllerBase_1.ControllerBase
     static TryUnregisterNpcVehicle(t)
     {
         var e;
-        t && (e = ModelManager_1.ModelManager.CreatureModel.GetCreaturePbDataId(t.Id); e = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(e); this.k4v(e)) && (ModelManager_1.ModelManager.NpcVehicleRiderModel.RemoveVehicle(t.Id), NpcVehicleRiderController.Debug) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 105, "[NpcVehicleRiderController] 移除通用NPC载具", ["VehicleEntityId", t.Id])
+        t && (e = 0 === (e = t.GetComponent(0)?.GetPbDataId() ?? 0) ? void 0 : ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(e), ModelManager_1.ModelManager.NpcVehicleRiderModel.RemoveVehicle(t.Id); this.k4v(e)) && NpcVehicleRiderController.Debug && Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 105, "[NpcVehicleRiderController] 移除通用NPC载具", ["VehicleEntityId", t.Id])
     }
     static k4v(t)
     {

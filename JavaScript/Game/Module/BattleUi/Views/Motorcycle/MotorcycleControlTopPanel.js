@@ -196,7 +196,7 @@ this.ytf]]
     Etf()
     {
         var t = ModelManager_1.ModelManager.MotorcycleMusicPlayerModel.GetCurPlayMusicId();
-        0 < t ? (t = ConfigManager_1.ConfigManager.PhonographConfig.GetMusicById(t).Title; this.GetText(2).ShowTextNew(t)) : this.GetText(2).SetText("");
+        0 < t ? (t = ConfigManager_1.ConfigManager.PhonographConfig.GetMusicById(t).Title; this.ltf?.ShowTextNew(t)) : this.ltf?.SetText("");
         this.Ptf()
     }
     btf()
@@ -214,7 +214,7 @@ this.ytf]]
     Ptf()
     {
         this.ctf = 1;
-        this.ltf.SetAnchorOffsetX(0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "MotorcycleSpeedUI ResetMusicTitleScroll")
+        this.ltf?.SetAnchorOffsetX(0), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "MotorcycleSpeedUI ResetMusicTitleScroll")
     }
     udf()
     {

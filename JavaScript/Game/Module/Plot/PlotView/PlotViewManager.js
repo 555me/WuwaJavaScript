@@ -189,11 +189,11 @@ this.Lto]); this.uG0()))
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PlotDoingTextShow, t)
         })
     }
-    EnableInteractPlot(t, e, i)
+    EnableInteractPlot(t, e, i, s)
     {
         this.RunWithPlotSubtitleView("EnableInteractPlot", () =>
         {
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EnableInteractPlot, t, e, i)
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.EnableInteractPlot, t, e, i, s)
         })
     }
     UpdateSeqSubtitle(t)

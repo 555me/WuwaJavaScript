@@ -120,6 +120,10 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase
             this.L5v.SetSelectedIndices([0]);
             this.P5v()
         };
+        this.fSy = i =>
+        {
+            i.IsDeselect || 0 <= (i = this.t7i.indexOf(i.Cost)) && this.e7i?.SelectToggleByIndex(i)
+        };
         this.A5v = (i, t) =>
         {
             this.vpt?.TryClearData(), t ? (t = i.map(i => this.i7i.indexOf(i)).filter(i => 0 < i); this.L5v.SetSelectedIndices(0 < t.length ? t : [0])) : this.L5v.SetSelectedIndices([0]);
@@ -530,6 +534,7 @@ this.Hl_]]
         this.Ko_ = new VisionEquipmentRecommendItem_1.VisionEquipmentRecommendItem;
         this.Ko_.BindOnChangeAttrCallBack(this.$o_);
         this.Ko_.OnDeselectMainPhantomCallback = this.Vcm;
+        this.Ko_.OnMainPhantomFilterChanged = this.fSy;
         this.Ko_.OnSelectAllCallback = this.A5v;
         this.L5v = new MultiSelectDropDown_1.MultiSelectDropDown(this.GetItem(22); this.m8e; this.c8e);
         this.b5v = new VisionEquipmentRecommendFetterGroupView_1.VisionEquipmentRecommendFetterGroupView, await Promise.all([this.q9i.Init();

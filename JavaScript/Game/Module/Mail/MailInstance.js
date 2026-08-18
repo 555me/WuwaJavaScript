@@ -162,7 +162,8 @@ this.Id], ["scanned", t])
         this.Eyi = "";
         var e = Array.from(MailParamHandlerDefine_1.mailParamHandlerMapDefine.keys()).sort((t, e) => e.length - t.length).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
         e = new RegExp(`[,\\s;
-]+(?=(?:${e})(?:=|$))`);
+]+(?=(?:${e})(?:=|[,\\s;
+]|$))`);
         for (const r of t.split(e).filter(t => 0 < t.length))
         {
             var i = r.indexOf("=");

@@ -67,7 +67,7 @@ const builtinFunc = {
     GetBattleScore: () => ModelManager_1.ModelManager.BattleScoreModel.GetCurScore(),
     GetBuffStack: (e, t) =>
     {
-        var r = e.CheckGetComponent(207);
+        var r = e.GetComponent(207);
         t = Number(t);
         return r ? (r.GetFormationBuffComp()?.GetFormationBuffTotalStackById(t) ?? 0) + (r.GetBuffTotalStackById(t) ?? 0) : e.CheckGetComponent(227)?.GetBuffTotalStackById(t) ?? 0
     },

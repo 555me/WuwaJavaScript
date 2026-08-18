@@ -7,7 +7,7 @@ __decorate = this && this.__decorate || function (e, t, i, o)
     r = n < 3 ? t : null === o ? o = Object.getOwnPropertyDescriptor(t, i) : o;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) r = Reflect.decorate(e, t, i, o);
     else
-        for (var l = e.length - 1; 0 <= l; l--)(s = e[l]) && (r = (n < 3 ? s(r) : 3 < n ? s(t, i, r) : s(t, i)) || r);
+        for (var h = e.length - 1; 0 <= h; h--)(s = e[h]) && (r = (n < 3 ? s(r) : 3 < n ? s(t, i, r) : s(t, i)) || r);
     return 3 < n && r && Object.defineProperty(t, i, r), r
 };
 Object.defineProperty(exports, "__esModule",
@@ -55,7 +55,7 @@ let MotorcycleExploreComponent = MotorcycleExploreComponent_1 = class Motorcycle
         this.q_g = void 0;
         this.DetectedTargetLegalOnceFlag = !0;
         this.CCg = new Set;
-        this.qZ0 = new Set([...MotorcycleHookDetectRestriction_1.motorcycleHookSkillIds, InputDefine_1.SKILL_ID_MOTORCYCLE_PLATFORM_IDLE]);
+        this.NSy = void 0;
         this.tvg = 0;
         this.j8 = 0;
         this.kZ0 = new MotorcyclePlatformRotationDriver_1.MotorcyclePlatformRotationDriver;
@@ -75,7 +75,7 @@ let MotorcycleExploreComponent = MotorcycleExploreComponent_1 = class Motorcycle
         this.NEf = e =>
         {
             if (this.ActorComponent?.IsAutonomousProxy && MotorcycleHookDetectRestriction_1.motorcycleHookSkillIds.has(e))
-                if (this.FocusTarget?.Valid)
+                if (e === InputDefine_1.SKILL_ID_MOTORCYCLE_EJECT && (this.NSy = void 0); this.FocusTarget?.Valid)
                 {
                     this.IsHookEndByInterrupt = !1;
                     this.SimulateInteractingTarget = void 0;
@@ -104,9 +104,13 @@ let MotorcycleExploreComponent = MotorcycleExploreComponent_1 = class Motorcycle
         {
             t === InputDefine_1.SKILL_ID_MOTORCYCLE_PLATFORM_IDLE && i && ((i = this.InteractingTarget)?.Valid ? (this.kZ0.Begin(this, i); this.CCg.add(t); this.GZ0(t)) : Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 101, "摩托弹射钩锁进入平台 idle 时,关联的钩锁目标失效或未缓存", ["SkillId", t], ["hasInteractingTarget", !!this.InteractingTarget], ["interactingTargetValid", !!this.InteractingTarget?.Valid]))
         };
+        this.VSy = (e, t) =>
+        {
+            t === InputDefine_1.SKILL_ID_MOTORCYCLE_EJECT && (this.NSy = e, Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Vehicle", 101, "(摩托车)弹射技能即将被新技能打断", ["NewSkillId", e], ["InterruptedSkillId", t])
+        };
         this.bJe = (e, t) =>
         {
-            if (this.ActorComponent?.IsAutonomousProxy && this.qZ0.has(t))
+            if (this.ActorComponent?.IsAutonomousProxy && (MotorcycleHookDetectRestriction_1.motorcycleHookSkillIds.has(t) || t === InputDefine_1.SKILL_ID_MOTORCYCLE_PLATFORM_IDLE))
             {
                 if (t === InputDefine_1.SKILL_ID_MOTORCYCLE_PULL_COLLECTION)
                 {
@@ -119,7 +123,7 @@ let MotorcycleExploreComponent = MotorcycleExploreComponent_1 = class Motorcycle
         };
         this.vgl = (e, t) =>
         {
-            e === this.Entity.Id && this.qZ0.has(t) && (this.IsHookEndByInterrupt = !0)
+            e === this.Entity.Id && MotorcycleHookDetectRestriction_1.motorcycleHookSkillIds.has(t) && t !== InputDefine_1.SKILL_ID_MOTORCYCLE_PLATFORM_IDLE && (this.IsHookEndByInterrupt = !0)
         };
         this.Fm = (e, t) =>
         {
@@ -187,11 +191,11 @@ this.Entity.Id]); this.SimulatePullingTarget = void 0); this.SimulatePullingTarg
     }
     OnExploreComponentEnable(e)
     {
-        return !!super.OnExploreComponentEnable(e) && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeVisionSkillByTab; this.h5r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd; this.bJe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill; this.BJe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharInterruptSkill; this.vgl); this.q_g?.ChangeRouletteActivateStatus(!0), !0)
+        return !!super.OnExploreComponentEnable(e) && (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ChangeVisionSkillByTab; this.h5r), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd; this.bJe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill; this.BJe), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeInterruptWithTarget; this.VSy), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CharInterruptSkill; this.vgl); this.q_g?.ChangeRouletteActivateStatus(!0), !0)
     }
     OnExploreComponentDisable(e)
     {
-        return !!super.OnExploreComponentDisable(e) && (this.stg(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeVisionSkillByTab; this.h5r), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd; this.bJe), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill; this.BJe), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharInterruptSkill; this.vgl); this.q_g?.ChangeRouletteActivateStatus(!1); this.kZ0.End(), !0)
+        return !!super.OnExploreComponentDisable(e) && (this.stg(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ChangeVisionSkillByTab; this.h5r), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSkillEnd; this.bJe), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharUseSkill; this.BJe), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeInterruptWithTarget; this.VSy), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CharInterruptSkill; this.vgl); this.NSy = void 0; this.q_g?.ChangeRouletteActivateStatus(!1); this.kZ0.End(), !0)
     }
     OnExploreComponentTick(e)
     {
@@ -256,10 +260,10 @@ this.Entity.Id]); this.SimulatePullingTarget = void 0); this.SimulatePullingTarg
             var o = CommonParamById_1.configCommonParamById.GetFloatConfig("MotorcycleBatchPullCollectionRadius") ?? BATCH_PULL_COLLECTION_MAX_RADIUS;
             s = (o > BATCH_PULL_COLLECTION_MAX_RADIUS && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 80, "(摩托车)探索组件批量拉取采集物范围超过最大限制, 检查配置", ["Radius", o]), CommonParamById_1.configCommonParamById.GetIntConfig("MotorcycleBatchPullCollectionCount") ?? BATCH_PULL_COLLECTION_MAX_COUNT);
             s > BATCH_PULL_COLLECTION_MAX_COUNT && Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 80, "(摩托车)探索组件批量拉取采集物数量超过最大限制, 检查配置", ["MaxCount", s]), ModelManager_1.ModelManager.CreatureModel?.GetEntitiesInRangeWithLocation(e.HookLocation, o, 15; this.Ioe);
-            for (const l of this.Ioe)
+            for (const h of this.Ioe)
             {
-                var n = l.Entity.GetComponent(93);
-                if ("MotorPullInteract" === n?.HookInteractType && l.Id !== e.Entity.Id && (n && !n.PullCollectionWithProgress))
+                var n = h.Entity.GetComponent(93);
+                if ("MotorPullInteract" === n?.HookInteractType && h.Id !== e.Entity.Id && (n && !n.PullCollectionWithProgress))
                 {
                     if (!(i.length < s))
                     {
@@ -273,13 +277,13 @@ this.Entity.Id]); this.SimulatePullingTarget = void 0); this.SimulatePullingTarg
         const r = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
         if (e.PullCollectionWithProgress)
         {
-            const h = () =>
+            const l = () =>
             {
                 Log_1.Log.CheckError() && Log_1.Log.Error("Vehicle", 80, "(摩托车)探索组件拉取采集物失败, 回退采集客户端预表现的隐藏实体操作", ["EntityConfigId", e?.EntityConfigId], ["ServerEntityId", e?.ServerEntityId]), e.StopPullMove(), LevelGeneralCommons_1.LevelGeneralCommons.RollbackDestroyState(e.EntityConfigId, defaultStateTagId)
             };
             return i && this.D5g(r, MathUtils_1.MathUtils.NumberToLong(0), i), e.StartPullMove(() =>
             {
-                this.D5g(r, MathUtils_1.MathUtils.NumberToLong(e.ServerEntityId), void 0, h), e.DisableCollectEffect || ControllerHolder_1.ControllerHolder.BulletController.CreateBulletCustomTarget(t, "200300046", e.HookTransform)
+                this.D5g(r, MathUtils_1.MathUtils.NumberToLong(e.ServerEntityId), void 0, l), e.DisableCollectEffect || ControllerHolder_1.ControllerHolder.BulletController.CreateBulletCustomTarget(t, "200300046", e.HookTransform)
             })
         }
         return this.D5g(r, MathUtils_1.MathUtils.NumberToLong(e.ServerEntityId), i), !0
@@ -368,13 +372,14 @@ this.Entity.Id]); this.SimulatePullingTarget = void 0); this.SimulatePullingTarg
             {
                 if (t === InputDefine_1.SKILL_ID_MOTORCYCLE_EJECT)
                 {
-                    if (this.Entity.GetComponent(340)?.GetHasReachedTarget() && this.InteractingTarget?.Valid) return;
+                    var o = this.Entity.GetComponent(340);
+                    o = this.NSy === InputDefine_1.SKILL_ID_MOTORCYCLE_PLATFORM_IDLE && o?.GetHasReachedTarget() && this.InteractingTarget?.Valid;
+                    if (this.NSy = void 0, o) return;
                     e = this.InteractingTarget
                 }
                 else t === InputDefine_1.SKILL_ID_MOTORCYCLE_PLATFORM_IDLE ? (e = this.InteractingTarget; this.kZ0.End()) : e = this.InteractingTarget;
                 this.InteractingTarget = void 0
             }
-            var o;
             e?.Valid && (e.ChangeHookPointState(0), (o = ModelManager_1.ModelManager.ExploreModel.CompositeExploreSkillSession.ActiveCompositeSession) && o.Config.EntrySkillId === t ? this.IsHookEndByInterrupt ? (this.SendHookEndRequest(e, o.Config.Name); ModelManager_1.ModelManager.ExploreModel.CompositeExploreSkillSession.ActiveCompositeSession = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 80, "(摩托车)复合探索技能被打断, 入口技能保底发送Exit并清除会话", ["SkillId", t], ["CompositeName", o.Config.Name])) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Vehicle", 80, "(摩托车)复合探索技能: 入口技能正常结束, 跳过SendHookEndRequest", ["SkillId", t], ["CompositeName", o.Config.Name]) : this.SendHookEndRequest(e));
             this.CancelLockTarget("DoSkillEnd", !1);
             this.OZ0(t)

@@ -6,9 +6,14 @@ Object.defineProperty(exports, "__esModule",
 exports.TowerDefenseSettleRecordPanel = exports.TowerDefenseSettleView = void 0;
 const UE = require("ue");
 TowerDefenceInstanceById_1 = require("../../../../Core/Define/ConfigQuery/TowerDefenceInstanceById");
+EventDefine_1 = require("../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../Common/Event/EventSystem");
 TimeUtil_1 = require("../../../Common/TimeUtil");
 UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
+UiManager_1 = require("../../../Ui/UiManager");
+FriendController_1 = require("../../Friend/FriendController");
+ItemRewardController_1 = require("../../ItemReward/ItemRewardController");
 LguiUtil_1 = require("../../Util/LguiUtil");
 TowerDefenceController_1 = require("../TowerDefenceController");
 TowerDefenceDefine_1 = require("../TowerDefenceDefine");
@@ -21,6 +26,11 @@ class TowerDefenseSettleView extends UiViewBase_1.UiViewBase
         super(...arguments);
         this.ZQv = new Map;
         this.eXv = void 0;
+        this.Yra = () =>
+        {
+            var e = ItemRewardController_1.ItemRewardController.BuildExploreFriendIdList();
+            FriendController_1.FriendController.CheckHasAnyApplied(e) && !UiManager_1.UiManager.IsViewOpen("FriendApplyView") && UiManager_1.UiManager.OpenView("FriendApplyView", e)
+        };
         this.dbf = () =>
         {
             TowerDefenceController_1.TowerDefenseController.RequestChallengeQuit()
@@ -34,6 +44,14 @@ class TowerDefenseSettleView extends UiViewBase_1.UiViewBase
     {
         this.ComponentRegisterInfos = [[1, UE.UIText], [2, UE.UITexture], [4, UE.UIItem], [5, UE.UIItem], [20, UE.UIItem]]
     }
+    OnAddEventListener()
+    {
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.FriendApplyReceived; this.Yra)
+    }
+    OnRemoveEventListener()
+    {
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.FriendApplyReceived; this.Yra)
+    }
     async OnBeforeStartAsync()
     {
         await Promise.all([this.tXv();
@@ -45,6 +63,14 @@ this.iXv()]);
     OnBeforeShow()
     {
         this.UiViewSequence.StartSequenceName = this.oXv()?.KRs ? "Success" : "Fail"
+    }
+    OnAfterShow()
+    {
+        this.Yra()
+    }
+    OnBeforeDestroy()
+    {
+        UiManager_1.UiManager.IsViewOpen("FriendApplyView") && UiManager_1.UiManager.CloseView("FriendApplyView")
     }
     oXv()
     {
@@ -62,11 +88,11 @@ this.nXv(1; this.FUv)];
     async nXv(e, t)
     {
         var i = this.GetItem(5);
-        s = this.GetItem(4);
-        i = LguiUtil_1.LguiUtil.DuplicateActor(i.GetOwner(), s);
-        s = new TowerDefenseSettleButton;
-        this.ZQv.set(e, s), await s.InitializeAsync(i, t);
-        s.SetActive(!0)
+        r = this.GetItem(4);
+        i = LguiUtil_1.LguiUtil.DuplicateActor(i.GetOwner(), r);
+        r = new TowerDefenseSettleButton;
+        this.ZQv.set(e, r), await r.InitializeAsync(i, t);
+        r.SetActive(!0)
     }
     async iXv()
     {

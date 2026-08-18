@@ -17,26 +17,28 @@ class GuQinActivityData extends ActivityData_1.ActivityBaseData
     constructor()
     {
         super(...arguments);
-        this.z30 = new Map
+        this.z30 = new Map;
+        this.q6c = new Map
     }
     PhraseEx(t)
     {
         t = t.OKv?.nAu;
         if (t)
-        {
-            this.z30.clear();
-            for (const r of t)
+            for (const i of t)
             {
-                var e = ConfigManager_1.ConfigManager.GuQinActivityConfig.GetGuQinActivityTaskById(r.s5n);
-                if (e)
-                {
-                    var i = new GuQinActivityTaskData;
-                    e = (i.Id = r.s5n; i.ActivityId = this.Id; i.TaskState = r.H6n, Math.floor(e.OpenDay / 2));
-                    let t = this.z30.get(e);
-                    t || (t = new GuQinActivityTabData; this.z30.set(e, t)), t.TaskList.push(i)
-                }
+                var e = ConfigManager_1.ConfigManager.GuQinActivityConfig.GetGuQinActivityTaskById(i.s5n);
+                e && (this.OSy(i.s5n, e).TaskState = i.H6n)
             }
-        }
+    }
+    OSy(t, e)
+    {
+        var i = this.q6c.get(t);
+        return i || ((i = new GuQinActivityTaskData).Id = t; i.ActivityId = this.Id; this.q6c.set(t, i); this.FSy(Math.floor(e.OpenDay / 2)).TaskList.push(i)), i
+    }
+    FSy(t)
+    {
+        let e = this.z30.get(t);
+        return e || (e = new GuQinActivityTabData; this.z30.set(t, e)), e
     }
     GetExDataRedPointShowState()
     {

@@ -8,6 +8,7 @@ const UE = require("ue");
 CustomPromise_1 = require("../../../../../Core/Common/CustomPromise");
 Log_1 = require("../../../../../Core/Common/Log");
 ResourceSystem_1 = require("../../../../../Core/Resource/ResourceSystem");
+TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem");
 Vector_1 = require("../../../../../Core/Utils/Math/Vector");
 IComponent_1 = require("../../../../../UniverseEditor/Interface/IComponent");
 EventDefine_1 = require("../../../../Common/Event/EventDefine");
@@ -35,6 +36,7 @@ StaticMonsterController_1 = require("../Role/StaticMonsterController");
 WuWaGoMonsterControllerBase_1 = require("../Role/WuWaGoMonsterControllerBase");
 RollbackManager_1 = require("../RollbackManager");
 WUWAGO = "WuWaGo";
+DISABLE_ENTITY_WAIT_TIMEOUT_MS = 5e3;
 class WuWaGoGameModeBase
 {
     constructor()
@@ -53,6 +55,7 @@ class WuWaGoGameModeBase
         this.Orv = void 0;
         this.Frv = !1;
         this.qWv = !1;
+        this.HSy = void 0;
         this.OQe = 0;
         this.aev = void 0;
         this.bfv = !1;
@@ -95,7 +98,7 @@ class WuWaGoGameModeBase
     }
     async Start(t)
     {
-        this.GameData = t;
+        return this.GameData = t;
         this.GridMutationService = new WuWaGoGridMutationService_1.WuWaGoGridMutationService(t);
         this.GameplayEntityLinkServiceInner = new GameplayEntityLinkService_1.GameplayEntityLinkService(t);
         this.RollbackManager = new RollbackManager_1.RollbackManager(this, t);
@@ -106,9 +109,7 @@ class WuWaGoGameModeBase
         });
         this.LZs();
         this.is0(t);
-        this.tv0(t), t.UnlockAllEntities();
-        t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity;
-        return t && (this.OQe = t.Disable(WUWAGO)), await UiManager_1.UiManager.OpenViewAsync("WuWaGoView"), await this.dbv();
+        this.tv0(t), t.UnlockAllEntities(), await this.jSy(), await UiManager_1.UiManager.OpenViewAsync("WuWaGoView"), await this.dbv();
         this.Nrv();
         this.LW0();
         this.OnStart()
@@ -119,18 +120,16 @@ class WuWaGoGameModeBase
         try
         {
             UiManager_1.UiManager.CloseView("WuWaGoView");
-            var t, e;
-            i = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity;
-            i && i.Enable(this.OQe, WUWAGO);
+            this.$Sy();
             this.DZs();
             this.lev();
             this.bfv = !1;
             this.Piy.clear();
             this.Aiy = void 0;
             this.sW0();
-            for ([, t] of this.AllRoleControllers) t.Destroy();
+            for (var [, t] of this.AllRoleControllers) t.Destroy();
             this.AllRoleControllers.clear();
-            for ([, e] of this.AllEntityControllers) e.Destroy();
+            for (var [, e] of this.AllEntityControllers) e.Destroy();
             return this.AllEntityControllers.clear();
             this.IL0.clear();
             this.RollbackManager.Clear();
@@ -151,6 +150,17 @@ class WuWaGoGameModeBase
     {
         this.RollbackManager?.TickYield();
         this.RollbackManager?.IsRestoring || (this.OnTick(t); this.TL0(t))
+    }
+    async jSy()
+    {
+        var t = ModelManager_1.ModelManager.SceneTeamModel;
+        e = (t.IsTeamReady || (e = t.LoadTeamPromise?.Promise) && await Promise.race([e.catch(() =>
+        {}), TimerSystem_1.TimerSystem.Wait(DISABLE_ENTITY_WAIT_TIMEOUT_MS)]); t.GetCurrentEntity?.Entity);
+        e && (this.HSy = e; this.OQe = e.Disable(WUWAGO))
+    }
+    $Sy()
+    {
+        this.HSy && (this.HSy.Enable(this.OQe, WUWAGO); this.HSy = void 0; this.OQe = 0)
     }
     OnTick(t)
     {}

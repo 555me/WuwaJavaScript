@@ -68,7 +68,7 @@ class RoverlikeActivityData extends ActivityData_1.ActivityBaseData
     }
     GetExDataRedPointShowState()
     {
-        return this.TalentTreeData.IsTalentTreeHasRedDot() || this.QuestData.HasRedDot() || this.HasShopRedDot() || this.HasNewLevelUnlockRedDot() || this.HasNewBlessUnlockRedDot() || this.HasNewLootUnlockRedDot()
+        return this.QuestData.HasRedDot() || this.HasShopRedDot() || this.HasNewLevelUnlockRedDot()
     }
     HasShopRedDot()
     {
@@ -251,7 +251,7 @@ class RoverlikeActivityData extends ActivityData_1.ActivityBaseData
     }
     HasNewLootUnlockRedDot()
     {
-        return this.Sny
+        return this.IsLootFeatureUnlocked() && this.Sny
     }
     GetNewUnlockedLootIds()
     {

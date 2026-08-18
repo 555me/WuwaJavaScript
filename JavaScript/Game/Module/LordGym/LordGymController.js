@@ -470,7 +470,7 @@ LordGymController.xSi = e =>
     var r = ModelManager_1.ModelManager.LordGymModel;
     t = r.IsDeadInChallenge;
     i = (r.IsDeadInChallenge = !1, e.Jxs.y7n);
-    n = (r.LordGymRecord.set(i, e.Jxs), r.IsCurrentChallengeFromGuide);
+    n = (0 < i && r.LordGymRecord.set(i, e.Jxs), r.IsCurrentChallengeFromGuide);
     r.IsCurrentChallengeFromGuide = !1, e.Mws ? _a.SQ0(e, i, n) : _a.dQ0(e, n, t)
 };
 //# sourceMappingURL=LordGymController.js.map

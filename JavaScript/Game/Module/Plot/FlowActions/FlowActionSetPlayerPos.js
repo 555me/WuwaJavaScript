@@ -9,6 +9,7 @@ EventDefine_1 = require("../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../Common/Event/EventSystem");
 Global_1 = require("../../../Global");
 LevelGeneralContextUtil_1 = require("../../../LevelGamePlay/LevelGeneralContextUtil");
+ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../Manager/ModelManager");
 FlowActionServerAction_1 = require("./FlowActionServerAction");
 class FlowActionSetPlayerPos extends FlowActionServerAction_1.FlowActionServerAction
@@ -18,7 +19,7 @@ class FlowActionSetPlayerPos extends FlowActionServerAction_1.FlowActionServerAc
         super(...arguments);
         this.Upy = e =>
         {
-            e === Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && this.C0y()
+            e === Protocol_1.Aki.Protocol.Q4n.Proto_ErrPlayerIsTeleportCanNotDoTeleport && ControllerHolder_1.ControllerHolder.FlowController.BackgroundFlow("传送失败结束剧情", !0, !1, !1)
         };
         this.Ilt = e =>
         {

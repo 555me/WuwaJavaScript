@@ -170,7 +170,11 @@ class QuickHackViewBase extends UiTickViewBase_1.UiTickViewBase
         var i = QuickHackController_1.QuickHackController.GetClosestOnScreenTarget();
         t = void 0 !== i;
         t !== this.FQd && ((this.FQd = t) ? (this.$pt.StopSequenceByKey("CheckOut"); this.$pt.PlaySequencePurely("CheckIn")) : (this.$pt.StopSequenceByKey("CheckIn"); this.$pt.PlaySequencePurely("CheckOut")));
-        this.Kti && (t ? (t = i.Id) !== this.GGp && (this.GGp = t, !(i = (t = i.Entity.GetComponent(0)).GetEntityTidName()) || (i = PublicUtil_1.PublicUtil.GetConfigTextByKey(i), StringUtils_1.StringUtils.IsBlank(i)) ? this.Kti.SetActive(!1) : (t = (t = t.GetMonsterComponent()?.BossViewConfig?.TidBossSubTitle) ? i + PublicUtil_1.PublicUtil.GetConfigTextByKey(t) : i; this.Kti.SetActive(!0); this.Kti.RefreshTitle(t))) : (this.GGp = 0; this.Kti.SetActive(!1)))
+        this.Kti && (this.ShouldShowTargetItem() && t ? (t = i.Id) !== this.GGp && (this.GGp = t, !(i = (t = i.Entity.GetComponent(0)).GetEntityTidName()) || (i = PublicUtil_1.PublicUtil.GetConfigTextByKey(i), StringUtils_1.StringUtils.IsBlank(i)) ? this.Kti.SetActive(!1) : (t = (t = t.GetMonsterComponent()?.BossViewConfig?.TidBossSubTitle) ? i + PublicUtil_1.PublicUtil.GetConfigTextByKey(t) : i; this.Kti.SetActive(!0); this.Kti.RefreshTitle(t))) : (this.GGp = 0; this.Kti.SetActive(!1)))
+    }
+    ShouldShowTargetItem()
+    {
+        return !0
     }
     v$p()
     {

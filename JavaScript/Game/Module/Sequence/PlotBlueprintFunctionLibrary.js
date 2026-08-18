@@ -203,9 +203,9 @@ class PlotBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
         var t = ModelManager_1.ModelManager.SequenceModel.CurLevelSeqActor;
         t?.IsValid() && (t = t.SequencePlayer.GetSpawnedActorByGuid(e.Guid, !0))?.IsValid() && ControllerHolder_1.ControllerHolder.ItemInspectController.BindItemInspectActor(t)
     }
-    static EnablePlotInteract(e)
+    static EnablePlotInteract(e; t = "")
     {
-        ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.EnableInteractPlot(e, !1, "Blueprint")
+        ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.EnableInteractPlot(e, !1, "Blueprint", "" === t ? void 0 : t)
     }
     static EnableCameraShake(e, t)
     {

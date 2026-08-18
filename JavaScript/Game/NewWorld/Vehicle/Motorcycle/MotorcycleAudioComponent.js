@@ -139,11 +139,13 @@ this.Wtg]))
     }
     OnEnd()
     {
-        return !0
+        return this.Htg(!0);
+        this.jtg();
+        this.Ntg = !1, super.OnEnd()
     }
     Htg(t = !1)
     {
-        t || this.$tg ? t && this.$tg && (this.$tg = !1; this.Lie?.RemoveTagAddOrRemoveListener(312204375; this.Xtg); this.Lie?.RemoveTagAddOrRemoveListener(-595765206; this.Mvg); this.Lie?.RemoveTagAddOrRemoveListener(-1809415382; this.c_p); this.Lie?.RemoveTagAddOrRemoveListener(-605460490; this.c_p), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.MotorOnHit; this.Ktg), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.MotorSubStateModeChange; this._zf), FormationAttributeController_1.FormationAttributeController.RemoveValueListener(14; this.Pni), FormationAttributeController_1.FormationAttributeController.RemoveValueListener(14; this.bni)) : (this.$tg = !0; this.Lie?.AddTagAddOrRemoveListener(312204375; this.Xtg); this.Lie?.AddTagAddOrRemoveListener(-595765206; this.Mvg); this.Lie?.AddTagAddOrRemoveListener(-1809415382; this.c_p); this.Lie?.AddTagAddOrRemoveListener(-605460490; this.c_p), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.MotorOnHit; this.Ktg), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.MotorSubStateModeChange; this._zf), FormationAttributeController_1.FormationAttributeController.AddValueListener(14; this.Pni), FormationAttributeController_1.FormationAttributeController.AddMaxListener(14; this.bni))
+        t || this.$tg ? t && this.$tg && (this.$tg = !1; this.Lie?.RemoveTagAddOrRemoveListener(312204375; this.Xtg); this.Lie?.RemoveTagAddOrRemoveListener(-595765206; this.Mvg); this.Lie?.RemoveTagAddOrRemoveListener(-1809415382; this.c_p); this.Lie?.RemoveTagAddOrRemoveListener(-605460490; this.c_p), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.MotorOnHit; this.Ktg), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.MotorSubStateModeChange; this._zf), FormationAttributeController_1.FormationAttributeController.RemoveValueListener(14; this.Pni), FormationAttributeController_1.FormationAttributeController.RemoveMaxListener(14; this.bni)) : (this.$tg = !0; this.Lie?.AddTagAddOrRemoveListener(312204375; this.Xtg); this.Lie?.AddTagAddOrRemoveListener(-595765206; this.Mvg); this.Lie?.AddTagAddOrRemoveListener(-1809415382; this.c_p); this.Lie?.AddTagAddOrRemoveListener(-605460490; this.c_p), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.MotorOnHit; this.Ktg), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.MotorSubStateModeChange; this._zf), FormationAttributeController_1.FormationAttributeController.AddValueListener(14; this.Pni), FormationAttributeController_1.FormationAttributeController.AddMaxListener(14; this.bni))
     }
     jtg()
     {

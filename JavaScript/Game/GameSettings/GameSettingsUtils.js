@@ -68,7 +68,7 @@ class GameSettingsUtils
                 t.SetGameQualitySettingLevel(e)
             }
             else t.SetGameQualitySettingLevel(a), Info_1.Info.IsMacPlatform() && (2 < a ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage 70") : 2 === a ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage 65") : 1 === a ? UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage 60") : 0 === a && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.ScreenPercentage 55")), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 65, "优先应用的画质等级[done]@[Pc或手柄平台]", ["quality level", a]);
-            t.ApplySettings(!0)
+            t.ApplySettings(!0), Info_1.Info.IsWindowsPlatform() && (e = this.WSy[a] ?? 60, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.RTRCCycleFrameCount " + e))
         }
         else r && (t.SetMobileGameQualitySettingLevel(a), Log_1.Log.CheckInfo()) && Log_1.Log.Info("GameSettings", 65, "优先应用的画质等级[done]@[移动端平台]", ["quality level", a]);
         return this.ReApplyMaterialQualityLevel(a);
@@ -725,7 +725,8 @@ this.bWd]), GameSettingsDeviceRender_1.GameSettingsDeviceRender.EnableXeSS(this.
         r = ModelManager_1.ModelManager.MenuModel.GetDataCacheOrCurValue(GameSettingsDefine_1.EFunction.IMAGEQUALITY);
         return void 0 !== r && !!(r = GameSettingsDeviceRender_1.GameSettingsDeviceRender.GetDeviceRenderFeature(r)) && (a = ((r = r.LoadingRangeScale) - 100) / 2; a = MathUtils_1.MathUtils.Clamp(100 + a * e, 100, r) / 100, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wp.Runtime.PlannedLoadingRangeScaleExtra " + a), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wp.Runtime.LoadingRangeScaleExtra " + a), void 0 !== this.yxC && void 0 !== this.SxC && void 0 !== this.MxC && (Info_1.Info.IsPcOrGamepadPlatform() ? (r = this.yxC * a, UE.KuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Float("r.Kuro.Foliage.GrassCullDistanceMax", r); t = this.MxC + .3 * e, UE.KuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Float("foliage.LODDistanceScale", t), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 93, "ApplyLoadingRangeScaleLevel", ["grassCullDistance", r], ["grassLODDistanceScale", t])) : (r = this.SxC * a, UE.KuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Float("r.Kuro.Foliage.MobileGrassCullDistanceMax", r); t = this.MxC + .15 * e, UE.KuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Float("foliage.LODDistanceScale", t), Log_1.Log.CheckInfo() && Log_1.Log.Info("GameSettings", 93, "ApplyLoadingRangeScaleLevel", ["grassCullDistance", r], ["grassLODDistanceScale", t]))), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LoadingRangeScaleChanged, a), PerfSightController_1.PerfSightController.IsEnable && UE.PerfSightHelper.PostEvent(838, e.toString()), !0)
     }
-}(exports.GameSettingsUtils = GameSettingsUtils).kYc = void 0;
+}(exports.GameSettingsUtils = GameSettingsUtils).WSy = [720, 600, 480, 240, 120, 60];
+GameSettingsUtils.kYc = void 0;
 GameSettingsUtils.OYc = void 0;
 GameSettingsUtils.bWd = !1;
 GameSettingsUtils.g6d = !1;

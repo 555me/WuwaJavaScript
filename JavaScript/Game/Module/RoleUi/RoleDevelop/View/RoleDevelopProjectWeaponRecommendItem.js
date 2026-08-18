@@ -37,6 +37,7 @@ class RoleDevelopProjectWeaponRecommendItem extends UiPanelBase_1.UiPanelBase
             var e;
             this.Pe && ModelManager_1.ModelManager.RoleModel.IsRoleOwned(this.Pe.GetId()) && (e = this.Pe.GetDevelopRoleData().GetWeaponInstance()) && 0 < (e = RoleDevelopUtil_1.RoleDevelopUtil.GetHotWeaponGachaIds(e.GetItemId(), !0)).length && UiManager_1.UiManager.OpenView("GachaMainView", e[0])
         };
+        this.SSy = () => !1;
         this.jVp = () =>
         {
             var e, t;
@@ -68,7 +69,8 @@ this.y8i]]
     {
         this.HVp = new SmallItemGrid_1.SmallItemGrid;
         this.HVp.Initialize(this.GetItem(3).GetOwner());
-        this.HVp.BindOnExtendToggleClicked(this.jVp)
+        this.HVp.BindOnExtendToggleClicked(this.jVp);
+        this.HVp.BindOnCanExecuteChange(this.SSy)
     }
     dAn()
     {

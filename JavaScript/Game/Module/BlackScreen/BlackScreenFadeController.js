@@ -7,6 +7,7 @@ Object.defineProperty(exports, "__esModule",
 exports.BlackScreenFadeController = void 0;
 const CustomPromise_1 = require("../../../Core/Common/CustomPromise");
 Log_1 = require("../../../Core/Common/Log");
+IAction_1 = require("../../../UniverseEditor/Interface/IAction");
 EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
 GameSettingsDeviceRender_1 = require("../../GameSettings/GameSettingsDeviceRender");
@@ -17,6 +18,7 @@ UiLayerType_1 = require("../../Ui/Define/UiLayerType");
 UiLayer_1 = require("../../Ui/UiLayer");
 UiManager_1 = require("../../Ui/UiManager");
 LevelLoadingController_1 = require("../LevelLoading/LevelLoadingController");
+BlackScreenController_1 = require("./BlackScreenController");
 BlackScreenFadeView_1 = require("./BlackScreenFadeView");
 class BlackScreenFadeController extends UiControllerBase_1.UiControllerBase
 {
@@ -36,15 +38,15 @@ class BlackScreenFadeController extends UiControllerBase_1.UiControllerBase
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UiManagerInit; this.n0t), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTeamLivingStateChange; this.t$s)
     }
-    static AddFadeBlackScreen(e, r, t, a, i)
+    static AddFadeBlackScreen(e, r, t, a, n)
     {
         ModelManager_1.ModelManager.LevelLoadingModel.CameraFadeShowPromise = new CustomPromise_1.CustomPromise;
-        var n = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
-        2 === ModelManager_1.ModelManager.SceneTeamModel.GetGroupLivingState(n, 1) ? (LevelLoadingController_1.LevelLoadingController.CloseAllBlackScreenLoading(), Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 46, "因复活界面打开,黑幕关闭")) : void 0 === a || ModelManager_1.ModelManager.LevelPlayModel.GetProcessingLevelPlayInfo(a) ? (BlackScreenFadeController.NeedInputDis = !0, ModelManager_1.ModelManager.InputDistributeModel.RefreshInputDistributeTag(), GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableFrameGeneration("BlackScreen"), r && UiManager_1.UiManager.ResetToBattleView(), t && UiManager_1.UiManager.AddOpenViewCheckFunction("All"; this.CheckCanOpen, "黑幕期间禁止打开部分界面"); this.a0t(!0); this.h0t(e); this.r0t.ShowItem(), Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 46, "开始显示黑幕", ["标签", i])) : (LevelLoadingController_1.LevelLoadingController.CloseAllBlackScreenLoading(), Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 46, "此玩法已经被销毁，不执行进入黑幕：", ["treeId", a]))
+        var i = ModelManager_1.ModelManager.CreatureModel.GetPlayerId();
+        2 === ModelManager_1.ModelManager.SceneTeamModel.GetGroupLivingState(i, 1) ? (LevelLoadingController_1.LevelLoadingController.CloseAllBlackScreenLoading(), Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 46, "因复活界面打开,黑幕关闭")) : void 0 === a || ModelManager_1.ModelManager.LevelPlayModel.GetProcessingLevelPlayInfo(a) ? (BlackScreenFadeController.NeedInputDis = !0, ModelManager_1.ModelManager.InputDistributeModel.RefreshInputDistributeTag(), GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableFrameGeneration("BlackScreen"), r && UiManager_1.UiManager.ResetToBattleView(), t && UiManager_1.UiManager.AddOpenViewCheckFunction("All"; this.CheckCanOpen, "黑幕期间禁止打开部分界面"); this.a0t(!0); this.h0t(e); this.r0t.ShowItem(), Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 46, "开始显示黑幕", ["标签", n])) : (LevelLoadingController_1.LevelLoadingController.CloseAllBlackScreenLoading(), Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 46, "此玩法已经被销毁，不执行进入黑幕：", ["treeId", a]))
     }
     static RemoveFadeBlackScreen(e, r)
     {
-        this.r0t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 46, "触发结束黑屏", ["标签", r]); this.a0t(!1); this.h0t(e); this.r0t.HideItem())
+        this.r0t && (Log_1.Log.CheckInfo() && Log_1.Log.Info("BlackScreen", 46, "触发结束黑屏", ["标签", r]), BlackScreenController_1.BlackScreenController.ConsumePendingBlackScreen(this.GetScreenColorType() === IAction_1.EFadeInScreenShowType.White ? "White" : "Black"); this.a0t(!1); this.h0t(e); this.r0t.HideItem())
     }
     static OnClear()
     {

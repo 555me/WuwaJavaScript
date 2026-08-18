@@ -280,6 +280,11 @@ class MapModel extends ModelBase_1.ModelBase
                 this.CreateMapMark(t)
             }
     }
+    RemoveFishingShipMarkAndCache()
+    {
+        this.Qcc.length = 0;
+        this.RemoveMapMarkByType(31)
+    }
     SyncLocalShipLocationToCacheInfo()
     {
         var e = this.GetMarkByType(31);

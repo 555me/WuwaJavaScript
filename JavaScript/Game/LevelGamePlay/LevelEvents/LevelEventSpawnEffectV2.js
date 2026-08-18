@@ -247,7 +247,15 @@ class SpawnEffectImplementation
     static SwitchScreenEffectStateHandler(e, t)
     {
         var n = e.EffectType;
-        return ModelManager_1.ModelManager.ScreenEffectModel.ChangeScreenEffectState(n.Path, e.TargetStateIndex), new TsSwitchEffectStateContext(n.Path)
+        e = ModelManager_1.ModelManager.ScreenEffectModel.ChangeScreenEffectState(n.Path, e.TargetStateIndex, !0);
+        return void 0 !== e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.AddGuaranteeAction, "LevelEventSpawnEffectV2", t,
+        {
+            Name: "StopEffect",
+            Params:
+            {
+                ScreenEffectHandle: e
+            }
+        }, !0), new TsSwitchEffectStateContext(n.Path)
     }
     static EffectEntityPos2Context(e, t)
     {

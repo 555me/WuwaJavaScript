@@ -22,6 +22,7 @@ SPHERE_TRACE_RADIUS = 1;
 shootSwordInteractPlayerTag = -541011597;
 shootSwordInteractPlayerTagMaxCountTag = -1643110497;
 shootSwordCameraTag = 1514372577;
+shootSwordForbidNormalAttackTag = 866007727;
 SHOOT_SWORD_INTERACT_PLAYER_TAG_MAX_COUNT = 5;
 KEEP_IN_SCREEN_BUFFER = .2;
 class ShootSwordInteractHandler extends ManipulateInteractHandlerBase_1.ManipulateInteractHandlerBase
@@ -193,7 +194,7 @@ class ShootSwordInteractHandler extends ManipulateInteractHandlerBase_1.Manipula
     Fkv()
     {
         var t = 0 < this.Agv.size;
-        this.aMv !== t && (t ? (this.Context.TagComp.AddTag(shootSwordCameraTag); this.Bkv = !1; this.qkv = Time_1.Time.Now + this.Wkv()) : (this.Context.TagComp.RemoveTag(shootSwordCameraTag); this.Bkv = !1; this.qkv = 0); this.aMv = t)
+        this.aMv !== t && (t ? (this.Context.TagComp.AddTag(shootSwordCameraTag); this.Context.TagComp.AddTag(shootSwordForbidNormalAttackTag); this.Bkv = !1; this.qkv = Time_1.Time.Now + this.Wkv()) : (this.Context.TagComp.RemoveTag(shootSwordCameraTag); this.Context.TagComp.RemoveTag(shootSwordForbidNormalAttackTag); this.Bkv = !1; this.qkv = 0); this.aMv = t)
     }
     Nkv()
     {

@@ -91,6 +91,7 @@ class SheriffMapPanel extends WorldMapExtraUiPanel_1.WorldMapExtraUiPanel
             this.kI0(e.TabType);
             this.ExtraUiPanelComponent.RefreshExtraMark();
             this.ExtraUiPanelComponent.RefreshScaleParam();
+            this.ExtraUiPanelComponent.UpdateMarkItems();
             0 === e.TabType ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "SheriffMapEventTabShow") : 1 === e.TabType && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "SheriffMapQuestTabShow")
         };
         this.qI0 = () =>

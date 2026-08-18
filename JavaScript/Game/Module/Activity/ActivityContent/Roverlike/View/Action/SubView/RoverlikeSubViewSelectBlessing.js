@@ -151,10 +151,12 @@ this.Qho]]
             var i = [];
             for (const s of this.TRv.Entries)
             {
-                var t = {
+                var t = ModelManager_1.ModelManager.RoverlikeModel.InstanceData?.GetSameSlotIdBless(s.ConfigId);
+                t = {
                     BlessId: s.ConfigId,
                     IncId: s.IncId,
-                    CheckSameSlot: !0
+                    CheckSameSlot: !0,
+                    ShowRecommend: !t
                 };
                 i.push(t)
             }

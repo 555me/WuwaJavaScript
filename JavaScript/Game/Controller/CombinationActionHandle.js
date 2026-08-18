@@ -8,6 +8,7 @@ const Log_1 = require("../../Core/Common/Log");
 TimeUtil_1 = require("../Common/TimeUtil");
 InputSettingsManager_1 = require("../InputSettings/InputSettingsManager");
 ControllerHolder_1 = require("../Manager/ControllerHolder");
+UiManager_1 = require("../Ui/UiManager");
 class CombinationActionHandle
 {
     constructor()
@@ -113,13 +114,24 @@ this.jde], ["ActionName", t]);
             e = i.GetActionMappingConfig();
             if (!e || !e.IsIdleAction)
             {
-                e = [];
-                i.GetKeyNameList(e);
-                for (const n of e)
-                    if (InputSettingsManager_1.InputSettingsManager.IsCombinationAction(this.Hde, n)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "[Input]当前已经按下组合键主键，现在按下了任意组合键副键，不会执行副键自己的Action输入", ["actionName", t], ["keyName", n]), !1
+                var e = [];
+                n = (i.GetKeyNameList(e), UiManager_1.UiManager.IsViewOpen("ChineseZitherView"));
+                for (const o of e)
+                    if (InputSettingsManager_1.InputSettingsManager.IsCombinationAction(this.Hde, o) && (!n || this.mSy(this.Hde, o))) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("InputSettings", 10, "[Input]当前已经按下组合键主键，现在按下了任意组合键副键，不会执行副键自己的Action输入", ["actionName", t], ["keyName", o]), !1
             }
         }
         return !0
+    }
+    mSy(t, i)
+    {
+        var e = InputSettingsManager_1.InputSettingsManager.GetCombinationActionBindingByKeyName(t, i);
+        if (e)
+            for (const o of e.values())
+                if (o.HasCombinationAction(t, i))
+                {
+                    var n = o.GetActionName();
+                    if (n && ControllerHolder_1.ControllerHolder.InputDistributeController.IsActionRespondable(n)) return !0
+                } return !1
     }
     kDv(t, i)
     {

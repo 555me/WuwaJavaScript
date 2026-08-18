@@ -90,17 +90,27 @@ class UiSceneManager
         var e = ConfigManager_1.ConfigManager.UiViewConfig.GetSceneConfig(e);
         void 0 !== e && (e = new UE.VectorDouble(e.WorldOffset.X, e.WorldOffset.Y, e.WorldOffset.Z), RenderModuleController_1.RenderModuleController.SetKuroUiSceneLoadOffset(e))
     }
+    static RSy(e)
+    {
+        return !!UiSceneManager.LSy.has(e) && (void 0 === UiSceneManager.wSy && (UiSceneManager.wSy = UE.KismetSystemLibrary.GetConsoleVariableIntValue("r.clv.enable")), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.clv.enable 0"), !0)
+    }
+    static bSy()
+    {
+        void 0 !== UiSceneManager.wSy && (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.clv.enable " + UiSceneManager.wSy); UiSceneManager.wSy = void 0)
+    }
     static OpenUiScene(e, a)
     {
-        var n;
-        return !!UiSceneManager.rUv(e) && (UiSceneManager.CurUiSceneId === e ? a?.() : (this.oUv(e); n = RenderModuleController_1.RenderModuleController.GetKuroUiSceneLoadOffset(), UiSceneManager.ZAv(e), UiSceneManager.eUv(), UiSceneManager.fry(); UiSceneManager.CurUiSceneId = e, RenderModuleController_1.RenderModuleController.UiSceneOffsetTransform.SetLocation(n); RenderModuleController_1.RenderModuleController.DebugUiSceneLoadOffset = n; RenderModuleController_1.RenderModuleController.DebugInUiSceneRendering = !0; this.LoadSuccessFunction = a, GlobalData_1.GlobalData.SetUiState(1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UiSceneStartLoad)), !0)
+        var n, r;
+        return !!UiSceneManager.rUv(e) && (UiSceneManager.CurUiSceneId === e ? a?.() : (n = UiSceneManager.RSy(e); this.oUv(e); r = RenderModuleController_1.RenderModuleController.GetKuroUiSceneLoadOffset(), UiSceneManager.ZAv(e), n || UiSceneManager.bSy(), UiSceneManager.eUv(), UiSceneManager.fry(); UiSceneManager.CurUiSceneId = e, RenderModuleController_1.RenderModuleController.UiSceneOffsetTransform.SetLocation(r); RenderModuleController_1.RenderModuleController.DebugUiSceneLoadOffset = r; RenderModuleController_1.RenderModuleController.DebugInUiSceneRendering = !0; this.LoadSuccessFunction = a, GlobalData_1.GlobalData.SetUiState(1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UiSceneStartLoad)), !0)
     }
     static SwitchUiScene(e, a)
     {
-        UiSceneManager.OpenUiScene(e, () =>
+        this.SwitchUiSceneFunction = a, UiSceneManager.OpenUiScene(e, () =>
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("UiSceneManager", 44, "切换3d ui场景成功", ["sceneId", e]), a?.(!0)
-        }) || (Log_1.Log.CheckError() && Log_1.Log.Error("UiSceneManager", 44, "切换3d ui场景失败", ["sceneId", e]), a?.(!1))
+            Log_1.Log.CheckInfo() && Log_1.Log.Info("UiSceneManager", 44, "切换3d ui场景成功", ["sceneId", e]);
+            this.SwitchUiSceneFunction?.(!0);
+            this.SwitchUiSceneFunction = void 0
+        }) || (Log_1.Log.CheckError() && Log_1.Log.Error("UiSceneManager", 44, "切换3d ui场景失败", ["sceneId", e]); this.SwitchUiSceneFunction?.(!1); this.SwitchUiSceneFunction = void 0)
     }
     static async SwitchUiSceneWithBlackScreen(e, n)
     {
@@ -140,7 +150,7 @@ class UiSceneManager
     }
     static gxo()
     {
-        StringUtils_1.StringUtils.IsEmpty(UiSceneManager.CurUiSceneId) || (UiSceneManager.CurUiSceneId = "", GlobalData_1.GlobalData.World && (UiSceneManager.Cry(); RenderModuleController_1.RenderModuleController.DebugInUiSceneRendering = !1; RenderModuleController_1.RenderModuleController.DebugStartShowingUiSceneRendering = !1, UiSceneManager.tUv(), GlobalData_1.GlobalData.SetUiState(0)); this.LoadSuccessFunction = void 0, Info_1.Info.IsPcOrGamepadPlatform()) || (GameSettingsManager_1.GameSettingsManager.ReApply(GameSettingsDefine_1.EFunction.MOBILERESOLUTION), UE.LGUIBPLibrary.FreeUnusedResourcesInRenderTargetPool(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiSceneManager", 16, "退出UI场景时，还原r.ScreenPercentage为初始值，并调用FreeUnusedResourcesInRenderTargetPool清理RT"))
+        StringUtils_1.StringUtils.IsEmpty(UiSceneManager.CurUiSceneId) || (UiSceneManager.CurUiSceneId = "", GlobalData_1.GlobalData.World && (UiSceneManager.Cry(); RenderModuleController_1.RenderModuleController.DebugInUiSceneRendering = !1; RenderModuleController_1.RenderModuleController.DebugStartShowingUiSceneRendering = !1, UiSceneManager.tUv(), UiSceneManager.bSy(), GlobalData_1.GlobalData.SetUiState(0)); this.SwitchUiSceneFunction && (this.SwitchUiSceneFunction(!1); this.SwitchUiSceneFunction = void 0); this.LoadSuccessFunction = void 0, Info_1.Info.IsPcOrGamepadPlatform()) || (GameSettingsManager_1.GameSettingsManager.ReApply(GameSettingsDefine_1.EFunction.MOBILERESOLUTION), UE.LGUIBPLibrary.FreeUnusedResourcesInRenderTargetPool(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiSceneManager", 16, "退出UI场景时，还原r.ScreenPercentage为初始值，并调用FreeUnusedResourcesInRenderTargetPool清理RT"))
     }
     static Tick()
     {
@@ -621,10 +631,13 @@ a.GetRoleActorIndex()], ["UseWay", e]), a
     {
         SkeletalObserverManager_1.SkeletalObserverManager.ClearAllSkeletalObserver(), UiSceneRoleActorManager_1.UiSceneRoleActorManager.ClearAllUiSceneRoleActor(), UiSceneDangoActorManager_1.UiSceneDangoActorManager.ClearAllUiSceneDangoActor(), DangoAbyssActorManager_1.DangoAbyssActorManager.ClearAllDangoSkeletalObserverHandle(), UiSceneManager.DestroyGachaItemObserver(), UiSceneManager.DestroyHandBookObserver(), UiSceneManager.DestroyHandBookVision(), UiSceneManager.DestroyPhantomObserver(), UiSceneManager.DestroyAllRoleSystemRoleActor(), UiSceneManager.XpC(), UiSceneManager.DestroyAllWeaponObserver(), UiSceneManager.DestroyAllWeaponScabbardObserver(), UiSceneManager.DestroyHuluObserver()
     }
-}(exports.UiSceneManager = UiSceneManager).CurUiSceneId = "";
+}(exports.UiSceneManager = UiSceneManager).LSy = new Set(["Instance_ChouKa_01", "UL_UIMap_ChallengeUI", "UL_UIMap_Bosslevel", "UL_UIMap_DaoGuanUI", "UL_UIMap_HologramUI"]);
+UiSceneManager.wSy = void 0;
+UiSceneManager.CurUiSceneId = "";
 UiSceneManager.CurUiScenePathSet = new Set;
 UiSceneManager.GlobalGiMainScene = "";
 UiSceneManager.LoadSuccessFunction = void 0;
+UiSceneManager.SwitchUiSceneFunction = void 0;
 UiSceneManager.fWi = () =>
 {
     UiSceneManager.nUv()

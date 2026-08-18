@@ -231,17 +231,37 @@ this.FSr]), t.duid) : ""
     }
     GetPrivacyAgreeState()
     {
-        var t, e;
-        return !!this.V3a || !!(e = LauncherStorageLib_1.LauncherStorageLib.GetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.UserProtocolAgreeState)) && (t = this.qsl(), !!(e = e.get(this.GetUserId()))) && ((e = e.get(t)) && ue_1.KuroStaticPS5Library.AddCacheMapElement(CACHEAGREEKEY, AGREEVALUE), e)
+        if (this.V3a) return !0;
+        var t = LauncherStorageLib_1.LauncherStorageLib.GetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.UserProtocolAgreeState);
+        e = this.oMy(t);
+        if (!e) return !1;
+        e !== t && LauncherStorageLib_1.LauncherStorageLib.SetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.UserProtocolAgreeState, e);
+        var t = this.qsl();
+        e = e.get(this.GetUserId());
+        return !!e && ((e = e.get(t)) && ue_1.KuroStaticPS5Library.AddCacheMapElement(CACHEAGREEKEY, AGREEVALUE), e)
     }
     SavePrivacyAgreeState(t)
     {
-        var e = new PlatformSdkReportData_1.PlatformReportAgreementClick;
-        this.ReportToThirdParty(e);
-        let r = LauncherStorageLib_1.LauncherStorageLib.GetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.UserProtocolAgreeState);
-        r = r || new Map;
-        e = this.qsl();
-        r.get(this.GetUserId()) || r.set(this.GetUserId(), new Map), r.get(this.GetUserId()).set(e, t), LauncherStorageLib_1.LauncherStorageLib.SetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.UserProtocolAgreeState, r), ue_1.KuroStaticPS5Library.AddCacheMapElement(CACHEAGREEKEY, AGREEVALUE)
+        var e;
+        r = new PlatformSdkReportData_1.PlatformReportAgreementClick;
+        r = (this.ReportToThirdParty(r), LauncherStorageLib_1.LauncherStorageLib.GetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.UserProtocolAgreeState));
+        r = void 0 === r ? new Map : this.oMy(r);
+        r ? (e = this.qsl(), r.get(this.GetUserId()) || r.set(this.GetUserId(), new Map), r.get(this.GetUserId()).set(e, t), LauncherStorageLib_1.LauncherStorageLib.SetGlobal(LauncherStorageLib_1.ELauncherStorageGlobalKey.UserProtocolAgreeState, r), ue_1.KuroStaticPS5Library.AddCacheMapElement(CACHEAGREEKEY, AGREEVALUE)) : LauncherLog_1.LauncherLog.Error("用户协议同意状态数据格式无法识别，跳过保存")
+    }
+    oMy(e)
+    {
+        if (e instanceof Map)
+        {
+            let t = e;
+            for (var [r, a] of e)
+                if (!(a instanceof Map))
+                {
+                    if ("object" != typeof a || null === a || Array.isArray(a)) return;
+                    a = Object.entries(a);
+                    if (a.some(([, t]) => "boolean" != typeof t)) return;
+                    (t = t === e ? new Map(e) : t).set(r, new Map(a))
+                } return t
+        }
     }
     async GetSdkOnlineId(t)
     {

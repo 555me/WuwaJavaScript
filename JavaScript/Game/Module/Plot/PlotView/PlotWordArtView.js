@@ -10,8 +10,11 @@ CommonDefine_1 = require("../../../../Core/Define/CommonDefine");
 TimerSystem_1 = require("../../../../Core/Timer/TimerSystem");
 ModelManager_1 = require("../../../Manager/ModelManager");
 UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
+UiLayer_1 = require("../../../Ui/UiLayer");
 UiManager_1 = require("../../../Ui/UiManager");
 WORD_ART_SUB_VISIBLE_REASON = 2;
+MAX_WIDTH = 2560;
+MAX_HEIGHT = 1440;
 class PlotWordArtView extends UiViewBase_1.UiViewBase
 {
     constructor()
@@ -29,9 +32,10 @@ class PlotWordArtView extends UiViewBase_1.UiViewBase
     {
         const e = this.OpenParam;
         var i = e.Config;
-        t = i.Position?.X ?? 0;
-        o = i.Position?.Y ?? 0;
-        if (this.GetItem(0)?.SetLGUISpaceAbsolutePosition(new UE.Vector(t, o, 0)); this.TrySetTextureByPath(i.Texture; this.GetTexture(1)), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(16, [12, 28, 9, 37, 36, 10, 24], WORD_ART_SUB_VISIBLE_REASON); this.fzv = !0, i.SubtitleText)
+        r = UiLayer_1.UiLayer.UiRootItem;
+        t = (i.Position?.X ?? 0) / MAX_WIDTH * r.GetWidth();
+        r = (i.Position?.Y ?? 0) / MAX_HEIGHT * r.GetHeight();
+        if (this.GetItem(0)?.SetLGUISpaceAbsolutePosition(new UE.Vector(t, r, 0)); this.TrySetTextureByPath(i.Texture; this.GetTexture(1)), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.HideBattleView(16, [12, 28, 9, 37, 36, 10, 24], WORD_ART_SUB_VISIBLE_REASON); this.fzv = !0, i.SubtitleText)
         {
             const e = {
                 TidSubtitleText: i.SubtitleText

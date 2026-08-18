@@ -224,9 +224,9 @@ class PlotSubtitleView extends UiTickViewBase_1.UiTickViewBase
             }))
         };
         this.Xa0 = new Map;
-        this.Xkm = (t; i = !0; e = "Default") =>
+        this.Xkm = (t; i = !0; e = "Default", s) =>
         {
-            t ? this.Xa0.delete(e) : this.Xa0.set(e, i);
+            s && (t ? this.deo?.UnlockSkipButton(s) : this.deo?.LockSkipButton(s)), t ? this.Xa0.delete(e) : this.Xa0.set(e, i);
             this.Ya0()
         };
         this.owt = t =>
@@ -672,6 +672,7 @@ this.DZ_]]
         this.Oeo();
         this.ResetSubtitle();
         this.Xa0.clear();
+        this.deo?.ClearSkipLock();
         this.ely()
     }
     Oeo()

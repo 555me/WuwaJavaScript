@@ -71,7 +71,7 @@ class PayGiftController extends UiControllerBase_1.UiControllerBase
     }
     static mFa(n)
     {
-        ModelManager_1.ModelManager.PayGiftModel.GetPayGiftDataById(n)?.NeedConsoleRulePrompt && Info_1.Info.IsHomeConsolePlatform() && (ModelManager_1.ModelManager.PayShopModel.ConsoleExtraPerformancePayGiftId = n);
+        ModelManager_1.ModelManager.PayGiftModel.GetPayGiftDataById(n)?.NeedConsoleRulePrompt && Info_1.Info.IsHomeConsolePlatform() ? ModelManager_1.ModelManager.PayShopModel.ConsoleExtraPerformancePayGiftId = n : ModelManager_1.ModelManager.PayShopModel.ConsoleExtraPerformancePayGiftId = 0;
         var e = Protocol_1.Aki.Protocol.zhs.create();
         e.s5n = n;
         e.K7n = ModelManager_1.ModelManager.PayGiftModel.Version, Net_1.Net.Call(24849, e; e =>

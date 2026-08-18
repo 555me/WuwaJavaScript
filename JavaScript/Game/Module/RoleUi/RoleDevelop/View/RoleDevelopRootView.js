@@ -122,15 +122,15 @@ class RoleDevelopRootView extends UiViewBase_1.UiViewBase
             this.m0o = s;
             const o = new Map;
             for (let e = 0; e < s.length; e++) o.set(s[e].GetRoleId(), e);
-            const r = ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId;
+            const h = ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId;
             this.l5p.sort((e, t) =>
             {
                 e = e.GetId();
                 t = t.GetId();
-                if (0 < r)
+                if (0 < h)
                 {
-                    if (e === r) return -1;
-                    if (t === r) return 1
+                    if (e === h) return -1;
+                    if (t === h) return 1
                 }
                 return (o.get(e) ?? Number.MAX_SAFE_INTEGER) - (o.get(t) ?? Number.MAX_SAFE_INTEGER)
             });
@@ -309,7 +309,7 @@ this.R5p]]
     {
         var e, t;
         i = this.GetText(9);
-        !this.o5p || 0 === (t = this.o5p.GetDevelopRoleData().GetKeyProperty()) ? i.SetUIActive(!1) : (e = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProjectConfig(this.o5p.GetId()); t = ConfigManager_1.ConfigManager.RoleDevConfig.GetPropertyIndexConfigByIndex(t); i.SetUIActive(!0); e = 1 === e.PropertyValue[0] ? e.PropertyValue[1].toString() : (e.PropertyValue[1] / 100).toFixed(1) + "%"; t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Name) + " " + e; t = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("RoleProject_TargetProperty"), t); i.SetText(t))
+        !this.o5p || RoleDevelopUtil_1.RoleDevelopUtil.IsAnyProspectRole(this.o5p.GetId()) || 0 === (t = this.o5p.GetDevelopRoleData().GetKeyProperty()) ? i.SetUIActive(!1) : (e = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProjectConfig(this.o5p.GetId()); t = ConfigManager_1.ConfigManager.RoleDevConfig.GetPropertyIndexConfigByIndex(t); i.SetUIActive(!0); e = 1 === e.PropertyValue[0] ? e.PropertyValue[1].toString() : (e.PropertyValue[1] / 100).toFixed(1) + "%"; t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Name) + " " + e; t = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("RoleProject_TargetProperty"), t); i.SetText(t))
     }
     qVp(e = !1)
     {
@@ -317,9 +317,9 @@ this.R5p]]
         {
             for (var [t, i] of this.u5p) i.SetUIActive(t === this.a5p);
             for (var [s, o] of this.c5p) o.SetUIActive(s === this.a5p);
-            for (const h of this._5p.values()) h.RefreshView(this.o5p, e);
-            var r = 3 === this.a5p && RoleDevelopUtil_1.RoleDevelopUtil.IsAnyProspectRole(this.o5p.GetId());
-            this.GetItem(21).SetUIActive(r)
+            for (const r of this._5p.values()) r.RefreshView(this.o5p, e);
+            var h = 3 === this.a5p && RoleDevelopUtil_1.RoleDevelopUtil.IsAnyProspectRole(this.o5p.GetId());
+            this.GetItem(21).SetUIActive(h)
         }
     }
     eVd()

@@ -116,16 +116,16 @@ class FastReturnUtil
                 let r = void 0;
                 e ? ((r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(281)).FunctionMap.set(1, () =>
                 {
-                    ModelManager_1.ModelManager.InstanceDungeonModel.InstanceContinue = !1, FastReturnUtil.YRe(n, a, o, i), t?.()
+                    FastReturnUtil.YRe(n, a, o, i, !1), t?.()
                 }), r.FunctionMap.set(2, () =>
                 {
-                    ModelManager_1.ModelManager.InstanceDungeonModel.InstanceContinue = !0, FastReturnUtil.YRe(n, a, o, i), t?.()
+                    FastReturnUtil.YRe(n, a, o, i, !0), t?.()
                 })) : ((r = new ConfirmBoxDefine_1.ConfirmBoxDataNew(544)).FunctionMap.set(1, () =>
                 {
                     t?.()
                 }), r.FunctionMap.set(2, () =>
                 {
-                    FastReturnUtil.YRe(n, a, o, i), t?.()
+                    FastReturnUtil.YRe(n, a, o, i, !1), t?.()
                 })), r.FunctionMap.set(0, () =>
                 {
                     t?.()
@@ -135,15 +135,11 @@ class FastReturnUtil
         }
         else Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 75, "快速返回：副本Id解析失败", ["TreeIncId", e.TreeIncId], ["TreeConfigId", e.TreeConfigId]), t?.()
     }
-    static YRe(e, r, o, t)
+    static YRe(e, r, o, t, n)
     {
-        ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId = e;
-        ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceId = r;
-        ModelManager_1.ModelManager.EditBattleTeamModel.InstanceMultiEnter = !1;
-        var n = ModelManager_1.ModelManager.InstanceDungeonModel.InstanceContinue;
-        l = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e);
+        var l = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e);
         l = !!l && 0 !== l.FightFormationId && t;
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 75, "快速返回：进入副本", ["DungeonId", e], ["EntranceId", r], ["NeedReTeam", l], ["InstanceContinue", n]), l ? (ModelManager_1.ModelManager.EditBattleTeamModel.FastReturnDungeonContext = {
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 75, "快速返回：进入副本", ["DungeonId", e], ["EntranceId", r], ["NeedReTeam", l], ["InstanceContinue", n]), l ? (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId = e; ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceId = r; ModelManager_1.ModelManager.EditBattleTeamModel.InstanceMultiEnter = !1; ModelManager_1.ModelManager.EditBattleTeamModel.FastReturnDungeonContext = {
             TreeIncId: o.TreeIncId,
             NodeId: o.NodeId,
             IsContinue: n

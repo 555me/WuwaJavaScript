@@ -463,7 +463,7 @@ class WheelTowerData extends ActivityData_1.ActivityBaseData
     }
     ReadRedDot()
     {
-        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, 0; this.CycleId, 0, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id)
+        ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.Id, 0; this.CycleId, 0, 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotAdventurePeriodicityTabUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id)
     }
     ShouldShowSeasonRewardRedDot()
     {

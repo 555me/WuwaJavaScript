@@ -7,13 +7,13 @@ exports.CharacterRailSlideController = exports.RailSlideFollowerParams = void 0;
 const UE = require("ue");
 Log_1 = require("../../../../../Core/Common/Log");
 ControllerBase_1 = require("../../../../../Core/Framework/ControllerBase");
-EventDefine_1 = require("../../../../Common/Event/EventDefine");
-EventSystem_1 = require("../../../../Common/Event/EventSystem");
 ResourceSystem_1 = require("../../../../../Core/Resource/ResourceSystem");
 TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem");
 SplineCurve_1 = require("../../../../../Core/Utils/Curve/SplineCurve");
 Vector_1 = require("../../../../../Core/Utils/Math/Vector");
 MathUtils_1 = require("../../../../../Core/Utils/MathUtils");
+EventDefine_1 = require("../../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../../Common/Event/EventSystem");
 GlobalData_1 = require("../../../../GlobalData");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 MS_TO_SECOUND = .001;
@@ -47,7 +47,8 @@ class CharacterRailSlideController extends ControllerBase_1.ControllerBase
 {
     static SetEntityRail(e, t)
     {
-        CharacterRailSlideController.vey.set(e, t), CharacterRailSlideController.yey.set(t, e), CharacterRailSlideController.Sey(t)
+        var a = CharacterRailSlideController.vey.get(e);
+        void 0 !== a && a !== t && CharacterRailSlideController.yey.get(a) === e && CharacterRailSlideController.yey.delete(a), CharacterRailSlideController.vey.set(e, t), CharacterRailSlideController.yey.set(t, e), CharacterRailSlideController.Sey(t)
     }
     static RemoveEntityRail(e)
     {
@@ -58,21 +59,26 @@ class CharacterRailSlideController extends ControllerBase_1.ControllerBase
     {
         return CharacterRailSlideController.vey.get(e)
     }
-    static AddRailFollower(t, a, e, r)
+    static AddRailFollower(t, a, r, l)
     {
-        let l = CharacterRailSlideController.Mey.get(a);
-        l || (l = [], CharacterRailSlideController.Mey.set(a, l));
-        var i = this.Eey(e);
-        i && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] AddRailFollower", ["pbDataId", t], ["railId", a], ["daPath", r], ["followerDaPath", e]), (e = l.find(e => e.PbDataId === t && e.RailId === a)) ? e.Params = i : l.push(
+        var i = this.Eey(r);
+        if (i)
         {
-            PbDataId: t,
-            Params: i,
-            DaPath: r,
-            RailId: a
-        }), 0 !== CharacterRailSlideController.Iey(a)) && (i.DelayStartFollow > TimerSystem_1.MIN_TIME ? TimerSystem_1.FlowTimeTimerSystem.Delay(() =>
-        {
-            CharacterRailSlideController.Sey(a)
-        }, MathUtils_1.MathUtils.Clamp(i.DelayStartFollow, TimerSystem_1.MIN_TIME, TimerSystem_1.MAX_TIME)) : CharacterRailSlideController.Sey(a))
+            let e = CharacterRailSlideController.Mey.get(a);
+            e || (e = [], CharacterRailSlideController.Mey.set(a, e)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] AddRailFollower", ["pbDataId", t], ["railId", a], ["daPath", l], ["followerDaPath", r]);
+            r = e.find(e => e.PbDataId === t && e.RailId === a);
+            r = (r ? r.Params = i : e.push(
+            {
+                PbDataId: t,
+                Params: i,
+                DaPath: l,
+                RailId: a
+            }), CharacterRailSlideController.Iey(a));
+            0 !== r && (i.DelayStartFollow > TimerSystem_1.MIN_TIME ? TimerSystem_1.FlowTimeTimerSystem.Delay(() =>
+            {
+                CharacterRailSlideController.Sey(a)
+            }, MathUtils_1.MathUtils.Clamp(i.DelayStartFollow, TimerSystem_1.MIN_TIME, TimerSystem_1.MAX_TIME)) : CharacterRailSlideController.Sey(a))
+        }
     }
     static Iey(e)
     {

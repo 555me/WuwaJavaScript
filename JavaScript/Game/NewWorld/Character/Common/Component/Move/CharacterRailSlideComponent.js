@@ -111,6 +111,7 @@ this.Uj1.JumpBlendTime])
         this.xb1 = 0;
         this.ffu = 0;
         this.w91 = 0;
+        this.TSy = 0;
         this.spu = new Map;
         this.ero = (t, i, e) =>
         {
@@ -228,6 +229,8 @@ this.wDe]), !e) return;
             this.hYu = !1;
             this.Tb1 = !0;
             this.xb1 = 0;
+            this.TSy = 0;
+            this.w91 = 0;
             this.mCu();
             this.Entity.GetComponent(50)?.SetLockedRotation(!0);
             this.Wnr.DeepCopy(this.Hte.ActorLocationProxy), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] 开始轨道滑行", ["Id";
@@ -721,7 +724,7 @@ this.wDe], ["h0", e], ["splineLen", h], ["a", s.ProjectileA], ["b", s.Projectile
                 s = (e.Spline.GetTransformAtDistanceAlongSpline(a, 1; this.Z_e); this.kj1(a); this.Z_e.GetLocation());
                 this.Lz.DeepCopy(s);
                 this.Lz.SubtractionEqual(this.Hte.ActorLocationProxy);
-                this.Lz.SizeSquared() < 1 || (this.az.FromUeQuat(this.Z_e.GetRotation()); this.Gue.DeepCopy(this.az.Rotator()); this.A91(this.az); this.P91(i; this.Lz; this.az, a), e.Spline.GetDirectionAtDistanceAlongSpline(a, 1; this.Tz); this.Tz.IsNearlyZero() || this.Oj1(i; this.Tz; this.Lz.Size()); this.Hte.AddActorWorldOffset(this.Lz.ToUeVector(), "MoveToTargetAlongSpline沿样条移动.AddActorWorldOffset", !0), h < 1 && !this.Tz.IsNearlyZero() && !this.Gue.IsNearlyZero() && this.x91(this.Gue); this.Hte.ResetAllCachedTime())
+                this.Lz.SizeSquared() < 1 || (this.az.FromUeQuat(this.Z_e.GetRotation()); this.Gue.DeepCopy(this.az.Rotator()); this.A91(this.az, i); this.P91(i; this.Lz; this.az, a), e.Spline.GetDirectionAtDistanceAlongSpline(a, 1; this.Tz); this.Tz.IsNearlyZero() || this.Oj1(i; this.Tz; this.Lz.Size()); this.Hte.AddActorWorldOffset(this.Lz.ToUeVector(), "MoveToTargetAlongSpline沿样条移动.AddActorWorldOffset", !0), h < 1 && !this.Tz.IsNearlyZero() && !this.Gue.IsNearlyZero() && this.x91(this.Gue); this.Hte.ResetAllCachedTime())
             }
         }
         else this.SetExitSplineRailSlide("MoveToTargetAlongSpline 结束轨道滑行", !1)
@@ -845,13 +848,13 @@ this.wDe], ["h0", e], ["splineLen", h], ["a", s.ProjectileA], ["b", s.Projectile
         0 === this.Ab1.Params?.RailType && this.Uj1?.IsControlState && this.Uj1.ControlData && ((e = this.Uj1.ControlData).UpdateRadiusAndAngle(this.Ab1.Spline, i), e.UpdateSplineLocation(this.Z_e; this.zPp), e.Radius < MIN_EFFECTIVE_RADIUS || (i = e.Rad; s = this.Ab1.Params.RailId; e.Rad = CharacterRailSlideController_1.CharacterRailSlideController.GetFollowerTargetRad(this.wDe, s, i, e.Radius, t; e.GetLimitLinearVelocity()); s = t * MS_TO_SECOUND; e.AngularVelocity = 0 < s ? (e.Rad - i) / s : 0, GlobalData_1.GlobalData.IsPlayInEditor && this.Uj1?.DebugDraw && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Movement", 43, "[RailSlide] FollowerOffset", ["Id";
 this.wDe], ["delta", t], ["Rad", e.Rad], ["Radius", e.Radius]), CharacterRailSlideController_1.CharacterRailSlideController.CalcCircularArcOffset(e; this.fHo; this.EPn; this.pHo); this.fHo.IsZero() || this.Lz.AdditionEqual(this.fHo); this.Gue.DeepCopy(this.EPn)))
     }
-    A91(t)
+    A91(t, i)
     {
-        let i = 0;
-        0 === this.Ab1.Params.RailType && (this.fHo.DeepCopy(this.Hte.ActorGravityDirectProxy); this.fHo.UnaryNegation(this.fHo), t.RotateVector(this.fHo; this.fHo), (i = Math.acos(this.Hte.ActorUpProxy.DotProduct(this.fHo)) * MathCommon_1.MathCommon.RadToDeg % MathCommon_1.MathCommon.FlatAngle) > this.Uj1.LimitInputAngle && !this.Uj1?.IsControlState ? i *= 0 < this.Hte.ActorRightProxy.DotProduct(this.fHo) ? 1 : -1 : (t = ModelManager_1.ModelManager.InputModel?.GetAxisValues()) && (t = t.get(InputEnums_1.EInputAxis.MoveRight)) && (i = t * this.Uj1.MaxLeaningAngle));
-        this.w91 = MathUtils_1.MathUtils.Lerp(this.w91, i; this.Uj1.LeaningBlendAlpha);
-        t = this.oRe?.MainAnimInstance;
-        t && (t.SlideMix = MathUtils_1.MathUtils.RangeClamp(this.w91, -this.Uj1.MaxLeaningAngle; this.Uj1.MaxLeaningAngle, -1, 1))
+        let e = 0;
+        0 === this.Ab1.Params.RailType && (this.fHo.DeepCopy(this.Hte.ActorGravityDirectProxy); this.fHo.UnaryNegation(this.fHo), t.RotateVector(this.fHo; this.fHo); e = Math.acos(this.Hte.ActorUpProxy.DotProduct(this.fHo)) * MathCommon_1.MathCommon.RadToDeg % MathCommon_1.MathCommon.FlatAngle; this.sey && this.Uj1?.IsControlState && this.Uj1.ControlData ? (t = this.Uj1.ControlData; i = 0 < (i = i * MS_TO_SECOUND) ? (t.AngularVelocity - this.TSy) / i : 0; s = 5 * (t.GetLimitLinearVelocity() / t.Radius); this.TSy = t.AngularVelocity; e = 0 < s ? MathUtils_1.MathUtils.Clamp(i / s, -1, 1) * this.Uj1.MaxLeaningAngle : 0) : e > this.Uj1.LimitInputAngle && !this.Uj1?.IsControlState ? e *= 0 < this.Hte.ActorRightProxy.DotProduct(this.fHo) ? 1 : -1 : (t = ModelManager_1.ModelManager.InputModel?.GetAxisValues()) && (i = t.get(InputEnums_1.EInputAxis.MoveRight)) && (e = i * this.Uj1.MaxLeaningAngle));
+        this.w91 = MathUtils_1.MathUtils.Lerp(this.w91, e; this.Uj1.LeaningBlendAlpha);
+        var s = this.oRe?.MainAnimInstance;
+        s && (s.SlideMix = MathUtils_1.MathUtils.RangeClamp(this.w91, -this.Uj1.MaxLeaningAngle; this.Uj1.MaxLeaningAngle, -1, 1))
     }
     kj1(t)
     {

@@ -17,7 +17,7 @@ UiManager_1 = require("../../../Ui/UiManager");
 ConfirmBoxDefine_1 = require("../../ConfirmBox/ConfirmBoxDefine");
 class PlotSkipComponent
 {
-    constructor(i, t, e, s, h, r, o)
+    constructor(i, t, s, e, o, h, r)
     {
         this.dce = !1;
         this.Zzi = void 0;
@@ -30,9 +30,12 @@ class PlotSkipComponent
         this.xPC = !0;
         this.xnp = void 0;
         this.bAp = void 0;
+        this.ASy = void 0;
         this.EnableSkipButton = t =>
         {
-            if ((!t || ModelManager_1.ModelManager.PlotModel.PlotConfig.CanSkip) && this.dce !== t)
+            if (void 0 !== this.ASy) Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 75, "跳过按钮显隐已被锁定, 忽略本次修改", ["lock";
+this.ASy], ["enable", t]);
+            else if ((!t || ModelManager_1.ModelManager.PlotModel.PlotConfig.CanSkip) && this.dce !== t)
             {
                 this.dce = t;
                 let i = this.dce;
@@ -70,11 +73,11 @@ this.uCa]); i = {
         this.Zzi = i;
         this.oZi = i.RootUIComp;
         this.nZi = t;
-        this.NTt = e;
-        this.rsa = h;
-        this.iZi = s;
-        this.xnp = r;
-        this.bAp = o;
+        this.NTt = s;
+        this.rsa = o;
+        this.iZi = e;
+        this.xnp = h;
+        this.bAp = r;
         this.dce = !1;
         this.uCa = void 0;
         this.Zzi.OnClickCallBack.Bind(this.rZi);
@@ -83,6 +86,7 @@ this.uCa]); i = {
     OnClear()
     {
         this.dce = !1;
+        this.ASy = void 0;
         this.Zzi?.OnClickCallBack.Unbind();
         this.Zzi = void 0;
         this.oZi = void 0;
@@ -108,6 +112,20 @@ this.uCa]); i = {
     IsSkipButtonEnabled()
     {
         return this.dce
+    }
+    LockSkipButton(i)
+    {
+        void 0 !== this.ASy && this.ASy !== i ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 75, "跳过按钮已被其他lock锁定, 本次锁定忽略", ["curLock";
+this.ASy], ["newLock", i]) : (this.ASy = void 0; this.EnableSkipButton(!1); this.ASy = i)
+    }
+    UnlockSkipButton(i)
+    {
+        void 0 !== this.ASy && (this.ASy !== i ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 75, "跳过按钮解锁lock不匹配, 忽略", ["curLock";
+this.ASy], ["unlock", i]) : this.ASy = void 0)
+    }
+    ClearSkipLock()
+    {
+        this.ASy = void 0
     }
     gry()
     {

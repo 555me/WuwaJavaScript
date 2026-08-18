@@ -45,7 +45,7 @@ class MailScrollItemNew extends UiPanelBase_1.UiPanelBase
         this.SelectTrigger ? (this.OnSelected(!0); this.SelectTrigger = !1) : t === this.AIi?.() ? this.OnSelected(!1) : this.OnDeselected(!1);
         this.GetText(2).SetText(i.Title);
         this.GetText(4).SetText(i.Sender);
-        var t = TimeUtil_1.TimeUtil.CalculateDayGapBetweenNow(i.Time, i.Time > TimeUtil_1.TimeUtil.GetServerTime());
+        var t = TimeUtil_1.TimeUtil.CalculateMailDayGapByServerTime(i.Time);
         s = (t > DAY_GAP ? (s = TimeUtil_1.TimeUtil.GetDataFromTimeStamp(i.Time); this.GetText(5).SetText(`${s.Year}/${s.Month}/` + s.Day)) : 1 <= t ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "Text_FriendOfflineSomeDay_Text", t) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "Text_Today_Text"); this.GetItem(6).SetUIActive(!i.GetWasScanned()); this.GetItem(3).SetUIActive(2 === i.GetMailLevel()), i.IsFavorite);
         this.GetSprite(8).SetUIActive(s);
         this.r$v?.SetSelfInteractive(s);

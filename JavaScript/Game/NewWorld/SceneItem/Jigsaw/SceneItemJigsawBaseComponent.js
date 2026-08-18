@@ -270,7 +270,7 @@ let SceneItemJigsawBaseComponent = SceneItemJigsawBaseComponent_1 = class SceneI
         o = e?.Config.Config.Type ?? IComponent_1.EItemFoundation.BuildingBlock;
         t = t.Entity.GetComponent(171);
         t && (t.ActivatedOutlet = e; s.RelationId = this.EIe.GetPbDataId());
-        this.PutDownItem(i, h, o)
+        this.PutDownItem(i, h, o), t?.TryEnterMatchOutletState()
     }
     wcn()
     {

@@ -209,7 +209,7 @@ this.ViewName]), 0)
     }
     Rbo()
     {
-        if (!1 !== this.ubo?.PanelConfig?.IsInActive)
+        if (!1 !== this.ubo?.PanelConfig?.IsInActive || this.GSy())
         {
             var i = this.ubo;
             if (i?.IsValid() && i.GetScrollOrLayoutActor() && i.IsInScrollOrLayoutAnimation())
@@ -221,6 +221,13 @@ this.ViewName]), 0)
             i = this.cXn();
             i ? (this.State = "HasNavigation", UiNavigationNewController_1.UiNavigationNewController.SwitchNavigationFocus(i)) : (this.State = "None"; this.ubo = void 0)
         }
+    }
+    GSy()
+    {
+        var i = this.ubo?.PanelConfig;
+        for (const t of this.hbo.values())
+            if (t !== i && t !== this.MainPanel && t.IsInActive) return !0;
+        return !1
     }
     cXn()
     {
