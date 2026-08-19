@@ -185,7 +185,7 @@ this.LAr?.Num()]), !e || this.IAr <= 0 || this.TAr <= 0 || !this.LAr || (UE.Kuro
         };
         this.rKi = () =>
         {
-            PhotographController_1.PhotographController.UpdateMissionOptionToFinished(!1);
+            PhotographController_1.PhotographController.ResetShotStateForRetake(), PhotographController_1.PhotographController.UpdateMissionOptionToFinished(!1);
             this.CloseMe()
         };
         this.nKi = e =>

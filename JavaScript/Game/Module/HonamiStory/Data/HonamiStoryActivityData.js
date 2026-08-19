@@ -56,8 +56,8 @@ class HonamiStoryActivityData extends ActivityData_1.ActivityBaseData
             if (2 !== a.State) return !1;
         for (const r of this.GetHonamiStoryMascotAreaDataList())
             if (2 !== r.CollectMascotState) return !1;
-        for (const o of this.u5d.values())
-            if (2 !== o.State) return !1;
+        for (const e of this.u5d.values())
+            if (2 !== e.State) return !1;
         return !0
     }
     GetExDataRedPointShowState()
@@ -66,18 +66,16 @@ class HonamiStoryActivityData extends ActivityData_1.ActivityBaseData
     }
     CheckAllFunctionRedDot()
     {
-        if (this.IsUnLock())
+        if (!this.IsUnLock()) return !1;
+        let t = this.IsLimitTaskHasRedDot() || this.IsPermanentTaskHasRedDot();
+        if (t) return t;
+        if (ModelManager_1.ModelManager.FunctionModel?.IsOpen(10116) && (t = this.CanMascotCollectGetReward() || this.CanAreaCollectGetReward())) return t;
+        if (ModelManager_1.ModelManager.FunctionModel?.IsOpen(10123))
         {
-            let t = this.IsLimitTaskHasRedDot() || this.IsPermanentTaskHasRedDot();
-            if (t) return t;
-            if (ModelManager_1.ModelManager.FunctionModel?.IsOpen(10116) && (t = this.CanMascotCollectGetReward() || this.CanAreaCollectGetReward())) return t;
-            if (ModelManager_1.ModelManager.FunctionModel?.IsOpen(10123))
-            {
-                var a = 0 < (LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.HonamiStoryWeaponUnlockSet) ?? new Set).size;
-                if (t = a) return t
-            }
+            var a = 0 < (LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.HonamiStoryWeaponUnlockSet) ?? new Set).size;
+            if (t = a) return t
         }
-        return !1
+        return !(!ModelManager_1.ModelManager.FunctionModel?.IsOpen(10118) || !(t = this.IsItemCollectionHasRedDot())) && t
     }
     uQd()
     {
@@ -127,9 +125,9 @@ class HonamiStoryActivityData extends ActivityData_1.ActivityBaseData
         var t = this.GetHonamiStoryAreaDataList();
         a = t.length;
         let r = 0;
-        for (const o of t)
+        for (const e of t)
         {
-            if (2 !== o.GetAreaState) break;
+            if (2 !== e.GetAreaState) break;
             r += 1
         }
         return 0 < a && r === a
@@ -223,11 +221,11 @@ class HonamiStoryActivityData extends ActivityData_1.ActivityBaseData
     }
     GetPermanentTaskIdsByState(r)
     {
-        const o = [];
+        const e = [];
         return this.LEu.forEach((t, a) =>
         {
-            t.Status === r && o.push(a)
-        }), o
+            t.Status === r && e.push(a)
+        }), e
     }
     GetPermanentTaskTotalNum()
     {

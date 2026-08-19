@@ -381,7 +381,7 @@ t.GetComponent(0)?.GetPbDataId()]), -1)
                     Duration: void 0,
                     OptionLockTypeList: e.OptionLockTypeList ? JSON.parse(e.OptionLockTypeList) : void 0
                 };
-                e.Condition && "" !== e.Condition && (i.Condition = JSON.parse(e.Condition)), e.Duration && "" !== e.Duration && (i.Duration = JSON.parse(e.Duration));
+                e.Condition && "" !== e.Condition && (i.Condition = JSON.parse(e.Condition)), e.Duration && "" !== e.Duration && (i.Duration = JSON.parse(e.Duration)), e.LongPressInteractConfig && "" !== e.LongPressInteractConfig && (i.LongPressInteractConfig = JSON.parse(e.LongPressInteractConfig));
                 this.E_i.set(t, i)
             }
         }

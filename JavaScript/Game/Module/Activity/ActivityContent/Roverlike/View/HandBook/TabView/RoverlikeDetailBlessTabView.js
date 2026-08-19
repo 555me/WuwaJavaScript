@@ -42,7 +42,7 @@ class RoverlikeDetailBlessTabView extends UiTabViewBase_1.UiTabViewBase
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIMultiTemplateScrollViewComponent], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UISprite], [9, UE.UIText], [10, UE.UIItem]]
+        this.ComponentRegisterInfos = [[0, UE.UIMultiTemplateScrollViewComponent], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UITexture], [9, UE.UIText], [10, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
@@ -144,8 +144,8 @@ class RoverlikeDetailBlessTabView extends UiTabViewBase_1.UiTabViewBase
         this.GetItem(7)?.SetUIActive(!0);
         var t = ActivityControllerHolder_1.ActivityControllerHolder.RoverlikeActivityController?.GetCurrentActivityData()?.GetParamConfig();
         i = t?.SlotEmptyIcon.get(e);
-        r = this.GetSprite(8);
-        i = (r && (i ? (r.SetUIActive(!0); this.SetSpriteByPath(i, r, !1)) : r.SetUIActive(!1)), t?.SlotName.get(e));
+        r = this.GetTexture(8);
+        i = (r && (i ? this.SetTextureShowUntilLoaded(i, r) : r.SetUIActive(!1)), t?.SlotName.get(e));
         r = this.GetText(9);
         r && i && LguiUtil_1.LguiUtil.SetLocalTextNew(r, i)
     }

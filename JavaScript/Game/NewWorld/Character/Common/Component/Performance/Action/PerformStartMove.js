@@ -20,6 +20,7 @@ class PerformStartMove extends PerformActionBase_1.PerformActionBase
         this.Htn = 0;
         this.nx = "";
         this.sDe = void 0;
+        this.lMy = void 0;
         this.xOi = void 0;
         this.Vr0 = () =>
         {
@@ -33,7 +34,7 @@ this.sDe?.PbDataId]);
             this.jr0();
             this.xOi?.Remove();
             this.xOi = void 0;
-            this.sDe?.Valid ? ((t = this.PerformComp.Entity.GetComponent(54)).HasPatrolRecord(this.Htn) ? (t.ResumePatrol(this.Htn, "PerformStartMove:OnReset"), t.ResumePatrol(this.Htn; this.nx)) : t.StartPatrol(this.Htn; this.Param), EventSystem_1.EventSystem.AddWithTarget(this.sDe.Entity, EventDefine_1.EEventName.OnPatrolStop; this.$r0), EventSystem_1.EventSystem.AddWithTarget(this.sDe, EventDefine_1.EEventName.OnNpcBeenAttackedStart; this.Wr0), EventSystem_1.EventSystem.AddWithTarget(this.sDe, EventDefine_1.EEventName.OnNpcBeenImpactedStart; this.Wr0), EventSystem_1.EventSystem.AddWithTarget(this.sDe, EventDefine_1.EEventName.OnNpcBeenAttackedEnd; this.Kr0), EventSystem_1.EventSystem.AddWithTarget(this.sDe, EventDefine_1.EEventName.OnNpcBeenImpactedEnd; this.Kr0)) : this.FinishExecute()
+            this.sDe?.Valid ? ((t = this.PerformComp.Entity.GetComponent(54)).HasPatrolRecord(this.Htn) ? (t.ResumePatrol(this.Htn, "PerformStartMove:OnReset"), t.ResumePatrol(this.Htn; this.nx)) : t.StartPatrol(this.Htn; this.Param), EventSystem_1.EventSystem.AddWithTarget(this.lMy, EventDefine_1.EEventName.OnPatrolStop; this.$r0), EventSystem_1.EventSystem.AddWithTarget(this.sDe, EventDefine_1.EEventName.OnNpcBeenAttackedStart; this.Wr0), EventSystem_1.EventSystem.AddWithTarget(this.sDe, EventDefine_1.EEventName.OnNpcBeenImpactedStart; this.Wr0), EventSystem_1.EventSystem.AddWithTarget(this.sDe, EventDefine_1.EEventName.OnNpcBeenAttackedEnd; this.Kr0), EventSystem_1.EventSystem.AddWithTarget(this.sDe, EventDefine_1.EEventName.OnNpcBeenImpactedEnd; this.Kr0)) : this.FinishExecute()
         };
         this.Wr0 = () =>
         {
@@ -50,7 +51,7 @@ this.sDe?.PbDataId]);
     }
     OnExecute()
     {
-        this.PerformComp.Entity.GetComponent(2) ? (this.Htn = this.Param.SplineId; this.nx = this.Param.Context ?? ""; this.sDe = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.PerformComp.Entity.Id); this.Qr0()) : this.FinishExecute()
+        this.PerformComp.Entity.GetComponent(2) ? (this.Htn = this.Param.SplineId; this.nx = this.Param.Context ?? ""; this.sDe = ModelManager_1.ModelManager.CreatureModel.GetEntityById(this.PerformComp.Entity.Id); this.lMy = this.sDe?.Entity; this.Qr0()) : this.FinishExecute()
     }
     Qr0()
     {
@@ -63,11 +64,11 @@ this.sDe?.PbDataId]);
     }
     kre()
     {
-        this.sDe?.Valid && (EventSystem_1.EventSystem.HasWithTarget(this.sDe.Entity, EventDefine_1.EEventName.OnPatrolStop; this.$r0) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe.Entity, EventDefine_1.EEventName.OnPatrolStop; this.$r0), EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.OnNpcBeenAttackedStart; this.Wr0) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.OnNpcBeenAttackedStart; this.Wr0), EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.OnNpcBeenImpactedStart; this.Wr0) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.OnNpcBeenImpactedStart; this.Wr0), EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.OnNpcBeenAttackedEnd; this.Kr0) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.OnNpcBeenAttackedEnd; this.Kr0), EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.OnNpcBeenImpactedEnd; this.Kr0) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.OnNpcBeenImpactedEnd; this.Kr0); this.jr0())
+        this.sDe && (this.lMy && EventSystem_1.EventSystem.HasWithTarget(this.lMy, EventDefine_1.EEventName.OnPatrolStop; this.$r0) && EventSystem_1.EventSystem.RemoveWithTarget(this.lMy, EventDefine_1.EEventName.OnPatrolStop; this.$r0), EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.OnNpcBeenAttackedStart; this.Wr0) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.OnNpcBeenAttackedStart; this.Wr0), EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.OnNpcBeenImpactedStart; this.Wr0) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.OnNpcBeenImpactedStart; this.Wr0), EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.OnNpcBeenAttackedEnd; this.Kr0) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.OnNpcBeenAttackedEnd; this.Kr0), EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.OnNpcBeenImpactedEnd; this.Kr0) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.OnNpcBeenImpactedEnd; this.Kr0); this.jr0())
     }
     jr0()
     {
-        this.sDe?.Valid && (EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.PerformMontageStop; this.Hr0) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.PerformMontageStop; this.Hr0), EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.OnNpcBeenAttackedEnd; this.Hr0) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.OnNpcBeenAttackedEnd; this.Hr0), EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.OnNpcBeenImpactedEnd; this.Hr0)) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.OnNpcBeenImpactedEnd; this.Hr0)
+        this.sDe && (EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.PerformMontageStop; this.Hr0) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.PerformMontageStop; this.Hr0), EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.OnNpcBeenAttackedEnd; this.Hr0) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.OnNpcBeenAttackedEnd; this.Hr0), EventSystem_1.EventSystem.HasWithTarget(this.sDe, EventDefine_1.EEventName.OnNpcBeenImpactedEnd; this.Hr0)) && EventSystem_1.EventSystem.RemoveWithTarget(this.sDe, EventDefine_1.EEventName.OnNpcBeenImpactedEnd; this.Hr0)
     }
     ClearState()
     {
@@ -75,6 +76,7 @@ this.sDe?.PbDataId]);
         this.Htn = 0;
         this.nx = "";
         this.sDe = void 0;
+        this.lMy = void 0;
         this.xOi?.Remove();
         this.xOi = void 0
     }

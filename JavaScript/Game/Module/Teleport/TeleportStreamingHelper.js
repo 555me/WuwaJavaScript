@@ -84,28 +84,31 @@ class TeleportStreamingHelper extends TeleportContextHolder_1.TeleportContextHol
         this.$ml = 0;
         const s = TimerSystem_1.GameplayTimerSystem.Forever(() =>
         {
-            var e = () =>
+            if (r.IsValid())
             {
-                this.Xml(r, ResourceSystem_1.CHECK_STREAMING_INTERVAL, a)
-            };
-            if (l)
-            {
-                if (!a)
+                var e = () =>
                 {
-                    const t = r.IsStreamingCompletedForLayers2(o, !1, ResourceSystem_1.STREAMING_SOURCE_RADIUS, !1, void 0, !1);
-                    if (!t) return void e();
-                    (a = i) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 61, "传送:检测场景物理体(开始)")
-                }
-                if (a)
+                    this.Xml(r, ResourceSystem_1.CHECK_STREAMING_INTERVAL, a)
+                };
+                if (l)
                 {
-                    const t = r.IsStreamingCompletedForLayers2(o, !1, ResourceSystem_1.STREAMING_SOURCE_RADIUS, !1, void 0, !0);
-                    if (!t) return void e();
-                    Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 61, "传送:检测场景物理体(完成)")
+                    if (!a)
+                    {
+                        const t = r.IsStreamingCompletedForLayers2(o, !1, ResourceSystem_1.STREAMING_SOURCE_RADIUS, !1, void 0, !1);
+                        if (!t) return void e();
+                        (a = i) && Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 61, "传送:检测场景物理体(开始)")
+                    }
+                    if (a)
+                    {
+                        const t = r.IsStreamingCompletedForLayers2(o, !1, ResourceSystem_1.STREAMING_SOURCE_RADIUS, !1, void 0, !0);
+                        if (!t) return void e();
+                        Log_1.Log.CheckInfo() && Log_1.Log.Info("Teleport", 61, "传送:检测场景物理体(完成)")
+                    }
+                    TimerSystem_1.GameplayTimerSystem.Remove(s);
+                    t.SetResult(!0)
                 }
-                TimerSystem_1.GameplayTimerSystem.Remove(s);
-                t.SetResult(!0)
+                else e()
             }
-            else e()
         }, ResourceSystem_1.CHECK_STREAMING_INTERVAL);
         return s
     }

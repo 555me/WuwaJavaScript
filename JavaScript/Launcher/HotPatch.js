@@ -240,7 +240,7 @@ class HotPatch
                                         HotPatchKuroSdk_1.HotPatchKuroSdk.ReportEvent(SdkReportData_1.HotPatchReportData.CreateData(5, new Map([["eventParams", "update_voice"]])));
                                         l = new HotPatchLogReport_1.HotPatchLog;
                                         g = (l.s_step_id = "launcher_hp_pre_complete", HotPatchLogReport_1.HotPatchLogReport.Report(l), HotFixManager_1.HotFixManager.LoginData ? HotPatchLogReport_1.HotPatchLoginReport.Report(HotPatchLogReport_1.HotPatchLoginReport.CreateHotPatchLog("update_finish", "success", "update_finish", HotFixManager_1.HotFixManager.LoginData.Uid)) : HotPatchLogReport_1.HotPatchLoginReport.Report(HotPatchLogReport_1.HotPatchLoginReport.CreateHotPatchLog("update_finish", "success")), await NearbyQuitGate_1.NearbyQuitGate.ParkIfPending(), s.PreComplete(), new HotPatchLogReport_1.HotPatchLog);
-                                        P = (g.s_step_id = "launcher_hp_wether_restart_app", HotPatchLogReport_1.HotPatchLogReport.Report(g); d = L.NeedReboot(), UE.KuroLauncherLibrary.IsStartupMountSuccess());
+                                        P = (g.s_step_id = "launcher_hp_wether_restart_app", HotPatchLogReport_1.HotPatchLogReport.Report(g); d = L.NeedReboot() || "function" == typeof UE.CSharpBlueprintFunctionLibrary.IsPak1RestartPending && UE.CSharpBlueprintFunctionLibrary.IsPak1RestartPending(), UE.KuroLauncherLibrary.IsStartupMountSuccess());
                                         if (d || t || !P)
                                         {
                                             u = new HotPatchLogReport_1.HotPatchLog;

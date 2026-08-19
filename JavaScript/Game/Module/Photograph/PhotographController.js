@@ -929,6 +929,11 @@ a.GetName()]), !1
     {
         this.NzC = !0
     }
+    static ResetShotStateForRetake()
+    {
+        this.NzC = !1;
+        this.IsLastChecked = !1
+    }
     static GetEntityFinishSituation(t)
     {
         if (this.Missions)
