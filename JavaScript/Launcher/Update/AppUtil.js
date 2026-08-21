@@ -27,7 +27,7 @@ class AppUtil
     static GetNetworkConnectionType()
     {
         var e = cpp_1.KuroApplication.IniPlatformName();
-        return "Android" !== e && "IOS" !== e ? (LauncherLog_1.LauncherLog.Info("当前非安卓或ios平台, 网络类型无法判断, 默认Ethernet", ["platform", e], ["networkType", NetworkDefine_1.ENetworkType.Ethernet]), NetworkDefine_1.ENetworkType.Ethernet) : UE.KuroLauncherLibrary.GetNetworkConnectionType()
+        return "Android" !== e && "IOS" !== e && "OpenHarmony" !== e ? (LauncherLog_1.LauncherLog.Info("当前非安卓、鸿蒙、ios平台, 网络类型无法判断, 默认Ethernet", ["platform", e], ["networkType", NetworkDefine_1.ENetworkType.Ethernet]), NetworkDefine_1.ENetworkType.Ethernet) : UE.KuroLauncherLibrary.GetNetworkConnectionType()
     }
     static IsPioneerApp()
     {

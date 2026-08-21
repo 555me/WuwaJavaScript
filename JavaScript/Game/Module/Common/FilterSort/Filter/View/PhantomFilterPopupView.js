@@ -331,6 +331,11 @@ this.I5t]]
         this.T1C();
         this.Ife = !0
     }
+    OnBeforeDestroy()
+    {
+        this.h8e?.Destroy();
+        this.h8e = void 0
+    }
     OnBeforeShow()
     {
         this.b1C()

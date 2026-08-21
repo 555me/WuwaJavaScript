@@ -43,7 +43,7 @@ class CommonDropDown extends UiPanelBase_1.UiPanelBase
         this.ije = () =>
         {
             var t = this.GetItem(1);
-            t.bIsUIActive ? (this.vLt(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDropDownListVisibleChanged, !1)) : (t.SetUIActive(!0); this.cLt = !0; this.MLt().finally(void 0); this.eYp?.(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDropDownListVisibleChanged, !0))
+            t.bIsUIActive ? (this.vLt(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDropDownListVisibleChanged, !1)) : (t.SetUIActive(!0); this.cLt = !0; this.MLt(); this.eYp?.(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDropDownListVisibleChanged, !0))
         };
         this.sGe = (t, i, s) =>
         {
@@ -82,7 +82,10 @@ class CommonDropDown extends UiPanelBase_1.UiPanelBase
         await this.CreateByActorAsync(this.SourceItem.GetOwner()).finally(() =>
         {
             this.SetActive(!0)
-        })
+        });
+        this.lLt = new DynamicMaskButton_1.DynamicMaskButton;
+        this.lLt.SetButtonFunction(this.vLt), await this.lLt.Init();
+        this.lLt.SetActive(!1)
     }
     OnRegisterComponent()
     {
@@ -116,9 +119,8 @@ this.ije]]
         this.eGe.RebuildLayoutByDataNew(t);
         this.SetSelectedIndex(s, e)
     }
-    async MLt()
+    MLt()
     {
-        this.lLt || (this.lLt = new DynamicMaskButton_1.DynamicMaskButton; this.lLt.SetButtonFunction(this.vLt), await this.lLt.Init());
         this.rPr = this.RootActor.RootComponent.D_K2_GetComponentToWorld();
         this.lLt.SetAttachChildItem(this.RootItem);
         this.lLt.SetActive(!0)

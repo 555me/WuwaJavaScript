@@ -239,7 +239,7 @@ this.nKi]]
         t = (t && t.IsValid() ? (this.GetTexture(37).SetUIActive(!0); this.GetTexture(37).SetTexture(t)) : this.GetTexture(37).SetUIActive(!1); this.p5_ = LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.PhotoAndShareShowPlayerName, !0); this.p5_ ? 1 : 0);
         i = this.WWi ? 34 : 35;
         this.GetExtendToggle(i)?.SetToggleState(t), e.Spring25Data ? this._U_() : this.WWi ? this.uKi() : this.cKi(e.HandBookPhotoData);
-        this.lKi(), e.ScreenShot && UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSceneColorShotNow()
+        this.lKi(), (Info_1.Info.IsPs5Platform() || Info_1.Info.IsXSXPlatform()) && this.GetTexture(37)?.SetCustomMaterialScalarParameter(new UE.FName("PhotoIsRenderInGammaSpace"), 0), e.ScreenShot && UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSceneColorShotNow()
     }
     auy(e, t)
     {
