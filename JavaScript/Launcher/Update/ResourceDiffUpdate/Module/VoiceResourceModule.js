@@ -9,12 +9,12 @@ DiffUpdate_1 = require("../../../DiffPatch/Update/DiffUpdate");
 UpdateEvent_1 = require("../../../DiffPatch/Update/UpdateEvent");
 VideoResUpdate_1 = require("../../../DiffPatch/Update/VideoResUpdate");
 UrlPrefixDownload_1 = require("../../../Download/UrlPrefixDownload");
-LanguageUpdateManager_1 = require("../../LanguageUpdateManager");
+Platform_1 = require("../../../Platform/Platform");
 LauncherLanguageLib_1 = require("../../../Util/LauncherLanguageLib");
 LauncherLog_1 = require("../../../Util/LauncherLog");
+LanguageUpdateManager_1 = require("../../LanguageUpdateManager");
 PackSelectionTypes_1 = require("../PackSelectionTypes");
 ResourceDiffUpdater_1 = require("../Updater/ResourceDiffUpdater");
-Platform_1 = require("../../../Platform/Platform");
 BaseResourceModule_1 = require("./BaseResourceModule");
 class VoiceResourceModule extends BaseResourceModule_1.BaseResourceModule
 {
@@ -46,7 +46,7 @@ class VoiceResourceModule extends BaseResourceModule_1.BaseResourceModule
     {
         var o, r;
         t = new Set(LauncherLanguageLib_1.LauncherLanguageLib.GetUsedAudioCodes());
-        n = !VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo() || Platform_1.Platform.IsCloudGame();
+        n = !this.IsVoiceDownloadEnable();
         i = [];
         let c = 0n;
         for ([o, r] of ResPackageInfo_1.ResPackageInfo.RoleVoiceInfos)
@@ -68,6 +68,10 @@ class VoiceResourceModule extends BaseResourceModule_1.BaseResourceModule
             minSize: c,
             maxSize: c
         }
+    }
+    IsVoiceDownloadEnable()
+    {
+        return VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo() && !Platform_1.Platform.IsCloudGame() && !Platform_1.Platform.IsMacPlatform()
     }
     GetLocalSize(e)
     {

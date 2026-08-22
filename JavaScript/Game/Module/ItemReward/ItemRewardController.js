@@ -52,11 +52,11 @@ class ItemRewardController extends UiControllerBase_1.UiControllerBase
     }
     static OnAddEvents()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemRewardNotify; this.b0i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnExploreRewardShowEnd; this.F8u), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsSyncItemTipsData; this.Qdf)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemRewardNotify; this.b0i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnExploreRewardShowEnd; this.F8u), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.CsSyncItemTipsData; this.Qdf), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDone; this.nye)
     }
     static OnRemoveEvents()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemRewardNotify; this.b0i), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnExploreRewardShowEnd; this.F8u), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsSyncItemTipsData; this.Qdf)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemRewardNotify; this.b0i), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnExploreRewardShowEnd; this.F8u), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CsSyncItemTipsData; this.Qdf), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDone; this.nye)
     }
     static GetRewardViewReasonArray()
     {
@@ -144,7 +144,7 @@ class ItemRewardController extends UiControllerBase_1.UiControllerBase
     static OpenPayRewardView(e, r, t)
     {
         e = ModelManager_1.ModelManager.ItemRewardModel.CreateCommonRewardDataFromConfig(e, "PayRewardView", r, t);
-        e && (ModelManager_1.ModelManager.ItemRewardModel.CacheCommonRewardDataList.push(e); this.Open(e))
+        e && (ModelManager_1.ModelManager.ItemRewardModel.CacheCommonRewardDataList.push(e), ModelManager_1.ModelManager.GameModeModel.WorldDone) && this.Open(e)
     }
     static CDv(e, r)
     {
@@ -232,7 +232,7 @@ class ItemRewardController extends UiControllerBase_1.UiControllerBase
         var r;
         UiManager_1.UiManager.IsViewOpen("DrawMainView") || (r = e.GetRewardInfo(), UiManager_1.UiManager.IsViewOpen(r.ViewName) ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRefreshRewardView, e) : (r = r.ViewName, UiManager_1.UiManager.OpenView(r, e, (e, r) =>
         {
-            t?.(e), e && UiModel_1.UiModel.NormalStack.Peek().AddChildViewById(r)
+            t?.(e), e && UiModel_1.UiModel.NormalStack.Peek()?.AddChildViewById(r)
         })))
     }
     static Close(e)
@@ -352,6 +352,11 @@ class ItemRewardController extends UiControllerBase_1.UiControllerBase
 exports.ItemRewardController = ItemRewardController, (_a = ItemRewardController).RewardViewReasonArray = void 0;
 ItemRewardController.qKl = 0;
 ItemRewardController.N8u = new Queue_1.Queue;
+ItemRewardController.nye = () =>
+{
+    var e = ModelManager_1.ModelManager.ItemRewardModel.CacheCommonRewardDataList[0];
+    e && _a.Open(e)
+};
 ItemRewardController.b0i = r =>
 {
     var t = r.gws;
@@ -367,12 +372,12 @@ ItemRewardController.b0i = r =>
             l = [];
             d = [];
             let e = 0;
-            for (const M of o)
+            for (const R of o)
             {
-                var _ = t[M]?.O9n;
+                var _ = t[R]?.O9n;
                 if (_ && 0 !== _.length)
                 {
-                    var s = Number(M);
+                    var s = Number(R);
                     for (const v of _)
                     {
                         var m = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(v.L8n);
@@ -410,8 +415,8 @@ ItemRewardController.b0i = r =>
                         break;
                     case Protocol_1.Aki.Protocol.Z1m.Proto_FromRegress:
                         var C, g, f, I;
-                        R = ModelManager_1.ModelManager.ActivityRegressModel.LastUnGetRewardLevelPlayId;
-                        0 !== R && (ModelManager_1.ModelManager.ActivityRegressModel.LastUnGetRewardLevelPlayId = 0, [R, C, g, f, I] = ModelManager_1.ModelManager.ActivityRegressModel.GetLevelPlayDoubleDropTuple(R), R) && (R = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(I); I = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(f, C, g); e = "" + R + I)
+                        M = ModelManager_1.ModelManager.ActivityRegressModel.LastUnGetRewardLevelPlayId;
+                        0 !== M && (ModelManager_1.ModelManager.ActivityRegressModel.LastUnGetRewardLevelPlayId = 0, [M, C, g, f, I] = ModelManager_1.ModelManager.ActivityRegressModel.GetLevelPlayDoubleDropTuple(M), M) && (M = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(I); I = ConfigManager_1.ConfigManager.TextConfig.GetMultiText(f, C, g); e = "" + M + I)
                 }
                 void ItemRewardController.OpenExploreRewardView(ItemRewardDefine_1.BLACK_STONE_CONFIG, !0, n, void 0, void 0, o, void 0, void 0, void 0, e, void 0, void 0, void 0, void 0, !0)
             }

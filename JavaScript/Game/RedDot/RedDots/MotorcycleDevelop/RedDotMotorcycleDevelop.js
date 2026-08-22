@@ -19,7 +19,7 @@ class RedDotMotorcycleDevelop extends RedDotBase_1.RedDotBase
     }
     OnCheck()
     {
-        return ModelManager_1.ModelManager.MotorcycleDevelopModel.RedDotHasLevelUpReward() || ModelManager_1.ModelManager.MotorcycleDevelopModel.RedDotHasAnyNewTechTree() || ModelManager_1.ModelManager.MotorcycleDevelopModel.RedDotHasUpgradableTechNode() || ModelManager_1.ModelManager.MotorcycleDevelopModel.RedDotCanGetAnyTaskReward() || ModelManager_1.ModelManager.MotorcycleDiyModel.RedDotForDiyTab()
+        return !!ModelManager_1.ModelManager.FunctionModel?.IsOpen(10098) && (ModelManager_1.ModelManager.MotorcycleDevelopModel.RedDotHasLevelUpReward() || ModelManager_1.ModelManager.MotorcycleDevelopModel.RedDotHasAnyNewTechTree() || ModelManager_1.ModelManager.MotorcycleDevelopModel.RedDotHasUpgradableTechNode() || ModelManager_1.ModelManager.MotorcycleDevelopModel.RedDotCanGetAnyTaskReward() || ModelManager_1.ModelManager.MotorcycleDiyModel.RedDotForDiyTab())
     }
 }
 exports.RedDotMotorcycleDevelop = RedDotMotorcycleDevelop;

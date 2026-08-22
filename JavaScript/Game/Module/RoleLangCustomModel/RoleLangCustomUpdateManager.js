@@ -31,8 +31,8 @@ class RoleLangCustomUpdateManager
             if (4 === t)
             {
                 for (var [i, r] of this.CIr) 4 === r.UpdateStatus && this.CIr.delete(i);
-                for (const s of this.CIr.values())
-                    if (1 === s.UpdateStatus) return;
+                for (const a of this.CIr.values())
+                    if (1 === a.UpdateStatus) return;
                 ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Notice_VoiceDIY_Download_Success")
             }
         };
@@ -59,7 +59,7 @@ class RoleLangCustomUpdateManager
         var i = this.GetPackageName(e);
         if (this.uBv.has(i)) return this.uBv.delete(i), !1;
         let r = this.CIr.get(i);
-        s = !1;
+        a = !1;
         if (!r)
         {
             let t = this.sUv.get(i);
@@ -70,12 +70,12 @@ class RoleLangCustomUpdateManager
             }
             finally
             {
-                this.sUv.delete(i), r && this.uBv.has(i) && (r.Stop(); this.uBv.delete(i); s = !0)
+                this.sUv.delete(i), r && this.uBv.has(i) && (r.Stop(); this.uBv.delete(i); a = !0)
             }
             if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("Role", 78, "StartDownload CreateRoleVoiceUpdater 返回空", ["roleId", e.RoleId], ["langType", e.LangIndex], ["name", i]), !1;
             this.CIr.has(i) || (this.CIr.set(i, r), r.AddOnDownloadFinish(this.CheckAllDownloadComplete))
         }
-        if (s) return !1;
+        if (a) return !1;
         if (this.boy.has(i)) return !1;
         if (1 === r.UpdateStatus) return !1;
         this.boy.add(i);
@@ -119,6 +119,7 @@ class RoleLangCustomUpdateManager
     }
     GetDownloadStatus(t)
     {
+        if (!ResourceUpdateManager_1.ResourceDiffUpdaterManager.VoiceModule.IsVoiceDownloadEnable()) return 2;
         var t = this.GetPackageName(t);
         e = ResPackageInfo_1.ResPackageInfo.GetRoleVoiceInfo(t);
         if (e && e.IsCompleteDownload()) return 2;
@@ -139,9 +140,9 @@ class RoleLangCustomUpdateManager
     DeletePackage(t)
     {
         var e = [];
-        for (const s of t)
+        for (const a of t)
         {
-            var i = this.GetPackageName(s);
+            var i = this.GetPackageName(a);
             r = this.CIr.get(i);
             r && (1 === r.UpdateStatus && r.Stop(); this.CIr.delete(i)), e.push(i)
         }
