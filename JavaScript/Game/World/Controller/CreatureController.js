@@ -1203,7 +1203,7 @@ CreatureController.Y0r = e =>
 };
 CreatureController.OnCreateEntityFail = e =>
 {
-    ModelManager_1.ModelManager.CreatureModel.RemoveEntity(e, "OnCreateEntityFail")
+    PreloadDefine_1.PreloadSetting.UseNewPreload && PreloadControllerNew_1.PreloadControllerNew.RemoveEntity(e), ModelManager_1.ModelManager.CreatureModel.RemoveEntity(e, "OnCreateEntityFail")
 };
 CreatureController.jRc = Vector_1.Vector.Create();
 CreatureController.Ioe = [];

@@ -98,13 +98,16 @@ let BaseSceneInteractComponent = BaseSceneInteractComponent_1 = class BaseSceneI
     }
     get CurrentInteractingTarget()
     {
-        var t = this.ExploreComponent.InteractingTarget;
-        if (t) return this.CurrentInteractingTargetWrapper ? this.CurrentInteractingTargetWrapper.Point = t : this.CurrentInteractingTargetWrapper = new HookPointInfo(t);
-        this.CurrentInteractingTargetWrapper
+        if (this.ExploreComponent?.Valid)
+        {
+            var t = this.ExploreComponent.InteractingTarget;
+            if (t) return this.CurrentInteractingTargetWrapper ? this.CurrentInteractingTargetWrapper.Point = t : this.CurrentInteractingTargetWrapper = new HookPointInfo(t);
+            this.CurrentInteractingTargetWrapper
+        }
     }
     set CurrentInteractingTarget(t)
     {
-        this.ExploreComponent.InteractingTarget = t?.Point
+        this.ExploreComponent?.Valid && (this.ExploreComponent.InteractingTarget = t?.Point)
     }
     GetCurrentTarget()
     {

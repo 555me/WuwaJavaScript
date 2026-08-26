@@ -269,7 +269,7 @@ this.BVr.ToString()], ["last update velocity", i.ToString()], ["bounce", Charact
     }
     OnEnd()
     {
-        return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.DVr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.PVr);
+        return this.hXs && (this.hXs.Dispose(); this.hXs = void 0), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.DVr), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnPositionStateChanged; this.PVr);
         this.F1t && (EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitTimeScale; this.F1t); this.F1t(1, 0)), !0
     }
     OnClear()

@@ -580,7 +580,7 @@ RoverlikeController.Rcv = e =>
 RoverlikeController.upy = e =>
 {
     e = e.u_v;
-    e && UiManager_1.UiManager.IsViewOpen("RoverlikeGameShopView") && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoverlikeShopInfoUpdate, e), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("RoverRogue_RefreshSuccess"))
+    e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RoverlikeShopInfoUpdate, e)
 };
 RoverlikeController.Lcv = e =>
 {

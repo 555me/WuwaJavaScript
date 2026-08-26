@@ -38,6 +38,10 @@ let VehicleHitComponent = class VehicleHitComponent extends BaseHitComponent_1.B
         var t = this.Hte?.Actor.CharRenderingComponent;
         return t && (this.hXs = new BaseHitComponent_1.OnHitMaterialAction(t; this.vHr)), !0
     }
+    OnEnd()
+    {
+        return this.hXs && (this.hXs.Dispose(); this.hXs = void 0), !0
+    }
     OnHit(t, e)
     {
         var i = t.DamageId;

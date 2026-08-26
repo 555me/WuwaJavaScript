@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule",
 const puerts_1 = require("puerts");
 UE = require("ue");
 ActorSystem_1 = require("../../../../Core/Actor/ActorSystem");
+Log_1 = require("../../../../Core/Common/Log");
 Stats_1 = require("../../../../Core/Common/Stats");
 FNameUtil_1 = require("../../../../Core/Utils/FNameUtil");
 Vector2D_1 = require("../../../../Core/Utils/Math/Vector2D");
@@ -204,14 +205,15 @@ TsTowerDefenseEventActor.BuildingGridCellVectorTemp = new UE.KuroBuildingGridCel
 TsTowerDefenseEventActor.GridSizeTemp = Vector2D_1.Vector2D.Create(0, 0);
 TsTowerDefenseEventActor.GridCellIndex = (0, puerts_1.$ref)(0);
 TsTowerDefenseEventActor.AllTrapActors = new Map;
-TsTowerDefenseEventActor.ClearPooledActor = e =>
+TsTowerDefenseEventActor.ClearPooledActor = t =>
 {
-    UE.KuroActorManager.ClearAcquiredComponents(e), UE.KuroActorManager.ResetDelegates(e), e.K2_DetachFromActor();
-    e.SetActorHiddenInGame(!0);
-    var t = e.K2_GetComponentsByClass(UE.ActorComponent.StaticClass());
-    for (let e = 0; e < t.Num(); e++) UE.KuroActorManager.UnregisterComponent(t.Get(e));
-    e.SetActorTickEnabled(!1);
-    e.SetActorEnableCollision(!1)
+    UE.KuroActorManager.ClearAcquiredComponents(t), UE.KuroActorManager.ResetDelegates(t), t.K2_DetachFromActor();
+    t.SetActorHiddenInGame(!0);
+    var s = t.K2_GetComponentsByClass(UE.ActorComponent.StaticClass());
+    for (let e = 0; e < s.Num(); e++) s.Get(e).IsValid() ? UE.KuroActorManager.UnregisterComponent(s.Get(e)) : Log_1.Log.CheckError() && Log_1.Log.Error("Log", 94, "ActorPoolGuard.CleanActorBeforeEnPool: component is invalid", ["actor";
+t.GetName()]);
+    t.SetActorTickEnabled(!1);
+    t.SetActorEnableCollision(!1)
 };
 exports.default = TsTowerDefenseEventActor;
 //# sourceMappingURL=TsTowerDefenseEventActor.js.map

@@ -35,12 +35,15 @@ class EntitySequenceView extends UiPanelBase_1.UiPanelBase
         this.Qtt = void 0;
         this.Lod = void 0;
         this.vgv = void 0;
+        this.EFc = void 0;
+        this.CMy = !1;
         this.rZi = (e, t) =>
         {
-            1 !== t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[EntitySequenceView] OnSkipButtonClick"); this.Disable(); this.Lod = ModelManager_1.ModelManager.ScreenEffectModel.PlayScreenEffect(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequenceScreenEffectPath); this.vgv = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, Transform_1.Transform.Create().ToUeTransform(), ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequencePostEffectPath, "[EntitySequenceView.OnSkipButtonClick]", void 0, 3, void 0), ControllerHolder_1.ControllerHolder.SequenceController.AccelerateToNextSubtitleOrChildSeq(() =>
-            {
-                this.Enable(), ModelManager_1.ModelManager.ScreenEffectModel.EndScreenEffect(this.Lod), EffectSystem_1.EffectSystem.StopEffectById(this.vgv, "[EntitySequenceView.OnSkipButtonClick]", !0), AudioSystem_1.AudioSystem.ExecuteAction(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequenceAudioEvent, 0), AudioSystem_1.AudioSystem.SetRtpcValue(ENTITY_SEQUENCE_ACCELERATE_RATE_RTPC, ModelManager_1.ModelManager.SequenceModel.PlayRate)
-            }), AudioSystem_1.AudioSystem.PostEvent(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequenceAudioEvent), AudioSystem_1.AudioSystem.SetRtpcValue(ENTITY_SEQUENCE_ACCELERATE_RATE_RTPC, ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequenceAccelerateRate))
+            1 !== t && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 27, "[EntitySequenceView] OnSkipButtonClick"); this.CMy = !0, ControllerHolder_1.ControllerHolder.SequenceController.AccelerateToNextSubtitleOrChildSeq(this.pMy); this.CMy) && (this.Disable(); this.Lod = ModelManager_1.ModelManager.ScreenEffectModel.PlayScreenEffect(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequenceScreenEffectPath); this.vgv = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, Transform_1.Transform.Create().ToUeTransform(), ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequencePostEffectPath, "[EntitySequenceView.OnSkipButtonClick]", void 0, 3, void 0); this.EFc = AudioSystem_1.AudioSystem.PostEvent(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequenceAudioEvent), AudioSystem_1.AudioSystem.SetRtpcValue(ENTITY_SEQUENCE_ACCELERATE_RATE_RTPC, ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EntitySequenceAccelerateRate))
+        };
+        this.pMy = () =>
+        {
+            this.CMy && (this.CMy = !1; this.Enable(); this.Lod && (ModelManager_1.ModelManager.ScreenEffectModel.EndScreenEffect(this.Lod); this.Lod = void 0); this.vgv && (EffectSystem_1.EffectSystem.StopEffectById(this.vgv, "[EntitySequenceView.OnSkipButtonClick]", !0); this.vgv = void 0), void 0 !== this.EFc && (AudioSystem_1.AudioSystem.ExecuteAction(this.EFc, 0); this.EFc = void 0), AudioSystem_1.AudioSystem.SetRtpcValue(ENTITY_SEQUENCE_ACCELERATE_RATE_RTPC, 1))
         };
         this.Enable = () =>
         {
@@ -80,6 +83,7 @@ this.pgv?.IsValid()])
     OnBeforeDestroy()
     {
         ControllerHolder_1.ControllerHolder.SequenceController.ClearAccelerateCallback();
+        this.pMy();
         this.o10 = void 0;
         this.pgv = void 0;
         this.Lxm(!1);

@@ -40,7 +40,7 @@ class RoverlikeGameShopView extends RoverlikeActionViewBase_1.RoverlikeActionVie
         };
         this.cpy = e =>
         {
-            this.dLv(e)
+            this.dLv(e), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("RoverRogue_RefreshSuccess")
         };
         this.mLv = () =>
         {

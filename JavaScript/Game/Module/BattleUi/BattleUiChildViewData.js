@@ -46,12 +46,13 @@ class BattleUiChildViewData
     SetChildVisible(t, i, e; l = !0; s = 0)
     {
         var o = this.EQe[i];
-        r = this.jXv[i][t];
-        r = VisibleStateUtil_1.VisibleStateUtil.SetVisible(r, e, s);
-        e = 0 === (this.jXv[i][t] = r);
-        s = VisibleStateUtil_1.VisibleStateUtil.SetVisible(o, e, t);
-        return this.EQe[i] = s, !l || o === s || 0 !== o && 0 !== s || this.yQe(i);
-        0 === s
+        h = this.jXv[i][t];
+        h = VisibleStateUtil_1.VisibleStateUtil.SetVisible(h, e, s);
+        h = 0 === (this.jXv[i][t] = h);
+        h = VisibleStateUtil_1.VisibleStateUtil.SetVisible(o, h, t);
+        return this.EQe[i] = h, !l || o === h || 0 !== o && 0 !== h || this.yQe(i);
+        19 === i && Log_1.Log.CheckInfo() && Log_1.Log.Info("BattleUiSet", 94, "SetChildVisible", ["visibleReason", t], ["childType", i], ["bVisible", e], ["subVisibleReason", s]);
+        0 === h
     }
     SetChildrenVisible(t, i, e; l = !0; s = 0)
     {
