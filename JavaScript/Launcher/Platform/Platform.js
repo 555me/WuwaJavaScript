@@ -113,8 +113,8 @@ class Platform
     }
     static IsFoldingScreen()
     {
-        var t = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetAndroidRawResolution().X / UE.KuroRenderingRuntimeBPPluginBPLibrary.GetAndroidRawResolution().Y;
-        return (t < 1.8 || 2.6 < t) && (LauncherLog_1.LauncherLog.Info("折叠屏适配", ["ScreenRatio", t]), !0)
+        let t = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetAndroidRawResolution().X / UE.KuroRenderingRuntimeBPPluginBPLibrary.GetAndroidRawResolution().Y;
+        return ((t = Platform.IsOpenHarmonyPlatform() ? cpp_1.KuroScreen.GetPhysicalScreenResolutionV2().X / cpp_1.KuroScreen.GetPhysicalScreenResolutionV2().Y : t) < 1.8 || 2.6 < t) && (LauncherLog_1.LauncherLog.Info("折叠屏适配", ["ScreenRatio", t]), !0)
     }
     static IsGamepadPlatform()
     {
