@@ -26,14 +26,15 @@ class AddBulletTrigger extends ExtraEffectPassiveEffects_1.PassiveEffects
         var e = this.GetEffectTarget()?.GetEntity();
         t = e?.CheckGetComponent(1)?.ActorTransform;
         r = this.InstigatorBuffComponent?.ActorComponent?.Entity;
-        if (e && r && t)
+        s = this.Buff;
+        if (e && r && t && s)
         {
-            var s = this.Buff.MessageId;
-            for (const i of this.BulletIds) BulletController_1.BulletController.CreateBulletCustomTarget(r, String(i), t,
+            var i = s.MessageId;
+            for (const o of this.BulletIds) BulletController_1.BulletController.CreateBulletCustomTarget(r, String(o), t,
             {
                 SyncType: 1,
                 CreateOnAuthority: !1
-            }, s)
+            }, i)
         }
     }
 }

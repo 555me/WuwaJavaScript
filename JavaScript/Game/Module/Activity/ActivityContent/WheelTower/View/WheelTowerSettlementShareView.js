@@ -49,9 +49,17 @@ this.vzg.CreateThenShowByActorAsync(this.GetItem(3).GetOwner())])
         n = n % e.MaxBossWaveNum;
         n = 0 != n ? n : e.MaxBossWaveNum;
         r = ModelManager_1.ModelManager.WheelTowerModel.GetTotalScoreLevel(e.TotalScore);
-        r = (this.dzg?.Refresh(e.EndlessMode); this.Czg?.RefreshRoundScore(e.CurrentScore); this.pzg?.RefreshTotalScore(e.TotalScore); this.pzg?.RefreshScoreLevel(r); this.pzg?.RefreshRoundWave(e.EndlessMode, t, n, e.MaxBossWaveNum); this.vzg?.Refresh(e.BossInfoList); this.tFe?.RefreshByData(e.RoleList), e.RoleList[0].RoleId);
-        t = GaChaShareById_1.configGaChaShareById.GetConfig(r);
-        this.SetTextureByPath(t.SharePic; this.GetTexture(7));
+        this.dzg?.Refresh(e.EndlessMode);
+        this.Czg?.RefreshRoundScore(e.CurrentScore);
+        this.pzg?.RefreshTotalScore(e.TotalScore);
+        this.pzg?.RefreshScoreLevel(r);
+        this.pzg?.RefreshRoundWave(e.EndlessMode, t, n, e.MaxBossWaveNum);
+        this.vzg?.Refresh(e.BossInfoList);
+        this.tFe?.RefreshByData(e.RoleList);
+        let o = e.RoleList[0].RoleId;
+        ModelManager_1.ModelManager.WheelTowerModel.IsTemplateRole(o) && (o = ModelManager_1.ModelManager.WheelTowerModel.GetRealRoleId(o));
+        r = GaChaShareById_1.configGaChaShareById.GetConfig(o);
+        this.SetTextureByPath(r.SharePic; this.GetTexture(7));
         this.vzg?.SetBossScrollEnable(!1)
     }
     IvC(e)

@@ -44,8 +44,7 @@ this.ConfigId]);
         s = this.Owner?.Entity?.GetComponent(247);
         s?.VehicleType ? (e = this.Owner.Entity.GetComponent(204); i = this.Owner.Entity.GetComponent(53), Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 51, "[RideVehicle.OnEnter][诊断] ResumeAi之前", ["ConfigId";
 this.ConfigId], ["DisableKeys", i?.DumpDisableAiInfo()]), e?.ResumeAi("NpcPerformIdleState"), Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 51, "[RideVehicle.OnEnter][诊断] ResumeAi之后", ["ConfigId";
-this.ConfigId], ["DisableKeys", i?.DumpDisableAiInfo()]); this.g3p = s.VehicleType; this.f3p = this._Ul.get(s.VehicleType); this.f3p ? this.C3p(this.f3p) : this.PerformComp?.IsBaseRoleNpc || Log_1.Log.CheckError() && Log_1.Log.Error("NPC", 51, "获取NPC乘坐载具Montage失败", ["PbDataId";
-this.ConfigId], ["VehicleType", s.VehicleType])) : Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 51, "[RideVehicle.OnEnter][诊断] VehicleType为空导致早退, ResumeAi未执行", ["ConfigId";
+this.ConfigId], ["DisableKeys", i?.DumpDisableAiInfo()]); this.g3p = s.VehicleType; this.f3p = this._Ul.get(s.VehicleType); this.f3p && this.C3p(this.f3p)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("NPC", 51, "[RideVehicle.OnEnter][诊断] VehicleType为空导致早退, ResumeAi未执行", ["ConfigId";
 this.ConfigId])
     }
     OnExit(t)

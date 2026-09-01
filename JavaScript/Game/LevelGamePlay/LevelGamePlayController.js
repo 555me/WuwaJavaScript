@@ -188,10 +188,7 @@ class LevelGamePlayController extends ControllerBase_1.ControllerBase
     }
     static ClientAddTagToTarget(e, t)
     {
-        ModelManager_1.ModelManager.ClientTagModel.ClientAddTagToTarget(e.Id, t), EventSystem_1.EventSystem.OnceWithTarget(e, EventDefine_1.EEventName.RemoveEntity, () =>
-        {
-            ModelManager_1.ModelManager.ClientTagModel.ClearTargetTagAdded(e.Id)
-        })
+        ModelManager_1.ModelManager.ClientTagModel.ClientAddTagToTarget(e.Id, t), EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.MMy) || EventSystem_1.EventSystem.OnceWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.MMy)
     }
     static ClientRemoveTagFromTarget(e, t)
     {
@@ -276,6 +273,10 @@ LevelGamePlayController.dUe = e =>
         }
     }
     else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 36, "OnElevatorMoveNotify No Entity", ["id", e.F4n])
+};
+LevelGamePlayController.MMy = (e, t) =>
+{
+    ModelManager_1.ModelManager.ClientTagModel.ClearTargetTagAdded(t.Id)
 };
 LevelGamePlayController.Rku = (e, t) =>
 {

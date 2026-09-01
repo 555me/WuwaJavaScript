@@ -1304,11 +1304,11 @@ this.a7o.BulletInitParams.SkillId, BigInt(this.a7o.BulletRowName ?? -1)], SceneT
     {
         if (e.EntityHandle?.Valid)
         {
-            var l = this.a7o;
-            if (this.UWo(e.Entity); this.AWo(e) && BulletHitCountUtil_1.BulletHitCountUtil.HitCountCondition(l, e.Entity))
+            var i = e.Entity;
+            l = this.a7o;
+            if (this.UWo(i); this.AWo(e) && BulletHitCountUtil_1.BulletHitCountUtil.HitCountCondition(l, i))
             {
-                var i = e.Entity;
-                o = i.Id;
+                var o = i.Id;
                 s = i.GetComponent(1);
                 r = l.AttackerActorComp;
                 a = l.BulletDataMain;
@@ -1329,14 +1329,14 @@ this.a7o.BulletInitParams.SkillId, BigInt(this.a7o.BulletRowName ?? -1)], SceneT
                     t = B.GetName(), BulletCollisionUtil_1.BulletCollisionUtil.GetImpactPointCharacter(B, l, n)
                 }
                 else n.DeepCopy(s.ActorLocationProxy);
-                B = this.MNv();
-                s = ModelManager_1.ModelManager.DamageModel?.GetDamageConfigById(B);
-                s = 0 < B ? s.CalculateType : -1;
-                r = new BulletTypes_1.HitInformation(l.Attacker, i, void 0, Number(l.BulletRowName), UE.KismetMathLibrary.D_TransformRotation(r.Owner?.IsA(UE.BaseCharacter.StaticClass()) ? r.Owner.Mesh.D_K2_GetComponentToWorld() : r.ActorTransform, a.Base.AttackDirection.ToUeRotator()), BulletUtil_1.BulletUtil.ShakeTest(l; i.GetComponent(1)), FNameUtil_1.FNameUtil.GetDynamicFName(t) ?? FNameUtil_1.FNameUtil.NONE, n, l.SkillLevel, a; this.a7o.BulletRowName, B, a.Logic.Data, l.BulletEntityId, s, !!l.Attacker.GetComponent(69)?.ShouldOptimize);
+                var B = this.MNv();
+                c = ModelManager_1.ModelManager.DamageModel?.GetDamageConfigById(B);
+                c = 0 < B ? c.CalculateType : -1;
+                r = new BulletTypes_1.HitInformation(l.Attacker, i, void 0, Number(l.BulletRowName), UE.KismetMathLibrary.D_TransformRotation(r.Owner?.IsA(UE.BaseCharacter.StaticClass()) ? r.Owner.Mesh.D_K2_GetComponentToWorld() : r.ActorTransform, a.Base.AttackDirection.ToUeRotator()), BulletUtil_1.BulletUtil.ShakeTest(l, s), FNameUtil_1.FNameUtil.GetDynamicFName(t) ?? FNameUtil_1.FNameUtil.NONE, n, l.SkillLevel, a; this.a7o.BulletRowName, B, a.Logic.Data, l.BulletEntityId, c, !!l.Attacker.GetComponent(69)?.ShouldOptimize);
                 GlobalData_1.GlobalData.BpEventManager.子弹命中前.Broadcast(this.a7o.BulletEntityId, i.Id), EventSystem_1.EventSystem.EmitWithTarget(l.Entity, EventDefine_1.EEventName.BulletHit, r, void 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BulletHit, r, void 0);
-                this.Ojo.ActionHit(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 49, "HitVehicle", ["BulletId", l.BulletRowName]), BulletPool_1.BulletPool.RecycleVector(n);
+                this.Ojo.ActionHit(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 49, "HitVehicle", ["BulletId", l.BulletRowName]);
                 this.Bjo.ObjectsHitCurrent.set(o, l.LiveTimeCurHit), BulletCollisionUtil_1.BulletCollisionUtil.PlayVehicleHitEffect(l, r.HitPosition, r.HitEffectRotation);
-                i.GetComponent(311).OnHit(r, l), BulletUtil_1.BulletUtil.SummonBullet(this.a7o, 1, e.Entity, !1, n, l.CollisionInfo.LastFramePosition, !1);
+                i.GetComponent(311)?.OnHit(r, l), BulletUtil_1.BulletUtil.SummonBullet(this.a7o, 1, i, !1, n, l.CollisionInfo.LastFramePosition, !1), BulletPool_1.BulletPool.RecycleVector(n);
                 this.$ba(a.Logic.DestroyOnHitCharacter, l.BulletEntityId, "结算时")
             }
         }
